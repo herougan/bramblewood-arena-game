@@ -4,6 +4,18 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**SKW3-1. Price the Wet shock chain** · Decide · Balance · asked 2026-11-28
+- Against Wet foes, Electricity 1 is worth 4.9 (priced 2.89; 2.5 when the foe is dry). A shock swing is worth 3.3 (priced 0).
+  - a) On Tide / Rain maps (2, 4, 9, 10): +2 for Electricity and +3 for a shock swing
+  - b) Keep
+- **Default:** a
+
+**SKW3-2. Attunement 2 is over-priced** · Decide · Balance · asked 2026-11-28
+- Attunement 1 is worth 3.3 (priced 3.2). Attunement 2 is worth 4.5 (priced 6.4).
+  - a) Attunement: 3.2 x N^0.45 (Attunement 2 = 4.4)
+  - b) Keep
+- **Default:** a
+
 **ONBOARD2-1. Where does the first Lumber lesson sit?** · Decide · UI · asked 2026-11-28
 - Lumber and pitching first show after Map 1 is cleared. A new player meets cost-0 cards only until then.
   - a) Add a Lumber step to T-2 (one cost-1 card, one timed tip).
