@@ -61269,7 +61269,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '6dde4615925f', BUILD_CARD_HASH = 'be14bab1add7cecd27788bd21fc2fa73b0924d95f6463a299e51872b3622b1c6';
+const BUILD_ID = 'feb271b1d1a7', BUILD_CARD_HASH = 'be14bab1add7cecd27788bd21fc2fa73b0924d95f6463a299e51872b3622b1c6';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -67378,7 +67378,7 @@ function abilityBadges(d, bopts){
     const isHandChip = !!(ui5Fight && bopts.hand && !bopts.live);
     const lt = (e.tide || e.swimmer) && bopts && (bopts.live || bopts.hand) && ui5Map ? liveTideState(e) : null; // live: blue, and its title says what the tide gives now (2026-10-14)
     const hcls = isHandChip ? ' tide-hand' + (lt ? '' : ' tide-hand-off') : '', hdat = isHandChip ? ` data-tide-on="${lt ? 1 : 0}"` : '';
-    if(e.tide && ui5Map) put('tide', `<span class="ab-tide${lt ? ' tide-live tide-' + lt.k : ''}${hcls}"${hdat} title="${lt ? escapeAttr(lt.name + ' – ' + lt.bonus) : 'Tide'}">${lt && lt.k === 'ebb' ? iconHTML('tide-ebb', '🐚') : iconHTML('tide', '🌊')}${(typeof eng25TideN === 'function' ? eng25TideN(e) : 1) > 1 ? eng25TideN(e) : ''}</span>`); /* ENG25 (2026-11-05): Tide N's number (typeof: a tool that lifts abilityBadges alone) */ // 2026-10-18 (owner: "So on flood, it's wave. On ebb, it's shell.")
+    if(e.tide && ui5Map) put('tide', `<span class="ab-tide${lt ? ' tide-live tide-' + lt.k : ''}${hcls}"${hdat} title="${lt ? escapeAttr((eng25TideN(e) > 1 ? 'Tide ' + eng25TideN(e) + ': ' : '') + lt.name + ' – ' + lt.bonus) : 'Tide'}">${lt && lt.k === 'ebb' ? iconHTML('tide-ebb', '🐚') : iconHTML('tide', '🌊')}${(typeof eng25TideN === 'function' ? eng25TideN(e) : 1) > 1 ? eng25TideN(e) : ''}</span>`); /* ENG25 (2026-11-05): Tide N's number (typeof: a tool that lifts abilityBadges alone) */ // 2026-10-18 (owner: "So on flood, it's wave. On ebb, it's shell.")
     if(e.swimmer && ui5Map) put('swimmer', lt ? `<span class="ab-tide tide-live tide-${lt.k}${hcls}"${hdat} title="${escapeAttr('Swimmer – ' + (lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide') + ', ' + lt.bonus)}">${iconHTML('swimmer', '🏊')}</span>` : `<span${isHandChip ? ` class="${hcls.trim()}"${hdat}` : ''} title="${escapeAttr(swimmerLine(e))}">${iconHTML('swimmer', '🏊')}</span>`); } // 2026-10-15: titled Swimmer, not Tide
   if(e.rainmaker) put('rainmaker', `${iconHTML('rainmaker', '🌧️')}`); if(e.rainrunner) put('rainrunner', `${iconHTML('rainrunner', '🌦️')}${n1(e.rainrunner)}`); if(e.moonborn) put('moonborn', `${iconHTML('moonborn', '🌕')}${n1(e.moonborn)}`); if(e.frostbite) put('frostbite', `${iconHTML('frostbite', '🥶')}${n1(e.frostbite)}`);
   // 2026-10-12 (23:12, user: "The espirit and rally symbols should be shown on the bottom of the card too").
@@ -67593,6 +67593,11 @@ function abilityBadges(d, bopts){
     out.push(`<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`); });
   eng28GenericPips(e, out, bopts, n1); // ENG28 (2026-11-07, owner 23:35 #9): every other skill gets its pip by default
   skillOrderSortChips(out, kOf); // 2026-11-28 (UIORDER1): zeitgebers, then On Play, permanent, per-turn; the triggers follow below
+  // 2026-11-28 (package TIPFIX1, owner 21:09: "the tooltip doesn't say Tide - what. Just Tide, although the card is Tide 4"): a chip that shows a number titles its name with
+  // that number too ("Tide 4", "Thorns 2"); a title whose name part already has a digit ("Speed 3: ...") is left as it is
+  for(let i = 0; i < out.length; i++){ const h = out[i]; if(typeof h !== 'string') continue; const n = h.replace(/<[^>]*>/g, '').replace(/[\s\uFE0F\u200D]|\p{Extended_Pictographic}/gu, ''); if(!/^\d+$/.test(n)) continue;
+    const m = /title="([^"]*)"/.exec(h); if(!m){ const sd = skillDefOf(kOf.get(h)); if(sd && sd.label) out[i] = `<span title="${escapeAttr(sd.label + ' ' + n)}">${h}</span>`; continue; } const nm = /^[^:–]*/.exec(m[1])[0]; if(!nm.trim() || /\d/.test(nm)) continue;
+    out[i] = h.split('="' + m[1] + '"').join('="' + nm.trimEnd() + ' ' + n + m[1].slice(nm.trimEnd().length) + '"'); }
   out.push(...triggerBadges(d, bopts && bopts.live).filter(Boolean)); // a spent trigger that has faded is gone, not an empty slot
   // UIQ2 (2026-11-21, owner 22:03 #3: "do not show the ? mystery skill as a context pip ... do not show things irrelevant to the battlefield as
   // context pips"): no "?" pip for a skill not met yet (SKILL_REVEAL) or one learnt at a higher level (LVL11); the hover's text lines say both

@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-28 Package TIPFIX1 (skill tooltips carry the number)
+- A card chip that shows a number now titles its name with it: Tide 4, Thorns 2, Snipe 3, Dynamite 3 (was "Tide"; some, like Thorns, had no tooltip). One pass in `abilityBadges`; live Tide N tips lead with "Tide N". Shots: `docs/screens/tipfix1/`.
+
 ## 2026-11-28 Package ONBOARD3 (first-minutes fixes 3, 6, 8)
 - Status tips now also teach Wet, Burning, Shocked, Exposed and Fragile (existing glossary text; Weakened has no engine status, skipped).
 - The Graveyard drop zone reads "Pitch" while the pitch lesson tip is up (new `ui.onboard3-pitch`, 12 packs).
