@@ -75,7 +75,7 @@ ok(!/TX\('results\.rare-find'\)/.test(app) && !/TX\('results\.rare-find-2'\)/.te
   ok(/class="ep-count"/.test(f) && /🔋×\$\{capN\}/.test(f) && !/class="ep-cap"/.test(f) && !/ep-grow/.test(f), 'B 00:02 #7: the Energy panel: the count, the refill line, free Energy and 🔋×N Use'); }
 ok(/\{key:'autobattle', adminOnly:true/.test(app) && /if\(sp && pl2SpotHidden\(sp\)\) return false;/.test(fnSrc('tabOpen')), 'B 22:28 #6: Whisper\'s Game is for Admin Mode only');
 // 2026-11-29 (TESTFIX16): UIPOLISH1 (owner 11-28) moved the multiplayer dungeon to the Dungeons & Raids tab (opens with it) and out of the Arena's panes
-ok(/function dungeonsTabOpen\(\)\{ try\{ return dungeonsAdminView\(\) \|\| gdPlayerOpen\(\); \}/.test(app) && /\{key:'coop', icon:'👥'/.test(app) && /data-pl2-arena/.test(app) && !/b\('coop'/.test(fnSrc('pl2ArenaTabsHTML')) && T.TEXT['ui.pl2-coop'] === 'Multiplayer' /* 2026-10-30 (UI6, X19): the Co-op tab is called Multiplayer */, 'B PL1-3 (UIPOLISH1): the Dungeons & Raids tab opens for players with the multiplayer dungeon; no Multiplayer pane in the Arena; the map\'s 👥 spot');
+ok(/function dungeonsTabOpen\(\)\{ try\{ return dungeonsAdminView\(\) \|\| gdPlayerOpen\(\); \}/.test(app) && /\{key:'coop', icon:'👥'/.test(app) && /data-pl2-arena/.test(app) && !/b\('coop'/.test(fnSrc('pl2ArenaTabsHTML')) /* 2026-11-29 (TEXTCLEAN1): ui.pl2-coop removed, unused */, 'B PL1-3 (UIPOLISH1): the Dungeons & Raids tab opens for players with the multiplayer dungeon; no Multiplayer pane in the Arena; the map\'s 👥 spot');
 // PRO-UI
 { const re = new RegExp(app.match(/const PRO_KEY_RE = \/(.*?)\/;/)[1]);
   ok(re.test('3-PRO-1') && re.test('12-BPRO-4') && !re.test('3-XPRO-1') && !re.test('PRO-1'), 'B PRO-UI: the keys N-PRO-k and N-BPRO-k');
@@ -91,7 +91,7 @@ ok(/function pl2ResultsPhase\(\)/.test(app) && /const PL2_RESULTS_DUCK = 0\.3, P
   'C 00:02 #10: the fight\'s theme ducks under the results; the map\'s fades in after them');
 
 // ---- texts: every new TX text translated in the 12 packs
-for(const k of ['coach.pl2-trigger', 'ui.pl2-coop', 'ui.pl2-reward', 'ui.pl2-rank-reward', 'ui.pl2-pack-n']){ const en = T.TEXT[k]; ok(!!en, `texts: ${k}`); if(en) CODES.forEach((c, i)=> ok(typeof packs[i][en] === 'string' && packs[i][en], `texts: ${c} "${en}"`)); }
+for(const k of ['coach.pl2-trigger', 'ui.pl2-reward', 'ui.pl2-rank-reward', 'ui.pl2-pack-n']){ const en = T.TEXT[k]; ok(!!en, `texts: ${k}`); if(en) CODES.forEach((c, i)=> ok(typeof packs[i][en] === 'string' && packs[i][en], `texts: ${c} "${en}"`)); }
 // 2026-11-15 (TESTFIX4): coach.tl-what removed by TESTFIX3 (unused)
 ok(!/\/\*|\/\/ /.test(TXT.slice(TXT.indexOf('"ui.pl2-pack-n"'), TXT.indexOf('"coach.okay-next-turn-you-ll-draw"'))), 'texts: no comments inside the TEXT table');
 // ---- records

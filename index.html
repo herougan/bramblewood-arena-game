@@ -50824,7 +50824,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=fade07d52e", "es": "assets/lang/es.js?v=f6ce1a0dce", "fr": "assets/lang/fr.js?v=761e93a898", "id": "assets/lang/id.js?v=71e25c2d8a", "it": "assets/lang/it.js?v=7123209fb1", "ja": "assets/lang/ja.js?v=e37e8e096d", "ko": "assets/lang/ko.js?v=57e10ba2ea", "pt": "assets/lang/pt.js?v=c8e214bc24", "ta": "assets/lang/ta.js?v=dda68fce4b", "tl": "assets/lang/tl.js?v=b7f641f706", "zh-Hans": "assets/lang/zh-Hans.js?v=e37fa2b6eb", "zh-Hant": "assets/lang/zh-Hant.js?v=f734a977ac"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3c6366c51a", "es": "assets/lang/es.js?v=75e0f7af90", "fr": "assets/lang/fr.js?v=5412d527e9", "id": "assets/lang/id.js?v=1b05b1e39a", "it": "assets/lang/it.js?v=502e7fa647", "ja": "assets/lang/ja.js?v=9b8d43626c", "ko": "assets/lang/ko.js?v=9040dcf3f4", "pt": "assets/lang/pt.js?v=e488f76633", "ta": "assets/lang/ta.js?v=6354b099e9", "tl": "assets/lang/tl.js?v=318709b9de", "zh-Hans": "assets/lang/zh-Hans.js?v=e2e66ec5e2", "zh-Hant": "assets/lang/zh-Hant.js?v=22adce9715"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -51805,7 +51805,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.res3-lt-none": "No reward",
   "ui.pl2-rank-reward": "{rank} reward",
   "ui.pl2-pack-n": "Pack {n}",
-  "ui.pl2-coop": "Multiplayer",
   "coach.pl2-trigger": "⚡ This chip is a trigger — read the card.",
   "coach.okay-next-turn-you-ll-draw": "Okay — next turn you’ll draw 1 more card.",
   "coach.this-card-needs-lumber-get-lumber": "🪵 This card needs Lumber. Get Lumber by giving up a card.",
@@ -53292,10 +53291,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ar3-floor-pools": "The Brine Pools",
   "ui.ar3-floor-matriarch": "The Tidewarden's Hall",
   "ui.ar3-boss-name": "The Tidewarden",
-  "ui.ar3-create": "Open a room",
-  "ui.ar3-solo": "Play with CPU allies",
   "ui.ar3-join": "Join",
-  "ui.ar3-code-ph": "Room code",
   "ui.ar3-code-label": "Room code",
   "ui.ar3-local-opt": "On this device (tabs)",
   "ui.ar3-room-title": "Room {code}",
@@ -61270,7 +61266,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '59016712fe96', BUILD_CARD_HASH = 'be14bab1add7cecd27788bd21fc2fa73b0924d95f6463a299e51872b3622b1c6';
+const BUILD_ID = 'ee5cac0204f9', BUILD_CARD_HASH = 'be14bab1add7cecd27788bd21fc2fa73b0924d95f6463a299e51872b3622b1c6';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
