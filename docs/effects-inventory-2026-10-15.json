@@ -21591,5 +21591,105 @@
   "lab": "vfx2b.js",
   "inGameHook": "Lab only: FX.V.skinAura(card, kind, {moving})",
   "added": "2026-11-27"
+ },
+ {
+  "id": "sk-keen-sense-sniff",
+  "area": "combat-skill",
+  "name": "Keen Sense sniffs out a target",
+  "trigger": "hit by a Keen Sense unit on a grounded target in the dark, fog, a blinding sandstorm or with Evasive",
+  "current": "FX.V.keenSniff: scent wisps drift off the target to the striker, its nose twitches, a glint on the target (380 ms; sniff); FX.B.keenSense steps aside in the dark",
+  "quality": "good — VFX3",
+  "priority": 3,
+  "themeNotes": "VFX3 (FX.V section 6).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx3.js",
+  "inGameHook": "onEvent (bramblewood-fx-v.js): hit by a Keen Sense unit (keen-sense reveal)",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "sk-siege-batter",
+  "area": "combat-skill",
+  "name": "Siege battering ram",
+  "trigger": "hit by a Siege unit on a Structure, or hitHQ {siege} on the bramble",
+  "current": "FX.V.siegeBatter: a battering ram drives in from the striker's side, splinters and bricks fly (420 ms; siegeTone); FX.A.siegeRam / demolishCrack step aside",
+  "quality": "good — VFX3",
+  "priority": 3,
+  "themeNotes": "VFX3 (FX.V section 6).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx3.js",
+  "inGameHook": "onEvent (bramblewood-fx-v.js): hit {siege} on a Structure / hitHQ {siege}",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "sum-bulwark-palisade",
+  "area": "summon-spawn",
+  "name": "Bulwark palisade",
+  "trigger": "spawn {kind: bulwark}, each Log Wall 160 ms on",
+  "current": "FX.V.bulwarkPalisade: three stakes knock up out of the floor on the hammer's beats, a lashing binds them (~570 ms; constructTone)",
+  "quality": "good — VFX3",
+  "priority": 3,
+  "themeNotes": "VFX3 (FX.V section 6).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx3.js",
+  "inGameHook": "onEvent (bramblewood-fx-v.js): spawn {kind: bulwark}",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "sk-count-up",
+  "area": "combat-skill",
+  "name": "Lone Wolf / Throng / Plenty count up",
+  "trigger": "statusFx stateSkill {on} throng / plenty; a Lone Wolf unit whose bonus rose",
+  "current": "FX.V.countUp: pips tick up (countTick), then a wolf's head / a crowd / a fan of cards; en5StateVfx's icon and ring step aside (its float stays)",
+  "quality": "good — VFX3",
+  "priority": 3,
+  "themeNotes": "VFX3 (FX.V section 6).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx3.js",
+  "inGameHook": "onEvent (bramblewood-fx-v.js): statusFx stateSkill throng / plenty; fxHook boardRendered (Lone Wolf)",
+  "added": "2026-11-28"
+ },
+ {
+  "id": "sum-undead-rise",
+  "area": "summon-spawn",
+  "name": "Undead card rises",
+  "trigger": "an enemy undead card (subtype or species Undead) played (renderBoard → riseUpFx)",
+  "current": "FX.V.skeletonRise: bones fly in and lock under a skull, the eyes light (1 s at speed 1.6; boneClatter); burrowers keep the dirt",
+  "quality": "good — VFX3",
+  "priority": 3,
+  "themeNotes": "VFX3 with UIPOLISH1's risers.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx3.js",
+  "inGameHook": "renderBoard → riseUpFx (arena_app.js): an enemy undead card rising",
+  "added": "2026-11-28"
  }
 ]

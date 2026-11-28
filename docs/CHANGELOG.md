@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-29 Package TESTFIX16 (GitHub failures on batch-1023e, run 46149729924)
+- 63 failing on GitHub vs 55 at the 11-28 release (4059dadd2): 11 new, 52 already there. Fixed 9 of the 11, and vfx2 of the old ones. Report: `docs/tests/testfix16-2026-11-29.md`.
+- Game: ONBOARD3's Wet / Shocked / Exposed / Fragile tips take their name and text from the glossary entry (`statusTipText`; keyify found 4 English literals); TIPFIX1's Tide N title keeps the `typeof eng25TideN` guard (ui5's harness threw). Effects inventory: VFX3's 5 looks get their rows (lab-errors).
+- Tests: fx14 turns Auto-lower effects off (a slow runner dropped High to Low, so every resource look was skipped); vfx2 runs offline (it was loading the live `card_overrides` rows: Bittern without Intimidate, Newt Doctor without Herbalist); pl2 / res3 / ui3 pinned to UIPOLISH1's dungeon move; cs-d lists the env hover card; mapexec1 reads its dated CHANGELOG entry.
+
 ## 2026-11-28 Package TIPFIX1 (skill tooltips carry the number)
 - A card chip that shows a number now titles its name with it: Tide 4, Thorns 2, Snipe 3, Dynamite 3 (was "Tide"; some, like Thorns, had no tooltip). One pass in `abilityBadges`; live Tide N tips lead with "Tide N". Shots: `docs/screens/tipfix1/`.
 - The hover window and detail lines too: "Tide 4 — Flood: +4 Attack..." (the line said bare "Tide" with the Tide 1 text). Shots of the real hover, hand and board: `docs/screens/tipfix1/`.

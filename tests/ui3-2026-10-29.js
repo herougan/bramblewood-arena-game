@@ -103,7 +103,8 @@ ok(/id="mlPlayers"[^>]*>👥 \$\{escapeHtml\(TX\('ui\.adminu1-title'\)\)\}/.test
   ok(calls.length === 1 && calls[0][0] === 'a' && calls[0][2] === ((42 + 7919 * 2) >>> 0), 'S9 the deck comes from playable Standard cards (no token / test / equipment / spell) and the run seed + seat (the same on every page)');
   ok(/gdFillCpuSeats\(d\); \/\/ 2026-10-29/.test(app) && /try\{ gdFillCpuSeats\(S\.startMsg\); \}catch/.test(app), 'S9 filled when the start message arrives, and again on a catch-up');
   const g = fnSrc('gdClose');
-  ok(/const toArena = !silent && !!S && \(GD\.phase === 'end' \|\| GD\.phase === 'floorEnd' \|\| GD\.phase === 'fight'\)/.test(g) && /pl2ArenaPane = 'coop'; playSubTab = 'arena'/.test(g) && g.indexOf("pl2ArenaPane = 'coop'") > g.indexOf('endMatch({coopKeep: true})'), 'S9 Back / Leave from a run lands on the Arena page, Co-op pane (set after the match is closed)');
+  // 2026-11-29 (TESTFIX16): UIPOLISH1 (owner 11-28) lands a finished run on its Conquest map, not the Arena's Co-op pane
+  ok(/const toArena = !silent && !!S && \(GD\.phase === 'end' \|\| GD\.phase === 'floorEnd' \|\| GD\.phase === 'fight'\)/.test(g) && /conquestSelectedMap = mid;[^\n]*playSubTab = 'conquest'/.test(g) && g.indexOf("playSubTab = 'conquest'") > g.indexOf('endMatch({coopKeep: true})'), 'S9 (UIPOLISH1, owner 11-28) Back / Leave from a run lands on its Conquest map (set after the match is closed)');
   ok(/ui\.ui3-seat-cpu-start/.test(fnSrc('gdLobbyHTML')) && /ui\.ui3-cpu-random/.test(fnSrc('gdLobbyHTML')), 'S9 the lobby says the CPU ally plays a random deck'); }
 
 // ---- texts in 12 packs

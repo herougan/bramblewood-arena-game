@@ -107,6 +107,8 @@ const EVENTS = [
   await new Promise(r=> srv.listen(0, r)); const port = srv.address().port;
   const b = await pw().chromium.launch({executablePath: EXE}); const errs = [];
   const open = async(reduce)=>{ const pg = await b.newPage({viewport: {width: 1366, height: 768}, reducedMotion: reduce ? 'reduce' : 'no-preference'});
+    // 2026-11-29 (TESTFIX16): offline, like fx14: on GitHub the page loaded the live card_overrides rows (Bittern without Intimidate, Newt Doctor without Herbalist)
+    await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r=> r.abort());
     pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
     await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && window.FX && FX.V, null, {timeout: 120000}); await pg.evaluate(OWNJS); await pg.evaluate(BOARD); return pg; };
   const level = (pg, l)=> pg.evaluate(l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); }, l);

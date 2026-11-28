@@ -73,7 +73,8 @@ ok(/window\.FX\.E\.nodeRankEmblem = res3RankEmblemFlight/.test(src) && /node\.ge
 
 // ---------------- B3 ----------------
 ok(/const GD_OPEN_AFTER_MAP = 16;/.test(src) && /get name\(\)\{ return gdThemedName\(\); \}/.test(src) && texts.TEXT[/GD_THEMED_NAME = \{hollow: '([^']+)'\}/.exec(src)[1]] === 'The Tidelock Vault', 'B3. the Group Dungeon on Map 16, by its themed name'); // 2026-10-26 (RES4, RES3-4): aqua-themed, was The Warren Heist
-ok(/function dungeonsTabOpen\(\)\{ try\{ return dungeonsAdminView\(\); \}/.test(src), 'B3. the daily dungeons stay Admin-only');
+// 2026-11-29 (TESTFIX16): UIPOLISH1 (owner 11-28) opens the tab for the multiplayer dungeon too; the daily slots still wait on dailyDungeonsOpen
+ok(/function dungeonsTabOpen\(\)\{ try\{ return dungeonsAdminView\(\) \|\| gdPlayerOpen\(\); \}/.test(src) && /const daily = dailyDungeonsOpen\(\);/.test(fnSrc('renderDungeonsSubTab')) && /\$\{daily \? cards : ''\}/.test(fnSrc('renderDungeonsSubTab')), 'B3. the daily dungeons stay Admin-only');
 
 // ---------------- G5 G6 ----------------
 { const f = fnSrc('skirmishFieldHTML');

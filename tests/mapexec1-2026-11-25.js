@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), J = f => JSON.parse(rd(f));
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log('  x ' + m); } };
 ok(/mapexec1-2026-11-25/.test(rd('tests/run-all.sh')), '1. run-all.sh lists this test');
-ok(/MAPEXEC1/.test(rd('docs/CHANGELOG.md').slice(0, 20000)), '1. CHANGELOG entry at the top');
+ok(/^## 2026-11-25 Package MAPEXEC1\b/m.test(rd('docs/CHANGELOG.md')), '1. CHANGELOG entry (## 2026-11-25 Package MAPEXEC1)'); // 2026-11-29 (TESTFIX16): the dated entry, not the first 20 kB
 ok(fs.existsSync(path.join(ROOT, 'docs/design/mapexec1-2026-11-25.md')), '1. the design doc exists');
 const sql = rd('supabase/proposed/mapexec1-2026-11-25.sql');
 ok(/^BEGIN;/m.test(sql) && /^COMMIT;/m.test(sql) && /select id, jsonb_array_length/.test(sql), '1. the SQL is a transaction with a read-back');

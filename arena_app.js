@@ -10428,7 +10428,8 @@ function abilityBadges(d, bopts){
     const isHandChip = !!(ui5Fight && bopts.hand && !bopts.live);
     const lt = (e.tide || e.swimmer) && bopts && (bopts.live || bopts.hand) && ui5Map ? liveTideState(e) : null; // live: blue, and its title says what the tide gives now (2026-10-14)
     const hcls = isHandChip ? ' tide-hand' + (lt ? '' : ' tide-hand-off') : '', hdat = isHandChip ? ` data-tide-on="${lt ? 1 : 0}"` : '';
-    if(e.tide && ui5Map) put('tide', `<span class="ab-tide${lt ? ' tide-live tide-' + lt.k : ''}${hcls}"${hdat} title="${lt ? escapeAttr((eng25TideN(e) > 1 ? 'Tide ' + eng25TideN(e) + ': ' : '') + lt.name + ' – ' + lt.bonus) : 'Tide'}">${lt && lt.k === 'ebb' ? iconHTML('tide-ebb', '🐚') : iconHTML('tide', '🌊')}${(typeof eng25TideN === 'function' ? eng25TideN(e) : 1) > 1 ? eng25TideN(e) : ''}</span>`); /* ENG25 (2026-11-05): Tide N's number (typeof: a tool that lifts abilityBadges alone) */ // 2026-10-18 (owner: "So on flood, it's wave. On ebb, it's shell.")
+    const tideN = typeof eng25TideN === 'function' ? eng25TideN(e) : 1;
+    if(e.tide && ui5Map) put('tide', `<span class="ab-tide${lt ? ' tide-live tide-' + lt.k : ''}${hcls}"${hdat} title="${lt ? escapeAttr((tideN > 1 ? 'Tide ' + tideN + ': ' : '') + lt.name + ' – ' + lt.bonus) : 'Tide'}">${lt && lt.k === 'ebb' ? iconHTML('tide-ebb', '🐚') : iconHTML('tide', '🌊')}${tideN > 1 ? tideN : ''}</span>`); /* ENG25 (2026-11-05): Tide N's number (typeof: a tool that lifts abilityBadges alone) */ // 2026-10-18 (owner: "So on flood, it's wave. On ebb, it's shell.")
     if(e.swimmer && ui5Map) put('swimmer', lt ? `<span class="ab-tide tide-live tide-${lt.k}${hcls}"${hdat} title="${escapeAttr('Swimmer – ' + (lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide') + ', ' + lt.bonus)}">${iconHTML('swimmer', '🏊')}</span>` : `<span${isHandChip ? ` class="${hcls.trim()}"${hdat}` : ''} title="${escapeAttr(swimmerLine(e))}">${iconHTML('swimmer', '🏊')}</span>`); } // 2026-10-15: titled Swimmer, not Tide
   if(e.rainmaker) put('rainmaker', `${iconHTML('rainmaker', '🌧️')}`); if(e.rainrunner) put('rainrunner', `${iconHTML('rainrunner', '🌦️')}${n1(e.rainrunner)}`); if(e.moonborn) put('moonborn', `${iconHTML('moonborn', '🌕')}${n1(e.moonborn)}`); if(e.frostbite) put('frostbite', `${iconHTML('frostbite', '🥶')}${n1(e.frostbite)}`);
   // 2026-10-12 (23:12, user: "The espirit and rally symbols should be shown on the bottom of the card too").
@@ -49880,12 +49881,14 @@ const STATUS_TIPS = [
   {id:'st-chained', test:c=> c.chained, text:TX('coach.chained-can-t-attack-until-its')},
   {id:'st-daunted', test:c=> (c.daunts||[]).length > 0, text:TX('coach.daunted-this-card-has-less-attack')},
   // 2026-11-28 (package ONBOARD3, fix 3): the glossary's own words for the other board statuses (Weakened has no engine key: skipped)
-  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:'💧 Wet: '+TX('ui.st-wet')},
+  // 2026-11-29 (package TESTFIX16): name and text from the STATUS_KEYWORDS entry, so no English literal sits in a coach tip
+  {id:'st-wet', test:c=> c.water>0 && c.kind!=='hq', text:statusTipText('💧', 'wet')},
   {id:'st-burning', test:c=> c.burn>0, text:'🔥 '+TX('ui.eng20-burn-tip', {n:1})},
-  {id:'st-shocked', test:c=> c.shocked>0, text:'⚡ Shocked: '+STATUS_KEYWORDS.find(k=> k.k === 'shock').text},
-  {id:'st-exposed', test:c=> c.exposed>0, text:'👁️ Exposed: '+TX('ui.st-exposed')},
-  {id:'st-fragile', test:c=> c.brittle>0, text:'🪟 Fragile: '+TX('ui.st-brittle')},
+  {id:'st-shocked', test:c=> c.shocked>0, text:statusTipText('⚡', 'shock')},
+  {id:'st-exposed', test:c=> c.exposed>0, text:statusTipText('👁️', 'exposed')},
+  {id:'st-fragile', test:c=> c.brittle>0, text:statusTipText('🪟', 'brittle')},
 ];
+function statusTipText(emo, k){ const s = STATUS_KEYWORDS.find(x=> x.k === k); return emo + ' ' + s.name + ': ' + s.text; }
 function passiveTipCandidates(){
   const m = matchState; if(!m) return [];
   const defs = getCardDefs(); const out = [];
