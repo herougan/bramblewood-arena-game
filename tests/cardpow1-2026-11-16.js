@@ -21,7 +21,9 @@ const unrated = playable.filter(c => !(rows[c.id] && (Number.isFinite(rows[c.id]
 const why = playable.filter(c => rows[c.id] && !Number.isFinite(rows[c.id].winRate));
 ok(why.length < 25 && why.every(c => rows[c.id].unplayedWhy), 'the few unplayed rows each say why (' + why.length + ': ' + why.filter(c => !rows[c.id].unplayedWhy).map(c => c.id).join(', ') + ')');
 ok(playable.filter(ownable).every(c => rows[c.id] && Number.isFinite(rows[c.id].winRate)), 'every card a player can own has a power number');
-ok(['caldera-wyrm', 'irradiated-glow-wyrm'].every(id => rows[id] && rows[id].helpers && Number.isFinite(rows[id].winRate)), 'Stone / Metal / Uranium cards measured with resource helpers');
+// 2026-11-29: was a fixed pair; the Caldera Wyrm costs Lumber only since DATAFIX (11-18), so every rated Stone / Metal / Uranium card is checked
+const resCards = playable.filter(c => (c.stoneCost || c.metalCost || c.uraniumCost) && rows[c.id] && Number.isFinite(rows[c.id].winRate));
+ok(resCards.length > 0 && resCards.every(c => rows[c.id].helpers), 'Stone / Metal / Uranium cards measured with resource helpers (' + resCards.filter(c => !rows[c.id].helpers).map(c => c.id).join(', ') + ')');
 ok(!unrated.length, `every playable card power rated (${unrated.length} not: ${unrated.slice(0, 12).map(c => c.id).join(', ')}${unrated.length > 12 ? ' ...' : ''}; rate them: node tools/card_balance.js --v3 --scope=all --only=<ids>)`);
 ok(rows['farm-dog'] && rows['farm-dog'].scope !== 'extra', 'Farm Dog rated, inside the Maps 0-20 scope');
 ok(CP.v === 3 && CP.games >= 400, 'v3, 400 games a card (' + CP.games + ')');
