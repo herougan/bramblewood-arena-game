@@ -60323,7 +60323,8 @@ const SKILL_TEXT = {
   retribution: v=> `When one of your units dies, deal ${v} damage to a random enemy unit.`,
   satiety: v=> `At full Health, gains +${v} max Health every upkeep.`,
   desecrate: v=> `Its hits curse the ground: whoever stands there takes ${v} damage every upkeep. Stacks.`,
-  tide: ()=> `Flood: +1 Attack. Ebb: +1 Armor.`, // 2026-10-15: Flow is Flood now
+  tide: v=> Number(v) > 1 ? TX('ui.eng25-tide', {n: v, h: 2 * v}) : `Flood: +1 Attack. Ebb: +1 Armor.`, // TIPFIX1 (2026-11-28): Tide N reads with its N
+  _tideOld: ()=> `Flood: +1 Attack. Ebb: +1 Armor.`, // 2026-10-15: Flow is Flood now
   diurnalGrant: v=> `By day it has ${grantText(parseGrantText(v)) || 'nothing'} instead of a plain bonus.`, nocturnalGrant: v=> `At night it has ${grantText(parseGrantText(v)) || 'nothing'} instead of a plain bonus.`,
   fullMoon: v=> `The first full moon over it: +${numOr(v, 3)}/+${numOr(v, 3)} for the rest of the fight.`, fullMoonGrant: v=> `The first full moon over it: ${grantText(parseGrantText(v)) || 'nothing'} for the rest of the fight.`, swimmer: v=> `On Tide, ${swimmerBonusText({swimmer: v || true}, 'flow')}. On Ebb, +1 Armor.`, // 2026-10-15: "Swimmer - On tide, { ... }"
   remember: v=> `In your Removal Zone: at upkeep, spend ${v} Echoes to return with +${v}/+${v}.`,
@@ -60882,7 +60883,7 @@ function describeEffects(def, liveCard, opt){
       const lt = liveCard ? liveTideState(e) : null;
       // 2026-10-15 (user: "It should be Swimmer - On tide, { ... }"): a Swimmer reads as Swimmer, never as Tide.
       if(p.key==='swimmer'){ lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('swimmer')}Swimmer – ${lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide'}, ${lt.bonus}</span>` : `${ic('swimmer')}${swimmerLine(e)}`); return; }
-      lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('tide')}${lt.name} – ${lt.bonus}</span>` : `${ic('tide')}Tide — ${skillText(p, v, e)}`); return; }
+      lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('tide')}${v > 1 ? 'Tide' + valSuffix(v) + ' – ' : ''}${lt.name} – ${lt.bonus}</span>` : `${ic('tide')}Tide${skillValSuffix(p, v)} — ${skillText(p, v, e)}`); return; }
     // ENG20-1 (2026-11-02, owner 22:44: "Remember can only trigger once per card, then the skill desc becomes redded out"): a unit that came back
     // by Remember shows the line struck, with the used tag (its pip is gone from the strip, abilityBadges).
     if(p.key==='remember' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.rememberSpent){ lines.push(`<span class="sk-used" title="${escapeAttr(TX('ui.eng20-remember-used'))}">${ic('remember')}${p.label}${valSuffix(v)} — ${skillText(p, v, e)}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>`); return; } }
@@ -61269,7 +61270,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'feb271b1d1a7', BUILD_CARD_HASH = 'be14bab1add7cecd27788bd21fc2fa73b0924d95f6463a299e51872b3622b1c6';
+const BUILD_ID = 'da7919199808', BUILD_CARD_HASH = 'be14bab1add7cecd27788bd21fc2fa73b0924d95f6463a299e51872b3622b1c6';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed

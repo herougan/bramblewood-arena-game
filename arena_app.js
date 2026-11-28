@@ -3372,7 +3372,8 @@ const SKILL_TEXT = {
   retribution: v=> `When one of your units dies, deal ${v} damage to a random enemy unit.`,
   satiety: v=> `At full Health, gains +${v} max Health every upkeep.`,
   desecrate: v=> `Its hits curse the ground: whoever stands there takes ${v} damage every upkeep. Stacks.`,
-  tide: ()=> `Flood: +1 Attack. Ebb: +1 Armor.`, // 2026-10-15: Flow is Flood now
+  tide: v=> Number(v) > 1 ? TX('ui.eng25-tide', {n: v, h: 2 * v}) : `Flood: +1 Attack. Ebb: +1 Armor.`, // TIPFIX1 (2026-11-28): Tide N reads with its N
+  _tideOld: ()=> `Flood: +1 Attack. Ebb: +1 Armor.`, // 2026-10-15: Flow is Flood now
   diurnalGrant: v=> `By day it has ${grantText(parseGrantText(v)) || 'nothing'} instead of a plain bonus.`, nocturnalGrant: v=> `At night it has ${grantText(parseGrantText(v)) || 'nothing'} instead of a plain bonus.`,
   fullMoon: v=> `The first full moon over it: +${numOr(v, 3)}/+${numOr(v, 3)} for the rest of the fight.`, fullMoonGrant: v=> `The first full moon over it: ${grantText(parseGrantText(v)) || 'nothing'} for the rest of the fight.`, swimmer: v=> `On Tide, ${swimmerBonusText({swimmer: v || true}, 'flow')}. On Ebb, +1 Armor.`, // 2026-10-15: "Swimmer - On tide, { ... }"
   remember: v=> `In your Removal Zone: at upkeep, spend ${v} Echoes to return with +${v}/+${v}.`,
@@ -3931,7 +3932,7 @@ function describeEffects(def, liveCard, opt){
       const lt = liveCard ? liveTideState(e) : null;
       // 2026-10-15 (user: "It should be Swimmer - On tide, { ... }"): a Swimmer reads as Swimmer, never as Tide.
       if(p.key==='swimmer'){ lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('swimmer')}Swimmer – ${lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide'}, ${lt.bonus}</span>` : `${ic('swimmer')}${swimmerLine(e)}`); return; }
-      lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('tide')}${lt.name} – ${lt.bonus}</span>` : `${ic('tide')}Tide — ${skillText(p, v, e)}`); return; }
+      lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('tide')}${v > 1 ? 'Tide' + valSuffix(v) + ' – ' : ''}${lt.name} – ${lt.bonus}</span>` : `${ic('tide')}Tide${skillValSuffix(p, v)} — ${skillText(p, v, e)}`); return; }
     // ENG20-1 (2026-11-02, owner 22:44: "Remember can only trigger once per card, then the skill desc becomes redded out"): a unit that came back
     // by Remember shows the line struck, with the used tag (its pip is gone from the strip, abilityBadges).
     if(p.key==='remember' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.rememberSpent){ lines.push(`<span class="sk-used" title="${escapeAttr(TX('ui.eng20-remember-used'))}">${ic('remember')}${p.label}${valSuffix(v)} — ${skillText(p, v, e)}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>`); return; } }
