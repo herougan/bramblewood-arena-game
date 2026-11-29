@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-29 Package HUB8 (master hub: effects docs follow the game; trigger effects sit with their skill)
+- **Dynamic:** the hub build remakes `docs/effects-cards-0-20.md` and `docs/effects-0-20.md` from the built game whenever `index.html` is newer than a doc or a doc's stamp "(build <id>)" differs from `version.json` (`tools/hub/build.py` `refresh_effects_docs`, called by `build_hub.py`; ~20 s when stale, two stat calls when not). No Chromium: the last docs stay, one warning.
+- **Families** (`tools/hub/effects_groups.js` `familiesOf`, from the game's own action / skill keys and names plus a short table): a trigger action folds into its skill family (Nurse → Nursing, ⬆️ / ⚔️ Draw → Draw, Lumber gains → Delivery, Grant Shield → Shield, Stun, Poison, Missile → Skyfall, Arrow, Rend ...); ⬆️ / 💀 Rend skills are Rend forms; Embrittle sits with Fragile. Section 1 shows "Delivery ⬆️" rows under Delivery; pairs and combos read "Shield + ⬆️"; section 3 keeps every trigger effect with a Family column; the by-list view puts forms under their skill. Actions with no family (Deal damage, Magnet, Forge Weapon ...) stay in Trigger effects.
+- Test `tests/hub8-2026-11-29.js`.
+
 ## 2026-11-29 Package HUBFIX8 (master hub: nested sections open)
 - Hub: clicking a sub-section (### under a ##) closed its parent, so it looked like the focus reset. The Expand / Collapse all handler matched any `[data-hx]`, and every folded body carries that attribute; it now matches the buttons only. `tests/hubfold1-2026-11-29.js` opens a nested section at 1366 and 390.
 

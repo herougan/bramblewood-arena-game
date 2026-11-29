@@ -14,7 +14,7 @@ Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effe
     .guide-src/ for them, their rendered pages come from tools/hub/guide-snapshot.html (committed, refreshed with --refresh-guide);
 (3) the check: index.html under 15.0 MB (served over http, because the page fetches lazy/ and search-index.json), file count under the artifact cap, every tab renders text and throws no page error.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
-import functools, glob, http.server, os, re, socketserver, subprocess, sys, tempfile, threading
+import functools, glob, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, '.hub'); INDEX = os.path.join(OUT, 'index.html')
@@ -67,6 +67,39 @@ def refresh_guide(published):
     miss = [k for k in oc if k not in have]
     open(SNAP, 'w', encoding='utf-8').write(''.join(old[oc[k][0]:oc[k][1]] for k in miss))
     print('guide snapshot saved:', [k[4:] for k in miss], os.path.getsize(SNAP), 'bytes')
+
+# 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
+# (the 🧩 Effects tab) are remade from the built game whenever index.html is newer than a doc or a doc's stamp "(build <id>)" is not version.json's build id.
+# build_hub.py calls refresh_effects_docs() before it reads them. Nothing changed: two stat calls and two short reads. No Chromium: the last docs stay, one warning.
+FX_DOCS = [('effects-cards-0-20.md', 'effects_cards_0_20.js'), ('effects-0-20.md', 'effects_0_20.js')]
+def effects_docs_stale(root=ROOT):
+    """Why the effects docs are out of date ([] = fresh, or no built game to read)."""
+    idx = os.path.join(root, 'index.html')
+    if not os.path.exists(idx): return []
+    try: bid = json.load(open(os.path.join(root, 'version.json'), encoding='utf-8')).get('build', '')
+    except Exception: bid = ''
+    why = []
+    for doc, _ in FX_DOCS:
+        p = os.path.join(root, 'docs', doc)
+        if not os.path.exists(p): why.append(doc + ' missing'); continue
+        if os.path.getmtime(idx) > os.path.getmtime(p): why.append('index.html is newer than ' + doc)
+        m = re.search(r'from the built game \(build ([^)]*)\)', open(p, encoding='utf-8').read(2000))
+        if bid and (not m or m.group(1) != bid): why.append(f'{doc} is from build {m.group(1) if m else "?"}, the game is {bid}')
+    return why
+
+def refresh_effects_docs(root=ROOT):
+    """Regenerate the effects docs if stale: 'fresh', 'regenerated' or 'kept' (a generator failed, e.g. no Chromium: the last docs stay)."""
+    why = effects_docs_stale(root)
+    if not why: print('effects docs: up to date'); return 'fresh'
+    gens = [os.path.join(root, 'tools', 'hub', g) for _, g in FX_DOCS]
+    try:
+        ps = [subprocess.Popen(['node', g], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for g in gens]  # both at once: ~5 s
+        res = [(pr.communicate(timeout=300), pr.returncode) for pr in ps]
+        err = [(o[1] or o[0]).strip().splitlines() for o, rc in res if rc]
+    except Exception as e: err = [[str(e)]]
+    if err:
+        print('WARNING: effects docs not regenerated, the last ones stay (' + why[0] + '): ' + ((err[0] or ['?'])[-1])[:200]); return 'kept'
+    print('effects docs: regenerated (' + why[0] + ')'); return 'regenerated'
 
 LAB_BUILD = os.path.join(ROOT, 'tools', 'effects-lab', 'build.py')
 def build_lab():

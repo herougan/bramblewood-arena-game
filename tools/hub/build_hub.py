@@ -249,6 +249,10 @@ if os.path.exists(_feel_path):
 # every combo used, triggers, every pair used: node tools/hub/effects_cards_0_20.js) and by list (what each effect does and where it first
 # shows: node tools/hub/effects_0_20.js, moved here from Design).
 # 2026-11-27 (owner 09:59: "collapase the \"Map Skill Table\" artefact into the master hub"): the map skill table moves here from Design (the separate artifact now points here)
+# 2026-11-29 (HUB8, owner 17:31: "can we make it dynamic - reacting to our updates?"): remake the two generated docs first when the built game is newer (build.py)
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'hub'))
+import build as _HUBBUILD
+_HUBBUILD.refresh_effects_docs(ROOT)
 _FX = [('By card: symbols, combos, pairs', 'effects-cards-0-20.md'), ('By list: what each does, where it starts', 'effects-0-20.md'), ('Map skill table: New! skills per map', 'map-skill-table.md')]
 _FX = [(t, f) for t, f in _FX if os.path.exists(os.path.join(ROOT, 'docs', f))]
 fx_html = ('<div class="doc guide wide"><h1>Effects on Maps 0-20</h1>'
