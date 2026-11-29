@@ -7,6 +7,12 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 - **Families** (`tools/hub/effects_groups.js` `familiesOf`, from the game's own action / skill keys and names plus a short table): a trigger action folds into its skill family (Nurse → Nursing, ⬆️ / ⚔️ Draw → Draw, Lumber gains → Delivery, Grant Shield → Shield, Stun, Poison, Missile → Skyfall, Arrow, Rend ...); ⬆️ / 💀 Rend skills are Rend forms; Embrittle sits with Fragile. Section 1 shows "Delivery ⬆️" rows under Delivery; pairs and combos read "Shield + ⬆️"; section 3 keeps every trigger effect with a Family column; the by-list view puts forms under their skill. Actions with no family (Deal damage, Magnet, Forge Weapon ...) stay in Trigger effects.
 - Test `tests/hub8-2026-11-29.js`.
 
+## 2026-11-29 Package VFX4 (boss looks, one a family)
+- **Every boss arrives with a crown:** a pixel crown drops onto the enemy bramble with a stomp ring and dust (bigger, two rings for the world / campaign / raid bosses); new cue `crownClang`.
+- **Four families by fight key (Maps 0-20, `FX.V.bossFamily`):** Cage (8 fights, e.g. 5-A-4 Grove Warden, 12-7 Briar Queen), Bones (7, e.g. 17-A-4 Hollow King, 20-A-3 Lich's Kiln), Mage (7, e.g. 9-7 Kelp Witch, 7-A-5 Mycelium Mind), Sea (18, e.g. 4-5 Drowned Colossus, 10-9 Orca Vanguard King). Their big look follows the crown; an elite of a family gets it at Effects Low.
+- **When the boss acts** (its gimmick, or its leader landing): `cageSnap`, `boneRattle`, `mageSigil` (new cue `sigilChime`), `seaSwell`. Effects Low smaller; nothing at None / reduced motion.
+- Files: `bramblewood-fx-v.js` section 7, `arena_app.js` (bossArrive / eliteEntrance hooks, the gimmick through fxBatchVfx); Lab `manifest/vfx4.js`; 5 inventory rows; catalogue; design `docs/design/vfx1-2026-11-27.md`; GIFs `docs/screens/vfx4/`; test `tests/vfx4-2026-11-29.js`.
+
 ## 2026-11-29 Package HUBFIX8 (master hub: nested sections open)
 - Hub: clicking a sub-section (### under a ##) closed its parent, so it looked like the focus reset. The Expand / Collapse all handler matched any `[data-hx]`, and every folded body carries that attribute; it now matches the buttons only. `tests/hubfold1-2026-11-29.js` opens a nested section at 1366 and 390.
 

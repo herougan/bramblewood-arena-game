@@ -8874,8 +8874,8 @@
   "area": "summon-spawn",
   "name": "Boss entrance",
   "trigger": "versus opener closes on a boss node → bossEntrance",
-  "current": "quake + dust ring + shader shockwave + title + bossRumble; VFX1 adds the boss's own look by name (FX.V.bossKind): mage FX.V.mageCast (The Kelp Witch), sea FX.V.seaRise (The Drowned Colossus), skeleton FX.V.skeletonRise (no skeleton boss yet: Lab only)",
-  "quality": "good — VFX1",
+  "current": "quake + dust ring + shader shockwave + title + bossRumble; then (VFX4) FX.V.bossCrown, then the family's big look by fight key (FX.V.bossFamily, VFX1's name rule as fallback): cage FX.V.cageClose over the bramble, bones FX.V.skeletonRise, mage FX.V.mageCast, sea FX.V.seaRise (docs/design/vfx1-2026-11-27.md \"VFX4 boss looks\")",
+  "quality": "good — VFX1 + VFX4",
   "priority": 1,
   "themeNotes": "",
   "variantsSuggested": false,
@@ -8887,7 +8887,7 @@
   "batch": "C",
   "status": "live",
   "lab": "vfx1.js",
-  "inGameHook": "bossEntrance → fxHook bossEntrance (bramblewood-fx-v.js)",
+  "inGameHook": "bossEntrance → fxHook bossEntrance / bossArrive (bramblewood-fx-v.js)",
   "updated": "2026-11-27"
  },
  {
@@ -21691,5 +21691,105 @@
   "lab": "vfx3.js",
   "inGameHook": "renderBoard → riseUpFx (arena_app.js): an enemy undead card rising",
   "added": "2026-11-28"
+ },
+ {
+  "id": "sum-boss-crown",
+  "area": "summon-spawn",
+  "name": "Boss arrival crown",
+  "trigger": "every boss's versus opener closes (bossEntrance → fxHook bossArrive)",
+  "current": "FX.V.bossCrown: a pixel crown drops onto the enemy bramble, squashes as it lands, a stomp ring, dust, two sparks (1 s; crownClang, with bossRumble); world / campaign / raid bosses: bigger, two rings; the family's big look follows",
+  "quality": "good — VFX4",
+  "priority": 2,
+  "themeNotes": "VFX4 (FX.V section 7); owner 11-27 09:55 boss VFX.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx4.js",
+  "inGameHook": "bossEntrance → fxHook bossArrive (bramblewood-fx-v.js)",
+  "added": "2026-11-29"
+ },
+ {
+  "id": "st-boss-cage-snap",
+  "area": "status",
+  "name": "Cage boss acts",
+  "trigger": "a Cage boss's gimmick (5-A-4 rootGrip) or its leader landing (0-B-4, 6-5, 7-A-3, 12-7, 18-7, 18-A-9, 20-6)",
+  "current": "FX.V.cageSnap: two halves of bars slide shut round the unit, a padlock clicks, roots curl up (520 ms; cageSlam)",
+  "quality": "good — VFX4",
+  "priority": 3,
+  "themeNotes": "VFX4 (FX.V section 7).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx4.js",
+  "inGameHook": "onEvent bossGimmick / play (bramblewood-fx-v.js vfx4Event)",
+  "added": "2026-11-29"
+ },
+ {
+  "id": "st-boss-bone-rattle",
+  "area": "status",
+  "name": "Bones boss acts",
+  "trigger": "a Bones boss's leader landing (17-A-4, 20-A-1, 20-A-2, 20-A-3)",
+  "current": "FX.V.boneRattle: a skull pops over the unit and chatters, its eyes flash, four bones scatter (480 ms; boneClatter)",
+  "quality": "good — VFX4",
+  "priority": 3,
+  "themeNotes": "VFX4 (FX.V section 7); the arrival reuses FX.V.skeletonRise.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx4.js",
+  "inGameHook": "onEvent play (bramblewood-fx-v.js vfx4Event)",
+  "added": "2026-11-29"
+ },
+ {
+  "id": "st-boss-mage-sigil",
+  "area": "status",
+  "name": "Mage boss acts",
+  "trigger": "a Mage boss's leader landing (9-7, 7-5, 7-A-5, 14-A-4, 20-7)",
+  "current": "FX.V.mageSigil: a sigil circle of runes turns flat under the unit, motes rise (620 ms; sigilChime)",
+  "quality": "good — VFX4",
+  "priority": 3,
+  "themeNotes": "VFX4 (FX.V section 7).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx4.js",
+  "inGameHook": "onEvent play (bramblewood-fx-v.js vfx4Event)",
+  "added": "2026-11-29"
+ },
+ {
+  "id": "st-boss-sea-swell",
+  "area": "status",
+  "name": "Sea boss acts",
+  "trigger": "a Sea boss's gimmick (4-5 undertow, 2-B-4 inkCloud, 3-7 gannetDive, 2-5 shellUp) or its leader landing (10-9 and the other sea fights)",
+  "current": "FX.V.seaSwell: a swell rises under the unit and lifts it, spray flies up and falls (500 ms; tideLap)",
+  "quality": "good — VFX4",
+  "priority": 3,
+  "themeNotes": "VFX4 (FX.V section 7).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx4.js",
+  "inGameHook": "onEvent bossGimmick / play (bramblewood-fx-v.js vfx4Event)",
+  "added": "2026-11-29"
  }
 ]

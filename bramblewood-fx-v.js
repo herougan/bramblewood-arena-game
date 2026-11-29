@@ -51,6 +51,10 @@
      skins     skinAura(card, 'ember' | 'frost' | 'sparkle', {moving}): Lab only until SKINS1 (Detail card / pack reveal, never a board tile)
    2026-11-28 (package VFX3): section 6, one look a family: keenSniff [sniff], siegeBatter [siegeTone], bulwarkPalisade [constructTone],
    countUp for Lone Wolf / Throng / Plenty [countTick]; Lab: manifest/vfx3.js, GIFs docs/screens/vfx3/.
+   2026-11-29 (package VFX4): section 7, the boss families (docs/design/vfx1-2026-11-27.md "VFX4 boss looks"): bossCrown, every boss's
+   arrival [crownClang]; M.bossFamily(node) 'cage' | 'skeleton' | 'mage' | 'sea' per fight key (VFX1's bossKind as fallback), whose big look
+   (section 3) follows the crown; the small look when the boss acts (its gimmick, or its leader landing): cageSnap [cageSlam], boneRattle
+   [boneClatter], mageSigil [sigilChime], seaSwell [tideLap]. Lab: manifest/vfx4.js, GIFs docs/screens/vfx4/.
    ============================================================ */
 (function(root){
 'use strict';
@@ -219,6 +223,9 @@ Object.assign(SPRITES, {
   cardB:   {pal:{k:'#3a2a14', b:'#6a4ac4', y:'#ffd23a'}, rows:['kkkkk', 'kbbbk', 'kbybk', 'kbbbk', 'kbybk', 'kbbbk', 'kkkkk']},
 });
 SPRITES.scent = {pal:{v:'rgba(255,214,140,.95)'}, rows:SPRITES.wisp.rows};
+/* 2026-11-29 (VFX4): the art of the boss looks (section 7) */
+SPRITES.crown = {pal:{y:'#ffd23a', o:'#c98a10', w:'#fff6d0', r:'#e0301e', b:'#3f7fe0'}, rows:['w....y....w', 'y...yyy...y', 'yy.yyyyy.yy', 'yyyyyryyyyy', 'ywyyyyyyywy', 'obooorooobo', 'ooooooooooo']};
+SPRITES.mote = {pal:{c:'#9ff6ff', v:'#c99bff'}, rows:['.c.', 'cvc', '.c.']};
 
 // ---- sounds: each cue a named SoundKit method built from SoundKit.prim (tone / noise / fnoise / sweep), behind the same volume gate ----
 const CUES = {
@@ -285,6 +292,11 @@ Object.assign(CUES, {
   sniff(P){ [0, 0.13].forEach(d=> P.fnoise(0.07, 0.05, {type:'bandpass', freq:2200, freqEnd:3400, q:1.6, attack:0.01, delay:d})); P.tone(1480, 0.08, 'sine', 0.025, 0.27); },
   countTick(P, n){ n = Math.max(1, Math.min(10, n | 0 || 4)); for(let i = 0; i < n; i++) P.tone(880 + i*70, 0.025, 'square', 0.016, i*0.045);
     P.tone(1320, 0.14, 'sine', 0.03, n*0.045 + 0.02); P.tone(1760, 0.12, 'sine', 0.02, n*0.045 + 0.07); },
+});
+/* 2026-11-29 (VFX4): the crown's landing and the mage's sigil (the other boss looks keep cageSlam / boneClatter / tideLap) */
+Object.assign(CUES, {
+  crownClang(P){ P.tone(660, 0.18, 'triangle', 0.05); P.tone(990, 0.24, 'sine', 0.03, 0.02); P.fnoise(0.08, 0.06, {type:'highpass', freq:3500, attack:0.001}); },
+  sigilChime(P){ P.sweep(440, 880, 0.2, 'sine', 0.03); [1320, 1760].forEach((f, i)=> P.tone(f, 0.14, 'sine', 0.02, 0.12 + i*0.07)); },
 });
 M.CUES = Object.keys(CUES);
 function soundKit(){
@@ -516,13 +528,16 @@ M.skeletonRise = function(anchor, o){
 };
 // A mage boss: eight runes turn in a ring round the anchor, the ring tightens as it charges, then bursts outward (1.4 s)
 css('mage', `.fxv-runes{position:fixed; width:0; height:0; will-change:transform, opacity;} .fxv-runes > .fxv-px{position:absolute;}`);
+// n runes on a ring of radius R round (x, y): one layer that turns as a whole (also VFX4's mageSigil)
+const runeRing = (x, y, R, px, n)=>{ const ring = layer('fxv-runes'); Object.assign(ring.style, {left:x + 'px', top:y + 'px'});
+  for(let i = 0; i < n; i++){ const a = i/n*Math.PI*2, s = sprite('rune' + (1 + i % 4), px), e = document.createElement('i');
+    e.className = 'fxv-px'; e.style.cssText = `width:${px}px; height:${px}px; box-shadow:${s.sh}; left:${(Math.cos(a)*R - s.w/2 - px).toFixed(1)}px; top:${(Math.sin(a)*R - s.h/2 - px).toFixed(1)}px;`; ring.appendChild(e); }
+  return ring; };
 M.mageCast = function(anchor, o){
   o = o || {}; if(!anchor || RM()) return Promise.resolve(); const c = centre(tileOf(anchor)); if(!c.w) return Promise.resolve();
   const px = Math.max(3, pxFor(c.w)), sp = speedOf(o), R = Math.max(c.w, c.h)*.62, ps = [];
   snd('runeHum');
-  const ring = layer('fxv-runes'); Object.assign(ring.style, {left:c.x + 'px', top:c.y + 'px'});
-  for(let i = 0; i < 8; i++){ const a = i/8*Math.PI*2, s = sprite('rune' + (1 + i % 4), px), e = document.createElement('i');
-    e.className = 'fxv-px'; e.style.cssText = `width:${px}px; height:${px}px; box-shadow:${s.sh}; left:${(Math.cos(a)*R - s.w/2 - px).toFixed(1)}px; top:${(Math.sin(a)*R - s.h/2 - px).toFixed(1)}px;`; ring.appendChild(e); }
+  const ring = runeRing(c.x, c.y, R, px, 8);
   ps.push(play(ring, [{transform:'rotate(0deg) scale(.3)', opacity:0}, {transform:'rotate(90deg) scale(1)', opacity:1, offset:.25}, {transform:'rotate(300deg) scale(.55)', opacity:1, offset:.7},
     {transform:'rotate(330deg) scale(1.9)', opacity:0}], 1400/sp, {ease:steps(18)}));
   const orb = pix('orb', c.x, c.y, px + 1);
@@ -554,7 +569,13 @@ const BONE = /\b(bone|skelet|ossu|lich|ghoul|grave|crypt|undead|wraith|revenant|
   SEA = /\b(drown|tide|sea|kelp|reef|abyss|kraken|leviathan|whale|orca|squid|octop|coral|goliath|ocean|brine)/i;
 M.bossKind = function(o){ if(!o) return null; const t = [o.name, o.id, o.icon].filter(Boolean).join(' ');
   return BONE.test(t) ? 'skeleton' : MAGE.test(t) ? 'mage' : SEA.test(t) ? 'sea' : null; };
+// 2026-11-29 (VFX4): the family of a Maps 0-20 fight by its key (docs/design/vfx1-2026-11-27.md "VFX4 boss looks"), else by name
+const FAMILY = {cage:'0-B-4 5-A-4 6-5 7-A-3 12-7 18-7 18-A-9 20-6', skeleton:'8-7 11-R 13-J 17-A-4 20-A-1 20-A-2 20-A-3', mage:'4-H 7-5 7-A-5 9-7 14-A-4 14-H 20-7',
+  sea:'2-5 2-B-3 2-B-4 3-7 4-3 4-4 4-5 9-5 9-6 10-6 10-7 10-8 10-9 10-A-4 10-A-5 10-B-2 10-B-3 10-H'}, FAM_OF = new Map();
+Object.keys(FAMILY).forEach(f=> FAMILY[f].split(' ').forEach(k=> FAM_OF.set(k, f)));
+M.bossFamily = function(node){ return node ? FAM_OF.get(node.key || node.nodeId) || M.bossKind(node) : null; };
 M.bossLook = function(kind, o){ o = o || {}; const castle = (()=>{ try{ return typeof hqTileEl === 'function' ? hqTileEl('B') : null; }catch(e){ return null; } })(), bf = document.getElementById('battlefieldEl');
+  if(kind === 'cage') return M.cageClose(castle || bf, o); // VFX4
   if(kind === 'skeleton') return M.skeletonRise(castle || bf, o); if(kind === 'mage') return M.mageCast(castle || bf, o); if(kind === 'sea') return M.seaRise(bf, o); return Promise.resolve(); };
 
 // =====================================================================================================================
@@ -850,6 +871,76 @@ const keenHit = (ev, defs, m)=>{ if(ev.type !== 'hit' || ev.friendly || ev.targe
   if(!af.keenSense || tf.flying) return false; const r = rulesOf(m), f = fieldOf(m);
   return !!(tf.evasive || (r.dark && !af.darksight) || r.fog || r.misty || f === 'fog' || r.sandstorm === 'blind'); };
 
+// =====================================================================================================================
+// 7. VFX4 (2026-11-29): boss looks (docs/design/vfx1-2026-11-27.md "VFX4 boss looks"). The crown is every boss's arrival, the family's
+//    big look (section 3) follows it; the small looks play when the boss acts. Same rules as above; Effects Low: the minimal version.
+// =====================================================================================================================
+// Every boss: a pixel crown drops onto the bramble and lands with a squash, a stomp ring, dust, two sparks; o.big (world / campaign / raid
+// bosses) a bigger crown and a second ring (1 s)
+M.bossCrown = function(anchor, o){
+  o = o || {}; const c = begin(anchor); if(!c) return NONE(); const sp = speedOf(o), big = !!o.big, px = Math.max(3, pxFor(c.w) + (big ? 2 : 1)), ps = [], top = c.r.top + sprite('crown', px).h*.5 + 4;
+  later(()=> snd('crownClang'), 360/sp);
+  ps.push(fly('crown', c.x, top, px, [{transform:`translateY(${-c.h*.9}px)`, opacity:0}, {transform:`translateY(${-c.h*.9}px)`, opacity:1, offset:.1}, {transform:'translateY(0) scale(1.15, .8)', opacity:1, offset:.38},
+    {transform:'translateY(-6px) scale(.95, 1.08)', opacity:1, offset:.48}, {transform:'translateY(0) scale(1)', opacity:1, offset:.58}, {transform:'translateY(0) scale(1)', opacity:1, offset:.88}, {transform:'translateY(-4px) scale(1)', opacity:0}], 1000/sp, {ease:steps(14)}));
+  if(!lowOf(o)){
+    (big ? [0, 1] : [0]).forEach(i=> ps.push(fly('ringY', c.x, c.y, px, [{transform:'scale(.4)', opacity:0}, {transform:'scale(.5)', opacity:1, offset:.1}, {transform:`scale(${3 + i*1.5})`, opacity:0}], 520/sp, {ease:steps(8), delay:(380 + i*120)/sp})));
+    for(let i = 0; i < 6; i++){ const s = i % 2 ? 1 : -1; ps.push(fly('dust', c.x + s*c.w*.2, c.r.bottom - 2, px - 1, [{transform:'translate(0,0) scale(.6)', opacity:.9}, {transform:`translate(${s*c.w*(.3 + i*.07)}px, ${-c.h*.08}px) scale(1.4)`, opacity:0}], 420/sp, {ease:steps(5), delay:380/sp})); }
+    [-1, 1].forEach(s=> ps.push(fly('spark', c.x + s*sprite('crown', px).w*.6, top - px*2, px, POP(.3, -6), 300/sp, {ease:steps(4), delay:420/sp})));
+  }
+  return all(ps);
+};
+// Cage: two halves of bars slide shut round the unit, a padlock clicks, roots curl up at its foot (520 ms)
+M.cageSnap = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const sp = speedOf(o), px = pxFor(c.w), ps = [];
+  snd('cageSlam');
+  [-1, 1].forEach(s=>{ const b = layer('fxv-box fxv-bars'); Object.assign(b.style, {left:(s < 0 ? c.r.left : c.x) + 'px', top:c.r.top + 'px', width:(c.w/2) + 'px', height:c.h + 'px'});
+    ps.push(play(b, [{translate:`${s*c.w*.6}px 0`, opacity:0}, {translate:`${s*c.w*.6}px 0`, opacity:1, offset:.05}, {translate:'0 0', opacity:1, offset:.35}, {translate:`${s*3}px 0`, opacity:1, offset:.42},
+      {translate:'0 0', opacity:1, offset:.5}, {translate:'0 0', opacity:1, offset:.82}, {translate:'0 0', opacity:0}], 520/sp, {ease:steps(8)})); });
+  ps.push(fly('lock', c.x, c.y, px + 1, [{transform:'scale(0)', opacity:0}, {transform:'scale(0)', opacity:0, offset:.3}, {transform:'scale(1.3)', opacity:1, offset:.5}, {transform:'scale(1)', opacity:1, offset:.78}, {transform:'scale(1)', opacity:0}], 520/sp, {ease:steps(6)}));
+  if(!lowOf(o)) [-1, 1].forEach(s=> ps.push(fly('vine', c.x + s*c.w*.3, c.r.bottom - sprite('vine', px).h*.5, px, [{transform:'scaleY(0)', opacity:1}, {transform:'scaleY(1)', opacity:1, offset:.5}, {transform:'scaleY(1)', opacity:0}],
+    420/sp, {ease:steps(5), delay:120/sp, extra: s > 0 ? 'scale:-1 1;' : ''})));
+  return all(ps);
+};
+// Bones: a skull pops over the unit and chatters, its eyes flash, four bones scatter (480 ms)
+M.boneRattle = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const sp = speedOf(o), px = pxFor(c.w) + 1, ps = [], y = c.r.top + c.h*.28;
+  snd('boneClatter');
+  ps.push(fly('skull', c.x, y, px, [{transform:'translateY(12px) scale(.4)', opacity:0}, {transform:'translateY(0) scale(1.1)', opacity:1, offset:.25}, {transform:'rotate(-8deg)', opacity:1, offset:.38},
+    {transform:'rotate(8deg)', opacity:1, offset:.5}, {transform:'rotate(0deg)', opacity:1, offset:.62}, {transform:'rotate(0deg)', opacity:1, offset:.92}, {transform:'translateY(-8px)', opacity:0}], 480/sp, {ease:steps(8)}));
+  ps.push(fly('eyes', c.x, y - sprite('skull', px).h*.5 + 3.5*px, px, [{opacity:0}, {opacity:0, offset:.62}, {opacity:1, offset:.66}, {opacity:.3, offset:.76}, {opacity:1, offset:.84}, {opacity:0}], 480/sp, {ease:steps(8)}));
+  if(!lowOf(o)) [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy], i)=> ps.push(fly('bone', c.x, c.y, px - 1, [{transform:'translate(0,0) rotate(0deg) scale(.5)', opacity:0},
+    {transform:`translate(${sx*c.w*.2}px, ${sy*c.h*.12}px) rotate(${sx*90}deg) scale(1)`, opacity:1, offset:.3}, {transform:`translate(${sx*c.w*.55}px, ${sy*c.h*.3 + 10}px) rotate(${sx*240}deg) scale(1)`, opacity:0}],
+    420/sp, {ease:steps(7), delay:(40 + i*25)/sp})));
+  return all(ps);
+};
+// Mage: a sigil circle of runes turns flat under the unit's feet and motes rise from it (620 ms)
+M.mageSigil = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const sp = speedOf(o), px = pxFor(c.w), ps = [], R = c.w*.5, fy = c.r.bottom - c.h*.12;
+  snd('sigilChime');
+  ps.push(play(runeRing(c.x, fy, R, px, lowOf(o) ? 4 : 8), [{transform:'scale(.3, .12) rotate(0deg)', opacity:0}, {transform:'scale(1, .38) rotate(60deg)', opacity:1, offset:.3},
+    {transform:'scale(1, .38) rotate(160deg)', opacity:1, offset:.8}, {transform:'scale(1.3, .5) rotate(200deg)', opacity:0}], 620/sp, {ease:steps(12)}));
+  if(!lowOf(o)) for(let i = 0; i < 6; i++){ const a = i/6*Math.PI*2, x = c.x + Math.cos(a)*R*.8, y = fy + Math.sin(a)*R*.3;
+    ps.push(fly('mote', x, y, px, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${-c.h*.2}px) scale(1)`, opacity:1, offset:.4}, {transform:`translateY(${-c.h*(.5 + (i % 3)*.1)}px) scale(.6)`, opacity:0}],
+      520/sp, {ease:steps(8), delay:(120 + i*40)/sp})); }
+  return all(ps);
+};
+// Sea: a swell rises under the unit and lifts it, spray flies up and falls (500 ms)
+M.seaSwell = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const sp = speedOf(o), px = pxFor(c.w) + 1, ps = [], foot = c.r.bottom - 4, lo = lowOf(o);
+  snd('tideLap');
+  nudge(target, [{translate:'0 0'}, {translate:`0 ${-c.h*.06}px`, offset:.4}, {translate:`0 ${c.h*.02}px`, offset:.7}, {translate:'0 0'}], 460/sp, 60/sp);
+  (lo ? [0] : [-1, 0, 1]).forEach((k, i)=> ps.push(fly('wave', c.x + k*c.w*.32, foot, px, [{transform:'translateY(6px) scale(.6, 0)', opacity:0}, {transform:`translateY(${-c.h*.1}px) scale(1, 1.2)`, opacity:1, offset:.4},
+    {transform:`translateY(${-c.h*.06}px) scale(1.1, 1)`, opacity:1, offset:.7}, {transform:'translateY(8px) scale(1.2, .3)', opacity:0}], 480/sp, {ease:steps(8), delay:(i*50)/sp})));
+  if(!lo) for(let i = 0; i < 6; i++){ const dx = (i - 2.5)*c.w*.14, up = c.h*(.3 + (i % 3)*.08);
+    ps.push(fly('sweat', c.x + dx*.4, foot - c.h*.1, px - 1, [{transform:'translate(0,0)', opacity:0}, {transform:`translate(${(dx*.6).toFixed(1)}px, ${-up}px)`, opacity:1, offset:.45}, {transform:`translate(${dx.toFixed(1)}px, ${-up*.4}px)`, opacity:0}],
+      460/sp, {ease:steps(8), delay:(140 + i*20)/sp})); }
+  return all(ps);
+};
+const SMALL = {cage:'cageSnap', skeleton:'boneRattle', mage:'mageSigil', sea:'seaSwell'};
+M.bossAct = function(family, target, o){ const f = SMALL[family]; return f && target ? M[f](target, o) : NONE(); };
+// the fight's node (with its leaders) from matchState.conquestNode
+const fightNode = m=>{ const c = m && m.conquestNode; if(!c) return null; try{ const f = typeof findConquestNode === 'function' ? findConquestNode(c.mapId, c.nodeId) : null; return f ? f.node : c; }catch(e){ return c; } };
+
 // Which events FX.V draws a look of its own for, at the level now: the game's shared look for them steps aside (the trigger badge, Bind's
 // vines, the spawn portal, the shared drip, SkillFX.lightning, FX.A's chevrons and paw prints, FX.B's mould). False under reduced motion /
 // Effects None, so the shared look (or none) stays there.
@@ -948,10 +1039,20 @@ function loneSync(root, env){ const m = env.match; if(!m || !root || !root.query
     const uid = card.getAttribute('data-uid'), live = typeof eqLiveUnit === 'function' ? (eqLiveUnit(m, Number(uid)) || eqLiveUnit(m, uid)) : null, rc = (m.resolving && m.replayCards && m.replayCards[uid]) || live || (m.replayCards && m.replayCards[uid]);
     if(!rc) return; const a = Math.max(1, Number(Array.isArray(lw) ? lw[0] : lw) || 1), v = Math.round((rc.packBonus || 0)/a), was = seen.get(uid); seen.set(uid, v); if(v > (was || 0)) ups.push([card, v]); });
   if(ups.length) later(()=> ups.slice(0, 3).forEach(([c, n])=>{ if(c.isConnected){ snd('countTick', n); M.countUp(c, {kind:'loneWolf', n, level:env.level}); } }), 0); }
+// 2026-11-29 (VFX4): a family boss acts: its gimmick on the unit it touches (Shell Up on its bramble; the bramble's own losses play none),
+// or, in a family fight with no gimmick, its leader / showcase card landing on the boss's side (once a unit)
+function vfx4Event(ev, env, o){
+  const T = ev.type; if(T !== 'bossGimmick' && T !== 'play') return; const m = env.match, node = fightNode(m), fam = M.bossFamily(node); if(!fam) return;
+  if(T === 'bossGimmick'){ const t = ev.hq ? (ev.shield ? hq(ev.side) : null) : env.el(ev.uid); if(t) tick(()=> M.bossAct(fam, t, o)); return; }
+  const n = node || {}, lead = (n.leaders || []).concat(n.showcase || []);
+  if(isMine(ev.side) || (n.rules && n.rules.bossGimmick) || !lead.includes(ev.defId)) return;
+  const s = memo(m), seen = s.lead || (s.lead = new Set()); if(seen.has(ev.uid)) return; seen.add(ev.uid);
+  env.at(300, ()=>{ const t = env.el(ev.uid); if(t && t.isConnected) M.bossAct(fam, t, o); });
+}
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
@@ -993,7 +1094,11 @@ function tokenSync(root, env){ const m = env.match; if(!m || !root || !root.quer
   if(ticks.length) later(()=>{ snd('tokenTock'); ticks.slice(0, 6).forEach(b=>{ if(b.isConnected) M.tokenTick(b, {level:env.level}); }); }, 0); }
 M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); };
 // bossEntrance (arena_app.js) as a boss's versus opener closes; the raid's opener (startRaidFullBattle) for a raid part
-M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossKind(node); if(k) later(()=> M.bossLook(k, {level:env.level}), 300); };
+// 2026-11-29 (VFX4): the family by fight key (bossFamily), after the crown has landed (bossArrive below)
+M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level:env.level}), 750); };
+// 2026-11-29 (VFX4): every boss's arrival (bossEntrance in arena_app.js); an elite of a family gets the family's look at Effects Low
+M.hooks.bossArrive = (node, lair, env)=>{ M.bossCrown(hq('B'), {level:env.level, big: !!lair || /world|final|raid|mega/.test((node && node.kind) || '')}); };
+M.hooks.eliteEntrance = (node, env)=>{ const k = node && FAM_OF.get(node.key); if(k) M.bossLook(k, {level:'low'}); };
 M.hooks.raidEntrance = (def, env)=>{ let k = M.bossKind(def);
   if(!k) try{ if(typeof raidGroundOf === 'function' && typeof matchState !== 'undefined' && raidGroundOf(matchState) === 'mabyss') k = 'sea'; }catch(e){}
   if(k) M.bossLook(k, {level:env.level}); };

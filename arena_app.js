@@ -34515,6 +34515,7 @@ function bossEntrance(node, lair){
     : `<span class="bt-kicker">${escapeHtml((KIND_LABEL[node.kind]||'Boss').replace(/^\S+\s/, ''))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${escapeHtml(node.name)}</span>`;
   (bf || document.body).appendChild(card); setTimeout(()=> card.remove(), lair ? 3500 : 1900); // FLAIR1 (2026-10-28): the lair's card stays up longer
   try{ fxHook('bossEntrance', node, lair); }catch(e){} /* 2026-11-27 (VFX1): a sea, mage or skeleton boss's own look (FX.V.hooks.bossEntrance) */
+  try{ fxHook('bossArrive', node, lair); }catch(e){} // 2026-11-29 (VFX4): every boss's crown (FX.V.hooks.bossArrive)
   if(reduce || !hasGsap() || !fxAtLeast('med')) return;
   if(bf){ gsap.fromTo(bf, {x:0, y:0}, {keyframes:[{x:-7, y:3}, {x:6, y:-2}, {x:-4, y:2}, {x:3, y:-1}, {x:0, y:0}], duration:.55, ease:'none', clearProps:'x,y'}); }
   const castle = hqTileEl('B'); if(castle){
@@ -36385,7 +36386,7 @@ function showVersusOpener(map, node, myChar, enemyChar){
   // a quick retry of the same rival gets a shorter beat
   const repeat = ui14OpenerHold.repeat; // UI14: ui14OpenerHold (above) keeps the quick-retry memory and the hold
   let gone = false;
-  const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss) setTimeout(()=> bossEntrance(node, lair), 360); };
+  const close = ()=>{ if(gone) return; gone = true; el.classList.add('is-leaving'); setTimeout(()=> el.remove(), 380); if(isBoss) setTimeout(()=> bossEntrance(node, lair), 360); else if(isElite) setTimeout(()=>{ try{ fxHook('eliteEntrance', node); }catch(e){} }, 360); }; // 2026-11-29 (VFX4): an elite's family look
   el.addEventListener('click', close);
   setTimeout(close, hold);
   try{ if(isBoss){ if(SoundKit.bossSting) SoundKit.bossSting(); else if(SoundKit.castleCollapse) SoundKit.castleCollapse(); } else if(SoundKit.pitchChime) SoundKit.pitchChime(); }catch(e){} // VIS3 (2026-10-26, V5): a boss opens on its sting
@@ -54492,6 +54493,7 @@ function bossGimmickVfx(ev){
   const m = matchState; if(!m || !ev) return; const g = bossGimmickDefOf(ev.gimmick); if(!g) return;
   if(!(m.fxLib) && markFieldRow(bossGimmickRowKey(ev.gimmick))){ const p = document.getElementById('fieldCondCard'); if(p){ p.classList.add('has-new'); try{ fxHook('fieldReveal', p); }catch(e){} } }
   envCardsFire([ev], m);
+  fxBatchVfx(ev); // 2026-11-29 (VFX4): a family boss's small look (FX.V); fxBatchVfx catches per batch
   if(ev.hq){ const side = ev.side, hq = hqTileEl(side); if(m.displayHqShield && m.displayHqShield[side] != null) m.displayHqShield[side] = Math.max(0, m.displayHqShield[side] + (ev.shield || 0) - (ev.shieldLost || 0));
     try{ castleShieldSync(side); }catch(e){} if(hq) try{ floatText(hq, g.icon + ' ' + (ev.shield ? '+' + ev.shield : '−' + (ev.shieldLost || 0)) + '🛡️', ev.shield ? 'buff' : 'debuff'); }catch(e){} return; }
   if(ev.nap){ (ev.uids || []).forEach(u=>{ const rc = m.replayCards && m.replayCards[u]; if(rc) rc.asleep = Math.max(rc.asleep || 0, 1); const el = boardCardEl(u); if(el) try{ floatText(el, '💤', 'debuff'); updateCardStatusDisplay(u); }catch(e){} }); return; }
