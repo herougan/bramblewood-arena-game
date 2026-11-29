@@ -4,6 +4,34 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30
+- Four of your pairs need no engine work: strong Diurnal + Twin Strike, Draw on kill, grow each round, an Armor-granting fortifier. They suit a basic Maps 0-20 as redesigns.
+  - a) Those four on Maps 0-20, the rest to expansions
+  - b) Also Inspire all (small engine item)
+  - c) All to expansions
+- **Default:** a
+
+**COMBO2-2. Attack again with Reckless** · Decide · Engine · asked 2026-11-30
+- Buildable today: Twin Strike plus, on Ready, itself 1 Mighty and 1 Vulnerable (deal double, take double until an upkeep). x2 tokens stay off Maps 0-20.
+  - a) From those parts, expansions only
+  - b) A new Reckless keyword
+  - c) Nothing beyond Twin Strike
+- **Default:** a
+
+**COMBO2-3. Counter gaps on Maps 0-20** · Decide · Cards · asked 2026-11-30
+- No counter on Maps 0-20 for Shield, healing, Lumber, or Flying's hard counter. Dogfighter is built and waits for Map 3.
+  - a) Dogfighter on Map 3 only
+  - b) Also a new Wound skill (no healing for N rounds)
+  - c) Leave the gaps for expansions
+- **Default:** a
+
+**COMBO2-4. Re-pounce on move** · Decide · Cards · asked 2026-11-30
+- Built parts make it: Restless (moves toward a foe each round) plus On Move: hit the unit facing it.
+  - a) One expansion card from those parts
+  - b) A new rule: moving re-arms Pounce
+  - c) Not now
+- **Default:** a
+
 **MAPTHEME1-1. Biomes on Maps 0-20** · Decide · Content · asked 2026-11-30
 - Maps 0-20 already cover the basic biomes in roughly your tiers (plains 0/12/15, river-ish 4, redwoods 13, ocean 9-10, desert 18). Only the ends feel too extreme: frozen tundra 16-17, volcanic ash 19-20. Retheming them as frigid and hot changes names, art and fields only, not map order or lists.
   - a) Keep the order; retheme 16-17 frigid, 19-20 hot; true ice, volcano and an icy cavern go to Maps 21+
