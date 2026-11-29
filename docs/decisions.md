@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**MAPTHEME1-1. Biomes on Maps 0-20** · Decide · Content · asked 2026-11-30
+- Maps 0-20 already cover the basic biomes in roughly your tiers (plains 0/12/15, river-ish 4, redwoods 13, ocean 9-10, desert 18). Only the ends feel too extreme: frozen tundra 16-17, volcanic ash 19-20. Retheming them as frigid and hot changes names, art and fields only, not map order or lists.
+  - a) Keep the order; retheme 16-17 frigid, 19-20 hot; true ice, volcano and an icy cavern go to Maps 21+
+  - b) Move maps around
+  - c) Keep as is
+- **Default:** a
+
 **SKW3-1. Price the Wet shock chain** · Decide · Balance · asked 2026-11-28
 - Against Wet foes, Electricity 1 is worth 4.9 (priced 2.89; 2.5 when the foe is dry). A shock swing is worth 3.3 (priced 0).
   - a) On Tide / Rain maps (2, 4, 9, 10): +2 for Electricity and +3 for a shock swing
