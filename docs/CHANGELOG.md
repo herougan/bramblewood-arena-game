@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-29 Package HUBFIX8 (master hub: nested sections open)
+- Hub: clicking a sub-section (### under a ##) closed its parent, so it looked like the focus reset. The Expand / Collapse all handler matched any `[data-hx]`, and every folded body carries that attribute; it now matches the buttons only. `tests/hubfold1-2026-11-29.js` opens a nested section at 1366 and 390.
+
 ## 2026-11-29 Package TESTFIX16 (GitHub failures on batch-1023e, run 46149729924)
 - 63 failing on GitHub vs 55 at the 11-28 release (4059dadd2): 11 new, 52 already there. Fixed 9 of the 11, and vfx2 of the old ones. Report: `docs/tests/testfix16-2026-11-29.md`.
 - Game: ONBOARD3's Wet / Shocked / Exposed / Fragile tips take their name and text from the glossary entry (`statusTipText`; keyify found 4 English literals); TIPFIX1's Tide N title keeps the `typeof eng25TideN` guard (ui5's harness threw). Effects inventory: VFX3's 5 looks get their rows (lab-errors).

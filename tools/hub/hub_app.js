@@ -68,7 +68,7 @@
   };
   document.addEventListener('click', e=>{
     const g = e.target.closest('[data-go]'); if(g){ e.preventDefault(); e.stopPropagation(); closeCard(); hub.go(JSON.parse(g.dataset.go)); return; }
-    const hx = e.target.closest('[data-hx]'); if(hx){ const pn = hx.closest('.panel'); if(pn) pn.querySelectorAll('details').forEach(d=> d.open = hx.dataset.hx === 'open'); }
+    const hx = e.target.closest('button[data-hx]'); if(hx){ const pn = hx.closest('.panel'); if(pn) pn.querySelectorAll('details').forEach(d=> d.open = hx.dataset.hx === 'open'); }  // 2026-11-29 (HUBFIX8): button only; hxBox also stamps data-hx on folded bodies, so any click inside a section collapsed everything
   }, true);
 
   // 2026-10-28 (package HUB8, L8; owner: "In the stat budget and card check sections, let the card names be clickable, opening card detail ...
