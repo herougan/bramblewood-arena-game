@@ -3573,11 +3573,11 @@
       "acorn-chipmunk": 1,
       "apollo-butterfly": 1,
       "balloon-archer": 1,
+      "bee-forager": 1,
       "bee-sentry": 1,
       "bog-leech": 1,
       "cobalt-talon-skirmisher": 1,
       "coral-polyp-colony": 1,
-      "hedge-changeling": 1,
       "horseshoe-crab": 1,
       "ibex-rockcaller": 1,
       "meerkat-wayfarer": 4,
@@ -3602,6 +3602,11 @@
        3
       ],
       [
+       "bee-forager",
+       1,
+       3
+      ],
+      [
        "bee-sentry",
        1,
        3
@@ -3618,11 +3623,6 @@
       ],
       [
        "coral-polyp-colony",
-       1,
-       3
-      ],
-      [
-       "hedge-changeling",
        1,
        3
       ],
@@ -7203,8 +7203,8 @@
       "crocodile-ambusher": 1,
       "fleetfootd": 1,
       "harvest-mouse": 1,
-      "hedge-changeling": 1,
       "honey-bee": 1,
+      "kittiwake-flock": 1,
       "limpet-clinger": 1,
       "otter-kit": 1,
       "otter-netmender": 1,
@@ -7258,12 +7258,12 @@
        0
       ],
       [
-       "hedge-changeling",
+       "honey-bee",
        1,
        1
       ],
       [
-       "honey-bee",
+       "kittiwake-flock",
        1,
        1
       ],
@@ -8598,8 +8598,8 @@
       "bee-drone": 1,
       "gull-thief": 1,
       "harvest-mouse": 1,
-      "hedge-changeling": 1,
       "hedgerow-shrew": 2,
+      "kittiwake-flock": 1,
       "limpet-clinger": 1,
       "otter-ferryman": 1,
       "peak-condor": 1,
@@ -8635,13 +8635,13 @@
        0
       ],
       [
-       "hedge-changeling",
-       1,
+       "hedgerow-shrew",
+       2,
        1
       ],
       [
-       "hedgerow-shrew",
-       2,
+       "kittiwake-flock",
+       1,
        1
       ],
       [
@@ -8947,8 +8947,8 @@
       "fleetfootd": 4,
       "greyplume-fledgling": 1,
       "harvest-mouse": 1,
-      "hedge-changeling": 1,
       "honey-bee": 4,
+      "kittiwake-flock": 1,
       "otter-angler": 1,
       "otter-shieldback": 1,
       "oystercatcher": 1,
@@ -8984,13 +8984,13 @@
        0
       ],
       [
-       "hedge-changeling",
-       1,
+       "honey-bee",
+       4,
        1
       ],
       [
-       "honey-bee",
-       4,
+       "kittiwake-flock",
+       1,
        1
       ],
       [
@@ -10364,10 +10364,10 @@
       "duckling": 1,
       "eyrie-warden": 1,
       "greyplume-fledgling": 1,
-      "hedge-changeling": 1,
       "hedgehog-scout": 1,
       "ibex-rockcaller": 1,
       "mudflat-godwit": 1,
+      "muskrat-reedgatherer": 1,
       "nectar-sipper": 1,
       "net-thrower": 1,
       "otter-flag-bearer": 1,
@@ -10415,11 +10415,6 @@
        3
       ],
       [
-       "hedge-changeling",
-       1,
-       3
-      ],
-      [
        "hedgehog-scout",
        1,
        3
@@ -10431,6 +10426,11 @@
       ],
       [
        "mudflat-godwit",
+       1,
+       3
+      ],
+      [
+       "muskrat-reedgatherer",
        1,
        3
       ],
@@ -14040,10 +14040,10 @@
       "balloon-archer": 1,
       "chipmunk-skirmisher": 1,
       "cobalt-talon-skirmisher": 1,
+      "earthworm": 1,
       "fire-ant-raft": 1,
       "gannet-nestweaver": 1,
       "gull-thief": 1,
-      "hedge-changeling": 1,
       "honey-bee": 1,
       "leopard-slug": 1,
       "muskrat-reedgatherer": 1,
@@ -14079,6 +14079,11 @@
        1
       ],
       [
+       "earthworm",
+       1,
+       1
+      ],
+      [
        "fire-ant-raft",
        1,
        1
@@ -14090,11 +14095,6 @@
       ],
       [
        "gull-thief",
-       1,
-       1
-      ],
-      [
-       "hedge-changeling",
        1,
        1
       ],
@@ -15475,13 +15475,13 @@
       "alligator-gar": 1,
       "barrow-leech-bat": 1,
       "burrow-rabbit": 1,
+      "cinder-gecko": 1,
       "clap-net-trapper": 1,
       "conch-herald": 1,
       "crimson-wing-duelist-cadet": 1,
       "dawn-bellringer": 1,
       "fiddler-crab-swarm": 1,
       "fungus-gnat-cloud": 1,
-      "hedge-changeling": 1,
       "millipede-hauler": 1,
       "mosquito-cloud": 1,
       "mountain-hare": 1,
@@ -15514,6 +15514,11 @@
        1
       ],
       [
+       "cinder-gecko",
+       1,
+       1
+      ],
+      [
        "clap-net-trapper",
        1,
        1
@@ -15540,11 +15545,6 @@
       ],
       [
        "fungus-gnat-cloud",
-       1,
-       1
-      ],
-      [
-       "hedge-changeling",
        1,
        1
       ],
@@ -16209,9 +16209,9 @@
       "bee-drone": 1,
       "bog-leech": 1,
       "burrow-rabbit": 1,
+      "cave-olm": 1,
       "coral-current-eel": 1,
       "crocodile-ambusher": 1,
-      "hedge-changeling": 1,
       "hedgehog-scout": 1,
       "kittiwake-flock": 1,
       "marsh-mallow-hare": 1,
@@ -16241,17 +16241,17 @@
        3
       ],
       [
+       "cave-olm",
+       1,
+       3
+      ],
+      [
        "coral-current-eel",
        1,
        3
       ],
       [
        "crocodile-ambusher",
-       1,
-       3
-      ],
-      [
-       "hedge-changeling",
        1,
        3
       ],
@@ -17565,7 +17565,7 @@
      "counts": {
       "blind-cave-fish": 1,
       "conch-herald": 1,
-      "hedge-changeling": 1,
+      "mangrove-mudskipper": 1,
       "otter-ferryman": 1,
       "phoenix-mushrooms": 1,
       "puddle-skimmer": 2,
@@ -17587,7 +17587,7 @@
        1
       ],
       [
-       "hedge-changeling",
+       "mangrove-mudskipper",
        1,
        1
       ],
@@ -21769,12 +21769,12 @@
       "eagle-owl-quartermaster": 1,
       "fawn-scout": 1,
       "great-horned-owl": 1,
-      "hedge-changeling": 1,
       "hedgehog-scout": 1,
       "horseshoe-crab": 1,
       "ibex-rockcaller": 1,
       "limpet-clinger": 1,
       "quillguard": 1,
+      "sparrow-chick": 1,
       "tide-spirit": 1
      },
      "parts": [
@@ -21839,11 +21839,6 @@
        3
       ],
       [
-       "hedge-changeling",
-       1,
-       3
-      ],
-      [
        "hedgehog-scout",
        1,
        3
@@ -21865,6 +21860,11 @@
       ],
       [
        "quillguard",
+       1,
+       3
+      ],
+      [
+       "sparrow-chick",
        1,
        3
       ],
@@ -23977,7 +23977,7 @@
       "feral-tomcat": 1,
       "giant-cave-huntsman": 1,
       "greyplume-fledgling": 1,
-      "hedge-changeling": 1,
+      "hedgerow-shrew": 1,
       "house-cat": 1,
       "ibex-rockcaller": 1,
       "mountain-hare": 1,
@@ -24036,7 +24036,7 @@
        3
       ],
       [
-       "hedge-changeling",
+       "hedgerow-shrew",
        1,
        3
       ],
@@ -24482,13 +24482,12 @@
       "chipmunk-skirmisher": 1,
       "dormouse": 1,
       "fungal-colossus": 1,
-      "hedge-changeling": 1,
       "horseshoe-crab": 1,
       "lamprey": 1,
       "mangrove-monitor": 1,
       "mudpuppy": 1,
       "otter-lantern-bearer": 1,
-      "pika-hoarder": 3,
+      "pika-hoarder": 4,
       "quillguard": 1,
       "tide-spirit": 1,
       "voidfeather-scout": 1
@@ -24535,11 +24534,6 @@
        3
       ],
       [
-       "hedge-changeling",
-       1,
-       3
-      ],
-      [
        "horseshoe-crab",
        1,
        3
@@ -24566,7 +24560,7 @@
       ],
       [
        "pika-hoarder",
-       3,
+       4,
        3
       ],
       [
@@ -26828,10 +26822,9 @@
       "fishing-cat": 1,
       "ford-kingfisher": 1,
       "glass-golem": 1,
-      "hedge-changeling": 1,
       "hoopoe-herald": 2,
       "leopard-slug": 1,
-      "mosquito-cloud": 2,
+      "mosquito-cloud": 3,
       "plains-zebra": 1,
       "puddle-skimmer": 1,
       "snapstick-turtle": 1,
@@ -26884,11 +26877,6 @@
        4
       ],
       [
-       "hedge-changeling",
-       1,
-       4
-      ],
-      [
        "hoopoe-herald",
        2,
        4
@@ -26900,7 +26888,7 @@
       ],
       [
        "mosquito-cloud",
-       2,
+       3,
        4
       ],
       [
@@ -26952,10 +26940,10 @@
       "dust-hyena": 1,
       "eyrie-warden": 1,
       "fleetfootd": 4,
-      "hedge-changeling": 1,
       "hoopoe-herald": 1,
       "legate-of-rivergate": 1,
       "marula-elephant": 1,
+      "mosquito-cloud": 1,
       "riverbed-diver": 1,
       "shoal-shark": 1,
       "snow-ermine": 1,
@@ -27000,11 +26988,6 @@
        4
       ],
       [
-       "hedge-changeling",
-       1,
-       4
-      ],
-      [
        "hoopoe-herald",
        1,
        4
@@ -27016,6 +26999,11 @@
       ],
       [
        "marula-elephant",
+       1,
+       4
+      ],
+      [
+       "mosquito-cloud",
        1,
        4
       ],
@@ -27218,11 +27206,11 @@
       "acorn-chipmunk": 1,
       "amber-cicada": 1,
       "anvil-thrush": 1,
+      "camouflage-frog": 1,
       "cormorant": 1,
       "crocodile-ambusher": 1,
       "echo-matriarch": 1,
       "fishing-cat": 2,
-      "glass-changeling": 1,
       "hoopoe-herald": 1,
       "leopard-slug": 2,
       "mosquito-cloud": 2,
@@ -27250,6 +27238,11 @@
        4
       ],
       [
+       "camouflage-frog",
+       1,
+       4
+      ],
+      [
        "cormorant",
        1,
        4
@@ -27267,11 +27260,6 @@
       [
        "fishing-cat",
        2,
-       4
-      ],
-      [
-       "glass-changeling",
-       1,
        4
       ],
       [
@@ -29669,7 +29657,7 @@
       "bee-drone": 1,
       "bee-sentry": 1,
       "burrow-rabbit": 1,
-      "glass-changeling": 1,
+      "golden-eagle-diver": 1,
       "great-horned-owl": 1,
       "hedgehog-scout": 1,
       "inside-out-hedgehog": 1,
@@ -29705,7 +29693,7 @@
        3
       ],
       [
-       "glass-changeling",
+       "golden-eagle-diver",
        1,
        3
       ],
@@ -30452,7 +30440,6 @@
       "coral-polyp-colony": 1,
       "dormouse": 1,
       "grizzly-vanguard": 1,
-      "hedge-changeling": 1,
       "lantern-bearer": 1,
       "marula-elephant": 1,
       "moon-jelly": 1,
@@ -30464,6 +30451,7 @@
       "raccoon-nightcrew": 1,
       "siege-rhino": 1,
       "slow-worm": 1,
+      "snowshoe-hare": 1,
       "sparrow-chick": 1
      },
      "parts": [
@@ -30499,11 +30487,6 @@
       ],
       [
        "grizzly-vanguard",
-       1,
-       3
-      ],
-      [
-       "hedge-changeling",
        1,
        3
       ],
@@ -30559,6 +30542,11 @@
       ],
       [
        "slow-worm",
+       1,
+       3
+      ],
+      [
+       "snowshoe-hare",
        1,
        3
       ],
@@ -32450,8 +32438,8 @@
       "duckling": 1,
       "frillneck-duelist": 1,
       "guppy": 1,
-      "hedge-changeling": 1,
       "hedgehog-scout": 1,
+      "lemming-swarm": 1,
       "magma-salamander": 1,
       "mallard-marauder": 1,
       "obsidian-scorpion": 1,
@@ -32491,12 +32479,12 @@
        4
       ],
       [
-       "hedge-changeling",
+       "hedgehog-scout",
        1,
        4
       ],
       [
-       "hedgehog-scout",
+       "lemming-swarm",
        1,
        4
       ],
@@ -36665,12 +36653,12 @@
       "crimson-wing-recruit": 1,
       "dust-hyena": 1,
       "giant-cave-huntsman": 1,
-      "hedge-changeling": 1,
       "horseshoe-crab": 1,
       "ibex-rockcaller": 1,
       "mudpuppy": 1,
       "newt-doctor": 1,
       "otter-angler": 1,
+      "pinecone-sapper": 1,
       "quillguard": 1,
       "salvager-hermit-crab": 1,
       "sand-widow": 1,
@@ -36705,11 +36693,6 @@
        4
       ],
       [
-       "hedge-changeling",
-       1,
-       4
-      ],
-      [
        "horseshoe-crab",
        1,
        4
@@ -36731,6 +36714,11 @@
       ],
       [
        "otter-angler",
+       1,
+       4
+      ],
+      [
+       "pinecone-sapper",
        1,
        4
       ],
@@ -36920,7 +36908,6 @@
       "duck-paddler": 1,
       "dust-hyena": 1,
       "giant-cave-huntsman": 1,
-      "glass-changeling": 1,
       "grass-viper": 1,
       "horseshoe-crab": 1,
       "ibex-rockcaller": 1,
@@ -36930,7 +36917,8 @@
       "quillguard": 1,
       "salvager-hermit-crab": 1,
       "sergeant-bramblefox": 1,
-      "slow-worm": 1
+      "slow-worm": 1,
+      "sulfur-cinder-moth": 1
      },
      "parts": [
       [
@@ -36960,11 +36948,6 @@
       ],
       [
        "giant-cave-huntsman",
-       1,
-       4
-      ],
-      [
-       "glass-changeling",
        1,
        4
       ],
@@ -37015,6 +36998,11 @@
       ],
       [
        "slow-worm",
+       1,
+       4
+      ],
+      [
+       "sulfur-cinder-moth",
        1,
        4
       ]
@@ -38335,9 +38323,9 @@
       "armadillo-guard": 1,
       "ash-moth": 1,
       "caustic-scorpion": 1,
+      "cinder-gecko": 1,
       "echo-screecher": 1,
       "fawn-scout": 1,
-      "hedge-changeling": 1,
       "mist-net-otter": 1,
       "mouse-sapper": 1,
       "muskrat-reedgatherer": 1,
@@ -38370,17 +38358,17 @@
        4
       ],
       [
+       "cinder-gecko",
+       1,
+       4
+      ],
+      [
        "echo-screecher",
        1,
        4
       ],
       [
        "fawn-scout",
-       1,
-       4
-      ],
-      [
-       "hedge-changeling",
        1,
        4
       ],
@@ -39655,11 +39643,11 @@
       "conch-crawler": 1,
       "dust-hyena": 1,
       "giant-cave-huntsman": 1,
-      "hedge-changeling": 1,
       "hercules-beetle": 1,
       "ibex-rockcaller": 1,
       "jaguar-stalker": 1,
       "old-sturgeon": 1,
+      "pack-mule": 1,
       "quillguard": 1,
       "rivergate-drummer": 1,
       "riverstone-slinger": 1,
@@ -39706,11 +39694,6 @@
        4
       ],
       [
-       "hedge-changeling",
-       1,
-       4
-      ],
-      [
        "hercules-beetle",
        1,
        4
@@ -39727,6 +39710,11 @@
       ],
       [
        "old-sturgeon",
+       1,
+       4
+      ],
+      [
+       "pack-mule",
        1,
        4
       ],
@@ -41136,12 +41124,12 @@
       "adder-ambusher": 1,
       "bee-drone": 1,
       "birdlime-dauber": 1,
+      "brimstone-hound": 1,
       "cobalt-talon-skirmisher": 1,
       "crimson-wing-recruit": 1,
       "eagle-owl-quartermaster": 1,
       "feral-tomcat": 1,
       "garden-snail": 1,
-      "hedge-changeling": 1,
       "honey-badger-fury": 1,
       "meadow-rabbit": 1,
       "obsidian-scorpion": 1,
@@ -41175,6 +41163,11 @@
        4
       ],
       [
+       "brimstone-hound",
+       1,
+       4
+      ],
+      [
        "cobalt-talon-skirmisher",
        1,
        4
@@ -41196,11 +41189,6 @@
       ],
       [
        "garden-snail",
-       1,
-       4
-      ],
-      [
-       "hedge-changeling",
        1,
        4
       ],

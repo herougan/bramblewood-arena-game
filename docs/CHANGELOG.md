@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-30 Package CHANGE1 (owner 02:14: "Remove Changelings from 0-20")
+- **Players:** Hedge Changeling (faction pool, Shared) and Glass Changeling (Mystery Booster) can no longer be obtained; Puddle Changeling already was not. The cards stay in the data, stats unchanged (`tools/change1_2026_11_30.js`).
+- **Decks:** the 28 reference-ladder / REF5 decks that held one now hold the same-cost map-list card nearest in attack and health (not re-measured; `canonical/card-obtain-maps.json`, `REF_DECK_SETS` rebuilt). No PRO / BPRO / road / PvP deck held one.
+
 ## 2026-11-29 Package TESTFIX17 (reward-screens B4/B6 on slow CI)
 - **Test only:** the boss fight opened the Triggers lesson (`tl-what`, a pause tip) late in the fight on a slow machine, so the match sat in `_coachWait` with no Victory card (reproduced at 10x CPU throttle, 130/130 after). The test now marks the lesson seen first (`skipTriggerLesson()`) and its no-card report names the open tip (`coach`). Not the ONBOARD3 status tips (passive, never block). No game change.
 
