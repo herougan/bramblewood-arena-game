@@ -4,29 +4,29 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**SKILLDIST1-1. Skill runs for Maps 0-40** · Decide · Skills · asked 2026-11-30
-- 20 skill families, each with its run. Maps 0-20 teach about 50 plain skills (was about 100), each counter by the next run. The ⬆️ / 💀 forms, payoffs and x2 tokens start at Map 21.
-  - a) Adopt for Maps 0-40
-  - b) Maps 0-20 only
+**SKILLDIST1-1. Gentle Maps 0-20, new forms on 21-40** · Decide · Skills · asked 2026-11-30
+- Maps 0-20 introduce every family in a plain form, about 50 skills at 2-3 a map. Maps 21-40 bring the same families back as On Play, On Death, On Pitch, per-turn, conditional and aura forms, with 2-4 signature combos a run.
+  - a) Adopt
+  - b) Adopt, but more new skills on 21-40
   - c) Keep CARDMAP1's skills
 - **Default:** a
 
 **SKILLDIST1-2. Simpler skills on 53 Maps 0-20 cards** · Decide · Cards · asked 2026-11-30
-- Each card keeps its map and idea and gets a skill already taught. Where the old skill is the card's identity, it returns at Level 5. Wolf Spider Mother moves to Map 21. Stats unchanged.
+- Each card keeps its map and idea and gets a skill already taught. The skill held back returns at Level 5 or as a Maps 21-40 form. Only Wolf Spider Mother (a Special) moves, to Map 21. Stats unchanged.
   - a) All 53
   - b) Only skills two or more runs early
   - c) None
 - **Default:** a
 
-**SKILLDIST1-3. Five new skills for Maps 21-40** · Decide · Engine · asked 2026-11-30
-- Wound (no healing, Map 22), Crack (strips Shield, 26), Gnaw (the maker facing it makes less, 35), Excavate (Revive as fossils, 35), Wither (max Health off, 38). The built Plunder {Lumber} and Arson get cards.
-  - a) Build all five
-  - b) Only Wound, Crack, Gnaw
+**SKILLDIST1-3. Four new skills for Maps 21-40** · Decide · Engine · asked 2026-11-30
+- Wound (no healing, Map 22) and Crack (strips Shield, 26) fill counter gaps. Excavate (Revive as fossils, 35) and Wither (Weaken on max Health, 38) are kinds of built skills. Gnaw is dropped: the built Plunder and Arson cover Lumber.
+  - a) Build all four
+  - b) Only Wound and Crack
   - c) None
 - **Default:** a
 
 **SKILLDIST1-4. Where Evomax and fossils start** · Decide · Content · asked 2026-11-30
-- Evomax on Map 30 (Basalt Foundry, the sloth line); Hatchling stays unnamed until then. Fossils on Map 33: Relict there, Excavate on 35, the Coelacanth as Map 36's Special. Ember Tetra moves to Pack 5.
+- Evomax on Map 30 (Basalt Foundry, the sloth line); Hatchling stays unnamed until then. Fossils on Map 33: Relict there, Excavate on 35, the Coelacanth as Map 36's Special. These are the only new families on Maps 21-40.
   - a) Evomax 30, fossils 33
   - b) Both on Map 30
   - c) Fossils wait for Map 40's Relic tab
