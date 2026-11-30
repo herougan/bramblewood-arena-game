@@ -8,6 +8,11 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-01 00:21 Owner: review pack, card packs
+Verbatim: "prepare the master hub, game's card list and skirmish list for my review tomorrow morning. Also help me set the card packs as I demanded previously. Help me choose which cards are skirmish cards, which cards are from the packs, and about 10+ cards extra per pack, and such that all the first 3 packs have the same size. Map 21-40 have only 2 packs. Maybe the same size... see if its possible without going over. (should be possible since less unique cards per mission - maybe you split it by Map 21-31 = Pack 1, 32-40 = Pack 2). From henceforth till 100, each 10 maps, 1 pack. Only past 100, every 15 maps = 1 pack."
+- [ ] PACKS2: Maps 0-20: 3 packs of the same size; which cards are skirmish cards vs pack cards; 10+ extra pack-only cards per pack. Maps 21-40: 2 packs (21-31, 32-40), same size if possible. Then 1 pack per 10 maps to Map 100; past 100, 1 per 15 maps.
+- [ ] REVIEW1: the hub ready for the owner's morning review: the Maps 0-40 card list (map, rarity, stats, effects now → proposed, source: pack / skirmish / map), the skirmish list (every fight: deck, fields, boss and its EXP bonus, rewards) and the packs.
+
 ## 12-01 00:19 Owner: long-range eras after Map 40
 Verbatim: "40-50 im not sure. I think we ramp up the expansion, conquest and civil society aspects. 50-60 i recall i said magic. 60-70, not sure - escalates to learning about darkness (devilry) in 66. same for lightness (ecclesia) in 77."
 - Eras (roadmap, not built): Maps 41-50 expansion, conquest and civil society (the Kingdom maps fit); 51-60 magic; 61-70 escalation, darkness (Devilry) learnt at Map 66; lightness (Ecclesia) at Map 77. Written into docs/roadmap-and-backlog.md.
