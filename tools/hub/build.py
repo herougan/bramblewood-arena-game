@@ -23,7 +23,7 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB once it has added its syntax-highlight runtime (~0.6 MB), so the real ceiling is about 15.4 MB.
 # The check fails above 15.0 MB (decimal, 15,000,000 bytes), a margin for the runtime and for growth.
 LIMIT = 15_000_000; MAX_FILES = 495
-TABS = ['master', 'actions', 'cards', 'balance', 'ctable', 'mapcards', 'decisions', 'guide', 'changelog', 'doclib']
+TABS = ['master', 'review', 'actions', 'cards', 'balance', 'ctable', 'mapcards', 'decisions', 'guide', 'changelog', 'doclib']
 GUIDE_HEAD = '<h2>The docs</h2><p class="note">Snapshots of the project docs at build time. The project copy is the source of truth. Pick one in the table above.</p>'
 SUB = '<div class="subpane" data-group="guide" id="doc-'
 

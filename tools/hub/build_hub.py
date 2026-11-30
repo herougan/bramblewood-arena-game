@@ -436,7 +436,8 @@ _calls = [(k, t, b) for k, (t, b) in enumerate(AI) if re.search(r'your calls|^pl
 CALLS = ''.join(f'<section class="dash-card"><h2>{H.escape(re.sub(r"^[0-9]+[.] *", "", t))}</h2><div class="doc">{b}</div></section>' for k, t, b in _calls) or '<p class="dec-empty">No “Your calls” section in docs/action-items.md.</p>'
 _dec_rows = ''.join(f'<li><a href="#decisions" data-dec="{H.escape(i["id"])}"><span class="dec-id">{H.escape(i["id"])}</span> {H.escape(i["title"])}</a><small>{H.escape(i.get("area", ""))} · asked {H.escape(i.get("asked", ""))}</small></li>' for i in _open_dec[:8])
 RECENT = ''.join(f'<details class="cl"{" open" if k == 0 else ""}><summary>{H.escape(t)}</summary><div class="cl-b doc">{b}</div></details>' for k, (t, b) in enumerate(CL[:5]))
-LINKS = [('🎯', 'actions', 'Action items', 'Everything done and waiting, newest first'), ('🎴', 'cards', 'Cards', 'Every card with art, stats, skills, where it drops'),
+LINKS = [('🔎', 'review', 'Review', 'Maps 0-40 for the morning review: every card (today → proposed, source, flags), every fight (leaders, fields, boss EXP), the packs and factions'),  # 2026-12-01 (REVIEW1)
+  ('🎯', 'actions', 'Action items', 'Everything done and waiting, newest first'), ('🎴', 'cards', 'Cards', 'Every card with art, stats, skills, where it drops'),
   ('🧩', 'effects', 'Effects 0-20', 'Every symbol, combo and pair on the cards of Maps 0-20'),
   ('⚖️', 'balance', 'Balance', 'Win rate of each card in simulation'), ('📈', 'difficulty', 'Difficulty', 'How hard each fight is, map by map'),
   ('🃏', 'decks', 'Decks', 'Tutorial, skirmish and raid decks'), ('💬', 'dialogues', 'Dialogues', 'Every conversation and who says it'),
@@ -640,6 +641,11 @@ CT_CSS = _hubdir('cardtable_tab.css') + _hubdir('deckopt_summary.css') + _hubdir
 # 2026-10-28 (package HUB9, owner 10-28 16:43): the 🗺️ Map cards tab; tools/hub/mapcards_data.py reads the map pools, cards, obtain maps, the game's rarity caps (mapcards_caps.js) and the CONTENT4 plan
 import mapcards_data as MCD
 MC_INLINE = f'const MC_DATA = {_js(MCD.mapcards(ROOT, CANON))};\n' + _hubdir('mapcards_tab.js')
+# 2026-12-01 (package REVIEW1, owner 00:21: "prepare the master hub, game's card list and skirmish list for my review tomorrow morning"): the 🔎 Review tab,
+# read from the design proposals on every build (tools/hub/review_data.py); a missing proposal reads "pending"
+import review_data as RVD
+RV_INLINE = f'const RV_DATA = {_js(RVD.review(ROOT))};\n' + _hubdir('review_tab.js')
+RV_CSS = _hubdir('review_tab.css')
 DOS_JS = _hubdir('deckopt_summary.js')
 _cv = H5.curves(ROOT); _cvc = _cv['code']
 CV_INLINE = (f"const CV_DATA = {_js({'upgrade': _cv['upgrade'], 'resources': _cv['resources'], 'rarityLabel': H5.RARITY_LABEL})};\n"
@@ -751,19 +757,21 @@ details.card .doc h1{{font-size:22px;}} details.card .doc h2{{font-size:18px;}}
 .dk-t{{border-collapse:collapse; font-size:13px; margin:6px 0 10px; width:100%;}} .dk-t th, .dk-t td{{text-align:left; padding:3px 8px; border-top:1px solid var(--line, rgba(127,127,127,.2));}} .dk-t th{{font-weight:800;}}
 .dk-t s{{opacity:.6;}} .dk-two{{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;}} .dk-two > div{{min-width:0; overflow-x:auto;}}
 .dk-order li{{margin:6px 0;}} #p-decks details{{margin:4px 0;}} #p-decks summary{{cursor:pointer; padding:4px 0;}} .dk-map > details{{margin-left:16px;}}
-</style><style>{HUB_CSS}</style><style>{UT_CSS}</style><style>{HB_CSS}</style><style>{CH_CSS}</style><style>{CT_CSS}</style><style>{CV_CSS}</style><style>{PP_CSS}</style><style>{LIB_CSS}</style></head><body>
+</style><style>{HUB_CSS}</style><style>{UT_CSS}</style><style>{HB_CSS}</style><style>{CH_CSS}</style><style>{CT_CSS}</style><style>{CV_CSS}</style><style>{PP_CSS}</style><style>{LIB_CSS}</style><style>{RV_CSS}</style></head><body>
 <header><h1>🌿 Bramblewood</h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, changes, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
 <nav role="tablist" aria-label="Pages" aria-orientation="vertical">
 <!-- 2026-11-27 (owner 09:47: "Condense tabs uneeded"): the ten tabs in daily use stay in the bar; the rest sit behind ⋯ More (nothing removed) -->
 <button role="tab" id="g-home" data-grp="home" aria-controls="p-master">🏠 Home</button>
+<button role="tab" id="g-review" data-grp="review" aria-controls="p-review">🔎 Review</button>
 <button role="tab" id="g-work" data-grp="work" aria-controls="p-actions">🎯 Work</button>
 <button role="tab" id="g-cards" data-grp="cards" aria-controls="p-cards">🎴 Cards</button>
 <button role="tab" id="g-design" data-grp="design" aria-controls="p-design">📐 Design</button>
 <!-- 2026-11-28 (HUB7, owner 12:20): Home, Work, Cards, Design, ⋯ More; the old tab buttons live on in #memberTabs (hidden) so show() and every deep link work; each grouped panel gets a sub-view bar -->
 <div id="memberTabs" hidden>
 <button role="tab" id="t-master" aria-controls="p-master" data-tab="master">🏠 Home</button>
+<button role="tab" id="t-review" aria-controls="p-review" data-tab="review">🔎 Review</button>
 <button role="tab" id="t-actions" aria-controls="p-actions" data-tab="actions">🎯 Action items</button>
 <button role="tab" id="t-decisions" aria-controls="p-decisions" data-tab="decisions">🗳️ Decisions</button>
 <button role="tab" id="t-cards" aria-controls="p-cards" data-tab="cards">🎴 Cards</button>
@@ -800,6 +808,7 @@ details.card .doc h1{{font-size:22px;}} details.card .doc h2{{font-size:18px;}}
 <section class="panel" id="p-master" role="tabpanel" aria-labelledby="t-master">{home_html}</section>
 <section class="panel" id="p-actions" role="tabpanel" aria-labelledby="t-actions" hidden>{lazy('<article class="doc">' + body + '</article>')}</section>
 {cards_panel}
+<section class="panel" id="p-review" role="tabpanel" aria-labelledby="t-review" hidden><div class="rv" id="rvHost"><p class="dec-empty">Loading the review…</p></div></section>
 <section class="panel" id="p-lab" role="tabpanel" aria-labelledby="t-lab" hidden><iframe title="Effects Lab" data-src="effects.html"></iframe></section>
 <section class="panel" id="p-playground" role="tabpanel" aria-labelledby="t-playground" hidden><iframe title="VFX Playground" data-src="playground.html"></iframe></section>
 <section class="panel" id="p-library" role="tabpanel" aria-labelledby="t-library" hidden><iframe title="Visual Library" data-src="library.html"></iframe></section>
@@ -905,7 +914,7 @@ const DEC = {decisions_json};
 }})();
 const tabs = [...document.querySelectorAll('[role=tab][data-tab]')];
 // 2026-11-28 (HUB7): top-level groups; member tabs stay the real tabs (hidden buttons), a sub-view bar inside each grouped panel switches them
-const GRP = {{home:[['master','Home']], work:[['actions','🎯 Action items'],['decisions','🗳️ Decisions']], cards:[['cards','Cards'],['effects','🧩 Effects 0-20'],['mapcards','🗺️ Map cards'],['balance','⚖️ Balance']], design:[['feelings','💭 Feelings'],['design','📐 Design']]}};
+const GRP = {{home:[['master','Home']], review:[['review','🔎 Review']], work:[['actions','🎯 Action items'],['decisions','🗳️ Decisions']], cards:[['cards','Cards'],['effects','🧩 Effects 0-20'],['mapcards','🗺️ Map cards'],['balance','⚖️ Balance']], design:[['feelings','💭 Feelings'],['design','📐 Design']]}};
 const grpOf = id=> Object.keys(GRP).find(g=> GRP[g].some(m=> m[0]===id));
 const grpLast = {{}};
 {{ const mb = document.getElementById('moreBtn'); if(mb) mb.addEventListener('click', ()=>{{ const nv = mb.closest('nav'), on = nv.classList.toggle('show-more'); mb.setAttribute('aria-expanded', String(on)); }}); }} // 2026-11-27: ⋯ More
@@ -961,6 +970,7 @@ let SEARCH = null;  // 2026-11-07 (HUB4): search-index.json, fetched when the se
 {CH_INLINE}
 {CT_INLINE}
 {MC_INLINE}
+{RV_INLINE}
 {DOS_JS}
 {CV_INLINE}
 if(window.hubBalRender) window.hubBalRender();
