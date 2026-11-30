@@ -1,0 +1,1174 @@
+{
+ "_about": "SKILLDIST1 (2026-11-30): the skill set across Maps 0-40 on the MAPORDER2 runs; Maps 0-20 simpler, new skills for 21-40, Evomax from Map 30, fossils from Map 33. Proposal only: no card, list or engine changed. docs/design/skilldist1-2026-11-30.md. 'move' = null (in place), 'X -> L5' (the old skill returns at Level 5, about Map 26 on the player curve), or a map.",
+ "runs": {
+  "Kit": "0",
+  "A": "0-3",
+  "B": "4-5",
+  "C": "6-8",
+  "D": "9-12",
+  "E": "13-16",
+  "F": "17-20",
+  "G": "21-24",
+  "H": "25-28",
+  "I": "29-32",
+  "J": "33-36",
+  "K": "37-40"
+ },
+ "rules": {
+  "maps0to20": [
+   "light flags not counted (plain Flying, Tide, Diurnal, Nocturnal, Resistances, drawbacks)",
+   "<= 3 new families a run, 2-3 new skills a map, plain forms",
+   "only On Play Draw / Gain before Map 21",
+   "other On Play / On Death forms, payoffs, x2 tokens from Map 21",
+   "a skill's counter in the same run or the next"
+  ]
+ },
+ "families": [
+  {
+   "id": "wings",
+   "name": "Wings",
+   "kind": "keyword",
+   "run": "Kit",
+   "maps": "0",
+   "forms": {
+    "plain": "Flying",
+    "onPlay": "Grant an ally Flying (H)",
+    "onDeath": null
+   },
+   "members": {
+    "Kit": [
+     "Flying"
+    ]
+   },
+   "counters": {
+    "Arrow": "B5",
+    "Dogfighter": "B5",
+    "Reach": "C8",
+    "Web": "D10"
+   }
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "kind": "field",
+   "run": "Kit",
+   "maps": "0",
+   "forms": {
+    "plain": "Diurnal / Tide / Nocturnal (light flags)",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "Kit": [
+     "Diurnal",
+     "Tide"
+    ],
+    "D": [
+     "Nocturnal"
+    ],
+    "F": [
+     "state forms (by day / at night it has X)"
+    ],
+    "K": [
+     "Tide N",
+     "Crepuscular",
+     "Sun-shy"
+    ]
+   },
+   "counters": {
+    "the clock": "Kit",
+    "dark places count as night": "D",
+    "+Wait": "G"
+   }
+  },
+  {
+   "id": "support",
+   "name": "Support",
+   "kind": "team",
+   "run": "Kit",
+   "maps": "0",
+   "forms": {
+    "plain": "Nursing",
+    "onPlay": "Heal allies (G)",
+    "onDeath": "Heal allies beside it (I)"
+   },
+   "members": {
+    "Kit": [
+     "Swarm",
+     "Nursing",
+     "Foraging",
+     "Regenerate"
+    ],
+    "A": [
+     "Inspiring"
+    ],
+    "F": [
+     "Pack",
+     "Pack Leader"
+    ],
+    "H": [
+     "Herbalist (payoff, one card)"
+    ],
+    "J": [
+     "Leech"
+    ]
+   },
+   "counters": {
+    "burst (Pounce, Cleave)": "A",
+    "Wound (new)": "G22"
+   }
+  },
+  {
+   "id": "economy",
+   "name": "Economy",
+   "kind": "resource",
+   "run": "Kit",
+   "maps": "0",
+   "forms": {
+    "plain": "Forestry",
+    "onPlay": "Draw 1 (A2); Gain Lumber (G21)",
+    "onDeath": "Gain Lumber (I)"
+   },
+   "members": {
+    "Kit": [
+     "Forestry",
+     "On Attack: draw"
+    ],
+    "A": [
+     "On Play: Draw 1",
+     "Plunder {Lumber}"
+    ],
+    "C": [
+     "Delivery"
+    ],
+    "E": [
+     "Delivery {Pearl}"
+    ],
+    "I": [
+     "Stone",
+     "Metal",
+     "Gold",
+     "Repair",
+     "Hoard",
+     "Arson (built, first carrier)"
+    ]
+   },
+   "counters": {
+    "Plunder {Lumber}": "A2",
+    "Arson": "I",
+    "Gnaw (new)": "J35"
+   }
+  },
+  {
+   "id": "strikes",
+   "name": "Strikes",
+   "kind": "keyword",
+   "run": "A",
+   "maps": "0-3",
+   "forms": {
+    "plain": "Pounce",
+    "onPlay": "Deal N to the enemy facing it (H)",
+    "onDeath": "Deal N to its killer (J)"
+   },
+   "members": {
+    "A": [
+     "Swift",
+     "Pounce",
+     "Cleave"
+    ],
+    "D": [
+     "Twin Strike"
+    ],
+    "E": [
+     "Crab Claws",
+     "Fork",
+     "Octolash"
+    ],
+    "G": [
+     "Ambush",
+     "Stampede",
+     "Momentum",
+     "Lone Wolf"
+    ],
+    "H": [
+     "Bulldoze",
+     "Assault",
+     "Frenzy"
+    ]
+   },
+   "counters": {
+    "Health": "A",
+    "Thorns": "A1",
+    "Guardian": "A1",
+    "Shield": "B4"
+   }
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "kind": "keyword",
+   "run": "A",
+   "maps": "0-3",
+   "forms": {
+    "plain": "Guardian",
+    "onPlay": "Give allies beside it N Shield (G)",
+    "onDeath": "Give allies beside it N Shield (I)"
+   },
+   "members": {
+    "A": [
+     "Guardian",
+     "Thorns"
+    ],
+    "D": [
+     "Poison Barbs",
+     "Taunt"
+    ],
+    "H": [
+     "Rampart",
+     "Bulwark",
+     "Anchor"
+    ]
+   },
+   "counters": {
+    "Cleave": "A3",
+    "Arrow": "B5",
+    "Stealth": "D10"
+   }
+  },
+  {
+   "id": "shell",
+   "name": "Shell",
+   "kind": "keyword",
+   "run": "B",
+   "maps": "4-5",
+   "forms": {
+    "plain": "Armor / Shield",
+    "onPlay": "Give every ally N Shield (G)",
+    "onDeath": "Give allies beside it N Shield (I)"
+   },
+   "members": {
+    "B": [
+     "Armor",
+     "Shield",
+     "Pierce"
+    ],
+    "G": [
+     "Sturdy"
+    ]
+   },
+   "counters": {
+    "Pierce": "B4",
+    "poison ticks pass Shield": "C6",
+    "Crack (new)": "H26",
+    "Pulverise": "G22"
+   }
+  },
+  {
+   "id": "shots",
+   "name": "Shots",
+   "kind": "keyword",
+   "run": "B",
+   "maps": "4-5",
+   "forms": {
+    "plain": "Arrow",
+    "onPlay": "Deal N to a random enemy (H)",
+    "onDeath": null
+   },
+   "members": {
+    "B": [
+     "Arrow",
+     "Dogfighter"
+    ],
+    "C": [
+     "Reach"
+    ],
+    "F": [
+     "Snipe",
+     "Siege"
+    ],
+    "G": [
+     "Ice Arrow"
+    ],
+    "H": [
+     "Fletcher (payoff, one card)"
+    ]
+   },
+   "counters": {
+    "Guardian / Taunt pull shots": "A1 / D12",
+    "Armor": "B4",
+    "Darkness": "J"
+   }
+  },
+  {
+   "id": "ticks",
+   "name": "Ticks",
+   "kind": "status",
+   "run": "C",
+   "maps": "6-8",
+   "forms": {
+    "plain": "Venomous (On Hit: Poison)",
+    "onPlay": "Apply N Poison to the enemy facing it (G)",
+    "onDeath": "Poisonous / Warning Colours (K)"
+   },
+   "members": {
+    "C": [
+     "Venomous",
+     "Bleed",
+     "Parasite"
+    ],
+    "E": [
+     "Weaken"
+    ],
+    "K": [
+     "Corrode",
+     "Detonate",
+     "Hemorrhage",
+     "Poison Spit"
+    ]
+   },
+   "counters": {
+    "Cure": "C7",
+    "Nursing": "Kit",
+    "Immunity": "G"
+   }
+  },
+  {
+   "id": "hold",
+   "name": "Hold and fear",
+   "kind": "status",
+   "run": "C",
+   "maps": "6-8",
+   "forms": {
+    "plain": "Constrict",
+    "onPlay": "Delay / Stun the enemy facing it (G-I)",
+    "onDeath": "Powder cloud (K)"
+   },
+   "members": {
+    "C": [
+     "Constrict",
+     "Intimidate"
+    ],
+    "D": [
+     "Sleeping / Poison Powder",
+     "Web"
+    ],
+    "F": [
+     "Trap",
+     "Tangleweed (Strangle kind)"
+    ],
+    "H": [
+     "Daunt",
+     "Paralysis Powder"
+    ]
+   },
+   "counters": {
+    "Thorns": "A1",
+    "a hit wakes a sleeper": "D",
+    "Wait 0 units": "A"
+   }
+  },
+  {
+   "id": "growth",
+   "name": "Growth and death",
+   "kind": "trigger",
+   "run": "C",
+   "maps": "6-8",
+   "forms": {
+    "plain": "Bloom / Carrion",
+    "onPlay": "Spawn a token (H)",
+    "onDeath": "Meiosis / Progeny (I)"
+   },
+   "members": {
+    "C": [
+     "Bloom"
+    ],
+    "D": [
+     "Carrion",
+     "Carnage (Special, SKILLS3-5)"
+    ],
+    "G": [
+     "Offspring",
+     "Harbinger",
+     "Thanatosis",
+     "Broodmother (payoff, Map 21 Special)"
+    ],
+    "H": [
+     "Throng",
+     "Progeny",
+     "Meiosis"
+    ]
+   },
+   "counters": {
+    "early hits": "A",
+    "Cleave": "A3",
+    "Wound vs Carrion": "G22"
+   }
+  },
+  {
+   "id": "seek",
+   "name": "Hide and seek",
+   "kind": "keyword",
+   "run": "D",
+   "maps": "9-12",
+   "forms": {
+    "plain": "Evasive / Stealth",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "D": [
+     "Evasive",
+     "Stealth",
+     "Keen Sense",
+     "Illuminate"
+    ],
+    "F": [
+     "Expose"
+    ],
+    "J": [
+     "Darksight",
+     "Sonar",
+     "Purblind"
+    ],
+    "K": [
+     "Invisible",
+     "Shade",
+     "Ghost"
+    ]
+   },
+   "counters": {
+    "Keen Sense": "D12",
+    "Web": "D10",
+    "Illuminate": "D12",
+    "Expose": "F19"
+   }
+  },
+  {
+   "id": "water",
+   "name": "Water and shock",
+   "kind": "field",
+   "run": "E",
+   "maps": "13-16",
+   "forms": {
+    "plain": "Electricity / Wave (Wet)",
+    "onPlay": "Lightning (I)",
+    "onDeath": null
+   },
+   "members": {
+    "E": [
+     "Electricity",
+     "Wave"
+    ],
+    "I": [
+     "Lightning",
+     "Water Bolt"
+    ]
+   },
+   "counters": {
+    "Dry": "F19",
+    "Flyers": "Kit"
+   }
+  },
+  {
+   "id": "heat",
+   "name": "Heat",
+   "kind": "field",
+   "run": "F",
+   "maps": "17-20",
+   "forms": {
+    "plain": "Dry / Resistance: Fire",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "F": [
+     "Dry",
+     "Resistance: Fire",
+     "Fire Bolt on 20-B only"
+    ],
+    "I": [
+     "Arrow (Flaming)",
+     "Cinder",
+     "Burn",
+     "Fireball",
+     "Arson"
+    ],
+    "K": [
+     "Chilli"
+    ]
+   },
+   "counters": {
+    "Tide / Wet": "E",
+    "Resistance: Fire": "F20"
+   }
+  },
+  {
+   "id": "tokens",
+   "name": "Tokens x2",
+   "kind": "status",
+   "run": "F",
+   "maps": "17-20",
+   "forms": {
+    "plain": "Exploit (F); plain On Hit Rend / Enfeeble, Harden / Embolden on an ally beside (G)",
+    "onPlay": "Rend / Enfeeble the enemy facing it; Harden / Embolden every ally beside (H)",
+    "onDeath": "Rend / Enfeeble its killer; Rend around (I-K)"
+   },
+   "members": {
+    "F": [
+     "Exploit"
+    ],
+    "G": [
+     "Rend",
+     "Enfeeble",
+     "Harden",
+     "Embolden",
+     "Mighty",
+     "Sturdy"
+    ],
+    "K": [
+     "Feeble"
+    ]
+   },
+   "counters": {
+    "Sturdy": "G",
+    "Cure": "C7",
+    "Guardian": "A1"
+   }
+  },
+  {
+   "id": "cold",
+   "name": "Cold",
+   "kind": "field",
+   "run": "G",
+   "maps": "21-24",
+   "forms": {
+    "plain": "Frigid / Ice Arrow",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "G": [
+     "Frigid field",
+     "Ice Arrow",
+     "Freeze",
+     "Frostbite",
+     "Resistance: Cold"
+    ],
+    "I": [
+     "Avalanche (boss)"
+    ]
+   },
+   "counters": {
+    "Resistance: Cold": "G",
+    "fire": "H28"
+   }
+  },
+  {
+   "id": "forge",
+   "name": "Forge",
+   "kind": "resource",
+   "run": "I",
+   "maps": "29-32",
+   "forms": {
+    "plain": "Stone / Metal",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "G": [
+     "Pulverise"
+    ],
+    "I": [
+     "Stone",
+     "Metal",
+     "Forged Blade",
+     "Armourer"
+    ],
+    "J": [
+     "Heavy Metal",
+     "Puncture"
+    ]
+   },
+   "counters": {
+    "Sunder / Dismantle": "I",
+    "Plunder": "A2"
+   }
+  },
+  {
+   "id": "evomax",
+   "name": "Evomax",
+   "kind": "trigger",
+   "run": "I",
+   "maps": "29-32",
+   "forms": {
+    "plain": "Stem / Evolute",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "I": [
+     "Stem",
+     "Evolute",
+     "Alpha",
+     "Omega",
+     "Chrysalis",
+     "Hatchling named (Map 30)"
+    ]
+   },
+   "counters": {
+    "kill the Stem first": "I",
+    "x2 tokens": "G",
+    "Wither (new)": "K38"
+   }
+  },
+  {
+   "id": "fossils",
+   "name": "Fossils",
+   "kind": "trigger",
+   "run": "J",
+   "maps": "33-36",
+   "forms": {
+    "plain": "Relict",
+    "onPlay": "Excavate (new, J35); Revive (J36)",
+    "onDeath": null
+   },
+   "members": {
+    "J": [
+     "Relict (33)",
+     "Excavate (35)",
+     "Revive (36)"
+    ]
+   },
+   "counters": {
+    "exile the graveyard (Remember's rule, exileGrave)": "H28"
+   }
+  },
+  {
+   "id": "jungle",
+   "name": "Jungle oddities",
+   "kind": "keyword",
+   "run": "K",
+   "maps": "37-40",
+   "forms": {
+    "plain": "per skill",
+    "onPlay": null,
+    "onDeath": null
+   },
+   "members": {
+    "K": [
+     "Boomerang",
+     "Durian",
+     "Meld",
+     "Rage",
+     "Chained",
+     "Mimic"
+    ]
+   },
+   "counters": {
+    "per skill": "K"
+   }
+  }
+ ],
+ "newSkills": [
+  {
+   "id": "wound",
+   "name": "Wound N",
+   "run": "G",
+   "map": 22,
+   "carrier": "a Wolfsbane Tundra wolf (Wolfsbane Alpha) or a new card",
+   "rule": "On Hit: the unit hit can't be healed for N rounds (Nursing, Regenerate, Leech, Carrion, Berries, Herbalist).",
+   "counter": "Cure clears it; Shield takes the hit; Immunity",
+   "fills": "anti-heal",
+   "build": "new status"
+  },
+  {
+   "id": "crack",
+   "name": "Crack N",
+   "run": "H",
+   "map": 26,
+   "carrier": "Stonedrop Vulture",
+   "rule": "On Hit: strips up to N Shield from the unit hit, then the hit lands.",
+   "counter": "Armor (untouched), Thorns, Stealth",
+   "fills": "Shield strip",
+   "build": "new on-hit rider"
+  },
+  {
+   "id": "gnaw",
+   "name": "Gnaw N",
+   "run": "J",
+   "map": 35,
+   "carrier": "a Long Burrow digger",
+   "rule": "While Ready: the enemy unit facing it makes N less of each resource each turn (Forestry, Delivery, Foraging, gain triggers).",
+   "counter": "keep makers out of its column; kill it",
+   "fills": "Lumber denial",
+   "build": "new aura"
+  },
+  {
+   "id": "excavate",
+   "name": "Excavate N",
+   "run": "J",
+   "map": 35,
+   "carrier": "Badger Sapper (L3) or a new card",
+   "rule": "On Play: N random creature cards in your graveyard return to the board as Fossils (half Attack and Health, no skills, Wait 1).",
+   "counter": "exile the graveyard; Cleave on the weak fossils",
+   "fills": "fossils",
+   "build": "Revive kind {as: fossil}"
+  },
+  {
+   "id": "wither",
+   "name": "Wither N",
+   "run": "K",
+   "map": 38,
+   "carrier": "a Deep Jungle card (Map 38-40 gap)",
+   "rule": "On Hit: N max Health off the unit hit for good.",
+   "counter": "Shield, Thorns, kill it",
+   "fills": "answers walls by design and Evomax stacks",
+   "build": "Weaken kind {stat: hp}"
+  }
+ ],
+ "builtNeedingCarriers": [
+  {
+   "skill": "Plunder {Lumber}",
+   "cards": [
+    "Field Mouse (2)",
+    "Gull Thief (4)"
+   ]
+  },
+  {
+   "skill": "Arson",
+   "where": "Maps 29-31"
+  },
+  {
+   "skill": "Relict",
+   "cards": [
+    "Cave Olm (33)"
+   ]
+  }
+ ],
+ "evomax": {
+  "map": 30,
+  "mapId": "m9",
+  "brings": [
+   "Stem",
+   "Evolute",
+   "Alpha",
+   "Omega",
+   "Chrysalis",
+   "Hatchling named from Map 30 (SKILL_REVEAL_MAP, was 20)"
+  ],
+  "cards": {
+   "30": [
+    "slowpoke-sentinel",
+    "canopy-sloth-guardian"
+   ],
+   "31": [
+    "hanging-loafer"
+   ],
+   "32+": [
+    "raven-harbinger",
+    "raven-hexcaller",
+    "bone-diviner"
+   ]
+  },
+  "replaces30": [
+   "ember-centipede",
+   "firefly-swarm"
+  ],
+  "packMoves": {
+   "ember-tetra": "Pack 5 (was Pack 1)"
+  },
+  "held": [
+   "gale-sprite",
+   "stormcaller"
+  ]
+ },
+ "fossils": {
+  "map": 33,
+  "mapId": "m4",
+  "brings": [
+   "Relict (33, Cave Olm)",
+   "Excavate (35, new)",
+   "Revive (36, Living-fossil Coelacanth as The Deep Dark's Special)"
+  ],
+  "after": "Map 40+: the Relic discovery tab (idea Z1)"
+ },
+ "simplify": [
+  {
+   "card": "Thorn Shrike",
+   "map": "0 (Special)",
+   "from": "Flying; Bleed 2",
+   "to": "Flying; Pounce 2",
+   "move": null
+  },
+  {
+   "card": "Rabbit Kit",
+   "map": "starter",
+   "from": "L1 Evasive",
+   "to": "L1 Swift",
+   "move": null
+  },
+  {
+   "card": "Opossum Faker",
+   "map": "1",
+   "from": "Thanatosis",
+   "to": "Guardian",
+   "move": "Thanatosis -> L5"
+  },
+  {
+   "card": "Spitfire Sawfly Grubs",
+   "map": "1",
+   "from": "Cinder",
+   "to": "Thorns 1",
+   "move": null
+  },
+  {
+   "card": "Field Mouse",
+   "map": "2",
+   "from": "Pickpocket (steals items since SKAUD1)",
+   "to": "Plunder 1 {Lumber}",
+   "move": null
+  },
+  {
+   "card": "Springtail Hopper",
+   "map": "2",
+   "from": "Evasive",
+   "to": "Swift",
+   "move": null
+  },
+  {
+   "card": "Gilded Roadwarden",
+   "map": "3",
+   "from": "Pounce 6 · L2 Stampede",
+   "to": "Pounce 6",
+   "move": "Stampede -> L5"
+  },
+  {
+   "card": "Warhorse Charger",
+   "map": "3",
+   "from": "Stampede",
+   "to": "Pounce 3",
+   "move": null
+  },
+  {
+   "card": "Quarry Mole",
+   "map": "3",
+   "from": "Keen Sense",
+   "to": "Foraging",
+   "move": "or undo the CARDMAP1 hand move"
+  },
+  {
+   "card": "Grass Viper",
+   "map": "3",
+   "from": "Ambush 2",
+   "to": "Pounce 2",
+   "move": null
+  },
+  {
+   "card": "Plains Zebra",
+   "map": "3",
+   "from": "Evasive",
+   "to": "Guardian",
+   "move": null
+  },
+  {
+   "card": "Driftwood Crab",
+   "map": "4",
+   "from": "Crab Claws; On Attacked: Gain 1 Lumber",
+   "to": "Armor; Forestry",
+   "move": null
+  },
+  {
+   "card": "Gull Thief",
+   "map": "4",
+   "from": "Flying; On Attack: Gain 1 Lumber",
+   "to": "Flying; Plunder 1 {Lumber}",
+   "move": null
+  },
+  {
+   "card": "Open-Ocean Hermit Crab",
+   "map": "4",
+   "from": "Tide; Armor; Crab Claws",
+   "to": "Tide; Armor",
+   "move": null
+  },
+  {
+   "card": "Pincushion Urchin",
+   "map": "Smugglers' Grotto (side, 4)",
+   "from": "Tide; Poison Barbs 2",
+   "to": "Tide; Thorns 2",
+   "move": null
+  },
+  {
+   "card": "Octopus Tactician",
+   "map": "Smugglers' Grotto (side, 4)",
+   "from": "Tide; Octolash",
+   "to": "Tide; Cleave 2",
+   "move": null
+  },
+  {
+   "card": "Gannet Nestweaver",
+   "map": "5",
+   "from": "Flying; On Nursed: Gain 1 Lumber",
+   "to": "Flying; Forestry",
+   "move": null
+  },
+  {
+   "card": "Riverworks Bastion",
+   "map": "6",
+   "from": "Rampart",
+   "to": "Guardian",
+   "move": null
+  },
+  {
+   "card": "Water Shrew",
+   "map": "6",
+   "from": "Evasive · L2 Pounce; L3 Venomous",
+   "to": "Venomous · L2 Pounce",
+   "move": null
+  },
+  {
+   "card": "Planarian",
+   "map": "7",
+   "from": "Meiosis",
+   "to": "Regenerate 2",
+   "move": null
+  },
+  {
+   "card": "Cottonmouth Matriarch",
+   "map": "7",
+   "from": "On Play: 2 Poison to an adjacent foe · L5 Venomous",
+   "to": "Venomous",
+   "move": "On Play poison -> L5"
+  },
+  {
+   "card": "Bog Leech",
+   "map": "7",
+   "from": "Leech",
+   "to": "Bleed",
+   "move": null
+  },
+  {
+   "card": "Newt Doctor",
+   "map": "The Sunken Grove (side, 7)",
+   "from": "Herbalist; Nursing",
+   "to": "Nursing",
+   "move": "Herbalist payoff -> Maps 21+"
+  },
+  {
+   "card": "Hedgehog Matron",
+   "map": "The Sunken Grove (side, 7)",
+   "from": "On Play: every ally 2 Shield · L9 Thorns 2",
+   "to": "Thorns 2",
+   "move": "On Play Shield -> L5"
+  },
+  {
+   "card": "Lamprey",
+   "map": "8",
+   "from": "Leech; Parasite",
+   "to": "Parasite",
+   "move": null
+  },
+  {
+   "card": "Peat-cutter Vole",
+   "map": "8",
+   "from": "Bulwark",
+   "to": "Forestry",
+   "move": null
+  },
+  {
+   "card": "Gaboon Viper",
+   "map": "8",
+   "from": "Resistance: Poison; Guardian; Immunity",
+   "to": "Resistance: Poison; Guardian",
+   "move": null
+  },
+  {
+   "card": "The Grey Heron",
+   "map": "8 (Special)",
+   "from": "Natural Leader; Harbinger",
+   "to": "Natural Leader; Pierce 2",
+   "move": null
+  },
+  {
+   "card": "Hawthorn Shieldbug",
+   "map": "9",
+   "from": "Guardian; Corrode",
+   "to": "Guardian; Armor",
+   "move": null
+  },
+  {
+   "card": "Leopard Slug",
+   "map": "9",
+   "from": "Nocturnal; Corrode · L3 Carrion",
+   "to": "Nocturnal; Carrion",
+   "move": null
+  },
+  {
+   "card": "Amber Cicada",
+   "map": "9",
+   "from": "Sleeping Powder · L3 On Ready: every ally 2 Shield",
+   "to": "Sleeping Powder",
+   "move": null
+  },
+  {
+   "card": "Millipede Hauler",
+   "map": "9",
+   "from": "Progeny · L4 Armor",
+   "to": "Armor",
+   "move": "Progeny -> L5"
+  },
+  {
+   "card": "Wolf Spider Mother",
+   "map": "9 (Special)",
+   "from": "Swarm; Broodmother",
+   "to": "Swarm; Broodmother",
+   "move": "Map 21 Special (payoff after Map 20)"
+  },
+  {
+   "card": "Plague Gnat Cloud",
+   "map": "The Mycelium Deep (side, 9)",
+   "from": "Proliferate",
+   "to": "Poison Powder",
+   "move": "Proliferate payoff -> Maps 21+"
+  },
+  {
+   "card": "Bombardier Beetle",
+   "map": "The Mycelium Deep (side, 9)",
+   "from": "Cinder",
+   "to": "Poison Barbs",
+   "move": null
+  },
+  {
+   "card": "Briarback Hedgehog",
+   "map": "10",
+   "from": "Bulldoze",
+   "to": "Thorns 2",
+   "move": null
+  },
+  {
+   "card": "Barkplate Beetle",
+   "map": "10",
+   "from": "Thorns 2; Recoil",
+   "to": "Thorns 2; Armor",
+   "move": null
+  },
+  {
+   "card": "Bison Bulldozer",
+   "map": "10",
+   "from": "Bulldoze",
+   "to": "Pounce 2",
+   "move": "Bulldoze -> L5"
+  },
+  {
+   "card": "Beaver Feller",
+   "map": "11",
+   "from": "Repair · L3 On Kill: Gain 1 Lumber",
+   "to": "Forestry · L3 On Kill: Gain 1 Lumber",
+   "move": null
+  },
+  {
+   "card": "Badger Lumberjack",
+   "map": "11",
+   "from": "Guardian; Repair",
+   "to": "Guardian; Forestry",
+   "move": null
+  },
+  {
+   "card": "Anhinga Spearbird",
+   "map": "11",
+   "from": "Tide; Trident",
+   "to": "Tide; Pierce 2",
+   "move": null
+  },
+  {
+   "card": "Tasmanian Devil",
+   "map": "11",
+   "from": "Harbinger",
+   "to": "Carrion",
+   "move": null
+  },
+  {
+   "card": "Monarch Wingblade",
+   "map": "11",
+   "from": "Resistance: Poison; Flying; Harbinger · L5 Venomous",
+   "to": "Resistance: Poison; Flying; Venomous",
+   "move": null
+  },
+  {
+   "card": "Barn Owl",
+   "map": "12",
+   "from": "Flying; On Play: 3 damage to a random foe",
+   "to": "Flying; Keen Sense",
+   "move": null
+  },
+  {
+   "card": "Carrion Fly Swarm",
+   "map": "12",
+   "from": "Flying; Offspring; Throng 10",
+   "to": "Flying; Swarm",
+   "move": "or undo the CARDMAP1 hand move"
+  },
+  {
+   "card": "Stoat Cutthroat",
+   "map": "12",
+   "from": "Exploit · L5 Bleed",
+   "to": "Bleed",
+   "move": "Exploit -> L5"
+  },
+  {
+   "card": "Strangler Fig",
+   "map": "12",
+   "from": "Thorns 2; On Play: Delay an adjacent foe 2 Wait",
+   "to": "Thorns 2; Constrict",
+   "move": null
+  },
+  {
+   "card": "Giant Pacific Octopus",
+   "map": "14",
+   "from": "Fork · L2 Smoke Bomb",
+   "to": "Fork · L2 Evasive",
+   "move": "Smoke Bomb -> Map 30 (Smokescreen Raccoon)"
+  },
+  {
+   "card": "Acacia Giraffe",
+   "map": "17",
+   "from": "Mighty",
+   "to": "Reach",
+   "move": null
+  },
+  {
+   "card": "Marula Elephant",
+   "map": "17",
+   "from": "Guardian; Mighty",
+   "to": "Guardian",
+   "move": "Mighty -> L5"
+  },
+  {
+   "card": "Hercules Beetle",
+   "map": "18",
+   "from": "Mighty",
+   "to": "Armor 2",
+   "move": "Mighty -> L5"
+  },
+  {
+   "card": "Glasswing Butterfly",
+   "map": "18",
+   "from": "Ghost",
+   "to": "Evasive",
+   "move": null
+  },
+  {
+   "card": "Frillneck Duelist",
+   "map": "19",
+   "from": "Swift · L3 Daunt",
+   "to": "Swift · L3 Intimidate",
+   "move": "Daunt is Eyrie Heights' (owner 11-25 00:13)"
+  }
+ ],
+ "decisions": [
+  "SKILLDIST1-1",
+  "SKILLDIST1-2",
+  "SKILLDIST1-3",
+  "SKILLDIST1-4"
+ ]
+}
