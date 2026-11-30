@@ -1,0 +1,856 @@
+{
+ "_about": "PACKS2 (2026-12-01): proposal only, nothing applied. Pack ranges, pack cards, pack-only extras, skirmish exclusives and Specials (map-only) for Maps 0-40 on the MAPORDER2 / CARDMAP1 lists (+ NEWCARDS3 cards, flagged newcards3). Every pack 64 cards. Design: docs/design/packs2-2026-12-01.md.",
+ "packs": {
+  "1": {
+   "maps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sideMaps": [
+    "mg"
+   ],
+   "size": 64,
+   "cards": [
+    "bramble-sprout",
+    "chipmunk-cavalry",
+    "dormouse",
+    "hedgerow-shrew",
+    "slow-worm",
+    "terrier-pup",
+    "robin-redbreast",
+    "spitfire-sawfly-grubs",
+    "buck-brawler",
+    "courier-pigeon",
+    "field-crow",
+    "field-mouse",
+    "land-tiller",
+    "red-backed-salamander",
+    "springtail-hopper",
+    "elderhorn-monarch",
+    "fox-warchief",
+    "cataphract-destrier",
+    "pronghorn-racer",
+    "warhorse-charger",
+    "grass-viper",
+    "plains-zebra",
+    "anvil-thrush",
+    "conch-crawler",
+    "gull-thief",
+    "limpet-clinger",
+    "open-ocean-hermit-crab",
+    "oystercatcher",
+    "sea-turtle-elder",
+    "tide-pool-crab",
+    "pincushion-urchin",
+    "raccoon-nightcrew",
+    "beachcomber-sanderling",
+    "chipmunk-skirmisher",
+    "cormorant",
+    "gannet-nestweaver",
+    "kittiwake-flock",
+    "peak-condor",
+    "puffin-diver",
+    "feral-tomcat",
+    "beaver-builder",
+    "muskrat-reedgatherer",
+    "pond-algae",
+    "raft-spider",
+    "water-shrew",
+    "old-sturgeon",
+    "mallard-marauder"
+   ],
+   "extras": [
+    "tardigrade",
+    "eagle-diver",
+    "man-o-war",
+    "echidna-quillshot",
+    "raccoon-bandit",
+    "warren-scout",
+    "king-maker",
+    "pond-paddler",
+    "great-crested-grebe",
+    "truffle-piglet",
+    "glintsnatch-magpie",
+    "stable-colt",
+    "muntjac-barker",
+    "grey-seal-bull",
+    "razorbill",
+    "great-skua",
+    "diving-bell-spider"
+   ]
+  },
+  "2": {
+   "maps": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sideMaps": [
+    "ms",
+    "mz"
+   ],
+   "size": 64,
+   "cards": [
+    "cypress-root-lurker",
+    "crocodile-ambusher",
+    "marsh-mallow-hare",
+    "nutria-reedcutter",
+    "swamp-alligator",
+    "planarian-splitter",
+    "cottonmouth-matriarch",
+    "constrictor-coil",
+    "hedgehog-herbalist",
+    "rot-swollen-carcass",
+    "mosquito-cloud",
+    "peat-cutter-vole",
+    "matamata",
+    "trident-caiman",
+    "alligator-gar",
+    "barrow-leech-bat",
+    "baby-horned-capybara",
+    "bog-behemoth",
+    "fungus-gnat-cloud",
+    "hawthorn-shieldbug",
+    "leopard-slug",
+    "puffball-bombardier",
+    "corpse-flower-beetle",
+    "plague-gnat-cloud",
+    "bombardier-beetle",
+    "fungal-colossus",
+    "briarback-hedgehog",
+    "clover-butterfly",
+    "ladybird-guard",
+    "barkplate-beetle",
+    "bison-bulldozer",
+    "gallery-orb-weaver",
+    "fawn-scout",
+    "beaver-feller",
+    "grizzly-vanguard",
+    "pika-hoarder",
+    "anhinga-spearbird",
+    "badger-lumberjack",
+    "tasmanian-devil",
+    "pine-marten",
+    "beetle-grunt",
+    "garden-tiger-moth",
+    "glow-worm",
+    "proboscis-monkey",
+    "carrion-fly-swarm",
+    "firetail-trickster",
+    "stoat-cutthroat"
+   ],
+   "extras": [
+    "bogfire-newt",
+    "swarm-matriarch",
+    "anaconda-coil",
+    "shoebill",
+    "greater-siren",
+    "electric-catfish",
+    "stag-beetle",
+    "trapdoor-spider",
+    "boar-rampager",
+    "woodland-brawler",
+    "talon-archer",
+    "vampire-bat",
+    "weathervane-swift",
+    "owl-fletcher",
+    "fen-mink",
+    "clinging-leech",
+    "moonlit-hare"
+   ]
+  },
+  "3": {
+   "maps": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "sideMaps": [],
+   "size": 64,
+   "cards": [
+    "horseshoe-crab",
+    "mangrove-monitor",
+    "electric-ray",
+    "fishing-cat",
+    "ironclaw-fiddler",
+    "mangrove-manatee",
+    "tide-spirit",
+    "clownfish-scout",
+    "kraken-spawnling",
+    "snapstick-turtle",
+    "lotus-frog",
+    "river-mink",
+    "shoal-shark",
+    "dolphin-knight",
+    "giant-clam",
+    "moon-jelly",
+    "reef-shark",
+    "crown-of-thorns-star",
+    "riptide-eel",
+    "coral-current-eel",
+    "tidefolk-harpooner",
+    "cuttlefish-illusionist",
+    "hammerhead-shark",
+    "humpback-elder",
+    "cleaner-wrasse",
+    "coral-reef-shark",
+    "mantis-shrimp",
+    "acacia-giraffe",
+    "dust-hyena",
+    "marula-elephant",
+    "bramblewood-macaque",
+    "howdah-archers",
+    "siege-rhino",
+    "camouflage-frog",
+    "dhole-runner",
+    "silverback-brawler",
+    "glasswing-butterfly",
+    "ironback-gorilla",
+    "dhole-matriarch",
+    "armadillo-guard",
+    "dune-jackal",
+    "roadrunner-courier",
+    "sand-widow",
+    "antlion-pit",
+    "caustic-scorpion",
+    "dune-jackal-scout",
+    "dromedary",
+    "fennec-fox",
+    "horned-lizard",
+    "pale-oryx",
+    "dune-packrat"
+   ],
+   "extras": [
+    "cone-snail",
+    "bloodscent-shark",
+    "inland-taipan",
+    "whale-shark",
+    "yellow-bellied-sea-snake",
+    "fire-hawk",
+    "marching-elephant",
+    "margay",
+    "mangrove-kingfisher",
+    "swordfish-spearman",
+    "nautiloid",
+    "rinkhals-spitter",
+    "gnawed-matriarch"
+   ]
+  },
+  "4": {
+   "maps": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "sideMaps": [],
+   "size": 64,
+   "cards": [
+    "cone-cutter-squirrel",
+    "owl-sentinel",
+    "pinecone-sapper",
+    "snowshoe-hare",
+    "mallard-halberdier",
+    "ringed-seal",
+    "snow-ermine",
+    "arctic-tern",
+    "ice-petrel",
+    "beluga",
+    "glacier-yak",
+    "lemming-swarm",
+    "arc-bat",
+    "arctic-fox-raider",
+    "badger-berserker",
+    "alpha-howler",
+    "boreal-elk",
+    "glacier-wolf-pack",
+    "snow-bunting-archer",
+    "bramblewood-lynx",
+    "nightshade-moth",
+    "yeti",
+    "apollo-butterfly",
+    "golden-eagle-diver",
+    "caldera-snow-leopard",
+    "alpine-marmot",
+    "chipmunk-hoarder",
+    "eyrie-warden",
+    "red-billed-chough",
+    "stonedrop-vulture",
+    "alpine-salamander",
+    "alpine-swift",
+    "bar-headed-goose-leader",
+    "mountain-goat-climber",
+    "fumarole-ibex",
+    "ashbone-ghoul",
+    "cinder-gecko",
+    "cinder-hornet",
+    "cinder-skeleton",
+    "rimefire-salamander",
+    "basalt-boar",
+    "quillback-elder",
+    "stalactite-golem",
+    "fire-salamander",
+    "obsidian-scorpion",
+    "ember-centipede",
+    "honey-badger-fury",
+    "firefly-swarm",
+    "pumice-beetle",
+    "smoke-raccoon",
+    "berserker-boar",
+    "magma-titan",
+    "deep-cave-troll",
+    "phoenix-fledgling"
+   ],
+   "extras": [
+    "snow-owl-sentinel",
+    "yeti-snarer",
+    "wolf-pack-runner",
+    "leopard-seal",
+    "ashwing-ptarmigan",
+    "lone-grey-wolf",
+    "ice-fish",
+    "caddisfly-casemaker",
+    "frostmoon-howler",
+    "cinder-stoker"
+   ]
+  },
+  "5": {
+   "maps": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "sideMaps": [
+    "mx"
+   ],
+   "size": 64,
+   "cards": [
+    "mountain-hare",
+    "pack-mule",
+    "the-gannet-queen",
+    "ash-cloud-condor",
+    "granite-ox-golem",
+    "salamander-pyromancer",
+    "cave-olm",
+    "star-nosed-mole",
+    "cave-flitter",
+    "ghost-crayfish",
+    "sulfur-cinder-moth",
+    "spitting-spider",
+    "static-bat",
+    "subterraneaner",
+    "baby-bat",
+    "badger-sapper",
+    "trash-panda-trickster",
+    "vampire-bat-nurse",
+    "cave-cricket",
+    "cave-pseudoscorpion",
+    "cave-swiftlet",
+    "orca-vanguard",
+    "slow-loris",
+    "toucan-courier",
+    "howler-monkey",
+    "rafflesia",
+    "aye-aye-prowler",
+    "old-growth-tortoise",
+    "leaf-chameleon",
+    "yeti-chieftain",
+    "leafcutter-gardener",
+    "hooded-pitohui",
+    "bullet-ant-sentry",
+    "spectral-tarsier",
+    "chained-binturong",
+    "night-monkey-lookout",
+    "nightgrazer-tapir",
+    "gloomcanopy-harpy"
+   ],
+   "extras": [
+    "rockslide-ram",
+    "komodo-warlord",
+    "cave-bat-swarm",
+    "cave-warlord",
+    "gravel-mole",
+    "guano-beetle",
+    "voltwing-bat",
+    "geode-scorpion",
+    "bolas-spider",
+    "badger-stonemason",
+    "prospector-mole",
+    "dynamite-packrat",
+    "giant-tube-worm",
+    "goblin-shark",
+    "oarfish",
+    "opah",
+    "blobfish",
+    "hagfish-silencer",
+    "sperm-whale-elder",
+    "bobbit-worm",
+    "okapi",
+    "tapir",
+    "glass-frog",
+    "kakapo",
+    "fossa-ambusher",
+    "tsetse-drainer"
+   ]
+  }
+ },
+ "skirmish": {
+  "0": [
+   "house-cat"
+  ],
+  "1": [
+   "cricket-drummer",
+   "hedgehog-scout",
+   "opossum-faker"
+  ],
+  "2": [
+   "lucky-hopper",
+   "puddle-skimmer",
+   "rodent-king"
+  ],
+  "3": [
+   "border-collie",
+   "gale-swift",
+   "quarry-mole"
+  ],
+  "4": [
+   "conch-herald",
+   "driftwood-crab",
+   "rock-pool-starfish"
+  ],
+  "mg": [
+   "octopus-tactician"
+  ],
+  "5": [
+   "balloon-archer",
+   "peregrine-stooper",
+   "eagle-sharpshooter"
+  ],
+  "6": [
+   "riverworks-bastion",
+   "grass-snake",
+   "lodge-engineer"
+  ],
+  "7": [
+   "mudpuppy",
+   "fire-ant-raft"
+  ],
+  "ms": [
+   "newt-doctor"
+  ],
+  "8": [
+   "booming-bittern",
+   "lamprey"
+  ],
+  "9": [
+   "millipede-hauler",
+   "amber-cicada"
+  ],
+  "mz": [
+   "rootworm-colony"
+  ],
+  "10": [
+   "quillguard",
+   "cunning-vixen"
+  ],
+  "11": [
+   "redwood-woodpecker",
+   "monarch-wingblade"
+  ],
+  "12": [
+   "ent",
+   "strangler-vine"
+  ],
+  "13": [
+   "voltaic-eel",
+   "banded-sea-krait"
+  ],
+  "14": [
+   "muskrat-lodgekeeper",
+   "platypus-spur"
+  ],
+  "15": [
+   "coral-polyp-colony",
+   "krill-swarm"
+  ],
+  "16": [
+   "blue-ringed-octopus",
+   "great-barracuda"
+  ],
+  "17": [
+   "savanna-cheetah",
+   "spitting-cobra"
+  ],
+  "18": [
+   "jaguar-stalker",
+   "kinkajou-lurker"
+  ],
+  "19": [
+   "dust-devil-kestrel",
+   "frillneck-duelist"
+  ],
+  "20": [
+   "hollow-belly-rat",
+   "barrel-cactus"
+  ],
+  "21": [
+   "whip-spider",
+   "woodland-caribou"
+  ],
+  "22": [
+   "polar-bear",
+   "walrus-icebreaker"
+  ],
+  "23": [
+   "greenland-shark",
+   "ur-elk"
+  ],
+  "24": [
+   "icefletch-fox",
+   "adder-ambusher"
+  ],
+  "25": [
+   "ibex-rockcaller",
+   "chamois-leaper"
+  ],
+  "26": [
+   "snow-leopard",
+   "archerfish"
+  ],
+  "27": [
+   "pearl-mussel-anchorer",
+   "strangler-fig-sapling"
+  ],
+  "28": [
+   "ember-jackal",
+   "praying-mantis-striker"
+  ],
+  "29": [
+   "anvilwhisker-otter",
+   "grindstone-boar"
+  ],
+  "30": [
+   "ember-revenant",
+   "malachite-golem"
+  ],
+  "31": [
+   "thunder-lizard",
+   "carrion-beetle"
+  ],
+  "32": [
+   "ossuary-lammergeier",
+   "magma-salamander"
+  ],
+  "mx": [
+   "caldera-wyrm"
+  ],
+  "33": [
+   "echo-screecher",
+   "giant-cave-huntsman"
+  ],
+  "34": [
+   "fruit-bat",
+   "glimmer-spider"
+  ],
+  "35": [
+   "oilbird",
+   "ore-smelter-mole"
+  ],
+  "36": [
+   "blind-cave-fish",
+   "cave-centipede"
+  ],
+  "37": [
+   "velvet-worm",
+   "poison-dart-frog"
+  ],
+  "38": [
+   "gloom-gibbon",
+   "chilli-parrot"
+  ],
+  "39": [
+   "inkcoat-jaguar",
+   "war-drum-mandrill"
+  ],
+  "40": [
+   "the-bushmaster",
+   "goliath-birdeater"
+  ]
+ },
+ "mapOnly": {
+  "0": [
+   "elder-willow",
+   "thorn-shrike"
+  ],
+  "1": [
+   "jackrabbit-sprinter"
+  ],
+  "4": [
+   "salvager-hermit-crab",
+   "old-shell"
+  ],
+  "5": [
+   "hawk-arrowkeeper"
+  ],
+  "7": [
+   "bog-leech",
+   "mudflat-godwit",
+   "old-snapjaw"
+  ],
+  "8": [
+   "venomlord-serpent",
+   "heron-hag"
+  ],
+  "9": [
+   "sleepless-shrew",
+   "wolf-spider-mother"
+  ],
+  "11": [
+   "owl-nightwatch",
+   "raven-scout",
+   "sergeant-bramblefox"
+  ],
+  "14": [
+   "drowned-matriarch"
+  ],
+  "15": [
+   "reef-admiral"
+  ],
+  "17": [
+   "hoopoe-herald",
+   "pride-queen",
+   "tallgrass-serval"
+  ],
+  "18": [
+   "hercules-beetle"
+  ],
+  "19": [
+   "sandstorm-roc",
+   "nightjar-drifter",
+   "sunbittern-strider"
+  ],
+  "20": [
+   "quicksand-queen"
+  ],
+  "21": [
+   "taiga-lynx"
+  ],
+  "22": [
+   "harbor-seal",
+   "wolfsbane-alpha",
+   "wolfsbane-harrier"
+  ],
+  "25": [
+   "eagle-owl-quartermaster",
+   "gangrenous-leech",
+   "great-horned-owl",
+   "sparrow-chick"
+  ],
+  "26": [
+   "wound-reaver"
+  ],
+  "28": [
+   "mole-cricket-megaphone",
+   "ravenous-wolverine"
+  ],
+  "31": [
+   "the-contradiction"
+  ],
+  "32": [
+   "ancient-sloth-titan",
+   "ash-moth",
+   "sulfur-vent-crab",
+   "vampire-roost"
+  ],
+  "33": [
+   "echo-matriarch"
+  ],
+  "34": [
+   "lantern-spark-fly"
+  ],
+  "35": [
+   "naked-mole-rat-digger"
+  ],
+  "38": [
+   "moonlit-assassin-bug"
+  ]
+ },
+ "starterOnList": [
+  "farm-dog"
+ ],
+ "schedule": [
+  {
+   "pack": 1,
+   "fromMap": 0,
+   "toMap": 6
+  },
+  {
+   "pack": 2,
+   "fromMap": 7,
+   "toMap": 12
+  },
+  {
+   "pack": 3,
+   "fromMap": 13,
+   "toMap": 20
+  },
+  {
+   "pack": 4,
+   "fromMap": 21,
+   "toMap": 31
+  },
+  {
+   "pack": 5,
+   "fromMap": 32,
+   "toMap": 40
+  },
+  {
+   "pack": 6,
+   "fromMap": 41,
+   "toMap": 50
+  },
+  {
+   "pack": 7,
+   "fromMap": 51,
+   "toMap": 60
+  },
+  {
+   "pack": 8,
+   "fromMap": 61,
+   "toMap": 70
+  },
+  {
+   "pack": 9,
+   "fromMap": 71,
+   "toMap": 80
+  },
+  {
+   "pack": 10,
+   "fromMap": 81,
+   "toMap": 90
+  },
+  {
+   "pack": 11,
+   "fromMap": 91,
+   "toMap": 100
+  },
+  {
+   "pack": 12,
+   "fromMap": 101,
+   "toMap": 115
+  },
+  {
+   "pack": 13,
+   "fromMap": 116,
+   "toMap": 130
+  },
+  {
+   "pack": 14,
+   "fromMap": 131,
+   "toMap": 145
+  },
+  {
+   "pack": 15,
+   "fromMap": 146,
+   "toMap": 160
+  },
+  {
+   "pack": 16,
+   "fromMap": 161,
+   "toMap": 175
+  },
+  {
+   "pack": 17,
+   "fromMap": 176,
+   "toMap": 190
+  }
+ ],
+ "flags": {
+  "newcards3": [
+   "bullet-ant-sentry",
+   "gloomcanopy-harpy",
+   "goliath-birdeater",
+   "hooded-pitohui",
+   "inkcoat-jaguar",
+   "moonlit-assassin-bug",
+   "naked-mole-rat-digger",
+   "night-monkey-lookout",
+   "nightgrazer-tapir",
+   "spectral-tarsier",
+   "tallgrass-serval",
+   "the-bushmaster",
+   "wolfsbane-harrier"
+  ],
+  "magic0": [
+   "elder-willow",
+   "tide-spirit",
+   "ashbone-ghoul",
+   "cinder-skeleton",
+   "rimefire-salamander",
+   "phoenix-fledgling",
+   "yeti-chieftain"
+  ],
+  "notUsedPackset1Suggestions": [
+   "barnacle-fortress",
+   "conger-eel",
+   "dam-wall",
+   "frost-hare-sprinter",
+   "frost-thistle-lynx",
+   "giant-water-bug",
+   "grotto-lobster",
+   "ice-crevasse-wolf",
+   "lionfish",
+   "lions-mane-jelly",
+   "moat-snapper",
+   "monitor-rambler",
+   "pack-wolf-reaver",
+   "peat-smoke-shaman",
+   "pill-bug",
+   "puddle-hopper",
+   "sand-flinger-antlion",
+   "selkie-wavebinder",
+   "stonecracker-vulture",
+   "talus-pika",
+   "thorny-devil",
+   "timber-wolf-pack",
+   "tundra-musk-ox",
+   "tunnel-wyrm",
+   "turtle-bastion"
+  ],
+  "outOfPacks": {
+   "war-hound": "village animal: waits for the Kingdom (Maps 41-44, MAPORDER2); a Pack 6 extra candidate",
+   "selkie-wavebinder": "a selkie is a magical being (owner 12-01 00:18: no magic on Maps 0-40)"
+  }
+ },
+ "decisions": [
+  "PACKS2-1",
+  "PACKS2-2",
+  "PACKS2-3"
+ ]
+}
