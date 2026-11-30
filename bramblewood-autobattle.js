@@ -160,12 +160,13 @@ function sideDefs(baseDefs, tag, patches){
 function snapshotSide(s){ return {castle:s.castle, leader:s.leader, subLeader:s.subLeader, deck:Object.assign({}, s.deck), bench:Object.assign({}, s.bench||{}), levels:Object.assign({}, s.levels||{}), fights: s.fights||0, patches: JSON.parse(JSON.stringify(s.patches||{}))}; }
 
 // One CPU vs CPU fight. me/opp are run-like snapshots {castle, leader, subLeader, deck, patches}.
-function simulateFight(Engine, baseDefs, characters, me, opp, seed){
+// engineOpts (2026-12-01, package ARENA10): extra makeSimEngine options, e.g. the Arena's static field {field:'rain'}.
+function simulateFight(Engine, baseDefs, characters, me, opp, seed, engineOpts){
   const A = sideDefs(baseDefs, 'a', me.patches), B = sideDefs(baseDefs, 'b', opp.patches);
   const defs = Object.assign({}, baseDefs, A.extra, B.extra);
   const deckOf = (s, side)=>{ const out = {}; Object.keys(s.deck||{}).forEach(b=>{ out[side.idFor(baseId(b))] = (out[side.idFor(baseId(b))]||0) + s.deck[b]; }); return out; };
   const rnd = mulberry32(seed>>>0);
-  const engine = Engine.makeSimEngine(defs, rnd, {recordEvents:true});
+  const engine = Engine.makeSimEngine(defs, rnd, Object.assign({recordEvents:true}, engineOpts));
   const sideOf = id=> id===1 ? 'A' : 'B';
   const ch = (id, fights)=>{ const c = characters[id] || characters.castle || {id:'castle', health:30, effects:{}}; return Object.assign({}, c, {health: castleHealthFor(c.health||30, fights)}); };
   const players = {1: engine.newPlayer(1, deckOf(me, A), ch(me.castle, me.fights)), 2: engine.newPlayer(2, deckOf(opp, B), ch(opp.castle, opp.fights))};

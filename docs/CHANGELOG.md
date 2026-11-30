@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-01 Package ARENA10 step 1 (async Arena 10 / 20 rules skeleton; owner 12-01 00:30)
+- **New module `bramblewood-arena10.js`** (DOM-free, not in the UI or the page yet): 10 / 20 lobbies of you + recorded ghosts + seeded bots, the Otter starter for all, 5 lives, placement by elimination; shop of 1 card, 1 buff (bramble / your field / one card), sacrifice, combine 3 -> ★, a relic every 10 rounds; timer 20 / 40 / 35 s -5 s a decade, 10 s floor; one static field; seeded replay from the action log.
+- `simulateFight` takes optional engine options (the field); results unchanged. Proposed SQL `supabase/proposed/arena10-2026-12-01.sql` (not applied). Design: `docs/design/arena10-2026-12-01.md`; test `tests/arena10-2026-12-01.js`.
+
 ## 2026-11-30 EMOJI1
 - **⏱ trigger pips now draw as the chosen emoji set's picture** (Fluent, Twemoji, Noto) instead of the system emoji (a blank circle in headless Chromium). The scan (tools/emoji/scan_emoji.js) now counts bare U+23F1; sets and sheets regenerated with the tools. ⬆️ 💀 🃏 ⚡ 🕐 were already in all three sets.
 
