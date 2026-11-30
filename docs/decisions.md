@@ -4,6 +4,41 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**MAPORDER1-1. The new Maps 0-20 order** · Decide · Content · asked 2026-11-30
+- Six runs: fields 0-3, coast and cliffs 4-7, river and swamp 8-10, old woods 11-14 (pines frigid), ocean 15-17, savanna and desert 18-20 (hot). Ice, volcano and the world boss move to Maps 21-26.
+  - a) This order
+  - b) Keep Maps 0-7 as they are; reorder only 8-20
+  - c) Retheme only, no reorder (MAPTHEME1-1)
+- **Default:** a
+
+**MAPORDER1-2. Where the extra maps come from** · Decide · Content · asked 2026-11-30
+- Three ice and fire maps leave 0-20. Fill the gaps by promoting the side maps Clovermead (2), Lilypad Reach (8) and The Pale Desert (20). The Ice Hollow becomes main Map 22: the icy cavern.
+  - a) Promote these four
+  - b) Build new maps; side maps stay
+  - c) Promote three; build a new icy cavern
+- **Default:** a
+
+**MAPORDER1-3. Do card lists travel with their map?** · Decide · Balance · asked 2026-11-30
+- 184 cards change obtain map; Long Grass drops 15 to 3 with 8 Rares too early. Recommended: lists travel, too-early Rares get re-ranked or swapped for same-biome cards, stats refit to the new map (cards you set are only flagged).
+  - a) Lists travel, then fit
+  - b) Re-divide lists per slot
+  - c) Themes move, lists stay
+- **Default:** a
+
+**MAPORDER1-4. The 25 cards that leave Maps 0-20** · Decide · Content · asked 2026-11-30
+- They are listed only on ice and volcano maps. Seven are not ice or fire animals (berserker-boar, carrion-beetle, honey-badger-fury, obsidian-scorpion, ossuary-lammergeier, pack-mule, quillback-elder) and could join the savanna, desert or woods lists.
+  - a) Carry those seven; the rest become Map 21+ cards
+  - b) All 25 go to 21+
+  - c) Carry all 25
+- **Default:** a
+
+**MAPORDER1-5. Map 20's finale and the Babel Spire** · Decide · Content · asked 2026-11-30
+- The Pale Desert's Quicksand Queen becomes the act's final boss with the lair flair. The Caldera Wyrm and the Deep Troll King move with the Sundered Peak (Map 26). The Babel Spire is a tower, not volcanic.
+  - a) Spire opens after Map 20
+  - b) Spire moves with the Peak
+  - c) Build a new Map 20 boss fight too
+- **Default:** a
+
 **COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30
 - Four of your pairs need no engine work: strong Diurnal + Twin Strike, Draw on kill, grow each round, an Armor-granting fortifier. They suit a basic Maps 0-20 as redesigns.
   - a) Those four on Maps 0-20, the rest to expansions
@@ -30,13 +65,6 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - a) One expansion card from those parts
   - b) A new rule: moving re-arms Pounce
   - c) Not now
-- **Default:** a
-
-**MAPTHEME1-1. Biomes on Maps 0-20** · Decide · Content · asked 2026-11-30
-- Maps 0-20 already cover the basic biomes in roughly your tiers (plains 0/12/15, river-ish 4, redwoods 13, ocean 9-10, desert 18). Only the ends feel too extreme: frozen tundra 16-17, volcanic ash 19-20. Retheming them as frigid and hot changes names, art and fields only, not map order or lists.
-  - a) Keep the order; retheme 16-17 frigid, 19-20 hot; true ice, volcano and an icy cavern go to Maps 21+
-  - b) Move maps around
-  - c) Keep as is
 - **Default:** a
 
 **SKW3-1. Price the Wet shock chain** · Decide · Balance · asked 2026-11-28
@@ -360,6 +388,14 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**MAPTHEME1-1. Biomes on Maps 0-20** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- Maps 0-20 already cover the basic biomes in roughly your tiers (plains 0/12/15, river-ish 4, redwoods 13, ocean 9-10, desert 18). Only the ends feel too extreme: frozen tundra 16-17, volcanic ash 19-20. Retheming them as frigid and hot changes names, art and fields only, not map order or lists.
+  - a) Keep the order; retheme 16-17 frigid, 19-20 hot; true ice, volcano and an icy cavern go to Maps 21+
+  - b) Move maps around
+  - c) Keep as is
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 09:14: "ok agree push back the volcano and ice maps even the world boss. (Map 20) Make each biome have enough time to shine (3-4 maps) but each varies enough like how gator swamps and morrel hollows are related. Beach and cliffs are related". Plan: MAPORDER1.
 
 **ART17-1. Living card art: which way?** · Decide · Art · asked 2026-11-27 · decided 2026-11-27
 - Abyss Lantern Squid test (frames in docs/perf/art17/frames). A: the art cut into layers (water, squid, glow): depth, a pulsing lantern and spots, drifting motes; 32 KB a card; works only where the creature's colour differs from its scene. B: the flat art with a glow pulse and caustics; no extra art. Both ran without dropped frames. Detail card first, then rare pack reveals.
