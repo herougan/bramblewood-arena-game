@@ -4,62 +4,6 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**SKILLDIST1-1. Gentle Maps 0-20, new forms on 21-40** · Decide · Skills · asked 2026-11-30
-- Maps 0-20 introduce every family in a plain form, about 50 skills at 2-3 a map. Maps 21-40 bring the same families back as On Play, On Death, On Pitch, per-turn, conditional and aura forms, with 2-4 signature combos a run.
-  - a) Adopt
-  - b) Adopt, but more new skills on 21-40
-  - c) Keep CARDMAP1's skills
-- **Default:** a
-
-**SKILLDIST1-2. Simpler skills on 53 Maps 0-20 cards** · Decide · Cards · asked 2026-11-30
-- Each card keeps its map and idea and gets a skill already taught. The skill held back returns at Level 5 or as a Maps 21-40 form. Only Wolf Spider Mother (a Special) moves, to Map 21. Stats unchanged.
-  - a) All 53
-  - b) Only skills two or more runs early
-  - c) None
-- **Default:** a
-
-**SKILLDIST1-3. Four new skills for Maps 21-40** · Decide · Engine · asked 2026-11-30
-- Wound (no healing, Map 22) and Crack (strips Shield, 26) fill counter gaps. Excavate (Revive as fossils, 35) and Wither (Weaken on max Health, 38) are kinds of built skills. Gnaw is dropped: the built Plunder and Arson cover Lumber.
-  - a) Build all four
-  - b) Only Wound and Crack
-  - c) None
-- **Default:** a
-
-**SKILLDIST1-4. Where Evomax and fossils start** · Decide · Content · asked 2026-11-30
-- Evomax on Map 30 (Basalt Foundry, the sloth line); Hatchling stays unnamed until then. Fossils on Map 33: Relict there, Excavate on 35, the Coelacanth as Map 36's Special. These are the only new families on Maps 21-40.
-  - a) Evomax 30, fossils 33
-  - b) Both on Map 30
-  - c) Fossils wait for Map 40's Relic tab
-- **Default:** a
-
-**CARDMAP1-1. The card map for Maps 0-40** · Decide · Content · asked 2026-11-30
-- Lists travel with their maps, then each map is cut or filled to your own-card counts (THEME6-1): 320 own cards on Maps 0-40; the new Deep Jungle is 9 short. Applying it rewrites the map lists, packs and road decks, then a road re-measure.
-  - a) Apply it (MAPORDER1-D)
-  - b) Maps 0-20 now, 21-40 later
-  - c) I re-pick in the Map cards editor
-- **Default:** a
-
-**CARDMAP1-2. Too-early Rares from the Long Grass** · Decide · Balance · asked 2026-11-30
-- The Long Grass is now Map 3, so its Rares break the rarity floor. Moved by species: Mallard Marauder to Lilypad Reach, Fawn Scout to the Briar Maze, Stoat Cutthroat to the Old Bramble, Adder Ambusher to Frostfen, cheetah and rhino to the Savanna.
-  - a) Move as proposed
-  - b) Re-rank them Uncommon, keep them on Map 3
-  - c) Keep them on Map 3 as exceptions
-- **Default:** a
-
-**CARDMAP1-3. Counters back into Maps 0-20** · Decide · Cards · asked 2026-11-30
-- The cave, cold and tundra maps took Web, Keen Sense, Illuminate, Reach and Sturdy past Map 20. Moved in: Quarry Mole (3), Trident Caiman (8), Gallery Orb-Weaver (10), Glow-worm (12), Ironback Gorilla (18); Tide Pool Crab gives Map 4 its missing Shield.
-  - a) All six
-  - b) Only the Flying and Stealth answers (Web, Reach, Illuminate)
-  - c) None
-- **Default:** a
-
-**CARDMAP1-5. New cards for the gaps** · Decide · Cards · asked 2026-11-30
-- Nine Deep Jungle slots (Maps 39-40), Dogfighter on Gannet Cliffs (Great Skua, SKILLS3-4) and a Momentum hunter for Maps 17-20 need cards or data edits. NEWCARDS2's Hooded Pitohui fits the Deep Jungle.
-  - a) Design them next (proposal first)
-  - b) Fill Maps 39-40 with carried cards only
-  - c) Later
-- **Default:** a
-
 **COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30
 - Four of your pairs need no engine work: strong Diurnal + Twin Strike, Draw on kill, grow each round, an Armor-granting fortifier. They suit a basic Maps 0-20 as redesigns.
   - a) Those four on Maps 0-20, the rest to expansions
@@ -410,6 +354,62 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Decided
 
+**SKILLDIST1-1. Gentle Maps 0-20, new forms on 21-40** · Decide · Skills · asked 2026-11-30 · decided 2026-11-30
+- Maps 0-20 introduce every family in a plain form, about 50 skills at 2-3 a map. Maps 21-40 bring the same families back as On Play, On Death, On Pitch, per-turn, conditional and aura forms, with 2-4 signature combos a run.
+  - a) Adopt
+  - b) Adopt, but more new skills on 21-40
+  - c) Keep CARDMAP1's skills
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Adopt
+
+**SKILLDIST1-2. Simpler skills on 53 Maps 0-20 cards** · Decide · Cards · asked 2026-11-30 · decided 2026-11-30
+- Each card keeps its map and idea and gets a skill already taught. The skill held back returns at Level 5 or as a Maps 21-40 form. Only Wolf Spider Mother (a Special) moves, to Map 21. Stats unchanged.
+  - a) All 53
+  - b) Only skills two or more runs early
+  - c) None
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) All 53
+
+**SKILLDIST1-3. Four new skills for Maps 21-40** · Decide · Engine · asked 2026-11-30 · decided 2026-11-30
+- Wound (no healing, Map 22) and Crack (strips Shield, 26) fill counter gaps. Excavate (Revive as fossils, 35) and Wither (Weaken on max Health, 38) are kinds of built skills. Gnaw is dropped: the built Plunder and Arson cover Lumber.
+  - a) Build all four
+  - b) Only Wound and Crack
+  - c) None
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Build all four
+
+**SKILLDIST1-4. Where Evomax and fossils start** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- Evomax on Map 30 (Basalt Foundry, the sloth line); Hatchling stays unnamed until then. Fossils on Map 33: Relict there, Excavate on 35, the Coelacanth as Map 36's Special. These are the only new families on Maps 21-40.
+  - a) Evomax 30, fossils 33
+  - b) Both on Map 30
+  - c) Fossils wait for Map 40's Relic tab
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Evomax 30, fossils 33
+
+**CARDMAP1-1. The card map for Maps 0-40** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- Lists travel with their maps, then each map is cut or filled to your own-card counts (THEME6-1): 320 own cards on Maps 0-40; the new Deep Jungle is 9 short. Applying it rewrites the map lists, packs and road decks, then a road re-measure.
+  - a) Apply it (MAPORDER1-D)
+  - b) Maps 0-20 now, 21-40 later
+  - c) I re-pick in the Map cards editor
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Apply it (MAPORDER1-D)
+
+**CARDMAP1-2. Too-early Rares from the Long Grass** · Decide · Balance · asked 2026-11-30 · decided 2026-11-30
+- The Long Grass is now Map 3, so its Rares break the rarity floor. Moved by species: Mallard Marauder to Lilypad Reach, Fawn Scout to the Briar Maze, Stoat Cutthroat to the Old Bramble, Adder Ambusher to Frostfen, cheetah and rhino to the Savanna.
+  - a) Move as proposed
+  - b) Re-rank them Uncommon, keep them on Map 3
+  - c) Keep them on Map 3 as exceptions
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Move as proposed
+
+**CARDMAP1-3. Counters back into Maps 0-20** · Decide · Cards · asked 2026-11-30 · decided 2026-11-30
+- The cave, cold and tundra maps took Web, Keen Sense, Illuminate, Reach and Sturdy past Map 20. Moved in: Quarry Mole (3), Trident Caiman (8), Gallery Orb-Weaver (10), Glow-worm (12), Ironback Gorilla (18); Tide Pool Crab gives Map 4 its missing Shield.
+  - a) All six
+  - b) Only the Flying and Stealth answers (Web, Reach, Illuminate)
+  - c) None
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) All six
+
 **CARDMAP1-4. Skills first met past Map 20** · Decide · Skills · asked 2026-11-30 · decided 2026-11-30
 - Your rule: Maps 21-40 use skills learnt by Map 20. The lists that moved past 20 bring 42 later families (Darksight, Paralysis Powder, Armourer, Undead, the Deep Jungle's Invisible and Shade). Moving them all would empty those maps.
   - a) Allow them as each run's deepening
@@ -417,6 +417,14 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Move every such card to Maps 41+
 - **Default:** a
 - **Outcome:** Your own words 2026-11-30 21:52: "Map0-20's skills now can be simpler. Base on our previous skill set - i think you can divvy those and a few more between 0-40. Note that we will introduce fossils and Evomax at 30+ (I think!)". Plan: SKILLDIST1.
+
+**CARDMAP1-5. New cards for the gaps** · Decide · Cards · asked 2026-11-30 · decided 2026-11-30
+- Nine Deep Jungle slots (Maps 39-40), Dogfighter on Gannet Cliffs (Great Skua, SKILLS3-4) and a Momentum hunter for Maps 17-20 need cards or data edits. NEWCARDS2's Hooded Pitohui fits the Deep Jungle.
+  - a) Design them next (proposal first)
+  - b) Fill Maps 39-40 with carried cards only
+  - c) Later
+- **Default:** a
+- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Design them next (proposal first)
 
 **MAPORDER1-1. The new Maps 0-20 order** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
 - Six runs: fields 0-3, coast and cliffs 4-7, river and swamp 8-10, old woods 11-14 (pines frigid), ocean 15-17, savanna and desert 18-20 (hot). Ice, volcano and the world boss move to Maps 21-26.
