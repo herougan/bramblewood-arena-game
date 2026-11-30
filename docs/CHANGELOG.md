@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-30 Release (a6a1822fb, owner 11-30 09:14: "Release.")
+- **Shipped since 11-28:** VFX3 (Keen Sense, Siege, Bulwark, Lone Wolf / Throng / Plenty looks; undead rise as skeletons), VFX4 (boss crown arrival; Cage, Bones, Mage, Sea boss looks), ONBOARD3 (tips for Wet, Burning, Shocked, Exposed, Fragile; the Pitch tag; the first tip no longer dims your cards), TIPFIX1 (tooltips show a skill's number, e.g. "Tide 4"), CHANGE1 (Changelings removed from packs), TEXTCLEAN1, TESTFIX15-17. VFX5 came after and ships next.
+- **Tests:** smoke 3 passed, 4 cached; package tests 8 passed, 1 failed (game-texts, generated spreadsheet; TESTFIX18). GitHub flagged bal13 / bal21 / bal24 from CHANGE1's reference-deck swaps (TESTFIX18). Deploy confirmed (Production, success).
+
 ## 2026-11-30 Package VFX5 (field effects clear when they fire; owner 11-28 12:45 #5)
 - **Fights:** Thunderstorm's lightning and Scorching's heat drop onto the unit they hit (a bolt / an ember, a ring, chips); Swamp Fever, Freezing, Frostbite and Sulphur Fumes land on their unit (a ring closes in, the field's sign settles). Each starts with a spark from the Environment card that acted.
 - **Trigger pips:** Freezing and Boss surge ⬆️; Tide, High Tide, Windfall, Frostbite, Deep mines and the every-N boss gimmicks ⏱; the Frigid / Scorching / Rain card's 🕐 is the same ⏱ pip. A ⚡ flashes off a pip as it lights. Cards now also light for a Frozen arrival, the boss surge, Quicksand, the tide turning, and passive rows deciding a blow (High Canopy / Undergrowth dodge, Sandstorm / Ashy miss, Tall Grass ×2, Rook's Row / Bishop's Path).
