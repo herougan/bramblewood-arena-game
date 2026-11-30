@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-01 00:19 Owner: long-range eras after Map 40
+Verbatim: "40-50 im not sure. I think we ramp up the expansion, conquest and civil society aspects. 50-60 i recall i said magic. 60-70, not sure - escalates to learning about darkness (devilry) in 66. same for lightness (ecclesia) in 77."
+- Eras (roadmap, not built): Maps 41-50 expansion, conquest and civil society (the Kingdom maps fit); 51-60 magic; 61-70 escalation, darkness (Devilry) learnt at Map 66; lightness (Ecclesia) at Map 77. Written into docs/roadmap-and-backlog.md.
+
 ## 12-01 00:18 Owner: no magic in 0-40; Evomax 31+, Fossils 35+
 Verbatim: "When done, continue. Map0-40 shouldnt't contain magical creatures by the way. Evomax creatures slowly get introduced at Map 31+. Fossil creatures, 35+ (but these are rare, maybe 1 per 3 maps kind of frequency)"
 - [ ] MAGIC0: no magical creatures on Maps 0-40 (SKILLVAR1 flags them; CARDMAP fix replaces them with natural animals).

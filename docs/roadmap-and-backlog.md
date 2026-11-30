@@ -119,3 +119,14 @@ eslint-plugin-security): 141 errors (mostly cognitive-complexity flags on
 (Earlier status updates trimmed from this working copy for length — full history lives in this
 doc's prior saved versions and on the **Bramblewood — Open Items** microsite, which remains the
 canonical item-by-item tracker.)
+
+
+## Eras after Map 40 (owner 2026-12-01 00:19)
+"40-50 im not sure. I think we ramp up the expansion, conquest and civil society aspects. 50-60 i recall i said magic. 60-70, not sure - escalates to learning about darkness (devilry) in 66. same for lightness (ecclesia) in 77."
+| Maps | Era |
+|---|---|
+| 0-40 | Natural animals only (no magic); Evomax from 31, Fossils from 35 (rare) |
+| 41-50 | Expansion, conquest and civil society (Kingdom: Goldfeather, cities; Babel Spire at 50) |
+| 51-60 | Magic |
+| 61-70 | Escalation; darkness (Devilry) learnt at Map 66 |
+| 71-80 | Lightness (Ecclesia) learnt at Map 77 |
