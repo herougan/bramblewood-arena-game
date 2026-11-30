@@ -37,7 +37,8 @@ const mains = real.filter(m=> !m.sub);
 ok(mains.slice(0, 22).every(m=> W.MAP_SEASON[m.id]), 'Maps 0-21 by number are all in the table');
 const want = {m1:'spring', mf:'spring', mb:'coast', mc:'coast', m2:'summer', mw:'summer', m8:'autumn', mu:'autumn', m4:'deep', mk:'coast', m7:'coast', m10:'winter', mh:'autumn', mr:'autumn', m5:'summer', ml:'autumn', mt:'winter', m6:'winter', md:'desert', m3:'ash', m11:'ash', m21:'winter'};
 ok(Object.keys(want).every(id=> W.MAP_SEASON[id] === want[id]), 'Maps 0-21 keep the seasons this package set (change the table and this list together)');
-const used = new Set(mains.slice(0, 22).map(m=> W.MAP_SEASON[m.id])); ok(W.KINDS.every(k=> used.has(k)), 'the road through Maps 0-21 meets all eight kinds');
+// 2026-11-30 (MAPORDER1-B, owner: volcano and ice pushed back): ash first comes at Ashen Spurn (Map 29), so the eight kinds are met by Map 36
+const used = new Set(mains.slice(0, mains.findIndex(m=> m.id === 'mjd') + 1).map(m=> W.MAP_SEASON[m.id])); ok(W.KINDS.every(k=> used.has(k)), 'the road through Maps 0-36 meets all eight kinds');
 
 // 2. fallbacks and the route
 { const M = [{id:'a'}, {id:'b'}, {id:'c'}, {id:'s', sub:true, parent:'b'}, {id:'t', sub:true, parent:'b'}, {id:'zz', sub:true, parent:'m6'}, {id:'yy', endless:true, parent:'m1'}, {id:'xx'}];

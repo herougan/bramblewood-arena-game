@@ -24,11 +24,13 @@ const ms = src.indexOf('const CONQUEST_MAPS = ['), me = src.indexOf('\n];', ms) 
 const dg = src.indexOf('function endlessDungeon(cfg){'), de = src.indexOf('const CONQUEST_MAPS_BASELINE', dg);
 const fn = name=>{ const i = src.indexOf(`function ${name}(`); let d = 0, j = src.indexOf('{', i); for(; j < src.length; j++){ if(src[j] === '{') d++; else if(src[j] === '}' && --d === 0) break; } return src.slice(i, j + 1); };
 const CONQUEST_MAPS = new Function(src.slice(ms, me) + '\n' + src.slice(dg, de) + '\nreturn CONQUEST_MAPS;')();
-const codeOf = new Function('CONQUEST_MAPS', [fn('mainConquestMaps'), fn('mapNumberOf'), fn('skirmishCode')].join('\n') + '; return skirmishCode;')(CONQUEST_MAPS);
+const {codeOf, mapNumberOf} = new Function('CONQUEST_MAPS', [fn('mainConquestMaps'), fn('mapNumberOf'), fn('skirmishCode')].join('\n') + '; return {codeOf: skirmishCode, mapNumberOf};')(CONQUEST_MAPS);
 let fights = 0;
 CONQUEST_MAPS.forEach(m=> m.nodes.forEach(n=>{
   if(n.kind === 'tutorial') return; fights++;
-  ok(m.id === 'mtut' ? codeOf(m.id, n.key) === 'T-' + (m.nodes.indexOf(n) + 1) : n.key === codeOf(m.id, n.key), `${m.id}: key ${n.key} is shown as ${codeOf(m.id, n.key)}`);
+  // 2026-11-30 (MAPORDER1-B): keys keep the code they were saved under; the shown code follows the map's number now (main N-k, side N-A-k, endless node.code)
+  const no = mapNumberOf(m.id), shown = codeOf(m.id, n.key);
+  ok(m.id === 'mtut' ? shown === 'T-' + (m.nodes.indexOf(n) + 1) : (n.code ? shown === n.code && n.code.startsWith(no + '-') : shown.startsWith(no + '-') && m.nodes.filter(x=> x.kind !== 'tutorial' && codeOf(m.id, x.key) === shown).length === 1), `${m.id}: key ${n.key} is shown as ${shown} (Map ${no}, one code a fight)`);
   (n.requires||[]).forEach(r=> ok(m.nodes.some(x=> x.key === r), `${m.id}:${n.key} requires ${r}, which is on the map`));
 }));
 CONQUEST_MAPS.filter(m=> m.entry && m.entry.after).forEach(m=>{ const p = CONQUEST_MAPS.find(x=> x.id === m.parent); ok(p && p.nodes.some(n=> n.key === m.entry.after), `${m.id}: entrance opens after ${m.entry.after} on ${m.parent}`); });
@@ -47,7 +49,8 @@ Object.keys(T).forEach(mid=>{
   news.forEach(k=> ok(M.migrateNodeKey(mid, M.legacyNodeKey(mid, k)) === k, `${mid}: ${k} round-trips`));
 });
 // 2026-10-18 (package PD): a side map born after the rename (the Pale Desert, mpd) has its code as its key from the start (18-A-1 ...).
-CONQUEST_MAPS.filter(m=> !T[m.id] && !m.endless) /* 2026-10-16: every endless map (mm, mlb, tw) has X-CODE-n keys */.forEach(m=> m.nodes.forEach(n=> ok(n.kind === 'tutorial' || (m.sub ? /^\d+-[A-Z]-\d+$/ : /^\d+-\d+$/).test(n.key), `${m.id}: ${n.key} needed no rename`)));
+const MO1_PROMOTED = new Set(['mq', 'mp', 'mo', 'mj', 'my', 'mpd', 'mi', 'mv', 'm9', 'me', 'mn', 'mjd']); // 2026-11-30 (MAPORDER1-B): side maps promoted to main maps keep their side-map keys (saves)
+CONQUEST_MAPS.filter(m=> !T[m.id] && !m.endless) /* 2026-10-16: every endless map (mm, mlb, tw) has X-CODE-n keys */.forEach(m=> m.nodes.forEach(n=> ok(n.kind === 'tutorial' || (m.sub || MO1_PROMOTED.has(m.id) ? /^\d+-[A-Z]-\d+$/ : /^\d+-\d+$/).test(n.key), `${m.id}: ${n.key} needed no rename`)));
 ok(M.migrateNodeKey('mf', 'f-1') === '1-1' && M.migrateNodeKey('m1', '1-1') === '0-1' && M.migrateNodeKey('mq', 'q-2') === '1-A-2', 'f-1 → 1-1, the Outskirts\' 1-1 → 0-1, q-2 → 1-A-2');
 ok(M.migrateNodeKey('mm', 'mm-37') === '6-MM-37' && M.legacyNodeKey('mm', '6-MM-37') === 'mm-37', 'the endless dungeon: mm-37 ↔ 6-MM-37');
 ok(M.migrateNodeKey('mtut', 'tutorial') === 'tutorial' && M.migrateNodeKey('mtut', 't-3') === 'T-3' && M.migrateNodeKey('mt', 't-3') === '16-3', 'tutorials stay; mtut t-3 and mt t-3 go their own ways');

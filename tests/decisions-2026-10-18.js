@@ -76,7 +76,8 @@ ok(/mapIdAt\(3\) && m\.conquestNode\.mapId===mapIdAt\(3\) && !loadDialogueFlags\
 ok(/function rollEggDrop\(node, mapId, firstClear\)\{\n  const p = eggChanceFor\(node, mapId, firstClear\);[^\n]*\n  const kind = eggKindForNode\(node\);/.test(src), '3. random eggs and the sure egg share eggKindForNode');
 
 // --- 4. Lilypad Reach
-{ const mp = CONQUEST_MAPS.find(m=> m.id === 'mp'); ok(mp && mp.entry.afterMapCleared === mapAt(6).id, `4. Lilypad Reach waits on Map 6 (${mapAt(6).name})`);
+// 2026-11-30 (MAPORDER1-B): Lilypad Reach is main Map 6 itself now (after Gannet Cliffs, Map 5)
+{ const mp = CONQUEST_MAPS.find(m=> m.id === 'mp'); ok(mp && !mp.sub && mapAt(6) === mp && mp.unlockAfter === mapAt(5).id, `4. Lilypad Reach is Map 6, after Map 5 (${mapAt(5).name})`);
   ok(/gateMap\.name \+ \(!gateMap\.sub && mapNumberOf\(gateMap\.id\) != null \? ` \(Map \$\{mapNumberOf\(gateMap\.id\)\}\)` : ''\)/.test(fn('subMapEntrancesHTML')), '4. the lock names the map and its number'); }
 
 // --- 5. cost 5+
@@ -121,7 +122,7 @@ ok(/\nconst DECK_PROMPT_FLOORS = \[/.test(src) && /level = collectionStats\(\)\.
   ok(/regen:'v'/.test(constLine('SB_DEFAULT_SKILLS')) && !/\bdry:/.test(constLine('SB_DEFAULT_SKILLS')), "8. (the Test Lab prices Regeneration at its value and Dry at the default 1, as above)");
   const md = CONQUEST_MAPS.find(m=> m.id === 'md');
   // 2026-11-04 (TESTFIX1): DV (2026-10-22, the map divvy, project-state DV1 / DV2) made it a Glass Dunes pack card (RW5: Pack 3) instead of the 18-3 reward
-  ok(mains.indexOf(md) === 18 && d.source && ((d.source.kind === 'map' && d.source.id === 'md' && md.nodes.some(n=> n.key === d.source.node && n.kind === 'skirmish')) || (d.source.kind === 'pack' && d.source.map === 'md')), `8. a card of Map 18, The Glass Dunes (${JSON.stringify(d.source)})`);
+  ok(mains.indexOf(md) === 19 /* 2026-11-30 (MAPORDER1-B): the Glass Dunes are Map 19 */ && d.source && ((d.source.kind === 'map' && d.source.id === 'md' && md.nodes.some(n=> n.key === d.source.node && n.kind === 'skirmish')) || (d.source.kind === 'pack' && d.source.map === 'md')), `8. a card of Map 19, The Glass Dunes (${JSON.stringify(d.source)})`);
   const RR = new Function(src.slice(src.indexOf('// ROAD_RARITY:BEGIN'), src.indexOf('// ROAD_RARITY:END')) + '\nreturn {roadRarityOk};')();
   ok(RR.roadRarityOk(d.rarity, 18, 'skirmish'), '8. Uncommon is within a Map 18 skirmish\'s rarity cap');
   // 2026-11-05 (BAL16): CONTENT10's lists keep the Dromedary on the Glass Dunes' side map (the Pale Desert, mpd) only, so BAL16 rebuilt the

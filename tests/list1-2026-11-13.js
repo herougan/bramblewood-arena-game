@@ -27,7 +27,7 @@ dump.forEach(r => ok(picks[r.data.mapId] && same(picks[r.data.mapId].yes, r.data
 const MX1 = J('docs/design/mapexec1-ops-2026-11-25.json');
 const parentOf = s => Object.keys(P).find(t => (P[t].submaps || {})[s]);
 Object.entries(picks).forEach(([k, e]) => {
-  if (e.sub) { const l = P[parentOf(k)].submaps[k]; ok(e.yes.filter(id => C[id] && !(k === 'm9' && id === 'granite-ox-golem')).every(id => l.includes(id)) /* 2026-11-19 DEC19-DATA (LIST1-1 a): Granite Ox Golem left the Basalt Foundry for Malachite Golem */, `1. side ${k}: every Yes is on its list`); return; }
+  if (e.sub) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || []; /* 2026-11-30 (MAPORDER1-B): a promoted side map's list is its own entry */ ok(e.yes.filter(id => C[id] && !(k === 'm9' && id === 'granite-ox-golem')).every(id => l.includes(id)) /* 2026-11-19 DEC19-DATA (LIST1-1 a): Granite Ox Golem left the Basalt Foundry for Malachite Golem */, `1. side ${k}: every Yes is on its list`); return; }
   // 2026-11-18 (TESTFIX): + BOLT2's moves (owner 11-17 17:32), then FOLD6's list moves and CONTENT13's cards (OWN-1117-3)
   const BOLT2 = { m21: ['archerfish'], m11: ['fire-salamander'] };
   const want0 = withListMoves(k, null, e.yes.concat(ADM[k] || []).filter(id => C[id]).concat(k === 'md' ? ['barrel-cactus'] : []).concat((BOLT2[k] || []).filter(id => P[k].cards.includes(id))), P[k].cards);

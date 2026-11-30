@@ -24,8 +24,9 @@ const between = (a, b)=>{ const i = src.indexOf(a), j = src.indexOf(b, i); retur
 const fakeStorage = ()=>{ const m = new Map(); return {getItem: k=> m.has(k) ? m.get(k) : null, setItem: (k, v)=> m.set(k, String(v)), removeItem: k=> m.delete(k)}; };
 
 // ---------- 1. Murgle Mayhem ----------
-ok(/^const MURGLE_RELEASED = true, MURGLE_OPENS_AFTER_MAP = 'm7';/m.test(src), '1. Murgle Mayhem is released and opens after Map 10 (m7) is cleared');
-ok(/id:'mm', code:'MM', mapNumber:6, parent:'m8', preview: !MURGLE_RELEASED && DAILY_DUNGEONS_HIDDEN, entry:\{x:88, y:16, after:'6-8', afterMapCleared: MURGLE_OPENS_AFTER_MAP,/.test(src), '1. it stays on Sable Swampmire (m8) behind 6-8, gated on the map');
+// 2026-11-30 (MAPORDER1-B): Map 10 is The Briar Maze (mh); Murgle's host Sable Swampmire is Map 8, its codes 8-MM-n on keys 6-MM-n (keyNo)
+ok(/^const MURGLE_RELEASED = true, MURGLE_OPENS_AFTER_MAP = 'mh';/m.test(src), '1. Murgle Mayhem is released and opens after Map 10 (mh) is cleared');
+ok(/id:'mm', code:'MM', keyNo:6, mapNumber:8, parent:'m8', preview: !MURGLE_RELEASED && DAILY_DUNGEONS_HIDDEN, entry:\{x:88, y:16, after:'6-8', afterMapCleared: MURGLE_OPENS_AFTER_MAP,/.test(src), '1. it stays on Sable Swampmire (m8) behind 6-8, gated on the map');
 ok(/^const DAILY_DUNGEONS_HIDDEN = true;/m.test(src) && /id:'muc'[^\n]*preview: DAILY_DUNGEONS_HIDDEN/.test(src) && /id:'mlb'[^\n]*\|\| DAILY_DUNGEONS_HIDDEN/.test(src), '1. the Undercroft and the Long Burrow stay hidden');
 ok(/const DAILY_DUNGEON_PAY = \{mm: \{dust: 69, gold: 46\}, muc: \{blossoms: 63\}\};/.test(src), '1. its pay is unchanged (69 Dust, 46 Leaves a won floor)');
 { const iu = fnSrc('isMapUnlocked'); ok(/map\.entry && map\.entry\.afterMapCleared && !conquestMapCleared\(map\.entry\.afterMapCleared\)\) return false/.test(iu), '1. isMapUnlocked honours afterMapCleared');

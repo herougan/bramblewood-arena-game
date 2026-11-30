@@ -35,7 +35,7 @@ ok(JSON.stringify(H.SHIELD_RULE_MULT) === JSON.stringify(MULT), 'the multipliers
 
 // --- 1. every node follows the rule; the come-back-later fights on Map 0's side maps count as the map that opens them
 // (coordinator 2026-10-18): T-2 / T-3 / T-4 as Maps 1 / 8 / 18 (TUT_SIDE_GATE), the Old Bramble as Map 17 (shieldMap)
-const EFFECTIVE = {'T-2':1, 'T-3':8, 'T-4':18, '0-B-1':17, '0-B-2':17, '0-B-3':17, '0-B-4':17};
+const EFFECTIVE = {'T-2':1, 'T-3':8, 'T-4':18, '0-B-1':12, '0-B-2':12, '0-B-3':12, '0-B-4':12}; // 2026-11-30 (MAPORDER1-B): the Old Bramble is main Map 12
 let n = 0, nOverride = 0; const seen = {};
 // 2026-10-19 (BF5, owner 21:36: "HALF everything"): a fight's bramble and its Shield are built at BRAMBLE_SCALE 0.5 (the stored numbers stay)
 const BS = v=> v > 0 ? Math.max(1, Math.round(v * 0.5)) : v;
@@ -54,14 +54,15 @@ ok(n > 400, `${n} nodes checked`);
 const byKey = (mapId, key)=> CONQUEST_MAPS.find(m=> m.id === mapId).nodes.find(x=> x.key === key);
 const sh = (mapId, key)=> H.skirmishCastle(byKey(mapId, key)).rule; // the rule's value (a node the skirmish pass tuned shows its override, checked above)
 ok(sh('m1', '0-2') === 0 && sh('m1', '0-4') === 0, 'Map 0: no Shield (skirmish, boss)');
-ok(sh('m21', '21-1') === BS(21) && sh('m21', '21-4') === BS(32) && sh('m21', '21-6') === BS(63), 'Map 21: skirmish 21, elite round(31.5) = 32, boss 63 (halved: 11, 16, 32)');
-ok(sh('mc', '3-1') === BS(3) && sh('mc', '3-5') === BS(5) && sh('mc', '3-7') === BS(9), 'Map 3: skirmish 3, elite round(4.5) = 5, boss 9 (halved: 2, 3, 5)');
+// 2026-11-30 (MAPORDER1-B, MAPORDER2): pins at the new numbers: Quiet Summit 27, Gannet Cliffs 5, Murgle off Map 8, Eye of the Volcano main 31, Sundered Peak 32, Old Bramble main 12
+ok(sh('m21', '21-1') === BS(27) && sh('m21', '21-4') === BS(41) && sh('m21', '21-6') === BS(81), 'Map 27 (the Quiet Summit): skirmish 27, elite round(40.5) = 41, boss 81 (halved: 14, 21, 41)');
+ok(sh('mc', '3-1') === BS(5) && sh('mc', '3-5') === BS(8) && sh('mc', '3-7') === BS(15), 'Map 5 (Gannet Cliffs): skirmish 5, elite round(7.5) = 8, boss 15 (halved: 3, 4, 8)');
 // 2026-10-19 (BF): a side map counts a map past its parent, so Murgle Mayhem (off Map 6) is Map 7 and its floor 10 Map 11.5
-ok(sh('mm', '6-MM-10') === BS(23), 'a mini-boss on a Map 6 endless floor 10: 23 (BF: the side map counts as Map 7, the floor as Map 11.5; LV 21, was 12)');
-ok(sh('me', '20-A-4') === BS(32) && sh('mx', '20-B-4') === BS(63) && sh('m11', '20-10') === BS(60) && sh('m11', '20-R') === BS(60), 'Map 20: dungeon 32 and world boss 63 (BF: its side maps count as Map 21), campaign boss 60, raid 60');
+ok(sh('mm', '6-MM-10') === BS(27), 'a mini-boss on a Map 8 endless floor 10: 27 (BF: the side map counts as Map 9, the floor as Map 13.5)');
+ok(sh('me', '20-A-4') === BS(47) && sh('mx', '20-B-4') === BS(99) && sh('m11', '20-10') === BS(96) && sh('m11', '20-R') === BS(96), 'Maps 31-32: the Eye\'s dungeon 47 (main Map 31), the Lair\'s world boss 99 (a side map of 32 counts as 33), the Peak\'s campaign boss 96, raid 96');
 { const tot = (m, k)=> H.skirmishCastle(byKey(m, k)).total, shv = (m, k)=> H.skirmishCastle(byKey(m, k)).rule;
   ok(shv('mtut', 'T-2') === BS(1) && shv('mtut', 'T-3') === BS(8) && shv('mtut', 'T-4') === BS(27), `T-2 / T-3 / T-4 Shield ${shv('mtut', 'T-2')} / ${shv('mtut', 'T-3')} / ${shv('mtut', 'T-4')}`);
-  ok(shv('mo', '0-B-1') === BS(17) && shv('mo', '0-B-4') === BS(51), `the Old Bramble: skirmish 17, boss 51 (halved: 9, 26)`);
+  ok(shv('mo', '0-B-1') === BS(12) && shv('mo', '0-B-4') === BS(36), `the Old Bramble (main Map 12): skirmish 12, boss 36 (halved: 6, 18)`);
   console.log(`  come-back-later totals: T-2 ${tot('mtut', 'T-2')}, T-3 ${tot('mtut', 'T-3')}, T-4 ${tot('mtut', 'T-4')}, 0-B-1 ${tot('mo', '0-B-1')}, 0-B-2 ${tot('mo', '0-B-2')}, 0-B-3 ${tot('mo', '0-B-3')}, 0-B-4 ${tot('mo', '0-B-4')}`); }
 // 2026-10-19 (package CB): the card pass's curve retune gave 21-1 a Shield of its own (shieldOverride 63), so the canary reads the fight
 // without it: its old hqHp 180 still must not turn into Shield
@@ -76,7 +77,7 @@ ok(sh('me', '20-A-4') === BS(32) && sh('mx', '20-B-4') === BS(63) && sh('m11', '
   const z = Object.assign({}, base, {shieldOverride: 0}); H.NODE_MAP_HINT.set(z, 'mc');
   ok(H.skirmishCastle(z).shield === 0 && H.skirmishCastle(z).overridden, 'an override of 0 means no Shield');
   const legacy = Object.assign({}, base, {armour: 140, armourLayers: [100, 40]}); H.NODE_MAP_HINT.set(legacy, 'mc');
-  ok(H.skirmishCastle(legacy).shield === BS(3) && !H.skirmishCastle(legacy).overridden, 'old armour / armourLayers are ignored (the rule stands)'); }
+  ok(H.skirmishCastle(legacy).shield === BS(5) && !H.skirmishCastle(legacy).overridden, 'old armour / armourLayers are ignored (the rule stands: Map 5 since MAPORDER1-B)'); }
 
 // --- 3. Health; the base bramble on Map 0's road; the tutorial
 { const m1 = CONQUEST_MAPS.find(m=> m.id === 'm1');

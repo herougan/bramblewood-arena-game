@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;
 const readJsonl = f=>{ try{ return fs.readFileSync(path.join(ROOT, 'docs', 'balance', f), 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };
-const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved);
+const mains = G.CONQUEST_MAPS.filter(m=> !m.sub); // 2026-11-30 (MAPORDER1-B): reserved slots kept so an index is the map number (Reserved 24, 37-40 sit inside the road); loops skip maps with no deck
 const near = (a, b, e)=> Math.abs(a - b) <= (e || 1e-9);
 
 // ---- 1. the curves
@@ -31,7 +31,7 @@ const near = (a, b, e)=> Math.abs(a - b) <= (e || 1e-9);
 const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find(x=> x.deck && x.kind !== 'tutorial'); const nn = Object.assign({}, n0, {kind, key: '__t'}); G.NODE_MAP_HINT.set(nn, m.id); return nn; };
 { let last = -1, mono = true, line = true;
   // 2026-10-19 (BF3, owner 16:22: "In Map 5+, there's lvl 1-2. In Map 10+, there will be lvl 2+"): the enemy's level is the owner's schedule
-  for(let no = 0; no < mains.length; no++){ if(!mains[no].nodes.some(x=> x.deck)) continue; const L = G.roadEnemyLevelExact(fightAt(no, 'skirmish'));
+  for(let no = 0; no < mains.length; no++){ if(!mains[no].nodes.some(x=> x.deck) || mains[no].endless /* 2026-11-30 (MAPORDER1-B): the Long Burrow's floors in a main slot climb on their own */) continue; const L = G.roadEnemyLevelExact(fightAt(no, 'skirmish'));
     if(L < last - 1e-9) mono = false; last = L; if(no >= 2 /* 2026-10-23 (EB): Maps 0-1 follow EARLY_ENEMY_LEVEL */ && !near(L, Math.round(G.roadEnemyScheduleLevel(no) * 100) / 100, 0.001)) line = false; }
   ok(mono, '1. the enemy\'s level only rises along the road');
   ok(line && !G.ROAD_LEVEL_CURVE.enemyKeepsPace, '1. the enemy\'s level is the owner\'s schedule (BF3; enemyKeepsPace off)');
@@ -41,7 +41,8 @@ const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find
     && G.roadEnemyLevelExact(fightAt(7, 'skirmish')) === 1 && G.roadEnemyLevelExact(fightAt(9, 'skirmish')) === 2 && G.roadEnemyLevelExact(fightAt(10, 'skirmish')) === 2 && G.roadEnemyLevelExact(fightAt(20, 'skirmish')) === 4 && G.roadEnemyLevelExact(fightAt(20, 'boss')) === 5,
     '1. the enemy: Lv 0 on Map 0 and from Lv 0 on Map 1 (EB), Lv 1 on Maps 2-4, Lv 2 from Map 5 (hardest fights first, every fight by Map 9), Lv 2 on Map 10\'s first skirmish, Lv 4 on Map 20\'s and Lv 5 in its boss (BAL2)');
   ok(G.roadEnemyLevelExact(fightAt(15, 'boss')) === 4 && G.roadEnemyLevelExact(fightAt(15, 'elite')) === 4 && G.roadEnemyLevelExact(fightAt(15, 'skirmish')) === 3 && G.roadEnemyLevelExact(fightAt(14, 'boss')) === G.roadEnemyLevelExact(fightAt(14, 'skirmish')), '1. a new level comes in the boss and the elites first (Map 15: Lv 4 there, Lv 3 in the first skirmish; Map 14 all Lv 3) (BAL2)');
-  const w = G.CONQUEST_MAPS.find(m=> m.id === 'm11').nodes.find(x=> x.kind === 'worldboss'); G.NODE_MAP_HINT.set(w, 'm11');
+  // 2026-11-30 (MAPORDER1-B): Map 20 is The Pale Desert; its ender takes Map 20's world-boss kind (applyRoadKinds)
+  const w = G.CONQUEST_MAPS.find(m=> m.id === 'mpd').nodes.find(x=> x.kind === 'worldboss'); G.NODE_MAP_HINT.set(w, 'mpd');
   ok(w && G.roadMapOfFight(w) === 20 + G.ROAD_LEVEL_CURVE.bossMaps && G.roadEnemyLevelExact(w) > 1, '1. the Map 20 world boss is levelled like a boss, two maps on (it fought at its printed level before)');
   // 2026-10-19 (BF): levelForGain inverts the BF curve's mean gain (FORGE_MEAN_GAIN); every level is a stat step now
   ok(near(G.levelForGain(0), 1) && [2, 3, 4, 6, 9, 10].filter(L=> G.gainOfLevel(L) > G.gainOfLevel(L - 1) + 1e-9 /* BF5 10-21: at halved sizes a level can add nothing (Lv 3 = Lv 2): the inverse lands on the first level of a step */).every(L=> near(G.levelForGain(G.gainOfLevel(L)), L, 1e-6)), '1. levelForGain is the inverse of the mean gain at every level that adds');
@@ -55,7 +56,7 @@ const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find
     m.nodes.filter(x=> x.kind === 'skirmish').forEach(x=>{ G.NODE_MAP_HINT.set(x, id); const L = G.roadMapOfFight(x), S = G.ruleShieldOf(x); if(L < lastL - 1e-9 || S < lastS) mono = false; /* 2026-10-19 (BF): the map it counts as (its level depends on its deck now) */ lastL = L; lastS = S; });
     ok(mono, `2. ${id}: the map it counts as and the Shield climb floor by floor`); }
   const k10 = G.CONQUEST_MAPS.find(x=> x.id === 'mm').nodes.find(x=> x.floor === 10); G.NODE_MAP_HINT.set(k10, 'mm');
-  ok(G.roadMapOfFight(k10) === 6 + 1 + 4.5 && G.ruleShieldOf(k10) === Math.round(11.5 * 2), '2. the Murgle King on floor 10 counts as Map 11.5: its parent Map 6, a map ahead (BF), 4.5 maps of floors (its Shield 23 by rule)');
+  ok(G.roadMapOfFight(k10) === 8 + 1 + 4.5 && G.ruleShieldOf(k10) === Math.round(13.5 * 2), '2. the Murgle King on floor 10 counts as Map 13.5: its parent Map 8 (Sable Swampmire since MAPORDER1-B), a map ahead (BF), 4.5 maps of floors (its Shield 27 by rule)');
   ok(/floorPct: \(ctx\.node\.floor - 1\) \* ENDLESS_FLOOR_CURVE\.floorPct/.test(B.src) && /floorPct: \(node\.floor - 1\) \* ENDLESS_FLOOR_CURVE\.floorPct/.test(B.src), '2. the game and the reference fight both use the floor curve'); }
 
 // ---- 3. overrides

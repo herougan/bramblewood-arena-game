@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 2026-11-19 (package RAIDGATE, owner 00:02, decision OWN-1119-1): The Deep Dark, a side map inside The Sunken Depths, opens after Map 21;
+// 2026-11-19 (package RAIDGATE, owner 00:02, decision OWN-1119-1): The Deep Dark (main Map 36 since 2026-11-30, MAPORDER1-B; was a side map inside The Sunken Depths);
 // its boss clear opens the first raid. Checks: the map's data and decks (existing cards on its own list, Map 21 strength), the gate as
 // isMapUnlocked reads it (lifted from arena_app.js), the raid spot and its auto-open, the Home note, texts in 12 packs, the decision.
 'use strict';
@@ -13,19 +13,18 @@ const MAPS = G.CONQUEST_MAPS, byId = id=> MAPS.find(m=> m.id === id);
 const cards = new Set(JSON.parse(rd('canonical/cards.json')).map(c=> c.id));
 const pools = JSON.parse(rd('canonical/map-pools.json')).maps;
 
-// 1. the map
-const dd = byId('mjd'), m21 = G.mapNumberOf('m21') === 21 ? byId('m21') : null;
-ok(dd && dd.sub && dd.parent === 'm7' && dd.entry && dd.entry.host === 'mj', '1. The Deep Dark is a side map of Map 10 drawn inside The Sunken Depths');
-ok(dd && dd.entry.afterMapCleared === 'm21' && m21, '1. it opens once Map 21 is cleared');
-ok(dd && !dd.entry.after, '1. no fight of The Sunken Depths gates it (only Map 21 and the Depths being open)');
-ok(G.mapNumberOf('mjd') === 10 && G.mapUnlockNumberOf('mjd') === 21, '1. it counts as Map 10 for its codes and opens at Map 21');
+// 1. the map (2026-11-30, MAPORDER1-B, MAPORDER2: main Map 36, the Underground run's last map, after The Glimmer Depths; the Long Burrow's
+// endless slot, 35, is passed over by the chain. Was a side map inside The Sunken Depths opening after Map 21)
+const dd = byId('mjd'), m21 = byId('m21');
+ok(dd && !dd.sub && !dd.entry && dd.shieldMap == null && G.mapNumberOf('mjd') === 36, '1. The Deep Dark is main Map 36');
+ok(dd && dd.unlockAfter === 'mn' && G.mapNumberOf('mn') === 34 && G.mapNumberOf('mlb') === 35, '1. it opens once Map 34, The Glimmer Depths, is cleared (the Long Burrow, 35, is skipped)');
 const fights = dd ? dd.nodes : [];
 ok(fights.length >= 3 && fights.length <= 4 && /boss/.test(fights[fights.length - 1].kind), '1. 3-4 fights, the last a boss');
-ok(fights.every((f, i)=> f.key === `10-B-${i + 1}`), '1. keys 10-B-1 ... (10-A is The Sunken Depths)');
-ok(dd && dd.shieldMap === 21 && fights.every(f=>{ try{ if(G.NODE_MAP_HINT) G.NODE_MAP_HINT.set(f, 'mjd'); }catch(e){} return G.nodeMapNumber(f) === 21; }), '1. its fights count as Map 21 (level and Shield)');
+ok(fights.every((f, i)=> f.key === `10-B-${i + 1}`), '1. keys stay 10-B-1 ... (saves)');
+ok(fights.every(f=>{ try{ if(G.NODE_MAP_HINT) G.NODE_MAP_HINT.set(f, 'mjd'); }catch(e){} return G.nodeMapNumber(f) === 36; }), '1. its fights count as Map 36 (level and Shield)');
 // 2. decks: existing cards only, all on the map's own list, Map 21-sized
-const list = new Set(((pools.m7 || {}).submaps || {}).mjd || []);
-ok(list.size >= 8, '2. its list is in canonical/map-pools.json (m7 submaps.mjd)');
+const list = new Set((pools.mjd || {}).cards || []);
+ok(list.size >= 8, '2. its list is in canonical/map-pools.json (its own entry, mjd.cards)');
 const sizes21 = m21.nodes.filter(x=> x.deck).map(x=> Object.values(x.deck).reduce((a, b)=> a + b, 0));
 fights.forEach(f=>{ const ids = Object.keys(f.deck || {}), size = ids.reduce((a, id)=> a + f.deck[id], 0);
   ok(ids.length && ids.every(id=> cards.has(id)), `2. ${f.key}: every card exists (no new cards)`);
@@ -43,14 +42,12 @@ const all = id=> byId(id).nodes.filter(x=> x.kind !== 'tutorial').map(x=> id + '
 const prog = done=> ({completed: done, ranks: {}});
 const mains = MAPS.filter(m=> !m.sub), upTo = k=> [].concat(...mains.slice(0, k + 1).map(m=> all(m.id)));
 const tut = [].concat(...MAPS.map(m=> m.nodes.filter(x=> x.kind === 'tutorial').map(x=> m.id + ':' + x.key)));
-mains.slice(0, 21).forEach(m=> cleared.add(m.id));
-ok(!gate.isMapUnlocked(dd, prog(tut.concat(upTo(20), all('mj')))), '3. locked with Maps 0-20 and The Sunken Depths cleared');
-cleared.add('m21');
-ok(gate.isMapUnlocked(dd, prog(tut.concat(upTo(21), all('mj')))), '3. open once Map 21 is cleared too');
-const mjKey = byId('mj').entry.after;
-ok(mjKey && !gate.isMapUnlocked(dd, prog(tut.concat(upTo(21).filter(id=> id !== 'm7:' + mjKey)))), '3. still locked while The Sunken Depths is (its entrance fight on Coral Current not won)');
-ok(gate.isMapUnlocked(dd, prog(tut.concat(upTo(21)))), '3. open with Map 21 cleared, before any Sunken Depths fight');
-ok(HOST('mjd') === 'mj' && HOST('mj') === 'm7' && MAPS.filter(m=> m.sub && m.entry && m.entry.host).every(m=> m.id === 'mjd'), '3. host: The Sunken Depths for The Deep Dark, the parent for every other side map');
+const iGd = mains.findIndex(m=> m.id === 'mn'); mains.slice(0, iGd).forEach(m=> cleared.add(m.id));
+ok(!gate.isMapUnlocked(dd, prog(tut.concat(upTo(iGd - 1)))), '3. locked with every map before The Glimmer Depths cleared');
+cleared.add('mn');
+ok(gate.isMapUnlocked(dd, prog(tut.concat(upTo(iGd)))), '3. open once The Glimmer Depths (Map 34) is cleared');
+ok(!gate.isMapUnlocked(dd, prog([])), '3. a fresh save has it locked');
+ok(HOST('mj') === undefined && !MAPS.some(m=> m.sub && m.entry && m.entry.host), '3. no side map is drawn inside another now (the host path stays for later ones)');
 ok(app.includes("CONQUEST_MAPS.filter(m=> m.sub && ((m.entry && m.entry.host) || m.parent)===map.id && m.entry"), '3. the entrance is drawn on its host map');
 ok(app.includes('conquestSelectedMap = (sm.entry && sm.entry.host) || sm.parent;') && app.includes("m.id === ((map.entry && map.entry.host) || map.parent)); if(!parent) return '';"), '3. its exit leads back to The Sunken Depths');
 ok(lift('mapLockReason').includes('m.id === ((map.entry && map.entry.host) || map.parent)'), '3. the lock reason reads the host too');
@@ -73,7 +70,7 @@ ok(/\.map-theme-mjd\{--mt-a:/.test(rd('arena_template.html')), '5. its palette')
 // 6. texts
 const keys = [...txt.matchAll(/"(ui\.raidgate-[a-z-]+)": "([^"]*)"/g)];
 ok(keys.length === 2, '6. two raidgate texts');
-const lits = [dd.name, dd.entry.label, dd.blurb].concat(fights.map(f=> f.name));
+const lits = [dd.name, dd.blurb].concat(fights.map(f=> f.name)); // MAPORDER1-B: a main map, no entrance label
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(rd('lang/' + code + '.json')), ui = JSON.parse(rd('lang/ui/' + code + '.json'));
   const miss = keys.filter(k=> !pack[k[2].replace(/^[^\p{L}\p{N}{]+/u, '')] && !pack[k[2]]).map(k=> k[1]).concat(lits.filter(s=> !ui[s] && !pack[s]));

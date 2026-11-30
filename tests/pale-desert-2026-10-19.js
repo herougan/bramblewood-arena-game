@@ -23,8 +23,8 @@ let fail = 0, checks = 0; const ok = (c, m)=>{ checks++; if(!c){ fail++; console
 const fn = name=>{ const i = src.indexOf(`function ${name}(`); if(i < 0) return ''; let d = 0, j = src.indexOf('{', i); for(; j < src.length; j++){ if(src[j] === '{') d++; else if(src[j] === '}' && --d === 0) break; } return src.slice(i, j + 1); };
 const constLine = name=>{ const m = src.match(new RegExp(`^const ${name} = [^\\n]*$`, 'm')); return m ? m[0] : ''; };
 const NEW = ['sandfish', 'pale-oryx', 'quicksand-queen'];
-// 2026-11-16 (TESTFIX5): the map the Pale Desert opens on (its gate, DV7), whose road deck it plays (PREF-3)
-const GATE_NO = (()=>{ const M = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, mp = M.CONQUEST_MAPS.find(m=> m.id === 'mpd'); return M.mapNumberOf(mp.entry.afterMapCleared || 'md'); })();
+// 2026-11-30 (MAPORDER1-B, MAPORDER2): the Pale Desert is main Map 20, the act-1 finale (was side map 18-A); it plays its own map's road deck
+const GATE_NO = (()=>{ const M = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G; return M.mapNumberOf('mpd'); })(), NO = GATE_NO;
 // 2026-10-21 (package RP, the rewards and sources pass): it moved some of these cards on (docs/balance/rewards-pass-2026-10-21.json:
 // one unique reward a side map, plain rewards on Maps 0-1, the Devilry / Ecclesia gates, Otters and Hummingbirds to the faction
 // rewards). A card it moved is checked against its new source there.
@@ -64,19 +64,16 @@ if(process.argv.includes('--measure')){
 }
 
 // --- 1. the map
-ok(map && map.sub && map.parent === 'md' && map.name === 'The Pale Desert' && md && md.name === 'The Glass Dunes', '1. the Pale Desert is a side map of Map 18, the Glass Dunes');
-ok(G.mapNumberOf('mpd') === 18 && G.mapNumberOf('md') === 18, `1. it counts as Map 18 (${G.mapNumberOf('mpd')})`);
-const mdLast = fightsOf(md).slice(-1)[0];
-// 2026-11-02 (QA1): the gate moved with DV7 (2026-10-22, "side-map gates, out of order"): the entrance still follows Map 18's last fight, but it
-// waits on a cleared later main map (Map 19, the Ashen Spurn, 'm3', today), not on Map 18
-const GATE = map.entry && map.entry.afterMapCleared;
-ok(map.entry && map.entry.after === mdLast.key && GATE && G.mapNumberOf(GATE) >= 18, `1. its entrance follows Map 18's last fight (${map.entry && map.entry.after} = ${mdLast.key}) and waits on a whole main map from 18 on (${GATE}, Map ${GATE && G.mapNumberOf(GATE)})`);
+// 2026-11-30 (MAPORDER1-B): main Map 20 after the Glass Dunes (Map 19), the act-1 finale; keys stay 18-A-n (saves), codes read 20-n
+ok(map && !map.sub && !map.entry && map.unlockAfter === 'md' && map.name === 'The Pale Desert' && md && md.name === 'The Glass Dunes', '1. the Pale Desert is a main map, opening after the Glass Dunes');
+ok(G.mapNumberOf('mpd') === 20 && G.mapNumberOf('md') === 19, `1. it is Map 20, the Glass Dunes Map 19 (${G.mapNumberOf('mpd')}, ${G.mapNumberOf('md')})`);
+ok(map.finalBoss === true && map.nodes[8].finalBoss === true, '1. the act-1 finale: the map and its boss carry the finale flair');
 ok(JSON.stringify(map.nodes.map(n=> n.key)) === JSON.stringify(KEYS), '1. nine fights 18-A-1 ... 18-A-9');
-ok(map.nodes.filter(n=> n.kind === 'skirmish').length === 7 && map.nodes[7].kind === 'elite' && map.nodes[8].kind === 'boss', '1. 7 skirmishes, then the elite, then the boss');
-ok(B.MAPS.filter(m=> m.sub && m.parent === 'md')[0] === map, '1. it is the Glass Dunes\' first side map, so its codes are 18-A-*');
+ok(map.nodes.filter(n=> n.kind === 'skirmish').length === 7 && map.nodes[7].kind === 'elite' && /boss/.test(map.nodes[8].kind) && map.nodes[8].ender, '1. 7 skirmishes, then the elite, then the boss (the map\'s ender, Map 20\'s road kind)');
+ok(!B.MAPS.some(m=> m.sub && m.parent === 'md'), '1. the Glass Dunes have no side map now');
 map.nodes.forEach((n, i)=> ok(i === 0 ? !n.requires.length : n.requires.length && n.requires.every(k=> KEYS.indexOf(k) >= 0 && KEYS.indexOf(k) < i), `1. ${n.key} follows the trail (${n.requires})`));
 
-// --- 2. locked until Map 18 is cleared
+// --- 2. locked until the Glass Dunes (Map 19) are cleared (2026-11-30, MAPORDER1-B: was Map 18 and its gate map)
 { const ms = src.indexOf('const CONQUEST_MAPS = ['), me = src.indexOf('\n];', ms) + 3;
   const dg = src.indexOf('function endlessDungeon(cfg){'), de = src.indexOf('const CONQUEST_MAPS_BASELINE', dg);
   const MAPS = new Function(src.slice(ms, me) + '\n' + src.slice(dg, de) + '\nreturn CONQUEST_MAPS;')();
@@ -86,34 +83,26 @@ map.nodes.forEach((n, i)=> ok(i === 0 ? !n.requires.length : n.requires.length &
     fn('conquestMapCleared').replace('loadConquestProgress()', 'getP()'), 'function loadDialogueFlags(){ return getFlags(); }', 'function loadConquestProgress(){ return getP(); }'].join('\n') +
     '\nreturn {isMapUnlocked, conquestMapCleared, conquestNodeId};')(MAPS, KIND_BASE, ()=> progress, ()=> flags);
   const byId = id=> MAPS.find(m=> m.id === id), mpd = byId('mpd'), dunes = byId('md');
-  const mains = MAPS.filter(m=> !m.sub && !m.reserved), i18 = mains.indexOf(dunes);
-  ok(i18 === 18, `2. the Glass Dunes are Map 18 by play order (${i18})`);
+  const mains = MAPS.filter(m=> !m.sub), i18 = mains.indexOf(dunes);
+  ok(i18 === 19 && mains.indexOf(mpd) === 20, `2. the Glass Dunes are Map 19 and the Pale Desert Map 20 by play order (${i18})`);
   const clear = (p, m, but)=> fightsOf(m).slice(0, but ? -but : undefined).forEach(n=> p.completed.push(H.conquestNodeId(m.id, n.key)));
-  const before = {completed: [], clearedAt: {}}; mains.slice(0, i18).forEach(m=> clear(before, m));
+  const before = {completed: [], clearedAt: {}}; mains.slice(0, i18).filter(m=> !m.reserved).forEach(m=> clear(before, m));
   progress = JSON.parse(JSON.stringify(before));
-  ok(H.isMapUnlocked(dunes, progress) && !H.isMapUnlocked(mpd, progress), '2. Map 18 open, the Pale Desert locked');
+  ok(H.isMapUnlocked(dunes, progress) && !H.isMapUnlocked(mpd, progress), '2. Map 19 open, the Pale Desert locked');
   progress = JSON.parse(JSON.stringify(before)); clear(progress, dunes, 1);
-  ok(!H.isMapUnlocked(mpd, progress), '2. still locked with Map 18\'s last fight to go');
+  ok(!H.isMapUnlocked(mpd, progress), '2. still locked with Map 19\'s last fight to go');
   progress = JSON.parse(JSON.stringify(before)); clear(progress, dunes);
-  // 2026-11-02 (QA1): DV7: the gate map (Map 19 today) must be cleared as well
-  { const gate = byId(mpd.entry.afterMapCleared); if(gate && gate !== dunes){ ok(!H.isMapUnlocked(mpd, progress), `2. Map 18 alone is not enough: it waits on ${gate.id}`); clear(progress, gate); } }
-  ok(H.conquestMapCleared('md') && H.isMapUnlocked(mpd, progress), '2. opens once every Map 18 fight (and its gate map) is won');
+  ok(H.conquestMapCleared('md') && H.isMapUnlocked(mpd, progress), '2. opens once every Map 19 fight is won');
   progress = {completed: [], clearedAt: {}}; ok(!H.isMapUnlocked(mpd, progress), '2. a fresh save has it locked');
-  // the entrance on the Glass Dunes
+  // the Glass Dunes draw no entrance to it (2026-11-30, MAPORDER1-B: a main map is reached on the road)
   const SUBMAP_CAVES = new Function(constLine('SUBMAP_CAVES') + '\nreturn SUBMAP_CAVES;')();
   const entrances = new Function('CONQUEST_MAPS', 'H', 'SUBMAP_CAVES', 'getFlags', [fn('escapeAttr'), fn('escapeHtml'),
-    'const SUBMAP_EMBLEM_SVG = {}; let conquestLayoutEdit = false; function flairLairMap(map){ return !!(map && map.finalBoss === true); } /* 2026-11-02 (QA1): the entrances mark a final-boss lair since FLAIR1 */', fn('mainConquestMaps'), fn('mapNumberOf'), 'function decorPos(id, key, fb){ return fb; }', 'function loadDialogueFlags(){ return getFlags(); }',
+    'const SUBMAP_EMBLEM_SVG = {}; let conquestLayoutEdit = false; function flairLairMap(map){ return !!(map && map.finalBoss === true); }', fn('mainConquestMaps'), fn('mapNumberOf'), 'function decorPos(id, key, fb){ return fb; }', 'function loadDialogueFlags(){ return getFlags(); }', 'function dungeonHiddenFromPlayer(){ return false; }',
     'const isMapUnlocked = H.isMapUnlocked, conquestMapCleared = H.conquestMapCleared, conquestNodeId = H.conquestNodeId;', fn('subMapEntrancesHTML')].join('\n') +
     '\nreturn subMapEntrancesHTML;')(MAPS, H, SUBMAP_CAVES, ()=> flags);
-  progress = JSON.parse(JSON.stringify(before)); clear(progress, dunes, 1);
-  const btn = (entrances(dunes, progress).match(/<button[^>]*data-lkey="~sub:mpd"[\s\S]*?<\/button>/) || [''])[0];
-  ok(/class="map-cave map-subcave map-subemblem is-locked/.test(btn) && /\sdisabled\s/.test(btn) && /mse-lock/.test(btn) && !/data-submap=/.test(btn), '2. the locked entrance is the standard locked emblem (padlock, no way in)');
-  // 2026-11-16 (TESTFIX5): DV7 (QA1, 11-02): the entrance waits on its gate map (Ashen Spurn, Map 19), so the lock names that map; it opens once both are won
-  const gate = byId(mpd.entry.afterMapCleared) || dunes, gateName = `${gate.name} (Map ${mains.indexOf(gate)})`;
-  ok(btn.includes(`title="The pale sands — Clear ${gateName} to open"`), `2. it reads "Clear ${gateName} to open"`);
-  progress = JSON.parse(JSON.stringify(before)); clear(progress, dunes); if(gate !== dunes) clear(progress, gate);
-  const open = (entrances(dunes, progress).match(/<button[^>]*data-lkey="~sub:mpd"[\s\S]*?<\/button>/) || [''])[0];
-  ok(/data-submap="mpd"/.test(open) && !/is-locked/.test(open) && /The Pale Desert — 0\/9 cleared/.test(open), '2. once Map 18 is cleared the entrance opens: "The Pale Desert — 0/9 cleared"');
+  progress = JSON.parse(JSON.stringify(before)); clear(progress, dunes);
+  let html = ''; try{ html = entrances(dunes, progress) || ''; }catch(e){ html = 'ERR ' + e.message; }
+  ok(!/ERR /.test(html) && !/~sub:mpd/.test(html), '2. no entrance to it on the Glass Dunes');
 }
 
 // --- 3. the fights
@@ -124,13 +113,13 @@ map.nodes.forEach(n=>{
   const ids = Object.keys(n.deck || {}), size = Object.values(n.deck || {}).reduce((a, b)=> a + b, 0);
   ok(ids.length && ids.every(id=> defs[id] && !defs[id].test && !defs[id].token && defs[id].cardType !== 'equipment'), `3. ${n.key}: every card exists and is fieldable (${ids.filter(id=> !defs[id])})`);
   ok(size >= 10 && size <= 20, `3. ${n.key}: ${size} cards`);
-  ok(ids.every(id=> RR.roadRarityOk(defs[id].rarity, 18, n.kind)), `3. ${n.key}: inside Map 18's ${n.kind} rarity cap (${RR.roadRarityCap(18, n.kind)})`);
+  ok(ids.every(id=> RR.roadRarityOk(defs[id].rarity, NO, n.kind)), `3. ${n.key}: inside Map ${NO}'s ${n.kind} rarity cap (${RR.roadRarityCap(NO, n.kind)})`);
   ok(!ids.some(id=> /obsidian|glass/.test(id)), `3. ${n.key}: no glass or obsidian (the Glass Dunes' identity)`);
   ok(n.rules && Object.keys(n.rules).every(k=> FIELD_KEYS.has(k)) && (!n.rules.field || n.rules.field === 'heatwave'), `3. ${n.key}: only the existing desert field rules (Scorching, Sandstorm, Mirage): ${JSON.stringify(n.rules)}`);
   const rw = G.nodeRewardCardIds('mpd', n.key);
   // 2026-10-21 (package RP, owner Oct 21: "1 unique card only per submap"): only the boss gives a card (the Quicksand Queen); the other
   // eight fights' cards moved to the Glass Dunes, the Savanna Reaches or were held (docs/balance/rewards-pass-2026-10-21.json)
-  if(/boss/.test(n.kind || '')) ok(rw.length === 1 && rw.every(id=> RR.roadRarityOk(defs[id].rarity, 18, n.kind)), `3. ${n.key}: the side map's one unique card reward, inside the cap (${rw})`);
+  if(/boss/.test(n.kind || '')) ok(rw.length === 1 && rw.every(id=> RR.roadRarityOk(defs[id].rarity, NO, n.kind)), `3. ${n.key}: the side map's one unique card reward, inside the cap (${rw})`);
   else ok(!rw.length, `3. ${n.key}: no card reward (one unique a side map, on its boss) (${rw})`);
   ok(n.rewards && n.rewards.first && n.rewards.first.gold > 0 && n.rewards.first.dust > 0, `3. ${n.key}: first-clear Gold and Dust`);
   // 2026-11-16 (TESTFIX5): the road retunes set a dated Shield override on 18-A-5 (60) and 18-A-9 (82, LEAD 10-23); Health stays the bramble's own
@@ -185,7 +174,7 @@ if(stored){ const trail = stored.fights.slice(0, 8).filter(f=> !PD_GAPS.has('mpd
 // a quick live run: the first and last fights, 30 games each, land near the stored numbers
 [map.nodes[0], boss].forEach(n=>{ const s = stored && stored.fights.find(f=> f.key === n.key); const r = G.simulateReferenceFight('mpd', n, 30);
   ok(s && Math.abs(r.win - s.win) <= 0.2, `5. ${n.key} live (30 games): ${(r.win * 100).toFixed(0)}% vs stored ${s && (s.win * 100).toFixed(0)}%`);
-  // 2026-11-16 (TESTFIX5): PREF-3: a side map that opens late plays the road deck of the map it opens on (the gate, Map 19)
+  // 2026-11-30 (MAPORDER1-B): a main map plays its own number's road deck (Map 20)
   ok(r.deckMap === GATE_NO && r.stage === 'road', `5. ${n.key} plays the Map ${GATE_NO} reference deck (the map it opens on)`); });
 
 // --- 6. texts
@@ -196,7 +185,7 @@ ok(Object.keys(TEXT).filter(k=> k.startsWith('map.mpd-')).every(k=> used.include
 ok(/\napplyPaleDesertTexts\(\);/.test(src) && src.indexOf('\napplyPaleDesertTexts();') < src.indexOf('const CONQUEST_MAPS_BASELINE'), '6. applied before the baseline copy');
 KEYS.forEach((k, i)=> ok(new RegExp(`'${k}': \\[TX\\('map\\.mpd-${i + 1}-name'\\), TX\\('map\\.mpd-${i + 1}-flavor'\\)\\]`).test(apply), `6. ${k}'s name and flavour come from the table`));
 { const sandbox = {CONQUEST_MAPS: JSON.parse(JSON.stringify(B.MAPS.filter(m=> m.id === 'mpd'))), TX: k=> 'T:' + k}; vm.createContext(sandbox); vm.runInContext(apply + '\napplyPaleDesertTexts();', sandbox);
-  const m = sandbox.CONQUEST_MAPS[0]; ok(m.name === 'T:map.mpd-name' && m.entry.label === 'T:map.mpd-entry' && m.nodes.every((n, i)=> n.name === `T:map.mpd-${i + 1}-name` && n.flavor === `T:map.mpd-${i + 1}-flavor`), '6. the overlay sets every name, flavour and the entrance label'); }
+  const m = sandbox.CONQUEST_MAPS[0]; ok(m.name === 'T:map.mpd-name' && !m.entry /* MAPORDER1-B: a main map, no entrance label */ && m.nodes.every((n, i)=> n.name === `T:map.mpd-${i + 1}-name` && n.flavor === `T:map.mpd-${i + 1}-flavor`), '6. the overlay sets every name, flavour and the entrance label'); }
 const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
 const texts = used.map(k=> TEXT[k]).concat(NEW.map(id=> defs[id].flavor), [oasis.name, oasis.flavor]);
 CODES.forEach(code=>{ const main = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8')), cp = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'cards', code + '.json'), 'utf8'));
@@ -205,7 +194,7 @@ CODES.forEach(code=>{ const main = JSON.parse(fs.readFileSync(path.join(ROOT, 'l
 
 // --- 7. tools and look
 const list = execFileSync('node', [path.join(ROOT, 'tools', 'skirmish_pass.js'), 'list'], {cwd: ROOT, encoding: 'utf8', timeout: 120000});
-KEYS.forEach(k=> ok(new RegExp(`^${k}\\s+mpd\\s+\\w+\\s+deck road ${GATE_NO} `, 'm').test(list), `7. tools/skirmish_pass.js lists ${k} with the Map ${GATE_NO} road deck (PREF-3)`));
+KEYS.forEach((k, i)=> ok(new RegExp(`^${NO}-${i + 1}\\s+mpd\\s+\\w+\\s+deck road ${GATE_NO} `, 'm').test(list), `7. tools/skirmish_pass.js lists ${k} as ${NO}-${i + 1} with the Map ${GATE_NO} road deck (2026-11-30, MAPORDER1-B: listed by its code)`));
 ok(/mpd:'map-mpd'/.test(src) && /"mpd"[,\]]/.test(constLine('MAP_ART_IDS')) /* 2026-11-16 (TESTFIX5): later maps follow it in the set */ && fs.existsSync(path.join(ROOT, 'art', 'maps', 'mpd.png')), '7. battlefield class, map art id and art/maps/mpd.png');
 ok(/def mpd\(rng\):/.test(fs.readFileSync(path.join(ROOT, 'tools', 'make_map_backgrounds.py'), 'utf8')) && /"abyss", "pd"\]/.test(fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8')), '7. the art is painted by make_map_backgrounds.py and baked in by the build');
 ok(/\.battlefield\.map-mpd\{/.test(tpl) && /\.map-theme-mpd\{/.test(tpl) && /\.scene-paledesert \.pd-sun\{/.test(tpl) && /'paledesert'/.test(fn('syncSceneFx')), '7. the pale sand scene: floor gradient, map theme, white-sun glare and heat haze');

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 2026-10-18 (V3, world-map fixes): static and logic checks that
+//   (2026-11-30, MAPORDER1-B: 1 and 2 run on Smugglers' Grotto now; Lilypad Reach is main Map 6)
 //   1. Lilypad Reach (mp) stays where it was (Pebble Beach, after 2-1, at 30/20) but waits on Map 6, Sable Swampmire (afterMapCleared
 //      "m8"; 2026-10-18 owner: "lock it till Map 6 or 7 complete", was Gatorback Swamp "mw"); it is locked until every Map 6 fight is
 //      won, opens then, and stays open for a save that already fought on it;
@@ -21,60 +22,63 @@ const ms = src.indexOf('const CONQUEST_MAPS = ['), me = src.indexOf('\n];', ms) 
 const dg = src.indexOf('function endlessDungeon(cfg){'), de = src.indexOf('const CONQUEST_MAPS_BASELINE', dg);
 const CONQUEST_MAPS = new Function(src.slice(ms, me) + '\n' + src.slice(dg, de) + '\nreturn CONQUEST_MAPS;')();
 const byId = id=> CONQUEST_MAPS.find(m=> m.id === id);
-const mp = byId('mp'), mb = byId('mb');
-const mainsAll = CONQUEST_MAPS.filter(m=> !m.sub), mw = mainsAll[6];   // Map 6 by play order (mapIdAt(6)): the gate
+// 2026-11-30 (MAPORDER1-B, MAPORDER2): Lilypad Reach is main Map 6 now; the same entrance checks run on Smugglers' Grotto, still a side map of
+// Pebble Beach (Map 4), which waits on Map 9, The Morel Hollow (afterMapCleared "mu", its host's old distance)
+const mp = byId('mg'), mb = byId('mb'), lily = byId('mp');
+const mainsAll = CONQUEST_MAPS.filter(m=> !m.sub), mw = mainsAll[9];   // Map 9 by play order (mapIdAt(9)): the gate
+ok(lily && !lily.sub && !lily.entry && mainsAll[6] === lily && lily.unlockAfter === 'mc', 'Lilypad Reach is main Map 6, after Gannet Cliffs');
 
 // --- 1. the entry
-ok(mp && mp.sub && mp.parent === 'mb' && mp.name === 'Lilypad Reach', 'Lilypad Reach is still a side map of Pebble Beach');
-ok(mp && mp.entry.after === '2-1' && mp.entry.x === 30 && mp.entry.y === 20, 'its entrance has not moved (after 2-1, at 30/20)');
-ok(mp && mw && mp.entry.afterMapCleared === mw.id && mw.id === 'm8' && mw.name === 'Sable Swampmire', 'it waits on Map 6, Sable Swampmire (afterMapCleared "m8" = mapIdAt(6))');
+ok(mp && mp.sub && mp.parent === 'mb' && mp.name === "Smugglers' Grotto" && mainsAll[4] === mb, "Smugglers' Grotto is a side map of Pebble Beach (Map 4)");
+ok(mp && mp.entry.after === '2-2' && mp.entry.x === 86 && mp.entry.y === 24, 'its entrance has not moved (after 2-2, at 86/24)');
+ok(mp && mw && mp.entry.afterMapCleared === mw.id && mw.id === 'mu' && mw.name === 'The Morel Hollow', 'it waits on Map 9, The Morel Hollow (afterMapCleared "mu" = mapIdAt(9))');
 
 // isMapUnlocked, run against a fake save
 const KIND_BASE = new Function(constLine('KIND_BASE') + '\nreturn KIND_BASE;')();
 let progress = {completed: [], clearedAt: {}}, flags = {};
 const H = new Function('CONQUEST_MAPS', 'KIND_BASE', 'getP', 'getFlags', [fn('conquestNodeId'), fn('baseKind'), fn('isMapUnlocked'),
-  fn('conquestMapCleared').replace('loadConquestProgress()', 'getP()'), 'function loadDialogueFlags(){ return getFlags(); }', 'function loadConquestProgress(){ return getP(); }'].join('\n') +
+  fn('conquestMapCleared').replace('loadConquestProgress()', 'getP()'), 'function loadDialogueFlags(){ return getFlags(); }', 'function loadConquestProgress(){ return getP(); }', 'function dungeonHiddenFromPlayer(m){ return !!(m && m.preview); }'].join('\n') +
   '\nreturn {isMapUnlocked, conquestMapCleared, conquestNodeId};')(CONQUEST_MAPS, KIND_BASE, ()=> progress, ()=> flags);
 const fights = m=> m.nodes.filter(n=> n.kind !== 'tutorial');
 const clearMap = (p, m)=> fights(m).forEach(n=> p.completed.push(H.conquestNodeId(m.id, n.key)));
-// every main map up to (not including) Map 6 cleared, so Pebble Beach's 2-1 is won
+// every main map up to (not including) Map 9 cleared, so Pebble Beach's 2-2 is won
 const mains = CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved), iw = mains.indexOf(mw);
-ok(iw > mains.indexOf(mb), 'Map 6 comes after Pebble Beach on the road');
+ok(iw > mains.indexOf(mb), 'Map 9 comes after Pebble Beach on the road');
 const before = {completed: [], clearedAt: {}}; mains.slice(0, iw).forEach(m=> clearMap(before, m));
-ok(before.completed.includes('mb:2-1'), 'the fake save has Pebble Beach 2-1');
+ok(before.completed.includes('mb:2-2'), 'the fake save has Pebble Beach 2-2');
 progress = before;
-ok(H.isMapUnlocked(mw, progress), 'Map 6 is open in the fake save');
-ok(!H.isMapUnlocked(mp, progress), 'Lilypad Reach is locked while Map 6 is not cleared');
+ok(H.isMapUnlocked(mw, progress), 'Map 9 is open in the fake save');
+ok(!H.isMapUnlocked(mp, progress), "Smugglers' Grotto is locked while Map 9 is not cleared");
 progress = JSON.parse(JSON.stringify(before)); fights(mw).slice(0, -1).forEach(n=> progress.completed.push(H.conquestNodeId(mw.id, n.key)));
-ok(!H.isMapUnlocked(mp, progress), 'still locked with one Map 6 fight to go');
+ok(!H.isMapUnlocked(mp, progress), 'still locked with one Map 9 fight to go');
 progress = JSON.parse(JSON.stringify(before)); clearMap(progress, mw);
-ok(H.conquestMapCleared(mw.id) && H.isMapUnlocked(mp, progress), 'Lilypad Reach opens once Map 6 is cleared');
-// a save that already fought on Lilypad Reach keeps it
-progress = JSON.parse(JSON.stringify(before)); progress.completed.push(H.conquestNodeId('mp', mp.nodes.find(n=> n.kind !== 'tutorial').key));
-ok(H.isMapUnlocked(mp, progress), 'a save with a Lilypad Reach win keeps it open before Map 6 is cleared');
-// a fresh save: locked (and not because of the swamp only)
+ok(H.conquestMapCleared(mw.id) && H.isMapUnlocked(mp, progress), "Smugglers' Grotto opens once Map 9 is cleared");
+// a save that already fought on it keeps it
+progress = JSON.parse(JSON.stringify(before)); progress.completed.push(H.conquestNodeId('mg', mp.nodes.find(n=> n.kind !== 'tutorial').key));
+ok(H.isMapUnlocked(mp, progress), "a save with a Smugglers' Grotto win keeps it open before Map 9 is cleared");
+// a fresh save: locked
 progress = {completed: [], clearedAt: {}};
 ok(!H.isMapUnlocked(mp, progress), 'a fresh save has it locked');
 
 // --- 2. the locked entrance
 const SUBMAP_CAVES = new Function(constLine('SUBMAP_CAVES') + '\nreturn SUBMAP_CAVES;')();
 const entrances = new Function('CONQUEST_MAPS', 'H', 'SUBMAP_CAVES', 'getFlags', [fn('escapeAttr'), fn('escapeHtml'),
-  'const SUBMAP_EMBLEM_SVG = {}; let conquestLayoutEdit = false;', fn('flairLairMap'), fn('flairLairEntranceHTML'), fn('mainConquestMaps'), fn('mapNumberOf'), 'function decorPos(id, key, fb){ return fb; }', 'function loadDialogueFlags(){ return getFlags(); }',
+  'const SUBMAP_EMBLEM_SVG = {}; let conquestLayoutEdit = false;', fn('flairLairMap'), fn('flairLairEntranceHTML'), fn('mainConquestMaps'), fn('mapNumberOf'), 'function decorPos(id, key, fb){ return fb; }', 'function loadDialogueFlags(){ return getFlags(); }', 'function dungeonHiddenFromPlayer(m){ return !!(m && m.preview); }',
   'const isMapUnlocked = H.isMapUnlocked, conquestMapCleared = H.conquestMapCleared, conquestNodeId = H.conquestNodeId;', fn('subMapEntrancesHTML')].join('\n') +
   '\nreturn subMapEntrancesHTML;')(CONQUEST_MAPS, H, SUBMAP_CAVES, ()=> flags);
 progress = JSON.parse(JSON.stringify(before));
-const html = entrances(mb, progress), btn = (html.match(/<button[^>]*data-lkey="~sub:mp"[\s\S]*?<\/button>/) || [''])[0];
-ok(btn, 'Pebble Beach draws the Lilypad Reach entrance');
-ok(/class="map-cave map-subcave map-subemblem is-locked/.test(btn) && /\sdisabled\s/.test(btn) && /mse-lock/.test(btn) && !/data-submap=/.test(btn), 'it is the normal locked emblem (is-locked, disabled, padlock, no way in)');
-ok(/title="The lily ponds — Clear Sable Swampmire \(Map 6\) to open"/.test(btn) && /aria-label="The lily ponds — Clear Sable Swampmire \(Map 6\) to open"/.test(btn), 'it reads "Clear Sable Swampmire (Map 6) to open"');
+const html = entrances(mb, progress), btn = (html.match(/<button[^>]*data-lkey="~sub:mg"[\s\S]*?<\/button>/) || [''])[0];
+ok(btn, "Pebble Beach draws the Smugglers' Grotto entrance");
+ok(!/data-lkey="~sub:mp"/.test(html), 'and no Lilypad Reach entrance (a main map now)');
+ok(/class="map-cave map-subcave is-locked/.test(btn) && /\sdisabled\s/.test(btn) && /mse-lock/.test(btn) && !/data-submap=/.test(btn), 'it is the normal locked cave mouth (the Grotto is a cave entrance: is-locked, disabled, padlock, no way in)');
+ok(/title="A sea cave — Clear The Morel Hollow \(Map 9\) to open"/.test(btn) && /aria-label="A sea cave — Clear The Morel Hollow \(Map 9\) to open"/.test(btn), 'it reads "Clear The Morel Hollow (Map 9) to open"');
 progress = JSON.parse(JSON.stringify(before)); clearMap(progress, mw);
-const open = (entrances(mb, progress).match(/<button[^>]*data-lkey="~sub:mp"[\s\S]*?<\/button>/) || [''])[0];
-ok(/data-submap="mp"/.test(open) && !/is-locked/.test(open) && /Lilypad Reach — 0\/\d+ cleared/.test(open), 'cleared Map 6: the entrance opens with its name and count');
-// the other entrances keep their old "clear X to find a way in" text
+const open = (entrances(mb, progress).match(/<button[^>]*data-lkey="~sub:mg"[\s\S]*?<\/button>/) || [''])[0];
+ok(/data-submap="mg"/.test(open) && !/is-locked/.test(open) && /Smugglers' Grotto — 0\/\d+ cleared/.test(open), 'cleared Map 9: the entrance opens with its name and count');
+// another map's entrance names its own gate: the Sunken Grove on Gatorback Swamp waits on Map 15, Coral Current
 progress = {completed: [], clearedAt: {}};
-const grotto = (entrances(mb, progress).match(/<button[^>]*data-lkey="~sub:mg"[\s\S]*?<\/button>/) || [''])[0];
-// 2026-10-21 (package RP, owner Oct 21: "Maybe like smuggler's groto after Map 7"): the Grotto waits on Map 7 now, like Lilypad Reach on Map 6
-ok(/Clear The Morel Hollow \(Map 7\) to open/.test(grotto), "Smugglers' Grotto reads \"Clear The Morel Hollow (Map 7) to open\" (package RP)");
+const grove = (entrances(byId('mw'), progress).match(/<button[^>]*data-lkey="~sub:ms"[\s\S]*?<\/button>/) || [''])[0];
+ok(/Clear Coral Current \(Map 15\) to open/.test(grove), 'the Sunken Grove reads "Clear Coral Current (Map 15) to open"');
 
 // --- 3. the darkness
 const D = new Function([fn('setCaveMask'), fn('caveScreenHole')].join('\n') + '\nreturn {setCaveMask, caveScreenHole};')();

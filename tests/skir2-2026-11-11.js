@@ -68,7 +68,7 @@ for (const mid of ['m7', 'm6', 'md', 'm3']) {
   if (['grey-seal-bull', 'shepherds-bark', 'marula-elephant', 'stalactite-golem'].some(id => s3off(mid, id) && (S3.main[mid].before || []).includes(id))) continue; // 2026-11-12 (SKIR3): no room for the Guardian add (draft SKIR3-1)
   const guards = (pools[mid].cards || []).filter(id => D[id] && (D[id].effects || {}).guardian);
   ok(guards.length >= 1, `Map ${no(mid)} (${mid}): its list holds a Guardian defender (${guards.join(', ')})`);
-  const m = L.maps().find(x => x.id === mid); ok(L.fightsOf(m).some(n => guards.some(id => n.deck[id])), `Map ${no(mid)}: a road deck holds its Guardian`);
+  const m = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.CONQUEST_MAPS.find(x => x.id === mid); /* 2026-11-30 (MAPORDER1-B): Wolfsbane (22) and Ashen Spurn (29) left the tools' 0-20 scope (L.maps) */ ok(L.fightsOf(m).some(n => guards.some(id => n.deck[id])), `Map ${no(mid)}: a road deck holds its Guardian`);
 }
 
 // ---- 3. every road fight's card reward is obtainable ----

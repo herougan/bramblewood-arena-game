@@ -16,7 +16,8 @@ const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;
 const subs = G.CONQUEST_MAPS.filter(m=> m.sub && !m.tower && !m.reserved);
 const fightsOf = m=> m.nodes.filter(x=> x.deck && Object.keys(x.deck).length && !/tutorial|raidboss|megaraid/.test(x.kind || ''));
 const logit = p=> Math.log(p / (1 - p)), near = (a, b, e)=> Math.abs(a - b) <= (e || 1e-6);
-ok(subs.length >= 15, `${subs.length} side maps`);
+// 2026-11-30 (MAPORDER1-B, MAPORDER2): 13 side maps became main maps; these stay side maps (the Babel Spire is main Map 50, not in the tools' list)
+ok(JSON.stringify(subs.map(m=> m.id).sort()) === JSON.stringify(['mg', 'mm', 'mtut', 'muc', 'ms', 'mx', 'mz'].sort()), `the side maps after MAPORDER2 (${subs.map(m=> m.id)})`);
 ok(G.sideMapAhead({sub: true}) === 1 && G.sideMapAhead({sub: true, aheadMaps: 0}) === 1 && G.sideMapAhead({sub: true, aheadMaps: 3}) === 3 && G.sideMapAhead({}) === 0, '1. sideMapAhead: 1 by default, a map\'s aheadMaps can raise it, never under 1; a main map 0');
 let checked = 0; const bad1 = [], bad2 = [], bad3 = [];
 for(const m of subs){
@@ -37,16 +38,16 @@ for(const m of subs){
       const main = t.role === 'boss' ? .40 : t.role === 'miniboss' ? .50 : Math.round((.90 - .30 * ((t.pos - 1) / Math.max(1, t.of - 1))) * 1000) / 1000;
       const want = 1 / (1 + Math.exp(-(logit(main) - G.ROAD_CURVE_SIDE_DR * ahead)));
       if(!(ahead >= 0) || !near(t.t, Math.round(want * 1000) / 1000, 0.0011) || (ahead >= 1 && !(t.t < main))) bad3.push(`${m.id} ${nd.key}: target ${t.t} (main ${main}, ahead ${ahead})`); } } }
-ok(checked > 60, `${checked} side-map fights checked`);
+ok(checked >= 100, `${checked} side-map fights checked`); // MAPORDER1-B: 120 (the endless floors included)
 ok(!bad1.length, '1. every side-map fight counts at least a map past its parent: ' + bad1.slice(0, 6).join('; '));
 ok(!bad2.length, '2. its enemy level and Shield are at least the parent map\'s (the Shield more, where the rule gives one): ' + bad2.slice(0, 6).join('; '));
 ok(!bad3.length, '3. its road-curve targets sit a map\'s step under a main map\'s at the same place: ' + bad3.slice(0, 6).join('; '));
-{ const pd = G.CONQUEST_MAPS.find(m=> m.id === 'mpd'), f = pd.nodes.find(x=> x.kind === 'skirmish'); G.NODE_MAP_HINT.set(f, 'mpd');
-  // 2026-10-24 (BAL2): since PG-4 / DV7 the Pale Desert opens after Map 19 (entry.afterMapCleared m3) and counts as Map 19 (shieldMap 19), so your
-  // reference deck is Map 19's too (was: Map 19 for the enemy, Map 18's deck)
-  ok(G.fightMapNumber(f) === 19 && G.nodeMapNumber(f) === 19 && G.ruleShieldOf(f) === 19 && G.referenceDeckFor('mpd', f).deckMap === 19, '1. the Pale Desert (18-A): opens after Map 19 and counts as Map 19 for the enemy, the Shield and your deck'); }
+// 2026-11-30 (MAPORDER1-B): Smugglers' Grotto (side map of Pebble Beach, Map 4) opens after Map 9 and counts as Map 9 (shieldMap 9), so your reference
+// deck is Map 9's too (the Pale Desert, which this checked, is main Map 20 now)
+{ const sg = G.CONQUEST_MAPS.find(m=> m.id === 'mg'), f = sg.nodes.find(x=> x.kind === 'skirmish'); G.NODE_MAP_HINT.set(f, 'mg');
+  ok(G.mapNumberOf('mg') === 4 && G.fightMapNumber(f) === 9 && G.nodeMapNumber(f) === 9 && G.ruleShieldOf(f) === 9 && G.referenceDeckFor('mg', f).deckMap === 9, "1. Smugglers' Grotto (4-A): opens after Map 9 and counts as Map 9 for the enemy, the Shield and your deck"); }
 { const ob = G.CONQUEST_MAPS.find(m=> m.id === 'mo'), f = ob.nodes.find(x=> x.deck); G.NODE_MAP_HINT.set(f, 'mo');
-  ok(G.fightMapNumber(f) === 17, '1. a come-back-later side map already past it keeps its own number (the Old Bramble: Map 17)'); }
+  ok(!ob.sub && G.fightMapNumber(f) === 12, '1. a come-back-later side map promoted to a main map counts as its own number (the Old Bramble: Map 12)'); }
 
 // ---- 4. the measure
 const rows = (()=>{ try{ return fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'skirmish-pass-bf-after.jsonl'), 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } })();

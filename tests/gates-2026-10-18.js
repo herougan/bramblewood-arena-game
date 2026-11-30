@@ -23,9 +23,10 @@ const H = new Function('CONQUEST_MAPS', [fn('mainConquestMaps'), constLine('UNCH
 const main = H.mainConquestMaps();
 ok(H.UNCHARTED_LOCK === 'Unlocks beyond the charted maps', `the uncharted lock text (${H.UNCHARTED_LOCK})`);
 main.forEach((m, n)=> ok(H.mapIsCharted(n) === (!m.reserved && m.nodes.length > 0), `Map ${n} (${m.id}) charted = ${H.mapIsCharted(n)}`));
-ok(H.mapIsCharted(0) && H.mapIsCharted(22) && H.mapIsCharted(24), 'Maps 0, 22 (the Rimefire Caldera) and 24 are charted');
-[25, 26, 27, 30, 31, 40, 50, -1].forEach(n=> ok(!H.mapIsCharted(n), `Map ${n} is not charted`));
-ok(H.mapLockText(3, 'Map 3') === 'Map 3' && H.mapLockText(30, 'Map 30') === H.UNCHARTED_LOCK, 'mapLockText swaps only an uncharted map');
+// 2026-11-30 (MAPORDER1-B, MAPORDER2): the road is charted to Map 42 (Reserved 24, 37-40, 43-49), the Long Burrow is Map 35, the Babel Spire Map 50
+ok([0, 20, 23, 25, 26, 31, 32, 36, 41, 42, 50].every(n=> H.mapIsCharted(n)), 'Maps 0-23, 25-36, 41-42 and 50 are charted');
+[24, 37, 40, 43, 49, 51, -1].forEach(n=> ok(!H.mapIsCharted(n), `Map ${n} is not charted`));
+ok(H.mapLockText(3, 'Map 3') === 'Map 3' && H.mapLockText(40, 'Map 40') === H.UNCHARTED_LOCK, 'mapLockText swaps only an uncharted map');
 const charted = n=> H.mapIsCharted(n);
 
 // --- 2. every map-number lock goes through the helper
@@ -51,16 +52,16 @@ ok(!/The next one opens on Map/.test(nestHTML) && /nest-locked-now|ne-locked-now
 ok(!/opens on Map \$\{nx\.map\}/.test(nestHTML), 'the nest count line too: no map number');
 
 const FORGE_TIERS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'canonical', 'upgrade-costs.json'), 'utf8')).forgeTiers; // 2026-10-23 (HUB2): the tiers' maps are canonical/upgrade-costs.json
-ok(FORGE_TIERS.filter(t=> t.map && !charted(t.map)).length >= 2, 'Forge tiers 4 and 5 wait on uncharted maps (26, 31)');
+ok(FORGE_TIERS.filter(t=> t.map).every(t=> charted(t.map)) && FORGE_TIERS.some(t=> t.map === 26) && FORGE_TIERS.some(t=> t.map === 31), 'Forge tiers 4 and 5 (Maps 26, 31) are on the charted road since MAPORDER2');
 ok(/mapLockText\(next\.map, `Opens at Map \$\{next\.map\}`\)/.test(fn('forgeUpgradeHTML')), 'the Forge upgrade gate uses mapLockText');
 const levelGateMap = new Function(fn('levelGateMap') + '\nreturn levelGateMap;')();
-ok(!charted(levelGateMap(9)) && !charted(levelGateMap(10)) && !charted(levelGateMap(11)) && charted(levelGateMap(5)), 'Lv 9, 10 and the limit break wait on uncharted maps; Lv 5 on a charted one');
+ok(charted(levelGateMap(9)) && charted(levelGateMap(10)) && charted(levelGateMap(11)) && charted(levelGateMap(5)), 'Lv 5, 9, 10 and the limit break (Maps 16, 26, 31, 50) sit on charted maps since MAPORDER2');
 ok(/mapIsCharted\(levelGateNeed\(L\+1\)\) \? `Level \$\{L\+1\} opens once you reach Map/.test(src), 'the level gate note goes through mapIsCharted');
 ok(/mapIsCharted\(lb\.need\) \? `Limit breaks open once you reach Map/.test(src), 'the limit-break note goes through mapIsCharted');
 
 const STRANGE_MATERIA_DROPS = new Function(constLine('STRANGE_MATERIA_DROPS') + '\nreturn STRANGE_MATERIA_DROPS;')();
 const smText = new Function('STRANGE_MATERIA_DROPS', 'mapIsCharted', fn('strangeMateriaSourceText') + '\nreturn strangeMateriaSourceText();')(STRANGE_MATERIA_DROPS, charted);
-ok(/Maps 12 and 15/.test(smText) && !/\b25\b|\b30\b/.test(smText) && /beyond the charted maps/.test(smText), `Strange Materia tooltip names only charted maps (${smText})`);
+ok(/Maps 12, 15, 25 and 30/.test(smText) && !/beyond the charted maps/.test(smText), `Strange Materia tooltip names only charted maps: all four since MAPORDER2 (${smText})`);
 
 const DAILY_DUNGEONS = new Function(block('const DAILY_DUNGEONS = [', '\n];') + '\nreturn DAILY_DUNGEONS;')();
 const slot3 = DAILY_DUNGEONS.find(d=> d.slot === 3);
@@ -74,12 +75,12 @@ const mlb = CONQUEST_MAPS.find(m=> m.id === 'mlb');
 // 2026-10-23 (package TU2, owner AR-2): every daily dungeon is hidden from players for now (DAILY_DUNGEONS_HIDDEN), so the released Long
 // Burrow is a preview again while that switch is on; it still sits on the charted Map 22
 const ddHidden = /^const DAILY_DUNGEONS_HIDDEN = true;/m.test(src);
-ok(mlb && (ddHidden ? mlb.preview : !mlb.preview) && mlb.parent === 'm22' && charted(main.indexOf(CONQUEST_MAPS.find(m=> m.id === 'm22'))), 'the Long Burrow is on the charted Map 22, open unless the daily dungeons are hidden');
+ok(mlb && (ddHidden ? mlb.preview : !mlb.preview) && !mlb.sub && main.indexOf(mlb) === 35, 'the Long Burrow is main Map 35 (MAPORDER1-B), open unless the daily dungeons are hidden');
 ok(/preview:!LONG_BURROW_RELEASED/.test(src), 'the switch drives the Long Burrow\'s preview flag');
 
 // the Flea Market sits on Map 31: nothing shows a lock for it
 const market = src.match(/\{key:'market'[^\n]*mapNumber:(\d+)/);
-ok(market && !charted(+market[1]), 'the Flea Market is on an uncharted map');
+ok(market && +market[1] === 31 && charted(31), 'the Flea Market sits on Map 31, charted since MAPORDER2 (the Eye of the Volcano)');
 ok(!/Flea Market[^\n]{0,80}Map \$\{|Map \$\{[^}]*market/.test(src), 'no lock names the Flea Market\'s map');
 
 // --- 4. dead code
