@@ -163,3 +163,10 @@ Otherwise take the summary as the report: the changed cards are `changed` in the
 
 ## Done when
 There is a short report: what moved, by how much, and why, with the data file named. Owner calls go to `docs/decisions.json`. Only the result doc goes to the Project, not the working notes.
+
+
+## Road building order (owner 2026-12-01 00:00)
+"when building the road, tune by design FIRST (w/ good spread), skill budgeting SECOND, then simulation tuning THIRD. Make sure skills like resources with tertiary effects are measured effectively and correctly such as delivery and a skill that gives all allies +N armour until end of turn when ready."
+1. Design: each map's lists and decks chosen for a good spread of roles, skills and costs.
+2. Budget: price every card with `budget()` (bramblewood-budget.js); skills with indirect value (resource gains like Delivery, team buffs like "all allies +N Armor until end of turn, On Ready") priced from a bench that measures them in context (RESBENCH method: paired seeds, the skill on vs off, its home maps and fields), not from a guess.
+3. Simulation: only then tune fights against the road curve with the measure tools.
