@@ -126,7 +126,7 @@ canonical item-by-item tracker.)
 | Maps | Era |
 |---|---|
 | 0-40 | Natural animals only (no magic); Evomax from 31, Fossils from 35 (rare) |
-| 41-50 | Expansion, conquest and civil society (Kingdom: Goldfeather, cities; Babel Spire at 50) |
+| 41-50 | Expansion, conquest and civil society (Kingdom: Goldfeather, cities; the Scrap Yard from 45, owner 00:19; Babel Spire at 50) |
 | 51-60 | Magic |
 | 61-70 | Escalation; darkness (Devilry) learnt at Map 66 |
 | 71-80 | Lightness (Ecclesia) learnt at Map 77 |
