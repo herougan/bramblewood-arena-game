@@ -1,0 +1,2364 @@
+{
+ "_meta": {
+  "source": "FIELD3 (docs/design/field3-2026-12-01.md), proposal only; owner 2026-11-30 23:57 #6 and #7",
+  "schema": "{mapNumber: {mapId, name, pool:[fieldId], fights:{nodeKey:[fieldId, fieldId?]}, boss:{node, picks:[fieldId], tuned:{fieldId: {rule params set on top of the field}}}}}; fieldIds resolve in _fields; fields not listed for a fight are switched off there (the tool writes false for the map tables: misty, dark, wind, permaTide, highTide, phase); boon, bossGimmick, frostResist and every non-field key on a node are kept",
+  "newParams": {
+   "count": "N units a side for the pick-one-unit fields (sporeCloud, tangledRoots, graspingBriars, haunted, thunderstorm, awash); not built",
+   "fogOdds": "Thick Fog miss chance in %, default 33; not built",
+   "every": "Funky Spores acts every N rounds from round 2"
+  },
+  "pending": "maps marked pending:true have no fights yet; their node keys are placeholders"
+ },
+ "_fields": {
+  "misty": {
+   "name": "Mist",
+   "rules": {
+    "misty": true
+   },
+   "slot": "P",
+   "built": true
+  },
+  "longNight": {
+   "name": "The Long Night",
+   "rules": {
+    "phase": "night"
+   },
+   "slot": "P",
+   "built": true
+  },
+  "midsummer": {
+   "name": "Midsummer",
+   "rules": {
+    "phase": "day"
+   },
+   "slot": "P",
+   "built": true
+  },
+  "restless": {
+   "name": "Restless Sky",
+   "rules": {
+    "phase": "cycle",
+    "phaseLen": 1
+   },
+   "slot": "P",
+   "built": true
+  },
+  "twilight": {
+   "name": "Twilight",
+   "rules": {
+    "twilight": true
+   },
+   "slot": "P",
+   "built": true
+  },
+  "cloudy": {
+   "name": "Cloudy",
+   "rules": {
+    "cloudy": true
+   },
+   "slot": "C",
+   "built": true
+  },
+  "rain": {
+   "name": "Spring Rain",
+   "rules": {
+    "field": "rain"
+   },
+   "slot": "W",
+   "built": true
+  },
+  "frozen": {
+   "name": "Frigid",
+   "rules": {
+    "field": "frozen"
+   },
+   "slot": "W",
+   "built": true
+  },
+  "heatwave": {
+   "name": "Scorching I",
+   "rules": {
+    "field": "heatwave",
+    "heatLevel": 1
+   },
+   "slot": "W",
+   "built": true
+  },
+  "heatwave2": {
+   "name": "Scorching II",
+   "rules": {
+    "field": "heatwave",
+    "heatLevel": 2
+   },
+   "slot": "W",
+   "built": true
+  },
+  "fog": {
+   "name": "Thick Fog",
+   "rules": {
+    "field": "fog"
+   },
+   "slot": "W",
+   "built": true
+  },
+  "dark": {
+   "name": "Darkness",
+   "rules": {
+    "dark": "dark"
+   },
+   "slot": "D",
+   "built": true
+  },
+  "pitch": {
+   "name": "Pitch Black",
+   "rules": {
+    "dark": "pitch"
+   },
+   "slot": "D",
+   "built": true
+  },
+  "windy": {
+   "name": "Windy",
+   "rules": {
+    "wind": "windy"
+   },
+   "slot": "I",
+   "built": true
+  },
+  "gale": {
+   "name": "Gale",
+   "rules": {
+    "wind": "gale"
+   },
+   "slot": "I",
+   "built": true
+  },
+  "tide": {
+   "name": "Tide",
+   "rules": {
+    "tide": true
+   },
+   "slot": "T",
+   "built": true
+  },
+  "highTide": {
+   "name": "High Tide",
+   "rules": {
+    "highTide": true
+   },
+   "slot": "T",
+   "built": true
+  },
+  "rapids": {
+   "name": "River Rapids",
+   "rules": {
+    "permaTide": true,
+    "rapids": true
+   },
+   "slot": "T",
+   "built": true
+  },
+  "tideSpout": {
+   "name": "Tide-spout",
+   "rules": {
+    "tideSpout": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "awash": {
+   "name": "Underwater Currents",
+   "rules": {
+    "awash": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "crushingDepths": {
+   "name": "Crushing Depths",
+   "rules": {
+    "crushingDepths": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "undergrowth": {
+   "name": "Undergrowth",
+   "rules": {
+    "undergrowth": true
+   },
+   "slot": "G",
+   "built": true
+  },
+  "canopy": {
+   "name": "High Canopy",
+   "rules": {
+    "canopy": true
+   },
+   "slot": "G",
+   "built": true
+  },
+  "tallGrass": {
+   "name": "Tall Grass",
+   "rules": {
+    "tallGrass": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "tangledRoots": {
+   "name": "Tangled Roots",
+   "rules": {
+    "tangledRoots": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "graspingBriars": {
+   "name": "Grasping Briars",
+   "rules": {
+    "graspingBriars": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "quicksand": {
+   "name": "Quicksand",
+   "rules": {
+    "quicksand": 2
+   },
+   "slot": "-",
+   "built": true
+  },
+  "slippery": {
+   "name": "Slippery",
+   "rules": {
+    "slippery": 30
+   },
+   "slot": "-",
+   "built": true
+  },
+  "landslide": {
+   "name": "Landslide",
+   "rules": {
+    "landslide": 25
+   },
+   "slot": "-",
+   "built": true
+  },
+  "landslide15": {
+   "name": "Landslide (1 in 7)",
+   "rules": {
+    "landslide": 15
+   },
+   "slot": "-",
+   "built": true
+  },
+  "thunderstorm": {
+   "name": "Thunderstorm",
+   "rules": {
+    "thunderstorm": 1
+   },
+   "slot": "-",
+   "built": true
+  },
+  "hail": {
+   "name": "Hail",
+   "rules": {
+    "hail": 1
+   },
+   "slot": "-",
+   "built": true
+  },
+  "sandstorm": {
+   "name": "Sandstorm",
+   "rules": {
+    "sandstorm": true
+   },
+   "slot": "S",
+   "built": true
+  },
+  "glassStorm": {
+   "name": "Glass-storm",
+   "rules": {
+    "glassStorm": true
+   },
+   "slot": "S",
+   "built": true
+  },
+  "swampFever": {
+   "name": "Swamp Fever",
+   "rules": {
+    "swampFever": 50
+   },
+   "slot": "-",
+   "built": true
+  },
+  "swampFever25": {
+   "name": "Swamp Fever (1 in 4)",
+   "rules": {
+    "swampFever": 25
+   },
+   "slot": "-",
+   "built": true
+  },
+  "sporeCloud": {
+   "name": "Spore Cloud",
+   "rules": {
+    "sporeCloud": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "sulphurFumes": {
+   "name": "Sulphur Fumes",
+   "rules": {
+    "sulphurFumes": 1
+   },
+   "slot": "-",
+   "built": true
+  },
+  "ashRain": {
+   "name": "Ash Rain",
+   "rules": {
+    "ashRain": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "ashy": {
+   "name": "Ashy",
+   "rules": {
+    "ashy": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "lavaSpout": {
+   "name": "Lava Spout",
+   "rules": {
+    "lavaSpout": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "wildfire": {
+   "name": "Wildfire Front",
+   "rules": {
+    "wildfire": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "volcano": {
+   "name": "Volcano (Low)",
+   "rules": {
+    "volcano": "low"
+   },
+   "slot": "-",
+   "built": true
+  },
+  "freezing": {
+   "name": "Freezing",
+   "rules": {
+    "freezing": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "haunted": {
+   "name": "Haunted",
+   "rules": {
+    "haunted": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "mirage": {
+   "name": "Mirage",
+   "rules": {
+    "mirage": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "consternation": {
+   "name": "Consternation",
+   "rules": {
+    "consternation": 1
+   },
+   "slot": "-",
+   "built": true
+  },
+  "fogOfWar": {
+   "name": "Fog of War",
+   "rules": {
+    "fogOfWar": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "quietContemplation": {
+   "name": "Quiet Contemplation",
+   "rules": {
+    "quietContemplation": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "timberFair": {
+   "name": "Timber Fair",
+   "rules": {
+    "lumberEvery": 3
+   },
+   "slot": "-",
+   "built": true
+  },
+  "leylines1": {
+   "name": "Leylines I",
+   "rules": {
+    "leylines1": true
+   },
+   "slot": "-",
+   "built": true
+  },
+  "firstBlood": {
+   "name": "First Blood",
+   "rules": {
+    "firstBlood": 1
+   },
+   "slot": "-",
+   "built": true
+  },
+  "rookRow": {
+   "name": "Rook's Row",
+   "rules": {
+    "rookRow": true
+   },
+   "slot": "R",
+   "built": true
+  },
+  "bishopPath": {
+   "name": "Bishop's Path",
+   "rules": {
+    "bishopPath": true
+   },
+   "slot": "R",
+   "built": true
+  },
+  "funkySpores": {
+   "name": "Funky Spores (NEW)",
+   "rules": {
+    "funkySpores": 1
+   },
+   "slot": "NEW",
+   "built": false
+  },
+  "icefall": {
+   "name": "Icefall (NEW)",
+   "rules": {
+    "icefall": 25
+   },
+   "slot": "NEW",
+   "built": false
+  }
+ },
+ "0": {
+  "mapId": "m1",
+  "name": "Bramblewood Outskirts",
+  "pool": [
+   "misty",
+   "rain",
+   "timberFair"
+  ],
+  "fights": {
+   "0-1": [
+    "misty"
+   ],
+   "0-2": [
+    "misty",
+    "rain"
+   ],
+   "0-3": [
+    "misty",
+    "timberFair"
+   ]
+  },
+  "boss": {
+   "node": "0-4",
+   "picks": [
+    "misty",
+    "rain",
+    "timberFair"
+   ],
+   "tuned": {
+    "timberFair": {
+     "lumberEvery": 2
+    }
+   }
+  }
+ },
+ "1": {
+  "mapId": "mf",
+  "name": "Thistlewood",
+  "pool": [
+   "undergrowth",
+   "midsummer",
+   "rain"
+  ],
+  "fights": {
+   "1-1": [
+    "undergrowth"
+   ],
+   "1-2": [
+    "midsummer"
+   ],
+   "1-3": [
+    "rain"
+   ],
+   "1-4": [
+    "undergrowth",
+    "rain"
+   ]
+  },
+  "boss": {
+   "node": "1-5",
+   "picks": [
+    "undergrowth",
+    "midsummer"
+   ],
+   "tuned": {
+    "undergrowth": {
+     "canopy": true
+    }
+   }
+  }
+ },
+ "2": {
+  "mapId": "mq",
+  "name": "Clovermead",
+  "pool": [
+   "thunderstorm",
+   "cloudy",
+   "rain"
+  ],
+  "fights": {
+   "1-A-1": [
+    "cloudy"
+   ],
+   "1-A-2": [
+    "thunderstorm"
+   ],
+   "1-A-3": [
+    "rain"
+   ],
+   "1-A-4": [
+    "cloudy",
+    "rain"
+   ]
+  },
+  "boss": {
+   "node": "1-A-5",
+   "picks": [
+    "thunderstorm",
+    "cloudy"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "3": {
+  "mapId": "ml",
+  "name": "The Long Grass",
+  "pool": [
+   "tallGrass",
+   "undergrowth",
+   "firstBlood",
+   "midsummer"
+  ],
+  "fights": {
+   "15-1": [
+    "undergrowth"
+   ],
+   "15-2": [
+    "firstBlood"
+   ],
+   "15-3": [
+    "tallGrass"
+   ],
+   "15-4": [
+    "tallGrass",
+    "midsummer"
+   ],
+   "15-5": [
+    "firstBlood",
+    "undergrowth"
+   ],
+   "15-6": [
+    "tallGrass",
+    "firstBlood"
+   ]
+  },
+  "boss": {
+   "node": "15-7",
+   "picks": [
+    "tallGrass",
+    "firstBlood",
+    "midsummer"
+   ],
+   "tuned": {
+    "firstBlood": {
+     "firstBlood": 2
+    }
+   }
+  }
+ },
+ "4": {
+  "mapId": "mb",
+  "name": "Pebble Beach",
+  "pool": [
+   "tide",
+   "midsummer",
+   "fog",
+   "tideSpout"
+  ],
+  "fights": {
+   "2-1": [
+    "tide"
+   ],
+   "2-2": [
+    "midsummer"
+   ],
+   "2-3": [
+    "tide",
+    "fog"
+   ],
+   "2-4": [
+    "tide",
+    "tideSpout"
+   ]
+  },
+  "boss": {
+   "node": "2-5",
+   "picks": [
+    "tide",
+    "fog"
+   ],
+   "tuned": {
+    "tide": {
+     "highTide": true
+    }
+   }
+  }
+ },
+ "5": {
+  "mapId": "mc",
+  "name": "Gannet Cliffs",
+  "pool": [
+   "windy",
+   "fog",
+   "landslide15"
+  ],
+  "fights": {
+   "3-1": [
+    "windy"
+   ],
+   "3-2": [
+    "fog"
+   ],
+   "3-3": [
+    "windy",
+    "landslide15"
+   ],
+   "3-4": [
+    "windy"
+   ],
+   "3-5": [
+    "windy",
+    "fog"
+   ],
+   "3-6": [
+    "landslide15",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "3-7",
+   "picks": [
+    "windy",
+    "fog"
+   ],
+   "tuned": {
+    "windy": {
+     "wind": "gale"
+    }
+   }
+  }
+ },
+ "6": {
+  "mapId": "mp",
+  "name": "Lilypad Reach",
+  "pool": [
+   "tide",
+   "rain",
+   "fog",
+   "thunderstorm"
+  ],
+  "fights": {
+   "2-A-1": [
+    "tide"
+   ],
+   "2-A-2": [
+    "rain"
+   ],
+   "2-A-3": [
+    "fog"
+   ],
+   "2-A-4": [
+    "tide",
+    "rain"
+   ],
+   "2-A-5": [
+    "thunderstorm",
+    "fog"
+   ],
+   "2-A-6": [
+    "tide",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "2-A-7",
+   "picks": [
+    "tide",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "thunderstorm": 2
+    }
+   }
+  }
+ },
+ "7": {
+  "mapId": "mw",
+  "name": "Gatorback Swamp",
+  "pool": [
+   "swampFever",
+   "fog",
+   "tangledRoots",
+   "tide"
+  ],
+  "fights": {
+   "5-1": [
+    "swampFever"
+   ],
+   "5-2": [
+    "fog"
+   ],
+   "5-3": [
+    "tangledRoots",
+    "swampFever"
+   ],
+   "5-4": [
+    "tide"
+   ],
+   "5-5": [
+    "swampFever",
+    "tide"
+   ],
+   "5-6": [
+    "fog",
+    "tangledRoots"
+   ]
+  },
+  "boss": {
+   "node": "5-7",
+   "picks": [
+    "swampFever",
+    "tide"
+   ],
+   "tuned": {
+    "swampFever": {
+     "swampFever": 75
+    }
+   }
+  }
+ },
+ "8": {
+  "mapId": "m8",
+  "name": "Sable Swampmire",
+  "pool": [
+   "swampFever",
+   "fog",
+   "haunted",
+   "tangledRoots"
+  ],
+  "fights": {
+   "6-1": [
+    "fog"
+   ],
+   "6-2": [
+    "tangledRoots"
+   ],
+   "6-3": [
+    "swampFever"
+   ],
+   "6-4": [
+    "tangledRoots",
+    "fog"
+   ],
+   "6-5": [
+    "swampFever",
+    "haunted"
+   ],
+   "6-6": [
+    "fog",
+    "swampFever"
+   ],
+   "6-7": [
+    "haunted",
+    "tangledRoots"
+   ]
+  },
+  "boss": {
+   "node": "6-8",
+   "picks": [
+    "haunted",
+    "swampFever"
+   ],
+   "tuned": {
+    "haunted": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "9": {
+  "mapId": "mu",
+  "name": "The Morel Hollow",
+  "pool": [
+   "sporeCloud",
+   "longNight",
+   "swampFever25",
+   "rain"
+  ],
+  "fights": {
+   "7-1": [
+    "sporeCloud"
+   ],
+   "7-2": [
+    "swampFever25"
+   ],
+   "7-3": [
+    "sporeCloud",
+    "rain"
+   ],
+   "7-4": [
+    "longNight",
+    "sporeCloud"
+   ],
+   "7-5": [
+    "swampFever25",
+    "longNight"
+   ]
+  },
+  "boss": {
+   "node": "7-6",
+   "picks": [
+    "funkySpores",
+    "longNight"
+   ],
+   "tuned": {
+    "funkySpores": {
+     "funkySpores": 2,
+     "every": 2
+    }
+   }
+  }
+ },
+ "10": {
+  "mapId": "mh",
+  "name": "The Briar Maze",
+  "pool": [
+   "graspingBriars",
+   "rookRow",
+   "bishopPath",
+   "mirage"
+  ],
+  "fights": {
+   "12-1": [
+    "graspingBriars"
+   ],
+   "12-2": [
+    "rookRow"
+   ],
+   "12-3": [
+    "graspingBriars",
+    "rookRow"
+   ],
+   "12-4": [
+    "graspingBriars",
+    "bishopPath"
+   ],
+   "12-5": [
+    "bishopPath",
+    "mirage"
+   ],
+   "12-6": [
+    "graspingBriars",
+    "mirage"
+   ]
+  },
+  "boss": {
+   "node": "12-7",
+   "picks": [
+    "graspingBriars",
+    "bishopPath"
+   ],
+   "tuned": {
+    "graspingBriars": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "11": {
+  "mapId": "mr",
+  "name": "The Redwood Deep",
+  "pool": [
+   "canopy",
+   "fog",
+   "rain",
+   "timberFair"
+  ],
+  "fights": {
+   "13-1": [
+    "canopy"
+   ],
+   "13-2": [
+    "fog"
+   ],
+   "13-3": [
+    "canopy",
+    "timberFair"
+   ],
+   "13-4": [
+    "rain"
+   ],
+   "13-5": [
+    "canopy",
+    "fog"
+   ],
+   "13-6": [
+    "rain",
+    "timberFair"
+   ],
+   "13-7": [
+    "canopy",
+    "rain"
+   ]
+  },
+  "boss": {
+   "node": "13-8",
+   "picks": [
+    "canopy",
+    "fog"
+   ],
+   "tuned": {
+    "fog": {
+     "fogOdds": 50
+    }
+   }
+  }
+ },
+ "12": {
+  "mapId": "mo",
+  "name": "The Old Bramble",
+  "pool": [
+   "misty",
+   "tangledRoots",
+   "haunted"
+  ],
+  "fights": {
+   "0-B-1": [
+    "misty",
+    "tangledRoots"
+   ],
+   "0-B-2": [
+    "haunted"
+   ],
+   "0-B-3": [
+    "misty",
+    "haunted"
+   ]
+  },
+  "boss": {
+   "node": "0-B-4",
+   "picks": [
+    "misty",
+    "tangledRoots",
+    "haunted"
+   ],
+   "tuned": {
+    "tangledRoots": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "13": {
+  "mapId": "mk",
+  "name": "The Kelp Mangroves",
+  "pool": [
+   "tide",
+   "tangledRoots",
+   "fog",
+   "swampFever25"
+  ],
+  "fights": {
+   "9-1": [
+    "tide"
+   ],
+   "9-2": [
+    "tangledRoots"
+   ],
+   "9-3": [
+    "tide",
+    "fog"
+   ],
+   "9-4": [
+    "tide",
+    "tangledRoots"
+   ],
+   "9-5": [
+    "tangledRoots",
+    "swampFever25"
+   ],
+   "9-6": [
+    "fog",
+    "swampFever25"
+   ]
+  },
+  "boss": {
+   "node": "9-7",
+   "picks": [
+    "tide",
+    "tangledRoots",
+    "fog"
+   ],
+   "tuned": {
+    "tide": {
+     "highTide": true
+    }
+   }
+  }
+ },
+ "14": {
+  "mapId": "m2",
+  "name": "Sunken Hollow",
+  "pool": [
+   "rapids",
+   "tide",
+   "fog",
+   "thunderstorm"
+  ],
+  "fights": {
+   "4-1": [
+    "rapids"
+   ],
+   "4-2": [
+    "tide",
+    "fog"
+   ],
+   "4-3": [
+    "rapids",
+    "thunderstorm"
+   ],
+   "4-4": [
+    "rapids",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "4-5",
+   "picks": [
+    "rapids",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "15": {
+  "mapId": "m7",
+  "name": "Coral Current",
+  "pool": [
+   "awash",
+   "tide",
+   "thunderstorm",
+   "mirage"
+  ],
+  "fights": {
+   "10-1": [
+    "awash"
+   ],
+   "10-2": [
+    "tide",
+    "mirage"
+   ],
+   "10-3": [
+    "tide"
+   ],
+   "10-4": [
+    "awash",
+    "tide"
+   ],
+   "10-5": [
+    "mirage",
+    "thunderstorm"
+   ],
+   "10-6": [
+    "awash",
+    "thunderstorm"
+   ],
+   "10-7": [
+    "tide",
+    "thunderstorm"
+   ],
+   "10-8": [
+    "awash",
+    "mirage"
+   ]
+  },
+  "boss": {
+   "node": "10-9",
+   "picks": [
+    "awash",
+    "tide",
+    "mirage"
+   ],
+   "tuned": {
+    "awash": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "16": {
+  "mapId": "mj",
+  "name": "The Sunken Depths",
+  "pool": [
+   "crushingDepths",
+   "dark",
+   "highTide",
+   "fogOfWar"
+  ],
+  "fights": {
+   "10-A-1": [
+    "crushingDepths",
+    "dark"
+   ],
+   "10-A-2": [
+    "highTide",
+    "fogOfWar"
+   ],
+   "10-A-3": [
+    "crushingDepths",
+    "fogOfWar"
+   ],
+   "10-A-4": [
+    "dark",
+    "highTide"
+   ]
+  },
+  "boss": {
+   "node": "10-A-5",
+   "picks": [
+    "crushingDepths",
+    "dark",
+    "highTide"
+   ],
+   "tuned": {
+    "dark": {
+     "dark": "pitch"
+    }
+   }
+  }
+ },
+ "17": {
+  "mapId": "m5",
+  "name": "Savanna Reaches",
+  "pool": [
+   "firstBlood",
+   "heatwave",
+   "wildfire",
+   "windy"
+  ],
+  "fights": {
+   "14-1": [
+    "firstBlood"
+   ],
+   "14-2": [
+    "heatwave"
+   ],
+   "14-3": [
+    "firstBlood",
+    "windy"
+   ],
+   "14-4": [
+    "heatwave",
+    "windy"
+   ],
+   "14-5": [
+    "firstBlood",
+    "heatwave"
+   ],
+   "14-6": [
+    "wildfire",
+    "windy"
+   ],
+   "14-7": [
+    "firstBlood",
+    "wildfire"
+   ]
+  },
+  "boss": {
+   "node": "14-8",
+   "picks": [
+    "firstBlood",
+    "heatwave"
+   ],
+   "tuned": {
+    "firstBlood": {
+     "firstBlood": 3
+    }
+   }
+  }
+ },
+ "18": {
+  "mapId": "my",
+  "name": "The Canopy",
+  "pool": [
+   "canopy",
+   "rain",
+   "thunderstorm",
+   "tallGrass"
+  ],
+  "fights": {
+   "14-A-1": [
+    "canopy"
+   ],
+   "14-A-2": [
+    "tallGrass",
+    "rain"
+   ],
+   "14-A-3": [
+    "rain"
+   ],
+   "14-A-4": [
+    "canopy",
+    "thunderstorm"
+   ]
+  },
+  "boss": {
+   "node": "14-A-5",
+   "picks": [
+    "canopy",
+    "rain",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "thunderstorm": 2
+    }
+   }
+  }
+ },
+ "19": {
+  "mapId": "md",
+  "name": "The Glass Dunes",
+  "pool": [
+   "quicksand",
+   "sandstorm",
+   "heatwave",
+   "glassStorm"
+  ],
+  "fights": {
+   "18-1": [
+    "sandstorm"
+   ],
+   "18-2": [
+    "quicksand",
+    "heatwave"
+   ],
+   "18-3": [
+    "sandstorm",
+    "quicksand"
+   ],
+   "18-4": [
+    "sandstorm",
+    "heatwave"
+   ],
+   "18-5": [
+    "glassStorm",
+    "quicksand"
+   ],
+   "18-6": [
+    "heatwave",
+    "sandstorm"
+   ]
+  },
+  "boss": {
+   "node": "18-7",
+   "picks": [
+    "quicksand",
+    "sandstorm",
+    "heatwave"
+   ],
+   "tuned": {
+    "sandstorm": {
+     "sandstorm": "blind"
+    }
+   }
+  }
+ },
+ "20": {
+  "mapId": "mpd",
+  "name": "The Pale Desert",
+  "pool": [
+   "heatwave",
+   "sandstorm",
+   "mirage",
+   "quicksand"
+  ],
+  "fights": {
+   "18-A-1": [
+    "heatwave"
+   ],
+   "18-A-2": [
+    "heatwave",
+    "mirage"
+   ],
+   "18-A-3": [
+    "sandstorm",
+    "mirage"
+   ],
+   "18-A-4": [
+    "sandstorm",
+    "heatwave"
+   ],
+   "18-A-5": [
+    "heatwave2"
+   ],
+   "18-A-6": [
+    "heatwave2",
+    "mirage"
+   ],
+   "18-A-7": [
+    "sandstorm",
+    "quicksand"
+   ],
+   "18-A-8": [
+    "heatwave2",
+    "sandstorm"
+   ]
+  },
+  "boss": {
+   "node": "18-A-9",
+   "picks": [
+    "heatwave",
+    "quicksand",
+    "mirage"
+   ],
+   "tuned": {
+    "heatwave": {
+     "heatLevel": 3
+    },
+    "quicksand": {
+     "quicksand": 3
+    }
+   }
+  }
+ },
+ "21": {
+  "mapId": "mt",
+  "name": "The Pinewood Taiga",
+  "pool": [
+   "frozen",
+   "longNight",
+   "haunted",
+   "consternation"
+  ],
+  "fights": {
+   "16-1": [
+    "frozen",
+    "longNight"
+   ],
+   "16-2": [
+    "haunted",
+    "consternation"
+   ],
+   "16-3": [
+    "frozen",
+    "haunted"
+   ],
+   "16-4": [
+    "longNight",
+    "consternation"
+   ],
+   "16-5": [
+    "frozen",
+    "consternation"
+   ],
+   "16-6": [
+    "longNight",
+    "haunted"
+   ]
+  },
+  "boss": {
+   "node": "16-7",
+   "picks": [
+    "frozen",
+    "longNight",
+    "haunted"
+   ],
+   "tuned": {
+    "frozen": {
+     "frostCount": 2
+    }
+   }
+  }
+ },
+ "22": {
+  "mapId": "m6",
+  "name": "Wolfsbane Tundra",
+  "pool": [
+   "frozen",
+   "hail",
+   "freezing",
+   "windy"
+  ],
+  "fights": {
+   "17-1": [
+    "frozen",
+    "hail"
+   ],
+   "17-2": [
+    "freezing",
+    "windy"
+   ],
+   "17-3": [
+    "frozen",
+    "freezing"
+   ],
+   "17-4": [
+    "hail",
+    "windy"
+   ],
+   "17-5": [
+    "frozen",
+    "windy"
+   ],
+   "17-6": [
+    "hail",
+    "freezing"
+   ],
+   "17-7": [
+    "frozen",
+    "hail"
+   ]
+  },
+  "boss": {
+   "node": "17-8",
+   "picks": [
+    "frozen",
+    "freezing",
+    "hail"
+   ],
+   "tuned": {
+    "frozen": {
+     "frostCount": 3,
+     "frostbite": 1
+    }
+   }
+  }
+ },
+ "23": {
+  "mapId": "mi",
+  "name": "The Ice Hollow",
+  "pool": [
+   "slippery",
+   "dark",
+   "freezing",
+   "icefall"
+  ],
+  "fights": {
+   "17-A-1": [
+    "slippery",
+    "dark"
+   ],
+   "17-A-2": [
+    "freezing",
+    "icefall"
+   ],
+   "17-A-3": [
+    "slippery",
+    "freezing"
+   ]
+  },
+  "boss": {
+   "node": "17-A-4",
+   "picks": [
+    "slippery",
+    "dark",
+    "icefall"
+   ],
+   "tuned": {
+    "slippery": {
+     "slippery": 50
+    }
+   }
+  }
+ },
+ "24": {
+  "mapId": "r18",
+  "name": "Frostfen (NEW)",
+  "pool": [
+   "frozen",
+   "fog",
+   "swampFever",
+   "tangledRoots"
+  ],
+  "fights": {
+   "24-1": [
+    "frozen",
+    "swampFever"
+   ],
+   "24-2": [
+    "fog",
+    "tangledRoots"
+   ],
+   "24-3": [
+    "frozen",
+    "tangledRoots"
+   ],
+   "24-4": [
+    "fog",
+    "swampFever"
+   ],
+   "24-5": [
+    "tangledRoots",
+    "swampFever"
+   ]
+  },
+  "boss": {
+   "node": "24-6",
+   "picks": [
+    "frozen",
+    "swampFever",
+    "tangledRoots"
+   ],
+   "tuned": {
+    "frozen": {
+     "frostCount": 2
+    },
+    "tangledRoots": {
+     "count": 2
+    }
+   }
+  },
+  "pending": true
+ },
+ "25": {
+  "mapId": "m10",
+  "name": "Eyrie Heights",
+  "pool": [
+   "gale",
+   "thunderstorm",
+   "landslide",
+   "fog"
+  ],
+  "fights": {
+   "11-1": [
+    "gale",
+    "fog"
+   ],
+   "11-2": [
+    "landslide",
+    "thunderstorm"
+   ],
+   "11-3": [
+    "gale",
+    "landslide"
+   ],
+   "11-4": [
+    "fog",
+    "thunderstorm"
+   ],
+   "11-5": [
+    "gale",
+    "thunderstorm"
+   ],
+   "11-6": [
+    "fog",
+    "landslide"
+   ],
+   "11-7": [
+    "gale",
+    "fog"
+   ],
+   "11-8": [
+    "thunderstorm",
+    "landslide"
+   ],
+   "11-9": [
+    "gale",
+    "thunderstorm"
+   ]
+  },
+  "boss": {
+   "node": "11-10",
+   "picks": [
+    "gale",
+    "landslide",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "landslide": {
+     "landslide": 40
+    }
+   }
+  }
+ },
+ "26": {
+  "mapId": "mv",
+  "name": "The Aerie Vault",
+  "pool": [
+   "thunderstorm",
+   "gale",
+   "hail",
+   "rain"
+  ],
+  "fights": {
+   "11-A-1": [
+    "thunderstorm",
+    "gale"
+   ],
+   "11-A-2": [
+    "hail",
+    "rain"
+   ],
+   "11-A-3": [
+    "thunderstorm",
+    "hail"
+   ]
+  },
+  "boss": {
+   "node": "11-A-4",
+   "picks": [
+    "thunderstorm",
+    "gale",
+    "hail"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "thunderstorm": 2
+    }
+   }
+  }
+ },
+ "27": {
+  "mapId": "m21",
+  "name": "The Quiet Summit",
+  "pool": [
+   "cloudy",
+   "midsummer",
+   "misty",
+   "quietContemplation"
+  ],
+  "fights": {
+   "21-1": [
+    "cloudy"
+   ],
+   "21-2": [
+    "midsummer"
+   ],
+   "21-3": [
+    "misty"
+   ],
+   "21-4": [
+    "midsummer",
+    "cloudy"
+   ],
+   "21-5": [
+    "misty",
+    "quietContemplation"
+   ]
+  },
+  "boss": {
+   "node": "21-6",
+   "picks": [
+    "quietContemplation",
+    "midsummer"
+   ],
+   "tuned": {
+    "quietContemplation": {
+     "quietContemplation": true
+    }
+   }
+  }
+ },
+ "28": {
+  "mapId": "m22",
+  "name": "The Rimefire Caldera",
+  "pool": [
+   "frozen",
+   "lavaSpout",
+   "hail",
+   "sulphurFumes"
+  ],
+  "fights": {
+   "22-1": [
+    "frozen",
+    "hail"
+   ],
+   "22-2": [
+    "sulphurFumes",
+    "lavaSpout"
+   ],
+   "22-3": [
+    "frozen",
+    "sulphurFumes"
+   ],
+   "22-4": [
+    "hail",
+    "lavaSpout"
+   ],
+   "22-5": [
+    "frozen",
+    "lavaSpout"
+   ],
+   "22-6": [
+    "hail",
+    "sulphurFumes"
+   ],
+   "22-7": [
+    "frozen",
+    "hail"
+   ]
+  },
+  "boss": {
+   "node": "22-8",
+   "picks": [
+    "frozen",
+    "lavaSpout",
+    "hail"
+   ],
+   "tuned": {
+    "frozen": {
+     "frostCount": 2,
+     "frostbite": 1
+    }
+   }
+  }
+ },
+ "29": {
+  "mapId": "m3",
+  "name": "Ashen Spurn",
+  "pool": [
+   "heatwave",
+   "windy",
+   "ashRain",
+   "ashy"
+  ],
+  "fights": {
+   "19-1": [
+    "heatwave",
+    "windy"
+   ],
+   "19-2": [
+    "ashRain",
+    "ashy"
+   ],
+   "19-3": [
+    "heatwave",
+    "ashRain"
+   ],
+   "19-4": [
+    "windy",
+    "ashy"
+   ],
+   "19-5": [
+    "heatwave",
+    "ashy"
+   ]
+  },
+  "boss": {
+   "node": "19-6",
+   "picks": [
+    "heatwave",
+    "ashy",
+    "windy"
+   ],
+   "tuned": {
+    "heatwave": {
+     "heatLevel": 2
+    }
+   }
+  }
+ },
+ "30": {
+  "mapId": "m9",
+  "name": "Basalt Foundry",
+  "pool": [
+   "ashy",
+   "lavaSpout",
+   "sulphurFumes",
+   "heatwave"
+  ],
+  "fights": {
+   "19-A-1": [
+    "ashy"
+   ],
+   "19-A-2": [
+    "lavaSpout",
+    "sulphurFumes"
+   ],
+   "19-A-3": [
+    "ashy",
+    "heatwave"
+   ],
+   "19-A-4": [
+    "sulphurFumes",
+    "heatwave"
+   ],
+   "19-A-5": [
+    "ashy",
+    "lavaSpout"
+   ],
+   "19-A-6": [
+    "lavaSpout",
+    "heatwave"
+   ],
+   "19-A-7": [
+    "ashy",
+    "sulphurFumes"
+   ],
+   "19-A-8": [
+    "heatwave",
+    "lavaSpout"
+   ],
+   "19-A-9": [
+    "lavaSpout",
+    "sulphurFumes"
+   ]
+  },
+  "boss": {
+   "node": "19-A-10",
+   "picks": [
+    "lavaSpout",
+    "heatwave",
+    "ashy"
+   ],
+   "tuned": {
+    "heatwave": {
+     "heatLevel": 3
+    }
+   }
+  }
+ },
+ "31": {
+  "mapId": "me",
+  "name": "Eye of the Volcano",
+  "pool": [
+   "volcano",
+   "sulphurFumes",
+   "haunted",
+   "ashRain"
+  ],
+  "fights": {
+   "20-A-1": [
+    "volcano",
+    "haunted"
+   ],
+   "20-A-2": [
+    "sulphurFumes",
+    "haunted"
+   ],
+   "20-A-3": [
+    "volcano",
+    "ashRain"
+   ],
+   "20-A-5": [
+    "ashRain",
+    "sulphurFumes"
+   ],
+   "20-A-6": [
+    "haunted",
+    "ashRain"
+   ],
+   "20-A-7": [
+    "volcano",
+    "sulphurFumes"
+   ]
+  },
+  "boss": {
+   "node": "20-A-4",
+   "picks": [
+    "volcano",
+    "sulphurFumes",
+    "haunted"
+   ],
+   "tuned": {
+    "volcano": {
+     "volcano": "medium"
+    },
+    "sulphurFumes": {
+     "sulphurFumes": 2
+    }
+   }
+  }
+ },
+ "32": {
+  "mapId": "m11",
+  "name": "The Sundered Peak",
+  "pool": [
+   "heatwave",
+   "windy",
+   "wildfire",
+   "ashRain"
+  ],
+  "fights": {
+   "20-1": [
+    "heatwave",
+    "windy"
+   ],
+   "20-2": [
+    "wildfire",
+    "ashRain"
+   ],
+   "20-3": [
+    "heatwave",
+    "ashRain"
+   ],
+   "20-4": [
+    "windy",
+    "wildfire"
+   ],
+   "20-5": [
+    "heatwave",
+    "windy"
+   ],
+   "20-6": [
+    "wildfire",
+    "ashRain"
+   ],
+   "20-7": [
+    "heatwave",
+    "ashRain"
+   ],
+   "20-8": [
+    "windy",
+    "wildfire"
+   ],
+   "20-9": [
+    "wildfire",
+    "windy",
+    "ashRain"
+   ]
+  },
+  "boss": {
+   "node": "20-10",
+   "picks": [
+    "heatwave",
+    "windy",
+    "ashRain"
+   ],
+   "tuned": {
+    "heatwave": {
+     "heatLevel": 3
+    },
+    "windy": {
+     "wind": "gale",
+     "heavyWind": 0.5,
+     "crosswind": 0.25
+    }
+   }
+  }
+ },
+ "33": {
+  "mapId": "m4",
+  "name": "Caves & Alcoves",
+  "pool": [
+   "dark",
+   "landslide",
+   "sulphurFumes",
+   "fogOfWar"
+  ],
+  "fights": {
+   "8-1": [
+    "dark",
+    "landslide"
+   ],
+   "8-2": [
+    "landslide",
+    "fogOfWar"
+   ],
+   "8-3": [
+    "sulphurFumes",
+    "dark"
+   ],
+   "8-4": [
+    "dark",
+    "fogOfWar"
+   ],
+   "8-5": [
+    "sulphurFumes",
+    "landslide"
+   ],
+   "8-6": [
+    "fogOfWar",
+    "sulphurFumes"
+   ],
+   "8-7": [
+    "dark",
+    "sulphurFumes"
+   ]
+  },
+  "boss": {
+   "node": "8-8",
+   "picks": [
+    "dark",
+    "landslide"
+   ],
+   "tuned": {
+    "dark": {
+     "dark": "pitch"
+    },
+    "landslide": {
+     "landslide": 50
+    }
+   }
+  }
+ },
+ "34": {
+  "mapId": "mn",
+  "name": "The Glimmer Depths",
+  "pool": [
+   "mirage",
+   "dark",
+   "slippery",
+   "consternation"
+  ],
+  "fights": {
+   "8-A-1": [
+    "mirage",
+    "dark"
+   ],
+   "8-A-2": [
+    "slippery",
+    "consternation"
+   ],
+   "8-A-3": [
+    "mirage",
+    "slippery"
+   ]
+  },
+  "boss": {
+   "node": "8-A-4",
+   "picks": [
+    "mirage",
+    "dark",
+    "consternation"
+   ],
+   "tuned": {
+    "consternation": {
+     "consternation": 2
+    }
+   }
+  }
+ },
+ "35": {
+  "mapId": "mlb",
+  "name": "The Long Burrow",
+  "pool": [
+   "dark",
+   "tangledRoots",
+   "fogOfWar",
+   "haunted"
+  ],
+  "fights": {
+   "35-1": [
+    "dark",
+    "tangledRoots"
+   ],
+   "35-2": [
+    "fogOfWar",
+    "haunted"
+   ],
+   "35-3": [
+    "dark",
+    "fogOfWar"
+   ],
+   "35-4": [
+    "tangledRoots",
+    "haunted"
+   ],
+   "35-5": [
+    "dark",
+    "haunted"
+   ]
+  },
+  "boss": {
+   "node": "35-6",
+   "picks": [
+    "dark",
+    "tangledRoots",
+    "haunted"
+   ],
+   "tuned": {
+    "dark": {
+     "dark": "pitch"
+    },
+    "tangledRoots": {
+     "count": 2
+    }
+   }
+  },
+  "pending": true
+ },
+ "36": {
+  "mapId": "mjd",
+  "name": "The Deep Dark",
+  "pool": [
+   "pitch",
+   "crushingDepths",
+   "highTide",
+   "awash"
+  ],
+  "fights": {
+   "10-B-1": [
+    "pitch",
+    "crushingDepths"
+   ],
+   "10-B-2": [
+    "crushingDepths",
+    "awash"
+   ],
+   "10-B-3": [
+    "pitch",
+    "highTide"
+   ]
+  },
+  "boss": {
+   "node": "10-B-4",
+   "picks": [
+    "pitch",
+    "crushingDepths",
+    "highTide"
+   ],
+   "tuned": {
+    "pitch": {
+     "dark": "absolute"
+    }
+   }
+  }
+ },
+ "37": {
+  "mapId": "r19",
+  "name": "Deep Jungle 1 (NEW)",
+  "pool": [
+   "tallGrass",
+   "twilight",
+   "rain",
+   "leylines1"
+  ],
+  "fights": {
+   "37-1": [
+    "tallGrass",
+    "twilight"
+   ],
+   "37-2": [
+    "rain",
+    "leylines1"
+   ],
+   "37-3": [
+    "tallGrass",
+    "rain"
+   ],
+   "37-4": [
+    "twilight",
+    "leylines1"
+   ],
+   "37-5": [
+    "tallGrass",
+    "leylines1"
+   ]
+  },
+  "boss": {
+   "node": "37-6",
+   "picks": [
+    "tallGrass",
+    "twilight",
+    "leylines1"
+   ],
+   "tuned": {
+    "leylines1": {
+     "leylines3": true
+    }
+   }
+  },
+  "pending": true
+ },
+ "38": {
+  "mapId": "r20",
+  "name": "Deep Jungle 2 (NEW)",
+  "pool": [
+   "undergrowth",
+   "swampFever",
+   "graspingBriars",
+   "fog"
+  ],
+  "fights": {
+   "38-1": [
+    "undergrowth",
+    "swampFever"
+   ],
+   "38-2": [
+    "graspingBriars",
+    "fog"
+   ],
+   "38-3": [
+    "undergrowth",
+    "graspingBriars"
+   ],
+   "38-4": [
+    "swampFever",
+    "fog"
+   ],
+   "38-5": [
+    "undergrowth",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "38-6",
+   "picks": [
+    "undergrowth",
+    "swampFever",
+    "graspingBriars"
+   ],
+   "tuned": {
+    "graspingBriars": {
+     "count": 2
+    },
+    "swampFever": {
+     "swampFever": 75
+    }
+   }
+  },
+  "pending": true
+ },
+ "39": {
+  "mapId": "r21",
+  "name": "Deep Jungle 3 (NEW)",
+  "pool": [
+   "haunted",
+   "sporeCloud",
+   "restless",
+   "mirage"
+  ],
+  "fights": {
+   "39-1": [
+    "haunted",
+    "restless"
+   ],
+   "39-2": [
+    "sporeCloud",
+    "mirage"
+   ],
+   "39-3": [
+    "haunted",
+    "sporeCloud"
+   ],
+   "39-4": [
+    "restless",
+    "mirage"
+   ],
+   "39-5": [
+    "haunted",
+    "mirage"
+   ]
+  },
+  "boss": {
+   "node": "39-6",
+   "picks": [
+    "haunted",
+    "restless",
+    "sporeCloud"
+   ],
+   "tuned": {
+    "sporeCloud": {
+     "count": 2
+    },
+    "haunted": {
+     "count": 2
+    }
+   }
+  },
+  "pending": true
+ },
+ "40": {
+  "mapId": "r22",
+  "name": "Deep Jungle 4 (NEW)",
+  "pool": [
+   "canopy",
+   "rain",
+   "thunderstorm",
+   "fogOfWar"
+  ],
+  "fights": {
+   "40-1": [
+    "canopy",
+    "fogOfWar"
+   ],
+   "40-2": [
+    "rain",
+    "thunderstorm"
+   ],
+   "40-3": [
+    "canopy",
+    "rain"
+   ],
+   "40-4": [
+    "thunderstorm",
+    "fogOfWar"
+   ],
+   "40-5": [
+    "canopy",
+    "thunderstorm"
+   ]
+  },
+  "boss": {
+   "node": "40-6",
+   "picks": [
+    "canopy",
+    "rain",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "count": 2
+    }
+   }
+  },
+  "pending": true
+ }
+}
