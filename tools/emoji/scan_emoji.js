@@ -14,8 +14,8 @@ for (const dir of ['canonical', 'lang', 'lang/cards', 'lang/ui']) if (fs.existsS
 const RE = /\p{RGI_Emoji}/gv;
 // A text-presentation symbol written WITHOUT FE0F (the game writes "⚔", "❤", "🛡" bare in many places) is still drawn as a
 // picture when it is pictorial: U+2600–27BF (misc symbols, dingbats) and U+1F000+, minus the marks the UI uses as plain text
-// (✔ ✖ ➡). Arrows, ▶ ◀ ▪ and the ⏸ ⏭ media marks stay text unless FE0F follows them. Same rule in arena_app.js EmojiStyle.
-const BARE_OK = c => { const n = c.codePointAt(0); return (n >= 0x1f000 || (n >= 0x2600 && n <= 0x27bf)) && !/[✔✖➡]/u.test(c); };
+// (✔ ✖ ➡), plus ⏱ U+23F1 (2026-11-30, EMOJI1: the trigger pip is written bare). Arrows, ▶ ◀ ▪ and the ⏸ ⏭ media marks stay text unless FE0F follows them. Same rule in arena_app.js EmojiStyle.
+const BARE_OK = c => { const n = c.codePointAt(0); return (n >= 0x1f000 || (n >= 0x2600 && n <= 0x27bf) || n === 0x23f1) && !/[✔✖➡]/u.test(c); };
 const BARE_RE = /(?<![‍])(?![0-9#*])\p{Emoji}(?![️‍⃣])/gu;
 const seen = new Map();
 for (const fp of files) {

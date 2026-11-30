@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-11-30 EMOJI1
+- **⏱ trigger pips now draw as the chosen emoji set's picture** (Fluent, Twemoji, Noto) instead of the system emoji (a blank circle in headless Chromium). The scan (tools/emoji/scan_emoji.js) now counts bare U+23F1; sets and sheets regenerated with the tools. ⬆️ 💀 🃏 ⚡ 🕐 were already in all three sets.
+
 ## 2026-11-30 Release (a6a1822fb, owner 11-30 09:14: "Release.")
 - **Shipped since 11-28:** VFX3 (Keen Sense, Siege, Bulwark, Lone Wolf / Throng / Plenty looks; undead rise as skeletons), VFX4 (boss crown arrival; Cage, Bones, Mage, Sea boss looks), ONBOARD3 (tips for Wet, Burning, Shocked, Exposed, Fragile; the Pitch tag; the first tip no longer dims your cards), TIPFIX1 (tooltips show a skill's number, e.g. "Tide 4"), CHANGE1 (Changelings removed from packs), TEXTCLEAN1, TESTFIX15-17. VFX5 came after and ships next.
 - **Tests:** smoke 3 passed, 4 cached; package tests 8 passed, 1 failed (game-texts, generated spreadsheet; TESTFIX18). GitHub flagged bal13 / bal21 / bal24 from CHANGE1's reference-deck swaps (TESTFIX18). Deploy confirmed (Production, success).
