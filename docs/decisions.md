@@ -4,6 +4,34 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**SKILLDIST1-1. Skill runs for Maps 0-40** · Decide · Skills · asked 2026-11-30
+- 20 skill families, each with its run. Maps 0-20 teach about 50 plain skills (was about 100), each counter by the next run. The ⬆️ / 💀 forms, payoffs and x2 tokens start at Map 21.
+  - a) Adopt for Maps 0-40
+  - b) Maps 0-20 only
+  - c) Keep CARDMAP1's skills
+- **Default:** a
+
+**SKILLDIST1-2. Simpler skills on 53 Maps 0-20 cards** · Decide · Cards · asked 2026-11-30
+- Each card keeps its map and idea and gets a skill already taught. Where the old skill is the card's identity, it returns at Level 5. Wolf Spider Mother moves to Map 21. Stats unchanged.
+  - a) All 53
+  - b) Only skills two or more runs early
+  - c) None
+- **Default:** a
+
+**SKILLDIST1-3. Five new skills for Maps 21-40** · Decide · Engine · asked 2026-11-30
+- Wound (no healing, Map 22), Crack (strips Shield, 26), Gnaw (the maker facing it makes less, 35), Excavate (Revive as fossils, 35), Wither (max Health off, 38). The built Plunder {Lumber} and Arson get cards.
+  - a) Build all five
+  - b) Only Wound, Crack, Gnaw
+  - c) None
+- **Default:** a
+
+**SKILLDIST1-4. Where Evomax and fossils start** · Decide · Content · asked 2026-11-30
+- Evomax on Map 30 (Basalt Foundry, the sloth line); Hatchling stays unnamed until then. Fossils on Map 33: Relict there, Excavate on 35, the Coelacanth as Map 36's Special. Ember Tetra moves to Pack 5.
+  - a) Evomax 30, fossils 33
+  - b) Both on Map 30
+  - c) Fossils wait for Map 40's Relic tab
+- **Default:** a
+
 **CARDMAP1-1. The card map for Maps 0-40** · Decide · Content · asked 2026-11-30
 - Lists travel with their maps, then each map is cut or filled to your own-card counts (THEME6-1): 320 own cards on Maps 0-40; the new Deep Jungle is 9 short. Applying it rewrites the map lists, packs and road decks, then a road re-measure.
   - a) Apply it (MAPORDER1-D)
@@ -23,13 +51,6 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - a) All six
   - b) Only the Flying and Stealth answers (Web, Reach, Illuminate)
   - c) None
-- **Default:** a
-
-**CARDMAP1-4. Skills first met past Map 20** · Decide · Skills · asked 2026-11-30
-- Your rule: Maps 21-40 use skills learnt by Map 20. The lists that moved past 20 bring 42 later families (Darksight, Paralysis Powder, Armourer, Undead, the Deep Jungle's Invisible and Shade). Moving them all would empty those maps.
-  - a) Allow them as each run's deepening
-  - b) Move the Darksight and Paralysis Powder carriers into Maps 0-20
-  - c) Move every such card to Maps 41+
 - **Default:** a
 
 **CARDMAP1-5. New cards for the gaps** · Decide · Cards · asked 2026-11-30
@@ -388,6 +409,14 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**CARDMAP1-4. Skills first met past Map 20** · Decide · Skills · asked 2026-11-30 · decided 2026-11-30
+- Your rule: Maps 21-40 use skills learnt by Map 20. The lists that moved past 20 bring 42 later families (Darksight, Paralysis Powder, Armourer, Undead, the Deep Jungle's Invisible and Shade). Moving them all would empty those maps.
+  - a) Allow them as each run's deepening
+  - b) Move the Darksight and Paralysis Powder carriers into Maps 0-20
+  - c) Move every such card to Maps 41+
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 21:52: "Map0-20's skills now can be simpler. Base on our previous skill set - i think you can divvy those and a few more between 0-40. Note that we will introduce fossils and Evomax at 30+ (I think!)". Plan: SKILLDIST1.
 
 **MAPORDER1-1. The new Maps 0-20 order** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
 - Six runs: fields 0-3, coast and cliffs 4-7, river and swamp 8-10, old woods 11-14 (pines frigid), ocean 15-17, savanna and desert 18-20 (hot). Ice, volcano and the world boss move to Maps 21-26.
