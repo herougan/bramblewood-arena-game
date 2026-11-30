@@ -10,7 +10,8 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 ## 11-30 21:52 Owner: skills across Maps 0-40
 Verbatim: "continue. Map0-20's skills now can be simpler. Base on our previous skill set - i think you can divvy those and a few more between 0-40. Note that we will introduce fossils and Evomax at 30+ (I think!)"
-- [ ] SKILLDIST1: split the skill set (plus a few new skills) across Maps 0-40; Maps 0-20 simpler; Fossils and Evomax from Map 30+. Then fold into CARDMAP1.
+Owner 22:11 (verbatim): "We can play with a lot more skill combos with 0-40 maps to play with. 0-20 starts gentle. 21-40 mostly the same skills from 0-20 (i know we said the skil ldistribution from the past) but in uniqu form e.g. triggeres"
+- [ ] SKILLDIST1 (revised 22:11: 21-40 reuse 0-20 families in trigger / combo forms): split the skill set (plus a few new skills) across Maps 0-40; Maps 0-20 simpler; Fossils and Evomax from Map 30+. Then fold into CARDMAP1.
 
 ## 11-30 02:14 Owner: combos, counters, Changelings
 Verbatim: "Strong diurnal + something that benefits from great attack such as twin strike. So in the night, nothing much. In the day, super strong. Need to plan ahead. / Draw on kill - ok more options / Gain stats just by being alive - per turn. / Inspire all allies - all allies get N inspiration tokens (before combat) / Maybe something about moving a pounce unit and it repeats its pounce. / Setting status tiles per status/element e.g. burn tile or poison tile skills. Or even tornado and tsunami to move units around. Defo not 0-20. / Dynamite + ally casting fragile on enemies. / Remove Changelings from 0-20 btw. / Hmm how do i combo off things that put counters like expose-rs / Healers - ez: Herbalist. Anything else? / Fortifiers - give armour to teammates (idk how) / trying to think, 1) what is the counter to each main skill, 2) which skill combi makes the two become more powerful than its mere sum!"
