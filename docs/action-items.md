@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-01 00:04 Owner: faster multi-strikes
+Verbatim: "Twin strikes and triple strikes go to happen faster."
+- [ ] ANIM2: Twin Strike / Triple Strike: the extra swings play faster (shorter wind-up and gap after the first), at every speed setting.
+
 ## 12-01 00:03 Owner: the priority coin
 Verbatim: "Interesting dynamic. If you have the 'coin' (priority), your skills go first on tie. E.g. both summon pounce - someone's goes first. You summon pounce onto an ambusher. Coin guy goes first."
 - [ ] COIN1: the side that holds the coin (this round's first strike, `curInitiative`, which alternates by round) resolves its simultaneous skills first (On Play / Pounce / On Ready / per-turn ties), e.g. your Pounce onto an Ambusher, coin holder first; show the coin on the board; check what tie order the engine uses now; then a road re-measure.
