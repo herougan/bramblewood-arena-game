@@ -21,7 +21,7 @@
      M.sturdyBrace(target)              Sturdy: stone brackets clamp the corners as the halved blow lands
      M.twinSlash(att)                   Twin Strike: two blades cross over the card before its second swing
    Field (fxHook matchUI / boardRendered, Effects Medium and up), one particle layer under the cards:
-     M.fieldAmbient(host, kind)         kind: rain | storm | heat | frost | sand | ash | null (clears). M.fieldKind(m) picks it.
+     M.fieldAmbient(host, kind)         kind: rain | storm | heat | frost | sand | ash | spore | leaf (VFX5) | null (clears). M.fieldKind(m) picks it.
    Bosses (Effects Low: the minimal version):
      M.cageClose(card)                  the cage's bars slam down over the caged leader, bramble vines coil, a padlock (Caged Fight,
                                         boardRendered after the versus opener; FX.D.cageDrop steps aside)
@@ -55,6 +55,10 @@
    arrival [crownClang]; M.bossFamily(node) 'cage' | 'skeleton' | 'mage' | 'sea' per fight key (VFX1's bossKind as fallback), whose big look
    (section 3) follows the crown; the small look when the boss acts (its gimmick, or its leader landing): cageSnap [cageSlam], boneRattle
    [boneClatter], mageSigil [sigilChime], seaSwell [tideLap]. Lab: manifest/vfx4.js, GIFs docs/screens/vfx4/.
+   2026-11-30 (package VFX5): section 8, the field's acts, one shared look a kind: fieldHit (Thunderstorm [shockTone], Scorching [fireIgnite]),
+   fieldMark (Swamp Fever, Freezing, Frostbite, Sulphur Fumes; the game's own cue), each after a spark from the Environment card that acted;
+   two ambient kinds in section 2: spore (Spore Cloud, Swamp Fever), leaf (Undergrowth, High Canopy, Tall Grass). Lab: manifest/vfx5.js,
+   GIFs docs/screens/vfx5/.
    ============================================================ */
 (function(root){
 'use strict';
@@ -434,6 +438,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-ash .fxv-c::before{width:2px; height:2px; background:rgba(170,165,160,.8);} .fxv-f-ash .fxv-c.s::before{background:rgba(255,140,60,.95);} .fxv-f-ash .fxv-c{animation-name:fxvSway;}
 .fxv-f-heat .fxv-c{top:0; height:100%;} .fxv-f-heat .fxv-c::before{top:auto; bottom:0; height:2px; background:rgba(255,196,90,.8);} .fxv-f-heat .fxv-c.s::before{background:rgba(255,240,170,.9);} .fxv-f-heat .fxv-c{animation-name:fxvRise;}
 .fxv-f-sand .fxv-r::before{width:8px; background:rgba(236,206,150,.7);} .fxv-f-sand .fxv-r.s::before{width:4px; background:rgba(210,175,120,.5);} .fxv-f-sand .fxv-r{animation-name:fxvBlow;}
+.fxv-f-spore .fxv-c{top:0; height:100%; animation-name:fxvRise;} .fxv-f-spore .fxv-c::before{top:auto; bottom:0; width:3px; height:3px; background:rgba(214,255,140,.75);} .fxv-f-spore .fxv-c.s::before{width:2px; height:2px; background:rgba(150,220,90,.6);}
+.fxv-f-leaf .fxv-c{animation-name:fxvSway;} .fxv-f-leaf .fxv-c::before{width:4px; height:2px; background:rgba(120,190,80,.8);} .fxv-f-leaf .fxv-c.s::before{width:3px; height:2px; background:rgba(200,170,70,.75);}
 .fxv-field .fxv-c, .fxv-field .fxv-r{animation-iteration-count:infinite;}
 @keyframes fxvFall{from{transform:translateY(0);} to{transform:translateY(100%);}}
 @keyframes fxvSway{from{transform:translate(0, 0);} 50%{transform:translate(9px, 50%);} to{transform:translate(0, 100%);}}
@@ -443,6 +449,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-frost .fxv-glow{background:radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(200,230,255,.2) 100%);}
 .fxv-f-sand .fxv-glow{background:linear-gradient(90deg, rgba(220,180,110,.14), rgba(220,180,110,.04) 60%, rgba(220,180,110,.12));}
 .fxv-f-ash .fxv-glow{background:linear-gradient(0deg, rgba(255,90,20,.14), transparent 40%);}
+.fxv-f-spore .fxv-glow{background:linear-gradient(0deg, rgba(150,210,70,.13), transparent 35%);}
+.fxv-f-leaf .fxv-glow{background:radial-gradient(ellipse 60% 40% at 0% 0%, rgba(40,90,30,.22), transparent 70%), radial-gradient(ellipse 60% 40% at 100% 0%, rgba(40,90,30,.18), transparent 70%);}
 .fxv-f-storm .fxv-glow{background:radial-gradient(ellipse 30% 22% at 18% 0%, rgba(20,24,40,.5), transparent 70%), radial-gradient(ellipse 34% 24% at 62% 0%, rgba(20,24,40,.5), transparent 70%), linear-gradient(180deg, rgba(20,24,40,.4), transparent 40%);}
 .fxv-f-storm .fxv-flash{inset:0; background:#e8f0ff; opacity:0; animation:fxvFlash 11s steps(1, end) infinite;}
 @keyframes fxvFlash{0%, 91%{opacity:0;} 92%{opacity:.14;} 93%{opacity:0;} 94%{opacity:.1;} 95%, 100%{opacity:0;}}
@@ -450,7 +458,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
 @media (prefers-reduced-motion: reduce){ .fxv-field{display:none;} }`);
 // kind: [particles, row (sideways) or column, seconds min, max, share of the second look (.s)]
-const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15]};
+const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
+  spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35]}; // + VFX5 (2026-11-30): Spore Cloud / Swamp Fever motes rise, Undergrowth / High Canopy / Tall Grass leaves drift
 const seeded = (n, seed, fn)=>{ let x = seed; const r = ()=> (x = (x * 9301 + 49297) % 233280) / 233280; return Array.from({length:n}, (_, i)=> fn(r, i)); };
 const fieldHTML = k=>{ const [n, kind, lo, hi, share] = FIELD[k];
   return '<i class="fxv-glow"></i>' + seeded(n, k.length * 7 + 3, (r, i)=>{ const d = lo + r()*(hi - lo), at = (r()*100).toFixed(1), sec = i < n*share ? ' s' : '';
@@ -479,6 +488,8 @@ M.fieldKind = function(m){
   if(r.sandstorm) return 'sand';
   if(r.ashRain || r.volcano) return 'ash';
   if(f === 'heatwave' || (Number(r.heatLevel) || 0) > 0 || r.wildfire) return 'heat';
+  if(r.sporeCloud || r.swampFever) return 'spore'; // VFX5 (2026-11-30)
+  if(r.undergrowth || r.canopy || r.tallGrass) return 'leaf';
   return null;
 };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
@@ -941,6 +952,77 @@ M.bossAct = function(family, target, o){ const f = SMALL[family]; return f && ta
 // the fight's node (with its leaders) from matchState.conquestNode
 const fightNode = m=>{ const c = m && m.conquestNode; if(!c) return null; try{ const f = typeof findConquestNode === 'function' ? findConquestNode(c.mapId, c.nodeId) : null; return f ? f.node : c; }catch(e){ return c; } };
 
+// =====================================================================================================================
+// 8. VFX5 (2026-11-30, owner 11-28 12:45 #5: "environmental effects must be clear when they fire"): one shared look per kind of field
+//    action, for the Maps 0-20 fields that only floated a number (docs/design/vfx1-2026-11-27.md "VFX5 field audit"). A spark leaves the
+//    Environment card that acted (its pip lights in arena_app.js envCardsFire) and lands on the unit; then the hit or the status. Moves
+//    (Underwater Currents, the Tide-spout, Quicksand) keep their own looks. Same rules as sections 1, 5-7; no new cue (the game's library).
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  zap:   {pal:{w:'#fffbd0', y:'#ffe066', o:'#c98a10'}, rows:['.....ww', '....wy.', '...wy..', '..wy...', '.wwwwww', '....wy.', '...wy..', '..wy...', '.wy....', 'wo.....']},
+  flake: {pal:{w:'#ffffff', c:'#9fd8ff'}, rows:['.w.w.', 'w.c.w', '.ccc.', 'w.c.w', '.w.w.']},
+});
+SPRITES.dropG = {pal:{r:'#5fd35a', h:'#d0ffb8', d:'#2a6a1e'}, rows:SPRITES.drop.rows};
+SPRITES.puffY = {pal:{v:'rgba(240,226,120,.95)'}, rows:SPRITES.wisp.rows};
+SPRITES.ringO = {pal:{w:'#ffc070', y:'#c0400e'}, rows:SPRITES.ring.rows};
+SPRITES.ringB = {pal:{w:'#d8f2ff', y:'#3f8ad0'}, rows:SPRITES.ring.rows};
+// kind: the falling / landing sprite, the ring, the chips
+const FK = {shock:{s:'zap', ring:'ringY', chip:'spark'}, heat:{s:'flame', ring:'ringO', chip:'spark'}, cold:{s:'flake', ring:'ringB', chip:'glint'},
+  poison:{s:'dropG', ring:'ringG', chip:'spore'}, fumes:{s:'puffY', ring:'ringY', chip:'spore'}};
+M.FIELD_ACT_KINDS = Object.keys(FK);
+// the spark from the Environment card to the unit (one rect read; none at Effects Low or with no card on screen); returns the look's delay
+const envSpark = (from, c, px, sp, lo)=>{ if(lo || !from || !from.isConnected) return 0; const r = from.getBoundingClientRect(); if(!r.width) return 0;
+  const x0 = r.left + r.width/2, y0 = r.top + r.height/2, dx = (c.x - x0).toFixed(1), dy = (c.r.top + c.h*.3 - y0).toFixed(1), ms = 230/sp;
+  [0, 1].forEach(i=> fly('spark', x0, y0, px + 2 - i, [{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,0) scale(1.3)', opacity:1, offset:.15},
+    {transform:`translate(${dx}px, ${dy}px) scale(1)`, opacity:1, offset:.9}, {transform:`translate(${dx}px, ${dy}px) scale(.5)`, opacity:0}], ms, {ease:steps(9), delay:i*45/sp})); // the spark and its tail
+  return ms*.85; };
+// field hits a unit (Thunderstorm's lightning, Scorching's heat): the field's sprite drops onto the card, a ring bursts, four chips (≈ 500 ms)
+M.fieldHit = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const k = FK[o.kind] || FK.shock, sp = speedOf(o), px = pxFor(c.w) + 1, lo = lowOf(o), ps = [];
+  const d = envSpark(o.from, c, px - 1, sp, lo), top = c.r.top + c.h*.32;
+  ps.push(fly(k.s, c.x, top, px + 1, [{transform:`translateY(${(-c.h*.7).toFixed(1)}px) scale(.8)`, opacity:0}, {transform:`translateY(${(-c.h*.7).toFixed(1)}px) scale(.8)`, opacity:1, offset:.08},
+    {transform:'translateY(0) scale(1.2)', opacity:1, offset:.4}, {transform:'translateY(0) scale(1)', opacity:1, offset:.72}, {transform:'translateY(4px) scale(1)', opacity:0}], 420/sp, {ease:steps(8), delay:d}));
+  if(!lo){
+    ps.push(fly(k.ring, c.x, top, px - 1, [{transform:'scale(.4)', opacity:0}, {transform:'scale(.7)', opacity:1, offset:.15}, {transform:'scale(3)', opacity:0}], 400/sp, {ease:steps(7), delay:d + 160/sp}));
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy], i)=> ps.push(fly(k.chip, c.x, top, px - 1, [{transform:'translate(0,0)', opacity:1},
+      {transform:`translate(${(sx*c.w*.38).toFixed(1)}px, ${(sy*c.h*.2 + 8).toFixed(1)}px)`, opacity:0}], 340/sp, {ease:steps(6), delay:d + (170 + i*15)/sp})));
+  }
+  return all(ps);
+};
+// field applies a status (Swamp Fever's Poison, Freezing's freeze, Sulphur Fumes' choke): a ring closes in on the unit, the field's sprite
+// pops over it and settles onto the card (≈ 480 ms)
+M.fieldMark = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const k = FK[o.kind] || FK.poison, sp = speedOf(o), px = pxFor(c.w), lo = lowOf(o), ps = [];
+  const d = envSpark(o.from, c, px, sp, lo);
+  ps.push(fly(k.ring, c.x, c.y, px, [{transform:'scale(3)', opacity:0}, {transform:'scale(2.2)', opacity:1, offset:.25}, {transform:'scale(1)', opacity:1, offset:.62}, {transform:'scale(.9)', opacity:0}], 440/sp, {ease:steps(7), delay:d}));
+  if(!lo){ const y = c.r.top + c.h*.24;
+    ps.push(fly(k.s, c.x, y, px + 2, [{transform:'translateY(-10px) scale(.4)', opacity:0}, {transform:'translateY(-14px) scale(1.25)', opacity:1, offset:.35},
+      {transform:'translateY(0) scale(1)', opacity:1, offset:.7}, {transform:'translateY(6px) scale(.8)', opacity:0}], 480/sp, {ease:steps(8), delay:d + 80/sp}));
+    [-1, 1].forEach((s, i)=> ps.push(fly(k.chip, c.x + s*c.w*.3, c.y, px, [{transform:'translateY(0) scale(.6)', opacity:0}, {transform:`translateY(${(-c.h*.18).toFixed(1)}px) scale(1)`, opacity:1, offset:.4},
+      {transform:`translateY(${(-c.h*.32).toFixed(1)}px) scale(.6)`, opacity:0}], 380/sp, {ease:steps(6), delay:d + (200 + i*40)/sp})));
+  }
+  return all(ps);
+};
+// the Environment card of a field row (arena_app.js fieldCondCardHTML); no row: the weather card (Scorching / Rain / Frigid)
+const envCardOf = row=> row ? document.querySelector('#fieldCondCard .env-card[data-fieldhover="cond:' + row + '"]') : document.querySelector('.field-weather.env-card');
+// which field events get a shared look: [look, kind, row, cue (the game plays none of its own there), ms after the event]
+function vfx5Plan(ev, m){
+  const T = ev.type;
+  if(T === 'fieldTick'){ const f = ev.field;
+    if(f === 'thunderHit' && !ev.atheist) return ['fieldHit', 'shock', 'thunderstorm', 'shockTone', 0];
+    if(f === 'heatwave' && (ev.dmg || 0) > 0) return ['fieldHit', 'heat', null, 'fireIgnite', 0];
+    if(f === 'swampFever') return ['fieldMark', 'poison', 'swampFever', null, 0];
+    if(f === 'freezing') return ['fieldMark', 'cold', 'freezing', null, 380]; // it lands as the unit arrives
+    return null; }
+  if(T === 'statusFx' && ev.kind === 'choking') return ['fieldMark', 'fumes', 'sulphurFumes', null, 0];
+  if(T === 'statusFx' && ev.kind === 'frostbite' && rulesOf(m).frostbite && !isMine(ev.side)) return ['fieldMark', 'cold', 'frostbite', null, 120];
+  return null;
+}
+function vfx5Event(ev, env, o){
+  const p = vfx5Plan(ev, env.match); if(!p) return; const t = env.el(ev.uid != null ? ev.uid : ev.targetUid); if(!t) return;
+  env.at(p[4], ()=>{ if(!t.isConnected) return; if(p[3] && env.once('fxv5-' + p[3])) snd(p[3]); M[p[0]](t, Object.assign({kind:p[1], from:envCardOf(p[2])}, o)); });
+}
+
 // Which events FX.V draws a look of its own for, at the level now: the game's shared look for them steps aside (the trigger badge, Bind's
 // vines, the spawn portal, the shared drip, SkillFX.lightning, FX.A's chevrons and paw prints, FX.B's mould). False under reduced motion /
 // Effects None, so the shared look (or none) stays there.
@@ -1052,7 +1134,7 @@ function vfx4Event(ev, env, o){
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }

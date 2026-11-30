@@ -1875,6 +1875,12 @@
   .card-tile.env-card .env-pip{position:absolute; top:3px; right:3px; z-index:6; width:1.7em; height:1.7em; display:grid; place-items:center; border-radius:50%; font-size:11px; line-height:1; background:rgba(20,18,14,.78); opacity:.6; transition:opacity .7s ease, transform .7s ease, box-shadow .7s ease; pointer-events:none;}
   .card-tile.env-card.is-firing .env-pip{opacity:1; transform:scale(1.35); box-shadow:0 0 0 2px #ffd75e, 0 0 12px 4px rgba(255,215,94,.85); transition:none;}
   @media (prefers-reduced-motion: reduce){ .card-tile.env-card .env-pip{transition:none;} }
+  /* 2026-11-30 (package VFX5): a trigger pip: a ⚡ flashes off it as it lights, then fades with it */
+  .card-tile.env-card .env-pip::after{content:'⚡'; position:absolute; right:-7px; top:-8px; font-size:10px; line-height:1; opacity:0; pointer-events:none;}
+  .card-tile.env-card.is-firing .env-pip::after{animation:vfx5PipBolt .9s steps(6, end) both;}
+  @keyframes vfx5PipBolt{0%{opacity:0; transform:scale(.4) rotate(-20deg);} 25%{opacity:1; transform:scale(1.4) rotate(0deg);} 60%{opacity:1; transform:scale(1);} 100%{opacity:0; transform:translateY(-4px) scale(.8);}}
+  html[data-fx="none"] .card-tile.env-card.is-firing .env-pip::after{animation:none; opacity:1;}
+  @media (prefers-reduced-motion: reduce){ .card-tile.env-card.is-firing .env-pip::after{animation:none; opacity:1;} }
   /* 2026-11-28 (UIPOLISH1 #8): the skull zoom into the multiplayer dungeon and the eerie grass of the jungle; transform / opacity only */
   .uip1-zoom{position:fixed; inset:0; z-index:2100; pointer-events:none; overflow:hidden;}
   .uip1-skull{position:absolute; left:50%; top:50%; width:min(46vmin, 360px); margin:calc(min(46vmin, 360px) * -.52) 0 0 calc(min(46vmin, 360px) * -.5); transform-origin:50% 46%; will-change:transform;} .uip1-k-skull{background:#05080b;}
@@ -48995,7 +49001,7 @@ M.hooks.fieldRes = function(m, pid, p, mine, env){
      M.sturdyBrace(target)              Sturdy: stone brackets clamp the corners as the halved blow lands
      M.twinSlash(att)                   Twin Strike: two blades cross over the card before its second swing
    Field (fxHook matchUI / boardRendered, Effects Medium and up), one particle layer under the cards:
-     M.fieldAmbient(host, kind)         kind: rain | storm | heat | frost | sand | ash | null (clears). M.fieldKind(m) picks it.
+     M.fieldAmbient(host, kind)         kind: rain | storm | heat | frost | sand | ash | spore | leaf (VFX5) | null (clears). M.fieldKind(m) picks it.
    Bosses (Effects Low: the minimal version):
      M.cageClose(card)                  the cage's bars slam down over the caged leader, bramble vines coil, a padlock (Caged Fight,
                                         boardRendered after the versus opener; FX.D.cageDrop steps aside)
@@ -49029,6 +49035,10 @@ M.hooks.fieldRes = function(m, pid, p, mine, env){
    arrival [crownClang]; M.bossFamily(node) 'cage' | 'skeleton' | 'mage' | 'sea' per fight key (VFX1's bossKind as fallback), whose big look
    (section 3) follows the crown; the small look when the boss acts (its gimmick, or its leader landing): cageSnap [cageSlam], boneRattle
    [boneClatter], mageSigil [sigilChime], seaSwell [tideLap]. Lab: manifest/vfx4.js, GIFs docs/screens/vfx4/.
+   2026-11-30 (package VFX5): section 8, the field's acts, one shared look a kind: fieldHit (Thunderstorm [shockTone], Scorching [fireIgnite]),
+   fieldMark (Swamp Fever, Freezing, Frostbite, Sulphur Fumes; the game's own cue), each after a spark from the Environment card that acted;
+   two ambient kinds in section 2: spore (Spore Cloud, Swamp Fever), leaf (Undergrowth, High Canopy, Tall Grass). Lab: manifest/vfx5.js,
+   GIFs docs/screens/vfx5/.
    ============================================================ */
 (function(root){
 'use strict';
@@ -49408,6 +49418,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-ash .fxv-c::before{width:2px; height:2px; background:rgba(170,165,160,.8);} .fxv-f-ash .fxv-c.s::before{background:rgba(255,140,60,.95);} .fxv-f-ash .fxv-c{animation-name:fxvSway;}
 .fxv-f-heat .fxv-c{top:0; height:100%;} .fxv-f-heat .fxv-c::before{top:auto; bottom:0; height:2px; background:rgba(255,196,90,.8);} .fxv-f-heat .fxv-c.s::before{background:rgba(255,240,170,.9);} .fxv-f-heat .fxv-c{animation-name:fxvRise;}
 .fxv-f-sand .fxv-r::before{width:8px; background:rgba(236,206,150,.7);} .fxv-f-sand .fxv-r.s::before{width:4px; background:rgba(210,175,120,.5);} .fxv-f-sand .fxv-r{animation-name:fxvBlow;}
+.fxv-f-spore .fxv-c{top:0; height:100%; animation-name:fxvRise;} .fxv-f-spore .fxv-c::before{top:auto; bottom:0; width:3px; height:3px; background:rgba(214,255,140,.75);} .fxv-f-spore .fxv-c.s::before{width:2px; height:2px; background:rgba(150,220,90,.6);}
+.fxv-f-leaf .fxv-c{animation-name:fxvSway;} .fxv-f-leaf .fxv-c::before{width:4px; height:2px; background:rgba(120,190,80,.8);} .fxv-f-leaf .fxv-c.s::before{width:3px; height:2px; background:rgba(200,170,70,.75);}
 .fxv-field .fxv-c, .fxv-field .fxv-r{animation-iteration-count:infinite;}
 @keyframes fxvFall{from{transform:translateY(0);} to{transform:translateY(100%);}}
 @keyframes fxvSway{from{transform:translate(0, 0);} 50%{transform:translate(9px, 50%);} to{transform:translate(0, 100%);}}
@@ -49417,6 +49429,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-frost .fxv-glow{background:radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(200,230,255,.2) 100%);}
 .fxv-f-sand .fxv-glow{background:linear-gradient(90deg, rgba(220,180,110,.14), rgba(220,180,110,.04) 60%, rgba(220,180,110,.12));}
 .fxv-f-ash .fxv-glow{background:linear-gradient(0deg, rgba(255,90,20,.14), transparent 40%);}
+.fxv-f-spore .fxv-glow{background:linear-gradient(0deg, rgba(150,210,70,.13), transparent 35%);}
+.fxv-f-leaf .fxv-glow{background:radial-gradient(ellipse 60% 40% at 0% 0%, rgba(40,90,30,.22), transparent 70%), radial-gradient(ellipse 60% 40% at 100% 0%, rgba(40,90,30,.18), transparent 70%);}
 .fxv-f-storm .fxv-glow{background:radial-gradient(ellipse 30% 22% at 18% 0%, rgba(20,24,40,.5), transparent 70%), radial-gradient(ellipse 34% 24% at 62% 0%, rgba(20,24,40,.5), transparent 70%), linear-gradient(180deg, rgba(20,24,40,.4), transparent 40%);}
 .fxv-f-storm .fxv-flash{inset:0; background:#e8f0ff; opacity:0; animation:fxvFlash 11s steps(1, end) infinite;}
 @keyframes fxvFlash{0%, 91%{opacity:0;} 92%{opacity:.14;} 93%{opacity:0;} 94%{opacity:.1;} 95%, 100%{opacity:0;}}
@@ -49424,7 +49438,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
 @media (prefers-reduced-motion: reduce){ .fxv-field{display:none;} }`);
 // kind: [particles, row (sideways) or column, seconds min, max, share of the second look (.s)]
-const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15]};
+const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
+  spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35]}; // + VFX5 (2026-11-30): Spore Cloud / Swamp Fever motes rise, Undergrowth / High Canopy / Tall Grass leaves drift
 const seeded = (n, seed, fn)=>{ let x = seed; const r = ()=> (x = (x * 9301 + 49297) % 233280) / 233280; return Array.from({length:n}, (_, i)=> fn(r, i)); };
 const fieldHTML = k=>{ const [n, kind, lo, hi, share] = FIELD[k];
   return '<i class="fxv-glow"></i>' + seeded(n, k.length * 7 + 3, (r, i)=>{ const d = lo + r()*(hi - lo), at = (r()*100).toFixed(1), sec = i < n*share ? ' s' : '';
@@ -49453,6 +49468,8 @@ M.fieldKind = function(m){
   if(r.sandstorm) return 'sand';
   if(r.ashRain || r.volcano) return 'ash';
   if(f === 'heatwave' || (Number(r.heatLevel) || 0) > 0 || r.wildfire) return 'heat';
+  if(r.sporeCloud || r.swampFever) return 'spore'; // VFX5 (2026-11-30)
+  if(r.undergrowth || r.canopy || r.tallGrass) return 'leaf';
   return null;
 };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
@@ -49915,6 +49932,77 @@ M.bossAct = function(family, target, o){ const f = SMALL[family]; return f && ta
 // the fight's node (with its leaders) from matchState.conquestNode
 const fightNode = m=>{ const c = m && m.conquestNode; if(!c) return null; try{ const f = typeof findConquestNode === 'function' ? findConquestNode(c.mapId, c.nodeId) : null; return f ? f.node : c; }catch(e){ return c; } };
 
+// =====================================================================================================================
+// 8. VFX5 (2026-11-30, owner 11-28 12:45 #5: "environmental effects must be clear when they fire"): one shared look per kind of field
+//    action, for the Maps 0-20 fields that only floated a number (docs/design/vfx1-2026-11-27.md "VFX5 field audit"). A spark leaves the
+//    Environment card that acted (its pip lights in arena_app.js envCardsFire) and lands on the unit; then the hit or the status. Moves
+//    (Underwater Currents, the Tide-spout, Quicksand) keep their own looks. Same rules as sections 1, 5-7; no new cue (the game's library).
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  zap:   {pal:{w:'#fffbd0', y:'#ffe066', o:'#c98a10'}, rows:['.....ww', '....wy.', '...wy..', '..wy...', '.wwwwww', '....wy.', '...wy..', '..wy...', '.wy....', 'wo.....']},
+  flake: {pal:{w:'#ffffff', c:'#9fd8ff'}, rows:['.w.w.', 'w.c.w', '.ccc.', 'w.c.w', '.w.w.']},
+});
+SPRITES.dropG = {pal:{r:'#5fd35a', h:'#d0ffb8', d:'#2a6a1e'}, rows:SPRITES.drop.rows};
+SPRITES.puffY = {pal:{v:'rgba(240,226,120,.95)'}, rows:SPRITES.wisp.rows};
+SPRITES.ringO = {pal:{w:'#ffc070', y:'#c0400e'}, rows:SPRITES.ring.rows};
+SPRITES.ringB = {pal:{w:'#d8f2ff', y:'#3f8ad0'}, rows:SPRITES.ring.rows};
+// kind: the falling / landing sprite, the ring, the chips
+const FK = {shock:{s:'zap', ring:'ringY', chip:'spark'}, heat:{s:'flame', ring:'ringO', chip:'spark'}, cold:{s:'flake', ring:'ringB', chip:'glint'},
+  poison:{s:'dropG', ring:'ringG', chip:'spore'}, fumes:{s:'puffY', ring:'ringY', chip:'spore'}};
+M.FIELD_ACT_KINDS = Object.keys(FK);
+// the spark from the Environment card to the unit (one rect read; none at Effects Low or with no card on screen); returns the look's delay
+const envSpark = (from, c, px, sp, lo)=>{ if(lo || !from || !from.isConnected) return 0; const r = from.getBoundingClientRect(); if(!r.width) return 0;
+  const x0 = r.left + r.width/2, y0 = r.top + r.height/2, dx = (c.x - x0).toFixed(1), dy = (c.r.top + c.h*.3 - y0).toFixed(1), ms = 230/sp;
+  [0, 1].forEach(i=> fly('spark', x0, y0, px + 2 - i, [{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,0) scale(1.3)', opacity:1, offset:.15},
+    {transform:`translate(${dx}px, ${dy}px) scale(1)`, opacity:1, offset:.9}, {transform:`translate(${dx}px, ${dy}px) scale(.5)`, opacity:0}], ms, {ease:steps(9), delay:i*45/sp})); // the spark and its tail
+  return ms*.85; };
+// field hits a unit (Thunderstorm's lightning, Scorching's heat): the field's sprite drops onto the card, a ring bursts, four chips (≈ 500 ms)
+M.fieldHit = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const k = FK[o.kind] || FK.shock, sp = speedOf(o), px = pxFor(c.w) + 1, lo = lowOf(o), ps = [];
+  const d = envSpark(o.from, c, px - 1, sp, lo), top = c.r.top + c.h*.32;
+  ps.push(fly(k.s, c.x, top, px + 1, [{transform:`translateY(${(-c.h*.7).toFixed(1)}px) scale(.8)`, opacity:0}, {transform:`translateY(${(-c.h*.7).toFixed(1)}px) scale(.8)`, opacity:1, offset:.08},
+    {transform:'translateY(0) scale(1.2)', opacity:1, offset:.4}, {transform:'translateY(0) scale(1)', opacity:1, offset:.72}, {transform:'translateY(4px) scale(1)', opacity:0}], 420/sp, {ease:steps(8), delay:d}));
+  if(!lo){
+    ps.push(fly(k.ring, c.x, top, px - 1, [{transform:'scale(.4)', opacity:0}, {transform:'scale(.7)', opacity:1, offset:.15}, {transform:'scale(3)', opacity:0}], 400/sp, {ease:steps(7), delay:d + 160/sp}));
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy], i)=> ps.push(fly(k.chip, c.x, top, px - 1, [{transform:'translate(0,0)', opacity:1},
+      {transform:`translate(${(sx*c.w*.38).toFixed(1)}px, ${(sy*c.h*.2 + 8).toFixed(1)}px)`, opacity:0}], 340/sp, {ease:steps(6), delay:d + (170 + i*15)/sp})));
+  }
+  return all(ps);
+};
+// field applies a status (Swamp Fever's Poison, Freezing's freeze, Sulphur Fumes' choke): a ring closes in on the unit, the field's sprite
+// pops over it and settles onto the card (≈ 480 ms)
+M.fieldMark = function(target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const k = FK[o.kind] || FK.poison, sp = speedOf(o), px = pxFor(c.w), lo = lowOf(o), ps = [];
+  const d = envSpark(o.from, c, px, sp, lo);
+  ps.push(fly(k.ring, c.x, c.y, px, [{transform:'scale(3)', opacity:0}, {transform:'scale(2.2)', opacity:1, offset:.25}, {transform:'scale(1)', opacity:1, offset:.62}, {transform:'scale(.9)', opacity:0}], 440/sp, {ease:steps(7), delay:d}));
+  if(!lo){ const y = c.r.top + c.h*.24;
+    ps.push(fly(k.s, c.x, y, px + 2, [{transform:'translateY(-10px) scale(.4)', opacity:0}, {transform:'translateY(-14px) scale(1.25)', opacity:1, offset:.35},
+      {transform:'translateY(0) scale(1)', opacity:1, offset:.7}, {transform:'translateY(6px) scale(.8)', opacity:0}], 480/sp, {ease:steps(8), delay:d + 80/sp}));
+    [-1, 1].forEach((s, i)=> ps.push(fly(k.chip, c.x + s*c.w*.3, c.y, px, [{transform:'translateY(0) scale(.6)', opacity:0}, {transform:`translateY(${(-c.h*.18).toFixed(1)}px) scale(1)`, opacity:1, offset:.4},
+      {transform:`translateY(${(-c.h*.32).toFixed(1)}px) scale(.6)`, opacity:0}], 380/sp, {ease:steps(6), delay:d + (200 + i*40)/sp})));
+  }
+  return all(ps);
+};
+// the Environment card of a field row (arena_app.js fieldCondCardHTML); no row: the weather card (Scorching / Rain / Frigid)
+const envCardOf = row=> row ? document.querySelector('#fieldCondCard .env-card[data-fieldhover="cond:' + row + '"]') : document.querySelector('.field-weather.env-card');
+// which field events get a shared look: [look, kind, row, cue (the game plays none of its own there), ms after the event]
+function vfx5Plan(ev, m){
+  const T = ev.type;
+  if(T === 'fieldTick'){ const f = ev.field;
+    if(f === 'thunderHit' && !ev.atheist) return ['fieldHit', 'shock', 'thunderstorm', 'shockTone', 0];
+    if(f === 'heatwave' && (ev.dmg || 0) > 0) return ['fieldHit', 'heat', null, 'fireIgnite', 0];
+    if(f === 'swampFever') return ['fieldMark', 'poison', 'swampFever', null, 0];
+    if(f === 'freezing') return ['fieldMark', 'cold', 'freezing', null, 380]; // it lands as the unit arrives
+    return null; }
+  if(T === 'statusFx' && ev.kind === 'choking') return ['fieldMark', 'fumes', 'sulphurFumes', null, 0];
+  if(T === 'statusFx' && ev.kind === 'frostbite' && rulesOf(m).frostbite && !isMine(ev.side)) return ['fieldMark', 'cold', 'frostbite', null, 120];
+  return null;
+}
+function vfx5Event(ev, env, o){
+  const p = vfx5Plan(ev, env.match); if(!p) return; const t = env.el(ev.uid != null ? ev.uid : ev.targetUid); if(!t) return;
+  env.at(p[4], ()=>{ if(!t.isConnected) return; if(p[3] && env.once('fxv5-' + p[3])) snd(p[3]); M[p[0]](t, Object.assign({kind:p[1], from:envCardOf(p[2])}, o)); });
+}
+
 // Which events FX.V draws a look of its own for, at the level now: the game's shared look for them steps aside (the trigger badge, Bind's
 // vines, the spawn portal, the shared drip, SkillFX.lightning, FX.A's chevrons and paw prints, FX.B's mould). False under reduced motion /
 // Effects None, so the shared look (or none) stays there.
@@ -50026,7 +50114,7 @@ function vfx4Event(ev, env, o){
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
@@ -61371,7 +61459,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '9218e629dbc8', BUILD_CARD_HASH = '37ebe8ece4a9a20864514d64ae4afbf99429ac5ed71e5e04a0946c4f03c5580e';
+const BUILD_ID = 'bc48fe6e94aa', BUILD_CARD_HASH = '37ebe8ece4a9a20864514d64ae4afbf99429ac5ed71e5e04a0946c4f03c5580e';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -106446,7 +106534,10 @@ function fieldArtOf(key){ const a = key && FIELD_ART[key]; return a && a.art && 
 const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon'};
 /* 2026-11-28 (UIPOLISH1 #5, owner: "a context pip on non-passive field effects: play, pitch, die, per turn; it lights when it triggers, then fades"): per turn, on play / cast, pitch, die. The
    rows below are the ones the engine fires (fieldTick); the Environment card lights them (envCardsFire) and the pip glows with it. */
-const FIELD_PIP = Object.fromEntries(['sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation'].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️']]));
+const FIELD_PIP = Object.fromEntries(['sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
+  'frostbite', 'tide', 'highTide', 'windfall', 'enemyOre' /* VFX5 */].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️'], ['freezing', '⬆️'], ['bossSurge', '⬆️'] /* VFX5 */]));
+// 2026-11-30 (package VFX5): a boss gimmick that acts every N rounds wears ⏱ too
+function fieldPipOf(row){ if(!row) return ''; if(FIELD_PIP[row.key]) return FIELD_PIP[row.key]; const g = row.bossGimmick && bossGimmickDefOf(row.bossGimmick); return g && g.every ? '⏱' : ''; }
 function fieldCondCardHTML(m){
   const fr = matchFieldRules(m), rows = matchFieldCondRows(m, fr);
   if(m && m.mode !== 'tutorial' && !matchFieldUnrevealed(m)) rows.forEach(row=>{ if(FIELD_ROWS_AT_START.has(row.key)) markFieldRow(row.key); }); // not on Map 0 (2026-10-15)
@@ -106457,7 +106548,7 @@ function fieldCondCardHTML(m){
   const cards = rows.map((row, i)=>{
     const st = fieldRowState(row.key), unknown = fieldRowHidden(row.key) && !(m && m.fxLib); // admins see the line (2026-10-17) // the Effects library always shows the line (Map 0 no longer does, 2026-10-15)
     const def = {id:'__fieldcond', name: row.name.replace(/ · .*$/, ''), icon: row.icon, art: fieldArtOf(fieldArtKeyOfRow(row, fr)), rarity:'common', field:{label:'🌿 <span class="fl-w">Environment</span>', title: unknown ? '?' : row.text}}; /* 2026-11-28 (UIPOLISH1 #1): the picture shows before the rule is known */ // 2026-10-15 (user: "Remove 'Environment Card: a rule of this battlefield'")
-    const pip = FIELD_PIP[row.key] ? `<span class="env-pip" aria-hidden="true">${FIELD_PIP[row.key]}</span>` : ''; /* 2026-11-28 (UIPOLISH1 #5): the context pip of a rule that fires */
+    const pip = fieldPipOf(row) ? `<span class="env-pip" aria-hidden="true">${fieldPipOf(row)}</span>` : ''; /* 2026-11-28 (UIPOLISH1 #5): the context pip of a rule that fires */
     const line = `${pip}<div class="env-line">${unknown ? '?' : escapeHtml(row.short)}</div><div class="env-ribbon" aria-hidden="true">${row.selfish ? escapeHtml(TX('ui.df3-theirs')) : 'Environment'}</div>`; // a selfish boon: "Theirs" (DF3)
     return matchFieldTileHTML(def, `field-cond env-card biome-${fieldEnvBiome(row.key)}${st === 'new' ? ' has-new' : ''}${row.selfish ? ' is-selfish ' + (row.boonOn ? 'is-boon-on' : 'is-boon-off') : ''}`, `tabindex="0" data-fieldhover="cond:${escapeAttr(row.key)}" role="button" style="--i:${i}" aria-label="${escapeAttr('Environment: ' + row.name + '. ' + (unknown ? fieldRowQTip(row) : row.text))}"`, line);
   }).join('');
@@ -106477,7 +106568,7 @@ function fieldEffectCardHTML(m){
   const left = f.rounds != null ? ` · ${f.rounds} ${f.rounds===1 ? 'round' : 'rounds'} left` : '';
   const def = {id:'__field', name: f.name, icon: f.icon, art: fieldArtOf(FIELD_EFFECT_ART_KEY[id]), rarity:'common', field:{label: f.rounds != null ? `🌐 ${f.rounds} left` : '🌐 Field', title: f.text}};
   return matchFieldTileHTML(def, `field-weather env-card field-${id}`, `tabindex="0" data-fieldhover="1" aria-label="${escapeAttr('Field effect, ' + f.name + ': ' + f.text + left)}"`,
-    `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<div class="fc-trig" title="Every round" aria-label="Acts every round">🕐</div>` : ''));
+    `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : '')); // 2026-11-30 (package VFX5): the same pip as the field rows (was a 🕐 tab that never lit); no title, so the emoji set draws it
 }
 // Frost strength (2026-10-12, user: "On the +2 and +3 frost effect maps, the frost is a little thicker"): the fight's +Wait.
 function frostLevelOf(m){
@@ -111517,7 +111608,15 @@ const ENV_FIRE_BACK_MS = 260;
 function fieldTickRowKey(ev, r){
   if(ev && ev.type === 'boonFire') return 'boon'; // a selfish boon's card shines too (DF3, 2026-10-24)
   if(ev && ev.type === 'bossGimmick') return bossGimmickRowKey(ev.gimmick); // CONTENT11 (2026-11-05): the boss gimmick's card
+  // 2026-11-30 (package VFX5): the rows that act by other events (the live ones light in vfx5EnvLive, the rest with the upkeep)
+  if(ev && ev.type === 'statusFx') return ev.kind === 'frostbite' ? 'frostbite' : ev.kind === 'surge' ? 'bossSurge' : null;
+  if(ev && ev.type === 'lumber') return ev.cause === 'windfall' ? 'windfall' : null;
+  if(ev && ev.type === 'roundStart') return r && r.enemyOre && (ev.round | 0) >= 2 ? 'enemyOre' : null;
+  if(ev && ev.type === 'tide') return ev.moonpull ? null : r && r.highTide ? 'highTide' : 'tide';
+  if(ev && ev.type === 'evaded') return ev.reason === 'canopy' ? (r && r.canopy ? 'canopy' : 'undergrowth') : ev.reason === 'sandstorm' ? 'sandstorm' : ev.reason === 'ashy' ? (r && r.ashy ? 'ashy' : 'ashyAfter') : null;
+  if(ev && ev.type === 'hit' && (ev.tallGrass || ev.laneBonus > 0)) return ev.tallGrass ? 'tallGrass' : (ev.lane === 'bishop' || (ev.lane !== 'rook' && r && r.bishopPath)) ? 'bishopPath' : 'rookRow';
   if(!ev || ev.type !== 'fieldTick') return null; const f = ev.field;
+  if(f === 'quicksandSink') return 'quicksand';
   if(f === 'scorched') return 'eruption';
   if(f === 'wildfire' || f === 'wildfireSweep') return 'wildfire';
   if(f === 'comet' || f === 'cometRain' || f === 'eruptionReset') return 'eruption';
@@ -111559,7 +111658,7 @@ function bossGimmickVfx(ev){
 }
 function envCardsFire(events, m){
   if(!m || matchState !== m) return; const r = matchFieldRules(m) || {}, keys = new Set();
-  (events || []).forEach(ev=>{ const k = fieldTickRowKey(ev, r); if(k) keys.add(k); });
+  (events || []).forEach(ev=>{ const k = fieldTickRowKey(ev, r); if(k && !(ev.type === 'tide' && vfx5TideSame(m, ev))) keys.add(k); });
   if(!keys.size) return;
   const hold = Math.max(700, upkeepHoldMs(events, m) || 0), back = Math.max(380, hold - ENV_FIRE_BACK_MS);
   const cards = [];
@@ -111569,6 +111668,16 @@ function envCardsFire(events, m){
     const sh = document.createElement('i'); sh.className = 'env-shine'; sh.setAttribute('aria-hidden', 'true'); c.appendChild(sh);
     setTimeout(()=>{ c.classList.add('is-firing-out'); c.classList.remove('is-firing'); sh.remove(); setTimeout(()=> c.classList.remove('is-firing-out'), 340); }, back); });
 }
+// 2026-11-30 (package VFX5, owner 11-28 12:45 #5): the moments outside the upkeep whose Environment card (and its pip) lights: a unit arriving
+// Frozen, the boss surging as it is cast, Quicksand taking a unit, and the passive rows when they decide a blow (High Canopy / Undergrowth
+// dodge, Sandstorm / Ashy miss, Tall Grass x2, Rook's Row / Bishop's Path). One light a row per 600 ms. The tide lights only when it turns.
+const VFX5_LIVE = new Set(['freezing', 'quicksand', 'bossSurge', 'canopy', 'undergrowth', 'sandstorm', 'ashy', 'ashyAfter', 'tallGrass', 'rookRow', 'bishopPath']);
+function vfx5EnvLive(ev){
+  const m = matchState; if(!m || !ev || m.mode === 'tutorial') return; const k = fieldTickRowKey(ev, matchFieldRules(m) || {}); if(!k || !VFX5_LIVE.has(k)) return;
+  const lit = m._vfx5Lit || (m._vfx5Lit = {}), now = performance.now(); if(lit[k] && now - lit[k] < 600) return; lit[k] = now;
+  envCardsFire([ev], m);
+}
+function vfx5TideSame(m, ev){ const was = m._vfx5Tide; m._vfx5Tide = ev.tide; return was === ev.tide; }
 function fieldGapMaxMs(events){ let g = 0; (events || []).forEach(ev=>{ if(ev && ev._fxGap > g) g = ev._fxGap; }); return g; }
 function showUpkeepChip(){
   hideUpkeepChip();
@@ -113754,6 +113863,7 @@ function renderVfxForEvent(ev){
   if(ev && ev.type === 'fieldTick' && ev._fxGap > 0 && !ev._fxGapDone && ev.field !== 'wildfire'){ ev._fxGapDone = true; setTimeout(()=>{ floatDetachDepth++; try{ renderVfxForEvent(ev); }catch(e){} finally { floatDetachDepth--; } }, ev._fxGap); return; } // 2026-10-23 (package FX4, FIELD_GAP): a later field number on the same unit plays after its gap (the line of fire times its own)
   try{ noteCastleShot(ev); }catch(e){} // 2026-10-16: which castle throw the next castle hit is (castleShotKind)
   try{ noteFieldEvent(ev); }catch(e){}
+  try{ vfx5EnvLive(ev); }catch(e){} // 2026-11-30 (package VFX5): a field row acting outside the upkeep lights its card
   try{ if(typeof FxAutoLower !== 'undefined') FxAutoLower.poke(); }catch(e){} // 2026-10-17: a fight is playing; watch the frame rate (auto-lower effects)
   try{ bigBlowShake(ev); }catch(e){} // screen shake for big arrivals and heavy hits (2026-10-14)
   try{ fifthPassVfx(ev); }catch(e){} // Tornado, Avalanche, Tsunami, Dragon Lightning, Wither, egg hatch (2026-10-14)

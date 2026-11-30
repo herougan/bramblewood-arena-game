@@ -21791,5 +21791,86 @@
   "lab": "vfx4.js",
   "inGameHook": "onEvent bossGimmick / play (bramblewood-fx-v.js vfx4Event)",
   "added": "2026-11-29"
+ },
+ {
+  "quality": "good — VFX5",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx5.js",
+  "added": "2026-11-30",
+  "id": "fx-field-hit",
+  "area": "field",
+  "name": "Field hits a unit",
+  "trigger": "fieldTick thunderHit (Thunderstorm), fieldTick heatwave with damage (Scorching)",
+  "current": "FX.V.fieldHit: a spark leaves the Environment card that acted, the field's pixel sprite (bolt / ember) drops onto the unit, a ring bursts, four chips (≈ 500 ms; shockTone / fireIgnite); Low: the sprite only",
+  "priority": 2,
+  "themeNotes": "VFX5 (FX.V section 8); owner 11-28 12:45 #5.",
+  "inGameHook": "onEvent fieldTick (bramblewood-fx-v.js vfx5Event)"
+ },
+ {
+  "quality": "good — VFX5",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx5.js",
+  "added": "2026-11-30",
+  "id": "fx-field-mark",
+  "area": "field",
+  "name": "Field applies a status",
+  "trigger": "fieldTick swampFever / freezing, statusFx frostbite (Frostbite rule, enemy side), statusFx choking (Sulphur Fumes)",
+  "current": "FX.V.fieldMark: a spark from the Environment card, a ring closes in on the unit, the field's sprite (green drop / snowflake / wisp) pops and settles, two chips (≈ 480 ms; the game's own cue); Low: the ring only",
+  "priority": 2,
+  "themeNotes": "VFX5 (FX.V section 8); owner 11-28 12:45 #5.",
+  "inGameHook": "onEvent fieldTick / statusFx (bramblewood-fx-v.js vfx5Event)"
+ },
+ {
+  "quality": "good — VFX5",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "arena_app.js",
+   "arena_template.html"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx5.js",
+  "added": "2026-11-30",
+  "id": "fx-field-pip",
+  "area": "field",
+  "name": "Environment card trigger pip lights",
+  "trigger": "a field row acts: the upkeep's ticks (envCardsFire), and Freezing / Boss surge / Quicksand / the passive rows deciding a blow (vfx5EnvLive)",
+  "current": "The card straightens and shines (FX4), its context pip (⏱ / ⬆️; UIPOLISH1) lights and a ⚡ flashes off it, then both fade; the Frigid / Scorching / Rain card wears the same ⏱ pip (was a 🕐 tab that never lit); reduced motion: a still glow",
+  "priority": 2,
+  "themeNotes": "VFX5 (arena_template.html CSS, arena_app.js fieldPipOf / vfx5EnvLive); owner 11-28 12:45 #5.",
+  "inGameHook": "envCardsFire / vfx5EnvLive (arena_app.js)"
+ },
+ {
+  "quality": "good — VFX5",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx5.js",
+  "added": "2026-11-30",
+  "id": "wt-field-ambient-vfx5",
+  "area": "field",
+  "name": "Spore and leaf field layers",
+  "trigger": "a fight with Spore Cloud / Swamp Fever (spore) or Undergrowth / High Canopy / Tall Grass (leaf)",
+  "current": "FX.V.fieldAmbient spore (lime motes rise from the floor) / leaf (leaves drift down, shaded corners): pixel columns under the cards, 30 fps, paused while a round resolves, off at Effects Low / None and with reduced motion",
+  "priority": 3,
+  "themeNotes": "VFX5 (FX.V section 2).",
+  "inGameHook": "fxHook matchUI / boardRendered (FX.V.fieldKind)"
  }
 ]

@@ -1875,6 +1875,12 @@
   .card-tile.env-card .env-pip{position:absolute; top:3px; right:3px; z-index:6; width:1.7em; height:1.7em; display:grid; place-items:center; border-radius:50%; font-size:11px; line-height:1; background:rgba(20,18,14,.78); opacity:.6; transition:opacity .7s ease, transform .7s ease, box-shadow .7s ease; pointer-events:none;}
   .card-tile.env-card.is-firing .env-pip{opacity:1; transform:scale(1.35); box-shadow:0 0 0 2px #ffd75e, 0 0 12px 4px rgba(255,215,94,.85); transition:none;}
   @media (prefers-reduced-motion: reduce){ .card-tile.env-card .env-pip{transition:none;} }
+  /* 2026-11-30 (package VFX5): a trigger pip: a ⚡ flashes off it as it lights, then fades with it */
+  .card-tile.env-card .env-pip::after{content:'⚡'; position:absolute; right:-7px; top:-8px; font-size:10px; line-height:1; opacity:0; pointer-events:none;}
+  .card-tile.env-card.is-firing .env-pip::after{animation:vfx5PipBolt .9s steps(6, end) both;}
+  @keyframes vfx5PipBolt{0%{opacity:0; transform:scale(.4) rotate(-20deg);} 25%{opacity:1; transform:scale(1.4) rotate(0deg);} 60%{opacity:1; transform:scale(1);} 100%{opacity:0; transform:translateY(-4px) scale(.8);}}
+  html[data-fx="none"] .card-tile.env-card.is-firing .env-pip::after{animation:none; opacity:1;}
+  @media (prefers-reduced-motion: reduce){ .card-tile.env-card.is-firing .env-pip::after{animation:none; opacity:1;} }
   /* 2026-11-28 (UIPOLISH1 #8): the skull zoom into the multiplayer dungeon and the eerie grass of the jungle; transform / opacity only */
   .uip1-zoom{position:fixed; inset:0; z-index:2100; pointer-events:none; overflow:hidden;}
   .uip1-skull{position:absolute; left:50%; top:50%; width:min(46vmin, 360px); margin:calc(min(46vmin, 360px) * -.52) 0 0 calc(min(46vmin, 360px) * -.5); transform-origin:50% 46%; will-change:transform;} .uip1-k-skull{background:#05080b;}
