@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-01 00:03 Owner: the priority coin
+Verbatim: "Interesting dynamic. If you have the 'coin' (priority), your skills go first on tie. E.g. both summon pounce - someone's goes first. You summon pounce onto an ambusher. Coin guy goes first."
+- [ ] COIN1: the side that holds the coin (this round's first strike, `curInitiative`, which alternates by round) resolves its simultaneous skills first (On Play / Pounce / On Ready / per-turn ties), e.g. your Pounce onto an Ambusher, coin holder first; show the coin on the board; check what tie order the engine uses now; then a road re-measure.
+
 ## 12-01 00:00 Owner: road order, tertiary skills, trigger share
 Verbatim: "when building the road, tune by design FIRST (w/ good spread), skill budgeting SECOND, then simulation tuning THIRD. Make sure skills like resources with tertiary effects are measured effectively and correctly such as delivery and a skill that gives all allies +N armour until end of turn when ready. Make sure to make at least ~15% of the cards trigger-based. This starts from 0% climbing to 20% from Map 0-40. Some per turn, some on death, some on play, some on ready, some on attacked, some on attack,..."
 - Rule added to docs/workflows/balance.md (design → budget → simulation).
