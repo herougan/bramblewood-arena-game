@@ -1,0 +1,3540 @@
+{
+ "_about": "CARDMAP1 (2026-11-30): proposed card assignment for Maps 0-40 on the MAPORDER2 runs. cards = own list cards (first list in map order); special = map-source cards on the SPECIAL tier; carried = the travelling list cards first owned earlier; packBonus = suggested pack-only cards. Not applied. docs/design/cardmap1-2026-11-30.md.",
+ "0": {
+  "mapId": "m1",
+  "name": "Bramblewood Outskirts",
+  "run": "A Fields",
+  "new": false,
+  "ownTarget": 2,
+  "carriedTarget": 5,
+  "cards": [
+   "farm-dog",
+   "house-cat"
+  ],
+  "special": [
+   "elder-willow",
+   "thorn-shrike"
+  ],
+  "carried": [],
+  "packBonus": [
+   "dam-wall",
+   "great-crested-grebe"
+  ]
+ },
+ "1": {
+  "mapId": "mf",
+  "name": "Thistlewood",
+  "run": "A Fields",
+  "new": false,
+  "ownTarget": 11,
+  "carriedTarget": 5,
+  "cards": [
+   "bramble-sprout",
+   "chipmunk-cavalry",
+   "cricket-drummer",
+   "dormouse",
+   "hedgehog-scout",
+   "hedgerow-shrew",
+   "slow-worm",
+   "terrier-pup",
+   "opossum-faker",
+   "robin-redbreast",
+   "spitfire-sawfly-grubs"
+  ],
+  "special": [
+   "jackrabbit-sprinter"
+  ],
+  "carried": [
+   "house-cat"
+  ],
+  "packBonus": [
+   "truffle-piglet",
+   "tunnel-wyrm"
+  ]
+ },
+ "2": {
+  "mapId": "mq",
+  "name": "Clovermead",
+  "run": "A Fields",
+  "new": false,
+  "ownTarget": 10,
+  "carriedTarget": 5,
+  "cards": [
+   "buck-brawler",
+   "courier-pigeon",
+   "field-crow",
+   "field-mouse",
+   "land-tiller",
+   "red-backed-salamander",
+   "springtail-hopper",
+   "lucky-hopper",
+   "puddle-skimmer",
+   "rodent-king"
+  ],
+  "special": [],
+  "carried": [
+   "chipmunk-cavalry",
+   "cottontail",
+   "robin-redbreast",
+   "dormouse",
+   "honey-bee",
+   "bee-forager"
+  ],
+  "packBonus": [
+   "stable-colt",
+   "glintsnatch-magpie"
+  ]
+ },
+ "3": {
+  "mapId": "ml",
+  "name": "The Long Grass",
+  "run": "A Fields",
+  "new": false,
+  "ownTarget": 10,
+  "carriedTarget": 5,
+  "cards": [
+   "elderhorn-monarch",
+   "fox-warchief",
+   "gale-swift",
+   "cataphract-destrier",
+   "pronghorn-racer",
+   "quarry-mole",
+   "warhorse-charger",
+   "border-collie",
+   "grass-viper",
+   "plains-zebra"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": [
+   "muntjac-barker",
+   "turtle-bastion"
+  ]
+ },
+ "4": {
+  "mapId": "mb",
+  "name": "Pebble Beach",
+  "run": "B Coast",
+  "new": false,
+  "ownTarget": 11,
+  "carriedTarget": 5,
+  "cards": [
+   "anvil-thrush",
+   "conch-crawler",
+   "driftwood-crab",
+   "gull-thief",
+   "limpet-clinger",
+   "open-ocean-hermit-crab",
+   "oystercatcher",
+   "rock-pool-starfish",
+   "sea-turtle-elder",
+   "tide-pool-crab",
+   "conch-herald"
+  ],
+  "special": [
+   "salvager-hermit-crab",
+   "old-shell"
+  ],
+  "carried": [
+   "duck-paddler",
+   "hedgerow-shrew",
+   "robin-redbreast"
+  ],
+  "packBonus": [
+   "grey-seal-bull",
+   "razorbill"
+  ]
+ },
+ "5": {
+  "mapId": "mc",
+  "name": "Gannet Cliffs",
+  "run": "B Coast",
+  "new": false,
+  "ownTarget": 11,
+  "carriedTarget": 5,
+  "cards": [
+   "beachcomber-sanderling",
+   "chipmunk-skirmisher",
+   "cormorant",
+   "eagle-sharpshooter",
+   "gannet-nestweaver",
+   "kittiwake-flock",
+   "peak-condor",
+   "puffin-diver",
+   "feral-tomcat",
+   "balloon-archer",
+   "peregrine-stooper"
+  ],
+  "special": [
+   "hawk-arrowkeeper"
+  ],
+  "carried": [
+   "chipmunk-cavalry",
+   "limpet-clinger",
+   "conch-herald",
+   "gull-thief"
+  ],
+  "packBonus": [
+   "barnacle-fortress",
+   "great-skua"
+  ]
+ },
+ "6": {
+  "mapId": "mp",
+  "name": "Lilypad Reach",
+  "run": "C River & swamp",
+  "new": false,
+  "ownTarget": 10,
+  "carriedTarget": 5,
+  "cards": [
+   "beaver-builder",
+   "muskrat-reedgatherer",
+   "pond-algae",
+   "raft-spider",
+   "riverworks-bastion",
+   "water-shrew",
+   "grass-snake",
+   "lodge-engineer",
+   "old-sturgeon",
+   "mallard-marauder"
+  ],
+  "special": [],
+  "carried": [
+   "beaver-lumberjack",
+   "duck-paddler"
+  ],
+  "packBonus": [
+   "pond-paddler",
+   "diving-bell-spider"
+  ]
+ },
+ "7": {
+  "mapId": "mw",
+  "name": "Gatorback Swamp",
+  "run": "C River & swamp",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 5,
+  "cards": [
+   "cypress-root-lurker",
+   "crocodile-ambusher",
+   "marsh-mallow-hare",
+   "mudpuppy",
+   "nutria-reedcutter",
+   "swamp-alligator",
+   "fire-ant-raft",
+   "planarian-splitter",
+   "cottonmouth-matriarch"
+  ],
+  "special": [
+   "bog-leech",
+   "mudflat-godwit",
+   "old-snapjaw"
+  ],
+  "carried": [
+   "muskrat-reedgatherer",
+   "raft-spider"
+  ],
+  "packBonus": [
+   "fen-mink",
+   "giant-water-bug"
+  ]
+ },
+ "8": {
+  "mapId": "m8",
+  "name": "Sable Swampmire",
+  "run": "C River & swamp",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 5,
+  "cards": [
+   "rot-swollen-carcass",
+   "lamprey",
+   "mosquito-cloud",
+   "peat-cutter-vole",
+   "booming-bittern",
+   "matamata",
+   "trident-caiman",
+   "alligator-gar",
+   "barrow-leech-bat"
+  ],
+  "special": [
+   "venomlord-serpent",
+   "heron-hag"
+  ],
+  "carried": [
+   "cypress-root-lurker",
+   "pond-algae",
+   "constrictor-coil",
+   "crocodile-ambusher",
+   "swamp-alligator"
+  ],
+  "packBonus": [
+   "clinging-leech",
+   "peat-smoke-shaman"
+  ]
+ },
+ "9": {
+  "mapId": "mu",
+  "name": "The Morel Hollow",
+  "run": "D Old woods",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 6,
+  "cards": [
+   "baby-horned-capybara",
+   "bog-behemoth",
+   "fungus-gnat-cloud",
+   "hawthorn-shieldbug",
+   "leopard-slug",
+   "amber-cicada",
+   "millipede-hauler",
+   "puffball-bombardier",
+   "corpse-flower-beetle"
+  ],
+  "special": [
+   "sleepless-shrew",
+   "wolf-spider-mother"
+  ],
+  "carried": [
+   "cypress-root-lurker",
+   "earthworm",
+   "lamprey",
+   "phoenix-mushrooms",
+   "planarian-splitter"
+  ],
+  "packBonus": [
+   "vampire-bat",
+   "puddle-hopper"
+  ]
+ },
+ "10": {
+  "mapId": "mh",
+  "name": "The Briar Maze",
+  "run": "D Old woods",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 6,
+  "cards": [
+   "briarback-hedgehog",
+   "clover-butterfly",
+   "ladybird-guard",
+   "barkplate-beetle",
+   "bison-bulldozer",
+   "cunning-vixen",
+   "gallery-orb-weaver",
+   "fawn-scout",
+   "quillguard"
+  ],
+  "special": [],
+  "carried": [
+   "anvil-thrush",
+   "quarry-mole",
+   "barrow-leech-bat",
+   "hedgerow-shrew"
+  ],
+  "packBonus": [
+   "talon-archer",
+   "owl-fletcher"
+  ]
+ },
+ "11": {
+  "mapId": "mr",
+  "name": "The Redwood Deep",
+  "run": "D Old woods",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 7,
+  "cards": [
+   "beaver-feller",
+   "grizzly-vanguard",
+   "pika-hoarder",
+   "anhinga-spearbird",
+   "badger-lumberjack",
+   "redwood-woodpecker",
+   "tasmanian-devil",
+   "monarch-wingblade",
+   "pine-marten"
+  ],
+  "special": [
+   "owl-nightwatch",
+   "raven-scout",
+   "sergeant-bramblefox"
+  ],
+  "carried": [
+   "feral-tomcat",
+   "grass-snake",
+   "amber-cicada"
+  ],
+  "packBonus": [
+   "weathervane-swift",
+   "moat-snapper"
+  ]
+ },
+ "12": {
+  "mapId": "mo",
+  "name": "The Old Bramble",
+  "run": "D Old woods",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 8,
+  "cards": [
+   "beetle-grunt",
+   "garden-tiger-moth",
+   "glow-worm",
+   "proboscis-monkey",
+   "ent",
+   "carrion-fly-swarm",
+   "firetail-trickster",
+   "stoat-cutthroat",
+   "strangler-vine"
+  ],
+  "special": [],
+  "carried": [
+   "hedgehog-herbalist",
+   "earthworm",
+   "bramble-sprout",
+   "cricket-drummer",
+   "grass-snake",
+   "phoenix-mushrooms",
+   "wolf-spider-mother",
+   "barkplate-beetle",
+   "farm-dog"
+  ],
+  "packBonus": [
+   "moonlit-hare",
+   "pill-bug"
+  ]
+ },
+ "13": {
+  "mapId": "mk",
+  "name": "The Kelp Mangroves",
+  "run": "E Ocean",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 8,
+  "cards": [
+   "horseshoe-crab",
+   "mangrove-monitor",
+   "banded-sea-krait",
+   "electric-ray",
+   "fishing-cat",
+   "ironclaw-fiddler",
+   "mangrove-manatee",
+   "tide-spirit",
+   "voltaic-eel"
+  ],
+  "special": [],
+  "carried": [
+   "alligator-gar",
+   "booming-bittern",
+   "driftwood-crab",
+   "nutria-reedcutter",
+   "anhinga-spearbird"
+  ],
+  "packBonus": [
+   "grotto-lobster",
+   "mangrove-kingfisher"
+  ]
+ },
+ "14": {
+  "mapId": "m2",
+  "name": "Sunken Hollow",
+  "run": "E Ocean",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 9,
+  "cards": [
+   "clownfish-scout",
+   "kraken-spawnling",
+   "snapstick-turtle",
+   "lotus-frog",
+   "muskrat-lodgekeeper",
+   "platypus-spur",
+   "river-mink",
+   "shoal-shark",
+   "dolphin-knight"
+  ],
+  "special": [
+   "drowned-matriarch"
+  ],
+  "carried": [
+   "pond-algae",
+   "grass-snake",
+   "planarian-splitter",
+   "beaver-lumberjack",
+   "kittiwake-flock",
+   "duck-paddler",
+   "conch-crawler",
+   "pika-hoarder"
+  ],
+  "packBonus": [
+   "swordfish-spearman",
+   "lionfish"
+  ]
+ },
+ "15": {
+  "mapId": "m7",
+  "name": "Coral Current",
+  "run": "E Ocean",
+  "new": false,
+  "ownTarget": 9,
+  "carriedTarget": 10,
+  "cards": [
+   "giant-clam",
+   "krill-swarm",
+   "moon-jelly",
+   "reef-shark",
+   "coral-polyp-colony",
+   "crown-of-thorns-star",
+   "riptide-eel",
+   "coral-current-eel",
+   "tidefolk-harpooner"
+  ],
+  "special": [
+   "reef-admiral"
+  ],
+  "carried": [
+   "voltaic-eel",
+   "dolphin-knight",
+   "ironclaw-fiddler",
+   "sea-turtle-elder",
+   "conch-crawler",
+   "tide-spirit"
+  ],
+  "packBonus": [
+   "lions-mane-jelly",
+   "nautiloid"
+  ]
+ },
+ "16": {
+  "mapId": "mj",
+  "name": "The Sunken Depths",
+  "run": "E Ocean",
+  "new": false,
+  "ownTarget": 8,
+  "carriedTarget": 10,
+  "cards": [
+   "cuttlefish-illusionist",
+   "hammerhead-shark",
+   "humpback-elder",
+   "cleaner-wrasse",
+   "coral-reef-shark",
+   "blue-ringed-octopus",
+   "great-barracuda",
+   "mantis-shrimp"
+  ],
+  "special": [],
+  "carried": [
+   "coral-polyp-colony",
+   "riptide-eel",
+   "coral-current-eel",
+   "reef-shark",
+   "moon-jelly",
+   "sea-turtle-elder",
+   "krill-swarm",
+   "giant-clam"
+  ],
+  "packBonus": [
+   "selkie-wavebinder",
+   "conger-eel"
+  ]
+ },
+ "17": {
+  "mapId": "m5",
+  "name": "Savanna Reaches",
+  "run": "F Hot",
+  "new": false,
+  "ownTarget": 8,
+  "carriedTarget": 11,
+  "cards": [
+   "acacia-giraffe",
+   "dust-hyena",
+   "marula-elephant",
+   "bramblewood-macaque",
+   "howdah-archers",
+   "spitting-cobra",
+   "savanna-cheetah",
+   "siege-rhino"
+  ],
+  "special": [
+   "hoopoe-herald",
+   "pride-queen"
+  ],
+  "carried": [
+   "plains-zebra",
+   "stoat-cutthroat",
+   "grizzly-vanguard",
+   "tasmanian-devil",
+   "badger-lumberjack",
+   "balloon-archer",
+   "cunning-vixen",
+   "river-mink",
+   "bramble-sprout",
+   "crocodile-ambusher"
+  ],
+  "packBonus": [
+   "rinkhals-spitter",
+   "monitor-rambler"
+  ]
+ },
+ "18": {
+  "mapId": "my",
+  "name": "The Canopy",
+  "run": "F Hot",
+  "new": false,
+  "ownTarget": 8,
+  "carriedTarget": 12,
+  "cards": [
+   "camouflage-frog",
+   "dhole-runner",
+   "silverback-brawler",
+   "kinkajou-lurker",
+   "glasswing-butterfly",
+   "ironback-gorilla",
+   "jaguar-stalker",
+   "dhole-matriarch"
+  ],
+  "special": [
+   "hercules-beetle"
+  ],
+  "carried": [
+   "bramblewood-macaque",
+   "proboscis-monkey",
+   "fishing-cat",
+   "amber-cicada",
+   "mosquito-cloud"
+  ],
+  "packBonus": []
+ },
+ "19": {
+  "mapId": "md",
+  "name": "The Glass Dunes",
+  "run": "F Hot",
+  "new": false,
+  "ownTarget": 8,
+  "carriedTarget": 12,
+  "cards": [
+   "armadillo-guard",
+   "dune-jackal",
+   "roadrunner-courier",
+   "sand-widow",
+   "antlion-pit",
+   "caustic-scorpion",
+   "frillneck-duelist",
+   "dust-devil-kestrel"
+  ],
+  "special": [
+   "sandstorm-roc",
+   "nightjar-drifter",
+   "sunbittern-strider"
+  ],
+  "carried": [
+   "balloon-archer",
+   "quillguard",
+   "barkplate-beetle",
+   "badger-lumberjack",
+   "gallery-orb-weaver",
+   "chipmunk-forager",
+   "worker-ant",
+   "ant-scout",
+   "savanna-cheetah"
+  ],
+  "packBonus": [
+   "thorny-devil",
+   "stonecracker-vulture"
+  ]
+ },
+ "20": {
+  "mapId": "mpd",
+  "name": "The Pale Desert",
+  "run": "F Hot",
+  "new": false,
+  "ownTarget": 8,
+  "carriedTarget": 13,
+  "cards": [
+   "dune-jackal-scout",
+   "dromedary",
+   "fennec-fox",
+   "hollow-belly-rat",
+   "horned-lizard",
+   "pale-oryx",
+   "barrel-cactus",
+   "dune-packrat"
+  ],
+  "special": [
+   "quicksand-queen"
+  ],
+  "carried": [
+   "dust-devil-kestrel",
+   "antlion-pit",
+   "dune-jackal",
+   "roadrunner-courier",
+   "caustic-scorpion"
+  ],
+  "packBonus": [
+   "sand-flinger-antlion"
+  ]
+ },
+ "21": {
+  "mapId": "mt",
+  "name": "The Pinewood Taiga",
+  "run": "G Cold",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 14,
+  "cards": [
+   "cone-cutter-squirrel",
+   "owl-sentinel",
+   "pinecone-sapper",
+   "snowshoe-hare",
+   "whip-spider",
+   "woodland-caribou",
+   "mallard-halberdier"
+  ],
+  "special": [
+   "taiga-lynx"
+  ],
+  "carried": [
+   "siege-rhino",
+   "raft-spider",
+   "puffin-diver",
+   "farm-dog",
+   "grizzly-vanguard",
+   "mallard-marauder"
+  ],
+  "packBonus": [
+   "pack-wolf-reaver",
+   "timber-wolf-pack"
+  ]
+ },
+ "22": {
+  "mapId": "m6",
+  "name": "Wolfsbane Tundra",
+  "run": "G Cold",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 14,
+  "cards": [
+   "ringed-seal",
+   "snow-ermine",
+   "arctic-tern",
+   "ice-petrel",
+   "beluga",
+   "polar-bear",
+   "walrus-icebreaker"
+  ],
+  "special": [
+   "harbor-seal",
+   "wolfsbane-alpha"
+  ],
+  "carried": [
+   "woodland-caribou",
+   "cone-cutter-squirrel",
+   "snowshoe-hare",
+   "border-collie",
+   "warhorse-charger",
+   "elderhorn-monarch",
+   "cataphract-destrier",
+   "briarback-hedgehog",
+   "pinecone-sapper"
+  ],
+  "packBonus": [
+   "lone-grey-wolf",
+   "ice-crevasse-wolf"
+  ]
+ },
+ "23": {
+  "mapId": "mi",
+  "name": "The Ice Hollow",
+  "run": "G Cold",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 14,
+  "cards": [
+   "glacier-yak",
+   "lemming-swarm",
+   "arc-bat",
+   "arctic-fox-raider",
+   "badger-berserker",
+   "greenland-shark",
+   "ur-elk"
+  ],
+  "special": [],
+  "carried": [
+   "beluga",
+   "limpet-clinger",
+   "dormouse",
+   "cormorant",
+   "pincushion-urchin",
+   "rock-pool-starfish",
+   "shoal-shark",
+   "giant-clam",
+   "moon-jelly",
+   "riptide-eel",
+   "snow-ermine",
+   "ringed-seal"
+  ],
+  "packBonus": [
+   "frost-hare-sprinter",
+   "frost-thistle-lynx"
+  ]
+ },
+ "24": {
+  "mapId": "new-frostfen",
+  "name": "Frostfen (NEW)",
+  "run": "G Cold",
+  "new": true,
+  "ownTarget": 7,
+  "carriedTarget": 14,
+  "cards": [
+   "alpha-howler",
+   "boreal-elk",
+   "glacier-wolf-pack",
+   "icefletch-fox",
+   "snow-bunting-archer",
+   "adder-ambusher",
+   "bramblewood-lynx"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": [
+   "talus-pika",
+   "tundra-musk-ox"
+  ]
+ },
+ "25": {
+  "mapId": "m10",
+  "name": "Eyrie Heights",
+  "run": "H Highlands",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 14,
+  "cards": [
+   "nightshade-moth",
+   "yeti",
+   "apollo-butterfly",
+   "chamois-leaper",
+   "golden-eagle-diver",
+   "caldera-snow-leopard",
+   "ibex-rockcaller"
+  ],
+  "special": [
+   "eagle-owl-quartermaster",
+   "gangrenous-leech",
+   "great-horned-owl"
+  ],
+  "carried": [
+   "anvil-thrush",
+   "gannet-nestweaver",
+   "peregrine-stooper",
+   "pika-hoarder",
+   "peak-condor",
+   "beaver-lumberjack",
+   "eagle-sharpshooter",
+   "kittiwake-flock"
+  ],
+  "packBonus": []
+ },
+ "26": {
+  "mapId": "mv",
+  "name": "The Aerie Vault",
+  "run": "H Highlands",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 15,
+  "cards": [
+   "alpine-marmot",
+   "chipmunk-hoarder",
+   "eyrie-warden",
+   "red-billed-chough",
+   "archerfish",
+   "stonedrop-vulture",
+   "snow-leopard"
+  ],
+  "special": [
+   "wound-reaver"
+  ],
+  "carried": [
+   "sparrow-chick",
+   "apollo-butterfly",
+   "gale-swift",
+   "eagle-owl-quartermaster",
+   "golden-eagle-diver",
+   "chamois-leaper",
+   "anvil-thrush",
+   "peak-condor",
+   "peregrine-stooper",
+   "ibex-rockcaller"
+  ],
+  "packBonus": []
+ },
+ "27": {
+  "mapId": "m21",
+  "name": "The Quiet Summit",
+  "run": "H Highlands",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 15,
+  "cards": [
+   "alpine-salamander",
+   "alpine-swift",
+   "bar-headed-goose-leader",
+   "mountain-goat-climber",
+   "pearl-mussel-anchorer",
+   "strangler-fig-sapling",
+   "fumarole-ibex"
+  ],
+  "special": [],
+  "carried": [
+   "snow-leopard",
+   "apollo-butterfly",
+   "red-billed-chough",
+   "glacier-yak",
+   "peak-condor",
+   "pika-hoarder",
+   "eyrie-warden",
+   "alpine-marmot",
+   "archerfish",
+   "marsh-mallow-hare",
+   "newt-doctor",
+   "stonedrop-vulture",
+   "clownfish-scout"
+  ],
+  "packBonus": []
+ },
+ "28": {
+  "mapId": "m22",
+  "name": "The Rimefire Caldera",
+  "run": "H Highlands",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 15,
+  "cards": [
+   "ashbone-ghoul",
+   "cinder-gecko",
+   "cinder-hornet",
+   "cinder-skeleton",
+   "ember-jackal",
+   "praying-mantis-striker",
+   "rimefire-salamander"
+  ],
+  "special": [
+   "mole-cricket-megaphone",
+   "ravenous-wolverine"
+  ],
+  "carried": [
+   "caldera-snow-leopard",
+   "ur-elk",
+   "ice-petrel",
+   "badger-berserker",
+   "glacier-wolf-pack",
+   "tide-spirit",
+   "opossum-faker",
+   "spitfire-sawfly-grubs",
+   "slow-worm",
+   "rot-swollen-carcass",
+   "dust-hyena",
+   "walrus-icebreaker"
+  ],
+  "packBonus": []
+ },
+ "29": {
+  "mapId": "m3",
+  "name": "Ashen Spurn",
+  "run": "I Volcano",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 15,
+  "cards": [
+   "basalt-boar",
+   "grindstone-boar",
+   "quillback-elder",
+   "stalactite-golem",
+   "anvilwhisker-otter",
+   "fire-salamander",
+   "obsidian-scorpion"
+  ],
+  "special": [],
+  "carried": [
+   "cinder-hornet",
+   "caldera-snow-leopard",
+   "quillguard",
+   "caustic-scorpion",
+   "horned-lizard",
+   "armadillo-guard",
+   "polar-bear",
+   "dune-jackal",
+   "pinecone-sapper",
+   "elderhorn-monarch"
+  ],
+  "packBonus": []
+ },
+ "30": {
+  "mapId": "m9",
+  "name": "Basalt Foundry",
+  "run": "I Volcano",
+  "new": false,
+  "ownTarget": 7,
+  "carriedTarget": 15,
+  "cards": [
+   "ember-centipede",
+   "honey-badger-fury",
+   "firefly-swarm",
+   "pumice-beetle",
+   "smoke-raccoon",
+   "malachite-golem",
+   "ember-revenant"
+  ],
+  "special": [],
+  "carried": [
+   "grindstone-boar",
+   "peak-condor",
+   "booming-bittern",
+   "stalactite-golem",
+   "stoat-cutthroat",
+   "obsidian-scorpion",
+   "cinder-hornet",
+   "cinder-gecko",
+   "anvilwhisker-otter"
+  ],
+  "packBonus": []
+ },
+ "31": {
+  "mapId": "me",
+  "name": "Eye of the Volcano",
+  "run": "I Volcano",
+  "new": false,
+  "ownTarget": 6,
+  "carriedTarget": 15,
+  "cards": [
+   "berserker-boar",
+   "magma-titan",
+   "deep-cave-troll",
+   "phoenix-fledgling",
+   "carrion-beetle",
+   "thunder-lizard"
+  ],
+  "special": [
+   "the-contradiction"
+  ],
+  "carried": [
+   "basalt-boar",
+   "ur-elk",
+   "obsidian-scorpion",
+   "honey-badger-fury"
+  ],
+  "packBonus": []
+ },
+ "32": {
+  "mapId": "m11",
+  "name": "The Sundered Peak",
+  "run": "I Volcano",
+  "new": false,
+  "ownTarget": 6,
+  "carriedTarget": 15,
+  "cards": [
+   "mountain-hare",
+   "pack-mule",
+   "the-gannet-queen",
+   "ash-cloud-condor",
+   "magma-salamander",
+   "ossuary-lammergeier"
+  ],
+  "special": [
+   "ancient-sloth-titan",
+   "ash-moth",
+   "sulfur-vent-crab",
+   "vampire-roost"
+  ],
+  "carried": [
+   "deep-cave-troll",
+   "fumarole-ibex",
+   "pumice-beetle",
+   "ur-elk",
+   "obsidian-scorpion",
+   "basalt-boar",
+   "quillback-elder",
+   "sand-widow",
+   "stalactite-golem",
+   "cataphract-destrier",
+   "berserker-boar",
+   "eagle-sharpshooter",
+   "crocodile-ambusher",
+   "barrow-leech-bat",
+   "nightshade-moth",
+   "bombardier-beetle"
+  ],
+  "packBonus": [
+   "rockslide-ram"
+  ]
+ },
+ "33": {
+  "mapId": "m4",
+  "name": "Caves & Alcoves",
+  "run": "J Underground",
+  "new": false,
+  "ownTarget": 6,
+  "carriedTarget": 15,
+  "cards": [
+   "cave-olm",
+   "star-nosed-mole",
+   "cave-flitter",
+   "ghost-crayfish",
+   "echo-screecher",
+   "giant-cave-huntsman"
+  ],
+  "special": [
+   "echo-matriarch"
+  ],
+  "carried": [
+   "quarry-mole",
+   "stalactite-golem",
+   "gallery-orb-weaver",
+   "corpse-flower-beetle",
+   "wolf-spider-mother",
+   "hawthorn-shieldbug",
+   "driftwood-crab",
+   "glow-worm",
+   "cinder-gecko"
+  ],
+  "packBonus": [
+   "cave-bat-swarm",
+   "cave-warlord"
+  ]
+ },
+ "34": {
+  "mapId": "mn",
+  "name": "The Glimmer Depths",
+  "run": "J Underground",
+  "new": false,
+  "ownTarget": 6,
+  "carriedTarget": 15,
+  "cards": [
+   "fruit-bat",
+   "sulfur-cinder-moth",
+   "glimmer-spider",
+   "spitting-spider",
+   "static-bat",
+   "subterraneaner"
+  ],
+  "special": [
+   "lantern-spark-fly"
+  ],
+  "carried": [
+   "whip-spider",
+   "glow-worm",
+   "gallery-orb-weaver",
+   "echo-screecher",
+   "stalactite-golem",
+   "cave-olm",
+   "quarry-mole",
+   "giant-cave-huntsman",
+   "barrow-leech-bat"
+  ],
+  "packBonus": [
+   "gravel-mole",
+   "guano-beetle"
+  ]
+ },
+ "35": {
+  "mapId": "mlb",
+  "name": "The Long Burrow",
+  "run": "J Underground",
+  "new": false,
+  "ownTarget": 6,
+  "carriedTarget": 15,
+  "cards": [
+   "baby-bat",
+   "badger-sapper",
+   "trash-panda-trickster",
+   "oilbird",
+   "ore-smelter-mole",
+   "vampire-bat-nurse"
+  ],
+  "special": [],
+  "carried": [
+   "basalt-boar",
+   "grindstone-boar",
+   "honey-badger-fury",
+   "magma-titan"
+  ],
+  "packBonus": [
+   "voltwing-bat"
+  ]
+ },
+ "36": {
+  "mapId": "mjd",
+  "name": "The Deep Dark",
+  "run": "J Underground",
+  "new": false,
+  "ownTarget": 6,
+  "carriedTarget": 16,
+  "cards": [
+   "blind-cave-fish",
+   "cave-centipede",
+   "cave-cricket",
+   "cave-pseudoscorpion",
+   "cave-swiftlet",
+   "orca-vanguard"
+  ],
+  "special": [],
+  "carried": [
+   "mantis-shrimp",
+   "reef-shark",
+   "riptide-eel",
+   "coral-current-eel",
+   "giant-clam",
+   "sea-turtle-elder",
+   "dolphin-knight",
+   "crown-of-thorns-star",
+   "electric-ray",
+   "horseshoe-crab",
+   "pincushion-urchin",
+   "old-sturgeon"
+  ],
+  "packBonus": []
+ },
+ "37": {
+  "mapId": "new-jungle-1",
+  "name": "Deep Jungle I (NEW)",
+  "run": "K Deep Jungle",
+  "new": true,
+  "ownTarget": 6,
+  "carriedTarget": 16,
+  "cards": [
+   "poison-dart-frog",
+   "slow-loris",
+   "toucan-courier",
+   "howler-monkey",
+   "velvet-worm",
+   "rafflesia"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": []
+ },
+ "38": {
+  "mapId": "new-jungle-2",
+  "name": "Deep Jungle II (NEW)",
+  "run": "K Deep Jungle",
+  "new": true,
+  "ownTarget": 6,
+  "carriedTarget": 16,
+  "cards": [
+   "aye-aye-prowler",
+   "old-growth-tortoise",
+   "chilli-parrot",
+   "leaf-chameleon",
+   "gloom-gibbon",
+   "yeti-chieftain"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": []
+ },
+ "39": {
+  "mapId": "new-jungle-3",
+  "name": "Deep Jungle III (NEW)",
+  "run": "K Deep Jungle",
+  "new": true,
+  "ownTarget": 6,
+  "carriedTarget": 16,
+  "cards": [
+   "leafcutter-gardener",
+   "war-drum-mandrill"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": []
+ },
+ "40": {
+  "mapId": "new-jungle-4",
+  "name": "Deep Jungle IV (NEW)",
+  "run": "K Deep Jungle",
+  "new": true,
+  "ownTarget": 6,
+  "carriedTarget": 16,
+  "cards": [
+   "chained-binturong"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": []
+ },
+ "sideMaps": {
+  "mg": {
+   "name": "Smugglers' Grotto",
+   "parent": "mb",
+   "opensFromMap": 4,
+   "ownTarget": 3,
+   "cards": [
+    "pincushion-urchin",
+    "raccoon-nightcrew",
+    "octopus-tactician"
+   ],
+   "special": [],
+   "carried": [
+    "gull-thief",
+    "limpet-clinger",
+    "open-ocean-hermit-crab",
+    "driftwood-crab",
+    "rock-pool-starfish"
+   ]
+  },
+  "ms": {
+   "name": "The Sunken Grove",
+   "parent": "mw",
+   "opensFromMap": 7,
+   "ownTarget": 3,
+   "cards": [
+    "constrictor-coil",
+    "newt-doctor",
+    "hedgehog-herbalist"
+   ],
+   "special": [],
+   "carried": [
+    "river-carp",
+    "swamp-alligator",
+    "muskrat-reedgatherer",
+    "mudpuppy",
+    "nutria-reedcutter",
+    "cypress-root-lurker",
+    "crocodile-ambusher",
+    "cottonmouth-matriarch"
+   ]
+  },
+  "mz": {
+   "name": "The Mycelium Deep",
+   "parent": "mu",
+   "opensFromMap": 9,
+   "ownTarget": 4,
+   "cards": [
+    "plague-gnat-cloud",
+    "rootworm-colony",
+    "bombardier-beetle",
+    "fungal-colossus"
+   ],
+   "special": [],
+   "carried": [
+    "millipede-hauler",
+    "rot-swollen-carcass",
+    "puffball-bombardier",
+    "fungus-gnat-cloud",
+    "leopard-slug",
+    "hawthorn-shieldbug",
+    "planarian-splitter",
+    "earthworm"
+   ]
+  },
+  "mx": {
+   "name": "Volcano Lair",
+   "parent": "m11",
+   "opensFromMap": 32,
+   "ownTarget": 3,
+   "cards": [
+    "granite-ox-golem",
+    "salamander-pyromancer",
+    "caldera-wyrm"
+   ],
+   "special": [],
+   "carried": [
+    "magma-titan",
+    "eagle-sharpshooter",
+    "quarry-mole",
+    "cataphract-destrier",
+    "basalt-boar",
+    "cinder-hornet",
+    "obsidian-scorpion",
+    "fire-salamander",
+    "ur-elk",
+    "barrow-leech-bat",
+    "magma-salamander"
+   ]
+  },
+  "mm": {
+   "name": "Murgle Mayhem",
+   "note": "endless dungeon: list unchanged"
+  },
+  "muc": {
+   "name": "The Undercroft",
+   "note": "endless dungeon: list unchanged"
+  }
+ },
+ "packs": {
+  "1": {
+   "maps": "0-6",
+   "fromLists": [
+    "anvil-thrush",
+    "beachcomber-sanderling",
+    "beaver-builder",
+    "bramble-sprout",
+    "buck-brawler",
+    "cataphract-destrier",
+    "chipmunk-cavalry",
+    "chipmunk-skirmisher",
+    "conch-crawler",
+    "cormorant",
+    "courier-pigeon",
+    "dormouse",
+    "elderhorn-monarch",
+    "farm-dog",
+    "feral-tomcat",
+    "field-crow",
+    "field-mouse",
+    "fox-warchief",
+    "gannet-nestweaver",
+    "grass-snake",
+    "grass-viper",
+    "gull-thief",
+    "hedgerow-shrew",
+    "house-cat",
+    "kittiwake-flock",
+    "land-tiller",
+    "limpet-clinger",
+    "lodge-engineer",
+    "muskrat-reedgatherer",
+    "old-sturgeon",
+    "open-ocean-hermit-crab",
+    "opossum-faker",
+    "oystercatcher",
+    "peak-condor",
+    "pincushion-urchin",
+    "plains-zebra",
+    "pond-algae",
+    "pronghorn-racer",
+    "puddle-skimmer",
+    "raccoon-nightcrew",
+    "raft-spider",
+    "red-backed-salamander",
+    "robin-redbreast",
+    "rodent-king",
+    "sea-turtle-elder",
+    "slow-worm",
+    "spitfire-sawfly-grubs",
+    "springtail-hopper",
+    "terrier-pup",
+    "tide-pool-crab",
+    "warhorse-charger",
+    "water-shrew"
+   ],
+   "skills3": [
+    "bogfire-newt",
+    "swarm-matriarch",
+    "anaconda-coil",
+    "eagle-diver",
+    "shoebill",
+    "greater-siren",
+    "tardigrade",
+    "war-hound",
+    "man-o-war"
+   ],
+   "bonus": [
+    "barnacle-fortress",
+    "dam-wall",
+    "diving-bell-spider",
+    "glintsnatch-magpie",
+    "great-crested-grebe",
+    "great-skua",
+    "grey-seal-bull",
+    "muntjac-barker",
+    "pond-paddler",
+    "razorbill",
+    "stable-colt",
+    "truffle-piglet",
+    "tunnel-wyrm",
+    "turtle-bastion"
+   ]
+  },
+  "2": {
+   "maps": "7-13",
+   "fromLists": [
+    "alligator-gar",
+    "amber-cicada",
+    "anhinga-spearbird",
+    "baby-horned-capybara",
+    "badger-lumberjack",
+    "barkplate-beetle",
+    "beaver-feller",
+    "beetle-grunt",
+    "bison-bulldozer",
+    "bog-behemoth",
+    "bombardier-beetle",
+    "briarback-hedgehog",
+    "carrion-fly-swarm",
+    "constrictor-coil",
+    "crocodile-ambusher",
+    "cypress-root-lurker",
+    "electric-ray",
+    "fawn-scout",
+    "fire-ant-raft",
+    "firetail-trickster",
+    "fishing-cat",
+    "fungal-colossus",
+    "fungus-gnat-cloud",
+    "gallery-orb-weaver",
+    "garden-tiger-moth",
+    "grizzly-vanguard",
+    "hawthorn-shieldbug",
+    "horseshoe-crab",
+    "ironclaw-fiddler",
+    "leopard-slug",
+    "mangrove-manatee",
+    "mangrove-monitor",
+    "marsh-mallow-hare",
+    "monarch-wingblade",
+    "mosquito-cloud",
+    "newt-doctor",
+    "nutria-reedcutter",
+    "peat-cutter-vole",
+    "pika-hoarder",
+    "pine-marten",
+    "plague-gnat-cloud",
+    "planarian-splitter",
+    "proboscis-monkey",
+    "puffball-bombardier",
+    "rot-swollen-carcass",
+    "stoat-cutthroat",
+    "swamp-alligator",
+    "tasmanian-devil"
+   ],
+   "skills3": [
+    "cone-snail",
+    "bloodscent-shark",
+    "electric-catfish",
+    "trapdoor-spider",
+    "margay",
+    "stag-beetle",
+    "boar-rampager",
+    "woodland-brawler"
+   ],
+   "bonus": [
+    "clinging-leech",
+    "fen-mink",
+    "giant-water-bug",
+    "grotto-lobster",
+    "mangrove-kingfisher",
+    "moat-snapper",
+    "moonlit-hare",
+    "owl-fletcher",
+    "peat-smoke-shaman",
+    "pill-bug",
+    "puddle-hopper",
+    "talon-archer",
+    "vampire-bat",
+    "weathervane-swift"
+   ]
+  },
+  "3": {
+   "maps": "14-20",
+   "fromLists": [
+    "acacia-giraffe",
+    "armadillo-guard",
+    "barrel-cactus",
+    "bramblewood-macaque",
+    "camouflage-frog",
+    "cleaner-wrasse",
+    "clownfish-scout",
+    "coral-current-eel",
+    "coral-reef-shark",
+    "crown-of-thorns-star",
+    "cuttlefish-illusionist",
+    "dhole-matriarch",
+    "dhole-runner",
+    "dolphin-knight",
+    "dromedary",
+    "dune-jackal",
+    "dune-jackal-scout",
+    "dune-packrat",
+    "fennec-fox",
+    "giant-clam",
+    "glasswing-butterfly",
+    "great-barracuda",
+    "hammerhead-shark",
+    "horned-lizard",
+    "howdah-archers",
+    "humpback-elder",
+    "ironback-gorilla",
+    "kraken-spawnling",
+    "lotus-frog",
+    "mantis-shrimp",
+    "marula-elephant",
+    "pale-oryx",
+    "reef-shark",
+    "riptide-eel",
+    "river-mink",
+    "roadrunner-courier",
+    "sand-widow",
+    "siege-rhino",
+    "silverback-brawler"
+   ],
+   "skills3": [
+    "inland-taipan",
+    "whale-shark",
+    "yellow-bellied-sea-snake",
+    "fire-hawk",
+    "marching-elephant"
+   ],
+   "bonus": [
+    "conger-eel",
+    "lionfish",
+    "lions-mane-jelly",
+    "monitor-rambler",
+    "nautiloid",
+    "rinkhals-spitter",
+    "sand-flinger-antlion",
+    "selkie-wavebinder",
+    "stonecracker-vulture",
+    "swordfish-spearman",
+    "thorny-devil"
+   ]
+  },
+  "4": {
+   "maps": "21-27",
+   "fromLists": [
+    "adder-ambusher",
+    "alpha-howler",
+    "alpine-marmot",
+    "alpine-salamander",
+    "alpine-swift",
+    "apollo-butterfly",
+    "arc-bat",
+    "archerfish",
+    "arctic-fox-raider",
+    "arctic-tern",
+    "badger-berserker",
+    "bar-headed-goose-leader",
+    "boreal-elk",
+    "bramblewood-lynx",
+    "caldera-snow-leopard",
+    "chipmunk-hoarder",
+    "cone-cutter-squirrel",
+    "eyrie-warden",
+    "fumarole-ibex",
+    "glacier-wolf-pack",
+    "glacier-yak",
+    "golden-eagle-diver",
+    "ice-petrel",
+    "lemming-swarm",
+    "mallard-halberdier",
+    "mountain-goat-climber",
+    "nightshade-moth",
+    "owl-sentinel",
+    "pinecone-sapper",
+    "red-billed-chough",
+    "ringed-seal",
+    "snow-bunting-archer",
+    "snow-ermine",
+    "snow-leopard",
+    "snowshoe-hare",
+    "stonedrop-vulture",
+    "ur-elk",
+    "yeti"
+   ],
+   "skills3": [
+    "snow-owl-sentinel",
+    "yeti-snarer",
+    "wolf-pack-runner",
+    "leopard-seal",
+    "ashwing-ptarmigan"
+   ],
+   "bonus": [
+    "frost-hare-sprinter",
+    "frost-thistle-lynx",
+    "ice-crevasse-wolf",
+    "lone-grey-wolf",
+    "pack-wolf-reaver",
+    "talus-pika",
+    "timber-wolf-pack",
+    "tundra-musk-ox"
+   ]
+  },
+  "5": {
+   "maps": "28-34",
+   "fromLists": [
+    "ashbone-ghoul",
+    "basalt-boar",
+    "berserker-boar",
+    "carrion-beetle",
+    "cave-flitter",
+    "cave-olm",
+    "cinder-gecko",
+    "cinder-hornet",
+    "cinder-skeleton",
+    "deep-cave-troll",
+    "ember-centipede",
+    "fire-salamander",
+    "firefly-swarm",
+    "ghost-crayfish",
+    "glimmer-spider",
+    "granite-ox-golem",
+    "honey-badger-fury",
+    "magma-titan",
+    "malachite-golem",
+    "mountain-hare",
+    "obsidian-scorpion",
+    "phoenix-fledgling",
+    "pumice-beetle",
+    "smoke-raccoon",
+    "spitting-spider",
+    "stalactite-golem",
+    "static-bat",
+    "subterraneaner",
+    "sulfur-cinder-moth",
+    "the-gannet-queen"
+   ],
+   "skills3": [],
+   "bonus": [
+    "cave-bat-swarm",
+    "cave-warlord",
+    "gravel-mole",
+    "guano-beetle",
+    "rockslide-ram"
+   ]
+  },
+  "6": {
+   "maps": "35-41",
+   "fromLists": [
+    "baby-bat",
+    "badger-sapper",
+    "blind-cave-fish",
+    "cave-centipede",
+    "cave-cricket",
+    "cave-pseudoscorpion",
+    "cave-swiftlet",
+    "howler-monkey",
+    "leafcutter-gardener",
+    "orca-vanguard",
+    "ore-smelter-mole",
+    "rafflesia",
+    "trash-panda-trickster",
+    "vampire-bat-nurse",
+    "yeti-chieftain"
+   ],
+   "skills3": [],
+   "bonus": [
+    "voltwing-bat"
+   ]
+  },
+  "faction": "unchanged (Factions pool, tier 11)"
+ },
+ "handMoves": [
+  {
+   "id": "glow-worm",
+   "to": "mo",
+   "why": "Web + Illuminate before Map 20 (Stealth comes on Map 10); glow-worms live in old damp woods"
+  },
+  {
+   "id": "gallery-orb-weaver",
+   "to": "mh",
+   "why": "Web (the Flying counter) before Map 20; was only on the cave and ice maps"
+  },
+  {
+   "id": "quarry-mole",
+   "to": "ml",
+   "why": "Keen Sense (the Evasive counter) from Map 3; moles fit the plains"
+  },
+  {
+   "id": "trident-caiman",
+   "to": "m8",
+   "why": "Reach (never dodged by Flying) before Map 20; unlisted swamp card"
+  },
+  {
+   "id": "tidefolk-harpooner",
+   "to": "m7",
+   "why": "Reach on the ocean run; unlisted reef card"
+  },
+  {
+   "id": "tide-pool-crab",
+   "to": "mb",
+   "why": "Shield, a Map 2 focus skill with no carrier (map-skill-table 🟥)"
+  },
+  {
+   "id": "fawn-scout",
+   "to": "mh",
+   "why": "Rare, too early on the Long Grass (Map 3); Stealth row of the Briar Maze"
+  },
+  {
+   "id": "stoat-cutthroat",
+   "to": "mo",
+   "why": "Rare, too early on the Long Grass; Exploit on the old woods"
+  },
+  {
+   "id": "mallard-marauder",
+   "to": "mp",
+   "why": "Long Grass reward, Rare too early at Map 3; a river duck for Lilypad Reach (6)"
+  },
+  {
+   "id": "adder-ambusher",
+   "to": "new-frostfen",
+   "why": "Rare, too early on the Long Grass; adders are the cold-fen snake (Frostfen)"
+  },
+  {
+   "id": "mosquito-cloud",
+   "to": "m8",
+   "why": "Bleed back on the swamp (Sable was the Bleed map), off the Long Grass"
+  },
+  {
+   "id": "tasmanian-devil",
+   "to": "mr",
+   "why": "Harbinger (Map 13 row, Redwood) instead of Map 3"
+  },
+  {
+   "id": "cone-snail",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "bloodscent-shark",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "inland-taipan",
+   "to": "pack:3",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 3"
+  },
+  {
+   "id": "bogfire-newt",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "plague-gnat-cloud",
+   "to": "mz",
+   "why": "Proliferate payoff: one card, side map (SKILLS3-6 a)"
+  },
+  {
+   "id": "newt-doctor",
+   "to": "ms",
+   "why": "Herbalist payoff: one card, side map (SKILLS3-6 a)"
+  },
+  {
+   "id": "swarm-matriarch",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "anaconda-coil",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "eagle-diver",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "shoebill",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "greater-siren",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "tardigrade",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "war-hound",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "electric-catfish",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "trapdoor-spider",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "margay",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "stag-beetle",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "boar-rampager",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "woodland-brawler",
+   "to": "pack:2",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 2"
+  },
+  {
+   "id": "whale-shark",
+   "to": "pack:3",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 3"
+  },
+  {
+   "id": "yellow-bellied-sea-snake",
+   "to": "pack:3",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 3"
+  },
+  {
+   "id": "fire-hawk",
+   "to": "pack:3",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 3"
+  },
+  {
+   "id": "marching-elephant",
+   "to": "pack:3",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 3"
+  },
+  {
+   "id": "snow-owl-sentinel",
+   "to": "pack:4",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 4"
+  },
+  {
+   "id": "yeti-snarer",
+   "to": "pack:4",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 4"
+  },
+  {
+   "id": "wolf-pack-runner",
+   "to": "pack:4",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 4"
+  },
+  {
+   "id": "leopard-seal",
+   "to": "pack:4",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 4"
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "to": "pack:4",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 4"
+  },
+  {
+   "id": "man-o-war",
+   "to": "pack:1",
+   "why": "SKILLS3 pack card (SKILLS3-6 / SKILLS3-8 a): Pack 1"
+  },
+  {
+   "id": "kraken-spawnling",
+   "to": "m2",
+   "why": "Fork, a Map 4 focus skill (Giant Pacific Octopus) with no other list carrier"
+  },
+  {
+   "id": "ironback-gorilla",
+   "to": "my",
+   "why": "Sturdy + Intimidate before Map 20 (the Sturdy row left with the Taiga)"
+  },
+  {
+   "id": "carrion-fly-swarm",
+   "to": "mo",
+   "why": "Offspring before Map 20 (the Offspring row left with the Tundra)"
+  },
+  {
+   "id": "chained-binturong",
+   "to": "new-jungle-4",
+   "why": "a binturong is a jungle animal; filled a new Deep Jungle slot"
+  },
+  {
+   "id": "field-mouse",
+   "to": "mq",
+   "why": "Pickpocket: the only Lumber counter, early"
+  },
+  {
+   "id": "dhole-runner",
+   "to": "my",
+   "why": "Pack (Map 14 row, no carrier) beside the Dhole Matriarch's Pack Leader on the Canopy"
+  },
+  {
+   "id": "wolf-spider-mother",
+   "to": "mu (special)",
+   "why": "Broodmother payoff as the Morel Hollow Special, not a list card (SKILLS3-6 a)"
+  },
+  {
+   "id": "eagle-owl-quartermaster",
+   "to": "m10 (special)",
+   "why": "Fletcher payoff as the Eyrie Special (SKILLS3-6 a); Rare too early on the Long Grass"
+  },
+  {
+   "id": "raven-scout",
+   "to": "mr (special)",
+   "why": "Carnage: Raven Scout becomes the Redwood Deep Special (SKILLS3-5 a; was Map 13)"
+  }
+ ],
+ "needsSource": [
+  "aye-aye-prowler",
+  "chained-binturong",
+  "chilli-parrot",
+  "corpse-flower-beetle",
+  "fruit-bat",
+  "gloom-gibbon",
+  "glow-worm",
+  "hollow-belly-rat",
+  "icefletch-fox",
+  "leaf-chameleon",
+  "matamata",
+  "oilbird",
+  "old-growth-tortoise",
+  "poison-dart-frog",
+  "salamander-pyromancer",
+  "slow-loris",
+  "strangler-vine",
+  "thunder-lizard",
+  "tidefolk-harpooner",
+  "toucan-courier",
+  "trident-caiman",
+  "velvet-worm",
+  "war-drum-mandrill"
+ ],
+ "unplaced": [
+  {
+   "id": "abbey-goose",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "acorn-pelter-squirrel",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "adder",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "alley-cat",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "alpine-avalanche",
+   "reason": "magic subtype elemental (Map 50+ era)"
+  },
+  {
+   "id": "ant-hill",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "ant-warrior",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "antler-skirmisher",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "armored-mastiff",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "armory",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "ash-imp",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "ashmantle-fiend",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "badger-stonemason",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "badger-trench-digger",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "battlement-heron",
+   "reason": "no slot left in its biome (village-keep): Maps 41+ or unused"
+  },
+  {
+   "id": "beetle-battering-ram",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "black-dragon",
+   "reason": "rarity never on the road 0-40 (ancient)"
+  },
+  {
+   "id": "blackmass-acolyte",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "blessed-avatar",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "blister-beetle",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "blizzard",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "blobfish",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "bloodworm",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused"
+  },
+  {
+   "id": "blue-dragon",
+   "reason": "magic subtype mythic (Map 50+ era)"
+  },
+  {
+   "id": "bobbit-worm",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "bog-lungfish",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "bog-revenant",
+   "reason": "magic subtype undead (Map 50+ era)"
+  },
+  {
+   "id": "bog-seep",
+   "reason": "spell"
+  },
+  {
+   "id": "bog-shrew",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "bolas-spider",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "bone-diviner",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "box-turtle",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "bramble-gauntlet",
+   "reason": "equipment / item"
+  },
+  {
+   "id": "bramble-hoglet",
+   "reason": "no slot left in its biome (maze-briar): Maps 41+ or unused"
+  },
+  {
+   "id": "bramblewood-bonebreaker",
+   "reason": "no slot left in its biome (mountain-sky): Maps 41+ or unused"
+  },
+  {
+   "id": "brimstone-hound",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "buzzed-chipmunk",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "caddisfly-casemaker",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "candle-moth",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "cane-toad",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "canopy-sloth-guardian",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "cape-buffalo-bulwark",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "carrion-crow",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "cathedral-eagle",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "chapel-sparrow",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "chapel-tortoise",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "chipmunk-stockpiler",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "cinder-imp",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "cinder-stoker",
+   "reason": "no slot left in its biome (volcanic-ash): Maps 41+ or unused"
+  },
+  {
+   "id": "coelacanth",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "coffer-mimic",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "colony",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "colossal-squid",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "crimson-wing-drumcaller",
+   "reason": "no slot left in its biome (cliffs): Maps 41+ or unused"
+  },
+  {
+   "id": "crowbar",
+   "reason": "equipment / item"
+  },
+  {
+   "id": "crown-pretender",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "dam-keeper-beaver",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "dread-bell",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "drongo-mocker",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "duckling-squadron",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "dung-beetle",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "dynamite-packrat",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "echidna-quillshot",
+   "reason": "high rarity with no slot: 41+ or a pack (owner) [over the m22 own count]"
+  },
+  {
+   "id": "echo-keeper",
+   "reason": "magic subtype spirit (Map 50+ era)"
+  },
+  {
+   "id": "elder-tortoise",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "elephant",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "elephant-nose-fish",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "ember-tetra",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "ember-wisp",
+   "reason": "magic subtype elemental (Map 50+ era)"
+  },
+  {
+   "id": "feral-tuskboar",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "fiddler-crab-swarm",
+   "reason": "no slot left in its biome (mangrove): Maps 41+ or unused [over the mc own count]"
+  },
+  {
+   "id": "field-vole",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "flagellant-vulture",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "fossa-ambusher",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused [over the m22 own count]"
+  },
+  {
+   "id": "fox-sharpshot",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "friar-badger",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "frost-slick",
+   "reason": "spell"
+  },
+  {
+   "id": "frostbitten-wolverine",
+   "reason": "no slot left in its biome (tundra-ice): Maps 41+ or unused"
+  },
+  {
+   "id": "frostmoon-howler",
+   "reason": "no slot left in its biome (tundra-ice): Maps 41+ or unused"
+  },
+  {
+   "id": "fruit-bat-familiar",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "full-moon",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "fulmar-spitter",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused"
+  },
+  {
+   "id": "gale-sprite",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "gatling-hog",
+   "reason": "no slot left in its biome (maze-briar): Maps 41+ or unused"
+  },
+  {
+   "id": "geode-scorpion",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "giant-tube-worm",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "gilded-swan-knight",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "glacial-ape-king",
+   "reason": "no slot left in its biome (tundra-ice): Maps 41+ or unused"
+  },
+  {
+   "id": "glass-changeling",
+   "reason": "Changeling (out of 0-20, CHANGE1)"
+  },
+  {
+   "id": "glass-frog",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "glasswing-moth",
+   "reason": "no slot left in its biome (desert-glass): Maps 41+ or unused"
+  },
+  {
+   "id": "glowing-gecko",
+   "reason": "no slot left in its biome (desert-glass): Maps 41+ or unused"
+  },
+  {
+   "id": "glowworm-cluster",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "gnawed-matriarch",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "goblin-shark",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "golden-magpie",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "goose-sentry",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "gorge-wyrm",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "grave-call",
+   "reason": "spell"
+  },
+  {
+   "id": "grave-grin-hyena",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "great-gate",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "green-dragon",
+   "reason": "rarity never on the road 0-40 (mythic)"
+  },
+  {
+   "id": "griffin",
+   "reason": "rarity never on the road 0-40 (mythic)"
+  },
+  {
+   "id": "grovebearer-dragon-turtle",
+   "reason": "magic subtype mythic (Map 50+ era)"
+  },
+  {
+   "id": "hagfish-silencer",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "hanging-loafer",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "hazel-coppice",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "heartwood-treant",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "heatwave",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "hedge-changeling",
+   "reason": "Changeling (out of 0-20, CHANGE1)"
+  },
+  {
+   "id": "hedge-weasel",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "hellbender",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "hoatzin",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "hollow-oath-keeper",
+   "reason": "magic subtype spirit (Map 50+ era)"
+  },
+  {
+   "id": "hymn-wren",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "ice-fish",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "iron-warden",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "irradiated-couatl",
+   "reason": "magic subtype mythic (Map 50+ era)"
+  },
+  {
+   "id": "jay-pilferer",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "kakapo",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "kelpborn-otter",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "king-maker",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "komodo-warlord",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "leafy-sea-dragon",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "lichen-tortoise",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "lovebird",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "lunar-howler",
+   "reason": "no slot left in its biome (taiga): Maps 41+ or unused"
+  },
+  {
+   "id": "lurking-dread",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "lyrebird-mimic",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "magma-vent",
+   "reason": "spell"
+  },
+  {
+   "id": "magma-wraith",
+   "reason": "magic subtype ghost (Map 50+ era)"
+  },
+  {
+   "id": "magnate-duck",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "magnet",
+   "reason": "spell"
+  },
+  {
+   "id": "magpie-collector",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "mangrove-mudskipper",
+   "reason": "no slot left in its biome (mangrove): Maps 41+ or unused [over the mk own count]"
+  },
+  {
+   "id": "marmot-stonecutter",
+   "reason": "no slot left in its biome (mountain-sky): Maps 41+ or unused"
+  },
+  {
+   "id": "marsh-gas-toad",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "marsh-harrier",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "marsh-wisp",
+   "reason": "magic subtype ghost (Map 50+ era)"
+  },
+  {
+   "id": "marshal-tuskwell",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "marula-monkey",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "mayfly-dancer",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "meerkat-burrower",
+   "reason": "no slot left in its biome (desert-glass): Maps 41+ or unused"
+  },
+  {
+   "id": "meerkat-sentry",
+   "reason": "no slot left in its biome (desert-glass): Maps 41+ or unused"
+  },
+  {
+   "id": "miasma",
+   "reason": "spell"
+  },
+  {
+   "id": "migration-leader",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "minnow-skitter",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "mire-rat",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "mire-witch-heron",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "mirrorhide-mutant",
+   "reason": "magic subtype mutant (Map 50+ era)"
+  },
+  {
+   "id": "missingno",
+   "reason": "magic subtype glitch (Map 50+ era)"
+  },
+  {
+   "id": "mongoose-duelist",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "moon-jerboa",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "moonshell-snail",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "moray-ambusher",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "mossmother-newt",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "mother-carrier",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "mouse-sapper",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused [over the mh own count]"
+  },
+  {
+   "id": "musk-ox-matriarch",
+   "reason": "no slot left in its biome (tundra-ice): Maps 41+ or unused"
+  },
+  {
+   "id": "narwhal-lancer",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "nautilus-drifter",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "nest",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "night-algae",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "night-watchman",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "nudibranch",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "oarfish",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "obsidian-lich",
+   "reason": "magic subtype undead (Map 50+ era)"
+  },
+  {
+   "id": "okapi",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "opah",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "osprey-plunger",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused [over the m22 own count]"
+  },
+  {
+   "id": "oyster-bank",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused"
+  },
+  {
+   "id": "pack-rat-looter",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "pall-wraith",
+   "reason": "magic subtype ghost (Map 50+ era)"
+  },
+  {
+   "id": "pangolin-roller",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "paper-wasp",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "parish-sergeant",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "parrotfish",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "pelican-diver",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused"
+  },
+  {
+   "id": "permafrost-mammoth",
+   "reason": "no slot left in its biome (tundra-ice): Maps 41+ or unused"
+  },
+  {
+   "id": "petrified-tree",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "pigeon-peon",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "pinecone-crossbill",
+   "reason": "no slot left in its biome (taiga): Maps 41+ or unused"
+  },
+  {
+   "id": "piranha-shoal",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "pistol-shrimp",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "pit-glutton",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "poison-dart-croaker",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "porcupine-roller",
+   "reason": "no slot left in its biome (maze-briar): Maps 41+ or unused"
+  },
+  {
+   "id": "prospector-mole",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "puddle-changeling",
+   "reason": "Changeling (out of 0-20, CHANGE1)"
+  },
+  {
+   "id": "pufferfish-bulwark",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "puppeteer-imp",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "pyrenean-desman",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "pyroclast-wyrm",
+   "reason": "magic subtype mythic (Map 50+ era)"
+  },
+  {
+   "id": "quarry-troll",
+   "reason": "no slot left in its biome (caves): Maps 41+ or unused"
+  },
+  {
+   "id": "quill-flinger-porcupine",
+   "reason": "no slot left in its biome (maze-briar): Maps 41+ or unused"
+  },
+  {
+   "id": "quill-thorn-boar",
+   "reason": "no slot left in its biome (maze-briar): Maps 41+ or unused [over the mh own count]"
+  },
+  {
+   "id": "quill-volley",
+   "reason": "no slot left in its biome (maze-briar): Maps 41+ or unused"
+  },
+  {
+   "id": "rabid-jackal",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "raccoon-bandit",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "raccoon-warlord",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "rainmaker-frog",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "raven-harbinger",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "raven-hexcaller",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "red-dragon",
+   "reason": "rarity never on the road 0-40 (mythic)"
+  },
+  {
+   "id": "red-panda",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "reed-dart-bittern",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "reef-manta-glider",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "rimeheart-colossus",
+   "reason": "magic subtype elemental (Map 50+ era)"
+  },
+  {
+   "id": "rockfall",
+   "reason": "spell"
+  },
+  {
+   "id": "saiga",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "sandfish",
+   "reason": "no slot left in its biome (desert-glass): Maps 41+ or unused"
+  },
+  {
+   "id": "sawfish",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "scraper-of-skies",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "scree-goat",
+   "reason": "no slot left in its biome (mountain-sky): Maps 41+ or unused"
+  },
+  {
+   "id": "sea-bass",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "sea-cucumber",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "sea-hare",
+   "reason": "no slot left in its biome (mangrove): Maps 41+ or unused"
+  },
+  {
+   "id": "secretary-bird-stomper",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "seed-cache-squirrel",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "shell-drop-gull",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused"
+  },
+  {
+   "id": "shepherds-bark",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "shieldbearer-hound",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "shimmerwing-stag",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "shrine-acolyte",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "shrine-bell-ringer",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "shrine-high-priest",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "signal-crayfish",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "skull-vulture",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "skunk-gasser",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "slowpoke-sentinel",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "smoke-screen",
+   "reason": "spell"
+  },
+  {
+   "id": "smuggler-slingrat",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "snapgun-shrimp",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "soft-shell-crab-newmoult",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused [over the m21 own count]"
+  },
+  {
+   "id": "sperm-whale-elder",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "sphagnum-vole",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "sphinx",
+   "reason": "rarity never on the road 0-40 (mythic)"
+  },
+  {
+   "id": "spring-rain",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "springbok-pronker",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "squires-mount",
+   "reason": "no slot left in its biome (long-grass): Maps 41+ or unused"
+  },
+  {
+   "id": "stag-knight",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "starfall-owl",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "static-fennec",
+   "reason": "no slot left in its biome (desert-glass): Maps 41+ or unused"
+  },
+  {
+   "id": "stone-turtle-warden",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "stoneheart-golem",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "storm-heron",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "stormcaller",
+   "reason": "Evomax line (Map 30+)"
+  },
+  {
+   "id": "straw-training-dummy",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "sunfish",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "supernova-jelly",
+   "reason": "no slot left in its biome (reef-ocean): Maps 41+ or unused"
+  },
+  {
+   "id": "swamp-rabbit",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "swift-fox",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "sworn-shieldbearer",
+   "reason": "no slot left in its biome (village-keep): Maps 41+ or unused"
+  },
+  {
+   "id": "tailwind",
+   "reason": "spell"
+  },
+  {
+   "id": "tapir",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "tarantula-hawk",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "tax-collector-teal",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "termite-forager",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "termite-mound",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "testudo-tortoise",
+   "reason": "no slot left in its biome (village-keep): Maps 41+ or unused"
+  },
+  {
+   "id": "the-sixfold",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "the-unremembered",
+   "reason": "magic subtype ghost (Map 50+ era)"
+  },
+  {
+   "id": "thick-fog",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "thornvine-lasher",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "thornwood-palisade",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "tidepool-trapper-crab",
+   "reason": "no slot left in its biome (coast): Maps 41+ or unused"
+  },
+  {
+   "id": "tithe-collector",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "trebuchet-crew",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "trickster-fox",
+   "reason": "no slot left in its biome (taiga): Maps 41+ or unused"
+  },
+  {
+   "id": "triumvirate",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "tsetse-drainer",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "tusked-vanguard",
+   "reason": "no biome tag: owner to place or leave unused"
+  },
+  {
+   "id": "unicorn",
+   "reason": "rarity never on the road 0-40 (mythic)"
+  },
+  {
+   "id": "vampire-finch",
+   "reason": "Devilry line (Map 66)"
+  },
+  {
+   "id": "victoria-regia",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "vigil-owl",
+   "reason": "Ecclesia line (Map 77)"
+  },
+  {
+   "id": "village-miller",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "war-elephant",
+   "reason": "high rarity with no slot: 41+ or a pack (owner)"
+  },
+  {
+   "id": "war-panther",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "warren-scout",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "water-vole",
+   "reason": "no slot left in its biome (river): Maps 41+ or unused"
+  },
+  {
+   "id": "weaver-bird",
+   "reason": "no slot left in its biome (savanna): Maps 41+ or unused"
+  },
+  {
+   "id": "webspire-sentinel",
+   "reason": "Kingdom (Maps 41-44): village / keep animal"
+  },
+  {
+   "id": "werebadger",
+   "reason": "magic subtype were (Map 50+ era)"
+  },
+  {
+   "id": "weredog",
+   "reason": "magic subtype were (Map 50+ era)"
+  },
+  {
+   "id": "white-dragon",
+   "reason": "rarity never on the road 0-40 (divine)"
+  },
+  {
+   "id": "willow-o-wisp",
+   "reason": "no slot left in its biome (swamp): Maps 41+ or unused"
+  },
+  {
+   "id": "woodcock-lookout",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "woodpecker-sapper",
+   "reason": "no slot left in its biome (meadow-forest): Maps 41+ or unused"
+  },
+  {
+   "id": "yeti-tracker",
+   "reason": "no slot left in its biome (tundra-ice): Maps 41+ or unused"
+  }
+ ],
+ "gaps": [
+  {
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "slots": 4,
+   "need": "Deep Jungle cards (eerie night jungle): Nocturnal / Stealth / Invisible bodies with deeper forms of learnt skills (💀 Poisonous, Warning Colours: NEWCARDS2's Hooded Pitohui is a rainforest bird), Venomous + Detonate pairs; stronger versions of the Canopy animals (eras rule)"
+  },
+  {
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "slots": 5,
+   "need": "Deep Jungle cards (eerie night jungle): Nocturnal / Stealth / Invisible bodies with deeper forms of learnt skills (💀 Poisonous, Warning Colours: NEWCARDS2's Hooded Pitohui is a rainforest bird), Venomous + Detonate pairs; stronger versions of the Canopy animals (eras rule)"
+  },
+  {
+   "map": 5,
+   "mapId": "mc",
+   "slots": 1,
+   "need": "Dogfighter N on an early flyer map (SKILLS3-4 a): Great Skua gets Dogfighter (its data edit is not done), Peregrine Stooper from Level 2. Great Skua is suggested as Gannet Cliffs' pack-only bonus until then."
+  },
+  {
+   "map": 17,
+   "mapId": "m5",
+   "slots": 1,
+   "need": "Momentum on a Maps 17-20 hunter: the Map 17 row left with the Tundra (now 22). A savanna or desert hunter (new card or data edit) carries Momentum 1."
+  },
+  {
+   "map": null,
+   "mapId": null,
+   "slots": 0,
+   "need": "Known counter gaps (COMBO2 🟥): no anti-heal, nothing strips Shield, Lumber denial only by Field Mouse (Pickpocket). Maps 0-20 may stay basic and Maps 21-40 add no skills, so these wait for 41+ unless COMBO2-3 b."
+  }
+ ],
+ "familiesPast20": [
+  {
+   "map": 21,
+   "mapId": "mt",
+   "family": "Lone Wolf",
+   "cards": [
+    "Taiga Lynx"
+   ]
+  },
+  {
+   "map": 21,
+   "mapId": "mt",
+   "family": "⬆️ gain",
+   "cards": [
+    "Cone-cutter Squirrel"
+   ]
+  },
+  {
+   "map": 22,
+   "mapId": "m6",
+   "family": "Momentum",
+   "cards": [
+    "Snow Ermine"
+   ]
+  },
+  {
+   "map": 22,
+   "mapId": "m6",
+   "family": "Pulverise",
+   "cards": [
+    "Walrus Icebreaker"
+   ]
+  },
+  {
+   "map": 24,
+   "mapId": "new-frostfen",
+   "family": "Embrittle",
+   "cards": [
+    "Glacier Wolf Pack"
+   ]
+  },
+  {
+   "map": 25,
+   "mapId": "m10",
+   "family": "Fletcher",
+   "cards": [
+    "Eagle-Owl Quartermaster"
+   ]
+  },
+  {
+   "map": 25,
+   "mapId": "m10",
+   "family": "Paralysis Powder",
+   "cards": [
+    "Nightshade Moth",
+    "Apollo Butterfly"
+   ]
+  },
+  {
+   "map": 25,
+   "mapId": "m10",
+   "family": "✅ On Ready damage",
+   "cards": [
+    "Great Horned Owl"
+   ]
+  },
+  {
+   "map": 26,
+   "mapId": "mv",
+   "family": "Mountain Climber",
+   "cards": [
+    "Snow Leopard"
+   ]
+  },
+  {
+   "map": 27,
+   "mapId": "m21",
+   "family": "Anchor",
+   "cards": [
+    "Pearl Mussel Anchorer"
+   ]
+  },
+  {
+   "map": 27,
+   "mapId": "m21",
+   "family": "On Ally Played grant",
+   "cards": [
+    "Bar-headed Goose Leader"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "Amplifier",
+   "cards": [
+    "Mole Cricket Megaphone"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "Assault",
+   "cards": [
+    "Praying Mantis Striker"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "Frenzy",
+   "cards": [
+    "Ember Jackal"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "Remember",
+   "cards": [
+    "Ashbone Ghoul"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "Undead",
+   "cards": [
+    "Cinder Skeleton"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "⚔️ On Attack buff",
+   "cards": [
+    "Ravenous Wolverine"
+   ]
+  },
+  {
+   "map": 28,
+   "mapId": "m22",
+   "family": "💀 exileSelf",
+   "cards": [
+    "Ashbone Ghoul"
+   ]
+  },
+  {
+   "map": 29,
+   "mapId": "m3",
+   "family": "Armourer",
+   "cards": [
+    "Anvilwhisker Otter"
+   ]
+  },
+  {
+   "map": 29,
+   "mapId": "m3",
+   "family": "Every turn forgeWeapon",
+   "cards": [
+    "Anvilwhisker Otter"
+   ]
+  },
+  {
+   "map": 32,
+   "mapId": "m11",
+   "family": "Frostbite",
+   "cards": [
+    "Mountain Hare"
+   ]
+  },
+  {
+   "map": 32,
+   "mapId": "m11",
+   "family": "⬆️ stun",
+   "cards": [
+    "Ash Cloud Condor"
+   ]
+  },
+  {
+   "map": 32,
+   "mapId": "mx",
+   "family": "Fireball",
+   "cards": [
+    "Salamander Pyromancer"
+   ]
+  },
+  {
+   "map": 33,
+   "mapId": "m4",
+   "family": "Darksight",
+   "cards": [
+    "Cave Olm",
+    "Star-nosed Mole",
+    "Echo Screecher"
+   ]
+  },
+  {
+   "map": 33,
+   "mapId": "m4",
+   "family": "Purblind",
+   "cards": [
+    "Star-nosed Mole"
+   ]
+  },
+  {
+   "map": 33,
+   "mapId": "m4",
+   "family": "✅ On Ready missile",
+   "cards": [
+    "Echo Matriarch"
+   ]
+  },
+  {
+   "map": 34,
+   "mapId": "mn",
+   "family": "On Action damage",
+   "cards": [
+    "Fruit Bat"
+   ]
+  },
+  {
+   "map": 34,
+   "mapId": "mn",
+   "family": "💀 damage",
+   "cards": [
+    "Sulfur Cinder Moth"
+   ]
+  },
+  {
+   "map": 35,
+   "mapId": "mlb",
+   "family": "Heavy Metal",
+   "cards": [
+    "Ore-Smelter Mole"
+   ]
+  },
+  {
+   "map": 35,
+   "mapId": "mlb",
+   "family": "Puncture",
+   "cards": [
+    "Badger Sapper"
+   ]
+  },
+  {
+   "map": 37,
+   "mapId": "new-jungle-1",
+   "family": "Boomerang",
+   "cards": [
+    "Howler Monkey"
+   ]
+  },
+  {
+   "map": 37,
+   "mapId": "new-jungle-1",
+   "family": "Feeble",
+   "cards": [
+    "Slow Loris"
+   ]
+  },
+  {
+   "map": 37,
+   "mapId": "new-jungle-1",
+   "family": "On Round Start debuff",
+   "cards": [
+    "Rafflesia"
+   ]
+  },
+  {
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "family": "Chilli",
+   "cards": [
+    "Chilli Parrot"
+   ]
+  },
+  {
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "family": "Invisible",
+   "cards": [
+    "Leaf Chameleon"
+   ]
+  },
+  {
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "family": "Rage",
+   "cards": [
+    "Yeti Chieftain"
+   ]
+  },
+  {
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "family": "Shade",
+   "cards": [
+    "Gloom Gibbon"
+   ]
+  },
+  {
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "family": "Sun-shy",
+   "cards": [
+    "Aye-aye Prowler"
+   ]
+  },
+  {
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "family": "✅ On Ready buff",
+   "cards": [
+    "Old-Growth Tortoise"
+   ]
+  },
+  {
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "family": "Durian",
+   "cards": [
+    "War-Drum Mandrill"
+   ]
+  },
+  {
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "family": "Meld",
+   "cards": [
+    "Leafcutter Gardener"
+   ]
+  },
+  {
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "family": "Chained",
+   "cards": [
+    "Chained Binturong"
+   ]
+  }
+ ],
+ "decisions": [
+  "CARDMAP1-1",
+  "CARDMAP1-2",
+  "CARDMAP1-3",
+  "CARDMAP1-4",
+  "CARDMAP1-5"
+ ]
+}
