@@ -113,7 +113,8 @@ const EVENTS = [
     const tideC = await lit(pg, `envCardsFire([{type:'tide', tide:'ebb', round:4}], matchState)`);
     ok(tideA === 'tide' && tideB === '' && tideC === 'tide', `the Tide card lights when the tide turns, not every round (${tideA} / ${tideB} / ${tideC})`);
     // the ambient kinds by the fight's rules (Spore Cloud 7-1, Swamp Fever 5-1, Undergrowth 1-1, Tall Grass 15-1, Thunderstorm keeps storm)
-    const kinds = await pg.evaluate(()=> [['mu', '7-1'], ['mw', '5-1'], ['mf', '1-1'], ['ml', '15-1'], ['m10', '11-5']].map(([m, k])=> FX.V.fieldKind({conquestNode:{mapId:m, nodeId:k}})).join());
+    // 2026-11-30: pin dry weather first; matchIsRainy follows the day's weather, so the test failed on rainy days
+    const kinds = await pg.evaluate(()=> { try{ window.matchIsRainy = ()=> false; }catch(e){} return 0; }).then(()=> pg.evaluate(()=> [['mu', '7-1'], ['mw', '5-1'], ['mf', '1-1'], ['ml', '15-1'], ['m10', '11-5']].map(([m, k])=> FX.V.fieldKind({conquestNode:{mapId:m, nodeId:k}})).join()));
     ok(kinds === 'spore,spore,leaf,leaf,storm', 'fieldKind: Spore Cloud / Swamp Fever spore, Undergrowth / Tall Grass leaf, Thunderstorm storm (' + kinds + ')');
     const shown = await pg.evaluate(l=>{ const bf = document.getElementById('battlefieldEl'), out = []; for(const lv of ['high', 'low']){ localStorage.setItem('bramblewood_fx_level', lv); applyFxLevel();
       ['spore', 'leaf'].forEach(k=>{ const layer = FX.V.fieldAmbient(bf, k); out.push(k + ':' + (layer && getComputedStyle(layer).display !== 'none' ? layer.children.length : 0)); }); } FX.V.fieldAmbient(bf, null); return out.join(' '); });

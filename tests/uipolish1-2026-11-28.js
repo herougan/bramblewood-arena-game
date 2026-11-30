@@ -21,7 +21,7 @@ ok(/const has2 = e=> !!\(e && e\.querySelector/.test(app) && /top = re\.top - \(
 ok(/top0: \(\(cardEl\.closest/.test(app) && /o\.top0 != null/.test(app), 'resource gains float from higher up the card');
 ok(/uip1Riser\(ev\.defId\) \? 'rise' : 'hand'/.test(app) && /uip1RiseSound/.test(app), 'the enemy\'s risers rise from the ground with the library\'s cues');
 ok(['ui.up1-play', 'ui.up1-private', 'ui.up1-code-taken', 'ui.up1-code-bad', 'ui.up1-gloss-lumber'].every(k=> tx.indexOf('"' + k + '"') > 0) && fs.readdirSync(path.join(ROOT, 'lang')).filter(f=> /\.json$/.test(f)).every(f=> /Pick another|Choisissez|Wähle|Elige|Scegline|Escolha|Pumili|வேறொன்றை|Pilih yang|请换|請換|別のコード|다른 코드/.test(rd('lang/' + f)) || f === 'cards' ), 'texts in the packs');
-ok(/uipolish1-2026-11-28\.js/.test(rd('tests/run-all.sh')) && /UIPOLISH1/.test(rd('docs/CHANGELOG.md').slice(0, 6000)), 'run-all.sh and the CHANGELOG');
+ok(/uipolish1-2026-11-28\.js/.test(rd('tests/run-all.sh')) && /UIPOLISH1/.test(rd('docs/CHANGELOG.md')), 'run-all.sh and the CHANGELOG'); // 2026-11-30: the whole CHANGELOG; newer entries sit above it
 
 // ---- 2. the built page
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }
