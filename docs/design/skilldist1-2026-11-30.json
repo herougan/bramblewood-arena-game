@@ -1,5 +1,5 @@
 {
- "_about": "SKILLDIST1 (2026-11-30): the skill set across Maps 0-40 on the MAPORDER2 runs; Maps 0-20 simpler, new skills for 21-40, Evomax from Map 30, fossils from Map 33. Proposal only: no card, list or engine changed. docs/design/skilldist1-2026-11-30.md. 'move' = null (in place), 'X -> L5' (the old skill returns at Level 5, about Map 26 on the player curve), or a map.",
+ "_about": "SKILLDIST1 (2026-11-30): the skill set across Maps 0-40 on the MAPORDER2 runs; Maps 0-20 gentle (every family in plain form), Maps 21-40 the same families in new forms (owner 22:11 revision), Evomax from Map 30, fossils from Map 33. Proposal only: no card, list or engine changed. docs/design/skilldist1-2026-11-30.md. 'move' = null (in place), 'X -> L5' (the old skill returns at Level 5, about Map 26 on the player curve), or a map.",
  "runs": {
   "Kit": "0",
   "A": "0-3",
@@ -21,6 +21,12 @@
    "only On Play Draw / Gain before Map 21",
    "other On Play / On Death forms, payoffs, x2 tokens from Map 21",
    "a skill's counter in the same run or the next"
+  ],
+  "maps21to40": [
+   "same families in new forms: onPlay, onDeath, onPitch, perTurn (On Ready / each turn / round start), conditional, aura, ally-targeted",
+   "two-skill combos on one card (COMBO2)",
+   "x2 tokens follow the ladder: plain On Hit, then On Play, then On Death",
+   "new families only Evomax (30) and Fossils (33)"
   ]
  },
  "families": [
@@ -45,6 +51,9 @@
     "Dogfighter": "B5",
     "Reach": "C8",
     "Web": "D10"
+   },
+   "forms21to40": {
+    "allyTargeted": "Grant Flying (H)"
    }
   },
   {
@@ -79,6 +88,9 @@
     "the clock": "Kit",
     "dark places count as night": "D",
     "+Wait": "G"
+   },
+   "forms21to40": {
+    "conditional": "Sun-shy, Tide N (K); dark places = night (J)"
    }
   },
   {
@@ -116,6 +128,17 @@
    "counters": {
     "burst (Pounce, Cleave)": "A",
     "Wound (new)": "G22"
+   },
+   "forms21to40": {
+    "allyTargeted": "On Ally Played: Grant Swift (H)",
+    "onDeath": "heal allies beside (I)",
+    "perTurn": "+2 Health each Ready (K)",
+    "members21": [
+     "Leech (J)",
+     "Herbalist payoff (H)",
+     "Amplifier (H)",
+     "Meld aura (K)"
+    ]
    }
   },
   {
@@ -157,6 +180,17 @@
     "Plunder {Lumber}": "A2",
     "Arson": "I",
     "Gnaw (new)": "J35"
+   },
+   "forms21to40": {
+    "onPlay": "Gain Lumber (G)",
+    "onPitch": "Gain Lumber (H, Chipmunk Hoarder)",
+    "perTurn": "Forged Blade (I)",
+    "members21": [
+     "Stone",
+     "Metal",
+     "Arson (I)",
+     "Delivery {Metal}, Heavy Metal (J)"
+    ]
    }
   },
   {
@@ -201,6 +235,16 @@
     "Thorns": "A1",
     "Guardian": "A1",
     "Shield": "B4"
+   },
+   "forms21to40": {
+    "conditional": "Lone Wolf, Momentum, Ambush (G); Rage (K)",
+    "combo": "Twin Strike + Recoil (I)",
+    "onDeath": "2 fire to a foe beside (J)",
+    "members21": [
+     "Stampede",
+     "Bulldoze",
+     "Boomerang (K)"
+    ]
    }
   },
   {
@@ -233,6 +277,14 @@
     "Cleave": "A3",
     "Arrow": "B5",
     "Stealth": "D10"
+   },
+   "forms21to40": {
+    "aura": "Armourer (I)",
+    "members21": [
+     "Rampart",
+     "Bulwark",
+     "Anchor (H)"
+    ]
    }
   },
   {
@@ -261,6 +313,13 @@
     "poison ticks pass Shield": "C6",
     "Crack (new)": "H26",
     "Pulverise": "G22"
+   },
+   "forms21to40": {
+    "onPlay": "Shield every ally + Guardian (H)",
+    "members21": [
+     "Pulverise (G)",
+     "Crack (H, new)"
+    ]
    }
   },
   {
@@ -297,6 +356,15 @@
     "Guardian / Taunt pull shots": "A1 / D12",
     "Armor": "B4",
     "Darkness": "J"
+   },
+   "forms21to40": {
+    "aura": "Fletcher (H)",
+    "perTurn": "On Ready damage (H, J)",
+    "members21": [
+     "Ice Arrow (G)",
+     "Arrow (Flaming) (I)",
+     "Poison Spit (J)"
+    ]
    }
   },
   {
@@ -330,6 +398,15 @@
     "Cure": "C7",
     "Nursing": "Kit",
     "Immunity": "G"
+   },
+   "forms21to40": {
+    "onDeath": "Poisonous / Warning Colours (K)",
+    "perTurn": "decay on action (J)",
+    "members21": [
+     "Wound (G, new)",
+     "Detonate (K)",
+     "Wither (K, new Weaken kind)"
+    ]
    }
   },
   {
@@ -365,6 +442,14 @@
     "Thorns": "A1",
     "a hit wakes a sleeper": "D",
     "Wait 0 units": "A"
+   },
+   "forms21to40": {
+    "onPlay": "Delay (G), Stun (I)",
+    "perTurn": "round start -1 Attack facing (K)",
+    "members21": [
+     "Freeze (G)",
+     "Daunt, Paralysis Powder (H)"
+    ]
    }
   },
   {
@@ -402,6 +487,16 @@
     "early hits": "A",
     "Cleave": "A3",
     "Wound vs Carrion": "G22"
+   },
+   "forms21to40": {
+    "members21": [
+     "Offspring",
+     "Harbinger",
+     "Thanatosis",
+     "Broodmother (G)",
+     "Meiosis",
+     "Progeny (I)"
+    ]
    }
   },
   {
@@ -441,6 +536,13 @@
     "Web": "D10",
     "Illuminate": "D12",
     "Expose": "F19"
+   },
+   "forms21to40": {
+    "combo": "Stealth + Ambush (J)",
+    "members21": [
+     "Darksight, Sonar (Keen Sense kinds, J)",
+     "Invisible, Shade (K)"
+    ]
    }
   },
   {
@@ -467,18 +569,22 @@
    "counters": {
     "Dry": "F19",
     "Flyers": "Kit"
+   },
+   "forms21to40": {
+    "onPlay": "Lightning (I)"
    }
   },
   {
-   "id": "heat",
-   "name": "Heat",
+   "id": "elements",
+   "name": "Elements",
    "kind": "field",
    "run": "F",
    "maps": "17-20",
    "forms": {
     "plain": "Dry / Resistance: Fire",
     "onPlay": null,
-    "onDeath": null
+    "onDeath": null,
+    "conditional": "Frigid (G)"
    },
    "members": {
     "F": [
@@ -486,12 +592,15 @@
      "Resistance: Fire",
      "Fire Bolt on 20-B only"
     ],
+    "G": [
+     "Frigid field (conditional)",
+     "Frostbite",
+     "Resistance: Cold"
+    ],
     "I": [
-     "Arrow (Flaming)",
      "Cinder",
      "Burn",
-     "Fireball",
-     "Arson"
+     "Fireball"
     ],
     "K": [
      "Chilli"
@@ -499,8 +608,10 @@
    },
    "counters": {
     "Tide / Wet": "E",
-    "Resistance: Fire": "F20"
-   }
+    "Resistance: Fire": "F20",
+    "fire thaws cold": "I"
+   },
+   "forms21to40": {}
   },
   {
    "id": "tokens",
@@ -533,65 +644,17 @@
     "Sturdy": "G",
     "Cure": "C7",
     "Guardian": "A1"
-   }
-  },
-  {
-   "id": "cold",
-   "name": "Cold",
-   "kind": "field",
-   "run": "G",
-   "maps": "21-24",
-   "forms": {
-    "plain": "Frigid / Ice Arrow",
-    "onPlay": null,
-    "onDeath": null
    },
-   "members": {
-    "G": [
-     "Frigid field",
-     "Ice Arrow",
-     "Freeze",
-     "Frostbite",
-     "Resistance: Cold"
-    ],
-    "I": [
-     "Avalanche (boss)"
+   "forms21to40": {
+    "members21": [
+     "Rend",
+     "Enfeeble",
+     "Harden",
+     "Embolden",
+     "Mighty",
+     "Sturdy (G)",
+     "Feeble (K)"
     ]
-   },
-   "counters": {
-    "Resistance: Cold": "G",
-    "fire": "H28"
-   }
-  },
-  {
-   "id": "forge",
-   "name": "Forge",
-   "kind": "resource",
-   "run": "I",
-   "maps": "29-32",
-   "forms": {
-    "plain": "Stone / Metal",
-    "onPlay": null,
-    "onDeath": null
-   },
-   "members": {
-    "G": [
-     "Pulverise"
-    ],
-    "I": [
-     "Stone",
-     "Metal",
-     "Forged Blade",
-     "Armourer"
-    ],
-    "J": [
-     "Heavy Metal",
-     "Puncture"
-    ]
-   },
-   "counters": {
-    "Sunder / Dismantle": "I",
-    "Plunder": "A2"
    }
   },
   {
@@ -619,7 +682,9 @@
     "kill the Stem first": "I",
     "x2 tokens": "G",
     "Wither (new)": "K38"
-   }
+   },
+   "forms21to40": {},
+   "newFamily": true
   },
   {
    "id": "fossils",
@@ -641,32 +706,9 @@
    },
    "counters": {
     "exile the graveyard (Remember's rule, exileGrave)": "H28"
-   }
-  },
-  {
-   "id": "jungle",
-   "name": "Jungle oddities",
-   "kind": "keyword",
-   "run": "K",
-   "maps": "37-40",
-   "forms": {
-    "plain": "per skill",
-    "onPlay": null,
-    "onDeath": null
    },
-   "members": {
-    "K": [
-     "Boomerang",
-     "Durian",
-     "Meld",
-     "Rage",
-     "Chained",
-     "Mimic"
-    ]
-   },
-   "counters": {
-    "per skill": "K"
-   }
+   "forms21to40": {},
+   "newFamily": true
   }
  ],
  "newSkills": [
@@ -691,17 +733,6 @@
    "counter": "Armor (untouched), Thorns, Stealth",
    "fills": "Shield strip",
    "build": "new on-hit rider"
-  },
-  {
-   "id": "gnaw",
-   "name": "Gnaw N",
-   "run": "J",
-   "map": 35,
-   "carrier": "a Long Burrow digger",
-   "rule": "While Ready: the enemy unit facing it makes N less of each resource each turn (Forestry, Delivery, Foraging, gain triggers).",
-   "counter": "keep makers out of its column; kill it",
-   "fills": "Lumber denial",
-   "build": "new aura"
   },
   {
    "id": "excavate",
@@ -787,7 +818,7 @@
   "mapId": "m4",
   "brings": [
    "Relict (33, Cave Olm)",
-   "Excavate (35, new)",
+   "Excavate (35, Revive kind)",
    "Revive (36, Living-fossil Coelacanth as The Deep Dark's Special)"
   ],
   "after": "Map 40+: the Relic discovery tab (idea Z1)"
@@ -1170,5 +1201,134 @@
   "SKILLDIST1-2",
   "SKILLDIST1-3",
   "SKILLDIST1-4"
+ ],
+ "folded": {
+  "cold": "forms of Shots (Ice Arrow), Hold (Freeze) and Elements (Frigid, Frostbite)",
+  "forge": "Economy tiers (Stone, Metal, Forged Blade), Shell (Pulverise), Guard aura (Armourer)",
+  "jungle": "Strikes (Rage, Boomerang), Hide and seek (Invisible, Shade), Elements (Chilli), Support (Meld)"
+ },
+ "runs21to40": [
+  {
+   "run": "G",
+   "maps": "21-24",
+   "forms": [
+    "Economy onPlay Gain (Cone-cutter Squirrel)",
+    "Hold onPlay Delay (Glacier Yak)",
+    "Tokens plain On Hit + Sturdy (Pinecone Sapper, Woodland Caribou)",
+    "Strikes conditional Lone Wolf, Momentum (Taiga Lynx, Snow Ermine)",
+    "Growth Offspring (Ringed Seal, Polar Bear)",
+    "Elements conditional Frigid",
+    "Shots Ice Arrow (Icefletch Fox)",
+    "Ticks Wound"
+   ],
+   "combos": [
+    "Bleed + Wound on one wolf",
+    "onPlay Delay + Nocturnal (COMBO2 #15)",
+    "Harden beside a Guardian / Taunt (COMBO2 #9)"
+   ]
+  },
+  {
+   "run": "H",
+   "maps": "25-28",
+   "forms": [
+    "Hold Daunt, Paralysis Powder (Golden Eagle, Nightshade Moth)",
+    "Shots aura Fletcher, perTurn On Ready 4 (Eagle-Owl Quartermaster, Great Horned Owl)",
+    "Support allyTargeted On Ally Played Grant Swift (Bar-headed Goose Leader)",
+    "Shell onPlay Shield every ally + Guardian (Alpine Marmot)",
+    "Shell Crack (Stonedrop Vulture)",
+    "Economy onPitch Gain (Chipmunk Hoarder)",
+    "Guard Anchor"
+   ],
+   "combos": [
+    "Paralysis Powder + Backstab (COMBO2 #16)",
+    "Fletcher + archers",
+    "Grant Swift + Pounce cards",
+    "Inspiring + Twin Strike (COMBO2 #4)"
+   ]
+  },
+  {
+   "run": "I",
+   "maps": "29-32",
+   "forms": [
+    "Economy Stone / Metal, perTurn Forged Blade, Arson",
+    "Guard aura Armourer (Anvilwhisker Otter)",
+    "Hold onPlay Stun (Ash Cloud Condor)",
+    "Strikes Twin Strike + Recoil (Berserker Boar)",
+    "Elements Cinder, Arrow (Flaming)",
+    "Tokens onPlay Rend",
+    "Support onDeath heal beside",
+    "Evomax (Map 30)"
+   ],
+   "combos": [
+    "Twin Strike + Recoil (COMBO2 #10)",
+    "Stem behind a Guardian / Shield",
+    "Armourer + cheap Swarm plays",
+    "Arson + Plunder"
+   ]
+  },
+  {
+   "run": "J",
+   "maps": "33-36",
+   "forms": [
+    "Hide and seek Darksight, Sonar (Cave Olm, Echo Screecher)",
+    "Shots perTurn On Ready 3 (Echo Matriarch), Poison Spit (Spitting Spider)",
+    "Strikes onDeath 2 fire beside (Sulfur Cinder Moth)",
+    "Hide and seek Stealth + Ambush (Subterraneaner)",
+    "Support Leech (bats)",
+    "Economy Delivery {Metal} (Ore-Smelter Mole)",
+    "Fossils (Map 33)"
+   ],
+   "combos": [
+    "Darkness + Darksight shooters",
+    "Excavate / Revive + onDeath cards",
+    "Leech + Bleed (COMBO2 #8)",
+    "Stealth + Ambush"
+   ]
+  },
+  {
+   "run": "K",
+   "maps": "37-40",
+   "forms": [
+    "Ticks onDeath Poisonous / Warning Colours, Venomous 3 (Poison Dart Frog), Wither",
+    "Tokens Feeble (Slow Loris), onDeath Rend around",
+    "Hide and seek Invisible, Shade",
+    "Clock conditional Sun-shy",
+    "Strikes conditional Rage, Boomerang",
+    "Hold perTurn round start -1 Attack (Rafflesia)",
+    "Support perTurn +2 Health (Old-Growth Tortoise)"
+   ],
+   "combos": [
+    "Venomous + Detonate",
+    "perTurn grow + Guardian / Shield (COMBO2 #3)",
+    "Invisible + Exploit / Backstab (COMBO2 #7)",
+    "Warning Colours + Taunt"
+   ]
+  }
+ ],
+ "droppedNewSkills": [
+  {
+   "id": "gnaw",
+   "why": "built Plunder {Lumber} (Map 2) and Arson (Volcano) already fill the Lumber gap"
+  }
+ ],
+ "heldReturn21to40": [
+  "Leech",
+  "Stampede",
+  "Ambush",
+  "Bulldoze",
+  "Rampart",
+  "Bulwark",
+  "Thanatosis",
+  "Offspring",
+  "Harbinger",
+  "Meiosis",
+  "Progeny",
+  "Corrode",
+  "Mighty",
+  "Sturdy",
+  "Repair",
+  "Trident",
+  "Smoke Bomb",
+  "Ghost"
  ]
 }
