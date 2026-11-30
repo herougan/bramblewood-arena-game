@@ -4,39 +4,39 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**MAPORDER1-1. The new Maps 0-20 order** · Decide · Content · asked 2026-11-30
-- Six runs: fields 0-3, coast and cliffs 4-7, river and swamp 8-10, old woods 11-14 (pines frigid), ocean 15-17, savanna and desert 18-20 (hot). Ice, volcano and the world boss move to Maps 21-26.
-  - a) This order
-  - b) Keep Maps 0-7 as they are; reorder only 8-20
-  - c) Retheme only, no reorder (MAPTHEME1-1)
+**CARDMAP1-1. The card map for Maps 0-40** · Decide · Content · asked 2026-11-30
+- Lists travel with their maps, then each map is cut or filled to your own-card counts (THEME6-1): 320 own cards on Maps 0-40; the new Deep Jungle is 9 short. Applying it rewrites the map lists, packs and road decks, then a road re-measure.
+  - a) Apply it (MAPORDER1-D)
+  - b) Maps 0-20 now, 21-40 later
+  - c) I re-pick in the Map cards editor
 - **Default:** a
 
-**MAPORDER1-2. Where the extra maps come from** · Decide · Content · asked 2026-11-30
-- Three ice and fire maps leave 0-20. Fill the gaps by promoting the side maps Clovermead (2), Lilypad Reach (8) and The Pale Desert (20). The Ice Hollow becomes main Map 22: the icy cavern.
-  - a) Promote these four
-  - b) Build new maps; side maps stay
-  - c) Promote three; build a new icy cavern
+**CARDMAP1-2. Too-early Rares from the Long Grass** · Decide · Balance · asked 2026-11-30
+- The Long Grass is now Map 3, so its Rares break the rarity floor. Moved by species: Mallard Marauder to Lilypad Reach, Fawn Scout to the Briar Maze, Stoat Cutthroat to the Old Bramble, Adder Ambusher to Frostfen, cheetah and rhino to the Savanna.
+  - a) Move as proposed
+  - b) Re-rank them Uncommon, keep them on Map 3
+  - c) Keep them on Map 3 as exceptions
 - **Default:** a
 
-**MAPORDER1-3. Do card lists travel with their map?** · Decide · Balance · asked 2026-11-30
-- 184 cards change obtain map; Long Grass drops 15 to 3 with 8 Rares too early. Recommended: lists travel, too-early Rares get re-ranked or swapped for same-biome cards, stats refit to the new map (cards you set are only flagged).
-  - a) Lists travel, then fit
-  - b) Re-divide lists per slot
-  - c) Themes move, lists stay
+**CARDMAP1-3. Counters back into Maps 0-20** · Decide · Cards · asked 2026-11-30
+- The cave, cold and tundra maps took Web, Keen Sense, Illuminate, Reach and Sturdy past Map 20. Moved in: Quarry Mole (3), Trident Caiman (8), Gallery Orb-Weaver (10), Glow-worm (12), Ironback Gorilla (18); Tide Pool Crab gives Map 4 its missing Shield.
+  - a) All six
+  - b) Only the Flying and Stealth answers (Web, Reach, Illuminate)
+  - c) None
 - **Default:** a
 
-**MAPORDER1-4. The 25 cards that leave Maps 0-20** · Decide · Content · asked 2026-11-30
-- They are listed only on ice and volcano maps. Seven are not ice or fire animals (berserker-boar, carrion-beetle, honey-badger-fury, obsidian-scorpion, ossuary-lammergeier, pack-mule, quillback-elder) and could join the savanna, desert or woods lists.
-  - a) Carry those seven; the rest become Map 21+ cards
-  - b) All 25 go to 21+
-  - c) Carry all 25
+**CARDMAP1-4. Skills first met past Map 20** · Decide · Skills · asked 2026-11-30
+- Your rule: Maps 21-40 use skills learnt by Map 20. The lists that moved past 20 bring 42 later families (Darksight, Paralysis Powder, Armourer, Undead, the Deep Jungle's Invisible and Shade). Moving them all would empty those maps.
+  - a) Allow them as each run's deepening
+  - b) Move the Darksight and Paralysis Powder carriers into Maps 0-20
+  - c) Move every such card to Maps 41+
 - **Default:** a
 
-**MAPORDER1-5. Map 20's finale and the Babel Spire** · Decide · Content · asked 2026-11-30
-- The Pale Desert's Quicksand Queen becomes the act's final boss with the lair flair. The Caldera Wyrm and the Deep Troll King move with the Sundered Peak (Map 26). The Babel Spire is a tower, not volcanic.
-  - a) Spire opens after Map 20
-  - b) Spire moves with the Peak
-  - c) Build a new Map 20 boss fight too
+**CARDMAP1-5. New cards for the gaps** · Decide · Cards · asked 2026-11-30
+- Nine Deep Jungle slots (Maps 39-40), Dogfighter on Gannet Cliffs (Great Skua, SKILLS3-4) and a Momentum hunter for Maps 17-20 need cards or data edits. NEWCARDS2's Hooded Pitohui fits the Deep Jungle.
+  - a) Design them next (proposal first)
+  - b) Fill Maps 39-40 with carried cards only
+  - c) Later
 - **Default:** a
 
 **COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30
@@ -388,6 +388,46 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**MAPORDER1-1. The new Maps 0-20 order** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- Six runs: fields 0-3, coast and cliffs 4-7, river and swamp 8-10, old woods 11-14 (pines frigid), ocean 15-17, savanna and desert 18-20 (hot). Ice, volcano and the world boss move to Maps 21-26.
+  - a) This order
+  - b) Keep Maps 0-7 as they are; reorder only 8-20
+  - c) Retheme only, no reorder (MAPTHEME1-1)
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 20:40: "OK. passed." on the 0-50 plan (MAPORDER2 in docs/design/maporder1-2026-11-30.md), which replaces this question's layout.
+
+**MAPORDER1-2. Where the extra maps come from** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- Three ice and fire maps leave 0-20. Fill the gaps by promoting the side maps Clovermead (2), Lilypad Reach (8) and The Pale Desert (20). The Ice Hollow becomes main Map 22: the icy cavern.
+  - a) Promote these four
+  - b) Build new maps; side maps stay
+  - c) Promote three; build a new icy cavern
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 20:40: "OK. passed." on the 0-50 plan (MAPORDER2 in docs/design/maporder1-2026-11-30.md), which replaces this question's layout.
+
+**MAPORDER1-3. Do card lists travel with their map?** · Decide · Balance · asked 2026-11-30 · decided 2026-11-30
+- 184 cards change obtain map; Long Grass drops 15 to 3 with 8 Rares too early. Recommended: lists travel, too-early Rares get re-ranked or swapped for same-biome cards, stats refit to the new map (cards you set are only flagged).
+  - a) Lists travel, then fit
+  - b) Re-divide lists per slot
+  - c) Themes move, lists stay
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 20:40: "OK. passed." on the 0-50 plan (MAPORDER2 in docs/design/maporder1-2026-11-30.md), which replaces this question's layout.
+
+**MAPORDER1-4. The 25 cards that leave Maps 0-20** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- They are listed only on ice and volcano maps. Seven are not ice or fire animals (berserker-boar, carrion-beetle, honey-badger-fury, obsidian-scorpion, ossuary-lammergeier, pack-mule, quillback-elder) and could join the savanna, desert or woods lists.
+  - a) Carry those seven; the rest become Map 21+ cards
+  - b) All 25 go to 21+
+  - c) Carry all 25
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 20:40: "OK. passed." on the 0-50 plan (MAPORDER2 in docs/design/maporder1-2026-11-30.md), which replaces this question's layout.
+
+**MAPORDER1-5. Map 20's finale and the Babel Spire** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
+- The Pale Desert's Quicksand Queen becomes the act's final boss with the lair flair. The Caldera Wyrm and the Deep Troll King move with the Sundered Peak (Map 26). The Babel Spire is a tower, not volcanic.
+  - a) Spire opens after Map 20
+  - b) Spire moves with the Peak
+  - c) Build a new Map 20 boss fight too
+- **Default:** a
+- **Outcome:** Your own words 2026-11-30 20:40: "OK. passed." on the 0-50 plan (MAPORDER2 in docs/design/maporder1-2026-11-30.md), which replaces this question's layout.
 
 **MAPTHEME1-1. Biomes on Maps 0-20** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
 - Maps 0-20 already cover the basic biomes in roughly your tiers (plains 0/12/15, river-ish 4, redwoods 13, ocean 9-10, desert 18). Only the ends feel too extreme: frozen tundra 16-17, volcanic ash 19-20. Retheming them as frigid and hot changes names, art and fields only, not map order or lists.
