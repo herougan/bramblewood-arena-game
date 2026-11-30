@@ -7202,9 +7202,9 @@
       "crimson-wing-recruit": 1,
       "crocodile-ambusher": 1,
       "fleetfootd": 1,
+      "greyplume-fledgling": 1,
       "harvest-mouse": 1,
       "honey-bee": 1,
-      "kittiwake-flock": 1,
       "limpet-clinger": 1,
       "otter-kit": 1,
       "otter-netmender": 1,
@@ -7263,7 +7263,7 @@
        1
       ],
       [
-       "kittiwake-flock",
+       "greyplume-fledgling",
        1,
        1
       ],
@@ -15475,7 +15475,6 @@
       "alligator-gar": 1,
       "barrow-leech-bat": 1,
       "burrow-rabbit": 1,
-      "cinder-gecko": 1,
       "clap-net-trapper": 1,
       "conch-herald": 1,
       "crimson-wing-duelist-cadet": 1,
@@ -15490,7 +15489,8 @@
       "otter-riverguard": 1,
       "pond-trout": 1,
       "raccoon-nightcrew": 1,
-      "trash-panda-trickster": 1
+      "trash-panda-trickster": 1,
+      "water-shrew": 1
      },
      "parts": [
       [
@@ -15514,7 +15514,7 @@
        1
       ],
       [
-       "cinder-gecko",
+       "water-shrew",
        1,
        1
       ],
@@ -17565,11 +17565,11 @@
      "counts": {
       "blind-cave-fish": 1,
       "conch-herald": 1,
-      "mangrove-mudskipper": 1,
       "otter-ferryman": 1,
       "phoenix-mushrooms": 1,
       "puddle-skimmer": 2,
       "riverside-peddler": 1,
+      "rock-pool-starfish": 1,
       "shoal-shark": 1,
       "soldier-ant": 4,
       "tunnel-ant": 3,
@@ -17587,7 +17587,7 @@
        1
       ],
       [
-       "mangrove-mudskipper",
+       "rock-pool-starfish",
        1,
        1
       ],
@@ -30441,6 +30441,7 @@
       "dormouse": 1,
       "grizzly-vanguard": 1,
       "lantern-bearer": 1,
+      "mangrove-mudskipper": 1,
       "marula-elephant": 1,
       "moon-jelly": 1,
       "nightshade-moth": 1,
@@ -30451,7 +30452,6 @@
       "raccoon-nightcrew": 1,
       "siege-rhino": 1,
       "slow-worm": 1,
-      "snowshoe-hare": 1,
       "sparrow-chick": 1
      },
      "parts": [
@@ -30546,7 +30546,7 @@
        3
       ],
       [
-       "snowshoe-hare",
+       "mangrove-mudskipper",
        1,
        3
       ],
@@ -32434,12 +32434,12 @@
      "title": "Otter Centurion Swarm III",
      "counts": {
       "alpine-marmot": 1,
+      "ant-scout": 1,
       "birdlime-dauber": 1,
       "duckling": 1,
       "frillneck-duelist": 1,
       "guppy": 1,
       "hedgehog-scout": 1,
-      "lemming-swarm": 1,
       "magma-salamander": 1,
       "mallard-marauder": 1,
       "obsidian-scorpion": 1,
@@ -32484,7 +32484,7 @@
        4
       ],
       [
-       "lemming-swarm",
+       "ant-scout",
        1,
        4
       ],
@@ -39647,7 +39647,7 @@
       "ibex-rockcaller": 1,
       "jaguar-stalker": 1,
       "old-sturgeon": 1,
-      "pack-mule": 1,
+      "pika-hoarder": 1,
       "quillguard": 1,
       "rivergate-drummer": 1,
       "riverstone-slinger": 1,
@@ -39714,7 +39714,7 @@
        4
       ],
       [
-       "pack-mule",
+       "pika-hoarder",
        1,
        4
       ],
@@ -41124,13 +41124,13 @@
       "adder-ambusher": 1,
       "bee-drone": 1,
       "birdlime-dauber": 1,
-      "brimstone-hound": 1,
       "cobalt-talon-skirmisher": 1,
       "crimson-wing-recruit": 1,
       "eagle-owl-quartermaster": 1,
       "feral-tomcat": 1,
       "garden-snail": 1,
       "honey-badger-fury": 1,
+      "leopard-slug": 1,
       "meadow-rabbit": 1,
       "obsidian-scorpion": 1,
       "octopus-tactician": 1,
@@ -41163,7 +41163,7 @@
        4
       ],
       [
-       "brimstone-hound",
+       "leopard-slug",
        1,
        4
       ],
