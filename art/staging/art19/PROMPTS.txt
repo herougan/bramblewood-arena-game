@@ -1,0 +1,5 @@
+Prefix: Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent,
+nest: game map icon, a woven twig nest with three speckled eggs on a cliff ledge, one bright accent of warm straw, small ground tile under it, centred, slight low angle, simple soft backdrop, a full scenic background filling the whole frame, no text  (variant 1 of 4)
+market: ... a striped awning market stall with fruit baskets and a hanging scale, one bright accent of red and cream stripes ... (variant 1)
+dungeon: ... a dark cave mouth in a rock face with a hanging chain lantern and a wooden stair, one bright accent of teal glow ... (variant 2)
+forge: Pokemon-style pixel art game icon of a small blacksmith forge: a stout stone furnace with a glowing orange mouth and a black anvil in front, stone-brick wall behind, one bright ember accent, dark outlines, rich readable palette, a full scenic background filling the whole frame, no text (variant 1)
