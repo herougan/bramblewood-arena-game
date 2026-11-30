@@ -1,3 +1,4 @@
+-- 2026-12-01 (MAPORDER1-A): SUPERSEDED by supabase/proposed/maporder1a-clear-2026-12-01.sql (these picks edits are folded into canonical/map-picks.json; that file clears the rows). Do not run both.
 -- MAPEXEC1 (2026-11-25, owner 00:22): the same changes as canonical/map-pools.json, on the owner's Yes / No picks rows. NOT RUN: wait for "apply it".
 -- Idempotent: each statement takes the card out of yes and no, then puts it on the side named. Order inside a row follows the list below; read back with the SELECT at the end.
 BEGIN;

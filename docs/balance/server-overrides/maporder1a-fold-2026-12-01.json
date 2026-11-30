@@ -1,0 +1,2066 @@
+{
+ "about": "MAPORDER1-A fold record (tools/maporder1a_fold_2026_12_01.js). Input: docs/balance/server-overrides/map-cfg-dump-2026-12-01.json.",
+ "layout": {
+  "m1": {
+   "row": "2026-10-14 15:28:08.702+00",
+   "keys": 10
+  },
+  "m10": {
+   "row": "2026-10-13 14:36:42.899+00",
+   "keys": 14
+  },
+  "m11": {
+   "row": "2026-11-04 14:35:07.506759+00",
+   "keys": 15
+  },
+  "m2": {
+   "row": "2026-10-13 13:43:50.981+00",
+   "keys": 9
+  },
+  "m21": {
+   "row": "2026-10-14 08:31:33.559+00",
+   "keys": 8
+  },
+  "m22": {
+   "row": "2026-10-17 15:13:54.135+00",
+   "keys": 8
+  },
+  "m3": {
+   "row": "2026-10-13 14:50:50.322+00",
+   "keys": 11
+  },
+  "m4": {
+   "row": "2026-10-13 14:23:27.904+00",
+   "keys": 13
+  },
+  "m5": {
+   "row": "2026-10-13 14:40:57.499+00",
+   "keys": 12
+  },
+  "m6": {
+   "row": "2026-10-13 14:47:23.236+00",
+   "keys": 11
+  },
+  "m7": {
+   "row": "2026-11-04 14:35:07.506759+00",
+   "keys": 12
+  },
+  "m8": {
+   "row": "2026-10-13 14:03:07.248+00",
+   "keys": 10
+  },
+  "m9": {
+   "row": "2026-10-13 14:53:06.64+00",
+   "keys": 11
+  },
+  "mb": {
+   "row": "2026-10-13 13:29:52.033+00",
+   "keys": 11
+  },
+  "mc": {
+   "row": "2026-10-18 01:54:02.611+00",
+   "keys": 8
+  },
+  "md": {
+   "row": "2026-10-13 14:48:54.738+00",
+   "keys": 7
+  },
+  "me": {
+   "row": "2026-11-04 14:35:07.506759+00",
+   "keys": 8
+  },
+  "mf": {
+   "row": "2026-10-13 13:27:20.347+00",
+   "keys": 9
+  },
+  "mg": {
+   "row": "2026-10-13 13:38:29.827+00",
+   "keys": 7
+  },
+  "mh": {
+   "row": "2026-10-13 14:19:06.124+00",
+   "keys": 8
+  },
+  "mj": {
+   "row": "2026-10-13 14:32:43.531+00",
+   "keys": 6
+  },
+  "mk": {
+   "row": "2026-10-13 14:25:58.252+00",
+   "keys": 8
+  },
+  "ml": {
+   "row": "2026-10-13 14:44:08.384+00",
+   "keys": 7
+  },
+  "mm": {
+   "row": "2026-10-13 13:55:15.792+00",
+   "keys": 51
+  },
+  "mn": {
+   "row": "2026-10-13 14:25:34.836+00",
+   "keys": 5
+  },
+  "mp": {
+   "row": "2026-10-14 08:30:11.775+00",
+   "keys": 8
+  },
+  "mpd": {
+   "row": "2026-11-04 14:35:07.506759+00",
+   "keys": 9
+  },
+  "mr": {
+   "row": "2026-10-13 14:39:22.367+00",
+   "keys": 11
+  },
+  "ms": {
+   "row": "2026-10-18 01:53:14.152+00",
+   "keys": 5
+  },
+  "mt": {
+   "row": "2026-10-13 14:46:05.852+00",
+   "keys": 8
+  },
+  "mtut": {
+   "row": "2026-10-14 08:28:25.791+00",
+   "keys": 1
+  },
+  "mu": {
+   "row": "2026-10-13 14:00:50.837+00",
+   "keys": 8
+  },
+  "mv": {
+   "row": "2026-10-13 14:36:00.032+00",
+   "keys": 5
+  },
+  "mw": {
+   "row": "2026-10-13 13:48:30.685+00",
+   "keys": 12
+  },
+  "my": {
+   "row": "2026-10-13 14:42:34.383+00",
+   "keys": 6
+  },
+  "mz": {
+   "row": "2026-10-13 14:01:39.752+00",
+   "keys": 6
+  },
+  "tw": {
+   "row": "2026-10-17 15:36:56.529+00",
+   "keys": 51
+  }
+ },
+ "nodes": {
+  "m1": {
+   "row": "2026-10-21 07:51:07.391868+00",
+   "deleted": true,
+   "folded": [],
+   "kept": [],
+   "note": "tombstone (cleared 10-19 / 10-21): nothing to fold"
+  },
+  "m11": {
+   "row": "2026-10-13 14:55:32.841+00",
+   "deleted": false,
+   "folded": [
+    "20-5 requires [\"20-4\"] (same)",
+    "20-6 requires [\"20-5\",\"20-4\"] (same)",
+    "20-7 requires [\"20-6\",\"20-5\"] (same)",
+    "20-9 requires [\"20-8\",\"20-7\"] (same)",
+    "20-10 requires [\"20-9\",\"20-8\"] (same)",
+    "20-4 requires [\"20-2\",\"20-3\"] (same)"
+   ],
+   "kept": []
+  },
+  "m2": {
+   "row": "2026-10-21 16:01:39.124+00",
+   "deleted": false,
+   "folded": [
+    "4-5 ender (already in the file)",
+    "m2-c1 \"Oxbow\" added (appended to the map's nodes, as the game appends it)"
+   ],
+   "kept": [
+    "4-2 deck: the file's (road re-tunes 11-02 .. 11-19 (last: c3a6e96e9 2026-11-19))",
+    "4-5 deck: the file's (road re-tunes 11-02 .. 11-19 (last: 465708c2d 2026-11-19))",
+    "4-5 kind elite: the road rule sets the ender's kind at load (applyRoadKinds), with or without the row"
+   ]
+  },
+  "m3": {
+   "row": "2026-10-17 12:37:26.64+00",
+   "deleted": false,
+   "folded": [
+    "19-3 requires [\"19-J\",\"19-2\"] (same)",
+    "m3-c1 \"Ashen X\" added (appended to the map's nodes, as the game appends it)"
+   ],
+   "kept": []
+  },
+  "m4": {
+   "row": "2026-10-18 01:42:09.883+00",
+   "deleted": false,
+   "folded": [
+    "8-6 requires [\"8-4\",\"8-5\"] (same)",
+    "8-H requires [] (hidden skirmish entry)"
+   ],
+   "kept": []
+  },
+  "m7": {
+   "row": "2026-10-13 14:28:34.536+00",
+   "deleted": false,
+   "folded": [],
+   "kept": [],
+   "note": "empty edit set: nothing to fold"
+  },
+  "m8": {
+   "row": "2026-10-13 13:49:24.987+00",
+   "deleted": false,
+   "folded": [
+    "6-6 requires [\"6-5\",\"6-3\"] (same)"
+   ],
+   "kept": []
+  },
+  "m9": {
+   "row": "2026-10-13 14:53:18.341+00",
+   "deleted": false,
+   "folded": [
+    "19-A-4 requires [\"19-A-3\"] (same)",
+    "19-A-7 requires [\"19-A-6\"] (same)"
+   ],
+   "kept": []
+  },
+  "mb": {
+   "row": "2026-10-21 07:51:07.391868+00",
+   "deleted": true,
+   "folded": [],
+   "kept": [],
+   "note": "tombstone (cleared 10-19 / 10-21): nothing to fold"
+  },
+  "mc": {
+   "row": "2026-10-13 13:40:38.762+00",
+   "deleted": false,
+   "folded": [
+    "3-2 requires [\"3-3\"] (same)",
+    "3-4 requires [\"3-3\"] (same)",
+    "3-6 requires [\"3-2\"] (same)",
+    "3-7 requires [\"3-6\",\"3-5\"] (same)"
+   ],
+   "kept": []
+  },
+  "mf": {
+   "row": "2026-10-21 07:51:07.391868+00",
+   "deleted": true,
+   "folded": [],
+   "kept": [],
+   "note": "tombstone (cleared 10-19 / 10-21): nothing to fold"
+  },
+  "mg": {
+   "row": "2026-10-13 13:38:57.866+00",
+   "deleted": false,
+   "folded": [
+    "2-B-3 requires [\"2-B-2\"] (same)",
+    "2-B-4 requires [\"2-B-3\"] (same)",
+    "mg-c1 \"Bubble Beast\" added (appended to the map's nodes, as the game appends it)",
+    "mg-c2 \"Grotto\" added (appended to the map's nodes, as the game appends it)"
+   ],
+   "kept": []
+  },
+  "mh": {
+   "row": "2026-10-13 14:17:41.292+00",
+   "deleted": false,
+   "folded": [
+    "12-3 requires [\"12-2\"] (same)",
+    "12-4 requires [\"12-3\"] (same)",
+    "12-6 requires [\"12-5\"] (same)",
+    "12-7 requires [\"12-6\"] (same)"
+   ],
+   "kept": []
+  },
+  "ml": {
+   "row": "2026-10-13 14:43:47.835+00",
+   "deleted": false,
+   "folded": [
+    "15-3 requires [\"15-2\"] (same)",
+    "15-4 requires [\"15-3\"] (same)",
+    "15-6 requires [\"15-5\"] (same)",
+    "15-7 requires [\"15-6\"] (same)"
+   ],
+   "kept": []
+  },
+  "mr": {
+   "row": "2026-10-13 14:38:21.249+00",
+   "deleted": false,
+   "folded": [
+    "13-3 requires [\"13-2\"] (same)",
+    "13-4 requires [\"13-3\"] (same)",
+    "13-5 requires [\"13-3\"] (same)",
+    "13-6 requires [\"13-4\",\"13-5\"] (same)",
+    "13-7 requires [\"13-6\"] (same)"
+   ],
+   "kept": []
+  },
+  "mt": {
+   "row": "2026-10-13 14:45:26.043+00",
+   "deleted": false,
+   "folded": [
+    "16-3 requires [\"16-2\"] (same)",
+    "16-4 requires [\"16-3\"] (same)",
+    "16-6 requires [\"16-5\"] (same)",
+    "16-7 requires [\"16-6\"] (same)"
+   ],
+   "kept": []
+  },
+  "mtut": {
+   "row": "2026-10-19 12:44:47.237706+00",
+   "deleted": true,
+   "folded": [],
+   "kept": [],
+   "note": "tombstone (cleared 10-19 / 10-21): nothing to fold"
+  },
+  "my": {
+   "row": "2026-10-13 14:41:45.017+00",
+   "deleted": false,
+   "folded": [
+    "14-A-3 requires [\"14-A-2\"] (same)",
+    "14-A-4 requires [\"14-A-3\"] (same)"
+   ],
+   "kept": []
+  }
+ },
+ "picks": {
+  "m1": {
+   "row": "2026-11-11 15:20:48.527+00",
+   "side": false,
+   "yes": 17,
+   "no": 0,
+   "changes": []
+  },
+  "m10": {
+   "row": "2026-11-10 16:03:16.27+00",
+   "side": false,
+   "yes": 16,
+   "no": 3,
+   "changes": [
+    {
+     "card": "yeti",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "stonedrop-vulture",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "mountain-hare",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "eyrie-warden",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "apollo-butterfly",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    },
+    {
+     "card": "nightshade-moth",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "m11": {
+   "row": "2026-11-13 02:44:10.412+00",
+   "side": false,
+   "yes": 20,
+   "no": 2,
+   "changes": [
+    {
+     "card": "bombardier-beetle",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "honey-badger-fury",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "fire-salamander",
+     "from": "yes",
+     "to": "no",
+     "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "m2": {
+   "row": "2026-11-10 15:37:02.9+00",
+   "side": false,
+   "yes": 15,
+   "no": 2,
+   "changes": [
+    {
+     "card": "pika-hoarder",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "water-shrew",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "slow-worm",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "lotus-frog",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "m21": {
+   "row": "2026-11-11 16:35:41.288+00",
+   "side": false,
+   "yes": 30,
+   "no": 1,
+   "changes": [
+    {
+     "card": "marsh-mallow-hare",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "newt-doctor",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "stonedrop-vulture",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "mountain-hare",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "clownfish-scout",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "archerfish",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: BOLT2 (partial) 2026-11-17 b458a48a0"
+    },
+    {
+     "card": "bar-headed-goose-leader",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+    },
+    {
+     "card": "strangler-fig-sapling",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+    },
+    {
+     "card": "pearl-mussel-anchorer",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+    },
+    {
+     "card": "soft-shell-crab-newmoult",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+    },
+    {
+     "card": "pumice-beetle",
+     "from": "yes",
+     "to": "no",
+     "why": "taken off the list after the row: DATAFIX 2026-11-18 f3ab0a7dc"
+    }
+   ]
+  },
+  "m23": {
+   "row": "2026-11-24 16:12:51.03+00",
+   "side": false,
+   "yes": 5,
+   "no": 0,
+   "changes": [
+    {
+     "card": "meerkat-sentry",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "sworn-shieldbearer",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "village-miller",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "taiga-lynx",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "m3": {
+   "row": "2026-11-11 16:28:29.043+00",
+   "side": false,
+   "yes": 16,
+   "no": 4,
+   "changes": [
+    {
+     "card": "honey-badger-fury",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "smoke-raccoon",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "glacier-yak",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "walrus-icebreaker",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "m4": {
+   "row": "2026-11-10 15:53:58.553+00",
+   "side": false,
+   "yes": 14,
+   "no": 2,
+   "changes": [
+    {
+     "card": "cinder-gecko",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "star-nosed-mole",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "rot-swollen-carcass",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "glow-worm",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "m5": {
+   "row": "2026-11-13 02:37:05.627+00",
+   "side": false,
+   "yes": 16,
+   "no": 3,
+   "changes": [
+    {
+     "card": "dust-hyena",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "meerkat-sentry",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "hoopoe-herald",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "spitting-cobra",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "m6": {
+   "row": "2026-11-13 02:37:49.2+00",
+   "side": false,
+   "yes": 16,
+   "no": 3,
+   "changes": [
+    {
+     "card": "glacier-yak",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "walrus-icebreaker",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "taiga-lynx",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "m7": {
+   "row": "2026-11-10 15:58:40.22+00",
+   "side": false,
+   "yes": 14,
+   "no": 2,
+   "changes": [
+    {
+     "card": "clownfish-scout",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "pincushion-urchin",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "fiddler-crab-swarm",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: DATAFIX 2026-11-18 f3ab0a7dc"
+    }
+   ]
+  },
+  "m8": {
+   "row": "2026-11-23 15:30:26.649+00",
+   "side": false,
+   "yes": 14,
+   "no": 3,
+   "changes": [
+    {
+     "card": "water-shrew",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "swamp-alligator",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "camouflage-frog",
+     "from": "unflagged",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "newt-doctor",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "m9": {
+   "row": "2026-11-13 02:48:36.229+00",
+   "side": true,
+   "yes": 11,
+   "no": 0,
+   "changes": []
+  },
+  "mb": {
+   "row": "2026-11-23 15:03:46.407+00",
+   "side": false,
+   "yes": 16,
+   "no": 2,
+   "changes": [
+    {
+     "card": "puddle-skimmer",
+     "from": "unflagged",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "anvil-thrush",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "pincushion-urchin",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "mc": {
+   "row": "2026-11-18 15:47:13.174+00",
+   "side": false,
+   "yes": 15,
+   "no": 1,
+   "changes": [
+    {
+     "card": "pika-hoarder",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "md": {
+   "row": "2026-11-13 02:38:35.841+00",
+   "side": false,
+   "yes": 19,
+   "no": 1,
+   "changes": [
+    {
+     "card": "meerkat-sentry",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "me": {
+   "row": "2026-11-13 03:07:27.263+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mf": {
+   "row": "2026-11-23 15:01:06.679+00",
+   "side": false,
+   "yes": 17,
+   "no": 1,
+   "changes": [
+    {
+     "card": "puddle-skimmer",
+     "from": "unflagged",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "mg": {
+   "row": "2026-11-13 03:00:46.242+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mh": {
+   "row": "2026-11-13 02:23:24.702+00",
+   "side": false,
+   "yes": 16,
+   "no": 2,
+   "changes": [
+    {
+     "card": "bison-bulldozer",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "mountain-hare",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "eyrie-warden",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "mi": {
+   "row": "2026-11-13 02:50:37.372+00",
+   "side": true,
+   "yes": 12,
+   "no": 0,
+   "changes": []
+  },
+  "mj": {
+   "row": "2026-11-13 03:02:34.193+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mk": {
+   "row": "2026-11-24 16:13:06.146+00",
+   "side": false,
+   "yes": 15,
+   "no": 2,
+   "changes": [
+    {
+     "card": "mangrove-manatee",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "alley-cat",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "ml": {
+   "row": "2026-11-11 16:11:21.493+00",
+   "side": false,
+   "yes": 18,
+   "no": 4,
+   "changes": [
+    {
+     "card": "boreal-elk",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "sworn-shieldbearer",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "village-miller",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "dust-hyena",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "hoopoe-herald",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "adder-ambusher",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    },
+    {
+     "card": "grass-viper",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "mn": {
+   "row": "2026-11-13 03:05:26.851+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mo": {
+   "row": "2026-11-13 02:45:19.246+00",
+   "side": true,
+   "yes": 11,
+   "no": 0,
+   "changes": []
+  },
+  "mp": {
+   "row": "2026-11-13 03:00:18.378+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mpd": {
+   "row": "2026-11-13 03:07:07.111+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mq": {
+   "row": "2026-11-13 03:03:02.54+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mr": {
+   "row": "2026-11-13 02:36:35.809+00",
+   "side": false,
+   "yes": 15,
+   "no": 3,
+   "changes": [
+    {
+     "card": "marsh-mallow-hare",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "slow-worm",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "balloon-archer",
+     "from": "yes",
+     "to": "no",
+     "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "ms": {
+   "row": "2026-11-13 03:04:02.272+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mt": {
+   "row": "2026-11-13 02:37:22.845+00",
+   "side": false,
+   "yes": 16,
+   "no": 3,
+   "changes": [
+    {
+     "card": "mallard-halberdier",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "taiga-lynx",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "sworn-shieldbearer",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "mountain-hare",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    }
+   ]
+  },
+  "mu": {
+   "row": "2026-11-13 02:21:59.623+00",
+   "side": false,
+   "yes": 13,
+   "no": 3,
+   "changes": [
+    {
+     "card": "rot-swollen-carcass",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "camouflage-frog",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "glowworm-cluster",
+     "from": "unflagged",
+     "to": "yes",
+     "why": "put on the list after the row: NOC7 2026-11-22 8d25ec7f5"
+    },
+    {
+     "card": "adder-ambusher",
+     "from": "yes",
+     "to": "no",
+     "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "mv": {
+   "row": "2026-11-13 03:04:31.381+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mw": {
+   "row": "2026-11-10 15:44:17.828+00",
+   "side": false,
+   "yes": 9,
+   "no": 7,
+   "changes": [
+    {
+     "card": "mosquito-cloud",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "alley-cat",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "swamp-alligator",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "cypress-root-lurker",
+     "from": "unflagged",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "marsh-mallow-hare",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "newt-doctor",
+     "from": "yes",
+     "to": "no",
+     "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+    },
+    {
+     "card": "constrictor-coil",
+     "from": "yes",
+     "to": "no",
+     "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+    }
+   ]
+  },
+  "mx": {
+   "row": "2026-11-13 02:57:20.228+00",
+   "side": true,
+   "yes": 12,
+   "no": 0,
+   "changes": []
+  },
+  "my": {
+   "row": "2026-11-13 03:05:42.31+00",
+   "side": true,
+   "yes": 3,
+   "no": 0,
+   "changes": []
+  },
+  "mz": {
+   "row": "2026-11-13 03:02:14.283+00",
+   "side": true,
+   "yes": 4,
+   "no": 0,
+   "changes": []
+  }
+ },
+ "conflicts": [
+  {
+   "kind": "map-nodes",
+   "map": "m2",
+   "node": "4-2",
+   "field": "deck",
+   "row": "2026-10-21 16:01:39.124+00",
+   "wins": "repo",
+   "why": "road re-tunes 11-02 .. 11-19 (last: c3a6e96e9 2026-11-19)"
+  },
+  {
+   "kind": "map-nodes",
+   "map": "m2",
+   "node": "4-5",
+   "field": "deck",
+   "row": "2026-10-21 16:01:39.124+00",
+   "wins": "repo",
+   "why": "road re-tunes 11-02 .. 11-19 (last: 465708c2d 2026-11-19)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m10",
+   "card": "yeti",
+   "row": "2026-11-10 16:03:16.27+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m10",
+   "card": "stonedrop-vulture",
+   "row": "2026-11-10 16:03:16.27+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m10",
+   "card": "mountain-hare",
+   "row": "2026-11-10 16:03:16.27+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m10",
+   "card": "eyrie-warden",
+   "row": "2026-11-10 16:03:16.27+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m10",
+   "card": "apollo-butterfly",
+   "row": "2026-11-10 16:03:16.27+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m10",
+   "card": "nightshade-moth",
+   "row": "2026-11-10 16:03:16.27+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m11",
+   "card": "bombardier-beetle",
+   "row": "2026-11-13 02:44:10.412+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m11",
+   "card": "honey-badger-fury",
+   "row": "2026-11-13 02:44:10.412+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m11",
+   "card": "fire-salamander",
+   "row": "2026-11-13 02:44:10.412+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m2",
+   "card": "pika-hoarder",
+   "row": "2026-11-10 15:37:02.9+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m2",
+   "card": "water-shrew",
+   "row": "2026-11-10 15:37:02.9+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m2",
+   "card": "slow-worm",
+   "row": "2026-11-10 15:37:02.9+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m2",
+   "card": "lotus-frog",
+   "row": "2026-11-10 15:37:02.9+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "marsh-mallow-hare",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "newt-doctor",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "stonedrop-vulture",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "mountain-hare",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "clownfish-scout",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "archerfish",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: BOLT2 (partial) 2026-11-17 b458a48a0"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "bar-headed-goose-leader",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "strangler-fig-sapling",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "pearl-mussel-anchorer",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "soft-shell-crab-newmoult",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: CONTENT13 phase 2 2026-11-17 2250d3829"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m21",
+   "card": "pumice-beetle",
+   "row": "2026-11-11 16:35:41.288+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "taken off the list after the row: DATAFIX 2026-11-18 f3ab0a7dc"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m23",
+   "card": "meerkat-sentry",
+   "row": "2026-11-24 16:12:51.03+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m23",
+   "card": "sworn-shieldbearer",
+   "row": "2026-11-24 16:12:51.03+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m23",
+   "card": "village-miller",
+   "row": "2026-11-24 16:12:51.03+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m23",
+   "card": "taiga-lynx",
+   "row": "2026-11-24 16:12:51.03+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m3",
+   "card": "honey-badger-fury",
+   "row": "2026-11-11 16:28:29.043+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m3",
+   "card": "smoke-raccoon",
+   "row": "2026-11-11 16:28:29.043+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m3",
+   "card": "glacier-yak",
+   "row": "2026-11-11 16:28:29.043+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m3",
+   "card": "walrus-icebreaker",
+   "row": "2026-11-11 16:28:29.043+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m4",
+   "card": "cinder-gecko",
+   "row": "2026-11-10 15:53:58.553+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m4",
+   "card": "star-nosed-mole",
+   "row": "2026-11-10 15:53:58.553+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m4",
+   "card": "rot-swollen-carcass",
+   "row": "2026-11-10 15:53:58.553+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m4",
+   "card": "glow-worm",
+   "row": "2026-11-10 15:53:58.553+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m5",
+   "card": "dust-hyena",
+   "row": "2026-11-13 02:37:05.627+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m5",
+   "card": "meerkat-sentry",
+   "row": "2026-11-13 02:37:05.627+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m5",
+   "card": "hoopoe-herald",
+   "row": "2026-11-13 02:37:05.627+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m5",
+   "card": "spitting-cobra",
+   "row": "2026-11-13 02:37:05.627+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m6",
+   "card": "glacier-yak",
+   "row": "2026-11-13 02:37:49.2+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m6",
+   "card": "walrus-icebreaker",
+   "row": "2026-11-13 02:37:49.2+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m6",
+   "card": "taiga-lynx",
+   "row": "2026-11-13 02:37:49.2+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m7",
+   "card": "clownfish-scout",
+   "row": "2026-11-10 15:58:40.22+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m7",
+   "card": "pincushion-urchin",
+   "row": "2026-11-10 15:58:40.22+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m7",
+   "card": "fiddler-crab-swarm",
+   "row": "2026-11-10 15:58:40.22+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: DATAFIX 2026-11-18 f3ab0a7dc"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m8",
+   "card": "water-shrew",
+   "row": "2026-11-23 15:30:26.649+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m8",
+   "card": "swamp-alligator",
+   "row": "2026-11-23 15:30:26.649+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m8",
+   "card": "camouflage-frog",
+   "row": "2026-11-23 15:30:26.649+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "m8",
+   "card": "newt-doctor",
+   "row": "2026-11-23 15:30:26.649+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mb",
+   "card": "puddle-skimmer",
+   "row": "2026-11-23 15:03:46.407+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mb",
+   "card": "anvil-thrush",
+   "row": "2026-11-23 15:03:46.407+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mb",
+   "card": "pincushion-urchin",
+   "row": "2026-11-23 15:03:46.407+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mc",
+   "card": "pika-hoarder",
+   "row": "2026-11-18 15:47:13.174+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "md",
+   "card": "meerkat-sentry",
+   "row": "2026-11-13 02:38:35.841+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mf",
+   "card": "puddle-skimmer",
+   "row": "2026-11-23 15:01:06.679+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mh",
+   "card": "bison-bulldozer",
+   "row": "2026-11-13 02:23:24.702+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mh",
+   "card": "mountain-hare",
+   "row": "2026-11-13 02:23:24.702+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mh",
+   "card": "eyrie-warden",
+   "row": "2026-11-13 02:23:24.702+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mk",
+   "card": "mangrove-manatee",
+   "row": "2026-11-24 16:13:06.146+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mk",
+   "card": "alley-cat",
+   "row": "2026-11-24 16:13:06.146+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "boreal-elk",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "sworn-shieldbearer",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "village-miller",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "dust-hyena",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "hoopoe-herald",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "adder-ambusher",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "ml",
+   "card": "grass-viper",
+   "row": "2026-11-11 16:11:21.493+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mr",
+   "card": "marsh-mallow-hare",
+   "row": "2026-11-13 02:36:35.809+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mr",
+   "card": "slow-worm",
+   "row": "2026-11-13 02:36:35.809+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mr",
+   "card": "balloon-archer",
+   "row": "2026-11-13 02:36:35.809+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mt",
+   "card": "mallard-halberdier",
+   "row": "2026-11-13 02:37:22.845+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mt",
+   "card": "taiga-lynx",
+   "row": "2026-11-13 02:37:22.845+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mt",
+   "card": "sworn-shieldbearer",
+   "row": "2026-11-13 02:37:22.845+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mt",
+   "card": "mountain-hare",
+   "row": "2026-11-13 02:37:22.845+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mu",
+   "card": "rot-swollen-carcass",
+   "row": "2026-11-13 02:21:59.623+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mu",
+   "card": "camouflage-frog",
+   "row": "2026-11-13 02:21:59.623+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mu",
+   "card": "glowworm-cluster",
+   "row": "2026-11-13 02:21:59.623+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "yes",
+   "why": "put on the list after the row: NOC7 2026-11-22 8d25ec7f5"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mu",
+   "card": "adder-ambusher",
+   "row": "2026-11-13 02:21:59.623+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "mosquito-cloud",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "alley-cat",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "swamp-alligator",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "cypress-root-lurker",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "unflagged",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "marsh-mallow-hare",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "newt-doctor",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "MAPEXEC1 2026-11-25 (its picks SQL)"
+  },
+  {
+   "kind": "map-picks",
+   "map": "mw",
+   "card": "constrictor-coil",
+   "row": "2026-11-10 15:44:17.828+00",
+   "wins": "repo",
+   "from": "yes",
+   "to": "no",
+   "why": "taken off the list after the row: FOLD6 2026-11-17 6f2f072f1"
+  }
+ ],
+ "hand": [
+  {
+   "map": "m2",
+   "key": "m2-c1",
+   "what": "added fight Oxbow",
+   "ok": true
+  },
+  {
+   "map": "m3",
+   "key": "19-3",
+   "what": "jumper 19-J linksAsWritten",
+   "ok": true
+  },
+  {
+   "map": "m3",
+   "key": "m3-c1",
+   "what": "added fight Ashen X",
+   "ok": true
+  },
+  {
+   "map": "m4",
+   "key": "8-H",
+   "what": "HIDDEN_SKIRMISHES requires []",
+   "ok": true
+  },
+  {
+   "map": "mg",
+   "key": "mg-c1",
+   "what": "added fight Bubble Beast",
+   "ok": true
+  },
+  {
+   "map": "mg",
+   "key": "mg-c2",
+   "what": "added fight Grotto",
+   "ok": true
+  },
+  {
+   "map": "mr",
+   "key": "13-5",
+   "what": "jumper 13-J linksAsWritten",
+   "ok": true
+  }
+ ],
+ "summary": {
+  "layout": 37,
+  "nodesFolded": 14,
+  "nodeTombstones": 4,
+  "picks": 38,
+  "conflicts": 88,
+  "pickChanges": 86,
+  "handMissing": []
+ }
+}

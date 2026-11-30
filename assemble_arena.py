@@ -406,6 +406,10 @@ app_src = sub_once(app_src, "__SKILL_COSTS__", json.dumps(json.load(open(SCRATCH
 app_src = sub_once(app_src, "__UPGRADE_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/upgrade-costs.json", encoding="utf-8")), ensure_ascii=False))
 # 2026-10-22 (package MP): which cards belong to which map (canonical/map-pools.json); the admin's live edits (card_overrides __cfg:map-pools:<id>) win over it at load, tools/fold_map_pools.js folds them back
 app_src = sub_once(app_src, "__MAP_POOLS__", json.dumps(json.load(open(SCRATCH + "canonical/map-pools.json", encoding="utf-8")), ensure_ascii=False))
+# 2026-12-01 (package MAPORDER1-A): the published map layouts and the owner's Map cards picks, folded from card_overrides (__cfg:map-layout:* /
+# __cfg:map-picks:*, tools/maporder1a_fold_2026_12_01.js); a live row still wins over them at load (arena_app.js mapLayoutOf, ui37Picks)
+app_src = sub_once(app_src, "__MAP_LAYOUTS__", json.dumps({"maps": json.load(open(SCRATCH + "canonical/map-layouts.json", encoding="utf-8"))["maps"]}, ensure_ascii=False, separators=(",", ":")))
+app_src = sub_once(app_src, "__MAP_PICKS__", json.dumps({"maps": json.load(open(SCRATCH + "canonical/map-picks.json", encoding="utf-8"))["maps"]}, ensure_ascii=False, separators=(",", ":")))
 # 2026-10-28 (package PACK1): the owner's pack extras (canonical/pack-extras.json); a basic pack draws from its maps' lists + these (arena_app.js packIndex)
 app_src = sub_once(app_src, "__PACK_EXTRAS__", json.dumps({k: v for k, v in json.load(open(SCRATCH + "canonical/pack-extras.json", encoding="utf-8")).items() if not k.startswith("_")}, ensure_ascii=False))
 # 2026-11-22 (package PACKSET1): Claude's bonus-card and tutorial suggestions for the Pack Editor's All cards panels (tools/packset1_suggest.js)

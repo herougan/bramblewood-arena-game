@@ -28,6 +28,9 @@ async function browser(){
       window.showToast = ()=>{}; adminModeEnabled = true; const id = 'cypress-root-lurker', out = {};
       const chips = ()=> [...document.querySelectorAll('#ceMapChips .ui52-first-map')].map(x=> x.textContent.replace(/[^\\x00-\\x7f]/g, '').replace(/\\s+/g, ' ').trim());
       const wait = ()=> new Promise(r=> setTimeout(r, 50));
+      // 2026-12-01 (MAPORDER1-A): the build carries the owner's folded picks (canonical/map-picks.json), which hold every map 0-20; the list
+      // mechanics are measured on no picks, as before the fold (the picks part below sets its own)
+      for(const k in ui37Picks) delete ui37Picks[k];
       openCardEditor(id); await wait(); out.before = chips(); out.imgs0 = document.querySelectorAll('#ceMapChips img.emoji').length; const form = document.querySelector('#editorOverlay .modal'); const tag = document.getElementById('fCardId');
       // take the card out of every list (a live edit of each map's list), then put it back into one
       const tops = Object.keys(MAP_POOLS_BASE.maps), saved = JSON.stringify(mapPoolEdits);

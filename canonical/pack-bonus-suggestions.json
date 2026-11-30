@@ -1,5 +1,5 @@
 {
- "_about": "PACKSET1 (2026-11-22): Claude suggestions for the Pack Editor \"All cards\" panels. Regenerate: node tools/packset1_suggest.js. bonus = pack-only cards on no map list, in no fight deck or reward (3 per map, 2 asked); tutorial = per-faction starters for the owner's 16.",
+ "_about": "PACKSET1 (2026-11-22): Claude suggestions for the Pack Editor \"All cards\" panels. Regenerate: node tools/packset1_suggest.js. bonus = pack-only cards on no map list, in no fight deck or reward (3 per map, 2 asked); tutorial = per-faction starters for the owner's 16. 2026-12-01 (MAPORDER1-A): tide-pool-crab (Map 2) and beaver-builder (Map 4) dropped from bonus: the owner's folded fights Bubble Beast / Grotto and Oxbow field them.",
  "generated": "2026-11-23",
  "bonus": [
   {
@@ -45,12 +45,6 @@
    "why": "a coast creature, the gull family of the map's lists · common"
   },
   {
-   "id": "tide-pool-crab",
-   "map": "mb",
-   "mapNo": 2,
-   "why": "a coast creature, the crab family of the map's lists, budget fits Map 1 · common"
-  },
-  {
    "id": "tidepool-trapper-crab",
    "map": "mb",
    "mapNo": 2,
@@ -73,12 +67,6 @@
    "map": "mc",
    "mapNo": 3,
    "why": "near cliffs, the rabbit family of the map's lists, budget fits Map 3 · common"
-  },
-  {
-   "id": "beaver-builder",
-   "map": "m2",
-   "mapNo": 4,
-   "why": "a river creature, the beaver family of the map's lists · common"
   },
   {
    "id": "dam-keeper-beaver",

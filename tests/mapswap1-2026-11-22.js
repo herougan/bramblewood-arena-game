@@ -62,7 +62,9 @@ async function browser() {
     ok(!bad.length, '3. suggested cards carry the skill and fit the cap ' + bad.slice(0, 4).join('; '));
     // the section
     const sid = S.maps.find(m => m.add.some(a => a.cards.length) && m.remove.length);
-    const r0 = await pg.evaluate(id => { adminModeEnabled = true; localStorage.removeItem('bramblewood_ms1_done'); pk1OpenMapCards(id); return { rows: document.querySelectorAll('#ms1Swaps .ms1-row').length, btns: document.querySelectorAll('#ms1Swaps [data-ms1-act]').length, tiles: document.querySelectorAll('#ms1Swaps .rv1-tile, #ms1Swaps .ui38-concept').length }; }, sid.id);
+    // 2026-12-01 (MAPORDER1-A): the build now carries the owner's folded picks (canonical/map-picks.json, MAPEXEC1's swaps among them), which answer
+    // most rows; the section is measured on no picks, as it was before the fold (no live rows in the test browser)
+    const r0 = await pg.evaluate(id => { adminModeEnabled = true; localStorage.removeItem('bramblewood_ms1_done'); for (const k in ui37Picks) delete ui37Picks[k]; pk1OpenMapCards(id); return { rows: document.querySelectorAll('#ms1Swaps .ms1-row').length, btns: document.querySelectorAll('#ms1Swaps [data-ms1-act]').length, tiles: document.querySelectorAll('#ms1Swaps .rv1-tile, #ms1Swaps .ui38-concept').length }; }, sid.id);
     ok(r0.rows >= 2 && r0.btns === r0.rows * 2 && r0.tiles >= r0.rows, `3. the section renders on Map ${sid.n} (${r0.rows} rows, ${r0.btns} buttons, ${r0.tiles} tiles)`);
     // Yes calls the pick path with the row's pairs, No none
     const y = await pg.evaluate(() => { window.__calls = []; window.ui37SetFlag = (t, id, f) => window.__calls.push([t, id, f]); const li = document.querySelector('#ms1Swaps .ms1-row'), sid = li.dataset.ms1Sid, map = li.dataset.ms1Map; const row = ms1Rows(map).find(r => r.sid === sid);
