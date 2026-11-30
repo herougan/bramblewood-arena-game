@@ -4,6 +4,136 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**BOSSLVL1-1. Which curve the boss EXP bonus reads** · Confirm · Balance · asked 2026-12-01
+- Your rule: a boss gets the EXP of one level step (2→3 on Maps 0-10, 3→4 on 11-20, ...). The game has no separate card EXP curve; the closest is the Forge's level-step cost: 44 / 53 / 62 / 71 for Maps 0-10 / 11-20 / 21-30 / 31-40. Also: 14 of 41 map bosses appear in an earlier fight of their map (Map 0's included).
+  - a) Use the Forge level-step cost
+  - b) Build a card EXP curve first
+  - c) Use the player XP curve
+- **Default:** a
+
+**FACTION2-1. The faction pack's third card** · Decide · Faction · asked 2026-12-01
+- A faction pack keeps 3 cards: 2 of your side, then an open slot: half a generic Ford card, half the other side's card. The other side's cards come only there, never on the track. Today the third card is a basic-pack card.
+  - a) Open slot as described
+  - b) Keep the basic-pack card; generic and other-side cards join the two side slots at a low weight
+  - c) Other side's cards only in the basic map packs
+- **Default:** a
+
+**FACTION2-2. How the faction track skips** · Decide · Faction · asked 2026-12-01
+- The track gives your side's cards in rising rarity, one per map milestone, Commons as 2 copies. Skip: once a band one card a rarity up comes early (Maps 1, 24, 43); a map with nothing due gives no track card (8 of the 21 on Maps 0-20).
+  - a) As proposed
+  - b) Strict rarity order, no early card
+  - c) The old pattern C, C, C, U, C, C, U, C, U, R
+- **Default:** a
+
+**FACTION2-3. Faction cards' budget map** · Decide · Cards · asked 2026-12-01
+- RP1 kept Map 5 for every faction card until the faction rewards landed. Proposed: a faction card's budget map is its track map, like every other card. Later cards gain room; 31 of the 50 reused cards get a refit or new skill.
+  - a) The track map
+  - b) Keep Map 5 for all
+- **Default:** a
+
+**PACKS2-1. Map ranges of Packs 1-3** · Decide · Packs · asked 2026-12-01
+- Every pack holds 64 cards. With Maps 0-6 / 7-12 / 13-20 the packs get 47 / 47 / 51 map cards and 17 / 17 / 13 extras; Map 13 (Kelp Mangroves) joins the ocean pack. Keeping 0-6 / 7-13 / 14-20 gives 47 / 54 / 44 map cards and 17 / 10 / 20 extras.
+  - a) 0-6 / 7-12 / 13-20
+  - b) Keep 0-6 / 7-13 / 14-20
+  - c) By run: 0-5 / 6-12 / 13-20 (extras 24 / 10 / 13)
+- **Default:** a
+
+**PACKS2-2. Packs 4-5: your 21-31 / 32-40 split** · Decide · Packs · asked 2026-12-01
+- It works at 64 cards each, inside the rules. Pack 4 has 54 map cards (10 extras); Pack 5 only 38, so it needs 26 extras, 8 of them deep-sea fish for the Deep Dark. 21-29 / 30-40 would give 45 / 47 map cards and 19 / 17 extras.
+  - a) 21-31 / 32-40, both 64
+  - b) 21-29 / 30-40, both 64
+  - c) 21-31 / 32-40, Pack 5 smaller (48)
+- **Default:** a
+
+**PACKS2-3. Rare skirmish cards before Map 10** · Decide · Rewards · asked 2026-12-01
+- Your rule (PP-2): skirmish Rares start at Map 10. Four early Rares CARDMAP1 left as skirmish cards go to the packs: Mallard Marauder (Map 6), Cottonmouth Matriarch (7), Hedgehog Matron (Sunken Grove), Barrow Leech (8). Uncommons from the same lists take their slots (Map 8 just drops to DV3's 2).
+  - a) Move them to the packs
+  - b) Keep them as skirmish cards (boss rewards)
+- **Default:** a
+
+**SKILLVAR1-1. Varied skill lines for Maps 0-40** · Decide · Cards · asked 2026-12-01
+- 480 cards get new lines: each simple skill is the only skill on at most 3 cards, the rest hold combos, no two cards in a run share one. 17% are trigger-based, rising from 0% at Map 0 to about 20% by Map 15. Stats unchanged.
+  - a) Adopt all
+  - b) Adopt Maps 21-40 only
+  - c) Keep today's lines
+- **Default:** a
+
+**SKILLVAR1-2. 14 cards over budget after the change** · Decide · Balance · asked 2026-12-01
+- Mostly vanilla or near-vanilla cards already at or over budget: any extra skill pushes them more than 5 points up. The doc lists the cut each needs (usually 1-2 Health).
+  - a) Cut the stats as listed
+  - b) Leave them one simple skill each
+  - c) Keep them over budget until the simulation
+- **Default:** a
+
+**SKILLVAR1-3. Replace 9 magical cards on Maps 0-40** · Decide · Content · asked 2026-12-01
+- Tide Seahorse, Selkie, Rimefire Salamander, two Undead, Phoenix Fledgling, The Contradiction, Salamander Pyromancer and Yeti Chieftain are magical. Natural replacements from the unplaced pool are named. Evomax from Map 31 (7 cards), fossils from Map 35 (2).
+  - a) Replace them as named
+  - b) Move them to Map 50+ and leave the gaps
+  - c) Keep them
+- **Default:** a
+
+**FIELD3-1. Field pools per map** · Decide · Content · asked 2026-12-01
+- Each map gets 3-4 fields; each fight uses 1-2 in changing pairs; the boss picks 2-3 and tunes one up (two at the finales). Maps 0-20 stay gentle (one field a fight on 0-3). Every Maps 0-20 fight changes, so the road is re-measured.
+  - a) Adopt for Maps 0-40
+  - b) Adopt for 21-40 only; 0-20 keep today's fields
+  - c) Bosses only
+- **Default:** a
+
+**FIELD3-2. Funky Spores at the Morel Hollow boss** · Decide · Content · asked 2026-12-01
+- Every 2nd round the music warps, then the Morel Monarch's caps throw spores at 2 units a side: blue puts a unit to sleep, pink confuses it, green gives 1 Poison. A new field with its own look.
+  - a) Build it for the Morel Monarch
+  - b) Also the Mycelium Deep's boss
+  - c) No new field: Spore Cloud x2 only
+- **Default:** a
+
+**FIELD3-3. How many tuned fields per boss** · Decide · Balance · asked 2026-12-01
+- Tuned fields stay inside the damage rule (1 to all, 2 to one). Recommended: one on Maps 0-20 bosses, two at the finales (Maps 20 and 32) and on some Maps 21-40 bosses. If a boss measures more than 10 points out of its band, its tune steps back one.
+  - a) As written
+  - b) One everywhere, two only at finales
+  - c) One everywhere
+- **Default:** a
+
+**NAV2-1. Phone sub-nav style** · Decide · UI · asked 2026-12-01
+- Sub-nav on phones: A) one scrolling pill row with labels and an edge fade; B) a bottom tab bar (thumb reach, max 5 items); C) keep the top row but icon above label. Recommended: A.
+  - A: scrolling pill row
+  - B: bottom tab bar
+  - C: icon over label, top
+- **Default:** A
+
+**NAV2-2. Page title plaque** · Decide · UI · asked 2026-12-01
+- The wood plaque title ("Codex") costs a row on phones. A) page name in the top bar, plaque removed; B) keep plaque on iPad and desktop only; C) keep everywhere. Recommended: B.
+  - A: top bar title only
+  - B: plaque on wide screens only
+  - C: keep
+- **Default:** B
+
+**NAV2-3. iPad layouts** · Decide · UI · asked 2026-12-01
+- On iPad, A) two-column Codex/Forge/Deck with a sticky filter rail and 3-up Home; B) keep the phone layout, just wider. A costs about two packages. Recommended: A.
+  - A: two-column on iPad
+  - B: phone layout, wider
+- **Default:** A
+
+**NEWCARDS3-1. Add the gap cards** · Decide · Cards · asked 2026-11-30
+- Nine Deep Jungle cards fill Maps 39-40. Four Specials carry Momentum (Serval, Map 17), Wound (22), Excavate (35) and Wither (38). Great Skua gets Dogfighter 1 and Stonedrop Vulture Crack 2 as data edits. The new cards sit at 95-99% of budget, above the older jungle cards (62-68%) until those are re-fitted.
+  - a) Add all, awaiting source
+  - b) Only the nine jungle cards and the two edits
+  - c) None yet
+- **Default:** a
+
+**NEWCARDS3-2. Wither is already built** · Decide · Engine · asked 2026-11-30
+- The engine already has Wither N: for 3 rounds the target loses N max Health each round and can't be healed. It is priced but on no card. It covers SKILLDIST1's Wither and most of Wound. The Assassin Bug (Map 38) uses it as built.
+  - a) Built Wither on Map 38; Wound is just its no-healing part (small build)
+  - b) Build both as SKILLDIST1 wrote (Wither for good)
+  - c) No Wound: built Wither from Map 22
+- **Default:** a
+
+**NEWCARDS3-3. When the Serval learns Momentum** · Decide · Cards · asked 2026-11-30
+- CARDMAP1 wanted Momentum on a Maps 17-20 hunter. Your 22:11 note makes Momentum a Maps 21-40 form. The Tall-grass Serval (Map 17 Special) pounces now and learns Momentum at Level 5, about Map 26.
+  - a) Momentum at Level 5
+  - b) Momentum from Level 1
+  - c) No Maps 17-20 carrier; Snow Ermine (Map 22) is first
+- **Default:** a
+
 **COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30
 - Four of your pairs need no engine work: strong Diurnal + Twin Strike, Draw on kill, grow each round, an Armor-granting fortifier. They suit a basic Maps 0-20 as redesigns.
   - a) Those four on Maps 0-20, the rest to expansions
@@ -384,7 +514,7 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - b) Both on Map 30
   - c) Fossils wait for Map 40's Relic tab
 - **Default:** a
-- **Outcome:** Your answer 2026-11-30 22:15 to the eight open map-rebuild decisions: "All a (Recommended)" → a) Evomax 30, fossils 33
+- **Outcome:** Your own words 2026-12-01 00:18 (replacing "All a" = Evomax 30, fossils 33): "Evomax creatures slowly get introduced at Map 31+. Fossil creatures, 35+ (but these are rare, maybe 1 per 3 maps kind of frequency)"
 
 **CARDMAP1-1. The card map for Maps 0-40** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
 - Lists travel with their maps, then each map is cut or filled to your own-card counts (THEME6-1): 320 own cards on Maps 0-40; the new Deep Jungle is 9 short. Applying it rewrites the map lists, packs and road decks, then a road re-measure.
