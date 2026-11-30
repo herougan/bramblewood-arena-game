@@ -1,0 +1,988 @@
+{
+ "_about": "NEWCARDS3 (2026-11-30): proposal only, for a later tool. `cards` are new cards in canonical/cards.json's shape (append with awaitingSource: true; check numericId before applying). `edits` change existing cards (set = fields to replace, was = current). `placement` = the map list, Special or reward each card is meant for (canonical/map-pools.json, card-obtain-maps.json). Budget: tools/skill_costs.js budget() with obtainMap = the CARDMAP1 map; wound, crack and excavate priced with estimates (not in canonical/skill-costs.json). Design doc: docs/design/newcards3-2026-11-30.md.",
+ "cards": [
+  {
+   "id": "hooded-pitohui",
+   "name": "Hooded Pitohui",
+   "icon": "🐦",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 15,
+   "rarity": "uncommon",
+   "species": [
+    "Bird"
+   ],
+   "animal": "hooded pitohui",
+   "archetypes": [
+    "Bird",
+    "Rainforest"
+   ],
+   "effects": {
+    "flying": true,
+    "warningColours": 2
+   },
+   "levelBonus": {
+    "4": {
+     "health": 2
+    },
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "skills": {
+      "warningColours": 3
+     }
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "Its feathers carry the same poison as the dart frog's skin. Everything that has eaten one remembers it.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9301,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 39 (new-jungle-3), Pack 6. Budget at Level 1 with obtainMap 39: cap 1 99.3% of N 26.99 (S 1.8), Level 10 97.5% of N(10) 35.73."
+  },
+  {
+   "id": "bullet-ant-sentry",
+   "name": "Bullet Ant Sentry",
+   "icon": "🐜",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 15,
+   "rarity": "common",
+   "species": [
+    "Insect"
+   ],
+   "animal": "bullet ant",
+   "archetypes": [
+    "Ants",
+    "Rainforest"
+   ],
+   "effects": {
+    "detonate": 2
+   },
+   "levelSkills": {
+    "4": {
+     "poison": 1
+    }
+   },
+   "levelBonus": {
+    "6": {
+     "health": 1
+    },
+    "7": {
+     "skills": {
+      "detonate": 3
+     }
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "flavor": "\"We sting once. The pain arrives all at once, and stays for a day.\"",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9302,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 39 (new-jungle-3), Pack 6. Budget at Level 1 with obtainMap 39: cap 1 97% of N 22.03 (S 0.36), Level 10 96.4% of N(10) 29.33."
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "name": "Inkcoat Jaguar",
+   "icon": "🐆",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 18,
+   "rarity": "veryrare",
+   "species": [
+    "Felid"
+   ],
+   "animal": "black jaguar",
+   "archetypes": [
+    "Rainforest",
+    "Shadow"
+   ],
+   "effects": {
+    "nocturnal": [
+     1,
+     0
+    ],
+    "invisible": 2
+   },
+   "levelSkills": {
+    "3": {
+     "backstab": 2
+    }
+   },
+   "levelBonus": {
+    "2": {
+     "health": 1
+    },
+    "4": {
+     "health": 2
+    },
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "skills": {
+      "backstab": 3
+     }
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "attack": 1
+    }
+   },
+   "flavor": "You can see the rosettes on its coat, if the moon is out and you are much too close.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9303,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 39 (new-jungle-3), Map 39 skirmish reward. Budget at Level 1 with obtainMap 39: cap 1 97.5% of N 32.48 (S 1.66), Level 10 98.2% of N(10) 42.81."
+  },
+  {
+   "id": "spectral-tarsier",
+   "name": "Spectral Tarsier",
+   "icon": "🐒",
+   "cost": 0,
+   "wait": 0,
+   "attack": 3,
+   "health": 13,
+   "rarity": "common",
+   "species": [
+    "Primate"
+   ],
+   "animal": "spectral tarsier",
+   "archetypes": [
+    "Ape",
+    "Shadow"
+   ],
+   "effects": {
+    "sunshy": true,
+    "nocturnal": [
+     2,
+     1
+    ]
+   },
+   "levelSkills": {
+    "2": {
+     "darksight": true
+    }
+   },
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "skills": {
+      "nocturnal": [
+       3,
+       1
+      ]
+     }
+    },
+    "8": {
+     "health": 2
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "Each eye is bigger than its brain. It has made its choice about what matters.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9304,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 39 (new-jungle-3), Pack 6. Budget at Level 1 with obtainMap 39: cap 1 98% of N 22.47 (S 0.02), Level 10 96.1% of N(10) 29.33."
+  },
+  {
+   "id": "night-monkey-lookout",
+   "name": "Night Monkey Lookout",
+   "icon": "🐒",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 15,
+   "rarity": "common",
+   "species": [
+    "Primate"
+   ],
+   "animal": "night monkey (owl monkey)",
+   "archetypes": [
+    "Ape",
+    "Rainforest"
+   ],
+   "effects": {
+    "nocturnal": [
+     1,
+     0
+    ],
+    "keenSense": true
+   },
+   "levelSkills": {
+    "3": {
+     "expose": 1
+    }
+   },
+   "levelBonus": {
+    "4": {
+     "health": 2
+    },
+    "6": {
+     "health": 1
+    },
+    "8": {
+     "health": 2
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "flavor": "The only monkey that stays up at night. Someone has to watch for the jaguar.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9305,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 40 (new-jungle-4), Pack 6. Budget at Level 1 with obtainMap 40: cap 1 95.6% of N 22.26 (S 0.29), Level 10 95.8% of N(10) 29.63."
+  },
+  {
+   "id": "nightgrazer-tapir",
+   "name": "Nightgrazer Tapir",
+   "icon": "🐗",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 25,
+   "rarity": "uncommon",
+   "species": [
+    "Mammal"
+   ],
+   "animal": "Baird's tapir",
+   "archetypes": [
+    "Mammal",
+    "Rainforest"
+   ],
+   "effects": {
+    "guardian": true
+   },
+   "levelSkills": {
+    "2": {
+     "triggers": [
+      {
+       "on": "onRoundStart",
+       "do": "buff",
+       "who": "self",
+       "amount2": 1
+      }
+     ]
+    }
+   },
+   "levelBonus": {
+    "4": {
+     "health": 1
+    },
+    "6": {
+     "health": 3
+    },
+    "7": {
+     "skills": {
+      "triggers": [
+       {
+        "on": "onRoundStart",
+        "do": "buff",
+        "who": "self",
+        "amount2": 2
+       }
+      ]
+     }
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "flavor": "It browses all night, every night, and it is never quite finished growing.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9306,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 40 (new-jungle-4), Pack 6. Budget at Level 1 with obtainMap 40: cap 1 97.8% of N 34.76 (S 0), Level 10 97.3% of N(10) 45.75."
+  },
+  {
+   "id": "goliath-birdeater",
+   "name": "Goliath Birdeater",
+   "icon": "🕷️",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 15,
+   "rarity": "rare",
+   "species": [
+    "Arachnid"
+   ],
+   "animal": "Goliath birdeater tarantula",
+   "archetypes": [
+    "Arachnid",
+    "Rainforest"
+   ],
+   "effects": {
+    "nocturnal": [
+     1,
+     0
+    ],
+    "poisonBarbs": 2
+   },
+   "levelSkills": {
+    "3": {
+     "taunt": true
+    }
+   },
+   "levelBonus": {
+    "2": {
+     "health": 1
+    },
+    "4": {
+     "health": 1
+    },
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "skills": {
+      "poisonBarbs": 3
+     }
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "It flicks its hairs at whatever comes close. The hairs are the polite warning.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9307,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 40 (new-jungle-4), Map 40 skirmish reward. Budget at Level 1 with obtainMap 40: cap 1 95.5% of N 31.55 (S 6.14), Level 10 93.5% of N(10) 41.61."
+  },
+  {
+   "id": "gloomcanopy-harpy",
+   "name": "Gloomcanopy Harpy",
+   "icon": "🦅",
+   "cost": 2,
+   "wait": 2,
+   "attack": 6,
+   "health": 13,
+   "rarity": "epic",
+   "species": [
+    "Bird"
+   ],
+   "animal": "harpy eagle",
+   "archetypes": [
+    "Eagle",
+    "Rainforest"
+   ],
+   "effects": {
+    "flying": true,
+    "pounce": 4
+   },
+   "levelSkills": {
+    "3": {
+     "exploit": 2
+    }
+   },
+   "levelBonus": {
+    "2": {
+     "health": 1
+    },
+    "4": {
+     "health": 1
+    },
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "skills": {
+      "pounce": 5
+     }
+    },
+    "8": {
+     "health": 2
+    },
+    "10": {
+     "attack": 1
+    }
+   },
+   "flavor": "It takes monkeys and sloths from the top of the canopy. Everything up there looks down first.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9308,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 40 (new-jungle-4), Pack 6 (high-rarity booster card). Budget at Level 1 with obtainMap 40: cap 1 97.9% of N 43.05 (S 5.27), Level 10 99.2% of N(10) 56.45."
+  },
+  {
+   "id": "the-bushmaster",
+   "name": "The Bushmaster",
+   "icon": "🐍",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 20,
+   "rarity": "unique",
+   "species": [
+    "Reptile"
+   ],
+   "animal": "bushmaster (Lachesis)",
+   "archetypes": [
+    "Snake",
+    "Rainforest"
+   ],
+   "effects": {
+    "ambush": 4,
+    "poison": 3
+   },
+   "levelSkills": {
+    "5": {
+     "poisonous": 2
+    }
+   },
+   "levelBonus": {
+    "2": {
+     "health": 1
+    },
+    "3": {
+     "health": 2
+    },
+    "4": {
+     "health": 1
+    },
+    "6": {
+     "attack": 1
+    },
+    "7": {
+     "skills": {
+      "ambush": 5
+     }
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "skills": {
+      "poison": 4
+     },
+     "health": 1
+    }
+   },
+   "flavor": "It waits weeks by one path. Whatever comes down it next is the one it was waiting for.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9309,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 40 (new-jungle-4), Map 40 skirmish reward (the run's capstone). Budget at Level 1 with obtainMap 40: cap 1 96.9% of N 45.38 (S 11.99), Level 10 97.4% of N(10) 59.46."
+  },
+  {
+   "id": "tallgrass-serval",
+   "name": "Tall-grass Serval",
+   "icon": "🐆",
+   "cost": 1,
+   "wait": 0,
+   "attack": 3,
+   "health": 9,
+   "rarity": "uncommon",
+   "species": [
+    "Felid"
+   ],
+   "animal": "serval",
+   "archetypes": [
+    "Savanna"
+   ],
+   "effects": {
+    "pounce": 2
+   },
+   "levelSkills": {
+    "5": {
+     "momentum": 1
+    }
+   },
+   "levelBonus": {
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "health": 1
+    },
+    "8": {
+     "skills": {
+      "pounce": 3
+     }
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "It hears the mouse under the grass, leaps a body-length up, and lands on it. Then it listens for the next.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9310,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 17 (m5), Map 17 Special. Budget at Level 1 with obtainMap 17: cap 1 98.8% of N 21.21 (S 2.96), Level 10 97.8% of N(10) 28.28."
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "name": "Wolfsbane Harrier",
+   "icon": "🐺",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 16,
+   "rarity": "rare",
+   "species": [
+    "Canid"
+   ],
+   "animal": "Arctic wolf",
+   "archetypes": [
+    "Wolf",
+    "Tundra"
+   ],
+   "effects": {
+    "wound": 2
+   },
+   "levelSkills": {
+    "3": {
+     "bleed": 1
+    }
+   },
+   "levelBonus": {
+    "6": {
+     "health": 1
+    },
+    "7": {
+     "skills": {
+      "wound": 3
+     }
+    },
+    "8": {
+     "health": 2
+    },
+    "9": {
+     "health": 1
+    },
+    "10": {
+     "skills": {
+      "bleed": 2
+     }
+    }
+   },
+   "flavor": "It does not need to bring the musk ox down. It needs the musk ox to stop healing.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9311,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 22 (m6), Map 22 Special. Budget at Level 1 with obtainMap 22: cap 1 95.1% of N 27.34 (S 1), Level 10 97.7% of N(10) 36.19. Uses a skill not built yet (SKILLDIST1-3); priced with an estimate (wound 0.5, crack 0.3, excavate 2.5 a point)."
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "name": "Naked Mole-rat Digger",
+   "icon": "🐀",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 21,
+   "rarity": "rare",
+   "species": [
+    "Rodent"
+   ],
+   "animal": "naked mole-rat",
+   "archetypes": [
+    "Cave"
+   ],
+   "effects": {
+    "excavate": 1
+   },
+   "levelSkills": {
+    "2": {
+     "darksight": true
+    }
+   },
+   "levelBonus": {
+    "3": {
+     "health": 2
+    },
+    "4": {
+     "health": 1
+    },
+    "6": {
+     "health": 1
+    },
+    "7": {
+     "skills": {
+      "excavate": 2
+     }
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "\"We dig. Sometimes we dig up something that was here before us. We let it help.\"",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9312,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 35 (mlb), Map 35 Special. Budget at Level 1 with obtainMap 35: cap 1 97.1% of N 30.38 (S 2.5), Level 10 92.7% of N(10) 40.1. Uses a skill not built yet (SKILLDIST1-3); priced with an estimate (wound 0.5, crack 0.3, excavate 2.5 a point)."
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "name": "Moonlit Assassin Bug",
+   "icon": "🪲",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 17,
+   "rarity": "rare",
+   "species": [
+    "Insect"
+   ],
+   "animal": "assassin bug",
+   "archetypes": [
+    "Insect",
+    "Shadow"
+   ],
+   "effects": {
+    "wither": 1
+   },
+   "levelSkills": {
+    "3": {
+     "ambush": 2
+    }
+   },
+   "levelBonus": {
+    "2": {
+     "health": 1
+    },
+    "6": {
+     "health": 2
+    },
+    "7": {
+     "skills": {
+      "wither": 2
+     }
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "flavor": "It doesn't eat its prey so much as drink it, slowly, from the inside.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9313,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 38 (new-jungle-2), Map 38 Special. Budget at Level 1 with obtainMap 38: cap 1 95.1% of N 31.08 (S 3.57), Level 10 94.5% of N(10) 41.01."
+  }
+ ],
+ "edits": [
+  {
+   "id": "great-skua",
+   "numericId": 9131,
+   "set": {
+    "health": 11,
+    "effects": {
+     "flying": true,
+     "dogfighter": 1
+    },
+    "levelSkills": {
+     "5": {
+      "bleed": 1
+     }
+    },
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "dogfighter": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    },
+    "flavor": "It chases gannets until they drop their fish. Then it chases them a little more."
+   },
+   "was": {
+    "health": 5,
+    "effects": {
+     "bleed": 2,
+     "flying": true
+    },
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "bleed": 3
+      }
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "bleed": 4
+      }
+     }
+    },
+    "flavor": "It never starts a fight. It finishes the ones already bleeding."
+   },
+   "note": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 5 (mc), Pack 1, pack-only bonus on Gannet Cliffs as CARDMAP1 suggests (data edit; Map 5 stays 11 / 11). Budget at Level 1 with obtainMap 5: cap 1 97.8% of N 21.04 (S 0.35), Level 10 97.6% of N(10) 28.05. Bleed 2 -> Dogfighter 1 (SKILLS3-4 a); Bleed 1 returns at Level 5."
+  },
+  {
+   "id": "stonedrop-vulture",
+   "numericId": 496,
+   "set": {
+    "effects": {
+     "flying": true,
+     "arrow": {
+      "v": 3,
+      "swings": "never",
+      "style": "drop"
+     },
+     "crack": 2
+    }
+   },
+   "was": {
+    "effects": {
+     "flying": true,
+     "arrow": {
+      "v": 3,
+      "swings": "never",
+      "style": "drop"
+     }
+    }
+   },
+   "note": "2026-11-30 (package NEWCARDS3, owner CARDMAP1-5 a: \"Design them next (proposal first)\"): proposal only. Map 26 (mv), Map 26 list (data edit, unchanged source). Budget at Level 1 with obtainMap 26: cap 1 87.6% of N 27.11 (S 10.65), Level 10 89.5% of N(10) 35.88. Uses a skill not built yet (SKILLDIST1-3); priced with an estimate (wound 0.5, crack 0.3, excavate 2.5 a point). Adds Crack 2 to its drop (SKILLDIST1 section 2); Crack must count on shots for this carrier."
+  }
+ ],
+ "placement": [
+  {
+   "id": "hooded-pitohui",
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "how": "Pack 6",
+   "source": {
+    "kind": "pack",
+    "tier": 6
+   }
+  },
+  {
+   "id": "bullet-ant-sentry",
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "how": "Pack 6",
+   "source": {
+    "kind": "pack",
+    "tier": 6
+   }
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "how": "Map 39 skirmish reward",
+   "source": {
+    "kind": "map",
+    "id": "new-jungle-3"
+   }
+  },
+  {
+   "id": "spectral-tarsier",
+   "map": 39,
+   "mapId": "new-jungle-3",
+   "how": "Pack 6",
+   "source": {
+    "kind": "pack",
+    "tier": 6
+   }
+  },
+  {
+   "id": "night-monkey-lookout",
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "how": "Pack 6",
+   "source": {
+    "kind": "pack",
+    "tier": 6
+   }
+  },
+  {
+   "id": "nightgrazer-tapir",
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "how": "Pack 6",
+   "source": {
+    "kind": "pack",
+    "tier": 6
+   }
+  },
+  {
+   "id": "goliath-birdeater",
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "how": "Map 40 skirmish reward",
+   "source": {
+    "kind": "map",
+    "id": "new-jungle-4"
+   }
+  },
+  {
+   "id": "gloomcanopy-harpy",
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "how": "Pack 6 (high-rarity booster card)",
+   "source": {
+    "kind": "pack",
+    "tier": 6
+   }
+  },
+  {
+   "id": "the-bushmaster",
+   "map": 40,
+   "mapId": "new-jungle-4",
+   "how": "Map 40 skirmish reward (the run's capstone)",
+   "source": {
+    "kind": "map",
+    "id": "new-jungle-4"
+   }
+  },
+  {
+   "id": "great-skua",
+   "map": 5,
+   "mapId": "mc",
+   "how": "Pack 1, pack-only bonus on Gannet Cliffs as CARDMAP1 suggests (data edit; Map 5 stays 11 / 11)",
+   "source": {
+    "kind": "pack",
+    "tier": 1,
+    "map": "mc"
+   }
+  },
+  {
+   "id": "tallgrass-serval",
+   "map": 17,
+   "mapId": "m5",
+   "how": "Map 17 Special",
+   "source": {
+    "kind": "map",
+    "id": "m5"
+   }
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "map": 22,
+   "mapId": "m6",
+   "how": "Map 22 Special",
+   "source": {
+    "kind": "map",
+    "id": "m6"
+   }
+  },
+  {
+   "id": "stonedrop-vulture",
+   "map": 26,
+   "mapId": "mv",
+   "how": "Map 26 list (data edit, unchanged source)",
+   "source": null
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "map": 35,
+   "mapId": "mlb",
+   "how": "Map 35 Special",
+   "source": {
+    "kind": "map",
+    "id": "mlb"
+   }
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "map": 38,
+   "mapId": "new-jungle-2",
+   "how": "Map 38 Special",
+   "source": {
+    "kind": "map",
+    "id": "new-jungle-2"
+   }
+  }
+ ]
+}
