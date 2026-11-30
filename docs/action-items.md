@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-01 00:13 Owner: boss units and boss levels
+Verbatim: "One mistake i often see. Your boss unit in maps are reused in prior skirmishes.. don't do that! To make it more scary btw (cheaty way), make it 0.5-1 level higher than the skirmish average. Note, level 10 onwards is very hard. 1->7 = 7->9 < 9->10 (somewhat - i forgot our scaling chosen). 10->11 > 1->10, 11->12 = 2x 10->11 and so on. So don't make the boss unit 1 level higher without a calculation involved. Like, a flat exp higher since exp scales exponentially. Maybe Map0-10, roughly equivalent to 2->3 worth of additional exp to that boss unit. Map11-20, 3->4 worth... and this keeps climbing slowly using a predictable algorithm."
+- [ ] BOSSLVL1: (1) a map's boss unit never appears in that map's earlier fights (skirmishes); (2) the boss unit gets extra EXP on top of the map's skirmish-average EXP: the EXP of one level step k → k+1 with k = 2 for Maps 0-10, 3 for 11-20, 4 for 21-30, 5 for 31-40 (k = 2 + floor((map-1)/10), Map 0 → 2), read from the game's own EXP curve; then a road re-measure of the boss fights.
+
 ## 12-01 00:04 Owner: faster multi-strikes
 Verbatim: "Twin strikes and triple strikes go to happen faster."
 - [ ] ANIM2: Twin Strike / Triple Strike: the extra swings play faster (shorter wind-up and gap after the first), at every speed setting.
