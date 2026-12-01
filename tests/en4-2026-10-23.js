@@ -170,7 +170,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   const MOVED = {'lodge-engineer': ['mp', 1, 6, '3/14' /* 2026-11-25 (TESTFIX11): CARDVET1a redesigned it 3/14 Delivery 1, Forestry at Level 9 (EN5's 3/12 Timbered line before) */], 'mallard-marauder': ['mg', 2, 7, '2/5'], 'ember-tetra': ['m2', 1, 4, '2/6']};
   // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the card's place (and the obtain map that follows) is THEME2's; its budget is still checked
   const T2 = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/theme2-proposal-2026-10-28.json'), 'utf8')).maps.filter(m=> !m.skipped).map(m=> [m.key, m.proposed]));
-  Object.entries(MOVED).forEach(([id, [map, tier, n, line]])=>{ const x = c(id), b = T.budget(x, {level: 1}); const top = map === 'm2' ? pools.m2.cards : pools.mb.submaps[map] || [];
+  Object.entries(MOVED).forEach(([id, [map, tier, n, line]])=>{ const x = c(id), b = T.budget(x, {level: 1}); const top = map === 'm2' ? pools.m2.cards : pools[map] ? pools[map].cards /* 2026-12-01 (MAPORDER1-D): Lilypad Reach is a main map (MAPORDER2), its own entry */ : pools.mb.submaps[map] || [];
     const onT2 = (T2[map] || []).includes(id), placed = onT2 ? top.includes(id) || (map !== 'm2' && pools.mb.cards.includes(id)) : !top.includes(id);
     const dfx = /\(DATAFIX\): source pack \S+ tier \d+ -> /.test(x.creatorNote || ''); // 2026-11-19 (TESTFIX6): DATAFIX moved its slot; its budget is still checked
     ok(((x.source && x.source.kind === 'pack' && x.source.map === map && x.source.tier === tier) || dfx) && (!onT2 || (obtain[id] || 0) === df1(tier, n, x.rarity)) && (`${x.attack}/${x.health}` === line || bal2(x)) && ((b.ok && b.x1 <= b.N) || HOLD(id)) && placed,

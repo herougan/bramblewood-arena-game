@@ -31,18 +31,19 @@ async function browser(){
       const r = await pg.evaluate(`(async()=>{
         window.showToast = ()=>{}; adminModeEnabled = true; const out = {};
         const open = async ()=>{ openSkillsByMap(); await new Promise(r=> setTimeout(r, 50)); return document.getElementById('skmap1Overlay'); };
+        const F2 = 4; // 2026-12-01 (MAPORDER1-D): the Pebble Beach row (Armor, Pierce, Shield, Tide ...) follows its map to Map 4 (was Map 2 in the old order)
         const rowOf = (ov, n)=> ov.querySelector('[data-skm-map="' + n + '"]'), chips = (row, i)=> [...row.querySelectorAll('.skm-part')[i].querySelectorAll('.skm-chip')];
         let ov = await open(); out.rows = ov.querySelectorAll('.skm-row').length; out.totals = document.getElementById('skmTotals').textContent;
-        const tide = chips(rowOf(ov, 2), 0).find(c=> /^Armor /.test(c.textContent)); out.tideNew = !!tide && tide.classList.contains('is-new') && tide.classList.contains('is-focus'); // UX7: Map 2's focus skill (2026-11-16: Armor in the REDESIGN2 table)
+        const tide = chips(rowOf(ov, F2), 0).find(c=> /^Armor /.test(c.textContent)); out.tideNew = !!tide && tide.classList.contains('is-new') && tide.classList.contains('is-focus'); // UX7: Map 2's focus skill (2026-11-16: Armor in the REDESIGN2 table)
         out.tideBg = tide ? getComputedStyle(tide).backgroundColor : '';
-        out.picks2 = chips(rowOf(ov, 2), 2).map(c=> c.textContent); out.none10 = (()=>{ const e = [...Array(21).keys()].find(n=> !mapFocusKeys(n).length); return e == null ? true : !!rowOf(ov, e).querySelector('.skm-none'); })(); /* 2026-11-17 (coordinator): ARROW1 gave Map 20 Arrow (Flaming); check whichever map has no focus skill, if any */
-        out.pastTags = [...rowOf(ov, 2).querySelectorAll('.skm-src b')].map(x=> x.textContent);
-        out.struck0 = chips(rowOf(ov, 2), 2).filter(c=> c.classList.contains('is-bad')).map(c=> c.textContent); // 2026-11-19 (TESTFIX7): REDESIGN3 v2's Map 2 picks (UIFIN) may already strike one (Shield); the edit must add exactly Armor
+        out.picks2 = chips(rowOf(ov, F2), 2).map(c=> c.textContent); out.none10 = (()=>{ const e = [...Array(21).keys()].find(n=> !mapFocusKeys(n).length); return e == null ? true : !!rowOf(ov, e).querySelector('.skm-none'); })(); /* 2026-11-17 (coordinator): ARROW1 gave Map 20 Arrow (Flaming); check whichever map has no focus skill, if any */
+        out.pastTags = [...rowOf(ov, F2).querySelectorAll('.skm-src b')].map(x=> x.textContent);
+        out.struck0 = chips(rowOf(ov, F2), 2).filter(c=> c.classList.contains('is-bad')).map(c=> c.textContent); // 2026-11-19 (TESTFIX7): REDESIGN3 v2's Map 2 picks (UIFIN) may already strike one (Shield); the edit must add exactly Armor
         // a live edit: a Map 0 card gains Tide -> Map 0 shows it as new, Map 2's Tide is no longer new
         const id = mpEntry(skmapRows()[0].id).cards[0]; const base = Object.assign({}, CARD_DEFS_BASELINE[id]); base.effects = Object.assign({}, base.effects, {armor: 1}); liveCards[id] = base;
         ov = await open(); const t0 = chips(rowOf(ov, 0), 0).find(c=> /^Armor /.test(c.textContent)); out.t0new = !!t0 && t0.classList.contains('is-new');
-        const t2 = chips(rowOf(ov, 2), 0).find(c=> /^Armor /.test(c.textContent)); out.t2new = !!t2 && t2.classList.contains('is-new');
-        out.tideStruck = chips(rowOf(ov, 2), 2).filter(c=> c.classList.contains('is-bad')).map(c=> c.textContent);
+        const t2 = chips(rowOf(ov, F2), 0).find(c=> /^Armor /.test(c.textContent)); out.t2new = !!t2 && t2.classList.contains('is-new');
+        out.tideStruck = chips(rowOf(ov, F2), 2).filter(c=> c.classList.contains('is-bad')).map(c=> c.textContent);
         delete liveCards[id];
         // a pick that leaves the map: pretend Map 2's pick list lost Tide via a map-list edit is heavy; check Map 4's picks vs the data instead
         const rows = skmapRows(); out.gone = chips(rowOf(await open(), 4), 2).filter(c=> c.classList.contains('is-bad')).length === mapFocusKeys(4).filter(k=> rows[4].skills[k] == null || !rows[4].isNew.has(k)).length; // UX7: the picks are the focus table

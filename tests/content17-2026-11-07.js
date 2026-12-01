@@ -40,7 +40,10 @@ const PICKS12 = J('docs/design/map-picks-owner-2026-11-12.json').maps, S3 = J('d
 // a side list also Carries cards of earlier maps (SKIR3 top-ups), so a card any map's 11-12 Yes picks hold counts as taken up
 const SG11 = J('docs/design/map-suggestions-2026-11-11.json').submaps; // THEME8's side-map suggestions (the side lists' NEW! cards come from them)
 const anyYes12 = id=> Object.values(PICKS12).some(e=> (e.yes || []).includes(id));
-const tookUp = (m, id)=>{ const top = parent[m] || m, subs = Object.keys((POOLS[top] || {}).submaps || {}); return anyYes12(id) || subs.concat(m).some(x=> ((SG11[x] || {}).suggest || []).concat((SG11[x] || {}).carried || []).includes(id)) || [(PICKS[top] || {}).yes, (PICKS12[top] || {}).yes, ...subs.map(s=> (PICKS12[s] || {}).yes), s3adds((S3.main[top] || {}).claudeAdds), ...subs.map(s=> s3adds((S3.side[s] || {}).claudeAdds)), ADMIN[top], SUGGEST[top], ...subs.map(s=> SUGGEST[s])].some(l=> (l || []).includes(id)); };
+// 2026-12-01 (MAPORDER1-D): the CARDMAP1 lists (owner CARDMAP1-1 a / -3 a) take up picks too: a card they list on a map (or its side maps)
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1L = {}; for(let n = 0; n <= 40; n++){ const e = CM1[n]; CM1L[e.mapId] = [].concat(e.cards, e.carried, e.special); } Object.entries(CM1.sideMaps).forEach(([k, e])=>{ CM1L[k] = [].concat(e.cards || [], e.carried || []); });
+const CM1ALL = new Set([].concat(...Object.values(CM1L)));
+const tookUp = (m, id)=>{ const top = parent[m] || m, subs = Object.keys((POOLS[top] || {}).submaps || {}); return subs.concat(m, top).some(x=> (CM1L[x] || []).includes(id)) || anyYes12(id) || subs.concat(m).some(x=> ((SG11[x] || {}).suggest || []).concat((SG11[x] || {}).carried || []).includes(id)) || [(PICKS[top] || {}).yes, (PICKS12[top] || {}).yes, ...subs.map(s=> (PICKS12[s] || {}).yes), s3adds((S3.main[top] || {}).claudeAdds), ...subs.map(s=> s3adds((S3.side[s] || {}).claudeAdds)), ADMIN[top], SUGGEST[top], ...subs.map(s=> SUGGEST[s])].some(l=> (l || []).includes(id)); };
 let total = 0, ranged = 0;
 MAPS.forEach(m=>{
   const e = c17[m]; ok(!!(e && Array.isArray(e.groups)), `${m}: has content17 groups`); if(!e || !e.groups) return;
@@ -83,7 +86,7 @@ ok(blk.length === C17.NEW.length && blk[blk.length - 1] - blk[0] + 1 === blk.len
   && cards.slice(0, blk[0]).every(c=> c.numericId < Math.min(...nids)) && cards.slice(blk[blk.length - 1] + 1).every(c=> c.numericId > Math.max(...nids)), '2: the new cards are appended at the end');
 C17.NEW.forEach(s=>{ const c = by[s.id]; ok(!!c, `${s.id}: in cards.json`); if(!c) return;
   ok(c.awaitingSource === true && c.unattainable === true && !c.source, `${s.id}: awaitingSource + unattainable, no source`);
-  ok((!listed.has(s.id) || Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id)) && !JSON.stringify(extras).includes('"' + s.id + '"'), `${s.id}: on no list (or a THEME8 suggestion SKIR1 listed, still awaiting the owner's placement) and in no pack's extras`); // 2026-11-11 (LISTFIX3)
+  ok((!listed.has(s.id) || Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id) || CM1ALL.has(s.id) /* 2026-12-01 (MAPORDER1-D): placed by CARDMAP1-3 a */) && !JSON.stringify(extras).includes('"' + s.id + '"'), `${s.id}: on no list (or a THEME8 suggestion SKIR1 listed, still awaiting the owner's placement) and in no pack's extras`); // 2026-11-11 (LISTFIX3)
   ok(Object.keys(c.effects || {}).length <= 2, `${s.id}: two skills at most`);
   const b = T.budget(Object.assign({}, c, {obtainMap: mapN[s.map]}), {level: 1});
   ok(b.ok && b.x1 <= b.N && !(b.missing && b.missing.length), `${s.id}: inside the budget at Level 1, Map ${mapN[s.map]} (${(+b.x1).toFixed(2)} / ${(+b.N).toFixed(2)})`);

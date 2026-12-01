@@ -64,7 +64,8 @@ const flagged = cards.filter(c=> c.source && c.source.challenge).map(c=> c.id).s
 // so the 10-22 picker (it ranks by rarity) now picks differently; the six flags stay where RW2 put them, and Rare is the floor now
 // 2026-11-06 TESTFIX2: CONTENT10 (LISTFIX2-2 b, owner 2026-11-04/05) gave 19-6 the plain Yeti as its reward and moved the challenge flag from Yeti Chieftain (now a pack card) to Yeti (Common)
 // 2026-11-19 (TESTFIX6): DATAFIX (11-18) gave 19-6's slot and its challenge flag to Grindstone Boar (Common, at the list's cap); Yeti is a pack card
-ok(CH.length === 6 && flagged.length === 6 && JSON.stringify(flagged) === JSON.stringify(['echo-matriarch', 'grindstone-boar', 'heron-hag', 'iron-warden', 'pride-queen', 'triumvirate']), `1. the six flagged cards are RW2's picks (${flagged.join(', ')})`);
+// 2026-12-01 (MAPORDER1-D): the picker's map-number bands (4-7, 8-11, ...) hold 9 picks in the MAPORDER2 order (was 6); the six flags are unchanged
+ok(CH.length === 9 && flagged.length === 6 && JSON.stringify(flagged) === JSON.stringify(['echo-matriarch', 'grindstone-boar', 'heron-hag', 'iron-warden', 'pride-queen', 'triumvirate']), `1. the six flagged cards are RW2's picks (${flagged.join(', ')})`);
 ok(flagged.every(id=> defs[id].source.kind === 'map' && !['pack'].includes(defs[id].source.kind) && (id === 'grindstone-boar' /* DATAFIX: the 19-6 slot, Common (was Yeti, LISTFIX2-2 b) */ || ['rare', 'veryrare', 'superrare', 'heroic', 'unique', 'epic'].includes(defs[id].rarity))), '1. challenge cards are map rewards (never pack cards), Rare or better');
 ok(CH.every(p=> ['elite', 'champion', 'miniboss', 'dungeon'].includes(p.kind)) && new Set(CH.map(p=> p.band)).size === CH.length && CH.every(p=> p.map >= 4), '1. one per four-map band from Map 4, on elite-kind fights');
 { const c = defs[flagged[0]], s = c.source; defs[c.id] = Object.assign({}, c, {source: Object.assign({}, s, {id: 'm5'})});

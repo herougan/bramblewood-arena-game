@@ -1,0 +1,117 @@
+{
+ "about": "MAPORDER1-D (2026-12-01): listed cards CARDMAP1's lists put over budget at their new obtain map; no stat change in this package (lists only), they wait for the re-fit step (MAPORDER1-D part 2 / the owner). tools/cardmap1_apply_2026_12_01.js budget",
+ "cards": [
+  {
+   "id": "ent",
+   "name": "Barn Owl",
+   "rarity": "rare",
+   "stats": "4/9",
+   "map": 12,
+   "was": 21
+  },
+  {
+   "id": "quillguard",
+   "name": "Quillguard",
+   "rarity": "rare",
+   "stats": "2/18",
+   "map": 10,
+   "was": 12
+  },
+  {
+   "id": "venomlord-serpent",
+   "name": "Gaboon Viper",
+   "rarity": "common",
+   "stats": "8/24",
+   "map": 8,
+   "was": 6
+  },
+  {
+   "id": "warhorse-charger",
+   "name": "Warhorse Charger",
+   "rarity": "common",
+   "stats": "4/18",
+   "map": 0,
+   "was": 14
+  },
+  {
+   "id": "lucky-hopper",
+   "name": "Lucky Hopper",
+   "rarity": "uncommon",
+   "stats": "1/14",
+   "map": 2,
+   "was": 12
+  },
+  {
+   "id": "land-tiller",
+   "name": "Land Tiller",
+   "rarity": "common",
+   "stats": "1/6",
+   "map": 0,
+   "was": 24
+  },
+  {
+   "id": "border-collie",
+   "name": "Border Collie",
+   "rarity": "uncommon",
+   "stats": "3/14",
+   "map": 3,
+   "was": 15
+  },
+  {
+   "id": "pika-hoarder",
+   "name": "Pika Hoarder",
+   "rarity": "common",
+   "stats": "2/5",
+   "map": 7,
+   "was": 0
+  },
+  {
+   "id": "slow-worm",
+   "name": "Slow-worm",
+   "rarity": "common",
+   "stats": "3/8",
+   "map": 0,
+   "was": 22
+  },
+  {
+   "id": "dune-packrat",
+   "name": "Dune Packrat",
+   "rarity": "rare",
+   "stats": "2/11",
+   "map": 14,
+   "was": 0
+  },
+  {
+   "id": "gale-swift",
+   "name": "Gale Swift",
+   "rarity": "common",
+   "stats": "2/5",
+   "map": 3,
+   "was": 15
+  },
+  {
+   "id": "bar-headed-goose-leader",
+   "name": "Bar-headed Goose Leader",
+   "rarity": "uncommon",
+   "stats": "2/15",
+   "map": 27,
+   "was": 21
+  },
+  {
+   "id": "opossum-faker",
+   "name": "Opossum Faker",
+   "rarity": "uncommon",
+   "stats": "2/18",
+   "map": 1,
+   "was": 22
+  },
+  {
+   "id": "spitfire-sawfly-grubs",
+   "name": "Spitfire Sawfly Grubs",
+   "rarity": "uncommon",
+   "stats": "1/20",
+   "map": 1,
+   "was": 22
+  }
+ ]
+}

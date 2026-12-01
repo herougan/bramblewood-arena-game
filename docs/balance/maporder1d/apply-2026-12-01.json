@@ -1,0 +1,2412 @@
+{
+ "lists": {
+  "changes": [
+   "2026-12-01 MAPORDER1-D CARDMAP1 m1 (Map 0): MAP 17 -> 16 -soldier-ant",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mf (Map 1): MAP 15 -> 12 +slow-worm +opossum-faker +spitfire-sawfly-grubs -meadow-rabbit -soldier-ant -ant-scout -bee-knight -honey-bee -duck-paddler",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mq (Map 2): MAP 10 -> 16 +buck-brawler +courier-pigeon +field-crow +field-mouse +land-tiller +red-backed-salamander +springtail-hopper +rodent-king -clover-butterfly -ladybird-guard; SPECIAL -cottontail",
+   "2026-12-01 MAPORDER1-D CARDMAP1 ml (Map 3): MAP 18 -> 10 +fox-warchief +gale-swift +quarry-mole -mallard-marauder -siege-rhino -savanna-cheetah -stoat-cutthroat -tasmanian-devil -bramblewood-lynx -fawn-scout -eagle-owl-quartermaster -mosquito-cloud -adder-ambusher -boreal-elk",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mb (Map 4): MAP 13 -> 14 +sea-turtle-elder +tide-pool-crab -dolphin-knight",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mc (Map 5): MAP 16 -> 15 -fiddler-crab-swarm",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mp (Map 6): MAP 11 -> 12 +beaver-builder +grass-snake +mallard-marauder -muskrat-lodgekeeper -snapstick-turtle",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mw (Map 7): MAP 10 -> 11 +cypress-root-lurker +crocodile-ambusher +marsh-mallow-hare +swamp-alligator +cottonmouth-matriarch -shoal-shark -platypus-spur -muskrat-lodgekeeper -snapstick-turtle; SPECIAL -hedgehog-herbalist -constrictor-coil",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m8 (Map 8): MAP 10 -> 14 +rot-swollen-carcass +peat-cutter-vole +matamata +trident-caiman",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mu (Map 9): MAP 14 -> 15 +baby-horned-capybara +bog-behemoth +millipede-hauler -wolf-spider-mother -glowworm-cluster; SPECIAL +wolf-spider-mother",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mh (Map 10): MAP 16 -> 13 +clover-butterfly +ladybird-guard +gallery-orb-weaver -quill-thorn-boar -mouse-sapper -hollow-belly-rat -chipmunk-hoarder -chamois-leaper -alpine-marmot; SPECIAL -bison-bulldozer",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mr (Map 11): MAP 15 -> 13 -bramblewood-lynx -the-gannet-queen; SPECIAL +raven-scout",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mo (Map 12): MAP 15 -> 18 +beetle-grunt +garden-tiger-moth +glow-worm +carrion-fly-swarm +firetail-trickster +stoat-cutthroat -platypus-spur -quill-thorn-boar -bramblewood-lynx",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mk (Map 13): MAP 17 -> 14 -mangrove-mudskipper -fiddler-crab-swarm -giant-cave-huntsman",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m2 (Map 14): MAP 14 -> 17 +clownfish-scout +kraken-spawnling +dolphin-knight",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m7 (Map 15): MAP 14 -> 15 +coral-polyp-colony +tidefolk-harpooner -fiddler-crab-swarm; SPECIAL -orca-vanguard",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mj (Map 16): MAP 10 -> 16 +cuttlefish-illusionist +hammerhead-shark +humpback-elder +cleaner-wrasse +coral-reef-shark +great-barracuda; SPECIAL -orca-vanguard",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m5 (Map 17): MAP 16 -> 18 +dust-hyena +howdah-archers +siege-rhino -hollow-belly-rat; SPECIAL -hercules-beetle",
+   "2026-12-01 MAPORDER1-D CARDMAP1 my (Map 18): MAP 10 -> 13 +dhole-runner +silverback-brawler +glasswing-butterfly +ironback-gorilla -canopy-sloth-guardian",
+   "2026-12-01 MAPORDER1-D CARDMAP1 md (Map 19): MAP 20 -> 17 +dust-devil-kestrel -horned-lizard -ice-crevasse-wolf -mouse-sapper -barrel-cactus; SPECIAL -sand-widow -quicksand-queen",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mpd (Map 20): MAP 9 -> 13 +dune-jackal-scout +fennec-fox +hollow-belly-rat +dune-packrat",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mt (Map 21): MAP 16 -> 14 +whip-spider -boreal-elk -upside-down-bat -golden-eagle-diver; SPECIAL +taiga-lynx",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m6 (Map 22): MAP 15 -> 16 +ice-petrel +beluga +walrus-icebreaker -ice-crevasse-wolf -boreal-elk",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mi (Map 23): MAP 16 -> 19 +arc-bat +arctic-fox-raider +badger-berserker +ur-elk -ice-crevasse-wolf",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m10 (Map 25): MAP 16 -> 15 +caldera-snow-leopard +ibex-rockcaller -eagle-owl-quartermaster -chipmunk-hoarder -the-gannet-queen; SPECIAL +eagle-owl-quartermaster -wound-reaver",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mv (Map 26): MAP 12 -> 17 +alpine-marmot +chipmunk-hoarder +red-billed-chough +archerfish +stonedrop-vulture +snow-leopard -the-gannet-queen",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m21 (Map 27): MAP 28 -> 20 -magma-titan -pack-mule -deep-cave-troll -ossuary-lammergeier -honey-badger-fury -smoke-raccoon -soft-shell-crab-newmoult -mountain-hare; SPECIAL -cinder-hornet -pumice-beetle",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m22 (Map 28): MAP 26 -> 19 -rimeheart-colossus -phoenix-fledgling -pumice-beetle -ember-centipede -echidna-quillshot -fossa-ambusher -osprey-plunger; SPECIAL -rimeheart-colossus -obsidian-scorpion -ash-cloud-condor",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m3 (Map 29): MAP 16 -> 17 +grindstone-boar +anvilwhisker-otter -sulfur-cinder-moth",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m9 (Map 30): MAP 15 -> 16 +ember-centipede +honey-badger-fury +firefly-swarm -star-nosed-mole -magma-titan",
+   "2026-12-01 MAPORDER1-D CARDMAP1 me (Map 31): MAP 9 -> 10 +magma-titan +deep-cave-troll +phoenix-fledgling +thunder-lizard -ossuary-lammergeier -brimstone-hound -magma-salamander; SPECIAL -ancient-sloth-titan -deep-cave-troll -vampire-roost",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m11 (Map 32): MAP 20 -> 22 +mountain-hare +the-gannet-queen +ossuary-lammergeier -echo-screecher; SPECIAL -deep-cave-troll -stalactite-golem",
+   "2026-12-01 MAPORDER1-D CARDMAP1 m4 (Map 33): MAP 13 -> 15 +star-nosed-mole +cave-flitter +ghost-crayfish -sulfur-cinder-moth; SPECIAL -blind-cave-fish -lantern-spark-fly",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mn (Map 34): MAP 11 -> 15 +glimmer-spider +spitting-spider +static-bat +subterraneaner; SPECIAL -blind-cave-fish",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mlb (Map 35): MAP 32 -> 10 +baby-bat +trash-panda-trickster +oilbird +vampire-bat-nurse -rimefire-salamander -caldera-snow-leopard -ur-elk -ice-petrel -badger-berserker -cinder-gecko -cinder-hornet -rimeheart-colossus -phoenix-fledgling -pumice-beetle -ember-centipede -ember-jackal -glacier-wolf-pack -echidna-quillshot -tide-spirit -cinder-skeleton -ashbone-ghoul -fossa-ambusher -osprey-plunger -opossum-faker -praying-mantis-striker -spitfire-sawfly-grubs -slow-worm -rot-swollen-carcass -dust-hyena -walrus-icebreaker",
+   "2026-12-01 MAPORDER1-D CARDMAP1 mjd (Map 36): MAP 14 -> 18 +cave-centipede +cave-cricket +cave-pseudoscorpion +cave-swiftlet; SPECIAL -orca-vanguard",
+   "2026-12-01 MAPORDER1-D CARDMAP1 side mg (opens from Map 4): 9 -> 8 -trash-panda-trickster",
+   "2026-12-01 MAPORDER1-D CARDMAP1 side ms (opens from Map 7): 12 -> 11 +hedgehog-herbalist -peat-cutter-vole -matamata",
+   "2026-12-01 MAPORDER1-D CARDMAP1 side mz (opens from Map 9): 12 -> 13 +plague-gnat-cloud",
+   "2026-12-01 MAPORDER1-D CARDMAP1 side mx (opens from Map 32): 13 -> 14 +salamander-pyromancer"
+  ],
+  "rewardMoves": [
+   {
+    "id": "mallard-marauder",
+    "from": "ml:15-3",
+    "to": "mp:2-A-5",
+    "why": "CARDMAP1 lists it on mp"
+   },
+   {
+    "id": "quarry-mole",
+    "from": "m4:8-1",
+    "to": "ml:15-3",
+    "why": "CARDMAP1 lists it on ml"
+   }
+  ],
+  "stranded": [
+   "sparrow-chick (m10:11-1)"
+  ],
+  "firstPackTable": [
+   {
+    "node": "mb:2-2",
+    "from": "pincushion-urchin",
+    "to": "oystercatcher"
+   },
+   {
+    "node": "m2:4-2",
+    "from": "water-shrew",
+    "to": "river-mink"
+   },
+   {
+    "node": "m8:6-3",
+    "from": "camouflage-frog",
+    "to": "alligator-gar"
+   },
+   {
+    "node": "m4:8-4",
+    "from": "blind-cave-fish",
+    "to": "cave-flitter"
+   },
+   {
+    "node": "m4:8-5",
+    "from": "sulfur-cinder-moth",
+    "to": "ghost-crayfish"
+   },
+   {
+    "node": "mk:9-1",
+    "from": "mangrove-mudskipper",
+    "to": "mangrove-manatee"
+   },
+   {
+    "node": "mk:9-2",
+    "from": "proboscis-monkey",
+    "to": "ironclaw-fiddler"
+   },
+   {
+    "node": "m7:10-1",
+    "from": "clownfish-scout",
+    "to": "coral-current-eel"
+   },
+   {
+    "node": "m10:11-3",
+    "from": "chipmunk-hoarder",
+    "to": "golden-eagle-diver"
+   },
+   {
+    "node": "m10:11-4",
+    "from": "eyrie-warden",
+    "to": "nightshade-moth"
+   },
+   {
+    "node": "mh:12-3",
+    "from": "mouse-sapper",
+    "to": "gallery-orb-weaver"
+   },
+   {
+    "node": "m5:14-1",
+    "from": "meerkat-sentry",
+    "to": "howdah-archers"
+   },
+   {
+    "node": "ml:15-1",
+    "from": "village-miller",
+    "to": "grass-viper"
+   },
+   {
+    "node": "m3:19-1",
+    "from": "honey-badger-fury",
+    "to": "obsidian-scorpion"
+   },
+   {
+    "node": "m21:21-2",
+    "from": "soft-shell-crab-newmoult",
+    "to": "bar-headed-goose-leader"
+   }
+  ],
+  "firstCard": [],
+  "notBuilt": {
+   "new-frostfen": {
+    "n": 24,
+    "cards": [
+     "alpha-howler",
+     "boreal-elk",
+     "glacier-wolf-pack",
+     "icefletch-fox",
+     "snow-bunting-archer",
+     "adder-ambusher",
+     "bramblewood-lynx"
+    ],
+    "special": []
+   },
+   "new-jungle-1": {
+    "n": 37,
+    "cards": [
+     "poison-dart-frog",
+     "slow-loris",
+     "toucan-courier",
+     "howler-monkey",
+     "velvet-worm",
+     "rafflesia"
+    ],
+    "special": []
+   },
+   "new-jungle-2": {
+    "n": 38,
+    "cards": [
+     "aye-aye-prowler",
+     "old-growth-tortoise",
+     "chilli-parrot",
+     "leaf-chameleon",
+     "gloom-gibbon",
+     "yeti-chieftain"
+    ],
+    "special": []
+   },
+   "new-jungle-3": {
+    "n": 39,
+    "cards": [
+     "leafcutter-gardener",
+     "war-drum-mandrill"
+    ],
+    "special": []
+   },
+   "new-jungle-4": {
+    "n": 40,
+    "cards": [
+     "chained-binturong"
+    ],
+    "special": []
+   }
+  },
+  "picks": [
+   "m1",
+   "m10",
+   "m11",
+   "m2",
+   "m21",
+   "m3",
+   "m4",
+   "m5",
+   "m6",
+   "m7",
+   "m8",
+   "m9",
+   "mb",
+   "mc",
+   "md",
+   "me",
+   "mf",
+   "mg",
+   "mh",
+   "mi",
+   "mj",
+   "mk",
+   "ml",
+   "mn",
+   "mo",
+   "mp",
+   "mpd",
+   "mq",
+   "mr",
+   "ms",
+   "mt",
+   "mu",
+   "mv",
+   "mw",
+   "mx",
+   "my",
+   "mz"
+  ],
+  "notes": []
+ },
+ "boss": {
+  "passes": [
+   {
+    "hit": [
+     "Map 0 m1",
+     "Map 3 ml",
+     "Map 4 mb",
+     "Map 5 mc",
+     "Map 6 mp",
+     "Map 8 m8",
+     "Map 10 mh",
+     "Map 11 mr",
+     "Map 15 m7",
+     "Map 16 mj",
+     "Map 18 my",
+     "Map 20 mpd",
+     "Map 21 mt",
+     "Map 23 mi",
+     "Map 26 mv",
+     "Map 27 m21",
+     "Map 31 me",
+     "Map 32 m11",
+     "Map 33 m4",
+     "Map 34 mn"
+    ],
+    "note": "pass 1 (rows in arena_app.js comments: \"the boss unit ... leaves the map's earlier fights\")"
+   },
+   {
+    "rows": [
+     {
+      "map": "ml",
+      "no": 3,
+      "bossNode": "15-7",
+      "unit": [
+       "border-collie"
+      ],
+      "swaps": [
+       {
+        "node": "15-2",
+        "out": "border-collie x4",
+        "to": {
+         "warhorse-charger": 4
+        },
+        "sameCost": false
+       }
+      ]
+     },
+     {
+      "map": "mw",
+      "no": 7,
+      "bossNode": "5-7",
+      "unit": [
+       "cypress-root-lurker"
+      ],
+      "swaps": [
+       {
+        "node": "5-3",
+        "out": "cypress-root-lurker x5",
+        "to": {
+         "fire-ant-raft": 2,
+         "planarian-splitter": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "5-5",
+        "out": "cypress-root-lurker x1",
+        "to": {
+         "planarian-splitter": 1
+        },
+        "sameCost": true
+       }
+      ]
+     },
+     {
+      "map": "m8",
+      "no": 8,
+      "bossNode": "6-8",
+      "unit": [
+       "alligator-gar"
+      ],
+      "swaps": [
+       {
+        "node": "6-5",
+        "out": "alligator-gar x3",
+        "to": {
+         "matamata": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "6-6",
+        "out": "alligator-gar x1",
+        "to": {
+         "matamata": 1
+        },
+        "sameCost": true
+       }
+      ]
+     },
+     {
+      "map": "mh",
+      "no": 10,
+      "bossNode": "12-7",
+      "unit": [
+       "quillguard"
+      ],
+      "swaps": [
+       {
+        "node": "12-4",
+        "out": "quillguard x3",
+        "to": {
+         "barkplate-beetle": 3
+        },
+        "sameCost": false
+       },
+       {
+        "node": "12-5",
+        "out": "quillguard x3",
+        "to": {
+         "gallery-orb-weaver": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "12-6",
+        "out": "quillguard x3",
+        "to": {
+         "bison-bulldozer": 2,
+         "gallery-orb-weaver": 1
+        },
+        "sameCost": true
+       }
+      ]
+     },
+     {
+      "map": "mr",
+      "no": 11,
+      "bossNode": "13-8",
+      "unit": [
+       "monarch-wingblade"
+      ],
+      "swaps": [
+       {
+        "node": "13-2",
+        "out": "monarch-wingblade x3",
+        "to": {
+         "pine-marten": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "13-3",
+        "out": "monarch-wingblade x3",
+        "to": {
+         "pine-marten": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "13-4",
+        "out": "monarch-wingblade x3",
+        "to": {
+         "anhinga-spearbird": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "13-5",
+        "out": "monarch-wingblade x3",
+        "to": {
+         "anhinga-spearbird": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "13-6",
+        "out": "monarch-wingblade x2",
+        "to": {
+         "pine-marten": 2
+        },
+        "sameCost": true
+       },
+       {
+        "node": "13-7",
+        "out": "monarch-wingblade x3",
+        "to": {
+         "anhinga-spearbird": 3
+        },
+        "sameCost": true
+       }
+      ]
+     },
+     {
+      "map": "mk",
+      "no": 13,
+      "bossNode": "9-7",
+      "unit": [
+       "mangrove-manatee"
+      ],
+      "swaps": [
+       {
+        "node": "9-2",
+        "out": "mangrove-manatee x3",
+        "to": {
+         "electric-ray": 2,
+         "mangrove-monitor": 1
+        },
+        "sameCost": true
+       },
+       {
+        "node": "9-6",
+        "out": "mangrove-manatee x3",
+        "to": {
+         "electric-ray": 1,
+         "fishing-cat": 2
+        },
+        "sameCost": true
+       }
+      ]
+     },
+     {
+      "map": "m7",
+      "no": 15,
+      "bossNode": "10-9",
+      "unit": [
+       "kraken-spawnling"
+      ],
+      "swaps": [
+       {
+        "node": "10-1",
+        "out": "kraken-spawnling x4",
+        "to": {
+         "ironclaw-fiddler": 3,
+         "crown-of-thorns-star": 1
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-2",
+        "out": "kraken-spawnling x4",
+        "to": {
+         "reef-shark": 2,
+         "ironclaw-fiddler": 2
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-3",
+        "out": "kraken-spawnling x4",
+        "to": {
+         "ironclaw-fiddler": 3,
+         "giant-clam": 1
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-4",
+        "out": "kraken-spawnling x3",
+        "to": {
+         "reef-shark": 3
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-5",
+        "out": "kraken-spawnling x3",
+        "to": {
+         "reef-shark": 1,
+         "sea-turtle-elder": 2
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-6",
+        "out": "kraken-spawnling x4",
+        "to": {
+         "reef-shark": 2,
+         "sea-turtle-elder": 2
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-7",
+        "out": "kraken-spawnling x2",
+        "to": {
+         "reef-shark": 2
+        },
+        "sameCost": false
+       },
+       {
+        "node": "10-8",
+        "out": "kraken-spawnling x4",
+        "to": {
+         "reef-shark": 4
+        },
+        "sameCost": false
+       }
+      ]
+     },
+     {
+      "map": "mt",
+      "no": 21,
+      "bossNode": "16-7",
+      "unit": [
+       "siege-rhino"
+      ],
+      "swaps": [
+       {
+        "node": "16-1",
+        "out": "siege-rhino x1",
+        "to": {
+         "cone-cutter-squirrel": 1
+        },
+        "sameCost": false
+       },
+       {
+        "node": "16-2",
+        "out": "siege-rhino x2",
+        "to": {
+         "mallard-halberdier": 2
+        },
+        "sameCost": true
+       },
+       {
+        "node": "16-3",
+        "out": "siege-rhino x1",
+        "to": {
+         "mallard-halberdier": 1
+        },
+        "sameCost": true
+       },
+       {
+        "node": "16-5",
+        "out": "siege-rhino x2",
+        "to": {
+         "mallard-halberdier": 2
+        },
+        "sameCost": true
+       },
+       {
+        "node": "16-6",
+        "out": "siege-rhino x2",
+        "to": {
+         "mallard-halberdier": 2
+        },
+        "sameCost": true
+       }
+      ]
+     },
+     {
+      "map": "m3",
+      "no": 29,
+      "bossNode": "19-6",
+      "unit": [
+       "obsidian-scorpion"
+      ],
+      "swaps": [
+       {
+        "node": "19-1",
+        "out": "obsidian-scorpion x3",
+        "to": {
+         "fire-salamander": 1,
+         "basalt-boar": 2
+        },
+        "sameCost": true
+       },
+       {
+        "node": "19-3",
+        "out": "obsidian-scorpion x3",
+        "to": {
+         "basalt-boar": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "19-4",
+        "out": "obsidian-scorpion x3",
+        "to": {
+         "armadillo-guard": 3
+        },
+        "sameCost": true
+       },
+       {
+        "node": "19-5",
+        "out": "obsidian-scorpion x3",
+        "to": {
+         "armadillo-guard": 3
+        },
+        "sameCost": true
+       }
+      ]
+     }
+    ],
+    "hit": [
+     "Map 3 ml",
+     "Map 7 mw",
+     "Map 8 m8",
+     "Map 10 mh",
+     "Map 11 mr",
+     "Map 13 mk",
+     "Map 15 m7",
+     "Map 21 mt",
+     "Map 29 m3"
+    ],
+    "note": "pass 2, after the deck repair changed some bosses' auto leader"
+   }
+  ]
+ },
+ "flags": {
+  "cleared": [],
+  "set": []
+ },
+ "decks": [
+  {
+   "map": "mf",
+   "no": 1,
+   "node": "1-5",
+   "out": [
+    "badger-lumberjack x1"
+   ],
+   "to": {
+    "bramble-sprout": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "ml",
+   "no": 3,
+   "node": "15-2",
+   "out": [
+    "stoat-cutthroat x3"
+   ],
+   "to": {
+    "pronghorn-racer": 2,
+    "plains-zebra": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "ml",
+   "no": 3,
+   "node": "15-3",
+   "out": [
+    "stoat-cutthroat x3"
+   ],
+   "to": {
+    "warhorse-charger": 1,
+    "pronghorn-racer": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "ml",
+   "no": 3,
+   "node": "15-5",
+   "out": [
+    "adder-ambusher x1",
+    "boreal-elk x4",
+    "hoopoe-herald x1",
+    "sworn-shieldbearer x4",
+    "village-miller x4"
+   ],
+   "to": {
+    "pronghorn-racer": 2,
+    "fox-warchief": 4,
+    "grass-viper": 4,
+    "plains-zebra": 4
+   },
+   "left": {}
+  },
+  {
+   "map": "ml",
+   "no": 3,
+   "node": "15-6",
+   "out": [
+    "sworn-shieldbearer x4"
+   ],
+   "to": {
+    "plains-zebra": 3,
+    "elderhorn-monarch": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "ml",
+   "no": 3,
+   "node": "15-7",
+   "out": [
+    "siege-rhino x2"
+   ],
+   "to": {
+    "gale-swift": 1,
+    "pronghorn-racer": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mc",
+   "no": 5,
+   "node": "3-5",
+   "out": [
+    "golden-eagle-diver x4"
+   ],
+   "to": {
+    "peregrine-stooper": 1,
+    "hawk-arrowkeeper": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mc",
+   "no": 5,
+   "node": "3-6",
+   "out": [
+    "pika-hoarder x1"
+   ],
+   "to": {
+    "cormorant": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mp",
+   "no": 6,
+   "node": "2-A-4",
+   "out": [
+    "shoal-shark x1"
+   ],
+   "to": {
+    "raft-spider": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mw",
+   "no": 7,
+   "node": "5-5",
+   "out": [
+    "alley-cat x4"
+   ],
+   "to": {
+    "nutria-reedcutter": 1,
+    "fire-ant-raft": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mw",
+   "no": 7,
+   "node": "5-6",
+   "out": [
+    "mosquito-cloud x1",
+    "alley-cat x3"
+   ],
+   "to": {
+    "marsh-mallow-hare": 1,
+    "nutria-reedcutter": 1,
+    "muskrat-reedgatherer": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mw",
+   "no": 7,
+   "node": "5-7",
+   "out": [
+    "alligator-gar x1",
+    "mosquito-cloud x2",
+    "alley-cat x4"
+   ],
+   "to": {
+    "cypress-root-lurker": 4,
+    "bog-leech": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m8",
+   "no": 8,
+   "node": "6-1",
+   "out": [
+    "camouflage-frog x4"
+   ],
+   "to": {
+    "mosquito-cloud": 3,
+    "pond-algae": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m8",
+   "no": 8,
+   "node": "6-3",
+   "out": [
+    "camouflage-frog x3"
+   ],
+   "to": {
+    "pond-algae": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m8",
+   "no": 8,
+   "node": "6-4",
+   "out": [
+    "fire-ant-raft x2",
+    "water-shrew x1"
+   ],
+   "to": {
+    "mosquito-cloud": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mh",
+   "no": 10,
+   "node": "12-1",
+   "out": [
+    "thorn-shrike x4"
+   ],
+   "to": {
+    "clover-butterfly": 3,
+    "briarback-hedgehog": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mh",
+   "no": 10,
+   "node": "12-2",
+   "out": [
+    "thorn-shrike x3"
+   ],
+   "to": {
+    "barkplate-beetle": 1,
+    "briarback-hedgehog": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mh",
+   "no": 10,
+   "node": "12-3",
+   "out": [
+    "chipmunk-hoarder x1",
+    "quill-thorn-boar x2",
+    "mouse-sapper x5"
+   ],
+   "to": {
+    "anvil-thrush": 3,
+    "briarback-hedgehog": 3,
+    "bison-bulldozer": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mr",
+   "no": 11,
+   "node": "13-4",
+   "out": [
+    "slow-worm x1"
+   ],
+   "to": {
+    "beaver-feller": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mo",
+   "no": 12,
+   "node": "0-B-1",
+   "out": [
+    "bramblewood-lynx x1"
+   ],
+   "to": {
+    "proboscis-monkey": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mo",
+   "no": 12,
+   "node": "0-B-2",
+   "out": [
+    "bramblewood-lynx x1"
+   ],
+   "to": {
+    "strangler-vine": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mo",
+   "no": 12,
+   "node": "0-B-3",
+   "out": [
+    "bramblewood-lynx x1",
+    "quill-thorn-boar x2"
+   ],
+   "to": {
+    "grass-snake": 2,
+    "barkplate-beetle": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mo",
+   "no": 12,
+   "node": "0-B-4",
+   "out": [
+    "quill-thorn-boar x1"
+   ],
+   "to": {
+    "proboscis-monkey": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mk",
+   "no": 13,
+   "node": "9-1",
+   "out": [
+    "proboscis-monkey x3",
+    "fiddler-crab-swarm x1"
+   ],
+   "to": {
+    "electric-ray": 2,
+    "horseshoe-crab": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mk",
+   "no": 13,
+   "node": "9-2",
+   "out": [
+    "sunbittern-strider x1"
+   ],
+   "to": {
+    "mangrove-monitor": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mk",
+   "no": 13,
+   "node": "9-3",
+   "out": [
+    "sunbittern-strider x4"
+   ],
+   "to": {
+    "banded-sea-krait": 1,
+    "horseshoe-crab": 1,
+    "alligator-gar": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mk",
+   "no": 13,
+   "node": "9-4",
+   "out": [
+    "alley-cat x1",
+    "mangrove-mudskipper x3",
+    "reef-shark x2",
+    "fiddler-crab-swarm x1"
+   ],
+   "to": {
+    "nutria-reedcutter": 4,
+    "ironclaw-fiddler": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mk",
+   "no": 13,
+   "node": "9-5",
+   "out": [
+    "proboscis-monkey x4"
+   ],
+   "to": {
+    "electric-ray": 2,
+    "mangrove-monitor": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m2",
+   "no": 14,
+   "node": "4-3",
+   "out": [
+    "slow-worm x3",
+    "water-shrew x4"
+   ],
+   "to": {
+    "beaver-lumberjack": 1,
+    "pond-algae": 3,
+    "river-mink": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m2",
+   "no": 14,
+   "node": "4-5",
+   "out": [
+    "slow-worm x4"
+   ],
+   "to": {
+    "kittiwake-flock": 3,
+    "conch-crawler": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m2",
+   "no": 14,
+   "node": "m2-c1",
+   "out": [
+    "orca-vanguard x1",
+    "beaver-builder x3",
+    "humpback-elder x1",
+    "open-ocean-hermit-crab x4"
+   ],
+   "to": {
+    "kraken-spawnling": 3,
+    "dolphin-knight": 3,
+    "clownfish-scout": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m7",
+   "no": 15,
+   "node": "10-2",
+   "out": [
+    "clownfish-scout x2"
+   ],
+   "to": {
+    "dolphin-knight": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m7",
+   "no": 15,
+   "node": "10-3",
+   "out": [
+    "clownfish-scout x2"
+   ],
+   "to": {
+    "sea-turtle-elder": 1,
+    "dolphin-knight": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m7",
+   "no": 15,
+   "node": "10-8",
+   "out": [
+    "clownfish-scout x4"
+   ],
+   "to": {
+    "conch-crawler": 3,
+    "crown-of-thorns-star": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m7",
+   "no": 15,
+   "node": "10-9",
+   "out": [
+    "clownfish-scout x4",
+    "orca-vanguard x4",
+    "pincushion-urchin x1"
+   ],
+   "to": {
+    "ironclaw-fiddler": 2,
+    "sea-turtle-elder": 2,
+    "kraken-spawnling": 4,
+    "conch-crawler": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mj",
+   "no": 16,
+   "node": "10-A-2",
+   "out": [
+    "orca-vanguard x1"
+   ],
+   "to": {
+    "coral-reef-shark": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mj",
+   "no": 16,
+   "node": "10-A-5",
+   "out": [
+    "orca-vanguard x3"
+   ],
+   "to": {
+    "mantis-shrimp": 1,
+    "sea-turtle-elder": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m5",
+   "no": 17,
+   "node": "14-1",
+   "out": [
+    "meerkat-sentry x2"
+   ],
+   "to": {
+    "crocodile-ambusher": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m5",
+   "no": 17,
+   "node": "14-2",
+   "out": [
+    "meerkat-sentry x4"
+   ],
+   "to": {
+    "stoat-cutthroat": 1,
+    "acacia-giraffe": 1,
+    "crocodile-ambusher": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m5",
+   "no": 17,
+   "node": "14-3",
+   "out": [
+    "meerkat-sentry x2"
+   ],
+   "to": {
+    "badger-lumberjack": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m5",
+   "no": 17,
+   "node": "14-4",
+   "out": [
+    "hollow-belly-rat x1"
+   ],
+   "to": {
+    "river-mink": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m5",
+   "no": 17,
+   "node": "14-5",
+   "out": [
+    "meerkat-sentry x4",
+    "hollow-belly-rat x1"
+   ],
+   "to": {
+    "marula-elephant": 1,
+    "grizzly-vanguard": 3,
+    "howdah-archers": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m5",
+   "no": 17,
+   "node": "14-6",
+   "out": [
+    "hollow-belly-rat x1"
+   ],
+   "to": {
+    "badger-lumberjack": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "my",
+   "no": 18,
+   "node": "14-A-2",
+   "out": [
+    "canopy-sloth-guardian x4"
+   ],
+   "to": {
+    "amber-cicada": 2,
+    "bramblewood-macaque": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "my",
+   "no": 18,
+   "node": "14-A-4",
+   "out": [
+    "canopy-sloth-guardian x4"
+   ],
+   "to": {
+    "camouflage-frog": 2,
+    "hercules-beetle": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "my",
+   "no": 18,
+   "node": "14-A-5",
+   "out": [
+    "canopy-sloth-guardian x4"
+   ],
+   "to": {
+    "dhole-matriarch": 1,
+    "jaguar-stalker": 1,
+    "amber-cicada": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mpd",
+   "no": 20,
+   "node": "18-A-1",
+   "out": [
+    "dust-hyena x4"
+   ],
+   "to": {
+    "pale-oryx": 3,
+    "dromedary": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mt",
+   "no": 21,
+   "node": "16-1",
+   "out": [
+    "boreal-elk x3",
+    "bramblewood-lynx x3",
+    "sworn-shieldbearer x1"
+   ],
+   "to": {
+    "raft-spider": 3,
+    "mallard-halberdier": 3,
+    "siege-rhino": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mt",
+   "no": 21,
+   "node": "16-2",
+   "out": [
+    "boreal-elk x4"
+   ],
+   "to": {
+    "grizzly-vanguard": 3,
+    "mallard-halberdier": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mt",
+   "no": 21,
+   "node": "16-4",
+   "out": [
+    "mountain-hare x1",
+    "upside-down-bat x3"
+   ],
+   "to": {
+    "cone-cutter-squirrel": 3,
+    "snowshoe-hare": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mt",
+   "no": 21,
+   "node": "16-5",
+   "out": [
+    "boreal-elk x3",
+    "upside-down-bat x4"
+   ],
+   "to": {
+    "grizzly-vanguard": 2,
+    "siege-rhino": 1,
+    "cone-cutter-squirrel": 3,
+    "snowshoe-hare": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mt",
+   "no": 21,
+   "node": "16-6",
+   "out": [
+    "boreal-elk x4",
+    "upside-down-bat x4"
+   ],
+   "to": {
+    "grizzly-vanguard": 2,
+    "siege-rhino": 1,
+    "cone-cutter-squirrel": 3,
+    "snowshoe-hare": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mt",
+   "no": 21,
+   "node": "16-7",
+   "out": [
+    "dhole-matriarch x2",
+    "sworn-shieldbearer x1"
+   ],
+   "to": {
+    "siege-rhino": 1,
+    "farm-dog": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-1",
+   "out": [
+    "glacier-yak x2",
+    "ice-crevasse-wolf x3"
+   ],
+   "to": {
+    "cataphract-destrier": 2,
+    "arctic-tern": 1,
+    "cone-cutter-squirrel": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-2",
+   "out": [
+    "glacier-yak x4",
+    "boreal-elk x1"
+   ],
+   "to": {
+    "briarback-hedgehog": 3,
+    "elderhorn-monarch": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-4",
+   "out": [
+    "glacier-yak x4",
+    "ice-crevasse-wolf x2"
+   ],
+   "to": {
+    "elderhorn-monarch": 3,
+    "warhorse-charger": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-5",
+   "out": [
+    "ice-crevasse-wolf x3"
+   ],
+   "to": {
+    "pinecone-sapper": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-6",
+   "out": [
+    "glacier-yak x4"
+   ],
+   "to": {
+    "elderhorn-monarch": 3,
+    "warhorse-charger": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-7",
+   "out": [
+    "glacier-yak x4"
+   ],
+   "to": {
+    "elderhorn-monarch": 3,
+    "warhorse-charger": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m6",
+   "no": 22,
+   "node": "17-8",
+   "out": [
+    "glacier-yak x4",
+    "ice-crevasse-wolf x3"
+   ],
+   "to": {
+    "elderhorn-monarch": 3,
+    "cataphract-destrier": 1,
+    "briarback-hedgehog": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mi",
+   "no": 23,
+   "node": "17-A-1",
+   "out": [
+    "ice-crevasse-wolf x3"
+   ],
+   "to": {
+    "giant-clam": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mi",
+   "no": 23,
+   "node": "17-A-3",
+   "out": [
+    "ice-crevasse-wolf x2"
+   ],
+   "to": {
+    "badger-berserker": 1,
+    "ringed-seal": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mi",
+   "no": 23,
+   "node": "17-A-4",
+   "out": [
+    "ice-crevasse-wolf x2"
+   ],
+   "to": {
+    "giant-clam": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-1",
+   "out": [
+    "eyrie-warden x1",
+    "mountain-hare x3"
+   ],
+   "to": {
+    "nightshade-moth": 3,
+    "apollo-butterfly": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-2",
+   "out": [
+    "eyrie-warden x3",
+    "chipmunk-hoarder x3"
+   ],
+   "to": {
+    "eagle-owl-quartermaster": 1,
+    "peak-condor": 3,
+    "apollo-butterfly": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-3",
+   "out": [
+    "eyrie-warden x3",
+    "mountain-hare x1"
+   ],
+   "to": {
+    "swamp-alligator": 3,
+    "apollo-butterfly": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-4",
+   "out": [
+    "the-gannet-queen x1",
+    "stonedrop-vulture x2"
+   ],
+   "to": {
+    "swamp-alligator": 1,
+    "apollo-butterfly": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-5",
+   "out": [
+    "chipmunk-hoarder x1",
+    "mountain-hare x4",
+    "stonedrop-vulture x3"
+   ],
+   "to": {
+    "gannet-nestweaver": 3,
+    "kittiwake-flock": 3,
+    "anvil-thrush": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-6",
+   "out": [
+    "eyrie-warden x2"
+   ],
+   "to": {
+    "nightshade-moth": 1,
+    "peak-condor": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-7",
+   "out": [
+    "chipmunk-hoarder x4"
+   ],
+   "to": {
+    "beaver-lumberjack": 3,
+    "peak-condor": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-8",
+   "out": [
+    "mountain-hare x4",
+    "stonedrop-vulture x2"
+   ],
+   "to": {
+    "apollo-butterfly": 3,
+    "gannet-nestweaver": 1,
+    "golden-eagle-diver": 1,
+    "nightshade-moth": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-9",
+   "out": [
+    "chipmunk-hoarder x4",
+    "stonedrop-vulture x3"
+   ],
+   "to": {
+    "apollo-butterfly": 2,
+    "kittiwake-flock": 2,
+    "golden-eagle-diver": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m10",
+   "no": 25,
+   "node": "11-10",
+   "out": [
+    "chipmunk-hoarder x1",
+    "eyrie-warden x4"
+   ],
+   "to": {
+    "gannet-nestweaver": 1,
+    "ibex-rockcaller": 1,
+    "peak-condor": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "mv",
+   "no": 26,
+   "node": "11-A-1",
+   "out": [
+    "the-gannet-queen x2"
+   ],
+   "to": {
+    "snow-leopard": 1,
+    "apollo-butterfly": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mv",
+   "no": 26,
+   "node": "11-A-3",
+   "out": [
+    "the-gannet-queen x1"
+   ],
+   "to": {
+    "gangrenous-leech": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mv",
+   "no": 26,
+   "node": "11-A-4",
+   "out": [
+    "the-gannet-queen x1"
+   ],
+   "to": {
+    "eyrie-warden": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m21",
+   "no": 27,
+   "node": "21-1",
+   "out": [
+    "honey-badger-fury x1",
+    "magma-titan x4"
+   ],
+   "to": {
+    "fumarole-ibex": 2,
+    "mountain-goat-climber": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m21",
+   "no": 27,
+   "node": "21-2",
+   "out": [
+    "honey-badger-fury x1",
+    "magma-titan x4"
+   ],
+   "to": {
+    "mountain-goat-climber": 1,
+    "alpine-marmot": 3,
+    "eyrie-warden": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m21",
+   "no": 27,
+   "node": "21-3",
+   "out": [
+    "honey-badger-fury x1",
+    "magma-titan x4"
+   ],
+   "to": {
+    "alpine-swift": 3,
+    "mountain-goat-climber": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m21",
+   "no": 27,
+   "node": "21-4",
+   "out": [
+    "honey-badger-fury x1",
+    "magma-titan x4"
+   ],
+   "to": {
+    "alpine-swift": 1,
+    "mountain-goat-climber": 3,
+    "alpine-marmot": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m21",
+   "no": 27,
+   "node": "21-5",
+   "out": [
+    "honey-badger-fury x1",
+    "magma-titan x1"
+   ],
+   "to": {
+    "alpine-swift": 1,
+    "glacier-yak": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m21",
+   "no": 27,
+   "node": "21-6",
+   "out": [
+    "honey-badger-fury x1",
+    "magma-titan x4"
+   ],
+   "to": {
+    "archerfish": 3,
+    "mountain-goat-climber": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-1",
+   "out": [
+    "phoenix-fledgling x1"
+   ],
+   "to": {
+    "glacier-yak": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-2",
+   "out": [
+    "phoenix-fledgling x1"
+   ],
+   "to": {
+    "glacier-wolf-pack": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-3",
+   "out": [
+    "pumice-beetle x1"
+   ],
+   "to": {
+    "cinder-skeleton": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-4",
+   "out": [
+    "phoenix-fledgling x1"
+   ],
+   "to": {
+    "glacier-yak": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-5",
+   "out": [
+    "phoenix-fledgling x1"
+   ],
+   "to": {
+    "glacier-wolf-pack": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-6",
+   "out": [
+    "rimeheart-colossus x1",
+    "phoenix-fledgling x1"
+   ],
+   "to": {
+    "glacier-yak": 1,
+    "glacier-wolf-pack": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-7",
+   "out": [
+    "rimeheart-colossus x1",
+    "pumice-beetle x1",
+    "phoenix-fledgling x1"
+   ],
+   "to": {
+    "cinder-skeleton": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m22",
+   "no": 28,
+   "node": "22-8",
+   "out": [
+    "rimeheart-colossus x1"
+   ],
+   "to": {
+    "glacier-yak": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "19-1",
+   "out": [
+    "glacier-yak x1"
+   ],
+   "to": {
+    "elderhorn-monarch": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "19-2",
+   "out": [
+    "smoke-raccoon x3"
+   ],
+   "to": {
+    "stalactite-golem": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "19-3",
+   "out": [
+    "glacier-yak x1"
+   ],
+   "to": {
+    "stalactite-golem": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "19-4",
+   "out": [
+    "glacier-yak x1",
+    "smoke-raccoon x3"
+   ],
+   "to": {
+    "elderhorn-monarch": 1,
+    "basalt-boar": 2,
+    "pinecone-sapper": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "19-5",
+   "out": [
+    "glacier-yak x1",
+    "honey-badger-fury x4",
+    "smoke-raccoon x4"
+   ],
+   "to": {
+    "elderhorn-monarch": 3,
+    "fire-salamander": 1,
+    "basalt-boar": 4,
+    "armadillo-guard": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "19-6",
+   "out": [
+    "honey-badger-fury x4",
+    "magma-salamander x1"
+   ],
+   "to": {
+    "stalactite-golem": 3,
+    "elderhorn-monarch": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m3",
+   "no": 29,
+   "node": "m3-c1",
+   "out": [
+    "yeti x4",
+    "land-tiller x2",
+    "quill-volley x2",
+    "glacial-ape-king x1",
+    "porcupine-roller x1"
+   ],
+   "to": {
+    "elderhorn-monarch": 4,
+    "pinecone-sapper": 4,
+    "stalactite-golem": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-1",
+   "out": [
+    "magma-titan x4"
+   ],
+   "to": {
+    "malachite-golem": 2,
+    "stalactite-golem": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-2",
+   "out": [
+    "magma-titan x4"
+   ],
+   "to": {
+    "malachite-golem": 1,
+    "peak-condor": 2,
+    "obsidian-scorpion": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-3",
+   "out": [
+    "magma-titan x5"
+   ],
+   "to": {
+    "smoke-raccoon": 3,
+    "obsidian-scorpion": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-4",
+   "out": [
+    "magma-titan x2"
+   ],
+   "to": {
+    "stalactite-golem": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-6",
+   "out": [
+    "magma-titan x1"
+   ],
+   "to": {
+    "cinder-hornet": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-7",
+   "out": [
+    "tide-spirit x2"
+   ],
+   "to": {
+    "cinder-gecko": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m9",
+   "no": 30,
+   "node": "19-A-8",
+   "out": [
+    "magma-titan x3",
+    "tide-spirit x1"
+   ],
+   "to": {
+    "malachite-golem": 1,
+    "stalactite-golem": 2,
+    "cinder-gecko": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "me",
+   "no": 31,
+   "node": "20-A-1",
+   "out": [
+    "brimstone-hound x3",
+    "ossuary-lammergeier x1",
+    "vampire-roost x4"
+   ],
+   "to": {
+    "carrion-beetle": 2,
+    "deep-cave-troll": 3,
+    "berserker-boar": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "me",
+   "no": 31,
+   "node": "20-A-2",
+   "out": [
+    "ancient-sloth-titan x1"
+   ],
+   "to": {
+    "deep-cave-troll": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "me",
+   "no": 31,
+   "node": "20-A-3",
+   "out": [
+    "brimstone-hound x3"
+   ],
+   "to": {
+    "carrion-beetle": 1,
+    "honey-badger-fury": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "me",
+   "no": 31,
+   "node": "20-A-4",
+   "out": [
+    "brimstone-hound x3"
+   ],
+   "to": {
+    "ur-elk": 1,
+    "honey-badger-fury": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "me",
+   "no": 31,
+   "node": "20-A-5",
+   "out": [
+    "vampire-roost x1",
+    "brimstone-hound x2"
+   ],
+   "to": {
+    "stalactite-golem": 2,
+    "ur-elk": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "me",
+   "no": 31,
+   "node": "20-A-7",
+   "out": [
+    "brimstone-hound x4",
+    "vampire-roost x1"
+   ],
+   "to": {
+    "carrion-beetle": 2,
+    "ur-elk": 1,
+    "berserker-boar": 1,
+    "stalactite-golem": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m11",
+   "no": 32,
+   "node": "20-7",
+   "out": [
+    "honey-badger-fury x1"
+   ],
+   "to": {
+    "obsidian-scorpion": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m11",
+   "no": 32,
+   "node": "20-10",
+   "out": [
+    "honey-badger-fury x1"
+   ],
+   "to": {
+    "sand-widow": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-1",
+   "out": [
+    "blind-cave-fish x2",
+    "rot-swollen-carcass x1"
+   ],
+   "to": {
+    "hawthorn-shieldbug": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-2",
+   "out": [
+    "blind-cave-fish x4",
+    "rot-swollen-carcass x1"
+   ],
+   "to": {
+    "star-nosed-mole": 1,
+    "cave-flitter": 4
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-3",
+   "out": [
+    "blind-cave-fish x4",
+    "sulfur-cinder-moth x1"
+   ],
+   "to": {
+    "cave-olm": 2,
+    "ghost-crayfish": 1,
+    "cave-flitter": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-4",
+   "out": [
+    "blind-cave-fish x4",
+    "rot-swollen-carcass x1",
+    "sulfur-cinder-moth x1"
+   ],
+   "to": {
+    "cave-olm": 1,
+    "glow-worm": 2,
+    "hawthorn-shieldbug": 3
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-5",
+   "out": [
+    "sulfur-cinder-moth x1"
+   ],
+   "to": {
+    "hawthorn-shieldbug": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-6",
+   "out": [
+    "blind-cave-fish x4",
+    "sulfur-cinder-moth x4"
+   ],
+   "to": {
+    "cave-olm": 2,
+    "cave-flitter": 4,
+    "corpse-flower-beetle": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-7",
+   "out": [
+    "blind-cave-fish x4",
+    "rot-swollen-carcass x1",
+    "sulfur-cinder-moth x2"
+   ],
+   "to": {
+    "ghost-crayfish": 2,
+    "hawthorn-shieldbug": 3,
+    "corpse-flower-beetle": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "m4",
+   "no": 33,
+   "node": "8-8",
+   "out": [
+    "rot-swollen-carcass x1",
+    "sulfur-cinder-moth x1"
+   ],
+   "to": {
+    "echo-screecher": 1,
+    "gallery-orb-weaver": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mn",
+   "no": 34,
+   "node": "8-A-2",
+   "out": [
+    "blind-cave-fish x3"
+   ],
+   "to": {
+    "glow-worm": 2,
+    "stalactite-golem": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mg",
+   "no": 9,
+   "node": "2-B-1",
+   "out": [
+    "gallery-orb-weaver x1"
+   ],
+   "to": {
+    "pincushion-urchin": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mg",
+   "no": 9,
+   "node": "mg-c1",
+   "out": [
+    "tide-pool-crab x1",
+    "blind-cave-fish x2",
+    "sulfur-vent-crab x2"
+   ],
+   "to": {
+    "pincushion-urchin": 4,
+    "gull-thief": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mg",
+   "no": 9,
+   "node": "mg-c2",
+   "out": [
+    "tide-pool-crab x1",
+    "blind-cave-fish x2",
+    "sulfur-vent-crab x2"
+   ],
+   "to": {
+    "pincushion-urchin": 4,
+    "gull-thief": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mx",
+   "no": 32,
+   "node": "20-B-1",
+   "out": [
+    "deep-cave-troll x4"
+   ],
+   "to": {
+    "granite-ox-golem": 2,
+    "magma-titan": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "mx",
+   "no": 32,
+   "node": "20-B-2",
+   "out": [
+    "deep-cave-troll x4"
+   ],
+   "to": {
+    "ur-elk": 1,
+    "obsidian-scorpion": 2,
+    "ancient-sloth-titan": 1
+   },
+   "left": {}
+  },
+  {
+   "map": "mx",
+   "no": 32,
+   "node": "20-B-4",
+   "out": [
+    "deep-cave-troll x4"
+   ],
+   "to": {
+    "magma-titan": 2,
+    "vampire-roost": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "ms",
+   "no": 15,
+   "node": "5-A-1",
+   "out": [
+    "anhinga-spearbird x4"
+   ],
+   "to": {
+    "nutria-reedcutter": 2,
+    "crocodile-ambusher": 2
+   },
+   "left": {}
+  },
+  {
+   "map": "ms",
+   "no": 15,
+   "node": "5-A-4",
+   "out": [
+    "matamata x3"
+   ],
+   "to": {
+    "river-carp": 2,
+    "cypress-root-lurker": 1
+   },
+   "left": {}
+  }
+ ],
+ "prune": [
+  "2026-12-01 MAPORDER1-D prune m21 (Map 27) SPECIAL -ur-elk: no fight of the map fields it and CARDMAP1 does not list it",
+  "2026-12-01 MAPORDER1-D prune m11 (Map 32) SPECIAL -frillneck-duelist -the-contradiction: no fight of the map fields it and CARDMAP1 does not list it"
+ ],
+ "firstClear": {
+  "packCards": 47,
+  "packs": 41
+ }
+}

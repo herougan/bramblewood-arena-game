@@ -57,7 +57,7 @@ const cards = J('canonical/cards.json').map(c=> c && require('../bramblewood-ski
   const oc = cp.spawnSync('node', ['tools/bal13/decks_2026_11_02.js', 'overcap'], { cwd: ROOT, encoding: 'utf8' }).stdout || '';
   ok(/: 0 to swap, 0 kept and flagged/.test(oc), 'BAL13-2 a: no road fight fields a card over its rarity cap (overcap: 0 to swap, 0 flagged)');
   ok(['echidna-quillshot', 'anvilwhisker-otter'].every(id => v(id).ok), 'the moved reward cards stay in band');
-  const obt = J('canonical/card-obtain-maps.json'); ok(obt.maps['anvilwhisker-otter'] === 19, 'card-obtain-maps: Anvilwhisker Otter obtainable on Map 19'); }
+  const obt = J('canonical/card-obtain-maps.json'); ok(obt.maps['anvilwhisker-otter'] === 29, 'card-obtain-maps: Anvilwhisker Otter obtainable on Map 29 (Ashen Spurn\'s 19-6; 2026-12-01 MAPORDER1-D: Map 19 in the old order)'); }
 
 // ---- 4. engine: a Spawner's row (ENG18-5 b)
 { const H = require('./lib/harness.js'), E = H.Engine, so = id => id === 1 ? 'A' : 'B';

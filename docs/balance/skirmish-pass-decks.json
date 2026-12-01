@@ -4,39 +4,6 @@
  "road": {
   "1": {
    "pool": 44,
-   "score": 100,
-   "cards": [
-    {
-     "id": "crimson-wing-recruit",
-     "name": "Crimson Recruit",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "bee-forager",
-     "name": "Bee Forager",
-     "n": 4
-    },
-    {
-     "id": "duck-paddler",
-     "name": "Duck Paddler",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-10-28"
-  },
-  "2": {
-   "pool": 46,
    "score": 93.3,
    "cards": [
     {
@@ -55,41 +22,145 @@
      "n": 4
     },
     {
-     "id": "bee-forager",
-     "name": "Bee Forager",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
     },
     {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
      "n": 4
     }
    ],
    "level": 0,
-   "generated": "2026-10-28"
+   "generated": "2026-11-30"
   },
-  "3": {
-   "pool": 49,
-   "score": 88.1,
+  "2": {
+   "pool": 46,
+   "score": 88.3,
    "cards": [
+    {
+     "id": "crimson-wing-recruit",
+     "name": "Crimson Recruit",
+     "n": 4
+    },
     {
      "id": "tunnel-ant",
      "name": "Tunnel Ant",
      "n": 4
     },
     {
-     "id": "thorn-shrike",
-     "name": "Thorn Shrike",
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 4
+    },
+    {
+     "id": "pond-trout",
+     "name": "Pond Trout",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "3": {
+   "pool": 47,
+   "score": 97.6,
+   "cards": [
+    {
+     "id": "crimson-wing-recruit",
+     "name": "Crimson Recruit",
+     "n": 4
+    },
+    {
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
+     "n": 4
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 4
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "4": {
+   "pool": 50,
+   "score": 78.4,
+   "cards": [
+    {
+     "id": "crimson-wing-recruit",
+     "name": "Crimson Recruit",
+     "n": 4
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 4
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "n": 4
+    },
+    {
+     "id": "phoenix-mushrooms",
+     "name": "Honey Fungus",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "5": {
+   "pool": 53,
+   "score": 72.6,
+   "cards": [
+    {
+     "id": "otter-guard",
+     "name": "Otter Guard",
      "n": 4
     },
     {
      "id": "conch-herald",
      "name": "Conch Herald",
+     "n": 2
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "n": 2
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
      "n": 4
     },
     {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
+     "id": "river-carp",
+     "name": "River Carp",
      "n": 4
     },
     {
@@ -99,315 +170,25 @@
     }
    ],
    "level": 0,
-   "generated": "2026-11-18"
-  },
-  "4": {
-   "pool": 52,
-   "score": 71.7,
-   "cards": [
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 4
-    },
-    {
-     "id": "otter-guard",
-     "name": "Otter Guard",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 2
-    },
-    {
-     "id": "rabbit-kit",
-     "name": "Rabbit Kit",
-     "n": 2
-    }
-   ],
-   "level": 0,
-   "generated": "2026-10-28"
-  },
-  "5": {
-   "pool": 56,
-   "score": 96.4,
-   "cards": [
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 4
-    },
-    {
-     "id": "otter-guard",
-     "name": "Otter Guard",
-     "n": 4
-    },
-    {
-     "id": "rabbit-kit",
-     "name": "Rabbit Kit",
-     "n": 2
-    },
-    {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 2
-    },
-    {
-     "id": "meadow-frog",
-     "name": "Meadow Frog",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-10-28"
+   "generated": "2026-11-30"
   },
   "6": {
-   "pool": 59,
-   "score": 69.8,
+   "pool": 57,
+   "score": 100,
    "cards": [
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 4
-    },
     {
      "id": "otter-guard",
      "name": "Otter Guard",
      "n": 4
     },
     {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
+     "id": "border-collie",
+     "name": "Border Collie",
      "n": 2
-    },
-    {
-     "id": "meadow-frog",
-     "name": "Meadow Frog",
-     "n": 4
     },
     {
      "id": "burrow-rabbit",
      "name": "Burrow Rabbit",
-     "n": 2
-    }
-   ],
-   "level": 0,
-   "generated": "2026-10-28"
-  },
-  "7": {
-   "pool": 63,
-   "score": 66.7,
-   "cards": [
-    {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
-    },
-    {
-     "id": "greyplume-fledgling",
-     "name": "Greyplume Fledgling",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-10-28"
-  },
-  "8": {
-   "pool": 65,
-   "score": 45.8,
-   "cards": [
-    {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    },
-    {
-     "id": "otter-guard",
-     "name": "Otter Guard",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-10-28",
-   "edited": "2026-11-24 (REFIT20, REFIT13-1 a): Muskrat Lodgekeeper x4 -> Worker Ant x4 by hand; score not re-read"
-  },
-  "9": {
-   "pool": 70,
-   "score": 98.8,
-   "cards": [
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
-    },
-    {
-     "id": "shoal-shark",
-     "name": "Shoal Shark",
-     "n": 4
-    },
-    {
-     "id": "conch-herald",
-     "name": "Conch Herald",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-11-18"
-  },
-  "10": {
-   "pool": 73,
-   "score": 88,
-   "cards": [
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "phoenix-mushrooms",
-     "name": "Phoenix Mushrooms",
-     "n": 2
-    },
-    {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
-     "n": 4
-    },
-    {
-     "id": "sheep",
-     "name": "Sheep",
-     "n": 4
-    },
-    {
-     "id": "balloon-archer",
-     "name": "Balloon Archer",
-     "n": 2
-    },
-    {
-     "id": "shoal-shark",
-     "name": "Shoal Shark",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-11-18"
-  },
-  "11": {
-   "pool": 76,
-   "score": 90.8,
-   "cards": [
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "sheep",
-     "name": "Sheep",
-     "n": 4
-    },
-    {
-     "id": "balloon-archer",
-     "name": "Balloon Archer",
-     "n": 2
-    },
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "n": 2
-    },
-    {
-     "id": "giant-cave-huntsman",
-     "name": "Giant Cave Huntsman",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    }
-   ],
-   "level": 3,
-   "generated": "2026-11-18"
-  },
-  "12": {
-   "pool": 80,
-   "score": 91.7,
-   "cards": [
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 1
-    },
-    {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
      "n": 4
     },
     {
@@ -416,65 +197,296 @@
      "n": 4
     },
     {
-     "id": "meerkat-wayfarer",
-     "name": "Meerkat Wayfarer",
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 4
+    },
+    {
+     "id": "balloon-archer",
+     "name": "Balloon Archer",
+     "n": 2
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "7": {
+   "pool": 59,
+   "score": 94,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "soldier-ant",
+     "name": "Soldier Ant",
+     "n": 4
+    },
+    {
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
+     "n": 4
+    },
+    {
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 4
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "8": {
+   "pool": 62,
+   "score": 93.8,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "ant-scout",
+     "name": "Ant Scout",
+     "n": 4
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 4
+    },
+    {
+     "id": "balloon-archer",
+     "name": "Balloon Archer",
+     "n": 4
+    },
+    {
+     "id": "beaver-lumberjack",
+     "name": "Beaver Lumberjack",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "9": {
+   "pool": 66,
+   "score": 68.1,
+   "cards": [
+    {
+     "id": "ant-scout",
+     "name": "Ant Scout",
+     "n": 4
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 4
+    },
+    {
+     "id": "balloon-archer",
+     "name": "Balloon Archer",
+     "n": 4
+    },
+    {
+     "id": "beaver-lumberjack",
+     "name": "Beaver Lumberjack",
+     "n": 4
+    },
+    {
+     "id": "booming-bittern",
+     "name": "Booming Bittern",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "10": {
+   "pool": 68,
+   "score": 64.3,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
      "n": 4
     },
     {
      "id": "bee-sentry",
      "name": "Bee Sentry",
      "n": 4
+    },
+    {
+     "id": "soldier-ant",
+     "name": "Soldier Ant",
+     "n": 4
+    },
+    {
+     "id": "thorn-shrike",
+     "name": "Thorn Shrike",
+     "n": 4
+    },
+    {
+     "id": "sheep",
+     "name": "Sheep",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-11-30"
+  },
+  "11": {
+   "pool": 72,
+   "score": 68.8,
+   "cards": [
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 4
+    },
+    {
+     "id": "quillguard",
+     "name": "Quillguard",
+     "n": 4
+    },
+    {
+     "id": "mallard-marauder",
+     "name": "Mallard Marauder",
+     "n": 4
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "n": 4
+    },
+    {
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 4
     }
    ],
    "level": 3,
-   "generated": "2026-11-18"
+   "generated": "2026-11-30"
+  },
+  "12": {
+   "pool": 74,
+   "score": 93.8,
+   "cards": [
+    {
+     "id": "mallard-marauder",
+     "name": "Mallard Marauder",
+     "n": 4
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "n": 4
+    },
+    {
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 4
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 4
+    },
+    {
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
+     "n": 4
+    }
+   ],
+   "level": 3,
+   "generated": "2026-11-30"
   },
   "13": {
-   "pool": 84,
-   "score": 91.7,
+   "pool": 75,
+   "score": 67.9,
    "cards": [
     {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
-    },
-    {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
+     "id": "worker-ant",
+     "name": "Worker Ant",
      "n": 4
     },
     {
-     "id": "river-carp",
-     "name": "River Carp",
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
      "n": 4
     },
     {
-     "id": "meerkat-wayfarer",
-     "name": "Meerkat Wayfarer",
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
      "n": 4
     },
     {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 1
+     "id": "clover-butterfly",
+     "name": "Clover Butterfly",
+     "n": 4
     },
     {
-     "id": "quillguard",
-     "name": "Quillguard",
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
      "n": 4
     }
    ],
    "level": 3,
-   "generated": "2026-11-18"
+   "generated": "2026-11-30"
   },
   "14": {
-   "pool": 86,
-   "score": 83.3,
+   "pool": 78,
+   "score": 82,
    "cards": [
     {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 4
+    },
+    {
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
+     "n": 4
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 4
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 4
+    }
+   ],
+   "level": 3,
+   "generated": "2026-11-30"
+  },
+  "15": {
+   "pool": 82,
+   "score": 69.4,
+   "cards": [
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 4
     },
     {
      "id": "tide-spirit",
@@ -482,37 +494,32 @@
      "n": 4
     },
     {
-     "id": "river-carp",
-     "name": "River Carp",
-     "n": 4
-    },
-    {
-     "id": "meerkat-wayfarer",
-     "name": "Meerkat Wayfarer",
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
      "n": 4
     },
     {
      "id": "otter-centurion",
      "name": "Otter Centurion",
-     "n": 1
-    },
-    {
-     "id": "quillguard",
-     "name": "Quillguard",
      "n": 4
     }
    ],
    "level": 3,
-   "generated": "2026-11-18"
+   "generated": "2026-11-30"
   },
-  "15": {
-   "pool": 89,
-   "score": 96.4,
+  "16": {
+   "pool": 85,
+   "score": 93.3,
    "cards": [
     {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 4
     },
     {
      "id": "tide-spirit",
@@ -520,8 +527,97 @@
      "n": 4
     },
     {
-     "id": "river-carp",
-     "name": "River Carp",
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    }
+   ],
+   "level": 3.18,
+   "generated": "2026-11-30"
+  },
+  "17": {
+   "pool": 86,
+   "score": 78.1,
+   "cards": [
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 4
+    },
+    {
+     "id": "tide-spirit",
+     "name": "Tide Seahorse",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    }
+   ],
+   "level": 3.36,
+   "generated": "2026-11-30"
+  },
+  "18": {
+   "pool": 89,
+   "score": 81.7,
+   "cards": [
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "tide-spirit",
+     "name": "Tide Seahorse",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 4
+    }
+   ],
+   "level": 3.54,
+   "generated": "2026-11-30"
+  },
+  "19": {
+   "pool": 92,
+   "score": 84.5,
+   "cards": [
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
      "n": 4
     },
     {
@@ -532,29 +628,29 @@
     {
      "id": "millipede-hauler",
      "name": "Millipede Hauler",
-     "n": 1
+     "n": 4
     },
     {
-     "id": "hedgehog-scout",
-     "name": "Hedgehog Scout",
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
      "n": 4
     }
    ],
-   "level": 3,
-   "generated": "2026-11-18"
+   "level": 3.72,
+   "generated": "2026-11-30"
   },
-  "16": {
-   "pool": 92,
-   "score": 84.5,
+  "20": {
+   "pool": 97,
+   "score": 92.6,
    "cards": [
     {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
+     "id": "ent",
+     "name": "Barn Owl",
      "n": 4
     },
     {
-     "id": "river-carp",
-     "name": "River Carp",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
      "n": 4
     },
     {
@@ -563,41 +659,31 @@
      "n": 4
     },
     {
-     "id": "hedgehog-scout",
-     "name": "Hedgehog Scout",
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Dust Hyena",
+     "n": 4
+    }
+   ],
+   "level": 3.9,
+   "generated": "2026-11-30"
+  },
+  "21": {
+   "pool": 98,
+   "score": 79.8,
+   "cards": [
+    {
+     "id": "dust-hyena",
+     "name": "Dust Hyena",
      "n": 4
     },
     {
      "id": "bear-cub",
      "name": "Bear Cub",
-     "n": 3
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 1
-    }
-   ],
-   "level": 3.18,
-   "generated": "2026-11-18"
-  },
-  "17": {
-   "pool": 95,
-   "score": 82.3,
-   "cards": [
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 4
-    },
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
-    },
-    {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
      "n": 4
     },
     {
@@ -609,125 +695,6 @@
      "id": "otter-centurion",
      "name": "Otter Centurion",
      "n": 4
-    },
-    {
-     "id": "hedgehog-scout",
-     "name": "Hedgehog Scout",
-     "n": 1
-    }
-   ],
-   "level": 3.36,
-   "generated": "2026-11-18"
-  },
-  "18": {
-   "pool": 98,
-   "score": 97.6,
-   "cards": [
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
-    },
-    {
-     "id": "quillguard",
-     "name": "Quillguard",
-     "n": 4
-    },
-    {
-     "id": "giant-cave-huntsman",
-     "name": "Giant Cave Huntsman",
-     "n": 4
-    },
-    {
-     "id": "shoal-shark",
-     "name": "Shoal Shark",
-     "n": 4
-    },
-    {
-     "id": "cottonmouth-matriarch",
-     "name": "Cottonmouth Matriarch",
-     "n": 1
-    },
-    {
-     "id": "eagle-owl-quartermaster",
-     "name": "Eagle-Owl Quartermaster",
-     "n": 4
-    }
-   ],
-   "level": 3.54,
-   "generated": "2026-11-18"
-  },
-  "19": {
-   "pool": 103,
-   "score": 79.2,
-   "cards": [
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
-    },
-    {
-     "id": "quillguard",
-     "name": "Quillguard",
-     "n": 4
-    },
-    {
-     "id": "giant-cave-huntsman",
-     "name": "Giant Cave Huntsman",
-     "n": 4
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "dust-hyena",
-     "name": "Dust Hyena",
-     "n": 1
-    },
-    {
-     "id": "mudpuppy",
-     "name": "Mudpuppy",
-     "n": 4
-    }
-   ],
-   "level": 3.72,
-   "generated": "2026-11-18"
-  },
-  "20": {
-   "pool": 106,
-   "score": 90.9,
-   "cards": [
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 3
-    },
-    {
-     "id": "quillguard",
-     "name": "Quillguard",
-     "n": 4
-    },
-    {
-     "id": "giant-cave-huntsman",
-     "name": "Giant Cave Huntsman",
-     "n": 4
-    },
-    {
-     "id": "dust-hyena",
-     "name": "Dust Hyena",
-     "n": 1
-    },
-    {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 3
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
     },
     {
      "id": "savanna-cheetah",
@@ -735,157 +702,89 @@
      "n": 3
     },
     {
-     "id": "clover-butterfly",
-     "name": "Clover Butterfly",
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
      "n": 1
-    }
-   ],
-   "level": 3.9,
-   "generated": "2026-11-18"
-  },
-  "21": {
-   "pool": 110,
-   "score": 97.2,
-   "cards": [
-    {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 1
-    },
-    {
-     "id": "echidna-quillshot",
-     "name": "Echidna Quillshot",
-     "n": 3
-    },
-    {
-     "id": "obsidian-scorpion",
-     "name": "Obsidian Scorpion",
-     "n": 4
-    },
-    {
-     "id": "taiga-lynx",
-     "name": "Taiga Lynx",
-     "n": 1
-    },
-    {
-     "id": "alpine-marmot",
-     "name": "Alpine Marmot",
-     "n": 3
-    },
-    {
-     "id": "spitting-cobra",
-     "name": "Spitting Cobra",
-     "n": 1
-    },
-    {
-     "id": "wolf-spider-mother",
-     "name": "Wolf Spider Mother",
-     "n": 3
     }
    ],
    "level": 4.08,
-   "generated": "2026-10-28"
+   "generated": "2026-11-30"
   },
   "22": {
-   "pool": 112,
-   "score": 68.7,
+   "pool": 101,
+   "score": 90.6,
    "cards": [
+    {
+     "id": "dust-hyena",
+     "name": "Dust Hyena",
+     "n": 4
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 4
+    },
+    {
+     "id": "quillguard",
+     "name": "Quillguard",
+     "n": 4
+    },
     {
      "id": "otter-centurion",
      "name": "Otter Centurion",
      "n": 4
     },
     {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 1
-    },
-    {
-     "id": "echidna-quillshot",
-     "name": "Echidna Quillshot",
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
      "n": 3
     },
     {
-     "id": "obsidian-scorpion",
-     "name": "Obsidian Scorpion",
-     "n": 4
-    },
-    {
-     "id": "taiga-lynx",
-     "name": "Taiga Lynx",
-     "n": 1
-    },
-    {
-     "id": "alpine-marmot",
-     "name": "Alpine Marmot",
-     "n": 3
-    },
-    {
-     "id": "wolf-spider-mother",
-     "name": "Wolf Spider Mother",
-     "n": 3
-    },
-    {
-     "id": "fawn-scout",
-     "name": "Fawn Scout",
+     "id": "ent",
+     "name": "Barn Owl",
      "n": 1
     }
    ],
    "level": 4.26,
-   "generated": "2026-10-28"
+   "generated": "2026-11-30"
   },
   "23": {
-   "pool": 115,
-   "score": 62.5,
+   "pool": 104,
+   "score": 85.4,
    "cards": [
     {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
+     "id": "dust-hyena",
+     "name": "Dust Hyena",
      "n": 4
     },
     {
-     "id": "echidna-quillshot",
-     "name": "Echidna Quillshot",
-     "n": 3
-    },
-    {
-     "id": "obsidian-scorpion",
-     "name": "Obsidian Scorpion",
+     "id": "bear-cub",
+     "name": "Bear Cub",
      "n": 4
     },
     {
-     "id": "alpine-marmot",
-     "name": "Alpine Marmot",
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
      "n": 3
     },
     {
-     "id": "wolf-spider-mother",
-     "name": "Wolf Spider Mother",
-     "n": 3
+     "id": "antlion-pit",
+     "name": "Antlion Pit",
+     "n": 4
     },
     {
-     "id": "fawn-scout",
-     "name": "Fawn Scout",
-     "n": 1
+     "id": "tide-spirit",
+     "name": "Tide Seahorse",
+     "n": 4
     },
     {
-     "id": "echo-screecher",
-     "name": "Echo Screecher",
-     "n": 1
-    },
-    {
-     "id": "lone-grey-wolf",
-     "name": "Lone Grey Wolf",
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
      "n": 1
     }
    ],
    "level": 4.44,
-   "generated": "2026-10-28"
+   "generated": "2026-11-30"
   },
   "24": {
    "pool": 117,

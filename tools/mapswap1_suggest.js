@@ -16,10 +16,12 @@ const U = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'unit-themes.j
 const KIN = {}; U.vocab.biomes.forEach(b => { KIN[b.id] = b.kin || []; });
 const biomeOfMap = {}; U.maps.forEach(m => { biomeOfMap[m.id] = m.biome; });
 // new-card concepts where no existing card fits: "<map no>:<skill key>" -> {name, animal, family, element, rarity, role}
+// 2026-12-01 (MAPORDER1-D): keys follow their map to its MAPORDER2 number (Pebble Beach 2 -> 4, Gatorback Swamp 5 -> 7, Wolfsbane Tundra 17 -> 22)
 const CONCEPTS = {
-  '2:shield': { name: 'Tideline Chiton', animal: 'chiton', family: 'mollusc', element: 'physical', rarity: 'common', role: 'A plated chiton clamped to a tide rock: a small body with Shield and no other skill (only the Armadillo Guard, a desert card from Map 18, carries Shield now).' },
-  '5:poisonBarbs': { name: 'Spiny Bullhead', animal: 'bullhead catfish', family: 'fish', element: 'physical', rarity: 'common', role: 'A swamp catfish with venom-tipped fin spines: Poison Barbs, no other skill (2026-11-25, MAPEXEC1: the only Poison Barbs cards are sea creatures and the Rootworm Colony, a side-map reward).' },
-  '17:momentum': { name: 'Floe Wolverine', animal: 'wolverine', family: 'mustelid', element: 'physical', rarity: 'rare', role: 'A tundra scrapper that finishes what the cold started: Momentum, no other skill (no card carries Momentum yet).' } };
+  '4:shield': { name: 'Tideline Chiton', animal: 'chiton', family: 'mollusc', element: 'physical', rarity: 'common', role: 'A plated chiton clamped to a tide rock: a small body with Shield and no other skill (only the Armadillo Guard, a desert card from Map 18, carries Shield now).' },
+  '7:poisonBarbs': { name: 'Spiny Bullhead', animal: 'bullhead catfish', family: 'fish', element: 'physical', rarity: 'common', role: 'A swamp catfish with venom-tipped fin spines: Poison Barbs, no other skill (2026-11-25, MAPEXEC1: the only Poison Barbs cards are sea creatures and the Rootworm Colony, a side-map reward).' },
+  '17:pack': { name: 'Savanna Wild Dog', animal: 'African wild dog', family: 'canid', element: 'physical', rarity: 'common', role: 'A savanna hunter that runs with its kin: Pack, no other skill (2026-12-01, MAPORDER1-D: the Pack carrier, Dhole Runner, opens on the Canopy, Map 18).' },
+  '22:momentum': { name: 'Floe Wolverine', animal: 'wolverine', family: 'mustelid', element: 'physical', rarity: 'rare', role: 'A tundra scrapper that finishes what the cold started: Momentum, no other skill (no card carries Momentum yet).' } };
 // 2026-11-25 (MAPEXEC1): To remove carriers that stay on purpose ("<mapId>:<cardId>" -> why): the row skill needs this card, or no list can take it (an owner call)
 const KEEPS = {
   'm8:booming-bittern': 'Map 6\'s only Intimidate carrier (the DAUNT2 row skill); its Enfeeble tile stays To remove until a second Intimidate card exists',

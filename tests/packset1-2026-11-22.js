@@ -67,10 +67,10 @@ async function browser() {
     await pg.evaluate("document.querySelector('.ps1-sec.is-bonus .ps1-tile').dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true, clientX: 200, clientY: 200}))");
     ok(await pg.evaluate("!!document.querySelector('.ps1-menu select[data-ps1-menu=map]')"), '3. right-click opens the map picker');
     await pg.evaluate("(()=>{ const s = document.querySelector('.ps1-menu select'); s.value = 'mc'; s.dispatchEvent(new Event('change', {bubbles: true})); })()");
-    ok(await pg.evaluate(id => (packsetState.map || {})[id] === 'mc' && [...document.querySelectorAll('.ps1-sec.is-bonus .ps1-tile')].find(t => t.dataset.ps1Id === id).querySelector('.ps1-pill.is-map').textContent === 'Map 3', bid), '3. the pick sets the map (pill Map 3)');
+    ok(await pg.evaluate(id => (packsetState.map || {})[id] === 'mc' && [...document.querySelectorAll('.ps1-sec.is-bonus .ps1-tile')].find(t => t.dataset.ps1Id === id).querySelector('.ps1-pill.is-map').textContent === 'Map 5', bid), '3. the pick sets the map (pill Map 5)'); // 2026-12-01 (MAPORDER1-D): Gannet Cliffs (mc) is Map 5 in the MAPORDER2 order (was 3)
     // YES: the card joins its map's section, and a pack
     await pg.evaluate(id => { [...document.querySelectorAll('.ps1-sec.is-bonus .ps1-tile')].find(t => t.dataset.ps1Id === id).querySelector('[data-ps1-flag=yes]').click(); }, bid);
-    ok(await pg.evaluate(id => { const s = [...document.querySelectorAll('.ps1-sec.is-map')][3]; return !!s.querySelector(`[data-ps1-id="${id}"]`); }, bid), '3. a YES bonus card joins its map section');
+    ok(await pg.evaluate(id => { const s = [...document.querySelectorAll('.ps1-sec.is-map')][5] /* 2026-12-01 (MAPORDER1-D): Map 5's section (Gannet Cliffs) */; return !!s.querySelector(`[data-ps1-id="${id}"]`); }, bid), '3. a YES bonus card joins its map section');
     ok(await pg.evaluate(id => basicPackTierOf(getCardDefs()[id]) === 1, bid), '3. ... and is in Pack 1 (Map 3, the default cut)');
     // cuts: ascending only, the pools follow
     const r = await pg.evaluate(() => { const m = packsetModel('a'), seq = m.seq, out = {}; out.len = seq.length; const i2 = Math.floor(seq.length / 4), i3 = Math.floor(seq.length / 2);

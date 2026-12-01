@@ -40,7 +40,10 @@ const S3 = J('docs/balance/skir3/lists-2026-11-12.json'), s3off = (mid, id) => !
 const LF3 = require(path.join(ROOT, 'tools', 'listfix3', 'lists_2026_11_11.js')).REMOVE;
 // 2026-11-13 TESTFIX3: LIST1 (the owner's 11-13 picks) re-wrote the lists after SKIR3: an add LIST1 dropped is off; an add it added back is on (its record: docs/balance/list1/fold-2026-11-13.json)
 const L1 = J('docs/balance/list1/fold-2026-11-13.json'), l1 = mid => L1.main[mid] || L1.side[mid] || null;
+// 2026-12-01 (MAPORDER1-D): the CARDMAP1 lists (owner CARDMAP1-1 a) re-wrote Maps 0-40 after LIST1: an add they leave out is off its list (Bramblewood Lynx waits for Frostfen, Map 24)
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), cm1 = {}; for (let k = 0; k <= 40; k++) cm1[CM1[k].mapId] = [].concat(CM1[k].cards, CM1[k].carried, CM1[k].special); Object.entries(CM1.sideMaps).filter(([, e]) => e.cards).forEach(([k, e]) => { cm1[k] = [].concat(e.cards, e.carried || []); });
 for (const [mid, adds] of Object.entries(ADDS)) for (const [id, x] of Object.entries(adds)) {
+  if (cm1[mid] && !cm1[mid].includes(id)) { ok(!(pools[mid] ? pools[mid].cards : []).includes(id), `${mid}: ${id} is off its list (CARDMAP1)`); continue; }
   if (l1(mid) && (l1(mid).dropped || []).includes(id)) { ok(!(pools[mid].cards || []).includes(id), `${mid}: ${id} is off its list (LIST1 dropped it)`); continue; }
   if (l1(mid) && ((l1(mid).added || []).includes(id) || (l1(mid).kept || []).includes(id))) { ok((pools[mid].cards || []).includes(id), `${mid}: ${id} is on its list (LIST1 picks)`); continue; }
   if (s3off(mid, id)) { ok(!(pools[mid].cards || []).includes(id) && !(ADMIN[mid] || []).includes(id), `${mid}: ${id} is off its list (SKIR3: the owner's 11-12 picks under the limits)`); continue; }
@@ -88,7 +91,7 @@ for (const m of G.CONQUEST_MAPS) {
   }
 }
 const nRewards = seen.pack + seen.firstCard + seen.exclusive;
-ok(nRewards > 100 && seen.maps >= 39, `rewards checked: ${nRewards} on ${seen.maps} maps (${seen.pack} first-clear pack cards from the table, ${seen.firstCard} node.firstCard, ${seen.exclusive} skirmish-exclusive)${bad.length ? '; not obtainable: ' + bad.join(', ') : ''}`);
+ok(nRewards > 100 && seen.maps >= 26 /* 2026-12-01 (MAPORDER1-D): Maps 0-20 and their side maps are 26 maps in the MAPORDER2 order (was 39) */, `rewards checked: ${nRewards} on ${seen.maps} maps (${seen.pack} first-clear pack cards from the table, ${seen.firstCard} node.firstCard, ${seen.exclusive} skirmish-exclusive)${bad.length ? '; not obtainable: ' + bad.join(', ') : ''}`);
 // 2026-11-11 (LISTFIX3, draft LISTFIX3-1): 5-2 pays Raft Spider, the owner's Map 5 Yes card nearest the cut Sphagnum Vole (was: Sphagnum Vole on Map 5's list)
 const n52 = G.CONQUEST_MAPS.find(m => m.id === 'mw').nodes.find(n => n.key === '5-2');
 ok(n52.firstCard === 'raft-spider' && !G.isUnattainable(defs['raft-spider']) && (pools.mw.cards || []).includes('raft-spider') && !(pools.mw.cards || []).includes('sphagnum-vole'), "5-2 pays Raft Spider, on Map 5's list and obtainable; the cut Sphagnum Vole is off it");

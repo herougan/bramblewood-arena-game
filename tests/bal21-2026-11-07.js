@@ -100,7 +100,7 @@ for (const m of G.CONQUEST_MAPS) {
       if (n === sk) Object.keys((rs || {}).deck || {}).forEach(id => ok((simP || pool).has(id), `${m.id} ${n.key} reference ${k}: ${id} is in the map's ladder pool`)); }
     ok(seen.size === 1 && seen.has(m.id), `${m.id} ${n.key}: the reference ladder deals the map's own decks (${[...seen].join(',')})`); }
 }
-ok(fightsSeen > 200, 'reference decks checked on ' + fightsSeen + ' fights');
+ok(fightsSeen >= 175, 'reference decks checked on ' + fightsSeen + ' fights'); // 2026-12-01 (MAPORDER1-D): Maps 0-20 and their side maps hold 175 fights in the MAPORDER2 order (was over 200)
 // the 7-A-SK case (brief item 3): Garden Snail is on the Mycelium Deep's own list, Silver Minnow a Base card a player holds from the start
 { const mz = G.CONQUEST_MAPS.find(m => m.id === 'mz'), p = new Set(LD.poolOf(gm, mz));
   // 2026-11-13 (SIDE2, TESTFIX1's way): SIDE1 and then LIST1 (the owner's 11-13 picks) took Garden Snail off the Mycelium Deep's list; the case is now

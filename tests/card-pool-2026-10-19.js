@@ -51,7 +51,8 @@ const numOf = id=>{ const m = MAPS.find(x=> x.id === id); return m ? mains.index
 // ---- 1. the pool
 ok(pool.length >= 90, `the pool has its cards (${pool.length})`);
 ok(pool.every(c=> (c.pool === true || placedOf[c.id]) && MAPS.some(m=> m.id === c.poolMap) && ['skirmish', 'pack'].includes(c.poolSlot)), '1. each has pool: true (or a placement record), a real poolMap and a poolSlot (skirmish / pack)');
-for(let k = 0; k <= 12; k++){ const m = mains[k], cnt = pool.filter(c=> c.poolMap === m.id).length; ok(cnt >= 5 && cnt <= 8, `1. Map ${k} (${m.name}) has 5–8 pool cards (${cnt})`); }
+// 2026-12-01 (MAPORDER1-D): the 10-19 pool was drawn for the old Maps 0-12; they are named by id since the MAPORDER2 order renumbered them
+['m1', 'mf', 'mb', 'mc', 'm2', 'mw', 'm8', 'mu', 'm4', 'mk', 'm7', 'm10', 'mh'].forEach((id, k)=>{ const m = MAPS.find(x=> x.id === id), cnt = pool.filter(c=> c.poolMap === m.id).length; ok(cnt >= 5 && cnt <= 8, `1. old Map ${k} (${m.name}) has 5–8 pool cards (${cnt})`); });
 const polar = pool.filter(c=> ['m6', 'mi', 'mt'].includes(c.poolMap));
 ok(polar.length >= 8, `1. a polar set on the tundra / ice / taiga maps (${polar.length})`);
 ['polar-bear', 'harp-seal-pup', 'beluga', 'arctic-tern', 'musk-ox-calf'].forEach(id=> ok(polar.some(c=> c.id === id), `1. polar set has ${id}`));

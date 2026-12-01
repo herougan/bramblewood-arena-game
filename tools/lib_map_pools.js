@@ -50,7 +50,9 @@ function loadPending(){
     // 2026-11-09 (package BAL32, owner BAL31-1/2/3: prices only, no card refit): the cards the on-hit rider / enabler prices flip (Maps 0-20 and beyond) wait for the re-fit step
     try{ const v = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'balance', 'bal32', 'verdict-change-2026-11-09.json'), 'utf8')); (v.flips || []).concat(v.beyond || []).concat(v.unplaced || []).forEach(c=> PEND.add(c.id)); }catch(e){} // 2026-11-09 (FIX11): + unplaced (unlisted cards judged at their proposed home map)
     // 2026-11-11 (package SKIR1, phase A): the cards SKIR1's map lists put over their first map's budget (owner's re-fit step, no stat change)
-    try{ JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'balance', 'skir1', 'pending-budget-2026-11-11.json'), 'utf8')).cards.forEach(c=> PEND.add(c.id)); }catch(e){} }
+    try{ JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'balance', 'skir1', 'pending-budget-2026-11-11.json'), 'utf8')).cards.forEach(c=> PEND.add(c.id)); }catch(e){}
+    // 2026-12-01 (package MAPORDER1-D, lists only): the cards CARDMAP1's lists put over their new obtain map's budget (the re-fit step)
+    try{ JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'balance', 'maporder1d', 'pending-budget-2026-12-01.json'), 'utf8')).cards.forEach(c=> PEND.add(c.id)); }catch(e){} }
   return PEND;
 }
 function budgetHold(id){

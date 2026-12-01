@@ -30,6 +30,9 @@ const RESTORED = new Set([]);
 const REPICKED = new Set(); Object.entries(J('docs/design/map-picks-owner-2026-11-11.json').maps).forEach(([k, p])=> (p.yes || []).forEach(id=> REPICKED.add(k + '|' + id)));
 // 2026-11-12 (TESTFIX1): the owner's 11-12 Yes picks (the lists SKIR3 built) re-pick a cut card as the 11-11 ones did; SKIR3's own top-ups of cut cards (mo house-cat, mpd armadillo-guard) are NOT re-picks and stay flagged by the last check
 Object.entries(J('docs/design/map-picks-owner-2026-11-12.json').maps).forEach(([k, p])=> (p.yes || []).forEach(id=> REPICKED.add(k + '|' + id)));
+// 2026-12-01 (MAPORDER1-D): the CARDMAP1 lists (owner CARDMAP1-1 a / -3 a, 11-30 / 12-01) are his newer choice: a cut they list again counts as re-picked
+{ const CM1 = J('docs/design/cardmap1-2026-11-30.json'); for(let n = 0; n <= 40; n++){ const e = CM1[n]; [].concat(e.cards, e.carried, e.special).forEach(id=> REPICKED.add(e.mapId + '|' + id)); }
+  Object.entries(CM1.sideMaps).forEach(([k, e])=> [].concat(e.cards || [], e.carried || []).forEach(id=> REPICKED.add(k + '|' + id))); }
 const LF2 = {mb: ['fiddler-crab-swarm', 'grey-seal-bull', 'tidepool-trapper-crab'], m2: ['old-sturgeon', 'stone-turtle-warden'], mw: ['venomlord-serpent', 'snapper-hatchling'], m8: ['marsh-wisp'], m5: ['weaver-bird'], m11: ['woodland-brawler'], mc: ['the-gannet-queen'], m3: ['yeti-chieftain']};
 
 // ---------------------------------------------------------------- 1. the 11-01 export's cuts
