@@ -4925,5 +4925,7 @@
  "Icefall! Ice comes down on three columns.": "Eisschlag! Eis stürzt auf drei Spalten.",
  "{name} takes {n} from the falling ice.": "{name} nimmt {n} durch fallendes Eis.",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Jede Runde, {n} % Chance: Eis trifft drei Spalten mit 3 Kälte. Flieger und Bergsteiger bleiben verschont.",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Alle {e} Runden treffen Sporen {n} zufällige Einheiten je Seite: 🔵 Schlaf, 💗 Verwirrt, 🟢 1 Gift."
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Alle {e} Runden treffen Sporen {n} zufällige Einheiten je Seite: 🔵 Schlaf, 💗 Verwirrt, 🟢 1 Gift.",
+ "Skirmish Leader": "Scharmützel-Anführer",
+ "Leads this skirmish, though not a natural leader.": "Führt dieses Scharmützel, obwohl kein geborener Anführer."
 }

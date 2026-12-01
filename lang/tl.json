@@ -4926,5 +4926,7 @@
  "Icefall! Ice comes down on three columns.": "Pagbagsak ng Yelo! Bumagsak ang yelo sa tatlong hanay.",
  "{name} takes {n} from the falling ice.": "Tinamaan ng bumabagsak na yelo si {name}: {n}.",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Bawat round, {n}% tsansa: tatamaan ng yelo ang tatlong hanay, 3 lamig. Ligtas ang lumilipad at umaakyat.",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Bawat {e} round, tinatamaan ng spora ang {n} random na unit bawat panig: 🔵 Tulog, 💗 Lito, 🟢 1 Lason."
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Bawat {e} round, tinatamaan ng spora ang {n} random na unit bawat panig: 🔵 Tulog, 💗 Lito, 🟢 1 Lason.",
+ "Skirmish Leader": "Pinuno ng sagupaan",
+ "Leads this skirmish, though not a natural leader.": "Namumuno sa sagupaang ito, kahit hindi likas na pinuno."
 }

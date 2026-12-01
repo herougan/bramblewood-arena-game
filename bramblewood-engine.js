@@ -1368,7 +1368,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         a += c.packChainBonus; h += c.packChainBonus;
         { const [wa, wh] = eqSituational(c, pid, players); a += wa; h += wh; } // Weapon Master's +1/+1 on equipped units (EQ, 2026-10-19)
         try{ en6HibernateSync(c, e, sideOf ? sideOf(pid) : (pid===1?'A':'B'), events); }catch(err){} // EN6 (2026-10-24): Hibernate
-        { const was5 = c._en5On || ''; const [ca, ch, grant] = condStatsOf(c, e, pid, players); a += ca; h += ch;
+        { const was5 = c._en5On || '', wasCtx = c._ctxOn || ''; const [ca, ch, grant] = condStatsOf(c, e, pid, players); a += ca; h += ch;
+          // 2026-12-02 (LEADER1, owner 12-01 22:43): Loyal / Usurper / Liege turning on or off says so (statusFx 'ctxSkill' {ctxOn}), so the replay's pip follows at once
+          if((c._ctxOn || '') !== wasCtx && recordEvents && events) events.push({type:'statusFx', kind:'ctxSkill', ctxOn:c._ctxOn || '', side:sideOf ? sideOf(pid) : (pid===1?'A':'B'), attUid:c.uid, attDefId:c._condBase || c.defId, targetUid:c.uid, targetDefId:c._condBase || c.defId});
           // EN5 (2026-10-24): a state skill turning on or off says so (statusFx 'stateSkill' {name, on}), before the stat change's own event
           if((c._en5On || '') !== was5 && recordEvents && events){ const now = (c._en5On || '').split(',').filter(Boolean), old = was5.split(',').filter(Boolean);
             now.filter(k=> !old.includes(k)).concat(old.filter(k=> !now.includes(k))).forEach(k=> events.push({type:'statusFx', kind:'stateSkill', name:k, on: now.includes(k), side:sideOf ? sideOf(pid) : (pid===1?'A':'B'), attUid:c.uid, attDefId:c._condBase || c.defId, targetUid:c.uid, targetDefId:c._condBase || c.defId})); }
@@ -10917,6 +10919,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const rv = reviving ? {pl, side, card, slot: card.slot, entry: null} : null; if(rv) revives.push(rv);
       ensureStat(stats, mySide, card.defId).deaths += 1;
       if(effectsOf(card).meld) trDirty = true; // ENG24: Meld's braces leave with it
+      if(card.isLeader || card.gladiatorLeader || (cdef.effects && cdef.effects.leader)) trDirty = true; // 2026-12-02 (LEADER1, owner 12-01 22:43): Loyal / Usurper end when the leader dies, not at the next upkeep
       if(!isStructureCard(card)){ pl.diedThisFight = (pl.diedThisFight || 0) + 1; if(thrInPlay){ trDirty = true; thrSeeDeath(players, pl); } } // + Carnage sees it (ENG22) // ENG10 (2026-10-26, PROP1-4): the threshold skills' deaths
       // Devilry (2026-10-10): every unit that perishes counts toward Rituals, and gives its owner 1 Darkness.
       // D20 (2026-10-12): Darkness from your own losses stops at 10, so a deck can't farm it with cheap chaff (cards that

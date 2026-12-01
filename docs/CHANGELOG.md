@@ -2,6 +2,13 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Package RELPREP1 (release prep: road re-tune applied, LEADER1, SKLEAD1 UI, UIQUICK2; owner 12-02 "Release now")
+- **Road re-tune in the game:** the 4 finished rounds of MAPORDER1-F step 2 (`node tools/skirmish_pass.js apply --fixes=road-retune-2026-12-01`, 94 fights, dated comments; round 5 not applied). The applied decks equal post1201f on all 158 fights. Road measure post1202r (400 games, Maps 0-20): 100 in band, 111 within 10, 23 beyond 20 of 151 (main 89 / 98 / 21, side 11 / 13 / 2), the same win rate as post1201f on every fight.
+- **LEADER1:** when a leader dies, Loyal (and Usurper) end at once: stats, granted skills and the pip (the engine re-reads the board in the death sweep; a `ctxSkill` event darkens the pip mid-replay). Every leader on the board, the CPU's included, wears a crown badge in a gold ring at its top-left corner (24 px, every effects level).
+- **SKLEAD1 (UI part):** a CPU leader that is not a natural leader (`canLeadDef`) shows the purple line "Skirmish Leader" (2 texts, 12 packs). The deck-building part (skirmish decks avoid also holding their leader) is still open.
+- **UIQUICK2:** changing a Settings option keeps Settings open (a click on a re-rendered node, or a stray click within 0.8 s of the change, no longer closes it); the post-round wait is 0.9 s at 1x (was 1.5 s), scaled by speed.
+- Pale Desert stored measure re-run (`tests/pale-desert-2026-10-19.js --measure`). Test `tests/relprep1-2026-12-02.js`; `tests/uipolish1-2026-11-28.js` pins 0.9 s. Shots `docs/screens/relprep1/`.
+
 ## 2026-12-01 Package MAPORDER1-F step 2 (road re-tune of Maps 0-20; data ready, apply pending)
 - **Road decks:** 4 rounds of pool swaps (leaders, first-clear cards, size kept) plus one level fix (20-9 The Quicksand Queen back on the road curve, Lv 5). The road measure post1201f (400 games a fight) goes from 38 to 100 in band, 51 to 111 within 10 and 72 to 23 beyond 20, out of 151. Waiting on `node tools/skirmish_pass.js apply --fixes=road-retune-2026-12-01` and a rebuild (arena_app.js was held by NAV2). `skirmish_pass apply` can now set or clear an Enemy level and writes a dated note. Report: `docs/balance/road-retune-2026-12-01.md`.
 

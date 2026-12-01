@@ -4926,5 +4926,7 @@
  "Icefall! Ice comes down on three columns.": "落冰！冰块砸向三列。",
  "{name} takes {n} from the falling ice.": "{name}被落冰砸中，受到{n}点伤害。",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "每回合{n}%几率：冰块砸中三列，造成3点寒冷伤害。飞行与登山单位不受影响。",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "每{e}回合，孢子命中每方随机{n}个单位：🔵 睡眠，💗 混乱，🟢 1层中毒。"
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "每{e}回合，孢子命中每方随机{n}个单位：🔵 睡眠，💗 混乱，🟢 1层中毒。",
+ "Skirmish Leader": "遭遇战领袖",
+ "Leads this skirmish, though not a natural leader.": "虽非天生领袖，仍率领这场遭遇战。"
 }

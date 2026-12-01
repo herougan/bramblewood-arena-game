@@ -4928,5 +4928,7 @@
  "Icefall! Ice comes down on three columns.": "얼음 낙하! 세 줄에 얼음이 떨어져요.",
  "{name} takes {n} from the falling ice.": "{name}이(가) 떨어진 얼음에 {n}을 받아요.",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "매 라운드 {n}% 확률: 얼음이 세 줄을 쳐 냉기 3. 비행과 등반가 유닛은 무사해요.",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e}라운드마다 포자가 진영마다 무작위 유닛 {n}기를 맞혀요: 🔵 수면, 💗 혼란, 🟢 중독 1."
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e}라운드마다 포자가 진영마다 무작위 유닛 {n}기를 맞혀요: 🔵 수면, 💗 혼란, 🟢 중독 1.",
+ "Skirmish Leader": "소규모 전투 리더",
+ "Leads this skirmish, though not a natural leader.": "타고난 리더는 아니지만 이 소규모 전투를 이끈다."
 }

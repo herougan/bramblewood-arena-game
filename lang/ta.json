@@ -4928,5 +4928,7 @@
  "Icefall! Ice comes down on three columns.": "பனிச்சரிவு! மூன்று நெடுவரிசைகளில் பனி விழுகிறது.",
  "{name} takes {n} from the falling ice.": "விழும் பனியால் {name} {n} பெறுகிறது.",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "ஒவ்வொரு சுற்றும் {n}% வாய்ப்பு: பனி மூன்று நெடுவரிசைகளைத் தாக்கும், 3 குளிர். பறப்பவையும் மலையேறிகளும் தப்பும்.",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e} சுற்றுக்கு ஒருமுறை, வித்துகள் பக்கத்துக்கு {n} சீரற்ற அலகுகளைத் தாக்கும்: 🔵 தூக்கம், 💗 குழப்பம், 🟢 1 நஞ்சு."
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e} சுற்றுக்கு ஒருமுறை, வித்துகள் பக்கத்துக்கு {n} சீரற்ற அலகுகளைத் தாக்கும்: 🔵 தூக்கம், 💗 குழப்பம், 🟢 1 நஞ்சு.",
+ "Skirmish Leader": "சிறு மோதல் தலைவர்",
+ "Leads this skirmish, though not a natural leader.": "இயல்பான தலைவர் அல்ல, ஆனாலும் இந்த சிறு மோதலை வழிநடத்துகிறது."
 }

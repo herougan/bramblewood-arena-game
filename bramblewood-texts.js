@@ -4025,7 +4025,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.f3-log-spore-pink": "🍄 {name} breathes a pink spore: Confused.",
   "ui.f3-log-spore-green": "🍄 {name} breathes a green spore: 1 Poison.",
   "ui.f3-log-icefall": "🧊 Icefall! Ice comes down on three columns.",
-  "ui.f3-log-icefall-hit": "🧊 {name} takes {n} from the falling ice."
+  "ui.f3-log-icefall-hit": "🧊 {name} takes {n} from the falling ice.",
+  "ui.sklead1-tag": "Skirmish Leader",
+  "ui.sklead1-tip": "Leads this skirmish, though not a natural leader."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

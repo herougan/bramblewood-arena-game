@@ -4927,5 +4927,7 @@
  "Icefall! Ice comes down on three columns.": "Hujan es! Es jatuh di tiga kolom.",
  "{name} takes {n} from the falling ice.": "{name} terkena {n} dari es yang jatuh.",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Tiap ronde, peluang {n}%: es menghantam tiga kolom, 3 dingin. Unit terbang dan pendaki selamat.",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Tiap {e} ronde, spora mengenai {n} unit acak tiap pihak: 🔵 Tertidur, 💗 Bingung, 🟢 1 Racun."
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Tiap {e} ronde, spora mengenai {n} unit acak tiap pihak: 🔵 Tertidur, 💗 Bingung, 🟢 1 Racun.",
+ "Skirmish Leader": "Pemimpin pertempuran",
+ "Leads this skirmish, though not a natural leader.": "Memimpin pertempuran ini, meski bukan pemimpin alami."
 }

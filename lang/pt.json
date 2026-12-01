@@ -4927,5 +4927,7 @@
  "Icefall! Ice comes down on three columns.": "Queda de gelo! Cai gelo em três colunas.",
  "{name} takes {n} from the falling ice.": "{name} sofre {n} do gelo que cai.",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "A cada ronda, {n}% de chance: o gelo atinge três colunas, 3 de frio. Voadoras e escaladoras são poupadas.",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "A cada {e} rondas, esporos atingem {n} unidades ao acaso por lado: 🔵 Adormecida, 💗 Confusa, 🟢 1 Veneno."
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "A cada {e} rondas, esporos atingem {n} unidades ao acaso por lado: 🔵 Adormecida, 💗 Confusa, 🟢 1 Veneno.",
+ "Skirmish Leader": "Líder de escaramuça",
+ "Leads this skirmish, though not a natural leader.": "Lidera esta escaramuça, embora não seja líder nato."
 }

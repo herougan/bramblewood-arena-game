@@ -12,7 +12,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const app = rd('arena_app.js'), tpl = rd('arena_template.html'), tx = rd('bramblewood-texts.js');
 ok(/function kwPopShow\(w\)/.test(app) && /data-kw=/.test(app) && /#kwPop\{/.test(tpl), 'the one glossary window (#kwPop) and the data-kw marks');
 ok(/const FIELD_PIP = /.test(app) && /\.env-pip\{/.test(tpl), 'the context pip');
-ok(/const ROUND_END_PAUSE_MS = 1500/.test(app), 'the round-end pause is 1.5 s');
+ok(/const ROUND_END_PAUSE_MS = 900\b/.test(app), 'the round-end pause is 0.9 s (UIQUICK2, owner 12-01 22:44: 1.5 s cut by 40%)');
 { const a = app.indexOf('await roundEndSettle(m)'), b = app.indexOf('showNextTurnBanner(), waitReplayPromise'); ok(a > 0 && b > a, 'the settle and pause come before the Next round banner'); }
 ok(/function gdMapId\(/.test(app) && /conquestSelectedMap = mid;[^\n]*playSubTab = 'conquest'/.test(app), 'leaving a finished dungeon lands on its Conquest map');
 ok(!/b\('coop'/.test(app) && /dungeonsAdminView\(\) \|\| gdPlayerOpen\(\)/.test(app), 'no Multiplayer pane in the Arena; the dungeon page opens for players');
@@ -92,12 +92,12 @@ const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(m
       const pop = document.querySelector('.field-hover.env-hover'); const card = pop && pop.querySelector('.env-hover-card .card-tile'); const q = c.textContent.includes('?');
       c.classList.add('is-firing'); const lit = pip && getComputedStyle(pip).opacity; c.classList.remove('is-firing'); return {pip: pip && (typeof EmojiStyle !== "undefined" && EmojiStyle ? EmojiStyle.textOf(pip) : pip.textContent), card: !!card, q, lit}; });
     ok(/⏱/.test(E.pip || '') && E.card && !E.q && E.lit === '1', 'Environment card: a ⏱ pip that lights when it fires, no "?", the hover is the card ' + JSON.stringify(E));
-    // round end: the settle clears numbers and lit pips; the pause is 1.5 s at 1x and scales with speed; automation skips it unless asked
+    // round end: the settle clears numbers and lit pips; the pause is 0.9 s at 1x (UIQUICK2, owner 12-01 22:44: was 1.5 s, cut by 40%) and scales with speed; automation skips it unless asked
     const R = await pg.evaluate(async()=>{ const m = matchState, r = {}; m.speedMult = 1; r.auto = roundEndPauseMs(m); window.__bwRoundPause = true; r.p1 = roundEndPauseMs(m); m.speedMult = 2; r.p2 = roundEndPauseMs(m); m.speedMult = 1;
       const c = document.querySelector('#fieldCondCard .env-card'); c.classList.add('is-firing'); const f = document.createElement('div'); f.className = 'dmg-float'; document.body.appendChild(f);
       const t0 = performance.now(); await roundEndSettle(m); r.ms = Math.round(performance.now() - t0); r.firing = c.classList.contains('is-firing'); r.floats = document.querySelectorAll('.dmg-float').length;
       m.speedMult = 2; const t1 = performance.now(); await roundEndSettle(m); r.ms2 = Math.round(performance.now() - t1); m.speedMult = 1; window.__bwRoundPause = false; return r; });
-    ok(R.auto === 0 && R.p1 === 1500 && R.p2 === 750 && R.ms >= 1450 && R.ms < 3300 && !R.firing && R.floats === 0 && R.ms2 >= 700 && R.ms2 < R.ms, 'round end: floats and lit pips cleared, 1.5 s at 1x, 0.75 s at 2x, none under automation ' + JSON.stringify(R));
+    ok(R.auto === 0 && R.p1 === 900 && R.p2 === 450 && R.ms >= 850 && R.ms < 3300 && !R.firing && R.floats === 0 && R.ms2 >= 400 && R.ms2 < R.ms, 'round end: floats and lit pips cleared, 0.9 s at 1x, 0.45 s at 2x, none under automation ' + JSON.stringify(R));
     // the skull and jungle zoom: one overlay, nothing with reduced motion
     const Z = await pg.evaluate(async()=>{ const a = uip1Zoom('skull'), n1 = document.querySelectorAll('.uip1-zoom').length, has = !!document.querySelector('.uip1-skull'); const b2 = uip1Zoom('jungle'), n2 = document.querySelectorAll('.uip1-zoom').length, blades = document.querySelectorAll('.uip1-k-jungle i').length;
       await new Promise(r=> setTimeout(r, 1800)); return {a, n1, has, b2, n2, blades, gone: document.querySelectorAll('.uip1-zoom').length}; });

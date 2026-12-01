@@ -4926,5 +4926,7 @@
  "Icefall! Ice comes down on three columns.": "氷柱落とし！3列に氷が落ちる。",
  "{name} takes {n} from the falling ice.": "{name}は落ちてきた氷で{n}を受けた。",
  "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "毎ラウンド{n}%の確率：氷が3列に落ち、冷気3。飛行と登山家は無事。",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e}ラウンドごとに、胞子が各陣営のランダムなユニット{n}体に当たる：🔵 睡眠、💗 混乱、🟢 毒1。"
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e}ラウンドごとに、胞子が各陣営のランダムなユニット{n}体に当たる：🔵 睡眠、💗 混乱、🟢 毒1。",
+ "Skirmish Leader": "小競り合いリーダー",
+ "Leads this skirmish, though not a natural leader.": "生来のリーダーではないが、この小競り合いを率いる。"
 }

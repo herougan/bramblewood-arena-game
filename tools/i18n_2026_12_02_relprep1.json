@@ -1,0 +1,10 @@
+{
+ "tx": {
+  "ui.sklead1-tag": {"en": "Skirmish Leader", "fr": "Chef d'escarmouche", "de": "Scharmützel-Anführer", "es": "Líder de escaramuza", "it": "Capo di schermaglia", "pt": "Líder de escaramuça",
+                     "tl": "Pinuno ng sagupaan", "ta": "சிறு மோதல் தலைவர்", "id": "Pemimpin pertempuran", "zh-Hans": "遭遇战领袖", "zh-Hant": "遭遇戰領袖", "ja": "小競り合いリーダー", "ko": "소규모 전투 리더"},
+  "ui.sklead1-tip": {"en": "Leads this skirmish, though not a natural leader.", "fr": "Mène cette escarmouche sans être un chef né.", "de": "Führt dieses Scharmützel, obwohl kein geborener Anführer.",
+                     "es": "Lidera esta escaramuza, aunque no es líder nato.", "it": "Guida questa schermaglia, pur non essendo un capo nato.", "pt": "Lidera esta escaramuça, embora não seja líder nato.",
+                     "tl": "Namumuno sa sagupaang ito, kahit hindi likas na pinuno.", "ta": "இயல்பான தலைவர் அல்ல, ஆனாலும் இந்த சிறு மோதலை வழிநடத்துகிறது.", "id": "Memimpin pertempuran ini, meski bukan pemimpin alami.",
+                     "zh-Hans": "虽非天生领袖，仍率领这场遭遇战。", "zh-Hant": "雖非天生領袖，仍率領這場遭遇戰。", "ja": "生来のリーダーではないが、この小競り合いを率いる。", "ko": "타고난 리더는 아니지만 이 소규모 전투를 이끈다."}
+ }
+}
