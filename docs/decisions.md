@@ -4,224 +4,12 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**BOSSLVL1-1. Which curve the boss EXP bonus reads** · Confirm · Balance · asked 2026-12-01
-- Your rule: a boss gets the EXP of one level step (2→3 on Maps 0-10, 3→4 on 11-20, ...). The game has no separate card EXP curve; the closest is the Forge's level-step cost: 44 / 53 / 62 / 71 for Maps 0-10 / 11-20 / 21-30 / 31-40. Also: 14 of 41 map bosses appear in an earlier fight of their map (Map 0's included).
-  - a) Use the Forge level-step cost
-  - b) Build a card EXP curve first
-  - c) Use the player XP curve
+**MAPORDER1-6. Clear the 89 folded live map rows** · Apply · Maps · asked 2026-12-01
+- All live map edits (layout, fight links, picks) are now in the repo files; clearing them changes nothing a player sees, except Sunken Hollow 4-2 and 4-5: players would get the repo's re-tuned decks (11-02 to 11-19) instead of your 10-21 live decks. That part is a separate statement and can be skipped. Needs your "apply it".
+  - a) Apply it, with the re-tuned 4-2 / 4-5 decks
+  - b) Apply it, but keep your 10-21 decks for 4-2 / 4-5
+  - c) Not yet
 - **Default:** a
-
-**FACTION2-1. The faction pack's third card** · Decide · Faction · asked 2026-12-01
-- A faction pack keeps 3 cards: 2 of your side, then an open slot: half a generic Ford card, half the other side's card. The other side's cards come only there, never on the track. Today the third card is a basic-pack card.
-  - a) Open slot as described
-  - b) Keep the basic-pack card; generic and other-side cards join the two side slots at a low weight
-  - c) Other side's cards only in the basic map packs
-- **Default:** a
-
-**FACTION2-2. How the faction track skips** · Decide · Faction · asked 2026-12-01
-- The track gives your side's cards in rising rarity, one per map milestone, Commons as 2 copies. Skip: once a band one card a rarity up comes early (Maps 1, 24, 43); a map with nothing due gives no track card (8 of the 21 on Maps 0-20).
-  - a) As proposed
-  - b) Strict rarity order, no early card
-  - c) The old pattern C, C, C, U, C, C, U, C, U, R
-- **Default:** a
-
-**FACTION2-3. Faction cards' budget map** · Decide · Cards · asked 2026-12-01
-- RP1 kept Map 5 for every faction card until the faction rewards landed. Proposed: a faction card's budget map is its track map, like every other card. Later cards gain room; 31 of the 50 reused cards get a refit or new skill.
-  - a) The track map
-  - b) Keep Map 5 for all
-- **Default:** a
-
-**PACKS2-1. Map ranges of Packs 1-3** · Decide · Packs · asked 2026-12-01
-- Every pack holds 64 cards. With Maps 0-6 / 7-12 / 13-20 the packs get 47 / 47 / 51 map cards and 17 / 17 / 13 extras; Map 13 (Kelp Mangroves) joins the ocean pack. Keeping 0-6 / 7-13 / 14-20 gives 47 / 54 / 44 map cards and 17 / 10 / 20 extras.
-  - a) 0-6 / 7-12 / 13-20
-  - b) Keep 0-6 / 7-13 / 14-20
-  - c) By run: 0-5 / 6-12 / 13-20 (extras 24 / 10 / 13)
-- **Default:** a
-
-**PACKS2-2. Packs 4-5: your 21-31 / 32-40 split** · Decide · Packs · asked 2026-12-01
-- It works at 64 cards each, inside the rules. Pack 4 has 54 map cards (10 extras); Pack 5 only 38, so it needs 26 extras, 8 of them deep-sea fish for the Deep Dark. 21-29 / 30-40 would give 45 / 47 map cards and 19 / 17 extras.
-  - a) 21-31 / 32-40, both 64
-  - b) 21-29 / 30-40, both 64
-  - c) 21-31 / 32-40, Pack 5 smaller (48)
-- **Default:** a
-
-**PACKS2-3. Rare skirmish cards before Map 10** · Decide · Rewards · asked 2026-12-01
-- Your rule (PP-2): skirmish Rares start at Map 10. Four early Rares CARDMAP1 left as skirmish cards go to the packs: Mallard Marauder (Map 6), Cottonmouth Matriarch (7), Hedgehog Matron (Sunken Grove), Barrow Leech (8). Uncommons from the same lists take their slots (Map 8 just drops to DV3's 2).
-  - a) Move them to the packs
-  - b) Keep them as skirmish cards (boss rewards)
-- **Default:** a
-
-**SKILLVAR1-1. Varied skill lines for Maps 0-40** · Decide · Cards · asked 2026-12-01
-- 480 cards get new lines: each simple skill is the only skill on at most 3 cards, the rest hold combos, no two cards in a run share one. 17% are trigger-based, rising from 0% at Map 0 to about 20% by Map 15. Stats unchanged.
-  - a) Adopt all
-  - b) Adopt Maps 21-40 only
-  - c) Keep today's lines
-- **Default:** a
-
-**SKILLVAR1-2. 14 cards over budget after the change** · Decide · Balance · asked 2026-12-01
-- Mostly vanilla or near-vanilla cards already at or over budget: any extra skill pushes them more than 5 points up. The doc lists the cut each needs (usually 1-2 Health).
-  - a) Cut the stats as listed
-  - b) Leave them one simple skill each
-  - c) Keep them over budget until the simulation
-- **Default:** a
-
-**SKILLVAR1-3. Replace 9 magical cards on Maps 0-40** · Decide · Content · asked 2026-12-01
-- Tide Seahorse, Selkie, Rimefire Salamander, two Undead, Phoenix Fledgling, The Contradiction, Salamander Pyromancer and Yeti Chieftain are magical. Natural replacements from the unplaced pool are named. Evomax from Map 31 (7 cards), fossils from Map 35 (2).
-  - a) Replace them as named
-  - b) Move them to Map 50+ and leave the gaps
-  - c) Keep them
-- **Default:** a
-
-**FIELD3-1. Field pools per map** · Decide · Content · asked 2026-12-01
-- Each map gets 3-4 fields; each fight uses 1-2 in changing pairs; the boss picks 2-3 and tunes one up (two at the finales). Maps 0-20 stay gentle (one field a fight on 0-3). Every Maps 0-20 fight changes, so the road is re-measured.
-  - a) Adopt for Maps 0-40
-  - b) Adopt for 21-40 only; 0-20 keep today's fields
-  - c) Bosses only
-- **Default:** a
-
-**FIELD3-2. Funky Spores at the Morel Hollow boss** · Decide · Content · asked 2026-12-01
-- Every 2nd round the music warps, then the Morel Monarch's caps throw spores at 2 units a side: blue puts a unit to sleep, pink confuses it, green gives 1 Poison. A new field with its own look.
-  - a) Build it for the Morel Monarch
-  - b) Also the Mycelium Deep's boss
-  - c) No new field: Spore Cloud x2 only
-- **Default:** a
-
-**FIELD3-3. How many tuned fields per boss** · Decide · Balance · asked 2026-12-01
-- Tuned fields stay inside the damage rule (1 to all, 2 to one). Recommended: one on Maps 0-20 bosses, two at the finales (Maps 20 and 32) and on some Maps 21-40 bosses. If a boss measures more than 10 points out of its band, its tune steps back one.
-  - a) As written
-  - b) One everywhere, two only at finales
-  - c) One everywhere
-- **Default:** a
-
-**NAV2-1. Phone sub-nav style** · Decide · UI · asked 2026-12-01
-- Sub-nav on phones: A) one scrolling pill row with labels and an edge fade; B) a bottom tab bar (thumb reach, max 5 items); C) keep the top row but icon above label. Recommended: A.
-  - A: scrolling pill row
-  - B: bottom tab bar
-  - C: icon over label, top
-- **Default:** A
-
-**NAV2-2. Page title plaque** · Decide · UI · asked 2026-12-01
-- The wood plaque title ("Codex") costs a row on phones. A) page name in the top bar, plaque removed; B) keep plaque on iPad and desktop only; C) keep everywhere. Recommended: B.
-  - A: top bar title only
-  - B: plaque on wide screens only
-  - C: keep
-- **Default:** B
-
-**NAV2-3. iPad layouts** · Decide · UI · asked 2026-12-01
-- On iPad, A) two-column Codex/Forge/Deck with a sticky filter rail and 3-up Home; B) keep the phone layout, just wider. A costs about two packages. Recommended: A.
-  - A: two-column on iPad
-  - B: phone layout, wider
-- **Default:** A
-
-**NEWCARDS3-1. Add the gap cards** · Decide · Cards · asked 2026-11-30
-- Nine Deep Jungle cards fill Maps 39-40. Four Specials carry Momentum (Serval, Map 17), Wound (22), Excavate (35) and Wither (38). Great Skua gets Dogfighter 1 and Stonedrop Vulture Crack 2 as data edits. The new cards sit at 95-99% of budget, above the older jungle cards (62-68%) until those are re-fitted.
-  - a) Add all, awaiting source
-  - b) Only the nine jungle cards and the two edits
-  - c) None yet
-- **Default:** a
-
-**NEWCARDS3-2. Wither is already built** · Decide · Engine · asked 2026-11-30
-- The engine already has Wither N: for 3 rounds the target loses N max Health each round and can't be healed. It is priced but on no card. It covers SKILLDIST1's Wither and most of Wound. The Assassin Bug (Map 38) uses it as built.
-  - a) Built Wither on Map 38; Wound is just its no-healing part (small build)
-  - b) Build both as SKILLDIST1 wrote (Wither for good)
-  - c) No Wound: built Wither from Map 22
-- **Default:** a
-
-**NEWCARDS3-3. When the Serval learns Momentum** · Decide · Cards · asked 2026-11-30
-- CARDMAP1 wanted Momentum on a Maps 17-20 hunter. Your 22:11 note makes Momentum a Maps 21-40 form. The Tall-grass Serval (Map 17 Special) pounces now and learns Momentum at Level 5, about Map 26.
-  - a) Momentum at Level 5
-  - b) Momentum from Level 1
-  - c) No Maps 17-20 carrier; Snow Ermine (Map 22) is first
-- **Default:** a
-
-**COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30
-- Four of your pairs need no engine work: strong Diurnal + Twin Strike, Draw on kill, grow each round, an Armor-granting fortifier. They suit a basic Maps 0-20 as redesigns.
-  - a) Those four on Maps 0-20, the rest to expansions
-  - b) Also Inspire all (small engine item)
-  - c) All to expansions
-- **Default:** a
-
-**COMBO2-2. Attack again with Reckless** · Decide · Engine · asked 2026-11-30
-- Buildable today: Twin Strike plus, on Ready, itself 1 Mighty and 1 Vulnerable (deal double, take double until an upkeep). x2 tokens stay off Maps 0-20.
-  - a) From those parts, expansions only
-  - b) A new Reckless keyword
-  - c) Nothing beyond Twin Strike
-- **Default:** a
-
-**COMBO2-3. Counter gaps on Maps 0-20** · Decide · Cards · asked 2026-11-30
-- No counter on Maps 0-20 for Shield, healing, Lumber, or Flying's hard counter. Dogfighter is built and waits for Map 3.
-  - a) Dogfighter on Map 3 only
-  - b) Also a new Wound skill (no healing for N rounds)
-  - c) Leave the gaps for expansions
-- **Default:** a
-
-**COMBO2-4. Re-pounce on move** · Decide · Cards · asked 2026-11-30
-- Built parts make it: Restless (moves toward a foe each round) plus On Move: hit the unit facing it.
-  - a) One expansion card from those parts
-  - b) A new rule: moving re-arms Pounce
-  - c) Not now
-- **Default:** a
-
-**SKW3-1. Price the Wet shock chain** · Decide · Balance · asked 2026-11-28
-- Against Wet foes, Electricity 1 is worth 4.9 (priced 2.89; 2.5 when the foe is dry). A shock swing is worth 3.3 (priced 0).
-  - a) On Tide / Rain maps (2, 4, 9, 10): +2 for Electricity and +3 for a shock swing
-  - b) Keep
-- **Default:** a
-
-**SKW3-2. Attunement 2 is over-priced** · Decide · Balance · asked 2026-11-28
-- Attunement 1 is worth 3.3 (priced 3.2). Attunement 2 is worth 4.5 (priced 6.4).
-  - a) Attunement: 3.2 x N^0.45 (Attunement 2 = 4.4)
-  - b) Keep
-- **Default:** a
-
-**ONBOARD2-1. Where does the first Lumber lesson sit?** · Decide · UI · asked 2026-11-28
-- Lumber and pitching first show after Map 1 is cleared. A new player meets cost-0 cards only until then.
-  - a) Add a Lumber step to T-2 (one cost-1 card, one timed tip).
-  - b) Open pitching mid Map 1.
-  - c) Leave it.
-- **Default:** a
-
-**ONBOARD2-2. How much do triggers get taught?** · Decide · UI · asked 2026-11-28
-- One tip says 'read the card'. The four icons (⬆️ 💀 🃏 ⏱️) are never named.
-  - a) One line naming the four icons.
-  - b) Keep it as is; the glossary does the rest.
-  - c) A short step in T-2.
-- **Default:** a
-
-**ONBOARD2-3. Phones and the glossary** · Decide · UI · asked 2026-11-28
-- The glossary pop opens on hover only. Phones cannot hover.
-  - a) Tap opens it, with a one-time hint.
-  - b) Tap opens it, no hint.
-  - c) Desktop only.
-- **Default:** a
-
-**CARDDESIGN2-1. Eleven card redesigns that add a decision** · Decide · Cards · asked 2026-11-28
-- Eleven dull or duplicate Maps 0-20 cards get a timing, lane or kill-order choice. After tuning in simulation, 8 land within 5 of budget with stats kept; Snow Leopard and Quillguard would need a stat change. Road mean -0.2 with Quillguard as proposed; 12-2, 12-4, 12-5, 12-6, 17-5 and 11-A-4 need swap retunes.
-  - a) The tuned eight now, Leopard and Quillguard later
-  - b) All eleven, with stat changes
-  - c) None
-- **Default:** a
-
-**CARDDESIGN2-2. 💀 Rend on Quillguard (Map 12)** · Decide · Cards · asked 2026-11-28
-- At Level 5, Quillguard dying puts Rend 1 on every unit beside or facing it, yours too. The form is built but held off Maps 0-20 by SKILLS3-3. This lifts the hold for this one form, as ARCH1-3 does for Brace.
-  - a) Lift it for Quillguard
-  - b) Keep the hold (Quillguard keeps Bulldoze)
-  - c) Lift all 💀 forms (SKILLS3-3 b)
-- **Default:** a
-
-**CARDDESIGN2-3. Bring far-over cards down by redesign** · Decide · Cards · asked 2026-11-28
-- Shellwright Apprentice and Alpine Marmot swap a flat passive for a placed effect (Armor to one neighbour; a Shield facing each foe that readies), stats kept. Measured: Shellwright 59 → 22 over its budget, Marmot 40 → 25 over. Both come down but stay strong.
-  - a) Redesign both
-  - b) Keep the skills, trim stats
-  - c) Leave both
-- **Default:** a
-
-**CARDDESIGN2-4. Three new rules for duplicate cards** · Decide · Engine · asked 2026-11-28
-- Three duplicate groups need a new rule: Pounce only into a Wet or Waiting target (Pine Marten, Fishing Cat), Stealth that ends after its first bramble hit (the Stealth flyers), and On Attacked aimed at the attacker (Bombardier Beetle). Each is a small engine item.
-  - a) All three
-  - b) Timed Stealth only
-  - c) Not now, after ARCH1-5
-- **Default:** c
 
 **CPU2-1. Run the turn planner on the road CPU** · Decide · Engine · asked 2026-11-28
 - Road fights on Maps 0-20 use the Basic CPU, which skips the turn planner (your note #26 asks for it; A1, not built). Measured: with it, players win 2.9 ± 0.4 points less on Basic fights; road 107 → 84 of 131 in band, mostly Map 1 (1-2 drops 32). Map 1 would need a retune first.
@@ -230,223 +18,10 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Leave it
 - **Default:** a
 
-**CPU2-2. Should the CPU read On Death skills** · Decide · Engine · asked 2026-11-28
-- No CPU term reads On Death. It feeds Rend units and ignores Sting, Alarm, Brood. Reading them makes ARCH1-2's death cards matter, and the CPU slightly stronger.
-  - a) Read them in kill and doom checks
-  - b) Only for its own plays
-  - c) Not yet
-- **Default:** a
-
-**CPU2-3. Held answers for the round a foe readies** · Decide · Engine · asked 2026-11-28
-- Needed before ARCH1-4's reactive cards help CPU decks: the CPU keeps Shield-all, Stun and +Wait cards until a foe is at Wait 1. Smart CPU only, or every level.
-  - a) Smart and Smartest only
-  - b) Every level
-  - c) Not now
-- **Default:** a
-
-**SKINS1-1. How are skins earned for now?** · Decide · Art · asked 2026-11-28
-- No purchases exist. Skins and foils come from play: clears, card levels, events. Packs never cost Maple Leaves.
-  - a) Earned only: S1 and S2 by play, S3 rare milestones.
-  - b) Also a pack foil roll for S1.
-  - c) Wait until the shop plan.
-- **Default:** a
-
-**SKINS1-2. Do skins show on board tiles?** · Decide · UI · asked 2026-11-28
-- Board tiles stay flat today (speed). Skins could still add a still rim, or nothing.
-  - a) Flat tiles, a rim pulse on play only.
-  - b) Full skins on board, Medium+ graphics.
-  - c) Flat, no rim.
-- **Default:** a
-
-**SKINS1-3. Tribe flourishes: on by default?** · Decide · UI · asked 2026-11-28
-- 3+ of one tribe on a side plays a small overlay. Costs at most 24 particles, off under Low graphics.
-  - a) On, with a settings switch.
-  - b) Off until the player turns it on.
-  - c) Skip flourishes.
-- **Default:** a
-
-**SKINS1-4. How many S3 animated cards first?** · Decide · Art · asked 2026-11-28
-- Each S3 card is a PixelLab frame loop (credits are never bought). The eagle comes first.
-  - a) The eagle only, then measure.
-  - b) Five cards, one per big tribe.
-  - c) Hold S3 until frames are cheap.
-- **Default:** a
-
-**RES1-1. On Attack: gain 1 is far underpriced** · Decide · Balance · asked 2026-11-28
-- Re-checked on its home maps with their fields: worth 3.8-5.1 points (matches Forestry within 0.8 in all 11 tests); priced 1.35.
-  - a) Price it like Forestry (6.65)
-  - b) Price it ~4
-  - c) Keep
-- **Default:** a
-
-**RES1-2. On Attacked: gain 1 is underpriced** · Decide · Balance · asked 2026-11-28
-- Re-checked on its home maps: worth ~3.2-4.2 points; priced 1.9.
-  - a) Price it 3.5
-  - b) Keep
-- **Default:** a
-
-**RES1-3. Delivery 1 is overpriced** · Decide · Balance · asked 2026-11-28
-- Measured about 3.9 points; priced 5.25. At Wait 0 it plays exactly like On Play: gain (priced 2.59).
-  - a) Price it 3.9
-  - b) Keep
-- **Default:** a
-
-**RES1-4. What one Lumber of cost is worth** · Decide · Balance · asked 2026-11-28
-- Two more reference decks read 3.8 ± 0.7, and the budget's value sits inside that range. The first 4.7 came from income creatures, which lose time when they cost Lumber.
-  - a) Keep the budget's Lumber value
-  - b) Raise it
-- **Default:** a
-
-**ARCH1-1. Fix the accidental glass cannons and walls** · Decide · Cards · asked 2026-11-28
-- 24 of 34 glass cannons and 1 of 25 walls only fit the stats. Each is reshaped inside its budget or gets a kit that explains it (e.g. Acorn Chipmunk 💀 draw). 8 glass cannons and 21 walls are by design and stay. 14 are on road lists, so road fights move.
-  - a) all 25
-  - b) only cards off the road lists
-  - c) none
-- **Default:** a
-
-**ARCH1-2. Seven On Death skills on road cards** · Decide · Cards · asked 2026-11-28
-- Sting (Honey Bee), Alarm (Soldier Ant), Spare Shell (Hermit Crab), Mobbing (Kittiwake Flock), Cache (Acorn Chipmunk), Poisonous (Monarch Wingblade, Level 5), Brood (Obsidian Scorpion). Death, trading and tribe decks get pieces from Map 0. Card data only.
-  - a) all seven
-  - b) the four on Maps 0-3
-  - c) none
-- **Default:** a
-
-**ARCH1-3. ⬆️ Brace on Map 16** · Decide · Cards · asked 2026-11-28
-- A "halve the hit this round" answer: ⬆️ Harden 1 on the allies beside it (Woodland Caribou, Map 16). Lifts the x2 / x0.5 hold (SKILLS3-3) for this one form only.
-  - a) Brace on Map 16
-  - b) keep the hold
-- **Default:** a
-
-**ARCH1-4. Five reactive cards for the road** · Decide · Cards · asked 2026-11-28
-- Already built pack cards: Pufferfish Bulwark (⬆️ +1 Wait), Cleaner Wrasse (⬆️ Cleanse allies), Cuttlefish Illusionist (⬆️ Smoke on allies), Sea Cucumber (stuns its attacker once), Meerkat Burrower (Shield an ally when a foe readies). Placing them is a list change, paused since 11-27.
-  - a) queue all five for the next list pass
-  - b) Specials only
-  - c) not now
-- **Default:** a
-
-**ARCH1-5. Engine work for new reactive verbs** · Decide · Skills · asked 2026-11-28
-- Hiss (+1 Wait on the enemy closest to Ready), Lure (Taunt this round), Make Way (swap with an ally beside), 💀 Last Lodge (a Log Wall in its slot). The CPU must also learn to answer a foe about to act: a CPU change that moves the road.
-  - a) all four
-  - b) Hiss and Lure
-  - c) none now
-- **Default:** b
-
-**ARCH1-6. Gilded Roadwarden's instant Pounce 6** · Decide · Cards · asked 2026-11-28
-- The Map 15 common Pounces 6 as it lands (12 in tall grass), double what the forecast principle allows for an instant hit.
-  - a) Pounce 3
-  - b) ✅ On Ready: 6 to the foe facing it, no Pounce
-  - c) keep
-- **Default:** b
-
-**ROADFIX6-1. Road fights only a list change can fix** · Decide · Balance · asked 2026-11-28
-- Deck swaps are used up. Too hard: 2-1, 2-2, 2-B-1 and Map 17 (17-3/4/6/7/8, Harbor Seal). Too easy: 15-3/4/6, 18-A-4/6/7, 20-A-4. Each needs one card added to or taken off its map's list, which you paused on 11-27.
-  - a) Propose one list change per fight for you to approve
-  - b) Leave them for now
-- **Default:** a
-
-**TESTFIX11-4. Alley Cat's pack** · Decide · Packs · asked 2026-11-26
-- Alley Cat is in Pack 4; your earlier list (#10) said Pack 1.
-  - a) Pack 1
-  - b) Pack 4
-- **Default:** a
-
-**SKILLS3-2. What On Pitch means** · Decide · Skills · asked 2026-11-25
-- Today a board unit reacts when you pitch any card; the pitched card's own trigger only gains resources. Proposed: 🃏 "When pitched: X" runs any action, and the board reaction becomes Cache N.
-  - a) both
-  - b) the card's own only
-  - c) the board reaction only
-- **Default:** a
-
-**SKILLS3-3. x2 / x0.5 statuses and Maps 0-20** · Decide · Skills · asked 2026-11-25
-- Your ladder (plain On Hit, then ⬆️, then 💀) drops SKILLS3's ⬆️ Rend (Map 14) and ⬆️ Embrittle (Map 18); Embrittle merges into Rend; Map 14 keeps Exploit. The four statuses start on Maps 22-23; with tokens lasting rounds, Rend is 2-3x stronger.
-  - a) keep them off Maps 0-20
-  - b) plain Rend Map 14, ⬆️ 18, 💀 20
-  - c) SKILLS3's first plan
-- **Default:** a
-
-**CARDVET1-1. Gaur: far under budget** · Decide · Cards · asked 2026-11-25
-- Gaur (was Granite Ox Golem, Maps 19-21) runs 51-82% of budget: the table prices its On Play stun on all foes low. Fitting it by formula gives a 6/29 rare, a big jump. Left as it was.
-  - a) Raise the stun-all price in the skill table (affects every such card)
-  - b) Hand-fit Gaur's stats
-  - c) Leave it
-- **Default:** a
-
-**CARDVET1-4. Plain owner-edited bodies** · Decide · Cards · asked 2026-11-25
-- Platypus (vanilla 4/5, Maps 0/4/5), Dolphin Outrider (Tide only, Maps 2/3/10), Clover Butterfly and Jackrabbit Sprinter have no active skill. You edited Platypus and Dolphin, so the vet left them.
-  - a) Give them active designs (e.g. Platypus: On Play Poison)
-  - b) Keep as they are
-- **Default:** a
-
-**W2PLAN-1. Maps 21-40: 40 new skills, or 47?** · Decide · Skills · asked 2026-11-25
-- Maps 0-20 introduce 67 new skills. Your "30% less" would be 47, but the two-new-skills-a-map rule allows only 40 on 20 maps. The proposal uses 40 (40% fewer; 25 of them active, 5 high-wait payoffs).
-  - a) Keep 40 (two a map)
-  - b) A third skill on 7 maps, from a listed reserve, to reach 47
-- **Default:** a
-
-**ROADFIX2-1. Corrode is worth less now that it refreshes** · Decide · Balance · asked 2026-11-24
-- Your 11-22 price, 2.9 (SKM3-1), was measured when Corrode stacked. Since ENG16 it refreshes. Re-measured over 1,000 fights, Corrode 1 is worth 1.64 (range 1.35-1.98), down from 2.90. Corrode 2 reads 2.86 against its 3.85. The price now sits above the whole range, so Corrode carriers are priced too high and can take more stats.
-  - a) Price Corrode at the new reading (about 1.6), then refit its carriers (Claude runs price + refit)
-  - b) Keep 2.9
-- **Default:** a
-
-**MP1-1. How hard should the Tidelock Vault be?** · Decide · Multiplayer · asked 2026-11-23
-- Map 16 decks clear all 5 parts 73% of the time on Auto; parts 1-4 are won 95-100%. Solo with the CPU ally clears as often as two players. Default: every part's bramble x2 (measured 49%) and the CPU ally plays a stage-2 deck.
-  - a) About 50% full clear
-  - b) Keep it easy (73-78%)
-  - c) Boss-hard, about 30-40%
-- **Default:** a
-
-**MP1-2. Cap the vault's pay?** · Decide · Multiplayer · asked 2026-11-23
-- A vault run pays about 10x a road repeat per Energy, with no daily limit, so a day of Energy there out-earns a whole map's first clears. Default: the day's first cleared run pays in full, later runs x0.2; two human players x1.25.
-  - a) First run full, then x0.2; two players x1.25
-  - b) No cap, as today
-  - c) Every run x0.3
-- **Default:** a
-
-**TESTFIX9-2. 61 road fights use cards from another map's list** · Decide · Balance · asked 2026-11-23
-- After this month's list moves, 61 of 260 road fights hold cards that are not on their map's list (the map-unique rule). A tool can re-card them from their own lists, then Claude re-measures and re-tunes the road.
-  - a) Re-card all 61, then re-measure and re-fit
-  - b) Leave them; the rule only warns
-- **Default:** a
-
 **ECON1-1. Packs cost Leaves only (no Gold Leaves)?** · Decide · Economy · asked 2026-11-22
 - With Leaves only (Pouch 80, Chest 100, Case 125 for 5 cards) a free player can buy every pack and holds 51-69% of the next map's strong deck. Keeping a Gold Leaves part leaves free players on Pouches, about 17-20%. Phase 2 builds the default; design: docs/design/econ1-2026-11-22.md.
   - a) Leaves only
   - b) Keep a Gold Leaves part (Chest +10, Case +18)
-- **Default:** a
-
-**ECON1-2. Faction packs: 3 cards or 5?** · Decide · Economy · asked 2026-11-22
-- Basic packs go to 5 cards (your call). Faction packs are paced so their first Rare lands on Map 14; 5 cards would bring faction cards about 1.7x as fast and need that gate retuned.
-  - a) Keep 3 (2 of your side + 1 general)
-  - b) 5 (3 + 2), retune the faction Rare gate
-- **Default:** a
-
-**ECON1-3. How fast first-clear rewards grow by map** · Decide · Economy · asked 2026-11-22
-- A skirmish first clear pays 40 Leaves / 20 Dust on Map 0. Default +10% Leaves and +5% Dust a map: 80 / 30 on Map 10, 120 / 40 on Map 20. +10% for both makes Dust pile up (19-34k unspent at Map 20 for a player who keeps a deck).
-  - a) +10% Leaves, +5% Dust a map
-  - b) +10% for both
-  - c) Flat, as today
-- **Default:** a
-
-**SKMPRICE-1. 6 in-play cards are out of budget after the re-price** · Decide · Balance · asked 2026-11-22
-- The new prices push 6 in-play Map 0-20 cards out of the band: Shellwright Apprentice 129% (Fortify now 9.06), Clownfish Scout 106%, Mouse Sapper 104%, Robin Redbreast 104% (your card; Diurnal reads 1.45x its old price), Leopard Slug 101%, all over; Blind Cave Fish 60%, under (Darksight now 0.18). No stats changed.
-  - a) Trim or lift each to the band, Claude picks the stat
-  - b) Keep them and accept
-  - c) Fix only the worst 3 (Shellwright, Clownfish, Mouse Sapper)
-- **Default:** a
-
-**SKMPRICE-2. Purblind: your x0.7 or the measured x0.87?** · Decide · Balance · asked 2026-11-22
-- You set Purblind (blind itself) to x0.7 in BF8, so its cards get more stats. At 1,000 fights it is worth -2.47 points against -5.7 at x0.7, which is x0.87. SKMPRICE kept your x0.7. At x0.87 Star-nosed Mole goes over budget (99% to 107%).
-  - a) Keep x0.7
-  - b) x0.87 as measured, Star-nosed Mole listed for a trim
-  - c) Re-measure with the field mix (FIELDMIX) first
-- **Default:** a
-
-**SKMPRICE-3. Stonedrop Vulture's drop style price** · Decide · Balance · asked 2026-11-22
-- The drop style now costs 6.45, measured on the standard carriers. Stonedrop Vulture (11/11) is the only card with it, and it goes from 74% to 102% of budget. The drop probably uses its Attack, which a single price per skill can't follow. It is on no map list now, so this is held for the side-map card pass.
-  - a) Hold until it joins a list, then trim it
-  - b) Price the drop style by the Attack it uses (a budget rule change)
-  - c) Accept it over budget
 - **Default:** a
 
 **CHEAT2-1. Apply the cheat-detection SQL ("apply it")** · Approve · Supabase · asked 2026-11-16
@@ -476,13 +51,257 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Another cut (tell me).
 - **Default:** a
 
-**DESK2-2. Packs for guests on desktop** · Decide · Desktop · asked 2026-11-11
-- Offline, a guest can't open Shop packs today ("Sign in to open packs"), because packs are server-checked.
-  - a) Require Steam sign-in for packs (no change offline).
-  - b) Allow offline pack opening for guests (local only, no cloud sync).
-- **Default:** a
-
 ## Decided
+
+**ROADFIX8-2. Too-hard fights the cards can't fix** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- 14 fights stay too hard (e.g. 17-8 wins 5%); on 12 of them even the weakest legal deck from the list is under band, so the fight level, fields or Shield / Health are the cause. Also: 3-7, 8-8, 11-8 and 16-5 pin a showcase card that isn't in their deck.
+  - a) Lower those fights' level and soften their fields; fix the showcase pins
+  - b) Lower levels only
+  - c) Leave them
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01: "Both a (Recommended)" → a) Lower those fights' level and soften their fields; fix the showcase pins
+
+**ROADFIX8-1. Too-easy fights with small decks** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- 9 fights stay too easy (e.g. 19-7, 3-7, 6-6) because their CPU decks hold 10-16 cards and the keep-size rule blocks adding cards. Letting them grow toward 20 from their map list would close most gaps.
+  - a) Let them grow toward 20 cards
+  - b) Keep sizes; raise their fight level instead
+  - c) Leave them
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01: "Both a (Recommended)" → a) Let them grow toward 20 cards
+
+**UIFX1-1. Battlefield art on wide screens** · Decide · Art · asked 2026-12-01 · decided 2026-12-01
+- The new battlefield images are 256 px wide. On a phone they look right; on a 1366 px screen the game crops the middle strip and stretches it, so it looks blocky. Options: keep the crop, show the whole picture with plain sides, or generate wider battlefield shots for desktop.
+  - a) Whole picture, plain sides on wide screens
+  - b) Keep the crop
+  - c) Generate wide shots for desktop
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Whole picture, plain sides on wide screens
+
+**RB3-1. Delivery is over-priced on its home maps** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- Delivery {Lumber} on Maps 5, 6 and 14 is worth 2.5 at N 1 and 3.0 at N 2 (priced 5.25 / 7.2). Map 5's Windfall makes it 0.5. Supersedes RES1-3's 3.9.
+  - a) Delivery 2.5 x N^0.26
+  - b) 3.9 (RES1-3)
+  - c) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Delivery 2.5 x N^0.26
+
+**RB3-2. Forestry 1 is over-priced** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- Forestry 1 is worth 2.5 on its home decks (Maps 6, 7, 13; Map 7 spends little Lumber: 0.2) and 4.0 in A-0. Priced 6.65.
+  - a) Forestry 1 = 3
+  - b) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Forestry 1 = 3
+
+**RB3-3. Herbalist 1 is worth something only beside healers** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- Worth 0 with no healer, 2.0 beside 4 Nursing units; priced 0.23. On Maps 0-40 it sits only on Newt Doctor, which has Nursing itself.
+  - a) Price it 1.0
+  - b) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Price it 1.0
+
+**RB3-4. Price for "all allies +N Armor until end of turn"** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- Not built yet. Every turn while Ready: 4.9 (N 1), 8.3 (N 2); the table would charge 10.5 / 21. Once: 1.3 / 2.7 (table 1.75 / 3.5).
+  - a) When built: 4.9 x N^0.76 every turn, the table's price once
+  - b) Keep the table
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) When built: 4.9 x N^0.76 every turn, the table's price once
+
+**CODEX3-1. One book or a shelf** · Decide · UI · asked 2026-12-01 · decided 2026-12-01
+- A) One Codex book with volumes on a shelf (Bestiary, Hunter's Guide, How-to, later Spellbook). B) Keep tabs, add How-to as a tab. C) Separate books on the Home screen. Recommended: A.
+  - a) Shelf of volumes
+  - b) Tabs plus How-to
+  - c) Separate books on Home
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Shelf of volumes
+
+**CODEX3-2. When chapters appear** · Decide · UI · asked 2026-12-01 · decided 2026-12-01
+- A) A chapter opens when its map function unlocks, with a ribbon toast. B) Everything is readable from the start, locked ones greyed. C) Opens on first use. Recommended: A.
+  - a) On unlock, with ribbon
+  - b) All visible, greyed
+  - c) On first use
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) On unlock, with ribbon
+
+**CODEX3-3. The Magus Spellbook before Map 51** · Decide · Content · asked 2026-12-01 · decided 2026-12-01
+- A) Fully hidden until Map 50 is cleared. B) A locked, mysterious slot on the shelf from the start. C) Teased at Map 30 with a blank cover. Recommended: A.
+  - a) Hidden until Map 51
+  - b) Locked slot from start
+  - c) Blank cover at Map 30
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Hidden until Map 51
+
+**ARENA10-1. Arena starting deck** · Decide · Arena · asked 2026-12-01 · decided 2026-12-01
+- Everyone starts with the same deck. The skeleton uses the Map 0 Otter starter (18 cards), so the deck is nearly full and sacrifice and combine matter from round 1.
+  - a) Otter starter, 18 cards (as built).
+  - b) A 10-card cut of it: more room for picks.
+  - c) The Map 10 road deck (stronger start).
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Otter starter, 18 cards (as built).
+
+**ARENA10-2. When the round timer runs out** · Decide · Arena · asked 2026-12-01 · decided 2026-12-01
+- What happens to choices still open when the shop timer ends.
+  - a) Take the first offer of each (card, buff, relic) (as built).
+  - b) Lose the open choices.
+  - c) The bot picks for you.
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Take the first offer of each (card, buff, relic) (as built).
+
+**ARENA10-3. Arena rewards** · Decide · Arena · asked 2026-12-01 · decided 2026-12-01
+- Placeholder: the top half is paid, 10-60 Leaves by place (x2 for 1st) and 1-5 Dust.
+  - a) Top half paid (as built).
+  - b) Every place pays something.
+  - c) Top 3 only, bigger.
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Top half paid (as built).
+
+**BOSSLVL1-1. Which curve the boss EXP bonus reads** · Confirm · Balance · asked 2026-12-01 · decided 2026-12-01
+- Your rule: a boss gets the EXP of one level step (2→3 on Maps 0-10, 3→4 on 11-20, ...). The game has no separate card EXP curve; the closest is the Forge's level-step cost: 44 / 53 / 62 / 71 for Maps 0-10 / 11-20 / 21-30 / 31-40. Also: 14 of 41 map bosses appear in an earlier fight of their map (Map 0's included).
+  - a) Use the Forge level-step cost
+  - b) Build a card EXP curve first
+  - c) Use the player XP curve
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Use the Forge level-step cost
+
+**FACTION2-1. The faction pack's third card** · Decide · Faction · asked 2026-12-01 · decided 2026-12-01
+- A faction pack keeps 3 cards: 2 of your side, then an open slot: half a generic Ford card, half the other side's card. The other side's cards come only there, never on the track. Today the third card is a basic-pack card.
+  - a) Open slot as described
+  - b) Keep the basic-pack card; generic and other-side cards join the two side slots at a low weight
+  - c) Other side's cards only in the basic map packs
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Open slot as described
+
+**FACTION2-2. How the faction track skips** · Decide · Faction · asked 2026-12-01 · decided 2026-12-01
+- The track gives your side's cards in rising rarity, one per map milestone, Commons as 2 copies. Skip: once a band one card a rarity up comes early (Maps 1, 24, 43); a map with nothing due gives no track card (8 of the 21 on Maps 0-20).
+  - a) As proposed
+  - b) Strict rarity order, no early card
+  - c) The old pattern C, C, C, U, C, C, U, C, U, R
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) As proposed
+
+**FACTION2-3. Faction cards' budget map** · Decide · Cards · asked 2026-12-01 · decided 2026-12-01
+- RP1 kept Map 5 for every faction card until the faction rewards landed. Proposed: a faction card's budget map is its track map, like every other card. Later cards gain room; 31 of the 50 reused cards get a refit or new skill.
+  - a) The track map
+  - b) Keep Map 5 for all
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) The track map
+
+**PACKS2-1. Map ranges of Packs 1-3** · Decide · Packs · asked 2026-12-01 · decided 2026-12-01
+- Every pack holds 64 cards. With Maps 0-6 / 7-12 / 13-20 the packs get 47 / 47 / 51 map cards and 17 / 17 / 13 extras; Map 13 (Kelp Mangroves) joins the ocean pack. Keeping 0-6 / 7-13 / 14-20 gives 47 / 54 / 44 map cards and 17 / 10 / 20 extras.
+  - a) 0-6 / 7-12 / 13-20
+  - b) Keep 0-6 / 7-13 / 14-20
+  - c) By run: 0-5 / 6-12 / 13-20 (extras 24 / 10 / 13)
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) 0-6 / 7-12 / 13-20
+
+**PACKS2-2. Packs 4-5: your 21-31 / 32-40 split** · Decide · Packs · asked 2026-12-01 · decided 2026-12-01
+- It works at 64 cards each, inside the rules. Pack 4 has 54 map cards (10 extras); Pack 5 only 38, so it needs 26 extras, 8 of them deep-sea fish for the Deep Dark. 21-29 / 30-40 would give 45 / 47 map cards and 19 / 17 extras.
+  - a) 21-31 / 32-40, both 64
+  - b) 21-29 / 30-40, both 64
+  - c) 21-31 / 32-40, Pack 5 smaller (48)
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) 21-31 / 32-40, both 64
+
+**PACKS2-3. Rare skirmish cards before Map 10** · Decide · Rewards · asked 2026-12-01 · decided 2026-12-01
+- Your rule (PP-2): skirmish Rares start at Map 10. Four early Rares CARDMAP1 left as skirmish cards go to the packs: Mallard Marauder (Map 6), Cottonmouth Matriarch (7), Hedgehog Matron (Sunken Grove), Barrow Leech (8). Uncommons from the same lists take their slots (Map 8 just drops to DV3's 2).
+  - a) Move them to the packs
+  - b) Keep them as skirmish cards (boss rewards)
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Move them to the packs
+
+**SKILLVAR1-1. Varied skill lines for Maps 0-40** · Decide · Cards · asked 2026-12-01 · decided 2026-12-01
+- 480 cards get new lines: each simple skill is the only skill on at most 3 cards, the rest hold combos, no two cards in a run share one. 17% are trigger-based, rising from 0% at Map 0 to about 20% by Map 15. Stats unchanged.
+  - a) Adopt all
+  - b) Adopt Maps 21-40 only
+  - c) Keep today's lines
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Adopt all
+
+**SKILLVAR1-2. 14 cards over budget after the change** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- Mostly vanilla or near-vanilla cards already at or over budget: any extra skill pushes them more than 5 points up. The doc lists the cut each needs (usually 1-2 Health).
+  - a) Cut the stats as listed
+  - b) Leave them one simple skill each
+  - c) Keep them over budget until the simulation
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Cut the stats as listed
+
+**SKILLVAR1-3. Replace 9 magical cards on Maps 0-40** · Decide · Content · asked 2026-12-01 · decided 2026-12-01
+- Tide Seahorse, Selkie, Rimefire Salamander, two Undead, Phoenix Fledgling, The Contradiction, Salamander Pyromancer and Yeti Chieftain are magical. Natural replacements from the unplaced pool are named. Evomax from Map 31 (7 cards), fossils from Map 35 (2).
+  - a) Replace them as named
+  - b) Move them to Map 50+ and leave the gaps
+  - c) Keep them
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Replace them as named
+
+**FIELD3-1. Field pools per map** · Decide · Content · asked 2026-12-01 · decided 2026-12-01
+- Each map gets 3-4 fields; each fight uses 1-2 in changing pairs; the boss picks 2-3 and tunes one up (two at the finales). Maps 0-20 stay gentle (one field a fight on 0-3). Every Maps 0-20 fight changes, so the road is re-measured.
+  - a) Adopt for Maps 0-40
+  - b) Adopt for 21-40 only; 0-20 keep today's fields
+  - c) Bosses only
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Adopt for Maps 0-40
+
+**FIELD3-2. Funky Spores at the Morel Hollow boss** · Decide · Content · asked 2026-12-01 · decided 2026-12-01
+- Every 2nd round the music warps, then the Morel Monarch's caps throw spores at 2 units a side: blue puts a unit to sleep, pink confuses it, green gives 1 Poison. A new field with its own look.
+  - a) Build it for the Morel Monarch
+  - b) Also the Mycelium Deep's boss
+  - c) No new field: Spore Cloud x2 only
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Build it for the Morel Monarch
+
+**FIELD3-3. How many tuned fields per boss** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
+- Tuned fields stay inside the damage rule (1 to all, 2 to one). Recommended: one on Maps 0-20 bosses, two at the finales (Maps 20 and 32) and on some Maps 21-40 bosses. If a boss measures more than 10 points out of its band, its tune steps back one.
+  - a) As written
+  - b) One everywhere, two only at finales
+  - c) One everywhere
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) As written
+
+**NAV2-1. Phone sub-nav style** · Decide · UI · asked 2026-12-01 · decided 2026-12-01
+- Sub-nav on phones: A) one scrolling pill row with labels and an edge fade; B) a bottom tab bar (thumb reach, max 5 items); C) keep the top row but icon above label. Recommended: A.
+  - A: scrolling pill row
+  - B: bottom tab bar
+  - C: icon over label, top
+- **Default:** A
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → A: scrolling pill row
+
+**NAV2-2. Page title plaque** · Decide · UI · asked 2026-12-01 · decided 2026-12-01
+- The wood plaque title ("Codex") costs a row on phones. A) page name in the top bar, plaque removed; B) keep plaque on iPad and desktop only; C) keep everywhere. Recommended: B.
+  - A: top bar title only
+  - B: plaque on wide screens only
+  - C: keep
+- **Default:** B
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → A: top bar title only
+
+**NAV2-3. iPad layouts** · Decide · UI · asked 2026-12-01 · decided 2026-12-01
+- On iPad, A) two-column Codex/Forge/Deck with a sticky filter rail and 3-up Home; B) keep the phone layout, just wider. A costs about two packages. Recommended: A.
+  - A: two-column on iPad
+  - B: phone layout, wider
+- **Default:** A
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → A: two-column on iPad
+
+**NEWCARDS3-1. Add the gap cards** · Decide · Cards · asked 2026-11-30 · decided 2026-12-01
+- Nine Deep Jungle cards fill Maps 39-40. Four Specials carry Momentum (Serval, Map 17), Wound (22), Excavate (35) and Wither (38). Great Skua gets Dogfighter 1 and Stonedrop Vulture Crack 2 as data edits. The new cards sit at 95-99% of budget, above the older jungle cards (62-68%) until those are re-fitted.
+  - a) Add all, awaiting source
+  - b) Only the nine jungle cards and the two edits
+  - c) None yet
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Add all, awaiting source
+
+**NEWCARDS3-2. Wither is already built** · Decide · Engine · asked 2026-11-30 · decided 2026-12-01
+- The engine already has Wither N: for 3 rounds the target loses N max Health each round and can't be healed. It is priced but on no card. It covers SKILLDIST1's Wither and most of Wound. The Assassin Bug (Map 38) uses it as built.
+  - a) Built Wither on Map 38; Wound is just its no-healing part (small build)
+  - b) Build both as SKILLDIST1 wrote (Wither for good)
+  - c) No Wound: built Wither from Map 22
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Built Wither on Map 38; Wound is just its no-healing part (small build)
+
+**NEWCARDS3-3. When the Serval learns Momentum** · Decide · Cards · asked 2026-11-30 · decided 2026-12-01
+- CARDMAP1 wanted Momentum on a Maps 17-20 hunter. Your 22:11 note makes Momentum a Maps 21-40 form. The Tall-grass Serval (Map 17 Special) pounces now and learns Momentum at Level 5, about Map 26.
+  - a) Momentum at Level 5
+  - b) Momentum from Level 1
+  - c) No Maps 17-20 carrier; Snow Ermine (Map 22) is first
+- **Default:** a
+- **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) Momentum at Level 5
 
 **SKILLDIST1-1. Gentle Maps 0-20, new forms on 21-40** · Decide · Skills · asked 2026-11-30 · decided 2026-11-30
 - Maps 0-20 introduce every family in a plain form, about 50 skills at 2-3 a map. Maps 21-40 bring the same families back as On Play, On Death, On Pitch, per-turn, conditional and aura forms, with 2-4 signature combos a run.
@@ -596,6 +415,38 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Your own words 2026-11-30 20:40: "OK. passed." on the 0-50 plan (MAPORDER2 in docs/design/maporder1-2026-11-30.md), which replaces this question's layout.
 
+**COMBO2-1. Which new pairs go on Maps 0-20** · Decide · Cards · asked 2026-11-30 · decided 2026-12-01
+- Four of your pairs need no engine work: strong Diurnal + Twin Strike, Draw on kill, grow each round, an Armor-granting fortifier. They suit a basic Maps 0-20 as redesigns.
+  - a) Those four on Maps 0-20, the rest to expansions
+  - b) Also Inspire all (small engine item)
+  - c) All to expansions
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Those four on Maps 0-20, the rest to expansions
+
+**COMBO2-2. Attack again with Reckless** · Decide · Engine · asked 2026-11-30 · decided 2026-12-01
+- Buildable today: Twin Strike plus, on Ready, itself 1 Mighty and 1 Vulnerable (deal double, take double until an upkeep). x2 tokens stay off Maps 0-20.
+  - a) From those parts, expansions only
+  - b) A new Reckless keyword
+  - c) Nothing beyond Twin Strike
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) From those parts, expansions only
+
+**COMBO2-3. Counter gaps on Maps 0-20** · Decide · Cards · asked 2026-11-30 · decided 2026-12-01
+- No counter on Maps 0-20 for Shield, healing, Lumber, or Flying's hard counter. Dogfighter is built and waits for Map 3.
+  - a) Dogfighter on Map 3 only
+  - b) Also a new Wound skill (no healing for N rounds)
+  - c) Leave the gaps for expansions
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Dogfighter on Map 3 only
+
+**COMBO2-4. Re-pounce on move** · Decide · Cards · asked 2026-11-30 · decided 2026-12-01
+- Built parts make it: Restless (moves toward a foe each round) plus On Move: hit the unit facing it.
+  - a) One expansion card from those parts
+  - b) A new rule: moving re-arms Pounce
+  - c) Not now
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) One expansion card from those parts
+
 **MAPTHEME1-1. Biomes on Maps 0-20** · Decide · Content · asked 2026-11-30 · decided 2026-11-30
 - Maps 0-20 already cover the basic biomes in roughly your tiers (plains 0/12/15, river-ish 4, redwoods 13, ocean 9-10, desert 18). Only the ends feel too extreme: frozen tundra 16-17, volcanic ash 19-20. Retheming them as frigid and hot changes names, art and fields only, not map order or lists.
   - a) Keep the order; retheme 16-17 frigid, 19-20 hot; true ice, volcano and an icy cavern go to Maps 21+
@@ -603,6 +454,207 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Keep as is
 - **Default:** a
 - **Outcome:** Your own words 2026-11-30 09:14: "ok agree push back the volcano and ice maps even the world boss. (Map 20) Make each biome have enough time to shine (3-4 maps) but each varies enough like how gator swamps and morrel hollows are related. Beach and cliffs are related". Plan: MAPORDER1.
+
+**SKW3-1. Price the Wet shock chain** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Against Wet foes, Electricity 1 is worth 4.9 (priced 2.89; 2.5 when the foe is dry). A shock swing is worth 3.3 (priced 0).
+  - a) On Tide / Rain maps (2, 4, 9, 10): +2 for Electricity and +3 for a shock swing
+  - b) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) On Tide / Rain maps (2, 4, 9, 10): +2 for Electricity and +3 for a shock swing
+
+**SKW3-2. Attunement 2 is over-priced** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Attunement 1 is worth 3.3 (priced 3.2). Attunement 2 is worth 4.5 (priced 6.4).
+  - a) Attunement: 3.2 x N^0.45 (Attunement 2 = 4.4)
+  - b) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Attunement: 3.2 x N^0.45 (Attunement 2 = 4.4)
+
+**ONBOARD2-1. Where does the first Lumber lesson sit?** · Decide · UI · asked 2026-11-28 · decided 2026-12-01
+- Lumber and pitching first show after Map 1 is cleared. A new player meets cost-0 cards only until then.
+  - a) Add a Lumber step to T-2 (one cost-1 card, one timed tip).
+  - b) Open pitching mid Map 1.
+  - c) Leave it.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Add a Lumber step to T-2 (one cost-1 card, one timed tip).
+
+**ONBOARD2-2. How much do triggers get taught?** · Decide · UI · asked 2026-11-28 · decided 2026-12-01
+- One tip says 'read the card'. The four icons (⬆️ 💀 🃏 ⏱️) are never named.
+  - a) One line naming the four icons.
+  - b) Keep it as is; the glossary does the rest.
+  - c) A short step in T-2.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) One line naming the four icons.
+
+**ONBOARD2-3. Phones and the glossary** · Decide · UI · asked 2026-11-28 · decided 2026-12-01
+- The glossary pop opens on hover only. Phones cannot hover.
+  - a) Tap opens it, with a one-time hint.
+  - b) Tap opens it, no hint.
+  - c) Desktop only.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Tap opens it, with a one-time hint.
+
+**CARDDESIGN2-1. Eleven card redesigns that add a decision** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- Eleven dull or duplicate Maps 0-20 cards get a timing, lane or kill-order choice. After tuning in simulation, 8 land within 5 of budget with stats kept; Snow Leopard and Quillguard would need a stat change. Road mean -0.2 with Quillguard as proposed; 12-2, 12-4, 12-5, 12-6, 17-5 and 11-A-4 need swap retunes.
+  - a) The tuned eight now, Leopard and Quillguard later
+  - b) All eleven, with stat changes
+  - c) None
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → folded into SKILLVAR1's skill lines (applied 12-01); no separate change
+
+**CARDDESIGN2-2. 💀 Rend on Quillguard (Map 12)** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- At Level 5, Quillguard dying puts Rend 1 on every unit beside or facing it, yours too. The form is built but held off Maps 0-20 by SKILLS3-3. This lifts the hold for this one form, as ARCH1-3 does for Brace.
+  - a) Lift it for Quillguard
+  - b) Keep the hold (Quillguard keeps Bulldoze)
+  - c) Lift all 💀 forms (SKILLS3-3 b)
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Lift it for Quillguard
+
+**CARDDESIGN2-3. Bring far-over cards down by redesign** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- Shellwright Apprentice and Alpine Marmot swap a flat passive for a placed effect (Armor to one neighbour; a Shield facing each foe that readies), stats kept. Measured: Shellwright 59 → 22 over its budget, Marmot 40 → 25 over. Both come down but stay strong.
+  - a) Redesign both
+  - b) Keep the skills, trim stats
+  - c) Leave both
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → folded into SKILLVAR1's skill lines (applied 12-01); no separate change
+
+**CARDDESIGN2-4. Three new rules for duplicate cards** · Decide · Engine · asked 2026-11-28 · decided 2026-12-01
+- Three duplicate groups need a new rule: Pounce only into a Wet or Waiting target (Pine Marten, Fishing Cat), Stealth that ends after its first bramble hit (the Stealth flyers), and On Attacked aimed at the attacker (Bombardier Beetle). Each is a small engine item.
+  - a) All three
+  - b) Timed Stealth only
+  - c) Not now, after ARCH1-5
+- **Default:** c
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → c) Not now, after ARCH1-5
+
+**CPU2-2. Should the CPU read On Death skills** · Decide · Engine · asked 2026-11-28 · decided 2026-12-01
+- No CPU term reads On Death. It feeds Rend units and ignores Sting, Alarm, Brood. Reading them makes ARCH1-2's death cards matter, and the CPU slightly stronger.
+  - a) Read them in kill and doom checks
+  - b) Only for its own plays
+  - c) Not yet
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Read them in kill and doom checks
+
+**CPU2-3. Held answers for the round a foe readies** · Decide · Engine · asked 2026-11-28 · decided 2026-12-01
+- Needed before ARCH1-4's reactive cards help CPU decks: the CPU keeps Shield-all, Stun and +Wait cards until a foe is at Wait 1. Smart CPU only, or every level.
+  - a) Smart and Smartest only
+  - b) Every level
+  - c) Not now
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Smart and Smartest only
+
+**SKINS1-1. How are skins earned for now?** · Decide · Art · asked 2026-11-28 · decided 2026-12-01
+- No purchases exist. Skins and foils come from play: clears, card levels, events. Packs never cost Maple Leaves.
+  - a) Earned only: S1 and S2 by play, S3 rare milestones.
+  - b) Also a pack foil roll for S1.
+  - c) Wait until the shop plan.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Earned only: S1 and S2 by play, S3 rare milestones.
+
+**SKINS1-2. Do skins show on board tiles?** · Decide · UI · asked 2026-11-28 · decided 2026-12-01
+- Board tiles stay flat today (speed). Skins could still add a still rim, or nothing.
+  - a) Flat tiles, a rim pulse on play only.
+  - b) Full skins on board, Medium+ graphics.
+  - c) Flat, no rim.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Flat tiles, a rim pulse on play only.
+
+**SKINS1-3. Tribe flourishes: on by default?** · Decide · UI · asked 2026-11-28 · decided 2026-12-01
+- 3+ of one tribe on a side plays a small overlay. Costs at most 24 particles, off under Low graphics.
+  - a) On, with a settings switch.
+  - b) Off until the player turns it on.
+  - c) Skip flourishes.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) On, with a settings switch.
+
+**SKINS1-4. How many S3 animated cards first?** · Decide · Art · asked 2026-11-28 · decided 2026-12-01
+- Each S3 card is a PixelLab frame loop (credits are never bought). The eagle comes first.
+  - a) The eagle only, then measure.
+  - b) Five cards, one per big tribe.
+  - c) Hold S3 until frames are cheap.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) The eagle only, then measure.
+
+**RES1-1. On Attack: gain 1 is far underpriced** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Re-checked on its home maps with their fields: worth 3.8-5.1 points (matches Forestry within 0.8 in all 11 tests); priced 1.35.
+  - a) Price it like Forestry (6.65)
+  - b) Price it ~4
+  - c) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) price it like Forestry, which RB3-2 now sets to 3
+
+**RES1-2. On Attacked: gain 1 is underpriced** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Re-checked on its home maps: worth ~3.2-4.2 points; priced 1.9.
+  - a) Price it 3.5
+  - b) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Price it 3.5
+
+**RES1-3. Delivery 1 is overpriced** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Measured about 3.9 points; priced 5.25. At Wait 0 it plays exactly like On Play: gain (priced 2.59).
+  - a) Price it 3.9
+  - b) Keep
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → superseded by RB3-1 (Delivery measured in context)
+
+**RES1-4. What one Lumber of cost is worth** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Two more reference decks read 3.8 ± 0.7, and the budget's value sits inside that range. The first 4.7 came from income creatures, which lose time when they cost Lumber.
+  - a) Keep the budget's Lumber value
+  - b) Raise it
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Keep the budget's Lumber value
+
+**ARCH1-1. Fix the accidental glass cannons and walls** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- 24 of 34 glass cannons and 1 of 25 walls only fit the stats. Each is reshaped inside its budget or gets a kit that explains it (e.g. Acorn Chipmunk 💀 draw). 8 glass cannons and 21 walls are by design and stay. 14 are on road lists, so road fights move.
+  - a) all 25
+  - b) only cards off the road lists
+  - c) none
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → folded into SKILLVAR1 (applied 12-01): accidental glass cannons / walls re-fitted there
+
+**ARCH1-2. Seven On Death skills on road cards** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- Sting (Honey Bee), Alarm (Soldier Ant), Spare Shell (Hermit Crab), Mobbing (Kittiwake Flock), Cache (Acorn Chipmunk), Poisonous (Monarch Wingblade, Level 5), Brood (Obsidian Scorpion). Death, trading and tribe decks get pieces from Map 0. Card data only.
+  - a) all seven
+  - b) the four on Maps 0-3
+  - c) none
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → folded into SKILLVAR1 (applied 12-01): On Death skills placed there
+
+**ARCH1-3. ⬆️ Brace on Map 16** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- A "halve the hit this round" answer: ⬆️ Harden 1 on the allies beside it (Woodland Caribou, Map 16). Lifts the x2 / x0.5 hold (SKILLS3-3) for this one form only.
+  - a) Brace on Map 16
+  - b) keep the hold
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → folded into SKILLVAR1 (applied 12-01)
+
+**ARCH1-4. Five reactive cards for the road** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- Already built pack cards: Pufferfish Bulwark (⬆️ +1 Wait), Cleaner Wrasse (⬆️ Cleanse allies), Cuttlefish Illusionist (⬆️ Smoke on allies), Sea Cucumber (stuns its attacker once), Meerkat Burrower (Shield an ally when a foe readies). Placing them is a list change, paused since 11-27.
+  - a) queue all five for the next list pass
+  - b) Specials only
+  - c) not now
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → folded into SKILLVAR1 (applied 12-01)
+
+**ARCH1-5. Engine work for new reactive verbs** · Decide · Skills · asked 2026-11-28 · decided 2026-12-01
+- Hiss (+1 Wait on the enemy closest to Ready), Lure (Taunt this round), Make Way (swap with an ally beside), 💀 Last Lodge (a Log Wall in its slot). The CPU must also learn to answer a foe about to act: a CPU change that moves the road.
+  - a) all four
+  - b) Hiss and Lure
+  - c) none now
+- **Default:** b
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → b) Hiss and Lure
+
+**ARCH1-6. Gilded Roadwarden's instant Pounce 6** · Decide · Cards · asked 2026-11-28 · decided 2026-12-01
+- The Map 15 common Pounces 6 as it lands (12 in tall grass), double what the forecast principle allows for an instant hit.
+  - a) Pounce 3
+  - b) ✅ On Ready: 6 to the foe facing it, no Pounce
+  - c) keep
+- **Default:** b
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → b) ✅ On Ready: 6 to the foe facing it, no Pounce
+
+**ROADFIX6-1. Road fights only a list change can fix** · Decide · Balance · asked 2026-11-28 · decided 2026-12-01
+- Deck swaps are used up. Too hard: 2-1, 2-2, 2-B-1 and Map 17 (17-3/4/6/7/8, Harbor Seal). Too easy: 15-3/4/6, 18-A-4/6/7, 20-A-4. Each needs one card added to or taken off its map's list, which you paused on 11-27.
+  - a) Propose one list change per fight for you to approve
+  - b) Leave them for now
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → superseded by the map rebuild and road re-tune (MAPORDER1-F)
 
 **ART17-1. Living card art: which way?** · Decide · Art · asked 2026-11-27 · decided 2026-11-27
 - Abyss Lantern Squid test (frames in docs/perf/art17/frames). A: the art cut into layers (water, squid, glow): depth, a pulsing lantern and spots, drifting motes; 32 KB a card; works only where the creature's colour differs from its scene. B: the flat art with a glow pulse and caustics; no extra art. Both ran without dropped frames. Detail card first, then rare pack reveals.
@@ -709,6 +761,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Claude decided (owner 2026-11-27 09:47: "Condense the decision making points you can do on your own"): a. Redesign the Shrew so it differs from the Dormouse (card-level design).
 
+**TESTFIX11-4. Alley Cat's pack** · Decide · Packs · asked 2026-11-26 · decided 2026-12-01
+- Alley Cat is in Pack 4; your earlier list (#10) said Pack 1.
+  - a) Pack 1
+  - b) Pack 4
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Pack 1
+
 **SKILLS3-9. Status tokens: one off each upkeep** · Decide · Skills · asked 2026-11-26 · decided 2026-11-27
 - Vulnerable, Feeble, Mighty (deals x2) and Sturdy (takes x0.5) are tokens. While any remain, every hit counts; one comes off each upkeep; hits spend none (today Vulnerable is spent per hit). New tokens add, up to 3.
   - a) as written
@@ -765,6 +824,22 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Owner 2026-11-25 20:31: "arrow up emoji for ON PLAY", "(skull emoji)" for On Death, "ON PITCH (black card)": a. Built with SKILLS3.
 
+**SKILLS3-2. What On Pitch means** · Decide · Skills · asked 2026-11-25 · decided 2026-12-01
+- Today a board unit reacts when you pitch any card; the pitched card's own trigger only gains resources. Proposed: 🃏 "When pitched: X" runs any action, and the board reaction becomes Cache N.
+  - a) both
+  - b) the card's own only
+  - c) the board reaction only
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) both
+
+**SKILLS3-3. x2 / x0.5 statuses and Maps 0-20** · Decide · Skills · asked 2026-11-25 · decided 2026-12-01
+- Your ladder (plain On Hit, then ⬆️, then 💀) drops SKILLS3's ⬆️ Rend (Map 14) and ⬆️ Embrittle (Map 18); Embrittle merges into Rend; Map 14 keeps Exploit. The four statuses start on Maps 22-23; with tokens lasting rounds, Rend is 2-3x stronger.
+  - a) keep them off Maps 0-20
+  - b) plain Rend Map 14, ⬆️ 18, 💀 20
+  - c) SKILLS3's first plan
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) keep them off Maps 0-20
+
 **SKILLS3-4. Dogfighter N** · Decide · Skills · asked 2026-11-25 · decided 2026-11-27
 - Its hits deal N more to Flying and Mach units. Map 3: Great Skua (added), Peregrine Stooper (from Level 2).
   - a) Map 3
@@ -805,6 +880,14 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Your own words 2026-11-25 20:31: "High rarity cards in boosters, so many an additional 5-10 in each of the 3 packs": a.
 
+**CARDVET1-1. Gaur: far under budget** · Decide · Cards · asked 2026-11-25 · decided 2026-12-01
+- Gaur (was Granite Ox Golem, Maps 19-21) runs 51-82% of budget: the table prices its On Play stun on all foes low. Fitting it by formula gives a 6/29 rare, a big jump. Left as it was.
+  - a) Raise the stun-all price in the skill table (affects every such card)
+  - b) Hand-fit Gaur's stats
+  - c) Leave it
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Raise the stun-all price in the skill table (affects every such card)
+
 **CARDVET1-2. Marine Iguana breathes fire?** · Decide · Cards · asked 2026-11-25 · decided 2026-11-27
 - Magma Salamander became the Marine Iguana and kept its fire bolt, the Map 20 Cinder skill (no real animal breathes fire). Cinder has only two carriers.
   - a) Keep the fire bolt
@@ -819,6 +902,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Keep
 - **Default:** b
 - **Outcome:** Claude decided (owner 2026-11-27 09:47: "Condense the decision making points you can do on your own"): b. Give those cards skills from their own map's row (your map skill table).
+
+**CARDVET1-4. Plain owner-edited bodies** · Decide · Cards · asked 2026-11-25 · decided 2026-12-01
+- Platypus (vanilla 4/5, Maps 0/4/5), Dolphin Outrider (Tide only, Maps 2/3/10), Clover Butterfly and Jackrabbit Sprinter have no active skill. You edited Platypus and Dolphin, so the vet left them.
+  - a) Give them active designs (e.g. Platypus: On Play Poison)
+  - b) Keep as they are
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Give them active designs (e.g. Platypus: On Play Poison)
 
 **CARDVET1-5. Rot-Swollen Carcass is not an animal** · Decide · Cards · asked 2026-11-25 · decided 2026-11-27
 - Map 7's Rot-Swollen Carcass is a dead body with maggots, not a real animal.
@@ -856,6 +946,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Your own words 2026-11-24 23:30: "Keen sense also lets you hit camouflaged things. (Camouflage is the kind of the same as evasive)": a.
 
+**W2PLAN-1. Maps 21-40: 40 new skills, or 47?** · Decide · Skills · asked 2026-11-25 · decided 2026-12-01
+- Maps 0-20 introduce 67 new skills. Your "30% less" would be 47, but the two-new-skills-a-map rule allows only 40 on 20 maps. The proposal uses 40 (40% fewer; 25 of them active, 5 high-wait payoffs).
+  - a) Keep 40 (two a map)
+  - b) A third skill on 7 maps, from a listed reserve, to reach 47
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → superseded by SKILLDIST1 (approved 11-30); no separate choice
+
 **W2PLAN-2. When elemental and magic skills start** · Decide · Skills · asked 2026-11-25 · decided 2026-11-27
 - Proposed: elemental creatures' skills from Map 21, magic from Map 50+ (so World 2 stays mostly real and elemental).
   - a) As tabled
@@ -877,6 +974,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Keep the Mine, re-fit 8-7's deck by swaps
 - **Default:** a
 - **Outcome:** Claude decided (owner 2026-11-27 09:47: "Condense the decision making points you can do on your own"): a. 8-7 without the Mine (reads 57-60%, in band).
+
+**ROADFIX2-1. Corrode is worth less now that it refreshes** · Decide · Balance · asked 2026-11-24 · decided 2026-12-01
+- Your 11-22 price, 2.9 (SKM3-1), was measured when Corrode stacked. Since ENG16 it refreshes. Re-measured over 1,000 fights, Corrode 1 is worth 1.64 (range 1.35-1.98), down from 2.90. Corrode 2 reads 2.86 against its 3.85. The price now sits above the whole range, so Corrode carriers are priced too high and can take more stats.
+  - a) Price Corrode at the new reading (about 1.6), then refit its carriers (Claude runs price + refit)
+  - b) Keep 2.9
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Price Corrode at the new reading (about 1.6), then refit its carriers (Claude runs price + refit)
 
 **UISWEEP-1. One top bar everywhere** · Decide · UI · asked 2026-11-24 · decided 2026-11-27
 - One bar on every page except the fight HUD: ↩ back first, a slot for the page's own buttons, then a fixed core of 🏠 Home, Map, Settings, Energy, Account. Feedback moves into the one Settings panel; the acorn tile leaves the bar. Conquest keeps its shortcuts in the slot.
@@ -930,6 +1034,22 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Claude decided (owner 2026-11-27 09:47: "Condense the decision making points you can do on your own"): a. One ↩ icon button with a tooltip (UISWEEP3).
 
+**MP1-1. How hard should the Tidelock Vault be?** · Decide · Multiplayer · asked 2026-11-23 · decided 2026-12-01
+- Map 16 decks clear all 5 parts 73% of the time on Auto; parts 1-4 are won 95-100%. Solo with the CPU ally clears as often as two players. Default: every part's bramble x2 (measured 49%) and the CPU ally plays a stage-2 deck.
+  - a) About 50% full clear
+  - b) Keep it easy (73-78%)
+  - c) Boss-hard, about 30-40%
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) About 50% full clear
+
+**MP1-2. Cap the vault's pay?** · Decide · Multiplayer · asked 2026-11-23 · decided 2026-12-01
+- A vault run pays about 10x a road repeat per Energy, with no daily limit, so a day of Energy there out-earns a whole map's first clears. Default: the day's first cleared run pays in full, later runs x0.2; two human players x1.25.
+  - a) First run full, then x0.2; two players x1.25
+  - b) No cap, as today
+  - c) Every run x0.3
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) First run full, then x0.2; two players x1.25
+
 **MP1-3. PvP turn order** · Decide · Multiplayer · asked 2026-11-23 · decided 2026-11-27
 - In mirror decks you score 36% against a stranger (the stranger strikes first every round) and the first seat scores 45% in Live Ranked. Default: first strike alternates against a stranger (you keep the +1 Shield), and in Live Ranked the seat that strikes first also acts first: both go to 50%.
   - a) Both fixes
@@ -944,6 +1064,52 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - b) Allow it as an exception for this dungeon boss
 - **Default:** a
 - **Outcome:** Claude decided (owner 2026-11-27 09:47: "Condense the decision making points you can do on your own"): a. Swap the Unique for the best Epic-or-lower card that keeps 20-A-4 in band (the road's Epic cap).
+
+**TESTFIX9-2. 61 road fights use cards from another map's list** · Decide · Balance · asked 2026-11-23 · decided 2026-12-01
+- After this month's list moves, 61 of 260 road fights hold cards that are not on their map's list (the map-unique rule). A tool can re-card them from their own lists, then Claude re-measures and re-tunes the road.
+  - a) Re-card all 61, then re-measure and re-fit
+  - b) Leave them; the rule only warns
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → superseded by the map rebuild (CARDMAP1 lists, MAPORDER1-D)
+
+**ECON1-2. Faction packs: 3 cards or 5?** · Decide · Economy · asked 2026-11-22 · decided 2026-12-01
+- Basic packs go to 5 cards (your call). Faction packs are paced so their first Rare lands on Map 14; 5 cards would bring faction cards about 1.7x as fast and need that gate retuned.
+  - a) Keep 3 (2 of your side + 1 general)
+  - b) 5 (3 + 2), retune the faction Rare gate
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Keep 3 (2 of your side + 1 general)
+
+**ECON1-3. How fast first-clear rewards grow by map** · Decide · Economy · asked 2026-11-22 · decided 2026-12-01
+- A skirmish first clear pays 40 Leaves / 20 Dust on Map 0. Default +10% Leaves and +5% Dust a map: 80 / 30 on Map 10, 120 / 40 on Map 20. +10% for both makes Dust pile up (19-34k unspent at Map 20 for a player who keeps a deck).
+  - a) +10% Leaves, +5% Dust a map
+  - b) +10% for both
+  - c) Flat, as today
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) +10% Leaves, +5% Dust a map
+
+**SKMPRICE-1. 6 in-play cards are out of budget after the re-price** · Decide · Balance · asked 2026-11-22 · decided 2026-12-01
+- The new prices push 6 in-play Map 0-20 cards out of the band: Shellwright Apprentice 129% (Fortify now 9.06), Clownfish Scout 106%, Mouse Sapper 104%, Robin Redbreast 104% (your card; Diurnal reads 1.45x its old price), Leopard Slug 101%, all over; Blind Cave Fish 60%, under (Darksight now 0.18). No stats changed.
+  - a) Trim or lift each to the band, Claude picks the stat
+  - b) Keep them and accept
+  - c) Fix only the worst 3 (Shellwright, Clownfish, Mouse Sapper)
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Trim or lift each to the band, Claude picks the stat
+
+**SKMPRICE-2. Purblind: your x0.7 or the measured x0.87?** · Decide · Balance · asked 2026-11-22 · decided 2026-12-01
+- You set Purblind (blind itself) to x0.7 in BF8, so its cards get more stats. At 1,000 fights it is worth -2.47 points against -5.7 at x0.7, which is x0.87. SKMPRICE kept your x0.7. At x0.87 Star-nosed Mole goes over budget (99% to 107%).
+  - a) Keep x0.7
+  - b) x0.87 as measured, Star-nosed Mole listed for a trim
+  - c) Re-measure with the field mix (FIELDMIX) first
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Keep x0.7
+
+**SKMPRICE-3. Stonedrop Vulture's drop style price** · Decide · Balance · asked 2026-11-22 · decided 2026-12-01
+- The drop style now costs 6.45, measured on the standard carriers. Stonedrop Vulture (11/11) is the only card with it, and it goes from 74% to 102% of budget. The drop probably uses its Attack, which a single price per skill can't follow. It is on no map list now, so this is held for the side-map card pass.
+  - a) Hold until it joins a list, then trim it
+  - b) Price the drop style by the Attack it uses (a budget rule change)
+  - c) Accept it over budget
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Hold until it joins a list, then trim it
 
 **SKWK6-2. Two too-strong decks fit only if they share more cards** · Decide · Balance · asked 2026-11-22 · decided 2026-11-22
 - 2-B-BPRO-2 (81.5%) and 10-A-BPRO-2 (53.5%) should beat the reference ladder 15-30%. Under the 10-shared-copies rule no change helps. Re-tunes ready: up to 13 shared, 31% and 21.5%; up to 12, 60.5% and 21.5%.
@@ -2341,6 +2507,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - b) Deal from the 100.
 - **Default:** a
 - **Outcome:** Claude's call (owner 11-19 22:18: settle the easy decisions): a) Keep dealing the 10. SKWK3 rebuilt the 10 on today's cards.
+
+**DESK2-2. Packs for guests on desktop** · Decide · Desktop · asked 2026-11-11 · decided 2026-12-01
+- Offline, a guest can't open Shop packs today ("Sign in to open packs"), because packs are server-checked.
+  - a) Require Steam sign-in for packs (no change offline).
+  - b) Allow offline pack opening for guests (local only, no cloud sync).
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Require Steam sign-in for packs (no change offline).
 
 **DESK2-3. Mac build on Steam** · Decide · Desktop · asked 2026-11-11 · decided 2026-11-19
 - CI builds an ad-hoc signed Mac app (free). Apple notarisation needs a paid developer account (99 USD a year); without it, Mac players see a warning on first launch.

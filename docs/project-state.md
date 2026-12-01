@@ -337,3 +337,5 @@ Not decisions yet: they are the owner's words, turned into action items G1-G26. 
 
 ## Parked skill names
 - **Amphibian** (owner 2026-11-24 23:17: "new skill amphibian - park the name for now"): name kept for a future skill; no design yet.
+
+- **Skirmish leaders** (owner 2026-12-01 22:43): skirmishes may lead with any card; a card that is not a natural leader shows the purple skill text "Skirmish Leader"; a skirmish deck avoids also holding its leader card (3 copies plus 1 as leader is fine now and then). Not built yet (SKLEAD1).
