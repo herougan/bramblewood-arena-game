@@ -14989,10 +14989,10 @@
      "deck": {
       "conch-herald": 3,
       "cormorant": 4,
-      "feral-tomcat": 3,
       "peregrine-stooper": 3,
       "river-carp": 3,
-      "rock-pool-starfish": 4
+      "rock-pool-starfish": 4,
+      "razorbill": 3
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map03-mc-2026-11-11.json",
@@ -15010,7 +15010,8 @@
       "generated": "2026-11-12T12:13:23.139Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): feral-tomcat -> razorbill (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "3-PRO-3",
@@ -15065,12 +15066,12 @@
       "peregrine-stooper"
      ],
      "deck": {
-      "feral-tomcat": 3,
       "kittiwake-flock": 4,
       "peregrine-stooper": 4,
       "pika-hoarder": 3,
       "rock-pool-starfish": 2,
-      "acorn-chipmunk": 4
+      "acorn-chipmunk": 4,
+      "razorbill": 3
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map03-mc-2026-11-11.json",
@@ -15089,7 +15090,8 @@
      },
      "h2h": null,
      "later": [],
-     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> acorn-chipmunk; tuned for the Map reference at 85% or under (now 35%) on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> acorn-chipmunk; tuned for the Map reference at 85% or under (now 35%) on validation seeds; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): feral-tomcat -> razorbill (biome swap), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -15111,8 +15113,8 @@
       "cormorant": 4,
       "kittiwake-flock": 4,
       "peregrine-stooper": 2,
-      "chipmunk-skirmisher": 4,
-      "conch-herald": 2
+      "conch-herald": 2,
+      "shell-drop-gull": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map03-mc-2026-11-11.json",
@@ -15131,7 +15133,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-19 (SKWK4): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 51.5% -> 30%, Map reference 30% -> 55% (validation seeds); conch-herald x4 -> chipmunk-skirmisher; peregrine-stooper -2 -> conch-herald (docs/balance/skwk4/skwk4_2026_11_19.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-19 (SKWK4): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 51.5% -> 30%, Map reference 30% -> 55% (validation seeds); conch-herald x4 -> chipmunk-skirmisher; peregrine-stooper -2 -> conch-herald (docs/balance/skwk4/skwk4_2026_11_19.js; not re-searched, its source run is the deck it started from)",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): chipmunk-skirmisher -> shell-drop-gull (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "3-BPRO-2",
@@ -15151,8 +15154,8 @@
       "eagle-sharpshooter": 4,
       "pika-hoarder": 4,
       "beachcomber-sanderling": 2,
-      "chipmunk-skirmisher": 4,
-      "fiddler-crab-swarm": 2
+      "fiddler-crab-swarm": 2,
+      "shell-drop-gull": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map03-mc-2026-11-11.json",
@@ -15172,7 +15175,8 @@
      "h2h": null,
      "later": [],
      "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 37.5% -> 27%, Map reference 30% -> 57.5% (validation seeds); conch-herald -2 -> beachcomber-sanderling (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from) || 2026-11-19 (SKWK4): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 57.5% -> 27%, Map reference 35% -> 55% (validation seeds); conch-herald -2 -> hawk-arrowkeeper; peak-condor x4 -> chipmunk-skirmisher (docs/balance/skwk4/skwk4_2026_11_19.js; not re-searched, its source run is the deck it started from)",
-     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> fiddler-crab-swarm; tuned for vs ladder 15-30% (now 19.5%), Map reference 55% on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> fiddler-crab-swarm; tuned for vs ladder 15-30% (now 19.5%), Map reference 55% on validation seeds; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): chipmunk-skirmisher -> shell-drop-gull (biome swap), copy for copy; not re-searched"
     }
    ],
    "replaced": [
@@ -17086,7 +17090,7 @@
       "eagle-sharpshooter": 4,
       "peak-condor": 4,
       "puffin-diver": 4,
-      "balloon-archer": 4
+      "great-skua": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/wpro/wpro-map03-mc-2026-11-11.json",
@@ -17106,7 +17110,8 @@
      "h2h": null,
      "later": [],
      "skwk2": "2026-11-18 (SKWK2): N-WK deck (off its pool after FOLD6, repaired) tuned for the Map reference at 50%+: Map reference - -> 81.3% (validation seeds); repair: beaver-lumberjack -> balloon-archer (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
-     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> balloon-archer; tuned for the Map reference at 50%+ (now 46.3%) on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> balloon-archer; tuned for the Map reference at 50%+ (now 46.3%) on validation seeds; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): balloon-archer -> great-skua (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "3-WPRO-2",
@@ -17124,8 +17129,8 @@
       "eagle-sharpshooter": 3,
       "gannet-nestweaver": 4,
       "gull-thief": 4,
-      "feral-tomcat": 4,
-      "fiddler-crab-swarm": 4
+      "fiddler-crab-swarm": 4,
+      "razorbill": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/wpro/wpro-map03-mc-2026-11-11.json",
@@ -17145,7 +17150,8 @@
      "h2h": null,
      "later": [],
      "skwk2": "2026-11-18 (SKWK2): N-WK deck tuned for the Map reference at 50%+: Map reference 52.5% -> 80% (validation seeds); peregrine-stooper x4 -> feral-tomcat (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
-     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> fiddler-crab-swarm; tuned for the Map reference at 50%+ (now 86.3%) on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): hawk-arrowkeeper off (not on the map's list), hawk-arrowkeeper -> fiddler-crab-swarm; tuned for the Map reference at 50%+ (now 86.3%) on validation seeds; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): feral-tomcat -> razorbill (biome swap), copy for copy; not re-searched"
     }
    ]
   },
@@ -17334,15 +17340,15 @@
      ],
      "level": 1,
      "leaders": [
-      "lotus-frog"
+      "lions-mane-jelly"
      ],
      "deck": {
       "conch-crawler": 4,
       "kittiwake-flock": 4,
       "water-shrew": 4,
-      "lotus-frog": 2,
       "pond-algae": 2,
-      "snapstick-turtle": 4
+      "snapstick-turtle": 4,
+      "lions-mane-jelly": 2
      },
      "source": {
       "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map04-m2-2026-11-11.json",
@@ -17364,7 +17370,8 @@
      "prors1": "2026-11-11 (PRORS1): LISTFIX3's swapped deck re-confirmed by a search on the LISTFIX3 lists: the new best did not beat it at 55%+ over 400 games (52.8%); LISTFIX3 had: water-vole x2 not allowed here once the cut cards left the lists Claude had put them on (out of play, or not held by this map), swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
      "skir3": "2026-11-12 (SKIR3): pond-algae x2 not allowed here on the owner's 11-12 lists, swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
      "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 74% -> 29%, Map reference 12.5% -> 30% (validation seeds); shoal-shark -2 -> lotus-frog; shoal-shark -2 -> pond-algae (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
-     "prolist": "2026-11-22 (PROLIST): drowned-matriarch off (not on the map's list), drowned-matriarch -> snapstick-turtle; tuned for vs ladder 15-30% (now 32.5%), Map reference 27.5% on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): drowned-matriarch off (not on the map's list), drowned-matriarch -> snapstick-turtle; tuned for vs ladder 15-30% (now 32.5%), Map reference 27.5% on validation seeds; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): lotus-frog -> lions-mane-jelly (biome swap), copy for copy; not re-searched"
     }
    ],
    "replaced": [
@@ -19408,10 +19415,10 @@
      "deck": {
       "beaver-lumberjack": 4,
       "kittiwake-flock": 3,
-      "platypus-spur": 4,
       "slow-worm": 4,
       "snapstick-turtle": 1,
-      "water-shrew": 4
+      "water-shrew": 4,
+      "lionfish": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/wpro/wpro-map04-m2-2026-11-11.json",
@@ -19429,7 +19436,8 @@
       "generated": "2026-11-12T13:36:18.693Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): platypus-spur -> lionfish (biome swap), copy for copy; not re-searched"
     }
    ]
   },
@@ -52130,9 +52138,9 @@
       "alpine-marmot": 4,
       "badger-lumberjack": 4,
       "blue-ringed-octopus": 3,
-      "bramblewood-macaque": 3,
       "ibex-rockcaller": 2,
-      "plains-zebra": 4
+      "plains-zebra": 4,
+      "marula-monkey": 3
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map14-m5-2026-11-11.json",
@@ -52150,7 +52158,8 @@
       "generated": "2026-11-12T12:55:34.871Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): bramblewood-macaque -> marula-monkey (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "14-PRO-2",
@@ -71084,11 +71093,11 @@
      ],
      "deck": {
       "caustic-scorpion": 3,
-      "fire-salamander": 4,
       "horned-lizard": 4,
       "pinecone-sapper": 4,
-      "polar-bear": 1,
-      "smoke-raccoon": 4
+      "polar-bear": 2,
+      "smoke-raccoon": 4,
+      "obsidian-scorpion": 3
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map19-m3-2026-11-11.json",
@@ -71106,7 +71115,8 @@
       "generated": "2026-11-12T11:45:09.380Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): fire-salamander -> obsidian-scorpion (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "19-BPRO-2",
@@ -82622,11 +82632,11 @@
      ],
      "deck": {
       "cinder-gecko": 4,
-      "cinder-hornet": 4,
       "ember-jackal": 3,
-      "cinder-stoker": 3,
+      "cinder-stoker": 4,
       "scree-goat": 3,
-      "secretary-bird-stomper": 3
+      "secretary-bird-stomper": 3,
+      "ashwing-ptarmigan": 3
      },
      "source": {
       "file": "docs/balance/bal16/bpro/bench-deck-map22-m22-2026-11-05.json",
@@ -82644,7 +82654,8 @@
      },
      "h2h": null,
      "later": [],
-     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): cinder-hornet -> ashwing-ptarmigan (biome swap), copy for copy; not re-searched"
     }
    ],
    "replaced": [],
@@ -82697,12 +82708,12 @@
      "level": 1,
      "leaders": [],
      "deck": {
-      "cinder-hornet": 4,
       "glacier-wolf-pack": 4,
-      "ice-petrel": 2,
+      "ice-petrel": 3,
       "badger-berserker": 3,
       "grave-grin-hyena": 4,
-      "secretary-bird-stomper": 3
+      "secretary-bird-stomper": 3,
+      "ashwing-ptarmigan": 3
      },
      "source": {
       "file": "docs/balance/bal16/wpro/wpro-map22-m22-2026-11-05.json",
@@ -82721,7 +82732,8 @@
      "h2h": null,
      "later": [],
      "prolist": "2026-11-22 (PROLIST): ash-cloud-condor, glacier-yak off (not on the map's list), ash-cloud-condor x3 -> ashbone-ghoul; glacier-yak -> badger-berserker; tuned for the Map reference at 50%+ (now 96.3%) on validation seeds; not re-searched",
-     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): cinder-hornet -> ashwing-ptarmigan (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "22-WPRO-2",
@@ -82733,12 +82745,12 @@
      "level": 1,
      "leaders": [],
      "deck": {
-      "cinder-hornet": 2,
       "ember-centipede": 4,
       "glacier-wolf-pack": 4,
       "ice-petrel": 4,
       "cinder-gecko": 3,
-      "secretary-bird-stomper": 3
+      "secretary-bird-stomper": 3,
+      "ashwing-ptarmigan": 2
      },
      "source": {
       "file": "docs/balance/bal16/wpro/wpro-map22-m22-2026-11-05.json",
@@ -82757,7 +82769,8 @@
      "h2h": null,
      "later": [],
      "prolist": "2026-11-22 (PROLIST): fumarole-ibex off (not on the map's list), fumarole-ibex -> cinder-gecko; tuned for the Map reference at 50%+ (now 97.5%) on validation seeds; not re-searched",
-     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched",
+     "bioaudit1": "2026-12-02 (BIOAUDIT1): cinder-hornet -> ashwing-ptarmigan (biome swap), copy for copy; not re-searched"
     }
    ]
   },

@@ -599,7 +599,6 @@
  "Below 50% health: its Attack doubles (brambles too), and it takes half damage.": "体力50%未満：攻撃が2倍（いばらも同様）、受けるダメージは半分。",
  "Below half Health: double Attack and takes half damage.": "体力半分未満：攻撃2倍、受けるダメージ半分。",
  "Below the alcoves the walls start to shine, and things that like shiny things start to gather.": "くぼみの下で壁が輝き始め、光るものが好きなものたちが集まり始める。",
- "Below the wreck the reef wall drops away into black water. Something down there is big enough to hold the whole river mouth.": "難破船の下で、礁の壁は黒い水へと落ちていく。そこには河口ごと抱えこめるほど巨大な何かがいる。",
  "Bench · {v1} / {v2}": "ベンチ・{v1} / {v2}",
  "Berry": "ベリー",
  "Berserk": "狂戦士",
@@ -4927,5 +4926,6 @@
  "It doesn't eat its prey so much as drink it, slowly, from the inside.": "獲物を食べるというより、内側からゆっくり飲む。",
  "It chases gannets until they drop their fish. Then it chases them a little more.": "カツオドリが魚を落とすまで追い回す。それから、もう少し追う。",
  "It does not need to bring the musk ox down. It needs the musk ox to stop healing.": "ジャコウウシを倒す必要はない。傷が癒えなくなればいい。",
- "\"We dig. Sometimes we dig up something that was here before us. We let it help.\"": "「掘るんだ。ときどき、ぼくらより前からここにいたものが出てくる。手伝ってもらうのさ。」"
+ "\"We dig. Sometimes we dig up something that was here before us. We let it help.\"": "「掘るんだ。ときどき、ぼくらより前からここにいたものが出てくる。手伝ってもらうのさ。」",
+ "Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs.": "巣穴の下、洞窟は黒い水に沈む。目のない魚と白いコオロギが手探りで狩り、最後のランタンの先で何か巨大なものがうごめく。"
 }

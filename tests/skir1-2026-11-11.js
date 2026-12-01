@@ -65,7 +65,9 @@ for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   ok(p, code + ': in the SKIR1 build plan'); if (!p) continue;
   // 2026-11-13 (SIDE2): a side-map fight re-carded on the LIST1 side lists carries a SIDE2 comment (re-card, SK anchor or SIDE2 fit) instead
   ok(/\((SKIR1( fit)?\)|SIDE2[ )])/.test(lineOf(code)) || L.keyOf(p.old) === L.keyOf(d) || SIDE2_OPEN[code], code + ': rebuilt by SKIR1 or re-carded by SIDE2 (dated comment)');
-  ok(L.size(d) === p.size || (f.side && L.size(d) < p.size), `${code}: deck size kept (${p.size})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
+  // 2026-12-02 (BIOAUDIT1): ROADFIX8-1 a (owner 12-01) lets the 9 too-easy fights grow toward 20 cards from their list (codes 19-7, 3-7, 6-6, 12-3, 3-6, 11-4, 6-5, 7-6, 3-3)
+  const ROADFIX8_GROW = new Set(['18-7', '15-7', '2-A-6', '0-B-3', '15-6', '13-4', '2-A-5', '5-6', '15-3']);
+  ok(L.size(d) === p.size || (f.side && L.size(d) < p.size) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20), `${code}: deck size kept (${p.size})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
   ids.forEach(id => ok(f.pool.includes(id) || SIDE2_OPEN[code], `${code}: ${id} is from the fight's pool (its map's list, its own first-clear cards or leaders, in the rarity cap)`));
   ok(ids.length >= f.dMin && ids.length <= f.dMax, `${code}: ${ids.length} different cards (${f.dMin}-${f.dMax})`);
   ids.forEach(id => ok(d[id] <= f.cap(id), `${code}: ${id} x${d[id]} within its cap ${f.cap(id)}`));

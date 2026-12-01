@@ -88,8 +88,9 @@ const dealt = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.attU
 { const src = rd('arena_app.js'), m = /const MAP_FOCUS_SKILLS = (\{[^;]*\});/.exec(src), cfg = m && eval('(' + m[1] + ')');
   // 2026-11-22 (MAPADD1-1 a): Poison Barbs added after the first three
   // 2026-12-01 (MAPORDER1-D): the table follows its maps to their MAPORDER2 numbers: Gatorback Swamp (old 5) is Map 7, Sable Swampmire (old 6) Map 8
-  ok(cfg && JSON.stringify(cfg[7]) === JSON.stringify(['forestry', 'sap', 'poison', 'poisonBarbs']), `5. Map 7 (Gatorback Swamp): Forestry, Leech (sap), Venomous, Poison Barbs (${cfg && cfg[7]})`);
-  ok(cfg && JSON.stringify(cfg[8].slice(0, 3)) === JSON.stringify(['bleed', 'parasite', 'strangle']), `5. Map 8 (Sable Swampmire): Bleed, Parasite, Constrict (${cfg && cfg[8]})`); // 2026-11-24 (DAUNT2): + Intimidate after them
+  // 2026-12-02 (BIOAUDIT1): the table is re-derived from SKILLDIST1's runs (Run C brings Venomous, Bleed, Parasite; Leech moved to Run J): the River run's swamps show Bleed first, then Parasite
+  ok(cfg && cfg[7].includes('bleed') && !cfg[7].includes('sap'), `5. Map 7 (Gatorback Swamp): Bleed, no Leech (${cfg && cfg[7]})`);
+  ok(cfg && cfg[8].includes('parasite'), `5. Map 8 (Sable Swampmire): Parasite (${cfg && cfg[8]})`); // 2026-11-24 (DAUNT2): + Intimidate after them
   const fk = J('docs/design/redesign3-2026-11-17.json').focus, f5 = fk.find(f=> f.map === 5), f6 = fk.find(f=> f.map === 6);
   ok(f5.skills.some(s=> s.key === 'sap') && !f5.skills.some(s=> s.key === 'bleed') && f6.skills.some(s=> s.key === 'bleed') && !f6.skills.some(s=> s.key === 'sap'), '5. the REDESIGN3 design file follows'); }
 

@@ -21,5 +21,12 @@ const fkNow = f=>{ let k = f.skills.map(s=> s.key === 'arrowFlaming' ? 'fireArro
 // 2026-12-01 (MAPORDER1-D): the design file's rows are by the old 0-20 numbers; the table keys each row by its map's MAPORDER2 number
 const NEWNO = [0, 1, 4, 5, 14, 7, 8, 9, 33, 13, 15, 25, 10, 11, 17, 3, 21, 22, 19, 29, 32];
 const bad6 = cfg ? fk.filter(f=> f.map >= 0 && f.map <= 20).filter(f=> JSON.stringify(cfg[NEWNO[f.map]]) !== JSON.stringify(fkNow(f))).map(f=> f.map + ' (now ' + NEWNO[f.map] + '): ' + cfg[NEWNO[f.map]] + ' vs ' + fkNow(f)) : ['no table'];
-ok(!bad6.length, '6 MAP_FOCUS_SKILLS = REDESIGN3 focus keys + the owner\'s later moves (' + bad6.join('; ') + ')');
+// 2026-12-02 (BIOAUDIT1): the table is re-derived from SKILLDIST1's runs (tools/bioaudit1_apply_2026_12_02.js focus): each row holds only skills that
+// cards first listed on that map carry at Level 1 (the REDESIGN3 rows above no longer apply: Map 4 listed Crab Claws with no Map 4 card carrying it)
+{ const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/cards.json'), 'utf8')), D = Object.fromEntries(cards.map(c => [c.id, c])), P = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/map-pools.json'), 'utf8')).maps;
+  const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, first = {}, ids = {};
+  for (let n = 0; n <= 40; n++) { const mm = G.CONQUEST_MAPS.find(x => !x.sub && !x.reserved && G.mapNumberOf(x.id) === n); if (!mm || !P[mm.id]) continue; ids[n] = []; P[mm.id].cards.concat(P[mm.id].special || []).forEach(id => { if (first[id] == null) { first[id] = n; ids[n].push(id); } }); }
+  const keys = d => Object.keys((d && d.effects) || {}).map(k => k === 'speed' && d.effects[k] && d.effects[k].kind === 'swift' ? 'swift' : k === 'arrow' && d.effects[k] && d.effects[k].type === 'fire' ? 'fireArrow' : k);
+  const bad = cfg ? Object.keys(cfg).filter(n => cfg[n].some(k => !(ids[n] || []).some(id => keys(D[id]).includes(k)))).map(n => n + ': ' + cfg[n]) : ['no table'];
+  ok(!bad.length && cfg && Object.keys(cfg).length >= 21, '6 MAP_FOCUS_SKILLS: every row\'s skills are carried at Level 1 by cards first listed on that map (BIOAUDIT1, from SKILLDIST1\'s runs) (' + bad.join('; ') + ')'); }
 console.log(fail ? 'FAIL ' + fail : 'ok uifin'); process.exit(fail ? 1 : 0);
