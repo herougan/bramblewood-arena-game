@@ -96,6 +96,8 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
   ok(!/maporder1d', 'pending-budget/.test(rd('tools/lib_map_pools.js')), '5. its reader is gone');
   // the lines as designed, but the starters (unchanged, CARDMAP1), the magical cards SKILLVAR1-3 replaced, and the cards the re-fit trimmed (record maporder1e-2026-12-01.json)
   const SV = J('docs/design/skillvar1-2026-12-01.json'), R = J('docs/balance/maporder1d/maporder1e-2026-12-01.json'), trimmed = new Set((R.refit || []).map(r=> r.id)); let same = 0, tot = 0;
+  // 2026-12-02 (BIOAUDIT1): the cards its skill fixes re-lined (docs/design/bioaudit1-2026-12-02.json skillFixes) follow that later design
+  J('docs/design/bioaudit1-2026-12-02.json').skillFixes.forEach(f=> trimmed.add(f.card));
   Object.keys(SV).filter(k=> k !== '_about' && by[k] && !/MAGICAL/.test(SV[k].flag || '') && !/^starter/.test(SV[k].combo || '') && !trimmed.has(k)).forEach(k=>{ tot++; if(JSON.stringify(by[k].effects) === JSON.stringify(SV[k].toEffects)) same++; });
   ok(tot > 380 && same === tot, `5. SKILLVAR1 lines applied (${same} / ${tot})`); }
 

@@ -1,5 +1,5 @@
 {
- "_about": "PACKSET1 (2026-11-22): Claude suggestions for the Pack Editor \"All cards\" panels. Regenerate: node tools/packset1_suggest.js. bonus = pack-only cards on no map list, in no fight deck or reward (3 per map, 2 asked); tutorial = per-faction starters for the owner's 16.",
+ "_about": "PACKSET1 (2026-11-22): Claude suggestions for the Pack Editor \"All cards\" panels. Regenerate: node tools/packset1_suggest.js. bonus = pack-only cards on no map list, in no fight deck or reward (3 per map, 2 asked); tutorial = per-faction starters for the owner's 16. 2026-12-02 (BIOAUDIT1): shell-drop-gull, marula-monkey, owl-fletcher, frostbitten-wolverine left the suggestions (placed on map lists by the biome swaps).",
  "generated": "2026-12-01",
  "bonus": [
   {
@@ -73,12 +73,6 @@
    "map": "ml",
    "mapNo": 3,
    "why": "a long grass creature, the horse family of the map's lists, budget fits Map 3 · rare"
-  },
-  {
-   "id": "shell-drop-gull",
-   "map": "mb",
-   "mapNo": 4,
-   "why": "a coast creature, the gull family of the map's lists · common"
   },
   {
    "id": "soft-shell-crab-newmoult",
@@ -309,18 +303,6 @@
    "why": "a meadow forest creature, the fox family of the map's lists · rare"
   },
   {
-   "id": "marula-monkey",
-   "map": "m5",
-   "mapNo": 17,
-   "why": "a savanna creature, the monkey family of the map's lists · common"
-  },
-  {
-   "id": "owl-fletcher",
-   "map": "mo",
-   "mapNo": 17,
-   "why": "a meadow forest creature, the owl family of the map's lists · rare"
-  },
-  {
    "id": "stag-beetle",
    "map": "mo",
    "mapNo": 17,
@@ -414,12 +396,6 @@
    "id": "yeti-tracker",
    "map": "m6",
    "mapNo": 22,
-   "why": "a tundra ice creature, the weasel family of the map's lists · uncommon"
-  },
-  {
-   "id": "frostbitten-wolverine",
-   "map": "mi",
-   "mapNo": 23,
    "why": "a tundra ice creature, the weasel family of the map's lists · uncommon"
   },
   {

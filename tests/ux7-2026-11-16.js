@@ -16,8 +16,9 @@ ok(/ux7-2026-11-16/.test(read('tests/run-all.sh')), 'run-all.sh lists this test'
 ok(/function mapTableSet\(mapId\)/.test(app) && /const focusAdd = \[\.\.\.new Set\(\[\.\.\.focus, \.\.\.\(typeof mapTableSet/.test(app) && /\.ui19-sk\.is-focus-add\{background:linear-gradient\(90deg, #c62828 50%, #2f6fd0 50%\)/.test(tpl), 'a table skill on no main card: red to the middle, then blue (MAPADD1)');
 const F = new Function(app.match(/const MAP_FOCUS_SKILLS = \{[^\n]*\n/)[0] + 'return MAP_FOCUS_SKILLS;')();
 // 2026-11-19 (TESTFIX7): UIFIN (11-18) put REDESIGN3 v2's focus in the table: up to 5 a map, mapFocusKeys shows the first 3
-ok(Object.keys(F).length === 21 && Object.values(F).every(a=> a.length <= 5) && /function mapFocusKeys\(n\)\{[^\n]*\.slice\(0, 3\)/.test(app), '21 maps, 0-5 focus skills each, 3 shown');
-ok(F[0].join() === 'swarm,flying,nursing' && F[5].join() === 'pounce,swift,arrow' && F[29].join() === 'fireArrow' && F[32].join() === 'fireBolt', 'the REDESIGN3 v2 values'); // 2026-12-01 (MAPORDER1-D): rows keyed by the MAPORDER2 numbers (old 3 / 19 / 20 are 5 / 29 / 32)
+// 2026-12-02 (BIOAUDIT1): the table is re-derived from SKILLDIST1's runs for every listed map 0-40 (tests/uifin checks each row against the map's own cards)
+ok(Object.keys(F).length >= 21 && Object.values(F).every(a=> a.length >= 1 && a.length <= 5) && /function mapFocusKeys\(n\)\{[^\n]*\.slice\(0, 3\)/.test(app), '21+ maps, 1-5 focus skills each, 3 shown');
+ok(F[0].includes('swarm') && F[0].includes('nursing') && F[5].includes('arrow') && F[29].join() === 'fireArrow', 'the SKILLDIST1 run values (BIOAUDIT1: Kit Swarm / Nursing on Map 0, Arrow on Gannet Cliffs, Arrow (Flaming) on Ashen Spurn)'); // 2026-12-02 (BIOAUDIT1): was the REDESIGN3 v2 values // 2026-12-01 (MAPORDER1-D): rows keyed by the MAPORDER2 numbers (old 3 / 19 / 20 are 5 / 29 / 32)
 
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(_){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -50,10 +51,10 @@ async function browser(){
       // a side map has no focus skills
       const sub = (typeof mpSubsOf === 'function' ? mpSubsOf(mapId) : [])[0]; out.subRed = sub ? mapFocusSet(sub.id).size : 0;
       return out; })()`);
-    ok(r.red.includes('arrow') && r.red.includes('swift') && r.red.includes('pounce') && r.red.length === 3, /* 2026-11-19 (TESTFIX7): REDESIGN3 v2's Map 3 focus (UIFIN) */ `only the three focus skills are red (${r.red})`);
+    ok(JSON.stringify([...r.red].sort()) === JSON.stringify(F[5].slice(0, 3).sort()), /* 2026-12-02 (BIOAUDIT1): Map 5's focus is the table's (SKILLDIST1 runs: Arrow, Dogfighter, Pierce); was REDESIGN3 v2's Pounce / Swift / Arrow */ `only the three focus skills are red (${r.red})`);
     ok(r.cls.indexOf('red') < r.cls.indexOf('add') && (r.cls.indexOf('counter') < 0 || r.cls.lastIndexOf('add') < r.cls.indexOf('counter')) && r.cls.indexOf('sugg') > r.cls.lastIndexOf('add') && (r.cls.indexOf('other') < 0 || r.cls.lastIndexOf('sugg') < r.cls.indexOf('other')), /* 2026-11-24 (MAPUI2): one list, red then to-add then blue then grey (carried, then the other skills) */ `red, to-add, blue, grey order (${r.cls.join(',')})`);
     ok(r.newN === String(r.newCount) && r.newCount >= 3, /* 2026-11-22 (NOC7): the picked Arrow card can bring another skill that is New! here (Owl Fletcher's Nocturnal, now first on Map 7), so count the red tiles, not a fixed 3 */ `N new counts the red chips (${r.newN} of ${r.newCount})`);
-    ok(r.bleedMinor && r.pounceOther === 0, `a new non-focus skill keeps a muted tag; a focus skill leaves the muted group (${r.bleedMinor} ${r.pounceOther})`);
+    ok(r.bleedMinor && r.pounceOther === (F[5].slice(0, 3).includes('pounce') ? 0 : 1), /* 2026-12-02 (BIOAUDIT1): Pounce is no longer Map 5's focus, so it stays in the muted group */ `a new non-focus skill keeps a muted tag; a focus skill leaves the muted group (${r.bleedMinor} ${r.pounceOther})`);
     ok(r.cfgRed.join() === 'bleed', `a map-focus row overrides (${r.cfgRed})`);
     ok(r.subRed === 0, 'a side map has no focus skills');
     await ctx.close();
