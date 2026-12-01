@@ -4914,7 +4914,6 @@
  "{a} cracks {t}’s Shield: −{n}.": "Binasag ni {a} ang Kalasag ni {t}: −{n}.",
  "Funky Spores": "Sumasayaw na Spora",
  "every {e} rounds": "bawat {e} round",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Bawat {e} round, tinatamaan ng spora ang {n} random na unit bawat panig: 🔵 Tulog, 🩷 Lito, 🟢 1 Lason.",
  "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "Random ang kulay ng bawat spora. Tumatagal ang Tulog at Lito sa round; ginigising ng tama ang tulog. Walang nalalanghap ang mga immune sa lason.",
  "Icefall": "Pagbagsak ng Yelo",
  "Ice may fall ({n}%)": "Baka bumagsak ang yelo ({n}%)",
@@ -4926,5 +4925,6 @@
  "{name} breathes a green spore: 1 Poison.": "Nalanghap ni {name} ang berdeng spora: 1 Lason.",
  "Icefall! Ice comes down on three columns.": "Pagbagsak ng Yelo! Bumagsak ang yelo sa tatlong hanay.",
  "{name} takes {n} from the falling ice.": "Tinamaan ng bumabagsak na yelo si {name}: {n}.",
- "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Bawat round, {n}% tsansa: tatamaan ng yelo ang tatlong hanay, 3 lamig. Ligtas ang lumilipad at umaakyat."
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Bawat round, {n}% tsansa: tatamaan ng yelo ang tatlong hanay, 3 lamig. Ligtas ang lumilipad at umaakyat.",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Bawat {e} round, tinatamaan ng spora ang {n} random na unit bawat panig: 🔵 Tulog, 💗 Lito, 🟢 1 Lason."
 }

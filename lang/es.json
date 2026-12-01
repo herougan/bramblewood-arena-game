@@ -4913,7 +4913,6 @@
  "{a} cracks {t}’s Shield: −{n}.": "{a} agrieta el Escudo de {t}: −{n}.",
  "Funky Spores": "Esporas locas",
  "every {e} rounds": "cada {e} rondas",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Cada {e} rondas, las esporas alcanzan a {n} unidades al azar por bando: 🔵 Dormida, 🩷 Confusa, 🟢 1 Veneno.",
  "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "El color de cada espora es al azar. Dormida y Confusa duran la ronda; un golpe despierta a la dormida. Las unidades inmunes al veneno no respiran nada.",
  "Icefall": "Caída de hielo",
  "Ice may fall ({n}%)": "Puede caer hielo ({n}%)",
@@ -4925,5 +4924,6 @@
  "{name} breathes a green spore: 1 Poison.": "{name} respira una espora verde: 1 Veneno.",
  "Icefall! Ice comes down on three columns.": "¡Caída de hielo! Cae hielo en tres columnas.",
  "{name} takes {n} from the falling ice.": "{name} recibe {n} del hielo que cae.",
- "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Cada ronda, {n}% de probabilidad: el hielo golpea tres columnas, 3 de frío. Voladoras y escaladoras se salvan."
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Cada ronda, {n}% de probabilidad: el hielo golpea tres columnas, 3 de frío. Voladoras y escaladoras se salvan.",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Cada {e} rondas, las esporas alcanzan a {n} unidades al azar por bando: 🔵 Dormida, 💗 Confusa, 🟢 1 Veneno."
 }

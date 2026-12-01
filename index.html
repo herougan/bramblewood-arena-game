@@ -51136,7 +51136,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1f20b9c71f", "es": "assets/lang/es.js?v=5412c0acfd", "fr": "assets/lang/fr.js?v=149727679b", "id": "assets/lang/id.js?v=7f3025a9cc", "it": "assets/lang/it.js?v=6aed844a43", "ja": "assets/lang/ja.js?v=3eadb2403e", "ko": "assets/lang/ko.js?v=342c69497a", "pt": "assets/lang/pt.js?v=bae45208e7", "ta": "assets/lang/ta.js?v=104e6f6a80", "tl": "assets/lang/tl.js?v=ed5d508a5d", "zh-Hans": "assets/lang/zh-Hans.js?v=c72cc7df22", "zh-Hant": "assets/lang/zh-Hant.js?v=6d65cb69fc"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3cfee7d2b6", "es": "assets/lang/es.js?v=bca3712105", "fr": "assets/lang/fr.js?v=08951f5703", "id": "assets/lang/id.js?v=3ab3458929", "it": "assets/lang/it.js?v=3c9ee09e3b", "ja": "assets/lang/ja.js?v=47ae1698cc", "ko": "assets/lang/ko.js?v=9269b3a43f", "pt": "assets/lang/pt.js?v=a0550aa735", "ta": "assets/lang/ta.js?v=39729585cc", "tl": "assets/lang/tl.js?v=2138c19722", "zh-Hans": "assets/lang/zh-Hans.js?v=ec628cc062", "zh-Hant": "assets/lang/zh-Hant.js?v=0527c0a531"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -55275,8 +55275,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.m1e-log-wound": "{a} wounds {t}: no healing for {n} round{s} 🩹",
   "ui.m1e-log-crack": "💠 {a} cracks {t}’s Shield: −{n}.",
   "ui.f3-funky-name": "Funky Spores",
-  "ui.f3-funky-short": "🔵🩷🟢 every {e} rounds",
-  "ui.f3-funky": "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.",
+  "ui.f3-funky-short": "🔵💗🟢 every {e} rounds",
+  "ui.f3-funky": "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.",
   "ui.f3-funky-codex": "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.",
   "ui.f3-icefall-name": "Icefall",
   "ui.f3-icefall-short": "Ice may fall ({n}%)",
@@ -61613,7 +61613,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '95512c17e672', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
+const BUILD_ID = '9b244aaded76', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -79416,7 +79416,8 @@ function noteFieldEvent(ev){
   else if(ev.type === 'evaded' && ev.reason === 'sandstorm') hit = markFieldRow('sandstorm'); // 2026-10-15
   else if(ev.type === 'phase' && (ev.phase === 'twilight' || ev.to === 'twilight')) hit = markFieldRow('twilight');
   // Field effects 2 (2026-10-16): each row is learned the first time it does something.
-  else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */, 'funkySpores', 'icefall' /* FIELD3 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
+  else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
+  else if(ev.type === 'fieldTick' && (ev.field === 'funkySpores' || ev.field === 'icefall')) hit = markFieldRow(ev.field); // FIELD3 (2026-12-01)
   else if(ev.type === 'fieldTick' && ev.field === 'leylines') hit = markFieldRow('leylines3');
   else if(ev.type === 'lumber' && ev.leylines && r.leylines2) hit = markFieldRow('leylines2');
   else if(ev.type === 'tide' && r.tide) hit = markFieldRow('tide');
@@ -106144,6 +106145,7 @@ async function resolveRoundCore(opts){
     m.engine.draw(m.players[2], 1, 'B', m.stats, drawEvents);
     noteSpawnOrigins(drawEvents); // 2026-10-31 (package UI8, AA5): a castle's spawn (the Trojan Horse's Raider) bounces out of its bramble
     try{ fieldGapStamp(drawEvents, m); }catch(e){} // 2026-10-23 (package FX4): two field numbers on one unit, a small gap apart
+    try{ funkyStamp(drawEvents, m); }catch(e){} // FIELD3 (2026-12-01): a Funky Spores burst's throw and its statuses after it
     try{ raidTideStamp(drawEvents, m); }catch(e){} // 2026-11-05 (package RAID2): the tide's damage comes in waves
     const smackSt = m.raidFull ? fightSafe(()=> raidSmackStage(drawEvents, m)) : null; // RAIDFX1 (2026-10-30): the smack's damage lands with the limb
     // 2026-11-05 (package RAID2, owner: "The tentacle event and the wave damage event should wait for each other. Otherwise its too busy. Tentacle first, then tide."):
@@ -111897,13 +111899,12 @@ function fieldGapStamp(events, m){
   (events || []).forEach(ev=>{ if(!ev || ev.type !== 'fieldTick' || ev.uid == null || /Sweep$/.test(ev.field || '')) return;
     if(!(Number(ev.dmg) > 0) && !(Number(ev.roll) > 0)) return;
     const k = String(ev.uid), n = seen[k] || 0; seen[k] = n + 1; ev._fxGap = n ? Math.round(n * FIELD_GAP_MS / mult) : 0; });
-  funkyStamp(events, mult);
   return events;
 }
 // FIELD3 (2026-12-01): a Funky Spores burst: the header carries its targets (ev._funky) for FX.V's throw; each spore's status waits for the warning and
 // its flight (FX.V.FUNKY_WARP_MS + SPORE_ARC_MS, 90 ms apart). Effects None / reduced motion: no throw, so no wait.
-function funkyStamp(events, mult){
-  let head = null, i = 0; const V = window.FX && FX.V, live = V && V.FUNKY_WARP_MS && !reducedMotion() && fxAtLeast('low');
+function funkyStamp(events, m){
+  const mult = Math.max(1, (m && m.speedMult) || 1); let head = null, i = 0; const V = window.FX && FX.V, live = V && V.FUNKY_WARP_MS && !reducedMotion() && fxAtLeast('low');
   (events || []).forEach(ev=>{ if(!ev || ev.field !== 'funkySpores') return; if(ev.type === 'fieldTick' && ev.uid == null){ head = ev; head._funky = []; i = 0; return; }
     const uid = ev.uid != null ? ev.uid : ev.targetUid; if(!head || uid == null) return; head._funky.push({uid, colour: ev.colour});
     if(live) ev._fxGap = Math.round((V.FUNKY_WARP_MS + V.SPORE_ARC_MS + i*90) / mult); i++; });

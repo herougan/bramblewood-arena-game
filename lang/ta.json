@@ -4916,7 +4916,6 @@
  "{a} cracks {t}’s Shield: −{n}.": "{a} {t}-இன் கவசத்தை உடைக்கிறது: −{n}.",
  "Funky Spores": "கிறுக்கு வித்துகள்",
  "every {e} rounds": "{e} சுற்றுக்கு ஒருமுறை",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "{e} சுற்றுக்கு ஒருமுறை, வித்துகள் பக்கத்துக்கு {n} சீரற்ற அலகுகளைத் தாக்கும்: 🔵 தூக்கம், 🩷 குழப்பம், 🟢 1 நஞ்சு.",
  "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "ஒவ்வொரு வித்தின் நிறமும் சீரற்றது. தூக்கமும் குழப்பமும் அந்தச் சுற்று நீடிக்கும்; ஒரு தாக்குதல் எழுப்பும். நஞ்சு தாக்காத அலகுகள் எதையும் சுவாசிக்காது.",
  "Icefall": "பனிச்சரிவு",
  "Ice may fall ({n}%)": "பனி விழலாம் ({n}%)",
@@ -4928,5 +4927,6 @@
  "{name} breathes a green spore: 1 Poison.": "{name} பச்சை வித்தைச் சுவாசிக்கிறது: 1 நஞ்சு.",
  "Icefall! Ice comes down on three columns.": "பனிச்சரிவு! மூன்று நெடுவரிசைகளில் பனி விழுகிறது.",
  "{name} takes {n} from the falling ice.": "விழும் பனியால் {name} {n} பெறுகிறது.",
- "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "ஒவ்வொரு சுற்றும் {n}% வாய்ப்பு: பனி மூன்று நெடுவரிசைகளைத் தாக்கும், 3 குளிர். பறப்பவையும் மலையேறிகளும் தப்பும்."
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "ஒவ்வொரு சுற்றும் {n}% வாய்ப்பு: பனி மூன்று நெடுவரிசைகளைத் தாக்கும், 3 குளிர். பறப்பவையும் மலையேறிகளும் தப்பும்.",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "{e} சுற்றுக்கு ஒருமுறை, வித்துகள் பக்கத்துக்கு {n} சீரற்ற அலகுகளைத் தாக்கும்: 🔵 தூக்கம், 💗 குழப்பம், 🟢 1 நஞ்சு."
 }

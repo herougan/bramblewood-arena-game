@@ -22129,7 +22129,8 @@ function noteFieldEvent(ev){
   else if(ev.type === 'evaded' && ev.reason === 'sandstorm') hit = markFieldRow('sandstorm'); // 2026-10-15
   else if(ev.type === 'phase' && (ev.phase === 'twilight' || ev.to === 'twilight')) hit = markFieldRow('twilight');
   // Field effects 2 (2026-10-16): each row is learned the first time it does something.
-  else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */, 'funkySpores', 'icefall' /* FIELD3 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
+  else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
+  else if(ev.type === 'fieldTick' && (ev.field === 'funkySpores' || ev.field === 'icefall')) hit = markFieldRow(ev.field); // FIELD3 (2026-12-01)
   else if(ev.type === 'fieldTick' && ev.field === 'leylines') hit = markFieldRow('leylines3');
   else if(ev.type === 'lumber' && ev.leylines && r.leylines2) hit = markFieldRow('leylines2');
   else if(ev.type === 'tide' && r.tide) hit = markFieldRow('tide');
@@ -48857,6 +48858,7 @@ async function resolveRoundCore(opts){
     m.engine.draw(m.players[2], 1, 'B', m.stats, drawEvents);
     noteSpawnOrigins(drawEvents); // 2026-10-31 (package UI8, AA5): a castle's spawn (the Trojan Horse's Raider) bounces out of its bramble
     try{ fieldGapStamp(drawEvents, m); }catch(e){} // 2026-10-23 (package FX4): two field numbers on one unit, a small gap apart
+    try{ funkyStamp(drawEvents, m); }catch(e){} // FIELD3 (2026-12-01): a Funky Spores burst's throw and its statuses after it
     try{ raidTideStamp(drawEvents, m); }catch(e){} // 2026-11-05 (package RAID2): the tide's damage comes in waves
     const smackSt = m.raidFull ? fightSafe(()=> raidSmackStage(drawEvents, m)) : null; // RAIDFX1 (2026-10-30): the smack's damage lands with the limb
     // 2026-11-05 (package RAID2, owner: "The tentacle event and the wave damage event should wait for each other. Otherwise its too busy. Tentacle first, then tide."):
@@ -54610,13 +54612,12 @@ function fieldGapStamp(events, m){
   (events || []).forEach(ev=>{ if(!ev || ev.type !== 'fieldTick' || ev.uid == null || /Sweep$/.test(ev.field || '')) return;
     if(!(Number(ev.dmg) > 0) && !(Number(ev.roll) > 0)) return;
     const k = String(ev.uid), n = seen[k] || 0; seen[k] = n + 1; ev._fxGap = n ? Math.round(n * FIELD_GAP_MS / mult) : 0; });
-  funkyStamp(events, mult);
   return events;
 }
 // FIELD3 (2026-12-01): a Funky Spores burst: the header carries its targets (ev._funky) for FX.V's throw; each spore's status waits for the warning and
 // its flight (FX.V.FUNKY_WARP_MS + SPORE_ARC_MS, 90 ms apart). Effects None / reduced motion: no throw, so no wait.
-function funkyStamp(events, mult){
-  let head = null, i = 0; const V = window.FX && FX.V, live = V && V.FUNKY_WARP_MS && !reducedMotion() && fxAtLeast('low');
+function funkyStamp(events, m){
+  const mult = Math.max(1, (m && m.speedMult) || 1); let head = null, i = 0; const V = window.FX && FX.V, live = V && V.FUNKY_WARP_MS && !reducedMotion() && fxAtLeast('low');
   (events || []).forEach(ev=>{ if(!ev || ev.field !== 'funkySpores') return; if(ev.type === 'fieldTick' && ev.uid == null){ head = ev; head._funky = []; i = 0; return; }
     const uid = ev.uid != null ? ev.uid : ev.targetUid; if(!head || uid == null) return; head._funky.push({uid, colour: ev.colour});
     if(live) ev._fxGap = Math.round((V.FUNKY_WARP_MS + V.SPORE_ARC_MS + i*90) / mult); i++; });

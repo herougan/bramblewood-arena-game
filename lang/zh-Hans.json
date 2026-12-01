@@ -4914,7 +4914,6 @@
  "{a} cracks {t}’s Shield: −{n}.": "{a}击碎了{t}的护盾：−{n}。",
  "Funky Spores": "迷幻孢子",
  "every {e} rounds": "每{e}回合",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "每{e}回合，孢子命中每方随机{n}个单位：🔵 睡眠，🩷 混乱，🟢 1层中毒。",
  "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "每个孢子的颜色随机。睡眠和混乱持续该回合；受到攻击就会醒。免疫中毒的单位不会吸入。",
  "Icefall": "落冰",
  "Ice may fall ({n}%)": "可能落冰（{n}%）",
@@ -4926,5 +4925,6 @@
  "{name} breathes a green spore: 1 Poison.": "{name}吸入绿色孢子：1层中毒。",
  "Icefall! Ice comes down on three columns.": "落冰！冰块砸向三列。",
  "{name} takes {n} from the falling ice.": "{name}被落冰砸中，受到{n}点伤害。",
- "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "每回合{n}%几率：冰块砸中三列，造成3点寒冷伤害。飞行与登山单位不受影响。"
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "每回合{n}%几率：冰块砸中三列，造成3点寒冷伤害。飞行与登山单位不受影响。",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "每{e}回合，孢子命中每方随机{n}个单位：🔵 睡眠，💗 混乱，🟢 1层中毒。"
 }

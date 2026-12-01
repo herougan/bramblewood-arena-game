@@ -4913,7 +4913,6 @@
  "{a} cracks {t}’s Shield: −{n}.": "{a} zerbricht den Schild von {t}: −{n}.",
  "Funky Spores": "Wirre Sporen",
  "every {e} rounds": "alle {e} Runden",
- "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Alle {e} Runden treffen Sporen {n} zufällige Einheiten je Seite: 🔵 Schlaf, 🩷 Verwirrt, 🟢 1 Gift.",
  "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "Die Farbe jeder Spore ist zufällig. Schlaf und Verwirrt halten die Runde; ein Treffer weckt. Gift-immune Einheiten atmen nichts ein.",
  "Icefall": "Eisschlag",
  "Ice may fall ({n}%)": "Eis kann fallen ({n} %)",
@@ -4925,5 +4924,6 @@
  "{name} breathes a green spore: 1 Poison.": "{name} atmet eine grüne Spore ein: 1 Gift.",
  "Icefall! Ice comes down on three columns.": "Eisschlag! Eis stürzt auf drei Spalten.",
  "{name} takes {n} from the falling ice.": "{name} nimmt {n} durch fallendes Eis.",
- "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Jede Runde, {n} % Chance: Eis trifft drei Spalten mit 3 Kälte. Flieger und Bergsteiger bleiben verschont."
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Jede Runde, {n} % Chance: Eis trifft drei Spalten mit 3 Kälte. Flieger und Bergsteiger bleiben verschont.",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 💗 Confused, 🟢 1 Poison.": "Alle {e} Runden treffen Sporen {n} zufällige Einheiten je Seite: 🔵 Schlaf, 💗 Verwirrt, 🟢 1 Gift."
 }

@@ -31,7 +31,7 @@ async function run(o) {
     const B = new L.Bench({ cacheDir: cache, workers: 0, quiet: true, chunk: 5 }), BX = B.context({ kind: 'global', seed: 'check', k: 6 });
     const n1 = await B.need(BX, [{ v: { base: card } }, { v: null, card }], 6), n2 = await B.need(B.context({ kind: 'global', seed: 'check', k: 6 }), [{ v: { base: card } }, { v: null, card }], 6);
     if (n1 < 7 || n2 !== 0) P(`cache: first ask played ${n1}, the second ${n2} (want >= 7, then 0)`);
-    if (B.scores(BX, { base: card }, card, 6).map(x => x === 1 ? '1' : x === 0 ? '0' : 'h').join('') !== a) P('cached scores differ from the games');
+    if (Array.from(B.scores(BX, { base: card }, card, 6), x => x === 1 ? '1' : x === 0 ? '0' : 'h').join('') !== a) P('cached scores differ from the games'); // 2026-12-01 (FIELD3): a typed array's map coerced 'h' (a draw) to NaN
     // ---- the skill plan
     const S = require('./skill.js'), plan = S.plan(gm, X, { carriers: 3, minReal: 2 }), byS = {}; plan.skills.forEach(s => byS[s.skill] = s);
     if (!byS.flying || byS.flying.carriers.length !== 3 || byS.flying.carriers.some(c => c.synthetic)) P('plan: flying should have 3 real carriers');
