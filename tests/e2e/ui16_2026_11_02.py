@@ -123,18 +123,25 @@ async def n1(b, url, w):
     print(f'-- note 1: the player card editor ({w})')
     pg = await W.fresh(b, url, w)
     await pg.add_style_tag(content=NOTOAST)
+    # 2026-12-02 (package PERSONAL2): background, border and title are worn from the Wardrobe (catalogue items); font and the name words stay in the editor
     r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ localStorage.removeItem('bramblewood_avatar'); switchTab('profile'); await W(500); document.getElementById('pfAvatarBtn').click(); await W(400);
-      const pk = id=> document.querySelector(`[data-ui16-pick="${id}"]`);
-      return {rows: [...document.querySelectorAll('#avatarPanel .ui16-picks')].map(x=> x.dataset.ui16Kind), dusk: pk('bg:dusk') && !pk('bg:dusk').disabled, tide: pk('bg:tide') && pk('bg:tide').disabled, tideTip: pk('bg:tide') && pk('bg:tide').title,
-        on: [...document.querySelectorAll('#avatarPanel .ui16-pick.is-on')].map(x=> x.dataset.ui16Pick), titles: document.querySelectorAll('#avatarPanel .avatar-title-opt').length}; })()""")
-    ok(r['rows'] == ['bg', 'border', 'font', 'prefix', 'suffix'] and r['titles'] >= 5, f'the editor has background, border, font, before and after your name, and the titles {r["rows"]}')
-    ok(r['dusk'] and r['tide'] and 'Clear' in (r['tideTip'] or ''), f'an open choice and a locked one that says what opens it ({r["tideTip"]})')
-    ok(sorted(r['on']) == sorted(['bg:meadow', 'border:plain', 'font:classic', 'prefix:none', 'suffix:none']), f'a new player has the defaults picked {r["on"]}')
-    # open every map-gated look, then pick a full set
+      const ed = {rows: [...document.querySelectorAll('#avatarPanel .ui16-picks')].map(x=> x.dataset.ui16Kind), wardrobe: !!document.querySelector('#avatarPanel [data-cos2-open]'),
+        on: [...document.querySelectorAll('#avatarPanel .ui16-pick.is-on')].map(x=> x.dataset.ui16Pick)};
+      document.getElementById('pfCharClose').click(); await W(300); cos2OpenWardrobe('banner'); await W(300);
+      const tl = id=> document.querySelector(`.cos2-tile[data-cos-id="${id}"]`), dusk = tl('banner:dusk'), tide = tl('banner:tide');
+      const out = Object.assign(ed, {dusk: !!dusk && !dusk.classList.contains('is-locked'), tide: !!tide && tide.classList.contains('is-locked'), tideTip: tide && tide.textContent, bgOn: !!tl('banner:meadow') && tl('banner:meadow').classList.contains('is-on')});
+      cos2OpenWardrobe('border'); await W(200); out.bdOn = !!tl('border:plain') && tl('border:plain').classList.contains('is-on');
+      cos2OpenWardrobe('title'); await W(200); out.titles = document.querySelectorAll('.cos2-tile').length; cos2CloseWardrobe(); await W(200); return out; })()""")
+    ok(r['rows'] == ['font', 'prefix', 'suffix'] and r['wardrobe'] and r['titles'] >= 5, f'the editor has font, before and after your name and the Wardrobe; the Wardrobe has the titles {r["rows"]}')
+    ok(r['dusk'] and r['tide'] and 'Clear' in (r['tideTip'] or ''), f'an open background and a locked one that says what opens it ({r["tideTip"]})')
+    ok(sorted(r['on']) == sorted(['font:classic', 'prefix:none', 'suffix:none']) and r['bgOn'] and r['bdOn'], f'a new player has the defaults picked {r["on"]}')
+    # open every map-gated look (the boot catch-up grants the cleared maps' items), then pick a full set
     await pg.evaluate(CLEAR_ALL); await pg.wait_for_timeout(4500)  # the level-up the cleared maps' XP sets off plays out first
-    r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ document.getElementById('pfCharClose').click(); await W(300); document.getElementById('pfAvatarBtn').click(); await W(400);
-      for(const id of ['bg:ember', 'border:gold', 'font:hand', 'prefix:mossy', 'suffix:glade']){ document.querySelector(`[data-ui16-pick="${id}"]`).click(); await W(150); }
-      const t = [...document.querySelectorAll('#avatarPanel .avatar-title-opt')].find(x=> !x.disabled && x.dataset.avTitle === 'trailblazer'); if(t){ t.click(); await W(150); }
+    r = await pg.evaluate("""(async()=>{ """ + SLEEP + """ cos2Boot(); cos2OpenWardrobe('banner'); await W(300);
+      const tap = async id=>{ const t = document.querySelector(`.cos2-tile[data-cos-id="${id}"]`); if(t){ t.click(); await W(150); } };
+      await tap('banner:ember'); cos2OpenWardrobe('border'); await W(200); await tap('border:gold'); cos2OpenWardrobe('title'); await W(200); await tap('title:trailblazer'); cos2CloseWardrobe(); await W(300);
+      document.getElementById('pfAvatarBtn').click(); await W(400);
+      for(const id of ['font:hand', 'prefix:mossy', 'suffix:glade']){ document.querySelector(`[data-ui16-pick="${id}"]`).click(); await W(150); }
       const pc = document.querySelector('#avatarPanel .ui16-pcard');
       return {saved: """ + LOOK + """, pcard: pc && {bg: pc.dataset.ui16Bg, bd: pc.dataset.ui16Border, ft: pc.dataset.ui16Font, name: pc.querySelector('.ui16-name').textContent.trim(), font: getComputedStyle(pc.querySelector('.ui16-name')).fontFamily}}; })()""")
     s = r['saved']

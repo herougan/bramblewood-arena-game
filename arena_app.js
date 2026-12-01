@@ -14320,6 +14320,7 @@ function claimAchievement(id){
   try{ const fn = achievementFactionCards(id); if(fn){ const got = grantFactionRewardCards(fn); if(got.length){ ui27AchvCardsPending.push(...got); ui36SaveAchvCards(id, got); /* 2026-11-08 (UI36): remembered, so the row shows the card it gave */ } } }catch(e){}
   myClaimedAchievements.add(id);
   saveClaimedAchievements();
+  try{ cos2Granted(BramblewoodCosmetics.grantEvent({kind: 'achievement', id})); }catch(e){} // 2026-12-02 (package PERSONAL2): an achievement's named cosmetics
   return true;
 }
 // 2026-11-07 (package UI27 #12): the cards claimed achievements gave, waiting to be shown; ui27RevealAchvCards shows them (the results' card reveal,
@@ -14348,7 +14349,7 @@ function achievementRewardChipsHTML(reward, achvId){
   return Object.keys(reward).map(kind=>{
     const meta = CURRENCY_META[kind]; if(!meta) return '';
     return `<span class="hud-pill forge-cur-${kind}">${meta.glyph} +${reward[kind]}</span>`;
-  }).join('') + achievementFactionChipHTML(achvId); // 2026-10-21 (package RP): the faction cards an achievement drops
+  }).join('') + achievementFactionChipHTML(achvId) + cos2AchvChipsHTML(achvId); // 2026-10-21 (package RP): the faction cards an achievement drops; 2026-12-02 (PERSONAL2): its cosmetics
 }
 // 2026-10-21 (package RP, owner Oct 21: "Certain achievements also drop faction rewards"): FACTION_REWARD_TRACK.achievements
 function achievementFactionCards(achvId){ try{ return (FACTION_REWARD_TRACK.achievements || {})[achvId] | 0; }catch(e){ return 0; } }
@@ -19673,6 +19674,8 @@ function progressUnionCloud(cloud){
 // 2026-10-24 (package H1): the gem sockets (per copy) and the Materia crystals they come from travel together, so a pulled save never
 // has a gem both in a socket and in the bag (the newer blob wins for both).
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
+// 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
+PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -19724,6 +19727,7 @@ async function livePullProgress(){
       mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
       try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
       try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
+      try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
@@ -27332,6 +27336,7 @@ function completeConquestNode(node, rank){
   if(node && c13NodeIsAdminTest(node.mapId)) return; // 2026-11-07 (CONTENT13): the Drill Grounds keep no progress
   const progress = loadConquestProgress();
   const id = conquestNodeId(node.mapId, node.nodeId);
+  const cos2Was = {first: !progress.completed.includes(id), mapCleared: conquestMapCleared(node.mapId)}; // 2026-12-02 (package PERSONAL2): for cos2AfterClear below
   try{ const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === node.mapId), nx = here && !here.sub ? mains[mains.indexOf(here) + 1] : null;
     if(nx && !progress.completed.includes(id) && !isMapUnlocked(nx, progress)){ const p2 = Object.assign({}, progress, {completed: progress.completed.concat([id])});
       if(isMapUnlocked(nx, p2)) conquestAutoAdvanceTo = nx.id; } }catch(e){}
@@ -27349,6 +27354,7 @@ function completeConquestNode(node, rank){
       if(ok && Math.random() < n.chance) progress.found.push(conquestNodeId(map.id, n.key)); }); } }catch(e){}
   saveConquestProgress(progress);
   steamCheckProgress(); // 2026-10-18 (package C): Steam achievements for map clears and Babel Spire floors
+  try{ cos2AfterClear(node, cos2Was); }catch(e){} // 2026-12-02 (package PERSONAL2): first-clear cosmetics and the Map 3k pack
 }
 function findConquestNode(mapId, nodeKey){
   const map = CONQUEST_MAPS.find(m=>m.id===mapId); if(!map) return null;
@@ -48514,6 +48520,7 @@ async function resolveRoundCore(opts){
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
     m.over = true;
+    try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
     try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
     if(m.reopenSkirmishEditor) pendingSkirmishReopen = m.reopenSkirmishEditor;
@@ -50634,12 +50641,12 @@ function ui16LookAttrs(av, kinds){
 // "Brave Jay of the Glade": the prefix and suffix around the name, each in its own span
 function ui16NameHTML(av, name){
   av = av || {}; const p = ui16LookOf('prefix', av.prefix), s = ui16LookOf('suffix', av.suffix);
-  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${escapeHtml(name || '')}</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
+  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${cos2NameFxHTML(av, name || '') /* 2026-12-02 (package PERSONAL2): the worn name effect */}</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
 }
 // the player card: avatar, name with prefix and suffix, the title chip, on the chosen background inside the chosen border, in the chosen font
 function ui16PlayerCardHTML(av, name, opts){
   av = av || {}; opts = opts || {};
-  return `<div class="ui16-pcard${opts.cls ? ' ' + opts.cls : ''}" ${ui16LookAttrs(av)}>
+  return `<div class="ui16-pcard${opts.cls ? ' ' + opts.cls : ''}" ${ui16LookAttrs(av)}>${cos2DecoHTML(av) /* 2026-12-02 (package PERSONAL2): Decor 1-3 and the pet */}
     <span class="ui16-pcard-av">${avatarHTML(av, opts.size || 56)}</span>
     <span class="ui16-pcard-txt"><b class="ui16-name">${ui16NameHTML(av, name)}</b>${opts.noTitle ? '' : `<span class="avatar-title-chip" style="--av:${(AVATAR_COLORS.find(c=>c.id===av.color)||AVATAR_COLORS[0]).hex}">${escapeHtml(avatarTitleLabel(av))}</span>`}${opts.sub ? `<small>${opts.sub}</small>` : ''}</span>
   </div>`;
@@ -50649,19 +50656,16 @@ function ui16LookPickerHTML(av){
     <div class="ui16-picks" data-ui16-kind="${kind}">${UI16_LOOKS[kind].map(o=>{ const open = ui16LookUnlocked(o), on = ui16LookOf(kind, av[kind]).id === o.id;
       const swatch = kind === 'bg' || kind === 'border' || kind === 'font' ? `<i class="ui16-sw is-${kind}" data-ui16-${kind}="${o.id}" aria-hidden="true">${kind === 'font' ? 'Aa' : ''}</i>` : '';
       return `<button type="button" class="ui16-pick${on ? ' is-on' : ''}" data-ui16-pick="${kind}:${o.id}" ${open ? '' : 'disabled'} aria-pressed="${on}" title="${escapeAttr(open ? ui16LookName(kind, o.id) : '🔒 ' + ui16LookHint(o))}">${swatch}<span>${open ? '' : '🔒 '}${escapeHtml(ui16LookName(kind, o.id))}</span></button>`; }).join('')}</div>`;
-  return `<div class="ui16-looks">${row('bg')}${row('border')}${row('font')}${row('prefix')}${row('suffix')}</div>`;
+  return `<div class="ui16-looks">${row('font')}${row('prefix')}${row('suffix')}</div>`; // 2026-12-02 (package PERSONAL2): banner and border are worn from the Wardrobe
 }
 function avatarCustomizerHTML(){
   const av = loadAvatar();
   return `<div class="panel avatar-panel" id="avatarPanel">
     <h3>🎨 Your character</h3>
     ${ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 84, cls: 'ui16-preview'}) /* UI16 (2026-11-02, note 1): the preview is your player card, as rivals see it */}
-    <div class="inv-label">Character</div>
-    <div class="avatar-choices">${Registry.avatarCharacters().map(c=>`<button type="button" class="avatar-choice ${c.id===av.character?'is-on':''}" data-av-char="${c.id}" ${c.isUnlocked?'':'disabled'} title="${escapeAttr(c.isUnlocked ? c.name : '🔒 '+c.unlockHint)}" aria-pressed="${c.id===av.character}"><span class="ac-emoji">${c.isUnlocked?c.emoji:'🔒'}</span><span class="ac-name">${escapeHtml(c.name)}</span></button>`).join('')}</div>
+    <button type="button" class="btn small cos2-wardrobe-btn" data-cos2-open="avatar">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button>${'' /* 2026-12-02 (package PERSONAL2): character, title, banner and border are worn from the Wardrobe */}
     <div class="inv-label">Colour</div>
     <div class="avatar-swatches">${Registry.avatarColors().map(c=>`<button type="button" class="avatar-swatch ${c.id===av.color?'is-on':''}" data-av-color="${c.id}" style="--sw:${c.hex}" title="${escapeAttr(c.name)}" aria-label="${escapeAttr(c.name)}" aria-pressed="${c.id===av.color}"></button>`).join('')}</div>
-    <div class="inv-label">Title</div>
-    <div class="avatar-titles">${Registry.avatarTitles().map(t=>`<button type="button" class="avatar-title-opt ${t.id===av.title?'is-on':''}" data-av-title="${t.id}" ${t.isUnlocked?'':'disabled'} title="${escapeAttr(t.isUnlocked ? t.hint : '🔒 '+t.hint)}">${t.isUnlocked?'':'🔒 '}${escapeHtml(t.label)}</button>`).join('')}</div>
     ${ui16LookPickerHTML(av) /* UI16 (2026-11-02, note 1): background, border, font, the words before and after your name */}
     <p class="tk-hint">${escapeHtml(TX('ui.ui16-more-hint'))}</p>
   </div>`;
@@ -50670,10 +50674,9 @@ function wireAvatarCustomizer(){
   const panel = document.getElementById('avatarPanel'); if(!panel) return;
   panel.onclick = e=>{
     const b = e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.dataset.cos2Open){ const x = document.getElementById('pfCharClose'); if(x) x.click(); cos2OpenWardrobe(b.dataset.cos2Open); return; } // 2026-12-02 (package PERSONAL2)
     const av = loadAvatar();
-    if(b.dataset.avChar) av.character = b.dataset.avChar;
-    else if(b.dataset.avColor) av.color = b.dataset.avColor;
-    else if(b.dataset.avTitle) av.title = b.dataset.avTitle;
+    if(b.dataset.avColor) av.color = b.dataset.avColor;
     else if(b.dataset.ui16Pick){ const [k, id] = b.dataset.ui16Pick.split(':'); if(!UI16_LOOK_KINDS.includes(k) || !ui16LookUnlocked(UI16_LOOKS[k].find(o=> o.id === id))) return; av[k] = id; } // UI16 (2026-11-02)
     else return;
     saveAvatar(av);
@@ -50682,6 +50685,274 @@ function wireAvatarCustomizer(){
     const top = document.querySelector('.profile-avatar'); if(top) top.innerHTML = avatarHTML(av, 72);
   };
 }
+// PERSONAL2:BEGIN
+// 2026-12-02 (package PERSONAL2): cosmetics in the game. Rules and saves: BramblewoodCosmetics (bramblewood-cosmetics.js, canonical/cosmetics.json). Here:
+// profile items join the avatar lists, the game's progress feeds the unlock checks, first clears / packs / skirmish drops / achievements grant, fights
+// count the profile stats, the Wardrobe and the profile card draw. Items with no art yet draw their catalogue glyph (artTodo, PERSONAL6).
+const COS = BramblewoodCosmetics;
+const COS2_CAT_ORDER = ['profile', 'avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back', 'board-frame', 'battlefield', 'bramble-look', 'lane-pip', 'trigger-plate', 'tribe-flourish', 'emote', 'map-marker', 'trail', 'victory-sting', 'codex-cover'];
+const COS2_CAT_TX = {profile: 'ui.cos2-cat-profile', avatar: 'ui.cos2-cat-avatar', title: 'ui.cos2-cat-title', 'name-effect': 'ui.cos2-cat-name-effect', banner: 'ui.cos2-cat-banner', border: 'ui.cos2-cat-border', decor: 'ui.cos2-cat-decor', pet: 'ui.cos2-cat-pet',
+  'card-skin': 'ui.cos2-cat-card-skin', foil: 'ui.cos2-cat-foil', arrival: 'ui.cos2-cat-arrival', farewell: 'ui.cos2-cat-farewell', 'card-back': 'ui.cos2-cat-card-back', 'board-frame': 'ui.cos2-cat-board-frame', battlefield: 'ui.cos2-cat-battlefield',
+  'bramble-look': 'ui.cos2-cat-bramble-look', 'lane-pip': 'ui.cos2-cat-lane-pip', 'trigger-plate': 'ui.cos2-cat-trigger-plate', 'tribe-flourish': 'ui.cos2-cat-tribe-flourish', emote: 'ui.cos2-cat-emote', 'map-marker': 'ui.cos2-cat-map-marker',
+  trail: 'ui.cos2-cat-trail', 'victory-sting': 'ui.cos2-cat-victory-sting', 'codex-cover': 'ui.cos2-cat-codex-cover'};
+const COS2_STAT_TX = {wins: 'ui.cos2-stat-wins', highestMap: 'ui.cos2-stat-highestMap', favouriteCard: 'ui.cos2-stat-favouriteCard', damageDone: 'ui.cos2-stat-damageDone', damageTaken: 'ui.cos2-stat-damageTaken',
+  arenaRating: 'ui.cos2-stat-arenaRating', bestStreak: 'ui.cos2-stat-bestStreak', favouriteTribe: 'ui.cos2-stat-favouriteTribe', biggestHit: 'ui.cos2-stat-biggestHit', flawlessWins: 'ui.cos2-stat-flawlessWins'};
+const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet']); // the others draw in play from PERSONAL3 / 4
+const COS2_SLOT_OF = {avatar: 'avatar', title: 'title', 'name-effect': 'nameEffect', banner: 'banner', border: 'border', pet: 'pet1'};
+const COS2_DECOR = ['decor1', 'decor2', 'decor3'];
+// the profile items join the lists every look is drawn from (versus screen, ghosts, raids), so a rival's pick draws the same
+COS.items().forEach(it=>{ if(it.legacy == null) return;
+  if(it.category === 'avatar' && !AVATAR_CHARACTERS.some(c=> c.id === it.legacy)) AVATAR_CHARACTERS.push({id: it.legacy, name: it.name, emoji: it.glyph});
+  if(it.category === 'title' && !AVATAR_TITLES.some(t=> t.id === it.legacy)) AVATAR_TITLES.push({id: it.legacy, label: it.name, hint: ''});
+  if(it.category === 'banner' && !UI16_LOOKS.bg.some(o=> o.id === it.legacy)) UI16_LOOKS.bg.push({id: it.legacy});
+  if(it.category === 'border' && !UI16_LOOKS.border.some(o=> o.id === it.legacy)) UI16_LOOKS.border.push({id: it.legacy}); });
+function cos2MapFights(n, kinds){
+  const id = mapIdAt(n), p = loadConquestProgress();
+  return CONQUEST_MAPS.filter(m=> m.id === id || m.parent === id).reduce((t, m)=> t + m.nodes.filter(x=> x.kind !== 'tutorial' && (!kinds || kinds.includes(baseKind(x.kind || 'skirmish'))) && p.completed.includes(conquestNodeId(m.id, x.key))).length, 0);
+}
+function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{ if(conquestMapCleared(m.id)) h = i; }); }catch(e){} return h; }
+// what the unlock checks read from the game (one progress read per call)
+function cos2Ctx(){
+  const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
+  const tier = (()=>{ try{ return rankForRating(myRating).tierIndex; }catch(e){ return -1; } })();
+  return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
+    rankAtLeast: r=> tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
+    bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
+}
+// the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
+function cos2SyncAvatar(){
+  const av = loadAvatar(), p = COS.avatarPatch(), before = JSON.stringify(av);
+  Object.keys(p).forEach(k=>{ if(p[k] != null) av[k] = p[k]; else if(k === 'character') av.character = defaultAvatar().character; else delete av[k]; });
+  if(JSON.stringify(av) !== before) saveAvatar(av);
+}
+let cos2Toasted = false;
+function cos2Boot(){
+  COS.migrateAvatar(loadAvatar());
+  const r = COS.catchUp(cos2Ctx()), n = r.granted.length + r.packs.length;
+  cos2SyncAvatar();
+  if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
+}
+if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);
+function cos2Granted(ids){
+  ids = (ids || []).filter(Boolean); if(!ids.length) return;
+  showToast(ids.length === 1 ? TX('ui.cos2-toast-new', {name: _t(COS.item(ids[0]).name)}) : TX('ui.cos2-toast-new-n', {n: ids.length}), 'ok');
+}
+// a fight's first clear: its map's skirmish / boss items, the map's own items and (Maps 3, 6 ... 39) the cosmetic pack
+function cos2AfterClear(node, was){
+  if(!node || node.adminTest || !was) return;
+  const map = CONQUEST_MAPS.find(m=> m.id === node.mapId), n = mapNumberOf(node.mapId); if(!map || n == null) return;
+  const f = findConquestNode(node.mapId, node.nodeId), bk = baseKind(((f && f.node) || node).kind || 'skirmish');
+  let got = [];
+  if(was.first && bk === 'skirmish') got = got.concat(COS.grantEvent({kind: 'skirmish', map: n}));
+  if(was.first && !map.sub && (bk === 'boss' || bk === 'finalboss')) got = got.concat(COS.grantEvent({kind: 'bossFirst', map: n}));
+  if(!map.sub && !was.mapCleared && conquestMapCleared(node.mapId)){
+    got = got.concat(COS.grantEvent({kind: 'mapClear', map: n}));
+    const pk = COS.openPack(n); if(pk && pk.fresh){ cos2Pending.push({id: pk.id, kind: 'pack'}); cos2ShowSoon(); }
+  }
+  cos2Granted(got);
+}
+// a finished fight: the profile stats (road, skirmish, PvP, Arena, Async; not Practice, Sandbox or tests) and one drop roll on a won skirmish
+const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice']);
+function cos2FightEnd(m){
+  if(!m || m._cos2Done) return; m._cos2Done = true;
+  if(COS2_UNCOUNTED.has(m.mode) || m.fxLib || m.testKit || m.adminTest || m.proFight || m.towerReplay) return;
+  const side = (m.mode === 'liveRanked' && m.liveMySeat === 2) ? 'B' : 'A', me = side === 'A' ? 1 : 2, won = m.winner === me, defs = getCardDefs();
+  let done = 0, taken = 0, hit = 0;
+  Object.values(m.stats || {}).forEach(s=>{ if(!s) return; const d = Math.max(0, Number(s.dealt) || 0); if(s.side === side) done += d; else taken += d; });
+  (m._csEv || []).forEach(list=> (list || []).forEach(e=>{ if(e && e.type === 'hit' && e.side === side) hit = Math.max(hit, Number(e.dmg) || 0); }));
+  const cards = [...new Set(Object.values(m.stats || {}).filter(s=> s && s.side === side).map(s=> String(s.defId || '').split('~')[0]).filter(id=> defs[id]))];
+  const pl = m.players && m.players[me], hq = pl && pl.hq, tribes = [];
+  try{ if(won && pl && pl.row){ const c = {}; [...pl.row.left, ...pl.row.center, ...pl.row.right].forEach(u=>{ const d = u && defs[u.defId], g = d && d.animal ? animalGroupOf(d.animal) : ''; if(g) c[g] = (c[g] || 0) + 1; });
+    Object.keys(c).forEach(g=>{ if(c[g] >= 3) tribes.push(g); }); } }catch(e){}
+  const nd = m.mode === 'conquest' ? m.conquestNode : null;
+  COS.fightEnd({won, damageDone: done, damageTaken: taken, biggestHit: hit, flawless: !!(won && hq && hq.hp >= hq.maxHp), cards, tribes, road: !!nd, map: nd ? mapNumberOf(nd.mapId) : null});
+  if(won && nd){ const f = findConquestNode(nd.mapId, nd.nodeId);
+    if(baseKind(((f && f.node) || nd).kind || 'skirmish') === 'skirmish'){ const id = COS.skirmishDrop(cos2HighestMap()); if(id){ cos2Pending.push({id, kind: 'drop'}); cos2ShowSoon(); } } }
+}
+// the reveal waits for the results and the map's own moments, then shows each new item once
+const cos2Pending = [];
+function cos2ShowSoon(tries){
+  tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
+  cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
+    try{ const po = document.getElementById('packOpenOverlay');
+      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .cos2-reveal'); }catch(e){}
+    if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
+}
+function cos2SlotFor(it, ctx){
+  if(it.category !== 'decor') return COS2_SLOT_OF[it.category] || it.category;
+  return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
+}
+function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+function cos2GlyphHTML(it){
+  if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
+  if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
+  if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
+  return escapeHtml(it.glyph);
+}
+function cos2Reveal(p){
+  const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
+  const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
+  ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
+    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
+    <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(it.name)}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
+    <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
+  document.body.appendChild(ov);
+  try{ SoundKit.reward && SoundKit.reward(); }catch(e){}
+  const close = ()=>{ ov.remove(); if(cos2Pending.length) cos2ShowSoon(); };
+  ov.onclick = e=>{ const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.act === 'wear'){ COS.wear(cos2SlotFor(it, cos2Ctx()), it.id); COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
+    close(); };
+  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } });
+  setTimeout(()=>{ const b = ov.querySelector('[data-act="wear"]'); if(b) b.focus(); }, 30);
+}
+// the worn name effect (TEXTFX1's four effects; the colours are the item's)
+function cos2NameFxHTML(av, name){
+  const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
+  if(!fx) return escapeHtml(name);
+  const c = fx.colors || [], cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
+  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-${'abc'[i]}:${x}`).join(';');
+  return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
+}
+// Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
+function cos2DecoHTML(av){
+  av = av || {}; const out = [];
+  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${escapeHtml(it.glyph)}</span>`); });
+  const pet = typeof av.pet === 'string' ? COS.item('pet:' + av.pet) : null;
+  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${escapeHtml(pet.glyph)}</span>`);
+  return out.join('');
+}
+function cos2StatValue(id){
+  const st = COS.stats(), ms = loadMatchStats(), defs = getCardDefs(), num = x=> Math.round(Number(x) || 0).toLocaleString();
+  switch(id){
+    case 'wins': return num(Math.max(ms.wins || 0, st.wins));
+    case 'highestMap': { const n = cos2HighestMap(); return n >= 0 ? _t('Map {n}', {n}) : '-'; }
+    case 'favouriteCard': { const c = COS.topOf(st.cardUse); return c && defs[c] ? _t(defs[c].name) : '-'; }
+    case 'favouriteTribe': { const t = COS.topOf(st.tribeWins); return t ? t.charAt(0).toUpperCase() + t.slice(1) : '-'; }
+    case 'arenaRating': return num(myRating);
+    case 'bestStreak': return num(Math.max(ms.bestWinStreak || 0, st.bestStreak));
+    default: return num(st[id]);
+  }
+}
+function cos2HintText(s, it){
+  s = s || {}; const n = s.map != null ? s.map : (it ? it.map : null), aid = s.id || s.achievement, ad = aid ? ACHIEVEMENT_DEFS.find(x=> x.id === aid) : null;
+  switch(s.kind){
+    case 'mapClear': return TX('ui.cos2-hint-map', {n});
+    case 'bossFirst': return TX('ui.cos2-hint-boss', {n});
+    case 'skirmish': return TX('ui.cos2-hint-skirmish', {n});
+    case 'pack': return TX('ui.cos2-hint-pack', {n});
+    case 'level': return TX('ui.cos2-hint-level', {n: s.level});
+    case 'achievement': return ad ? TX('ui.cos2-hint-ach', {name: _t(ad.title)}) : TX('ui.cos2-hint-later');
+    case 'arena': return s.rank ? TX('ui.cos2-hint-rank', {rank: _t(s.rank.charAt(0).toUpperCase() + s.rank.slice(1))}) : TX('ui.cos2-hint-later');
+    default: return TX('ui.cos2-hint-later');
+  }
+}
+// the profile card's strip: badges, collection level, stat lines, the showcase card and the Wardrobe button
+function cos2StripHTML(){
+  const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
+  const badges = prof.badges.filter(id=> myClaimedAchievements.has(id)).slice(0, nB).map(id=> ACHIEVEMENT_DEFS.find(d=> d.id === id)).filter(Boolean)
+    .map(d=> `<span class="cos2-badge" title="${escapeAttr(_t(d.title))}" aria-label="${escapeAttr(_t(d.title))}">${escapeHtml(d.icon || '🏅')}</span>`).join('');
+  let coll = ''; if(prof.showCollectionLevel && COS.collectionLevelOpen(ctx)){ const s = collectionStats(); coll = `<span class="cos2-chip" title="${escapeAttr(_t('Collection level'))}"><span aria-hidden="true">📚</span> <b>${Number(s.levelSum || 0).toLocaleString()}</b></span>`; }
+  const since = TX('ui.cos2-since', {date: new Date(COS.stats().since).toLocaleDateString()}), retro = new Set(['wins', 'highestMap', 'arenaRating']);
+  const lines = prof.statLines.filter(id=> open.has(id) && COS2_STAT_TX[id]).slice(0, nL).map(id=> `<span class="cos2-chip"${retro.has(id) ? '' : ` title="${escapeAttr(since)}"`}><small>${escapeHtml(TX(COS2_STAT_TX[id]))}</small> <b>${escapeHtml(cos2StatValue(id))}</b></span>`).join('');
+  const scOpen = COS.unlocked(((COS.catalogue.proposedSlots || [])[0] || {}).unlock, ctx), sd = scOpen && prof.showcaseCard ? defs[prof.showcaseCard] : null;
+  const sc = sd && !sd.locked && !sd.test ? `<span class="cos2-show" title="${escapeAttr(TX('ui.cos2-showcase'))}">${cardTileHTML(sd, {inPlay: true})}</span>` : '';
+  const isNew = COS.items().some(it=> COS.isNew(it.id, c));
+  return `<div class="cos2-strip">${badges ? `<span class="cos2-badges">${badges}</span>` : ''}${coll}${lines}${sc}<button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
+}
+// an achievement's cosmetics, on its row beside the Leaves and Dust
+function cos2AchvChipsHTML(achvId){
+  return COS.items().filter(it=> it.source.kind === 'achievement' && it.source.achievement === achvId)
+    .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}"><span aria-hidden="true">${cos2GlyphHTML(it)}</span> ${escapeHtml(it.name)}</span>`).join('');
+}
+// five achievements that pay Decor and Pets (PERSONAL1b)
+{ let pebble = 'Pebble Beach'; try{ const pm = CONQUEST_MAPS.find(m=> m.id === mapIdAt(4)); if(pm) pebble = pm.name; }catch(e){}
+  ACHIEVEMENT_DEFS.push(
+    {id: 'tide_pooler', cat: 'road', tier: 1, icon: '🐚', title: TX('ui.cos2-ach-tide'), desc: TX('ui.cos2-ach-tide-d', {map: pebble}), target: 3, progress: ()=> cos2MapFights(4), reward: {}},
+    {id: 'night_shift', cat: 'battle', tier: 2, icon: '🌙', title: TX('ui.cos2-ach-night'), desc: TX('ui.i2-ach-win-n', {n: 10}), target: 10, progress: ctx=> ctx.wins, reward: {}},
+    {id: 'sunwalker', cat: 'road', tier: 3, icon: '🌞', title: TX('ui.cos2-ach-sun'), desc: TX('ui.cos2-ach-sun-d', {n: 20}), target: 1, progress: ()=> conquestMapCleared(mapIdAt(20)) && !(COS.stats().mapLosses['20'] > 0) ? 1 : 0, reward: {}},
+    {id: 'dune_friend', cat: 'road', tier: 2, icon: '🦊', title: TX('ui.cos2-ach-dune'), desc: TX('ui.cos2-hint-map', {n: 20}), target: 1, progress: ()=> conquestMapCleared(mapIdAt(20)) ? 1 : 0, reward: {}},
+    {id: 'canopy_collector', cat: 'collection', tier: 3, icon: '🦜', title: TX('ui.cos2-ach-canopy'), desc: TX('ui.cos2-ach-canopy-d', {a: 36, b: 40}), target: 1, reward: {},
+      progress: ()=>{ const defs = getCardDefs(), ids = [36, 37, 38, 39, 40].flatMap(n=>{ try{ return mapPoolIds(mapIdAt(n)); }catch(e){ return []; } }).filter(id=> defs[id]); return ids.length && ids.every(id=> !defs[id].locked) ? 1 : 0; }}); }
+// ---- the Wardrobe (Profile -> 🎨 Wardrobe): category tabs, owned and locked items, tap to wear, the player card as the preview ----
+let cos2Tab = 'avatar', cos2DecorSlot = 'decor1', cos2Sel = null;
+function cos2OpenWardrobe(tab){
+  if(tab && COS2_CAT_TX[tab]) cos2Tab = tab;
+  let ov = document.getElementById('cos2Overlay');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'cos2Overlay'; ov.className = 'modal-overlay cos2-overlay'; document.body.appendChild(ov);
+    ov.addEventListener('click', cos2WardrobeClick); ov.addEventListener('change', cos2WardrobeChange);
+    ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); cos2CloseWardrobe(); } }); }
+  ov.hidden = false; cos2RenderWardrobe();
+  setTimeout(()=>{ const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){} t.focus({preventScroll: true}); } }, 30);
+}
+function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); }
+function cos2RenderWardrobe(){
+  const ov = document.getElementById('cos2Overlay'); if(!ov || ov.hidden) return;
+  const ctx = cos2Ctx(), c = COS.load(), av = loadAvatar(), cats = COS.catalogue.categories, keepX = (ov.querySelector('.cos2-tabs') || {}).scrollLeft || 0;
+  const tabs = COS2_CAT_ORDER.map(cat=>{ const items = cat === 'profile' ? [] : cats[cat].items, own = items.filter(it=> COS.isOwned(it.id, c)).length, nw = items.some(it=> COS.isNew(it.id, c)), on = cat === cos2Tab;
+    return `<button type="button" class="cos2-tab${on ? ' is-on' : ''}${nw ? ' has-new' : ''}" role="tab" aria-selected="${on}" data-cos2-tab="${cat}"><span aria-hidden="true">${cat === 'profile' ? '📇' : escapeHtml(cats[cat].glyph)}</span><b>${escapeHtml(TX(COS2_CAT_TX[cat]))}</b>${cat === 'profile' ? '' : `<small>${own}/${items.length}</small>`}</button>`; }).join('');
+  ov.innerHTML = `<div class="modal cos2-modal" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.cos2-wardrobe'))}">
+    <button type="button" class="modal-close-btn" data-cos2-close aria-label="${escapeAttr(_t('Close'))}">✕</button>
+    <h3 class="cos2-h">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</h3>
+    <div class="cos2-preview">${ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 60, cls: 'cos2-pcard'})}</div>
+    <div class="cos2-tabs" role="tablist">${tabs}</div>
+    <div class="cos2-body" role="tabpanel">${cos2Tab === 'profile' ? cos2ProfileTabHTML(ctx) : cos2GridHTML(cos2Tab, c, ctx)}</div></div>`;
+  const row = ov.querySelector('.cos2-tabs'); if(row){ row.scrollLeft = keepX; syncSubtabsFade(row); }
+  if(cos2Tab !== 'profile') COS.markSeen(cats[cos2Tab].items.map(it=> it.id));
+}
+function cos2GridHTML(cat, c, ctx){
+  const items = COS.catalogue.categories[cat].items, isDecor = cat === 'decor', worn = isDecor ? COS2_DECOR.map(s=> COS.worn(s, c)) : [COS.worn(COS2_SLOT_OF[cat] || cat, c)];
+  const slots = isDecor ? `<div class="cos2-slots">${COS2_DECOR.map((s, i)=>{ const open = COS.slotOpen(s, ctx), w = COS.item(COS.worn(s, c)), spec = (COS.slots().find(x=> x.id === s) || {}).unlock, on = s === cos2DecorSlot;
+      return `<button type="button" class="cos2-slot${on ? ' is-on' : ''}" data-cos2-slot="${s}" aria-pressed="${on}" ${open ? '' : 'disabled'}><span aria-hidden="true">${open ? (w ? escapeHtml(w.glyph) : '➕') : '🔒'}</span> ${escapeHtml(TX('ui.cos2-decor-n', {n: i + 1}))}${open ? '' : ` <small>${escapeHtml(cos2HintText(spec))}</small>`}</button>`; }).join('')}</div>` : '';
+  const note = COS2_DRAWN.has(cat) ? '' : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-later'))}</p>`;
+  const tiles = items.map(it=>{ const own = COS.isOwned(it.id, c), on = worn.includes(it.id), nw = COS.isNew(it.id, c);
+    return `<button type="button" class="cos2-tile${own ? '' : ' is-locked'}${on ? ' is-on' : ''}${nw ? ' is-new' : ''}${it.id === cos2Sel ? ' is-sel' : ''}" data-cos-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" aria-pressed="${on}">
+      <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
+  const sel = cos2Sel ? COS.item(cos2Sel) : null;
+  const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
+  return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}`;
+}
+function cos2ProfileTabHTML(ctx){
+  const prof = COS.profile(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), PU = COS.catalogue.profileUnlocks;
+  const claimed = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)), shownB = prof.badges.filter(id=> myClaimedAchievements.has(id)).length;
+  const badges = claimed.length ? claimed.map(d=>{ const on = prof.badges.includes(d.id);
+    return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-badge="${escapeAttr(d.id)}" aria-pressed="${on}" ${!on && shownB >= nB ? 'disabled' : ''}><span aria-hidden="true">${escapeHtml(d.icon || '🏅')}</span> ${escapeHtml(d.title)}</button>`; }).join('') : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-badges-none'))}</p>`;
+  const openIds = PU.stats.filter(s=> COS.unlocked(s.unlock, ctx)).map(s=> s.id), shownL = prof.statLines.filter(id=> openIds.includes(id)).length;
+  const stats = PU.stats.map(s=>{ const open = openIds.includes(s.id), on = open && prof.statLines.includes(s.id);
+    return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-stat="${s.id}" aria-pressed="${on}" ${!open || (!on && shownL >= nL) ? 'disabled' : ''}>${open ? '' : '🔒 '}${escapeHtml(TX(COS2_STAT_TX[s.id]))}${open ? '' : ` <small>${escapeHtml(cos2HintText(s.unlock))}</small>`}</button>`; }).join('');
+  const collOpen = COS.collectionLevelOpen(ctx), scSpec = ((COS.catalogue.proposedSlots || [])[0] || {}).unlock, scOpen = COS.unlocked(scSpec, ctx), defs = getCardDefs();
+  const owned = Object.keys(defs).filter(id=> defs[id] && !defs[id].test && !defs[id].locked && defs[id].name).sort((a, b)=> defs[a].name.localeCompare(defs[b].name));
+  return `<h4 class="cos2-sub">${escapeHtml(TX('ui.cos2-badges'))} <small>${Math.min(shownB, nB)}/${nB}</small></h4><div class="cos2-picks">${badges}</div>
+    <h4 class="cos2-sub">${escapeHtml(TX('ui.cos2-stat-lines'))} <small>${Math.min(shownL, nL)}/${nL}</small></h4><div class="cos2-picks">${stats}</div>
+    <p class="cos2-note">${escapeHtml(TX('ui.cos2-since', {date: new Date(COS.stats().since).toLocaleDateString()}))}</p>
+    <label class="cos2-check"><input type="checkbox" data-cos2-coll ${prof.showCollectionLevel ? 'checked' : ''} ${collOpen ? '' : 'disabled'}> ${escapeHtml(TX('ui.cos2-show-coll'))}${collOpen ? '' : ` <small>🔒 ${escapeHtml(cos2HintText(PU.collectionLevel.unlock))}</small>`}</label>
+    <label class="cos2-check">${escapeHtml(TX('ui.cos2-showcase'))} <select data-cos2-showcase ${scOpen ? '' : 'disabled'}><option value="">${escapeHtml(TX('ui.cos2-none'))}</option>${owned.map(id=> `<option value="${escapeAttr(id)}"${prof.showcaseCard === id ? ' selected' : ''}>${escapeHtml(defs[id].name)}</option>`).join('')}</select>${scOpen ? '' : ` <small>🔒 ${escapeHtml(cos2HintText(scSpec))}</small>`}</label>`;
+}
+function cos2WardrobeClick(e){
+  const ov = document.getElementById('cos2Overlay'); if(e.target === ov){ cos2CloseWardrobe(); return; }
+  const b = e.target.closest('button'); if(!b || b.disabled) return;
+  if(b.hasAttribute('data-cos2-close')){ cos2CloseWardrobe(); return; }
+  if(b.hasAttribute('data-cos2-editor')){ cos2CloseWardrobe(); openCharacterEditor(); return; }
+  if(b.dataset.cos2Tab){ cos2Tab = b.dataset.cos2Tab; cos2Sel = null; cos2RenderWardrobe(); const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'nearest'}); }catch(e){} t.focus({preventScroll: true}); } return; }
+  if(b.dataset.cos2Slot){ cos2DecorSlot = b.dataset.cos2Slot; cos2RenderWardrobe(); return; }
+  if(b.dataset.cos2Badge || b.dataset.cos2Stat){ const prof = COS.profile(), k = b.dataset.cos2Badge ? 'badges' : 'statLines', id = b.dataset.cos2Badge || b.dataset.cos2Stat;
+    COS.setProfile({[k]: prof[k].includes(id) ? prof[k].filter(x=> x !== id) : prof[k].concat(id)}); try{ livePushProgress(false); }catch(e){} cos2RenderWardrobe(); return; }
+  const id = b.dataset.cosId; if(!id) return;
+  const it = COS.item(id); cos2Sel = id;
+  if(it && COS.isOwned(id)){ const slot = it.category === 'decor' ? cos2DecorSlot : (COS2_SLOT_OF[it.category] || it.category), canOff = it.category === 'decor' || it.category === 'pet';
+    if(canOff && COS.worn(slot) === id) COS.wear(slot, null); else COS.wear(slot, id);
+    cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
+  cos2RenderWardrobe();
+  const t = ov.querySelector(`.cos2-tile[data-cos-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true});
+}
+function cos2WardrobeChange(e){
+  const el = e.target;
+  if(el.matches('[data-cos2-coll]')) COS.setProfile({showCollectionLevel: !!el.checked});
+  else if(el.matches('[data-cos2-showcase]')) COS.setProfile({showcaseCard: el.value || null});
+  else return;
+  try{ livePushProgress(false); }catch(err){}
+}
+// PERSONAL2:END
 /* ---- VS screen (2026-10-03, per explicit request: "When a player goes with Async Arena and vs PC,
    there will be a VS screen, with the enemy player's name and their deck's name (+ yours)."). ---- */
 const VS_OPPONENT_NAMES = ['Thistle Tess','Mossback Mo','Pip Underbough','Captain Reedwhistle','Old Burr','Sable Quill','Juniper Fen','Bramble Raider','Hazel Thornwick','Wren Puddlefoot'];
@@ -65378,7 +65649,7 @@ setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500)
 function profileHeroHTML(){
   const av = loadAvatar(), L = playerLevelInfo(), rank = rankForRating(myRating);
   const name = myProfile ? myProfile.name : 'Guest';
-  return `<section class="pf-hero" ${ui16LookAttrs(av) /* UI16 (2026-11-02, note 1): the header is your player card: its background, border and font */}>
+  return `<section class="pf-hero" ${ui16LookAttrs(av) /* UI16 (2026-11-02, note 1): the header is your player card: its background, border and font */}>${cos2DecoHTML(av) /* 2026-12-02 (package PERSONAL2) */}
     <button type="button" class="pf-avatar-btn" id="pfAvatarBtn" title="${escapeAttr(TX('ui.ui16-edit-card'))}" aria-label="${escapeAttr(TX('ui.ui16-edit-card'))} (${escapeAttr(avatarTitleLabel(av))})">
       <span class="pf-title">${escapeHtml(avatarTitleLabel(av))}</span>
       <span class="pf-avatar">${avatarHTML(av, 104)}</span>
@@ -65393,6 +65664,7 @@ function profileHeroHTML(){
       <span class="conquest-rank-badge">${rank.label}</span>
       <small>Rating ${Math.round(myRating)}</small>
     </div>
+    ${cos2StripHTML() /* 2026-12-02 (package PERSONAL2): badges, collection level, stat lines, showcase card, the Wardrobe */}
   </section>`;
 }
 function profileTilesHTML(){
@@ -65628,6 +65900,7 @@ function renderProfile(){
   </div>`;
   wireMatchLogPanel(root);
   document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
+  root.querySelectorAll('[data-cos2-open]').forEach(b=> b.onclick = ()=> cos2OpenWardrobe(b.dataset.cos2Open)); // 2026-12-02 (package PERSONAL2)
   document.getElementById('pfAchvBtn').onclick = ()=> switchTab('achievements');
   { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; } // 2026-10-18 (package C)
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);

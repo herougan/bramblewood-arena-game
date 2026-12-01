@@ -15210,6 +15210,88 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 /* your co-op seat: your avatar beside your name */
 .ui16-seat .ui16-seat-av{position:absolute; right:8px; top:8px;}
 .ui16-seat .ui16-name{padding-right:34px;}
+/* PERSONAL2:BEGIN 2026-12-02 (package PERSONAL2): the new banners and borders (player-card art, like the UI16 looks above), Decor / Pet on the card, the profile strip, the Wardrobe, the pack reveal */
+[data-ui16-bg="clover-field"]{--ui16-bg:radial-gradient(ellipse 80% 90% at 20% 110%, rgba(120,220,120,.35), transparent 60%), linear-gradient(150deg, #2f5a2a, #16301a);}
+[data-ui16-bg="swamp-fog"]{--ui16-bg:radial-gradient(ellipse 100% 50% at 50% 100%, rgba(200,215,190,.32), transparent 70%), linear-gradient(170deg, #3d4a3a, #1f2a22 70%);}
+[data-ui16-bg="desert-mirage"]{--ui16-bg:radial-gradient(ellipse 90% 40% at 50% 80%, rgba(255,230,170,.35), transparent 70%), linear-gradient(175deg, #b07a40 0%, #6e421e 60%, #3e2412 100%);}
+[data-ui16-bg="highland-clouds"]{--ui16-bg:radial-gradient(ellipse 60% 35% at 25% 30%, rgba(255,255,255,.32), transparent 70%), radial-gradient(ellipse 50% 30% at 75% 55%, rgba(255,255,255,.22), transparent 70%), linear-gradient(170deg, #4d6f96, #24394f 70%);}
+[data-ui16-bg="crystal-cavern"]{--ui16-bg:radial-gradient(circle at 20% 80%, rgba(120,240,255,.4), transparent 35%), radial-gradient(circle at 80% 20%, rgba(190,120,255,.45), transparent 40%), linear-gradient(150deg, #2a1a48, #10102a);}
+[data-ui16-border="shell"]{--ui16-c1:#f6d9c4; --ui16-c2:#b98466; --ui16-glow:rgba(250,210,180,.35);}
+[data-ui16-border="reed"]{--ui16-c1:#c9b56a; --ui16-c2:#5f5226; --ui16-glow:rgba(200,180,100,.3);}
+[data-ui16-border="coral"]{--ui16-c1:#ff8a7a; --ui16-c2:#a8403a; --ui16-glow:rgba(255,130,110,.4);}
+[data-ui16-border="sandstone"]{--ui16-c1:#e3b98a; --ui16-c2:#8a5a30; --ui16-glow:rgba(230,180,120,.35);}
+[data-ui16-border="ice"]{--ui16-c1:#d8f4ff; --ui16-c2:#5aa9cf; --ui16-glow:rgba(170,230,255,.45);}
+[data-ui16-border="feathered"]{--ui16-c1:#f2cf7a; --ui16-c2:#7a4a1c; --ui16-glow:rgba(240,200,110,.45);}
+[data-ui16-border="prismatic"]{--ui16-c1:#ff9ad5; --ui16-c2:#7ad7ff; --ui16-glow:rgba(200,160,255,.55);}
+.pf-hero, .ui16-pcard{position:relative;}
+.cos2-deco{position:absolute; z-index:1; font-size:24px; line-height:1; pointer-events:none; text-shadow:0 2px 3px rgba(0,0,0,.35);}
+.cos2-deco.is-d1{top:-13px; left:14px;} .cos2-deco.is-d2{top:-13px; right:14px;} .cos2-deco.is-d3{bottom:-13px; left:14px;}
+.cos2-deco.is-pet{bottom:-13px; right:16px; font-size:28px;} /* on the rim, clear of the name, title chip and badge row */
+:where(.cos2-deco.is-idle){animation:cos2Bob 6s ease-in-out infinite;}
+@keyframes cos2Bob{0%, 84%, 100%{translate:0 0;} 90%{translate:0 -5px;} 95%{translate:0 0;}}
+.cos2-strip{grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0;}
+.cos2-badges{display:inline-flex; flex-wrap:wrap; gap:4px;}
+.cos2-badge{display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.14); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); font-size:17px;}
+.cos2-chip{display:inline-flex; align-items:baseline; gap:6px; padding:5px 11px; border-radius:999px; background:rgba(0,0,0,.25); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); font-size:13px;}
+.cos2-chip small{opacity:.8; font-size:11.5px;} .cos2-chip b{font-weight:900;}
+.cos2-show{display:inline-block; width:58px; height:84px; overflow:hidden; border-radius:8px; flex:none;}
+.cos2-show > *{zoom:.36; pointer-events:none;}
+.cos2-wardrobe-btn{margin-left:auto; min-height:44px; position:relative;}
+.cos2-wardrobe-btn.has-new::after, .cos2-tab.has-new::after, .cos2-tile.is-new::after{content:''; position:absolute; top:4px; right:4px; width:9px; height:9px; border-radius:50%; background:var(--attack); box-shadow:0 0 0 2px var(--surface);}
+.cos2-overlay .cos2-modal{position:relative; width:min(780px, 96vw); max-height:calc(100dvh - 40px); overflow:auto; padding:16px 16px 20px; background:var(--surface); color:var(--ink); border-radius:18px;}
+.cos2-modal .modal-close-btn{position:absolute; top:10px; right:10px; z-index:3;}
+.cos2-h{margin:0 44px 10px 0; font:900 22px 'Baloo 2', system-ui, sans-serif;}
+.cos2-preview{padding:10px 0 4px;} .cos2-preview .ui16-pcard{margin:0 0 12px;}
+.cos2-pcard .cos2-deco{font-size:18px; top:auto; bottom:auto;} .cos2-pcard .cos2-deco.is-d1, .cos2-pcard .cos2-deco.is-d2{top:-10px;} .cos2-pcard .cos2-deco.is-d3, .cos2-pcard .cos2-deco.is-pet{bottom:-10px;} .cos2-pcard .cos2-deco.is-pet{font-size:22px;}
+.cos2-tabs{display:flex; gap:6px; overflow-x:auto; padding:4px; border-radius:999px; background:var(--surface-2); scrollbar-width:none; position:sticky; top:-16px; z-index:2;}
+.cos2-tabs::-webkit-scrollbar{display:none;}
+.cos2-tabs.fade-r{-webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 34px), transparent);}
+.cos2-tabs.fade-l{-webkit-mask-image:linear-gradient(90deg, transparent, #000 34px); mask-image:linear-gradient(90deg, transparent, #000 34px);}
+.cos2-tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image:linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent);}
+.cos2-tab{flex:none; position:relative; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--ink-muted); font:700 13.5px 'Baloo 2', system-ui, sans-serif; cursor:pointer; white-space:nowrap;}
+.cos2-tab small{font:700 11px 'Nunito', system-ui, sans-serif; opacity:.75;}
+.cos2-tab.is-on{background:var(--accent); color:var(--accent-ink);}
+.cos2-body{padding-top:12px;}
+.cos2-note{margin:0 0 10px; font-size:12.5px; color:var(--ink-muted);}
+.cos2-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:10px;}
+.cos2-tile{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; padding:10px 6px 8px; border-radius:14px; border:2px solid color-mix(in srgb, var(--cos-r) 70%, transparent); background:var(--surface-2); color:var(--ink); font:700 12.5px/1.2 'Nunito', system-ui, sans-serif; text-align:center; cursor:pointer;}
+.cos2-glyph{display:flex; align-items:center; justify-content:center; flex:none; width:48px; height:48px; border-radius:50%; font-size:27px; background:color-mix(in srgb, var(--cos-r) 18%, var(--surface)); box-shadow:0 0 0 2px var(--cos-r);}
+.cos2-glyph .cos2-sw{width:36px; height:36px; border-radius:10px;}
+.cos2-glyph .tfx, .cos2-glyph .cos2-nfx{font:900 20px 'Baloo 2', system-ui, sans-serif;}
+.cos2-tile.is-locked{opacity:.6;} .cos2-tile.is-locked .cos2-glyph{filter:grayscale(1);}
+.cos2-tile.is-on{background:color-mix(in srgb, var(--accent) 16%, var(--surface-2)); border-color:var(--accent);}
+.cos2-on{position:absolute; top:5px; left:8px; font-weight:900; color:var(--accent-strong);}
+.cos2-hint{font-weight:600; font-size:11px; line-height:1.2; color:var(--ink-muted);}
+.cos2-tile:focus-visible, .cos2-tab:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
+.cos2-slots, .cos2-picks{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+.cos2-slot, .cos2-pick{min-height:44px; padding:6px 12px; border-radius:12px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:700 13px 'Nunito', system-ui, sans-serif; cursor:pointer;}
+.cos2-slot.is-on, .cos2-pick.is-on{outline:2px solid var(--accent); outline-offset:1px; background:color-mix(in srgb, var(--accent) 16%, var(--surface-2));}
+.cos2-slot[disabled], .cos2-pick[disabled]{opacity:.55; cursor:not-allowed;}
+.cos2-slot small, .cos2-pick small, .cos2-check small{font-weight:600; color:var(--ink-muted);}
+.cos2-sub{margin:6px 0 8px; font:800 15px 'Baloo 2', system-ui, sans-serif;} .cos2-sub small{color:var(--ink-muted); font-weight:700;}
+.cos2-check{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; font-weight:700;} .cos2-check select{min-height:44px; max-width:100%;}
+.cos2-detail{margin:12px 0 0;}
+.cos2-achv-chip{border:1px solid var(--cos-r);} .cos2-achv-chip .cos2-sw{width:14px; height:14px; vertical-align:-2px;}
+.cos2-reveal{align-items:center; z-index:9000;}
+.cos2-reveal-card{width:min(340px, 92vw); padding:20px; text-align:center; background:var(--surface); color:var(--ink); border-radius:20px; box-shadow:0 0 0 3px var(--cos-r), 0 20px 50px rgba(0,0,0,.45);}
+.cos2-reveal-kick{font:900 16px 'Baloo 2', system-ui, sans-serif; color:var(--ink-muted); margin-bottom:12px;}
+.cos2-reveal-item{display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:16px;}
+.cos2-reveal-glyph{display:flex; align-items:center; justify-content:center; width:96px; height:96px; border-radius:50%; font-size:54px; background:color-mix(in srgb, var(--cos-r) 20%, var(--surface-2)); box-shadow:0 0 0 3px var(--cos-r), 0 0 28px color-mix(in srgb, var(--cos-r) 60%, transparent);}
+.cos2-reveal-glyph .cos2-sw{width:66px; height:66px; border-radius:16px;}
+.cos2-reveal-item b{font:900 22px 'Baloo 2', system-ui, sans-serif;} .cos2-reveal-item small{color:var(--ink-muted); font-weight:700;}
+.cos2-reveal-btns{display:flex; gap:10px; justify-content:center;} .cos2-reveal-btns .btn{min-height:44px;}
+.cos2-reveal:not(.is-still) .cos2-reveal-glyph{animation:cos2Pop .7s cubic-bezier(.3,1.5,.5,1) both;}
+@keyframes cos2Pop{0%{scale:.3; rotate:-25deg; opacity:0;} 60%{scale:1.12; rotate:6deg; opacity:1;} 100%{scale:1; rotate:0deg;}}
+@media (hover:hover){ .cos2-tile:hover{translate:0 -1px;} }
+@media (prefers-reduced-motion: reduce){ .cos2-deco.is-idle, .cos2-reveal-glyph{animation:none !important;} }
+@media (max-width:560px){
+  .cos2-strip{justify-content:center;} .cos2-wardrobe-btn{margin-left:0;}
+  .cos2-overlay{padding:0;} .cos2-overlay .cos2-modal{width:100vw; max-height:100dvh; min-height:100dvh; border-radius:0; padding:12px;}
+  .cos2-grid{grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;}
+  .cos2-tab{flex-direction:column; gap:0; padding:3px 10px; font-size:12px; line-height:1.1;}
+  .cos2-tile{min-height:116px; font-size:12px;}
+}
+/* PERSONAL2:END */
 /* JJ20: the Devilry box: a black-grey-black gradient, and its diagrams (Ritual's shape) centred on their own line */
 .mech-wrap.mech-devilry{background:linear-gradient(180deg, #0c0b0c 0%, #3b3a3c 50%, #0c0b0c 100%); border-color:var(--devilry-border); color:#ece6e6;}
 .mech-wrap.mech-devilry li{background:rgba(255,255,255,.07) !important; color:#ece6e6 !important; border-color:rgba(255,255,255,.12) !important;}
@@ -51295,7 +51377,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b95fe7c37a", "es": "assets/lang/es.js?v=e2dd377e7d", "fr": "assets/lang/fr.js?v=b2f47bee4c", "id": "assets/lang/id.js?v=07730c4594", "it": "assets/lang/it.js?v=8b994d478c", "ja": "assets/lang/ja.js?v=1936d8582b", "ko": "assets/lang/ko.js?v=4cd78285e7", "pt": "assets/lang/pt.js?v=f308230887", "ta": "assets/lang/ta.js?v=6efb717592", "tl": "assets/lang/tl.js?v=5d258de1d0", "zh-Hans": "assets/lang/zh-Hans.js?v=52ee43980c", "zh-Hant": "assets/lang/zh-Hant.js?v=0e6652ae3c"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6b882e2956", "es": "assets/lang/es.js?v=35498cc1ad", "fr": "assets/lang/fr.js?v=ad135c8f38", "id": "assets/lang/id.js?v=58b520b414", "it": "assets/lang/it.js?v=c38926a2df", "ja": "assets/lang/ja.js?v=5f451e5eb4", "ko": "assets/lang/ko.js?v=431ad2bf96", "pt": "assets/lang/pt.js?v=e83fa8ae04", "ta": "assets/lang/ta.js?v=18299ffa3b", "tl": "assets/lang/tl.js?v=f2e3d8f85a", "zh-Hans": "assets/lang/zh-Hans.js?v=63b3f77f9c", "zh-Hant": "assets/lang/zh-Hant.js?v=9c1f327b99"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -55449,7 +55531,74 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.f3-log-icefall": "🧊 Icefall! Ice comes down on three columns.",
   "ui.f3-log-icefall-hit": "🧊 {name} takes {n} from the falling ice.",
   "ui.sklead1-tag": "Skirmish Leader",
-  "ui.sklead1-tip": "Leads this skirmish, though not a natural leader."
+  "ui.sklead1-tip": "Leads this skirmish, though not a natural leader.",
+  "ui.cos2-wardrobe": "Wardrobe",
+  "ui.cos2-cat-profile": "Profile",
+  "ui.cos2-cat-card-skin": "Skins",
+  "ui.cos2-cat-foil": "Foils",
+  "ui.cos2-cat-arrival": "Arrivals",
+  "ui.cos2-cat-farewell": "Farewells",
+  "ui.cos2-cat-card-back": "Card backs",
+  "ui.cos2-cat-board-frame": "Board frames",
+  "ui.cos2-cat-battlefield": "Battlefields",
+  "ui.cos2-cat-bramble-look": "Bramble looks",
+  "ui.cos2-cat-lane-pip": "Lane pips",
+  "ui.cos2-cat-trigger-plate": "Pip plates",
+  "ui.cos2-cat-tribe-flourish": "Flourishes",
+  "ui.cos2-cat-avatar": "Avatars",
+  "ui.cos2-cat-title": "Titles",
+  "ui.cos2-cat-name-effect": "Name effects",
+  "ui.cos2-cat-banner": "Banners",
+  "ui.cos2-cat-border": "Borders",
+  "ui.cos2-cat-emote": "Emotes",
+  "ui.cos2-cat-map-marker": "Map markers",
+  "ui.cos2-cat-trail": "Trails",
+  "ui.cos2-cat-victory-sting": "Victory stings",
+  "ui.cos2-cat-codex-cover": "Codex covers",
+  "ui.cos2-cat-decor": "Decor",
+  "ui.cos2-cat-pet": "Pets",
+  "ui.cos2-decor-n": "Decor {n}",
+  "ui.cos2-later": "Shows in play from a later update.",
+  "ui.cos2-badges": "Badges",
+  "ui.cos2-badges-none": "Claim achievements to earn badges.",
+  "ui.cos2-stat-lines": "Stat lines",
+  "ui.cos2-show-coll": "Show collection level",
+  "ui.cos2-showcase": "Showcase card",
+  "ui.cos2-none": "None",
+  "ui.cos2-since": "Counted since {date}",
+  "ui.cos2-pack": "Cosmetic Pack",
+  "ui.cos2-drop": "Lucky find!",
+  "ui.cos2-wear-it": "Wear it",
+  "ui.cos2-toast-new": "🎨 New in your Wardrobe: {name}",
+  "ui.cos2-toast-new-n": "🎨 {n} new items in your Wardrobe",
+  "ui.cos2-toast-catchup": "🎁 Your Wardrobe is open: {n} items from your progress so far.",
+  "ui.cos2-stat-wins": "Wins",
+  "ui.cos2-stat-highestMap": "Highest map",
+  "ui.cos2-stat-favouriteCard": "Favourite card",
+  "ui.cos2-stat-damageDone": "Damage done",
+  "ui.cos2-stat-damageTaken": "Damage taken",
+  "ui.cos2-stat-arenaRating": "Arena rating",
+  "ui.cos2-stat-bestStreak": "Best win streak",
+  "ui.cos2-stat-favouriteTribe": "Favourite tribe",
+  "ui.cos2-stat-biggestHit": "Biggest hit",
+  "ui.cos2-stat-flawlessWins": "Flawless wins",
+  "ui.cos2-hint-map": "Clear Map {n}",
+  "ui.cos2-hint-boss": "Beat the Map {n} boss",
+  "ui.cos2-hint-skirmish": "Win a Map {n} skirmish",
+  "ui.cos2-hint-ach": "Achievement: {name}",
+  "ui.cos2-hint-pack": "Cosmetic Pack, Map {n}+",
+  "ui.cos2-hint-level": "Player Level {n}",
+  "ui.cos2-hint-rank": "Reach {rank} rank",
+  "ui.cos2-hint-later": "Coming in a later update",
+  "ui.cos2-ach-tide": "Tide Pooler",
+  "ui.cos2-ach-tide-d": "Win 3 fights on {map}.",
+  "ui.cos2-ach-night": "Night Shift",
+  "ui.cos2-ach-sun": "Sunwalker",
+  "ui.cos2-ach-sun-d": "Clear Map {n} without losing a fight there.",
+  "ui.cos2-ach-dune": "Dune Friend",
+  "ui.cos2-ach-canopy": "Canopy Collector",
+  "ui.cos2-ach-canopy-d": "Own every card from Maps {a}-{b}.",
+  "ui.cos2-worn": "Worn"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
@@ -55760,6 +55909,200 @@ const api = {SKILLS, SEEDS_PER_DAMAGE, SEED_WEEK_CAP, byId, normaliseLevels, nex
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodGuild = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
+
+var __COSMETICS__ = {"version":1,"_about":"2026-12-02 (package PERSONAL2): the cosmetics catalogue, built from docs/design/personal1-2026-12-02.json by tools/personal2_build_cosmetics_2026_12_02.py. Earned only: no price, no dismantling. glyph = placeholder until the art exists (artTodo).","rarityOrder":["common","uncommon","rare","veryrare","superrare","epic","heroic","unique"],"rarityIntroMap":{"common":0,"uncommon":0,"rare":5,"veryrare":10,"superrare":20,"epic":22,"heroic":25,"unique":30},"sourceKinds":{"default":"Everyone","mapClear":"Map first clear","bossFirst":"Boss first clear","skirmish":"Skirmish first clear","achievement":"Achievement","arena":"Arena placing","faction":"Faction track","milestone":"Card / tribe milestone","level":"Level track","pack":"Cosmetic pack / skirmish drop"},"slots":[{"id":"avatar","label":"Avatar","category":"avatar","unlock":{"kind":"start"}},{"id":"title","label":"Title","category":"title","unlock":{"kind":"start"}},{"id":"nameEffect","label":"Name effect","category":"name-effect","unlock":{"kind":"start"}},{"id":"banner","label":"Banner","category":"banner","unlock":{"kind":"start"}},{"id":"border","label":"Border","category":"border","unlock":{"kind":"start"}},{"id":"decor1","label":"Decor 1 (top left)","category":"decor","unlock":{"kind":"start"}},{"id":"decor2","label":"Decor 2 (top right)","category":"decor","unlock":{"kind":"mapClear","map":10}},{"id":"decor3","label":"Decor 3 (bottom left)","category":"decor","unlock":{"kind":"mapClear","map":20}},{"id":"pet1","label":"Pet 1 (bottom right, on the border)","category":"pet","unlock":{"kind":"start"}}],"proposedSlots":[{"id":"showcase","label":"Showcase card","category":null,"pick":"an owned card, drawn with its worn skin and foil","unlock":{"kind":"mapClear","map":3},"note":"no catalogue items; PERSONAL4 may build it"}],"slotRules":{"decorSharedPool":true,"sameDecorTwice":false,"petNaturalAnimalsUntilMap":40,"petAnimation":"2-frame sprite or CSS bob, one idle every 4-8 s, still under reduced motion and Effects Low","maxAnimatedOnProfile":4,"safeZones":"no decor over the name, title chip or badge row (390 px phone)"},"badgeSlots":[{"slots":1,"unlock":{"kind":"start"}},{"slots":2,"unlock":{"kind":"mapClear","map":3}},{"slots":3,"unlock":{"kind":"mapClear","map":6}},{"slots":4,"unlock":{"kind":"mapClear","map":10}},{"slots":5,"unlock":{"kind":"mapClear","map":15}},{"slots":6,"unlock":{"kind":"mapClear","map":20}},{"slots":7,"unlock":{"kind":"mapClear","map":30}},{"slots":8,"unlock":{"kind":"achievement","achievement":"Complete the Codex (own 200 cards)","id":"collector_200"}}],"profileUnlocks":{"collectionLevel":{"unlock":{"kind":"mapClear","map":7},"note":"the Codex pickup map; shows the CODEX3 collection level and a small bar"},"statLineSlots":[{"lines":1,"unlock":{"kind":"mapClear","map":2}},{"lines":2,"unlock":{"kind":"mapClear","map":8}},{"lines":3,"unlock":{"kind":"mapClear","map":15}},{"lines":4,"unlock":{"kind":"mapClear","map":25}}],"stats":[{"id":"wins","label":"Wins","unlock":{"kind":"mapClear","map":2},"counter":"wins","retroactive":true},{"id":"highestMap","label":"Highest map","unlock":{"kind":"mapClear","map":2},"counter":"derived from cleared maps","retroactive":true},{"id":"favouriteCard","label":"Favourite card","unlock":{"kind":"mapClear","map":5},"counter":"cardUse","retroactive":false},{"id":"damageDone","label":"Damage done","unlock":{"kind":"mapClear","map":8},"counter":"damageDone","retroactive":false},{"id":"damageTaken","label":"Damage taken","unlock":{"kind":"mapClear","map":8},"counter":"damageTaken","retroactive":false},{"id":"arenaRating","label":"Arena rating","unlock":{"kind":"arena","detail":"reach Sapling rank (Map 10)","rank":"sapling","map":10},"counter":"existing rating","retroactive":true},{"id":"bestStreak","label":"Best win streak","unlock":{"kind":"achievement","achievement":"Hot Streak (win 5 in a row)","id":"streak_5"},"counter":"bestStreak","retroactive":false},{"id":"favouriteTribe","label":"Favourite tribe","unlock":{"kind":"mapClear","map":15},"counter":"tribeWins","retroactive":false},{"id":"biggestHit","label":"Biggest hit","unlock":{"kind":"mapClear","map":18},"counter":"biggestHit","retroactive":false},{"id":"flawlessWins","label":"Flawless wins (bramble untouched)","unlock":{"kind":"mapClear","map":20},"counter":"flawlessWins","retroactive":false}],"countedIn":"road, skirmish, PvP, Arena, Async; not Practice or Sandbox","privacy":"each shown line is the player's pick; rivals see only picked lines; default picks: Wins, Highest map"},"categories":{"card-skin":{"group":"cards","title":"Card skins (S1-S3, one card each)","glyph":"🃏","legacyField":null,"items":[{"id":"card-skin:house-cat-hearth-glow","name":"House Cat: Hearth Glow","rarity":"common","source":{"kind":"mapClear","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"warm still glow rim","exists":"","tier":"S1","glyph":"🃏"},{"id":"card-skin:hedgehog-scout-dew-sparkle","name":"Hedgehog Scout: Dew Sparkle","rarity":"uncommon","source":{"kind":"skirmish","detail":"the fight that pays Hedgehog Scout"},"map":1,"mapName":"Thistlewood","era":"0-20","look":"still dew glints on the quills","exists":"","tier":"S1","glyph":"🃏"},{"id":"card-skin:peregrine-stooper-stoop-lines","name":"Peregrine Stooper: Stoop Lines","rarity":"uncommon","source":{"kind":"bossFirst","detail":""},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"speed lines drawn once","exists":"","tier":"S1","glyph":"🃏"},{"id":"card-skin:old-snapjaw-swamp-mist","name":"Old Snapjaw: Swamp Mist","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":7,"mapName":"Gatorback Swamp","era":"0-20","look":"low mist drifts across the card","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:barn-owl-moonlit-hush","name":"Barn Owl: Moonlit Hush","rarity":"rare","source":{"kind":"skirmish","detail":"the fight that pays Barn Owl"},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"a moon glow breathes behind the owl","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:reef-admiral-current","name":"Reef Admiral: Current","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"bubbles and light rays slide past","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:quicksand-queen-sandfall","name":"Quicksand Queen: Sandfall","rarity":"superrare","source":{"kind":"bossFirst","detail":"act 1 finale"},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"sand pours down the frame; own death look (sinks)","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:wolfsbane-alpha-howling-moon","name":"Wolfsbane Alpha: Howling Moon","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"a pale moon rises and sets behind the wolf","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:golden-eagle-sky-sovereign","name":"Golden Eagle: Sky Sovereign","rarity":"heroic","source":{"kind":"bossFirst","detail":"the ART18 eagle; SKINS1-4"},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"8-frame wingbeat + moving speed lines (ART18 frames, not made yet)","exists":"","tier":"S3","glyph":"🃏"},{"id":"card-skin:thunder-lizard-storm-scales","name":"Thunder Lizard: Storm Scales","rarity":"epic","source":{"kind":"skirmish","detail":"the fight that pays Thunder Lizard"},"map":31,"mapName":"Eye of the Volcano","era":"21-40","look":"faint lightning runs along the scales","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:snow-leopard-whiteout","name":"Snow Leopard: Whiteout","rarity":"heroic","source":{"kind":"milestone","detail":"win 25 fights with it in your deck"},"map":26,"mapName":"The Aerie Vault","era":"21-40","look":"snow streaks drift across","exists":"","tier":"S2","glyph":"🃏"},{"id":"card-skin:the-bushmaster-jungle-shadow","name":"The Bushmaster: Jungle Shadow","rarity":"unique","source":{"kind":"bossFirst","detail":"after the eagle is measured (SKINS1-4)"},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"frame loop: tongue flick, leaves sway","exists":"","tier":"S3","glyph":"🃏"}]},"foil":{"group":"cards","title":"Foil finishes (any foil copy, or any copy at Level 5+)","glyph":"✨","legacyField":null,"items":[{"id":"foil:pearl","name":"Pearl","rarity":"common","source":{"kind":"default","detail":"the foil look of Rare-Super Rare cards today"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"pale pearl sheen","exists":"holo-pearl","glyph":"✨"},{"id":"foil:rainbow","name":"Rainbow","rarity":"common","source":{"kind":"default","detail":"the foil look of Epic and up today"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"rainbow sweep","exists":"holo-rainbow","glyph":"✨"},{"id":"foil:sakura","name":"Sakura","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"pink petals in the sheen","exists":"holo-sakura","glyph":"✨"},{"id":"foil:cards-of-old","name":"Cards of Old","rarity":"uncommon","source":{"kind":"achievement","detail":"Card Collector (own 50 cards)","achievement":"collector_50"},"map":3,"mapName":"The Long Grass","era":"0-20","look":"aged print, soft grain","exists":"holo-old","glyph":"✨"},{"id":"foil:prism","name":"Prism","rarity":"rare","source":{"kind":"achievement","detail":"Hot Streak (win 5 in a row)","achievement":"streak_5"},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"rainbow follows the pointer / tilt","exists":"holo-prism","glyph":"✨"},{"id":"foil:etched","name":"Etched","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":10,"mapName":"The Briar Maze","era":"0-20","look":"engraved line pattern","exists":"holo-etched","glyph":"✨"},{"id":"foil:frostglass","name":"Frostglass","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":16,"mapName":"The Sunken Depths","era":"0-20","look":"cracked-ice grain, snow flecks","exists":"holo-ice","glyph":"✨"},{"id":"foil:ember","name":"Ember","rarity":"superrare","source":{"kind":"achievement","detail":"clear Map 20 with no lost fight there","achievement":null},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"embers rise along the edge (skinAura ember)","exists":"skinAura ember","glyph":"✨"},{"id":"foil:aurora","name":"Aurora","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"slow green-violet curtains","exists":"holo-aurora","glyph":"✨"},{"id":"foil:molten-gold","name":"Molten Gold","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"liquid gold ripples","exists":"holo-molten","glyph":"✨"},{"id":"foil:gilt","name":"Gilt","rarity":"superrare","source":{"kind":"milestone","detail":"your first card at Level 7"},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"gold border, warm glow","exists":"holo-gold","glyph":"✨"},{"id":"foil:galaxy-moonlit","name":"Galaxy","rarity":"unique","source":{"kind":"achievement","detail":"Easter-egg chase: find 3 Easter eggs","achievement":null},"map":33,"mapName":"Caves & Alcoves","era":"21-40","look":"dark vignette, a slow star swirl","exists":"holo-galaxy","glyph":"✨"}]},"arrival":{"group":"cards","title":"Arrival (your units' play animation)","glyph":"💫","legacyField":null,"items":[{"id":"arrival:plain-drop","name":"Plain Drop","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"the card flies in (today)","exists":"exists","glyph":"💫"},{"id":"arrival:leaf-swirl","name":"Leaf Swirl","rarity":"common","source":{"kind":"pack","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"4 leaves circle the tile once","exists":"","naturalMap":1,"glyph":"💫"},{"id":"arrival:dust-puff","name":"Dust Puff","rarity":"uncommon","source":{"kind":"achievement","detail":"Into the Wilds (clear 5 fights)","achievement":"conquest_5"},"map":2,"mapName":"Clovermead","era":"0-20","look":"a small dust ring at the feet","exists":"","glyph":"💫"},{"id":"arrival:puddle-splash","name":"Puddle Splash","rarity":"uncommon","source":{"kind":"skirmish","detail":"a Pebble Beach fight"},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"ripple ring + 3 droplets","exists":"","glyph":"💫"},{"id":"arrival:feather-drift","name":"Feather Drift","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"3 feathers float down","exists":"","glyph":"💫"},{"id":"arrival:firefly-ring","name":"Firefly Ring","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"6 fireflies blink around the tile","exists":"","glyph":"💫"},{"id":"arrival:bubble-rise","name":"Bubble Rise","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"bubbles rise behind the card","exists":"","glyph":"💫"},{"id":"arrival:sandburst","name":"Sandburst","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":19,"mapName":"The Glass Dunes","era":"0-20","look":"a sand plume rises and settles","exists":"","glyph":"💫"},{"id":"arrival:snow-flurry","name":"Snow Flurry","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"a short flurry around the tile","exists":"","glyph":"💫"},{"id":"arrival:ember-rise","name":"Ember Rise","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":29,"mapName":"Ashen Spurn","era":"21-40","look":"embers lift off the floor","exists":"","glyph":"💫"},{"id":"arrival:crystal-chime","name":"Crystal Chime","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":34,"mapName":"The Glimmer Depths","era":"21-40","look":"crystal shards ring and fade","exists":"","glyph":"💫"}]},"farewell":{"group":"cards","title":"Farewell (your units' death animation)","glyph":"🍂","legacyField":null,"items":[{"id":"farewell:fade","name":"Fade","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"the card fades (today)","exists":"exists","glyph":"🍂"},{"id":"farewell:petal-scatter","name":"Petal Scatter","rarity":"common","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"petals blow away","exists":"","glyph":"🍂"},{"id":"farewell:leaf-fall","name":"Leaf Fall","rarity":"uncommon","source":{"kind":"achievement","detail":"First Victory","achievement":"first_win"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"the card drops as leaves","exists":"","glyph":"🍂"},{"id":"farewell:feather-puff","name":"Feather Puff","rarity":"uncommon","source":{"kind":"skirmish","detail":"a Gannet Cliffs fight"},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"a puff of feathers","exists":"","glyph":"🍂"},{"id":"farewell:mud-sink","name":"Mud Sink","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":7,"mapName":"Gatorback Swamp","era":"0-20","look":"sinks into a mud ring","exists":"","glyph":"🍂"},{"id":"farewell:spore-puff","name":"Spore Puff","rarity":"rare","source":{"kind":"skirmish","detail":"a Morel Hollow fight"},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"a soft spore cloud","exists":"","glyph":"🍂"},{"id":"farewell:ink-cloud","name":"Ink Cloud","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":14,"mapName":"Sunken Hollow","era":"0-20","look":"a dark ink cloud blooms and clears","exists":"","glyph":"🍂"},{"id":"farewell:frost-shatter","name":"Frost Shatter","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"frosts over, cracks, melts","exists":"","glyph":"🍂"},{"id":"farewell:ash-drift","name":"Ash Drift","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"crumbles into drifting ash","exists":"","glyph":"🍂"},{"id":"farewell:glow-moss-motes","name":"Glow-moss Motes","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":38,"mapName":"Deep Jungle 2","era":"21-40","look":"breaks into blue glowing motes","exists":"","glyph":"🍂"}]},"card-back":{"group":"cards","title":"Card backs","glyph":"🎴","legacyField":null,"items":[{"id":"card-back:acorn-weave","name":"Acorn Weave","rarity":"common","source":{"kind":"default","detail":"today's unit back"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"acorn mark on green weave","exists":"art/backings/unit.png","glyph":"🎴"},{"id":"card-back:clover-patch","name":"Clover Patch","rarity":"common","source":{"kind":"pack","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"four-leaf clover on a meadow weave","exists":"","naturalMap":2,"glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:driftwood","name":"Driftwood","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"pale driftwood planks, a shell","exists":"","naturalMap":4,"glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:feather-quilt","name":"Feather Quilt","rarity":"uncommon","source":{"kind":"skirmish","detail":"a Gannet Cliffs fight"},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"overlapping gull feathers","exists":"","glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:bramble-knot","name":"Bramble Knot","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"a knotted bramble ring with berries","exists":"","glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:faction-crest-otters-hummingbirds","name":"Faction Crest","rarity":"rare","source":{"kind":"faction","detail":"your side's track, Map 14 band end"},"map":14,"mapName":"Sunken Hollow","era":"0-20","look":"your faction's crest on its colours","exists":"","glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:coral-lace","name":"Coral Lace","rarity":"rare","source":{"kind":"pack","detail":""},"map":18,"mapName":"The Canopy","era":"0-20","look":"pink coral lace over deep blue","exists":"","naturalMap":16,"glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:pale-sun-seal","name":"Pale Sun Seal","rarity":"superrare","source":{"kind":"achievement","detail":"clear every side map of Maps 0-20","achievement":null},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"a sun disc over bleached sand, gold edge","exists":"","glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:aurora-pines","name":"Aurora Pines","rarity":"veryrare","source":{"kind":"pack","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"pine silhouettes under green aurora","exists":"","naturalMap":22,"glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:obsidian-seal","name":"Obsidian Seal","rarity":"heroic","source":{"kind":"bossFirst","detail":"the world boss"},"map":32,"mapName":"The Sundered Peak","era":"21-40","look":"black glass with a violet glow seal","exists":"","glyph":"🎴","artTodo":"PERSONAL6"},{"id":"card-back:starwood-crest","name":"Starwood Crest","rarity":"unique","source":{"kind":"arena","detail":"reach Starwood rank (Map 30 cleared)"},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"a silver tree under a starfield","exists":"","glyph":"🎴","artTodo":"PERSONAL6"}]},"board-frame":{"group":"board","title":"Board frames (ART19 materials)","glyph":"🖼️","legacyField":null,"items":[{"id":"board-frame:wood","name":"Wood","rarity":"common","source":{"kind":"mapClear","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"oak planks, iron nails","exists":"art/boardframes/wood.png","glyph":"🖼️"},{"id":"board-frame:brick","name":"Brick","rarity":"common","source":{"kind":"mapClear","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"red brick farm wall","exists":"art/boardframes/brick.png","glyph":"🖼️"},{"id":"board-frame:sandy-beach","name":"Sandy Beach","rarity":"common","source":{"kind":"mapClear","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"wet sand, shells, kelp","exists":"art/boardframes/sandy-beach.png","glyph":"🖼️"},{"id":"board-frame:feather","name":"Feather","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"brown and gold feathers","exists":"art/boardframes/feather.png","glyph":"🖼️"},{"id":"board-frame:thorn","name":"Thorn","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":10,"mapName":"The Briar Maze","era":"0-20","look":"brambles with red berries","exists":"art/boardframes/thorn.png","glyph":"🖼️"},{"id":"board-frame:coral","name":"Coral","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"pink and orange coral","exists":"art/boardframes/coral.png","glyph":"🖼️"},{"id":"board-frame:bone","name":"Bone","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"stacked pale bones","exists":"art/boardframes/bone.png","glyph":"🖼️"},{"id":"board-frame:pine-bark","name":"Pine Bark","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":21,"mapName":"The Pinewood Taiga","era":"21-40","look":"red-brown bark, needles","exists":"art/boardframes/pine-bark.png","glyph":"🖼️"},{"id":"board-frame:ice","name":"Ice","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"clear ice slabs","exists":"art/boardframes/ice.png","glyph":"🖼️"},{"id":"board-frame:obsidian","name":"Obsidian","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":31,"mapName":"Eye of the Volcano","era":"21-40","look":"black glass, purple sheen","exists":"art/boardframes/obsidian.png","glyph":"🖼️"},{"id":"board-frame:glow-moss","name":"Glow Moss","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":36,"mapName":"The Deep Dark","era":"21-40","look":"purple moss, blue glow dots","exists":"art/boardframes/glow-moss.png","glyph":"🖼️"},{"id":"board-frame:gold","name":"Gold","rarity":"unique","source":{"kind":"arena","detail":"1st place in an Arena 20 lobby (Map 30 cleared)"},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"hammered gold filigree","exists":"art/boardframes/gold.png","glyph":"🖼️"}]},"battlefield":{"group":"board","title":"Battlefields (ART19 floors)","glyph":"🏞️","legacyField":null,"items":[{"id":"battlefield:outskirts-meadow","name":"Outskirts Meadow","rarity":"common","source":{"kind":"mapClear","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"shot 1 of Map 0","exists":"art/battlefields/m1.png","glyph":"🏞️"},{"id":"battlefield:storm-clover","name":"Storm Clover","rarity":"uncommon","source":{"kind":"bossFirst","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"Clovermead shot 2","exists":"art/battlefields/mq-2.png","glyph":"🏞️"},{"id":"battlefield:rock-pool","name":"Rock Pool","rarity":"uncommon","source":{"kind":"bossFirst","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"Pebble Beach shot 2","exists":"art/battlefields/mb-2.png","glyph":"🏞️"},{"id":"battlefield:thorn-corridor","name":"Thorn Corridor","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":10,"mapName":"The Briar Maze","era":"0-20","look":"Briar Maze shot 2","exists":"art/battlefields/mh-2.png","glyph":"🏞️"},{"id":"battlefield:coral-shelf","name":"Coral Shelf","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"Coral Current shot 2","exists":"art/battlefields/m7-2.png","glyph":"🏞️"},{"id":"battlefield:glass-sand","name":"Glass Sand","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":19,"mapName":"The Glass Dunes","era":"0-20","look":"Glass Dunes shot 2","exists":"art/battlefields/md-2.png","glyph":"🏞️"},{"id":"battlefield:pale-desert-at-dusk","name":"Pale Desert at Dusk","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"new shot: dusk light over the bone flats","exists":"","glyph":"🏞️"},{"id":"battlefield:wolfsbane-snowfield","name":"Wolfsbane Snowfield","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"Wolfsbane shot 1","exists":"art/battlefields/m6.png","glyph":"🏞️"},{"id":"battlefield:eyrie-ledge","name":"Eyrie Ledge","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"Eyrie Heights shot 1","exists":"art/battlefields/m10.png","glyph":"🏞️"},{"id":"battlefield:eye-of-the-volcano","name":"Eye of the Volcano","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":31,"mapName":"Eye of the Volcano","era":"21-40","look":"lava-lit crater floor","exists":"art/battlefields/me.png","glyph":"🏞️"},{"id":"battlefield:the-deep-dark","name":"The Deep Dark","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":36,"mapName":"The Deep Dark","era":"21-40","look":"black water, faint glow","exists":"art/battlefields/mjd.png","glyph":"🏞️"},{"id":"battlefield:temple-steps","name":"Temple Steps","rarity":"unique","source":{"kind":"bossFirst","detail":""},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"overgrown temple steps (Deep Jungle 4)","exists":"art/battlefields/mj4.png","glyph":"🏞️"}]},"bramble-look":{"group":"board","title":"Bramble looks (dressing on your bramble)","glyph":"🌿","legacyField":null,"items":[{"id":"bramble-look:bare-bramble","name":"Bare Bramble","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"today's bramble","exists":"exists","glyph":"🌿"},{"id":"bramble-look:ivy-wrap","name":"Ivy Wrap","rarity":"common","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"ivy climbs the bramble","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:lantern-string","name":"Lantern String","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"a string of small lanterns","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:shell-garland","name":"Shell Garland","rarity":"uncommon","source":{"kind":"skirmish","detail":"a Pebble Beach fight"},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"shells hung on twine","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:lily-crown","name":"Lily Crown","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"lily flowers on top","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:mushroom-ring","name":"Mushroom Ring","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"a ring of caps at the base","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:kelp-banners","name":"Kelp Banners","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":13,"mapName":"The Kelp Mangroves","era":"0-20","look":"kelp streamers sway","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:faction-pennant-otters-hummingbirds","name":"Faction Pennant","rarity":"rare","source":{"kind":"faction","detail":"your side's track, Map 14 band end"},"map":14,"mapName":"Sunken Hollow","era":"0-20","look":"your faction's pennant","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:sunbleached","name":"Sunbleached","rarity":"superrare","source":{"kind":"achievement","detail":"win a Pale Desert fight with your bramble untouched","achievement":null},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"bone-white wood, desert flowers","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:frost-rimed","name":"Frost-rimed","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"frost on every branch, icicles","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:eagle-perch","name":"Eagle Perch","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":26,"mapName":"The Aerie Vault","era":"21-40","look":"a nest and a perched eagle on top","exists":"","glyph":"🌿","artTodo":"PERSONAL6"},{"id":"bramble-look:glowcap-grove","name":"Glowcap Grove","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":39,"mapName":"Deep Jungle 3","era":"21-40","look":"glowing blue caps and violet grass","exists":"","glyph":"🌿","artTodo":"PERSONAL6"}]},"lane-pip":{"group":"board","title":"Lane pips (empty-slot marks on your side)","glyph":"🔘","legacyField":null,"items":[{"id":"lane-pip:plain-dot","name":"Plain Dot","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"today's plain empty slot","exists":"exists","glyph":"🔘"},{"id":"lane-pip:acorn","name":"Acorn","rarity":"common","source":{"kind":"achievement","detail":"First Victory","achievement":"first_win"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"a small acorn","exists":"","glyph":"🔘"},{"id":"lane-pip:clover","name":"Clover","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"a clover leaf","exists":"","glyph":"🔘"},{"id":"lane-pip:paw-print","name":"Paw Print","rarity":"uncommon","source":{"kind":"skirmish","detail":"the fight that pays Border Collie"},"map":3,"mapName":"The Long Grass","era":"0-20","look":"a dog paw print","exists":"","glyph":"🔘"},{"id":"lane-pip:pebble","name":"Pebble","rarity":"common","source":{"kind":"mapClear","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"a round pebble","exists":"","glyph":"🔘"},{"id":"lane-pip:lily-pad","name":"Lily Pad","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"a lily pad","exists":"","glyph":"🔘"},{"id":"lane-pip:starfish","name":"Starfish","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"a starfish","exists":"","glyph":"🔘"},{"id":"lane-pip:sun-disc","name":"Sun Disc","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":17,"mapName":"Savanna Reaches","era":"0-20","look":"a small sun","exists":"","glyph":"🔘"},{"id":"lane-pip:snowflake","name":"Snowflake","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"a snowflake","exists":"","glyph":"🔘"},{"id":"lane-pip:ember","name":"Ember","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":29,"mapName":"Ashen Spurn","era":"21-40","look":"a glowing ember","exists":"","glyph":"🔘"},{"id":"lane-pip:crystal","name":"Crystal","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":34,"mapName":"The Glimmer Depths","era":"21-40","look":"a violet crystal","exists":"","glyph":"🔘"}]},"trigger-plate":{"group":"board","title":"Trigger-pip plates (the plate behind the trigger emoji)","glyph":"🔶","legacyField":null,"items":[{"id":"trigger-plate:round","name":"Round","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"today's round plate","exists":"exists","glyph":"🔶"},{"id":"trigger-plate:leaf","name":"Leaf","rarity":"common","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"leaf-shaped plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:shell","name":"Shell","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"scallop-shell plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:badge","name":"Badge","rarity":"uncommon","source":{"kind":"achievement","detail":"Campaign Cleared (fully clear a map)","achievement":"conquest_map"},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"heraldic badge plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:gem","name":"Gem","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":11,"mapName":"The Redwood Deep","era":"0-20","look":"cut-gem plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:bramble-ring","name":"Bramble Ring","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"thorny ring plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:sun","name":"Sun","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":18,"mapName":"The Canopy","era":"0-20","look":"sunburst plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:snow-crystal","name":"Snow Crystal","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"six-point crystal plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:feather","name":"Feather","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":27,"mapName":"The Quiet Summit","era":"21-40","look":"feather plate","exists":"","glyph":"🔶"},{"id":"trigger-plate:obsidian","name":"Obsidian","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":32,"mapName":"The Sundered Peak","era":"21-40","look":"black glass plate, violet rim","exists":"","glyph":"🔶"}]},"tribe-flourish":{"group":"units","title":"Tribe flourishes (3+ of a tribe on your side)","glyph":"🎊","legacyField":null,"items":[{"id":"tribe-flourish:hummingbird-murmuration","name":"Hummingbird Murmuration","rarity":"uncommon","source":{"kind":"faction","detail":"Hummingbird track, first band"},"map":1,"mapName":"Thistlewood","era":"0-20","look":"6 glints swirl round the group (SKINS1)","exists":"","glyph":"🎊"},{"id":"tribe-flourish:otter-ripples","name":"Otter Ripples","rarity":"uncommon","source":{"kind":"faction","detail":"Otter track, first band"},"map":1,"mapName":"Thistlewood","era":"0-20","look":"ripple rings under each otter (SKINS1)","exists":"","glyph":"🎊"},{"id":"tribe-flourish:frog-lily-pads","name":"Frog Lily Pads","rarity":"rare","source":{"kind":"milestone","detail":"win with 3 frogs on your side"},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"lily pads under the row","exists":"","glyph":"🎊"},{"id":"tribe-flourish:ant-march","name":"Ant March","rarity":"common","source":{"kind":"milestone","detail":"win with 3 ants on your side"},"map":7,"mapName":"Gatorback Swamp","era":"0-20","look":"dots march tile to tile","exists":"","glyph":"🎊"},{"id":"tribe-flourish:bee-hex-glow","name":"Bee Hex Glow","rarity":"uncommon","source":{"kind":"milestone","detail":"win with 3 bees on your side"},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"hex glow behind the row","exists":"","glyph":"🎊"},{"id":"tribe-flourish:owl-eyes","name":"Owl Eyes","rarity":"rare","source":{"kind":"milestone","detail":"win with 3 owls on your side"},"map":11,"mapName":"The Redwood Deep","era":"0-20","look":"amber eyes blink above the row","exists":"","glyph":"🎊"},{"id":"tribe-flourish:grand-murmuration-bubble-parade","name":"Grand Murmuration / Bubble Parade","rarity":"superrare","source":{"kind":"faction","detail":"your side's track, last step on Map 20"},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"the 4+ look in gold (Hummingbirds) or a bubble parade (Otters)","exists":"","glyph":"🎊"},{"id":"tribe-flourish:wolf-howl","name":"Wolf Howl","rarity":"epic","source":{"kind":"milestone","detail":"win with 3 wolves on your side"},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"a pale moon, then a rim light","exists":"","glyph":"🎊"},{"id":"tribe-flourish:bat-flutter","name":"Bat Flutter","rarity":"veryrare","source":{"kind":"milestone","detail":"win with 3 bats on your side"},"map":33,"mapName":"Caves & Alcoves","era":"21-40","look":"silhouettes flutter, night boards","exists":"","glyph":"🎊"},{"id":"tribe-flourish:spider-silk","name":"Spider Silk","rarity":"heroic","source":{"kind":"milestone","detail":"win with 3 spiders on your side"},"map":34,"mapName":"The Glimmer Depths","era":"21-40","look":"dew-lit threads between the tiles","exists":"","glyph":"🎊"}]},"avatar":{"group":"profile","title":"Avatars (character)","glyph":"🙂","legacyField":"character","items":[{"id":"avatar:otter-hummingbird-mouse","name":"Faction Animal","rarity":"common","source":{"kind":"default","detail":"today, by faction"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"emoji portrait","exists":"AVATAR_CHARACTERS","glyph":"🦦","legacy":null},{"id":"avatar:hare","name":"Hare","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"🐇","exists":"","glyph":"🐇","legacy":"hare"},{"id":"avatar:beaver","name":"Beaver","rarity":"uncommon","source":{"kind":"skirmish","detail":"the fight that pays Lodge Engineer"},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"🦫","exists":"","glyph":"🦫","legacy":"beaver"},{"id":"avatar:frog","name":"Frog","rarity":"common","source":{"kind":"mapClear","detail":""},"map":7,"mapName":"Gatorback Swamp","era":"0-20","look":"🐸","exists":"","glyph":"🐸","legacy":"frog"},{"id":"avatar:owl","name":"Owl","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"🦉","exists":"","glyph":"🦉","legacy":"owl"},{"id":"avatar:octopus","name":"Octopus","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":14,"mapName":"Sunken Hollow","era":"0-20","look":"🐙","exists":"","glyph":"🐙","legacy":"octopus"},{"id":"avatar:lion","name":"Lion","rarity":"veryrare","source":{"kind":"mapClear","detail":"act 1 finale"},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"🦁","exists":"","glyph":"🦁","legacy":"lion"},{"id":"avatar:fox","name":"Fox","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"🦊","exists":"AVATAR_CHARACTERS","glyph":"🦊","legacy":"fox"},{"id":"avatar:eagle","name":"Eagle","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"🦅","exists":"","glyph":"🦅","legacy":"eagle"},{"id":"avatar:hedgehog","name":"Hedgehog","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":29,"mapName":"Ashen Spurn","era":"21-40","look":"🦔","exists":"AVATAR_CHARACTERS","glyph":"🦔","legacy":"hedgehog"},{"id":"avatar:dragon","name":"Dragon","rarity":"epic","source":{"kind":"mapClear","detail":""},"map":32,"mapName":"The Sundered Peak","era":"21-40","look":"🐉","exists":"AVATAR_CHARACTERS","glyph":"🐉","legacy":"dragon"},{"id":"avatar:jaguar","name":"Jaguar","rarity":"unique","source":{"kind":"achievement","detail":"clear every main map of 21-40","achievement":null},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"🐆","exists":"","glyph":"🐆","legacy":"jaguar"}]},"title":{"group":"profile","title":"Titles (chip) and name words","glyph":"🏷️","legacyField":"title","items":[{"id":"title:newcomer","name":"Newcomer","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"title chip","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"newcomer"},{"id":"title:skirmisher","name":"Skirmisher","rarity":"common","source":{"kind":"achievement","detail":"First Victory","achievement":"first_win"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"title chip","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"skirmisher"},{"id":"title:trailblazer","name":"Trailblazer","rarity":"common","source":{"kind":"mapClear","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"title chip","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"trailblazer"},{"id":"title:collector","name":"Collector","rarity":"uncommon","source":{"kind":"achievement","detail":"own 50 cards","achievement":"collector_50"},"map":3,"mapName":"The Long Grass","era":"0-20","look":"title chip","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"collector"},{"id":"title:name-words","name":"Name words","rarity":"uncommon","source":{"kind":"mapClear","detail":"as UI16 today (maps, level, first win, 50 cards)"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"prefix and suffix around your name","exists":"UI16_LOOKS","glyph":"🏷️","legacy":null},{"id":"title:raider","name":"Raider","rarity":"rare","source":{"kind":"arena","detail":"reach Rating 1600"},"map":10,"mapName":"The Briar Maze","era":"0-20","look":"title chip","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"raider"},{"id":"title:tidecaller","name":"Tidecaller","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":16,"mapName":"The Sunken Depths","era":"0-20","look":"title chip","exists":"","glyph":"🏷️","legacy":"tidecaller"},{"id":"title:dunewalker","name":"Dunewalker","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":19,"mapName":"The Glass Dunes","era":"0-20","look":"title chip","exists":"","glyph":"🏷️","legacy":"dunewalker"},{"id":"title:frostbound","name":"Frostbound","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"title chip","exists":"","glyph":"🏷️","legacy":"frostbound"},{"id":"title:champion-of-bramblewood","name":"Champion of Bramblewood","rarity":"epic","source":{"kind":"mapClear","detail":""},"map":32,"mapName":"The Sundered Peak","era":"21-40","look":"title chip (label to be re-worded: Map 32 is no longer the end)","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"champion"},{"id":"title:warden-of-the-grove","name":"Warden of the Grove","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":33,"mapName":"Caves & Alcoves","era":"21-40","look":"title chip","exists":"AVATAR_TITLES","glyph":"🏷️","legacy":"warden"},{"id":"title:jungle-whisperer","name":"Jungle Whisperer","rarity":"unique","source":{"kind":"bossFirst","detail":""},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"title chip","exists":"","glyph":"🏷️","legacy":"jungle-whisperer"}]},"name-effect":{"group":"profile","title":"Name text effects (TEXTFX1)","glyph":"Aa","legacyField":"nameFx","items":[{"id":"name-effect:plain","name":"Plain","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"no effect","exists":"exists","glyph":"Aa","legacy":"plain","fx":null},{"id":"name-effect:gradient-2-colours","name":"Gradient (2 colours)","rarity":"common","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"colours slide through the letters; you pick both","exists":"tfx-gradient","glyph":"Aa","legacy":"gradient-2-colours","fx":{"kind":"gradient","colors":["#e3b23c","#e17aa8"]}},{"id":"name-effect:jiggle","name":"Jiggle","rarity":"uncommon","source":{"kind":"bossFirst","detail":""},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"a short wobble now and then","exists":"tfx-jiggle","glyph":"Aa","legacy":"jiggle","fx":{"kind":"jiggle"}},{"id":"name-effect:flicker","name":"Flicker","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"a lantern's uneven glow","exists":"tfx-flicker","glyph":"Aa","legacy":"flicker","fx":{"kind":"flicker"}},{"id":"name-effect:gradient-3-colours","name":"Gradient (3 colours)","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"three picked colours","exists":"tfx-gradient","glyph":"Aa","legacy":"gradient-3-colours","fx":{"kind":"gradient","colors":["#3c9a5f","#2f80ed","#8e5bc9"]}},{"id":"name-effect:shimmer","name":"Shimmer","rarity":"rare","source":{"kind":"achievement","detail":"Bramble Archivist (own 100 cards)","achievement":"collector_100"},"map":15,"mapName":"Coral Current","era":"0-20","look":"a white glint sweeps across","exists":"new","glyph":"Aa","legacy":"shimmer","fx":{"kind":"gradient","colors":["#c9c9d6","#ffffff","#c9c9d6"]}},{"id":"name-effect:dance","name":"Dance","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":18,"mapName":"The Canopy","era":"0-20","look":"letters bob in a wave","exists":"tfx-dance","glyph":"Aa","legacy":"dance","fx":{"kind":"dance"}},{"id":"name-effect:frost-breath","name":"Frost Breath","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"letters frost over and thaw","exists":"new","glyph":"Aa","legacy":"frost-breath","fx":{"kind":"gradient","colors":["#79b8c9","#e8f6ff","#2f80ed"]}},{"id":"name-effect:ember-glow","name":"Ember Glow","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":29,"mapName":"Ashen Spurn","era":"21-40","look":"flicker in ember colours","exists":"new","glyph":"Aa","legacy":"ember-glow","fx":{"kind":"flicker","colors":["#ff7a2f"]}},{"id":"name-effect:aurora","name":"Aurora","rarity":"unique","source":{"kind":"arena","detail":"top 3 in ten Arena 20 lobbies (Map 30 cleared)"},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"dance + 3-colour gradient","exists":"new","glyph":"Aa","legacy":"aurora","fx":{"kind":"gradient","colors":["#3cdc9a","#8e5bc9","#2f80ed"]}}]},"banner":{"group":"profile","title":"Banners (player-card background)","glyph":"🚩","legacyField":"bg","items":[{"id":"banner:meadow","name":"Meadow","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"UI16 bg","exists":"UI16 meadow","glyph":"🚩","legacy":"meadow"},{"id":"banner:dusk","name":"Dusk","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"UI16 bg","exists":"UI16 dusk","glyph":"🚩","legacy":"dusk"},{"id":"banner:clover-field","name":"Clover Field","rarity":"common","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"green clover gradient","exists":"","glyph":"🚩","legacy":"clover-field"},{"id":"banner:swamp-fog","name":"Swamp Fog","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"grey-green fog bands","exists":"","naturalMap":8,"glyph":"🚩","legacy":"swamp-fog"},{"id":"banner:tide","name":"Tide","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"UI16 bg","exists":"UI16 tide","glyph":"🚩","legacy":"tide"},{"id":"banner:desert-mirage","name":"Desert Mirage","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":19,"mapName":"The Glass Dunes","era":"0-20","look":"heat-wobble sand gradient","exists":"","glyph":"🚩","legacy":"desert-mirage"},{"id":"banner:frost","name":"Frost","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"UI16 bg","exists":"UI16 frost","glyph":"🚩","legacy":"frost"},{"id":"banner:highland-clouds","name":"Highland Clouds","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":27,"mapName":"The Quiet Summit","era":"21-40","look":"drifting clouds over peaks","exists":"","glyph":"🚩","legacy":"highland-clouds"},{"id":"banner:ember","name":"Ember","rarity":"veryrare","source":{"kind":"mapClear","detail":""},"map":29,"mapName":"Ashen Spurn","era":"21-40","look":"UI16 bg","exists":"UI16 ember","glyph":"🚩","legacy":"ember"},{"id":"banner:starlight","name":"Starlight","rarity":"epic","source":{"kind":"mapClear","detail":""},"map":32,"mapName":"The Sundered Peak","era":"21-40","look":"UI16 bg","exists":"UI16 starlight","glyph":"🚩","legacy":"starlight"},{"id":"banner:crystal-cavern","name":"Crystal Cavern","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":34,"mapName":"The Glimmer Depths","era":"21-40","look":"violet and cyan crystal glow","exists":"","glyph":"🚩","legacy":"crystal-cavern"}]},"border":{"group":"profile","title":"Borders (player-card border)","glyph":"🔲","legacyField":"border","items":[{"id":"border:plain","name":"Plain","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"UI16 border","exists":"UI16 plain","glyph":"🔲","legacy":"plain"},{"id":"border:vine","name":"Vine","rarity":"common","source":{"kind":"achievement","detail":"First Victory","achievement":"first_win"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"UI16 border","exists":"UI16 vine","glyph":"🔲","legacy":"vine"},{"id":"border:bark","name":"Bark","rarity":"common","source":{"kind":"mapClear","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"UI16 border","exists":"UI16 bark","glyph":"🔲","legacy":"bark"},{"id":"border:shell","name":"Shell","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"scalloped shell rim","exists":"","glyph":"🔲","legacy":"shell"},{"id":"border:reed","name":"Reed","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":7,"mapName":"Gatorback Swamp","era":"0-20","look":"woven reed rim","exists":"","glyph":"🔲","legacy":"reed"},{"id":"border:silver","name":"Silver","rarity":"rare","source":{"kind":"level","detail":"player Level 15","level":15},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"UI16 border","exists":"UI16 silver","glyph":"🔲","legacy":"silver"},{"id":"border:coral","name":"Coral","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":16,"mapName":"The Sunken Depths","era":"0-20","look":"coral branch rim","exists":"","glyph":"🔲","legacy":"coral"},{"id":"border:sandstone","name":"Sandstone","rarity":"veryrare","source":{"kind":"pack","detail":""},"map":21,"mapName":"The Pinewood Taiga","era":"21-40","look":"carved sandstone rim","exists":"","naturalMap":20,"glyph":"🔲","legacy":"sandstone"},{"id":"border:ice","name":"Ice","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":21,"mapName":"The Pinewood Taiga","era":"21-40","look":"clear ice rim","exists":"","glyph":"🔲","legacy":"ice"},{"id":"border:feathered","name":"Feathered","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"gold-tipped feather rim","exists":"","glyph":"🔲","legacy":"feathered"},{"id":"border:gold","name":"Gold","rarity":"epic","source":{"kind":"mapClear","detail":""},"map":32,"mapName":"The Sundered Peak","era":"21-40","look":"UI16 border","exists":"UI16 gold","glyph":"🔲","legacy":"gold"},{"id":"border:prismatic","name":"Prismatic","rarity":"unique","source":{"kind":"arena","detail":"reach Starwood rank (Map 30 cleared)"},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"slow rainbow rim","exists":"","glyph":"🔲","legacy":"prismatic"}]},"emote":{"group":"emotes","title":"Emotes and reactions (live PvP, Arena 10 / 20)","glyph":"💬","legacyField":null,"items":[{"id":"emote:wave","name":"Wave","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"otter waves","exists":"","glyph":"👋","artTodo":"PERSONAL6"},{"id":"emote:nice","name":"Nice!","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"mouse thumbs up","exists":"","glyph":"👍","artTodo":"PERSONAL6"},{"id":"emote:good-game","name":"Good Game","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"hedgehog bows","exists":"","glyph":"🤝","artTodo":"PERSONAL6"},{"id":"emote:oops","name":"Oops","rarity":"common","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"frog covers its eyes","exists":"","glyph":"🙈","artTodo":"PERSONAL6"},{"id":"emote:sleepy","name":"Sleepy","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"dormouse yawns","exists":"","glyph":"😴","artTodo":"PERSONAL6"},{"id":"emote:cheer","name":"Cheer","rarity":"uncommon","source":{"kind":"achievement","detail":"Seasoned Warrior (win 10)","achievement":"wins_10"},"map":3,"mapName":"The Long Grass","era":"0-20","look":"hummingbird sparkles","exists":"","glyph":"🎉","artTodo":"PERSONAL6"},{"id":"emote:wow","name":"Wow","rarity":"rare","source":{"kind":"arena","detail":"reach Sapling rank"},"map":10,"mapName":"The Briar Maze","era":"0-20","look":"rabbit with star eyes","exists":"","glyph":"🤩","artTodo":"PERSONAL6"},{"id":"emote:thinking","name":"Thinking","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"owl tilts its head","exists":"","naturalMap":11,"glyph":"🤔","artTodo":"PERSONAL6"},{"id":"emote:zoom","name":"Zoom","rarity":"veryrare","source":{"kind":"arena","detail":"reach Thicket rank (Map 17 cleared)"},"map":17,"mapName":"Savanna Reaches","era":"0-20","look":"cheetah dashes past","exists":"","glyph":"💨","artTodo":"PERSONAL6"},{"id":"emote:seal-laugh","name":"Seal Laugh","rarity":"rare","source":{"kind":"pack","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"harbor seal claps","exists":"","naturalMap":22,"glyph":"🦭","artTodo":"PERSONAL6"},{"id":"emote:howl","name":"Howl","rarity":"epic","source":{"kind":"arena","detail":"reach Heartwood rank (Map 22 cleared)"},"map":22,"mapName":"Wolfsbane Tundra","era":"21-40","look":"wolf howls at a tiny moon","exists":"","glyph":"🐺","artTodo":"PERSONAL6"},{"id":"emote:tiny-roar","name":"Tiny Roar","rarity":"unique","source":{"kind":"arena","detail":"1st place in an Arena 20 lobby (Map 30 cleared)"},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"a small dragon puffs sparks","exists":"","glyph":"🐲","artTodo":"PERSONAL6"}]},"map-marker":{"group":"map","title":"Map markers (you on the world map and road)","glyph":"📍","legacyField":null,"items":[{"id":"map-marker:highlight-ring","name":"Highlight Ring","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"today's is-here stop highlight","exists":"exists","glyph":"⭕"},{"id":"map-marker:your-character","name":"Your Character","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"your avatar on a small disc","exists":"","glyph":"🙂","artTodo":"PERSONAL6"},{"id":"map-marker:lantern","name":"Lantern","rarity":"common","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"a swinging lantern","exists":"","glyph":"🏮","artTodo":"PERSONAL6"},{"id":"map-marker:pennant","name":"Pennant","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"a small flag on a pole","exists":"","glyph":"🚩","artTodo":"PERSONAL6"},{"id":"map-marker:paper-boat","name":"Paper Boat","rarity":"uncommon","source":{"kind":"skirmish","detail":"a Pebble Beach fight"},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"bobs on water stops","exists":"","glyph":"⛵","artTodo":"PERSONAL6"},{"id":"map-marker:kite","name":"Kite","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":5,"mapName":"Gannet Cliffs","era":"0-20","look":"a kite on a string","exists":"","glyph":"🪁","artTodo":"PERSONAL6"},{"id":"map-marker:lily-raft","name":"Lily Raft","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"a frog on a lily pad","exists":"","glyph":"🪷","artTodo":"PERSONAL6"},{"id":"map-marker:hot-air-balloon","name":"Hot-air Balloon","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":17,"mapName":"Savanna Reaches","era":"0-20","look":"a patched balloon drifts","exists":"","glyph":"🎈","artTodo":"PERSONAL6"},{"id":"map-marker:sled","name":"Sled","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"a wooden sled","exists":"","glyph":"🛷","artTodo":"PERSONAL6"},{"id":"map-marker:eagle-shadow","name":"Eagle Shadow","rarity":"epic","source":{"kind":"pack","detail":""},"map":27,"mapName":"The Quiet Summit","era":"21-40","look":"an eagle circles the stop","exists":"","naturalMap":25,"glyph":"🦅","artTodo":"PERSONAL6"},{"id":"map-marker:glow-lantern","name":"Glow Lantern","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":36,"mapName":"The Deep Dark","era":"21-40","look":"a blue glowing lantern","exists":"","glyph":"💡","artTodo":"PERSONAL6"}]},"trail":{"group":"map","title":"Travel trails (the path you walk between stops)","glyph":"👣","legacyField":null,"items":[{"id":"trail:dotted-path","name":"Dotted Path","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"today's painted trail","exists":"exists","glyph":"👣"},{"id":"trail:paw-prints","name":"Paw Prints","rarity":"common","source":{"kind":"achievement","detail":"Into the Wilds (clear 5 fights)","achievement":"conquest_5"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"prints fade behind you","exists":"","glyph":"👣"},{"id":"trail:petals","name":"Petals","rarity":"common","source":{"kind":"mapClear","detail":""},"map":2,"mapName":"Clovermead","era":"0-20","look":"petals fall along the way","exists":"","glyph":"👣"},{"id":"trail:shells","name":"Shells","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"a shell line","exists":"","glyph":"👣"},{"id":"trail:ripples","name":"Ripples","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"ripples on water legs","exists":"","naturalMap":6,"glyph":"👣"},{"id":"trail:fireflies","name":"Fireflies","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"fireflies follow you","exists":"","glyph":"👣"},{"id":"trail:bubbles","name":"Bubbles","rarity":"rare","source":{"kind":"pack","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"bubbles rise along the way","exists":"","naturalMap":14,"glyph":"👣"},{"id":"trail:sand-swirls","name":"Sand Swirls","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":19,"mapName":"The Glass Dunes","era":"0-20","look":"small sand eddies","exists":"","glyph":"👣"},{"id":"trail:snow-prints","name":"Snow Prints","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":21,"mapName":"The Pinewood Taiga","era":"21-40","look":"footprints in snow","exists":"","glyph":"👣"},{"id":"trail:feathers","name":"Feathers","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"feathers drift down","exists":"","glyph":"👣"},{"id":"trail:embers","name":"Embers","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":29,"mapName":"Ashen Spurn","era":"21-40","look":"glowing embers","exists":"","glyph":"👣"},{"id":"trail:starlight","name":"Starlight","rarity":"heroic","source":{"kind":"achievement","detail":"clear every main map of 21-40","achievement":null},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"a faint star trail","exists":"","glyph":"👣"}]},"victory-sting":{"group":"sound","title":"Victory stings (SoundKit songs, about 3 s)","glyph":"🎺","legacyField":null,"items":[{"id":"victory-sting:laurels","name":"Laurels","rarity":"common","source":{"kind":"default","detail":"today's win sting"},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"brass fanfare","exists":"SoundKit victory","glyph":"🎺"},{"id":"victory-sting:meadow-lark","name":"Meadow Lark","rarity":"common","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"celesta trill","exists":"","glyph":"🎺"},{"id":"victory-sting:harbour-jig","name":"Harbour Jig","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"bright marimba jig","exists":"","glyph":"🎺"},{"id":"victory-sting:frog-chorus","name":"Frog Chorus","rarity":"uncommon","source":{"kind":"bossFirst","detail":""},"map":7,"mapName":"Gatorback Swamp","era":"0-20","look":"croaky marimba bounce","exists":"","glyph":"🎺"},{"id":"victory-sting:forest-horn","name":"Forest Horn","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":11,"mapName":"The Redwood Deep","era":"0-20","look":"a horn call over pads","exists":"","glyph":"🎺"},{"id":"victory-sting:steel-drum-tide","name":"Steel-drum Tide","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"steel-drum run","exists":"","glyph":"🎺"},{"id":"victory-sting:desert-oud","name":"Desert Oud","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":19,"mapName":"The Glass Dunes","era":"0-20","look":"plucked oud phrase","exists":"","glyph":"🎺"},{"id":"victory-sting:ice-bells","name":"Ice Bells","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":23,"mapName":"The Ice Hollow","era":"21-40","look":"glassy bells","exists":"","glyph":"🎺"},{"id":"victory-sting:alphorn","name":"Alphorn","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":27,"mapName":"The Quiet Summit","era":"21-40","look":"a long mountain horn","exists":"","glyph":"🎺"},{"id":"victory-sting:volcano-drums","name":"Volcano Drums","rarity":"veryrare","source":{"kind":"pack","detail":""},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"deep drum roll","exists":"","naturalMap":30,"glyph":"🎺"},{"id":"victory-sting:jungle-chorus","name":"Jungle Chorus","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"birdsong and marimba swell","exists":"","glyph":"🎺"}]},"codex-cover":{"group":"codex","title":"Codex covers (CODEX3 book; cover and spines)","glyph":"📕","legacyField":null,"items":[{"id":"codex-cover:green-cloth","name":"Green Cloth","rarity":"common","source":{"kind":"default","detail":""},"map":0,"mapName":"Bramblewood Outskirts","era":"0-20","look":"CODEX3 cloth cover","exists":"CODEX3 CSS","glyph":"📕"},{"id":"codex-cover:oak-boards","name":"Oak Boards","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"wooden boards, brass corners","exists":"","naturalMap":7,"glyph":"📕"},{"id":"codex-cover:reed-weave","name":"Reed Weave","rarity":"uncommon","source":{"kind":"mapClear","detail":""},"map":8,"mapName":"Sable Swampmire","era":"0-20","look":"woven reed cover","exists":"","glyph":"📕"},{"id":"codex-cover:pressed-flowers","name":"Pressed Flowers","rarity":"uncommon","source":{"kind":"bossFirst","detail":""},"map":10,"mapName":"The Briar Maze","era":"0-20","look":"flowers under a glassy panel","exists":"","glyph":"📕"},{"id":"codex-cover:gilt-corners","name":"Gilt Corners","rarity":"rare","source":{"kind":"achievement","detail":"Bramble Archivist (own 100 cards)","achievement":"collector_100"},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"gold corner caps, gold title","exists":"","glyph":"📕"},{"id":"codex-cover:coral-bound","name":"Coral-bound","rarity":"rare","source":{"kind":"mapClear","detail":""},"map":16,"mapName":"The Sunken Depths","era":"0-20","look":"coral-pink cloth, wave tooling","exists":"","glyph":"📕"},{"id":"codex-cover:sun-bleached-vellum","name":"Sun-bleached Vellum","rarity":"veryrare","source":{"kind":"achievement","detail":"Complete the Codex (own 200 cards)","achievement":"collector_200"},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"pale vellum, sun seal","exists":"","glyph":"📕"},{"id":"codex-cover:frost-folio","name":"Frost Folio","rarity":"veryrare","source":{"kind":"bossFirst","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"blue leather-look, frost pattern","exists":"","glyph":"📕"},{"id":"codex-cover:feather-quill","name":"Feather Quill","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":28,"mapName":"The Rimefire Caldera","era":"21-40","look":"feather tooling, quill clasp","exists":"","glyph":"📕"},{"id":"codex-cover:codex-of-the-deep","name":"Codex of the Deep","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":36,"mapName":"The Deep Dark","era":"21-40","look":"dark cover, glowing blue ink","exists":"","glyph":"📕"}]},"decor":{"group":"profile","title":"Decor (Decor 1, 2 and 3: small objects on the profile card)","glyph":"🪴","legacyField":null,"items":[{"id":"decor:acorn-pair","name":"Acorn Pair","rarity":"common","source":{"kind":"pack","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"two acorns tucked in a corner","exists":"","glyph":"🌰","artTodo":"PERSONAL6"},{"id":"decor:clover-sprig","name":"Clover Sprig","rarity":"common","source":{"kind":"pack","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"a green sprig with a four-leaf clover","exists":"","glyph":"🍀","artTodo":"PERSONAL6"},{"id":"decor:paper-lantern","name":"Paper Lantern","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"a small paper lantern with a soft glow","exists":"","glyph":"🏮","artTodo":"PERSONAL6"},{"id":"decor:shell-pile","name":"Shell Pile","rarity":"uncommon","source":{"kind":"achievement","detail":"Tide Pooler (new): win 3 fights on Pebble Beach","achievement":"tide_pooler"},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"three shells and a starfish","exists":"","glyph":"🐚","artTodo":"PERSONAL6"},{"id":"decor:lily-blossom","name":"Lily Blossom","rarity":"rare","source":{"kind":"pack","detail":""},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"a white lily on a pad","exists":"","glyph":"🪷","artTodo":"PERSONAL6"},{"id":"decor:toadstool-trio","name":"Toadstool Trio","rarity":"rare","source":{"kind":"bossFirst","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"three red-capped mushrooms","exists":"","glyph":"🍄","artTodo":"PERSONAL6"},{"id":"decor:coral-sprig","name":"Coral Sprig","rarity":"rare","source":{"kind":"pack","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"pink coral and a bubble","exists":"","glyph":"🪸","artTodo":"PERSONAL6"},{"id":"decor:sun-totem","name":"Sun Totem","rarity":"superrare","source":{"kind":"achievement","detail":"Sunwalker (new): clear Map 20 at the first try","achievement":"sunwalker"},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"a carved sun disc on a short post","exists":"","glyph":"🌞","artTodo":"PERSONAL6"},{"id":"decor:pine-cone-garland","name":"Pine Cone Garland","rarity":"rare","source":{"kind":"pack","detail":""},"map":21,"mapName":"The Pinewood Taiga","era":"21-40","look":"cones and needles on twine","exists":"","glyph":"🌲","artTodo":"PERSONAL6"},{"id":"decor:eagle-feather-spray","name":"Eagle Feather Spray","rarity":"epic","source":{"kind":"bossFirst","detail":""},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"three golden-brown feathers","exists":"","glyph":"🪶","artTodo":"PERSONAL6"},{"id":"decor:ember-brazier","name":"Ember Brazier","rarity":"heroic","source":{"kind":"pack","detail":""},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"a small iron bowl of glowing coals","exists":"","glyph":"🔥","artTodo":"PERSONAL6"},{"id":"decor:starlight-crystal","name":"Starlight Crystal","rarity":"unique","source":{"kind":"arena","detail":"reach Starwood rank (Map 30 cleared)"},"map":30,"mapName":"Basalt Foundry","era":"21-40","look":"a floating crystal with slow sparkles","exists":"","glyph":"💎","artTodo":"PERSONAL6"}]},"pet":{"group":"profile","title":"Pets (Pet 1: a small idle animal on the profile card)","glyph":"🐾","legacyField":null,"items":[{"id":"pet:field-mouse","name":"Field Mouse","rarity":"common","source":{"kind":"mapClear","detail":""},"map":1,"mapName":"Thistlewood","era":"0-20","look":"a mouse that sniffs and blinks","exists":"","glyph":"🐁","artTodo":"PERSONAL6"},{"id":"pet:sparrow","name":"Sparrow","rarity":"common","source":{"kind":"pack","detail":""},"map":3,"mapName":"The Long Grass","era":"0-20","look":"a sparrow hopping on the card edge","exists":"","glyph":"🐦","artTodo":"PERSONAL6"},{"id":"pet:ladybird","name":"Ladybird","rarity":"uncommon","source":{"kind":"pack","detail":""},"map":6,"mapName":"Lilypad Reach","era":"0-20","look":"a ladybird walking along the frame","exists":"","glyph":"🐞","artTodo":"PERSONAL6"},{"id":"pet:hermit-crab","name":"Hermit Crab","rarity":"uncommon","source":{"kind":"skirmish","detail":"a Pebble Beach fight"},"map":4,"mapName":"Pebble Beach","era":"0-20","look":"a crab that peeks out of its shell","exists":"","glyph":"🦀","artTodo":"PERSONAL6"},{"id":"pet:tree-frog","name":"Tree Frog","rarity":"rare","source":{"kind":"pack","detail":""},"map":9,"mapName":"The Morel Hollow","era":"0-20","look":"a frog with a throat puff","exists":"","glyph":"🐸","artTodo":"PERSONAL6"},{"id":"pet:dormouse","name":"Dormouse","rarity":"rare","source":{"kind":"achievement","detail":"Night Shift (new): win 10 fights","achievement":"night_shift"},"map":12,"mapName":"The Old Bramble","era":"0-20","look":"a dormouse that curls up and yawns","exists":"","glyph":"🐭","artTodo":"PERSONAL6"},{"id":"pet:seahorse","name":"Seahorse","rarity":"veryrare","source":{"kind":"pack","detail":""},"map":15,"mapName":"Coral Current","era":"0-20","look":"a seahorse bobbing with a bubble","exists":"","glyph":"🐠","artTodo":"PERSONAL6"},{"id":"pet:fennec-fox","name":"Fennec Fox","rarity":"superrare","source":{"kind":"achievement","detail":"Dune Friend (new): clear Map 20","achievement":"dune_friend"},"map":20,"mapName":"The Pale Desert","era":"0-20","look":"a fox with big ears that twitch","exists":"","glyph":"🦊","artTodo":"PERSONAL6"},{"id":"pet:arctic-fox-kit","name":"Arctic Fox Kit","rarity":"epic","source":{"kind":"pack","detail":""},"map":24,"mapName":"Frostfen","era":"21-40","look":"a white kit pouncing at snowflakes","exists":"","glyph":"🐺","artTodo":"PERSONAL6"},{"id":"pet:eaglet","name":"Eaglet","rarity":"heroic","source":{"kind":"bossFirst","detail":""},"map":25,"mapName":"Eyrie Heights","era":"21-40","look":"a fluffy eaglet flapping tiny wings","exists":"","glyph":"🐣","artTodo":"PERSONAL6"},{"id":"pet:quetzal","name":"Quetzal","rarity":"unique","source":{"kind":"achievement","detail":"Canopy Collector (new): own every card from Maps 36-40","achievement":"canopy_collector"},"map":40,"mapName":"Deep Jungle 4","era":"21-40","look":"a long-tailed green bird preening","exists":"","glyph":"🦜","artTodo":"PERSONAL6"}]}},"packs":{"name":"Cosmetic Pack","bought":false,"traded":false,"dismantled":false,"guaranteed":{"maps":[3,6,9,12,15,18,21,24,27,30,33,36,39],"trigger":"first clear of the main-road map","countPerMap":1},"pool":"items whose source.kind is \"pack\"","poolSize":26,"eligible":"unowned pool items whose map is at or before the cleared map","rarityWeight":{"common":40,"uncommon":28,"rare":16,"veryrare":8,"superrare":4,"epic":3,"heroic":2,"unique":1},"eraWeight":{"freshWindowMaps":6,"freshMultiplier":3,"note":"items whose map is within 5 maps before the pack map weigh x3, older ones x1"},"neverEmpty":"pool items with map <= 3k number at least k+2 for every pack k (tested)","skirmishDrop":{"chancePerWin":0.005,"sources":"skirmish wins only (not road fights, Practice or Sandbox)","draws":"same eligible pool and weights, highest cleared map","pity":false,"maxPerWin":1},"idempotent":"packsOpened[map] stores the drawn item id; a map pays once"}};
+// 2026-12-02 (package PERSONAL2): cosmetics, DOM-free: the catalogue (canonical/cosmetics.json), ownership, wearing, cosmetic packs, skirmish drops,
+// profile unlocks and the profile stats. Earned only: nothing here sells, trades or dismantles an item. Saved in three progress keys (KEYS).
+(function(root){
+  'use strict';
+  var CAT = typeof __COSMETICS__ !== 'undefined' ? __COSMETICS__
+    : (typeof require === 'function' ? require(require('path').join(__dirname, 'canonical', 'cosmetics.json')) : {categories: {}});
+  var KEYS = {cos: 'bramblewood_cosmetics', profile: 'bramblewood_profile', stats: 'bramblewood_stats'};
+  var ITEMS = [], BY_ID = {}, RANK = {};
+  Object.keys(CAT.categories || {}).forEach(function(cat){ (CAT.categories[cat].items || []).forEach(function(it){ it.category = cat; ITEMS.push(it); BY_ID[it.id] = it; }); });
+  (CAT.rarityOrder || []).forEach(function(r, i){ RANK[r] = i; });
+  var SLOTS = CAT.slots || [], PROFILE_SLOT = {};
+  SLOTS.forEach(function(s){ PROFILE_SLOT[s.id] = s; });
+  var STAT_NUM = ['wins', 'fights', 'damageDone', 'damageTaken', 'bestStreak', 'curStreak', 'biggestHit', 'flawlessWins'];
+  var DEFAULT_LINES = ['wins', 'highestMap'];
+
+  var mem = {};
+  var store = {
+    get: function(k){ try{ return root.localStorage ? root.localStorage.getItem(k) : (k in mem ? mem[k] : null); }catch(e){ return null; } },
+    set: function(k, v){ try{ if(root.localStorage) root.localStorage.setItem(k, v); else mem[k] = v; }catch(e){} }
+  };
+  function now(){ return Date.now(); }
+  function obj(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+  function num(x){ x = Math.round(Number(x)); return isFinite(x) && x > 0 ? x : 0; }
+  function strs(a, max){ return (Array.isArray(a) ? a : []).filter(function(x){ return typeof x === 'string' && x.length < 80; }).slice(0, max || 400); }
+  // saves come from the cloud too: every field is checked and anything odd is dropped
+  var norm = {
+    cos: function(o){ o = obj(o); var owned = {}, worn = {}, packs = {};
+      Object.keys(obj(o.owned)).forEach(function(id){ var r = obj(o.owned[id]); if(id.length < 80) owned[id] = {at: num(r.at), kind: String(r.kind || '').slice(0, 20), ref: String(r.ref || '').slice(0, 40)}; });
+      Object.keys(obj(o.worn)).forEach(function(s){ var v = o.worn[s]; if(typeof v === 'string' && v.length < 80 && s.length < 30) worn[s] = v; else if(v === null) worn[s] = null; });
+      Object.keys(obj(o.packsOpened)).forEach(function(m){ if(/^\d{1,3}$/.test(m) && typeof o.packsOpened[m] === 'string') packs[m] = o.packsOpened[m]; });
+      return {v: 1, owned: owned, worn: worn, wornAt: num(o.wornAt), seen: strs(o.seen), packsOpened: packs, skirmishDrops: num(o.skirmishDrops)}; },
+    profile: function(o){ o = obj(o);
+      return {v: 1, badges: strs(o.badges, 8), showCollectionLevel: typeof o.showCollectionLevel === 'boolean' ? o.showCollectionLevel : true,
+        statLines: Array.isArray(o.statLines) ? strs(o.statLines, 4) : DEFAULT_LINES.slice(), showcaseCard: typeof o.showcaseCard === 'string' ? o.showcaseCard.slice(0, 80) : null, at: num(o.at)}; },
+    stats: function(o){ o = obj(o); var s = {v: 1, since: num(o.since) || now()};
+      STAT_NUM.forEach(function(k){ s[k] = num(o[k]); });
+      ['cardUse', 'tribeWins', 'mapLosses'].forEach(function(k){ var m = {}; Object.keys(obj(o[k])).forEach(function(id){ if(id.length < 80) m[id] = num(o[k][id]); }); s[k] = m; });
+      return s; }
+  };
+  function read(k){ var o = null; try{ o = JSON.parse(store.get(KEYS[k]) || 'null'); }catch(e){} return norm[k](o); }
+  function write(k, o){ store.set(KEYS[k], JSON.stringify(o)); if(api.onChange) try{ api.onChange(k); }catch(e){} }
+
+  // ---- catalogue ----
+  function item(id){ return BY_ID[id] || null; }
+  function categoryOf(slot){ var s = PROFILE_SLOT[slot]; return s ? s.category : (CAT.categories[slot] ? slot : null); }
+  function defaultOf(cat){ var c = CAT.categories[cat]; if(!c) return null; for(var i = 0; i < c.items.length; i++) if(c.items[i].source.kind === 'default') return c.items[i].id; return null; }
+  function isOwned(id, cos){ var it = item(id); if(!it) return false; if(it.source.kind === 'default') return true; return !!(cos || read('cos')).owned[id]; }
+
+  // ---- grants (idempotent: an item is owned once) ----
+  function grant(id, kind, ref){ var it = item(id); if(!it || it.source.kind === 'default') return false;
+    var c = read('cos'); if(c.owned[id]) return false;
+    c.owned[id] = {at: now(), kind: kind || it.source.kind, ref: ref || ''}; write('cos', c); return true; }
+  // ev: {kind:'mapClear'|'bossFirst', map} | {kind:'skirmish', map} (one item a first clear) | {kind:'achievement', id} | {kind:'level', level}
+  function grantEvent(ev){ ev = ev || {}; var out = [], c = read('cos');
+    var match = ITEMS.filter(function(it){ var s = it.source;
+      if(ev.kind === 'mapClear' || ev.kind === 'bossFirst' || ev.kind === 'skirmish') return s.kind === ev.kind && it.map === ev.map;
+      if(ev.kind === 'achievement') return s.kind === 'achievement' && !!s.achievement && s.achievement === ev.id;
+      if(ev.kind === 'level') return s.kind === 'level' && num(ev.level) >= (s.level || 1e9);
+      return false; }).filter(function(it){ return !c.owned[it.id]; });
+    if(ev.kind === 'skirmish') match = match.slice(0, 1);
+    match.forEach(function(it){ if(grant(it.id, ev.kind, ev.kind === 'achievement' ? 'ach:' + ev.id : 'map:' + (ev.map != null ? ev.map : ''))) out.push(it.id); });
+    return out; }
+
+  // ---- cosmetic packs ----
+  function pool(maxMap, cos){ cos = cos || read('cos');
+    return ITEMS.filter(function(it){ return it.source.kind === 'pack' && it.map <= maxMap && !cos.owned[it.id]; }); }
+  function weightOf(it, packMap){ var P = CAT.packs || {}, rw = (P.rarityWeight || {})[it.rarity] || 1, ew = P.eraWeight || {};
+    return rw * (packMap - it.map < (ew.freshWindowMaps || 6) ? (ew.freshMultiplier || 3) : 1); }
+  function rollPack(maxMap, cos, rng){ var list = pool(maxMap, cos); if(!list.length) return null;
+    var total = 0, w = list.map(function(it){ var x = weightOf(it, maxMap); total += x; return x; }), r = (rng || Math.random)() * total;
+    for(var i = 0; i < list.length; i++){ r -= w[i]; if(r < 0) return list[i].id; }
+    return list[list.length - 1].id; }
+  function packMaps(){ return ((CAT.packs || {}).guaranteed || {}).maps || []; }
+  // the guaranteed pack of a first clear of Map 3, 6 ... 39: drawn once, kept in packsOpened
+  function openPack(map, rng){ if(packMaps().indexOf(map) < 0) return null;
+    var c = read('cos'), had = c.packsOpened[String(map)]; if(had) return {id: had, fresh: false};
+    var id = rollPack(map, c, rng); if(!id) return null;
+    c.owned[id] = {at: now(), kind: 'pack', ref: 'map:' + map}; c.packsOpened[String(map)] = id; write('cos', c);
+    return {id: id, fresh: true}; }
+  function dropChance(){ return Number(((CAT.packs || {}).skirmishDrop || {}).chancePerWin) || 0; }
+  // one roll a skirmish win, from pool items up to the highest cleared map
+  function skirmishDrop(highestMap, rng){ rng = rng || Math.random; if(!(rng() < dropChance())) return null;
+    var c = read('cos'), id = rollPack(highestMap, c, rng); if(!id) return null;
+    c.owned[id] = {at: now(), kind: 'drop', ref: 'map:' + highestMap}; c.skirmishDrops += 1; write('cos', c); return id; }
+
+  // ---- wearing ----
+  function worn(slot, cos){ cos = cos || read('cos'); var cat = categoryOf(slot); if(!cat) return null;
+    var id = cos.worn[slot], it = id ? item(id) : null;
+    if(it && it.category === cat && isOwned(id, cos)) return id;
+    return defaultOf(cat); }
+  // refuses an unowned item; a decor item worn elsewhere moves here; null takes a decor / pet off (other slots go back to the default)
+  function wear(slot, id){ var cat = categoryOf(slot); if(!cat) return false; var c = read('cos');
+    if(id != null){ var it = item(id); if(!it || it.category !== cat || !isOwned(id, c)) return false;
+      if(cat === 'decor') ['decor1', 'decor2', 'decor3'].forEach(function(s){ if(s !== slot && c.worn[s] === id) c.worn[s] = null; }); }
+    c.worn[slot] = id == null ? null : id; c.wornAt = now(); write('cos', c); return true; }
+  // the avatar-record fields a slot writes, so every place that draws a player's look (versus screen, ghosts, raids) shows it
+  function avatarPatch(cos){ cos = cos || read('cos'); var p = {};
+    ['avatar', 'title', 'banner', 'border', 'nameEffect'].forEach(function(s){ var cat = categoryOf(s), f = CAT.categories[cat].legacyField, id = cos.worn[s];
+      if(id === undefined) return; var it = item(worn(s, cos)); if(it && it.legacy !== undefined && it.legacy !== null) p[f] = it.legacy; else if(it && f === 'nameFx') p[f] = null; });
+    p.decor = ['decor1', 'decor2', 'decor3'].map(function(s){ var id = worn(s, cos); return id ? id.split(':')[1] : null; });
+    var pet = worn('pet1', cos); p.pet = pet ? pet.split(':')[1] : null;
+    return p; }
+  // an old save's look (bramblewood_avatar) becomes owned and worn ids, once
+  function migrateAvatar(av){ av = obj(av); var c = read('cos'), changed = false;
+    ['avatar', 'title', 'banner', 'border'].forEach(function(s){ var cat = categoryOf(s), f = CAT.categories[cat].legacyField;
+      if(c.worn[s] !== undefined || av[f] == null) return;
+      var it = CAT.categories[cat].items.filter(function(x){ return x.legacy === av[f]; })[0]; if(!it) return;
+      if(it.source.kind !== 'default' && !c.owned[it.id]) c.owned[it.id] = {at: now(), kind: 'migrated', ref: 'avatar'};
+      c.worn[s] = it.id; changed = true; });
+    if(changed) write('cos', c); return changed; }
+
+  // ---- unlocks (ctx from the game: mapCleared(n), achievement(id), rankAtLeast(rank), level) ----
+  function unlocked(spec, ctx){ spec = spec || {}; ctx = ctx || {};
+    try{ switch(spec.kind){
+      case undefined: case 'start': return true;
+      case 'mapClear': return !!(ctx.mapCleared && ctx.mapCleared(spec.map));
+      case 'achievement': return !!(spec.id && ctx.achievement && ctx.achievement(spec.id));
+      case 'arena': return !!(ctx.rankAtLeast && ctx.rankAtLeast(spec.rank));
+      case 'level': return num(ctx.level) >= (spec.level || 1e9);
+    } }catch(e){} return false; }
+  function slotOpen(slot, ctx){ var s = PROFILE_SLOT[slot]; return s ? unlocked(s.unlock, ctx) : !!categoryOf(slot); }
+  function badgeSlots(ctx){ var n = 0; (CAT.badgeSlots || []).forEach(function(b){ if(unlocked(b.unlock, ctx)) n = Math.max(n, b.slots); }); return n; }
+  function statLineSlots(ctx){ var n = 0; (((CAT.profileUnlocks || {}).statLineSlots) || []).forEach(function(b){ if(unlocked(b.unlock, ctx)) n = Math.max(n, b.lines); }); return n; }
+  function statsOpen(ctx){ return (((CAT.profileUnlocks || {}).stats) || []).filter(function(s){ return unlocked(s.unlock, ctx); }); }
+  function collectionLevelOpen(ctx){ return unlocked(((CAT.profileUnlocks || {}).collectionLevel || {}).unlock, ctx); }
+
+  // ---- catch-up: what an existing save already earned (cleared maps, beaten bosses, won skirmishes, claimed achievements, level, missed packs) ----
+  // ctx: mapCleared(n), bossBeaten(n), skirmishWins(n), achievementClaimed(id), level, highestMap
+  function catchUp(ctx, rng){ ctx = ctx || {}; var got = [], packs = [], maps = {};
+    ITEMS.forEach(function(it){ if(it.map != null) maps[it.map] = 1; });
+    Object.keys(maps).map(Number).forEach(function(n){
+      if(ctx.mapCleared && ctx.mapCleared(n)) got = got.concat(grantEvent({kind: 'mapClear', map: n}));
+      if(ctx.bossBeaten && ctx.bossBeaten(n)) got = got.concat(grantEvent({kind: 'bossFirst', map: n}));
+      var k = ctx.skirmishWins ? num(ctx.skirmishWins(n)) : 0; for(var i = 0; i < k; i++){ var g = grantEvent({kind: 'skirmish', map: n}); if(!g.length) break; got = got.concat(g); } });
+    ITEMS.forEach(function(it){ var a = it.source.achievement; if(it.source.kind === 'achievement' && a && ctx.achievementClaimed && ctx.achievementClaimed(a)) got = got.concat(grantEvent({kind: 'achievement', id: a})); });
+    if(ctx.level) got = got.concat(grantEvent({kind: 'level', level: ctx.level}));
+    packMaps().forEach(function(m){ if(ctx.mapCleared && ctx.mapCleared(m)){ var r = openPack(m, rng); if(r && r.fresh) packs.push(r.id); } });
+    return {granted: got, packs: packs}; }
+
+  // ---- New dots ----
+  function isNew(id, cos){ cos = cos || read('cos'); return !!cos.owned[id] && cos.seen.indexOf(id) < 0; }
+  function markSeen(ids){ var c = read('cos'), add = (ids || []).filter(function(id){ return c.owned[id] && c.seen.indexOf(id) < 0; }); if(!add.length) return;
+    c.seen = c.seen.concat(add); write('cos', c); }
+
+  // ---- profile choices ----
+  function profile(){ return read('profile'); }
+  function setProfile(patch){ var p = read('profile'); Object.keys(obj(patch)).forEach(function(k){ p[k] = patch[k]; }); p.at = now(); p = norm.profile(p); p.at = now(); write('profile', p); return p; }
+
+  // ---- stats, counted from this update on ----
+  function stats(){ return read('stats'); }
+  function statAdd(counter, n){ if(STAT_NUM.indexOf(counter) < 0) return; var s = read('stats'); s[counter] = num(s[counter] + num(n)); write('stats', s); }
+  // one finished fight: o = {won, damageDone, damageTaken, biggestHit, flawless, cards:[cardId], tribes:[tribe with 3+ on your side], map, road}
+  function fightEnd(o){ o = obj(o); var s = read('stats');
+    s.fights += 1; s.damageDone += num(o.damageDone); s.damageTaken += num(o.damageTaken); s.biggestHit = Math.max(s.biggestHit, num(o.biggestHit));
+    (Array.isArray(o.cards) ? o.cards : []).forEach(function(id){ if(typeof id === 'string' && id.length < 80) s.cardUse[id] = num(s.cardUse[id]) + 1; });
+    if(o.won){ s.wins += 1; s.curStreak += 1; s.bestStreak = Math.max(s.bestStreak, s.curStreak); if(o.flawless) s.flawlessWins += 1;
+      (Array.isArray(o.tribes) ? o.tribes : []).forEach(function(t){ if(typeof t === 'string' && t.length < 40) s.tribeWins[t] = num(s.tribeWins[t]) + 1; }); }
+    else { s.curStreak = 0; if(o.road && o.map != null) s.mapLosses[String(o.map)] = num(s.mapLosses[String(o.map)]) + 1; }
+    write('stats', s); return s; }
+  function topOf(m){ var best = null, n = 0; Object.keys(obj(m)).forEach(function(k){ if(m[k] > n){ n = m[k]; best = k; } }); return best; }
+
+  // ---- cloud merge (string in, string out): owned union, worn by the newest wornAt, counters the larger, profile the newest write ----
+  function parse(x){ try{ return JSON.parse(x || 'null'); }catch(e){ return null; } }
+  var merge = {
+    cos: function(a, b){ var A = norm.cos(parse(a)), B = norm.cos(parse(b)), out = norm.cos(A.wornAt >= B.wornAt ? A : B);
+      Object.keys(A.owned).concat(Object.keys(B.owned)).forEach(function(id){ var x = A.owned[id], y = B.owned[id]; out.owned[id] = !x ? y : (!y ? x : (x.at && (!y.at || x.at <= y.at) ? x : y)); });
+      Object.keys(A.packsOpened).concat(Object.keys(B.packsOpened)).forEach(function(m){ out.packsOpened[m] = A.packsOpened[m] || B.packsOpened[m]; });
+      out.seen = A.seen.concat(B.seen.filter(function(id){ return A.seen.indexOf(id) < 0; }));
+      out.skirmishDrops = Math.max(A.skirmishDrops, B.skirmishDrops); return JSON.stringify(out); },
+    profile: function(a, b){ var A = norm.profile(parse(a)), B = norm.profile(parse(b)); return JSON.stringify(A.at >= B.at ? A : B); },
+    stats: function(a, b){ var A = norm.stats(parse(a)), B = norm.stats(parse(b)), out = norm.stats(A);
+      STAT_NUM.forEach(function(k){ out[k] = Math.max(A[k], B[k]); });
+      out.since = Math.min(A.since || now(), B.since || now());
+      ['cardUse', 'tribeWins', 'mapLosses'].forEach(function(k){ Object.keys(B[k]).forEach(function(id){ out[k][id] = Math.max(num(A[k][id]), B[k][id]); }); });
+      return JSON.stringify(out); }
+  };
+  merge[KEYS.cos] = merge.cos; merge[KEYS.profile] = merge.profile; merge[KEYS.stats] = merge.stats;
+
+  var api = {
+    KEYS: KEYS, catalogue: CAT, items: function(){ return ITEMS.slice(); }, item: item, categoryOf: categoryOf, defaultOf: defaultOf,
+    rank: function(r){ return RANK[r] != null ? RANK[r] : -1; }, slots: function(){ return SLOTS.slice(); },
+    load: function(){ return read('cos'); }, isOwned: isOwned, grant: grant, grantEvent: grantEvent,
+    pool: pool, weightOf: weightOf, rollPack: rollPack, packMaps: packMaps, openPack: openPack, dropChance: dropChance, skirmishDrop: skirmishDrop,
+    worn: worn, wear: wear, avatarPatch: avatarPatch, migrateAvatar: migrateAvatar,
+    unlocked: unlocked, slotOpen: slotOpen, badgeSlots: badgeSlots, statLineSlots: statLineSlots, statsOpen: statsOpen, collectionLevelOpen: collectionLevelOpen,
+    catchUp: catchUp, isNew: isNew, markSeen: markSeen, profile: profile, setProfile: setProfile,
+    stats: stats, statAdd: statAdd, fightEnd: fightEnd, topOf: topOf, merge: merge, norm: norm,
+    useStorage: function(s){ store = s; }, onChange: null
+  };
+  if(typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.BramblewoodCosmetics = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 
 // 2026-11-13 (package UIFX1): places a player walks into. BramblewoodPlaces.enter(kind, el, opts) → Promise plays the place's entrance over the
 // screen it opens (switchTab's one hook line passes every tab; one that is not a place only ends the last place's ambience) and starts its ambient
@@ -61774,7 +62117,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '99d4cc18d0f1', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
+const BUILD_ID = 'b9f435e2d91e', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -71768,6 +72111,7 @@ function claimAchievement(id){
   try{ const fn = achievementFactionCards(id); if(fn){ const got = grantFactionRewardCards(fn); if(got.length){ ui27AchvCardsPending.push(...got); ui36SaveAchvCards(id, got); /* 2026-11-08 (UI36): remembered, so the row shows the card it gave */ } } }catch(e){}
   myClaimedAchievements.add(id);
   saveClaimedAchievements();
+  try{ cos2Granted(BramblewoodCosmetics.grantEvent({kind: 'achievement', id})); }catch(e){} // 2026-12-02 (package PERSONAL2): an achievement's named cosmetics
   return true;
 }
 // 2026-11-07 (package UI27 #12): the cards claimed achievements gave, waiting to be shown; ui27RevealAchvCards shows them (the results' card reveal,
@@ -71796,7 +72140,7 @@ function achievementRewardChipsHTML(reward, achvId){
   return Object.keys(reward).map(kind=>{
     const meta = CURRENCY_META[kind]; if(!meta) return '';
     return `<span class="hud-pill forge-cur-${kind}">${meta.glyph} +${reward[kind]}</span>`;
-  }).join('') + achievementFactionChipHTML(achvId); // 2026-10-21 (package RP): the faction cards an achievement drops
+  }).join('') + achievementFactionChipHTML(achvId) + cos2AchvChipsHTML(achvId); // 2026-10-21 (package RP): the faction cards an achievement drops; 2026-12-02 (PERSONAL2): its cosmetics
 }
 // 2026-10-21 (package RP, owner Oct 21: "Certain achievements also drop faction rewards"): FACTION_REWARD_TRACK.achievements
 function achievementFactionCards(achvId){ try{ return (FACTION_REWARD_TRACK.achievements || {})[achvId] | 0; }catch(e){ return 0; } }
@@ -77121,6 +77465,8 @@ function progressUnionCloud(cloud){
 // 2026-10-24 (package H1): the gem sockets (per copy) and the Materia crystals they come from travel together, so a pulled save never
 // has a gem both in a socket and in the bag (the newer blob wins for both).
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
+// 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
+PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -77172,6 +77518,7 @@ async function livePullProgress(){
       mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
       try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
       try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
+      try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
@@ -84780,6 +85127,7 @@ function completeConquestNode(node, rank){
   if(node && c13NodeIsAdminTest(node.mapId)) return; // 2026-11-07 (CONTENT13): the Drill Grounds keep no progress
   const progress = loadConquestProgress();
   const id = conquestNodeId(node.mapId, node.nodeId);
+  const cos2Was = {first: !progress.completed.includes(id), mapCleared: conquestMapCleared(node.mapId)}; // 2026-12-02 (package PERSONAL2): for cos2AfterClear below
   try{ const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === node.mapId), nx = here && !here.sub ? mains[mains.indexOf(here) + 1] : null;
     if(nx && !progress.completed.includes(id) && !isMapUnlocked(nx, progress)){ const p2 = Object.assign({}, progress, {completed: progress.completed.concat([id])});
       if(isMapUnlocked(nx, p2)) conquestAutoAdvanceTo = nx.id; } }catch(e){}
@@ -84797,6 +85145,7 @@ function completeConquestNode(node, rank){
       if(ok && Math.random() < n.chance) progress.found.push(conquestNodeId(map.id, n.key)); }); } }catch(e){}
   saveConquestProgress(progress);
   steamCheckProgress(); // 2026-10-18 (package C): Steam achievements for map clears and Babel Spire floors
+  try{ cos2AfterClear(node, cos2Was); }catch(e){} // 2026-12-02 (package PERSONAL2): first-clear cosmetics and the Map 3k pack
 }
 function findConquestNode(mapId, nodeKey){
   const map = CONQUEST_MAPS.find(m=>m.id===mapId); if(!map) return null;
@@ -105962,6 +106311,7 @@ async function resolveRoundCore(opts){
     if(m.mode!=='sandbox') await showEndSign(m);
     if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; } // 2026-10-24 (BV): it stays down
     m.over = true;
+    try{ cos2FightEnd(m); }catch(e){} // 2026-12-02 (package PERSONAL2): profile stats (damage done / taken ...) and the skirmish drop, before the card tally takes m._csEv
     try{ recordCardStatsForMatch(m); }catch(e){} // 2026-10-17 (card stats): this match's numbers per card, tallied when the browser is idle
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
     if(m.reopenSkirmishEditor) pendingSkirmishReopen = m.reopenSkirmishEditor;
@@ -108082,12 +108432,12 @@ function ui16LookAttrs(av, kinds){
 // "Brave Jay of the Glade": the prefix and suffix around the name, each in its own span
 function ui16NameHTML(av, name){
   av = av || {}; const p = ui16LookOf('prefix', av.prefix), s = ui16LookOf('suffix', av.suffix);
-  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${escapeHtml(name || '')}</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
+  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${cos2NameFxHTML(av, name || '') /* 2026-12-02 (package PERSONAL2): the worn name effect */}</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
 }
 // the player card: avatar, name with prefix and suffix, the title chip, on the chosen background inside the chosen border, in the chosen font
 function ui16PlayerCardHTML(av, name, opts){
   av = av || {}; opts = opts || {};
-  return `<div class="ui16-pcard${opts.cls ? ' ' + opts.cls : ''}" ${ui16LookAttrs(av)}>
+  return `<div class="ui16-pcard${opts.cls ? ' ' + opts.cls : ''}" ${ui16LookAttrs(av)}>${cos2DecoHTML(av) /* 2026-12-02 (package PERSONAL2): Decor 1-3 and the pet */}
     <span class="ui16-pcard-av">${avatarHTML(av, opts.size || 56)}</span>
     <span class="ui16-pcard-txt"><b class="ui16-name">${ui16NameHTML(av, name)}</b>${opts.noTitle ? '' : `<span class="avatar-title-chip" style="--av:${(AVATAR_COLORS.find(c=>c.id===av.color)||AVATAR_COLORS[0]).hex}">${escapeHtml(avatarTitleLabel(av))}</span>`}${opts.sub ? `<small>${opts.sub}</small>` : ''}</span>
   </div>`;
@@ -108097,19 +108447,16 @@ function ui16LookPickerHTML(av){
     <div class="ui16-picks" data-ui16-kind="${kind}">${UI16_LOOKS[kind].map(o=>{ const open = ui16LookUnlocked(o), on = ui16LookOf(kind, av[kind]).id === o.id;
       const swatch = kind === 'bg' || kind === 'border' || kind === 'font' ? `<i class="ui16-sw is-${kind}" data-ui16-${kind}="${o.id}" aria-hidden="true">${kind === 'font' ? 'Aa' : ''}</i>` : '';
       return `<button type="button" class="ui16-pick${on ? ' is-on' : ''}" data-ui16-pick="${kind}:${o.id}" ${open ? '' : 'disabled'} aria-pressed="${on}" title="${escapeAttr(open ? ui16LookName(kind, o.id) : '🔒 ' + ui16LookHint(o))}">${swatch}<span>${open ? '' : '🔒 '}${escapeHtml(ui16LookName(kind, o.id))}</span></button>`; }).join('')}</div>`;
-  return `<div class="ui16-looks">${row('bg')}${row('border')}${row('font')}${row('prefix')}${row('suffix')}</div>`;
+  return `<div class="ui16-looks">${row('font')}${row('prefix')}${row('suffix')}</div>`; // 2026-12-02 (package PERSONAL2): banner and border are worn from the Wardrobe
 }
 function avatarCustomizerHTML(){
   const av = loadAvatar();
   return `<div class="panel avatar-panel" id="avatarPanel">
     <h3>🎨 Your character</h3>
     ${ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 84, cls: 'ui16-preview'}) /* UI16 (2026-11-02, note 1): the preview is your player card, as rivals see it */}
-    <div class="inv-label">Character</div>
-    <div class="avatar-choices">${Registry.avatarCharacters().map(c=>`<button type="button" class="avatar-choice ${c.id===av.character?'is-on':''}" data-av-char="${c.id}" ${c.isUnlocked?'':'disabled'} title="${escapeAttr(c.isUnlocked ? c.name : '🔒 '+c.unlockHint)}" aria-pressed="${c.id===av.character}"><span class="ac-emoji">${c.isUnlocked?c.emoji:'🔒'}</span><span class="ac-name">${escapeHtml(c.name)}</span></button>`).join('')}</div>
+    <button type="button" class="btn small cos2-wardrobe-btn" data-cos2-open="avatar">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button>${'' /* 2026-12-02 (package PERSONAL2): character, title, banner and border are worn from the Wardrobe */}
     <div class="inv-label">Colour</div>
     <div class="avatar-swatches">${Registry.avatarColors().map(c=>`<button type="button" class="avatar-swatch ${c.id===av.color?'is-on':''}" data-av-color="${c.id}" style="--sw:${c.hex}" title="${escapeAttr(c.name)}" aria-label="${escapeAttr(c.name)}" aria-pressed="${c.id===av.color}"></button>`).join('')}</div>
-    <div class="inv-label">Title</div>
-    <div class="avatar-titles">${Registry.avatarTitles().map(t=>`<button type="button" class="avatar-title-opt ${t.id===av.title?'is-on':''}" data-av-title="${t.id}" ${t.isUnlocked?'':'disabled'} title="${escapeAttr(t.isUnlocked ? t.hint : '🔒 '+t.hint)}">${t.isUnlocked?'':'🔒 '}${escapeHtml(t.label)}</button>`).join('')}</div>
     ${ui16LookPickerHTML(av) /* UI16 (2026-11-02, note 1): background, border, font, the words before and after your name */}
     <p class="tk-hint">${escapeHtml(TX('ui.ui16-more-hint'))}</p>
   </div>`;
@@ -108118,10 +108465,9 @@ function wireAvatarCustomizer(){
   const panel = document.getElementById('avatarPanel'); if(!panel) return;
   panel.onclick = e=>{
     const b = e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.dataset.cos2Open){ const x = document.getElementById('pfCharClose'); if(x) x.click(); cos2OpenWardrobe(b.dataset.cos2Open); return; } // 2026-12-02 (package PERSONAL2)
     const av = loadAvatar();
-    if(b.dataset.avChar) av.character = b.dataset.avChar;
-    else if(b.dataset.avColor) av.color = b.dataset.avColor;
-    else if(b.dataset.avTitle) av.title = b.dataset.avTitle;
+    if(b.dataset.avColor) av.color = b.dataset.avColor;
     else if(b.dataset.ui16Pick){ const [k, id] = b.dataset.ui16Pick.split(':'); if(!UI16_LOOK_KINDS.includes(k) || !ui16LookUnlocked(UI16_LOOKS[k].find(o=> o.id === id))) return; av[k] = id; } // UI16 (2026-11-02)
     else return;
     saveAvatar(av);
@@ -108130,6 +108476,274 @@ function wireAvatarCustomizer(){
     const top = document.querySelector('.profile-avatar'); if(top) top.innerHTML = avatarHTML(av, 72);
   };
 }
+// PERSONAL2:BEGIN
+// 2026-12-02 (package PERSONAL2): cosmetics in the game. Rules and saves: BramblewoodCosmetics (bramblewood-cosmetics.js, canonical/cosmetics.json). Here:
+// profile items join the avatar lists, the game's progress feeds the unlock checks, first clears / packs / skirmish drops / achievements grant, fights
+// count the profile stats, the Wardrobe and the profile card draw. Items with no art yet draw their catalogue glyph (artTodo, PERSONAL6).
+const COS = BramblewoodCosmetics;
+const COS2_CAT_ORDER = ['profile', 'avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back', 'board-frame', 'battlefield', 'bramble-look', 'lane-pip', 'trigger-plate', 'tribe-flourish', 'emote', 'map-marker', 'trail', 'victory-sting', 'codex-cover'];
+const COS2_CAT_TX = {profile: 'ui.cos2-cat-profile', avatar: 'ui.cos2-cat-avatar', title: 'ui.cos2-cat-title', 'name-effect': 'ui.cos2-cat-name-effect', banner: 'ui.cos2-cat-banner', border: 'ui.cos2-cat-border', decor: 'ui.cos2-cat-decor', pet: 'ui.cos2-cat-pet',
+  'card-skin': 'ui.cos2-cat-card-skin', foil: 'ui.cos2-cat-foil', arrival: 'ui.cos2-cat-arrival', farewell: 'ui.cos2-cat-farewell', 'card-back': 'ui.cos2-cat-card-back', 'board-frame': 'ui.cos2-cat-board-frame', battlefield: 'ui.cos2-cat-battlefield',
+  'bramble-look': 'ui.cos2-cat-bramble-look', 'lane-pip': 'ui.cos2-cat-lane-pip', 'trigger-plate': 'ui.cos2-cat-trigger-plate', 'tribe-flourish': 'ui.cos2-cat-tribe-flourish', emote: 'ui.cos2-cat-emote', 'map-marker': 'ui.cos2-cat-map-marker',
+  trail: 'ui.cos2-cat-trail', 'victory-sting': 'ui.cos2-cat-victory-sting', 'codex-cover': 'ui.cos2-cat-codex-cover'};
+const COS2_STAT_TX = {wins: 'ui.cos2-stat-wins', highestMap: 'ui.cos2-stat-highestMap', favouriteCard: 'ui.cos2-stat-favouriteCard', damageDone: 'ui.cos2-stat-damageDone', damageTaken: 'ui.cos2-stat-damageTaken',
+  arenaRating: 'ui.cos2-stat-arenaRating', bestStreak: 'ui.cos2-stat-bestStreak', favouriteTribe: 'ui.cos2-stat-favouriteTribe', biggestHit: 'ui.cos2-stat-biggestHit', flawlessWins: 'ui.cos2-stat-flawlessWins'};
+const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet']); // the others draw in play from PERSONAL3 / 4
+const COS2_SLOT_OF = {avatar: 'avatar', title: 'title', 'name-effect': 'nameEffect', banner: 'banner', border: 'border', pet: 'pet1'};
+const COS2_DECOR = ['decor1', 'decor2', 'decor3'];
+// the profile items join the lists every look is drawn from (versus screen, ghosts, raids), so a rival's pick draws the same
+COS.items().forEach(it=>{ if(it.legacy == null) return;
+  if(it.category === 'avatar' && !AVATAR_CHARACTERS.some(c=> c.id === it.legacy)) AVATAR_CHARACTERS.push({id: it.legacy, name: it.name, emoji: it.glyph});
+  if(it.category === 'title' && !AVATAR_TITLES.some(t=> t.id === it.legacy)) AVATAR_TITLES.push({id: it.legacy, label: it.name, hint: ''});
+  if(it.category === 'banner' && !UI16_LOOKS.bg.some(o=> o.id === it.legacy)) UI16_LOOKS.bg.push({id: it.legacy});
+  if(it.category === 'border' && !UI16_LOOKS.border.some(o=> o.id === it.legacy)) UI16_LOOKS.border.push({id: it.legacy}); });
+function cos2MapFights(n, kinds){
+  const id = mapIdAt(n), p = loadConquestProgress();
+  return CONQUEST_MAPS.filter(m=> m.id === id || m.parent === id).reduce((t, m)=> t + m.nodes.filter(x=> x.kind !== 'tutorial' && (!kinds || kinds.includes(baseKind(x.kind || 'skirmish'))) && p.completed.includes(conquestNodeId(m.id, x.key))).length, 0);
+}
+function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{ if(conquestMapCleared(m.id)) h = i; }); }catch(e){} return h; }
+// what the unlock checks read from the game (one progress read per call)
+function cos2Ctx(){
+  const cleared = {}, mc = n=> n < 0 ? false : (n in cleared ? cleared[n] : (cleared[n] = conquestMapCleared(mapIdAt(n))));
+  const tier = (()=>{ try{ return rankForRating(myRating).tierIndex; }catch(e){ return -1; } })();
+  return {mapCleared: mc, achievement: id=> myClaimedAchievements.has(id), achievementClaimed: id=> myClaimedAchievements.has(id),
+    rankAtLeast: r=> tier >= RANK_TIERS.findIndex(t=> t.toLowerCase() === String(r || '').toLowerCase()) && RANK_TIERS.some(t=> t.toLowerCase() === String(r || '').toLowerCase()),
+    bossBeaten: n=> cos2MapFights(n, ['boss', 'finalboss']) > 0, skirmishWins: n=> cos2MapFights(n, ['skirmish']), level: (()=>{ try{ return playerLevelInfo().level; }catch(e){ return 0; } })()};
+}
+// the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
+function cos2SyncAvatar(){
+  const av = loadAvatar(), p = COS.avatarPatch(), before = JSON.stringify(av);
+  Object.keys(p).forEach(k=>{ if(p[k] != null) av[k] = p[k]; else if(k === 'character') av.character = defaultAvatar().character; else delete av[k]; });
+  if(JSON.stringify(av) !== before) saveAvatar(av);
+}
+let cos2Toasted = false;
+function cos2Boot(){
+  COS.migrateAvatar(loadAvatar());
+  const r = COS.catchUp(cos2Ctx()), n = r.granted.length + r.packs.length;
+  cos2SyncAvatar();
+  if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
+}
+if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);
+function cos2Granted(ids){
+  ids = (ids || []).filter(Boolean); if(!ids.length) return;
+  showToast(ids.length === 1 ? TX('ui.cos2-toast-new', {name: _t(COS.item(ids[0]).name)}) : TX('ui.cos2-toast-new-n', {n: ids.length}), 'ok');
+}
+// a fight's first clear: its map's skirmish / boss items, the map's own items and (Maps 3, 6 ... 39) the cosmetic pack
+function cos2AfterClear(node, was){
+  if(!node || node.adminTest || !was) return;
+  const map = CONQUEST_MAPS.find(m=> m.id === node.mapId), n = mapNumberOf(node.mapId); if(!map || n == null) return;
+  const f = findConquestNode(node.mapId, node.nodeId), bk = baseKind(((f && f.node) || node).kind || 'skirmish');
+  let got = [];
+  if(was.first && bk === 'skirmish') got = got.concat(COS.grantEvent({kind: 'skirmish', map: n}));
+  if(was.first && !map.sub && (bk === 'boss' || bk === 'finalboss')) got = got.concat(COS.grantEvent({kind: 'bossFirst', map: n}));
+  if(!map.sub && !was.mapCleared && conquestMapCleared(node.mapId)){
+    got = got.concat(COS.grantEvent({kind: 'mapClear', map: n}));
+    const pk = COS.openPack(n); if(pk && pk.fresh){ cos2Pending.push({id: pk.id, kind: 'pack'}); cos2ShowSoon(); }
+  }
+  cos2Granted(got);
+}
+// a finished fight: the profile stats (road, skirmish, PvP, Arena, Async; not Practice, Sandbox or tests) and one drop roll on a won skirmish
+const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice']);
+function cos2FightEnd(m){
+  if(!m || m._cos2Done) return; m._cos2Done = true;
+  if(COS2_UNCOUNTED.has(m.mode) || m.fxLib || m.testKit || m.adminTest || m.proFight || m.towerReplay) return;
+  const side = (m.mode === 'liveRanked' && m.liveMySeat === 2) ? 'B' : 'A', me = side === 'A' ? 1 : 2, won = m.winner === me, defs = getCardDefs();
+  let done = 0, taken = 0, hit = 0;
+  Object.values(m.stats || {}).forEach(s=>{ if(!s) return; const d = Math.max(0, Number(s.dealt) || 0); if(s.side === side) done += d; else taken += d; });
+  (m._csEv || []).forEach(list=> (list || []).forEach(e=>{ if(e && e.type === 'hit' && e.side === side) hit = Math.max(hit, Number(e.dmg) || 0); }));
+  const cards = [...new Set(Object.values(m.stats || {}).filter(s=> s && s.side === side).map(s=> String(s.defId || '').split('~')[0]).filter(id=> defs[id]))];
+  const pl = m.players && m.players[me], hq = pl && pl.hq, tribes = [];
+  try{ if(won && pl && pl.row){ const c = {}; [...pl.row.left, ...pl.row.center, ...pl.row.right].forEach(u=>{ const d = u && defs[u.defId], g = d && d.animal ? animalGroupOf(d.animal) : ''; if(g) c[g] = (c[g] || 0) + 1; });
+    Object.keys(c).forEach(g=>{ if(c[g] >= 3) tribes.push(g); }); } }catch(e){}
+  const nd = m.mode === 'conquest' ? m.conquestNode : null;
+  COS.fightEnd({won, damageDone: done, damageTaken: taken, biggestHit: hit, flawless: !!(won && hq && hq.hp >= hq.maxHp), cards, tribes, road: !!nd, map: nd ? mapNumberOf(nd.mapId) : null});
+  if(won && nd){ const f = findConquestNode(nd.mapId, nd.nodeId);
+    if(baseKind(((f && f.node) || nd).kind || 'skirmish') === 'skirmish'){ const id = COS.skirmishDrop(cos2HighestMap()); if(id){ cos2Pending.push({id, kind: 'drop'}); cos2ShowSoon(); } } }
+}
+// the reveal waits for the results and the map's own moments, then shows each new item once
+const cos2Pending = [];
+function cos2ShowSoon(tries){
+  tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
+  cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
+    try{ const po = document.getElementById('packOpenOverlay');
+      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .cos2-reveal'); }catch(e){}
+    if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
+}
+function cos2SlotFor(it, ctx){
+  if(it.category !== 'decor') return COS2_SLOT_OF[it.category] || it.category;
+  return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
+}
+function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
+function cos2GlyphHTML(it){
+  if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
+  if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
+  if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
+  return escapeHtml(it.glyph);
+}
+function cos2Reveal(p){
+  const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
+  const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
+  ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
+    <div class="cos2-reveal-kick">${p.kind === 'drop' ? '✨' : '🎁'} ${escapeHtml(TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'))}</div>
+    <div class="cos2-reveal-item"><span class="cos2-reveal-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><b>${escapeHtml(it.name)}</b><small>${escapeHtml(rarityLabelOf(it.rarity))} · ${escapeHtml(TX(COS2_CAT_TX[it.category]))}</small></div>
+    <div class="cos2-reveal-btns"><button type="button" class="btn primary" data-act="wear">${escapeHtml(TX('ui.cos2-wear-it'))}</button><button type="button" class="btn" data-act="ok">${escapeHtml(_t('Continue'))}</button></div></div>`;
+  document.body.appendChild(ov);
+  try{ SoundKit.reward && SoundKit.reward(); }catch(e){}
+  const close = ()=>{ ov.remove(); if(cos2Pending.length) cos2ShowSoon(); };
+  ov.onclick = e=>{ const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.act === 'wear'){ COS.wear(cos2SlotFor(it, cos2Ctx()), it.id); COS.markSeen([it.id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
+    close(); };
+  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } });
+  setTimeout(()=>{ const b = ov.querySelector('[data-act="wear"]'); if(b) b.focus(); }, 30);
+}
+// the worn name effect (TEXTFX1's four effects; the colours are the item's)
+function cos2NameFxHTML(av, name){
+  const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
+  if(!fx) return escapeHtml(name);
+  const c = fx.colors || [], cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
+  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-${'abc'[i]}:${x}`).join(';');
+  return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
+}
+// Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
+function cos2DecoHTML(av){
+  av = av || {}; const out = [];
+  (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${escapeHtml(it.glyph)}</span>`); });
+  const pet = typeof av.pet === 'string' ? COS.item('pet:' + av.pet) : null;
+  if(pet) out.push(`<span class="cos2-deco is-pet${fxAtLeast('med') && !reducedMotion() ? ' is-idle' : ''}" aria-hidden="true">${escapeHtml(pet.glyph)}</span>`);
+  return out.join('');
+}
+function cos2StatValue(id){
+  const st = COS.stats(), ms = loadMatchStats(), defs = getCardDefs(), num = x=> Math.round(Number(x) || 0).toLocaleString();
+  switch(id){
+    case 'wins': return num(Math.max(ms.wins || 0, st.wins));
+    case 'highestMap': { const n = cos2HighestMap(); return n >= 0 ? _t('Map {n}', {n}) : '-'; }
+    case 'favouriteCard': { const c = COS.topOf(st.cardUse); return c && defs[c] ? _t(defs[c].name) : '-'; }
+    case 'favouriteTribe': { const t = COS.topOf(st.tribeWins); return t ? t.charAt(0).toUpperCase() + t.slice(1) : '-'; }
+    case 'arenaRating': return num(myRating);
+    case 'bestStreak': return num(Math.max(ms.bestWinStreak || 0, st.bestStreak));
+    default: return num(st[id]);
+  }
+}
+function cos2HintText(s, it){
+  s = s || {}; const n = s.map != null ? s.map : (it ? it.map : null), aid = s.id || s.achievement, ad = aid ? ACHIEVEMENT_DEFS.find(x=> x.id === aid) : null;
+  switch(s.kind){
+    case 'mapClear': return TX('ui.cos2-hint-map', {n});
+    case 'bossFirst': return TX('ui.cos2-hint-boss', {n});
+    case 'skirmish': return TX('ui.cos2-hint-skirmish', {n});
+    case 'pack': return TX('ui.cos2-hint-pack', {n});
+    case 'level': return TX('ui.cos2-hint-level', {n: s.level});
+    case 'achievement': return ad ? TX('ui.cos2-hint-ach', {name: _t(ad.title)}) : TX('ui.cos2-hint-later');
+    case 'arena': return s.rank ? TX('ui.cos2-hint-rank', {rank: _t(s.rank.charAt(0).toUpperCase() + s.rank.slice(1))}) : TX('ui.cos2-hint-later');
+    default: return TX('ui.cos2-hint-later');
+  }
+}
+// the profile card's strip: badges, collection level, stat lines, the showcase card and the Wardrobe button
+function cos2StripHTML(){
+  const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
+  const badges = prof.badges.filter(id=> myClaimedAchievements.has(id)).slice(0, nB).map(id=> ACHIEVEMENT_DEFS.find(d=> d.id === id)).filter(Boolean)
+    .map(d=> `<span class="cos2-badge" title="${escapeAttr(_t(d.title))}" aria-label="${escapeAttr(_t(d.title))}">${escapeHtml(d.icon || '🏅')}</span>`).join('');
+  let coll = ''; if(prof.showCollectionLevel && COS.collectionLevelOpen(ctx)){ const s = collectionStats(); coll = `<span class="cos2-chip" title="${escapeAttr(_t('Collection level'))}"><span aria-hidden="true">📚</span> <b>${Number(s.levelSum || 0).toLocaleString()}</b></span>`; }
+  const since = TX('ui.cos2-since', {date: new Date(COS.stats().since).toLocaleDateString()}), retro = new Set(['wins', 'highestMap', 'arenaRating']);
+  const lines = prof.statLines.filter(id=> open.has(id) && COS2_STAT_TX[id]).slice(0, nL).map(id=> `<span class="cos2-chip"${retro.has(id) ? '' : ` title="${escapeAttr(since)}"`}><small>${escapeHtml(TX(COS2_STAT_TX[id]))}</small> <b>${escapeHtml(cos2StatValue(id))}</b></span>`).join('');
+  const scOpen = COS.unlocked(((COS.catalogue.proposedSlots || [])[0] || {}).unlock, ctx), sd = scOpen && prof.showcaseCard ? defs[prof.showcaseCard] : null;
+  const sc = sd && !sd.locked && !sd.test ? `<span class="cos2-show" title="${escapeAttr(TX('ui.cos2-showcase'))}">${cardTileHTML(sd, {inPlay: true})}</span>` : '';
+  const isNew = COS.items().some(it=> COS.isNew(it.id, c));
+  return `<div class="cos2-strip">${badges ? `<span class="cos2-badges">${badges}</span>` : ''}${coll}${lines}${sc}<button type="button" class="btn small cos2-wardrobe-btn${isNew ? ' has-new' : ''}" data-cos2-open="">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</button></div>`;
+}
+// an achievement's cosmetics, on its row beside the Leaves and Dust
+function cos2AchvChipsHTML(achvId){
+  return COS.items().filter(it=> it.source.kind === 'achievement' && it.source.achievement === achvId)
+    .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}"><span aria-hidden="true">${cos2GlyphHTML(it)}</span> ${escapeHtml(it.name)}</span>`).join('');
+}
+// five achievements that pay Decor and Pets (PERSONAL1b)
+{ let pebble = 'Pebble Beach'; try{ const pm = CONQUEST_MAPS.find(m=> m.id === mapIdAt(4)); if(pm) pebble = pm.name; }catch(e){}
+  ACHIEVEMENT_DEFS.push(
+    {id: 'tide_pooler', cat: 'road', tier: 1, icon: '🐚', title: TX('ui.cos2-ach-tide'), desc: TX('ui.cos2-ach-tide-d', {map: pebble}), target: 3, progress: ()=> cos2MapFights(4), reward: {}},
+    {id: 'night_shift', cat: 'battle', tier: 2, icon: '🌙', title: TX('ui.cos2-ach-night'), desc: TX('ui.i2-ach-win-n', {n: 10}), target: 10, progress: ctx=> ctx.wins, reward: {}},
+    {id: 'sunwalker', cat: 'road', tier: 3, icon: '🌞', title: TX('ui.cos2-ach-sun'), desc: TX('ui.cos2-ach-sun-d', {n: 20}), target: 1, progress: ()=> conquestMapCleared(mapIdAt(20)) && !(COS.stats().mapLosses['20'] > 0) ? 1 : 0, reward: {}},
+    {id: 'dune_friend', cat: 'road', tier: 2, icon: '🦊', title: TX('ui.cos2-ach-dune'), desc: TX('ui.cos2-hint-map', {n: 20}), target: 1, progress: ()=> conquestMapCleared(mapIdAt(20)) ? 1 : 0, reward: {}},
+    {id: 'canopy_collector', cat: 'collection', tier: 3, icon: '🦜', title: TX('ui.cos2-ach-canopy'), desc: TX('ui.cos2-ach-canopy-d', {a: 36, b: 40}), target: 1, reward: {},
+      progress: ()=>{ const defs = getCardDefs(), ids = [36, 37, 38, 39, 40].flatMap(n=>{ try{ return mapPoolIds(mapIdAt(n)); }catch(e){ return []; } }).filter(id=> defs[id]); return ids.length && ids.every(id=> !defs[id].locked) ? 1 : 0; }}); }
+// ---- the Wardrobe (Profile -> 🎨 Wardrobe): category tabs, owned and locked items, tap to wear, the player card as the preview ----
+let cos2Tab = 'avatar', cos2DecorSlot = 'decor1', cos2Sel = null;
+function cos2OpenWardrobe(tab){
+  if(tab && COS2_CAT_TX[tab]) cos2Tab = tab;
+  let ov = document.getElementById('cos2Overlay');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'cos2Overlay'; ov.className = 'modal-overlay cos2-overlay'; document.body.appendChild(ov);
+    ov.addEventListener('click', cos2WardrobeClick); ov.addEventListener('change', cos2WardrobeChange);
+    ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); cos2CloseWardrobe(); } }); }
+  ov.hidden = false; cos2RenderWardrobe();
+  setTimeout(()=>{ const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){} t.focus({preventScroll: true}); } }, 30);
+}
+function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); }
+function cos2RenderWardrobe(){
+  const ov = document.getElementById('cos2Overlay'); if(!ov || ov.hidden) return;
+  const ctx = cos2Ctx(), c = COS.load(), av = loadAvatar(), cats = COS.catalogue.categories, keepX = (ov.querySelector('.cos2-tabs') || {}).scrollLeft || 0;
+  const tabs = COS2_CAT_ORDER.map(cat=>{ const items = cat === 'profile' ? [] : cats[cat].items, own = items.filter(it=> COS.isOwned(it.id, c)).length, nw = items.some(it=> COS.isNew(it.id, c)), on = cat === cos2Tab;
+    return `<button type="button" class="cos2-tab${on ? ' is-on' : ''}${nw ? ' has-new' : ''}" role="tab" aria-selected="${on}" data-cos2-tab="${cat}"><span aria-hidden="true">${cat === 'profile' ? '📇' : escapeHtml(cats[cat].glyph)}</span><b>${escapeHtml(TX(COS2_CAT_TX[cat]))}</b>${cat === 'profile' ? '' : `<small>${own}/${items.length}</small>`}</button>`; }).join('');
+  ov.innerHTML = `<div class="modal cos2-modal" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.cos2-wardrobe'))}">
+    <button type="button" class="modal-close-btn" data-cos2-close aria-label="${escapeAttr(_t('Close'))}">✕</button>
+    <h3 class="cos2-h">🎨 ${escapeHtml(TX('ui.cos2-wardrobe'))}</h3>
+    <div class="cos2-preview">${ui16PlayerCardHTML(av, myProfile ? myProfile.name : 'Guest', {size: 60, cls: 'cos2-pcard'})}</div>
+    <div class="cos2-tabs" role="tablist">${tabs}</div>
+    <div class="cos2-body" role="tabpanel">${cos2Tab === 'profile' ? cos2ProfileTabHTML(ctx) : cos2GridHTML(cos2Tab, c, ctx)}</div></div>`;
+  const row = ov.querySelector('.cos2-tabs'); if(row){ row.scrollLeft = keepX; syncSubtabsFade(row); }
+  if(cos2Tab !== 'profile') COS.markSeen(cats[cos2Tab].items.map(it=> it.id));
+}
+function cos2GridHTML(cat, c, ctx){
+  const items = COS.catalogue.categories[cat].items, isDecor = cat === 'decor', worn = isDecor ? COS2_DECOR.map(s=> COS.worn(s, c)) : [COS.worn(COS2_SLOT_OF[cat] || cat, c)];
+  const slots = isDecor ? `<div class="cos2-slots">${COS2_DECOR.map((s, i)=>{ const open = COS.slotOpen(s, ctx), w = COS.item(COS.worn(s, c)), spec = (COS.slots().find(x=> x.id === s) || {}).unlock, on = s === cos2DecorSlot;
+      return `<button type="button" class="cos2-slot${on ? ' is-on' : ''}" data-cos2-slot="${s}" aria-pressed="${on}" ${open ? '' : 'disabled'}><span aria-hidden="true">${open ? (w ? escapeHtml(w.glyph) : '➕') : '🔒'}</span> ${escapeHtml(TX('ui.cos2-decor-n', {n: i + 1}))}${open ? '' : ` <small>${escapeHtml(cos2HintText(spec))}</small>`}</button>`; }).join('')}</div>` : '';
+  const note = COS2_DRAWN.has(cat) ? '' : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-later'))}</p>`;
+  const tiles = items.map(it=>{ const own = COS.isOwned(it.id, c), on = worn.includes(it.id), nw = COS.isNew(it.id, c);
+    return `<button type="button" class="cos2-tile${own ? '' : ' is-locked'}${on ? ' is-on' : ''}${nw ? ' is-new' : ''}${it.id === cos2Sel ? ' is-sel' : ''}" data-cos-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" aria-pressed="${on}">
+      <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
+  const sel = cos2Sel ? COS.item(cos2Sel) : null;
+  const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
+  return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}`;
+}
+function cos2ProfileTabHTML(ctx){
+  const prof = COS.profile(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), PU = COS.catalogue.profileUnlocks;
+  const claimed = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)), shownB = prof.badges.filter(id=> myClaimedAchievements.has(id)).length;
+  const badges = claimed.length ? claimed.map(d=>{ const on = prof.badges.includes(d.id);
+    return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-badge="${escapeAttr(d.id)}" aria-pressed="${on}" ${!on && shownB >= nB ? 'disabled' : ''}><span aria-hidden="true">${escapeHtml(d.icon || '🏅')}</span> ${escapeHtml(d.title)}</button>`; }).join('') : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-badges-none'))}</p>`;
+  const openIds = PU.stats.filter(s=> COS.unlocked(s.unlock, ctx)).map(s=> s.id), shownL = prof.statLines.filter(id=> openIds.includes(id)).length;
+  const stats = PU.stats.map(s=>{ const open = openIds.includes(s.id), on = open && prof.statLines.includes(s.id);
+    return `<button type="button" class="cos2-pick${on ? ' is-on' : ''}" data-cos2-stat="${s.id}" aria-pressed="${on}" ${!open || (!on && shownL >= nL) ? 'disabled' : ''}>${open ? '' : '🔒 '}${escapeHtml(TX(COS2_STAT_TX[s.id]))}${open ? '' : ` <small>${escapeHtml(cos2HintText(s.unlock))}</small>`}</button>`; }).join('');
+  const collOpen = COS.collectionLevelOpen(ctx), scSpec = ((COS.catalogue.proposedSlots || [])[0] || {}).unlock, scOpen = COS.unlocked(scSpec, ctx), defs = getCardDefs();
+  const owned = Object.keys(defs).filter(id=> defs[id] && !defs[id].test && !defs[id].locked && defs[id].name).sort((a, b)=> defs[a].name.localeCompare(defs[b].name));
+  return `<h4 class="cos2-sub">${escapeHtml(TX('ui.cos2-badges'))} <small>${Math.min(shownB, nB)}/${nB}</small></h4><div class="cos2-picks">${badges}</div>
+    <h4 class="cos2-sub">${escapeHtml(TX('ui.cos2-stat-lines'))} <small>${Math.min(shownL, nL)}/${nL}</small></h4><div class="cos2-picks">${stats}</div>
+    <p class="cos2-note">${escapeHtml(TX('ui.cos2-since', {date: new Date(COS.stats().since).toLocaleDateString()}))}</p>
+    <label class="cos2-check"><input type="checkbox" data-cos2-coll ${prof.showCollectionLevel ? 'checked' : ''} ${collOpen ? '' : 'disabled'}> ${escapeHtml(TX('ui.cos2-show-coll'))}${collOpen ? '' : ` <small>🔒 ${escapeHtml(cos2HintText(PU.collectionLevel.unlock))}</small>`}</label>
+    <label class="cos2-check">${escapeHtml(TX('ui.cos2-showcase'))} <select data-cos2-showcase ${scOpen ? '' : 'disabled'}><option value="">${escapeHtml(TX('ui.cos2-none'))}</option>${owned.map(id=> `<option value="${escapeAttr(id)}"${prof.showcaseCard === id ? ' selected' : ''}>${escapeHtml(defs[id].name)}</option>`).join('')}</select>${scOpen ? '' : ` <small>🔒 ${escapeHtml(cos2HintText(scSpec))}</small>`}</label>`;
+}
+function cos2WardrobeClick(e){
+  const ov = document.getElementById('cos2Overlay'); if(e.target === ov){ cos2CloseWardrobe(); return; }
+  const b = e.target.closest('button'); if(!b || b.disabled) return;
+  if(b.hasAttribute('data-cos2-close')){ cos2CloseWardrobe(); return; }
+  if(b.hasAttribute('data-cos2-editor')){ cos2CloseWardrobe(); openCharacterEditor(); return; }
+  if(b.dataset.cos2Tab){ cos2Tab = b.dataset.cos2Tab; cos2Sel = null; cos2RenderWardrobe(); const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'nearest'}); }catch(e){} t.focus({preventScroll: true}); } return; }
+  if(b.dataset.cos2Slot){ cos2DecorSlot = b.dataset.cos2Slot; cos2RenderWardrobe(); return; }
+  if(b.dataset.cos2Badge || b.dataset.cos2Stat){ const prof = COS.profile(), k = b.dataset.cos2Badge ? 'badges' : 'statLines', id = b.dataset.cos2Badge || b.dataset.cos2Stat;
+    COS.setProfile({[k]: prof[k].includes(id) ? prof[k].filter(x=> x !== id) : prof[k].concat(id)}); try{ livePushProgress(false); }catch(e){} cos2RenderWardrobe(); return; }
+  const id = b.dataset.cosId; if(!id) return;
+  const it = COS.item(id); cos2Sel = id;
+  if(it && COS.isOwned(id)){ const slot = it.category === 'decor' ? cos2DecorSlot : (COS2_SLOT_OF[it.category] || it.category), canOff = it.category === 'decor' || it.category === 'pet';
+    if(canOff && COS.worn(slot) === id) COS.wear(slot, null); else COS.wear(slot, id);
+    cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
+  cos2RenderWardrobe();
+  const t = ov.querySelector(`.cos2-tile[data-cos-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true});
+}
+function cos2WardrobeChange(e){
+  const el = e.target;
+  if(el.matches('[data-cos2-coll]')) COS.setProfile({showCollectionLevel: !!el.checked});
+  else if(el.matches('[data-cos2-showcase]')) COS.setProfile({showcaseCard: el.value || null});
+  else return;
+  try{ livePushProgress(false); }catch(err){}
+}
+// PERSONAL2:END
 /* ---- VS screen (2026-10-03, per explicit request: "When a player goes with Async Arena and vs PC,
    there will be a VS screen, with the enemy player's name and their deck's name (+ yours)."). ---- */
 const VS_OPPONENT_NAMES = ['Thistle Tess','Mossback Mo','Pip Underbough','Captain Reedwhistle','Old Burr','Sable Quill','Juniper Fen','Bramble Raider','Hazel Thornwick','Wren Puddlefoot'];
@@ -122826,7 +123440,7 @@ setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500)
 function profileHeroHTML(){
   const av = loadAvatar(), L = playerLevelInfo(), rank = rankForRating(myRating);
   const name = myProfile ? myProfile.name : 'Guest';
-  return `<section class="pf-hero" ${ui16LookAttrs(av) /* UI16 (2026-11-02, note 1): the header is your player card: its background, border and font */}>
+  return `<section class="pf-hero" ${ui16LookAttrs(av) /* UI16 (2026-11-02, note 1): the header is your player card: its background, border and font */}>${cos2DecoHTML(av) /* 2026-12-02 (package PERSONAL2) */}
     <button type="button" class="pf-avatar-btn" id="pfAvatarBtn" title="${escapeAttr(TX('ui.ui16-edit-card'))}" aria-label="${escapeAttr(TX('ui.ui16-edit-card'))} (${escapeAttr(avatarTitleLabel(av))})">
       <span class="pf-title">${escapeHtml(avatarTitleLabel(av))}</span>
       <span class="pf-avatar">${avatarHTML(av, 104)}</span>
@@ -122841,6 +123455,7 @@ function profileHeroHTML(){
       <span class="conquest-rank-badge">${rank.label}</span>
       <small>Rating ${Math.round(myRating)}</small>
     </div>
+    ${cos2StripHTML() /* 2026-12-02 (package PERSONAL2): badges, collection level, stat lines, showcase card, the Wardrobe */}
   </section>`;
 }
 function profileTilesHTML(){
@@ -123076,6 +123691,7 @@ function renderProfile(){
   </div>`;
   wireMatchLogPanel(root);
   document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
+  root.querySelectorAll('[data-cos2-open]').forEach(b=> b.onclick = ()=> cos2OpenWardrobe(b.dataset.cos2Open)); // 2026-12-02 (package PERSONAL2)
   document.getElementById('pfAchvBtn').onclick = ()=> switchTab('achievements');
   { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; } // 2026-10-18 (package C)
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);

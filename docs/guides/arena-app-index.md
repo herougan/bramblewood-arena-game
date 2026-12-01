@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 1861, `escapeAttr` 1296, `getCardDefs` 631, `numOr` 403, `boardCardEl` 357, `showToast` 307, `reducedMotion` 264, `floatText` 206, `fxAtLeast` 167, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 136, `switchTab` 118, `fnoise` 106, `mapNumberOf` 101, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 83, `conquestNodeId` 80, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `cardBaseLevel` 72, `hqTileEl` 71, `viewerHandPid` 62, `grantText` 61, `grantCurrency` 59, `findConquestNode` 58, `baseKind` 58, `mainConquestMaps` 53, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 48, `saveCurrencies` 48, `unlockCardForPlayer` 47, `updateCardStatusDisplay` 46, `loadTutorialDone` 46, `loadDialogueFlags` 46, `isMapUnlocked` 45, `fxLevel` 45, `deckTotal` 45, `dnFloat` 41, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `cardSourceOf` 39, `mapIdAt` 37, `loadFactionChoice` 36, `skillDefOf` 35, `loadTutorial2Done` 35, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `dnLogNum` 33, `setDialogueFlag` 32, `isEasterEgg` 32, `getCardLevel` 32
+`escapeHtml` 1902, `escapeAttr` 1311, `getCardDefs` 636, `numOr` 406, `boardCardEl` 361, `showToast` 309, `reducedMotion` 270, `floatText` 207, `fxAtLeast` 174, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 137, `switchTab` 118, `fnoise` 106, `mapNumberOf` 104, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 84, `conquestNodeId` 81, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `cardBaseLevel` 72, `hqTileEl` 71, `baseKind` 63, `viewerHandPid` 62, `grantText` 61, `findConquestNode` 60, `grantCurrency` 59, `mainConquestMaps` 54, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 49, `saveCurrencies` 48, `updateCardStatusDisplay` 47, `unlockCardForPlayer` 47, `loadTutorialDone` 46, `loadDialogueFlags` 46, `isMapUnlocked` 45, `fxLevel` 45, `deckTotal` 45, `mapIdAt` 43, `dnFloat` 42, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `cardSourceOf` 39, `loadFactionChoice` 36, `skillDefOf` 35, `loadTutorial2Done` 35, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `setDialogueFlag` 32, `isEasterEgg` 32, `getCardLevel` 32
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -52,6 +52,7 @@
 - `UI19_MC_SKILLS`: no test names it
 - `UI17_OVERVIEW`: ui17-2026-11-03.js
 - `NE_DECK`: ne-2026-10-24.js
+- `PERSONAL2`: no test names it
 - `FORGE_UX`: ux-2026-10-19.js
 - `SCALE_TRAIL`: scale-trail-2026-10-18.js
 - `FORGE_FG`: fg-2026-10-19.js

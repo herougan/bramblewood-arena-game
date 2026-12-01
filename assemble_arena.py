@@ -32,6 +32,8 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-texts.js", encoding="utf-8").re
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-a11y.js", encoding="utf-8").read()
 # 2026-10-19 (package G, guild skills): the skill list, costs and the Rooted Walls bramble Health math (BramblewoodGuild), DOM-free.
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-guild.js", encoding="utf-8").read()
+# 2026-12-02 (package PERSONAL2): the cosmetics catalogue (canonical/cosmetics.json) and its DOM-free rules (BramblewoodCosmetics)
+ghosts_src += "\nvar __COSMETICS__ = " + json.dumps(json.load(open(SCRATCH + "canonical/cosmetics.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-cosmetics.js", encoding="utf-8").read()
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-places.js", encoding="utf-8").read()  # 2026-11-13 (package UIFX1): BramblewoodPlaces, the places' entrances (switchTab's hook)
 # 2026-11-13 (package UIFX3): the story staging (window.StoryUI): dialogue as a scene (sides, nameplates, typing with a voice, moods,
 # vignette / letterbox / ambience) and the battlefield bubbles' pop. Defines functions only; arena_app.js's dialogue code calls it.
