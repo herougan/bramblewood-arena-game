@@ -1,0 +1,423 @@
+{
+ "_about": "BIOAUDIT1 (2026-12-02), docs/design/bioaudit1-2026-12-02.md. swaps: per map id (canonical/map-pools.json key), replace card `out` with card `in` in that map's list (whichever tier holds `out`: cards / special / submap). If `out` is a map-source card (a node reward), re-point the reward to `in`. skillFixes: canonical/cards.json effect keys; 'key N' in add sets that value; 'key N' in remove lowers the value by N (removes it at 0); a bare key removes the skill. Afterwards: re-fit budgets (Map term, levelBonus 85-100%), set source {kind:'pack'} on cards with none, regenerate card-obtain-maps.json and the pack pools.",
+ "swaps": [
+  {
+   "map": "mc",
+   "out": "chipmunk-skirmisher",
+   "in": "shell-drop-gull",
+   "why": "Gannet Cliffs is a seabird cliff; a woodland chipmunk does not live there. Herring gulls drop shells on cliff rocks. Same common 0-cost archer (Arrow stays at 4 in Run B)."
+  },
+  {
+   "map": "mc",
+   "out": "balloon-archer",
+   "in": "great-skua",
+   "why": "A mouse in a balloon is not a cliff animal. Great Skuas nest by sea cliffs and rob gannets. It is CARDMAP1's own Map 5 pack-bonus card; its Dogfighter gives Run B its second Dogfighter. Stays in Pack 1."
+  },
+  {
+   "map": "mc",
+   "out": "feral-tomcat",
+   "in": "razorbill",
+   "why": "A tomcat is a house animal. Razorbills nest on sea-cliff ledges. CARDMAP1 bonus card, stays in Pack 1. Its Bleed becomes Swift (skillFixes), so Bleed still starts at Map 6."
+  },
+  {
+   "map": "m2",
+   "out": "platypus-spur",
+   "in": "lionfish",
+   "why": "A platypus lives in Australian freshwater streams, but Sunken Hollow is an Ocean-run shelf. Lionfish: same rarity, cost and stats (4/4), keeps Venomous. CARDMAP1's Map 14 bonus card. Electricity stays at 3 in Run E."
+  },
+  {
+   "map": "m2",
+   "out": "lotus-frog",
+   "in": "lions-mane-jelly",
+   "why": "A lotus frog is a freshwater frog. Lion's mane jellyfish drift over cold sea shelves: same uncommon cost-1 slot, keeps Reach."
+  },
+  {
+   "map": "m2",
+   "out": "river-mink",
+   "in": "conger-eel",
+   "why": "A river mink lives on rivers. Conger eels live in wrecks and on rocky shelves: same uncommon cost-1 slot. CARDMAP1's Map 16 bonus card. Needs source {kind:'pack'}."
+  },
+  {
+   "map": "m5",
+   "out": "bramblewood-macaque",
+   "in": "marula-monkey",
+   "why": "Macaques are Asian monkeys; the vervet is the savanna monkey. The macaque moves to Rimefire (S16) and the vervet takes its Siege 1 + Snipe 1 (skillFixes), so Run F's Siege and Snipe counts hold."
+  },
+  {
+   "map": "mt",
+   "out": "pinecone-sapper",
+   "in": "pinecone-crossbill",
+   "why": "Pangolins live in tropical places. Crossbills feed on pine cones in the taiga: same common 0-cost slot. Sturdy stays at 3 in Run G. Needs source {kind:'pack'}."
+  },
+  {
+   "map": "mt",
+   "out": "whip-spider",
+   "in": "timber-wolf-pack",
+   "why": "Whip spiders live in tropical caves. The map text says 'the first of the wolf packs': Timber Wolf Pack (CARDMAP1's Map 21 bonus) keeps Ambush and adds Momentum (2 to 3). Map-reward slot: re-point the node reward."
+  },
+  {
+   "map": "m6",
+   "out": "harbor-seal",
+   "in": "lone-grey-wolf",
+   "why": "A temperate harbour seal is weak on the tundra. Lone Grey Wolf (CARDMAP1's Map 22 bonus, already Pack 4) gives Lone Wolf its second carrier (Taiga Lynx is the first)."
+  },
+  {
+   "map": "m10",
+   "out": "gangrenous-leech",
+   "in": "red-billed-chough",
+   "why": "A leech on alpine cliffs does not fit. Choughs nest on high crags. CARDMAP1 planned it for the highlands (Map 26). Its Herbalist is Run H's family (it had 0 carriers). It first shows in the Undercroft at Map 25, so its budget map does not move."
+  },
+  {
+   "map": "mv",
+   "out": "archerfish",
+   "in": "owl-fletcher",
+   "why": "Archerfish are tropical mangrove fish. Owls take over the old nests of eagles, which fits 'the oldest nests'. It keeps Arrow + Dogfighter, gains Fletcher (skillFixes) and moves from Pack 2 bonus to Pack 4."
+  },
+  {
+   "map": "mv",
+   "out": "wound-reaver",
+   "in": "frostbitten-wolverine",
+   "why": "Gila monsters are desert lizards. Wolverines roam alpine scree. It gains Frenzy (skillFixes: Frenzy's second carrier). Wound stays at 2 in Run G (Wolfsbane Alpha fix)."
+  },
+  {
+   "map": "m22",
+   "out": "cinder-hornet",
+   "in": "ashwing-ptarmigan",
+   "why": "Hornets in a snow crater are weak. The Ashwing Ptarmigan is tagged Tundra + Volcanic, built for frost meeting fire. Daunt stays at 3 in Run H. It loses Anchor so Anchor stays at its max of 3 (skillFixes)."
+  },
+  {
+   "map": "m22",
+   "out": "praying-mantis-striker",
+   "in": "tardigrade",
+   "why": "Mantises do not live in snow craters. Tardigrades survive boiling water and ice, which fits 'things that learned to live in both'. Invincible becomes Sturdy (skillFixes), so no new one-off skill. Moves from Pack 1 bonus to Pack 4."
+  },
+  {
+   "map": "m22",
+   "out": "mole-cricket-megaphone",
+   "in": "bramblewood-macaque",
+   "why": "A mole cricket is weak in a crater. Japanese macaques (snow monkeys) bathe in hot springs in the snow, which is exactly Rimefire. It keeps Siege + Snipe. Its budget map goes 17 to 28: refit."
+  },
+  {
+   "map": "m3",
+   "out": "fire-salamander",
+   "in": "obsidian-scorpion",
+   "why": "Fire salamanders live in damp forests (fire only in myth). Scorpions live on arid volcanic rock. CARDMAP1 had it on Map 29."
+  },
+  {
+   "map": "me",
+   "out": "secretary-bird-stomper",
+   "in": "monitor-rambler",
+   "why": "Secretary birds are savanna raptors. Monitor lizards live on volcanic islands (Komodo's kin). This is only a weak fit: see the new-card brief for Maps 29-32."
+  },
+  {
+   "map": "m11",
+   "out": "the-gannet-queen",
+   "in": "rockslide-ram",
+   "why": "The Gannet Queen is a sea-cliff bird on a volcanic peak. Rockslide Ram is CARDMAP1's Map 32 bonus, a mountain animal. Same uncommon slot. The Queen is free for Gannet Cliffs later (Special)."
+  },
+  {
+   "map": "mn",
+   "out": "lantern-spark-fly",
+   "in": "glowworm-cluster",
+   "why": "Glow-worm grottos (fungus-gnat larvae) are the glowing cave of Glimmer Depths. It gains Illuminate (skillFixes), so Illuminate stays at 3 in Run J. Pack 5 range unchanged."
+  },
+  {
+   "map": "mlb",
+   "out": "trash-panda-trickster",
+   "in": "prospector-mole",
+   "why": "A raccoon in a badger run is weak. Moles share the burrows. Prospector Mole: same common 0-cost slot, Pack 5 bonus card already."
+  }
+ ],
+ "skillFixes": [
+  {
+   "card": "springtail-hopper",
+   "add": [
+    "swarm"
+   ],
+   "remove": [
+    "speed"
+   ],
+   "why": "Swarm (Kit family, common) has 1 carrier on Maps 0-3 (Ant Scout, plus the tutorial's Bee Warden). Springtails live in swarms. Swift keeps 4 in Run A. Budget +0.8 S, fill 73%."
+  },
+  {
+   "card": "red-backed-salamander",
+   "add": [
+    "nursing 1"
+   ],
+   "remove": [
+    "regen 1"
+   ],
+   "why": "Nursing has only Bee Forager in Maps 0-3. Red-backed salamanders guard their eggs. Regenerate 2 becomes 1, so Regenerate keeps this carrier. Net +0.6 S."
+  },
+  {
+   "card": "meadow-rabbit",
+   "add": [
+    "nursing 1"
+   ],
+   "remove": [],
+   "why": "Third Nursing carrier on Maps 0-3 (a doe nurses her kits). Map 1 Special, vanilla 3/3: check the fill."
+  },
+  {
+   "card": "chipmunk-cavalry",
+   "add": [
+    "inspiring 1"
+   ],
+   "remove": [],
+   "why": "Inspiring has 2 in Run A (Cricket Drummer, Robin). The cavalry's horn. Fill 80% leaves room for +4 S."
+  },
+  {
+   "card": "cataphract-destrier",
+   "add": [
+    "sweep 1"
+   ],
+   "remove": [
+    "overwhelm",
+    "pounce 2"
+   ],
+   "why": "Cleave has 2 in Run A. A charging warhorse sweeps the line. Pounce 6 becomes 4 and Overwhelm goes: about budget-neutral."
+  },
+  {
+   "card": "conch-crawler",
+   "add": [
+    "shield 2"
+   ],
+   "remove": [
+    "armor 1"
+   ],
+   "why": "Shield (Run B, common) has 1 carrier (Tide Pool Crab). Armor 2 becomes Armor 1 + Shield 2. Fill 75%."
+  },
+  {
+   "card": "open-ocean-hermit-crab",
+   "add": [
+    "shield 1"
+   ],
+   "remove": [],
+   "why": "Third Shield carrier: a hermit crab pulls back into its shell. Fill 85%."
+  },
+  {
+   "card": "razorbill",
+   "add": [
+    "speed"
+   ],
+   "remove": [
+    "bleed"
+   ],
+   "why": "Comes in on Map 5 (S3). Bleed is a Run C family (Map 6+), so it gets Swift (2.33 S against Bleed's 2.89)."
+  },
+  {
+   "card": "heron-hag",
+   "add": [
+    "reach"
+   ],
+   "remove": [],
+   "why": "Reach (Run C) has 1 carrier (Trident Caiman). A heron spears from a distance. +1 S."
+  },
+  {
+   "card": "raft-spider",
+   "add": [
+    "reach"
+   ],
+   "remove": [],
+   "why": "Third Reach carrier: fishing spiders strike across the water. +1 S."
+  },
+  {
+   "card": "swamp-alligator",
+   "add": [
+    "intimidate 1"
+   ],
+   "remove": [],
+   "why": "Intimidate has 2 in Run C. Alligators bellow. +2.3 S, fill 83%."
+  },
+  {
+   "card": "planarian-splitter",
+   "add": [
+    "regen 2"
+   ],
+   "remove": [
+    "meiosis"
+   ],
+   "why": "Meiosis is a one-off in Run C. This is SKILLDIST1's own swap (Meiosis comes back later as 💀 Meiosis). Planarians regrow. Budget-neutral (4.6 against 4.55)."
+  },
+  {
+   "card": "bog-behemoth",
+   "add": [
+    "taunt"
+   ],
+   "remove": [],
+   "why": "Taunt has 2 in Run D. A booming frog draws the hits. +0.4 S, fill 72%."
+  },
+  {
+   "card": "fungus-gnat-cloud",
+   "add": [
+    "web 1"
+   ],
+   "remove": [],
+   "why": "Web has 2 in Run D. Fungus-gnat larvae spin silk threads. +1 S, fill 84%."
+  },
+  {
+   "card": "carrion-fly-swarm",
+   "add": [
+    "carnage 1"
+   ],
+   "remove": [],
+   "why": "Carnage (niche) has 1 in Run D (Raven Scout). Fill 59% has room."
+  },
+  {
+   "card": "briarback-hedgehog",
+   "add": [
+    "thorns 1"
+   ],
+   "remove": [
+    "bulldoze"
+   ],
+   "why": "Bulldoze is a one-off in Run D, held back to Maps 21-40 by SKILLDIST1. A hedgehog takes Thorns instead. +1 S."
+  },
+  {
+   "card": "mantis-shrimp",
+   "add": [
+    "crabClaws"
+   ],
+   "remove": [],
+   "why": "Crab Claws has 1 in Run E (Ironclaw Fiddler). The mantis shrimp's smashing claws. +0.1 S."
+  },
+  {
+   "card": "electric-ray",
+   "add": [
+    "weaken 1"
+   ],
+   "remove": [],
+   "why": "Weaken (Run E, common) has 1 carrier (Cuttlefish). Its shock saps strength. +2.6 S, fill 85%."
+  },
+  {
+   "card": "moon-jelly",
+   "add": [
+    "weaken 1"
+   ],
+   "remove": [],
+   "why": "Third Weaken carrier: a jellyfish sting. Fill 92%: trim 1 Attack if the refit goes over 100%."
+  },
+  {
+   "card": "marula-monkey",
+   "add": [
+    "siege 1",
+    "snipe 1"
+   ],
+   "remove": [
+    "tipsy"
+   ],
+   "why": "Comes in on Savanna (S7) in the macaque's place. It takes the macaque's Siege + Snipe (a monkey that throws fruit) so Run F's counts hold. Needs source pack tier 3."
+  },
+  {
+   "card": "ringed-seal",
+   "add": [
+    "harden 1"
+   ],
+   "remove": [
+    "offspring"
+   ],
+   "why": "Offspring has 4 in Run G, over the niche max of 3. A seal's blubber gives Harden, Harden's second carrier. +2 S, fill 63%."
+  },
+  {
+   "card": "snow-ermine",
+   "add": [
+    "frostbite 1"
+   ],
+   "remove": [],
+   "why": "Frostbite (Run G, common) has 1 carrier (Ice Petrel). +0.2 S."
+  },
+  {
+   "card": "arctic-fox-raider",
+   "add": [
+    "frostbite 1"
+   ],
+   "remove": [],
+   "why": "Third Frostbite carrier. +0.2 S, fill 62%."
+  },
+  {
+   "card": "wolfsbane-alpha",
+   "add": [
+    "wound 1"
+   ],
+   "remove": [],
+   "why": "Wound (niche) has 1 in Run G (Wolfsbane Harrier). This is SKILLDIST1's combo, Bleed + Wound on one wolf. +0.5 S."
+  },
+  {
+   "card": "owl-fletcher",
+   "add": [
+    "fletcher 1"
+   ],
+   "remove": [],
+   "why": "Comes in on Aerie Vault (S12). Fletcher (niche) has 1 in Run H (Eagle-Owl Quartermaster). +3.2 S, fill 79%."
+  },
+  {
+   "card": "yeti",
+   "add": [
+    "bulwark 1"
+   ],
+   "remove": [
+    "guardian"
+   ],
+   "why": "Bulwark (Run H) has 1 carrier (Eyrie Warden). A yak herd circles up. +4.7 S, fill 86%: trim Health if the refit goes over."
+  },
+  {
+   "card": "mountain-goat-climber",
+   "add": [
+    "herbalist 1"
+   ],
+   "remove": [],
+   "why": "Herbalist (Run H) had 0 carriers. With the Chough (S11) it has 2. +0.2 S, fill 66%."
+  },
+  {
+   "card": "frostbitten-wolverine",
+   "add": [
+    "frenzy"
+   ],
+   "remove": [],
+   "why": "Comes in on Aerie Vault (S13). Frenzy's second carrier in Run H (Ember Jackal is the first). +0.75 S."
+  },
+  {
+   "card": "great-horned-owl",
+   "add": [
+    "backstab 1"
+   ],
+   "remove": [],
+   "why": "Backstab's second carrier in Run H (Nightshade Moth is the first): a silent owl strikes from behind. +0.03 S."
+  },
+  {
+   "card": "ashwing-ptarmigan",
+   "add": [
+    "evasive"
+   ],
+   "remove": [
+    "anchor"
+   ],
+   "why": "Comes in on Rimefire (S14). Anchor is already at its max of 3 in Run H. Ptarmigan camouflage gives Evasive instead."
+  },
+  {
+   "card": "tardigrade",
+   "add": [
+    "sturdy"
+   ],
+   "remove": [
+    "invincible"
+   ],
+   "why": "Comes in on Rimefire (S15). Invincible would be a new one-off. Sturdy is the survivor token Run G introduced."
+  },
+  {
+   "card": "fire-drake-hatchling",
+   "add": [
+    "gash 1"
+   ],
+   "remove": [],
+   "why": "Gash (niche) has 1 in Run I (Komodo Warlord, Volcano Lair). The Komodo Hatchling's bite. +0.5 S."
+  },
+  {
+   "card": "glowworm-cluster",
+   "add": [
+    "illuminate"
+   ],
+   "remove": [],
+   "why": "Comes in on Glimmer Depths (S20) in the Lantern Spark Fly's place. Glow-worms glow, so Illuminate keeps 3 in Run J. +0.8 S."
+  }
+ ]
+}
