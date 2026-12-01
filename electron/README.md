@@ -36,3 +36,7 @@ What works offline: everything single-player that works on the site without an a
 - **Fonts rebuilt** (`fonts/build_fonts.py`): the CJK subsets were missing 325-690 characters each after new translations; they cover every pack again.
 - **Test:** `node tests/desk2-2026-11-11.js` (static, in the suite). `--launch` starts the staged app with Playwright's `_electron` (offline under `unshare -n` on Linux): loads from `app://`, no admin tools, fonts, a save and the language survive a restart, no console errors, and the page cannot reach Node, `file://`, other windows or remote scripts.
 - `package-lock.json` is committed (CI runs `npm ci`). `npm run dist` still makes an unpacked app for a quick local look.
+
+## Added 2026-12-02 (XPLAT1)
+
+- **Version 0.2.0** for the 2026-12-02 web release (new map order, Wardrobe, navigation). The CJK and Tamil font subsets were rebuilt again so the new texts are covered (zh-Hant and ko had gaps).

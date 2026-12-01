@@ -1,7 +1,7 @@
 {
   "name": "bramblewood-arena-desktop",
   "productName": "Bramblewood Arena",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Desktop wrapper (proof of concept, 2026-10-17) that runs the built index.html from local files. See docs/platform-roadmap-2026-10-17.md.",
   "main": "main.js",
