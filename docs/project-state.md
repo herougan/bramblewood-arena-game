@@ -339,3 +339,5 @@ Not decisions yet: they are the owner's words, turned into action items G1-G26. 
 - **Amphibian** (owner 2026-11-24 23:17: "new skill amphibian - park the name for now"): name kept for a future skill; no design yet.
 
 - **Skirmish leaders** (owner 2026-12-01 22:43): skirmishes may lead with any card; a card that is not a natural leader shows the purple skill text "Skirmish Leader"; a skirmish deck avoids also holding its leader card (3 copies plus 1 as leader is fine now and then). Not built yet (SKLEAD1).
+
+- **Map identity and skill spread** (owner 2026-12-02 00:27): each map's own cards are, as far as possible, animals of that area, so each map feels new; a skill family introduced in a run gets enough carriers to matter: a common one (Bleed, Poison, Armor...) 3-4, a niche one (Parasite...) 2, at most 3, unless it is only introduced there and paid off in a later chapter. Audited in BIOAUDIT1.
