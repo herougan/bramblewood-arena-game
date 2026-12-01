@@ -4913,5 +4913,20 @@
  "{name} Fossil": "{name} புதைபடிவம்",
  "can’t be healed for {n} more round{s}.": "இன்னும் {n} சுற்றுகள் குணமாக்க முடியாது.",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} {t}-ஐக் காயப்படுத்துகிறது: {n} சுற்றுகள் குணமாகாது 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "{a} {t}-இன் கவசத்தை உடைக்கிறது: −{n}."
+ "{a} cracks {t}’s Shield: −{n}.": "{a} {t}-இன் கவசத்தை உடைக்கிறது: −{n}.",
+ "Funky Spores": "கிறுக்கு வித்துகள்",
+ "every {e} rounds": "{e} சுற்றுக்கு ஒருமுறை",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "{e} சுற்றுக்கு ஒருமுறை, வித்துகள் பக்கத்துக்கு {n} சீரற்ற அலகுகளைத் தாக்கும்: 🔵 தூக்கம், 🩷 குழப்பம், 🟢 1 நஞ்சு.",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "ஒவ்வொரு வித்தின் நிறமும் சீரற்றது. தூக்கமும் குழப்பமும் அந்தச் சுற்று நீடிக்கும்; ஒரு தாக்குதல் எழுப்பும். நஞ்சு தாக்காத அலகுகள் எதையும் சுவாசிக்காது.",
+ "Icefall": "பனிச்சரிவு",
+ "Ice may fall ({n}%)": "பனி விழலாம் ({n}%)",
+ "{n} units a side.": "பக்கத்துக்கு {n} அலகுகள்.",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "ஒவ்வொரு தாக்குதலும் தவற {n}% வாய்ப்பு (பறக்கும் அலகுகள் மேலே பார்க்கும்).",
+ "The music warps: the caps burst!": "இசை வளைகிறது: குடைகள் வெடிக்கின்றன!",
+ "{name} breathes a blue spore and falls Asleep.": "{name} நீல வித்தைச் சுவாசித்துத் தூங்குகிறது.",
+ "{name} breathes a pink spore: Confused.": "{name} இளஞ்சிவப்பு வித்தைச் சுவாசிக்கிறது: குழப்பம்.",
+ "{name} breathes a green spore: 1 Poison.": "{name} பச்சை வித்தைச் சுவாசிக்கிறது: 1 நஞ்சு.",
+ "Icefall! Ice comes down on three columns.": "பனிச்சரிவு! மூன்று நெடுவரிசைகளில் பனி விழுகிறது.",
+ "{name} takes {n} from the falling ice.": "விழும் பனியால் {name} {n} பெறுகிறது.",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "ஒவ்வொரு சுற்றும் {n}% வாய்ப்பு: பனி மூன்று நெடுவரிசைகளைத் தாக்கும், 3 குளிர். பறப்பவையும் மலையேறிகளும் தப்பும்."
 }

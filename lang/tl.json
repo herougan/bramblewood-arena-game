@@ -4911,5 +4911,20 @@
  "{name} Fossil": "Fossil ng {name}",
  "can’t be healed for {n} more round{s}.": "hindi mapagagaling nang {n} pang round.",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "Sinugatan ni {a} si {t}: walang paggaling nang {n} round 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "Binasag ni {a} ang Kalasag ni {t}: −{n}."
+ "{a} cracks {t}’s Shield: −{n}.": "Binasag ni {a} ang Kalasag ni {t}: −{n}.",
+ "Funky Spores": "Sumasayaw na Spora",
+ "every {e} rounds": "bawat {e} round",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Bawat {e} round, tinatamaan ng spora ang {n} random na unit bawat panig: 🔵 Tulog, 🩷 Lito, 🟢 1 Lason.",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "Random ang kulay ng bawat spora. Tumatagal ang Tulog at Lito sa round; ginigising ng tama ang tulog. Walang nalalanghap ang mga immune sa lason.",
+ "Icefall": "Pagbagsak ng Yelo",
+ "Ice may fall ({n}%)": "Baka bumagsak ang yelo ({n}%)",
+ "{n} units a side.": "{n} unit bawat panig.",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "Bawat atake ay may {n}% tsansang sumablay (nakakakita sa ibabaw ang lumilipad).",
+ "The music warps: the caps burst!": "Bumaluktot ang musika: sumabog ang mga takip!",
+ "{name} breathes a blue spore and falls Asleep.": "Nalanghap ni {name} ang asul na spora at nakatulog.",
+ "{name} breathes a pink spore: Confused.": "Nalanghap ni {name} ang rosas na spora: Lito.",
+ "{name} breathes a green spore: 1 Poison.": "Nalanghap ni {name} ang berdeng spora: 1 Lason.",
+ "Icefall! Ice comes down on three columns.": "Pagbagsak ng Yelo! Bumagsak ang yelo sa tatlong hanay.",
+ "{name} takes {n} from the falling ice.": "Tinamaan ng bumabagsak na yelo si {name}: {n}.",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Bawat round, {n}% tsansa: tatamaan ng yelo ang tatlong hanay, 3 lamig. Ligtas ang lumilipad at umaakyat."
 }

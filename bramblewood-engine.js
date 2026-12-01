@@ -1886,6 +1886,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c)) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'landslide', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'physical', 'landslideHit')); } }
+    // FIELD3 (2026-12-01): Icefall (rules.icefall %, default 25): Landslide's rule as falling ice: three columns, 3 cold, Flyers and Mountain Climbers spared.
+    if(rules.icefall && rnd() < Math.min(100, fxN(rules.icefall, 25)) / 100){ const n = LANDSLIDE_DMG, cb = columnBurst(players);
+      if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c)) return; victims.push([pid, c]); }));
+        ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
+        victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
     // Crushing Depths: N (5) water damage to every unit; Tide units and Swimmers take half (rounded down); water Resist halves it again.
     if(rules.crushingDepths){ const n = crushingN(); ev({type:'fieldTick', field:'crushingDepths', round, amount:n});
       // 2026-10-22 (package FX2, owner: "if x < 0.5, 0; else 1 ... Only round once"): a Tide unit or Swimmer takes an exact half and water
@@ -1915,10 +1921,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Logs fieldTick {field:'awash', uid, n} (or {none}), then the wave event {awash:true}.
     // 2026-10-18 (user: "We can call all of them wave for now. "Awashed" will be for something else - reserved."): on screen this field
     // is "Wave" (the same Wave N as the skill); the key stays rules.awash for saved games and data.
+    // FIELD3 (2026-12-01): rules.awashCount N washes N different units a round (the Orca King's 2).
     if(rules.awash){ const cap = Math.max(1, Math.min(3, Math.round(fxN(rules.awash, 3)))), pool = [1,2].flatMap(pid=> fieldUnits(players[pid]).filter(c=> !stuckFast(c)).map(c=> [pid, c]));
-      if(pool.length){ const [pid, c] = pool[Math.floor(rnd()*pool.length)], n = 1 + Math.floor(rnd()*cap);
+      if(pool.length){ for(let k = 0, want = f3Count('awash'); k < want && pool.length; k++){ const [pid, c] = pool.splice(Math.floor(rnd()*pool.length), 1)[0], n = 1 + Math.floor(rnd()*cap); if(!(c.hp > 0)) continue;
         ev({type:'fieldTick', field:'awash', round, side:sideOf(pid), uid:c.uid, defId:c.defId, n});
-        washPush(players, sideOf, pid, c, n, 0, {type:'wave', awash:true, side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, moves:[], blocked:false, slotMode}, events, stats); }
+        washPush(players, sideOf, pid, c, n, 0, {type:'wave', awash:true, side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, moves:[], blocked:false, slotMode}, events, stats); } }
       else ev({type:'fieldTick', field:'awash', round, none:true}); }
     // Mirage: a random unit gets a 1/1 Illusion beside it that copies only Flying, Tide / Swimmer, Haste and Speed.
     // It takes a free slot right beside the unit; with both taken (or on a packed row with no room) no illusion appears.
@@ -1946,27 +1953,44 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Thunderstorm N (rules.thunderstorm, 1; 2 until 2026-10-22, package FX): lightning strikes it for N shock damage (Wet counters add, as for any lightning).
     // Tangled Roots (rules.tangledRoots): roots grab it: Webbed for this round (no dodge, can't move or be moved). Flyers are above them.
     // A pick that finds no unit on a side skips that side.
-    const giPick = (pid, ok)=>{ const cs = fieldUnits(players[pid]).filter(ok); return cs.length ? cs[Math.floor(rnd()*cs.length)] : null; };
+    // FIELD3 (2026-12-01): rules.<field>Count N (f3Count) picks N different units a side, one draw each, none twice.
+    const giPick = (pid, ok, key)=>{ const cs = fieldUnits(players[pid]).filter(ok), out = [];
+      for(let k = 0, n = f3Count(key); k < n && cs.length; k++) out.push(cs.splice(Math.floor(rnd()*cs.length), 1)[0]); return out; };
     if(rules.sporeCloud){ ev({type:'fieldTick', field:'sporeCloud', round});
-      [1,2].forEach(pid=>{ const c = giPick(pid, x=> !poisonProof(x) && !effectsOf(x).wakeful /* CONTENT3 (2026-10-26, G5): Wakeful */); if(!c || !eng36Lands(c, 'sleep') /* ENG36 */) return; const had = c.asleep||0; c.asleep = Math.max(had, Math.min(had + 1, 2));
-        ev({type:'statusFx', kind:'sleep', field:'sporeCloud', side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, left:c.asleep}); }); }
+      [1,2].forEach(pid=> giPick(pid, x=> !poisonProof(x) && !effectsOf(x).wakeful /* CONTENT3 (2026-10-26, G5): Wakeful */, 'sporeCloud').forEach(c=>{ if(!eng36Lands(c, 'sleep') /* ENG36 */) return; const had = c.asleep||0; c.asleep = Math.max(had, Math.min(had + 1, 2));
+        ev({type:'statusFx', kind:'sleep', field:'sporeCloud', side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, left:c.asleep}); })); }
+    // FIELD3 (2026-12-01, owner FIELD3-2 "a"): Funky Spores (rules.funkySpores N, true = 1; rules.funkySporesEvery E, default 2): on every E-th round
+    // N units a side (not poison-proof) each take a spore of a seeded colour: blue Asleep this round, pink Confused this round, green 1 Poison.
+    if(rules.funkySpores && round % Math.max(1, Number(rules.funkySporesEvery) || 2) === 0){ const n = Math.max(1, Math.round(fxN(rules.funkySpores, 1)));
+      ev({type:'fieldTick', field:'funkySpores', round, n});
+      [1,2].forEach(pid=>{ const cs = fieldUnits(players[pid]).filter(x=> !poisonProof(x));
+        for(let k = 0; k < n && cs.length; k++){ const c = cs.splice(Math.floor(rnd()*cs.length), 1)[0], colour = FUNKY_SPORES[Math.floor(rnd()*FUNKY_SPORES.length)];
+          const base = {field:'funkySpores', colour, side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId};
+          if(colour === 'green'){ const got = addPoison(c, 1); ev(Object.assign({type:'fieldTick', uid:c.uid, defId:c.defId, poison:got, total:c.poison||0}, base)); continue; }
+          if(colour === 'blue'){ if(effectsOf(c).wakeful){ ev(Object.assign({type:'statusFx', kind:'wakeful'}, base)); continue; } if(!eng36Lands(c, 'sleep')) continue;
+            const had = c.asleep||0; c.asleep = Math.max(had, Math.min(had + 1, 2)); ev(Object.assign({type:'statusFx', kind:'sleep', left:c.asleep}, base)); continue; }
+          if(!eng36Lands(c, 'confuse')) continue; c.confused = Math.max(c.confused||0, 1); ev(Object.assign({type:'statusFx', kind:'confuse'}, base)); } }); }
     if(rules.thunderstorm){ const n = fxN(rules.thunderstorm, FIELD_DMG_DEFAULT); /* 2026-10-22 (package FX): 1, was 2 */ ev({type:'fieldTick', field:'thunderstorm', round, amount:n});
-      let struck = false; [1,2].forEach(pid=>{ const c = giPick(pid, ()=> true); if(c){ hit(pid, c, n, 'shock', 'thunderHit', {wet: wetCountOf(c) || undefined}); struck = true; } });
+      let struck = false; [1,2].forEach(pid=> giPick(pid, ()=> true, 'thunderstorm').forEach(c=>{ hit(pid, c, n, 'shock', 'thunderHit', {wet: wetCountOf(c) || undefined}); struck = true; }));
       if(struck) removeDeadCards(players, sideOf, {}, stats, events); }
     if(rules.tangledRoots){ ev({type:'fieldTick', field:'tangledRoots', round});
-      [1,2].forEach(pid=>{ const c = giPick(pid, x=> !effectsOf(x).flying && !isStructureCard(x)); if(!c) return; c.webbed = Math.max(c.webbed||0, 1);
-        ev({type:'statusFx', kind:'webbed', field:'tangledRoots', side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, amount:c.webbed}); }); }
+      [1,2].forEach(pid=> giPick(pid, x=> !effectsOf(x).flying && !isStructureCard(x), 'tangledRoots').forEach(c=>{ c.webbed = Math.max(c.webbed||0, 1);
+        ev({type:'statusFx', kind:'webbed', field:'tangledRoots', side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, amount:c.webbed}); })); }
     // ENG10 (2026-10-26, owner on ENG9-10: "Okay to tangleweed etc + field effect that does tangled."): Grasping Briars (rules.graspingBriars):
     // from round 2, every round, briars catch one random unit a side: Tangled for this round (each swing, shot, action and trigger fails 1 in 2,
     // the coin Tangleweed lays). Flyers are above them; Structures don't move anyway. On The Briar Maze (12-4 Thornvine Arch, 12-7 the Briar Queen).
     if(rules.graspingBriars){ ev({type:'fieldTick', field:'graspingBriars', round});
-      [1,2].forEach(pid=>{ const c = giPick(pid, x=> !effectsOf(x).flying && !isStructureCard(x)); if(!c) return; c.tangled = Math.max(c.tangled||0, 1);
-        ev({type:'statusFx', kind:'tangled', field:'graspingBriars', side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, amount:c.tangled}); }); }
+      [1,2].forEach(pid=> giPick(pid, x=> !effectsOf(x).flying && !isStructureCard(x), 'graspingBriars').forEach(c=>{ c.tangled = Math.max(c.tangled||0, 1);
+        ev({type:'statusFx', kind:'tangled', field:'graspingBriars', side:sideOf(pid), attUid:null, attDefId:null, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, amount:c.tangled}); })); }
     // Haunted: one random unit on each side is Frightened this round (no attack). Ghosts and Atheists aren't scared.
     if(rules.haunted){ ev({type:'fieldTick', field:'haunted', round});
-      [1,2].forEach(pid=>{ const cs = fieldUnits(players[pid]).filter(c=> !isGhost(c) && !isAtheist(c)); if(!cs.length) return; const c = cs[Math.floor(rnd()*cs.length)]; c.frightRound = turnNo;
-        ev({type:'statusFx', kind:'frightened', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId}); }); }
+      [1,2].forEach(pid=> giPick(pid, c=> !isGhost(c) && !isAtheist(c), 'haunted').forEach(c=>{ c.frightRound = turnNo;
+        ev({type:'statusFx', kind:'frightened', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId}); })); }
   }
+  // FIELD3 (2026-12-01): units a side for the pick-one fields (rules.sporeCloudCount, tangledRootsCount, graspingBriarsCount, hauntedCount,
+  // thunderstormCount, awashCount); 1 when unset, 3 at most. Funky Spores' colours, rolled per spore.
+  function f3Count(key){ const n = Math.round(Number(rules[key + 'Count']) || 1); return Math.max(1, Math.min(3, n)); }
+  const FUNKY_SPORES = ['blue', 'pink', 'green'];
   // The Volcano (2026-10-12, user: "a strong volcano effect on the field, maybe like deal 2/3/5 fire damage to a random unit
   // on both sides every turn"; the world boss: "Immolation 2, it deals 2 fire damage to all surrounding units allied and
   // enemy"; "when this monster is cast, it gains +2/+4. This is for the boss AND world boss"):
@@ -2118,7 +2142,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fogMiss(attCard){
     if(!field || field.id!=='fog' || !attCard) return false;
     const d = CARD_DEFS[attCard.defId]; if(d && d.effects && d.effects.flying) return false;
-    return rnd() < 1/3;
+    return rnd() < (Number(rules.fogOdds) > 0 ? Math.min(100, Number(rules.fogOdds)) / 100 : 1/3); // FIELD3 (2026-12-01): rules.fogOdds %, the Stag-Lord's 50
   }
   // Swarm (2026-10-09, the first archetype from archetypes-design-2026-10-09.md, decision D19): Swarm N gives
   // +1 damage for every N OTHER Swarm allies on the same board. curPlayers is the live board, set at the
@@ -6787,7 +6811,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fieldPaused(){ return fieldBreakUntil >= 0 && turnNo <= fieldBreakUntil; }
   function fieldBreak(sideOf, pid, card, n, events){ fieldBreakUntil = Math.max(fieldBreakUntil, turnNo + n);
     if(recordEvents && events) events.push({type:'fieldBreak', side:sideOf(pid), defId:card.defId, uid:card.uid, rounds:n, until:fieldBreakUntil}); }
-  function fieldHazardRules(){ return ['swampFever', 'tideSpout', 'leylines2', 'leylines3', 'sulphurFumes', 'ashRain', 'arrowSlits', 'landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'awash', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'wildfire' /* FX4 */, 'quicksand' /* ENG16 */].filter(k=> rules[k]).concat(volcanoOn() || rules.eruption ? ['volcano'] : []); }
+  function fieldHazardRules(){ return ['swampFever', 'tideSpout', 'leylines2', 'leylines3', 'sulphurFumes', 'ashRain', 'arrowSlits', 'landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'awash', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'wildfire' /* FX4 */, 'quicksand' /* ENG16 */, 'funkySpores', 'icefall' /* FIELD3 */].filter(k=> rules[k]).concat(volcanoOn() || rules.eruption ? ['volcano'] : []); }
   // Kin Rally N: On Ally Played (Kin): that ally gets +N/+N. Pack Howl N: On Ally Played (Wolf): Bleed N on the enemy facing it. Both are
   // ordinary On Ally Played triggers (off while Waiting, Stunned, Frozen or Asleep; Confused fumbles; the layer cap) built from the
   // keyword; "that ally" is the trigger's subject (sub:'subject' / 'subjectFacing', and filterKin, in runCustomTriggers).
@@ -9251,7 +9275,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.executioner) v += foes.filter(sk3ExecLow /* 2026-10-19 (SK3): below 25% */).length * numN(e.executioner, 1) * 0.5;
     if(e.detonate) v += foes.reduce((t, c)=> t + detonateWorth(c.poison || 0, numN(e.detonate, DETONATE_DEF)), 0) * 0.3; // CONTENT3: the N ticks
     if(e.fieldBreaker){ const hz = fieldHazardRules(); v += hz.length && !fieldPaused() ? 1.5 + (mine.length - foes.length) * 0.25 + (rules.arrowSlits && aiId === 1 ? 2 : 0) : -0.5; }
-    if(rules.sporeCloud && resistFactor(defId, 'poison') === 0) v += 1;
+    if((rules.sporeCloud || rules.funkySpores) && resistFactor(defId, 'poison') === 0) v += 1; // + Funky Spores (FIELD3)
     if(rules.thunderstorm && resistFactor(defId, 'shock') < 1) v += 1;
     if(rules.tangledRoots && e.flying) v += 0.5;
     if(rules.graspingBriars && e.flying) v += 0.5; // ENG10 (2026-10-26): the briars don't reach a Flyer

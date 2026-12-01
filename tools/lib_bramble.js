@@ -46,7 +46,7 @@ const NAMES = [/* 2026-10-22 (package SK): the skirmish leader rule and the batt
   'cardMaxLevel', 'statsAtLevel', /* 2026-10-30 (coordinator, DECK1 report): TUT3's level skills, the sims could not build Ice Hollow / Volcano Lair */ 'effectsAtLevel', /* ENG52 */ 'eng52AtBaseLevel', 'statsBeyondLevel', 'LIMIT_BREAK_LEVEL', 'castleLeveled', 'DECK_SIZE', 'CPU_AI_KEYS', 'CPU_SMART_FROM_MAP', 'CPU_SMART_KINDS',
   'CPU_AI_MAX', 'cpuAiAutoLevel', 'cpuAiLevelForNode', 'MAP_CASTLE', /* 2026-11-09 (BAL33) */ 'CPU_BRAMBLE_PASSIVE', 'KIND_CASTLE_LEVEL', 'NODE_MAP_HINT', 'mapOfNode', /* BAL33 */ 'cpuBramblePassive', 'nodeCastleId', 'nodeCastleLevel', 'SHIELD_RULE_MULT',
   'nodeMapNumber', 'shieldRuleMult', 'shieldMapOf', 'ruleShieldOf', 'shieldOverrideOf', 'BRAMBLE_SCALE', 'brambleHp', 'brambleChar', /* BF5 */ 'BASE_BRAMBLE_HP', 'baseBrambleHp', 'ARMOUR_LAYER_MAX', 'skirmishCastle', /* 2026-10-23 (EB): your bramble's early lead */ 'EARLY_BRAMBLE_LEAD', 'earlyBrambleHp', 'earlyHomeBramble', 'prepareLeaderGrants', 'applySkirmishSetup',
-  'skirmishCardScore', 'expectedPlayerDeck', 'MAP_DAYNIGHT', 'mapDayNight', 'TIDESPOUT_NODES', 'MISTY_MAPS', 'PERMATIDE_MAPS', 'RAPIDS_MAPS', 'wetMap', 'mapIdOfNode', 'fightRules',
+  'skirmishCardScore', 'expectedPlayerDeck', 'MAP_DAYNIGHT', 'mapDayNight', 'TIDESPOUT_NODES', 'MISTY_MAPS', 'PERMATIDE_MAPS', 'RAPIDS_MAPS', 'wetMap', 'mapIdOfNode', 'mapFieldsOf', 'fightRules',
   'TERRAIN_BIOMES', 'TERRAIN_TIER_STATS', 'terrainTierFor', 'terrainFor', 'terrainObj', 'DARK_MAPS', 'WINDY_MAPS', 'VOLCANO_MAPS', 'VOLCANO_GLOW', 'MAP_MUSIC', 'MAP_BIOME_OF',
   /* 2026-10-31 (package BUDGET2, item 4): the EN6 biome tables fightRules reads inside a try. Without them the ReferenceError was swallowed and
      no sim fight ever had hotMap / coldMap / saltMap / weatherMap, so Heat / Frost / Salt / Drought {…}, Hibernate and Anadromous (sea half)
@@ -71,6 +71,7 @@ const body = [
   // 2026-10-19 (R2): the panel's chip HTML (skirmishCurveChipHTML) needs escapeAttr; its regex literal /"/ trips grab's string matching, so a copy
   // 2026-10-28 (package PACK1): the map lists and the pack extras the game inlines at build (assemble_arena.py __MAP_POOLS__, __PACK_EXTRAS__)
   'const MAP_POOLS_BASE = ' + fs.readFileSync(path.join(ROOT, 'canonical/map-pools.json'), 'utf8') + '; let mapPoolEdits = {};',
+  'const MAP_FIELDS_BASE = ' + fs.readFileSync(path.join(ROOT, 'canonical/map-fields.json'), 'utf8') + ';', // FIELD3 (2026-12-01): each fight's fields, read by fightRules
   'const PACK_EXTRAS_BASE = ' + JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/pack-extras.json'), 'utf8'))).filter(([k])=> !k.startsWith('_')))) + ';',
   'const UPGRADE_COSTS = ' + fs.readFileSync(path.join(ROOT, 'canonical/upgrade-costs.json'), 'utf8') + ';', // BOSSLVL1 (MAPORDER1-E): the Forge's Dust curve the boss EXP reads
   'function escapeAttr(s){ return (s==null || s===false ? \'\' : String(s)).replace(/"/g,\'&quot;\'); }',

@@ -405,6 +405,8 @@ app_src = sub_once(app_src, "__SKILL_COSTS__", json.dumps(json.load(open(SCRATCH
 # 2026-10-23 (package HUB2): card upgrade and Forge costs (canonical/upgrade-costs.json); the hub Costs tab edits it, tools/fold_upgrade_costs.js folds the edits back
 app_src = sub_once(app_src, "__UPGRADE_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/upgrade-costs.json", encoding="utf-8")), ensure_ascii=False))
 # 2026-10-22 (package MP): which cards belong to which map (canonical/map-pools.json); the admin's live edits (card_overrides __cfg:map-pools:<id>) win over it at load, tools/fold_map_pools.js folds them back
+# 2026-12-01 (package FIELD3-B): each Maps 0-40 fight's fields and its boss's tune (canonical/map-fields.json, tools/field3_apply.py); arena_app.js fightRules
+app_src = sub_once(app_src, "__MAP_FIELDS__", json.dumps(json.load(open(SCRATCH + "canonical/map-fields.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")))
 app_src = sub_once(app_src, "__MAP_POOLS__", json.dumps(json.load(open(SCRATCH + "canonical/map-pools.json", encoding="utf-8")), ensure_ascii=False))
 # 2026-12-01 (package MAPORDER1-A): the published map layouts and the owner's Map cards picks, folded from card_overrides (__cfg:map-layout:* /
 # __cfg:map-picks:*, tools/maporder1a_fold_2026_12_01.js); a live row still wins over them at load (arena_app.js mapLayoutOf, ui37Picks)

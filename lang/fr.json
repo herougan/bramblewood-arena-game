@@ -4911,5 +4911,20 @@
  "{name} Fossil": "Fossile : {name}",
  "can’t be healed for {n} more round{s}.": "ne peut pas être soignée pendant encore {n} tours.",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} blesse {t} : aucun soin pendant {n} tours 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "{a} fissure le Bouclier de {t} : −{n}."
+ "{a} cracks {t}’s Shield: −{n}.": "{a} fissure le Bouclier de {t} : −{n}.",
+ "Funky Spores": "Spores folles",
+ "every {e} rounds": "toutes les {e} manches",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Toutes les {e} manches, des spores touchent {n} unités au hasard par camp : 🔵 Endormie, 🩷 Confuse, 🟢 1 Poison.",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "La couleur de chaque spore est au hasard. Endormie et Confuse durent la manche ; un coup réveille une dormeuse. Les unités immunisées au poison ne respirent rien.",
+ "Icefall": "Chute de glace",
+ "Ice may fall ({n}%)": "La glace peut tomber ({n} %)",
+ "{n} units a side.": "{n} unités par camp.",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "Chaque attaque a {n} % de chances de rater (les unités volantes voient au-dessus).",
+ "The music warps: the caps burst!": "La musique se tord : les chapeaux éclatent !",
+ "{name} breathes a blue spore and falls Asleep.": "{name} respire une spore bleue et s’endort.",
+ "{name} breathes a pink spore: Confused.": "{name} respire une spore rose : Confuse.",
+ "{name} breathes a green spore: 1 Poison.": "{name} respire une spore verte : 1 Poison.",
+ "Icefall! Ice comes down on three columns.": "Chute de glace ! La glace tombe sur trois colonnes.",
+ "{name} takes {n} from the falling ice.": "{name} subit {n} de la glace qui tombe.",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Chaque manche, {n} % de chances : la glace frappe trois colonnes, 3 de froid. Volants et grimpeurs épargnés."
 }

@@ -4913,5 +4913,20 @@
  "{name} Fossil": "{name} 화석",
  "can’t be healed for {n} more round{s}.": "{n}라운드 더 회복할 수 없어요.",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a}이(가) {t}에게 상처를 입혔어요: {n}라운드 회복 불가 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "{a}이(가) {t}의 방어막을 깼어요: −{n}."
+ "{a} cracks {t}’s Shield: −{n}.": "{a}이(가) {t}의 방어막을 깼어요: −{n}.",
+ "Funky Spores": "펑키 포자",
+ "every {e} rounds": "{e}라운드마다",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "{e}라운드마다 포자가 진영마다 무작위 유닛 {n}기를 맞혀요: 🔵 수면, 🩷 혼란, 🟢 중독 1.",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "포자 색은 무작위예요. 수면과 혼란은 그 라운드 동안 이어지고, 공격을 받으면 깨요. 중독 면역 유닛은 들이마시지 않아요.",
+ "Icefall": "얼음 낙하",
+ "Ice may fall ({n}%)": "얼음이 떨어질 수도 ({n}%)",
+ "{n} units a side.": "진영마다 {n}기.",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "모든 공격이 {n}% 확률로 빗나가요 (비행 유닛은 위에서 봐요).",
+ "The music warps: the caps burst!": "음악이 일그러져요: 갓이 터져요!",
+ "{name} breathes a blue spore and falls Asleep.": "{name}이(가) 파란 포자를 들이마시고 잠들어요.",
+ "{name} breathes a pink spore: Confused.": "{name}이(가) 분홍 포자를 들이마셔요: 혼란.",
+ "{name} breathes a green spore: 1 Poison.": "{name}이(가) 초록 포자를 들이마셔요: 중독 1.",
+ "Icefall! Ice comes down on three columns.": "얼음 낙하! 세 줄에 얼음이 떨어져요.",
+ "{name} takes {n} from the falling ice.": "{name}이(가) 떨어진 얼음에 {n}을 받아요.",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "매 라운드 {n}% 확률: 얼음이 세 줄을 쳐 냉기 3. 비행과 등반가 유닛은 무사해요."
 }

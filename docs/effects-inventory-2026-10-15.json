@@ -21872,5 +21872,67 @@
   "priority": 3,
   "themeNotes": "VFX5 (FX.V section 2).",
   "inGameHook": "fxHook matchUI / boardRendered (FX.V.fieldKind)"
+ },
+ {
+  "quality": "good — FIELD3",
+  "variantsSuggested": false,
+  "future": false,
+  "batch": "V",
+  "status": "live",
+  "lab": "field3.js",
+  "added": "2026-12-01",
+  "area": "field",
+  "priority": 2,
+  "themeNotes": "FIELD3 (owner FIELD3-2 \"a\", 2026-12-01).",
+  "id": "fx-funky-spores",
+  "sources": [
+   "bramblewood-fx-v.js",
+   "arena_app.js"
+  ],
+  "name": "Funky Spores burst",
+  "trigger": "fieldTick funkySpores (the Morel Monarch, every 2nd round), then each target's statusFx sleep / confuse or fieldTick funkySpores (green)",
+  "current": "BattleMusic.warp (3 Hz delay wobble about ±40 cents, lowpass to 700 Hz and back, next bar 15% slower; none at music 0 or reduced motion) + FX.V.funkyTint (three-colour overlay pulse, ≈ 900 ms) + capsSwell on the enemy bramble, then FX.V.sporeVolley per target (a blue / pink / green spore arcs from the caps, bursts with a ring); sporeWarp / sporePop; the status look lands after (_fxGap); Low: the spore only, no tint",
+  "inGameHook": "onEvent fieldTick (bramblewood-fx-v.js field3Event); arena_app.js field3Vfx (warp, green Poison), funkyStamp (timing)"
+ },
+ {
+  "quality": "good — FIELD3",
+  "variantsSuggested": false,
+  "future": false,
+  "batch": "V",
+  "status": "live",
+  "lab": "field3.js",
+  "added": "2026-12-01",
+  "area": "field",
+  "priority": 3,
+  "themeNotes": "FIELD3 (owner FIELD3-2 \"a\", 2026-12-01).",
+  "id": "wt-field-ambient-funky",
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "name": "Funky Spores field layer",
+  "trigger": "a fight with Funky Spores",
+  "current": "FX.V.fieldAmbient funky: VFX5's spore motes in blue, pink and green, a three-colour glow drifting (background-position, 10 fps); Effects Medium and up, paused while a round resolves, off with reduced motion",
+  "inGameHook": "fxHook matchUI / boardRendered (FX.V.fieldKind)"
+ },
+ {
+  "quality": "good — FIELD3",
+  "variantsSuggested": false,
+  "future": false,
+  "batch": "V",
+  "status": "live",
+  "lab": "field3.js",
+  "added": "2026-12-01",
+  "area": "field",
+  "priority": 2,
+  "themeNotes": "FIELD3 (owner FIELD3-2 \"a\", 2026-12-01).",
+  "id": "fx-icefall",
+  "sources": [
+   "bramblewood-fx-a.js",
+   "arena_app.js"
+  ],
+  "name": "Icefall",
+  "trigger": "fieldTick icefall (The Ice Hollow's boss pick), then icefallHit per unit",
+  "current": "FX.A.landslide with o.ice: icicles drop onto the struck units of three columns and shatter; cue iceFall; each hit floats its cold number and shakes",
+  "inGameHook": "arena_app.js field3Vfx"
  }
 ]

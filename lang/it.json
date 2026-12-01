@@ -4912,5 +4912,20 @@
  "{name} Fossil": "Fossile di {name}",
  "can’t be healed for {n} more round{s}.": "non può essere curata per altri {n} round.",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} ferisce {t}: niente cure per {n} round 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "{a} incrina lo Scudo di {t}: −{n}."
+ "{a} cracks {t}’s Shield: −{n}.": "{a} incrina lo Scudo di {t}: −{n}.",
+ "Funky Spores": "Spore pazze",
+ "every {e} rounds": "ogni {e} round",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Ogni {e} round, le spore colpiscono {n} unità a caso per lato: 🔵 Addormentata, 🩷 Confusa, 🟢 1 Veleno.",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "Il colore di ogni spora è casuale. Addormentata e Confusa durano il round; un colpo sveglia chi dorme. Le unità immuni al veleno non respirano nulla.",
+ "Icefall": "Caduta di ghiaccio",
+ "Ice may fall ({n}%)": "Può cadere ghiaccio ({n}%)",
+ "{n} units a side.": "{n} unità per lato.",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "Ogni attacco ha il {n}% di mancare (le unità volanti vedono oltre).",
+ "The music warps: the caps burst!": "La musica si storce: i cappelli esplodono!",
+ "{name} breathes a blue spore and falls Asleep.": "{name} respira una spora blu e si addormenta.",
+ "{name} breathes a pink spore: Confused.": "{name} respira una spora rosa: Confusa.",
+ "{name} breathes a green spore: 1 Poison.": "{name} respira una spora verde: 1 Veleno.",
+ "Icefall! Ice comes down on three columns.": "Caduta di ghiaccio! Il ghiaccio cade su tre colonne.",
+ "{name} takes {n} from the falling ice.": "{name} subisce {n} dal ghiaccio che cade.",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Ogni round, {n}% di probabilità: il ghiaccio colpisce tre colonne, 3 di freddo. Volanti e scalatori risparmiati."
 }

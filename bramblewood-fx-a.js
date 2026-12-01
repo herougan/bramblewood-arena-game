@@ -850,13 +850,14 @@ M.chargeRelease = function(el, o){
 };
 
 // ======================= combat skills: the ground and the weather =======================
-css('rocks', `.fxa-rock{width:22px; height:18px; border-radius:42% 58% 46% 54% / 52% 44% 56% 48%; background:radial-gradient(circle at 35% 30%, #b9ad9a, #7a6e5d 55%, #4b4236); box-shadow:inset -3px -3px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.4);}`);
-// Landslide (Sundered Peak): boulders tumble in from the top edge of the battlefield, bounce on the cards and kick up dust.
+css('rocks', `.fxa-rock{width:22px; height:18px; border-radius:42% 58% 46% 54% / 52% 44% 56% 48%; background:radial-gradient(circle at 35% 30%, #b9ad9a, #7a6e5d 55%, #4b4236); box-shadow:inset -3px -3px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.4);}
+.fxa-rock.fxa-ice{width:14px; height:24px; border-radius:20% 20% 50% 50% / 15% 15% 85% 85%; background:linear-gradient(160deg, #ffffff, #bfe6ff 45%, #5fa8e0); box-shadow:inset -2px -2px 0 rgba(40,90,150,.3), 0 0 6px rgba(190,230,255,.7);}`); /* 2026-12-01 (FIELD3): Icefall's icicles */
+// Landslide (Sundered Peak): boulders tumble in from the top edge of the battlefield, bounce on the cards and kick up dust. o.ice: icicles (Icefall, FIELD3).
 M.landslide = function(cards, o){
   o = o || {}; const g = G(); const list = (cards || []).filter(Boolean); if(!g || !list.length) return done(0);
   const host = o.host ? o.host.getBoundingClientRect() : {top:Math.min(...list.map(e=> e.getBoundingClientRect().top)) - 120};
   list.slice(0, 6).forEach((el, i)=>{ const c = centre(tileOf(el));
-    for(let k = 0; k < 2; k++){ const r = P('fxa-rock', '', c.x + rnd(-c.w*.3, c.w*.3), host.top - 20, {scale:rnd(.8, 1.4), rotation:rnd(0, 180)}), ty = c.r.top + c.h*rnd(.3, .6), dx = rnd(-30, 30);
+    for(let k = 0; k < 2; k++){ const r = P(o.ice ? 'fxa-rock fxa-ice' : 'fxa-rock', '', c.x + rnd(-c.w*.3, c.w*.3), host.top - 20, {scale:rnd(.8, 1.4), rotation:rnd(0, 180)}), ty = c.r.top + c.h*rnd(.3, .6), dx = rnd(-30, 30);
       g.timeline({delay:i*.09 + k*.12, onComplete:()=> kill(r)}).to(r, {y:ty, rotation:'+=240', duration:.38, ease:'power2.in'})
         .add(()=>{ dust(r._gsap ? +g.getProperty(r, 'x') : c.x, ty, 60, 3); if(!k) nudge(el, [{y:0}, {y:7, o:.2}, {y:0}], 260); })
         .to(r, {y:`+=${-28}`, x:`+=${dx}`, duration:.16, ease:'power1.out'}).to(r, {y:`+=${60}`, x:`+=${dx}`, opacity:0, rotation:'+=120', duration:.3, ease:'power1.in'}); } });

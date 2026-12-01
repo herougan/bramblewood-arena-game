@@ -6921,7 +6921,7 @@ const BattleMusic = (()=>{
   }
   function stillWanted(){ if(previewLvl != null) return vol() > 0; const m = typeof matchState !== 'undefined' ? matchState : null; return !!(m && !m.over && !m.testKit && currentTab === 'play' && battleMusicOn() && vol() > 0); }
   function scheduleBar(c, t0){
-    const band = st.band, lvl = st.lvl = intensity(), spb = 60 / (band.bpm * (lvl > 1 ? 1.06 : 1)), step = spb / 4;
+    const band = st.band, lvl = st.lvl = intensity(), spb = 60 / (band.bpm * (lvl > 1 ? 1.06 : 1) * (st.slow > 0 ? 0.85 : 1)), step = spb / 4; if(st.slow > 0) st.slow--; // FIELD3: a warped bar plays 15% slower
     const deg = band.prog[st.bar % band.prog.length], barLen = step*16;
     PAD[band.pad](c, band, deg, t0, barLen*0.95);
     let last = deg + 7;
@@ -6953,18 +6953,29 @@ const BattleMusic = (()=>{
     if(st && st.band === band) return;
     const c = C(); if(!c) return;
     if(st) stop(true);
-    const bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.exponentialRampToValueAtTime(1, c.currentTime + 2.5); bus.connect(out(c));
+    const bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.exponentialRampToValueAtTime(1, c.currentTime + 2.5);
+    const lp = c.createBiquadFilter(), dl = c.createDelay(0.05); lp.type = 'lowpass'; lp.frequency.value = 18000; dl.delayTime.value = 0.008; bus.connect(lp); lp.connect(dl); dl.connect(out(c)); // FIELD3: warp()'s filter and wobble
     master.gain.setTargetAtTime(vol()*LEVEL, c.currentTime, 0.2);
-    st = {band, bus, bar:0, lvl:0, next: c.currentTime + 0.3, timer: setInterval(tick, 150)};
+    st = {band, bus, lp, dl, bar:0, lvl:0, slow:0, next: c.currentTime + 0.3, timer: setInterval(tick, 150)};
   }
   function stop(quick){
     if(!st) return; const s = st; st = null; clearInterval(s.timer);
     const c = C(); if(!c) return;
     try{ s.bus.gain.cancelScheduledValues(c.currentTime); s.bus.gain.setValueAtTime(Math.max(0.0001, s.bus.gain.value), c.currentTime); s.bus.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (quick ? 0.4 : 1.8)); }catch(e){}
-    setTimeout(()=>{ try{ s.bus.disconnect(); }catch(e){} }, quick ? 600 : 2200);
+    setTimeout(()=>{ try{ s.bus.disconnect(); s.dl.disconnect(); }catch(e){} }, quick ? 600 : 2200);
+  }
+  // FIELD3 (2026-12-01, Funky Spores): the music bends for ms: a 3 Hz wobble on the short delay (about ±40 cents), a lowpass sweeping down to 700 Hz
+  // and back, and the next bar 15% slower. Nothing with the music off or at 0, or with reduced motion.
+  function warp(ms){
+    const c = C(); if(!c || !st || !st.dl || vol() <= 0 || !battleMusicOn()) return false; try{ if(reducedMotion()) return false; }catch(e){}
+    const t = c.currentTime, d = Math.max(0.3, (ms || 900)/1000), lfo = c.createOscillator(), dep = c.createGain();
+    lfo.frequency.value = 3; dep.gain.setValueAtTime(0, t); dep.gain.linearRampToValueAtTime(0.0012, t + 0.15); dep.gain.setValueAtTime(0.0012, t + d - 0.2); dep.gain.linearRampToValueAtTime(0, t + d);
+    lfo.connect(dep); dep.connect(st.dl.delayTime); lfo.start(t); lfo.stop(t + d + 0.05); lfo.onended = ()=>{ try{ dep.disconnect(); }catch(e){} };
+    const f = st.lp.frequency; f.cancelScheduledValues(t); f.setValueAtTime(18000, t); f.exponentialRampToValueAtTime(700, t + d*0.5); f.exponentialRampToValueAtTime(18000, t + d);
+    st.slow = 1; return true;
   }
   return {
-    play, stop,
+    play, stop, warp,
     preview(people, lvl){ if(people == null){ previewLvl = null; stop(); return; } previewLvl = Math.max(0, Math.min(2, lvl|0)); if(st) stop(); setTimeout(()=> play(people), st ? 400 : 0); },
     playing(){ return st ? Object.keys(BANDS).find(k=> BANDS[k] === st.band) : null; },
     level(){ return st ? st.lvl : null; },
@@ -21628,10 +21639,15 @@ const EN6_COLD_BIOMES = new Set(['tundra', 'frostfire']);
 const EN6_SALT_BIOMES = new Set(['beach', 'reef']);
 const EN6_WEATHER_BIOMES = new Set(['savanna', 'desert', 'paledesert']); // 2026-11-30 (MAPORDER1-B): + the Glass Dunes' own desert biome
 function mapIdOfNode(node){ if(!node) return null; const m = CONQUEST_MAPS.find(mp=> (mp.nodes||[]).includes(node)); return m ? m.id : null; }
-function fightRules(mapId, node){ const r = Object.assign({}, (node && node.rules) || {}); const mid = mapId || mapIdOfNode(node); if(!r.phase) r.phase = mapDayNight(mid); // the map's own day and night (2026-10-14; Zeitgebers retired)
-  // CONTENT4 (2026-10-28, L2, owner: "It should be a rare thing for a map not to have a field effect"): a map's own field effect (mapField on
-  // its CONQUEST_MAPS entry) is on in every fight of that map; a fight's own rules win (set the key to false to switch it off there).
-  if(mid && node){ try{ const mf = (CONQUEST_MAPS.find(m=> m.id === mid) || {}).mapField; if(mf) Object.keys(mf).forEach(k=>{ if(r[k] == null) r[k] = mf[k]; }); }catch(e){} }
+// FIELD3 (2026-12-01, owner FIELD3-1..3 "a"): canonical/map-fields.json (tools/field3_apply.py) names each Maps 0-40 fight's fields and its boss's tune.
+const MAP_FIELDS_BASE = __MAP_FIELDS__;
+function mapFieldsOf(mid, node){ const m = mid && node && MAP_FIELDS_BASE.maps[mid]; return (m && m.fights[node.key]) || null; }
+function fightRules(mapId, node){ const r = Object.assign({}, (node && node.rules) || {}); const mid = mapId || mapIdOfNode(node);
+  // FIELD3: a listed fight's fields win over its node's and its map's (MAP_FIELDS_BASE.keys cleared, then the file's rules); mapField is the fallback for the rest
+  const f3 = mapFieldsOf(mid, node); if(f3){ MAP_FIELDS_BASE.keys.forEach(k=>{ delete r[k]; }); Object.assign(r, f3.rules); }
+  if(!r.phase) r.phase = mapDayNight(mid); // the map's own day and night (2026-10-14; Zeitgebers retired)
+  // CONTENT4 (2026-10-28, L2): a map's own field effect (mapField on its CONQUEST_MAPS entry) is on in every fight the file does not list; a fight's own rules win.
+  if(mid && node && !f3){ try{ const mf = (CONQUEST_MAPS.find(m=> m.id === mid) || {}).mapField; if(mf) Object.keys(mf).forEach(k=>{ if(r[k] == null) r[k] = mf[k]; }); }catch(e){} }
   if(r.misty == null && MISTY_MAPS.has(mid) && node) r.misty = true; // Map 0 is misty (2026-10-15, user: "Map 0 has no day/night system (only effects) - no howling. The effect is 'Mist'")
   if(r.misty) r.phase = 'off'; // Misty (2026-10-14): no day or night in the mist; the fog's tint drifts instead (syncSkyFx)
   if(r.crushingDepths) r.phase = 'off'; // 2026-10-16 (user: "First Blood and Night not needed - moon can't be seen. So no day/night."): none in the depths
@@ -21935,6 +21951,9 @@ Object.assign(FIELD2, {
   // ENG16 (2026-11-02, JJ19): rules.quicksand N (true = 2): at the end of every round from round 2 a unit under N Health sinks and dies (Flyers and
   // Structures don't). The engine's quicksandTick. On The Glass Dunes (every fight, mapField) and the Pale Desert's boss, 18-A-9 the Quicksand Queen.
   quicksand:    {icon:'⏬', name:TX('ui.fx-name-quicksand'), editor:'quicksand', short:TX('ui.fx-quicksand-short', {n: 2}), text:TX('ui.fx-quicksand', {n: 2}), codex:TX('ui.fxx-quicksand')},
+  // FIELD3 (2026-12-01, owner FIELD3-2 "a"): Funky Spores (the Morel Monarch) and Icefall (The Ice Hollow); rules in the engine's fieldEffects2Tick
+  funkySpores:  {icon:'🍄', name:TX('ui.f3-funky-name'), editor:'funkyspores', short:TX('ui.f3-funky-short', {e: 2}), text:TX('ui.f3-funky', {n: 1, e: 2}), codex:TX('ui.f3-funky-codex')},
+  icefall:      {icon:'🧊', name:TX('ui.f3-icefall-name'), editor:'icefall', short:TX('ui.f3-icefall-short', {n: 25}), text:TX('ui.f3-icefall', {n: 25})},
   seasons:      {icon:'🍂', name:TX('ui.fx-name-seasons'), editor:'seasons', short:TX('ui.fx-seasons-short'), text:TX('ui.fx-seasons', {n: 6} /* ENG9 (2026-10-26, owner EN6-4): 6 rounds a season */), codex:TX('ui.fxx-seasons')},
 });
 const VOLCANO_GLOW_TEXT = (d, n)=> TX('ui.fx-volcano-glow', {d, n}); // 2026-10-18 (package D): terse
@@ -21988,6 +22007,12 @@ function fieldConditionRows(r){
   Object.keys(FIELD2).forEach(k=>{ if(k === 'tide' || !r[k]) return; if(k === 'undergrowth' && r.canopy) return; const f = FIELD2[k];
     // 2026-10-17: a number on Crushing Depths or Hail is its damage (the raid's Crushing Depths is 2), so the card says that number.
     if(k === 'fogOfWar' && r.fogPeek){ add(k, f.icon, TX('ui.fx-name-fog-peek'), TX('ui.fx-fog-peek'), '', TX('ui.fx-fog-peek-short'), f.codex); return; } // 2026-10-21 (package FOG): the advanced peek
+    // FIELD3 (2026-12-01): a boss's tuned numbers on the card: "×N" units a side, a 2-bolt storm, Funky Spores' N and E, Icefall's odds
+    if(k === 'funkySpores'){ const fn = Math.max(1, Number(r.funkySpores) || 1), fe = Math.max(1, Number(r.funkySporesEvery) || 2); add(k, f.icon, fn > 1 ? f.name + ' ×' + fn : f.name, TX('ui.f3-funky', {n: fn, e: fe}), '', TX('ui.f3-funky-short', {e: fe}), f.codex); return; }
+    if(k === 'icefall'){ const io = Number(r.icefall) > 0 ? Number(r.icefall) : 25; add(k, f.icon, f.name, TX('ui.f3-icefall', {n: io}), '', TX('ui.f3-icefall-short', {n: io})); return; }
+    const f3n = Math.round(Number(r[k + 'Count']) || 1), f3x = f3n > 1 ? ' ×' + f3n : '', f3t = f3n > 1 ? ' ' + TX('ui.f3-count', {n: f3n}) : '';
+    if(k === 'thunderstorm' && (Number(r.thunderstorm) > 1 || f3x)){ const tn = Number(r.thunderstorm) > 1 ? Number(r.thunderstorm) : 1; add(k, f.icon, f.name + f3x, TX('ui.fx-thunderstorm', {n: tn}) + f3t, '', TX('ui.fx-thunderstorm-short', {n: tn}) + f3x, f.codex); return; }
+    if(f3x){ add(k, f.icon, f.name + f3x, f.text + f3t, '', f.short + f3x, f.codex); return; }
     const n = Number(r[k]), dflt = {crushingDepths:1, hail:1}[k]; // 2026-10-22 (package FX): both 1 by default
     if(dflt && n > 0 && n !== dflt){ add(k, f.icon, f.name, f.text.replace(dflt + ' water damage', n + ' water damage').replace(dflt + ' ice damage', n + ' ice damage'), '', f.short.replace(String(dflt), String(n)), f.codex); return; }
     add(k, f.icon, f.name, f.text, '', f.short, f.codex); });
@@ -22104,7 +22129,7 @@ function noteFieldEvent(ev){
   else if(ev.type === 'evaded' && ev.reason === 'sandstorm') hit = markFieldRow('sandstorm'); // 2026-10-15
   else if(ev.type === 'phase' && (ev.phase === 'twilight' || ev.to === 'twilight')) hit = markFieldRow('twilight');
   // Field effects 2 (2026-10-16): each row is learned the first time it does something.
-  else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
+  else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */, 'funkySpores', 'icefall' /* FIELD3 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
   else if(ev.type === 'fieldTick' && ev.field === 'leylines') hit = markFieldRow('leylines3');
   else if(ev.type === 'lumber' && ev.leylines && r.leylines2) hit = markFieldRow('leylines2');
   else if(ev.type === 'tide' && r.tide) hit = markFieldRow('tide');
@@ -49516,6 +49541,7 @@ const FIELD_ART = {
   wildrage:{art:'art/fields/wildrage.png'}, snowveil:{art:'art/fields/snowveil.png'}, sandveil:{art:'art/fields/sandveil.png'}, restlessdead:{art:'art/fields/restlessdead.png'},
   emberborn:{art:'art/fields/emberborn.png'}, siegetrain:{art:'art/fields/siegetrain.png'}, venomglands:{art:'art/fields/venomglands.png'}, skyambush:{art:'art/fields/skyambush.png'},
 };
+FIELD_ART.funkyspores = FIELD_ART.sporecloud; FIELD_ART.icefall = FIELD_ART.hail; // FIELD3 (2026-12-01): Funky Spores and Icefall borrow Spore Cloud's and Hail's pictures
 function fieldArtKeyOfRow(row, fr){
   fr = fr || {}; const k = row && row.key;
   if(k === 'dark') return fr.dark === 'absolute' ? 'absolute' : fr.dark === 'pitch' ? 'pitch' : 'darkness';
@@ -49534,7 +49560,7 @@ function fieldArtOf(key){ const a = key && FIELD_ART[key]; return a && a.art && 
 const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon'};
 /* 2026-11-28 (UIPOLISH1 #5, owner: "a context pip on non-passive field effects: play, pitch, die, per turn; it lights when it triggers, then fades"): per turn, on play / cast, pitch, die. The
    rows below are the ones the engine fires (fieldTick); the Environment card lights them (envCardsFire) and the pip glows with it. */
-const FIELD_PIP = Object.fromEntries(['sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
+const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall' /* FIELD3 */, 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
   'frostbite', 'tide', 'highTide', 'windfall', 'enemyOre' /* VFX5 */].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️'], ['freezing', '⬆️'], ['bossSurge', '⬆️'] /* VFX5 */]));
 // 2026-11-30 (package VFX5): a boss gimmick that acts every N rounds wears ⏱ too
 function fieldPipOf(row){ if(!row) return ''; if(FIELD_PIP[row.key]) return FIELD_PIP[row.key]; const g = row.bossGimmick && bossGimmickDefOf(row.bossGimmick); return g && g.every ? '⏱' : ''; }
@@ -49566,6 +49592,7 @@ function fieldCondHoverHTML(key){
 function fieldEffectCardHTML(m){
   const id = fieldEffectOf(m), f = id && m.engine.getField(); if(!f) return '';
   const left = f.rounds != null ? ` · ${f.rounds} ${f.rounds===1 ? 'round' : 'rounds'} left` : '';
+  const fr0 = matchFieldRules(m) || {}; if(id === 'fog' && Number(fr0.fogOdds) > 0) f.text = TX('ui.f3-fog-odds', {n: Number(fr0.fogOdds)}); // FIELD3 (2026-12-01): the Stag-Lord's thicker fog
   const def = {id:'__field', name: f.name, icon: f.icon, art: fieldArtOf(FIELD_EFFECT_ART_KEY[id]), rarity:'common', field:{label: f.rounds != null ? `🌐 ${f.rounds} left` : '🌐 Field', title: f.text}};
   return matchFieldTileHTML(def, `field-weather env-card field-${id}`, `tabindex="0" data-fieldhover="1" aria-label="${escapeAttr('Field effect, ' + f.name + ': ' + f.text + left)}"`,
     `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : '')); // 2026-11-30 (package VFX5): the same pip as the field rows (was a 🕐 tab that never lit); no title, so the emoji set draws it
@@ -51954,6 +51981,7 @@ function logText(ev){
   { const g3 = sk3LogText(ev, nm); if(g3) return g3; } // package SK3 skills (2026-10-19)
   { const q = eqLogText(ev, nm); if(q) return q; } // package EQ: equipment on the slots, slot hazards (2026-10-19)
   { const q = eq2LogText(ev, nm); if(q) return q; } // package EQ2 (2026-10-24): breaks, Dive, Parasite, the Beak Strike
+  { const f3 = field3LogText(ev, nm); if(f3) return f3; } // FIELD3 (2026-12-01): Funky Spores, Icefall
   { const g = giLogText(ev, nm); if(g) return g; } // package GI skills and fields (2026-10-19)
   { const k = sk1LogText(ev, nm); if(k) return k; }
   { const k27 = eng27LogText(ev, nm); if(k27) return k27; } // ENG27 (2026-11-06)
@@ -54582,7 +54610,16 @@ function fieldGapStamp(events, m){
   (events || []).forEach(ev=>{ if(!ev || ev.type !== 'fieldTick' || ev.uid == null || /Sweep$/.test(ev.field || '')) return;
     if(!(Number(ev.dmg) > 0) && !(Number(ev.roll) > 0)) return;
     const k = String(ev.uid), n = seen[k] || 0; seen[k] = n + 1; ev._fxGap = n ? Math.round(n * FIELD_GAP_MS / mult) : 0; });
+  funkyStamp(events, mult);
   return events;
+}
+// FIELD3 (2026-12-01): a Funky Spores burst: the header carries its targets (ev._funky) for FX.V's throw; each spore's status waits for the warning and
+// its flight (FX.V.FUNKY_WARP_MS + SPORE_ARC_MS, 90 ms apart). Effects None / reduced motion: no throw, so no wait.
+function funkyStamp(events, mult){
+  let head = null, i = 0; const V = window.FX && FX.V, live = V && V.FUNKY_WARP_MS && !reducedMotion() && fxAtLeast('low');
+  (events || []).forEach(ev=>{ if(!ev || ev.field !== 'funkySpores') return; if(ev.type === 'fieldTick' && ev.uid == null){ head = ev; head._funky = []; i = 0; return; }
+    const uid = ev.uid != null ? ev.uid : ev.targetUid; if(!head || uid == null) return; head._funky.push({uid, colour: ev.colour});
+    if(live) ev._fxGap = Math.round((V.FUNKY_WARP_MS + V.SPORE_ARC_MS + i*90) / mult); i++; });
 }
 // Scorched Ground, one unit a side (2026-10-23, package FX4, owner on FX3-1: "It looks like the ground boils beneath the units chosen."): a pool
 // of glowing lava opens under the card's foot, bubbles rise and pop, a little heat haze lifts, and the 🔥1 floats as the boil peaks. The engine
@@ -54625,6 +54662,7 @@ function fieldTickRowKey(ev, r){
   if(f === 'leylines') return 'leylines3';
   if(f === 'ashy') return 'ashyAfter';
   if(f === 'thunderHit') return 'thunderstorm';
+  if(f === 'icefallHit') return 'icefall'; // FIELD3
   return f;
 }
 // A selfish boon at work (2026-10-24, package DF3): its Environment card straightens and shines (envCardsFire), and the unit it helped
@@ -55912,7 +55950,7 @@ function field2Vfx(ev){
 // ==== Package GI (2026-10-19): the board's side of the new skills and field effects (rules in bramblewood-engine.js, the Package GI
 // block): battle-log lines, floats, the Brittle and Prayer Ward badges, the field's hit numbers. Every string is a TX key.
 Object.assign(FIELD2_HIT, {thunderHit:['🌩️', 'lightning']});
-['sporeCloud', 'thunderstorm', 'thunderHit', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand', 'quicksandSink' /* ENG16 */].forEach(k=> FIELD2_OWN_TICKS.add(k));
+['sporeCloud', 'thunderstorm', 'thunderHit', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand', 'quicksandSink' /* ENG16 */, 'funkySpores', 'icefall', 'icefallHit' /* FIELD3 */].forEach(k=> FIELD2_OWN_TICKS.add(k));
 function giLogText(ev, nm){
   if(!ev) return null;
   if(ev.type === 'fieldTick'){
@@ -55991,6 +56029,28 @@ function qsSinkN(c){ if(!c || !(c.hp > 0) || !matchState || matchState.over) ret
   const n = fr.quicksand === true ? 2 : (Number(fr.quicksand) > 0 ? Number(fr.quicksand) : 2); if(c.hp >= n) return 0;
   const d = getCardDefs()[c.defId] || {}, e = d.effects || {}; if(e.flying || (Array.isArray(d.archetypes) && d.archetypes.includes('Structure')) || d.type === 'Structure' || d.cardType === 'structure') return 0; return n; }
 if(typeof document !== 'undefined' && !document.getElementById('qsCss')){ try{ const st = document.createElement('style'); st.id = 'qsCss'; st.textContent = '@keyframes qsSink{0%{transform:translateY(0);opacity:1;filter:none}60%{opacity:.85;filter:sepia(.8) saturate(1.4)}100%{transform:translateY(38%) scale(.92);opacity:0;filter:sepia(1) saturate(1.6)}}.board-card.qs-sink .card-tile{animation:qsSink 1s ease-in forwards;box-shadow:0 10px 18px -6px rgba(194,150,80,.9)}.abadge.qs-pip{background:rgba(194,150,80,.35);box-shadow:0 0 0 1px rgba(214,170,90,.8) inset}@media (prefers-reduced-motion: reduce){.board-card.qs-sink .card-tile{animation:none;opacity:.4}}'; (document.head || document.documentElement).appendChild(st); }catch(e){} }
+// ==== FIELD3 (2026-12-01, owner FIELD3-1..3 "a"): Funky Spores and Icefall on the board (rules: the engine's fieldEffects2Tick; looks: FX.V section 9,
+// FX.A.landslide's icicles). The spores' throw is FX.V's (field3Event); here the log, the music's warp, a green spore's Poison and Icefall's hits.
+function field3LogText(ev, nm){
+  if(!ev || ev.field !== 'funkySpores' && ev.field !== 'icefall' && ev.field !== 'icefallHit') return null;
+  if(ev.type === 'fieldTick'){
+    if(ev.field === 'icefall') return {cls:'', text:TX('ui.f3-log-icefall')};
+    if(ev.field === 'icefallHit') return {cls:'', text:TX('ui.f3-log-icefall-hit', {name: nm(ev.defId), n: dnLogNum(ev.dmg, ev)})};
+    return ev.uid == null ? {cls:'', text:TX('ui.f3-log-funky')} : {cls:'poison', text:TX('ui.f3-log-spore-green', {name: nm(ev.defId)})}; }
+  if(ev.type === 'statusFx') return {cls:'', text: ev.kind === 'wakeful' ? TX('ui.c3-log-wakeful', {name: nm(ev.targetDefId)}) : TX(ev.kind === 'sleep' ? 'ui.f3-log-spore-blue' : 'ui.f3-log-spore-pink', {name: nm(ev.targetDefId)})};
+  return null;
+}
+function field3Vfx(ev){
+  if(!ev || ev.type !== 'fieldTick' || !matchState) return; const m = matchState, rc = ev.uid != null && m.replayCards ? m.replayCards[ev.uid] : null;
+  if(ev.field === 'funkySpores' && ev.uid == null){ try{ if(fxAtLeast('low')) BattleMusic.warp(window.FX && FX.V ? FX.V.FUNKY_WARP_MS : 900); }catch(e){} return; }
+  if(ev.field === 'funkySpores'){ const el = boardCardEl(ev.uid); if(rc) rc.poison = ev.total != null ? ev.total : (rc.poison||0) + 1;
+    if(el) try{ floatText(el, TX('ui.en7-float-poison', {n: 1}), 'poison'); SoundKit.poisonApply(); if(window.FX && FX.V && !reducedMotion()) FX.V.fieldMark(el, {kind:'poison', level: fxAtLeast('med') ? 'high' : 'low'}); }catch(e){}
+    try{ updateCardStatusDisplay(ev.uid); }catch(e){} return; }
+  if(ev.field === 'icefall'){ try{ SoundKit.iceFall ? SoundKit.iceFall() : SoundKit.freezeChime(); }catch(e){} const cards = (ev.uids || []).map(u=> boardCardEl(u)).filter(Boolean);
+    if(cards.length && !reducedMotion() && fxAtLeast('low') && window.FX && FX.A && FX.A.landslide) try{ FX.A.landslide(cards, {host: document.getElementById('battlefieldEl'), ice: true}); }catch(e){} return; }
+  if(ev.field === 'icefallHit'){ const el = boardCardEl(ev.uid); if(rc && ev.dmg > 0) rc.hp = Math.max(0, (rc.hp||0) - ev.dmg); try{ updateCardHpDisplay(ev.uid); }catch(e){}
+    if(el) try{ dnFloat(el, ev.dmg, {type:'cold', mods: ev.mods}); shakeEl(el); }catch(e){} }
+}
 // ==== Package SK2 (2026-10-19): the board's side of the economy and structure skills (rules: the SK2 block in bramblewood-engine.js):
 // the Berry / scavenge / salvage chips, battle-log lines and floats. Every string is a TX key. A replay card (replayCardLike) carries no
 // SK2 field, so the chips read the round's replay snapshot (m.replayCards, seeded in resolveRoundCore) when the card has none.
@@ -56862,7 +56922,7 @@ function renderVfxForEvent(ev){
   try{ en6Vfx(ev); }catch(e){} // EN6 (2026-10-24)
   try{ en7Vfx(ev); }catch(e){} // EN7 (2026-10-24)
   // (PL2's spend on any hit or miss of the attacker is gone: ENG21, 2026-11-03, the engine's 'inspiredSpent' says when a landing hit spends it)
-  if(ev && ev.type === 'fieldTick' && ev._fxGap > 0 && !ev._fxGapDone && ev.field !== 'wildfire'){ ev._fxGapDone = true; setTimeout(()=>{ floatDetachDepth++; try{ renderVfxForEvent(ev); }catch(e){} finally { floatDetachDepth--; } }, ev._fxGap); return; } // 2026-10-23 (package FX4, FIELD_GAP): a later field number on the same unit plays after its gap (the line of fire times its own)
+  if(ev && (ev.type === 'fieldTick' || ev.field === 'funkySpores' /* FIELD3: a spore's status lands after its flight */) && ev._fxGap > 0 && !ev._fxGapDone && ev.field !== 'wildfire'){ ev._fxGapDone = true; setTimeout(()=>{ floatDetachDepth++; try{ renderVfxForEvent(ev); }catch(e){} finally { floatDetachDepth--; } }, ev._fxGap); return; } // 2026-10-23 (package FX4, FIELD_GAP): a later field number on the same unit plays after its gap (the line of fire times its own)
   try{ noteCastleShot(ev); }catch(e){} // 2026-10-16: which castle throw the next castle hit is (castleShotKind)
   try{ noteFieldEvent(ev); }catch(e){}
   try{ vfx5EnvLive(ev); }catch(e){} // 2026-11-30 (package VFX5): a field row acting outside the upkeep lights its card
@@ -56877,6 +56937,7 @@ function renderVfxForEvent(ev){
   try{ rebuildVfx(ev); }catch(e){} // Rebuild (2026-10-17)
   try{ sk3Vfx(ev); }catch(e){} // package SK3 skills (2026-10-19)
   try{ giVfx(ev); }catch(e){} // package GI skills and fields (2026-10-19)
+  try{ field3Vfx(ev); }catch(e){} // FIELD3 (2026-12-01): Funky Spores' warp and poison, Icefall
   try{ sk1Vfx(ev); }catch(e){} // package SK1 skills (2026-10-19)
   try{ eng27Vfx(ev); }catch(e){} // ENG27 (2026-11-06)
   try{ eqVfx(ev); }catch(e){} // package EQ (2026-10-19)

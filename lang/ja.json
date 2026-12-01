@@ -4911,5 +4911,20 @@
  "{name} Fossil": "{name}の化石",
  "can’t be healed for {n} more round{s}.": "あと{n}ラウンド回復できない。",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a}が{t}に深手を負わせた：{n}ラウンド回復不可 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "{a}が{t}のシールドを割った：−{n}。"
+ "{a} cracks {t}’s Shield: −{n}.": "{a}が{t}のシールドを割った：−{n}。",
+ "Funky Spores": "ファンキー胞子",
+ "every {e} rounds": "{e}ラウンドごと",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "{e}ラウンドごとに、胞子が各陣営のランダムなユニット{n}体に当たる：🔵 睡眠、🩷 混乱、🟢 毒1。",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "胞子の色はランダム。睡眠と混乱はそのラウンド続き、攻撃で目覚める。毒無効のユニットは吸い込まない。",
+ "Icefall": "氷柱落とし",
+ "Ice may fall ({n}%)": "氷が落ちるかも（{n}%）",
+ "{n} units a side.": "各陣営{n}体。",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "攻撃はそれぞれ{n}%で外れる（飛行ユニットは上から見える）。",
+ "The music warps: the caps burst!": "音楽がゆがむ：かさがはじけた！",
+ "{name} breathes a blue spore and falls Asleep.": "{name}は青い胞子を吸って眠った。",
+ "{name} breathes a pink spore: Confused.": "{name}はピンクの胞子を吸った：混乱。",
+ "{name} breathes a green spore: 1 Poison.": "{name}は緑の胞子を吸った：毒1。",
+ "Icefall! Ice comes down on three columns.": "氷柱落とし！3列に氷が落ちる。",
+ "{name} takes {n} from the falling ice.": "{name}は落ちてきた氷で{n}を受けた。",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "毎ラウンド{n}%の確率：氷が3列に落ち、冷気3。飛行と登山家は無事。"
 }

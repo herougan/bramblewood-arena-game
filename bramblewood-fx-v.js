@@ -302,6 +302,12 @@ Object.assign(CUES, {
   crownClang(P){ P.tone(660, 0.18, 'triangle', 0.05); P.tone(990, 0.24, 'sine', 0.03, 0.02); P.fnoise(0.08, 0.06, {type:'highpass', freq:3500, attack:0.001}); },
   sigilChime(P){ P.sweep(440, 880, 0.2, 'sine', 0.03); [1320, 1760].forEach((f, i)=> P.tone(f, 0.14, 'sine', 0.02, 0.12 + i*0.07)); },
 });
+/* 2026-12-01 (FIELD3): Funky Spores' warp (a wobbling sweep), each spore's pop, Icefall's crash (the same primitives) */
+Object.assign(CUES, {
+  sporeWarp(P){ P.sweep(330, 250, 0.45, 'sine', 0.03); P.sweep(250, 370, 0.45, 'sine', 0.025, 0.45); P.fnoise(0.8, 0.025, {type:'bandpass', freq:900, freqEnd:400, q:3, attack:0.2}); },
+  sporePop(P){ P.sweep(620, 1240, 0.06, 'sine', 0.03); P.fnoise(0.09, 0.04, {type:'bandpass', freq:1600, q:1.4, attack:0.003, delay:0.04}); },
+  iceFall(P){ P.fnoise(0.12, 0.08, {type:'highpass', freq:3200, attack:0.001}); [0.1, 0.19].forEach((d, i)=> P.tone(2600 - i*500, 0.08, 'sine', 0.025, d)); P.sweep(140, 60, 0.25, 'sine', 0.08, 0.08); },
+});
 M.CUES = Object.keys(CUES);
 function soundKit(){
   const S = (typeof SoundKit !== 'undefined') ? SoundKit : null; if(!S || !S.prim) return null;
@@ -439,6 +445,9 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-heat .fxv-c{top:0; height:100%;} .fxv-f-heat .fxv-c::before{top:auto; bottom:0; height:2px; background:rgba(255,196,90,.8);} .fxv-f-heat .fxv-c.s::before{background:rgba(255,240,170,.9);} .fxv-f-heat .fxv-c{animation-name:fxvRise;}
 .fxv-f-sand .fxv-r::before{width:8px; background:rgba(236,206,150,.7);} .fxv-f-sand .fxv-r.s::before{width:4px; background:rgba(210,175,120,.5);} .fxv-f-sand .fxv-r{animation-name:fxvBlow;}
 .fxv-f-spore .fxv-c{top:0; height:100%; animation-name:fxvRise;} .fxv-f-spore .fxv-c::before{top:auto; bottom:0; width:3px; height:3px; background:rgba(214,255,140,.75);} .fxv-f-spore .fxv-c.s::before{width:2px; height:2px; background:rgba(150,220,90,.6);}
+.fxv-f-funky .fxv-c{top:0; height:100%; animation-name:fxvRise;} .fxv-f-funky .fxv-c::before{top:auto; bottom:0; width:3px; height:3px; background:rgba(140,200,255,.8);} .fxv-f-funky .fxv-c.s::before{background:rgba(255,140,215,.8);} .fxv-f-funky .fxv-c:nth-child(3n)::before{background:rgba(160,235,100,.8);}
+.fxv-f-funky .fxv-glow{background:radial-gradient(ellipse 30% 30% at 20% 80%, rgba(120,190,255,.16), transparent 70%), radial-gradient(ellipse 30% 30% at 50% 70%, rgba(255,120,210,.15), transparent 70%), radial-gradient(ellipse 30% 30% at 80% 85%, rgba(150,230,90,.15), transparent 70%); background-size:200% 100%; animation:fxvFunk 12s steps(120) infinite alternate;}
+@keyframes fxvFunk{from{background-position:0% 0%;} to{background-position:100% 0%;}}
 .fxv-f-leaf .fxv-c{animation-name:fxvSway;} .fxv-f-leaf .fxv-c::before{width:4px; height:2px; background:rgba(120,190,80,.8);} .fxv-f-leaf .fxv-c.s::before{width:3px; height:2px; background:rgba(200,170,70,.75);}
 .fxv-field .fxv-c, .fxv-field .fxv-r{animation-iteration-count:infinite;}
 @keyframes fxvFall{from{transform:translateY(0);} to{transform:translateY(100%);}}
@@ -459,7 +468,7 @@ html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
 @media (prefers-reduced-motion: reduce){ .fxv-field{display:none;} }`);
 // kind: [particles, row (sideways) or column, seconds min, max, share of the second look (.s)]
 const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
-  spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35]}; // + VFX5 (2026-11-30): Spore Cloud / Swamp Fever motes rise, Undergrowth / High Canopy / Tall Grass leaves drift
+  spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35], funky:[18, 'c', 6, 10, .34]}; // + FIELD3 (2026-12-01): Funky Spores' motes in its three colours, the glow drifting // + VFX5 (2026-11-30): Spore Cloud / Swamp Fever motes rise, Undergrowth / High Canopy / Tall Grass leaves drift
 const seeded = (n, seed, fn)=>{ let x = seed; const r = ()=> (x = (x * 9301 + 49297) % 233280) / 233280; return Array.from({length:n}, (_, i)=> fn(r, i)); };
 const fieldHTML = k=>{ const [n, kind, lo, hi, share] = FIELD[k];
   return '<i class="fxv-glow"></i>' + seeded(n, k.length * 7 + 3, (r, i)=>{ const d = lo + r()*(hi - lo), at = (r()*100).toFixed(1), sec = i < n*share ? ' s' : '';
@@ -488,6 +497,7 @@ M.fieldKind = function(m){
   if(r.sandstorm) return 'sand';
   if(r.ashRain || r.volcano) return 'ash';
   if(f === 'heatwave' || (Number(r.heatLevel) || 0) > 0 || r.wildfire) return 'heat';
+  if(r.funkySpores) return 'funky'; // FIELD3 (2026-12-01)
   if(r.sporeCloud || r.swampFever) return 'spore'; // VFX5 (2026-11-30)
   if(r.undergrowth || r.canopy || r.tallGrass) return 'leaf';
   return null;
@@ -1023,6 +1033,56 @@ function vfx5Event(ev, env, o){
   env.at(p[4], ()=>{ if(!t.isConnected) return; if(p[3] && env.once('fxv5-' + p[3])) snd(p[3]); M[p[0]](t, Object.assign({kind:p[1], from:envCardOf(p[2])}, o)); });
 }
 
+// =====================================================================================================================
+// 9. FIELD3 (2026-12-01, owner FIELD3-2 "a"): Funky Spores, the Morel Monarch's field. Each burst round: the board's three-colour tint pulses
+//    (an overlay's opacity, no filter) while the music bends (arena_app.js BattleMusic.warp), the caps (the enemy bramble) swell, then a glowing
+//    spore arcs to each target and bursts in its colour; the game's status look follows (field3Event's timing = arena_app.js funkyStamp). Low:
+//    the spore only, no tint. Icefall rides FX.A.landslide's rocks in ice (arena_app.js). Lab: manifest/field3.js.
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  sporeB: {pal:{s:'#7cc4ff', w:'#eaf6ff'}, rows:['.ss.', 'swws', 'swws', '.ss.']},
+  sporeP: {pal:{s:'#ff7ccf', w:'#ffeaf7'}, rows:['.ss.', 'swws', 'swws', '.ss.']},
+  sporeG: {pal:{s:'#8fdc4a', w:'#f0ffe0'}, rows:['.ss.', 'swws', 'swws', '.ss.']},
+});
+SPRITES.puffB = {pal:{v:'rgba(140,200,255,.95)'}, rows:SPRITES.wisp.rows};
+SPRITES.puffP = {pal:{v:'rgba(255,150,220,.95)'}, rows:SPRITES.wisp.rows};
+SPRITES.puffG = {pal:{v:'rgba(170,235,110,.95)'}, rows:SPRITES.wisp.rows};
+SPRITES.ringP = {pal:{w:'#ffd8f2', y:'#d04aa0'}, rows:SPRITES.ring.rows};
+const SPORE = {blue:{s:'sporeB', puff:'puffB', ring:'ringB'}, pink:{s:'sporeP', puff:'puffP', ring:'ringP'}, green:{s:'sporeG', puff:'puffG', ring:'ringG'}};
+M.SPORE_COLOURS = Object.keys(SPORE);
+M.FUNKY_WARP_MS = 900; M.SPORE_ARC_MS = 520; // the warning, then each spore's flight (arena_app.js funkyStamp lands the status after both)
+css('funky', `.fxv-funky-tint{pointer-events:none; border-radius:12px; opacity:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 30%, rgba(120,190,255,.55), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 40%, rgba(255,120,210,.55), transparent 70%), radial-gradient(ellipse 70% 50% at 50% 85%, rgba(150,230,90,.55), transparent 70%);}
+@media (prefers-reduced-motion: reduce){ .fxv-funky-tint{display:none;} }`);
+// the tint pulse over the board (≈ 1 s): none at Effects Low, with reduced motion or with no board
+M.funkyTint = function(host, o){
+  o = o || {}; host = host || document.getElementById('battlefieldEl'); if(!host || RM() || lowOf(o)) return NONE();
+  const r = host.getBoundingClientRect(); if(!r.width) return NONE(); const t = layer('fxv-funky-tint'); // over the cards (a fixed layer on the board's box), as the other looks
+  Object.assign(t.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+  return play(t, [{opacity:0}, {opacity:.4, offset:.25}, {opacity:.12, offset:.5}, {opacity:.34, offset:.72}, {opacity:0}], M.FUNKY_WARP_MS/speedOf(o), {ease:'ease-in-out'});
+};
+// the caps swell (the enemy bramble): one scale bump (the individual scale property, so a GSAP transform on it is untouched)
+M.capsSwell = function(el, o){ if(!el || RM()) return NONE(); return play(el, [{scale:'1'}, {scale:'1.12', offset:.4}, {scale:'.97', offset:.7}, {scale:'1'}], 600/speedOf(o), {ease:'ease-in-out', keep:true}); };
+// one spore: it arcs from `from` (the caps) to the unit, then bursts there in its colour, a ring opening (≈ 520 + 420 ms); Low: the arc only
+M.sporeVolley = function(from, target, o){
+  o = o || {}; const c = begin(target); if(!c) return NONE(); const k = SPORE[o.colour] || SPORE.green, sp = speedOf(o), px = pxFor(c.w) + 1, lo = lowOf(o), ps = [];
+  let d = Math.max(0, o.delay || 0); const r = from && from.isConnected ? from.getBoundingClientRect() : null;
+  if(r && r.width){ const x0 = r.left + r.width/2, y0 = r.top + r.height/2, dx = c.x - x0, dy = c.y - y0, lift = -Math.max(40, Math.abs(dx)*.35), ms = M.SPORE_ARC_MS/sp;
+    ps.push(fly(k.s, x0, y0, px, [0, .2, .4, .6, .8, 1].map(t=> ({transform:`translate(${(dx*t).toFixed(1)}px, ${(dy*t + lift*4*t*(1 - t)).toFixed(1)}px) scale(${(.7 + .5*Math.sin(t*Math.PI)).toFixed(2)})`, opacity: t ? 1 : 0, offset:t})), ms, {ease:steps(12), delay:d}));
+    d += ms*.95; }
+  if(!lo){
+    ps.push(fly(k.puff, c.x, c.y, px + 1, [{transform:'scale(.4)', opacity:0}, {transform:'scale(1.4)', opacity:1, offset:.3}, {transform:'scale(2.2)', opacity:0}], 420/sp, {ease:steps(7), delay:d}));
+    ps.push(fly(k.ring, c.x, c.y, px - 1, [{transform:'scale(.5)', opacity:0}, {transform:'scale(.8)', opacity:1, offset:.2}, {transform:'scale(2.6)', opacity:0}], 380/sp, {ease:steps(6), delay:d + 60/sp})); }
+  return all(ps);
+};
+// the burst round: the header (fieldTick funkySpores, carrying ev._funky [{uid, colour}] from funkyStamp) plays the warning and throws every spore
+function field3Event(ev, env, o){
+  if(ev.type !== 'fieldTick' || ev.field !== 'funkySpores' || ev.uid != null) return;
+  const caps = hq('B'), bf = document.getElementById('battlefieldEl'), sp = speedOf(o);
+  tick(()=>{ snd('sporeWarp'); M.funkyTint(bf, o); M.capsSwell(caps, o); });
+  (ev._funky || []).forEach((x, i)=> env.at((M.FUNKY_WARP_MS + i*90)/sp, ()=>{ const t = env.el(x.uid); if(!t || !t.isConnected) return; if(!i || !lowOf(o)) snd('sporePop'); M.sporeVolley(caps, t, Object.assign({colour:x.colour}, o)); }));
+}
+
 // Which events FX.V draws a look of its own for, at the level now: the game's shared look for them steps aside (the trigger badge, Bind's
 // vines, the spawn portal, the shared drip, SkillFX.lightning, FX.A's chevrons and paw prints, FX.B's mould). False under reduced motion /
 // Effects None, so the shared look (or none) stays there.
@@ -1134,7 +1194,7 @@ function vfx4Event(ev, env, o){
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }

@@ -4010,7 +4010,22 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fossil-name": "{name} Fossil",
   "ui.m1e-ls-wound": "can’t be healed for {n} more round{s}.",
   "ui.m1e-log-wound": "{a} wounds {t}: no healing for {n} round{s} 🩹",
-  "ui.m1e-log-crack": "💠 {a} cracks {t}’s Shield: −{n}."
+  "ui.m1e-log-crack": "💠 {a} cracks {t}’s Shield: −{n}.",
+  "ui.f3-funky-name": "Funky Spores",
+  "ui.f3-funky-short": "🔵🩷🟢 every {e} rounds",
+  "ui.f3-funky": "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.",
+  "ui.f3-funky-codex": "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.",
+  "ui.f3-icefall-name": "Icefall",
+  "ui.f3-icefall-short": "Ice may fall ({n}%)",
+  "ui.f3-icefall": "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.",
+  "ui.f3-count": "{n} units a side.",
+  "ui.f3-fog-odds": "Every attack has a {n}% chance to miss (Flying units see over it).",
+  "ui.f3-log-funky": "🍄 The music warps: the caps burst!",
+  "ui.f3-log-spore-blue": "🍄 {name} breathes a blue spore and falls Asleep.",
+  "ui.f3-log-spore-pink": "🍄 {name} breathes a pink spore: Confused.",
+  "ui.f3-log-spore-green": "🍄 {name} breathes a green spore: 1 Poison.",
+  "ui.f3-log-icefall": "🧊 Icefall! Ice comes down on three columns.",
+  "ui.f3-log-icefall-hit": "🧊 {name} takes {n} from the falling ice."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

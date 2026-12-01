@@ -4912,5 +4912,20 @@
  "{name} Fossil": "Fosil {name}",
  "can’t be healed for {n} more round{s}.": "tidak bisa disembuhkan selama {n} ronde lagi.",
  "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} melukai {t}: tanpa penyembuhan selama {n} ronde 🩹",
- "{a} cracks {t}’s Shield: −{n}.": "{a} meretakkan Perisai {t}: −{n}."
+ "{a} cracks {t}’s Shield: −{n}.": "{a} meretakkan Perisai {t}: −{n}.",
+ "Funky Spores": "Spora Ajaib",
+ "every {e} rounds": "tiap {e} ronde",
+ "Every {e} rounds, spores hit {n} random units a side: 🔵 Asleep, 🩷 Confused, 🟢 1 Poison.": "Tiap {e} ronde, spora mengenai {n} unit acak tiap pihak: 🔵 Tertidur, 🩷 Bingung, 🟢 1 Racun.",
+ "Each spore's colour is random. Asleep and Confused last the round; a hit wakes a sleeper. Poison-proof units breathe nothing in.": "Warna tiap spora acak. Tertidur dan Bingung bertahan satu ronde; satu serangan membangunkan yang tidur. Unit kebal racun tak menghirup apa pun.",
+ "Icefall": "Hujan Es",
+ "Ice may fall ({n}%)": "Es bisa jatuh ({n}%)",
+ "{n} units a side.": "{n} unit tiap pihak.",
+ "Every attack has a {n}% chance to miss (Flying units see over it).": "Tiap serangan berpeluang {n}% meleset (unit terbang melihat dari atas).",
+ "The music warps: the caps burst!": "Musik melengkung: tudung jamur meletus!",
+ "{name} breathes a blue spore and falls Asleep.": "{name} menghirup spora biru dan Tertidur.",
+ "{name} breathes a pink spore: Confused.": "{name} menghirup spora merah muda: Bingung.",
+ "{name} breathes a green spore: 1 Poison.": "{name} menghirup spora hijau: 1 Racun.",
+ "Icefall! Ice comes down on three columns.": "Hujan es! Es jatuh di tiga kolom.",
+ "{name} takes {n} from the falling ice.": "{name} terkena {n} dari es yang jatuh.",
+ "Each round, {n}% chance: ice hits three columns for 3 cold. Flyers and Mountain Climbers are spared.": "Tiap ronde, peluang {n}%: es menghantam tiga kolom, 3 dingin. Unit terbang dan pendaki selamat."
 }
