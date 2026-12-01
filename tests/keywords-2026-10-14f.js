@@ -147,7 +147,7 @@ ok(swings('kf-fence', 'kf-fly', 40) > 5, 'a Flyer is still out of reach half the
   // 2026-10-21 (BF5, two skills at most): the bats keep Flying + Electricity (Nocturnal cut, docs/balance/two-skills-2026-10-21.json);
   // TR (HB2-1): Nocturnal is back, since plain Flying and Nocturnal together count as one
   ok(vb.every(d=> d && d.effects.flying && d.effects.electricity >= 1 && (d.species||[]).includes('Bat') && (d.archetypes||[]).includes('Cave') && !d.art), 'three new cave bats with Electricity (no art yet)');
-  ok(vb.map(d=> d.rarity).join() === 'common,uncommon,rare' && base['arc-bat'].effects.electricity === 2, 'common, uncommon, rare; Arc Bat has Electricity 2');
+  ok(vb.map(d=> d.rarity).join() === 'common,uncommon,rare' && base['arc-bat'].effects.electricity === 1 /* 2026-12-01 (SKILLVAR1): Arc Bat Electricity 2 → 1 (its approved line is Flying, Nocturnal, Electricity 1, Enfeeble 1; no card carries Electricity 2 now) */, 'common, uncommon, rare; Arc Bat has Electricity 1');
   ok(redesigned('voltaic-eel') /* 2026-11-18 (TESTFIX): FOLD6 made it Electricity 2 + Tide */ || (base['voltaic-eel'].effects.chainLightning === 2 && !base['voltaic-eel'].effects.electricity && base['voltaic-eel'].effects.shock), 'Voltaic Eel: Chain Lightning instead of Electricity since 2026-10-17 (and keeps its Shock)'); }
 
 // ---- 9. Keen Sense
@@ -160,14 +160,14 @@ ok(swings('kf-fence', 'kf-fly', 40) > 5, 'a Flyer is still out of reach half the
 { const {e, P} = mk(2); const K = put(e, P, 1, 'kf-keen', 0); const B = put(e, P, 2, 'kf-blinder', 0); for(let i = 0; i < 5; i++) e.debugAttack(P, so, B.uid, {}, []);
   ok(!(K.blind > 0), 'nothing can Blind it'); }
 // (BF5, two skills at most) the Ore-Smelter Mole and the Subterraneaner lost Keen Sense to the cut; the Quarry Mole keeps it
-{ const moles = ['quarry-mole']; ok(moles.every(id=> base[id].effects.keenSense === true), 'the moles have Keen Sense (the Quarry Mole; BF5 cut the other two)'); }
+{ const moles = ['star-nosed-mole'] /* 2026-12-01 (SKILLVAR1): quarry-mole → star-nosed-mole (the Quarry Mole's line is Foraging 1 now) */; ok(moles.every(id=> !!base[id].effects.keenSense /* 2026-12-01 (SKILLVAR1): Keen Sense is {sees:'dark'} since ENG28, not true */), 'the moles have Keen Sense (the Quarry Mole; BF5 cut the other two)'); }
 
 // ---- 10. New cards from the list
 { const h = base['hammerhead-shark'], g = base['ironback-gorilla'];
   // 2026-10-15 (user: "remove Swimmer for now ... don't let cards have it"): the Swimmers carry plain Tide now.
   // 2026-11-04 (TESTFIX1): BF6 (2026-10-21, calls B11 / B14) bucketed the common Hammerhead's Cleave (docs/balance/bf6-bucket-2026-10-21.json); it has had art since
   ok(h && h.effects.tide && !h.effects.swimmer && !h.effects.sweep && (h.archetypes||[]).includes('Ocean') && ['common','uncommon'].includes(h.rarity), 'Hammerhead Shark: an Ocean Tide unit (Cleave cut by BF6)');
-  ok(g && g.effects.bludgeon && g.rarity === 'rare' && (g.species||[]).includes('Primate') && !g.art, 'Ironback Gorilla: a rare ape with Bludgeon'); }
+  /* 2026-12-01 (SKILLVAR1): Ironback Gorilla's Bludgeon → its line today: Intimidate 1 + On Attacked +0/+1 self (no card carries Bludgeon now); the no-art pin stays (the harness defs carry no art) */ ok(g && g.effects.intimidate === 1 && (g.effects.triggers||[]).some(t=> t.on === 'onAttacked') && g.rarity === 'rare' && (g.species||[]).includes('Primate') && !g.art, 'Ironback Gorilla: a rare ape with Intimidate and an On Attacked buff'); }
 
 // ---- 11. Determinism
 { const run = seed=>{ const {e, P} = mk(seed); [-1, 0, 1].forEach(k=> put(e, P, 2, 'kf-hit', k)); put(e, P, 1, 'kf-ban', 0); put(e, P, 1, 'kf-dur', 1); put(e, P, 1, 'kf-met', -1); const ev = [];
@@ -181,7 +181,7 @@ ok(swings('kf-fence', 'kf-fly', 40) > 5, 'a Flyer is still out of reach half the
     ok(new RegExp(`\\{key:'${k}', category:'(evergreen|passive)'`).test(src), `${k}: a skill def (shows in the editor)`);
     ok(new RegExp(`Object\\.assign\\(SKILL_ICON, \\{[^}]*\\b${k}:`).test(src), `${k}: an icon`);
     ok(new RegExp(`\\n  ${k}: v=> `).test(src), `${k}: short text`);
-    ok(src.includes(`if(e.${k}) out.push(`) || src.includes(`if(e.${k}){`) || src.includes(`if(e.${k} && `) /* 2026-11-07 (ENG28): Keen Sense's pip is gated to the dark */, `${k}: a chip on the card`); });
+    ok(src.includes(`if(e.${k}) out.push(`) || src.includes(`if(e.${k}){`) || src.includes(`if(e.${k} && `) || src.includes(`if(e.${k}) put('${k}'`) /* 2026-12-01 (SKILLVAR1/UIORDER1): chips are drawn through put('key', ...) now, not out.push(...) */ /* 2026-11-07 (ENG28): Keen Sense's pip is gated to the dark */, `${k}: a chip on the card`); });
   const icons = [...src.matchAll(/Object\.assign\(SKILL_ICON, \{([^}]*)\}\)/g)].map(m=> m[1]).find(s=> s.includes('fencing')) || '';
   ok(/meteor:'☄️'/.test(icons) && !/fireball:'🔥'/.test(icons) && /keenSense:'👃'/.test(icons) && /shield:'💠'/.test(icons), `icons: Meteor ☄️, Fireball not 🔥, Keen Sense 👃, Shield 💠`);
   ok(/SKILL_ICON_HTML = \{fireball:'<i class="ico-fireball"/.test(src) && /durian:'<i class="ico-durian"/.test(src), 'Fireball and Durian have drawn icons');

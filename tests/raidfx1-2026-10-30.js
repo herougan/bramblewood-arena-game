@@ -19,7 +19,7 @@ const fxf = fs.readFileSync(path.join(ROOT, 'bramblewood-fx-f.js'), 'utf8');
 // ---- 2. the ally marker
 ok(!/is-ally-card::after\{content:'🤝'/.test(tpl) && !/is-ally-card[^{]*\{[^}]*content:\s*['"]🤝/.test(tpl), '2. no 🤝 marker on an ally\'s card (.is-ally-card::after)');
 ok(/c\.allyOf \? 'is-ally-card' : ''/.test(src), '2. ally cards keep their class (only the marker went)');
-ok(/if\(e\.esprit\) out\.push\(`<span title="Esprit">\$\{iconHTML\('esprit', '🤝'\)\}/.test(src), '2. the Esprit skill keeps its 🤝 chip');
+ok(/if\(e\.esprit\) (out\.push|put)\((?:'esprit', )?`<span title="Esprit">\$\{iconHTML\('esprit', '🤝'\)\}/.test(src), '2. the Esprit skill keeps its 🤝 chip');
 
 // ---- 1a. the limb's layer (static shape)
 const tent = fxf.slice(fxf.indexOf('M.tentacleSmack = function'), fxf.indexOf('// Tail Sweep (every front-row card)'));

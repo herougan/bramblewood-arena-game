@@ -194,7 +194,7 @@ const GI_BANDS = {common: [35, 60], uncommon: [45, 68], rare: [52, 75]};
 ok(POOL.length === 10, `ten example cards (${POOL.length})`);
 // 2026-11-18 (TESTFIX): SKAUD1 merged Executioner into Hunter (docs/design/skaud1-2026-11-17.json): no example owed for a retired key
 const SKAUD1_GONE = new Set(JSON.parse(R('docs/design/skaud1-2026-11-17.json')).skills.filter(x=> ['merge', 'remove'].includes(x.verdict)).map(x=> x.key));
-GI_KEYS.filter(k=> !SKAUD1_GONE.has(k)).forEach(k=> ok(POOL.some(c=> c.effects && c.effects[k]), `an example card shows ${k}`));
+GI_KEYS.filter(k=> !SKAUD1_GONE.has(k)).forEach(k=> ok(POOL.some(c=> (c.effects && c.effects[k]) || Object.values(c.levelSkills || {}).some(ls=> ls && ls[k]) /* 2026-12-01 (SKILLVAR1): Proliferate is learnt at Level 5 on the example card now (Plague Gnat Cloud), not carried at Level 1 */), `an example card shows ${k}`));
 ok(!ALL.some(c=> !POOL.includes(c) && !redesigned(c.id) /* 2026-11-18 (TESTFIX): the redesign gave Hunter to its cards */ && !/package GI's/.test(c.creatorNote || '') && c.id !== 'glacier-wolf-pack' /* 2026-11-22 (TESTFIX4): TH placed GI's own Crab Trap (Tidepool Trapper Crab); FOCUS2 (owner 11-20 00:39) gave Glacier Wolf Pack Embrittle 1 */ && GI_KEYS.some(k=> c.effects && c.effects[k] != null)), 'no other card has a new skill yet (but the redesign\'s)');
 // 2026-10-21 (package TT): package RP held some placed cards back for a later map (to: awaitingSource; the Chapel Tortoise: Ecclesia on Map 77),
 // so a card RP lists as held has no source and carries awaitingSource instead (docs/balance/rewards-pass-2026-10-21.json)

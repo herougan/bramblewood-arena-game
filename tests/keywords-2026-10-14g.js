@@ -40,7 +40,7 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
 { const crabs = Object.values(base).filter(d=> (d.species||[]).includes('Crustacean') || /crab/i.test(d.name||''));
   // 2026-10-17 (user: "for all crabs with fork - change them to crab claws"): reversed: no crab Forks; those that did have Crab Claws.
   ok(!crabs.some(d=> d.effects && d.effects.fork), 'no crab Forks');
-  ['sulfur-vent-crab', 'open-ocean-hermit-crab', 'fiddler-crab-swarm'].forEach(id=> ok(base[id].effects.crabClaws === true && !base[id].effects.fork, `${id}: Crab Claws instead of Fork`)); }
+  ['sulfur-vent-crab', 'tidepool-trapper-crab' /* 2026-12-01 (SKILLVAR1): open-ocean-hermit-crab → tidepool-trapper-crab */, 'fiddler-crab-swarm'].forEach(id=> ok(base[id].effects.crabClaws === true && !base[id].effects.fork, `${id}: Crab Claws instead of Fork`)); }
 { const src = fs.readFileSync(path.join(__dirname, '..', 'arena_app.js'), 'utf8');
   ok(/\{key:'crabClaws', category:'passive', label:'Crab Claws'/.test(src), 'Crab Claws is back in "+ Add Skill" (2026-10-15, user: "Crab claws can be, attack a random unit L or R")');
   ok(/const gateOk = x => row\.key===x\.key \|\| \(!x\.hidden/.test(src), 'the editor picker leaves hidden skills out');
@@ -112,7 +112,7 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
   ['banana', 'bananarang', 'boomerang'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'evergreen'`).test(src), `${k} is Evergreen`));
   ok(/Object\.assign\(SKILL_ICON, \{psychic:'💭', smokeBomb:'💣💨'\}\)/.test(src) && /hiveMind:'🧠'/.test(src), 'icons: Psychic 💭 (Hive Mind has 🧠), Smoke Bomb 💣💨 as text');
   ok(/smokeBomb:'<i class="ico-smokebomb"/.test(src), 'Smoke Bomb has a drawn icon');
-  ['psychic', 'smokeBomb'].forEach(k=>{ ok(new RegExp(`\\n  ${k}: v=> `).test(src), `${k}: short text`); ok(src.includes(`if(e.${k}) out.push(`), `${k}: a chip`);
+  ['psychic', 'smokeBomb'].forEach(k=>{ ok(new RegExp(`\\n  ${k}: v=> `).test(src), `${k}: short text`); ok(src.includes(`if(e.${k}) out.push(`) || src.includes(`if(e.${k}) put('${k}'`) /* 2026-12-01 (SKILLVAR1/UIORDER1): chips are drawn through put('key', ...) now, not out.push(...) */, `${k}: a chip`);
     ok(src.includes(`case '${k}': return`) && src.includes(`ev.type==='${k}'`), `${k}: a log line and a VFX handler`);
     ok(new RegExp(`\\n  ${k}: \\{`).test(src.slice(src.indexOf('const FXL_SKILL_SETUPS'))), `${k}: an Effects library setup`); });
   // 2026-10-15 (user: "If they miss, it just says Evaded! no need for miss."): every dodge callout reads "Evaded!"
