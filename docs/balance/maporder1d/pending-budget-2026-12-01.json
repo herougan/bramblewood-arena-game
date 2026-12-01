@@ -42,12 +42,28 @@
    "was": 12
   },
   {
+   "id": "weathervane-swift",
+   "name": "Weathervane Swift",
+   "rarity": "rare",
+   "stats": "3/17",
+   "map": 7,
+   "was": 0
+  },
+  {
    "id": "land-tiller",
    "name": "Land Tiller",
    "rarity": "common",
    "stats": "1/6",
    "map": 0,
    "was": 24
+  },
+  {
+   "id": "marching-elephant",
+   "name": "Marching Elephant",
+   "rarity": "rare",
+   "stats": "2/26",
+   "map": 13,
+   "was": 0
   },
   {
    "id": "border-collie",
@@ -66,6 +82,46 @@
    "was": 0
   },
   {
+   "id": "fire-hawk",
+   "name": "Fire Hawk",
+   "rarity": "rare",
+   "stats": "4/17",
+   "map": 13,
+   "was": 0
+  },
+  {
+   "id": "antlion-pit",
+   "name": "Antlion Pit",
+   "rarity": "uncommon",
+   "stats": "3/13",
+   "map": 13,
+   "was": 18
+  },
+  {
+   "id": "horned-lizard",
+   "name": "Horned Lizard",
+   "rarity": "uncommon",
+   "stats": "5/6",
+   "map": 13,
+   "was": 14
+  },
+  {
+   "id": "hedgehog-herbalist",
+   "name": "Hedgehog Matron",
+   "rarity": "rare",
+   "stats": "3/12",
+   "map": 7,
+   "was": 13
+  },
+  {
+   "id": "ladybird-guard",
+   "name": "Ladybird Guard",
+   "rarity": "common",
+   "stats": "1/9",
+   "map": 7,
+   "was": 12
+  },
+  {
    "id": "slow-worm",
    "name": "Slow-worm",
    "rarity": "common",
@@ -74,11 +130,43 @@
    "was": 22
   },
   {
+   "id": "puffin-diver",
+   "name": "Puffin Diver",
+   "rarity": "common",
+   "stats": "3/10",
+   "map": 0,
+   "was": 3
+  },
+  {
+   "id": "truffle-piglet",
+   "name": "Truffle Piglet",
+   "rarity": "uncommon",
+   "stats": "2/8",
+   "map": 1,
+   "was": 0
+  },
+  {
+   "id": "great-skua",
+   "name": "Great Skua",
+   "rarity": "common",
+   "stats": "2/11",
+   "map": 0,
+   "was": 0
+  },
+  {
    "id": "dune-packrat",
    "name": "Dune Packrat",
    "rarity": "rare",
    "stats": "2/11",
-   "map": 14,
+   "map": 13,
+   "was": 0
+  },
+  {
+   "id": "gnawed-matriarch",
+   "name": "Gnawed Matriarch",
+   "rarity": "rare",
+   "stats": "4/14",
+   "map": 13,
    "was": 0
   },
   {
@@ -88,6 +176,14 @@
    "stats": "2/5",
    "map": 3,
    "was": 15
+  },
+  {
+   "id": "glow-worm",
+   "name": "Glow-worm",
+   "rarity": "common",
+   "stats": "2/11",
+   "map": 7,
+   "was": 0
   },
   {
    "id": "bar-headed-goose-leader",

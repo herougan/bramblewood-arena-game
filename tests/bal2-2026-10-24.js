@@ -84,7 +84,7 @@ const obt = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'card-obtain
 const want = {}; Object.values(D).forEach(d=>{ const m = G.cardObtainMap(d); if(m) want[d.id] = m; });
 const stale = Object.keys(Object.assign({}, want, obt)).filter(id=> (want[id] || 0) !== (obt[id] || 0) && D[id]);
 ok(!stale.length, '4. canonical/card-obtain-maps.json is current: ' + stale.slice(0, 6).join(', '));
-const TIER = {1: 0, 2: 7, 3: 14}; let packBad = [];
+const TIER = {1: 0, 2: 7, 3: 13}; let packBad = []; // 2026-12-01 (MAPORDER1-D): PACKS2's Pack 3 is paid from Map 13 (PACK_SCHEDULE)
 // 2026-10-29 RELFIX3: a card out of play (on no map list since THEME2 / THEME3, LISTFIX1's isOutOfPlay) has no map: Map 0 by PACK1's rule, skipped
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js')); let packOut = 0;
 Object.values(D).forEach(d=>{ const s = d.source; if(!s || s.kind !== 'pack' || !TIER[+s.tier] || d.easterEgg) return; if(LMP.isOutOfPlay(G, d)){ packOut++; return; }

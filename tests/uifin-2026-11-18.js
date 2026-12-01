@@ -18,6 +18,8 @@ const m = /const MAP_FOCUS_SKILLS = (\{[^;]*\});/.exec(src); const cfg = m && ev
 const fkNow = f=>{ let k = f.skills.map(s=> s.key === 'arrowFlaming' ? 'fireArrow' : s.key);
   if(f.map === 5) k = k.map(x=> x === 'bleed' ? 'sap' : x).concat('poisonBarbs'); if(f.map === 6) k = k.map(x=> x === 'sap' || x === 'leech' ? 'bleed' : x);
   if(f.map === 4) k = k.filter(x=> x !== 'nocturnal'); if(f.map === 7 && !k.includes('nocturnal')) k = k.concat('nocturnal'); if(f.map === 8) k = k.concat('evasive'); if(f.map === 6) k = k.concat('intimidate'); if(f.map === 11) k = k.concat('daunt'); return k; };
-const bad6 = cfg ? fk.filter(f=> f.map >= 0 && f.map <= 20).filter(f=> JSON.stringify(cfg[f.map]) !== JSON.stringify(fkNow(f))).map(f=> f.map + ': ' + cfg[f.map] + ' vs ' + fkNow(f)) : ['no table'];
+// 2026-12-01 (MAPORDER1-D): the design file's rows are by the old 0-20 numbers; the table keys each row by its map's MAPORDER2 number
+const NEWNO = [0, 1, 4, 5, 14, 7, 8, 9, 33, 13, 15, 25, 10, 11, 17, 3, 21, 22, 19, 29, 32];
+const bad6 = cfg ? fk.filter(f=> f.map >= 0 && f.map <= 20).filter(f=> JSON.stringify(cfg[NEWNO[f.map]]) !== JSON.stringify(fkNow(f))).map(f=> f.map + ' (now ' + NEWNO[f.map] + '): ' + cfg[NEWNO[f.map]] + ' vs ' + fkNow(f)) : ['no table'];
 ok(!bad6.length, '6 MAP_FOCUS_SKILLS = REDESIGN3 focus keys + the owner\'s later moves (' + bad6.join('; ') + ')');
 console.log(fail ? 'FAIL ' + fail : 'ok uifin'); process.exit(fail ? 1 : 0);

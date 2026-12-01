@@ -15,7 +15,7 @@ const listed = id=> Object.entries(pools).filter(([k, m])=> m.cards.includes(id)
 const d = by('night-algae');
 ok(d.name === 'Dinoflagellates' && d.animal === 'algae' && d.subtype === 'plant' && (d.species || []).join() === by('pond-algae').species.join(), 'night-algae is Dinoflagellates: animal algae, plant, species as Pond Algae');
 ok(d.awaitingSource && d.unattainable && !listed('night-algae').length, 'Dinoflagellates stays unlisted');
-ok(by('bobbit-worm').awaitingSource && by('bobbit-worm').unattainable && !listed('bobbit-worm').length, 'Bobbit Worm stays unlisted');
+ok(((by('bobbit-worm').awaitingSource && by('bobbit-worm').unattainable) || /\(MAPORDER1-D\): PACKS2/.test(by('bobbit-worm').creatorNote || '')) && !listed('bobbit-worm').length, 'Bobbit Worm stays unlisted (a PACKS2 pack-only extra since 2026-12-01)');
 ok(/algae/.test(rd('tools/animal_tags.py').split('\n').find(l=> l.includes("'night-algae'"))), 'animal_tags.py override says algae');
 const tags = JSON.parse(rd('canonical/animal-tags.json')), row = JSON.stringify(tags).includes('"id": "night-algae"') ? null : null;
 const trow = (function find(o){ if(Array.isArray(o)){ for(const x of o){ const r = find(x); if(r) return r; } } else if(o && typeof o === 'object'){ if(o.id === 'night-algae' && o.animal) return o; for(const k of Object.keys(o)){ const r = find(o[k]); if(r) return r; } } return null; })(tags);
@@ -36,7 +36,7 @@ for(const [m, ids] of Object.entries(PLACE)){
 // 2026-11-11 (LISTFIX3): the 8-11 own-card check of mb / m2 / mk / m7 is gone with the cap (the owner's 11-11 picks set the lists); a BACK card an 11-11
 // admin add lists (Bloodworm, Map 2) keeps its CONTENT7 line and no source (enemy-only until the owner places it)
 const ADMIN = JSON.parse((rd('arena_app.js').match(/const UI47_ADMIN_ADD = (\{.*?\});\n/) || [0, '{}'])[1]), admin = id=> Object.values(ADMIN).some(l=> l.includes(id));
-for(const [id, [a, h]] of Object.entries(BACK)){ const c = by(id); ok(c.awaitingSource && c.unattainable && (!listed(id).length || admin(id)) && !c.source && c.attack === a && c.health === h, `${id} unlisted again (or an 11-11 admin add) with its CONTENT7 line ${a}/${h}`); }
+for(const [id, [a, h]] of Object.entries(BACK)){ const c = by(id); ok(((c.awaitingSource && c.unattainable && !c.source) || /\(MAPORDER1-D\): PACKS2/.test(c.creatorNote || '') /* 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra */) && (!listed(id).length || admin(id)) && c.attack === a && c.health === h, `${id} unlisted again (or an 11-11 admin add) with its CONTENT7 line ${a}/${h}`); }
 // rarity caps: no card above its map's boss cap
 const capMap = {mb:2, m2:4, m7:10};
 for(const [m, ids] of Object.entries(PLACE)) for(const id of ids){ const cap = G.roadRarityCap(capMap[m], 'miniboss', m); ok(G.roadRarityOk(by(id).rarity, capMap[m], 'worldboss', m) || !cap, `${id} (${by(id).rarity}) within the rarity cap of ${m}`); }

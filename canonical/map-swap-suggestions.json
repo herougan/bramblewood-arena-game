@@ -1,10 +1,10 @@
 {
  "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "totals": {
-  "add": 10,
-  "addCards": 8,
-  "addConcept": 2,
+  "add": 13,
+  "addCards": 10,
+  "addConcept": 3,
   "rm": 19,
   "rmMove": 3,
   "rmKeep": 2,
@@ -148,7 +148,28 @@
    "list": 10,
    "newHere": 10,
    "target": 10,
-   "add": [],
+   "add": [
+    {
+     "key": "ambush",
+     "skill": "Ambush",
+     "have": 1,
+     "cards": [
+      {
+       "id": "muntjac-barker",
+       "name": "Muntjac Barker",
+       "rarity": "uncommon",
+       "why": "near long grass, the deer family of the map's list · uncommon · on no list"
+      }
+     ],
+     "yes": [
+      [
+       "ml",
+       "muntjac-barker"
+      ]
+     ],
+     "why": "Ambush is in Map 3's table row and no card on the list carries it"
+    }
+   ],
    "remove": [
     {
      "key": "pounce",
@@ -171,7 +192,26 @@
       "pounce"
      ]
     }
-   ]
+   ],
+   "replace": {
+    "for": [
+     "cataphract-destrier"
+    ],
+    "cards": [
+     {
+      "id": "muntjac-barker",
+      "name": "Muntjac Barker",
+      "why": "near long grass, the deer family of the map's list · uncommon · on no list"
+     }
+    ],
+    "yes": [
+     [
+      "ml",
+      "muntjac-barker"
+     ]
+    ],
+    "why": "Map 3's New! cards would fall below its target of 10 after the removals; same theme, no new unlisted skill"
+   }
   },
   {
    "n": 4,
@@ -225,22 +265,12 @@
        "name": "Bog Shrew",
        "rarity": "common",
        "why": "a swamp creature · common · new card awaiting placement"
-      },
-      {
-       "id": "bog-leech",
-       "name": "Bog Leech",
-       "rarity": "uncommon",
-       "why": "a swamp creature · uncommon · from the side maps of Map 8"
       }
      ],
      "yes": [
       [
        "mw",
        "bog-shrew"
-      ],
-      [
-       "mw",
-       "bog-leech"
       ]
      ],
      "why": "Leech is in Map 7's table row and no card on the list carries it"
@@ -383,24 +413,24 @@
     ],
     "cards": [
      {
-      "id": "mossmother-newt",
-      "name": "Mossmother Newt",
-      "why": "a swamp creature, the salamander family of the map's list · common · on no list"
+      "id": "anaconda-coil",
+      "name": "Anaconda Coil",
+      "why": "a swamp creature, the snake family of the map's list · rare · on no list"
      },
      {
-      "id": "bog-lungfish",
-      "name": "Bog Lungfish",
-      "why": "a swamp creature · common · on no list"
+      "id": "greater-siren",
+      "name": "Greater Siren",
+      "why": "a swamp creature, the salamander family of the map's list · rare · on no list"
      }
     ],
     "yes": [
      [
       "mw",
-      "mossmother-newt"
+      "anaconda-coil"
      ],
      [
       "mw",
-      "bog-lungfish"
+      "greater-siren"
      ]
     ],
     "why": "Map 7's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
@@ -514,24 +544,24 @@
     ],
     "cards": [
      {
+      "id": "anaconda-coil",
+      "name": "Anaconda Coil",
+      "why": "a swamp creature, the snake family of the map's list · rare · on no list"
+     },
+     {
       "id": "bog-lungfish",
       "name": "Bog Lungfish",
       "why": "a swamp creature, the fish family of the map's list · common · on no list"
-     },
-     {
-      "id": "clinging-leech",
-      "name": "Clinging Leech",
-      "why": "a swamp creature, the leech family of the map's list · uncommon · on no list"
      }
     ],
     "yes": [
      [
       "m8",
-      "bog-lungfish"
+      "anaconda-coil"
      ],
      [
       "m8",
-      "clinging-leech"
+      "bog-lungfish"
      ]
     ],
     "why": "Map 8's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
@@ -547,6 +577,26 @@
    "target": 9,
    "add": [
     {
+     "key": "carrion",
+     "skill": "Carrion",
+     "have": 1,
+     "cards": [
+      {
+       "id": "guano-beetle",
+       "name": "Guano Beetle",
+       "rarity": "common",
+       "why": "near fungal, the beetle family of the map's list · common · on no list"
+      }
+     ],
+     "yes": [
+      [
+       "mu",
+       "guano-beetle"
+      ]
+     ],
+     "why": "Carrion is in Map 9's table row and no card on the list carries it"
+    },
+    {
      "key": "nocturnal",
      "skill": "Nocturnal",
      "have": 1,
@@ -555,13 +605,13 @@
        "id": "glowworm-cluster",
        "name": "Glowworm Cluster",
        "rarity": "common",
-       "why": "a fungal creature, the beetle family of the map's list · common · new card awaiting placement"
+       "why": "near fungal, the beetle family of the map's list · common · new card awaiting placement"
       },
       {
-       "id": "sleepless-shrew",
-       "name": "Sleepless Shrew",
-       "rarity": "common",
-       "why": "a fungal creature · common · on no list"
+       "id": "vampire-bat",
+       "name": "Vampire Bat",
+       "rarity": "rare",
+       "why": "near fungal · rare · from the side maps of Map 25"
       }
      ],
      "yes": [
@@ -571,7 +621,7 @@
       ],
       [
        "mu",
-       "sleepless-shrew"
+       "vampire-bat"
       ]
      ],
      "why": "Nocturnal is in Map 9's table row and no card on the list carries it"
@@ -618,22 +668,21 @@
     {
      "key": "siege",
      "skill": "Siege",
-     "have": 0,
-     "cards": [
-      {
-       "id": "hollow-belly-rat",
-       "name": "Hollow-belly Rat",
-       "rarity": "uncommon",
-       "why": "a maze briar creature · uncommon · new card awaiting placement"
-      }
-     ],
-     "yes": [
-      [
-       "mh",
-       "hollow-belly-rat"
-      ]
-     ],
-     "why": "Siege is in Map 10's table row and no card on the list carries it"
+     "cards": [],
+     "open": false,
+     "concept": {
+      "id": "concept-briar-rhino-beetle",
+      "mapId": "mh",
+      "mapNo": 10,
+      "skill": "siege",
+      "name": "Briar Rhino Beetle",
+      "animal": "rhinoceros beetle",
+      "family": "insect",
+      "element": "physical",
+      "rarity": "common",
+      "role": "A beetle that rams the hedge walls: Siege, no other skill (2026-12-01, MAPORDER1-D: the Siege carriers sit on later maps)."
+     },
+     "why": "no existing card carries Siege and fits Map 10's theme and rarity cap"
     },
     {
      "key": "recoil",
@@ -729,9 +778,9 @@
       "why": "near maze briar, the shrew family of the map's list · common · on no list"
      },
      {
-      "id": "sleepless-shrew",
-      "name": "Sleepless Shrew",
-      "why": "near maze briar, the shrew family of the map's list · common · on no list"
+      "id": "muntjac-barker",
+      "name": "Muntjac Barker",
+      "why": "near maze briar, the deer family of the map's list · uncommon · on no list"
      }
     ],
     "yes": [
@@ -741,7 +790,7 @@
      ],
      [
       "mh",
-      "sleepless-shrew"
+      "muntjac-barker"
      ]
     ],
     "why": "Map 10's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
@@ -822,6 +871,26 @@
    "target": 9,
    "add": [
     {
+     "key": "trident",
+     "skill": "Trident",
+     "have": 1,
+     "cards": [
+      {
+       "id": "swordfish-spearman",
+       "name": "Swordfish Spearman",
+       "rarity": "rare",
+       "why": "near mangrove, the fish family of the map's list · rare · from the side maps of Map 25"
+      }
+     ],
+     "yes": [
+      [
+       "mk",
+       "swordfish-spearman"
+      ]
+     ],
+     "why": "Trident is in Map 13's table row and no card on the list carries it"
+    },
+    {
      "key": "regen",
      "skill": "Regenerate",
      "have": 1,
@@ -831,12 +900,22 @@
        "name": "Bog Lungfish",
        "rarity": "common",
        "why": "near mangrove, the fish family of the map's list · common · new card awaiting placement"
+      },
+      {
+       "id": "greater-siren",
+       "name": "Greater Siren",
+       "rarity": "rare",
+       "why": "near mangrove · rare · on no list"
       }
      ],
      "yes": [
       [
        "mk",
        "bog-lungfish"
+      ],
+      [
+       "mk",
+       "greater-siren"
       ]
      ],
      "why": "Regenerate is in Map 13's table row and no card on the list carries it"
@@ -949,7 +1028,26 @@
       "carnage"
      ]
     }
-   ]
+   ],
+   "replace": {
+    "for": [
+     "dust-hyena"
+    ],
+    "cards": [
+     {
+      "id": "marching-elephant",
+      "name": "Marching Elephant",
+      "why": "a savanna creature, the elephant family of the map's list · rare · on no list"
+     }
+    ],
+    "yes": [
+     [
+      "m5",
+      "marching-elephant"
+     ]
+    ],
+    "why": "Map 17's New! cards would fall below its target of 8 after the removals; same theme, no new unlisted skill"
+   }
   },
   {
    "n": 18,

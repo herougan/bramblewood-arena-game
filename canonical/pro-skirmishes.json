@@ -1680,9 +1680,9 @@
       "bramble-sprout": 4,
       "ent": 3,
       "platypus-spur": 4,
-      "tide-spirit": 2,
       "upside-down-bat": 3,
-      "proboscis-monkey": 4
+      "proboscis-monkey": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map00-mo-2026-11-11.json",
@@ -1701,7 +1701,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (lyrebird-mimic x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (lyrebird-mimic x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -36032,7 +36033,7 @@
      ],
      "level": 1,
      "leaders": [
-      "tide-spirit"
+      "leafy-sea-dragon"
      ],
      "deck": {
       "alley-cat": 4,
@@ -36040,7 +36041,7 @@
       "mudpuppy": 4,
       "pincushion-urchin": 3,
       "voltaic-eel": 3,
-      "tide-spirit": 3
+      "leafy-sea-dragon": 3
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map09-mk-2026-11-11.json",
@@ -36059,7 +36060,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-18 (SKWK2): PRO deck tuned for the Map reference at 85% or under: Map reference 83.8% -> 41.3% (validation seeds); mangrove-mudskipper x4 -> tide-spirit (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-18 (SKWK2): PRO deck tuned for the Map reference at 85% or under: Map reference 83.8% -> 41.3% (validation seeds); mangrove-mudskipper x4 -> tide-spirit (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "9-PRO-2",
@@ -40423,7 +40425,7 @@
       "coral-polyp-colony": 4,
       "krill-swarm": 4,
       "riptide-eel": 4,
-      "tide-spirit": 2
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map10-mj-2026-11-11.json",
@@ -40441,7 +40443,8 @@
       "generated": "2026-11-13T05:07:36.905Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "10-A-PRO-2",
@@ -54472,8 +54475,8 @@
       "kinkajou-lurker": 4,
       "mosquito-cloud": 4,
       "stoat-cutthroat": 3,
-      "tide-spirit": 2,
-      "proboscis-monkey": 3
+      "proboscis-monkey": 3,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map14-my-2026-11-11.json",
@@ -54492,7 +54495,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x3); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x3); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -63470,7 +63474,7 @@
       "lemming-swarm": 4,
       "mountain-hare": 4,
       "ringed-seal": 4,
-      "tide-spirit": 2
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map17-mi-2026-11-11.json",
@@ -63488,7 +63492,8 @@
       "generated": "2026-11-13T05:21:43.658Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "17-A-PRO-4",
@@ -63500,15 +63505,15 @@
      ],
      "level": 1,
      "leaders": [
-      "tide-spirit"
+      "leafy-sea-dragon"
      ],
      "deck": {
       "cormorant": 3,
       "giant-clam": 4,
       "limpet-clinger": 4,
       "snow-ermine": 4,
-      "tide-spirit": 2,
-      "wolf-spider-mother": 3
+      "wolf-spider-mother": 3,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map17-mi-2026-11-11.json",
@@ -63526,7 +63531,8 @@
       "generated": "2026-11-13T05:21:43.658Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -68318,7 +68324,7 @@
       "ibex-rockcaller": 2,
       "pronghorn-racer": 4,
       "roadrunner-courier": 4,
-      "tide-spirit": 2
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map18-mpd-2026-11-11.json",
@@ -68336,7 +68342,8 @@
       "generated": "2026-11-13T05:24:37.013Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "18-A-PRO-2",
@@ -68355,8 +68362,8 @@
       "caustic-scorpion": 4,
       "dromedary": 4,
       "giant-cave-huntsman": 3,
-      "tide-spirit": 2,
-      "bison-bulldozer": 4
+      "bison-bulldozer": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map18-mpd-2026-11-11.json",
@@ -68375,7 +68382,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (thorny-devil x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (thorny-devil x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "18-A-PRO-3",
@@ -68393,8 +68401,8 @@
       "caustic-scorpion": 4,
       "eagle-owl-quartermaster": 3,
       "roadrunner-courier": 4,
-      "tide-spirit": 2,
-      "pale-oryx": 4
+      "pale-oryx": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map18-mpd-2026-11-11.json",
@@ -68413,7 +68421,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -73047,8 +73056,8 @@
       "cinder-gecko": 4,
       "peak-condor": 4,
       "star-nosed-mole": 3,
-      "tide-spirit": 2,
-      "pumice-beetle": 4
+      "pumice-beetle": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map19-m9-2026-11-11.json",
@@ -73067,7 +73076,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "19-A-PRO-2",
@@ -73085,8 +73095,8 @@
       "cinder-hornet": 4,
       "smoke-raccoon": 4,
       "stoat-cutthroat": 2,
-      "tide-spirit": 2,
-      "pumice-beetle": 4
+      "pumice-beetle": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map19-m9-2026-11-11.json",
@@ -73105,7 +73115,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "19-A-PRO-3",
@@ -73120,11 +73131,11 @@
      ],
      "deck": {
       "peak-condor": 4,
-      "rimefire-salamander": 3,
       "star-nosed-mole": 4,
       "stoat-cutthroat": 3,
-      "tide-spirit": 2,
-      "pumice-beetle": 4
+      "pumice-beetle": 4,
+      "leafy-sea-dragon": 2,
+      "cinder-stoker": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map19-m9-2026-11-11.json",
@@ -73143,7 +73154,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (magma-wraith x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (magma-wraith x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): rimefire-salamander -> cinder-stoker (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -77352,9 +77364,9 @@
       "honey-badger-fury": 4,
       "obsidian-scorpion": 3,
       "stoat-cutthroat": 3,
-      "tide-spirit": 2,
       "brimstone-hound": 4,
-      "acorn-chipmunk": 4
+      "acorn-chipmunk": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map20-me-2026-11-11.json",
@@ -77374,7 +77386,8 @@
      "h2h": null,
      "later": [],
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
-     "skwk2": "2026-11-18 (SKWK2): PRO deck tuned for the Map reference at 85% or under: Map reference 85% -> 67.5% (validation seeds); berserker-boar x4 -> acorn-chipmunk (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-18 (SKWK2): PRO deck tuned for the Map reference at 85% or under: Map reference 85% -> 67.5% (validation seeds); berserker-boar x4 -> acorn-chipmunk (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "20-A-PRO-2",
@@ -79620,7 +79633,7 @@
      ],
      "level": 1,
      "leaders": [
-      "tide-spirit"
+      "leafy-sea-dragon"
      ],
      "deck": {
       "cinder-hornet": 4,
@@ -79628,7 +79641,7 @@
       "hawthorn-shieldbug": 4,
       "millipede-hauler": 3,
       "obsidian-scorpion": 3,
-      "tide-spirit": 2
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map20-mx-2026-11-11.json",
@@ -79646,7 +79659,8 @@
       "generated": "2026-11-13T05:33:21.764Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "20-B-PRO-2",
@@ -79664,8 +79678,8 @@
       "cataphract-destrier": 4,
       "deep-cave-troll": 4,
       "magma-salamander": 2,
-      "tide-spirit": 2,
-      "fire-salamander": 4
+      "fire-salamander": 4,
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map20-mx-2026-11-11.json",
@@ -79684,7 +79698,8 @@
      },
      "h2h": null,
      "later": [],
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "20-B-PRO-3",
@@ -79704,7 +79719,7 @@
       "fire-salamander": 4,
       "giant-cave-huntsman": 3,
       "stoat-cutthroat": 3,
-      "tide-spirit": 2
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map20-mx-2026-11-11.json",
@@ -79722,7 +79737,8 @@
       "generated": "2026-11-13T05:33:21.764Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -82490,8 +82506,8 @@
       "cinder-gecko": 4,
       "ember-centipede": 4,
       "fumarole-ibex": 3,
-      "rimefire-salamander": 3,
-      "pumice-beetle": 3
+      "pumice-beetle": 3,
+      "cinder-stoker": 3
      },
      "source": {
       "file": "docs/balance/bal16/pro/bench-deck-map22-m22-2026-11-05.json",
@@ -82510,7 +82526,8 @@
      "h2h": null,
      "later": [],
      "skir2": "2026-11-11 (SKIR2): stoat-cutthroat x3 not held by this map since SKIR1's lists (the map-true rule), swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
-     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x3); not re-searched"
+     "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x3); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): rimefire-salamander -> cinder-stoker (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "22-PRO-2",
@@ -82526,11 +82543,11 @@
      ],
      "deck": {
       "badger-berserker": 3,
-      "cinder-skeleton": 4,
       "eagle-owl-quartermaster": 3,
       "ember-jackal": 3,
       "obsidian-scorpion": 3,
-      "phoenix-fledgling": 4
+      "scree-goat": 4,
+      "secretary-bird-stomper": 3
      },
      "source": {
       "file": "docs/balance/bal16/pro/bench-deck-map22-m22-2026-11-05.json",
@@ -82548,7 +82565,8 @@
      },
      "h2h": null,
      "later": [],
-     "side2": "2026-11-13 (SIDE2): ash-moth x4 not allowed here once SIDE1's side lists or LIST1's fold of the owner's 11-13 picks took them off (late, out of play, or held on SPECIAL only for the old fights), swapped for the map list's nearest (Lumber, Wait, 2A+H; LISTFIX3's swap); not re-searched"
+     "side2": "2026-11-13 (SIDE2): ash-moth x4 not allowed here once SIDE1's side lists or LIST1's fold of the owner's 11-13 picks took them off (late, out of play, or held on SPECIAL only for the old fights), swapped for the map list's nearest (Lumber, Wait, 2A+H; LISTFIX3's swap); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "bpro": [
@@ -82564,12 +82582,12 @@
       "ur-elk"
      ],
      "deck": {
-      "ashbone-ghoul": 4,
-      "rimefire-salamander": 3,
       "opossum-faker": 4,
       "ur-elk": 2,
-      "cinder-skeleton": 4,
-      "osprey-plunger": 3
+      "osprey-plunger": 3,
+      "cinder-stoker": 3,
+      "grave-grin-hyena": 4,
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/bal16/bpro/bench-deck-map22-m22-2026-11-05.json",
@@ -82587,7 +82605,8 @@
      },
      "h2h": null,
      "later": [],
-     "prolist": "2026-11-22 (PROLIST): ravenous-wolverine off (not on the map's list), ravenous-wolverine -> opossum-faker; tuned for vs ladder 15-30% (now 53.5%), Map reference 82.5% on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): ravenous-wolverine off (not on the map's list), ravenous-wolverine -> opossum-faker; tuned for vs ladder 15-30% (now 53.5%), Map reference 82.5% on validation seeds; not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): cinder-skeleton -> scree-goat (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "22-BPRO-2",
@@ -82604,10 +82623,10 @@
      "deck": {
       "cinder-gecko": 4,
       "cinder-hornet": 4,
-      "cinder-skeleton": 2,
       "ember-jackal": 3,
-      "phoenix-fledgling": 4,
-      "rimefire-salamander": 3
+      "cinder-stoker": 3,
+      "scree-goat": 3,
+      "secretary-bird-stomper": 3
      },
      "source": {
       "file": "docs/balance/bal16/bpro/bench-deck-map22-m22-2026-11-05.json",
@@ -82624,7 +82643,8 @@
       "generated": "2026-11-05T02:51:43.356Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ],
    "replaced": [],
@@ -82679,10 +82699,10 @@
      "deck": {
       "cinder-hornet": 4,
       "glacier-wolf-pack": 4,
-      "ice-petrel": 1,
-      "phoenix-fledgling": 4,
-      "ashbone-ghoul": 4,
-      "badger-berserker": 3
+      "ice-petrel": 2,
+      "badger-berserker": 3,
+      "grave-grin-hyena": 4,
+      "secretary-bird-stomper": 3
      },
      "source": {
       "file": "docs/balance/bal16/wpro/wpro-map22-m22-2026-11-05.json",
@@ -82700,7 +82720,8 @@
      },
      "h2h": null,
      "later": [],
-     "prolist": "2026-11-22 (PROLIST): ash-cloud-condor, glacier-yak off (not on the map's list), ash-cloud-condor x3 -> ashbone-ghoul; glacier-yak -> badger-berserker; tuned for the Map reference at 50%+ (now 96.3%) on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): ash-cloud-condor, glacier-yak off (not on the map's list), ash-cloud-condor x3 -> ashbone-ghoul; glacier-yak -> badger-berserker; tuned for the Map reference at 50%+ (now 96.3%) on validation seeds; not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "22-WPRO-2",
@@ -82712,12 +82733,12 @@
      "level": 1,
      "leaders": [],
      "deck": {
-      "cinder-hornet": 1,
+      "cinder-hornet": 2,
       "ember-centipede": 4,
       "glacier-wolf-pack": 4,
       "ice-petrel": 4,
-      "phoenix-fledgling": 4,
-      "cinder-gecko": 3
+      "cinder-gecko": 3,
+      "secretary-bird-stomper": 3
      },
      "source": {
       "file": "docs/balance/bal16/wpro/wpro-map22-m22-2026-11-05.json",
@@ -82735,7 +82756,8 @@
      },
      "h2h": null,
      "later": [],
-     "prolist": "2026-11-22 (PROLIST): fumarole-ibex off (not on the map's list), fumarole-ibex -> cinder-gecko; tuned for the Map reference at 50%+ (now 97.5%) on validation seeds; not re-searched"
+     "prolist": "2026-11-22 (PROLIST): fumarole-ibex off (not on the map's list), fumarole-ibex -> cinder-gecko; tuned for the Map reference at 50%+ (now 97.5%) on validation seeds; not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): phoenix-fledgling -> secretary-bird-stomper (SKILLVAR1-3 a), copy for copy; not re-searched"
     }
    ]
   },
@@ -82782,7 +82804,7 @@
       "pack-mule": 4,
       "pronghorn-racer": 4,
       "raccoon-bandit": 3,
-      "tide-spirit": 2
+      "leafy-sea-dragon": 2
      },
      "source": {
       "file": "docs/balance/bal16/pro/bench-deck-map23-m23-2026-11-05.json",
@@ -82800,7 +82822,8 @@
      },
      "h2h": null,
      "later": [],
-     "skir2": "2026-11-11 (SKIR2): weaver-bird x4 on no list since SKIR1's lists (BAL9 JJ24), swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched"
+     "skir2": "2026-11-11 (SKIR2): weaver-bird x4 on no list since SKIR1's lists (BAL9 JJ24), swapped for the map list's nearest (Lumber, Wait, 2A+H); not re-searched",
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
     },
     {
      "id": "23-PRO-2",

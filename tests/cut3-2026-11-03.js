@@ -28,7 +28,8 @@ const src = rd('arena_app.js');
 for (const key of ['17-1', '17-3', '17-8', '17-A-1']) {
   const i = src.indexOf(`key:"${key}"`); const line = src.slice(i, src.indexOf('\n', i));
   // 2026-11-05 (BAL16, CUT3-1 a "rebuild the decks after your pass"): the Ape-King is out of the deck and a new showcase leader from the list leads
-  const NEW = { '17-1': 'beluga', '17-3': 'polar-bear', '17-8': 'walrus-icebreaker', '17-A-1': 'greenland-shark' }[key];
+  // 2026-12-01 (MAPORDER1-D): the Greenland Shark is the Ice Hollow's boss unit (17-A-4), so the owner's 12-01 00:13 rule took it out of 17-A-1: the Badger Berserker leads there
+  const NEW = { '17-1': 'beluga', '17-3': 'polar-bear', '17-8': 'walrus-icebreaker', '17-A-1': 'badger-berserker' }[key];
   ok(i > 0 && !line.includes(`"${ID}":`) && line.includes(`showcase:"${NEW}"`) && line.includes(`"${NEW}":`), `${key}: rebuilt by BAL16, led by ${NEW}`);
 }
 

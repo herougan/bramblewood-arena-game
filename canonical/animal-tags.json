@@ -65,11 +65,11 @@
   }
  ],
  "counts": {
-  "cards": 971,
-  "creatures": 872,
-  "tagged": 874,
-  "animals": 399,
-  "groups": 150,
+  "cards": 982,
+  "creatures": 883,
+  "tagged": 885,
+  "animals": 408,
+  "groups": 155,
   "withSubtype": 100,
   "proposed": 20,
   "subtype": {
@@ -94,7 +94,7 @@
    "ee": 8,
    "flavor": 14,
    "icon": 47,
-   "name": 660,
+   "name": 671,
    "proposed": 20,
    "type": 70
   },
@@ -118,11 +118,11 @@
    "crow": 13,
    "songbird": 13,
    "owl": 12,
+   "ant": 12,
+   "spider": 12,
    "squirrel": 12,
    "mouse": 12,
    "crab": 12,
-   "ant": 11,
-   "spider": 11,
    "bear": 11,
    "badger": 11,
    "bee": 10,
@@ -2750,8 +2750,8 @@
   },
   {
    "id": "rot-swollen-carcass",
-   "name": "Rot-Swollen Carcass",
-   "icon": "💀",
+   "name": "Blowfly Maggots",
+   "icon": "🪱",
    "creature": true,
    "animal": "maggot",
    "group": "fly",
@@ -10257,6 +10257,127 @@
    "subtype": null,
    "how": "name",
    "note": "kept as set in cards.json (NEWCARDS1)"
+  },
+  {
+   "id": "hooded-pitohui",
+   "name": "Hooded Pitohui",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hooded pitohui",
+   "group": "pitohui",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json (NEWCARDS3)"
+  },
+  {
+   "id": "bullet-ant-sentry",
+   "name": "Bullet Ant Sentry",
+   "icon": "🐜",
+   "creature": true,
+   "animal": "bullet ant",
+   "group": "ant",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json (NEWCARDS3)"
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "name": "Inkcoat Jaguar",
+   "icon": "🐆",
+   "creature": true,
+   "animal": "jaguar",
+   "group": "big cat",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3: a black jaguar"
+  },
+  {
+   "id": "spectral-tarsier",
+   "name": "Spectral Tarsier",
+   "icon": "🐒",
+   "creature": true,
+   "animal": "tarsier",
+   "group": "tarsier",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3: a spectral tarsier, a real primate"
+  },
+  {
+   "id": "night-monkey-lookout",
+   "name": "Night Monkey Lookout",
+   "icon": "🐒",
+   "creature": true,
+   "animal": "night monkey",
+   "group": "monkey",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3: the owl monkey"
+  },
+  {
+   "id": "nightgrazer-tapir",
+   "name": "Nightgrazer Tapir",
+   "icon": "🐗",
+   "creature": true,
+   "animal": "tapir",
+   "group": "tapir",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3: Baird's tapir"
+  },
+  {
+   "id": "goliath-birdeater",
+   "name": "Goliath Birdeater",
+   "icon": "🕷️",
+   "creature": true,
+   "animal": "tarantula",
+   "group": "spider",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3: the Goliath birdeater"
+  },
+  {
+   "id": "gloomcanopy-harpy",
+   "name": "Gloomcanopy Harpy",
+   "icon": "🦅",
+   "creature": true,
+   "animal": "harpy eagle",
+   "group": "eagle",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3"
+  },
+  {
+   "id": "the-bushmaster",
+   "name": "The Bushmaster",
+   "icon": "🐍",
+   "creature": true,
+   "animal": "bushmaster",
+   "group": "bushmaster",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3: Lachesis"
+  },
+  {
+   "id": "tallgrass-serval",
+   "name": "Tall-grass Serval",
+   "icon": "🐆",
+   "creature": true,
+   "animal": "serval",
+   "group": "serval",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3"
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "name": "Moonlit Assassin Bug",
+   "icon": "🪲",
+   "creature": true,
+   "animal": "assassin bug",
+   "group": "bug",
+   "subtype": null,
+   "how": "name",
+   "note": "NEWCARDS3"
   }
  ]
 }

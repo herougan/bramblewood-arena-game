@@ -272,6 +272,18 @@ MANUAL = {
   'glass-frog': ('glass frog', None, 'name', 'kept as set in cards.json (NEWCARDS1)'),
   'red-panda': ('red panda', None, 'name', 'kept as set in cards.json (NEWCARDS1)'),
   'giant-tube-worm': ('giant tube worm', None, 'name', 'kept as set in cards.json (NEWCARDS1)'),
+  # 2026-12-01 (package MAPORDER1-D): NEWCARDS3's cards, their true animals
+  'hooded-pitohui': ('hooded pitohui', None, 'name', 'kept as set in cards.json (NEWCARDS3)'),
+  'bullet-ant-sentry': ('bullet ant', None, 'name', 'kept as set in cards.json (NEWCARDS3)'),
+  'inkcoat-jaguar': ('jaguar', None, 'name', 'NEWCARDS3: a black jaguar'),
+  'spectral-tarsier': ('tarsier', None, 'name', 'NEWCARDS3: a spectral tarsier, a real primate'),
+  'night-monkey-lookout': ('night monkey', None, 'name', 'NEWCARDS3: the owl monkey'),
+  'nightgrazer-tapir': ('tapir', None, 'name', "NEWCARDS3: Baird's tapir"),
+  'goliath-birdeater': ('tarantula', None, 'name', 'NEWCARDS3: the Goliath birdeater'),
+  'gloomcanopy-harpy': ('harpy eagle', None, 'name', 'NEWCARDS3'),
+  'the-bushmaster': ('bushmaster', None, 'name', 'NEWCARDS3: Lachesis'),
+  'tallgrass-serval': ('serval', None, 'name', 'NEWCARDS3'),
+  'moonlit-assassin-bug': ('assassin bug', None, 'name', 'NEWCARDS3'),
 }
 
 # ---------- name words (longest first) ----------

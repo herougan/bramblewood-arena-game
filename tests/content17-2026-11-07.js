@@ -85,8 +85,10 @@ const blk = cards.map((c, i)=> newIds.has(c.id) ? i : -1).filter(i=> i >= 0), ni
 ok(blk.length === C17.NEW.length && blk[blk.length - 1] - blk[0] + 1 === blk.length && blk.map(i=> cards[i].id).join() === C17.NEW.map(s=> s.id).join()
   && cards.slice(0, blk[0]).every(c=> c.numericId < Math.min(...nids)) && cards.slice(blk[blk.length - 1] + 1).every(c=> c.numericId > Math.max(...nids)), '2: the new cards are appended at the end');
 C17.NEW.forEach(s=>{ const c = by[s.id]; ok(!!c, `${s.id}: in cards.json`); if(!c) return;
-  ok(c.awaitingSource === true && c.unattainable === true && !c.source, `${s.id}: awaitingSource + unattainable, no source`);
-  ok((!listed.has(s.id) || Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id) || CM1ALL.has(s.id) /* 2026-12-01 (MAPORDER1-D): placed by CARDMAP1-3 a */) && !JSON.stringify(extras).includes('"' + s.id + '"'), `${s.id}: on no list (or a THEME8 suggestion SKIR1 listed, still awaiting the owner's placement) and in no pack's extras`); // 2026-11-11 (LISTFIX3)
+  // 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48) placed some: a pack card, a pack-only extra or a skirmish card now, its note says so
+  const ps2 = /\(MAPORDER1-D\): PACKS2/.test(c.creatorNote || '') || /\(MAPORDER1-D\): .*PACKS2/.test(c.creatorNote || '');
+  ok(ps2 ? !!c.source && !c.awaitingSource : (c.awaitingSource === true && c.unattainable === true && !c.source), `${s.id}: awaitingSource + unattainable, no source (or placed by PACKS2)`);
+  ok((!listed.has(s.id) || Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id) || CM1ALL.has(s.id) /* 2026-12-01 (MAPORDER1-D): placed by CARDMAP1-3 a */) && (!JSON.stringify(extras).includes('"' + s.id + '"') || ps2) /* 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra */, `${s.id}: on no list (or a THEME8 suggestion SKIR1 listed, still awaiting the owner's placement) and in no pack's extras`); // 2026-11-11 (LISTFIX3)
   ok(Object.keys(c.effects || {}).length <= 2, `${s.id}: two skills at most`);
   const b = T.budget(Object.assign({}, c, {obtainMap: mapN[s.map]}), {level: 1});
   ok(b.ok && b.x1 <= b.N && !(b.missing && b.missing.length), `${s.id}: inside the budget at Level 1, Map ${mapN[s.map]} (${(+b.x1).toFixed(2)} / ${(+b.N).toFixed(2)})`);
@@ -127,7 +129,9 @@ ok(/yeti hunters/i.test(note) && /ice arrow/i.test(note) && /temple/i.test(note)
 ok(/[Yy]eti hunters/.test(R('docs/card-ideas.md')) && /yeti-tracker/.test(R('docs/card-ideas.md')), '4: docs/card-ideas.md has the yeti hunters (ideas and built)');
 const run = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools', 'content17_2026_11_07.js')], {encoding: 'utf8'});
 // 2026-11-11 (LISTFIX3): the tool's "already on this map's lists" lines are the picks the 11-11 lists took up (section 1); any other problem fails
-const runProbs = (run.stdout.split('PROBLEMS:')[1] || '').split('\n').map(l=> l.trim()).filter(Boolean).filter(l=>{ const m = l.match(/^(\w+): ([a-z0-9-]+) is already on this map's lists$/); return !(m && (tookUp(m[1], m[2]) || MADE_OBTAINABLE.has(m[2]) || listAdded(parent[m[1]] || m[1], m[2]))); });
+// 2026-12-01 (MAPORDER1-D): a card PACKS2 placed is live on purpose (its note says so), so the tool's "id taken by a live card" line for it is expected
+const placedByPacks2 = id=> /\(MAPORDER1-D\): .*PACKS2/.test((by[id] || {}).creatorNote || '');
+const runProbs = (run.stdout.split('PROBLEMS:')[1] || '').split('\n').map(l=> l.trim()).filter(Boolean).filter(l=> !((l.match(/^id taken by a live card: ([a-z0-9-]+)$/) || [])[1] && placedByPacks2(l.match(/^id taken by a live card: ([a-z0-9-]+)$/)[1]))).filter(l=>{ const m = l.match(/^(\w+): ([a-z0-9-]+) is already on this map's lists$/); return !(m && (tookUp(m[1], m[2]) || MADE_OBTAINABLE.has(m[2]) || listAdded(parent[m[1]] || m[1], m[2]))); });
 ok((run.status === 0 || /PROBLEMS:/.test(run.stdout)) && !runProbs.length, `4: a dry run of tools/content17_2026_11_07.js reports no problem but picks the 11-11 lists took up (${runProbs.slice(0, 3).join('; ')})`);
 const dec = J('docs/decisions.json'), decs = JSON.stringify(dec);
 ok(/CONTENT17-1/.test(decs), '4: decisions CONTENT17-* in docs/decisions.json');

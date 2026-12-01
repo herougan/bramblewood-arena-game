@@ -152,7 +152,7 @@ const wear = ev=> ev.filter(x=> x.type === 'equipWear');
 // ---- 6. the cards, prices, texts, the board ----------------------------------------------------------------------------------
 { const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8')), by = id=> cards.find(c=> c.id === id);
   const L = by('clinging-leech'), Bb = by('barnacle-bulwark'), R = by('reefback-turtle');
-  ok(L && L.effects.parasite && L.awaitingSource === true && !L.source, 'Clinging Leech: Parasite, awaiting a source');
+  ok(L && L.effects.parasite && ((L.awaitingSource === true && !L.source) || /\(MAPORDER1-D\): PACKS2/.test(L.creatorNote || '') /* 2026-12-01 (MAPORDER1-D): a PACKS2 Pack 2 extra */), 'Clinging Leech: Parasite, awaiting a source (or placed by PACKS2)');
   ok(Bb && Bb.effects.guardian && Bb.effects.armor === 1 && Bb.source.kind === 'raid' && Bb.raid === 'goliath' && Bb.health >= 15, `Barnacle Bulwark: a tanky Guardian raider (Goliath; ${Bb && Bb.attack}/${Bb && Bb.health})`);
   ok(R && R.effects.guardian && R.effects.shell === 2 && R.source.kind === 'raid' && R.health >= 15, `Reefback Turtle: a tanky Guardian raider (Goliath; ${R && R.attack}/${R && R.health})`);
   if(!process.argv.includes('--world=half')) process.argv.push('--world=half');

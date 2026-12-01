@@ -26,7 +26,13 @@ ok(dump.length >= 30 && dump.every(r => /^__cfg:map-picks:/.test(r.id) && r.data
 dump.forEach(r => ok(picks[r.data.mapId] && same(picks[r.data.mapId].yes, r.data.yes), `1. ${r.data.mapId}: the picks file is the row's Yes`));
 const MX1 = J('docs/design/mapexec1-ops-2026-11-25.json');
 const parentOf = s => Object.keys(P).find(t => (P[t].submaps || {})[s]);
+// 2026-12-01 (MAPORDER1-D): the CARDMAP1 lists (owner CARDMAP1-1 a, 11-30) replaced the 11-13 picks on Maps 0-40 and their side maps: such a list is
+// checked against CARDMAP1 (own + carried; Map 0 keeps its starter cards, a Baby card stays where it was), the others against the picks as before
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), cm1 = {}; for (let n = 0; n <= 40; n++) cm1[CM1[n].mapId] = CM1[n].cards.concat(CM1[n].carried); Object.entries(CM1.sideMaps).filter(([, x]) => x.cards).forEach(([k, x]) => { cm1[k] = x.cards.concat(x.carried); });
+const kept = id => C[id] && (C[id].kind === 'baby' || C[id].rarity === 'starter' || !C[id].source || C[id].source.kind === 'base');
 Object.entries(picks).forEach(([k, e]) => {
+  if (cm1[k]) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || [], want = cm1[k].map(id => ({ 'tide-spirit': 'leafy-sea-dragon', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat', 'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord' })[id] || id) /* SKILLVAR1-3's swaps */;
+    ok(same(l.filter(id => !(kept(id) && !want.includes(id))), want), `1. ${k}: the list is CARDMAP1's (${l.filter(x => !want.includes(x) && !kept(x)).concat(want.filter(x => !l.includes(x))).join(' ')})`); return; }
   if (e.sub) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || []; /* 2026-11-30 (MAPORDER1-B): a promoted side map's list is its own entry */ ok(e.yes.filter(id => C[id] && !(k === 'm9' && id === 'granite-ox-golem')).every(id => l.includes(id)) /* 2026-11-19 DEC19-DATA (LIST1-1 a): Granite Ox Golem left the Basalt Foundry for Malachite Golem */, `1. side ${k}: every Yes is on its list`); return; }
   // 2026-11-18 (TESTFIX): + BOLT2's moves (owner 11-17 17:32), then FOLD6's list moves and CONTENT13's cards (OWN-1117-3)
   const BOLT2 = { m21: ['archerfish'], m11: ['fire-salamander'] };
@@ -41,7 +47,9 @@ G.CONQUEST_MAPS.forEach(m => { if (!dropped[m.id]) return; const pool = LP.fight
   (m.nodes || []).forEach(n => { if (!n.deck) return; fights++; const off = Object.keys(n.deck).filter(id => dropped[m.id].includes(id) && !pool.has(id));
     ok(!off.length, `1. ${n.key} (${m.id}): a card the fold took off its list is still in its pool (${off.join(' ')})`); }); });
 ok(fights > 150, '1. the fights of Maps 0-21 and their side maps were read (' + fights + ')');
-Object.entries(rec.special).forEach(([t, l]) => l.forEach(x => ok(P[t].special.includes(x.id), `1. ${x.id} (dropped from ${x.from}, fielded) is on ${t}'s SPECIAL`)));
+// 2026-12-01 (MAPORDER1-D): a hold is needed while a fight of the map still fields the card; MAPORDER1-D re-carded the fights to the CARDMAP1 lists
+const illegal = (t, id) => G.CONQUEST_MAPS.filter(m => m.id === t || m.parent === t).some(m => (m.nodes || []).filter(n => !/tutorial|raid/.test(n.kind || 'skirmish') /* road fights only, as tools/skir1's fightsOf (a raid boss fields its own boss) */).some(n => ((n.deck || {})[id] || (n.leaders || []).includes(id)) && !(LP.fightPool(pools, m.id, m.sub ? m.parent : null) || new Set()).has(id) && !(n.leaders || []).includes(id)));
+Object.entries(rec.special).forEach(([t, l]) => l.forEach(x => ok(P[t].special.includes(x.id) || !illegal(t, x.id), `1. ${x.id} (dropped from ${x.from}, fielded) is on ${t}'s SPECIAL (or every fight fielding it draws it from its list)`)));
 
 // ---- 2. #10 targets ----
 const R = J('docs/balance/list1/list1-2026-11-13.json'), T = grab('LIST1_NEW_TARGETS');

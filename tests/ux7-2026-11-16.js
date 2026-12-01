@@ -17,7 +17,7 @@ ok(/function mapTableSet\(mapId\)/.test(app) && /const focusAdd = \[\.\.\.new Se
 const F = new Function(app.match(/const MAP_FOCUS_SKILLS = \{[^\n]*\n/)[0] + 'return MAP_FOCUS_SKILLS;')();
 // 2026-11-19 (TESTFIX7): UIFIN (11-18) put REDESIGN3 v2's focus in the table: up to 5 a map, mapFocusKeys shows the first 3
 ok(Object.keys(F).length === 21 && Object.values(F).every(a=> a.length <= 5) && /function mapFocusKeys\(n\)\{[^\n]*\.slice\(0, 3\)/.test(app), '21 maps, 0-5 focus skills each, 3 shown');
-ok(F[0].join() === 'swarm,flying,nursing' && F[3].join() === 'pounce,swift,arrow' && F[19].join() === 'fireArrow' && F[20].join() === 'fireBolt', 'the REDESIGN3 v2 values');
+ok(F[0].join() === 'swarm,flying,nursing' && F[5].join() === 'pounce,swift,arrow' && F[29].join() === 'fireArrow' && F[32].join() === 'fireBolt', 'the REDESIGN3 v2 values'); // 2026-12-01 (MAPORDER1-D): rows keyed by the MAPORDER2 numbers (old 3 / 19 / 20 are 5 / 29 / 32)
 
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(_){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -32,7 +32,7 @@ async function browser(){
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 120000});
     await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 120000}); await pg.waitForTimeout(1500);
     const r = await pg.evaluate(`(async()=>{
-      adminModeEnabled = true; const out = {}, defs = getCardDefs(), mapId = mainConquestMaps()[3].id; // Map 3: arrow, swift, pounce
+      adminModeEnabled = true; const out = {}, defs = getCardDefs(), mapId = mainConquestMaps()[5].id; // Map 5: arrow, swift, pounce (2026-12-01 MAPORDER1-D: Gannet Cliffs' row follows it to Map 5; was Map 3)
       const has = k=> Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && defs[id].effects && defs[id].effects[k] && skillValOn(defs[id].effects[k]));
       const only = (k, not)=> has(k).find(id=> !not.some(x=> defs[id].effects[x] && skillValOn(defs[id].effects[x])));
       const arrow = only('arrow', ['swift', 'pounce']), bleed = only('bleed', ['arrow', 'swift', 'pounce']), pounce = only('pounce', ['arrow', 'swift']);
@@ -45,7 +45,7 @@ async function browser(){
       // minor NEW!: a main skill new on the map but not focus wears the small tag, no red
       const bl = tiles.find(t=> key(t) === 'bleed'); out.bleedMinor = !!bl && !!bl.querySelector('.ui35-pill.is-remove') && bl.classList.contains('is-new') && !bl.classList.contains('is-focus'); // 2026-11-24 (MAPUI2): New! outside the row wears To remove // UIQ2: NEW! is red, no minor tag
       // the table is overridable
-      mapFocusCfg = {3: ['bleed']}; const h2 = document.createElement('div'); h2.innerHTML = ui19McSkillsHTML(mapId, [arrow, bleed], defs, ()=> true, mapId, []);
+      mapFocusCfg = {5: ['bleed']}; const h2 = document.createElement('div'); h2.innerHTML = ui19McSkillsHTML(mapId, [arrow, bleed], defs, ()=> true, mapId, []);
       out.cfgRed = [...h2.querySelectorAll('.ui19-sk.is-focus')].map(key); mapFocusCfg = null;
       // a side map has no focus skills
       const sub = (typeof mpSubsOf === 'function' ? mpSubsOf(mapId) : [])[0]; out.subRed = sub ? mapFocusSet(sub.id).size : 0;

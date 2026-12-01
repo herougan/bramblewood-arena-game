@@ -2021,7 +2021,6 @@
  "It never fights. It just finds someone on the other side who will.": "自分では決して戦わない。向こう側で戦ってくれる誰かを見つけるだけ。",
  "It never learned to dodge. It never had to.": "かわすことを覚えなかった。覚える必要がなかった。",
  "It never picks a fight. It picks a host, and it holds on until the host gives up.": "けんかは選ばない。選ぶのは宿主で、宿主が音を上げるまで離れない。",
- "It never starts a fight. It finishes the ones already bleeding.": "自分からは戦わない。もう血を流している者にとどめを刺すだけだ。",
  "It never starts a fight. It just arrives, grinning, for the end of one.": "決して戦いを始めない。終わり際に、にやにやしながら現れるだけ。",
  "It never steals much. It just never stops.": "たくさんは盗まない。ただ、決してやめない。",
  "It only needs to catch you once.": "一度つかまえれば、それで十分。",
@@ -4914,5 +4913,17 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1}が{v2}を持ち上げたが、挟まれていてその場で揺れるだけ。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1}が{v2}を{v3}へ隣のユニットに叩きつけた！",
  "＋ Add": "＋ 追加",
- "＋ Befriend": "＋ 友だちになる"
+ "＋ Befriend": "＋ 友だちになる",
+ "Its feathers carry the same poison as the dart frog's skin. Everything that has eaten one remembers it.": "羽根にはヤドクガエルの皮膚と同じ毒がある。一羽食べたものは決して忘れない。",
+ "\"We sting once. The pain arrives all at once, and stays for a day.\"": "「刺すのは一度だけ。痛みは一度に来て、丸一日続く。」",
+ "You can see the rosettes on its coat, if the moon is out and you are much too close.": "月が出ていて、近づきすぎたときだけ、毛皮の斑紋が見える。",
+ "Each eye is bigger than its brain. It has made its choice about what matters.": "目の一つ一つが脳より大きい。何が大事か、もう決めている。",
+ "The only monkey that stays up at night. Someone has to watch for the jaguar.": "夜更かしする唯一のサル。誰かがジャガーを見張らないと。",
+ "It browses all night, every night, and it is never quite finished growing.": "毎晩、夜通し草を食む。それでもまだ育ちきらない。",
+ "It flicks its hairs at whatever comes close. The hairs are the polite warning.": "近づくものに毛を飛ばす。毛は礼儀正しい警告だ。",
+ "It takes monkeys and sloths from the top of the canopy. Everything up there looks down first.": "林冠の上からサルやナマケモノをさらう。あそこでは誰もがまず下を見る。",
+ "It waits weeks by one path. Whatever comes down it next is the one it was waiting for.": "一本の小道で何週間も待つ。次に通るものこそ、待っていた相手だ。",
+ "It hears the mouse under the grass, leaps a body-length up, and lands on it. Then it listens for the next.": "草の下のネズミを聞きつけ、体一つ分跳び上がって上に降りる。それから次を聞く。",
+ "It doesn't eat its prey so much as drink it, slowly, from the inside.": "獲物を食べるというより、内側からゆっくり飲む。",
+ "It chases gannets until they drop their fish. Then it chases them a little more.": "カツオドリが魚を落とすまで追い回す。それから、もう少し追う。"
 }

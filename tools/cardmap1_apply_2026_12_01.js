@@ -215,12 +215,13 @@ if (CMD === 'budget') {
   // listed cards the CARDMAP1 lists put over budget at their new obtain map (canonical/card-obtain-maps.json moved earlier): no stat change here
   // (MAPORDER1-D is lists only); they wait for the owner's re-fit step, as SKIR1's / SKIR3's did (tools/lib_map_pools.js loadPending)
   const cp = require('child_process'), SC = require('./skill_costs.js'), cards = J(CARDS_F), LP = require('./lib_map_pools.js');
-  const om0 = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:canonical/card-obtain-maps.json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })).maps || {}, om1 = J('canonical/card-obtain-maps.json').maps || {};
+  const om0 = JSON.parse(cp.execFileSync('git', ['show', '35df4b8e4:canonical/card-obtain-maps.json'] /* the obtain maps before MAPORDER1-D */, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })).maps || {}, om1 = J('canonical/card-obtain-maps.json').maps || {};
   const SCN = SC.make(J('canonical/skill-costs.json')), lvOf = SC.levelOf;
   const band = c => c.attack != null && c.health != null && (c.attack || c.health) && !c.easterEgg && !['materia', 'spell', 'equipment'].includes(c.cardType) && !c.hatchInto && !c.worldBoss && !c.awaitingSource;
   const live = cards.filter(c => !c.token && !c.test && !c.hallOfFame && !c.baseId && !c.field && !c.pool && band(c));
   const over = c => !(SCN.budget(c, { level: 1 }).ok && SCN.budget(c, { level: lvOf(c) }).ok);
-  const rows = live.filter(c => (om0[c.id] || 0) !== (om1[c.id] || 0) && over(c) && LP.budgetHold(c.id) !== 'unplaced').map(c => ({ id: c.id, name: c.name, rarity: c.rarity, stats: c.attack + '/' + c.health, map: om1[c.id] || 0, was: om0[c.id] || 0 }));
+  const edited = c => /\(MAPORDER1-D\): NEWCARDS3-1 a/.test(c.creatorNote || ''); // the Great Skua's NEWCARDS3 line, priced at Map 5 by its design, reads at Map 0 as a Pack 1 extra
+  const rows = live.filter(c => ((om0[c.id] || 0) !== (om1[c.id] || 0) || edited(c)) && over(c) && LP.budgetHold(c.id) !== 'unplaced').map(c => ({ id: c.id, name: c.name, rarity: c.rarity, stats: c.attack + '/' + c.health, map: om1[c.id] || 0, was: om0[c.id] || 0 }));
   rows.forEach(r => console.log(`${r.id} ${r.stats} (${r.rarity}) obtain map ${r.was} -> ${r.map}`)); console.log(rows.length, 'cards over at their new map');
   if (APPLY) fs.writeFileSync(path.join(OUT, 'pending-budget-2026-12-01.json'), JSON.stringify({ about: 'MAPORDER1-D (2026-12-01): listed cards CARDMAP1\'s lists put over budget at their new obtain map; no stat change in this package (lists only), they wait for the re-fit step (MAPORDER1-D part 2 / the owner). tools/cardmap1_apply_2026_12_01.js budget', cards: rows }, null, 1) + '\n');
 }
@@ -320,4 +321,126 @@ if (CMD === 'tiers') {
     c.source = Object.assign({}, s, { map: f.loc, tier: t }); });
   console.log(out.join('\n') || 'none', '\n' + out.length, 'cards');
   if (APPLY && out.length) { writeCards(cards); rec.tiers = out; writeRec(); }
+}
+
+if (CMD === 'fold2') {
+  // 2026-12-01 (owner 07:48 "All a"): NEWCARDS3-1/2/3, SKILLVAR1-3 and PACKS2 folded into the same lists, in that order:
+  //   1. the 9 magical cards (docs/design/skillvar1-2026-12-01.md §3) -> their natural replacements: each takes the old card's list places, source
+  //      (its slot), deck copies, leader and showcase spots, Map reference and PRO decks; the old card leaves play like CHANGE1's Puddle Changeling
+  //   2. NEWCARDS3 (docs/design/newcards3-2026-11-30.json): its 13 cards appended (awaitingSource; no art: the card's icon shows), the Great Skua edit;
+  //      a card whose skill is not built yet (Wound, Crack, Excavate) waits off the lists for its engine build
+  //   3. PACKS2 (docs/design/packs2-2026-12-01.json): skirmish exclusives (source {map, node}), pack cards (source pack), map-only Specials
+  //      (SPECIAL tier, won from a fight of the map), pack-only extras (canonical/pack-extras.json); the pack ranges are PACK_SCHEDULE in arena_app.js
+  const LB = require('./lib_bramble.js'), G = LB.G, D = LB.CARD_DEFS_BASELINE, cp = require('child_process'), crypto = require('crypto');
+  const cards = J(CARDS_F), byId = Object.fromEntries(cards.map(c => [c.id, c])), pools = J(POOLS_F), P = pools.maps, picks = J(PICKS_F);
+  const NC = J('docs/design/newcards3-2026-11-30.json'), PK = J('docs/design/packs2-2026-12-01.json'), F3 = J('docs/design/field3-2026-12-01.json');
+  const EXF = 'canonical/pack-extras.json', EX = J(EXF), PROF = 'canonical/pro-skirmishes.json', PRO = J(PROF);
+  let app = fs.readFileSync(path.join(ROOT, APP_F), 'utf8'); const log = [], changes = [];
+  const note = (c, t) => { c.creatorNote = (c.creatorNote ? c.creatorNote + ' ' : '') + `${STAMP}: ${t}`; };
+  const lineRe = key => new RegExp(`^(\\s*\\{ ?key:\\s*"${key.replace(/-/g, '\\-')}",.*)$`, 'm');
+  const mapOf = id => LB.MAPS.find(m => m.id === id), capOf = id => Math.min(4, G.maxCopiesForRarity((byId[id] || {}).rarity || 'common'));
+  const SIDE = { '4': 'mg', '7': 'ms', '9': 'mz', '32': 'mx' }, locOf = k => /s$/.test(k) ? SIDE[k.slice(0, -1)] : /^m/.test(k) ? k : CM[+k].mapId;
+  const built = loc => !!(P[loc] || Object.values(P).some(e => (e.submaps || {})[loc]));
+  const subParent = {}; Object.entries(P).forEach(([t, e]) => Object.keys(e.submaps || {}).forEach(s => { subParent[s] = t; }));
+  const fights = loc => ((mapOf(loc) || {}).nodes || []).filter(n => n.deck && Object.keys(n.deck).length && !/tutorial|raid/.test(n.kind || 'skirmish'));
+  const unlockNo = loc => G.mapUnlockNumberOf(loc);
+  // ---- 1. magical -> natural ----
+  const MAGIC = { 'tide-spirit': 'leafy-sea-dragon', 'selkie-wavebinder': 'reef-manta-glider', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat',
+    'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord', 'yeti-chieftain': 'okapi' };
+  const swapIn = (arr, o, n) => { const i = arr.indexOf(o); if (i < 0) return arr; const out = arr.slice(); if (out.includes(n)) out.splice(i, 1); else out[i] = n; return out; };
+  const swapDeck = (d, o, n) => { if (!d || !d[o]) return null; const e = Object.assign({}, d), k = e[o]; delete e[o]; e[n] = Math.min(capOf(n), (e[n] || 0) + k); let left = (d[n] || 0) + k - e[n];
+    for (const x of Object.keys(e).sort((a, b) => e[a] - e[b])) { if (!left) break; const room = capOf(x) - e[x]; if (room > 0) { const t = Math.min(room, left); e[x] += t; left -= t; } } return e; };
+  Object.entries(MAGIC).forEach(([o, n]) => { const co = byId[o], cn = byId[n]; if (!co || !cn) { log.push('magic: missing ' + o + ' / ' + n); return; }
+    let placed = false;
+    Object.entries(P).forEach(([t, e]) => { ['cards', 'special'].forEach(k => { if ((e[k] || []).includes(o)) { e[k] = swapIn(e[k], o, n); placed = true; changes.push(`${STAMP.slice(0, 10)} MAPORDER1-D SKILLVAR1-3 ${t} ${k}: ${o} -> ${n} (no magical creatures on Maps 0-40, owner 12-01 00:18)`); } });
+      Object.keys(e.submaps || {}).forEach(s => { if (e.submaps[s].includes(o)) { e.submaps[s] = swapIn(e.submaps[s], o, n); placed = true; changes.push(`${STAMP.slice(0, 10)} MAPORDER1-D SKILLVAR1-3 ${s}: ${o} -> ${n}`); } }); });
+    Object.values(picks.maps).forEach(e => { e.yes = swapIn(e.yes || [], o, n); e.no = (e.no || []).filter(x => x !== o); });
+    const so = co.source || {};
+    if (placed && (so.kind === 'map' || so.kind === 'pack')) { cn.source = Object.assign({}, so); delete cn.awaitingSource; delete cn.unattainable; note(cn, `takes ${co.name}'s slot (SKILLVAR1-3 a, owner 12-01 07:48: no magical creatures on Maps 0-40); source ${JSON.stringify(so)}.`); }
+    else if (placed && !so.kind) note(cn, `takes ${co.name}'s list places (SKILLVAR1-3 a); no source yet, as ${co.name}.`);
+    if (placed || o === 'selkie-wavebinder') { co.source = { kind: 'pack', tier: 1 }; co.unattainable = true; note(co, `a magical creature, replaced by ${cn.name} on Maps 0-40 (SKILLVAR1-3 a, owner 12-01 00:18 / 07:48); on no list, unattainable like the Puddle Changeling; stats unchanged.`); }
+    if (!placed) log.push(`magic: ${o} is on no built list (${o === 'selkie-wavebinder' ? 'PACKS2 keeps it out of the packs' : 'its map is not built'}); ${n} waits with it`);
+    LB.MAPS.forEach(m => (m.nodes || []).forEach(nd => { const hit = (nd.deck || {})[o] || (nd.leaders || []).includes(o) || nd.showcase === o; if (!hit) return;
+      const mm = app.match(lineRe(nd.key)); if (!mm) { log.push('magic: no line ' + nd.key); return; } let line = mm[1]; const was = JSON.stringify(nd.deck || {});
+      const d2 = swapDeck(nd.deck, o, n); if (d2) { nd.deck = d2; line = line.replace(/deck:\{[^}]*\}/, 'deck:' + JSON.stringify(d2) + ` /* ${STAMP}: ${o} -> ${n} (SKILLVAR1-3 a: no magical creatures on Maps 0-40), copy for copy; deck (was ${was}) */`); }
+      line = line.replace(new RegExp(`leaders:\\[([^\\]]*)"${o}"`), `leaders:[$1"${n}"`).replace(new RegExp(`showcase:"${o}"`, 'g'), `showcase:"${n}"`);
+      app = app.replace(mm[1], line); log.push(`magic deck ${m.id}:${nd.key} ${o} -> ${n}`); }));
+    const wm = app.match(/const WINRATE_REF_DECKS = (\{.*\});\n/), W = JSON.parse(wm[1]); let wHit = false; Object.keys(W.road).forEach(k => { const d2 = swapDeck(W.road[k], o, n); if (d2) { W.road[k] = d2; wHit = true; } }); if (wHit) app = app.replace(wm[1], JSON.stringify(W));
+    Object.values(PRO.maps || {}).forEach(ent => ['pro', 'bpro', 'wpro'].forEach(kind => (ent[kind] || []).forEach(x => { const d2 = swapDeck(x.deck, o, n); if (d2) { x.deck = d2; if (Array.isArray(x.leaders)) x.leaders = x.leaders.map(l => l === o ? n : l); x.maporder1d = `${STAMP}: ${o} -> ${n} (SKILLVAR1-3 a), copy for copy; not re-searched`; } })));
+  });
+  const SWAP = id => MAGIC[id] && byId[MAGIC[id]] ? MAGIC[id] : id;
+  // ---- 2. NEWCARDS3 ----
+  const UNBUILT = ['wound', 'crack', 'excavate'], unbuilt = e => Object.keys(e || {}).filter(k => UNBUILT.includes(k));
+  const maxNid = Math.max(...cards.map(c => c.numericId || 0)); const addedIds = [];
+  NC.cards.forEach(s => { if (byId[s.id]) { log.push('newcards3: ' + s.id + ' exists'); return; } if (unbuilt(s.effects).length) { log.push(`newcards3: ${s.id} waits for the ${unbuilt(s.effects).join(' / ')} build (not appended)`); return; } if (cards.some(c => c.numericId === s.numericId)) throw new Error('numericId clash ' + s.numericId);
+    const c = Object.assign({}, s, { uuid: crypto.randomUUID(), awaitingSource: true, unattainable: true });
+    c.creatorNote = (s.creatorNote || '').replace(/proposal only\. /, '') + ` ${STAMP}: added (NEWCARDS3-1 a, owner 12-01 07:48); no art yet: the card shows its icon.` + (unbuilt(s.effects).length ? ` Waits off the lists until ${unbuilt(s.effects).join(' / ')} is built (NEWCARDS3-2 a: Wound is Wither's no-healing part, a small build).` : '');
+    cards.push(c); byId[c.id] = c; addedIds.push(c.id); });
+  if (maxNid >= Math.min(...NC.cards.map(s => s.numericId))) log.push('newcards3: numericIds sit below the max ' + maxNid);
+  NC.edits.forEach(ed => { const c = byId[ed.id]; if (!c) return; const u = unbuilt(ed.set.effects); if (u.length) { log.push(`newcards3: ${ed.id} edit waits (${u.join(', ')} not built)`); note(c, `NEWCARDS3 edit (${JSON.stringify(ed.set.effects)}) waits for the ${u.join(' / ')} build.`); return; }
+    Object.assign(c, JSON.parse(JSON.stringify(ed.set))); note(c, `NEWCARDS3-1 a (owner 12-01 07:48): ${Object.keys(ed.set).join(', ')} set (was ${JSON.stringify(ed.was)}).`); });
+  // ---- 3. PACKS2 roles ----
+  const role = {}; // id -> {kind, loc | pack}
+  Object.entries(PK.skirmish).forEach(([k, ids]) => ids.forEach(id => { role[SWAP(id)] = { kind: 'skirmish', loc: locOf(k) }; }));
+  Object.entries(PK.mapOnly).forEach(([k, ids]) => ids.forEach(id => { role[SWAP(id)] = { kind: 'special', loc: locOf(k) }; }));
+  Object.entries(PK.packs).forEach(([n, p]) => { p.cards.forEach(id => { role[SWAP(id)] = { kind: 'pack', pack: +n }; }); });
+  const isPackSrc = s => s && s.kind === 'pack' && +s.tier >= 1 && +s.tier <= 10;
+  const firstLoc = id => { for (let no = 0; no <= 40; no++) { const e = P[CM[no].mapId]; if (e && (e.cards.includes(id) || e.special.includes(id))) return CM[no].mapId; } const s = Object.keys(subParent).find(x => P[subParent[x]].submaps[x].includes(id)); return s || null; };
+  const tab = {}; const TAB_RE = /\/\* GD5-TABLE-START[\s\S]*?GD5-TABLE-END \*\//; (app.match(TAB_RE)[0]).replace(/'([a-z0-9]+):([^']+)':\s*'([^']+)'/g, (_, m, k, id) => { tab[m + ':' + k] = id; });
+  const tabDrop = new Set(), moves = [];
+  const exclusiveOn = (loc, key) => cards.filter(c => c.source && c.source.kind === 'map' && c.source.id === loc && c.source.node === key && !c.easterEgg && c.cardType !== 'equipment').map(c => c.id);
+  // demotions first (a reward PACKS2 makes a pack card frees its fight), then the exclusives, then the Specials
+  Object.entries(role).filter(([, r]) => r.kind === 'pack').forEach(([id, r]) => { const c = byId[id]; if (!c) return; const s = c.source || {}; const loc = firstLoc(id); if (!loc || !built(loc)) return;
+    if (s.kind === 'map' || !s.kind || c.awaitingSource) { const was = JSON.stringify(s); c.source = { kind: 'pack', tier: r.pack, map: loc }; delete c.awaitingSource; delete c.unattainable; note(c, `PACKS2 (owner 12-01 07:48): a Pack ${r.pack} card (was ${was}).`); moves.push(`${id}: ${was} -> pack ${r.pack}`); } });
+  Object.entries(role).filter(([, r]) => r.kind === 'skirmish').forEach(([id, r]) => { const c = byId[id]; if (!c || !built(r.loc) || !mapOf(r.loc)) return; const s = c.source || {};
+    if (s.kind === 'map' && s.id === r.loc && fights(r.loc).some(n => n.key === s.node)) return;
+    if (unbuilt(c.effects).length) return;
+    const fl = fights(r.loc), no = unlockNo(r.loc), capOk = n => G.roadRarityOk(c.rarity, no, n.kind || 'skirmish', r.loc), free = n => !exclusiveOn(r.loc, n.key).length;
+    const sk = fl.filter(n => (n.kind || 'skirmish') === 'skirmish');
+    const pick = [sk.filter(n => free(n) && capOk(n) && n.deck[id]), sk.filter(n => free(n) && capOk(n)), sk.filter(n => capOk(n) && exclusiveOn(r.loc, n.key).length < 2), fl.filter(n => free(n) && capOk(n)), fl.filter(capOk), fl].find(a => a.length);
+    if (!pick) { log.push('packs2: no fight on ' + r.loc + ' for ' + id); return; } const nd = pick[0], was = JSON.stringify(s);
+    c.source = { kind: 'map', id: r.loc, node: nd.key }; delete c.awaitingSource; delete c.unattainable; note(c, `PACKS2 (owner 12-01 07:48): ${r.loc} ${nd.key}'s skirmish-exclusive card (was ${was}).`); moves.push(`${id}: ${was} -> ${r.loc}:${nd.key}`);
+    if (tab[r.loc + ':' + nd.key]) tabDrop.add(r.loc + ':' + nd.key); Object.keys(tab).filter(k => tab[k] === id).forEach(k => tabDrop.add(k)); });
+  const SPECIAL_WAIT = [];
+  Object.entries(role).filter(([, r]) => r.kind === 'special').forEach(([id, r]) => { const c = byId[id]; if (!c || !built(r.loc)) return; const top = subParent[r.loc] || r.loc;
+    if (unbuilt(c.effects).length) { SPECIAL_WAIT.push(id); return; }
+    if (!P[top].special.includes(id) && !(P[top].cards.includes(id))) { P[top].special.push(id); changes.push(`${STAMP.slice(0, 10)} MAPORDER1-D PACKS2 ${top} SPECIAL +${id} (map-only)`); }
+    const s = c.source || {}; if (s.kind === 'map' && s.node && (s.id === r.loc || s.id === top)) return;
+    const fl = fights(r.loc), withIt = fl.filter(n => n.deck[id]), fb = ((F3[unlockNo(r.loc)] || {}).boss || {}).node, nd = withIt[withIt.length - 1] || fl.find(n => n.key === fb) || fl[fl.length - 1];
+    if (!nd) return; const was = JSON.stringify(s); c.source = { kind: 'map', id: r.loc, node: nd.key }; delete c.awaitingSource; delete c.unattainable;
+    note(c, `PACKS2 (owner 12-01 07:48): map-only, won from ${r.loc} ${nd.key} (was ${was}).`); moves.push(`${id}: ${was} -> special ${r.loc}:${nd.key}`); Object.keys(tab).filter(k => tab[k] === id).forEach(k => tabDrop.add(k)); });
+  // a pack card on the first-clear table must be a pack card still
+  Object.keys(tab).forEach(k => { const c = byId[tab[k]]; if (!c || !isPackSrc(c.source)) tabDrop.add(k); });
+  let tabSrc = app.match(TAB_RE)[0]; tabDrop.forEach(k => { tabSrc = tabSrc.replace(new RegExp(`^  '${k.replace(/[-:]/g, m => '\\' + m)}':[^\n]*\n`, 'm'), ''); }); app = app.replace(TAB_RE, tabSrc);
+  // pack-only extras
+  const newEx = {}; Object.entries(PK.packs).forEach(([n, p]) => { newEx[n] = p.extras.filter(id => byId[id] && !Object.values(MAGIC).includes(id) || (Object.values(MAGIC).includes(id) && !firstLoc(id))).filter(id => !MAGIC[id]); });
+  Object.entries(newEx).forEach(([n, ids]) => ids.forEach(id => { const c = byId[id]; const s = c.source || {}; if (!isPackSrc(s)) { const was = JSON.stringify(s); c.source = { kind: 'pack', tier: +n }; note(c, `PACKS2: a Pack ${n} pack-only extra (was ${was}).`); } delete c.awaitingSource; delete c.unattainable; }));
+  ['1', '2', '3', '4', '5'].forEach(n => { EX[n] = newEx[n] || []; });
+  EX._about = EX._about.replace('(Pack 1 Maps 0-6, Pack 2 Maps 7-13, Pack 3 Maps 14-20, Pack 4 Maps 21-27;', "(PACK_SCHEDULE in arena_app.js, PACKS2: Pack 1 Maps 0-6, 2 7-12, 3 13-20, 4 21-31, 5 32-40;") + ` ${STAMP}: Packs 1-5 hold PACKS2's pack-only extras (docs/design/packs2-2026-12-01.json, owner 12-01 07:48).`;
+  // the NEWCARDS3 Specials on built maps (the Serval; Wound / Excavate cards wait), the Great Skua is a Pack 1 extra above
+  console.log(log.join('\n')); console.log('moves', moves.length); moves.forEach(m => console.log('  ' + m)); console.log('first-clear table entries dropped:', [...tabDrop].join(' '));
+  console.log('Specials waiting for an engine build:', SPECIAL_WAIT.join(' ') || '-', '| new cards:', addedIds.join(' '));
+  if (APPLY) { pools._changes = pools._changes.concat(changes); writePools(pools); writeCards(cards); writePicks(picks); fs.writeFileSync(path.join(ROOT, APP_F), app);
+    fs.writeFileSync(path.join(ROOT, EXF), '{\n' + Object.keys(EX).map(k => ` ${JSON.stringify(k)}: ${k === '_about' ? JSON.stringify(EX[k]) : idsJ(EX[k])}`).join(',\n') + '\n}\n'); fs.writeFileSync(path.join(ROOT, PROF), JSON.stringify(PRO, null, 1) + '\n');
+    rec.fold2 = { magic: MAGIC, log, moves, tabDrop: [...tabDrop], specialWait: SPECIAL_WAIT, newCards: addedIds, changes }; writeRec(); console.log('written'); }
+}
+
+if (CMD === 'skirnodes') {
+  // RW3 rule 5 (GD2-3): every main map has a skirmish-exclusive card on a skirmish. A built map whose PACKS2 exclusives all sit on elites / bosses moves its
+  // lowest-rarity one that the road's skirmish cap allows to a skirmish with no exclusive (its deck holding the card first); that fight's first-clear pack card leaves the table
+  const LB = require('./lib_bramble.js'), G = LB.G, cards = J(CARDS_F), byId = Object.fromEntries(cards.map(c => [c.id, c])), PK = J('docs/design/packs2-2026-12-01.json');
+  let app = fs.readFileSync(path.join(ROOT, APP_F), 'utf8'); const TAB_RE = /\/\* GD5-TABLE-START[\s\S]*?GD5-TABLE-END \*\//, out = [];
+  const RANK = ['starter', 'common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic'];
+  for (let no = 0; no <= 40; no++) { const loc = CM[no].mapId, m = LB.MAPS.find(x => x.id === loc && !x.sub && !x.reserved); if (!m) continue;
+    const sk = (m.nodes || []).filter(n => (n.kind || 'skirmish') === 'skirmish' && !n.tower && !n.virtual && n.deck && Object.keys(n.deck).length);
+    const excl = key => cards.filter(c => c.source && c.source.kind === 'map' && c.source.id === loc && c.source.node === key && !c.easterEgg && !c.awaitingSource);
+    if (!sk.length || sk.some(n => excl(n.key).length)) continue;
+    const mine = (PK.skirmish[String(no)] || []).map(id => byId[id]).filter(c => c && c.source && c.source.kind === 'map' && c.source.id === loc).sort((a, b) => RANK.indexOf(a.rarity) - RANK.indexOf(b.rarity));
+    let done = false;
+    for (const c of mine) { const fit = sk.filter(n => G.roadRarityOk(c.rarity, no, 'skirmish', loc)); if (!fit.length) continue; const nd = fit.find(n => n.deck[c.id]) || fit[fit.length - 1];
+      out.push(`${c.id}: ${loc} ${c.source.node} -> ${nd.key}`); c.creatorNote += ` ${STAMP}: PACKS2 exclusive moved ${c.source.node} -> ${nd.key}, so ${loc} has one on a skirmish (RW3 GD2-3).`; c.source = Object.assign({}, c.source, { node: nd.key });
+      app = app.replace(TAB_RE, t => t.replace(new RegExp(`^  '${loc}:${nd.key.replace(/-/g, '\\-')}':[^\\n]*\\n`, 'm'), '')); done = true; break; }
+    if (!done) out.push(`${loc} (Map ${no}): no PACKS2 exclusive fits a skirmish (rarity cap)`); }
+  console.log(out.join('\n') || 'none');
+  if (APPLY) { writeCards(cards); fs.writeFileSync(path.join(ROOT, APP_F), app); rec.skirNodes = out; writeRec(); }
 }

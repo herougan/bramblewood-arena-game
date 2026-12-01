@@ -31,11 +31,14 @@ Object.entries(pools).forEach(([top, raw])=>{ if(skip(mapById[top])) return; con
   const note = (id, loc)=>{ if(skip(mapById[loc])) return; const n = G.mapUnlockNumberOf(loc); if(n == null) return; if(first[id] == null || n < first[id]) first[id] = n; };
   e.cards.concat(e.special).forEach(id=> note(id, top)); Object.entries(e.submaps).forEach(([s, ids])=> ids.forEach(id=> note(id, s))); });
 const basicSrc = d=> d.source && d.source.kind === 'pack' && (parseInt(d.source.tier, 10) || 1) <= 10;
-const want = id=>{ const d = D[id]; if(d.token || d.test || d.easterEgg || !basicSrc(d) || first[id] == null) return 0; return Math.floor(first[id] / 7) + 1; };
+// 2026-12-01 (MAPORDER1-D, PACKS2 a): the ranges are PACK_SCHEDULE's (Pack 1 Maps 0-6, 2 7-12, 3 13-20, 4 21-31, 5 32-40, then 10 maps a pack); a pack-only extra has its own check (3.)
+const RANGES = [[0, 6], [7, 12], [13, 20], [21, 31], [32, 40]], packOf = n=> { const i = RANGES.findIndex(([a, b])=> n >= a && n <= b); return i >= 0 ? i + 1 : 6 + Math.floor((n - 41) / 10); };
+const EXTRA = new Set([].concat(...Object.entries(JSON.parse(rd('canonical/pack-extras.json'))).filter(([k])=> !k.startsWith('_')).map(([, v])=> v)));
+const want = id=>{ const d = D[id]; if(d.token || d.test || d.easterEgg || !basicSrc(d) || first[id] == null) return 0; return packOf(first[id]); };
 const ids = Object.keys(D).filter(id=> !D[id].token && !D[id].test && !D[id].easterEgg);
-const wrong = ids.filter(id=> (want(id) || 0) !== (G.basicPackTierOf(D[id]) || 0) && !(basicSrc(D[id]) === false && G.basicPackTierOf(D[id]))); // (an extras card has its own check, 3.)
-ok(!wrong.length, `1. every basic-pack card is in the pack of its first map list (Pack N = Maps 7(N-1)-7N-1): ${wrong.slice(0, 6).join(', ')}`);
-ok([[0, 1], [6, 1], [7, 2], [13, 2], [14, 3], [20, 3], [21, 4], [27, 4]].every(([n, t])=> G.packTierOfMapNumber(n) === t) && G.packMapRange(3).join() === '14,20', '1. the ranges: Pack 1 Maps 0-6, Pack 2 7-13, Pack 3 14-20, Pack 4 21-27');
+const wrong = ids.filter(id=> (want(id) || 0) !== (G.basicPackTierOf(D[id]) || 0) && !(basicSrc(D[id]) === false && G.basicPackTierOf(D[id])) && !(first[id] == null && EXTRA.has(id))); // (an extras card has its own check, 3.)
+ok(!wrong.length, `1. every basic-pack card is in the pack of its first map list (PACK_SCHEDULE): ${wrong.slice(0, 6).join(', ')}`);
+ok([[0, 1], [6, 1], [7, 2], [12, 2], [13, 3], [20, 3], [21, 4], [31, 4], [32, 5], [40, 5], [41, 6]].every(([n, t])=> G.packTierOfMapNumber(n) === t) && G.packMapRange(3).join() === '13,20', '1. the ranges: Pack 1 Maps 0-6, Pack 2 7-12, Pack 3 13-20, Pack 4 21-31, Pack 5 32-40 (PACKS2)');
 { const moved = ids.filter(id=> basicSrc(D[id]) && want(id) && want(id) !== (parseInt(D[id].source.tier, 10) || 1));
   ok(moved.length > 0 && moved.every(id=> G.basicPackTierOf(D[id]) === want(id)), `1. source.tier is not read: ${moved.length} cards whose first list is in another pack follow the list (e.g. ${moved.slice(0, 3).join(', ')})`); }
 { const fac = ids.find(id=> D[id].source && D[id].source.kind === 'pack' && +D[id].source.tier === 11), mys = ids.find(id=> D[id].source && D[id].source.kind === 'pack' && +D[id].source.tier === 99);
@@ -45,7 +48,7 @@ ok(/function packPoolOf\(d\)\{ const src = cardSourceOf\(d\); if\(src\.kind==='p
 ok(/const e = mpEntry\(top\);/.test(app) && /function mpChanged\(kind\)\{ if\(kind !== 'status'\) packIndexReset\(\);/.test(app), '1. derived at load from the map lists with the live edits (mpEntry), recomputed when a list changes (mpChanged)');
 
 // ---- 2. not in any list: not obtainable, data kept, Map 0
-const gone = ids.filter(id=> basicSrc(D[id]) && first[id] == null);
+const gone = ids.filter(id=> basicSrc(D[id]) && first[id] == null && !EXTRA.has(id)); // 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra is in its pack
 ok(gone.length > 0 && gone.every(id=> G.cardObtainableFrom(D[id]) === null && G.isUnattainable(D[id]) && G.cardObtainMap(D[id]) === 0), `2. ${gone.length} basic-pack cards in no map list: not obtainable, Map 0 (e.g. ${gone.slice(0, 3).join(', ')})`);
 { const cards = JSON.parse(rd('canonical/cards.json')), byId = {}; cards.forEach(c=> byId[c.id] = c);
   ok(gone.every(id=> byId[id] && byId[id].source && byId[id].source.kind === 'pack' && byId[id].attack != null), '2. their card data (source, stats) is kept'); }
@@ -60,7 +63,7 @@ const ex = JSON.parse(rd('canonical/pack-extras.json'));
 ok(['1', '2', '3', '4'].every(k=> Array.isArray(ex[k])) && Object.keys(ex).filter(k=> !k.startsWith('_')).every(k=> ex[k].every(id=> D[id])), '3. canonical/pack-extras.json: a list per pack ("1".."4"), every id a card');
 ok(/__PACK_EXTRAS__/.test(rd('assemble_arena.py')) && /const PACK_EXTRAS_BASE = __PACK_EXTRAS__;/.test(app), '3. the build inlines it');
 { // evaluate the index with a stand-in extras list: a card in no map list joins Pack 2; a map-list card stays in its list's pack
-  const names = ['PACK_MAPS_PER_TIER', 'packIdxCache', 'packIndexReset', 'packTierOfMapNumber', 'packMapRange', 'packListSkipped', 'packExtrasList', 'packIndex', 'packIndexBuild', 'cardFirstMapList', 'isBasicPackSource', 'basicPackTierOf', 'mpClean', 'mpEntry'];
+  const names = ['PACK_SCHEDULE' /* 2026-12-01 (MAPORDER1-D): PACKS2's ranges replace PACK_MAPS_PER_TIER */, 'packIdxCache', 'packIndexReset', 'packTierOfMapNumber', 'packMapRange', 'packListSkipped', 'packExtrasList', 'packIndex', 'packIndexBuild', 'cardFirstMapList', 'isBasicPackSource', 'basicPackTierOf', 'mpClean', 'mpEntry'];
   const lone = gone[0], inList = ids.find(id=> G.basicPackTierOf(D[id]) === 1), unsorted = ids.find(id=> !D[id].source && D[id].locked && first[id] == null && D[id].rarity !== 'starter' && G.cardSourceOf(D[id]).kind === 'unsorted');
   const extras = {'2': [lone, inList].concat(unsorted ? [unsorted] : [])};
   const f = new Function('CONQUEST_MAPS', 'mapUnlockNumberOf', 'cardSourceOf', 'isEasterEgg', 'MAP_POOLS_BASE', 'PACK_EXTRAS_BASE', 'getShopPacks',

@@ -33,7 +33,9 @@ const tierOf = n=> n <= 6 ? 1 : n <= 13 ? 2 : n <= 20 ? 3 : 4;
 ok(basic.length > 150, `1. live basic-pack cards (${basic.length})`);
 // 2026-10-29 RELFIX3: since PACK1 a basic-pack card's map is its first map list (cardFirstMapList), not source.map; LISTFIX1 (APPLY1-4) gave
 // the listed cards with no source their first map's pack without a source.map (ant-hill, owl-sentinel, ...). So: a map from either
-const noMap = basic.filter(c=> !c.source.map && !G.cardFirstMapList(c)); ok(!noMap.length, '1. every live basic-pack card has a map (its first map list, or source.map): ' + noMap.slice(0, 5).map(c=> c.id).join(', '));
+// 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra (canonical/pack-extras.json) is in its pack with no map list
+const EXTRA = new Set([].concat(...Object.entries(JSON.parse(rd('canonical/pack-extras.json'))).filter(([k])=> !k.startsWith('_')).map(([, v])=> v)));
+const noMap = basic.filter(c=> !c.source.map && !G.cardFirstMapList(c) && !EXTRA.has(c.id)); ok(!noMap.length, '1. every live basic-pack card has a map (its first map list, or source.map): ' + noMap.slice(0, 5).map(c=> c.id).join(', '));
 const badTier = basic.filter(c=> c.source.map && tierOf(unlock(c.source.map)) !== +c.source.tier); ok(!badTier.length, '1. every card\'s tier is its map\'s (0-6 / 7-13 / 14-20 / later): ' + badTier.slice(0, 5).map(c=> c.id + ' ' + c.source.tier + '@' + c.source.map).join(', '));
 const lava1 = basic.filter(c=> (G.basicPackTierOf(c) || +c.source.tier) === 1 /* 2026-11-19 (TESTFIX6): the pack the game deals it from (its first list) */ && (BIO[c.id] || []).includes('volcanic-ash') && c.id !== 'ember-tetra' /* 2026-10-23 (EN4, owner 23:45: "Ember Tetra can be a pack 1."): a small fish of the Sunken Hollow; its 'ember' name reads volcanic */); ok(!lava1.length, '1. no volcanic card in Pack 1: ' + lava1.map(c=> c.id).join(', '));
 // 2026-11-30 (MAPORDER1-B): the Old Bramble is main Map 12, Ashen Spurn Map 29; the Sunken Grove (off Map 7) opens at Map 15
@@ -48,7 +50,7 @@ ok(!byId['greyplume-fledgling'].source && byId['greyplume-fledgling'].awaitingSo
 ok(byId['ember-tetra'] && !byId['ember-tetra-3caj'] && /'ember-tetra-3caj': 'ember-tetra'/.test(app), '1. ember-tetra-3caj is ember-tetra (the live row skipped: CARD_ID_RENAMED)');
 ok(fs.existsSync(path.join(ROOT, 'supabase/proposed/20261023_rw5_clear_ember_tetra.sql')), '1. the clearing SQL is proposed, not applied');
 const inSomePool = new Set(); Object.values(pools).forEach(e=>{ (e.cards || []).concat(e.special || [], ...Object.values(e.submaps || {})).forEach(id=> inSomePool.add(id)); });
-const notInPool = basic.filter(c=> !inSomePool.has(c.id));
+const notInPool = basic.filter(c=> !inSomePool.has(c.id) && !EXTRA.has(c.id)); // 2026-12-01 (MAPORDER1-D): a PACKS2 extra is in no map pool by design
 ok(!notInPool.length, '1. every live pack card is in a map pool: ' + notInPool.slice(0, 5).map(c=> c.id + '@' + c.source.map).join(', '));
 const PP = JSON.parse(rd('docs/balance/progression-plan-2026-10-23.json'));
 const fixed = PP.mistakes.filter(m=> m.fixed).length, open = PP.mistakes.filter(m=> !m.fixed).map(m=> m.what.slice(0, 50));

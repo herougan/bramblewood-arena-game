@@ -162,7 +162,8 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   const TX = require('../bramblewood-texts.js').TEXT, pk = J('lang/ja.json');
   ok(['ui.skn-dogfighter', 'ui.sk-dogfighter', 'ui.sk-dogfighter-codex', 'ui.skn-attunement', 'ui.sk-attunement-codex'].concat(['heat', 'cold', 'acid', 'water', 'shock'].flatMap(el=> ['ui.skn-attunement-' + el, 'ui.sk-attunement-' + el])).every(k=> TX[k] && pk[TX[k]]), '4. texts, translated (ja)');
   ok(/\{key:'dogfighter', category:'passive'/.test(app) && /\{key:'attunement', category:'passive', label:TX\('ui\.skn-attunement'\), kind:'selectNumber'/.test(app) && /p\.key==='attunement' \? s3bAttuneHead/.test(app), '4. the app: entries (Attunement picks its element), the "Fire Attunement 1" line');
-  ok(!J('canonical/cards.json').some(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o.dogfighter || o.attunement)), '4. no carrier yet (list changes wait, owner 11-27 11:22)'); }
+  // 2026-12-01 (MAPORDER1-D): NEWCARDS3-1 a (owner 12-01 07:48) gave the Great Skua Dogfighter 1; no other carrier, no Attunement carrier
+  ok(J('canonical/cards.json').filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o.dogfighter || o.attunement)).map(c=> c.id).join() === 'great-skua', '4. one carrier: the Great Skua (NEWCARDS3), no Attunement card yet'); }
 
 // ================= 5. Warning Colours N (NEWCARDS2, owner 11-27 10:03) =================
 { const {e, P} = mk(); put(e, P, 1, 's3-wc', 0); const k = put(e, P, 2, 's3-big', 0), other = put(e, P, 2, 's3-dummy', 1); const ev = swing(e, P, k);
@@ -184,7 +185,7 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   const TX = require('../bramblewood-texts.js').TEXT, pk = J('lang/ko.json');
   ok(['ui.skn-warning-colours', 'ui.sk-warning-colours', 'ui.sk-warning-colours-codex', 'ui.s3b-log-wc', 'ui.s3b-log-wc-avoid'].every(k=> TX[k] && pk[TX[k].replace(/^⚠️\s*/, '')]), '5. texts, translated (ko)');
   ok(/\{key:'warningColours', category:'passive', label:`💀 \$\{TX\('ui\.skn-warning-colours'\)\}`/.test(app) && /ev\.kind === 'warningColours'\)\{/.test(app) && /ev\.kind === 'wcAvoid'\) return/.test(app), '5. the app: its entry (💀 Warning Colours), the board and the log');
-  ok(J('canonical/skill-delivery.json').delivery.warningColours === 'none' && J('canonical/skill-counters.json').noCounter.includes('warningColours') && !J('canonical/cards.json').some(c=> (c.effects || {}).warningColours), '5. delivery, counters; no card yet (NEWCARDS2)'); }
+  ok(J('canonical/skill-delivery.json').delivery.warningColours === 'none' && J('canonical/skill-counters.json').noCounter.includes('warningColours') && J('canonical/cards.json').filter(c=> (c.effects || {}).warningColours).map(c=> c.id).join() === 'hooded-pitohui', '5. delivery, counters; one card: the Hooded Pitohui (NEWCARDS3, 2026-12-01)'); }
 
 // ================= determinism: the same seed replays the same fight with the new rules =================
 { const run = ()=>{ const {e, P} = mk(99); put(e, P, 1, 's3-shock2', 0); put(e, P, 1, 's3-rendAround', 1); put(e, P, 1, 's3-attShock', -1); ['s3-tide', 's3-tide', 's3-wc'].forEach((id, i)=> put(e, P, 2, id, i - 1)); put(e, P, 2, 's3-dog', 2);

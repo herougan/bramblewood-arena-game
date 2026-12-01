@@ -51,8 +51,8 @@ async function browser(){
       await pg.evaluate("(()=>{ window.showToast = ()=>{}; window.playDialogue = async ()=>({}); window.maybeRarityLesson = ()=>{}; FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); return 1; })()");
       const t = `@${w}`;
       // #1 the editor's first map
-      const ed = await pg.evaluate(`(async()=>{ adminModeEnabled = true; openCardEditor('bramblewood-lynx'); await new Promise(r=> setTimeout(r, 300)); const btn = document.querySelector('#editorOverlay .ui52-first-map');
-        const n = cardMapListsOf(rawCardDef('bramblewood-lynx') || getCardDefs()['bramblewood-lynx'])[0].n; /* 2026-11-26 (FIXPACK1): the first list's own map number */ const txt = btn ? btn.textContent : ''; if(btn) btn.click(); await new Promise(r=> setTimeout(r, 400));
+      const ed = await pg.evaluate(`(async()=>{ adminModeEnabled = true; openCardEditor('tasmanian-devil'); /* 2026-12-01 (MAPORDER1-D): the Lynx waits off the lists for Frostfen (CARDMAP1-2 a); the Tasmanian Devil is listed (Map 11) */ await new Promise(r=> setTimeout(r, 300)); const btn = document.querySelector('#editorOverlay .ui52-first-map');
+        const n = cardMapListsOf(rawCardDef('tasmanian-devil') || getCardDefs()['tasmanian-devil'])[0].n; /* 2026-11-26 (FIXPACK1): the first list's own map number */ const txt = btn ? btn.textContent : ''; if(btn) btn.click(); await new Promise(r=> setTimeout(r, 400));
         const ov = document.getElementById('pk1MapCardsOverlay'), open = !!ov && !ov.hidden; if(ov){ ov.hidden = true; ov.innerHTML = ''; } closeCardEditor(); return {txt, n, open}; })()`);
       ok(new RegExp('Map ' + ed.n + '\\b').test(ed.txt) && ed.open, `${t} #1 the editor shows "Map ${ed.n}" and opens that map's cards (${JSON.stringify(ed)})`);
       // #2 #4 the skills book

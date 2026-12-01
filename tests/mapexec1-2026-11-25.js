@@ -16,13 +16,15 @@ ok(!/\b(delete|drop|insert|truncate|alter)\b/i.test(sql.replace(/^--.*$/gm, ''))
 ok((sql.match(/^update card_overrides set data = /gm) || []).every(() => true) && (sql.match(/where id = '__cfg:map-picks:[a-z0-9]+' and deleted = false;/g) || []).length === (sql.match(/^update card_overrides/gm) || []).length, '1. every UPDATE targets one map-picks row');
 const P = J('canonical/map-pools.json'), ops = J('docs/design/mapexec1-ops-2026-11-25.json'), C = {}; J('canonical/cards.json').forEach(c => { C[c.id] = c; });
 ok(ops.length >= 40, '2. the swaps are recorded (' + ops.length + ' ops)');
+// 2026-12-01 (MAPORDER1-D): the CARDMAP1 lists (owner CARDMAP1-1 a) re-wrote both maps of some ops later; such an op is recorded as superseded by a later dated note naming the card on that map
+const later = P._changes.filter(x => /^2026-12-01 MAPORDER1-D /.test(x)), superseded = o => later.some(x => [o.map, o.to].filter(Boolean).some(m => x.includes(' ' + m + ' ')) && new RegExp('[+-]' + o.card + '\\b').test(x));
 ops.forEach(o => { const l = (P.maps[o.map] || {}).cards || [], to = o.to && (P.maps[o.to] || {}).cards;
-  ok(!!C[o.card], '2. ' + o.card + ' is a card');
+  ok(!!C[o.card], '2. ' + o.card + ' is a card'); if (superseded(o)) return;
   if (o.kind === 'add') ok(l.includes(o.card), `2. ${o.card} is on ${o.map}`);
   else if (o.kind === 'drop') ok(!l.includes(o.card), `2. ${o.card} is off ${o.map}`);
   else ok(!l.includes(o.card) && to && to.includes(o.card), `2. ${o.card} moved ${o.map} -> ${o.to}`);
   if (o.kind === 'add') ok(!C[o.card].awaitingSource && C[o.card].rarity !== 'starter' && !(C[o.card].source && C[o.card].source.kind === 'map'), `2. ${o.card}: a placed pack card (no awaiting, starter or skirmish reward)`); });
-ok(Array.isArray(P._changes) && P._changes.length === ops.length && P._changes.every(x => /^2026-11-25 MAPEXEC1 /.test(x)), '2. one dated note per op in map-pools.json');
+ok(Array.isArray(P._changes) && P._changes.filter(x => /^2026-11-25 MAPEXEC1 /.test(x)).length === ops.length && P._changes.every(x => /^2026-1[12]-\d\d (MAPEXEC1|MAPORDER1-D) /.test(x)), '2. one dated note per op in map-pools.json (later packages add their own)'); // 2026-12-01 (MAPORDER1-D): its notes follow
 Object.values(P.maps).forEach(m => ok(new Set(m.cards).size === m.cards.length, '2. no duplicate on a list'));
 // 3. browser
 async function browser() {
