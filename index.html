@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- 2026-12-01 (package NAV2): viewport-fit=cover so env(safe-area-inset-*) is real on notched phones -->
 <title>Bramblewood Arena</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,7 +310,7 @@
   .brand .word{font-family:'MedievalSharp',serif; font-size:21px; color:var(--page-ink); text-shadow:0 1px 3px rgba(0,0,0,.35), 0 0 14px rgba(0,0,0,.15);}
   .tabs{display:flex; gap:6px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:4px;}
   .tab-btn{font-family:'Baloo 2'; font-weight:700; font-size:13.5px; border:0; border-radius:9px; background:transparent; color:var(--ink-muted); padding:8px 14px;}
-  .tab-btn:hover{color:var(--ink);}
+  @media (hover:hover){ .tab-btn:hover{color:var(--ink);} }
   .tab-btn[aria-selected="true"]{background:var(--accent); color:var(--accent-ink);}
   /* Task list item 5 (2026-09-18, "where else can animations be at? maybe when hovering over
      the nav bar items, the emoji does a little spin"): the emoji is its own inline-block span
@@ -320,7 +320,7 @@
      single spin (not infinite) so repeatedly grazing the tab bar with the mouse doesn't turn
      into a distracting pinwheel. */
   .tab-emoji{display:inline-block;}
-  .tab-btn:hover .tab-emoji{animation:tabEmojiSpin 480ms cubic-bezier(.3,.7,.4,1);}
+  @media (hover:hover){ .tab-btn:hover .tab-emoji{animation:tabEmojiSpin 480ms cubic-bezier(.3,.7,.4,1);} }
   @keyframes tabEmojiSpin{0%{transform:rotate(0deg) scale(1);} 60%{transform:rotate(340deg) scale(1.18);} 100%{transform:rotate(360deg) scale(1);}}
   .db-pill{display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink-muted);}
   .db-pill.live{color:var(--health);}
@@ -345,7 +345,7 @@
      position:relative of its own). */
   .settings-wrap{position:relative; flex-shrink:0;}
   .settings-btn{display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink-muted); font-size:15px; padding:0; flex-shrink:0; transition:transform 220ms ease;}
-  .settings-btn:hover{color:var(--ink); background:var(--surface-3);}
+  @media (hover:hover){ .settings-btn:hover{color:var(--ink); background:var(--surface-3);} }
   .settings-btn.is-open{color:var(--ink); background:var(--surface-3); transform:rotate(35deg);}
   .settings-panel{position:absolute; top:calc(100% + 10px); right:0; width:220px; background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; padding:14px 16px 12px; box-shadow:0 10px 30px rgba(0,0,0,.28); z-index:80;}
   .settings-panel[hidden]{display:none;}
@@ -3843,9 +3843,9 @@
   .page-back-bar .pb-shortcuts{display:flex; gap:4px; padding:3px; border-radius:999px; background:rgba(20,14,8,.45); box-shadow:inset 0 0 0 1px rgba(255,236,190,.2);}
   .page-back-bar .pb-sc{display:inline-flex; align-items:center; gap:5px; border:0; cursor:pointer; padding:5px 10px; border-radius:999px; background:transparent; color:#fff8e6; font:800 13px 'Baloo 2',system-ui,sans-serif;}
   .page-back-bar .pb-sc span{font-size:16px; line-height:1;}
-  .page-back-bar .pb-sc:hover{background:rgba(255,248,230,.16);} .page-back-bar .pb-sc.is-here{background:#fff8e6; color:#2b2117; cursor:default;}
+  @media (hover:hover){ .page-back-bar .pb-sc:hover{background:rgba(255,248,230,.16);} } .page-back-bar .pb-sc.is-here{background:#fff8e6; color:#2b2117; cursor:default;}
   .page-back-bar .pb-back{width:40px; height:40px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; font-size:20px; font-weight:900; background:#fff8e6; color:#2b2117; box-shadow:0 0 0 2px #c9853a, 0 4px 10px rgba(0,0,0,.35);}
-  .page-back-bar .pb-back:hover{background:#ffe9b8;}
+  @media (hover:hover){ .page-back-bar .pb-back:hover{background:#ffe9b8;} }
   @media (max-width:899px){ .page-back-bar .pb-sc b{display:none;} .page-back-bar .pb-sc{padding:6px 8px;} }
 .page-back-bar .pb-sc{min-height:36px;} /* 2026-11-16 (package UX3): 36px tap target (was 31px) */
   /* 2026-10-15 (user: "the back button is not centered (in Nest etc.)"): the ↩ glyph came from whichever font had it, so it sat off
@@ -4651,7 +4651,7 @@
      a tiny hover lift signal that, on top of its existing idle splashBob wobble. Clicking plays
      SoundKit.woodKnock() and adds .chestnut-knock for one run of the knockVibrate keyframe. */
   .home-menu-mark{font-size:56px; line-height:1; animation:splashBob 3.2s ease-in-out infinite; cursor:pointer; display:inline-block; transition:transform .15s ease;}
-  .home-menu-mark:hover{transform:scale(1.08);}
+  @media (hover:hover){ .home-menu-mark:hover{transform:scale(1.08);} }
   .home-menu-mark.chestnut-knock{animation:splashBob 3.2s ease-in-out infinite, knockVibrate .35s ease;}
   @keyframes knockVibrate{
     0%{transform:translateX(0) rotate(0deg);}
@@ -4729,19 +4729,19 @@
   /* 2026-10-02 ("the shiny effect on hover should pass through the whole button, not stop in the
      middle"): hover now plays one full left-to-right sweep and ends off the far edge, instead of
      sliding to the centre and parking there. */
-  .home-menu-btn:hover::before, .home-menu-btn-small:hover::before{
+  @media (hover:hover){ .home-menu-btn:hover::before, .home-menu-btn-small:hover::before{
     opacity:.55; animation:menuBtnDazzle .9s ease-in-out forwards;
-  }
+  } }
   /* Kept below the plain :hover rule (equal specificity, source order decides) so a click while
      hovering — the common case — still plays the full sweep instead of getting stuck at the
      static hover glint above. */
   .home-menu-btn.btn-dazzle::before, .home-menu-btn-small.btn-dazzle::before{
     opacity:1; animation:menuBtnDazzle 1s ease-in-out;
   }
-  .home-menu-btn:hover, .home-menu-btn-small:hover{
+  @media (hover:hover){ .home-menu-btn:hover, .home-menu-btn-small:hover{
     box-shadow:0 2px 0 rgba(0,0,0,.22), 0 7px 14px rgba(0,0,0,.22), 0 0 10px 1px color-mix(in srgb, var(--accent) 40%, transparent);
     filter:brightness(1.03);
-  }
+  } }
   .home-menu-btn:active, .home-menu-btn-small:active{
     --pressScale:.96;
     box-shadow:0 1px 0 rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.2);
@@ -4752,7 +4752,7 @@
   }
   /* 2026-10-15 (user: "The shine effect in the main menu should appear earlier."): the band starts right at the left edge
      (it used to start 140% out, so a third of the sweep, slowed further by ease-in, passed before anything showed). */
-  .home-menu-btn:hover::before, .home-menu-btn-small:hover::before{animation-duration:.75s; animation-timing-function:cubic-bezier(.25,.6,.4,1);}
+  @media (hover:hover){ .home-menu-btn:hover::before, .home-menu-btn-small:hover::before{animation-duration:.75s; animation-timing-function:cubic-bezier(.25,.6,.4,1);} }
   .home-menu-btn.btn-dazzle::before, .home-menu-btn-small.btn-dazzle::before{animation-duration:.8s; animation-timing-function:cubic-bezier(.25,.6,.4,1);}
   @keyframes menuBtnDazzle{
     0%{transform:translateX(-58%);}
@@ -4803,7 +4803,7 @@
   .home-menu-row .home-menu-btn-small{min-height:84px;}
   /* Profile tile: dimmed for a guest; your Google photo + name once signed in. */
   .home-menu-btn-small.is-guest{filter:brightness(.62) saturate(.55);}
-  .home-menu-btn-small.is-guest:hover{filter:brightness(.8) saturate(.75);}
+  @media (hover:hover){ .home-menu-btn-small.is-guest:hover{filter:brightness(.8) saturate(.75);} }
   .home-profile-avatar{width:26px; height:26px; border-radius:50%; object-fit:cover; display:block; box-shadow:0 0 0 2px #6fbf4a;}
   .home-profile-name{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .home-profile-sub{font-size:9.5px; font-weight:800; opacity:.8;}
@@ -4827,7 +4827,7 @@
     .home-menu-row .home-profile-sub{bottom:2px; font-size:8.5px;}
   }
   .home-nav-btn{font-family:'Baloo 2'; font-weight:700; font-size:13.5px; border:0; border-radius:9px; background:var(--surface-2); color:var(--ink); padding:8px 14px; display:flex; align-items:center; gap:6px;}
-  .home-nav-btn:hover{background:var(--surface-3);}
+  @media (hover:hover){ .home-nav-btn:hover{background:var(--surface-3);} }
   .home-nav-btn[hidden]{display:none;}
   /* Bug report (2026-09-20, screenshot): the global topbar is .topbar{display:flex;
      justify-content:space-between}, with brand/Home/Settings/user-pill/db-pill all as direct
@@ -6408,7 +6408,7 @@
   .home-note .pin{position:absolute; top:-12px; left:50%; translate:-50% 0; font-style:normal; font-size:18px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));}
   .home-note.note-quests{left:-132px; top:22px; rotate:-6deg;}
   .home-note-wrap{position:absolute; right:-152px; top:150px; z-index:3;} .home-note-wrap .home-note{position:relative; rotate:5deg;}
-  .home-note:hover, .home-note:focus-visible{transform:scale(1.06) rotate(1deg);}
+  .home-note:focus-visible{transform:scale(1.06) rotate(1deg);} @media (hover:hover){ .home-note:hover{transform:scale(1.06) rotate(1deg);} }
   .home-note .home-badge{position:absolute; top:-8px; right:-8px;}
   @media (max-width:899px){ .home-note.note-quests, .home-note-wrap{position:static; rotate:0deg;} .home-note-wrap .home-note{rotate:0deg;} .home-note.note-quests{grid-column:1;} .home-note-wrap{grid-column:2;} .home-note{width:100%; min-width:0; align-items:center; text-align:center;} .home-note .pin{display:none;} }
   .home-extras .home-menu-btn-small{width:130px !important; min-width:130px;}
@@ -9460,7 +9460,7 @@
   }
   /* Home: Quests and Community read as real buttons, not disabled ghosts over the painting */
   .home-extras .btn.ghost.home-menu-btn-small{background:rgba(250,240,220,.92); color:#3a2a18; border:1px solid rgba(120,80,30,.45); box-shadow:0 4px 12px rgba(0,0,0,.25);}
-  .home-extras .btn.ghost.home-menu-btn-small:hover:not(:disabled){background:#fff6e2;}
+  @media (hover:hover){ .home-extras .btn.ghost.home-menu-btn-small:hover:not(:disabled){background:#fff6e2;} }
   .rw-to-deck{margin-top:8px;}
   .conquest-fs-btn{position:absolute; top:12px; right:12px; z-index:8; width:38px; height:38px; border-radius:10px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.4); color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
   .conquest-fs-btn:hover, .conquest-fs-btn:focus-visible{background:rgba(0,0,0,.6);}
@@ -13764,13 +13764,13 @@ button.ar3-mode:hover{border-color:var(--accent); transform:translateY(-2px);}
 /* 2026-11-28 (UIPOLISH1 #9, owner: the main menu and the Collection / Standard PvP buttons look dull; spice them up a little, still simple, more inviting): a soft top light, a lit rim and a
    darker foot on each tile, a lift on hover, the icon larger with a soft shadow, a slow glow behind the Play tile (opacity only). No new colours. */
 .home-menu-btn.home-tile{background-image:radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.14), transparent 58%), linear-gradient(155deg, color-mix(in srgb, var(--accent) 100%, white 14%), var(--accent-strong)); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.16), 0 6px 14px rgba(0,0,0,.28); transition:transform .18s ease, box-shadow .18s ease; position:relative;}
-.home-menu-btn.home-tile:hover:not(:disabled){transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -3px 0 rgba(0,0,0,.16), 0 10px 20px rgba(0,0,0,.34);}
+@media (hover:hover){ .home-menu-btn.home-tile:hover:not(:disabled){transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -3px 0 rgba(0,0,0,.16), 0 10px 20px rgba(0,0,0,.34);} }
 .home-menu-btn.home-tile .tab-emoji{font-size:1.45em; text-shadow:0 2px 5px rgba(0,0,0,.35);}
 .home-menu-btn.home-play::after{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(70% 90% at 50% 38%, rgba(255,230,160,.4), transparent 70%); opacity:0; animation:uip1PlayGlow 3.6s ease-in-out infinite;}
 @keyframes uip1PlayGlow{0%,100%{opacity:0;}50%{opacity:1;}}
 .ar3-pvp-btn.is-collection, .ar3-pvp-btn.is-standard{background-image:radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.13), transparent 60%), linear-gradient(160deg, transparent 40%, rgba(0,0,0,.16)) !important; box-shadow:0 10px 24px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1.5px rgba(255,235,190,.32), inset 0 -4px 0 rgba(0,0,0,.18); transition:transform .18s ease, box-shadow .18s ease;}
-.ar3-pvp-btn:hover:not(:disabled){transform:translateY(-3px);} .ar3-pvp-btn .ar3-pvp-ico{display:inline-block; transition:transform .22s cubic-bezier(.3,1.6,.5,1);} .ar3-pvp-btn:hover:not(:disabled) .ar3-pvp-ico{transform:translateY(-3px) scale(1.12);}
-@media (prefers-reduced-motion: reduce){ .home-menu-btn.home-play::after{animation:none; opacity:.35;} .home-menu-btn.home-tile, .ar3-pvp-btn{transition:none;} .ar3-pvp-btn:hover:not(:disabled), .home-menu-btn.home-tile:hover:not(:disabled){transform:none;} }
+@media (hover:hover){ .ar3-pvp-btn:hover:not(:disabled){transform:translateY(-3px);} } .ar3-pvp-btn .ar3-pvp-ico{display:inline-block; transition:transform .22s cubic-bezier(.3,1.6,.5,1);} @media (hover:hover){ .ar3-pvp-btn:hover:not(:disabled) .ar3-pvp-ico{transform:translateY(-3px) scale(1.12);} }
+@media (prefers-reduced-motion: reduce){ .home-menu-btn.home-play::after{animation:none; opacity:.35;} .home-menu-btn.home-tile, .ar3-pvp-btn{transition:none;} @media (hover:hover){ .ar3-pvp-btn:hover:not(:disabled), .home-menu-btn.home-tile:hover:not(:disabled){transform:none;} } }
 html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;}
 /* The raid menu: the boss as a card, your week at a glance, the parts, how the rows work, the field, the rewards. */
 .raid3{position:relative; overflow:hidden;}
@@ -15882,7 +15882,7 @@ body.bw-in-match .signin-banner{display:none;}
 .ar3-scene .pl2-arena-tabs{align-self:center; margin:0; gap:2px; padding:3px; border-radius:999px; background:rgba(22,12,5,.78); border:1px solid rgba(255,220,150,.32); box-shadow:0 3px 8px rgba(0,0,0,.25); max-width:100%; overflow-x:auto; scrollbar-width:none;}
 .ar3-scene .pl2-arena-tabs::-webkit-scrollbar{display:none;}
 .ar3-scene .pl2-arena-tabs .tab-btn{border-radius:999px; color:#fbecd6; padding:6px 14px; white-space:nowrap;}
-.ar3-scene .pl2-arena-tabs .tab-btn:hover{color:#fff;}
+@media (hover:hover){ .ar3-scene .pl2-arena-tabs .tab-btn:hover{color:#fff;} }
 .ar3-scene .pl2-arena-tabs .tab-btn[aria-selected="true"]{background:var(--accent); color:var(--accent-ink);}
 .ar3-tent{display:flex; flex-direction:column; align-items:stretch; gap:12px;}
 .ar3-tent > .ar3-format, .ar3-tent > .ar3-continue{align-self:center;}
@@ -15924,6 +15924,123 @@ body.play-full #appWrap.tab-play:not(.in-match) .topbar-wrap{right:16px; max-wid
   .ux-lv-t{display:none;}
   .ux-cx-level .ux-lv{padding:5px 10px;}
 }
+/* NAV2:BEGIN 2026-12-01 (package NAV2 + MOBILE3, owner NAV2-1..3 "a"): safe areas, 44 px touch targets, one bar with a backing, one sub-nav look, plaques on wide screens only, iPad layouts */
+/* 1. safe areas (viewport-fit=cover in the meta) */
+.topbar-wrap{padding-top:env(safe-area-inset-top, 0px); padding-left:max(18px, env(safe-area-inset-left, 0px)); padding-right:max(18px, env(safe-area-inset-right, 0px));}
+#appWrap:not(.in-match) .content-wrap{padding-left:max(18px, env(safe-area-inset-left, 0px)); padding-right:max(18px, env(safe-area-inset-right, 0px));}
+#appWrap.tab-play:not(.in-match) .topbar-wrap{top:calc(12px + env(safe-area-inset-top, 0px)); padding:0;}
+.wrap{padding-bottom:calc(34px + env(safe-area-inset-bottom, 0px));}
+/* 2. the bar: one backing on every page (a pseudo layer, so the bar never becomes the containing block of the fixed Settings sheet) */
+.topbar{position:relative; isolation:isolate; padding:4px 6px; border-radius:26px; column-gap:6px;}
+.topbar::before{content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; background:color-mix(in srgb, var(--surface) 92%, transparent); border:1px solid color-mix(in srgb, var(--surface-border) 75%, transparent); box-shadow:0 4px 14px rgba(0,0,0,.22);}
+#appWrap.tab-play:not(.in-match) .topbar{margin:0; padding:4px 6px; border-radius:26px; background:none;}
+.topbar > .home-nav-btn.ne-home-icon, .topbar .settings-btn{width:40px !important; height:40px !important;}
+.topbar > .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:40px;}
+.topbar .page-back-bar .pb-back{width:40px; height:40px;}
+.topbar .pb-title{display:none; flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:800 15px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink); text-align:left;}
+/* 3. one sub-nav look: the Camp / Play bar slot, Play's tabs, the Codex tabs, the Arena and Camp inner modes */
+#appWrap .page-back-bar .pb-shortcuts, #appWrap .play-subtabs, #appWrap .codex-sub-tabs, #appWrap .pl2-arena-tabs{display:flex; flex-wrap:nowrap; align-items:center; gap:2px; padding:3px; border-radius:999px; background:var(--surface-2); border:1px solid var(--surface-border); box-shadow:0 2px 8px rgba(0,0,0,.16); max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; box-sizing:border-box; width:fit-content;}
+#appWrap .page-back-bar .pb-shortcuts::-webkit-scrollbar, #appWrap .codex-sub-tabs::-webkit-scrollbar, #appWrap .pl2-arena-tabs::-webkit-scrollbar, #appWrap .play-subtabs::-webkit-scrollbar{display:none;}
+#appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; min-width:40px; margin:0; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--ink-muted); font:700 14px/1.1 'Baloo 2', system-ui, sans-serif; white-space:nowrap; box-shadow:none; text-shadow:none; transform:none; cursor:pointer;}
+#appWrap .page-back-bar .pb-sc b{display:inline; font-weight:700;}
+#appWrap .page-back-bar .pb-sc span{font-size:16px; line-height:1;}
+#appWrap .page-back-bar .pb-sc.is-here, #appWrap .play-subtabs .tab-btn.active, #appWrap:not(.in-match) .codex-sub-tabs > .btn.primary, #appWrap .pl2-arena-tabs .tab-btn[aria-selected="true"]{background:var(--accent); color:var(--accent-ink); cursor:default;}
+@media (hover:hover){ #appWrap .page-back-bar .pb-sc:not(.is-here):hover, #appWrap .play-subtabs .tab-btn:not(.active):hover, #appWrap:not(.in-match) .codex-sub-tabs > .btn:not(.primary):hover, #appWrap .pl2-arena-tabs .tab-btn:not([aria-selected="true"]):hover{background:var(--surface-3); color:var(--ink);} }
+#appWrap .codex-sub-tabs > .subnav-right-btn{margin-left:0;}
+#appWrap .codex-sub-tabs{margin-bottom:10px;}
+body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{background:transparent; padding:0;}
+/* the inner modes (Ranked | Casual, My Decks | Simulator): the same look, a size smaller */
+#appWrap .pl2-arena-tabs .tab-btn, #appWrap .deck-switch-row .play-subtabs .tab-btn{min-height:34px; font-size:13px; padding:0 12px;}
+/* the edge fade says a row scrolls (syncSubtabsFade sets fade-l / fade-r) */
+#appWrap :is(.pb-shortcuts, .codex-sub-tabs, .pl2-arena-tabs).fade-r{-webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 34px), transparent);}
+#appWrap :is(.pb-shortcuts, .codex-sub-tabs, .pl2-arena-tabs).fade-l{-webkit-mask-image:linear-gradient(270deg, #000 calc(100% - 34px), transparent); mask-image:linear-gradient(270deg, #000 calc(100% - 34px), transparent);}
+#appWrap :is(.pb-shortcuts, .codex-sub-tabs, .pl2-arena-tabs).fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image:linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent);}
+/* 4. touch: every nav control at least 44 px */
+@media (max-width:560px), (pointer:coarse){
+  .topbar > .home-nav-btn.ne-home-icon, .topbar .settings-btn{width:44px !important; height:44px !important;}
+  .topbar > .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:44px;}
+  .topbar .account-chip{min-width:44px;}
+  .topbar .page-back-bar .pb-back{width:44px; height:44px;}
+  #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn, #appWrap .deck-switch-row .play-subtabs .tab-btn{min-height:44px; min-width:44px;}
+}
+/* 5. narrow screens (phones, iPad portrait): a page's own buttons are their own scrolling row under the bar, with labels */
+@media (max-width:899px){
+  .topbar{flex-wrap:wrap; row-gap:4px;}
+  .topbar .page-back-bar.has-many, #appWrap.tab-play:not(.in-match) .topbar .page-back-bar{display:contents;}
+  .topbar .page-back-bar.has-many .pb-back{margin-right:auto;}
+  #appWrap .topbar .page-back-bar .pb-shortcuts{order:9; flex:0 1 auto; margin:0 auto; min-width:0; justify-content:flex-start;}
+  #appWrap.tab-play:not(.in-match) .topbar{flex-wrap:wrap; justify-content:center;}
+  #appWrap.tab-play:not(.in-match) .topbar .pb-sc b{display:inline;}
+  .topbar:has(> .page-back-bar.has-many)::after{content:''; order:8; flex:0 0 100%; height:0;}
+  body.conquest-full #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 12px) !important;}
+}
+@media (max-width:560px){
+  .topbar-wrap, #appWrap:not(.in-match) .content-wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}
+  .topbar, #appWrap:not(.tab-home) .topbar{column-gap:4px !important; padding:4px;}
+  .topbar .page-back-bar:not(.has-many){flex:1 1 0; min-width:44px; gap:6px;}
+  .topbar .page-back-bar .pb-sc{min-width:44px;}
+  #appWrap.tab-play:not(.in-match) .topbar-wrap, body.play-full #appWrap.tab-play:not(.in-match) .topbar-wrap{top:calc(6px + env(safe-area-inset-top, 0px));}
+  #appWrap.tab-play:not(.in-match) .topbar{column-gap:4px; padding:4px;}
+  #appWrap.tab-play:not(.in-match) .topbar .page-back-bar .pb-shortcuts{gap:2px; padding:3px;}
+  #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn{padding:0 12px; font-size:13px;}
+  #appWrap.tab-play:not(.in-match) .topbar .pb-sc b{display:inline;}
+  .topbar .pb-title{display:block;}
+  .topbar .page-back-bar.has-many:not(.is-play) .pb-title, .topbar .pb-title:empty{display:none;}
+  /* NAV2-2 b: the wood plaque is for wide screens; on a phone the page name is in the bar */
+  #view-shop.cart-scene::after, #view-deck.tent-scene::after, #view-nest.nest-scene::after, #view-forge.forge-scene::after, #view-stomp.stomp-scene::after, #view-inventory.satchel-scene::after, #view-codex.codex-scene:not(.is-forge)::after, #appWrap .ar3-scene::after{content:none;}
+  #view-deck.tent-scene, #view-nest.nest-scene, #view-inventory.satchel-scene{padding-top:16px;}
+  #view-forge.forge-scene, #view-stomp.stomp-scene{padding-top:14px;}
+  #view-codex.codex-scene:not(.is-forge){padding-top:10px;}
+  #appWrap .ar3-scene{padding-top:14px;}
+}
+/* 6. the main menu: Play is the hero with a lit rim and a Next chip, icons sit on a soft disc, a press sinks and lightens; the small pages are one compact list */
+#view-home .home-menu-btn.home-play{box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--accent-ink) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.16), 0 8px 18px rgba(0,0,0,.3);}
+#view-home .home-play .home-sub{display:inline-block; width:auto; max-width:92%; margin-top:6px; padding:3px 12px; border-radius:999px; background:color-mix(in srgb, var(--accent-strong) 70%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 25%, transparent);}
+#view-home .home-grid .home-tile:not(.home-play) .tab-emoji{display:grid; place-items:center; flex:0 0 auto; width:1.9em; height:1.9em; aspect-ratio:1; border-radius:50%; background:color-mix(in srgb, var(--accent-ink) 14%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 18%, transparent);}
+#view-home .home-menu-btn.home-tile:active:not(:disabled){transform:translateY(1px); filter:brightness(1.1); transition:transform .05s linear, filter .05s linear;}
+#view-home .home-notes{gap:8px; padding:8px; margin-top:10px;}
+#view-home .home-notes > .home-note:nth-child(n), #view-home .home-notes > .home-note-wrap{flex:0 1 calc((100% - 8px) / 2); rotate:0deg;}
+#view-home .home-notes .home-note, #view-home .home-notes .home-note-wrap .home-note{rotate:0deg; flex-direction:row; align-items:center; justify-content:flex-start; gap:6px; min-height:44px; padding:6px 12px; border-radius:12px; width:100%;}
+#view-home .home-notes .home-note .pin{display:none;}
+#view-home .home-notes .home-note b{font-size:14px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+#view-home .home-notes .home-note small{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+#view-home .home-notes .home-note .home-badge{position:static; margin-left:auto; flex:none;}
+@media (hover:hover){ #view-home .home-notes .home-note:hover{transform:translateY(-1px);} }
+@media (prefers-reduced-motion: reduce){ #view-home .home-menu-btn.home-tile:active:not(:disabled){transform:none;} }
+/* 7. iPad and up: Home is two columns (the pages, then the small pages as a list beside them); the Codex's Browse has a filter rail */
+@media (min-width:561px){
+  #appWrap.tab-home .content-wrap{max-width:min(1100px, 100%);}
+  #view-home .home-menu{max-width:min(1040px, 100%); display:grid; grid-template-columns:minmax(0, 1fr) minmax(210px, 30%); column-gap:18px; align-items:start; margin-top:20px;}
+  #view-home .home-menu > *{grid-column:1 / -1;}
+  #view-home .home-menu > .home-grid{grid-column:1; grid-row:4; width:100%; margin:0;}
+  #view-home .home-menu > .home-notes{grid-column:2; grid-row:4; flex-direction:column; flex-wrap:nowrap; margin:0; padding:8px;}
+  #view-home .home-notes > .home-note:nth-child(n), #view-home .home-notes > .home-note-wrap{flex:none; width:100%;}
+  #view-home .home-notes .home-note, #view-home .home-notes .home-note-wrap .home-note{flex-direction:column; align-items:flex-start; gap:0; min-height:48px; padding:6px 12px;}
+  #view-home .home-notes .home-note small{position:static; width:auto; height:auto; clip-path:none; overflow:hidden; text-overflow:ellipsis; max-width:100%; font-size:12px;}
+  #view-home .home-notes .home-note .home-badge{position:absolute; top:-6px; right:-6px;}
+  #view-home .home-menu-title{margin-bottom:4px;}
+  body[data-tab="codex"] .content-wrap{max-width:min(1330px, 100%);}
+  #codexBody:has(> .nav2-rail){display:grid; grid-template-columns:minmax(196px, 236px) minmax(0, 1fr); column-gap:18px; align-items:start;}
+  #codexBody:has(> .nav2-rail) > *{grid-column:2;}
+  #codexBody > .nav2-rail{grid-column:1; grid-row:1 / span 9; position:sticky; top:8px; display:flex; flex-direction:column; gap:10px;}
+  #codexBody > .nav2-rail #codexToolbar{flex-direction:column; align-items:stretch; flex-wrap:nowrap; margin:0;}
+  #codexBody > .nav2-rail #codexToolbar > *{flex:none; width:100%; min-width:0; box-sizing:border-box;}
+  #codexBody > .nav2-rail #codexToolbar > .u4-switch{width:auto;}
+  #codexBody > .nav2-rail .ux-cx-kinds{flex-wrap:wrap; margin:0;}
+}
+@media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);} }
+body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 24px);}
+/* 8. Settings on a phone: a bottom sheet */
+@media (max-width:560px){
+  .topbar #settingsPanel{position:fixed !important; top:auto !important; bottom:0; left:0 !important; right:0 !important; width:auto !important; max-height:78dvh; overflow-y:auto; border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom, 0px)) !important; z-index:1200; box-shadow:0 -10px 30px rgba(0,0,0,.35);}
+}
+/* 9. the fight on an iPad in portrait: a bigger field and the hand on its own row (the Pass button no longer runs off the edge) */
+@media (min-width:561px) and (max-width:1199px) and (orientation:portrait){
+  #appWrap.in-match:not(.mb2-raid) .battlefield{--mc-k:1.6;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:wrap; justify-content:center; row-gap:10px;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:9; flex:1 0 100%; justify-content:center; --match-card-h:clamp(110px, (100vw - 140px) / 4.3, 200px); --match-card-w:calc(var(--match-card-h) * .8);}
+}
+/* NAV2:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
@@ -61613,7 +61730,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '9b244aaded76', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
+const BUILD_ID = 'bd181ea1942a', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -65798,7 +65915,7 @@ function renderCodex(){
   if(codexSubTab==='txns' && adminModeEnabled){ renderTxnsTab(body); return; }
   const defs = getCardDefs();
   const archetypes = [...new Set(Object.values(defs).flatMap(d=>archetypesOf(d)))].sort();
-  body.innerHTML = `
+  body.innerHTML = `<div class="nav2-rail">${'' /* 2026-12-01 (package NAV2): the filters are a rail beside the grid from 561 px */}
     <div class="codex-toolbar ${codexFiltersOpen?'filters-open':''}" id="codexToolbar">
       <input data-text-filter autocomplete="off" id="cxSearch" type="text" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">
       <button type="button" class="btn small cx-filters-toggle" id="cxFiltersToggle" aria-expanded="${codexFiltersOpen}" aria-controls="codexToolbar">⚙️ Filters${(()=>{ const n = codexFilterCount(); return n ? ` <b class="cx-fcount">${n}</b>` : ''; })()}</button>
@@ -65829,7 +65946,7 @@ function renderCodex(){
       </select>
       ${devModeEnabled ? `<label class="cx-test-toggle u4-switch ${codexFilter.showTest ? 'is-on' : ''}" title="Show only test cards. They are hidden from the Codex by default."><input type="checkbox" role="switch" id="cxShowTest" ${codexFilter.showTest?'checked':''}> 🧪 Test cards</label>` : ''}
     </div>
-    ${codexKindRowHTML() /* 2026-10-19 (package UX): card types + the Base level / My best toggle */}
+    ${codexKindRowHTML() /* 2026-10-19 (package UX): card types + the Base level / My best toggle */}</div>
     <div class="cx-skill-active" id="cxSkillActive" hidden></div>
     <span id="codexResultCount"></span>
     <div class="${codexViewMode==='album' ? 'al-host' : 'grid-view'} ${codexViewMode==='full'?'full-art':''}" id="codexGrid"></div>
@@ -86883,7 +87000,7 @@ function startTipTicker(el, tips){
 }
 // 2026-11-16 (package UX4): the bottom map tab strip scrolls sideways; a fade on the edge that still has tabs hints at it
 function syncSubtabsFade(t){ if(!t) return; const f = ()=>{ const max = t.scrollWidth - t.clientWidth; t.classList.toggle('fade-r', max > 2 && t.scrollLeft < max - 2); t.classList.toggle('fade-l', max > 2 && t.scrollLeft > 2); };
-  if(!t._fadeWired){ t._fadeWired = true; t.addEventListener('scroll', f, {passive: true}); window.addEventListener('resize', f); } requestAnimationFrame(()=> requestAnimationFrame(f)); }
+  if(!t._fadeWired){ t._fadeWired = true; t.addEventListener('scroll', f, {passive: true}); } requestAnimationFrame(()=> requestAnimationFrame(f)); } // 2026-12-01 (package NAV2): one window resize listener (nav2Sync), not one per row drawn
 function placePlayFullHud(){
   const wrap = document.getElementById('appWrap'), view = document.getElementById('view-play'); if(!wrap || !view) return;
   wrap.classList.add('cq-hud');
@@ -119281,8 +119398,8 @@ function refreshPageBar(tab){
   let sc = nav1InCamp(tab) ? PAGE_SHORTCUTS.filter(x=>{ try{ return x.open(); }catch(e){ return false; } }) : []; // 2026-11-17 (package NAV1): the Camp's pages only
   let lead = FEATURE ? backBtnHTML('pageBackBtn', back) : '';
   if(PLAY){ const ps = playSlotItems(); lead = ps.back; sc = ps.items.map(x=> Object.assign({key:x.id, here:()=>false}, x)); }
-  bar.classList.toggle('has-many', !PLAY && sc.length > 2); // a phone wraps a page's own buttons to a second row; on the map the slot scrolls inside the one row
-  bar.innerHTML = `${lead}${sc.length > (PLAY ? 0 : 1) ? `<nav class="pb-shortcuts" aria-label="${escapeAttr(_t('Camp'))}">${sc.map(x=> `<button type="button" class="pb-sc ${x.here(tab) ? 'is-here' : ''}" ${PLAY ? `id="${x.key}"` : `data-pbsc="${x.key}"`} ${x.attr || ''} title="${escapeAttr(x.name)}" aria-label="${escapeAttr(x.name)}" ${x.here(tab) ? 'aria-current="page"' : ''}><span aria-hidden="true">${x.icon}</span><b>${escapeHtml(x.label || x.name)}</b></button>`).join('')}</nav>` : ''}`;
+  const many = sc.length > (PLAY ? 0 : 1); bar.classList.toggle('has-many', many); bar.classList.toggle('is-play', PLAY); // 2026-12-01 (package NAV2): under 900 px a page's own buttons are their own labelled row
+  bar.innerHTML = `${lead}<b class="pb-title" id="pbTitle"></b>${sc.length > (PLAY ? 0 : 1) ? `<nav class="pb-shortcuts" aria-label="${escapeAttr(_t('Camp'))}">${sc.map(x=> `<button type="button" class="pb-sc ${x.here(tab) ? 'is-here' : ''}" ${PLAY ? `id="${x.key}"` : `data-pbsc="${x.key}"`} ${x.attr || ''} title="${escapeAttr(x.name)}" aria-label="${escapeAttr(x.name)}" ${x.here(tab) ? 'aria-current="page"' : ''}><span aria-hidden="true">${x.icon}</span><b>${escapeHtml(x.label || x.name)}</b></button>`).join('')}</nav>` : ''}`;
   bar.querySelectorAll('[data-pbsc]').forEach(b=> b.onclick = ()=>{ const x = PAGE_SHORTCUTS.find(y=> y.key === b.dataset.pbsc); if(x && !x.here(tab)) x.go(); });
   const bb = bar.querySelector('#pageBackBtn'); if(bb) bb.onclick = ()=>{ if(pageBackOverride){ pageBackOverride(); return; } const c2 = pageCameFrom; pageCameFrom = null; if(c2 && c2.tab === 'play'){ if(c2.sub) playSubTab = c2.sub; if(c2.map) conquestSelectedMap = c2.map; } if(c2 && c2.forge) codexSubTab = 'forge'; switchTab(c2 && c2.tab !== tab ? c2.tab : 'home'); };
   if(PLAY){
@@ -119293,7 +119410,15 @@ function refreshPageBar(tab){
     on('forgeNavBtnPlay', ()=>{ exitConquestImmersive(); codexSubTab = 'forge'; switchTab('codex'); }); // 2026-10-19 (package U4)
     on('trailNavBtnPlay', ()=>{ exitConquestImmersive(); switchTab('trail'); }); try{ res4TrailRefreshBadges(); }catch(e){} // 2026-10-26 (package RES4)
   }
+  nav2Sync();
 }
+// 2026-12-01 (package NAV2): after a draw, every sub-nav row gets its edge fade (syncSubtabsFade) and the bar's phone title is the page's sign
+const NAV2_SUBNAVS = '.page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs';
+function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
+  const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); if(!t) return;
+  const s = v && (v.dataset.sign ? v : v.querySelector('[data-sign]')); t.textContent = s ? s.dataset.sign.replace(/^\S+\s+/, '') : ''; }); }
+document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
 function shopBackHTML(){ return ''; } // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the one back (the Shop's text button is gone)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.

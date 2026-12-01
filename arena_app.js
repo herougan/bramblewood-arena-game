@@ -8511,7 +8511,7 @@ function renderCodex(){
   if(codexSubTab==='txns' && adminModeEnabled){ renderTxnsTab(body); return; }
   const defs = getCardDefs();
   const archetypes = [...new Set(Object.values(defs).flatMap(d=>archetypesOf(d)))].sort();
-  body.innerHTML = `
+  body.innerHTML = `<div class="nav2-rail">${'' /* 2026-12-01 (package NAV2): the filters are a rail beside the grid from 561 px */}
     <div class="codex-toolbar ${codexFiltersOpen?'filters-open':''}" id="codexToolbar">
       <input data-text-filter autocomplete="off" id="cxSearch" type="text" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">
       <button type="button" class="btn small cx-filters-toggle" id="cxFiltersToggle" aria-expanded="${codexFiltersOpen}" aria-controls="codexToolbar">⚙️ Filters${(()=>{ const n = codexFilterCount(); return n ? ` <b class="cx-fcount">${n}</b>` : ''; })()}</button>
@@ -8542,7 +8542,7 @@ function renderCodex(){
       </select>
       ${devModeEnabled ? `<label class="cx-test-toggle u4-switch ${codexFilter.showTest ? 'is-on' : ''}" title="Show only test cards. They are hidden from the Codex by default."><input type="checkbox" role="switch" id="cxShowTest" ${codexFilter.showTest?'checked':''}> 🧪 Test cards</label>` : ''}
     </div>
-    ${codexKindRowHTML() /* 2026-10-19 (package UX): card types + the Base level / My best toggle */}
+    ${codexKindRowHTML() /* 2026-10-19 (package UX): card types + the Base level / My best toggle */}</div>
     <div class="cx-skill-active" id="cxSkillActive" hidden></div>
     <span id="codexResultCount"></span>
     <div class="${codexViewMode==='album' ? 'al-host' : 'grid-view'} ${codexViewMode==='full'?'full-art':''}" id="codexGrid"></div>
@@ -29596,7 +29596,7 @@ function startTipTicker(el, tips){
 }
 // 2026-11-16 (package UX4): the bottom map tab strip scrolls sideways; a fade on the edge that still has tabs hints at it
 function syncSubtabsFade(t){ if(!t) return; const f = ()=>{ const max = t.scrollWidth - t.clientWidth; t.classList.toggle('fade-r', max > 2 && t.scrollLeft < max - 2); t.classList.toggle('fade-l', max > 2 && t.scrollLeft > 2); };
-  if(!t._fadeWired){ t._fadeWired = true; t.addEventListener('scroll', f, {passive: true}); window.addEventListener('resize', f); } requestAnimationFrame(()=> requestAnimationFrame(f)); }
+  if(!t._fadeWired){ t._fadeWired = true; t.addEventListener('scroll', f, {passive: true}); } requestAnimationFrame(()=> requestAnimationFrame(f)); } // 2026-12-01 (package NAV2): one window resize listener (nav2Sync), not one per row drawn
 function placePlayFullHud(){
   const wrap = document.getElementById('appWrap'), view = document.getElementById('view-play'); if(!wrap || !view) return;
   wrap.classList.add('cq-hud');
@@ -61994,8 +61994,8 @@ function refreshPageBar(tab){
   let sc = nav1InCamp(tab) ? PAGE_SHORTCUTS.filter(x=>{ try{ return x.open(); }catch(e){ return false; } }) : []; // 2026-11-17 (package NAV1): the Camp's pages only
   let lead = FEATURE ? backBtnHTML('pageBackBtn', back) : '';
   if(PLAY){ const ps = playSlotItems(); lead = ps.back; sc = ps.items.map(x=> Object.assign({key:x.id, here:()=>false}, x)); }
-  bar.classList.toggle('has-many', !PLAY && sc.length > 2); // a phone wraps a page's own buttons to a second row; on the map the slot scrolls inside the one row
-  bar.innerHTML = `${lead}${sc.length > (PLAY ? 0 : 1) ? `<nav class="pb-shortcuts" aria-label="${escapeAttr(_t('Camp'))}">${sc.map(x=> `<button type="button" class="pb-sc ${x.here(tab) ? 'is-here' : ''}" ${PLAY ? `id="${x.key}"` : `data-pbsc="${x.key}"`} ${x.attr || ''} title="${escapeAttr(x.name)}" aria-label="${escapeAttr(x.name)}" ${x.here(tab) ? 'aria-current="page"' : ''}><span aria-hidden="true">${x.icon}</span><b>${escapeHtml(x.label || x.name)}</b></button>`).join('')}</nav>` : ''}`;
+  const many = sc.length > (PLAY ? 0 : 1); bar.classList.toggle('has-many', many); bar.classList.toggle('is-play', PLAY); // 2026-12-01 (package NAV2): under 900 px a page's own buttons are their own labelled row
+  bar.innerHTML = `${lead}<b class="pb-title" id="pbTitle"></b>${sc.length > (PLAY ? 0 : 1) ? `<nav class="pb-shortcuts" aria-label="${escapeAttr(_t('Camp'))}">${sc.map(x=> `<button type="button" class="pb-sc ${x.here(tab) ? 'is-here' : ''}" ${PLAY ? `id="${x.key}"` : `data-pbsc="${x.key}"`} ${x.attr || ''} title="${escapeAttr(x.name)}" aria-label="${escapeAttr(x.name)}" ${x.here(tab) ? 'aria-current="page"' : ''}><span aria-hidden="true">${x.icon}</span><b>${escapeHtml(x.label || x.name)}</b></button>`).join('')}</nav>` : ''}`;
   bar.querySelectorAll('[data-pbsc]').forEach(b=> b.onclick = ()=>{ const x = PAGE_SHORTCUTS.find(y=> y.key === b.dataset.pbsc); if(x && !x.here(tab)) x.go(); });
   const bb = bar.querySelector('#pageBackBtn'); if(bb) bb.onclick = ()=>{ if(pageBackOverride){ pageBackOverride(); return; } const c2 = pageCameFrom; pageCameFrom = null; if(c2 && c2.tab === 'play'){ if(c2.sub) playSubTab = c2.sub; if(c2.map) conquestSelectedMap = c2.map; } if(c2 && c2.forge) codexSubTab = 'forge'; switchTab(c2 && c2.tab !== tab ? c2.tab : 'home'); };
   if(PLAY){
@@ -62006,7 +62006,15 @@ function refreshPageBar(tab){
     on('forgeNavBtnPlay', ()=>{ exitConquestImmersive(); codexSubTab = 'forge'; switchTab('codex'); }); // 2026-10-19 (package U4)
     on('trailNavBtnPlay', ()=>{ exitConquestImmersive(); switchTab('trail'); }); try{ res4TrailRefreshBadges(); }catch(e){} // 2026-10-26 (package RES4)
   }
+  nav2Sync();
 }
+// 2026-12-01 (package NAV2): after a draw, every sub-nav row gets its edge fade (syncSubtabsFade) and the bar's phone title is the page's sign
+const NAV2_SUBNAVS = '.page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs';
+function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
+  const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); if(!t) return;
+  const s = v && (v.dataset.sign ? v : v.querySelector('[data-sign]')); t.textContent = s ? s.dataset.sign.replace(/^\S+\s+/, '') : ''; }); }
+document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
+try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
 function shopBackHTML(){ return ''; } // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the one back (the Shop's text button is gone)
 // The market around the cart (2026-10-17, user: "Shop: Can we make it more fun by having some background doodads or doors n the
 // background"): two layers, both drawn in CSS (plus two NPC sprites), aria-hidden and click-through.
