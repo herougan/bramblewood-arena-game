@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-01 Package MAPORDER1-F step 2 (road re-tune of Maps 0-20; data ready, apply pending)
+- **Road decks:** 4 rounds of pool swaps (leaders, first-clear cards, size kept) plus one level fix (20-9 The Quicksand Queen back on the road curve, Lv 5). The road measure post1201f (400 games a fight) goes from 38 to 100 in band, 51 to 111 within 10 and 72 to 23 beyond 20, out of 151. Waiting on `node tools/skirmish_pass.js apply --fixes=road-retune-2026-12-01` and a rebuild (arena_app.js was held by NAV2). `skirmish_pass apply` can now set or clear an Enemy level and writes a dated note. Report: `docs/balance/road-retune-2026-12-01.md`.
+
 ## 2026-12-01 Package UIFX1 (ART19 wiring, ANIM2, TEXTFX1; UI only)
 - **Area sprites (ART19):** the conquest map shows the painted tiles (`art/areas/*.png`, lazy, accent rim) for the Arena, Nest, Forge, Flea Market, Raid Banner and group dungeons; daily-dungeon entrances wear the Daily tile, Smugglers' Grotto the side-map gate. The Codex keeps its emoji (CODEX3); the Smith has no spot yet. A failed picture falls back to the emoji.
 - **Battle floor + board frame:** every Maps 0-40 fight stands on `art/battlefields/<map>.png` (Maps 0-19 pick shot 1 or 2 per fight, from the clock, not the fight's random draws) in place of the scene; a 9-slice board frame per material from the art19 table (24 materials, the Arena metal; Rimefire's ash not drawn, plain edge). Frostfen / Deep Jungle backgrounds wait: those maps are not built.

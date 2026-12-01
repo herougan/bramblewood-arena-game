@@ -626,12 +626,17 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     out[m.id + ':' + n.key] = {deck: n.deck, shieldOverride: n.shieldOverride, hqHp: n.hqHp, hp: sc.hp, shield: sc.shield}; } }
   fs.writeFileSync(path.join(OUTDIR, opt('out', 'road-curve-nodes-after') + '.json'), JSON.stringify(out) + '\n'); console.log(Object.keys(out).length, 'fights');
 } else if(CMD === 'apply'){
-  const fixes = readJsonl(path.join(OUTDIR, opt('fixes', 'skirmish-pass-fixes') + '.jsonl')).filter(x=> x.apply !== false && (x.deck || x.shieldOverride != null || x.hqHp != null));
+  // 2026-12-01 (MAPORDER1-F): a fix may also set or clear the fight's Enemy level (enemyLevel: a number, or null = back to the road curve) and carry
+  // a note, written as a dated comment after the deck (the deck it replaced is added to it)
+  const fixes = readJsonl(path.join(OUTDIR, opt('fixes', 'skirmish-pass-fixes') + '.jsonl')).filter(x=> x.apply !== false && (x.deck || x.shieldOverride != null || x.hqHp != null || x.enemyLevel !== undefined));
   let s = fs.readFileSync(APP, 'utf8'), n = 0;
   for(const x of fixes){
     const re = new RegExp(`(\\{ ?key:\\s*['"]${x.key.replace(/[-]/g, '\\-')}['"],[^\\n]*)`); const mm = s.match(re); if(!mm){ console.log('not found', x.key); continue; }
     let line = mm[1];
-    if(x.deck) line = line.replace(/deck:\{[^}]*\}/, 'deck:' + JSON.stringify(x.deck));
+    const was = (line.match(/deck:(\{[^}]*\})/) || [])[1];
+    if(x.deck) line = line.replace(/deck:\{[^}]*\}/, ()=> 'deck:' + JSON.stringify(x.deck) + (x.note ? ` /* ${x.note.replace(/\*\//g, '')}${was ? '; deck (was ' + was + ')' : ''} */` : ''));
+    if(x.enemyLevel !== undefined){ line = line.replace(/enemyLevel:[\d.]+, ?/, ''); if(x.enemyLevel != null) line = line.replace(/kind:/, `enemyLevel:${x.enemyLevel}, kind:`);
+      if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); }
     if(x.hqHp != null) line = /hqHp:\d+/.test(line) ? line.replace(/hqHp:\d+/, 'hqHp:' + x.hqHp) : line.replace(/deck:/, `hqHp:${x.hqHp}, deck:`);
     if(x.shieldOverride != null) line = /shieldOverride:\d+/.test(line) ? line.replace(/shieldOverride:\d+/, 'shieldOverride:' + x.shieldOverride) : line.replace(/deck:/, `shieldOverride:${x.shieldOverride}, deck:`);
     s = s.replace(mm[1], line); n++;
