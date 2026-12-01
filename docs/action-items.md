@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-02 00:25 Owner: profile card and cosmetic rewards (in this release)
+Verbatim: "Profile card personalisation: Besides avatar, title, name effect, banner, border - what else? Decor 1, Decor 2, Pet 1, Decor 3? Spread the rewards throughout. These packs cannot be bought, but earned from achievements or by playing. Skirmishes sometimes drop them (super rare, <1%), but the most common way is progress. You get like 1 guaranteed cosmetic per 3 maps from a pool. So far, we won't have a way to buy these cosmetics or have utility - like grind them down etc. Other personalisation unlocks: Number of badges you can show, allow you to show collection level, feature to add: show damage done, damage taken etc. Include this in the release."
+- [ ] PERSONAL2 (in this release): profile card slots: avatar, title, name effect, banner, border, Decor 1, Decor 2, Decor 3, Pet 1; cosmetic packs earned only (achievements, play); 1 guaranteed cosmetic per 3 maps from a pool (the main source); skirmish drops under 1%; no buying, no dismantling or other utility; unlocks over progress: more badge slots, showing collection level, showing stats (damage done, damage taken, ...); the Wardrobe screen and inventory (PERSONAL1's data model).
+
 ## 12-01 23:13 Owner: personalisation user story
 Verbatim: "Personalisation: A whole big user story. 1) Establish what can be personalised. 2) Add items for each. Including high rarities. From Map-20, only up to Super Rare at max. Usually rare is the highest. Map 20-40, maybe abit higher, at unique."
 - [ ] PERSONAL1: what can be personalised; cosmetic items for each, with rarities: Maps 0-20 up to Super Rare at most (Rare usually the top), Maps 21-40 up to Unique. Design first (docs/design/personal1-2026-12-02.md), then build.
