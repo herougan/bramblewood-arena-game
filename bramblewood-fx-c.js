@@ -238,6 +238,7 @@ const STATUS_END = {
   irradiation: {mode:'glow', c:'rgba(110,255,90,.5)', c2:'#7dff5a', label:'☢ clean', chip:'#2f7d1f'},                         // uranium green
   smoke:       {mode:'smoke', c:'rgba(200,200,205,.6)', c2:'#d8d8de', label:'🌫 clears', chip:'#5d6168'},
   scar:        {mode:'scar', c:'rgba(255,240,230,.6)', c2:'#ffe6d6', label:'🗡 healed', chip:'#7a5b4c'},
+  wound:       {mode:'scar', c:'rgba(255,225,225,.55)', c2:'#ffd6d6', label:'🩹 heals again', chip:'#8a3b3b'},                 // Wound (MAPORDER1-E): Scar's look
   petrified:   {mode:'shell', c:'rgba(160,155,145,.6)', c2:'#c9c3b6', stone:true, label:'🗿 free', chip:'#6b665c', sound:'knockOut'},
 };
 M.STATUS_END = STATUS_END;

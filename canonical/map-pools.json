@@ -110,7 +110,9 @@
   "2026-12-01 MAPORDER1-D SKILLVAR1-3 me special: the-contradiction -> giant-tube-worm (no magical creatures on Maps 0-40, owner 12-01 00:18)",
   "2026-12-01 MAPORDER1-D SKILLVAR1-3 mx: salamander-pyromancer -> komodo-warlord",
   "2026-12-01 MAPORDER1-D PACKS2 m5 SPECIAL +tallgrass-serval (map-only)",
-  "2026-12-01 MAPORDER1-D PACKS2 m10 SPECIAL +sparrow-chick (map-only)"
+  "2026-12-01 MAPORDER1-D PACKS2 m10 SPECIAL +sparrow-chick (map-only)",
+  "2026-12-01 MAPORDER1-E NEWCARDS3 m6 SPECIAL +wolfsbane-harrier (map-only; wound built)",
+  "2026-12-01 MAPORDER1-E NEWCARDS3 mlb SPECIAL +naked-mole-rat-digger (map-only; excavate built)"
  ],
  "maps": {
   "m1": {
@@ -237,7 +239,7 @@
   "m6": {
    "cards": ["ringed-seal", "snow-ermine", "arctic-tern", "ice-petrel", "beluga", "polar-bear", "walrus-icebreaker", "woodland-caribou", "cone-cutter-squirrel", "snowshoe-hare", "border-collie", "warhorse-charger", "elderhorn-monarch", "cataphract-destrier", "briarback-hedgehog", "pinecone-sapper"],
    "submaps": {},
-   "special": ["harbor-seal", "wolfsbane-alpha"]
+   "special": ["harbor-seal", "wolfsbane-alpha", "wolfsbane-harrier"]
   },
   "mi": {
    "cards": ["glacier-yak", "lemming-swarm", "arc-bat", "arctic-fox-raider", "badger-berserker", "greenland-shark", "ur-elk", "beluga", "limpet-clinger", "dormouse", "cormorant", "pincushion-urchin", "rock-pool-starfish", "shoal-shark", "giant-clam", "moon-jelly", "riptide-eel", "snow-ermine", "ringed-seal"],
@@ -301,7 +303,7 @@
   "mlb": {
    "cards": ["baby-bat", "badger-sapper", "trash-panda-trickster", "oilbird", "ore-smelter-mole", "vampire-bat-nurse", "basalt-boar", "grindstone-boar", "honey-badger-fury", "magma-titan"],
    "submaps": {},
-   "special": []
+   "special": ["naked-mole-rat-digger"]
   },
   "mjd": {
    "cards": ["blind-cave-fish", "cave-centipede", "cave-cricket", "cave-pseudoscorpion", "cave-swiftlet", "orca-vanguard", "mantis-shrimp", "reef-shark", "riptide-eel", "coral-current-eel", "giant-clam", "sea-turtle-elder", "dolphin-knight", "crown-of-thorns-star", "electric-ray", "horseshoe-crab", "pincushion-urchin", "old-sturgeon"],

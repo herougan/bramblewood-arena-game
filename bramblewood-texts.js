@@ -3997,7 +3997,20 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.up1-code-taken": "That code is already taken. Pick another.",
   "ui.up1-show-code": "Show code",
   "ui.up1-hide-code": "Hide code",
-  "ui.onboard3-pitch": "🃏 Pitch"
+  "ui.onboard3-pitch": "🃏 Pitch",
+  "ui.skn-wound": "Wound",
+  "ui.sk-wound": "Its hits stop healing for {n} round{s}.",
+  "ui.sk-wound-codex": "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.",
+  "ui.skn-crack": "Crack",
+  "ui.sk-crack": "Its hits and shots strip up to {n} Shield first.",
+  "ui.sk-crack-codex": "Only Shield: Armor stays. Not on ticks.",
+  "ui.skn-excavate": "Excavate",
+  "ui.sk-excavate": "When played, {n} graveyard creatures return as Fossils.",
+  "ui.sk-excavate-codex": "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.",
+  "ui.fossil-name": "{name} Fossil",
+  "ui.m1e-ls-wound": "can’t be healed for {n} more round{s}.",
+  "ui.m1e-log-wound": "{a} wounds {t}: no healing for {n} round{s} 🩹",
+  "ui.m1e-log-crack": "💠 {a} cracks {t}’s Shield: −{n}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -582,6 +582,7 @@
    }
   ],
   "animalGroups": [
+   "Arctic wolf",
    "algae",
    "ant",
    "antelope",
@@ -667,6 +668,7 @@
    "moth",
    "mouse",
    "mushroom",
+   "naked mole-rat",
    "nautilus",
    "nightjar",
    "octopus",
@@ -1110,15 +1112,15 @@
   }
  ],
  "counts": {
-  "units": 883,
-  "live": 879,
+  "units": 885,
+  "live": 881,
   "pool": 4,
   "proposed": 138,
   "manual": 23,
   "existingVariants": 39,
   "biomeFrom": {
    "type": 565,
-   "home map": 134,
+   "home map": 136,
    "fallback": 94,
    "fights": 31,
    "name": 27,
@@ -1139,9 +1141,9 @@
    "maze-briar": 15,
    "volcanic-ash": 69,
    "coast": 34,
-   "caves": 53,
+   "caves": 54,
    "swamp": 68,
-   "tundra-ice": 38,
+   "tundra-ice": 39,
    "long-grass": 12,
    "cliffs": 38,
    "savanna": 31,
@@ -1149,7 +1151,7 @@
    "pale-desert": 3
   },
   "family": {
-   "mammal": 344,
+   "mammal": 346,
    "bird": 158,
    "insect": 86,
    "arachnid": 17,
@@ -1171,7 +1173,7 @@
   },
   "faction": {
    "otters": 34,
-   "beasts": 149,
+   "beasts": 150,
    "wild": 444,
    "hives": 22,
    "dogs-cats": 13,
@@ -1179,7 +1181,7 @@
    "supporting-folk": 80,
    "road-folk": 18,
    "ecclesia": 14,
-   "hollow-kin": 15,
+   "hollow-kin": 16,
    "tidefolk": 7,
    "great-beasts": 10,
    "hummingbirds": 32,
@@ -1343,7 +1345,9 @@
    "tarsier": 1,
    "bushmaster": 1,
    "serval": 1,
-   "bug": 1
+   "bug": 1,
+   "Arctic wolf": 1,
+   "naked mole-rat": 1
   },
   "subtype": {
    "structure": 16,
@@ -1430,14 +1434,14 @@
    "animalGroup": "owl",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "small",
    "stage": 3,
    "firstMap": 12,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 9,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -1501,6 +1505,14 @@
     [
      "tide",
      2
+    ],
+    [
+     "guardian",
+     null
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -1648,7 +1660,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onDeath→poison 1"
     ]
    ],
    "types": [
@@ -1703,6 +1719,10 @@
     [
      "daunt",
      2
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -2127,12 +2147,16 @@
      null
     ],
     [
+     "nocturnal",
+     null
+    ],
+    [
      "arrow",
      1
     ],
     [
-     "nocturnal",
-     null
+     "dogfighter",
+     1
     ]
    ],
    "types": [
@@ -2187,6 +2211,14 @@
     ],
     [
      "nocturnal",
+     1
+    ],
+    [
+     "ambush",
+     1
+    ],
+    [
+     "expose",
      1
     ]
    ],
@@ -2343,11 +2375,20 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 15,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "guardian",
+     null
+    ],
+    [
+     "overwhelm",
+     null
+    ]
+   ],
    "types": [
     "Dog",
     "Canid"
@@ -2486,8 +2527,12 @@
    },
    "skills": [
     [
-     "twinStrike",
+     "loneWolf",
      null
+    ],
+    [
+     "ambush",
+     5
     ]
    ],
    "types": [
@@ -2579,6 +2624,10 @@
     [
      "siege",
      1
+    ],
+    [
+     "snipe",
+     1
     ]
    ],
    "types": [
@@ -2630,6 +2679,10 @@
     [
      "sweep",
      2
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -2674,6 +2727,10 @@
    "skills": [
     [
      "poison",
+     1
+    ],
+    [
+     "trap",
      1
     ]
    ],
@@ -2803,11 +2860,16 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 16,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "overwhelm",
+     null
+    ]
+   ],
    "types": [
     "Worm",
     "Dragon"
@@ -2965,16 +3027,16 @@
    },
    "skills": [
     [
-     "offspring",
-     1
-    ],
-    [
      "flying",
      null
     ],
     [
-     "throng",
-     10
+     "swarm",
+     null
+    ],
+    [
+     "carrion",
+     2
     ]
    ],
    "types": [
@@ -3026,7 +3088,11 @@
      null
     ],
     [
-     "harbinger",
+     "poison",
+     1
+    ],
+    [
+     "poisonBarbs",
      1
     ]
    ],
@@ -3171,6 +3237,10 @@
     [
      "bloomCopy",
      "when [\"wet\",\"sunny\"], mode and, lumber 1"
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -3680,8 +3750,12 @@
      null
     ],
     [
-     "daunt",
-     "v 1, lasts lasting"
+     "bleed",
+     1
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -3734,7 +3808,11 @@
    "skills": [
     [
      "thorns",
-     2
+     1
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -3944,11 +4022,16 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 16,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "trigger",
+     "onAttacked→buff"
+    ]
+   ],
    "types": [
     "Badger",
     "Mustelid"
@@ -4161,8 +4244,12 @@
    },
    "skills": [
     [
-     "throng",
-     10
+     "pack",
+     1
+    ],
+    [
+     "kinRally",
+     1
     ]
    ],
    "types": [
@@ -4208,6 +4295,10 @@
     [
      "sweep",
      3
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -4255,6 +4346,14 @@
     [
      "tide",
      null
+    ],
+    [
+     "guardian",
+     null
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -4352,12 +4451,16 @@
      null
     ],
     [
+     "diurnal",
+     null
+    ],
+    [
      "pounce",
      2
     ],
     [
-     "diurnal",
-     null
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -4513,6 +4616,10 @@
     [
      "sweep",
      2
+    ],
+    [
+     "trigger",
+     "onKill→buff"
     ]
    ],
    "types": [
@@ -4666,6 +4773,10 @@
     [
      "armor",
      1
+    ],
+    [
+     "trigger",
+     "onAttacked→buff"
     ]
    ],
    "types": [
@@ -4766,7 +4877,11 @@
     ],
     [
      "pounce",
-     3
+     1
+    ],
+    [
+     "bulwark",
+     1
     ]
    ],
    "types": [
@@ -4966,11 +5081,20 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 14,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "guardian",
+     null
+    ],
+    [
+     "overwhelm",
+     null
+    ]
+   ],
    "types": [
     "Bear",
     "Ursid"
@@ -5260,6 +5384,10 @@
     [
      "sweep",
      2
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -5360,7 +5488,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -5408,6 +5540,10 @@
     [
      "sweep",
      3
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -5450,11 +5586,20 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 10,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "guardian",
+     null
+    ],
+    [
+     "pierce",
+     1
+    ]
+   ],
    "types": [
     "Beaver",
     "Rodent"
@@ -5596,8 +5741,12 @@
    },
    "skills": [
     [
-     "rampart",
+     "guardian",
      null
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -5649,8 +5798,8 @@
    },
    "skills": [
     [
-     "ambush",
-     2
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -5698,7 +5847,11 @@
    "skills": [
     [
      "ambush",
-     3
+     1
+    ],
+    [
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -5788,18 +5941,14 @@
    "body": {
     "cost": 3,
     "wait": 3,
-    "attack": 8,
-    "health": 24,
+    "attack": 6,
+    "health": 20,
     "dmg": "poison",
     "resist": [
      "poison"
     ]
    },
    "skills": [
-    [
-     "guardian",
-     null
-    ],
     [
      "immunity",
      null
@@ -5858,6 +6007,14 @@
     [
      "nocturnal",
      1
+    ],
+    [
+     "sap",
+     null
+    ],
+    [
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -5915,6 +6072,14 @@
     [
      "keenSense",
      "sees dark"
+    ],
+    [
+     "expose",
+     1
+    ],
+    [
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -6072,8 +6237,8 @@
    },
    "skills": [
     [
-     "pickpocket",
-     1
+     "plunder",
+     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -6171,6 +6336,10 @@
     [
      "forestry",
      1
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -6223,11 +6392,16 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 9,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "overwhelm",
+     null
+    ]
+   ],
    "types": [
     "Horse",
     "Equid"
@@ -6307,15 +6481,15 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 4,
-    "health": 18,
+    "attack": 3,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "overwhelm",
-     null
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -6367,6 +6541,10 @@
     [
      "pounce",
      6
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -6422,6 +6600,10 @@
     ],
     [
      "intimidate",
+     1
+    ],
+    [
+     "pierce",
      1
     ]
    ],
@@ -6524,8 +6706,12 @@
    },
    "skills": [
     [
-     "regen",
-     3
+     "guardian",
+     null
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -6607,14 +6793,14 @@
    "animalGroup": "rabbit",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "medium",
+   "size": "small",
    "stage": 1,
    "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 0,
     "attack": 1,
-    "health": 14,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -6622,6 +6808,10 @@
     [
      "trigger",
      "onSpawn→drawCard"
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -6664,12 +6854,17 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 5,
-    "health": 16,
+    "attack": 4,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "overwhelm",
+     null
+    ]
+   ],
    "types": [
     "Rabbit",
     "Lagomorph"
@@ -6826,6 +7021,14 @@
     [
      "flying",
      null
+    ],
+    [
+     "foraging",
+     1
+    ],
+    [
+     "trigger",
+     "onHealed→gain 1"
     ]
    ],
    "types": [
@@ -6877,6 +7080,10 @@
     [
      "pounce",
      1
+    ],
+    [
+     "trigger",
+     "onKill→gain 1"
     ]
    ],
    "types": [
@@ -6986,7 +7193,11 @@
    "skills": [
     [
      "poison",
-     2
+     1
+    ],
+    [
+     "trap",
+     3
     ]
    ],
    "types": [
@@ -7037,12 +7248,16 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "wave",
      null
     ],
     [
-     "tide",
-     null
+     "pack",
+     1
     ]
    ],
    "types": [
@@ -7300,6 +7515,10 @@
     [
      "pack",
      1
+    ],
+    [
+     "wound",
+     1
     ]
    ],
    "types": [
@@ -7404,12 +7623,12 @@
    },
    "skills": [
     [
-     "arrow",
-     3
-    ],
-    [
      "flying",
      null
+    ],
+    [
+     "arrow",
+     3
     ]
    ],
    "types": [
@@ -7470,6 +7689,10 @@
     [
      "arrow",
      2
+    ],
+    [
+     "dogfighter",
+     1
     ]
    ],
    "types": [
@@ -7913,6 +8136,10 @@
     [
      "boomerang",
      null
+    ],
+    [
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -7959,8 +8186,12 @@
    },
    "skills": [
     [
-     "speed",
-     "kind swift"
+     "stealth",
+     null
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -8013,6 +8244,14 @@
     [
      "diurnal",
      null
+    ],
+    [
+     "delivery",
+     1
+    ],
+    [
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -8065,6 +8304,10 @@
     [
      "poison",
      3
+    ],
+    [
+     "poisonous",
+     1
     ]
    ],
    "types": [
@@ -8112,12 +8355,12 @@
    },
    "skills": [
     [
-     "thorns",
-     2
+     "strangle",
+     1
     ],
     [
-     "trigger",
-     "onSpawn→addWait 2"
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -8168,8 +8411,12 @@
    },
    "skills": [
     [
-     "mighty",
+     "reach",
      null
+    ],
+    [
+     "pounce",
+     3
     ]
    ],
    "types": [
@@ -8220,6 +8467,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "exploit",
+     1
     ]
    ],
    "types": [
@@ -8270,7 +8521,11 @@
    "skills": [
     [
      "carnage",
-     3
+     5
+    ],
+    [
+     "trigger",
+     "onKill→gain 1"
     ]
    ],
    "types": [
@@ -8367,6 +8622,10 @@
     "resist": []
    },
    "skills": [
+    [
+     "guardian",
+     null
+    ],
     [
      "evasive",
      null
@@ -8475,8 +8734,16 @@
    },
    "skills": [
     [
+     "guardian",
+     null
+    ],
+    [
+     "harden",
+     1
+    ],
+    [
      "thorns",
-     2
+     1
     ]
    ],
    "types": [
@@ -8525,6 +8792,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -8627,7 +8898,11 @@
    "skills": [
     [
      "bleed",
-     2
+     1
+    ],
+    [
+     "momentum",
+     null
     ]
    ],
    "types": [
@@ -8729,6 +9004,14 @@
    "skills": [
     [
      "tide",
+     null
+    ],
+    [
+     "pierce",
+     1
+    ],
+    [
+     "overwhelm",
      null
     ]
    ],
@@ -8838,12 +9121,16 @@
    },
    "skills": [
     [
-     "armor",
-     3
-    ],
-    [
      "tide",
      null
+    ],
+    [
+     "armor",
+     1
+    ],
+    [
+     "inspiring",
+     1
     ]
    ],
    "types": [
@@ -8911,6 +9198,10 @@
     [
      "forestry",
      1
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -8962,6 +9253,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "anchor",
+     null
     ]
    ],
    "types": [
@@ -9009,15 +9304,19 @@
    },
    "skills": [
     [
-     "daunt",
-     2
-    ],
-    [
      "flying",
      null
     ],
     [
      "diurnal",
+     1
+    ],
+    [
+     "daunt",
+     1
+    ],
+    [
+     "pounce",
      1
     ]
    ],
@@ -9502,6 +9801,14 @@
     [
      "keenSense",
      "sees dark"
+    ],
+    [
+     "swarm",
+     null
+    ],
+    [
+     "sap",
+     null
     ]
    ],
    "types": [
@@ -9553,6 +9860,14 @@
     [
      "keenSense",
      "sees dark"
+    ],
+    [
+     "evasive",
+     null
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -9718,6 +10033,10 @@
     [
      "mighty",
      null
+    ],
+    [
+     "siege",
+     1
     ]
    ],
    "types": [
@@ -9769,6 +10088,10 @@
     [
      "arrow",
      "v 1, type fire, form bolt"
+    ],
+    [
+     "trigger",
+     "onDeath→damage 1"
     ]
    ],
    "types": [
@@ -9874,7 +10197,11 @@
    "skills": [
     [
      "poison",
-     2
+     1
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -10044,6 +10371,10 @@
     [
      "loneWolf",
      "1/1"
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -10094,7 +10425,11 @@
    "skills": [
     [
      "sweep",
-     2
+     1
+    ],
+    [
+     "sturdy",
+     null
     ]
    ],
    "types": [
@@ -10145,6 +10480,10 @@
     [
      "sturdy",
      null
+    ],
+    [
+     "trigger",
+     "onDeath→damage 1"
     ]
    ],
    "types": [
@@ -10198,6 +10537,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "offspring",
+     1
     ]
    ],
    "types": [
@@ -10245,7 +10588,16 @@
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "momentum",
+     null
+    ],
+    [
+     "ambush",
+     1
+    ]
+   ],
    "types": [
     "Taiga",
     "Wolf",
@@ -10460,7 +10812,11 @@
    "skills": [
     [
      "armor",
-     3
+     1
+    ],
+    [
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -10615,6 +10971,10 @@
     [
      "armor",
      1
+    ],
+    [
+     "trigger",
+     "onDeath→poison 1"
     ]
    ],
    "types": [
@@ -10720,12 +11080,16 @@
    },
    "skills": [
     [
+     "flying",
+     null
+    ],
+    [
      "evasive",
      null
     ],
     [
-     "flying",
-     null
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -10830,6 +11194,10 @@
     [
      "bleed",
      2
+    ],
+    [
+     "wound",
+     1
     ]
    ],
    "types": [
@@ -10882,6 +11250,10 @@
     [
      "durian",
      null
+    ],
+    [
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -11244,16 +11616,12 @@
    },
    "skills": [
     [
-     "armor",
-     1
-    ],
-    [
-     "crabClaws",
-     null
-    ],
-    [
      "tide",
      null
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -11410,11 +11778,15 @@
    },
    "skills": [
     [
-     "inspiring",
-     2
+     "tide",
+     null
     ],
     [
-     "tide",
+     "inspiring",
+     1
+    ],
+    [
+     "wave",
      null
     ]
    ],
@@ -11525,7 +11897,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onKill→buff"
     ]
    ],
    "types": [
@@ -11577,6 +11953,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "frostbite",
+     1
     ]
    ],
    "types": [
@@ -11729,6 +12109,10 @@
     [
      "arrow",
      "v 1, type fire"
+    ],
+    [
+     "crack",
+     1
     ]
    ],
    "types": [
@@ -11837,7 +12221,11 @@
    "skills": [
     [
      "foraging",
-     2
+     1
+    ],
+    [
+     "plunder",
+     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -11887,6 +12275,10 @@
     [
      "pounce",
      2
+    ],
+    [
+     "immunity",
+     null
     ]
    ],
    "types": [
@@ -11990,6 +12382,10 @@
     [
      "forestry",
      1
+    ],
+    [
+     "trigger",
+     "onPitch→gain 1"
     ]
    ],
    "types": [
@@ -12087,12 +12483,16 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "evasive",
      null
     ],
     [
-     "tide",
-     null
+     "weaken",
+     1
     ]
    ],
    "types": [
@@ -12139,6 +12539,10 @@
    "skills": [
     [
      "fork",
+     null
+    ],
+    [
+     "guardian",
      null
     ]
    ],
@@ -12442,12 +12846,12 @@
      null
     ],
     [
-     "stealth",
-     null
-    ],
-    [
      "nocturnal",
      3
+    ],
+    [
+     "stealth",
+     null
     ]
    ],
    "types": [
@@ -12548,6 +12952,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -12591,7 +12999,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -12599,6 +13007,10 @@
     [
      "poisonBarbs",
      1
+    ],
+    [
+     "trigger",
+     "onDeath→poison 1"
     ]
    ],
    "types": [
@@ -12696,12 +13108,16 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "evasive",
      null
     ],
     [
-     "tide",
-     null
+     "trigger",
+     "onKill→buff"
     ]
    ],
    "types": [
@@ -13020,6 +13436,10 @@
      1
     ],
     [
+     "overwhelm",
+     null
+    ],
+    [
      "recoil",
      1
     ]
@@ -13176,7 +13596,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 3,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -13188,6 +13608,10 @@
     [
      "wave",
      null
+    ],
+    [
+     "electricity",
+     1
     ]
    ],
    "types": [
@@ -13240,7 +13664,11 @@
    "skills": [
     [
      "bleed",
-     2
+     1
+    ],
+    [
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -13289,12 +13717,16 @@
    },
    "skills": [
     [
+     "dry",
+     null
+    ],
+    [
      "armor",
      1
     ],
     [
-     "dry",
-     null
+     "expose",
+     1
     ]
    ],
    "types": [
@@ -13461,6 +13893,10 @@
     [
      "paralysisPowder",
      1
+    ],
+    [
+     "backstab",
+     1
     ]
    ],
    "types": [
@@ -13512,12 +13948,16 @@
    },
    "skills": [
     [
-     "electricity",
-     2
-    ],
-    [
      "tide",
      null
+    ],
+    [
+     "electricity",
+     1
+    ],
+    [
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -13575,6 +14015,10 @@
     [
      "daunt",
      "v 1, lasts lasting"
+    ],
+    [
+     "swarm",
+     null
     ]
    ],
    "types": [
@@ -13730,12 +14174,12 @@
    },
    "skills": [
     [
-     "swarm",
-     "Insect"
-    ],
-    [
      "parasite",
      null
+    ],
+    [
+     "trigger",
+     "onDeath→poison 3"
     ]
    ],
    "types": [
@@ -13832,8 +14276,12 @@
    },
    "skills": [
     [
-     "ambush",
-     2
+     "pounce",
+     1
+    ],
+    [
+     "trigger",
+     "onKill→buff"
     ]
    ],
    "types": [
@@ -14033,8 +14481,8 @@
    },
    "skills": [
     [
-     "proliferate",
-     1
+     "poisonPowder",
+     2
     ]
    ],
    "types": [
@@ -14273,14 +14721,14 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 17,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "fieldBreaker",
-     2
+     1
     ]
    ],
    "types": [
@@ -15862,21 +16310,21 @@
    "animalGroup": "mole",
    "subtype": null,
    "faction": "hollow-kin",
-   "size": "medium",
+   "size": "small",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 12,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "keenSense",
-     null
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -16699,6 +17147,10 @@
     [
      "armor",
      1
+    ],
+    [
+     "taunt",
+     null
     ]
    ],
    "types": [
@@ -16845,6 +17297,10 @@
     [
      "armor",
      1
+    ],
+    [
+     "swarm",
+     null
     ]
    ],
    "types": [
@@ -17082,6 +17538,10 @@
    "skills": [
     [
      "delivery",
+     1
+    ],
+    [
+     "pierce",
      1
     ]
    ],
@@ -18631,14 +19091,14 @@
    "animalGroup": "mouse",
    "subtype": null,
    "faction": "road-folk",
-   "size": "small",
+   "size": "tiny",
    "stage": 4,
    "firstMap": 42,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 6,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -19099,8 +19559,12 @@
    },
    "skills": [
     [
-     "exploit",
-     2
+     "bleed",
+     1
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -19528,12 +19992,16 @@
      null
     ],
     [
-     "arrow",
-     2
-    ],
-    [
      "diurnal",
      null
+    ],
+    [
+     "arrow",
+     1
+    ],
+    [
+     "trigger",
+     "onKill→gain 1"
     ]
    ],
    "types": [
@@ -19580,7 +20048,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "plunder",
+     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -19736,11 +20208,11 @@
      null
     ],
     [
-     "fork",
+     "leader",
      null
     ],
     [
-     "leader",
+     "fork",
      null
     ]
    ],
@@ -19905,12 +20377,16 @@
    },
    "skills": [
     [
+     "leader",
+     null
+    ],
+    [
      "speed",
      "kind swift"
     ],
     [
-     "leader",
-     null
+     "pack",
+     1
     ]
    ],
    "types": [
@@ -19958,16 +20434,20 @@
    },
    "skills": [
     [
-     "bleed",
-     2
-    ],
-    [
      "nocturnal",
      null
     ],
     [
      "leader",
      null
+    ],
+    [
+     "bleed",
+     1
+    ],
+    [
+     "carnage",
+     3
     ]
    ],
    "types": [
@@ -20021,16 +20501,20 @@
    },
    "skills": [
     [
-     "evasive",
-     null
-    ],
-    [
      "tide",
      null
     ],
     [
      "leader",
      null
+    ],
+    [
+     "evasive",
+     null
+    ],
+    [
+     "trigger",
+     "onSpawn→drawCard"
     ]
    ],
    "types": [
@@ -20082,8 +20566,12 @@
      null
     ],
     [
-     "harbinger",
-     1
+     "pierce",
+     7
+    ],
+    [
+     "pounce",
+     3
     ]
    ],
    "types": [
@@ -21336,6 +21824,10 @@
     [
      "delivery",
      1
+    ],
+    [
+     "anchor",
+     null
     ]
    ],
    "types": [
@@ -21555,6 +22047,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -21602,7 +22098,11 @@
    "skills": [
     [
      "armor",
-     3
+     1
+    ],
+    [
+     "sturdy",
+     null
     ]
    ],
    "types": [
@@ -21958,8 +22458,8 @@
      null
     ],
     [
-     "repair",
-     2
+     "trigger",
+     "onAttacked→gain 1"
     ]
    ],
    "types": [
@@ -22165,7 +22665,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "crack",
+     4
     ],
     [
      "recoil",
@@ -22324,7 +22828,7 @@
    "skills": [
     [
      "nocturnal",
-     1
+     "gives {\"evasive\":true,\"pounce\":1}"
     ]
    ],
    "types": [
@@ -23099,10 +23603,6 @@
    },
    "skills": [
     [
-     "overwhelm",
-     null
-    ],
-    [
      "armor",
      1
     ]
@@ -23153,7 +23653,11 @@
    "skills": [
     [
      "siege",
-     3
+     1
+    ],
+    [
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -23209,6 +23713,10 @@
     [
      "arrow",
      "v 3, swings never, style drop"
+    ],
+    [
+     "crack",
+     2
     ]
    ],
    "types": [
@@ -23257,10 +23765,6 @@
    "skills": [
     [
      "nursing",
-     1
-    ],
-    [
-     "herbalist",
      1
     ]
    ],
@@ -23413,6 +23917,10 @@
    "skills": [
     [
      "sturdy",
+     null
+    ],
+    [
+     "overwhelm",
      null
     ]
    ],
@@ -24422,6 +24930,10 @@
     [
      "poison",
      1
+    ],
+    [
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -24578,6 +25090,14 @@
     [
      "dry",
      null
+    ],
+    [
+     "expose",
+     1
+    ],
+    [
+     "trap",
+     1
     ]
    ],
    "types": [
@@ -24924,8 +25444,12 @@
    },
    "skills": [
     [
-     "arrow",
-     "v 1, type fire, form bolt"
+     "poisonBarbs",
+     1
+    ],
+    [
+     "armor",
+     2
     ]
    ],
    "types": [
@@ -24975,6 +25499,10 @@
     [
      "stealth",
      null
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -25133,6 +25661,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -25182,7 +25714,11 @@
    "skills": [
     [
      "armor",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onDeath→poison 1"
     ]
    ],
    "types": [
@@ -25364,14 +25900,14 @@
    "animalGroup": "butterfly",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 10,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -25379,6 +25915,10 @@
     [
      "flying",
      null
+    ],
+    [
+     "nursing",
+     1
     ]
    ],
    "types": [
@@ -25431,7 +25971,11 @@
     ],
     [
      "pounce",
-     3
+     1
+    ],
+    [
+     "inspiring",
+     1
     ]
    ],
    "types": [
@@ -25639,7 +26183,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 4,
-    "health": 5,
+    "health": 4,
     "dmg": "poison",
     "resist": []
    },
@@ -25647,6 +26191,10 @@
     [
      "tide",
      null
+    ],
+    [
+     "trigger",
+     "onDeath→poison 1"
     ]
    ],
    "types": [
@@ -25697,6 +26245,10 @@
     [
      "poisonBarbs",
      2
+    ],
+    [
+     "reach",
+     null
     ]
    ],
    "types": [
@@ -25800,6 +26352,14 @@
     [
      "tide",
      null
+    ],
+    [
+     "cure",
+     1
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -25855,6 +26415,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -25906,6 +26470,10 @@
    "skills": [
     [
      "evasive",
+     null
+    ],
+    [
+     "momentum",
      null
     ]
    ],
@@ -25961,6 +26529,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -26010,6 +26582,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -26070,6 +26646,10 @@
     [
      "poisonPowder",
      1
+    ],
+    [
+     "illuminate",
+     null
     ]
    ],
    "types": [
@@ -26122,6 +26702,14 @@
     [
      "keenSense",
      "sees dark"
+    ],
+    [
+     "regen",
+     1
+    ],
+    [
+     "sturdy",
+     null
     ]
    ],
    "types": [
@@ -26173,6 +26761,10 @@
     [
      "poison",
      1
+    ],
+    [
+     "illuminate",
+     null
     ]
    ],
    "types": [
@@ -26210,14 +26802,14 @@
    "animalGroup": "crow",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -26225,6 +26817,10 @@
     [
      "flying",
      null
+    ],
+    [
+     "plunder",
+     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -26472,11 +27068,15 @@
      null
     ],
     [
-     "sap",
+     "nocturnal",
      null
     ],
     [
-     "nocturnal",
+     "bleed",
+     1
+    ],
+    [
+     "evasive",
      null
     ]
    ],
@@ -26797,12 +27397,16 @@
      null
     ],
     [
+     "nocturnal",
+     null
+    ],
+    [
      "electricity",
      1
     ],
     [
-     "nocturnal",
-     null
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -26852,11 +27456,15 @@
      null
     ],
     [
+     "nocturnal",
+     null
+    ],
+    [
      "electricity",
      1
     ],
     [
-     "nocturnal",
+     "evasive",
      null
     ]
    ],
@@ -26908,12 +27516,16 @@
      null
     ],
     [
-     "electricity",
-     2
-    ],
-    [
      "nocturnal",
      null
+    ],
+    [
+     "electricity",
+     1
+    ],
+    [
+     "enfeeble",
+     1
     ]
    ],
    "types": [
@@ -26961,6 +27573,14 @@
    "skills": [
     [
      "tide",
+     null
+    ],
+    [
+     "pounce",
+     1
+    ],
+    [
+     "overwhelm",
      null
     ]
    ],
@@ -27012,6 +27632,10 @@
     [
      "intimidate",
      1
+    ],
+    [
+     "trigger",
+     "onAttacked→buff"
     ]
    ],
    "types": [
@@ -27269,6 +27893,14 @@
     [
      "nocturnal",
      null
+    ],
+    [
+     "sap",
+     null
+    ],
+    [
+     "thanatosis",
+     null
     ]
    ],
    "types": [
@@ -27324,6 +27956,10 @@
     [
      "thorns",
      1
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -27464,7 +28100,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 14,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -27688,6 +28324,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "trap",
+     1
     ]
    ],
    "types": [
@@ -27741,6 +28381,14 @@
     [
      "sunshy",
      null
+    ],
+    [
+     "expose",
+     1
+    ],
+    [
+     "backstab",
+     1
     ]
    ],
    "types": [
@@ -27790,6 +28438,10 @@
    "skills": [
     [
      "inspiring",
+     1
+    ],
+    [
+     "expose",
      1
     ]
    ],
@@ -28098,8 +28750,12 @@
    },
    "skills": [
     [
-     "bleed",
-     2
+     "carrion",
+     4
+    ],
+    [
+     "trigger",
+     "onDeath→heal 5"
     ]
    ],
    "types": [
@@ -28150,12 +28806,12 @@
    },
    "skills": [
     [
-     "mighty",
+     "guardian",
      null
     ],
     [
-     "guardian",
-     null
+     "regen",
+     9
     ]
    ],
    "types": [
@@ -28212,6 +28868,14 @@
     [
      "keenSense",
      "sees dark"
+    ],
+    [
+     "ambush",
+     1
+    ],
+    [
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -28248,13 +28912,13 @@
    "animalGroup": "rabbit",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
+    "attack": 1,
     "health": 5,
     "dmg": "physical",
     "resist": []
@@ -28262,10 +28926,6 @@
    "skills": [
     [
      "delivery",
-     1
-    ],
-    [
-     "foraging",
      1
     ]
    ],
@@ -28416,6 +29076,10 @@
     [
      "octolash",
      null
+    ],
+    [
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -28469,6 +29133,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -28520,7 +29188,11 @@
    "skills": [
     [
      "expose",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onSpawn→drawCard"
     ]
    ],
    "types": [
@@ -28619,7 +29291,7 @@
    },
    "skills": [
     [
-     "ghost",
+     "evasive",
      null
     ]
    ],
@@ -28667,8 +29339,12 @@
    },
    "skills": [
     [
-     "thorns",
+     "web",
      2
+    ],
+    [
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -28969,8 +29645,12 @@
    },
    "skills": [
     [
-     "pounce",
-     1
+     "reach",
+     null
+    ],
+    [
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -29180,7 +29860,11 @@
    "skills": [
     [
      "nursing",
-     2
+     1
+    ],
+    [
+     "sap",
+     null
     ]
    ],
    "types": [
@@ -29328,6 +30012,10 @@
     [
      "feeble",
      null
+    ],
+    [
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -29375,8 +30063,12 @@
    },
    "skills": [
     [
-     "mighty",
-     null
+     "armor",
+     1
+    ],
+    [
+     "pounce",
+     2
     ]
    ],
    "types": [
@@ -29581,7 +30273,11 @@
    },
    "skills": [
     [
-     "harbinger",
+     "carrion",
+     2
+    ],
+    [
+     "intimidate",
      1
     ]
    ],
@@ -29635,6 +30331,10 @@
     [
      "pounce",
      2
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -29834,6 +30534,10 @@
     [
      "arrow",
      "v 2, type ice"
+    ],
+    [
+     "swarm",
+     null
     ]
    ],
    "types": [
@@ -29883,6 +30587,10 @@
     [
      "snipe",
      2
+    ],
+    [
+     "expose",
+     1
     ]
    ],
    "types": [
@@ -30032,6 +30740,10 @@
     [
      "arrow",
      "v 1, type water, form bolt"
+    ],
+    [
+     "dogfighter",
+     1
     ]
    ],
    "types": [
@@ -30084,6 +30796,10 @@
     [
      "arrow",
      "v 2, type poison, form bolt"
+    ],
+    [
+     "web",
+     1
     ]
    ],
    "types": [
@@ -30133,6 +30849,10 @@
     [
      "arrow",
      "v 2, type ice, form bolt"
+    ],
+    [
+     "frostbite",
+     1
     ]
    ],
    "types": [
@@ -30183,6 +30903,10 @@
     [
      "arrow",
      "v 2, type shock, form bolt"
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -30235,6 +30959,10 @@
     [
      "pounce",
      2
+    ],
+    [
+     "expose",
+     1
     ]
    ],
    "types": [
@@ -30287,8 +31015,12 @@
    },
    "skills": [
     [
-     "pounce",
-     2
+     "daunt",
+     1
+    ],
+    [
+     "sturdy",
+     null
     ]
    ],
    "types": [
@@ -30397,6 +31129,10 @@
     [
      "electricity",
      1
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -30451,7 +31187,11 @@
    "skills": [
     [
      "carrion",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onDeath→poison 1"
     ]
    ],
    "types": [
@@ -30797,7 +31537,16 @@
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "poison",
+     1
+    ],
+    [
+     "electricity",
+     1
+    ]
+   ],
    "types": [
     "Mammal",
     "River",
@@ -30848,6 +31597,10 @@
    "skills": [
     [
      "poison",
+     1
+    ],
+    [
+     "pierce",
      1
     ]
    ],
@@ -31002,8 +31755,12 @@
    },
    "skills": [
     [
-     "bulldoze",
+     "pounce",
      1
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -31105,7 +31862,11 @@
    "skills": [
     [
      "strangle",
-     2
+     1
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -31201,7 +31962,11 @@
    "skills": [
     [
      "invisible",
-     2
+     1
+    ],
+    [
+     "reach",
+     null
     ]
    ],
    "types": [
@@ -31250,6 +32015,14 @@
    "skills": [
     [
      "keenSense",
+     null
+    ],
+    [
+     "foraging",
+     1
+    ],
+    [
+     "evasive",
      null
     ]
    ],
@@ -31400,6 +32173,10 @@
     [
      "arrow",
      "v 1, type fire"
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -31450,7 +32227,7 @@
    "skills": [
     [
      "slashBurn",
-     3
+     1
     ]
    ],
    "types": [
@@ -31596,7 +32373,7 @@
    "skills": [
     [
      "trap",
-     5
+     3
     ]
    ],
    "types": [
@@ -31842,6 +32619,10 @@
     [
      "cure",
      1
+    ],
+    [
+     "trigger",
+     "onReady→heal 1"
     ]
    ],
    "types": [
@@ -31892,6 +32673,14 @@
     [
      "mountainClimber",
      null
+    ],
+    [
+     "ambush",
+     1
+    ],
+    [
+     "crack",
+     1
     ]
    ],
    "types": [
@@ -31980,14 +32769,14 @@
    "animalGroup": "lizard",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 20,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 5,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -32048,6 +32837,14 @@
     [
      "dry",
      null
+    ],
+    [
+     "guardian",
+     null
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -32196,6 +32993,10 @@
     [
      "chained",
      "breakOn damage, amount 4"
+    ],
+    [
+     "rage",
+     null
     ]
    ],
    "types": [
@@ -32304,7 +33105,11 @@
    "skills": [
     [
      "pounce",
-     3
+     2
+    ],
+    [
+     "rendPlay",
+     1
     ]
    ],
    "types": [
@@ -32358,6 +33163,14 @@
     [
      "flying",
      null
+    ],
+    [
+     "frostbite",
+     1
+    ],
+    [
+     "anchor",
+     null
     ]
    ],
    "types": [
@@ -32410,7 +33223,11 @@
    "skills": [
     [
      "pounce",
-     3
+     2
+    ],
+    [
+     "ambush",
+     1
     ]
    ],
    "types": [
@@ -32578,7 +33395,11 @@
    "skills": [
     [
      "arrow",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onKill→gain 1"
     ]
    ],
    "types": [
@@ -32894,8 +33715,8 @@
      null
     ],
     [
-     "pierce",
-     2
+     "rend",
+     1
     ]
    ],
    "types": [
@@ -33155,6 +33976,10 @@
     [
      "web",
      1
+    ],
+    [
+     "trigger",
+     "onKill→buff"
     ]
    ],
    "types": [
@@ -33257,7 +34082,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -33313,12 +34138,16 @@
    },
    "skills": [
     [
+     "flying",
+     null
+    ],
+    [
      "arrow",
      1
     ],
     [
-     "flying",
-     null
+     "fletcher",
+     1
     ]
    ],
    "types": [
@@ -33376,6 +34205,10 @@
     [
      "carrion",
      2
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -33727,7 +34560,7 @@
      null
     ],
     [
-     "offspring",
+     "armor",
      1
     ]
    ],
@@ -33887,7 +34720,11 @@
     ],
     [
      "pierce",
-     null
+     1
+    ],
+    [
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -33938,7 +34775,11 @@
    "skills": [
     [
      "trap",
-     6
+     2
+    ],
+    [
+     "strangle",
+     "v 1, hold bind"
     ]
    ],
    "types": [
@@ -34046,6 +34887,14 @@
     [
      "tide",
      null
+    ],
+    [
+     "pierce",
+     1
+    ],
+    [
+     "trigger",
+     "onKill→gain 1"
     ]
    ],
    "types": [
@@ -34151,6 +35000,10 @@
     [
      "pounce",
      3
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -34253,7 +35106,11 @@
    "skills": [
     [
      "pounce",
-     3
+     1
+    ],
+    [
+     "thanatosis",
+     null
     ]
    ],
    "types": [
@@ -34301,15 +35158,11 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
-    [
-     "guardian",
-     null
-    ],
     [
      "poisonBarbs",
      1
@@ -34359,7 +35212,7 @@
    },
    "skills": [
     [
-     "diurnal",
+     "foraging",
      1
     ]
    ],
@@ -34457,7 +35310,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -34689,6 +35542,10 @@
     [
      "diurnal",
      2
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -34854,6 +35711,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -34945,14 +35806,14 @@
    "animalGroup": "seabird",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 1,
    "firstMap": 5,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -34960,6 +35821,10 @@
     [
      "tide",
      2
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -35066,6 +35931,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "swarm",
+     null
     ]
    ],
    "types": [
@@ -35122,8 +35991,12 @@
      null
     ],
     [
+     "speed",
+     "kind swift"
+    ],
+    [
      "pounce",
-     3
+     1
     ]
    ],
    "types": [
@@ -35234,6 +36107,10 @@
     [
      "foraging",
      1
+    ],
+    [
+     "herbalist",
+     1
     ]
    ],
    "types": [
@@ -35286,6 +36163,14 @@
     [
      "tide",
      null
+    ],
+    [
+     "delivery",
+     1
+    ],
+    [
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -35337,8 +36222,8 @@
    },
    "skills": [
     [
-     "evasive",
-     null
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -35491,11 +36376,15 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "armor",
      2
     ],
     [
-     "tide",
+     "overwhelm",
      null
     ]
    ],
@@ -35554,6 +36443,10 @@
     [
      "tide",
      null
+    ],
+    [
+     "shield",
+     1
     ]
    ],
    "types": [
@@ -35604,12 +36497,12 @@
      null
     ],
     [
-     "armor",
-     1
-    ],
-    [
      "bleed",
      3
+    ],
+    [
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -35834,7 +36727,11 @@
      null
     ],
     [
-     "trident",
+     "pierce",
+     12
+    ],
+    [
+     "reach",
      null
     ]
    ],
@@ -35999,7 +36896,11 @@
     ],
     [
      "poison",
-     2
+     1
+    ],
+    [
+     "pounce",
+     1
     ]
    ],
    "types": [
@@ -36113,7 +37014,11 @@
     ],
     [
      "regen",
-     3
+     1
+    ],
+    [
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -36280,8 +37185,8 @@
      1
     ],
     [
-     "corrode",
-     1
+     "carrion",
+     2
     ]
    ],
    "types": [
@@ -36392,10 +37297,6 @@
     [
      "forestry",
      1
-    ],
-    [
-     "foraging",
-     1
     ]
    ],
    "types": [
@@ -36499,8 +37400,8 @@
    },
    "skills": [
     [
-     "evasive",
-     null
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -36596,6 +37497,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "trigger",
+     "onDeath→drawCard"
     ]
    ],
    "types": [
@@ -36702,6 +37607,14 @@
     [
      "keenSense",
      null
+    ],
+    [
+     "speed",
+     "kind swift"
+    ],
+    [
+     "delivery",
+     1
     ]
    ],
    "types": [
@@ -36749,7 +37662,11 @@
    "skills": [
     [
      "poison",
-     1
+     2
+    ],
+    [
+     "parasite",
+     null
     ]
    ],
    "types": [
@@ -36798,6 +37715,10 @@
    "skills": [
     [
      "bleed",
+     1
+    ],
+    [
+     "ambush",
      1
     ]
    ],
@@ -36850,7 +37771,11 @@
    "skills": [
     [
      "pounce",
-     3
+     1
+    ],
+    [
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -36909,7 +37834,11 @@
    "skills": [
     [
      "carrion",
-     2
+     1
+    ],
+    [
+     "forestry",
+     1
     ]
    ],
    "types": [
@@ -36958,11 +37887,15 @@
    },
    "skills": [
     [
-     "poison",
-     2
+     "nocturnal",
+     null
     ],
     [
-     "nocturnal",
+     "poison",
+     1
+    ],
+    [
+     "evasive",
      null
     ]
    ],
@@ -37016,7 +37949,11 @@
    "skills": [
     [
      "pounce",
-     3
+     2
+    ],
+    [
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -37125,7 +38062,11 @@
    "skills": [
     [
      "armor",
-     2
+     1
+    ],
+    [
+     "regen",
+     1
     ]
    ],
    "types": [
@@ -37295,7 +38236,11 @@
     ],
     [
      "poison",
-     3
+     1
+    ],
+    [
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -37343,12 +38288,16 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "thorns",
      1
     ],
     [
-     "tide",
-     null
+     "trigger",
+     "onReady→heal 1"
     ]
    ],
    "types": [
@@ -37454,8 +38403,12 @@
      null
     ],
     [
-     "thorns",
-     2
+     "poisonBarbs",
+     1
+    ],
+    [
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -37509,6 +38462,10 @@
     [
      "delivery",
      "v 1, res pearl"
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -37563,8 +38520,12 @@
      null
     ],
     [
-     "speed",
-     "kind swift"
+     "pounce",
+     2
+    ],
+    [
+     "trigger",
+     "onKill→gain 1"
     ]
    ],
    "types": [
@@ -37677,6 +38638,10 @@
     [
      "pounce",
      3
+    ],
+    [
+     "anchor",
+     null
     ]
    ],
    "types": [
@@ -37732,6 +38697,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "dogfighter",
+     1
     ]
    ],
    "types": [
@@ -37836,6 +38805,10 @@
    "skills": [
     [
      "regen",
+     1
+    ],
+    [
+     "offspring",
      1
     ]
    ],
@@ -37998,8 +38971,8 @@
      null
     ],
     [
-     "bleed",
-     2
+     "pounce",
+     4
     ]
    ],
    "types": [
@@ -38101,7 +39074,7 @@
      null
     ],
     [
-     "corrode",
+     "armor",
      1
     ]
    ],
@@ -38154,8 +39127,12 @@
    },
    "skills": [
     [
-     "ambush",
-     2
+     "guardian",
+     null
+    ],
+    [
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -38266,6 +39243,10 @@
     [
      "nocturnal",
      null
+    ],
+    [
+     "poisonBarbs",
+     1
     ]
    ],
    "types": [
@@ -38314,6 +39295,10 @@
    "skills": [
     [
      "offspring",
+     1
+    ],
+    [
+     "ambush",
      1
     ]
    ],
@@ -38422,12 +39407,16 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "inspiring",
      1
     ],
     [
-     "tide",
-     null
+     "harden",
+     1
     ]
    ],
    "types": [
@@ -38482,7 +39471,7 @@
     ],
     [
      "diurnal",
-     null
+     "gives {\"pounce\":2}"
     ]
    ],
    "types": [
@@ -38536,6 +39525,10 @@
     [
      "swarm",
      null
+    ],
+    [
+     "offspring",
+     1
     ]
    ],
    "types": [
@@ -38643,11 +39636,15 @@
    },
    "skills": [
     [
-     "carrion",
-     2
+     "tide",
+     null
     ],
     [
-     "tide",
+     "carrion",
+     1
+    ],
+    [
+     "sturdy",
      null
     ]
    ],
@@ -38756,6 +39753,10 @@
    "skills": [
     [
      "sturdy",
+     null
+    ],
+    [
+     "momentum",
      null
     ]
    ],
@@ -39369,11 +40370,15 @@
    },
    "skills": [
     [
-     "pickpocket",
-     1
+     "flying",
+     null
     ],
     [
-     "flying",
+     "plunder",
+     "v 1, res lumber"
+    ],
+    [
+     "evasive",
      null
     ]
    ],
@@ -39785,11 +40790,11 @@
    },
    "skills": [
     [
-     "rampart",
-     null
+     "armor",
+     1
     ],
     [
-     "armor",
+     "pounce",
      1
     ]
    ],
@@ -39836,6 +40841,10 @@
     "resist": []
    },
    "skills": [
+    [
+     "taunt",
+     null
+    ],
     [
      "bulldoze",
      1
@@ -39890,7 +40899,11 @@
    "skills": [
     [
      "thorns",
-     2
+     1
+    ],
+    [
+     "armor",
+     1
     ],
     [
      "recoil",
@@ -39939,7 +40952,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 11,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -40256,6 +41269,10 @@
     [
      "parasite",
      null
+    ],
+    [
+     "thanatosis",
+     null
     ]
    ],
    "types": [
@@ -40406,12 +41423,12 @@
    },
    "skills": [
     [
-     "trigger",
-     "onAttacked→gain 1"
+     "armor",
+     1
     ],
     [
-     "crabClaws",
-     null
+     "trigger",
+     "onAttacked→gain 1"
     ]
    ],
    "types": [
@@ -40521,6 +41538,10 @@
     [
      "forestry",
      1
+    ],
+    [
+     "plunder",
+     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -40724,8 +41745,12 @@
    },
    "skills": [
     [
-     "delivery",
-     1
+     "trigger",
+     "onSpawn→gain 2"
+    ],
+    [
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -40775,7 +41800,11 @@
    "skills": [
     [
      "delivery",
-     3
+     1
+    ],
+    [
+     "plunder",
+     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -40824,6 +41853,10 @@
     [
      "delivery",
      "v 1, res stone"
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -41118,18 +42151,14 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 14,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "pack",
-     2
-    ],
-    [
-     "packLeader",
-     null
+     1
     ]
    ],
    "types": [
@@ -41232,6 +42261,10 @@
     [
      "evasive",
      null
+    ],
+    [
+     "bleed",
+     1
     ]
    ],
    "types": [
@@ -41431,8 +42464,12 @@
    },
    "skills": [
     [
-     "repair",
-     2
+     "trigger",
+     "onKill→gain 2"
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -41475,14 +42512,18 @@
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "armor",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onSpawn→gain 1"
     ]
    ],
    "types": [
@@ -41640,6 +42681,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -42083,14 +43128,14 @@
    "animalGroup": "swift",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -42102,6 +43147,10 @@
     [
      "speed",
      "kind swift"
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -42261,7 +43310,11 @@
    },
    "skills": [
     [
-     "bulwark",
+     "trigger",
+     "onSpawn→gain 1"
+    ],
+    [
+     "foraging",
      1
     ]
    ],
@@ -42774,12 +43827,12 @@
    },
    "skills": [
     [
-     "poison",
-     2
-    ],
-    [
      "tide",
      null
+    ],
+    [
+     "poisonBarbs",
+     1
     ]
    ],
    "types": [
@@ -43559,7 +44612,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -43972,12 +45029,16 @@
    },
    "skills": [
     [
+     "tide",
+     null
+    ],
+    [
      "reach",
      null
     ],
     [
-     "tide",
-     null
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -44387,6 +45448,10 @@
     [
      "arrow",
      1
+    ],
+    [
+     "trap",
+     1
     ]
    ],
    "types": [
@@ -44440,6 +45505,10 @@
     [
      "arrow",
      2
+    ],
+    [
+     "pierce",
+     1
     ]
    ],
    "types": [
@@ -44482,7 +45551,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -44498,6 +45567,10 @@
     [
      "diurnal",
      1
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -44699,10 +45772,6 @@
    },
    "skills": [
     [
-     "illuminate",
-     null
-    ],
-    [
      "web",
      1
     ]
@@ -44862,7 +45931,11 @@
    "skills": [
     [
      "thorns",
-     2
+     1
+    ],
+    [
+     "trigger",
+     "onReady→heal 10"
     ]
    ],
    "types": [
@@ -45156,7 +46229,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 15,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -45256,7 +46329,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 18,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -45314,6 +46387,10 @@
     [
      "strangle",
      "v 1, hold bind"
+    ],
+    [
+     "trigger",
+     "onReady→buff"
     ]
    ],
    "types": [
@@ -45466,6 +46543,10 @@
     [
      "assault",
      2
+    ],
+    [
+     "ambush",
+     1
     ]
    ],
    "types": [
@@ -45559,14 +46640,14 @@
     "cost": 1,
     "wait": 1,
     "attack": 1,
-    "health": 20,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "arrow",
-     "v 1, type fire, form bolt"
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -45617,6 +46698,10 @@
     [
      "arrow",
      "v 1, type poison, form bolt"
+    ],
+    [
+     "expose",
+     1
     ]
    ],
    "types": [
@@ -46068,12 +47153,16 @@
    },
    "skills": [
     [
+     "keenSense",
+     "sees dark"
+    ],
+    [
      "revive",
      1
     ],
     [
-     "keenSense",
-     "sees dark"
+     "relict",
+     null
     ]
    ],
    "types": [
@@ -46589,6 +47678,14 @@
     [
      "nocturnal",
      "2/1"
+    ],
+    [
+     "ambush",
+     1
+    ],
+    [
+     "backstab",
+     1
     ]
    ],
    "types": [
@@ -46642,6 +47739,10 @@
     [
      "keenSense",
      null
+    ],
+    [
+     "expose",
+     1
     ]
    ],
    "types": [
@@ -46691,6 +47792,10 @@
     [
      "guardian",
      null
+    ],
+    [
+     "trigger",
+     "onRoundStart→buff"
     ]
    ],
    "types": [
@@ -46797,7 +47902,11 @@
     ],
     [
      "pounce",
-     4
+     2
+    ],
+    [
+     "exploit",
+     2
     ]
    ],
    "types": [
@@ -46899,7 +48008,11 @@
    "skills": [
     [
      "pounce",
-     2
+     1
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -46966,6 +48079,105 @@
     "biome": "usual ground of Insect",
     "family": "species Insect",
     "faction": "default"
+   }
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "name": "Wolfsbane Harrier",
+   "icon": "🐺",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "tundra-ice"
+   ],
+   "family": "mammal",
+   "sub": "Canid",
+   "animal": "Arctic wolf",
+   "animalGroup": "Arctic wolf",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 22,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 16,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "wound",
+     2
+    ]
+   ],
+   "types": [
+    "Wolf",
+    "Tundra",
+    "Canid"
+   ],
+   "maps": {
+    "home": [
+     "m6"
+    ],
+    "fights": {}
+   },
+   "source": "map",
+   "why": {
+    "biome": "home map m6",
+    "family": "species Canid",
+    "faction": "hunter type / name"
+   }
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "name": "Naked Mole-rat Digger",
+   "icon": "🐀",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "caves"
+   ],
+   "family": "mammal",
+   "sub": "Rodent",
+   "animal": "naked mole-rat",
+   "animalGroup": "naked mole-rat",
+   "subtype": null,
+   "faction": "hollow-kin",
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 35,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 2,
+    "health": 21,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "excavate",
+     1
+    ]
+   ],
+   "types": [
+    "Cave",
+    "Rodent"
+   ],
+   "maps": {
+    "home": [
+     "mlb"
+    ],
+    "fights": {}
+   },
+   "source": "map",
+   "why": {
+    "biome": "home map mlb",
+    "family": "species Rodent",
+    "faction": "Cave + mole / bat / salamander"
    }
   },
   {
@@ -47042,6 +48254,10 @@
      [
       "web",
       1
+     ],
+     [
+      "trigger",
+      "onKill→buff"
      ]
     ],
     "map": "mn",
@@ -47218,6 +48434,14 @@
      [
       "keenSense",
       null
+     ],
+     [
+      "speed",
+      "kind swift"
+     ],
+     [
+      "delivery",
+      1
      ]
     ],
     "map": "mn",
@@ -47303,7 +48527,11 @@
     "baseSkills": [
      [
       "carrion",
-      2
+      1
+     ],
+     [
+      "trigger",
+      "onDeath→poison 1"
      ]
     ],
     "map": "mn",
@@ -47849,6 +49077,10 @@
      [
       "arrow",
       2
+     ],
+     [
+      "dogfighter",
+      1
      ]
     ],
     "map": "m10",
@@ -47940,6 +49172,10 @@
      [
       "guardian",
       null
+     ],
+     [
+      "swarm",
+      null
      ]
     ],
     "map": "mk",
@@ -48006,7 +49242,7 @@
     "rarityStep": 2,
     "eff": {
      "attack": 2,
-     "health": 2.33
+     "health": 2.8
     },
     "N": 27.91,
     "N2": 135.89,
@@ -48022,7 +49258,7 @@
      "cost": 1,
      "wait": 2,
      "attack": 4,
-     "health": 12
+     "health": 10
     },
     "baseSkills": [
      [
@@ -48036,6 +49272,10 @@
      [
       "diurnal",
       1
+     ],
+     [
+      "overwhelm",
+      null
      ]
     ],
     "map": "mk",
@@ -48101,7 +49341,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.67
+     "health": 1.88
     },
     "N": 22.09,
     "N2": 85.12,
@@ -48117,12 +49357,16 @@
      "cost": 1,
      "wait": 1,
      "attack": 1,
-     "health": 14
+     "health": 12
     },
     "baseSkills": [
      [
       "armor",
-      2
+      1
+     ],
+     [
+      "trigger",
+      "onSpawn→gain 1"
      ]
     ],
     "map": "mk",
@@ -48208,12 +49452,12 @@
     },
     "baseSkills": [
      [
-      "trigger",
-      "onAttacked→gain 1"
+      "armor",
+      1
      ],
      [
-      "crabClaws",
-      null
+      "trigger",
+      "onAttacked→gain 1"
      ]
     ],
     "map": "mk",
@@ -48304,6 +49548,10 @@
      [
       "speed",
       "kind swift"
+     ],
+     [
+      "overwhelm",
+      null
      ]
     ],
     "map": "mk",
@@ -48486,6 +49734,10 @@
      [
       "guardian",
       null
+     ],
+     [
+      "regen",
+      1
      ]
     ],
     "map": "mk",
@@ -48845,7 +50097,11 @@
     "baseSkills": [
      [
       "pounce",
-      2
+      1
+     ],
+     [
+      "trigger",
+      "onDeath→poison 1"
      ]
     ],
     "map": "mpd",
@@ -49020,6 +50276,14 @@
      [
       "dry",
       null
+     ],
+     [
+      "expose",
+      1
+     ],
+     [
+      "trap",
+      1
      ]
     ],
     "map": "mpd",
@@ -49686,8 +50950,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 6,
-    "health": 8,
+    "attack": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -49713,13 +50977,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1.5,
+     "attack": 1.75,
      "health": 2
     },
     "N": 25.89,
     "N2": 116.93,
-    "x1": 26,
-    "x2": 48,
+    "x1": 27,
+    "x2": 42,
     "budgetOk": false,
     "fit": 0.8,
     "multDraft": {
@@ -49730,12 +50994,16 @@
      "cost": 2,
      "wait": 1,
      "attack": 6,
-     "health": 6
+     "health": 5
     },
     "baseSkills": [
      [
       "poisonBarbs",
       1
+     ],
+     [
+      "trigger",
+      "onDeath→poison 1"
      ]
     ],
     "map": "m4",
@@ -49914,6 +51182,14 @@
      [
       "diurnal",
       null
+     ],
+     [
+      "delivery",
+      1
+     ],
+     [
+      "foraging",
+      1
      ]
     ],
     "map": "m11",
@@ -49999,7 +51275,7 @@
     },
     "baseSkills": [
      [
-      "ghost",
+      "evasive",
       null
      ]
     ],
@@ -50087,6 +51363,10 @@
      [
       "intimidate",
       1
+     ],
+     [
+      "trigger",
+      "onAttacked→buff"
      ]
     ],
     "map": "m11",
@@ -50173,6 +51453,10 @@
      [
       "sweep",
       2
+     ],
+     [
+      "guardian",
+      null
      ]
     ],
     "map": "m11",
@@ -50291,14 +51575,14 @@
    "animalGroup": "swift",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 41,
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 3,
-    "health": 8,
+    "attack": 4,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -50325,12 +51609,12 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1.5,
-     "health": 1.6
+     "attack": 2,
+     "health": 2
     },
     "N": 18.1,
     "N2": 57.15,
-    "x1": 17,
+    "x1": 18,
     "x2": 24,
     "budgetOk": true,
     "fit": 0.8,
@@ -50342,7 +51626,7 @@
      "cost": 1,
      "wait": 0,
      "attack": 3,
-     "health": 8
+     "health": 5
     },
     "baseSkills": [
      [
@@ -50352,6 +51636,10 @@
      [
       "speed",
       "kind swift"
+     ],
+     [
+      "pierce",
+      1
      ]
     ],
     "map": "m23",
@@ -50388,8 +51676,8 @@
    "body": {
     "cost": 3,
     "wait": 2,
-    "attack": 4,
-    "health": 19,
+    "attack": 3,
+    "health": 21,
     "dmg": "physical",
     "resist": []
    },
@@ -50416,12 +51704,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.06
+     "health": 1.24
     },
     "N": 34.78,
     "N2": 211.02,
-    "x1": 31,
-    "x2": 76,
+    "x1": 30,
+    "x2": 63,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -50429,15 +51717,15 @@
       "attack": 1.4,
       "health": 1.5
      },
-     "cost": 4,
+     "cost": 3,
      "wait": 2,
-     "attack": 5,
-     "health": 20
+     "attack": 4,
+     "health": 19
     },
     "baseSkills": [
      [
-      "overwhelm",
-      null
+      "pounce",
+      1
      ]
     ],
     "map": "m23",
@@ -50524,6 +51812,10 @@
      [
       "pounce",
       6
+     ],
+     [
+      "overwhelm",
+      null
      ]
     ],
     "map": "m23",
@@ -50608,8 +51900,8 @@
     },
     "baseSkills": [
      [
-      "ambush",
-      2
+      "pounce",
+      1
      ]
     ],
     "map": "m23",
@@ -50694,12 +51986,16 @@
     },
     "baseSkills": [
      [
+      "flying",
+      null
+     ],
+     [
       "evasive",
       null
      ],
      [
-      "flying",
-      null
+      "pounce",
+      1
      ]
     ],
     "map": "m7",
@@ -51594,7 +52890,7 @@
       null
      ],
      [
-      "corrode",
+      "armor",
       1
      ]
     ],
@@ -51772,7 +53068,11 @@
     },
     "baseSkills": [
      [
-      "harbinger",
+      "carrion",
+      2
+     ],
+     [
+      "intimidate",
       1
      ]
     ],
@@ -51859,8 +53159,12 @@
     },
     "baseSkills": [
      [
-      "bulldoze",
+      "pounce",
       1
+     ],
+     [
+      "overwhelm",
+      null
      ]
     ],
     "map": "mo",
@@ -51950,8 +53254,8 @@
       1
      ],
      [
-      "corrode",
-      1
+      "carrion",
+      2
      ]
     ],
     "map": "mo",
@@ -52251,8 +53555,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 11,
+    "attack": 4,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -52279,13 +53583,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.38
+     "attack": 1.33,
+     "health": 1.29
     },
     "N": 22.09,
     "N2": 85.12,
-    "x1": 20,
-    "x2": 33,
+    "x1": 21,
+    "x2": 36,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -52534,7 +53838,7 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1.25,
-     "health": 1.25
+     "health": 1.33
     },
     "N": 38.15,
     "N2": 253.89,
@@ -52550,9 +53854,14 @@
      "cost": 2,
      "wait": 3,
      "attack": 6,
-     "health": 18
+     "health": 17
     },
-    "baseSkills": [],
+    "baseSkills": [
+     [
+      "overwhelm",
+      null
+     ]
+    ],
     "map": "mo",
     "mapName": "The Old Bramble",
     "mapNo": 17
@@ -52636,6 +53945,10 @@
     "baseSkills": [
      [
       "regen",
+      1
+     ],
+     [
+      "offspring",
       1
      ]
     ],
@@ -52820,6 +54133,10 @@
      [
       "arrow",
       "v 3, swings never, style drop"
+     ],
+     [
+      "crack",
+      2
      ]
     ],
     "map": "m21",
@@ -53078,6 +54395,10 @@
      [
       "daunt",
       2
+     ],
+     [
+      "guardian",
+      null
      ]
     ],
     "map": "m21",
@@ -53256,12 +54577,12 @@
       null
      ],
      [
-      "stealth",
-      null
-     ],
-     [
       "nocturnal",
       3
+     ],
+     [
+      "stealth",
+      null
      ]
     ],
     "map": "mt",
@@ -53438,7 +54759,11 @@
       null
      ],
      [
-      "harbinger",
+      "poison",
+      1
+     ],
+     [
+      "poisonBarbs",
       1
      ]
     ],
@@ -53524,16 +54849,12 @@
     },
     "baseSkills": [
      [
-      "armor",
-      1
-     ],
-     [
-      "crabClaws",
-      null
-     ],
-     [
       "tide",
       null
+     ],
+     [
+      "armor",
+      1
      ]
     ],
     "map": "mj",
@@ -53795,12 +55116,16 @@
     },
     "baseSkills": [
      [
+      "tide",
+      null
+     ],
+     [
       "reach",
       null
      ],
      [
-      "tide",
-      null
+      "pierce",
+      1
      ]
     ],
     "map": "mj",
@@ -54157,7 +55482,11 @@
      ],
      [
       "poison",
-      3
+      1
+     ],
+     [
+      "evasive",
+      null
      ]
     ],
     "map": "mj",
@@ -54242,12 +55571,12 @@
     },
     "baseSkills": [
      [
-      "poison",
-      2
-     ],
-     [
       "tide",
       null
+     ],
+     [
+      "poisonBarbs",
+      1
      ]
     ],
     "map": "mj",
@@ -54333,6 +55662,10 @@
      [
       "poisonBarbs",
       2
+     ],
+     [
+      "reach",
+      null
      ]
     ],
     "map": "mj",
@@ -54597,6 +55930,10 @@
      [
       "tide",
       null
+     ],
+     [
+      "shield",
+      1
      ]
     ],
     "map": "mk",
@@ -55297,8 +56634,8 @@
     },
     "baseSkills": [
      [
-      "evasive",
-      null
+      "poison",
+      1
      ]
     ],
     "map": "mk",
@@ -55476,7 +56813,11 @@
     "baseSkills": [
      [
       "pounce",
-      3
+      1
+     ],
+     [
+      "thanatosis",
+      null
      ]
     ],
     "map": "mk",
@@ -55651,7 +56992,7 @@
     "baseSkills": [
      [
       "slashBurn",
-      3
+      1
      ]
     ],
     "map": "my",
@@ -55912,6 +57253,10 @@
     },
     "baseSkills": [
      [
+      "guardian",
+      null
+     ],
+     [
       "evasive",
       null
      ]
@@ -55998,10 +57343,6 @@
      "health": 29
     },
     "baseSkills": [
-     [
-      "overwhelm",
-      null
-     ],
      [
       "armor",
       1
@@ -56092,6 +57433,10 @@
      [
       "arrow",
       "v 1, type poison, form bolt"
+     ],
+     [
+      "expose",
+      1
      ]
     ],
     "map": "my",
@@ -56177,8 +57522,12 @@
     },
     "baseSkills": [
      [
-      "regen",
-      3
+      "guardian",
+      null
+     ],
+     [
+      "trigger",
+      "onReady→buff"
      ]
     ],
     "map": "mk",
@@ -56451,7 +57800,11 @@
       null
      ],
      [
-      "trident",
+      "pierce",
+      12
+     ],
+     [
+      "reach",
       null
      ]
     ],
@@ -56721,12 +58074,12 @@
       null
      ],
      [
-      "armor",
-      1
-     ],
-     [
       "bleed",
       3
+     ],
+     [
+      "intimidate",
+      1
      ]
     ],
     "map": "mk",
@@ -56813,12 +58166,12 @@
     },
     "baseSkills": [
      [
-      "swarm",
-      "Insect"
-     ],
-     [
       "parasite",
       null
+     ],
+     [
+      "trigger",
+      "onDeath→poison 3"
      ]
     ],
     "map": "mk",
@@ -57087,8 +58440,12 @@
     },
     "baseSkills": [
      [
-      "ambush",
-      2
+      "pounce",
+      1
+     ],
+     [
+      "trigger",
+      "onKill→buff"
      ]
     ],
     "map": "mk",
@@ -57622,6 +58979,10 @@
      [
       "pack",
       1
+     ],
+     [
+      "wound",
+      1
      ]
     ],
     "map": "m6",
@@ -57708,7 +59069,11 @@
     "baseSkills": [
      [
       "sweep",
-      2
+      1
+     ],
+     [
+      "sturdy",
+      null
      ]
     ],
     "map": "m6",
@@ -57797,6 +59162,14 @@
      [
       "flying",
       null
+     ],
+     [
+      "frostbite",
+      1
+     ],
+     [
+      "anchor",
+      null
      ]
     ],
     "map": "m22",
@@ -57884,6 +59257,10 @@
      [
       "arrow",
       "v 2, type ice"
+     ],
+     [
+      "swarm",
+      null
      ]
     ],
     "map": "m22",
@@ -57970,6 +59347,10 @@
      [
       "sweep",
       2
+     ],
+     [
+      "guardian",
+      null
      ]
     ],
     "map": "m22",
@@ -59019,6 +60400,10 @@
      [
       "speed",
       "kind swift"
+     ],
+     [
+      "poison",
+      1
      ]
     ],
     "map": "m11",

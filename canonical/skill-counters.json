@@ -965,6 +965,10 @@
   "nursing": {
    "counters": [
     {
+     "skill": "wound",
+     "why": "A Wounded unit cannot be healed for N rounds."
+    },
+    {
      "skill": "wither",
      "why": "Nothing can heal a withering unit."
     }
@@ -1247,6 +1251,10 @@
     {
      "skill": "wither",
      "why": "Nothing can heal a withering unit."
+    },
+    {
+     "skill": "wound",
+     "why": "A Wounded unit cannot be healed for N rounds."
     },
     {
      "skill": "festering",
@@ -1819,6 +1827,36 @@
     }
    ],
    "source": "bramblewood-engine.js BOLT_ELEMENTS waterBolt (ENG51, 2026-11-18): a shot, as Fire Bolt"
+  },
+  "wound": {
+   "counters": [
+    {
+     "skill": "cure",
+     "why": "Cure takes a Wound off a unit with no Poison to cure."
+    },
+    {
+     "skill": "shield",
+     "why": "A Shield soaks the hit, so no Wound lands."
+    },
+    {
+     "skill": "evasive",
+     "why": "A dodged hit gives no Wound."
+    }
+   ],
+   "source": "Wound text; applyWound, the Cure upkeep (bramblewood-engine.js)"
+  },
+  "crack": {
+   "counters": [
+    {
+     "skill": "armor",
+     "why": "Crack strips only Shield; Armor still takes damage off."
+    },
+    {
+     "skill": "thorns",
+     "why": "Thorns answers the melee hit that cracks."
+    }
+   ],
+   "source": "Crack text; crackShield (bramblewood-engine.js)"
   }
  },
  "applies": {
@@ -2378,6 +2416,7 @@
   "worthy",
   "dogfighter",
   "attunement",
-  "warningColours"
+  "warningColours",
+  "excavate"
  ]
 }

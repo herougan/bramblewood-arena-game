@@ -4898,5 +4898,18 @@
  "Day and night flip every round.": "Le jour et la nuit alternent à chaque tour.",
  "Day and night flip each round": "Jour et nuit alternent à chaque tour",
  "Periodic High Tides.": "Marées hautes périodiques.",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Les deux camps gagnent 1 Bois tous les {n} tours (le premier au tour {m}), en plus de ce que donnent les cartes."
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Les deux camps gagnent 1 Bois tous les {n} tours (le premier au tour {m}), en plus de ce que donnent les cartes.",
+ "Wound": "Blessure",
+ "Its hits stop healing for {n} round{s}.": "Ses coups empêchent les soins pendant {n} tours.",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "Le Soin la retire d’une unité sans Poison. Un nouveau coup garde la plus longue durée.",
+ "Crack": "Fissure",
+ "Its hits and shots strip up to {n} Shield first.": "Ses coups et tirs retirent d’abord jusqu’à {n} Bouclier.",
+ "Only Shield: Armor stays. Not on ticks.": "Bouclier seulement : l’Armure reste. Pas sur les dégâts d’état.",
+ "Excavate": "Fouille",
+ "When played, {n} graveyard creatures return as Fossils.": "Jouée, {n} créatures du cimetière reviennent en Fossiles.",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "Un Fossile a la moitié de l’Attaque et de la Santé de la carte, aucune compétence et Attente 1. Il ne laisse aucune carte.",
+ "{name} Fossil": "Fossile : {name}",
+ "can’t be healed for {n} more round{s}.": "ne peut pas être soignée pendant encore {n} tours.",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} blesse {t} : aucun soin pendant {n} tours 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a} fissure le Bouclier de {t} : −{n}."
 }

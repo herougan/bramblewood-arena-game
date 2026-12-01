@@ -109,7 +109,8 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   ok(/const S3B_FORMS = \{rendPlay:\['rend', '⬆️'\]/.test(app) && /case 'rend': return '💔'/.test(app) && /'vulnerable' \/\* SKILLS3-9 \*\/, 'feeble'/.test(app), '2. the app: form entries, the trigger chip icon, the badge clears when the tokens run out');
   const cards = J('canonical/cards.json'), pools = J('canonical/map-pools.json'), FORM_KEYS = ['rendPlay', 'rendDeath', 'rendAround', 'enfeeblePlay', 'enfeebleDeath', 'hardenPlay', 'hardenDeath', 'emboldenPlay', 'emboldenDeath'];
   const has = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> Object.keys(o).some(k=> FORM_KEYS.includes(k) || (['rend', 'enfeeble', 'harden', 'embolden'].includes(k) && o[k] && o[k].when)));
-  ok(!cards.some(has), '2. no card carries a ⬆️ / 💀 form yet (SKILLS3-3 open; no list changes, owner 11-27 11:22)'); void pools; }
+  // 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a (Maps 21-40 forms) puts the first form on Fumarole Ibex (Map 27); no other card carries one
+  ok(cards.filter(has).map(c=> c.id).join() === 'fumarole-ibex', '2. the one card with a ⬆️ / 💀 form: Fumarole Ibex (SKILLVAR1-1 a) ' + cards.filter(has).map(c=> c.id).join()); void pools; }
 
 // ================= 3. Wet yes / no, water vs Burn, fire vs Wet, dry weather, the shock chain (SKILLS3-7) =================
 { const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0), src = put(e, P, 1, 's3-hit1', 0);
@@ -163,7 +164,7 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   ok(['ui.skn-dogfighter', 'ui.sk-dogfighter', 'ui.sk-dogfighter-codex', 'ui.skn-attunement', 'ui.sk-attunement-codex'].concat(['heat', 'cold', 'acid', 'water', 'shock'].flatMap(el=> ['ui.skn-attunement-' + el, 'ui.sk-attunement-' + el])).every(k=> TX[k] && pk[TX[k]]), '4. texts, translated (ja)');
   ok(/\{key:'dogfighter', category:'passive'/.test(app) && /\{key:'attunement', category:'passive', label:TX\('ui\.skn-attunement'\), kind:'selectNumber'/.test(app) && /p\.key==='attunement' \? s3bAttuneHead/.test(app), '4. the app: entries (Attunement picks its element), the "Fire Attunement 1" line');
   // 2026-12-01 (MAPORDER1-D): NEWCARDS3-1 a (owner 12-01 07:48) gave the Great Skua Dogfighter 1; no other carrier, no Attunement carrier
-  ok(J('canonical/cards.json').filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o.dogfighter || o.attunement)).map(c=> c.id).join() === 'great-skua', '4. one carrier: the Great Skua (NEWCARDS3), no Attunement card yet'); }
+  ok(J('canonical/cards.json').filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o.dogfighter || o.attunement)).map(c=> c.id).join() === 'owl-fletcher,hawk-arrowkeeper,archerfish,alpine-swift,great-skua', '4. the Dogfighter carriers: the Great Skua (NEWCARDS3) and four SKILLVAR1-1 a lines (2026-12-01, MAPORDER1-E); no Attunement card yet'); }
 
 // ================= 5. Warning Colours N (NEWCARDS2, owner 11-27 10:03) =================
 { const {e, P} = mk(); put(e, P, 1, 's3-wc', 0); const k = put(e, P, 2, 's3-big', 0), other = put(e, P, 2, 's3-dummy', 1); const ev = swing(e, P, k);

@@ -4899,5 +4899,18 @@
  "Day and night flip every round.": "Siang dan malam bergantian tiap ronde.",
  "Day and night flip each round": "Siang dan malam bergantian tiap ronde",
  "Periodic High Tides.": "Pasang tinggi berkala.",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Kedua pihak dapat 1 Kayu tiap {n} ronde (yang pertama di ronde {m}), di luar yang diberikan kartu."
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Kedua pihak dapat 1 Kayu tiap {n} ronde (yang pertama di ronde {m}), di luar yang diberikan kartu.",
+ "Wound": "Luka",
+ "Its hits stop healing for {n} round{s}.": "Serangannya mencegah penyembuhan selama {n} ronde.",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "Penawar menghapusnya dari unit tanpa Racun. Serangan baru mempertahankan hitungan terlama.",
+ "Crack": "Retak",
+ "Its hits and shots strip up to {n} Shield first.": "Serangan dan tembakannya lebih dulu melepas hingga {n} Perisai.",
+ "Only Shield: Armor stays. Not on ticks.": "Hanya Perisai: Zirah tetap. Tidak pada kerusakan status.",
+ "Excavate": "Gali",
+ "When played, {n} graveyard creatures return as Fossils.": "Saat dimainkan, {n} makhluk dari kuburan kembali sebagai Fosil.",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "Fosil punya setengah Serangan dan Nyawa kartu, tanpa skill dan Tunggu 1. Tidak meninggalkan kartu.",
+ "{name} Fossil": "Fosil {name}",
+ "can’t be healed for {n} more round{s}.": "tidak bisa disembuhkan selama {n} ronde lagi.",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} melukai {t}: tanpa penyembuhan selama {n} ronde 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a} meretakkan Perisai {t}: −{n}."
 }

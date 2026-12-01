@@ -434,7 +434,10 @@
   "worthy": "none",
   "attunement": "none",
   "dogfighter": "none",
-  "warningColours": "none"
+  "warningColours": "none",
+  "wound": "none",
+  "crack": "none",
+  "excavate": "none"
  },
  "swing": [
   "boomerang",
@@ -511,7 +514,9 @@
   "web": "melee",
   "wither": "melee",
   "dogfighter": "any",
-  "attunement": "any"
+  "attunement": "any",
+  "wound": "melee",
+  "crack": "any"
  },
  "against": {
   "armor": "any",
@@ -613,6 +618,9 @@
   "wave": "pushes on its swing; the crash is no hit of its own",
   "worthy": "a retired, empty slot",
   "fletcher": "ENG40 (2026-11-09, owner ENG34-3 c / ENG34-1 b: \"fletcher only works for arrows\"): the arrow form of the Arrow family only (Arrow, Fire Arrow, Ice Arrow, Archer's shot, Twin Shot / Volley arrows, Barrage's physical arrows, an Arrow action); not the Bolts (the bolt form), spits, Snipe, Rocket, Missile, Deal damage or a thrown swing. rides stays 'ranged' (an arrow is a ranged shot); the engine narrows it (bramblewood-engine.js eng40ArrowShot)",
-  "weaponMaster": "ENG40: its arrow bonus as Fletcher's: arrows only (see fletcher)"
+  "weaponMaster": "ENG40: its arrow bonus as Fletcher's: arrows only (see fletcher)",
+  "wound": "MAPORDER1-E (2026-12-01): rides the melee hit, as Wither",
+  "crack": "MAPORDER1-E (2026-12-01): rides every hit and shot (SKILLDIST1: a drop shot carries it); strips Shield before the damage",
+  "excavate": "MAPORDER1-E (2026-12-01): On Play, Revive's Fossil kind: no hit of its own"
  }
 }

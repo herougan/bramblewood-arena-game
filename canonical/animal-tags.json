@@ -65,9 +65,9 @@
   }
  ],
  "counts": {
-  "cards": 982,
-  "creatures": 883,
-  "tagged": 885,
+  "cards": 984,
+  "creatures": 885,
+  "tagged": 887,
   "animals": 408,
   "groups": 155,
   "withSubtype": 100,
@@ -94,9 +94,9 @@
    "ee": 8,
    "flavor": 14,
    "icon": 47,
-   "name": 671,
+   "name": 672,
    "proposed": 20,
-   "type": 70
+   "type": 71
   },
   "topGroups": {
    "otter": 34,
@@ -109,10 +109,10 @@
    "frog": 18,
    "cat": 17,
    "bat": 17,
+   "wolf": 16,
    "rabbit": 16,
    "duck": 16,
    "salamander": 16,
-   "wolf": 15,
    "snake": 15,
    "heron": 14,
    "crow": 13,
@@ -125,10 +125,10 @@
    "crab": 12,
    "bear": 11,
    "badger": 11,
+   "rat": 11,
    "bee": 10,
    "worm": 10,
-   "deer": 10,
-   "rat": 10
+   "deer": 10
   }
  },
  "ownerCalls": [
@@ -10378,6 +10378,26 @@
    "subtype": null,
    "how": "name",
    "note": "NEWCARDS3"
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "name": "Wolfsbane Harrier",
+   "icon": "🐺",
+   "creature": true,
+   "animal": "wolf",
+   "group": "wolf",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "name": "Naked Mole-rat Digger",
+   "icon": "🐀",
+   "creature": true,
+   "animal": "rat",
+   "group": "rat",
+   "subtype": null,
+   "how": "name"
   }
  ]
 }

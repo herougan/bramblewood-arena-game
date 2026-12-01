@@ -4900,5 +4900,18 @@
  "Day and night flip every round.": "낮과 밤이 매 라운드 바뀌어요.",
  "Day and night flip each round": "낮과 밤이 매 라운드 바뀜",
  "Periodic High Tides.": "주기적으로 밀물이 와요.",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "양쪽 모두 {n}라운드마다 목재 1을 얻어요(첫 번째는 {m}라운드). 카드 효과와 별개예요."
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "양쪽 모두 {n}라운드마다 목재 1을 얻어요(첫 번째는 {m}라운드). 카드 효과와 별개예요.",
+ "Wound": "상처",
+ "Its hits stop healing for {n} round{s}.": "공격받은 유닛은 {n}라운드 동안 회복할 수 없어요.",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "독이 없는 유닛이면 치료가 상처를 없애요. 새 공격은 더 긴 횟수를 유지해요.",
+ "Crack": "균열",
+ "Its hits and shots strip up to {n} Shield first.": "공격과 사격이 먼저 방어막을 최대 {n} 벗겨요.",
+ "Only Shield: Armor stays. Not on ticks.": "방어막만: 방어구는 남아요. 지속 피해에는 없어요.",
+ "Excavate": "발굴",
+ "When played, {n} graveyard creatures return as Fossils.": "낼 때 무덤의 생물 {n}마리가 화석으로 돌아와요.",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "화석은 카드의 공격과 체력이 절반이고 스킬 없이 대기 1이에요. 카드를 남기지 않아요.",
+ "{name} Fossil": "{name} 화석",
+ "can’t be healed for {n} more round{s}.": "{n}라운드 더 회복할 수 없어요.",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a}이(가) {t}에게 상처를 입혔어요: {n}라운드 회복 불가 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a}이(가) {t}의 방어막을 깼어요: −{n}."
 }

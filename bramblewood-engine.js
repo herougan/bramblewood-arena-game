@@ -708,7 +708,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events) events.push({type:'death', side:mySide, defId:card.defId, uid:card.uid, reserve:true});
         if(credit) credit.forEach(key=>{ if(kills) kills.add(key); const parts = key.split('|'); ensureStat(stats, parts[0], parts[1]).kills += 1; });
         delete killCredit[card.uid];
-        if(!card.token && !card.bloomCopy && pl.graveyard) pl.graveyard.push(card.rememberSpent ? {defId:card.defId, rememberSpent:true} : {defId:card.defId}); // + a Bloom copy (BL, 2026-10-23); ENG20-1: a used Remember stays used
+        if(!card.token && !card.bloomCopy && !card.fossil && pl.graveyard) pl.graveyard.push(card.rememberSpent ? {defId:card.defId, rememberSpent:true} : {defId:card.defId}); // + a Bloom copy (BL, 2026-10-23); ENG20-1: a used Remember stays used
         if(card.evoStack && pl.graveyard) evoStackToZone(pl, card, pl.graveyard); // Package EV (2026-10-21): its stack goes with it
       })); });
   }
@@ -1671,7 +1671,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // wounded ally unit N at each round start (never a Structure, never the bramble). With no wounded unit it does nothing. Rebuild / Repair
     // are what put Health back on a bramble or a Structure.
     if(round > 1) [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl || !(pl.castleRegen > 0) || pl.hq.hp <= 0) return;
-      const hurt = upkeepUnitsOf(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf && c.hp < c.maxHp && !isStructureCard(c) && !(c.wither > 0)); if(!hurt.length) return;
+      const hurt = upkeepUnitsOf(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf && c.hp < c.maxHp && !isStructureCard(c) && !noHeal(c)); if(!hurt.length) return;
       const t = hurt.length === 1 ? hurt[0] : hurt[Math.floor(rnd() * hurt.length)], h = applyHeal(t, pl.castleRegen, sideOf(pid), events);
       if(h > 0 && recordEvents && events) events.push({type:'heal', cause:'brambleMend', side:sideOf(pid), castle:true, targetSide:sideOf(pid), targetUid:t.uid, targetDefId:t.defId, amount:h}); });
     if(round > 1) [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl || pl.hq.hp <= 0) return; castleRoundActions(players, pid, round, sideOf, stats, events); });
@@ -2831,6 +2831,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(ok('web') && e.web && alive()) webUnit(att, t, numN(e.web, S17_DEF.web), side, tSide, events);
     if(ok('brittle') && e.brittle && alive()) brittleUnit(att, t, numN(e.brittle, 1), side, tSide, events);
     if(ok('wither') && e.wither && alive()) applyWither(attPid, att, t, numN(e.wither, 1), sideOf, events);
+    if(ok('wound') && e.wound && alive()) applyWound(attPid, att, t, numN(e.wound, 1), sideOf, events);
     ['freeze', 'sleep', 'paralyze', 'stunOnHit', 'blind', 'tipsy', 'confuse', 'shock', 'stagger'].forEach(k=>{ if(ok(k) && e[k] && alive()) rollStatusOnHit(k === 'confuse' ? 'confuse' : k, e[k], t, side, att, sideOf, tPid, events); });
     if(ok('psychic') && e.psychic && alive()) psychicHit(attPid, att, t, sideOf, opts.stats || {}, events);
     if(ok('sequestration') && !isNullifier(att) && alive() && e.sequestration) eng24Sequester(att, t, side, tSide, events);
@@ -3485,6 +3486,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(attDef && attDef.effects && attDef.effects.hunter && attDef.effects.hunterVs === 'weaker' && attCard && targetCard.hp > 0 && targetCard.kind !== 'hq' && effAtk(targetCard) < effAtk(attCard)) amt += numN(attDef.effects.hunter, 1); // SKAUD1: Cull N (weaker), the old Predator
     amt += shatterBonus(attDef, targetCard); // Shatter N (2026-10-17): +N on a Frozen unit (a Brittle one 2026-10-19 to DEC20-SKILLS)
     amt += giHitBonus(attDef, targetCard, dmgType) + detonateBonus(attDef, targetCard, dmgType); // Hunter N, Executioner N, Detonate (2026-10-19, package GI)
+    crackShield(attDef, targetCard, dmgType); // Crack N (MAPORDER1-E)
     if(targetCard.kind !== 'hq') amt += attuneBonus(attCard, dmgType); // Attunement N (SKILLS3-11, 2026-11-27)
     amt += wetShockBonus(targetCard, dmgType); // Wet (2026-10-17): +1 lightning damage per Wet counter (wetCountOf)
     // Siege N (2026-10-19, package SK1, owner 21:36: Demolition renamed Siege): +N on Structures (sk1SiegeN: Siege, or an old Demolisher).
@@ -3726,6 +3728,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
     amount += shatterBonus(attDef, card); // Shatter N (2026-10-17): its shots too
     amount += giB + detonateBonus(attDef, card, dmgType); // Hunter N, Executioner N, Detonate: shots too (2026-10-19, package GI)
+    if(!en20Tick) crackShield(attDef, card, dmgType); // Crack N (MAPORDER1-E): shots too
     if(card.kind !== 'hq') amount += attuneBonus(flatAtt, dmgType); // Attunement N (SKILLS3-11, 2026-11-27): a unit's shot or skill of that element
     amount += wetShockBonus(card, dmgType); // Wet (2026-10-17): +1 lightning damage per Wet counter, from any shock hit
     // Feeble/Mighty (2026-09-29) apply to ranged/flat hits too, same "applies everywhere"
@@ -4463,7 +4466,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function applyHeal(card, amount, side, events, hopts){
     let n = Math.max(0, amount|0); if(!card || card.hp<=0 || !n) return 0;
     if(isStructureCard(card)) return 0; // EN8 (2026-10-24, P24-17): a Structure is never healed, only repaired (Repair N, sk2Repair)
-    if(card.wither > 0) return 0; // Wither (2026-10-14): nothing heals a withering unit
+    if(noHeal(card)) return 0; // Wither (2026-10-14) and Wound (MAPORDER1-E): nothing heals the unit
     { const hp = pidOfLive(card); if(hp) n += auraN(curPlayers[hp], 'herbalist'); } // Herbalist N (2026-10-17): every heal on your units heals N more
     if(eng26IsUndead(card) && !(hopts && hopts.ownRegen)) return eng26UndeadHeal(card, n, side, events); // ENG26 (2026-11-06, owner #4): a heal hurts an Undead unit instead
     // 2026-10-19 (package SK1, owner 21:36: "heal only heals now"): no Bleed stanch any more; Bleed comes off with Cleanse.
@@ -6730,6 +6733,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return vs === 'weak' ? sk3Weak(t) : vs === 'bleed' ? t.bleed > 0 : vs === 'wet' ? wetCountOf(t) > 0 : vs === 'exposed' ? t.exposed > 0 : (t.poison > 0 || t.gpoison > 0); } // + Greater Poison (EN4, 2026-10-23)
   // Dogfighter N (2026-11-27, SKILLS3-B, decision SKILLS3-4: owner "Deal additional N damage to flying units"): its hits and shots deal N more to a
   // Flying or Mach unit (flyLevelOf 1 or 2), as Cull does to its status.
+  // Crack N (2026-12-01, package MAPORDER1-E, SKILLDIST1-3): its hits and shots strip up to N of the target's Shield before the damage lands
+  // (rides 'any'; not on a tick). Told as a shieldSoak with crack, so the board's Shield number and break look follow it.
+  function crackShield(attDef, t, dmgType){
+    const n = numN(attDef && attDef.effects && attDef.effects.crack, 1); if(!(n > 0) || !t || t.kind === 'hq' || !(t.shield > 0) || EXPOSE_TICKS.has(dmgType)) return 0;
+    const s = Math.min(t.shield, n); t.shield -= s;
+    if(recordEvents && shieldEvents) shieldEvents.push({type:'shieldSoak', uid:t.uid, defId:t.defId, soaked:s, left:t.shield, crack:true, attDefId:attDef.id});
+    return s; }
   function giHitBonus(attDef, t, dmgType){
     const e = (attDef && attDef.effects) || {}; if(!t || t.kind === 'hq' || !(t.hp > 0) || EXPOSE_TICKS.has(dmgType)) return 0; let b = 0;
     if(e.hunter && hunterMarked(t, hunterVsOf(e))) b += numN(e.hunter, 1);
@@ -6819,9 +6829,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const EN8_DEF = {stonecutterN:1, stonecutterEvery:2, prospectorN:1, fellingN:1, pearlBedN:1, pearlN:1 /* ENG19 */, salvageN:1, salvageMult:2, scavengeN:1, coppiceN:1, driftwoodN:1, windfallLumber:1};
   let en8TrigMemo = null;
   function en8Trigs(e, list, def){
-    if(!e || !(e.stonecutter || e.prospector || e.felling || e.midas || e.pearlBed || e.pearl || e.stockpile || e.revive || e.delivery || e.tribeDelivery)) return list;
+    if(!e || !(e.stonecutter || e.prospector || e.felling || e.midas || e.pearlBed || e.pearl || e.stockpile || e.revive || e.excavate || e.delivery || e.tribeDelivery)) return list;
     const waits = !!(def && Number(def.wait) > 0); // Pearl (ENG19; Pearl Bed before): a Wait 0 card is Ready as it lands (the engine fires no On Ready for it), so it pays On Play
-    if(!en8TrigMemo) en8TrigMemo = new WeakMap(); const key = [e.stonecutter, e.prospector, e.felling, e.pearlBed, e.pearl, e.stockpile, e.revive, waits, e.delivery, e.deliveryRes, e.midas, e.tribeDelivery, e.tribeDeliveryRes].join('|'), m = en8TrigMemo.get(e);
+    if(!en8TrigMemo) en8TrigMemo = new WeakMap(); const key = [e.stonecutter, e.prospector, e.felling, e.pearlBed, e.pearl, e.stockpile, e.revive, e.excavate, waits, e.delivery, e.deliveryRes, e.midas, e.tribeDelivery, e.tribeDeliveryRes].join('|'), m = en8TrigMemo.get(e);
     if(m && m.src === list && m.key === key) return m.out;
     const out = list.slice(), N = (k, d)=> numN(e[k], d);
     if(e.stonecutter) out.push({on:'perTurn', do:'gain', resource:'stone', amount:N('stonecutter', EN8_DEF.stonecutterN), every:EN8_DEF.stonecutterEvery, keyword:'stonecutter'});
@@ -6840,6 +6850,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Stockpile N (ENG9, 2026-10-26, owner EN6-6: "On ready ... is a classic. We need a named skill for this"): On Ready, gain N Lumber, once
     // (its first upkeep Ready; a Wait 0 unit's first upkeep since ENG9). Then it leaves the card (spendOnReady). Name: call ENG9-2.
     if(e.revive) out.push({on:'onSpawn', do:'revive', count:N('revive', 1), keyword:'revive'}); // Revive N (ENG9): On Play, the action (reviveFromGrave)
+    if(e.excavate) out.push({on:'onSpawn', do:'revive', count:N('excavate', 1), fossil:true, keyword:'excavate'}); // Excavate N (MAPORDER1-E): Revive's Fossil kind
     if(e.stockpile) out.push({on:'onReady', do:'gain', resource:'lumber', amount:N('stockpile', 1), keyword:'stockpile'});
     // Delivery {X} (ENG22, 2026-11-03, owner DESIGN1-6: "Maybe call it Delivery {}, like Stockpile {}. Advanced versions (rarely used) of the
     // skill would go past the default of lumber and maybe be like stone or pearls. E.g. Delivery {Pearl x1}."): the one keyword for "a
@@ -7182,7 +7193,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Wait), into a free slot near the source (the nearest free slot; none: it stops). It re-enters as a spawned unit (On Ally Spawn fires,
   // its own On Play doesn't), and it goes to the graveyard again when it dies. The keyword Revive N is On Play: Revive N (en8Trigs).
   // Event spawn {kind:'revive'} and reviveGrave {fromGrave:true}.
-  function reviveFromGrave(players, sideOf, pid, src, n, stats, events){
+  // Excavate N (2026-12-01, package MAPORDER1-E, SKILLDIST1-3): Revive's Fossil kind (fossil): each card comes back as "<Card> Fossil", a token with half
+  // its Attack and Health (rounded up, Health at least 1), no skills and Wait 1 (fossilDefOf); it does not go back to the graveyard.
+  function fossilDefOf(defId){ const base = CARD_DEFS[defId], root = base.derivedFrom || base.id, id = base.id + '~fossil';
+    if(!CARD_DEFS[id]){ const src = base; // its own (levelled) stats
+      CARD_DEFS[id] = derivedDefs[id] = Object.assign({}, src, {id, name: (src.name || root) + ' Fossil' /* the app shows TX('ui.fossil-name') */, attack: Math.ceil((src.attack || 0) / 2), health: Math.max(1, Math.ceil((src.health || 0) / 2)),
+        wait:1, cost:0, stoneCost:0, metalCost:0, uraniumCost:0, graceCost:0, devilryCost:0, prayerReq:0, exileCost:null, darkSummon:false, levelStats:undefined, levelBonus:undefined, levelSkills:undefined,
+        derivedFrom: root, token:true, fossilOf: root, effects: {}}); }
+    derivedDefs[id] = CARD_DEFS[id]; // the app reads it from derivedDefs (a card-defs object shared by two engines made it in the first)
+    return id; }
+  function reviveFromGrave(players, sideOf, pid, src, n, stats, events, fossil){
     const pl = players[pid]; if(!pl) return 0; const isUnit = d=> d && !d.cardType && !d.field && !d.spell && !d.token && !(d.health <= 0) && !d.hatchInto;
     let got = 0;
     for(let k = 0; k < n; k++){
@@ -7190,9 +7210,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const pick = pool[Math.floor(rnd()*pool.length)];
       let slot = null; if(slotMode){ slot = nearestFreeSlot(pl, src && Number.isInteger(src.slot) ? src.slot : 0, false); if(slot === null) break; }
       pl.graveyard.splice(pick.i, 1);
-      const nc = makeBoardCard(pick.g.defId); let lane; if(slotMode) lane = putInSlot(pl, nc, slot); else { lane = pl.row.center.length ? (rnd() < .5 ? 'left' : 'right') : 'center'; pl.row[lane].push(nc); }
-      if(recordEvents && events){ events.push({type:'spawn', side:sideOf(pid), defId:nc.defId, count:1, cause:'triggerSpawn', kind:'revive', uids:[nc.uid], lane, nearUid: src ? src.uid : undefined});
-        events.push({type:'reviveGrave', side:sideOf(pid), defId:nc.defId, uid:nc.uid, fromGrave:true, srcUid: src ? src.uid : undefined}); }
+      const nc = makeBoardCard(fossil ? fossilDefOf(pick.g.defId) : pick.g.defId); if(fossil) nc.fossil = true; let lane; if(slotMode) lane = putInSlot(pl, nc, slot); else { lane = pl.row.center.length ? (rnd() < .5 ? 'left' : 'right') : 'center'; pl.row[lane].push(nc); }
+      if(recordEvents && events){ events.push({type:'spawn', side:sideOf(pid), defId:nc.defId, count:1, cause:'triggerSpawn', kind:'revive', uids:[nc.uid], lane, nearUid: src ? src.uid : undefined, fossil: fossil || undefined});
+        events.push({type:'reviveGrave', side:sideOf(pid), defId:nc.defId, uid:nc.uid, fromGrave:true, srcUid: src ? src.uid : undefined, fossil: fossil || undefined}); }
       fireSpawnFamilyTriggers(players, sideOf, pid, nc, stats, events, 'spawned'); got++;
     }
     if(got){ try{ syncPhaseStats(players, sideOf, events); }catch(e){} }
@@ -7528,6 +7548,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     t.wither = Math.max(t.wither||0, n); t.witherLeft = 3;
     if(recordEvents && events) events.push({type:'statusFx', kind:'wither', side:sideOf(pid), attDefId:att.defId, attUid:att.uid, targetSide:sideOf(otherId(pid)), targetDefId:t.defId, targetUid:t.uid, amount:n});
   }
+  // Wound N (2026-12-01, package MAPORDER1-E, SKILLDIST1-3 / NEWCARDS3-2 a: Wither's no-healing part): its hits stop the target healing for
+  // N rounds (a fresh hit keeps the longer count; it ticks down at upkeep like Webbed). Cure takes it off when it has no Poison to cure.
+  function applyWound(pid, att, t, n, sideOf, events){
+    if(!t || !(t.hp > 0) || !(n > 0) || isStructureCard(t)) return;
+    t.wound = Math.max(t.wound||0, n); t._woundJustSet = true;
+    if(recordEvents && events) events.push({type:'statusFx', kind:'wound', side:sideOf(pid), attDefId:att.defId, attUid:att.uid, targetSide:sideOf(otherId(pid)), targetDefId:t.defId, targetUid:t.uid, amount:t.wound});
+  }
+  function noHeal(c){ return !!c && (c.wither > 0 || c.wound > 0); }
   function applyWitherTicks(players, sideOf, stats, events){
     let any = false;
     [players[1], players[2]].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{ // + a raid's middle / back rows (2026-10-19, RR)
@@ -7656,7 +7684,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(dozing(c) || c.stunned || c.frozen > 0 || c.petrified) continue; // ENG12 (2026-10-28, L10): asleep (stunned, frozen, stone) it neither eats nor throws
         if(players[1].hq.hp <= 0 || players[2].hq.hp <= 0) return;
         const e = effectsOf(c);
-        if(e.banana){ const n = numN(e.banana, 3), hurt = c.hp < c.maxHp && !(c.wither > 0);
+        if(e.banana){ const n = numN(e.banana, 3), hurt = c.hp < c.maxHp && !noHeal(c);
           if(hurt && rnd() < 0.5){ const healed = applyHeal(c, n, sideOf(pid), events);
             if(recordEvents && events) events.push({type:'banana', action:'eat', side:sideOf(pid), uid:c.uid, defId:c.defId, amount:healed, n});
             if(healed > 0) fireHealTriggers(players, sideOf, pid, c, c, healed, stats, events); }
@@ -8577,7 +8605,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           break;
         }
         case 'drawCard': draw(pl, t.count||1, mySide, stats, events); break;
-        case 'revive': reviveFromGrave(players, sideOf, playerId, boardCard, Math.max(1, Math.round(Number(t.count || t.amount) || 1)), stats, events); break; // ENG9 (2026-10-26)
+        case 'revive': reviveFromGrave(players, sideOf, playerId, boardCard, Math.max(1, Math.round(Number(t.count || t.amount) || 1)), stats, events, !!t.fossil); break; // ENG9 (2026-10-26); t.fossil: Excavate (MAPORDER1-E)
         // Exile from your graveyard (2026-10-09, the active Exile zone): each card moved gives its owner 1 Echo.
         case 'exileGrave': {
           for(let k=0; k<(t.count||1) && pl.graveyard.length; k++){
@@ -9943,6 +9971,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(sick.length && eng26IsUndead(sick[0])) eng26UndeadCure(sick[0], cn, sideOf(pl.id), events, c, 'cure'); // ENG26: Bleed instead of the cure
           else if(sick.length){ const t = sick[0]; const p0 = Math.min(cn, t.poison||0); t.poison -= p0; const g0 = Math.min(cn - p0, t.gpoison||0); if(g0 > 0) t.gpoison -= g0;
             if(p0 + g0 > 0 && recordEvents && events) events.push({type:'statusFx', kind:'cure', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(pl.id), targetDefId:t.defId, targetUid:t.uid, amount:p0 + g0, poison:p0, gpoison:g0 || undefined, bleed:0}); } // 2026-10-19 (package HN): a Cure of 0 makes no event
+          else { const w = eng38Best(upkeepUnitsOf(pl).filter(o=> o && !o.gap && o.hp>0 && o.wound > 0), (a,b)=> b.wound - a.wound); // MAPORDER1-E: nothing poisoned, it takes a Wound off
+            if(w){ w.wound = 0; if(recordEvents && events) events.push({type:'statusFx', kind:'cure', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(pl.id), targetDefId:w.defId, targetUid:w.uid, amount:1, poison:0, wound:1, bleed:0}); } }
         }
         // Satiety N (Ecclesia, 2026-10-10, my reading of the name): well fed. At the start of a round at full health it gains +N max HP.
         if(c.hp>0 && def.effects && def.effects.satiety && c.hp >= c.maxHp){
@@ -9985,7 +10015,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // live unit's statuses before a step that can end them, pushStatusEnds() then logs one {type:'statusEnd', status} per status
   // that went from on to off. noteWoke() logs a sleeper woken by damage (the line that wakes it calls it). No rule changes.
   const STATUS_END_KEYS = ['poison','bleed','decay','frozen','asleep','paralyzed','stunned','staggered','blind','tipsy','confused','shocked','corrode','exposed','wither','irradiation','smoke','scar','petrified','bound','invincible','invisible','webbed','brittle','silenced','stymied','exhaust','grounded','stench']; /* + Package SK3 (2026-10-19) */ // + W2 (2026-10-16); + Webbed (2026-10-17); + Brittle (2026-10-19, GI)
-  STATUS_END_KEYS.push('exploit', 'tangled', 'pinDown' /* Bola's Pin (ENG14, 2026-10-30) */, 'feeble', 'hardened', 'emboldened' /* FOCUS2 (2026-11-20) */, 'vulnerable' /* SKILLS3-9 (2026-11-27): wears off */, 'scared' /* SKIN3 (2026-11-20) */); // + Tangled (ENG9, 2026-10-26) // Exploit tokens (2026-10-19, package SK1): the board hears when the last one is used
+  STATUS_END_KEYS.push('exploit', 'tangled', 'pinDown' /* Bola's Pin (ENG14, 2026-10-30) */, 'feeble', 'hardened', 'emboldened' /* FOCUS2 (2026-11-20) */, 'wound' /* MAPORDER1-E */, 'vulnerable' /* SKILLS3-9 (2026-11-27): wears off */, 'scared' /* SKIN3 (2026-11-20) */); // + Tangled (ENG9, 2026-10-26) // Exploit tokens (2026-10-19, package SK1): the board hears when the last one is used
   const statusOn = (c, k)=> k === 'daunt' ? !!(c.daunts && c.daunts.length) : (c[k] === true || c[k] > 0);
   function statusSnap(players){
     if(!recordEvents) return null;
@@ -10539,6 +10569,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.webbed>0){ if(c._webbedJustSet) c._webbedJustSet=false; else c.webbed -= 1; } // Webbed (2026-10-17), same convention
       if(c.pinDown>0){ if(c._pinDownJustSet) c._pinDownJustSet=false; else { c.pinDown = 0; c.pinFreed = turnNo; } } // Bola's Pin (ENG14, 2026-10-30): unspent, it runs out after the next round
       if(c.brittle>0){ if(c._brittleJustSet) c._brittleJustSet=false; else c.brittle -= 1; } // Embrittle's Fragile (2026-10-19, package GI; DEC20-SKILLS), same convention
+      if(c.wound>0){ if(c._woundJustSet) c._woundJustSet=false; else c.wound -= 1; } // Wound N (MAPORDER1-E), same convention
       ['vulnerable', 'feeble', 'hardened', 'emboldened'].forEach(k=>{ if(c[k] > 0){ const j = '_' + k + 'JustSet'; if(c[j]) c[j] = false; else c[k] -= 1; } }); // the status tokens (SKILLS3-9): one off each upkeep, same convention
       sk1UpkeepTick(c); // Exposed N rounds (2026-10-19, package SK1), same convention
       const sk3Hold = sk3UpkeepTick(c, pl, sideOf, events); // Package SK3 (2026-10-19): Silence, Magnet's Grounded, Stymie, Petrify N, the Tide washing Stench
@@ -10927,7 +10958,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(!rv) deathEv.exiled = true; // 2026-10-15 (log only): it goes to the Removal Zone, not the graveyard
         ensureStat(stats, mySide, card.defId).exiled++;
         if(recordEvents && events) events.push({type:'exile', side:mySide, defId:card.defId, zone:'board'});
-      } else if(!card.bloomCopy){ // a Bloom copy leaves no card behind (BL, 2026-10-23)
+      } else if(!card.bloomCopy && !card.fossil){ // a Bloom copy (BL, 2026-10-23) and a Fossil (Excavate, MAPORDER1-E) leave no card behind
         pl.graveyard.push(zoneEntry);
         // Second Burrow, a selfish boon (2026-10-24, package DF3): a marked burrower's first death sends it back to its owner's hand (out of
         // the graveyard again), to be played anew; once a card (boonBack rides on the hand card and the unit it becomes). Not a token, a
@@ -11304,7 +11335,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Bananarang N (2026-10-14, user: "when it goes back to the unit, it has a 1/2 chance to eat the banana for 3 health"): only
         // when it is hurt (like Banana, it never eats at full Health).
         const br = effectsOf(thrower).bananarang;
-        if(br && thrower.hp < thrower.maxHp && !(thrower.wither > 0) && rnd() < 0.5){ const healed = applyHeal(thrower, numN(br, 3), sideOf(pid), events);
+        if(br && thrower.hp < thrower.maxHp && !noHeal(thrower) && rnd() < 0.5){ const healed = applyHeal(thrower, numN(br, 3), sideOf(pid), events);
           if(recordEvents && events) events.push({type:'banana', action:'eat', bananarang:true, side:sideOf(pid), uid:thrower.uid, defId:thrower.defId, amount:healed, n:numN(br, 3)});
           if(healed > 0) fireHealTriggers(players, sideOf, pid, thrower, thrower, healed, stats, events); }
       } else {
@@ -12208,6 +12239,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(!nullHit) wiltOnHit(defCard, sideOf(a.enemyId), events); // Wilting (2026-10-16): the unit that was hit
         if(attDef.effects && attDef.effects.wave && defCard.hp>0) waveHit(players, sideOf, otherId(a.enemyId), a.att, defCard, events, stats, killCredit); // Wave (2026-10-14): push it a column; 2026-10-18: its crash kills go in this swing's book, swept with the swing
         if(e40M && attDef.effects && attDef.effects.wither && defCard.hp>0) applyWither(otherId(a.enemyId), a.att, defCard, numN(attDef.effects.wither, 1), sideOf, events); // Wither N (2026-10-14)
+        if(e40M && attDef.effects && attDef.effects.wound && defCard.hp>0) applyWound(otherId(a.enemyId), a.att, defCard, numN(attDef.effects.wound, 1), sideOf, events); // Wound N (MAPORDER1-E)
         if(attDef.effects && attDef.effects.dragonLightning) dragonLightningStrike(players, sideOf, otherId(a.enemyId), a.att, defCard, numN(attDef.effects.dragonLightning, 1), stats, events, killCredit); // Dragon Lightning N (2026-10-14)
         if(attDef.effects && attDef.effects.electricity) electricityArc(players, sideOf, otherId(a.enemyId), a.att, defCard, numN(attDef.effects.electricity, 1), stats, events, killCredit); // Electricity N (2026-10-14)
         if(attDef.effects && attDef.effects.chainLightning) chainLightningStrike(players, sideOf, otherId(a.enemyId), a.att, defCard, numN(attDef.effects.chainLightning, 2), stats, events, killCredit); // Chain Lightning N (2026-10-17; true = 2, as the editor)

@@ -4898,5 +4898,18 @@
  "Day and night flip every round.": "Nagpapalitan ang araw at gabi bawat round.",
  "Day and night flip each round": "Nagpapalitan ang araw at gabi bawat round",
  "Periodic High Tides.": "Pana-panahong High Tide.",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Parehong panig ay nakakakuha ng 1 Kahoy kada {n} round (ang una sa round {m}), bukod sa ibinibigay ng mga baraha."
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Parehong panig ay nakakakuha ng 1 Kahoy kada {n} round (ang una sa round {m}), bukod sa ibinibigay ng mga baraha.",
+ "Wound": "Sugat",
+ "Its hits stop healing for {n} round{s}.": "Pinipigilan ng mga tama nito ang paggaling nang {n} round.",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "Inaalis ito ng Gamot sa unit na walang Lason. Ang bagong tama ay nagpapanatili ng mas mahabang bilang.",
+ "Crack": "Basag",
+ "Its hits and shots strip up to {n} Shield first.": "Inaalis muna ng mga tama at tira nito ang hanggang {n} Kalasag.",
+ "Only Shield: Armor stays. Not on ticks.": "Kalasag lang: nananatili ang Baluti. Hindi sa tick.",
+ "Excavate": "Hukay",
+ "When played, {n} graveyard creatures return as Fossils.": "Kapag nilaro, {n} nilalang sa libingan ang babalik bilang Fossil.",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "Ang Fossil ay may kalahating Atake at Buhay ng card, walang skill at Hintay 1. Walang naiiwang card.",
+ "{name} Fossil": "Fossil ng {name}",
+ "can’t be healed for {n} more round{s}.": "hindi mapagagaling nang {n} pang round.",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "Sinugatan ni {a} si {t}: walang paggaling nang {n} round 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "Binasag ni {a} ang Kalasag ni {t}: −{n}."
 }

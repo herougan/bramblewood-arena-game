@@ -4898,5 +4898,18 @@
  "Day and night flip every round.": "昼と夜が毎ラウンド入れ替わる。",
  "Day and night flip each round": "昼夜が毎ラウンド入れ替わる",
  "Periodic High Tides.": "定期的な満潮。",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "両陣営が{n}ラウンドごとに木材を1得る（最初はラウンド{m}）。カードの効果とは別。"
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "両陣営が{n}ラウンドごとに木材を1得る（最初はラウンド{m}）。カードの効果とは別。",
+ "Wound": "深手",
+ "Its hits stop healing for {n} round{s}.": "攻撃した相手は{n}ラウンド回復できない。",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "毒のないユニットなら治療で消える。新たな攻撃では長い方の残りが残る。",
+ "Crack": "ひび割り",
+ "Its hits and shots strip up to {n} Shield first.": "攻撃と射撃はまずシールドを最大{n}剥がす。",
+ "Only Shield: Armor stays. Not on ticks.": "シールドのみ。アーマーは残る。継続ダメージには乗らない。",
+ "Excavate": "発掘",
+ "When played, {n} graveyard creatures return as Fossils.": "プレイ時、墓地の生物{n}体が化石として戻る。",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "化石は元の半分の攻撃と体力、スキルなし、待機1。カードは残らない。",
+ "{name} Fossil": "{name}の化石",
+ "can’t be healed for {n} more round{s}.": "あと{n}ラウンド回復できない。",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a}が{t}に深手を負わせた：{n}ラウンド回復不可 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a}が{t}のシールドを割った：−{n}。"
 }

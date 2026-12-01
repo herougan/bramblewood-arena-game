@@ -4900,5 +4900,18 @@
  "Day and night flip every round.": "பகலும் இரவும் ஒவ்வொரு சுற்றும் மாறும்.",
  "Day and night flip each round": "பகலும் இரவும் ஒவ்வொரு சுற்றும் மாறும்",
  "Periodic High Tides.": "அவ்வப்போது உயர் அலைகள்.",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "இரு தரப்பும் {n} சுற்றுக்கு ஒருமுறை 1 மரம் பெறும் (முதலாவது சுற்று {m}-இல்), அட்டைகள் தருவதற்கு மேலாக."
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "இரு தரப்பும் {n} சுற்றுக்கு ஒருமுறை 1 மரம் பெறும் (முதலாவது சுற்று {m}-இல்), அட்டைகள் தருவதற்கு மேலாக.",
+ "Wound": "காயம்",
+ "Its hits stop healing for {n} round{s}.": "இதன் தாக்குதல்கள் {n} சுற்றுகள் குணமாவதைத் தடுக்கும்.",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "நஞ்சு இல்லாத அலகிலிருந்து குணமாக்கல் இதை நீக்கும். புதிய தாக்குதல் நீண்ட எண்ணிக்கையை வைக்கும்.",
+ "Crack": "விரிசல்",
+ "Its hits and shots strip up to {n} Shield first.": "இதன் தாக்குதல்களும் எய்தல்களும் முதலில் {n} கவசம் வரை நீக்கும்.",
+ "Only Shield: Armor stays. Not on ticks.": "கவசம் மட்டும்: காப்பு அப்படியே இருக்கும். நிலை சேதத்தில் இல்லை.",
+ "Excavate": "அகழ்வு",
+ "When played, {n} graveyard creatures return as Fossils.": "விளையாடும்போது, கல்லறையிலிருந்து {n} உயிரினங்கள் புதைபடிவங்களாகத் திரும்பும்.",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "புதைபடிவத்துக்கு அட்டையின் பாதி தாக்குதல், பாதி உயிர், திறன்கள் இல்லை, காத்திரு 1. அட்டை எதுவும் விடாது.",
+ "{name} Fossil": "{name} புதைபடிவம்",
+ "can’t be healed for {n} more round{s}.": "இன்னும் {n} சுற்றுகள் குணமாக்க முடியாது.",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} {t}-ஐக் காயப்படுத்துகிறது: {n} சுற்றுகள் குணமாகாது 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a} {t}-இன் கவசத்தை உடைக்கிறது: −{n}."
 }

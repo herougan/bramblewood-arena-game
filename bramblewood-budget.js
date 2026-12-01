@@ -426,9 +426,9 @@ const CANOPY_UPTIME = 0.4;
 // 2026-10-30 (package TUT2, owner ENG13-3: "just use logic and reduce it, no need to remeasure."): since ENG13 the cover dodges only shots,
 // skills and Flying / thrown swings, not a ground unit's melee swing (it dodged every single-target attack before). CANOPY_SHARE is the share
 // of single-target attacks of those kinds over the live cards on the map lists, each card weighted by the lists it is on
-// (tools/tut2_canopy_share_2026_10_30.js: 162 of 739 = 0.219 -> 0.22), so the multiplier is 1 + 0.37 x 0.4 x 0.22 = x1.033 (was x1.148).
+// (tools/tut2_canopy_share_2026_10_30.js). 2026-12-01 (MAPORDER1-E): re-derived on the CARDMAP1 lists and SKILLVAR1 lines, 171 of 820 = 0.209 -> 0.21.
 // cfg.canopyShare overrides it.
-const CANOPY_SHARE = 0.22;
+const CANOPY_SHARE = 0.21;
 function canopyMultOf(e, cfg){ if(!e || !e.canopyCover || e.evasive || e.flying) return 1; const sh = cfg && cfg.canopyShare != null ? +cfg.canopyShare : CANOPY_SHARE; return 1 + (missMultFor('evasive', cfg) - 1) * CANOPY_UPTIME * sh; } // TUT2: x CANOPY_SHARE
 // Slow (2026-10-30, package TUT2, owner ENG13-2: "maybe just sloth titan, old-growth tortoise and garden snail ... The price should be *0.85
 // instead. So it has more budget!"): a multiplier on the card's skill cost, not a flat price (ENG13 priced it -0.8): a Slow card's other

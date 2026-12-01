@@ -4899,5 +4899,18 @@
  "Day and night flip every round.": "Dia e noite alternam a cada ronda.",
  "Day and night flip each round": "Dia e noite alternam a cada ronda",
  "Periodic High Tides.": "Marés altas periódicas.",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Ambos os lados ganham 1 Madeira a cada {n} rondas (a primeira na ronda {m}), além do que as cartas dão."
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "Ambos os lados ganham 1 Madeira a cada {n} rondas (a primeira na ronda {m}), além do que as cartas dão.",
+ "Wound": "Ferida",
+ "Its hits stop healing for {n} round{s}.": "Os seus golpes impedem a cura durante {n} rondas.",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "Curar retira-a de uma unidade sem Veneno. Um novo golpe mantém a contagem mais longa.",
+ "Crack": "Racha",
+ "Its hits and shots strip up to {n} Shield first.": "Os seus golpes e tiros retiram primeiro até {n} de Escudo.",
+ "Only Shield: Armor stays. Not on ticks.": "Só Escudo: a Armadura fica. Não em danos de estado.",
+ "Excavate": "Escavar",
+ "When played, {n} graveyard creatures return as Fossils.": "Ao ser jogada, {n} criaturas do cemitério voltam como Fósseis.",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "Um Fóssil tem metade do Ataque e da Vida da carta, sem habilidades e Espera 1. Não deixa carta.",
+ "{name} Fossil": "Fóssil de {name}",
+ "can’t be healed for {n} more round{s}.": "não pode ser curada durante mais {n} rondas.",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a} fere {t}: sem cura durante {n} rondas 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a} racha o Escudo de {t}: −{n}."
 }

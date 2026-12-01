@@ -4898,5 +4898,18 @@
  "Day and night flip every round.": "昼夜每回合交替。",
  "Day and night flip each round": "昼夜每回合交替",
  "Periodic High Tides.": "周期性涨潮。",
- "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "双方每 {n} 轮各获得 1 木材（第一次在第 {m} 轮），与卡牌所给叠加。"
+ "Both sides gain 1 Lumber every {n} rounds (the first on round {m}), on top of what cards give.": "双方每 {n} 轮各获得 1 木材（第一次在第 {m} 轮），与卡牌所给叠加。",
+ "Wound": "创伤",
+ "Its hits stop healing for {n} round{s}.": "其攻击使目标{n}回合内无法治疗。",
+ "Cure takes it off a unit with no Poison. A fresh hit keeps the longer count.": "解毒可移除无中毒单位的创伤。新的攻击保留较长的回合数。",
+ "Crack": "碎盾",
+ "Its hits and shots strip up to {n} Shield first.": "其攻击和射击先剥除至多{n}点护盾。",
+ "Only Shield: Armor stays. Not on ticks.": "只剥护盾：护甲保留。状态伤害不触发。",
+ "Excavate": "发掘",
+ "When played, {n} graveyard creatures return as Fossils.": "打出时，墓地中{n}个生物以化石形态归来。",
+ "A Fossil has half the card’s Attack and Health, no skills and Wait 1. It leaves no card behind.": "化石拥有该牌一半的攻击和生命，无技能，等待1。不留下卡牌。",
+ "{name} Fossil": "{name}化石",
+ "can’t be healed for {n} more round{s}.": "还有{n}回合无法治疗。",
+ "{a} wounds {t}: no healing for {n} round{s} 🩹": "{a}重创了{t}：{n}回合内无法治疗 🩹",
+ "{a} cracks {t}’s Shield: −{n}.": "{a}击碎了{t}的护盾：−{n}。"
 }

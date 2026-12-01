@@ -2,6 +2,13 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-01 Package MAPORDER1-E (new skills, SKILLVAR1 lines, boss EXP; owner SKILLDIST1-3 a, SKILLVAR1-1/2 a, BOSSLVL1-1 a, 12-01 07:48 "All a")
+- **Skills** (rules in `bramblewood-engine.js`): **Wound N**: its hits stop healing for N rounds (Wither's no-healing part, NEWCARDS3-2 a); Cure takes it off a unit with no Poison. **Crack N**: its hits and shots strip up to N Shield before the damage. **⬆️ Excavate N**: N graveyard creatures come back as Fossils (half stats rounded up, no skills, Wait 1, a token that leaves no card). Prices are flagged estimates (0.5 / 0.3 / 2.5 a point, NEWCARDS3); looks reuse Scar's mark, the Shield soak and Revive's rise; texts in 12 languages.
+- **Cards:** Wolfsbane Harrier (Map 22 Special) and Naked Mole-rat Digger (Map 35 Special) added; Stonedrop Vulture's drop has Crack 2.
+- **SKILLVAR1** (`tools/skillvar1_apply_2026_12_01.js`, record `docs/balance/maporder1d/maporder1e-2026-12-01.json`): 289 cards take their new lines (starters and the replaced magical cards unchanged), 14 Health cuts (SKILLVAR1-2), level tables re-fitted with the LVL10 generator. 34 cards re-fitted to their map's budget, skills first (a step down or to Level 2), then stats in shape; the MAPORDER1-D pending list is empty and its reader gone.
+- **Boss EXP (BOSSLVL1):** each main map's boss unit fights at the map's skirmish-average level plus one Forge level step (44 / 53 / 62 / 71 Dust for Maps 0-10 / 11-20 / 21-30 / 31-40), never below its fight's level: e.g. Map 22's Walrus Icebreaker Lv 5.22 (deck 5), Map 0's House Cat Lv 1.83 (deck 0). Not on Eye of the Volcano (no skirmish) or the endless Long Burrow.
+- **Housekeeping:** Canopy Cover's attack share re-derived on the new lists (171 of 820 = 0.21, was 0.22); Eye of the Volcano's 20-A-1 (The Ash Ossuary) is a skirmish, so its exclusive sits on one (RW3 rule 5). Road fights move (new lines, boss levels, 20-A-1): a road re-measure is due.
+
 ## 2026-12-01 Package MAPORDER1-D (card fit: CARDMAP1 lists, NEWCARDS3, SKILLVAR1-3 magic swaps, PACKS2; owner CARDMAP1-1/2/3 a, 12-01 07:48 "All a")
 - **Lists** (`tools/cardmap1_apply_2026_12_01.js`, record `docs/balance/maporder1d/`): CARDMAP1's own + carried lists on 35 built Maps 0-36 and the side lists mg / ms / mz / mx; Long Grass Rares and the 6 counter cards moved; Frostfen (24) and Deep Jungle (37-40) lists wait for their maps. Owner picks file follows the lists.
 - **Boss rule** (12-01 00:13): a map's boss unit left its earlier fights on 23 maps; road decks holding cards off the new lists swapped to the list's nearest card (62 legal LISTFIX3 fills + 129 nearest-card fills; MAPORDER1-F re-tunes).
