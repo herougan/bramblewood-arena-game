@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-11-17 (package NAV1, owner OWN-1117-3 23:41 / 23:43): the pages. Main menu, Conquest, Arena (PvP), Dungeons & Raids, Camp (Forge, Nest,
 // Stomping Grounds, Inventory, Wildpaths open from its bar), Shop & Premium (two tabs), Codex. Notices and the Tavern stay panels.
-// The main menu: page tiles in one grid, the notes on one board under it (none hang loose beside the tiles).
+// The main menu: page tiles in one grid, the notes on one board (under it on a phone, a rail beside it from 561 px, NAV2-3; none hang loose).
 // Static checks always run; the browser part runs at 1366 and 390 when index.html and Chromium are there. Build first.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -54,7 +54,10 @@ async function browser(){
         const grid = document.querySelector('#view-home .home-grid'), board = document.querySelector('#view-home .home-notes'), gr = grid.getBoundingClientRect(), br = board.getBoundingClientRect();
         const notes = [...board.children].filter(e=> getComputedStyle(e).display !== 'none'), nr = notes.map(e=> e.getBoundingClientRect());
         out.tiles = [...grid.querySelectorAll('.home-tile')].map(e=> e.dataset.hometab || e.id);
-        out.tethered = nr.length > 0 && nr.every(r=> r.left >= br.left - 6 && r.right <= br.right + 6 && r.top >= gr.bottom) && Math.abs(br.left - gr.left) < 2 && Math.abs(br.width - gr.width) < 2;
+        // 2026-12-01 (package UIFX1): NAV2-3 puts the board in a rail beside the tiles from 561 px (top-aligned with them, every note inside it); phones keep it under the tiles at the grid's width
+        out.beside = br.left >= gr.right - 2; out.rail = {gap: Math.round(br.left - gr.right), dTop: Math.round(br.top - gr.top)};
+        out.tethered = nr.length > 0 && nr.every(r=> r.left >= br.left - 6 && r.right <= br.right + 6 && (out.beside ? r.top >= br.top - 6 && r.bottom <= br.bottom + 6 : r.top >= gr.bottom))
+          && (out.beside ? Math.abs(br.top - gr.top) < 2 && br.left - gr.right < 40 : Math.abs(br.left - gr.left) < 2 && Math.abs(br.width - gr.width) < 2);
         out.sameW = nr.length > 0 && Math.max(...nr.map(r=> r.width)) - Math.min(...nr.map(r=> r.width)) < 3;
         // Camp -> Forge -> back to Camp
         homeGo('deck'); skip(); await wait(400);
@@ -80,7 +83,7 @@ async function browser(){
         homeGo('play', 'arena'); await wait(700); out.arena = {tabs: tabsOf(), map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden};
         switchTab('home'); await wait(200); return out; })()`);
       ok(['play', 'homeArenaBtn', 'homeRaidBtn', 'deck', 'shop', 'codex'].every(x=> r.tiles.includes(x)), `${t} Home tiles are the pages (${r.tiles})`);
-      ok(r.tethered && r.sameW, `${t} the notes sit on one board under the tiles, the grid's width, one size (${r.tethered}, ${r.sameW})`);
+      ok(r.beside === (w > 560) && r.tethered && r.sameW, `${t} the notes sit on one board ${w > 560 ? 'in a rail beside the tiles, top-aligned' : "under the tiles, the grid's width"}, one size (${r.beside}, ${r.tethered}, ${r.sameW}, ${JSON.stringify(r.rail)})`);
       ok(r.camp.join() === 'deck,forge,nest,stomp,inventory' + (r.wp ? ',paths' : ''), `${t} the Camp bar: Camp, Forge, Nest, Stomping Grounds, Inventory, Wildpaths once open (${r.camp}; Wildpaths open: ${r.wp})`);
       ok(r.forge && r.backToCamp === 'deck' && r.nestToCamp === 'deck', `${t} Camp -> Forge -> back to Camp; Nest -> Camp (${r.forge}, ${r.backToCamp}, ${r.nestToCamp})`);
       ok(r.codex, `${t} the Codex is its own page (Browse, no Camp bar)`);

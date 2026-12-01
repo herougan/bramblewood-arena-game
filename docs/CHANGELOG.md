@@ -2,6 +2,13 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-01 Package UIFX1 (ART19 wiring, ANIM2, TEXTFX1; UI only)
+- **Area sprites (ART19):** the conquest map shows the painted tiles (`art/areas/*.png`, lazy, accent rim) for the Arena, Nest, Forge, Flea Market, Raid Banner and group dungeons; daily-dungeon entrances wear the Daily tile, Smugglers' Grotto the side-map gate. The Codex keeps its emoji (CODEX3); the Smith has no spot yet. A failed picture falls back to the emoji.
+- **Battle floor + board frame:** every Maps 0-40 fight stands on `art/battlefields/<map>.png` (Maps 0-19 pick shot 1 or 2 per fight, from the clock, not the fight's random draws) in place of the scene; a 9-slice board frame per material from the art19 table (24 materials, the Arena metal; Rimefire's ash not drawn, plain edge). Frostfen / Deep Jungle backgrounds wait: those maps are not built.
+- **ANIM2:** a Twin Strike / Encore / Coffee extra swing winds up in half the time (strike x0.7), the beat before it x0.6, the cue x0.4, at every speed setting. Animation only.
+- **TEXTFX1:** `textFxHTML(text, kind)` + `.tfx-dance / -jiggle / -flicker / -gradient`; on a boss title (jiggle, the Dragon Lair flicker), Funky Spores' new banner (dance in three colours), a Rare-and-up pull's rarity pill and Home's Next chip (gradient). Still under reduced motion and Effects Off.
+- `tests/nav1-2026-11-17.js` Home check: the notes rail beside the tiles from 561 px (NAV2-3). Lab `manifest/uifx1.js`; test `tests/uifx1-2026-12-01.js`; shots and GIFs in `docs/screens/uifx1/`.
+
 ## 2026-12-01 Package NAV2 + MOBILE3 (navigation, phone and iPad; owner NAV2-1..3 "a", 12-01)
 - **One bar, one sub-nav (player-visible):** the top bar has a backing on every page (token surface); every sub-nav (Camp / Forge bar, Play's slot and tabs, Codex tabs, Arena Ranked | Casual, Camp My Decks | Simulator) is one pill track with the accent fill on the active item, icon + label everywhere (Forge tabs had no labels under 900 px), an edge fade when the row scrolls. Under 900 px a page's own buttons are their own row under the bar.
 - **Touch:** `viewport-fit=cover` + safe-area padding on the bar, the page and Play's floating bar; bar and sub-nav controls 44 px on phones and touch screens (40 px with a mouse); 16 nav / tile hover rules only under `@media (hover:hover)` (no stuck hover after a tap).

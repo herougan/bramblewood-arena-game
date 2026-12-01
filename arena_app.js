@@ -9976,23 +9976,46 @@ function saveBattlefieldBgOverride(v){ try{ localStorage.setItem(BATTLEFIELD_BG_
 // desert Glass Dunes + Pale Desert, volcano the Ashen Peak (19), Sundered Peak (20) + Eye of the Volcano, canopy backdrop on The Canopy.
 const SCENE_OF_MAP = {m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy'};
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
+// 2026-12-01 (package UIFX1): ART19 battle floors (art/battlefields/<id>.png for Maps 0-40; ART19_BF_ALT: maps with a second shot <id>-2.png, one picked
+// per fight) replace the scene for that map; board frames by material (docs/design/art19-2026-11-30.md section 5, one per map; Rimefire's ash is not
+// drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
+const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
+const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
+const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:'sandy-beach', mc:'feather', mp:'moss', mw:'acid', m8:'acid', mu:'mushroom', mh:'thorn', mo:'root',
+  mk:'kelp', m7:'coral', mj:'coral', m5:'sand', md:'sand', my:'bamboo', mpd:'bone', mt:'pine-bark', m6:'snow', m21:'snow', mi:'ice', mfr:'ice', m10:'feather', mv:'stone', m4:'stone',
+  m3:'lava-rock', m9:'metal', marena:'metal', me:'obsidian', m11:'obsidian', mn:'crystal', mlb:'mud', mjd:'glow-moss', mj1:'crystal', mj2:'bamboo', mj3:'glow-moss', mj4:'glow-moss', m23:'brick', m24:'gold'};
+function art19Css(){
+  if(document.getElementById('art19Css')) return;
+  const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(art/battlefields/${id}.png)}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(art/battlefields/${id}-${k + 2}.png)}`)));
+  const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(art/boardframes/${f}.png)}`);
+  const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr).join('\n'); document.head.appendChild(s);
+}
+function art19Cls(id, m){
+  try{ art19Css(); }catch(e){}
+  const fr = ART19_FRAME[id] ? ' bff bff-' + ART19_FRAME[id] : '';
+  if(!ART19_BF.has(id)) return sceneCls(id) + fr;
+  const n = 1 + (ART19_BF_ALT[id] || 0);
+  if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n; // per fight, from the clock: the fight's own random draws stay as they were
+  const v = n > 1 && m ? m.bf19v : 1;
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + fr;
+}
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();
   if(override && override!=='auto'){
     if(override==='calm') return 'map-calm';
     const oc = MAP_BATTLEFIELD_CLASS[override] || '';
-    return oc && MAP_ART_IDS.has(override) ? oc + ' has-floor-art' + sceneCls(override) : oc;
+    return oc && MAP_ART_IDS.has(override) ? oc + ' has-floor-art' + art19Cls(override, m) : oc;
   }
   let mapId = m && m.conquestNode && m.conquestNode.mapId;
   // 2026-10-17 (user: "Is there a thematic background ... for the Arena" / "The raid background is wrong too. it should be deep in the
   // sea."): the Arena's fights stand on the tourney ground, a raid's on its own ground (raidGroundOf: the Abyss for the Goliath).
   if(!mapId && m && m.mode !== 'tutorial'){ const own = (m.raidDef || m.raidBoss) ? raidGroundOf(m) : ARENA_FIGHT_MODES.has(m.mode) && !m.testKit && !m.fxLib ? 'marena' : null;
-    if(own && MAP_BATTLEFIELD_CLASS[own]) return MAP_BATTLEFIELD_CLASS[own] + (MAP_ART_IDS.has(own) ? ' has-floor-art' : ''); }
+    if(own && MAP_BATTLEFIELD_CLASS[own]) return MAP_BATTLEFIELD_CLASS[own] + (MAP_ART_IDS.has(own) ? ' has-floor-art' + art19Cls(own, m) /* UIFX1: the Arena's metal frame */ : ''); }
   // 2026-10-13 (UI audit: the Arena's board was a flat grey box): fights off the map borrow a map's ground, picked once per match.
   if(!mapId && m && m.mode !== 'tutorial'){ if(!m.bfMapId){ const ids = Object.keys(MAP_BATTLEFIELD_CLASS).filter(id=> MAP_ART_IDS.has(id) && id !== 'marena' && id !== 'mabyss'); m.bfMapId = ids.length ? ids[Math.floor(Math.random()*ids.length)] : null; } mapId = m.bfMapId; }
   const cls = (mapId && MAP_BATTLEFIELD_CLASS[mapId]) || '';
   if(!cls && m && m.mode === 'tutorial') return 'bf-tutorial'; // 2026-10-18 (owner: "Make the tutorial background a bit greener"): a fresh-green tint (CSS)
-  return cls && MAP_ART_IDS.has((typeof MAP_ART_ALIAS !== 'undefined' && MAP_ART_ALIAS[mapId]) || mapId) ? cls + ' has-floor-art' + sceneCls(mapId) : cls;
+  return cls && MAP_ART_IDS.has((typeof MAP_ART_ALIAS !== 'undefined' && MAP_ART_ALIAS[mapId]) || mapId) ? cls + ' has-floor-art' + art19Cls(mapId, m) : cls;
 }
 // 2026-09-29, per explicit request ("change its helper text from 'Not drafted, not bought' to a
 // more ecological description"): the 🔁 spawn-only badge's tooltip used to read as a flat rules
@@ -20701,6 +20724,13 @@ function fadeNewBang(el){
 }
 // 2026-11-19 (package RAIDGATE): a map drawn with another map's art (no art of its own): The Deep Dark wears the raid's abyss
 const MAP_ART_ALIAS = {mjd: 'mabyss'};
+// 2026-12-01 (package UIFX1): ART19 area sprites (art/areas/<name>.png, painted 256 px tiles) stand in for a place's emoji on the map; the emoji
+// comes back if the picture fails (a single-file build has no art/ folder). The Codex keeps its emoji until CODEX3; the Smith has no spot yet.
+const AREA_SPRITE_OF = {arena:'arena', nest:'nest', forge:'forge', market:'market', raid:'raid', coop:'dungeon'};
+function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(key)) ? 'dungeon' : null); }
+function areaSpriteHTML(name, fallback){
+  return name ? `<img class="area-sprite" src="art/areas/${name}.png" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
+}
 function mapSpotsHTML(map, positions, progress){
   // 2026-10-08 (user: "a little higher; draw less opaque lines towards their unlocking skirmish"):
   // spots sit further above their skirmish, joined to it by a faint dashed line.
@@ -20729,8 +20759,9 @@ function mapSpotsHTML(map, positions, progress){
     const {x, y} = decorPos(map.id, '~spot:'+sp.key, def);
     if(spAfter) links.push(`<line data-a="${escapeAttr(spAfter)}" data-b="~spot:${sp.key}" x1="${base.x}" y1="${base.y}" x2="${x}" y2="${y}"/>`);
     const open = featureUnlocked(sp.key), waits = !!(sp.needs && !featureUnlocked(sp.needs)); // 2026-10-24 (package MAP, owner 13:16 #20): waits for the Notices
-    return `<button type="button" class="map-spot ${waits ? 'is-waiting' : open?'is-open':'is-new'}${sp.mapHidden ? ' ui6-map-hidden' /* X22: only the layout editor draws it */ : ''}" ${waits ? `data-needs="${escapeAttr(sp.needs)}" aria-disabled="true" ` : ''}data-spot="${sp.key}" data-lkey="~spot:${sp.key}" style="left:${x}%; top:${y}%; --shk:-${((sp.key||"").length*0.7)%5}s;" title="${escapeAttr(sp.name + (waits ? ' — ' + TX('ui.map-locked-for-now') : open ? '' : ' — something new!'))}" aria-label="${escapeAttr(sp.name)}">
-      <span class="map-spot-ico">${sp.icon}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
+    const spr = areaSpriteOf(sp.key); // UIFX1
+    return `<button type="button" class="map-spot ${waits ? 'is-waiting' : open?'is-open':'is-new'}${spr ? ' has-area-sprite' : ''}${sp.mapHidden ? ' ui6-map-hidden' /* X22: only the layout editor draws it */ : ''}" ${waits ? `data-needs="${escapeAttr(sp.needs)}" aria-disabled="true" ` : ''}data-spot="${sp.key}" data-lkey="~spot:${sp.key}" style="left:${x}%; top:${y}%; --shk:-${((sp.key||"").length*0.7)%5}s;" title="${escapeAttr(sp.name + (waits ? ' — ' + TX('ui.map-locked-for-now') : open ? '' : ' — something new!'))}" aria-label="${escapeAttr(sp.name)}">
+      <span class="map-spot-ico">${areaSpriteHTML(spr, sp.icon)}</span>${waits ? '<span class="map-spot-lock" aria-hidden="true">🔒</span>' : open ? '' : '<span class="map-spot-new">!</span>'}<span class="map-spot-name">${escapeHtml(sp.name)}</span></button>`;
   }).join('');
   return (links.length ? `<svg class="map-spot-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${links.join('')}</svg>` : '') + html;
 }
@@ -20830,12 +20861,14 @@ function subMapEntrancesHTML(map, progress){
     // 2026-10-12 (user: "For those submaps whose maps are not caves - change the map icon/logo to be more representative.
     // Lilypad reach should be a lotus flower. and just that!"): only the real caves keep the rock and cave mouth; every other
     // side map is just its own emblem (a lotus, a clover, a nest…), with a padlock badge while it's locked.
+    // 2026-12-01 (package UIFX1): a daily dungeon's way in is the Daily sprite, a real cave's the side-map gate (ART19); other side maps keep their own emblem
+    const art = typeof areaSpriteHTML === 'function', spr = !art ? null : typeof DAILY_DUNGEONS !== 'undefined' && DAILY_DUNGEONS.some(d=> d.mapId === sm.id) ? 'daily' : SUBMAP_CAVES.has(sm.id) ? 'gate' : null;
     if(!SUBMAP_CAVES.has(sm.id)){
-      return `<button type="button" class="map-cave map-subcave map-subemblem ${open ? '' : 'is-locked'}${open && !seen ? ' rel2-pulse' : ''} ${done && done===fightable.length ? 'is-done' : ''}${flairLairMap(sm) ? ' is-lair-final' : ''}" ${open ? `data-submap="${sm.id}"` : ''} ${open || conquestLayoutEdit ? '' : 'disabled'} data-lkey="~sub:${sm.id}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">
-      <span class="mse-ico" aria-hidden="true">${SUBMAP_EMBLEM_SVG[sm.id] || sm.icon}</span>${adminTag}${flairLairMap(sm) ? flairLairEntranceHTML() /* FLAIR1 (2026-10-28): the Dragon Lair's molten ring and crown */ : ''}${open ? '' : '<span class="mse-lock" aria-hidden="true">🔒</span>'}${open && !seen ? '<span class="map-spot-new">!</span>' : ''}${open ? `<span class="msc-name">${escapeHtml(sm.name)}</span>` : ''}</button>`;
+      return `<button type="button" class="map-cave map-subcave map-subemblem${spr ? ' has-area-sprite' : ''} ${open ? '' : 'is-locked'}${open && !seen ? ' rel2-pulse' : ''} ${done && done===fightable.length ? 'is-done' : ''}${flairLairMap(sm) ? ' is-lair-final' : ''}" ${open ? `data-submap="${sm.id}"` : ''} ${open || conquestLayoutEdit ? '' : 'disabled'} data-lkey="~sub:${sm.id}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">
+      <span class="mse-ico" aria-hidden="true">${spr ? areaSpriteHTML(spr, sm.icon) : SUBMAP_EMBLEM_SVG[sm.id] || sm.icon}</span>${adminTag}${flairLairMap(sm) ? flairLairEntranceHTML() /* FLAIR1 (2026-10-28): the Dragon Lair's molten ring and crown */ : ''}${open ? '' : '<span class="mse-lock" aria-hidden="true">🔒</span>'}${open && !seen ? '<span class="map-spot-new">!</span>' : ''}${open ? `<span class="msc-name">${escapeHtml(sm.name)}</span>` : ''}</button>`;
     }
-    return `<button type="button" class="map-cave map-subcave ${open ? '' : 'is-locked'}${open && !seen ? ' rel2-pulse' : ''} ${done && done===fightable.length ? 'is-done' : ''}" ${open ? `data-submap="${sm.id}"` : ''} ${open || conquestLayoutEdit ? '' : 'disabled'} data-lkey="~sub:${sm.id}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">
-      <span class="mc-rock" aria-hidden="true"></span><span class="mc-mouth" aria-hidden="true"></span>${open ? '' : '<span class="mse-lock" aria-hidden="true">🔒</span>'}${open && !seen ? '<span class="map-spot-new">!</span>' : ''}${open ? `<span class="msc-name">${escapeHtml(sm.name)}</span>` : ''}</button>`;
+    return `<button type="button" class="map-cave map-subcave ${open ? '' : 'is-locked'}${open && !seen ? ' rel2-pulse' : ''} ${done && done===fightable.length ? 'is-done' : ''}${spr ? ' has-area-sprite' : ''}" ${open ? `data-submap="${sm.id}"` : ''} ${open || conquestLayoutEdit ? '' : 'disabled'} data-lkey="~sub:${sm.id}" style="left:${p.x}%; top:${p.y}%;" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">
+      ${spr ? `<span class="mse-ico" aria-hidden="true">${areaSpriteHTML(spr, sm.icon)}</span>` : '<span class="mc-rock" aria-hidden="true"></span><span class="mc-mouth" aria-hidden="true"></span>'}${open ? '' : '<span class="mse-lock" aria-hidden="true">🔒</span>'}${open && !seen ? '<span class="map-spot-new">!</span>' : ''}${open ? `<span class="msc-name">${escapeHtml(sm.name)}</span>` : ''}</button>`;
   }).join('');
 }
 // "Boom, transition-zooms into the cave": the parent map zooms into the cave mouth and goes dark, then
@@ -34665,6 +34698,18 @@ function rivalTauntFor(map, node){
   for(let i=0;i<k.length;i++) h = (h*31 + k.charCodeAt(i)) >>> 0;
   return bank[h % bank.length];
 }
+// 2026-12-01 (package TEXTFX1, owner: "Can we make text dance, jiggle, or flicker, transition around a gradient?"): textFxHTML(text, kind) wraps
+// plain text (escaped here) in .tfx-<kind> (arena_template.html): dance = letters bob in a wave (one span a letter, the words kept for screen readers),
+// jiggle = a short wobble now and then, flicker = a lantern's uneven glow, gradient = colours slide through the letters (--tfx-a/b/c, tokens by default).
+// Still under reduced motion and Effects Off (CSS). Used on a boss's title, Funky Spores' banner, a Rare-and-up pull's rarity and Home's Next chip.
+const TEXT_FX = ['dance', 'jiggle', 'flicker', 'gradient'];
+function textFxHTML(text, kind){
+  const t = String(text == null ? '' : text);
+  if(!TEXT_FX.includes(kind)) return escapeHtml(t);
+  if(kind !== 'dance') return `<span class="tfx tfx-${kind}">${escapeHtml(t)}</span>`;
+  const parts = typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter().segment(t)].map(x=> x.segment) : [...t];
+  return `<span class="tfx tfx-dance"><span class="sr-only">${escapeHtml(t)}</span>${parts.map((ch, i)=> `<span aria-hidden="true" style="--i:${i}">${ch === ' ' ? '&nbsp;' : escapeHtml(ch)}</span>`).join('')}</span>`;
+}
 // Boss entrance (2026-10-07, effects list two): as a boss's versus opener closes, the ground
 // quakes, dust rings the enemy castle and a title card with the boss's name sweeps across.
 function bossEntrance(node, lair){
@@ -34673,8 +34718,9 @@ function bossEntrance(node, lair){
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bf = document.getElementById('battlefieldEl');
   const card = document.createElement('div'); card.className = 'boss-title' + (lair ? ' is-lair' : ''); card.setAttribute('role', 'status');
-  card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${escapeHtml(node.name)}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
-    : `<span class="bt-kicker">${escapeHtml((KIND_LABEL[node.kind]||'Boss').replace(/^\S+\s/, ''))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${escapeHtml(node.name)}</span>`;
+  const fxName = k=> typeof textFxHTML === 'function' ? textFxHTML(node.name, k) : escapeHtml(node.name); // TEXTFX1 (typeof: the Effects Lab copies this function alone)
+  card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
+    : `<span class="bt-kicker">${escapeHtml((KIND_LABEL[node.kind]||'Boss').replace(/^\S+\s/, ''))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
   (bf || document.body).appendChild(card); setTimeout(()=> card.remove(), lair ? 3500 : 1900); // FLAIR1 (2026-10-28): the lair's card stays up longer
   try{ fxHook('bossEntrance', node, lair); }catch(e){} /* 2026-11-27 (VFX1): a sea, mage or skeleton boss's own look (FX.V.hooks.bossEntrance) */
   try{ fxHook('bossArrive', node, lair); }catch(e){} // 2026-11-29 (VFX4): every boss's crown (FX.V.hooks.bossArrive)
@@ -41084,6 +41130,7 @@ function renderMatchUI(){
     </div>
     <div class="battlefield ${ui23DarkLevel(m) ? 'bf-lantern bf-dark-' + ui23DarkLevel(m) : ''} ${battlefieldMapClass(m)} ${(()=>{ const tr = terrainOfMatch(m); return tr ? `terrain-on terrain-${tr.t ? tr.t.biome : "ash"}${Number(tr.rules.eruption) > 0 ? " volcanic" : ""}` : ""; })()} ${matchIsRainy(m) ? 'is-raining' : ''} ${suddenDeathSky(m) ? 'sudden-death' : ''} ${isWetField(m) ? 'wet-field' : ''}" id="battlefieldEl">
       ${flairLairMatch(m) ? '<div class="fl1-vignette" aria-hidden="true"></div>' /* FLAIR1 (2026-10-28): the Dragon Lair's last fight: a quiet ember edge, under the cards, never over them */ : ''}
+      <i class="bf-frame" aria-hidden="true"></i>${'' /* 2026-12-01 (package UIFX1): the map's ART19 board frame (shown by .bff-<material>) */}
       ${hpRibbonHTML(m, 'B', topLabel)}
       <div class="battlefield-inner" id="battlefieldInner" style="${(()=>{ const t = battlefieldTransformCSS(); return t ? `transform:${t}` : ''; })()}">
         ${reserveRowsOf(m) >= 2 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' : ''}" id="resEnemy2" data-respid="2" data-resrow="2"></div>` : ''}${reserveRowsOf(m) >= 1 ? `<div class="board-row reserve-row enemy${m.raidFull ? ' raid-rows' : m.coop ? ' coop-rows' /* 2026-10-30 (package COOP3, W10): a group dungeon's rows are drawn at full size (CSS .coop-rows); the vault's own middle row hides while empty */ : ''}" id="resEnemy1" data-respid="2" data-resrow="1"></div>` : ''}
@@ -48065,6 +48112,7 @@ async function resolveRoundCore(opts){
   if(QUEST_COUNTING_MODES.has(m.mode) && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED'); // 2026-10-18 (package C)
   if(m.mode !== 'sandbox') (m._csEv || (m._csEv = [])).push(events); // 2026-10-17 (card stats): kept for the tally at match end (recordCardStatsForMatch), nothing read now
   const mainEvents = settleDeathsEarly(groupForkLines(events.filter(ev=> ev.type!=='waitTick' && ev.type!=='ready' && ev.type!=='hatch' && !emptyHealEvent(ev)))); // 2026-10-19 (package HN): 0 heals out // + one Fork swing's lines together (2026-10-17) // 2026-10-17: each death right after its killing blow
+  anim2MarkMultiStrike(mainEvents); // 2026-12-01 (package ANIM2): a Twin / Triple Strike's extra swings play quicker
   clearArrivalHold(m); // 2026-10-17: anything held for an arrival replay is settled by now
   const waitEvents = events.filter(ev=> ev.type==='waitTick' || ev.type==='ready' || ev.type==='hatch'); // an egg cracks open right after its Ready (2026-10-14)
   // 2026-09-17 follow-up ("there should be a 'fight' sign before the combat anims begin"):
@@ -51074,6 +51122,23 @@ function forkSwingVfx(ev){
   // a line at the castle shows there (FX.A.prongCastle on its hitHQ), not as a thrust into the empty column
   F.forkSwing(attEl, pts.filter((p, i)=> !(lines[i] && lines[i].castle)), {kind:ev.kind, delay: Math.max(0, am.windup + am.impactPad - 130)});
 }
+// 2026-12-01 (package ANIM2, owner: "Twin strikes and triple strikes go to happen faster."): after a Twin Strike / Encore / Coffee cue ('frenzy' with
+// twin), that attacker's extra swings are marked 'swing' (shorter wind-up, strike and beat, ANIM2_K), the swing before the cue 'gap' (a shorter beat)
+// and the cue itself 'cue'. Applied before the speed setting divides, so every speed gets the same share. Animation only: the events are unchanged.
+const ANIM2_SWING_TYPES = new Set(['hit', 'hitHQ', 'evaded', 'blindMiss', 'sweepWhiff', 'tipsySwing']);
+const ANIM2_K = {gap: 0.6, swing: 0.6, cue: 0.4, windup: 0.5, strike: 0.7};
+let ANIM2_NOW = false; // true while an extra swing's look starts (renderVfxForEvent), read by animMs
+function anim2MarkMultiStrike(events){
+  if(!Array.isArray(events)) return events;
+  let bonus = null;
+  for(let i = 0; i < events.length; i++){ const e = events[i]; if(!e) continue;
+    if(e.type === 'frenzy' && e.twin && e.attUid != null){ bonus = String(e.attUid); e._anim2 = 'cue';
+      for(let j = i - 1; j >= Math.max(0, i - 12); j--){ const p = events[j]; if(p && ANIM2_SWING_TYPES.has(p.type) && String(p.attUid) === bonus){ if(!p._anim2) p._anim2 = 'gap'; break; } }
+      continue; }
+    if(bonus && ANIM2_SWING_TYPES.has(e.type)){ if(String(e.attUid) === bonus) e._anim2 = 'swing'; else bonus = null; }
+  }
+  return events;
+}
 function settleDeathsEarly(events){
   if(!Array.isArray(events)) return events;
   for(let d = 0; d < events.length; d++){
@@ -51147,6 +51212,7 @@ function delayForEvent(ev, prevKind){
   // always-available multiplier — see the ffBtn wiring in renderMatchUI): 1x/1.5x/2x/3x.
   // Floor it so even at 3x each event still gets a couple of visible frames.
   base = vis4AvalancheBeat(ev, base); // 2026-10-27 (package VIS4, K9)
+  if(ev._anim2 && ANIM2_K[ev._anim2]) base = Math.round(base * ANIM2_K[ev._anim2]); // 2026-12-01 (package ANIM2): a multi-strike's gap, cue and extra swings
   const mult = (matchState && matchState.speedMult) || 1;
   return Math.max(18, Math.round(base / mult));
 }
@@ -52406,7 +52472,8 @@ function sharpBoard(){ return !!(typeof matchState!=='undefined' && matchState &
 function animMs(){
   const mult = (matchState && matchState.speedMult) || 1;
   const sd = (ms, floor)=> Math.max(floor||40, Math.round(ms/mult));
-  return { windup: sd(390,50), strike: sd(570,70), projectile: sd(690,70), impactPad: sd(180,30), death: sd(Math.round((sharpBoard() ? 320 : 480) * (typeof fxStyle === 'function' && fxStyle() === 'minimal' ? 0.6 : 1)),120) }; // Minimal style: shorter deaths (2026-10-17)
+  const k2 = typeof ANIM2_NOW !== 'undefined' && ANIM2_NOW ? ANIM2_K : {windup: 1, strike: 1}; // 2026-12-01 (package ANIM2): an extra Twin / Triple Strike swing winds up and lands quicker (typeof: the Effects Lab copies this function alone)
+  return { windup: sd(390*k2.windup, 50*k2.windup), strike: sd(570*k2.strike, 70*k2.strike), projectile: sd(690,70), impactPad: sd(180,30), death: sd(Math.round((sharpBoard() ? 320 : 480) * (typeof fxStyle === 'function' && fxStyle() === 'minimal' ? 0.6 : 1)),120) }; // Minimal style: shorter deaths (2026-10-17)
 }
 // 2026-11-13 (package ANIM1, owner 2026-11-12 23:47 note 9): camera and layout moves (zoom, pan, cards gliding to a new layout) follow the
 // game speed only part of the way: game 0.5 / 1 / 1.5 / 2 / 3 / 4 / 5 -> 0.75 / 1 / 1.2 / 1.4 / 1.6 / 2.0 / 2.5, straight lines between.
@@ -56041,9 +56108,16 @@ function field3LogText(ev, nm){
   if(ev.type === 'statusFx') return {cls:'', text: ev.kind === 'wakeful' ? TX('ui.c3-log-wakeful', {name: nm(ev.targetDefId)}) : TX(ev.kind === 'sleep' ? 'ui.f3-log-spore-blue' : 'ui.f3-log-spore-pink', {name: nm(ev.targetDefId)})};
   return null;
 }
+// 2026-12-01 (package TEXTFX1): a burst round's banner: "🍄 Funky Spores" dancing in three colours over the board for the warning's length
+function funkyBanner(){
+  const bf = document.getElementById('battlefieldEl'); if(!bf || !fxAtLeast('low')) return;
+  const b = document.createElement('div'); b.className = 'tfx-banner tfx-funky'; b.setAttribute('aria-hidden', 'true');
+  b.innerHTML = `${FIELD2.funkySpores.icon} ${textFxHTML(FIELD2.funkySpores.name, 'dance')}`;
+  bf.appendChild(b); setTimeout(()=> b.remove(), (window.FX && FX.V ? FX.V.FUNKY_WARP_MS : 900) + 700);
+}
 function field3Vfx(ev){
   if(!ev || ev.type !== 'fieldTick' || !matchState) return; const m = matchState, rc = ev.uid != null && m.replayCards ? m.replayCards[ev.uid] : null;
-  if(ev.field === 'funkySpores' && ev.uid == null){ try{ if(fxAtLeast('low')) BattleMusic.warp(window.FX && FX.V ? FX.V.FUNKY_WARP_MS : 900); }catch(e){} return; }
+  if(ev.field === 'funkySpores' && ev.uid == null){ try{ if(fxAtLeast('low')) BattleMusic.warp(window.FX && FX.V ? FX.V.FUNKY_WARP_MS : 900); }catch(e){} try{ funkyBanner(); }catch(e){} return; }
   if(ev.field === 'funkySpores'){ const el = boardCardEl(ev.uid); if(rc) rc.poison = ev.total != null ? ev.total : (rc.poison||0) + 1;
     if(el) try{ floatText(el, TX('ui.en7-float-poison', {n: 1}), 'poison'); SoundKit.poisonApply(); if(window.FX && FX.V && !reducedMotion()) FX.V.fieldMark(el, {kind:'poison', level: fxAtLeast('med') ? 'high' : 'low'}); }catch(e){}
     try{ updateCardStatusDisplay(ev.uid); }catch(e){} return; }
@@ -56914,6 +56988,7 @@ function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return; // 2026-10-19 (package HN): nothing healed, nothing shown
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; } // one Fork / Trident / Pitchfork swing (2026-10-17)
   try{ lightningBoltOf(ev); }catch(e){} // 2026-10-17: a lightning hit's bolt (ev._bolt), before any pass reads it
+  ANIM2_NOW = !!(ev && ev._anim2 === 'swing'); if(ANIM2_NOW) Promise.resolve().then(()=>{ ANIM2_NOW = false; }); // 2026-12-01 (package ANIM2): animMs reads it while this event's look starts
   try{ en2Vfx(ev); }catch(e){} // EN2 (2026-10-23)
   try{ en3Vfx(ev); }catch(e){} // EN3 (2026-10-23)
   try{ en4Vfx(ev); }catch(e){} // EN4 (2026-10-23)
@@ -60358,7 +60433,7 @@ function renderHome(){
       ${'' /* 2026-10-17 (user: "No need for "Start the tutorial" button since we get right into it."): removed; a paused tutorial resumes from the 🎓 on the Outskirts map */}
       ${loadTutorialDone() || adminModeEnabled || devModeEnabled ? `<div class="home-grid">
         ${rejoin ? `<button class="btn primary big home-menu-btn home-tile home-play is-rejoin" id="homeRejoinBtn"><span class="tab-emoji">▶️</span><span>Continue</span><small class="home-sub">${escapeHtml(rejoin)}</small></button>`
-          : `<button class="btn primary big home-menu-btn home-tile home-play" data-hometab="play"${sub.playMap ? ` data-fix8map="${escapeAttr(sub.playMap)}"` : ''}><span class="tab-emoji">⚔️</span><span>Play</span>${sub.play ? `<small class="home-sub">${escapeHtml(sub.play)}</small>` : ''}</button>`}
+          : `<button class="btn primary big home-menu-btn home-tile home-play" data-hometab="play"${sub.playMap ? ` data-fix8map="${escapeAttr(sub.playMap)}"` : ''}><span class="tab-emoji">⚔️</span><span>Play</span>${sub.play ? `<small class="home-sub">${textFxHTML(sub.play, 'gradient') /* TEXTFX1 */}</small>` : ''}</button>`}
         ${arenaHome ? arenaTile : ''}
         ${raidHome || dgHome ? `<button class="btn primary big home-menu-btn home-tile" id="homeRaidBtn"><span class="tab-emoji">🐲</span><span>${escapeHtml(drLabel)}</span><small class="home-sub">${escapeHtml(sub.raid || (dgHome ? dungeonTabLabel() : 'Team up against a raid boss'))}</small></button>` : ''}
         ${big('deck','⛺','Camp')}${big('shop','🛒', merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')}${big('codex','📖','Codex')}
@@ -64026,6 +64101,7 @@ function openPackAnimation(pack, opened, opts){
       fxHook('packCardRevealed', c, r, d); // batch D (2026-10-15, docs/effects-lab-contract.md)
       // light rays in the card's rarity colour: soft for Rare and up, bigger and faster for Epic and up
       if(stage){ const t = tierOf(r.id); if(t >= 4 || r.isNew){ stage.style.setProperty('--ray', rarityStops(d.rarity||'common')[0]); stage.classList.add('is-rays'); stage.classList.toggle('is-rays-big', t >= 7); } }
+      { const rar = tierOf(r.id) >= 4 && c.querySelector('.po2-rar'); if(rar) rar.innerHTML = textFxHTML(rar.textContent, 'gradient'); } // 2026-12-01 (package TEXTFX1): a Rare-and-up pull's rarity shimmers in its colours
       // 2026-10-08: sparks (rarer cards spark far more often), and the card moves on by itself after 3 s.
       const sp = sparkChance(d.rarity);
       if(Math.random() < sp/2){ c.classList.add('is-superspark'); burst(c, ['🌟','💎','✨','🌈','✨'], 46); sfx('rareRise', true); }

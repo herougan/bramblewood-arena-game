@@ -2005,6 +2005,14 @@
   .battlefield.has-floor-art[class*="scene-"]::before{content:""; position:absolute; left:0; right:0; top:0; height:44%; z-index:-1; pointer-events:none; image-rendering:pixelated;
     background:linear-gradient(180deg, rgba(0,0,0,calc(.30 + var(--scene-dim, 0))), rgba(0,0,0,calc(.42 + var(--scene-dim, 0)))), var(--scene-bg) center bottom / cover no-repeat;
     -webkit-mask-image:linear-gradient(180deg, #000 55%, transparent); mask-image:linear-gradient(180deg, #000 55%, transparent);}
+  /* 2026-12-01 (package UIFX1): ART19 battle floor and board frame (arena_app.js art19Cls injects the URLs): the painting under the map art's scrim, its ground strip mid-board; the frame is a 9-slice ring under the cards */
+  .battlefield.has-floor-art.bf19{background:
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(0,0,0,.18) 0%, rgba(0,0,0,.48) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.40)),
+    var(--bf-art) center 58% / cover no-repeat, #1b2418;}
+  .battlefield > .bf-frame{display:none;}
+  .battlefield.bff{border-radius:8px; --bf-inner-r:7px;}
+  .battlefield.bff > .bf-frame{display:block; position:absolute; inset:0; z-index:1; pointer-events:none; border:18px solid transparent; border-image:var(--bf-frame) 17% / 18px round; image-rendering:pixelated;}
   /* 2026-09-21 (explicit bug report: "the map keeps zooming in and out erratically. the zoom out
      should be within the battlefield only.. nothing changes to the outer border"): the zoom-to-fit
      transform (fitBattlefieldZoom(), arena_app.js) used to sit directly on .battlefield itself —
@@ -2971,6 +2979,24 @@
   .boss-title .bt-name{font:900 clamp(26px, 4.4vw, 44px)/1 'Baloo 2', system-ui, sans-serif; text-shadow:0 3px 0 rgba(0,0,0,.5), 0 0 18px rgba(255,120,60,.45);}
   @keyframes bossTitle{0%{opacity:0; transform:translateX(-14%) scaleY(.6);} 14%{opacity:1; transform:translateX(0) scaleY(1);} 80%{opacity:1; transform:translateX(2%);} 100%{opacity:0; transform:translateX(12%);}}
   @media (prefers-reduced-motion: reduce){ .boss-title{animation:none; opacity:1;} }
+  /* 2026-12-01 (package TEXTFX1): text effects (arena_app.js textFxHTML): translate / rotate / scale / opacity and a sliding background only (no filter, no transform for GSAP to fight); still under reduced motion and Effects Off */
+  .tfx{display:inline-block;}
+  .tfx-dance > [aria-hidden]{display:inline-block; animation:tfxDance 1.1s ease-in-out infinite; animation-delay:calc(var(--i, 0) * 80ms);}
+  @keyframes tfxDance{0%, 100%{translate:0 0; rotate:0deg;} 30%{translate:0 -.2em; rotate:-5deg;} 60%{translate:0 .05em; rotate:4deg;}}
+  .tfx-jiggle{transform-origin:50% 65%; animation:tfxJiggle 2.2s ease-in-out infinite;}
+  @keyframes tfxJiggle{0%, 55%, 100%{rotate:0deg; scale:1;} 60%{rotate:-3deg; scale:1.05;} 67%{rotate:3deg;} 74%{rotate:-2deg;} 81%{rotate:1deg; scale:1;}}
+  .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
+  @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
+  .tfx-gradient{background:linear-gradient(90deg, var(--tfx-a, var(--accent)), var(--tfx-b, var(--attack)), var(--tfx-c, var(--health)), var(--tfx-a, var(--accent))) 0 50% / 200% 100% repeat-x;
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s linear infinite;}
+  @keyframes tfxGradient{to{background-position:200% 50%;}}
+  .home-play .home-sub .tfx-gradient{--tfx-a:var(--accent-ink); --tfx-b:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-c:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
+  .po2-rar .tfx-gradient{--tfx-a:#fff; --tfx-b:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-c:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
+  .tfx-banner{position:absolute; left:50%; top:16%; z-index:40; translate:-50% 0; pointer-events:none; padding:6px 18px; border-radius:999px; white-space:nowrap;
+    font:900 clamp(20px, 3.4vw, 32px)/1.1 'Baloo 2', system-ui, sans-serif; color:var(--ink); background:color-mix(in srgb, var(--bg) 80%, transparent); box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+1){color:var(--health);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+2){color:var(--accent);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n){color:var(--attack);}
+  @media (prefers-reduced-motion: reduce){ .tfx, .tfx > *{animation:none !important;} }
+  html[data-fx="none"] .tfx, html[data-fx="none"] .tfx > *{animation:none !important;}
   /* Raindrops on cards (2026-10-07): see isWetField(). A tall layer of droplets slides slowly down
      inside each card's art box (transform only). Each card's drops start at a different point. */
   .board-card .rain-drops{display:none;} html[data-fx="high"] .board-card .rain-drops{display:block; position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; z-index:3;}
@@ -6098,6 +6124,7 @@
     .tabs{width:100%; justify-content:space-between;}
     .tab-btn{flex:1; padding:8px 6px; font-size:12.5px;}
     .battlefield{padding:8px; border-radius:12px; margin-bottom:10px; --bf-inner-r:11px;} /* the castle bars follow this curve (2026-10-17) */
+    .battlefield.bff > .bf-frame{border-width:7px; border-image-width:7px;} /* 2026-12-01 (package UIFX1): a thinner frame inside the phone's 4-8 px padding */
     .battlefield-divider{margin:3px 4px;}
     /* min-height matches this breakpoint's own --match-card-h + 18px top/bottom padding —
        same reasoning as the desktop .board-row fix above: it must never be shorter than a card
@@ -8010,6 +8037,13 @@
   .cnp-c13-note{margin:6px 0 0; font-size:12.5px; opacity:.9;}
   @keyframes mseBob{50%{transform:translateY(-3px);}}
   @media (prefers-reduced-motion: reduce){ .map-subemblem .mse-ico{animation:none;} }
+  /* 2026-12-01 (package UIFX1): ART19 area sprites (arena_app.js areaSpriteHTML): a small painted tile with an accent rim where the emoji was */
+  .area-sprite{display:block; width:48px; height:48px; border-radius:12px; object-fit:cover; image-rendering:pixelated; box-shadow:0 0 0 2px var(--accent), 0 5px 12px rgba(0,0,0,.45);}
+  .map-spot.has-area-sprite .map-spot-ico{width:48px; height:48px; font-size:30px;}
+  .map-subcave.has-area-sprite{width:52px; height:52px; display:flex; align-items:center; justify-content:center;}
+  .map-subcave.has-area-sprite:not(.map-subemblem) .mse-ico{display:inline-flex; filter:drop-shadow(0 0 8px rgba(255,240,200,.4));}
+  .map-subcave.has-area-sprite.is-locked:not(.map-subemblem) .mse-ico{filter:grayscale(.85) brightness(.75);}
+  .map-subcave.has-area-sprite .mse-lock{position:absolute; right:-4px; bottom:-4px; font-size:14px;}
   .submap-iris{position:fixed; z-index:1900; overflow:hidden; pointer-events:none;}
   /* 2026-10-14: a daylight side map zooms the whole map layer in and out; nothing scrolls while it does. */
   html.submap-zooming, html.submap-zooming body{overflow:hidden !important;}
