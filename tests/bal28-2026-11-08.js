@@ -62,7 +62,11 @@ for (const [code, p] of Object.entries(PINS)) { if (/\(SKIR1( fit)?\): /.test(li
 // ---- 3. untouched ----
 const CB = J('canonical/characters.json').find(c => c.id === 'canopy-bower');
 ok(CB && CB.health === 26 && JSON.stringify(CB.effects) === JSON.stringify({ habitatBonus: { kin: ['Rainforest', 'Savanna'], atk: 1, hp: 2 } }), 'the Canopy Bower unchanged (CONTENT18-3 is the owner\'s)');
-canopy.nodes.filter(n => n.deck).forEach(n => { G.NODE_MAP_HINT.set(n, 'my'); const r = G.fightRules('my', n);
+// 2026-12-01 (FIELD3): 14-A-1, 14-A-2, 14-A-3, 14-A-4 -> 14-A-5 (the only Canopy fight with High Canopy and Rain both under canonical/map-fields.json)
+const F3 = J('canonical/map-fields.json').maps.my.fights;
+const canopyRain = canopy.nodes.filter(n => n.deck && F3[n.key] && F3[n.key].fields.includes('canopy') && F3[n.key].fields.includes('rain'));
+ok(canopyRain.length >= 1, 'a Canopy fight still carries High Canopy and Rain (FIELD3): ' + canopyRain.map(n => n.key).join(', '));
+canopyRain.forEach(n => { G.NODE_MAP_HINT.set(n, 'my'); const r = G.fightRules('my', n);
   ok(r.canopy === true && r.field === 'rain' && (!r.terrain || r.terrain.name === 'Old Woods'), n.key + ': canopy fields kept (High Canopy, Spring Rain, Old Woods)'); });
 ok(!/BAL28/.test(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8')), 'cards.json carries no BAL28 edit');
 ok(![...lines.entries()].some(([code, l]) => /^5-/.test(code) && /BAL28/.test(l)), 'no Gatorback Swamp fight carries a BAL28 edit');

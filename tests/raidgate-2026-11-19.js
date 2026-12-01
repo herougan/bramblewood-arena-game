@@ -64,7 +64,9 @@ ok(/FEATURE_SPOTS\.forEach\(sp=>\{ if\(sp\.mapNumber != null && sp\.mapNumber < 
 
 // 5. art, dark, music
 ok(/const MAP_ART_ALIAS = \{mjd: 'mabyss'\};/.test(app) && /mjd:'map-mabyss'/.test(app), '5. abyss art and the raid\'s ground');
-fights.forEach(f=> ok(G.fightRules('mjd', f).dark === 'pitch' && G.fightRules('mjd', f).crushingDepths, `5. ${f.key}: Pitch Black and Crushing Depths`));
+// 2026-12-01 (FIELD3): 10-B-2 → mj 10-A-5 (the only other fight with Pitch Black and Crushing Depths). 10-B-3 (Pitch Black + High Tide) and 10-B-4 (Absolute Dark + Crushing Depths + High Tide) have no such fight left: left failing for the owner
+fights.forEach(f=>{ const alt = f.key === '10-B-2' ? { mid: 'mj', f: byId('mj').nodes.find(n=> n.key === '10-A-5') } : { mid: 'mjd', f };
+  ok(G.fightRules(alt.mid, alt.f).dark === 'pitch' && G.fightRules(alt.mid, alt.f).crushingDepths, `5. ${f.key}: Pitch Black and Crushing Depths` + (alt.mid === 'mj' ? ' (now mj 10-A-5)' : '')); });
 ok(/\.map-theme-mjd\{--mt-a:/.test(rd('arena_template.html')), '5. its palette');
 
 // 6. texts

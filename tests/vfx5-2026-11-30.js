@@ -35,8 +35,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
 const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
-// Map 17's 17-5 (Freezing, Frost, Frostbite and the Frigid weather card), three units a side
-const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-5'); await new Promise(r=> setTimeout(r, 2600));
+// 2026-12-01 (FIELD3): 17-5 → 17-8 (the one Map 17 fight with Freezing, Frost, Frostbite and the Frigid card together)
+// Map 17's 17-8, was 17-5 (Freezing, Frost, Frostbite and the Frigid weather card), three units a side
+const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   const m = matchState, e = m.engine; m.resolving = true; const uids = {};
   [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
@@ -103,7 +104,7 @@ const EVENTS = [
     ok(await lit(pg, dodge) === '', 'a second dodge within 600 ms does not restart it');
     await swap('m11', '20-9'); await pg.waitForTimeout(300);
     ok((await lit(pg, R(`{type:'statusFx', kind:'surge', side:'B', attUid:${U('2:0')}, attDefId:'lone-grey-wolf', targetUid:${U('2:0')}, targetDefId:'lone-grey-wolf', atk:2, hp:4}`))).includes('bossSurge'), 'the boss surging lights Boss surge');
-    await swap('md', '18-1'); await pg.waitForTimeout(300);
+    await swap('md', '18-3') /* 2026-12-01 (FIELD3): 18-1 → 18-3 (Quicksand + Sandstorm) */; await pg.waitForTimeout(300);
     ok(await lit(pg, R(`{type:'fieldTick', field:'quicksand', round:3, n:2, count:1}`)) === 'quicksand', 'Quicksand taking a unit lights its card');
     await swap('m10', '11-5'); await pg.waitForTimeout(300);
     ok((await lit(pg, `envCardsFire([{type:'fieldTick', field:'thunderstorm', round:3, amount:1}, {type:'fieldTick', field:'thunderHit', side:'B', uid:${U('2:0')}, dmg:1}], matchState)`)).includes('thunderstorm'), 'a Thunderstorm tick lights its card');

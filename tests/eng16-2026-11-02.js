@@ -85,7 +85,7 @@ ok(/\['quicksand', \{quicksand:true\}/.test(app), 'JJ19: in the Effects library'
 const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUEST_MAPS;
 { const md = MAPS.find(m=> m.id === 'md'), mpd = MAPS.find(m=> m.id === 'mpd');
   ok(md.mapField && md.mapField.quicksand === true, 'JJ19: the Glass Dunes carry Quicksand on every fight');
-  const qq = mpd.nodes.find(nd=> nd.key === '18-A-9'); ok(qq && G.fightRules('mpd', qq).quicksand === true, 'JJ19: the Quicksand Queen (18-A-9) fights on Quicksand'); }
+  const qq = mpd.nodes.find(nd=> nd.key === '18-A-9'); ok(qq && G.fightRules('mpd', qq).quicksand === 3 /* 2026-12-01 (FIELD3): 18-A-9 keeps Quicksand but tuned up to 3 (was true) */, 'JJ19: the Quicksand Queen (18-A-9) fights on Quicksand'); }
 const FIELD2 = 'landslide consternation crushingDepths rookRow bishopPath mirage canopy undergrowth tallGrass slippery glassStorm hail lavaSpout leylines1 leylines2 leylines3 haunted sulphurFumes ashRain ashy arrowSlits psychicDampener awash quietContemplation sporeCloud thunderstorm tangledRoots graspingBriars fogOfWar wildfire windfall seasons quicksand'.split(' ');
 function keysOf(r){ const k = new Set();
   if(r.volcano || r.lavaTideChance != null || r.petrifyChance != null || r.eruptionChance != null) k.add('volcano'); else if(Number(r.eruption) > 0) k.add('scorched');

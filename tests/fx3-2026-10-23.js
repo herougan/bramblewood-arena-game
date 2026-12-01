@@ -53,11 +53,14 @@ for(const L of [1, 2, 3]){ const {e, P} = mk({field:'heatwave', heatLevel:L}); c
 // ---- 3. the fights: one ground fire, the numbers, the card text
 const B = require('../tools/lib_bramble.js'), G = B.G;
 const node = (mid, key)=> G.CONQUEST_MAPS.find(m=> m.id === mid).nodes.find(n=> n.key === key);
-['20-5', '20-6', '20-7', '20-8', '20-9', '20-10'].forEach(k=>{ const r = G.fightRules('m11', node('m11', k));
+// 2026-12-01 (FIELD3): 20-5 → 20-2, 20-7 → 20-4 (Map 32 wildfire fights), 20-10 → 20-R (the Map 32 world boss, Eruption 3): 20-5/20-7/20-10 carry no ground fire any more
+['20-2', '20-6', '20-4', '20-8', '20-9', '20-R'].forEach(k=>{ const r = G.fightRules('m11', node('m11', k));
   ok((Number(r.eruption) > 0 || r.wildfire) && r.field !== 'heatwave' && !r.heatLevel, `3. ${k}: one ground fire (Scorched Ground, or Wildfire Front since FX4), no Scorching on top (${r.field}, ${r.eruption}, ${r.wildfire})`); });
-{ const r = G.fightRules('m22', node('m22', '22-7')); ok(Number(r.eruption) > 0 && r.field !== 'heatwave', '3. 22-7: one ground fire too'); }
-{ const r = G.fightRules('m22', node('m22', '22-8')); ok(r.eruption === 3 && r.volcano === 'low', `3. 22-8 (volcano odds, a miniboss): its Eruption hits 3 (${r.eruption})`);
-  ok(G.fightRules('m11', node('m11', '20-10')).eruption === 3, '3. a world boss\'s number is 3 (was 5)');
+// 2026-12-01 (FIELD3): 22-7 → me 20-A-3 (Map 31 volcano; the 22 map's fights carry no ground fire now)
+{ const r = G.fightRules('me', node('me', '20-A-3')); ok(Number(r.eruption) > 0 && r.field !== 'heatwave', '3. me 20-A-3: one ground fire too'); }
+// 2026-12-01 (FIELD3): 22-8 → me 20-A-7 (volcano low, Eruption 3)
+{ const r = G.fightRules('me', node('me', '20-A-7')); ok(r.eruption === 3 && r.volcano === 'low', `3. me 20-A-7 (volcano odds, a miniboss): its Eruption hits 3 (${r.eruption})`);
+  ok(G.fightRules('m11', node('m11', '20-R')).eruption === 3 /* 2026-12-01 (FIELD3): 20-10 → 20-R */, '3. a world boss\'s number is 3 (was 5)');
   ok(G.fightRules('m5', node('m5', '14-5')).field === 'heatwave', '3. Scorching stays where there is no Scorched Ground (14-5)'); }
 const app = fs.readFileSync(path.join(__dirname, '..', 'arena_app.js'), 'utf8'), tx = fs.readFileSync(path.join(__dirname, '..', 'bramblewood-texts.js'), 'utf8');
 ok(!/'', `Burns a unit a side for/.test(app), '3. the field card no longer says "Burns a unit a side for N"');
