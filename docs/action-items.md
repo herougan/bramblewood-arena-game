@@ -14,6 +14,8 @@ Verbatim: "Clear all my decisions and decide by yourself. Those critical you can
 - [ ] PRICE1: apply the decided price changes (RB3-1..4, SKW3-1/2, RES1-1/2/4, ROADFIX2-1, SKMPRICE-1..3), re-fit the cards they touch, re-measure the road.
 - [ ] LEADER1: when the leader dies, Loyal creatures' pips go dark at once (not at the next upkeep); the leader is clearly marked on the board.
 - [ ] SKLEAD1: skirmish CPU decks avoid also holding their leader card (3 copies + 1 as leader is fine now and then); skirmishes may lead with any card; a card that isn't a natural leader shows the purple skill text "Skirmish Leader".
+Owner 22:44 (verbatim): "After changing and settings option - do not close the settings! The post-round wait -> reduce it by 40%."
+- [ ] UIQUICK2: changing a Settings option keeps Settings open; the post-round wait (owner 11-28 13:38: 1.5 s at 1x) cut by 40% (0.9 s at 1x).
 - Answer: not acid. Blue Dragon has Supreme Tide, which gives +2 Attack at all times (3 + 2 = 5), against creatures and brambles alike.
 
 ## 12-01 00:30 Owner: async battle arena (10 / 20 players)
