@@ -1,5 +1,5 @@
 {
- "_about": "PERSONAL1 (2026-12-02): personalisation catalogue proposal. Categories -> items with rarity, source and map (MAPORDER2 numbers). Earned only, no purchases. Rarity caps: Maps 0-20 at most Super Rare (Super Rare only on Map 20), Maps 21-40 at most Unique; a rarity never before its RARITY_INTRO / ROAD_MAIN_FROM map. Design: docs/design/personal1-2026-12-02.md. Nothing built.",
+ "_about": "PERSONAL1 + PERSONAL1b (2026-12-02): personalisation catalogue proposal. 23 categories, 259 items; every item has exactly one source. Earned only: no purchases, no dismantling, no utility. 1 guaranteed cosmetic pack per 3 maps (first clear of Maps 3..39) from the pack pool, skirmish drops under 1% per win. Rarity caps: Maps 0-20 at most Super Rare (Super Rare only on Map 20), Maps 21-40 at most Unique; a rarity never before its RARITY_INTRO / ROAD_MAIN_FROM map. Design: docs/design/personal1-2026-12-02.md. Nothing built.",
  "rarityOrder": [
   "common",
   "uncommon",
@@ -29,7 +29,8 @@
   "arena": "Arena placing",
   "faction": "Faction track",
   "milestone": "Card / tribe milestone",
-  "level": "Level track"
+  "level": "Level track",
+  "pack": "Cosmetic pack / skirmish drop"
  },
  "categories": {
   "card-skin": {
@@ -403,14 +404,15 @@
      "name": "Leaf Swirl",
      "rarity": "common",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 1,
-     "mapName": "Thistlewood",
+     "map": 3,
+     "mapName": "The Long Grass",
      "era": "0-20",
      "look": "4 leaves circle the tile once",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 1
     },
     {
      "id": "arrival:dust-puff",
@@ -709,28 +711,30 @@
      "name": "Clover Patch",
      "rarity": "common",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 2,
-     "mapName": "Clovermead",
+     "map": 3,
+     "mapName": "The Long Grass",
      "era": "0-20",
      "look": "four-leaf clover on a meadow weave",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 2
     },
     {
      "id": "card-back:driftwood",
      "name": "Driftwood",
      "rarity": "uncommon",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 4,
-     "mapName": "Pebble Beach",
+     "map": 6,
+     "mapName": "Lilypad Reach",
      "era": "0-20",
      "look": "pale driftwood planks, a shell",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 4
     },
     {
      "id": "card-back:feather-quilt",
@@ -779,14 +783,15 @@
      "name": "Coral Lace",
      "rarity": "rare",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 16,
-     "mapName": "The Sunken Depths",
+     "map": 18,
+     "mapName": "The Canopy",
      "era": "0-20",
      "look": "pink coral lace over deep blue",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 16
     },
     {
      "id": "card-back:pale-sun-seal",
@@ -807,14 +812,15 @@
      "name": "Aurora Pines",
      "rarity": "veryrare",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 22,
-     "mapName": "Wolfsbane Tundra",
+     "map": 24,
+     "mapName": "Frostfen",
      "era": "21-40",
      "look": "pine silhouettes under green aurora",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 22
     },
     {
      "id": "card-back:obsidian-seal",
@@ -2365,14 +2371,15 @@
      "name": "Swamp Fog",
      "rarity": "uncommon",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 8,
-     "mapName": "Sable Swampmire",
+     "map": 9,
+     "mapName": "The Morel Hollow",
      "era": "0-20",
      "look": "grey-green fog bands",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 8
     },
     {
      "id": "banner:tide",
@@ -2581,14 +2588,15 @@
      "name": "Sandstone",
      "rarity": "veryrare",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 20,
-     "mapName": "The Pale Desert",
-     "era": "0-20",
+     "map": 21,
+     "mapName": "The Pinewood Taiga",
+     "era": "21-40",
      "look": "carved sandstone rim",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 20
     },
     {
      "id": "border:ice",
@@ -2755,14 +2763,15 @@
      "name": "Thinking",
      "rarity": "uncommon",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 11,
-     "mapName": "The Redwood Deep",
+     "map": 12,
+     "mapName": "The Old Bramble",
      "era": "0-20",
      "look": "owl tilts its head",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 11
     },
     {
      "id": "emote:zoom",
@@ -2783,14 +2792,15 @@
      "name": "Seal Laugh",
      "rarity": "rare",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 22,
-     "mapName": "Wolfsbane Tundra",
+     "map": 24,
+     "mapName": "Frostfen",
      "era": "21-40",
      "look": "harbor seal claps",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 22
     },
     {
      "id": "emote:howl",
@@ -2957,14 +2967,15 @@
      "name": "Eagle Shadow",
      "rarity": "epic",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 25,
-     "mapName": "Eyrie Heights",
+     "map": 27,
+     "mapName": "The Quiet Summit",
      "era": "21-40",
      "look": "an eagle circles the stop",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 25
     },
     {
      "id": "map-marker:glow-lantern",
@@ -3047,14 +3058,15 @@
      "name": "Ripples",
      "rarity": "uncommon",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
      "map": 6,
      "mapName": "Lilypad Reach",
      "era": "0-20",
      "look": "ripples on water legs",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 6
     },
     {
      "id": "trail:fireflies",
@@ -3075,14 +3087,15 @@
      "name": "Bubbles",
      "rarity": "rare",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
-     "map": 14,
-     "mapName": "Sunken Hollow",
+     "map": 15,
+     "mapName": "Coral Current",
      "era": "0-20",
      "look": "bubbles rise along the way",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 14
     },
     {
      "id": "trail:sand-swirls",
@@ -3291,14 +3304,15 @@
      "name": "Volcano Drums",
      "rarity": "veryrare",
      "source": {
-      "kind": "mapClear",
+      "kind": "pack",
       "detail": ""
      },
      "map": 30,
      "mapName": "Basalt Foundry",
      "era": "21-40",
      "look": "deep drum roll",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 30
     },
     {
      "id": "victory-sting:jungle-chorus",
@@ -3339,14 +3353,15 @@
      "name": "Oak Boards",
      "rarity": "uncommon",
      "source": {
-      "kind": "mapClear",
-      "detail": "the Codex pickup map"
+      "kind": "pack",
+      "detail": ""
      },
-     "map": 7,
-     "mapName": "Gatorback Swamp",
+     "map": 9,
+     "mapName": "The Morel Hollow",
      "era": "0-20",
      "look": "wooden boards, brass corners",
-     "exists": ""
+     "exists": "",
+     "naturalMap": 7
     },
     {
      "id": "codex-cover:reed-weave",
@@ -3461,6 +3476,340 @@
      "exists": ""
     }
    ]
+  },
+  "decor": {
+   "group": "profile",
+   "title": "Decor (Decor 1, 2 and 3: small objects on the profile card)",
+   "items": [
+    {
+     "id": "decor:acorn-pair",
+     "name": "Acorn Pair",
+     "rarity": "common",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "two acorns tucked in a corner",
+     "exists": ""
+    },
+    {
+     "id": "decor:clover-sprig",
+     "name": "Clover Sprig",
+     "rarity": "common",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "a green sprig with a four-leaf clover",
+     "exists": ""
+    },
+    {
+     "id": "decor:paper-lantern",
+     "name": "Paper Lantern",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "a small paper lantern with a soft glow",
+     "exists": ""
+    },
+    {
+     "id": "decor:shell-pile",
+     "name": "Shell Pile",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "Tide Pooler (new): win 3 fights on Pebble Beach"
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "three shells and a starfish",
+     "exists": ""
+    },
+    {
+     "id": "decor:lily-blossom",
+     "name": "Lily Blossom",
+     "rarity": "rare",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "a white lily on a pad",
+     "exists": ""
+    },
+    {
+     "id": "decor:toadstool-trio",
+     "name": "Toadstool Trio",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "three red-capped mushrooms",
+     "exists": ""
+    },
+    {
+     "id": "decor:coral-sprig",
+     "name": "Coral Sprig",
+     "rarity": "rare",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "pink coral and a bubble",
+     "exists": ""
+    },
+    {
+     "id": "decor:sun-totem",
+     "name": "Sun Totem",
+     "rarity": "superrare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Sunwalker (new): clear Map 20 at the first try"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "a carved sun disc on a short post",
+     "exists": ""
+    },
+    {
+     "id": "decor:pine-cone-garland",
+     "name": "Pine Cone Garland",
+     "rarity": "rare",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 21,
+     "mapName": "The Pinewood Taiga",
+     "era": "21-40",
+     "look": "cones and needles on twine",
+     "exists": ""
+    },
+    {
+     "id": "decor:eagle-feather-spray",
+     "name": "Eagle Feather Spray",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "three golden-brown feathers",
+     "exists": ""
+    },
+    {
+     "id": "decor:ember-brazier",
+     "name": "Ember Brazier",
+     "rarity": "heroic",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "a small iron bowl of glowing coals",
+     "exists": ""
+    },
+    {
+     "id": "decor:starlight-crystal",
+     "name": "Starlight Crystal",
+     "rarity": "unique",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Starwood rank (Map 30 cleared)"
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "a floating crystal with slow sparkles",
+     "exists": ""
+    }
+   ]
+  },
+  "pet": {
+   "group": "profile",
+   "title": "Pets (Pet 1: a small idle animal on the profile card)",
+   "items": [
+    {
+     "id": "pet:field-mouse",
+     "name": "Field Mouse",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "a mouse that sniffs and blinks",
+     "exists": ""
+    },
+    {
+     "id": "pet:sparrow",
+     "name": "Sparrow",
+     "rarity": "common",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "a sparrow hopping on the card edge",
+     "exists": ""
+    },
+    {
+     "id": "pet:ladybird",
+     "name": "Ladybird",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "a ladybird walking along the frame",
+     "exists": ""
+    },
+    {
+     "id": "pet:hermit-crab",
+     "name": "Hermit Crab",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Pebble Beach fight"
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "a crab that peeks out of its shell",
+     "exists": ""
+    },
+    {
+     "id": "pet:tree-frog",
+     "name": "Tree Frog",
+     "rarity": "rare",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "a frog with a throat puff",
+     "exists": ""
+    },
+    {
+     "id": "pet:dormouse",
+     "name": "Dormouse",
+     "rarity": "rare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Night Shift (new): win 10 fights"
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "a dormouse that curls up and yawns",
+     "exists": ""
+    },
+    {
+     "id": "pet:seahorse",
+     "name": "Seahorse",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "a seahorse bobbing with a bubble",
+     "exists": ""
+    },
+    {
+     "id": "pet:fennec-fox",
+     "name": "Fennec Fox",
+     "rarity": "superrare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Dune Friend (new): clear Map 20"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "a fox with big ears that twitch",
+     "exists": ""
+    },
+    {
+     "id": "pet:arctic-fox-kit",
+     "name": "Arctic Fox Kit",
+     "rarity": "epic",
+     "source": {
+      "kind": "pack",
+      "detail": ""
+     },
+     "map": 24,
+     "mapName": "Frostfen",
+     "era": "21-40",
+     "look": "a white kit pouncing at snowflakes",
+     "exists": ""
+    },
+    {
+     "id": "pet:eaglet",
+     "name": "Eaglet",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "a fluffy eaglet flapping tiny wings",
+     "exists": ""
+    },
+    {
+     "id": "pet:quetzal",
+     "name": "Quetzal",
+     "rarity": "unique",
+     "source": {
+      "kind": "achievement",
+      "detail": "Canopy Collector (new): own every card from Maps 36-40"
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "a long-tailed green bird preening",
+     "exists": ""
+    }
+   ]
   }
  },
  "decisions": [
@@ -3516,6 +3865,460 @@
    "farewell",
    "emote"
   ],
-  "emotesPerRound": 3
+  "emotesPerRound": 3,
+  "cosmeticPacks": "earned only (guaranteed 1 per 3 maps + skirmish drops under 1%), never bought, no dismantling, no utility",
+  "dismantling": false,
+  "purchases": false
+ },
+ "slots": [
+  {
+   "id": "avatar",
+   "label": "Avatar",
+   "category": "avatar",
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "id": "title",
+   "label": "Title",
+   "category": "title",
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "id": "nameEffect",
+   "label": "Name effect",
+   "category": "name-effect",
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "id": "banner",
+   "label": "Banner",
+   "category": "banner",
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "id": "border",
+   "label": "Border",
+   "category": "border",
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "id": "decor1",
+   "label": "Decor 1 (top left)",
+   "category": "decor",
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "id": "decor2",
+   "label": "Decor 2 (top right)",
+   "category": "decor",
+   "unlock": {
+    "kind": "mapClear",
+    "map": 10
+   }
+  },
+  {
+   "id": "decor3",
+   "label": "Decor 3 (bottom left)",
+   "category": "decor",
+   "unlock": {
+    "kind": "mapClear",
+    "map": 20
+   }
+  },
+  {
+   "id": "pet1",
+   "label": "Pet 1 (bottom right, on the border)",
+   "category": "pet",
+   "unlock": {
+    "kind": "start"
+   }
+  }
+ ],
+ "proposedSlots": [
+  {
+   "id": "showcase",
+   "label": "Showcase card",
+   "category": null,
+   "pick": "an owned card, drawn with its worn skin and foil",
+   "unlock": {
+    "kind": "mapClear",
+    "map": 3
+   },
+   "note": "no catalogue items; PERSONAL4 may build it"
+  }
+ ],
+ "slotRules": {
+  "decorSharedPool": true,
+  "sameDecorTwice": false,
+  "petNaturalAnimalsUntilMap": 40,
+  "petAnimation": "2-frame sprite or CSS bob, one idle every 4-8 s, still under reduced motion and Effects Low",
+  "maxAnimatedOnProfile": 4,
+  "safeZones": "no decor over the name, title chip or badge row (390 px phone)"
+ },
+ "packs": {
+  "name": "Cosmetic Pack",
+  "bought": false,
+  "traded": false,
+  "dismantled": false,
+  "guaranteed": {
+   "maps": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39
+   ],
+   "trigger": "first clear of the main-road map",
+   "countPerMap": 1
+  },
+  "pool": "items whose source.kind is \"pack\"",
+  "poolSize": 26,
+  "poolIds": [
+   "arrival:leaf-swirl",
+   "card-back:clover-patch",
+   "card-back:driftwood",
+   "card-back:coral-lace",
+   "card-back:aurora-pines",
+   "banner:swamp-fog",
+   "border:sandstone",
+   "emote:thinking",
+   "emote:seal-laugh",
+   "map-marker:eagle-shadow",
+   "trail:ripples",
+   "trail:bubbles",
+   "victory-sting:volcano-drums",
+   "codex-cover:oak-boards",
+   "decor:acorn-pair",
+   "decor:clover-sprig",
+   "decor:paper-lantern",
+   "decor:lily-blossom",
+   "decor:coral-sprig",
+   "decor:pine-cone-garland",
+   "decor:ember-brazier",
+   "pet:sparrow",
+   "pet:ladybird",
+   "pet:tree-frog",
+   "pet:seahorse",
+   "pet:arctic-fox-kit"
+  ],
+  "eligible": "unowned pool items whose map is at or before the cleared map",
+  "rarityWeight": {
+   "common": 40,
+   "uncommon": 28,
+   "rare": 16,
+   "veryrare": 8,
+   "superrare": 4,
+   "epic": 3,
+   "heroic": 2,
+   "unique": 1
+  },
+  "eraWeight": {
+   "freshWindowMaps": 6,
+   "freshMultiplier": 3,
+   "note": "items whose map is within 5 maps before the pack map weigh x3, older ones x1"
+  },
+  "neverEmpty": "pool items with map <= 3k number at least k+2 for every pack k (tested)",
+  "skirmishDrop": {
+   "chancePerWin": 0.005,
+   "sources": "skirmish wins only (not road fights, Practice or Sandbox)",
+   "draws": "same eligible pool and weights, highest cleared map",
+   "pity": false,
+   "maxPerWin": 1
+  },
+  "idempotent": "packsOpened[map] stores the drawn item id; a map pays once"
+ },
+ "badgeSlots": [
+  {
+   "slots": 1,
+   "unlock": {
+    "kind": "start"
+   }
+  },
+  {
+   "slots": 2,
+   "unlock": {
+    "kind": "mapClear",
+    "map": 3
+   }
+  },
+  {
+   "slots": 3,
+   "unlock": {
+    "kind": "mapClear",
+    "map": 6
+   }
+  },
+  {
+   "slots": 4,
+   "unlock": {
+    "kind": "mapClear",
+    "map": 10
+   }
+  },
+  {
+   "slots": 5,
+   "unlock": {
+    "kind": "mapClear",
+    "map": 15
+   }
+  },
+  {
+   "slots": 6,
+   "unlock": {
+    "kind": "mapClear",
+    "map": 20
+   }
+  },
+  {
+   "slots": 7,
+   "unlock": {
+    "kind": "mapClear",
+    "map": 30
+   }
+  },
+  {
+   "slots": 8,
+   "unlock": {
+    "kind": "achievement",
+    "achievement": "Complete the Codex (own 200 cards)"
+   }
+  }
+ ],
+ "profileUnlocks": {
+  "collectionLevel": {
+   "unlock": {
+    "kind": "mapClear",
+    "map": 7
+   },
+   "note": "the Codex pickup map; shows the CODEX3 collection level and a small bar"
+  },
+  "statLineSlots": [
+   {
+    "lines": 1,
+    "unlock": {
+     "kind": "mapClear",
+     "map": 2
+    }
+   },
+   {
+    "lines": 2,
+    "unlock": {
+     "kind": "mapClear",
+     "map": 8
+    }
+   },
+   {
+    "lines": 3,
+    "unlock": {
+     "kind": "mapClear",
+     "map": 15
+    }
+   },
+   {
+    "lines": 4,
+    "unlock": {
+     "kind": "mapClear",
+     "map": 25
+    }
+   }
+  ],
+  "stats": [
+   {
+    "id": "wins",
+    "label": "Wins",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 2
+    },
+    "counter": "wins",
+    "retroactive": true
+   },
+   {
+    "id": "highestMap",
+    "label": "Highest map",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 2
+    },
+    "counter": "derived from cleared maps",
+    "retroactive": true
+   },
+   {
+    "id": "favouriteCard",
+    "label": "Favourite card",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 5
+    },
+    "counter": "cardUse",
+    "retroactive": false
+   },
+   {
+    "id": "damageDone",
+    "label": "Damage done",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 8
+    },
+    "counter": "damageDone",
+    "retroactive": false
+   },
+   {
+    "id": "damageTaken",
+    "label": "Damage taken",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 8
+    },
+    "counter": "damageTaken",
+    "retroactive": false
+   },
+   {
+    "id": "arenaRating",
+    "label": "Arena rating",
+    "unlock": {
+     "kind": "arena",
+     "detail": "reach Sapling rank (Map 10)"
+    },
+    "counter": "existing rating",
+    "retroactive": true
+   },
+   {
+    "id": "bestStreak",
+    "label": "Best win streak",
+    "unlock": {
+     "kind": "achievement",
+     "achievement": "Hot Streak (win 5 in a row)"
+    },
+    "counter": "bestStreak",
+    "retroactive": false
+   },
+   {
+    "id": "favouriteTribe",
+    "label": "Favourite tribe",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 15
+    },
+    "counter": "tribeWins",
+    "retroactive": false
+   },
+   {
+    "id": "biggestHit",
+    "label": "Biggest hit",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 18
+    },
+    "counter": "biggestHit",
+    "retroactive": false
+   },
+   {
+    "id": "flawlessWins",
+    "label": "Flawless wins (bramble untouched)",
+    "unlock": {
+     "kind": "mapClear",
+     "map": 20
+    },
+    "counter": "flawlessWins",
+    "retroactive": false
+   }
+  ],
+  "countedIn": "road, skirmish, PvP, Arena, Async; not Practice or Sandbox",
+  "privacy": "each shown line is the player's pick; rivals see only picked lines; default picks: Wins, Highest map"
+ },
+ "newAchievements": [
+  {
+   "name": "Tide Pooler",
+   "rule": "win 3 fights on Pebble Beach",
+   "gives": "decor:shell-pile"
+  },
+  {
+   "name": "Night Shift",
+   "rule": "win 10 fights",
+   "gives": "pet:dormouse"
+  },
+  {
+   "name": "Sunwalker",
+   "rule": "clear Map 20 at the first try",
+   "gives": "decor:sun-totem"
+  },
+  {
+   "name": "Dune Friend",
+   "rule": "clear Map 20",
+   "gives": "pet:fennec-fox"
+  },
+  {
+   "name": "Canopy Collector",
+   "rule": "own every card from Maps 36-40",
+   "gives": "pet:quetzal"
+  }
+ ],
+ "dataModel": {
+  "cosmeticsJson": "canonical/cosmetics.json = { version, rarityOrder, rarityIntroMap, sourceKinds, slots[], slotRules, packs{}, badgeSlots[], profileUnlocks{}, categories{ <cat>: { group, title, items[] } } }; item = { id \"<cat>:<slug>\", name (English; text key cos.<slug>), rarity, source{kind, detail, achievement?, map?}, map, naturalMap?, mapName, era, look, art?, exists }",
+  "saveKeys": {
+   "bramblewood_cosmetics": {
+    "v": 1,
+    "owned": "{ \"<itemId>\": { at: ms, kind: sourceKind, ref: \"map:12\" } }",
+    "worn": "{ avatar, title, nameEffect, banner, border, decor1, decor2, decor3, pet1, <other category>: id }",
+    "wornAt": "ms of the last change (merge: newest wins)",
+    "seen": "[itemId] already looked at (clears the New dot)",
+    "packsOpened": "{ \"<map>\": \"<itemId>\" }",
+    "skirmishDrops": "count dropped so far"
+   },
+   "bramblewood_profile": {
+    "v": 1,
+    "badges": "[achievementId] up to the unlocked badge slots",
+    "showCollectionLevel": "bool (default true once unlocked)",
+    "statLines": "[statId] up to the unlocked line slots",
+    "showcaseCard": "cardId or null (only if the Showcase slot is built)"
+   },
+   "bramblewood_stats": {
+    "v": 1,
+    "since": "ms the counters started",
+    "wins": "int",
+    "fights": "int",
+    "damageDone": "int",
+    "damageTaken": "int",
+    "bestStreak": "int",
+    "curStreak": "int",
+    "biggestHit": "int",
+    "flawlessWins": "int",
+    "cardUse": "{ cardId: fights }",
+    "tribeWins": "{ tribe: wins }"
+   }
+  },
+  "mergeRule": "owned: union; worn: newest wornAt; stats counters: max (monotone); profile: newest write",
+  "progressKeys": "add the three keys to PROGRESS_KEYS; no Supabase column or write (if one is ever needed its SQL goes to supabase/proposed/ and waits for \"apply it\")",
+  "publicProfile": "profileCard(save) returns { avatar..., decor[3], pet, badges, collectionLevel?, statLines[{id,value}] } for rivals, ghosts and the lobby; unknown ids draw the default and unknown stat ids are dropped",
+  "api": [
+   "cosOwned(id)",
+   "cosGrant(event) idempotent; events mapClear, bossFirst, skirmish, achievement, arena, faction, milestone, level",
+   "cosOpenPack(map) draws once and stores packsOpened[map]",
+   "cosSkirmishDrop(highestMap)",
+   "cosWear(slot, id) refuses unowned, moves a decor item that is worn in another decor slot",
+   "cosUnlocked(unlockSpec, save)",
+   "statAdd(counter, n) and statLines(save)"
+  ]
  }
 }
