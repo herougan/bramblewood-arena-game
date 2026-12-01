@@ -2,6 +2,14 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Release (owner 11-30 23:46 "release when ready", 12-01 23:11 "execute the card and map changes when ready. then release", 12-02 "Release now")
+- **Maps:** Maps 0-50 in the new biome order (MAPORDER1-A/B), 13 side maps promoted, old saves keep every open map. Live map edits folded into the repo (clearing them waits for "apply it", MAPORDER1-6).
+- **Cards:** CARDMAP1 lists for Maps 0-40 (MAPORDER1-D), 15 NEWCARDS3 cards, magical cards swapped, varied skill lines on 289 cards + re-fits (MAPORDER1-E, SKILLVAR1), Wound / Crack / Excavate, BIOAUDIT1 biome swaps (21) and skill-spread fixes (33). Packs 1-5 (PACKS2), skirmish exclusives.
+- **Fights:** FIELD3 fields on every Map 0-40 fight (Funky Spores with the music warp on the Morel boss), boss rule + BOSSLVL1 EXP bonus, road re-tune (MAPORDER1-F) then rule-clean decks (skir1 257 → 84 lines) and one curve round.
+- **Look and feel:** NAV2 / MOBILE3 navigation, phone and iPad; UIFX1 art in the game (map sprites, battlefields, board frames), faster multi-strikes, text effects; UIQUICK3 gradient name picker, art cache hashes; RELPREP1 leader fixes and crown marker, "Skirmish Leader", Settings, 0.9 s post-round wait; PERSONAL2 profile card (Decor 1-3, Pet, Showcase), Wardrobe, cosmetic packs.
+- **Tests:** smoke 7 passed (cached); package tests 13 passed (cached: passed before on identical inputs). Road post1202d: 67 in band / 87 within 10 / 38 beyond 20 of 151 (more curve rounds next).
+- **Held back:** CODEX3 / ARENA10 screens (stopped by the owner; kept in a stash), FACTION2, PRICE1, COIN1, HUGE1.
+
 ## 2026-12-02 Package UIQUICK3 (gradient name colours; ARTCACHE1)
 - **Gradient names:** `.tfx-gradient` reads `--tfx-g1/g2/g3` (defaults unchanged). Wardrobe > Name effects, with a gradient effect worn: four presets, 2-3 colour pickers and "Item colours" to undo; saved in the profile (`nameGrad`) and carried on the avatar record so others see it. Static under reduced motion. Effects Lab: UIFX1 variants F, G.
 - **Art cache:** area sprites, battle floors and board frames get `?v=<hash>` from `assemble_arena.py` (`ART_V`, `artUrl`), so replaced pictures refetch at once. Tests: `tests/uiquick3-2026-12-02.js`.
