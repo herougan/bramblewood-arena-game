@@ -1,0 +1,7 @@
+{"tx": {
+"ui.uq3-grad": {"en":"Gradient colours","fr":"Couleurs du dégradé","de":"Verlaufsfarben","es":"Colores del degradado","it":"Colori sfumatura","pt":"Cores do degradê","tl":"Kulay ng gradient","ta":"சாய்வு நிறங்கள்","id":"Warna gradasi","zh-Hans":"渐变颜色","zh-Hant":"漸層顏色","ja":"グラデーションの色","ko":"그라데이션 색"},
+"ui.uq3-grad-stop": {"en":"Colour {n}","fr":"Couleur {n}","de":"Farbe {n}","es":"Color {n}","it":"Colore {n}","pt":"Cor {n}","tl":"Kulay {n}","ta":"நிறம் {n}","id":"Warna {n}","zh-Hans":"颜色 {n}","zh-Hant":"顏色 {n}","ja":"色 {n}","ko":"색 {n}"},
+"ui.uq3-grad-preset": {"en":"Preset {n}","fr":"Préréglage {n}","de":"Vorlage {n}","es":"Ajuste {n}","it":"Preset {n}","pt":"Predefinição {n}","tl":"Preset {n}","ta":"முன்னமைவு {n}","id":"Preset {n}","zh-Hans":"预设 {n}","zh-Hant":"預設 {n}","ja":"プリセット {n}","ko":"프리셋 {n}"},
+"ui.uq3-grad-third": {"en":"Third colour","fr":"Troisième couleur","de":"Dritte Farbe","es":"Tercer color","it":"Terzo colore","pt":"Terceira cor","tl":"Ikatlong kulay","ta":"மூன்றாம் நிறம்","id":"Warna ketiga","zh-Hans":"第三种颜色","zh-Hant":"第三種顏色","ja":"3色目","ko":"세 번째 색"},
+"ui.uq3-grad-reset": {"en":"Item colours","fr":"Couleurs de l'objet","de":"Itemfarben","es":"Colores del objeto","it":"Colori originali","pt":"Cores do item","tl":"Kulay ng item","ta":"பொருளின் நிறங்கள்","id":"Warna item","zh-Hans":"物品颜色","zh-Hant":"物品顏色","ja":"アイテムの色","ko":"아이템 색"}
+}}

@@ -4094,7 +4094,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cos2-ach-dune": "Dune Friend",
   "ui.cos2-ach-canopy": "Canopy Collector",
   "ui.cos2-ach-canopy-d": "Own every card from Maps {a}-{b}.",
-  "ui.cos2-worn": "Worn"
+  "ui.cos2-worn": "Worn",
+  "ui.uq3-grad": "Gradient colours",
+  "ui.uq3-grad-stop": "Colour {n}",
+  "ui.uq3-grad-preset": "Preset {n}",
+  "ui.uq3-grad-third": "Third colour",
+  "ui.uq3-grad-reset": "Item colours"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

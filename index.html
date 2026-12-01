@@ -2987,11 +2987,11 @@
   @keyframes tfxJiggle{0%, 55%, 100%{rotate:0deg; scale:1;} 60%{rotate:-3deg; scale:1.05;} 67%{rotate:3deg;} 74%{rotate:-2deg;} 81%{rotate:1deg; scale:1;}}
   .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
   @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
-  .tfx-gradient{background:linear-gradient(90deg, var(--tfx-a, var(--accent)), var(--tfx-b, var(--attack)), var(--tfx-c, var(--health)), var(--tfx-a, var(--accent))) 0 50% / 200% 100% repeat-x;
+  .tfx-gradient{background:linear-gradient(90deg, var(--tfx-g1, var(--accent)), var(--tfx-g2, var(--attack)), var(--tfx-g3, var(--health)), var(--tfx-g1, var(--accent))) 0 50% / 200% 100% repeat-x;
     -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s linear infinite;}
   @keyframes tfxGradient{to{background-position:200% 50%;}}
-  .home-play .home-sub .tfx-gradient{--tfx-a:var(--accent-ink); --tfx-b:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-c:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
-  .po2-rar .tfx-gradient{--tfx-a:#fff; --tfx-b:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-c:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
+  .home-play .home-sub .tfx-gradient{--tfx-g1:var(--accent-ink); --tfx-g2:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-g3:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
+  .po2-rar .tfx-gradient{--tfx-g1:#fff; --tfx-g2:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-g3:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
   .tfx-banner{position:absolute; left:50%; top:16%; z-index:40; translate:-50% 0; pointer-events:none; padding:6px 18px; border-radius:999px; white-space:nowrap;
     font:900 clamp(20px, 3.4vw, 32px)/1.1 'Baloo 2', system-ui, sans-serif; color:var(--ink); background:color-mix(in srgb, var(--bg) 80%, transparent); box-shadow:0 4px 14px rgba(0,0,0,.35);}
   .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+1){color:var(--health);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+2){color:var(--accent);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n){color:var(--attack);}
@@ -15257,6 +15257,7 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 .cos2-tile{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; padding:10px 6px 8px; border-radius:14px; border:2px solid color-mix(in srgb, var(--cos-r) 70%, transparent); background:var(--surface-2); color:var(--ink); font:700 12.5px/1.2 'Nunito', system-ui, sans-serif; text-align:center; cursor:pointer;}
 .cos2-glyph{display:flex; align-items:center; justify-content:center; flex:none; width:48px; height:48px; border-radius:50%; font-size:27px; background:color-mix(in srgb, var(--cos-r) 18%, var(--surface)); box-shadow:0 0 0 2px var(--cos-r);}
 .cos2-glyph .cos2-sw{width:36px; height:36px; border-radius:10px;}
+.cos2-grad{align-items:center;} .cos2-gpre{width:44px; height:28px; padding:0;} .cos2-grad input[type=color]{width:36px; height:28px; padding:0; border:1px solid var(--surface-border); border-radius:6px; background:none;} /* UIQUICK3 */
 .cos2-glyph .tfx, .cos2-glyph .cos2-nfx{font:900 20px 'Baloo 2', system-ui, sans-serif;}
 .cos2-tile.is-locked{opacity:.6;} .cos2-tile.is-locked .cos2-glyph{filter:grayscale(1);}
 .cos2-tile.is-on{background:color-mix(in srgb, var(--accent) 16%, var(--surface-2)); border-color:var(--accent);}
@@ -51377,7 +51378,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6b882e2956", "es": "assets/lang/es.js?v=35498cc1ad", "fr": "assets/lang/fr.js?v=ad135c8f38", "id": "assets/lang/id.js?v=58b520b414", "it": "assets/lang/it.js?v=c38926a2df", "ja": "assets/lang/ja.js?v=5f451e5eb4", "ko": "assets/lang/ko.js?v=431ad2bf96", "pt": "assets/lang/pt.js?v=e83fa8ae04", "ta": "assets/lang/ta.js?v=18299ffa3b", "tl": "assets/lang/tl.js?v=f2e3d8f85a", "zh-Hans": "assets/lang/zh-Hans.js?v=63b3f77f9c", "zh-Hant": "assets/lang/zh-Hant.js?v=9c1f327b99"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8c31bc6056", "es": "assets/lang/es.js?v=39c3e71ebc", "fr": "assets/lang/fr.js?v=1673aa9cb5", "id": "assets/lang/id.js?v=48b3e4466b", "it": "assets/lang/it.js?v=6c9a1a551c", "ja": "assets/lang/ja.js?v=c22da813ac", "ko": "assets/lang/ko.js?v=549fc26412", "pt": "assets/lang/pt.js?v=dabe7a5710", "ta": "assets/lang/ta.js?v=d536146da9", "tl": "assets/lang/tl.js?v=89f38eba26", "zh-Hans": "assets/lang/zh-Hans.js?v=85c6f7f298", "zh-Hant": "assets/lang/zh-Hant.js?v=6912f86110"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -55598,7 +55599,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cos2-ach-dune": "Dune Friend",
   "ui.cos2-ach-canopy": "Canopy Collector",
   "ui.cos2-ach-canopy-d": "Own every card from Maps {a}-{b}.",
-  "ui.cos2-worn": "Worn"
+  "ui.cos2-worn": "Worn",
+  "ui.uq3-grad": "Gradient colours",
+  "ui.uq3-grad-stop": "Colour {n}",
+  "ui.uq3-grad-preset": "Preset {n}",
+  "ui.uq3-grad-third": "Third colour",
+  "ui.uq3-grad-reset": "Item colours"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
@@ -55934,6 +55940,7 @@ var __COSMETICS__ = {"version":1,"_about":"2026-12-02 (package PERSONAL2): the c
   function now(){ return Date.now(); }
   function obj(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
   function num(x){ x = Math.round(Number(x)); return isFinite(x) && x > 0 ? x : 0; }
+  function hexes(a){ var h = (Array.isArray(a) ? a : []).filter(function(x){ return typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x); }).slice(0, 3); return h.length >= 2 ? h : null; }
   function strs(a, max){ return (Array.isArray(a) ? a : []).filter(function(x){ return typeof x === 'string' && x.length < 80; }).slice(0, max || 400); }
   // saves come from the cloud too: every field is checked and anything odd is dropped
   var norm = {
@@ -55944,7 +55951,7 @@ var __COSMETICS__ = {"version":1,"_about":"2026-12-02 (package PERSONAL2): the c
       return {v: 1, owned: owned, worn: worn, wornAt: num(o.wornAt), seen: strs(o.seen), packsOpened: packs, skirmishDrops: num(o.skirmishDrops)}; },
     profile: function(o){ o = obj(o);
       return {v: 1, badges: strs(o.badges, 8), showCollectionLevel: typeof o.showCollectionLevel === 'boolean' ? o.showCollectionLevel : true,
-        statLines: Array.isArray(o.statLines) ? strs(o.statLines, 4) : DEFAULT_LINES.slice(), showcaseCard: typeof o.showcaseCard === 'string' ? o.showcaseCard.slice(0, 80) : null, at: num(o.at)}; },
+        statLines: Array.isArray(o.statLines) ? strs(o.statLines, 4) : DEFAULT_LINES.slice(), showcaseCard: typeof o.showcaseCard === 'string' ? o.showcaseCard.slice(0, 80) : null, nameGrad: hexes(o.nameGrad), at: num(o.at)}; }, // 2026-12-02 (package UIQUICK3): nameGrad = 2-3 picked #rrggbb stops for a gradient name effect
     stats: function(o){ o = obj(o); var s = {v: 1, since: num(o.since) || now()};
       STAT_NUM.forEach(function(k){ s[k] = num(o[k]); });
       ['cardUse', 'tribeWins', 'mapLosses'].forEach(function(k){ var m = {}; Object.keys(obj(o[k])).forEach(function(id){ if(id.length < 80) m[id] = num(o[k][id]); }); s[k] = m; });
@@ -62117,7 +62124,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'b9f435e2d91e', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
+const BUILD_ID = '6f878099cc9a', BUILD_CARD_HASH = '3504d1352cdf6a68faee4f33bca020c4800c5bedb3aa0b6b3b5676f5f3dd9c56';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -67770,6 +67777,8 @@ const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
 // 2026-12-01 (package UIFX1): ART19 battle floors (art/battlefields/<id>.png for Maps 0-40; ART19_BF_ALT: maps with a second shot <id>-2.png, one picked
 // per fight) replace the scene for that map; board frames by material (docs/design/art19-2026-11-30.md section 5, one per map; Rimefire's ash is not
 // drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
+const ART_V = {"areas/arena":"c9e76f1b83","areas/daily":"66b6a70be3","areas/dungeon":"6d53379c1e","areas/forge":"20f8c6dd3f","areas/gate":"a1c1a5d868","areas/market":"9790a3383e","areas/nest":"57386bd8b4","areas/raid":"fe56ce6468","areas/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfr":"cb3dc7fefa","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mt":"88a4117422","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","boardframes/acid":"0f51c1b961","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/brick":"e8f431059f","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7"}; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
+const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
 const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:'sandy-beach', mc:'feather', mp:'moss', mw:'acid', m8:'acid', mu:'mushroom', mh:'thorn', mo:'root',
@@ -67777,8 +67786,8 @@ const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:
   m3:'lava-rock', m9:'metal', marena:'metal', me:'obsidian', m11:'obsidian', mn:'crystal', mlb:'mud', mjd:'glow-moss', mj1:'crystal', mj2:'bamboo', mj3:'glow-moss', mj4:'glow-moss', m23:'brick', m24:'gold'};
 function art19Css(){
   if(document.getElementById('art19Css')) return;
-  const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(art/battlefields/${id}.png)}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(art/battlefields/${id}-${k + 2}.png)}`)));
-  const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(art/boardframes/${f}.png)}`);
+  const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
+  const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(${artUrl('boardframes/' + f)})}`);
   const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr).join('\n'); document.head.appendChild(s);
 }
 function art19Cls(id, m){
@@ -78524,7 +78533,7 @@ const MAP_ART_ALIAS = {mjd: 'mabyss'};
 const AREA_SPRITE_OF = {arena:'arena', nest:'nest', forge:'forge', market:'market', raid:'raid', coop:'dungeon'};
 function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(key)) ? 'dungeon' : null); }
 function areaSpriteHTML(name, fallback){
-  return name ? `<img class="area-sprite" src="art/areas/${name}.png" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
+  return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
 function mapSpotsHTML(map, positions, progress){
   // 2026-10-08 (user: "a little higher; draw less opaque lines towards their unlocking skirmish"):
@@ -92497,7 +92506,7 @@ function rivalTauntFor(map, node){
 }
 // 2026-12-01 (package TEXTFX1, owner: "Can we make text dance, jiggle, or flicker, transition around a gradient?"): textFxHTML(text, kind) wraps
 // plain text (escaped here) in .tfx-<kind> (arena_template.html): dance = letters bob in a wave (one span a letter, the words kept for screen readers),
-// jiggle = a short wobble now and then, flicker = a lantern's uneven glow, gradient = colours slide through the letters (--tfx-a/b/c, tokens by default).
+// jiggle = a short wobble now and then, flicker = a lantern's uneven glow, gradient = colours slide through the letters (--tfx-g1/g2/g3, tokens by default; a worn gradient name takes the player's picked stops).
 // Still under reduced motion and Effects Off (CSS). Used on a boss's title, Funky Spores' banner, a Rare-and-up pull's rarity and Home's Next chip.
 const TEXT_FX = ['dance', 'jiggle', 'flicker', 'gradient'];
 function textFxHTML(text, kind){
@@ -108513,6 +108522,7 @@ function cos2Ctx(){
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
 function cos2SyncAvatar(){
   const av = loadAvatar(), p = COS.avatarPatch(), before = JSON.stringify(av);
+  p.nameGrad = COS.profile().nameGrad; // 2026-12-02 (package UIQUICK3): the picked gradient travels with the avatar record
   Object.keys(p).forEach(k=>{ if(p[k] != null) av[k] = p[k]; else if(k === 'character') av.character = defaultAvatar().character; else delete av[k]; });
   if(JSON.stringify(av) !== before) saveAvatar(av);
 }
@@ -108601,8 +108611,10 @@ function cos2Reveal(p){
 function cos2NameFxHTML(av, name){
   const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
   if(!fx) return escapeHtml(name);
-  const c = fx.colors || [], cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
-  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-${'abc'[i]}:${x}`).join(';');
+  let c = fx.colors || [];
+  if(fx.kind === 'gradient' && Array.isArray(av.nameGrad)){ const g = av.nameGrad.filter(x=> typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3); if(g.length > 1) c = g; } // 2026-12-02 (package UIQUICK3): the picked stops
+  const cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
+  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-g${i + 1}:${x}`).join(';');
   return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
 }
 // Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
@@ -108701,8 +108713,19 @@ function cos2GridHTML(cat, c, ctx){
       <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
   const sel = cos2Sel ? COS.item(cos2Sel) : null;
   const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
-  return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}`;
+  return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}${cat === 'name-effect' ? cos2GradPickerHTML(c) : ''}`;
 }
+// 2026-12-02 (package UIQUICK3, owner: "the colour within each letter itself follows a gradient we can pick"): 2-3 stops and four presets for a gradient name effect
+const COS2_GRAD_PRESETS = [['#ffb347', '#ff5e62', '#c471f5'], ['#43e97b', '#38f9d7', '#4facfe'], ['#f093fb', '#f5576c', '#ffd56e'], ['#fff8dc', '#ffd56e', '#e08a1e']];
+function cos2GradPickerHTML(c){
+  const it = COS.item(COS.worn('nameEffect', c)); if(!it || !it.fx || it.fx.kind !== 'gradient') return '';
+  const cur = COS.profile().nameGrad, stops = cur || (it.fx.colors || []).filter(x=> /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3), three = stops.length > 2, v = i=> stops[i] || stops[0] || '#ffd56e';
+  const inp = i=> `<input type="color" data-cos2-gstop="${i}" value="${escapeAttr(v(i))}" aria-label="${escapeAttr(TX('ui.uq3-grad-stop', {n: i + 1}))}"${i === 2 && !three ? ' hidden' : ''}>`;
+  return `<h4 class="cos2-sub">${escapeHtml(TX('ui.uq3-grad'))}</h4><div class="cos2-picks cos2-grad">${COS2_GRAD_PRESETS.map((g, i)=> `<button type="button" class="cos2-pick cos2-gpre" data-cos2-gpre="${i}" aria-label="${escapeAttr(TX('ui.uq3-grad-preset', {n: i + 1}))}" style="background:linear-gradient(90deg, ${g.join(', ')})"></button>`).join('')}
+    ${inp(0)}${inp(1)}${inp(2)}<label class="cos2-check"><input type="checkbox" data-cos2-gthree ${three ? 'checked' : ''}> ${escapeHtml(TX('ui.uq3-grad-third'))}</label>
+    <button type="button" class="btn small" data-cos2-greset ${cur ? '' : 'disabled'}>${escapeHtml(TX('ui.uq3-grad-reset'))}</button></div>`;
+}
+function cos2SetGrad(g){ COS.setProfile({nameGrad: g}); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
 function cos2ProfileTabHTML(ctx){
   const prof = COS.profile(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), PU = COS.catalogue.profileUnlocks;
   const claimed = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)), shownB = prof.badges.filter(id=> myClaimedAchievements.has(id)).length;
@@ -108725,6 +108748,8 @@ function cos2WardrobeClick(e){
   if(b.hasAttribute('data-cos2-close')){ cos2CloseWardrobe(); return; }
   if(b.hasAttribute('data-cos2-editor')){ cos2CloseWardrobe(); openCharacterEditor(); return; }
   if(b.dataset.cos2Tab){ cos2Tab = b.dataset.cos2Tab; cos2Sel = null; cos2RenderWardrobe(); const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'nearest'}); }catch(e){} t.focus({preventScroll: true}); } return; }
+  if(b.dataset.cos2Gpre){ cos2SetGrad(COS2_GRAD_PRESETS[+b.dataset.cos2Gpre].slice()); cos2RenderWardrobe(); return; }
+  if(b.hasAttribute('data-cos2-greset')){ cos2SetGrad(null); cos2RenderWardrobe(); return; }
   if(b.dataset.cos2Slot){ cos2DecorSlot = b.dataset.cos2Slot; cos2RenderWardrobe(); return; }
   if(b.dataset.cos2Badge || b.dataset.cos2Stat){ const prof = COS.profile(), k = b.dataset.cos2Badge ? 'badges' : 'statLines', id = b.dataset.cos2Badge || b.dataset.cos2Stat;
     COS.setProfile({[k]: prof[k].includes(id) ? prof[k].filter(x=> x !== id) : prof[k].concat(id)}); try{ livePushProgress(false); }catch(e){} cos2RenderWardrobe(); return; }
@@ -108739,6 +108764,8 @@ function cos2WardrobeClick(e){
 function cos2WardrobeChange(e){
   const el = e.target;
   if(el.matches('[data-cos2-coll]')) COS.setProfile({showCollectionLevel: !!el.checked});
+  else if(el.matches('[data-cos2-gstop],[data-cos2-gthree]')){ const ov = document.getElementById('cos2Overlay'), vals = [...ov.querySelectorAll('[data-cos2-gstop]')].map(x=> x.value), three = ov.querySelector('[data-cos2-gthree]').checked;
+    cos2SetGrad(three ? vals : vals.slice(0, 2)); cos2RenderWardrobe(); return; }
   else if(el.matches('[data-cos2-showcase]')) COS.setProfile({showcaseCard: el.value || null});
   else return;
   try{ livePushProgress(false); }catch(err){}

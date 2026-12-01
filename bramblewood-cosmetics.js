@@ -21,6 +21,7 @@
   function now(){ return Date.now(); }
   function obj(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
   function num(x){ x = Math.round(Number(x)); return isFinite(x) && x > 0 ? x : 0; }
+  function hexes(a){ var h = (Array.isArray(a) ? a : []).filter(function(x){ return typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x); }).slice(0, 3); return h.length >= 2 ? h : null; }
   function strs(a, max){ return (Array.isArray(a) ? a : []).filter(function(x){ return typeof x === 'string' && x.length < 80; }).slice(0, max || 400); }
   // saves come from the cloud too: every field is checked and anything odd is dropped
   var norm = {
@@ -31,7 +32,7 @@
       return {v: 1, owned: owned, worn: worn, wornAt: num(o.wornAt), seen: strs(o.seen), packsOpened: packs, skirmishDrops: num(o.skirmishDrops)}; },
     profile: function(o){ o = obj(o);
       return {v: 1, badges: strs(o.badges, 8), showCollectionLevel: typeof o.showCollectionLevel === 'boolean' ? o.showCollectionLevel : true,
-        statLines: Array.isArray(o.statLines) ? strs(o.statLines, 4) : DEFAULT_LINES.slice(), showcaseCard: typeof o.showcaseCard === 'string' ? o.showcaseCard.slice(0, 80) : null, at: num(o.at)}; },
+        statLines: Array.isArray(o.statLines) ? strs(o.statLines, 4) : DEFAULT_LINES.slice(), showcaseCard: typeof o.showcaseCard === 'string' ? o.showcaseCard.slice(0, 80) : null, nameGrad: hexes(o.nameGrad), at: num(o.at)}; }, // 2026-12-02 (package UIQUICK3): nameGrad = 2-3 picked #rrggbb stops for a gradient name effect
     stats: function(o){ o = obj(o); var s = {v: 1, since: num(o.since) || now()};
       STAT_NUM.forEach(function(k){ s[k] = num(o[k]); });
       ['cardUse', 'tribeWins', 'mapLosses'].forEach(function(k){ var m = {}; Object.keys(obj(o[k])).forEach(function(id){ if(id.length < 80) m[id] = num(o[k][id]); }); s[k] = m; });

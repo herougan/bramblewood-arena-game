@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Package UIQUICK3 (gradient name colours; ARTCACHE1)
+- **Gradient names:** `.tfx-gradient` reads `--tfx-g1/g2/g3` (defaults unchanged). Wardrobe > Name effects, with a gradient effect worn: four presets, 2-3 colour pickers and "Item colours" to undo; saved in the profile (`nameGrad`) and carried on the avatar record so others see it. Static under reduced motion. Effects Lab: UIFX1 variants F, G.
+- **Art cache:** area sprites, battle floors and board frames get `?v=<hash>` from `assemble_arena.py` (`ART_V`, `artUrl`), so replaced pictures refetch at once. Tests: `tests/uiquick3-2026-12-02.js`.
+
 ## 2026-12-02 Package PERSONAL2 (cosmetics: catalogue, Wardrobe, profile card, rewards; owner 12-02 00:25 "Include this in the release")
 - **Catalogue:** `canonical/cosmetics.json` (23 categories, 259 items, one source each; built from the PERSONAL1 JSON by `tools/personal2_build_cosmetics_2026_12_02.py`) and `bramblewood-cosmetics.js` (DOM-free: own once, wear, packs, drops, unlocks, stats, cloud merge). Saved in `bramblewood_cosmetics` / `_profile` / `_stats` (synced progress; owned union, worn newest, counters the larger; no Supabase change).
 - **Wardrobe** (Profile → 🎨 Wardrobe): 24 tabs (Profile + 23 categories, owned / total), tiles with rarity rings, lock hints ("Clear Map 12", "Beat the Map 9 boss"), New dots, tap to wear, Decor 1-3 slots (Decor 2 at Map 10, Decor 3 at Map 20), the player card as the preview. Character, title, banner and border moved here from the character editor (colour, font and name words stay there).

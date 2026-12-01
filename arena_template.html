@@ -2987,11 +2987,11 @@
   @keyframes tfxJiggle{0%, 55%, 100%{rotate:0deg; scale:1;} 60%{rotate:-3deg; scale:1.05;} 67%{rotate:3deg;} 74%{rotate:-2deg;} 81%{rotate:1deg; scale:1;}}
   .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
   @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
-  .tfx-gradient{background:linear-gradient(90deg, var(--tfx-a, var(--accent)), var(--tfx-b, var(--attack)), var(--tfx-c, var(--health)), var(--tfx-a, var(--accent))) 0 50% / 200% 100% repeat-x;
+  .tfx-gradient{background:linear-gradient(90deg, var(--tfx-g1, var(--accent)), var(--tfx-g2, var(--attack)), var(--tfx-g3, var(--health)), var(--tfx-g1, var(--accent))) 0 50% / 200% 100% repeat-x;
     -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s linear infinite;}
   @keyframes tfxGradient{to{background-position:200% 50%;}}
-  .home-play .home-sub .tfx-gradient{--tfx-a:var(--accent-ink); --tfx-b:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-c:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
-  .po2-rar .tfx-gradient{--tfx-a:#fff; --tfx-b:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-c:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
+  .home-play .home-sub .tfx-gradient{--tfx-g1:var(--accent-ink); --tfx-g2:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-g3:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
+  .po2-rar .tfx-gradient{--tfx-g1:#fff; --tfx-g2:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-g3:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
   .tfx-banner{position:absolute; left:50%; top:16%; z-index:40; translate:-50% 0; pointer-events:none; padding:6px 18px; border-radius:999px; white-space:nowrap;
     font:900 clamp(20px, 3.4vw, 32px)/1.1 'Baloo 2', system-ui, sans-serif; color:var(--ink); background:color-mix(in srgb, var(--bg) 80%, transparent); box-shadow:0 4px 14px rgba(0,0,0,.35);}
   .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+1){color:var(--health);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+2){color:var(--accent);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n){color:var(--attack);}
@@ -15201,6 +15201,7 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 .cos2-tile{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; padding:10px 6px 8px; border-radius:14px; border:2px solid color-mix(in srgb, var(--cos-r) 70%, transparent); background:var(--surface-2); color:var(--ink); font:700 12.5px/1.2 'Nunito', system-ui, sans-serif; text-align:center; cursor:pointer;}
 .cos2-glyph{display:flex; align-items:center; justify-content:center; flex:none; width:48px; height:48px; border-radius:50%; font-size:27px; background:color-mix(in srgb, var(--cos-r) 18%, var(--surface)); box-shadow:0 0 0 2px var(--cos-r);}
 .cos2-glyph .cos2-sw{width:36px; height:36px; border-radius:10px;}
+.cos2-grad{align-items:center;} .cos2-gpre{width:44px; height:28px; padding:0;} .cos2-grad input[type=color]{width:36px; height:28px; padding:0; border:1px solid var(--surface-border); border-radius:6px; background:none;} /* UIQUICK3 */
 .cos2-glyph .tfx, .cos2-glyph .cos2-nfx{font:900 20px 'Baloo 2', system-ui, sans-serif;}
 .cos2-tile.is-locked{opacity:.6;} .cos2-tile.is-locked .cos2-glyph{filter:grayscale(1);}
 .cos2-tile.is-on{background:color-mix(in srgb, var(--accent) 16%, var(--surface-2)); border-color:var(--accent);}

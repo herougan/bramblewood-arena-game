@@ -140,6 +140,11 @@ for _fp in sorted(_glob.glob(SCRATCH + "tools/emoji/sets/*.json")):
     _js = "(window.BW_EMOJI_SETS=window.BW_EMOJI_SETS||{})[%s]=%s;\n" % (json.dumps(_ed["set"]), json.dumps({"vs": _ed.get("vs", []), "emoji": _ed["emoji"]}, ensure_ascii=False, separators=(",", ":")))
     _emoji_urls[_ed["set"]] = asset_url("emoji/%s.js" % _ed["set"], _js.encode("utf-8"), "text/javascript")
 if app_src.count("__EMOJI_SET_URLS__") != 1: raise SystemExit("Expected exactly 1 __EMOJI_SET_URLS__ in arena_app.js")
+# 2026-12-02 (package UIQUICK3, ARTCACHE1): the art/ pictures the app names at run time (areas, battle floors, board frames) get ?v=<content hash> like assets/,
+# so a replaced picture is refetched at once instead of after the week's cache. Others (maps, npc, raids, frames, cards) already go through asset_url.
+import glob
+app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]
+    for d in ("areas", "battlefields", "boardframes") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
 
 def emoji_atlases():

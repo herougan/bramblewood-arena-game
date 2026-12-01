@@ -9979,6 +9979,8 @@ const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
 // 2026-12-01 (package UIFX1): ART19 battle floors (art/battlefields/<id>.png for Maps 0-40; ART19_BF_ALT: maps with a second shot <id>-2.png, one picked
 // per fight) replace the scene for that map; board frames by material (docs/design/art19-2026-11-30.md section 5, one per map; Rimefire's ash is not
 // drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
+const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
+const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
 const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:'sandy-beach', mc:'feather', mp:'moss', mw:'acid', m8:'acid', mu:'mushroom', mh:'thorn', mo:'root',
@@ -9986,8 +9988,8 @@ const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:
   m3:'lava-rock', m9:'metal', marena:'metal', me:'obsidian', m11:'obsidian', mn:'crystal', mlb:'mud', mjd:'glow-moss', mj1:'crystal', mj2:'bamboo', mj3:'glow-moss', mj4:'glow-moss', m23:'brick', m24:'gold'};
 function art19Css(){
   if(document.getElementById('art19Css')) return;
-  const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(art/battlefields/${id}.png)}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(art/battlefields/${id}-${k + 2}.png)}`)));
-  const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(art/boardframes/${f}.png)}`);
+  const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
+  const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(${artUrl('boardframes/' + f)})}`);
   const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr).join('\n'); document.head.appendChild(s);
 }
 function art19Cls(id, m){
@@ -20733,7 +20735,7 @@ const MAP_ART_ALIAS = {mjd: 'mabyss'};
 const AREA_SPRITE_OF = {arena:'arena', nest:'nest', forge:'forge', market:'market', raid:'raid', coop:'dungeon'};
 function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(key)) ? 'dungeon' : null); }
 function areaSpriteHTML(name, fallback){
-  return name ? `<img class="area-sprite" src="art/areas/${name}.png" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
+  return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
 function mapSpotsHTML(map, positions, progress){
   // 2026-10-08 (user: "a little higher; draw less opaque lines towards their unlocking skirmish"):
@@ -34706,7 +34708,7 @@ function rivalTauntFor(map, node){
 }
 // 2026-12-01 (package TEXTFX1, owner: "Can we make text dance, jiggle, or flicker, transition around a gradient?"): textFxHTML(text, kind) wraps
 // plain text (escaped here) in .tfx-<kind> (arena_template.html): dance = letters bob in a wave (one span a letter, the words kept for screen readers),
-// jiggle = a short wobble now and then, flicker = a lantern's uneven glow, gradient = colours slide through the letters (--tfx-a/b/c, tokens by default).
+// jiggle = a short wobble now and then, flicker = a lantern's uneven glow, gradient = colours slide through the letters (--tfx-g1/g2/g3, tokens by default; a worn gradient name takes the player's picked stops).
 // Still under reduced motion and Effects Off (CSS). Used on a boss's title, Funky Spores' banner, a Rare-and-up pull's rarity and Home's Next chip.
 const TEXT_FX = ['dance', 'jiggle', 'flicker', 'gradient'];
 function textFxHTML(text, kind){
@@ -50722,6 +50724,7 @@ function cos2Ctx(){
 // the worn ids write the avatar record (it travels with ghosts, raids and the versus screen)
 function cos2SyncAvatar(){
   const av = loadAvatar(), p = COS.avatarPatch(), before = JSON.stringify(av);
+  p.nameGrad = COS.profile().nameGrad; // 2026-12-02 (package UIQUICK3): the picked gradient travels with the avatar record
   Object.keys(p).forEach(k=>{ if(p[k] != null) av[k] = p[k]; else if(k === 'character') av.character = defaultAvatar().character; else delete av[k]; });
   if(JSON.stringify(av) !== before) saveAvatar(av);
 }
@@ -50810,8 +50813,10 @@ function cos2Reveal(p){
 function cos2NameFxHTML(av, name){
   const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
   if(!fx) return escapeHtml(name);
-  const c = fx.colors || [], cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
-  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-${'abc'[i]}:${x}`).join(';');
+  let c = fx.colors || [];
+  if(fx.kind === 'gradient' && Array.isArray(av.nameGrad)){ const g = av.nameGrad.filter(x=> typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3); if(g.length > 1) c = g; } // 2026-12-02 (package UIQUICK3): the picked stops
+  const cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
+  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-g${i + 1}:${x}`).join(';');
   return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
 }
 // Decor 1-3 and the pet on a player card (a rival's record too: unknown ids draw nothing)
@@ -50910,8 +50915,19 @@ function cos2GridHTML(cat, c, ctx){
       <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
   const sel = cos2Sel ? COS.item(cos2Sel) : null;
   const detail = sel && sel.category === cat && sel.id === 'title:name-words' && COS.isOwned(sel.id, c) ? `<p class="cos2-detail"><button type="button" class="btn small" data-cos2-editor>✏️ ${escapeHtml(TX('ui.ui16-edit-card'))}</button></p>` : '';
-  return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}`;
+  return `${slots}${note}<div class="cos2-grid">${tiles}</div>${detail}${cat === 'name-effect' ? cos2GradPickerHTML(c) : ''}`;
 }
+// 2026-12-02 (package UIQUICK3, owner: "the colour within each letter itself follows a gradient we can pick"): 2-3 stops and four presets for a gradient name effect
+const COS2_GRAD_PRESETS = [['#ffb347', '#ff5e62', '#c471f5'], ['#43e97b', '#38f9d7', '#4facfe'], ['#f093fb', '#f5576c', '#ffd56e'], ['#fff8dc', '#ffd56e', '#e08a1e']];
+function cos2GradPickerHTML(c){
+  const it = COS.item(COS.worn('nameEffect', c)); if(!it || !it.fx || it.fx.kind !== 'gradient') return '';
+  const cur = COS.profile().nameGrad, stops = cur || (it.fx.colors || []).filter(x=> /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3), three = stops.length > 2, v = i=> stops[i] || stops[0] || '#ffd56e';
+  const inp = i=> `<input type="color" data-cos2-gstop="${i}" value="${escapeAttr(v(i))}" aria-label="${escapeAttr(TX('ui.uq3-grad-stop', {n: i + 1}))}"${i === 2 && !three ? ' hidden' : ''}>`;
+  return `<h4 class="cos2-sub">${escapeHtml(TX('ui.uq3-grad'))}</h4><div class="cos2-picks cos2-grad">${COS2_GRAD_PRESETS.map((g, i)=> `<button type="button" class="cos2-pick cos2-gpre" data-cos2-gpre="${i}" aria-label="${escapeAttr(TX('ui.uq3-grad-preset', {n: i + 1}))}" style="background:linear-gradient(90deg, ${g.join(', ')})"></button>`).join('')}
+    ${inp(0)}${inp(1)}${inp(2)}<label class="cos2-check"><input type="checkbox" data-cos2-gthree ${three ? 'checked' : ''}> ${escapeHtml(TX('ui.uq3-grad-third'))}</label>
+    <button type="button" class="btn small" data-cos2-greset ${cur ? '' : 'disabled'}>${escapeHtml(TX('ui.uq3-grad-reset'))}</button></div>`;
+}
+function cos2SetGrad(g){ COS.setProfile({nameGrad: g}); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
 function cos2ProfileTabHTML(ctx){
   const prof = COS.profile(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), PU = COS.catalogue.profileUnlocks;
   const claimed = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)), shownB = prof.badges.filter(id=> myClaimedAchievements.has(id)).length;
@@ -50934,6 +50950,8 @@ function cos2WardrobeClick(e){
   if(b.hasAttribute('data-cos2-close')){ cos2CloseWardrobe(); return; }
   if(b.hasAttribute('data-cos2-editor')){ cos2CloseWardrobe(); openCharacterEditor(); return; }
   if(b.dataset.cos2Tab){ cos2Tab = b.dataset.cos2Tab; cos2Sel = null; cos2RenderWardrobe(); const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'nearest'}); }catch(e){} t.focus({preventScroll: true}); } return; }
+  if(b.dataset.cos2Gpre){ cos2SetGrad(COS2_GRAD_PRESETS[+b.dataset.cos2Gpre].slice()); cos2RenderWardrobe(); return; }
+  if(b.hasAttribute('data-cos2-greset')){ cos2SetGrad(null); cos2RenderWardrobe(); return; }
   if(b.dataset.cos2Slot){ cos2DecorSlot = b.dataset.cos2Slot; cos2RenderWardrobe(); return; }
   if(b.dataset.cos2Badge || b.dataset.cos2Stat){ const prof = COS.profile(), k = b.dataset.cos2Badge ? 'badges' : 'statLines', id = b.dataset.cos2Badge || b.dataset.cos2Stat;
     COS.setProfile({[k]: prof[k].includes(id) ? prof[k].filter(x=> x !== id) : prof[k].concat(id)}); try{ livePushProgress(false); }catch(e){} cos2RenderWardrobe(); return; }
@@ -50948,6 +50966,8 @@ function cos2WardrobeClick(e){
 function cos2WardrobeChange(e){
   const el = e.target;
   if(el.matches('[data-cos2-coll]')) COS.setProfile({showCollectionLevel: !!el.checked});
+  else if(el.matches('[data-cos2-gstop],[data-cos2-gthree]')){ const ov = document.getElementById('cos2Overlay'), vals = [...ov.querySelectorAll('[data-cos2-gstop]')].map(x=> x.value), three = ov.querySelector('[data-cos2-gthree]').checked;
+    cos2SetGrad(three ? vals : vals.slice(0, 2)); cos2RenderWardrobe(); return; }
   else if(el.matches('[data-cos2-showcase]')) COS.setProfile({showcaseCard: el.value || null});
   else return;
   try{ livePushProgress(false); }catch(err){}
