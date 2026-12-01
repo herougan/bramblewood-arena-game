@@ -1,0 +1,3521 @@
+{
+ "_about": "PERSONAL1 (2026-12-02): personalisation catalogue proposal. Categories -> items with rarity, source and map (MAPORDER2 numbers). Earned only, no purchases. Rarity caps: Maps 0-20 at most Super Rare (Super Rare only on Map 20), Maps 21-40 at most Unique; a rarity never before its RARITY_INTRO / ROAD_MAIN_FROM map. Design: docs/design/personal1-2026-12-02.md. Nothing built.",
+ "rarityOrder": [
+  "common",
+  "uncommon",
+  "rare",
+  "veryrare",
+  "superrare",
+  "epic",
+  "heroic",
+  "unique"
+ ],
+ "rarityIntroMap": {
+  "common": 0,
+  "uncommon": 0,
+  "rare": 5,
+  "veryrare": 10,
+  "superrare": 20,
+  "epic": 22,
+  "heroic": 25,
+  "unique": 30
+ },
+ "sourceKinds": {
+  "default": "Everyone",
+  "mapClear": "Map first clear",
+  "bossFirst": "Boss first clear",
+  "skirmish": "Skirmish first clear",
+  "achievement": "Achievement",
+  "arena": "Arena placing",
+  "faction": "Faction track",
+  "milestone": "Card / tribe milestone",
+  "level": "Level track"
+ },
+ "categories": {
+  "card-skin": {
+   "group": "cards",
+   "title": "Card skins (S1-S3, one card each)",
+   "items": [
+    {
+     "id": "card-skin:house-cat-hearth-glow",
+     "name": "House Cat: Hearth Glow (S1)",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "warm still glow rim",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:hedgehog-scout-dew-sparkle",
+     "name": "Hedgehog Scout: Dew Sparkle (S1)",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "the fight that pays Hedgehog Scout"
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "still dew glints on the quills",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:peregrine-stooper-stoop-lines",
+     "name": "Peregrine Stooper: Stoop Lines (S1)",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "speed lines drawn once",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:old-snapjaw-swamp-mist",
+     "name": "Old Snapjaw: Swamp Mist (S2)",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "low mist drifts across the card",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:barn-owl-moonlit-hush",
+     "name": "Barn Owl: Moonlit Hush (S2)",
+     "rarity": "rare",
+     "source": {
+      "kind": "skirmish",
+      "detail": "the fight that pays Barn Owl"
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "a moon glow breathes behind the owl",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:reef-admiral-current",
+     "name": "Reef Admiral: Current (S2)",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "bubbles and light rays slide past",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:quicksand-queen-sandfall",
+     "name": "Quicksand Queen: Sandfall (S2)",
+     "rarity": "superrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": "act 1 finale"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "sand pours down the frame; own death look (sinks)",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:wolfsbane-alpha-howling-moon",
+     "name": "Wolfsbane Alpha: Howling Moon (S2)",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "a pale moon rises and sets behind the wolf",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:golden-eagle-sky-sovereign",
+     "name": "Golden Eagle: Sky Sovereign (S3)",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": "the ART18 eagle; SKINS1-4"
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "8-frame wingbeat + moving speed lines (ART18 frames, not made yet)",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:thunder-lizard-storm-scales",
+     "name": "Thunder Lizard: Storm Scales (S2)",
+     "rarity": "epic",
+     "source": {
+      "kind": "skirmish",
+      "detail": "the fight that pays Thunder Lizard"
+     },
+     "map": 31,
+     "mapName": "Eye of the Volcano",
+     "era": "21-40",
+     "look": "faint lightning runs along the scales",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:snow-leopard-whiteout",
+     "name": "Snow Leopard: Whiteout (S2)",
+     "rarity": "heroic",
+     "source": {
+      "kind": "milestone",
+      "detail": "win 25 fights with it in your deck"
+     },
+     "map": 26,
+     "mapName": "The Aerie Vault",
+     "era": "21-40",
+     "look": "snow streaks drift across",
+     "exists": ""
+    },
+    {
+     "id": "card-skin:the-bushmaster-jungle-shadow",
+     "name": "The Bushmaster: Jungle Shadow (S3)",
+     "rarity": "unique",
+     "source": {
+      "kind": "bossFirst",
+      "detail": "after the eagle is measured (SKINS1-4)"
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "frame loop: tongue flick, leaves sway",
+     "exists": ""
+    }
+   ]
+  },
+  "foil": {
+   "group": "cards",
+   "title": "Foil finishes (any foil copy, or any copy at Level 5+)",
+   "items": [
+    {
+     "id": "foil:pearl",
+     "name": "Pearl",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": "the foil look of Rare-Super Rare cards today"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "pale pearl sheen",
+     "exists": "holo-pearl"
+    },
+    {
+     "id": "foil:rainbow",
+     "name": "Rainbow",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": "the foil look of Epic and up today"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "rainbow sweep",
+     "exists": "holo-rainbow"
+    },
+    {
+     "id": "foil:sakura",
+     "name": "Sakura",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "pink petals in the sheen",
+     "exists": "holo-sakura"
+    },
+    {
+     "id": "foil:cards-of-old",
+     "name": "Cards of Old",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "Card Collector (own 50 cards)"
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "aged print, soft grain",
+     "exists": "holo-old"
+    },
+    {
+     "id": "foil:prism",
+     "name": "Prism",
+     "rarity": "rare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Hot Streak (win 5 in a row)"
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "rainbow follows the pointer / tilt",
+     "exists": "holo-prism"
+    },
+    {
+     "id": "foil:etched",
+     "name": "Etched",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 10,
+     "mapName": "The Briar Maze",
+     "era": "0-20",
+     "look": "engraved line pattern",
+     "exists": "holo-etched"
+    },
+    {
+     "id": "foil:frostglass",
+     "name": "Frostglass",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 16,
+     "mapName": "The Sunken Depths",
+     "era": "0-20",
+     "look": "cracked-ice grain, snow flecks",
+     "exists": "holo-ice"
+    },
+    {
+     "id": "foil:ember",
+     "name": "Ember",
+     "rarity": "superrare",
+     "source": {
+      "kind": "achievement",
+      "detail": "clear Map 20 with no lost fight there"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "embers rise along the edge (skinAura ember)",
+     "exists": "skinAura ember"
+    },
+    {
+     "id": "foil:aurora",
+     "name": "Aurora",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "slow green-violet curtains",
+     "exists": "holo-aurora"
+    },
+    {
+     "id": "foil:molten-gold",
+     "name": "Molten Gold",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "liquid gold ripples",
+     "exists": "holo-molten"
+    },
+    {
+     "id": "foil:gilt",
+     "name": "Gilt",
+     "rarity": "superrare",
+     "source": {
+      "kind": "milestone",
+      "detail": "your first card at Level 7"
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "gold border, warm glow",
+     "exists": "holo-gold"
+    },
+    {
+     "id": "foil:galaxy-moonlit",
+     "name": "Galaxy (Moonlit)",
+     "rarity": "unique",
+     "source": {
+      "kind": "achievement",
+      "detail": "Easter-egg chase: find 3 Easter eggs"
+     },
+     "map": 33,
+     "mapName": "Caves & Alcoves",
+     "era": "21-40",
+     "look": "dark vignette, a slow star swirl",
+     "exists": "holo-galaxy"
+    }
+   ]
+  },
+  "arrival": {
+   "group": "cards",
+   "title": "Arrival (your units' play animation)",
+   "items": [
+    {
+     "id": "arrival:plain-drop",
+     "name": "Plain Drop",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "the card flies in (today)",
+     "exists": "exists"
+    },
+    {
+     "id": "arrival:leaf-swirl",
+     "name": "Leaf Swirl",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "4 leaves circle the tile once",
+     "exists": ""
+    },
+    {
+     "id": "arrival:dust-puff",
+     "name": "Dust Puff",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "Into the Wilds (clear 5 fights)"
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "a small dust ring at the feet",
+     "exists": ""
+    },
+    {
+     "id": "arrival:puddle-splash",
+     "name": "Puddle Splash",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Pebble Beach fight"
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "ripple ring + 3 droplets",
+     "exists": ""
+    },
+    {
+     "id": "arrival:feather-drift",
+     "name": "Feather Drift",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "3 feathers float down",
+     "exists": ""
+    },
+    {
+     "id": "arrival:firefly-ring",
+     "name": "Firefly Ring",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "6 fireflies blink around the tile",
+     "exists": ""
+    },
+    {
+     "id": "arrival:bubble-rise",
+     "name": "Bubble Rise",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "bubbles rise behind the card",
+     "exists": ""
+    },
+    {
+     "id": "arrival:sandburst",
+     "name": "Sandburst",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 19,
+     "mapName": "The Glass Dunes",
+     "era": "0-20",
+     "look": "a sand plume rises and settles",
+     "exists": ""
+    },
+    {
+     "id": "arrival:snow-flurry",
+     "name": "Snow Flurry",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "a short flurry around the tile",
+     "exists": ""
+    },
+    {
+     "id": "arrival:ember-rise",
+     "name": "Ember Rise",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 29,
+     "mapName": "Ashen Spurn",
+     "era": "21-40",
+     "look": "embers lift off the floor",
+     "exists": ""
+    },
+    {
+     "id": "arrival:crystal-chime",
+     "name": "Crystal Chime",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 34,
+     "mapName": "The Glimmer Depths",
+     "era": "21-40",
+     "look": "crystal shards ring and fade",
+     "exists": ""
+    }
+   ]
+  },
+  "farewell": {
+   "group": "cards",
+   "title": "Farewell (your units' death animation)",
+   "items": [
+    {
+     "id": "farewell:fade",
+     "name": "Fade",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "the card fades (today)",
+     "exists": "exists"
+    },
+    {
+     "id": "farewell:petal-scatter",
+     "name": "Petal Scatter",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "petals blow away",
+     "exists": ""
+    },
+    {
+     "id": "farewell:leaf-fall",
+     "name": "Leaf Fall",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "First Victory"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "the card drops as leaves",
+     "exists": ""
+    },
+    {
+     "id": "farewell:feather-puff",
+     "name": "Feather Puff",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Gannet Cliffs fight"
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "a puff of feathers",
+     "exists": ""
+    },
+    {
+     "id": "farewell:mud-sink",
+     "name": "Mud Sink",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "sinks into a mud ring",
+     "exists": ""
+    },
+    {
+     "id": "farewell:spore-puff",
+     "name": "Spore Puff",
+     "rarity": "rare",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Morel Hollow fight"
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "a soft spore cloud",
+     "exists": ""
+    },
+    {
+     "id": "farewell:ink-cloud",
+     "name": "Ink Cloud",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 14,
+     "mapName": "Sunken Hollow",
+     "era": "0-20",
+     "look": "a dark ink cloud blooms and clears",
+     "exists": ""
+    },
+    {
+     "id": "farewell:frost-shatter",
+     "name": "Frost Shatter",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 24,
+     "mapName": "Frostfen",
+     "era": "21-40",
+     "look": "frosts over, cracks, melts",
+     "exists": ""
+    },
+    {
+     "id": "farewell:ash-drift",
+     "name": "Ash Drift",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "crumbles into drifting ash",
+     "exists": ""
+    },
+    {
+     "id": "farewell:glow-moss-motes",
+     "name": "Glow-moss Motes",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 38,
+     "mapName": "Deep Jungle 2",
+     "era": "21-40",
+     "look": "breaks into blue glowing motes",
+     "exists": ""
+    }
+   ]
+  },
+  "card-back": {
+   "group": "cards",
+   "title": "Card backs",
+   "items": [
+    {
+     "id": "card-back:acorn-weave",
+     "name": "Acorn Weave",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": "today's unit back"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "acorn mark on green weave",
+     "exists": "art/backings/unit.png"
+    },
+    {
+     "id": "card-back:clover-patch",
+     "name": "Clover Patch",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "four-leaf clover on a meadow weave",
+     "exists": ""
+    },
+    {
+     "id": "card-back:driftwood",
+     "name": "Driftwood",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "pale driftwood planks, a shell",
+     "exists": ""
+    },
+    {
+     "id": "card-back:feather-quilt",
+     "name": "Feather Quilt",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Gannet Cliffs fight"
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "overlapping gull feathers",
+     "exists": ""
+    },
+    {
+     "id": "card-back:bramble-knot",
+     "name": "Bramble Knot",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "a knotted bramble ring with berries",
+     "exists": ""
+    },
+    {
+     "id": "card-back:faction-crest-otters-hummingbirds",
+     "name": "Faction Crest (Otters / Hummingbirds)",
+     "rarity": "rare",
+     "source": {
+      "kind": "faction",
+      "detail": "your side's track, Map 14 band end"
+     },
+     "map": 14,
+     "mapName": "Sunken Hollow",
+     "era": "0-20",
+     "look": "your faction's crest on its colours",
+     "exists": ""
+    },
+    {
+     "id": "card-back:coral-lace",
+     "name": "Coral Lace",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 16,
+     "mapName": "The Sunken Depths",
+     "era": "0-20",
+     "look": "pink coral lace over deep blue",
+     "exists": ""
+    },
+    {
+     "id": "card-back:pale-sun-seal",
+     "name": "Pale Sun Seal",
+     "rarity": "superrare",
+     "source": {
+      "kind": "achievement",
+      "detail": "clear every side map of Maps 0-20"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "a sun disc over bleached sand, gold edge",
+     "exists": ""
+    },
+    {
+     "id": "card-back:aurora-pines",
+     "name": "Aurora Pines",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "pine silhouettes under green aurora",
+     "exists": ""
+    },
+    {
+     "id": "card-back:obsidian-seal",
+     "name": "Obsidian Seal",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": "the world boss"
+     },
+     "map": 32,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "black glass with a violet glow seal",
+     "exists": ""
+    },
+    {
+     "id": "card-back:starwood-crest",
+     "name": "Starwood Crest",
+     "rarity": "unique",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Starwood rank (Map 30 cleared)"
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "a silver tree under a starfield",
+     "exists": ""
+    }
+   ]
+  },
+  "board-frame": {
+   "group": "board",
+   "title": "Board frames (ART19 materials)",
+   "items": [
+    {
+     "id": "board-frame:wood",
+     "name": "Wood",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "oak planks, iron nails",
+     "exists": "art/boardframes/wood.png"
+    },
+    {
+     "id": "board-frame:brick",
+     "name": "Brick",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "red brick farm wall",
+     "exists": "art/boardframes/brick.png"
+    },
+    {
+     "id": "board-frame:sandy-beach",
+     "name": "Sandy Beach",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "wet sand, shells, kelp",
+     "exists": "art/boardframes/sandy-beach.png"
+    },
+    {
+     "id": "board-frame:feather",
+     "name": "Feather",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "brown and gold feathers",
+     "exists": "art/boardframes/feather.png"
+    },
+    {
+     "id": "board-frame:thorn",
+     "name": "Thorn",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 10,
+     "mapName": "The Briar Maze",
+     "era": "0-20",
+     "look": "brambles with red berries",
+     "exists": "art/boardframes/thorn.png"
+    },
+    {
+     "id": "board-frame:coral",
+     "name": "Coral",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "pink and orange coral",
+     "exists": "art/boardframes/coral.png"
+    },
+    {
+     "id": "board-frame:bone",
+     "name": "Bone",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "stacked pale bones",
+     "exists": "art/boardframes/bone.png"
+    },
+    {
+     "id": "board-frame:pine-bark",
+     "name": "Pine Bark",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 21,
+     "mapName": "The Pinewood Taiga",
+     "era": "21-40",
+     "look": "red-brown bark, needles",
+     "exists": "art/boardframes/pine-bark.png"
+    },
+    {
+     "id": "board-frame:ice",
+     "name": "Ice",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "clear ice slabs",
+     "exists": "art/boardframes/ice.png"
+    },
+    {
+     "id": "board-frame:obsidian",
+     "name": "Obsidian",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 31,
+     "mapName": "Eye of the Volcano",
+     "era": "21-40",
+     "look": "black glass, purple sheen",
+     "exists": "art/boardframes/obsidian.png"
+    },
+    {
+     "id": "board-frame:glow-moss",
+     "name": "Glow Moss",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 36,
+     "mapName": "The Deep Dark",
+     "era": "21-40",
+     "look": "purple moss, blue glow dots",
+     "exists": "art/boardframes/glow-moss.png"
+    },
+    {
+     "id": "board-frame:gold",
+     "name": "Gold",
+     "rarity": "unique",
+     "source": {
+      "kind": "arena",
+      "detail": "1st place in an Arena 20 lobby (Map 30 cleared)"
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "hammered gold filigree",
+     "exists": "art/boardframes/gold.png"
+    }
+   ]
+  },
+  "battlefield": {
+   "group": "board",
+   "title": "Battlefields (ART19 floors)",
+   "items": [
+    {
+     "id": "battlefield:outskirts-meadow",
+     "name": "Outskirts Meadow",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "shot 1 of Map 0",
+     "exists": "art/battlefields/m1.png"
+    },
+    {
+     "id": "battlefield:storm-clover",
+     "name": "Storm Clover",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "Clovermead shot 2",
+     "exists": "art/battlefields/mq-2.png"
+    },
+    {
+     "id": "battlefield:rock-pool",
+     "name": "Rock Pool",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "Pebble Beach shot 2",
+     "exists": "art/battlefields/mb-2.png"
+    },
+    {
+     "id": "battlefield:thorn-corridor",
+     "name": "Thorn Corridor",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 10,
+     "mapName": "The Briar Maze",
+     "era": "0-20",
+     "look": "Briar Maze shot 2",
+     "exists": "art/battlefields/mh-2.png"
+    },
+    {
+     "id": "battlefield:coral-shelf",
+     "name": "Coral Shelf",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "Coral Current shot 2",
+     "exists": "art/battlefields/m7-2.png"
+    },
+    {
+     "id": "battlefield:glass-sand",
+     "name": "Glass Sand",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 19,
+     "mapName": "The Glass Dunes",
+     "era": "0-20",
+     "look": "Glass Dunes shot 2",
+     "exists": "art/battlefields/md-2.png"
+    },
+    {
+     "id": "battlefield:pale-desert-at-dusk",
+     "name": "Pale Desert at Dusk",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "new shot: dusk light over the bone flats",
+     "exists": ""
+    },
+    {
+     "id": "battlefield:wolfsbane-snowfield",
+     "name": "Wolfsbane Snowfield",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "Wolfsbane shot 1",
+     "exists": "art/battlefields/m6.png"
+    },
+    {
+     "id": "battlefield:eyrie-ledge",
+     "name": "Eyrie Ledge",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "Eyrie Heights shot 1",
+     "exists": "art/battlefields/m10.png"
+    },
+    {
+     "id": "battlefield:eye-of-the-volcano",
+     "name": "Eye of the Volcano",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 31,
+     "mapName": "Eye of the Volcano",
+     "era": "21-40",
+     "look": "lava-lit crater floor",
+     "exists": "art/battlefields/me.png"
+    },
+    {
+     "id": "battlefield:the-deep-dark",
+     "name": "The Deep Dark",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 36,
+     "mapName": "The Deep Dark",
+     "era": "21-40",
+     "look": "black water, faint glow",
+     "exists": "art/battlefields/mjd.png"
+    },
+    {
+     "id": "battlefield:temple-steps",
+     "name": "Temple Steps",
+     "rarity": "unique",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "overgrown temple steps (Deep Jungle 4)",
+     "exists": "art/battlefields/mj4.png"
+    }
+   ]
+  },
+  "bramble-look": {
+   "group": "board",
+   "title": "Bramble looks (dressing on your bramble)",
+   "items": [
+    {
+     "id": "bramble-look:bare-bramble",
+     "name": "Bare Bramble",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "today's bramble",
+     "exists": "exists"
+    },
+    {
+     "id": "bramble-look:ivy-wrap",
+     "name": "Ivy Wrap",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "ivy climbs the bramble",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:lantern-string",
+     "name": "Lantern String",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "a string of small lanterns",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:shell-garland",
+     "name": "Shell Garland",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Pebble Beach fight"
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "shells hung on twine",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:lily-crown",
+     "name": "Lily Crown",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "lily flowers on top",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:mushroom-ring",
+     "name": "Mushroom Ring",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "a ring of caps at the base",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:kelp-banners",
+     "name": "Kelp Banners",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 13,
+     "mapName": "The Kelp Mangroves",
+     "era": "0-20",
+     "look": "kelp streamers sway",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:faction-pennant-otters-hummingbirds",
+     "name": "Faction Pennant (Otters / Hummingbirds)",
+     "rarity": "rare",
+     "source": {
+      "kind": "faction",
+      "detail": "your side's track, Map 14 band end"
+     },
+     "map": 14,
+     "mapName": "Sunken Hollow",
+     "era": "0-20",
+     "look": "your faction's pennant",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:sunbleached",
+     "name": "Sunbleached",
+     "rarity": "superrare",
+     "source": {
+      "kind": "achievement",
+      "detail": "win a Pale Desert fight with your bramble untouched"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "bone-white wood, desert flowers",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:frost-rimed",
+     "name": "Frost-rimed",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "frost on every branch, icicles",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:eagle-perch",
+     "name": "Eagle Perch",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 26,
+     "mapName": "The Aerie Vault",
+     "era": "21-40",
+     "look": "a nest and a perched eagle on top",
+     "exists": ""
+    },
+    {
+     "id": "bramble-look:glowcap-grove",
+     "name": "Glowcap Grove",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 39,
+     "mapName": "Deep Jungle 3",
+     "era": "21-40",
+     "look": "glowing blue caps and violet grass",
+     "exists": ""
+    }
+   ]
+  },
+  "lane-pip": {
+   "group": "board",
+   "title": "Lane pips (empty-slot marks on your side)",
+   "items": [
+    {
+     "id": "lane-pip:plain-dot",
+     "name": "Plain Dot",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "today's plain empty slot",
+     "exists": "exists"
+    },
+    {
+     "id": "lane-pip:acorn",
+     "name": "Acorn",
+     "rarity": "common",
+     "source": {
+      "kind": "achievement",
+      "detail": "First Victory"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "a small acorn",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:clover",
+     "name": "Clover",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "a clover leaf",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:paw-print",
+     "name": "Paw Print",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "the fight that pays Border Collie"
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "a dog paw print",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:pebble",
+     "name": "Pebble",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "a round pebble",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:lily-pad",
+     "name": "Lily Pad",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "a lily pad",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:starfish",
+     "name": "Starfish",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "a starfish",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:sun-disc",
+     "name": "Sun Disc",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 17,
+     "mapName": "Savanna Reaches",
+     "era": "0-20",
+     "look": "a small sun",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:snowflake",
+     "name": "Snowflake",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "a snowflake",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:ember",
+     "name": "Ember",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 29,
+     "mapName": "Ashen Spurn",
+     "era": "21-40",
+     "look": "a glowing ember",
+     "exists": ""
+    },
+    {
+     "id": "lane-pip:crystal",
+     "name": "Crystal",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 34,
+     "mapName": "The Glimmer Depths",
+     "era": "21-40",
+     "look": "a violet crystal",
+     "exists": ""
+    }
+   ]
+  },
+  "trigger-plate": {
+   "group": "board",
+   "title": "Trigger-pip plates (the plate behind the trigger emoji)",
+   "items": [
+    {
+     "id": "trigger-plate:round",
+     "name": "Round",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "today's round plate",
+     "exists": "exists"
+    },
+    {
+     "id": "trigger-plate:leaf",
+     "name": "Leaf",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "leaf-shaped plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:shell",
+     "name": "Shell",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "scallop-shell plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:badge",
+     "name": "Badge",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "Campaign Cleared (fully clear a map)"
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "heraldic badge plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:gem",
+     "name": "Gem",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 11,
+     "mapName": "The Redwood Deep",
+     "era": "0-20",
+     "look": "cut-gem plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:bramble-ring",
+     "name": "Bramble Ring",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "thorny ring plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:sun",
+     "name": "Sun",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 18,
+     "mapName": "The Canopy",
+     "era": "0-20",
+     "look": "sunburst plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:snow-crystal",
+     "name": "Snow Crystal",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 24,
+     "mapName": "Frostfen",
+     "era": "21-40",
+     "look": "six-point crystal plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:feather",
+     "name": "Feather",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 27,
+     "mapName": "The Quiet Summit",
+     "era": "21-40",
+     "look": "feather plate",
+     "exists": ""
+    },
+    {
+     "id": "trigger-plate:obsidian",
+     "name": "Obsidian",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 32,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "black glass plate, violet rim",
+     "exists": ""
+    }
+   ]
+  },
+  "tribe-flourish": {
+   "group": "units",
+   "title": "Tribe flourishes (3+ of a tribe on your side)",
+   "items": [
+    {
+     "id": "tribe-flourish:hummingbird-murmuration",
+     "name": "Hummingbird Murmuration",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "faction",
+      "detail": "Hummingbird track, first band"
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "6 glints swirl round the group (SKINS1)",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:otter-ripples",
+     "name": "Otter Ripples",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "faction",
+      "detail": "Otter track, first band"
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "ripple rings under each otter (SKINS1)",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:frog-lily-pads",
+     "name": "Frog Lily Pads",
+     "rarity": "rare",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 frogs on your side"
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "lily pads under the row",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:ant-march",
+     "name": "Ant March",
+     "rarity": "common",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 ants on your side"
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "dots march tile to tile",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:bee-hex-glow",
+     "name": "Bee Hex Glow",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 bees on your side"
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "hex glow behind the row",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:owl-eyes",
+     "name": "Owl Eyes",
+     "rarity": "rare",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 owls on your side"
+     },
+     "map": 11,
+     "mapName": "The Redwood Deep",
+     "era": "0-20",
+     "look": "amber eyes blink above the row",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:grand-murmuration-bubble-parade",
+     "name": "Grand Murmuration / Bubble Parade",
+     "rarity": "superrare",
+     "source": {
+      "kind": "faction",
+      "detail": "your side's track, last step on Map 20"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "the 4+ look in gold (Hummingbirds) or a bubble parade (Otters)",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:wolf-howl",
+     "name": "Wolf Howl",
+     "rarity": "epic",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 wolves on your side"
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "a pale moon, then a rim light",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:bat-flutter",
+     "name": "Bat Flutter",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 bats on your side"
+     },
+     "map": 33,
+     "mapName": "Caves & Alcoves",
+     "era": "21-40",
+     "look": "silhouettes flutter, night boards",
+     "exists": ""
+    },
+    {
+     "id": "tribe-flourish:spider-silk",
+     "name": "Spider Silk",
+     "rarity": "heroic",
+     "source": {
+      "kind": "milestone",
+      "detail": "win with 3 spiders on your side"
+     },
+     "map": 34,
+     "mapName": "The Glimmer Depths",
+     "era": "21-40",
+     "look": "dew-lit threads between the tiles",
+     "exists": ""
+    }
+   ]
+  },
+  "avatar": {
+   "group": "profile",
+   "title": "Avatars (character)",
+   "items": [
+    {
+     "id": "avatar:otter-hummingbird-mouse",
+     "name": "Otter / Hummingbird / Mouse",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": "today, by faction"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "emoji portrait",
+     "exists": "AVATAR_CHARACTERS"
+    },
+    {
+     "id": "avatar:hare",
+     "name": "Hare",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "🐇",
+     "exists": ""
+    },
+    {
+     "id": "avatar:beaver",
+     "name": "Beaver",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "the fight that pays Lodge Engineer"
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "🦫",
+     "exists": ""
+    },
+    {
+     "id": "avatar:frog",
+     "name": "Frog",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "🐸",
+     "exists": ""
+    },
+    {
+     "id": "avatar:owl",
+     "name": "Owl",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "🦉",
+     "exists": ""
+    },
+    {
+     "id": "avatar:octopus",
+     "name": "Octopus",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 14,
+     "mapName": "Sunken Hollow",
+     "era": "0-20",
+     "look": "🐙",
+     "exists": ""
+    },
+    {
+     "id": "avatar:lion",
+     "name": "Lion",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": "act 1 finale"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "🦁",
+     "exists": ""
+    },
+    {
+     "id": "avatar:fox",
+     "name": "Fox",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "🦊",
+     "exists": "AVATAR_CHARACTERS"
+    },
+    {
+     "id": "avatar:eagle",
+     "name": "Eagle",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "🦅",
+     "exists": ""
+    },
+    {
+     "id": "avatar:hedgehog",
+     "name": "Hedgehog",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 29,
+     "mapName": "Ashen Spurn",
+     "era": "21-40",
+     "look": "🦔",
+     "exists": "AVATAR_CHARACTERS"
+    },
+    {
+     "id": "avatar:dragon",
+     "name": "Dragon",
+     "rarity": "epic",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 32,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "🐉",
+     "exists": "AVATAR_CHARACTERS"
+    },
+    {
+     "id": "avatar:jaguar",
+     "name": "Jaguar",
+     "rarity": "unique",
+     "source": {
+      "kind": "achievement",
+      "detail": "clear every main map of 21-40"
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "🐆",
+     "exists": ""
+    }
+   ]
+  },
+  "title": {
+   "group": "profile",
+   "title": "Titles (chip) and name words",
+   "items": [
+    {
+     "id": "title:newcomer",
+     "name": "Newcomer",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:skirmisher",
+     "name": "Skirmisher",
+     "rarity": "common",
+     "source": {
+      "kind": "achievement",
+      "detail": "First Victory"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:trailblazer",
+     "name": "Trailblazer",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:collector",
+     "name": "Collector",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "own 50 cards"
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:name-words",
+     "name": "Name words: Brave, Mossy, Swift ... / Bold, of the Glade ...",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": "as UI16 today (maps, level, first win, 50 cards)"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "prefix and suffix around your name",
+     "exists": "UI16_LOOKS"
+    },
+    {
+     "id": "title:raider",
+     "name": "Raider",
+     "rarity": "rare",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Rating 1600"
+     },
+     "map": 10,
+     "mapName": "The Briar Maze",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:tidecaller",
+     "name": "Tidecaller",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 16,
+     "mapName": "The Sunken Depths",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": ""
+    },
+    {
+     "id": "title:dunewalker",
+     "name": "Dunewalker",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 19,
+     "mapName": "The Glass Dunes",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": ""
+    },
+    {
+     "id": "title:frostbound",
+     "name": "Frostbound",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 24,
+     "mapName": "Frostfen",
+     "era": "21-40",
+     "look": "title chip",
+     "exists": ""
+    },
+    {
+     "id": "title:champion-of-bramblewood",
+     "name": "Champion of Bramblewood",
+     "rarity": "epic",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 32,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "title chip (label to be re-worded: Map 32 is no longer the end)",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:warden-of-the-grove",
+     "name": "Warden of the Grove",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 33,
+     "mapName": "Caves & Alcoves",
+     "era": "21-40",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES"
+    },
+    {
+     "id": "title:jungle-whisperer",
+     "name": "Jungle Whisperer",
+     "rarity": "unique",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "title chip",
+     "exists": ""
+    }
+   ]
+  },
+  "name-effect": {
+   "group": "profile",
+   "title": "Name text effects (TEXTFX1)",
+   "items": [
+    {
+     "id": "name-effect:plain",
+     "name": "Plain",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "no effect",
+     "exists": "exists"
+    },
+    {
+     "id": "name-effect:gradient-2-colours",
+     "name": "Gradient (2 colours)",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "colours slide through the letters; you pick both",
+     "exists": "tfx-gradient"
+    },
+    {
+     "id": "name-effect:jiggle",
+     "name": "Jiggle",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "a short wobble now and then",
+     "exists": "tfx-jiggle"
+    },
+    {
+     "id": "name-effect:flicker",
+     "name": "Flicker",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "a lantern's uneven glow",
+     "exists": "tfx-flicker"
+    },
+    {
+     "id": "name-effect:gradient-3-colours",
+     "name": "Gradient (3 colours)",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "three picked colours",
+     "exists": "tfx-gradient"
+    },
+    {
+     "id": "name-effect:shimmer",
+     "name": "Shimmer",
+     "rarity": "rare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Bramble Archivist (own 100 cards)"
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "a white glint sweeps across",
+     "exists": "new"
+    },
+    {
+     "id": "name-effect:dance",
+     "name": "Dance",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 18,
+     "mapName": "The Canopy",
+     "era": "0-20",
+     "look": "letters bob in a wave",
+     "exists": "tfx-dance"
+    },
+    {
+     "id": "name-effect:frost-breath",
+     "name": "Frost Breath",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "letters frost over and thaw",
+     "exists": "new"
+    },
+    {
+     "id": "name-effect:ember-glow",
+     "name": "Ember Glow",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 29,
+     "mapName": "Ashen Spurn",
+     "era": "21-40",
+     "look": "flicker in ember colours",
+     "exists": "new"
+    },
+    {
+     "id": "name-effect:aurora",
+     "name": "Aurora",
+     "rarity": "unique",
+     "source": {
+      "kind": "arena",
+      "detail": "top 3 in ten Arena 20 lobbies (Map 30 cleared)"
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "dance + 3-colour gradient",
+     "exists": "new"
+    }
+   ]
+  },
+  "banner": {
+   "group": "profile",
+   "title": "Banners (player-card background)",
+   "items": [
+    {
+     "id": "banner:meadow",
+     "name": "Meadow",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "UI16 bg",
+     "exists": "UI16 meadow"
+    },
+    {
+     "id": "banner:dusk",
+     "name": "Dusk",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "UI16 bg",
+     "exists": "UI16 dusk"
+    },
+    {
+     "id": "banner:clover-field",
+     "name": "Clover Field",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "green clover gradient",
+     "exists": ""
+    },
+    {
+     "id": "banner:swamp-fog",
+     "name": "Swamp Fog",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 8,
+     "mapName": "Sable Swampmire",
+     "era": "0-20",
+     "look": "grey-green fog bands",
+     "exists": ""
+    },
+    {
+     "id": "banner:tide",
+     "name": "Tide",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "UI16 bg",
+     "exists": "UI16 tide"
+    },
+    {
+     "id": "banner:desert-mirage",
+     "name": "Desert Mirage",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 19,
+     "mapName": "The Glass Dunes",
+     "era": "0-20",
+     "look": "heat-wobble sand gradient",
+     "exists": ""
+    },
+    {
+     "id": "banner:frost",
+     "name": "Frost",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "UI16 bg",
+     "exists": "UI16 frost"
+    },
+    {
+     "id": "banner:highland-clouds",
+     "name": "Highland Clouds",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 27,
+     "mapName": "The Quiet Summit",
+     "era": "21-40",
+     "look": "drifting clouds over peaks",
+     "exists": ""
+    },
+    {
+     "id": "banner:ember",
+     "name": "Ember",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 29,
+     "mapName": "Ashen Spurn",
+     "era": "21-40",
+     "look": "UI16 bg",
+     "exists": "UI16 ember"
+    },
+    {
+     "id": "banner:starlight",
+     "name": "Starlight",
+     "rarity": "epic",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 32,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "UI16 bg",
+     "exists": "UI16 starlight"
+    },
+    {
+     "id": "banner:crystal-cavern",
+     "name": "Crystal Cavern",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 34,
+     "mapName": "The Glimmer Depths",
+     "era": "21-40",
+     "look": "violet and cyan crystal glow",
+     "exists": ""
+    }
+   ]
+  },
+  "border": {
+   "group": "profile",
+   "title": "Borders (player-card border)",
+   "items": [
+    {
+     "id": "border:plain",
+     "name": "Plain",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "UI16 border",
+     "exists": "UI16 plain"
+    },
+    {
+     "id": "border:vine",
+     "name": "Vine",
+     "rarity": "common",
+     "source": {
+      "kind": "achievement",
+      "detail": "First Victory"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "UI16 border",
+     "exists": "UI16 vine"
+    },
+    {
+     "id": "border:bark",
+     "name": "Bark",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "UI16 border",
+     "exists": "UI16 bark"
+    },
+    {
+     "id": "border:shell",
+     "name": "Shell",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "scalloped shell rim",
+     "exists": ""
+    },
+    {
+     "id": "border:reed",
+     "name": "Reed",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "woven reed rim",
+     "exists": ""
+    },
+    {
+     "id": "border:silver",
+     "name": "Silver",
+     "rarity": "rare",
+     "source": {
+      "kind": "level",
+      "detail": "player Level 15"
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "UI16 border",
+     "exists": "UI16 silver"
+    },
+    {
+     "id": "border:coral",
+     "name": "Coral",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 16,
+     "mapName": "The Sunken Depths",
+     "era": "0-20",
+     "look": "coral branch rim",
+     "exists": ""
+    },
+    {
+     "id": "border:sandstone",
+     "name": "Sandstone",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "carved sandstone rim",
+     "exists": ""
+    },
+    {
+     "id": "border:ice",
+     "name": "Ice",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 21,
+     "mapName": "The Pinewood Taiga",
+     "era": "21-40",
+     "look": "clear ice rim",
+     "exists": ""
+    },
+    {
+     "id": "border:feathered",
+     "name": "Feathered",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "gold-tipped feather rim",
+     "exists": ""
+    },
+    {
+     "id": "border:gold",
+     "name": "Gold",
+     "rarity": "epic",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 32,
+     "mapName": "The Sundered Peak",
+     "era": "21-40",
+     "look": "UI16 border",
+     "exists": "UI16 gold"
+    },
+    {
+     "id": "border:prismatic",
+     "name": "Prismatic",
+     "rarity": "unique",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Starwood rank (Map 30 cleared)"
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "slow rainbow rim",
+     "exists": ""
+    }
+   ]
+  },
+  "emote": {
+   "group": "emotes",
+   "title": "Emotes and reactions (live PvP, Arena 10 / 20)",
+   "items": [
+    {
+     "id": "emote:wave",
+     "name": "Wave",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "otter waves",
+     "exists": ""
+    },
+    {
+     "id": "emote:nice",
+     "name": "Nice!",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "mouse thumbs up",
+     "exists": ""
+    },
+    {
+     "id": "emote:good-game",
+     "name": "Good Game",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "hedgehog bows",
+     "exists": ""
+    },
+    {
+     "id": "emote:oops",
+     "name": "Oops",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "frog covers its eyes",
+     "exists": ""
+    },
+    {
+     "id": "emote:sleepy",
+     "name": "Sleepy",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "dormouse yawns",
+     "exists": ""
+    },
+    {
+     "id": "emote:cheer",
+     "name": "Cheer",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "achievement",
+      "detail": "Seasoned Warrior (win 10)"
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "hummingbird sparkles",
+     "exists": ""
+    },
+    {
+     "id": "emote:wow",
+     "name": "Wow",
+     "rarity": "rare",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Sapling rank"
+     },
+     "map": 10,
+     "mapName": "The Briar Maze",
+     "era": "0-20",
+     "look": "rabbit with star eyes",
+     "exists": ""
+    },
+    {
+     "id": "emote:thinking",
+     "name": "Thinking",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 11,
+     "mapName": "The Redwood Deep",
+     "era": "0-20",
+     "look": "owl tilts its head",
+     "exists": ""
+    },
+    {
+     "id": "emote:zoom",
+     "name": "Zoom",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Thicket rank (Map 17 cleared)"
+     },
+     "map": 17,
+     "mapName": "Savanna Reaches",
+     "era": "0-20",
+     "look": "cheetah dashes past",
+     "exists": ""
+    },
+    {
+     "id": "emote:seal-laugh",
+     "name": "Seal Laugh",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "harbor seal claps",
+     "exists": ""
+    },
+    {
+     "id": "emote:howl",
+     "name": "Howl",
+     "rarity": "epic",
+     "source": {
+      "kind": "arena",
+      "detail": "reach Heartwood rank (Map 22 cleared)"
+     },
+     "map": 22,
+     "mapName": "Wolfsbane Tundra",
+     "era": "21-40",
+     "look": "wolf howls at a tiny moon",
+     "exists": ""
+    },
+    {
+     "id": "emote:tiny-roar",
+     "name": "Tiny Roar",
+     "rarity": "unique",
+     "source": {
+      "kind": "arena",
+      "detail": "1st place in an Arena 20 lobby (Map 30 cleared)"
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "a small dragon puffs sparks",
+     "exists": ""
+    }
+   ]
+  },
+  "map-marker": {
+   "group": "map",
+   "title": "Map markers (you on the world map and road)",
+   "items": [
+    {
+     "id": "map-marker:highlight-ring",
+     "name": "Highlight Ring",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "today's is-here stop highlight",
+     "exists": "exists"
+    },
+    {
+     "id": "map-marker:your-character",
+     "name": "Your Character",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "your avatar on a small disc",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:lantern",
+     "name": "Lantern",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "a swinging lantern",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:pennant",
+     "name": "Pennant",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 3,
+     "mapName": "The Long Grass",
+     "era": "0-20",
+     "look": "a small flag on a pole",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:paper-boat",
+     "name": "Paper Boat",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "skirmish",
+      "detail": "a Pebble Beach fight"
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "bobs on water stops",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:kite",
+     "name": "Kite",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 5,
+     "mapName": "Gannet Cliffs",
+     "era": "0-20",
+     "look": "a kite on a string",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:lily-raft",
+     "name": "Lily Raft",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "a frog on a lily pad",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:hot-air-balloon",
+     "name": "Hot-air Balloon",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 17,
+     "mapName": "Savanna Reaches",
+     "era": "0-20",
+     "look": "a patched balloon drifts",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:sled",
+     "name": "Sled",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "a wooden sled",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:eagle-shadow",
+     "name": "Eagle Shadow",
+     "rarity": "epic",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "an eagle circles the stop",
+     "exists": ""
+    },
+    {
+     "id": "map-marker:glow-lantern",
+     "name": "Glow Lantern",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 36,
+     "mapName": "The Deep Dark",
+     "era": "21-40",
+     "look": "a blue glowing lantern",
+     "exists": ""
+    }
+   ]
+  },
+  "trail": {
+   "group": "map",
+   "title": "Travel trails (the path you walk between stops)",
+   "items": [
+    {
+     "id": "trail:dotted-path",
+     "name": "Dotted Path",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "today's painted trail",
+     "exists": "exists"
+    },
+    {
+     "id": "trail:paw-prints",
+     "name": "Paw Prints",
+     "rarity": "common",
+     "source": {
+      "kind": "achievement",
+      "detail": "Into the Wilds (clear 5 fights)"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "prints fade behind you",
+     "exists": ""
+    },
+    {
+     "id": "trail:petals",
+     "name": "Petals",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 2,
+     "mapName": "Clovermead",
+     "era": "0-20",
+     "look": "petals fall along the way",
+     "exists": ""
+    },
+    {
+     "id": "trail:shells",
+     "name": "Shells",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "a shell line",
+     "exists": ""
+    },
+    {
+     "id": "trail:ripples",
+     "name": "Ripples",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 6,
+     "mapName": "Lilypad Reach",
+     "era": "0-20",
+     "look": "ripples on water legs",
+     "exists": ""
+    },
+    {
+     "id": "trail:fireflies",
+     "name": "Fireflies",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 9,
+     "mapName": "The Morel Hollow",
+     "era": "0-20",
+     "look": "fireflies follow you",
+     "exists": ""
+    },
+    {
+     "id": "trail:bubbles",
+     "name": "Bubbles",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 14,
+     "mapName": "Sunken Hollow",
+     "era": "0-20",
+     "look": "bubbles rise along the way",
+     "exists": ""
+    },
+    {
+     "id": "trail:sand-swirls",
+     "name": "Sand Swirls",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 19,
+     "mapName": "The Glass Dunes",
+     "era": "0-20",
+     "look": "small sand eddies",
+     "exists": ""
+    },
+    {
+     "id": "trail:snow-prints",
+     "name": "Snow Prints",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 21,
+     "mapName": "The Pinewood Taiga",
+     "era": "21-40",
+     "look": "footprints in snow",
+     "exists": ""
+    },
+    {
+     "id": "trail:feathers",
+     "name": "Feathers",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 25,
+     "mapName": "Eyrie Heights",
+     "era": "21-40",
+     "look": "feathers drift down",
+     "exists": ""
+    },
+    {
+     "id": "trail:embers",
+     "name": "Embers",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 29,
+     "mapName": "Ashen Spurn",
+     "era": "21-40",
+     "look": "glowing embers",
+     "exists": ""
+    },
+    {
+     "id": "trail:starlight",
+     "name": "Starlight",
+     "rarity": "heroic",
+     "source": {
+      "kind": "achievement",
+      "detail": "clear every main map of 21-40"
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "a faint star trail",
+     "exists": ""
+    }
+   ]
+  },
+  "victory-sting": {
+   "group": "sound",
+   "title": "Victory stings (SoundKit songs, about 3 s)",
+   "items": [
+    {
+     "id": "victory-sting:laurels",
+     "name": "Laurels",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": "today's win sting"
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "brass fanfare",
+     "exists": "SoundKit victory"
+    },
+    {
+     "id": "victory-sting:meadow-lark",
+     "name": "Meadow Lark",
+     "rarity": "common",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 1,
+     "mapName": "Thistlewood",
+     "era": "0-20",
+     "look": "celesta trill",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:harbour-jig",
+     "name": "Harbour Jig",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 4,
+     "mapName": "Pebble Beach",
+     "era": "0-20",
+     "look": "bright marimba jig",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:frog-chorus",
+     "name": "Frog Chorus",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "croaky marimba bounce",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:forest-horn",
+     "name": "Forest Horn",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 11,
+     "mapName": "The Redwood Deep",
+     "era": "0-20",
+     "look": "a horn call over pads",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:steel-drum-tide",
+     "name": "Steel-drum Tide",
+     "rarity": "rare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 15,
+     "mapName": "Coral Current",
+     "era": "0-20",
+     "look": "steel-drum run",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:desert-oud",
+     "name": "Desert Oud",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 19,
+     "mapName": "The Glass Dunes",
+     "era": "0-20",
+     "look": "plucked oud phrase",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:ice-bells",
+     "name": "Ice Bells",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 23,
+     "mapName": "The Ice Hollow",
+     "era": "21-40",
+     "look": "glassy bells",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:alphorn",
+     "name": "Alphorn",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 27,
+     "mapName": "The Quiet Summit",
+     "era": "21-40",
+     "look": "a long mountain horn",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:volcano-drums",
+     "name": "Volcano Drums",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 30,
+     "mapName": "Basalt Foundry",
+     "era": "21-40",
+     "look": "deep drum roll",
+     "exists": ""
+    },
+    {
+     "id": "victory-sting:jungle-chorus",
+     "name": "Jungle Chorus",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 40,
+     "mapName": "Deep Jungle 4",
+     "era": "21-40",
+     "look": "birdsong and marimba swell",
+     "exists": ""
+    }
+   ]
+  },
+  "codex-cover": {
+   "group": "codex",
+   "title": "Codex covers (CODEX3 book; cover and spines)",
+   "items": [
+    {
+     "id": "codex-cover:green-cloth",
+     "name": "Green Cloth",
+     "rarity": "common",
+     "source": {
+      "kind": "default",
+      "detail": ""
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "CODEX3 cloth cover",
+     "exists": "CODEX3 CSS"
+    },
+    {
+     "id": "codex-cover:oak-boards",
+     "name": "Oak Boards",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": "the Codex pickup map"
+     },
+     "map": 7,
+     "mapName": "Gatorback Swamp",
+     "era": "0-20",
+     "look": "wooden boards, brass corners",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:reed-weave",
+     "name": "Reed Weave",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 8,
+     "mapName": "Sable Swampmire",
+     "era": "0-20",
+     "look": "woven reed cover",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:pressed-flowers",
+     "name": "Pressed Flowers",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 10,
+     "mapName": "The Briar Maze",
+     "era": "0-20",
+     "look": "flowers under a glassy panel",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:gilt-corners",
+     "name": "Gilt Corners",
+     "rarity": "rare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Bramble Archivist (own 100 cards)"
+     },
+     "map": 12,
+     "mapName": "The Old Bramble",
+     "era": "0-20",
+     "look": "gold corner caps, gold title",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:coral-bound",
+     "name": "Coral-bound",
+     "rarity": "rare",
+     "source": {
+      "kind": "mapClear",
+      "detail": ""
+     },
+     "map": 16,
+     "mapName": "The Sunken Depths",
+     "era": "0-20",
+     "look": "coral-pink cloth, wave tooling",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:sun-bleached-vellum",
+     "name": "Sun-bleached Vellum",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "achievement",
+      "detail": "Complete the Codex (own 200 cards)"
+     },
+     "map": 20,
+     "mapName": "The Pale Desert",
+     "era": "0-20",
+     "look": "pale vellum, sun seal",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:frost-folio",
+     "name": "Frost Folio",
+     "rarity": "veryrare",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 24,
+     "mapName": "Frostfen",
+     "era": "21-40",
+     "look": "blue leather-look, frost pattern",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:feather-quill",
+     "name": "Feather Quill",
+     "rarity": "epic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 28,
+     "mapName": "The Rimefire Caldera",
+     "era": "21-40",
+     "look": "feather tooling, quill clasp",
+     "exists": ""
+    },
+    {
+     "id": "codex-cover:codex-of-the-deep",
+     "name": "Codex of the Deep",
+     "rarity": "heroic",
+     "source": {
+      "kind": "bossFirst",
+      "detail": ""
+     },
+     "map": 36,
+     "mapName": "The Deep Dark",
+     "era": "21-40",
+     "look": "dark cover, glowing blue ink",
+     "exists": ""
+    }
+   ]
+  }
+ },
+ "decisions": [
+  {
+   "id": "PERSONAL1-1",
+   "status": "YET",
+   "kind": "Decide",
+   "area": "Art",
+   "group": "game",
+   "asked": "2026-12-02",
+   "source": "PERSONAL1 (docs/design/personal1-2026-12-02.md)",
+   "title": "Your battlefield on road fights",
+   "body": "You can earn battlefields and pick one. Road fights could keep each map's own floor (its look and field effects match), or show your pick. Arena, PvP and Practice always show your pick.",
+   "options": [
+    "a) Road keeps the map's own floor",
+    "b) Your pick everywhere",
+    "c) Your pick on cleared maps only"
+   ],
+   "default": "a"
+  },
+  {
+   "id": "PERSONAL1-2",
+   "status": "YET",
+   "kind": "Decide",
+   "area": "PvP",
+   "group": "game",
+   "asked": "2026-12-02",
+   "source": "PERSONAL1 (docs/design/personal1-2026-12-02.md)",
+   "title": "Emotes from strangers in PvP",
+   "body": "Players send picture emotes (no text), at most 3 a round, with a mute button. Should rivals' emotes show by default?",
+   "options": [
+    "a) On, with mute and a setting",
+    "b) Off until you turn them on",
+    "c) Friends only"
+   ],
+   "default": "a"
+  }
+ ],
+ "rules": {
+  "earnedOnly": true,
+  "packCosmeticSlot": false,
+  "noDuplicates": true,
+  "skinWearLevel": 0,
+  "finishNeeds": "a foil copy or Level 5+",
+  "roadBattlefield": "map own (PERSONAL1-1 default a)",
+  "rivalsSee": [
+   "profile",
+   "card-back",
+   "bramble-look",
+   "lane-pip",
+   "tribe-flourish",
+   "arrival",
+   "farewell",
+   "emote"
+  ],
+  "emotesPerRound": 3
+ }
+}
