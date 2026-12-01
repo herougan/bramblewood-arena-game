@@ -8,6 +8,10 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-01 23:13 Owner: personalisation user story
+Verbatim: "Personalisation: A whole big user story. 1) Establish what can be personalised. 2) Add items for each. Including high rarities. From Map-20, only up to Super Rare at max. Usually rare is the highest. Map 20-40, maybe abit higher, at unique."
+- [ ] PERSONAL1: what can be personalised; cosmetic items for each, with rarities: Maps 0-20 up to Super Rare at most (Rare usually the top), Maps 21-40 up to Unique. Design first (docs/design/personal1-2026-12-02.md), then build.
+
 ## 12-01 22:43 Owner: decisions, leader bug, skirmish leaders, acid question
 Verbatim: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10. Bug: When leader dies, loyal creatures' pips dont disable. Only at the start of the next turn. Next, it's not clear which unit is the leader. Next time make it more apparent. Skirmish design wise, we try to avoid having the leader in the deck as well. Skirmishes can break the leader law btw, they can use any as leader. The leader comes out with purple skill text "Skirmish Leader" if they are not fit to be leaders naturally. However, occasionally, having like 3 copies of a card + a copy as a leader is okay. Can I check something - are structures & brambles weak to acid or something? Blue dragon, w/ 3 attack, dealt 5 damage rpeatedly to the enemy bramble"
 - Decisions: 50 decided by Claude (defaults; superseded ones marked), 7 left for the owner (live DB writes, purchases, hooks, the road CPU planner, pack currency, Steam demo).
