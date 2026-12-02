@@ -8508,6 +8508,7 @@ function renderCodex(){
   codexTurnFn = null; codexAlbumState = null; // 2026-10-18 (package C): the album / book set these again when they draw
   { const sc = document.getElementById('codexScore'); if(sc) setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); } // after the tab's first frame (it sits at the bottom)
   const body = document.getElementById('codexBody');
+  body.classList.remove('nav2-railed'); // 2026-12-02 (package TESTFIX22): a class instead of :has() (perf2); browse adds it back with the rail
   if(codexSubTab==='brambles'){ body.innerHTML = bramblesTabHTML(); wireCardTileFlourish(body); wireBramblesTab(body); return; } // + the filter bar (2026-10-19, package UX2)
   if(codexSubTab==='forge' && !tabOpen('forge')) codexSubTab = 'browse'; // the Forge opens on Map 11 (2026-10-12)
   if(codexSubTab==='forge'){ body.innerHTML = '<div id="view-forge"></div>'; renderForge(); return; }
@@ -8526,6 +8527,7 @@ function renderCodex(){
   if(codexSubTab==='txns' && adminModeEnabled){ renderTxnsTab(body); return; }
   const defs = getCardDefs();
   const archetypes = [...new Set(Object.values(defs).flatMap(d=>archetypesOf(d)))].sort();
+  body.classList.add('nav2-railed');
   body.innerHTML = `<div class="nav2-rail">${'' /* 2026-12-01 (package NAV2): the filters are a rail beside the grid from 561 px */}
     <div class="codex-toolbar ${codexFiltersOpen?'filters-open':''}" id="codexToolbar">
       <input data-text-filter autocomplete="off" id="cxSearch" type="text" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">

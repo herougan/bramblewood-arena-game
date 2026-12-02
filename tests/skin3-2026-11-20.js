@@ -56,7 +56,7 @@ const dmgs = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.targe
   ok(o.atk === 1, `2. a Structure's swing does not count (atk ${o.atk})`); }
 { const cards = J('canonical/cards.json'), carry = cards.filter(c=> /"onslaught(Grant)?"/.test(JSON.stringify([c.effects, c.levelSkills, c.levelBonus])));
   ok(!carry.length, '2. no card carries Onslaught (' + carry.map(c=> c.id) + ')');
-  const bison = cards.find(c=> c.id === 'bison-bulldozer'); ok(bison && bison.attack === 2 && bison.health === 13 && bison.effects.bulldoze === 1 && !bison.levelSkills, '2. Bison Bulldozer: Level 3 Onslaught removed, stats kept');
+  const bison = cards.find(c=> c.id === 'bison-bulldozer'); ok(bison && !JSON.stringify([bison.effects, bison.levelSkills || {}, bison.levelBonus || {}]).includes('onslaught'), '2. Bison Bulldozer: Onslaught removed at every level'); // 2026-12-02 (TESTFIX22): stats and skill line re-set by SKILLVAR1, so pin only SKIN3's intent
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')); const u = [1, 3, 10].map(L=> T.budgetAt(bison, L)).map(b=> b.x1 / b.N);
   ok(u.every(x=> x <= 1), `2. Bison Bulldozer within budget at Levels 1, 3, 10 (${u.map(x=> (100 * x).toFixed(1))})`); }
 

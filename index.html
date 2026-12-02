@@ -16214,8 +16214,8 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #view-home .home-notes .home-note .home-badge{position:absolute; top:-6px; right:-6px;}
   #view-home .home-menu-title{margin-bottom:4px;}
   body[data-tab="codex"] .content-wrap{max-width:min(1330px, 100%);}
-  #codexBody:has(> .nav2-rail){display:grid; grid-template-columns:minmax(196px, 236px) minmax(0, 1fr); column-gap:18px; align-items:start;}
-  #codexBody:has(> .nav2-rail) > *{grid-column:2;}
+  #codexBody.nav2-railed{display:grid; grid-template-columns:minmax(196px, 236px) minmax(0, 1fr); column-gap:18px; align-items:start;}
+  #codexBody.nav2-railed > *{grid-column:2;}
   #codexBody > .nav2-rail{grid-column:1; grid-row:1 / span 9; position:sticky; top:8px; display:flex; flex-direction:column; gap:10px;}
   #codexBody > .nav2-rail #codexToolbar{flex-direction:column; align-items:stretch; flex-wrap:nowrap; margin:0;}
   #codexBody > .nav2-rail #codexToolbar > *{flex:none; width:100%; min-width:0; box-sizing:border-box;}
@@ -62480,7 +62480,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '69a156d6a734', BUILD_CARD_HASH = '3f4da18b9233fe0b6c48a1f14ceb00b80418d8a74630e8ddb87c8c1b713e1f53';
+const BUILD_ID = '0fb3e745a470', BUILD_CARD_HASH = '3f4da18b9233fe0b6c48a1f14ceb00b80418d8a74630e8ddb87c8c1b713e1f53';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -66661,6 +66661,7 @@ function renderCodex(){
   codexTurnFn = null; codexAlbumState = null; // 2026-10-18 (package C): the album / book set these again when they draw
   { const sc = document.getElementById('codexScore'); if(sc) setTimeout(()=>{ try{ if(!sc.isConnected) return; sc.innerHTML = collectionScoreBarHTML(); wireCollectionScoreBar(sc); }catch(e){} }, 60); } // after the tab's first frame (it sits at the bottom)
   const body = document.getElementById('codexBody');
+  body.classList.remove('nav2-railed'); // 2026-12-02 (package TESTFIX22): a class instead of :has() (perf2); browse adds it back with the rail
   if(codexSubTab==='brambles'){ body.innerHTML = bramblesTabHTML(); wireCardTileFlourish(body); wireBramblesTab(body); return; } // + the filter bar (2026-10-19, package UX2)
   if(codexSubTab==='forge' && !tabOpen('forge')) codexSubTab = 'browse'; // the Forge opens on Map 11 (2026-10-12)
   if(codexSubTab==='forge'){ body.innerHTML = '<div id="view-forge"></div>'; renderForge(); return; }
@@ -66679,6 +66680,7 @@ function renderCodex(){
   if(codexSubTab==='txns' && adminModeEnabled){ renderTxnsTab(body); return; }
   const defs = getCardDefs();
   const archetypes = [...new Set(Object.values(defs).flatMap(d=>archetypesOf(d)))].sort();
+  body.classList.add('nav2-railed');
   body.innerHTML = `<div class="nav2-rail">${'' /* 2026-12-01 (package NAV2): the filters are a rail beside the grid from 561 px */}
     <div class="codex-toolbar ${codexFiltersOpen?'filters-open':''}" id="codexToolbar">
       <input data-text-filter autocomplete="off" id="cxSearch" type="text" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">

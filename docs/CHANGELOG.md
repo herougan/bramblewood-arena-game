@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Package TESTFIX22 (two older test failures)
+- Codex rail layout: `#codexBody.nav2-railed` (a class set with the rail) replaces the `:has()` selector perf2 flags; no visual change.
+- skin3: Bison Bulldozer's pin now checks only SKIN3's intent (no Onslaught at any level); its stats and skill line were re-set by SKILLVAR1.
+
 ## 2026-12-02 Package PERSONAL3 (personalisation, cards: worn skins, finishes, arrival, farewell, card backs)
 - **Skins (12):** each dresses its own card (one slot a card). Detail card and pack viewer: the look (glow, dew, speed lines, mist, moon, bubbles, sand, storm, snow, leaves), moving for S2 / S3 at Effects Medium+; hand, deck and Codex tiles: still; board tiles: a rim that pulses 0.3 s as the unit lands. S3 (Golden Eagle, Bushmaster) draws as S2 until its frame strip exists.
 - **Finishes:** the Wardrobe's finish dresses your foil copies and Level 5+ cards (Detail, Nest, deck builder); hand, deck and Codex tiles show a card's finish held still, the board a rim in its colour. New Ember finish. Tap again in the Wardrobe for each copy's own finish.
