@@ -2010,6 +2010,11 @@
     radial-gradient(ellipse 120% 90% at 50% 45%, rgba(0,0,0,.18) 0%, rgba(0,0,0,.48) 100%),
     linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.40)),
     var(--bf-art) center 58% / cover no-repeat, #1b2418;}
+  /* 2026-12-03 (package UI1203): a map with art/grounds/<id>.png stands on that flat top-down ground: covering the field, pixel-crisp, a light even veil (no vignette) so the slot glow and cards read on bright sand and dark loam */
+  .battlefield.has-floor-art.bf19.bfg{background:linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.10)), var(--bf-ground) center / cover no-repeat, #1b2418; image-rendering:pixelated;}
+  /* UI1203: the legal-slot glow on a flat ground: a light dashed ring inside a dark one and a pale fill, so it reads on bright sand and on dark loam alike */
+  .battlefield.bfg .board-card.slot-target{background:rgba(255,255,255,.2); border:2px dashed #fff8e0; box-shadow:0 0 0 2px rgba(20,12,4,.65), inset 0 0 0 2px rgba(20,12,4,.35), 0 0 14px rgba(255,236,150,.55);}
+  .battlefield.bfg .board-card.slot-target .slot-target-plus{opacity:1; color:#fff8e0; text-shadow:0 0 3px #1a1006, 0 1px 3px #1a1006, 0 0 8px #1a1006;}
   .battlefield > .bf-frame{display:none;}
   .battlefield.bff{border-radius:8px; --bf-inner-r:7px;}
   .battlefield.bff > .bf-frame{display:block; position:absolute; inset:0; z-index:1; pointer-events:none; border:18px solid transparent; border-image:var(--bf-frame) 17% / 18px round; image-rendering:pixelated;}
@@ -11199,6 +11204,7 @@
   .badge-cycle{display:inline-grid !important; position:relative;}
   .badge-cycle .bc-item{grid-area:1 / 1; opacity:0; transition:opacity .4s ease, transform .4s ease; transform:translateY(3px);}
   .badge-cycle .bc-item.is-shown{opacity:1; transform:none;}
+  .badges .badge-cycle.is-gone{display:none !important;} .badge-cycle .bc-item{justify-self:center;} /* 2026-12-03 (UI1203): a short last page (2 of 5) loses its empty slots, so the centred strip centres it */
   .badge-cycle::after{content:""; position:absolute; right:-2px; bottom:-1px; width:5px; height:5px; border-radius:50%; background:#ffd56e; box-shadow:0 0 4px rgba(255,213,110,.9); opacity:.85;}
   @media (prefers-reduced-motion: reduce){ .badge-cycle .bc-item{transition:none;} }
   .board-card .badge-cycle::after, .hand-strip .badge-cycle::after{display:none;}
@@ -14347,7 +14353,7 @@ body.bw-battle-edit .battlefield .board-card:hover .card-tile, body.bw-battle-ed
   display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center; gap:2px; width:max-content;
   max-width:calc(100% + 3px - 4px) !important; overflow:visible; z-index:6; pointer-events:none;}
 /* with the Wait clock in the top-right corner, the strip stops short of it */
-.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - max(16px, 22cqw) - 4px) !important;} /* 2026-11-11 (PERF2): was .card-tile:has(.waitbadge) .badges-bottom: the wait clock is the tile's first child and the chips come after it; no :has() */
+.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - 2 * max(16px, 22cqw) - 8px) !important; gap:1px; /* 2026-12-03 (UI1203): 1 px tighter with a clock: 3 chips cleared it by 1.5 px at 390 */} /* 2026-11-11 (PERF2): was .card-tile:has(.waitbadge) .badges-bottom: the wait clock is the tile's first child and the chips come after it; no :has() */
 .board-card .card-tile .status-chips > .abadge, .board-card .card-tile .status-chips > .sc-more{
   display:inline-flex; align-items:center; justify-content:center; gap:1px; flex:none; box-sizing:border-box;
   height:var(--sc-h); min-width:var(--sc-h); padding:0 calc(var(--sc-h) * .2) !important; border-radius:999px !important;
@@ -15415,7 +15421,7 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 .account-chip-ico{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#fff8e6; font-size:12px; line-height:1;}
 /* JJ15: the status chips are centred on the card's top edge (centred in the room left of the Wait clock when there is one); Poison shows its stack from 2 */
 .board-card .card-tile .badges-bottom.status-chips{left:50% !important; transform:translate(-50%, -50%) !important; justify-content:center;}
-.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{left:calc((100% - max(16px, 22cqw) - 4px) / 2) !important;} /* 2026-11-11 (PERF2): no :has(), as above */
+/* 2026-12-03 (UI1203): the strip stays centred on the card's top edge whether or not the Wait clock is there (it used to slide left when the clock appeared and back when it ran out); with a clock the room left for it is taken from both sides */
 .board-card .card-tile .status-chips > .abadge.poison.has-n{width:auto; padding:0 calc(var(--sc-h) * .2) !important;}
 /* 2026-11-07 (package UI30 #2): Poison and Bleed pips have no number; each counter that goes gives the pip a short tick (a squeeze, a flash and a ring) */
 .board-card .card-tile .status-chips > .abadge.bleed{padding:0 calc(var(--sc-h) * .16) !important; width:auto; min-width:var(--sc-h);}
@@ -62480,7 +62486,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '56af6fa88b1f', BUILD_CARD_HASH = '7f9f0db283bea083d1d3461542dae9e1b33481b53fbfcdce8edbee36f24ee7e5';
+const BUILD_ID = 'dca190ea13e3', BUILD_CARD_HASH = '7f9f0db283bea083d1d3461542dae9e1b33481b53fbfcdce8edbee36f24ee7e5';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -68149,7 +68155,7 @@ const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
 // 2026-12-01 (package UIFX1): ART19 battle floors (art/battlefields/<id>.png for Maps 0-40; ART19_BF_ALT: maps with a second shot <id>-2.png, one picked
 // per fight) replace the scene for that map; board frames by material (docs/design/art19-2026-11-30.md section 5, one per map; Rimefire's ash is not
 // drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
-const ART_V = {"areas/arena":"c9e76f1b83","areas/daily":"66b6a70be3","areas/dungeon":"6d53379c1e","areas/forge":"20f8c6dd3f","areas/gate":"a1c1a5d868","areas/market":"9790a3383e","areas/nest":"57386bd8b4","areas/raid":"fe56ce6468","areas/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfr":"cb3dc7fefa","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mt":"88a4117422","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","boardframes/acid":"0f51c1b961","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/brick":"e8f431059f","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7"}; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
+const ART_V = {"areas/arena":"c9e76f1b83","areas/daily":"66b6a70be3","areas/dungeon":"6d53379c1e","areas/forge":"20f8c6dd3f","areas/gate":"a1c1a5d868","areas/market":"9790a3383e","areas/nest":"57386bd8b4","areas/raid":"fe56ce6468","areas/smith":"535b73cc3a","battlefields/m1-2":"5ca96fd41c","battlefields/m1":"5e6c395691","battlefields/m10":"65f80201a5","battlefields/m11":"e2d299a6b1","battlefields/m2-2":"543101cbbf","battlefields/m2":"f31bd22c27","battlefields/m21":"16bccfae46","battlefields/m22":"9a2bd16e5b","battlefields/m3":"419d127c43","battlefields/m4":"a5188bfe3c","battlefields/m5-2":"d390e192cf","battlefields/m5":"db8aef11eb","battlefields/m6":"c164452d61","battlefields/m7-2":"8f8a8e91dc","battlefields/m7":"c0b5d0644e","battlefields/m8-2":"c476148324","battlefields/m8":"588414d965","battlefields/m9":"ddf9f0aa4e","battlefields/mb-2":"2e945d88f4","battlefields/mb":"f0d1435c94","battlefields/mc-2":"ef4213bf72","battlefields/mc":"f34e007970","battlefields/md-2":"9a7ea456dc","battlefields/md":"66171a6179","battlefields/me":"b59c9df594","battlefields/mf-2":"b9269369fe","battlefields/mf":"0040e2a4ae","battlefields/mfr":"cb3dc7fefa","battlefields/mh-2":"49b4e44359","battlefields/mh":"d6ab20c795","battlefields/mi":"7d9a7fd0e4","battlefields/mj-2":"72fc8ebf19","battlefields/mj":"b42415be09","battlefields/mj1":"58e9d06151","battlefields/mj2":"2197ad1bb3","battlefields/mj3":"a3a892f241","battlefields/mj4":"8af6d09317","battlefields/mjd":"b3053ab9ec","battlefields/mk-2":"4cd2356e1c","battlefields/mk":"f814e000c8","battlefields/ml-2":"cae2c6ad9a","battlefields/ml":"0e013ad583","battlefields/mlb":"3c04819a2f","battlefields/mn":"aaa0e7c6a0","battlefields/mo-2":"7bc1fad52d","battlefields/mo":"a205ae4cf4","battlefields/mp-2":"2d77b2deed","battlefields/mp":"5467c59dd3","battlefields/mpd":"c016fba0ab","battlefields/mq-2":"b9b919e422","battlefields/mq":"a1f3485039","battlefields/mr-2":"b170fd7c80","battlefields/mr":"386c25d2ab","battlefields/mt":"88a4117422","battlefields/mu-2":"c982dcbb33","battlefields/mu":"6c26405320","battlefields/mv":"4ccc9d4549","battlefields/mw-2":"81f854ec69","battlefields/mw":"1f5bf7f63f","battlefields/my-2":"0333a94392","battlefields/my":"935dd47fc1","boardframes/acid":"0f51c1b961","boardframes/bamboo":"483e89a79f","boardframes/bone":"673ebc1cdd","boardframes/brick":"e8f431059f","boardframes/coral":"062e6e3ae8","boardframes/crystal":"72b7f6a263","boardframes/feather":"c769462d64","boardframes/glow-moss":"4476385bb0","boardframes/gold":"8355fe72e7","boardframes/ice":"f89bdcdd75","boardframes/kelp":"84f3239c3a","boardframes/lava-rock":"0d8a83a136","boardframes/metal":"c34dae215c","boardframes/moss":"d1a434022b","boardframes/mud":"57028cd2e8","boardframes/mushroom":"cdf1aa0f67","boardframes/obsidian":"43b3cb938c","boardframes/pine-bark":"40fe32768c","boardframes/root":"9d3ffc82f9","boardframes/sand":"62abb218f8","boardframes/sandy-beach":"a7914b1089","boardframes/snow":"a713e35f31","boardframes/stone":"9bc6123bf5","boardframes/thorn":"5d7c91da63","boardframes/wood":"1d8d7096b7","grounds/m1":"ebd476d471","grounds/mb":"d253cfc9a5","grounds/md":"abed35da60","grounds/mu":"dda3ea26e0"}; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
@@ -68159,8 +68165,9 @@ const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:
 function art19Css(){
   if(document.getElementById('art19Css')) return;
   const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
+  const gr = [...ART19_BF].filter(id=> ART_V['grounds/' + id]).map(id=> `.battlefield.bfg-${id}{--bf-ground:url(${artUrl('grounds/' + id)})}`); // 2026-12-03 (UI1203): top-down close-up grounds (art/grounds/<id>.png), the floor where one exists
   const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(${artUrl('boardframes/' + f)})}`);
-  const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr).join('\n'); document.head.appendChild(s);
+  const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr, gr).join('\n'); document.head.appendChild(s);
 }
 function art19Cls(id, m){
   try{ art19Css(); }catch(e){}
@@ -68169,7 +68176,7 @@ function art19Cls(id, m){
   const n = 1 + (ART19_BF_ALT[id] || 0);
   if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n; // per fight, from the clock: the fight's own random draws stay as they were
   const v = n > 1 && m ? m.bf19v : 1;
-  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + fr;
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] ? ' bfg bfg-' + id : '') + fr; // UI1203: bfg = a top-down ground replaces the angled floor
 }
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();
@@ -68894,7 +68901,7 @@ function abilityBadges(d, bopts){
   if(out.length > maxSlots){
     const pages = []; for(let i = 0; i < out.length; i += maxSlots) pages.push(out.slice(i, i + maxSlots));
     const shown = BADGE_CYCLE_TICK % pages.length;
-    const slots = []; for(let j = 0; j < maxSlots; j++) slots.push(`<span class="abadge badge-cycle"${j === 0 ? ` title="${out.length} skills, cycling"` : ''}>${pages.map((pg, p)=> `<span class="bc-item${p === shown ? ' is-shown' : ''}${pg[j] == null ? ' is-empty' : ''}">${pg[j] == null ? '' : pg[j]}</span>`).join('')}</span>`);
+    const slots = []; for(let j = 0; j < maxSlots; j++) slots.push(`<span class="abadge badge-cycle${pages[shown][j] == null ? ' is-gone' : ''}"${j === 0 ? ` title="${out.length} skills, cycling"` : ''}>${pages.map((pg, p)=> `<span class="bc-item${p === shown ? ' is-shown' : ''}${pg[j] == null ? ' is-empty' : ''}">${pg[j] == null ? '' : pg[j]}</span>`).join('')}</span>`);
     return `<div class="badges badge-slots has-cycle">${slots.join('')}</div>`;
   }
   // 2026-10-15 (user: "Why do those enemy cards have that slim weird & grey rectangle where their ability context icons would be.
@@ -68914,7 +68921,7 @@ function abilityBadges(d, bopts){
 }
 // Badge cycling ticker: every 3 s (ENG26, 2026-11-06: was 2 s, owner "+50%") every cycling slot shows the page of the shared tick.
 var BADGE_CYCLE_TICK = 0;
-bwLoop(()=>{ BADGE_CYCLE_TICK++; document.querySelectorAll('.badge-cycle').forEach(el=>{ const items = el.querySelectorAll(':scope > .bc-item'); if(items.length < 2) return; const k = BADGE_CYCLE_TICK % items.length; items.forEach((it, i)=> it.classList.toggle('is-shown', i === k)); }); }, 3000); // 2026-11-18 (POLL1): no timer while hidden
+bwLoop(()=>{ BADGE_CYCLE_TICK++; document.querySelectorAll('.badge-cycle').forEach(el=>{ const items = el.querySelectorAll(':scope > .bc-item'); if(items.length < 2) return; const k = BADGE_CYCLE_TICK % items.length; items.forEach((it, i)=> it.classList.toggle('is-shown', i === k)); el.classList.toggle('is-gone', items[k].classList.contains('is-empty')); /* 2026-12-03 (UI1203): a short last page drops its empty slots, so the strip (centred on its edge) centres the pips left */ }); }, 3000); // 2026-11-18 (POLL1): no timer while hidden
 function escapeAttr(s){ return (s==null || s===false ? '' : String(s)).replace(/"/g,'&quot;'); } // numbers too (2026-10-11)
 function escapeHtml(s){ return (s==null || s===false ? '' : String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 

@@ -144,7 +144,7 @@ if app_src.count("__EMOJI_SET_URLS__") != 1: raise SystemExit("Expected exactly 
 # so a replaced picture is refetched at once instead of after the week's cache. Others (maps, npc, raids, frames, cards) already go through asset_url.
 import glob
 app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]
-    for d in ("areas", "battlefields", "boardframes") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
+    for d in ("areas", "battlefields", "boardframes", "grounds") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
 
 def emoji_atlases():

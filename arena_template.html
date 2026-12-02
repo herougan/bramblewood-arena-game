@@ -2010,6 +2010,11 @@
     radial-gradient(ellipse 120% 90% at 50% 45%, rgba(0,0,0,.18) 0%, rgba(0,0,0,.48) 100%),
     linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.40)),
     var(--bf-art) center 58% / cover no-repeat, #1b2418;}
+  /* 2026-12-03 (package UI1203): a map with art/grounds/<id>.png stands on that flat top-down ground: covering the field, pixel-crisp, a light even veil (no vignette) so the slot glow and cards read on bright sand and dark loam */
+  .battlefield.has-floor-art.bf19.bfg{background:linear-gradient(rgba(0,0,0,.10), rgba(0,0,0,.10)), var(--bf-ground) center / cover no-repeat, #1b2418; image-rendering:pixelated;}
+  /* UI1203: the legal-slot glow on a flat ground: a light dashed ring inside a dark one and a pale fill, so it reads on bright sand and on dark loam alike */
+  .battlefield.bfg .board-card.slot-target{background:rgba(255,255,255,.2); border:2px dashed #fff8e0; box-shadow:0 0 0 2px rgba(20,12,4,.65), inset 0 0 0 2px rgba(20,12,4,.35), 0 0 14px rgba(255,236,150,.55);}
+  .battlefield.bfg .board-card.slot-target .slot-target-plus{opacity:1; color:#fff8e0; text-shadow:0 0 3px #1a1006, 0 1px 3px #1a1006, 0 0 8px #1a1006;}
   .battlefield > .bf-frame{display:none;}
   .battlefield.bff{border-radius:8px; --bf-inner-r:7px;}
   .battlefield.bff > .bf-frame{display:block; position:absolute; inset:0; z-index:1; pointer-events:none; border:18px solid transparent; border-image:var(--bf-frame) 17% / 18px round; image-rendering:pixelated;}
@@ -11143,6 +11148,7 @@
   .badge-cycle{display:inline-grid !important; position:relative;}
   .badge-cycle .bc-item{grid-area:1 / 1; opacity:0; transition:opacity .4s ease, transform .4s ease; transform:translateY(3px);}
   .badge-cycle .bc-item.is-shown{opacity:1; transform:none;}
+  .badges .badge-cycle.is-gone{display:none !important;} .badge-cycle .bc-item{justify-self:center;} /* 2026-12-03 (UI1203): a short last page (2 of 5) loses its empty slots, so the centred strip centres it */
   .badge-cycle::after{content:""; position:absolute; right:-2px; bottom:-1px; width:5px; height:5px; border-radius:50%; background:#ffd56e; box-shadow:0 0 4px rgba(255,213,110,.9); opacity:.85;}
   @media (prefers-reduced-motion: reduce){ .badge-cycle .bc-item{transition:none;} }
   .board-card .badge-cycle::after, .hand-strip .badge-cycle::after{display:none;}
@@ -14291,7 +14297,7 @@ body.bw-battle-edit .battlefield .board-card:hover .card-tile, body.bw-battle-ed
   display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center; gap:2px; width:max-content;
   max-width:calc(100% + 3px - 4px) !important; overflow:visible; z-index:6; pointer-events:none;}
 /* with the Wait clock in the top-right corner, the strip stops short of it */
-.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - max(16px, 22cqw) - 4px) !important;} /* 2026-11-11 (PERF2): was .card-tile:has(.waitbadge) .badges-bottom: the wait clock is the tile's first child and the chips come after it; no :has() */
+.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - 2 * max(16px, 22cqw) - 8px) !important; gap:1px; /* 2026-12-03 (UI1203): 1 px tighter with a clock: 3 chips cleared it by 1.5 px at 390 */} /* 2026-11-11 (PERF2): was .card-tile:has(.waitbadge) .badges-bottom: the wait clock is the tile's first child and the chips come after it; no :has() */
 .board-card .card-tile .status-chips > .abadge, .board-card .card-tile .status-chips > .sc-more{
   display:inline-flex; align-items:center; justify-content:center; gap:1px; flex:none; box-sizing:border-box;
   height:var(--sc-h); min-width:var(--sc-h); padding:0 calc(var(--sc-h) * .2) !important; border-radius:999px !important;
@@ -15359,7 +15365,7 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 .account-chip-ico{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#fff8e6; font-size:12px; line-height:1;}
 /* JJ15: the status chips are centred on the card's top edge (centred in the room left of the Wait clock when there is one); Poison shows its stack from 2 */
 .board-card .card-tile .badges-bottom.status-chips{left:50% !important; transform:translate(-50%, -50%) !important; justify-content:center;}
-.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{left:calc((100% - max(16px, 22cqw) - 4px) / 2) !important;} /* 2026-11-11 (PERF2): no :has(), as above */
+/* 2026-12-03 (UI1203): the strip stays centred on the card's top edge whether or not the Wait clock is there (it used to slide left when the clock appeared and back when it ran out); with a clock the room left for it is taken from both sides */
 .board-card .card-tile .status-chips > .abadge.poison.has-n{width:auto; padding:0 calc(var(--sc-h) * .2) !important;}
 /* 2026-11-07 (package UI30 #2): Poison and Bleed pips have no number; each counter that goes gives the pip a short tick (a squeeze, a flash and a ring) */
 .board-card .card-tile .status-chips > .abadge.bleed{padding:0 calc(var(--sc-h) * .16) !important; width:auto; min-width:var(--sc-h);}

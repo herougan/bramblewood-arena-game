@@ -1,0 +1,57 @@
+{"map":"m5","key":"14-2","code":"17-2","target":85,"before":74.3,"tuneBase":78,"tune":78,"tried":10,"what":[],"ms":18807}
+{"map":"my","key":"14-A-5","code":"18-5","target":40,"before":50.2,"tuneBase":53,"tune":42,"tried":3,"what":["amber-cicada -> glasswing-butterfly"],"after":49.3,"kept":false,"ms":20819}
+{"map":"mpd","key":"18-A-2","code":"20-2","target":85.7,"before":96,"tuneBase":99,"tune":99,"tried":2,"what":[],"ms":12335}
+{"map":"mw","key":"5-5","code":"7-5","target":66,"before":77.5,"tuneBase":83,"tune":73,"tried":7,"what":["raft-spider -> bog-leech"],"after":78.3,"kept":false,"ms":19613}
+{"map":"mu","key":"7-6","code":"9-6","target":40,"before":27.8,"tuneBase":29,"tune":36,"tried":5,"what":["boss tune funkySpores {\"funkySpores\":2,\"every\":2} -> {} (FIELD3-3 a: one step back)"],"after":27.8,"kept":false,"ms":29525}
+{"map":"m8","key":"6-7","code":"8-7","target":60,"before":70.5,"tuneBase":75,"tune":70,"tried":8,"what":["crocodile-ambusher -> pond-algae"],"after":64.5,"kept":true,"ms":34920}
+{"map":"m7","key":"10-5","code":"15-5","target":72.9,"before":86.3,"tuneBase":94,"tune":84,"tried":7,"what":["sea-turtle-elder -> moon-jelly"],"after":79.5,"kept":true,"ms":34481}
+{"map":"m8","key":"6-6","code":"8-6","target":65,"before":75.8,"tuneBase":75,"tune":68,"tried":12,"what":["matamata -> peat-cutter-vole"],"after":61.5,"kept":true,"ms":37264}
+{"map":"my","key":"14-A-2","code":"18-2","target":80,"before":91.3,"tuneBase":93,"tune":93,"tried":0,"what":[],"ms":3063}
+{"map":"my","key":"14-A-3","code":"18-3","target":70,"before":81.5,"tuneBase":78,"tune":78,"tried":1,"what":[],"ms":4850}
+{"map":"mf","key":"1-4","code":"1-4","target":80,"before":94.8,"tuneBase":95,"tune":92,"tried":7,"what":["bramble-sprout -> terrier-pup"],"after":95.8,"kept":false,"ms":14938}
+{"map":"mf","key":"1-5","code":"1-5","target":40,"before":54.8,"tuneBase":50,"tune":50,"tried":2,"what":[],"ms":3262}
+{"map":"mq","key":"1-A-1","code":"2-1","target":90,"before":78.3,"tuneBase":71,"tune":76,"tried":6,"what":["ant-scout -> red-backed-salamander"],"after":75,"kept":false,"ms":21847}
+{"map":"m7","key":"10-2","code":"15-2","target":85.7,"before":70.8,"tuneBase":71,"tune":71,"tried":10,"what":[],"ms":34326}
+{"map":"ml","key":"15-3","code":"3-3","target":78,"before":96,"tuneBase":95,"tune":95,"tried":2,"what":[],"ms":6677}
+{"map":"m7","key":"10-1","code":"15-1","target":90,"before":72,"tuneBase":78,"tune":78,"tried":6,"what":[],"ms":12259}
+{"map":"mpd","key":"18-A-8","code":"20-8","target":60,"before":73,"tuneBase":72,"tune":63,"tried":10,"what":["dromedary -> pale-oryx"],"after":71.8,"kept":false,"ms":47080}
+{"map":"ms","key":"5-A-2","code":"7-A-2","target":65,"before":83.3,"tuneBase":84,"tune":66,"tried":12,"what":["constrictor-coil -> nutria-reedcutter"],"after":74.8,"kept":true,"ms":58020}
+{"map":"mw","key":"5-4","code":"7-4","target":72,"before":91,"tuneBase":97,"tune":97,"tried":0,"what":[],"ms":1543}
+{"map":"mpd","key":"18-A-6","code":"20-6","target":68.6,"before":84.8,"tuneBase":94,"tune":86,"tried":16,"what":["antlion-pit -> dune-jackal-scout"],"after":84.8,"kept":false,"ms":71251}
+{"map":"mp","key":"2-A-6","code":"6-6","target":60,"before":76.8,"tuneBase":76,"tune":76,"tried":8,"what":[],"ms":21970}
+{"map":"ms","key":"5-A-3","code":"7-A-3","target":60,"before":79.5,"tuneBase":88,"tune":75,"tried":9,"what":["grow +4 (nutria-reedcutter first)"],"after":75.5,"kept":true,"ms":50191}
+{"map":"mg","key":"mg-c1","code":"4-A-5","target":60,"before":40.3,"tuneBase":38,"tune":38,"tried":5,"what":[],"ms":17514}
+{"map":"md","key":"18-3","code":"19-3","target":78,"before":97.8,"tuneBase":97,"tune":97,"tried":1,"what":[],"ms":7399}
+{"map":"m5","key":"14-1","code":"17-1","target":90,"before":69.5,"tuneBase":71,"tune":71,"tried":7,"what":[],"ms":12872}
+{"map":"mpd","key":"18-A-4","code":"20-4","target":77.1,"before":95.3,"tuneBase":97,"tune":90,"tried":14,"what":["dromedary -> fennec-fox"],"after":94.8,"kept":false,"ms":58364}
+{"map":"mj","key":"10-A-4","code":"16-4","target":60,"before":80,"tuneBase":72,"tune":51,"tried":8,"what":["reef-shark -> moon-jelly"],"after":55.8,"kept":true,"ms":32850}
+{"map":"mc","key":"3-5","code":"5-5","target":66,"before":44.5,"tuneBase":41,"tune":52,"tried":17,"what":["beachcomber-sanderling -> shell-drop-gull"],"after":42.8,"kept":false,"ms":85007}
+{"map":"mpd","key":"18-A-7","code":"20-7","target":64.3,"before":84.3,"tuneBase":85,"tune":66,"tried":10,"what":["roadrunner-courier -> fennec-fox","grow +4 (fennec-fox first)"],"after":76.5,"kept":true,"ms":50017}
+{"map":"mw","key":"5-7","code":"7-7","target":40,"before":61.5,"tuneBase":53,"tune":49,"tried":5,"what":["muskrat-reedgatherer -> cottonmouth-matriarch"],"after":49.5,"kept":true,"ms":22811}
+{"map":"m8","key":"6-4","code":"8-4","target":75,"before":53.8,"tuneBase":59,"tune":75,"tried":4,"what":["peat-cutter-vole -> matamata"],"after":76.5,"kept":true,"ms":19616}
+{"map":"ml","key":"15-7","code":"3-7","target":40,"before":61.8,"tuneBase":50,"tune":50,"tried":2,"what":[],"ms":7975}
+{"map":"md","key":"18-4","code":"19-4","target":62,"before":84.8,"tuneBase":78,"tune":78,"tried":0,"what":[],"ms":4194}
+{"map":"mpd","key":"18-A-5","code":"20-5","target":72.9,"before":97.8,"tuneBase":100,"tune":100,"tried":7,"what":[],"ms":26909}
+{"map":"m5","key":"14-4","code":"17-4","target":75,"before":52,"tuneBase":46,"tune":58,"tried":7,"what":["field windy off (heatwave+windy -> heatwave)"],"after":51.5,"kept":false,"ms":24237}
+{"map":"mh","key":"12-4","code":"10-4","target":72,"before":46.8,"tuneBase":53,"tune":53,"tried":5,"what":[],"ms":9940}
+{"map":"mc","key":"3-7","code":"5-7","target":40,"before":16.8,"tuneBase":21,"tune":21,"tried":7,"what":[],"ms":25476}
+{"map":"mj","key":"10-A-5","code":"16-5","target":40,"before":65.8,"tuneBase":56,"tune":52,"tried":6,"what":["reef-shark -> moon-jelly"],"after":62.8,"kept":true,"ms":41928}
+{"map":"m5","key":"14-7","code":"17-7","target":60,"before":36.8,"tuneBase":33,"tune":57,"tried":14,"what":["river-mink -> marula-monkey","field wildfire off (firstBlood+wildfire -> firstBlood)"],"after":44,"kept":true,"ms":34518}
+{"map":"m1","key":"0-2","code":"0-2","target":75,"before":48,"tuneBase":53,"tune":87,"tried":3,"what":["duck-paddler -> cottontail"],"after":86.5,"kept":true,"ms":16057}
+{"map":"mr","key":"13-6","code":"11-6","target":65,"before":89.5,"tuneBase":93,"tune":93,"tried":2,"what":[],"ms":20714}
+{"map":"mh","key":"12-5","code":"10-5","target":66,"before":37.3,"tuneBase":34,"tune":34,"tried":6,"what":[],"ms":17221}
+{"map":"md","key":"18-5","code":"19-5","target":66,"before":90.5,"tuneBase":90,"tune":90,"tried":2,"what":[],"ms":10944}
+{"map":"ml","key":"15-6","code":"3-6","target":60,"before":86.3,"tuneBase":77,"tune":77,"tried":2,"what":[],"ms":6723}
+{"map":"mw","key":"5-3","code":"7-3","target":68,"before":94.3,"tuneBase":94,"tune":94,"tried":6,"what":[],"ms":10485}
+{"map":"mw","key":"5-6","code":"7-6","target":60,"before":89,"tuneBase":84,"tune":80,"tried":13,"what":["raft-spider -> fire-ant-raft"],"after":86.5,"kept":true,"ms":41045}
+{"map":"md","key":"18-6","code":"19-6","target":60,"before":89.3,"tuneBase":86,"tune":79,"tried":2,"what":["bison-bulldozer -> worker-ant"],"after":83.8,"kept":true,"ms":24842}
+{"map":"m7","key":"10-3","code":"15-3","target":81.4,"before":49,"tuneBase":47,"tune":47,"tried":4,"what":[],"ms":12352}
+{"map":"mpd","key":"18-A-9","code":"20-9","target":40,"before":73.5,"tuneBase":68,"tune":57,"tried":22,"what":["dune-jackal -> dune-jackal-scout","caustic-scorpion -> fennec-fox"],"after":66,"kept":true,"ms":112312}
+{"map":"m5","key":"14-5","code":"17-5","target":70,"before":37,"tuneBase":35,"tune":35,"tried":4,"what":[],"ms":8766}
+{"map":"m5","key":"14-8","code":"17-8","target":40,"before":6.8,"tuneBase":11,"tune":11,"tried":5,"what":[],"ms":11503}
+{"map":"m5","key":"14-3","code":"17-3","target":80,"before":45.5,"tuneBase":49,"tune":52,"tried":4,"what":["field windy off (firstBlood+windy -> firstBlood)"],"after":52,"kept":true,"ms":16998}
+{"map":"mq","key":"1-A-3","code":"2-3","target":70,"before":30.5,"tuneBase":19,"tune":24,"tried":14,"what":["field-mouse -> land-tiller"],"after":30.8,"kept":false,"ms":31721}
+{"map":"mh","key":"12-1","code":"10-1","target":90,"before":50,"tuneBase":47,"tune":47,"tried":3,"what":[],"ms":7418}
+{"map":"md","key":"18-7","code":"19-7","target":40,"before":75.3,"tuneBase":73,"tune":73,"tried":2,"what":[],"ms":18104}
+{"map":"ms","key":"5-A-4","code":"7-A-4","target":40,"before":75.5,"tuneBase":71,"tune":46,"tried":20,"what":["crocodile-ambusher -> newt-doctor"],"after":54,"kept":true,"ms":109466}
+{"map":"mg","key":"2-B-4","code":"4-A-4","target":67.5,"before":25,"tuneBase":15,"tune":27,"tried":9,"what":["open-ocean-hermit-crab -> gull-thief"],"after":26.8,"kept":false,"ms":27857}

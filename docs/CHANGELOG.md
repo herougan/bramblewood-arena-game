@@ -6,6 +6,9 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 - Tests only. `docs/test-triage-2026-12-03.md`: 104 failing tests, one row each (A 46, A + B 7, A + C 9, B 17, B + C 3, C 21); 17 class C problems listed for briefing.
 - Re-pointed in 62 tests (6 commits: eng, en, ref/opt, ui/ux, content, rest) to MAPORDER1-A/B/D/E, SKILLVAR1, SKDESIGN1 / SKLEAD1, FIELD3, BIOAUDIT1, FACTION2, PACKS2, UIORDER1, PERSONAL2; each with a dated TESTFIX24 comment. No durable rule weakened, no skip list.
 - Still red on purpose: balance numbers (flavour first, owner 12-02 20:27), the class C list, card-matrix's golden (release step).
+## 2026-12-03 Package UI1203 (centred card pills; top-down fight ground)
+- Fix: the status chips on a card's top edge no longer slide left when the Wait clock appears and back when it runs out; they stay centred. In the 3-by-3 pip paging a short last page (2 of 5) is centred, not left-aligned (the paging animation is unchanged).
+- A fight on a map with art/grounds/<id>.png (m1, mb, mu, md so far) stands on that flat top-down ground, pixel-crisp; other maps keep their angled floor. Test: ui1203-pills-2026-12-03.js.
 
 ## 2026-12-03 Package TESTFIX23 (skirmish and list pins re-pointed)
 - Tests only. skir1: leaders, showcase (now also in its deck) and deck size read SKDESIGN1's record (was SKIR1's 11-11 build plan); the 3 challenge fights MAPORDER1-A added are checked against it with every deck rule; side lists read CARDMAP1 (MAPORDER1-D) plus the later dated swaps (BIOAUDIT1 / NEWCARDS4 / REWFIX1). skir2: an add a dated swap took off (Stalactite Golem, NEWCARDS4) is checked as off. mapexec1: later packages' dated notes accepted. Deck rules unchanged, all hold: skir1 234 -> 0, skir2 1 -> 0, mapexec1 1 -> 0.
