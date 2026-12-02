@@ -7,6 +7,7 @@
 //   2. every fight: in the build plan; its deck size kept; every card from the fight's pool (its map's list + SPECIAL, its own first-clear
 //      cards and leaders; within the road's rarity cap; not another fight's reward); copy caps, K14, 5-6 different cards (5-8 elite / boss);
 //      no Stone card before Map 21; its leaders, showcase and first-clear cards kept (an Auto showcase leader that cost Stone excepted).
+//      2026-12-03 (TESTFIX23): leaders, showcase and size now read SKDESIGN1's record (docs/design/skdesign1-2026-12-02.json); side lists CARDMAP1's.
 //   3. every map: its decks together show each mix kind (lumber-cost, no-lumber, Wait, no-Wait, Lumber makers, plain animals, a status card) up
 //      to THEME8's minimum or all its fights' pools hold; a card in at most max(2, half the map's fights) (kept cards aside); two cards of a
 //      family the list holds only two of never share a fight.
@@ -36,7 +37,18 @@ Object.entries(S3.main).filter(([id]) => !L1main[id]).forEach(([id, r]) => ok(sa
 // records is checked by tests/list1-2026-11-13.js (MAP tier = his Yes + admin adds), a side list here against LIST1's record (his Yes + the kept
 // Carried cards); SKIR3's record stays the expectation for a map LIST1 does not record
 const L1 = J('docs/balance/list1/fold-2026-11-13.json'), sameSet = (a, b) => JSON.stringify([...new Set(a)].sort()) === JSON.stringify([...new Set(b)].sort());
-Object.entries(S3.side).forEach(([sid, r]) => { const l1 = L1.side[sid], want = l1 ? l1.ownerYes.concat(l1.keptCarried) : r.list;
+// 2026-12-03 (TESTFIX23): MAPORDER1-D's CARDMAP1 lists (owner CARDMAP1-1 a, 11-30) replaced LIST1's side lists (several are main maps now), and later
+// packages swap single cards with a dated map-pools.json note (BIOAUDIT1, NEWCARDS4, REWFIX1 from 12-02): a list CARDMAP1 records is its own + carried
+// cards (as tests/list1 reads them: SKILLVAR1-3's swaps, a Baby / starter / base card may stay) with those dated swaps applied in order
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), cm1 = {}; for (let k = 0; k <= 40; k++) cm1[CM1[k].mapId] = CM1[k].cards.concat(CM1[k].carried); Object.entries(CM1.sideMaps).filter(([, x]) => x.cards).forEach(([k, x]) => { cm1[k] = x.cards.concat(x.carried); });
+const SV3 = { 'tide-spirit': 'leafy-sea-dragon', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat', 'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord' };
+const SWAPS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\d\d-\d\d) [A-Z][A-Z0-9-]* (\S+) \(Map \d+\) \w+: (\S+) -> (\S+)/)).filter(x => x && x[1] >= '2026-12-02');
+const cm1Now = k => SWAPS.reduce((l, [, , mid, a, b]) => mid === k ? l.map(x => x === a ? b : x) : l, cm1[k].map(id => SV3[id] || id));
+const keptCard = id => D[id] && (D[id].kind === 'baby' || D[id].rarity === 'starter' || !D[id].source || D[id].source.kind === 'base');
+const parentOf = s => Object.keys(pools).find(t => (pools[t].submaps || {})[s]);
+Object.entries(S3.side).forEach(([sid, r]) => { if (cm1[sid]) { const l = parentOf(sid) ? pools[parentOf(sid)].submaps[sid] : (pools[sid] || {}).cards || [], want = cm1Now(sid);
+  return ok(sameSet(l.filter(id => want.includes(id) || !keptCard(id)), want), `${sid}: its list is CARDMAP1's with the later dated swaps (${l.filter(x => !want.includes(x) && !keptCard(x)).concat(want.filter(x => !l.includes(x))).join(' ')})`); }
+  const l1 = L1.side[sid], want = l1 ? l1.ownerYes.concat(l1.keptCarried) : r.list;
   ok(sameSet(((pools[r.parent] || {}).submaps || {})[sid] || [], withListMoves(r.parent, sid, want, ((pools[r.parent] || {}).submaps || {})[sid] || [])) /* 2026-11-18 (TESTFIX): + FOLD6's list moves */, `${sid}: its list is ${l1 ? 'LIST1' : 'SKIR3'}'s`); });
 if (!S3) for (const [id, m] of Object.entries(SUG.maps)) {
   const yes = (PICKS[id] || {}).yes || [], want = (m.mapNo <= 11 ? yes.concat(UI47_ADMIN_ADD[id] || []) : m.mapNo === 12 ? yes.concat(UI47_SUGGEST[id] || []) : UI47_SUGGEST[id] || [])
@@ -58,17 +70,25 @@ const SIDE2_DEC = new Set((J('docs/decisions.json').items || []).filter(x => x.s
 // 2026-11-15 (BALREL1): SIDE2-2 decided (e: Carried x2 and smaller side decks, applied); the three held fights now carry fitted decks
 Object.entries(SIDE2_OPEN).forEach(([code, id]) => ok(SIDE2_DEC.has(id) || id === 'SIDE2-2', `${code}: held for open decision ${id}`));
 const PLAN = J('docs/balance/skir1/build-plan-2026-11-11.json'), planBy = {}; PLAN.maps.forEach(p => p.fights.forEach(x => { planBy[x.code] = x; }));
+// 2026-12-03 (TESTFIX23): SKDESIGN1 (owner 12-02 20:27: "design first, issue to skirmishes first, rebalance later") re-carded every fight of Maps 0-40 by
+// flavour, with the owner's 12-01 22:43 leader rule (SKLEAD1: any card may lead a skirmish) and a showcase in each deck; deck sizes as the road tunes
+// left them. Its record (docs/design/skdesign1-2026-12-02.json) is the base of a fight's leaders, showcase and size from now on (was SKIR1's build plan)
+const SKD = J('docs/design/skdesign1-2026-12-02.json'), skdOf = code => { for (const mm of Object.values(SKD.maps)) if ((mm.fights || {})[code]) return mm.fights[code]; return null; };
 const lineOf = code => (src.match(new RegExp(`^\\s*\\{ ?key:\\s*"${code.replace(/-/g, '\\-')}",.*$`, 'm')) || [''])[0];
 const byMap = {};
 for (const m of L.maps()) for (const n of L.fightsOf(m)) {
-  const code = n.key, p = planBy[code], f = L.fight(m, n), d = n.deck, ids = Object.keys(d); (byMap[m.id] = byMap[m.id] || []).push({ f, n });
-  ok(p, code + ': in the SKIR1 build plan'); if (!p) continue;
+  const code = n.key, p = planBy[code], sk = skdOf(code), f = L.fight(m, n), d = n.deck, ids = Object.keys(d); (byMap[m.id] = byMap[m.id] || []).push({ f, n });
+  // 2026-12-03 (TESTFIX23): a fight added after SKIR1 (the challenge fights m2-c1, mg-c1, mg-c2 MAPORDER1-A folded in) is in SKDESIGN1's record and carries its dated comment
+  ok(p || sk, code + ': in the SKIR1 build plan or SKDESIGN1\'s record'); if (!p && !sk) continue;
   // 2026-11-13 (SIDE2): a side-map fight re-carded on the LIST1 side lists carries a SIDE2 comment (re-card, SK anchor or SIDE2 fit) instead
-  ok(/\((SKIR1( fit)?\)|SIDE2[ )])/.test(lineOf(code)) || L.keyOf(p.old) === L.keyOf(d) || SIDE2_OPEN[code], code + ': rebuilt by SKIR1 or re-carded by SIDE2 (dated comment)');
+  ok(p ? /\((SKIR1( fit)?\)|SIDE2[ )])/.test(lineOf(code)) || L.keyOf(p.old) === L.keyOf(d) || SIDE2_OPEN[code] : /\(SKDESIGN1, /.test(lineOf(code)), code + (p ? ': rebuilt by SKIR1 or re-carded by SIDE2 (dated comment)' : ': carded by SKDESIGN1 (dated comment)'));
   // 2026-12-02 (BIOAUDIT1): ROADFIX8-1 a (owner 12-01) lets the 9 too-easy fights grow toward 20 cards from their list (codes 19-7, 3-7, 6-6, 12-3, 3-6, 11-4, 6-5, 7-6, 3-3)
   // 2026-12-02 (ROAD1202): the post-release curve rounds grew 5 more too-easy decks under ROADFIX8-1 a (codes 20-2, 8-5, 6-3, 2-5, 6-1)
   const ROADFIX8_GROW = new Set(['18-7', '15-7', '2-A-6', '0-B-3', '15-6', '13-4', '2-A-5', '5-6', '15-3', '18-A-2', '6-5', '2-A-3', '1-A-5', '2-A-1']);
-  ok(L.size(d) === p.size || (f.side && L.size(d) < p.size) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20), `${code}: deck size kept (${p.size})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
+  // 2026-12-03 (TESTFIX23): the size is SKDESIGN1's (it kept the sizes the road tunes set; MAPORDER1 made six side maps main maps, so SIDE2-2 e's smaller
+  // side decks no longer read as side); ROADFIX8-1 a and SIDE2-2 e still apply on top
+  const size0 = sk ? L.size(sk.deck) : p.size;
+  ok(L.size(d) === size0 || (f.side && L.size(d) < size0) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20), `${code}: deck size kept (${size0}${sk ? ', SKDESIGN1' : ''})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
   ids.forEach(id => ok(f.pool.includes(id) || SIDE2_OPEN[code], `${code}: ${id} is from the fight's pool (its map's list, its own first-clear cards or leaders, in the rarity cap)`));
   ok(ids.length >= f.dMin && ids.length <= f.dMax, `${code}: ${ids.length} different cards (${f.dMin}-${f.dMax})`);
   ids.forEach(id => ok(d[id] <= f.cap(id), `${code}: ${id} x${d[id]} within its cap ${f.cap(id)}`));
@@ -77,12 +97,17 @@ for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   ok(!f.k14(d).filter(x => !(K14_OK[code] || []).includes(x)).length || SIDE2_OPEN[code], `${code}: K14 (${f.k14(d).join('; ')})`);
   if (f.unlock < 21) ids.forEach(id => ok(!M.stone(D[id]), `${code}: no Stone card before Map 21 (${id})`));
   G.NODE_MAP_HINT.set(n, m.id); const now = G.skirmishLeadersOf(n, m.id) || [];
-  ok(p.stoneLeader || p.leaders0.some(f.cutOut) || p.leaders0.some(id => !f.pool.includes(id)) /* 2026-11-12 (SKIR3): a SKIR1 leader off the fight's 11-12 pool (back in play elsewhere) cannot lead here */ || JSON.stringify(now) === JSON.stringify(p.leaders0), `${code}: its leaders are kept (${p.leaders0} -> ${now})`);
-  if (/boss/.test(n.kind || '')) ok(p.stoneLeader || p.leaders0.some(f.cutOut) || JSON.stringify(now) === JSON.stringify(p.leaders0), `${code}: a boss keeps its leader (a Stone leader left before Map 21)`);
+  // 2026-12-03 (TESTFIX23): the leaders are SKDESIGN1's (SKLEAD1: none on a Map 0-1 skirmish, one from Map 2, any card; an elite or boss its named unit);
+  // a boss's leader still costs and makes no Stone before Map 21 (SKIR1's reason for the old exception)
+  const lead0 = sk ? sk.leaders || [] : p.leaders0, stoneLead = f.unlock < 21 && now.some(id => D[id] && M.stone(D[id]));
+  ok(sk ? JSON.stringify(now) === JSON.stringify(lead0) : p.stoneLeader || p.leaders0.some(f.cutOut) || p.leaders0.some(id => !f.pool.includes(id)) /* 2026-11-12 (SKIR3): a SKIR1 leader off the fight's 11-12 pool (back in play elsewhere) cannot lead here */ || JSON.stringify(now) === JSON.stringify(p.leaders0), `${code}: its leaders are kept (${lead0} -> ${now}${sk ? ', SKDESIGN1' : ''})`);
+  if (/boss/.test(n.kind || '')) ok(sk ? JSON.stringify(now) === JSON.stringify(lead0) && !stoneLead : p.stoneLeader || p.leaders0.some(f.cutOut) || JSON.stringify(now) === JSON.stringify(p.leaders0), `${code}: a boss keeps its leader (${sk ? 'SKDESIGN1\'s, no Stone leader before Map 21' : 'a Stone leader left before Map 21'})`);
   // 2026-11-13 (SIDE2): as for the leaders above, a SKIR1 Auto leader that is off the fight's pool now (the owner's 11-13 lists) cannot be pinned; the re-card
   // pins the deck's own Auto leader instead (a SIDE2 'Auto showcase leader, pinned' comment)
-  ok((n.showcase || null) === p.showcase || (!p.showcase && !p.explicitLeaders && p.leaders0.length === 1 && (n.showcase === p.leaders0[0] || (!f.pool.includes(p.leaders0[0]) && /\(SIDE2\): its Auto showcase leader, pinned/.test(lineOf(code)))) && /Auto showcase leader, pinned/.test(lineOf(code))), `${code}: its showcase is kept (${p.showcase}), or its Auto showcase leader pinned (${n.showcase})`);
-  ((G.nodeFirstClearCardIds || G.nodeRewardCardIds)(m.id, code) || []).filter(id => p.old[id] && !(f.unlock < 21 && M.stone(D[id])) && !f.cutOut(id) /* 2026-11-11: a card on no list leaves (BAL9 JJ24) */).forEach(id => ok(d[id] > 0, `${code}: first-clear card ${id} kept in the deck`));
+  // 2026-12-03 (TESTFIX23): the showcase is SKDESIGN1's, a card of the fight's own deck (SKDESIGN1 set one on all 252 fights, replacing SKIR1's showcases and pinned Auto showcase leaders)
+  if (sk) ok((n.showcase || null) === (sk.show || null) && (!sk.show || d[sk.show] > 0), `${code}: its showcase is SKDESIGN1's and in its deck (${sk.show} -> ${n.showcase})`);
+  else ok((n.showcase || null) === p.showcase || (!p.showcase && !p.explicitLeaders && p.leaders0.length === 1 && (n.showcase === p.leaders0[0] || (!f.pool.includes(p.leaders0[0]) && /\(SIDE2\): its Auto showcase leader, pinned/.test(lineOf(code)))) && /Auto showcase leader, pinned/.test(lineOf(code))), `${code}: its showcase is kept (${p.showcase}), or its Auto showcase leader pinned (${n.showcase})`);
+  ((G.nodeFirstClearCardIds || G.nodeRewardCardIds)(m.id, code) || []).filter(id => (p ? p.old : sk.deck)[id] /* 2026-12-03 (TESTFIX23): a fight after SKIR1 reads SKDESIGN1's deck */ && !(f.unlock < 21 && M.stone(D[id])) && !f.cutOut(id) /* 2026-11-11: a card on no list leaves (BAL9 JJ24) */).forEach(id => ok(d[id] > 0, `${code}: first-clear card ${id} kept in the deck`));
 }
 // ---- 3. every map ----
 const MIN = { cost1: 4, cost0: 3, wait1: 4, wait0: 3, lumber: 2, plain: 2, status: 2 };

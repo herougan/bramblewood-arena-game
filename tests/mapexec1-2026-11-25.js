@@ -24,7 +24,7 @@ ops.forEach(o => { const l = (P.maps[o.map] || {}).cards || [], to = o.to && (P.
   else if (o.kind === 'drop') ok(!l.includes(o.card), `2. ${o.card} is off ${o.map}`);
   else ok(!l.includes(o.card) && to && to.includes(o.card), `2. ${o.card} moved ${o.map} -> ${o.to}`);
   if (o.kind === 'add') ok(!C[o.card].awaitingSource && C[o.card].rarity !== 'starter' && !(C[o.card].source && C[o.card].source.kind === 'map'), `2. ${o.card}: a placed pack card (no awaiting, starter or skirmish reward)`); });
-ok(Array.isArray(P._changes) && P._changes.filter(x => /^2026-11-25 MAPEXEC1 /.test(x)).length === ops.length && P._changes.every(x => /^2026-1[12]-\d\d (MAPEXEC1|MAPORDER1-D) /.test(x)), '2. one dated note per op in map-pools.json (later packages add their own)'); // 2026-12-01 (MAPORDER1-D): its notes follow
+ok(Array.isArray(P._changes) && P._changes.filter(x => /^2026-11-25 MAPEXEC1 /.test(x)).length === ops.length && P._changes.every(x => /^2026-1[12]-\d\d [A-Z]+\d+(-[A-Z0-9]+)? \S/.test(x)), '2. one dated note per op in map-pools.json (later packages add their own)'); // 2026-12-01 (MAPORDER1-D): its notes follow // 2026-12-03 (TESTFIX23): MAPORDER1-E, BIOAUDIT1, NEWCARDS4 and REWFIX1 add their own dated notes too: every later note is dated and names its package
 Object.values(P.maps).forEach(m => ok(new Set(m.cards).size === m.cards.length, '2. no duplicate on a list'));
 // 3. browser
 async function browser() {

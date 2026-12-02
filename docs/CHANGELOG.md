@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package TESTFIX23 (skirmish and list pins re-pointed)
+- Tests only. skir1: leaders, showcase (now also in its deck) and deck size read SKDESIGN1's record (was SKIR1's 11-11 build plan); the 3 challenge fights MAPORDER1-A added are checked against it with every deck rule; side lists read CARDMAP1 (MAPORDER1-D) plus the later dated swaps (BIOAUDIT1 / NEWCARDS4 / REWFIX1). skir2: an add a dated swap took off (Stalactite Golem, NEWCARDS4) is checked as off. mapexec1: later packages' dated notes accepted. Deck rules unchanged, all hold: skir1 234 -> 0, skir2 1 -> 0, mapexec1 1 -> 0.
+- Still red: mapswap1 (38): `canonical/map-swap-suggestions.json` predates BIOAUDIT1's focus table; it needs `node tools/mapswap1_suggest.js` (canonical data, not this package).
+
 ## 2026-12-03 Package UIQUICK4 (rarity label) + REWFIX1 follow-up
 - Card Detail and the pack viewer's rarity chip use the rarity's own label: "Very Rare" / "Super Rare", not "Veryrare".
 - `canonical/card-obtain-maps.json` regenerated after REWFIX1 (glowworm-cluster off Map 34, caldera-wyrm on its new map).
