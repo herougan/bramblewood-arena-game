@@ -21,7 +21,7 @@ ok(byId['bee-knight'] && ((byId['bee-knight'].effects || {}).flying || ((byId['b
 
 // ---- 1. the builders, on the real code
 const overlay = {}, base = L.CARD_DEFS_BASELINE;
-const ctx = {Object, Number, Math, Array, matchDefsOverlay: overlay, CARD_DEFS_BASELINE: base, liveCards: {}, LIMIT_BREAK_LEVEL: 30, BASE_CARD_LEVEL_CAP: 4,
+const ctx = {Object, Number, Math, Array, bosslvl1Boss: ()=> null /* 2026-12-02: MAPORDER1-E's boss bonus reads the map; these nodes carry none */, matchDefsOverlay: overlay, CARD_DEFS_BASELINE: base, liveCards: {}, LIMIT_BREAK_LEVEL: 30, BASE_CARD_LEVEL_CAP: 4,
   cardBaseLevel: G.cardBaseLevel, statsAtLevel: G.statsAtLevel, statsBeyondLevel: G.statsAtLevel, isBaseLevelCapped: ()=> false, invalidateCardDefs(){},
   roadEnemyLevelExact: ()=> null, nodeEnemyLevelOverride: ()=> 5, earlyEnemyLevel: ()=> null, levelMixDeck: ()=> [], getCardDefs: ()=> Object.assign({}, base, overlay),
   copyBaseDef: id=> base[id] || null, edShownLevel: ()=> 0, CARD_DEFS_BASELINE_: base};
