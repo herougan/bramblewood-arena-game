@@ -37,3 +37,33 @@ The rounds stopped after 4, short of the 85% within-10 target. post1201f gives e
 Other test changes: the deck tests (list1, road-rarity, lead, decisions-2026-10-18, pale-desert, maporder1e) fail exactly as on HEAD, plus one new failure: pale-desert 5 "18-A-9 live 33% vs stored 83%". That check flags stale stored measures and already fails for every other Pale Desert fight. Re-run its `--measure` after apply.
 
 Files: `skirmish-pass-post1201f.jsonl`, `road-retune-2026-12-01.jsonl` (net fixes), `road-retune-2026-12-01-design.jsonl`, `rt1201-r{1-4}-fixes / -revert.jsonl`, `skirmish-pass-rt1201-r{1-4}-after / -state.jsonl`, `rt1201-weak-diag.jsonl`.
+
+## Post-release rounds (ROAD1202, 2026-12-02; owner-approved re-tune, ROADFIX8-1 a / ROADFIX8-2 a)
+Start: post1202d (after BIOAUDIT1-apply's skir1 deck rules). `tools/road1202_tune_2026_12_02.js`: every fight more than 10 off its target, nearest first, tries whole-card swaps inside tests/skir1's rules (2 greedy steps), growth toward 20 cards (too easy, ROADFIX8-1 a), a fight level up to 2 under the schedule and one field off a two-field fight or a boss tune one step back (too hard, ROADFIX8-2 a; FIELD3's rules kept: 1-2 fields a fight, no two neighbours alike, every pool field still on the map), 60 games on tune seeds 7300 / 7700 / 8100 / 8500, then 400 games on the road seeds (9100); kept only if the gap closed by 2+.
+
+| 151 road fights | in band | within 10 | beyond 20 | tried (400) / kept |
+|---|---|---|---|---|
+| post1202d (start) | 67 | 87 | 38 | |
+| round 1 | 80 | 104 | 28 | 40 / 30 |
+| round 2 | 87 | 111 | 28 | 18 / 11 |
+| round 3 (+ fields) | 90 | 115 | 23 | 26 / 14 |
+| round 4 | 92 | 117 | 23 | 20 / 5 |
+| **post1202e** (full measure, 400 games) | **89** | **112** (74.2%) | **22** (18 too hard, 4 too easy) | mean win 66.5 |
+
+The round totals came from the tool's own 400-game checks, which played each trial deck in its unsorted key order; the CPU's seeded shuffle follows that order, so the applied (sorted) decks play other games: post1202e differs on 11 touched fights by up to 5 points. Three fixes no longer closed their gap by 2+ there and went back to their post1202d decks (13-2, 5-7, 4-A-4; `road1202-revert.jsonl`). The tool now measures sorted decks (checked: the same games as `skirmish_pass measure`).
+
+Changed: 47 fights. Levels (ROADFIX8-2 a): 17-1 2.5, 17-3 / 17-4 / 17-5 / 17-6 / 17-8 3, 17-7 2.5, 15-6 / 15-7 / 15-9 3, 19-5 3.5, 20-9 3 (SIDE2-4 e's level), 4-2 0.5. Fields: 15-2 Tide off (Mirage), 15-7 Tide off (Thunderstorm). Grown (ROADFIX8-1 a): 20-2 12 -> 20, 8-5 14 -> 18, 6-3 14 -> 18, 2-5 10 -> 18. Tests: skir1 82 failures (84 before); bal3 and bal20 accept the ROADFIX8-2 a levels, skir1 the 4 grown decks; bal3 / bal33 / lead / listfix2 / pale-desert / road-rarity / decisions fail exactly as on the base.
+
+### Rounds 5-7 (from post1202e with the 3 reverts; trial decks measured sorted, so each 400-game check equals the applied measure)
+100 tune games a trial (seeds 8900 / 9700 / 10100), round 6 on with 3 greedy steps, round 7 also the fights 8-10 off (in band only).
+
+| 151 road fights | in band | within 10 | beyond 20 | tried (400) / kept |
+|---|---|---|---|---|
+| road1202-r4-final (post1202e, 3 reverts) | 89 | 112 | 22 | |
+| round 5 | 91 | 114 | 20 | 23 / 9 |
+| round 6 | 93 | 116 | 20 | 12 / 2 |
+| round 7 (stopped after 36 of 61 fights; the 25 untried left as they are) | **101** | **117** (77.5%) | **20** (17 too hard, 3 too easy) | 20 / 9 |
+
+Stopped short of 85% within 10 (the server stopped the run twice). Added in rounds 5-7: levels 8-4 1, 5-7 1.5, 16-5 3.5 (ROADFIX8-2 a); 6-1 grown 11 -> 15 (ROADFIX8-1 a). Still beyond 20: Map 17 (Savanna, 7 fights, the deck and a level 1-1.5 under the schedule both tried), Map 15 (15-2/15-3), 10-1/10-4/10-5, 2-3, 4-A-4, 5-7, 9-6, 3-3/3-6/1-4 too easy. skir1: 81 failures (84 at the start).
+
+Files: `road1202-r{1-7}.jsonl` (kept fixes), `-log.jsonl` (every fight tried), `skirmish-pass-road1202-r{1-7}-state.jsonl`, `skirmish-pass-post1202e.jsonl`, `skirmish-pass-road1202-r4-final.jsonl` (post1202e with the 3 reverts), `road1202-revert.jsonl`.

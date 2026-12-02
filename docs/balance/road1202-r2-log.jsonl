@@ -1,0 +1,47 @@
+{"map":"m7","key":"10-6","code":"15-6","target":68.6,"before":57.5,"tuneBase":60,"tune":76.7,"tried":4,"what":["fight level 4 -> 3 (schedule 4)"],"after":66.3,"kept":true,"ms":14638}
+{"map":"mz","key":"7-A-1","code":"9-A-1","target":90,"before":79.8,"tuneBase":86.7,"tune":93.3,"tried":5,"what":["fungus-gnat-cloud -> hawthorn-shieldbug"],"after":93,"kept":true,"ms":19858}
+{"map":"mpd","key":"18-A-2","code":"20-2","target":85.7,"before":96,"tuneBase":95,"tune":95,"tried":0,"what":[],"ms":3764}
+{"map":"mu","key":"7-6","code":"9-6","target":40,"before":27.8,"tuneBase":26.7,"tune":26.7,"tried":4,"what":[],"ms":12898}
+{"map":"ml","key":"15-3","code":"3-3","target":78,"before":92.5,"tuneBase":95,"tune":95,"tried":2,"what":[],"ms":4493}
+{"map":"m8","key":"6-3","code":"8-3","target":80,"before":68.5,"tuneBase":66.7,"tune":80,"tried":2,"what":["pond-algae -> swamp-alligator"],"after":76,"kept":true,"ms":11042}
+{"map":"mf","key":"1-4","code":"1-4","target":80,"before":94.8,"tuneBase":91.7,"tune":91.7,"tried":6,"what":[],"ms":5786}
+{"map":"mf","key":"1-5","code":"1-5","target":40,"before":54.8,"tuneBase":55,"tune":48.3,"tried":3,"what":["meadow-rabbit -> dormouse"],"after":58,"kept":false,"ms":8389}
+{"map":"m8","key":"6-5","code":"8-5","target":70,"before":58,"tuneBase":56.7,"tune":71.7,"tried":9,"what":["mosquito-cloud -> rot-swollen-carcass"],"after":71.5,"kept":true,"ms":17074}
+{"map":"m7","key":"10-9","code":"15-9","target":40,"before":22,"tuneBase":18.3,"tune":28.3,"tried":4,"what":["conch-crawler -> tidefolk-harpooner"],"after":22.3,"kept":false,"ms":14842}
+{"map":"m2","key":"4-2","code":"14-2","target":82.5,"before":70,"tuneBase":70,"tune":76.7,"tried":6,"what":["dolphin-knight -> snapstick-turtle"],"after":78,"kept":true,"ms":18917}
+{"map":"mg","key":"mg-c1","code":"4-A-5","target":60,"before":40.3,"tuneBase":43.3,"tune":43.3,"tried":5,"what":[],"ms":10789}
+{"map":"mq","key":"1-A-5","code":"2-5","target":40,"before":52.8,"tuneBase":65,"tune":53.3,"tried":5,"what":["grow +4 (courier-pigeon first)"],"after":48,"kept":true,"ms":14359}
+{"map":"mw","key":"5-6","code":"7-6","target":60,"before":80,"tuneBase":78.3,"tune":78.3,"tried":9,"what":[],"ms":14546}
+{"map":"m2","key":"4-5","code":"14-5","target":40,"before":54,"tuneBase":51.7,"tune":51.7,"tried":3,"what":[],"ms":3336}
+{"map":"my","key":"14-A-2","code":"18-2","target":80,"before":94.5,"tuneBase":93.3,"tune":93.3,"tried":0,"what":[],"ms":2221}
+{"map":"m5","key":"14-7","code":"17-7","target":60,"before":38.8,"tuneBase":36.7,"tune":40,"tried":8,"what":["plains-zebra -> bramble-sprout"],"after":37.3,"kept":false,"ms":17928}
+{"map":"mb","key":"2-2","code":"4-2","target":80,"before":65.3,"tuneBase":61.7,"tune":75,"tried":21,"what":["anvil-thrush -> oystercatcher","fight level 1 -> 0.5 (schedule 1)"],"after":67.3,"kept":true,"ms":62149}
+{"map":"mc","key":"3-5","code":"5-5","target":66,"before":44.5,"tuneBase":41.7,"tune":50,"tried":20,"what":["gull-thief -> chipmunk-cavalry","beachcomber-sanderling -> shell-drop-gull"],"after":39.8,"kept":false,"ms":66225}
+{"map":"mpd","key":"18-A-9","code":"20-9","target":40,"before":24.5,"tuneBase":25,"tune":41.7,"tried":1,"what":["fight level 3.5 -> 3 (schedule 5)"],"after":44,"kept":true,"ms":20591}
+{"map":"ms","key":"5-A-1","code":"7-A-1","target":90,"before":68.5,"tuneBase":73.3,"tune":73.3,"tried":6,"what":[],"ms":11140}
+{"map":"m8","key":"6-7","code":"8-7","target":60,"before":43.3,"tuneBase":45,"tune":45,"tried":6,"what":[],"ms":10433}
+{"map":"ml","key":"15-7","code":"3-7","target":40,"before":61.8,"tuneBase":70,"tune":70,"tried":3,"what":[],"ms":6381}
+{"map":"m5","key":"14-2","code":"17-2","target":85,"before":59.5,"tuneBase":70,"tune":70,"tried":7,"what":[],"ms":7657}
+{"map":"mp","key":"2-A-6","code":"6-6","target":60,"before":81.8,"tuneBase":80,"tune":80,"tried":8,"what":[],"ms":14866}
+{"map":"mq","key":"1-A-1","code":"2-1","target":90,"before":67.8,"tuneBase":75,"tune":81.7,"tried":11,"what":["bee-forager -> land-tiller"],"after":66.8,"kept":false,"ms":21810}
+{"map":"mc","key":"3-7","code":"5-7","target":40,"before":14.3,"tuneBase":15,"tune":23.3,"tried":13,"what":["kittiwake-flock -> puffin-diver","beachcomber-sanderling -> great-skua"],"after":16.3,"kept":true,"ms":38941}
+{"map":"mr","key":"13-6","code":"11-6","target":65,"before":92.8,"tuneBase":91.7,"tune":91.7,"tried":2,"what":[],"ms":14394}
+{"map":"m5","key":"14-1","code":"17-1","target":90,"before":60.3,"tuneBase":60,"tune":60,"tried":4,"what":[],"ms":4691}
+{"map":"mpd","key":"18-A-7","code":"20-7","target":64.3,"before":87.8,"tuneBase":91.7,"tune":83.3,"tried":14,"what":["antlion-pit -> fennec-fox"],"after":88,"kept":false,"ms":37146}
+{"map":"m5","key":"14-5","code":"17-5","target":70,"before":37.8,"tuneBase":36.7,"tune":36.7,"tried":3,"what":[],"ms":4216}
+{"map":"mh","key":"12-4","code":"10-4","target":72,"before":46.8,"tuneBase":51.7,"tune":51.7,"tried":3,"what":[],"ms":4851}
+{"map":"m5","key":"14-8","code":"17-8","target":40,"before":7,"tuneBase":11.7,"tune":11.7,"tried":4,"what":[],"ms":5761}
+{"map":"m5","key":"14-4","code":"17-4","target":75,"before":39,"tuneBase":45,"tune":56.7,"tried":7,"what":["plains-zebra -> howdah-archers","tasmanian-devil -> crocodile-ambusher"],"after":42.8,"kept":true,"ms":19669}
+{"map":"ml","key":"15-6","code":"3-6","target":60,"before":97,"tuneBase":96.7,"tune":96.7,"tried":0,"what":[],"ms":1242}
+{"map":"md","key":"18-7","code":"19-7","target":40,"before":80.8,"tuneBase":83.3,"tune":83.3,"tried":0,"what":[],"ms":5331}
+{"map":"mpd","key":"18-A-5","code":"20-5","target":72.9,"before":98.5,"tuneBase":96.7,"tune":96.7,"tried":12,"what":[],"ms":29099}
+{"map":"m7","key":"10-7","code":"15-7","target":64.3,"before":22,"tuneBase":21.7,"tune":21.7,"tried":3,"what":[],"ms":5508}
+{"map":"mh","key":"12-5","code":"10-5","target":66,"before":37.3,"tuneBase":51.7,"tune":51.7,"tried":4,"what":[],"ms":7479}
+{"map":"mg","key":"2-B-4","code":"4-A-4","target":67.5,"before":25,"tuneBase":21.7,"tune":21.7,"tried":7,"what":[],"ms":10585}
+{"map":"m8","key":"6-4","code":"8-4","target":75,"before":43.8,"tuneBase":45,"tune":56.7,"tried":7,"what":["pond-algae -> swamp-alligator","fight level 2 -> 1 (schedule 2)"],"after":42.3,"kept":false,"ms":22187}
+{"map":"m5","key":"14-3","code":"17-3","target":80,"before":35.8,"tuneBase":30,"tune":45,"tried":5,"what":["hoopoe-herald -> spitting-cobra"],"after":45.8,"kept":true,"ms":16530}
+{"map":"m7","key":"10-1","code":"15-1","target":90,"before":44,"tuneBase":55,"tune":55,"tried":5,"what":[],"ms":5597}
+{"map":"m7","key":"10-3","code":"15-3","target":81.4,"before":33.8,"tuneBase":41.7,"tune":41.7,"tried":4,"what":[],"ms":7166}
+{"map":"mq","key":"1-A-3","code":"2-3","target":70,"before":30.5,"tuneBase":31.7,"tune":31.7,"tried":12,"what":[],"ms":15166}
+{"map":"mh","key":"12-1","code":"10-1","target":90,"before":50,"tuneBase":51.7,"tune":51.7,"tried":3,"what":[],"ms":4464}
+{"map":"m7","key":"10-2","code":"15-2","target":85.7,"before":16.5,"tuneBase":18.3,"tune":18.3,"tried":7,"what":[],"ms":15221}
