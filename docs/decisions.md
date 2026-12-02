@@ -1,6 +1,6 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-11-22). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-02). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
 
@@ -9,12 +9,6 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - a) Apply it, with the re-tuned 4-2 / 4-5 decks
   - b) Apply it, but keep your 10-21 decks for 4-2 / 4-5
   - c) Not yet
-- **Default:** a
-
-**FACTION2-4. Otter Centurion: starting deck or faction track?** · Decide · Faction · asked 2026-12-02
-- FACTION2 puts the Otter Centurion (Rare) on the Otter track at Map 43, but it is still in the Otter starting deck (the code's default and your live tutorial setup), so Otter players hold one from the start. Copies held count against the pool, so nothing breaks; it is just a Rare before Map 14.
-  - a) Take it out of the starting deck (a top-up card fills the slot)
-  - b) Keep both
 - **Default:** a
 
 **CPU2-1. Run the turn planner on the road CPU** · Decide · Engine · asked 2026-11-28
@@ -58,6 +52,21 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**SKDESIGN1-1. Fight names no animal on the map fits** · Decide · Content · asked 2026-12-02 · decided 2026-12-02
+- The new decks follow each fight's name, but six names fit nothing on their map: Raccoon Heist and Frost Vanguard (Map 0), Sloth Boughs (Map 18, a kinkajou leads), Reaver's Hollow (Map 21, a bear leads), The Frost Yeti King (Map 29, a wild yak leads), The Blessed Avatar (Map 32, a ram leads).
+  - a) Rename them to their decks (Farm Raid, Shrike's Vanguard, Kinkajou Boughs, Bear's Hollow, The Wild Yak King, The Mountain Ram)
+  - b) Keep the names
+  - c) Change the decks instead
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Rename them to their decks (Farm Raid, Shrike's Vanguard, Kinkajou Boughs, Bear's Hollow, The Wild Yak King, The Mountain Ram)
+
+**SKDESIGN1-2. Strong leaders the flavour picks** · Decide · Balance · asked 2026-12-02 · decided 2026-12-02
+- Some named leaders are far stronger than the cards they replace: the Thistle Baron (Heroic) leads Map 1's boss (was a 1/6 vole), the Ossuary Lammergeier leads a Map 31 skirmish, the Stonedrop Vulture (11/11) is the Roost Mother. Three bosses lead with cards on no list from reserve (Cathedral Eagle, Permafrost Mammoth, Phoenix Fledgling), so no boss copies take the level step.
+  - a) Keep them; the balance pass tunes around them
+  - b) Swap the three strongest for weaker cards of the same animal
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Keep them; the balance pass tunes around them
 
 **PERSONAL1-1. Your battlefield on road fights** · Decide · Art · asked 2026-12-02 · decided 2026-12-02
 - You can earn battlefields and pick one. Road fights could keep each map's own floor (its look and field effects match), or show your pick. Arena, PvP and Practice always show your pick.
@@ -206,6 +215,13 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - b) Keep Map 5 for all
 - **Default:** a
 - **Outcome:** Your answer 2026-12-01 07:48 to the build-unblock question: "All a (Recommended)" → a) The track map
+
+**FACTION2-4. Otter Centurion: starting deck or faction track?** · Decide · Faction · asked 2026-12-02 · decided 2026-12-02
+- FACTION2 puts the Otter Centurion (Rare) on the Otter track at Map 43, but it is still in the Otter starting deck (the code's default and your live tutorial setup), so Otter players hold one from the start. Copies held count against the pool, so nothing breaks; it is just a Rare before Map 14.
+  - a) Take it out of the starting deck (a top-up card fills the slot)
+  - b) Keep both
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Take it out of the starting deck (a top-up card fills the slot)
 
 **PACKS2-1. Map ranges of Packs 1-3** · Decide · Packs · asked 2026-12-01 · decided 2026-12-01
 - Every pack holds 64 cards. With Maps 0-6 / 7-12 / 13-20 the packs get 47 / 47 / 51 map cards and 17 / 17 / 13 extras; Map 13 (Kelp Mangroves) joins the ocean pack. Keeping 0-6 / 7-13 / 14-20 gives 47 / 54 / 44 map cards and 17 / 10 / 20 extras.

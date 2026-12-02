@@ -11,6 +11,7 @@ docs/balance/content4-map-pools-plan-2026-10-28.json (the proposed size caps and
 not applied). The two optional files may be missing: their columns then stay empty."""
 import json, os, re, subprocess, datetime
 import hub5_data as H5
+import mapcards_skills as MS   # 2026-12-03 (HUB1203): the Skills mode
 
 THRESH_MANY = 4          # a card listed on this many lists or more is "on many maps"
 PLAN = os.path.join('docs', 'balance', 'content4-map-pools-plan-2026-10-28.json')
@@ -310,7 +311,8 @@ def mapcards(root, canon):
     labels = {b['id']: b['label'] for b in ut['vocab']['biomes']}
     return {'built': datetime.date.today().isoformat(), 'lists': out_lists, 'cards': cd, 'packs': packs, 'totals': totals,
             'rarities': [{'k': k, 'l': H5.RARITY_LABEL[k]} for k in H5.RARITY_ORDER], 'steps': STEPS, 'biomeLabels': labels,
-            'planned': bool(plan), 'decksDate': decks_date, 'thresholdMany': THRESH_MANY, 'proposal': prop}
+            'planned': bool(plan), 'decksDate': decks_date, 'thresholdMany': THRESH_MANY, 'proposal': prop,
+            'skills': MS.skills_view(root, canon, out_lists, cd)}
 
 
 if __name__ == '__main__':

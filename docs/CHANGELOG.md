@@ -9,6 +9,9 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 ## 2026-12-03 Package UI1203 (centred card pills; top-down fight ground)
 - Fix: the status chips on a card's top edge no longer slide left when the Wait clock appears and back when it runs out; they stay centred. In the 3-by-3 pip paging a short last page (2 of 5) is centred, not left-aligned (the paging animation is unchanged).
 - A fight on a map with art/grounds/<id>.png (m1, mb, mu, md so far) stands on that flat top-down ground, pixel-crisp; other maps keep their angled floor. Test: ui1203-pills-2026-12-03.js.
+## 2026-12-03 Package HUB1203 (hub: Skills mode in the Map cards tab)
+
+- The hub's Map cards tab has a Cards | Skills toggle: a skills-by-map grid, and per map the skills with carriers, new / last seen, trigger share against the owner's target, thin intros, top skill pairs and the SKDESIGN1 mech lines.
 
 ## 2026-12-03 Package TESTFIX23 (skirmish and list pins re-pointed)
 - Tests only. skir1: leaders, showcase (now also in its deck) and deck size read SKDESIGN1's record (was SKIR1's 11-11 build plan); the 3 challenge fights MAPORDER1-A added are checked against it with every deck rule; side lists read CARDMAP1 (MAPORDER1-D) plus the later dated swaps (BIOAUDIT1 / NEWCARDS4 / REWFIX1). skir2: an add a dated swap took off (Stalactite Golem, NEWCARDS4) is checked as off. mapexec1: later packages' dated notes accepted. Deck rules unchanged, all hold: skir1 234 -> 0, skir2 1 -> 0, mapexec1 1 -> 0.
