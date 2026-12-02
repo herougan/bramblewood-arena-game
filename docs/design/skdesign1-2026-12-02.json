@@ -3793,14 +3793,14 @@
      "show": "dune-packrat",
      "deck": {
       "dune-packrat": 2,
-      "glowworm-cluster": 2,
+      "cave-flitter": 2,
       "subterraneaner": 2,
       "spitting-spider": 2,
       "gallery-orb-weaver": 1,
       "cave-olm": 1,
       "stalactite-golem": 1
      },
-     "mech": "Plunder (the Hoarder steals), Illuminate; Consternation shrinks held cards"
+     "mech": "Plunder (the Hoarder steals), Evasive cave bats; Consternation shrinks held cards"
     }
    }
   },
@@ -3810,7 +3810,7 @@
     "10-B-1": {
      "theme": "cave things at the last lantern",
      "leaders": [
-      "glowworm-cluster"
+      "cave-centipede"
      ],
      "show": "cave-cricket",
      "deck": {

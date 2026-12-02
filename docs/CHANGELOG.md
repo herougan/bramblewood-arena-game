@@ -9,6 +9,7 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 ## 2026-12-03 Package UIQUICK4 (rarity label) + REWFIX1 follow-up
 - Card Detail and the pack viewer's rarity chip use the rarity's own label: "Very Rare" / "Super Rare", not "Veryrare".
 - `canonical/card-obtain-maps.json` regenerated after REWFIX1 (glowworm-cluster off Map 34, caldera-wyrm on its new map).
+- Glowworm Cluster out of the last fights on Maps 0-40: the Gem Hoarder (8-A-4) fields Cave Flitter x2, The Last Lantern (10-B-1) is led by Cave Centipede, the hidden Spark-fly Hollow (8-H) fields Glow-worm (design record `docs/design/skdesign1-2026-12-02.json` updated; its check: 0 problems).
 
 ## 2026-12-02 Package REWFIX1 (reward fixes)
 - Selkie Wavebinder loses its leftover pack source; Glowworm Cluster (Ecclesia) leaves Map 34 (Cave Flitter takes the slot); Caldera Wyrm moves from the Volcano Lair to Rimefire Caldera 22-7 (one unique per side map); Octopus Tactician sits on Smugglers' Grotto's last node.
