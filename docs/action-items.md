@@ -10,7 +10,7 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 ## 12-02 23:08 Owner: Prepare, top-down battlefields
 Verbatim: "New skill Prepare. Can be laid somewhere between Map 18-28. The battlefields, can you generate some samples of them from a topdown view, so it looks like im placing creatures directly onto the field? Highlight the from the top view". Asked what Prepare does; owner: "-N wait to a random ally 'waiting' card".
-- [ ] REWFIX1 (from TESTFIX21's rewards-pass, Claude's calls under the standing order): selkie-wavebinder: drop its leftover pack source (unattainable); glowworm-cluster (Ecclesia line) off Map 34 (Ecclesia from 77; no magic on 0-40) → a natural cave card; Volcano Lair: one unique reward on 20-B-4 (keep the fire-drake hatchling, move the caldera wyrm per SUBMAP_KEEP); Smugglers' Grotto's unique card onto its last node.
+- [x] REWFIX1 (from TESTFIX21's rewards-pass, Claude's calls under the standing order): selkie-wavebinder: drop its leftover pack source (unattainable); glowworm-cluster (Ecclesia line) off Map 34 (Ecclesia from 77; no magic on 0-40) → a natural cave card; Volcano Lair: one unique reward on 20-B-4 (keep the fire-drake hatchling, move the caldera wyrm per SUBMAP_KEEP); Smugglers' Grotto's unique card onto its last node.
 - [ ] PREPARE1: new skill Prepare N: a random allied card that is still waiting loses N Wait (plain form On Play; ⏱️ / other forms later per SKILLDIST1); 2-3 carriers between Maps 18 and 28; texts in 12 packs; price from a bench.
 - [ ] ART20: top-down battlefield samples (4 biomes) with lanes / slots readable from above, plus a highlighted version and mock-ups with cards placed.
 

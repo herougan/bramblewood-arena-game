@@ -133,6 +133,7 @@
   "2026-12-02 BIOAUDIT1 me (Map 31) cards: secretary-bird-stomper -> monitor-rambler (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 BIOAUDIT1 m11 (Map 32) cards: the-gannet-queen -> rockslide-ram (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 BIOAUDIT1 mn (Map 34) special: lantern-spark-fly -> glowworm-cluster (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 REWFIX1 mn (Map 34) special: glowworm-cluster -> cave-flitter (Ecclesia is Map 77+; a natural cave bat)",
   "2026-12-02 BIOAUDIT1 mlb (Map 35) cards: trash-panda-trickster -> prospector-mole (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 NEWCARDS4 m3 (Map 29) cards: stalactite-golem -> woodpecker-finch (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 NEWCARDS4 m9 (Map 30) cards: smoke-raccoon -> lava-lizard (biome fit; docs/design/bioaudit1-2026-12-02.md)",
@@ -325,7 +326,7 @@
   "mn": {
    "cards": ["fruit-bat", "sulfur-cinder-moth", "glimmer-spider", "spitting-spider", "static-bat", "subterraneaner", "whip-spider", "glow-worm", "gallery-orb-weaver", "echo-screecher", "stalactite-golem", "cave-olm", "quarry-mole", "giant-cave-huntsman", "barrow-leech-bat"],
    "submaps": {},
-   "special": ["glowworm-cluster"]
+   "special": ["cave-flitter"]
   },
   "mlb": {
    "cards": ["baby-bat", "badger-sapper", "prospector-mole", "oilbird", "ore-smelter-mole", "vampire-bat-nurse", "basalt-boar", "grindstone-boar", "honey-badger-fury", "magma-titan"],

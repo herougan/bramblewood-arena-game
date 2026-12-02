@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Package REWFIX1 (reward fixes)
+- Selkie Wavebinder loses its leftover pack source; Glowworm Cluster (Ecclesia) leaves Map 34 (Cave Flitter takes the slot); Caldera Wyrm moves from the Volcano Lair to Rimefire Caldera 22-7 (one unique per side map); Octopus Tactician sits on Smugglers' Grotto's last node.
+
 ## 2026-12-02 Package TESTFIX22 (two older test failures)
 - Codex rail layout: `#codexBody.nav2-railed` (a class set with the rail) replaces the `:has()` selector perf2 flags; no visual change.
 - skin3: Bison Bulldozer's pin now checks only SKIN3's intent (no Onslaught at any level); its stats and skill line were re-set by SKILLVAR1.
