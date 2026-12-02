@@ -36,7 +36,10 @@ const PAIRS = plan.pairs;
         else if(plan.boss[n.key]) ok(L[0] === (n.deck[bossOf(n.key)] ? bossOf(n.key) : G.nodeShowcaseId(n)), `${n.key}: the boss unit ${bossOf(n.key)} leads (got ${L[0]})`);
       } else if(bk === 'skirmish'){ skirmishes++;
         // 2026-11-06 TESTFIX2: BAL16 / BAL19 (BAL19-1: leaders lever, never added) set explicit leaders on tuned skirmishes; those must be cards of the deck (19-A-4 has its leader taken off)
-        if(no >= 2 && Array.isArray(n.leaders)) ok(n.leaders.every(id=> n.deck[id]) && n.leaders.length <= 1, `${n.key}: a tuned Map ${no} skirmish keeps at most one leader, from its deck (BAL19-1)`);
+        // 2026-12-02 (SKDESIGN1): the owner's SKLEAD1 (12-01 22:43: "skirmishes may lead with any card ... a skirmish deck avoids also holding its
+        // leader card (3 copies plus 1 as leader is fine now and then)") replaces BAL19-1's "from its deck": one named leader, not also in its deck
+        // unless the deck holds 3 or more copies of it
+        if(no >= 2 && Array.isArray(n.leaders)) ok(n.leaders.length === 1 && !(n.deck[n.leaders[0]] > 0 && n.deck[n.leaders[0]] < 3), `${n.key}: a Map ${no} skirmish names one leader, not also in its deck but as 3+ copies (SKLEAD1)`);
         else if(no >= 2) ok(L.length === 1 && L[0] === G.nodeShowcaseId(n), `${n.key}: a Map ${no} skirmish leads with its showcase (SK)`);
         else ok(!L.length, `${n.key}: a Map ${no} skirmish has no leader`);
       }

@@ -1,0 +1,4184 @@
+{
+ "_about": "SKDESIGN1 (2026-12-02, owner 20:27: \"design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance\"): the CPU deck of every built fight on Maps 0-40 chosen for flavour (fight name, the map's animals, the run's focus skills, the fields). Per fight: theme, leaders, show (the card the fight panel shows), deck, mech (mechanics a player should notice). Checked and written by tools/skdesign1_apply_2026_12_02.js; docs/design/skdesign1-2026-12-02.md is generated from this file.",
+ "intro": "# SKDESIGN1: skirmish decks by flavour, Maps 0-40 (2026-12-02)\n\nOwner 2026-12-02 20:27: \"design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance\". Every built fight on Maps 0-40 (main and side maps; not the tutorial, the endless floors or reserved maps) has a CPU deck chosen for flavour: the fight's name, the map's own animals, the run's focus skills (`MAP_FOCUS_SKILLS`) and its fields (`canonical/map-fields.json`). Deck sizes and fight levels are as they were: balance comes later (no road measure ran).\n\n**Rules kept** (`tests/skir1-2026-11-11.js`, checked by `tools/skdesign1_apply_2026_12_02.js check`): cards from the fight's own pool, copy caps, K14, 5-6 different cards a skirmish and 5-7 an elite or boss, first-clear cards kept, a card in at most half a map's fights, two-card families apart, the map's mix. **Leaders:** none on Map 0-1 skirmishes (SK); from Map 2 every skirmish names one leader that fits its name and is not also in its deck (owner 12-01 22:43, SKLEAD1: a non-natural leader shows \"Skirmish Leader\"); an elite or boss leads with its named unit, which also sits in its deck when it can be dealt (LEAD; the boss's copies take BOSSLVL1's level step); a named unit on no list (out of play) leads from reserve only. **The boss unit** appears in none of its map's other fights (owner 12-01 00:13).\n\nMany leaders are cards from outside the map's list (any card may lead): the named animal where the list has none (Stable Colt for Colt Meadow, Moray Ambusher for Moray Ambush, Marsh-gas Toad for Toad Hollow, Permafrost Mammoth for the Rimeheart Mammoth, Obsidian Lich for the Lich's Kiln). Natural leaders lead their own fights where the game has them: the Thistle Baron, the Old Shell, Old Snapjaw, the Drowned Matriarch, the Pride Queen, the Wolfsbane Alpha, the Echo Matriarch. A reward card plays only in the fight that gives it (or as an elite's named leader), so most maps lean on their commons.\n\n**Not changed:** the Map 3 faction Ambush (`AMBUSH_DECKS`: each faction's war-band, already themed), deck sizes, fight levels, fields, rewards. **Tests:** `tests/skir1-2026-11-11.js` keeps every deck rule (its 3 old deck-rule failures are fixed); its leader and showcase pins name SKIR1's 11-11 picks, so they fail where this design changed them (reported, not loosened). `tests/lead-2026-10-23.js`'s BAL19-1 line (a skirmish leader from its deck) now reads the owner's SKLEAD1.\n\nEach map below: a note, then fight | theme | leader | deck | mechanics shown | fields.",
+ "outro": "## Notes on Maps 21-40 (untuned, not in tests/skir1)\n\n- The use cap (a card in at most half a map's fights) is exceeded on Maps 26-36 where the lists are thin (Quiet Summit, Rimefire Caldera, Eye of the Volcano, The Deep Dark, The Aerie Vault); K14, the pools and first-clear cards hold everywhere.\n- Cliff Ledge's Sky Ambush (Map 26) cannot stay on inside K14: the list holds too few flyers. Three boons were already off before (Second Burrow 12-3, Wild Rage 13-4, Restless Dead 20-4).\n\n## Owner calls (filed in docs/decisions.json)\n\n- **SKDESIGN1-1** Fight names that no animal on the map fits (Raccoon Heist, Frost Vanguard, Sloth Boughs, Reaver's Hollow, The Frost Yeti King, The Blessed Avatar): rename them to their decks, or keep.\n- **SKDESIGN1-2** Strong leaders the flavour picks (the Thistle Baron on Map 1, the Ossuary Lammergeier on 20-A-1, the Stonedrop Vulture as the Roost Mother) and three bosses that lead from reserve (no level step for boss copies): keep for the balance pass, or swap.",
+ "maps": {
+  "m1": {
+   "note": "Map 0: no leaders, K14 off. Starter animals at Level 0 show only their base skills, so the decks show Swarm, Flying, Nursing, Forestry (0-1's willow, its own reward) and the Shrike's Pounce. The boss unit is 0-4's Thorn Shrike.",
+   "fights": {
+    "0-1": {
+     "theme": "ducks and minnows patrol the pond under the willow",
+     "leaders": [],
+     "show": "duck-paddler",
+     "deck": {
+      "duck-paddler": 4,
+      "silver-minnow": 4,
+      "earthworm": 4,
+      "crossed-eyes": 4,
+      "bee-forager": 3,
+      "elder-willow": 1
+     },
+     "mech": "Nursing (forager bees), Forestry (the willow)"
+    },
+    "0-2": {
+     "theme": "ants and bees swarm the thicket",
+     "leaders": [],
+     "show": "ant-scout",
+     "deck": {
+      "ant-scout": 4,
+      "bee-sentry": 4,
+      "honey-bee": 4,
+      "bee-forager": 4,
+      "cottontail": 4
+     },
+     "mech": "Swarm (ant scouts), Flying bees; Rain heals the swarm"
+    },
+    "0-3": {
+     "theme": "a cat burglar, ants and chipmunks raid the farm",
+     "leaders": [],
+     "show": "house-cat",
+     "deck": {
+      "house-cat": 4,
+      "worker-ant": 4,
+      "chipmunk-forager": 4,
+      "farm-dog": 4,
+      "honey-bee": 4
+     },
+     "mech": "card draw on attack (worker ants carry off crumbs)"
+    },
+    "0-4": {
+     "theme": "the Shrike leads the tree-line's toughest",
+     "leaders": [],
+     "show": "thorn-shrike",
+     "deck": {
+      "thorn-shrike": 1,
+      "farm-dog": 4,
+      "crossed-eyes": 4,
+      "bee-sentry": 4,
+      "earthworm": 4,
+      "house-cat": 3
+     },
+     "mech": "Pounce (the Shrike), Flying bees; Timber Fair pays its 1 Lumber"
+    }
+   }
+  },
+  "mf": {
+   "note": "Map 1: no skirmish leaders yet. Thorns, Guardian, Inspiring and Swift. The Baron's own rewards (jackrabbits, hedgehogs, grubs, the opossum) only play in his fight, so the skirmishes are the hedgerow's commons. The Baron himself leads 1-5 (Heroic; was a vole).",
+   "fights": {
+    "1-1": {
+     "theme": "shrews, rabbits and cavalry scout the hedge",
+     "leaders": [],
+     "show": "chipmunk-cavalry",
+     "deck": {
+      "cricket-drummer": 4,
+      "hedgerow-shrew": 4,
+      "meadow-rabbit": 4,
+      "chipmunk-cavalry": 4,
+      "terrier-pup": 3,
+      "cottontail": 1
+     },
+     "mech": "Inspiring (drummers), Guardian (cavalry, terriers)"
+    },
+    "1-2": {
+     "theme": "the cricket chorus under the midsummer sun",
+     "leaders": [],
+     "show": "cricket-drummer",
+     "deck": {
+      "cricket-drummer": 4,
+      "chipmunk-cavalry": 4,
+      "dormouse": 4,
+      "meadow-rabbit": 4,
+      "bramble-sprout": 3,
+      "ant-scout": 1
+     },
+     "mech": "Inspiring chorus (drummers, cavalry), Thorns"
+    },
+    "1-3": {
+     "theme": "burrowers hold a line in the rain",
+     "leaders": [],
+     "show": "terrier-pup",
+     "deck": {
+      "terrier-pup": 4,
+      "slow-worm": 4,
+      "dormouse": 4,
+      "hedgerow-shrew": 4,
+      "bramble-sprout": 4
+     },
+     "mech": "Guardian (terriers), Thorns (sprouts), Slow worms"
+    },
+    "1-4": {
+     "theme": "thorny sappers dig under the hedge",
+     "leaders": [],
+     "show": "bramble-sprout",
+     "deck": {
+      "bramble-sprout": 4,
+      "slow-worm": 4,
+      "chipmunk-cavalry": 4,
+      "hedgerow-shrew": 4,
+      "terrier-pup": 3,
+      "cottontail": 1
+     },
+     "mech": "Thorns (sprouts), Guardian"
+    },
+    "1-5": {
+     "theme": "the Thistle Baron and his thorny court",
+     "leaders": [
+      "thistle-baron"
+     ],
+     "show": "thistle-baron",
+     "deck": {
+      "thistle-baron": 1,
+      "jackrabbit-sprinter": 4,
+      "opossum-faker": 3,
+      "spitfire-sawfly-grubs": 4,
+      "hedgehog-scout": 4,
+      "robin-redbreast": 4
+     },
+     "mech": "Thorns everywhere (Baron, grubs, hedgehogs), Swift jackrabbits dodge under the High Canopy; Diurnal robins at midsummer"
+    }
+   }
+  },
+  "mq": {
+   "note": "Map 2: skirmish leaders start. Plunder (mice and crows steal Lumber), Guardian, Swift. Clovermead's own animals throughout; Puddle Skimmer leads Puddle Hop. The Old Hare is Lucky Hopper (her first-clear card).",
+   "fights": {
+    "1-A-1": {
+     "theme": "mice and springtails in the clover",
+     "leaders": [
+      "field-crow"
+     ],
+     "show": "field-mouse",
+     "deck": {
+      "puddle-skimmer": 2,
+      "springtail-hopper": 3,
+      "land-tiller": 3,
+      "field-mouse": 1,
+      "honey-bee": 1
+     },
+     "mech": "Plunder (the mouse, the crow), Swarm"
+    },
+    "1-A-2": {
+     "theme": "flyers on straight lines through the storm; the Rodent King, its reward, rides along",
+     "leaders": [
+      "honey-bee"
+     ],
+     "show": "courier-pigeon",
+     "deck": {
+      "courier-pigeon": 3,
+      "field-crow": 2,
+      "springtail-hopper": 2,
+      "rodent-king": 1,
+      "bee-forager": 1,
+      "buck-brawler": 1
+     },
+     "mech": "Flying and card draw (pigeons), Plunder (the crow)"
+    },
+    "1-A-3": {
+     "theme": "skimmers and salamanders in the rain puddles",
+     "leaders": [
+      "puddle-skimmer"
+     ],
+     "show": "red-backed-salamander",
+     "deck": {
+      "red-backed-salamander": 4,
+      "springtail-hopper": 2,
+      "land-tiller": 2,
+      "meadow-rabbit": 1,
+      "dormouse": 1
+     },
+     "mech": "Regeneration in the Rain, Swarm"
+    },
+    "1-A-4": {
+     "theme": "the Rodent King's harvest mice",
+     "leaders": [
+      "rodent-king"
+     ],
+     "show": "field-mouse",
+     "deck": {
+      "field-mouse": 4,
+      "land-tiller": 2,
+      "red-backed-salamander": 2,
+      "dormouse": 1,
+      "chipmunk-cavalry": 1,
+      "cottontail": 1
+     },
+     "mech": "Plunder (a mouse raid on your Lumber), Forestry"
+    },
+    "1-A-5": {
+     "theme": "the Old Hare's meadow court",
+     "leaders": [
+      "lucky-hopper"
+     ],
+     "show": "lucky-hopper",
+     "deck": {
+      "lucky-hopper": 3,
+      "buck-brawler": 4,
+      "courier-pigeon": 3,
+      "field-crow": 3,
+      "red-backed-salamander": 2,
+      "field-mouse": 2,
+      "cottontail": 1
+     },
+     "mech": "Guardian and card draw (the hopper), Overwhelm bucks, Plunder"
+    }
+   }
+  },
+  "ml": {
+   "note": "Map 3: horses and hounds. Pounce (+2 in the Undergrowth, x2 in Tall Grass), Cleave, Guardian; Swift units take First Blood. The Horse-Lord is the Cataphract Destrier, so it leaves the other fights; its rewards (collie, swift, mole) stay in their own fights. Leaders from the Long Grass's packs: Stable Colt, Squire's Mount.",
+   "fights": {
+    "15-1": {
+     "theme": "colts and young herd in the cover",
+     "leaders": [
+      "stable-colt"
+     ],
+     "show": "warhorse-charger",
+     "deck": {
+      "warhorse-charger": 3,
+      "pronghorn-racer": 3,
+      "plains-zebra": 3,
+      "grass-viper": 3,
+      "elderhorn-monarch": 3
+     },
+     "mech": "Pounce (+2 in the Undergrowth), Swift"
+    },
+    "15-2": {
+     "theme": "squires and hounds escort the road",
+     "leaders": [
+      "squires-mount"
+     ],
+     "show": "pronghorn-racer",
+     "deck": {
+      "border-collie": 4,
+      "pronghorn-racer": 4,
+      "warhorse-charger": 3,
+      "grass-viper": 3,
+      "elderhorn-monarch": 2
+     },
+     "mech": "Swift strikes first (First Blood), Guardian collies"
+    },
+    "15-3": {
+     "theme": "a stoat's ambush in the tall grass",
+     "leaders": [
+      "stoat-cutthroat"
+     ],
+     "show": "grass-viper",
+     "deck": {
+      "grass-viper": 4,
+      "quarry-mole": 4,
+      "fox-warchief": 4,
+      "plains-zebra": 4,
+      "warhorse-charger": 4
+     },
+     "mech": "Pounce doubled in Tall Grass, Cleave (the warchief)"
+    },
+    "15-4": {
+     "theme": "archers hold the hill",
+     "leaders": [
+      "talon-archer"
+     ],
+     "show": "elderhorn-monarch",
+     "deck": {
+      "elderhorn-monarch": 3,
+      "pronghorn-racer": 4,
+      "fox-warchief": 3,
+      "warhorse-charger": 3,
+      "grass-viper": 4
+     },
+     "mech": "Guardian stags hold the hill, Cleave; the leader's Arrow by day"
+    },
+    "15-5": {
+     "theme": "the warhorses charge",
+     "leaders": [
+      "warhorse-charger"
+     ],
+     "show": "pronghorn-racer",
+     "deck": {
+      "warhorse-charger": 4,
+      "pronghorn-racer": 4,
+      "fox-warchief": 4,
+      "plains-zebra": 4,
+      "elderhorn-monarch": 4
+     },
+     "mech": "Pounce, Overwhelm, Cleave"
+    },
+    "15-6": {
+     "theme": "the kennel hounds and their quarry",
+     "leaders": [
+      "border-collie"
+     ],
+     "show": "fox-warchief",
+     "deck": {
+      "border-collie": 4,
+      "fox-warchief": 4,
+      "grass-viper": 4,
+      "pronghorn-racer": 4,
+      "elderhorn-monarch": 4
+     },
+     "mech": "Guardian collies, Cleave (the fox)"
+    },
+    "15-7": {
+     "theme": "the gilded Horse-Lord and his herd",
+     "leaders": [
+      "cataphract-destrier"
+     ],
+     "show": "border-collie",
+     "deck": {
+      "cataphract-destrier": 3,
+      "gale-swift": 4,
+      "border-collie": 4,
+      "warhorse-charger": 4,
+      "pronghorn-racer": 3,
+      "fox-warchief": 2
+     },
+     "mech": "Swift swifts claim First Blood +2, Pounce and Cleave (the Roadwarden, the warchief)"
+    }
+   }
+  },
+  "mb": {
+   "note": "Map 4: shells. Armor, Shield, Pierce (beaks through shells), the Tide. The Old Shell leads its own fight (natural leader, its first-clear reward). Pelican Diver leads Pelican Point.",
+   "fights": {
+    "2-1": {
+     "theme": "gulls raid the rock pools' crabs",
+     "leaders": [
+      "gull-thief"
+     ],
+     "show": "tide-pool-crab",
+     "deck": {
+      "rock-pool-starfish": 4,
+      "tide-pool-crab": 4,
+      "open-ocean-hermit-crab": 4,
+      "limpet-clinger": 4,
+      "conch-crawler": 4
+     },
+     "mech": "Armor and Shield shells, Tide"
+    },
+    "2-2": {
+     "theme": "a gang of gulls and shorebirds at midsummer",
+     "leaders": [
+      "shell-drop-gull"
+     ],
+     "show": "gull-thief",
+     "deck": {
+      "gull-thief": 4,
+      "oystercatcher": 4,
+      "anvil-thrush": 4,
+      "rock-pool-starfish": 4,
+      "tide-pool-crab": 3,
+      "duck-paddler": 1
+     },
+     "mech": "Pierce (beaks), Lumber stolen on attack (gulls); Diurnal starfish all day"
+    },
+    "2-3": {
+     "theme": "a row of hermit crabs in the sea fret",
+     "leaders": [
+      "salvager-hermit-crab"
+     ],
+     "show": "open-ocean-hermit-crab",
+     "deck": {
+      "open-ocean-hermit-crab": 4,
+      "conch-crawler": 4,
+      "limpet-clinger": 3,
+      "sea-turtle-elder": 3,
+      "oystercatcher": 3
+     },
+     "mech": "Armor and Shield wall, Pierce from the oystercatchers (flyers see over the fog)"
+    },
+    "2-4": {
+     "theme": "pelicans' headland and its heralds",
+     "leaders": [
+      "pelican-diver"
+     ],
+     "show": "conch-herald",
+     "deck": {
+      "conch-herald": 4,
+      "anvil-thrush": 4,
+      "gull-thief": 4,
+      "tide-pool-crab": 4,
+      "conch-crawler": 3
+     },
+     "mech": "Inspiring 2 (the conch herald), Pierce"
+    },
+    "2-5": {
+     "theme": "the Old Shell and the hermit crabs of the bay",
+     "leaders": [
+      "old-shell"
+     ],
+     "show": "old-shell",
+     "deck": {
+      "old-shell": 2,
+      "driftwood-crab": 4,
+      "salvager-hermit-crab": 4,
+      "rock-pool-starfish": 2,
+      "limpet-clinger": 3,
+      "conch-herald": 2
+     },
+     "mech": "Armor everywhere, Guardian (the Old Shell), Inspiring (the herald); the High Tide carries Tide units"
+    }
+   }
+  },
+  "mc": {
+   "note": "Map 5: seabirds. Arrow, Dogfighter, Pierce; flyers ride the wind and see over the fog. The Gannet Queen is a Gannet Nestweaver, so gannets leave the other fights. Eagle Stoop is led by the falcon that gives it its name (Peregrine Stooper, its first-clear card); Goat Ledge and Avalanche Pass by the cliff's goat (Mountain Goat Climber, a Gannet Cliffs pack card).",
+   "fights": {
+    "3-1": {
+     "theme": "seabirds nesting on the goats' ledge",
+     "leaders": [
+      "mountain-goat-climber"
+     ],
+     "show": "puffin-diver",
+     "deck": {
+      "puffin-diver": 4,
+      "razorbill": 4,
+      "kittiwake-flock": 4,
+      "cormorant": 3,
+      "limpet-clinger": 1,
+      "gull-thief": 1
+     },
+     "mech": "Swift, Guardian flock; Windy tailwinds for flyers"
+    },
+    "3-2": {
+     "theme": "hawks keep watch over the fog",
+     "leaders": [
+      "hawk-arrowkeeper"
+     ],
+     "show": "peak-condor",
+     "deck": {
+      "shell-drop-gull": 3,
+      "peak-condor": 3,
+      "razorbill": 2,
+      "beachcomber-sanderling": 2,
+      "puffin-diver": 2
+     },
+     "mech": "Arrow (gulls and condors shoot over the fog)"
+    },
+    "3-3": {
+     "theme": "flyers ride out the rockfall",
+     "leaders": [
+      "shell-drop-gull"
+     ],
+     "show": "cormorant",
+     "deck": {
+      "cormorant": 4,
+      "kittiwake-flock": 3,
+      "puffin-diver": 3,
+      "beachcomber-sanderling": 3,
+      "chipmunk-cavalry": 1,
+      "limpet-clinger": 1
+     },
+     "mech": "Landslide spares flyers, Swift sanderlings, Guardian flock"
+    },
+    "3-4": {
+     "theme": "raptors circle the thermals",
+     "leaders": [
+      "peak-condor"
+     ],
+     "show": "eagle-sharpshooter",
+     "deck": {
+      "eagle-sharpshooter": 3,
+      "peregrine-stooper": 3,
+      "razorbill": 3,
+      "shell-drop-gull": 3,
+      "beachcomber-sanderling": 2
+     },
+     "mech": "Arrow (the sharpshooter, its reward), Swift and Pounce (peregrines); Windy tailwinds"
+    },
+    "3-5": {
+     "theme": "falcons stoop on the fog",
+     "leaders": [
+      "peregrine-stooper"
+     ],
+     "show": "peregrine-stooper",
+     "deck": {
+      "peregrine-stooper": 4,
+      "peak-condor": 3,
+      "shell-drop-gull": 3,
+      "razorbill": 3,
+      "cormorant": 3,
+      "kittiwake-flock": 3
+     },
+     "mech": "Pounce (stooping dives), Arrow over the fog"
+    },
+    "3-6": {
+     "theme": "goats cross the pass under the rockfall",
+     "leaders": [
+      "mountain-goat-climber"
+     ],
+     "show": "mountain-goat-climber",
+     "deck": {
+      "mountain-goat-climber": 2,
+      "puffin-diver": 4,
+      "beachcomber-sanderling": 3,
+      "hawk-arrowkeeper": 3,
+      "cormorant": 3,
+      "chipmunk-cavalry": 1
+     },
+     "mech": "Evasive and Anchor (the goats), Arrow (hawks); rocks spare the flyers"
+    },
+    "3-7": {
+     "theme": "the Gannet Queen's colony in the gale",
+     "leaders": [
+      "gannet-nestweaver"
+     ],
+     "show": "gannet-nestweaver",
+     "deck": {
+      "gannet-nestweaver": 3,
+      "great-skua": 3,
+      "hawk-arrowkeeper": 4,
+      "kittiwake-flock": 3,
+      "cormorant": 3,
+      "shell-drop-gull": 3
+     },
+     "mech": "Arrow and Dogfighter in the Gale; flyers see over the fog"
+    }
+   }
+  },
+  "mp": {
+   "note": "Map 6: the pond. Delivery (beavers bring Lumber), Venomous (raft spiders, water shrews), Bloom (algae). The Lodge Matriarch is a Beaver Builder (Lodge Engineer stays 2-A-2's first-clear card). Victoria Regia (a giant water lily) leads Lily Hop, the Riverworks Bastion the dam, a Mallard the Duck Row; the Poison-dart Croaker (on no list) leads its chorus from reserve.",
+   "fights": {
+    "2-A-1": {
+     "theme": "lily pads spread; snakes and spiders hunt them",
+     "leaders": [
+      "victoria-regia"
+     ],
+     "show": "pond-algae",
+     "deck": {
+      "pond-algae": 4,
+      "grass-snake": 4,
+      "raft-spider": 3,
+      "water-shrew": 3,
+      "duck-paddler": 1
+     },
+     "mech": "Bloom (algae copies), Venomous"
+    },
+    "2-A-2": {
+     "theme": "the mallard's row past the beavers' dam",
+     "leaders": [
+      "mallard-marauder"
+     ],
+     "show": "beaver-lumberjack",
+     "deck": {
+      "lodge-engineer": 2,
+      "beaver-lumberjack": 3,
+      "muskrat-reedgatherer": 3,
+      "old-sturgeon": 2,
+      "water-shrew": 2,
+      "duck-paddler": 1
+     },
+     "mech": "Delivery (lumberjacks, the engineer), Venomous shrews"
+    },
+    "2-A-3": {
+     "theme": "beavers build the dam in the fog",
+     "leaders": [
+      "riverworks-bastion"
+     ],
+     "show": "beaver-lumberjack",
+     "deck": {
+      "beaver-lumberjack": 4,
+      "muskrat-reedgatherer": 4,
+      "raft-spider": 4,
+      "lodge-engineer": 3,
+      "water-shrew": 3
+     },
+     "mech": "Delivery (lumberjacks, engineers), Venomous shrews and spiders"
+    },
+    "2-A-4": {
+     "theme": "the old sturgeon's shallows",
+     "leaders": [
+      "old-sturgeon"
+     ],
+     "show": "raft-spider",
+     "deck": {
+      "raft-spider": 3,
+      "water-shrew": 3,
+      "pond-algae": 2,
+      "lodge-engineer": 1,
+      "duck-paddler": 1
+     },
+     "mech": "Venomous (spiders, shrews), Tide"
+    },
+    "2-A-5": {
+     "theme": "a chorus of poison croakers",
+     "leaders": [
+      "poison-dart-croaker"
+     ],
+     "show": "water-shrew",
+     "deck": {
+      "water-shrew": 4,
+      "raft-spider": 4,
+      "pond-algae": 4,
+      "muskrat-reedgatherer": 3,
+      "mallard-marauder": 2,
+      "beaver-lumberjack": 3
+     },
+     "mech": "Venomous chorus, Bloom; the Croaker leads from reserve"
+    },
+    "2-A-6": {
+     "theme": "the engineers' lodge",
+     "leaders": [
+      "lodge-engineer"
+     ],
+     "show": "mallard-marauder",
+     "deck": {
+      "lodge-engineer": 3,
+      "beaver-lumberjack": 4,
+      "muskrat-reedgatherer": 4,
+      "mallard-marauder": 3,
+      "old-sturgeon": 3,
+      "pond-algae": 3
+     },
+     "mech": "Delivery and Forestry, Pounce and Lumber on a kill (mallards)"
+    },
+    "2-A-7": {
+     "theme": "the Lodge Matriarch behind her dam",
+     "leaders": [
+      "beaver-builder"
+     ],
+     "show": "beaver-builder",
+     "deck": {
+      "beaver-builder": 3,
+      "riverworks-bastion": 1,
+      "lodge-engineer": 2,
+      "pond-algae": 2,
+      "raft-spider": 2,
+      "old-sturgeon": 2
+     },
+     "mech": "Guardian (the Matriarch, the dam), Delivery; bolts chain through the Tide"
+    }
+   }
+  },
+  "mw": {
+   "note": "Map 7: the warm swamp. Bleed, Constrict, Intimidate; Cure against the Fever. Old Snapjaw leads his own fight (natural leader). The Bog Leech leads Leech Pools, Marsh-gas Toad Toad Hollow, Box Turtle Snapping Reeds, Bog Behemoth the Behemoth Bog.",
+   "fights": {
+    "5-1": {
+     "theme": "leeches in the fever pools",
+     "leaders": [
+      "bog-leech"
+     ],
+     "show": "planarian-splitter",
+     "deck": {
+      "fire-ant-raft": 2,
+      "planarian-splitter": 3,
+      "marsh-mallow-hare": 3,
+      "raft-spider": 3,
+      "nutria-reedcutter": 2
+     },
+     "mech": "Regeneration and Cure against the Fever (planarians, hares), Venomous"
+    },
+    "5-2": {
+     "theme": "the toads' hollow in the fog",
+     "leaders": [
+      "marsh-gas-toad"
+     ],
+     "show": "crocodile-ambusher",
+     "deck": {
+      "bog-leech": 3,
+      "nutria-reedcutter": 3,
+      "crocodile-ambusher": 3,
+      "cypress-root-lurker": 3,
+      "muskrat-reedgatherer": 1,
+      "marsh-mallow-hare": 1
+     },
+     "mech": "Leech, Constrict and Bleed (crocodiles)"
+    },
+    "5-3": {
+     "theme": "venom among the cypress roots and black caimans",
+     "leaders": [
+      "cottonmouth-matriarch"
+     ],
+     "show": "cypress-root-lurker",
+     "deck": {
+      "cypress-root-lurker": 4,
+      "crocodile-ambusher": 3,
+      "swamp-alligator": 2,
+      "fire-ant-raft": 4,
+      "raft-spider": 4
+     },
+     "mech": "Constrict (black caimans), Venomous doubled by Venom Glands"
+    },
+    "5-4": {
+     "theme": "snappers in the tidal reeds",
+     "leaders": [
+      "box-turtle"
+     ],
+     "show": "swamp-alligator",
+     "deck": {
+      "swamp-alligator": 4,
+      "nutria-reedcutter": 4,
+      "marsh-mallow-hare": 4,
+      "raft-spider": 3,
+      "mudflat-godwit": 2,
+      "muskrat-reedgatherer": 1
+     },
+     "mech": "Intimidate and Bleed (gators)"
+    },
+    "5-5": {
+     "theme": "gators slide in",
+     "leaders": [
+      "swamp-alligator"
+     ],
+     "show": "swamp-alligator",
+     "deck": {
+      "swamp-alligator": 3,
+      "crocodile-ambusher": 3,
+      "fire-ant-raft": 3,
+      "cypress-root-lurker": 3,
+      "nutria-reedcutter": 2
+     },
+     "mech": "Bleed and Constrict (crocs hold and bleed), Intimidate"
+    },
+    "5-6": {
+     "theme": "the bog behemoth wallows",
+     "leaders": [
+      "bog-behemoth"
+     ],
+     "show": "bog-behemoth",
+     "deck": {
+      "bog-behemoth": 2,
+      "mudpuppy": 4,
+      "marsh-mallow-hare": 4,
+      "planarian-splitter": 4,
+      "crocodile-ambusher": 3,
+      "cottonmouth-matriarch": 2,
+      "muskrat-reedgatherer": 1
+     },
+     "mech": "Taunt and Guardian (the behemoth), Cure and Regeneration"
+    },
+    "5-7": {
+     "theme": "Old Snapjaw's court in the fever",
+     "leaders": [
+      "old-snapjaw"
+     ],
+     "show": "old-snapjaw",
+     "deck": {
+      "old-snapjaw": 2,
+      "bog-leech": 4,
+      "swamp-alligator": 4,
+      "cottonmouth-matriarch": 3,
+      "crocodile-ambusher": 3,
+      "planarian-splitter": 3
+     },
+     "mech": "Bleed and Intimidate (gators), Venomous cottonmouths in the 75% Fever"
+    }
+   }
+  },
+  "m8": {
+   "note": "Map 8: always night. Parasite, Reach, Bleed, Intimidate. The Alligator King is the map's rare Alligator Gar. Cane Toad leads Toad Chorus; the Adder Ambusher (on no list) leads its gauntlet from reserve.",
+   "fights": {
+    "6-1": {
+     "theme": "bloodsuckers of the bog: lampreys and mosquitoes round a Gaboon viper",
+     "leaders": [
+      "barrow-leech-bat"
+     ],
+     "show": "lamprey",
+     "deck": {
+      "lamprey": 4,
+      "venomlord-serpent": 4,
+      "mosquito-cloud": 4,
+      "peat-cutter-vole": 4,
+      "pond-algae": 1,
+      "crocodile-ambusher": 1
+     },
+     "mech": "Parasite and Leech (lampreys), Bleed (mosquitoes), Immunity (the viper)"
+    },
+    "6-2": {
+     "theme": "an ambush from the snaring roots",
+     "leaders": [
+      "crocodile-ambusher"
+     ],
+     "show": "booming-bittern",
+     "deck": {
+      "booming-bittern": 4,
+      "trident-caiman": 4,
+      "constrictor-coil": 4,
+      "matamata": 4,
+      "lamprey": 3,
+      "cypress-root-lurker": 1
+     },
+     "mech": "Intimidate 2 (the bittern), Reach (caimans), Constrict"
+    },
+    "6-3": {
+     "theme": "the marsh's night chorus",
+     "leaders": [
+      "cane-toad"
+     ],
+     "show": "booming-bittern",
+     "deck": {
+      "booming-bittern": 4,
+      "rot-swollen-carcass": 4,
+      "constrictor-coil": 4,
+      "peat-cutter-vole": 4,
+      "swamp-alligator": 1,
+      "pond-algae": 1
+     },
+     "mech": "Intimidate (the bittern), Parasite (blowfly maggots poison their killer)"
+    },
+    "6-4": {
+     "theme": "mosquitoes over the root snares",
+     "leaders": [
+      "cypress-root-lurker"
+     ],
+     "show": "mosquito-cloud",
+     "deck": {
+      "mosquito-cloud": 4,
+      "constrictor-coil": 3,
+      "peat-cutter-vole": 3,
+      "trident-caiman": 2,
+      "crocodile-ambusher": 1
+     },
+     "mech": "Constrict, Bleed (flyers above the roots)"
+    },
+    "6-5": {
+     "theme": "the Gaboon viper's coil (the Venomlord)",
+     "leaders": [
+      "venomlord-serpent"
+     ],
+     "show": "venomlord-serpent",
+     "deck": {
+      "venomlord-serpent": 3,
+      "lamprey": 4,
+      "rot-swollen-carcass": 3,
+      "matamata": 3,
+      "peat-cutter-vole": 3,
+      "booming-bittern": 2
+     },
+     "mech": "Immunity (the viper shrugs the Fever), Parasite"
+    },
+    "6-6": {
+     "theme": "a run of crocodiles",
+     "leaders": [
+      "crocodile-ambusher"
+     ],
+     "show": "crocodile-ambusher",
+     "deck": {
+      "crocodile-ambusher": 3,
+      "trident-caiman": 4,
+      "matamata": 3,
+      "swamp-alligator": 1,
+      "mosquito-cloud": 4
+     },
+     "mech": "Constrict and Bleed (crocodiles), Reach"
+    },
+    "6-7": {
+     "theme": "adders and constrictors line the haunted path",
+     "leaders": [
+      "adder-ambusher"
+     ],
+     "show": "constrictor-coil",
+     "deck": {
+      "constrictor-coil": 3,
+      "trident-caiman": 3,
+      "barrow-leech-bat": 2,
+      "mosquito-cloud": 2,
+      "matamata": 2
+     },
+     "mech": "Constrict, Parasite (the bat); the adder's Ambush from reserve"
+    },
+    "6-8": {
+     "theme": "the Alligator King's haunted court",
+     "leaders": [
+      "alligator-gar"
+     ],
+     "show": "alligator-gar",
+     "deck": {
+      "alligator-gar": 3,
+      "trident-caiman": 4,
+      "barrow-leech-bat": 3,
+      "lamprey": 3,
+      "matamata": 4,
+      "swamp-alligator": 1,
+      "cypress-root-lurker": 1
+     },
+     "mech": "Bleed 3 and Intimidate (the King), Parasite (bats, lampreys)"
+    }
+   }
+  },
+  "mu": {
+   "note": "Map 9: the mushroom hollow. Carrion, Poison and Sleep Powder, Taunt, Web; spores put units to sleep. The Morel Monarch is the Honey Fungus (card id phoenix-mushrooms; it leaves 7-5). Dung Beetle leads the Grub Tunnels, Truffle Piglet the Oath Ring.",
+   "fights": {
+    "7-1": {
+     "theme": "spore drifters",
+     "leaders": [
+      "puffball-bombardier"
+     ],
+     "show": "fungus-gnat-cloud",
+     "deck": {
+      "millipede-hauler": 3,
+      "fungus-gnat-cloud": 3,
+      "leopard-slug": 2,
+      "baby-horned-capybara": 2,
+      "earthworm": 1,
+      "cypress-root-lurker": 1
+     },
+     "mech": "Poison Powder and Web (gnats), On Death spawn (the millipede)"
+    },
+    "7-2": {
+     "theme": "grubs and slugs in the tunnels",
+     "leaders": [
+      "dung-beetle"
+     ],
+     "show": "amber-cicada",
+     "deck": {
+      "amber-cicada": 4,
+      "leopard-slug": 4,
+      "baby-horned-capybara": 4,
+      "bog-behemoth": 3,
+      "earthworm": 1,
+      "cypress-root-lurker": 1
+     },
+     "mech": "Carrion (slugs grow on deaths), Sleep Powder (cicadas), Taunt"
+    },
+    "7-3": {
+     "theme": "webs in the wet hollow",
+     "leaders": [
+      "wolf-spider-mother"
+     ],
+     "show": "puffball-bombardier",
+     "deck": {
+      "fungus-gnat-cloud": 4,
+      "puffball-bombardier": 4,
+      "planarian-splitter": 3,
+      "hawthorn-shieldbug": 3,
+      "leopard-slug": 1
+     },
+     "mech": "Web and Poison Powder; the Rain heals"
+    },
+    "7-4": {
+     "theme": "night feeders under the gills",
+     "leaders": [
+      "glow-worm"
+     ],
+     "show": "leopard-slug",
+     "deck": {
+      "leopard-slug": 4,
+      "bog-behemoth": 4,
+      "baby-horned-capybara": 3,
+      "fungus-gnat-cloud": 3,
+      "cypress-root-lurker": 1,
+      "earthworm": 1
+     },
+     "mech": "Nocturnal slugs at night, Taunt (the behemoth)"
+    },
+    "7-5": {
+     "theme": "a fairy ring the truffle pigs guard",
+     "leaders": [
+      "truffle-piglet"
+     ],
+     "show": "truffle-piglet",
+     "deck": {
+      "truffle-piglet": 2,
+      "sleepless-shrew": 4,
+      "bog-behemoth": 3,
+      "hawthorn-shieldbug": 3,
+      "planarian-splitter": 3,
+      "corpse-flower-beetle": 3
+     },
+     "mech": "Venomous and Nocturnal (shrews), Taunt"
+    },
+    "7-6": {
+     "theme": "the Morel Monarch's spore court",
+     "leaders": [
+      "phoenix-mushrooms"
+     ],
+     "show": "phoenix-mushrooms",
+     "deck": {
+      "phoenix-mushrooms": 3,
+      "wolf-spider-mother": 3,
+      "puffball-bombardier": 4,
+      "fungus-gnat-cloud": 3,
+      "hawthorn-shieldbug": 3,
+      "corpse-flower-beetle": 3
+     },
+     "mech": "Sleep and Poison Powder with Bloom under the Funky Spores, Swarm (the spider mother)"
+    }
+   }
+  },
+  "mh": {
+   "note": "Map 10: the thorn maze. Stealth, Poison Barbs, Taunt; flyers pass over the briars. The Briar Queen is the Quillguard. Leaders from other maps where the name asks: Field Mouse, Hedgehog Scout, Jackrabbit Sprinter, Strangler Fig, the Rodent King.",
+   "fights": {
+    "12-1": {
+     "theme": "the hedge's small folk",
+     "leaders": [
+      "field-mouse"
+     ],
+     "show": "ladybird-guard",
+     "deck": {
+      "ladybird-guard": 4,
+      "clover-butterfly": 4,
+      "briarback-hedgehog": 4,
+      "gallery-orb-weaver": 4,
+      "hedgerow-shrew": 1
+     },
+     "mech": "Poison Barbs, Taunt; butterflies above the briars"
+    },
+    "12-2": {
+     "theme": "hedgehogs and a vixen on the quill path",
+     "leaders": [
+      "hedgehog-scout"
+     ],
+     "show": "briarback-hedgehog",
+     "deck": {
+      "briarback-hedgehog": 4,
+      "cunning-vixen": 4,
+      "barkplate-beetle": 4,
+      "fawn-scout": 2,
+      "bison-bulldozer": 4
+     },
+     "mech": "Taunt and Thorns (quills), Stealth (vixen, fawn)"
+    },
+    "12-3": {
+     "theme": "burrowers run the warren",
+     "leaders": [
+      "jackrabbit-sprinter"
+     ],
+     "show": "bison-bulldozer",
+     "deck": {
+      "bison-bulldozer": 4,
+      "briarback-hedgehog": 4,
+      "cunning-vixen": 3,
+      "fawn-scout": 2,
+      "hedgerow-shrew": 1
+     },
+     "mech": "Overwhelm (bison), Second Burrow (hedgehogs come back once)"
+    },
+    "12-4": {
+     "theme": "spiders and ladybirds under the thornvine arch",
+     "leaders": [
+      "strangler-vine"
+     ],
+     "show": "gallery-orb-weaver",
+     "deck": {
+      "ladybird-guard": 4,
+      "gallery-orb-weaver": 4,
+      "fawn-scout": 2,
+      "clover-butterfly": 3,
+      "bison-bulldozer": 3
+     },
+     "mech": "Poison Barbs, Web"
+    },
+    "12-5": {
+     "theme": "the quillbacks hold the gate",
+     "leaders": [
+      "briarback-hedgehog"
+     ],
+     "show": "briarback-hedgehog",
+     "deck": {
+      "briarback-hedgehog": 4,
+      "barkplate-beetle": 4,
+      "bison-bulldozer": 4,
+      "cunning-vixen": 2,
+      "anvil-thrush": 1,
+      "hedgerow-shrew": 1
+     },
+     "mech": "Taunt and Thorns hold the line, Armor"
+    },
+    "12-6": {
+     "theme": "the Rodent King holds court in the maze",
+     "leaders": [
+      "rodent-king"
+     ],
+     "show": "rodent-king",
+     "deck": {
+      "rodent-king": 2,
+      "cunning-vixen": 3,
+      "gallery-orb-weaver": 3,
+      "ladybird-guard": 3,
+      "clover-butterfly": 3,
+      "barrow-leech-bat": 1,
+      "hedgerow-shrew": 1
+     },
+     "mech": "Guardian (the King), Stealth"
+    },
+    "12-7": {
+     "theme": "the Briar Queen's thorn throne",
+     "leaders": [
+      "quillguard"
+     ],
+     "show": "quillguard",
+     "deck": {
+      "quillguard": 3,
+      "briarback-hedgehog": 4,
+      "barkplate-beetle": 4,
+      "gallery-orb-weaver": 4,
+      "fawn-scout": 2,
+      "clover-butterfly": 3
+     },
+     "mech": "Thorns everywhere (Taunt pulls you onto them), Web"
+    }
+   }
+  },
+  "mr": {
+   "note": "Map 11: the redwoods. Carnage, Twin Strike, Carrion; Swift dodges under the canopy. The Stag-Lord is the Elderhorn Monarch, the game's great stag (the Shimmerwing Stag is on no list). A mother Grizzly leads the Cub Clearing (Bear Cub, a Baby card, counts as a plain card the decks could not show), Stag Knight Antler Grove, Berserker Boar the Boar Wallow.",
+   "fights": {
+    "13-1": {
+     "theme": "a mother grizzly guards the cubs' clearing",
+     "leaders": [
+      "grizzly-vanguard"
+     ],
+     "show": "badger-lumberjack",
+     "deck": {
+      "pika-hoarder": 4,
+      "feral-tomcat": 4,
+      "beaver-feller": 4,
+      "badger-lumberjack": 4,
+      "tasmanian-devil": 3
+     },
+     "mech": "Swift tomcats dodge under the Canopy, Delivery (pikas), Guardian badgers; the grizzly's Twin Strike"
+    },
+    "13-2": {
+     "theme": "the bramblefox's run",
+     "leaders": [
+      "cunning-vixen"
+     ],
+     "show": "sergeant-bramblefox",
+     "deck": {
+      "sergeant-bramblefox": 3,
+      "feral-tomcat": 4,
+      "tasmanian-devil": 3,
+      "pine-marten": 3,
+      "owl-nightwatch": 3
+     },
+     "mech": "Pounce (the fox run), Carrion (devils), Stealth owls"
+    },
+    "13-3": {
+     "theme": "spearbirds and martens in the antler grove",
+     "leaders": [
+      "stag-knight"
+     ],
+     "show": "anhinga-spearbird",
+     "deck": {
+      "monarch-wingblade": 2,
+      "beaver-feller": 4,
+      "pika-hoarder": 3,
+      "anhinga-spearbird": 4,
+      "pine-marten": 3,
+      "tasmanian-devil": 1
+     },
+     "mech": "Pierce (spearbirds), Poison Barbs (the monarch), Pounce (martens)"
+    },
+    "13-4": {
+     "theme": "boars and devils wallow in the rain",
+     "leaders": [
+      "berserker-boar"
+     ],
+     "show": "tasmanian-devil",
+     "deck": {
+      "tasmanian-devil": 4,
+      "badger-lumberjack": 4,
+      "grizzly-vanguard": 4,
+      "feral-tomcat": 4,
+      "anhinga-spearbird": 4
+     },
+     "mech": "Carrion (devils), Twin Strike (grizzlies)"
+    },
+    "13-5": {
+     "theme": "the badgers' setts",
+     "leaders": [
+      "badger-lumberjack"
+     ],
+     "show": "badger-lumberjack",
+     "deck": {
+      "badger-lumberjack": 4,
+      "pine-marten": 3,
+      "pika-hoarder": 3,
+      "beaver-feller": 3,
+      "tasmanian-devil": 2,
+      "grizzly-vanguard": 2
+     },
+     "mech": "Guardian badgers, Lumber when they are hit"
+    },
+    "13-6": {
+     "theme": "grizzlies on the ridge",
+     "leaders": [
+      "grizzly-vanguard"
+     ],
+     "show": "grizzly-vanguard",
+     "deck": {
+      "grizzly-vanguard": 4,
+      "anhinga-spearbird": 4,
+      "tasmanian-devil": 3,
+      "feral-tomcat": 3,
+      "pika-hoarder": 3
+     },
+     "mech": "Twin Strike, Carrion (devils), Pierce"
+    },
+    "13-7": {
+     "theme": "the fox king's den",
+     "leaders": [
+      "sergeant-bramblefox"
+     ],
+     "show": "pine-marten",
+     "deck": {
+      "sergeant-bramblefox": 3,
+      "pine-marten": 3,
+      "feral-tomcat": 3,
+      "pika-hoarder": 3,
+      "badger-lumberjack": 2,
+      "beaver-feller": 2
+     },
+     "mech": "Pounce (+2 under the canopy), Plunder (the fox)"
+    },
+    "13-8": {
+     "theme": "the great stag lords it in the redwood fog",
+     "leaders": [
+      "elderhorn-monarch"
+     ],
+     "show": "elderhorn-monarch",
+     "deck": {
+      "elderhorn-monarch": 2,
+      "owl-nightwatch": 4,
+      "redwood-woodpecker": 4,
+      "raven-scout": 3,
+      "pine-marten": 3,
+      "beaver-feller": 3
+     },
+     "mech": "Cleave and Guardian (the Stag-Lord), Stealth owls, Pierce, Carnage (the raven)"
+    }
+   }
+  },
+  "mo": {
+   "note": "Map 12: the old thorns. Carnage, Carrion, Evasive; roots that grip, a haunting. The Barn Owl (card id ent, its reward) leads the Old Bramble.",
+   "fights": {
+    "0-B-1": {
+     "theme": "the strangler fig's thorn path",
+     "leaders": [
+      "hedgehog-herbalist"
+     ],
+     "show": "strangler-vine",
+     "deck": {
+      "strangler-vine": 3,
+      "firetail-trickster": 3,
+      "glow-worm": 2,
+      "beetle-grunt": 2,
+      "bramble-sprout": 1,
+      "earthworm": 1
+     },
+     "mech": "Constrict and Thorns (the fig), Evasive (the trickster fox)"
+    },
+    "0-B-2": {
+     "theme": "flies haunt the briar ring",
+     "leaders": [
+      "carrion-fly-swarm"
+     ],
+     "show": "proboscis-monkey",
+     "deck": {
+      "hedgehog-herbalist": 3,
+      "proboscis-monkey": 3,
+      "beetle-grunt": 3,
+      "stoat-cutthroat": 3,
+      "garden-tiger-moth": 2
+     },
+     "mech": "Taunt (the monkey), Bleed (the stoat), Shield on arrival"
+    },
+    "0-B-3": {
+     "theme": "carrion and glow at the root gate",
+     "leaders": [
+      "strangler-vine"
+     ],
+     "show": "carrion-fly-swarm",
+     "deck": {
+      "glow-worm": 4,
+      "garden-tiger-moth": 4,
+      "proboscis-monkey": 4,
+      "beetle-grunt": 4,
+      "carrion-fly-swarm": 3,
+      "farm-dog": 1
+     },
+     "mech": "Carrion and Carnage (flies), Web"
+    },
+    "0-B-4": {
+     "theme": "the Old Bramble's barn owl wakes",
+     "leaders": [
+      "ent"
+     ],
+     "show": "ent",
+     "deck": {
+      "ent": 3,
+      "hedgehog-herbalist": 3,
+      "stoat-cutthroat": 2,
+      "firetail-trickster": 2,
+      "carrion-fly-swarm": 2,
+      "phoenix-mushrooms": 1,
+      "glow-worm": 2
+     },
+     "mech": "the owl's strike on arrival, Web (glow-worms), Evasive; roots grip x2"
+    }
+   }
+  },
+  "mk": {
+   "note": "Map 13: brackish water. Electricity, Crab Claws, Weaken. The Kelp Witch is the Mangrove Manatee (the old sailors' mermaid). Mangrove Mudskipper and Mangrove Kingfisher lead the fights that name them; the Moray Ambusher (on no list) leads the Moray Den from reserve.",
+   "fights": {
+    "9-1": {
+     "theme": "mudskippers and crabs on the flats",
+     "leaders": [
+      "mangrove-mudskipper"
+     ],
+     "show": "horseshoe-crab",
+     "deck": {
+      "horseshoe-crab": 4,
+      "mangrove-monitor": 4,
+      "fishing-cat": 3,
+      "electric-ray": 3,
+      "nutria-reedcutter": 1,
+      "anhinga-spearbird": 1
+     },
+     "mech": "Armor (crabs, monitors), Pounce (the fishing cat), Electricity"
+    },
+    "9-2": {
+     "theme": "a monitor's roots, full of claws and sparks",
+     "leaders": [
+      "mangrove-monitor"
+     ],
+     "show": "electric-ray",
+     "deck": {
+      "electric-ray": 3,
+      "horseshoe-crab": 4,
+      "ironclaw-fiddler": 2,
+      "leafy-sea-dragon": 2,
+      "nutria-reedcutter": 1
+     },
+     "mech": "Crab Claws, Electricity and Weaken"
+    },
+    "9-3": {
+     "theme": "the kingfisher's prey slips away",
+     "leaders": [
+      "mangrove-kingfisher"
+     ],
+     "show": "leafy-sea-dragon",
+     "deck": {
+      "banded-sea-krait": 3,
+      "leafy-sea-dragon": 3,
+      "fishing-cat": 3,
+      "electric-ray": 2,
+      "anhinga-spearbird": 1
+     },
+     "mech": "Evasive (the prey), Venomous kraits"
+    },
+    "9-4": {
+     "theme": "sparks behind the kelp curtains",
+     "leaders": [
+      "leafy-sea-dragon"
+     ],
+     "show": "ironclaw-fiddler",
+     "deck": {
+      "ironclaw-fiddler": 3,
+      "electric-ray": 4,
+      "horseshoe-crab": 4,
+      "mangrove-monitor": 3,
+      "nutria-reedcutter": 1,
+      "anhinga-spearbird": 1
+     },
+     "mech": "Electricity through the wet, Crab Claws; Rising Tide (Quick in the Flood)"
+    },
+    "9-5": {
+     "theme": "eels strike from the moray den",
+     "leaders": [
+      "moray-ambusher"
+     ],
+     "show": "electric-ray",
+     "deck": {
+      "electric-ray": 3,
+      "mangrove-monitor": 3,
+      "horseshoe-crab": 3,
+      "leafy-sea-dragon": 3,
+      "ironclaw-fiddler": 3,
+      "fishing-cat": 2
+     },
+     "mech": "Electricity and Weaken, Evasive; the moray's Stealth and Wave from reserve"
+    },
+    "9-6": {
+     "theme": "shells drift with the fiddler",
+     "leaders": [
+      "ironclaw-fiddler"
+     ],
+     "show": "ironclaw-fiddler",
+     "deck": {
+      "ironclaw-fiddler": 3,
+      "horseshoe-crab": 4,
+      "voltaic-eel": 3,
+      "fishing-cat": 3,
+      "leafy-sea-dragon": 3,
+      "alligator-gar": 1
+     },
+     "mech": "Crab Claws and Intimidate (the fiddler), Armor shells"
+    },
+    "9-7": {
+     "theme": "the Kelp Witch calls the high tide",
+     "leaders": [
+      "mangrove-manatee"
+     ],
+     "show": "mangrove-manatee",
+     "deck": {
+      "mangrove-manatee": 3,
+      "leafy-sea-dragon": 4,
+      "electric-ray": 4,
+      "ironclaw-fiddler": 3,
+      "mangrove-monitor": 3,
+      "alligator-gar": 1,
+      "nutria-reedcutter": 1
+     },
+     "mech": "Weaken and Electricity, Regeneration (the Witch); the High Tide carries her Tide units"
+    }
+   }
+  },
+  "m2": {
+   "note": "Map 14: the drowned shelf. Fork, Delivery, Poison Barbs; every bolt chains through the Flood. The Drowned Colossus is the Drowned Matriarch (natural leader, its first-clear card). Ironclaw Fiddler leads the Tidal Ring.",
+   "fights": {
+    "4-1": {
+     "theme": "reef fish skirmish in the rapids",
+     "leaders": [
+      "lionfish"
+     ],
+     "show": "muskrat-lodgekeeper",
+     "deck": {
+      "muskrat-lodgekeeper": 3,
+      "clownfish-scout": 3,
+      "snapstick-turtle": 3,
+      "conger-eel": 2,
+      "pond-algae": 2
+     },
+     "mech": "Delivery (the lodgekeeper), Poison Barbs"
+    },
+    "4-2": {
+     "theme": "a ring of claws and tentacles",
+     "leaders": [
+      "ironclaw-fiddler"
+     ],
+     "show": "kraken-spawnling",
+     "deck": {
+      "kraken-spawnling": 3,
+      "snapstick-turtle": 3,
+      "shoal-shark": 3,
+      "conger-eel": 3,
+      "conch-crawler": 1,
+      "kittiwake-flock": 1
+     },
+     "mech": "Fork (the giant octopus hits two), Swift sharks"
+    },
+    "4-3": {
+     "theme": "the dolphins' pod",
+     "leaders": [
+      "dolphin-knight"
+     ],
+     "show": "dolphin-knight",
+     "deck": {
+      "dolphin-knight": 3,
+      "lionfish": 2,
+      "shoal-shark": 3,
+      "muskrat-lodgekeeper": 2,
+      "lions-mane-jelly": 3,
+      "duck-paddler": 1,
+      "pond-algae": 1
+     },
+     "mech": "Guardian dolphins, Poison Barbs (jellies, lionfish); bolts chain in the Flood"
+    },
+    "4-4": {
+     "theme": "the giant octopus's maw",
+     "leaders": [
+      "kraken-spawnling"
+     ],
+     "show": "kraken-spawnling",
+     "deck": {
+      "kraken-spawnling": 3,
+      "clownfish-scout": 4,
+      "snapstick-turtle": 3,
+      "conger-eel": 3,
+      "planarian-splitter": 1,
+      "beaver-lumberjack": 1
+     },
+     "mech": "Fork, Evasive eels"
+    },
+    "4-5": {
+     "theme": "the Drowned Matriarch rises in the storm",
+     "leaders": [
+      "drowned-matriarch"
+     ],
+     "show": "drowned-matriarch",
+     "deck": {
+      "drowned-matriarch": 3,
+      "lions-mane-jelly": 4,
+      "shoal-shark": 4,
+      "dolphin-knight": 3,
+      "muskrat-lodgekeeper": 3,
+      "clownfish-scout": 3
+     },
+     "mech": "Fork (the Matriarch), Poison Barbs; two bolts a side chain through the Flood"
+    },
+    "m2-c1": {
+     "theme": "still water in the oxbow",
+     "leaders": [
+      "dolphin-knight"
+     ],
+     "show": "pond-algae",
+     "deck": {
+      "pond-algae": 3,
+      "lions-mane-jelly": 3,
+      "kraken-spawnling": 2,
+      "pika-hoarder": 1,
+      "beaver-lumberjack": 1
+     },
+     "mech": "Bloom, Poison Barbs, Fork (the octopus)"
+    }
+   }
+  },
+  "m7": {
+   "note": "Map 15: the open reef. Wave, Delivery, Electricity; the currents wash units. The Orca Vanguard King is the Orca Vanguard. Moray Ambusher leads the Moray Ambush, Clownfish Scout the shoal, the Coral Current Eel the Eel Nest's electric storm.",
+   "fights": {
+    "10-1": {
+     "theme": "the shoal's reef: clams, stars and jellies",
+     "leaders": [
+      "clownfish-scout"
+     ],
+     "show": "giant-clam",
+     "deck": {
+      "crown-of-thorns-star": 4,
+      "moon-jelly": 4,
+      "giant-clam": 4,
+      "tidefolk-harpooner": 3,
+      "reef-shark": 4,
+      "sea-turtle-elder": 1
+     },
+     "mech": "Delivery (clams), Thorns (stars), Poison on death (jellies)"
+    },
+    "10-2": {
+     "theme": "eels strike from the reef's cover",
+     "leaders": [
+      "moray-ambusher"
+     ],
+     "show": "riptide-eel",
+     "deck": {
+      "riptide-eel": 4,
+      "coral-polyp-colony": 3,
+      "reef-shark": 3,
+      "crown-of-thorns-star": 3,
+      "leafy-sea-dragon": 1
+     },
+     "mech": "Wave (eels), Bleed (sharks), Forestry (the polyps, its reward); Mirage copies Tide units"
+    },
+    "10-3": {
+     "theme": "a line of clams and polyps",
+     "leaders": [
+      "ironclaw-fiddler"
+     ],
+     "show": "giant-clam",
+     "deck": {
+      "giant-clam": 4,
+      "moon-jelly": 4,
+      "crown-of-thorns-star": 4,
+      "tidefolk-harpooner": 3,
+      "conch-crawler": 1,
+      "sea-turtle-elder": 1
+     },
+     "mech": "Delivery (clams), Reach (harpooners), Thorns"
+    },
+    "10-4": {
+     "theme": "the riptide channel",
+     "leaders": [
+      "riptide-eel"
+     ],
+     "show": "coral-current-eel",
+     "deck": {
+      "coral-current-eel": 3,
+      "reef-shark": 3,
+      "tidefolk-harpooner": 3,
+      "kraken-spawnling": 3,
+      "leafy-sea-dragon": 1,
+      "conch-crawler": 1
+     },
+     "mech": "Wave and Electricity, Fork (the giant octopus); the Currents wash units"
+    },
+    "10-5": {
+     "theme": "the current splits around the thorns",
+     "leaders": [
+      "dolphin-knight"
+     ],
+     "show": "crown-of-thorns-star",
+     "deck": {
+      "coral-current-eel": 3,
+      "moon-jelly": 3,
+      "crown-of-thorns-star": 3,
+      "giant-clam": 2,
+      "sea-turtle-elder": 1
+     },
+     "mech": "Electricity in the Storm, Thorns"
+    },
+    "10-6": {
+     "theme": "reef sharks hunt the krill",
+     "leaders": [
+      "reef-shark"
+     ],
+     "show": "reef-shark",
+     "deck": {
+      "reef-shark": 3,
+      "krill-swarm": 2,
+      "tidefolk-harpooner": 2,
+      "riptide-eel": 2,
+      "kraken-spawnling": 2
+     },
+     "mech": "Bleed and Pierce (sharks), Wave"
+    },
+    "10-7": {
+     "theme": "the eel nest in the storm",
+     "leaders": [
+      "coral-current-eel"
+     ],
+     "show": "coral-current-eel",
+     "deck": {
+      "coral-current-eel": 3,
+      "moon-jelly": 3,
+      "giant-clam": 3,
+      "crown-of-thorns-star": 3,
+      "kraken-spawnling": 2
+     },
+     "mech": "Electricity and Wave in the Storm, Poison on death (jellies)"
+    },
+    "10-8": {
+     "theme": "the sea turtle elder's court",
+     "leaders": [
+      "sea-turtle-elder"
+     ],
+     "show": "sea-turtle-elder",
+     "deck": {
+      "sea-turtle-elder": 2,
+      "dolphin-knight": 1,
+      "crown-of-thorns-star": 3,
+      "giant-clam": 3,
+      "tidefolk-harpooner": 3,
+      "moon-jelly": 4,
+      "conch-crawler": 1
+     },
+     "mech": "Inspiring (the elder), Reach (harpooners), Thorns"
+    },
+    "10-9": {
+     "theme": "the Orca Vanguard King's pod",
+     "leaders": [
+      "orca-vanguard"
+     ],
+     "show": "orca-vanguard",
+     "deck": {
+      "orca-vanguard": 3,
+      "reef-shark": 4,
+      "kraken-spawnling": 3,
+      "riptide-eel": 4,
+      "tidefolk-harpooner": 3,
+      "moon-jelly": 2,
+      "giant-clam": 1
+     },
+     "mech": "Wave and Pack (the orcas), Fork (the giant octopus); two units washed a round"
+    }
+   }
+  },
+  "mj": {
+   "note": "Map 16: the drowned ferry. Octolash, Crab Claws, Wave; the deep presses and the dark makes the sightless miss. The Ferry's Last Passenger is the Blue-ringed Octopus (its first-clear card). Humpback Elder leads the Bubble Trail (bubble-net feeding).",
+   "fights": {
+    "10-A-1": {
+     "theme": "a humpback's bubble trail",
+     "leaders": [
+      "humpback-elder"
+     ],
+     "show": "hammerhead-shark",
+     "deck": {
+      "great-barracuda": 2,
+      "hammerhead-shark": 2,
+      "cuttlefish-illusionist": 2,
+      "coral-reef-shark": 2,
+      "moon-jelly": 1,
+      "sea-turtle-elder": 1
+     },
+     "mech": "Pounce (barracuda, hammerheads)"
+    },
+    "10-A-2": {
+     "theme": "the drowned deck at high tide",
+     "leaders": [
+      "coral-reef-shark"
+     ],
+     "show": "cuttlefish-illusionist",
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "hammerhead-shark": 3,
+      "humpback-elder": 2,
+      "giant-clam": 1,
+      "riptide-eel": 1,
+      "moon-jelly": 1
+     },
+     "mech": "Weaken (cuttlefish), Wave; Rising Tide"
+    },
+    "10-A-3": {
+     "theme": "cleaners in the cargo hold",
+     "leaders": [
+      "mantis-shrimp"
+     ],
+     "show": "cleaner-wrasse",
+     "deck": {
+      "cleaner-wrasse": 3,
+      "coral-reef-shark": 3,
+      "cuttlefish-illusionist": 2,
+      "kraken-spawnling": 1,
+      "reef-shark": 1,
+      "giant-clam": 1
+     },
+     "mech": "Cure and healing (wrasses), Pierce"
+    },
+    "10-A-4": {
+     "theme": "the undertow of a whale",
+     "leaders": [
+      "humpback-elder"
+     ],
+     "show": "humpback-elder",
+     "deck": {
+      "humpback-elder": 2,
+      "coral-reef-shark": 3,
+      "cuttlefish-illusionist": 3,
+      "riptide-eel": 1,
+      "sea-turtle-elder": 1,
+      "reef-shark": 1
+     },
+     "mech": "Wave, Overwhelm"
+    },
+    "10-A-5": {
+     "theme": "the last passenger in the pitch dark",
+     "leaders": [
+      "blue-ringed-octopus"
+     ],
+     "show": "blue-ringed-octopus",
+     "deck": {
+      "blue-ringed-octopus": 3,
+      "mantis-shrimp": 3,
+      "cleaner-wrasse": 3,
+      "hammerhead-shark": 3,
+      "humpback-elder": 2,
+      "coral-current-eel": 1,
+      "giant-clam": 1
+     },
+     "mech": "Octolash and Venomous (the passenger), Crab Claws"
+    }
+   }
+  },
+  "m5": {
+   "note": "Map 17: the savanna. Expose, Siege, Snipe, Exploit, Pack; First Blood pays the quickest. The Savanna Warlord is the Pride Queen (natural leader, its challenge reward). Plains Zebra, Grave-grin Hyena and Toucan Courier lead the fights that name them; the Inkcoat Jaguar (on no list) leads the Jaguar Run from reserve.",
+   "fights": {
+    "14-1": {
+     "theme": "the herd stampedes",
+     "leaders": [
+      "plains-zebra"
+     ],
+     "show": "marula-elephant",
+     "deck": {
+      "marula-elephant": 3,
+      "acacia-giraffe": 3,
+      "siege-rhino": 2,
+      "river-mink": 3,
+      "dust-hyena": 3,
+      "hoopoe-herald": 2
+     },
+     "mech": "Pounce (giraffes), Siege (the rhino), Guardian elephants"
+    },
+    "14-2": {
+     "theme": "hyenas feed on exposed prey",
+     "leaders": [
+      "grave-grin-hyena"
+     ],
+     "show": "dust-hyena",
+     "deck": {
+      "dust-hyena": 4,
+      "spitting-cobra": 3,
+      "river-mink": 3,
+      "marula-monkey": 3,
+      "tasmanian-devil": 1,
+      "crocodile-ambusher": 1
+     },
+     "mech": "Carnage (hyenas) on Exposed prey (cobras), Snipe"
+    },
+    "14-3": {
+     "theme": "monkeys pelt you from the canopy",
+     "leaders": [
+      "howdah-archers"
+     ],
+     "show": "marula-monkey",
+     "deck": {
+      "marula-monkey": 4,
+      "balloon-archer": 3,
+      "acacia-giraffe": 3,
+      "hoopoe-herald": 2,
+      "spitting-cobra": 2,
+      "grizzly-vanguard": 1
+     },
+     "mech": "Snipe and Siege (monkeys), Arrow"
+    },
+    "14-4": {
+     "theme": "watchers shoot from above",
+     "leaders": [
+      "toucan-courier"
+     ],
+     "show": "spitting-cobra",
+     "deck": {
+      "spitting-cobra": 3,
+      "balloon-archer": 4,
+      "howdah-archers": 3,
+      "marula-elephant": 3,
+      "plains-zebra": 1,
+      "crocodile-ambusher": 1
+     },
+     "mech": "Arrow and Snipe, Expose (the cobra)"
+    },
+    "14-5": {
+     "theme": "giraffes lead the vanguard",
+     "leaders": [
+      "acacia-giraffe"
+     ],
+     "show": "acacia-giraffe",
+     "deck": {
+      "acacia-giraffe": 4,
+      "marula-elephant": 4,
+      "siege-rhino": 2,
+      "savanna-cheetah": 2,
+      "dust-hyena": 3,
+      "river-mink": 4,
+      "badger-lumberjack": 1
+     },
+     "mech": "Reach and Pounce (giraffes), Siege"
+    },
+    "14-6": {
+     "theme": "a jaguar runs through the burning grass",
+     "leaders": [
+      "inkcoat-jaguar"
+     ],
+     "show": "spitting-cobra",
+     "deck": {
+      "spitting-cobra": 3,
+      "river-mink": 3,
+      "acacia-giraffe": 3,
+      "hoopoe-herald": 3,
+      "marula-monkey": 3,
+      "crocodile-ambusher": 1,
+      "bramble-sprout": 1
+     },
+     "mech": "Snipe and Expose (cobras, hoopoes); the jaguar's Invisible from reserve"
+    },
+    "14-7": {
+     "theme": "the cheetah matriarch's hunt",
+     "leaders": [
+      "savanna-cheetah"
+     ],
+     "show": "dust-hyena",
+     "deck": {
+      "savanna-cheetah": 2,
+      "dust-hyena": 3,
+      "marula-monkey": 3,
+      "hoopoe-herald": 3,
+      "siege-rhino": 2,
+      "river-mink": 3
+     },
+     "mech": "Swift and Exploit (the matriarch strikes first), Expose"
+    },
+    "14-8": {
+     "theme": "the Pride Queen's warband",
+     "leaders": [
+      "pride-queen"
+     ],
+     "show": "pride-queen",
+     "deck": {
+      "pride-queen": 2,
+      "savanna-cheetah": 2,
+      "hoopoe-herald": 3,
+      "tallgrass-serval": 3,
+      "siege-rhino": 2,
+      "balloon-archer": 3
+     },
+     "mech": "Pack and Swift (the pride), Pounce (servals, its reward), Expose; First Blood +3"
+    }
+   }
+  },
+  "my": {
+   "note": "Map 18: the rainforest roof. Pack Leader, Pack, Siege; Rain wets and heals, the storm chains. The Jaguar's Path is the Jaguar Stalker. Strangler Fig Sapling and Poison-dart Frog lead their fights; Sloth Boughs has no sloth (Kinkajou leads).",
+   "fights": {
+    "14-A-1": {
+     "theme": "tree-dwellers in the boughs",
+     "leaders": [
+      "kinkajou-lurker"
+     ],
+     "show": "glasswing-butterfly",
+     "deck": {
+      "camouflage-frog": 3,
+      "glasswing-butterfly": 2,
+      "dhole-runner": 3,
+      "ironback-gorilla": 2,
+      "proboscis-monkey": 1,
+      "mosquito-cloud": 1
+     },
+     "mech": "Evasive (frogs, butterflies), Pack (dholes), Intimidate"
+    },
+    "14-A-2": {
+     "theme": "dholes hunt under the strangler fig",
+     "leaders": [
+      "strangler-fig-sapling"
+     ],
+     "show": "dhole-runner",
+     "deck": {
+      "dhole-runner": 4,
+      "silverback-brawler": 3,
+      "glasswing-butterfly": 2,
+      "fishing-cat": 1,
+      "hoopoe-herald": 1,
+      "mosquito-cloud": 1
+     },
+     "mech": "Pack (dholes), Cleave and Guardian (the silverback)"
+    },
+    "14-A-3": {
+     "theme": "frogs in the rain",
+     "leaders": [
+      "poison-dart-frog"
+     ],
+     "show": "camouflage-frog",
+     "deck": {
+      "camouflage-frog": 4,
+      "kinkajou-lurker": 3,
+      "glasswing-butterfly": 2,
+      "mosquito-cloud": 1,
+      "silverback-brawler": 2,
+      "dhole-runner": 2
+     },
+     "mech": "Evasive frogs that grow on kills; the Rain heals"
+    },
+    "14-A-4": {
+     "theme": "silverbacks drum in the storm",
+     "leaders": [
+      "silverback-brawler"
+     ],
+     "show": "silverback-brawler",
+     "deck": {
+      "silverback-brawler": 4,
+      "hercules-beetle": 3,
+      "dhole-matriarch": 2,
+      "camouflage-frog": 4,
+      "proboscis-monkey": 1,
+      "mosquito-cloud": 1,
+      "fishing-cat": 1
+     },
+     "mech": "Cleave and Guardian (silverbacks), Pack Leader"
+    },
+    "14-A-5": {
+     "theme": "the jaguar's path through the storm",
+     "leaders": [
+      "jaguar-stalker"
+     ],
+     "show": "jaguar-stalker",
+     "deck": {
+      "jaguar-stalker": 3,
+      "dhole-matriarch": 2,
+      "ironback-gorilla": 3,
+      "camouflage-frog": 3,
+      "glasswing-butterfly": 3,
+      "hoopoe-herald": 1,
+      "fishing-cat": 1
+     },
+     "mech": "Stealth (the jaguar), Pack Leader"
+    }
+   }
+  },
+  "md": {
+   "note": "Map 19: the glass dunes (always windy). Trap, Expose; sand makes hits miss, Quicksand takes the weak. The Sand Widow Queen is the Sand Widow. Dune Jackal Scout leads the jackals, the Obsidian Scorpion the Scorpion Flats and the Obsidian Nest, Komodo Warlord the wallow. Each reward card (frillneck, roc, nightjar, sunbittern) plays in its own fight.",
+   "fights": {
+    "18-1": {
+     "theme": "jackals and roadrunners mark prey in the sand",
+     "leaders": [
+      "dune-jackal-scout"
+     ],
+     "show": "dune-jackal",
+     "deck": {
+      "dune-jackal": 4,
+      "roadrunner-courier": 4,
+      "armadillo-guard": 3,
+      "antlion-pit": 3,
+      "frillneck-duelist": 2,
+      "worker-ant": 1
+     },
+     "mech": "Expose (jackals, roadrunners), Trap (antlions), Swift (the frillneck, its reward)"
+    },
+    "18-2": {
+     "theme": "scorpions and antlions on the hot flats",
+     "leaders": [
+      "obsidian-scorpion"
+     ],
+     "show": "caustic-scorpion",
+     "deck": {
+      "caustic-scorpion": 4,
+      "antlion-pit": 4,
+      "armadillo-guard": 3,
+      "roadrunner-courier": 4,
+      "bison-bulldozer": 1,
+      "badger-lumberjack": 1
+     },
+     "mech": "Trap (antlions), poison on death (scorpions); Quicksand takes the weak"
+    },
+    "18-3": {
+     "theme": "what the web catches in the sand",
+     "leaders": [
+      "gallery-orb-weaver"
+     ],
+     "show": "antlion-pit",
+     "deck": {
+      "caustic-scorpion": 3,
+      "armadillo-guard": 3,
+      "dune-jackal": 3,
+      "antlion-pit": 4,
+      "chipmunk-forager": 1,
+      "worker-ant": 1
+     },
+     "mech": "Trap (antlions), Expose (jackals), poison on death (scorpions)"
+    },
+    "18-4": {
+     "theme": "a griffon vulture rides the sandstorm",
+     "leaders": [
+      "dust-devil-kestrel"
+     ],
+     "show": "armadillo-guard",
+     "deck": {
+      "sandstorm-roc": 4,
+      "dune-jackal": 4,
+      "armadillo-guard": 4,
+      "roadrunner-courier": 4,
+      "ant-scout": 1,
+      "balloon-archer": 1
+     },
+     "mech": "Pounce (the vulture grows on kills), Shield (armadillos), Sand Veil"
+    },
+    "18-5": {
+     "theme": "scorpions nest in the obsidian",
+     "leaders": [
+      "obsidian-scorpion"
+     ],
+     "show": "obsidian-scorpion",
+     "deck": {
+      "obsidian-scorpion": 3,
+      "nightjar-drifter": 4,
+      "antlion-pit": 4,
+      "dust-devil-kestrel": 2,
+      "armadillo-guard": 4,
+      "bison-bulldozer": 1
+     },
+     "mech": "Venomous and Armor (the obsidian scorpions), Trap (pits, nightjars), Shield (armadillos)"
+    },
+    "18-6": {
+     "theme": "the komodo's wallow",
+     "leaders": [
+      "komodo-warlord"
+     ],
+     "show": "komodo-warlord",
+     "deck": {
+      "komodo-warlord": 2,
+      "sunbittern-strider": 3,
+      "dune-jackal": 4,
+      "roadrunner-courier": 3,
+      "dust-devil-kestrel": 2,
+      "bison-bulldozer": 1,
+      "balloon-archer": 1
+     },
+     "mech": "Venomous and Gash (the komodo), Expose"
+    },
+    "18-7": {
+     "theme": "the Sand Widow Queen's pits",
+     "leaders": [
+      "sand-widow"
+     ],
+     "show": "sand-widow",
+     "deck": {
+      "sand-widow": 3,
+      "antlion-pit": 4,
+      "dust-devil-kestrel": 2,
+      "caustic-scorpion": 4,
+      "dune-jackal": 3,
+      "ant-scout": 1
+     },
+     "mech": "Trap (widow, pits, nightjars), Venomous; the blinding storm"
+    }
+   }
+  },
+  "mpd": {
+   "note": "Map 20: the salt desert, act 1's finale. Expose, Trap, Siege; Dry units ignore the sand, the heat climbs. The Quicksand Queen leads her own fight. Skull Vulture leads the Vulture Road, Meerkat Burrower the warrens, Fennec Fox the bleached flats.",
+   "fights": {
+    "18-A-1": {
+     "theme": "bleached bones under the sun",
+     "leaders": [
+      "fennec-fox"
+     ],
+     "show": "hollow-belly-rat",
+     "deck": {
+      "dromedary": 3,
+      "pale-oryx": 3,
+      "hollow-belly-rat": 3,
+      "horned-lizard": 3,
+      "caustic-scorpion": 1
+     },
+     "mech": "Siege (the rat), Dry"
+    },
+    "18-A-2": {
+     "theme": "jackals in the mirage",
+     "leaders": [
+      "dune-jackal"
+     ],
+     "show": "dune-jackal-scout",
+     "deck": {
+      "dune-jackal-scout": 4,
+      "barrel-cactus": 3,
+      "fennec-fox": 4,
+      "pale-oryx": 4,
+      "dromedary": 4,
+      "caustic-scorpion": 1
+     },
+     "mech": "Expose (jackals, fennecs), Thorns (cactus), Guardian dromedaries"
+    },
+    "18-A-3": {
+     "theme": "dust devils over the dry herd",
+     "leaders": [
+      "dust-devil-kestrel"
+     ],
+     "show": "dune-jackal",
+     "deck": {
+      "dune-jackal": 4,
+      "dromedary": 3,
+      "pale-oryx": 4,
+      "dune-packrat": 2,
+      "roadrunner-courier": 1,
+      "sand-widow": 1
+     },
+     "mech": "Dry units ignore the Sandstorm, Sand Veil, Expose"
+    },
+    "18-A-4": {
+     "theme": "packrats and lizards in the warrens",
+     "leaders": [
+      "meerkat-burrower"
+     ],
+     "show": "dune-packrat",
+     "deck": {
+      "dune-packrat": 3,
+      "horned-lizard": 4,
+      "dromedary": 4,
+      "pale-oryx": 3,
+      "caustic-scorpion": 1
+     },
+     "mech": "Plunder and Delivery (packrats), Thorns (lizards)"
+    },
+    "18-A-5": {
+     "theme": "vultures follow the caravan road",
+     "leaders": [
+      "skull-vulture"
+     ],
+     "show": "dromedary",
+     "deck": {
+      "dromedary": 4,
+      "fennec-fox": 3,
+      "horned-lizard": 3,
+      "dune-jackal": 3,
+      "sand-widow": 1,
+      "roadrunner-courier": 1
+     },
+     "mech": "Guardian dromedaries, Expose; Scorching II"
+    },
+    "18-A-6": {
+     "theme": "lizards on the salt pan",
+     "leaders": [
+      "barrel-cactus"
+     ],
+     "show": "horned-lizard",
+     "deck": {
+      "horned-lizard": 4,
+      "dune-jackal-scout": 3,
+      "pale-oryx": 3,
+      "dromedary": 2,
+      "antlion-pit": 1,
+      "roadrunner-courier": 1
+     },
+     "mech": "Thorns and Snipe (horned lizards)"
+    },
+    "18-A-7": {
+     "theme": "the oryx herd crosses the quicksand",
+     "leaders": [
+      "dromedary"
+     ],
+     "show": "pale-oryx",
+     "deck": {
+      "pale-oryx": 4,
+      "dune-jackal-scout": 4,
+      "horned-lizard": 3,
+      "fennec-fox": 2,
+      "antlion-pit": 1,
+      "sand-widow": 1
+     },
+     "mech": "Pounce and Pierce (oryx); Quicksand takes the weak"
+    },
+    "18-A-8": {
+     "theme": "the dromedaries' dry well",
+     "leaders": [
+      "dromedary"
+     ],
+     "show": "dromedary",
+     "deck": {
+      "dromedary": 3,
+      "dune-packrat": 3,
+      "fennec-fox": 3,
+      "dune-jackal": 4,
+      "dust-devil-kestrel": 1
+     },
+     "mech": "Dry and Guardian (dromedaries), Plunder"
+    },
+    "18-A-9": {
+     "theme": "the Quicksand Queen's dunes",
+     "leaders": [
+      "quicksand-queen"
+     ],
+     "show": "quicksand-queen",
+     "deck": {
+      "quicksand-queen": 2,
+      "horned-lizard": 4,
+      "dune-packrat": 3,
+      "fennec-fox": 4,
+      "antlion-pit": 1,
+      "sand-widow": 1,
+      "caustic-scorpion": 1
+     },
+     "mech": "Trap and Strangle (the Queen), Thorns, Plunder; Scorching III and Quicksand 3"
+    }
+   }
+  },
+  "mt": {
+   "note": "Map 21 (untuned, BAL17-2): the taiga. Ambush, Momentum, Lone Wolf, Offspring, Rend; Frigid chills a unit a side. The Howling Alpha is the Wolfsbane Alpha (a natural leader); the Timber Wolf Pack runs at last (it leads the Running Pack). Snow Ermine, Pinecone Sapper, Ur-Elk and Snow Leopard lead where the name asks.",
+   "fights": {
+    "16-1": {
+     "theme": "an ermine follows the snowshoe tracks",
+     "leaders": [
+      "snow-ermine"
+     ],
+     "show": "snowshoe-hare",
+     "deck": {
+      "snowshoe-hare": 4,
+      "cone-cutter-squirrel": 4,
+      "pinecone-crossbill": 3,
+      "owl-sentinel": 3,
+      "farm-dog": 1,
+      "raft-spider": 1
+     },
+     "mech": "Offspring (hares), Ambush (owls at night)"
+    },
+    "16-2": {
+     "theme": "crossbills drop the pinecones",
+     "leaders": [
+      "pinecone-sapper"
+     ],
+     "show": "pinecone-crossbill",
+     "deck": {
+      "mallard-halberdier": 3,
+      "pinecone-crossbill": 4,
+      "cone-cutter-squirrel": 4,
+      "grizzly-vanguard": 3,
+      "snowshoe-hare": 3,
+      "siege-rhino": 1
+     },
+     "mech": "Rend (the halberdier), Arrow (crossbills)"
+    },
+    "16-3": {
+     "theme": "wolves stalk the elk crossing",
+     "leaders": [
+      "ur-elk"
+     ],
+     "show": "woodland-caribou",
+     "deck": {
+      "woodland-caribou": 4,
+      "snowshoe-hare": 4,
+      "owl-sentinel": 4,
+      "grizzly-vanguard": 3,
+      "cone-cutter-squirrel": 4,
+      "farm-dog": 1
+     },
+     "mech": "Momentum and Sturdy (caribou), Ambush (owls); Snow Veil"
+    },
+    "16-4": {
+     "theme": "a lynx in the long night",
+     "leaders": [
+      "snow-leopard"
+     ],
+     "show": "owl-sentinel",
+     "deck": {
+      "taiga-lynx": 2,
+      "owl-sentinel": 4,
+      "cone-cutter-squirrel": 4,
+      "pinecone-crossbill": 4,
+      "raft-spider": 1,
+      "mallard-halberdier": 1
+     },
+     "mech": "Lone Wolf (the lynx), Ambush and Keen Sense at night"
+    },
+    "16-5": {
+     "theme": "the timber wolf pack runs",
+     "leaders": [
+      "timber-wolf-pack"
+     ],
+     "show": "woodland-caribou",
+     "deck": {
+      "timber-wolf-pack": 4,
+      "woodland-caribou": 3,
+      "snowshoe-hare": 4,
+      "grizzly-vanguard": 3,
+      "taiga-lynx": 3,
+      "mallard-marauder": 1,
+      "farm-dog": 1
+     },
+     "mech": "Momentum and Ambush (the pack), Lone Wolf (lynx)"
+    },
+    "16-6": {
+     "theme": "a bear reaves the haunted hollow",
+     "leaders": [
+      "grizzly-vanguard"
+     ],
+     "show": "grizzly-vanguard",
+     "deck": {
+      "grizzly-vanguard": 3,
+      "owl-sentinel": 4,
+      "raft-spider": 1,
+      "mallard-halberdier": 3,
+      "snowshoe-hare": 3,
+      "siege-rhino": 1,
+      "pinecone-crossbill": 3
+     },
+     "mech": "Twin Strike (the bear), Ambush (owls)"
+    },
+    "16-7": {
+     "theme": "the Wolfsbane Alpha howls up its pack",
+     "leaders": [
+      "wolfsbane-alpha"
+     ],
+     "show": "wolfsbane-alpha",
+     "deck": {
+      "wolfsbane-alpha": 2,
+      "timber-wolf-pack": 4,
+      "taiga-lynx": 3,
+      "woodland-caribou": 4,
+      "owl-sentinel": 3,
+      "pinecone-crossbill": 3,
+      "farm-dog": 1
+     },
+     "mech": "Wound and Bleed (the Alpha), Momentum and Ambush (the pack); Frigid x2"
+    }
+   }
+  },
+  "m6": {
+   "note": "Map 22 (untuned): the tundra. Frostbite, Harden, Wound. The Walrus Icebreaker leads his own fight; his rewards (lone wolf, harrier) play only there. Arctic Fox Raider, Glacier Wolf Pack, Snowshoe Hare, Taiga Lynx, Glacier Yak and Elderhorn Monarch lead where the names ask; the Alpha Howler (on no list) leads its den from reserve.",
+   "fights": {
+    "17-1": {
+     "theme": "an arctic fox's patrol in the hail",
+     "leaders": [
+      "arctic-fox-raider"
+     ],
+     "show": "snow-ermine",
+     "deck": {
+      "snow-ermine": 4,
+      "ice-petrel": 3,
+      "arctic-tern": 3,
+      "beluga": 2,
+      "cone-cutter-squirrel": 1,
+      "snowshoe-hare": 1
+     },
+     "mech": "Frostbite (ermines, petrels), Momentum"
+    },
+    "17-2": {
+     "theme": "a frostbitten pack in the blizzard",
+     "leaders": [
+      "glacier-wolf-pack"
+     ],
+     "show": "ringed-seal",
+     "deck": {
+      "ringed-seal": 4,
+      "lone-grey-wolf": 2,
+      "snow-ermine": 4,
+      "arctic-tern": 3,
+      "pinecone-sapper": 3,
+      "briarback-hedgehog": 1
+     },
+     "mech": "Lone Wolf, Harden (seals), Frostbite"
+    },
+    "17-3": {
+     "theme": "a line that holds in the frost",
+     "leaders": [
+      "snowshoe-hare"
+     ],
+     "show": "ringed-seal",
+     "deck": {
+      "polar-bear": 2,
+      "pinecone-sapper": 3,
+      "ringed-seal": 3,
+      "beluga": 2,
+      "snow-ermine": 2,
+      "cone-cutter-squirrel": 1
+     },
+     "mech": "Harden and Sturdy (a line that holds), Offspring (the polar bear)"
+    },
+    "17-4": {
+     "theme": "a lynx's ambush in the hail",
+     "leaders": [
+      "taiga-lynx"
+     ],
+     "show": "snow-ermine",
+     "deck": {
+      "arctic-tern": 4,
+      "snow-ermine": 4,
+      "ice-petrel": 4,
+      "pinecone-sapper": 4,
+      "ringed-seal": 3
+     },
+     "mech": "Frostbite (ermines, petrels), Momentum; the lynx's Lone Wolf from reserve"
+    },
+    "17-5": {
+     "theme": "the musk ox bulwark",
+     "leaders": [
+      "glacier-yak"
+     ],
+     "show": "glacier-yak",
+     "deck": {
+      "glacier-yak": 2,
+      "pinecone-sapper": 4,
+      "ringed-seal": 4,
+      "beluga": 2,
+      "elderhorn-monarch": 1,
+      "cataphract-destrier": 1,
+      "snowshoe-hare": 1
+     },
+     "mech": "Harden and Sturdy (the bulwark), On Play Delay (the yak)"
+    },
+    "17-6": {
+     "theme": "the glacier herd",
+     "leaders": [
+      "elderhorn-monarch"
+     ],
+     "show": "elderhorn-monarch",
+     "deck": {
+      "elderhorn-monarch": 4,
+      "polar-bear": 2,
+      "ringed-seal": 4,
+      "arctic-tern": 4,
+      "beluga": 2,
+      "ice-petrel": 3,
+      "warhorse-charger": 1
+     },
+     "mech": "Cleave and Guardian (the herd's stag), Harden"
+    },
+    "17-7": {
+     "theme": "the alpha's den",
+     "leaders": [
+      "alpha-howler"
+     ],
+     "show": "ice-petrel",
+     "deck": {
+      "snow-ermine": 3,
+      "polar-bear": 2,
+      "pinecone-sapper": 4,
+      "ice-petrel": 4,
+      "arctic-tern": 3,
+      "ringed-seal": 3
+     },
+     "mech": "Frostbite, Harden; the Alpha Howler's Cleave from reserve"
+    },
+    "17-8": {
+     "theme": "the Walrus Icebreaker's floe",
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "show": "walrus-icebreaker",
+     "deck": {
+      "walrus-icebreaker": 2,
+      "lone-grey-wolf": 2,
+      "wolfsbane-harrier": 2,
+      "ringed-seal": 4,
+      "beluga": 3,
+      "ice-petrel": 3
+     },
+     "mech": "Pulverise (the Icebreaker), Harden; Frigid x3"
+    }
+   }
+  },
+  "mi": {
+   "note": "Map 23 (untuned): the icy cavern. Enfeeble, Sturdy, Frostbite; swings slip, icicles fall. The Hollow King is the Greenland Shark. Ravenous Wolverine leads the Rime Hall.",
+   "fights": {
+    "17-A-1": {
+     "theme": "a berserker badger's frost tunnel",
+     "leaders": [
+      "badger-berserker"
+     ],
+     "show": "arctic-fox-raider",
+     "deck": {
+      "arctic-fox-raider": 3,
+      "lemming-swarm": 4,
+      "arc-bat": 2,
+      "ur-elk": 2,
+      "snow-ermine": 1,
+      "ringed-seal": 1
+     },
+     "mech": "Enfeeble (the arc bat), Frostbite (the fox), Sturdy (the elk, its reward); Snow Veil"
+    },
+    "17-A-2": {
+     "theme": "lemmings and seals in the glacier's gut",
+     "leaders": [
+      "glacier-yak"
+     ],
+     "show": "ringed-seal",
+     "deck": {
+      "ringed-seal": 4,
+      "lemming-swarm": 4,
+      "badger-berserker": 3,
+      "arc-bat": 2,
+      "cormorant": 1,
+      "giant-clam": 1
+     },
+     "mech": "Swarm and Offspring (lemmings), Harden (seals)"
+    },
+    "17-A-3": {
+     "theme": "the wolverine's rime hall",
+     "leaders": [
+      "ravenous-wolverine"
+     ],
+     "show": "badger-berserker",
+     "deck": {
+      "badger-berserker": 3,
+      "arctic-fox-raider": 3,
+      "arc-bat": 3,
+      "glacier-yak": 3,
+      "snow-ermine": 1,
+      "beluga": 1
+     },
+     "mech": "Enfeeble (arc bats), On Play Delay (the yak)"
+    },
+    "17-A-4": {
+     "theme": "the Hollow King under the ice",
+     "leaders": [
+      "greenland-shark"
+     ],
+     "show": "greenland-shark",
+     "deck": {
+      "greenland-shark": 2,
+      "glacier-yak": 2,
+      "lemming-swarm": 4,
+      "ringed-seal": 3,
+      "moon-jelly": 1,
+      "riptide-eel": 1,
+      "beluga": 1
+     },
+     "mech": "Carrion and Sturdy (the shark king), On Play Delay (the yak)"
+    }
+   }
+  },
+  "m10": {
+   "note": "Map 25 (untuned): the cliff tops. Daunt, Paralysis Powder, Anchor, Bulwark, Fletcher; flyers ride above the rockfall. The Avalanche Colossus is the Wild Yak (card id yeti). Its rewards (owls, ibex, chough, chamois) mostly play in their own fights, so apollos, moths and eagles carry the map; the Swamp Alligator on this list is left out (off theme).",
+   "fights": {
+    "11-1": {
+     "theme": "flyers over the goats' trail",
+     "leaders": [
+      "mountain-goat-climber"
+     ],
+     "show": "apollo-butterfly",
+     "deck": {
+      "apollo-butterfly": 4,
+      "golden-eagle-diver": 4,
+      "pika-hoarder": 1,
+      "kittiwake-flock": 1,
+      "anvil-thrush": 1,
+      "beaver-lumberjack": 1
+     },
+     "mech": "Paralysis Powder (apollos), Daunt (eagles)"
+    },
+    "11-2": {
+     "theme": "the rockcaller's avalanche ridge",
+     "leaders": [
+      "ibex-rockcaller"
+     ],
+     "show": "golden-eagle-diver",
+     "deck": {
+      "eagle-owl-quartermaster": 2,
+      "golden-eagle-diver": 4,
+      "nightshade-moth": 4,
+      "peak-condor": 1,
+      "beaver-lumberjack": 1,
+      "gannet-nestweaver": 1
+     },
+     "mech": "Fletcher (the quartermaster, its reward), Daunt; flyers above the rockfall"
+    },
+    "11-3": {
+     "theme": "moths and a leopard on the herd's cliffside",
+     "leaders": [
+      "chamois-leaper"
+     ],
+     "show": "nightshade-moth",
+     "deck": {
+      "eagle-owl-quartermaster": 2,
+      "caldera-snow-leopard": 2,
+      "nightshade-moth": 3,
+      "apollo-butterfly": 3,
+      "pika-hoarder": 1,
+      "anvil-thrush": 1
+     },
+     "mech": "Paralysis Powder and Backstab (moths), Ambush (the snow leopard)"
+    },
+    "11-4": {
+     "theme": "moths and owls at the ridge fork",
+     "leaders": [
+      "great-horned-owl"
+     ],
+     "show": "nightshade-moth",
+     "deck": {
+      "nightshade-moth": 3,
+      "eagle-owl-quartermaster": 2,
+      "caldera-snow-leopard": 2,
+      "apollo-butterfly": 3,
+      "gannet-nestweaver": 1,
+      "peak-condor": 1
+     },
+     "mech": "Paralysis Powder and Backstab (moths), Fletcher"
+    },
+    "11-5": {
+     "theme": "eagles hold the west ledge",
+     "leaders": [
+      "golden-eagle-diver"
+     ],
+     "show": "golden-eagle-diver",
+     "deck": {
+      "golden-eagle-diver": 4,
+      "ibex-rockcaller": 2,
+      "apollo-butterfly": 4,
+      "nightshade-moth": 3,
+      "anvil-thrush": 1,
+      "gannet-nestweaver": 1,
+      "peak-condor": 1
+     },
+     "mech": "Daunt (eagles, the ibex), Paralysis Powder"
+    },
+    "11-6": {
+     "theme": "chamois and a snow leopard on the east ledge",
+     "leaders": [
+      "chamois-leaper"
+     ],
+     "show": "chamois-leaper",
+     "deck": {
+      "chamois-leaper": 2,
+      "caldera-snow-leopard": 2,
+      "nightshade-moth": 4,
+      "golden-eagle-diver": 4,
+      "peak-condor": 1,
+      "kittiwake-flock": 1
+     },
+     "mech": "Anchor and Pounce (chamois), Ambush (snow leopard), Daunt, Paralysis Powder"
+    },
+    "11-7": {
+     "theme": "the eyrie's wardens",
+     "leaders": [
+      "eyrie-warden"
+     ],
+     "show": "eyrie-warden",
+     "deck": {
+      "eyrie-warden": 4,
+      "apollo-butterfly": 3,
+      "nightshade-moth": 3,
+      "caldera-snow-leopard": 2,
+      "beaver-lumberjack": 1,
+      "gannet-nestweaver": 1,
+      "anvil-thrush": 1
+     },
+     "mech": "Bulwark (the wardens raise Log Walls), Paralysis Powder, Ambush (the snow leopard)"
+    },
+    "11-8": {
+     "theme": "a snow leopard prowls the summit approach",
+     "leaders": [
+      "caldera-snow-leopard"
+     ],
+     "show": "caldera-snow-leopard",
+     "deck": {
+      "caldera-snow-leopard": 2,
+      "golden-eagle-diver": 3,
+      "nightshade-moth": 3,
+      "apollo-butterfly": 3,
+      "gannet-nestweaver": 1,
+      "kittiwake-flock": 1,
+      "pika-hoarder": 1
+     },
+     "mech": "Ambush and Pounce (the leopard), Paralysis Powder"
+    },
+    "11-9": {
+     "theme": "the condor sovereign's court",
+     "leaders": [
+      "peak-condor"
+     ],
+     "show": "peak-condor",
+     "deck": {
+      "peak-condor": 3,
+      "chamois-leaper": 3,
+      "eagle-owl-quartermaster": 3,
+      "golden-eagle-diver": 4,
+      "apollo-butterfly": 3,
+      "nightshade-moth": 3
+     },
+     "mech": "Fletcher and Arrow (condors), Daunt"
+    },
+    "11-10": {
+     "theme": "the Avalanche Colossus: a wild yak comes down the slope",
+     "leaders": [
+      "yeti"
+     ],
+     "show": "yeti",
+     "deck": {
+      "yeti": 2,
+      "great-horned-owl": 3,
+      "ibex-rockcaller": 2,
+      "red-billed-chough": 3,
+      "golden-eagle-diver": 3,
+      "caldera-snow-leopard": 2,
+      "anvil-thrush": 1
+     },
+     "mech": "Daunt and Bulwark (the Wild Yak), Herbalist (choughs), On Ready strike (the owl), Daunt (eagles); Landslide 40%"
+    }
+   }
+  },
+  "mv": {
+   "note": "Map 26 (untuned): the old roost. Crack, Frenzy, Bulwark. The Roost Mother is the Stonedrop Vulture (was a wolverine). Each reward (snow leopard, owl, wolverine) plays in its own fight. Cliff Ledge's Sky Ambush cannot stay on inside K14 (too few flyers on the list).",
+   "fights": {
+    "11-A-1": {
+     "theme": "a snow leopard on the eagles' ledge",
+     "leaders": [
+      "golden-eagle-diver"
+     ],
+     "show": "eyrie-warden",
+     "deck": {
+      "snow-leopard": 2,
+      "eyrie-warden": 4,
+      "alpine-marmot": 4,
+      "gangrenous-leech": 3,
+      "anvil-thrush": 1,
+      "apollo-butterfly": 1
+     },
+     "mech": "Crack and Ambush (the snow leopard), Bulwark, Shield on arrival (marmots)"
+    },
+    "11-A-2": {
+     "theme": "owls and leeches in the feather drifts",
+     "leaders": [
+      "eagle-owl-quartermaster"
+     ],
+     "show": "owl-fletcher",
+     "deck": {
+      "owl-fletcher": 3,
+      "chipmunk-hoarder": 4,
+      "gangrenous-leech": 4,
+      "gale-swift": 1,
+      "peak-condor": 1,
+      "apollo-butterfly": 1
+     },
+     "mech": "Fletcher and Dogfighter (the owl, its reward), Venomous and Parasite (leeches)"
+    },
+    "11-A-3": {
+     "theme": "wardens and marmots hold the high roost",
+     "leaders": [
+      "owl-fletcher"
+     ],
+     "show": "eyrie-warden",
+     "deck": {
+      "alpine-marmot": 4,
+      "eyrie-warden": 4,
+      "gangrenous-leech": 3,
+      "ibex-rockcaller": 1,
+      "anvil-thrush": 1,
+      "apollo-butterfly": 1
+     },
+     "mech": "Bulwark (wardens), Shield on arrival (marmots), Daunt (the ibex)"
+    },
+    "11-A-4": {
+     "theme": "the Roost Mother above the storm",
+     "leaders": [
+      "stonedrop-vulture"
+     ],
+     "show": "stonedrop-vulture",
+     "deck": {
+      "stonedrop-vulture": 4,
+      "frostbitten-wolverine": 2,
+      "eyrie-warden": 4,
+      "chipmunk-hoarder": 4,
+      "anvil-thrush": 1,
+      "apollo-butterfly": 1
+     },
+     "mech": "Crack and Arrow (the Roost Mother), Frenzy (the wolverine), Bulwark"
+    }
+   }
+  },
+  "m21": {
+   "note": "Map 27 (untuned): above the clouds. Anchor, Herbalist, Swift; Quiet Contemplation stops doubles. The Cathedral Eagle (Legendary, on no list) leads its own fight from reserve, so its copies take no level step. Bar-headed Goose and Owl Sentinel lead where the names ask.",
+   "fights": {
+    "21-1": {
+     "theme": "goats and salamanders on the thaw path",
+     "leaders": [
+      "fumarole-ibex"
+     ],
+     "show": "mountain-goat-climber",
+     "deck": {
+      "mountain-goat-climber": 4,
+      "alpine-salamander": 4,
+      "glacier-yak": 4,
+      "pearl-mussel-anchorer": 2,
+      "pika-hoarder": 1,
+      "alpine-marmot": 1
+     },
+     "mech": "Anchor and Herbalist (goats, the mussel, its reward), Offspring (salamanders)"
+    },
+    "21-2": {
+     "theme": "archerfish at the tarn shore",
+     "leaders": [
+      "bar-headed-goose-leader"
+     ],
+     "show": "archerfish",
+     "deck": {
+      "archerfish": 4,
+      "mountain-goat-climber": 4,
+      "glacier-yak": 4,
+      "alpine-swift": 4,
+      "alpine-salamander": 3
+     },
+     "mech": "Arrow and Dogfighter (archerfish, swifts), Anchor"
+    },
+    "21-3": {
+     "theme": "swifts and geese on the cloud ledge",
+     "leaders": [
+      "glacier-yak"
+     ],
+     "show": "alpine-swift",
+     "deck": {
+      "alpine-swift": 4,
+      "bar-headed-goose-leader": 4,
+      "fumarole-ibex": 3,
+      "alpine-salamander": 3,
+      "apollo-butterfly": 1,
+      "eyrie-warden": 1
+     },
+     "mech": "Swift and Dogfighter, On Play Rend (the ibex)"
+    },
+    "21-4": {
+     "theme": "the yak ploughs the avalanche's wake",
+     "leaders": [
+      "glacier-yak"
+     ],
+     "show": "glacier-yak",
+     "deck": {
+      "glacier-yak": 3,
+      "archerfish": 4,
+      "alpine-salamander": 4,
+      "bar-headed-goose-leader": 4,
+      "marsh-mallow-hare": 1,
+      "alpine-swift": 4
+     },
+     "mech": "On Play Delay (the yak), Arrow and Dogfighter"
+    },
+    "21-5": {
+     "theme": "a parliament of snow owls",
+     "leaders": [
+      "owl-sentinel"
+     ],
+     "show": "owl-sentinel",
+     "deck": {
+      "owl-sentinel": 3,
+      "alpine-swift": 3,
+      "bar-headed-goose-leader": 3,
+      "mountain-goat-climber": 3,
+      "alpine-marmot": 1,
+      "peak-condor": 1,
+      "newt-doctor": 1
+     },
+     "mech": "Ambush and Keen Sense (owls); Quiet: no doubles"
+    },
+    "21-6": {
+     "theme": "the Cathedral Eagle's still air",
+     "leaders": [
+      "cathedral-eagle"
+     ],
+     "show": "strangler-fig-sapling",
+     "deck": {
+      "strangler-fig-sapling": 4,
+      "alpine-swift": 4,
+      "bar-headed-goose-leader": 4,
+      "fumarole-ibex": 3,
+      "archerfish": 3,
+      "stonedrop-vulture": 1
+     },
+     "mech": "Strangle (the fig, its reward), Dogfighter; the Cathedral Eagle's Worship from reserve; plain stats win in the Quiet"
+    }
+   }
+  },
+  "m22": {
+   "note": "Map 28 (untuned): frost meets fire. Frenzy, Frostbite, fire-resistant units in the spouts. The Rimeheart Mammoth is the Permafrost Mammoth (a Caldera pack card on no list), so it leads from reserve; its rewards (tardigrades, wolverine, macaque) play beside it. Gorge Wyrm leads the Steam Vents, Lava Lizard the geysers.",
+   "fights": {
+    "22-1": {
+     "theme": "frost birds over the switchbacks",
+     "leaders": [
+      "scree-goat"
+     ],
+     "show": "ice-petrel",
+     "deck": {
+      "ashwing-ptarmigan": 2,
+      "ice-petrel": 3,
+      "cinder-stoker": 3,
+      "cinder-gecko": 2,
+      "dust-hyena": 1,
+      "glacier-yak": 1
+     },
+     "mech": "Frostbite (ptarmigan, petrels), Regeneration (geckos)"
+    },
+    "22-2": {
+     "theme": "fire-born in the steam vents",
+     "leaders": [
+      "gorge-wyrm"
+     ],
+     "show": "cinder-gecko",
+     "deck": {
+      "cinder-gecko": 4,
+      "cinder-stoker": 4,
+      "spitfire-sawfly-grubs": 4,
+      "grave-grin-hyena": 3,
+      "glacier-wolf-pack": 3
+     },
+     "mech": "Thorns (grubs), Hunter (the hyena); fire-resistant units ignore the spouts"
+    },
+    "22-3": {
+     "theme": "wolves on the frozen lava flow",
+     "leaders": [
+      "ur-elk"
+     ],
+     "show": "glacier-wolf-pack",
+     "deck": {
+      "glacier-wolf-pack": 4,
+      "scree-goat": 4,
+      "ice-petrel": 3,
+      "ashwing-ptarmigan": 2,
+      "slow-worm": 1,
+      "grave-grin-hyena": 2
+     },
+     "mech": "Bleed and Embrittle (glacier wolves), Landslide (the goat)"
+    },
+    "22-4": {
+     "theme": "a berserker and goats on the hailstone ridge",
+     "leaders": [
+      "caldera-snow-leopard"
+     ],
+     "show": "badger-berserker",
+     "deck": {
+      "ashwing-ptarmigan": 3,
+      "badger-berserker": 3,
+      "scree-goat": 4,
+      "ice-petrel": 4,
+      "cinder-gecko": 3,
+      "glacier-wolf-pack": 3
+     },
+     "mech": "Landslide (goats), Frostbite, the berserker grows when hit"
+    },
+    "22-5": {
+     "theme": "fire-born in the geyser field",
+     "leaders": [
+      "lava-lizard"
+     ],
+     "show": "ember-jackal",
+     "deck": {
+      "cinder-gecko": 4,
+      "cinder-stoker": 4,
+      "spitfire-sawfly-grubs": 3,
+      "ember-jackal": 3,
+      "rot-swollen-carcass": 1
+     },
+     "mech": "Frenzy (the jackal, its reward), Regeneration (geckos); Ember Born"
+    },
+    "22-6": {
+     "theme": "the snow leopard on the ashfall cornice",
+     "leaders": [
+      "caldera-snow-leopard"
+     ],
+     "show": "caldera-snow-leopard",
+     "deck": {
+      "caldera-snow-leopard": 2,
+      "ashwing-ptarmigan": 3,
+      "glacier-wolf-pack": 3,
+      "cinder-stoker": 3,
+      "grave-grin-hyena": 3
+     },
+     "mech": "Ambush and Pounce (the leopard), Frostbite"
+    },
+    "22-7": {
+     "theme": "tardigrades hold the steam wall",
+     "leaders": [
+      "tardigrade"
+     ],
+     "show": "tardigrade",
+     "deck": {
+      "tardigrade": 2,
+      "spitfire-sawfly-grubs": 3,
+      "cinder-gecko": 3,
+      "glacier-wolf-pack": 3,
+      "grave-grin-hyena": 3,
+      "scree-goat": 3
+     },
+     "mech": "Sturdy (the tardigrades hold the wall), Thorns, Hunter"
+    },
+    "22-8": {
+     "theme": "the Rimeheart Mammoth's march",
+     "leaders": [
+      "permafrost-mammoth"
+     ],
+     "show": "tardigrade",
+     "deck": {
+      "tardigrade": 2,
+      "ravenous-wolverine": 2,
+      "bramblewood-macaque": 2,
+      "glacier-wolf-pack": 3,
+      "ashwing-ptarmigan": 3,
+      "ice-petrel": 3,
+      "badger-berserker": 2,
+      "glacier-yak": 1
+     },
+     "mech": "Sturdy (tardigrades), Snipe and Siege (macaques), Frostbite; the mammoth's Cleave from reserve; Frigid x2"
+    }
+   }
+  },
+  "m3": {
+   "note": "Map 29 (untuned): scorched high ground. Crack (quills), Daunt, Recoil. The Frost Yeti King is the Wild Yak (card id yeti; the Yeti Chieftain is on no list). Badger Berserker, Quillguard and Secretary Bird lead where the names ask.",
+   "fights": {
+    "19-1": {
+     "theme": "a berserker's warband",
+     "leaders": [
+      "badger-berserker"
+     ],
+     "show": "basalt-boar",
+     "deck": {
+      "basalt-boar": 3,
+      "cinder-hornet": 3,
+      "woodpecker-finch": 3,
+      "obsidian-scorpion": 2,
+      "armadillo-guard": 1,
+      "dune-jackal": 1
+     },
+     "mech": "Daunt and Swarm (hornets), Recoil (boars), Delivery (finches)"
+    },
+    "19-2": {
+     "theme": "quillbacks line the ash",
+     "leaders": [
+      "quillguard"
+     ],
+     "show": "quillback-elder",
+     "deck": {
+      "quillback-elder": 4,
+      "woodpecker-finch": 4,
+      "cinder-hornet": 3,
+      "basalt-boar": 3,
+      "horned-lizard": 1,
+      "pinecone-sapper": 1
+     },
+     "mech": "Crack and Arrow (quills), Daunt"
+    },
+    "19-3": {
+     "theme": "the porcupine bastion",
+     "leaders": [
+      "quillback-elder"
+     ],
+     "show": "quillback-elder",
+     "deck": {
+      "quillback-elder": 3,
+      "basalt-boar": 3,
+      "obsidian-scorpion": 3,
+      "armadillo-guard": 1,
+      "pinecone-sapper": 1,
+      "elderhorn-monarch": 1,
+      "woodpecker-finch": 2
+     },
+     "mech": "Crack and Arrow, Armor (boars)"
+    },
+    "19-4": {
+     "theme": "a secretary bird marks its prey from the ash",
+     "leaders": [
+      "secretary-bird-stomper"
+     ],
+     "show": "secretary-bird-stomper",
+     "deck": {
+      "secretary-bird-stomper": 2,
+      "woodpecker-finch": 4,
+      "cinder-hornet": 4,
+      "caustic-scorpion": 1,
+      "caldera-snow-leopard": 1,
+      "dune-jackal": 1,
+      "basalt-boar": 2
+     },
+     "mech": "Encore (the stomper), Daunt"
+    },
+    "19-5": {
+     "theme": "finches keep the sky-scraper's watch",
+     "leaders": [
+      "woodpecker-finch"
+     ],
+     "show": "woodpecker-finch",
+     "deck": {
+      "woodpecker-finch": 4,
+      "obsidian-scorpion": 3,
+      "basalt-boar": 4,
+      "cinder-hornet": 4,
+      "quillback-elder": 3,
+      "horned-lizard": 1,
+      "pinecone-sapper": 1
+     },
+     "mech": "Delivery (finches), Venomous and Armor (scorpions)"
+    },
+    "19-6": {
+     "theme": "the wild yak king sweats in the heat",
+     "leaders": [
+      "yeti"
+     ],
+     "show": "yeti",
+     "deck": {
+      "yeti": 2,
+      "anvilwhisker-otter": 3,
+      "quillback-elder": 4,
+      "cinder-hornet": 4,
+      "obsidian-scorpion": 3,
+      "elderhorn-monarch": 1,
+      "caldera-snow-leopard": 1
+     },
+     "mech": "Daunt and Bulwark (the yak king), Crack, Armourer at Level 4 (the otter, its reward)"
+    },
+    "m3-c1": {
+     "theme": "boars and otters at the crossing",
+     "leaders": [
+      "basalt-boar"
+     ],
+     "show": "grindstone-boar",
+     "deck": {
+      "grindstone-boar": 3,
+      "woodpecker-finch": 3,
+      "obsidian-scorpion": 2,
+      "pinecone-sapper": 1,
+      "armadillo-guard": 1
+     },
+     "mech": "Crack 4 (the grindstone boar, its reward), Delivery"
+    }
+   }
+  },
+  "m9": {
+   "note": "Map 30 (untuned): the foundry. Arrow (fireflies), Swift, heat-proof lizards in the lava. The Phoenix Ember King is the Phoenix Fledgling (on no list), so it leads from reserve beside the Kamchatka Bear, its reward. Cinder Hornet, Fire Salamander, Ember Jackal, Basalt Boar and Magma Titan lead where the names ask; the Pyroclast Wyrm leads its lair from reserve.",
+   "fights": {
+    "19-A-1": {
+     "theme": "fireflies and centipedes swarm the cinders",
+     "leaders": [
+      "cinder-hornet"
+     ],
+     "show": "firefly-swarm",
+     "deck": {
+      "land-iguana": 2,
+      "firefly-swarm": 4,
+      "ember-centipede": 4,
+      "lava-lizard": 3,
+      "cinder-gecko": 1
+     },
+     "mech": "Arrow (fireflies), Swift and Venomous (centipedes), Dry and Guardian (the iguana, its reward)"
+    },
+    "19-A-2": {
+     "theme": "lizards bask in the salamander vents",
+     "leaders": [
+      "fire-salamander"
+     ],
+     "show": "lava-lizard",
+     "deck": {
+      "lava-lizard": 4,
+      "stalactite-golem": 3,
+      "honey-badger-fury": 3,
+      "pumice-beetle": 2,
+      "anvilwhisker-otter": 1,
+      "obsidian-scorpion": 1
+     },
+     "mech": "heat-proof lava lizards ignore the spouts, Armor, Immunity"
+    },
+    "19-A-3": {
+     "theme": "runners on the slag",
+     "leaders": [
+      "ember-jackal"
+     ],
+     "show": "ember-centipede",
+     "deck": {
+      "ember-centipede": 4,
+      "lava-lizard": 4,
+      "honey-badger-fury": 4,
+      "cinder-gecko": 1,
+      "cinder-hornet": 1,
+      "obsidian-scorpion": 1
+     },
+     "mech": "Swift runners (centipedes, lizards), Pounce; Ember Born"
+    },
+    "19-A-4": {
+     "theme": "badgers skitter between the vents",
+     "leaders": [
+      "obsidian-scorpion"
+     ],
+     "show": "honey-badger-fury",
+     "deck": {
+      "honey-badger-fury": 3,
+      "pumice-beetle": 3,
+      "stalactite-golem": 2,
+      "ember-centipede": 2,
+      "stoat-cutthroat": 1,
+      "anvilwhisker-otter": 1
+     },
+     "mech": "Pounce and Immunity (honey badgers)"
+    },
+    "19-A-5": {
+     "theme": "a line of crustaceans under the ashfall",
+     "leaders": [
+      "peak-condor"
+     ],
+     "show": "stalactite-golem",
+     "deck": {
+      "stalactite-golem": 3,
+      "firefly-swarm": 3,
+      "lava-lizard": 3,
+      "anvilwhisker-otter": 1,
+      "cinder-gecko": 1,
+      "cinder-hornet": 1
+     },
+     "mech": "Guardian and Armor (stalactite pill bugs), Arrow"
+    },
+    "19-A-6": {
+     "theme": "lizards at the furnace mouth",
+     "leaders": [
+      "land-iguana"
+     ],
+     "show": "lava-lizard",
+     "deck": {
+      "lava-lizard": 4,
+      "honey-badger-fury": 2,
+      "pumice-beetle": 2,
+      "cinder-gecko": 1,
+      "anvilwhisker-otter": 1,
+      "stoat-cutthroat": 1
+     },
+     "mech": "heat-proof lava lizards, Pounce and Immunity"
+    },
+    "19-A-7": {
+     "theme": "basalt boars lead the vanguard",
+     "leaders": [
+      "basalt-boar"
+     ],
+     "show": "basalt-boar",
+     "deck": {
+      "basalt-boar": 3,
+      "stalactite-golem": 3,
+      "pumice-beetle": 3,
+      "honey-badger-fury": 3,
+      "ember-centipede": 2,
+      "stoat-cutthroat": 1,
+      "obsidian-scorpion": 1
+     },
+     "mech": "Armor and Recoil (boars), Guardian"
+    },
+    "19-A-8": {
+     "theme": "in the cape buffalo's shadow",
+     "leaders": [
+      "magma-titan"
+     ],
+     "show": "magma-titan",
+     "deck": {
+      "magma-titan": 2,
+      "lava-lizard": 3,
+      "stalactite-golem": 3,
+      "firefly-swarm": 3,
+      "ember-centipede": 2,
+      "peak-condor": 1
+     },
+     "mech": "Exploit (the buffalo), Arrow"
+    },
+    "19-A-9": {
+     "theme": "the pyroclast wyrm's lair",
+     "leaders": [
+      "pyroclast-wyrm"
+     ],
+     "show": "honey-badger-fury",
+     "deck": {
+      "honey-badger-fury": 4,
+      "pumice-beetle": 3,
+      "stalactite-golem": 3,
+      "ember-centipede": 2,
+      "anvilwhisker-otter": 1,
+      "stoat-cutthroat": 1
+     },
+     "mech": "Pounce and Immunity (honey badgers), Armor; the wyrm's Arrow and Pierce from reserve"
+    },
+    "19-A-10": {
+     "theme": "the Phoenix Ember King rises from the forge",
+     "leaders": [
+      "phoenix-fledgling"
+     ],
+     "show": "kamchatka-bear",
+     "deck": {
+      "kamchatka-bear": 2,
+      "firefly-swarm": 3,
+      "lava-lizard": 3,
+      "stalactite-golem": 2,
+      "ember-centipede": 2,
+      "cinder-hornet": 1
+     },
+     "mech": "Pounce (the bear, its reward), Arrow; the Phoenix's Renewal from reserve; Scorching III"
+    }
+   }
+  },
+  "me": {
+   "note": "Map 31 (untuned): the crater's dead. Twin Strike, Carrion, Exploit. The Ash Condor Roost is the Ash-cloud Condor. The Ossuary Lammergeier (the bone-breaker) leads the ossuary, the Ventplume Tube Worm (its reward) the Heart of the Mountain; the Pall Wraith and Obsidian Lich (on no list) lead their fights from reserve.",
+   "fights": {
+    "20-A-1": {
+     "theme": "bone-pickers in the ash ossuary",
+     "leaders": [
+      "ossuary-lammergeier"
+     ],
+     "show": "nene-goose",
+     "deck": {
+      "thunder-lizard": 1,
+      "berserker-boar": 3,
+      "deep-cave-troll": 3,
+      "nene-goose": 3,
+      "honey-badger-fury": 1
+     },
+     "mech": "Twin Strike (boars), Mighty and Siege (the cave bear), Electricity (the thunder lizard, its reward)"
+    },
+    "20-A-2": {
+     "theme": "a wraith haunts the vents",
+     "leaders": [
+      "pall-wraith"
+     ],
+     "show": "carrion-beetle",
+     "deck": {
+      "carrion-beetle": 3,
+      "nene-goose": 3,
+      "deep-cave-troll": 3,
+      "berserker-boar": 2,
+      "stalactite-golem": 1
+     },
+     "mech": "Carrion (beetles feed on the dead), Twin Strike; the wraith's Darkness from reserve"
+    },
+    "20-A-3": {
+     "theme": "the obsidian lich's kiln",
+     "leaders": [
+      "obsidian-lich"
+     ],
+     "show": "magma-titan",
+     "deck": {
+      "magma-titan": 3,
+      "berserker-boar": 3,
+      "deep-cave-troll": 3,
+      "obsidian-scorpion": 1,
+      "honey-badger-fury": 1
+     },
+     "mech": "Exploit (the cape buffalo), Twin Strike; the lich's Armor and Regeneration from reserve"
+    },
+    "20-A-4": {
+     "theme": "tube worms at the mountain's heart",
+     "leaders": [
+      "giant-tube-worm"
+     ],
+     "show": "giant-tube-worm",
+     "deck": {
+      "magma-titan": 2,
+      "giant-tube-worm": 2,
+      "honey-badger-fury": 1,
+      "obsidian-scorpion": 1,
+      "berserker-boar": 2,
+      "nene-goose": 2
+     },
+     "mech": "Dry (the vent tube worms, its reward), Exploit (the cape buffalo), Twin Strike; the mountain's eruptions"
+    },
+    "20-A-5": {
+     "theme": "berserker boars charge through the ash",
+     "leaders": [
+      "berserker-boar"
+     ],
+     "show": "berserker-boar",
+     "deck": {
+      "berserker-boar": 4,
+      "deep-cave-troll": 4,
+      "nene-goose": 4,
+      "magma-titan": 2,
+      "stalactite-golem": 1,
+      "obsidian-scorpion": 1
+     },
+     "mech": "Twin Strike and Recoil (boars), Mighty (the cave bear)"
+    },
+    "20-A-6": {
+     "theme": "crustaceans and tube worms around the vents",
+     "leaders": [
+      "stalactite-golem"
+     ],
+     "show": "stalactite-golem",
+     "deck": {
+      "stalactite-golem": 2,
+      "nene-goose": 2,
+      "magma-titan": 2,
+      "deep-cave-troll": 2,
+      "basalt-boar": 1,
+      "honey-badger-fury": 1
+     },
+     "mech": "Armor and Guardian (the vent crabs), Exploit, Mighty"
+    },
+    "20-A-7": {
+     "theme": "the ash condors' roost",
+     "leaders": [
+      "ash-cloud-condor"
+     ],
+     "show": "ash-cloud-condor",
+     "deck": {
+      "ash-cloud-condor": 3,
+      "deep-cave-troll": 4,
+      "berserker-boar": 4,
+      "magma-titan": 3,
+      "stalactite-golem": 1,
+      "obsidian-scorpion": 1
+     },
+     "mech": "On Play Stun (the condor), Twin Strike"
+    }
+   }
+  },
+  "m11": {
+   "note": "Map 32 (untuned): the broken crown. Siege, Mighty, Bulwark, Daunt. The Cave Warlord leads his own fight (the map's boss); the Ancient Sloth Titan is the second boss. Silverback Brawler, Grizzly Vanguard, Caldera Snow Leopard, Pall Wraith and Constrictor Coil lead where the names ask.",
+   "fights": {
+    "20-1": {
+     "theme": "a silverback watches the windy pass",
+     "leaders": [
+      "silverback-brawler"
+     ],
+     "show": "pack-mule",
+     "deck": {
+      "pack-mule": 4,
+      "rockslide-ram": 3,
+      "mountain-hare": 4,
+      "deep-cave-troll": 3,
+      "fumarole-ibex": 1,
+      "pumice-beetle": 1
+     },
+     "mech": "Anchor and Delivery (mules hold in the wind), the ram's charge"
+    },
+    "20-2": {
+     "theme": "cave bears and boars on the burning frontier",
+     "leaders": [
+      "grizzly-vanguard"
+     ],
+     "show": "deep-cave-troll",
+     "deck": {
+      "deep-cave-troll": 4,
+      "basalt-boar": 4,
+      "ash-cloud-condor": 3,
+      "rockslide-ram": 4,
+      "obsidian-scorpion": 1,
+      "stalactite-golem": 1
+     },
+     "mech": "Mighty and Siege (cave bears), On Play Stun (condors)"
+    },
+    "20-3": {
+     "theme": "a leopard on the ash-moths' ledge",
+     "leaders": [
+      "caldera-snow-leopard"
+     ],
+     "show": "ash-moth",
+     "deck": {
+      "ash-moth": 3,
+      "mountain-hare": 3,
+      "magma-salamander": 2,
+      "rockslide-ram": 4,
+      "obsidian-scorpion": 1,
+      "fumarole-ibex": 1
+     },
+     "mech": "Poison Powder and Illuminate (the moths, its reward), Arrow (the marine iguana), Frostbite (hares)"
+    },
+    "20-4": {
+     "theme": "mules and cave bears climb the shrine steps",
+     "leaders": [
+      "pall-wraith"
+     ],
+     "show": "pack-mule",
+     "deck": {
+      "basalt-boar": 4,
+      "deep-cave-troll": 4,
+      "mountain-hare": 4,
+      "pack-mule": 4,
+      "rockslide-ram": 4
+     },
+     "mech": "Anchor and Delivery (mules), Mighty (cave bears)"
+    },
+    "20-5": {
+     "theme": "cave bears guard the warlord",
+     "leaders": [
+      "deep-cave-troll"
+     ],
+     "show": "deep-cave-troll",
+     "deck": {
+      "deep-cave-troll": 4,
+      "basalt-boar": 4,
+      "pack-mule": 4,
+      "obsidian-scorpion": 1,
+      "sand-widow": 1,
+      "quillback-elder": 1,
+      "stalactite-golem": 1
+     },
+     "mech": "Mighty and Siege (cave bears), Armor"
+    },
+    "20-6": {
+     "theme": "the constrictor sovereign's coils",
+     "leaders": [
+      "constrictor-coil"
+     ],
+     "show": "constrictor-coil",
+     "deck": {
+      "constrictor-coil": 4,
+      "mountain-hare": 4,
+      "rockslide-ram": 4,
+      "magma-salamander": 2,
+      "basalt-boar": 4,
+      "crocodile-ambusher": 1
+     },
+     "mech": "Constrict (the sovereign), Arrow (the marine iguana)"
+    },
+    "20-7": {
+     "theme": "the mountain's ram, its blessed avatar",
+     "leaders": [
+      "rockslide-ram"
+     ],
+     "show": "rockslide-ram",
+     "deck": {
+      "rockslide-ram": 2,
+      "vampire-roost": 2,
+      "fire-chaser-beetle": 3,
+      "pack-mule": 2,
+      "magma-salamander": 2,
+      "barrow-leech-bat": 1,
+      "fumarole-ibex": 1
+     },
+     "mech": "the Ram's charge (stronger each attack), Scavenge (the beetle, its reward), On Death spawn"
+    },
+    "20-8": {
+     "theme": "the gilded roadwarden rides",
+     "leaders": [
+      "cataphract-destrier"
+     ],
+     "show": "cataphract-destrier",
+     "deck": {
+      "cataphract-destrier": 2,
+      "basalt-boar": 4,
+      "deep-cave-troll": 4,
+      "vampire-roost": 3,
+      "obsidian-scorpion": 1,
+      "stalactite-golem": 1,
+      "quillback-elder": 1
+     },
+     "mech": "Pounce and Cleave (the Roadwarden), Armor"
+    },
+    "20-9": {
+     "theme": "the Ancient Sloth Titan stirs",
+     "leaders": [
+      "ancient-sloth-titan"
+     ],
+     "show": "ancient-sloth-titan",
+     "deck": {
+      "ancient-sloth-titan": 3,
+      "magma-salamander": 2,
+      "mountain-hare": 4,
+      "pack-mule": 4,
+      "rockslide-ram": 4,
+      "crocodile-ambusher": 1,
+      "nightshade-moth": 1
+     },
+     "mech": "Bulwark (the titan's Log Walls), Arrow"
+    },
+    "20-10": {
+     "theme": "the Cave Warlord's hall",
+     "leaders": [
+      "cave-warlord"
+     ],
+     "show": "cave-warlord",
+     "deck": {
+      "cave-warlord": 2,
+      "ancient-sloth-titan": 2,
+      "ossuary-lammergeier": 1,
+      "basalt-boar": 4,
+      "magma-salamander": 2,
+      "sand-widow": 1,
+      "mountain-hare": 2
+     },
+     "mech": "Daunt (the Warlord), Bulwark (the sloth titan), Arrow (marine iguanas)"
+    }
+   }
+  },
+  "m4": {
+   "note": "Map 33 (untuned): the dark caves. Purblind, Ambush, Leech; Keen Sense sees in the dark. The Stalactite Warden is the Stalactite Golem. The Echo Matriarch (natural leader), Glow-worm, Cinder Gecko, Echo Screecher, Sulfur Cinder Moth, Glowworm Cluster and Vampire Bat lead where the names ask.",
+   "fights": {
+    "8-1": {
+     "theme": "a flurry from the roost",
+     "leaders": [
+      "echo-matriarch"
+     ],
+     "show": "cave-flitter",
+     "deck": {
+      "cave-flitter": 4,
+      "gallery-orb-weaver": 4,
+      "cave-olm": 4,
+      "star-nosed-mole": 2,
+      "corpse-flower-beetle": 1,
+      "hawthorn-shieldbug": 1
+     },
+     "mech": "Leech (flitters), Keen Sense in the Dark"
+    },
+    "8-2": {
+     "theme": "moles under the glowworms",
+     "leaders": [
+      "glow-worm"
+     ],
+     "show": "star-nosed-mole",
+     "deck": {
+      "star-nosed-mole": 4,
+      "cave-olm": 3,
+      "ghost-crayfish": 4,
+      "gallery-orb-weaver": 2,
+      "cave-flitter": 2,
+      "corpse-flower-beetle": 1
+     },
+     "mech": "Ambush and Keen Sense (star-nosed moles)"
+    },
+    "8-3": {
+     "theme": "webs by the cinder vents",
+     "leaders": [
+      "cinder-gecko"
+     ],
+     "show": "gallery-orb-weaver",
+     "deck": {
+      "gallery-orb-weaver": 4,
+      "cave-flitter": 2,
+      "ghost-crayfish": 3,
+      "star-nosed-mole": 3,
+      "hawthorn-shieldbug": 1,
+      "corpse-flower-beetle": 1
+     },
+     "mech": "Web (orb weavers), Leech (flitters), Purblind moles"
+    },
+    "8-4": {
+     "theme": "echoes in the dark chamber",
+     "leaders": [
+      "echo-screecher"
+     ],
+     "show": "cave-flitter",
+     "deck": {
+      "cave-flitter": 3,
+      "cave-olm": 3,
+      "star-nosed-mole": 3,
+      "glow-worm": 1,
+      "hawthorn-shieldbug": 1,
+      "cinder-gecko": 1
+     },
+     "mech": "Keen Sense (echolocation), Purblind moles"
+    },
+    "8-5": {
+     "theme": "the blind things of the sulfur path",
+     "leaders": [
+      "sulfur-cinder-moth"
+     ],
+     "show": "star-nosed-mole",
+     "deck": {
+      "star-nosed-mole": 4,
+      "cave-olm": 4,
+      "cave-flitter": 4,
+      "gallery-orb-weaver": 3,
+      "glow-worm": 1
+     },
+     "mech": "Blind units swing double (Blind Fury on purblind moles)"
+    },
+    "8-6": {
+     "theme": "orb weavers in the glowworm deep",
+     "leaders": [
+      "glowworm-cluster"
+     ],
+     "show": "cave-olm",
+     "deck": {
+      "cave-olm": 4,
+      "gallery-orb-weaver": 4,
+      "ghost-crayfish": 4,
+      "echo-screecher": 3,
+      "star-nosed-mole": 2,
+      "glow-worm": 1
+     },
+     "mech": "Web (orb weavers), Keen Sense"
+    },
+    "8-7": {
+     "theme": "the vampire bats' roost above",
+     "leaders": [
+      "vampire-bat"
+     ],
+     "show": "vampire-bat",
+     "deck": {
+      "vampire-bat": 2,
+      "giant-cave-huntsman": 3,
+      "cave-olm": 4,
+      "ghost-crayfish": 3,
+      "corpse-flower-beetle": 1,
+      "hawthorn-shieldbug": 1
+     },
+     "mech": "Bleed and Evasive (vampire bats), Pounce (the huntsman)"
+    },
+    "8-8": {
+     "theme": "the Stalactite Warden in the pitch black",
+     "leaders": [
+      "stalactite-golem"
+     ],
+     "show": "stalactite-golem",
+     "deck": {
+      "stalactite-golem": 3,
+      "echo-screecher": 2,
+      "star-nosed-mole": 3,
+      "gallery-orb-weaver": 3,
+      "ghost-crayfish": 2,
+      "hawthorn-shieldbug": 1,
+      "cinder-gecko": 1
+     },
+     "mech": "Armor and Guardian (the Warden), Keen Sense in the Pitch Black"
+    }
+   }
+  },
+  "mn": {
+   "note": "Map 34 (untuned): the shining depths. Ambush, Poison, Stealth; Mirage, slippery crystal, Consternation. The Gem Hoarder is a Dune Packrat (pack rats steal shiny things).",
+   "fights": {
+    "8-A-1": {
+     "theme": "lurkers on the crystal stair",
+     "leaders": [
+      "whip-spider"
+     ],
+     "show": "subterraneaner",
+     "deck": {
+      "fruit-bat": 3,
+      "static-bat": 3,
+      "subterraneaner": 3,
+      "sulfur-cinder-moth": 3,
+      "cave-olm": 1,
+      "stalactite-golem": 1
+     },
+     "mech": "Stealth and Ambush (the subterraneaner), Electricity (static bats)"
+    },
+    "8-A-2": {
+     "theme": "spiders spit across the echo pool",
+     "leaders": [
+      "echo-screecher"
+     ],
+     "show": "spitting-spider",
+     "deck": {
+      "sulfur-cinder-moth": 4,
+      "spitting-spider": 3,
+      "whip-spider": 3,
+      "glimmer-spider": 3,
+      "gallery-orb-weaver": 1,
+      "barrow-leech-bat": 1
+     },
+     "mech": "Arrow and Web (spitting spiders; shots do not slip), Bleed, Illuminate"
+    },
+    "8-A-3": {
+     "theme": "flyers ambush in the shard gallery",
+     "leaders": [
+      "gallery-orb-weaver"
+     ],
+     "show": "static-bat",
+     "deck": {
+      "static-bat": 4,
+      "sulfur-cinder-moth": 4,
+      "echo-screecher": 1,
+      "glimmer-spider": 2,
+      "barrow-leech-bat": 1,
+      "whip-spider": 2
+     },
+     "mech": "Electricity (static bats), Sky Ambush"
+    },
+    "8-A-4": {
+     "theme": "the Gem Hoarder's hoard",
+     "leaders": [
+      "dune-packrat"
+     ],
+     "show": "dune-packrat",
+     "deck": {
+      "dune-packrat": 2,
+      "glowworm-cluster": 2,
+      "subterraneaner": 2,
+      "spitting-spider": 2,
+      "gallery-orb-weaver": 1,
+      "cave-olm": 1,
+      "stalactite-golem": 1
+     },
+     "mech": "Plunder (the Hoarder steals), Illuminate; Consternation shrinks held cards"
+    }
+   }
+  },
+  "mjd": {
+   "note": "Map 36 (untuned): the flooded deep. Poison, Delivery; Keen Sense in the pitch black, the crushing water. The cave animals (blind fish, crickets, centipedes, pseudoscorpions, swiftlets) are its own. The Goliath's Shadow is a Goliath Tentacle (the raid's).",
+   "fights": {
+    "10-B-1": {
+     "theme": "cave things at the last lantern",
+     "leaders": [
+      "glowworm-cluster"
+     ],
+     "show": "cave-cricket",
+     "deck": {
+      "blind-cave-fish": 3,
+      "cave-cricket": 4,
+      "cave-swiftlet": 3,
+      "cave-pseudoscorpion": 3,
+      "horseshoe-crab": 1
+     },
+     "mech": "Keen Sense in the pitch dark, Venomous and Parasite (pseudoscorpions)"
+    },
+    "10-B-2": {
+     "theme": "centipedes in the crushing dark",
+     "leaders": [
+      "old-sturgeon"
+     ],
+     "show": "cave-centipede",
+     "deck": {
+      "cave-centipede": 4,
+      "cave-pseudoscorpion": 3,
+      "orca-vanguard": 3,
+      "cave-swiftlet": 2,
+      "riptide-eel": 1,
+      "pincushion-urchin": 1
+     },
+     "mech": "Venomous and Pounce (centipedes, its reward), Wave"
+    },
+    "10-B-3": {
+     "theme": "a cuttlefish's ink wall",
+     "leaders": [
+      "cuttlefish-illusionist"
+     ],
+     "show": "cuttlefish-illusionist",
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "cave-cricket": 3,
+      "cave-pseudoscorpion": 3,
+      "cave-swiftlet": 3,
+      "coral-current-eel": 1,
+      "electric-ray": 1,
+      "sea-turtle-elder": 1
+     },
+     "mech": "Weaken and Evasive (the ink), Venomous"
+    },
+    "10-B-4": {
+     "theme": "the Goliath's shadow in absolute dark",
+     "leaders": [
+      "goliath-tentacle"
+     ],
+     "show": "goliath-tentacle",
+     "deck": {
+      "goliath-tentacle": 1,
+      "orca-vanguard": 4,
+      "cave-pseudoscorpion": 4,
+      "cave-cricket": 4,
+      "mantis-shrimp": 1,
+      "reef-shark": 1,
+      "crown-of-thorns-star": 1
+     },
+     "mech": "Cleave (the Goliath's tentacle), Venomous and Parasite, Wave"
+    }
+   }
+  },
+  "mg": {
+   "note": "Side map of Map 4 (opens 9): the smugglers' cave. Armor, Plunder (raccoon smugglers), Poison Barbs, Octolash. The Grotto Keeper is the Octopus Tactician; Moon Jelly lights the Glowing Pool. Only the grotto's own list plays here (the Old Shell's hermit crab stays on the beach).",
+   "fights": {
+    "2-B-1": {
+     "theme": "shells and smugglers in the drip tunnel",
+     "leaders": [
+      "pincushion-urchin"
+     ],
+     "show": "limpet-clinger",
+     "deck": {
+      "limpet-clinger": 4,
+      "open-ocean-hermit-crab": 3,
+      "raccoon-nightcrew": 3,
+      "gull-thief": 3
+     },
+     "mech": "Armor shells, Plunder"
+    },
+    "2-B-2": {
+     "theme": "raccoons guard the smugglers' stash",
+     "leaders": [
+      "raccoon-nightcrew"
+     ],
+     "show": "raccoon-nightcrew",
+     "deck": {
+      "raccoon-nightcrew": 4,
+      "gull-thief": 4,
+      "pincushion-urchin": 4,
+      "limpet-clinger": 2,
+      "open-ocean-hermit-crab": 2
+     },
+     "mech": "Plunder and Lumber on attack (the stash)"
+    },
+    "2-B-3": {
+     "theme": "a moon jelly lights the glowing pool",
+     "leaders": [
+      "moon-jelly"
+     ],
+     "show": "moon-jelly",
+     "deck": {
+      "moon-jelly": 2,
+      "pincushion-urchin": 4,
+      "limpet-clinger": 3,
+      "driftwood-crab": 4
+     },
+     "mech": "Poison Barbs, Poison on death (the jelly), Armor (the driftwood crab, its reward)"
+    },
+    "2-B-4": {
+     "theme": "the Grotto Keeper's den",
+     "leaders": [
+      "octopus-tactician"
+     ],
+     "show": "octopus-tactician",
+     "deck": {
+      "octopus-tactician": 3,
+      "pincushion-urchin": 4,
+      "open-ocean-hermit-crab": 3,
+      "limpet-clinger": 2,
+      "raccoon-nightcrew": 2
+     },
+     "mech": "Octolash (the Keeper), Poison Barbs"
+    },
+    "mg-c1": {
+     "theme": "urchins and gulls at the bubble beast's pool",
+     "leaders": [
+      "octopus-tactician"
+     ],
+     "show": "pincushion-urchin",
+     "deck": {
+      "pincushion-urchin": 4,
+      "gull-thief": 4,
+      "open-ocean-hermit-crab": 3
+     },
+     "mech": "Poison Barbs, Lumber on attack (gulls), Armor; the octopus leads from reserve"
+    },
+    "mg-c2": {
+     "theme": "the grotto's raccoon crew",
+     "leaders": [
+      "driftwood-crab"
+     ],
+     "show": "raccoon-nightcrew",
+     "deck": {
+      "raccoon-nightcrew": 4,
+      "gull-thief": 3,
+      "pincushion-urchin": 2,
+      "limpet-clinger": 2
+     },
+     "mech": "Plunder, Armor"
+    }
+   }
+  },
+  "mz": {
+   "note": "Side map of Map 9 (opens 10): under the hollow. Poison Powder, Poison Barbs, Bloom, Carrion. The Mycelium Mind is the Fungal Colossus (it leaves the earlier fights).",
+   "fights": {
+    "7-A-1": {
+     "theme": "worms and slugs in the root cellar",
+     "leaders": [
+      "rootworm-colony"
+     ],
+     "show": "planarian-splitter",
+     "deck": {
+      "planarian-splitter": 4,
+      "leopard-slug": 3,
+      "hawthorn-shieldbug": 3,
+      "earthworm": 2,
+      "sleepless-shrew": 3
+     },
+     "mech": "Regeneration and Carrion"
+    },
+    "7-A-2": {
+     "theme": "gnat clouds hum in the glowcap grotto",
+     "leaders": [
+      "puffball-bombardier"
+     ],
+     "show": "fungus-gnat-cloud",
+     "deck": {
+      "fungus-gnat-cloud": 4,
+      "plague-gnat-cloud": 3,
+      "bombardier-beetle": 3,
+      "hawthorn-shieldbug": 3,
+      "sleepless-shrew": 3
+     },
+     "mech": "Poison Powder (gnat clouds), Poison Barbs; Hive Chorus"
+    },
+    "7-A-3": {
+     "theme": "an orb weaver's silk gallery",
+     "leaders": [
+      "gallery-orb-weaver"
+     ],
+     "show": "gallery-orb-weaver",
+     "deck": {
+      "gallery-orb-weaver": 2,
+      "fungus-gnat-cloud": 3,
+      "bombardier-beetle": 3,
+      "hawthorn-shieldbug": 3,
+      "rot-swollen-carcass": 2,
+      "leopard-slug": 3
+     },
+     "mech": "Web (spider, gnats), Poison Barbs"
+    },
+    "7-A-4": {
+     "theme": "the rot heart's maggots",
+     "leaders": [
+      "rot-swollen-carcass"
+     ],
+     "show": "rot-swollen-carcass",
+     "deck": {
+      "rot-swollen-carcass": 2,
+      "puffball-bombardier": 3,
+      "planarian-splitter": 3,
+      "earthworm": 2,
+      "sleepless-shrew": 2,
+      "leopard-slug": 2
+     },
+     "mech": "Parasite and poison on death (blowfly maggots), Bloom (puffballs), Carrion"
+    },
+    "7-A-5": {
+     "theme": "the Mycelium Mind",
+     "leaders": [
+      "fungal-colossus"
+     ],
+     "show": "fungal-colossus",
+     "deck": {
+      "fungal-colossus": 3,
+      "rootworm-colony": 3,
+      "bombardier-beetle": 3,
+      "plague-gnat-cloud": 3,
+      "puffball-bombardier": 3
+     },
+     "mech": "Bloom and Guardian (the colossus), Poison Powder"
+    }
+   }
+  },
+  "ms": {
+   "note": "Side map of Map 7 (opens 15): the drowned forest. Constrict, Bleed, Nursing. The Grove Warden is the Hedgehog Herbalist.",
+   "fights": {
+    "5-A-1": {
+     "theme": "doctors and reedcutters in the rotting roots",
+     "leaders": [
+      "cypress-root-lurker"
+     ],
+     "show": "newt-doctor",
+     "deck": {
+      "nutria-reedcutter": 4,
+      "river-carp": 3,
+      "newt-doctor": 3,
+      "muskrat-reedgatherer": 2,
+      "crocodile-ambusher": 2
+     },
+     "mech": "Nursing (newts), Plunder (nutria)"
+    },
+    "5-A-2": {
+     "theme": "constrictors in the gator hollow",
+     "leaders": [
+      "swamp-alligator"
+     ],
+     "show": "crocodile-ambusher",
+     "deck": {
+      "crocodile-ambusher": 4,
+      "constrictor-coil": 4,
+      "bog-leech": 2,
+      "river-carp": 2,
+      "muskrat-reedgatherer": 2
+     },
+     "mech": "Constrict and Bleed, Leech"
+    },
+    "5-A-3": {
+     "theme": "leeches and black caimans at the moss weir",
+     "leaders": [
+      "river-carp"
+     ],
+     "show": "bog-leech",
+     "deck": {
+      "newt-doctor": 3,
+      "bog-leech": 3,
+      "cypress-root-lurker": 3,
+      "nutria-reedcutter": 2,
+      "swamp-alligator": 1
+     },
+     "mech": "Leech, Nursing, Constrict"
+    },
+    "5-A-4": {
+     "theme": "the Grove Warden among the drowned trees",
+     "leaders": [
+      "hedgehog-herbalist"
+     ],
+     "show": "hedgehog-herbalist",
+     "deck": {
+      "hedgehog-herbalist": 3,
+      "swamp-alligator": 4,
+      "constrictor-coil": 3,
+      "crocodile-ambusher": 3,
+      "newt-doctor": 3
+     },
+     "mech": "Shield on arrival (the Warden), Intimidate"
+    }
+   }
+  },
+  "mx": {
+   "note": "Side map of Map 32: the wyrm's lair. Gash, Venomous, Recoil, Arrow. The Caldera Komodo leads its own fight (Heroic).",
+   "fights": {
+    "20-B-1": {
+     "theme": "salamanders, iguanas and moths on the cinder slopes",
+     "leaders": [
+      "granite-ox-golem"
+     ],
+     "show": "fire-salamander",
+     "deck": {
+      "magma-salamander": 2,
+      "fire-salamander": 4,
+      "ash-moth": 4,
+      "basalt-boar": 4,
+      "cinder-hornet": 2,
+      "komodo-warlord": 1
+     },
+     "mech": "Arrow (salamanders, iguanas), Poison Powder (moths); Ember Born"
+    },
+    "20-B-2": {
+     "theme": "the komodo's obsidian run",
+     "leaders": [
+      "obsidian-scorpion"
+     ],
+     "show": "komodo-warlord",
+     "deck": {
+      "komodo-warlord": 3,
+      "granite-ox-golem": 3,
+      "basalt-boar": 4,
+      "ash-moth": 3,
+      "barrow-leech-bat": 2,
+      "fire-salamander": 1
+     },
+     "mech": "Gash and Venomous (the komodo), Recoil (gaur), Poison Powder"
+    },
+    "20-B-3": {
+     "theme": "the Caldera Komodo's antechamber",
+     "leaders": [
+      "magma-salamander"
+     ],
+     "show": "obsidian-scorpion",
+     "deck": {
+      "obsidian-scorpion": 3,
+      "vampire-roost": 4,
+      "komodo-warlord": 3,
+      "cinder-hornet": 2,
+      "magma-titan": 2
+     },
+     "mech": "Venomous (scorpions, komodo), On Death spawn (roosts), Exploit"
+    },
+    "20-B-4": {
+     "theme": "the Caldera Komodo wakes",
+     "leaders": [
+      "caldera-wyrm"
+     ],
+     "show": "caldera-wyrm",
+     "deck": {
+      "caldera-wyrm": 1,
+      "fire-drake-hatchling": 1,
+      "magma-salamander": 2,
+      "granite-ox-golem": 3,
+      "obsidian-scorpion": 3,
+      "fire-salamander": 2,
+      "magma-titan": 2
+     },
+     "mech": "Pounce 5 and Bleed (the Caldera Komodo), Arrow"
+    }
+   }
+  }
+ }
+}
