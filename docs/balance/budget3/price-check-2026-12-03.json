@@ -1,0 +1,1734 @@
+{
+ "tool": "tools/budget3/record_2026_12_03.js",
+ "scope": "Maps 0-50 creatures in play, Levels 0-10",
+ "rows": [
+  {
+   "key": "T onAction>damage",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onAllyPlayed>grant",
+   "carriers": 3,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onAllyPlayed>weaken",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onAttack>buff",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onAttack>drawCard",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "kept",
+   "why": "pair measured (SKMPRICE, x0.78)"
+  },
+  {
+   "key": "T onAttack>gain:lumber",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "fixed",
+   "why": "RES1-1 a: 3.0 a Lumber (pair x2.22), was 1.35"
+  },
+  {
+   "key": "T onAttack>spawnCard",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onAttacked>buff",
+   "carriers": 3,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onAttacked>gain:lumber",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "fixed",
+   "why": "RES1-2 a: 3.5 a Lumber (pair x1.84), was 1.9"
+  },
+  {
+   "key": "T onDeath>damage",
+   "carriers": 5,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onDeath>drawCard",
+   "carriers": 3,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "trigger x action price, no measure"
+  },
+  {
+   "key": "T onDeath>heal",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onDeath>poison",
+   "carriers": 6,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onHealed>gain:lumber",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "trigger x action price, no measure"
+  },
+  {
+   "key": "T onKill>buff",
+   "carriers": 5,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onKill>gain:lumber",
+   "carriers": 9,
+   "price": "",
+   "standing": "",
+   "call": "kept",
+   "why": "pair measured (SKILL2, x0.86)"
+  },
+  {
+   "key": "T onKill>gain:metal",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "shares the Lumber pair (x0.86); Metal gains read 0 elsewhere"
+  },
+  {
+   "key": "T onPitch>gain:lumber",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "trigger x action price, no measure"
+  },
+  {
+   "key": "T onReady>buff",
+   "carriers": 5,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onReady>buffAll",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "all allies +1/+1 On Ready (Sunspire Chorister): table price, no measure"
+  },
+  {
+   "key": "T onReady>damage",
+   "carriers": 3,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onReady>grant",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "kept",
+   "why": "Rivergate Quartermaster, On Ready: all allies Armor 1 (for good, not until end of turn): table price, RB3-4 a (the once form keeps the table)"
+  },
+  {
+   "key": "T onReady>heal",
+   "carriers": 4,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onReady>missile",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onReady>shield",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "all allies Shield 2 On Ready (Amber Cicada, Level 5): table price, no measure"
+  },
+  {
+   "key": "T onSpawn>addWait",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onSpawn>damage",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onSpawn>drawCard",
+   "carriers": 6,
+   "price": "",
+   "standing": "",
+   "call": "kept",
+   "why": "pair measured (SKILL2, x0.6)"
+  },
+  {
+   "key": "T onSpawn>gain:lumber",
+   "carriers": 4,
+   "price": "",
+   "standing": "",
+   "call": "kept",
+   "why": "lumberGainS from its own bramble-15 measures (DEC1)"
+  },
+  {
+   "key": "T onSpawn>grantShield",
+   "carriers": 4,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onSpawn>magnet",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onSpawn>poison",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onSpawn>spawnCard",
+   "carriers": 1,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T onSpawn>stun",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "T perTurn>forgeWeapon",
+   "carriers": 2,
+   "price": "",
+   "standing": "",
+   "call": "bench",
+   "why": "trigger x action price, no measure"
+  },
+  {
+   "key": "absoluteZero",
+   "carriers": 1,
+   "price": "1 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "ambush",
+   "carriers": 14,
+   "price": "0.59 a point ^1.268",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "anadromous",
+   "carriers": 1,
+   "price": "1.4",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "anchor",
+   "carriers": 6,
+   "price": "0.5",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "archer",
+   "carriers": 1,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "archerStyle",
+   "carriers": 1,
+   "price": "6.45",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "armor",
+   "carriers": 58,
+   "price": "2.33 a point ^0.668",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "armourer",
+   "carriers": 3,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "arrow",
+   "carriers": 14,
+   "price": "4.26 a point ^0.556",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "arrowBramble",
+   "carriers": 1,
+   "price": "0",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "backstab",
+   "carriers": 3,
+   "price": "0.0273 a point ^3.578",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "bleed",
+   "carriers": 21,
+   "price": "2.89 a point ^0.753",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "bloomCopy",
+   "carriers": 4,
+   "price": "0",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "bola",
+   "carriers": 3,
+   "price": "2",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "boomerang",
+   "carriers": 2,
+   "price": "2.25 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "bounty",
+   "carriers": 3,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "brittle",
+   "carriers": 1,
+   "price": "2.74 a point ^0.2",
+   "standing": "theoretical",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "broodkeeper",
+   "carriers": 1,
+   "price": "0.12 a point",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "bulldoze",
+   "carriers": 2,
+   "price": "2.23 a point ^0.243",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "bulwark",
+   "carriers": 4,
+   "price": "4.67 a point ^0.62",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "carnage",
+   "carriers": 4,
+   "price": "1.68",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "carrion",
+   "carriers": 8,
+   "price": "1.34 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "coffee",
+   "carriers": 1,
+   "price": "2.29 a point ^-1",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "confuse",
+   "carriers": 1,
+   "price": "1.69 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "coppice",
+   "carriers": 1,
+   "price": "1.1 a point",
+   "standing": "no measure on its row, estimate",
+   "call": "bench",
+   "why": "4-round estimate"
+  },
+  {
+   "key": "corrode",
+   "carriers": 2,
+   "price": "1.64 a point ^0.8",
+   "standing": "",
+   "call": "fixed",
+   "why": "ROADFIX2-1 a: 1.64 x N^0.8 (ENG16 reading), was 2.9 x N^0.407"
+  },
+  {
+   "key": "crabClaws",
+   "carriers": 2,
+   "price": "0.1",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "crack",
+   "carriers": 4,
+   "price": "0.3 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "crystallise",
+   "carriers": 1,
+   "price": "0.4 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "cure",
+   "carriers": 3,
+   "price": "0.5 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "darksight",
+   "carriers": 8,
+   "price": "0.18",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "daunt",
+   "carriers": 5,
+   "price": "1.72 a point ^0.572",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "delivery",
+   "carriers": 13,
+   "price": "2.5 a point ^0.26",
+   "standing": "",
+   "call": "fixed",
+   "why": "RB3-1 a: 2.5 x N^0.26 (RESBENCH3 in context), was 5.25 x N^0.456 (theoretical)"
+  },
+  {
+   "key": "deliveryRes",
+   "carriers": 6,
+   "price": "-1.56",
+   "standing": "theoretical, no measure on its row",
+   "call": "bench",
+   "why": "Stone / Metal / Pearl deliveries: an offset by reasoning (-1.56), never measured; Pearl reads low"
+  },
+  {
+   "key": "detonate",
+   "carriers": 1,
+   "price": "0.18 a point",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "dictator",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "diurnal",
+   "carriers": 18,
+   "price": "0.55",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "diurnalGrant",
+   "carriers": 2,
+   "price": "0.5 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "diurnalHp",
+   "carriers": 2,
+   "price": "0.38 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "dogfighter",
+   "carriers": 5,
+   "price": "0.35 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "dry",
+   "carriers": 8,
+   "price": "4 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "dynamite",
+   "carriers": 2,
+   "price": "2.34",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "electricity",
+   "carriers": 7,
+   "price": "2.89 a point ^0.696",
+   "standing": "",
+   "call": "method",
+   "why": "SKW3-1 a (+2 Electricity, +3 a shock swing against Wet foes on Tide / Rain maps 2, 4, 9, 10) needs a per-map context term the table does not have"
+  },
+  {
+   "key": "embolden",
+   "carriers": 1,
+   "price": "3.2 a point ^0.2",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "encore",
+   "carriers": 1,
+   "price": "1.13",
+   "standing": "theoretical, no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "enfeeble",
+   "carriers": 2,
+   "price": "2.1 a point ^0.2",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "esprit",
+   "carriers": 9,
+   "price": "2.27 a point ^0.572",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "espritHp",
+   "carriers": 4,
+   "price": "1.1 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "evasive",
+   "carriers": 33,
+   "price": "0",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "excavate",
+   "carriers": 1,
+   "price": "2.5 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "exploit",
+   "carriers": 4,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "expose",
+   "carriers": 12,
+   "price": "0.09 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "fencing",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "fieldBreaker",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "fireArrow",
+   "carriers": 2,
+   "price": "6.56 a point ^0.294",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "fireBolt",
+   "carriers": 3,
+   "price": "6.68 a point ^0.344",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "fletcher",
+   "carriers": 2,
+   "price": "3.19 a point",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "flying",
+   "carriers": 126,
+   "price": "0",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "foraging",
+   "carriers": 16,
+   "price": "1.68 a point",
+   "standing": "",
+   "call": "kept",
+   "why": "Foraging 1 measured"
+  },
+  {
+   "key": "forestry",
+   "carriers": 11,
+   "price": "3 (half)",
+   "standing": "",
+   "call": "fixed",
+   "why": "RB3-2 a: 3 (RESBENCH3 2.54), was 6.65 (estimate)"
+  },
+  {
+   "key": "fork",
+   "carriers": 2,
+   "price": "4.95",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "fortify",
+   "carriers": 1,
+   "price": "9.06",
+   "standing": "theoretical, no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "frenzy",
+   "carriers": 2,
+   "price": "0.75 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "frostbite",
+   "carriers": 6,
+   "price": "0.19 a point ^0.796",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "gash",
+   "carriers": 4,
+   "price": "0.46 a point ^1.622",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "ghost",
+   "carriers": 1,
+   "price": "1 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "greaterPoison",
+   "carriers": 1,
+   "price": "4.37 a point ^0.378",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "guardian",
+   "carriers": 46,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "harbinger",
+   "carriers": 1,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "harden",
+   "carriers": 3,
+   "price": "2 a point ^0.2",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "hatchling",
+   "carriers": 7,
+   "price": "0",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "heat",
+   "carriers": 4,
+   "price": "1.2",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "heavyMetal",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "helmet",
+   "carriers": 1,
+   "price": "0.28",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "hemorrhage",
+   "carriers": 1,
+   "price": "0",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "herbalist",
+   "carriers": 3,
+   "price": "1 a point ^0.431",
+   "standing": "",
+   "call": "fixed",
+   "why": "RB3-3 a: 1.0 (RESBENCH3 0.99), was 0.23"
+  },
+  {
+   "key": "hoard",
+   "carriers": 3,
+   "price": "1 a point",
+   "standing": "",
+   "call": "bench",
+   "why": "by reasoning per resource"
+  },
+  {
+   "key": "hoardRes",
+   "carriers": 1,
+   "price": "0",
+   "standing": "theoretical, no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "hunter",
+   "carriers": 3,
+   "price": "0.51 a point ^-2.505",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "hunterVs",
+   "carriers": 3,
+   "price": "0",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "hype",
+   "carriers": 1,
+   "price": "2.25 a point",
+   "standing": "theoretical, no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "iceBolt",
+   "carriers": 1,
+   "price": "4.7 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "illuminate",
+   "carriers": 8,
+   "price": "0.81 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "immunity",
+   "carriers": 2,
+   "price": "0.3",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "inspiring",
+   "carriers": 15,
+   "price": "3.96 a point ^0.576",
+   "standing": "",
+   "call": "kept",
+   "why": "RESBENCH3 3.97 / 6.16 against 3.96 / 5.9"
+  },
+  {
+   "key": "intimidate",
+   "carriers": 10,
+   "price": "2.27 a point ^0.793",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "invisible",
+   "carriers": 2,
+   "price": "1.05 a point ^0.645",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "irradiated",
+   "carriers": 1,
+   "price": "-2 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "keenEye",
+   "carriers": 1,
+   "price": "0.34 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "keenSense",
+   "carriers": 10,
+   "price": "0.27 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "kinRally",
+   "carriers": 2,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "king",
+   "carriers": 1,
+   "price": "2.7",
+   "standing": "theoretical",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "kingSlayer",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "kinship",
+   "carriers": 3,
+   "price": "3 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "landslide",
+   "carriers": 1,
+   "price": "2 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "lastStand",
+   "carriers": 1,
+   "price": "0.45",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "leader",
+   "carriers": 12,
+   "price": "0.1",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "liege",
+   "carriers": 2,
+   "price": "2.03",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "loneWolf",
+   "carriers": 6,
+   "price": "3.68 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "loyal",
+   "carriers": 5,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "loyalGrant",
+   "carriers": 3,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "masonry",
+   "carriers": 1,
+   "price": "1.2 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "bench",
+   "why": "estimate"
+  },
+  {
+   "key": "mighty",
+   "carriers": 5,
+   "price": "4.79 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "momentum",
+   "carriers": 6,
+   "price": "1.5 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "mountainClimber",
+   "carriers": 1,
+   "price": "4 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "nocturnal",
+   "carriers": 27,
+   "price": "0.53",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "nocturnalGrant",
+   "carriers": 2,
+   "price": "2 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "nocturnalHp",
+   "carriers": 1,
+   "price": "0.53 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "nullify",
+   "carriers": 1,
+   "price": "0.26 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "nursing",
+   "carriers": 8,
+   "price": "2.91 a point ^0.65",
+   "standing": "",
+   "call": "kept",
+   "why": "RESBENCH3 3.56 against 2.91 (under 1 point; no decision)"
+  },
+  {
+   "key": "octolash",
+   "carriers": 2,
+   "price": "7.14 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "offspring",
+   "carriers": 6,
+   "price": "0",
+   "standing": "theoretical, no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "onDeathSpawn",
+   "carriers": 4,
+   "price": "5.07 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "overwhelm",
+   "carriers": 20,
+   "price": "0.33",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "pack",
+   "carriers": 7,
+   "price": "4.36 a point ^0.576",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "packHowl",
+   "carriers": 1,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "packLeader",
+   "carriers": 2,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "paralysisPowder",
+   "carriers": 2,
+   "price": "4.72 a point ^0.24",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "parasite",
+   "carriers": 6,
+   "price": "-2.66",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "pierce",
+   "carriers": 34,
+   "price": "0.23 a point ^0.362",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "pitchfork",
+   "carriers": 1,
+   "price": "1.18 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "plunder",
+   "carriers": 8,
+   "price": "1 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "bench",
+   "why": "estimate (a fifth of Pickpocket)"
+  },
+  {
+   "key": "plunderRes",
+   "carriers": 8,
+   "price": "",
+   "standing": "priced in its skill",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "poison",
+   "carriers": 24,
+   "price": "2.72 a point ^0.805",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "poisonBarbs",
+   "carriers": 10,
+   "price": "2.9 a point ^1.078",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "poisonBolt",
+   "carriers": 2,
+   "price": "3.53 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "poisonPowder",
+   "carriers": 4,
+   "price": "4.22 a point ^0.852",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "pounce",
+   "carriers": 47,
+   "price": "1.66 a point ^0.833",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "proliferate",
+   "carriers": 1,
+   "price": "6.1 a point",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "pulverise",
+   "carriers": 1,
+   "price": "0.26",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "puncture",
+   "carriers": 1,
+   "price": "4.6 a point ^0.626",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "purblind",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "rampart",
+   "carriers": 1,
+   "price": "0.49",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "reach",
+   "carriers": 14,
+   "price": "1 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "recoil",
+   "carriers": 5,
+   "price": "-1.78 a point ^0.738",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "reflect",
+   "carriers": 1,
+   "price": "0.59 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "regen",
+   "carriers": 19,
+   "price": "2.3 a point ^0.333",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "rend",
+   "carriers": 2,
+   "price": "4.3 a point ^0.3",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "rendPlay",
+   "carriers": 1,
+   "price": "1 a point ^0.9",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "sap",
+   "carriers": 5,
+   "price": "2.3 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "scavenge",
+   "carriers": 1,
+   "price": "2.99 a point ^0.227",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "shadow",
+   "carriers": 1,
+   "price": "0",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "shell",
+   "carriers": 1,
+   "price": "0.37 a point ^0.62",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "shield",
+   "carriers": 5,
+   "price": "0",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "shock",
+   "carriers": 1,
+   "price": "0.93 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "shockBolt",
+   "carriers": 1,
+   "price": "3 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "siege",
+   "carriers": 9,
+   "price": "1.07 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "slashBurn",
+   "carriers": 1,
+   "price": "0.45 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "sleepPowder",
+   "carriers": 2,
+   "price": "4.42 a point ^0.42",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "slow",
+   "carriers": 4,
+   "price": "0.85",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "snipe",
+   "carriers": 5,
+   "price": "1 a point",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "stealth",
+   "carriers": 7,
+   "price": "6.88 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "stem",
+   "carriers": 1,
+   "price": "2",
+   "standing": "theoretical, no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "strangle",
+   "carriers": 6,
+   "price": "4.21 a point ^0.405",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "stunOnHit",
+   "carriers": 1,
+   "price": "2.22",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "sturdy",
+   "carriers": 11,
+   "price": "2.81 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "supreme",
+   "carriers": 1,
+   "price": "5 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "swarm",
+   "carriers": 13,
+   "price": "3.13 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "swarmN",
+   "carriers": 1,
+   "price": "0 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "sweep",
+   "carriers": 9,
+   "price": "3.59 a point ^0.501",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "swift",
+   "carriers": 24,
+   "price": "0",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "tangle",
+   "carriers": 2,
+   "price": "2.48",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "taunt",
+   "carriers": 8,
+   "price": "0.4 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "thanatosis",
+   "carriers": 4,
+   "price": "2",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "thorns",
+   "carriers": 14,
+   "price": "3.22 a point ^0.658",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "throng",
+   "carriers": 2,
+   "price": "5.12",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "tide",
+   "carriers": 77,
+   "price": "0.5 a point ^0.9",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "tideGrant",
+   "carriers": 1,
+   "price": "1 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "timbered",
+   "carriers": 1,
+   "price": "0.5",
+   "standing": "no measure on its row",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "trap",
+   "carriers": 6,
+   "price": "0.4 a point ^1.247",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "tribute",
+   "carriers": 3,
+   "price": "0.5 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "bench",
+   "why": "estimate (half a Lumber income)"
+  },
+  {
+   "key": "trident",
+   "carriers": 1,
+   "price": "2.28 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "tsunami",
+   "carriers": 2,
+   "price": "4.17 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "twinStrike",
+   "carriers": 6,
+   "price": "7.75",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "vanguard",
+   "carriers": 1,
+   "price": "2.26 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "volley",
+   "carriers": 1,
+   "price": "5.77 a point ^0.638",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "waterBolt",
+   "carriers": 1,
+   "price": "0.5",
+   "standing": "no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "wave",
+   "carriers": 6,
+   "price": "2.15 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "weaken",
+   "carriers": 6,
+   "price": "2.64 a point ^0.318",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "web",
+   "carriers": 5,
+   "price": "0.97 (half)",
+   "standing": "",
+   "call": "",
+   "why": ""
+  },
+  {
+   "key": "wound",
+   "carriers": 2,
+   "price": "0.5 a point",
+   "standing": "theoretical, no measure on its row, estimate",
+   "call": "",
+   "why": ""
+  }
+ ]
+}

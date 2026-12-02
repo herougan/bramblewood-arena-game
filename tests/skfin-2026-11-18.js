@@ -33,7 +33,8 @@ ok(/numOr\(Array\.isArray\(v\) \? v\[1\] : v, 1\)/.test(app.slice(app.indexOf('f
 ok(JSON.stringify(SPL.fuse({delivery: 1, deliveryRes: 'stone'})) === '{"delivery":{"v":1,"res":"stone"}}' && JSON.stringify(SPL.expand({delivery: {v: 1, res: 'stone'}})) === '{"delivery":1,"deliveryRes":"stone"}', '4. the data stays one skill: delivery {v, res} <-> delivery + deliveryRes');
 { const flat = cards.filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(e=> e && e.deliveryRes != null)).map(c=> c.id);
   ok(!flat.length, `4. no card in canonical/cards.json carries a loose deliveryRes (${flat.join(', ')})`); }
-ok(costs.skills.find(s=> s.id === 'delivery').value === 5.25 && costs.skills.find(s=> s.id === 'deliveryRes').value === -1.56, '4. prices unchanged (Delivery 5.25 x N^0.456; another resource -1.56)');
+// 2026-12-03 (BUDGET3, RB3-1 a): Delivery re-priced from its in-context measure (RESBENCH3), 2.5 x N^0.26 (was 5.25 x N^0.456); SKFIN's own change left prices alone
+ok(costs.skills.find(s=> s.id === 'delivery').value === 2.5 && costs.skills.find(s=> s.id === 'delivery').pow === 0.26 && costs.skills.find(s=> s.id === 'deliveryRes').value === -1.56, '4. prices: Delivery 2.5 x N^0.26 (BUDGET3, RB3-1); another resource -1.56');
 
 // ---- 5. Armoured Shield
 ok(TXm.TEXT['ui.skn-shield-armor'] === 'Armoured Shield', '5. the label is Armoured Shield');

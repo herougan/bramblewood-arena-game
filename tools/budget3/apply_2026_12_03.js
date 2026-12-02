@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// 2026-12-03 (package BUDGET3, owner 12-03 00:56 "Budget pass now (Recommended)": over- and under-budget cards back into band, skills and
+// flavour kept): applies a BUDGET3 fix list to canonical/skill-costs.json (prices) and canonical/cards.json (card stats / level tables).
+//   node tools/budget3/apply_2026_12_03.js [fixes.json] [--dry]      default docs/balance/budget3/fixes-2026-12-03.json
+// Fix list: {prices: [{table: 'skills' | 'pairs', id, set: {field: value}, why}], cards: [{id, from: {...}, to: {...}, why}]}.
+//   A price entry keeps the fields it replaces in budget3Was and its reason in budget3 (a re-run that finds the price already set skips it).
+//   A card entry names only the fields it changes (attack, health, levelBonus, effects ...); it is written when the card still holds `from`,
+//   skipped when it holds `to` already, and reported as a conflict otherwise (someone edited the card since the list was made). A written card
+//   gets a dated "BUDGET3 re-fit" line at the end of its creatorNote.
+// Formats kept: cards.json as Python's json.dumps(indent 2, ASCII); skill-costs.json one entry a line (tools/skill2_apply_2026_10_31.js writeSkills).
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const args = process.argv.slice(2), DRY = args.includes('--dry');
+const FIX = path.resolve(args.find(a=> !a.startsWith('--')) || path.join(ROOT, 'docs', 'balance', 'budget3', 'fixes-2026-12-03.json'));
+const CARDS = path.join(ROOT, 'canonical', 'cards.json'), COSTS = path.join(ROOT, 'canonical', 'skill-costs.json');
+const fix = JSON.parse(fs.readFileSync(FIX, 'utf8')), same = (a, b)=> JSON.stringify(a) === JSON.stringify(b);
+const asciiJson = o=> JSON.stringify(o, null, 2).replace(/[\u0080-￿]/g, c=> '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) + '\n';
+const STAMP = '2026-12-03 (package BUDGET3, owner 12-03 00:56 "Budget pass now")';
+
+// ---- prices
+function applyPrices(list){
+  let text = fs.readFileSync(COSTS, 'utf8'); const table = JSON.parse(text), lines = text.split('\n'), out = {set: [], kept: []};
+  (list || []).forEach(p=>{
+    if(p.table === 'skills'){
+      const i0 = lines.findIndex(l=> /^ "skills": \[/.test(l)); let at = -1, e = null;
+      for(let i = i0 + 1; i < lines.length && !/^ \]/.test(lines[i]); i++){ const m = /^  (\{.*\})(,?)$/.exec(lines[i]); if(!m) continue; const o = JSON.parse(m[1]); if(o.id === p.id){ at = i; e = o; break; } }
+      if(at < 0) throw new Error('no skill row ' + p.id);
+      if(Object.keys(p.set).every(k=> same(e[k], p.set[k]))){ out.kept.push(p.id); return; }
+      const was = {}; Object.keys(p.set).forEach(k=>{ was[k] = e[k] === undefined ? null : e[k]; }); if(!e.budget3Was) e.budget3Was = was;
+      Object.keys(p.set).forEach(k=>{ if(p.set[k] === null) delete e[k]; else e[k] = p.set[k]; }); e.budget3 = STAMP + ': ' + p.why;
+      lines[at] = '  ' + JSON.stringify(e) + (lines[at].endsWith(',') ? ',' : ''); out.set.push(p.id);
+    } else if(p.table === 'pairs'){
+      const pi = lines.findIndex(l=> /^ "pairs": /.test(l)), P = Object.assign({}, table.pairs || {}), cur = P[p.id] || {};
+      if(Object.keys(p.set).every(k=> same(cur[k], p.set[k]))){ out.kept.push(p.id); return; }
+      const e = Object.assign({}, cur), was = {}; Object.keys(p.set).forEach(k=>{ was[k] = cur[k] === undefined ? null : cur[k]; }); if(!e.budget3Was) e.budget3Was = was;
+      Object.assign(e, p.set); e.budget3 = STAMP + ': ' + p.why; P[p.id] = e; table.pairs = P; lines[pi] = ' "pairs": ' + JSON.stringify(P) + ','; out.set.push(p.id);
+    } else throw new Error('unknown price table ' + p.table);
+  });
+  text = lines.join('\n'); JSON.parse(text); if(!DRY && out.set.length) fs.writeFileSync(COSTS, text);
+  return out;
+}
+
+// ---- cards
+function applyCards(list){
+  const cards = JSON.parse(fs.readFileSync(CARDS, 'utf8')), by = Object.fromEntries(cards.map(c=> [c.id, c])), out = {set: [], kept: [], conflict: []};
+  (list || []).forEach(f=>{ const c = by[f.id]; if(!c){ out.conflict.push(f.id + ' (no card)'); return; }
+    const keys = Object.keys(f.to), now = k=> c[k] === undefined ? null : c[k];
+    if(keys.every(k=> same(now(k), f.to[k]))){ out.kept.push(f.id); return; }
+    if(!keys.every(k=> same(now(k), f.from[k] === undefined ? null : f.from[k]))){ out.conflict.push(f.id); return; }
+    keys.forEach(k=>{ if(f.to[k] === null) delete c[k]; else c[k] = f.to[k]; });
+    c.creatorNote = ((c.creatorNote || '').trim() + ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ' + f.note).trim();
+    out.set.push(f.id); });
+  if(!DRY && out.set.length) fs.writeFileSync(CARDS, asciiJson(cards));
+  return out;
+}
+
+const pr = applyPrices(fix.prices), cr = applyCards(fix.cards);
+console.log(`BUDGET3 apply${DRY ? ' (dry)' : ''}: prices set ${pr.set.length} (${pr.set.join(', ') || '-'}), already set ${pr.kept.length}; cards set ${cr.set.length}, already set ${cr.kept.length}, conflicts ${cr.conflict.length}${cr.conflict.length ? ' (' + cr.conflict.join(', ') + ')' : ''}`);
+if(cr.conflict.length) process.exitCode = 1;
