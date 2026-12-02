@@ -47,6 +47,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
 const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
+// 2026-12-02 (SKILLVAR1): Acacia Giraffe -> Deep Cave Troll (Mighty is a level-5 skill on the giraffe now; the troll has it at Level 0)
 // mine: Pike Lancer (Tide), Jackrabbit Sprinter (Swift), The Sixfold (Ritual, drawn 6/6 met); theirs: Pangolin Roller (Sturdy), Acacia Giraffe (Mighty), Dormouse (Foraging)
 const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
@@ -55,7 +56,7 @@ const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConq
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
     if(id === 'the-sixfold'){ c.ritualBase = {p: 0, d: 0, c: 0}; c.ritualDone = false; }
     const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-  put(1, [['pike-lancer', -1], ['jackrabbit-sprinter', 0], ['the-sixfold', 1]]); put(2, [['pangolin-roller', -1], ['acacia-giraffe', 0], ['dormouse', 1]]);
+  put(1, [['pike-lancer', -1], ['jackrabbit-sprinter', 0], ['the-sixfold', 1]]); put(2, [['pangolin-roller', -1], ['deep-cave-troll', 0], ['dormouse', 1]]);
   m.players[1].drawnTotal = 6; m.players[1].castleDealt = 2; m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
   window.__u = uids; window.__cnt = 0; new MutationObserver(ms=> ms.forEach(x=> x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fxv')) window.__cnt++; }))).observe(document.body, {childList: true});
   return uids; })()`;
@@ -68,8 +69,8 @@ const SETTLE = async want=>{ const t0 = performance.now(), nap = ()=> new Promis
   return last; };
 // [name, js through the game's gate, ms to wait, nodes at High (at least), nodes at Low (exactly, or null = at least 1)]
 const EVENTS = [
-  ['Swift', `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', targetSide:'B', targetUid:${U('2:0')}, targetDefId:'acacia-giraffe', dmg:2, dmgType:'physical'})`, 120, 2, 1],
-  ['Mighty', `fxBatchVfx({type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'acacia-giraffe', targetSide:'A', targetUid:${U('1:-1')}, targetDefId:'pike-lancer', dmg:6, dmgType:'physical'})`, 900, 6, 2],
+  ['Swift', `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', targetSide:'B', targetUid:${U('2:0')}, targetDefId:'deep-cave-troll', dmg:2, dmgType:'physical'})`, 120, 2, 1],
+  ['Mighty', `fxBatchVfx({type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'deep-cave-troll', targetSide:'A', targetUid:${U('1:-1')}, targetDefId:'pike-lancer', dmg:6, dmgType:'physical'})`, 900, 6, 2],
   ['Sturdy', `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:-1')}, attDefId:'pike-lancer', targetSide:'B', targetUid:${U('2:-1')}, targetDefId:'pangolin-roller', dmg:2, mods:['sturdy'], dmgType:'physical'})`, 900, 5, 4],
   ['Tide', `fxBatchVfx({type:'tide', tide:'flow', round:3})`, 650, 2, 1],
   ['Hatchling', `fxBatchVfx({type:'evolve', side:'A', uid:${U('1:0')}, defId:'jackrabbit-sprinter', fromDefId:'jackrabbit-sprinter', stage:1, stem:{attack:1, health:2, skills:[]}})`, 300, 7, 3],

@@ -33,6 +33,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
 const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
+// 2026-12-02 (SKILLVAR1): Quarry Mole → Owl Sentinel (Keen Sense; the mole has Foraging now, and the Meerkat's Keen Sense is the dark-only form) in the board and the Keen Sense checks; the burrower-rise checks keep the mole
 // mine: Quarry Mole (Keen Sense), Badger Sapper (Siege), Peat-cutter Vole (Bulwark); theirs: Plains Zebra (Evasive), Dam Wall (a Structure),
 // Lone Grey Wolf (Lone Wolf)
 const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7'); await new Promise(r=> setTimeout(r, 2600));
@@ -41,7 +42,7 @@ const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConq
   [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
     const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-  put(1, [['quarry-mole', -1], ['badger-sapper', 0], ['peat-cutter-vole', 1]]); put(2, [['plains-zebra', -1], ['dam-wall', 0], ['lone-grey-wolf', 1]]);
+  put(1, [['owl-sentinel', -1], ['badger-sapper', 0], ['peat-cutter-vole', 1]]); put(2, [['plains-zebra', -1], ['dam-wall', 0], ['lone-grey-wolf', 1]]);
   m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
   window.__u = uids; window.__cnt = 0; new MutationObserver(ms=> ms.forEach(x=> x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fxv')) window.__cnt++; }))).observe(document.body, {childList: true});
   return uids; })()`;
@@ -60,7 +61,7 @@ const LONE = `(()=>{ const c = matchState.players[2].row.right[0]; c.packBonus =
 const RISE = (id)=> `(()=>{ const el = boardCardEl(${U('2:-1')}), t = el.dataset.defid ? el : el.querySelector('[data-defid]'), was = t.dataset.defid; t.dataset.defid = '${id}'; riseUpFx(el); setTimeout(()=>{ t.dataset.defid = was; }, 400); })()`;
 // [name, js through the game's gate, ms to wait, nodes at High (at least), nodes at Low (exactly)]
 const EVENTS = [
-  ['Keen Sense (Evasive target)', `fxBatchVfx(${hit('1:-1', 'quarry-mole', '2:-1', 'plains-zebra')})`, 900, 5, 2],
+  ['Keen Sense (Evasive target)', `fxBatchVfx(${hit('1:-1', 'owl-sentinel', '2:-1', 'plains-zebra')})`, 900, 5, 2],
   ['Siege (a Structure)', `fxBatchVfx(${hit('1:0', 'badger-sapper', '2:0', 'dam-wall')})`, 900, 8, 2],
   ['Siege (the bramble)', `fxBatchVfx({type:'hitHQ', side:'A', attUid:${U('1:0')}, attDefId:'badger-sapper', targetSide:'B', dmg:4, siege:true})`, 900, 8, 2],
   ['Bulwark', `fxBatchVfx({type:'spawn', side:'A', defId:'bulwark-wall', count:1, cause:'triggerSpawn', kind:'bulwark', uids:[${U('1:1')}], lane:'right', nearUid:${U('1:1')}})`, 400, 7, 3],
@@ -89,15 +90,15 @@ const EVENTS = [
       ok(h >= hi, `${name}: draws at Effects High (${h} nodes, at least ${hi})`); ok(l === lo, `${name}: its smaller version at Effects Low (${l} nodes, ${lo})`); ok(z === 0, `${name}: nothing at Effects None (${z})`); }
     await level(pg, 'high');
     // not where the skill did nothing
-    ok(await count(pg, `fxBatchVfx(${hit('1:-1', 'quarry-mole', '2:0', 'dam-wall')})`, 900) === 0, 'Keen Sense on a target it would have hit anyway (no Evasive, dark, fog or sand): no sniff');
+    ok(await count(pg, `fxBatchVfx(${hit('1:-1', 'owl-sentinel', '2:0', 'dam-wall')})`, 900) === 0, 'Keen Sense on a target it would have hit anyway (no Evasive, dark, fog or sand): no sniff');
     ok(await count(pg, `fxBatchVfx(${hit('1:0', 'badger-sapper', '2:-1', 'plains-zebra')})`, 900) === 0, 'Siege on a unit that is not a Structure: no ram');
     ok(await count(pg, `fxBatchVfx(${state('throng', false)})`, 200) === 0 && await count(pg, `fxBatchVfx(${state('carnage', true)})`, 200) < 5, 'Throng turning off, or another state skill: no count');
     ok(await count(pg, RISE('quarry-mole'), 500) === 0, 'a burrower (Quarry Mole) rises with its dirt only (no skull)');
     const rule = await pg.evaluate(()=> ['cinder-skeleton', 'magma-wraith', 'bog-revenant', 'quarry-mole', 'lichen-tortoise', 'obsidian-lich'].map(id=> +uip1Riser(id) + '' + +uip1Bones(getCardDefs()[id])).join(' '));
     ok(rule === '11 11 11 10 00 11', `the riser rule: the undead (subtype or species Undead) rise as bones, a mole with dirt, Lichen Tortoise stays down (${rule})`);
     // the shared looks step aside only while FX.V draws
-    const own = await pg.evaluate(u=>{ const ev = [{type:'hitHQ', siege:true}, {type:'hit', attDefId:'badger-sapper', targetDefId:'dam-wall', dmg:2}, {type:'hit', attDefId:'quarry-mole', targetDefId:'plains-zebra', targetUid:u, dmg:2},
-        {type:'statusFx', kind:'stateSkill', name:'plenty', on:true}, {type:'hit', attDefId:'quarry-mole', targetDefId:'dam-wall', targetUid:u, dmg:2}, {type:'statusFx', kind:'stateSkill', name:'carnage', on:true}];
+    const own = await pg.evaluate(u=>{ const ev = [{type:'hitHQ', siege:true}, {type:'hit', attDefId:'badger-sapper', targetDefId:'dam-wall', dmg:2}, {type:'hit', attDefId:'owl-sentinel', targetDefId:'plains-zebra', targetUid:u, dmg:2},
+        {type:'statusFx', kind:'stateSkill', name:'plenty', on:true}, {type:'hit', attDefId:'owl-sentinel', targetDefId:'dam-wall', targetUid:u, dmg:2}, {type:'statusFx', kind:'stateSkill', name:'carnage', on:true}];
       const at = l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); return ev.map(e=> +FX.V.owns(e)).join(''); };
       const r = {high: at('high'), low: at('low'), none: at('none')}; at('high'); return r; }, await pg.evaluate(()=> window.__u['2:-1']));
     ok(own.high === '111100' && own.low === '111100' && own.none === '000000', `FX.V.owns: Siege, Keen Sense, the count at High and Low, not at None (${JSON.stringify(own)})`);

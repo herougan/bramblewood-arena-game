@@ -64,7 +64,8 @@ ok(!/factionPackPool[\s\S]{0,1400}src\.kind==='map'/.test(grab('factionPackPool'
 // ---- 3. faction rewards
 const themes = readJSON('canonical/unit-themes.json'), tag = Object.fromEntries(themes.units.map(u=> [u.id, u.faction]));
 const sideCards = live.filter(c=> (c.archetypes || []).includes('Otter') || (c.archetypes || []).includes('Hummingbird') || ['otters', 'hummingbirds'].includes(tag[c.id]));
-const OK_ELSE = {'riverwing-envoy': 'the both-sides tutorial reward (Base)', 'egg-otter': 'the Nest\'s otter egg', 'sunfeather-plume': 'Blacksmith equipment'};
+const OK_ELSE = {'riverwing-envoy': 'the both-sides tutorial reward (Base)', 'egg-otter': 'the Nest\'s otter egg', 'sunfeather-plume': 'Blacksmith equipment',
+  /* 2026-12-02 (CARDMAP1): Anvilwhisker Otter → a Map 3 skirmish reward (m3 19-6, the 12-01 seeded pick), no longer awaitingSource */ 'anvilwhisker-otter': 'a Map 3 skirmish reward (CARDMAP1)'};
 // a new card still waiting for the owner to place it (awaitingSource, not one this pass held: e.g. SK2b's Anvilwhisker Otter) is left to the owner
 const waiting = c=> R.category(c) === 'awaitingSource' && !REC.moves.some(m=> m.id === c.id);
 const notFac = sideCards.filter(c=>{ const k = R.category(c); return k !== 'faction' && k !== 'base' && !OK_ELSE[c.id] && !waiting(c); }).map(c=> `${c.id} (${R.category(c)})`);
@@ -125,7 +126,7 @@ subs.forEach(m=>{ const rw = live.filter(c=> c.source && c.source.kind === 'map'
   if(rw.length){ const last = m.nodes.filter(x=> x.kind !== 'tutorial').slice(-1)[0], nd = m.nodes.find(x=> x.key === rw[0].source.node);
     ok(nd && (nd === last || /boss|worldboss|dungeon/.test(nd.kind || '')), `6. ${m.name}: its unique card is its boss's or last fight's (${nd && nd.key} ${nd && nd.kind})`); } });
 const gate = m=> m.entry && m.entry.afterMapCleared ? mapNo(m.entry.afterMapCleared) : null;
-ok(gate(MAPS.find(m=> m.id === 'mg')) === 7, '6. Smugglers\' Grotto opens after Map 7 (owner)');
+ok(gate(MAPS.find(m=> m.id === 'mg')) === 9, '6. Smugglers\' Grotto opens after Map 9 (owner; 2026-12-02 (MAPORDER1): the same map, its id mu, was Map 7 before the renumbering)');
 // the Pale Desert keeps the gate it was built with on 10-19 (the whole Glass Dunes cleared; tests/pale-desert-2026-10-19.js): an owner call
 const GATE_KEPT = {mpd: 'the whole Glass Dunes (Map 18) cleared, as built on 2026-10-19'};
 subs.filter(m=> m.id !== 'mtut' && !GATE_KEPT[m.id] && mapNo(m.parent) <= 19).forEach(m=>{ const g = gate(m);

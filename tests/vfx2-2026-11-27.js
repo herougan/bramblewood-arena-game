@@ -43,6 +43,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
 const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
+// 2026-12-02 (SKILLVAR1): Newt Doctor -> Mountain Goat Climber (Herbalist now level 5 on the newt); Tasmanian Devil -> Test Skill Berserk (Harbinger: only that card carries it at Level 0)
 // mine: Hedge Weasel (Cull), Booming Bittern (Intimidate), Newt Doctor (Herbalist); theirs: Dormouse (a weak unit), Dhole Matriarch (Pack Leader),
 // Dhole Runner (Pack). Fletcher and 💀 Rend {around} are on no card on the board: the page lends them to a def while it checks them.
 const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7'); await new Promise(r=> setTimeout(r, 2600));
@@ -51,7 +52,7 @@ const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConq
   [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
     const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-  put(1, [['hedge-weasel', -1], ['booming-bittern', 0], ['newt-doctor', 1]]); put(2, [['dormouse', -1], ['dhole-matriarch', 0], ['dhole-runner', 1]]);
+  put(1, [['hedge-weasel', -1], ['booming-bittern', 0], ['mountain-goat-climber', 1]]); put(2, [['dormouse', -1], ['dhole-matriarch', 0], ['dhole-runner', 1]]);
   m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
   window.__u = uids; window.__cnt = 0; new MutationObserver(ms=> ms.forEach(x=> x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fxv')) window.__cnt++; }))).observe(document.body, {childList: true});
   return uids; })()`;
@@ -78,14 +79,14 @@ const EVENTS = [
   ['Decay', `fxBatchVfx({type:'decayTick', side:'B', defId:'dormouse', uid:${U('2:-1')}, dmg:1, atk:1})`, 150, 6, 1],
   ['Exploit', `fxBatchVfx(${sfx('exploit', '1:0', '2:0')})`, 150, 5, 4],
   ['Embrittle', `fxBatchVfx(${sfx('brittle', '1:0', '2:0')})`, 150, 3, 1],
-  ['Harbinger', `fxBatchVfx({type:'triggerFired', side:'B', defId:'tasmanian-devil', uid:${U('2:0')}, hook:'onAnyDeath', action:'buff'})`, 150, 6, 2],
+  ['Harbinger', `fxBatchVfx({type:'triggerFired', side:'B', defId:'test-skill-berserk', uid:${U('2:0')}, hook:'onAnyDeath', action:'buff'})`, 150, 6, 2],
   ['Carrion', `fxBatchVfx(${sfx('carrion', '2:0', '2:0', `, fromUid:${U('1:0')}`)})`, 150, 2, 1],
   ['Carnage', `fxBatchVfx({type:'statusFx', kind:'stateSkill', name:'carnage', on:true, side:'B', attUid:${U('2:0')}, attDefId:'dust-hyena', targetUid:${U('2:0')}})`, 150, 3, 1],
   ['Momentum', `fxBatchVfx(${sfx('momentum', '1:0', '1:0')})`, 150, 2, 1],
   ['Progeny', `fxBatchVfx({type:'spawn', side:'B', defId:'dhole-runner', count:1, cause:'onDeathSpawn', uids:[${U('2:1')}], fromUid:${U('2:1')}, nearUid:${U('2:1')}})`, 300, 6, 2],
   ['Offspring', `fxBatchVfx({type:'spawn', side:'B', defId:'dhole-runner', count:1, cause:'triggerSpawn', kind:'offspring', uids:[${U('2:1')}], nearUid:${U('2:0')}})`, 300, 6, 2],
   ['Fletcher', `fxBatchVfx({type:'arrow', side:'A', defId:'hedge-weasel', uid:${U('1:-1')}, targetSide:'B', targetUid:${U('2:0')}, targetDefId:'dhole-matriarch', amount:2})`, 1500, 2, 1],
-  ['Herbalist', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'newt-doctor', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2})`, 150, 5, 2],
+  ['Herbalist', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'mountain-goat-climber', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2})`, 150, 5, 2],
   ['Repair', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'beaver-feller', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2, cause:'repair'})`, 150, 7, 1],
   ['Repair (bramble)', `fxBatchVfx({type:'rebuild', side:'A', defId:'beaver-feller', uid:${U('1:1')}, amount:1, repair:true})`, 150, 7, 1],
   ['Pack Leader', `fxBatchVfx({type:'play', side:'B', defId:'dhole-matriarch', uid:${U('2:0')}, boardSide:'center', slot:0})`, 600, 7, 3],
@@ -116,7 +117,7 @@ const EVENTS = [
   try{
     const pg = await open(false);
     ok(await pg.evaluate(c=> c.every(k=> typeof SoundKit[k] === 'function'), CUES), 'every VFX2 cue is on SoundKit');
-    await pg.evaluate(()=>{ getCardDefs()['newt-doctor'].effects.fletcher = 1; }); // Fletcher's carriers (Armory, Mother Carrier) are not on the board
+    await pg.evaluate(()=>{ getCardDefs()['mountain-goat-climber'].effects.fletcher = 1; }); // Fletcher's carriers (Armory, Mother Carrier) are not on the board
     for(const [name, js, ms, hi, lo] of EVENTS){
       await level(pg, 'high'); const h = await count(pg, js, ms, hi); await pg.waitForTimeout(700);
       await level(pg, 'low'); const l = await count(pg, js, ms, lo == null ? 1 : lo); await pg.waitForTimeout(700);
