@@ -5223,5 +5223,8 @@
  "Colour {n}": "색 {n}",
  "Preset {n}": "프리셋 {n}",
  "Third colour": "세 번째 색",
- "Item colours": "아이템 색"
+ "Item colours": "아이템 색",
+ "Faction track": "진영 트랙",
+ "Your side's next faction card, and the map whose first clear gives it.": "내 진영의 다음 카드와, 첫 클리어로 그 카드를 주는 맵.",
+ "Faction cards are limited: they can't be fused or melted.": "진영 카드는 한정품: 융합하거나 녹일 수 없습니다."
 }

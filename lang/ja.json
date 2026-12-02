@@ -5221,5 +5221,8 @@
  "Colour {n}": "色 {n}",
  "Preset {n}": "プリセット {n}",
  "Third colour": "3色目",
- "Item colours": "アイテムの色"
+ "Item colours": "アイテムの色",
+ "Faction track": "陣営トラック",
+ "Your side's next faction card, and the map whose first clear gives it.": "あなたの陣営の次のカードと、初回クリアでそれをくれるマップ。",
+ "Faction cards are limited: they can't be fused or melted.": "陣営カードは限定品：合成も溶解もできません。"
 }

@@ -6,9 +6,9 @@
 //   2. no map reward in any pack pool: the game's packCardPool (every pool) and factionPackPool (the faction packs and the peoples'
 //      bundles) never hold a skirmish reward; no pack-sold pool holds a faction reward;
 //   3. faction rewards: the Otter and Hummingbird cards are faction rewards (or Base / tutorial / Nest / Blacksmith); the rarity gates
-//      (25 / +15 / +10 received, Rare not before Map 14, Very Rare not before Map 25) are constants and hold in factionTrackPick; the
-//      lowest rarity almost always first; plain first on Maps 0-1; the hand-out hooks are wired; the sim walks the road and the Rare
-//      gate opens at Map 14 with the count passing 40 in Maps 12-14, the Very Rare at Map 25;
+//      (Rare not before Map 14, Very Rare not before Map 20 and its side map; FACTION2 2026-12-01 dropped the received counts) are
+//      constants and hold in factionTrackPick; the lowest rarity almost always first; plain first on Maps 0-1; the hand-out hooks are
+//      wired (the FACTION2 track and draws: tests/faction2-2026-12-01.js walks them, as the retired sim did);
 //   4. no keyword-teaching extra card on Maps 0-1 (the plain-reward and one-Lumber-card pins retired 2026-11-19, DATAFIX-2 a);
 //   5. the gates: no Devilry card obtainable before Map 66, no Ecclesia before 77, no Evomax before 30;
 //   6. side maps: one unique reward at most (its boss's), the gates (Smugglers' Grotto after Map 7, every side map off Maps 0-19 opening
@@ -51,7 +51,8 @@ const grab = B.grab;
 const ctx = {basicPackTierOf: G.basicPackTierOf, packIndex: G.packIndex, trackMapReached: ()=> Infinity /* a player who has reached every map */, CARD_DEFS_BASELINE: defs, liveCards: {}, getCardDefs: ()=> defs, hofBlocked: ()=> false, pitchingUnlocked: ()=> true, adminModeEnabled: false, Set, Object, Math, JSON, String, Number, Array, parseInt};
 vm.createContext(ctx);
 vm.runInContext(['TUTORIAL_REWARD_IDS', 'EASTER_EGG_IDS', 'isEasterEgg', 'cardSourceOf', 'cardObtainableFrom', 'isUnattainable', 'isEquipmentDef', 'SPELLS_SHELVED', 'packPoolOf', 'BASIC_PACK_POOLS', 'packCardPool',
-  'PEOPLE_OF_ARCHETYPE', 'PEOPLE_NAME_HINTS', 'peopleOfCard', 'FACTION_PACKS', 'factionPackPool', 'BASIC_PACK_TIERS', 'isBasicPackSource', 'cardFirstMapList', 'packCardReached' /* 2026-11-04 (TESTFIX1): RW5 / PACK1's map-reach gate, which packCardPool calls since */].map(x=> grab(x).replace(/^const |^let /, 'var ')).join('\n') + '\nthis.F = {packCardPool, factionPackPool, FACTION_PACKS, BASIC_PACK_POOLS};', ctx);
+  'PEOPLE_OF_ARCHETYPE', 'PEOPLE_NAME_HINTS', 'peopleOfCard', 'FACTION_PACKS', 'factionPackPool', 'BASIC_PACK_TIERS', 'isBasicPackSource', 'cardFirstMapList', 'packCardReached' /* 2026-11-04 (TESTFIX1): RW5 / PACK1's map-reach gate, which packCardPool calls since */,
+  /* 2026-12-01 (FACTION2): a faction pack's own cards are its side's pool cards */ 'isFactionPoolDef', 'factionPoolCardIds', 'faction2SideIds'].map(x=> grab(x).replace(/^const |^let /, 'var ')).join('\n') + '\nthis.F = {packCardPool, factionPackPool, FACTION_PACKS, BASIC_PACK_POOLS};', ctx);
 const F = ctx.F, isMap = id=> defs[id] && defs[id].source && defs[id].source.kind === 'map';
 const pools = [1, 11, 99, 2, 3]; let checked = 0;
 pools.forEach(p=>{ const ids = F.packCardPool(defs, p, true); checked += ids.length; ok(!ids.some(isMap), `2. pack pool ${p} holds no skirmish reward (${ids.filter(isMap)})`); });
@@ -71,39 +72,37 @@ ok(sideCards.length >= 50 && !notFac.length, `1/3. the ${sideCards.length} Otter
 const fac = live.filter(c=> R.category(c) === 'faction');
 ok(fac.every(c=>{ const s = c.source.side || ''; const hb = (c.archetypes || []).includes('Hummingbird') || tag[c.id] === 'hummingbirds'; return s === 'shared' || (hb ? s === 'tribes' : s === ''); }), '3. each faction reward is on its side (a Hummingbird on "tribes", an Otter on the Otter side, or "shared")');
 ok(defs['sunspire-envoy'].source.side === 'tribes', '3. the Sunspire Envoy (a Hummingbird) moved off the Otter side');
-const S = require(path.join(ROOT, 'tools', 'faction_track_sim_2026_10_21.js')), T = S.load();
+// 2026-12-01 (FACTION2, owner 12-01 00:23): the received counts are gone (release maps pace the cards); the gates stay as a guard, map and side map only.
+// The retired sim (tools/faction_track_sim_2026_10_21.js) walked the received counts; tests/faction2-2026-12-01.js walks the track and the pool.
+const sl = (a, b)=>{ const i = src.indexOf(a), j = src.indexOf(b, i); return src.slice(i, j); };
+const T = new Function('getCardDefs', 'isEquipmentDef', 'isEasterEgg', 'copiesOwned', 'trackMapReached', 'conquestMapCleared',
+  sl('// ROAD_RARITY:BEGIN', '// ROAD_RARITY:END') + sl('// FACTION_REWARD_TRACK:BEGIN', '// FACTION_REWARD_TRACK:END') + '\nreturn {FACTION_RARITY_GATES, FACTION_REWARD_TRACK, factionRarityOpen, factionTrackPick, factionRarityKey, defs: getCardDefs()};')(
+  ()=> defs, d=> !!d && d.cardType === 'equipment', d=> !!(d && d.easterEgg), ()=> 0, ()=> 0, ()=> false);
 const Gt = T.FACTION_RARITY_GATES;
-// 2026-11-16 (TESTFIX5): DV (owner 10-22 00:43): Very Rare waits on Map 20 and the Volcano Lair cleared (was Map 25); Unique and up ('high') at Map 40 (was 50)
-ok(Gt.common.at === 0 && Gt.uncommon.at === 25 && Gt.rare.at === 40 && Gt.veryrare.at === 50 && Gt.rare.map === 14 && Gt.veryrare.map >= 20 && Gt.veryrare.side === 'mx', '3. the gates: Uncommon after 25 received, Rare after 15 more and Map 14, Very Rare after 10 more, Map 20 and the Volcano Lair (owner: "25 commons ... 15 later ... 10 later"; DV)');
-ok(Object.keys(Gt).every((k, i, a)=> !i || (Gt[k].at > Gt[a[i - 1]].at && Gt[k].map >= Gt[a[i - 1]].map)), '3. each gate later than the one before (received and map)');
+ok(Gt.common.map === 0 && Gt.uncommon.map === 0 && Gt.rare.map === 14 && Gt.veryrare.map === 20 && Gt.veryrare.side === 'mpd' && Object.values(Gt).every(g=> g.at == null), '3. the gates: Rare from Map 14, Very Rare from Map 20 and the Pale Desert; no received counts (FACTION2)');
+ok(Object.keys(Gt).every((k, i, a)=> !i || Gt[k].map >= Gt[a[i - 1]].map), '3. each gate no earlier than the one before');
 ok(/^const FACTION_RARITY_GATES = \{/m.test(src) && /^const FACTION_REWARD_TRACK = \{/m.test(src) && /^const PLAIN_REWARDS_UPTO_MAP = 1;/m.test(src), '3. the thresholds are constants (FACTION_RARITY_GATES, FACTION_REWARD_TRACK, PLAIN_REWARDS_UPTO_MAP)');
-[[{received: 24, map: 30}, 'uncommon', false], [{received: 25, map: 0}, 'uncommon', true], [{received: 39, map: 30}, 'rare', false], [{received: 99, map: 13}, 'rare', false], [{received: 40, map: 14}, 'rare', true],
- [{received: 49, map: 40}, 'veryrare', false], [{received: 99, map: 19, sides: ['mx']}, 'veryrare', false], [{received: 50, map: 25}, 'veryrare', false], [{received: 50, map: 20, sides: ['mx']}, 'veryrare', true], [{received: 0, map: 0}, 'starter', true], [{received: 200, map: 39}, 'legendary', false], [{received: 200, map: 40}, 'legendary', true]]
-  .forEach(([c, r, want])=> ok(T.factionRarityOpen(r, c) === want, `3. ${r} at ${c.received} received, Map ${c.map}: ${want ? 'open' : 'closed'}`));
+[[{map: 0}, 'uncommon', true], [{map: 13}, 'rare', false], [{map: 14}, 'rare', true], [{map: 19, sides: ['mpd']}, 'veryrare', false], [{map: 25, sides: []}, 'veryrare', false], [{map: 20, sides: ['mpd']}, 'veryrare', true],
+ [{map: 0}, 'starter', true], [{map: 39}, 'legendary', false], [{map: 40}, 'legendary', true], [{map: 99, sides: ['mpd']}, 'ancient', false]]
+  .forEach(([c, r, want])=> ok(T.factionRarityOpen(r, c) === want, `3. ${r} at Map ${c.map}${c.sides ? ' (' + c.sides + ')' : ''}: ${want ? 'open' : 'closed'}`));
 { // factionTrackPick never hands out a closed rarity, and the lowest open one almost always
   const otter = fac.filter(c=> !c.source.side || c.source.side === 'shared').map(c=> c.id), rnd = (s=> ()=>{ s = (s * 16807) % 2147483647; return s / 2147483647; })(42);
   let closed = 0; const tally = {};
-  for(let i = 0; i < 3000; i++){ const ctx2 = {received: i % 80, map: i % 40, owned: {}}; const id = T.factionTrackPick(otter, rnd, ctx2); if(!id) continue; if(!T.factionRarityOpen(T.defs[id].rarity, ctx2)) closed++; }
+  for(let i = 0; i < 3000; i++){ const ctx2 = {map: i % 40, sides: [], owned: {}}; const id = T.factionTrackPick(otter, rnd, ctx2); if(!id) continue; if(!T.factionRarityOpen(T.defs[id].rarity, ctx2)) closed++; }
   ok(!closed, `3. 3000 picks: never a closed rarity (${closed})`);
-  for(let i = 0; i < 2000; i++){ const id = T.factionTrackPick(otter, rnd, {received: 45, map: 14, owned: {}}); const k = T.factionRarityKey(T.defs[id].rarity); tally[k] = (tally[k] || 0) + 1; }
+  for(let i = 0; i < 2000; i++){ const id = T.factionTrackPick(otter, rnd, {map: 14, sides: [], owned: {}}); const k = T.factionRarityKey(T.defs[id].rarity); tally[k] = (tally[k] || 0) + 1; }
   ok((tally.common || 0) > (tally.uncommon || 0) && (tally.uncommon || 0) > (tally.rare || 0) && (tally.rare || 0) > 0 && !tally.veryrare, `3. Rare open: commons first, then uncommons, a few rares, no Very Rare (${JSON.stringify(tally)})`);
-  const early = {}; for(let i = 0; i < 300; i++){ const id = T.factionTrackPick(otter, rnd, {received: 3, map: 1, owned: {}}); early[id] = 1; }
+  const early = {}; for(let i = 0; i < 300; i++){ const id = T.factionTrackPick(otter, rnd, {map: 1, sides: [], owned: {}}); early[id] = 1; }
   ok(Object.keys(early).length && Object.keys(early).every(id=> !Object.keys(T.defs[id].effects || {}).length), `3. Maps 0-1: a plain faction card first (${Object.keys(early)})`); }
 // the hooks
 const fnSrc = name=> grab(name);
-// 2026-11-16 (TESTFIX5): RW5's pool: factionReward takes the set pattern's pick, else factionRandomReward's track pick; factionTakeOut counts it as received
-ok(/factionRandomReward\(rnd\)/.test(fnSrc('factionReward')) && /factionTakeOut\(st, pick\)/.test(fnSrc('factionReward')) && /factionTrackPick\(live, rnd/.test(fnSrc('factionRandomReward')) && /noteFactionReceived\(1, st\)/.test(fnSrc('factionTakeOut')), '3. a Faction Reward picks through the track and counts as received');
-ok(/factionRarityOpen\(/.test(fnSrc('factionGrowth')) && /noteFactionReceived\(1, st\)/.test(fnSrc('factionGrowth')), '3. a Faction Growth takes only open rarities and counts');
-ok(/fp\.kind === 'faction' \? .*factionTrackPick/.test(fnSrc('rollFactionPackCards')) && /noteFactionReceived\(roll\.pulls\.filter/.test(fnSrc('creditFactionPack')), '3. a faction pack\'s own cards follow the track and count');
-ok(/factionTrackOnWin\(node, isFirstClear\)/.test(fnSrc('rollConquestPackDrops')) && /factionMilestone\(node\) \? factionReward\(\)/.test(fnSrc('rollConquestPackDrops')), '3. skirmish progress: the map milestone and every everyWins-th first clear');
+// 2026-12-01 (FACTION2): a hand-out is a track step (a main map's first clear, the tutorial windows) or an own-side draw out of the pool; both count as received
+ok(/faction2OwnDraw\(st, rnd\)/.test(fnSrc('factionReward')) && /factionTrackPick\(pool, rnd/.test(fnSrc('faction2Draw')) && /factionTakeOut\(st, id\)/.test(fnSrc('faction2Draw')) && /noteFactionReceived\(1, st\)/.test(fnSrc('factionTakeOut')), '3. a Faction Reward is an own-side draw through the track pick, counted as received');
+ok(/faction2Drawable\(/.test(fnSrc('factionGrowth')) && /factionTakeOut\(st, pick\)/.test(fnSrc('factionGrowth')), '3. a Faction Growth takes only drawable copies (released, gate open) out of the pool and counts');
+ok(/fp\.kind === 'faction'/.test(fnSrc('rollFactionPackCards')) && /faction2Draw\(st, own, rnd, map, owed, got\)/.test(fnSrc('rollFactionPackCards')), '3. a faction pack\'s cards are pool draws (counted by factionTakeOut)');
+ok(/factionTrackOnWin\(node, isFirstClear\)/.test(fnSrc('rollConquestPackDrops')) && /faction2TrackGrant\(/.test(fnSrc('rollConquestPackDrops')), '3. skirmish progress: the map milestone (the track step) and every everyWins-th first clear');
 ok(/achievementFactionCards\(id\)/.test(fnSrc('claimAchievement')) && /grantFactionRewardCards\(fn\)/.test(fnSrc('claimAchievement')) && Object.keys(T.FACTION_REWARD_TRACK.achievements).every(id=> new RegExp(`id:'${id}'`).test(src)), '3. the listed achievements drop faction cards (and exist)');
 ok(/achievementFactionChipHTML\(achvId\)/.test(fnSrc('achievementRewardChipsHTML')), '3. the achievement shows its faction cards');
-for(const side of ['otters', 'hummingbirds']){ const r = S.simulate({side});
-  ok(r.firstOpen.uncommon >= 3 && r.firstOpen.rare === 14 && !(r.firstOpen.veryrare < 20) /* 2026-11-16 (TESTFIX5): DV: not before Map 20 (the sim clears no side map, so it stays shut) */, `3. the sim (${side}): Uncommon opens at Map ${r.firstOpen.uncommon}, Rare at Map ${r.firstOpen.rare}, Very Rare at ${r.firstOpen.veryrare}`);
-  ok(r.countReachedAt.rare >= 12 && r.countReachedAt.rare <= 14, `3. the sim (${side}): the count passes 40 in Map ${r.countReachedAt.rare} (the hand-out rate is paced for the Map 14 Rare)`);
-  ok(r.log.every(x=> !x.id || x.map >= Gt[x.rarity].map), `3. the sim (${side}): no card before its rarity's map`);
-  ok(!r.log.filter(x=> x.map <= 20).some(x=> !x.id), `3. the sim (${side}): no hand-out comes back empty through Map 20 (the pool has the copies)`); }
-
 // ---- 4. the start
 // 2026-11-19 (DEC20-SKILLS, owner DATAFIX-2 a: "Keep the lists' cards, retire the plain rule"): the Map 0-1 rewards are the lists' cards (4 slots,
 // with skills); the pins of 8 plain rewards, Map 1's one Lumber card and a card from every Map 0-1 fight are retired.

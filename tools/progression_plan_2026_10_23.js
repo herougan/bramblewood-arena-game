@@ -254,9 +254,10 @@ pacing.push({label: 'literal pattern (the block of 10 repeats, its 10th step one
 // 2026-10-23 (package RW5): the rules as built, walked on the road (tools/rw5_faction_pacing_2026_10_23.js: the game's factionPatternRarity and
 // factionTrackPick, median of 20 seeds), with and without the end-of-map faction pack (MAP_END_PACKS, an owner call).
 let rw5Pacing = null; try{ rw5Pacing = require(path.join(ROOT, 'tools', 'rw5_faction_pacing_2026_10_23.js')); }catch(e){ rw5Pacing = null; }
-if(rw5Pacing) ['otters', 'hummingbirds'].forEach(side=> [true, false].forEach(endPacks=>{ const r = rw5Pacing.summary({side, seeds: 20, endPacks});
+// 2026-12-01 (FACTION2): the RW5 pattern is retired (the predictable track replaced it), so its pacing rows drop out when the sim can't load it
+if(rw5Pacing) try{ ['otters', 'hummingbirds'].forEach(side=> [true, false].forEach(endPacks=>{ const r = rw5Pacing.summary({side, seeds: 20, endPacks});
   pacing.push({label: `RW5 as built, ${side}${endPacks ? ', end-of-map faction packs on' : ', without the end-of-map faction packs'} (median of 20 seeds)`, live: true, side, endPacks, pool: r.pool.byRarity, copies: r.pool.copies,
-    first: {rare: {map: r.median.firstRare}, veryrare: {map: r.median.firstVeryRarePlus}}, lastUncommon: {map: r.median.lastUncommonSet}, dryAt: {map: r.median.dryAt}, receivedBy: r.receivedBy, verdict: r.verdict}); }));
+    first: {rare: {map: r.median.firstRare}, veryrare: {map: r.median.firstVeryRarePlus}}, lastUncommon: {map: r.median.lastUncommonSet}, dryAt: {map: r.median.dryAt}, receivedBy: r.receivedBy, verdict: r.verdict}); })) }catch(e){}
 // how many hand-outs a map the window needs: the 20th reward (the literal pattern's first Very Rare) after Map 15
 const handoutsByMap15 = (recvByMap.find(x=> x.map === 15) || {}).received || null;
 

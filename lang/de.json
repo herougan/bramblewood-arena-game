@@ -5220,5 +5220,8 @@
  "Colour {n}": "Farbe {n}",
  "Preset {n}": "Vorlage {n}",
  "Third colour": "Dritte Farbe",
- "Item colours": "Itemfarben"
+ "Item colours": "Itemfarben",
+ "Faction track": "Fraktionspfad",
+ "Your side's next faction card, and the map whose first clear gives it.": "Die nächste Karte deiner Seite und die Karte, deren Erstabschluss sie gibt.",
+ "Faction cards are limited: they can't be fused or melted.": "Fraktionskarten sind begrenzt: nicht verschmelzbar, nicht einschmelzbar."
 }

@@ -5221,5 +5221,8 @@
  "Colour {n}": "顏色 {n}",
  "Preset {n}": "預設 {n}",
  "Third colour": "第三種顏色",
- "Item colours": "物品顏色"
+ "Item colours": "物品顏色",
+ "Faction track": "陣營路線",
+ "Your side's next faction card, and the map whose first clear gives it.": "你陣營的下一張卡，以及首通後給它的地圖。",
+ "Faction cards are limited: they can't be fused or melted.": "陣營卡數量有限：不能融合或熔解。"
 }

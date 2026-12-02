@@ -4099,7 +4099,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uq3-grad-stop": "Colour {n}",
   "ui.uq3-grad-preset": "Preset {n}",
   "ui.uq3-grad-third": "Third colour",
-  "ui.uq3-grad-reset": "Item colours"
+  "ui.uq3-grad-reset": "Item colours",
+  "ui.fx2-track": "Faction track",
+  "ui.fx2-track-tip": "Your side's next faction card, and the map whose first clear gives it.",
+  "ui.fx2-limited": "Faction cards are limited: they can't be fused or melted."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

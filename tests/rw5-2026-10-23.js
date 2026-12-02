@@ -3,7 +3,7 @@
 //   1. packs by map: every live basic-pack card has a map and the tier of the map where it is first found (Pack 1 Maps 0-6, 2 7-13, 3 14-20,
 //      4 after; a side map from the map that unlocks it), no volcanic card in Pack 1, the three packs read pools 1 / 2 / 3, the data
 //      mistakes HUB3 listed are fixed (the hub's JSON marks them), the 8 Hummingbirds in the faction pool, ember-tetra-3caj renamed;
-//   2. the faction pool and the standard pattern: factionPatternRarity (C,C,C,U,C,C,U,C,U,R; R skipped before Map 14, PP-2; climbs when a
+//   2. the faction pool (FACTION2 2026-12-01 retired the standard pattern below; tests/faction2-2026-12-01.js has the track): was factionPatternRarity (C,C,C,U,C,C,U,C,U,R; R skipped before Map 14, PP-2; climbs when a
 //      rarity runs out), both sides + 1 of each Base card, copies = the deck cap, set vs random rewards, the tutorial's 3 + 3;
 //   3. the pacing check (tools/rw5_faction_pacing_2026_10_23.js) is current and the first Rare comes no earlier than Map 14;
 //   4. PP-3: only tutorial base + babies start at Level 0 (Bee Knight, Forager Ant at 1; the Sparrow Chick at 0); TU2's faction Level 0 off;
@@ -44,7 +44,9 @@ const shop = (()=>{ const s = B.grab('SHOP_PACKS_DEFAULT'); return eval('(' + s.
 ok(JSON.stringify(['bronze', 'silver', 'gold'].map(id=> (shop.find(p=> p.id === id) || {}).pool)) === '[1,2,3]', '1. the Hedgerow Pouch, Tidemire Chest and Highcrest Case read pools 1 / 2 / 3');
 ok(/const PACK_TIER_POOL = \{bronze:1, silver:2, gold:3\};/.test(app) && /if\(PACK_TIER_POOL\[o\.id\] && \(\+o\.pool \|\| 1\) === 1\) o\.pool = PACK_TIER_POOL\[o\.id\];/.test(app), '1. an old pack edit that says pool 1 reads as the pack\'s own pool (normalizePack)');
 ok(/const BASIC_PACK_TIERS = \[1, 2, 3, 4\];/.test(app) && /function baseTrackPool\(\)\{ return packCardPool\(getCardDefs\(\), 'basic', true, true\); \}/.test(app) && /packCardPool\(defs, 'basic', false, true \/\* RW3: a drop keeps/.test(app), '1. the base track and the drop read every pack tier (pool \'basic\', gated)');
-['gold-throated-acolyte', 'violet-vane-fletcher', 'sunthroat-courier', 'voidfeather-scout', 'crimson-wing-duelist-cadet', 'cobalt-talon-skirmisher', 'dominion-nestguard'].forEach(id=> ok(byId[id] && byId[id].source && byId[id].source.tier === 11 && byId[id].source.side === 'tribes', `1. ${id} is in the faction pool (Hummingbird side)`));
+['gold-throated-acolyte', 'sunthroat-courier', 'voidfeather-scout', 'dominion-nestguard'].forEach(id=> ok(byId[id] && byId[id].source && byId[id].source.tier === 11 && byId[id].source.side === 'tribes', `1. ${id} is in the faction pool (Hummingbird side)`));
+// 2026-12-01 (FACTION2, leaveThePool): the three Starter-rarity Hummingbirds went to the starter set (Faction-Starter, not pool cards; the Otter side has none)
+['violet-vane-fletcher', 'crimson-wing-duelist-cadet', 'cobalt-talon-skirmisher'].forEach(id=> ok(byId[id] && !byId[id].source && byId[id].rarity === 'starter', `1. ${id} left the faction pool for the starter set (FACTION2)`));
 ok(!byId['cobalt-talon-fledgling'].source, '1. the Cobalt-talon Fledgling stays Base (the Hummingbird starting deck)');
 ok(!byId['greyplume-fledgling'].source && byId['greyplume-fledgling'].awaitingSource, '1. the Greyplume Fledgling still awaits the owner (awaitingSource)');
 ok(byId['ember-tetra'] && !byId['ember-tetra-3caj'] && /'ember-tetra-3caj': 'ember-tetra'/.test(app), '1. ember-tetra-3caj is ember-tetra (the live row skipped: CARD_ID_RENAMED)');
@@ -58,25 +60,11 @@ ok(fixed >= 12 && open.length <= 3, `1. the hub's mistakes list marks RW5's fixe
 ok((PP.outsideFaction || []).filter(c=> c.kind === 'otter').length <= 2 && (PP.outsideFaction || []).filter(c=> c.kind === 'hummingbird').length <= 2, '1. outside the faction pool: at most 2 otters and 2 hummingbirds');
 const hold = /const BUDGET_HOLD = new Set\(\[([^\]]*)\]\)/.exec(rd('tools/rw5_pack_tiers_2026_10_23.js')); ok(hold && (hold[1].match(/'[a-z-]+'/g) || []).length === 10, '1. ten cards held at their source map (re-pointing puts six over budget; four are a map\'s first-clear pack card): listed for the owner');
 
-// ---- 2. the faction pool and the standard pattern
-const slice = (a, b)=>{ const i = app.indexOf(a), j = app.indexOf(b, i); return app.slice(i, j); };
-const defs = {}; cards.filter(c=> !c.pool).forEach(c=> defs[c.id] = c);
-const T = new Function('getCardDefs', 'isEquipmentDef', 'isEasterEgg', 'copiesOwned', 'trackMapReached', 'loadFactionPool', 'saveFactionPool', 'factionReward', 'conquestMapCleared',
-  slice('// ROAD_RARITY:BEGIN', '// ROAD_RARITY:END') + slice('// FACTION_REWARD_TRACK:BEGIN', '// FACTION_REWARD_TRACK:END') + '\nreturn {FACTION_STANDARD_PATTERN, FACTION_PATTERN_RARE_FROM_MAP, factionPatternRarity, FACTION_SIDE_WEIGHT, factionClimbWant};')(
-  ()=> defs, ()=> false, ()=> false, ()=> 0, ()=> 0, ()=> ({received: 0}), ()=>{}, ()=> null, ()=> false);
-ok(T.FACTION_STANDARD_PATTERN.join(',') === 'common,common,common,uncommon,common,common,uncommon,common,uncommon,rare', '2. the standard pattern is C,C,C,U,C,C,U,C,U,R');
-ok(T.FACTION_PATTERN_RARE_FROM_MAP === 14, '2. PP-2: the pattern\'s R waits for Map 14');
-const full = {common: 50, uncommon: 40, rare: 10, veryrare: 2};
-const seq = (map, n, left)=>{ const out = []; let step = 0; for(let i = 0; i < n; i++){ const r = T.factionPatternRarity(step, map, left || full, {sides: []}); out.push(r.rarity); step += r.steps; } return out; };
-ok(seq(0, 10).join(',') === 'common,common,common,uncommon,common,common,uncommon,common,uncommon,common', '2. before Map 14 the 10th step (R) is skipped: ' + seq(0, 10).join(','));
-ok(seq(14, 10)[9] === 'rare' && seq(14, 10).slice(0, 9).every(r=> r === 'common' || r === 'uncommon'), '2. from Map 14 the 10th reward is a Rare');
-ok(seq(14, 4, {common: 0, uncommon: 9, rare: 9, veryrare: 0}).join(',') === 'uncommon,uncommon,uncommon,rare', '2. no Commons left: the block climbs one rarity (C->U, U->R)');
-ok(seq(5, 3, {common: 0, uncommon: 0, rare: 9}).every(r=> r === null), '2. before Map 14 a pool with only Rares left gives nothing by the pattern (the gated random draw takes over)');
-ok(seq(15, 2, {common: 0, uncommon: 0, rare: 0, veryrare: 4}).every(r=> r === null), '2. Very Rare still waits for its gate (Map 20 and the Volcano Lair)');
-ok(T.factionClimbWant('own', 0, 5) === 2 && T.factionClimbWant('own', 2, 3) === 0 && T.factionClimbWant('other', 0, 5) === 1 && T.factionClimbWant('base', 0, 1) === 1 && T.factionClimbWant('own', 1, 0) === 0, '2. factionClimbWant: 2 of your side, 1 of the other side and of Base, never past the copies left');
-ok(/const FACTION_POOL_RW5 = true;/.test(app) && /return fac\.concat\(factionPoolBaseIds\(defs\)/.test(app) && /maxCopiesForRarity\(d\.rarity === 'starter' \? 'common' : d\.rarity\)/.test(app), '2. the pool: both sides + shared + 1 of each Base card; copies = the deck cap');
-ok(/run:\(\)=> factionRandomReward\(\)/.test(app) && /factionPackPoolPick\(list, rnd, got\.length\)/.test(app), '2. random faction rewards: the 🎁 token and a faction pack\'s own cards (out of the pool)');
-ok(/const FACTION_CLIMB_HOLD = \{own:2, shared:2, other:1, base:1\};/.test(app) && /factionClimbWant\(factionSideOf\(defs\[id\]\)/.test(app), '2. climbing the rarity tree: the pattern moves on once you hold 2 of your side\'s cards (1 of the other side\'s)');
+// ---- 2. the faction pool (2026-12-01, FACTION2: the standard pattern, the climb and the Base cards in the pool are retired; the predictable track and the
+// pool's draws are tests/faction2-2026-12-01.js's)
+ok(!/const FACTION_STANDARD_PATTERN = /.test(app) && !/function factionClimbWant\(/.test(app), '2. the standard pattern and its climb are retired (FACTION2-2 a: the predictable track)');
+ok(/function factionPoolCardIds\(\)\{[\s\S]{0,400}isFactionPoolDef\(d\)/.test(app) && /maxCopiesForRarity\(d\.rarity === 'starter' \? 'common' : d\.rarity\)/.test(app), '2. the pool: both sides + the Ford folk (no Base card since FACTION2); copies = the deck cap');
+ok(/run:\(\)=> factionReward\(\)/.test(app) && /faction2Draw\(st, own, rnd, map, owed, got\)/.test(app), '2. random faction rewards: the 🎁 token and a faction pack\'s cards (out of the pool)');
 ok(/const TUTORIAL_FACTION_REWARDS = \[3, 3\];/.test(app) && /return tutorialFactionRewards\(1, forGrant\)/.test(app) && /return tutorialFactionRewards\(2, forGrant\)/.test(app), '2. the tutorial pays faction rewards x3, then x3 again');
 
 // ---- 3. pacing

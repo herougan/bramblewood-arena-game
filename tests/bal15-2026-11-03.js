@@ -38,7 +38,7 @@ const WIDE = J('docs/balance/bal15/measure-wide-2026-11-03.json');
   const u = J('docs/balance/bal15/budget-use-2026-11-03.json'), rg = u.rows.find(r => r.id === 'otter-royal-guard');
   ok(rg && rg.verdict[1] === 'in band' && rg.S[1] < rg.S[0], `Royal Guard in band at the new price (S ${rg && rg.S.join(' -> ')}, cap-1 use ${rg && rg.use.join(' -> ')}): no re-fit`);
   ok(!u.newOver.length && !u.newUnder.length, 'no in-play card left the budget band through BAL15\'s prices');
-  const C = J('canonical/cards.json').find(c => c.id === 'otter-royal-guard'); ok(C.attack === 3 && C.health === 6, 'Royal Guard stays 3/6'); }
+  const C = J('canonical/cards.json').find(c => c.id === 'otter-royal-guard'); ok(C.attack === 3 && (C.health === 6 || (C.health === 15 && /FACTION2-build/.test(C.creatorNote || ''))), 'Royal Guard stays 3/6 (3/15 at its Map 30 track map since FACTION2-3 a)'); }
 
 // ---- 3. the tempo term (BAL12-3) -----------------------------------------------------------------------------------------------------
 { const BB = require(path.join(ROOT, 'bramblewood-budget.js')), t = J('docs/balance/bal15/tempo-cap-2026-11-03.json');

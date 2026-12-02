@@ -43,7 +43,7 @@ function make(o){
     hatchlingIds: ()=> ctx.hatch, cardBaseLevel: d=> d ? (d.base != null ? d.base : 1) : 1, cardSourceOf: d=> ({kind: d.src || 'pack'}), statsAtLevel: (d, L)=> ({attack: d.attack + L, health: d.health + L}),
     getCardLevel: id=> { if(ctx.hatch.has(id) && !(ctx.myCardLevels[id] > 0)) return 0; const d = BASE[id]; const b = d ? (d.base != null ? d.base : 1) : 1; return Math.max(b, Math.min(11, ctx.myCardLevels[id] || 0)); },
     forgeBaseDef: id=> BASE[id], noteDuplicateFed: ()=>{}, maxCopiesForRarity: r=> MAXC[r || 'common'] || 10, levelCostMult: ()=> 1, levelUpMats: ()=> ({}),
-    canDisenchantCard: d=> !!d && d.src !== 'base', disenchantValue: ()=> 7, grantCurrency: (k, v)=>{ ctx.myCurrencies[k] += v; }, saveCurrencies: ()=>{},
+    canDisenchantCard: d=> !!d && d.src !== 'base', isFactionPoolDef: d=> !!(d && d.factionPool) /* 2026-12-01 (FACTION2) */, disenchantValue: ()=> 7, grantCurrency: (k, v)=>{ ctx.myCurrencies[k] += v; }, saveCurrencies: ()=>{},
     cardRarityTier: d=> (d && d.rarity) || 'common', DUPLICATE_DIVISOR: {common: 18.75, uncommon: 18.75, rare: 18.75, legendary: 15}};
   ctx.getCardDefs = ()=>{ const out = {}; Object.keys(BASE).forEach(id=>{ out[id] = Object.assign({}, BASE[id], {level: ctx.getCardLevel(id)}); }); return out; };
   ctx.duplicateValue = id=>{ const full = ctx.F.forgeSpentOn(id, 10), k = ctx.DUPLICATE_DIVISOR[(BASE[id] || {}).rarity] || 18.75; return {dust: Math.round(full.dust / k), gold: Math.round(full.gold / k)}; };

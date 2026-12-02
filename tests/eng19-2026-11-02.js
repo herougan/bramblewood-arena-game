@@ -84,7 +84,7 @@ ok(hitBy('x-kingw') === 5, `#13: a Waiting Majesty unit does nothing (${hitBy('x
   // 2026-11-03 (DEC1, ENG19-2): Royal Guard carries On Play +3 Shield to every ally; Majesty is still on no card (ENG19-1)
   const gs = list.filter(c=> /grantShield/.test(JSON.stringify(c.effects || {}))).map(c=> c.id);
   // 2026-11-25 (TESTFIX11): CARDVET1a (Hedgehog Matron) and CARDVET1b (Alpine Marmot) gave two more cards an On Play Shield for 2 allies
-  ok(!/"majesty"/.test(s) && gs.slice().sort().join() === 'alpine-marmot,hedgehog-herbalist,otter-royal-guard', '#13 / #15: Majesty is on no card; Grant Shield on Royal Guard (DEC1, ENG19-2), Hedgehog Matron and Alpine Marmot (CARDVET1a/b): ' + gs.join()); }
+  ok(!/"majesty"/.test(s) && gs.slice().sort().join() === 'alpine-marmot,cobalt-talon-captain,hedgehog-herbalist,otter-royal-guard', '#13 / #15: Majesty is on no card; Grant Shield on Royal Guard (DEC1, ENG19-2), Hedgehog Matron and Alpine Marmot (CARDVET1a/b), the Cobalt Talon Captain (FACTION2, the Royal Guard\'s mirror): ' + gs.join()); }
 
 // ---- #14 the 💠 number ----------------------------------------------------------------------------------------------------
 { const {e, P} = mk(7); const sh = spawn(e, P, 2, 'x-shell'); spawn(e, P, 1, 'x-hit5'); const ev = []; e.resolveCombat(P, so, {}, ev, 1); e.resolveCombat(P, so, {}, ev, 1);

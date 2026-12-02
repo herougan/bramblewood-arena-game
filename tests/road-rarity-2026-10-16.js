@@ -87,8 +87,8 @@ const sh = n=> PK.packCommonShare(n);
 for(let n = 2; n < 40; n++) ok(sh(n) <= sh(n - 1), `3. Pack ${n} has no more commons than Pack ${n - 1}`);
 ok(PK.packNumberOf({id:'bronze'}) === 1 && PK.packNumberOf({id:'silver'}) === 2 && PK.packNumberOf({id:'gold'}) === 3 && PK.packNumberOf({id:'mystery'}) === null, '3. Hedgerow Pouch, Tidemire Chest, Highcrest Case are Packs 1-3; the Mystery Booster has no number');
 ok(PK.packNumberOf({id:'gold-adv', baseId:'gold'}) === 3, '3. an Advanced pack keeps its pack number');
-// 2026-11-16 (TESTFIX5): CONTENT14 added a second filter after it (factionLeaderHeld)
-ok(/function legendaryHeldBack\(d\)/.test(src) && /!legendaryHeldBack\(defs\[id\]\)[^;\n]*\); if\(!live\.length\)/.test(src), '3. faction rewards hold back Legendaries before Map 21');
+// 2026-12-01 (FACTION2): a faction card comes no earlier than its release map (faction2Drawable), and the Ford folk's Legendary (the Old Willow) is released on Map 53
+ok(/function legendaryHeldBack\(d\)/.test(src) && /faction2MapOf\(id\) > map/.test(src) && /\[53, 'old-willow-of-the-ford'\]/.test(src), '3. faction rewards hold back Legendaries before Map 21 (released on Map 53)');
 
 // 4. the field curriculum
 ok(/const MISTY_MAPS = new Set\(\['m1', 'mo', 'mtut'\]\);/.test(src), '4. 0-T (the Tutorial) is misty');

@@ -5223,5 +5223,8 @@
  "Colour {n}": "நிறம் {n}",
  "Preset {n}": "முன்னமைவு {n}",
  "Third colour": "மூன்றாம் நிறம்",
- "Item colours": "பொருளின் நிறங்கள்"
+ "Item colours": "பொருளின் நிறங்கள்",
+ "Faction track": "பிரிவுப் பாதை",
+ "Your side's next faction card, and the map whose first clear gives it.": "உங்கள் பிரிவின் அடுத்த அட்டை, அதைத் தரும் வரைபடத்தின் முதல் வெற்றி.",
+ "Faction cards are limited: they can't be fused or melted.": "பிரிவு அட்டைகள் குறைவு: இணைக்கவோ உருக்கவோ முடியாது."
 }

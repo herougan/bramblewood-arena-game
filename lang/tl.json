@@ -5221,5 +5221,8 @@
  "Colour {n}": "Kulay {n}",
  "Preset {n}": "Preset {n}",
  "Third colour": "Ikatlong kulay",
- "Item colours": "Kulay ng item"
+ "Item colours": "Kulay ng item",
+ "Faction track": "Landas ng paksiyon",
+ "Your side's next faction card, and the map whose first clear gives it.": "Ang susunod na card ng panig mo, at ang mapang magbibigay nito sa unang clear.",
+ "Faction cards are limited: they can't be fused or melted.": "Limitado ang faction card: hindi mai-fuse o matutunaw."
 }

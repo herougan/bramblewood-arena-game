@@ -85,7 +85,7 @@ function makeCopies(o){
     getCardLevel: id=> { const d = BASE[id]; const b = d ? (d.base != null ? d.base : 1) : 1; return Math.max(b, Math.min(11, ctx.myCardLevels[id] || 0)); },
     forgeBaseDef: id=> BASE[id], duplicateValue: ()=> ({dust: 10, gold: 5}), noteDuplicateFed: ()=>{}, maxCopiesForRarity: ()=> 3,
     forgeSpentOn: (id, L)=> ({dust: 100 * L, gold: 50 * L}), levelUpCostRaw: ()=> ({dust: 100, gold: 50}), levelUpMats: ()=> ({}),
-    canDisenchantCard: d=> !!d && d.src !== 'base', disenchantValue: ()=> 7, grantCurrency: (k, v)=>{ ctx.myCurrencies[k] += v; }, saveCurrencies: ()=>{},
+    canDisenchantCard: d=> !!d && d.src !== 'base', isFactionPoolDef: d=> !!(d && d.factionPool) /* 2026-12-01 (FACTION2) */, disenchantValue: ()=> 7, grantCurrency: (k, v)=>{ ctx.myCurrencies[k] += v; }, saveCurrencies: ()=>{},
     ratingWeightOf: ()=> 1, ratingLevelFactor: L=> L, deckLevelFrom: ()=> -1};
   ctx.getCardDefs = ()=>{ const out = {}; Object.keys(BASE).forEach(id=>{ const d = BASE[id], L = ctx.getCardLevel(id), st = statsAt(d, L); out[id] = Object.assign({}, d, st, {level: L}); }); return Object.assign(out, ctx.matchDefsOverlay); };
   vm.createContext(ctx);

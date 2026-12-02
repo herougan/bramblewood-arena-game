@@ -284,6 +284,11 @@ MANUAL = {
   'the-bushmaster': ('bushmaster', None, 'name', 'NEWCARDS3: Lachesis'),
   'tallgrass-serval': ('serval', None, 'name', 'NEWCARDS3'),
   'moonlit-assassin-bug': ('assassin bug', None, 'name', 'NEWCARDS3'),
+  # 2026-12-01 (package FACTION2-build): the Ford folk (docs/design/faction2-2026-12-01.md section 3)
+  'ford-dragonfly': ('dragonfly', None, 'name', 'FACTION2: the emperor dragonfly'), 'ford-crayfish': ('crayfish', None, 'name', 'FACTION2: the noble crayfish'),
+  'ford-polecat': ('polecat', None, 'name', 'FACTION2: the European polecat'), 'ford-black-stork': ('stork', None, 'name', 'FACTION2: the black stork'),
+  'ford-wels-catfish': ('catfish', None, 'name', 'FACTION2: the wels catfish'), 'ford-capybara': ('capybara', None, 'name', 'FACTION2'),
+  'ford-crane': ('crane', None, 'name', 'FACTION2: the common crane'), 'ford-giant-salamander': ('salamander', None, 'name', 'FACTION2: the Chinese giant salamander'),
 }
 
 # ---------- name words (longest first) ----------

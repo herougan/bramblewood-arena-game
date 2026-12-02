@@ -11,6 +11,12 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
   - c) Not yet
 - **Default:** a
 
+**FACTION2-4. Otter Centurion: starting deck or faction track?** · Decide · Faction · asked 2026-12-02
+- FACTION2 puts the Otter Centurion (Rare) on the Otter track at Map 43, but it is still in the Otter starting deck (the code's default and your live tutorial setup), so Otter players hold one from the start. Copies held count against the pool, so nothing breaks; it is just a Rare before Map 14.
+  - a) Take it out of the starting deck (a top-up card fills the slot)
+  - b) Keep both
+- **Default:** a
+
 **CPU2-1. Run the turn planner on the road CPU** · Decide · Engine · asked 2026-11-28
 - Road fights on Maps 0-20 use the Basic CPU, which skips the turn planner (your note #26 asks for it; A1, not built). Measured: with it, players win 2.9 ± 0.4 points less on Basic fights; road 107 → 84 of 131 in band, mostly Map 1 (1-2 drops 32). Map 1 would need a retune first.
   - a) Planner at Basic, noise kept; retune
@@ -52,6 +58,22 @@ _Generated from `decisions.json` (2026-11-22). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**PERSONAL1-1. Your battlefield on road fights** · Decide · Art · asked 2026-12-02 · decided 2026-12-02
+- You can earn battlefields and pick one. Road fights could keep each map's own floor (its look and field effects match), or show your pick. Arena, PvP and Practice always show your pick.
+  - a) Road keeps the map's own floor
+  - b) Your pick everywhere
+  - c) Your pick on cleared maps only
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Road keeps the map's own floor
+
+**PERSONAL1-2. Emotes from strangers in PvP** · Decide · PvP · asked 2026-12-02 · decided 2026-12-02
+- Players send picture emotes (no text), at most 3 a round, with a mute button. Should rivals' emotes show by default?
+  - a) On, with mute and a setting
+  - b) Off until you turn them on
+  - c) Friends only
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) On, with mute and a setting
 
 **ROADFIX8-2. Too-hard fights the cards can't fix** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
 - 14 fights stay too hard (e.g. 17-8 wins 5%); on 12 of them even the weakest legal deck from the list is under band, so the fight level, fields or Shield / Health are the cause. Also: 3-7, 8-8, 11-8 and 16-5 pin a showcase card that isn't in their deck.

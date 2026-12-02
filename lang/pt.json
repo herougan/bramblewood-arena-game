@@ -5222,5 +5222,8 @@
  "Colour {n}": "Cor {n}",
  "Preset {n}": "Predefinição {n}",
  "Third colour": "Terceira cor",
- "Item colours": "Cores do item"
+ "Item colours": "Cores do item",
+ "Faction track": "Trilha da facção",
+ "Your side's next faction card, and the map whose first clear gives it.": "A próxima carta do seu lado e o mapa cuja primeira vitória a dá.",
+ "Faction cards are limited: they can't be fused or melted.": "Cartas de facção são limitadas: não se fundem nem derretem."
 }

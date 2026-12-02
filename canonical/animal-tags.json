@@ -65,11 +65,11 @@
   }
  ],
  "counts": {
-  "cards": 984,
-  "creatures": 885,
-  "tagged": 887,
-  "animals": 408,
-  "groups": 155,
+  "cards": 1014,
+  "creatures": 915,
+  "tagged": 917,
+  "animals": 413,
+  "groups": 159,
   "withSubtype": 100,
   "proposed": 20,
   "subtype": {
@@ -93,26 +93,26 @@
    "art": 53,
    "ee": 8,
    "flavor": 14,
-   "icon": 47,
-   "name": 672,
+   "icon": 48,
+   "name": 681,
    "proposed": 20,
-   "type": 71
+   "type": 91
   },
   "topGroups": {
-   "otter": 34,
+   "hummingbird": 44,
+   "otter": 42,
    "fish": 33,
-   "hummingbird": 32,
    "beetle": 21,
+   "turtle": 19,
    "fox": 19,
    "lizard": 18,
-   "turtle": 18,
    "frog": 18,
    "cat": 17,
    "bat": 17,
+   "duck": 17,
+   "salamander": 17,
    "wolf": 16,
    "rabbit": 16,
-   "duck": 16,
-   "salamander": 16,
    "snake": 15,
    "heron": 14,
    "crow": 13,
@@ -10398,6 +10398,314 @@
    "group": "rat",
    "subtype": null,
    "how": "name"
+  },
+  {
+   "id": "rivergate-bulwark",
+   "name": "Rivergate Bulwark",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "rivergate-toll-keeper",
+   "name": "Rivergate Toll-keeper",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "rivergate-sapper",
+   "name": "Rivergate Sapper",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "rivergate-quartermaster",
+   "name": "Rivergate Quartermaster",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "prefect-of-rivergate",
+   "name": "Prefect of Rivergate",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "rivergate-admiral",
+   "name": "Rivergate Admiral",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "rivergate-consul",
+   "name": "Rivergate Consul",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "imperator-of-rivergate",
+   "name": "Imperator of Rivergate",
+   "icon": "🦦",
+   "creature": true,
+   "animal": "otter",
+   "group": "otter",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "andean-hillstar",
+   "name": "Andean Hillstar",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunspire-skyguide",
+   "name": "Sunspire Skyguide",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "cobalt-talon-captain",
+   "name": "Cobalt Talon Captain",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "crimson-wing-duelmaster",
+   "name": "Crimson Wing Duelmaster",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunfeather-gatewarden",
+   "name": "Sunfeather Gatewarden",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "long-billed-starthroat",
+   "name": "Long-billed Starthroat",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunfeather-nectar-steward",
+   "name": "Sunfeather Nectar-steward",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "green-backed-firecrown",
+   "name": "Green-backed Firecrown",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunspire-chorister",
+   "name": "Sunspire Chorister",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunfeather-viceroy",
+   "name": "Sunfeather Viceroy",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunspire-high-cantor",
+   "name": "Sunspire High Cantor",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "sunfeather-matriarch",
+   "name": "Sunfeather Matriarch",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "hummingbird",
+   "group": "hummingbird",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "ford-dragonfly",
+   "name": "Ford Dragonfly",
+   "icon": "🪰",
+   "creature": true,
+   "animal": "dragonfly",
+   "group": "dragonfly",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the emperor dragonfly"
+  },
+  {
+   "id": "ford-crayfish",
+   "name": "Ford Crayfish",
+   "icon": "🦞",
+   "creature": true,
+   "animal": "crayfish",
+   "group": "lobster",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the noble crayfish"
+  },
+  {
+   "id": "ford-polecat",
+   "name": "Ford Polecat",
+   "icon": "🦡",
+   "creature": true,
+   "animal": "polecat",
+   "group": "polecat",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the European polecat"
+  },
+  {
+   "id": "ford-pond-turtle",
+   "name": "Ford Pond Turtle",
+   "icon": "🐢",
+   "creature": true,
+   "animal": "turtle",
+   "group": "turtle",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "ford-black-stork",
+   "name": "Ford Black Stork",
+   "icon": "🪶",
+   "creature": true,
+   "animal": "stork",
+   "group": "stork",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the black stork"
+  },
+  {
+   "id": "ford-wels-catfish",
+   "name": "Ford Wels Catfish",
+   "icon": "🐟",
+   "creature": true,
+   "animal": "catfish",
+   "group": "catfish",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the wels catfish"
+  },
+  {
+   "id": "truce-swan",
+   "name": "Truce Swan",
+   "icon": "🦢",
+   "creature": true,
+   "animal": "swan",
+   "group": "duck",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "ford-capybara",
+   "name": "Ford Capybara",
+   "icon": "🦫",
+   "creature": true,
+   "animal": "capybara",
+   "group": "rodent",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2"
+  },
+  {
+   "id": "ford-crane",
+   "name": "Ford Crane",
+   "icon": "🪶",
+   "creature": true,
+   "animal": "crane",
+   "group": "crane",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the common crane"
+  },
+  {
+   "id": "ford-giant-salamander",
+   "name": "Ford Giant Salamander",
+   "icon": "🦎",
+   "creature": true,
+   "animal": "salamander",
+   "group": "salamander",
+   "subtype": null,
+   "how": "name",
+   "note": "FACTION2: the Chinese giant salamander"
   }
  ]
 }

@@ -59,8 +59,9 @@ const fn = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw n
   ok((got['house-cat'] || 0) <= 4, 'M2: the card you hold six of is not the one handed out again (' + (got['house-cat'] || 0) + ')');
   const three = ctx.roll({id: 'y', cards: 3, pool: 1}, {newFirst: true, gated: true});
   ok(new Set(three).size === 3, 'M2: no card twice inside one pack while the pool has more: ' + three.join(','));
-  ok(/FIX8, QA2 M2/.test(fn('rollFactionPackCards')) && /FIX8, QA2 M2/.test(fn('factionPackPoolPick')), 'M2: the faction pack\'s own and general cards pick new ones first');
-  ok(/factionDrawSet\(TUTORIAL_FACTION_REWARDS\[stage - 1\], null, loadFactionChoice\(\) !== 'both'\)/.test(src) && /factionSideOf\(defs\[id\]\) === 'other'/.test(fn('factionSetPick')), 'M2: the tutorial reward cards are drawn from your own side and the shared cards (not for a "both" pick)');
+  // 2026-12-01 (FACTION2): the pack's pool draws (faction2Draw) and its basic-pack fallback keep new-first; the tutorial windows are the track step + own-side draws
+  ok(/FIX8, QA2 M2/.test(fn('rollFactionPackCards')) && /REWARD_NEW_FIRST/.test(fn('faction2Draw')), 'M2: the faction pack\'s own and general cards pick new ones first');
+  ok(/faction2OwnDraw\(st, null, ids\)/.test(fn('tutorialFactionRewards')) && /faction2OwnSides\(\)\.map\(faction2SideIds\)/.test(fn('faction2OwnDraw')), 'M2: the tutorial reward cards are drawn from your own side only (never the other side\'s)');
 }
 
 // ------------------------------------------------------------ M4 road wins and the Forge achievements

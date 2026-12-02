@@ -4818,11 +4818,25 @@ const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MA
 // A pack's source tier is its number up to 10, then 100 + its number (Pack 11 = tier 111), so it never reads as the Factions pool (11) or the Mystery Booster (99).
 const PACK_SCHEDULE = [[1, 0, 6], [2, 7, 12], [3, 13, 20], [4, 21, 31], [5, 32, 40], [6, 41, 50], [7, 51, 60], [8, 61, 70], [9, 71, 80], [10, 81, 90], [11, 91, 100], [12, 101, 115], [13, 116, 130], [14, 131, 145], [15, 146, 160], [16, 161, 175], [17, 176, 190]].map(([pack, from, to])=> ({pack, from, to, tier: pack <= 10 ? pack : 100 + pack}));
 const PACK_TIER_FROM_MAP = {1: 0, 2: 7, 3: 13}; // the end-of-map packs that pay a pool (bronze, silver, gold: mapEndPackId)
+// 2026-12-01 (package FACTION2, FACTION2-1..3 a; docs/design/faction2-2026-12-01.json): each side's predictable track, [step, card]: step = the main map
+// whose first clear gives it ('T1' / 'T2': the tutorial's two faction windows, Map 0); a Common comes as 2 copies. A card enters the Factions pool on
+// that map, which is also its budget map (cardObtainMap). FACTION2_GENERIC: the side-neutral Ford folk, [map, card], only in a faction pack's open slot.
+const FACTION2_TRACK = {
+  otters: [['T1', 'rivergate-recruit'], ['T2', 'shell-cracker'], [0, 'otter-ferryman'], [1, 'otter-shieldback'], [2, 'otter-angler'], [4, 'otter-netmender'], [5, 'mist-net-otter'], [6, 'otter-flag-bearer'], [8, 'oathsworn-legionary'], [9, 'net-thrower'], [11, 'otter-lantern-bearer'], [14, 'legate-of-rivergate'], [16, 'river-warden'], [18, 'riverstone-slinger'], [20, 'optio-of-the-ford'],
+    [21, 'clap-net-trapper'], [22, 'shellwright-apprentice'], [23, 'rivergate-drummer'], [24, 'otter-scout'], [25, 'birdlime-dauber'], [26, 'pike-lancer'], [28, 'rivergate-bulwark'], [30, 'otter-royal-guard'], [32, 'marshal-of-rivergate'], [40, 'rivergate-tribune'],
+    [41, 'helmeted-otter'], [42, 'riverbed-diver'], [43, 'otter-centurion'], [44, 'rivergate-toll-keeper'], [46, 'rivergate-sapper'], [48, 'rivergate-quartermaster'], [50, 'prefect-of-rivergate'], [53, 'rivergate-admiral'], [56, 'rivergate-consul'], [60, 'imperator-of-rivergate']],
+  hummingbirds: [['T1', 'nectar-sipper'], ['T2', 'sunthroat-courier'], [0, 'sunfeather-scout'], [1, 'dawn-bellringer'], [2, 'nectar-vintner'], [4, 'petal-fletcher'], [5, 'daily-post'], [6, 'honeyjoe-brewer'], [8, 'cobalt-talon-honour-guard'], [9, 'hummingbird-needler'], [11, 'lantern-bearer'], [14, 'gold-throat-elder'], [16, 'sunspire-envoy'], [18, 'ruby-throat-duelist'], [20, 'sunspire-choirmother'],
+    [21, 'dominion-nestguard'], [22, 'hush-wing-spy'], [23, 'crimson-wing-drumcaller'], [24, 'swordbill-challenger'], [25, 'voidfeather-scout'], [26, 'andean-hillstar'], [28, 'sunspire-skyguide'], [30, 'cobalt-talon-captain'], [32, 'crimson-wing-duelmaster'], [40, 'sunspire-sky-sovereign'],
+    [41, 'sunfeather-gatewarden'], [42, 'gold-throated-acolyte'], [43, 'long-billed-starthroat'], [44, 'sunfeather-nectar-steward'], [46, 'green-backed-firecrown'], [48, 'sunspire-chorister'], [50, 'sunfeather-viceroy'], [53, 'sunspire-high-cantor'], [56, 'mother-carrier'], [60, 'sunfeather-matriarch']],
+};
+const FACTION2_GENERIC = [[0, 'ferry-toll-frog'], [2, 'riverside-peddler'], [3, 'ford-dragonfly'], [6, 'ford-crayfish'], [14, 'truce-heron'], [21, 'ford-kingfisher'], [23, 'ford-polecat'], [26, 'ford-pond-turtle'], [29, 'ford-black-stork'], [33, 'ford-wels-catfish'], [41, 'truce-swan'], [44, 'ford-capybara'], [47, 'ford-crane'], [50, 'ford-giant-salamander'], [53, 'old-willow-of-the-ford']];
+const FACTION2_MAP = Object.fromEntries([].concat(FACTION2_TRACK.otters, FACTION2_TRACK.hummingbirds, FACTION2_GENERIC).map(([at, id])=> [id, typeof at === 'number' ? at : 0]));
+function faction2MapOf(id){ return FACTION2_MAP[id] != null ? FACTION2_MAP[id] : OBTAIN_MAP_OF.pack; } // a pool card on no list: the old pack map
 function cardObtainMap(d){
   if(!d || isEasterEgg(d)) return 0;
   const s = cardSourceOf(d);
   if(s.kind === 'map' || s.kind === 'secret'){ const n = s.id ? mapUnlockNumberOf(s.id) : null; return n == null ? 0 : n; }
-  if(s.kind === 'pack' && Number(s.tier) === 99) return OBTAIN_MAP_OF.mystery; if(s.kind === 'pack' && Number(s.tier) >= 11 && Number(s.tier) < 100) return OBTAIN_MAP_OF.pack;
+  if(s.kind === 'pack' && Number(s.tier) === 99) return OBTAIN_MAP_OF.mystery; if(s.kind === 'pack' && Number(s.tier) === 11) return faction2MapOf(d.id); if(s.kind === 'pack' && Number(s.tier) > 11 && Number(s.tier) < 100) return OBTAIN_MAP_OF.pack;
   // 2026-10-28 (package PACK1): a basic-pack card's pack and map come from the map lists (basicPackTierOf, cardFirstMapList), not from
   // source.tier / source.map. A basic-pack card in no map list and no pack extras is in no pack: not obtainable, Map 0 (as any unobtainable card).
   const pt = basicPackTierOf(d);
@@ -14359,20 +14373,18 @@ function achievementFactionChipHTML(achvId){ const n = achievementFactionCards(a
 // UI36_ACHVCARDS:BEGIN
 // 2026-11-08 (package UI36): the card rows of the Achievements page (the Card Rewards filter became Claim all, FIXPACK1). An achievement gives cards through
 // FACTION_REWARD_TRACK.achievements (N faction cards drawn from the faction pool when it is claimed). Which card is drawn is only known at the claim, so an unclaimed row
-// shows N face-down chips tinted with the rarity the pool's pattern will give next, and a claimed row shows the cards it gave (kept per browser in ui36AchvCards).
+// shows N face-down chips tinted with the rarity the next draw most likely is (ui36NextRarities), and a claimed row shows the cards it gave (kept per browser in ui36AchvCards).
 const UI36_CARDS_KEY = 'bramblewood_arena_achv_cards_v1';
 function ui36AchvCards(){ try{ const o = JSON.parse(localStorage.getItem(UI36_CARDS_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
 function ui36SaveAchvCards(id, ids){ try{ const o = ui36AchvCards(); o[id] = (o[id] || []).concat(ids); localStorage.setItem(UI36_CARDS_KEY, JSON.stringify(o)); }catch(e){} }
 function ui36AchvCardCount(def){ return achievementFactionCards(def.id) + (Array.isArray(def.cardIds) ? def.cardIds.length : 0); } // def.cardIds: a future fixed card (egg / hatchling / mark)
-// the rarities the next n set rewards will most likely be (factionSetPick's own rarity step, run forward; a Leader slot can still replace one)
+// the rarity the next n own-side draws most likely are (FACTION2: the lowest rarity your side still has drawable copies of)
 function ui36NextRarities(n){
   try{
-    const st = loadFactionPool(), defs = getCardDefs(), map = trackMapReached();
-    const live = Object.keys(st.left).filter(id=> st.left[id] > 0 && defs[id] && !isEquipmentDef(defs[id]) && !legendaryHeldBack(defs[id]) && !factionLeaderHeld(st, id));
-    const left = {}; live.forEach(id=>{ const k = factionRarityKey(defs[id].rarity); left[k] = (left[k] || 0) + factionClimbWant(factionSideOf(defs[id]), Math.max(copiesOwned(id), (st.given && st.given[id]) || 0), st.left[id]); });
-    const out = []; let step = st.patternStep | 0;
-    for(let i = 0; i < n; i++){ const pr = factionPatternRarity(step, map, left); out.push(pr.rarity || 'common'); step += pr.steps; if(pr.rarity && left[pr.rarity] > 0) left[pr.rarity]--; }
-    return out;
+    const st = loadFactionPool(), defs = getCardDefs(), map = trackMapReached(), owed = faction2Owed(st);
+    const ids = [].concat(...faction2OwnSides().map(faction2SideIds)).filter(id=> faction2Drawable(st, id, map, owed) > 0);
+    const r = ids.map(id=> defs[id].rarity || 'common').sort((a, b)=> RARITY_TIER_BANDS.indexOf(a) - RARITY_TIER_BANDS.indexOf(b))[0] || 'common';
+    return Array(n).fill(r);
   }catch(e){ return Array(n).fill('common'); }
 }
 function ui36CardsRowHTML(def, st){
@@ -16895,7 +16907,7 @@ function copySpareIdx(id, target){
 // RARITY_MAX_COPIES: Common 10, Uncommon 5, Rare 4 ...). The one rule for "Fuse all extras", "Disenchant extras", melting and the Fuse
 // tab: nothing that counts as an extra ever takes a card below a full deck's worth.
 function copiesBeyondCap(owned, cap){ return Math.max(0, (owned | 0) - Math.max(1, cap | 0)); }
-function fuseAllCountFor(id, cap){ const a = myCardCopies[id] || []; return Math.min(copySpareIdx(id).length, copiesBeyondCap(a.length, cap)); }
+function fuseAllCountFor(id, cap){ if(isFactionPoolDef(getCardDefs()[id])) return 0; /* FACTION2 (2026-12-01): faction cards are limited */ const a = myCardCopies[id] || []; return Math.min(copySpareIdx(id).length, copiesBeyondCap(a.length, cap)); }
 // What the cloud row carries (proposed column player_card_unlocks.copies, supabase/proposed/20261019_card_copy_levels.sql): each
 // copy's uid and level, best first. null when the card has no copy.
 // 2026-10-21 (package FG): every copy carries the card's level now; at most 200 of them (the column's check, card_copies_ok, refuses a
@@ -16961,7 +16973,7 @@ function copyTreatmentBonus(d, copy){
 // Was DISENCHANT_PCT of a Materia Unit (Common 2, Rare 8, Legendary 42 Dust).
 const DISENCHANT_DUST = Object.assign({}, UPGRADE_COSTS.disenchantDust); // 2026-10-23 (HUB2): canonical/upgrade-costs.json
 function disenchantValue(d, copy){ const base = DISENCHANT_DUST[cardRarityTier(d)] || DISENCHANT_DUST.common; return Math.max(1, Math.round(base * (1 + copyTreatmentBonus(d, copy)))); }
-function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(cardSourceOf(d).kind === 'base' || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
+function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(cardSourceOf(d).kind === 'base' || isFactionPoolDef(d) /* FACTION2 (2026-12-01): never melted, levels included */ || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
 function disenchantableCopies(id, keepUid){
   const d = getCardDefs()[id], copies = myCardCopies[id] || [];
   if(!d || copies.length < 2 || !canDisenchantCard(d)) return [];
@@ -17177,7 +17189,7 @@ function spareCopyIndex(id, uid){ if(!copyModelOn()) return -1; copyModelSync(id
 // Feeds one spare copy to a copy of the same card as Forge credit (owner, package NF item 4: the highest level copy first, then the
 // finest foil, then the oldest, unless the Forge's picker chose one).
 function feedDuplicate(id, uid){
-  const d = forgeBaseDef(id); if(!d || d.token) return false;
+  const d = forgeBaseDef(id); if(!d || d.token || isFactionPoolDef(d) /* FACTION2 (2026-12-01) */) return false;
   const i = spareCopyIndex(id, uid); if(i < 0) return false;
   const target = copyByUid(id, uid); if(!target || target === myCardCopies[id][i]) return false;
   const v = duplicateValue(id);
@@ -22320,7 +22332,7 @@ const ROAD_LEVEL_CURVE = {enemyFrom: 4, enemyGainPerMap: 0.0125, bossMaps: 0 /* 
 const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 // The mean 2A+H gain over Lv 1 of the live cards with stats at each level (tools/forge_curve_2026_10_19.js gain; the test checks it
 // against the cards), the BF curve; and the old +10% / +5% steps' (LEGACY_LEVEL_GAIN: 0.10 at Lv 3, 0.20 at 6, 0.30 at 9 ...).
-const FORGE_MEAN_GAIN = [[0, 1], [0.021, 2], [0.022, 3], [0.185, 4], [0.185, 5], [0.192, 6], [0.408, 7], [0.409, 8], [0.417, 9], [0.628, 10], [0.737, 11]]; // 2026-10-21 (BF5): N halved, the N multipliers, two skills at most, every card re-derived; 2026-10-31 (SKILL2, BUDGET2-6): refreshed for 3A + H and the SKILL2 re-fit (node tools/forge_curve_2026_10_19.js gain)
+const FORGE_MEAN_GAIN = [[0, 1], [0.024, 2], [0.025, 3], [0.182, 4], [0.182, 5], [0.19, 6], [0.392, 7], [0.393, 8], [0.402, 9], [0.603, 10], [0.705, 11]]; // the live cards' mean gain (node tools/forge_curve_2026_10_19.js gain); 2026-12-01 (FACTION2): refreshed for the 30 new faction cards. The road reads the enemy schedule, not this
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];
 function gainTableAt(pts, L){ L = Number(L) || 0; if(L <= pts[0][1]) return 0;
   for(let i = 1; i < pts.length; i++) if(L <= pts[i][1]) return pts[i-1][0] + (L - pts[i-1][1]) / (pts[i][1] - pts[i-1][1]) * (pts[i][0] - pts[i-1][0]);
@@ -27265,6 +27277,13 @@ function cnpDropsLineHTML(mapId, node, done){
     parts.push(`<span class="cnp-drop" role="img" aria-label="${escapeAttr(TX('ui.rw-drop-card', {p: fmtDropPct(card)}))}"><span aria-hidden="true"><i class="cnp-drop-back bw-back bk-unit"></i> ${fmtDropPct(card)}</span></span>${rankEmblemHTML(need, 'rw-mini')}`); }
   return `<div class="cnp-drops"><span class="cnp-drops-l">${escapeHtml(TX('ui.rw-drops'))}</span> ${parts.join('<span class="cnp-drops-sep" aria-hidden="true"> · </span>')}</div>`; // a div (2026-10-22, GD: was a <p>, which a card tile's divs would break open)
 }
+// FACTION2 (2026-12-01): the track view on a main map's last fight: your side's next track card (a Common x2) and the map whose first clear gives it.
+function faction2TrackLineHTML(mapId, node){
+  if(!node || node.kind === 'tutorial' || node.virtual || !factionMilestone(node)) return '';
+  let nx = null; try{ nx = faction2TrackNext(); }catch(e){} const d = nx && getCardDefs()[nx.id]; if(!d) return '';
+  const where = typeof nx.step === 'number' ? TX('ui.pg-map-n', {n: nx.step}) : TX('tutorial.tutorial'), tip = TX('ui.fx2-track') + '|' + TX('ui.fx2-track-tip');
+  return `<div class="cnp-drops fx2-track"><span class="cnp-drops-l" tabindex="0" data-zoom-tip="${escapeAttr(tip)}">🧭 ${escapeHtml(TX('ui.fx2-track'))}</span> <span class="cnp-drop" role="img" aria-label="${escapeAttr(d.name + (nx.copies > 1 ? ' ×' + nx.copies : '') + ', ' + where)}"><span class="cnp-drop-tile" data-zoom="${escapeAttr(nx.id)}" tabindex="0" aria-hidden="true">${cardChipHTML(d, {noDefid:true})}</span><span aria-hidden="true">${nx.copies > 1 ? '×' + nx.copies + ' ' : ''}· ${escapeHtml(where)}</span></span></div>`;
+}
 function fitFirstClearLabels(){
   document.querySelectorAll('.cnp-rw.is-done').forEach(box=>{
     const lab = box.querySelector('.cnp-rw-label'); if(!lab || !box.offsetWidth) return;
@@ -30602,6 +30621,7 @@ function renderConquestSubTab(body){
         ${c13NodeIsAdminTest(map.id) ? `<p class="cnp-c13-note">${escapeHtml(TX('ui.c13-panel-note'))}</p>` /* 2026-11-07 (CONTENT13): a test fight, no rewards */ : cnpRewardStripHTML(map.id, selectedNode, done, null)}
       </div>
       ${cnpDropsLineHTML(map.id, selectedNode, done) /* 2026-10-22 (package RW, owner N22-6): one short line of the small drop chances */}
+      ${faction2TrackLineHTML(map.id, selectedNode) /* FACTION2 (2026-12-01): the faction track's next card */}
       ${newSkillRibbonHTML(selectedNode)}
       ${selectedNode.skirm ? xrefPanelHTML(map, selectedNode) : '' /* 2026-10-31 (UI10, EE2): the map's skirmish: your deck or a reference set */}
       ${selectedNode.grantsItem && featureUnlockedSafe('fieldkit') ? `<p class="cnp-grants-item">${escapeHtml(TX('ui.node-grants-item', {max: KIT_USES_PER_FIGHT + 1}))}</p>` : '' /* 2026-10-18 (package Z) */}
@@ -32866,11 +32886,9 @@ const PG_STARTER_TOP_UP = ['pond-duck', 'acorn-chipmunk', 'cottontail', 'chipmun
 function starterTopUpList(cfg){ const t = cfg && Array.isArray(cfg.starterTopUp) ? cfg.starterTopUp : null;
   return !t || JSON.stringify(t) === JSON.stringify(PG_STARTER_TOP_UP) ? STARTER_CFG_DEFAULT.starterTopUp : t; }
 function starterDeckTarget(pick){ let r = 0; try{ r = typeof TUTORIAL_FACTION_REWARDS !== 'undefined' && TUTORIAL_FACTION_REWARDS ? TUTORIAL_FACTION_REWARDS[0] + TUTORIAL_FACTION_REWARDS[1] /* RW5 */ : tutorialRewardIds().length + tutorialRewards2(pick || 'both').length; }catch(e){} return Math.max(STARTER_SHOWN, DECK_SIZE - r); }
-// The tutorial's rewards are faction rewards (2026-10-23, package RW5, owner 19:27 item 10: "Change the otter/hummingbird rewards to just the
-// faction card rewards x3, then x3 again ... I don't want uncommons and rares being divvied out so fast"): Part 1 pays 3 set faction rewards,
-// Part 2 3 more (the standard pattern's first six steps: C, C, C, then U, C, C), drawn out of the faction pool once (factionDrawSet) and kept
-// in TUT_FACTION_RW_KEY so the results screen, the deck window and the grant show the same cards. The editor's Part 1 / Part 2 lists (and the
-// live __cfg:tutorial row's rewards2) are not read while this is on; null brings them back.
+// The tutorial's rewards are faction rewards (2026-10-23, package RW5, owner 19:27 item 10): Part 1 and Part 2 pay 3 faction cards each, drawn out of
+// the faction pool once and kept in TUT_FACTION_RW_KEY so the results screen, the deck window and the grant show the same cards. FACTION2 (2026-12-01):
+// each window is the track's step (T1, T2: a Common as 2 copies) topped up to 3 with own-side draws. The editor's Part 1 / Part 2 lists are not read.
 const TUTORIAL_FACTION_REWARDS = [3, 3];
 const TUT_FACTION_RW_KEY = 'bramblewood_tut_faction_rewards_v1';
 PROGRESS_KEYS.push(TUT_FACTION_RW_KEY);
@@ -32880,7 +32898,9 @@ function tutorialFactionRewards(stage, forGrant){ // forGrant: true = the grant 
   const defs = getCardDefs(); if(Array.isArray(o[stage])) return o[stage].filter(id=> defs[id]);
   if(forGrant === 'peek' || !loadFactionChoice() || (typeof matchState !== 'undefined' && matchState && matchState.adminTest)) return [];
   if(forGrant !== true && (stage === 2 ? loadTutorial2Done() : loadTutorialDone())) return []; // past it already (a save from before RW5): nothing to draw
-  const ids = factionDrawSet(TUTORIAL_FACTION_REWARDS[stage - 1], null, loadFactionChoice() !== 'both'); o[stage] = ids; // 2026-11-03 (FIX8, QA2 minor 11): your own side's (and shared) cards, not the other side's
+  const st = loadFactionPool(), ids = faction2TrackStep(st, stage === 2 ? 'T2' : 'T1'); // FACTION2: the track's step, then own-side draws (never the other side's)
+  while(ids.length < TUTORIAL_FACTION_REWARDS[stage - 1]){ const id = faction2OwnDraw(st, null, ids); if(!id) break; ids.push(id); }
+  saveFactionPool(st); o[stage] = ids;
   try{ localStorage.setItem(TUT_FACTION_RW_KEY, JSON.stringify(o)); }catch(e){} return ids;
 }
 function starterDeckParts(pick){
@@ -59665,7 +59685,7 @@ function visibleSmithIdx(){ return SMITH_RECIPES.map((r, i)=> smithRecipeVisible
 function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> ownedCount(id) >= n) && canAffordCost(r.cost); }
 function fuseCandidates(){
   const defs = getCardDefs();
-  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && cardSourceOf(defs[id]).kind !== 'base' && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
+  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id]) /* FACTION2 (2026-12-01) */ && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
     .sort((a,b)=> ownedCount(b) - ownedCount(a));
 }
 const FUSE_LADDER = ['common','uncommon','rare','veryrare','superrare','epic'];
@@ -60183,7 +60203,7 @@ function forgeDupMeltHTML(id, L){
       <button type="button" class="btn small" id="forgeGoFuseBtn" ${spare ? '' : 'disabled'} title="${escapeAttr(TX('ui.fg-fuse-blurb'))}">🧩 ${escapeHtml(TX('ui.fg-go-fuse', {n: spares}))} <small>+✨${dv.dust}</small></button>
       ${melt ? `<button type="button" class="btn small ghost ${forgeMeltArmed===id?'is-armed':''}" id="forgeMeltBtn" title="${escapeAttr(`Melts ${melt.copies} spare cop${melt.copies===1?'y':'ies'} back to level ${melt.base}. 97% of level costs return.`)}">${forgeMeltArmed===id ? `Confirm: melt for ✨ ${melt.dust}${melt.gold ? ' · ' + melt.gold + ' Leaves' : ''}` : `🔥 Melt down <small>✨${melt.dust}</small>`}</button>` : ''}
     </div>
-    ${spare ? '' : `<p class="forge-note">${escapeHtml(TX('ui.fg-fuse-no-spare'))}</p>`}
+    ${spare ? '' : `<p class="forge-note">${escapeHtml(isFactionPoolDef(d) ? TX('ui.fx2-limited') /* FACTION2 (2026-12-01) */ : TX('ui.fg-fuse-no-spare'))}</p>`}
   </div>`;
 }
 // FORGE_FG:BEGIN (2026-10-19, package FG; tests/fg-2026-10-19.js evaluates this block)
@@ -60191,7 +60211,7 @@ function forgeDupMeltHTML(id, L){
 // extras, the copies beyond the deck limit for its rarity), see what fusing gives (the card's level and finishes stay; its Forge
 // credit grows, and how far that credit pays), then Fuse 1 or Fuse all extras, on the centre stage. Since 2026-10-21 (owner: "forge
 // forges ALL cards of a particular suite") the credit is the card's, so it doesn't matter which copy a spare "feeds".
-function fuseSpareCount(id){ try{ if(!copyModelOn()) return 0; copyModelSync(id); return copySpareIdx(id).length; }catch(e){ return 0; } }
+function fuseSpareCount(id){ try{ if(!copyModelOn() || isFactionPoolDef(getCardDefs()[id]) /* FACTION2 (2026-12-01) */) return 0; copyModelSync(id); return copySpareIdx(id).length; }catch(e){ return 0; } }
 // How far a credit goes on a card at level L: the level it reaches on credit alone (each step paid in full, Dust and Leaves), and how
 // much of the step after that it covers (0..1). A Level 0 card isn't the Forge's (the Nest trains it to 1).
 function fuseCreditReach(id, L, credit){
@@ -60245,7 +60265,7 @@ function fuseAnvilHTML(id, sel){
       ${one.spares ? row(TX('ui.fg-fuse-one'), one, `<button type="button" class="btn primary small forge-act" id="fgFuseOneBtn">🧩 ${escapeHtml(TX('ui.fg-fuse-one'))} <small>+✨${one.per.dust}</small></button>`) : ''}
       ${all.extras ? row(TX('ui.fg-fuse-all-card', {n: all.extras}), all, `<button type="button" class="btn small forge-act" id="fgFuseAllBtn">🧩 ${escapeHtml(TX('ui.fg-fuse-all-card', {n: all.extras}))} <small>+✨${all.per.dust * all.extras}</small></button>`) : ''}
     </div>
-    ${!one.spares ? `<p class="forge-note">${escapeHtml(TX('ui.fg-fuse-no-spare'))}</p>` : !all.extras ? `<p class="forge-note">${escapeHtml(TX('ui.fg-fuse-all-none', {cap: all.cap}))}</p>` : ''}
+    ${!one.spares ? `<p class="forge-note">${escapeHtml(isFactionPoolDef(d) ? TX('ui.fx2-limited') /* FACTION2 (2026-12-01) */ : TX('ui.fg-fuse-no-spare'))}</p>` : !all.extras ? `<p class="forge-note">${escapeHtml(TX('ui.fg-fuse-all-none', {cap: all.cap}))}</p>` : ''}
     ${(one.creditNow.dust || one.creditNow.gold) ? `<p class="forge-note">🧩 ${escapeHtml(TX('ui.fg-card-credit', {dust: one.creditNow.dust, gold: one.creditNow.gold}))}</p>` : ''}`;
 }
 // The spares fly into the card one after another (at most 6 shown), the card takes a hit each time, then glows. Reduced motion: nothing.
@@ -63408,7 +63428,7 @@ function bonusCopyChance(rarity){
 }
 // r: a pack result {id, foil, finish, shiny}; on a hit the same card, in the same finish, is credited again and r.bonusCopy is set.
 function rollBonusCopy(r, source){
-  const d = r && getCardDefs()[r.id]; if(!d || Math.random() >= bonusCopyChance(d.rarity)) return false;
+  const d = r && getCardDefs()[r.id]; if(!d || isFactionPoolDef(d) /* FACTION2 (2026-12-01): no faction copy outside the pool */ || Math.random() >= bonusCopyChance(d.rarity)) return false;
   try{ unlockCardForPlayer(r.id, source, {foil: !!r.foil, finish: r.finish || undefined, shiny: !!r.shiny}); }catch(e){ return false; }
   r.bonusCopy = true; return true;
 }
@@ -63480,7 +63500,7 @@ const FACTION_PACKS = {
   deep:  {id:'deep', kind:'sub', name:'Deep Bundle', icon:'🌊', people:'deep', tint:'#2a5a7a', blurb:'Whales, squid and the patient things of the sea.'},
   folk:  {id:'folk', kind:'sub', name:'Woodland Folk Bundle', icon:'🌾', people:'folk', tint:'#5a7a3a', blurb:'Farmers, millers and everyone the war keeps walking through.'},
 };
-const FACTION_PACK_OWN = 2, FACTION_PACK_GENERAL = 1;
+const FACTION_PACK_OWN = 2, FACTION_PACK_GENERAL = 1; // FACTION2 (2026-12-01): GENERAL is the open slot (a Ford card or the other side's)
 const FACTION_PACK_FOIL = 0.01; // 2026-10-23 (package RW3, C1): foils are rare (was 0.04)
 // World 1's one Legendary (2026-10-16, placement and rarity: the dragon lair's boss is "the first, and only [Legendary] for Map 0-20"):
 // faction packs, Faction Rewards and Faction Growth hold back Legendary-and-up cards (the Old Willow of the Ford) until you reach Map 21.
@@ -63502,7 +63522,6 @@ function grantFactionPack(id, n, opts){ if(!FACTION_PACKS[id]) return []; const 
 function creditFactionPack(id){
   const fp = FACTION_PACKS[id]; if(!fp || !factionPackPool(fp, 'own').length) return null;
   const roll = rollFactionPackCards(fp); if(!roll.pulls.length) return null;
-  if(fp.kind === 'faction') try{ noteFactionReceived(roll.pulls.filter(p=> p.from === 'own').length); }catch(e){} // 2026-10-21 (package RP): the faction reward track's count
   const pack = {id:'fp-' + id, name:fp.name, icon:fp.icon, cards:roll.pulls.length, coverPools: fp.own ? [fp.own] : [1], coverId:fp.cover, foilChance:FACTION_PACK_FOIL /* RW3: 1% (was 4%) */, foilFinishes:PACK_FOIL_FINISHES_DEFAULT};
   const foils = rollPackFoils(pack, roll.pulls.length);
   const results = roll.pulls.map((r, i)=>{ const wasNew = !myUnlockedCardIds.has(r.id) && !(myCardCopies[r.id]||[]).length, seenNew = !seenCardIds().has(r.id) /* UI23 */; const finish = foils[i]; unlockCardForPlayer(r.id, 'factionPack', finish ? {foil:true, finish} : null); return {id:r.id, isNew:wasNew, seenNew, shiny:lastGrantWasShiny, foil:!!finish, finish:finish||null}; });
@@ -63608,9 +63627,8 @@ function myFactionPackId(){ const f = (typeof loadFactionChoice === 'function') 
 function factionPackPool(fp, which){
   const defs = getCardDefs();
   if(which === 'general') return packCardPool(defs, 'basic', false, true /* RW5: every pack tier, up to the map you reached */).filter(id=> !(fp.own && packPoolOf(defs[id]) === fp.own));
-  // 2026-10-12 (21:01, user: "Combine the rivergate and sunfeather pools into a factions pool"): one pool (11); a card's
-  // source.side ('tribes' = hummingbird side, 'shared' = Riverbank, none = otter side) still picks a faction pack's own cards.
-  if(fp.kind === 'faction'){ const want = fp.faction === 'hummingbirds' ? 'tribes' : ''; let fst = null; try{ fst = loadFactionPool(); }catch(e){} return packCardPool(defs, 11, true).filter(id=> ((cardSourceOf(defs[id]).side)||'') === want && !(fst && factionLeaderHeld(fst, id)) /* CONTENT14 (2026-11-07): a natural leader waits for the first R step */); }
+  // 2026-10-12 (21:01): one Factions pool (11); a card's source.side ('tribes' Hummingbird side, 'shared' the Ford folk, none Otter side) picks a faction pack's own cards.
+  if(fp.kind === 'faction') return faction2SideIds(fp.faction); // FACTION2 (2026-12-01)
   const ofPeople = id=>{ try{ const ps = peopleOfCard(defs[id]); return fp.people === 'folk' ? (ps.size === 0 || ps.has('folk')) : ps.has(fp.people); }catch(e){ return false; } }; // folk = everyone without another people (villagers, farm animals)
   // 2026-10-21 (package RP, owner Oct 21: skirmish rewards "CANNOT be pack rewards"): a people's bundle no longer tops itself up with
   // that people's map rewards when the packs hold fewer than six of them; it draws from the basic pack pool only.
@@ -63620,14 +63638,24 @@ function rollFactionPackCards(fp, rnd){
   rnd = rnd || Math.random;
   const defs = getCardDefs(), w = id=> legendaryHeldBack(defs[id]) ? 0 : Math.max(0, +(PACK_RARITY_WEIGHT[defs[id].rarity||'common'] ?? 4)||0); // 2026-10-16: no Legendary before Map 21
   const pick = list=>{ const tot = list.reduce((t,id)=> t + w(id), 0); if(!list.length || tot <= 0) return list[0] || null; let r = rnd()*tot; for(const id of list){ r -= w(id); if(r <= 0) return id; } return list[list.length-1]; };
-  const out = [], own = factionPackPool(fp, 'own'), gen = factionPackPool(fp, 'general');
-  // 2026-10-21 (package RP): a faction pack's own cards are faction rewards, so they follow the faction reward track (rarity gates,
-  // lowest first, plain first on Maps 0-1); a people's bundle keeps the pack weights
-  const ownPick = fp.kind === 'faction' ? (list=>{ const got = []; return ()=>{ const id = factionPackPoolPick(list, rnd, got.length) /* 2026-10-23 (RW5): out of the faction pool */ || factionTrackPick(list, rnd, {received: factionReceived() + got.length}); if(id) got.push(id); return id; }; })(own) : ()=> pick(own);
-  for(let i = 0; i < FACTION_PACK_OWN; i++){ const id = ownPick(); if(id) out.push({id, from:'own'}); }
-  for(let i = 0; i < FACTION_PACK_GENERAL; i++){ // 2026-11-03 (FIX8, QA2 M2): new first, and never a card the pack already holds while another is left
-    let g = gen.filter(id=> !out.some(o=> o.id === id)); if(!g.length) g = gen; if(REWARD_NEW_FIRST){ const nw = g.filter(id=> !copiesOwned(id)); if(nw.length) g = nw; }
-    const id = pick(g); if(id) out.push({id, from:'general'}); }
+  const out = [], gen = factionPackPool(fp, 'general');
+  // 2026-11-03 (FIX8, QA2 M2): a basic-pack card new first, and never one the pack already holds while another is left
+  const basicPick = ()=>{ let g = gen.filter(id=> !out.some(o=> o.id === id)); if(!g.length) g = gen; if(REWARD_NEW_FIRST){ const nw = g.filter(id=> !copiesOwned(id)); if(nw.length) g = nw; } return pick(g); };
+  if(fp.kind === 'faction'){
+    // FACTION2 (2026-12-01, FACTION2-1 a): 2 cards of your side, then the open slot: half a Ford card, half the other side's card (either pool alone when the
+    // other is empty). All out of your faction pool, never a copy the track still owes you. Your side empty: the open slot's pools; all empty: a basic-pack card.
+    const st = loadFactionPool(), map = trackMapReached(), owed = faction2Owed(st), got = [];
+    const own = faction2SideIds(fp.faction), other = faction2SideIds(fp.faction === 'hummingbirds' ? 'otters' : 'hummingbirds'), ford = faction2SideIds('generic');
+    const openPick = ()=>{ for(const l of (rnd() < 0.5 ? [ford, other] : [other, ford])){ const id = faction2Draw(st, l, rnd, map, owed, got); if(id) return id; } return null; };
+    const slot = (first, from)=>{ let id = first(), f = from; if(!id && from === 'own'){ id = openPick(); f = 'open'; } if(!id){ id = basicPick(); f = 'general'; } if(id){ got.push(id); out.push({id, from: f}); } };
+    for(let i = 0; i < FACTION_PACK_OWN; i++) slot(()=> faction2Draw(st, own, rnd, map, owed, got), 'own');
+    for(let i = 0; i < FACTION_PACK_GENERAL; i++) slot(openPick, 'open');
+    saveFactionPool(st);
+    return {pulls: out, bonus: null};
+  }
+  const own = factionPackPool(fp, 'own'); // a people's bundle keeps the pack weights
+  for(let i = 0; i < FACTION_PACK_OWN; i++){ const id = pick(own); if(id) out.push({id, from:'own'}); }
+  for(let i = 0; i < FACTION_PACK_GENERAL; i++){ const id = basicPick(); if(id) out.push({id, from:'general'}); }
   return {pulls: out, bonus: null};
 }
 function openFactionPack(id){
@@ -63700,57 +63728,44 @@ const FACTION_POOL_COPIES = {common:5, uncommon:4, rare:3, veryrare:2, superrare
 const FACTION_TIER_AT = [10, 20, 30, 40];
 const FACTION_TIER_ODDS = [ {common:80, uncommon:20}, {common:60, uncommon:30, rare:10}, {common:50, uncommon:30, rare:20}, {common:40, uncommon:30, rare:20, high:10}, {common:30, uncommon:30, rare:25, high:15} ];
 // FACTION_REWARD_TRACK:BEGIN
-/* The faction reward track (2026-10-21, package RP; owner Oct 21: "Be strict on what is a Skirmish reward (these CANNOT be pack
-   rewards) and which are faction rewards (preference is most otters and hummingbirds are faction rewards) - given throughout
-   skirmishes as progress as well. Certain achievements also drop faction rewards." and "Faction rewards give the lowest rarity
-   first, almost always. Until a certain critical mass is achieved. e.g. 25 commons (duplicates included), then uncommons can be
-   gotten. 15 later, rares can be gotten. 10 later, very rares can be gotten. etc. Pace this out, as the rare should only come in
-   Map 14+. And the very rare much later."). docs/balance/rewards-pass-2026-10-21.md.
-   - A faction reward is a card of the Factions pool (source {kind:'pack', tier:11, side}: '' Otter side, 'tribes' Hummingbird side,
-     'shared' both). No pack sells them (BASIC_PACK_POOLS is [1]); they come only from the hand-outs below.
-   - A rarity opens once you have RECEIVED `at` faction cards (every copy counts, duplicates included) and reached Map `map`
-     (FACTION_RARITY_GATES). Received = every faction card a hand-out gave you (factionReceived; an older save starts from the copies it holds).
-   - Among the open rarities the lowest is almost always the one picked (FACTION_RARITY_WEIGHT), and inside a rarity a card you
-     don't own yet comes first (x FACTION_NEW_CARD_WEIGHT).
-   - On Maps 0-1 (PLAIN_REWARDS_UPTO_MAP) a plain card (no skills) is picked first where your side has one (owner Oct 21: "Let's only
-     give plain cards as rewards at the start").
-   - The hand-outs (FACTION_REWARD_TRACK): Map 0's 0-2 faction pack (2 of your side + 1 basic-pack card); each main map's last fight,
-     first clear (the milestone; was every elite and boss since 2026-10-13); every `everyWins`-th first clear of any fight (1); the
-     3-2 ambush's Faction Growth; the
-     achievements listed in `achievements` (their reward's factionCards). tools/faction_track_sim_2026_10_21.js walks the road with
-     these and prints when each rarity opens; `everyWins` is tuned so the count passes the Rare gate around Map 14. */
+/* The faction rewards (2026-12-01, package FACTION2; owner 12-01 00:23, FACTION2-1..3 a; docs/design/faction2-2026-12-01.md). Two channels draw from one
+   faction pool per player (loadFactionPool): every released Factions-pool card (pack 11: your side, the other side and the Ford folk) at a deck's worth
+   of copies (maxCopiesForRarity). A copy given leaves the pool for good, so you never hold more faction copies than a deck can.
+   - The predictable track (FACTION2_TRACK): your side's cards in a fixed order, one step per main map's first clear (its ender), the tutorial's two
+     faction windows giving the first two; a Common comes as 2 copies. A 'both' player alternates, Otter steps first.
+   - The random draws: a faction pack (2 of your side + the open slot: half a Ford card, half the other side's), and one own-side draw for every
+     everyWins-th first clear, an achievement's factionCards and the 🎁 token. A random draw never takes a copy the track still owes you.
+   - A card enters the pool on its map (faction2MapOf). FACTION_RARITY_GATES stays as a guard (map and side map only): no faction Rare before Map 14.
+   - A draw weighs copies left x FACTION_RARITY_WEIGHT, a card you don't own first, a plain one first on Maps 0-1 (PLAIN_REWARDS_UPTO_MAP). */
 const FACTION_RARITY_GATES = {
-  common:   {at:0,  map:0},
-  uncommon: {at:25, map:0},   // owner: "25 commons (duplicates included), then uncommons"
-  rare:     {at:40, map:14},  // "15 later, rares ... the rare should only come in Map 14+"
-  // 2026-10-22 (package DV, owner 00:43: "We should get our first Very Rare after Map 20's strongest submap is complete"): Very Rare
-  // waits on Map 20 and the Volcano Lair cleared (`side`: its worldboss is Map 20's strongest fight); was Map 25. The rest follow
-  // the rarity ladder (RARITY_INTRO: Epic and Heroic after their side maps; Unique 30, Legendary 40, Mythic 60; Ancient and above never). Proposals, owner to confirm.
-  veryrare: {at:50, map:20, side:'mpd'}, // 2026-11-30 (MAPORDER1-B): `side` is Map 20's finale, The Pale Desert (was the Volcano Lair, now with the Peak at 32)  // "10 later, very rares ... much later"
-  superrare:{at:60, map:22, side:'mpd'},  // "etc. Pace this out" (proposals, owner to confirm); was Map 30
-  epic:     {at:70, map:26, side:'mpd'}, // MAPORDER1-B: was the Eye of the Volcano, now main Map 31  // was Map 35
-  heroic:   {at:80, map:30, side:'mpd'},  // was Map 40
-  high:     {at:90, map:40},  // Unique and up (the Old Willow of the Ford); was Map 50; held back only until Map 21 (legendaryHeldBack)
+  common:   {map:0},
+  uncommon: {map:0},
+  rare:     {map:14},  // owner 10-21: "the rare should only come in Map 14+"
+  veryrare: {map:20, side:'mpd'}, // 2026-10-22 (DV, owner 00:43): after Map 20's strongest submap, The Pale Desert since MAPORDER1-B
+  superrare:{map:22, side:'mpd'},
+  epic:     {map:26, side:'mpd'},
+  heroic:   {map:30, side:'mpd'},
+  high:     {map:40},  // Unique and up
 };
 const FACTION_RARITY_WEIGHT = {common:100, uncommon:30, rare:10, veryrare:4, superrare:3, epic:2, heroic:1.5, high:1};
 const FACTION_NEW_CARD_WEIGHT = 3;
 const PLAIN_REWARDS_UPTO_MAP = 1;
 const FACTION_REWARD_TRACK = {
-  everyWins: 8,          // 1 faction reward on every 8th first clear of any fight (tuned with the sim: 40 received in Map 13, so the Rare gate at Map 14 lands on time)
-  milestone: 1,          // a main map's last fight (its ender), first clear: was every elite and boss (2026-10-13), far too fast for the gates
+  everyWins: 8,          // one own-side draw on every 8th first clear of any fight
+  milestone: 1,          // a main map's last fight (its ender), first clear: the track's step
   openingPack: 2,        // Map 0's 0-2 faction pack: 2 cards of your side
   ambushGrowth: 1,       // the 3-2 ambush's Faction Growth
   achievements: {first_win:1, conquest_5:1, conquest_map:1, conquest_maps_5:2, wins_50:2, collector_100:1, conquest_road:3, world_boss:3},
 };
 function factionRarityKey(r){ r = r || 'common'; if(r === 'starter') return 'common'; if(FACTION_RARITY_GATES[r] && r !== 'high') return r; return roadRarityStep(r) >= roadRarityStep('unique') ? 'high' : (FACTION_RARITY_GATES[ROAD_RARITY_ALIAS[r]] ? ROAD_RARITY_ALIAS[r] : 'common'); }
 function factionReceived(st){ st = st || loadFactionPool(); return Math.max(0, +st.received || 0); }
-// Is this rarity open on the track (received cards and map reached)? `ctx` ({received, map}) lets the sim and the tests ask without a save.
+// Is this rarity's gate open (map reached, and its side map cleared)? `ctx` ({map, sides}) lets the tests ask without a save.
 function factionRarityOpen(rarity, ctx){
   if(roadNever(rarity)) return false; // 2026-10-22 (package DV2): Ancient and above never come from the road
   const g = FACTION_RARITY_GATES[factionRarityKey(rarity)]; if(!g) return false;
-  const received = ctx && ctx.received != null ? ctx.received : factionReceived(), map = ctx && ctx.map != null ? ctx.map : trackMapReached();
-  if(!(received >= g.at && map >= g.map)) return false;
-  if(!g.side) return true; // 2026-10-22 (package DV): a side map cleared too (ctx.sides lists the cleared ones for the sim and the tests)
+  const map = ctx && ctx.map != null ? ctx.map : trackMapReached();
+  if(!(map >= g.map)) return false;
+  if(!g.side) return true;
   if(ctx && Array.isArray(ctx.sides)) return ctx.sides.includes(g.side);
   try{ return typeof conquestMapCleared === 'function' && conquestMapCleared(g.side); }catch(e){ return false; }
 }
@@ -63769,9 +63784,9 @@ function factionTrackPick(ids, rnd, ctx, weightOf){
   const tot = pool.reduce((t, id)=> t + w(id), 0); if(!(tot > 0)) return null;
   let r = rnd() * tot; for(const id of pool){ r -= w(id); if(r <= 0) return id; } return pool[pool.length - 1];
 }
-// Count faction cards received (every copy) on the track's state.
+// Count faction cards received (every copy) on the pool's state.
 function noteFactionReceived(n, st){ const own = !st; st = st || loadFactionPool(); st.received = factionReceived(st) + Math.max(0, n|0); if(own) saveFactionPool(st); return st.received; }
-// Every first clear moves the track: each FACTION_REWARD_TRACK.everyWins-th one gives a faction reward. Returns the ids granted.
+// Every first clear moves the count: each FACTION_REWARD_TRACK.everyWins-th one gives an own-side draw. Returns the ids granted.
 function factionTrackOnWin(node, isFirstClear){
   if(!isFirstClear || !node || node.kind === 'tutorial' || node.ambush) return [];
   const st = loadFactionPool(); st.wins = (st.wins|0) + 1; saveFactionPool(st);
@@ -63780,102 +63795,73 @@ function factionTrackOnWin(node, isFirstClear){
 }
 // The map milestone: a main map's last fight (applyRoadKinds marks it `ender`).
 function factionMilestone(node){ return !!(node && node.ender && (FACTION_REWARD_TRACK.milestone | 0) > 0); }
-// n faction rewards at once (an achievement's factionCards). Returns the ids granted.
+// n own-side draws at once (an achievement's factionCards). Returns the ids granted.
 function grantFactionRewardCards(n){ const out = []; for(let i = 0; i < (n|0); i++){ const id = factionReward(); if(id) out.push(id); } return out; }
-// The standard faction rewards (2026-10-23, package RW5, owner 19:27: "The standard faction rewards follow a predictable pattern - Common,
-// C, C, U, C, C, U, C, U, R, ... The faction pool contains both sides" and item 10: "There are set faction rewards and random faction
-// rewards"). Two kinds of hand-out take a card out of the one faction pool (loadFactionPool):
-//   - SET rewards (factionReward: the tutorial's 3 + 3, each map's milestone, every everyWins-th first clear, the achievements) follow
-//     FACTION_STANDARD_PATTERN, one step a reward. A step names a rarity relative to the lowest rarity the pool still holds, so once its
-//     Commons are gone the block climbs one rarity (C -> U, U -> R, R -> VR): "climbing the rarity tree". PP-2 (default, owner to
-//     confirm): the pattern skips its R step before Map FACTION_PATTERN_RARE_FROM_MAP (the 10-21 rule "the rare should only come in Map
-//     14+"); Very Rare and up still wait for the maps in FACTION_RARITY_GATES.
-//   - RANDOM rewards (factionRandomReward: a fight's 🎁 Faction Reward token, a faction pack's own cards) draw by the rarity gates above.
-// factionPatternRarity is pure (the sim and the tests call it): step = set rewards given so far, left = {rarityKey: copies left}.
-const FACTION_STANDARD_PATTERN = ['common', 'common', 'common', 'uncommon', 'common', 'common', 'uncommon', 'common', 'uncommon', 'rare'];
-const FACTION_PATTERN_RARE_FROM_MAP = 14; // PP-2
-const FACTION_PATTERN_LADDER = ['common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'high'];
-function factionPatternRarity(step, map, left, ctx){
-  const P = FACTION_STANDARD_PATTERN, L = FACTION_PATTERN_LADDER; let used = 0, p = P[step % P.length];
-  while(p === 'rare' && map < FACTION_PATTERN_RARE_FROM_MAP && used < P.length){ used++; p = P[(step + used) % P.length]; }
-  const allowed = r=> (left[r] || 0) > 0 && (r === 'common' || r === 'uncommon' || (r === 'rare' ? map >= FACTION_PATTERN_RARE_FROM_MAP : factionRarityOpen(r === 'high' ? 'unique' : r, Object.assign({}, ctx || {}, {map, received: Infinity}))));
-  const base = L.findIndex(allowed); if(base < 0) return {rarity: null, steps: used + 1};
-  const want = Math.min(L.length - 1, base + Math.max(0, L.indexOf(p)));
-  for(let i = want; i < L.length; i++) if(allowed(L[i])) return {rarity: L[i], steps: used + 1};
-  for(let i = want - 1; i >= base; i--) if(allowed(L[i])) return {rarity: L[i], steps: used + 1};
-  return {rarity: null, steps: used + 1};
+// ---- the predictable track. r = {tut: 0-2, hi}: 'T1' / 'T2' are given once that tutorial window drew; a map step once the track reached it (st.trackTo,
+// the last main map whose first clear paid its steps; an older save with none reads its highest cleared map, so it resumes there and nothing is granted again).
+function faction2Choice(){ let ch = null; try{ ch = loadFactionChoice(); }catch(e){} return ch === 'hummingbirds' || ch === 'both' ? ch : 'otters'; }
+function faction2Copies(d){ return (d && d.rarity || 'common') === 'common' ? 2 : 1; } // FACTION2-2: a Common comes as 2 copies in one step
+// A step's cards, [{side, id, step}]. The two lists share their steps; a 'both' player's steps alternate (Otters on even ones), each side's list in order.
+function faction2TrackAt(step, choice){
+  choice = choice || faction2Choice(); const out = [];
+  FACTION2_TRACK.otters.forEach(([k], p)=>{ if(String(k) !== String(step)) return;
+    const side = choice === 'both' ? (p % 2 ? 'hummingbirds' : 'otters') : choice, e = (FACTION2_TRACK[side] || [])[choice === 'both' ? Math.floor(p / 2) : p]; if(e) out.push({side, id: e[1], step: k}); });
+  return out;
 }
-// Which side a pool card is on for you: 'own', 'shared', 'other' or 'base' (one copy of each Base card, owner item 10: "In the faction card
-// pool, help me, as a rule, add 1 of each base card inside as well"). Your own side's cards come first, the other side's last ("depending
-// on your faction, you will slowly get 1-2x of each copy along the way"; the other side is "how you would get the other faction's cards").
-const FACTION_SIDE_WEIGHT = {own:3, shared:2, base:1.5, other:1};
-// Climbing the rarity tree (owner 19:27: "depending on your faction, you will slowly get 1-2x of each copy along the way, climbing the rarity
-// tree"): for the pattern a rarity is done once you hold FACTION_CLIMB_HOLD copies of each of its cards (2 of your side and the shared ones,
-// 1 of the other side and of each Base card); the pattern then climbs. The copies past that stay in the pool (up to the deck cap) for the
-// random faction rewards. factionClimbWant(side, have, left): the copies of a card the pattern may still hand out.
-const FACTION_CLIMB_HOLD = {own:2, shared:2, other:1, base:1};
-function factionClimbWant(side, have, left){ return Math.max(0, Math.min(left, (FACTION_CLIMB_HOLD[side] || 1) - (have || 0))); }
-// 2026-11-07 (package CONTENT14, owner 07:40: "we have to make 2 new leader cards, one each for the factions. With natural leader. I'd imagine
-// it takes up the first rare slot."; decision LEAD-NAT-1): each side's natural leader (Natural Leader, Rare, in the faction pool: pack 11).
-// The first time the standard pattern reaches its R step (so from Map FACTION_PATTERN_RARE_FROM_MAP), that set reward is your side's leader
-// instead of a random Rare; the pool state's leaderStep records it, so the step gives it once and later R steps pick as before. The copy
-// comes out of the pool like any set reward (factionTakeOut). Until that step the leaders are held out of the other faction hand-outs
-// (factionLeaderHeld: the pattern's other steps, the random rewards, a faction pack's own cards, Faction Growth), so the slot is the first one.
-// Your side: the tutorial's pick; 'both' (CONTENT14-1, default) = the side you hold more faction cards of (every copy), ties to the Otters.
-const FACTION_LEADERS = {otters: 'legate-of-rivergate', hummingbirds: 'gold-throat-elder'};
-function factionLeaderSide(choice, counts){ if(choice === 'otters' || choice === 'hummingbirds') return choice; const c = counts || {}; return (c.hummingbirds | 0) > (c.otters | 0) ? 'hummingbirds' : 'otters'; }
-// Pure: a set reward that started at pattern step `step` and used `steps` steps (factionPatternRarity) is the leader's slot.
-function factionLeaderSlot(st, step, steps){ const P = FACTION_STANDARD_PATTERN; return !(st && st.leaderStep) && P[((step | 0) + Math.max(1, steps | 0) - 1) % P.length] === 'rare'; }
+function faction2Reached(st){
+  let hi = -1, tut = 0;
+  try{ const p = loadConquestProgress(); mainConquestMaps().forEach((m, i)=>{ const k = mapRewardNodeKey(m); if(k && (p.completed || []).includes(conquestNodeId(m.id, k))) hi = Math.max(hi, i); }); }catch(e){}
+  if(st && st.trackTo != null) hi = st.trackTo;
+  try{ const o = JSON.parse(localStorage.getItem(TUT_FACTION_RW_KEY) || '{}') || {}; tut = (hi >= 0 || loadTutorial2Done() || Array.isArray(o[2])) ? 2 : (loadTutorialDone() || Array.isArray(o[1])) ? 1 : 0; }catch(e){}
+  return {tut, hi};
+}
+function faction2StepDone(step, r){ return step === 'T1' ? r.tut >= 1 : step === 'T2' ? r.tut >= 2 : step <= r.hi; }
+// The cards still ahead on the track, in order.
+function faction2TrackAhead(r, choice){ r = r || faction2Reached(); const out = []; FACTION2_TRACK.otters.forEach(([step])=>{ if(!faction2StepDone(step, r)) out.push(...faction2TrackAt(step, choice)); }); return out; }
+// What the track still owes, {id: copies}: no random draw takes those copies (FACTION2 trackReserve).
+function faction2Owed(st, r, choice){ const out = {}, defs = getCardDefs(); faction2TrackAhead(r || faction2Reached(st), choice).forEach(e=>{ out[e.id] = (out[e.id] || 0) + faction2Copies(defs[e.id]); }); return out; }
+// One track step out of the pool, not granted yet (the caller grants): the ids, a Common twice; fewer when the pool holds fewer (copies you own count).
+function faction2TrackStep(st, step, choice){
+  const defs = getCardDefs(), ids = [];
+  faction2TrackAt(step, choice).forEach(e=>{ const d = defs[e.id]; if(!d) return; const n = Math.min(faction2Copies(d), Math.max(0, st.left[e.id] | 0));
+    for(let k = 0; k < n; k++){ factionTakeOut(st, e.id); ids.push(e.id); } });
+  return ids;
+}
+// A main map's first clear (its ender): its track step, and any step a map skipped since the last one (a reserved map), granted. Returns the ids.
+function faction2TrackGrant(mapNo){
+  if(mapNo == null || !(mapNo >= 0)) return [];
+  const st = loadFactionPool(), from = (st.trackTo != null ? st.trackTo : mapNo - 1) + 1, ids = [];
+  FACTION2_TRACK.otters.forEach(([step])=>{ if(typeof step === 'number' && step >= from && step <= mapNo) ids.push(...faction2TrackStep(st, step)); });
+  st.trackTo = Math.max(st.trackTo != null ? st.trackTo : -1, mapNo); saveFactionPool(st);
+  return ids.filter(id=> grantOne(id, 'factionTrack'));
+}
+// The track view: the next card and the step that gives it ({id, copies, step}), or null when the track is done.
+function faction2TrackNext(){ let st = null; try{ st = loadFactionPool(); }catch(e){} const e = faction2TrackAhead(faction2Reached(st))[0]; return e ? {id: e.id, step: e.step, copies: faction2Copies(getCardDefs()[e.id])} : null; }
 // FACTION_REWARD_TRACK:END
 function factionCardsOfMine(){
   const defs = getCardDefs(), fp = FACTION_PACKS[myFactionPackId()]; if(!fp) return [];
   const want = fp.faction === 'hummingbirds' ? 'tribes' : '';
   return Object.keys(defs).filter(id=>{ const d = defs[id]; if(!d || d.token || d.test || isUnattainable(d)) return false; const src = cardSourceOf(d); if(src.kind !== 'pack' || (parseInt(src.tier, 10)||1) !== 11) return false; const side = src.side || ''; return side === want || side === 'shared'; });
 }
-// 2026-10-23 (package RW5, owner items 10 / 11): the faction pool holds both sides, the shared cards and 1 copy of each Base card (not the
-// tutorial base; the Wandering Traveller is one). A faction card's copies in the pool = the most a deck may hold ("The number of cards in
-// the pool = the maximum number of duplicates you can hold in the deck": maxCopiesForRarity, Common 5, Uncommon 4, Rare 3, Very Rare 2,
-// Super Rare and up 1); was FACTION_POOL_COPIES (your side and shared only, Super Rare 2). FACTION_POOL_RW5 = false brings the old pool back.
-const FACTION_POOL_RW5 = true;
-function factionSideOf(d, want){
-  if(!d) return 'other'; const src = cardSourceOf(d);
-  if(src.kind !== 'pack' || (parseInt(src.tier, 10)||1) !== 11) return 'base';
-  const side = src.side || ''; return side === 'shared' ? 'shared' : side === (want == null ? ((FACTION_PACKS[myFactionPackId()] || {}).faction === 'hummingbirds' ? 'tribes' : '') : want) ? 'own' : 'other';
-}
-// Base = HUB3's Base bucket: source Base, starting at Level 1 (PP-3: the tutorial base starts at 0), not a tutorial reward.
-function factionPoolBaseIds(defs){
-  defs = defs || getCardDefs();
-  return Object.keys(defs).filter(id=>{ const d = defs[id]; if(!d || d.token || d.test || d.hero || isUnattainable(d) || isEasterEgg(d) || isEquipmentDef(d) || d.cardType === 'materia' || d.derivedFrom) return false;
-    const src = cardSourceOf(d); return src.kind === 'base' && !src.tutorialReward && d.rarity !== 'starter' && cardBaseLevel(d) > 0 && !(TUTORIAL_REWARD_IDS || []).includes(id) && !tutorialBaseIdSet().has(id); });
-}
-// The tutorial base (HUB3's reading): the cards of the starting deck lists, its top-up and the tutorial fights' decks, in the shipped and the live
-// tutorial config. They are not Base for the faction pool.
-let tutorialBaseMemo = null;
-function tutorialBaseIdSet(){
-  if(tutorialBaseMemo) return tutorialBaseMemo; const out = new Set();
-  [STARTER_CFG_DEFAULT, TUTORIAL_CFG_DEFAULT, (typeof tutorialCfg !== 'undefined' && tutorialCfg) || {}].forEach(cfg=>{
-    ['starterShared', 'starterOtters', 'starterHummingbirds', 'starterBoth', 'starterFiller', 'myDeck', 'myDeck2', 'rivalDeck', 'rivalDeck2'].forEach(k=> Object.keys((cfg && cfg[k]) || {}).forEach(id=> out.add(id)));
-    ((cfg && cfg.starterTopUp) || []).forEach(id=> out.add(id)); });
-  return (tutorialBaseMemo = out);
-}
+// The pool's cards (FACTION2): every live Factions-pool card, both sides and the Ford folk; one copy count each (factionPoolCopiesOf, the deck cap).
 function factionPoolCardIds(){
-  if(!FACTION_POOL_RW5) return factionCardsOfMine();
   const defs = getCardDefs();
-  const fac = Object.keys(defs).filter(id=>{ const d = defs[id]; if(!d || d.token || d.test || isUnattainable(d) || isEquipmentDef(d) || isEasterEgg(d)) return false; const src = cardSourceOf(d); return src.kind === 'pack' && (parseInt(src.tier, 10)||1) === 11; });
-  return fac.concat(factionPoolBaseIds(defs).filter(id=> !fac.includes(id)));
+  return Object.keys(defs).filter(id=>{ const d = defs[id]; return !!d && !d.token && !d.test && !isUnattainable(d) && !isEquipmentDef(d) && !isEasterEgg(d) && isFactionPoolDef(d); });
 }
-function factionPoolCopiesOf(d){ return !d ? 0 : !FACTION_POOL_RW5 ? (FACTION_POOL_COPIES[d.rarity||'common'] || 1) : factionSideOf(d, '') === 'base' ? 1 : maxCopiesForRarity(d.rarity === 'starter' ? 'common' : d.rarity); }
+function factionPoolCopiesOf(d){ return !d ? 0 : maxCopiesForRarity(d.rarity === 'starter' ? 'common' : d.rarity); }
+// A side's pool cards: 'otters' (source.side ''), 'hummingbirds' ('tribes'), 'generic' (the Ford folk, 'shared').
+function faction2SideIds(side){ const want = side === 'hummingbirds' ? 'tribes' : side === 'generic' ? 'shared' : '', defs = getCardDefs(); return factionPoolCardIds().filter(id=> ((cardSourceOf(defs[id]).side) || '') === want); }
+function faction2OwnSides(choice){ choice = choice || faction2Choice(); return choice === 'both' ? ['otters', 'hummingbirds'] : [choice]; }
 function loadFactionPool(){
   let st; try{ st = JSON.parse(localStorage.getItem(FACTION_POOL_KEY) || 'null'); }catch(e){ st = null; }
   st = st && typeof st === 'object' ? st : {left:{}, collected:0, growth:[], seen:{}}; st.left = st.left || {}; st.growth = st.growth || []; st.seen = st.seen || {};
-  const defs = getCardDefs(), fresh = !Object.keys(st.seen).length;
-  // RW5: a save from before keeps its own side's numbers (capped at the deck cap); a card it never saw comes in at the deck cap less the copies you hold
-  if(FACTION_POOL_RW5 && st.v !== 2){ Object.keys(st.left).forEach(id=>{ if(defs[id]) st.left[id] = Math.min(st.left[id], factionPoolCopiesOf(defs[id])); }); st.v = 2; }
+  const defs = getCardDefs();
+  // FACTION2 (2026-12-01): the copies you hold count against the pool, on a save from before too; after that the pool only falls
+  if(st.v !== 3){ Object.keys(st.left).forEach(id=>{ if(defs[id]) st.left[id] = Math.max(0, Math.min(st.left[id] | 0, factionPoolCopiesOf(defs[id]) - copiesOwned(id))); }); st.v = 3; }
   const mine = new Set(factionCardsOfMine());
   factionPoolCardIds().forEach(id=>{ if(st.seen[id] || !defs[id]) return; st.seen[id] = 1;
-    let own = 0; try{ own = fresh ? 0 : copiesOwned(id); }catch(e){} st.left[id] = Math.max(0, factionPoolCopiesOf(defs[id]) - own);
+    let own = 0; try{ own = copiesOwned(id); }catch(e){} st.left[id] = Math.max(0, factionPoolCopiesOf(defs[id]) - own);
     if(mine.has(id)) st.growth.push(id); }); // Faction Growth stays "1 of each card in your faction"
-  // 2026-10-21 (package RP): the track's count of faction cards received; a save from before it starts from the faction copies it holds
   if(typeof st.received !== 'number'){ try{ st.received = Object.keys(st.seen).reduce((t, id)=> t + copiesOwned(id), 0); }catch(e){ st.received = 0; } }
   return st;
 }
@@ -63883,81 +63869,39 @@ function saveFactionPool(st){ try{ localStorage.setItem(FACTION_POOL_KEY, JSON.s
 function factionTier(st){ st = st || loadFactionPool(); let t = 0; FACTION_TIER_AT.forEach(n=>{ if(st.collected >= n) t++; }); return t; }
 function rarityClass(r){ r = r || 'common'; return (r === 'common' || r === 'uncommon' || r === 'rare') ? r : (r === 'starter' ? 'common' : 'high'); }
 function grantOne(id, why){ const before = copiesOwned(id); unlockCardForPlayer(id, why); return copiesOwned(id) > before || (loadPitchHeld()||[]).some(h=> h.id === id); }
-// 2026-10-21 (package RP): a Faction Reward picks through the faction reward track (factionTrackPick: the rarity gates, lowest first,
-// plain first on Maps 0-1), weighted by the copies left in your pool; was FACTION_TIER_ODDS by cards collected. Counts as received.
-// 2026-10-23 (package RW5): factionReward is now the SET (standard) reward: its rarity comes from FACTION_STANDARD_PATTERN
-// (factionPatternRarity), the card from factionPoolPickOf (a card you don't have first, your own side first). factionRandomReward is the
-// gated draw it was. factionDrawSet takes n set rewards out of the pool WITHOUT granting them (the tutorial's, which its windows grant).
-function factionPoolPickOf(st, ids, rnd, map){
-  const defs = getCardDefs();
-  let pool = ids.filter(id=> st.left[id] > 0 && defs[id]); if(!pool.length) return null;
-  const unowned = pool.filter(id=> !copiesOwned(id) && !(st.given && st.given[id])); if(REWARD_NEW_FIRST && unowned.length) pool = unowned; // 19:36: new cards first
-  if(map <= PLAIN_REWARDS_UPTO_MAP){ const plain = pool.filter(id=> isPlainCard(defs[id])); if(plain.length) pool = plain; }
-  const w = id=> (FACTION_SIDE_WEIGHT[factionSideOf(defs[id])] || 1) * Math.max(1, st.left[id]);
-  const tot = pool.reduce((t, id)=> t + w(id), 0); let r = rnd() * tot; for(const id of pool){ r -= w(id); if(r <= 0) return id; } return pool[pool.length - 1];
-}
-// CONTENT14 (2026-11-07): the side whose leader the first R step gives (FACTION_LEADERS above), and the hold until that step.
-function factionSideCounts(){
-  const defs = getCardDefs(), out = {otters: 0, hummingbirds: 0};
-  Object.keys(defs).forEach(id=>{ const d = defs[id]; if(!d || d.token || d.test) return; const src = cardSourceOf(d); if(src.kind !== 'pack' || (parseInt(src.tier, 10)||1) !== 11) return;
-    const n = copiesOwned(id); if(!n) return; if(src.side === 'tribes') out.hummingbirds += n; else if(!src.side) out.otters += n; });
-  return out;
-}
-function myFactionLeaderId(){ let ch = null; try{ ch = loadFactionChoice(); }catch(e){} return FACTION_LEADERS[factionLeaderSide(ch, ch === 'both' ? factionSideCounts() : null)]; }
-function factionLeaderHeld(st, id){ return !(st && st.leaderStep) && Object.values(FACTION_LEADERS).includes(id); }
-function factionSetPick(st, rnd, mineOnly){
-  const defs = getCardDefs(), map = trackMapReached();
-  const live = Object.keys(st.left).filter(id=> st.left[id] > 0 && defs[id] && !isEquipmentDef(defs[id]) && !legendaryHeldBack(defs[id]) && !factionLeaderHeld(st, id) /* CONTENT14 */ && !(mineOnly && factionSideOf(defs[id]) === 'other')); // 2026-11-03 (FIX8, QA2 minor 11): mineOnly = not the other side's cards
-  const want = id=> factionClimbWant(factionSideOf(defs[id]), Math.max(copiesOwned(id), (st.given && st.given[id]) || 0), st.left[id]); // RW5: climbing the tree
-  const left = {}; live.forEach(id=>{ const k = factionRarityKey(defs[id].rarity); left[k] = (left[k] || 0) + want(id); });
-  const step = st.patternStep | 0, pr = factionPatternRarity(step, map, left);
-  if(!pr.rarity) return null;
-  if(factionLeaderSlot(st, step, pr.steps)){ // CONTENT14 (2026-11-07): the first R step is your side's natural leader (once; leaderStep marks it even when no copy is left)
-    const lid = myFactionLeaderId(); st.leaderStep = step + pr.steps;
-    if(lid && defs[lid] && st.left[lid] > 0){ st.leaderId = lid; st.patternStep = step + pr.steps; return lid; }
-  }
-  const id = factionPoolPickOf(st, live.filter(x=> factionRarityKey(defs[x].rarity) === pr.rarity && want(x) > 0), rnd, map); if(!id) return null;
-  st.patternStep = step + pr.steps; return id;
-}
 function factionTakeOut(st, id){ st.left[id] -= 1; st.collected = (st.collected|0) + 1; st.given = st.given || {}; st.given[id] = (st.given[id] || 0) + 1; noteFactionReceived(1, st); }
+// FACTION2: how many copies of a pool card a random draw may take: left in the pool, released (its map reached), its gate open, less what the track owes.
+function faction2Drawable(st, id, map, owed){ const d = getCardDefs()[id]; if(!d || !isFactionPoolDef(d) || faction2MapOf(id) > map || !factionRarityOpen(d.rarity, {map})) return 0; return Math.max(0, (st.left[id] | 0) - ((owed && owed[id]) | 0)); }
+// One random draw out of `ids` (taken out of the pool, not granted): a card you don't own first (and not one this pack gave already), then by
+// copies left x FACTION_RARITY_WEIGHT. null when nothing is left.
+function faction2Draw(st, ids, rnd, map, owed, taken){
+  if(map == null) map = trackMapReached(); if(!owed) owed = faction2Owed(st);
+  const live = ids.filter(id=> faction2Drawable(st, id, map, owed) > 0); if(!live.length) return null;
+  let pool = live; if(REWARD_NEW_FIRST){ const fresh = live.filter(id=> !copiesOwned(id) && !(st.given && st.given[id]) && !(taken || []).includes(id)); if(fresh.length) pool = fresh; }
+  const id = factionTrackPick(pool, rnd || Math.random, {map}, x=> faction2Drawable(st, x, map, owed)); if(!id) return null;
+  factionTakeOut(st, id); return id;
+}
+// An own-side draw (your side; a 'both' player either side), taken out of the pool.
+function faction2OwnDraw(st, rnd, taken){ return faction2Draw(st, [].concat(...faction2OwnSides().map(faction2SideIds)), rnd, null, null, taken); }
+// The hand-outs that are one own-side draw (every everyWins-th first clear, an achievement, the 🎁 token, Map 0's sure card), granted.
 function factionReward(rnd){
-  rnd = rnd || Math.random; if(!FACTION_POOL_RW5) return factionRandomReward(rnd);
-  const st = loadFactionPool(), pick = factionSetPick(st, rnd); if(!pick) return factionRandomReward(rnd); // nothing the pattern can name: a gated draw
-  factionTakeOut(st, pick); saveFactionPool(st);
-  return grantOne(pick, 'factionReward') ? pick : null;
+  const st = loadFactionPool(), id = faction2OwnDraw(st, rnd); if(!id) return null; saveFactionPool(st);
+  return grantOne(id, 'factionReward') ? id : null;
 }
-function factionDrawSet(n, rnd, mineOnly){ rnd = rnd || Math.random; const st = loadFactionPool(), out = [];
-  for(let i = 0; i < (n|0); i++){ const id = (mineOnly && factionSetPick(st, rnd, true)) || factionSetPick(st, rnd); if(!id) break; factionTakeOut(st, id); out.push(id); }
-  saveFactionPool(st); return out; }
-function factionRandomReward(rnd){
-  rnd = rnd || Math.random; const st = loadFactionPool(), defs = getCardDefs();
-  const live = Object.keys(st.left).filter(id=> st.left[id] > 0 && defs[id] && !isEquipmentDef(defs[id]) && !legendaryHeldBack(defs[id]) && !factionLeaderHeld(st, id) /* CONTENT14 */); if(!live.length) return null; // 2026-10-16: no Legendary before Map 21; 2026-10-17: no equipment
-  const pick = factionTrackPick(live, rnd, {received: factionReceived(st)}, id=> st.left[id]); if(!pick) return null;
-  factionTakeOut(st, pick); saveFactionPool(st);
-  return grantOne(pick, 'factionReward') ? pick : null;
-}
-// A faction pack's own card (RW5): out of the pool too (that side's copies left), by the gated random draw; null when none are left.
-function factionPackPoolPick(ids, rnd, extra){
-  if(!FACTION_POOL_RW5) return null; const st = loadFactionPool(), set = new Set(ids);
-  const live = Object.keys(st.left).filter(id=> set.has(id) && st.left[id] > 0 && !factionLeaderHeld(st, id) /* CONTENT14 */); if(!live.length) return null;
-  const ctx = {received: factionReceived(st) + (extra|0)}; let id = null;
-  if(REWARD_NEW_FIRST){ const fresh = live.filter(x=> !copiesOwned(x) && !(st.given && st.given[x])); if(fresh.length) id = factionTrackPick(fresh, rnd || Math.random, ctx, x=> st.left[x]); } // 2026-11-03 (FIX8, QA2 M2): a card you don't have first, like the set rewards (the pack gave Shell-Cracker x2 with new Rivergate cards left)
-  if(!id) id = factionTrackPick(live, rnd || Math.random, ctx, x=> st.left[x]); if(!id) return null;
-  st.left[id] -= 1; st.given = st.given || {}; st.given[id] = (st.given[id] || 0) + 1; saveFactionPool(st); return id; // creditFactionPack counts it as received
-}
+// Faction Growth (the 3-2 ambush): the lowest rarity left on your growth list, its copy out of the pool too (FACTION2).
 function factionGrowth(rnd){
-  rnd = rnd || Math.random; const st = loadFactionPool(), defs = getCardDefs();
-  const left = st.growth.filter(id=> defs[id] && !legendaryHeldBack(defs[id]) && !factionLeaderHeld(st, id) /* CONTENT14 */ && factionRarityOpen(defs[id].rarity, {received: factionReceived(st)})); if(!left.length) return null; // 2026-10-16: no Legendary before Map 21; 2026-10-21 (RP): only open rarities
+  rnd = rnd || Math.random; const st = loadFactionPool(), defs = getCardDefs(), map = trackMapReached(), owed = faction2Owed(st);
+  const left = st.growth.filter(id=> faction2Drawable(st, id, map, owed) > 0); if(!left.length) return null;
   const rank = id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity || 'common');
   const low = Math.min(...left.map(rank)), cands = left.filter(id=> rank(id) === low), pick = cands[Math.floor(rnd()*cands.length)];
-  st.growth = st.growth.filter(id=> id !== pick); noteFactionReceived(1, st); saveFactionPool(st);
+  st.growth = st.growth.filter(id=> id !== pick); factionTakeOut(st, pick); saveFactionPool(st);
   return grantOne(pick, 'factionGrowth') ? pick : null;
 }
 // Reward placeholders on a fight (node.rewardTokens): 'factionReward' and 'factionGrowth', set in ✏️ Edit rewards.
 // 2026-10-23 (package EB): the item tokens (item: true: the Energy capsule, the Raid Ticket) come on top of the fight's own first-clear reward
 // and its card drop (grantItemRewardTokens, at the win); only the card placeholders stand in for the reward (cardRewardTokens). Before, a
 // capsule or ticket token took the place of an elite's track card and shut off the skirmish's card drop.
-const REWARD_TOKENS = {factionReward:{icon:'🎁', label:'Faction Reward', run:()=> factionRandomReward() /* 2026-10-23 (RW5): a token is a random faction reward */}, factionGrowth:{icon:'🌱', label:'Faction Growth', run:()=> factionGrowth()}, energyCapsule:{icon:'🔋', label:'Energy capsule', item:true, run:()=>{ addEnergyCapsules(1); return null; }},
+const REWARD_TOKENS = {factionReward:{icon:'🎁', label:'Faction Reward', run:()=> factionReward() /* FACTION2 (2026-12-01): a token is one own-side draw */}, factionGrowth:{icon:'🌱', label:'Faction Growth', run:()=> factionGrowth()}, energyCapsule:{icon:'🔋', label:'Energy capsule', item:true, run:()=>{ addEnergyCapsules(1); return null; }},
   raidTicket:{icon:'🎫', label:'Raid Ticket', item:true, run:()=>{ grantRaidTicketItems(1); return null; }} /* 2026-10-21 (package RK): a Raid Ticket on a fight, set in ✏️ Edit rewards */};
 function cardRewardTokens(node){ return ((node && node.rewardTokens) || []).filter(t=> REWARD_TOKENS[t] && !REWARD_TOKENS[t].item); }
 function itemRewardTokens(node){ return ((node && node.rewardTokens) || []).filter(t=> REWARD_TOKENS[t] && REWARD_TOKENS[t].item); }
@@ -64014,15 +63958,12 @@ function rollConquestPackDrops(node, isFirstClear){
   const out = {pack:null, food:0, newSub:false};
   if(!node || node.kind === 'tutorial') return out;
   const bigFight = ['elite','boss','raidboss','finalboss'].includes(baseKind(node.kind||'skirmish'));
-  // 2026-10-13: an elite or boss, first clear, now hands out one faction-track card and one base-track card straight away
-  // (no pack to open). Subfaction bundles retired: subfactions come from Journeys (Maps 15–20).
   if(isFirstClear && cardRewardTokens(node).length) out.cards = grantRewardTokens(node); // the editor's placeholders win (2026-10-23, EB: the card ones; item tokens pay at the win)
-  // 2026-10-21 (package RP, owner Oct 21: faction rewards "given throughout skirmishes as progress", paced so the Rare lands around Map 14):
-  // the faction card comes on a main map's last fight (its ender, the map milestone) instead of every elite and boss; the base-track card
-  // still comes with every elite and boss first clear. Every FACTION_REWARD_TRACK.everyWins-th first clear adds one (factionTrackOnWin).
-  else if(bigFight && isFirstClear){ out.cards = []; const f = factionMilestone(node) ? factionReward() : null; if(f) out.cards.push(f); const b = trackPick(baseTrackPool()); if(b && grantOne(b, 'progressTrack')) out.cards.push(b); }
-  else if(isFirstClear && factionMilestone(node)){ out.cards = []; const f = factionReward(); if(f) out.cards.push(f); } // Map 0's ender is a skirmish
-  try{ const fx = factionTrackOnWin(node, isFirstClear); if(fx.length) out.cards = (out.cards || []).concat(fx); }catch(e){} // 2026-10-21 (package RP): every 3rd first clear, a faction reward
+  // A main map's last fight (its ender, the milestone), first clear: the faction track's step for that map (FACTION2, 2026-12-01); every elite and boss
+  // first clear still adds a base-track card, and every FACTION_REWARD_TRACK.everyWins-th first clear an own-side draw (factionTrackOnWin).
+  else if(bigFight && isFirstClear){ out.cards = []; const b = trackPick(baseTrackPool()); if(b && grantOne(b, 'progressTrack')) out.cards.push(b); }
+  if(isFirstClear && factionMilestone(node)){ const m = mapOfNode(node); out.cards = (out.cards || []).concat(faction2TrackGrant(m ? mapNumberOf(m.id) : null)); } // the track never waits on a token
+  try{ const fx = factionTrackOnWin(node, isFirstClear); if(fx.length) out.cards = (out.cards || []).concat(fx); }catch(e){}
   return out;
 }
 // Free packs on the road (2026-10-12, the user's map table: "Map 3 Free Pack A, 7 Free Pack B, 10 Free Mystery Pack A,
