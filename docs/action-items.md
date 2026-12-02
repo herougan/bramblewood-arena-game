@@ -8,6 +8,11 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-02 23:08 Owner: Prepare, top-down battlefields
+Verbatim: "New skill Prepare. Can be laid somewhere between Map 18-28. The battlefields, can you generate some samples of them from a topdown view, so it looks like im placing creatures directly onto the field? Highlight the from the top view". Asked what Prepare does; owner: "-N wait to a random ally 'waiting' card".
+- [ ] PREPARE1: new skill Prepare N: a random allied card that is still waiting loses N Wait (plain form On Play; ⏱️ / other forms later per SKILLDIST1); 2-3 carriers between Maps 18 and 28; texts in 12 packs; price from a bench.
+- [ ] ART20: top-down battlefield samples (4 biomes) with lanes / slots readable from above, plus a highlighted version and mock-ups with cards placed.
+
 ## 12-02 20:27 Owner: flavour before balance
 Verbatim: "its ok. design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance"
 - Road drift check stopped; its unreviewed edits are stashed (stash "ROADDRIFT1 partial").
