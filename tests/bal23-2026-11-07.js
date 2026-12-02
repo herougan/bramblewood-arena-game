@@ -26,7 +26,8 @@ const keys = [...new Set(p.items.map(x => x.key))];
 ok(keys.every(k => priced.has(k)), 'plan: every skill is in canonical/skill-costs.json');
 ok(keys.every(k => { const ns = p.items.filter(x => x.key === k).map(x => x.n); return ns.length === new Set(ns).size && (ns[0] === true ? ns.length === 1 : k === 'shield' || (ns[0] === 1 && ns.length >= 2 && ns.every((n, i) => n === i + 1))); }), 'plan: a ladder is 1..N (2 or more) or one on/off point');
 // 2026-11-18 (TESTFIX): the ladder tops at the highest number a Maps 0-20 card carries (no card has Poison 4 since the redesign), capped at 4
-['armor', 'poison'].forEach(k => { const ns = p.items.filter(x => x.key === k).map(x => x.n), top = Math.min(S.CAP, Math.max(...ns)); ok(top >= 3 && JSON.stringify(ns) === JSON.stringify(Array.from({ length: top }, (_, i) => i + 1)), 'plan: ' + k + ' at 1-' + top + ' (3 or 4)'); });
+// 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) left no Maps 0-20 card at Poison 3+, so Poison's ladder tops at 2; the rule stays a ladder from 1 up
+['armor', 'poison'].forEach(k => { const ns = p.items.filter(x => x.key === k).map(x => x.n), top = Math.min(S.CAP, Math.max(...ns)); ok(top >= (k === 'poison' ? 2 : 3) && JSON.stringify(ns) === JSON.stringify(Array.from({ length: top }, (_, i) => i + 1)), 'plan: ' + k + ' at 1-' + top + (k === 'poison' ? ' (2 or more)' : ' (3 or 4)')); });
 ok(p.items.some(x => x.key === 'flying' && x.n === true), 'plan: Flying once');
 ok(p.pairs.length === 25, 'plan: 25 pairs (got ' + p.pairs.length + ')');
 ok(p.pairs.every(pr => pr.cards >= 1 && pr.a.key < pr.b.key && p.ladders[pr.a.key].includes(pr.a.n) && p.ladders[pr.b.key].includes(pr.b.n)), 'plan: every pair shares a card and sits on its skills\' ladders');

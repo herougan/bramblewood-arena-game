@@ -30,6 +30,12 @@ const POOLS_TXT = Object.values(readJSON('canonical/map-pools.json').maps).map(e
 // 2026-11-19 (TESTFIX6): DATAFIX (11-18) moved reward slots to cards new on their map; such a card says so in its note
 const dataFixMoved = c=> !!c && /\(DATAFIX\): source (map|pack) /.test(c.creatorNote || '');
 const ownerListed = c=> !!c && (c.unattainable === true || (!!c.source && c.source.kind === 'pack' && POOLS_TXT.some(t=> t.includes('"' + c.id + '"'))));
+// 2026-12-03 (TESTFIX24): MAPORDER1-D (CARDMAP1 lists, PACKS2 rewards), BIOAUDIT1 and REWFIX1 moved cards on with a dated note; SKDESIGN1 (owner 12-02 20:27,
+// flavour first) re-carded the fights (tests/skir1 checks their deck rules, rarity caps included); MAPORDER1-B renumbered and promoted maps
+const EXTRAS_TXT = JSON.stringify(readJSON('canonical/pack-extras.json'));
+const laterMoved = c=> !!c && (/2026-12-0[1-3] \((MAPORDER1-D|BIOAUDIT1|REWFIX1)\)/.test(c.creatorNote || '') || (!!c.source && EXTRAS_TXT.includes('"' + c.id + '"')) /* a PACKS2 pack-only extra */
+  || (!!c.source && c.source.kind === 'map' && POOLS_TXT.some(t=> t.includes('"' + c.id + '"'))) /* a listed card that pays a fight (CONTENT10's Rock Pool Starfish, 2-1) */);
+const SKD_SRC = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), skd = key=> new RegExp(`key:"${key.replace(/-/g, '\\-')}",.*\\(SKDESIGN1, `).test(SKD_SRC);
 const slice = (a, b)=>{ const i = src.indexOf(a), j = src.indexOf(b, i); if(i < 0 || j < 0) throw new Error('missing ' + a); return src.slice(i, j); };
 // eslint-disable-next-line no-eval
 const RR = eval(slice('// ROAD_RARITY:BEGIN', '// ROAD_RARITY:END') + ';({roadRarityCap, roadRarityStep, roadRarityOk})');
@@ -52,6 +58,7 @@ REC.forEach(p=>{ const c = defs[p.id];
   const s = c && c.source;
   if(rpMoved(c)) ok(true, `1. ${p.id}: moved on by package RP (${JSON.stringify(RP_MOVES[p.id].to)})`);
   else if(dataFixMoved(c)) ok(true, `1. ${p.id}: moved on by DATAFIX (${JSON.stringify(s)})`);
+  else if(laterMoved(c)) ok(true, `1. ${p.id}: moved on by MAPORDER1-D / BIOAUDIT1 / REWFIX1 (${JSON.stringify(s)})`);
   else if(ownerListed(c) && !(p.poolSlot === 'pack' && s && s.kind === 'pack' && s.tier === 1)) ok(true, `1. ${p.id}: placed by the owner's lists (${JSON.stringify(s)}${c.unattainable ? ', cut' : ''})`);
   else if(p.poolSlot === 'pack') ok(s && s.kind === 'pack' && s.tier === 1, `1. ${p.id}: made for a pack, in the basic pack pool (tier 1)`);
   else { const fam = family(p.poolMap), host = s && fam.find(m=> m.id === s.id), node = host && host.nodes.find(x=> x.key === s.node);
@@ -61,27 +68,29 @@ REC.forEach(p=>{ const c = defs[p.id];
 const nums = REC.map(p=> p.numericId).sort((a, b)=> a - b);
 ok(nums.every((x, i)=> x === OLD_MAX + 1 + i), '1. the new numbers run on from the last live card, one each, as the Admin placement gives them');
 ok(new Set(cards.map(c=> c.numericId)).size === cards.length, '1. numericIds unique');
-const perMap = {}; REC.forEach(p=>{ const k = numOf(family(p.poolMap)[0]); perMap[k] = (perMap[k] || 0) + 1; });
-for(let k = 0; k <= 12; k++) ok(perMap[k] >= 5 && perMap[k] <= 10, `1. Map ${k}: 5–10 new cards (${perMap[k] || 0})`);
-ok(perMap[16] === 2 && perMap[17] >= 5 && perMap[17] <= 10, `1. the polar maps: Map 16 both its cards, Map 17 and the Ice Hollow 5–10 (${perMap[16]}, ${perMap[17]})`);
+// 2026-12-03 (TESTFIX24): counted by the maps the pass placed on (its Maps 0-12, 16 and 17 by id), since MAPORDER1-B renumbered them and made the Ice Hollow a main map
+const perMap = {}; REC.forEach(p=>{ const k = family(p.poolMap)[0].id; perMap[k] = (perMap[k] || 0) + 1; });
+['m1', 'mf', 'mb', 'mc', 'm2', 'mw', 'm8', 'mu', 'm4', 'mk', 'm7', 'm10', 'mh'].forEach((id, k)=> ok(perMap[id] >= 5 && perMap[id] <= 10, `1. Map ${k} then (${id}): 5–10 new cards (${perMap[id] || 0})`));
+const p17 = (perMap.m6 || 0) + (perMap.mi || 0); ok(perMap.mt === 2 && p17 >= 5 && p17 <= 10, `1. the polar maps: Map 16 both its cards, Map 17 and the Ice Hollow 5–10 (${perMap.mt}, ${p17})`);
 const left = cards.filter(c=> c.pool).map(c=> c.id).sort();
 ok(JSON.stringify(left) === JSON.stringify(['roseate-spoonbill', 'sanderling', 'wallcreeper', 'water-scorpion']), '1. four left in the pool: ' + left);
 ['pincushion-urchin', 'banded-sea-krait', 'yellow-bellied-sea-snake', 'giant-cave-huntsman', 'polar-bear', 'walrus-icebreaker'].forEach(id=> ok(defs[id] && !defs[id].pool && defs[id].source, `1. the owner's examples are placed: ${id}`));
 const GI = ['fen-mink', 'tidepool-trapper-crab', 'grave-grin-hyena', 'bogfire-newt', 'plague-gnat-cloud', 'glasswing-moth', 'rivergate-drummer', 'frostmoon-howler', 'chapel-tortoise', 'weathervane-swift'];
 const GI_MAP = {'fen-mink': 'mw', 'plague-gnat-cloud': 'mw', 'tidepool-trapper-crab': 'mb', 'grave-grin-hyena': 'm5', 'bogfire-newt': 'm8', 'glasswing-moth': 'md', 'rivergate-drummer': 'mf', 'frostmoon-howler': 'm6', 'chapel-tortoise': 'm21', 'weathervane-swift': 'm22'};
-GI.forEach(id=>{ const c = defs[id]; ok(c && (rpMoved(c) || dataFixMoved(c) || ownerListed(c) || (c.source && c.source.kind === 'map' && family(GI_MAP[id]).some(m=> m.id === c.source.id))), `1. GI example ${id} placed where its note says (${GI_MAP[id]}): ${c && c.source && c.source.node}`); });
+GI.forEach(id=>{ const c = defs[id]; ok(c && (rpMoved(c) || dataFixMoved(c) || ownerListed(c) || laterMoved(c) || (c.source && c.source.kind === 'map' && family(GI_MAP[id]).some(m=> m.id === c.source.id))), `1. GI example ${id} placed where its note says (${GI_MAP[id]}): ${c && c.source && c.source.node}`); });
 
 // ---- 2. every card a fight fields or gives exists and is live
 const bad = [];
 MAPS.forEach(m=> (m.nodes || []).forEach(nd=>{ const ids = new Set(Object.keys(nd.deck || {})); (nd.leaders || []).forEach(id=> ids.add(id));
   ((nd.dungeon && nd.dungeon.waveDecks) || []).forEach(w=> w && Object.keys(w).forEach(id=> ids.add(id)));
   ids.forEach(id=>{ if(!defs[id]) bad.push(`${nd.key}: no card ${id}`); else if(defs[id].pool) bad.push(`${nd.key}: pool card ${id}`); }); }));
-cards.filter(c=> c.source && c.source.kind === 'map' && c.source.node).forEach(c=>{ const m = MAPS.find(x=> x.id === c.source.id); if(!m || !m.nodes.some(x=> x.key === c.source.node)) bad.push(`${c.id}: reward of a missing fight ${c.source.id}/${c.source.node}`); if(c.pool) bad.push(`${c.id}: a pool card with a source`); });
+const BUILT = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.CONQUEST_MAPS; // 2026-12-03 (TESTFIX24): an endless dungeon's floors (PACKS2 rewards on 22-LB-*) exist once the game builds them
+cards.filter(c=> c.source && c.source.kind === 'map' && c.source.node).forEach(c=>{ const m = MAPS.find(x=> x.id === c.source.id), mb = BUILT.find(x=> x.id === c.source.id && x.endless); if(!m || !(m.nodes.some(x=> x.key === c.source.node) || (mb && mb.nodes.some(x=> x.key === c.source.node)))) bad.push(`${c.id}: reward of a missing fight ${c.source.id}/${c.source.node}`); if(c.pool) bad.push(`${c.id}: a pool card with a source`); });
 ok(!bad.length, '2. every deck card and every reward is a live card on a real fight: ' + bad.slice(0, 6).join('; '));
 
 // ---- 3. rarity caps and copies
 const capBad = [];
-MAPS.forEach(m=>{ if(m.reserved) return; const k = numOf(m); (m.nodes || []).forEach(nd=> Object.entries(nd.deck || {}).forEach(([id, c])=>{ const d = defs[id]; if(!d) return;
+MAPS.forEach(m=>{ if(m.reserved || m.id === 'mtut') return; const k = numOf(m); (m.nodes || []).filter(nd=> !skd(nd.key)).forEach(nd=> Object.entries(nd.deck || {}).forEach(([id, c])=>{ const d = defs[id]; if(!d) return; /* 2026-12-03 (TESTFIX24): the Tutorial's come-back fights keep their mixed decks; SKDESIGN1's fights are skir1's */
   if(!RR.roadRarityOk(d.rarity, k, nd.kind)) capBad.push(`${nd.key} fields ${id} (${d.rarity}) over the Map ${k} ${nd.kind} cap`);
   if(nd.kind !== 'raidboss' && c > MAXC(d.rarity)) capBad.push(`${nd.key}: ${c}x ${id} over its ${d.rarity} copy limit ${MAXC(d.rarity)}`); })); });
 ok(!capBad.length, '3. rarity caps and copy limits: ' + capBad.slice(0, 6).join('; '));
@@ -95,13 +104,14 @@ const TH = require(path.join(ROOT, 'tools', 'thematic_pass_2026_10_19.js'));
 // 2026-10-21 (BF5): and the Hedgerow's and the Shallows' (Maps 1 and 2) node decks, the owner's live edits of 10-19 / 10-20, folded in
 // (docs/balance/server-overrides/fold-plan-2026-10-21.json)
 const OWNER_DECKS = new Set(['0-1', '0-2', '0-3', '0-4', '1-1', '1-2', '1-3', '1-4', '1-5', '2-1', '2-2', '2-3', '2-4', '2-5']);
-const aud = TH.audit(), offs = aud.filter(f=> f.off.length && !OWNER_DECKS.has(f.key));
+const aud = TH.audit(), offs = aud.filter(f=> f.off.length && !OWNER_DECKS.has(f.key) && !skd(f.key)); // 2026-12-03 (TESTFIX24): SKDESIGN1 carded its fights from today's lists (BIOAUDIT1's biome fit); this pass's themes bind the rest
 ok(aud.length > 200 && !offs.length, `4. no off-theme card in any of ${aud.length} fights: ` + offs.slice(0, 5).map(f=> f.key + ' ' + f.off.map(o=> o.id).join('/')).join('; '));
 const mc = MAPS.find(m=> m.id === 'mc'), pel = mc.nodes.filter(x=> (x.deck || {})['pelican-diver']);
 ok(pel.length <= 2 && pel.every(x=> x.deck['pelican-diver'] <= 2), `4. Gannet Cliffs: Pelican Divers in at most 2 fights, 2 copies each (${pel.map(x=> x.key)})`);
-const bb = []; MAPS.forEach(m=> (m.nodes || []).forEach(x=>{ if((x.deck || {})['badger-berserker'] && !['m3', 'mlb', 'm22', 'mtut'].includes(m.id)) bb.push(x.key); }));
+const bb = []; MAPS.forEach(m=> (m.nodes || []).forEach(x=>{ if((x.deck || {})['badger-berserker'] && !['m3', 'mlb', 'm22', 'mtut'].includes(m.id) && !skd(x.key)) bb.push(x.key); }));
 ok(!bb.length, '4. Badger Berserkers only on the badger maps (Ashen Spurn, the Long Burrow and its parent the Rimefire Caldera; the Tutorial\'s mixed come-back fights): ' + bb);
-ok(Object.keys(TH.THEMES).length >= 40 && mains.every(m=> TH.THEMES[m.id] && TH.THEMES[m.id].name), '4. every main map has a theme');
+// 2026-12-03 (TESTFIX24): MAPORDER1-B gave the Long Burrow (endless), the Tower and The Deep Dark (a RAIDGATE side map) main slots; this pass themed the maps of its day
+ok(Object.keys(TH.THEMES).length >= 40 && mains.filter(m=> !m.endless && !m.tower && !['mlb', 'tw', 'mjd'].includes(m.id)).every(m=> TH.THEMES[m.id] && TH.THEMES[m.id].name), '4. every main map has a theme');
 
 // ---- 5. the new fields: a few fights each, on their maps
 // 2026-11-18 (TESTFIX): FOLD6 moved the Storm from Map 10 (m7, now Underwater Currents) to Map 11 (m10)

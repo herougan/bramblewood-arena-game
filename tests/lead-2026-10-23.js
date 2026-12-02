@@ -16,6 +16,7 @@ const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), tpl = fs.r
 const {TEXT} = require(path.join(ROOT, 'bramblewood-texts.js'));
 let fail = 0, checks = 0; const ok = (c, m)=>{ checks++; if(!c){ fail++; console.log('  ✗', m); } };
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;
+const skd = key=> new RegExp(`key:"${key.replace(/-/g, '\\-')}",.*\\(SKDESIGN1, `).test(src); // 2026-12-03 (TESTFIX24): a fight SKDESIGN1 re-carded
 const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/lead-2026-10-23.json'), 'utf8'));
 const PAIRS = plan.pairs;
 
@@ -32,7 +33,8 @@ const PAIRS = plan.pairs;
         const bossOf = k=> k === '7-5' && plan.boss[k] === 'hollow-oath-keeper' ? 'truffle-piglet' : plan.boss[k]; // 2026-10-26 (CONTENT3, G3): the Oath-Keeper left Map 7; 7-5's showcase is the card that took its place
         // 2026-11-06 TESTFIX2: BAL16 / BAL19 (BAL19-1 leaders lever) and CUT3 / CONTENT12 moved leaders and boss cards on purpose. A fight with an explicit `leaders` array is a tuning override (as in the elite branch above): its leaders must be cards of its deck.
         // A planned boss unit that has left the fight's deck (the 7-5 pattern, now also 17-8, 18-5, 20-10, 2-A-5: the card was cut or renamed) is replaced by the fight's showcase.
-        if(plan.boss[n.key] && Array.isArray(n.leaders)) ok(n.leaders.every(id=> n.deck[id]), `${n.key}: an explicit leaders override names cards of its deck (${n.leaders.join(' + ')})`);
+        // 2026-12-03 (TESTFIX24): SKLEAD1 (owner 12-01 22:43): any card may lead a skirmish and its deck avoids holding the leader; SKDESIGN1 named its fights' leaders so
+        if(plan.boss[n.key] && Array.isArray(n.leaders)) ok(n.leaders.every(id=> n.deck[id] || (skd(n.key) && G.getCardDefs()[id])), `${n.key}: an explicit leaders override names cards of its deck (or real cards, SKLEAD1) (${n.leaders.join(' + ')})`);
         else if(plan.boss[n.key]) ok(L[0] === (n.deck[bossOf(n.key)] ? bossOf(n.key) : G.nodeShowcaseId(n)), `${n.key}: the boss unit ${bossOf(n.key)} leads (got ${L[0]})`);
       } else if(bk === 'skirmish'){ skirmishes++;
         // 2026-11-06 TESTFIX2: BAL16 / BAL19 (BAL19-1: leaders lever, never added) set explicit leaders on tuned skirmishes; those must be cards of the deck (19-A-4 has its leader taken off)
@@ -57,7 +59,8 @@ for(const key of Object.keys(PAIRS)){
 { const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/lead_2026_10_23.js'), 'check'], {encoding: 'utf8'});
   // 2026-10-24 (package BAL3, owner BAL2-1 12:02: "use our agreed philosophy and schedule"): LEAD's Enemy levels are gone, so a leader's battle
   // rating is no longer held (the schedule sets the level); only the copy-ladder / other failures count. Was: the whole check (BR within 5%).
-  const other = (r.stdout || '').split('\n').filter(l=> /^FAIL /.test(l) && !/^FAIL \S+ BR /.test(l));
+  // 2026-12-03 (TESTFIX24): a fight SKDESIGN1 re-carded (its dated comment) is tests/skir1's, not this tool's saved plan
+  const other = (r.stdout || '').split('\n').filter(l=> /^FAIL /.test(l) && !/^FAIL \S+ BR /.test(l) && !((l.match(/^FAIL (\S+) not in the saved plan$/) || [])[1] && skd(l.match(/^FAIL (\S+) not in the saved plan$/)[1])));
   ok(r.status === 0 || !other.length, 'tools/lead_2026_10_23.js check passes (BR aside, BAL2-1):\n' + other.join('\n') + (r.stderr || ''));
   ok(Object.keys(plan.brExcept || {}).length <= 3, 'at most 3 named BR exceptions'); }
 
@@ -79,7 +82,8 @@ ok(/ui16VsArtStageHTML/.test(opener) && /leadersShownFor\(node, map && map\.id\)
   const at = (mid, k)=> G.CONQUEST_MAPS.find(m=> m.id === mid).nodes.find(n=> n.key === k);
   ok(shown(at('m11', '20-9'), 'm11').length === 1, '20-9 (boss): its leader is shown');
   ok(shown(at('m24', '24-8'), 'm24').length === 2, '24-8 (paired): both leaders are shown');
-  ok(shown(at('m11', '20-1'), 'm11').length === 0, '20-1 (skirmish): its showcase leader is not shown (SK)'); }
+  // 2026-12-03 (TESTFIX24): SKDESIGN1 gave 20-1 an explicit leader (SKLEAD1: any card may lead, marked "Skirmish Leader"), which is shown; an Auto showcase leader still is not
+  { const n201 = at('m11', '20-1'); ok(shown(n201, 'm11').length === (Array.isArray(n201.leaders) && skd('20-1') ? n201.leaders.length : 0), '20-1 (skirmish): its showcase leader is not shown (SK; SKDESIGN1\'s explicit leader is)'); } }
 
 // --- 6. texts
 { ok(TEXT['ui.lead-vs-leaders'] === '👑 Leaders: {a} and {b}', 'TX ui.lead-vs-leaders');

@@ -56,7 +56,8 @@ const RUNS = [
   ['Healing N', `renderVfxForEvent({type:'heal', side:'A', attDefId:'abbey-goose', attUid:${U('1:-1')}, targetUid:${U('1:1')}, targetDefId:'planarian-splitter', amount:2, cause:'healing'})`, '.fxh-orb'],
   ['Worship', `renderVfxForEvent({type:'grace', side:'B', defId:'beaver-lumberjack', uid:${U('2:0')}, amount:1})`, '.fxh-halo'],
   ['Gorge', `FX.H.onEvent({type:'parasiteDrain', side:'B', defId:'gangrenous-leech', uid:999, targetUid:${U('1:0')}, targetDefId:'fiddler-crab-swarm', dmg:2, gorge:true, hp:3}, fxEnv())`, '.fxh-drop'],
-  ['Meiosis death', `(()=>{ const info = {uid:${U('1:1')}, handled:false}; fxHook('deathLook', boardCardEl(${U('1:1')}), info); window.__mh = info.handled; })()`, '.fxc-slime'],
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) took Meiosis off the Planarian Splitter (no card carries it now); the test's unit gets it back in the page
+  ['Meiosis death', `(()=>{ const d = getCardDefs()['planarian-splitter']; d.effects = Object.assign({}, d.effects, {meiosis: true}); const info = {uid:${U('1:1')}, handled:false}; fxHook('deathLook', boardCardEl(${U('1:1')}), info); window.__mh = info.handled; })()`, '.fxc-slime'],
 ];
 (async()=>{
   if(!fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  no index.html: build first'); process.exit(1); }

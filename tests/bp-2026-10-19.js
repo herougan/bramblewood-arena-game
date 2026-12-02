@@ -41,7 +41,7 @@ ok(/\(wind && e\.flying && !e\.relict \/\* ENG24 \*\/ && !ashyNow\(\) && windSid
 { const ab = fnSrc('abilityBadges'); ok(!!ab, 'abilityBadges exists');
   ok(/const lw = e\.flying && bopts && bopts\.live \? liveWindState\(bopts\.live\.pid\) : null;/.test(ab), 'a board Flyer asks liveWindState for its side');
   // 2026-10-24 (package BV, owner 17:01 #4): the wind's marks are one pip now (flyerWindPips): wing + boot, or wing + ×2
-  const fw = fnSrc('flyerWindPips'); ok(!!fw && /out\.push\(\.\.\.flyerWindPips\(e, lw\)\)/.test(ab), 'the Flyer\'s pips come from flyerWindPips');
+  const fw = fnSrc('flyerWindPips'); ok(!!fw && /(out\.push\(\.\.\.flyerWindPips\(e, lw\)\)|flyerWindPips\(e, lw\)\.forEach\(h=> put\('flying', h\)\))/.test(ab), 'the Flyer\'s pips come from flyerWindPips'); // 2026-12-03 (TESTFIX24): UIORDER1 (11-28) puts them through put('flying', ...)
   // 2026-11-03 (package FIX7, review m1): the pair's class carries the heavy look (is-heavy), a Heavy Headwind shows −2⚔, a Crosswind its +0/N
   ok(/class="ab-windpair wind-live wind-tail\$\{/.test(fw) && /class="ab-windpair wind-live wind-head\$\{/.test(fw) && /<b class="wind-x2 wind-atk-cut">\$\{lw\.heavy \? '−2⚔' : '−1⚔'\}<\/b>/.test(fw) /* ENG16 (2026-11-02, WIND-2 a): −1⚔, was ×2 */ && /wind-cross-hp">\+0\/\$\{lw\.hp\}/.test(fw), 'the wing is lit with its boot (Tailwind) or its −1⚔ (Headwind) in one pip');
   ok(/if\(e\.quick && !\(e\.flying && lw && lw\.k === 'tail'\)\)/.test(fw), 'a Tailwind takes the Flyer\'s own Quick boot into the pair');

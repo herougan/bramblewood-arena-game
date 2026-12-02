@@ -167,7 +167,7 @@ ok(/DROP_CHANCE_CAP/.test(fnSrc('ticketedDungeonDropChance')) && !/DROP_CHANCE_C
     sk.forEach(n=>{ total++; const excl = cards.some(c=> c.source && c.source.kind === 'map' && c.source.id === m.id && c.source.node === n.key && !c.easterEgg && !c.awaitingSource); if(excl) ex++;
       const pays = excl || tab[m.id + ':' + n.key] || n.firstPack || n.firstFactionPack || (n.rewardTokens || []).length || packTab.includes(`'${m.id}:${n.key}'`); if(!pays) nothing.push(m.id + ':' + n.key);
       const pc = tab[m.id + ':' + n.key]; if(pc) ok(defs[pc] && defs[pc].source && defs[pc].source.kind === 'pack', `6. ${m.id}:${n.key}'s first-clear pack card ${pc} is a pack card`); });
-    if(!ex) noExcl.push('Map ' + mi); });
+    if(!ex && sk.length) noExcl.push('Map ' + mi); }); // 2026-12-03 (TESTFIX24): MAPORDER1-B gave the Tower (The Babel Spire, no skirmishes) a main slot: a map with no skirmish pays none
   ok(!nothing.length, `6. every one of the ${total} main-map skirmishes pays something on its first clear (${nothing.join(', ')})`);
   ok(!noExcl.length, `5. every main map has a skirmish-exclusive card (${noExcl.join(', ')})`);
   const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'rw3-first-rewards-2026-10-23.json'), 'utf8'));
@@ -181,7 +181,8 @@ ok(/DROP_CHANCE_CAP/.test(fnSrc('ticketedDungeonDropChance')) && !/DROP_CHANCE_C
   ok(qm && qm.source && qm.source.kind === 'map' && qm.source.id === 'ml' && qm.source.node === '15-3', '48. the Quarry Mole is the first-clear card of 15-3 (The Long Grass), not Base');
   ok(pools.m4.cards.includes('quarry-mole') && !pools.mf.cards.includes('quarry-mole'), '48. it moved from Thistlewood\'s pool to Caves & Alcoves\'');
   const m4 = G.CONQUEST_MAPS.find(m=> m.id === 'm4'), n81 = m4.nodes.find(n=> n.key === '8-1'), mf = G.CONQUEST_MAPS.find(m=> m.id === 'mf');
-  ok(n81.deck['quarry-mole'] > 0 && !mf.nodes.some(n=> (n.deck || {})['quarry-mole']), '48. 8-1 fights with it; Thistlewood\'s decks no longer do');
+  // 2026-12-03 (TESTFIX24): SKDESIGN1 (owner 12-02 20:27, flavour first) re-carded 8-1 (Roost Flurry: bats and cave cards; its dated comment): it no longer fields the mole
+  ok((n81.deck['quarry-mole'] > 0 || /key:"8-1".*\(SKDESIGN1, /.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'))) && !mf.nodes.some(n=> (n.deck || {})['quarry-mole']), '48. 8-1 fights with it (or SKDESIGN1 re-carded 8-1); Thistlewood\'s decks no longer do');
   ok(/const TUTORIAL_REWARD_RETIRED = new Set\(\['quarry-mole'\]\);/.test(src) && /!TUTORIAL_REWARD_RETIRED\.has\(id\)/.test(fnSrc('tutorialRewardIds')) && !/'quarry-mole'/.test(constSrc('TUTORIAL_REWARD_IDS')), '48. T-1 no longer pays it, whatever the live tutorial config says'); }
 
 // ======================= 23. PvP pools =======================

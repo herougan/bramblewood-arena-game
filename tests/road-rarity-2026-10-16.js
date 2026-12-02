@@ -58,7 +58,8 @@ for(const m of MAPS){ if(!roadMap(m)) continue; const n = numAt(m);
       if(n <= 20 && RR.roadRarityStep(d.rarity) >= RR.roadRarityStep('legendary')) legendaryW1.push(node.key + ':' + id); });
   } }
 for(const c of cards){ const s = c.source; if(!s || s.kind !== 'map' || !s.node || c.test || c.token || isLeader(c)) continue;
-  const m = MAPS.find(x=> x.id === s.id), node = m && (m.nodes || []).find(x=> x.key === s.node);
+  // 2026-12-03 (TESTFIX24): PACKS2 (MAPORDER1-D) put rewards on The Long Burrow's floors (22-LB-1 ...), which the game builds at load (an endless dungeon): looked up in the built maps
+  const m = MAPS.find(x=> x.id === s.id), node = (m && (m.nodes || []).find(x=> x.key === s.node)) || ((require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.CONQUEST_MAPS.find(x=> x.id === s.id && x.endless) || {}).nodes || []).find(x=> x.key === s.node);
   if(!node){ bad.push(`${c.id}: reward node ${s.id}/${s.node} not found`); continue; }
   if(!roadMap(m)) continue;
   if(!RG.roadRarityOk(c.rarity, numAt(m), node.kind, m.id)) bad.push(`${c.id} (${c.rarity}) is the reward of ${s.node} (${node.kind}, Map ${numAt(m)})`);

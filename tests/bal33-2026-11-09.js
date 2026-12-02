@@ -39,6 +39,8 @@ canopy.nodes.filter(n => n.deck).forEach(n => { G.NODE_MAP_HINT.set(n, 'my'); co
 
 // ---- 2. the slot swap ----
 const SLOTS = { '14-A-1': ['skirmish', 'Sloth Boughs', [], 90], '14-A-2': ['skirmish', 'Strangler Arch', ['14-A-1'], 80], '14-A-3': ['skirmish', 'Dart Frogs', ['14-A-1'], 70], '14-A-4': ['elite', 'Drum Circle', ['14-A-2', '14-A-3'], 60], '14-A-5': ['boss', "The Jaguar's Path", ['14-A-4'], 40] };
+// 2026-12-03 (TESTFIX24): SKDESIGN1-1 a renamed 14-A-1 Kinkajou Boughs (no sloth); MAPORDER1-A folded the owner's live link edits: the Canopy is one path (14-A-3 after 14-A-2, 14-A-4 after 14-A-3)
+SLOTS['14-A-1'][1] = 'Kinkajou Boughs'; SLOTS['14-A-3'][2] = ['14-A-2']; SLOTS['14-A-4'][2] = ['14-A-3'];
 SLOTS['14-A-5'][0] = 'miniboss'; // 2026-11-30 (MAPORDER1-B): The Canopy is main Map 18, so its ender takes Map 18's road kind (applyRoadKinds: a mini-boss)
 for (const [k, [kind, name, req, t]] of Object.entries(SLOTS)) { const n = node(k); G.NODE_MAP_HINT.set(n, 'my');
   ok(n && n.kind === kind && n.name === name && JSON.stringify(n.requires) === JSON.stringify(req), `${k}: ${name}, ${kind}, requires ${req.join('+') || 'none'}`);

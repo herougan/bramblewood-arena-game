@@ -109,7 +109,7 @@ ok(/label:'Electricity'/.test(line('electricity')) && !/wet/i.test(line('electri
 ok(/codexNote:TX\('ui\.eng20-water-tip'\)/.test(line('electricity')), 'Electricity: the Wet note is Codex-only (codexNote)');
 ok(/label:'Chain Lightning'/.test(line('chainLightning')) && /codexNote:TX\('ui\.eng20-water-tip'\)/.test(line('chainLightning')), 'Chain Lightning: a skill (PASSIVE_DEFS) with the Codex Wet note');
 ok(/\n  electricity: v=> `Its hits arc to a unit adjacent to the target for \$\{numOr\(v, 1\)\} lightning damage\.`/.test(src), 'Electricity SKILL_TEXT: no "wet units take +1"');
-ok(/\n  chainLightning: v=> `/.test(src) && /chainLightning:'🌩️'/.test(src) && /if\(e\.chainLightning\) out\.push/.test(src), 'Chain Lightning: card text, icon and chip');
+ok(/\n  chainLightning: v=> `/.test(src) && /chainLightning:'🌩️'/.test(src) && /if\(e\.chainLightning\) (out\.push|put\('chainLightning', )/.test(src), 'Chain Lightning: card text, icon and chip'); // 2026-12-03 (TESTFIX24): UIORDER1 (11-28) adds chips through put(key, html)
 ok(/\n  chainLightning: \{foes:FXL_FOES3/.test(src.slice(src.indexOf('const FXL_SKILL_SETUPS'))), 'Chain Lightning: an Effects library setup');
 ok(/case 'chainLightning':/.test(src) && /ev\.type==='chainLightning'/.test(src), 'chainLightning: a log line and a look');
 ok(/lightning damage/.test(line('shockBolt')) && /lightning damage/.test(line('lightning')), 'Shock Bolt and Lightning say lightning damage');

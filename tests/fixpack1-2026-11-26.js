@@ -32,7 +32,9 @@ function world(opts){
     UI_FILTERS_KEY: 'bramblewood_ui_filters_v1', CODEX_LEVEL_KEY: 'bramblewood_codex_level_v1', myDiscoveredCardIds: new Set(), mySeenCardIds: null,
     cardStatsTrim: r=> r, hashStr: s=>{ let h = 0; for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; },
     liveCanWrite: ()=> true, cloudSyncSettled: ()=> true, liveTableMissing: e=> !!(e && e.code === '42P01'), migrateStoredNodeValue: (k, v)=> v,
-    reloadCardSockets(){}, invalidateCardDefs(){}, codexReloadSticky(){ ctx._reloaded = true; }, renderHome(){}, renderPlay(){}, matchState: null, currentTab: 'home', ui12ProgressRepullAt: 0};
+    reloadCardSockets(){}, invalidateCardDefs(){}, codexReloadSticky(){ ctx._reloaded = true; }, renderHome(){}, renderPlay(){}, matchState: null, currentTab: 'home', ui12ProgressRepullAt: 0,
+    // 2026-12-03 (TESTFIX24): PERSONAL2 adds the cosmetics, profile and stats keys to the save between the markers this cuts, with their merge rules
+    BramblewoodCosmetics: require(path.join(ROOT, 'bramblewood-cosmetics.js'))};
   vm.runInNewContext(between('const PROGRESS_KEYS = [', 'const PROGRESS_LOCAL_AT_KEY').replace(/^const /gm, 'var ') + `\nvar PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';\n`
     + ['progressSnapshot', 'snapshotHash', 'progressShrinkOk'].map(fnSrc).join('\n') + '\n' + between('// SAVE_GUARD_UI12:BEGIN', '// SAVE_GUARD_UI12:END') + `\nvar PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';\n`
     + fnSrc('livePullProgress') + '\n' + fnSrc('livePushProgress') + '\nthis.$ = {progressUnionCloud, livePullProgress, livePushProgress, PROGRESS_KEYS};', ctx);

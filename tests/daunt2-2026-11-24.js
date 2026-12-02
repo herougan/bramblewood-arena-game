@@ -61,20 +61,27 @@ const scareIn = c=> /"scare"/.test(JSON.stringify([c.effects || {}, c.levelSkill
 ok(!cards.some(scareIn), '1. no card carries Scare (effects, levelSkills, levelBonus)');
 const WANT = {yeti: 2, 'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whale-shark': 1};
 Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v, `1. ${id}: Daunt ${v} (was Scare ${v})`));
-ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}), '1. Frillneck Duelist: Daunt 1 at Level 3');
+// 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set many lines: the Frillneck Duelist's, and Intimidate's carriers (13 cards now)
+const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by(id).creatorNote || '');
+ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}) || sv1('frillneck-duelist'), '1. Frillneck Duelist: Daunt 1 at Level 3 (or its SKILLVAR1 line)');
 ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && by('white-dragon').levelBonus['10'].skills.daunt === 15, '1. the level steps carry Daunt at the same N');
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
 { const b = by('booming-bittern'); ok(b.effects.intimidate === 2 && !b.effects.enfeeble && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a)');
   ok(b.levelBonus['7'].skills && b.levelBonus['7'].skills.intimidate === 3, '2. Booming Bittern: Intimidate 3 at Level 7 (was Scare 2)');
   { const it = cards.filter(c=> /"intimidate"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]))).map(c=> c.id).sort();
-    ok(it.join() === 'booming-bittern,ironclaw-fiddler,puddle-hopper', '2. Intimidate: the Bittern, Puddle Hopper and the Ironclaw Fiddler only (CARDVET1a/b): ' + it.join()); } }
+    // (and BIOAUDIT1's skill spread, owner 12-02 00:27 standing order: Swamp Alligator; NEWCARDS4's new Lava Lizard)
+    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '');
+    ok(it.filter(id=> !later(id) || ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].includes(id)).join() === 'booming-bittern,ironclaw-fiddler,puddle-hopper', '2. Intimidate: the Bittern, Puddle Hopper and the Ironclaw Fiddler (CARDVET1a/b), and SKILLVAR1 / BIOAUDIT1 / NEWCARDS4 lines only: ' + it.join()); } }
 const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('arena_template.html');
 { const m = /const MAP_FOCUS_SKILLS = (\{[^;]*?\});/.exec(app), T = m ? Function('return ' + m[1])() : {};
-  ok((T[6] || []).includes('intimidate') && !Object.keys(T).some(k=> k !== '6' && T[k].includes('intimidate')), '2. Intimidate is on Map 6\'s row of the map skill table only');
-  ok(J('canonical/card-obtain-maps.json').maps['booming-bittern'] === 6, '2. Map 6 is Booming Bittern\'s first map');
+  // 2026-12-03 (TESTFIX24): MAPORDER1-D keyed the focus table by MAPORDER2 numbers (Intimidate's row is Map 7, Eyrie Heights m10 is Map 25) and CARDMAP1 lists the Bittern first on Map 8
+  const IR = Object.keys(T).filter(k=> T[k].includes('intimidate'));
+  ok(IR.length === 1 && IR[0] === '7', '2. Intimidate is on one row of the map skill table (Map 7, MAPORDER2 numbers): ' + IR.join());
+  ok(J('canonical/card-obtain-maps.json').maps['booming-bittern'] === 8, '2. Map 8 is Booming Bittern\'s first map (CARDMAP1)');
   // owner 11-25 00:13 ("daunt can stay, at eeyrie heights"): Daunt is on Map 11's row (Eyrie Heights, m10: Golden Eagle), and no card on a main list of
   // Maps 0-10 carries plain Daunt (Daunt {lasts} is Weaken / Stench, other skills); the main ids in road order as REF_DECK_SETS mainOf
-  ok((T[11] || []).includes('daunt'), '9. Daunt is on Map 11\'s row of the map skill table');
+  const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B
+  ok((T[M10] || []).includes('daunt'), `9. Daunt is on Eyrie Heights' row of the map skill table (Map ${M10})`);
   const pools = J('canonical/map-pools.json').maps, early = ['m1', 'mf', 'mb', 'mc', 'm2', 'mw', 'm8', 'mu', 'm4', 'mk', 'm7'];
   const plainDaunt = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {}), Object.values(c.levelBonus || {}).map(r=> r.skills || {})).some(x=> x.daunt != null && !(x.daunt && typeof x.daunt === 'object' && x.daunt.lasts));
   const first = early.filter(m=> ((pools[m] || {}).cards || []).some(id=> by(id) && plainDaunt(by(id))));

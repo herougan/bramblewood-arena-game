@@ -20,6 +20,7 @@ const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));
 const H = require(path.join(ROOT, 'tests', 'lib', 'harness.js'));
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G, src = B.src;
+const lineOf = code=> (src.match(new RegExp(`^\\s*\\{ ?key:\\s*"${code.replace(/-/g, '\\-')}",.*$`, 'm')) || [''])[0]; // 2026-12-03 (TESTFIX24): a fight's line in arena_app.js
 let fail = 0, checks = 0; const ok = (c, m)=>{ checks++; if(!c){ fail++; console.log('  ✗', m); } else if(process.env.VERBOSE) console.log('  ✓', m); };
 const D0 = H.loadCardDefs();
 const sideOf = id=> id === 1 ? 'A' : 'B';
@@ -157,11 +158,13 @@ for(const {m, n, no, b} of challenge){ const code = n.code || n.key;
   // counts it): 8-A-3 is a Map 16 fight; was the parent's number under the older side-map steps
   const capNo = m.sub ? G.mapUnlockNumberOf(m.id) : no;
   ids.forEach(id=> ok(G.roadRarityOk(D[id].rarity, capNo, 'skirmish', m.id), `3. ${code}: ${id} (${D[id].rarity}) inside the road's rarity cap`));
-  ok(G.skirmishLeadersOf(n, m.id).every(id=> n.deck[id]), `3. ${code}: it leads with a card of its deck`); }
-const mainCh = challenge.filter(c=> !c.m.sub), byPair = {};
+  // 2026-12-03 (TESTFIX24): SKLEAD1 (owner 12-01 22:43): any card may lead a skirmish and its deck avoids holding the leader; SKDESIGN1 carded the leaders so
+  ok(G.skirmishLeadersOf(n, m.id).every(id=> n.deck[id] || (D[id] && /\(SKDESIGN1, /.test(lineOf(code)))), `3. ${code}: it leads with a card of its deck (or, since SKLEAD1, a card SKDESIGN1 named)`); }
+// 2026-12-03 (TESTFIX24): MAPORDER1-B promoted side maps to main slots (The Pale Desert, Bubble Beast ...); their challenge fights keep side keys (N-A-k) and the side rule above
+const mainCh = challenge.filter(c=> !c.m.sub && !/-[A-Z]-\d+$/.test(c.n.key)), byPair = {};
 mainCh.forEach(c=>{ const k = Math.floor((c.no - 5) / 2); byPair[k] = (byPair[k] || 0) + 1; });
 ok(Object.values(byPair).every(v=> v <= 1), `3. the main road: at most one challenge skirmish every two maps (${JSON.stringify(byPair)})`);
-ok(!mainCh.some(c=> [7, 11, 14].includes(c.no)), '3. none on Maps 7, 11 and 14 (DF-4 retunes them without boons)');
+ok(!mainCh.some(c=> ['mu', 'm10', 'm5'].includes(c.m.id)), '3. none on DF-4\'s maps (Maps 7, 11 and 14 then: mu, m10, m5; DF-4 retunes them without boons)'); // 2026-12-03 (TESTFIX24): by id since MAPORDER1-B
 const bySide = {}; challenge.filter(c=> c.m.sub).forEach(c=> bySide[c.m.id] = (bySide[c.m.id] || 0) + 1);
 ok(Object.values(bySide).every(v=> v === 1), `3. a side map holds one at most (${JSON.stringify(bySide)})`);
 ok(new Set(challenge.map(c=> c.b)).size >= 10, '3. the boons are reused, and most of the library is in use');
@@ -169,8 +172,9 @@ ok(new Set(challenge.map(c=> c.b)).size >= 10, '3. the boons are reused, and mos
 // ---- 4. DF-4
 const readJsonl = f=>{ try{ return fs.readFileSync(path.join(ROOT, 'docs', 'balance', f), 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };
 const bef = readJsonl('skirmish-pass-df3-before-2026-10-24.jsonl'), aft = readJsonl('skirmish-pass-df3-after-2026-10-24.jsonl');
-for(const mapNo of [7, 11, 14]){
-  const m = MAPS.find(x=> !x.sub && G.mapNumberOf(x.id) === mapNo);
+// 2026-12-03 (TESTFIX24): MAPORDER1-B renumbered the maps; DF-4's maps were Maps 7, 11 and 14 then: The Morel Hollow, Eyrie Heights, Savanna Reaches
+for(const mapId of ['mu', 'm10', 'm5']){
+  const m = MAPS.find(x=> x.id === mapId), mapNo = { mu: 7, m10: 11, m5: 14 }[mapId]; // the measures keep DF3's numbers
   m.nodes.forEach(n=>{ if(!n.deck || n.kind === 'raidboss') return; const ids = Object.keys(n.deck); G.NODE_MAP_HINT.set(n, m.id);
     if((n.kind || 'skirmish') === 'skirmish') ok(ids.length >= 5 && ids.length <= 7, `4. ${n.key}: 5-7 different cards (${ids.length})`);
     ids.forEach(id=> ok(n.deck[id] <= G.maxCopiesForRarity(D[id].rarity), `4. ${n.key}: ${id} inside the copy ladder`));

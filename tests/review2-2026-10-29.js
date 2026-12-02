@@ -84,7 +84,7 @@ ok(side.every(x=> A.RV2_SIDE_CLASS[x.key] === x.class), 'A2. the class table mat
   ok(/geo = mapRoadGeom\(map, positions, j, i\), blocked = geo\.blocked/.test(app), 'B5. the drawer and the Ambush use the one road geometry');
   const mp = fnSrc('mapNodePositions'), raw = fnSrc('mapNodePositionsRaw');
   ok(/ambushOnRoad\(map, mapNodePositionsRaw\(map\)\)/.test(mp) && /!n\.ambush && !\(opening/.test(raw), 'B6. every position read puts the Ambush on its road; a saved layout cannot move it');
-  ok(/if\(n\.ambush\) return; \/\* 2026-10-29/.test(app), 'B7. the layout editor never saves a spot for the Ambush');
+  ok(/if\(n\.ambush( \|\| lay\[n\.key\])?\) return; \/\* 2026-10-29/.test(app), 'B7. the layout editor never saves a spot for the Ambush'); // 2026-12-03 (TESTFIX24): MAPORDER1-A also keeps a spot the file already has
   ok(/el\.classList\.contains\('is-ambush'\)\)\{ el\.title = TX\('ui\.rv2-ambush-fixed'\); return; \}/.test(app) && /ambushRoadSpot\(map, mapNodePositionsRaw\(map\)\)/.test(app), 'B7. in the layout editor it is not draggable and follows its neighbours as they are dragged');
   ok(/if\(to\.ambush \|\| from\.ambush\) return;/.test(app) && /if\(t\.classList\.contains\('is-ambush'\)\) return;/.test(app), 'B8. the link editor takes no link to or from the Ambush');
 }

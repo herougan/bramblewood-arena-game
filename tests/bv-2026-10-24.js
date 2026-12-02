@@ -64,7 +64,7 @@ const between = (s, a, b)=>{ const i = s.indexOf(a); if(i < 0) return ''; const 
   ok(tailQ.length === 1, 'a Quick Flyer\'s own boot joins the Tailwind pair (no second boot)');
   ok(headQ.length === 2 && /class="ab-quick"/.test(headQ[1]), 'Headwind: its own Quick keeps a plain pip');
   ok(calm.length === 2 && !/wind-live/.test(calm.join('')), 'no wind: wing and boot as before');
-  ok(/out\.push\(\.\.\.flyerWindPips\(e, lw\)\)/.test(fnSrc('abilityBadges')) && /flyerWindPips\(e, lw\)/.test(fnSrc('syncWindBadges')), 'the card and the mid-replay sync draw the same pips');
+  ok(/(out\.push\(\.\.\.flyerWindPips\(e, lw\)\)|flyerWindPips\(e, lw\)\.forEach\(h=> put\('flying', h\)\))/.test(fnSrc('abilityBadges')) /* 2026-12-03 (TESTFIX24): UIORDER1 (11-28) puts them through put('flying', ...) */ && /flyerWindPips\(e, lw\)/.test(fnSrc('syncWindBadges')), 'the card and the mid-replay sync draw the same pips');
   ok(/\.ab-windpair\{display:inline-flex;/.test(tpl), 'the pair is one inline pill'); }
 
 // ---- 17:01 #6 the camera

@@ -106,7 +106,9 @@ const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: ['meerkat-sentry'], 
     if(!d) return; const p = pct(d), b = T.budget(d, {level: 1});
     ok(p <= 100 + 1e-9 && !b.missing.length, `6. ${id} at or under its budget (${p.toFixed(1)}%)`);
     ok(BB.skillCountOf(d.effects) <= 2, `6. ${id}: two skills at most`); }));
-  ok(['harden', 'embolden', 'enfeeble'].every(k=> cards.filter(c=> c.effects && c.effects[k] && !/^test-/.test(c.id)).length <= 2 + (k === 'enfeeble' ? 1 : 0)), '6. 1-2 existing cards a skill (+ Tsetse Drainer, Enfeeble\'s card before)');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) spread these skills in its new lines (Tundra Musk Ox, Beluga, Arc Bat); its carriers are counted apart
+  const sv1 = c=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(c.creatorNote || '');
+  ok(['harden', 'embolden', 'enfeeble'].every(k=> cards.filter(c=> c.effects && c.effects[k] && !/^test-/.test(c.id) && !sv1(c)).length <= 2 + (k === 'enfeeble' ? 1 : 0)), '6. 1-2 existing cards a skill (+ Tsetse Drainer, Enfeeble\'s card before; SKILLVAR1 lines apart)');
   const S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1}).S;
   // 2026-11-22 (SKMPRICE: SKM3-1 a, REFIT11-1 b, FOCUS2-1 from sims): Harden 2.11 -> 2.8, Embolden 3.59 -> 4.54, Enfeeble 2.5 -> 1.81
   // 2026-11-27 (SKILLS3-B, SKILLS3-9 / -10, 4-round rule): On Hit, tokens: Harden 2.8 -> 2, Embolden 4.54 -> 3.2, Enfeeble 1.81 -> 2.1
@@ -123,7 +125,9 @@ const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: ['meerkat-sentry'], 
   ok(JSON.stringify(sg.mw) === JSON.stringify(['bog-shrew', 'vampire-bat']) && JSON.stringify(sg.m8) === JSON.stringify(['bloodworm']), `7. Suggested: Map 5 ${sg.mw}, Map 6 ${sg.m8}`);
   ok(['mw', 'm8'].every(k=> sg[k].length >= 1 && sg[k].length <= 3 && sg[k].every(id=> ids.has(id))), '7. 1-3 real cards a map');
   const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
-  ok(sg.mw.every(id=> by[id].effects.sap) && sg.m8.every(id=> by[id].effects.bleed), '7. Map 5\'s carry Leech, Map 6\'s Bleed');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a moved the Vampire Bat's Leech to Level 5 (its line: Flying, Nocturnal, Bleed 1, Evasive; Leech 1 by L5): read by Level 10
+  const AT10 = require('./lib/redesign.js').skillsAt10;
+  ok(sg.mw.every(id=> AT10(id).sap) && sg.m8.every(id=> AT10(id).bleed), '7. Map 5\'s carry Leech, Map 6\'s Bleed (by Level 10)');
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json'));
   [['mw', 5], ['m8', 6]].forEach(([k, m])=> sg[k].forEach(id=>{ const b = T.budget(Object.assign({}, by[id], {obtainMap: m}), {level: 1}); ok(b.ok, `7. ${id} fits its budget at Map ${m} (${b.x1} <= ${b.N})`); })); }
 

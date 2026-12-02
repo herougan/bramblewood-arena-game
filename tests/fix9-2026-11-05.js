@@ -89,7 +89,8 @@ ok(/html:not\(\.fix9-show-wet\) \.abadge\.en20-water\{display:none !important;\}
 { const i = src.indexOf('(function fix9WetShift(){'), blk = i >= 0 ? src.slice(i, i + 600) : '';
   ok(/classList\.toggle\('fix9-show-wet', !!on\)/.test(blk) && /keydown', e=>\{ if\(e\.key === 'Shift'\) set\(true\); \}/.test(blk) && /keyup', e=>\{ if\(e\.key === 'Shift'\) set\(false\); \}/.test(blk) && /'blur', \(\)=> set\(false\)/.test(blk),
     'Shift held puts .fix9-show-wet on <html>; released (or the window losing focus) takes it off'); }
-ok(/if\(el && fix9WetShown\(\)\) floatText\(el, '💧\+'/.test(src) && /if\(el && fix9WetShown\(\)\) floatText\(el, '💧−'/.test(src), 'the 💧± floats only while Shift is held');
+// 2026-12-03 (TESTFIX24): SKILLS3-B (11-27) made Wet yes / no: one 💧 float when a unit gets wet, still only while Shift is held
+ok(/if\(el && fix9WetShown\(\)\) floatText\(el, '💧'/.test(src) && !/if\(el\) floatText\(el, '💧[+−]?'/.test(src), 'the 💧 float shows only while Shift is held');
 
 // ---- 2. raid allies keep playing (seeded Goliath fights)
 {

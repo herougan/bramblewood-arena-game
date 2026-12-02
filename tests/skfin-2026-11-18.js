@@ -41,7 +41,7 @@ ok(/SKILL_ICON, \{shieldArmor:'🛡️🛡️'/.test(app), '5. the icon is two s
 { const seg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); const g = [...seg.segment('🛡️🛡️')].map(x=> x.segment);
   ok(g.length === 2 && g.every(x=> /\p{Extended_Pictographic}/u.test(x)), '5. iconHTML draws it as two overlapped parts (icoParts -> .ico-stack)'); }
 ok(/if\(p\.key === 'shield' && Number\(e\.shieldArmor\) > 0\)\{ lines\.push\(`\$\{ic\('shieldArmor'\)\}\$\{escapeHtml\(TX\('ui\.skn-shield-armor'\)\)\}/.test(app), '5. a Shield with Armor reads "Armoured Shield N" on the card');
-ok(/else if\(e\.shield && Number\(e\.shieldArmor\) > 0\) out\.push\(`<span class="ab-unit-shield" title="\$\{escapeAttr\(TX\('ui\.skn-shield-armor'\)/.test(app) && /iconHTML\('shieldArmor', SKILL_ICON\.shieldArmor\)/.test(app), '5. and its chip shows the two shields');
+ok(/else if\(e\.shield && Number\(e\.shieldArmor\) > 0\) (out\.push\(|put\('shield', )`<span class="ab-unit-shield" title="\$\{escapeAttr\(TX\('ui\.skn-shield-armor'\)/.test(app) /* 2026-12-03 (TESTFIX24): UIORDER1 (11-28) adds chips through put(key, html) */ && /iconHTML\('shieldArmor', SKILL_ICON\.shieldArmor\)/.test(app), '5. and its chip shows the two shields');
 
 // ---- 6. On Nurse / On Nursed
 ok(/\{key:'onHeal', label:'On Nurse'/.test(app) && /\{key:'onHealed', label:'On Nursed'/.test(app) && /\{key:'onAllyHealed', label:'On Ally Nursed'/.test(app) && /\{key:'onAllyHealed', sub:'Nursed'\}/.test(app), '6. the triggers read On Nurse / On Nursed / On Ally Nursed (keys unchanged)');

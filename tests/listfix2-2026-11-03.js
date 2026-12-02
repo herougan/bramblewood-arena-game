@@ -49,11 +49,17 @@ const first = {}; { const i = src.indexOf('const SKIRMISH_FIRST_PACK_CARDS = {')
   const re = /'([a-z0-9]+):([0-9A-Z-]+)'\s*:\s*'([a-z0-9-]+)'/g; let m; while((m = re.exec(src.slice(i, j)))) (first[m[1]] = first[m[1]] || new Set()).add(m[3]); }
 ok(Object.keys(first).length > 10, 'SKIRMISH_FIRST_PACK_CARDS parsed');
 let still = [], spec = []; const repicked = new Set();
+// 2026-12-03 (TESTFIX24): later owner-ordered packages re-listed two cuts: BIOAUDIT1 by a dated swap, MAPORDER1-B by promoting a side map (its list became a main entry)
+const BIO = new Set(J('canonical/map-pools.json')._changes.map(x=> x.match(/^2026-12-0\d BIOAUDIT1 (\S+) \(Map \d+\) \w+: \S+ -> (\S+)/)).filter(Boolean).map(x=> x[1] + '|' + x[2]));
+const LBG = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, PROMOTED = new Set(Object.keys(J('docs/balance/list1/fold-2026-11-13.json').side).filter(id=> LBG.CONQUEST_MAPS.some(m=> m.id === id && !m.sub))); // the 11-13 side maps that are main maps now
+const fielded = (k, id)=> (LBG.CONQUEST_MAPS.find(m=> m.id === k).nodes || []).some(n=> (n.deck || {})[id]);
 const HOLD = new Set(); Object.entries(J('docs/balance/list1/fold-2026-11-13.json').special).forEach(([t, l])=> l.forEach(x=> HOLD.add(t + '|' + x.id))); const holds = [];
 const cutArc = (J('canonical/map-review.json').cutArchive || {}).maps || {}; // 2026-11-05 22:49 (owner: reset the Map cards cut lists): the cut entries moved to map-review.json cutArchive
 Object.entries(review).forEach(([k, r])=>{ if(!topOf[k]) return; ((r.cut || []).concat(cutArc[k] || [])).forEach(e=>{
   if(ownList(k).includes(e.id) && REPICKED.has(k + '|' + e.id)) repicked.add(k + '|' + e.id);
   else if(ownList(k).includes(e.id) && listAdded(k, e.id)){ /* 2026-11-18 (TESTFIX): FOLD6 (REDESIGN3) listed it again on purpose */ }
+  else if(ownList(k).includes(e.id) && BIO.has(k + '|' + e.id)){ /* 2026-12-03 (TESTFIX24): BIOAUDIT1's dated swap listed it again (Ashwing Ptarmigan on m22, biome fit) */ }
+  else if(k === topOf[k] && specialOf(k).includes(e.id) && PROMOTED.has(k) && fielded(k, e.id)) holds.push(k + '|' + e.id); // 2026-12-03 (TESTFIX24): MAPORDER1-B promoted the side map; its fold kept a card its fights field on SPECIAL (Hoopoe Herald on The Canopy)
   else if(ownList(k).includes(e.id)){ still.push(k + '|' + e.id); ok(!!e.statusWhy, `${k}: cut ${e.id} is still listed and says why (statusWhy)`); }
   else if(k === topOf[k] && specialOf(k).includes(e.id) && HOLD.has(k + '|' + e.id)) holds.push(k + '|' + e.id); // 2026-11-14 (TESTFIX1; LIST1-2): the owner's 11-13 picks dropped it, a fight still fields it, so the fold put it on SPECIAL as a hold (not a kept cut)
   else if(k === topOf[k] && specialOf(k).includes(e.id)){ spec.push(k + '|' + e.id);

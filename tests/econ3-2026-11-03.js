@@ -90,7 +90,8 @@ ok(/next\.metal \? \{metal: next\.metal\} : \{\}/.test(fnSrc('forgeUpgradeHTML')
   ok(/\$\{mapHeadlineHTML\(map\)/.test(src), '7. the map draws its headline through mapHeadlineHTML'); }
 ok(/key:"20-B-2"[^\n]*fixedPos:\{x:36, y:62\}/.test(src) && /key:"20-B-3"[^\n]*fixedPos:\{x:64, y:30\}/.test(src), '7. the Volcano Lair: 20-B-2 / 20-B-3 apart');
 ok(/key:"1-A-1"[^\n]*fixedPos:\{x:10, y:44\}/.test(src), '7. Clovermead: 1-A-1 out from under the panel');
-ok(/\{map:'m4', near:'8-6', dx:-13, dy:-25/.test(src) && /\{map:'mr', after:'13-4', before:'13-5', entrance:'ghost', offset:0/.test(src), '7. 8-H and 13-J off their neighbours');
+// 2026-12-03 (TESTFIX24): MAPORDER1-A folded the owner's link edits into both lines (8-H requires:[], 13-J linksAsWritten:true): the spots stay
+ok(/\{map:'m4', near:'8-6', (requires:\[\] \/\*[^*]*\*\/, )?dx:-13, dy:-25/.test(src) && /\{map:'mr', after:'13-4', before:'13-5', (linksAsWritten:true \/\*[^*]*\*\/, )?entrance:'ghost', offset:0/.test(src), '7. 8-H and 13-J off their neighbours');
 ok(/\{key:'anvil', map:'m9', icon:'⚒️', name:'The old anvil', x:20, y:56/.test(src) && /\{key:'mapcodex'[^\n]*pos:\{x:6, y:74\}/.test(src) && /\{key:'arena'[^\n]*pos:\{x:17, y:72\}/.test(src), '7. the anvil, the Map Codex and the Arena off the fights');
 { const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'supabase', 'migrations', '20261103_econ3_map_layout.json'), 'utf8')), sql = fs.readFileSync(path.join(ROOT, 'supabase', 'migrations', '20261103_econ3_map_layout.sql'), 'utf8');
   const LIVE = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'econ3-live-map-layout-2026-11-03.json'), 'utf8')).positions;

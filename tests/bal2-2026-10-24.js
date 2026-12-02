@@ -39,7 +39,8 @@ ok(JSON.stringify(G.EARLY_ENEMY_LEVEL) === JSON.stringify({0: [0], 1: [0, 0.25, 
 ok(G.roadEnemyScheduleLevel(40, 0.85) === 7 && G.roadEnemyScheduleLevel(20, 0.85) === 4 && G.roadEnemyScheduleLevel(20, 0.9) === 5, '1. after a long wait the next level reaches the last skirmish too (Map 40), else elites and the boss only (Map 20)');
 // on the live maps: every main fight of Maps 0-24, the map's hardest fight at the intro map, nothing past the schedule
 const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.tower && !m.endless);
-const m20 = mains[20], boss20 = m20 && G.roadCurveFights(m20).find(n=> n.kind === 'boss'); if(boss20) G.NODE_MAP_HINT.set(boss20, m20.id);
+// 2026-12-03 (TESTFIX24): MAPORDER1-B made Map 20 The Pale Desert, whose last fight is the finale (18-A-9, kind worldboss on the road curve)
+const m20 = mains[20], boss20 = m20 && G.roadCurveFights(m20).find(n=> /^(boss|worldboss)$/.test(n.kind)); if(boss20) G.NODE_MAP_HINT.set(boss20, m20.id);
 ok(boss20 && G.roadEnemyLevelExact(boss20) === 5, `1. the Map 20 boss fights at Lv 5 (got ${boss20 && G.roadEnemyLevelExact(boss20)})`);
 let past = [];
 mains.forEach((m, no)=> G.roadCurveFights(m).forEach(n=>{ G.NODE_MAP_HINT.set(n, m.id); const L = G.roadEnemyLevelExact(n); if(no < 20 && L > 4 + 1e-9) past.push(n.key + ' ' + L); }));
@@ -74,7 +75,8 @@ mains.forEach((m, no)=> G.roadCurveFights(m).forEach(n=>{ const ids = Object.key
   if(n.kind === 'skirmish' && no < 10) ok(ids.every(id=> step(id) < 2), `3. ${n.key}: no Rare in a normal skirmish before Map 10`);
   if(n.kind === 'skirmish' && no < 15) ok(ids.every(id=> step(id) < 3), `3. ${n.key}: no Very Rare in a normal skirmish before Map 15`); }));
 { const b5 = G.roadCurveFights(mains[5]).find(n=> n.kind === 'boss'); G.NODE_MAP_HINT.set(b5, mains[5].id); const rares = Object.keys(b5.deck).filter(id=> step(id) >= 2);
-  ok(rares.length === 1 && (G.skirmishLeadersOf(b5) || []).includes(rares[0]), `3. Map 5's boss holds one Rare and it leads (${rares})`); }
+  // 2026-12-03 (TESTFIX24): SKDESIGN1 (owner 12-02 20:27, flavour first) carded Map 5's boss (3-7, the Gannet Queen's colony) with Commons: at most one Rare, and a Rare it holds leads
+  ok(rares.length <= 1 && rares.every(id=> (G.skirmishLeadersOf(b5) || []).includes(id)), `3. Map 5's boss holds at most one Rare and it leads (${rares})`); }
 ok(G.roadRarityCap(9, 'skirmish', 'mk') === 'uncommon' && G.roadRarityCap(10, 'skirmish', 'm7') === 'rare' && G.roadRarityCap(15, 'skirmish', 'ml') === 'veryrare' && G.roadRarityCap(5, 'elite', 'mw') === 'uncommon' && G.roadRarityCap(6, 'elite', 'm8') === 'rare', '3. roadRarityCap: skirmish Uncommon to 9, Rare 10, Very Rare 15; Map 5 elites Uncommon, Map 6 elites Rare');
 
 // ---- 4. DF-1
@@ -124,7 +126,9 @@ ok(TK.S === 0.4 && TK.SS === 0.6 && TK.SSS === 1, '6. the ticket cut does not st
 
 // ---- 7. the Caldera Wyrm
 const wy = D['caldera-wyrm'];
-ok(wy && wy.source && wy.source.kind === 'map' && wy.source.id === 'mx' && wy.source.node === '20-B-4' && (wy.archetypes || []).includes('Leader'), '7. the Caldera Wyrm is the 20-B-4 leader paid on its clear (grantClearedBossLeaders)');
+// 2026-12-03 (TESTFIX24): REWFIX1 (12-02: one unique reward per side map, Volcano Lair keeps the Fire Drake Hatchling on 20-B-4) moved the Caldera Wyrm to
+// the Rimefire Caldera's 22-7; a map-sourced Leader is still paid on its clear
+ok(wy && wy.source && wy.source.kind === 'map' && G.CONQUEST_MAPS.some(m=> m.id === wy.source.id && (m.nodes || []).some(n=> n.key === wy.source.node)) && (wy.archetypes || []).includes('Leader') && (/\(REWFIX1\)[^.]*moved to/.test(wy.creatorNote || '') || (wy.source.id === 'mx' && wy.source.node === '20-B-4')), '7. the Caldera Wyrm is a map fight\'s Leader paid on its clear (grantClearedBossLeaders)');
 { process.argv.push('--world=half'); const SC = require(path.join(ROOT, 'tools', 'card_retune_2026_10_19.js')).SC, T = SC.make(SCT);
   ok(T.budget(wy, {level: 1}).ok, `7. it fits the budget at Level 1 with its map term (${wy.attack}/${wy.health})`); }
 ok(/\{ key:"20-B-4"[^\n]*hqHp:269/.test(src), '7. its 29 Health went onto the 20-B-4 bramble (240 -> 269)');

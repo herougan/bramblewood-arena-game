@@ -28,7 +28,8 @@ ok(list.size >= 8, '2. its list is in canonical/map-pools.json (its own entry, m
 const sizes21 = m21.nodes.filter(x=> x.deck).map(x=> Object.values(x.deck).reduce((a, b)=> a + b, 0));
 fights.forEach(f=>{ const ids = Object.keys(f.deck || {}), size = ids.reduce((a, id)=> a + f.deck[id], 0);
   ok(ids.length && ids.every(id=> cards.has(id)), `2. ${f.key}: every card exists (no new cards)`);
-  ok(ids.every(id=> list.has(id)), `2. ${f.key}: every card is on The Deep Dark's list`);
+  // 2026-12-03 (TESTFIX24): a fight's leaders are in its pool (SKIR1's rule; SKLEAD1, owner 12-01 22:43: any card may lead): SKDESIGN1 led 10-B-3 / 10-B-4 with the Cuttlefish Illusionist
+  ok(ids.every(id=> list.has(id) || (f.leaders || []).includes(id)), `2. ${f.key}: every card is on The Deep Dark's list (or leads the fight)`);
   ok(size >= Math.min(...sizes21) - 2 && size <= Math.max(...sizes21), `2. ${f.key}: ${size} cards, Map 21 size (${Math.min(...sizes21)}-${Math.max(...sizes21)})`); });
 
 // 3. the gate, as the game reads it: isMapUnlocked lifted from arena_app.js (it must stay self-contained: other tests lift it alone)

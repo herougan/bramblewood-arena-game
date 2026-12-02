@@ -119,9 +119,12 @@ map.nodes.forEach(n=>{
   const rw = G.nodeRewardCardIds('mpd', n.key);
   // 2026-10-21 (package RP, owner Oct 21: "1 unique card only per submap"): only the boss gives a card (the Quicksand Queen); the other
   // eight fights' cards moved to the Glass Dunes, the Savanna Reaches or were held (docs/balance/rewards-pass-2026-10-21.json)
+  // 2026-12-03 (TESTFIX24): MAPORDER1-B made The Pale Desert main Map 20: a main map's skirmishes may pay their own card (PACKS2 gave 18-A-1 / 18-A-2 one) and take the
+  // kind's first-clear Gold and Dust (CONQUEST_NODE_REWARDS) instead of the side map's own rows; the boss still pays its one card
+  const mainNow = !G.CONQUEST_MAPS.find(x=> x.id === 'mpd').sub;
   if(/boss/.test(n.kind || '')) ok(rw.length === 1 && rw.every(id=> RR.roadRarityOk(defs[id].rarity, NO, n.kind)), `3. ${n.key}: the side map's one unique card reward, inside the cap (${rw})`);
-  else ok(!rw.length, `3. ${n.key}: no card reward (one unique a side map, on its boss) (${rw})`);
-  ok(n.rewards && n.rewards.first && n.rewards.first.gold > 0 && n.rewards.first.dust > 0, `3. ${n.key}: first-clear Gold and Dust`);
+  else ok(!rw.length || (mainNow && rw.length === 1), `3. ${n.key}: no card reward (one unique a side map, on its boss; a main map's fight one) (${rw})`);
+  ok((n.rewards && n.rewards.first && n.rewards.first.gold > 0 && n.rewards.first.dust > 0) || (mainNow && [n.kind || 'skirmish', G.baseKind(n.kind || 'skirmish')].some(k=> new RegExp('\\n  ' + k + ':\\s*\\{first:\\{gold:\\s*[1-9]\\d*,\\s*dust:\\s*[1-9]').test(src)) /* the kind, or its base (worldboss -> raidboss), as nodeRewardTier reads it */), `3. ${n.key}: first-clear Gold and Dust`);
   // 2026-11-16 (TESTFIX5): the road retunes set a dated Shield override on 18-A-5 (60) and 18-A-9 (82, LEAD 10-23); Health stays the bramble's own
   const DATED_SHIELD = {'18-A-5': 60, '18-A-9': 82};
   ok((!n.shieldOverride || DATED_SHIELD[n.key] === n.shieldOverride) && !n.hqHp, `3. ${n.key}: the bramble by rule (Shield = Map 18 x kind or its dated retune, its own Health)`);

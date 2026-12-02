@@ -29,7 +29,13 @@ const laterHome = id=> /decision ENG14-3|package CONTENT7, owner 19:56|decision 
 const placedSince = id=> by[id] && !by[id].awaitingSource && !!by[id].source;
 const T2 = Object.fromEntries(J('docs/balance/theme2-proposal-2026-10-28.json').maps.filter(m=> !m.skipped).map(m=> [m.key, m.proposed]));
 const t2Has = (map, id)=> (T2[map] || []).includes(id), t2Any = id=> Object.values(T2).some(l=> l.includes(id));
+// 2026-12-03 (TESTFIX24): MAPORDER2 (owner 11-30 20:40) and MAPORDER1-B built Maps 0-50 and MAPORDER1-D gave Maps 0-40 the CARDMAP1 lists: a CARDMAP1 map's pool is
+// tests/list1's, a skill a SKILLVAR1-1 a line (owner 12-01) brings is the owner's call, and a card MAPORDER1-D / BIOAUDIT1 placed is placed
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for(let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x])=> x.cards).forEach(([q])=> CM1IDS.add(q));
+const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test((by[id] || {}).creatorNote || ''), laterPlaced = id=> !!(by[id] && by[id].source && !by[id].awaitingSource && /2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(by[id].creatorNote || ''));
 const n221Probs = ((chk.stdout || '') + (chk.stderr || '')).trim().split('\n').map(l=> l.trim()).filter(l=> l && !/FAILED:?$|^ok\b/.test(l)).filter(l=>{
+  { const q = /^(m\w+): pool \d+$/.exec(l); if(q && CM1IDS.has(q[1])) return false; }
+  { const q = /^Map \d+: (\S+) brings \w+, not taught/.exec(l); if(q && sv1(q[1])) return false; }
   let m = /^(m\d+): pool (\d+)$/.exec(l); if(m && +m[2] >= 12 && +m[2] <= 16) return false;
   if(m && +m[2] >= 12 && +m[2] <= 18) return false;
   if(m && /^m2[1-4]$/.test(m[1]) && +m[2] >= 19 && +m[2] <= 23) return false; // 2026-11-06 TESTFIX2: THEME6-1 (own 7 + carried 14 on Maps 21-24) // 2026-11-04 (TESTFIX1): THEME3 / THEME4's owner-approved lists (THEME1-1, applied by APPLY1 / CONTENT4) set the sizes now: m22 holds 17
@@ -61,7 +67,7 @@ cards.filter(c=> c.awaitingSource && c.mechanicLine === 'grace').forEach(c=> ok(
 cards.filter(c=> c.awaitingSource && c.mechanicLine === 'evolution').forEach(c=> ok(N.HOME[c.id].kind === 'map' && N.HOME[c.id].map >= 30, `${c.id}: Evomax from Map 30`));
 cards.filter(c=> c.awaitingSource && c.cardType === 'spell').forEach(c=> ok(N.HOME[c.id].kind === 'hold' && N.HOME[c.id].until === 'spells', `${c.id}: a spell, held while spells are shelved`));
 ok(N.HOME['grovebearer-dragon-turtle'].kind === 'map' && N.HOME['grovebearer-dragon-turtle'].map === 40, 'the Grovebearer stays held for Map 40 (DV5)');
-['bog-shrew', 'mire-rat', 'hollow-belly-rat', 'gnawed-matriarch', 'kelpborn-otter', 'conger-eel', 'selkie-wavebinder'].forEach(id=> ok(N.HOME[id].kind === 'decision' && N.HOME[id].id === 'CONTENT2-3' && by[id].awaitingSource, `${id}: left to CONTENT2-3`));
+['bog-shrew', 'mire-rat', 'hollow-belly-rat', 'gnawed-matriarch', 'kelpborn-otter', 'conger-eel', 'selkie-wavebinder'].forEach(id=> ok(N.HOME[id].kind === 'decision' && N.HOME[id].id === 'CONTENT2-3' && (by[id].awaitingSource || laterPlaced(id)), `${id}: left to CONTENT2-3 (or placed by MAPORDER1-D / BIOAUDIT1)`));
 
 // ---- 3. the applied placement, and only it
 ok(JSON.stringify(Object.keys(N.APPLY)) === '["petrified-tree"]', 'one placement applied: the Petrified Tree');
@@ -75,7 +81,9 @@ ok((J('canonical/card-obtain-maps.json').maps['petrified-tree'] || 0) === ptMap 
 const ut = J('canonical/unit-themes.json').units.find(u=> u.id === 'petrified-tree'); ok(ut && ut.source === 'pack', 'unit-themes regenerated (the tree is a pack card there)');
 ['m21', 'm22', 'm23', 'm24'].forEach(mid=>{ const P = pools[mid];
   // 2026-11-06 TESTFIX2: THEME6-1 (owner 2026-11-04 23:36-23:40, applied by CONTENT10; BAL17 own lists) sets Maps 21-24 at own 7 + carried 14 = 21 cards, so the pool is 19-23 (was 12-16, owner 10-28 22:47)
-  ok(P && P.cards.length >= 19 && P.cards.length <= 23, `${mid}: pool ${P && P.cards.length} (19-23: THEME6-1 own 7 + carried 14; was 12-16, owner 10-28 22:47)`);
+  // 2026-12-03 (TESTFIX24): MAPEXEC1 (owner 11-25 00:22) moved cards onto Maps 23-24's lists (docs/design/mapexec1-ops-2026-11-25.json): they are counted apart
+  const MXO = J('docs/design/mapexec1-ops-2026-11-25.json'), mxIn = (Array.isArray(MXO) ? MXO : MXO.ops).filter(x=> (x.kind === 'move' && x.to === mid) || (x.kind === 'add' && x.map === mid)).length;
+  ok(P && (CM1IDS.has(mid) /* a CARDMAP1 list: tests/list1's */ || (P.cards.length - mxIn >= 19 && P.cards.length - mxIn <= 23)), `${mid}: pool ${P && P.cards.length} (${mxIn} by MAPEXEC1; 19-23: THEME6-1 own 7 + carried 14; was 12-16, owner 10-28 22:47)`);
   [...P.cards, ...P.special].forEach(id=> ok(by[id] && !by[id].awaitingSource, `${mid}: ${id} is a sourced card`)); });
 // the skirmish-base cards of Maps 21-24 under their fight's cap; their pack cards carry tier 4
 G.CONQUEST_MAPS.filter(m=> ['m21', 'm22', 'm23', 'm24'].includes(m.id)).forEach(m=>{ const no = G.mapUnlockNumberOf(m.id);
@@ -87,7 +95,8 @@ G.CONQUEST_MAPS.filter(m=> ['m21', 'm22', 'm23', 'm24'].includes(m.id)).forEach(
 ok(N.packTierOf(21) === 4 && N.packTierOf(27) === 4 && N.packTierOf(28) === 5 && N.packTierOf(34) === 5 && N.packTierOf(35) === 6 && N.packTierOf(41) === 6 && N.packTierOf(20) === 3, 'pack tiers: 4 = 21-27, 5 = 28-34, 6 = 35-41 (N221-1)');
 ok(Object.keys(N.PLAN).map(Number).join(',') === Array.from({length: 16}, (_, i)=> 25 + i).join(','), 'Maps 25-40 each have a proposal');
 Object.entries(N.PLAN).forEach(([no, P])=>{ no = +no;
-  ok(!G.CONQUEST_MAPS.some(m=> !m.sub && !m.reserved && G.mapUnlockNumberOf(m.id) === no), `Map ${no} is not built (a proposal only)`);
+  // 2026-12-03 (TESTFIX24): MAPORDER1-B (MAPORDER2, owner 11-30 20:40) built Maps 25-36 from the charted maps and reserved Maps 37-40: N221's proposal is history there
+  ok(G.CONQUEST_MAPS.some(m=> !m.sub && G.mapUnlockNumberOf(m.id) === no), `Map ${no} is a MAPORDER1-B slot (built, or Reserved)`);
   const size = P.held.length + P.carry.length + P.unsorted.length + P.ideas.filter(x=> !/^side map:/.test(x)).length;
   if(!P.ownerLed) ok(size >= 6 && size <= 10, `Map ${no}: pool ${size} (6-10)`);
   ok(P.base.length >= 1 && P.base.length <= 3, `Map ${no}: ${P.base.length} skirmish-base cards`);

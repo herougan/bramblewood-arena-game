@@ -24,10 +24,13 @@ ok(L.SIDES.length === 15 && L.SIDES.every(s => PR[s]), '0. a proposal for each o
 // against that record (his Yes + the kept Carried cards, every Yes listed) and SIDE1's own rules (NEW! 1-3, Carried 8, 1-3 skills, the proposal
 // as the list) are not asked of it; the proposal file and the record checks below stay
 const L1 = J('docs/balance/list1/fold-2026-11-13.json').side, sameSet = (a, b) => JSON.stringify([...new Set(a)].sort()) === JSON.stringify([...new Set(b)].sort());
-L.SIDES.filter(s => L1[s]).forEach(s => { const live = (P[L.parentOf(s, P)].submaps || {})[s] || [], r = L1[s];
+// 2026-12-03 (TESTFIX24): MAPORDER1-D's CARDMAP1 lists (owner CARDMAP1-1 a) replaced the 11-13 side lists (MAPORDER1-B made several main maps): a list
+// CARDMAP1 records is checked against it by tests/list1-2026-11-13.js; LIST1's and SIDE1's expectations bind the side maps it does not record
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for (let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x]) => x.cards).forEach(([q]) => CM1IDS.add(q));
+L.SIDES.filter(s => L1[s] && !CM1IDS.has(s)).forEach(s => { const live = (P[L.parentOf(s, P)].submaps || {})[s] || [], r = L1[s];
   ok(sameSet(live, withListMoves(Object.keys(P).find(t=> (P[t].submaps || {})[s]), s, r.ownerYes.concat(r.keptCarried), live)) /* 2026-11-18 (TESTFIX): + FOLD6's list moves */, `1. ${s}: the list is LIST1's (the owner's 11-13 Yes + kept Carried)`);
   ok(r.ownerYes.filter(id => withListMoves(Object.keys(P).find(t=> (P[t].submaps || {})[s]), s, [id], []).includes(id)) /* 2026-11-20 (TESTFIX8): less a pick a later list move took off (DEC19-DATA: Granite Ox Golem left m9) */.every(id => live.includes(id)), `1. ${s}: every one of the owner's 11-13 Yes picks is listed`); });
-L.SIDES.filter(s => !L1[s]).forEach(s => {
+L.SIDES.filter(s => !L1[s] && !CM1IDS.has(s)).forEach(s => {
   const par = L.parentOf(s, P), list = (P[par].submaps || {})[s] || [], pr = PR[s] || { yes: [] }, idx = L.carriedIndex(L.unlockOf(s), P);
   ok(list.length === pr.yes.length && list.every(id => pr.yes.includes(id)), `1. ${s}: the list is its Yes picks`);
   const neu = list.filter(id => !idx.has(id)), car = list.filter(id => idx.has(id)), nNew = neu.filter(id => !L.baby(id)).length;
@@ -41,13 +44,14 @@ L.SIDES.filter(s => !L1[s]).forEach(s => {
   ok(pr.no.every(id => !list.includes(id)), `1. ${s}: no No card on the list`);
 });
 { const Y13 = J('docs/design/map-picks-owner-2026-11-13.json').maps, yes13 = (m, id) => ((Y13[m] || {}).yes || []).includes(id); /* SIDE2: unless the owner picked them again on 11-13 */
-ok((!P.m1.submaps.mo.includes('house-cat') || yes13('mo', 'house-cat')) && (!P.md.submaps.mpd.includes('armadillo-guard') || yes13('mpd', 'armadillo-guard')), '3. House Cat and Armadillo Guard (cut 11-01) are off The Old Bramble and The Pale Desert'); }
+const listOf = (par, s) => P[s] ? P[s].cards : P[par].submaps[s]; // 2026-12-03 (TESTFIX24): MAPORDER1-B made The Old Bramble and The Pale Desert main maps (own entries)
+ok((!listOf('m1', 'mo').includes('house-cat') || yes13('mo', 'house-cat')) && (!listOf('md', 'mpd').includes('armadillo-guard') || yes13('mpd', 'armadillo-guard')), '3. House Cat and Armadillo Guard (cut 11-01) are off The Old Bramble and The Pale Desert'); }
 ok(PR.mo.ownerFlags && JSON.stringify(PR.mo.ownerFlags.yes) === JSON.stringify(OWNER.mo.yes) && PR.mo.yes.filter(id => OWNER.mo.yes.includes(id)).length === 3, '5. The Old Bramble keeps his 6 flags; its list takes 3 of them');
 // 6. the record
 const sql = read('supabase/proposed/20261112_side1_map_picks.sql');
 ok(/PROPOSED ONLY/.test(sql) && (sql.match(/insert into card_overrides/g) || []).length === 14 && !/map-picks:mo'/.test(sql) && /jsonb_array_length\(card_overrides\.data->'yes'\), 0\) = 0/.test(sql), '6. proposed SQL: 14 side maps, not The Old Bramble, a filled row left alone');
 const cp = J('docs/balance/card-power-2026-11-12.json'), md = read('docs/balance/card-power-2026-11-12.md'), have = new Set(cp.cards.map(r => r.id));
-const inPlay = new Set(); L.mainByNo().filter(m => m.n <= 21).forEach(m => P[m.id].cards.forEach(id => inPlay.add(id))); L.SIDES.forEach(s => P[L.parentOf(s, P)].submaps[s].forEach(id => inPlay.add(id)));
+const inPlay = new Set(); L.mainByNo().filter(m => m.n <= 21).forEach(m => P[m.id].cards.forEach(id => inPlay.add(id))); L.SIDES.forEach(s => (P[s] && !L.parentOf(s, P) ? P[s].cards : P[L.parentOf(s, P)].submaps[s]).forEach(id => inPlay.add(id))); // 2026-12-03 (TESTFIX24): a side map MAPORDER1-B promoted has its own entry
 inPlay.delete('archerfish'); // 2026-11-17 (BOLT2, owner 11-17 17:32): Archerfish joined Map 21's list after this dated report
 ok([...inPlay].every(id => have.has(id) || !C[id]), '6. card power: every card in play on the 11-12 lists has a row (' + [...inPlay].filter(id => !have.has(id)).slice(0, 5).join(', ') + ')');
 ok(cp.cards.every(r => ['over', 'in', 'under'].includes(r.verdict) && typeof r.margin === 'number' && r.firstMap != null), '6. card power: each row reads over / in / under with its margin and first map');

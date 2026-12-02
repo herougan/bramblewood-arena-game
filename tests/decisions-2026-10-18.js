@@ -111,7 +111,8 @@ ok(/\nconst DECK_PROMPT_FLOORS = \[/.test(src) && /level = collectionStats\(\)\.
   // 2026-11-04 (TESTFIX1): EN6's state skills (Drought, 2026-10-24) are skill defs too, made in a loop over EN6_STATE_KEYS (sk1Patch), not literal {key:...}
   const en6Keys = (src.match(/const EN6_STATE_KEYS = \{([\s\S]*?)\};/) || ['', ''])[1].match(/\b(\w+):\{tx:/g) || [];
   const KW = new Set([...[...src.matchAll(/\{key:'(\w+)', category:/g)].map(m=> m[1]), ...[...src.matchAll(/sk1Patch\(PASSIVE_DEFS, '(\w+)'/g)].map(m=> m[1]), ...en6Keys.map(k=> k.split(':')[0])]);
-  ok(d && Object.keys(d.effects).every(k=> KW.has(k)), '8. existing skills only (' + (d ? Object.keys(d.effects).join(', ') : '') + ')');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01) gave the Dromedary an On Ready +0/+1 trigger: `triggers` is the engine's trigger list, no skill key
+  ok(d && Object.keys(d.effects).every(k=> KW.has(k) || k === 'triggers'), '8. existing skills only (' + (d ? Object.keys(d.effects).join(', ') : '') + ')');
   ok(d && cards.filter(c=> c.numericId === d.numericId).length === 1 && cards.filter(c=> c.uuid === d.uuid).length === 1, '8. its numericId and uuid are unique');
   // the budget at the level a reward starts at (1); 2026-10-19 (package BF): v4, N = (Base - 1 + L) x (1 + L/20), from bramblewood-budget.js
   const BB = require(require('path').join(__dirname, '..', 'bramblewood-budget.js')), L = 1;

@@ -89,7 +89,9 @@ async function browser(){
       ok(sv.ls && sv.ls['1'] && sv.ls['1'].hatchling === true && sv.ls['1'].regen > 0, `@${w} Save: Hatchling and the new Regeneration are under Level 1 ${JSON.stringify(sv.ls)}`);
       await open('bog-behemoth');
       const rg = await pg.evaluate("[...document.querySelectorAll('#evergreenRows .skill-row, #skillRows .skill-row')].map(r=> ({k: r.querySelector('[data-sk=key]').value, v: (r.querySelector('[data-sk=val]') || {}).value}))");
-      ok(rg.some(x=> x.k === 'regen' && x.v === '3'), `@${w} Regeneration 3 is an editable row on a card that has it ${JSON.stringify(rg)}`);
+      // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) moved Bog Behemoth's Regeneration to Level 5 at 1 (was 3 from the start): the row shows its number
+      const bbRegen = String(require('./lib/redesign.js').skillsAt10('bog-behemoth').regen);
+      ok(rg.some(x=> x.k === 'regen' && x.v === bbRegen), `@${w} Regeneration ${bbRegen} is an editable row on a card that has it ${JSON.stringify(rg)}`);
       await shot('regen-row', '#skillRows');
       const late = await pg.evaluate("['weaponMaster', 'pry', 'bola', 'anadromous', 'lasso', 'hatchling', 'regen', 'storm'].filter(k=> !SKILL_DEFS.some(s=> s.key === k))");
       ok(late.length === 0, `@${w} every registered skill is in the editor's list (missing: ${late.join(', ') || 'none'})`);

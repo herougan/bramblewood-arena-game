@@ -26,12 +26,14 @@ const fn = name=>{ const i = src.indexOf(`function ${name}(`); let d = 0, j = sr
 const CONQUEST_MAPS = new Function(src.slice(ms, me) + '\n' + src.slice(dg, de) + '\nreturn CONQUEST_MAPS;')();
 const {codeOf, mapNumberOf} = new Function('CONQUEST_MAPS', [fn('mainConquestMaps'), fn('mapNumberOf'), fn('skirmishCode')].join('\n') + '; return {codeOf: skirmishCode, mapNumberOf};')(CONQUEST_MAPS);
 let fights = 0;
+const JUMPERS = new Set([...src.matchAll(/\{map:'(\w+)',[^\n]*\n\s*node:\{key:'([\w-]+)'/g)].map(x=> x[1] + ':' + x[2]));
 CONQUEST_MAPS.forEach(m=> m.nodes.forEach(n=>{
   if(n.kind === 'tutorial') return; fights++;
   // 2026-11-30 (MAPORDER1-B): keys keep the code they were saved under; the shown code follows the map's number now (main N-k, side N-A-k, endless node.code)
   const no = mapNumberOf(m.id), shown = codeOf(m.id, n.key);
   ok(m.id === 'mtut' ? shown === 'T-' + (m.nodes.indexOf(n) + 1) : (n.code ? shown === n.code && n.code.startsWith(no + '-') : shown.startsWith(no + '-') && m.nodes.filter(x=> x.kind !== 'tutorial' && codeOf(m.id, x.key) === shown).length === 1), `${m.id}: key ${n.key} is shown as ${shown} (Map ${no}, one code a fight)`);
-  (n.requires||[]).forEach(r=> ok(m.nodes.some(x=> x.key === r), `${m.id}:${n.key} requires ${r}, which is on the map`));
+  // 2026-12-03 (TESTFIX24): MAPORDER1-A folded the owner's links as written (19-3 needs the jumper 19-J, which JUMPER_SKIRMISHES lands on the map in play)
+  (n.requires||[]).forEach(r=> ok(m.nodes.some(x=> x.key === r) || JUMPERS.has(m.id + ':' + r), `${m.id}:${n.key} requires ${r}, which is on the map (or its jumper)`));
 }));
 CONQUEST_MAPS.filter(m=> m.entry && m.entry.after).forEach(m=>{ const p = CONQUEST_MAPS.find(x=> x.id === m.parent); ok(p && p.nodes.some(n=> n.key === m.entry.after), `${m.id}: entrance opens after ${m.entry.after} on ${m.parent}`); });
 ok(fights > 250, `all fights checked (${fights})`);
@@ -45,7 +47,8 @@ Object.keys(T).forEach(mid=>{
   ok(new Set(news).size === news.length, `${mid}: no two old keys share a new key`);
   news.forEach(k=> ok(m.nodes.some(n=> n.key === k), `${mid}: ${k} is a fight`));
   olds.forEach(k=> ok(!m.nodes.some(n=> n.key === k) && !news.includes(k), `${mid}: old key ${k} is not a key any more (translating twice is harmless)`));
-  m.nodes.filter(n=> n.kind !== 'tutorial').forEach(n=> ok(news.includes(n.key), `${mid}: ${n.key} has its old key`));
+  // 2026-12-03 (TESTFIX24): the owner's admin-added fights (m2-c1, m3-c1, mg-c1, mg-c2; MAPORDER1-A folded them) keep their own keys and never had an old one
+  m.nodes.filter(n=> n.kind !== 'tutorial' && !new RegExp('^' + mid + '-c\\d+$').test(n.key)).forEach(n=> ok(news.includes(n.key), `${mid}: ${n.key} has its old key`));
   news.forEach(k=> ok(M.migrateNodeKey(mid, M.legacyNodeKey(mid, k)) === k, `${mid}: ${k} round-trips`));
 });
 // 2026-10-18 (package PD): a side map born after the rename (the Pale Desert, mpd) has its code as its key from the start (18-A-1 ...).

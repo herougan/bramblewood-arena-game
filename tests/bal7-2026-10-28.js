@@ -52,10 +52,14 @@ const fsx = require('fs'), J = f=> JSON.parse(fsx.readFileSync(path.join(ROOT, f
 const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUEST_MAPS;
 ['mt', 'm6', 'm22'].forEach(id=>{ const m = MAPS.find(x=> x.id === id), fs2 = m.nodes.filter(nd=> nd.deck && !/tutorial|raidboss/.test(nd.kind || ''));
   ok(m.mapField && m.mapField.field === 'frozen', `CONTENT4-4 ${id} carries mapField field:'frozen'`);
-  const bad = fs2.filter(nd=>{ const own = (nd.rules || {}).field, r = G.fightRules(id, nd); return own != null && !r.scorchedOverScorching ? r.field !== own : r.field !== 'frozen'; }); // 22-7: its Scorching gives way to Scorched Ground (FX3), and the frost comes back, as the board laid it
-  ok(fs2.length > 0 && !bad.length, `CONTENT4-4 ${id}: every fight's fightRules has the frost, or the fight's own field (${fs2.length} fights${bad.length ? ', off: ' + bad.map(x=> x.key).join(' ') : ''})`); });
-{ const n23 = ['mt', 'm6', 'm22'].reduce((a, id)=> a + MAPS.find(x=> x.id === id).nodes.filter(nd=> nd.deck && G.fightRules(id, nd).field === 'frozen').length, 0);
-  ok(n23 === 23, `CONTENT4-4 23 fights play Frigid by their rules (${n23})`); }
+  // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01): a fight canonical/map-fields.json lists plays its file's fields (field: its own or none), over the map's frost
+  const F3F = ((J('canonical/map-fields.json').maps[id] || {}).fights) || {};
+  const bad = fs2.filter(nd=>{ const own = (nd.rules || {}).field, r = G.fightRules(id, nd); if(F3F[nd.key]) return (r.field || null) !== (F3F[nd.key].rules.field || null); return own != null && !r.scorchedOverScorching ? r.field !== own : r.field !== 'frozen'; }); // 22-7: its Scorching gives way to Scorched Ground (FX3), and the frost comes back, as the board laid it
+  ok(fs2.length > 0 && !bad.length, `CONTENT4-4 ${id}: every fight's fightRules has the frost, the fight's own field, or its FIELD3 fields (${fs2.length} fights${bad.length ? ', off: ' + bad.map(x=> x.key).join(' ') : ''})`); });
+// 2026-12-03 (TESTFIX24): with FIELD3's pools the Frigid fights are the ones its file gives frost (or that it does not list): that count, not CONTENT4-4's 23
+{ const F3M = J('canonical/map-fields.json').maps, want = ['mt', 'm6', 'm22'].reduce((a, id)=> a + MAPS.find(x=> x.id === id).nodes.filter(nd=> nd.deck && !/tutorial|raidboss/.test(nd.kind || '') && (((F3M[id] || {}).fights || {})[nd.key] ? F3M[id].fights[nd.key].rules.field === 'frozen' : !(nd.rules || {}).field)).length, 0);
+  const n23 = ['mt', 'm6', 'm22'].reduce((a, id)=> a + MAPS.find(x=> x.id === id).nodes.filter(nd=> nd.deck && G.fightRules(id, nd).field === 'frozen').length, 0);
+  ok(n23 === want && n23 > 0, `CONTENT4-4 ${want} fights play Frigid by their rules (${n23})`); }
 // the game still starts those fights with the frost (the engine takes rules.field as its starting field), and the board's fallback stays
 { const e = E.makeSimEngine(defs, E.mulberry32(3), {rules: {field: 'frozen'}}); ok(e.getField() && e.getField().id === 'frozen', 'CONTENT4-4 the engine starts a fight with rules.field frozen on'); }
 
@@ -91,7 +95,9 @@ const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUE
 // ---- K14: skirmish decks, non-map-unique cards at most 1 copy each and 6 in all ---------------------------------------------------------
 // 2026-11-24 (ROADFIX3): REFIT11-2 a (owner 11-22 21:28) lets 6-3 Toad Chorus carry one pool card at 2 copies (REFIT20: Constrictor Coil x2)
 { const K14_OK = { '6-3': ['constrictor-coil x2'] };
-  const K = require(path.join(ROOT, 'tools', 'bal7_k14_decks_2026_10_28.js')), F = K.fights(), bad = F.filter(f=> K.violations(f, f.n.deck).filter(v=> !(K14_OK[f.key] || []).includes(v)).length);
+  // 2026-12-03 (TESTFIX24): SIDE2-2 e (owner, BALREL1 11-15) lets a side map's deck carry a Carried card at 2 copies, as tests/skir1's K14 reads it; SKDESIGN1's side decks use that
+  const sideX2 = (f, v)=> { const m = MAPS.find(x=> x.id === f.map), q = /^(\S+) x2$/.exec(v); return !!(m && m.sub && q); };
+  const K = require(path.join(ROOT, 'tools', 'bal7_k14_decks_2026_10_28.js')), F = K.fights(), bad = F.filter(f=> K.violations(f, f.n.deck).filter(v=> !(K14_OK[f.key] || []).includes(v) && !sideX2(f, v)).length);
   ok(F.length > 200 && !bad.length, `K14 every covered fight follows the rule (${F.length} fights${bad.length ? '; breaking: ' + bad.map(f=> f.key).join(' ') : ''})`);
   const plan = J('docs/balance/bal7-k14-plan-2026-10-28.json');
   ok(plan.summary.changed > 100 && plan.rows.filter(r=> r.changed).every(r=> Object.values(r.before).reduce((a, b)=> a + b, 0) === Object.values(r.after).reduce((a, b)=> a + b, 0)), `K14 the changed decks kept their size (${plan.summary.changed} decks, ${plan.summary.copiesMoved} copies moved)`);
@@ -106,7 +112,9 @@ const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUE
   // CONTENT4-1's cap plan is still not applied, and every MAP card of a map the owner picked for is one of his Yes picks (SKIR3's three adds aside: Barrel Cactus md, Planarian Splitter mu, Nutria Reedcutter mk)
   // 2026-11-16 (TESTFIX5): LIST1 (11-13) folded the owner's 11-13 picks into the lists; they are the expectation now
   const { listAdded } = require('./lib/redesign.js'), PK = J('docs/design/map-picks-owner-2026-11-13.json').maps, ADDS = new Set(['barrel-cactus', 'planarian-splitter', 'nutria-reedcutter', 'archerfish' /* 2026-11-18 (TESTFIX): BOLT2 put it on Map 21 (owner 11-17 17:32) */]);
-  const offPick = Object.keys(PK).filter(k=> pools[k] && !PK[k].side && pools[k].cards.some(id=> !PK[k].yes.includes(id) && !ADDS.has(id) && !listAdded(k, id))); // 2026-11-18 (TESTFIX): + FOLD6's list moves and CONTENT13's cards (OWN-1117-3)
+  // 2026-12-03 (TESTFIX24): MAPORDER1-D's CARDMAP1 lists (owner CARDMAP1-1 a) replaced the 11-13 picks on Maps 0-40: tests/list1-2026-11-13.js checks those; the picks bind the rest
+  const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for(let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x])=> x.cards).forEach(([q])=> CM1IDS.add(q));
+  const offPick = Object.keys(PK).filter(k=> pools[k] && !PK[k].side && !CM1IDS.has(k) && pools[k].cards.some(id=> !PK[k].yes.includes(id) && !ADDS.has(id) && !listAdded(k, id))); // 2026-11-18 (TESTFIX): + FOLD6's list moves and CONTENT13's cards (OWN-1117-3)
   ok(len !== base.summary.cardsBefore && !offPick.length, `CONTENT4-1 not applied: the map lists are the owner's 11-13 picks under the unique-card limits (${len} entries; off his picks: ${offPick.join(' ')})`); }
 
 console.log(`\nbal7: ${n - fail}/${n} passed`);

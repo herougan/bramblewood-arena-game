@@ -30,9 +30,12 @@ const parentOf = s => Object.keys(P).find(t => (P[t].submaps || {})[s]);
 // checked against CARDMAP1 (own + carried; Map 0 keeps its starter cards, a Baby card stays where it was), the others against the picks as before
 const CM1 = J('docs/design/cardmap1-2026-11-30.json'), cm1 = {}; for (let n = 0; n <= 40; n++) cm1[CM1[n].mapId] = CM1[n].cards.concat(CM1[n].carried); Object.entries(CM1.sideMaps).filter(([, x]) => x.cards).forEach(([k, x]) => { cm1[k] = x.cards.concat(x.carried); });
 const kept = id => C[id] && (C[id].kind === 'baby' || C[id].rarity === 'starter' || !C[id].source || C[id].source.kind === 'base');
+// 2026-12-03 (TESTFIX24): later packages swap single cards with a dated map-pools.json note (BIOAUDIT1, NEWCARDS4, REWFIX1 from 12-02), applied in order (as tests/skir1 reads them)
+const SWAPS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\d\d-\d\d) [A-Z][A-Z0-9-]* (\S+) \(Map \d+\) \w+: (\S+) -> (\S+)/)).filter(x => x && x[1] >= '2026-12-02');
 Object.entries(picks).forEach(([k, e]) => {
   if (cm1[k]) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || [], want = cm1[k].map(id => ({ 'tide-spirit': 'leafy-sea-dragon', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat', 'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord' })[id] || id) /* SKILLVAR1-3's swaps */;
-    ok(same(l.filter(id => !(kept(id) && !want.includes(id))), want), `1. ${k}: the list is CARDMAP1's (${l.filter(x => !want.includes(x) && !kept(x)).concat(want.filter(x => !l.includes(x))).join(' ')})`); return; }
+    const wantNow = SWAPS.reduce((acc, [, , mid, a, b]) => mid === k ? acc.map(x => x === a ? b : x) : acc, want); // 2026-12-03 (TESTFIX24): + the later dated swaps
+    ok(same(l.filter(id => !(kept(id) && !wantNow.includes(id))), wantNow), `1. ${k}: the list is CARDMAP1's, with the later dated swaps (${l.filter(x => !wantNow.includes(x) && !kept(x)).concat(wantNow.filter(x => !l.includes(x))).join(' ')})`); return; }
   if (e.sub) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || []; /* 2026-11-30 (MAPORDER1-B): a promoted side map's list is its own entry */ ok(e.yes.filter(id => C[id] && !(k === 'm9' && id === 'granite-ox-golem')).every(id => l.includes(id)) /* 2026-11-19 DEC19-DATA (LIST1-1 a): Granite Ox Golem left the Basalt Foundry for Malachite Golem */, `1. side ${k}: every Yes is on its list`); return; }
   // 2026-11-18 (TESTFIX): + BOLT2's moves (owner 11-17 17:32), then FOLD6's list moves and CONTENT13's cards (OWN-1117-3)
   const BOLT2 = { m21: ['archerfish'], m11: ['fire-salamander'] };
@@ -44,7 +47,8 @@ const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G, LP = r
 const rec = J('docs/balance/list1/fold-2026-11-13.json'), dropped = {}; Object.entries(rec.main).concat(Object.entries(rec.side)).forEach(([k, r]) => { dropped[k] = r.dropped || []; });
 let fights = 0;
 G.CONQUEST_MAPS.forEach(m => { if (!dropped[m.id]) return; const pool = LP.fightPool(pools, m.id, m.sub ? m.parent : null);
-  (m.nodes || []).forEach(n => { if (!n.deck) return; fights++; const off = Object.keys(n.deck).filter(id => dropped[m.id].includes(id) && !pool.has(id));
+  // 2026-12-03 (TESTFIX24): a fight's leaders are in its pool (SKIR1's rule; SKLEAD1, owner 12-01 22:43: any card may lead): SKDESIGN1 led 19-A-7 with the Basalt Boar
+  (m.nodes || []).forEach(n => { if (!n.deck) return; fights++; const off = Object.keys(n.deck).filter(id => dropped[m.id].includes(id) && !pool.has(id) && !(n.leaders || []).includes(id));
     ok(!off.length, `1. ${n.key} (${m.id}): a card the fold took off its list is still in its pool (${off.join(' ')})`); }); });
 ok(fights > 150, '1. the fights of Maps 0-21 and their side maps were read (' + fights + ')');
 // 2026-12-01 (MAPORDER1-D): a hold is needed while a fight of the map still fields the card; MAPORDER1-D re-carded the fights to the CARDMAP1 lists

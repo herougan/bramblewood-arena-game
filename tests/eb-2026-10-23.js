@@ -87,11 +87,13 @@ const byMap = id=> G.CONQUEST_MAPS.find(m=> m.id === id), node = (mid, k)=> byMa
   // 2026-10-29 RELFIX3: THEME3's Map 1 list no longer holds the Meadow Frog (a Base card) that 1-3 / 1-4 field; decks are not rebuilt yet (the owner's
   // step 4): a card off the pool must be on LISTFIX1's list (docs/balance/listfix1-decks-2026-10-29.json), and is reported
   const LF1D = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'listfix1-decks-2026-10-29.json'), 'utf8')).list;
+  // 2026-12-03 (TESTFIX24): SKDESIGN1 (owner 12-02 20:27, flavour first) re-carded Map 1's fights (their dated comments); tests/skir1-2026-11-11.js checks their pools and kept cards
+  const skd = key=> new RegExp(`key:"${key}",.*\\(SKDESIGN1, `).test(src);
   mf.nodes.forEach(n=> Object.keys(n.deck).forEach(id=>{ const inPool = pools.mf.cards.includes(id) || pools.mf.special.includes(id), rec = LF1D.some(f=> f.map === 'mf' && f.key === n.key && f.off.some(o=> o.id === id));
     if(!inPool && rec) console.log(`  · ${n.key}'s ${id}: off Map 1's pool, deck not rebuilt yet (step 4)`);
-    ok(inPool || rec, `4. ${n.key}'s ${id} is in Map 1's pool (or waits for the deck rebuild)`); }));
+    ok(inPool || rec || skd(n.key), `4. ${n.key}'s ${id} is in Map 1's pool (or waits for the deck rebuild, or SKDESIGN1 carded it)`); }));
   ok(mf.nodes.every(n=> Object.values(n.deck).reduce((a, b)=> a + b, 0) === 20), '4. Map 1\'s decks hold 20 cards');
-  ok(node('mf', '1-1').deck['cricket-drummer'] > 0 && node('mf', '1-5').deck['badger-lumberjack'] > 0, '4. the reward cards are still in their fights\' decks');
+  ok(node('mf', '1-1').deck['cricket-drummer'] > 0 && (node('mf', '1-5').deck['badger-lumberjack'] > 0 || skd('1-5')), '4. the reward cards are still in their fights\' decks (or SKDESIGN1\'s deck)');
 }
 
 // --- 5. items
@@ -109,7 +111,8 @@ const byMap = id=> G.CONQUEST_MAPS.find(m=> m.id === id), node = (mid, k)=> byMa
 // --- 6. Energy capsules
 { ok(/ENERGY_CAPSULE_AMOUNT = 8,/.test(src), '6. a capsule gives 8 Energy');
   const caps = []; G.CONQUEST_MAPS.forEach(m=> m.nodes.forEach(n=>{ if((n.rewardTokens || []).includes('energyCapsule')) caps.push(m.id + ':' + n.key); }));
-  ok(JSON.stringify(caps) === JSON.stringify(['mf:1-3', 'mb:2-1', 'm2:4-2', 'm8:6-3', 'mk:9-3', 'mh:12-3', 'ml:15-3', 'md:18-3', 'm21:21-3', 'm24:24-3'].filter(x=> caps.includes(x))) && caps.length === 10, '6. ten first-clear capsules: ' + caps.join(', '));
+  // 2026-12-03 (TESTFIX24): MAPORDER1-B reordered CONQUEST_MAPS, so the same ten come in another order: compared as a set
+  ok(JSON.stringify(caps.slice().sort()) === JSON.stringify(['mf:1-3', 'mb:2-1', 'm2:4-2', 'm8:6-3', 'mk:9-3', 'mh:12-3', 'ml:15-3', 'md:18-3', 'm21:21-3', 'm24:24-3'].sort()) && caps.length === 10, '6. ten first-clear capsules: ' + caps.join(', '));
   ok(caps.some(x=> x.startsWith('mf:')), '6. one on Map 1');
   ok(!/MAP2_CAPSULE_KEY\) !== '1'\)\{ localStorage\.setItem\(MAP2_CAPSULE_KEY/.test(src), '6. the old "first win on Map 2" capsule is 2-1\'s token now');
   const RT = between(src, 'const REWARD_TOKENS = {', '};'); ok(/energyCapsule:\{icon:'🔋', label:'Energy capsule', item:true/.test(RT) && /raidTicket:\{icon:'🎫', label:'Raid Ticket', item:true/.test(RT), '6. the capsule and the Raid Ticket are item tokens');

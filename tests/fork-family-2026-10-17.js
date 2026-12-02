@@ -82,7 +82,9 @@ const same = (a, b)=> JSON.stringify(a) === JSON.stringify(b);
 // ---- Crab Claws
 { const crabs = Object.values(base).filter(d=> (d.species||[]).includes('Crustacean') || /crab/i.test(d.name||''));
   ok(!crabs.some(d=> d.effects && (d.effects.fork || d.effects.swipe === true)), 'no crab Forks any more');
-  ['sulfur-vent-crab', 'fiddler-crab-swarm', 'open-ocean-hermit-crab'].forEach(id=> ok(base[id].effects.crabClaws === true && !base[id].effects.fork, `${id}: Crab Claws (no number) instead of Fork`)); }
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set the Open Ocean Hermit Crab's line (Tide, Armor 1; BIOAUDIT1 + Shield 1): no Crab Claws, still no Fork
+  const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test((require('./lib/redesign.js').card(id) || {}).creatorNote || '');
+  ['sulfur-vent-crab', 'fiddler-crab-swarm', 'open-ocean-hermit-crab'].forEach(id=> ok((base[id].effects.crabClaws === true || sv1(id)) && !base[id].effects.fork, `${id}: Crab Claws (no number) instead of Fork (or its SKILLVAR1 line)`)); }
 { let L = 0, R = 0, C = 0; for(let s = 1; s <= 60; s++){ const r = swing('ff-crab', [-1, 0, 1], s); if(r.d['-1']) L++; if(r.d['1']) R++; if(r.d['0']) C++; }
   ok(C === 0 && L + R === 60 && L > 15 && R > 15, `Crab Claws: left or right, 50/50, never in front (${L}/${R}/${C})`); }
 { let ok2 = 0; for(let s = 1; s <= 20; s++){ const r = swing('ff-crab', [0, 1], s); if(r.d['1'] === 4 && r.d['0'] === 0) ok2++; } ok(ok2 === 20, 'Crab Claws: the chosen side empty, it takes the other'); }
