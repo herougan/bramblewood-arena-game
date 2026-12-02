@@ -21,7 +21,7 @@ const L = require('./skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D, M = L.M;
 const opt = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
 const nums = process.argv.slice(2).filter(x => /^\d+$/.test(x)).map(Number), SH = nums[0] || 0, NSH = nums[1] || 1;
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const STAMP = '2026-12-02 (ROAD1202)', GAP = +(opt('gap') || 10), TG = +(opt('tune') || 60), TSEED = +(opt('seed') || 7300), PER = +(opt('per') || 2), RELAX = process.argv.includes('--relax'); // later rounds: fresh tune seeds (--seed=7700) and a wider search (--per=3)
+const STAMP = '2026-12-02 (ROAD1202)', GAP = +(opt('gap') || 10), TG = +(opt('tune') || 60), TSEED = +(opt('seed') || 7300), PER = +(opt('per') || 2), RELAX = process.argv.includes('--relax'), STEPS = +(opt('steps') || 2); // later rounds: fresh tune seeds (--seed=7700) and a wider search (--per=3)
 const sortDeck = d => Object.fromEntries(Object.keys(d).sort().map(x => [x, d[x]]));
 const size = L.size;
 // node tools/road1202_tune_2026_12_02.js state --from=post1202e --out=road1202-r5-state --fixes=road1202-r5[,...]: the measure with the kept fixes'
@@ -117,7 +117,7 @@ for (const { m, n, r } of todo) {
   let cur = { deck: d0, lvl: null, win: measure(m, n, d0, null, TG, TSEED), what: [] }; const base = cur.win; let tried = 0;
   // the tune seeds aim for the 400-game gap as a shift from their own start (paired seeds), not the raw target: a 60-game start in band says little
   const sh = base - r.win, offT = w => Math.abs(w - r.target - sh), inT = w => w - sh >= r.lo && w - sh <= r.hi;
-  for (let step = 0; step < 2 && !inT(cur.win); step++) {
+  for (let step = 0; step < STEPS && !inT(cur.win); step++) {
     const vs = variants(cur.deck, step ? Math.max(1, PER - 1) : PER); if (!vs.length) break; let best = null;
     vs.forEach(v => { v.win = measure(m, n, v.deck, null, TG, TSEED); tried++; if (!best || offT(v.win) < offT(best.win)) best = v; });
     if (offT(best.win) > offT(cur.win) - 3) break; cur = { deck: best.deck, lvl: null, win: best.win, what: cur.what.concat(best.what) };
