@@ -153,25 +153,60 @@
       + nones
       + `<p class="mc-note">${T.listedNotObtainable.length ? `Listed but with no pack or other source: ${T.listedNotObtainable.map(i=> name(i)).join(', ')}.` : ''}</p>`;
   }
+  // 2026-12-03 (package HUB1203, owner 00:59: "update the master hub, so we can see what arrangement of skills have been played around with."):
+  // the Skills mode: a skills-by-map grid, then per map the skills on its list with carriers, new / last seen, the trigger share against the owner's
+  // target (12-01: 0% climbing to 20% over Maps 0-40), the thin-intro check (12-02: a new skill needs 2+ carriers), the pairs sharing a card and the
+  // SKDESIGN1 mech lines. D.skills comes from tools/hub/mapcards_skills.py.
+  function renderSkills(){
+    const S = D.skills, host = $('mcSk'); if(!S || host.dataset.built) return; host.dataset.built = '1';
+    const L = t=> S.meta[t].l, lab = t=> `<span class="${S.meta[t].t ? 'mc-tr' : ''}">${esc(L(t))}</span>`;
+    const colNo = S.cols.map(c=> c[1] + (c[2] ? 's' : ''));
+    const byKey = {}; S.maps.forEach((o, i)=> byKey[o.key] = i);
+    const head = '<tr><th class="mc-sk1">Skill</th>' + S.cols.map((c, i)=> `<th title="${esc(mname(c[0]))}">${colNo[i]}</th>`).join('') + '</tr>';
+    const rows = S.order.map(t=>{
+      const f = S.first[t];
+      return `<tr><th class="mc-sk1">${lab(t)}</th>` + S.maps.map((o, i)=> { const a = o.sk[t];
+        return a ? `<td class="${i === f ? 'mc-gn' : 'mc-gf'}" title="${esc(L(t))} · Map ${colNo[i]} ${esc(mname(o.key))}: ${a[0]} card${a[0] === 1 ? '' : 's'}${i === f ? ' (new here)' : ''}"></td>` : '<td></td>'; }).join('') + '</tr>'; }).join('');
+    const blocks = S.maps.map((o, i)=>{
+      const pct = o.n ? Math.round(1000 * o.trig / o.n) / 10 : 0, dev = pct - o.target;
+      const tl = Object.keys(o.sk).sort((a, b)=> o.sk[b][0] - o.sk[a][0] || L(a).localeCompare(L(b)));
+      const chip = t=> `<span class="mc-chip ${o.new.includes(t) ? (o.thin.includes(t) ? 'mc-hi' : 'mc-ok') : o.last.includes(t) ? 'mc-warn' : 'mc-info'} mc-sm" title="${esc(o.sk[t][1].join(', '))}">${esc(L(t))} ×${o.sk[t][0]}${o.new.includes(t) ? ' new' : o.last.includes(t) ? ' last seen' : ''}</span>`;
+      const tchip = `<span class="mc-chip ${Math.abs(dev) <= 5 ? 'mc-ok' : 'mc-warn'} mc-sm" title="cards with a trigger-based skill / cards on the list; owner target 0% at Map 0 climbing to 20% at Map 40">trigger ${pct}% (${o.trig}/${o.n}) · target ${o.target}%</span>`;
+      const thin = o.thin.map(t=> `<span class="mc-chip mc-hi mc-sm" title="a skill new on this map needs at least 2 carriers (owner 12-02)">thin intro: ${esc(L(t))}</span>`).join('');
+      const m = D.lists.find(x=> x.key === o.key);
+      return `<details class="mc-map" data-key="${esc(o.key)}"><summary><span class="mc-t"><b>${esc(m.sub ? 'opens at Map ' + m.no : 'Map ' + m.no)}</b> · ${esc(m.name)}${m.sub ? ' <span class="mc-side">side map</span>' : ''}</span>`
+        + `<span class="mc-counts"><span>skills <b>${tl.length}</b></span><span>new <b>${o.new.length}</b></span><span>last seen <b>${o.last.length}</b></span></span><span class="mc-chips">${tchip}${thin}</span></summary>`
+        + `<div class="mc-meta"><span><b>Skills on the list</b> (hover for carriers; green new here, red thin intro, amber last seen on this map):</span></div><p class="mc-names">${tl.map(chip).join(' ')}</p>`
+        + `<div class="mc-meta"><span><b>Pairs on one card</b>, most common first:</span></div><ul class="mc-ul">${o.pairs.map(p=> `<li>${lab(p[0])} + ${lab(p[1])} <b>×${p[2]}</b> <span class="mc-why">${esc(p[3].join(', '))}</span></li>`).join('') || '<li class="mc-dim">none</li>'}</ul>`
+        + `<details class="mc-none"><summary>Carriers by skill</summary><ul class="mc-ul">${tl.map(t=> `<li>${lab(t)} <b>×${o.sk[t][0]}</b> <span class="mc-why">${esc(o.sk[t][1].join(', '))}</span></li>`).join('')}</ul></details>`
+        + (o.mech.length ? `<details class="mc-none"><summary>Skirmish mechanics (${o.mech.length} fight${o.mech.length === 1 ? '' : 's'}, SKDESIGN1)</summary><ul class="mc-ul">${o.mech.map(f=> `<li><b>${esc(f[0])}</b> <span class="mc-why">${esc(f[1])}</span></li>`).join('')}</ul></details>` : '')
+        + '</details>'; }).join('');
+    host.innerHTML = `<p class="mc-note">How skills are arranged along the road (Maps 0-50, road order). A skill is one family (<code>skill-params.json</code>); a trigger effect counts as its own skill with the trigger icon (italic). Each card's kit includes its level skills. Built from the cards, the map lists and the SKDESIGN1 fights. Grid: a filled cell means the skill is on that map's list (dark green: first map it appears; headers are map numbers, an <b>s</b> is a side map).</p>`
+      + `<div class="mc-grid" role="region" aria-label="Skills by map" tabindex="0"><table class="mc-skg"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`
+      + `<p class="mc-note"><b>${S.order.length}</b> skills on ${S.maps.length} lists.</p>` + blocks;
+  }
   function build(){
     const host = $('mcHost'); if(!host || host.dataset.built) return; host.dataset.built = '1';
     const oddMaps = D.lists.filter(hasOdd).length;
     host.innerHTML = `<div class="dec-head"><h2>Map cards</h2><p>The card list of each map (<code>canonical/map-pools.json</code>) in road order, a side map at the number it opens on. Each card shows its rarity, pack and role (<b>new</b> to this map, <b>carried</b> from an earlier map, <b>Base</b>, <b>reward</b>, <b>showcase</b>, first-clear pack). The cap is the CONTENT4 L7 proposal (new 7, carried 3 before Map 10 and 5 after), not applied yet. The rarity cap is the game's own (<code>roadRarityCap</code>). Chips mark oddities: <span class="mc-chip mc-hi mc-sm">serious</span> <span class="mc-chip mc-warn mc-sm">worth a look</span> <span class="mc-chip mc-info mc-sm">for information</span>. Theme misfits are only <i>possible</i>: the card's biomes (<code>unit-themes.json</code>) share nothing with the map's biome or its neighbours. Fights read from <code>docs/balance/decks.json</code>${D.decksDate ? ' (exported ' + esc(D.decksDate) + ')' : ''}. Built ${esc(D.built)}.</p></div>`
       + (PR ? `<details class="mc-sum mc-psum" open hidden><summary><b>🧭 THEME2 proposal: unique cards, 12-16 per map (11-14 per submap), the mix</b> <small>steps 1 and 2 of the owner's plan; nothing applied</small></summary>${propSumHTML()}</details>` : '')
       + `<details class="mc-sum mc-csum" open><summary><b>📦 Packs against the map lists</b> <small>pack sizes, the unique card total, and what a trim would do</small></summary>${packsHTML()}</details>`
-      + `<div class="mc-bar">${PR ? `<div class="dec-seg" role="group" aria-label="View" id="mcV"><button type="button" data-v="current" aria-pressed="true">Current</button><button type="button" data-v="proposal" aria-pressed="false">Proposal</button></div>` : ''}<div class="dec-seg" role="group" aria-label="Show" id="mcF"><button type="button" data-f="all" aria-pressed="true">All maps</button><button type="button" data-f="odd" aria-pressed="false">With oddities (${oddMaps})</button><button type="button" data-f="rar" aria-pressed="false">Rarity</button><button type="button" data-f="size" aria-pressed="false">Size</button><button type="button" data-f="sel" aria-pressed="false">Selection</button></div>`
+      + `<div class="mc-bar"><div class="dec-seg" role="group" aria-label="Mode" id="mcM"><button type="button" data-m="cards" aria-pressed="true">Cards</button><button type="button" data-m="skills" aria-pressed="false">Skills</button></div><span class="mc-cardsbar">${PR ? `<div class="dec-seg" role="group" aria-label="View" id="mcV"><button type="button" data-v="current" aria-pressed="true">Current</button><button type="button" data-v="proposal" aria-pressed="false">Proposal</button></div>` : ''}<div class="dec-seg" role="group" aria-label="Show" id="mcF"><button type="button" data-f="all" aria-pressed="true">All maps</button><button type="button" data-f="odd" aria-pressed="false">With oddities (${oddMaps})</button><button type="button" data-f="rar" aria-pressed="false">Rarity</button><button type="button" data-f="size" aria-pressed="false">Size</button><button type="button" data-f="sel" aria-pressed="false">Selection</button></div>`
       + `<div class="dec-seg" role="group" aria-label="Kind of map" id="mcS"><button type="button" data-s="all" aria-pressed="true">Main + side</button><button type="button" data-s="main" aria-pressed="false">Main</button><button type="button" data-s="side" aria-pressed="false">Side</button></div>`
-      + `<input type="search" id="mcQ" placeholder="Find a map or a card…" aria-label="Find a map or a card" autocomplete="off"><button type="button" class="ct-clear" id="mcAll">Open all</button><button type="button" class="ct-clear" id="mcNone">Close all</button></div>`
-      + `<p class="ct-count" id="mcCount"></p><div id="mcMaps"></div>`;
+      + `<input type="search" id="mcQ" placeholder="Find a map or a card…" aria-label="Find a map or a card" autocomplete="off"><button type="button" class="ct-clear" id="mcAll">Open all</button><button type="button" class="ct-clear" id="mcNone">Close all</button></span></div>`
+      + `<p class="ct-count" id="mcCount"></p><div id="mcMaps"></div><div id="mcSk" hidden></div>`;
     host.addEventListener('click', e=>{
       const f = e.target.closest('#mcF button'); if(f){ st.f = f.dataset.f; host.querySelectorAll('#mcF button').forEach(b=> b.setAttribute('aria-pressed', String(b === f))); renderMaps(); return; }
       const v = e.target.closest('#mcV button'); if(v){ st.view = v.dataset.v; host.querySelectorAll('#mcV button').forEach(b=> b.setAttribute('aria-pressed', String(b === v)));
         st.open = [...host.querySelectorAll('#mcMaps details[open]')].map(d=> d.dataset.key);
         const ps = host.querySelector('.mc-psum'), cs = host.querySelector('.mc-csum'); if(ps) ps.hidden = st.view !== 'proposal'; if(cs) cs.hidden = st.view === 'proposal';
         renderMaps(); return; }
+      const mo = e.target.closest('#mcM button'); if(mo){ host.querySelectorAll('#mcM button').forEach(b=> b.setAttribute('aria-pressed', String(b === mo)));
+        const sk = mo.dataset.m === 'skills'; if(sk) renderSkills();
+        $('mcSk').hidden = !sk; ['mcMaps', 'mcCount'].forEach(i=> $(i).hidden = sk); host.querySelectorAll('.mc-cardsbar, .mc-csum, .mc-psum').forEach(n=> n.hidden = sk || (n.classList.contains('mc-psum') && st.view !== 'proposal') || (n.classList.contains('mc-csum') && st.view === 'proposal')); return; }
       const s = e.target.closest('#mcS button'); if(s){ st.side = s.dataset.s; host.querySelectorAll('#mcS button').forEach(b=> b.setAttribute('aria-pressed', String(b === s))); renderMaps(); return; }
-      if(e.target.id === 'mcAll'){ host.querySelectorAll('#mcMaps details').forEach(d=>{ d.open = true; fill(d); }); return; }
-      if(e.target.id === 'mcNone'){ host.querySelectorAll('#mcMaps details').forEach(d=> d.open = false); return; }
+      if(e.target.id === 'mcAll'){ host.querySelectorAll('#mcMaps details, #mcSk details.mc-map').forEach(d=>{ d.open = true; fill(d); }); return; }
+      if(e.target.id === 'mcNone'){ host.querySelectorAll('#mcMaps details, #mcSk details.mc-map').forEach(d=> d.open = false); return; }
     });
     host.addEventListener('toggle', e=>{ const d = e.target; if(d.matches && d.matches('#mcMaps > details') && d.open) fill(d); }, true);
     $('mcQ').addEventListener('input', e=>{ st.q = e.target.value.trim(); renderMaps(); });
