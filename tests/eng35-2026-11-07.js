@@ -156,7 +156,8 @@ for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'z
 { const fam = FAM.sap; ok(fam && fam.number && /damage dealt/.test(fam.number), 'Leech is in the params file: blank = the damage dealt, N = heal N');
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json'));
   ok(T.skillCost('sap', true) === 2.3 && T.skillCost('sap', 2) === 2.3 && T.skillCost('sap', 3) === 3.45, 'price: plain 2.3 unchanged, Leech N 1.15 x N');
-  const run = sap=>{ const d = Object.assign({}, base); d['vampire-bat'] = Object.assign({}, base['vampire-bat'], {effects: Object.assign({}, base['vampire-bat'].effects, {sap})});
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (MAPORDER1-E) gave the Vampire Bat Evasive and Bleed 1: dodged hits leave it full, so a heal stops short; the test bat drops both
+  const run = sap=>{ const d = Object.assign({}, base); const { evasive, bleed, ...rest } = base['vampire-bat'].effects; d['vampire-bat'] = Object.assign({}, base['vampire-bat'], {effects: Object.assign({}, rest, {sap})});
     const r = H.runBoard({seed: 4242, rounds: 5, A: [{id: 'vampire-bat', hp: 30}], B: [{id: 'garden-snail', hp: 60, attack: 4}], defs: d}); return r.events.filter(e=> e.type === 'sap').map(e=> e.amount); };
   const plain = run(true), three = run(3), one = run(1);
   ok(plain.length && three.length && three.every(x=> x === 3) && one.every(x=> x === 1) && plain.some(x=> x !== 3), `Leech heals the damage dealt (${plain}), Leech 3 heals 3 a hit (${three}), Leech 1 heals 1 (${one})`);

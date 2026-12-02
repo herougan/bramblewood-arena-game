@@ -80,7 +80,9 @@ ok(SK.relict && SK.relict.value > 0 && SK.relict.theoretical !== true && /measur
 // 2026-11-06 (package CONTENT12, CONTENT11-3 a): the carriers
 // 2026-11-18 (TESTFIX): FOLD6 took Relict off Horseshoe Crab and Nautilus Drifter; no other card may carry these four
 ok((()=>{ const have = J('canonical/cards.json').filter(c=> c.id !== 'nudibranch' && c.effects && (c.effects.relict || c.effects.meld || c.effects.immunity || c.effects.sequestration)).map(c=> c.id), was = ['coral-polyp-colony', 'hedgehog-herbalist', 'horseshoe-crab', 'leafcutter-gardener', 'nautilus-drifter', 'poison-dart-croaker', 'venomlord-serpent'];
-  return have.every(id=> was.includes(id)) && was.every(id=> have.includes(id) || redesigned(id)); })(), '2-3: the new skills are on the CONTENT12 carriers only (and the Nudibranch)');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) gives these skills to new carriers in their re-set lines; any other carrier stays out
+  const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test((J('canonical/cards.json').find(c=> c.id === id) || {}).creatorNote || '');
+  return have.every(id=> was.includes(id) || sv1(id)) && was.every(id=> have.includes(id) || redesigned(id)); })(), '2-3: the new skills are on the CONTENT12 carriers only (and the Nudibranch; SKILLVAR1 lines)');
 
 // ---- 3. Immunity ----------------------------------------------------------------------------------------------------------------
 { const {e, P} = mk(11); const s = put(e, P, 1, 'x-psn', 0), t = put(e, P, 2, 'x-imm', 0); const ev = [];

@@ -41,8 +41,9 @@ const T = SC.make(JSON.parse(R('canonical/skill-costs.json')));
 const bNow = T.budget(bee), bRaw = T.budget(Object.assign({}, bee, {levelSkills: undefined}));
 ok(bRaw.S === 0 && bNow.S > 0 && bNow.x1 > bRaw.x1, `1. the Bee Knight's budget counts its Level 1 skills (S ${bRaw.S} -> ${bNow.S})`);
 ok(BB.budgetDef(bee).effects.flying && BB.budgetDef(bee) !== bee && (c0=> BB.budgetDef(c0) === c0)(cards.find(c=> !c.levelSkills)), '1. budgetDef: + levelSkills 0 / 1; the same object without them');
-const rw = byId['rootworm-colony'];
-ok(rw && rw.levelSkills[2] && !BB.budgetDef(rw).effects.bloomCopy && T.budget(rw).S === T.budget(Object.assign({}, rw, {levelSkills: undefined})).S, '1. a Level 2 skill (Rootworm Colony\'s Bloom) is not priced, as before');
+// 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (MAPORDER1-E) re-set Rootworm Colony's line (no Level 2 Bloom); the example is the first card whose only level skill is at Level 2
+const rw = cards.find(c=> c.levelSkills && c.levelSkills[2] && !c.levelSkills[0] && !c.levelSkills[1]), rwK = rw ? Object.keys(rw.levelSkills[2])[0] : '?';
+ok(rw && rw.levelSkills[2] && !BB.budgetDef(rw).effects[rwK] && T.budget(rw).S === T.budget(Object.assign({}, rw, {levelSkills: undefined})).S, `1. a Level 2 skill (${rw && rw.id}'s ${rwK}) is not priced, as before`);
 const editorLike = {id: 'x', attack: 2, health: 3, rarity: 'common', wait: 1, effects: {}, levelSkills: {1: {armor: 1}}}, bothShape = Object.assign({}, editorLike, {effects: {armor: 1}});
 ok(T.budget(editorLike).S > 0 && T.budget(editorLike).S === T.budget(bothShape).S, '1. both shapes price the same: levelSkills only (what the editor saves) and effects + levelSkills');
 ok(/c\._skillRows = rows\.filter\(r=> r\.lv != null \|\| !lvKeys\.has\(r\.key\)\)/.test(app), '1. the editor shows a skill in effects + levelSkills as one level row (saves levelSkills only)');

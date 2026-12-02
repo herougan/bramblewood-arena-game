@@ -81,7 +81,8 @@ const boltOf = uid=> x=> x.type === 'bolt' && x.uid === uid;
 
 // ================= 3. Archerfish, data, price =================
 { const cards = J('canonical/cards.json'), af = cards.find(c=> c.id === 'archerfish');
-  ok(af && JSON.stringify(af.effects) === JSON.stringify({arrow:{v:1, type:'water', form:'bolt'}}), 'Archerfish carries Water Bolt 1 (the fused form), not Acid Bolt');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) added Dogfighter 1 to its line; the shot is still the fused Water Bolt 1
+  ok(af && JSON.stringify(af.effects.arrow) === JSON.stringify({v:1, type:'water', form:'bolt'}) && !/acid/i.test(JSON.stringify(af.effects)), 'Archerfish carries Water Bolt 1 (the fused form), not Acid Bolt');
   const {e, P} = mk(); const a = put(e, P, 1, 'archerfish', 0), t = put(e, P, 2, 'e51-dummy', 0); a.wait = 0; const ev = fight(e, P, 1), b = ev.find(boltOf(a.uid)); // (it comes in with Wait 1)
   ok(b && b.element === 'water' && t.water === 1, 'the real Archerfish spits water in a fight');
   const K = require('../tools/skill_costs.js').make(J('canonical/skill-costs.json')), r = K.budget(af);

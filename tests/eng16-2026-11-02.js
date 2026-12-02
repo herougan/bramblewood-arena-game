@@ -76,7 +76,7 @@ function qsGame(rules){ const {e, P} = mk(9, Object.assign({quicksand:true}, rul
   ok(g.ev2.some(x=> x.type === 'fieldTick' && x.field === 'quicksand' && x.n === 2 && x.count === 1), 'JJ19: one quicksand tick names N and the count'); }
 { const g = qsGame({quicksand:3}); ok(!(g.U.two.hp > 0), 'JJ19: Quicksand 3 takes a 2-Health unit too'); }
 { const g = qsGame({quicksand:false}); ok(g.U.one.hp === 1, 'JJ19: off: nothing sinks'); }
-ok(/'quicksand' \/\* ENG16 \*\/\]\.filter\(k=> rules\[k\]\)/.test(eng), 'JJ19: a field hazard (Field Breaker pauses it)');
+ok(/'quicksand' \/\* ENG16 \*\/[^\]]*\]\.filter\(k=> rules\[k\]\)/.test(eng), 'JJ19: a field hazard (Field Breaker pauses it)'); // 2026-12-03 (TESTFIX24): FIELD3 added its hazards after it in the list
 ok(/quicksand:    \{icon:'⏬'/.test(app) && ['ui.fx-name-quicksand', 'ui.fx-quicksand-short', 'ui.fx-quicksand', 'ui.fxx-quicksand', 'ui.qs-log', 'ui.qs-log-sink', 'ui.qs-float', 'ui.qs-pip-tip'].every(k=> TXT[k]), 'JJ19: its Environment card (FIELD2), texts, log, float and pip');
 ok(/ev\.field === 'quicksandSink'\)\{ const el = boardCardEl/.test(app) && /\.board-card\.qs-sink \.card-tile\{animation:qsSink/.test(app) && /abadge qs-pip/.test(app), 'JJ19: the sink VFX and the warning pip');
 ok(/\['quicksand', \{quicksand:true\}/.test(app), 'JJ19: in the Effects library');
@@ -97,12 +97,17 @@ function keysOf(r){ const k = new Set();
   return k; }
 const fights = m=> m.nodes.filter(nd=> !/tutorial|raidboss/.test(nd.kind || '') && !nd.virtual);
 const SKIP = new Set(['mm', 'muc', 'mlb' /* the endless dungeons: owner call CONTENT4-2 */, 'mtut' /* the Tutorial: Map 0's own Mist */]);
+// 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01) gives each listed map a pool of 3-4 fields and each fight 1-2 of them in changing
+// pairs (the Quiet Summit too), so a listed map's own set is its pool: no two pools alike. The maps FIELD3 does not list keep the signature rule
+const F3 = J('canonical/map-fields.json').maps, poolSig = {}; Object.entries(F3).forEach(([id, x])=>{ const k = [...x.pool].sort().join('+'); (poolSig[k] = poolSig[k] || []).push(id); });
+ok(Object.values(poolSig).every(v=> v.length === 1), 'JJ18: no two FIELD3 maps share a field pool ' + JSON.stringify(Object.entries(poolSig).filter(([, v])=> v.length > 1)));
 const sig = {};
-MAPS.forEach(m=>{ const f = fights(m); if(!f.length || SKIP.has(m.id)) return; const sets = f.map(nd=> keysOf(G.fightRules(m.id, nd)));
+MAPS.forEach(m=>{ const f = fights(m); if(!f.length || SKIP.has(m.id) || F3[m.id]) return; const sets = f.map(nd=> keysOf(G.fightRules(m.id, nd)));
   const shared = [...sets[0]].filter(k=> sets.every(s=> s.has(k))).sort().join('+'); (sig[shared] = sig[shared] || []).push(m.id); });
 const dup = Object.entries(sig).filter(([k, v])=> v.length > 1);
 ok(!dup.length, `JJ18: no two maps share a field effect or combination (${dup.map(([k, v])=> k + ': ' + v.join(', ')).join('; ')})`);
-ok(JSON.stringify(sig['']) === '["m21"]', `JJ18: the Quiet Summit is the one vanilla map (${JSON.stringify(sig[''])})`);
+// 2026-12-03 (TESTFIX24): FIELD3 gave the Quiet Summit (m21) a pool of its own, so no map is vanilla now
+ok(!sig[''] && F3.m21 && F3.m21.pool.length > 0, `JJ18: no vanilla map; the Quiet Summit plays its FIELD3 pool (${JSON.stringify(sig[''])})`);
 { const doc = fs.existsSync(path.join(ROOT, 'docs/balance/field-uniqueness-2026-11-02.md')) ? R('docs/balance/field-uniqueness-2026-11-02.md') : '';
   ['The Old Bramble', 'The Long Grass', 'The Kelp Mangroves', 'Coral Current', 'The Glass Dunes', 'Ashen Spurn', 'The Aerie Vault', 'The Sunken Grove', 'The Canopy', 'Goldfeather Keep', 'Caves & Alcoves', 'The Mycelium Deep'].forEach(nm=>
     ok(doc.includes(nm), `JJ18: the write-up names ${nm}`)); }
