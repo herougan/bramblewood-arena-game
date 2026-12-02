@@ -26,6 +26,8 @@ Designing or redesigning a card's stats, skills and Level 0-10 table: follow the
   2. `node tools/fold_map_pools.js <dump.json> --dry`, then without `--dry`: each row replaces that map's entry in the file (ids not in cards.json are dropped and listed; deleted rows change nothing);
   3. rebuild, commit, and only then ask the owner for "apply it" on `supabase/proposed/20261022_clear_map_pools.sql` (it deletes the `__cfg:map-pools:%` rows). Never edit the file by hand while rows are live: the rows win.
 
+- New cards (not retunes of existing ones): a rough 1 Attack : 2.5-4.0 Health shape (owner 2026-12-03 07:41, ATKHP1 in `docs/project-state.md` section 7).
+
 ## Checks (cheapest first)
 1. `python3 -c "import json;json.load(open('canonical/cards.json'))"` and the build.
 2. `node tests/run.js --only 'card-pass|card-pool|i18n-cards|easter|integrity'`.
