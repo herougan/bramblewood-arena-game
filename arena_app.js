@@ -2241,6 +2241,12 @@ PASSIVE_DEFS.push(
   {key:'crack', category:'passive', label:TX('ui.skn-crack'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-crack', {n: numOr(v, 1)}), codexNote:TX('ui.sk-crack-codex')},
   {key:'excavate', category:'passive', label:`⬆️ ${TX('ui.skn-excavate')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-excavate', {n: numOr(v, 1)}), codexNote:TX('ui.sk-excavate-codex')});
 Object.assign(SKILL_ICON, {wound:'🩹', crack:'🔨', excavate:'🦴'});
+// 2026-12-02 (ENG1202; rules in bramblewood-engine.js: the prepare action, hugeTailOf; prices in canonical/skill-costs.json): ⬆️ Prepare N (PREPARE1),
+// Huge (HUGE1, a drawback priced -1: two slots on an open board, one unit).
+PASSIVE_DEFS.push(
+  {key:'prepare', category:'passive', label:`⬆️ ${TX('ui.skn-prepare')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-prepare', {n: numOr(v, 1)}), codexNote:TX('ui.sk-prepare-codex')},
+  {key:'huge', category:'passive', label:TX('ui.skn-huge'), kind:'boolean', desc:()=> TX('ui.sk-huge'), codexNote:TX('ui.sk-huge-codex')});
+Object.assign(SKILL_ICON, {prepare:'⌛', huge:'🦣'});
 // SKIN3 (2026-11-20, owner sheet row 464; rule in bramblewood-engine.js onslaughtAfterAllyAttack): Onslaught N, +N/+0 for each ally swing while Ready. On no card.
 PASSIVE_DEFS.push({key:'onslaught', category:'passive', label:TX('ui.skn-onslaught'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-onslaught', {n: numOr(v, 1)}), codexNote:TX('ui.sk-onslaught-codex')});
 Object.assign(SKILL_ICON, {onslaught:'📈'});
@@ -7529,6 +7535,7 @@ function sk1LogText(ev, nm){
   if(ev && ev.type === 'statusFx' && ev.kind === 'aimedBolt') return {cls:'', text: ev.castle ? TX('ui.eng23-log-bolt-bramble', {n: ev.amount||0}) : TX('ui.eng23-log-bolt', {name: nm(ev.targetDefId), n: ev.amount||0})};
   if(ev && ev.type === 'statusFx' && ev.kind === 'skitter') return {cls:'', text:TX('ui.eng23-log-skitter', {name: nm(ev.attDefId)})};
   if(ev && ev.type === 'statusFx' && ev.kind === 'grantFastForward') return {cls:'', text:TX('ui.eng23-log-ff', {name: nm(ev.targetDefId), n: ev.amount||1})};
+  if(ev && ev.type === 'statusFx' && ev.kind === 'prepare') return {cls:'', text:TX('ui.eng1202-log-prepare', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})}; // PREPARE1 (2026-12-02)
   if(!ev || ev.type !== 'statusFx') return null;
   const s = n=> n === 1 ? '' : 's';
   if(ev.kind === 'spellward' || ev.kind === 'spellshield') return {cls:'', text:TX('ui.log-spellward', {att: nm(ev.attDefId), name: nm(ev.targetDefId)})}; // GD2 (2026-10-22); Spellward (EN, 2026-10-23)
@@ -7563,6 +7570,8 @@ function sk1Vfx(ev){
   if(ev.type !== 'statusFx') return;
   const rc = rcOf(ev.targetUid), el = boardCardEl(ev.targetUid);
   if(ev.kind === 'grantFastForward'){ if(rc) rc.ffCounters = (rc.ffCounters||0) + (ev.amount||1); fl(el, `⏩ +${ev.amount||1}`, 'quick'); refresh(ev.targetUid); return; }
+  // PREPARE1 (2026-12-02): the ally's Wait ring ticks down as a waitTick does, with a float of the Wait taken
+  if(ev.kind === 'prepare'){ if(rc) rc.wait = ev.wait; fl(el, `⌛ -${ev.amount||1}`, 'quick'); snd('waitTickTone'); try{ updateCardWaitDisplay(ev.targetUid, ev.wait); }catch(e){} return; }
   if(ev.kind === 'skitter'){ fl(el, `🐾 ${TX('ui.eng23-skitter-name')}`, 'quick'); return; }
   if(ev.kind === 'aimedBolt'){ const from = hqTileEl(ev.side), to = ev.castle ? hqTileEl(ev.targetSide) : el; if(from && to) try{ spawnProjectile(from, to, '🏹'); }catch(e){} return; }
   if(ev.kind === 'exploit'){ if(rc) rc.exploit = (rc.exploit||0) + (ev.amount||1); fl(el, TX('ui.float-exploit'), 'debuff'); snd('exposeTone'); refresh(ev.targetUid); return; }
@@ -40917,8 +40926,12 @@ function matchCastleTileHTML(charDef, hp, maxHp, hqSide, sideLabel){
     // popover every other card gets; stacking a plain browser title tooltip on top of it is
     // exactly the double-tooltip bug already fixed once this session for the leader widget.
     extraAttrs: `data-hq="${hqSide}"`,
-  }).replace(/<\/div>\s*$/, `${eng27FortPipsHTML(hqSide)}</div>`); // ENG27 (2026-11-06, item 10): the Fortify pips
+  }).replace(/<\/div>\s*$/, `${eng27FortPipsHTML(hqSide)}${coin1TokenHTML(hqSide)}</div>`); // ENG27 (2026-11-06, item 10): the Fortify pips; + the coin (COIN1)
 }
+// COIN1 (2026-12-02): the coin sits on the bramble of the side that strikes first this round (its skills go first on ties); the engine's
+// first strike alternates by round (resolveCombat's m.round % 2 === 0 ? 1 : 2), so the round's parity names the holder.
+function coin1TokenHTML(side){ const m = matchState; if(!m || m.over || !(m.round >= 1) || side !== (m.round % 2 === 0 ? 'A' : 'B')) return '';
+  const t = escapeAttr(TX('ui.coin1-coin')); return `<span class="coin-token" title="${t}" aria-label="${t}">🪙</span>`; }
 // TOP_ROW_FIT (2026-10-23, package UI4, owner 01:57 #7: "The buttons are all screwed up. If there's no space - they collapse to icons."):
 // the fight's top-right buttons show their words while they fit; when the row would run past the screen (or into the Environment
 // cards beside it) it goes .is-compact: icons only, the same look a phone has (the words stay in each button's title and aria-label).
@@ -42357,7 +42370,7 @@ function renderBoard(opts){
   if(slotView){
     const showTargets = !m.over && !m.resolving && !m.awaitingPass && !(m.coop && gdMyDone(m)); // + a group-dungeon seat that has played (COOP2)
     if(showTargets && m.coop) CoopM.rowLegalSlots(m.coop.T, 0, m.coop.seat).forEach(sl=> legalForViewer.add(sl)); // 2026-10-30 (package COOP3, W10): the front row's slots by MY network (the host's own check)
-    else if(showTargets && m.engine.legalSlots) m.engine.legalSlots(m.players[viewerPid]).forEach(sl=> legalForViewer.add(sl));
+    else if(showTargets && m.engine.legalSlots) m.engine.legalSlots(m.players[viewerPid], m.selectedUid != null ? ((m.players[viewerPid].hand || []).find(h=> h.uid === m.selectedUid) || {}).defId : undefined).forEach(sl=> legalForViewer.add(sl)); // + a held Huge card's room (HUGE1, 2026-12-02)
     [p1Rows, p2Rows].forEach(rows=> [...rows.left, ...rows.center, ...rows.right].forEach(c=>{ if(Number.isInteger(c.slot)) slotRange = Math.max(slotRange, Math.abs(c.slot)); }));
     // 2026-10-10 (user: "The victory mechanic sometimes pushes the cards to the extreme right ... Is there 2 grids?"): the
     // width used to count only the slots shown as "+" targets, which vanish while a round resolves and after the match,
@@ -42372,8 +42385,8 @@ function renderBoard(opts){
   }
   try{ fogCompute(m, p1Rows, p2Rows, defs, slotView); }catch(e){ m._fog = null; } // 2026-10-21 (package FOG): who the player can see (information only)
   function slotRowHTML(pl, rows, dance, scatter, nextDanceStyle){
-    const bySlot = new Map();
-    [...rows.left, ...rows.center, ...rows.right].forEach(c=>{ if(Number.isInteger(c.slot)) bySlot.set(c.slot, c); });
+    const bySlot = new Map(), hugeTail = new Set(); // HUGE1 (2026-12-02): a Huge unit is drawn once, shifted over its two slots; its tail cell is an empty spacer
+    [...rows.left, ...rows.center, ...rows.right].forEach(c=>{ if(!Number.isInteger(c.slot)) return; bySlot.set(c.slot, c); if(c.hugeDir && c.hp > 0) hugeTail.add(c.slot + c.hugeDir); });
     let html = '';
     // Desecrate (2026-10-10): cursed cells show a sigil with their damage per round, occupied or not.
     const curseMap = (()=>{ try{ return m.engine.getCurses ? m.engine.getCurses() : {}; }catch(e){ return {}; } })();
@@ -42384,7 +42397,8 @@ function renderBoard(opts){
       const ex30 = c && !c.gap ? (g30.exalted[pl.id] || 0) : 0, x30 = c && !c.gap && g30.cancelled && eng30Carrier(c, defs); // ENG30: Exalted ground; the cancel on its carriers
       const mark = (cur ? `<span class="curse-mark" title="Cursed ground: ${cur} damage a round to whoever stands here">🜏 ${cur}</span>` : '')
         + (ex30 ? `<span class="exalt-mark" title="${escapeAttr(TX('ui.eng30-exalted-mark', {n: ex30}))}">✨ ${ex30}</span>` : '') + (x30 ? `<span class="eng30-cancel-mark" title="${escapeAttr(TX('ui.eng30-cancel-mark'))}">⊘</span>` : '') + w2HazardMark(hazardMap[pl.id + ':s' + sl]) + eqSlotMarks(pl.id, sl, c); // + traps and burning ground (2026-10-16); + floors, lone and carried equipment, hazard drop targets (EQ, 2026-10-19)
-      if(c){ let h = boardCardHTML(c, defs, {dance, scatter, danceStyle:nextDanceStyle(), pid:pl.id, extraClass: (c.gladiatorLeader ? 'is-gladiator-leader' : '') + (cur ? ' is-cursed' : '')});
+      if(!c && hugeTail.has(sl)){ html += `<div class="board-card empty-slot huge-tail" data-w2cell="${pl.id}:s${sl}" aria-hidden="true">${mark}</div>`; continue; }
+      if(c){ let h = boardCardHTML(c, defs, {dance, scatter, danceStyle:nextDanceStyle(), pid:pl.id, extraClass: (c.gladiatorLeader ? 'is-gladiator-leader' : '') + (cur ? ' is-cursed' : '') + (c.hugeDir && c.hp > 0 ? (c.hugeDir > 0 ? ' is-huge-r' : ' is-huge-l') : '')});
         if(mark){ const k = h.lastIndexOf('</div>'); if(k >= 0) h = h.slice(0, k) + mark + h.slice(k); }
         html += h; continue; }
       // 2026-10-15 (user: "The middle slot should be visible again once you lose all your units."): open/gladiator rows

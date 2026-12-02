@@ -1845,6 +1845,32 @@
    ],
    "source": "Wound text; applyWound, the Cure upkeep (bramblewood-engine.js)"
   },
+  "prepare": {
+   "counters": [
+    {
+     "skill": "pounce",
+     "why": "Prepare only shortens the wait; a unit can still be hit before it is Ready."
+    },
+    {
+     "skill": "ambush",
+     "why": "The prepared unit still has to arrive and stand facing the ambusher."
+    }
+   ],
+   "source": "Prepare text; the prepare action (bramblewood-engine.js)"
+  },
+  "huge": {
+   "counters": [
+    {
+     "skill": "swarm",
+     "why": "Two units facing its two halves both hit it while it swings once."
+    },
+    {
+     "skill": "poison",
+     "why": "One big body: Poison ticks wear it down whatever it blocks."
+    }
+   ],
+   "source": "Huge text; hugeTailOf, combatColumnsOf (bramblewood-engine.js)"
+  },
   "crack": {
    "counters": [
     {

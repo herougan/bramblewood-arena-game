@@ -2224,3 +2224,12 @@ Owner 2026-12-02 21:41 ("do a good chest opening animation. maybe for dungeons r
 | Effect | Status | Where it plays | How | Low |
 |---|---|---|---|---|
 | Dungeon reward chest (`chestOpen`) | ✅ | a daily dungeon floor won (in place of the card reveal, before the results); the group dungeon's run (before its rewards window); the cosmetic pack (before the item's card) | the chest drops with a thud, a shake (High) and dust; wobbles 1 + the top item's tier (Common 1 ... Legendary+ 4), the seam glowing brighter in that rarity's colour each time, three leak beams (High); a crouch, then the lid bursts: a flash, turning conic rays, up to 40 pixel sparks; the loot rises out of the mouth one by one (rarest last, bigger pop), a glint, Collect. One keyframe track per element and property over one timeline (translate / rotate / scale / opacity); a tap or Enter skips (finish), a second tap, Esc, Collect or a 2.6 s dwell closes; the page under it is inert. chestThud, chestRattle, chestBurst, lootPop; rareRise (Epic+), unlockChime (Rare+ items) | 1-2 wobbles, still rays, 6 sparks; reduced motion: opened from the start, the loot fades in (opacity only); Effects None: no chest |
+
+## 2026-12-02 additions (package ENG1202): Prepare, the coin, Huge
+Rules: `bramblewood-engine.js` (the `prepare` action, `coinFirst` / `arriveWithCoin`, `hugeTailOf`); this table only describes.
+
+| Effect | Status | Where it plays | How | Low |
+|---|---|---|---|---|
+| ⬆️ Prepare (`statusFx` prepare) | ✅ | a Prepare unit arrives and a waiting ally loses Wait | `⌛ -N` float on the ally, the Wait ring ticks down (`updateCardWaitDisplay`, waitTick's tone); a log line | as the float |
+| The coin 🪙 (`.coin-token`) | ✅ | on the bramble of the side that strikes first this round (odd rounds the enemy, even rounds you) | one small coin at the tile's corner; its tooltip says its skills go first on ties | static |
+| Huge (`.is-huge-l` / `.is-huge-r`, `.huge-tail`) | ✅ | a Huge unit on an open board | the card shifts half a slot over its tail cell (CSS `translate`, x1.08), the tail cell an empty spacer with no "+" | static |

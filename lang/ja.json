@@ -5224,5 +5224,13 @@
  "Item colours": "アイテムの色",
  "Faction track": "陣営トラック",
  "Your side's next faction card, and the map whose first clear gives it.": "あなたの陣営の次のカードと、初回クリアでそれをくれるマップ。",
- "Faction cards are limited: they can't be fused or melted.": "陣営カードは限定品：合成も溶解もできません。"
+ "Faction cards are limited: they can't be fused or melted.": "陣営カードは限定品：合成も溶解もできません。",
+ "Prepare": "準備",
+ "When played, a random waiting ally loses {n} Wait.": "プレイ時、待機中の味方1体をランダムに選び、待機を{n}減らす。",
+ "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "選ばれるのはまだ待機中の味方だけで、自身は含まない。待機は0未満にならない。",
+ "Huge": "巨体",
+ "Takes 2 slots. One unit: one Health, one turn.": "2マスを占める。1体のユニット：体力1つ、行動1回。",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "隣に空きマスが必要（外側が優先）。どちらの半分に向かう敵もこれを攻撃する。自分のマスに向かう敵を、いなければもう半分の敵を攻撃する。移動されない。",
+ "Coin: this side strikes first this round, and its skills go first on a tie.": "コイン：このラウンドはこちらが先攻。同時ならスキルが先に解決される。",
+ "{att} prepares {name}: Wait -{n}.": "{att}が{name}を準備：待機-{n}。"
 }

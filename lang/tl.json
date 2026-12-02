@@ -5224,5 +5224,13 @@
  "Item colours": "Kulay ng item",
  "Faction track": "Landas ng paksiyon",
  "Your side's next faction card, and the map whose first clear gives it.": "Ang susunod na card ng panig mo, at ang mapang magbibigay nito sa unang clear.",
- "Faction cards are limited: they can't be fused or melted.": "Limitado ang faction card: hindi mai-fuse o matutunaw."
+ "Faction cards are limited: they can't be fused or melted.": "Limitado ang faction card: hindi mai-fuse o matutunaw.",
+ "Prepare": "Ihanda",
+ "When played, a random waiting ally loses {n} Wait.": "Kapag nilaro, isang random na kakampi na naghihintay ay mababawasan ng {n} Hintay.",
+ "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "Kakamping naghihintay pa lang ang pinipili, hindi ang sarili. Hindi bababa sa 0 ang Hintay.",
+ "Huge": "Higante",
+ "Takes 2 slots. One unit: one Health, one turn.": "Sumasakop ng 2 puwesto. Isang unit: isang Buhay, isang turno.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Kailangan ng bakanteng puwesto sa tabi (ang nasa labas muna). Tatamaan ito ng kalabang nakaharap sa alinmang kalahati; tinatamaan nito ang nasa harap ng sariling puwesto, kung wala ay ang sa kabilang kalahati. Hindi ito maililipat.",
+ "Coin: this side strikes first this round, and its skills go first on a tie.": "Barya: unang tumatama ang panig na ito ngayong round, at nauuna ang mga skill nito kapag tabla.",
+ "{att} prepares {name}: Wait -{n}.": "Inihanda ng {att} ang {name}: Hintay -{n}."
 }

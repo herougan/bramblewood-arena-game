@@ -2319,6 +2319,9 @@
      number always wins no matter which card it's anchored to or drifts over. The card that's
      actively lunging into its attack DOES get its own temporary lift — see .is-attacking below. */
   .board-card{position:relative; width:var(--match-card-w); height:var(--match-card-h); flex-shrink:0;}
+  /* 2026-12-02 (ENG1202, HUGE1): a Huge unit sits over its two slots (half a slot toward its tail, the tail cell an empty spacer); COIN1: the coin on the first striker's bramble */
+  .board-card.is-huge-r{translate:calc(50% + var(--gapx, 12px) / 2) 0; scale:1.08; z-index:3;} .board-card.is-huge-l{translate:calc(-50% - var(--gapx, 12px) / 2) 0; scale:1.08; z-index:3;}
+  .coin-token{position:absolute; top:-9px; right:-9px; z-index:7; font-size:18px; line-height:1; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
   /* Open/Gladiator battle modes (2026-10-02): legal empty slots on your own row. */
   .board-card.slot-target{display:flex; align-items:center; justify-content:center; border:2px dashed var(--surface-border); border-radius:12px; background:rgba(255,255,255,.04); cursor:pointer; transition:background .15s, border-color .15s, transform .15s;}
   .board-card.slot-target .slot-target-plus{font-size:26px; font-weight:800; opacity:.55; color:var(--ink);}
