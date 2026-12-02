@@ -10006,8 +10006,9 @@ const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:
 function art19Css(){
   if(document.getElementById('art19Css')) return;
   const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
+  const gr = [...ART19_BF].filter(id=> ART_V['grounds/' + id]).map(id=> `.battlefield.bfg-${id}{--bf-ground:url(${artUrl('grounds/' + id)})}`); // 2026-12-03 (UI1203): top-down close-up grounds (art/grounds/<id>.png), the floor where one exists
   const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(${artUrl('boardframes/' + f)})}`);
-  const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr).join('\n'); document.head.appendChild(s);
+  const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr, gr).join('\n'); document.head.appendChild(s);
 }
 function art19Cls(id, m){
   try{ art19Css(); }catch(e){}
@@ -10016,7 +10017,7 @@ function art19Cls(id, m){
   const n = 1 + (ART19_BF_ALT[id] || 0);
   if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n; // per fight, from the clock: the fight's own random draws stay as they were
   const v = n > 1 && m ? m.bf19v : 1;
-  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + fr;
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] ? ' bfg bfg-' + id : '') + fr; // UI1203: bfg = a top-down ground replaces the angled floor
 }
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();
@@ -10741,7 +10742,7 @@ function abilityBadges(d, bopts){
   if(out.length > maxSlots){
     const pages = []; for(let i = 0; i < out.length; i += maxSlots) pages.push(out.slice(i, i + maxSlots));
     const shown = BADGE_CYCLE_TICK % pages.length;
-    const slots = []; for(let j = 0; j < maxSlots; j++) slots.push(`<span class="abadge badge-cycle"${j === 0 ? ` title="${out.length} skills, cycling"` : ''}>${pages.map((pg, p)=> `<span class="bc-item${p === shown ? ' is-shown' : ''}${pg[j] == null ? ' is-empty' : ''}">${pg[j] == null ? '' : pg[j]}</span>`).join('')}</span>`);
+    const slots = []; for(let j = 0; j < maxSlots; j++) slots.push(`<span class="abadge badge-cycle${pages[shown][j] == null ? ' is-gone' : ''}"${j === 0 ? ` title="${out.length} skills, cycling"` : ''}>${pages.map((pg, p)=> `<span class="bc-item${p === shown ? ' is-shown' : ''}${pg[j] == null ? ' is-empty' : ''}">${pg[j] == null ? '' : pg[j]}</span>`).join('')}</span>`);
     return `<div class="badges badge-slots has-cycle">${slots.join('')}</div>`;
   }
   // 2026-10-15 (user: "Why do those enemy cards have that slim weird & grey rectangle where their ability context icons would be.
@@ -10761,7 +10762,7 @@ function abilityBadges(d, bopts){
 }
 // Badge cycling ticker: every 3 s (ENG26, 2026-11-06: was 2 s, owner "+50%") every cycling slot shows the page of the shared tick.
 var BADGE_CYCLE_TICK = 0;
-bwLoop(()=>{ BADGE_CYCLE_TICK++; document.querySelectorAll('.badge-cycle').forEach(el=>{ const items = el.querySelectorAll(':scope > .bc-item'); if(items.length < 2) return; const k = BADGE_CYCLE_TICK % items.length; items.forEach((it, i)=> it.classList.toggle('is-shown', i === k)); }); }, 3000); // 2026-11-18 (POLL1): no timer while hidden
+bwLoop(()=>{ BADGE_CYCLE_TICK++; document.querySelectorAll('.badge-cycle').forEach(el=>{ const items = el.querySelectorAll(':scope > .bc-item'); if(items.length < 2) return; const k = BADGE_CYCLE_TICK % items.length; items.forEach((it, i)=> it.classList.toggle('is-shown', i === k)); el.classList.toggle('is-gone', items[k].classList.contains('is-empty')); /* 2026-12-03 (UI1203): a short last page drops its empty slots, so the strip (centred on its edge) centres the pips left */ }); }, 3000); // 2026-11-18 (POLL1): no timer while hidden
 function escapeAttr(s){ return (s==null || s===false ? '' : String(s)).replace(/"/g,'&quot;'); } // numbers too (2026-10-11)
 function escapeHtml(s){ return (s==null || s===false ? '' : String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 

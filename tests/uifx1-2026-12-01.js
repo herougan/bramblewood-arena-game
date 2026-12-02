@@ -89,7 +89,7 @@ async function browser(){
         const r = await pg.evaluate(`(async()=>{ if(matchState){ try{ quitMatch && quitMatch(); }catch(e){} matchState = null; } switchTab('play'); const m = CONQUEST_MAPS.find(x=> x.id === '${mapId}'); startConquestMatch('${mapId}', m.nodes.find(n=> n.kind !== 'tutorial').key, {skipEnergyCost: true});
           await new Promise(r=> setTimeout(r, 2600)); const bf = document.getElementById('battlefieldEl'), f = bf && bf.querySelector('.bf-frame');
           return bf ? {cls: bf.className, bg: getComputedStyle(bf).backgroundImage, fd: getComputedStyle(f).display, fs: getComputedStyle(f).borderImageSource} : null; })()`);
-        ok(r && new RegExp('\\bbf19-' + mapId + '(-2)?\\b').test(r.cls) && new RegExp('art/battlefields/' + mapId + '(-2)?\\.png').test(r.bg), `${t} ${mapId}: the battle floor is its ART19 picture (${r && r.cls})`);
+        ok(r && new RegExp('\\bbf19-' + mapId + '(-2)?\\b').test(r.cls) && new RegExp('art/(battlefields/' + mapId + '(-2)?|grounds/' + mapId + ')\\.png').test(r.bg) /* 2026-12-03 (UI1203): a map with a top-down ground stands on art/grounds */, `${t} ${mapId}: the battle floor is its ART19 picture (${r && r.cls})`);
         ok(r && (frame ? r.fd === 'block' && r.fs.includes('boardframes/' + frame + '.png') : r.fd === 'none'), `${t} ${mapId}: the board frame is ${frame || 'off'} (${r && r.fd}, ${r && r.fs})`);
       }
       await ctx.close();
