@@ -1810,11 +1810,9 @@
     },
     "10-2": {
      "fields": [
-      "tide",
       "mirage"
      ],
      "rules": {
-      "tide": true,
       "mirage": true,
       "misty": false,
       "dark": false,
@@ -1893,11 +1891,9 @@
     },
     "10-7": {
      "fields": [
-      "tide",
       "thunderstorm"
      ],
      "rules": {
-      "tide": true,
       "thunderstorm": 1,
       "misty": false,
       "dark": false,

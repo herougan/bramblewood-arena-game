@@ -32,7 +32,8 @@ for (const r of rows) {
   kept++;
   ok(Math.abs(r.after200 - r.target) + 2 <= Math.abs(r.before200 - r.target), `${r.code}: 2+ points nearer the target (${r.before200} -> ${r.after200}, target ${r.target})`);
   ok(/2026-11-06 \(BAL20\)/.test(l), r.code + ': dated BAL20 comment');
-  ok(!/enemyLevel:/.test(l), r.code + ': no Enemy level override (the schedule, BAL2-1)');
+  // 2026-12-02 (ROAD1202, owner ROADFIX8-2 a "Lower those fights' level"): Savanna fights the deck alone could not fix fight under the schedule
+  ok(!/enemyLevel:/.test(l) || /ROADFIX8-2 a: a lower fight level/.test(l), r.code + ': no Enemy level override (the schedule, BAL2-1), or a ROADFIX8-2 a lower level');
   const MAP = f.m.id, mapNo = G.mapNumberOf(MAP), kind = f.n.kind || 'skirmish', was = r.was.deck, d = now.deck;
   const list = LP.fightPool(pools, MAP, f.m.sub ? f.m.parent : null) || new Set();
   Object.keys(d).filter(id => !was[id]).forEach(id => {

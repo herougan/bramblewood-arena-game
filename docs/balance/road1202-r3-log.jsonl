@@ -1,0 +1,40 @@
+{"map":"mpd","key":"18-A-2","code":"20-2","target":85.7,"before":96,"tuneBase":98.3,"tune":98.3,"tried":4,"what":[],"ms":13891}
+{"map":"mu","key":"7-6","code":"9-6","target":40,"before":27.8,"tuneBase":25,"tune":25,"tried":19,"what":[],"ms":45192}
+{"map":"ml","key":"15-3","code":"3-3","target":78,"before":92.5,"tuneBase":95,"tune":95,"tried":9,"what":[],"ms":14575}
+{"map":"mf","key":"1-4","code":"1-4","target":80,"before":94.8,"tuneBase":88.3,"tune":88.3,"tried":8,"what":[],"ms":7934}
+{"map":"mf","key":"1-5","code":"1-5","target":40,"before":54.8,"tuneBase":51.7,"tune":51.7,"tried":6,"what":[],"ms":5573}
+{"map":"mb","key":"2-2","code":"4-2","target":80,"before":67.3,"tuneBase":76.7,"tune":81.7,"tried":15,"what":["oystercatcher -> tide-pool-crab"],"after":75.8,"kept":true,"ms":59576}
+{"map":"m2","key":"4-5","code":"14-5","target":40,"before":54,"tuneBase":45,"tune":45,"tried":10,"what":[],"ms":9928}
+{"map":"my","key":"14-A-2","code":"18-2","target":80,"before":94.5,"tuneBase":91.7,"tune":91.7,"tried":5,"what":[],"ms":12404}
+{"map":"m7","key":"10-9","code":"15-9","target":40,"before":22,"tuneBase":18.3,"tune":33.3,"tried":13,"what":["fight level 4 -> 3 (schedule 4)"],"after":27,"kept":true,"ms":28881}
+{"map":"m8","key":"6-7","code":"8-7","target":60,"before":43.3,"tuneBase":41.7,"tune":60,"tried":10,"what":["lamprey -> barrow-leech-bat"],"after":56.3,"kept":true,"ms":25886}
+{"map":"mg","key":"mg-c1","code":"4-A-5","target":60,"before":40.3,"tuneBase":45,"tune":48.3,"tried":9,"what":["fight level 2 -> 1 (schedule 2)"],"after":42,"kept":false,"ms":30991}
+{"map":"mp","key":"2-A-6","code":"6-6","target":60,"before":81.8,"tuneBase":90,"tune":80,"tried":21,"what":["beaver-builder -> beaver-lumberjack"],"after":81.3,"kept":false,"ms":45923}
+{"map":"mw","key":"5-6","code":"7-6","target":60,"before":80,"tuneBase":80,"tune":66.7,"tried":25,"what":["muskrat-reedgatherer -> swamp-alligator","marsh-mallow-hare -> mudpuppy"],"after":84.8,"kept":false,"ms":52107}
+{"map":"mq","key":"1-A-1","code":"2-1","target":90,"before":67.8,"tuneBase":71.7,"tune":85,"tried":21,"what":["buck-brawler -> land-tiller"],"after":76.8,"kept":true,"ms":38417}
+{"map":"m5","key":"14-7","code":"17-7","target":60,"before":38.8,"tuneBase":30,"tune":40,"tried":30,"what":["river-mink -> marula-monkey","crocodile-ambusher -> stoat-cutthroat"],"after":32,"kept":false,"ms":45780}
+{"map":"mpd","key":"18-A-7","code":"20-7","target":64.3,"before":87.8,"tuneBase":95,"tune":71.7,"tried":24,"what":["dromedary -> dune-packrat","antlion-pit -> fennec-fox"],"after":64.5,"kept":true,"ms":57090}
+{"map":"mh","key":"12-4","code":"10-4","target":72,"before":46.8,"tuneBase":53.3,"tune":53.3,"tried":14,"what":[],"ms":18143}
+{"map":"mc","key":"3-5","code":"5-5","target":66,"before":44.5,"tuneBase":35,"tune":43.3,"tried":29,"what":["beachcomber-sanderling -> cormorant"],"after":38.3,"kept":false,"ms":81446}
+{"map":"mpd","key":"18-A-5","code":"20-5","target":72.9,"before":98.5,"tuneBase":96.7,"tune":91.7,"tried":23,"what":["caustic-scorpion -> fennec-fox"],"after":96,"kept":true,"ms":67916}
+{"map":"ms","key":"5-A-1","code":"7-A-1","target":90,"before":68.5,"tuneBase":65,"tune":71.7,"tried":16,"what":["crocodile-ambusher -> newt-doctor"],"after":81,"kept":true,"ms":36968}
+{"map":"ml","key":"15-7","code":"3-7","target":40,"before":61.8,"tuneBase":61.7,"tune":61.7,"tried":9,"what":[],"ms":13333}
+{"map":"mh","key":"12-5","code":"10-5","target":66,"before":37.3,"tuneBase":56.7,"tune":56.7,"tried":10,"what":[],"ms":16068}
+{"map":"m8","key":"6-4","code":"8-4","target":75,"before":43.8,"tuneBase":36.7,"tune":45,"tried":15,"what":["crocodile-ambusher -> swamp-alligator"],"after":41.3,"kept":false,"ms":35127}
+{"map":"mc","key":"3-7","code":"5-7","target":40,"before":16.3,"tuneBase":15,"tune":21.7,"tried":24,"what":["cormorant -> shell-drop-gull"],"after":17.3,"kept":false,"ms":66107}
+{"map":"mq","key":"1-A-3","code":"2-3","target":70,"before":30.5,"tuneBase":28.3,"tune":43.3,"tried":26,"what":["dormouse -> buck-brawler","bee-forager -> buck-brawler"],"after":30.8,"kept":false,"ms":41046}
+{"map":"mh","key":"12-1","code":"10-1","target":90,"before":50,"tuneBase":61.7,"tune":61.7,"tried":7,"what":[],"ms":9655}
+{"map":"m5","key":"14-2","code":"17-2","target":85,"before":59.5,"tuneBase":50,"tune":75,"tried":15,"what":["balloon-archer -> marula-monkey"],"after":70,"kept":true,"ms":23252}
+{"map":"mr","key":"13-6","code":"11-6","target":65,"before":92.8,"tuneBase":86.7,"tune":86.7,"tried":10,"what":[],"ms":43736}
+{"map":"m5","key":"14-1","code":"17-1","target":90,"before":60.3,"tuneBase":53.3,"tune":68.3,"tried":29,"what":["balloon-archer -> river-mink","howdah-archers -> siege-rhino"],"after":59.3,"kept":false,"ms":37943}
+{"map":"m5","key":"14-4","code":"17-4","target":75,"before":42.8,"tuneBase":48.3,"tune":48.3,"tried":13,"what":[],"ms":16015}
+{"map":"m5","key":"14-5","code":"17-5","target":70,"before":37.8,"tuneBase":38.3,"tune":38.3,"tried":15,"what":[],"ms":15049}
+{"map":"m5","key":"14-8","code":"17-8","target":40,"before":7,"tuneBase":3.3,"tune":10,"tried":23,"what":["crocodile-ambusher -> marula-elephant"],"after":6,"kept":false,"ms":31042}
+{"map":"m5","key":"14-3","code":"17-3","target":80,"before":45.8,"tuneBase":31.7,"tune":48.3,"tried":34,"what":["howdah-archers -> river-mink"],"after":40.3,"kept":false,"ms":53746}
+{"map":"ml","key":"15-6","code":"3-6","target":60,"before":97,"tuneBase":90,"tune":80,"tried":16,"what":["elderhorn-monarch -> fox-warchief"],"after":84,"kept":true,"ms":29320}
+{"map":"md","key":"18-7","code":"19-7","target":40,"before":80.8,"tuneBase":76.7,"tune":48.3,"tried":13,"what":["badger-lumberjack -> balloon-archer"],"after":55.8,"kept":true,"ms":81839}
+{"map":"m7","key":"10-7","code":"15-7","target":64.3,"before":22,"tuneBase":21.7,"tune":36.7,"tried":10,"what":["field tide off (thunderstorm+tide -> thunderstorm)"],"after":40.3,"kept":true,"ms":20735}
+{"map":"mg","key":"2-B-4","code":"4-A-4","target":67.5,"before":25,"tuneBase":25,"tune":30,"tried":15,"what":["open-ocean-hermit-crab -> gull-thief"],"after":27,"kept":true,"ms":31042}
+{"map":"m7","key":"10-1","code":"15-1","target":90,"before":44,"tuneBase":38.3,"tune":58.3,"tried":18,"what":["moon-jelly -> dolphin-knight"],"after":58,"kept":true,"ms":22828}
+{"map":"m7","key":"10-3","code":"15-3","target":81.4,"before":33.8,"tuneBase":21.7,"tune":40,"tried":22,"what":["giant-clam -> moon-jelly","moon-jelly -> giant-clam","fight level 3 -> 1 (schedule 3)"],"after":30.8,"kept":false,"ms":38479}
+{"map":"m7","key":"10-2","code":"15-2","target":85.7,"before":16.5,"tuneBase":10,"tune":41.7,"tried":28,"what":["riptide-eel -> tidefolk-harpooner","field tide off (mirage+tide -> mirage)"],"after":43.3,"kept":true,"ms":65990}
