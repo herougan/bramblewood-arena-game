@@ -1,0 +1,177 @@
+{
+ "swaps": {
+  "changes": [
+   "2026-12-02 NEWCARDS4 m3 (Map 29) cards: stalactite-golem -> woodpecker-finch (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 NEWCARDS4 m9 (Map 30) cards: smoke-raccoon -> lava-lizard (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 NEWCARDS4 m9 (Map 30) cards: malachite-golem -> land-iguana (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 NEWCARDS4 m9 (Map 30) cards: ember-revenant -> kamchatka-bear (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 NEWCARDS4 me (Map 31) cards: monitor-rambler -> nene-goose (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 NEWCARDS4 m11 (Map 32) special: sulfur-vent-crab -> fire-chaser-beetle (biome fit; docs/design/bioaudit1-2026-12-02.md)"
+  ],
+  "tabMoves": [
+   "'m9:19-A-3': smoke-raccoon -> lava-lizard"
+  ],
+  "decks": [
+   {
+    "node": "m3:19-1",
+    "out": "stalactite-golem x1",
+    "to": {
+     "woodpecker-finch": 1
+    }
+   },
+   {
+    "node": "m3:19-2",
+    "out": "stalactite-golem x4",
+    "to": {
+     "woodpecker-finch": 4
+    }
+   },
+   {
+    "node": "m3:19-3",
+    "out": "stalactite-golem x2",
+    "to": {
+     "woodpecker-finch": 2
+    }
+   },
+   {
+    "node": "m3:19-6",
+    "out": "stalactite-golem x4",
+    "to": {
+     "woodpecker-finch": 4
+    }
+   },
+   {
+    "node": "m3:m3-c1",
+    "out": "stalactite-golem x2",
+    "to": {
+     "woodpecker-finch": 2
+    }
+   },
+   {
+    "node": "m9:19-A-1",
+    "out": "malachite-golem x3",
+    "to": {
+     "land-iguana": 3
+    }
+   },
+   {
+    "node": "m9:19-A-2",
+    "out": "malachite-golem x3",
+    "to": {
+     "stalactite-golem": 3
+    }
+   },
+   {
+    "node": "m9:19-A-3",
+    "out": "smoke-raccoon x4",
+    "to": {
+     "lava-lizard": 4
+    }
+   },
+   {
+    "node": "m9:19-A-4",
+    "out": "smoke-raccoon x2",
+    "to": {
+     "lava-lizard": 2
+    }
+   },
+   {
+    "node": "m9:19-A-5",
+    "out": "malachite-golem x2",
+    "to": {
+     "stalactite-golem": 2
+    }
+   },
+   {
+    "node": "m9:19-A-6",
+    "out": "smoke-raccoon x4",
+    "to": {
+     "lava-lizard": 4
+    }
+   },
+   {
+    "node": "m9:19-A-7",
+    "out": "malachite-golem x3",
+    "to": {
+     "stalactite-golem": 2,
+     "stoat-cutthroat": 1
+    }
+   },
+   {
+    "node": "m9:19-A-8",
+    "out": "smoke-raccoon x4",
+    "to": {
+     "lava-lizard": 4
+    }
+   },
+   {
+    "node": "m9:19-A-8",
+    "out": "malachite-golem x3",
+    "to": {
+     "cinder-hornet": 3
+    }
+   },
+   {
+    "node": "m9:19-A-9",
+    "out": "smoke-raccoon x2",
+    "to": {
+     "lava-lizard": 2
+    }
+   },
+   {
+    "node": "m9:19-A-9",
+    "out": "malachite-golem x3",
+    "to": {
+     "stalactite-golem": 3
+    }
+   },
+   {
+    "node": "m9:19-A-10",
+    "out": "smoke-raccoon x3",
+    "to": {
+     "lava-lizard": 3
+    }
+   },
+   {
+    "node": "m9:19-A-10",
+    "out": "ember-revenant x1",
+    "to": {
+     "kamchatka-bear": 1
+    },
+    "showcase": true
+   }
+  ],
+  "orphans": [
+   "malachite-golem",
+   "ember-revenant",
+   "sulfur-vent-crab"
+  ],
+  "log": [
+   "PRO m3 19-BPRO-2: stalactite-golem -> woodpecker-finch",
+   "PRO m3 19-BPRO-3: stalactite-golem -> woodpecker-finch",
+   "PRO m3 19-WPRO-1: stalactite-golem -> woodpecker-finch",
+   "PRO m3 19-WPRO-2: stalactite-golem -> woodpecker-finch",
+   "PRO m9 19-A-PRO-2: smoke-raccoon -> lava-lizard",
+   "PRO m9 19-A-BPRO-1: smoke-raccoon -> lava-lizard",
+   "PRO m9 19-A-BPRO-1: malachite-golem -> land-iguana",
+   "PRO m9 19-A-BPRO-2: malachite-golem -> land-iguana",
+   "PRO m9 19-A-WPRO-1: smoke-raccoon -> lava-lizard",
+   "PRO m9 19-A-WPRO-1: malachite-golem -> land-iguana",
+   "PRO m9 19-A-WPRO-2: smoke-raccoon -> lava-lizard"
+  ]
+ },
+ "flags": {
+  "orphans": [
+   "malachite-golem: {\"kind\":\"map\",\"id\":\"m9\",\"node\":\"19-A-1\"} -> out of play",
+   "ember-revenant: {\"kind\":\"map\",\"id\":\"m9\",\"node\":\"19-A-10\"} -> out of play",
+   "sulfur-vent-crab: {\"kind\":\"map\",\"id\":\"m11\",\"node\":\"20-7\"} -> out of play"
+  ],
+  "cleared": [
+   "mother-carrier",
+   "crimson-wing-drumcaller"
+  ],
+  "set": [
+   "monitor-rambler"
+  ]
+ }
+}

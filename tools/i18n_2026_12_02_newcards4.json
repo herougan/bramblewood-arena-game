@@ -1,0 +1,96 @@
+{
+ "cards": {
+  "Woodpecker Finch": ["Géospize pic", "Spechtfink", "Pinzón carpintero", "Fringuello picchio", "Tentilhão-pica-pau", "Pinsong Karpintero", "மரங்கொத்தி பிஞ்ச்", "Finch Pelatuk", "啄木雀", "啄木雀", "キツツキフィンチ", "딱따구리핀치"],
+  "Lava Lizard": ["Lézard de lave", "Lavaeidechse", "Lagartija de lava", "Lucertola di lava", "Lagartixa-de-lava", "Butiki ng Lava", "எரிமலைப் பல்லி", "Kadal Lava", "熔岩蜥蜴", "熔岩蜥蜴", "ラバリザード", "용암도마뱀"],
+  "Land Iguana": ["Iguane terrestre", "Landleguan", "Iguana terrestre", "Iguana terrestre", "Iguana-terrestre", "Iguana sa Lupa", "தரை இகுவானா", "Iguana Darat", "陆鬣蜥", "陸鬣蜥", "リクイグアナ", "육지이구아나"],
+  "Kamchatka Bear": ["Ours du Kamtchatka", "Kamtschatkabär", "Oso de Kamchatka", "Orso della Kamchatka", "Urso-de-Kamchatka", "Oso ng Kamchatka", "கம்சட்கா கரடி", "Beruang Kamchatka", "堪察加棕熊", "堪察加棕熊", "カムチャッカヒグマ", "캄차카불곰"],
+  "Nene Goose": ["Bernache néné", "Hawaiigans", "Ganso nene", "Oca nene", "Ganso-nenê", "Gansang Nene", "நெனே வாத்து", "Angsa Nene", "夏威夷雁", "夏威夷雁", "ネーネー", "네네거위"],
+  "Fire-chaser Beetle": ["Bupreste des feux", "Brandkäfer", "Escarabajo cazafuegos", "Coleottero cacciafuoco", "Besouro caça-fogo", "Salagubang na Hanap-Apoy", "தீத்துரத்தி வண்டு", "Kumbang Pemburu Api", "追火吉丁", "追火吉丁", "火追いタマムシ", "불쫓는 비단벌레"]
+ },
+ "flavor": {
+  "It trims its own spine and goes fishing in the cracks. Nobody taught it.": {
+   "fr": "Il taille sa propre épine et pêche dans les fissures. Personne ne lui a appris.",
+   "de": "Es stutzt seinen eigenen Dorn und angelt in den Spalten. Niemand hat es ihm beigebracht.",
+   "es": "Recorta su propia espina y pesca en las grietas. Nadie se lo enseñó.",
+   "it": "Pota la sua spina e pesca nelle crepe. Nessuno glielo ha insegnato.",
+   "pt": "Apara o seu próprio espinho e pesca nas fendas. Ninguém lho ensinou.",
+   "tl": "Pinuputol nito ang sariling tinik at namimingwit sa mga lamat. Walang nagturo rito.",
+   "ta": "தன் முள்ளைத் தானே செதுக்கி, பிளவுகளில் மீன்பிடிக்கிறது. யாரும் கற்றுத்தரவில்லை.",
+   "id": "Ia memangkas durinya sendiri dan memancing di celah-celah. Tak ada yang mengajarinya.",
+   "zh-Hans": "它自己削尖仙人掌刺，到石缝里钓虫。没人教过它。",
+   "zh-Hant": "它自己削尖仙人掌刺，到石縫裡釣蟲。沒人教過它。",
+   "ja": "自分でトゲを削り、岩の割れ目で釣りをする。誰にも教わっていない。",
+   "ko": "스스로 가시를 다듬어 바위틈에서 낚시를 한다. 아무도 가르쳐 주지 않았다."
+  },
+  "Territory is a patch of warm rock and the will to do press-ups on it.": {
+   "fr": "Un territoire, c'est un bout de roche chaude et l'envie d'y faire des pompes.",
+   "de": "Ein Revier ist ein Fleck warmer Fels und der Wille, darauf Liegestütze zu machen.",
+   "es": "Un territorio es un trozo de roca caliente y las ganas de hacer flexiones encima.",
+   "it": "Un territorio è un lembo di roccia calda e la voglia di fare flessioni.",
+   "pt": "Território é um bocado de rocha quente e a vontade de fazer flexões em cima.",
+   "tl": "Ang teritoryo ay isang piraso ng mainit na bato at ang gana na mag-push-up doon.",
+   "ta": "எல்லை என்பது சூடான பாறைத் துண்டும், அதன்மீது தண்டால் எடுக்கும் மனமும்.",
+   "id": "Wilayah adalah sepetak batu hangat dan tekad untuk push-up di atasnya.",
+   "zh-Hans": "地盘，就是一块暖岩，加上在上面做俯卧撑的决心。",
+   "zh-Hant": "地盤，就是一塊暖岩，加上在上面做伏地挺身的決心。",
+   "ja": "縄張りとは、温かい岩ひとつと、その上で腕立て伏せをする意志だ。",
+   "ko": "영역이란 따뜻한 바위 한 조각과 그 위에서 팔굽혀펴기를 할 의지다."
+  },
+  "It eats cactus whole, spines and all, and has been doing it since before the lava cooled.": {
+   "fr": "Il mange le cactus entier, épines comprises, et ce depuis avant le refroidissement de la lave.",
+   "de": "Es frisst Kakteen im Ganzen, samt Stacheln, und das schon, bevor die Lava erkaltete.",
+   "es": "Se come el cactus entero, con espinas y todo, y lo hace desde antes de que la lava se enfriara.",
+   "it": "Mangia il cactus intero, spine comprese, e lo fa da prima che la lava si raffreddasse.",
+   "pt": "Come o cato inteiro, espinhos e tudo, e já o faz desde antes de a lava arrefecer.",
+   "tl": "Nilalamon nito ang buong kaktus, pati tinik, at ginagawa na iyon bago pa lumamig ang lava.",
+   "ta": "முட்களோடு முழுக் கள்ளியையும் தின்னும்; எரிமலைக்குழம்பு ஆறுவதற்கு முன்பிருந்தே.",
+   "id": "Ia memakan kaktus bulat-bulat, duri dan semuanya, sejak sebelum lava mendingin.",
+   "zh-Hans": "它整株吞下仙人掌，连刺一起，早在熔岩冷却之前就这样了。",
+   "zh-Hant": "它整株吞下仙人掌，連刺一起，早在熔岩冷卻之前就這樣了。",
+   "ja": "サボテンをトゲごと丸呑みにする。溶岩が冷える前からずっとそうだ。",
+   "ko": "가시째 선인장을 통으로 먹는다. 용암이 식기 전부터 그랬다."
+  },
+  "Where the river runs hot and the salmon run thick, the bears do not hurry.": {
+   "fr": "Là où la rivière est chaude et les saumons nombreux, les ours ne se pressent pas.",
+   "de": "Wo der Fluss heiß fließt und die Lachse dicht ziehen, haben die Bären keine Eile.",
+   "es": "Donde el río corre caliente y los salmones abundan, los osos no tienen prisa.",
+   "it": "Dove il fiume scorre caldo e i salmoni abbondano, gli orsi non hanno fretta.",
+   "pt": "Onde o rio corre quente e o salmão abunda, os ursos não têm pressa.",
+   "tl": "Kung saan mainit ang ilog at siksik ang salmon, hindi nagmamadali ang mga oso.",
+   "ta": "ஆறு சூடாக ஓடி, சால்மன் மீன் அடர்ந்து வரும் இடத்தில் கரடிகள் அவசரப்படுவதில்லை.",
+   "id": "Di tempat sungai mengalir hangat dan salmon berlimpah, beruang tidak terburu-buru.",
+   "zh-Hans": "河水温热、鲑鱼成群的地方，熊从不着急。",
+   "zh-Hant": "河水溫熱、鮭魚成群的地方，熊從不著急。",
+   "ja": "川が熱く、鮭が群れる場所で、熊は急がない。",
+   "ko": "강이 뜨겁고 연어가 가득한 곳에서 곰은 서두르지 않는다."
+  },
+  "It learned to walk on the lava so its goslings would not have to fly over it.": {
+   "fr": "Il a appris à marcher sur la lave pour que ses oisons n'aient pas à la survoler.",
+   "de": "Es lernte, über die Lava zu gehen, damit seine Küken nicht darüber fliegen müssen.",
+   "es": "Aprendió a caminar sobre la lava para que sus polluelos no tuvieran que sobrevolarla.",
+   "it": "Ha imparato a camminare sulla lava perché i suoi pulcini non dovessero volarci sopra.",
+   "pt": "Aprendeu a andar sobre a lava para que os seus gansinhos não tivessem de a sobrevoar.",
+   "tl": "Natuto itong maglakad sa lava para hindi na lumipad sa ibabaw nito ang mga goslings nito.",
+   "ta": "குஞ்சுகள் அதன்மேல் பறக்க வேண்டாம் என்பதற்காக எரிமலைக்குழம்பின்மேல் நடக்கக் கற்றது.",
+   "id": "Ia belajar berjalan di atas lava agar anak-anaknya tak perlu terbang melintasinya.",
+   "zh-Hans": "它学会了在熔岩上行走，好让雏鹅不必飞越过去。",
+   "zh-Hant": "它學會了在熔岩上行走，好讓雛鵝不必飛越過去。",
+   "ja": "ひなが溶岩の上を飛ばなくていいように、溶岩の上を歩くことを覚えた。",
+   "ko": "새끼들이 용암 위를 날지 않아도 되도록 용암 위를 걷는 법을 익혔다."
+  },
+  "It smells smoke from forty kilometres away and goes toward it, as everything else runs.": {
+   "fr": "Il sent la fumée à quarante kilomètres et s'en approche, quand tout le reste fuit.",
+   "de": "Es riecht Rauch auf vierzig Kilometer und fliegt darauf zu, während alles andere flieht.",
+   "es": "Huele el humo a cuarenta kilómetros y va hacia él, mientras todo lo demás huye.",
+   "it": "Sente il fumo a quaranta chilometri e vi va incontro, mentre tutto il resto fugge.",
+   "pt": "Cheira o fumo a quarenta quilómetros e vai na sua direção, enquanto tudo o resto foge.",
+   "tl": "Naaamoy nito ang usok mula apatnapung kilometro at lumalapit dito, habang tumatakbo palayo ang lahat.",
+   "ta": "நாற்பது கிலோமீட்டர் தொலைவிலிருந்தே புகையை முகர்ந்து அதை நோக்கிச் செல்லும்; மற்றவை ஓடும்போது.",
+   "id": "Ia mencium asap dari empat puluh kilometer dan terbang ke arahnya, saat semua yang lain lari.",
+   "zh-Hans": "它在四十公里外就能闻到烟味，并朝它飞去，而其他生灵都在逃命。",
+   "zh-Hant": "它在四十公里外就能聞到煙味，並朝它飛去，而其他生靈都在逃命。",
+   "ja": "四十キロ先から煙のにおいを嗅ぎつけ、他のみんなが逃げる中、そこへ向かう。",
+   "ko": "사십 킬로미터 밖의 연기 냄새를 맡고, 다들 도망칠 때 그쪽으로 향한다."
+  }
+ }
+}

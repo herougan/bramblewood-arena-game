@@ -23,13 +23,13 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'); process.chdir(ROOT);
-const CMD = process.argv[2], APPLY = process.argv.includes('--apply'), STAMP = '2026-12-02 (BIOAUDIT1)';
+const CMD = process.argv[2], APPLY = process.argv.includes('--apply'), STAMP = process.env.PKG_STAMP || '2026-12-02 (BIOAUDIT1)'; // 2026-12-02 (NEWCARDS4): PKG_STAMP + BA_JSON + BA_REC let the same steps apply NEWCARDS4's swaps
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const CARDS_F = 'canonical/cards.json', POOLS_F = 'canonical/map-pools.json', PICKS_F = 'canonical/map-picks.json', APP_F = 'arena_app.js', EX_F = 'canonical/pack-extras.json', PRO_F = 'canonical/pro-skirmishes.json';
 const OUT = path.join(ROOT, 'docs', 'balance', 'bioaudit1'); fs.mkdirSync(OUT, { recursive: true });
-const REC_F = path.join(OUT, 'apply-2026-12-02.json'), rec = fs.existsSync(REC_F) ? JSON.parse(fs.readFileSync(REC_F, 'utf8')) : {};
+const REC_F = path.join(OUT, process.env.BA_REC || 'apply-2026-12-02.json'), rec = fs.existsSync(REC_F) ? JSON.parse(fs.readFileSync(REC_F, 'utf8')) : {};
 const writeRec = () => fs.writeFileSync(REC_F, JSON.stringify(rec, null, 1) + '\n');
-const BA = J('docs/design/bioaudit1-2026-12-02.json');
+const BA = J(process.env.BA_JSON || 'docs/design/bioaudit1-2026-12-02.json'); (BA.swaps || []).forEach(s => { s.why = s.why || s.whyOut; if (s.mapId) s.map = s.mapId; });
 const idsJ = a => '[' + a.map(x => JSON.stringify(x)).join(', ') + ']';
 // tools/cardmap1_apply_2026_12_01.js's writers (the files' own layouts)
 function writePools(d) {
@@ -69,7 +69,7 @@ if (CMD === 'swaps') {
     Object.keys(e.submaps || {}).forEach(k => { if (e.submaps[k].includes(s.out)) { e.submaps[k] = swapIn(e.submaps[k], s.out, s.in); tiers.push(k); } });
     if (!tiers.length) { log.push(`${s.map}: ${s.out} is on none of its lists`); return; }
     s._tiers = tiers;
-    changes.push(`${STAMP.slice(0, 10)} BIOAUDIT1 ${s.map} (Map ${no}) ${tiers.join('/')}: ${s.out} -> ${s.in} (biome fit; docs/design/bioaudit1-2026-12-02.md)`);
+    changes.push(`${STAMP.slice(0, 10)} ${STAMP.slice(12, -1)} ${s.map} (Map ${no}) ${tiers.join('/')}: ${s.out} -> ${s.in} (biome fit; docs/design/bioaudit1-2026-12-02.md)`);
     Object.entries(picks.maps).forEach(([loc, pk]) => { if (loc === s.map || (e.submaps || {})[loc]) { pk.yes = swapIn(pk.yes || [], s.out, s.in); pk.no = (pk.no || []).filter(x => x !== s.in); } });
     const so = o.source || {}, sn0 = JSON.stringify(n.source || null);
     if (so.kind === 'map' && so.node && (so.id === s.map || (e.submaps || {})[so.id])) { // the node reward goes to the incoming card

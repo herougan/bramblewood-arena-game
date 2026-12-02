@@ -71134,8 +71134,8 @@
       "horned-lizard": 4,
       "pinecone-sapper": 4,
       "quillback-elder": 4,
-      "stalactite-golem": 1,
-      "honey-badger-fury": 3
+      "honey-badger-fury": 3,
+      "woodpecker-finch": 1
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map19-m3-2026-11-11.json",
@@ -71154,7 +71154,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 66% -> 45.5%, Map reference 82.5% -> 77.5% (validation seeds); obsidian-scorpion x3 -> honey-badger-fury (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 66% -> 45.5%, Map reference 82.5% -> 77.5% (validation seeds); obsidian-scorpion x3 -> honey-badger-fury (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
+     "bioaudit1": "2026-12-02 (NEWCARDS4): stalactite-golem -> woodpecker-finch (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "19-BPRO-3",
@@ -71172,9 +71173,9 @@
       "glacier-yak": 4,
       "horned-lizard": 4,
       "polar-bear": 2,
-      "stalactite-golem": 4,
       "walrus-icebreaker": 2,
-      "armadillo-guard": 4
+      "armadillo-guard": 4,
+      "woodpecker-finch": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/bpro/bench-deck-map19-m3-2026-11-11.json",
@@ -71193,7 +71194,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 47.5% -> 35.5%, Map reference 95% -> 90% (validation seeds); pinecone-sapper x4 -> armadillo-guard (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 47.5% -> 35.5%, Map reference 95% -> 90% (validation seeds); pinecone-sapper x4 -> armadillo-guard (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
+     "bioaudit1": "2026-12-02 (NEWCARDS4): stalactite-golem -> woodpecker-finch (biome swap), copy for copy; not re-searched"
     }
    ],
    "replaced": [
@@ -72961,7 +72963,7 @@
       "glacier-yak": 4,
       "honey-badger-fury": 4,
       "smoke-raccoon": 4,
-      "stalactite-golem": 4
+      "woodpecker-finch": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/wpro/wpro-map19-m3-2026-11-11.json",
@@ -72979,7 +72981,8 @@
       "generated": "2026-11-12T14:06:37.173Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (NEWCARDS4): stalactite-golem -> woodpecker-finch (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "19-WPRO-2",
@@ -72996,7 +72999,7 @@
       "elderhorn-monarch": 4,
       "glacier-yak": 4,
       "quillback-elder": 4,
-      "stalactite-golem": 4
+      "woodpecker-finch": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/wpro/wpro-map19-m3-2026-11-11.json",
@@ -73014,7 +73017,8 @@
       "generated": "2026-11-12T14:06:37.173Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (NEWCARDS4): stalactite-golem -> woodpecker-finch (biome swap), copy for copy; not re-searched"
     }
    ]
   },
@@ -73103,10 +73107,10 @@
      "deck": {
       "cinder-gecko": 4,
       "cinder-hornet": 4,
-      "smoke-raccoon": 4,
       "stoat-cutthroat": 2,
       "pumice-beetle": 4,
-      "leafy-sea-dragon": 2
+      "leafy-sea-dragon": 2,
+      "lava-lizard": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map19-m9-2026-11-11.json",
@@ -73126,7 +73130,8 @@
      "h2h": null,
      "later": [],
      "bal9": "2026-11-02 (BAL9, JJ24): cut cards swapped for cards of the map's list (grave-grin-hyena x4); not re-searched",
-     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched"
+     "maporder1d": "2026-12-01 (MAPORDER1-D): tide-spirit -> leafy-sea-dragon (SKILLVAR1-3 a), copy for copy; not re-searched",
+     "bioaudit1": "2026-12-02 (NEWCARDS4): smoke-raccoon -> lava-lizard (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "19-A-PRO-3",
@@ -73178,15 +73183,15 @@
      ],
      "level": 1,
      "leaders": [
-      "malachite-golem"
+      "land-iguana"
      ],
      "deck": {
       "booming-bittern": 4,
       "obsidian-scorpion": 1,
-      "smoke-raccoon": 4,
       "star-nosed-mole": 4,
-      "malachite-golem": 3,
-      "grindstone-boar": 4
+      "grindstone-boar": 4,
+      "lava-lizard": 4,
+      "land-iguana": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/bpro/bench-deck-map19-m9-2026-11-11.json",
@@ -73205,7 +73210,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 92.5% -> 27.5%, Map reference 7.5% -> 75% (validation seeds); cinder-gecko x4 -> granite-ox-golem; pumice-beetle -2 -> grindstone-boar; obsidian-scorpion -2 -> grindstone-boar (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 92.5% -> 27.5%, Map reference 7.5% -> 75% (validation seeds); cinder-gecko x4 -> granite-ox-golem; pumice-beetle -2 -> grindstone-boar; obsidian-scorpion -2 -> grindstone-boar (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
+     "bioaudit1": "2026-12-02 (NEWCARDS4): malachite-golem -> land-iguana (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "19-A-BPRO-2",
@@ -73216,15 +73222,15 @@
      ],
      "level": 1,
      "leaders": [
-      "malachite-golem"
+      "land-iguana"
      ],
      "deck": {
       "cinder-gecko": 4,
       "cinder-hornet": 4,
       "obsidian-scorpion": 2,
       "stoat-cutthroat": 3,
-      "malachite-golem": 3,
-      "magma-titan": 4
+      "magma-titan": 4,
+      "land-iguana": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/bpro/bench-deck-map19-m9-2026-11-11.json",
@@ -73243,7 +73249,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 80.5% -> 24%, Map reference 27.5% -> 75% (validation seeds); star-nosed-mole x4 -> granite-ox-golem; stalactite-golem x4 -> magma-titan (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-18 (SKWK2): N-SK deck tuned for its win rate vs the reference ladder (15-30%): vs ladder 80.5% -> 24%, Map reference 27.5% -> 75% (validation seeds); star-nosed-mole x4 -> granite-ox-golem; stalactite-golem x4 -> magma-titan (docs/balance/skwk2/skwk2_2026_11_18.js; not re-searched, its source run is the deck it started from)",
+     "bioaudit1": "2026-12-02 (NEWCARDS4): malachite-golem -> land-iguana (biome swap), copy for copy; not re-searched"
     }
    ],
    "replaced": [
@@ -75508,10 +75515,10 @@
      "deck": {
       "booming-bittern": 4,
       "cinder-hornet": 4,
-      "malachite-golem": 3,
       "magma-titan": 4,
       "peak-condor": 1,
-      "smoke-raccoon": 4
+      "lava-lizard": 4,
+      "land-iguana": 3
      },
      "source": {
       "file": "docs/balance/side2/refdecks/wpro/wpro-map19-m9-2026-11-11.json",
@@ -75529,7 +75536,8 @@
       "generated": "2026-11-13T05:45:45.216Z"
      },
      "h2h": null,
-     "later": []
+     "later": [],
+     "bioaudit1": "2026-12-02 (NEWCARDS4): malachite-golem -> land-iguana (biome swap), copy for copy; not re-searched"
     },
     {
      "id": "19-A-WPRO-2",
@@ -75544,9 +75552,9 @@
       "grindstone-boar": 4,
       "magma-titan": 3,
       "peak-condor": 3,
-      "smoke-raccoon": 4,
       "stalactite-golem": 2,
-      "anvilwhisker-otter": 4
+      "anvilwhisker-otter": 4,
+      "lava-lizard": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/wpro/wpro-map19-m9-2026-11-11.json",
@@ -75565,7 +75573,8 @@
      },
      "h2h": null,
      "later": [],
-     "skwk2": "2026-11-19 (SKWK3): N-WK deck tuned for the Map reference at 50%+: Map reference 33.8% -> 81.3% (validation seeds); pumice-beetle x4 -> anvilwhisker-otter (docs/balance/skwk3/skwk3_2026_11_19.js; not re-searched, its source run is the deck it started from)"
+     "skwk2": "2026-11-19 (SKWK3): N-WK deck tuned for the Map reference at 50%+: Map reference 33.8% -> 81.3% (validation seeds); pumice-beetle x4 -> anvilwhisker-otter (docs/balance/skwk3/skwk3_2026_11_19.js; not re-searched, its source run is the deck it started from)",
+     "bioaudit1": "2026-12-02 (NEWCARDS4): smoke-raccoon -> lava-lizard (biome swap), copy for copy; not re-searched"
     }
    ]
   },

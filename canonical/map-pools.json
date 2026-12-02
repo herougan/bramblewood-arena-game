@@ -133,7 +133,13 @@
   "2026-12-02 BIOAUDIT1 me (Map 31) cards: secretary-bird-stomper -> monitor-rambler (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 BIOAUDIT1 m11 (Map 32) cards: the-gannet-queen -> rockslide-ram (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 BIOAUDIT1 mn (Map 34) special: lantern-spark-fly -> glowworm-cluster (biome fit; docs/design/bioaudit1-2026-12-02.md)",
-  "2026-12-02 BIOAUDIT1 mlb (Map 35) cards: trash-panda-trickster -> prospector-mole (biome fit; docs/design/bioaudit1-2026-12-02.md)"
+  "2026-12-02 BIOAUDIT1 mlb (Map 35) cards: trash-panda-trickster -> prospector-mole (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 NEWCARDS4 m3 (Map 29) cards: stalactite-golem -> woodpecker-finch (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 NEWCARDS4 m9 (Map 30) cards: smoke-raccoon -> lava-lizard (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 NEWCARDS4 m9 (Map 30) cards: malachite-golem -> land-iguana (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 NEWCARDS4 m9 (Map 30) cards: ember-revenant -> kamchatka-bear (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 NEWCARDS4 me (Map 31) cards: monitor-rambler -> nene-goose (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-02 NEWCARDS4 m11 (Map 32) special: sulfur-vent-crab -> fire-chaser-beetle (biome fit; docs/design/bioaudit1-2026-12-02.md)"
  ],
  "maps": {
   "m1": {
@@ -290,17 +296,17 @@
    "special": ["bramblewood-macaque", "ravenous-wolverine", "glacier-yak", "fumarole-ibex"]
   },
   "m3": {
-   "cards": ["basalt-boar", "grindstone-boar", "quillback-elder", "stalactite-golem", "anvilwhisker-otter", "obsidian-scorpion", "cinder-hornet", "caldera-snow-leopard", "quillguard", "caustic-scorpion", "horned-lizard", "armadillo-guard", "polar-bear", "dune-jackal", "pinecone-sapper", "elderhorn-monarch"],
+   "cards": ["basalt-boar", "grindstone-boar", "quillback-elder", "woodpecker-finch", "anvilwhisker-otter", "obsidian-scorpion", "cinder-hornet", "caldera-snow-leopard", "quillguard", "caustic-scorpion", "horned-lizard", "armadillo-guard", "polar-bear", "dune-jackal", "pinecone-sapper", "elderhorn-monarch"],
    "submaps": {},
    "special": []
   },
   "m9": {
-   "cards": ["ember-centipede", "honey-badger-fury", "firefly-swarm", "pumice-beetle", "smoke-raccoon", "malachite-golem", "ember-revenant", "grindstone-boar", "peak-condor", "booming-bittern", "stalactite-golem", "stoat-cutthroat", "obsidian-scorpion", "cinder-hornet", "cinder-gecko", "anvilwhisker-otter"],
+   "cards": ["ember-centipede", "honey-badger-fury", "firefly-swarm", "pumice-beetle", "lava-lizard", "land-iguana", "kamchatka-bear", "grindstone-boar", "peak-condor", "booming-bittern", "stalactite-golem", "stoat-cutthroat", "obsidian-scorpion", "cinder-hornet", "cinder-gecko", "anvilwhisker-otter"],
    "submaps": {},
    "special": []
   },
   "me": {
-   "cards": ["berserker-boar", "magma-titan", "deep-cave-troll", "monitor-rambler", "carrion-beetle", "thunder-lizard", "basalt-boar", "ur-elk", "obsidian-scorpion", "honey-badger-fury"],
+   "cards": ["berserker-boar", "magma-titan", "deep-cave-troll", "nene-goose", "carrion-beetle", "thunder-lizard", "basalt-boar", "ur-elk", "obsidian-scorpion", "honey-badger-fury"],
    "submaps": {},
    "special": ["giant-tube-worm", "stalactite-golem"]
   },
@@ -309,7 +315,7 @@
    "submaps": {
     "mx": ["granite-ox-golem", "komodo-warlord", "caldera-wyrm", "magma-titan", "eagle-sharpshooter", "quarry-mole", "cataphract-destrier", "basalt-boar", "cinder-hornet", "obsidian-scorpion", "fire-salamander", "ur-elk", "barrow-leech-bat", "magma-salamander"]
    },
-   "special": ["ancient-sloth-titan", "ash-moth", "sulfur-vent-crab", "vampire-roost", "fire-drake-hatchling"]
+   "special": ["ancient-sloth-titan", "ash-moth", "fire-chaser-beetle", "vampire-roost", "fire-drake-hatchling"]
   },
   "m4": {
    "cards": ["cave-olm", "star-nosed-mole", "cave-flitter", "ghost-crayfish", "echo-screecher", "giant-cave-huntsman", "quarry-mole", "stalactite-golem", "gallery-orb-weaver", "corpse-flower-beetle", "wolf-spider-mother", "hawthorn-shieldbug", "driftwood-crab", "glow-worm", "cinder-gecko"],
