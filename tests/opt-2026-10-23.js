@@ -14,7 +14,7 @@ const OUT = path.join(ROOT, 'tests', 'out', 'opt-2026-10-23'); fs.rmSync(OUT, { 
 // ---- legal decks and pools
 const gm = O.loadGame(ROOT), G = gm.G;
 const m0 = O.resolveMap(gm, '0'), m3 = O.resolveMap(gm, 'mc');
-ok(m0.id === 'm1' && G.mapNumberOf(m3.id) === 3, 'maps by number and id');
+ok(m0.id === 'm1' && G.mapNumberOf(m3.id) === 5, 'maps by number and id'); // 2026-12-03 (TESTFIX24): MAPORDER1-B made Gannet Cliffs (mc) Map 5 (was 3)
 const p0 = O.poolsFor(gm, m0, { owned: 'plan', crossPool: 'plan', submaps: true }), p3 = O.poolsFor(gm, m3, { owned: 'plan', crossPool: 'plan', submaps: true });
 ok(p0.p1.length >= 20 && p0.all.length > p0.p1.length * 3, 'Map 0 pool ' + p0.p1.length + ', whole spectrum ' + p0.all.length);
 ok(p0.owned.every(id => p3.p1.includes(id)) && p3.owned.length > p0.owned.length, 'what you own on Map 0 you still own on Map 3, and more (' + p0.owned.length + ' -> ' + p3.owned.length + ')');
