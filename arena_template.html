@@ -14297,7 +14297,7 @@ body.bw-battle-edit .battlefield .board-card:hover .card-tile, body.bw-battle-ed
   display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center; gap:2px; width:max-content;
   max-width:calc(100% + 3px - 4px) !important; overflow:visible; z-index:6; pointer-events:none;}
 /* with the Wait clock in the top-right corner, the strip stops short of it */
-.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - 2 * max(16px, 22cqw) - 8px) !important;} /* 2026-11-11 (PERF2): was .card-tile:has(.waitbadge) .badges-bottom: the wait clock is the tile's first child and the chips come after it; no :has() */
+.board-card .card-tile > .waitbadge ~ .badges-bottom.status-chips{max-width:calc(100% + 3px - 2 * max(16px, 22cqw) - 8px) !important; gap:1px; /* 2026-12-03 (UI1203): 1 px tighter with a clock: 3 chips cleared it by 1.5 px at 390 */} /* 2026-11-11 (PERF2): was .card-tile:has(.waitbadge) .badges-bottom: the wait clock is the tile's first child and the chips come after it; no :has() */
 .board-card .card-tile .status-chips > .abadge, .board-card .card-tile .status-chips > .sc-more{
   display:inline-flex; align-items:center; justify-content:center; gap:1px; flex:none; box-sizing:border-box;
   height:var(--sc-h); min-width:var(--sc-h); padding:0 calc(var(--sc-h) * .2) !important; border-radius:999px !important;

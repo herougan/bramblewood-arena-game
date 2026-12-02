@@ -23,7 +23,7 @@ ok(/^## 2026-12-03 Package UI1203/m.test(fs.readFileSync(path.join(ROOT, 'docs',
     const strip = t.querySelector('.status-chips'), pills = t.querySelector('.badges');
     const kids = (el, sel)=> [...el.querySelectorAll(sel)].filter(k=> getComputedStyle(k).display !== 'none' && k.getBoundingClientRect().width && !k.classList.contains('is-empty'));
     const union = els=>{ if(!els.length) return null; const l = Math.min(...els.map(e=> e.getBoundingClientRect().left)), r = Math.max(...els.map(e=> e.getBoundingClientRect().right)); return (l + r) / 2; };
-    const shownPips = pills ? (pills.classList.contains('has-cycle') ? [...pills.querySelectorAll('.badge-cycle')].filter(s=> getComputedStyle(s).display !== 'none') : [...pills.children]) : [];
+    const shownPips = pills ? (pills.classList.contains('has-cycle') ? [...pills.querySelectorAll('.bc-item.is-shown:not(.is-empty)')] : [...pills.children]) : []; // the pips drawn, not the empty slots around them
     const pipCx = shownPips.length ? union(shownPips) : null;
     const chipCx = strip ? union([...strip.children].filter(k=> getComputedStyle(k).display !== 'none')) : null;
     return {tile: T.left + T.width / 2, strip: strip ? cx(strip) : null, chips: chipCx, pills: pills ? cx(pills) : null, pips: pipCx, nPips: shownPips.length, cyc: pills ? pills.classList.contains('has-cycle') : false}; })()`;
@@ -46,6 +46,13 @@ ok(/^## 2026-12-03 Package UI1203/m.test(fs.readFileSync(path.join(ROOT, 'docs',
       for(const [wait, label] of [[0, 'no clock'], [2, 'Wait clock']]) for(const [name, js] of [['1', 'c.poison=1'], ['3', 'c.poison=3;c.bleed=1;c.asleep=2'], ['4', 'c.poison=3;c.bleed=2;c.asleep=2;c.frozen=1'], ['7', 'c.poison=12;c.bleed=3;c.asleep=2;c.frozen=1;c.scar=2;c.exposed=2;c.corrode=1'], ['0', 'c.poison=0;c.bleed=0;c.asleep=0;c.frozen=0;c.scar=0;c.exposed=0;c.corrode=0']]){
         await pg.evaluate(`(()=>{ const c = window.__c; c.wait = ${wait}; ${js}; renderBoard(); 1; })()`); await pg.waitForTimeout(700);
         const r = await pg.evaluate(MEASURE); if(r.strip != null){ near(r.strip, r.tile, `status strip centred (${name} statuses, ${label})`); near(r.chips, r.tile, `status chips centred (${name} statuses, ${label})`); } }
+      // the Wait clock with 2, 3 and 5 statuses: no chip within 2 px of the clock (a shot at 390 of the 3-chip case)
+      for(const [nm, js] of [['2', 'c.poison=3;c.bleed=1'], ['3', 'c.poison=3;c.bleed=2;c.asleep=2'], ['5', 'c.poison=3;c.bleed=2;c.asleep=2;c.frozen=1;c.scar=2']]){
+        await pg.evaluate(`(()=>{ const c = window.__c; c.poison = 0; c.bleed = 0; c.asleep = 0; c.frozen = 0; c.scar = 0; c.wait = 2; ${js}; renderBoard(); 1; })()`); await pg.waitForTimeout(700);
+        const g = await pg.evaluate(`(()=>{ const t = [...document.querySelectorAll('#rowMine .board-card')].find(e=> e.querySelector('.card-tile')).querySelector('.card-tile'), wb = t.querySelector('.waitbadge'), s = t.querySelector('.status-chips'); if(!wb || !s) return null;
+          const W = wb.getBoundingClientRect(); return Math.min(...[...s.children].filter(k=> getComputedStyle(k).display !== 'none').map(k=>{ const c = k.getBoundingClientRect(); return Math.max(W.left - c.right, c.top - W.bottom, W.top - c.bottom, c.left - W.right); })); })()`);
+        ok(g != null && g >= 2, `${w}: Wait clock and ${nm} statuses: gap chip to clock ${g == null ? 'n/a' : g.toFixed(1)} px >= 2`);
+        if(SHOT && w === 390 && nm === '3') await pg.screenshot({path: path.join(SHOT, 'clock-3chips-390.png'), clip:(await pg.evaluate(`(()=>{ const r = [...document.querySelectorAll('#rowMine .board-card')].find(e=> e.querySelector('.card-tile')).getBoundingClientRect(); return {x: Math.max(0, r.left - 50), y: Math.max(0, r.top - 30), width: r.width + 100, height: r.height + 60}; })()`))}); }
       await pg.evaluate(`(()=>{ const c = window.__c; c.wait = 0; renderBoard(); 1; })()`);
       // context pips on the bottom edge: 4..7 pips; the 3-by-3 paging shows every page, each centred
       for(const k of [2, 4, 5, 6, 7]){
