@@ -2,6 +2,12 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Release 2 (owner 20:39: "release when done - done means its time for me to redesign and check, playtest each map")
+- **Skirmishes (SKDESIGN1):** all 252 fights on Maps 0-40 re-carded for flavour (fight name, map animals, the run's skills, fields); leaders fit the name ("Skirmish Leader" where not a natural leader) and sit outside their deck; six fights renamed to fit their decks. Sizes, levels, fields and rewards unchanged; balance after the owner's playtest.
+- **Factions (FACTION2):** 30 new faction cards, 36 refitted; one pool per player; the faction pack (2 own side + an open slot); the predictable track with fixed skips and finales; no fuse / feed / disenchant / melt. Otter Centurion out of the Otter starter (FACTION2-4; the live tutorial row waits for "apply it").
+- **Cards:** six volcanic animals for Maps 29-32 (NEWCARDS4). Road re-tune rounds (pkg-road1202) merged before the flavour pass.
+- **Tests:** smoke 4 passed, 3 cached; package tests 8 passed, 2 cached, lead failed on its 3 known checks. skir1's old leader / showcase pins fail by design (SKLEAD1 replaced that rule); deck-rule breaks 0. No road measure this release (flavour first).
+
 ## 2026-12-02 Package SKDESIGN1 (skirmish decks by flavour, Maps 0-40; owner 12-02 20:27 "flavour first, before balance")
 - **Decks:** all 252 built fights on Maps 0-40 (main and side maps; not the tutorial, endless floors or the Map 3 faction Ambush) re-carded for flavour: the fight's name, the map's own animals, the run's focus skills, its fields. Sizes, levels, fields and rewards unchanged; no road measure (balance comes later). Design and tables: `docs/design/skdesign1-2026-12-02.md` (generated from its `.json`); written by `tools/skdesign1_apply_2026_12_02.js` (`check` / `doc` / `apply`, dated comments on each node).
 - **Leaders:** every Map 2+ skirmish names one leader that fits its name and is not in its deck (SKLEAD1), often a card from off the list (Stable Colt, Moray Ambusher, Marsh-gas Toad, Cane Toad, Skull Vulture, Obsidian Lich ...); elites and bosses lead with their named unit, in the deck when it can be dealt (natural leaders: Thistle Baron, Old Shell, Old Snapjaw, Drowned Matriarch, Pride Queen, Wolfsbane Alpha, Echo Matriarch); boss units appear in no other fight of their map. The fight panel's showcase is each fight's signature card.
