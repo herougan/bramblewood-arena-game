@@ -125,7 +125,9 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   // BUDGET2's 3A + H re-fit on 143 cards, BAL12, the owner's folded live edits); tests/budget2-2026-10-31.js checks the band today
   ok(rf.held.length > 0 && rf.raised.length > 0, `EN3's re-fit record is there (${rf.held.length} held, ${rf.raised.length} raised)`);
   const fl = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/human-pass-1-flagged-2026-10-21.json'), 'utf8')); ok(fl.length >= 10 && fl.includes('poison-dart-frog'), 'the flagged list was merged, not overwritten');
-  const rb = c('riverworks-bastion'); ok(rb.effects.rampart === true && rb.attack === 0 && (rb.health === 30 || /2026-10-24 BAL2 re-fit.*0\/30 -> 0\/\d+/.test(rb.creatorNote || '')), 'Riverworks Bastion: Rampart, 0/30 (or BAL2\'s re-fit of it)');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E): Guardian, Armor 1, Rampart by Level 5, 0/35
+  const rb = c('riverworks-bastion'), rbSV1 = /\(MAPORDER1-E\): SKILLVAR1-1 a line[^.]*Rampart/.test(rb.creatorNote || '');
+  ok((rb.effects.rampart === true || (rbSV1 && require('./lib/redesign.js').skillsAt10(rb).rampart)) && rb.attack === 0 && (rb.health === 30 || rbSV1 || /2026-10-24 BAL2 re-fit.*0\/30 -> 0\/\d+/.test(rb.creatorNote || '')), 'Riverworks Bastion: Rampart, 0/30 (or BAL2\'s re-fit of it, or SKILLVAR1\'s line)');
   // the owner 20:44 ("implement them in new cards"): two new cards each, awaiting their source (EN3-8), inside the budget
   // 2026-11-08 (FIX10): BAL30 re-priced Thorns (2.83 -> 3.22 x N^0.658), so the Barkplate Beetle (out of play: on no list) reads over; as the other budget checks
   // (card-pool, content2, content3, card-pass), a card out of play or pending the owner's re-fit is not budget-checked (tools/lib_map_pools.js budgetHold, LISTFIX1 / BAL30)
@@ -138,7 +140,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   ok(Object.keys(NEWC).every(id=> art.includes('`' + id + '`')) && (art.match(/full background/g) || []).length >= 4 && !/spiked|studded|monitor|sword|spear|blade|axe/i.test(art), 'their NightCafe prompts (a background each, none of the banned words)');
   if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
   const SC = require(path.join(ROOT, 'tools/card_retune_2026_10_19.js')).SC, T = SC.make(sc);
-  const b = T.budget(rb, {level: 1}); ok(b.ok && b.S === sk('rampart').value /* EN8: Rampart 0.25; ENG9: 0.22; TESTFIX1: SKILL2 0.49, read from the table */, `Riverworks Bastion inside the budget (2A+H+S ${b.x1} <= N ${b.N})`); }
+  const b = T.budget(rb, {level: 1}); ok(b.ok && (rbSV1 /* 2026-12-03 (TESTFIX24): its SKILLVAR1 line prices Guardian + Armor 1 */ || b.S === sk('rampart').value) /* EN8: Rampart 0.25; ENG9: 0.22; TESTFIX1: SKILL2 0.49, read from the table */, `Riverworks Bastion inside the budget (2A+H+S ${b.x1} <= N ${b.N})`); }
 
 // ---- The app, texts, docs ---------------------------------------------------------------------------------------------------
 { const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
