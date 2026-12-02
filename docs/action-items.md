@@ -8,6 +8,11 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-02 20:27 Owner: flavour before balance
+Verbatim: "its ok. design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance"
+- Road drift check stopped; its unreviewed edits are stashed (stash "ROADDRIFT1 partial").
+- [ ] SKDESIGN1: design every Maps 0-40 skirmish's CPU deck for flavour first (its name, the map's animals, the run's skills, its fields, deck and leader rules); rebalance afterwards.
+
 ## 12-02 00:25 Owner: profile card and cosmetic rewards (in this release)
 Verbatim: "Profile card personalisation: Besides avatar, title, name effect, banner, border - what else? Decor 1, Decor 2, Pet 1, Decor 3? Spread the rewards throughout. These packs cannot be bought, but earned from achievements or by playing. Skirmishes sometimes drop them (super rare, <1%), but the most common way is progress. You get like 1 guaranteed cosmetic per 3 maps from a pool. So far, we won't have a way to buy these cosmetics or have utility - like grind them down etc. Other personalisation unlocks: Number of badges you can show, allow you to show collection level, feature to add: show damage done, damage taken etc. Include this in the release."
 - [ ] PERSONAL2 (in this release): profile card slots: avatar, title, name effect, banner, border, Decor 1, Decor 2, Decor 3, Pet 1; cosmetic packs earned only (achievements, play); 1 guaranteed cosmetic per 3 maps from a pool (the main source); skirmish drops under 1%; no buying, no dismantling or other utility; unlocks over progress: more badge slots, showing collection level, showing stats (damage done, damage taken, ...); the Wardrobe screen and inventory (PERSONAL1's data model).

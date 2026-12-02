@@ -170,3 +170,5 @@ There is a short report: what moved, by how much, and why, with the data file na
 1. Design: each map's lists and decks chosen for a good spread of roles, skills and costs.
 2. Budget: price every card with `budget()` (bramblewood-budget.js); skills with indirect value (resource gains like Delivery, team buffs like "all allies +N Armor until end of turn, On Ready") priced from a bench that measures them in context (RESBENCH method: paired seeds, the skill on vs off, its home maps and fields), not from a guess.
 3. Simulation: only then tune fights against the road curve with the measure tools.
+
+- Owner 2026-12-02 20:27: "design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance". Skirmish decks are chosen for flavour (fight name, map animals, the run's skills, fields) before any win-rate tuning.
