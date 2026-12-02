@@ -1,0 +1,498 @@
+{
+ "_about": "NEWCARDS4 (2026-12-02): proposal only, for a later tool. `cards` are new cards in canonical/cards.json's shape (append with awaitingSource: true; numericIds 9401-9406, check before applying). `placement` = the map list each card takes by swapping out `replaces` (same list tier; the source of the outgoing card moves to the new card). Budget: tools/skill_costs.js budget() / budgetAt() with obtainMap = the map number, every skill priced from canonical/skill-costs.json (nothing estimated). Design doc: docs/design/newcards4-2026-12-02.md.",
+ "cards": [
+  {
+   "id": "woodpecker-finch",
+   "name": "Woodpecker Finch",
+   "icon": "🐦",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 10,
+   "rarity": "uncommon",
+   "species": [
+    "Bird"
+   ],
+   "animal": "woodpecker finch",
+   "archetypes": [
+    "Bird",
+    "Volcanic"
+   ],
+   "effects": {
+    "flying": true,
+    "delivery": {
+     "v": 1,
+     "res": "stone"
+    },
+    "triggers": [
+     {
+      "on": "perTurn",
+      "do": "forgeWeapon",
+      "amount": 1,
+      "pay": {
+       "stone": 1
+      }
+     }
+    ]
+   },
+   "levelSkills": {
+    "5": {
+     "armourer": 1
+    }
+   },
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "7": {
+     "attack": 1
+    },
+    "9": {
+     "skills": {
+      "armourer": 2
+     }
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "It trims its own spine and goes fishing in the cracks. Nobody taught it.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9401,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-12-02 (package NEWCARDS4, owner 12-02 00:27 \"Each map ... should contain as much as possible, animals that represent that area\", BIOAUDIT1 §2): proposal only. Map 29 (m3), replaces Stalactite Pill Bug (stalactite-golem). Budget at Level 1 with obtainMap 29: cap 1 96.8% of N 27.81 (S 7.89), Level 10 96.2% of N(10) 36.79."
+  },
+  {
+   "id": "lava-lizard",
+   "name": "Lava Lizard",
+   "icon": "🦎",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 9,
+   "rarity": "uncommon",
+   "species": [
+    "Reptile"
+   ],
+   "animal": "Galápagos lava lizard",
+   "archetypes": [
+    "Reptile",
+    "Volcanic"
+   ],
+   "effects": {
+    "heat": true,
+    "speed": {
+     "kind": "swift"
+    }
+   },
+   "levelSkills": {
+    "3": {
+     "intimidate": 1
+    }
+   },
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "7": {
+     "skills": {
+      "intimidate": 2
+     }
+    },
+    "9": {
+     "attack": 1
+    }
+   },
+   "flavor": "Territory is a patch of warm rock and the will to do press-ups on it.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9402,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-12-02 (package NEWCARDS4, owner 12-02 00:27 \"Each map ... should contain as much as possible, animals that represent that area\", BIOAUDIT1 §2): proposal only. Map 30 (m9), replaces Smokescreen Raccoon (smoke-raccoon). Budget at Level 1 with obtainMap 30: cap 1 96.4% of N 28.04 (S 1.2), Level 10 96.7% of N(10) 37.09."
+  },
+  {
+   "id": "land-iguana",
+   "name": "Land Iguana",
+   "icon": "🦎",
+   "cost": 2,
+   "wait": 2,
+   "attack": 2,
+   "health": 26,
+   "rarity": "rare",
+   "species": [
+    "Reptile"
+   ],
+   "animal": "Galápagos land iguana",
+   "archetypes": [
+    "Reptile",
+    "Volcanic"
+   ],
+   "effects": {
+    "dry": true,
+    "guardian": true
+   },
+   "levelSkills": {
+    "2": {
+     "foraging": 1
+    }
+   },
+   "levelBonus": {
+    "4": {
+     "health": 1
+    },
+    "5": {
+     "health": 1
+    },
+    "6": {
+     "attack": 1
+    },
+    "7": {
+     "skills": {
+      "foraging": 2
+     }
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "flavor": "It eats cactus whole, spines and all, and has been doing it since before the lava cooled.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9403,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-12-02 (package NEWCARDS4, owner 12-02 00:27 \"Each map ... should contain as much as possible, animals that represent that area\", BIOAUDIT1 §2): proposal only. Map 30 (m9), replaces Glyptodon (malachite-golem). Budget at Level 1 with obtainMap 30: cap 1 96.7% of N 37.21 (S 4), Level 10 94.8% of N(10) 48.92."
+  },
+  {
+   "id": "kamchatka-bear",
+   "name": "Kamchatka Bear",
+   "icon": "🐻",
+   "cost": 2,
+   "wait": 1,
+   "attack": 4,
+   "health": 17,
+   "rarity": "veryrare",
+   "species": [
+    "Bear"
+   ],
+   "animal": "Kamchatka brown bear",
+   "archetypes": [
+    "Bear",
+    "Volcanic"
+   ],
+   "effects": {
+    "pounce": 2,
+    "triggers": [
+     {
+      "on": "onKill",
+      "do": "buff",
+      "amount2": 2,
+      "who": "self"
+     }
+    ]
+   },
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "4": {
+     "health": 1
+    },
+    "5": {
+     "attack": 1
+    },
+    "7": {
+     "skills": {
+      "pounce": 3
+     }
+    },
+    "9": {
+     "health": 1
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "flavor": "Where the river runs hot and the salmon run thick, the bears do not hurry.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9404,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-12-02 (package NEWCARDS4, owner 12-02 00:27 \"Each map ... should contain as much as possible, animals that represent that area\", BIOAUDIT1 §2): proposal only. Map 30 (m9), replaces Cassowary (ember-revenant). Budget at Level 1 with obtainMap 30: cap 1 98.1% of N 34 (S 4.36), Level 10 95% of N(10) 44.77."
+  },
+  {
+   "id": "nene-goose",
+   "name": "Nene Goose",
+   "icon": "🪿",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 17,
+   "rarity": "uncommon",
+   "species": [
+    "Bird"
+   ],
+   "animal": "nēnē (Hawaiian goose)",
+   "archetypes": [
+    "Bird",
+    "Volcanic"
+   ],
+   "effects": {
+    "flying": true,
+    "triggers": [
+     {
+      "on": "onReady",
+      "do": "heal",
+      "amount": 1,
+      "who": "ally",
+      "sub": "adjacent"
+     }
+    ]
+   },
+   "levelSkills": {
+    "2": {
+     "taunt": true
+    }
+   },
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "5": {
+     "health": 1
+    },
+    "7": {
+     "attack": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "It learned to walk on the lava so its goslings would not have to fly over it.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9405,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-12-02 (package NEWCARDS4, owner 12-02 00:27 \"Each map ... should contain as much as possible, animals that represent that area\", BIOAUDIT1 §2): proposal only. Map 31 (me), replaces Monitor Rambler (monitor-rambler). Budget at Level 1 with obtainMap 31: cap 1 97.4% of N 28.28 (S 0.18), Level 10 93.8% of N(10) 37.39."
+  },
+  {
+   "id": "fire-chaser-beetle",
+   "name": "Fire-chaser Beetle",
+   "icon": "🪲",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 8,
+   "rarity": "uncommon",
+   "species": [
+    "Insect"
+   ],
+   "animal": "fire-chaser jewel beetle (Melanophila)",
+   "archetypes": [
+    "Insect",
+    "Volcanic"
+   ],
+   "effects": {
+    "flying": true,
+    "heat": true,
+    "scavenge": 1
+   },
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "6": {
+     "attack": 1
+    },
+    "7": {
+     "skills": {
+      "scavenge": 2
+     }
+    },
+    "9": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "It smells smoke from forty kilometres away and goes toward it, as everything else runs.",
+   "dmgType": "physical",
+   "resist": [],
+   "tags": [],
+   "locked": true,
+   "test": false,
+   "numericId": 9406,
+   "awaitingSource": true,
+   "unattainable": true,
+   "creatorNote": "2026-12-02 (package NEWCARDS4, owner 12-02 00:27 \"Each map ... should contain as much as possible, animals that represent that area\", BIOAUDIT1 §2): proposal only. Map 32 (m11), replaces Sulfur Vent Crab (sulfur-vent-crab). Budget at Level 1 with obtainMap 32: cap 1 98.2% of N 28.51 (S 4.19), Level 10 94.6% of N(10) 37.69."
+  }
+ ],
+ "placement": [
+  {
+   "id": "woodpecker-finch",
+   "map": 29,
+   "mapId": "m3",
+   "mapName": "Ashen Spurn",
+   "replaces": {
+    "id": "stalactite-golem",
+    "name": "Stalactite Pill Bug"
+   },
+   "how": "Pack 2 (the pill bug's pack range); uncommon",
+   "source": {
+    "kind": "pack",
+    "tier": 2,
+    "map": "m4"
+   }
+  },
+  {
+   "id": "lava-lizard",
+   "map": 30,
+   "mapId": "m9",
+   "mapName": "Basalt Foundry",
+   "replaces": {
+    "id": "smoke-raccoon",
+    "name": "Smokescreen Raccoon"
+   },
+   "how": "Pack 1 (the raccoon's source); uncommon",
+   "source": {
+    "kind": "pack",
+    "tier": 1
+   }
+  },
+  {
+   "id": "land-iguana",
+   "map": 30,
+   "mapId": "m9",
+   "mapName": "Basalt Foundry",
+   "replaces": {
+    "id": "malachite-golem",
+    "name": "Glyptodon"
+   },
+   "how": "Map 30 node reward 19-A-1 (the Glyptodon's reward, re-pointed); rare",
+   "source": {
+    "kind": "map",
+    "id": "m9",
+    "node": "19-A-1"
+   }
+  },
+  {
+   "id": "kamchatka-bear",
+   "map": 30,
+   "mapId": "m9",
+   "mapName": "Basalt Foundry",
+   "replaces": {
+    "id": "ember-revenant",
+    "name": "Cassowary"
+   },
+   "how": "Map 30 node reward 19-A-10 (the Cassowary's reward, re-pointed); very rare",
+   "source": {
+    "kind": "map",
+    "id": "m9",
+    "node": "19-A-10"
+   }
+  },
+  {
+   "id": "nene-goose",
+   "map": 31,
+   "mapId": "me",
+   "mapName": "Eye of the Volcano",
+   "replaces": {
+    "id": "monitor-rambler",
+    "name": "Monitor Rambler"
+   },
+   "how": "Pack 4, pack-only on Map 31 (the Rambler's pack range); uncommon",
+   "source": {
+    "kind": "pack",
+    "tier": 4,
+    "map": "me"
+   }
+  },
+  {
+   "id": "fire-chaser-beetle",
+   "map": 32,
+   "mapId": "m11",
+   "mapName": "The Sundered Peak",
+   "replaces": {
+    "id": "sulfur-vent-crab",
+    "name": "Sulfur Vent Crab"
+   },
+   "how": "Map 32 node reward 20-7 (the crab's reward, re-pointed); uncommon",
+   "source": {
+    "kind": "map",
+    "id": "m11",
+    "node": "20-7"
+   }
+  }
+ ],
+ "swaps": [
+  {
+   "map": 29,
+   "mapId": "m3",
+   "out": "stalactite-golem",
+   "in": "woodpecker-finch",
+   "outStats": "common 1/23, cost 2, Wait 3, cap 1 75.0%",
+   "whyOut": "a cave pill bug (isopod); it stays on the borrowing lists of Maps 30-32"
+  },
+  {
+   "map": 30,
+   "mapId": "m9",
+   "out": "smoke-raccoon",
+   "in": "lava-lizard",
+   "outStats": "uncommon 3/9, cost 1, Wait 1, cap 1 67.0%",
+   "whyOut": "a North American forest mammal"
+  },
+  {
+   "map": 30,
+   "mapId": "m9",
+   "out": "malachite-golem",
+   "in": "land-iguana",
+   "outStats": "rare 2/28, cost 2, Wait 3, cap 1 92.8%",
+   "whyOut": "a South American grassland glyptodont (extinct)"
+  },
+  {
+   "map": 30,
+   "mapId": "m9",
+   "out": "ember-revenant",
+   "in": "kamchatka-bear",
+   "outStats": "very rare 4/17, cost 2, Wait 1, cap 1 94.9%",
+   "whyOut": "a New Guinea rainforest bird"
+  },
+  {
+   "map": 31,
+   "mapId": "me",
+   "out": "monitor-rambler",
+   "in": "nene-goose",
+   "outStats": "uncommon 2/16, cost 1, Wait 2, cap 1 77.9%",
+   "whyOut": "a monitor lizard (BIOAUDIT1 S18 called its fit weak: islands, not lava slopes)"
+  },
+  {
+   "map": 32,
+   "mapId": "m11",
+   "out": "sulfur-vent-crab",
+   "in": "fire-chaser-beetle",
+   "outStats": "uncommon 4/3, cost 0, Wait 1, cap 1 74.2%",
+   "whyOut": "a deep-sea vent crab (marine)"
+  }
+ ]
+}
