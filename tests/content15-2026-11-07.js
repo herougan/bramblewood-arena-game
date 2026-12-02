@@ -28,7 +28,9 @@ Object.entries(NEW).forEach(([side, id])=>{
   ok(!c.awaitingSource && !c.unattainable && !c.token && !c.test, `1. ${id} is in play`);
   ok(c.animal === (side === 'otters' ? 'otter' : 'hummingbird') && (c.archetypes || []).includes(side === 'otters' ? 'Otter' : 'Hummingbird'), `1. ${id}: animal and faction tag`);
   ok(c.flavor && c.name && c.species && c.species.length, `1. ${id}: name, species, flavour`);
-  ok(OM[id] === 5, `1. ${id}: Map 5 in card-obtain-maps.json, like the other faction cards (${OM[id]})`);
+  // 2026-12-03 (TESTFIX24): FACTION2-3 a (owner 12-01, FACTION2-build): a faction card's map is its track map (RP1 kept Map 5 for all until then)
+  const trackMap = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.faction2MapOf(id);
+  ok(trackMap != null && OM[id] === trackMap, `1. ${id}: its FACTION2 track map in card-obtain-maps.json (${OM[id]}, track ${trackMap})`);
   [0, 5].forEach(m=>{ const b = T.budget(Object.assign({}, c, {obtainMap: m}), {}); const use = b && b.N > 0 ? b.x1 / b.N : 0;
     ok(b && b.ok && !b.wellUnder, `1. ${id} inside the budget band at Level 1, Map ${m} (${Math.round(100 * use)}% of N ${b && b.N})`); });
   ok(!c.art || /^data:image\/(png|webp|jpeg);base64,/.test(c.art), `1. ${id}: no art yet, or its drawn art`); // 2026-11-18 (TESTFIX): the art was drawn since

@@ -10,7 +10,8 @@ const app = rd('arena_app.js'), tpl = rd('arena_template.html'), texts = rd('bra
 // FIX8-3
 { const m = /const NEST_UNLOCKS = \[([\s\S]*?)\n\];/.exec(app); ok(!!m, 'NEST_UNLOCKS found');
   const maps = [...m[1].matchAll(/map:(\d+)/g)].map(x=> +x[1]), gold = [...m[1].matchAll(/gold:(\d+)/g)].map(x=> +x[1]);
-  ok(JSON.stringify(maps) === '[3,4,8,12,16,20,24]', 'the six further nests unlock on completing Map 4, 8, 12, 16, 20, 24: ' + maps);
+  // 2026-12-03 (TESTFIX24): MAPORDER1-B made Map 24 a Reserved slot (Frostfen), so the seventh nest waits on Map 25, the next charted map
+  ok(JSON.stringify(maps) === '[3,4,8,12,16,20,25]', 'the six further nests unlock on completing Map 4, 8, 12, 16, 20, 25: ' + maps);
   ok(JSON.stringify(gold) === '[150,500,1000,1800,2800,4000]', 'prices unchanged: ' + gold);
   ok(/function nestMapReached\(num\)\{ try\{ return conquestMapCleared\(mapIdAt\(num\)\)/.test(app), 'a nest needs the map COMPLETED (conquestMapCleared)');
   ok(/NEST_LEGACY_MAPS = \[3, 5, 10, 15, 20, 25, 30\]/.test(app) && /nestLegacyReached\(NEST_LEGACY_MAPS\[i\]\)/.test(app), 'a save without a built count is carried over by the old schedule');

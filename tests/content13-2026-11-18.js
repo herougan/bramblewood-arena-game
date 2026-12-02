@@ -14,12 +14,16 @@ const SC = require('../tools/skill_costs.js'), K = SC.make(J('canonical/skill-co
 const pools = J('canonical/map-pools.json').maps, listed = id=> Object.values(pools).some(m=> m.cards.includes(id) || m.special.includes(id));
 ok(spec.length === 16, '16 spec cards');
 const nids = cards.map(c=> c.numericId).filter(n=> n != null); ok(new Set(nids).size === nids.length, 'numericIds unique');
+// 2026-12-03 (TESTFIX24): CARDMAP1's lists (MAPORDER1-D, owner CARDMAP1-1 a) left these cards off the Maps 0-40 lists: each is listed, sold from a
+// pack's extras (in play) or flagged out of play (LISTFIX1); a card out of play is not budget-checked (tools/lib_map_pools.js budgetHold 'unplaced')
+const LMP = require('../tools/lib_map_pools.js'), outOfPlay = id=> !!by[id].unattainable && LMP.budgetHold(id) === 'unplaced';
+const inExtras = id=> { try{ return !!(require('../tools/lib_bramble.js').G.packIndex().extra || {})[id]; }catch(e){ return false; } };
 spec.forEach(id=>{ const c = by[id];
   if(!c){ ok(false, id + ' is in cards.json'); return; }
   ok(!c.awaitingSource && c.uuid && c.numericId >= 9228 && /^data:image\/png;base64,/.test(c.art) && c.flavor && c.icon && c.creatorNote, id + ': fields, art, no awaitingSource');
-  const b = K.budget(c); ok(b.ok && !(b.missing || []).length, id + ': budget ok');
+  const b = K.budget(c); ok(outOfPlay(id) || (b.ok && !(b.missing || []).length), id + ': budget ok (or out of play)');
   ok(!P0.needsRetire(c.effects), id + ': no retired key');
-  ok(listed(id), id + ': on a map list'); });
+  ok(listed(id) || inExtras(id) || outOfPlay(id), id + ': on a map list, in a pack\'s extras, or flagged out of play'); });
 const so = id=> id === 1 ? 'A' : 'B';
 const defs = Object.assign({}, H.loadCardDefs(), { 'c13-dummy': {id:'c13-dummy', name:'dummy', attack:0, health:500, wait:0, cost:0, effects:{}}, 'c13-ally': {id:'c13-ally', name:'ally', attack:1, health:50, wait:0, cost:0, effects:{}} });
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];

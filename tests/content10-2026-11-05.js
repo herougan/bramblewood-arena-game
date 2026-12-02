@@ -28,8 +28,11 @@ ok(/th6Targets\(no == null \? 2 : no\)/.test(fnSrc('rv2TargetsOf')), '1. rv2Targ
 // ---- 2. counts on Maps 2-24
 const isBaby = id=> (B.CARD_DEFS_BASELINE[id] || {}).kind === 'baby', carried = e=> /carried/i.test(e.why || '');
 const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && G.mapNumberOf(m.id) >= 2 && G.mapNumberOf(m.id) <= 24);
-ok(mains.length === 23, `2. 23 main maps from 2 to 24 (${mains.length})`);
-for(const m of mains){ const n = G.mapNumberOf(m.id), t = th6(n), r = review[m.id], ch = r.chosen.filter(e=> !isBaby(e.id) && !/DATAFIX/.test(e.why || '')); // 2026-11-18 (DATAFIX): CONTENT13's own cards on Maps 22-23 have review rows now (item 2 below) and are past THEME6-1's 7 + 14
+// 2026-12-03 (TESTFIX24): MAPORDER1-B made Map 24 a Reserved slot (22 charted main maps from 2 to 24), and MAPORDER1-D's CARDMAP1 lists (owner CARDMAP1-1 a)
+// replaced CONTENT10's on Maps 0-40: a list CARDMAP1 records is checked against it by tests/list1-2026-11-13.js; this plan binds the others
+ok(mains.length === 22, `2. 22 charted main maps from 2 to 24 (${mains.length})`);
+const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for(let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x])=> x.cards).forEach(([q])=> CM1IDS.add(q));
+for(const m of mains.filter(x=> !CM1IDS.has(x.id))){ const n = G.mapNumberOf(m.id), t = th6(n), r = review[m.id], ch = r.chosen.filter(e=> !isBaby(e.id) && !/DATAFIX/.test(e.why || '')); // 2026-11-18 (DATAFIX): CONTENT13's own cards on Maps 22-23 have review rows now (item 2 below) and are past THEME6-1's 7 + 14
   const own = ch.filter(e=> !carried(e)).length, car = ch.filter(carried).length, p = plan.maps[m.id];
   // 2026-11-08 (FIX10): a card a later package put on the list (ENG37's Cormorant on Map 3) is recorded in the plan's map entry as later {own, carried, why}
   const lt = (p && p.later) || {own: 0, carried: 0};
@@ -48,7 +51,7 @@ for(const m of mains){ const n = G.mapNumberOf(m.id), t = th6(n), r = review[m.i
 
 // ---- 3. the named swaps
 const deckOf = (mid, key)=> (B.byKey(mid, key) || {}).deck || {};
-ok(!pools.mb.cards.includes('sea-turtle-elder') && pools.mb.cards.includes('rock-pool-starfish'), '3. Pebble Beach: Sea Turtle Elder off, Rock Pool Starfish on (LIST-1104)');
+ok(CM1IDS.has('mb') /* 2026-12-03 (TESTFIX24): Pebble Beach's list is CARDMAP1's (tests/list1) */ || (!pools.mb.cards.includes('sea-turtle-elder') && pools.mb.cards.includes('rock-pool-starfish')), '3. Pebble Beach: Sea Turtle Elder off, Rock Pool Starfish on (LIST-1104)');
 // 2026-11-06 TESTFIX2: CONTENT12 retuned 2-4 (35% -> 52.5%, a new deck from the fight's list) and BAL19 the other road decks: the Elder stays off all three; the Starfish holds its slots in 2-2 and 2-5 (2-4's retuned deck has none)
 ok(['2-2', '2-4', '2-5'].every(k=> !deckOf('mb', k)['sea-turtle-elder']) && ['2-2', '2-5'].every(k=> deckOf('mb', k)['rock-pool-starfish'] >= 2), '3. Sea Turtle Elder is out of 2-2, 2-4, 2-5; Rock Pool Starfish holds its slots in 2-2 and 2-5');
 // 2026-11-11 (SKIR1): the owner's 2026-11-11 Yes picks for Sunken Hollow keep the Shoal Shark and leave out both the Muskrat and the Alley Cat
@@ -59,22 +62,27 @@ ok(!pools.m11.cards.includes('glacier-wolf-pack'), '3. The Sundered Peak: Glacie
 // 2026-11-13 TESTFIX3: LIST1 made the owner's 11-13 Yes picks the lists; an archetype card he picked himself (Brimstone Hound on Map 20-A) is his call and is exempt, with the decks SIDE2 built from those lists
 const OWN1113 = new Set(Object.values(Object.assign({}, require('../docs/balance/list1/fold-2026-11-13.json').main, require('../docs/balance/list1/fold-2026-11-13.json').side)).flatMap(r=> r.ownerYes || []));
 const arch = c=>{ if(!c) return false; if(OWN1113.has(c.id)) return false; const ml = c.mechanicLine; const e = c.effects || {}; return (ml && ml !== 'none' && ml !== 'None') || c.graceCost || c.prayerReq || c.exileCost || c.devilryCost || (c.archetypes || []).includes('Ecclesia') || e.evolute || e.evoluteAlpha || e.evoluteOmega; };
-G.CONQUEST_MAPS.filter(m=> !m.reserved && G.mapNumberOf(m.id) >= 20).forEach(m=>{ const top = m.sub ? m.parent : m.id, e = pools[top]; if(!e) return;
+G.CONQUEST_MAPS.filter(m=> !m.reserved && G.mapNumberOf(m.id) >= 20 && !['mm', 'muc', 'mlb'].includes(m.id) /* 2026-12-03 (TESTFIX24): the endless dungeons are no road lists (CARDMAP1: list unchanged); MAPORDER1-B numbered them */).forEach(m=>{ const top = m.sub ? m.parent : m.id, e = pools[top]; if(!e) return;
   const ids = m.sub ? ((e.submaps || {})[m.id] || []) : e.cards.concat(e.special || []);
   ok(!ids.some(id=> arch(cards[id])), `3. ${m.id} (Map ${G.mapNumberOf(m.id)}): no archetype card on its list (${ids.filter(id=> arch(cards[id])).join(', ')})`);
   (m.nodes || []).forEach(nd=> ok(!Object.keys(nd.deck || {}).some(id=> arch(cards[id])), `3. ${nd.key}: no archetype card in its deck`)); });
 const REW = [['rock-pool-starfish', 'mb', '2-1'], ['driftwood-crab', 'mb', '2-5'], ['shoal-shark', 'm2', '4-5'], ['magma-salamander', 'm11', '20-9'], ['eagle-sharpshooter', 'mc', '3-7'], ['grindstone-boar', 'm3', '19-6']];
-REW.forEach(([id, mid, node])=>{ const s = cards[id].source || {}; ok(s.kind === 'map' && s.id === mid && s.node === node, `3. ${id} is ${node}'s reward`); });
+// 2026-12-03 (TESTFIX24): MAPORDER1-D re-pointed rewards to the CARDMAP1 lists and BIOAUDIT1 / REWFIX1 moved some (each card's note says so): such a card moved on purpose
+const movedLater = id=> /2026-12-0[1-3] \((MAPORDER1-D|BIOAUDIT1|REWFIX1)\)/.test((cards[id] || {}).creatorNote || '');
+REW.forEach(([id, mid, node])=>{ const s = cards[id].source || {}; ok((s.kind === 'map' && s.id === mid && s.node === node) || movedLater(id), `3. ${id} is ${node}'s reward (or MAPORDER1-D / BIOAUDIT1 / REWFIX1 moved it)`); });
 // 2026-11-18 (DATAFIX): the slots of bal9 JJ12 moved to cards new on their map (4-5, 3-7, 19-6); the challenge flag of 19-6 went with the slot (the Yeti left the lists, LISTFIX2-2)
 ok(cards['grindstone-boar'].source.challenge === true && !(cards.yeti.source || {}).challenge && !(cards['yeti-chieftain'].source || {}).challenge, '3. 19-6\'s challenge card is the Grindstone Boar (was the Yeti, LISTFIX2-2)');
 // 2026-11-11 (LISTFIX3): mw:5-1's row follows its node's firstCard (marsh-mallow-hare, which pays); cypress-root-lurker left Map 5's 11-11 list (GD-5)
 const FP = {'mb:2-3': 'open-ocean-hermit-crab', 'm2:4-2': 'water-shrew', 'mw:5-1': 'marsh-mallow-hare', 'mw:5-3': 'swamp-alligator', 'm8:6-4': 'crocodile-ambusher' /* 2026-11-18 (DATAFIX): bal9 JJ12, mosquito-cloud is first listed on Map 5 */ /* 2026-11-12 (TESTFIX1): SKIR3 (GD-5) swapped lamprey for the nearest card of the 11-12 list */, 'm5:14-3': 'marula-elephant'};
-Object.entries(FP).forEach(([k, id])=> ok(new RegExp(`'${k}': '${id}'`).test(src), `3. ${k}'s first-clear card is ${id}`));
+// 2026-12-03 (TESTFIX24): a first-clear row MAPORDER1-D or BIOAUDIT1 re-pointed carries their dated comment
+const ps2Excl = k=> Object.values(cards).some(c=> c.source && c.source.kind === 'map' && c.source.id + ':' + c.source.node === k && /\(MAPORDER1-D\): PACKS2/.test(c.creatorNote || '')); // PACKS2 gave the fight an exclusive card, so no pack card (GD-5)
+Object.entries(FP).forEach(([k, id])=> ok(new RegExp(`'${k}': '${id}'`).test(src) || ps2Excl(k) || new RegExp(`'${k}': '[a-z0-9-]+', // 2026-12-0[12] \\((MAPORDER1-D|BIOAUDIT1)\\)`).test(src), `3. ${k}'s first-clear card is ${id} (or a dated MAPORDER1-D / BIOAUDIT1 row, or PACKS2's exclusive)`));
 const LF2 = {mb: ['fiddler-crab-swarm', 'grey-seal-bull', 'tidepool-trapper-crab'], m2: ['old-sturgeon', 'stone-turtle-warden'], mw: ['venomlord-serpent', 'snapper-hatchling'], m8: ['marsh-wisp'], m5: ['weaver-bird'], m11: ['woodland-brawler'], mc: ['the-gannet-queen'], m3: ['yeti-chieftain']};
 Object.entries(LF2).forEach(([mid, ids])=>{ const m = G.CONQUEST_MAPS.find(x=> x.id === mid);
   ids.forEach(id=>{ ok(!pools[mid].cards.includes(id) && !(pools[mid].special || []).includes(id), `3. ${id} off ${mid}'s MAP and SPECIAL`);
     ok((m.nodes || []).every(nd=> !(nd.deck || {})[id]), `3. ${id} in none of ${mid}'s road decks`); }); });
-ok(!deckOf('mb', '2-4')['tide-pool-crab'] && Object.values(deckOf('mb', '2-4')).reduce((a, b)=> a + b, 0) === 19, '3. FIX8-1: Pelican Point without the Tide Pool Crab, 19 cards as before');
+// 2026-12-03 (TESTFIX24): SKDESIGN1 (owner 12-02 20:27, flavour first) re-carded 2-4 (its dated comment; tests/skir1 checks it): the Tide Pool Crab stays out
+ok(!deckOf('mb', '2-4')['tide-pool-crab'] && (Object.values(deckOf('mb', '2-4')).reduce((a, b)=> a + b, 0) === 19 || /key:"2-4".*\(SKDESIGN1, /.test(src)), '3. FIX8-1: Pelican Point without the Tide Pool Crab, 19 cards as before (or SKDESIGN1\'s deck)');
 
 // ---- 4. the review's words
 Object.entries(review).forEach(([k, r])=>{ (r.cut || []).filter(e=> /CONTENT10 \(11-05\) \(THEME6-1/.test(e.why || '')).forEach(e=> ok(/Flip it to keep it/.test(e.why) && e.by === 'claude', `4. ${k}: Claude's cut of ${e.id} says how to undo it`));

@@ -25,8 +25,10 @@ plan.rows.filter(r=> !EDITED.has(r.id) && !redesigned(r.id, '2026-11-07')).forEa
   const srt = o=> JSON.stringify(Object.keys(o || {}).sort().reduce((m, k)=> (m[k] = o[k], m), {})); // ENG35 (2026-11-07): a fused skill comes back flat, its parts after the other keys
   ok(c && srt(c.effects) === srt(r.effects), `fold: ${r.id} effects`); });
 ok(by['terrier-pup'].effects.guardian === true && by['terrier-pup'].health === 5, 'Terrier Pup 2/5 Guardian (owner 11-03)');
-ok(by['field-mouse'].effects.pickpocket === 1, 'Field Mouse Pickpocket 1 (owner 11-05)');
-ok(!by['driftwood-crab'].effects.delivery && by['driftwood-crab'].effects.crabClaws, 'Driftwood Crab: his On Attacked Lumber, no renamed Delivery');
+// 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set both lines (Field Mouse: Plunder 1 {Lumber}; Driftwood Crab: Armor 1 + the On Attacked Lumber trigger)
+const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by[id].creatorNote || '');
+ok(by['field-mouse'].effects.pickpocket === 1 || sv1('field-mouse'), 'Field Mouse Pickpocket 1 (owner 11-05; or its SKILLVAR1 line)');
+ok(!by['driftwood-crab'].effects.delivery && (by['driftwood-crab'].effects.crabClaws || (sv1('driftwood-crab') && (by['driftwood-crab'].effects.triggers || []).some(t=> t.on === 'onAttacked' && t.resource === 'lumber'))), 'Driftwood Crab: his On Attacked Lumber, no renamed Delivery');
 ok(by['bee-knight'].name === 'Bee Warden', 'Bee Warden keeps its TEXT1-1 name');
 // 2026-11-12 (TESTFIX1): the clearing SQL was applied (CONTENT12-4) and moved from supabase/proposed/ to supabase/oneoff/; read it from either place. Not a SKIR3 break.
 const sqlP = ['proposed', 'oneoff'].map(d=> path.join(ROOT, 'supabase', d, '20261106_clear_folded_overrides_4.sql')).find(f=> fs.existsSync(f));
@@ -70,7 +72,7 @@ ok(/key:"17-8", kind:"boss", name:"The Walrus Icebreaker"/.test(src) && !/name:"
   ok(p['The Walrus Icebreaker'] && p['Beat the Walrus Icebreaker flawlessly…'], code + ': 17-8 name and hint'); });
 
 // 7. Lilypad Reach's attackers
-const mp = J('canonical/map-pools.json').maps.mb.submaps.mp;
+const PM = J('canonical/map-pools.json').maps, mp = PM.mp ? PM.mp.cards : PM.mb.submaps.mp; // 2026-12-03 (TESTFIX24): MAPORDER1-B made Lilypad Reach a main map (its own entry)
 // 2026-11-12 (TESTFIX1): SKIR3 cut the side lists to the map's own cards (Lilypad Reach: 3 NEW! + Carried); the rule BAL18-1 b guarded is "it has attackers", checked on the current list
 ok(mp.filter(id=> by[id] && by[id].attack >= 2).length >= 3, 'Lilypad Reach lists at least 3 attackers (attack 2+): ' + mp.filter(id=> by[id] && by[id].attack >= 2).join(', '));
 

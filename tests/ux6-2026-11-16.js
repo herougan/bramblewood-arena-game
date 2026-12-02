@@ -26,7 +26,8 @@ async function browser(){
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'docs', 'screens', 'ux6');
   if(SHOTS) fs.mkdirSync(OUT, {recursive:true});
-  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
+  // 2026-12-03 (TESTFIX24): the units are put by slot number, which needs a slot mode; the Arena's day ruleset can be a gravity mode (Collapse, as on 12-03), so the test fixes Standard
+  const INIT = "localStorage.setItem('bramblewood_arena_ruleset','standard'); localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   const SETUP = `(()=>{ const m = matchState, E = m.engine, defs = getCardDefs();
     const ids = Object.keys(defs).filter(id=> !defs[id].token && !defs[id].hidden && (defs[id].attack||0) >= 2 && (defs[id].health||0) >= 4 && defs[id].art && !defs[id].cardType && !defs[id].leader).slice(0, 40);
     let k = 0; [1, 2].forEach(pid=>{ const P = m.players[pid]; E.allBoardCards(P).slice().forEach(c=>{ c.hp = 0; }); E.removeDeadCards(m.players, m.sideOf, {}, m.stats, []);

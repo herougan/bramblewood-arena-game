@@ -109,8 +109,12 @@ ok(/my:'canopy-bower'/.test(app) && /const id = \(m\.sub && MAP_CASTLE\[m\.id\]\
   ok(m.nodes.length === 5 && m.nodes.every(nd=> castleOf('my', nd) === 'canopy-bower'), '3 all five Canopy fights defend the Canopy Bower');
   ok(s.nodes.filter(nd=> nd.deck && !nd.characterId).every(nd=> castleOf('m5', nd) === 'acacia-kraal'), '3 Savanna Reaches keeps the Acacia Kraal');
   const CANOPY_KEYS = new Set(['phase', 'canopy', 'field', 'terrain', 'woods', 'aiGuardLethal', 'weatherMap']);
-  m.nodes.forEach(nd=>{ const r = G.fightRules('my', nd); const odd = Object.keys(r).filter(k=> !CANOPY_KEYS.has(k));
-    ok(r.canopy === true && r.field === 'rain' && r.woods === true && (!r.terrain || r.terrain.name === 'Old Woods') && !odd.length, `3 ${nd.key}: canopy fields only (High Canopy, rain, Old Woods${odd.length ? '; odd: ' + odd : ''})`); }); }
+  // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01) gives each Canopy fight 1-2 fields of the map's pool (canopy, rain, thunderstorm, tall grass)
+  // in canonical/map-fields.json, which win over CONTENT18's High Canopy + rain on all five: a fight plays its file's fields, in the Old Woods, nothing else
+  const F3 = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'canonical', 'map-fields.json'), 'utf8')).maps.my;
+  m.nodes.forEach(nd=>{ const r = G.fightRules('my', nd), f3 = (F3.fights[nd.key] || {}).rules || {}; const odd = Object.keys(r).filter(k=> !CANOPY_KEYS.has(k) && !(k in f3));
+    const mine = Object.entries(f3).filter(([, v])=> v !== false).every(([k, v])=> JSON.stringify(r[k]) === JSON.stringify(v));
+    ok(!!F3.fights[nd.key] && mine && (F3.fights[nd.key].fields || []).every(x=> F3.pool.includes(x)) && r.woods === true && (!r.terrain || r.terrain.name === 'Old Woods') && !odd.length, `3 ${nd.key}: its FIELD3 fields only (${(F3.fights[nd.key] || {}).fields}), Old Woods${odd.length ? '; odd: ' + odd : ''}`); }); }
 { const U = (id, arch, o)=> Object.assign({id, name:id, attack:3, health:6, wait:0, cost:0, effects:{}, archetypes: arch}, o || {});
   const defs = Object.assign({}, H.loadCardDefs(), {'x-jungle': U('x-jungle', ['Rainforest']), 'x-plains': U('x-plains', ['Ape', 'Savanna']), 'x-pond': U('x-pond', ['Pond'])});
   const so = id=> id === 1 ? 'A' : 'B', all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];

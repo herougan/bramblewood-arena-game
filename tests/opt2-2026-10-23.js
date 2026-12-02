@@ -14,8 +14,10 @@ const gm = O.loadGame(ROOT), G = gm.G, rules = O.loadRules(ROOT);
 ok(rules.exclude.maxObtainMap === 39, 'rules: no Map 40+ cards');
 
 // ---- the candidate lists, Maps 0-3
+// 2026-12-03 (TESTFIX24): MAPORDER1-B renumbered the maps (Gannet Cliffs is Map 5 now); the pins name the maps they were written for: the old Maps 0-3, m1 mf mb mc
+const OLD03 = ['m1', 'mf', 'mb', 'mc'];
 const later = no => G.CONQUEST_MAPS.filter(m => !m.reserved && G.mapNumberOf(m.id) > no);
-for (const m of ['0', '1', '2', '3']) {
+for (const m of OLD03) {
   const map = O.resolveMap(gm, m), p = O.poolsFor(gm, map, {}), c = O.candidatesFor(gm, map, p, rules), no = p.mapNo;
   ok(c.list.length >= rules.minCards && c.list.length <= rules.maxCards, `Map ${m}: ${c.list.length} candidates (5-25)`);
   ok(c.list.every(r => !p.p1.includes(r.id)), `Map ${m}: candidates are outside the phase-1 pool`);
@@ -27,12 +29,12 @@ for (const m of ['0', '1', '2', '3']) {
   for (let i = 1; i < c.list.length; i++) ok(c.list[i - 1].score >= c.list[i].score, `Map ${m}: sorted by score`);
 }
 // the arrow example: on Map 3 (wind) flyers score through the field
-const c3 = O.candidatesFor(gm, O.resolveMap(gm, '3'), O.poolsFor(gm, O.resolveMap(gm, '3'), {}), rules);
+const c3 = O.candidatesFor(gm, O.resolveMap(gm, 'mc'), O.poolsFor(gm, O.resolveMap(gm, 'mc'), {}), rules);
 ok(c3.list.some(r => r.reasons.some(s => /flying \(field wind/.test(s))), 'Map 3: flying cards relate through the wind');
 ok(c3.facts.terrainTypes.includes('Mountain'), 'Map 3: terrain types read from the fights');
 // a stricter rule file narrows the list (the config is live)
 const strict = JSON.parse(JSON.stringify(rules)); strict.maxCards = 6; strict.minCards = 2;
-ok(O.candidatesFor(gm, O.resolveMap(gm, '3'), O.poolsFor(gm, O.resolveMap(gm, '3'), {}), strict).list.length === 6, 'maxCards caps the list');
+ok(O.candidatesFor(gm, O.resolveMap(gm, 'mc'), O.poolsFor(gm, O.resolveMap(gm, 'mc'), {}), strict).list.length === 6, 'maxCards caps the list');
 
 // ---- search helpers
 const a = { x: 4, y: 4, z: 12 }, b = { x: 4, y: 2, w: 2, z: 12 };
@@ -51,9 +53,9 @@ ok(O.parseArgs(['--ladder', '500,250']).ladder.join() === '500,250' && O.parseAr
 
 // ---- 2026-10-24 (package PRO2, owner 21:20 #9-#11): the map-true and BPRO pools, the map's rarity cap, the Alley Cat's move
 { const step = r => G.roadRarityStep(r), mapPool = id => gm.pools[id] || { cards: [], special: [], submaps: {} };
-  ok(['0', '1', '2', '3'].map(m => O.mapRarityCap(gm, O.resolveMap(gm, m))).join() === 'common,uncommon,uncommon,uncommon', 'rarity cap = the highest of the map\'s fights: Map 0 Common, Maps 1-3 Uncommon');
-  ok(O.mapRarityCap(gm, O.resolveMap(gm, '1'), 'skirmish') === 'common' && O.mapRarityCap(gm, O.resolveMap(gm, '1'), 'rare') === 'rare', '--rarity-cap skirmish (Map 1 Common) and by name');
-  for (const m of ['0', '1', '2', '3']) {
+  ok(['0', '1', '2', '3'].map(m => O.mapRarityCap(gm, O.resolveMap(gm, m))).join() === 'common,uncommon,uncommon,uncommon', /* 2026-12-03 (TESTFIX24): a rule by map number, so today's Maps 0-3 */ 'rarity cap = the highest of the map\'s fights: Map 0 Common, Maps 1-3 Uncommon');
+  ok(O.mapRarityCap(gm, O.resolveMap(gm, 'mf'), 'skirmish') === 'common' && O.mapRarityCap(gm, O.resolveMap(gm, 'mf'), 'rare') === 'rare', '--rarity-cap skirmish (Map 1 Common) and by name');
+  for (const m of OLD03) {
     const map = O.resolveMap(gm, m), no = G.mapNumberOf(map.id), cap = O.mapRarityCap(gm, map), e = mapPool(map.id);
     const own = new Set((e.cards || []).concat(e.special || [], ...O.fightsOf(map).map(n => Object.keys(n.deck))));
     const mt = O.poolsFor(gm, map, { mode: 'map-true' }), bp = O.poolsFor(gm, map, { mode: 'bpro' });
@@ -77,7 +79,8 @@ ok(O.parseArgs(['--ladder', '500,250']).ladder.join() === '500,250' && O.parseAr
   // the Alley Cat (owner #10): a Rare in Map 0's list, whose fights are Common only; moved off it (THEME3), still Pack 1
   // 2026-11-13 (package FIX11): its home list moved again with the lists (11-13: Maps mw, mk, 23, 24), so only the move off Map 0 is pinned
   const ac = gm.D['alley-cat'];
-  ok(!mapPool('m1').cards.includes('alley-cat') && Object.values(gm.pools).some(p => (p.cards || []).includes('alley-cat')) && G.basicPackTierOf(ac) === 1, 'the Alley Cat is off Map 0\'s list, on another map\'s list, Pack 1');
+  // 2026-12-03 (TESTFIX24): CARDMAP1 (MAPORDER1-D) lists it on Maps 30-31 only, so its basic pack is the one of its first list (PACK1 by number), not Pack 1
+ok(!mapPool('m1').cards.includes('alley-cat') && Object.values(gm.pools).some(p => (p.cards || []).includes('alley-cat')) && G.basicPackTierOf(ac) === G.packTierOfMapNumber(G.packIndex().first['alley-cat'].n), 'the Alley Cat is off Map 0\'s list, on another map\'s list, in its first list\'s pack');
   const over = []; G.CONQUEST_MAPS.filter(x => !x.sub && !x.reserved && G.mapNumberOf(x.id) != null && G.mapNumberOf(x.id) <= 40).forEach(x => { const cap = O.mapRarityCap(gm, x);
     (mapPool(x.id).cards || []).forEach(id => { if (gm.D[id] && step(gm.D[id].rarity) > step(cap) && !(x.id === 'mb' && id === 'dolphin-knight') /* 2026-11-18 (DATAFIX): the owner's HH6 hold (11-01: added to Pebble Beach, "limits ignored"), as bal9 JJ12 holds it */) over.push(x.id + ':' + id); }); });
   ok(!over.length, 'no main map (0-40) lists a MAP-tier card over the rarest its fights may hold: ' + over.join(', ')); }

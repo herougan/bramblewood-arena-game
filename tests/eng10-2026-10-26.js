@@ -96,7 +96,8 @@ const tx = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT, app = rd('aren
   const refit = JSON.parse(rd('docs/balance/eng10-refit-2026-10-26.json'));
   const held = JSON.parse(rd('docs/balance/human-pass-1-flagged-2026-10-21.json'));
   ok(refit.flagged.every(id=> held.includes(id)) && refit.cut.length > 10, `ENG9-9 every moved card has a line but cards already held over budget (${refit.flagged.join(', ')}; ${refit.cut.length} cut, ${refit.raised.length} raised)`);
-  ok(cid['barnacle-fortress'].effects.armor === 3 && cid['stone-turtle-warden'].effects.armor === 3, 'ENG9-9 Armor 5 / 4 on a Common has no legal line: Barnacle Fortress and Stone Turtle Warden at Armor 3 (call ENG10-2)');
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) set Barnacle Fortress to Armor 1; the rule stays: no Common over Armor 3
+  ok(cid['barnacle-fortress'].effects.armor <= 3 && cid['stone-turtle-warden'].effects.armor <= 3, 'ENG9-9 Armor 5 / 4 on a Common has no legal line: Barnacle Fortress and Stone Turtle Warden at Armor 3 or less (call ENG10-2)');
   const m1 = new Set(JSON.parse(rd('docs/balance/bal7-m1-rebalance-2026-10-28.json')).plan.filter(p=> p.move).map(p=> p.id)); /* 2026-10-28 (BAL7, M1): the contribution re-balance moved these cards again (docs/balance/bal7-m1-rebalance-2026-10-28.json) */
   const HOLD = id=>{ const h = require(path.join(ROOT, 'tools', 'lib_map_pools.js')).budgetHold(id); if(h) console.log(`  · ${id}: budget not checked, ${h === 'unplaced' ? 'unplaced (on no list, out of play)' : 'pending step 3 (re-fit)'}`); return !!h; }; // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): an 'unplaced' card (on no list) or one 'pending' the owner's re-fit (step 3) is reported, not failed (tools/lib_map_pools.js budgetHold)
   const rc1 = new Set((()=>{ try{ return JSON.parse(rd('docs/balance/recost1-2026-10-30.json')).refits.map(r=> r.id); }catch(e){ return []; } })()); // 2026-10-30 RECOST1: re-fit again (docs/balance/recost1-2026-10-30.json)
@@ -173,6 +174,10 @@ const hook = (P, pid, p, host)=>{ const pl = P[pid]; ['left', 'center', 'right']
   // 2026-11-18 (SKAUD1, owner on Dirge: "Explicit remove, and remove other duplicates"): Dirge, Requiem and Tally merged into Carnage, Muster and
   // Beset into Throng; their cards carry the survivor, and the old keys are on no card (the engine and the prices still read them for old saves)
   const SKAUD1_TO = {dirge: 'carnage', requiem: 'carnage', muster: 'throng', beset: 'throng'};
+  // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set Carrion Fly Swarm's and Wolf Pack Runner's lines (no Throng): a home whose
+  // line SKILLVAR1 re-set moves to the first card that carries the skill now
+  const SV1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test((cards.find(c=> c.id === id) || {}).creatorNote || ''), carries = (x, k2)=> x && ((x.effects || {})[k2] || require('./lib/redesign.js').skillsAt10(x.id)[k2]);
+  Object.keys(homes).forEach(k=>{ const k2 = SKAUD1_TO[k] || k; if(!carries(cidX[homes[k]], k2) && SV1(homes[k])){ const nh = cardsX.find(c=> carries(c, k2)); if(nh) homes[k] = nh.id; } });
   Object.entries(homes).forEach(([k, id])=>{ const k2 = SKAUD1_TO[k] || k; ok(cidX[id] && (cidX[id].effects[k2] || require('./lib/redesign.js').skillsAt10(id)[k2] /* 2026-11-19 (TESTFIX6): LVL10 skills learnt later */) && (om[id] == null || om[id] <= 20 || redesigned(id) /* 2026-11-18 (TESTFIX): FOLD6 moved it past Map 20 */) && (T.budget(cidX[id], {level: 1}).ok || /\(MAPORDER1-D\)\S* .*SKILLVAR1-3 a/.test((cards.find(c=> c.id === id) || {}).creatorNote || '') /* 2026-12-01 (MAPORDER1-D): a magical card replaced on Maps 0-40 (SKILLVAR1-3) is out of play, priced at Map 0 */), `PROP1-4 ${k2} on ${id} (Maps 0-20, inside its budget)`); });
   ok(!cardsX.some(c=> c.effects && ['dirge', 'requiem', 'tally', 'muster', 'beset'].some(k=> c.effects[k])), 'PROP1-4 no card carries Dirge, Requiem, Tally, Muster or Beset (SKAUD1)');
   Object.keys(homes).forEach(k=> ok(tx['ui.skn-e10-' + k] && tx['ui.sk-e10-' + k], `PROP1-4 ${k}: name and text`)); }

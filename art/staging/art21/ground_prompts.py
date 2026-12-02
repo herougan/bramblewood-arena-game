@@ -1,0 +1,45 @@
+import json,sys
+T="Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, strict top-down view looking straight down at the ground from directly above, very close to the ground, %s filling the whole frame, large readable %s, a few small %s only along the left and right edges, calm open even middle, one bright accent of %s only at an edge or corner, nothing in the middle, no creatures, no path, no text"
+M=[
+('mf','dry brown scrub grass and pale earth','tufts of dry grass and cracked soil','thistle clumps and dry twigs','purple thistle flowers'),
+('mq','lush green clover meadow','clover leaves and white clover flowers','clover bushes and small stones','yellow buttercups'),
+('ml','trampled golden-green long grass','flattened grass blades laid in swirls','tall standing grass walls','orange wildflowers'),
+('mc','pale grey sea-cliff rock ledge','cracked rock slabs with white streaks and lichen','sea thrift cushions and pebbles','pink sea thrift flowers'),
+('mp','calm shallow green pond water','soft ripples and floating duckweed','large lily pads and reeds','a white water lily flower'),
+('mw','murky green swamp water and mud','floating duckweed, algae swirls and mud','twisted cypress roots and reeds','yellow flag iris flowers'),
+('m8','black peaty bog mud and dark moss','wet peat clumps and dark moss','dead reeds and bog roots','orange bracket fungus'),
+('mh','dark bramble thicket earth','fallen leaves and thorny vine stems on the soil','thick bramble thickets','red bramble berries'),
+('mr','reddish-brown redwood needle litter','fallen needles and bark flakes','huge redwood roots and ferns','green wood sorrel leaves'),
+('mo','gnarled old root and bramble floor','twisted roots and fallen leaves','old bramble stems and knotted roots','purple blackberries'),
+('mk','shallow teal tidal water over mud','rippled mud and drifting kelp strands','mangrove roots and kelp','an orange starfish'),
+('m2','damp mossy sunken stone floor','cracked mossy flagstones and small puddles','ferns and moss clumps','pale blue forget-me-not flowers'),
+('m7','pale sandy seabed with coral rubble','current ripples in the sand and shell bits','coral branches and sea fans','bright orange coral'),
+('mj','dark blue deep seabed silt','silt ripples and scattered shells','dark kelp stalks and rocks','a pale yellow shell'),
+('m5','dry golden savanna grass and red dust','dust cracks and short dry grass tufts','acacia thorn twigs and rocks','orange wildflowers'),
+('my','broad green jungle canopy leaves and mossy bark','overlapping big leaves and moss on a wide branch top','hanging vines and leaf clusters','a red bromeliad flower'),
+('mpd','pale bleached desert sand and cracked clay','dry cracks and shallow wind ripples','bone-white stones and dry shrubs','small orange desert flowers'),
+('mt','dark pine needle litter with patches of snow','fallen pine needles, cones and thin snow','pine roots and snowy ferns','red lingonberries'),
+('m6','frozen tundra moss and lichen with thin frost','frosted moss, lichen and grey pebbles','grey boulders and dry grass','purple wolfsbane flowers'),
+('mi','smooth pale blue ice','frost cracks and frozen air bubbles','ice crystals and snow drifts','deep blue ice crystals'),
+('mfr','frozen fen with frosty mud and flattened reeds','ice-crusted mud, frost and flattened reeds','frozen reeds and ice-rimmed puddles','amber reed tips'),
+('m10','grey mountain rock ledge','cracked grey rock and scattered straw twigs','nest twigs and loose feathers','one blue feather'),
+('mv','worn ancient stone vault floor','dusty cracked flagstones with sand drifts','old broken pillars and feathers','a golden feather'),
+('m21','snow-dusted mountain summit rock','windswept snow and bare grey rock','snow drifts and rock spurs','tiny blue gentian flowers'),
+('m22','dark basalt rock with frost','frost-crusted black basalt plates','frost crystals on the left and glowing orange lava cracks on the right','orange lava cracks'),
+('m3','grey volcanic ash and cinders','ash drifts, cinders and small charred twigs','charred stumps and rocks','orange embers'),
+('m9','black basalt foundry floor','smooth black basalt slabs with fine cracks','channels of orange molten metal and rubble','orange molten metal'),
+('me','scorched dark volcanic rock','cracked scorched rock and ash','pools of orange lava and rock spires','yellow-orange lava'),
+('m11','broken grey granite','shattered granite plates and gravel','jagged boulders and crevices','yellow lichen'),
+('m4','damp grey cave floor stone and gravel','wet stone, gravel and small puddles','stalagmites and rocks','blue crystals'),
+('mn','dark cave floor with mineral veins','dark rock with glittering mineral veins and gravel','crystal clusters and rocks','turquoise and violet crystals'),
+('mlb','packed brown burrow earth','packed soil, small pebbles and thin roots','tangled roots and dug-out soil mounds','golden grain seeds'),
+('mjd','near-black damp stone and cave earth','damp black stone with faint pale roots','cave moss and dark rocks','pale blue cave fungus'),
+('mj1','deep jungle floor of leaf litter and big roots','fallen big leaves and thick roots','giant ferns and buttress roots','red heliconia flowers'),
+('mj2','muddy jungle river bank','wet mud, big leaves and shallow puddles','giant leaves and reeds','orange orchids'),
+('mj3','mossy jungle rock floor','moss-covered stones, ferns and leaf litter','ferns and mossy boulders','blue jungle flowers'),
+('mj4','dense jungle floor of vines and giant leaves','tangled vines and overlapping giant leaves','hanging vines and big leaves','yellow jungle flowers'),
+]
+def prompt(i): g=M[i]; return T%g[1:]
+if __name__=='__main__':
+    a,b=int(sys.argv[1]),int(sys.argv[2])
+    for i in range(a,b): print(M[i][0], prompt(i))

@@ -141,6 +141,8 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   const df1 = (tier, mapN, rarity)=> Math.max(Math.min({1: 0, 2: 7, 3: 14}[tier], mapN), ({uncommon: 1, rare: 5, veryrare: 10, superrare: 20})[rarity] || 0); // 2026-10-24 (package BAL2, DF-1): a pack card's map is the first main-line map it can be had on (its pack: Pack 1 Map 0, 2 Map 7, 3 Map 14, or its pool map if earlier), not its pool map
   const SC = require(path.join(ROOT, 'tools/card_retune_2026_10_19.js')).SC, T = SC.make(sc);
   const HOLD = id=>{ const h = require(path.join(ROOT, 'tools', 'lib_map_pools.js')).budgetHold(id); if(h) console.log(`  · ${id}: budget not checked, ${h === 'unplaced' ? 'unplaced (on no list, out of play)' : 'pending step 3 (re-fit)'}`); return !!h; }; // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): an 'unplaced' card (on no list) or one 'pending' the owner's re-fit (step 3) is reported, not failed (tools/lib_map_pools.js budgetHold)
+  // 2026-12-03 (TESTFIX24): BIOAUDIT1 (12-02, owner's standing order) made the Great Skua mc 3-7's reward (biome fit): a card it re-sourced to a fight is accepted
+  const bio = id=> { const x = c(id); return !!(x && x.source && x.source.kind === 'map' && /\(BIOAUDIT1\): takes [^.]* and its reward/.test(x.creatorNote || '')); };
   Object.entries(NEWC).forEach(([id, [k, map, tier, mapN]])=>{ const x = c(id); const b = x && T.budget(x, {level: 1});
     // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): a card THEME2 leaves off its map's list is on no list (obtain map 0, not obtainable yet)
     // 2026-11-04 (TESTFIX1): the lists follow THEME3 / THEME4 now (CONTENT4-1, THEME3/4 applied) and PACK1 (2026-10-28) takes a pack card's obtain map from
@@ -149,7 +151,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
     // 2026-11-11 (LISTFIX3): the obtain map is the game's (cardObtainMap: the earlier of its first list and the map its pack is paid from, Pack 1 Map 0):
     // the 11-11 admin adds list the Great Skua on Map 2, a Pack 1 card, so Map 0 (was: its first list's number, true only after its pack's first map)
     const LBG = require(path.join(ROOT, 'tools', 'lib_bramble.js')), placed = first || LBG.G.basicPackTierOf(LBG.CARD_DEFS_BASELINE[id]) /* 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra has its pack's map */ ? (obtain[id] || 0) === LBG.G.cardObtainMap(LBG.CARD_DEFS_BASELINE[id]) : !(obtain[id] || 0);
-    ok(x && (x.effects[k] || redesigned(id)) /* 2026-11-18 (TESTFIX): the redesign re-set its skills (Great Skua: Bleed 2) */ && x.source && x.source.kind === 'pack' && x.source.tier === tier && x.source.map === map && !x.awaitingSource && placed,
+    ok(x && (x.effects[k] || redesigned(id)) /* 2026-11-18 (TESTFIX): the redesign re-set its skills (Great Skua: Bleed 2) */ && x.source && ((x.source.kind === 'pack' && x.source.tier === tier && x.source.map === map && placed) || bio(id)) && !x.awaitingSource,
       `new card ${id}: ${k}, Pack ${tier} @ ${map} (Map ${mapN}), ${onT2 ? 'in its pool' : 'on no list (THEME2)'} (${x && JSON.stringify(x.source)}, obtain ${obtain[id]})`);
     ok(x && b && ((b.ok && b.x1 <= b.N) || HOLD(id)), `${id} inside the budget (${x && x.attack}/${x && x.health}, 2A+H+S ${b && b.x1} <= N ${b && b.N})`);
     ok(x && x.uuid && x.numericId, `${id} has its uuid and numericId`); });
