@@ -1,0 +1,36 @@
+{"map":"mj","key":"10-A-1","code":"16-1","target":90,"before":98.3,"tuneBase":98,"tune":98,"tried":13,"what":[],"ms":35025}
+{"map":"mu","key":"7-2","code":"9-2","target":82.5,"before":74.3,"tuneBase":78,"tune":83,"tried":9,"what":["fungus-gnat-cloud -> leopard-slug"],"after":80.8,"kept":true,"ms":104175}
+{"map":"mo","key":"0-B-1","code":"12-1","target":90,"before":81.5,"tuneBase":88,"tune":88,"tried":18,"what":[],"ms":83676}
+{"map":"mw","key":"5-2","code":"7-2","target":84,"before":92.8,"tuneBase":95,"tune":86,"tried":6,"what":["swamp-alligator -> bog-leech"],"after":88.5,"kept":true,"ms":40809}
+{"map":"mpd","key":"18-A-1","code":"20-1","target":90,"before":98.5,"tuneBase":100,"tune":100,"tried":12,"what":[],"ms":70035}
+{"map":"mr","key":"13-1","code":"11-1","target":90,"before":99,"tuneBase":98,"tune":98,"tried":7,"what":[],"ms":49447}
+{"map":"m8","key":"6-7","code":"8-7","target":60,"before":51.3,"tuneBase":66,"tune":66,"tried":16,"what":[],"ms":60666}
+{"map":"mr","key":"13-3","code":"11-3","target":80,"before":89,"tuneBase":90,"tune":83,"tried":13,"what":["beaver-feller -> monarch-wingblade"],"after":91.3,"kept":false,"ms":102013}
+{"map":"mp","key":"2-A-1","code":"6-1","target":90,"before":99,"tuneBase":99,"tune":93,"tried":13,"what":["grow +4 (pond-algae first)"],"after":94.8,"kept":true,"ms":58330}
+{"map":"mf","key":"1-1","code":"1-1","target":90,"before":99.3,"tuneBase":100,"tune":100,"tried":15,"what":[],"ms":13135}
+{"map":"m7","key":"10-4","code":"15-4","target":77.1,"before":67.8,"tuneBase":66,"tune":75,"tried":10,"what":["sea-turtle-elder -> leafy-sea-dragon"],"after":70.5,"kept":true,"ms":23327}
+{"map":"mj","key":"10-A-5","code":"16-5","target":40,"before":30.8,"tuneBase":27,"tune":38,"tried":1,"what":["fight level 4 -> 3.5 (schedule 4)"],"after":41,"kept":true,"ms":26468}
+{"map":"m1","key":"0-4","code":"0-4","target":45,"before":35.8,"tuneBase":39,"tune":39,"tried":1,"what":[],"ms":3967}
+{"map":"md","key":"18-3","code":"19-3","target":78,"before":87.3,"tuneBase":85,"tune":85,"tried":3,"what":[],"ms":29232}
+{"map":"mq","key":"1-A-5","code":"2-5","target":40,"before":49.5,"tuneBase":48,"tune":37,"tried":15,"what":["field-crow -> springtail-hopper"],"after":36.3,"kept":true,"ms":55738}
+{"map":"m8","key":"6-8","code":"8-8","target":40,"before":30.5,"tuneBase":40,"tune":40,"tried":4,"what":[],"ms":10790}
+{"map":"mk","key":"9-6","code":"13-6","target":60,"before":50.5,"tuneBase":57,"tune":57,"tried":18,"what":[],"ms":76222}
+{"map":"md","key":"18-4","code":"19-4","target":62,"before":52.5,"tuneBase":56,"tune":62,"tried":2,"what":["field sandstorm off (heatwave+sandstorm -> heatwave)"],"after":72.5,"kept":false,"ms":42375}
+{"map":"mpd","key":"18-A-4","code":"20-4","target":77.1,"before":86.8,"tuneBase":86,"tune":77,"tried":15,"what":["horned-lizard -> dune-jackal-scout"],"after":85.5,"kept":false,"ms":116769}
+{"map":"mo","key":"0-B-2","code":"12-2","target":75,"before":85,"tuneBase":88,"tune":78,"tried":15,"what":["hedgehog-herbalist -> garden-tiger-moth"],"after":66.8,"kept":false,"ms":100562}
+{"map":"mg","key":"2-B-3","code":"4-A-3","target":75,"before":84.5,"tuneBase":83,"tune":67,"tried":11,"what":["open-ocean-hermit-crab -> raccoon-nightcrew"],"after":69.3,"kept":true,"ms":142281}
+{"map":"mf","key":"1-2","code":"1-2","target":80,"before":90,"tuneBase":94,"tune":88,"tried":15,"what":["dormouse -> terrier-pup"],"after":89.3,"kept":false,"ms":38034}
+{"map":"ml","key":"15-1","code":"3-1","target":90,"before":100,"tuneBase":100,"tune":100,"tried":6,"what":[],"ms":19378}
+{"map":"ml","key":"15-5","code":"3-5","target":66,"before":76,"tuneBase":81,"tune":81,"tried":8,"what":[],"ms":38122}
+{"map":"mp","key":"2-A-3","code":"6-3","target":78,"before":88.3,"tuneBase":89,"tune":85,"tried":17,"what":["pond-algae -> water-shrew"],"after":85.8,"kept":true,"ms":127754}
+{"map":"mw","key":"5-3","code":"7-3","target":68,"before":78,"tuneBase":83,"tune":74,"tried":10,"what":["marsh-mallow-hare -> bog-leech"],"after":77.3,"kept":false,"ms":49263}
+{"map":"mq","key":"1-A-1","code":"2-1","target":90,"before":78.3,"tuneBase":83,"tune":83,"tried":13,"what":[],"ms":62978}
+{"map":"ms","key":"5-A-3","code":"7-A-3","target":60,"before":70,"tuneBase":69,"tune":56,"tried":15,"what":["cypress-root-lurker -> crocodile-ambusher"],"after":57.8,"kept":true,"ms":114863}
+{"map":"my","key":"14-A-2","code":"18-2","target":80,"before":94.5,"tuneBase":94,"tune":91,"tried":9,"what":["camouflage-frog -> silverback-brawler"],"after":93,"kept":false,"ms":72152}
+{"map":"ms","key":"5-A-1","code":"7-A-1","target":90,"before":79.8,"tuneBase":76,"tune":76,"tried":7,"what":[],"ms":22148}
+{"map":"mp","key":"2-A-6","code":"6-6","target":60,"before":76.8,"tuneBase":83,"tune":75,"tried":21,"what":["water-shrew -> pond-algae"],"after":86,"kept":false,"ms":62625}
+{"map":"mu","key":"7-6","code":"9-6","target":40,"before":27.8,"tuneBase":24,"tune":31,"tried":12,"what":["puffball-bombardier -> fungus-gnat-cloud"],"after":26.8,"kept":false,"ms":49278}
+{"map":"md","key":"18-7","code":"19-7","target":40,"before":53,"tuneBase":47,"tune":47,"tried":7,"what":[],"ms":52876}
+{"map":"mf","key":"1-4","code":"1-4","target":80,"before":94.8,"tuneBase":94,"tune":94,"tried":8,"what":[],"ms":11050}
+{"map":"mf","key":"1-5","code":"1-5","target":40,"before":54.8,"tuneBase":60,"tune":49,"tried":6,"what":["meadow-rabbit -> terrier-pup"],"after":57.5,"kept":false,"ms":12504}
+{"map":"mpd","key":"18-A-5","code":"20-5","target":72.9,"before":91.5,"tuneBase":99,"tune":93,"tried":23,"what":["fennec-fox -> pale-oryx"],"after":92.3,"kept":false,"ms":95179}

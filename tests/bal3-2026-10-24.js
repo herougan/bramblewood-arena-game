@@ -26,7 +26,7 @@ ok(!/enemyLevel:[\d.]+ \/\* 2026-10-23 \(LEAD\)/.test(src), '1. no LEAD Enemy le
 const SIDE24 = {'18-A-9': 3};
 // 2026-12-02 (ROAD1202, owner ROADFIX8-2 a "Lower those fights' level and soften their fields"): too-hard road fights the deck alone could not bring
 // near their target fight below the schedule (docs/balance/road1202-r*.jsonl, at most 2 under it)
-const ROADFIX82 = {'18-5': 3.5, '14-1': 2.5, '14-3': 3, '14-4': 3, '14-5': 3, '14-6': 3, '14-7': 2.5, '14-8': 3, '10-6': 3, '10-7': 3, '10-9': 3, '2-2': 0.5, '3-7': 1.5, '6-4': 1};
+const ROADFIX82 = {'18-5': 3.5, '14-1': 2.5, '14-3': 3, '14-4': 3, '14-5': 3, '14-6': 3, '14-7': 2.5, '14-8': 3, '10-6': 3, '10-7': 3, '10-9': 3, '2-2': 0.5, '3-7': 1.5, '6-4': 1, '10-A-5': 3.5};
 { const left = [];
   MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(n.enemyLevel != null && n.enemyLevel !== '' && !n.challenge && SIDE24[n.key] !== n.enemyLevel && ROADFIX82[n.key] !== n.enemyLevel) left.push(n.key); }); });
   ok(!left.length, '1. only challenge skirmishes carry an Enemy level: ' + left.join(', '));

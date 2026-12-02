@@ -3,7 +3,7 @@
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
 ## 2026-12-02 Package ROAD1202 (road curve rounds after the release; owner-approved re-tune, ROADFIX8-1 a / ROADFIX8-2 a)
-- **Road (Maps 0-20, 400 games):** post1202d 67 in band / 87 within 10 / 38 beyond 20 of 151 -> post1202e 89 / 112 / 22. 47 fights changed: whole-card swaps inside tests/skir1's rules, 4 too-easy decks grown toward 20, 13 too-hard fights a lower level (up to 2 under the schedule), 2 Coral Current fights one field fewer (Tide off; docs/design/field3 + canonical/map-fields.json). Detail: `docs/balance/road-retune-2026-12-01.md`; tool `tools/road1202_tune_2026_12_02.js`.
+- **Road (Maps 0-20, 400 games):** post1202d 67 in band / 87 within 10 / 38 beyond 20 of 151 -> post1202e 89 / 112 / 22 (rounds 1-4) -> round 7 101 / 117 / 20. Whole-card swaps inside tests/skir1's rules, 5 too-easy decks grown toward 20, 16 too-hard fights a lower level (up to 2 under the schedule), 2 Coral Current fights one field fewer (Tide off; docs/design/field3 + canonical/map-fields.json). Detail: `docs/balance/road-retune-2026-12-01.md`; tool `tools/road1202_tune_2026_12_02.js`.
 
 ## 2026-12-02 Release (owner 11-30 23:46 "release when ready", 12-01 23:11 "execute the card and map changes when ready. then release", 12-02 "Release now")
 - **Maps:** Maps 0-50 in the new biome order (MAPORDER1-A/B), 13 side maps promoted, old saves keep every open map. Live map edits folded into the repo (clearing them waits for "apply it", MAPORDER1-6).

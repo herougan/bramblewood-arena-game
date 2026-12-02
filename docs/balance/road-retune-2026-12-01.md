@@ -54,4 +54,16 @@ The round totals came from the tool's own 400-game checks, which played each tri
 
 Changed: 47 fights. Levels (ROADFIX8-2 a): 17-1 2.5, 17-3 / 17-4 / 17-5 / 17-6 / 17-8 3, 17-7 2.5, 15-6 / 15-7 / 15-9 3, 19-5 3.5, 20-9 3 (SIDE2-4 e's level), 4-2 0.5. Fields: 15-2 Tide off (Mirage), 15-7 Tide off (Thunderstorm). Grown (ROADFIX8-1 a): 20-2 12 -> 20, 8-5 14 -> 18, 6-3 14 -> 18, 2-5 10 -> 18. Tests: skir1 82 failures (84 before); bal3 and bal20 accept the ROADFIX8-2 a levels, skir1 the 4 grown decks; bal3 / bal33 / lead / listfix2 / pale-desert / road-rarity / decisions fail exactly as on the base.
 
-Files: `road1202-r{1-4}.jsonl` (kept fixes), `-log.jsonl` (every fight tried), `skirmish-pass-road1202-r{1-4}-state.jsonl`, `skirmish-pass-post1202e.jsonl`, `skirmish-pass-road1202-r4-final.jsonl` (post1202e with the 3 reverts).
+### Rounds 5-7 (from post1202e with the 3 reverts; trial decks measured sorted, so each 400-game check equals the applied measure)
+100 tune games a trial (seeds 8900 / 9700 / 10100), round 6 on with 3 greedy steps, round 7 also the fights 8-10 off (in band only).
+
+| 151 road fights | in band | within 10 | beyond 20 | tried (400) / kept |
+|---|---|---|---|---|
+| road1202-r4-final (post1202e, 3 reverts) | 89 | 112 | 22 | |
+| round 5 | 91 | 114 | 20 | 23 / 9 |
+| round 6 | 93 | 116 | 20 | 12 / 2 |
+| round 7 (stopped after 36 of 61 fights; the 25 untried left as they are) | **101** | **117** (77.5%) | **20** (17 too hard, 3 too easy) | 20 / 9 |
+
+Stopped short of 85% within 10 (the server stopped the run twice). Added in rounds 5-7: levels 8-4 1, 5-7 1.5, 16-5 3.5 (ROADFIX8-2 a); 6-1 grown 11 -> 15 (ROADFIX8-1 a). Still beyond 20: Map 17 (Savanna, 7 fights, the deck and a level 1-1.5 under the schedule both tried), Map 15 (15-2/15-3), 10-1/10-4/10-5, 2-3, 4-A-4, 5-7, 9-6, 3-3/3-6/1-4 too easy. skir1: 81 failures (84 at the start).
+
+Files: `road1202-r{1-7}.jsonl` (kept fixes), `-log.jsonl` (every fight tried), `skirmish-pass-road1202-r{1-7}-state.jsonl`, `skirmish-pass-post1202e.jsonl`, `skirmish-pass-road1202-r4-final.jsonl` (post1202e with the 3 reverts), `road1202-revert.jsonl`.
