@@ -4102,7 +4102,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uq3-grad-reset": "Item colours",
   "ui.fx2-track": "Faction track",
   "ui.fx2-track-tip": "Your side's next faction card, and the map whose first clear gives it.",
-  "ui.fx2-limited": "Faction cards are limited: they can't be fused or melted."
+  "ui.fx2-limited": "Faction cards are limited: they can't be fused or melted.",
+  "ui.p3-foil-note": "Dresses your foil copies and Level 5+ cards. Tap again to take it off."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

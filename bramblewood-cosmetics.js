@@ -27,7 +27,7 @@
   var norm = {
     cos: function(o){ o = obj(o); var owned = {}, worn = {}, packs = {};
       Object.keys(obj(o.owned)).forEach(function(id){ var r = obj(o.owned[id]); if(id.length < 80) owned[id] = {at: num(r.at), kind: String(r.kind || '').slice(0, 20), ref: String(r.ref || '').slice(0, 40)}; });
-      Object.keys(obj(o.worn)).forEach(function(s){ var v = o.worn[s]; if(typeof v === 'string' && v.length < 80 && s.length < 30) worn[s] = v; else if(v === null) worn[s] = null; });
+      Object.keys(obj(o.worn)).forEach(function(s){ var v = o.worn[s]; if(typeof v === 'string' && v.length < 80 && s.length < 50) worn[s] = v; else if(v === null) worn[s] = null; }); // 2026-12-02 (package PERSONAL3): 'skin:<card id>' slots
       Object.keys(obj(o.packsOpened)).forEach(function(m){ if(/^\d{1,3}$/.test(m) && typeof o.packsOpened[m] === 'string') packs[m] = o.packsOpened[m]; });
       return {v: 1, owned: owned, worn: worn, wornAt: num(o.wornAt), seen: strs(o.seen), packsOpened: packs, skirmishDrops: num(o.skirmishDrops)}; },
     profile: function(o){ o = obj(o);
@@ -43,7 +43,8 @@
 
   // ---- catalogue ----
   function item(id){ return BY_ID[id] || null; }
-  function categoryOf(slot){ var s = PROFILE_SLOT[slot]; return s ? s.category : (CAT.categories[slot] ? slot : null); }
+  function categoryOf(slot){ var s = PROFILE_SLOT[slot]; if(/^skin:./.test(slot)) return 'card-skin'; return s ? s.category : (CAT.categories[slot] ? slot : null); } // 2026-12-02 (package PERSONAL3): one skin slot a card
+  function skinSlot(cardId){ return 'skin:' + cardId; }
   function defaultOf(cat){ var c = CAT.categories[cat]; if(!c) return null; for(var i = 0; i < c.items.length; i++) if(c.items[i].source.kind === 'default') return c.items[i].id; return null; }
   function isOwned(id, cos){ var it = item(id); if(!it) return false; if(it.source.kind === 'default') return true; return !!(cos || read('cos')).owned[id]; }
 
@@ -91,7 +92,7 @@
     return defaultOf(cat); }
   // refuses an unowned item; a decor item worn elsewhere moves here; null takes a decor / pet off (other slots go back to the default)
   function wear(slot, id){ var cat = categoryOf(slot); if(!cat) return false; var c = read('cos');
-    if(id != null){ var it = item(id); if(!it || it.category !== cat || !isOwned(id, c)) return false;
+    if(id != null){ var it = item(id); if(!it || it.category !== cat || !isOwned(id, c) || (cat === 'card-skin' && slot !== skinSlot(it.card))) return false;
       if(cat === 'decor') ['decor1', 'decor2', 'decor3'].forEach(function(s){ if(s !== slot && c.worn[s] === id) c.worn[s] = null; }); }
     c.worn[slot] = id == null ? null : id; c.wornAt = now(); write('cos', c); return true; }
   // the avatar-record fields a slot writes, so every place that draws a player's look (versus screen, ghosts, raids) shows it
@@ -100,7 +101,26 @@
       if(id === undefined) return; var it = item(worn(s, cos)); if(it && it.legacy !== undefined && it.legacy !== null) p[f] = it.legacy; else if(it && f === 'nameFx') p[f] = null; });
     p.decor = ['decor1', 'decor2', 'decor3'].map(function(s){ var id = worn(s, cos); return id ? id.split(':')[1] : null; });
     var pet = worn('pet1', cos); p.pet = pet ? pet.split(':')[1] : null;
+    var pub = publicLook(lookOf(cos)); Object.keys(pub).forEach(function(k){ p[k] = pub[k]; }); // 2026-12-02 (package PERSONAL3): rivals and ghosts see the card back, skins, arrival, farewell
     return p; }
+
+  // ---- card looks (2026-12-02, package PERSONAL3): {back, arrival, farewell, finish, skins: {cardId: item}}; null = the game's own look ----
+  function blankLook(){ return {back: null, arrival: null, farewell: null, finish: null, skins: {}}; }
+  function lookOf(cos){ cos = cos || read('cos'); var L = blankLook();
+    [['card-back', 'back'], ['arrival', 'arrival'], ['farewell', 'farewell']].forEach(function(p){ var it = item(worn(p[0], cos)); if(it && it.source.kind !== 'default') L[p[1]] = it; });
+    var f = cos.worn.foil, fi = f ? item(f) : null; if(fi && fi.category === 'foil' && isOwned(f, cos)) L.finish = fi; // only a finish picked in the Wardrobe (no pick: each copy's own)
+    Object.keys(cos.worn).forEach(function(s){ var id = categoryOf(s) === 'card-skin' ? worn(s, cos) : null, it = id ? item(id) : null; if(it) L.skins[it.card] = it; });
+    return L; }
+  var lookMemo = {raw: undefined, val: null};
+  function myLook(){ var raw = store.get(KEYS.cos); if(raw !== lookMemo.raw || !lookMemo.val) lookMemo = {raw: raw, val: lookOf(read('cos'))}; return lookMemo.val; } // cards ask often: parsed once a save
+  // what travels to rivals (the avatar record, the live match's 'look' message): item slugs only
+  function publicLook(L){ L = L || myLook(); var s = function(it){ return it ? it.id.split(':')[1] : null; }, sk = Object.keys(L.skins).map(function(c){ return s(L.skins[c]); });
+    return {cardBack: s(L.back), arrival: s(L.arrival), farewell: s(L.farewell), skins: sk.length ? sk.slice(0, 40) : null}; }
+  // a rival's public look, checked: an unknown or default id draws the game's own look
+  function cleanLook(x){ x = obj(x); var L = blankLook(), pick = function(cat, v){ var it = typeof v === 'string' && v.length < 60 ? item(cat + ':' + v) : null; return it && it.category === cat && it.source.kind !== 'default' ? it : null; };
+    L.back = pick('card-back', x.cardBack); L.arrival = pick('arrival', x.arrival); L.farewell = pick('farewell', x.farewell);
+    (Array.isArray(x.skins) ? x.skins : []).slice(0, 40).forEach(function(v){ var it = pick('card-skin', v); if(it) L.skins[it.card] = it; });
+    return L; }
   // an old save's look (bramblewood_avatar) becomes owned and worn ids, once
   function migrateAvatar(av){ av = obj(av); var c = read('cos'), changed = false;
     ['avatar', 'title', 'banner', 'border'].forEach(function(s){ var cat = categoryOf(s), f = CAT.categories[cat].legacyField;
@@ -183,6 +203,7 @@
     load: function(){ return read('cos'); }, isOwned: isOwned, grant: grant, grantEvent: grantEvent,
     pool: pool, weightOf: weightOf, rollPack: rollPack, packMaps: packMaps, openPack: openPack, dropChance: dropChance, skirmishDrop: skirmishDrop,
     worn: worn, wear: wear, avatarPatch: avatarPatch, migrateAvatar: migrateAvatar,
+    skinSlot: skinSlot, lookOf: lookOf, myLook: myLook, publicLook: publicLook, cleanLook: cleanLook,
     unlocked: unlocked, slotOpen: slotOpen, badgeSlots: badgeSlots, statLineSlots: statLineSlots, statsOpen: statsOpen, collectionLevelOpen: collectionLevelOpen,
     catchUp: catchUp, isNew: isNew, markSeen: markSeen, profile: profile, setProfile: setProfile,
     stats: stats, statAdd: statAdd, fightEnd: fightEnd, topOf: topOf, merge: merge, norm: norm,

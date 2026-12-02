@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 1909, `escapeAttr` 1319, `getCardDefs` 640, `numOr` 406, `boardCardEl` 361, `showToast` 309, `reducedMotion` 271, `floatText` 207, `fxAtLeast` 176, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 137, `switchTab` 118, `fnoise` 106, `mapNumberOf` 105, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 85, `conquestNodeId` 82, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `hqTileEl` 71, `cardBaseLevel` 71, `baseKind` 63, `viewerHandPid` 62, `grantText` 61, `findConquestNode` 60, `grantCurrency` 59, `mainConquestMaps` 55, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 49, `saveCurrencies` 48, `updateCardStatusDisplay` 47, `unlockCardForPlayer` 47, `loadTutorialDone` 47, `loadDialogueFlags` 46, `fxLevel` 46, `isMapUnlocked` 45, `deckTotal` 45, `mapIdAt` 43, `dnFloat` 42, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `loadTutorial2Done` 36, `skillDefOf` 35, `loadFactionChoice` 35, `cardSourceOf` 35, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `setDialogueFlag` 32, `getCardLevel` 32, `conquestMapCleared` 32
+`escapeHtml` 1910, `escapeAttr` 1319, `getCardDefs` 641, `numOr` 406, `boardCardEl` 361, `showToast` 309, `reducedMotion` 275, `floatText` 207, `fxAtLeast` 181, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 137, `switchTab` 118, `fnoise` 106, `mapNumberOf` 105, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 85, `conquestNodeId` 82, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `hqTileEl` 71, `cardBaseLevel` 71, `baseKind` 63, `viewerHandPid` 62, `grantText` 61, `findConquestNode` 60, `grantCurrency` 59, `mainConquestMaps` 55, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 49, `saveCurrencies` 48, `updateCardStatusDisplay` 47, `unlockCardForPlayer` 47, `loadTutorialDone` 47, `loadDialogueFlags` 46, `fxLevel` 46, `isMapUnlocked` 45, `deckTotal` 45, `mapIdAt` 43, `dnFloat` 42, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `loadTutorial2Done` 36, `skillDefOf` 35, `loadFactionChoice` 35, `cardSourceOf` 35, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `setDialogueFlag` 32, `getCardLevel` 32, `conquestMapCleared` 32
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -53,6 +53,7 @@
 - `UI17_OVERVIEW`: ui17-2026-11-03.js
 - `NE_DECK`: ne-2026-10-24.js
 - `PERSONAL2`: no test names it
+- `PERSONAL3`: no test names it
 - `CHEST1`: chest1-2026-12-02.js
 - `FORGE_UX`: ux-2026-10-19.js
 - `SCALE_TRAIL`: scale-trail-2026-10-18.js

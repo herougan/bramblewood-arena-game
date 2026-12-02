@@ -355,7 +355,9 @@
      "look": "warm still glow rim",
      "exists": "",
      "tier": "S1",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "house-cat",
+     "fx": "glow"
     },
     {
      "id": "card-skin:hedgehog-scout-dew-sparkle",
@@ -371,7 +373,9 @@
      "look": "still dew glints on the quills",
      "exists": "",
      "tier": "S1",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "hedgehog-scout",
+     "fx": "dew"
     },
     {
      "id": "card-skin:peregrine-stooper-stoop-lines",
@@ -387,7 +391,9 @@
      "look": "speed lines drawn once",
      "exists": "",
      "tier": "S1",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "peregrine-stooper",
+     "fx": "lines"
     },
     {
      "id": "card-skin:old-snapjaw-swamp-mist",
@@ -403,7 +409,9 @@
      "look": "low mist drifts across the card",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "old-snapjaw",
+     "fx": "mist"
     },
     {
      "id": "card-skin:barn-owl-moonlit-hush",
@@ -419,7 +427,9 @@
      "look": "a moon glow breathes behind the owl",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "ent",
+     "fx": "moon"
     },
     {
      "id": "card-skin:reef-admiral-current",
@@ -435,7 +445,9 @@
      "look": "bubbles and light rays slide past",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "reef-admiral",
+     "fx": "bubbles"
     },
     {
      "id": "card-skin:quicksand-queen-sandfall",
@@ -451,7 +463,9 @@
      "look": "sand pours down the frame; own death look (sinks)",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "quicksand-queen",
+     "fx": "sand"
     },
     {
      "id": "card-skin:wolfsbane-alpha-howling-moon",
@@ -467,7 +481,9 @@
      "look": "a pale moon rises and sets behind the wolf",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "wolfsbane-alpha",
+     "fx": "moonrise"
     },
     {
      "id": "card-skin:golden-eagle-sky-sovereign",
@@ -483,7 +499,10 @@
      "look": "8-frame wingbeat + moving speed lines (ART18 frames, not made yet)",
      "exists": "",
      "tier": "S3",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "golden-eagle-diver",
+     "fx": "lines",
+     "artTodo": "PERSONAL6"
     },
     {
      "id": "card-skin:thunder-lizard-storm-scales",
@@ -499,7 +518,9 @@
      "look": "faint lightning runs along the scales",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "thunder-lizard",
+     "fx": "storm"
     },
     {
      "id": "card-skin:snow-leopard-whiteout",
@@ -515,7 +536,9 @@
      "look": "snow streaks drift across",
      "exists": "",
      "tier": "S2",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "snow-leopard",
+     "fx": "snow"
     },
     {
      "id": "card-skin:the-bushmaster-jungle-shadow",
@@ -531,7 +554,10 @@
      "look": "frame loop: tongue flick, leaves sway",
      "exists": "",
      "tier": "S3",
-     "glyph": "🃏"
+     "glyph": "🃏",
+     "card": "the-bushmaster",
+     "fx": "leaves",
+     "artTodo": "PERSONAL6"
     }
    ]
   },
@@ -554,7 +580,8 @@
      "era": "0-20",
      "look": "pale pearl sheen",
      "exists": "holo-pearl",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "pearl"
     },
     {
      "id": "foil:rainbow",
@@ -569,7 +596,8 @@
      "era": "0-20",
      "look": "rainbow sweep",
      "exists": "holo-rainbow",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "rainbow"
     },
     {
      "id": "foil:sakura",
@@ -584,7 +612,8 @@
      "era": "0-20",
      "look": "pink petals in the sheen",
      "exists": "holo-sakura",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "sakura"
     },
     {
      "id": "foil:cards-of-old",
@@ -600,7 +629,8 @@
      "era": "0-20",
      "look": "aged print, soft grain",
      "exists": "holo-old",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "old"
     },
     {
      "id": "foil:prism",
@@ -616,7 +646,8 @@
      "era": "0-20",
      "look": "rainbow follows the pointer / tilt",
      "exists": "holo-prism",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "prism"
     },
     {
      "id": "foil:etched",
@@ -631,7 +662,8 @@
      "era": "0-20",
      "look": "engraved line pattern",
      "exists": "holo-etched",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "etched"
     },
     {
      "id": "foil:frostglass",
@@ -646,7 +678,8 @@
      "era": "0-20",
      "look": "cracked-ice grain, snow flecks",
      "exists": "holo-ice",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "ice"
     },
     {
      "id": "foil:ember",
@@ -662,7 +695,8 @@
      "era": "0-20",
      "look": "embers rise along the edge (skinAura ember)",
      "exists": "skinAura ember",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "ember"
     },
     {
      "id": "foil:aurora",
@@ -677,7 +711,8 @@
      "era": "21-40",
      "look": "slow green-violet curtains",
      "exists": "holo-aurora",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "aurora"
     },
     {
      "id": "foil:molten-gold",
@@ -692,7 +727,8 @@
      "era": "21-40",
      "look": "liquid gold ripples",
      "exists": "holo-molten",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "molten"
     },
     {
      "id": "foil:gilt",
@@ -707,7 +743,8 @@
      "era": "21-40",
      "look": "gold border, warm glow",
      "exists": "holo-gold",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "gold"
     },
     {
      "id": "foil:galaxy-moonlit",
@@ -723,7 +760,8 @@
      "era": "21-40",
      "look": "dark vignette, a slow star swirl",
      "exists": "holo-galaxy",
-     "glyph": "✨"
+     "glyph": "✨",
+     "finish": "galaxy"
     }
    ]
   },

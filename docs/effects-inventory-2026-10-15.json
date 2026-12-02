@@ -21955,5 +21955,47 @@
   "priority": 2,
   "themeNotes": "CHEST1 (FX.V section 10); owner 2026-12-02 21:41.",
   "inGameHook": "resolveRoundCore (chest1ForMatch), gdRewardsShow, cos2Reveal (arena_app.js CHEST1 block)"
+ },
+ {
+  "quality": "good — PERSONAL3",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js",
+   "arena_app.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "personal3.js",
+  "added": "2026-12-02",
+  "id": "p3-arrival",
+  "area": "card-treatment",
+  "name": "Arrival (the Wardrobe's play look)",
+  "trigger": "one of your units lands (a rival's in PvP and Async)",
+  "current": "FX.V.cardArrival: 10 kinds, at most 12 pixel bits on one path (ring, swirl, fall, rise, puff, splash, burst); a skinned unit's rim pulses 0.3 s first; Effects Low a third of the bits, None / reduced motion nothing",
+  "priority": 3,
+  "themeNotes": "PERSONAL3 (FX.V section 11); docs/design/personal1-2026-12-02.md.",
+  "inGameHook": "playLandingImpact → p3Landed (arena_app.js PERSONAL3 block)"
+ },
+ {
+  "quality": "good — PERSONAL3",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js",
+   "arena_app.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "personal3.js",
+  "added": "2026-12-02",
+  "id": "p3-farewell",
+  "area": "card-treatment",
+  "name": "Farewell (the Wardrobe's death look)",
+  "trigger": "one of your units dies (a rival's in PvP and Async)",
+  "current": "FX.V.cardFarewell: 9 kinds, one burst beside the death look per cause, one every 0.5 s (the next waits, from where the card was); Effects Low a third of the bits, None / reduced motion nothing",
+  "priority": 3,
+  "themeNotes": "PERSONAL3 (FX.V section 11); docs/design/personal1-2026-12-02.md.",
+  "inGameHook": "deathVfx → p3Farewell (arena_app.js PERSONAL3 block)"
  }
 ]

@@ -2,6 +2,13 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Package PERSONAL3 (personalisation, cards: worn skins, finishes, arrival, farewell, card backs)
+- **Skins (12):** each dresses its own card (one slot a card). Detail card and pack viewer: the look (glow, dew, speed lines, mist, moon, bubbles, sand, storm, snow, leaves), moving for S2 / S3 at Effects Medium+; hand, deck and Codex tiles: still; board tiles: a rim that pulses 0.3 s as the unit lands. S3 (Golden Eagle, Bushmaster) draws as S2 until its frame strip exists.
+- **Finishes:** the Wardrobe's finish dresses your foil copies and Level 5+ cards (Detail, Nest, deck builder); hand, deck and Codex tiles show a card's finish held still, the board a rim in its colour. New Ember finish. Tap again in the Wardrobe for each copy's own finish.
+- **Arrival (10) / farewell (9):** `FX.V.cardArrival` / `cardFarewell`, at most 12 pixel bits; one farewell every 0.5 s. Effects Low: a third; None and reduced motion: none, skins still.
+- **Card backs (10):** CSS designs (art: PERSONAL6) on your deck pile, draws, riffle, overdraw, pack and reward backs; structure / bramble / field keep a corner glyph. Rivals: live PvP sends a `look` message (checked; unknown ids dropped), Async ghosts carry it in the avatar record: their back, skins (rim), arrival and farewell.
+- **Lab / docs / test:** `manifest/personal3.js`, 2 inventory rows, catalogue; shots and GIF `docs/screens/personal3/`; `tests/personal3-2026-12-02.js` (53 checks); 1 text × 12 packs.
+
 ## 2026-12-02 Package CHEST1 (dungeon reward chest; owner 21:41 "do a good chest opening animation. maybe for dungeons reward")
 - **Chest:** a pixel chest (`FX.V.chestOpen`, bramblewood-fx-v.js section 10) lands with a thud and dust, wobbles 1-4 times by its rarest item while that rarity's colour leaks from the seam, bursts open (flash, rays, sparks in that colour), the loot rises one by one (rarest last), Collect. Tap to skip; a second tap or 2.6 s closes it.
 - **Where:** a daily dungeon floor won (instead of the card reveal), the group dungeon's run (before its rewards window), the cosmetic pack (before the item's card). Effects Low: smaller; reduced motion: a quick fade; Effects None: no chest. Texts reuse "Your chest", "Tap to skip", "Collect".

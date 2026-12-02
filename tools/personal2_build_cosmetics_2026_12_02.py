@@ -41,6 +41,14 @@ NAME_FX = {"plain": None, "gradient-2-colours": {"kind": "gradient", "colors": [
 NAME = {"title:name-words": "Name words", "card-back:faction-crest-otters-hummingbirds": "Faction Crest", "bramble-look:faction-pennant-otters-hummingbirds": "Faction Pennant",
         "avatar:otter-hummingbird-mouse": "Faction Animal", "foil:galaxy-moonlit": "Galaxy"}
 ART_TODO = {"card-back", "emote", "bramble-look", "map-marker", "decor", "pet"}
+# 2026-12-02 (package PERSONAL3): the card a skin dresses, its look (the CSS effect, arena_template.html .p3s-<fx>), a foil's holo finish
+SKIN = {"house-cat-hearth-glow": ("house-cat", "glow"), "hedgehog-scout-dew-sparkle": ("hedgehog-scout", "dew"), "peregrine-stooper-stoop-lines": ("peregrine-stooper", "lines"),
+        "old-snapjaw-swamp-mist": ("old-snapjaw", "mist"), "barn-owl-moonlit-hush": ("ent", "moon"), "reef-admiral-current": ("reef-admiral", "bubbles"),
+        "quicksand-queen-sandfall": ("quicksand-queen", "sand"), "wolfsbane-alpha-howling-moon": ("wolfsbane-alpha", "moonrise"),
+        "golden-eagle-sky-sovereign": ("golden-eagle-diver", "lines"), "thunder-lizard-storm-scales": ("thunder-lizard", "storm"),
+        "snow-leopard-whiteout": ("snow-leopard", "snow"), "the-bushmaster-jungle-shadow": ("the-bushmaster", "leaves")}
+FINISH = {"pearl": "pearl", "rainbow": "rainbow", "sakura": "sakura", "cards-of-old": "old", "prism": "prism", "etched": "etched", "frostglass": "ice",
+          "ember": "ember", "aurora": "aurora", "molten-gold": "molten", "gilt": "gold", "galaxy-moonlit": "galaxy"}
 
 out = {"version": 1, "_about": "2026-12-02 (package PERSONAL2): the cosmetics catalogue, built from docs/design/personal1-2026-12-02.json by "
        "tools/personal2_build_cosmetics_2026_12_02.py. Earned only: no price, no dismantling. glyph = placeholder until the art exists (artTodo).",
@@ -70,6 +78,10 @@ for cat, c in src["categories"].items():
             it["legacy"] = LEGACY_ID[it["id"]] if it["id"] in LEGACY_ID else slug
         if cat == "name-effect": it["fx"] = NAME_FX[slug]
         if cat in ART_TODO and not it.get("exists"): it["artTodo"] = "PERSONAL6"
+        if cat == "card-skin":
+            it["card"], it["fx"] = SKIN[slug]
+            if it.get("tier") == "S3": it["artTodo"] = "PERSONAL6"  # the frame strip; until it exists the S3 skin draws as S2
+        if cat == "foil": it["finish"] = FINISH[slug]
         items.append(it)
     out["categories"][cat] = {"group": c["group"], "title": c["title"], "glyph": CAT_GLYPH[cat], "legacyField": LEGACY_FIELD.get(cat), "items": items}
 json.dump(out, open(os.path.join(ROOT, "canonical/cosmetics.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

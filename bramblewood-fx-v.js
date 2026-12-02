@@ -61,6 +61,8 @@
    GIFs docs/screens/vfx5/.
    2026-12-02 (package CHEST1): section 10, the loot chest before a reward screen: chestOpen(items, o) / chestStop() / chestState()
    [chestThud, chestRattle, chestBurst, lootPop; SoundKit's rareRise and unlockChime]. Lab: manifest/chest1.js, GIF docs/screens/chest1/.
+   2026-12-02 (package PERSONAL3): section 11, the Wardrobe's card looks: cardArrival(el, kind, o) as a unit lands, cardFarewell(el | {x, y, w, h},
+   kind, o) as it dies (ARRIVALS / FAREWELLS list the kinds). No cue of their own (the play and death sounds stay). Lab: manifest/personal3.js.
    ============================================================ */
 (function(root){
 'use strict';
@@ -1450,4 +1452,54 @@ M.hooks.eliteEntrance = (node, env)=>{ const k = node && FAM_OF.get(node.key); i
 M.hooks.raidEntrance = (def, env)=>{ let k = M.bossKind(def);
   if(!k) try{ if(typeof raidGroundOf === 'function' && typeof matchState !== 'undefined' && raidGroundOf(matchState) === 'mabyss') k = 'sea'; }catch(e){}
   if(k) M.bossLook(k, {level:env.level}); };
+
+// =====================================================================================================================
+// 11. PERSONAL3 (2026-12-02): the Wardrobe's arrival and farewell looks (your units landing / dying; a rival's in PvP and Async). One burst of at
+//     most 12 pixel bits, transform / opacity only; Effects Low: a third (at most 4); reduced motion and Effects None: nothing (the game gates, begin()).
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  featherW: {pal:{w:'#ffffff', g:'#d8dee8', s:'#9aa6b8'}, rows:['...w', '..wg', '.wgw', 'wgw.', 'gw..', 's...']},
+  firefly: {pal:{y:'#f6ff8a', g:'#9be15d'}, rows:['.g.', 'gyg', '.g.']},
+  bubble: {pal:{b:'#bfeaff', w:'#ffffff'}, rows:['.bb.', 'bw.b', 'b..b', '.bb.']},
+  flake: {pal:{w:'#ffffff', c:'#cfeeff'}, rows:['c.c', '.w.', 'c.c']},
+  petal: {pal:{p:'#ffb3cf', h:'#ffe0ec'}, rows:['.h', 'pp', 'p.']},
+  mud: {pal:{m:'#7a5230', d:'#4e321a'}, rows:['.mm.', 'mmmd', '.dd.']},
+  ink: {pal:{k:'#1c1a3a', v:'#3b2f6e'}, rows:['.kk.', 'kvvk', 'kvkk', '.kk.']},
+  ash: {pal:{a:'#9a9590', d:'#5f5a55'}, rows:['ad', 'd.']},
+  mote: {pal:{c:'#7ff3ff', b:'#3aa8ff'}, rows:['.b.', 'bcb', '.b.']},
+  dew: {pal:{b:'#7cc8ff', w:'#e6f6ff', d:'#3a86c8'}, rows:['.b.', 'bwb', 'bbb', '.d.']},
+  sandP: {pal:{s:'#f0d79a', d:'#c8a060'}, rows:['sd', 'd.']},
+  ember: {pal:{y:'#fff2a0', o:'#ff9a2a', r:'#e8461e'}, rows:['.y.', 'yor', '.r.']},
+});
+const P3_ARRIVE = {'leaf-swirl': ['leaf', 4, 'ring'], 'dust-puff': ['dust', 6, 'puff'], 'puddle-splash': ['dew', 6, 'splash'], 'feather-drift': ['featherW', 3, 'fall'],
+  'firefly-ring': ['firefly', 6, 'ring'], 'bubble-rise': ['bubble', 7, 'rise'], 'sandburst': ['sandP', 10, 'splash'], 'snow-flurry': ['flake', 9, 'swirl'],
+  'ember-rise': ['ember', 9, 'rise'], 'crystal-chime': ['glint', 6, 'burst']};
+const P3_FAREWELL = {'petal-scatter': ['petal', 9, 'blow'], 'leaf-fall': ['leaf', 6, 'fall'], 'feather-puff': ['featherW', 7, 'burst'], 'mud-sink': ['mud', 6, 'puff'],
+  'spore-puff': ['spore', 10, 'burst'], 'ink-cloud': ['ink', 7, 'bloom'], 'frost-shatter': ['shard', 9, 'burst'], 'ash-drift': ['ash', 10, 'drift'], 'glow-moss-motes': ['mote', 9, 'drift']};
+const T3 = (x, y, s, r)=> `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)` + (s != null ? ` scale(${s})` : '') + (r ? ` rotate(${r}deg)` : '');
+const KF3 = (a, b, c, mid)=> [{transform: a, opacity: 0}, {transform: b, opacity: 1, offset: mid || .35}, {transform: c, opacity: 0}];
+// each path: where bit i of n starts (x, y: screen px) and its keyframes; c = the card's centre and size
+const P3_PATH = {
+  ring: (c, i, n)=>{ const R = Math.max(c.w, c.h)*.55, a0 = i / n * Math.PI*2;
+    return {x: c.x, y: c.y, ms: 720, kf: [0, .25, .5, .75, 1].map((f, k)=>{ const a = a0 + f*Math.PI*1.5; return {transform: T3(Math.cos(a)*R, Math.sin(a)*R*.8, k ? 1 : .4), opacity: k && k < 4 ? 1 : 0, offset: f}; })}; },
+  swirl: (c, i, n)=>{ const a0 = i / n * Math.PI*2;
+    return {x: c.x, y: c.y, ms: 820, kf: [0, .3, .65, 1].map(f=>{ const a = a0 + f*Math.PI*2, R = Math.max(c.w, c.h)*(.6 - f*.25); return {transform: T3(Math.cos(a)*R, Math.sin(a)*R*.8), opacity: f && f < 1 ? 1 : 0, offset: f}; })}; },
+  fall: (c, i, n)=>{ const s = (i % 2 ? 1 : -1)*c.w*.12; return {x: c.x + ((i + .5) / n - .5)*c.w*.8, y: c.y - c.h*.62, ms: 950, d: i*60, kf: KF3(T3(0, 0), T3(s, c.h*.4, 1, 20), T3(-s, c.h*.95, 1, -15), .4)}; },
+  rise: (c, i, n)=> ({x: c.x + ((i + .5) / n - .5)*c.w*.85, y: c.y + c.h*.42, ms: 820, d: i*50, kf: KF3(T3(0, 0, .6), T3(rnd(-6, 6), -c.h*.4), T3(rnd(-10, 10), -c.h*.9, .8))}),
+  puff: (c, i, n)=>{ const f = (i + .5) / n - .5; return {x: c.x + f*c.w*.9, y: c.y + c.h*.46, ms: 520, kf: KF3(T3(0, 0, .4), T3(f*c.w*.25, -6, 1.1), T3(f*c.w*.45, -12, 1.3))}; },
+  splash: (c, i, n)=>{ const f = (i + .5) / n - .5; return {x: c.x + f*c.w*.3, y: c.y + c.h*.4, ms: 640, kf: KF3(T3(0, 0, .5), T3(f*c.w*.5, -c.h*.38), T3(f*c.w*.9, -c.h*.08), .45)}; },
+  burst: (c, i, n)=>{ const a = i / n * Math.PI*2 + rnd(-.2, .2), R = Math.max(c.w, c.h)*.62;
+    return {x: c.x, y: c.y, ms: 580, kf: KF3(T3(0, 0, .5), T3(Math.cos(a)*R*.5, Math.sin(a)*R*.5, 1.1, 45), T3(Math.cos(a)*R, Math.sin(a)*R, .8, 120), .3)}; },
+  blow: (c, i, n)=> ({x: c.x + rnd(-.4, .4)*c.w, y: c.y + rnd(-.4, .4)*c.h, ms: 920, d: i*40, kf: KF3(T3(0, 0), T3(c.w*.35, rnd(-14, 6), 1, 90), T3(c.w*.9, rnd(-30, -6), 1, 220), .3)}),
+  bloom: (c, i, n)=>{ const a = i / n * Math.PI*2, R = c.w*.22;
+    return {x: c.x + Math.cos(a)*R*.3, y: c.y + Math.sin(a)*R*.3, ms: 760, kf: KF3(T3(0, 0, .6), T3(Math.cos(a)*R, Math.sin(a)*R, 2), T3(Math.cos(a)*R*1.6, Math.sin(a)*R*1.6, 2.6))}; },
+  drift: (c, i, n)=> ({x: c.x + rnd(-.42, .42)*c.w, y: c.y + rnd(-.3, .45)*c.h, ms: 1050, d: i*45, kf: KF3(T3(0, 0, .6), T3(rnd(2, 10), -c.h*.25), T3(rnd(8, 22), -c.h*.6, .7))}),
+};
+function p3Burst(spec, el, o){ o = o || {}; if(!spec) return NONE(); const c = el && el.x != null ? (RM() ? null : el) : begin(el); if(!c || !c.w) return NONE();
+  const name = spec[0], n = lowOf(o) ? Math.min(4, Math.ceil(spec[1] / 3)) : Math.min(12, spec[1]), px = pxFor(c.w), sp = speedOf(o), ps = [];
+  for(let i = 0; i < n; i++){ const m = P3_PATH[spec[2]](c, i, n); ps.push(fly(name, m.x, m.y, px, m.kf, m.ms / sp, {ease: steps(8), delay: (m.d || 0) / sp})); }
+  return all(ps); }
+M.cardArrival = (el, kind, o)=> p3Burst(P3_ARRIVE[kind], el, o);
+M.cardFarewell = (el, kind, o)=> p3Burst(P3_FAREWELL[kind], el, o);
+M.ARRIVALS = Object.keys(P3_ARRIVE); M.FAREWELLS = Object.keys(P3_FAREWELL);
 })(typeof window !== 'undefined' ? window : globalThis);

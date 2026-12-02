@@ -2986,7 +2986,8 @@ function cardBackingKind(d){
   return 'unit';
 }
 // The classes a card-back element takes: `bw-back bk-<kind>` (the CSS in arena_template.html paints the image).
-function cardBackClass(d){ return 'bw-back bk-' + (CARD_BACKINGS[d] ? d : cardBackingKind(d)); }
+// 2026-12-02 (package PERSONAL3): + the worn back (p3BackCls) of who: a fight's player id (1 / 2), 'rival', else yours; the kind's corner glyph stays (CSS)
+function cardBackClass(d, who){ let p3 = ''; try{ p3 = p3BackCls(who === 'rival' ? p3Rival() : who === 1 || who === 2 ? p3LookOf(who) : COS.myLook()); }catch(e){} return 'bw-back bk-' + (CARD_BACKINGS[d] ? d : cardBackingKind(d)) + p3; }
 window.bwCardBackClass = cardBackClass; // for the FX modules (bramblewood-fx-c's enemy flip, fx-d's pack backs)
 (function installCardBackings(){
   try{
@@ -8952,7 +8953,7 @@ function renderCodexGrid(keepPage){
     else if(adminModeEnabled && isUnattainable(d)) tags.push('<span class="cx-tag cx-tag-unob cx-tag-sym" title="Not obtainable yet: the card editor\'s Obtainable box" aria-label="Not obtainable">🚫<span class="cx-tag-words"> Not obtainable</span></span>');
     const lateFlags = ui18LateSkillFlags(id, d); // 2026-11-03 (package UI18): "Swarm [Lvl 1]" for a skill the shown copy gets later (Codex only)
     const src = d.source && d.source.kind==='event' && d.source.name ? `<span class="cx-tag cx-tag-event">${escapeHtml(d.source.name)}</span>` : '';
-    let html = `<div class="cx-tile-wrap${owned ? '' : ' cx-unowned'}${d.locked ? ' cx-locked' : ''}">${cardTileHTML(d, {editable:true, lazyArt:true, extraClass:'cx-editable', size:'full' /* 2026-10-30 (CS-A) */})}${d.locked ? '<span class="cx-lock" aria-label="Locked">🔒</span>' : ''}${tags.join('')}${src}${lateFlags}</div>`;
+    let html = `<div class="cx-tile-wrap${owned ? '' : ' cx-unowned'}${d.locked ? ' cx-locked' : ''}">${cardTileHTML(d, {editable:true, lazyArt:true, extraClass:'cx-editable' + (owned ? p3TileCls(id, 'tile') : '') /* 2026-12-02 (package PERSONAL3) */, size:'full' /* 2026-10-30 (CS-A) */})}${d.locked ? '<span class="cx-lock" aria-label="Locked">🔒</span>' : ''}${tags.join('')}${src}${lateFlags}</div>`;
     try{ html = EmojiStyle.htmlBlock(html); }catch(e){}
     if(sig) codexTileCache.set(id, {sig, html});
     return html;
@@ -10230,7 +10231,7 @@ function cardTileHTML(d, opts){
     ${hasLiveHp?'<div class="castle-cracks" aria-hidden="true"></div>':''}${hpBarHTML}
     ${d.field ? `<div class="stats field-stats" title="${escapeAttr(d.field.title || `Field card: changes the whole battlefield for ${d.field.rounds||3} rounds`)}"><span class="fld">${d.field.label || `🌐 Field · ${d.field.rounds||3} rounds`}</span></div>` : d.cardType==='materia' ? `<div class="stats field-stats" title="Materia: a crafting material"><span class="fld">💠 Materia</span></div>` : d.cardType==='spell' ? `<div class="stats field-stats" title="${escapeAttr(spellText(d))}"><span class="fld">✨ Spell</span></div>` : d.cardType==='equipment' ? `<div class="stats eq-stats"><span class="atk${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}">⚔+${d.attack||0}</span><span class="hp">❤+${d.health||0}</span></div>` : `<div class="stats">${isCastle?'':(atkElementOf(d) ? `<span class="atk${atkPlateCls(d)}${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}" ${atkElementOf(d) === 'magic' ? ' title="Magic attack"' : ''}><i class="sg">${atkGlyphOf(d)}</i>` : `<span class="atk${(Number(d.attack)||0) <= 0 ? ' is-atk-zero' : ''}"><i class="sg">⚔</i>`)+d.attack+'</span>'}<span class="hp${ui23Unhealth(d)}"><i class="sg">❤</i>${hpBadgeText}</span></div>`}
     ${abilityBadges(d, {compact: !!(hand || inMatch), hand: !!hand /* UI5 (2026-10-30, W5) */, live: (opts.live && opts.live.wait!=null) ? {wait: opts.live.wait} : null})}
-    ${isCastle||hand?'':pitchYieldBadgeHTML(d)}
+    ${isCastle||hand?'':pitchYieldBadgeHTML(d)}${/\bp3s\b/.test(opts.extraClass||'') ? P3_FX_HTML : ''}${/\bp3-sheen\b/.test(opts.extraClass||'') ? P3_SHEEN_HTML : '' /* 2026-12-02 (package PERSONAL3): a worn skin's layer, a finish's still sheen */}
   </div>`;
 }
 // 2026-10-30 (package CS-B, card sizes steps 2-3; owner decision CS-4 10-30 10:34: "is for our map cards viewing anyway so okay"): the Chip, the
@@ -11693,7 +11694,7 @@ function openCardDetail(defId, opts){
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
   const ownsFoil = (typeof myCardCopies !== 'undefined') && (myCardCopies[defId] || []).some(c=>c && c.foil);
-  const cdSt = {finish: ownsFoil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : '', shiny: false}; // CS-C: the look the Detail card wears
+  const cdSt = {finish: (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0] /* 2026-12-02 (package PERSONAL3): the Wardrobe's finish */ || (ownsFoil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: false}; // CS-C: the look the Detail card wears
   const lines = describeEffects(d, null, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -12024,7 +12025,7 @@ function mountDetailView(host, d, st){
   st.skins = st.skins || (window.UnitFX ? UnitFX.skinsFor(defId) : []);
   if(st.skin === undefined) st.skin = window.UnitFX ? UnitFX.equippedSkin(defId) : null;
   const faceHTML = ()=>{ const skinCls = st.skin && window.UnitFX && UnitFX.SKINS[st.skin] ? ' has-skin ' + (UnitFX.SKINS[st.skin].tileClass || '') : '';
-    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls}) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
+    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + p3TileCls(defId, 'detail') /* 2026-12-02 (package PERSONAL3): the worn skin */}) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
   host.querySelector('.dc-slot').innerHTML = detailCardHTML(d, {tile: faceHTML(), shadow: true, cls: 'dc-main', alias: {stage: 'ci-stage-in', spin: 'ci-spin', face: 'ci-face', front: 'ci-front', back: 'ci-back'}});
   const ctl = mountDetailCard(host.querySelector('.dc-slot'), {});
   const front = host.querySelector('.dc-front');
@@ -16934,6 +16935,7 @@ function cloudApplyCopyLevels(rows){
 // The holo classes for one owned copy: its own finish when the pack gave it one, else the
 // rarity default (pearl / rainbow / cosmos, see holoClass). '' for a plain copy.
 function copyFinishClass(d, copy){
+  const p3 = p3WornFinish(d, copy); if(p3) return p3; // 2026-12-02 (package PERSONAL3): the Wardrobe's finish dresses your owned copies
   if(!copy || !copy.foil) return '';
   return copy.finish && copy.finish !== 'auto' ? 'is-holo holo-' + copy.finish + (copy.finish === 'cosmos' ? ' holo-starlight' : '') : holoClass(d);
 }
@@ -19469,7 +19471,8 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(payload); });
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(payload); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
-  ch.subscribe();
+  ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); }); // 2026-12-02 (package PERSONAL3): the rival's card back, skins, arrival, farewell
+  ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
   return ch;
 }
 
@@ -39606,7 +39609,7 @@ function deckCopyUidsFor(id, n){
 function neDeckPoolStackHTML(id, defs){
   const d = defs[id], owned = ownedCopiesOf(id), used = neDeckUsed(id), left = owned === Infinity ? Infinity : Math.max(0, owned - used), full = neDeckFull(id, defs);
   const fan = neFanCopies(id).length > 1 || neFanSkins(id).length > 0;
-  const tile = cardTileHTML(d, {magnetic:true, size:'full' /* 2026-10-30 (CS-A) */}); // the card itself; its copies' looks are in the fan
+  const tile = cardTileHTML(d, {magnetic:true, size:'full' /* 2026-10-30 (CS-A) */, extraClass: owned ? p3TileCls(id, 'tile') : '' /* 2026-12-02 (package PERSONAL3) */}); // the card itself; its copies' looks are in the fan
   const st = stackHTML(tile, owned === Infinity ? 3 : owned, owned === Infinity ? '' : `${left}/${owned}`, (full ? 'is-spent ne-full' : '') + (fan ? ' ne-fan-host' : ''), deckLimitChipHTML(id, used));
   return fan ? st.replace('<div class="pool-stack', `<div data-ne-fan="${escapeAttr(id)}" class="pool-stack`) : st;
 }
@@ -41137,7 +41140,7 @@ function renderMatchUI(){
          claiming a whole separate one. -->
     <div class="top-play-row">
       ${matchCastleTileHTML(castleCharOf(m, 2), (m.resolving && m.displayHqHp && m.displayHqHp.B != null) ? m.displayHqHp.B : p2.hq.hp, p2.hq.maxHp, 'B', topLabel)}
-      <div class="deck-widget hq-tile ${(p2.deck||[]).length ? 'bw-back bk-unit' /* 2026-10-16 (user: "Card backings -> 4 types…"): a mixed pile shows the unit back */ : 'is-empty'}" id="deckWidgetTop" style="${deckPileStyle((p2.deck||[]).length)}">
+      <div class="deck-widget hq-tile ${(p2.deck||[]).length ? cardBackClass('unit', 2) /* 2026-10-16 (user: "Card backings -> 4 types…"): a mixed pile shows the unit back; 2026-12-02 (PERSONAL3): in its player's worn back */ : 'is-empty'}" id="deckWidgetTop" style="${deckPileStyle((p2.deck||[]).length)}">
         ${(p2.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
         ${enemyHandCountHTML(p2) /* 2026-10-17 (user: "There should be a counter above the enemy's deck that says "5 <Card Emoji>""): their hand size */}
         ${(p2.graveyard||[]).length ? `<button type="button" class="grave-peek-badge" data-grave-peek="2" title="Enemy Graveyard: ${p2.graveyard.length} card${p2.graveyard.length===1?'':'s'}. Tap to see them." aria-label="Enemy Graveyard, ${p2.graveyard.length} cards">💀 ${p2.graveyard.length}</button>` : '' /* 2026-10-15: the opponent's Graveyard, peekable */}
@@ -41178,7 +41181,7 @@ function renderMatchUI(){
     <div class="hud">${resourcePillsHTML}${eng23BrambleActsHTML(m) /* ENG23 (2026-11-04) */}</div>
     <div class="bottom-play-row${document.querySelector('.bottom-play-row.is-turn-played') ? ' is-turn-played' : ''}">
       ${matchCastleTileHTML(castleCharOf(m, 1), (m.resolving && m.displayHqHp && m.displayHqHp.A != null) ? m.displayHqHp.A : p1.hq.hp, p1.hq.maxHp, 'A', bottomLabel)}
-      <div class="deck-widget hq-tile ${(p1.deck||[]).length ? 'bw-back bk-unit' : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
+      <div class="deck-widget hq-tile ${(p1.deck||[]).length ? cardBackClass('unit', 1) : 'is-empty'}" id="deckWidgetBottom" style="${deckPileStyle((p1.deck||[]).length)}">
         ${(p1.deck||[]).length ? `<div class="castle-label">Deck</div><div class="ico deck-back-mark">🌰</div>` : `<div class="deck-empty-label">Deck<br>Empty</div>`}
         ${(p1.exile.length>0||p1.echoes>0)?`<div class="removal-badge is-mine" role="button" tabindex="0" data-open-exile="1" data-can-cast="${p1.exile.some(e=> m.engine.canCastFromExile && m.engine.canCastFromExile(p1, e.defId)) ? 1 : 0}" title="Removal Zone: ${p1.exile.length} card${p1.exile.length===1?'':'s'}. Echoes: ${p1.echoes||0}.">🌫 ${p1.exile.length}${p1.echoes?` · 🕯️ ${p1.echoes}`:''}</div>`:''}
       </div>
@@ -44859,7 +44862,7 @@ function boardCardHTML(c, defs, opts){
   // 2026-10-26 (package VIS3, V2; owner #15: "The copy created by fungal colossus should have a token background."): a Bloom copy and an
   // Undead unit back as a token (ENG9) wear the token look (is-token) like a printed token card.
   return withOwnerEdgeInTile(`<div class="board-card ${fog ? fogWrapClasses(fog) : ''} ${cageCls} ${raging && !fog ?'raging':''} ${flies?'is-flying':''} ${floats?'is-floating':''} ${guards?'has-guard ' + fx9GuardCls(c) /* FX9 #5: plates only while it can guard */:''} ${angelic?'has-wings':winged?'has-revive':''}${statusClassesShown} ${(d.token || c.token || c.bloomCopy || c.undeadToken)?'is-token':''} ${opts.extraClass||''} ${(matchState && matchState.testKit && testKit && c.uid===testKit.subjectUid)?'tk-subject':''}${c.evoStack && c.evoStack.length ? ' has-evo-stack' : ''}" data-defid="${c.defId}" data-uid="${c.uid}" data-flip-id="${c.uid}"${opts.danceStyle||''}>
-    ${fog ? '' : evoStackHTML(c, defs)}${fog ? '' : trCrownHTML(c, d)}${leaderMarkHTML(c, d, opts.pid)}${(!fog && c.transformed && trTfName(d) === 'gilded') ? TR_SHEEN : ''}${c.fuse > 0 && !fog ? `<div class="fuse-badge${c.fuse === 1 ? ' is-last' : ''}" title="Dynamite: it blows up in ${c.fuse} round${c.fuse===1?'':'s'}" aria-label="Dynamite fuse ${c.fuse}">🧨${c.fuse}</div>` : ''}${lightHTML}${guardHTML}${wingHTML}${flies?'<span class="fly-shadow" aria-hidden="true"></span><div class="fly-body">':floats?'<span class="fly-shadow is-float" aria-hidden="true"></span><div class="fly-body float-body">':''}${cardTileHTML(fightTreatedDef(d.id ? d : Object.assign({id:c.defId}, d), opts.pid), {inPlay:true, size:'compact' /* 2026-10-30 (CS-D): only the inner tile; the .board-card wrapper (Flip, uids) is unchanged */, fog: fog ? fogTileOpts(fog) : null, extraClass: (shinyU ? 'is-shiny ' : '') + fightTreatmentClass(opts.pid), live:{
+    ${fog ? '' : evoStackHTML(c, defs)}${fog ? '' : trCrownHTML(c, d)}${leaderMarkHTML(c, d, opts.pid)}${(!fog && c.transformed && trTfName(d) === 'gilded') ? TR_SHEEN : ''}${c.fuse > 0 && !fog ? `<div class="fuse-badge${c.fuse === 1 ? ' is-last' : ''}" title="Dynamite: it blows up in ${c.fuse} round${c.fuse===1?'':'s'}" aria-label="Dynamite fuse ${c.fuse}">🧨${c.fuse}</div>` : ''}${lightHTML}${guardHTML}${wingHTML}${flies?'<span class="fly-shadow" aria-hidden="true"></span><div class="fly-body">':floats?'<span class="fly-shadow is-float" aria-hidden="true"></span><div class="fly-body float-body">':''}${cardTileHTML(fightTreatedDef(d.id ? d : Object.assign({id:c.defId}, d), opts.pid), {inPlay:true, size:'compact' /* 2026-10-30 (CS-D): only the inner tile; the .board-card wrapper (Flip, uids) is unchanged */, fog: fog ? fogTileOpts(fog) : null, extraClass: (shinyU ? 'is-shiny ' : '') + fightTreatmentClass(opts.pid) + (fog || caged || !lookModeOk(matchState) ? '' : p3TileCls(c.defId, 'board', opts.pid)) /* 2026-12-02 (package PERSONAL3): a skin's / finish's rim */, live:{
       waitHTML: c.frozen>0 ? waitBadgeHTML((c.wait||0) + c.frozen, d.wait, c.frozen) : c.wait>0 ? waitBadgeHTML(c.wait, d.wait) : chargeBadgeHTML(c, d), wait: c.wait||0, /* freeze counters ride on the clock; a Ready Charge unit shows its charge clock (2026-10-14) */ uid: c.uid, firedOnce: c.firedOnce || null, stunned: !!c.stunned, frozen: c.frozen||0, asleep: c.asleep||0, speed: c.speed != null ? c.speed : null, inBloom: !!c.inBloom, bloomed: !!c.bloomed, bloomCopy: !!c.bloomCopy /* BL */, packChain: c.packChain||0, packChainBonus: c.packChainBonus||0, pid: opts.pid, blind: c.blind||0 /* 2026-10-29 (UI3, S2) */, shieldAmt: vis3ShieldAmount(c) /* 2026-10-31 (UI11, FF1): the Shield chip on the south edge */, cowering: !!c.cowering /* ENG15 (FF6) */, en5On: c.en5On != null ? c.en5On : (c._en5On || ''), ctxOn: c.ctxOn != null ? c.ctxOn : (c._ctxOn || '') /* ENG25 (2026-11-05, #7): the lit state chips */, atkLabel, atkLow, atkZero, hp: ui23HeartOf(c) /* UI23 (2026-11-06, #1/#18) */, fallbackName: c.defId,
       overlaysHTML: fog ? '' : overlaysHTML,
       bottomHTML: fog ? '' : statusChipsHTML(badges), // the status chips on the card's top edge (2026-10-19, package TS)
@@ -45335,7 +45338,7 @@ function renderHand(){
     const hlReady = m.mode !== 'tutorial' || (m.tutorialStage||1) >= 2 || coachSeen.has('g-hand');
     const isHl = !!m.tutorialHighlight && !m._tutHlDone && m._tutHlUid != null && hc.uid === m._tutHlUid; // one card only (2026-10-14, see above)
     const hl = isHl ? (hlReady ? 'tut-highlight tut-hl-cand' : 'tut-hl-cand') : '';
-    return cardTileHTML(d, {inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */, hand:{whyNot}, extraClass:`${can?'playable':'unplayable'} ${m.selectedUid===hc.uid?'armed':''} ${canDrag?'draggable-card':''} ${hl}`,
+    return cardTileHTML(d, {inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */, hand:{whyNot}, extraClass:`${can?'playable':'unplayable'} ${m.selectedUid===hc.uid?'armed':''} ${canDrag?'draggable-card':''} ${hl}${lookModeOk(m) ? p3TileCls(hc.defId, 'tile') : '' /* 2026-12-02 (package PERSONAL3) */}`,
       extraAttrs:`tabindex="0" role="button" aria-label="${escapeAttr(d.name+', '+d.attack+' attack, '+d.health+' health'+(whyNot?' — '+whyNot:''))}" draggable="${canDrag}" data-handuid="${hc.uid}"${whyNot?` data-whynot="${escapeAttr(whyNot)}"`:''}`});
   }).join('');
   ui5TideHandFx(m, strip); // 2026-10-30 (package UI5, W5): red fade-out / green fade-in of a hand card's Tide chip
@@ -47583,7 +47586,7 @@ function deckRiffleFx(deck){
   const N = 5, w = r.width, h = r.height, step = Math.min(30, w*0.42), rowW = w + step*(N - 1), cs = getComputedStyle(deck);
   const row = document.createElement('div'); row.className = 'deck-riffle'; row.setAttribute('aria-hidden', 'true');
   row.style.cssText = `left:${(r.left + r.width/2 - rowW/2).toFixed(1)}px; top:${r.top.toFixed(1)}px; width:${rowW.toFixed(1)}px; height:${h.toFixed(1)}px; --ov:${(step - w).toFixed(1)}px;`;
-  for(let i = 0; i < N; i++){ const c = document.createElement('div'); c.className = 'deck-riffle-card' + (deck.classList.contains('bw-back') ? ' bw-back bk-unit' : ''); // 2026-10-16: the pile's own backing
+  for(let i = 0; i < N; i++){ const c = document.createElement('div'); c.className = 'deck-riffle-card' + (deck.classList.contains('bw-back') ? ' ' + [...deck.classList].filter(k=> k === 'bw-back' || /^(bk-|p3b)/.test(k)).join(' ') : ''); // 2026-10-16: the pile's own backing (PERSONAL3: its worn design too)
     c.style.cssText = `width:${w.toFixed(1)}px; height:${h.toFixed(1)}px; background:${cs.background}; border:${cs.border}; border-radius:${cs.borderRadius};`;
     row.appendChild(c); }
   document.body.appendChild(row);
@@ -47700,6 +47703,7 @@ function deathVfx(uid){
   // death look plays (UnitFX.guardBreak; at Effects "none" or reduced motion the plates just vanish). The engine already stops
   // redirecting to a Guardian at 0 Health (redirectToGuardian checks hp > 0), so only the look outlived it.
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down') /* FX9 #5: no plates shown, none to break */){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
+  try{ p3Farewell(el); }catch(e){} // 2026-12-02 (package PERSONAL3): the side's farewell look, beside whatever death plays
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; } // 2026-10-15: a death per cause (FX.C.hooks.deathLook)
   const skull = document.createElement('div');
   skull.className = 'death-skull';
@@ -49977,7 +49981,7 @@ function animateOverdraw(ev){
   // 2026-11-19 (package DEC19-UI, FX9-1 a): your overdrawn card arcs into the Graveyard the way a pitched card does (from the deck; the +1 Lumber chip rides the landing)
   if(mine && matchState && to){ ui16PitchToGrave(matchState, null, {defId: ev.defId, gains: [{amount: ev.lumber||1, glyph: PITCH_RESOURCE_META.lumber.glyph, pillId: PITCH_RESOURCE_META.lumber.pillId}], at: {x: fr.left + fr.width/2, y: fr.top + fr.height/2}}); return; }
   const card = document.createElement('div');
-  card.className = 'overdraw-fly ' + cardBackClass(ev.defId); // 2026-10-16 (user: "Card backings -> 4 types…"): the pitched card's own back
+  card.className = 'overdraw-fly ' + cardBackClass(ev.defId, mine ? 1 : 2); // 2026-10-16 (user: "Card backings -> 4 types…"): the pitched card's own back
   card.innerHTML = '<span>🌰</span>';
   Object.assign(card.style, {left:(fr.left + fr.width/2 - 28)+'px', top:(fr.top + fr.height/2 - 38)+'px'});
   document.body.appendChild(card);
@@ -50721,7 +50725,7 @@ const COS2_CAT_TX = {profile: 'ui.cos2-cat-profile', avatar: 'ui.cos2-cat-avatar
   trail: 'ui.cos2-cat-trail', 'victory-sting': 'ui.cos2-cat-victory-sting', 'codex-cover': 'ui.cos2-cat-codex-cover'};
 const COS2_STAT_TX = {wins: 'ui.cos2-stat-wins', highestMap: 'ui.cos2-stat-highestMap', favouriteCard: 'ui.cos2-stat-favouriteCard', damageDone: 'ui.cos2-stat-damageDone', damageTaken: 'ui.cos2-stat-damageTaken',
   arenaRating: 'ui.cos2-stat-arenaRating', bestStreak: 'ui.cos2-stat-bestStreak', favouriteTribe: 'ui.cos2-stat-favouriteTribe', biggestHit: 'ui.cos2-stat-biggestHit', flawlessWins: 'ui.cos2-stat-flawlessWins'};
-const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet']); // the others draw in play from PERSONAL3 / 4
+const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back']); // the others draw in play from PERSONAL4; the card looks from PERSONAL3
 const COS2_SLOT_OF = {avatar: 'avatar', title: 'title', 'name-effect': 'nameEffect', banner: 'banner', border: 'border', pet: 'pet1'};
 const COS2_DECOR = ['decor1', 'decor2', 'decor3'];
 // the profile items join the lists every look is drawn from (versus screen, ghosts, raids), so a rival's pick draws the same
@@ -50804,6 +50808,7 @@ function cos2ShowSoon(tries){
     if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function cos2SlotFor(it, ctx){
+  if(it.category === 'card-skin') return COS.skinSlot(it.card); // 2026-12-02 (package PERSONAL3): one skin slot a card
   if(it.category !== 'decor') return COS2_SLOT_OF[it.category] || it.category;
   return COS2_DECOR.find(s=> COS.slotOpen(s, ctx) && !COS.worn(s)) || 'decor1';
 }
@@ -50812,6 +50817,7 @@ function cos2GlyphHTML(it){
   if(it.category === 'banner') return `<i class="ui16-sw is-bg cos2-sw" data-ui16-bg="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'border') return `<i class="ui16-sw is-border cos2-sw" data-ui16-border="${escapeAttr(it.legacy)}"></i>`;
   if(it.category === 'name-effect') return cos2NameFxHTML({nameFx: it.legacy}, 'Aa');
+  if(it.category === 'card-back') return `<i class="cos2-sw cos2-back bw-back bk-unit${it.source.kind === 'default' ? '' : p3BackCls({back: it})}"></i>`; // 2026-12-02 (package PERSONAL3): the back itself
   return escapeHtml(it.glyph);
 }
 function cos2Reveal(p){
@@ -50929,10 +50935,12 @@ function cos2RenderWardrobe(){
   if(cos2Tab !== 'profile') COS.markSeen(cats[cos2Tab].items.map(it=> it.id));
 }
 function cos2GridHTML(cat, c, ctx){
-  const items = COS.catalogue.categories[cat].items, isDecor = cat === 'decor', worn = isDecor ? COS2_DECOR.map(s=> COS.worn(s, c)) : [COS.worn(COS2_SLOT_OF[cat] || cat, c)];
+  const items = COS.catalogue.categories[cat].items, isDecor = cat === 'decor';
+  // 2026-12-02 (package PERSONAL3): every card wears its own skin; a finish counts only once picked (none: each copy's own)
+  const worn = isDecor ? COS2_DECOR.map(s=> COS.worn(s, c)) : cat === 'card-skin' ? items.filter(it=> COS.worn(COS.skinSlot(it.card), c) === it.id).map(it=> it.id) : cat === 'foil' ? [c.worn.foil] : [COS.worn(COS2_SLOT_OF[cat] || cat, c)];
   const slots = isDecor ? `<div class="cos2-slots">${COS2_DECOR.map((s, i)=>{ const open = COS.slotOpen(s, ctx), w = COS.item(COS.worn(s, c)), spec = (COS.slots().find(x=> x.id === s) || {}).unlock, on = s === cos2DecorSlot;
       return `<button type="button" class="cos2-slot${on ? ' is-on' : ''}" data-cos2-slot="${s}" aria-pressed="${on}" ${open ? '' : 'disabled'}><span aria-hidden="true">${open ? (w ? escapeHtml(w.glyph) : '➕') : '🔒'}</span> ${escapeHtml(TX('ui.cos2-decor-n', {n: i + 1}))}${open ? '' : ` <small>${escapeHtml(cos2HintText(spec))}</small>`}</button>`; }).join('')}</div>` : '';
-  const note = COS2_DRAWN.has(cat) ? '' : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-later'))}</p>`;
+  const note = cat === 'foil' ? `<p class="cos2-note">${escapeHtml(TX('ui.p3-foil-note'))}</p>` /* 2026-12-02 (package PERSONAL3) */ : COS2_DRAWN.has(cat) ? '' : `<p class="cos2-note">${escapeHtml(TX('ui.cos2-later'))}</p>`;
   const tiles = items.map(it=>{ const own = COS.isOwned(it.id, c), on = worn.includes(it.id), nw = COS.isNew(it.id, c);
     return `<button type="button" class="cos2-tile${own ? '' : ' is-locked'}${on ? ' is-on' : ''}${nw ? ' is-new' : ''}${it.id === cos2Sel ? ' is-sel' : ''}" data-cos-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" aria-pressed="${on}">
       <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><span class="sr-only">${escapeHtml(rarityLabelOf(it.rarity))}</span>${on ? `<span class="cos2-on" title="${escapeAttr(TX('ui.cos2-worn'))}">✓</span>` : ''}${own ? '' : `<small class="cos2-hint">🔒 ${escapeHtml(cos2HintText(it.source, it))}</small>`}</button>`; }).join('');
@@ -50980,11 +50988,12 @@ function cos2WardrobeClick(e){
     COS.setProfile({[k]: prof[k].includes(id) ? prof[k].filter(x=> x !== id) : prof[k].concat(id)}); try{ livePushProgress(false); }catch(e){} cos2RenderWardrobe(); return; }
   const id = b.dataset.cosId; if(!id) return;
   const it = COS.item(id); cos2Sel = id;
-  if(it && COS.isOwned(id)){ const slot = it.category === 'decor' ? cos2DecorSlot : (COS2_SLOT_OF[it.category] || it.category), canOff = it.category === 'decor' || it.category === 'pet';
-    if(canOff && COS.worn(slot) === id) COS.wear(slot, null); else COS.wear(slot, id);
+  if(it && COS.isOwned(id)){ const slot = it.category === 'decor' ? cos2DecorSlot : it.category === 'card-skin' ? COS.skinSlot(it.card) : (COS2_SLOT_OF[it.category] || it.category), canOff = ['decor', 'pet', 'card-skin', 'foil'].includes(it.category); // + PERSONAL3 (2026-12-02): skins and finishes come off too
+    if(canOff && (it.category === 'foil' ? COS.load().worn.foil : COS.worn(slot)) === id) COS.wear(slot, null); else COS.wear(slot, id); // a finish is "worn" only once picked (PERSONAL3)
     cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} }
   cos2RenderWardrobe();
   const t = ov.querySelector(`.cos2-tile[data-cos-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true});
+  if(t && it && COS.isOwned(id)) p3Preview(t, it); // 2026-12-02 (package PERSONAL3): an arrival / farewell plays on its tile
 }
 function cos2WardrobeChange(e){
   const el = e.target;
@@ -50996,6 +51005,55 @@ function cos2WardrobeChange(e){
   try{ livePushProgress(false); }catch(err){}
 }
 // PERSONAL2:END
+// PERSONAL3:BEGIN
+// 2026-12-02 (package PERSONAL3): the worn card looks draw (bramblewood-cosmetics.js lookOf / cleanLook). Skins: the effect layer .p3s-<fx> on the Detail
+// card (moving for S2 / S3 at Effects Medium+; S3 draws as S2 until its frame strip exists, PERSONAL6), still on hand / deck / Codex tiles, a rim on board
+// tiles that pulses 0.3 s as the unit lands. Finishes: the Wardrobe's on your foil copies and Level 5+ cards; a still sheen on hand / deck / Codex tiles, a
+// rim on the board. Arrival / farewell: FX.V.cardArrival / cardFarewell, one farewell a 0.5 s. Backs: .p3b-<slug> (CSS until PERSONAL6 draws them) on your
+// backs; a rival's (live PvP: the 'look' message; Async: the ghost's avatar record) on their pile and their cards' flips.
+const P3_SHEEN_HTML = '<span class="holo-layer p3-sheen-layer" aria-hidden="true"></span>', P3_FX_HTML = '<span class="p3s-fx" aria-hidden="true"></span>';
+function p3Rival(m){ m = m || matchState; if(!m) return COS.cleanLook(null);
+  return m._p3Rival || (m._p3Rival = COS.cleanLook(m.rivalLook || (m.asyncGhost || m.pvpGhost || {}).avatar)); }
+function p3LookOf(pid, m){ m = m || matchState; return m && pid != null && pid !== localPid(m) ? p3Rival(m) : COS.myLook(); }
+function p3Slug(it){ return it ? it.id.split(':')[1] : ''; }
+// the Wardrobe's finish on one owned copy (foil, or Level 5+), or with no copy on the card (any foil copy, or Level 5+); '' = the copy's own look
+function p3WornFinish(d, copy){
+  const f = COS.myLook().finish, id = d && d.id, own = id ? (myCardCopies[id] || []) : []; if(!f || (copy && !own.includes(copy))) return '';
+  return (copy ? copy.foil || copyLevel(id, copy) >= 5 : own.some(c=> c && c.foil) || topCopyLevel(id) >= 5) ? 'is-holo holo-' + f.finish : ''; }
+// the finish one of your cards shows on hand, board, deck and Codex tiles ('pearl', 'sakura' ...): the Wardrobe's, else its best foil copy's own
+function p3TileFinish(id){ const d = getCardDefs()[id], own = myCardCopies[id] || []; if(!d) return '';
+  const m = copyFinishClass(d, own.find(c=> c && c.foil && c.finish) || own.find(c=> c && c.foil)).match(/\bholo-([a-z]+)/); return m ? m[1] : ''; }
+// a tile's classes. where: 'detail' (the skin moves), 'tile' (hand, deck, Codex: still), 'board' (a rim only); pid / m: whose unit in a fight
+function p3TileCls(id, where, pid, m){
+  const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
+  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx : '') + (f ? ' p3f-' + f : '');
+  const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
+  return (sk ? ' p3s p3s-' + sk.fx + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
+function p3BackCls(L){ return L && L.back ? ' p3b p3b-' + p3Slug(L.back) : ''; }
+function p3SideLook(el){ const pid = el.closest('#rowMine') ? 1 : el.closest('#rowEnemy') ? 2 : 0; return pid && lookModeOk(matchState) ? p3LookOf(pid) : null; } // rowMine is player 1 (seat 2 in live PvP plays rowEnemy); none in a tutorial, sandbox or replay
+function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
+// a unit landed (playLandingImpact): a skin's rim pulses, then its side's arrival look
+function p3Landed(el){
+  if(!el || !fxAtLeast('low') || reducedMotion()) return;
+  const t = el.querySelector('.card-tile.p3-skin'); if(t){ t.classList.remove('p3-pulse'); void t.offsetWidth; t.classList.add('p3-pulse'); setTimeout(()=> t.classList.remove('p3-pulse'), 400); }
+  const a = (p3SideLook(el) || {}).arrival; if(a && window.FX && FX.V && FX.V.cardArrival) FX.V.cardArrival(el, p3Slug(a), p3FxOpts()); }
+// a unit died (deathVfx): its side's farewell, one every 0.5 s (the next waits its turn, from where the card was); returns the wait in ms, -1 for none
+let p3FarewellAt = 0;
+function p3Farewell(el){
+  const f = el && fxAtLeast('low') && !reducedMotion() ? (p3SideLook(el) || {}).farewell : null; if(!f || !window.FX || !FX.V || !FX.V.cardFarewell) return -1;
+  const c = FX.V.centre(el.querySelector('.card-tile') || el); if(!c.w) return -1;
+  const now = performance.now(), at = Math.max(now, p3FarewellAt), wait = Math.round(at - now); p3FarewellAt = at + 500;
+  FX.V.later(()=> FX.V.cardFarewell(c, p3Slug(f), p3FxOpts()), wait); return wait; }
+// live PvP: each side sends its look once it is on the match channel; the first look from the rival is answered once (reply), so both see each other
+function p3SendLook(ch, reply){ try{ if(ch) ch.send({type: 'broadcast', event: 'look', payload: Object.assign({reply: !!reply}, COS.publicLook())}); }catch(e){} }
+function p3RivalLookIn(p){
+  const m = matchState; if(!m || m.mode !== 'liveRanked' || !p || typeof p !== 'object') return;
+  m.rivalLook = p; m._p3Rival = null; if(!p.reply) p3SendLook(liveMatchSub, true);
+  try{ if(!m.resolving && !m.over) renderMatchUI(); }catch(e){} }
+// the Wardrobe plays an arrival / farewell on its tile when it is worn
+function p3Preview(el, it){ if(!el || !it || !fxAtLeast('low') || reducedMotion() || !window.FX || !FX.V || !FX.V.cardArrival) return;
+  if(it.category === 'arrival') FX.V.cardArrival(el, p3Slug(it)); else if(it.category === 'farewell') FX.V.cardFarewell(el, p3Slug(it)); }
+// PERSONAL3:END
 /* ---- VS screen (2026-10-03, per explicit request: "When a player goes with Async Arena and vs PC,
    there will be a VS screen, with the enemy player's name and their deck's name (+ yours)."). ---- */
 const VS_OPPONENT_NAMES = ['Thistle Tess','Mossback Mo','Pip Underbough','Captain Reedwhistle','Old Burr','Sable Quill','Juniper Fen','Bramble Raider','Hazel Thornwick','Wren Puddlefoot'];
@@ -52900,6 +52958,7 @@ function playLandingImpact(uid){
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el); /* ANIM1 (note 13) */ }, 300);
   pushNeighborCards(el, {distance:8, durationMs:220});
   waterRippleAt(el);
+  try{ p3Landed(el); }catch(e){} // 2026-12-02 (package PERSONAL3): a skin's rim pulse, the side's arrival look
 }
 // 2026-09-21 ("The spawning of a card should look sexier"): a quick golden ring pulse + a couple
 // of sparkle glyphs, layered on top of playLandingImpact's existing squash-thud, specifically for
