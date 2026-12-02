@@ -60296,7 +60296,7 @@ Object.assign(SKILL_ICON, {wound:'🩹', crack:'🔨', excavate:'🦴'});
 PASSIVE_DEFS.push(
   {key:'prepare', category:'passive', label:`⬆️ ${TX('ui.skn-prepare')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-prepare', {n: numOr(v, 1)}), codexNote:TX('ui.sk-prepare-codex')},
   {key:'huge', category:'passive', label:TX('ui.skn-huge'), kind:'boolean', desc:()=> TX('ui.sk-huge'), codexNote:TX('ui.sk-huge-codex')});
-Object.assign(SKILL_ICON, {prepare:'⌛', huge:'🦣'});
+Object.assign(SKILL_ICON, {prepare:'🔔', huge:'🦣'});
 // SKIN3 (2026-11-20, owner sheet row 464; rule in bramblewood-engine.js onslaughtAfterAllyAttack): Onslaught N, +N/+0 for each ally swing while Ready. On no card.
 PASSIVE_DEFS.push({key:'onslaught', category:'passive', label:TX('ui.skn-onslaught'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-onslaught', {n: numOr(v, 1)}), codexNote:TX('ui.sk-onslaught-codex')});
 Object.assign(SKILL_ICON, {onslaught:'📈'});
@@ -62382,7 +62382,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'c1f0f846f774', BUILD_CARD_HASH = '0fff4cba5dff7a4c8ea7d99058cf4f0bfb2841ca47574e66b486a77fb8b2b335';
+const BUILD_ID = '65796a4cd42c', BUILD_CARD_HASH = '0fff4cba5dff7a4c8ea7d99058cf4f0bfb2841ca47574e66b486a77fb8b2b335';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -65621,7 +65621,7 @@ function sk1Vfx(ev){
   const rc = rcOf(ev.targetUid), el = boardCardEl(ev.targetUid);
   if(ev.kind === 'grantFastForward'){ if(rc) rc.ffCounters = (rc.ffCounters||0) + (ev.amount||1); fl(el, `⏩ +${ev.amount||1}`, 'quick'); refresh(ev.targetUid); return; }
   // PREPARE1 (2026-12-02): the ally's Wait ring ticks down as a waitTick does, with a float of the Wait taken
-  if(ev.kind === 'prepare'){ if(rc) rc.wait = ev.wait; fl(el, `⌛ -${ev.amount||1}`, 'quick'); snd('waitTickTone'); try{ updateCardWaitDisplay(ev.targetUid, ev.wait); }catch(e){} return; }
+  if(ev.kind === 'prepare'){ if(rc) rc.wait = ev.wait; fl(el, `⏳ -${ev.amount||1}`, 'quick'); snd('waitTickTone'); try{ updateCardWaitDisplay(ev.targetUid, ev.wait); }catch(e){} return; }
   if(ev.kind === 'skitter'){ fl(el, `🐾 ${TX('ui.eng23-skitter-name')}`, 'quick'); return; }
   if(ev.kind === 'aimedBolt'){ const from = hqTileEl(ev.side), to = ev.castle ? hqTileEl(ev.targetSide) : el; if(from && to) try{ spawnProjectile(from, to, '🏹'); }catch(e){} return; }
   if(ev.kind === 'exploit'){ if(rc) rc.exploit = (rc.exploit||0) + (ev.amount||1); fl(el, TX('ui.float-exploit'), 'debuff'); snd('exposeTone'); refresh(ev.targetUid); return; }
