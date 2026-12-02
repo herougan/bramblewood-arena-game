@@ -24,11 +24,11 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 1902, `escapeAttr` 1311, `getCardDefs` 636, `numOr` 406, `boardCardEl` 361, `showToast` 309, `reducedMotion` 270, `floatText` 207, `fxAtLeast` 174, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 137, `switchTab` 118, `fnoise` 106, `mapNumberOf` 104, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 84, `conquestNodeId` 81, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `cardBaseLevel` 72, `hqTileEl` 71, `baseKind` 63, `viewerHandPid` 62, `grantText` 61, `findConquestNode` 60, `grantCurrency` 59, `mainConquestMaps` 54, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 49, `saveCurrencies` 48, `updateCardStatusDisplay` 47, `unlockCardForPlayer` 47, `loadTutorialDone` 46, `loadDialogueFlags` 46, `isMapUnlocked` 45, `fxLevel` 45, `deckTotal` 45, `mapIdAt` 43, `dnFloat` 42, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `cardSourceOf` 39, `loadFactionChoice` 36, `skillDefOf` 35, `loadTutorial2Done` 35, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `setDialogueFlag` 32, `isEasterEgg` 32, `getCardLevel` 32
+`escapeHtml` 1909, `escapeAttr` 1319, `getCardDefs` 640, `numOr` 406, `boardCardEl` 361, `showToast` 309, `reducedMotion` 271, `floatText` 207, `fxAtLeast` 176, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 137, `switchTab` 118, `fnoise` 106, `mapNumberOf` 105, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 85, `conquestNodeId` 82, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `hqTileEl` 71, `cardBaseLevel` 71, `baseKind` 63, `viewerHandPid` 62, `grantText` 61, `findConquestNode` 60, `grantCurrency` 59, `mainConquestMaps` 55, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 49, `saveCurrencies` 48, `updateCardStatusDisplay` 47, `unlockCardForPlayer` 47, `loadTutorialDone` 47, `loadDialogueFlags` 46, `fxLevel` 46, `isMapUnlocked` 45, `deckTotal` 45, `mapIdAt` 43, `dnFloat` 42, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `loadTutorial2Done` 36, `skillDefOf` 35, `loadFactionChoice` 35, `cardSourceOf` 35, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `setDialogueFlag` 32, `getCardLevel` 32, `conquestMapCleared` 32
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
-- `ROAD_RARITY`: card-pool-2026-10-19.js, content14-2026-11-07.js, decisions-2026-10-18.js, pale-desert-2026-10-19.js
+- `ROAD_RARITY`: card-pool-2026-10-19.js, decisions-2026-10-18.js, faction2-2026-12-01.js, pale-desert-2026-10-19.js
 - `CHEAT2`: cheat2-2026-11-16.js
 - `NET1_OVR`: net1-2026-11-12.js
 - `CODEX_ANIMAL_UT`: animal-tags-2026-10-19.js
@@ -53,11 +53,12 @@
 - `UI17_OVERVIEW`: ui17-2026-11-03.js
 - `NE_DECK`: ne-2026-10-24.js
 - `PERSONAL2`: no test names it
+- `CHEST1`: chest1-2026-12-02.js
 - `FORGE_UX`: ux-2026-10-19.js
 - `SCALE_TRAIL`: scale-trail-2026-10-18.js
 - `FORGE_FG`: fg-2026-10-19.js
 - `NEST_SLOTS_NF`: ne-2026-10-24.js, nf-2026-10-19.js
-- `FACTION_REWARD_TRACK`: content14-2026-11-07.js, rw5-2026-10-23.js
+- `FACTION_REWARD_TRACK`: faction2-2026-12-01.js, rewards-pass-2026-10-21.js
 - `UI17_FULL_RESET`: ui17-2026-11-03.js
 
 ## Engine: AI (CPU) functions

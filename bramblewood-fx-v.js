@@ -59,6 +59,8 @@
    fieldMark (Swamp Fever, Freezing, Frostbite, Sulphur Fumes; the game's own cue), each after a spark from the Environment card that acted;
    two ambient kinds in section 2: spore (Spore Cloud, Swamp Fever), leaf (Undergrowth, High Canopy, Tall Grass). Lab: manifest/vfx5.js,
    GIFs docs/screens/vfx5/.
+   2026-12-02 (package CHEST1): section 10, the loot chest before a reward screen: chestOpen(items, o) / chestStop() / chestState()
+   [chestThud, chestRattle, chestBurst, lootPop; SoundKit's rareRise and unlockChime]. Lab: manifest/chest1.js, GIF docs/screens/chest1/.
    ============================================================ */
 (function(root){
 'use strict';
@@ -1082,6 +1084,210 @@ function field3Event(ev, env, o){
   tick(()=>{ snd('sporeWarp'); M.funkyTint(bf, o); M.capsSwell(caps, o); });
   (ev._funky || []).forEach((x, i)=> env.at((M.FUNKY_WARP_MS + i*90)/sp, ()=>{ const t = env.el(x.uid); if(!t || !t.isConnected) return; if(!i || !lowOf(o)) snd('sporePop'); M.sporeVolley(caps, t, Object.assign({colour:x.colour}, o)); }));
 }
+
+// =====================================================================================================================
+// 10. CHEST1 (2026-12-02, owner 21:41: "do a good chest opening animation. maybe for dungeons reward"): a loot chest before a reward screen.
+//    M.chestOpen(items, o): the chest drops in with a thud and dust, wobbles 1 + (its top tier) times while that rarity's colour leaks from the
+//    seam, crouches, and the lid bursts open (a flash, turning rays and pixel sparks in that colour); the loot rises out one by one (the rarest
+//    last) into a row above it, a glint crosses it, and Collect shows. A tap / Enter / Space / Esc skips to the end; a second one (or the dwell)
+//    closes it. Every beat is one keyframe track per element and property over the same total time (the individual translate / rotate / scale
+//    properties and opacity), so a skip is finish() and a GIF steps currentTime. One rect read (the loot row's slots), then writes; no filter,
+//    no blend mode. Levels: high; med (no shake or leak beams, fewer sparks); low (1-2 wobbles, still rays, 6 sparks, quicker); reduced (open
+//    from the start, the loot fades in); none (nothing). items: [{html, n, color, tier 0-3, label}] (arena_app.js chest1Items builds them).
+//    Resolves {skipped, shown} once the overlay has gone. Lab: manifest/chest1.js; GIF docs/screens/chest1/.
+// =====================================================================================================================
+const CHEST_PAL = {k:'#2b1709', d:'#6b3d1c', w:'#9c6230', W:'#c98d4e', h:'#ecc07e', I:'#9aa4b3', L:'#d7dee8', i:'#4a505c', g:'#ffd04a', G:'#b8801a', n:'#1a0d05', m:'#3a1f0c'};
+Object.assign(SPRITES, {
+  chestLid:  {pal:CHEST_PAL, rows:['....kkkkkkkkkkkkkkkk....', '..kkhLIhhhhhhhhhhILhkk..', '.khWWLIWWWWWWWWWWILWWhk.', 'kWWWWLIWWWWWWWWWWILWWWWk', 'kwwwwLIwwwwwwwwwwILwwwwk',
+    'kwwwwLIwwwgGGgwwwILwwwwk', 'kddddLIdddgGGgdddILddddk', 'kkkkkkkkkkgGGgkkkkkkkkkk']},
+  // the lid flung back: its inside and the front lip (the hasp now on top), then the dark mouth the light comes out of
+  chestOpen: {pal:CHEST_PAL, rows:['....kkkkkkgGGgkkkkkk....', '..kkhWWWWWgGGgWWWWWhkk..', '.kddddddddddddddddddddk.', '.kmmmmmmmmmmmmmmmmmmmmk.', 'kddddddddddddddddddddddk',
+    'kmmmmmmmmmmmmmmmmmmmmmmk', 'knnnnnnnnnnnnnnnnnnnnnnk', 'kmnnnnnnnnnnnnnnnnnnnnmk']},
+  chestBody: {pal:CHEST_PAL, rows:['kddddLIdddgkkgdddILddddk', 'kWWWWLIWWggggggWWILWWWWk', 'kwwwwLIwwgGkkGgwwILwwwwk', 'kwwwwLIwwgGkkGgwwILwwwwk', 'kwwwwLIwwggggggwwILwwwwk',
+    'kddddLIddddddddddILddddk', 'kWWWWLIWWWWWWWWWWILWWWWk', 'kIwwwLIwwwwwwwwwwILwwwIk', 'kLIwwLIwwwwwwwwwwILwwILk', 'kddddLIddddddddddILddddk', 'kkkkkkkkkkkkkkkkkkkkkkkk', '.kkk................kkk.']},
+});
+Object.assign(CUES, {
+  // a heavy wooden box landing: a low thump, a dull knock, a creak of iron
+  chestThud(P){ P.sweep(150, 42, 0.28, 'sine', 0.2); P.fnoise(0.14, 0.1, {type:'lowpass', freq:700, freqEnd:160, attack:0.002}); P.fnoise(0.03, 0.06, {type:'bandpass', freq:1800, q:2, attack:0.001, delay:0.01}); P.tone(196, 0.06, 'square', 0.03, 0.012); },
+  // the lid rattling in its hasp, a little higher each wobble
+  chestRattle(P, j){ j = j | 0; [0, 0.06, 0.12].forEach((d, i)=> P.fnoise(0.03, 0.06, {type:'bandpass', freq:900 + i*250 + j*120, q:3, attack:0.001, delay:d})); P.tone(1200 + j*180, 0.04, 'square', 0.015, 0.15); },
+  // the lid flying open: a bright whoosh and a chord, fuller for rarer loot
+  chestBurst(P, t){ t = t | 0; P.fnoise(0.4, 0.08, {type:'highpass', freq:900, freqEnd:5200, attack:0.01}); P.sweep(220, 660, 0.18, 'triangle', 0.05);
+    [523, 659, 784, 1046].slice(0, 2 + Math.min(2, t)).forEach((f, i)=> P.tone(f*(1 + t*0.06), 0.42, 'sine', 0.035, 0.08 + i*0.05)); },
+  // one item popping out, a step higher each time
+  lootPop(P, i){ i = i | 0; P.sweep(420 + i*40, 980 + i*60, 0.07, 'sine', 0.05); P.fnoise(0.05, 0.05, {type:'bandpass', freq:1500, q:1.4, attack:0.002}); P.tone(1320 + i*90, 0.1, 'sine', 0.025, 0.06); },
+});
+css('chest', `.fxv-chest{position:fixed; inset:0; z-index:12000; display:flex; align-items:center; justify-content:center; overflow:hidden; outline:none; cursor:pointer;
+  background:radial-gradient(ellipse 80% 60% at 50% 58%, rgba(28,58,58,.88), rgba(6,12,14,.95)); touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none;}
+.fxv-chest-col{position:relative; display:flex; flex-direction:column; align-items:center; gap:calc(var(--px)*3); width:100%; padding:16px 12px max(16px, env(safe-area-inset-bottom)); box-sizing:border-box;}
+.fxv-chest-loot{position:relative; z-index:3; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-end; gap:18px 12px; max-width:min(94vw, 620px); min-height:var(--ts);}
+.fxv-chest-tok{position:relative; width:var(--ts); height:var(--ts); display:grid; place-items:center; border-radius:6px; font-size:calc(var(--ts)*.5); line-height:1; color:#fff6d0;
+  background:radial-gradient(circle at 50% 30%, #4a3220, #1f140b 75%); box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 6px 0 3px rgba(0,0,0,.35);}
+.fxv-chest-tok.is-top{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 18px 5px var(--c), 0 6px 0 3px rgba(0,0,0,.35);}
+.fxv-chest-art{position:absolute; inset:4px; border-radius:3px; overflow:hidden; display:grid; place-items:center;}
+.fxv-chest-art img{width:100%; height:100%; object-fit:cover; display:block;}
+.fxv-chest-art .coin-ico{width:1.35em; height:1.35em; vertical-align:0;}
+.fxv-chest-art .cos2-sw{width:70%; height:70%; display:block; border-radius:3px;}
+.fxv-chest-shine{position:absolute; top:0; bottom:0; left:0; width:45%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); translate:-120% 0; pointer-events:none;}
+.fxv-chest-n{position:absolute; left:50%; bottom:-10px; translate:-50% 0; padding:2px 6px; border-radius:5px; background:#2b1709; border:1px solid var(--c); font-size:12px; font-weight:800; line-height:1.1; white-space:nowrap; color:#fff6d0;}
+.fxv-chest-box{position:relative; z-index:2; width:calc(var(--px)*24); height:calc(var(--px)*20); flex:none;}
+.fxv-chest-rig{position:absolute; inset:0;}
+.fxv-chest-spr{position:absolute; width:var(--px); height:var(--px); background:transparent;}
+.fxv-chest-seam{position:absolute; left:var(--px); width:calc(var(--px)*22); top:calc(var(--px)*7); height:var(--px); opacity:0;
+  background:linear-gradient(90deg, transparent, var(--c) 14%, #fff 50%, var(--c) 86%, transparent); box-shadow:0 0 calc(var(--px)*2) var(--px) var(--c);}
+.fxv-chest-beam{position:absolute; top:calc(var(--px)*1); width:var(--px); height:calc(var(--px)*6); opacity:0; transform-origin:50% 100%; background:linear-gradient(to top, var(--c), transparent);}
+.fxv-chest-glow{position:absolute; left:50%; top:calc(var(--px)*7); width:calc(var(--px)*30); height:calc(var(--px)*16); translate:-50% -50%; opacity:0; pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 55%, #fff 0, var(--c) 34%, transparent 72%);}
+.fxv-chest-rays{position:absolute; z-index:-1; left:50%; top:calc(var(--px)*7); width:min(150vmin, 980px); aspect-ratio:1; translate:-50% -50%; border-radius:50%; opacity:0; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, var(--c) 0deg 7deg, transparent 7deg 21deg);
+  -webkit-mask:radial-gradient(circle, #000 6%, rgba(0,0,0,.55) 28%, transparent 62%); mask:radial-gradient(circle, #000 6%, rgba(0,0,0,.55) 28%, transparent 62%);}
+.fxv-chest-flash{position:absolute; z-index:4; left:50%; top:calc(var(--px)*7); width:calc(var(--px)*40); aspect-ratio:1; translate:-50% -50%; border-radius:50%; opacity:0; pointer-events:none;
+  background:radial-gradient(circle, #fff 0, rgba(255,255,255,.85) 18%, var(--c) 42%, transparent 68%);}
+.fxv-chest-bit{position:absolute; z-index:4; left:0; top:0; opacity:0; pointer-events:none;}
+.fxv-chest-foot{position:relative; z-index:3; height:56px; display:grid; place-items:center;}
+.fxv-chest-hint{grid-area:1/1; font-size:13px; font-weight:600; color:rgba(255,246,220,.82);}
+.fxv-chest-go{grid-area:1/1; opacity:0; pointer-events:none;}
+.fxv-chest.is-settled .fxv-chest-go{pointer-events:auto;}`);
+// one track: an element's property through [ms, value, easing of the segment after it] points over the whole sequence (held before and after)
+function chestTrack(el, prop, pts, total){
+  const kf = [], off = t=> Math.max(0, Math.min(1, t/total)); let last = 0;
+  if(pts[0][0] > 0) kf.push({offset:0, [prop]:pts[0][1]});
+  pts.forEach(([t, v, e])=>{ const o = Math.max(last, off(t)); last = o; const k = {offset:o, [prop]:v}; if(e) k.easing = e; kf.push(k); });
+  if(last < 1) kf.push({offset:1, [prop]:pts[pts.length - 1][1]});
+  try{ return el.animate(kf, {duration:total, fill:'both'}); }catch(e){ return null; }
+}
+const CHEST_LEVELS = ['reduced', 'low', 'med', 'high'];
+let chestCur = null;
+M.chestOpen = function(items, o){
+  o = o || {}; const level = CHEST_LEVELS.includes(o.level) ? o.level : (o.level === 'none' ? 'none' : (RM() ? 'reduced' : 'high'));
+  items = (items || []).filter(it=> it && it.html != null).slice(0, 8);
+  if(level === 'none' || !items.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  if(chestCur) chestCur.close(true);
+  // the rarest rises last; the leak, rays and sparks take the top item's colour
+  items = items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
+  const top = items[items.length - 1], tier = Math.max(0, Math.min(3, top.tier | 0)), col = top.color || '#ffd04a', L = o.labels || {};
+  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length;
+  const px = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), ts = innerWidth >= 600 ? 64 : 52;
+  // the plan (ms from the start)
+  const wob = red ? 0 : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
+  const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = lo ? 210 : 300, rise = lo ? 380 : 520, first = burst + (lo ? 160 : 260);
+  const itemAt = i=> red ? 150 : first + i*gap, settle = red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : 650);
+  const sparks = red ? 0 : lo ? 6 : hi ? Math.min(40, 22 + 6*tier) : 16;
+  const plan = {level, tier, wobbles: wob, land, burst, settle, total, sparks, color: col, items: n};
+  // the overlay
+  const root = document.createElement('div'); root.className = 'fxv-chest is-' + level; root.tabIndex = -1;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(L.aria) root.setAttribute('aria-label', L.aria);
+  root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier);
+  root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--c', col);
+  const spr = (name, cls, row)=>{ const s = sprite(name, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true');
+    e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh}; transform-origin:${px + s.w/2}px ${px + s.h}px;`; return e; };
+  const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
+  const toks = items.map(it=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}" role="img" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${it.n ? `<b class="fxv-chest-n" aria-hidden="true">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : ''}</div>`).join('');
+  root.innerHTML = `<div class="fxv-chest-col"><div class="fxv-chest-loot">${toks}</div><div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i></div>
+    <div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div></div>`;
+  const col0 = root.firstElementChild, box = root.querySelector('.fxv-chest-box'), rig = root.querySelector('.fxv-chest-rig'), rays = root.querySelector('.fxv-chest-rays'), flash = root.querySelector('.fxv-chest-flash');
+  const lidOpen = spr('chestOpen', 'fxv-chest-lidopen', 0), glow = document.createElement('i'), body = spr('chestBody', 'fxv-chest-body', 8), lid = spr('chestLid', 'fxv-chest-lid', 0), seam = document.createElement('i');
+  glow.className = 'fxv-chest-glow'; seam.className = 'fxv-chest-seam'; [glow, seam].forEach(e=> e.setAttribute('aria-hidden', 'true'));
+  const beams = hi ? [3, 11.5, 20].map(x=>{ const b = document.createElement('i'); b.className = 'fxv-chest-beam'; b.setAttribute('aria-hidden', 'true'); b.style.left = (x*px) + 'px'; return b; }) : [];
+  [lidOpen, glow, body, lid, seam, ...beams].forEach(e=> rig.appendChild(e));
+  const hint = root.querySelector('.fxv-chest-hint'), go = root.querySelector('.fxv-chest-go'), tokEls = [...root.querySelectorAll('.fxv-chest-tok')];
+  document.body.appendChild(root);
+  try{ o.onMount && o.onMount(root); }catch(e){}
+  // the one read: where the slots are against the chest's mouth
+  const br = box.getBoundingClientRect(), mx = br.left + 12*px, my = br.top + 7*px;
+  const slot = tokEls.map(t=>{ const r = t.getBoundingClientRect(); return {dx: mx - (r.left + r.width/2), dy: my - (r.top + r.height/2)}; });
+  const A = [], T = (el, prop, pts)=>{ const a = chestTrack(el, prop, pts, total); if(a) A.push(a); return a; };
+  const KF = (el, kf)=>{ try{ const a = el.animate(kf, {duration:total, fill:'both'}); A.push(a); }catch(e){} };
+  const at = t=> Math.max(0, Math.min(1, t/total));
+  T(root, 'opacity', [[0, 0], [red ? 200 : 220, 1]]);
+  if(red){
+    T(lid, 'opacity', [[0, 0]]); T(lidOpen, 'opacity', [[0, 1]]); T(glow, 'opacity', [[0, .8]]); T(rays, 'opacity', [[0, .3]]);
+    tokEls.forEach(t=> T(t, 'opacity', [[0, 0], [150, 0], [450, 1]]));
+  } else {
+    // the drop, the land's squash, the crouch before the burst and the pop, the settle's bob
+    T(rig, 'translate', [[0, `0px ${-Math.round(innerHeight*.75)}px`], [120, `0px ${-Math.round(innerHeight*.75)}px`, 'cubic-bezier(.55,0,1,.45)'], [land, '0px 0px', 'cubic-bezier(.2,.8,.4,1)'], [land + 110, `0px ${-px*2}px`, 'cubic-bezier(.6,0,1,.6)'], [land + 220, '0px 0px']]);
+    rig.style.transformOrigin = '50% 100%';
+    const sq = lo ? [[land, '1 1']] : [[land, '1 1'], [land + 70, '1.14 .86'], [land + 160, '.96 1.05'], [land + 240, '1 1']];
+    T(rig, 'scale', sq.concat([[burst - 180, '1 1', 'ease-out'], [burst - 20, '1.07 .9', 'ease-in'], [burst + 90, '.95 1.08', 'ease-out'], [burst + 260, '1 1'], [settle - 220, '1 1'], [settle - 120, '1.03 .97'], [settle, '1 1']]));
+    // the wobbles (rotate on the rig's foot), growing; the seam glows brighter each time; the beams leak (High)
+    const rot = [[wob0, '0deg']], sea = [[wob0 - 120, 0]];
+    for(let j = 0; j < wob; j++){ const t0 = wob0 + j*(wobMs + wobGap), amp = 4 + 2*j + tier, peak = .3 + .6*(j + 1)/wob;
+      rot.push([t0, '0deg', 'ease-out'], [t0 + wobMs*.25, -amp + 'deg', 'ease-in-out'], [t0 + wobMs*.6, amp*.8 + 'deg', 'ease-in-out'], [t0 + wobMs*.85, -amp*.35 + 'deg', 'ease-out'], [t0 + wobMs, '0deg']);
+      sea.push([t0, .18 + .1*j], [t0 + wobMs*.5, peak], [t0 + wobMs + wobGap*.6, .2 + .12*j]);
+      beams.forEach((b, k)=>{ if(!b._pts) b._pts = {o:[[0, 0]], s:[[0, '1 .3']]}; const s0 = t0 + k*40; b._pts.o.push([s0, 0], [s0 + 110, .5 + .4*(j + 1)/wob], [s0 + 260, 0]); b._pts.s.push([s0, '1 .3'], [s0 + 140, '1 1'], [s0 + 260, '1 .6']); }); }
+    T(rig, 'rotate', rot);
+    T(seam, 'opacity', sea.concat([[burst - 40, 1], [burst + 120, 0]]));
+    beams.forEach(b=>{ b._pts.o.push([burst - 60, .9], [burst + 100, 0]); T(b, 'opacity', b._pts.o); T(b, 'scale', b._pts.s.concat([[burst - 60, '1 1.4'], [burst + 100, '1 1']])); });
+    // the lid bursts: the closed lid jumps and goes, the flung-back lid lands with a bounce, the light pours out
+    T(lid, 'translate', [[burst, '0px 0px', 'cubic-bezier(.2,.9,.4,1)'], [burst + 110, `0px ${-px*5}px`]]);
+    T(lid, 'rotate', [[burst, '0deg'], [burst + 110, '-9deg']]);
+    T(lid, 'opacity', [[burst + 70, 1], [burst + 110, 0]]);
+    T(lidOpen, 'opacity', [[burst + 90, 0], [burst + 100, 1]]);
+    if(!lo) T(lidOpen, 'scale', [[burst + 90, '1 .45', 'cubic-bezier(.2,.9,.4,1)'], [burst + 210, '1 1.18', 'ease-in-out'], [burst + 330, '1 1']]);
+    T(glow, 'opacity', [[burst + 90, 0], [burst + 180, 1], [settle, .8]]);
+    T(flash, 'opacity', [[burst, 0], [burst + 60, lo ? .7 : .95, 'ease-out'], [burst + 420, 0]]);
+    T(flash, 'scale', [[burst, '.3'], [burst + 420, lo ? '1.2' : '1.8']]);
+    T(rays, 'opacity', [[burst + 60, 0], [burst + 360, lo ? .45 : .9], [settle, lo ? .45 : .9], [total, lo ? .4 : .55]]);
+    if(!lo){ T(rays, 'scale', [[burst + 60, '.4', 'cubic-bezier(.2,.9,.4,1)'], [burst + 500, '1']]); T(rays, 'rotate', [[burst, '0deg'], [total, ((total - burst)*.015).toFixed(1) + 'deg']]); }
+    // the shake on landing (High), the dust off the feet (not Low)
+    if(hi) T(col0, 'translate', [[land, '0px 0px'], [land + 40, `0px ${px}px`], [land + 90, `0px ${-px*.5}px`], [land + 150, '0px 0px']]);
+    const bit = (x, y, sz, c, kf)=>{ const e = document.createElement('i'); e.className = 'fxv-chest-bit'; e.setAttribute('aria-hidden', 'true');
+      e.style.cssText = `left:${(x - sz/2).toFixed(1)}px; top:${(y - sz/2).toFixed(1)}px; width:${sz}px; height:${sz}px; background:${c};`; box.appendChild(e); KF(e, kf); };
+    if(!lo) [-1, 1].forEach(sd=>{ for(let k = 0; k < 5; k++){ const dx = sd*px*(3 + k*1.6 + Math.random()*2), dy = -px*(.6 + Math.random()*2.2), d = 380 + k*40;
+      bit(sd < 0 ? px*3 : px*21, px*19.5, Math.max(3, Math.round(px*(k % 2 ? .9 : 1.4))), k % 2 ? '#b8a888' : '#e8dcc0',
+        [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(land), opacity:0, translate:'0px 0px'}, {offset:at(land + 20), opacity:.95, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(land + d), opacity:0, translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${dy.toFixed(1)}px`}]); } });
+    // the sparks: up out of the mouth, then falling and fading
+    const palette = [col, '#ffffff', col, '#ffd04a'];
+    for(let k = 0; k < sparks; k++){ const t0 = burst + Math.random()*90, d = 650 + Math.random()*450, dx = (Math.random()*2 - 1)*px*16, dy = -px*(8 + Math.random()*12), fall = px*(4 + Math.random()*6);
+      bit(px*12 + (Math.random()*2 - 1)*px*4, px*7, Math.max(3, Math.round(px*(k % 3 ? 1 : 1.6))), palette[k % 4],
+        [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(t0), opacity:0, translate:'0px 0px'}, {offset:at(t0 + 30), opacity:1, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(t0 + d*.45), opacity:1, translate:`${(dx*.6).toFixed(1)}px ${dy.toFixed(1)}px`, easing:'cubic-bezier(.5,0,.8,.5)'},
+          {offset:at(t0 + d), opacity:0, translate:`${dx.toFixed(1)}px ${(dy + fall).toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${(dy + fall).toFixed(1)}px`}]); }
+    // the loot: out of the mouth, up past its slot, down into it with a squash (the top tier's pop is bigger)
+    tokEls.forEach((t, i)=>{ const t0 = itemAt(i), s = slot[i], big = t.classList.contains('is-top');
+      T(t, 'opacity', [[t0, 0], [t0 + 60, 1]]);
+      T(t, 'translate', [[t0, `${s.dx.toFixed(1)}px ${s.dy.toFixed(1)}px`, 'cubic-bezier(.2,.75,.45,1)'], [t0 + rise*.55, `${(s.dx*.12).toFixed(1)}px ${(-ts*.55).toFixed(1)}px`, 'cubic-bezier(.5,0,.75,.4)'], [t0 + rise, '0px 0px']]);
+      T(t, 'scale', [[t0, '.25'], [t0 + rise*.55, big ? '1.3' : '1.12'], [t0 + rise, '1 1'], [t0 + rise + 70, '1.14 .86'], [t0 + rise + 170, '1 1']]);
+      const sh = t.querySelector('.fxv-chest-shine'); if(sh && !lo) T(sh, 'translate', [[settle - 120 + i*60, '-120% 0'], [settle + 300 + i*60, '320% 0']]); });
+  }
+  T(hint, 'opacity', [[0, red ? 0 : 1], [Math.max(0, settle - 200), red ? 0 : 1], [settle, 0]]);
+  T(go, 'opacity', [[settle, 0], [settle + 220, 1]]); if(!red) T(go, 'translate', [[settle, '0px 8px', 'ease-out'], [settle + 220, '0px 0px']]);
+  // sounds and the settle, on timers (a skip clears them)
+  const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
+  const S = (ms, name, ...a)=> timer(ms, ()=> snd(name, ...a));
+  const kit = (ms, name, ...a)=> timer(ms, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K[name] === 'function') K[name](...a); }catch(e){} });
+  if(red) S(80, 'chestBurst', tier);
+  else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(tier >= 2 && !lo) kit(wob0, 'rareRise', tier >= 3);
+    S(burst, 'chestBurst', tier); items.forEach((it, i)=>{ if((it.tier | 0) >= 1) kit(itemAt(i) + rise*.5, 'unlockChime'); else S(itemAt(i) + rise*.5, 'lootPop', i); }); }
+  let settled = false, closing = false, skipped = false, idle = null, settledAt = 0, resolve = null;
+  const done = new Promise(r=> resolve = r);
+  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled');
+    try{ go.focus({preventScroll:true}); }catch(e){}
+    if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
+    const dwell = o.dwell != null ? o.dwell : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0) timer(dwell, ()=> close()); };
+  const skip = ()=>{ if(settled || closing) return; const late = A.length && A[0].currentTime != null && A[0].currentTime >= settle; skipped = !late;
+    timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.finish(); }catch(e){} }); if(skipped) snd('lootPop', 3); onSettle(); };
+  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
+    A.concat(idle ? [idle] : []).forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
+  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
+    if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
+    let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); };
+    if(f) f.onfinish = fin; setTimeout(fin, 420); };
+  const onKey = e=>{ if(closing) return; const k = e.key;
+    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(settled) close(); else skip(); }
+    else if(k === 'Tab'){ e.preventDefault(); try{ (settled ? go : root).focus({preventScroll:true}); }catch(err){} } };
+  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go')) return; if(!settled) skip(); else if(performance.now() - settledAt > 250) close(); });
+  go.addEventListener('click', e=>{ e.stopPropagation(); close(); });
+  document.addEventListener('keydown', onKey, true);
+  timer(settle, onSettle);
+  try{ root.focus({preventScroll:true}); }catch(e){}
+  const api = {root, plan, close, skip, timers, anims: A};
+  chestCur = api;
+  return done;
+};
+// close an open chest at once (its promise resolves); the game calls it when the screen under it goes away
+M.chestStop = function(){ if(chestCur) chestCur.close(true); };
+// for tests and the GIF tool: the open chest's plan, its timers and its timeline animations
+M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.plan, timers:c.timers.size, anims:c.anims} : {open:false, plan:null, timers:0, anims:[]}; };
 
 // Which events FX.V draws a look of its own for, at the level now: the game's shared look for them steps aside (the trigger badge, Bind's
 // vines, the spawn portal, the shared drip, SkillFX.lightning, FX.A's chevrons and paw prints, FX.B's mould). False under reduced motion /

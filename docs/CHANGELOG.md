@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-02 Package CHEST1 (dungeon reward chest; owner 21:41 "do a good chest opening animation. maybe for dungeons reward")
+- **Chest:** a pixel chest (`FX.V.chestOpen`, bramblewood-fx-v.js section 10) lands with a thud and dust, wobbles 1-4 times by its rarest item while that rarity's colour leaks from the seam, bursts open (flash, rays, sparks in that colour), the loot rises one by one (rarest last), Collect. Tap to skip; a second tap or 2.6 s closes it.
+- **Where:** a daily dungeon floor won (instead of the card reveal), the group dungeon's run (before its rewards window), the cosmetic pack (before the item's card). Effects Low: smaller; reduced motion: a quick fade; Effects None: no chest. Texts reuse "Your chest", "Tap to skip", "Collect".
+- **Lab / docs:** `manifest/chest1.js` (7 variants), inventory row `chest-open`, catalogue, GIF `docs/screens/chest1/chest-open-390.gif`; test `tests/chest1-2026-12-02.js`.
+
 ## 2026-12-02 Release 2 (owner 20:39: "release when done - done means its time for me to redesign and check, playtest each map")
 - **Skirmishes (SKDESIGN1):** all 252 fights on Maps 0-40 re-carded for flavour (fight name, map animals, the run's skills, fields); leaders fit the name ("Skirmish Leader" where not a natural leader) and sit outside their deck; six fights renamed to fit their decks. Sizes, levels, fields and rewards unchanged; balance after the owner's playtest.
 - **Factions (FACTION2):** 30 new faction cards, 36 refitted; one pool per player; the faction pack (2 own side + an open slot); the predictable track with fixed skips and finales; no fuse / feed / disenchant / melt. Otter Centurion out of the Otter starter (FACTION2-4; the live tutorial row waits for "apply it").

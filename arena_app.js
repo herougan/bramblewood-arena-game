@@ -29338,10 +29338,12 @@ function gdFloorEndHTML(){
 // panel (or the run's end), which stays the hub between floors.
 // DUNGEON1: the run's share of its full rewards, as one line ("3 of 5 parts: 15% of the full rewards")
 function dungeon1PayLineHTML(p){ const r = p && p.run; if(!r) return ''; return `<p class="gd-note dg1-pay-line">${escapeHtml(TX('ui.dungeon1-run-pay', {won: r.won, n: r.total, pct: Math.round(r.factor * 1000) / 10}))}</p>`; }
-function gdRewardsClose(){ document.querySelectorAll('.gd-rw-overlay').forEach(e=> e.remove()); }
+function gdRewardsClose(){ document.querySelectorAll('.gd-rw-overlay').forEach(e=> e.remove()); chest1Stop(); }
 function gdRewardsShow(){
   const fe = GD.floorEnd, S = GD.s; if(!fe || !S) return; gdRewardsClose();
   const p = fe.pay || {}, won = fe.result === 'won', total = gdPartCount(GD.typeId), nextIdx = (fe.idx | 0) + 1, more = won && nextIdx < total;
+  if(!fe.chest1){ fe.chest1 = true; const loot = chest1Items({gold: p.gold, dust: p.dust, cards: p.card ? [p.card] : [], egg: p.egg}); // 2026-12-02 (package CHEST1): the run's loot opens from a chest, then this window
+    if(loot.length){ chest1Play(loot).then(()=>{ if(GD.floorEnd === fe && GD.s) gdRewardsShow(); }); return; } }
   const title = won ? TX('ui.dungeon1-run-cleared', {name: gdThemedName(GD.typeId)}) : fe.reason === 'time' ? TX('ui.ar3-floor-time') : TX('ui.ar3-floor-lost'); // DUNGEON1: the run's end
   const rank = p.rank ? `<span class="rank-hex rw-mini gd-rank dg2-award rank-${escapeAttr(p.rank)}" aria-label="${escapeAttr(TX('ui.coop2-rank-aria', {rank: p.rank}))}"><i></i><b>${escapeHtml(p.rank)}</b></span>` : '';
   let rewards = ''; // 2026-11-26 (DUNGEON2, owner #19): the grade emblem (dg2-award) spins in and a shine crosses it as it is awarded
@@ -48973,7 +48975,7 @@ async function resolveRoundCore(opts){
   // 2026-10-08 (user: "There must be a hurrah when receiving an award! ... Only after the hurrah is complete or
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
-  if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } }
+  if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m);
   renderMatchUI();
   if(m._raidAlliesDue){ m._raidAlliesDue = false; if(m.raidFull && !m.over && matchState === m) try{ raidAlliesTurn(m, null); }catch(e){} } // 2026-10-19 (RV2)
@@ -50798,7 +50800,7 @@ function cos2ShowSoon(tries){
   tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
   cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
     try{ const po = document.getElementById('packOpenOverlay');
-      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .cos2-reveal'); }catch(e){}
+      ready = res3XpScreenReady() && !pl1XpPending && !(po && !po.hidden) && !document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]) .modal, .cos2-reveal, .fxv-chest' /* + CHEST1 (2026-12-02) */); }catch(e){}
     if(ready) cos2Reveal(cos2Pending.shift()); else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
 }
 function cos2SlotFor(it, ctx){
@@ -50814,6 +50816,7 @@ function cos2GlyphHTML(it){
 }
 function cos2Reveal(p){
   const it = p && COS.item(p.id); if(!it){ cos2ShowSoon(); return; }
+  if(p.kind === 'pack' && !p.chest1){ p.chest1 = true; chest1Play([chest1Item(cos2GlyphHTML(it), it.rarity, 0, it.name)]).then(()=> cos2Reveal(p)); return; } // 2026-12-02 (package CHEST1): the cosmetic pack opens from a chest, then the item's card
   const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal' + (fxAtLeast('low') && !reducedMotion() ? '' : ' is-still');
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', TX(p.kind === 'drop' ? 'ui.cos2-drop' : 'ui.cos2-pack'));
   ov.innerHTML = `<div class="modal cos2-reveal-card" style="--cos-r:${cos2RarColor(it.rarity)}">
@@ -52270,6 +52273,34 @@ function lockShards(lock){
       {duration:750, easing:'cubic-bezier(.33,1,.68,1)', fill:'forwards'}).onfinish = ()=> p.remove();
   });
 }
+// CHEST1:BEGIN
+// 2026-12-02 (package CHEST1): dungeon rewards (a daily dungeon floor won, the group dungeon's run) and the cosmetic pack open from a chest first
+// (FX.V.chestOpen). Effects None: no chest; reduced motion: a quick fade.
+function chest1Tier(rarity){ const t = RARITY_TIER_BANDS.indexOf(rarity || 'common'); return t >= 11 ? 3 : t >= 7 ? 2 : t >= 4 ? 1 : 0; }
+function chest1Item(html, rarity, n, label){ return {html, n: n || 0, color: rarityStops(rarity || 'common')[0], tier: chest1Tier(rarity), label: label || ''}; }
+const CHEST1_CUR_RARITY = {gold: 'common', dust: 'uncommon', gems: 'rare', blossoms: 'uncommon', metal: 'uncommon', food: 'common'};
+// r: {gold, dust, gems, blossoms, metal, food, cards: [ids], egg: kind}
+function chest1Items(r){
+  r = r || {}; const out = [], defs = getCardDefs();
+  Object.keys(CHEST1_CUR_RARITY).forEach(k=>{ const n = Math.round(+r[k] || 0); if(n <= 0) return; const meta = CURRENCY_META[k] || {};
+    out.push(chest1Item(meta.glyph || '', CHEST1_CUR_RARITY[k], n, (k === 'blossoms' ? TX('ui.econ1-blossoms') : _t(meta.label || k)) + ' +' + n)); });
+  (r.cards || []).forEach(id=>{ const d = defs[id]; if(d) out.push(chest1Item(d.art ? `<img src="${escapeAttr(d.art)}" alt="" draggable="false" decoding="async" data-ico="${escapeAttr(d.icon || '🃏')}" onerror="this.replaceWith(this.dataset.ico)">` : escapeHtml(d.icon || '🃏'), d.rarity, 0, d.name)); });
+  if(r.egg){ const ek = EGG_KINDS[r.egg] || {}; out.push(chest1Item(escapeHtml(ek.icon || '🥚'), 'epic', 0, TX('ui.rw4-got-egg'))); }
+  return out;
+}
+function chest1Play(items){
+  items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
+  if(!items.length || !V || typeof V.chestOpen !== 'function' || fxLevel() === 'none') return Promise.resolve(false);
+  const level = reducedMotion() ? 'reduced' : fxAtLeast('high') ? 'high' : fxAtLeast('med') ? 'med' : 'low';
+  let unInert = null;
+  return V.chestOpen(items, {level, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect')}, onMount: root=>{ unInert = bwInertOthers(root); }})
+    .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
+}
+function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }
+function chest1ForMatch(m){ return !!(m && m.mode === 'conquest' && m.dungeonOutcome && m.dungeonOutcome.won); }
+function chest1ItemsOfMatch(m){ const r = m.conquestRewardEarned || {};
+  return chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], egg: m.conquestEggDrop}); }
+// CHEST1:END
 // 2026-10-15: names for the statusEnd log line (the engine logs a status running out).
 // Exposed (2026-10-15) (2026-10-15, user: "I like expose. It should give a debuff 'exposed'. This unit takes +1 damage and attacks on this unit don't miss.")
 function creativityTip(n){ return TX('ui.creativity-tip', {n}); }

@@ -21934,5 +21934,26 @@
   "trigger": "fieldTick icefall (The Ice Hollow's boss pick), then icefallHit per unit",
   "current": "FX.A.landslide with o.ice: icicles drop onto the struck units of three columns and shatter; cue iceFall; each hit floats its cold number and shakes",
   "inGameHook": "arena_app.js field3Vfx"
+ },
+ {
+  "quality": "good — CHEST1",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js",
+   "arena_app.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "chest1.js",
+  "added": "2026-12-02",
+  "id": "chest-open",
+  "area": "rewards-results",
+  "name": "Dungeon reward chest",
+  "trigger": "a daily dungeon floor won (before the results), the group dungeon's run (before its rewards window), the cosmetic pack (before the item's card)",
+  "current": "FX.V.chestOpen: a pixel chest drops in with a thud and dust, wobbles 1 + its top tier times while that rarity's colour leaks from the seam, crouches, the lid bursts (flash, turning rays, up to 40 sparks), the loot rises one by one (rarest last), a glint, Collect; a tap skips, the dwell closes it (≈ 3-4.5 s; chestThud, chestRattle, chestBurst, lootPop, rareRise, unlockChime); Low: 1-2 wobbles, still rays, 6 sparks; reduced motion: opened, the loot fades in; None: no chest",
+  "priority": 2,
+  "themeNotes": "CHEST1 (FX.V section 10); owner 2026-12-02 21:41.",
+  "inGameHook": "resolveRoundCore (chest1ForMatch), gdRewardsShow, cos2Reveal (arena_app.js CHEST1 block)"
  }
 ]
