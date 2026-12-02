@@ -62480,7 +62480,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '6cd34bcfe2cd', BUILD_CARD_HASH = '7f9f0db283bea083d1d3461542dae9e1b33481b53fbfcdce8edbee36f24ee7e5';
+const BUILD_ID = 'd15955845f2b', BUILD_CARD_HASH = '7f9f0db283bea083d1d3461542dae9e1b33481b53fbfcdce8edbee36f24ee7e5';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -69865,8 +69865,8 @@ function openCardDetail(defId, opts){
   // 2026-10-05 (user: "the card view ... should be displayed as nicely" as the Hero editor): two
   // columns — the card big on the left; its name, chips, stat tiles, abilities, flavour and where
   // to get it on the right. Stacks on phones.
-  const rar = String(d.rarity||'common').replace(/_/g,' ');
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar.replace(/\b\w/g, c=> c.toUpperCase()))}</span>`, cardKindChipHTML(d) /* 2026-11-01 (package UI13, HH1): the kind beside the rarity */]
+  const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d) /* 2026-11-01 (package UI13, HH1): the kind beside the rarity */]
     .concat((d.species||[]).slice(0,2).map(sp=> `<span class="cd-chip cd-species" title="${escapeAttr(SPECIES_PHYLUM[sp] && SPECIES_PHYLUM[sp] !== sp ? sp + ' · ' + SPECIES_PHYLUM[sp] : sp)}">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`))
     .concat(animalChipsHTML(d)) // 2026-10-19 (package UT): the animal, the subtype, the Base mark
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
@@ -70025,8 +70025,8 @@ let cardInspectStop = null;
 // the card detail's chips, abilities, flavour and where it comes from, beside the big card (under it on a phone).
 function neInspectDetailHTML(d){
   let lines = []; try{ lines = describeEffects(d, null, {terse:true}); }catch(e){}
-  const rar = String(d.rarity || 'common').replace(/_/g, ' ');
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar.replace(/\b\w/g, c=> c.toUpperCase()))}</span>`]
+  const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar)}</span>`]
     .concat((d.species || []).slice(0, 2).map(sp=> `<span class="cd-chip cd-species">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`)).join('');
   let where = ''; try{ where = cardWhereToGetText(d); }catch(e){}
   // 2026-10-25 (package PL2, owner 22:28 #9: "Card detail: where to get it changes to -> a square pill that says 'Pack 1' etc."; SS#2: the

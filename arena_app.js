@@ -11712,8 +11712,8 @@ function openCardDetail(defId, opts){
   // 2026-10-05 (user: "the card view ... should be displayed as nicely" as the Hero editor): two
   // columns — the card big on the left; its name, chips, stat tiles, abilities, flavour and where
   // to get it on the right. Stacks on phones.
-  const rar = String(d.rarity||'common').replace(/_/g,' ');
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar.replace(/\b\w/g, c=> c.toUpperCase()))}</span>`, cardKindChipHTML(d) /* 2026-11-01 (package UI13, HH1): the kind beside the rarity */]
+  const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d) /* 2026-11-01 (package UI13, HH1): the kind beside the rarity */]
     .concat((d.species||[]).slice(0,2).map(sp=> `<span class="cd-chip cd-species" title="${escapeAttr(SPECIES_PHYLUM[sp] && SPECIES_PHYLUM[sp] !== sp ? sp + ' · ' + SPECIES_PHYLUM[sp] : sp)}">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`))
     .concat(animalChipsHTML(d)) // 2026-10-19 (package UT): the animal, the subtype, the Base mark
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
@@ -11872,8 +11872,8 @@ let cardInspectStop = null;
 // the card detail's chips, abilities, flavour and where it comes from, beside the big card (under it on a phone).
 function neInspectDetailHTML(d){
   let lines = []; try{ lines = describeEffects(d, null, {terse:true}); }catch(e){}
-  const rar = String(d.rarity || 'common').replace(/_/g, ' ');
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar.replace(/\b\w/g, c=> c.toUpperCase()))}</span>`]
+  const rar = rarityLabelOf(d.rarity || 'common'); // 2026-12-03 (UIQUICK4): the rarity's own label ("Very Rare", not "Veryrare")
+  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity || 'common'))}">${escapeHtml(rar)}</span>`]
     .concat((d.species || []).slice(0, 2).map(sp=> `<span class="cd-chip cd-species">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`)).join('');
   let where = ''; try{ where = cardWhereToGetText(d); }catch(e){}
   // 2026-10-25 (package PL2, owner 22:28 #9: "Card detail: where to get it changes to -> a square pill that says 'Pack 1' etc."; SS#2: the

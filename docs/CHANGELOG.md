@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package UIQUICK4 (rarity label) + REWFIX1 follow-up
+- Card Detail and the pack viewer's rarity chip use the rarity's own label: "Very Rare" / "Super Rare", not "Veryrare".
+- `canonical/card-obtain-maps.json` regenerated after REWFIX1 (glowworm-cluster off Map 34, caldera-wyrm on its new map).
+
 ## 2026-12-02 Package REWFIX1 (reward fixes)
 - Selkie Wavebinder loses its leftover pack source; Glowworm Cluster (Ecclesia) leaves Map 34 (Cave Flitter takes the slot); Caldera Wyrm moves from the Volcano Lair to Rimefire Caldera 22-7 (one unique per side map); Octopus Tactician sits on Smugglers' Grotto's last node.
 
