@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package BUDGET3 (budget pass, Maps 0-50)
+- Owner 12-03 00:56 "Budget pass now": the decided in-context measures are now the prices: Delivery 2.5 x N^0.26 (RB3-1, was 5.25 x N^0.456), Forestry 3 (RB3-2, was 6.65), Herbalist 1.0 (RB3-3, was 0.23), Corrode 1.64 x N^0.8 (ROADFIX2-1, was 2.9 x N^0.407), On Attack: gain Lumber 3.0 and On Attacked: gain Lumber 3.5 (RES1-1 / RES1-2, trigger pairs).
+- 28 Maps 0-50 cards re-fit into the band (both caps, cap 1 above 60% of N at Levels 1, 3 and 10): printed stats on 17 (e.g. Clownfish Scout keeps 1/9 and loses its Level 4 / 7 Health steps; Granite Ox Golem 3/17 -> 4/21; Glass Frog 1/10 -> 1/13), the level table only on 11. Skills and their levels unchanged. Maps 0-50: 15 over / 554 in band / 23 under -> 9 / 582 / 1; the 10 left, and Forager Ant (Level 7: 100.1% with On Attack Lumber at 3), are owner cards: flagged, decision BUDGET3-1.
+- Record `docs/balance/budget3-2026-12-03.md`; fix list `docs/balance/budget3/fixes-2026-12-03.json`, applied by `node tools/budget3/apply_2026_12_03.js`. Road decks unchanged; no road measure (it waits for the owner's playtest).
+
 ## 2026-12-03 Package TESTFIX23 (skirmish and list pins re-pointed)
 - Tests only. skir1: leaders, showcase (now also in its deck) and deck size read SKDESIGN1's record (was SKIR1's 11-11 build plan); the 3 challenge fights MAPORDER1-A added are checked against it with every deck rule; side lists read CARDMAP1 (MAPORDER1-D) plus the later dated swaps (BIOAUDIT1 / NEWCARDS4 / REWFIX1). skir2: an add a dated swap took off (Stalactite Golem, NEWCARDS4) is checked as off. mapexec1: later packages' dated notes accepted. Deck rules unchanged, all hold: skir1 234 -> 0, skir2 1 -> 0, mapexec1 1 -> 0.
 - Still red: mapswap1 (38): `canonical/map-swap-suggestions.json` predates BIOAUDIT1's focus table; it needs `node tools/mapswap1_suggest.js` (canonical data, not this package).
