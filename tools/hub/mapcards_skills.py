@@ -2,14 +2,12 @@
 we can see what arrangement of skills have been played around with."). Computed at hub-build time; read only.
 Sources: canonical/cards.json (effects, levelSkills, levelBonus skills), canonical/skill-params.json (a skill's family: variants count as one),
 the map lists already built by mapcards_data (road order, canonical/map-pools.json) and docs/design/skdesign1-2026-12-02.json (each fight's "mech" line).
-A trigger entry (effects.triggers) is its own skill "<action family> <trigger icon>", as in the Effects tab's forms."""
-import json, os, re
+Trigger effects fold into their action's family (effects_groups.js tables); variants (trigger icons) are kept per skill."""
+import json, os, re, subprocess
 from itertools import combinations
 
 TRIG = {'onSpawn': '⬆️', 'onDeath': '💀', 'onAttack': '⚔️', 'onAttacked': '🛡', 'onReady': '✅', 'onKill': '🎯', 'onHealed': '💚', 'onHeal': '🍼', 'onAction': '🔁',
         'perTurn': '🔁', 'onPitch': '🃏', 'onDiscard': '🗑', 'onRoundStart': '⏱️', 'onAllyPlayed': '🤝', 'onCharge': '⚡', 'onHit': '👊'}   # effects_groups.js TRIG
-ACTION_FAMILY = {'heal': 'nursing', 'drawCard': 'draw', 'grantShield': 'shield', 'gain': 'delivery', 'missile': 'skyfall', 'forage': 'foraging', 'poisonTick': 'venomPulse',
-                 'pulse': 'venomPulse', 'cleanse': 'cure', 'spawnCard': 'spawner', 'swapPositions': 'scurry'}   # effects_groups.js ACTION_FAMILY
 FOLD = {'diurnalGrant': 'diurnal', 'nocturnalGrant': 'nocturnal', 'stormGrant': 'storm', 'tideGrant': 'tide', 'deliveryRes': 'delivery', 'arrowBramble': 'arrow', 'hunterVs': 'hunter'}
 LIMIT = 50   # Maps 0-50
 
@@ -19,8 +17,12 @@ def label(k):
 
 
 def skills_view(root, canon, lists, cards_dict):
+    # 2026-12-03: the Effects tab's own tables (tools/hub/effects_groups.js): an action's family, a member skill's family (Embrittle -> Fragile)
+    eg = json.loads(subprocess.run(['node', '-e', "const g=require('./tools/hub/effects_groups.js');console.log(JSON.stringify({a:g.ACTION_FAMILY,s:g.SKILL_FAMILY}))"],
+                                   cwd=root, capture_output=True, text=True, check=True).stdout)
     fams = json.load(open(os.path.join(root, 'canonical', 'skill-params.json'), encoding='utf-8'))['families']
     fam = dict(FOLD)
+    fam.update({k: v for k, v in eg['s'].items() if v})
     for f, d in fams.items():
         fam[f] = f
         for v in (d.get('params') or {}).values():
@@ -31,49 +33,59 @@ def skills_view(root, canon, lists, cards_dict):
                     fam.setdefault(v, f)
     # a skill key -> family; sub-keys of a family ({v, poison, ...}) are parts, not skills; a falsy value is no skill
     def toks(eff):
-        out = set()
+        """{family: set of variants}; a variant is a trigger icon, or '' for the plain skill."""
+        out = {}
         for k, v in (eff or {}).items():
             if k == 'triggers':
                 for t in v or []:
-                    f = ACTION_FAMILY.get(t.get('do'), t.get('do'))
-                    out.add('%s@%s' % (fam.get(f, f), t.get('on')))
+                    f = eg['a'].get(t.get('do'), t.get('do'))
+                    if f is None:
+                        f = t.get('do')
+                    out.setdefault(fam.get(f, f), set()).add(TRIG.get(t.get('on'), t.get('on')))
             elif v not in (None, False, 0):
-                out.add(fam.get(k, k))
+                mm = re.match(r'^(.+?)(Play|Death|Around)$', k)   # a shorthand trigger skill (rendPlay): its base skill, with the trigger icon
+                if mm and (mm.group(1) in fam or mm.group(1) in fams):
+                    out.setdefault(fam.get(mm.group(1), mm.group(1)), set()).add('⬆️' if mm.group(2) == 'Play' else '💀')
+                else:
+                    out.setdefault(fam.get(k, k), set()).add('')
         return out
     kit = {}
     for c in canon:
         s = toks(c.get('effects'))
-        for e in (c.get('levelSkills') or {}).values():
-            s |= toks(e)
-        for lv in (c.get('levelBonus') or {}).values():
-            if isinstance(lv, dict):
-                s |= toks(lv.get('skills'))
+        extra = [toks(e) for e in (c.get('levelSkills') or {}).values()] + [toks(lv.get('skills')) for lv in (c.get('levelBonus') or {}).values() if isinstance(lv, dict)]
+        for d in extra:
+            for t, vs in d.items():
+                s.setdefault(t, set()).update(vs)
         kit[c['id']] = s
     meta = {}
     def m(t):
         if t not in meta:
-            f, _, on = t.partition('@')
-            meta[t] = {'l': label(f) + (' ' + TRIG.get(on, on) if on else ''), 't': 1 if on else 0}
+            meta[t] = {'l': label(t), 't': 0}
         return meta[t]
     road = [x for x in lists if not x['skipped'] and x['no'] <= LIMIT]
     sk = json.load(open(os.path.join(root, 'docs', 'design', 'skdesign1-2026-12-02.json'), encoding='utf-8'))['maps']
     seen, out, first, last = set(), [], {}, {}
     for i, x in enumerate(road):
         ids = [c['id'] for c in x['cards']]
-        car = {}
+        car, var = {}, {}
         for cid in ids:
-            for t in kit.get(cid, ()):
+            for t, vs in kit.get(cid, {}).items():
                 car.setdefault(t, []).append(cid)
+                var.setdefault(t, {})
+                for v in vs:
+                    var[t][v or 'plain'] = var[t].get(v or 'plain', 0) + 1
+                if vs - {''}:
+                    m(t)['t'] = 1
                 last[t] = i
                 first.setdefault(t, i)
-        trig_n = sum(1 for cid in ids if any(m(t)['t'] for t in kit.get(cid, ())))
+        trig_n = sum(1 for cid in ids if any(vs - {''} for vs in kit.get(cid, {}).values()))
         pairs = {}
         for cid in ids:
-            for a, b in combinations(sorted(kit.get(cid, ())), 2):
+            for a, b in combinations(sorted(kit.get(cid, {})), 2):
                 pairs.setdefault((a, b), []).append(cid)
         for t in car:
             m(t)
-        out.append({'key': x['key'], 'sk': {t: [len(v), [cards_dict[c]['n'] for c in v]] for t, v in car.items()},
+        out.append({'key': x['key'], 'sk': {t: [len(v), [cards_dict[c]['n'] for c in v], var[t]] for t, v in car.items()},
                     'new': sorted(t for t in car if t not in seen), 'n': len(ids), 'trig': trig_n,
                     'target': round(min(20, x['no'] * 0.5), 1),
                     'pairs': [[a, b, len(v), [cards_dict[c]['n'] for c in v]] for (a, b), v in sorted(pairs.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:8]],

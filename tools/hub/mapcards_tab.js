@@ -159,6 +159,7 @@
   // SKDESIGN1 mech lines. D.skills comes from tools/hub/mapcards_skills.py.
   function renderSkills(){
     const S = D.skills, host = $('mcSk'); if(!S || host.dataset.built) return; host.dataset.built = '1';
+    const vtx = a=> { const k = Object.keys(a[2] || {}); return k.length === 1 && k[0] === 'plain' ? '' : ' (' + k.map(v=> (v === 'plain' ? 'plain ' : v) + a[2][v]).join(' ') + ')'; };
     const L = t=> S.meta[t].l, lab = t=> `<span class="${S.meta[t].t ? 'mc-tr' : ''}">${esc(L(t))}</span>`;
     const colNo = S.cols.map(c=> c[1] + (c[2] ? 's' : ''));
     const byKey = {}; S.maps.forEach((o, i)=> byKey[o.key] = i);
@@ -170,7 +171,7 @@
     const blocks = S.maps.map((o, i)=>{
       const pct = o.n ? Math.round(1000 * o.trig / o.n) / 10 : 0, dev = pct - o.target;
       const tl = Object.keys(o.sk).sort((a, b)=> o.sk[b][0] - o.sk[a][0] || L(a).localeCompare(L(b)));
-      const chip = t=> `<span class="mc-chip ${o.new.includes(t) ? (o.thin.includes(t) ? 'mc-hi' : 'mc-ok') : o.last.includes(t) ? 'mc-warn' : 'mc-info'} mc-sm" title="${esc(o.sk[t][1].join(', '))}">${esc(L(t))} ×${o.sk[t][0]}${o.new.includes(t) ? ' new' : o.last.includes(t) ? ' last seen' : ''}</span>`;
+      const chip = t=> `<span class="mc-chip ${o.new.includes(t) ? (o.thin.includes(t) ? 'mc-hi' : 'mc-ok') : o.last.includes(t) ? 'mc-warn' : 'mc-info'} mc-sm" title="${esc(L(t) + ' ×' + o.sk[t][0] + vtx(o.sk[t]) + ': ' + o.sk[t][1].join(', '))}">${esc(L(t))} ×${o.sk[t][0]}${o.new.includes(t) ? ' new' : o.last.includes(t) ? ' last seen' : ''}</span>`;
       const tchip = `<span class="mc-chip ${Math.abs(dev) <= 5 ? 'mc-ok' : 'mc-warn'} mc-sm" title="cards with a trigger-based skill / cards on the list; owner target 0% at Map 0 climbing to 20% at Map 40">trigger ${pct}% (${o.trig}/${o.n}) · target ${o.target}%</span>`;
       const thin = o.thin.map(t=> `<span class="mc-chip mc-hi mc-sm" title="a skill new on this map needs at least 2 carriers (owner 12-02)">thin intro: ${esc(L(t))}</span>`).join('');
       const m = D.lists.find(x=> x.key === o.key);
@@ -178,10 +179,10 @@
         + `<span class="mc-counts"><span>skills <b>${tl.length}</b></span><span>new <b>${o.new.length}</b></span><span>last seen <b>${o.last.length}</b></span></span><span class="mc-chips">${tchip}${thin}</span></summary>`
         + `<div class="mc-meta"><span><b>Skills on the list</b> (hover for carriers; green new here, red thin intro, amber last seen on this map):</span></div><p class="mc-names">${tl.map(chip).join(' ')}</p>`
         + `<div class="mc-meta"><span><b>Pairs on one card</b>, most common first:</span></div><ul class="mc-ul">${o.pairs.map(p=> `<li>${lab(p[0])} + ${lab(p[1])} <b>×${p[2]}</b> <span class="mc-why">${esc(p[3].join(', '))}</span></li>`).join('') || '<li class="mc-dim">none</li>'}</ul>`
-        + `<details class="mc-none"><summary>Carriers by skill</summary><ul class="mc-ul">${tl.map(t=> `<li>${lab(t)} <b>×${o.sk[t][0]}</b> <span class="mc-why">${esc(o.sk[t][1].join(', '))}</span></li>`).join('')}</ul></details>`
+        + `<details class="mc-none"><summary>Carriers by skill</summary><ul class="mc-ul">${tl.map(t=> `<li>${lab(t)} <b>×${o.sk[t][0]}</b>${esc(vtx(o.sk[t]))} <span class="mc-why">${esc(o.sk[t][1].join(', '))}</span></li>`).join('')}</ul></details>`
         + (o.mech.length ? `<details class="mc-none"><summary>Skirmish mechanics (${o.mech.length} fight${o.mech.length === 1 ? '' : 's'}, SKDESIGN1)</summary><ul class="mc-ul">${o.mech.map(f=> `<li><b>${esc(f[0])}</b> <span class="mc-why">${esc(f[1])}</span></li>`).join('')}</ul></details>` : '')
         + '</details>'; }).join('');
-    host.innerHTML = `<p class="mc-note">How skills are arranged along the road (Maps 0-50, road order). A skill is one family (<code>skill-params.json</code>); a trigger effect counts as its own skill with the trigger icon (italic). Each card's kit includes its level skills. Built from the cards, the map lists and the SKDESIGN1 fights. Grid: a filled cell means the skill is on that map's list (dark green: first map it appears; headers are map numbers, an <b>s</b> is a side map).</p>`
+    host.innerHTML = `<p class="mc-note">How skills are arranged along the road (Maps 0-50, road order). A skill is one family (<code>skill-params.json</code>); a trigger effect joins its skill's family (Delivery on attack, on death ... is one Delivery row; the variants show in the hover; italic = some carrier uses it as a trigger). Each card's kit includes its level skills. Built from the cards, the map lists and the SKDESIGN1 fights. Grid: a filled cell means the skill is on that map's list (dark green: first map it appears; headers are map numbers, an <b>s</b> is a side map).</p>`
       + `<div class="mc-grid" role="region" aria-label="Skills by map" tabindex="0"><table class="mc-skg"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`
       + `<p class="mc-note"><b>${S.order.length}</b> skills on ${S.maps.length} lists.</p>` + blocks;
   }
