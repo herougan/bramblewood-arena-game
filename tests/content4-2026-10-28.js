@@ -16,12 +16,15 @@ const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUE
 const WANT = {mf: {undergrowth: true}, mq: {thunderstorm: true}, mu: {sporeCloud: true}, mn: {mirage: true}, mh: {graspingBriars: true}, my: {canopy: true, field: 'rain'} /* ENG16 (2026-11-02, JJ18): + Spring Rain */,
   mi: {slippery: 30}, m9: {ashy: true}, mx: {sulphurFumes: true}, m23: {arrowSlits: true}, m24: {arrowSlits: true, bishopPath: true} /* ENG16 (2026-11-02, JJ18): + Bishop's Path */};
 const fights = m=> m.nodes.filter(nd=> !/tutorial|raidboss/.test(nd.kind || '') && !nd.virtual);
+const F3 = J('canonical/map-fields.json').maps;
 Object.entries(WANT).forEach(([id, rules])=>{ const m = MAPS.find(x=> x.id === id);
   ok(m && JSON.stringify(m.mapField) === JSON.stringify(rules), `1. ${id} carries mapField ${JSON.stringify(rules)} (${m && JSON.stringify(m.mapField)})`);
-  if(m) fights(m).forEach(nd=>{ const r = G.fightRules(id, nd); Object.entries(rules).forEach(([k, v])=> ok(r[k] === ((nd.rules || {})[k] != null ? nd.rules[k] : v), `1. ${id} ${nd.key}: ${k} is on`)); }); });
+  // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01): a fight canonical/map-fields.json lists plays its file's fields (over mapField); tests/eng16 checks the pools
+  if(m) fights(m).filter(nd=> !((F3[id] || {}).fights || {})[nd.key]).forEach(nd=>{ const r = G.fightRules(id, nd); Object.entries(rules).forEach(([k, v])=> ok(r[k] === ((nd.rules || {})[k] != null ? nd.rules[k] : v), `1. ${id} ${nd.key}: ${k} is on`)); }); });
 ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */, '1. no other map carries a mapField');
-{ const m = MAPS.find(x=> x.id === 'mu'), nd = Object.assign({}, fights(m)[0], {rules: {sporeCloud: false}});
-  ok(G.fightRules('mu', nd).sporeCloud === false, "1. a fight's own rule wins (false switches the map's effect off)"); }
+// 2026-12-03 (TESTFIX24): FIELD3 lists every Morel Hollow fight (its file's fields win), so the example is Volcano Lair, a map FIELD3 does not list
+{ const m = MAPS.find(x=> x.id === 'mx'), nd = Object.assign({}, fights(m)[0], {rules: {sulphurFumes: false}});
+  ok(!F3.mx && G.fightRules('mx', nd).sulphurFumes === false, "1. a fight's own rule wins (false switches the map's effect off)"); }
 ok(/\.mapField; if\(mf\) Object\.keys\(mf\)\.forEach\(k=>\{ if\(r\[k\] == null\) r\[k\] = mf\[k\]; \}\)/.test(R('arena_app.js')), '1. fightRules reads mapField, the fight first');
 
 // ---- 2. every map has a map-level field effect but the endless dungeons and the Quiet Summit
@@ -37,10 +40,13 @@ function keysOf(r){ const k = new Set();
 const KIND5 = (()=>{ const m = /const MAP_KIND = (\{[^}]*\})/.exec(R('bramblewood-shaders.js')); const o = m ? Function('return ' + m[1].replace(/\/\*[^]*?\*\//g, ''))() : {}; return new Set(Object.keys(o).filter(k=> o[k] === 5)); })();
 ok(['m6', 'mt', 'm22'].every(id=> KIND5.has(id)), '2. the Tundra-family maps get the board\'s Frigid (MAP_KIND 5)');
 const ENDLESS = new Set(['mm', 'muc', 'mlb']), none = [];
-MAPS.forEach(m=>{ const f = fights(m); if(!f.length || ENDLESS.has(m.id)) return; if(KIND5.has(m.id)) return;
+// 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a) gives each map it lists a pool of 3-4 fields in changing pairs (the Quiet Summit too), so a listed
+// map's field set is its pool (tests/eng16 checks them unique), not a field every fight shares; the maps FIELD3 does not list keep the shared-field rule
+ok(Object.values(F3).every(x=> x.pool && x.pool.length >= 1), '2. every FIELD3 map has a field pool');
+MAPS.forEach(m=>{ const f = fights(m); if(!f.length || ENDLESS.has(m.id)) return; if(KIND5.has(m.id) || F3[m.id]) return;
   const sets = f.map(nd=> keysOf(G.fightRules(m.id, nd))), shared = [...sets[0]].filter(k=> sets.every(s=> s.has(k)));
   if(!shared.length) none.push(m.id); });
-ok(JSON.stringify(none) === '["m21"]', `2. the only map without a map-level field effect is the Quiet Summit (${none.join(', ')})`);
+ok(JSON.stringify(none) === '[]', `2. every map FIELD3 does not list has a map-level field effect (the Quiet Summit has its FIELD3 pool) (${none.join(', ')})`);
 ok(G.mapNumberOf('m21') >= 20 && G.mapNumberOf('m21') <= 40, '2. and it sits in Maps 20-40');
 
 // ---- 3. the measures
@@ -57,7 +63,10 @@ const BOLT2_ON = { m21: 'archerfish' }, BOLT2_OFF = { muc: ['archerfish', 'fire-
   // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05). The lists THEME2 rewrote are its proposal now (main map: the proposal; submap: the
   // proposal minus the parent's MAP cards, tools/apply1_theme2_2026_10_28.py); L7 stays not applied, and the lists THEME2 kept are L7's "before".
   const T2 = Object.fromEntries(J('docs/balance/theme2-proposal-2026-10-28.json').maps.filter(m=> !m.skipped).map(m=> [m.key, m])), T3 = Object.fromEntries(Object.entries(JSON.parse(require('fs').readFileSync(require('path').join(ROOT, 'canonical', 'map-review.json'), 'utf8')).maps).map(([k, e])=> [k, e.chosen.map(c=> c.id)]));
-  Object.entries(plan.lists).forEach(([k, L])=>{ const live = L.sub ? (pools[L.map].submaps || {})[L.sub] : pools[L.map].cards;
+  // 2026-12-03 (TESTFIX24): MAPORDER1-D's CARDMAP1 lists (owner CARDMAP1-1 a, 11-30) replaced the 11-13 lists on Maps 0-40; a list CARDMAP1 records
+  // is checked against it by tests/list1-2026-11-13.js, and the LIST1 / THEME3 expectations bind the rest
+  const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for(let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x])=> x.cards).forEach(([q])=> CM1IDS.add(q));
+  Object.entries(plan.lists).forEach(([k, L])=>{ if(CM1IDS.has(L.sub || L.map)) return; const live = L.sub ? (pools[L.map].submaps || {})[L.sub] : pools[L.map].cards;
     const t2 = T2[L.sub || L.map];
     // 2026-10-29 LISTFIX1 (decision APPLY1-1): a submap stores its whole proposal (a submap fight reads only its own list + SPECIAL)
     // 2026-10-29 THEME3: lists follow the owner's 23:35/00:10 notes: the expected list is THEME3's (canonical/map-review.json `chosen`, written by tools/theme3_2026_10_29.py with the file), THEME2's where THEME3 has none
@@ -79,7 +88,10 @@ const BOLT2_ON = { m21: 'archerfish' }, BOLT2_OFF = { muc: ['archerfish', 'fire-
       const c8 = id=> /package CONTENT8, owner 21:12, CONTENT7-1 \/ KK17\): placed on the /.test((by[id] || {}).creatorNote || ''), liveT = live && live.filter(id=> !c8(id));
       // 2026-11-05 (CONTENT10): map-review.json now lists CONTENT8's placements too (so the Map cards window counts them); they stay aside here
       const wantT = withListMoves(L.map, L.sub, want, live).filter(id=> !c8(id));
-      ok(live && JSON.stringify(liveT) === JSON.stringify(wantT), `4. ${k}: the live list is THEME3's (THEME2's where THEME3 has none; ${liveT && liveT.length} vs ${wantT.length}, CONTENT8's placements aside)`); return; }
+      // 2026-12-03 (TESTFIX24): MAPEXEC1 (owner 11-25 00:22) moved cards onto Maps 23-24's lists (docs/design/mapexec1-ops-2026-11-25.json); its ops apply, compared as a set
+      const key = L.sub || L.map, MX = J('docs/design/mapexec1-ops-2026-11-25.json'), mxOps = (Array.isArray(MX) ? MX : MX.ops).filter(x=> x.map === key || x.to === key), mx = wantT.slice();
+      mxOps.forEach(x=>{ if(x.map === key && (x.kind === 'move' || x.kind === 'drop') && mx.includes(x.card)) mx.splice(mx.indexOf(x.card), 1); if(((x.kind === 'move' && x.to === key) || (x.kind === 'add' && x.map === key)) && !mx.includes(x.card)) mx.push(x.card); });
+      ok(live && (JSON.stringify(liveT) === JSON.stringify(wantT) || (mxOps.length && sameSet(liveT, mx))), `4. ${k}: the live list is THEME3's (THEME2's where THEME3 has none; MAPEXEC1's moves; ${liveT && liveT.length} vs ${(mxOps.length ? mx : wantT).length}, CONTENT8's placements aside)`); return; }
     ok(live && live.length + (BOLT2_OFF[L.sub || L.map] || []).filter(id=> !live.includes(id)).length === L.before, `4. ${k}: the live pool is the plan's "before" (${live && live.length} vs ${L.before}): not applied`);
     if(!L.skipped){ ok(L.afterNew <= Math.max(7, L.keptNew.filter(s=> / \(/.test(s)).length), `4. ${k}: new cards capped (${L.afterNew})`);
       ok(L.keep.every(id=> live.includes(id) || (L.addedOld || []).includes(id)), `4. ${k}: the plan keeps only cards of its list (or carried deck cards)`); } });

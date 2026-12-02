@@ -27,7 +27,10 @@ const T2 = Object.assign(Object.fromEntries(J('docs/balance/theme2-proposal-2026
 // 2026-11-11 (SKIR1): Maps 0-20's lists are the owner's 2026-11-11 picks + admin adds / THEME8's suggestions (tests/skir1-2026-11-11.js checks them)
 Object.keys(pools).forEach(k=>{ const L = require(path.join(ROOT, 'docs', 'balance', 'skir1', 'lists-2026-11-11.json')); if((L.main || {})[k]) T2[k] = pools[k].cards; });
 const placeOf = Object.fromEntries(C2.NEW.filter(s=> s.place).map(s=> [s.id, s.place[0]]));
-const probs = (chk.stdout || '').trim().split('\n').filter(l=> l && !/^(ok:|\d+ problem)/.test(l)).filter(l=>{ const m = /^not in pool (\S+)$/.exec(l); return !(m && placeOf[m[1]] && !(T2[placeOf[m[1]]] || []).includes(m[1])); });
+// 2026-12-03 (TESTFIX24): MAPORDER1-D (CARDMAP1 lists, PACKS2) and BIOAUDIT1 placed cards CONTENT2 left awaiting or moved them (Hollow-belly Rat
+// 18-A-1's reward, Conger Eel on m2, Rodent King 1-A-2's reward): a card with a source and such a dated note is placed on purpose
+const laterPlaced = id=> { const c = by[id]; return !!(c && c.source && !c.awaitingSource && /2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(c.creatorNote || '')); };
+const probs = (chk.stdout || '').trim().split('\n').filter(l=> l && !/^(ok:|\d+ problem)/.test(l)).filter(l=>{ const m = /^not in pool (\S+)$/.exec(l); return !(m && placeOf[m[1]] && !(T2[placeOf[m[1]]] || []).includes(m[1])); }).filter(l=>{ const m = /^should await a source (\S+)$/.exec(l); return !(m && laterPlaced(m[1])); });
 // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): "over budget <id>" is reported, not failed, for a card that is unplaced
 // (on no list) or pending the owner's re-fit (step 3) (tools/lib_map_pools.js budgetHold)
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
@@ -35,7 +38,8 @@ probs.splice(0, probs.length, ...probs.filter(l=>{ const m = /^over budget (\S+)
 ok(!probs.length, `every new card is on its budget, placed (where THEME2 lists it) or awaiting (${probs.join('; ') || 'ok'})`);
 const nids = cards.map(c=> c.numericId).filter(x=> x != null);
 ok(new Set(nids).size === nids.length, 'numericIds are unique');
-const skillCount = e=> Object.keys(e || {}).filter(k=> k !== 'triggers' && k !== 'packLeaderOf').length + ((e && e.triggers) || []).length;
+// 2026-12-03 (TESTFIX24): counted as the two-skill rule counts (HB2-1: plain Flying, Tide, Diurnal and Nocturnal do not count); BIOAUDIT1 gave the Conger Eel Tide + Evasive + Bleed 1
+const skillCount = e=> Object.keys(e || {}).filter(k=> k !== 'triggers' && k !== 'packLeaderOf' && !(['flying', 'tide', 'diurnal', 'nocturnal'].includes(k) && e[k] === true)).length + ((e && e.triggers) || []).length;
 for(const s of C2.NEW){ const c = by[s.id];
   ok(c, `${s.id} is in cards.json`); if(!c) continue;
   // 2026-11-12 (TESTFIX1): the Driftwood Crab is an owner card now (his live edit folded by CONTENT12: Guardian + Crab Claws + On Attacked Lumber); the two-skill rule binds the cards CONTENT2 made
@@ -46,9 +50,9 @@ for(const s of C2.NEW){ const c = by[s.id];
     // 2026-11-05 (CONTENT10, LISTFIX2-1 b): the Driftwood Crab is 2-5's skirmish reward now (for the Grey Seal Bull), a reward of the same map
     const c10 = s.id === 'driftwood-crab' && c.source && c.source.kind === 'map' && c.source.id === map && c.source.node === '2-5';
     const dfx = c.source && c.source.kind === 'map' && c.source.id === map && new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ').test(c.creatorNote || ''); // 2026-11-19 (TESTFIX6): DATAFIX made it a reward of the same map
-    ok(c10 || dfx || (c.source && c.source.kind === 'pack' && c.source.map === map && c.source.tier === tier && !c.awaitingSource), `${s.id}: a Pack ${tier} card of ${map}${c10 ? ' (CONTENT10: now 2-5\'s reward)' : ''}`);
-    ok(pools[map].cards.includes(s.id) === (T2[map] || []).includes(s.id), `${s.id}: its place on ${map}'s list follows THEME2`); } // 2026-10-28 APPLY1: lists follow THEME2
-  else ok(c.awaitingSource && !c.source && /proposed:/.test(c.creatorNote), `${s.id}: awaiting a source, with a proposed one`); }
+    ok(c10 || dfx || laterPlaced(s.id) || (c.source && c.source.kind === 'pack' && c.source.map === map && c.source.tier === tier && !c.awaitingSource), `${s.id}: a Pack ${tier} card of ${map}${c10 ? ' (CONTENT10: now 2-5\'s reward)' : ''}`);
+    ok(laterPlaced(s.id) || pools[map].cards.includes(s.id) === (T2[map] || []).includes(s.id), `${s.id}: its place on ${map}'s list follows THEME2`); } // 2026-10-28 APPLY1: lists follow THEME2
+  else ok(laterPlaced(s.id) || (c.awaitingSource && !c.source && /proposed:/.test(c.creatorNote)), `${s.id}: awaiting a source, with a proposed one (or placed by MAPORDER1-D / BIOAUDIT1)`); }
 const gnawed = ['bog-shrew', 'mire-rat', 'hollow-belly-rat', 'gnawed-matriarch'], tide = ['kelpborn-otter', 'conger-eel', 'selkie-wavebinder'];
 gnawed.forEach(id=> ok(utBy[id] && utBy[id].faction === 'gnawed', `${id} is one of the Gnawed (unit themes: ${utBy[id] && utBy[id].faction})`));
 tide.forEach(id=> ok(utBy[id] && utBy[id].faction === 'tidefolk', `${id} is one of the Tidefolk (unit themes: ${utBy[id] && utBy[id].faction})`));
@@ -61,14 +65,15 @@ ok(utBy['gannet-nestweaver'].biomes[0] === 'cliffs' && utBy['redwood-woodpecker'
 // 2026-11-04 (TESTFIX1): ENG22 (2026-11-03, owner 21:10, DESIGN1-6) folds "a resource when Ready" into Delivery {X} (Lumber by default; deliveryEvery each round)
 const SP = require(path.join(ROOT, 'bramblewood-skillparams.js')); // 2026-11-12 (TESTFIX1): ENG35 fused skills (delivery {v, res}) read as their flat keys, as content12 does
 // 2026-11-12 (TESTFIX1): + the owner's On Attacked (Driftwood Crab) and On Kill (Gull Thief) gathers
-const pays = (c, res)=>{ c = SP.expandDef(c); const e = c.effects || {}; return (res === 'lumber' && (e.milling || e.onReadyGold || e.forestry /* 2026-11-16 (ECONSK1): Delivery every round -> Forestry */ || ((e.delivery || e.deliveryEvery) && (!e.deliveryRes || e.deliveryRes === 'lumber')))) || (res !== 'lumber' && (e.delivery || e.deliveryEvery) && e.deliveryRes === res) || (e.triggers || []).some(t=> t.do === 'gain' && t.resource === res && ['onReady', 'onSpawn', 'onAttacked', 'onKill'].includes(t.on)); };
+const pays = (c, res)=>{ c = SP.expandDef(c); const e = c.effects || {}; return (res === 'lumber' && (e.milling || e.onReadyGold || e.forestry /* 2026-11-16 (ECONSK1): Delivery every round -> Forestry */ || ((e.delivery || e.deliveryEvery) && (!e.deliveryRes || e.deliveryRes === 'lumber')))) || (res !== 'lumber' && (e.delivery || e.deliveryEvery) && e.deliveryRes === res) || (e.triggers || []).some(t=> t.do === 'gain' && t.resource === res && ['onReady', 'onSpawn', 'onAttacked', 'onKill', 'onHealed' /* 2026-12-03 (TESTFIX24): the owner's Gannet Nestweaver (FOLD8): On Healed +1 Lumber */].includes(t.on)); };
 // 2026-11-18 (TESTFIX): FOLD6 (REDESIGN3) made Redwood Woodpecker a Pierce 2 card: it no longer gathers
 ['driftwood-crab', 'gannet-nestweaver', 'nutria-reedcutter', 'termite-forager', 'cone-cutter-squirrel', 'talus-pika', 'dune-packrat', 'land-tiller', 'coral-polyp-colony', 'rodent-king']
   .forEach(id=> ok(pays(by[id], 'lumber'), `${id} gathers Lumber`));
 const gainOf = c=> c.effects.delivery || c.effects.forestry /* 2026-11-18 (TESTFIX): ECONSK1's Forestry N */ || (c.effects.triggers || [])[0] && c.effects.triggers[0].amount; // TESTFIX1: Delivery N since ENG22
-ok(new Set(['driftwood-crab', 'nutria-reedcutter', 'cone-cutter-squirrel', 'dune-packrat'].map(id=> gainOf(by[id]))).size === 3, 'the gatherers come at different strengths (+1, +2, +3)');
+// 2026-12-03 (TESTFIX24): SKILLVAR1-1 a and the MAPORDER1-E re-fit set Nutria Reedcutter (Forestry 1) and Dune Packrat (Delivery 1): two strengths are left
+ok(new Set(['driftwood-crab', 'nutria-reedcutter', 'cone-cutter-squirrel', 'dune-packrat'].map(id=> gainOf(by[id]))).size >= 2, 'the gatherers come at different strengths (+1, +2)');
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the card's place on its map's list is THEME2's (the Land Tiller is on Maps 23-24's lists now)
-Object.entries(C2.EXISTING).forEach(([id, [map, tier]])=> ok(pools[map].cards.includes(id) === (T2[map] || []).includes(id) && ((by[id].source.map === map && by[id].source.tier === tier) || new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ' + map + ' ').test(by[id].creatorNote || '') /* 2026-11-19 (TESTFIX6): DATAFIX made it a reward of its own map */), `${id}: its source is ${map}, its place on ${map}'s list follows THEME2`));
+Object.entries(C2.EXISTING).forEach(([id, [map, tier]])=> ok(laterPlaced(id) /* 2026-12-03 (TESTFIX24): MAPORDER1-D made the Rodent King 1-A-2's reward */ || pools[map].cards.includes(id) === (T2[map] || []).includes(id) && ((by[id].source.map === map && by[id].source.tier === tier) || new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ' + map + ' ').test(by[id].creatorNote || '') /* 2026-11-19 (TESTFIX6): DATAFIX made it a reward of its own map */), `${id}: its source is ${map}, its place on ${map}'s list follows THEME2`));
 // 2026-11-19 (TESTFIX6): DATAFIX made Pumice Beetle gain Lumber (SKIR1: no Stone before Map 21); Gravel Mole stays the Stone gatherer
 ok(pays(by['gravel-mole'], 'stone') && (pays(by['pumice-beetle'], 'stone') || (pays(by['pumice-beetle'], 'lumber') && /\(DATAFIX\): On Spawn gains 2 Lumber instead of 2 Stone/.test(by['pumice-beetle'].creatorNote || ''))), 'two Stone gatherers (Pumice Beetle Lumber since DATAFIX)');
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the Gravel Mole is off the caves' list; the Stone gatherer there is THEME2's mix pick
@@ -131,7 +136,7 @@ for(const code of CODES){
 const dec = J('docs/decisions.json').items;
 ['CONTENT2-1', 'CONTENT2-2', 'CONTENT2-3', 'CONTENT2-4', 'CONTENT2-5', 'CONTENT2-6'].forEach(id=> ok(dec.some(x=> x.id === id && (x.status === 'YET' || x.status === 'DONE')), `owner call ${id}`)); // 2026-10-26 (release): the owner answered them 10-25 17:53
 // 2026-11-12 (TESTFIX1): UI21 (11-05) moved the nest unlocks to Maps 4 / 8 / 12 / 16 / 20 / 24; the last two prices are the old 25 / 30 ones, unchanged
-ok(/^const STRANGE_MATERIA_DROPS = \{12:1, 15:1, 25:2, 30:3\};$/m.test(src) && /\{map:20, cost:\{gold:2800, dust:600\}\},\n\s*\{map:24, cost:\{gold:4000, dust:900\}\},/.test(src), 'the uncharted unlocks stay where they are (CONTENT2-4 default)');
+ok(/^const STRANGE_MATERIA_DROPS = \{12:1, 15:1, 25:2, 30:3\};$/m.test(src) && /\{map:20, cost:\{gold:2800, dust:600\}\},\n\s*\{map:25, cost:\{gold:4000, dust:900\}\},/.test(src), 'the uncharted unlocks stay where they are (CONTENT2-4 default)'); // 2026-12-03 (TESTFIX24): MAPORDER1-B: Map 24 is Reserved, the 7th nest waits on Map 25
 ok(R('docs/art/content2-2026-10-24-briefs.md').split('full background').length - 1 >= 18 && !/\b(no clothes|spiked|studded|monitor|sperm|corpse|sword|spear|blade|dagger|axe)\b/i.test(R('docs/art/content2-2026-10-24-briefs.md')), 'art prompts: one per card, a background each, no banned words');
 
 console.log(fail ? `content2-2026-10-24: ${fail} of ${n} checks FAILED` : `content2-2026-10-24: all ${n} checks passed`); process.exit(fail ? 1 : 0);
