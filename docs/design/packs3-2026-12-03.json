@@ -493,7 +493,7 @@
     32,
     40
    ],
-   "size": 48,
+   "size": 63,
    "target": 64,
    "mapCards": [
     {
@@ -833,14 +833,119 @@
      "rarity": "common",
      "map": null,
      "list": null
+    },
+    {
+     "id": "baby-bat",
+     "name": "Baby Bat",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "badger-sapper",
+     "name": "Badger Sapper",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "vampire-bat-nurse",
+     "name": "Vampire Bat Nurse",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "trash-panda-trickster",
+     "name": "Trash Panda Trickster",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "toucan-courier",
+     "name": "Toucan Courier",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "slow-loris",
+     "name": "Slow Loris",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "old-growth-tortoise",
+     "name": "Old-Growth Tortoise",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "leaf-chameleon",
+     "name": "Leaf Chameleon",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "bullet-ant-sentry",
+     "name": "Bullet Ant Sentry",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "spectral-tarsier",
+     "name": "Spectral Tarsier",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "night-monkey-lookout",
+     "name": "Night Monkey Lookout",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "nightgrazer-tapir",
+     "name": "Nightgrazer Tapir",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "gloomcanopy-harpy",
+     "name": "Gloomcanopy Harpy",
+     "rarity": "epic",
+     "map": null,
+     "list": null
     }
    ],
    "rarity": {
     "rare": 12,
-    "uncommon": 16,
-    "common": 18,
+    "uncommon": 20,
+    "common": 28,
     "veryrare": 1,
-    "epic": 1
+    "epic": 2
    },
    "wired": true,
    "added": [
@@ -849,9 +954,7 @@
     "leafcutter-gardener",
     "the-gannet-queen",
     "thornvine-lasher",
-    "ember-revenant"
-   ],
-   "pending": [
+    "ember-revenant",
     "baby-bat",
     "badger-sapper",
     "vampire-bat-nurse",
@@ -864,12 +967,12 @@
     "hooded-pitohui",
     "bullet-ant-sentry",
     "spectral-tarsier",
-    "chained-binturong",
     "night-monkey-lookout",
     "nightgrazer-tapir",
     "gloomcanopy-harpy"
    ],
-   "pendingWhy": "a cards.json step after the stat merge: the first five (the Long Burrow's own pack cards, Trash Panda Trickster and Toucan Courier, only on endless or tutorial lists) carry a stale unattainable flag that tests/bal7 M3 rejects once they are in play; the other 11 are NEWCARDS3 Deep Jungle cards awaiting a source, and Hooded Pitohui, Spectral Tarsier, Nightgrazer Tapir and Gloomcanopy Harpy are over budget at Map 32 (or they wait for Maps 37-40's lists)"
+   "pending": [],
+   "pendingWhy": "done in PACKS3b (2026-12-03): the 5 stale unattainable flags cleared, 10 of the 11 Deep Jungle cards given source pack tier 5 (Chained Binturong is a Devil: the Devilry line opens on Map 66, tests/rewards-pass; it keeps awaitingSource); Hooded Pitohui, Spectral Tarsier, Nightgrazer Tapir and Gloomcanopy Harpy fitted to Map 32 (docs/balance/budget3/fixes-PACKS3b-2026-12-03.json)"
   }
  },
  "firstPacksToday": {
@@ -893,9 +996,8 @@
   ]
  },
  "followUps": [
-  "the map end of Maps 21-40 still pays the gold pack (Pack 3, mapEndPackId); no shop pack for pools 4-5",
-  "BASIC_PACK_TIERS = [1, 2, 3, 4]: drops and the base track never deal Pack 5",
-  "the 12 newly obtainable cards still carry the data flag unattainable: true (the game ignores it; tests/bal7 M3 lets a basic-pack card with no source map keep it): clear it with the cards.json step",
+  "done in PACKS3b (2026-12-03): map ends pay Pack 4 on Maps 21-31 and Pack 5 from Map 32 (mapEndPackId); the Rimefire Coffer (155) and the Gloomroot Trunk (195), sold by the Frost Peddler (Map 21) and the Mossback Trader (Map 32); drops on Maps 21-40 deal from the map's pack; BASIC_PACK_TIERS [1-5]; PACK_TIER_FROM_MAP 4:21, 5:32, so 14 Pack 4 / 5 list cards read Map 21 / 32 and were fitted",
+  "done in PACKS3b: the newly obtainable Pack 5 cards no longer carry unattainable",
   "Packs 1-3 drifted from 64 to 60 / 67 / 67 since PACKS2 (BIOAUDIT1, REWFIX1 list moves)"
  ]
 }

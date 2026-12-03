@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package PACKS3b (Packs 4 and 5 pay out, Pack 5 complete, the Glass Dunes Sandstorm back)
+- Map clears on Maps 21-31 pay Pack 4 and from Map 32 Pack 5; drops there deal from that pack. New shop packs: the Rimefire Coffer (155, Frost Peddler, Map 21) and the Gloomroot Trunk (195, Mossback Trader, Map 32); texts in 12 packs. Pack 5 has 63 cards (5 stale flags cleared, 10 Deep Jungle cards placed; Chained Binturong is a Devil, Map 66 on, so it waits). Dune Jackal gains Dry, so the Sandstorm is back on the Glass Dunes (boss: Quicksand 3). Budget maps follow (PACK_TIER_FROM_MAP 4:21, 5:32), and 19 cards were fitted to them (`docs/balance/budget3/fixes-PACKS3b-2026-12-03.json`). Test: `tests/packs3b-2026-12-03.js`.
 ## 2026-12-03 Package HUBFX1 (hub Effects Lab: Skills on Maps 0-40)
 - Effects Lab > Catalogue > "Skills on Maps 0-40": 104 unique skill animations in road order (tap to play, Play all, one at a time, reduced motion taps only); 45 skills with none listed at the bottom. Map table: `tools/hub/skill_anims.json`; two new Lab entries (Lantern glow, +Wait tick) in `manifest/sk40.js`.
 ## 2026-12-03 Package UIFIX3 (rain as a random event, fewer creature bubbles, one leader arrival, skirmish panel margin)

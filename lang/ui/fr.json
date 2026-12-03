@@ -4935,5 +4935,15 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} soulève {v2}, mais elle est coincée : elle tangue sur place.",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1} projette {v2} {v3} contre l’unité d’à côté !",
  "＋ Add": "＋ Ajouter",
- "＋ Befriend": "＋ Se lier d’amitié"
+ "＋ Befriend": "＋ Se lier d’amitié",
+ "Rimefire Coffer": "Coffre de Givrefeu",
+ "Gloomroot Trunk": "Malle de Sombreracine",
+ "Frost Peddler": "Marchande du givre",
+ "Mossback Trader": "Marchand Dos-de-mousse",
+ "A sledge piled with coffers. Half are frosted, half are still warm.": "Un traîneau chargé de coffres. La moitié givrés, l’autre encore chaude.",
+ "Rimefire Coffers. Ice and fire in one box?": "Des Coffres de Givrefeu. La glace et le feu dans une boîte ?",
+ "Open the warm ones first.": "Ouvre d’abord les chauds.",
+ "A tortoise trader, trunks strapped to a mossy shell.": "Une tortue marchande, des malles sanglées sur sa carapace moussue.",
+ "Gloomroot Trunks. They smell of deep soil.": "Des Malles de Sombreracine. Elles sentent la terre profonde.",
+ "Slow trader, good stock. Take your time.": "Marchand lent, bon stock. Prends ton temps."
 }

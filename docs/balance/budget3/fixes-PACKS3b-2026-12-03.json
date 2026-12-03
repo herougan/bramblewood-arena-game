@@ -1,0 +1,370 @@
+{
+ "_about": "2026-12-03 (package PACKS3b): the fits for the 4 Deep Jungle cards over budget at Map 32, Dune Jackal with Dry (FIELD4-1 a), and the 14 Pack 4 / 5 list cards whose budget map moved to Map 21 / 32 when Packs 4 and 5 began paying (map ends and the Rimefire Coffer / Gloomroot Trunk; DF-1). Made with node tools/budget3/fit_2026_12_03.js --ratio --tag PACKS3b; applied with tools/budget3/apply_2026_12_03.js. The other out-of-band cards of that run (5 under at Map 32, Bramblewood Macaque over at 13) are not this package's.",
+ "prices": [],
+ "cards": [
+  {
+   "id": "arctic-fox-raider",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 3,
+    "health": 7
+   },
+   "before": "L1 100%! L3 94% L10 95%",
+   "after": "L1 95% L3 89% L10 91%",
+   "note": "over L1 100%! L3 94% L10 95% -> L1 95% L3 89% L10 91%; 3/8 -> 3/7 (skills and their levels kept).",
+   "why": "L1 100% of N 23.31 (cap 2 33%), S 3.29: pounce 2.96, frostbite 0.33",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "dune-jackal",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 1,
+    "health": 6
+   },
+   "before": "L1 112%! L3 110%! L10 108%!",
+   "after": "L1 80% L3 80% L10 84%",
+   "note": "over L1 112%! L3 110%! L10 108%! -> L1 80% L3 80% L10 84%; 2/8 -> 1/6 (skills and their levels kept).",
+   "why": "L1 112% of N 19.11 (cap 2 38%), S 4.18: dry 4, expose 0.18",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "honey-badger-fury",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 9
+   },
+   "to": {
+    "attack": 3,
+    "health": 7
+   },
+   "before": "L1 101%! L3 99% L10 99%",
+   "after": "L1 92% L3 90% L10 92%",
+   "note": "over L1 101%! L3 99% L10 99% -> L1 92% L3 90% L10 92%; 3/9 -> 3/7 (skills and their levels kept).",
+   "why": "L1 101% of N 20.98 (cap 2 39%), S 3.26: pounce 2.96, immunity 0.3",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "basalt-boar",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 4,
+    "health": 10
+   },
+   "before": "L1 102%! L3 95% L10 96%",
+   "after": "L1 98% L3 91% L10 93%",
+   "note": "over L1 102%! L3 95% L10 96% -> L1 98% L3 91% L10 93%; 4/11 -> 4/10 (skills and their levels kept).",
+   "why": "L1 102% of N 24.77 (cap 2 42%), S 2.25: armor 3.7, recoil -1.78, overwhelm 0.33",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "cinder-hornet",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 3,
+    "health": 6
+   },
+   "before": "L1 106%! L3 99% L10 98%",
+   "after": "L1 96% L3 90% L10 90%",
+   "note": "over L1 106%! L3 99% L10 98% -> L1 96% L3 90% L10 90%; 3/8 -> 3/6 (skills and their levels kept).",
+   "why": "L1 106% of N 24.6 (cap 2 35%), S 5.77: swarm 3.13, weaken 2.64",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "cinder-stoker",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 3,
+    "health": 6
+   },
+   "before": "L1 102%! L3 95% L10 105%!",
+   "after": "L1 91% L3 85% L10 97%",
+   "note": "over L1 102%! L3 95% L10 105%! -> L1 91% L3 85% L10 97%; 3/8 -> 3/6 (skills and their levels kept).",
+   "why": "L1 102% of N 17.83 (cap 2 44%), S 1.2: heat 1.2",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "ember-centipede",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 1,
+    "health": 6
+   },
+   "before": "L1 102%! L3 95% L10 109%!",
+   "after": "L1 73% L3 68% L10 88%",
+   "note": "over L1 102%! L3 95% L10 109%! -> L1 73% L3 68% L10 88%; 2/8 -> 1/6 (skills and their levels kept).",
+   "why": "L1 102% of N 21.62 (cap 2 31%), S 4.75: poison 4.75",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "cinder-gecko",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 102%! L3 95% L10 99%",
+   "after": "L1 96% L3 89% L10 94%",
+   "note": "over L1 102%! L3 95% L10 99% -> L1 96% L3 89% L10 94%; 2/7 -> 2/6 (skills and their levels kept).",
+   "why": "L1 102% of N 17.83 (cap 2 34%), S 2.9: regen 2.9",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "firefly-swarm",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 3,
+    "health": 7
+   },
+   "before": "L1 106%! L3 102%! L10 106%!",
+   "after": "L1 94% L3 91% L10 97%",
+   "note": "over L1 106%! L3 102%! L10 106%! -> L1 94% L3 91% L10 97%; 3/10 -> 3/7 (skills and their levels kept).",
+   "why": "L1 106% of N 25.94 (cap 2 41%), S 8.48: fireBolt 8.48",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 3,
+    "health": 7
+   },
+   "before": "L1 104%! L3 97% L10 97%",
+   "after": "L1 98% L3 91% L10 92%",
+   "note": "over L1 104%! L3 97% L10 97% -> L1 98% L3 91% L10 92%; 3/8 -> 3/7 (skills and their levels kept).",
+   "why": "L1 104% of N 23.31 (cap 2 36%), S 0.33: frostbite 0.33",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "cave-swiftlet",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "7": {
+      "health": 4
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "delivery": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "delivery": 3
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 91% L10 100%!",
+   "after": "L1 97% L3 91% L10 96%",
+   "note": "over L1 97% L3 91% L10 100%! -> L1 97% L3 91% L10 96%; 3/8 -> 3/8; levelBonus 7:0/4 10:1/0 -> 7:0/3 10:1/0 (skills and their levels kept).",
+   "why": "L10 100% of N 32.12 (cap 2 34%), S 3.6: delivery 3.33, keenSense 0.27",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "pumice-beetle",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 9
+   },
+   "before": "L1 97% L3 91% L10 105%!",
+   "after": "L1 86% L3 80% L10 96%",
+   "note": "over L1 97% L3 91% L10 105%! -> L1 86% L3 80% L10 96%; 3/12 -> 3/9 (skills and their levels kept).",
+   "why": "L10 105% of N 34.38 (cap 2 40%), S 10.92: fireBolt 6.68, onSpawn → gain 4.24",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "bar-headed-goose-leader",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 9
+   },
+   "to": {
+    "attack": 3,
+    "health": 7
+   },
+   "before": "L1 101%! L3 94% L10 104%!",
+   "after": "L1 92% L3 86% L10 97%",
+   "note": "over L1 101%! L3 94% L10 104%! -> L1 92% L3 86% L10 97%; 3/9 -> 3/7 (skills and their levels kept).",
+   "why": "L1 101% of N 25.94 (cap 2 32%), S 4.72: onAllyPlayed → grant 4.72",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "hooded-pitohui",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 10
+   },
+   "before": "L1 106%! L3 99% L10 104%!",
+   "after": "L1 96% L3 90% L10 97%",
+   "note": "over L1 106%! L3 99% L10 104%! -> L1 96% L3 90% L10 97%; 3/12 -> 3/10 (skills and their levels kept).",
+   "why": "L1 106% of N 25.36 (cap 2 39%), S 1.8: warningColours 1.8",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "spectral-tarsier",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 10
+   },
+   "before": "L1 106%! L3 100% L10 106%!",
+   "after": "L1 96% L3 91% L10 99%",
+   "note": "over L1 106%! L3 100% L10 106%! -> L1 96% L3 91% L10 99%; 3/12 -> 3/10 (skills and their levels kept).",
+   "why": "L1 106% of N 20.4 (cap 2 50%), S 0.64: ambush 0.59, backstab 0.03, nocturnal 0.02",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "nightgrazer-tapir",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 5,
+    "health": 19
+   },
+   "to": {
+    "attack": 5,
+    "health": 16
+   },
+   "before": "L1 109%! L3 105%! L10 106%!",
+   "after": "L1 100% L3 96% L10 99%",
+   "note": "over L1 109%! L3 105%! L10 106%! -> L1 100% L3 96% L10 99%; 5/19 -> 5/16 (skills and their levels kept).",
+   "why": "L1 109% of N 32.89 (cap 2 51%), S 1.75: onRoundStart → buff 1.75",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "gloomcanopy-harpy",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 5,
+    "health": 16
+   },
+   "to": {
+    "attack": 5,
+    "health": 15
+   },
+   "before": "L1 102%! L3 98% L10 101%!",
+   "after": "L1 99% L3 95% L10 99%",
+   "note": "over L1 102%! L3 98% L10 101%! -> L1 99% L3 95% L10 99%; 5/16 -> 5/15 (skills and their levels kept).",
+   "why": "L1 102% of N 41.18 (cap 2 34%), S 5.04: pounce 2.96, exploit 2.08",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "lava-lizard",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 9
+   },
+   "before": "L1 100% L3 107%! L10 94%",
+   "after": "L1 90% L3 98% L10 87%",
+   "note": "over L1 100% L3 107%! L10 94% -> L1 90% L3 98% L10 87%; 3/11 -> 3/9 (skills and their levels kept).",
+   "why": "L3 107% of N 27.78 (cap 2 35%), S 5.13: intimidate 3.93, heat 1.2",
+   "pkg": "PACKS3b"
+  },
+  {
+   "id": "nene-goose",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 14
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 106%! L3 105%! L10 102%!",
+   "after": "L1 97% L3 96% L10 95%",
+   "note": "over L1 106%! L3 105%! L10 102%! -> L1 97% L3 96% L10 95%; 3/14 -> 3/12 (skills and their levels kept).",
+   "why": "L1 106% of N 25.94 (cap 2 43%), S 0.18: onReady → heal 0.18",
+   "pkg": "PACKS3b"
+  }
+ ]
+}
