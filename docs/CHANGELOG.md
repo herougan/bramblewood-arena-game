@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package ROAD50, phase 2b (road fights re-picked to the falling curve, Maps 0-50)
+- Road fights of Maps 0-50 re-picked toward the ROAD50 curve on SHAPE1 / BUFF1 / FIELD4 / PACKS3b cards: Enemy level first (not on Maps 0-1), then Shield (at most 2x the rule), then swaps inside the fight's own list and theme. Leaders, showcases, first-clear cards and deck sizes are kept, and skir1's deck rules hold (`tools/road50/skir1_rules.js`; the 10 earlier breaks are fixed). Maps 25-50 references rebuilt on BUFF1's cards. Fresh seeds, 40 games: in band 98 -> 190 of 264 (Maps 0-20: 74 -> 110 of 151), beyond 20 78 -> 20. Files `docs/balance/skirmish-pass-road50-b*.jsonl`, `road50-b*-fixes.jsonl`.
+
 ## 2026-12-03 Package PACKS3d (Thornvine Lasher gains Bleed, War-drum Mandrill re-fit)
 - Thornvine Lasher (Rare, Pack 5) gains Bleed 2 (3 at Level 7, 4 at Level 10), body 3/8 kept: it no longer shares Rivergate Recruit's vanilla line. War-drum Mandrill 3/11 -> 2/8 (fit tool, skills kept; `tools/budget3/fit_2026_12_03.js --ids` now fits named cards out of Maps 0-50 too).
 ## 2026-12-03 Package PACKS3c (Dune Jackal and Ember Centipede at 2/5)
