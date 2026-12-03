@@ -50227,10 +50227,10 @@ const GUIDED_STEPS = [
     text:TX('coach.tut1205-summon-your-leader'), anchor:()=> document.getElementById('leaderWidget')},
   {id:'g-leader-wait', stage:2, block:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=> !!tutLeaderCard(m) && (tutLeaderCard(m).wait||0) > 0,
     text:TX('coach.your-leader-has-to-wait-it'), anchor:()=> tutLeaderWaitEl()},
-  {id:'g-wait-tick', stage:2, action:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=>{ const c = tutLeaderCard(m); if(!c) return false; if(m._leaderWait0 == null) m._leaderWait0 = c.wait||0; return true; },
-    done:m=>{ if(m._leaderWait0 == null) return false; const c = tutLeaderCard(m); return !c || (c.wait||0) < m._leaderWait0 || (c.wait||0) === 0; },
+  {id:'g-wait-tick', stage:2, action:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=>{ const c = tutLeaderCard(m), d = c && getCardDefs()[c.defId]; return !!c && (c.wait||0) > 0 && (c.wait||0) < ((d && d.wait)||0); } /* 2026-12-05 (TUT1205): after the first tick of a Wait 2 leader, so the tip shows with 1 left */,
+    done:m=>{ if(m._leaderWait0 == null || !m._tickShown) return false; const c = tutLeaderCard(m); return !c || (c.wait||0) < m._leaderWait0 || (c.wait||0) === 0; },
     allow:['.coach-tip', '#handStrip', '#rowMine', '#battlefieldEl', '#quitMatchBtn', '#leaderWidget'],
-    text:TX('coach.watch-it-go-down-by-1'), anchor:()=> tutLeaderWaitEl()},
+    text:TX('coach.watch-it-go-down-by-1'), anchor:()=>{ const m = matchState, c = m && tutLeaderCard(m); if(c && !m._tickShown){ m._tickShown = true; m._leaderWait0 = c.wait||0; } return tutLeaderWaitEl(); } /* 2026-12-05 (TUT1205): the starting Wait is taken when the tip shows, so a tick before it can't finish the step unseen */},
   // Initiative (2026-10-12, user: "Talk about initiative"), in part 2. It waits a turn after another tip (2026-10-13).
   {id:'g-initiative', stage:2, block:true, when:m=> m.round>=2 && m.round > (m._lastGuidedRound||0), text:TX('coach.initiative-whoever-holds-the-coin-hits'), anchor:()=> document.querySelector('#battlefieldEl .init-coin') || document.getElementById('battlefieldEl')},
 ];
