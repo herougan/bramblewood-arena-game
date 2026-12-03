@@ -399,7 +399,7 @@
      horizontal card-scroll, which was silently clipping any bubble anchored inside it. Fixed
      positioning (appended to document.body) escapes that clip entirely, same fix already used
      for .conquest-tooltip elsewhere in this file. */
-  .speech-bubble{position:fixed; max-width:150px; width:max-content; background:var(--speech-bubble-bg); color:var(--speech-bubble-ink); font-size:11.5px; font-weight:700; line-height:1.25; text-align:center; padding:6px 10px; border-radius:12px; border:1.5px solid var(--surface-border); box-shadow:0 4px 12px rgba(0,0,0,.22); opacity:0; pointer-events:none; z-index:500; transform:translateY(6px) scale(.7);}
+  .speech-bubble{position:fixed; max-width:150px; width:max-content; background:var(--speech-bubble-bg); color:var(--speech-bubble-ink); font-size:12px; font-weight:700; line-height:1.25; text-align:center; padding:6px 10px; border-radius:12px; border:1.5px solid var(--surface-border); box-shadow:0 4px 12px rgba(0,0,0,.22); opacity:0; pointer-events:none; z-index:500; transform:translateY(6px) scale(.7);}
   /* Emotes (2026-10-08): emoji-only bubbles, round and a little bigger. */
   .speech-bubble.is-emote{font-size:22px; line-height:1; padding:4px 7px; border-radius:999px; max-width:none;}
   /* Voice barks (2026-10-16): a card's own short line, a touch larger than the old chatter; a wild animal's sound text in italics. */
@@ -8241,7 +8241,7 @@
   .tut-reward .tr-name{font:800 14px/1.1 'Baloo 2', system-ui, sans-serif; padding:4px 12px; border-radius:999px; background:#7a4a1c; color:#fff3d6; box-shadow:0 2px 0 #4f2f10; transition:opacity .25s;}
   .tut-reward.is-popping .tr-name{animation:trDeal .35s ease-out both; animation-delay:calc(.75s + var(--i, 0) * 220ms);}
   .tut-reward .tr-name.is-gone{opacity:0;}
-  @media (max-width:560px){ .tut-reward.is-topup .ss-card{width:104px;} .tut-reward .tr-grid{gap:14px;} }
+  @media (max-width:560px){ .tut-reward.is-topup .ss-card{width:104px;} .tut-reward .tr-grid{gap:14px;} .tut-reward .ss-grid{max-height:62vh;} /* 2026-12-04 (TUT1204): the first deck's last row was cut off */ }
   @media (prefers-reduced-motion: reduce){ .tut-reward .tr-rays, .tut-reward .ss-glow{animation:none;} }
   /* 2026-10-18 (owner: "After adding cards to my deck based on the window, that window should fade out while shrinking a little"):
      the window fades out as its panel shrinks to 94% (tutRewardClose). */
