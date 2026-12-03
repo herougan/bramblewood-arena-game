@@ -5453,7 +5453,7 @@
   .conquest-node-panel .cnp-fight{position:absolute; top:0; left:50%; transform:translate(-50%, -55%); margin:0; z-index:4; font-size:18px; padding:10px 38px; border:2px solid rgba(255,226,160,.85);}
   .conquest-node-panel .cnp-fight:hover{transform:translate(-50%, -58%) scale(1.04);}
   /* Fight | Sweep split pill (2026-10-13) */
-  .conquest-node-panel .cnp-fight-wrap{position:absolute; top:0; left:50%; transform:translate(-50%, -55%); z-index:4; display:flex; filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));}
+  .conquest-node-panel .cnp-fight-wrap{position:absolute; top:10px; left:50%; transform:translate(-50%, 0); z-index:4; display:flex; filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));} /* 2026-12-03 (UIFIX3): inside the panel (was half out past its top edge), */
   .conquest-node-panel .cnp-fight-wrap > .cnp-fight{position:static; transform:none; box-shadow:none;}
   .conquest-node-panel .cnp-fight-wrap > .cnp-fight:hover{transform:scale(1.03);}
   .conquest-node-panel .cnp-fight-wrap.has-sweep > .cnp-fight{border-radius:999px 0 0 999px; padding-right:22px; border-right-width:1px;}
@@ -6900,7 +6900,9 @@
     .conquest-main > .conquest-node-panel{overflow-y:auto !important; overflow-x:hidden !important; max-height:min(46dvh, 380px) !important; padding-top:0 !important; overscroll-behavior:contain;}
     body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) .conquest-main > .conquest-node-panel{bottom:calc(96px + env(safe-area-inset-bottom, 0px)) !important;}
     .conquest-node-panel .cnp-fight{position:sticky !important; top:0; left:auto !important; transform:none !important; display:block; width:100%; margin:0 0 10px !important; z-index:5; font-size:17px !important; padding:9px 18px !important;}
-    .conquest-node-panel .cnp-fight-wrap{position:sticky !important; top:0; left:auto !important; transform:none !important; width:100%; margin:0 0 10px; z-index:5;}
+    /* 2026-12-03 (UIFIX3, owner 15:18: "the skirmish window covers its top buttons and emblem, wo margin"): the panel scrolls, so its sticky Fight / Auto-sweep pill sat flush on the top edge and the rank emblem (a corner badge pushed out past it) was cut; both now sit inside with a margin, the pill leaves room for the emblem */
+    .conquest-node-panel .cnp-fight-wrap{position:sticky !important; top:8px; left:auto !important; transform:none !important; width:auto; margin:8px 44px 10px 8px; z-index:5;}
+    .conquest-main > .conquest-node-panel:has(> .cnp-fight-wrap){padding-top:0 !important; scroll-padding-top:8px;}
     .conquest-node-panel .cnp-fight-wrap > .cnp-fight{position:static !important; flex:1; margin:0 !important;}
     .conquest-node-panel .cnp-fight:hover{transform:none !important;}
     .conquest-node-panel:has(> .cnp-fight){padding-top:10px !important;}
@@ -9902,6 +9904,10 @@
     background-image:radial-gradient(ellipse 1px 9px at 177px 204px, rgba(214,230,250,0.46) 0 40%, transparent 100%),radial-gradient(ellipse 1px 9px at 187px 142px, rgba(214,230,250,0.74) 0 40%, transparent 100%),radial-gradient(ellipse 1px 12px at 26px 8px, rgba(214,230,250,0.37) 0 40%, transparent 100%),radial-gradient(ellipse 1px 9px at 242px 111px, rgba(214,230,250,0.6) 0 40%, transparent 100%),radial-gradient(ellipse 1px 14px at 209px 44px, rgba(214,230,250,0.72) 0 40%, transparent 100%),radial-gradient(ellipse 1px 12px at 51px 37px, rgba(214,230,250,0.74) 0 40%, transparent 100%),radial-gradient(ellipse 1px 9px at 215px 33px, rgba(214,230,250,0.73) 0 40%, transparent 100%),radial-gradient(ellipse 1px 8px at 257px 212px, rgba(214,230,250,0.34) 0 40%, transparent 100%),radial-gradient(ellipse 1px 13px at 108px 137px, rgba(214,230,250,0.53) 0 40%, transparent 100%),radial-gradient(ellipse 1px 9px at 74px 201px, rgba(214,230,250,0.25) 0 40%, transparent 100%),radial-gradient(ellipse 1px 11px at 143px 177px, rgba(214,230,250,0.25) 0 40%, transparent 100%),radial-gradient(ellipse 1px 12px at 162px 139px, rgba(214,230,250,0.36) 0 40%, transparent 100%),radial-gradient(ellipse 1px 9px at 171px 293px, rgba(214,230,250,0.72) 0 40%, transparent 100%),radial-gradient(ellipse 1px 12px at 109px 227px, rgba(214,230,250,0.59) 0 40%, transparent 100%),radial-gradient(ellipse 1px 15px at 47px 21px, rgba(214,230,250,0.54) 0 40%, transparent 100%),radial-gradient(ellipse 1px 13px at 129px 181px, rgba(214,230,250,0.74) 0 40%, transparent 100%),radial-gradient(ellipse 1px 11px at 82px 221px, rgba(214,230,250,0.44) 0 40%, transparent 100%);
     background-size:263px 233px,263px 233px,263px 233px,263px 233px,263px 233px,263px 233px,331px 311px,331px 311px,331px 311px,331px 311px,331px 311px,331px 311px,197px 389px,197px 389px,197px 389px,197px 389px,197px 389px; background-repeat:repeat; background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0; animation:rainFall 1.3s linear infinite;}
   @keyframes rainFall{to{background-position:0 932px,0 932px,0 932px,0 932px,0 932px,0 932px,0 622px,0 622px,0 622px,0 622px,0 622px,0 622px,0 778px,0 778px,0 778px,0 778px,0 778px;}}
+  /* 2026-12-03 (UIFIX3, owner 15:18 "Reduce rain in low res anyway"): the CSS rain (Effects Low, or no shader) draws about half the streaks, and thinner */
+  html[data-fx="low"] .battlefield.is-raining:not(.has-shader)::after, html[data-fx="none"] .battlefield.is-raining:not(.has-shader)::after{background-image:radial-gradient(ellipse .6px 9px at 177px 204px, rgba(214,230,250,0.46),radial-gradient(ellipse .6px 12px at 26px 8px, rgba(214,230,250,0.37),radial-gradient(ellipse .6px 14px at 209px 44px, rgba(214,230,250,0.72),radial-gradient(ellipse .6px 9px at 215px 33px, rgba(214,230,250,0.73),radial-gradient(ellipse .6px 13px at 108px 137px, rgba(214,230,250,0.53),radial-gradient(ellipse .6px 11px at 143px 177px, rgba(214,230,250,0.25),radial-gradient(ellipse .6px 9px at 171px 293px, rgba(214,230,250,0.72),radial-gradient(ellipse .6px 15px at 47px 21px, rgba(214,230,250,0.54),radial-gradient(ellipse .6px 11px at 82px 221px, rgba(214,230,250,0.44); background-size:263px 233px,263px 233px,263px 233px,331px 311px,331px 311px,331px 311px,197px 389px,197px 389px,197px 389px; background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0; opacity:.22;}
+  @keyframes rainFallLow{to{background-position:0 932px,0 932px,0 932px,0 622px,0 622px,0 622px,0 778px,0 778px,0 778px;}}
+  html[data-fx="low"] .battlefield.is-raining:not(.has-shader)::after, html[data-fx="none"] .battlefield.is-raining:not(.has-shader)::after{animation-name:rainFallLow;}
   .battlefield.is-raining{box-shadow:inset 0 0 0 999px rgba(40,60,90,.10);}
   @media (prefers-reduced-motion:reduce){ .battlefield.is-raining::after{animation:none;} }
 
@@ -12094,7 +12100,7 @@ body.cave-screen .conquest-map-canvas > .cave-dark.is-masked{border-radius:0;}
    div)", "make [the reward card] the same size as the card highlight", "battle rating ... <Sword Icon> [value] beside the hp
    and shield values") */
 .conquest-node-panel{position:relative;}
-.conquest-node-panel > .cnp-rank-corner{position:absolute !important; top:0 !important; right:0 !important; left:auto !important; transform:translate(40%,-40%) !important; z-index:6; margin:0;}
+.conquest-node-panel > .cnp-rank-corner{position:absolute !important; top:6px !important; right:6px !important; left:auto !important; transform:none !important; z-index:6; margin:0;} /* 2026-12-03 (UIFIX3): inside the panel's corner, not out past its edge (a scrolling panel cut it); was translate(40%,-40%) */
 /* 2026-10-13 (user: "The first clear rewards section should wrap around its contents, not be left hanging"; "Move the 'B'
    beside the Lock"; the card didn't fit its locked deck): the reward box is as wide as what's in it, the locked slab is
    shorter with the rank right beside the lock, and the panel is allowed to be taller. */
@@ -12151,7 +12157,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .conquest-node-panel{padding-bottom:10px !important;}
 .conquest-node-panel .cnp-squad{padding-bottom:6px;}
 .conquest-node-panel > :last-child, .conquest-node-panel .cnp-deck:last-child{margin-bottom:0 !important;}
-@media (min-width:900px){ .conquest-main > .conquest-node-panel{padding-top:32px !important;} }
+@media (min-width:900px){ .conquest-main > .conquest-node-panel{padding-top:62px !important;} } /* 2026-12-03 (UIFIX3): room for the Fight pill inside the panel (was 32px under a half-out pill) */
 @media (max-width:560px){ .conquest-node-panel .cnp-head > .cnp-showcase, .conquest-node-panel .cnp-head > .cnp-ico, .conquest-node-panel .cnp-head > .cnp-pair{grid-row:span 2;}
   .conquest-node-panel .cnp-head > .cnp-rw:last-child{grid-column:2; justify-self:end; align-self:end; margin-top:12px;} }
 /* Glimmer Depths campfire and the cleared-gem shine (2026-10-13) */

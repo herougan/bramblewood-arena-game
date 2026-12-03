@@ -8483,11 +8483,16 @@ var FX_AUTO_KEY = 'bramblewood_fx_auto', FX_AUTO_STEPS = 2;
 function fxAutoEnabled(){ try{ return localStorage.getItem(FX_AUTO_KEY) !== 'off'; }catch(e){ return true; } }
 var FxAutoLower = (function(){
   const WINDOW_MS = 2000, LIMIT_MS = 33, IDLE_MS = 1500;
-  let raf = 0, lastPoke = 0, t0 = 0, prev = 0, frames = 0, sum = 0, done = false, steps = 0;
+  let raf = 0, lastPoke = 0, t0 = 0, prev = 0, frames = 0, sum = 0, done = false, steps = 0, round = null, settleUntil = 0;
   const stop = ()=>{ if(raf) cancelAnimationFrame(raf); raf = 0; frames = 0; sum = 0; prev = 0; };
   const step = now=>{
     raf = 0;
     if(done || document.hidden || now - lastPoke > IDLE_MS){ stop(); return; }
+    // 2026-12-03 (UIFIX3, owner 15:18 "When transitioning tide, rain goes back to low res"): a round change (the Tide turning, the field repainting) is a burst of
+    // its own animation, and its frames used to count against the effects: the level stepped down and the shader rain was torn out for the CSS one. A round
+    // change now gets 2.5 s of grace; the sampler starts a fresh window after it.
+    { const r = typeof matchState !== 'undefined' && matchState ? matchState.round : null; if(r !== round){ if(round != null) settleUntil = now + 2500; round = r; } }
+    if(now < settleUntil){ t0 = now; frames = 0; sum = 0; prev = now; raf = requestAnimationFrame(step); return; }
     if(prev){ sum += Math.min(250, now - prev); frames++; }   // one long stall can't decide a window on its own
     prev = now;
     if(now - t0 >= WINDOW_MS){
@@ -47595,6 +47600,9 @@ function leaderThroneVfx(uid, opts){
   opts = opts || {};
   const landed = !!(opts.fromHand || opts.landed); // 2026-10-24 (BV): it has already arrived (a hand flight, or the enemy's fall in): no second drop
   const el = (uid && uid.nodeType) ? uid : boardCardEl(uid); if(!el) return;
+  // 2026-12-03 (UIFIX3, owner 15:18: "leader summon animation on phone happens twice"): a leader arrives once. A second call for the same card within 3 s (a re-render or a
+  // second listener on the phone's drop-then-tap path) is dropped here, so the crown, ring, ribbon and slam can never play twice.
+  { const k = String((uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid), now = performance.now(); leaderThroneVfx.seen = leaderThroneVfx.seen || {}; if(now - (leaderThroneVfx.seen[k] || -1e9) < 3000) return; leaderThroneVfx.seen[k] = now; }
   noteMatchFx(fxAtLeast('med') && hasGsap() && !reducedMotion() ? LEADER_THRONE_WAIT_MS : 500); // 2026-10-14: the round waits for it (×0.75 since 2026-10-18)
   const enemy = !!opts.enemy;
   const defs = getCardDefs(), defId = opts.defId || (el.getAttribute('data-defid') || ((el.querySelector('[data-defid]') || {}).getAttribute ? el.querySelector('[data-defid]').getAttribute('data-defid') : null)), def = defs[defId] || {};
@@ -57757,7 +57765,7 @@ function renderVfxForEvent(ev){
         displayHqDamage(mm, ev.targetSide, ev.dmg);
         // Task #228 (Castle speech bubble presets): same intermittent-chatter treatment a
         // regular card's onAttack line gets, just anchored on the HQ tile instead of a board card.
-        if(typeof maybeSpeakHQ==='function') maybeSpeakHQ(ev.targetSide, 'castleOnHit');
+        if(typeof maybeSpeakHQ==='function' && (ev.dmg||0) >= 8) maybeSpeakHQ(ev.targetSide, 'castleOnHit'); // UIFIX3: only a big blow
       }
       else {
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null; // UI14 (JJ3): Cull and the like show their bonus as a second hit
@@ -67783,11 +67791,33 @@ function battleWeatherKind(m){
 // may come up dry. Rain brings its own ambience and the wet-ground look.
 function matchIsRainy(m){
   if(!m) return false;
-  if(m.rainy == null){
-    const mapId = m.conquestNode && m.conquestNode.mapId;
-    m.rainy = !!mapId && worldRaining() && mapIsOutdoors(mapId); // Conquest fights take their map's weather; decided once per fight
+  if(m.testKit) return !!m.rainy; // the Effects Lab sets its own weather
+  const mapId = m.conquestNode && m.conquestNode.mapId;
+  // 2026-12-03 (UIFIX3, owner 15:18 "Rain should be random event"): a fight's rain is a seeded weather event, no longer the map's or the clock's. The roll comes
+  // from the fight's own seed (currentMatchSeed, the one its engine RNG uses), so a replay or a test sees the same showers; it may start or stop between rounds.
+  // Visual only: the engine's Rain field is a card the rules read; when that field is in play it is raining here too, so the picture never contradicts Wet.
+  try{ const f = m.engine && m.engine.getField && m.engine.getField(); if(f && (f.id || f) === 'rain') return true; }catch(e){}
+  if(!mapId) return false;
+  const round = m.round || 1;
+  if(m._rainRound !== round){
+    if(m.rainSeed == null) m.rainSeed = currentMatchSeed != null ? currentMatchSeed : hashStr('rain:' + mapId + ':' + (m.conquestNode.key || ''));
+    m._rainRound = round; m.rainy = rainAtRound(m.rainSeed, mapId, currentSeason(), round);
   }
   return !!m.rainy;
+}
+// Chance that a fight on this map starts in the rain: by biome (rainy ones high, desert near zero, caves and ash none), times the season (spring and autumn wetter).
+const RAIN_BIOME_CHANCE = {swamp:.4, reef:.3, water:.3, beach:.25, forest:.22, meadow:.18, tundra:.08, alpine:.08, desert:.01, paledesert:.01, ash:0, cave:0, forge:0, frostfire:0, savanna:.06, warfield:.08, castle:.08}, RAIN_SEASON_MULT = {spring:1.5, autumn:1.3, summer:.8, winter:.7};
+function rainChanceFor(mapId, season){
+  if(!mapIsOutdoors(mapId)) return 0;
+  const b = RAIN_BIOME_CHANCE[MAP_BIOME_OF[mapId]]; return Math.min(.9, (b == null ? .12 : b) * (RAIN_SEASON_MULT[season] || 1));
+}
+// Is it raining in round `round`? Pure in (seed, map, season, round): round 1 rolls the chance; after that a shower ends with 30% a round and a dry spell
+// turns to rain with 40% of the chance, each round's roll drawn from its own seeded stream (no Math.random).
+function rainAtRound(seed, mapId, season, round){
+  const chance = rainChanceFor(mapId, season), roll = r=> seededRng(((seed >>> 0) ^ Math.imul(r + 1, 0x9e3779b1)) >>> 0)();
+  let rain = roll(1) < chance;
+  for(let r = 2; r <= round; r++){ const u = roll(r); rain = rain ? u >= .3 : u < chance * .4; }
+  return rain;
 }
 // World weather (2026-10-08, user: "if it's raining outside (low chance, 10% per hour), only then is
 // it raining inside"): one roll per clock hour, the same for every player, shared by the Conquest map
@@ -67842,6 +67872,7 @@ function emptyFieldPoint(bf){
 }
 function lightningStrike(m){
   if(m !== matchState || !m || m.over || document.hidden) return;
+  { const k = battleWeatherKind(m); if(k !== 10 && k !== 11) return; } // 2026-12-03 (UIFIX3): lightning and thunder only while it rains (or on a storm map)
   const bf = document.getElementById('battlefieldEl'); if(!bf) return;
   const reduce = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !fxAtLeast('med');
   const p = emptyFieldPoint(bf);
@@ -67878,9 +67909,13 @@ function mountBattleWeather(m){
   const kind = battleWeatherKind(m);
   const feltMode = bf.classList.contains('has-floor-art') ? 2 : 1;
   if(battleWeather && battleWeather.kindId===kind && battleWeather.feltMode===feltMode && ShaderM.reattach(battleWeather, bf, true)) return;
-  if(battleWeather){ battleWeather.destroy(); battleWeather = null; }
+  // 2026-12-03 (UIFIX3): rain starting or stopping between rounds fades (the old layer out, the new one in over 0.7 s) instead of cutting
+  const fade = !!battleWeather && battleWeather.kindId !== kind && (kind === 11 || battleWeather.kindId === 11) && fxAtLeast('med') && !reducedMotion();
+  if(battleWeather){ const old = battleWeather; battleWeather = null;
+    if(fade && ShaderM.reattach(old, bf, true)){ old.cv.style.transition = 'opacity .7s'; old.cv.style.opacity = '0'; setTimeout(()=> old.destroy(), 720); } else old.destroy(); }
   battleWeather = ShaderM.mount(bf, {preset:'map', kind, prepend:true, intensity:0.55, className:'bw-shader-battle', felt: bf.classList.contains('has-floor-art') ? 2 : 1, shadows:'.board-card .card-tile'});
-  if(battleWeather){ battleWeather.kindId = kind; battleWeather.feltMode = feltMode; }
+  if(battleWeather){ battleWeather.kindId = kind; battleWeather.feltMode = feltMode;
+    if(fade){ const cv = battleWeather.cv; cv.style.opacity = '0'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ cv.style.transition = 'opacity .7s'; cv.style.opacity = ''; })); } }
 }
 // Impact light (2026-10-05): a short point light on the battlefield felt where a hit lands,
 // coloured by damage type. Castle hits flash bigger, at the board's edge nearest that castle.
@@ -68579,13 +68614,28 @@ const EMOTE_BANKS = {
 const EMOTE_CHANCE = {dazed:.55, sleepy:.6, blinded:.5, shocked:.5, rage:.6, pumped:.4, summon:.35, attack:.22, hurt:.18, hurtBig:.5, lowHp:.45, dodge:.6, blocked:.4, healed:.4, frozen:.5, poisoned:.4, burning:.4, kill:.55, death:.35, idle:.25, win:1, loss:.7};
 const EMOTE_RARITY = 0.45, EMOTE_GAP_MS = 1400; let lastEmoteAt = 0;
 const EMOTE_LAST_HIT = new Map(); // target uid -> last attacker uid, so a kill can be cheered
+// 2026-12-03 (UIFIX3, owner 15:18 "Too much text from creatures!"): one gate for every fight bubble (emotes, generic and custom lines, castle lines, barks):
+// only meaningful moments (a big hit, a kill, a death, the end, a leader's arrival), at most one bubble on screen, and a cooldown of CHATTER_GAP_MS per side.
+// `force` (end of fight, a leader's arrival) skips the cooldown; `cut` clears the bubble in the way (a leader's arrival cuts in).
+const CHATTER_GAP_MS = 7000, CHATTER_EMOTES = {kill:1, death:1, hurtBig:1, win:1, loss:1}, chatterLast = {A:0, B:0};
+function chatterAllow(side, force, cut, now){
+  now = now || Date.now(); const open = document.querySelector('body > .speech-bubble');
+  if(open && !cut) return false;
+  if(!force && now - (chatterLast[side] || 0) < CHATTER_GAP_MS) return false;
+  if(open) document.querySelectorAll('body > .speech-bubble').forEach(b=> b.remove());
+  chatterLast[side] = now; return true;
+}
+function chatterSideOf(el){ // the half of the field the card stands in: top is the opponent (B), bottom is you (A)
+  try{ const bf = document.getElementById('battlefieldEl'), r = el.getBoundingClientRect(), b = bf.getBoundingClientRect(); return (r.top + r.height/2) < (b.top + b.height/2) ? 'B' : 'A'; }catch(e){ return 'A'; }
+}
 function maybeEmote(uid, kind, opts){
   if(uid==null || !fxAtLeast('low')) return false;
-  const bank = EMOTE_BANKS[kind]; if(!bank) return false;
+  const bank = EMOTE_BANKS[kind]; if(!bank || !CHATTER_EMOTES[kind]) return false; // UIFIX3: meaningful moments only
   const force = !!(opts && opts.force), now = Date.now(), key = String(uid);
   if(!force){ if(now - (lastSpokeAt.get(key)||0) < SPEECH_COOLDOWN_MS || now - lastEmoteAt < EMOTE_GAP_MS) return false;
     const odds = (EMOTE_CHANCE[kind] || .3) * (kind==='win' || kind==='loss' ? 1 : EMOTE_RARITY); if(Math.random() > odds) return false; }
   const el = (opts && opts.el) || boardCardEl(uid); if(!el || !el.isConnected) return false;
+  if(!chatterAllow(chatterSideOf(el), force, false)) return false;
   lastSpokeAt.set(key, now); lastEmoteAt = now;
   showSpeechBubble(el, bank[Math.floor(Math.random()*bank.length)], 'is-emote');
   return true;
@@ -68599,6 +68649,7 @@ function maybeSpeak(uid, bank, customTriggerKey){
   // 2026-10-16 (voice barks): the older chatter (the generic banks and the per-card `speeches` slots) only talks with Voice lines
   // set to On, never over a bark (one bubble on the board at a time), and not for a moment a card has its own barks for.
   if(voiceLinesMode() !== 'on' || now < barkBusyUntil) return;
+  if((trigKey || bank) !== 'onDeath') return; // UIFIX3: a unit only talks when it dies
   const c = typeof currentCardByUid==='function' ? currentCardByUid(uid) : null;
   { const bk = SPEECH_TO_BARK_KIND[trigKey]; if(bk && c && barkLinesOf(getCardDefs()[c.defId], bk).length) return; }
   // Custom line takes priority over the generic scaffold whenever this card actually wrote one
@@ -68613,6 +68664,7 @@ function maybeSpeak(uid, bank, customTriggerKey){
     line = lines[Math.floor(Math.random()*lines.length)];
   }
   const el = boardCardEl(uid); if(!el) return;
+  if(!chatterAllow(chatterSideOf(el), false, false)) return; // UIFIX3
   lastSpokeAt.set(String(uid), now); barkBusyUntil = now + 1900;
   showSpeechBubble(el, line);
   SoundKit.voiceTone(Number(uid)||0);
@@ -68635,6 +68687,7 @@ function maybeSpeakHQ(side, bank, opts){
     if(Math.random() > SPEECH_CHANCE) return;
   }
   const el = hqTileEl(side); if(!el) return;
+  if(!chatterAllow(side, force, force)) return; // UIFIX3: the win / loss line cuts in, the rest waits its turn
   lastSpokeAt.set(key, now);
   const line = lines[Math.floor(Math.random()*lines.length)];
   { const h = {handled:false}; fxHook('castleSpeech', el, line, h); if(!h.handled) showSpeechBubble(el, line); } // 2026-10-15: the castle's own bubble (FX.C)
@@ -68726,6 +68779,7 @@ function maybeBark(uid, kind, opts){
   if(vip && kind === 'play' && !barkState.arrived.has(key)) forced = true;
   if(vip && kind === 'kill' && !barkState.killed.has(key)) forced = true;
   if(vip && kind === 'death') forced = true;
+  if(!forced && kind !== 'kill' && kind !== 'death') return false; // UIFIX3: ordinary plays and skills stay quiet; kills, deaths and a leader's arrival speak
   if(kind === 'play') barkState.arrived.add(key);
   if(kind === 'kill') barkState.killed.add(key);
   const round = m.round || 0;
@@ -68754,6 +68808,7 @@ function barkShow(item){
     return false;
   }
   if(barkCurrent && barkCurrent.bubble && barkCurrent.bubble.isConnected) barkCurrent.bubble.remove();
+  if(!chatterAllow(chatterSideOf(el), item.forced, item.forced)) return false; // UIFIX3: one bubble, and a cooldown per side
   showSpeechBubble(el, item.text, 'is-bark' + (/^\s*\*/.test(item.text) ? ' is-sound' : ''), {hold:BARK_HOLD_S});
   item.bubble = el._bubble; barkCurrent = item; barkBusyUntil = now + BARK_SHOW_MS; lastSpokeAt.set(item.uid, now);
   try{ SoundKit.at(el, ()=> SoundKit.barkBabble(item.text, item.voice)); }catch(e){}
