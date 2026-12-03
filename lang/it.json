@@ -5233,5 +5233,6 @@
  "Takes 2 slots. One unit: one Health, one turn.": "Occupa 2 caselle. Un’unità sola: una Salute, un turno.",
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Serve una casella libera accanto (prima quella esterna). Un nemico di fronte a una delle due metà la colpisce; lei colpisce quello di fronte alla sua casella, altrimenti all’altra metà. Non può essere spostata.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "Moneta: questo lato colpisce per primo in questo round, e le sue abilità vanno prima in caso di parità.",
- "{att} prepares {name}: Wait -{n}.": "{att} prepara {name}: Attesa -{n}."
+ "{att} prepares {name}: Wait -{n}.": "{att} prepara {name}: Attesa -{n}.",
+ "On this board it takes 1 slot.": "Su questo campo occupa 1 casella."
 }

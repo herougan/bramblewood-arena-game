@@ -5233,5 +5233,6 @@
  "Takes 2 slots. One unit: one Health, one turn.": "Memakai 2 slot. Satu unit: satu Nyawa, satu giliran.",
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Perlu slot kosong di sebelahnya (yang luar dulu). Musuh yang menghadap salah satu bagiannya menyerangnya; ia menyerang yang menghadap slotnya sendiri, jika tidak, bagian lainnya. Tidak bisa dipindah.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "Koin: pihak ini menyerang lebih dulu ronde ini, dan skill-nya didahulukan saat seri.",
- "{att} prepares {name}: Wait -{n}.": "{att} menyiapkan {name}: Tunggu -{n}."
+ "{att} prepares {name}: Wait -{n}.": "{att} menyiapkan {name}: Tunggu -{n}.",
+ "On this board it takes 1 slot.": "Di papan ini ia memakai 1 slot."
 }

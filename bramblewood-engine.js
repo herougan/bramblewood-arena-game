@@ -469,9 +469,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function syncSlots(pl){
     if(!slotMode) return;
     const used = new Set(allBoardCards(pl).map(hugeTailOf).filter(t=> t != null)); // HUGE1: nothing else may stand in a Huge unit's tail
+    const fixC = used.has(0) ? pl.row.center.splice(0) : []; // HUGE1: a Huge tail holds the centre: a unit put there finds a slot outward
     pl.row.center.forEach(c=>{ c.slot = 0; used.add(0); });
-    [['left',-1],['right',1]].forEach(([side,sign])=>{
-      const keep = [], fix = [];
+    [['left',-1],['right',1]].forEach(([side,sign], si)=>{
+      const keep = [], fix = si ? [] : fixC.map(c=>{ c.slot = null; return c; });
       pl.row[side].forEach(c=>{
         if(Number.isInteger(c.slot) && Math.sign(c.slot)===sign && !used.has(c.slot)){ used.add(c.slot); keep.push(c); }
         else fix.push(c);
@@ -557,7 +558,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // with a homeRow: every other row of the side); their centres are never a cell for this player, whatever stands beside them. Every other
   // free cell follows the rule above. The W10 interim exception (an ally in your centre opened the slots beside it) is no longer needed for
   // plays; it stays only as a safety net for a unit MOVED into your centre (a pull to the centre), so a player is never shut out.
-  function ownedCells(pl, mine, homeRow, otherHomes){
+  function ownedCells(pl, mine, homeRow, otherHomes, defId){ // + defId: a Huge card's front-row cells need room for its tail (HUGE1)
     if(!slotMode || !pl) return [];
     const nRows = 1 + (pl.reserve ? pl.reserve.length : 0), occ0 = occupiedSlots(pl);
     const others = new Set(homeRow == null ? (otherHomes || []) : (otherHomes || Array.from({length: nRows}, (_, r)=> r)).filter(r=> r !== homeRow));
@@ -566,11 +567,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const units = r=> r === 0 ? allBoardCards(pl).filter(c=> c.hp > 0 && Number.isInteger(c.slot) && !c.cageOf)
       : Object.keys(pl.reserve[r-1] || {}).map(k=> pl.reserve[r-1][k]).filter(c=> c && c.hp > 0 && Number.isInteger(c.slot));
     let own = 0;
-    for(let r = 0; r < nRows; r++) units(r).forEach(c=>{ if(!mine(c, r)) return; own++; add(r, c.slot - 1); add(r, c.slot + 1); add(r - 1, c.slot); add(r + 1, c.slot); });
+    for(let r = 0; r < nRows; r++) units(r).forEach(c=>{ if(!mine(c, r)) return; own++; (r ? [c.slot] : unitSlots(c)).forEach(sl=>{ add(r, sl - 1); add(r, sl + 1); add(r - 1, sl); add(r + 1, sl); }); }); // + both halves of a Huge unit (HUGE1)
     if(homeRow != null){ add(homeRow, 0);
       // nothing of yours on the board and another unit holds your row's centre (ENG17: only by a move now, never a play): the slots beside it
       if(!own && !free(homeRow, 0)){ add(homeRow, -1); add(homeRow, 1); } }
-    return [...out.values()].sort((a, b)=> a.row - b.row || a.slot - b.slot);
+    const huge = defId && ((CARD_DEFS[defId] || {}).effects || {}).huge;
+    return [...out.values()].filter(x=> !huge || x.row || hugeRoom(pl, x.slot - 1, occ0) || hugeRoom(pl, x.slot + 1, occ0)).sort((a, b)=> a.row - b.row || a.slot - b.slot);
   }
   // 2026-10-23 (package AR3): a free cell of the board, for placeCard's popts.freeSlot (a co-op seat plays into any free cell of its own
   // half, not only beside a unit): row 0 = the front, r >= 1 = that reserve row. Inside slotCols, no Rubble on the front.
@@ -697,7 +699,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function rowTargetAt(foe, sl, viewer){ // viewer (ENG15, 2026-10-31): a True Sight striker finds an Invisible unit
     if(!foe) return null;
     const hittable = c=> !!(c && !c.gap && c.hp > 0 && !c.cageOf && !isInvisible(c, viewer));
-    const f = allBoardCards(foe).find(c=> c.slot === sl && hittable(c)); if(f) return {card:f, row:0};
+    const f = allBoardCards(foe).find(c=> unitSlots(c).includes(sl) && hittable(c)); if(f) return {card:f, row:0}; // + a Huge unit's tail (HUGE1)
     for(let r = 0; r < (foe.reserve || []).length; r++){ const c = foe.reserve[r][sl]; if(hittable(c)) return {card:c, row:r + 1}; }
     return null;
   }
@@ -1896,13 +1898,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // 2026-10-22 (package FX2, owner 14:12: "Landslide 1/4 chance to deal 3"): 3 (was 5); a map's own landslideDmg is capped at HAZARD_HIT_MAX (5).
     if(rules.landslide && rnd() < landslideOdds()){ const n = hazardHit(rules.landslideDmg, LANDSLIDE_DMG); const cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c)) return; victims.push([pid, c]); }));
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'landslide', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'physical', 'landslideHit')); } }
     // FIELD3 (2026-12-01): Icefall (rules.icefall %, default 25): Landslide's rule as falling ice: three columns, 3 cold, Flyers and Mountain Climbers spared.
     if(rules.icefall && rnd() < Math.min(100, fxN(rules.icefall, 25)) / 100){ const n = LANDSLIDE_DMG, cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c)) return; victims.push([pid, c]); }));
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
     // Crushing Depths: N (5) water damage to every unit; Tide units and Swimmers take half (rounded down); water Resist halves it again.
@@ -2084,8 +2086,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const scorchSweep = ()=>{ const cols = {1: combatColumnsOf(players[1]), 2: combatColumnsOf(players[2])};
       const keys = [...new Set([...Object.keys(cols[1]), ...Object.keys(cols[2])].map(Number))].sort((x, y)=> x - y);
       if(recordEvents && events) events.push({type:'fieldTick', field:'wildfireSweep', round, cols: keys, dmg: VOLCANO_EVERY});
+      const seen = new Set(); // HUGE1 (2026-12-02): a Huge unit's two columns burn it once
       keys.forEach(col=> [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
-        if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c)) return;
+        if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c) || seen.has(c)) return; seen.add(c);
         const hp0 = c.hp; damageCardFlat(c, VOLCANO_EVERY, 'heat'); burnt = true;
         if(recordEvents && events) events.push({type:'fieldTick', field:'wildfire', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); })); }; // FX3 (2026-10-23)
     // Comets (2026-10-14, user: "After eruption, the cycle resets, but for the next 3 turns, comets rain down, dealing 2-5 (random)
@@ -4745,8 +4748,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(slotMode){
       syncSlots(pl);
       allBoardCards(pl).forEach(c=>{ map[c.slot] = {kind:'card', card:c, dir: c.slot<0 ? 1 : (c.slot>0 ? -1 : 0)}; });
-      // HUGE1 (2026-12-02): a Huge unit's tail column faces as the unit (a lookup by column finds it), kept non-enumerable so loops over the
-      // columns (turn order, area hits, liveColOf) still meet the unit once, at its own slot
+      // HUGE1 (2026-12-02): the tail column looks up the unit, non-enumerable so column loops meet it once (area hits dedupe their lookups)
       allBoardCards(pl).forEach(c=>{ const t = hugeTailOf(c); if(t != null && !map[t]) Object.defineProperty(map, t, {value:{kind:'card', card:c, dir: t<0 ? 1 : (t>0 ? -1 : 0), tail:true}, enumerable:false}); });
       return map;
     }
@@ -5248,7 +5250,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(popts && popts.parasiteOn != null){ if(!isParasiteDef(CARD_DEFS[hc.defId]) || popts.reserve || evoBase) return false;
       paraHost = parasiteTargets(players, playerId).find(c=> c.uid === popts.parasiteOn) || null; if(!paraHost) return false; }
     // popts.freeSlot (2026-10-23, package AR3): a numeric side is taken as-is when that cell is free (freeCellOk), beside a unit or not
-    const freeFront = !!(popts && popts.freeSlot && !popts.reserve && !evoBase && typeof side === 'number' && freeCellOk(pl, 0, side));
+    const freeFront = !!(popts && popts.freeSlot && !popts.reserve && !evoBase && typeof side === 'number' && freeCellOk(pl, 0, side) && (!((CARD_DEFS[hc.defId] || {}).effects || {}).huge || [side - 1, side + 1].some(n=> hugeRoom(pl, n, occupiedSlots(pl))))); // + a Huge card's room (HUGE1)
     const targetSlot = slotMode && !evoBase ? (freeFront ? side : resolvePlacementSlot(pl, side, hc.defId)) : null; // + a Huge card's room (HUGE1)
     const fdef = CARD_DEFS[hc.defId];
     const firstCardEver = !pl.cardsPlayedEver; // Vanguard (2026-10-17): the first card this player plays this game (any card)
@@ -5335,9 +5337,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return true;
   }
 
-  // COIN1 (2026-12-02): a played unit's arrival skills (Pounce, On Play ...) and an enemy Ambush / Sentry it walks into go off together; the
-  // coin holder's go first. Without the coin the enemy's strike lands first and a unit it kills does none of its own (the later springAmbush
-  // only meets units not seen yet). Allies' and foes' On Ally / Enemy Played still hear the play. placeCard, debugSpawnCard, summonLeader.
+  // COIN1 (2026-12-02): an arrival meeting an enemy Ambush / Sentry is a tie: without the coin the enemy strikes first, and a unit it kills does no arrival skills.
   function arriveWithCoin(players, sideOf, playerId, boardCard, stats, events){
     const watched = curInitiative !== playerId && upkeepUnitsOf(players[otherId(playerId)]).some(a=> a && a.hp > 0 && (effectsOf(a).ambush || trigsOf(CARD_DEFS[a.defId]).some(t=> t.on === 'onEnemyEnter')));
     if(watched) springAmbush(players, sideOf, playerId, boardCard, stats, events);
@@ -5388,7 +5388,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // null when nothing is free within 15 columns. Every unit an ability puts on an open board's front row comes through here (Spawn,
   // Spawner, Brood, Twin, Sprout, Duplicate, a death's tokens, On Attacked spawns, Mirage, a Relic); a raid's middle / back rows keep
   // rowFreeSlotNear, the same rule within that row.
-  function nearestFreeSlot(pl, s0, selfOk){ syncSlots(pl); const used = new Set(allBoardCards(pl).map(c=> c.slot)), free = sl=> !used.has(sl); s0 = Number.isInteger(s0) ? s0 : 0;
+  function nearestFreeSlot(pl, s0, selfOk){ syncSlots(pl); const used = new Set(allBoardCards(pl).flatMap(unitSlots)), /* + a Huge unit's tail (HUGE1) */ free = sl=> !used.has(sl); s0 = Number.isInteger(s0) ? s0 : 0;
     if(selfOk && free(s0)) return s0;
     for(let d = 1; d < 16; d++){ const a = free(s0 - d), b = free(s0 + d); if(a && b) return rnd() < .5 ? s0 - d : s0 + d; if(a) return s0 - d; if(b) return s0 + d; }
     return null; }
@@ -5415,9 +5415,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       allBoardCards(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf && !stuckFast(c) && effectsOf(c).restless).forEach(c=>{ // + Webbed (2026-10-17)
         syncSlots(pl); syncSlots(foe);
         const foes = allBoardCards(foe).filter(x=> x && !x.gap && x.hp > 0 && !x.cageOf && Number.isInteger(x.slot)); if(!foes.length) return;
-        const s0 = c.slot; if(foes.some(x=> x.slot === s0)) return;
-        const best = Math.min(...foes.map(x=> Math.abs(x.slot - s0))); const near = foes.filter(x=> Math.abs(x.slot - s0) === best);
-        const dirs = [...new Set(near.map(x=> Math.sign(x.slot - s0)))]; const dir = dirs.length > 1 ? (rnd() < .5 ? -1 : 1) : dirs[0];
+        const s0 = c.slot, fs = foes.flatMap(unitSlots); if(fs.includes(s0)) return; // + a Huge foe's tail faces it too (HUGE1)
+        const best = Math.min(...fs.map(sl=> Math.abs(sl - s0))); const near = fs.filter(sl=> Math.abs(sl - s0) === best);
+        const dirs = [...new Set(near.map(sl=> Math.sign(sl - s0)))]; const dir = dirs.length > 1 ? (rnd() < .5 ? -1 : 1) : dirs[0];
         const d = s0 + dir, other = allBoardCards(pl).find(x=> x !== c && (x.slot === d || hugeTailOf(x) === d) && !x.gap) || null; // + a Huge unit's tail (HUGE1)
         if(other && other.hp > 0 && (stuckFast(other) || other.cageOf)) return;
         c.slot = d; if(other) other.slot = s0; relayoutRow(pl);
@@ -6380,7 +6380,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const q = eq2DropQ.splice(0, eq2DropQ.length);
     q.forEach(({nc, slot, hostUid})=>{ const pid = nc.parasitePid, pl = players && players[pid]; if(!pl) return;
       nc.parasiteOf = null; nc._eqAt = null;
-      const free = slotMode && Number.isInteger(slot) && inSlotCols(slot) && !allBoardCards(pl).some(c=> c && !c.gap && c.hp > 0 && c.slot === slot);
+      const free = slotMode && Number.isInteger(slot) && inSlotCols(slot) && !allBoardCards(pl).some(c=> c && !c.gap && c.hp > 0 && unitSlots(c).includes(slot)); // + a Huge unit's tail (HUGE1)
       if(free && nc.hp > 0){ const lane = putInSlot(pl, nc, slot); relayoutRow(pl);
         if(recordEvents && events){ events.push({type:'parasiteDrop', side:sideOf(pid), uid:nc.uid, defId:nc.defId, slot, placed:true, hostUid, atk:nc.atk, hp:nc.hp, maxHp:nc.maxHp});
           events.push({type:'spawn', side:sideOf(pid), defId:nc.defId, count:1, cause:'parasite', uids:[nc.uid], lane, slot}); } }
@@ -11457,10 +11457,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     passUpkeepIds = (pass && pass.upkeepIds) || null;
     passAttackerIds = (pass && pass.attackerIds) || null;
     passOnlyUid = (pass && pass.onlyUid) || null;
-    combatDepth++;
+    combatDepth++; const coin0 = curInitiative;
     try { return resolveCombatInner(players, sideOf, stats, events, firstAttackerSide); }
     finally { combatDepth--; passUpkeepIds = null; passAttackerIds = null; passOnlyUid = null; currentAttacker = null; currentCritOn = false;
-      if(!pass) curInitiative = otherId(firstAttackerSide || 2); } // COIN1 (2026-12-02): the first strike alternates by round, so the coin passes for the next round's plays
+      curInitiative = pass ? coin0 : otherId(firstAttackerSide || 2); } // COIN1 (2026-12-02): a round passes the coin (the first strike alternates); a single-unit pass keeps it
   }
   function resolveCombatInner(players, sideOf, stats, events, firstAttackerSide){
     curInitiative = firstAttackerSide || 2; // On Turn Start's 'yours'/'opponent's' = who strikes first this round
@@ -12053,8 +12053,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const sweepN = (attDef.effects && Number(attDef.effects.sweep) > 0 && target.kind==='card') ? Number(attDef.effects.sweep) + (((perksOfSide(mySide)||{}).brambleStorm) ? 1 : 0) : 0; // + Wildpath "Bramble Storm"
       const sweepCols = (sweepN && target.reserveRow) ? ritualOut(rowColsOf(players[a.enemyId], target.reserveRow)) /* ENG-RC1 */ : liveEnemyCols;
       const sweepNear = sweepN ? target.card : null, sweepCol = sweepN ? target.col : null;
+      const struck = new Set(target && target.kind === 'card' && target.card ? [target.card] : []); // HUGE1 (2026-12-02): one swing meets a Huge unit once, not once a column
       const sweepStrike = (col, dir)=>{
         const entry = sweepCols[col];
+        if(entry && entry.card && hugeTailOf(entry.card) != null){ if(struck.has(entry.card)) return; struck.add(entry.card); }
         if(!entry || entry.kind!=='card' || !entry.card || entry.card.hp<=0){
           if(recordEvents && events) events.push({type:'sweepWhiff', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), nearUid:sweepNear.uid, dir});
           return;
@@ -12085,6 +12087,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
             const lineTag = o=> (line && forkPlan) ? Object.assign(o, {forkSwing:forkPlan.id, forkLine:line.off, half: line.half || undefined}) : o;
             const strikeAtk = (line && line.half) ? halfAtk(atkThisRound) : atkThisRound; // (a middle / back-row swing's prong: its row share, rowHalf below, 2026-10-19 RR)
             const flankEntry = liveEnemyCols[flankCol];
+            if(flankEntry && flankEntry.card && hugeTailOf(flankEntry.card) != null){ if(struck.has(flankEntry.card)) return; struck.add(flankEntry.card); } // HUGE1: its other column
             if(flankEntry && flankEntry.kind==='card' && flankEntry.card.hp>0){
               const c2raw = flankEntry.card;
               // ENG29 (2026-11-07, owner 07:55): a Guardian takes the prong's attempt before any dodge roll; the rolls are the Guardian's own
@@ -12617,7 +12620,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
   return { ...EQ_API /* 2026-10-19 (package EQ) */, c18HabitatBonus /* CONTENT18 (2026-11-08): the app's wave summons and its test */, endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ /* 2026-11-06 (package ENG27): for its test */, isMagicDmg, blockerReady, reviveFromGrave, spendOnReady /* 2026-10-26 (package ENG9): for its test */, fortifyParts, buildSizeOf, deliveryResOf, shotRedirect /* 2026-11-03 (package ENG22): for the app and its test */, boonState: players=> boonStateOf(players && players[boonPid()]) /* 2026-10-24 (package DF3): the selfish boon's count */, redirectToGuardian /* 2026-10-22 (package GD): for its test */, adjacentOf, spellwardFor /* 2026-10-22 (package GD2): for its test; Spellward since 2026-10-23 (EN) */, aiFogFor /* 2026-10-23 (package EN, FOG1): for its test */, hitModsFor: dnModsFor /* 2026-10-22 (package DN2): the last damage marks on a unit, display only (the raid smacks) */, tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES /* 2026-10-18 (owner 23:05): the Legendary dodge hook */,
-    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative /* COIN1 (2026-12-02) */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */ };
+    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */ };
 }
 
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){

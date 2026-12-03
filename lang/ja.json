@@ -5232,5 +5232,6 @@
  "Takes 2 slots. One unit: one Health, one turn.": "2マスを占める。1体のユニット：体力1つ、行動1回。",
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "隣に空きマスが必要（外側が優先）。どちらの半分に向かう敵もこれを攻撃する。自分のマスに向かう敵を、いなければもう半分の敵を攻撃する。移動されない。",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "コイン：このラウンドはこちらが先攻。同時ならスキルが先に解決される。",
- "{att} prepares {name}: Wait -{n}.": "{att}が{name}を準備：待機-{n}。"
+ "{att} prepares {name}: Wait -{n}.": "{att}が{name}を準備：待機-{n}。",
+ "On this board it takes 1 slot.": "この盤面では1マスだけ占める。"
 }

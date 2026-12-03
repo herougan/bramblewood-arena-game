@@ -25,6 +25,9 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'e12-ambush': U('e12-ambush', {ambush:3}, {health:5, wait:9}), 'e12-pounce': U('e12-pounce', {pounce:5}, {health:3, wait:9}),
   'e12-huge': U('e12-huge', {huge:true}, {attack:4, health:30}), 'e12-hit3': U('e12-hit3', {}, {attack:3, health:50}),
   'e12-wave': U('e12-wave', {wave:'right'}, {attack:1, health:50}),
+  'e12-spawner': U('e12-spawner', {triggers:[{on:'onSpawn', do:'spawnCard', defId:'e12-dummy', count:1, near:true}]}),
+  'e12-swipe': U('e12-swipe', {swipe:true}, {attack:3}), 'e12-sweep': U('e12-sweep', {sweep:true}, {attack:3}), 'e12-hype': U('e12-hype', {hype:1}, {wait:2}),
+  'e12-restless': U('e12-restless', {restless:true}, {attack:1}),
 });
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];
 function mk(seed, o){ const e = E.makeSimEngine(defs, E.mulberry32(seed || 7), Object.assign({recordEvents:true, battleMode:'open'}, o || {}));
@@ -94,6 +97,21 @@ const slotsOf = (e, P, pid)=> all(P[pid]).filter(c=> c.hp > 0).map(c=> c.slot + 
   ok(!all(P[1]).includes(h) && e.legalSlots(P[1]).includes(0) && e.legalSlots(P[1]).includes(-2) && !e.legalSlots(P[1]).includes(1), '3. dead: it leaves the board, slot 0 opens again (1 is no longer beside a unit)');
   ok(e.legalSlots(P[1], 'e12-huge').includes(0), '3. and a Huge card fits there again'); }
 { const {e, P} = mk(7, {battleMode:'gravity'}); const h = spawn(e, P, 1, 'e12-huge', 'left'); ok(h && !h.hugeDir, '3. a gravity row: one place, as any unit'); }
+// review fixes (2026-12-03): nothing else stands in the tail; one swing or burst meets it once; a single-unit pass keeps the coin
+{ let overlap = 0; for(let seed = 1; seed <= 30; seed++){ const {e, P} = mk(seed); ['e12-dummy', 'e12-dummy', 'e12-dummy'].forEach((id, i)=> spawn(e, P, 1, id, i));
+    all(P[1]).filter(c=> c.slot === 0 || c.slot === 1).forEach(c=> c.hp = 0); e.removeDeadCards(P, so, {}, {}, []);
+    const h = spawn(e, P, 1, 'e12-huge', 1); spawn(e, P, 1, 'e12-spawner', -1); const tail = h.slot + h.hugeDir;
+    if(all(P[1]).some(c=> c !== h && c.hp > 0 && c.slot === tail)) overlap++; }
+  ok(!overlap, `3. a token spawned near it never stands in its tail (${overlap} of 30 seeds)`); }
+{ const {e, P} = mk(); const h = spawn(e, P, 2, 'e12-huge', 0), r = moveTo(P, 1, spawn(e, P, 1, 'e12-restless', 0), 1); h.wait = 9;
+  e.roundStart(P, 2, so, {}, []); ok(r.slot === 1, `3. a Restless unit facing its tail stays (slot ${r.slot})`); }
+for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spawn(e, P, 1, 'e12-huge', 0); h.wait = 9; spawn(e, P, 2, k, 0);
+  const ev = []; e.resolveCombat(P, so, {}, ev, 2); const hits = ev.filter(x=> x.type === 'hit' && x.targetUid === h.uid);
+  ok(hits.length === 1, `3. ${k.slice(4)}: one swing hits it once (${hits.map(x=> x.dmg).join('+')})`); }
+{ const {e, P} = mk(); e.resolveCombat(P, so, {}, [], 2); spawn(e, P, 2, 'e12-dummy', 0); spawn(e, P, 2, 'e12-hype', 1);
+  ok(e.coinHolder() === 1, `2. a Hype on play (a single-unit pass) keeps the coin (${e.coinHolder()})`);
+  e.debugAttack(P, so, P[2].row.center[0].uid, {}, []); ok(e.coinHolder() === 1, `2. a Test Kit attack keeps it too (${e.coinHolder()})`);
+  e.setCoin(2); ok(e.coinHolder() === 2, '2. setCoin restores a saved coin (a resumed match)'); }
 
 // ================= 4. registry =================
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json'), SC = J('canonical/skill-costs.json'), sk = {}; SC.skills.forEach(s=> sk[s.id] = s);
@@ -106,8 +124,8 @@ const slotsOf = (e, P, pid)=> all(P[pid]).filter(c=> c.hp > 0).map(c=> c.slot + 
   ok(!pr.missing.length && pr.S > base.S, `4. the budget prices Prepare (S ${base.S} -> ${pr.S})`);
   ['prepare', 'huge'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'passive'`).test(app), `4. PASSIVE_DEFS has ${k}`));
   ok(/SKILL_ICON, \{prepare:/.test(app) && /ev\.kind === 'prepare'/.test(app), '4. icons and the Prepare look');
-  ok(/coin1-coin/.test(app) && /class="coin-token/.test(app) && /is-huge-/.test(app), '4. the coin token and the Huge board classes');
-  const TXT = rd('bramblewood-texts.js'), keys = ['ui.skn-prepare', 'ui.sk-prepare', 'ui.sk-prepare-codex', 'ui.skn-huge', 'ui.sk-huge', 'ui.sk-huge-codex', 'ui.coin1-coin', 'ui.eng1202-log-prepare'];
+  ok(/coin1-coin/.test(app) && /class="coin-token/.test(app) && /is-huge-/.test(app) && /m\.engine\.coinHolder\(\)/.test(app) && /engine\.setCoin\(snap\.coin/.test(app), '4. the coin token (the engine\'s coin, kept on resume) and the Huge board classes');
+  const TXT = rd('bramblewood-texts.js'), keys = ['ui.skn-prepare', 'ui.sk-prepare', 'ui.sk-prepare-codex', 'ui.skn-huge', 'ui.sk-huge', 'ui.sk-huge-codex', 'ui.coin1-coin', 'ui.eng1202-log-prepare', 'ui.sk-huge-one'];
   ok(keys.every(k=> TXT.includes(`"${k}"`)), '4. the TX keys');
   const T0 = require(path.join(ROOT, 'bramblewood-texts.js')), en = keys.map(k=> T0.TEXT[k]).filter(Boolean);
   fs.readdirSync(path.join(ROOT, 'lang')).filter(f=> /\.json$/.test(f)).forEach(f=>{ const L = J('lang/' + f); ok(en.length === keys.length && en.every(s=> L[s]), `4. lang/${f} translates the new texts`); });

@@ -304,17 +304,17 @@ function ownerOf(T, c, row){ return c && c.coopSeat != null ? c.coopSeat : seatO
 // you cannot use your allies' 'network' to place cards."): with a seat, the row's free slots FOR THAT PLAYER (the engine's ownedCells):
 // beside a unit of their own (left, right, or the same column one row in front or behind), in any row, plus the centre of their own
 // row; an ally's units open nothing for them. Without a seat: the old any-unit rule (kept for callers that only ask "is it free").
-function rowLegalSlots(T, row, seat){
+function rowLegalSlots(T, row, seat, defId){ // + defId: a Huge card needs room for its tail (HUGE1, 2026-12-02)
   if(seat != null && T.E.ownedCells){ const home = rowOfSeat(T.typeId, seat);
-    return T.E.ownedCells(T.players[1], (c, r)=> ownerOf(T, c, r) === seat, home).filter(x=> x.row === row && COLS.includes(x.slot)).map(x=> x.slot); }
-  if(!row) return T.E.legalSlots(T.players[1]).filter(sl=> COLS.includes(sl));
+    return T.E.ownedCells(T.players[1], (c, r)=> ownerOf(T, c, r) === seat, home, undefined, defId).filter(x=> x.row === row && COLS.includes(x.slot)).map(x=> x.slot); }
+  if(!row) return T.E.legalSlots(T.players[1], defId).filter(sl=> COLS.includes(sl));
   const rw = (T.players[1].reserve || [])[row - 1]; if(!rw) return [];
   const occ = new Set(Object.keys(rw).map(Number).filter(sl=> rw[sl] && rw[sl].hp > 0)), out = new Set();
   if(!occ.has(0)) out.add(0);
   occ.forEach(sl=> [sl - 1, sl + 1].forEach(x=>{ if(!occ.has(x) && !rw[x]) out.add(x); }));
   return [...out].filter(sl=> COLS.includes(sl) && !rw[sl]).sort((a, b)=> a - b);
 }
-function allCells(T, seat){ const out = []; for(let r = 0; r < T.n; r++) rowLegalSlots(T, r, seat).forEach(slot=> out.push({row: r, slot, owner: seatOfRow(T.typeId, r)})); return out; } // + COOP3: a seat's cells
+function allCells(T, seat, defId){ const out = []; for(let r = 0; r < T.n; r++) rowLegalSlots(T, r, seat, defId).forEach(slot=> out.push({row: r, slot, owner: seatOfRow(T.typeId, r)})); return out; } // + COOP3: a seat's cells
 function seatDone(T, s){ return !!(T.passed[s] || seatData(T, s).playedThisTurn); }
 // Is this act legal right now? act: {kind:'play', seat, uid, row, slot} | {kind:'pitch', seat, uid} | {kind:'pass', seat}
 function checkAct(T, act){
@@ -330,7 +330,7 @@ function checkAct(T, act){
     if(T.passed[s] || (pl.playedThisTurn && !d.field)) return {ok: false, why: 'done'};
     if(!T.E.canPlay(pl, h.defId, h.uid)) return {ok: false, why: 'cost'};
     if(noSlotCard(d)) return {ok: true, noCell: true};
-    if(!(act.row >= 0 && act.row < T.n) || !rowLegalSlots(T, act.row, s).includes(act.slot)) return {ok: false, why: unitAt(T, act.row, act.slot) ? 'taken' : 'cell'}; // + COOP3: beside a unit of this seat's own
+    if(!(act.row >= 0 && act.row < T.n) || !rowLegalSlots(T, act.row, s, h.defId).includes(act.slot)) return {ok: false, why: unitAt(T, act.row, act.slot) ? 'taken' : 'cell'}; // + COOP3: beside a unit of this seat's own
     return {ok: true};
   });
 }
@@ -362,7 +362,7 @@ function cpuChoice(T, s){
     const score = h=>{ const d = defs[h.defId] || {}; return (d.attack || 0) + (d.health || 0) * 0.6 - (d.wait || 0) * 0.5; };
     const hand = pl.hand.filter(h=>{ const d = defs[h.defId] || {}; return !unsupportedCard(d) && !noSlotCard(d) && T.E.canPlay(pl, h.defId, h.uid); }).sort((a, b)=> score(b) - score(a) || a.uid - b.uid);
     // 2026-10-30 (package COOP3, W10): the cells this seat may use (its own units' network, any row), its own row first, then nearest the centre
-    const cells = allCells(T, s).sort((a, b)=> (a.row !== row) - (b.row !== row) || byCentre(a.slot, b.slot));
+    const cells = allCells(T, s, hand.length ? hand[0].defId : undefined).sort( /* + a Huge card's room (HUGE1) */(a, b)=> (a.row !== row) - (b.row !== row) || byCentre(a.slot, b.slot));
     if(hand.length && cells.length) return {kind: 'play', seat: s, uid: hand[0].uid, row: cells[0].row, slot: cells[0].slot};
     if(!pl.discardUsedThisTurn && pl.hand.length && cells.length){ const d0 = pl.hand.slice().sort((a, b)=> ((defs[b.defId] || {}).cost || 0) - ((defs[a.defId] || {}).cost || 0) || a.uid - b.uid)[0]; return {kind: 'pitch', seat: s, uid: d0.uid}; }
     return {kind: 'pass', seat: s};

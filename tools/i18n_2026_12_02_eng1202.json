@@ -119,6 +119,21 @@
    "{att}讓{name}做好準備：等待-{n}。",
    "{att}が{name}を準備：待機-{n}。",
    "{att}이(가) {name}을(를) 준비시켰어요: 대기 -{n}."
+  ],
+  "ui.sk-huge-one": [
+   "On this board it takes 1 slot.",
+   "Sur ce plateau, elle occupe 1 case.",
+   "Auf diesem Brett belegt sie 1 Feld.",
+   "En este tablero ocupa 1 casilla.",
+   "Su questo campo occupa 1 casella.",
+   "Neste tabuleiro ocupa 1 casa.",
+   "Sa board na ito, 1 puwesto lang ang sakop nito.",
+   "இந்தப் பலகையில் இது 1 இடம் மட்டுமே எடுக்கும்.",
+   "Di papan ini ia memakai 1 slot.",
+   "在此棋盘上只占1个格子。",
+   "在此棋盤上只佔1個格子。",
+   "この盤面では1マスだけ占める。",
+   "이 판에서는 칸 1개만 차지해요."
   ]
  }
 }

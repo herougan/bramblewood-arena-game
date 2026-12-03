@@ -5233,5 +5233,6 @@
  "Takes 2 slots. One unit: one Health, one turn.": "Ocupa 2 casas. Uma unidade: uma Vida, um turno.",
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Precisa de uma casa livre ao lado (a de fora primeiro). Um inimigo diante de qualquer metade a acerta; ela ataca o que está diante da própria casa, senão a outra metade. Não pode ser movida.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "Moeda: este lado ataca primeiro nesta rodada, e suas habilidades vêm primeiro num empate.",
- "{att} prepares {name}: Wait -{n}.": "{att} prepara {name}: Espera -{n}."
+ "{att} prepares {name}: Wait -{n}.": "{att} prepara {name}: Espera -{n}.",
+ "On this board it takes 1 slot.": "Neste tabuleiro ocupa 1 casa."
 }

@@ -5234,5 +5234,6 @@
  "Takes 2 slots. One unit: one Health, one turn.": "2 இடங்களை எடுக்கும். ஒரே அலகு: ஒரு உயிர், ஒரு முறை.",
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "அருகில் ஒரு காலி இடம் தேவை (வெளிப்புறம் முதலில்). எந்தப் பாதியை எதிர்கொள்ளும் எதிரியும் அதைத் தாக்கும்; அது தன் இடத்தை எதிர்கொள்பவரை, இல்லையெனில் மறுபாதியைத் தாக்கும். அதை நகர்த்த முடியாது.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "நாணயம்: இந்தச் சுற்றில் இந்தப் பக்கம் முதலில் தாக்கும்; சமநிலையில் அதன் திறன்கள் முதலில்.",
- "{att} prepares {name}: Wait -{n}.": "{att} {name}-ஐத் தயார்படுத்துகிறது: காத்திரு -{n}."
+ "{att} prepares {name}: Wait -{n}.": "{att} {name}-ஐத் தயார்படுத்துகிறது: காத்திரு -{n}.",
+ "On this board it takes 1 slot.": "இந்தப் பலகையில் இது 1 இடம் மட்டுமே எடுக்கும்."
 }
