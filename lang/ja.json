@@ -5225,5 +5225,6 @@
  "Faction track": "陣営トラック",
  "Your side's next faction card, and the map whose first clear gives it.": "あなたの陣営の次のカードと、初回クリアでそれをくれるマップ。",
  "Faction cards are limited: they can't be fused or melted.": "陣営カードは限定品：合成も溶解もできません。",
- "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "フォイルのコピーとレベル5以上のカードを飾ります。もう一度タップで外せます。"
+ "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "フォイルのコピーとレベル5以上のカードを飾ります。もう一度タップで外せます。",
+ "Wet: lightning deals 1 more and runs on to Wet neighbours. A fire hit or dry weather dries it.": "濡れ：雷ダメージ+1、隣の濡れた仲間にも伝わる。炎の命中か乾いた天気で乾く。"
 }

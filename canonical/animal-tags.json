@@ -65,9 +65,9 @@
   }
  ],
  "counts": {
-  "cards": 1014,
-  "creatures": 915,
-  "tagged": 917,
+  "cards": 1020,
+  "creatures": 921,
+  "tagged": 923,
   "animals": 413,
   "groups": 159,
   "withSubtype": 100,
@@ -93,8 +93,8 @@
    "art": 53,
    "ee": 8,
    "flavor": 14,
-   "icon": 48,
-   "name": 681,
+   "icon": 51,
+   "name": 684,
    "proposed": 20,
    "type": 91
   },
@@ -102,14 +102,14 @@
    "hummingbird": 44,
    "otter": 42,
    "fish": 33,
-   "beetle": 21,
+   "beetle": 22,
+   "lizard": 20,
    "turtle": 19,
    "fox": 19,
-   "lizard": 18,
    "frog": 18,
+   "duck": 18,
    "cat": 17,
    "bat": 17,
-   "duck": 17,
    "salamander": 17,
    "wolf": 16,
    "rabbit": 16,
@@ -120,10 +120,10 @@
    "owl": 12,
    "ant": 12,
    "spider": 12,
+   "bear": 12,
    "squirrel": 12,
    "mouse": 12,
    "crab": 12,
-   "bear": 11,
    "badger": 11,
    "rat": 11,
    "bee": 10,
@@ -10706,6 +10706,66 @@
    "subtype": null,
    "how": "name",
    "note": "FACTION2: the Chinese giant salamander"
+  },
+  {
+   "id": "woodpecker-finch",
+   "name": "Woodpecker Finch",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "woodpecker",
+   "group": "woodpecker",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "lava-lizard",
+   "name": "Lava Lizard",
+   "icon": "🦎",
+   "creature": true,
+   "animal": "lizard",
+   "group": "lizard",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "land-iguana",
+   "name": "Land Iguana",
+   "icon": "🦎",
+   "creature": true,
+   "animal": "lizard",
+   "group": "lizard",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "kamchatka-bear",
+   "name": "Kamchatka Bear",
+   "icon": "🐻",
+   "creature": true,
+   "animal": "bear",
+   "group": "bear",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "nene-goose",
+   "name": "Nene Goose",
+   "icon": "🪿",
+   "creature": true,
+   "animal": "goose",
+   "group": "duck",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "fire-chaser-beetle",
+   "name": "Fire-chaser Beetle",
+   "icon": "🪲",
+   "creature": true,
+   "animal": "beetle",
+   "group": "beetle",
+   "subtype": null,
+   "how": "name"
   }
  ]
 }

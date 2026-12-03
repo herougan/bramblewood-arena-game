@@ -3184,7 +3184,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng20-glean": "Each turn while Ready, it takes every Berry on the board, both sides, and gains +1 Shield for each.",
   "ui.eng20-feast-name": "Lumber Feast",
   "ui.eng20-feast": "As it arrives it eats up to {n} of your Lumber: +1/+1 for each one.",
-  "ui.eng20-water-tip": "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.",
+  "ui.eng20-water-tip": "Wet: lightning deals 1 more and runs on to Wet neighbours. A fire hit or dry weather dries it.",
   "ui.ui32-log-tide-soak": "All creatures in the water are soaked. 💧",
   "ui.ui32-log-drain": "The dry weather dries every creature. 💧",
   "ui.ui32-log-soak": "{name} is soaked: Wet. 💧",

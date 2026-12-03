@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package FIXC1 (test-triage section C: data and tool bugs)
+- Cocoon's Hatchling back at Level 1; 6 cards fused; Glowworm Cluster flagged; four boon decks turn their boon on (20-4 now Wild Rage); reward table de-duplicated and re-pointed (0-3 pays none, 18-4 one card); Dormouse is nocturnal again; stale pack tiers, animal tags, taxonomy, unit themes, pack suggestions and pack plan regenerated; the faction pacing tool reads the FACTION2 track; Water tip 19 words; decisions ids and groups. Left: 10-B-3 / 10-B-4 fields (FIELD3's design), n221 / content16 / ui29 / unit-themes stale-proposal lines, mapswap.
+
 ## 2026-12-03 Package BUDGET3b (owner cards into band, BUDGET3-1 a)
 - 10 of the owner's 11 cards fitted with the smallest stat change, skills and shape kept (Peak Condor 2/5 -> 1/3, Worker Ant 1/6 -> 1/4, Meadow Rabbit 3/3 -> 2/3, Pond Algae 1/8 -> 1/6, Robin Redbreast 1/3 -> 1/2, Bramble Sprout 1/5 -> 1/4, Gull Thief 1/7 -> 1/6; Forager Ant, Pincushion Urchin, Wolf Spider Mother and Fungal Colossus by level-table steps); Bee Drone fits no stat line (its growing Bee Swarmling); Maps 0-50: 1 over / 591 in band / 0 under (`docs/balance/budget3-2026-12-03.md`).
 
