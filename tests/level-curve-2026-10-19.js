@@ -28,7 +28,9 @@ const near = (a, b, e)=> Math.abs(a - b) <= (e || 1e-9);
   ok(G.referencePlayerLevel(16) > 3 && G.referencePlayerLevel(16) < 3.5 && near(G.referencePlayerLevel(24), 4.62, 0.01), '1. from Map 16 (the Lv 5+ gate) a little more of the deck at Lv 6 each map: 4.62 at Map 24');
   let gated = true; for(let no = 0; no <= 60; no++){ const L = G.referencePlayerLevel(no), mx = G.levelMix(L), hi = mx.frac ? mx.hi : mx.lo; if(hi >= 5 && no < 16 || hi >= 9 && no < 26 || hi >= 10 && no < 31) gated = false; }
   ok(gated && near(G.referencePlayerLevel(31), 5.88, .01), '1. never past the Forge\'s level gates (Lv 5+ from Map 16, 9 from 26, 10 from 31); about Lv 6 by Map 31'); }
-const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find(x=> x.deck && x.kind !== 'tutorial'); const nn = Object.assign({}, n0, {kind, key: '__t'}); G.NODE_MAP_HINT.set(nn, m.id); return nn; };
+// 2026-12-04 (ROAD53): the schedule's own level, without a fight's owner-approved exception (ROADFIX8-2 a: 14-1, Map 17's first fight, at 2.5;
+// tests/bal3 lists them); was the first fight with its enemyLevel
+const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find(x=> x.deck && x.kind !== 'tutorial'); const nn = Object.assign({}, n0, {kind, key: '__t'}); delete nn.enemyLevel; G.NODE_MAP_HINT.set(nn, m.id); return nn; };
 { let last = -1, mono = true, line = true;
   // 2026-10-19 (BF3, owner 16:22: "In Map 5+, there's lvl 1-2. In Map 10+, there will be lvl 2+"): the enemy's level is the owner's schedule
   for(let no = 0; no < mains.length; no++){ if(!mains[no].nodes.some(x=> x.deck) || mains[no].endless /* 2026-11-30 (MAPORDER1-B): the Long Burrow's floors in a main slot climb on their own */) continue; const L = G.roadEnemyLevelExact(fightAt(no, 'skirmish'));
