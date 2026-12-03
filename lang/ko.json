@@ -5237,5 +5237,6 @@
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "옆에 빈칸이 하나 필요해요(바깥쪽 먼저). 어느 쪽 절반을 마주한 적이든 이 유닛을 공격해요. 자기 칸을 마주한 적을, 없으면 다른 절반의 적을 공격해요. 옮길 수 없어요.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "동전: 이번 라운드에 이쪽이 먼저 공격하고, 동시에 일어나면 스킬이 먼저 처리돼요.",
  "{att} prepares {name}: Wait -{n}.": "{att}이(가) {name}을(를) 준비시켰어요: 대기 -{n}.",
- "On this board it takes 1 slot.": "이 판에서는 칸 1개만 차지해요."
+ "On this board it takes 1 slot.": "이 판에서는 칸 1개만 차지해요.",
+ "Rain can roll in during a battle, and stop again.": "전투 중에 비가 내리다가 다시 그치기도 해요."
 }

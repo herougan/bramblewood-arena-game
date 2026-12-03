@@ -41540,7 +41540,7 @@ function renderMatchUI(){
       // 2026-10-18 (package U, "Lags abit on victory"): the bubble measures itself (offsetWidth), which in the middle of this render
       // forced a layout of the whole freshly built match screen (~0.2 s on a slow machine) before the results could paint. It now
       // speaks once the results have painted (two frames on), when that measurement costs next to nothing.
-      if(!isPc && m.winner!==0){ const bank = m.winner===1 ? 'castleOnWin' : 'castleOnLoss'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ if(matchState === m) maybeSpeakHQ('A', bank, {force:true}); })); }
+      if(!isPc && m.winner!==0){ const bank = m.winner===1 ? 'castleOnWin' : 'castleOnLoss'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ if(matchState === m && !document.querySelector('.winloss-overlay') /* 2026-12-04 (TUT1204): the line sat over the Win window */) maybeSpeakHQ('A', bank, {force:true}); })); }
     }
     const skipTut = document.getElementById('wlSkipTutBtn');
     if(skipTut) skipTut.addEventListener('click', ()=>{
@@ -50215,7 +50215,7 @@ const GUIDED_STEPS = [
   // 2026-10-31 (package UI12, GG1, owner: "the draw 1 card per turn step becomes a tooltip over the deck that fades after 5 s: no action needed, no
   // grey-out. The next tutorial step plays as usual, 5 s later"): a timed tip (fadeMs): no shield, no spotlight, no button; it waits COACH_TIMED_GAP_MS
   // after the step before it closed, and the next step waits until it has faded (coachOpen is held for those 5 s).
-  {id:'g-deck', stage:1, fadeMs:5000, when:m=> m.round>=4 && Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('coach.your-deck-you-draw-1-card'), anchor:()=> document.getElementById('deckWidgetBottom')},
+  {id:'g-deck', stage:1, fadeMs:5000, when:m=> m.round>=3 /* 2026-12-04 (TUT1204): was 4, but the scripted fight ends in round 3, so the tip never showed */ && Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('coach.your-deck-you-draw-1-card'), anchor:()=> document.getElementById('deckWidgetBottom')},
   // Leader and Wait (2026-10-13, user: "Playing the leader shows a tutorial about Wait that pauses the battle until OK. Point at
   // the wait timer until it ticks -1 on the next upkeep"): optional steps, they wait for your leader to land.
   {id:'g-leader-wait', stage:2, block:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=> !!tutLeaderCard(m) && (tutLeaderCard(m).wait||0) > 0,
@@ -50569,7 +50569,7 @@ function showCoachTip(tip, anchorEl){
     // something else. Try sliding sideways, then flipping above/below, and keep the first spot that
     // covers neither (the tip's own target excepted); otherwise keep the default spot.
     // 2026-10-27 (package VIS4, K16): only in a fight (on the deck screen a large castle tile pushed the cap tip off its card)
-    const keep = !matchState ? [] : [...document.querySelectorAll('.leader-widget, [data-hq]')].filter(el=> el !== anchorEl && !el.contains(anchorEl) && !anchorEl.contains(el)).map(el=> el.getBoundingClientRect()).filter(k=> k.width);
+    const keep = !matchState ? [] : [...document.querySelectorAll('.leader-widget, [data-hq], .board-card[data-uid]' /* 2026-12-04 (TUT1204): the initiative tip sat on your leader's card */)].filter(el=> el !== anchorEl && !el.contains(anchorEl) && !anchorEl.contains(el)).map(el=> el.getBoundingClientRect()).filter(k=> k.width);
     const hits = (cx, cy)=> keep.some(k=> cx < k.right + 4 && cx + bw > k.left - 4 && cy < k.bottom + 4 && cy + bh > k.top - 4);
     if(hits(x, y)){
       const ys = [y, below ? r.top - bh - 14 : r.bottom + 14].filter(v=> v >= 8 && v + bh <= H - 8);

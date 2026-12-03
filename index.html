@@ -399,7 +399,7 @@
      horizontal card-scroll, which was silently clipping any bubble anchored inside it. Fixed
      positioning (appended to document.body) escapes that clip entirely, same fix already used
      for .conquest-tooltip elsewhere in this file. */
-  .speech-bubble{position:fixed; max-width:150px; width:max-content; background:var(--speech-bubble-bg); color:var(--speech-bubble-ink); font-size:11.5px; font-weight:700; line-height:1.25; text-align:center; padding:6px 10px; border-radius:12px; border:1.5px solid var(--surface-border); box-shadow:0 4px 12px rgba(0,0,0,.22); opacity:0; pointer-events:none; z-index:500; transform:translateY(6px) scale(.7);}
+  .speech-bubble{position:fixed; max-width:150px; width:max-content; background:var(--speech-bubble-bg); color:var(--speech-bubble-ink); font-size:12px; font-weight:700; line-height:1.25; text-align:center; padding:6px 10px; border-radius:12px; border:1.5px solid var(--surface-border); box-shadow:0 4px 12px rgba(0,0,0,.22); opacity:0; pointer-events:none; z-index:500; transform:translateY(6px) scale(.7);}
   /* Emotes (2026-10-08): emoji-only bubbles, round and a little bigger. */
   .speech-bubble.is-emote{font-size:22px; line-height:1; padding:4px 7px; border-radius:999px; max-width:none;}
   /* Voice barks (2026-10-16): a card's own short line, a touch larger than the old chatter; a wild animal's sound text in italics. */
@@ -6604,6 +6604,7 @@
   @media (min-width:900px){ #appWrap.cq-hud:not(.in-match) .conquest-layout{height:calc(100dvh - 150px);} #appWrap.cq-hud.cq-no-tabs:not(.in-match) .conquest-layout{height:calc(100dvh - 104px);} }
   body.conquest-immersive #appWrap.cq-hud #view-play .play-subtabs-actions{position:fixed; top:12px; z-index:60;}
   @media (max-width:899px){ #appWrap.cq-hud:not(.in-match) .conquest-headline{margin-top:48px;} #appWrap.cq-hud:not(.in-match) #view-play .play-subtabs-actions{right:100px;} }
+  @media (max-width:560px){ #appWrap.cq-hud:not(.in-match) .conquest-headline{margin-top:116px;} } /* 2026-12-04 (TUT1204): the phone's two-row top bar (116 px at y 6) covered the map title panel */
   .conquest-map-item.home-chip .cmi-ico{font-size:22px;}
   .cq-rejoin{position:absolute; left:18px; bottom:18px; z-index:9; display:flex; align-items:center; gap:6px; padding:9px 14px; border-radius:999px; cursor:pointer; font:inherit; font-weight:800; color:#eafff0;
     background:linear-gradient(180deg,#3f8f5a,#22603a); border:1.5px solid #9fe0b0; box-shadow:0 6px 16px rgba(0,0,0,.35), 0 0 18px rgba(80,200,120,.35); animation:rejoinPulse 2.4s ease-in-out infinite;}
@@ -8297,7 +8298,7 @@
   .tut-reward .tr-name{font:800 14px/1.1 'Baloo 2', system-ui, sans-serif; padding:4px 12px; border-radius:999px; background:#7a4a1c; color:#fff3d6; box-shadow:0 2px 0 #4f2f10; transition:opacity .25s;}
   .tut-reward.is-popping .tr-name{animation:trDeal .35s ease-out both; animation-delay:calc(.75s + var(--i, 0) * 220ms);}
   .tut-reward .tr-name.is-gone{opacity:0;}
-  @media (max-width:560px){ .tut-reward.is-topup .ss-card{width:104px;} .tut-reward .tr-grid{gap:14px;} }
+  @media (max-width:560px){ .tut-reward.is-topup .ss-card{width:104px;} .tut-reward .tr-grid{gap:14px;} .tut-reward .ss-grid{max-height:62vh;} /* 2026-12-04 (TUT1204): the first deck's last row was cut off */ }
   @media (prefers-reduced-motion: reduce){ .tut-reward .tr-rays, .tut-reward .ss-glow{animation:none;} }
   /* 2026-10-18 (owner: "After adding cards to my deck based on the window, that window should fade out while shrinking a little"):
      the window fades out as its panel shrinks to 94% (tutRewardClose). */
@@ -51901,7 +51902,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=af90d301ec", "es": "assets/lang/es.js?v=4a4e4f198e", "fr": "assets/lang/fr.js?v=ace0464deb", "id": "assets/lang/id.js?v=3f0cf4014c", "it": "assets/lang/it.js?v=a4560cd685", "ja": "assets/lang/ja.js?v=992f45260f", "ko": "assets/lang/ko.js?v=b11cdff786", "pt": "assets/lang/pt.js?v=26cb112415", "ta": "assets/lang/ta.js?v=b5a18a9352", "tl": "assets/lang/tl.js?v=9ab62b946a", "zh-Hans": "assets/lang/zh-Hans.js?v=4d427f0f22", "zh-Hant": "assets/lang/zh-Hant.js?v=c0fb44f3dc"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ae747ff2c0", "es": "assets/lang/es.js?v=ebb838bff3", "fr": "assets/lang/fr.js?v=1c154afba3", "id": "assets/lang/id.js?v=640910b614", "it": "assets/lang/it.js?v=423919b34e", "ja": "assets/lang/ja.js?v=3ae60bae6e", "ko": "assets/lang/ko.js?v=891c6fd166", "pt": "assets/lang/pt.js?v=bc68d53916", "ta": "assets/lang/ta.js?v=4163d7dbea", "tl": "assets/lang/tl.js?v=59f1c87bf6", "zh-Hans": "assets/lang/zh-Hans.js?v=79cbee6d09", "zh-Hant": "assets/lang/zh-Hant.js?v=832c84e620"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -52761,7 +52762,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "tutorial.your-best-clear-on-each-skirmish": "🏆 Your best clear on each skirmish earns a Rank. S is the rarest.",
   "tutorial.pvp-tickets-come-back-one-an": "🎟️ PvP tickets come back one an hour, up to 10.",
   "tutorial.fire-creatures-burn-away-when-they": "🔥 Fire creatures burn away when they fall.",
-  "tutorial.it-only-rains-about-one-hour": "🌧️ It only rains about one hour in ten, and the rain follows you into battle.",
+  "tutorial.it-only-rains-about-one-hour": "🌧️ Rain can roll in during a battle, and stop again.",
   "tutorial.hidden-cards-join-your-codex-the": "✨ Hidden cards join your Codex the first time you see one in play.",
   "tutorial.quests-come-in-tiers-claim-one": "📜 Quests come in tiers: claim one to reveal the next.",
   "tutorial.the-forge-raises-a-card-s": "🔨 The Forge raises a card’s attack and health, up to level 10.",
@@ -62688,7 +62689,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '41109ad53b9b', BUILD_CARD_HASH = '56a3892a5f158153e601abebf728c2c93d3eff9e7b11b3a467ab5235da5f1cbc';
+const BUILD_ID = '81ae9afbe7ca', BUILD_CARD_HASH = '56a3892a5f158153e601abebf728c2c93d3eff9e7b11b3a467ab5235da5f1cbc';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -99895,7 +99896,7 @@ function renderMatchUI(){
       // 2026-10-18 (package U, "Lags abit on victory"): the bubble measures itself (offsetWidth), which in the middle of this render
       // forced a layout of the whole freshly built match screen (~0.2 s on a slow machine) before the results could paint. It now
       // speaks once the results have painted (two frames on), when that measurement costs next to nothing.
-      if(!isPc && m.winner!==0){ const bank = m.winner===1 ? 'castleOnWin' : 'castleOnLoss'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ if(matchState === m) maybeSpeakHQ('A', bank, {force:true}); })); }
+      if(!isPc && m.winner!==0){ const bank = m.winner===1 ? 'castleOnWin' : 'castleOnLoss'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ if(matchState === m && !document.querySelector('.winloss-overlay') /* 2026-12-04 (TUT1204): the line sat over the Win window */) maybeSpeakHQ('A', bank, {force:true}); })); }
     }
     const skipTut = document.getElementById('wlSkipTutBtn');
     if(skipTut) skipTut.addEventListener('click', ()=>{
@@ -108570,7 +108571,7 @@ const GUIDED_STEPS = [
   // 2026-10-31 (package UI12, GG1, owner: "the draw 1 card per turn step becomes a tooltip over the deck that fades after 5 s: no action needed, no
   // grey-out. The next tutorial step plays as usual, 5 s later"): a timed tip (fadeMs): no shield, no spotlight, no button; it waits COACH_TIMED_GAP_MS
   // after the step before it closed, and the next step waits until it has faded (coachOpen is held for those 5 s).
-  {id:'g-deck', stage:1, fadeMs:5000, when:m=> m.round>=4 && Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('coach.your-deck-you-draw-1-card'), anchor:()=> document.getElementById('deckWidgetBottom')},
+  {id:'g-deck', stage:1, fadeMs:5000, when:m=> m.round>=3 /* 2026-12-04 (TUT1204): was 4, but the scripted fight ends in round 3, so the tip never showed */ && Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('coach.your-deck-you-draw-1-card'), anchor:()=> document.getElementById('deckWidgetBottom')},
   // Leader and Wait (2026-10-13, user: "Playing the leader shows a tutorial about Wait that pauses the battle until OK. Point at
   // the wait timer until it ticks -1 on the next upkeep"): optional steps, they wait for your leader to land.
   {id:'g-leader-wait', stage:2, block:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=> !!tutLeaderCard(m) && (tutLeaderCard(m).wait||0) > 0,
@@ -108924,7 +108925,7 @@ function showCoachTip(tip, anchorEl){
     // something else. Try sliding sideways, then flipping above/below, and keep the first spot that
     // covers neither (the tip's own target excepted); otherwise keep the default spot.
     // 2026-10-27 (package VIS4, K16): only in a fight (on the deck screen a large castle tile pushed the cap tip off its card)
-    const keep = !matchState ? [] : [...document.querySelectorAll('.leader-widget, [data-hq]')].filter(el=> el !== anchorEl && !el.contains(anchorEl) && !anchorEl.contains(el)).map(el=> el.getBoundingClientRect()).filter(k=> k.width);
+    const keep = !matchState ? [] : [...document.querySelectorAll('.leader-widget, [data-hq], .board-card[data-uid]' /* 2026-12-04 (TUT1204): the initiative tip sat on your leader's card */)].filter(el=> el !== anchorEl && !el.contains(anchorEl) && !anchorEl.contains(el)).map(el=> el.getBoundingClientRect()).filter(k=> k.width);
     const hits = (cx, cy)=> keep.some(k=> cx < k.right + 4 && cx + bw > k.left - 4 && cy < k.bottom + 4 && cy + bh > k.top - 4);
     if(hits(x, y)){
       const ys = [y, below ? r.top - bh - 14 : r.bottom + 14].filter(v=> v >= 8 && v + bh <= H - 8);
