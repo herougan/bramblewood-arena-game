@@ -121,13 +121,31 @@ function variantsView(){
       <button type="button" class="btn small ghost fxl-seq" data-id="${esc(e.id)}">▶ Play ${r.variants.map(v=> v.key).join(' → ')}</button></div>`; }).join('')}</div>` : '<p class="fxl-empty">None yet.</p>');
 }
 
+
+// ---------- Skills on Maps 0-40 (2026-12-03, package HUBFX1) ----------
+// Every unique skill animation a Maps 0-40 card plays in a fight (window.FXLAB_SK40 from tools/hub/skill_anims.py), in road order of first
+// appearance. A tile plays its Lab entry on the shared stage (one at a time: L.play ends the last); Play all runs them in order.
+function sk40View(){
+  const D = window.FXLAB_SK40 || {anims:[], none:[]}, box = $('#fxlSk40');
+  const ok = D.anims.filter(a=> L.get(a.id)), lost = D.anims.filter(a=> !L.get(a.id));
+  const none = D.none.concat(lost.flatMap(a=> a.skills.map(k=> ({l:k.l, map:a.map, why:' (entry ' + a.id + ' missing)'}))));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const names = a=> a.skills.map(k=> k.l).join(', ');
+  box.innerHTML = `<p class="sec-sub"><b>${ok.length}</b> unique animations play for the <b>${D.nSkills - none.length}</b> skills that have one on Maps 0-40 (cards, fights and rewards); <b>${none.length}</b> more skills have none yet. Road order, Map 0 first: each tile shows the map where its first skill appears. Tap a tile to play it on the stage.</p>
+    <div class="fxl-skbar"><button type="button" class="btn small fxl-skall"${reduce ? ' disabled title="Reduced motion: tap a tile to play it"' : ''}>▶ Play all</button>${reduce ? '<span class="fxl-empty">Reduced motion is on: tap a tile to play it.</span>' : ''}</div>
+    <div class="fxl-skgrid">${ok.map(a=> `<button type="button" class="fxl-pb fxl-sktile" data-id="${esc(a.id)}" data-k="A" data-skills="${esc(names(a))}" data-map="${a.map}" aria-label="Play ${esc(names(a))}, first on Map ${a.map}">
+      <span class="fxl-skmap">Map ${a.map}</span><b>${esc(names(a))}</b><span class="fxl-skname">${esc(a.name || L.byId.get(a.id).name)}</span><span class="fxl-skplay" aria-hidden="true">▶</span></button>`).join('')}</div>
+    <h3 class="disp-h">No animation yet (${none.length})</h3>
+    <p class="fxl-skgap">${none.map(k=> `<span class="fxl-skchip" title="First on Map ${k.map}">${esc(k.l)} <i>Map ${k.map}${esc(k.why || '')}</i></span>`).join('')}</p>`;
+}
+
 // ---------- dock, playing, speed ----------
 const dock = $('#fxlDock'), frame = $('#fxlFrame'), now = $('#fxlNow');
 L.setFrame(frame);
 let seqToken = 0;
 L.on((type, d)=>{
   $$('.fxl-pb.is-playing').forEach(b=> b.classList.remove('is-playing'));
-  if(type === 'start'){ const e = d.rec.entry; now.innerHTML = `<b>${esc(e.name)}</b> · ${d.key}${d.v.label ? ' — ' + esc(d.v.label) : ''}<span>${esc(e.id)} · ${esc(d.v.stage || d.rec.stage)} stage</span>`;
+  if(type === 'start'){ const e = d.rec.entry, tile = $('#fxlSk40:not([hidden]) .fxl-sktile[data-id="' + CSS.escape(d.id) + '"]'); now.innerHTML = tile ? `<b>${esc(tile.dataset.skills)}</b> · Map ${tile.dataset.map}<span>${esc(e.name)} · ${esc(e.id)}</span>` : `<b>${esc(e.name)}</b> · ${d.key}${d.v.label ? ' — ' + esc(d.v.label) : ''}<span>${esc(e.id)} · ${esc(d.v.stage || d.rec.stage)} stage</span>`;
     $$(`.fxl-pb[data-id="${CSS.escape(d.id)}"][data-k="${d.key}"]`).forEach(b=> b.classList.add('is-playing')); }
 });
 function openDock(){ dock.classList.add('is-open'); dock.classList.remove('is-mini'); document.body.classList.add('fxl-dock-open'); const m = $('#fxlDockMin'); if(m){ m.textContent = '▾'; m.setAttribute('aria-expanded', 'true'); } }
@@ -140,6 +158,7 @@ sec.addEventListener('click', e=>{
   const pb = e.target.closest('.fxl-pb'); if(pb){ e.preventDefault(); seqToken++; playOne(pb.dataset.id, pb.dataset.k); return; }
   const nm = e.target.closest('.fxl-name'); if(nm){ const m = $('.fxl-more', nm.closest('.fxl-row')); m.hidden = !m.hidden; nm.setAttribute('aria-expanded', String(!m.hidden)); return; }
   const all = e.target.closest('.fxl-all'); if(all){ e.preventDefault(); playAll(all); return; }
+  const ska = e.target.closest('.fxl-skall'); if(ska){ if(ska.disabled) return; if(ska.classList.contains('is-running')){ seqToken++; L.stop(); return; } runSeq($$('#fxlSk40 .fxl-sktile').map(b=> [b.dataset.id, 'A']), ska); return; }
   const sq = e.target.closest('.fxl-seq'); if(sq){ const r = L.get(sq.dataset.id); runSeq(r.variants.map(v=> [r.id, v.key]), sq); }
 });
 async function runSeq(items, btn){
@@ -157,7 +176,7 @@ function playAll(btn){
 }
 $$('[data-speed]').forEach(b=> b.addEventListener('click', ()=>{ L.setSpeed(+b.dataset.speed); $$('[data-speed]').forEach(x=> x.setAttribute('aria-pressed', String(x === b))); }));
 $$('[data-view]').forEach(b=> b.addEventListener('click', ()=>{ const v = b.dataset.view; $$('[data-view]').forEach(x=> x.setAttribute('aria-selected', String(x === b)));
-  $('#fxlListView').hidden = v !== 'list'; $('#fxlVariants').hidden = v !== 'variants'; if(v === 'variants') variantsView(); }));
+  $('#fxlListView').hidden = v !== 'list'; $('#fxlVariants').hidden = v !== 'variants'; $('#fxlSk40').hidden = v !== 'sk40'; if(v === 'variants') variantsView(); if(v === 'sk40' && !$('#fxlSk40').firstChild) sk40View(); }));
 // A speed set elsewhere on the page (the old tabs' slow-motion boxes) shouldn't stick when the catalogue plays.
 document.addEventListener('click', e=>{ if(e.target.closest('nav.toc [data-tab="catalogue"]')) L.setSpeed(L.speed); });
 

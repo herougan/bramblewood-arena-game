@@ -67,6 +67,10 @@ fxbatches += '\n' + open(f'{ROOT}/bramblewood-ui-world.js', encoding='utf-8').re
 _inv = json.load(open(f'{ROOT}/docs/effects-inventory-2026-10-15.json', encoding='utf-8'))
 _INV_KEYS = ['id', 'area', 'name', 'trigger', 'current', 'quality', 'priority', 'themeNotes', 'variantsSuggested', 'future', 'batch', 'status', 'retired', 'added', 'updated', 'inGameHook']  # + status / retired / added / updated (2026-10-17); + inGameHook (2026-10-21: the catalogue's "In game: <where>" badge)
 inventory_js = json.dumps([{k: e.get(k) for k in _INV_KEYS} for e in _inv], ensure_ascii=False, separators=(',', ':'))
+# 2026-12-03 (package HUBFX1): the "Skills on Maps 0-40" view's data (tools/hub/skill_anims.py reads the map lists, fight decks and rewards)
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'hub'))
+import skill_anims
+sk40_js = json.dumps(skill_anims.build(ROOT), ensure_ascii=False, separators=(',', ':'))
 fixtures_js = open(f'{LAB}/fixtures.json', encoding='utf-8').read()  # the game's own markup (capstages.py)
 fxcore = open(f'{LAB}/fxlab-core.js', encoding='utf-8').read()
 fxcatalogue = open(f'{LAB}/fxlab-catalogue.js', encoding='utf-8').read()
@@ -75,7 +79,7 @@ _mdir = f'{LAB}/manifest'
 _scr = lambda s: s.replace('</script', '<\\/script')
 # one <script> per manifest, so a syntax error in one batch's file can't take the others down
 manifests = '\n'.join(f'<script>// ---- manifest/{f} ----\n' + _scr(open(os.path.join(_mdir, f), encoding='utf-8').read()) + '\n</script>' for f in sorted(os.listdir(_mdir)) if f.endswith('.js'))
-inventory_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2 = map(_scr, [inventory_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2])
+inventory_js, sk40_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2 = map(_scr, [inventory_js, sk40_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2])
 C=lambda k,v='plain': cards[k][v]
 page_css = r'''
 /* Effects Lab — the game's own stylesheet above, plus this page's layout. */
@@ -218,6 +222,14 @@ html{overflow-x:hidden;} body{overflow-x:clip !important; overflow-y:visible !im
 .q-retired{background:#6b6f76; color:#fff;} .q-upd{background:#2d7f8f; color:#fff;} .fxl-row.is-retired .fxl-name{text-decoration:line-through; text-decoration-color:rgba(160,60,60,.7);} /* 2026-10-17 */
 .fxl-more{grid-column:1 / -1; font-size:12px; color:var(--ink); background:var(--surface-2); border-radius:8px; padding:6px 9px; display:grid; gap:3px;}
 .fxl-more[hidden]{display:none;} .fxl-more b{color:var(--ink-muted); margin-right:4px;}
+.fxl-skbar{display:flex; align-items:center; gap:10px; margin:0 0 10px;}
+.fxl-skgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:8px;}
+.fxl-sktile{position:relative; text-align:left; display:flex; flex-direction:column; gap:3px; padding:26px 10px 10px; min-height:96px; border-radius:12px; cursor:pointer; background:var(--surface-2); color:var(--ink); border:1px solid var(--surface-border); font:600 12px 'Baloo 2',system-ui,sans-serif;}
+.fxl-sktile b{font-size:14px; line-height:1.15;} .fxl-skname{color:var(--ink-muted); font-size:11px;}
+.fxl-skmap{position:absolute; top:7px; left:10px; font-size:11px; font-weight:800; letter-spacing:.03em; color:var(--ink-muted);}
+.fxl-skplay{position:absolute; top:5px; right:8px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:10px; background:var(--ink); color:var(--bg);}
+.fxl-sktile.is-playing{outline:3px solid var(--accent); background:color-mix(in srgb, var(--accent) 18%, var(--surface-2));}
+.fxl-skgap{display:flex; flex-wrap:wrap; gap:6px; margin:0;} .fxl-skchip{padding:3px 9px; border-radius:999px; border:1px dashed var(--surface-border); font:700 12px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted);} .fxl-skchip i{font-style:normal; font-weight:600; opacity:.75;}
 .fxl-vgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:10px;}
 .fxl-vcard{background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px;}
 .fxl-vcard h3{margin:0; font:800 15px 'Baloo 2',system-ui,sans-serif; display:flex; gap:6px; align-items:center; justify-content:space-between;}
@@ -438,7 +450,7 @@ if(typeof bwArtFail!=='function'){{ window.bwArtFail=function(img){{ img.style.d
 <p class="sec-sub">Every effect moment in the game, built or planned: the {len(_inv)} entries of the effects inventory, grouped by area. Press ▶ A, B or C to play a variant on its stage (cards, board, map, pack, UI or screen). Rows that say “not built yet” are waiting for their batch. The other tabs are the earlier showcase pages.</p>
 <div id="fxlCov" class="fxl-cov"></div>
 <div id="fxlProblems" class="fxl-problems" hidden></div>
-<div class="fxl-views" role="tablist" aria-label="Catalogue view"><button type="button" role="tab" data-view="list" aria-selected="true">All effects <span class="fxl-n">{len(_inv)}</span></button><button type="button" role="tab" data-view="variants" aria-selected="false">Variants to choose <span class="fxl-n">0</span></button></div>
+<div class="fxl-views" role="tablist" aria-label="Catalogue view"><button type="button" role="tab" data-view="list" aria-selected="true">All effects <span class="fxl-n">{len(_inv)}</span></button><button type="button" role="tab" data-view="variants" aria-selected="false">Variants to choose <span class="fxl-n">0</span></button><button type="button" role="tab" data-view="sk40" aria-selected="false">Skills on Maps 0-40</button></div>
 <div class="fxl-layout">
   <div class="fxl-left">
     <div id="fxlListView">
@@ -455,6 +467,7 @@ if(typeof bwArtFail!=='function'){{ window.bwArtFail=function(img){{ img.style.d
       <div id="fxlList"></div>
     </div>
     <div id="fxlVariants" hidden></div>
+    <div id="fxlSk40" hidden></div>
   </div>
   <aside id="fxlDock" class="fxl-dock" aria-label="Stage">
     <div class="fxl-dockbar"><div id="fxlNow" class="fxl-now" aria-live="polite">Press ▶ on any built effect.</div><button type="button" id="fxlDockMin" class="fxl-x" aria-label="Shrink the stage" aria-expanded="true">▾</button><button type="button" id="fxlDockClose" class="fxl-x" aria-label="Close the stage">✕</button></div>
@@ -777,6 +790,7 @@ const MATERIA_KINDS = [{{id:'ember', icon:'🔥', name:'Ember'}}, {{id:'tide', i
 {unitfx}
 {fxbatches}
 window.FXLAB_INVENTORY = {inventory_js};
+window.FXLAB_SK40 = {sk40_js};
 window.FXLAB_FIXTURES = {fixtures_js};
 </script>
 <script>
