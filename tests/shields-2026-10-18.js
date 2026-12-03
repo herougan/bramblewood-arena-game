@@ -99,7 +99,8 @@ ok(sh('me', '20-A-4') === BS(47) && sh('mx', '20-B-4') === BS(99) && sh('m11', '
 
 // --- 4. where it is shown and used
 ok(/players\[2\]\.hq\.shield = sc\.shield; players\[2\]\.hq\.maxShield = sc\.shield; players\[2\]\.hq\.shieldLayers = sc\.layers;/.test(fn('applySkirmishSetup')), 'the fight build puts the Shield on the enemy bramble');
-{ const d = byKey('me', '20-A-4'), w = H.dungeonWaves(d); ok(w[w.length - 1].shield === BS(36) && w[0].shield === Math.round(BS(36) * 0.25), /* BF: Map 21's 32; BF5: halved; LEAD (2026-10-23): 36 with its new leader */ `the dungeon's castles: first ${w[0].shield}, last ${w[w.length - 1].shield}`); }
+// 2026-12-03 (TESTFIX25): ROAD50 phase 2b (the road re-picks: Enemy level, then Shield) set its shieldOverride 36 -> 61; the last wave is its own Shield, the first a quarter
+{ const d = byKey('me', '20-A-4'), w = H.dungeonWaves(d), sh = d.shieldOverride; ok(sh > 0 && w[w.length - 1].shield === BS(sh) && w[0].shield === Math.round(BS(sh) * 0.25), /* BF: Map 21's 32; BF5: halved; LEAD (2026-10-23): 36 with its new leader */ `the dungeon's castles: first ${w[0].shield}, last ${w[w.length - 1].shield} (its Shield ${sh})`); }
 // 2026-11-18 (TESTFIX): a castle with no Shield shows no Armour part (castleLineText); 3-7's castle may carry none since the HP cuts
 { const sc37 = H.skirmishCastle(byKey('mc', '3-7')); ok(H.castleLineText(byKey('mc', '3-7')) === `🏰 ${sc37.hp} HP` + (sc37.shield ? ` · 🔷 ${sc37.shield} Armour` : ''), 'the VS / tooltip line shows the fight\'s Shield (the rule, or the skirmish pass\'s override)'); }
 // 2026-11-03 (release 11-03a): UI16 (owner 22:15 #9: "removing info of hp and shield") took the castle line off the versus card

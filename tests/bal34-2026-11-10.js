@@ -38,7 +38,9 @@ ok(sk('bulwark').scale === 'n' && sk('bulwark').value === 4.67 && sk('bulwark').
 { const t = by('tax-collector-teal'), d = by('magnate-duck');
   // 2026-11-19 (TESTFIX6): LVL10 moved both Hoards to Level 2 and re-fit their Level 1 lines (dated notes)
   const RD = require('./lib/redesign.js');
-  ok(RD.skillsAt10(t).hoard === 1 && RD.skillsAt10(d).hoard === 1, 'Tax-Collector Teal and The Magnate Duck: Hoard 1 (were 0.75 / 0.25)');
+  // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25, "skills not left at 1") raised both Hoards off 1 (Level 2 Hoard 2, more by Level 10); still whole numbers
+  const h1 = c => RD.skillsAt10(c).hoard === 1 || (Number.isInteger(RD.skillsAt10(c).hoard) && RD.skillsAt10(c).hoard > 1 && /2026-12-03 \(SHAPE1 reshape/.test(c.creatorNote || ''));
+  ok(h1(t) && h1(d), `Tax-Collector Teal and The Magnate Duck: Hoard 1 (were 0.75 / 0.25; whole numbers ${RD.skillsAt10(t).hoard} / ${RD.skillsAt10(d).hoard} at Level 10 since SHAPE1)`);
   ok(((t.attack === 1 && t.health === 4) || RD.redesigned(t.id)) && t.cost === 0 && ((d.attack === 2 && d.health === 37) || RD.redesigned(d.id)) && d.cost === 4, 'their stats unchanged (1/4 cost 0, 2/37 cost 4)');
   [t, d].forEach(c => { const b = T.budget(c, {}); ok(b.ok && b.x1 / b.N <= 1, `${c.name}: in budget (${(100 * b.x1 / b.N).toFixed(1)}% of N)`); }); }
 

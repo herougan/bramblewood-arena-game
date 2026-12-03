@@ -67,8 +67,11 @@ dg.floors.forEach(f=> ok(Object.keys(f.deck).every(id=> defs[id]), `floor ${f.ke
   for(let k = 0; k < dg.floors.length; k++){ // + DUNGEON1: five parts; a won part goes on to the next on the same table, so a floor's fight ends at that
     const T = C.createTable({makeSimEngine: H.Engine.makeSimEngine, defs, seed: 50 + k, typeId: 'hollow', floorIdx: k, seats: [{deck: {'cave-cricket': 8, 'quarry-mole': 6, 'baby-bat': 6}, castleHp: 15}, {cpu: true}], recordEvents: false});
     let r = {}; for(let i = 0; i < 30 && !r.over && T.floorIdx === k; i++){ C.cpuActs(T, 0); C.cpuActs(T, 1); r = C.headlessRound(T); }
-    res[k] = (T.floorIdx > k ? 'won' : T.over) + ':' + (T.floorIdx > k ? 'castle' : T.reason) + '@' + T.round;
-    ok((!!T.over || T.floorIdx > k) && T.round <= 20, `floor ${k + 1}: the fight ends within the 20-turn clock (${res[k]})`);
+    // 2026-12-03 (TESTFIX25): SHAPE1 / BUFF1's cards (owner 12-03) made floor 2 last its full 20 rounds; a won part has already started the next
+    // part's round, so a won floor's round is its part record's (the round its bramble fell in), not T.round
+    const endRound = T.floorIdx > k ? ((T.partLog || []).find(x=> x.idx === k) || {round: T.round}).round : T.round;
+    res[k] = (T.floorIdx > k ? 'won' : T.over) + ':' + (T.floorIdx > k ? 'castle' : T.reason) + '@' + endRound;
+    ok((!!T.over || T.floorIdx > k) && endRound <= 20, `floor ${k + 1}: the fight ends within the 20-turn clock (${res[k]})`);
   }
   console.log('  floors headless:', JSON.stringify(res));
 }

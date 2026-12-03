@@ -39,7 +39,8 @@ function put(e, P, pid, id, slot){ const pl = P[pid]; e.debugSpawnCard(P, so, pi
 
 // ---- 1. context pips ----------------------------------------------------------------------------------------------------------------
 ok(/var BADGE_CYCLE_TICK = 0;/.test(app) && /BADGE_CYCLE_TICK\+\+;[^\n]*\}, 3000\);/.test(app) && !/is-shown', i === k\)\); \}\); \}, 2000\);/.test(app), '#1 one shared tick, every 3 s (was 2 s)');
-ok(/const shown = BADGE_CYCLE_TICK % pages\.length;/.test(app) && /for\(let j = 0; j < maxSlots; j\+\+\) slots\.push\(`<span class="abadge badge-cycle"/.test(app), '#1 every slot is a cycling slot showing the shared page');
+// 2026-12-03 (TESTFIX25): UI1203 (12-03, centred card pills) marks a slot empty on a short page is-gone, so the pips left stay centred
+ok(/const shown = BADGE_CYCLE_TICK % pages\.length;/.test(app) && /for\(let j = 0; j < maxSlots; j\+\+\) slots\.push\(`<span class="abadge badge-cycle(\$\{pages\[shown\]\[j\] == null \? ' is-gone' : ''\})?"/.test(app), '#1 every slot is a cycling slot showing the shared page');
 { // the strip itself, evaluated: 7 pips on a 3-slot board card -> 3 slots, each with 3 pages; the page follows the tick
   const a = app.indexOf('\nfunction abilityBadges('), b = app.indexOf('\n// Badge cycling ticker', a);
   ok(a > 0 && b > a, '#1 abilityBadges is found');

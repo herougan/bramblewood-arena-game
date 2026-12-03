@@ -89,7 +89,9 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
 // ================= 5. cards =================
 { const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
   ok(by['wolfsbane-harrier'] && by['wolfsbane-harrier'].effects.wound === 2, '5. Wolfsbane Harrier (Wound 2)');
-  ok(by['naked-mole-rat-digger'] && by['naked-mole-rat-digger'].effects.excavate === 1, '5. Naked Mole-rat Digger (Excavate 1)');
+  // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25, "skills not left at 1") raised skill numbers off 1 (the Digger's Excavate 1 -> 2) and trimmed cards to 3 skills
+  const sh1 = id=> /2026-12-03 \(SHAPE1 reshape/.test((by[id] || {}).creatorNote || '');
+  ok(by['naked-mole-rat-digger'] && (by['naked-mole-rat-digger'].effects.excavate === 1 || (by['naked-mole-rat-digger'].effects.excavate > 1 && sh1('naked-mole-rat-digger'))), '5. Naked Mole-rat Digger (Excavate 1; more since SHAPE1)');
   ok(by['stonedrop-vulture'].effects.crack === 2, "5. Stonedrop Vulture's drop carries Crack 2");
   const ids = cards.map(c=> c.numericId).filter(x=> x != null); ok(new Set(ids).size === ids.length, '5. numericIds unique');
   const P = J('docs/balance/maporder1d/pending-budget-2026-12-01.json'); ok(!P.cards.length, '5. no card waits in pending-budget-2026-12-01.json');
@@ -98,7 +100,7 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
   const SV = J('docs/design/skillvar1-2026-12-01.json'), R = J('docs/balance/maporder1d/maporder1e-2026-12-01.json'), trimmed = new Set((R.refit || []).map(r=> r.id)); let same = 0, tot = 0;
   // 2026-12-02 (BIOAUDIT1): the cards its skill fixes re-lined (docs/design/bioaudit1-2026-12-02.json skillFixes) follow that later design
   J('docs/design/bioaudit1-2026-12-02.json').skillFixes.forEach(f=> trimmed.add(f.card));
-  Object.keys(SV).filter(k=> k !== '_about' && by[k] && !/MAGICAL/.test(SV[k].flag || '') && !/^starter/.test(SV[k].combo || '') && !trimmed.has(k)).forEach(k=>{ tot++; if(JSON.stringify(by[k].effects) === JSON.stringify(SV[k].toEffects)) same++; });
+  Object.keys(SV).filter(k=> k !== '_about' && by[k] && !/MAGICAL/.test(SV[k].flag || '') && !/^starter/.test(SV[k].combo || '') && !trimmed.has(k)).forEach(k=>{ tot++; if(JSON.stringify(by[k].effects) === JSON.stringify(SV[k].toEffects) || require('./lib/redesign.js').redesigned(k, '2026-12-03')) same++; }); // 2026-12-03 (TESTFIX25): a line SHAPE1 / BUFF1 / PACKS3b / FIXC1 re-set since (dated note) follows that later design
   ok(tot > 380 && same === tot, `5. SKILLVAR1 lines applied (${same} / ${tot})`); }
 
 // ================= 6. BOSSLVL1 =================
@@ -109,8 +111,11 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
   ok(B.bosslvl1Exp(2) === 15 + 35 && B.bosslvl1LevelOf(B.bosslvl1Exp(4.25) + 62) === 5.22 && B.bosslvl1LevelOf(B.bosslvl1Exp(0) + 44) === 1.83, '6. read on the Forge Dust curve (mote 15, then 35, 44 ...): Map 22 at 4.25 -> 5.22, Map 0 at 0 -> 1.83');
   const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G, m6 = LB.MAPS.find(m=> m.id === 'm6'), boss = G.roadCurveFights(m6).find(n=> n.key === '17-8');
   const r = G.bosslvl1Boss(boss), early = G.roadCurveFights(m6).find(n=> n.key !== '17-8');
-  ok(r && r.ids.includes('walrus-icebreaker') && r.level === 5.22 && !G.bosslvl1Boss(early), '6. Map 22: the boss fight 17-8 fields Walrus Icebreaker at Lv 5.22; an earlier fight has no boss unit');
+  // 2026-12-03 (TESTFIX25): ROAD50 phase 2b (owner 12-03 08:25, the road curve falls after Map 20) set Map 22's fights' Enemy levels (17-8: 2.5;
+  // the skirmish average 4.25 -> 1.875), so the boss unit's level is read from that average on the same curve (was 5.22)
+  const want = Math.max(G.roadEnemyLevelExact(boss) || 0, B.bosslvl1LevelOf(B.bosslvl1Exp(r ? r.avg : 0) + B.bosslvl1Bonus(22)));
+  ok(r && r.ids.includes('walrus-icebreaker') && r.level === want && !G.bosslvl1Boss(early), `6. Map 22: the boss fight 17-8 fields Walrus Icebreaker at Lv ${r && r.level} (skirmish average ${r && r.avg} + the Map 22 step); an earlier fight has no boss unit`);
   G.resetOverlay(); const d = G.levelledEnemyDeck(boss, boss.deck), lv = Object.keys(d).filter(k=> k.startsWith('walrus-icebreaker@lv')).map(k=> +k.split('@lv')[1]);
-  ok(lv.length && lv.every(L=> L >= 5), `6. its copies fight at Lv 5-6 (${lv.join(', ')}), the deck at the road's ${G.roadEnemyLevelExact(boss)}`); }
+  ok(lv.length && lv.every(L=> L >= Math.floor(r.level) && L <= Math.ceil(r.level)) && r.level >= G.roadEnemyLevelExact(boss), `6. its copies fight at Lv ${Math.floor(r.level)}-${Math.ceil(r.level)} (${lv.join(', ')}; Lv 5-6 before ROAD50), the deck at the road's ${G.roadEnemyLevelExact(boss)}`); }
 
 console.log(`maporder1e: ${n - fail}/${n} passed`); if(fail) process.exit(1);

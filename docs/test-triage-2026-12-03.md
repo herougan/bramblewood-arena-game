@@ -137,3 +137,62 @@ Most failures come from the 2026-11-30 to 12-02 redesigns: MAPORDER1 (Maps 0-50 
 | unit-themes | unit-themes.json stale; mjd, tw, muc have no biome; new cards missing | MAPORDER1-B promoted maps; NEWCARDS3/4, FACTION2 | C | generated data: tools/unit_themes.js needs the maps' biomes |
 | ux6 | browser part: TypeError in debugSpawnCard | as ts-status-chips | A | as ts-status-chips |
 | winrate-panel | Maps 15-18 / 23 report decks; road curve targets; boss band | the road report predates SKDESIGN1 / ROAD1202 | B | road report regenerated with the rebalance |
+
+## New on 2026-12-03 (TESTFIX25)
+
+Source: the GitHub run on today's release 0e4b6eb18, 90 failing names; 38 are new since 12-02 (`ci-new-1203.txt`). Each was run alone on batch HEAD d8c9f5b31 (branch pkg-testfix25), the cause found with `git log -S` and, where it helped, a run on e27313d9f (the base before today's SHAPE1 / BUFF1 / ROAD50 phase 2b / FIELD4 / PACKS3b-d / VFX6 / UIFIX3-4) in a temporary worktree. The engine and the co-op module are unchanged since e27313d9f, and ENG1202's coin was already in it, so no new failure traces to the coin; every moved outcome below comes from card data (SHAPE1 / BUFF1) or road data (ROAD50).
+
+**Counts** (38): A 28, B 4, C 4, none 2 (fx14 and ui1203-pills pass on HEAD alone: ui1203 was fixed by UIFIX4 after 0e4b6eb18, fx14's CI failure was the 8-shard load). One helper added: `tests/lib/redesign.js` `shapedTo(card)` accepts the Level 1 stats a card's last 2026-12-03 dated line names (SHAPE1 reshape, BUDGET3b, BUFF1, BUFF1b: "A/H -> A'/H'"). Skill numbers SHAPE1 raised off 1 are accepted only on cards carrying its dated line; a skill it trimmed only where the line says "trimmed <skill>".
+
+**After the fixes** (`node tests/run.js --only` the 38, -j 2, on the pkg-testfix25 tree): 28 passed, 9 failed, 1 cached (ui1203-pills, passed before on identical inputs). The 9: the 4 class B and 4 class C below, and fx14 (a bolt timing under the two-at-a-time load; passes alone, `-j 1`, 87 s). Smoke: 7 cached.
+
+### C: bugs and broken rules (new; not fixed here)
+1. **🛷 is missing from the emoji atlas**: the Frost Peddler's shop spot (arena_app.js:20646, PACKS3b) uses 🛷, which is not in `tools/emoji/used.json` nor the fluent / twemoji / noto sets, so the emoji styles have no sprite for it; rescan, then `build_sets.py` + `build_atlas.py` (emoji-atlas).
+2. **Two Effects Lab entries without an inventory row**: PACKS3b's spot looks shop4 / shop5 (bramblewood-fx-e.js:1085) register `map-spot-shop4` / `map-spot-shop5` (tools/effects-lab/manifest/e.js:147 skips only shop2 / shop3), and docs/effects-inventory-2026-10-15.json has no row for either; FX7's rule (lab-errors).
+3. **The map focus table names skills no card of the map carries**: MAP_FOCUS_SKILLS (arena_app.js:10997) row 12 Carnage (SHAPE1 trimmed it off Carrion Fly Swarm), row 33 Ambush (SHAPE1 trimmed it off Star-nosed Mole), row 13 Weaken (FIXC1 fused it into lasting Daunt on Electric Ray and Cuttlefish Illusionist); BIOAUDIT1's rule, and the Map cards window shows them as the map's focus skills (uifin 6).
+4. **The card-level-design skill names a file that does not exist**: .claude/skills/card-level-design/SKILL.md:29 names `docs/balance/buff1/fill-2026-12-03.json`, the fill tool's default output, which no run has written (LVLFILL1); TOOLS1's rule (tools1 5).
+
+### B notes
+- SHAPE1 / BUFF1's measure (tools/budget3/lib_2026_12_03.js:31) reads a Level 0 card's "start" row at N(1) with its Level 1 skills, not at N(0); so Silver Minnow's 2/5 (SHAPE1) passed there but is 3A + H 11 > N(0) 10.68 by TUT2's Level 0 check. Ten Level 0 cards read over N(0) this way on HEAD (eight on e27313d9f).
+
+### Every new test
+| Test | Failing checks (short) | Cause | Class | Note / action |
+|---|---|---|---|---|
+| bal15 | Royal Guard stays 3/6 (3/15) | SHAPE1: 3/15 -> 4/12 | A | re-point (shapedTo) |
+| bal28 | a Canopy fight with High Canopy and Rain; 14-A-5's canopy rules | FIELD4 (owner 12-03 15:18): Undergrowth in High Canopy's place | A | re-point to Undergrowth |
+| bal34 | the Teal and the Magnate Duck: Hoard 1 | SHAPE1 raised both Hoards off 1 (3 / 4 at Level 10) | A | re-point: whole numbers, SHAPE1 line |
+| bl | 10. Pond Algae fits the budget (> 85% of N) | BUFF1: 1/4 -> 1/5 reads 84.7% on the old retune tool (BUFF1: "as far as its caps allow") | B | next balance pass |
+| chest1 | CHANGELOG (top) | today's entries pushed CHEST1's past the first 4,000 characters | A | re-point: its own 12-02 heading |
+| coop-dungeon | floor 2 ends within the 20-turn clock (won@21) | SHAPE1 / BUFF1 cards: floor 2 is won in round 20 (was 13); a won part has started the next part's round | A | reads the part record's round; the 20-round bound kept |
+| dec1 | ENG19-2 Royal Guard 3/6; ENG19-3 Giant Clam 5/4 | SHAPE1 (4/12; 3/9), BUFF1 (Clam 3/11) | A | re-point (shapedTo); in band still checked |
+| emoji-atlas | 🛷 not in used.json and the three sets | PACKS3b's Frost Peddler icon | C | C list 1 |
+| en2 | Ironclaw Fiddler Intimidate 1 | SHAPE1: Intimidate 2 | A | re-point |
+| eng11 | Buzzed Chipmunk 3/13 | SHAPE1: 4/10 | A | re-point |
+| eng12 | L11 Owl Nightwatch 1/3; Great Horned Owl's line | BUFF1: 1/4; SHAPE1 / BUFF1: 4/13 | A | re-point; caps still checked |
+| eng26 | #1 every slot a cycling slot (regex) | UI1203: a short page's empty slot is-gone | A | regex re-point |
+| eng32 | the Harbor Seal 2/13 | SHAPE1: 3/10 | A | re-point |
+| eng36 | Hoard 1; base stats | SHAPE1 (Hoards off 1; Magnate Duck 9/27) | A | re-point |
+| eng40 | the Hoard cards keep values and stats | as eng36 | A | re-point |
+| eq2 | Barnacle Bulwark Armor 1 | SHAPE1: Armor 2 | A | re-point |
+| faction2 | 1. Level 1 stats as the design (68 cards) | SHAPE1 reshaped every faction card (BUFF1 / BUFF1b some) | A | stats by the dated line; cost, Wait, rarity still the design's |
+| fin2 | c. Armadillo Guard 2/8 | BUFF1: 2/9 | A | re-point |
+| fx14 | none on HEAD (88 s alone) | - | - | CI load |
+| keywords-14c | Wave on the Fathom Leviathan | SHAPE1 trimmed its Level 3 Wave (SKCAP2-1 a) | A | re-point; Wave on 3+ sea cards kept |
+| keywords-14f | Arc Bat Electricity 1; Ironback Gorilla Intimidate 1 | SHAPE1: Electricity 2, Intimidate 2 | A | re-point |
+| keywords-16a | the Sheep 1/6 | SHAPE1: 1/5 | A | re-point |
+| lab-errors | registration: map-spot-shop4 (+1) not an inventory id | PACKS3b's shop4 / shop5 spot looks | C | C list 2 |
+| lvl10 | 2. levels 2-10 inside both caps: Bramblewood Macaque L3-L10, Badger Berserker L7 | BUFF1 (Macaque 3/8 -> 3/11), SHAPE1 (Berserker's level table) | B | next balance pass (passes on e27313d9f) |
+| maporder1e | Digger Excavate 1; SKILLVAR1 lines (268 / 394); Map 22 boss at Lv 5.22; copies Lv 5-6 | SHAPE1 lines (126 cards; FIXC1 / PACKS3b a few); ROAD50 phase 2b set Map 22's levels (17-8 2.5, skirmish average 4.25 -> 1.875) | A | re-point: dated lines; the boss level read from the average on BOSSLVL1's curve (3.26), copies at its two steps |
+| prayer | 6. Cathedral Eagle, Shrine High Priest 2/9 | SHAPE1: 2/8 | A | re-point |
+| rv | 2b. 21-6 has quietContemplation (regex) | ROAD50 writes enemyLevel between key and kind | A | regex re-point |
+| shields | the dungeon's castles: first 8, last 31 (pinned to Shield 36) | ROAD50: 20-A-4 shieldOverride 36 -> 61 | A | last wave = its own Shield, first a quarter |
+| skill-worth | the plan's Armor at 1 | SHAPE1 made Armor 2 the commonest on live cards | A | re-point to the commonest |
+| skills3b | 4. the Dogfighter carriers | SHAPE1 trimmed the Owl Fletcher's | A | re-point; other carriers pinned |
+| tools1 | 5. card-level-design names a missing file | LVLFILL1's SKILL.md | C | C list 4 |
+| trench | left / right overwhelmed too often (50% / 67%) | SHAPE1 / BUFF1 cards (17% / 27% on e27313d9f; raid engine unchanged) | B | raid re-tune (benched trench) |
+| tut2 | 1. silver-minnow Level 0 2/5 within budget | SHAPE1: 2/3 -> 2/5 | B | B note above |
+| ui1203-pills | none on HEAD (86 s alone) | UIFIX4 after 0e4b6eb18 | - | - |
+| ui2 | R3 Ambush: no death | SHAPE1: Cottontail 3/1 -> 2/4 outlives the Tunnel Ant's Ambush 2 | A | the Bramblewood Lynx (Ambush 5) ambushes; order play, Ambush, strike, death kept |
+| ui27 | #16 heading, B line, skill points (Otter Centurion) | SHAPE1's Armor 2 makes it the card picked; its Level 1 Boomerang is priced by the box since ENG52 (budgetDef) | A | the check prices the same budgetDef draft |
+| uifin | 6. MAP_FOCUS_SKILLS rows 12, 13, 33 | SHAPE1 trims, FIXC1's fuse | C | C list 3 |
+| ux8 | Worker Ant stats unchanged (1/6) | BUDGET3b (owner 07:41): 1/4 | A | re-point |

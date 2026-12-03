@@ -176,7 +176,8 @@ const quiet = (ev, what)=> ev.filter(x=> x.type === 'quiet' && (!what || x.what 
 
 // ---- 2b. Map 21's boss fight carries it; the texts
 const app = R('arena_app.js'), TXT = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
-ok(/\{ key:"21-6", kind:"boss", name:"The Cathedral Eagle"[^\n]*rules:\{"quietContemplation":true\}/.test(app), '2b. 21-6 (the Cathedral Eagle) has rules.quietContemplation');
+// 2026-12-03 (TESTFIX25): ROAD50 phase 2b (road re-picks) writes enemyLevel between key and kind
+ok(/\{ key:"21-6", (enemyLevel:\d+, )?kind:"boss", name:"The Cathedral Eagle"[^\n]*rules:\{"quietContemplation":true\}/.test(app), '2b. 21-6 (the Cathedral Eagle) has rules.quietContemplation');
 ok(/\n  quietContemplation:\s*\{icon:'🧘', name:TX\('ui\.fx-name-quiet-contemplation'\), editor:'quietcontemplation'/.test(app), '2b. FIELD2 has Quiet Contemplation (Environment card, Edit skirmish, Map Codex)');
 ok(/\['quietContemplation', \{quietContemplation:true\}/.test(app), '2b. the Effects library stages it');
 const words = s=> String(s).replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length;

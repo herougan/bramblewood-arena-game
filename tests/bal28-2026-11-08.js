@@ -64,10 +64,11 @@ const CB = J('canonical/characters.json').find(c => c.id === 'canopy-bower');
 ok(CB && CB.health === 26 && JSON.stringify(CB.effects) === JSON.stringify({ habitatBonus: { kin: ['Rainforest', 'Savanna'], atk: 1, hp: 2 } }), 'the Canopy Bower unchanged (CONTENT18-3 is the owner\'s)');
 // 2026-12-01 (FIELD3): 14-A-1, 14-A-2, 14-A-3, 14-A-4 -> 14-A-5 (the only Canopy fight with High Canopy and Rain both under canonical/map-fields.json)
 const F3 = J('canonical/map-fields.json').maps.my.fights;
-const canopyRain = canopy.nodes.filter(n => n.deck && F3[n.key] && F3[n.key].fields.includes('canopy') && F3[n.key].fields.includes('rain'));
-ok(canopyRain.length >= 1, 'a Canopy fight still carries High Canopy and Rain (FIELD3): ' + canopyRain.map(n => n.key).join(', '));
+// 2026-12-03 (TESTFIX25): FIELD4 (owner 12-03 15:18: no field before its skill premieres) put Undergrowth in High Canopy's place on the Canopy
+const canopyRain = canopy.nodes.filter(n => n.deck && F3[n.key] && (F3[n.key].fields.includes('canopy') || F3[n.key].fields.includes('undergrowth')) && F3[n.key].fields.includes('rain'));
+ok(canopyRain.length >= 1, 'a Canopy fight still carries High Canopy (Undergrowth since FIELD4) and Rain (FIELD3): ' + canopyRain.map(n => n.key).join(', '));
 canopyRain.forEach(n => { G.NODE_MAP_HINT.set(n, 'my'); const r = G.fightRules('my', n);
-  ok(r.canopy === true && r.field === 'rain' && (!r.terrain || r.terrain.name === 'Old Woods'), n.key + ': canopy fields kept (High Canopy, Spring Rain, Old Woods)'); });
+  ok((r.canopy === true || (r.undergrowth === true && F3[n.key].fields.includes('undergrowth'))) && r.field === 'rain' && (!r.terrain || r.terrain.name === 'Old Woods'), n.key + ': canopy fields kept (High Canopy, Undergrowth since FIELD4, Spring Rain, Old Woods)'); });
 ok(!/BAL28/.test(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8')), 'cards.json carries no BAL28 edit');
 ok(![...lines.entries()].some(([code, l]) => /^5-/.test(code) && /BAL28/.test(l)), 'no Gatorback Swamp fight carries a BAL28 edit');
 // ---- 4. files and decisions ----

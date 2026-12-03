@@ -72,7 +72,8 @@ let huid = 90000; const give = (P, pid, defId)=>{ const uid = huid++; P[pid].han
   const pf = by('puffin-diver'), hs = by('harbor-seal');
   // 2026-11-18 (TESTFIX): FOLD6 made Puffin Diver a 2/8 Tide 2 pouncer (no Dive); its old line is the scene's x-puffin
   // 2026-11-25 (TESTFIX11): CARDVET1c took Dive off the Harbor Seal (2/13 Tide + Evasive), so no card carries Dive; both lines live on as scene cards
-  ok((redesigned('puffin-diver') || (pf.effects.dive === 2 && pf.attack === 2 && pf.health === 5)) && !hs.effects.dive && hs.attack === 2 && hs.health === 13, 'the two Dive cards: their Dive 2 lines are the scene cards x-puffin / x-seal');
+  // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped the Harbor Seal 2/13 -> 3/10, still no Dive
+  ok((redesigned('puffin-diver') || (pf.effects.dive === 2 && pf.attack === 2 && pf.health === 5)) && !hs.effects.dive && ((hs.attack === 2 && hs.health === 13) || require('./lib/redesign.js').shapedTo(hs)), 'the two Dive cards: their Dive 2 lines are the scene cards x-puffin / x-seal');
   const {e, P} = mk(); const S = put(e, P, 1, pf.effects.dive ? 'puffin-diver' : 'x-puffin', 0); put(e, P, 2, 'x-wall', 0); const r = [...round(e, P), ...round(e, P)].find(x=> x.type === 'diveRise'); // Wait 1: it rises in round 2
   ok(r && r.mode === 'fly' && r.n === 2, 'Puffin Diver (Flying + Tide): aloft, + 2'); void S;
   const g = mk(); put(g.e, g.P, 1, hs.effects.dive ? 'harbor-seal' : 'x-seal', 0); put(g.e, g.P, 2, 'x-wall', 0); const r2 = [...round(g.e, g.P), ...round(g.e, g.P)].find(x=> x.type === 'diveRise');
