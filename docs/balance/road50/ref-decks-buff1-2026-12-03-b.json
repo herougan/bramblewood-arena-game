@@ -1,0 +1,529 @@
+{
+ "road": {
+  "32": {
+   "pool": 462,
+   "score": 61.7,
+   "cards": [
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "otter-flag-bearer",
+     "name": "Otter Flag Bearer",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "frostmoon-howler",
+     "name": "Frostmoon Howler",
+     "n": 1
+    }
+   ],
+   "level": 6.06,
+   "generated": "2026-12-03"
+  },
+  "33": {
+   "pool": 469,
+   "score": 38.5,
+   "cards": [
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus Icebreaker",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 2
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    }
+   ],
+   "level": 6.24,
+   "generated": "2026-12-03"
+  },
+  "34": {
+   "pool": 472,
+   "score": 60.4,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "talon-archer",
+     "name": "Talon Archer",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    }
+   ],
+   "level": 6.42,
+   "generated": "2026-12-03"
+  },
+  "36": {
+   "pool": 474,
+   "score": 20.8,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "talon-archer",
+     "name": "Talon Archer",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish Spearman",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    }
+   ],
+   "level": 6.78,
+   "generated": "2026-12-03"
+  },
+  "41": {
+   "pool": 488,
+   "score": 46.9,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 1
+    }
+   ],
+   "level": 7.68,
+   "generated": "2026-12-03"
+  },
+  "42": {
+   "pool": 488,
+   "score": 24,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 1
+    },
+    {
+     "id": "battlement-heron",
+     "name": "Battlement Heron",
+     "n": 1
+    },
+    {
+     "id": "magma-salamander",
+     "name": "Marine Iguana",
+     "n": 1
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "n": 1
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
+     "n": 1
+    }
+   ],
+   "level": 7.86,
+   "generated": "2026-12-03"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=walk --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "walk: the cards at least 6 of 10 BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..10) hold arriving at the map, up to the middle player's copies"
+}
