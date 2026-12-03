@@ -9,6 +9,8 @@ const MAXMAP = +opt('maxmap', 50), rows = {};
 for(const t of tags) fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'balance', `skirmish-pass-${t}.jsonl`), 'utf8').split('\n').filter(Boolean).forEach(l=>{ const r = JSON.parse(l); rows[r.map + ':' + r.key] = r; });
 const list = Object.values(rows).filter(r=> r.curve && !r.endless && r.mapNo <= MAXMAP), gap = r=> r.win - r.target;
 const inBand = list.filter(r=> r.green === 'green').length, w10 = list.filter(r=> Math.abs(gap(r)) <= 10).length, b20 = list.filter(r=> Math.abs(gap(r)) > 20).length;
+if(MAXMAP > 20){ const l20 = list.filter(r=> r.mapNo <= 20), p = n=> Math.round(n / Math.max(1, l20.length) * 100), a = l20.filter(r=> r.green === 'green').length, b = l20.filter(r=> Math.abs(gap(r)) <= 10).length, c = l20.filter(r=> Math.abs(gap(r)) > 20).length;
+  console.log(`${l20.length} road-curve fights (Maps 0-20): in band ${a} (${p(a)}%), within 10 ${b} (${p(b)}%), beyond 20 ${c} (${p(c)}%)`); } // 2026-12-03: both lines in the round report
 const byMap = {}; list.forEach(r=> (byMap[r.map] = byMap[r.map] || []).push(r));
 const worst = Object.entries(byMap).map(([m, rs])=> ({m, no: rs[0].mapNo, name: rs[0].mapName, gap: rs.reduce((t, r)=> t + gap(r), 0) / rs.length, abs: rs.reduce((t, r)=> t + Math.abs(gap(r)), 0) / rs.length})).sort((a, b)=> b.abs - a.abs);
 const pct = n=> Math.round(n / Math.max(1, list.length) * 100);

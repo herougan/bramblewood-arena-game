@@ -385,6 +385,7 @@ const SHIELD_CAP = +opt('shieldcap', 0); // --shieldcap=K: an easy fight's Shiel
 // and a lower Health goes no further than --hpfloor (a share of the bramble's own Health, 0.6)
 const WIDE = argv.includes('--wide'); // 2026-10-19 (BF3): a wider deck search for the fights still off the curve (round 3)
 const DECKS_ONLY = argv.includes('--decks-only'); // 2026-10-19 (BF3): deck moves only (the enemy's level is the owner's schedule)
+let SK1m = null; const SK1 = ()=> SK1m || (SK1m = require('./road50/skir1_rules.js')); // 2026-12-03 (ROAD50): skir1's deck rules checked before a curve move is taken
 const LEVELS = argv.includes('--levels'); // 2026-12-03 (ROAD50): the Enemy level first, then the Shield, then the deck (curveTune)
 const RULE_START = argv.includes('--rule'), SHIELD_X = +opt('shieldx', 0), HP_FLOOR = +opt('hpfloor', 0);
 const stripRule = n=>{ const c = Object.assign({}, n); delete c.shieldOverride; delete c.hqHp; return c; };
@@ -416,6 +417,7 @@ function curveTune(f, band, steps){
         if(f.n.rules && f.n.rules.boon && E.selfishBoonCount && !E.selfishBoonCount(CARD_DEFS_BASELINE, nd, f.n.rules.boon).on) continue; // BAL3: a challenge deck keeps its selfish boon on (DF3)
         if(Object.entries(nd).some(([id, k])=> k > G.maxCopiesForRarity(CARD_DEFS_BASELINE[id].rarity))) continue; // the copy ladder (BAL2)
         if(STRICT && k14Count(f, nd) > k14Count(f, node.deck)) continue; // BAL10 --strict: BAL7's K14 rule may not get worse
+        if(!SK1().ok(f.map, f.key, nd, node.deck)) continue; // 2026-12-03 (ROAD50): no new break of tests/skir1's deck rules (tools/road50/skir1_rules.js)
         const nn = Object.assign({}, node, {deck: nd}), r = T(nn, mv);
         if(!best || P(r, easy) < P(best.r, easy)) best = {mv, nn, r};
         if(good(best.r.win)) break;

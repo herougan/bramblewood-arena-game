@@ -826,37 +826,37 @@
   },
   "25": {
    "pool": 395,
-   "score": 50,
+   "score": 63.4,
    "cards": [
     {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
      "n": 2
     },
     {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 4
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
      "n": 1
     },
     {
-     "id": "nautiloid",
-     "name": "Nautiloid",
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
      "n": 3
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 1
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
     },
     {
      "id": "hoopoe-herald",
@@ -864,640 +864,48 @@
      "n": 1
     },
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
     },
     {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat Cloud",
-     "n": 3
-    },
-    {
-     "id": "talon-archer",
-     "name": "Talon Archer",
-     "n": 1
-    },
-    {
-     "id": "siege-rhino",
-     "name": "Siege Rhino",
+     "id": "nautiloid",
+     "name": "Nautiloid",
      "n": 2
     },
     {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
+     "id": "otter-flag-bearer",
+     "name": "Otter Flag Bearer",
      "n": 1
     }
    ],
    "level": 4.8,
    "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
   },
   "26": {
    "pool": 400,
-   "score": 91.7,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "glasswing-butterfly",
-     "name": "Glasswing Butterfly",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "hoopoe-herald",
-     "name": "Hoopoe Herald",
-     "n": 1
-    }
-   ],
-   "level": 4.98,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
-  },
-  "27": {
-   "pool": 405,
-   "score": 52.8,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "glasswing-butterfly",
-     "name": "Glasswing Butterfly",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "hoopoe-herald",
-     "name": "Hoopoe Herald",
-     "n": 1
-    }
-   ],
-   "level": 5.16,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
-  },
-  "28": {
-   "pool": 417,
-   "score": 56.3,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "glasswing-butterfly",
-     "name": "Glasswing Butterfly",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 1
-    }
-   ],
-   "level": 5.34,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
-  },
-  "29": {
-   "pool": 426,
-   "score": 79.8,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
-     "n": 1
-    },
-    {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
-     "n": 1
-    }
-   ],
-   "level": 5.52,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
-  },
-  "30": {
-   "pool": 437,
-   "score": 52.5,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
-     "n": 1
-    },
-    {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
-     "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
-     "n": 1
-    }
-   ],
-   "level": 5.7,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
-  },
-  "31": {
-   "pool": 443,
-   "score": 92.9,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
-     "n": 2
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
-     "n": 1
-    },
-    {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
-     "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
-     "n": 1
-    }
-   ],
-   "level": 5.88,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-a.json"
-  },
-  "32": {
-   "pool": 462,
-   "score": 45,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 2
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
-     "n": 1
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 2
-    },
-    {
-     "id": "fire-hawk",
-     "name": "Fire Hawk",
-     "n": 3
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 3
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 3
-    },
-    {
-     "id": "badger-berserker",
-     "name": "Badger Berserker",
-     "n": 1
-    }
-   ],
-   "level": 6.06,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-b.json"
-  },
-  "33": {
-   "pool": 469,
-   "score": 7.3,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 2
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
-     "n": 1
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "fire-hawk",
-     "name": "Fire Hawk",
-     "n": 3
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 3
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 3
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat Cloud",
-     "n": 1
-    },
-    {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 1
-    },
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "n": 1
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    }
-   ],
-   "level": 6.24,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-b.json"
-  },
-  "34": {
-   "pool": 472,
    "score": 52.1,
    "cards": [
     {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
      "n": 2
     },
     {
-     "id": "raven-scout",
-     "name": "Raven Scout",
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
      "n": 1
     },
     {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
+     "id": "ur-elk",
+     "name": "Ür-Elk",
      "n": 1
     },
     {
-     "id": "fire-hawk",
-     "name": "Fire Hawk",
-     "n": 3
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
     },
     {
      "id": "bramblewood-macaque",
@@ -1505,250 +913,13 @@
      "n": 3
     },
     {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 3
-    },
-    {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 1
-    },
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "n": 1
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    },
-    {
-     "id": "ossuary-lammergeier",
-     "name": "Ossuary Lammergeier",
-     "n": 1
-    },
-    {
-     "id": "stag-beetle",
-     "name": "Stag Beetle",
-     "n": 2
-    }
-   ],
-   "level": 6.42,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-b.json"
-  },
-  "36": {
-   "pool": 474,
-   "score": 27.1,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
-     "n": 1
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "fire-hawk",
-     "name": "Fire Hawk",
-     "n": 3
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "n": 1
-    },
-    {
-     "id": "ossuary-lammergeier",
-     "name": "Ossuary Lammergeier",
-     "n": 1
-    },
-    {
-     "id": "stag-beetle",
-     "name": "Stag Beetle",
-     "n": 2
-    },
-    {
-     "id": "hoopoe-herald",
-     "name": "Hoopoe Herald",
-     "n": 1
-    },
-    {
-     "id": "badger-berserker",
-     "name": "Badger Berserker",
-     "n": 1
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 2
-    },
-    {
      "id": "clap-net-trapper",
      "name": "Clap-net Trapper",
-     "n": 3
+     "n": 4
     },
     {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 1
-    }
-   ],
-   "level": 6.78,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-b.json"
-  },
-  "41": {
-   "pool": 488,
-   "score": 86.5,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "fire-hawk",
-     "name": "Fire Hawk",
-     "n": 3
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "n": 1
-    },
-    {
-     "id": "stag-beetle",
-     "name": "Stag Beetle",
-     "n": 2
-    },
-    {
-     "id": "badger-berserker",
-     "name": "Badger Berserker",
-     "n": 1
-    },
-    {
-     "id": "robin-redbreast",
-     "name": "Robin Redbreast",
-     "n": 2
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 1
-    },
-    {
-     "id": "stonedrop-vulture",
-     "name": "Stonedrop Vulture",
-     "n": 1
-    },
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    }
-   ],
-   "level": 7.68,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-b.json"
-  },
-  "42": {
-   "pool": 488,
-   "score": 81.3,
-   "cards": [
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "fire-hawk",
-     "name": "Fire Hawk",
-     "n": 3
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "badger-berserker",
-     "name": "Badger Berserker",
-     "n": 1
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 1
-    },
-    {
-     "id": "stonedrop-vulture",
-     "name": "Stonedrop Vulture",
-     "n": 1
-    },
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 1
-    },
-    {
-     "id": "swordfish-spearman",
-     "name": "Swordfish Spearman",
-     "n": 2
-    },
-    {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
+     "id": "nautiloid",
+     "name": "Nautiloid",
      "n": 2
     },
     {
@@ -1757,14 +928,873 @@
      "n": 1
     },
     {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
+     "id": "stag-beetle",
+     "name": "Stag Beetle",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    }
+   ],
+   "level": 4.98,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+  },
+  "27": {
+   "pool": 405,
+   "score": 52.8,
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "soldier-ant",
+     "name": "Soldier Ant",
+     "n": 1
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish Spearman",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "otter-flag-bearer",
+     "name": "Otter Flag Bearer",
+     "n": 1
+    }
+   ],
+   "level": 5.16,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+  },
+  "28": {
+   "pool": 417,
+   "score": 26,
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 3
+    }
+   ],
+   "level": 5.34,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+  },
+  "29": {
+   "pool": 426,
+   "score": 71.4,
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 3
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 1
+    }
+   ],
+   "level": 5.52,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+  },
+  "30": {
+   "pool": 437,
+   "score": 71.7,
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    }
+   ],
+   "level": 5.7,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+  },
+  "31": {
+   "pool": 443,
+   "score": 77.4,
+   "cards": [
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 2
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 4
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    }
+   ],
+   "level": 5.88,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+  },
+  "32": {
+   "pool": 462,
+   "score": 61.7,
+   "cards": [
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "otter-flag-bearer",
+     "name": "Otter Flag Bearer",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "frostmoon-howler",
+     "name": "Frostmoon Howler",
+     "n": 1
+    }
+   ],
+   "level": 6.06,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+  },
+  "33": {
+   "pool": 469,
+   "score": 38.5,
+   "cards": [
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus Icebreaker",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 2
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    }
+   ],
+   "level": 6.24,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+  },
+  "34": {
+   "pool": 472,
+   "score": 60.4,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "talon-archer",
+     "name": "Talon Archer",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    }
+   ],
+   "level": 6.42,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+  },
+  "36": {
+   "pool": 474,
+   "score": 20.8,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "talon-archer",
+     "name": "Talon Archer",
+     "n": 2
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish Spearman",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    }
+   ],
+   "level": 6.78,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+  },
+  "41": {
+   "pool": 488,
+   "score": 46.9,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 1
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "name": "Honeyjoe Brewer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 1
+    }
+   ],
+   "level": 7.68,
+   "generated": "2026-12-03",
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+  },
+  "42": {
+   "pool": 488,
+   "score": 24,
+   "cards": [
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 1
+    },
+    {
+     "id": "battlement-heron",
+     "name": "Battlement Heron",
+     "n": 1
+    },
+    {
+     "id": "magma-salamander",
+     "name": "Marine Iguana",
+     "n": 1
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "n": 1
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
      "n": 1
     }
    ],
    "level": 7.86,
    "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-shape1-2026-12-03-b.json"
+   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
   }
  }
 }
