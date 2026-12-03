@@ -5224,6 +5224,8 @@
  "Faction track": "Fraktionspfad",
  "Your side's next faction card, and the map whose first clear gives it.": "Die nächste Karte deiner Seite und die Karte, deren Erstabschluss sie gibt.",
  "Faction cards are limited: they can't be fused or melted.": "Fraktionskarten sind begrenzt: nicht verschmelzbar, nicht einschmelzbar.",
+ "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Schmückt deine Folienkopien und Karten ab Stufe 5. Erneut tippen zum Ablegen.",
+ "Wet: lightning deals 1 more and runs on to Wet neighbours. A fire hit or dry weather dries it.": "Nass: Blitz macht 1 mehr und springt auf nasse Nachbarn über. Ein Feuertreffer oder trockenes Wetter trocknet sie.",
  "Prepare": "Vorbereiten",
  "When played, a random waiting ally loses {n} Wait.": "Beim Ausspielen verliert ein zufälliger wartender Verbündeter {n} Warten.",
  "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "Nur ein Verbündeter, der noch wartet, wird gewählt, nie sie selbst. Warten fällt nie unter 0.",
@@ -5232,6 +5234,5 @@
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Braucht ein freies Feld daneben (zuerst das äußere). Ein Gegner vor einer der Hälften trifft sie; sie schlägt den vor ihrem eigenen Feld, sonst vor der anderen Hälfte. Sie kann nicht bewegt werden.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "Münze: Diese Seite schlägt diese Runde zuerst, und ihre Fähigkeiten gehen bei Gleichstand vor.",
  "{att} prepares {name}: Wait -{n}.": "{att} bereitet {name} vor: Warten -{n}.",
- "On this board it takes 1 slot.": "Auf diesem Brett belegt sie 1 Feld.",
- "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Schmückt deine Folienkopien und Karten ab Stufe 5. Erneut tippen zum Ablegen."
+ "On this board it takes 1 slot.": "Auf diesem Brett belegt sie 1 Feld."
 }

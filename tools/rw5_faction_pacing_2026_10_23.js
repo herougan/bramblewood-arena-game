@@ -23,8 +23,8 @@ const defs = {}; cards.filter(c=> !c.pool).forEach(c=> defs[c.id] = c);
 const ev = name=> eval('(' + B.grab(name).replace(/^const \w+ = /, '').replace(/;\s*$/, '') + ')'); // eslint-disable-line no-eval
 const MAX_COPIES = ev('RARITY_MAX_COPIES'), TUT = ev('TUTORIAL_FACTION_REWARDS'), STARTER = ev('STARTER_CFG_DEFAULT'), TUT_REWARD_IDS = ev('TUTORIAL_REWARD_IDS');
 function load(map){
-  const body = [slice('// ROAD_RARITY:BEGIN', '// ROAD_RARITY:END'), slice('// FACTION_REWARD_TRACK:BEGIN', '// FACTION_REWARD_TRACK:END'),
-    'return {FACTION_RARITY_GATES, FACTION_REWARD_TRACK, PLAIN_REWARDS_UPTO_MAP, FACTION_SIDE_WEIGHT, FACTION_STANDARD_PATTERN, FACTION_PATTERN_RARE_FROM_MAP, factionRarityKey, factionRarityOpen, factionTrackPick, factionPatternRarity, factionClimbWant};'].join('\n');
+  const body = [slice('const FACTION2_TRACK = {', 'const FACTION2_GENERIC'), slice('// ROAD_RARITY:BEGIN', '// ROAD_RARITY:END'), slice('// FACTION_REWARD_TRACK:BEGIN', '// FACTION_REWARD_TRACK:END'),
+    'return {FACTION_RARITY_GATES, FACTION_REWARD_TRACK, PLAIN_REWARDS_UPTO_MAP, FACTION2_TRACK, faction2TrackAt, faction2Copies, factionRarityKey, factionRarityOpen, factionTrackPick};'].join('\n');
   const env = {getCardDefs: ()=> defs, isEquipmentDef: d=> !!(d && (d.cardType === 'equipment' || d.equip)), isEasterEgg: d=> !!(d && d.easterEgg), copiesOwned: ()=> 0,
     trackMapReached: ()=> map.v, loadFactionPool: ()=> ({received: 0}), saveFactionPool: ()=>{}, factionReward: ()=> null, conquestMapCleared: ()=> false};
   const names = Object.keys(env); return new Function(...names, body)(...names.map(k=> env[k]));
@@ -57,19 +57,18 @@ function run(opt){
   const key = id=> T.factionRarityKey(defs[id].rarity);
   const pickCard = (ids)=>{ let c = ids.filter(id=> pool[id].left > 0); if(!c.length) return null; const fresh = c.filter(id=> !owned[id]); if(fresh.length) c = fresh;
     if(map.v <= T.PLAIN_REWARDS_UPTO_MAP){ const p = c.filter(id=> plain(defs[id])); if(p.length) c = p; }
-    const w = id=> (T.FACTION_SIDE_WEIGHT[pool[id].side] || 1) * Math.max(1, pool[id].left); const tot = c.reduce((t, id)=> t + w(id), 0); let r = rnd() * tot; for(const id of c){ r -= w(id); if(r <= 0) return id; } return c[c.length - 1]; };
+    const w = id=> Math.max(1, pool[id].left); /* 2026-12-03 (FIXC1): FACTION2-build removed FACTION_SIDE_WEIGHT (one pool per player, no side weight) */ const tot = c.reduce((t, id)=> t + w(id), 0); let r = rnd() * tot; for(const id of c){ r -= w(id); if(r <= 0) return id; } return c[c.length - 1]; };
   const take = (id, how, kind)=>{ pool[id].left--; owned[id] = (owned[id] || 0) + 1; received++; log.push({map: map.v, how, kind, id, rarity: key(id), side: pool[id].side}); return id; };
-  const want = id=> T.factionClimbWant(pool[id].side, owned[id] || 0, pool[id].left); // climbing the tree (FACTION_CLIMB_HOLD)
-  const setReward = how=>{ const ids = Object.keys(pool).filter(id=> pool[id].left > 0 && !(G.roadRarityStep(defs[id].rarity) >= G.roadRarityStep('legendary') && map.v < 21));
-    const left = {}; ids.forEach(id=> left[key(id)] = (left[key(id)] || 0) + want(id));
-    const pr = T.factionPatternRarity(step, map.v, left, {sides: []}); if(!pr.rarity) return randomReward(how + ' (pattern empty: random)');
-    const id = pickCard(ids.filter(x=> key(x) === pr.rarity && want(x) > 0)); if(!id) return randomReward(how + ' (random)'); step += pr.steps; return take(id, how, 'set'); };
+  // 2026-12-03 (FIXC1): FACTION2-build replaced the pattern (factionPatternRarity, climb) with the predictable track: a map's ender and the two tutorial parts pay the
+  // track's fixed step (faction2TrackAt, a Common twice); the every-8th-clear and achievement draws are random picks (factionTrackPick) as in the game.
+  const trackStep = (step, how)=> T.faction2TrackAt(step, side).forEach(e=>{ const n = defs[e.id] ? T.faction2Copies(defs[e.id]) : 0; for(let i = 0; i < n && pool[e.id] && pool[e.id].left > 0; i++) take(e.id, how, 'set'); });
+  const setReward = how=> randomReward(how);
   const randomReward = (how, onlySide)=>{ const ids = Object.keys(pool).filter(id=> pool[id].left > 0 && (!onlySide || pool[id].side === onlySide));
     const id = T.factionTrackPick(ids, rnd, {received, map: map.v, owned, sides: []}, x=> pool[x].left); return id ? take(id, how, 'random') : null; };
   const TRACK = T.FACTION_REWARD_TRACK, ach = TRACK.achievements || {}, gotAch = new Set();
   const achAt = (id, cond)=>{ if(gotAch.has(id) || !cond || !ach[id]) return; gotAch.add(id); for(let i = 0; i < ach[id]; i++) setReward('achievement ' + id); };
   // the tutorial (before Map 0's fights)
-  (TUT || []).forEach((n, k)=>{ for(let i = 0; i < n; i++) setReward('tutorial part ' + (k + 1)); });
+  (TUT || []).forEach((n, k)=> trackStep('T' + (k + 1), 'tutorial part ' + (k + 1)));
   const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved), order = SIM.roadOrder(), perMap = []; let clears = 0, mapsCleared = 0;
   for(let i = 0; i < mains.length; i++){
     map.v = i;
@@ -78,7 +77,7 @@ function run(opt){
       if(m.id === 'm1' && n.key === '0-2'){ for(let j = 0; j < (TRACK.openingPack | 0); j++) randomReward('0-2 faction pack', 'own'); return; }
       if(m.id === 'm1' && n.key === '0-1') return;
       if(n.ambush){ received += TRACK.ambushGrowth | 0; log.push({map: i, how: '3-2 ambush (Faction Growth)', kind: 'growth'}); return; }
-      if(n.ender && m.id === mains[i].id){ for(let j = 0; j < (TRACK.milestone | 0); j++) setReward('map milestone'); if(endPacks) for(let j = 0; j < 2; j++) randomReward('end-of-map faction pack', 'own'); }
+      if(n.ender && m.id === mains[i].id){ for(let j = 0; j < (TRACK.milestone | 0); j++) trackStep(i, 'map milestone'); if(endPacks) for(let j = 0; j < 2; j++) randomReward('end-of-map faction pack', 'own'); }
       wins++; if(wins % Math.max(1, TRACK.everyWins | 0) === 0) setReward(`every ${TRACK.everyWins}th first clear`);
       achAt('conquest_5', clears >= 5); achAt('wins_50', clears >= 50);
       if(m.id === 'm11' && n.key === '20-10') achAt('conquest_road', true);

@@ -64,7 +64,8 @@ const MAP_BIOME = {m1:'meadow-forest', mtut:'meadow-forest', mo:'meadow-forest',
   mc:'cliffs', m2:'river', mw:'swamp', ms:'swamp', m8:'swamp', mm:'swamp', mu:'fungal', mz:'fungal', m4:'caves', mn:'caves', mk:'mangrove', m7:'reef-ocean', mj:'reef-ocean',
   m10:'mountain-sky', mv:'mountain-sky', mh:'maze-briar', mr:'redwood', m5:'savanna', my:'jungle', ml:'long-grass', mt:'taiga', m6:'tundra-ice', mi:'tundra-ice',
   md:'desert-glass', mpd:'pale-desert', m3:'volcanic-ash', m9:'volcanic-ash', m11:'volcanic-ash', me:'volcanic-ash', mx:'volcanic-ash', m21:'mountain-sky',
-  m22:'volcanic-ash', mlb:'caves', m23:'village-keep', m24:'village-keep'};
+  m22:'volcanic-ash', mlb:'caves', m23:'village-keep', m24:'village-keep',
+  mjd:'reef-ocean', tw:'cliffs', muc:'caves' /* 2026-12-03 (FIXC1): the Deep Dark, the Babel Spire, the Undercroft had none */};
 // Archetypes that say where a creature lives.
 const ARCH_BIOME = {River:'river', Pond:'river', Otter:'river', Beaver:'river', Coastal:'coast', Ocean:'reef-ocean', 'Coral Reef':'reef-ocean', Cetacean:'reef-ocean',
   Cephalopod:'reef-ocean', Leviathan:'reef-ocean', Mangrove:'mangrove', Swamp:'swamp', Cave:'caves', Bat:'caves', Mole:'caves', Mountain:'mountain-sky', Eagle:'mountain-sky',
@@ -194,6 +195,26 @@ const EXISTING_VARIANTS = [
 
 // ---------- hand-checked tags (they win over the heuristics). Each row says why it was needed. ----------
 const MANUAL = {
+  'spitfire-sawfly-grubs': {biomes: ['meadow-forest'], why: 'FIXC1: listed on Map 1 (CARDMAP1) as a Pack 1 card; it sits on the Map 22 list as well, but a sawfly grub is a meadow insect (tests/rw5: no volcanic card in Pack 1)'},
+  // 2026-12-03 (FIXC1): cards NEWCARDS3/4, FACTION2 and the SKILLVAR1 lines added with no habitat or family the heuristics read (tests/unit-themes 3)
+  'trapdoor-spider': {biomes: ['meadow-forest'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'thornvine-lasher': {biomes: ['jungle'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'gale-sprite': {biomes: ['mountain-sky'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'boar-rampager': {biomes: ['redwood'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'tusked-vanguard': {biomes: ['redwood'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'woodland-brawler': {biomes: ['redwood'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'antler-skirmisher': {biomes: ['taiga'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'stag-knight': {biomes: ['meadow-forest'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'adder-ambusher': {biomes: ['meadow-forest'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'feral-tuskboar': {biomes: ['redwood'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'shimmerwing-stag': {biomes: ['meadow-forest'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'puddle-changeling': {biomes: ['swamp'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'heartwood-treant': {biomes: ['redwood'], why: 'FIXC1: no map or habitat type reads it; the animal\'s usual ground'},
+  'fungal-colossus': {family: 'fungus', why: 'FIXC1: its species (Fungi / Elephant / Bear) names no family'},
+  'puffball-bombardier': {family: 'fungus', why: 'FIXC1: its species (Fungi / Elephant / Bear) names no family'},
+  'phoenix-mushrooms': {family: 'fungus', why: 'FIXC1: its species (Fungi / Elephant / Bear) names no family'},
+  'elephant': {family: 'mammal', why: 'FIXC1: its species (Fungi / Elephant / Bear) names no family'},
+  'kamchatka-bear': {family: 'mammal', why: 'FIXC1: its species (Fungi / Elephant / Bear) names no family'},
   'moray-ambusher': {family: 'fish', why: 'cards.json species says Cnidarian; a moray is an eel'},
   'horseshoe-crab': {family: 'crustacean', faction: 'wild', why: 'species Arachnid (true, a chelicerate) but it reads and plays as a crab, not a hunter'},
   'tunnel-wyrm': {family: 'worm', faction: 'beasts', why: 'a giant worm (🪱) with the Dragon species; not one of the ranked great beasts'},
@@ -368,7 +389,7 @@ const LATER = {'meadow-forest': ['mo', 'mr'], river: ['mk', 'mo'], coast: ['mk',
   caves: ['mn', 'm11'], mangrove: ['m7', 'mj'], 'reef-ocean': ['mj'], 'mountain-sky': ['m21', 'm22'], 'maze-briar': ['mr', 'mo'], redwood: ['mt', 'mo'], savanna: ['my', 'm23'],
   jungle: ['m11'], 'long-grass': ['m23'], taiga: ['m6', 'mi', 'm22'], 'tundra-ice': ['m22', 'm21'], 'desert-glass': ['mpd', 'm22'], 'pale-desert': ['m22'],
   'volcanic-ash': ['m11', 'me', 'mx', 'm22'], 'village-keep': ['m24']};
-const MAPINFO = {}; B.MAPS.forEach(m=>{ MAPINFO[m.id] = {id: m.id, no: m.id === 'mo' ? 17 : MAPNO[m.id], name: m.name, sub: !!m.sub}; });
+const MAPINFO = {}; B.MAPS.forEach(m=>{ MAPINFO[m.id] = {id: m.id, no: MAPNO[m.id] /* 2026-12-03 (FIXC1): the Old Bramble is Map 12 since MAPORDER1-B (was a fixed 17) */, name: m.name, sub: !!m.sub}; });
 // the first later map whose stage is at least the tier's; else the latest later map after the base's own
 function targetMap(biome, baseNo, stagesOn){
   const want = Math.min(4, stageOf(baseNo) + stagesOn), list = (LATER[biome] || []).map(id=> MAPINFO[id]).filter(m=> m && m.no > baseNo);
@@ -474,7 +495,7 @@ const out = {
   vocab: {biomes: BIOMES, families: FAMILIES, factions: FACTIONS, stages: STAGES, sizes: ['tiny', 'small', 'medium', 'large', 'huge', 'colossal', 'swarm'],
     variantTiers: VARIANT_TIERS.concat([YOUNG_TIER]), variantFit: FIT, variantStats: 'player variants: N-based (bodyFromN); non-player units: nonPlayerMult', mapBiome: MAP_BIOME, mapBiomesMore: MAP_BIOMES_MORE,
     subtypes: ATAGS.subtypes, animalGroups: [...new Set(rows.map(r=> r.animalGroup).filter(Boolean))].sort()},
-  maps: B.MAPS.filter(m=> !m.reserved && !m.tower).map(m=> ({id: m.id, no: m.id === 'mo' ? 17 : MAPNO[m.id], name: m.name, sub: !!m.sub, parent: m.parent || null, biome: MAP_BIOME[m.id] || null})),
+  maps: B.MAPS.filter(m=> !m.reserved && !m.tower).map(m=> ({id: m.id, no: MAPNO[m.id] /* 2026-12-03 (FIXC1): the Old Bramble is Map 12 since MAPORDER1-B (was a fixed 17) */, name: m.name, sub: !!m.sub, parent: m.parent || null, biome: MAP_BIOME[m.id] || null})),
   counts: {units: rows.length, live: live.length, pool: pool.length, proposed: proposed.length, manual: rows.filter(r=> r.manual).length, existingVariants: variantsFound.length,
     biomeFrom: count(rows, r=> r.manual && r.manual.includes('biomes') ? 'manual' : /^home map/.test(r.why.biome) ? 'home map' : /^type/.test(r.why.biome) ? 'type'
       : /^name/.test(r.why.biome) ? 'name' : /^fights/.test(r.why.biome) ? 'fights' : /^usual ground/.test(r.why.biome) ? 'fallback' : 'other'),

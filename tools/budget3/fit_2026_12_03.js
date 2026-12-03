@@ -119,6 +119,7 @@ if(!DRY && !ONLY){ const fx = L.J('docs/balance/budget3/fixes-2026-12-03.json'),
 // section 7): --shape reshapes every creature, the owner's cards and the starters included (the owner's words: "all current cards").
 //   node tools/budget3/fit_2026_12_03.js --shape [--rest] [--dry] [--card <id>]   fix list docs/balance/shape1/fixes[-rest]-2026-12-03.json
 //   node tools/budget3/fit_2026_12_03.js --shape --stats [--rest]                 the counts of canonical/cards.json as it is
+//   node tools/budget3/fit_2026_12_03.js --shape --ids a,b --tag T                 only those cards (any scope), into fixes-T-2026-12-03.json
 // Scope: the Maps 0-50 creatures in play (tools/budget3/lib_2026_12_03.js scope m0-50); --rest the other measured creatures (Maps 51+, out of play).
 // Per card, in this order:
 //  1. TRIMS (SKCAP2-1 a: 3 skills allowed): a card over 3 at its Level 10 form (bramblewood-budget.js skillCountOf) loses the skills named
@@ -164,7 +165,9 @@ const TRIMS = { // id: [stored keys to drop, why]; SKCAP2-1 a, the most thematic
 };
 function shapeMain(){
   const REST = args.includes('--rest'), STATS = args.includes('--stats'), BB = ctx.BB, T = ctx.T, B = ctx.table.budget || {};
-  const OUT = path.join(L.ROOT, 'docs', 'balance', 'shape1', 'fixes' + (REST ? '-rest' : '') + '-2026-12-03.json');
+  // --ids a,b --tag T (SHAPE1, after the FIXC1 merge): reshape only those cards, in or out of Maps 0-50, into fixes-T-2026-12-03.json
+  const IDS = args.includes('--ids') ? new Set(args[args.indexOf('--ids') + 1].split(',')) : null, TAG1 = args.includes('--tag') ? args[args.indexOf('--tag') + 1] : null;
+  const OUT = path.join(L.ROOT, 'docs', 'balance', 'shape1', 'fixes' + (TAG1 ? '-' + TAG1 : REST ? '-rest' : '') + '-2026-12-03.json');
   const SKT = Object.fromEntries(ctx.table.skills.map(s=> [s.id, s])), SHORT = ctx.table.shorthands || {};
   const NOT_SIZE = {offspring: 'a count of bodies, priced as copies', shield: 'a stat (0.8 Health a point)', dynamite: 'one blast'};
   Object.keys(BB.THR_UPTIME || {}).forEach(k=>{ NOT_SIZE[k] = 'a threshold: a higher number is weaker'; });
@@ -282,14 +285,14 @@ function shapeMain(){
     const dist = a=> ({p25: q(a, 0.25), median: q(a, 0.5), p75: q(a, 0.75), under2_5: a.filter(x=> x < 2.5).length, in2_5to4: a.filter(x=> x >= 2.5 && x <= 4).length, over4: a.filter(x=> x > 4).length});
     return {cards: rows.length, attack0: a0, ratioL1: dist(r1), ratioL10: dist(r10), params: {printed: num, at1: one, pctAt1: Math.round(1000 * one / Math.max(1, num)) / 10, allLevels: numAll, allLevelsAt1: oneAll, pctAllLevelsAt1: Math.round(1000 * oneAll / Math.max(1, numAll)) / 10},
       skillShare: {skilled: sh1.length, L1median: q(sh1, 0.5), L1p75: q(sh1, 0.75), L10median: q(sh10, 0.5), L10p25: q(sh10, 0.25), L10p75: q(sh10, 0.75)}, band: st}; }
-  const inScope = r=> REST ? (r.scope === 'unplaced' || r.scope === 'm51+') : r.scope === 'm0-50';
+  const inScope = r=> IDS ? IDS.has(r.id) && ['m0-50', 'unplaced', 'm51+'].includes(r.scope) : REST ? (r.scope === 'unplaced' || r.scope === 'm51+') : r.scope === 'm0-50';
   const rows0 = L.measure(ctx, cards).filter(r=> inScope(r) && (!ONLY || r.id === ONLY));
   const before = counts(cards, rows0);
   if(STATS){ console.log(JSON.stringify(before, null, 1)); return; }
   const fixes = [], flags = [], table = [], lackAll = {}, trimmed = [];
   rows0.forEach(r=>{ const c = by[r.id];
     // a card over a cap before SHAPE1 (a skill alone near N at some level) is flagged with why, not gutted to fit
-    if(r.status === 'over' && !REST){ flags.push({id: c.id, kind: 'over', why: 'over before SHAPE1, kept: ' + why(c, Object.assign({}, r, {rows: r.rows.filter(x=> !x.ok)}))}); return; }
+    if(r.status === 'over' && r.scope === 'm0-50'){ flags.push({id: c.id, kind: 'over', why: 'over before SHAPE1, kept: ' + why(c, Object.assign({}, r, {rows: r.rows.filter(x=> !x.ok)}))}); return; }
     const o = shapeOne(c, r, r.status === 'over');
     o.lacking.forEach(x=>{ const a = lackAll[x.k] = lackAll[x.k] || {kind: x.kind, cards: []}; a.cards.push(c.id); });
     if(!o.d){ flags.push({id: c.id, kind: 'nofit', why: 'no stat line fits even without raises' + (o.trims.length ? ' (after its trim)' : '')}); return; }
@@ -316,7 +319,7 @@ function shapeMain(){
   flags.forEach(f=> console.log(`  FLAG ${f.id}: ${f.why}`));
   if(ONLY) table.forEach(t=> console.log(JSON.stringify(t, null, 1)));
   if(!DRY && !ONLY){ fs.mkdirSync(path.dirname(OUT), {recursive: true});
-    fs.writeFileSync(OUT, JSON.stringify({_about: 'SHAPE1 (2026-12-03, owner 08:25): tools/budget3/fit_2026_12_03.js --shape' + (REST ? ' --rest' : '') + '; apply with tools/budget3/apply_2026_12_03.js <this file>', counts: {before, after}, lacking: lackAll, trimmed, flags, cards: fixes}, null, 1) + '\n');
+    fs.writeFileSync(OUT, JSON.stringify({_about: 'SHAPE1 (2026-12-03, owner 08:25): tools/budget3/fit_2026_12_03.js --shape' + (IDS ? ' --ids ' + [...IDS].join(',') + ' --tag ' + TAG1 : REST ? ' --rest' : '') + '; apply with tools/budget3/apply_2026_12_03.js <this file>', counts: {before, after}, lacking: lackAll, trimmed, flags, cards: fixes}, null, 1) + '\n');
     fs.writeFileSync(OUT.replace('fixes', 'cards'), JSON.stringify({_about: 'SHAPE1 per-card before / after (stats, Level 10 stats, use of N at the checked levels, skill lines raised, trims)', cards: table}, null, 1) + '\n');
     console.log('-> ' + path.relative(L.ROOT, OUT)); }
 }

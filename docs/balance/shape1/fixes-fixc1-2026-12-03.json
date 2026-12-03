@@ -1,0 +1,401 @@
+{
+ "_about": "SHAPE1 (2026-12-03, owner 08:25): tools/budget3/fit_2026_12_03.js --shape --ids cuttlefish-illusionist,dormouse,moon-jelly,egg-bug,electric-ray,fumarole-ibex,naked-mole-rat-digger,ford-wels-catfish --tag fixc1; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "counts": {
+  "before": {
+   "cards": 7,
+   "attack0": 0,
+   "ratioL1": {
+    "p25": 2.5,
+    "median": 4,
+    "p75": 6,
+    "under2_5": 1,
+    "in2_5to4": 3,
+    "over4": 3
+   },
+   "ratioL10": {
+    "p25": 4,
+    "median": 4.5,
+    "p75": 8.5,
+    "under2_5": 1,
+    "in2_5to4": 2,
+    "over4": 4
+   },
+   "params": {
+    "printed": 4,
+    "at1": 3,
+    "pctAt1": 75,
+    "allLevels": 86,
+    "allLevelsAt1": 47,
+    "pctAllLevelsAt1": 54.7
+   },
+   "skillShare": {
+    "skilled": 7,
+    "L1median": 0.14,
+    "L1p75": 0.14,
+    "L10median": 0.21,
+    "L10p25": 0.18,
+    "L10p75": 0.25
+   },
+   "band": {
+    "band": 7,
+    "over": 0,
+    "under": 0
+   }
+  },
+  "after": {
+   "cards": 7,
+   "attack0": 0,
+   "ratioL1": {
+    "p25": 2.5,
+    "median": 3,
+    "p75": 3.25,
+    "under2_5": 1,
+    "in2_5to4": 6,
+    "over4": 0
+   },
+   "ratioL10": {
+    "p25": 3,
+    "median": 4,
+    "p75": 4,
+    "under2_5": 0,
+    "in2_5to4": 7,
+    "over4": 0
+   },
+   "params": {
+    "printed": 4,
+    "at1": 1,
+    "pctAt1": 25,
+    "allLevels": 86,
+    "allLevelsAt1": 38,
+    "pctAllLevelsAt1": 44.2
+   },
+   "skillShare": {
+    "skilled": 7,
+    "L1median": 0.14,
+    "L1p75": 0.16,
+    "L10median": 0.25,
+    "L10p25": 0.18,
+    "L10p75": 0.25
+   },
+   "band": {
+    "band": 7,
+    "over": 0,
+    "under": 0
+   }
+  }
+ },
+ "lacking": {},
+ "trimmed": [],
+ "flags": [],
+ "cards": [
+  {
+   "id": "cuttlefish-illusionist",
+   "pkg": "SHAPE1",
+   "map": 13,
+   "from": {
+    "attack": 1,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "weaken": 4
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "weaken": 5
+      }
+     },
+     "8": {
+      "skills": {
+       "tide": 5
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 9
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "weaken": 4
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "weaken": 5
+      }
+     },
+     "8": {
+      "skills": {
+       "tide": 5
+      }
+     },
+     "10": {
+      "skills": {
+       "tide": 9
+      }
+     }
+    }
+   },
+   "before": "L1 70% L3 66% L10 84%",
+   "after": "L1 70% L3 66% L10 81%",
+   "note": "1/8 -> 2/5 (Level 10 1/12 -> 2/8); use L1 70% L3 66% L10 81%."
+  },
+  {
+   "id": "moon-jelly",
+   "pkg": "SHAPE1",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 4
+   },
+   "to": {
+    "attack": 3,
+    "health": 7
+   },
+   "before": "L1 89% L3 96% L10 97%",
+   "after": "L1 89% L3 96% L10 97%",
+   "note": "4/4 -> 3/7 (Level 10 4/9 -> 3/12); use L1 89% L3 96% L10 97%."
+  },
+  {
+   "id": "electric-ray",
+   "pkg": "SHAPE1",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "effects": {
+     "tide": true,
+     "electricity": 1,
+     "daunt": {
+      "v": 1,
+      "lasts": "lasting"
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "electricity": 2
+      }
+     },
+     "7": {
+      "health": 2
+     },
+     "8": {
+      "skills": {
+       "electricity": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "weaken": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "effects": {
+     "tide": true,
+     "electricity": 2,
+     "daunt": {
+      "v": 1,
+      "lasts": "lasting"
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "8": {
+      "skills": {
+       "electricity": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "weaken": 2
+      }
+     }
+    }
+   },
+   "before": "L1 96% L3 89% L10 97%",
+   "after": "L1 91% L3 85% L10 97%",
+   "note": "3/8 -> 2/8 (Level 10 3/12 -> 3/12); electricity 1, L4 2, L8 3 -> 2, L8 3; use L1 91% L3 85% L10 97%."
+  },
+  {
+   "id": "fumarole-ibex",
+   "pkg": "SHAPE1",
+   "map": 27,
+   "from": {
+    "attack": 2,
+    "health": 12,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "pounce": 4
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 5
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "pounce": 7
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "pounce": 4
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 5
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "pounce": 7
+      }
+     }
+    }
+   },
+   "before": "L1 77% L3 75% L10 86%",
+   "after": "L1 77% L3 75% L10 89%",
+   "note": "2/12 -> 3/9 (Level 10 2/17 -> 4/12); use L1 77% L3 75% L10 89%."
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "pkg": "SHAPE1",
+   "map": 35,
+   "from": {
+    "attack": 2,
+    "health": 21,
+    "effects": {
+     "excavate": 1
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "excavate": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 13,
+    "effects": {
+     "excavate": 2
+    },
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "excavate": 3
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "excavate": 4
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 98% L10 93%",
+   "after": "L1 99% L3 93% L10 93%",
+   "note": "2/21 -> 4/13 (Level 10 2/26 -> 4/15); excavate 1, L7 2 -> 2, L4 3, L10 4; use L1 99% L3 93% L10 93%."
+  },
+  {
+   "id": "ford-wels-catfish",
+   "pkg": "SHAPE1",
+   "map": 33,
+   "from": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 95% L3 92% L10 94%",
+   "after": "L1 95% L3 89% L10 94%",
+   "note": "3/12 -> 3/12 (Level 10 4/18 -> 5/15); use L1 95% L3 89% L10 94%."
+  }
+ ]
+}

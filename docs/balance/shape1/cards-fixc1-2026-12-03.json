@@ -1,0 +1,163 @@
+{
+ "_about": "SHAPE1 per-card before / after (stats, Level 10 stats, use of N at the checked levels, skill lines raised, trims)",
+ "cards": [
+  {
+   "id": "cuttlefish-illusionist",
+   "name": "Cuttlefish Illusionist",
+   "map": 13,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/8",
+    "L10": "1/12",
+    "use": "L1 70% L3 66% L10 84%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 70% L3 66% L10 81%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "dormouse",
+   "name": "Dormouse",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 96% L3 89% L10 96%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 96% L3 89% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "moon-jelly",
+   "name": "Moon Jelly",
+   "map": 13,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "4/4",
+    "L10": "4/9",
+    "use": "L1 89% L3 96% L10 97%"
+   },
+   "after": {
+    "stats": "3/7",
+    "L10": "3/12",
+    "use": "L1 89% L3 96% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "electric-ray",
+   "name": "Electric Ray",
+   "map": 13,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/8",
+    "L10": "3/12",
+    "use": "L1 96% L3 89% L10 97%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/12",
+    "use": "L1 91% L3 85% L10 97%"
+   },
+   "raised": [
+    "electricity 1, L4 2, L8 3 -> 2, L8 3"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "fumarole-ibex",
+   "name": "Fumarole Ibex",
+   "map": 27,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/12",
+    "L10": "2/17",
+    "use": "L1 77% L3 75% L10 86%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 77% L3 75% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "name": "Naked Mole-rat Digger",
+   "map": 35,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/21",
+    "L10": "2/26",
+    "use": "L1 97% L3 98% L10 93%"
+   },
+   "after": {
+    "stats": "4/13",
+    "L10": "4/15",
+    "use": "L1 99% L3 93% L10 93%"
+   },
+   "raised": [
+    "excavate 1, L7 2 -> 2, L4 3, L10 4"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "ford-wels-catfish",
+   "name": "Ford Wels Catfish",
+   "map": 33,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/12",
+    "L10": "4/18",
+    "use": "L1 95% L3 92% L10 94%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "5/15",
+    "use": "L1 95% L3 89% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  }
+ ]
+}
