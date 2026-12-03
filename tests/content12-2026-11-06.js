@@ -69,7 +69,7 @@ const gm = T.cardS(by['gravel-mole'].effects, by['gravel-mole']).parts.find(p=> 
 ok(!gm || !/at home/.test(gm[3]), 'a Stone Delivery keeps its flat price');
 
 // 6. 17-8 renamed, 12 packs
-ok(/key:"17-8", kind:"boss", name:"The Walrus Icebreaker"/.test(src) && !/name:"The Glacial Ape-King"/.test(src), '17-8 is The Walrus Icebreaker');
+ok(/key:"17-8",[^\n]*?kind:"boss", name:"The Walrus Icebreaker"/.test(src) /* 2026-12-03 (ROAD50): road re-picks add enemyLevel between key and kind */ && !/name:"The Glacial Ape-King"/.test(src), '17-8 is The Walrus Icebreaker');
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const p = J('lang/ui/' + code + '.json');
   ok(p['The Walrus Icebreaker'] && p['Beat the Walrus Icebreaker flawlessly…'], code + ': 17-8 name and hint'); });
 

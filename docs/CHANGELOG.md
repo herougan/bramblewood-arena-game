@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package ROAD50 follow-up (test pin)
+- content12's 17-8 check reads the fight line with ROAD50's `enemyLevel` between key and kind.
+
 ## 2026-12-03 Package TX1203 (draft-language polish)
 - ENG1202, PACKS3b and water-tip texts checked in 12 packs: Japanese Huge texts use the pack's 枠 for slots; Rimefire / Gloomroot / Mossback shop names in tl, ta, ja, ko follow the packs' own place and card names (tl, ta, ja, ko stay drafts for a native read).
 ## 2026-12-03 Package ROAD50, phase 2b (road fights re-picked to the falling curve, Maps 0-50)
