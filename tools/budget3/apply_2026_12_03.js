@@ -53,7 +53,8 @@ function applyCards(list){
     keys.forEach(k=>{ if(f.to[k] === null) delete c[k]; else c[k] = f.to[k]; });
     // SHAPE1 (2026-12-03): the reshape's fix lists (tools/budget3/fit_2026_12_03.js --shape) carry pkg SHAPE1 and get their own line
     // BUFF1 / LVLFILL1 (2026-12-03): tools/budget3/fit_2026_12_03.js --buff / --fill
-    const stamp = f.pkg === 'BUFF1' ? ' 2026-12-03 (BUFF1, owner 15:18: "buff up those weak cards ... Pierce is log budget - like 3, 5, 6"; skill numbers in their range): '
+    const stamp = f.pkg === 'BUFF1b' ? ' 2026-12-03 (BUFF1b, BUFF1-1 a: the owner\'s weak cards buffed the same way, numbers into range): '
+      : f.pkg === 'BUFF1' ? ' 2026-12-03 (BUFF1, owner 15:18: "buff up those weak cards ... Pierce is log budget - like 3, 5, 6"; skill numbers in their range): '
       : f.pkg === 'LVLFILL1' ? ' 2026-12-03 (LVLFILL1, owner 15:18: "Ill define lvl 1 and 10 when designing, you fill the gaps"): '
       : f.pkg === 'SHAPE1' ? ' 2026-12-03 (SHAPE1 reshape, owner 08:25: "Increase our attack-health ratio for all current cards and rebalance again"; skills not left at 1): '
       : f.pkg === 'BUDGET3b' ? ' 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: "Decision for 11 cards: a."): ' : ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ';

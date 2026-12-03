@@ -1,0 +1,2609 @@
+{
+ "_about": "BUFF1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --buff; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "counts": {
+  "before": {
+   "creatures": 592,
+   "under85": 75,
+   "under85At": {
+    "0": 8,
+    "1": 45,
+    "3": 65,
+    "10": 25
+   },
+   "underFloor": 0,
+   "band": {
+    "band": 591,
+    "over": 1,
+    "under": 0
+   },
+   "outOfRange": 10
+  },
+  "after": {
+   "creatures": 592,
+   "under85": 36,
+   "under85At": {
+    "0": 5,
+    "1": 15,
+    "3": 27,
+    "10": 7
+   },
+   "underFloor": 0,
+   "band": {
+    "band": 591,
+    "over": 1,
+    "under": 0
+   },
+   "outOfRange": 0
+  }
+ },
+ "ranges": {
+  "pierce": {
+   "min": 3,
+   "max": 6,
+   "why": "owner 12-03 15:18: \"3, 5, 6\"; pow 0.36 (Pierce 12 cost 0.53)"
+  },
+  "tide": {
+   "min": 1,
+   "max": 4,
+   "why": "Flood +N Attack / Ebb +N Armor; 0.5 a point, pumped to 13"
+  },
+  "sweep": {
+   "min": 1,
+   "max": 5,
+   "why": "N to each unit beside the target; pow 0.5, 15 seen"
+  },
+  "daunt": {
+   "min": 1,
+   "max": 4,
+   "why": "-N Attack for a round on each hit; pow 0.57, 14 seen"
+  },
+  "dogfighter": {
+   "min": 1,
+   "max": 4,
+   "why": "+N against Flying; 0.35 a point, 13 seen"
+  },
+  "pounce": {
+   "min": 1,
+   "max": 6,
+   "why": "N on arrival; 11 seen at Level 10 of a Map 0 card"
+  },
+  "strangle": {
+   "min": 1,
+   "max": 5,
+   "why": "squeezed N; pow 0.41, 10 seen"
+  },
+  "esprit": {
+   "min": 0,
+   "max": 4,
+   "why": "+N Attack each time a Kin ally arrives; pow 0.57, 10 seen"
+  },
+  "regen": {
+   "min": 1,
+   "max": 4,
+   "why": "heals N a round; pow 0.33, 9 seen"
+  },
+  "sleepPowder": {
+   "min": 1,
+   "max": 4,
+   "why": "N Sleep tokens; pow 0.42, 9 seen"
+  },
+  "paralysisPowder": {
+   "min": 1,
+   "max": 4,
+   "why": "N Stun counters; pow 0.24, 6 seen"
+  },
+  "rend": {
+   "min": 1,
+   "max": 4,
+   "why": "N Vulnerable (hits double while any remain); pow 0.3, 8 seen"
+  },
+  "arrow": {
+   "min": 1,
+   "max": 5,
+   "why": "a shot of N each round; pow 0.56"
+  },
+  "fireArrow": {
+   "min": 1,
+   "max": 5,
+   "why": "a shot of N each round; pow 0.29, 14 seen"
+  },
+  "fireBolt": {
+   "min": 1,
+   "max": 5,
+   "why": "a shot of N each round; pow 0.34, 7 seen"
+  },
+  "volley": {
+   "min": 1,
+   "max": 5,
+   "why": "pow 0.64, 7 seen"
+  },
+  "delivery": {
+   "min": 1,
+   "max": 3,
+   "why": "N Lumber once; pow 0.26, 5 seen"
+  },
+  "weaken": {
+   "min": 1,
+   "max": 3,
+   "why": "-N Attack for good on each hit; pow 0.32, 5 seen"
+  },
+  "bulwark": {
+   "min": 1,
+   "max": 3,
+   "why": "N 0/8 Log Walls; 6 seen"
+  },
+  "inspiring": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.58, 6 seen"
+  },
+  "pack": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.58, 5 seen"
+  },
+  "armor": {
+   "min": 1,
+   "max": 5,
+   "why": "stops N of every swing; Armor 6 seen on Map 7 cards"
+  },
+  "poison": {
+   "min": 1,
+   "max": 6,
+   "why": "7-8 seen"
+  },
+  "invisible": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.65, 10 seen"
+  },
+  "nursing": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.65, 12 seen"
+  },
+  "greaterPoison": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.38, 7 seen"
+  },
+  "corrode": {
+   "min": 1,
+   "max": 4,
+   "why": "7 seen"
+  },
+  "fireball": {
+   "min": 1,
+   "max": 8,
+   "why": "one blast; 'half' price (none measured above), 15-16 seen"
+  },
+  "meteor": {
+   "min": 1,
+   "max": 8,
+   "why": "one blast; 'half' price (none measured above), 20 seen"
+  },
+  "nocturnal": {
+   "min": 1,
+   "max": 5,
+   "why": "+N Attack at night; 7 seen"
+  },
+  "ambush": {
+   "min": 1,
+   "max": 5,
+   "why": "7 seen"
+  },
+  "enfeeble": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.2"
+  },
+  "harden": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.2"
+  },
+  "embolden": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.2"
+  },
+  "brittle": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.2"
+  },
+  "herbalist": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.43"
+  },
+  "scavenge": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.23"
+  },
+  "bulldoze": {
+   "min": 1,
+   "max": 4,
+   "why": "pow 0.24"
+  },
+  "exploit": {
+   "min": 1,
+   "max": 4,
+   "why": "its price grows 0.06 a point"
+  }
+ },
+ "flags": [
+  {
+   "id": "water-shrew",
+   "map": 0,
+   "scope": "m0-50",
+   "weak": "L1/3",
+   "ranges": [],
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":null,\"health\":5}): L1 83% of N 12.92 (cap 2 24%), S 2.72: poison 2.72"
+  },
+  {
+   "id": "bee-knight",
+   "kind": "tutorial",
+   "ranges": [],
+   "why": "a T-1 / T-2 tutorial card: its lift breaks the Level 0 reading (tests/budget2 2: stats with its Level 1 skills at N(0), or x0.85 at Level 0); kept as before"
+  },
+  {
+   "id": "cottontail",
+   "kind": "tutorial",
+   "ranges": [],
+   "why": "a T-1 / T-2 tutorial card: its lift breaks the Level 0 reading (tests/budget2 2: stats with its Level 1 skills at N(0), or x0.85 at Level 0); kept as before"
+  },
+  {
+   "id": "pond-trout",
+   "kind": "tutorial",
+   "ranges": [],
+   "why": "a T-1 / T-2 tutorial card: its lift breaks the Level 0 reading (tests/budget2 2: stats with its Level 1 skills at N(0), or x0.85 at Level 0); kept as before"
+  },
+  {
+   "id": "worker-ant",
+   "kind": "token",
+   "ranges": [],
+   "why": "Millipede Hauler spawns it on death (LVL11 prices a spawn by the token's stats at its level): its lift put the Hauler over cap 1 at Level 10 (100.7%); kept as before"
+  }
+ ],
+ "cards": [
+  {
+   "id": "dolphin-knight",
+   "pkg": "BUFF1b",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "effects": {
+     "tide": 2,
+     "guardian": true,
+     "pierce": 2
+    },
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pierce": 3
+      }
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "effects": {
+     "tide": 2,
+     "guardian": true,
+     "pierce": 3
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "skills": {
+       "tide": 3
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 78% L3 73% L10 85%",
+   "after": "L1 92% L3 94% L10 89%",
+   "note": "2/10 -> 3/10 (Level 10 3/14 -> 3/15); pierce 2, L7 3 -> 3, L7 4 (range 3-6); use L1 78% L3 73% L10 85% -> L1 92% L3 94% L10 89%."
+  },
+  {
+   "id": "forager-ant",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 2
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 77% L3 72% L10 97%",
+   "after": "L1 85% L3 79% L10 97%",
+   "note": "1/4 -> 1/5 (Level 10 2/8 -> 2/8); use L1 77% L3 72% L10 97% -> L1 85% L3 79% L10 97% (as far as its caps allow)."
+  },
+  {
+   "id": "soldier-ant",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 91% L3 85% L10 89%",
+   "after": "L1 91% L3 85% L10 89%",
+   "note": "3/7 -> 3/7 (Level 10 3/12 -> 3/12); use L1 91% L3 85% L10 89% -> L1 91% L3 85% L10 89% (not the same line as rivergate-recruit: printed Health -1, given back at Level 4)."
+  },
+  {
+   "id": "owl-sentinel",
+   "pkg": "BUFF1b",
+   "map": 21,
+   "from": {
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 81% L3 76% L10 84%",
+   "after": "L1 94% L3 88% L10 90%",
+   "note": "3/8 -> 3/11 (Level 10 4/11 -> 4/13); use L1 81% L3 76% L10 84% -> L1 94% L3 88% L10 90%."
+  },
+  {
+   "id": "terrier-pup",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 85% L3 79% L10 85%",
+   "after": "L1 93% L3 93% L10 91%",
+   "note": "2/5 -> 2/6 (Level 10 2/9 -> 2/10); use L1 85% L3 79% L10 85% -> L1 93% L3 93% L10 91%."
+  },
+  {
+   "id": "alley-cat",
+   "pkg": "BUFF1b",
+   "map": 41,
+   "from": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "bleed": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "bleed": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 70% L3 66% L10 62%",
+   "after": "L1 92% L3 93% L10 94%",
+   "note": "1/3 -> 2/5 (Level 10 1/4 -> 3/8); use L1 70% L3 66% L10 62% -> L1 92% L3 93% L10 94%."
+  },
+  {
+   "id": "bramble-sprout",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "6": {
+      "skills": {
+       "thorns": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "6": {
+      "skills": {
+       "thorns": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 94% L3 87% L10 78%",
+   "after": "L1 94% L3 87% L10 95%",
+   "note": "1/4 -> 1/4 (Level 10 1/4 -> 2/4); use L1 94% L3 87% L10 78% -> L1 94% L3 87% L10 95%."
+  },
+  {
+   "id": "raven-scout",
+   "pkg": "BUFF1b",
+   "map": 11,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "10": {
+      "attack": 1,
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 62% L3 83% L10 71%",
+   "after": "L1 95% L3 89% L10 96%",
+   "note": "1/4 -> 2/6 (Level 10 2/6 -> 3/8); use L1 62% L3 83% L10 71% -> L1 95% L3 89% L10 96%."
+  },
+  {
+   "id": "riverworks-bastion",
+   "pkg": "BUFF1b",
+   "map": 6,
+   "from": {
+    "health": 35,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 4,
+      "skills": {
+       "armor": 2
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "health": 40,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 3
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "skills": {
+       "armor": 2
+      }
+     },
+     "9": {
+      "health": 3
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 81% L3 78% L10 85%",
+   "after": "L1 92% L3 88% L10 92%",
+   "note": "0/35 -> 0/40 (Level 10 0/47 -> 0/51); use L1 81% L3 78% L10 85% -> L1 92% L3 88% L10 92%."
+  },
+  {
+   "id": "hawk-arrowkeeper",
+   "pkg": "BUFF1b",
+   "map": 5,
+   "from": {
+    "attack": 1,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "dogfighter": 2
+      }
+     },
+     "10": {
+      "skills": {
+       "arrow": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": 3
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "dogfighter": 2
+      }
+     },
+     "10": {
+      "skills": {
+       "arrow": 4
+      }
+     }
+    }
+   },
+   "before": "L1 80% L3 75% L10 89%",
+   "after": "L1 97% L3 91% L10 89%",
+   "note": "1/4 -> 2/4 (Level 10 2/5 -> 2/5); use L1 80% L3 75% L10 89% -> L1 97% L3 91% L10 89%."
+  },
+  {
+   "id": "sea-turtle-elder",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "inspiring": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "inspiring": 3,
+       "armor": 2
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "inspiring": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "skills": {
+       "inspiring": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "inspiring": 3,
+       "armor": 2
+      }
+     },
+     "9": {
+      "health": 2
+     },
+     "10": {
+      "skills": {
+       "inspiring": 4
+      }
+     }
+    }
+   },
+   "before": "L1 88% L3 82% L10 86%",
+   "after": "L1 91% L3 91% L10 92%",
+   "note": "4/10 -> 4/11 (Level 10 4/12 -> 4/15); use L1 88% L3 82% L10 86% -> L1 91% L3 91% L10 92%."
+  },
+  {
+   "id": "golden-eagle-diver",
+   "pkg": "BUFF1b",
+   "map": 25,
+   "from": {
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "daunt": 3
+      }
+     },
+     "7": {
+      "skills": {
+       "daunt": 6,
+       "diurnal": 3,
+       "pounce": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "daunt": 9
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "diurnal": 3,
+       "pounce": 3,
+       "daunt": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "daunt": 4
+      }
+     }
+    }
+   },
+   "before": "L1 82% L3 76% L10 86%",
+   "after": "L1 91% L3 89% L10 94%",
+   "note": "2/5 -> 2/7 (Level 10 2/7 -> 3/8); daunt 2, L4 3, L7 6, L10 9 -> 2, L7 3, L10 4 (range 1-4); use L1 82% L3 76% L10 86% -> L1 91% L3 89% L10 94%."
+  },
+  {
+   "id": "peak-condor",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 3,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "arrow": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "arrow": 3
+      }
+     }
+    }
+   },
+   "before": "L1 82% L3 77% L10 72%",
+   "after": "L1 88% L3 88% L10 90%",
+   "note": "1/3 -> 1/4 (Level 10 1/4 -> 2/5); use L1 82% L3 77% L10 72% -> L1 88% L3 88% L10 90%."
+  },
+  {
+   "id": "gull-thief",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 80% L3 74% L10 99%",
+   "after": "L1 89% L3 83% L10 99%",
+   "note": "1/4 -> 1/5 (Level 10 2/7 -> 2/7); use L1 80% L3 74% L10 99% -> L1 89% L3 83% L10 99% (as far as its caps allow)."
+  },
+  {
+   "id": "feral-tomcat",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "effects": {
+     "speed": {
+      "kind": "swift"
+     },
+     "pierce": 1
+    },
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "pierce": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "speed": {
+      "kind": "swift"
+     },
+     "pierce": 3
+    },
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 95% L3 88% L10 89%",
+   "after": "L1 95% L3 89% L10 89%",
+   "note": "2/5 -> 2/5 (Level 10 2/8 -> 2/8); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 95% L3 88% L10 89% -> L1 95% L3 89% L10 89%."
+  },
+  {
+   "id": "rootworm-colony",
+   "pkg": "BUFF1b",
+   "map": 10,
+   "from": {
+    "attack": 2,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "poisonBarbs": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "poisonBarbs": 2
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 81% L3 76% L10 85%",
+   "after": "L1 95% L3 88% L10 92%",
+   "note": "2/8 -> 3/8 (Level 10 3/9 -> 3/11); use L1 81% L3 76% L10 85% -> L1 95% L3 88% L10 92%."
+  },
+  {
+   "id": "grave-grin-hyena",
+   "pkg": "BUFF1b",
+   "map": 28,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 10,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 70% L3 65% L10 65%",
+   "after": "L1 91% L3 92% L10 93%",
+   "note": "3/8 -> 4/10 (Level 10 3/12 -> 5/15); use L1 70% L3 65% L10 65% -> L1 91% L3 92% L10 93%."
+  },
+  {
+   "id": "otter-kit",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "6": {
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L0 89% L1 89% L3 83% L10 83%",
+   "after": "L0 89% L1 89% L3 90% L10 89%",
+   "note": "2/5 -> 2/5 (Level 10 2/8 -> 2/9); use L0 89% L1 89% L3 83% L10 83% -> L0 89% L1 89% L3 90% L10 89%."
+  },
+  {
+   "id": "bee-forager",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 5
+   },
+   "to": {
+    "health": 7
+   },
+   "before": "L1 75% L3 70% L10 80%",
+   "after": "L1 96% L3 89% L10 95%",
+   "note": "0/5 -> 0/7 (Level 10 0/7 -> 0/9); use L1 75% L3 70% L10 80% -> L1 96% L3 89% L10 95%."
+  },
+  {
+   "id": "tunnel-ant",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "7": {
+      "skills": {
+       "ambush": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "ambush": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "7": {
+      "skills": {
+       "ambush": 4
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "ambush": 5
+      }
+     }
+    }
+   },
+   "before": "L1 84% L3 78% L10 87%",
+   "after": "L1 97% L3 91% L10 90%",
+   "note": "2/8 -> 3/8 (Level 10 3/9 -> 3/10); use L1 84% L3 78% L10 87% -> L1 97% L3 91% L10 90%."
+  },
+  {
+   "id": "ant-scout",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 4
+   },
+   "to": {
+    "health": 5
+   },
+   "before": "L1 86% L3 80% L10 88%",
+   "after": "L1 95% L3 88% L10 94%",
+   "note": "1/4 -> 1/5 (Level 10 2/5 -> 2/6); use L1 86% L3 80% L10 88% -> L1 95% L3 88% L10 94%."
+  },
+  {
+   "id": "duckling",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "attack": 1,
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L0 72% L1 72% L3 67% L10 93%",
+   "after": "L0 97% L1 97% L3 90% L10 93%",
+   "note": "1/4 -> 2/4 (Level 10 2/6 -> 2/6); use L0 72% L1 72% L3 67% L10 93% -> L0 97% L1 97% L3 90% L10 93%."
+  },
+  {
+   "id": "red-dragon",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "arrow": {
+        "v": 6,
+        "type": "fire"
+       }
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "arrow": {
+        "v": 10,
+        "type": "fire"
+       }
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "arrow": {
+        "v": 14,
+        "type": "fire"
+       }
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "health": 3
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 2,
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "fire"
+       }
+      }
+     }
+    }
+   },
+   "before": "L1 76% L3 71% L10 85%",
+   "after": "L1 76% L3 71% L10 85%",
+   "note": "4/16 -> 4/16 (Level 10 7/22 -> 8/22); fireArrow 4, L4 6, L7 10, L10 14 -> 4, L10 5 (range 1-5); use L1 76% L3 71% L10 85% -> L1 76% L3 71% L10 85%."
+  },
+  {
+   "id": "white-dragon",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 3,
+      "skills": {
+       "daunt": 6
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "daunt": 10
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "daunt": 15
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 4
+     },
+     "7": {
+      "attack": 2,
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "daunt": 4
+      }
+     }
+    }
+   },
+   "before": "L1 73% L3 70% L10 80%",
+   "after": "L1 73% L3 70% L10 80%",
+   "note": "5/15 -> 5/15 (Level 10 7/22 -> 8/23); daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4 (range 1-4); use L1 73% L3 70% L10 80% -> L1 73% L3 70% L10 80%."
+  },
+  {
+   "id": "black-dragon",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1,
+      "skills": {
+       "corrode": 4
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "corrode": 5
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "corrode": 7
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1,
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 2
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "corrode": 4
+      }
+     }
+    }
+   },
+   "before": "L1 88% L3 84% L10 93%",
+   "after": "L1 88% L3 84% L10 92%",
+   "note": "7/19 -> 7/19 (Level 10 10/25 -> 10/27); corrode 3, L4 4, L7 5, L10 7 -> 3, L10 4 (range 1-4); use L1 88% L3 84% L10 93% -> L1 88% L3 84% L10 92%."
+  },
+  {
+   "id": "earthworm",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "regen": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "regen": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "regen": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "1": {
+      "health": 1
+     },
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "regen": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "regen": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "regen": 4
+      }
+     }
+    }
+   },
+   "before": "L0 82% L1 71% L3 73% L10 85%",
+   "after": "L0 91% L1 88% L3 89% L10 91%",
+   "note": "0/6 -> 0/7 (Level 10 0/10 -> 0/11); use L0 82% L1 71% L3 73% L10 85% -> L0 91% L1 88% L3 89% L10 91%."
+  },
+  {
+   "id": "guppy",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 5,
+    "levelBonus": {
+     "1": {
+      "attack": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L0 74% L1 64% L3 91% L10 87%",
+   "after": "L0 84% L1 98% L3 91% L10 93%",
+   "note": "1/4 -> 1/5 (Level 10 2/7 -> 2/8); use L0 74% L1 64% L3 91% L10 87% -> L0 84% L1 98% L3 91% L10 93% (as far as its caps allow)."
+  },
+  {
+   "id": "beaver-lumberjack",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "effects": {
+     "delivery": 1,
+     "pierce": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "delivery": 2,
+       "pierce": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "delivery": 1,
+     "pierce": 3
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "delivery": 2,
+       "pierce": 4
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 92% L3 86% L10 89%",
+   "after": "L1 93% L3 87% L10 89%",
+   "note": "2/7 -> 2/7 (Level 10 3/8 -> 3/8); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 92% L3 86% L10 89% -> L1 93% L3 87% L10 89%."
+  },
+  {
+   "id": "crossed-eyes",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "attack": 1,
+    "levelBonus": {
+     "1": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "levelBonus": {
+     "1": {
+      "health": 1
+     },
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L0 66% L1 89% L3 83% L10 83%",
+   "after": "L0 94% L1 89% L3 90% L10 89%",
+   "note": "1/4 -> 2/4 (Level 10 2/8 -> 2/9); use L0 66% L1 89% L3 83% L10 83% -> L0 94% L1 89% L3 90% L10 89%."
+  },
+  {
+   "id": "old-shell",
+   "pkg": "BUFF1b",
+   "map": 4,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "armor": 4
+      }
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "armor": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "armor": 4
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "armor": 5
+      }
+     }
+    }
+   },
+   "before": "L1 70% L3 68% L10 85%",
+   "after": "L1 92% L3 89% L10 92%",
+   "note": "3/9 -> 4/13 (Level 10 4/16 -> 4/19); use L1 70% L3 68% L10 85% -> L1 92% L3 89% L10 92%."
+  },
+  {
+   "id": "echo-matriarch",
+   "pkg": "BUFF1b",
+   "map": 33,
+   "from": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "nocturnal": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 2
+     },
+     "10": {
+      "skills": {
+       "nocturnal": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "skills": {
+       "nocturnal": 3
+      }
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "skills": {
+       "nocturnal": 4
+      }
+     }
+    }
+   },
+   "before": "L1 75% L3 70% L10 80%",
+   "after": "L1 92% L3 92% L10 93%",
+   "note": "2/8 -> 3/10 (Level 10 3/10 -> 4/12); use L1 75% L3 70% L10 80% -> L1 92% L3 92% L10 93%."
+  },
+  {
+   "id": "shoal-shark",
+   "pkg": "BUFF1b",
+   "map": 13,
+   "from": {
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "tide": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 88% L3 82% L10 88%",
+   "after": "L1 92% L3 90% L10 91%",
+   "note": "3/10 -> 3/11 (Level 10 4/13 -> 4/14); tide 3, L4 4, L10 5 -> 3, L10 4 (range 1-4); use L1 88% L3 82% L10 88% -> L1 92% L3 90% L10 91%."
+  },
+  {
+   "id": "badger-lumberjack",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "levelBonus": {
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 86% L3 80% L10 91%",
+   "after": "L1 99% L3 93% L10 91%",
+   "note": "2/10 -> 3/10 (Level 10 3/15 -> 3/15); use L1 86% L3 80% L10 91% -> L1 99% L3 93% L10 91%."
+  },
+  {
+   "id": "moonlit-hare",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 90% L3 84% L10 90%",
+   "after": "L1 90% L3 93% L10 94%",
+   "note": "3/8 -> 3/8 (Level 10 4/11 -> 4/12); use L1 90% L3 84% L10 90% -> L1 90% L3 93% L10 94%."
+  },
+  {
+   "id": "newt-doctor",
+   "pkg": "BUFF1b",
+   "map": 13,
+   "from": {
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "7": {
+      "skills": {
+       "nursing": 3,
+       "herbalist": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "nursing": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "nursing": 3,
+       "herbalist": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "nursing": 4
+      }
+     }
+    }
+   },
+   "before": "L1 74% L3 69% L10 92%",
+   "after": "L1 89% L3 96% L10 92%",
+   "note": "2/5 -> 2/8 (Level 10 3/8 -> 3/8); use L1 74% L3 69% L10 92% -> L1 89% L3 96% L10 92%."
+  },
+  {
+   "id": "eagle-owl-quartermaster",
+   "pkg": "BUFF1b",
+   "map": 25,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "arrow": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "arrow": 3
+      }
+     }
+    }
+   },
+   "before": "L1 85% L3 79% L10 88%",
+   "after": "L1 93% L3 87% L10 91%",
+   "note": "2/6 -> 2/8 (Level 10 3/9 -> 3/10); use L1 85% L3 79% L10 88% -> L1 93% L3 87% L10 91%."
+  },
+  {
+   "id": "pincushion-urchin",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "poisonBarbs": 3
+      }
+     },
+     "7": {
+      "skills": {
+       "poisonBarbs": 4
+      }
+     },
+     "10": {
+      "skills": {
+       "poisonBarbs": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "poisonBarbs": 3
+      }
+     },
+     "7": {
+      "skills": {
+       "poisonBarbs": 4
+      }
+     },
+     "10": {
+      "skills": {
+       "poisonBarbs": 5
+      }
+     }
+    }
+   },
+   "before": "L1 69% L3 64% L10 97%",
+   "after": "L1 74% L3 69% L10 97%",
+   "note": "0/6 -> 0/7 (Level 10 0/7 -> 0/7); use L1 69% L3 64% L10 97% -> L1 74% L3 69% L10 97% (as far as its caps allow)."
+  },
+  {
+   "id": "oystercatcher",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 7,
+    "effects": {
+     "flying": true,
+     "pierce": 2
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 9,
+    "effects": {
+     "flying": true,
+     "pierce": 3
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 86%",
+   "after": "L1 92% L3 91% L10 91%",
+   "note": "2/7 -> 2/9 (Level 10 3/10 -> 3/11); pierce 2 -> 3 (range 3-6); use L1 79% L3 74% L10 86% -> L1 92% L3 91% L10 91%."
+  },
+  {
+   "id": "puffin-diver",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "effects": {
+     "tide": 2,
+     "pierce": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "pierce": 2
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "tide": 2,
+     "pierce": 3
+    },
+    "levelBonus": {
+     "4": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 96% L3 90% L10 98%",
+   "after": "L1 97% L3 90% L10 98%",
+   "note": "3/9 -> 3/9 (Level 10 3/15 -> 3/15); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 96% L3 90% L10 98% -> L1 97% L3 90% L10 98%."
+  },
+  {
+   "id": "kittiwake-flock",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 89% L3 82% L10 92%",
+   "after": "L1 89% L3 91% L10 92%",
+   "note": "1/4 -> 1/4 (Level 10 2/5 -> 2/5); use L1 89% L3 82% L10 92% -> L1 89% L3 91% L10 92%."
+  },
+  {
+   "id": "red-billed-chough",
+   "pkg": "BUFF1b",
+   "map": 25,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "foraging": 3,
+       "herbalist": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "foraging": 3,
+       "herbalist": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 84% L3 79% L10 90%",
+   "after": "L1 90% L3 88% L10 90%",
+   "note": "2/6 -> 2/7 (Level 10 3/8 -> 3/8); use L1 84% L3 79% L10 90% -> L1 90% L3 88% L10 90%."
+  },
+  {
+   "id": "old-sturgeon",
+   "pkg": "BUFF1b",
+   "map": 1,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "armor": 4
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 6
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "tide": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 12,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "armor": 4
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 5
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "tide": 2
+      }
+     }
+    }
+   },
+   "before": "L1 74% L3 72% L10 82%",
+   "after": "L1 93% L3 90% L10 92%",
+   "note": "3/9 -> 4/12 (Level 10 4/12 -> 5/14); armor 2, L4 4, L7 6 -> 2, L4 4, L7 5 (range 1-5); use L1 74% L3 72% L10 82% -> L1 93% L3 90% L10 92%."
+  },
+  {
+   "id": "alligator-gar",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "bleed": 4
+      }
+     },
+     "7": {
+      "skills": {
+       "bleed": 5,
+       "armor": 2
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "bleed": 6
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "bleed": 4
+      }
+     },
+     "7": {
+      "skills": {
+       "bleed": 5,
+       "armor": 2
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "bleed": 6
+      }
+     }
+    }
+   },
+   "before": "L1 89% L3 83% L10 97%",
+   "after": "L1 93% L3 87% L10 97%",
+   "note": "3/9 -> 3/10 (Level 10 3/12 -> 3/12); use L1 89% L3 83% L10 97% -> L1 93% L3 87% L10 97%."
+  },
+  {
+   "id": "fire-ant-raft",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "poison": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "poison": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "poison": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "poison": 3
+      }
+     }
+    }
+   },
+   "before": "L1 85% L3 80% L10 90%",
+   "after": "L1 90% L3 88% L10 94%",
+   "note": "2/7 -> 2/8 (Level 10 3/8 -> 3/9); use L1 85% L3 80% L10 90% -> L1 90% L3 88% L10 94%."
+  },
+  {
+   "id": "wolf-spider-mother",
+   "pkg": "BUFF1b",
+   "map": 9,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "broodkeeper": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "broodkeeper": 2
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 63% L3 62% L10 66%",
+   "after": "L1 92% L3 89% L10 91%",
+   "note": "2/6 -> 3/10 (Level 10 3/9 -> 4/14); use L1 63% L3 62% L10 66% -> L1 92% L3 89% L10 91%."
+  },
+  {
+   "id": "truffle-piglet",
+   "pkg": "BUFF1b",
+   "map": 1,
+   "from": {
+    "attack": 2,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "foraging": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "foraging": 2
+      }
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 80% L3 82% L10 72%",
+   "after": "L1 94% L3 95% L10 93%",
+   "note": "2/8 -> 3/8 (Level 10 2/8 -> 3/11); use L1 80% L3 82% L10 72% -> L1 94% L3 95% L10 93%."
+  },
+  {
+   "id": "krill-swarm",
+   "pkg": "BUFF1b",
+   "map": 15,
+   "from": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "tide": 4
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "tide": 7
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 10
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 65% L3 66% L10 77%",
+   "after": "L1 89% L3 94% L10 90%",
+   "note": "0/7 -> 0/11 (Level 10 0/10 -> 0/15); tide 1, L4 4, L7 7, L10 10 -> 1, L4 2, L7 3, L10 4 (range 1-4); use L1 65% L3 66% L10 77% -> L1 89% L3 94% L10 90%."
+  },
+  {
+   "id": "driftwood-crab",
+   "pkg": "BUFF1b",
+   "map": 4,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "skills": {
+       "armor": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "armor": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "skills": {
+       "armor": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "armor": 4
+      }
+     }
+    }
+   },
+   "before": "L1 88% L3 82% L10 97%",
+   "after": "L1 88% L3 95% L10 97%",
+   "note": "2/8 -> 2/8 (Level 10 3/10 -> 3/10); use L1 88% L3 82% L10 97% -> L1 88% L3 95% L10 97%."
+  },
+  {
+   "id": "nutria-reedcutter",
+   "pkg": "BUFF1b",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 70%",
+   "after": "L1 92% L3 90% L10 93%",
+   "note": "2/8 -> 3/8 (Level 10 3/8 -> 4/12); use L1 79% L3 74% L10 70% -> L1 92% L3 90% L10 93%."
+  },
+  {
+   "id": "hollow-belly-rat",
+   "pkg": "BUFF1b",
+   "map": 20,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "siege": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "siege": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 70% L3 66% L10 68%",
+   "after": "L1 94% L3 87% L10 88%",
+   "note": "3/8 -> 4/11 (Level 10 3/12 -> 4/16); use L1 70% L3 66% L10 68% -> L1 94% L3 87% L10 88%."
+  },
+  {
+   "id": "beachcomber-sanderling",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "foraging": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "foraging": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 80% L3 74% L10 96%",
+   "after": "L1 89% L3 83% L10 96%",
+   "note": "1/4 -> 1/5 (Level 10 2/5 -> 2/5); use L1 80% L3 74% L10 96% -> L1 89% L3 83% L10 96% (as far as its caps allow)."
+  },
+  {
+   "id": "cormorant",
+   "pkg": "BUFF1b",
+   "map": 0,
+   "from": {
+    "levelSkills": {
+     "2": {
+      "pierce": 1
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "diurnal": 2,
+       "pierce": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "levelSkills": {
+     "2": {
+      "pierce": 3
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "diurnal": 2,
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 91% L3 86% L10 92%",
+   "after": "L1 91% L3 87% L10 93%",
+   "note": "2/5 -> 2/5 (Level 10 2/8 -> 2/8); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 91% L3 86% L10 92% -> L1 91% L3 87% L10 93%."
+  }
+ ]
+}

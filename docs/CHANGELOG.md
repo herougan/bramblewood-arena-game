@@ -3,6 +3,7 @@
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
 ## 2026-12-03 Package BUFF1 + LVLFILL1 (skill number ranges, weak cards buffed, Levels 2-9 filled)
+- BUFF1b (BUFF1-1 a): 52 of the owner's 58 weak or out-of-range cards fitted the same way (Bee Drone and four tutorial / token cards kept): weak cards 75 -> 36, numbers out of range 10 -> 0.
 - Skill numbers kept in a sensible range (`numRange` in `canonical/skill-costs.json`: Pierce 3-6, Tide / Regeneration / Daunt 1-4, Sweep 1-5, Fireball / Meteor 1-8 ...; Anhinga Spearbird Pierce 12 -> 6); Maps 0-50 cards under 85% of N at Level 1, 3 or 10 buffed toward 92% in shape, 366 -> 75 (51 of them the owner's, flagged; 24 part way); `fit_2026_12_03.js --fill` fills Levels 2-9 from the owner's Level 1 and 10. Record `docs/balance/buff1-2026-12-03.md`.
 
 ## 2026-12-03 Package ROAD50, phase 2a (Map reference decks for Maps 25-50, a record)

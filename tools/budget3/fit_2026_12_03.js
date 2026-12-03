@@ -379,7 +379,8 @@ function writeLine1(H, d, k, W, from){ const idx = W.findIndex(v=> v != null), l
 const rangedKeys = (H, c, from)=>{ const ks = new Set(); H.LVs(from).forEach(Lv=> Object.entries(H.fxAt(c, Lv, from)).forEach(([k, v])=>{ if((v === true || typeof v === 'number') && rangeOf(k)) ks.add(k); })); return [...ks]; };
 const stepLevels = c=> new Set(Object.keys(c.levelBonus || {}).filter(Lv=> c.levelBonus[Lv] && (c.levelBonus[Lv].attack || c.levelBonus[Lv].health)).map(Number));
 function buffMain(H){
-  const OUT = path.join(L.ROOT, 'docs', 'balance', 'buff1', 'fixes-2026-12-03.json'), BB = ctx.BB, SH1 = H.SH1;
+  // BUFF1b (2026-12-03, BUFF1-1 a): --owner-ok id,id fits those owner cards too; --tag T writes fixes-T-2026-12-03.json with pkg T
+  const TAGB = args.includes('--tag') ? args[args.indexOf('--tag') + 1] : null, OUT = path.join(L.ROOT, 'docs', 'balance', 'buff1', 'fixes' + (TAGB ? '-' + TAGB : '') + '-2026-12-03.json'), BB = ctx.BB, SH1 = H.SH1;
   const scopes = ['m0-50', 'unplaced', 'm51+'], all = L.measure(ctx, cards).filter(r=> scopes.includes(r.scope) && (!ONLY || r.id === ONLY));
   const lowAt = r=> r.rows.filter(x=> x.u1 < BUFF_.LOW).map(x=> x.L === 'start' ? 0 : x.L), minBand = (d, from)=> Math.min(...check(d, from).rows.map(x=> x.u1));
   const useRows = (d, from)=> H.LVs(from).map(Lv=> H.readAt(d, Lv, from));
@@ -389,7 +390,7 @@ function buffMain(H){
     if(!lines.length && !weak) return;
     const lineStr = x=> x.k + ' ' + fmtLine(x.V, from) + ' -> ' + fmtLine(x.W, from) + ' (range ' + x.rg.min + '-' + x.rg.max + ')';
     const ose = ownerStatEdit(c), base = {id: c.id, map: r.map, scope: r.scope, weak: weak ? 'L' + lowAt(r).join('/') : null, ranges: lines.map(lineStr)};
-    if(ctx.OWNER.has(c.id) || ose){ flags.push(Object.assign(base, {kind: 'owner', why: (ose ? 'owner live edit holds its stats (' + JSON.stringify(ose) + ')' : 'owner card (config refit.ownerCards)') + ': ' + why(c, r)})); return; }
+    if((ctx.OWNER.has(c.id) || ose) && !OWNER_OK.has(c.id)){ flags.push(Object.assign(base, {kind: 'owner', why: (ose ? 'owner live edit holds its stats (' + JSON.stringify(ose) + ')' : 'owner card (config refit.ownerCards)') + ': ' + why(c, r)})); return; }
     if(r.status === 'over' && r.scope === 'm0-50'){ flags.push(Object.assign(base, {kind: 'over', why: 'over a cap before: ' + why(c, Object.assign({}, r, {rows: r.rows.filter(x=> !x.ok)}))})); return; }
     const d = clone(c), bad = lines.filter(x=> !writeLine1(H, d, x.k, x.W, from)).map(x=> x.k);
     if(bad.length){ flags.push(Object.assign(base, {kind: 'form', why: 'its line could not be written back: ' + bad.join(', ')})); return; }
@@ -436,6 +437,7 @@ function buffMain(H){
       // a range re-fit that lifts no level's stats keeps the card's own table (no churn)
       if(res && !weak && check(d, from).ok && H.LVs(from).every(Lv=>{ const a = statsAt(res, Lv, from), b = statsAt(c, Lv, from); return 3 * a.a + a.h <= 3 * b.a + b.h; })){ res = d; mode = 'range'; raisedUsed = []; }
       if(!res){ flags.push(Object.assign(base, {kind: 'nofit', why: 'no stat line fits' + (lines.length ? ' after its range' : '') + ': ' + why(c, r)})); return; }
+      if(mode === 'partial' && !lines.length && !raisedUsed.length && minBand(res, from) <= Math.min(...r.rows.map(x=> x.u1)) + 1e-9) return; // BUFF1b: a partial lift that lifts nothing (a table shuffle) is no change
     }
     const keys = ['attack', 'health', 'effects', 'levelSkills', 'levelBonus'], fromF = {}, toF = {};
     keys.forEach(k=>{ const a = c[k] === undefined ? null : c[k], b0 = res[k] === undefined ? null : res[k], empty = v=> v && typeof v === 'object' && !Object.keys(v).length, b = empty(b0) && a == null ? null : b0;
@@ -447,7 +449,7 @@ function buffMain(H){
       ranges: base.ranges, raised: raisedUsed.map(ra=> ra.k + ' ' + fmtLine(ra.V, from) + ' -> ' + fmtLine(ra.W, from))};
     table.push(row);
     const note = `${row.before.stats} -> ${row.after.stats} (Level 10 ${row.before.L10} -> ${row.after.L10})` + (row.ranges.length ? '; ' + row.ranges.join('; ') : '') + (row.raised.length ? '; raised ' + row.raised.join('; ') : '') + `; use ${ua} -> ${ub}` + (mode === 'partial' ? ' (as far as its caps allow)' : '') + '.';
-    fixes.push({id: c.id, pkg: 'BUFF1', map: r.map, from: fromF, to: toF, before: ua, after: ub, note}); });
+    fixes.push({id: c.id, pkg: TAGB || 'BUFF1', map: r.map, from: fromF, to: toF, before: ua, after: ub, note}); });
   // CONTENT11-1 (tests/content12-2026-11-06.js 2): no two in-play non-starter cards share a whole printed line. A twin BUFF1 made: the card on
   // the earlier map gives its new printed Health point back to a Level 4 step (its Level 4-10 unchanged, never under its old stats), else flagged.
   const LMP = require(path.join(L.ROOT, 'tools', 'lib_map_pools.js')), srt = v=> Array.isArray(v) ? v.map(srt) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k=> [k, srt(v[k])])) : v;
