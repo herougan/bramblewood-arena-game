@@ -69,14 +69,14 @@ function game() {
   const names = ['SPELLS_SHELVED', 'isHofVariant', 'hofBlocked', 'RARITY_INTRO', 'SIDE_RARITY_INTRO', 'ROAD_MAIN_FROM', 'ROAD_EPIC_HEROIC_FROM', 'ROAD_NEVER', 'roadNever', 'ROAD_RARITY_STEPS', 'ROAD_RARITY_ALIAS', 'roadRarityStep',
     'rarityRevealedForPlayer', 'packCardReached', 'isBasicPackSource', 'packPoolOf', 'BASIC_PACK_POOLS', 'BASIC_PACK_TIERS', 'packCardPool', 'PACK_RARITY_WEIGHT', 'PACK_NUMBER_OF', 'PACK_COMMON_SHARE', 'PACK_UPPER_SHARE',
     'packNumberOf', 'packCommonShare', 'packRarityClass', 'packRarityShares', 'rollPackCards', 'BONUS_COPY_LADDER', 'BONUS_COPY_ALIAS', 'bonusCopyChance', 'TRACK_STAGES', 'TRACK_LATE', 'TRACK_LATE_MAP', 'trackPick',
-    'SHOP_PACKS_DEFAULT', 'PACK_BUNDLE_DISCOUNT', 'packSetCost', 'mapEndPackId', 'MAP_FREE_PACKS', 'MAP_END_PACKS', 'CONQUEST_NODE_REWARDS', 'SKIRMISH_FIRST_PACK_CARDS', 'RES3_LEVEL_TRACK', 'RES4_LEVEL_LEAVES', 'res3LevelRewardsAt',
+    'SHOP_PACKS_DEFAULT', 'PACK_BUNDLE_DISCOUNT', 'packSetCost', 'PACK_TIER_POOL', 'PACK_TIER_FROM_MAP' /* 2026-12-04 (TESTFIX26): PACKS3b's mapEndPackId and packCardReached read them */, 'mapEndPackId', 'MAP_FREE_PACKS', 'MAP_END_PACKS', 'CONQUEST_NODE_REWARDS', 'SKIRMISH_FIRST_PACK_CARDS', 'RES3_LEVEL_TRACK', 'RES4_LEVEL_LEAVES', 'res3LevelRewardsAt',
     'TRAIL_FREE', 'TRAIL_TIER_COST', 'TRAIL_TIERS', 'RARITY_TIER_BANDS', 'RARITY_DEFS', 'BASE_CARD_LEVEL_CAP', 'isBaseLevelCapped', 'cardMaxLevel', 'RARITY_MAX_LEVEL', 'LEVEL_STEPS'];
   const src = [];
   for (const n of names) { try { src.push(B.grab(n)); } catch (e) { if (!/^(TRACK_LATE|TRACK_LATE_MAP|TRAIL_TIERS|LEVEL_STEPS|RARITY_MAX_LEVEL)$/.test(n)) throw e; } }
   // a multi-name const line (TRAIL_TIER_COST, TRAIL_TIERS ... on one line): grab returns the whole statement once; drop exact duplicates
   const body = uniq(src).join('\n').replace(/econScaleTable\('trail', TRAIL_FREE\);?/, '');
   const env = { getCardDefs: () => D, isUnattainable: G.isUnattainable, isEasterEgg: d => !!(d && (d.easterEgg || (d.source && d.source.kind === 'easteregg'))), isEquipmentDef: d => !!(d && (d.cardType === 'equipment' || d.equip)),
-    cardSourceOf: G.cardSourceOf, basicPackTierOf: G.basicPackTierOf, cardFirstMapList: G.cardFirstMapList, maxCopiesForRarity: G.maxCopiesForRarity, cardBaseLevel: G.cardBaseLevel, statsAtLevel: G.statsAtLevel,
+    cardSourceOf: G.cardSourceOf, basicPackTierOf: G.basicPackTierOf, packTierOfMapNumber: G.packTierOfMapNumber, packMapRange: G.packMapRange /* 2026-12-04 (TESTFIX26): PACKS3b's mapEndPackId and packCardReached (Packs 4-5 from Maps 21 / 32) */, cardFirstMapList: G.cardFirstMapList, maxCopiesForRarity: G.maxCopiesForRarity, cardBaseLevel: G.cardBaseLevel, statsAtLevel: G.statsAtLevel,
     TX: (k, o) => k, antiqueCheck: () => ({ ok: false }) };
   const rt = { rnd: Math.random, reach: 0, owned: {} };
   const MathS = Object.create(Math); MathS.random = () => rt.rnd();
