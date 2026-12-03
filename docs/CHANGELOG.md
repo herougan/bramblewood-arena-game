@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package TESTFIX25 (triage of the 38 CI failures new on 12-03)
+- Tests only: 28 stale pins re-pointed to SHAPE1, BUFF1 / BUFF1b, BUDGET3b, ROAD50 phase 2b, FIELD4, UI1203 and ENG52's pricing (helper `shapedTo` in tests/lib/redesign.js); left: 4 balance numbers (bl, lvl10, trench, tut2) and 4 class C problems (emoji atlas 🛷, two Lab entries without inventory rows, the map focus table, a skill doc's missing file), listed in `docs/test-triage-2026-12-03.md`.
+
 ## 2026-12-03 Package UIFIX4
 - Pip pages on a card's bottom edge are centred again: a pip slot is as wide as the pip shown, not the widest page (ui1203 back to 73/73).
 
