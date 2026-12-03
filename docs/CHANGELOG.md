@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package ROAD52 (ROAD51-1 a levers, one more road round)
+- Thistlewood 1-1 to 1-4: the bramble's Health raised toward the rule (hqHp 14-30) reads 99-100% at every value on seeds 33000, so it is not applied (files `docs/balance/road52-*.jsonl`, `skirmish-pass-road52-*.jsonl`; tool `tools/road52/special.js`).
+
 ## 2026-12-04 Package ENG1204 (Goliath's Shadow stall, Anchor event)
 - An Anchored (or Huge) unit that a Wave push, Converge, Mind Control, Scurry, Tornado, a Restless swap or an ice slide can't move now emits `anchorHold` (how: push / pull / swap / slide), and VFX6's chain clank plays on it instead of on landing; the refusal itself and every fight result are unchanged (card-matrix: only the new event in the histograms). The Goliath's Shadow (36-4) draws 100% because of its data, not the engine: its Pitch Black is tuned to Absolute darkness (`canonical/map-fields.json` 10-B-4, from FIELD3), where every swing and shot without sight misses, the bramble too, and neither the road deck nor the CPU deck has any sight; Pitch Black measures 7 of 30 wins (target 22%).
 
