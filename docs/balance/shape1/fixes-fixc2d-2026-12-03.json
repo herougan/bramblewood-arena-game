@@ -1,0 +1,446 @@
+{
+ "_about": "SHAPE1 (2026-12-03, owner 08:25): tools/budget3/fit_2026_12_03.js --shape --ids mountain-goat-climber,deep-cave-troll,quillback-elder,nightshade-moth,alpine-swift,alpine-salamander,apollo-butterfly --tag fixc2d; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "counts": {
+  "before": {
+   "cards": 7,
+   "attack0": 0,
+   "ratioL1": {
+    "p25": 3.25,
+    "median": 4,
+    "p75": 4,
+    "under2_5": 0,
+    "in2_5to4": 7,
+    "over4": 0
+   },
+   "ratioL10": {
+    "p25": 3,
+    "median": 3.33,
+    "p75": 3.5,
+    "under2_5": 0,
+    "in2_5to4": 7,
+    "over4": 0
+   },
+   "params": {
+    "printed": 9,
+    "at1": 2,
+    "pctAt1": 22.2,
+    "allLevels": 107,
+    "allLevelsAt1": 16,
+    "pctAllLevelsAt1": 15
+   },
+   "skillShare": {
+    "skilled": 7,
+    "L1median": 0.16,
+    "L1p75": 0.22,
+    "L10median": 0.14,
+    "L10p25": 0.08,
+    "L10p75": 0.22
+   },
+   "band": {
+    "band": 7,
+    "over": 0,
+    "under": 0
+   }
+  },
+  "after": {
+   "cards": 7,
+   "attack0": 0,
+   "ratioL1": {
+    "p25": 3,
+    "median": 4,
+    "p75": 4,
+    "under2_5": 0,
+    "in2_5to4": 7,
+    "over4": 0
+   },
+   "ratioL10": {
+    "p25": 3,
+    "median": 3.33,
+    "p75": 3.5,
+    "under2_5": 0,
+    "in2_5to4": 7,
+    "over4": 0
+   },
+   "params": {
+    "printed": 9,
+    "at1": 2,
+    "pctAt1": 22.2,
+    "allLevels": 107,
+    "allLevelsAt1": 16,
+    "pctAllLevelsAt1": 15
+   },
+   "skillShare": {
+    "skilled": 7,
+    "L1median": 0.16,
+    "L1p75": 0.22,
+    "L10median": 0.14,
+    "L10p25": 0.08,
+    "L10p75": 0.22
+   },
+   "band": {
+    "band": 7,
+    "over": 0,
+    "under": 0
+   }
+  }
+ },
+ "lacking": {
+  "siege": {
+   "kind": "lacking",
+   "cards": [
+    "deep-cave-troll"
+   ]
+  },
+  "offspring": {
+   "kind": "notsize",
+   "cards": [
+    "alpine-salamander"
+   ]
+  }
+ },
+ "trimmed": [],
+ "flags": [],
+ "cards": [
+  {
+   "id": "mountain-goat-climber",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "herbalist": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "skills": {
+       "herbalist": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 97% L3 96% L10 97%",
+   "after": "L1 97% L3 90% L10 97%",
+   "note": "2/8 -> 2/8 (Level 10 3/10 -> 3/10); use L1 97% L3 90% L10 97%."
+  },
+  {
+   "id": "deep-cave-troll",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "health": 16,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 4,
+      "skills": {
+       "siege": 2
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 15,
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "siege": 2
+      }
+     },
+     "10": {
+      "health": 4
+     }
+    }
+   },
+   "before": "L1 100% L3 94% L10 97%",
+   "after": "L1 97% L3 91% L10 97%",
+   "note": "5/16 -> 5/15 (Level 10 6/22 -> 6/22); use L1 97% L3 91% L10 97%."
+  },
+  {
+   "id": "quillback-elder",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "health": 13,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": {
+        "v": 2,
+        "type": "fire"
+       }
+      }
+     },
+     "7": {
+      "skills": {
+       "armor": 3,
+       "crack": 3,
+       "arrow": {
+        "v": 4,
+        "type": "fire"
+       }
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "fire"
+       }
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": {
+        "v": 2,
+        "type": "fire"
+       }
+      }
+     },
+     "7": {
+      "skills": {
+       "armor": 3,
+       "crack": 3,
+       "arrow": {
+        "v": 4,
+        "type": "fire"
+       }
+      }
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "fire"
+       }
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 98%",
+   "after": "L1 92% L3 86% L10 98%",
+   "note": "4/13 -> 4/11 (Level 10 4/14 -> 4/14); use L1 92% L3 86% L10 98%."
+  },
+  {
+   "id": "nightshade-moth",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "backstab": 3,
+       "paralysisPowder": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "paralysisPowder": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "backstab": 3,
+       "paralysisPowder": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "paralysisPowder": 4
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 95%",
+   "after": "L1 98% L3 92% L10 95%",
+   "note": "2/8 -> 2/8 (Level 10 3/9 -> 3/9); use L1 98% L3 92% L10 95%."
+  },
+  {
+   "id": "alpine-swift",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "dogfighter": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "dogfighter": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "skills": {
+       "dogfighter": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "dogfighter": 4
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 98% L10 96%",
+   "after": "L1 98% L3 91% L10 91%",
+   "note": "2/8 -> 2/8 (Level 10 3/9 -> 3/8); use L1 98% L3 91% L10 91%."
+  },
+  {
+   "id": "alpine-salamander",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "skills": {
+       "regen": 3
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "regen": 4
+      }
+     },
+     "8": {
+      "skills": {
+       "offspring": 2
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "offspring": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "regen": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "regen": 4
+      }
+     },
+     "8": {
+      "skills": {
+       "offspring": 2
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "offspring": 5
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 98%",
+   "after": "L1 98% L3 92% L10 98%",
+   "note": "3/12 -> 3/12 (Level 10 4/14 -> 4/14); use L1 98% L3 92% L10 98%."
+  },
+  {
+   "id": "apollo-butterfly",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "paralysisPowder": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "paralysisPowder": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "paralysisPowder": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "paralysisPowder": 4
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 91% L10 96%",
+   "after": "L1 98% L3 91% L10 96%",
+   "note": "2/8 -> 2/8 (Level 10 3/10 -> 3/10); use L1 98% L3 91% L10 96%."
+  }
+ ]
+}

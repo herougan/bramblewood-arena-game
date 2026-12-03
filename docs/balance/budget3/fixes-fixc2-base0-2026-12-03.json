@@ -1,0 +1,114 @@
+{
+ "_about": "FIXC2b (2026-12-03, owner: \"Apply all 16 now\"): the 9 base-0 cards the corrected BUDGET3 Level 0 check flags; hand-searched stat pairs inside the band at Levels 0/1/3/10; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "compost-grub",
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 2,
+    "health": 5
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "bear-cub",
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "fox-kit",
+   "from": {
+    "attack": 2,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "otter-kit",
+   "from": {
+    "attack": 2,
+    "health": 5
+   },
+   "to": {
+    "attack": 2,
+    "health": 4
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "otter-paddler",
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 4
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "river-carp",
+   "from": {
+    "attack": 2,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "pond-duck",
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 4
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "burrow-rabbit",
+   "from": {
+    "attack": 2,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  },
+  {
+   "id": "acorn-chipmunk",
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 4
+   },
+   "why": "FIXC2b: Level 0 check (N(0)); smallest change, ratio in 1:2.5-4 where it fits"
+  }
+ ]
+}
