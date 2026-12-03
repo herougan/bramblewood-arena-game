@@ -5235,5 +5235,6 @@
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "需要旁边有一个空格（先选外侧）。面对任一半的敌人都会攻击它；它攻击面对自身格子的敌人，否则攻击另一半前方的敌人。它无法被移动。",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "硬币：本回合此方先攻，平局时其技能先结算。",
  "{att} prepares {name}: Wait -{n}.": "{att}让{name}做好准备：等待-{n}。",
- "On this board it takes 1 slot.": "在此棋盘上只占1个格子。"
+ "On this board it takes 1 slot.": "在此棋盘上只占1个格子。",
+ "Rain can roll in during a battle, and stop again.": "战斗中可能突然下雨，也可能再次停下。"
 }

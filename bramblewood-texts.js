@@ -733,7 +733,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "tutorial.your-best-clear-on-each-skirmish": "🏆 Your best clear on each skirmish earns a Rank. S is the rarest.",
   "tutorial.pvp-tickets-come-back-one-an": "🎟️ PvP tickets come back one an hour, up to 10.",
   "tutorial.fire-creatures-burn-away-when-they": "🔥 Fire creatures burn away when they fall.",
-  "tutorial.it-only-rains-about-one-hour": "🌧️ It only rains about one hour in ten, and the rain follows you into battle.",
+  "tutorial.it-only-rains-about-one-hour": "🌧️ Rain can roll in during a battle, and stop again.",
   "tutorial.hidden-cards-join-your-codex-the": "✨ Hidden cards join your Codex the first time you see one in play.",
   "tutorial.quests-come-in-tiers-claim-one": "📜 Quests come in tiers: claim one to reveal the next.",
   "tutorial.the-forge-raises-a-card-s": "🔨 The Forge raises a card’s attack and health, up to level 10.",
