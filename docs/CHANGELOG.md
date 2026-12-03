@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package UIFIX4
+- Pip pages on a card's bottom edge are centred again: a pip slot is as wide as the pip shown, not the widest page (ui1203 back to 73/73).
+
 ## 2026-12-03 Package ROAD50 follow-up (test pin)
 - content12's 17-8 check reads the fight line with ROAD50's `enemyLevel` between key and kind.
 

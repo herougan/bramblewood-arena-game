@@ -11157,6 +11157,7 @@
   .badge-cycle{display:inline-grid !important; position:relative;}
   .badge-cycle .bc-item{grid-area:1 / 1; opacity:0; transition:opacity .4s ease, transform .4s ease; transform:translateY(3px);}
   .badge-cycle .bc-item.is-shown{opacity:1; transform:none;}
+  .badge-cycle .bc-item:not(.is-shown){position:absolute; left:50%; top:0; translate:-50% 0;} /* 2026-12-03 (UIFIX4): the slot is as wide as the pip shown, not the widest page (pips of unequal width sat 1-3 px off-centre); the hidden pages are out of flow */
   .badges .badge-cycle.is-gone{display:none !important;} .badge-cycle .bc-item{justify-self:center;} /* 2026-12-03 (UI1203): a short last page (2 of 5) loses its empty slots, so the centred strip centres it */
   .badge-cycle::after{content:""; position:absolute; right:-2px; bottom:-1px; width:5px; height:5px; border-radius:50%; background:#ffd56e; box-shadow:0 0 4px rgba(255,213,110,.9); opacity:.85;}
   @media (prefers-reduced-motion: reduce){ .badge-cycle .bc-item{transition:none;} }
