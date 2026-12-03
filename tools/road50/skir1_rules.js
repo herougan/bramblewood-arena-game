@@ -15,7 +15,7 @@ const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const UT = {}; J('canonical/unit-themes.json').units.forEach(u=>{ UT[u.id] = u; }); const AT = {}; J('canonical/animal-tags.json').cards.forEach(t=>{ AT[t.id] = t; });
 const family = id=> (UT[id] || {}).animalGroup || (AT[id] || {}).group || (D[id] || {}).animal || id;
 const S3SLACK = (()=>{ try{ return J('docs/balance/skir3/slack-2026-11-12.json').maps || {}; }catch(e){ return {}; } })();
-const K14_OK = {'6-3': ['constrictor-coil x2']}; // as skir1 (REFIT11-2 a)
+const K14_OK = {'6-3': ['constrictor-coil x2'], '0-B-3': ['earthworm x4']}; // as skir1 (REFIT11-2 a; 2026-12-04 ROAD52: ROAD51-1 a, Root Gate only)
 const MIN = {cost1: 4, cost0: 3, wait1: 4, wait0: 3, lumber: 2, plain: 2, status: 2}; // skir1 3: each kind the map's decks show, up to what the pools hold
 let mapsCache = null; const fc = {}, mc = {};
 const mapOf = id=> (mapsCache = mapsCache || L.maps()).find(m=> m.id === id) || null;

@@ -15,7 +15,7 @@
 // Trials play --games games on --seed (seed + 37g; not the measure seeds). The leader, showcase, size and theme stay (a new card comes from the map's
 // list only). Output: docs/balance/<fixes>.jsonl for `node tools/skirmish_pass.js apply --fixes=<fixes>`.
 //   node tools/road51/repick.js --from=<tag>[,<tag>] --codes=12-4,11-7 [--games=100] [--seed=6100] [--fixes=road51-r1-fixes] [--screen=24] [--sgames=40]
-//        [--steps=4] [--confirm=3]
+//        [--steps=4] [--confirm=3] [--tag='2026-12-04 (ROAD52)']   (--tag, 2026-12-04 ROAD52: the date and package the note starts with)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -95,7 +95,7 @@ for(const code of CODES){
   }
   const deckChanged = deckMoves.length > 0, changed = deckChanged || enemyLevel !== undefined || shield !== undefined;
   const bits = [enemyLevel !== undefined ? `Enemy level ${enemyLevel}` : '', shield !== undefined ? `Shield ${shield}` : '', deckChanged ? deckMoves.join('; ') : ''].filter(Boolean).join(', ');
-  const note = `2026-12-03 (ROAD51): toward the road curve (target ${want}), ${trail[0].win} -> ${cur.win} at ${GAMES} games on seeds ${SEED}; ${bits}`;
+  const note = `${opt('tag', '2026-12-03 (ROAD51)')}: toward the road curve (target ${want}), ${trail[0].win} -> ${cur.win} at ${GAMES} games on seeds ${SEED}; ${bits}`;
   const out = {map: f.m.id, key: f.n.key, code, name: f.n.name, kind: f.n.kind || 'skirmish', target: want, lo, hi, before: row.win, start: trail[0].win, after: cur.win, good: good(cur.win), ms: Date.now() - t0, apply: changed};
   if(changed){ out.deck = node.deck; out.note = note; } if(enemyLevel !== undefined) out.enemyLevel = enemyLevel; if(shield !== undefined) out.shieldOverride = shield;
   out.trail = trail; fs.appendFileSync(FIX, JSON.stringify(out) + '\n');

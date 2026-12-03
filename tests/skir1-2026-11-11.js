@@ -88,12 +88,16 @@ for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   // 2026-12-03 (TESTFIX23): the size is SKDESIGN1's (it kept the sizes the road tunes set; MAPORDER1 made six side maps main maps, so SIDE2-2 e's smaller
   // side decks no longer read as side); ROADFIX8-1 a and SIDE2-2 e still apply on top
   const size0 = sk ? L.size(sk.deck) : p.size;
-  ok(L.size(d) === size0 || (f.side && L.size(d) < size0) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20), `${code}: deck size kept (${size0}${sk ? ', SKDESIGN1' : ''})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
+  // 2026-12-04 (ROAD52): ROAD51-1 a (decided 12-03) grows Clovermead's run-dry decks to 15 cards from its list; 1-A-4 (code 2-4) kept it on fresh seeds
+  const ROAD51_GROW15 = new Set(['1-A-4']);
+  ok(L.size(d) === size0 || (f.side && L.size(d) < size0) || (ROADFIX8_GROW.has(code) && L.size(d) <= 20) || (ROAD51_GROW15.has(code) && L.size(d) === 15),`${code}: deck size kept (${size0}${sk ? ', SKDESIGN1' : ''})`); // 2026-11-15 (BALREL1, SIDE2-2 e): side decks may be smaller
   ids.forEach(id => ok(f.pool.includes(id) || SIDE2_OPEN[code], `${code}: ${id} is from the fight's pool (its map's list, its own first-clear cards or leaders, in the rarity cap)`));
   ok(ids.length >= f.dMin && ids.length <= f.dMax, `${code}: ${ids.length} different cards (${f.dMin}-${f.dMax})`);
   ids.forEach(id => ok(d[id] <= f.cap(id), `${code}: ${id} x${d[id]} within its cap ${f.cap(id)}`));
   // 2026-11-24 (ROADFIX3): REFIT11-2 a (owner 11-22 21:28) lets 6-3 Toad Chorus carry one pool card at 2 copies (REFIT20: Constrictor Coil x2)
-  const K14_OK = { '6-3': ['constrictor-coil x2'] };
+  // 2026-12-04 (ROAD52): ROAD51-1 a (decided 12-03) gives Root Gate 0-B-3 (code 12-3) one K14 exception: K14 and 6 different cards left no legal swap at 33-41%
+  // (target 60); Earthworm x4 for the Beetle Grunts (worms at the root gate) reads 41 -> 55 on fresh seeds. 0-B-3 only; the rule is unchanged for every other fight
+  const K14_OK = { '6-3': ['constrictor-coil x2'], '0-B-3': ['earthworm x4'] };
   ok(!f.k14(d).filter(x => !(K14_OK[code] || []).includes(x)).length || SIDE2_OPEN[code], `${code}: K14 (${f.k14(d).join('; ')})`);
   if (f.unlock < 21) ids.forEach(id => ok(!M.stone(D[id]), `${code}: no Stone card before Map 21 (${id})`));
   G.NODE_MAP_HINT.set(n, m.id); const now = G.skirmishLeadersOf(n, m.id) || [];
