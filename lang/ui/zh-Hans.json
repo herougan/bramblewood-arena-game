@@ -4935,5 +4935,15 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} 托起了 {v2}，但它被卡住了：只能在原地晃动。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1} 把 {v2} 向{v3}猛撞到旁边的单位上！",
  "＋ Add": "＋ 添加",
- "＋ Befriend": "＋ 交个朋友"
+ "＋ Befriend": "＋ 交个朋友",
+ "Rimefire Coffer": "霜火宝匣",
+ "Gloomroot Trunk": "幽根箱笼",
+ "Frost Peddler": "霜雪货郎",
+ "Mossback Trader": "苔背商人",
+ "A sledge piled with coffers. Half are frosted, half are still warm.": "一架堆满宝匣的雪橇。一半结着霜，一半还温热。",
+ "Rimefire Coffers. Ice and fire in one box?": "霜火宝匣。冰与火装在一个盒子里？",
+ "Open the warm ones first.": "先开温热的那些。",
+ "A tortoise trader, trunks strapped to a mossy shell.": "一只乌龟商人，长满青苔的壳上绑着箱笼。",
+ "Gloomroot Trunks. They smell of deep soil.": "幽根箱笼。闻起来有深土的气味。",
+ "Slow trader, good stock. Take your time.": "商人慢，货色好。慢慢挑。"
 }

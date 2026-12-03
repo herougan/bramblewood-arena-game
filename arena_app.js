@@ -4824,7 +4824,7 @@ const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MA
 // 2026-12-01 (package MAPORDER1-D, PACKS2 a, owner 12-01 07:48): the basic packs' map ranges; Packs 1-5 hold cards, 6+ are the owner's schedule to Map 190.
 // A pack's source tier is its number up to 10, then 100 + its number (Pack 11 = tier 111), so it never reads as the Factions pool (11) or the Mystery Booster (99).
 const PACK_SCHEDULE = [[1, 0, 6], [2, 7, 12], [3, 13, 20], [4, 21, 31], [5, 32, 40], [6, 41, 50], [7, 51, 60], [8, 61, 70], [9, 71, 80], [10, 81, 90], [11, 91, 100], [12, 101, 115], [13, 116, 130], [14, 131, 145], [15, 146, 160], [16, 161, 175], [17, 176, 190]].map(([pack, from, to])=> ({pack, from, to, tier: pack <= 10 ? pack : 100 + pack}));
-const PACK_TIER_FROM_MAP = {1: 0, 2: 7, 3: 13}; // the end-of-map packs that pay a pool (bronze, silver, gold: mapEndPackId)
+const PACK_TIER_FROM_MAP = {1: 0, 2: 7, 3: 13, 4: 21, 5: 32}; // the end-of-map packs that pay a pool (bronze, silver, gold, rimefire, gloomroot: mapEndPackId); 2026-12-03 (PACKS3b): + Packs 4 and 5
 // 2026-12-01 (package FACTION2, FACTION2-1..3 a; docs/design/faction2-2026-12-01.json): each side's predictable track, [step, card]: step = the main map
 // whose first clear gives it ('T1' / 'T2': the tutorial's two faction windows, Map 0); a Common comes as 2 copies. A card enters the Factions pool on
 // that map, which is also its budget map (cardObtainMap). FACTION2_GENERIC: the side-neutral Ford folk, [map, card], only in a faction pack's open slot.
@@ -20017,6 +20017,17 @@ const DIALOGUES = {
     {who:'swiftpaw', text:'Highcrest Cases. I’ve heard of those.', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
     {label:'go', who:'traveller', text:'Look first. Buy second. Regret never.'},
   ]},
+  // 2026-12-03 (package PACKS3b): the Pack 4 and Pack 5 merchants
+  unlock_shop4: {lines:[
+    {who:'traveller', text:'A sledge piled with coffers. Half are frosted, half are still warm.'},
+    {who:'swiftpaw', text:'Rimefire Coffers. Ice and fire in one box?', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
+    {label:'go', who:'traveller', text:'Open the warm ones first.'},
+  ]},
+  unlock_shop5: {lines:[
+    {who:'traveller', text:'A tortoise trader, trunks strapped to a mossy shell.'},
+    {who:'swiftpaw', text:'Gloomroot Trunks. They smell of deep soil.', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
+    {label:'go', who:'traveller', text:'Slow trader, good stock. Take your time.'},
+  ]},
   unlock_wanderer: {lines:[
     {who:'traveller', text:'Someone made camp here. Someone who doesn’t stay anywhere long.'},
     {who:'swiftpaw', text:'The wandering trader! The one with the mystery boosters.', options:[{label:'Where are they?', goto:'go'}], silent:'go'},
@@ -20631,6 +20642,9 @@ const FEATURE_SPOTS = [
   // the maps in 21-25 that's not already oversubscribed"): on Map 21, past its third fight.
   {key:'stomp', icon:'🐾', name:'Stomping Grounds', mapNumber:21, get map(){ return mapIdAt(21); }, get after(){ return nthFightKey(this.map, 3); }, dialogue:'unlock_stomp', tabs:['stomp'], go:()=> switchTab('stomp')},
   {key:'testlab', icon:'🧪', name:'Test Lab', mapNumber:21, get map(){ return mapIdAt(21); }, after:null, dialogue:'unlock_testlab', tabs:['sandbox'], go:()=>{ playSubTab = 'sandbox'; switchTab('play'); }},
+  // 2026-12-03 (package PACKS3b): Pack 4 (Rimefire Coffers) from Map 21, Pack 5 (Gloomroot Trunks) from Map 32, as the Map 0-20 merchants.
+  {key:'shop4', icon:'🛷', name:'Frost Peddler', mapNumber:21, get map(){ return mapIdAt(21); }, after:null, dialogue:'unlock_shop4', tabs:[], merchant:true, pack:'rimefire', go:()=> switchTab('shop')},
+  {key:'shop5', icon:'🐢', name:'Mossback Trader', mapNumber:32, get map(){ return mapIdAt(32); }, after:null, dialogue:'unlock_shop5', tabs:[], merchant:true, pack:'gloomroot', go:()=> switchTab('shop')},
   // Flea Market (2026-10-10, user: "The Market becomes its own page, renamed Flea Market. Unlocked at Map 30"): player
   // trading moves out of the Shop into its own place, on Map 31 (Map 30 under the numbering of the day). Since 2026-11-30 (MAPORDER1-B)
   // Map 31 is charted (Eye of the Volcano), so the spot opens there on the road; before, only Admin → unlocks opened it.
@@ -60001,10 +60015,10 @@ function skirmishDropRarityRoll(mapNo, rng){
 // The card: only pack cards of the basic pack pool (pool 1; the faction pool 11 has its own track) that the player has reached by map (packCardPool →
 // packCardReached). Half the time one of this fight's own enemy cards of that rarity; otherwise another card of that rarity from the pack, or the
 // pack directly when the fight has none at that rarity. A rarity with no card in reach steps down until one has.
-function skirmishDropPick(node, rar, rng){
+function skirmishDropPick(node, rar, rng, tier){
   rng = rng || Math.random;
   const defs = getCardDefs(), ladder = RARITY_DEFS.filter(r=> !r.as && r.key !== 'starter').map(r=> r.key), base = id=> String(id).replace(/~(raid|exposed|illusory)$/, '');
-  const poolIds = packCardPool(defs, 'basic', false, true /* RW3: a drop keeps the map / rarity gate; RW5: every pack tier */).concat(typeof rw3GeneralIds === 'function' ? rw3GeneralIds(defs) : []).filter(id=>{ const d = defs[id]; return d && !d.hero && d.cardType !== 'materia' && !isEquipmentDef(d) && !isEasterEgg(d) && !(d.archetypes||[]).includes('Castle'); }), inPool = new Set(poolIds);
+  const poolIds = (tier === 4 || tier === 5 ? packCardPool(defs, tier, true, true) /* 2026-12-03 (PACKS3b): on Maps 21-40 the map's own pack */ : packCardPool(defs, 'basic', false, true /* RW3: a drop keeps the map / rarity gate; RW5: every pack tier */)).concat(typeof rw3GeneralIds === 'function' ? rw3GeneralIds(defs) : []).filter(id=>{ const d = defs[id]; return d && !d.hero && d.cardType !== 'materia' && !isEquipmentDef(d) && !isEasterEgg(d) && !(d.archetypes||[]).includes('Castle'); }), inPool = new Set(poolIds);
   const deckPack = [...new Set(Object.keys(node.deck || {}).map(base))].filter(id=> inPool.has(id)), at = (ids, r)=> ids.filter(id=> (defs[id].rarity === 'starter' ? 'common' : (defs[id].rarity || 'common')) === r), pick0 = a=> a[Math.floor(rng() * a.length)];
   // 2026-10-23 (package RW5, owner 19:36: "only give 1 per card"): a card you don't own yet first, while the list has one
   const pick = a=>{ let f = []; try{ if(typeof REWARD_NEW_FIRST !== 'undefined' && REWARD_NEW_FIRST && typeof copiesOwned === 'function') f = a.filter(id=> !copiesOwned(id)); }catch(e){} return pick0(f.length ? f : a); };
@@ -60015,7 +60029,7 @@ function skirmishDropPick(node, rar, rng){
   }
   return null;
 }
-function skirmishDropRoll(node, mapId, rng){ const rr = skirmishDropRarityRoll(mapNumberOf(mapId), rng), id = skirmishDropPick(node, rr.rar, rng); return {id, base: rr.base, rar: rr.rar}; }
+function skirmishDropRoll(node, mapId, rng){ const no = mapNumberOf(mapId), rr = skirmishDropRarityRoll(no, rng), id = skirmishDropPick(node, rr.rar, rng, no != null && typeof packTierOfMapNumber === 'function' ? packTierOfMapNumber(no) : null); return {id, base: rr.base, rar: rr.rar}; }
 function rollSkirmishCardDrop(node, mapId, opts, chance){
   if(Math.random() >= (chance != null ? chance : SKIRMISH_DROP_CHANCE)) return null;
   const r = skirmishDropRoll(node, mapId); if(!r.id || !dropRankOk(node, mapId, r.id, opts)) return null;
@@ -62187,14 +62201,14 @@ async function importDeckCodeFlow(btnEl){
 // a localStorage-persisted admin edit (see saveShopPacksOverride/renderRollTableAdmin) on top of
 // this default, falling back cleanly if no override exists or it fails to parse. This default
 // array itself is never mutated at runtime.
-const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5}; // % of a Materia Unit per booster (forge economy v2)
+const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5 // % of a Materia Unit per booster (forge economy v2)
 // Pack numbers (2026-10-16, placement and rarity; user: "packs after Map 20 progressively contain fewer and fewer commons. Pack 1-3
 // contain 40-50% common. Pack 4-6 will contain 35-45%. Pack 7 onwards, 30-35%, 30% is the floor"). Packs count in the order they go
 // on sale along the road: Pack 1 the Hedgerow Pouch (Map 5), Pack 2 the Tidemire Chest (Map 8), Pack 3 the Highcrest Case (Map 13).
 // Those three are the Map 0–20 packs; Pack 4 on are the packs that open after Map 20, so "after Map 20, fewer commons" and the
 // per-pack bands say the same thing. The Mystery Booster has no number: it keeps its own rarity weights. A pack's commons are a
 // fixed share of every card it gives (packCommonShare); the other rarities split the rest by PACK_UPPER_SHARE.
-const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3};
+const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5};
 const PACK_COMMON_SHARE = [null, 50, 46, 42, 40, 38, 36, 35, 34, 33, 32, 31, 30]; // % commons by pack number; 30 from Pack 12 on (the floor)
 function packNumberOf(p){ if(!p) return null; const n = p.packNo != null ? +p.packNo : PACK_NUMBER_OF[p.baseId || p.id]; return n > 0 ? n : null; }
 function packCommonShare(no){ if(!(no > 0)) return null; return no < PACK_COMMON_SHARE.length ? PACK_COMMON_SHARE[no] : 30; }
@@ -62234,6 +62248,11 @@ const SHOP_PACKS_DEFAULT = [
   // don't come out of any other pack.
   {id:'mystery', name:'Mystery Booster', icon:'❓', cost:{gold:120, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0, pool:99, foilChance:0.02, foilGuaranteed:false},
   {id:'gold', packNo:3, name:'Highcrest Case', icon:'🏔️', cost:{gold:125, gems:0}, collectorCost:{gold:1500, gems:180}, cards:5, newGuaranteed:true, dust:0, metal:0, kroon:3, levelChance:0.8, unlockChance:0.20, pool:3 /* RW5: Pack 3 (Maps 14-20) */, foilChance:0.02, foilGuaranteed:false}, // comingSoon dropped 2026-10-12: sold by the Gilded Caravan (Map 13)
+  // 2026-12-03 (package PACKS3b, PACKS3-2 a): Pack 4, the Rimefire Coffer (Maps 21-31: the taiga, the ice and the volcano), from the Frost Peddler on Map 21,
+  // and Pack 5, the Gloomroot Trunk (Maps 32-40: the caves, the deep dark and the jungle), from the Mossback Trader on Map 32. Prices go on up the ladder
+  // (x1.25 a pack: 80, 100, 125, 155, 195); the Collector pack is 6x (advancedPackOf); the rest as the Highcrest Case.
+  {id:'rimefire', packNo:4, name:'Rimefire Coffer', icon:'❄️', cost:{gold:155, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:4, foilChance:0.02, foilGuaranteed:false},
+  {id:'gloomroot', packNo:5, name:'Gloomroot Trunk', icon:'🍄', cost:{gold:195, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:5, foilChance:0.02, foilGuaranteed:false},
 ];
 const FOIL_FINISHES = [
   {key:'auto', label:'By rarity', hint:'pearl for Rare to Super Rare, rainbow for Epic up to Unique, cosmos for Legendary and up'},
@@ -62247,7 +62266,7 @@ const FOIL_FINISHES = [
 const PACK_FOIL_FINISHES_DEFAULT = {auto:60, nacre:4, prism:9, hex:8, etched:7, ice:7, reverse:6, gold:3, aurora:3, galaxy:2, molten:2, frost:3, oilslick:3, sakura:3, sparkle:3, scanline:2, old:2};
 // 2026-10-23 (package RW5, item 15): the basic packs' own pools (packCardPool). A saved admin edit or a published table from before RW5 says
 // pool 1 for all three; that old default is read as the pack's own pool. Any other pool an admin picked is kept.
-const PACK_TIER_POOL = {bronze:1, silver:2, gold:3};
+const PACK_TIER_POOL = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5};
 function normalizePack(p){
   const o = Object.assign({pool:1, foilChance:0.01, foilGuaranteed:false}, p); // RW3: default 1% (was 4%)
   if(PACK_TIER_POOL[o.id] && (+o.pool || 1) === 1) o.pool = PACK_TIER_POOL[o.id]; // RW5
@@ -62302,7 +62321,7 @@ function getShopPacks(){
 // pack, with 5 cards instead, and costing 12x as much. These 5 cards have 10x higher chance to have foil treatments ... This
 // pack also has 5 bonus cards"). Once you reach the map 25 past where a pack first goes on sale, an Advanced version sits
 // beside it: 5 cards at ten times the foil chance, plus 5 bonus cards at the usual odds, for 12× the price.
-const PACK_SALE_MAP = {bronze:5, silver:8, gold:13};
+const PACK_SALE_MAP = {bronze:5, silver:8, gold:13, rimefire:21, gloomroot:32};
 const RES3_COLLECTOR_CARDS = 5; // RES3 (2026-10-26, G15): a Collector pack's cards
 function advancedPackOf(p){
   const n = p.cards||PACK_DEFAULT_CARDS, foil = Math.min(0.9, (+p.foilChance||0.02) * 10);
@@ -63434,7 +63453,7 @@ const BASIC_PACK_POOLS = [1]; // 2026-10-13 (user: "the otters and hummingbirds 
 // yet; tools/rw5_pack_tiers_2026_10_23.js set them). Pack 1 is the Hedgerow Pouch, 2 the Tidemire Chest, 3 the Highcrest Case
 // (PACK_TIER_POOL). pool 'basic' is every basic-pack card (tiers 1-4) for the givers that are not packs: the base reward track, the
 // skirmish / fight card drop, a raid claim and a people's bundle (they keep DV's map and rarity gates through `gated`).
-const BASIC_PACK_TIERS = [1, 2, 3, 4];
+const BASIC_PACK_TIERS = [1, 2, 3, 4, 5]; // 2026-12-03 (PACKS3b): + Pack 5
 function packCardPool(defs, pool, exact, gated){
   defs = defs || getCardDefs();
   const ok = pool === 'basic' ? new Set(BASIC_PACK_TIERS) : (pool===1 && !exact) ? new Set(BASIC_PACK_POOLS) : null;
@@ -63449,7 +63468,8 @@ function packCardPool(defs, pool, exact, gated){
 function packCardReached(d, reach){
   if(reach === Infinity) return true;
   const s = cardSourceOf(d); if(!basicPackTierOf(d) && (s.kind !== 'pack' || Number(s.tier) === 11)) return true;
-  { const f = cardFirstMapList(d); if(f && reach < f.n) return false; } // RW5: a side map counts from the map that unlocks it; PACK1 (2026-10-28): its first map list, was source.map
+  // 2026-12-03 (PACKS3b): a pack extra on no map list waits for the first map that pays its pack (PACK_TIER_FROM_MAP, its budget map); it had no map gate
+  { const f = cardFirstMapList(d), pt = f ? null : basicPackTierOf(d); if(f ? reach < f.n : pt && reach < (PACK_TIER_FROM_MAP[pt] != null ? PACK_TIER_FROM_MAP[pt] : packMapRange(pt)[0])) return false; } // RW5: a side map counts from the map that unlocks it; PACK1 (2026-10-28): its first map list, was source.map
   return rarityRevealedForPlayer(d.rarity, reach);
 }
 // 2026-10-12 (user: "I opened a 10 pack, but I got the same card... why??"): only one card of that pool was obtainable,
@@ -64250,7 +64270,9 @@ function grantMapFreePack(mapId, nodeKey, isFirstClear){
 const MAP_END_PACKS = true, MAP_END_PACK_CARDS = 5; // 2026-11-23 (package ECON1 phase 2, owner 11-22 23:08: "a pack should instead contain 5 cards by default now"): 3 -> 5; faction packs stay 2 + 1 (ECON1-2 a)
 const REWARD_NEW_FIRST = true;
 let lastMapEndPacks = null;
-function mapEndPackId(idx){ return idx <= 6 ? 'bronze' : idx <= 12 ? 'silver' : 'gold'; } // 2026-12-01 (MAPORDER1-D): PACK_SCHEDULE's Packs 1-3 (0-6, 7-12, 13+)
+// 2026-12-03 (package PACKS3b): the map's own pack (PACK_SCHEDULE), Packs 1-5 (Maps 41 on: Pack 5); a pack missing from an edited shop table steps down. Was Packs 1-3 (13+ gold).
+function mapEndPackId(idx){ const t = packTierOfMapNumber(Math.max(0, idx)) || 1, ids = Object.keys(PACK_TIER_POOL).filter(id=> PACK_TIER_POOL[id] <= t).sort((a, b)=> PACK_TIER_POOL[b] - PACK_TIER_POOL[a]);
+  let have = null; try{ have = new Set(getShopPacks().map(p=> p.id)); }catch(e){} return ids.find(id=> !have || have.has(id)) || 'bronze'; }
 function mapEndPackRefs(mapId, node){
   if(!MAP_END_PACKS || !node) return [];
   const mains = mainConquestMaps(), idx = mains.findIndex(m=> m.id === mapId); if(idx < 0 || mapRewardNodeKey(mains[idx]) !== node.key) return [];

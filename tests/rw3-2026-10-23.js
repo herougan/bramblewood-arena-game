@@ -98,7 +98,7 @@ ok(/DROP_CHANCE_CAP/.test(fnSrc('ticketedDungeonDropChance')) && !/DROP_CHANCE_C
 // ======================= 69. pack foils =======================
 { const block = src.slice(src.indexOf('const SHOP_PACKS_DEFAULT = ['), src.indexOf('];', src.indexOf('const SHOP_PACKS_DEFAULT = [')) + 2);
   const packs = vm.runInNewContext(block.replace('const SHOP_PACKS_DEFAULT = ', '(') .replace(/\];$/, '])'));
-  const want = {bronze: 0.01, silver: 0.015, mystery: 0.02, gold: 0.02};
+  const want = {bronze: 0.01, silver: 0.015, mystery: 0.02, gold: 0.02, rimefire: 0.02, gloomroot: 0.02}; // 2026-12-03 (PACKS3b): + the Rimefire Coffer and the Gloomroot Trunk
   packs.forEach(p=> ok(p.foilChance === want[p.id] && p.foilChance <= 0.02 && !p.foilGuaranteed, `69. ${p.name}: ${p.foilChance * 100}% foil a card, none guaranteed`));
   ok(/const FACTION_PACK_FOIL = 0\.01;/.test(src) && /foilChance:FACTION_PACK_FOIL/.test(src), '69. faction packs 1% a card');
   ok(/Object\.assign\(\{pool:1, foilChance:0\.01, foilGuaranteed:false\}, p\)/.test(src), '69. a pack with no foil chance of its own: 1%');

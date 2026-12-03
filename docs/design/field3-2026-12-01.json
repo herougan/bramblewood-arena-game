@@ -8,7 +8,7 @@
    "every": "Funky Spores acts every N rounds from round 2"
   },
   "pending": "maps marked pending:true have no fights yet; their node keys are placeholders",
-  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 Sandstorm / Glass-storm -> Restless Sky, Mirage (boss: Quicksand 3; Dry premieres on Map 20); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7."
+  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Glass-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7."
  },
  "_fields": {
   "misty": {
@@ -1286,40 +1286,40 @@
   "name": "The Glass Dunes",
   "pool": [
    "quicksand",
+   "sandstorm",
    "heatwave",
-   "restless",
-   "mirage"
+   "glassStorm"
   ],
   "fights": {
    "18-1": [
-    "restless"
+    "sandstorm"
    ],
    "18-2": [
     "quicksand",
     "heatwave"
    ],
    "18-3": [
-    "restless",
+    "sandstorm",
     "quicksand"
    ],
    "18-4": [
-    "restless",
+    "sandstorm",
     "heatwave"
    ],
    "18-5": [
-    "mirage",
+    "glassStorm",
     "quicksand"
    ],
    "18-6": [
     "heatwave",
-    "restless"
+    "sandstorm"
    ]
   },
   "boss": {
    "node": "18-7",
    "picks": [
     "quicksand",
-    "restless",
+    "sandstorm",
     "heatwave"
    ],
    "tuned": {
