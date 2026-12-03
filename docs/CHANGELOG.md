@@ -10,6 +10,8 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 
 ## 2026-12-03 Package TESTFIX25 (triage of the 38 CI failures new on 12-03)
 - Tests only: 28 stale pins re-pointed to SHAPE1, BUFF1 / BUFF1b, BUDGET3b, ROAD50 phase 2b, FIELD4, UI1203 and ENG52's pricing (helper `shapedTo` in tests/lib/redesign.js); left: 4 balance numbers (bl, lvl10, trench, tut2) and 4 class C problems (emoji atlas 🛷, two Lab entries without inventory rows, the map focus table, a skill doc's missing file), listed in `docs/test-triage-2026-12-03.md`.
+## 2026-12-03 Package ROAD51 (targeted road rounds on the worst maps, 100 games a try)
+- 39 of 53 re-picks kept over 3 rounds, each checked on fresh seeds (Enemy level, Shield, then swaps inside the fight's list and animals; leaders, showcases, sizes and skir1's rules kept). Full re-measure, 100 games a fight on unused seeds: Maps 0-50 in band 175 -> 187 of 264, beyond 20 18 -> 9; Maps 0-20 106 -> 107 of 151, beyond 20 9 -> 7. Fights no allowed lever reaches: decision ROAD51-1. Files `docs/balance/road51-r*-fixes*.jsonl`, `skirmish-pass-road51-*.jsonl`; tools `tools/road51/`.
 
 ## 2026-12-03 Package UIFIX4
 - Pip pages on a card's bottom edge are centred again: a pip slot is as wide as the pip shown, not the widest page (ui1203 back to 73/73).
