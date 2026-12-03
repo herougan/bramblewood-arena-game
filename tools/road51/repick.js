@@ -13,6 +13,8 @@
 //      with a card of the deck or a leader (the fight's own animals and place).
 // Trials play --games games on --seed (seed + 37g; not the measure seeds). The leader, showcase, size and theme stay (a new card comes from the map's
 // list only). Output: docs/balance/<fixes>.jsonl for `node tools/skirmish_pass.js apply --fixes=<fixes>`.
+//   4. (2026-12-04, ROAD53) --size: a too-easy deck under 20 cards may also grow by 1-2 copies of a deck or themed pool card (owner ROADFIX8-1 a:
+//      small decks grow toward 20 from their map list); tests/skir1 lists the grown fights (ROADFIX8_GROW).
 //   node tools/road51/repick.js --from=<tag>[,<tag>] --codes=12-4,11-7 [--games=100] [--seed=6100] [--fixes=road51-r1-fixes] [--screen=24] [--sgames=40]
 //        [--steps=4] [--confirm=3] [--tag='2026-12-04 (ROAD52)']   (--tag, 2026-12-04 ROAD52: the date and package the note starts with)
 'use strict';
@@ -22,6 +24,7 @@ const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const SK1 = require('../road50/skir1_rules.js');
 const NL = require('../road50/no_levels.js'); // 2026-12-04 (ROAD53): the no-Enemy-level guard
 const argv = process.argv.slice(2), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
+const SIZE = argv.includes('--size'); // 2026-12-04 (ROAD53): deck size as a lever (ROADFIX8-1 a)
 const GAMES = +opt('games', 100), SEED = +opt('seed', 6100), SCREEN = +opt('screen', 24), SG = +opt('sgames', 40), STEPS = +opt('steps', 4), CONFIRM = +opt('confirm', 3);
 const FIX = path.join(ROOT, 'docs', 'balance', opt('fixes', 'road51-r1-fixes') + '.jsonl');
 const rows = {}; opt('from', '').split(',').filter(Boolean).forEach(t=> fs.readFileSync(path.join(ROOT, 'docs', 'balance', `skirmish-pass-${t}.jsonl`), 'utf8').split('\n').filter(Boolean).forEach(l=>{ const r = JSON.parse(l); rows[r.code] = r; }));
@@ -62,7 +65,10 @@ for(const code of CODES){
   }
   // 3. The deck
   const F = L.fight(f.m, f.n), inSk1 = f.no <= 20; // F: the fight as it stands (pool, caps, kept cards, size)
-  const newBreaks = (trial, curD)=>{ const was = new Set(F.problems(curD)); if(F.problems(trial).some(p=> !was.has(p))) return true; return inSk1 && !SK1.ok(f.m.id, f.n.key, trial, curD); };
+  // 2026-12-04 (ROAD53): a size move (--size) is judged on every rule but the size itself (ROADFIX8-1 a)
+  const sizeMsg = p=> /^\d+ cards, not \d+$/.test(p), grown = (trial, curD)=> size(trial) !== size(curD);
+  const newBreaks = (trial, curD)=>{ const g = grown(trial, curD), probs = d=> F.problems(d).filter(p=> !(g && sizeMsg(p))), was = new Set(probs(curD)); if(probs(trial).some(p=> !was.has(p))) return true;
+    if(!inSk1) return false; if(!g) return !SK1.ok(f.m.id, f.n.key, trial, curD); const w2 = new Set(SK1.breaks(f.m.id, f.n.key, curD)); return SK1.breaks(f.m.id, f.n.key, trial).some(b=> !sizeMsg(b) && !w2.has(b)); };
   for(let step = 0; step < STEPS && !good(cur.win); step++){
     const easy = cur.win > want, d = node.deck, cands = [], seen = new Set();
     const keepMin = id=> F.keep.get(id) || 0;
@@ -74,6 +80,9 @@ for(const code of CODES){
         // a whole card out whose copies the incoming card cannot all take (its cap, K14's 1 copy): the rest to a card already in the deck
         if(room === d[x] && capY < room) [1, Math.min(capY, room - 1)].filter((k, i, a)=> k >= 1 && a.indexOf(k) === i).forEach(k=> Object.keys(d).filter(z=> z !== x && z !== y && F.cap(z) - d[z] >= room - k).forEach(z=>{
           const t = Object.assign({}, d); delete t[x]; t[y] = (t[y] || 0) + k; t[z] += room - k; add(t, `${x} -${room}, ${y} +${k}, ${z} +${room - k}`, k * (score(y) - score(x)) + (room - k) * (score(z) - score(x))); })); }); });
+    // 2026-12-04 (ROAD53) --size: a too-easy deck under 20 grows by 1-2 copies (ROADFIX8-1 a)
+    if(SIZE && easy && size(d) < 20) F.pool.forEach(y=>{ if(!(d[y] || themeOk(y, d, F.L0 || []))) return; const room = Math.min(F.cap(y) - (d[y] || 0), 20 - size(d));
+      [1, 2].filter(k=> k <= room).forEach(k=>{ const t = Object.assign({}, d); t[y] = (t[y] || 0) + k; const key = JSON.stringify(Object.keys(t).sort().map(id=> [id, t[id]])); if(seen.has(key)) return; seen.add(key); cands.push({t, why: `${y} +${k} (deck ${size(d)} -> ${size(t)})`, delta: k * Math.max(1, score(y))}); }); });
     // the stat score only orders the moves (the wanted direction first): it misreads some walls (Grizzly Vanguard's 3/15 scores under a 2/5 Tomcat),
     // so two thirds of the screen are the top of that order and a third is spread over the rest, the other direction included
     const legal = cands.filter(c=> !newBreaks(c.t, d)).sort((p, q)=> q.delta - p.delta);
