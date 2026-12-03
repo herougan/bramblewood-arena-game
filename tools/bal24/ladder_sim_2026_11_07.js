@@ -34,7 +34,8 @@ const fs = require('fs'), path = require('path'), cp = require('child_process'),
 const ROOT = path.resolve(__dirname, '..', '..');
 const R5 = require('../opt/ref5_prog.js'), O = require('../opt/deckopt.js');
 const DATE = '2026-11-07', VERSION = '1.0.0 (2026-11-07, BAL24)';
-const POOLDIR = path.join(ROOT, 'docs', 'balance', 'bal24', 'pools'), SIMDIR = path.join(ROOT, 'docs', 'balance', 'bal24', 'sim');
+// 2026-12-03 (ROAD50): BAL24_POOL_DIR / BAL24_SIM_DIR put a run elsewhere (Maps 25-50: docs/balance/road50/ladder/), so BAL24's record stays as it was
+const POOLDIR = process.env.BAL24_POOL_DIR || path.join(ROOT, 'docs', 'balance', 'bal24', 'pools'), SIMDIR = process.env.BAL24_SIM_DIR || path.join(ROOT, 'docs', 'balance', 'bal24', 'sim');
 const OPTDIR = process.env.BAL24_OPT_DIR || path.join(os.homedir(), 'bench-cache-bal24', 'opt'), CKPT = process.env.BAL24_CKPT_DIR || path.join(os.homedir(), 'bench-cache-bal24', 'ckpt');
 const SET = path.join(ROOT, 'docs', 'balance', 'ref', 'ref-ladder.json'), PRO_FILE = path.join(ROOT, 'canonical', 'pro-skirmishes.json');
 const SEED0 = 5300, MAX_MAP = 20;
@@ -49,7 +50,12 @@ let _g = null; const game = () => _g || (_g = O.loadGame(ROOT));
 // the PRO entries of Maps 0-20 (main and side), the ladder's maps
 function entries(spec) {
   const pro = JSON.parse(fs.readFileSync(PRO_FILE, 'utf8')), want = mapRange(spec);
-  return Object.keys(pro.maps).map(id => Object.assign({ id }, pro.maps[id])).filter(e => e.map <= MAX_MAP && (!want || want.has(e.map) || want.has(e.id)));
+  const out = Object.keys(pro.maps).map(id => Object.assign({ id }, pro.maps[id])).filter(e => e.map <= MAX_MAP && (!want || want.has(e.map) || want.has(e.id)));
+  // 2026-12-03 (package ROAD50 phase 2a): --maps past 20 (e.g. 25-50) takes those main maps from the game (no PRO entry there; the PRO file's
+  // Maps 21-24 numbers predate MAPORDER1): each main map with road fights, not reserved, not an endless dungeon. collect still writes Maps 0-20 only.
+  if (want) game().G.CONQUEST_MAPS.filter(m => !m.sub && !m.reserved && !m.endless && !m.tower && (m.nodes || []).some(n => n.deck)).forEach(m => { const no = game().G.mapNumberOf(m.id);
+    if (no > MAX_MAP && (want.has(no) || want.has(m.id)) && !out.some(e => e.id === m.id)) out.push({ id: m.id, map: no }); });
+  return out;
 }
 function shardOf(list) { const sh = arg('--shard', null); if (!sh) return list; const [i, n] = sh.split('/').map(Number); return list.filter((e, k) => k % n === i); }
 // the main-map number a player stands on when the map opens (its own number; a side map: the map it opens on)

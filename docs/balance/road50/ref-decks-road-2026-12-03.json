@@ -1,0 +1,515 @@
+{
+ "road": {
+  "25": {
+   "pool": 121,
+   "score": 90.8,
+   "cards": [
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 4
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "soldier-ant",
+     "name": "Soldier Ant",
+     "n": 3
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 2
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 3
+    }
+   ],
+   "level": 4.8,
+   "generated": "2026-12-03"
+  },
+  "26": {
+   "pool": 127,
+   "score": 91.7,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "soldier-ant",
+     "name": "Soldier Ant",
+     "n": 3
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 3
+    },
+    {
+     "id": "amber-cicada",
+     "name": "Amber Cicada",
+     "n": 4
+    },
+    {
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 4
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 2
+    }
+   ],
+   "level": 4.98,
+   "generated": "2026-12-03"
+  },
+  "27": {
+   "pool": 130,
+   "score": 98.6,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 3
+    },
+    {
+     "id": "hercules-beetle",
+     "name": "Hercules Beetle",
+     "n": 4
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "n": 2
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    }
+   ],
+   "level": 5.16,
+   "generated": "2026-12-03"
+  },
+  "28": {
+   "pool": 132,
+   "score": 80.2,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 3
+    },
+    {
+     "id": "hercules-beetle",
+     "name": "Hercules Beetle",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 2
+    }
+   ],
+   "level": 5.34,
+   "generated": "2026-12-03"
+  },
+  "29": {
+   "pool": 136,
+   "score": 98.8,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 3
+    },
+    {
+     "id": "hercules-beetle",
+     "name": "Hercules Beetle",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 2
+    }
+   ],
+   "level": 5.52,
+   "generated": "2026-12-03"
+  },
+  "30": {
+   "pool": 138,
+   "score": 88.3,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 3
+    },
+    {
+     "id": "hercules-beetle",
+     "name": "Hercules Beetle",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 2
+    },
+    {
+     "id": "strangler-vine",
+     "name": "Strangler Fig",
+     "n": 4
+    }
+   ],
+   "level": 5.7,
+   "generated": "2026-12-03"
+  },
+  "31": {
+   "pool": 140,
+   "score": 100,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 2
+    },
+    {
+     "id": "strangler-vine",
+     "name": "Strangler Fig",
+     "n": 4
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 3
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 4
+    }
+   ],
+   "level": 5.88,
+   "generated": "2026-12-03"
+  },
+  "32": {
+   "pool": 143,
+   "score": 80.8,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "n": 2
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 3
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 4
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    }
+   ],
+   "level": 6.06,
+   "generated": "2026-12-03"
+  },
+  "33": {
+   "pool": 149,
+   "score": 47.9,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 4
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 2
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "n": 3
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 4
+    }
+   ],
+   "level": 6.24,
+   "generated": "2026-12-03"
+  },
+  "34": {
+   "pool": 151,
+   "score": 89.6,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 4
+    },
+    {
+     "id": "hercules-beetle",
+     "name": "Hercules Beetle",
+     "n": 3
+    },
+    {
+     "id": "quicksand-queen",
+     "name": "Quicksand Queen",
+     "n": 3
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "magma-salamander",
+     "name": "Marine Iguana",
+     "n": 2
+    }
+   ],
+   "level": 6.42,
+   "generated": "2026-12-03"
+  },
+  "36": {
+   "pool": 156,
+   "score": 87.5,
+   "cards": [
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 3
+    },
+    {
+     "id": "blue-ringed-octopus",
+     "name": "Blue-ringed Octopus",
+     "n": 3
+    },
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "n": 4
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "polar-bear",
+     "name": "Polar Bear",
+     "n": 2
+    },
+    {
+     "id": "magma-salamander",
+     "name": "Marine Iguana",
+     "n": 3
+    }
+   ],
+   "level": 6.78,
+   "generated": "2026-12-03"
+  },
+  "41": {
+   "pool": 158,
+   "score": 100,
+   "cards": [
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 4
+    },
+    {
+     "id": "magma-salamander",
+     "name": "Marine Iguana",
+     "n": 3
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 4
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 4
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "name": "Dust-devil Kestrel",
+     "n": 1
+    },
+    {
+     "id": "cave-centipede",
+     "name": "Cave Centipede",
+     "n": 4
+    }
+   ],
+   "level": 7.68,
+   "generated": "2026-12-03"
+  },
+  "42": {
+   "pool": 160,
+   "score": 100,
+   "cards": [
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 4
+    },
+    {
+     "id": "magma-salamander",
+     "name": "Marine Iguana",
+     "n": 3
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 4
+    },
+    {
+     "id": "cave-centipede",
+     "name": "Cave Centipede",
+     "n": 4
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 3
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    }
+   ],
+   "level": 7.86,
+   "generated": "2026-12-03"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=road --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "road: Base + every earlier main map's reward cards"
+}

@@ -27,6 +27,8 @@
 //   node tools/skirmish_pass.js decks [--from=1] [--to=24] [--keep]   (--keep, 2026-10-19 CB: the map's current deck is a candidate too)
 //        builds the Road decks for those maps (each starts from the one before) and
 //        writes them into arena_app.js (WINRATE_REF_DECKS) and docs/balance/skirmish-pass-decks.json (the report); rebuild index.html after
+//        (2026-12-03, ROAD50) --pool=walk: from the cards the BAL24 players hold there (packs, rewards, faction track; see walkPoolAt);
+//        --out=<file>: the decks go to that record only, arena_app.js untouched (Maps 25-50: tools/road50/ref_decks.sh)
 //   node tools/skirmish_pass.js measure [games=40] [shard nshards] [--tag=before] [--only=a,b] [--seed=K] [--ref=ref2]   (PREF: a reference set)
 //        appends one JSON line per fight to docs/balance/skirmish-pass-<tag>.jsonl (resumable; delete a fight's line to re-measure
 //        it). Seeds 9100 + 37g, or K + 37g with --seed (the pass's "fresh seeds" check used 5100).
@@ -113,7 +115,20 @@ try{ JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/thematic-gi-tune-2
 const DCAP = {devlegendary:1, devancient:1, eventlegendary:1, legendary:1, mythic:1, ancient:1, unique:1, questunique:1, epic:2, heroic:2, veryrare:3, superrare:3, rare:4, uncommon:5};
 const playableCard = c=> c && !c.token && !c.test && !c.hallOfFame && !c.hero && c.cardType !== 'materia' && c.cardType !== 'equipment' && c.id !== 'wandering-traveller' && c.id !== 'missingno' && !(c.effects||{}).leader && !(c.archetypes||[]).includes('Leader') && !(c.source && c.source.kind === 'secret');
 const isLumberMaker = id=>{ const e = (CARD_DEFS_BASELINE[id]||{}).effects || {}; return !!(e.onSpawnGold || e.onReadyGold || e.bounty || (e.triggers||[]).some(t=> t && (t.do === 'gainGold' || t.do === 'gainLumber' || (t.do === 'gain' && (t.resource||'lumber') === 'lumber')))); };
+// 2026-12-03 (package ROAD50 phase 2a; coordinator 12-03: the Maps 25-50 decks "from the cards a player could hold by each map: their map lists,
+// rewards, packs and faction track"): decks --pool=walk takes the cards at least 6 of the 10 BAL24 players hold arriving at the map
+// (tools/opt/ref5_prog.js walk, seeds bal24-1 .. bal24-10: the game's own economy, packs opened by rollPackCards, the Otters' faction track), each up
+// to the copies the middle player owns (Base and starter cards unlimited). The default (--pool=road) stays Maps 0-24's: Base + earlier maps' rewards.
+const POOL_KIND = opt('pool', 'road'), WALK_K = 10, walkPools = {};
+function walkPoolAt(mapNo){
+  if(walkPools[mapNo]) return walkPools[mapNo];
+  const R5 = require('./opt/ref5_prog.js'), copies = {};
+  for(let k = 1; k <= WALK_K; k++){ const st = R5.walk('bal24-' + k, mapNo, ()=> null); Object.keys(st.owned).forEach(id=> (copies[id] = copies[id] || []).push(st.unlimited.has(id) ? 99 : st.owned[id])); }
+  const out = {}; Object.keys(copies).filter(id=> copies[id].length * 2 > WALK_K).forEach(id=>{ const c = copies[id].concat(Array(WALK_K - copies[id].length).fill(0)).sort((a, b)=> a - b); out[id] = c[WALK_K / 2 - 1]; });
+  return walkPools[mapNo] = out;
+}
 function ownedAt(mapNo){ // expectedPlayerDeck's pool arriving at main map mapNo
+  if(POOL_KIND === 'walk'){ G.resetOverlay(); const defs = G.getCardDefs(); return Object.keys(walkPoolAt(mapNo)).filter(id=> CARD_DEFS_BASELINE[id] && playableCard(defs[id])); } // ROAD50
   const owned = new Set(); G.resetOverlay(); const defs = G.getCardDefs();
   Object.keys(defs).forEach(id=>{ const d = defs[id]; if(playableCard(d) && (G.cardSourceOf ? G.cardSourceOf(d).kind : 'base') === 'base') owned.add(id); });
   for(const m of mains.slice(0, mapNo)) m.nodes.forEach(n=> G.nodeRewardCardIds(m.id, n.key).forEach(id=> owned.add(id)));
@@ -122,12 +137,13 @@ function ownedAt(mapNo){ // expectedPlayerDeck's pool arriving at main map mapNo
 function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
   const strength = id=> BAL[id] != null ? BAL[id] : 40 + power(id) * 2;
   const ids = ownedAt(mapNo).sort((a, b)=> strength(b) - strength(a) || (a < b ? -1 : 1));
-  const cap = id=> Math.min(4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10);
+  const cap = id=> Math.min(4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10, POOL_KIND === 'walk' ? walkPoolAt(mapNo)[id] || 0 : 4); // ROAD50: --pool=walk, the copies held
   const fill = start=>{ const deck = Object.assign({}, start||{}); let n = deckSize(deck); for(const id of ids){ if(deck[id]) continue; const k = Math.min(cap(id), 20 - n); if(k <= 0) break; deck[id] = k; n += k; } return deck; };
   let deck = fill();
   if(Object.keys(deck).filter(id=> (CARD_DEFS_BASELINE[id].cost||0) >= 2).length >= 2){ const lum = ids.filter(isLumberMaker).slice(0, 2); deck = fill(Object.fromEntries(lum.map(id=> [id, Math.min(3, cap(id))]))); }
   const score = d=> fightsOfMap.reduce((t, f)=> t + measure(f, null, 12, 4100, d).win, 0);
-  let best = score(deck); if(prev){ const p = Object.fromEntries(prev.cards.map(c=> [c.id, c.n])), ps = score(p); if(ps > best){ best = ps; deck = p; } } /* the pool only grows, so last map's deck is a candidate */
+  let best = score(deck); if(prev){ const p = Object.fromEntries(prev.cards.map(c=> [c.id, c.n])), held = POOL_KIND !== 'walk' || Object.entries(p).every(([id, k])=> ids.includes(id) && k <= cap(id)); /* ROAD50: --pool=walk, only a deck the player holds */
+    const ps = held ? score(p) : -1; if(ps > best){ best = ps; deck = p; } } /* the pool only grows, so last map's deck is a candidate */
   // 2026-10-19 (package CB, --keep): the map's current deck is a candidate too (when every card of it is still owned there), so a rebuild
   // after a card pass keeps a deck unless the search finds a better one, instead of reshuffling every map
   if(KEEP_CURRENT && G.WINRATE_REF_DECKS.road[mapNo]){ const cur = Object.assign({}, G.WINRATE_REF_DECKS.road[mapNo]), own = new Set(ids);
@@ -457,15 +473,20 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
 } else if(CMD === 'decks'){
   // 2026-10-19 (W2): any range of maps (each map's search starts from the deck before it); the result goes into arena_app.js
   const FROM = +opt('from', 1), TO = +opt('to', 24), F = fights(), road = JSON.parse(JSON.stringify(G.WINRATE_REF_DECKS.road));
-  let rep = {}; try{ rep = JSON.parse(fs.readFileSync(DECKS_FILE, 'utf8')); }catch(e){}
-  rep.road = rep.road || {}; rep.note = 'Road decks (tools/skirmish_pass.js decks); the game reads them from arena_app.js WINRATE_REF_DECKS. Map 0 plays the Otter starter.';
+  // 2026-12-03 (ROAD50 phase 2a): --out=<file> writes the decks to that record only (resumable with --from), arena_app.js untouched; an endless
+  // map (The Long Burrow, Map 35) builds no deck; the deck before is the nearest built one (Maps 37-40 are reserved)
+  const OUT_FILE = opt('out', null) ? path.resolve(ROOT, opt('out')) : null, REP_FILE = OUT_FILE || DECKS_FILE;
+  let rep = {}; try{ rep = JSON.parse(fs.readFileSync(REP_FILE, 'utf8')); }catch(e){}
+  rep.road = rep.road || {}; rep.note = OUT_FILE ? `Map reference decks, a record (tools/skirmish_pass.js decks --pool=${POOL_KIND} --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.` : 'Road decks (tools/skirmish_pass.js decks); the game reads them from arena_app.js WINRATE_REF_DECKS. Map 0 plays the Otter starter.';
+  if(OUT_FILE) rep.pool = POOL_KIND === 'walk' ? `walk: the cards at least ${WALK_K / 2 + 1} of ${WALK_K} BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..${WALK_K}) hold arriving at the map, up to the middle player's copies` : 'road: Base + every earlier main map\'s reward cards';
   const asCards = d=> ({cards: Object.entries(d).map(([id, n])=> ({id, name: (CARD_DEFS_BASELINE[id]||{}).name || id, n}))});
-  for(let no = FROM; no <= TO; no++){ const t = Date.now(), fm = F.filter(f=> f.mapNo === no && !f.side); if(!fm.length){ console.log('Map', no, 'has no fights'); continue; }
-    const prev = rep.road[no - 1] || (road[no - 1] ? asCards(road[no - 1]) : null);
+  for(let no = FROM; no <= TO; no++){ const t = Date.now(), fm = F.filter(f=> f.mapNo === no && !f.side && !f.endless); if(!fm.length){ console.log('Map', no, 'has no fights'); continue; }
+    const pk = Math.max(-1, ...Object.keys(rep.road).map(Number).filter(k=> k < no), ...Object.keys(road).map(Number).filter(k=> k < no));
+    const prev = rep.road[pk] || (road[pk] ? asCards(road[pk]) : null);
     const built = buildRoadDeck(no, fm, 900 + no, prev); built.level = G.referencePlayerLevel(no); built.generated = new Date().toISOString().slice(0, 10);
     rep.road[no] = built; road[no] = Object.fromEntries(built.cards.map(c=> [c.id, c.n]));
     console.log(`Map ${no}: ${built.score}% on its own fights at Lv ${built.level}, pool ${built.pool}, ${((Date.now()-t)/1000).toFixed(0)}s:`, built.cards.map(c=> `${c.n}x ${c.name}`).join(', '));
-    fs.writeFileSync(DECKS_FILE, JSON.stringify(rep, null, 1) + '\n');
+    fs.writeFileSync(REP_FILE, JSON.stringify(rep, null, 1) + '\n'); if(OUT_FILE) continue;
     const app = fs.readFileSync(APP, 'utf8'), line = 'const WINRATE_REF_DECKS = ' + JSON.stringify({starter: G.WINRATE_REF_DECKS.starter, road}) + ';';
     if(!/^const WINRATE_REF_DECKS = .*;$/m.test(app)) throw new Error('arena_app.js: no WINRATE_REF_DECKS line');
     fs.writeFileSync(APP, app.replace(/^const WINRATE_REF_DECKS = .*;$/m, ()=> line)); }

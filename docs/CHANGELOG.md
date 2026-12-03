@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package ROAD50, phase 2a (Map reference decks for Maps 25-50, a record)
+- Tools only, nothing baked into the game. `bash tools/road50/ref_decks.sh decks|ladder [stamp]`: `skirmish_pass.js decks --pool=walk --out` builds Maps 25-50's reference decks by Maps 0-24's search on the cards the BAL24 players hold there (packs, rewards, faction track); the BAL24 ladder tool takes Maps 25-50 (own output dirs). Dry run on today's cards: `docs/balance/road50/ref-decks-walk-2026-12-03.json` (and `ref-decks-road-2026-12-03.json`, Maps 0-24's rewards-only pool, for comparison). It is rebuilt on SHAPE1's cards before the phase 2b measure.
+
 ## 2026-12-03 Package AMB2 (weather and earth ambience)
 - Sand gusts on every desert map and in any Sandstorm fight; a distant earth rumble on volcano, lava, ash and ice-volcano maps (and rounds 1, 4, 7 of their fights); a muffled fog bed with dulled scene sounds on Mist and Fog; rain now plays over the map's own sounds (beds -40%) instead of replacing them.
 - `tests/amb2-2026-12-03.js`; `tests/sand-gusts-2026-10-19.js` re-pointed.
