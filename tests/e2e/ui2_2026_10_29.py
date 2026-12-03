@@ -208,8 +208,9 @@ async def test_zoom(b, url):
         await close(pg)
 
 # 2026-11-19 (TESTFIX7): Cottontail (3/1) is played into the Ambush; FOLD8 folded the owner's Meadow Rabbit 3 health, which the Ambush's 2 no longer kills
+# 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped Cottontail 3/1 -> 2/4, which the Tunnel Ant's Ambush 2 no longer kills; the Bramblewood Lynx's Ambush 5 does
 AMB = """(async()=>{ const m = matchState, e = m.engine; for(const pid of [1,2]){ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; }
-  const a = e.makeBoardCard('tunnel-ant'); a.slot = 0; a._seenAt = 0; a.hp = a.maxHp = 20; m.players[2].row.center.push(a); e.syncSlots(m.players[2]);
+  const a = e.makeBoardCard('bramblewood-lynx'); a.slot = 0; a._seenAt = 0; a.hp = a.maxHp = 20; m.players[2].row.center.push(a); e.syncSlots(m.players[2]);
   const b = e.makeBoardCard('otter-kit'); b.slot = 1; b._seenAt = 1; b.hp = b.maxHp = 20; m.players[1].row.right.push(b); e.syncSlots(m.players[1]);
   m.players[1].lumber = 9; m.players[1].hand = [{uid: 880001, defId: 'cottontail'}]; m.resolving = false; m.replayCards = null; m.speedMult = 0.5; renderMatchUI(); await new Promise(r=> setTimeout(r, 1200));
   window.__amb = {ev: [], seen: false, moved: 0, uid: a.uid}; const o = renderVfxForEvent;

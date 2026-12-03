@@ -103,13 +103,15 @@ async function browser(){
         const has = id=>{ try{ return (T.cardS(defs[id].effects || {}, defs[id]).parts || []).some(p=> p[0] === 'skill' && !p[3] && /\\^/.test(ui27PartTerm(p, defs[id].effects))); }catch(e){ return false; } };
         return ids.find(id=> has(id) && Object.keys(defs[id].effects || {}).length >= 2) || ids.find(has) || 'abbey-goose'; })()`);
       await open(cid);
-      const bx = await pg.evaluate(`(()=>{ const box = document.getElementById('ceBudget'), d = editorDraftFromForm(), cfg = sbLoad(), S = sbPriceS(d, cfg).S, N = sbBudgetAt(d, cfg, 1),
+      // 2026-12-03 (TESTFIX25): SHAPE1's Armor 2 (owner 12-03 08:25) makes the Otter Centurion the card picked; its Boomerang is a Level 1 skill, which the box
+      // prices since ENG52 (owner 11-18 21:04: N is at Level 1, so the skills are too: budgetDef adds levelSkills 0 / 1), so the check prices the same draft
+      const bx = await pg.evaluate(`(()=>{ const box = document.getElementById('ceBudget'), d0 = editorDraftFromForm(), d = BramblewoodBudget.budgetDef ? BramblewoodBudget.budgetDef(d0) : d0, cfg = sbLoad(), S = sbPriceS(d, cfg).S, N = sbBudgetAt(d, cfg, 1),
           c = sbCheck(Number(d.attack)||0, Number(d.health)||0, S, N, sbMissMult(d, cfg), sbFragileUse(d, cfg), sbShieldH(d)), f1 = v=> Math.round(v * 10) / 10;
         const head = box.querySelector('.ui27-bhead'), bl = box.querySelector('.ui27-bline'), pl = box.querySelector('.ui27-pline'), sp = document.getElementById('ceSkillPts');
         let sum = null; try{ sum = [...sp.querySelectorAll('.ui27-sterm')].reduce((t, el, i, a)=>{ const prev = el.previousSibling, neg = prev && /−/.test(prev.textContent || ''); const v = Function('return ' + el.textContent.replace(/×/g, '*').replace(/\\^/g, '**'))(); return t + (neg ? -v : v); }, 0); }catch(e){ sum = 'err ' + e; }
         const bl0 = document.getElementById('fBaseLevel');
         return {head: head && head.textContent, headTip: head && head.title, b: bl && bl.textContent, bTip: bl && bl.title, p: pl && pl.textContent, pTip: pl && pl.title, all: box.textContent,
-          x1: f1(c.x1), n: f1(N), ok: c.ok, S: Math.round(S * 100) / 100, sp: sp && sp.textContent, sum, base: bl0 && {dis: bl0.disabled, txt: bl0.options[bl0.selectedIndex].textContent, lv: cardBaseLevel(d), after: !!(bl0.closest('.field') && bl0.closest('.field').previousElementSibling && bl0.closest('.field').previousElementSibling.querySelector('#fRarity'))},
+          x1: f1(c.x1), n: f1(N), ok: c.ok, S: Math.round(S * 100) / 100, sp: sp && sp.textContent, sum, base: bl0 && {dis: bl0.disabled, txt: bl0.options[bl0.selectedIndex].textContent, lv: cardBaseLevel(d0), after: !!(bl0.closest('.field') && bl0.closest('.field').previousElementSibling && bl0.closest('.field').previousElementSibling.querySelector('#fRarity'))},
           power: !!box.querySelector('.ce-power')}; })()`);
       ok(new RegExp('^\\s*(⚖️\\s*)?(Within budget|Over budget|Well under budget), B = ' + bx.x1.toString().replace('.', '\\.') + ' [<=>] ' + bx.n.toString().replace('.', '\\.') + ' = N$').test(bx.head || ''), `@${w} #16 heading "${bx.head}" (B ${bx.x1}, N ${bx.n})`);
       ok(/N = /.test(bx.headTip) && /Base = /.test(bx.headTip), `@${w} #16 the heading's hover has N's formula and Base (${bx.headTip})`);
