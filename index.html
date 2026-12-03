@@ -62539,7 +62539,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'b90ef1a45d61', BUILD_CARD_HASH = '8f798c1265a7eda8939e745c0a700665647a3c5c12f567543af9c6f5ade4bd9d';
+const BUILD_ID = '0fef6d880a2b', BUILD_CARD_HASH = '8f798c1265a7eda8939e745c0a700665647a3c5c12f567543af9c6f5ade4bd9d';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -79903,9 +79903,21 @@ function skirmishTargetWinRate(mapId, node){
 // 2026-10-19 (package LV): the Old Bramble (a Map 17 come-back fight off Map 0) and the Eye of the Volcano are on the curve now (they
 // were 97-100% with nothing to aim at); the Eye's boss fight is its Heart of the Mountain (20-A-4, ROAD_CURVE_ENDER), and its three
 // roaming elites (20-A-5 to 20-A-7, 35% chance) take the line's harder end after its three gate elites.
+// 2026-12-03 (package ROAD50): the numbers above hold for Maps 0-20; from Map 21 the whole line falls with the map number (ROAD_CURVE_LINE below).
 const ROAD_CURVE_TOL = .08, ROAD_CURVE_SKIP = new Set(['mtut', 'mx']), ROAD_CURVE_ENDER = {me: '20-A-4'};
 const ROAD_CURVE_BOSSY = new Set(['boss', 'miniboss', 'subboss', 'finalboss', 'worldboss']);
 const ROAD_CURVE_SIDE_DR = 0.19; // 2026-10-19 (BF): one map's step on the logit scale (docs/level-curve-2026-10-19.md: ML rises 0.19 DR a map)
+// 2026-12-03 (package ROAD50, owner 08:25: "even till max progression, the win rate of the reference decks cannot tend towards 0. Maybe hang
+// around 20-30% at Map 50 onwards and half that for boss fights... (so players have to strengthen their decks in the meantime)"): the map's line
+// by map number, one table for the game (the skirmish editor's chips) and the tools (skirmish_pass via skirmishTargetBand). Each anchor is
+// [Maps 0-20, Map 50]: Maps 0-20 keep the R2 curve the owner tuned and played (bossBand the boss's green 30-49%, Map 0's boss 45%); from Map 21
+// each anchor falls logit-linearly by map number to its Map 50 value, flat from Map 50 on. A band is the target +/- ROAD_CURVE_TOL, never under floor.
+const ROAD_CURVE_LINE = {from: 20, to: 50, floor: .05, first: [.90, .30], last: [.60, .20], miniboss: [.50, .18], boss: [.40, .12], bossBand: [.30, .49], map0Boss: .45};
+function roadCurveLine(mapNo){
+  const L = ROAD_CURVE_LINE, x = Math.min(1, Math.max(0, ((Number(mapNo) || 0) - L.from) / (L.to - L.from))), lg = v=> Math.log(v / (1 - v));
+  const at = ab=> x ? Math.round(1000 / (1 + Math.exp(-(lg(ab[0]) + x * (lg(ab[1]) - lg(ab[0])))))) / 1000 : ab[0], boss = at(L.boss);
+  return {x, first: at(L.first), last: at(L.last), miniboss: at(L.miniboss), boss, bossLo: x ? Math.max(L.floor, boss - ROAD_CURVE_TOL) : L.bossBand[0], bossHi: x ? boss + ROAD_CURVE_TOL : L.bossBand[1]};
+}
 function roadCurveFights(map){ return (map.nodes || []).filter(n=> n.deck && Object.keys(n.deck).length && n.kind !== 'tutorial' && !/raidboss|megaraid/.test(n.kind || '')); }
 function roadCurveTarget(mapId, node){
   const map = CONQUEST_MAPS.find(m=> m.id === mapId);
@@ -79914,15 +79926,20 @@ function roadCurveTarget(mapId, node){
   const ender = list.find(n=> n.ender) || (ROAD_CURVE_ENDER[map.id] && list.find(n=> n.key === ROAD_CURVE_ENDER[map.id])) || list[list.length - 1];
   // 2026-10-19 (BF): a side map's fights count `ahead` maps past the player's deck (fightMapNumber - nodeMapNumber), so its targets sit
   // `ahead` map steps lower, ROAD_CURVE_SIDE_DR logits a map step (90% -> 88%, 60% -> 55%, the boss's 30-49% -> 26-44%)
-  let ahead = 0; if(map.sub){ if(!mapOfNode(node)) NODE_MAP_HINT.set(node, map.id); ahead = Math.max(0, fightMapNumber(node) - nodeMapNumber(node)); }
-  const sh = v=> ahead ? Math.round(1000 / (1 + Math.exp(-(Math.log(v / (1 - v)) - ROAD_CURVE_SIDE_DR * ahead)))) / 1000 : v, side = ahead ? {ahead} : {};
-  if(node.key === ender.key){ const t = mapNumberOf(map.id) === 0 && !map.sub ? .45 : .40; return Object.assign({t: sh(t), lo: sh(.30), hi: sh(.49), role: 'boss'}, side); }
-  if(ROAD_CURVE_BOSSY.has(node.kind)){ const t = sh(.50); return Object.assign({t, lo: t - ROAD_CURVE_TOL, hi: t + ROAD_CURVE_TOL, role: 'miniboss'}, side); }
+  if(!mapOfNode(node)) NODE_MAP_HINT.set(node, map.id); // 2026-12-03 (ROAD50): any map's draft remembers its map (the line reads its map number); was side maps only
+  const ahead = map.sub ? Math.max(0, fightMapNumber(node) - nodeMapNumber(node)) : 0;
+  // 2026-12-03 (ROAD50): the line of your deck's map (nodeMapNumber: the reference deck's map), ROAD_CURVE_LINE, then a side map's `ahead` step
+  const C = ROAD_CURVE_LINE, L = roadCurveLine(nodeMapNumber(node)), band = t=> ({t, lo: Math.max(C.floor, t - ROAD_CURVE_TOL), hi: Math.min(1, t + ROAD_CURVE_TOL)});
+  const sh = v=> ahead ? Math.max(C.floor, Math.round(1000 / (1 + Math.exp(-(Math.log(v / (1 - v)) - ROAD_CURVE_SIDE_DR * ahead)))) / 1000) : v, side = ahead ? {ahead} : {};
+  if(node.key === ender.key){ if(L.x) return Object.assign(band(sh(L.boss)), {role: 'boss'}, side); // Map 21+: the boss's band is its target +/- 8 too
+    const t = mapNumberOf(map.id) === 0 && !map.sub ? C.map0Boss : L.boss; return Object.assign({t: sh(t), lo: sh(L.bossLo), hi: sh(L.bossHi), role: 'boss'}, side); }
+  if(ROAD_CURVE_BOSSY.has(node.kind)) return Object.assign(band(sh(L.miniboss)), {role: 'miniboss'}, side);
   const line = list.filter(n=> n.key !== ender.key && !ROAD_CURVE_BOSSY.has(n.kind)), j = Math.max(0, line.findIndex(n=> n.key === node.key));
   // 2026-11-10 (decision BAL35-1 a, Claude, owner delegated 10:15): a fight's own curveTarget (0-1) replaces its place on the curve. Thistlewood 1-3 / 1-4
   // read 89-97% with every legal deck of their list (BAL35), so Map 1, the warm-up, aims them at about 85 / 80.
-  const ovT = Number(node.curveTarget), elite = baseKind(node.kind) === 'elite', t = ovT > 0 && ovT < 1 ? ovT : sh(Math.round((.90 - .30 * (j / Math.max(1, line.length - 1))) * 1000) / 1000);
-  return Object.assign({t, lo: t - ROAD_CURVE_TOL, hi: Math.min(1, t + ROAD_CURVE_TOL), role: elite ? 'elite' : 'skirmish', pos: j + 1, of: line.length}, side);
+  const ovT = Number(node.curveTarget), elite = baseKind(node.kind) === 'elite', drop = Math.round((L.first - L.last) * 1000) / 1000;
+  const t = ovT > 0 && ovT < 1 ? ovT : sh(Math.round((L.first - drop * (j / Math.max(1, line.length - 1))) * 1000) / 1000);
+  return Object.assign(band(t), {role: elite ? 'elite' : 'skirmish', pos: j + 1, of: line.length}, side);
 }
 // The green band of a fight (the win-rate panel's colours, the tools' "on target"): the road curve's, else the old target ±12 points.
 function skirmishTargetBand(mapId, node){
@@ -80882,7 +80899,9 @@ function skirmishCurveHTML(mapId, currentKey){
   const nodes = map.nodes.filter(n=> n.deck && n.kind!=='tutorial');
   const here = map.nodes.find(n=> n.key === currentKey) || nodes[0], ref = here ? referenceDeckFor(mapId, here) : null;
   const refTip = ref ? `Played by the reference deck for Map ${ref.mapNo} (${ref.stage === 'starter' ? 'the starter deck' : 'the Map ' + ref.deckMap + ' road deck'}, cards at Level ${ref.level}) against the CPU at its real level, ${SKIRMISH_CURVE_SIMS} games a fight.` : '';
-  return `<div class="se-curve"><span class="se-curve-lbl" title="${escapeAttr(refTip)}">This map, new-player win rate:</span>${nodes.map(n=> skirmishCurveChipHTML(mapId, n, currentKey)).join('')}<button type="button" class="btn small ghost" id="seCurveRun">Check the whole map</button><small class="se-curve-key">road curve: 90% for the first fight down to 60% before the boss, the boss 30–49% · green on the curve (±8) · blue too easy · red too hard</small></div>`;
+  // 2026-12-03 (ROAD50): the legend gives this map's line (roadCurveLine at the reference deck's map); Maps 0-20 read as before (90% -> 60%, the boss 30-49%)
+  const L = roadCurveLine(ref ? ref.mapNo : mapNumberOf(mapId)), pc = x=> Math.round(x * 100);
+  return `<div class="se-curve"><span class="se-curve-lbl" title="${escapeAttr(refTip)}">This map, new-player win rate:</span>${nodes.map(n=> skirmishCurveChipHTML(mapId, n, currentKey)).join('')}<button type="button" class="btn small ghost" id="seCurveRun">Check the whole map</button><small class="se-curve-key">road curve: ${pc(L.first)}% for the first fight down to ${pc(L.last)}% before the boss, the boss ${pc(L.bossLo)}–${pc(L.bossHi)}% · green on the curve (±8) · blue too easy · red too hard</small></div>`;
 }
 let skirmishCurveRunId = 0;
 async function runSkirmishCurveCheck(mapId, draft){
