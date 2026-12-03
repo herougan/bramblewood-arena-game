@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package AMB2 (weather and earth ambience)
+- Sand gusts on every desert map and in any Sandstorm fight; a distant earth rumble on volcano, lava, ash and ice-volcano maps (and rounds 1, 4, 7 of their fights); a muffled fog bed with dulled scene sounds on Mist and Fog; rain now plays over the map's own sounds (beds -40%) instead of replacing them.
+- `tests/amb2-2026-12-03.js`; `tests/sand-gusts-2026-10-19.js` re-pointed.
+
 ## 2026-12-03 Package BUDGET3b (owner cards into band, BUDGET3-1 a)
 - 10 of the owner's 11 cards fitted with the smallest stat change, skills and shape kept (Peak Condor 2/5 -> 1/3, Worker Ant 1/6 -> 1/4, Meadow Rabbit 3/3 -> 2/3, Pond Algae 1/8 -> 1/6, Robin Redbreast 1/3 -> 1/2, Bramble Sprout 1/5 -> 1/4, Gull Thief 1/7 -> 1/6; Forager Ant, Pincushion Urchin, Wolf Spider Mother and Fungal Colossus by level-table steps); Bee Drone fits no stat line (its growing Bee Swarmling); Maps 0-50: 1 over / 591 in band / 0 under (`docs/balance/budget3-2026-12-03.md`).
 

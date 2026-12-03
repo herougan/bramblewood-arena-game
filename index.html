@@ -62486,7 +62486,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '0346b3323795', BUILD_CARD_HASH = '7883f7f41b81a4b4e014d99fa91a0eb3c7b886441b10326ba75a530a1d66753f';
+const BUILD_ID = 'a924ee623d88', BUILD_CARD_HASH = '7883f7f41b81a4b4e014d99fa91a0eb3c7b886441b10326ba75a530a1d66753f';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -64772,21 +64772,23 @@ const SoundKit = (()=>{
 // scene), stop when you leave (the scene's timers die with it), follow the SFX volume and mute, and, being ambience, its level too.
 const SAND_GUST = {gapMin:8, gapMax:20, durMin:2, durMax:4, gainMin:0.05, gainMax:0.085, rateMin:0.85, rateMax:1.18, firstMin:1, firstMax:4};
 // One gust: how long the quiet after it lasts (gap, s), its length (dur, s), peak gain, playback rate (pitch), band centre (Hz) and pan.
-function sandGustPlan(rand){
-  const G = SAND_GUST, r = (a, b)=> a + rand() * (b - a);
+function sandGustPlan(rand, G){
+  G = G || SAND_GUST; const r = (a, b)=> a + rand() * (b - a);
   return {gap: r(G.gapMin, G.gapMax), dur: r(G.durMin, G.durMax), gain: r(G.gainMin, G.gainMax), rate: r(G.rateMin, G.rateMax), freq: r(1500, 2600), pan: r(-0.6, 0.6)};
 }
 // Gust after gust on a scene ({alive, timers}) until the scene is retired. env: {setTimeout, rand, play(plan), sfx()}, sfx() the SFX
 // level now (0 = muted). A muted gust is skipped but the next is still booked, so un-muting brings them back without leaving the map.
 function sandGustLoop(sc, env){
-  const G = SAND_GUST, R = env.rand || Math.random; let last = null;
+  const G = SAND_GUST, R = env.rand || Math.random; let last = null; // 2026-12-03 (AMB2): env.G() may name the gust set per tick (SAND_STORM)
   const book = (fn, s)=>{ const i = sc.timers.indexOf(last); if(i >= 0) sc.timers.splice(i, 1); last = env.setTimeout(fn, s * 1000); sc.timers.push(last); };
   const tick = ()=>{ if(!sc.alive) return;
-    const p = sandGustPlan(R), lv = env.sfx ? env.sfx() : 1;
+    const p = sandGustPlan(R, env.G && env.G()), lv = env.sfx ? env.sfx() : 1;
     if(lv > 0){ p.gain *= lv; try{ env.play(p); }catch(e){} }
     book(tick, p.dur + p.gap); };
   book(tick, G.firstMin + R() * (G.firstMax - G.firstMin));
 }
+// 2026-12-03 (AMB2): the Sandstorm field's gusts come about twice as often and about 30% stronger than the calm desert's.
+const SAND_STORM = {gapMin:3.5, gapMax:9, durMin:2.5, durMax:4.5, gainMin:0.07, gainMax:0.11, rateMin:0.85, rateMax:1.18, firstMin:0.5, firstMax:2};
 // ---- Ambience (2026-10-05, immersion point #1: "every place should sound like itself") ----
 // A soundscape per place, synthesised live (no audio files): continuous "beds" (filtered noise
 // with slow movement) plus little scheduled events (birds, drips, frogs, crackles, bubbles,
@@ -64817,7 +64819,7 @@ const Ambience = (()=>{
     src.playbackRate.value = 0.9 + Math.random()*0.2;
     const f = c.createBiquadFilter(); f.type = o.type || 'lowpass'; f.frequency.value = o.freq || 500; f.Q.value = o.q || 0.7;
     const g = c.createGain(); g.gain.value = o.gain || 0.04;
-    src.connect(f); f.connect(g); g.connect(scene.bus);
+    src.connect(f); f.connect(g); g.connect(scene.bedBus || scene.bus); // 2026-12-03 (AMB2): beds go through bedBus (rain turns them down)
     if(o.lfo){ const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.lfo; lg.gain.value = (o.gain||0.04)*(o.depth||0.5); l.connect(lg); lg.connect(g.gain); l.start(); scene.nodes.push(l); }
     if(o.sweep){ const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.sweep; lg.gain.value = o.sweepDepth || (o.freq||500)*0.5; l.connect(lg); lg.connect(f.frequency); l.start(); scene.nodes.push(l); }
     if(o.am){ const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.am; lg.gain.value = (o.gain||0.04)*0.9; l.connect(lg); lg.connect(g.gain); l.start(); scene.nodes.push(l); }
@@ -64928,7 +64930,7 @@ const Ambience = (()=>{
     ml:{arrive:[sc=> puff(sc, 2.6, 0.04, 'bandpass', 2200, 0.6, 0, 1400)], events:[[chirps, 8, 18], [steps('grass'), 55, 90]]},
     mt:{arrive:[sc=> puff(sc, 3, 0.04, 'bandpass', 700, 2, 0, 1100)], events:[[hoot, 25, 45], [sc=> puff(sc, 0.4, 0.04, 'lowpass', 400, 0.7, 0, 120), 25, 45], [steps('snow'), 55, 90]]},
     md:{arrive:[hiss], events:[[chime, 12, 25], [steps('sand'), 55, 90]]},
-    mpd:{arrive:[], events:[[steps('sand'), 50, 85]], beds:[{freq:240, gain:0.022, lfo:0.05, depth:0.6}], bedsKind:4, gusts:true, noNight:true}, // 2026-10-18 (package PD): the Pale Desert: still, hot air and shifting sand, no glass chimes; 2026-10-19 (package CX): the sand in gusts now (sandGustLoop), over a quiet low breath instead of the plains' constant shimmer, and no night crickets
+    mpd:{arrive:[], events:[[steps('sand'), 50, 85]], beds:[{freq:240, gain:0.022, lfo:0.05, depth:0.6}], bedsKind:4, noNight:true}, // 2026-10-18 (package PD): the Pale Desert: still, hot air, no glass chimes, a quiet low breath instead of the plains' shimmer, no night crickets; its sand gusts are the 'sand' layer (2026-12-03, AMB2)
   };
   const RECIPES = {
     home: {beds:[{freq:420, gain:0.035, lfo:0.07}, {type:'bandpass', freq:1700, q:0.6, gain:0.014}], events:[[bird, 2, 6]]},
@@ -64960,32 +64962,70 @@ const Ambience = (()=>{
     const r0 = RECIPES[kind]; if(!r0) return null;
     const fl = flavor && MAP_FLAVOR[flavor];
     const r = fl ? Object.assign({}, r0, {events: (r0.events||[]).concat(fl.events||[]), beds: fl.beds && (fl.bedsKind == null || fl.bedsKind === kind) ? fl.beds : r0.beds}) : r0; // 2026-10-19 (package CX): + a map's own beds (the Pale Desert's)
-    const bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.exponentialRampToValueAtTime(1, c.currentTime + 1.8); bus.connect(o);
-    const sc = {kind, flavor: flavor || null, bus, nodes:[], timers:[], alive:true};
+    // 2026-12-03 (AMB2): out (the scene's fade) <- lp (the fog's lowpass, open until fog) <- bus (events) <- bedBus (beds); layers hang off bus or out
+    const fade = c.createGain(); fade.gain.setValueAtTime(0.0001, c.currentTime); fade.gain.exponentialRampToValueAtTime(1, c.currentTime + 1.8); fade.connect(o);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000; lp.connect(fade);
+    const bus = c.createGain(); bus.connect(lp); const bedBus = c.createGain(); bedBus.connect(bus);
+    const sc = {kind, flavor: flavor || null, bus, bedBus, lp, out: fade, nodes:[], timers:[], alive:true, layers:{}};
     r.beds.forEach(b=> bed(sc, b));
     if(r.drone) drone(sc, r.drone[0], r.drone[1]);
-    (r.events||[]).forEach(([fn, lo, hi])=>{
-      const next = ()=>{ if(!sc.alive) return; if(!document.hidden && vol > 0){ try{ fn(sc); }catch(e){} } sc.timers.push(setTimeout(next, rnd(lo, hi)*1000)); };
-      sc.timers.push(setTimeout(next, rnd(0.15, 1) * hi * 1000)); // random phase: a rare tidbit isn't always a full interval away
-    });
+    (r.events||[]).forEach(([fn, lo, hi])=> runEvent(sc, fn, lo, hi));
     if(fl && fl.arrive) sc.timers.push(setTimeout(()=>{ if(!sc.alive || document.hidden || vol <= 0) return; fl.arrive.forEach(fn=>{ try{ fn(sc); }catch(e){} }); }, 450));
-    // 2026-10-19 (package CX): the Pale Desert's sand gusts, for as long as this scene lives (on the map, and in its fights)
-    if(fl && fl.gusts && (fl.bedsKind == null || fl.bedsKind === kind)) sandGustLoop(sc, {setTimeout:(f, ms)=> setTimeout(f, ms), rand:Math.random, play:p=> sandGust(sc, p),
-      sfx:()=>{ if(document.hidden || vol <= 0) return 0; try{ return typeof SoundKit !== 'undefined' && SoundKit.getSfxVolume ? SoundKit.getSfxVolume() : 1; }catch(e){ return 1; } }});
     return sc;
+  }
+  // One timed event on a scene (or layer): first at a random point of its interval (a rare tidbit isn't always a full interval away).
+  function runEvent(sc, fn, lo, hi){
+    const next = ()=>{ if(!sc.alive) return; if(!document.hidden && vol > 0){ try{ fn(sc); }catch(e){} } sc.timers.push(setTimeout(next, rnd(lo, hi)*1000)); };
+    sc.timers.push(setTimeout(next, rnd(0.15, 1) * hi * 1000));
+  }
+  // ---- Weather and earth layers (2026-12-03, package AMB2; owner 08:13: "sandblowing, earth rumbling, rain, fog sounds") ----
+  // A layer is a mini scene {bus, nodes, timers, alive} behind its own gain that eases in/out over 2 s; scenes get them from the fx the
+  // caller passes (ambienceFx). dest 'bus' = through the scene's fog lowpass, 'out' = past it (rain). Timers die with the layer or scene.
+  const sfxNow = ()=>{ if(document.hidden || vol <= 0) return 0; try{ return typeof SoundKit !== 'undefined' && SoundKit.getSfxVolume ? SoundKit.getSfxVolume() : 1; }catch(e){ return 1; } };
+  const ease = (param, to)=>{ const c = C(); if(!c) return; try{ param.cancelScheduledValues(c.currentTime); param.setTargetAtTime(to, c.currentTime, 0.6); }catch(e){} }; // ~2 s
+  // A rare, distant earth rumble: a 40-90 Hz sine glide plus a lowpassed noise swell, felt more than heard.
+  const earthRumble = sc=>{ const c = C(); if(!c) return; const t = c.currentTime + 0.02, d = rnd(1.5, 3), f = rnd(40, 90);
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 0.8, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.045, t + d * 0.35); g.gain.linearRampToValueAtTime(0, t + d);
+    o.connect(g); g.connect(sc.bus); o.start(t); o.stop(t + d + 0.05);
+    puff(sc, d, 0.03, 'lowpass', f * 1.6, 0.7, 0, f); };
+  const farDrip = sc=>{ const f = rnd(900, 1500); blip(sc, f, f * 0.6, 0.06, 'sine', 0.03); };
+  const farBird = sc=>{ const f = rnd(2300, 3200); blip(sc, f, f * 1.2, 0.09, 'sine', 0.018); blip(sc, f * 1.05, f * 1.25, 0.08, 'sine', 0.012, 0.14); };
+  const LAYERS = {
+    sand: {dest:'bus', start:ls=> sandGustLoop(ls, {setTimeout:(f, ms)=> setTimeout(f, ms), rand:Math.random, G:()=> ls.storm ? SAND_STORM : SAND_GUST, play:p=> sandGust(ls, p), sfx:sfxNow})},
+    rumble: {dest:'bus', start:ls=> runEvent(ls, earthRumble, 25, 50)},
+    fog: {dest:'bus', start:ls=>{ bed(ls, {freq:320, gain:0.016, lfo:0.06, depth:0.6}); runEvent(ls, sc=>{ (Math.random() < 0.5 ? farDrip : farBird)(sc); }, 9, 22); },
+      on:(sc, yes)=> ease(sc.lp.frequency, yes ? 1200 : 18000)},
+    rain: {dest:'out', start:ls=>{ RECIPES[11].beds.forEach(b=> bed(ls, b)); RECIPES[11].events.forEach(([fn, lo, hi])=> runEvent(ls, fn, lo, hi)); },
+      on:(sc, yes)=> ease(sc.bedBus.gain, yes ? 0.6 : 1)}, // the map's own beds go down 40% under the rain's
+  };
+  function killLayer(ls){
+    ls.alive = false; ls.timers.forEach(clearTimeout); const c = C(); if(!c) return;
+    try{ ls.bus.gain.cancelScheduledValues(c.currentTime); ls.bus.gain.setValueAtTime(Math.max(0.0001, ls.bus.gain.value), c.currentTime); ls.bus.gain.linearRampToValueAtTime(0.0001, c.currentTime + 2); }catch(e){}
+    setTimeout(()=>{ ls.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); try{ ls.bus.disconnect(); }catch(e){} }, 2100);
+  }
+  function syncFx(sc, fx){
+    const c = C(); if(!sc || !sc.alive || !c) return; fx = fx || {};
+    const want = {sand: !!fx.sand && !fx.rain, rumble: !!fx.rumble, fog: !!fx.fog, rain: !!fx.rain};
+    Object.keys(LAYERS).forEach(n=>{ const L = LAYERS[n], has = sc.layers[n];
+      if(want[n] && !has){ const lg = c.createGain(); lg.gain.setValueAtTime(0.0001, c.currentTime); lg.gain.linearRampToValueAtTime(1, c.currentTime + 2); lg.connect(L.dest === 'out' ? sc.out : sc.bus);
+        const ls = sc.layers[n] = {bus:lg, nodes:[], timers:[], alive:true, kind:sc.kind, flavor:sc.flavor}; L.start(ls); if(L.on) L.on(sc, true); }
+      else if(!want[n] && has){ delete sc.layers[n]; killLayer(has); if(L.on) L.on(sc, false); } });
+    if(sc.layers.sand) sc.layers.sand.storm = !!fx.storm;
   }
   function retire(sc){
     if(!sc) return; sc.alive = false; sc.timers.forEach(clearTimeout);
+    Object.keys(sc.layers || {}).forEach(n=> killLayer(sc.layers[n])); sc.layers = {};
     const c = C(); if(!c) return;
-    try{ sc.bus.gain.cancelScheduledValues(c.currentTime); sc.bus.gain.setValueAtTime(Math.max(0.0001, sc.bus.gain.value), c.currentTime); sc.bus.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.4); }catch(e){}
-    setTimeout(()=>{ sc.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); try{ sc.bus.disconnect(); }catch(e){} }, 1600);
+    try{ sc.out.gain.cancelScheduledValues(c.currentTime); sc.out.gain.setValueAtTime(Math.max(0.0001, sc.out.gain.value), c.currentTime); sc.out.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.4); }catch(e){}
+    setTimeout(()=>{ sc.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); try{ sc.out.disconnect(); }catch(e){} }, 1600);
   }
-  let wantedFlavor = null;
+  let wantedFlavor = null, wantedFx = null;
   function apply(){
     if(!unlocked) return;
-    if(cur && cur.kind === wanted && (cur.flavor||null) === (wantedFlavor||null)) return;
+    if(cur && cur.kind === wanted && (cur.flavor||null) === (wantedFlavor||null)){ syncFx(cur, wantedFx); return; } // 2026-12-03 (AMB2): fog, rain and the rest come and go on the live scene
     retire(cur); cur = null;
-    if(wanted != null && vol > 0){ cur = build(wanted, wantedFlavor); addTimeLayer(cur); }
+    if(wanted != null && vol > 0){ cur = build(wanted, wantedFlavor); addTimeLayer(cur); syncFx(cur, wantedFx); }
   }
   function unlock(){
     if(unlocked) return; const c = C(); if(!c) return;
@@ -65011,9 +65051,12 @@ const Ambience = (()=>{
   }
   return {
     setTimeOfDay(t){ if(t===tod) return; tod = t; if(cur){ const k = cur.kind, f = cur.flavor; retire(cur); cur = null; wanted = k; wantedFlavor = f; apply(); } },
-    play(kind, flavor){ wanted = kind; wantedFlavor = flavor || null; apply(); },
+    play(kind, flavor, fx){ wanted = kind; wantedFlavor = flavor || null; wantedFx = fx || null; apply(); },
+    // 2026-12-03 (AMB2): a fight's round starts: one more earth rumble on volcano maps, on rounds 1, 4, 7...
+    roundStart(round){ const L = cur && cur.alive && cur.layers.rumble; if(L && vol > 0 && !document.hidden && round % 3 === 1){ try{ earthRumble(L); }catch(e){} } },
     thunder(delay){ if(cur && cur.alive && vol > 0 && !document.hidden){ try{ thunder(cur, delay); }catch(e){} } },
     stop(){ wanted = null; retire(cur); cur = null; },
+    info(){ return cur ? {kind: cur.kind, flavor: cur.flavor, layers: Object.keys(cur.layers)} : null; }, // 2026-12-03 (AMB2): for the test
     current(){ return cur ? cur.kind : null; },
     setVolume(v){ vol = v; const c = C(); if(master && c) master.gain.setTargetAtTime(vol*LEVEL, c.currentTime, 0.1); if(vol <= 0){ retire(cur); cur = null; } else apply(); },
     // Ducking (2026-10-05): dip under a big moment, then breathe back. depth 0..1 of the level kept.
@@ -65561,16 +65604,33 @@ function rivalPeopleForMatch(m){
     return peopleOfDeck(counts);
   }catch(e){ return 'folk'; }
 }
-// 2026-10-19 (package CX, owner 14:07, the Pale Desert's sand): a fight on a map whose sound is part of what it is keeps that map's
-// flavour (the scene carries on from the map view unbroken): only the Pale Desert so far. Not under rain (a rain scene has its own beds).
+// 2026-10-19 (package CX): a fight on a map whose sound is part of what it is keeps that map's flavour: only the Pale Desert so far.
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);
-function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) && ambienceKindForMatch(m) !== 11 ? id : null; }
+function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) ? id : null; }
+// 2026-12-03 (AMB2, owner 08:13): the map's own scene always plays; rain is a layer on top (not kind 11 any more), as are sand, earth rumble and fog.
 function ambienceKindForMatch(m){
-  if(typeof loadAtmosphere==='function' && loadAtmosphere()==='rain') return 11;
-  try{ if(matchIsRainy(m)) return 11; }catch(e){}
   const mapId = (m && m.conquestNode && m.conquestNode.mapId) || 'm1';
   const k = (typeof BramblewoodShaders!=='undefined' && BramblewoodShaders.MAP_KIND) ? BramblewoodShaders.MAP_KIND[mapId] : 0;
   return k == null ? 0 : k;
+}
+// The layers a place adds to its scene (AMB2): o = {rain, sandstorm, fog}. Sand on desert biomes or in a Sandstorm (not in rain); rumble on
+// volcano, lava and ash kinds (2, 8, 10) and the ice volcano; fog on MISTY_MAPS or when o.fog.
+const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]);
+function ambienceFx(mapId, o){
+  o = o || {}; const k = (typeof BramblewoodShaders!=='undefined' && BramblewoodShaders.MAP_KIND) ? BramblewoodShaders.MAP_KIND[mapId] : null;
+  return {rain: !!o.rain, storm: !!o.sandstorm, sand: !o.rain && (AMB_SAND_BIOMES.has(MAP_BIOME_OF[mapId]) || !!o.sandstorm),
+    rumble: AMB_RUMBLE_KINDS.has(k) || mapId === 'm22', fog: !!o.fog || MISTY_MAPS.has(mapId)};
+}
+function ambienceFxForMatch(m){
+  const fr = (m && matchFieldRules(m)) || {}, fe = (m && fieldEffectOf(m)) || null; let rain = false;
+  try{ rain = (typeof loadAtmosphere==='function' && loadAtmosphere()==='rain') || matchIsRainy(m); }catch(e){}
+  return ambienceFx(m && m.conquestNode && m.conquestNode.mapId, {rain, sandstorm: !!fr.sandstorm || fe === 'sandstorm', fog: !!(fr.misty || fr.fog) || fe === 'fog'});
+}
+// Called with each fight render: the layers follow the fight's fields, and a new round gets its rumble.
+function syncMatchAmbience(m){
+  const fx = ambienceFxForMatch(m);
+  Ambience.play(ambienceKindForMatch(m), ambienceFlavorForMatch(m), fx);
+  if(m && m.round !== m._ambRound){ m._ambRound = m.round; if(fx.rumble) Ambience.roundStart(m.round || 1); }
 }
 
 /* ============================================================
@@ -88651,7 +88711,7 @@ function renderConquestSubTab(body){
   // 2026-10-16 (user: "Ah the Murgle sidemap intro title should follow the same format! But since its a daily dungeon - make the background a
   // little darker and castle-dungeony. with dripping swamp shit"): Murgle Mayhem's theme is now FX.G's 'dungeon' (the ribbon banner in its
   // slime-and-stone 'dungeon' variant), and a daily dungeon's subtitle says so.
-  try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(worldRaining() && mapIsOutdoors(map.id) ? 11 : (ak == null ? 0 : ak), map.id); }catch(e){}
+  try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(ak == null ? 0 : ak, map.id, ambienceFx(map.id, {rain: worldRaining() && mapIsOutdoors(map.id)})); }catch(e){} // 2026-12-03 (AMB2): rain is a layer on the map's own scene
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress); // map ambience, day/night, node states, coming-back moments (FX.E, 2026-10-15)
   try{ if(window.BramblewoodWorld) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){} // 2026-11-13 (package UIFX2): the place's season, the travel beat from the last map, its ambient (bramblewood-ui-world.js)
   pl2MapViewed(); // PL2 (2026-10-25): XP won elsewhere fills here
@@ -99963,7 +100023,7 @@ function wireDropZones(){
   try{ mountCaveLamp(matchState); }catch(e){}
   try{ maybeDeckShuffle(matchState); }catch(e){}
   if(matchState && !matchState._pixRevealed){ matchState._pixRevealed = true; if(!document.querySelector('.vs-opener, .vs-screen')) try{ pixelReveal(); }catch(e){} }
-  try{ Ambience.play(ambienceKindForMatch(matchState), ambienceFlavorForMatch(matchState)); }catch(e){} // 2026-10-19 (package CX): + the map's flavour (the Pale Desert's sand gusts)
+  try{ syncMatchAmbience(matchState); }catch(e){} // 2026-12-03 (AMB2): map scene + flavour + weather/earth layers
   try{ if(matchState && !matchState.over && !matchState.testKit) BattleMusic.play(matchState._music || (matchState._music = rivalPeopleForMatch(matchState))); }catch(e){}
   const logHud = document.getElementById('battleLogHudBtn');
   if(logHud) logHud.addEventListener('click', ()=>{ const t = document.getElementById('battleLogToggle'); if(t) t.click(); });
