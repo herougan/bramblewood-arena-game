@@ -46,7 +46,8 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
 // ---- JJ5: Grey Seal Bull and the urchin ---------------------------------------------------------------------------------------
 ok(C['grey-seal-bull'].attack === 3 && C['grey-seal-bull'].health === 12, `JJ5 Grey Seal Bull 3/12 (${C['grey-seal-bull'].attack}/${C['grey-seal-bull'].health})`);
 // 2026-11-02 (release 11-02a): BAL9's 2/3 was reverted to the owner-set 2/4 (BAL-ROLES: Claude does not re-tune owner-set cards)
-ok(C['pincushion-urchin'].attack === 0 && C['pincushion-urchin'].health === 6, 'JJ5 Pincushion Urchin 0/6 (owner-set, BAL-ROLES; his live edit of 2026-11-05 folded in by CONTENT12)');
+// 2026-12-04 (TESTFIX26): BUFF1b (BUFF1-1 a, 12-03) buffed it 0/6 -> 0/7 (its dated line); still a 0-Attack wall
+ok(C['pincushion-urchin'].attack === 0 && (C['pincushion-urchin'].health === 6 || require('./lib/redesign.js').shapedTo('pincushion-urchin')), 'JJ5 Pincushion Urchin 0/6 (owner-set, BAL-ROLES; his live edit of 2026-11-05 folded in by CONTENT12)');
 ok(fs.existsSync(path.join(ROOT, 'docs/balance/bench-contrib-map02-mb-bpro-2026-11-02-bal9.json')), 'JJ5 the Map 2 contribution run is on file');
 
 // ---- JJ28: a defender on every main map 1-19 -----------------------------------------------------------------------------------

@@ -87,11 +87,13 @@ async function browser(){
       await shot('hatchling-regen-level0', '#skillRows');
       sv = await pg.evaluate("(()=>{ const d = readEditorFormIntoCard(); return {ef: Object.keys(d.effects), ls: d.levelSkills}; })()");
       ok(sv.ls && sv.ls['1'] && sv.ls['1'].hatchling === true && sv.ls['1'].regen > 0, `@${w} Save: Hatchling and the new Regeneration are under Level 1 ${JSON.stringify(sv.ls)}`);
-      await open('bog-behemoth');
+      // 2026-12-04 (TESTFIX26): SHAPE1 (12-03) trimmed Bog Behemoth's Regeneration ("trimmed regen"): the row is read on the first card that carries it at Level 1
+      const RD = require('./lib/redesign.js'), rgCard = RD.skillsAt10('bog-behemoth').regen ? null : JSON.parse(read('canonical/cards.json')).find(c=> !c.test && !/^test-/.test(c.id) && c.effects && c.effects.regen > 0), rgId = rgCard ? rgCard.id : 'bog-behemoth';
+      await open(rgId);
       const rg = await pg.evaluate("[...document.querySelectorAll('#evergreenRows .skill-row, #skillRows .skill-row')].map(r=> ({k: r.querySelector('[data-sk=key]').value, v: (r.querySelector('[data-sk=val]') || {}).value}))");
       // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) moved Bog Behemoth's Regeneration to Level 5 at 1 (was 3 from the start): the row shows its number
-      const bbRegen = String(require('./lib/redesign.js').skillsAt10('bog-behemoth').regen);
-      ok(rg.some(x=> x.k === 'regen' && x.v === bbRegen), `@${w} Regeneration ${bbRegen} is an editable row on a card that has it ${JSON.stringify(rg)}`);
+      const bbRegen = String(rgCard ? rgCard.effects.regen : RD.skillsAt10(rgId).regen);
+      ok(rg.some(x=> x.k === 'regen' && x.v === bbRegen), `@${w} Regeneration ${bbRegen} is an editable row on a card that has it (${rgId}) ${JSON.stringify(rg)}`);
       await shot('regen-row', '#skillRows');
       const late = await pg.evaluate("['weaponMaster', 'pry', 'bola', 'anadromous', 'lasso', 'hatchling', 'regen', 'storm'].filter(k=> !SKILL_DEFS.some(s=> s.key === k))");
       ok(late.length === 0, `@${w} every registered skill is in the editor's list (missing: ${late.join(', ') || 'none'})`);

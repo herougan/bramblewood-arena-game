@@ -29,6 +29,7 @@ Object.keys(pools).forEach(k=>{ const L = require(path.join(ROOT, 'docs', 'balan
 const placeOf = Object.fromEntries(C2.NEW.filter(s=> s.place).map(s=> [s.id, s.place[0]]));
 // 2026-12-03 (TESTFIX24): MAPORDER1-D (CARDMAP1 lists, PACKS2) and BIOAUDIT1 placed cards CONTENT2 left awaiting or moved them (Hollow-belly Rat
 // 18-A-1's reward, Conger Eel on m2, Rodent King 1-A-2's reward): a card with a source and such a dated note is placed on purpose
+const { bandTierOf } = require('./lib/redesign.js'); // 2026-12-04 (TESTFIX26)
 const laterPlaced = id=> { const c = by[id]; return !!(c && c.source && !c.awaitingSource && /2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(c.creatorNote || '')); };
 const probs = (chk.stdout || '').trim().split('\n').filter(l=> l && !/^(ok:|\d+ problem)/.test(l)).filter(l=>{ const m = /^not in pool (\S+)$/.exec(l); return !(m && placeOf[m[1]] && !(T2[placeOf[m[1]]] || []).includes(m[1])); }).filter(l=>{ const m = /^should await a source (\S+)$/.exec(l); return !(m && laterPlaced(m[1])); });
 // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): "over budget <id>" is reported, not failed, for a card that is unplaced
@@ -50,7 +51,8 @@ for(const s of C2.NEW){ const c = by[s.id];
     // 2026-11-05 (CONTENT10, LISTFIX2-1 b): the Driftwood Crab is 2-5's skirmish reward now (for the Grey Seal Bull), a reward of the same map
     const c10 = s.id === 'driftwood-crab' && c.source && c.source.kind === 'map' && c.source.id === map && c.source.node === '2-5';
     const dfx = c.source && c.source.kind === 'map' && c.source.id === map && new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ').test(c.creatorNote || ''); // 2026-11-19 (TESTFIX6): DATAFIX made it a reward of the same map
-    ok(c10 || dfx || laterPlaced(s.id) || (c.source && c.source.kind === 'pack' && c.source.map === map && c.source.tier === tier && !c.awaitingSource), `${s.id}: a Pack ${tier} card of ${map}${c10 ? ' (CONTENT10: now 2-5\'s reward)' : ''}`);
+    // 2026-12-04 (TESTFIX26): FIXC1 (12-03) re-derived the stored tier from the map's band after MAPORDER1-B renumbered the maps (tests/rw5 checks it)
+    ok(c10 || dfx || laterPlaced(s.id) || (c.source && c.source.kind === 'pack' && c.source.map === map && (c.source.tier === tier || c.source.tier === bandTierOf(map)) && !c.awaitingSource), `${s.id}: a Pack ${tier} card of ${map}${c10 ? ' (CONTENT10: now 2-5\'s reward)' : ''}`);
     ok(laterPlaced(s.id) || pools[map].cards.includes(s.id) === (T2[map] || []).includes(s.id), `${s.id}: its place on ${map}'s list follows THEME2`); } // 2026-10-28 APPLY1: lists follow THEME2
   else ok(laterPlaced(s.id) || (c.awaitingSource && !c.source && /proposed:/.test(c.creatorNote)), `${s.id}: awaiting a source, with a proposed one (or placed by MAPORDER1-D / BIOAUDIT1)`); }
 const gnawed = ['bog-shrew', 'mire-rat', 'hollow-belly-rat', 'gnawed-matriarch'], tide = ['kelpborn-otter', 'conger-eel', 'selkie-wavebinder'];
@@ -73,7 +75,7 @@ const gainOf = c=> c.effects.delivery || c.effects.forestry /* 2026-11-18 (TESTF
 // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a and the MAPORDER1-E re-fit set Nutria Reedcutter (Forestry 1) and Dune Packrat (Delivery 1): two strengths are left
 ok(new Set(['driftwood-crab', 'nutria-reedcutter', 'cone-cutter-squirrel', 'dune-packrat'].map(id=> gainOf(by[id]))).size >= 2, 'the gatherers come at different strengths (+1, +2)');
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the card's place on its map's list is THEME2's (the Land Tiller is on Maps 23-24's lists now)
-Object.entries(C2.EXISTING).forEach(([id, [map, tier]])=> ok(laterPlaced(id) /* 2026-12-03 (TESTFIX24): MAPORDER1-D made the Rodent King 1-A-2's reward */ || pools[map].cards.includes(id) === (T2[map] || []).includes(id) && ((by[id].source.map === map && by[id].source.tier === tier) || new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ' + map + ' ').test(by[id].creatorNote || '') /* 2026-11-19 (TESTFIX6): DATAFIX made it a reward of its own map */), `${id}: its source is ${map}, its place on ${map}'s list follows THEME2`));
+Object.entries(C2.EXISTING).forEach(([id, [map, tier]])=> ok(laterPlaced(id) /* 2026-12-03 (TESTFIX24): MAPORDER1-D made the Rodent King 1-A-2's reward */ || pools[map].cards.includes(id) === (T2[map] || []).includes(id) && ((by[id].source.map === map && (by[id].source.tier === tier || by[id].source.tier === bandTierOf(map) /* 2026-12-04 (TESTFIX26): FIXC1's band tier */)) || new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ' + map + ' ').test(by[id].creatorNote || '') /* 2026-11-19 (TESTFIX6): DATAFIX made it a reward of its own map */), `${id}: its source is ${map}, its place on ${map}'s list follows THEME2`));
 // 2026-11-19 (TESTFIX6): DATAFIX made Pumice Beetle gain Lumber (SKIR1: no Stone before Map 21); Gravel Mole stays the Stone gatherer
 ok(pays(by['gravel-mole'], 'stone') && (pays(by['pumice-beetle'], 'stone') || (pays(by['pumice-beetle'], 'lumber') && /\(DATAFIX\): On Spawn gains 2 Lumber instead of 2 Stone/.test(by['pumice-beetle'].creatorNote || ''))), 'two Stone gatherers (Pumice Beetle Lumber since DATAFIX)');
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the Gravel Mole is off the caves' list; the Stone gatherer there is THEME2's mix pick

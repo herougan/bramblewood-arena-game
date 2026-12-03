@@ -47,4 +47,20 @@ function shapedTo(idOrCard) {
   const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
   return !!last && c.attack === +last[3] && c.health === +last[4];
 }
-module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo };
+// 2026-12-04 (TESTFIX26): the Level 1 number of `key` the card's last 2026-12-03 dated line names ("harden 1 -> 2, L7 3", "daunt 3, L4 6 ... -> 3, L10 4"),
+// or null: a pin on a skill number SHAPE1 / BUFF1 / BUFF1b moved off 1 accepts that number on that card only
+function skillShapedTo(idOrCard, key) {
+  const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard;
+  const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-03 \()/).filter(s => /^2026-12-03 \(/.test(s));
+  const re = new RegExp('(?:^|[;:] )' + key + ' [^;]*?-> (\\d+)');
+  const last = lines.map(s => re.exec(s)).filter(Boolean).pop();
+  return last ? +last[1] : null;
+}
+// 2026-12-04 (TESTFIX26): FIXC1 (12-03) re-derived each pack card's stored source.tier from its map's band (tests/rw5's rule: Maps 0-6 / 7-13 / 14-20 / later);
+// a pin on an older tier accepts that one
+function bandTierOf(mapId) {
+  const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, byId = id => G.CONQUEST_MAPS.find(m => m.id === id);
+  const unlock = id => { const m = byId(id); if (!m) return null; if (!m.sub) return G.mapNumberOf(id); const a = m.entry && m.entry.afterMapCleared; return Math.max(G.mapNumberOf(id) || 0, a ? unlock(a) || 0 : 0); };
+  const n = unlock(mapId); return n == null ? null : n <= 6 ? 1 : n <= 13 ? 2 : n <= 20 ? 3 : 4;
+}
+module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo, skillShapedTo, bandTierOf };
