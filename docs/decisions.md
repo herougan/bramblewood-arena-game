@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**NAV3-1. Navigation: one bar everywhere, and where the main tabs live** · Decide · UI · asked 2026-12-03
+- Today the top bar changes between pages: Home shows 5 buttons, Map adds a key (4) and a dashed profile ring, and sub-pages add a pill row (Arena / Forge / Trek). Other games: Clash Royale, Marvel Snap and Pokémon TCG Live use a fixed bottom tab bar (4-5 places, thumb-reach, swipe between) with a fixed top strip for resources and profile; Hearthstone uses a hub of big tiles plus a back button.
+  - a) Phone: fixed bottom tab bar (Home, Road, Cards, Arena, Forge) + one fixed top strip (energy, coins, profile, settings), identical on every page; sub-pages get a page title + back chevron in the same spot. Desktop: the same tabs as a left rail.
+  - b) Keep top-only nav, but one fixed layout on every page: back/home at left, page title, then energy, profile, settings at right; sub-pages as a sticky tab row under it.
+  - c) A home hub of big tiles (Hearthstone) with a back button on every page; no tab bar.
+- **Default:** a
+
 **MAPORDER1-6. Clear the 89 folded live map rows** · Apply · Maps · asked 2026-12-01
 - All live map edits (layout, fight links, picks) are now in the repo files; clearing them changes nothing a player sees, except Sunken Hollow 4-2 and 4-5: players would get the repo's re-tuned decks (11-02 to 11-19) instead of your 10-21 live decks. That part is a separate statement and can be skipped. Needs your "apply it".
   - a) Apply it, with the re-tuned 4-2 / 4-5 decks
@@ -52,6 +59,50 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**SKDIST2-1. The Maps 21-40 premiere plan** · Decide · Skills · asked 2026-12-03 · decided 2026-12-03
+- Two premieres a map: Prepare and Ambush on 21, Momentum and the x2 tokens on 22 ... Evomax from 31, fossils from 35. Most are trigger forms of Maps 0-20 skills. Today Map 21 premieres four. The plan names the cards that carry each and what moves off.
+  - a) Use it for tonight's redesign
+  - b) Use it, but keep today's carriers on Maps 21-23
+  - c) Keep today's skills
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Use it for tonight's redesign: the plan is the reference; no card changes until you redesign
+
+**FIELD4-1. Sandstorm back on the Glass Dunes** · Decide · Content · asked 2026-12-03 · decided 2026-12-03
+- The Glass Dunes lost their Sandstorm: it names Dry, first on Map 20. Fight 18-4 "Sandstorm" keeps Sand Veil, idle without a storm. Give one Glass Dunes card Dry (Dune Jackal fits) and the Sandstorm returns.
+  - a) Dry on a Glass Dunes card, Sandstorm back
+  - b) Keep the Dunes as they are now
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Dry on Dune Jackal, Sandstorm back on the Glass Dunes (PACKS3b)
+
+**FIELD4-2. First Blood** · Decide · Engine · asked 2026-12-03 · decided 2026-12-03
+- First Blood counts only Quick units and no Maps 0-40 card has Quick, so it did nothing on Maps 3 and 17 and left them.
+  - a) First Blood counts Swift too; it returns to the Savanna
+  - b) Keep it off until a Quick card exists
+- **Default:** b
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → b) Keep First Blood off until a Quick card exists
+
+**PACKS3-1. Pack 5's last 11 cards** · Decide · Packs · asked 2026-12-03 · decided 2026-12-03
+- Pack 5 holds 48 of 64. Five more need only a stale flag cleared. The other 11 are the new Deep Jungle cards, still awaiting a source; four are over budget at Map 32.
+  - a) Place them now and re-fit the four at Map 32
+  - b) Wait for the Deep Jungle's lists
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Place the last 11 now and re-fit the four at Map 32 (PACKS3b)
+
+**PACKS3-2. Pay out Packs 4 and 5** · Decide · Packs · asked 2026-12-03 · decided 2026-12-03
+- Maps 21-40 still end with the gold pack (Pack 3), and drops never deal Pack 5. A small code package adds two shop packs and pays Pack 4 on 21-31, Pack 5 on 32-40.
+  - a) Build it next
+  - b) Later
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Build it next: Pack 4 pays on Maps 21-31, Pack 5 on 32-40 (PACKS3b)
+
+**BUFF1-1. 51 of your cards are weak (under 85% of their budget)** · Decide · Balance · asked 2026-12-03 · decided 2026-12-03
+- BUFF1 lifted 287 other Maps 0-50 cards to 86%+ of N in their shape (26 part way). Your cards were not touched: 51 sit under 85% at Level 1, 3 or 10 (Bee Knight, Soldier Ant, Worker Ant, Owl Sentinel, Golden Eagle Diver, Krill Swarm, Old Sturgeon ...). 13 of yours also hold numbers outside the new ranges: Krill Swarm Tide 10, Golden Eagle Diver Daunt 9, Old Sturgeon Armor 6, the three dragons, Pierce 1-2 on six.
+  - a) Buff them the same way and pull their numbers into range (skills kept)
+  - b) Keep them as they are
+  - c) Pick per card
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "decide by yourself"; your BUDGET3-1 a for your cards, and 15:18: "buff up those weak cards") → a) Buff them the same way and pull their numbers into range (skills kept) (BUFF1b)
 
 **HUGE1-1. Huge: targeting, first map, Converge** · Decide · Skills · asked 2026-12-03 · decided 2026-12-03
 - Huge (your 11-30 list) is built: one unit over two slots, blocks both columns, swings at what faces its own slot, else its other half, else the bramble. Its first carrier is Sperm Whale Elder on Map 32 (Maps 21-40 are mostly skills from 0-20, your 12-01 22:11). A Huge unit on a board stops Converge there (no free pair to pull into).
