@@ -1,0 +1,19 @@
+{
+ "tx": {
+  "coach.tut1205-summon-your-leader": {
+   "en": "👑 Drag your leader onto the field.",
+   "fr": "👑 Fais glisser ton Chef sur le terrain.",
+   "de": "👑 Zieh deinen Anführer aufs Feld.",
+   "es": "👑 Arrastra a tu Líder al campo.",
+   "it": "👑 Trascina il tuo Capo in campo.",
+   "pt": "👑 Arrasta o teu Líder para o campo.",
+   "tl": "👑 I-drag ang iyong Pinuno sa larangan.",
+   "ta": "👑 உங்கள் தலைவரை களத்தில் இழுத்து விடுங்கள்.",
+   "id": "👑 Seret Pemimpinmu ke medan.",
+   "zh-Hans": "👑 把你的领袖拖到场上。",
+   "zh-Hant": "👑 把你的領袖拖到場上。",
+   "ja": "👑 リーダーをフィールドにドラッグしましょう。",
+   "ko": "👑 리더를 필드로 끌어다 놓으세요."
+  }
+ }
+}

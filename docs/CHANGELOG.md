@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package TUT1205 (tutorial leader)
+- The Wandering Traveller has Wait 2, so Part 2's leader Wait lesson plays; Part 2 now asks you to drag your leader onto the field (it waits until you can pay for them, and Pass stays shut until you do), replacing the old leader-slot tip there (12 packs).
+
 ## 2026-12-04 Package TUT1204 (onboarding check after the card reshape)
 - Played the tutorial end to end at 390 and 1366 (Otters and Hummingbirds): both parts win as scripted, coach texts name no stale stats, Level 0 cards read 2/4. Fixed: the Deck tip never showed (the fight ends in round 3; now round 3), the Initiative tip covered your leader's card, the first-deck window cut off its last row, the castle's win line sat over the Win window, speech bubbles 11.5 to 12 px. Also: the rain loading tip now says rain can roll in and stop during a battle (12 packs); on a phone the map's title panel sits below the two-row top bar.
 
