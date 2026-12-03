@@ -5225,6 +5225,8 @@
  "Faction track": "Piste de faction",
  "Your side's next faction card, and the map whose first clear gives it.": "La prochaine carte de votre camp, et la carte dont le premier passage la donne.",
  "Faction cards are limited: they can't be fused or melted.": "Les cartes de faction sont limitées : ni fusion ni fonte.",
+ "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Habille vos copies brillantes et vos cartes de niveau 5+. Touchez à nouveau pour l'enlever.",
+ "Wet: lightning deals 1 more and runs on to Wet neighbours. A fire hit or dry weather dries it.": "Mouillée : la foudre inflige 1 de plus et passe aux voisines Mouillées. Un coup de feu ou un temps sec la sèche.",
  "Prepare": "Préparation",
  "When played, a random waiting ally loses {n} Wait.": "Jouée, un allié en attente au hasard perd {n} Attente.",
  "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "Seul un allié encore en Attente est choisi, jamais elle-même. L’Attente ne descend jamais sous 0.",
@@ -5233,6 +5235,5 @@
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Il faut une case libre à côté (l’extérieure d’abord). Un ennemi face à l’une des moitiés la frappe ; elle frappe celui face à sa propre case, sinon l’autre moitié. Elle ne peut pas être déplacée.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "Pièce : ce camp frappe en premier ce tour, et ses compétences passent d’abord en cas d’égalité.",
  "{att} prepares {name}: Wait -{n}.": "{att} prépare {name} : Attente -{n}.",
- "On this board it takes 1 slot.": "Sur ce plateau, elle occupe 1 case.",
- "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Habille vos copies brillantes et vos cartes de niveau 5+. Touchez à nouveau pour l'enlever."
+ "On this board it takes 1 slot.": "Sur ce plateau, elle occupe 1 case."
 }

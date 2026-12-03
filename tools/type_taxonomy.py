@@ -58,6 +58,8 @@ GROUP_PARENT = {
   'ant': 'Insect', 'bee': 'Insect', 'wasp': 'Insect', 'beetle': 'Insect', 'butterfly': 'Insect', 'moth': 'Insect', 'fly': 'Insect', 'gnat': 'Insect',
   'cricket': 'Insect', 'cicada': 'Insect', 'mayfly': 'Insect', 'termite': 'Insect', 'shieldbug': 'Insect', 'water bug': 'Insect', 'antlion': 'Insect',
   'springtail': 'Insect', 'caterpillar': 'Insect', 'insect': None,
+  # 2026-12-03 (FIXC1): the animals NEWCARDS4 / FACTION2 added (animal_tags.py tags them; the taxonomy had no parent)
+  'bug': 'Insect', 'dragonfly': 'Insect', 'bushmaster': 'Reptile', 'crane': 'Bird', 'stork': 'Bird', 'pitohui': 'Bird', 'polecat': 'Mustelid', 'serval': 'Felid', 'tarsier': 'Primate',
   'spider': 'Arachnid', 'scorpion': 'Arachnid', 'pseudoscorpion': 'Arachnid', 'whip spider': 'Arachnid', 'horseshoe crab': 'Arachnid',
   'crab': 'Crustacean', 'lobster': 'Crustacean', 'shrimp': 'Crustacean', 'barnacle': 'Crustacean', 'woodlouse': 'Crustacean',
   'centipede': 'Myriapod', 'millipede': 'Myriapod',

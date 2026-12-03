@@ -5225,6 +5225,8 @@
  "Faction track": "Landas ng paksiyon",
  "Your side's next faction card, and the map whose first clear gives it.": "Ang susunod na card ng panig mo, at ang mapang magbibigay nito sa unang clear.",
  "Faction cards are limited: they can't be fused or melted.": "Limitado ang faction card: hindi mai-fuse o matutunaw.",
+ "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Binibihisan ang iyong mga foil na kopya at mga card na Antas 5+. Pindutin muli para alisin.",
+ "Wet: lightning deals 1 more and runs on to Wet neighbours. A fire hit or dry weather dries it.": "Basa: dagdag na 1 ang kidlat at tumutuloy sa mga katabing Basa. Natutuyo ito sa tama ng apoy o tuyong panahon.",
  "Prepare": "Ihanda",
  "When played, a random waiting ally loses {n} Wait.": "Kapag nilaro, isang random na kakampi na naghihintay ay mababawasan ng {n} Hintay.",
  "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "Kakamping naghihintay pa lang ang pinipili, hindi ang sarili. Hindi bababa sa 0 ang Hintay.",
@@ -5233,6 +5235,5 @@
  "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Kailangan ng bakanteng puwesto sa tabi (ang nasa labas muna). Tatamaan ito ng kalabang nakaharap sa alinmang kalahati; tinatamaan nito ang nasa harap ng sariling puwesto, kung wala ay ang sa kabilang kalahati. Hindi ito maililipat.",
  "Coin: this side strikes first this round, and its skills go first on a tie.": "Barya: unang tumatama ang panig na ito ngayong round, at nauuna ang mga skill nito kapag tabla.",
  "{att} prepares {name}: Wait -{n}.": "Inihanda ng {att} ang {name}: Hintay -{n}.",
- "On this board it takes 1 slot.": "Sa board na ito, 1 puwesto lang ang sakop nito.",
- "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Binibihisan ang iyong mga foil na kopya at mga card na Antas 5+. Pindutin muli para alisin."
+ "On this board it takes 1 slot.": "Sa board na ito, 1 puwesto lang ang sakop nito."
 }

@@ -1,0 +1,14 @@
+{"tx": {"ui.eng20-water-tip": {
+ "en": "Wet: lightning deals 1 more and runs on to Wet neighbours. A fire hit or dry weather dries it.",
+ "fr": "Mouillée : la foudre inflige 1 de plus et passe aux voisines Mouillées. Un coup de feu ou un temps sec la sèche.",
+ "de": "Nass: Blitz macht 1 mehr und springt auf nasse Nachbarn über. Ein Feuertreffer oder trockenes Wetter trocknet sie.",
+ "es": "Mojada: el rayo hace 1 más y pasa a las vecinas Mojadas. Un golpe de fuego o el tiempo seco la seca.",
+ "it": "Bagnata: il fulmine infligge 1 in più e passa alle vicine Bagnate. Un colpo di fuoco o il tempo secco la asciuga.",
+ "pt": "Molhada: o raio causa mais 1 e passa às vizinhas Molhadas. Um golpe de fogo ou tempo seco seca-a.",
+ "tl": "Basa: dagdag na 1 ang kidlat at tumutuloy sa mga katabing Basa. Natutuyo ito sa tama ng apoy o tuyong panahon.",
+ "ta": "நனைந்தது: மின்னல் 1 கூடுதல் சேதம், அருகிலுள்ள நனைந்தவற்றுக்கும் பாயும். நெருப்புத் தாக்குதல் அல்லது வறண்ட வானிலை உலர்த்தும்.",
+ "id": "Basah: petir +1 dan merambat ke tetangga Basah. Serangan api atau cuaca kering mengeringkannya.",
+ "zh-Hans": "潮湿：雷电多造成1点，并传给相邻的潮湿者。火焰命中或干燥天气会使其变干。",
+ "zh-Hant": "潮溼：雷電多造成1點，並傳給相鄰的潮溼者。火焰命中或乾燥天氣會使其變乾。",
+ "ja": "濡れ：雷ダメージ+1、隣の濡れた仲間にも伝わる。炎の命中か乾いた天気で乾く。",
+ "ko": "젖음: 번개 피해 +1, 이웃한 젖은 유닛에게도 이어져요. 불 공격이나 건조한 날씨에 말라요."}}}

@@ -1,6 +1,6 @@
 {
- "_about": "PACKSET1 (2026-11-22): Claude suggestions for the Pack Editor \"All cards\" panels. Regenerate: node tools/packset1_suggest.js. bonus = pack-only cards on no map list, in no fight deck or reward (3 per map, 2 asked); tutorial = per-faction starters for the owner's 16. 2026-12-02 (BIOAUDIT1): shell-drop-gull, marula-monkey, owl-fletcher, frostbitten-wolverine left the suggestions (placed on map lists by the biome swaps).",
- "generated": "2026-12-01",
+ "_about": "PACKSET1 (2026-11-22): Claude suggestions for the Pack Editor \"All cards\" panels. Regenerate: node tools/packset1_suggest.js. bonus = pack-only cards on no map list, in no fight deck or reward (3 per map, 2 asked); tutorial = per-faction starters for the owner's 16.",
+ "generated": "2026-12-03",
  "bonus": [
   {
    "id": "acorn-pelter-squirrel",
@@ -9,22 +9,22 @@
    "why": "a meadow forest creature, the squirrel family of the map's lists · common"
   },
   {
+   "id": "ant-hill",
+   "map": "m1",
+   "mapNo": 0,
+   "why": "a meadow forest creature, the ant family of the map's lists, budget fits Map 1 · common"
+  },
+  {
    "id": "bullet-ant-sentry",
    "map": "m1",
    "mapNo": 0,
    "why": "a meadow forest creature, the ant family of the map's lists · common"
   },
   {
-   "id": "soldier-ant",
-   "map": "m1",
-   "mapNo": 0,
-   "why": "a meadow forest creature, the ant family of the map's lists · common"
-  },
-  {
-   "id": "bog-shrew",
+   "id": "chipmunk-skirmisher",
    "map": "mf",
    "mapNo": 1,
-   "why": "a meadow forest creature, the shrew family of the map's lists · common"
+   "why": "a meadow forest creature, the squirrel family of the map's lists, budget fits Map 1 · common"
   },
   {
    "id": "hazel-coppice",
@@ -57,6 +57,12 @@
    "why": "a meadow forest creature, the crow family of the map's lists, budget fits Map 2 · common"
   },
   {
+   "id": "armored-mastiff",
+   "map": "ml",
+   "mapNo": 3,
+   "why": "near long grass, the dog family of the map's lists, budget fits Map 3 · common"
+  },
+  {
    "id": "crown-pretender",
    "map": "ml",
    "mapNo": 3,
@@ -66,13 +72,19 @@
    "id": "muntjac-barker",
    "map": "ml",
    "mapNo": 3,
-   "why": "near long grass, the deer family of the map's lists, budget fits Map 3 · uncommon"
+   "why": "near long grass, the deer family of the map's lists, budget fits Map 1 · uncommon"
   },
   {
-   "id": "squires-mount",
-   "map": "ml",
-   "mapNo": 3,
-   "why": "a long grass creature, the horse family of the map's lists, budget fits Map 3 · rare"
+   "id": "barnacle-fortress",
+   "map": "mb",
+   "mapNo": 4,
+   "why": "a coast creature, budget fits Map 2 · common"
+  },
+  {
+   "id": "coffer-mimic",
+   "map": "mb",
+   "mapNo": 4,
+   "why": "near coast, the crab family of the map's lists, budget fits Map 2 · uncommon"
   },
   {
    "id": "soft-shell-crab-newmoult",
@@ -81,22 +93,16 @@
    "why": "a coast creature, the crab family of the map's lists, budget fits Map 4 · common"
   },
   {
-   "id": "tidepool-trapper-crab",
-   "map": "mb",
-   "mapNo": 4,
-   "why": "a coast creature, the crab family of the map's lists · common"
-  },
-  {
-   "id": "crimson-wing-drumcaller",
-   "map": "mc",
-   "mapNo": 5,
-   "why": "a cliffs creature · uncommon"
-  },
-  {
    "id": "eagle-diver",
    "map": "mc",
    "mapNo": 5,
    "why": "near cliffs, the eagle family of the map's lists · rare"
+  },
+  {
+   "id": "marmot-stonecutter",
+   "map": "mc",
+   "mapNo": 5,
+   "why": "near cliffs, the squirrel family of the map's lists · common"
   },
   {
    "id": "osprey-plunger",
@@ -135,10 +141,10 @@
    "why": "a swamp creature, the salamander family of the map's lists · uncommon"
   },
   {
-   "id": "mossmother-newt",
+   "id": "greater-siren",
    "map": "mw",
    "mapNo": 7,
-   "why": "a swamp creature, the salamander family of the map's lists · common"
+   "why": "a swamp creature, the salamander family of the map's lists · rare"
   },
   {
    "id": "anaconda-coil",
@@ -159,10 +165,10 @@
    "why": "a swamp creature, the heron family of the map's lists · rare"
   },
   {
-   "id": "cane-toad",
+   "id": "guano-beetle",
    "map": "mu",
    "mapNo": 9,
-   "why": "near fungal, the frog family of the map's lists · uncommon"
+   "why": "near fungal, the beetle family of the map's lists · common"
   },
   {
    "id": "peat-smoke-shaman",
@@ -195,22 +201,40 @@
    "why": "a maze briar creature, the porcupine family of the map's lists · uncommon"
   },
   {
-   "id": "fossa-ambusher",
+   "id": "boar-rampager",
    "map": "mr",
    "mapNo": 11,
-   "why": "near redwood, the cat family of the map's lists · rare"
+   "why": "a redwood creature · rare"
   },
   {
-   "id": "warren-scout",
+   "id": "feral-tuskboar",
    "map": "mr",
    "mapNo": 11,
-   "why": "near redwood, the rabbit family of the map's lists · rare"
+   "why": "a redwood creature · rare"
   },
   {
-   "id": "werebadger",
+   "id": "heartwood-treant",
    "map": "mr",
    "mapNo": 11,
-   "why": "near redwood, the badger family of the map's lists · rare"
+   "why": "a redwood creature, the bear family of the map's lists · rare"
+  },
+  {
+   "id": "king-maker",
+   "map": "mo",
+   "mapNo": 12,
+   "why": "a meadow forest creature, the fox family of the map's lists · rare"
+  },
+  {
+   "id": "mole-cricket-megaphone",
+   "map": "mo",
+   "mapNo": 12,
+   "why": "a meadow forest creature, the cricket family of the map's lists · rare"
+  },
+  {
+   "id": "stag-beetle",
+   "map": "mo",
+   "mapNo": 12,
+   "why": "a meadow forest creature, the beetle family of the map's lists · rare"
   },
   {
    "id": "fiddler-crab-swarm",
@@ -219,16 +243,16 @@
    "why": "a mangrove creature, the crab family of the map's lists · common"
   },
   {
-   "id": "oarfish",
+   "id": "opah",
    "map": "mk",
    "mapNo": 13,
    "why": "near mangrove, the fish family of the map's lists · rare"
   },
   {
-   "id": "opah",
+   "id": "the-unremembered",
    "map": "mk",
    "mapNo": 13,
-   "why": "near mangrove, the fish family of the map's lists · rare"
+   "why": "near mangrove, the heron family of the map's lists · rare"
   },
   {
    "id": "dam-keeper-beaver",
@@ -297,16 +321,10 @@
    "why": "a savanna creature · rare"
   },
   {
-   "id": "king-maker",
-   "map": "mo",
+   "id": "mongoose-duelist",
+   "map": "m5",
    "mapNo": 17,
-   "why": "a meadow forest creature, the fox family of the map's lists · rare"
-  },
-  {
-   "id": "stag-beetle",
-   "map": "mo",
-   "mapNo": 17,
-   "why": "a meadow forest creature, the beetle family of the map's lists · rare"
+   "why": "a savanna creature · uncommon"
   },
   {
    "id": "gloom-gibbon",
@@ -315,10 +333,10 @@
    "why": "a jungle creature, the ape family of the map's lists · rare"
   },
   {
-   "id": "inkcoat-jaguar",
+   "id": "howler-monkey",
    "map": "my",
    "mapNo": 18,
-   "why": "a jungle creature, the big cat family of the map's lists · veryrare"
+   "why": "a jungle creature, the monkey family of the map's lists · uncommon"
   },
   {
    "id": "rafflesia",
@@ -339,10 +357,10 @@
    "why": "a desert glass creature, the mouse family of the map's lists · uncommon"
   },
   {
-   "id": "sand-flinger-antlion",
+   "id": "thorny-devil",
    "map": "md",
    "mapNo": 19,
-   "why": "a desert glass creature, the antlion family of the map's lists · common"
+   "why": "a desert glass creature, the lizard family of the map's lists · uncommon"
   },
   {
    "id": "blackmass-acolyte",
@@ -363,22 +381,22 @@
    "why": "near pale desert, the fox family of the map's lists · rare"
   },
   {
-   "id": "boreal-elk",
+   "id": "antler-skirmisher",
    "map": "mt",
    "mapNo": 21,
-   "why": "a taiga creature, the deer family of the map's lists · common"
+   "why": "a taiga creature, the deer family of the map's lists · rare"
   },
   {
    "id": "lunar-howler",
    "map": "mt",
    "mapNo": 21,
-   "why": "a taiga creature · rare"
+   "why": "a taiga creature, the wolf family of the map's lists · rare"
   },
   {
    "id": "wolf-pack-runner",
    "map": "mt",
    "mapNo": 21,
-   "why": "a taiga creature · rare"
+   "why": "a taiga creature, the wolf family of the map's lists · rare"
   },
   {
    "id": "rimeheart-colossus",
@@ -409,6 +427,12 @@
    "map": "mi",
    "mapNo": 23,
    "why": "a tundra ice creature, the fox family of the map's lists · uncommon"
+  },
+  {
+   "id": "musk-ox-matriarch",
+   "map": "mi",
+   "mapNo": 23,
+   "why": "a tundra ice creature, the ox family of the map's lists · uncommon"
   }
  ],
  "tutorial": {
@@ -470,6 +494,10 @@
     "why": "otter fits the otters · river · common · cost 0"
    },
    {
+    "id": "truce-swan",
+    "why": "duck fits the otters · river · common · cost 0"
+   },
+   {
     "id": "bog-lungfish",
     "why": "fish fits the otters · swamp · common · cost 0"
    },
@@ -526,6 +554,10 @@
     "why": "otter fits the otters · river · uncommon · cost 0"
    },
    {
+    "id": "rivergate-toll-keeper",
+    "why": "otter fits the otters · river · uncommon · cost 0"
+   },
+   {
     "id": "riverwing-envoy",
     "why": "otter fits the otters · river · uncommon · cost 0"
    },
@@ -564,14 +596,6 @@
    {
     "id": "oathsworn-legionary",
     "why": "otter fits the otters · river · uncommon · cost 1"
-   },
-   {
-    "id": "otter-shieldback",
-    "why": "otter fits the otters · river · uncommon · cost 1"
-   },
-   {
-    "id": "puddle-hopper",
-    "why": "frog fits the otters · swamp · common · cost 0"
    }
   ],
   "hummingbirds": [
