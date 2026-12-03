@@ -16,7 +16,8 @@ def label(k):
     return re.sub(r'([a-z])([A-Z])', r'\1 \2', k).replace('_', ' ').title()
 
 
-def skills_view(root, canon, lists, cards_dict):
+def kit_of(root, canon):
+    """{card id: {skill family: set of variants}} for every card (effects, Level skills, levelBonus skills); 2026-12-03 (HUBFX1): shared with skill_anims.py."""
     # 2026-12-03: the Effects tab's own tables (tools/hub/effects_groups.js): an action's family, a member skill's family (Embrittle -> Fragile)
     eg = json.loads(subprocess.run(['node', '-e', "const g=require('./tools/hub/effects_groups.js');console.log(JSON.stringify({a:g.ACTION_FAMILY,s:g.SKILL_FAMILY}))"],
                                    cwd=root, capture_output=True, text=True, check=True).stdout)
@@ -57,6 +58,11 @@ def skills_view(root, canon, lists, cards_dict):
             for t, vs in d.items():
                 s.setdefault(t, set()).update(vs)
         kit[c['id']] = s
+    return kit
+
+
+def skills_view(root, canon, lists, cards_dict):
+    kit = kit_of(root, canon)
     meta = {}
     def m(t):
         if t not in meta:
