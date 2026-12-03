@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package VFX6 (animations for skills on Maps 0-40)
+- 19 new skill looks (slow / prepare clocks, draw flick, immunity, detonate, parasite, crack, harden, embolden, pack howl, damage, anchor, exile self, remember, bloom copy, proliferate, heat, undead, dogfighter) plus 7 skills pointed at existing looks (Speed is Swift's data key); the hub list of skills without one: 45 -> 19 (passives).
+
 ## 2026-12-03 Package HUBFX1 (hub Effects Lab: Skills on Maps 0-40)
 - Effects Lab > Catalogue > "Skills on Maps 0-40": 104 unique skill animations in road order (tap to play, Play all, one at a time, reduced motion taps only); 45 skills with none listed at the bottom. Map table: `tools/hub/skill_anims.json`; two new Lab entries (Lantern glow, +Wait tick) in `manifest/sk40.js`.
 ## 2026-12-03 Package UIFIX3 (rain as a random event, fewer creature bubbles, one leader arrival, skirmish panel margin)
