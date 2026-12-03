@@ -1409,7 +1409,7 @@ function vfx4Event(ev, env, o){
 //     drawFlick(deck, hand) (a card a skill drew) [cardFlick] · immunityShimmer (a status held off) [shimmerBounce] · detonateBlast [blastBoom] ·
 //     parasiteBurrow [burrowScratch] · crackSplit (Crack splits the Shield) [armourSplit] · hardenGlow / emboldenGlow [hardenClang / emboldenRise] ·
 //     packHowlWave (a Wolf lands beside a Pack Howl unit) [howlRing] · damageSpark (a skill's damage) [sparkZap] · anchorClank (an Anchor unit
-//     lands) [chainClank] · exilePuff (Exile Self on death) [exileWhoosh] · rememberEcho [echoGather] · bloomSeed (Bloom's copy) [seedPop] ·
+//     holds against a move, ENG1204) [chainClank] · exilePuff (Exile Self on death) [exileWhoosh] · rememberEcho [echoGather] · bloomSeed (Bloom's copy) [seedPop] ·
 //     proliferateHop(from, to) [hopPlip] · heatFlare (Heat state on) [heatKindle] · undeadMend [boneKnit] · dogfighterClip [featherSnap]
 // =====================================================================================================================
 Object.assign(SPRITES, {
@@ -1521,7 +1521,7 @@ function vfx6Event(ev, env, o){
     return; }
   if(T === 'draw'){ if(s.drawSide !== ev.side || !isMine(ev.side) || !env.once('fxv-draw' + ev.uid)) return;
     const deck = document.getElementById('deckWidgetBottom'), hand = document.getElementById('handStrip'); if(deck && hand) now('cardFlick', ()=> M.drawFlick(deck, hand, o)); return; }
-  if(T === 'play' && fx(ev.defId).anchor && env.once('fxv-anchor' + ev.uid)){ env.at(320, ()=>{ const t = el(ev.uid); if(t && t.isConnected){ snd('chainClank'); M.anchorClank(t, o); } }); return; }
+  if(T === 'anchorHold' && env.once('fxv-anchor' + ev.uid)){ const t = el(ev.uid); if(t) now('chainClank', ()=> M.anchorClank(t, o)); return; } // ENG1204 (2026-12-04): the engine's refusal (a push, pull, swap or slide held), was a stand-in on landing
   if(T === 'shieldSoak' && ev.crack){ const t = el(ev.uid); if(t && env.once('fxv-crack' + ev.uid)) env.at(env.hitAtMs(ev), ()=>{ if(t.isConnected){ snd('armourSplit'); M.crackSplit(t, o); } }); return; }
   if(T === 'parasiteAttach'){ const t = el(ev.targetUid); if(t) env.at(200, ()=>{ if(t.isConnected){ snd('burrowScratch'); M.parasiteBurrow(t, o); } }); return; }
   if(T === 'remember' && ev.uid != null){ env.at(350, ()=>{ const t = el(ev.uid); if(t && t.isConnected){ snd('echoGather'); M.rememberEcho(t, o); } }); return; }

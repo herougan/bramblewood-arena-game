@@ -22222,7 +22222,7 @@
   "id": "sk-anchor-clank",
   "area": "combat-skill",
   "name": "Anchor clank",
-  "trigger": "play of an Anchor unit (it cannot be moved from here), 320 ms in",
+  "trigger": "anchorHold: an Anchor (or Huge) unit holds against a push, pull, swap or slide (ENG1204)",
   "current": "FX.V section 12 (VFX6): Anchor clank",
   "quality": "good — VFX6",
   "priority": 3,
@@ -22235,7 +22235,7 @@
   "batch": "V",
   "status": "live",
   "lab": "vfx6.js",
-  "inGameHook": "onEvent: play of an Anchor unit (it cannot be moved from here), 320 ms in",
+  "inGameHook": "onEvent: anchorHold: an Anchor (or Huge) unit holds against a push, pull, swap or slide (ENG1204)",
   "added": "2026-12-03"
  },
  {
