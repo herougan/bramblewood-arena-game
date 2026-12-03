@@ -29,6 +29,7 @@ The Level 10 form fills N(10) at the card's Level 1 fill, held inside 85-100% (`
 ## 4. Then Levels 1-10 (0 for starter / baby / faction)
 - The core skill is there from the card's first level (Level 1 for Level 0 starters, per the rule).
 - Every other skill is learnt later, spread out and mostly early: e.g. Levels 2, 3 and 5 (`levelSkills`). Late levels (6-10) carry stat steps and +1 steps of a growable skill, typically at 4 / 7 / 10.
+- Skills carry the card and their numbers grow along the line: follow "Skill philosophy (SHAPE1)" in `docs/project-state.md` section 7 (the ladder, the budget share, the shape).
 - Stats follow the card's own Attack : Health shape. A new card (one Claude designs, not a redesign of an existing card) starts from a rough 1 Attack : 2.5-4.0 Health shape (owner 2026-12-03 07:41, ATKHP1). No level breaks either cap at N(L); a step that breaks one moves a level later.
 - Stored form: `levelBonus {"L": {attack, health, skills}}` (stat deltas; skills are the absolute new values) and `levelSkills {"L": {key: value}}`.
 
