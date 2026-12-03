@@ -316,8 +316,10 @@ function tune(f, before, top){
 // 2026-10-24 (package BAL3): a challenge skirmish (node.challenge, DF3) aims at its road-curve target minus CHALLENGE_DROP, band +/- 8 (owner
 // call DF3-1, "By default yes"), as tools/df3_boons_2026_10_24.js does; the game's skirmishTargetBand gives the plain curve.
 const CHALLENGE_DROP = 0.10;
-const fightBand = f=>{ const b = G.skirmishTargetBand(f.map, f.n); if(!f.n.challenge || !b.curve) return b; const t = b.t - CHALLENGE_DROP;
-  return Object.assign({}, b, {t, lo: t - 0.08 /* ROAD_CURVE_TOL */, hi: t + 0.08, role: 'challenge', curveT: b.t}); };
+// 2026-12-03 (package ROAD50): the game's ROAD_CURVE_TOL and the line's 5% floor (ROAD_CURVE_LINE.floor), not copies; from Map 21 the line itself falls
+// with the map number (arena_app.js roadCurveLine: Map 50 first skirmish 30%, last 20%, mini-boss 18%, boss 12%)
+const fightBand = f=>{ const b = G.skirmishTargetBand(f.map, f.n); if(!f.n.challenge || !b.curve) return b; const F = G.ROAD_CURVE_LINE.floor, t = Math.max(F, b.t - CHALLENGE_DROP);
+  return Object.assign({}, b, {t, lo: Math.max(F, t - G.ROAD_CURVE_TOL), hi: t + G.ROAD_CURVE_TOL, role: 'challenge', curveT: b.t}); };
 const bandOf = (f, win)=>{ const b = fightBand(f), pc = x=> Math.round(x * 1000) / 10;
   return {target: pc(b.t), lo: pc(b.lo), hi: pc(b.hi), role: b.role, curve: !!b.curve, pos: b.pos || null, of: b.of || null,
     green: win == null ? null : win > b.hi * 100 + 1e-9 ? 'easy' : win < b.lo * 100 - 1e-9 ? 'hard' : 'green'}; };

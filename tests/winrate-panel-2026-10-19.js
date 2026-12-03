@@ -100,29 +100,49 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
   // 7. the road curve (2026-10-19, R2; owner 20:39: "...it starts at 90%, and drops to 60%. Then at the boss fight, <50%."): every
   //    main map's fights in road order go 90% -> 60% before the boss (elites on the line at their place), the map's last fight is its boss
   //    (30-49%, Map 0's 45%), and the chips are green inside the fight's band, blue above, red below
-  { const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && fightsOf(m).length); let lineOk = true, bossOk = true, monoOk = true;
+  // 2026-12-03 (package ROAD50, owner 08:25: "...the win rate of the reference decks cannot tend towards 0. Maybe hang around 20-30% at Map 50
+  //    onwards and half that for boss fights..."): Maps 0-20 keep the numbers below; a Map 21+ map's line is roadCurveLine at its map number
+  //    (checked against the owner's anchors further down), the boss's band its target +/- 8 there, never under 5%. The endless dungeons
+  //    (The Long Burrow is a main map, Map 35, since MAPORDER) are off the curve, so they are left out here.
+  { const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && fightsOf(m).length); let lineOk = true, bossOk = true, monoOk = true; const bad = [];
     mains.forEach(m=>{ const list = fightsOf(m).filter(n=> !/raidboss/.test(n.kind || '')), ender = list.find(n=> n.ender) || list[list.length - 1];
+      const L = G.roadCurveLine(G.nodeMapNumber(ender)), late = L.x > 0, first = late ? L.first : .90, last = late ? L.last : .60; // ROAD50: Map 21+ on its map's line
       const bands = list.map(n=> [n, G.skirmishTargetBand(m.id, n)]);
-      bands.forEach(([n, b])=>{ if(!b.curve) lineOk = false; });
-      const eb = G.skirmishTargetBand(m.id, ender); if(!(eb.role === 'boss' && eb.lo === .30 && eb.hi === .49 && eb.t < .5 && eb.t >= .4)) bossOk = false;
+      bands.forEach(([n, b])=>{ if(!b.curve){ lineOk = false; bad.push(m.id + ' ' + n.key + ' off'); } });
+      const eb = G.skirmishTargetBand(m.id, ender);
+      if(!(eb.role === 'boss' && (late ? Math.abs(eb.t - L.boss) < 1e-9 && Math.abs(eb.lo - Math.max(.05, eb.t - .08)) < 1e-9 && Math.abs(eb.hi - (eb.t + .08)) < 1e-9 // ROAD50
+        : eb.lo === .30 && eb.hi === .49 && eb.t < .5 && eb.t >= .4))){ bossOk = false; bad.push(m.id + ' boss ' + eb.t); }
       const line = bands.filter(([n, b])=> b.role === 'skirmish' || b.role === 'elite');
       if(line.length){ const [n0, b0] = line[0], [nL, bL] = line[line.length - 1];
-        if((Math.abs(b0.t - .90) > 1e-9 && !(Number(n0.curveTarget) > 0)) || (Math.abs(bL.t - .60) > 1e-9 && !(Number(nL.curveTarget) > 0))) lineOk = false;
+        if((Math.abs(b0.t - first) > 1e-9 && !(Number(n0.curveTarget) > 0)) || (Math.abs(bL.t - last) > 1e-9 && !(Number(nL.curveTarget) > 0))){ lineOk = false; bad.push(m.id + ' ends ' + b0.t + '/' + bL.t); }
         line.forEach(([n, b], i)=>{ if(i && b.t > line[i - 1][1].t + 1e-9 && !(Number(n.curveTarget) > 0)) monoOk = false; // BAL35-1 a's own targets aside
           // 2026-11-16 (TESTFIX5): BAL35-1 a (11-10): a fight's own curveTarget replaces its place on the line (Thistlewood 1-3 / 1-4 at 85 / 80)
-          const ovT = Number(n.curveTarget), want = ovT > 0 && ovT < 1 ? ovT : Math.round((.90 - .30 * i / Math.max(1, line.length - 1)) * 1000) / 1000;
-          if(Math.abs(b.t - want) > 1e-9) lineOk = false; // a straight line, elites on it
-          if(Math.abs(b.hi - Math.min(1, b.t + .08)) > 1e-9 || Math.abs(b.lo - (b.t - .08)) > 1e-9) lineOk = false; }); } });
-    ok(lineOk, 'every main-map fight is on the road curve: 90% for the first, 60% for the last before the boss (elites too), green ±8');
+          const ovT = Number(n.curveTarget), want = ovT > 0 && ovT < 1 ? ovT : Math.round((first - Math.round((first - last) * 1000) / 1000 * i / Math.max(1, line.length - 1)) * 1000) / 1000;
+          if(Math.abs(b.t - want) > 1e-9){ lineOk = false; bad.push(m.id + ' ' + n.key + ' ' + b.t + ' want ' + want); } // a straight line, elites on it
+          if(Math.abs(b.hi - Math.min(1, b.t + .08)) > 1e-9 || Math.abs(b.lo - Math.max(.05, b.t - .08)) > 1e-9) lineOk = false; }); } });
+    ok(lineOk, 'every main-map fight is on the road curve: Maps 0-20 90% for the first, 60% for the last before the boss (elites too), Map 21+ its map\'s line, green ±8: ' + bad.slice(0, 4).join('; '));
     ok(monoOk, 'the curve only falls along a map');
-    ok(bossOk, 'every main map\'s last fight is its boss fight: target 40-45%, green 30-49%');
+    ok(bossOk, 'every main map\'s last fight is its boss fight: Maps 0-20 target 40-45%, green 30-49%; Map 21+ its map\'s boss target +/- 8');
+    // ROAD50: the line at Maps 20, 35 and 50 against the owner's anchors (Map 20 = today's; Map 50: 30 / 20 / 18 / 12; logit-linear between), flat past 50
+    { const lg = v=> Math.log(v / (1 - v)), mid = (a, b)=> Math.round(1000 / (1 + Math.exp(-(lg(a) + lg(b)) / 2))) / 1000, same = (L, w)=> ['first', 'last', 'miniboss', 'boss'].every((k, i)=> Math.abs(L[k] - w[i]) < 1e-9);
+      const L20 = G.roadCurveLine(20), L35 = G.roadCurveLine(35), L50 = G.roadCurveLine(50), L80 = G.roadCurveLine(80);
+      ok(same(L20, [.90, .60, .50, .40]) && L20.bossLo === .30 && L20.bossHi === .49, 'ROAD50: Map 20 keeps 90 / 60, the mini-boss 50, the boss 40 (30-49)');
+      ok(same(L35, [mid(.90, .30), mid(.60, .20), mid(.50, .18), mid(.40, .12)]) && L35.first < .70 && L35.boss > .20, `ROAD50: Map 35 sits halfway on the logit scale (${L35.first} / ${L35.last} / ${L35.miniboss} / ${L35.boss})`);
+      ok(same(L50, [.30, .20, .18, .12]) && same(L80, [.30, .20, .18, .12]), 'ROAD50: Map 50 is 30 / 20, the mini-boss 18, the boss 12, and flat after it');
+      // the 5% floor: Map 50's boss band is 5-20 (12 - 8 would be 4), on a real fight read as Map 50 (Goldfeather Keep's boss, a draft with shieldMap 50)
+      const m24 = G.CONQUEST_MAPS.find(m=> m.id === 'm24'), fl = G.roadCurveFights(m24), e = fl.find(n=> n.ender) || fl[fl.length - 1], d = Object.assign(JSON.parse(JSON.stringify(e)), {shieldMap: 50}); G.NODE_MAP_HINT.set(d, 'm24');
+      const db = G.skirmishTargetBand('m24', d); ok(L50.bossLo === .05 && db.role === 'boss' && db.t === .12 && db.lo === .05 && Math.abs(db.hi - .20) < 1e-9, `ROAD50: the band never goes under 5% (Map 50's boss: ${db.lo}-${db.hi})`); }
     ok(G.skirmishTargetBand('m1', B.byKey('m1', '0-4')).t === .45, 'Map 0\'s Frost Vanguard keeps a gentler 45%');
-    ok(G.skirmishTargetBand('m11', B.byKey('m11', '20-9')).t === .5 && G.skirmishTargetBand('m11', B.byKey('m11', '20-9')).role === 'miniboss', 'a boss before the map\'s last fight (20-9) is a mini-boss at 50%');
+    // 2026-12-03 (ROAD50): The Sundered Peak is Map 32 since MAPORDER, so its mini-boss reads Map 32's line (was 50%: Maps 0-20's mini-boss)
+    { const mb = G.skirmishTargetBand('m11', B.byKey('m11', '20-9')), w = G.roadCurveLine(G.mapNumberOf('m11')).miniboss;
+      ok(mb.t === w && w < .5 && mb.role === 'miniboss', `a boss before the map's last fight (20-9) is a mini-boss on its map's line (${mb.t})`); }
     ok(!G.skirmishTargetBand('mtut', B.byKey('mtut', 'T-3')).curve, 'the Tutorial\'s come-back-later fights keep their older targets');
     // 2026-10-19 (BF2): a side map's targets sit ROAD_CURVE_SIDE_DR (0.19 logits) a map ahead under its parent's: a first skirmish's 90% is 88.2%
     const SIDE90 = 1 / (1 + Math.exp(-(Math.log(.9 / .1) - G.ROAD_CURVE_SIDE_DR)));
     // 2026-10-19 (package LV): the Old Bramble and the Eye of the Volcano are on the curve (the Eye's boss fight is its Heart of the Mountain)
-    ok(G.skirmishTargetBand('mo', B.byKey('mo', '0-B-4')).role === 'boss' && G.skirmishTargetBand('me', B.byKey('me', '20-A-4')).role === 'boss' && Math.abs(G.skirmishTargetBand('me', B.byKey('me', '20-A-1')).t - SIDE90) < 0.002, 'the Old Bramble and the Eye of the Volcano are on the curve');
+    // 2026-12-03 (ROAD50): the Eye of the Volcano is a main map (Map 31) since MAPORDER: its last fight is its boss and 20-A-1 opens Map 31's line (was SIDE90)
+    { const meL = G.roadCurveFights(G.CONQUEST_MAPS.find(m=> m.id === 'me')), meE = meL.find(n=> n.ender) || meL[meL.length - 1];
+      ok(G.skirmishTargetBand('mo', B.byKey('mo', '0-B-4')).role === 'boss' && G.skirmishTargetBand('me', meE).role === 'boss' && G.skirmishTargetBand('me', B.byKey('me', '20-A-1')).t === G.roadCurveLine(G.mapNumberOf('me')).first, 'the Old Bramble and the Eye of the Volcano are on the curve'); }
     // 2026-10-21 (package TT): package RP opens Clovermead after Map 5 and counts its fights as Map 5 (shieldMap 5: enemy level, Shield and
     // your reference deck, as Lilypad Reach), so it is no longer a map ahead of your deck and keeps the main curve's 90%; the Pale Desert
     // (counts as Map 19 on the Map 18 deck) still shows the step
@@ -131,12 +151,14 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
       // the Eye of the Volcano (20-A, counts as Map 21 on the Map 20 deck) still shows the step
       const mqMap = G.CONQUEST_MAPS.find(m=> m.id === 'mq'), e1 = G.skirmishTargetBand('me', B.byKey('me', '20-A-1'));
       ok(q1.t === .9 && !q1.ahead && G.fightMapNumber(B.byKey('mq', '1-A-1')) === mqMap.shieldMap && G.skirmishTargetBand('mq', B.byKey('mq', '1-A-5')).role === 'boss', `Clovermead counts as Map ${mqMap.shieldMap} with that map's deck: the main curve (${q1.t})`);
-      ok(pd1.t === .9 && !pd1.ahead && Math.abs(e1.t - SIDE90) < 0.002 && e1.ahead === 1, `side maps a map ahead of your deck sit a step lower (90% becomes 88.2%: the Eye of the Volcano's ${e1.t}; the Pale Desert's ${pd1.t})`); }
+      // 2026-12-03 (ROAD50): the Eye (Map 31, a main map) is no longer a map ahead: it sits on Map 31's line; the side step itself is tests/side-maps-2026-10-19.js's
+      ok(pd1.t === .9 && !pd1.ahead && !e1.ahead && e1.t === G.roadCurveLine(31).first && e1.t < SIDE90, `the Pale Desert keeps the main curve's 90% (${pd1.t}); the Eye of the Volcano reads Map 31's line (${e1.t})`); }
     const n1 = B.byKey('mc', '3-1'), nB = B.byKey('mc', '3-7'), cls = (mid, n, v)=>{ G.skirmishCurveCache[mid + ':' + n.key] = v; const h = G.skirmishCurveChipHTML(mid, n, ''); return (/se-curve-chip (\w*)/.exec(h) || [])[1]; };
     ok(cls('mc', n1, .90) === 'ok' && cls('mc', n1, .83) === 'ok' && cls('mc', n1, .80) === 'hard' && cls('mc', n1, .99) === 'easy', 'the first fight: 82-98% green, under red, over blue');
     ok(cls('mc', nB, .45) === 'ok' && cls('mc', nB, .30) === 'ok' && cls('mc', nB, .55) === 'easy' && cls('mc', nB, .25) === 'hard', 'the boss: 30-49% green, 50%+ blue, under 30% red');
     ok(/target ~40% \(green 30–49%, the boss fight\)/.test(G.skirmishCurveChipHTML('mc', nB, '')), 'the chip\'s title gives the target and the green band');
-    ok(/road curve: 90% for the first fight down to 60% before the boss, the boss 30–49%/.test(app), 'the legend explains the curve'); }
+    // 2026-12-03 (ROAD50): the legend is this map's line (roadCurveLine); Maps 0-20 still read 90% -> 60%, the boss 30-49% (Map 20's line, checked above)
+    ok(/road curve: \$\{pc\(L\.first\)\}% for the first fight down to \$\{pc\(L\.last\)\}% before the boss, the boss \$\{pc\(L\.bossLo\)\}–\$\{pc\(L\.bossHi\)\}%/.test(app) && /const L = roadCurveLine\(/.test(app), 'the legend explains the curve, from the map\'s line'); }
 
   // the panel's wiring in the skirmish editor
   ok(/cb\.onclick = \(\)=>\{ read\(\); runSkirmishCurveCheck\(mapId, draft\); \}/.test(app), '"Check the whole map" runs runSkirmishCurveCheck');

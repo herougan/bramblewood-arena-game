@@ -39,13 +39,23 @@ A reference deck is the player the balance tools stand in for. A result is only 
 ## 3. Difficulty metrics
 
 ### The road curve targets
-Source: `roadCurveTarget` / `skirmishTargetBand` in `arena_app.js`, `docs/skirmish-tuning-guide.md` section 10, `tools/skirmish_pass.js`. The measure is the map reference's win rate against each fight. [owner 10-19 20:39]
-- A map's first skirmish about 90%, stepping evenly down to about 60% for the last skirmish before the boss. An elite sits on the line at its place.
-- A mini-boss that is not the map's last fight: 50%.
-- The map's last fight (its boss): 40%, green 30-49%. Map 0's boss: 45%.
-- The game's green band is the target +/- 8 points (`ROAD_CURVE_TOL`).
-- Side maps follow the same curve, a step lower for each map they sit ahead of the player's deck (`ROAD_CURVE_SIDE_DR`, 0.19 on the logit scale a map).
+Source: `ROAD_CURVE_LINE` / `roadCurveLine` / `roadCurveTarget` / `skirmishTargetBand` in `arena_app.js` (one table, read by the skirmish editor's chips and by `tools/skirmish_pass.js`), `docs/skirmish-tuning-guide.md` section 10. The measure is the map reference's win rate against each fight. [owner 10-19 20:39; owner 2026-12-03 08:25, package ROAD50]
+- Every map has the same shape: its first skirmish highest, stepping evenly down to its last skirmish before the boss (an elite sits on the line at its place); a mini-boss that is not the map's last fight below that; the map's last fight (its boss) lowest.
+- **Maps 0-20** (tuned and played by the owner): first skirmish 90%, last 60%, mini-boss 50%, boss 40% (green 30-49%), Map 0's boss 45%.
+- **From Map 21 the whole line falls with the map number** (owner 2026-12-03 08:25: "Gennnnerally, even till max progression, the win rate of the reference decks cannot tend towards 0. Maybe hang around 20-30% at Map 50 onwards and half that for boss fights... (so players have to strengthen their decks in the meantime)"). Each anchor moves logit-linearly from its Map 20 value to its Map 50 value: first skirmish 30%, last 20%, mini-boss 18%, boss 12%. Flat from Map 50 on. The line is read at the reference deck's map (`nodeMapNumber`).
+- The green band is the target +/- 8 points (`ROAD_CURVE_TOL`), never below 5% (`ROAD_CURVE_LINE.floor`); Maps 0-20's boss keeps 30-49%.
+- Side maps follow their parent's line, a step lower for each map they sit ahead of the player's deck (`ROAD_CURVE_SIDE_DR`, 0.19 on the logit scale a map). A fight's own `curveTarget` still wins.
 - Not on the curve (they keep older targets): the tutorial's come-back fights, the Volcano Lair, the endless dungeons and the Babel Spire.
+
+| Map | First skirmish | Last skirmish | Mini-boss | Boss (green) |
+|---|---|---|---|---|
+| 0 | 90% | 60% | 50% | 45% (30-49) |
+| 10 | 90% | 60% | 50% | 40% (30-49) |
+| 20 | 90% | 60% | 50% | 40% (30-49) |
+| 25 | 84.4% | 52.7% | 43.7% | 33.9% (26-42) |
+| 30 | 76.5% | 45.2% | 37.6% | 28.2% (20-36) |
+| 40 | 54.2% | 31.2% | 26.7% | 18.8% (11-27) |
+| 50+ | 30% | 20% | 18% | 12% (5-20) |
 
 ### The owner's tolerance (DF-1b, 10-25 17:53), verbatim
 > road should ROUGHLY always get harder. we can't always achieve this. at the most, we hope to be roughly AS difficult as the previous map while teaching something. I would say, as long the error bars are about +-5% for 1 sigma, that's actually ideal. +10% is acceptable. +15% is less liked, but okay. +-20% is starting to be unacceptable

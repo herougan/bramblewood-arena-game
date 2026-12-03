@@ -81,6 +81,7 @@ The standing rules that limit how a skirmish is built (2026-10-23). A tuning mov
 
 ### 10. Win-rate bands
 - **The road curve, in the game:** a map's first skirmish ~90%, stepping down evenly to ~60% before the boss; elites on the line; a mini-boss that is not the map's last fight 50%; the map's boss 40% (green 30-49%), Map 0's boss 45%; green band is the target +/- 8 points. Owner 10-19 20:39. `roadCurveTarget`, `skirmishTargetBand`, `ROAD_CURVE_TOL = .08`. Side maps sit lower by `ROAD_CURVE_SIDE_DR` (0.19 logit) a map ahead.
+- **From Map 21 the line falls with the map number** (package ROAD50; owner 2026-12-03 08:25: "even till max progression, the win rate of the reference decks cannot tend towards 0. Maybe hang around 20-30% at Map 50 onwards and half that for boss fights... (so players have to strengthen their decks in the meantime)"). Maps 0-20 keep the numbers above. Each anchor falls logit-linearly to Map 50: first skirmish 30%, last 20%, mini-boss 18%, boss 12%; flat after. The band is the target +/- 8, never below 5%. One table, `ROAD_CURVE_LINE` / `roadCurveLine` in `arena_app.js`; the curve table is in `docs/evaluation-protocol.md` ("The road curve targets").
 - **The curve is measured against the reference decks** (the ant deck and a collected deck), not a hand-built deck. `tools/skirmish_pass.js`.
 - **Raid bosses ~20%,** tuned in the Raid editor.
 - **Difficulty should not fall after Map 16.** DF-1 found the road getting easier; the fix (a pace curve, drifting targets) waits for the owner's play-through (DF-1b, open).
