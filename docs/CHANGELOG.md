@@ -4,6 +4,8 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 
 ## 2026-12-03 Package ROAD50, phase 2a (Map reference decks for Maps 25-50, a record)
 - Tools only, nothing baked into the game. `bash tools/road50/ref_decks.sh decks|ladder [stamp]`: `skirmish_pass.js decks --pool=walk --out` builds Maps 25-50's reference decks by Maps 0-24's search on the cards the BAL24 players hold there (packs, rewards, faction track); the BAL24 ladder tool takes Maps 25-50 (own output dirs). Dry run on today's cards: `docs/balance/road50/ref-decks-walk-2026-12-03.json` (and `ref-decks-road-2026-12-03.json`, Maps 0-24's rewards-only pool, for comparison). It is rebuilt on SHAPE1's cards before the phase 2b measure.
+## 2026-12-03 Package SHAPE1 (skill philosophy; every card reshaped to 1 : 2.5-4 with skills off 1)
+- 553 Maps 0-50 creatures and 275 others reshaped: Attack : Health at Level 1 in range 160 -> 542 of 577. Skill numbers at 1 down from 74% to 37% (ladder 1-2 / 2-3 / 2-4 by map). Each card keeps its share of N at every level, and 24 cards were trimmed to 3 skills. "Skill philosophy (SHAPE1)" is in `docs/project-state.md` section 7; record in `docs/balance/shape1-2026-12-03.md`.
 
 ## 2026-12-03 Package AMB2 (weather and earth ambience)
 - Sand gusts on every desert map and in any Sandstorm fight; a distant earth rumble on volcano, lava, ash and ice-volcano maps (and rounds 1, 4, 7 of their fights); a muffled fog bed with dulled scene sounds on Mist and Fog; rain now plays over the map's own sounds (beds -40%) instead of replacing them.

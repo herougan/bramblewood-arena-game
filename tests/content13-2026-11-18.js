@@ -41,9 +41,11 @@ spec.forEach(id=>{ try{ const {e, P} = mk(); const ev = []; put(e, P, 1, id, 0, 
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-dummy', 0, ev); put(e, P, 1, 'osprey-plunger', 0, ev);
   ok(t.vulnerable === 1 && ev.some(x=> x.type === 'statusFx' && x.kind === 'rend' && x.targetUid === t.uid), 'Osprey Plunger: On Spawn Rend lands on the unit facing it'); }
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-dummy', 0, ev), f = put(e, P, 1, 'fossa-ambusher', 0, ev); e.debugAttack(P, so, f.uid, {}, ev);
-  ok(t.vulnerable === 1, 'Fossa Ambusher: its hit leaves 1 Vulnerable token'); }
+  // 2026-12-03 (SHAPE1): Rend rose off 1 with the skill ladder (Rend 2 at Map 22); its hit leaves the card's own number of tokens
+  ok(t.vulnerable === by['fossa-ambusher'].effects.rend, `Fossa Ambusher: its hit leaves ${by['fossa-ambusher'].effects.rend} Vulnerable tokens (${t.vulnerable})`); }
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-dummy', 0, ev), f = put(e, P, 1, 'tsetse-drainer', 0, ev); e.debugAttack(P, so, f.uid, {}, ev);
-  ok(t.feeble === 1, 'Tsetse Drainer: its hit leaves 1 Feeble token'); }
+  // 2026-12-03 (SHAPE1): Enfeeble rose off 1 with the skill ladder; its hit leaves the card's own number of tokens
+  ok(t.feeble === by['tsetse-drainer'].effects.enfeeble, `Tsetse Drainer: its hit leaves ${by['tsetse-drainer'].effects.enfeeble} Feeble tokens (${t.feeble})`); }
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-ally', 0, ev); put(e, P, 1, 'drongo-mocker', 0, ev).wait = 0; e.debugSpawnCard(P, so, 1, 'c13-ally', 'right', {}, ev);
   ok(t.atk === 0 && ev.some(x=> x.type === 'statusFx' && x.kind === 'weaken'), 'Drongo Mocker: an ally played (once it is ready) Weakens an enemy'); }
 [['cape-buffalo-bulwark', 'sturdy'], ['bar-headed-goose-leader', 'swift']].forEach(([id, sk])=>{ const {e, P} = mk(); const ev = []; put(e, P, 1, id, 0, ev).wait = 0; e.debugSpawnCard(P, so, 1, 'c13-ally', 'right', {}, ev); const a = all(P[1]).reduce((m, x)=> (!m || x.uid > m.uid) ? x : m, null);

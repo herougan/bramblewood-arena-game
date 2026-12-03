@@ -1,0 +1,7193 @@
+{
+ "_about": "SHAPE1 per-card before / after (stats, Level 10 stats, use of N at the checked levels, skill lines raised, trims)",
+ "cards": [
+  {
+   "id": "scraper-of-skies",
+   "name": "Scraper of Skies",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/28",
+    "L10": "0/39",
+    "use": "L1 93% L3 89% L10 111%!"
+   },
+   "after": {
+    "stats": "0/28",
+    "L10": "0/39",
+    "use": "L1 93% L3 89% L10 111%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "ant-warrior",
+   "name": "Ant Warrior",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/10",
+    "use": "L1 107%! L3 99% L10 100%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 107%! L3 99% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "ant-hill",
+   "name": "Ant Hill",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "0/22",
+    "L10": "0/32",
+    "use": "L1 95% L3 92% L10 107%!"
+   },
+   "after": {
+    "stats": "0/22",
+    "L10": "0/32",
+    "use": "L1 95% L3 92% L10 107%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "war-hound",
+   "name": "War Hound",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/14",
+    "L10": "4/18",
+    "use": "L1 105%! L3 98% L10 103%!"
+   },
+   "after": {
+    "stats": "3/14",
+    "L10": "4/18",
+    "use": "L1 105%! L3 98% L10 103%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "armored-mastiff",
+   "name": "Armored Mastiff",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/22",
+    "L10": "6/27",
+    "use": "L1 107%! L3 103%! L10 99%"
+   },
+   "after": {
+    "stats": "6/19",
+    "L10": "7/24",
+    "use": "L1 107%! L3 103%! L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "bramblewood-lynx",
+   "name": "Bramblewood Lynx",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/4",
+    "L10": "4/6",
+    "use": "L1 109%! L3 102%! L10 123%!"
+   },
+   "after": {
+    "stats": "3/7",
+    "L10": "3/9",
+    "use": "L1 109%! L3 102%! L10 123%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "war-panther",
+   "name": "War Panther",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/18",
+    "L10": "7/22",
+    "use": "L1 96% L3 92% L10 95%"
+   },
+   "after": {
+    "stats": "5/18",
+    "L10": "7/22",
+    "use": "L1 96% L3 92% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "webspire-sentinel",
+   "name": "Webspire Sentinel",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/30",
+    "L10": "0/40",
+    "use": "L1 87% L3 84% L10 88%"
+   },
+   "after": {
+    "stats": "0/30",
+    "L10": "0/40",
+    "use": "L1 87% L3 84% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "tunnel-wyrm",
+   "name": "Tunnel Wyrm",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/15",
+    "L10": "5/19",
+    "use": "L1 108%! L3 100%! L10 102%!"
+   },
+   "after": {
+    "stats": "4/15",
+    "L10": "5/19",
+    "use": "L1 108%! L3 100%! L10 102%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "gorge-wyrm",
+   "name": "Gorge Wyrm",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/26",
+    "L10": "3/32",
+    "use": "L1 93% L3 89% L10 93%"
+   },
+   "after": {
+    "stats": "5/17",
+    "L10": "6/23",
+    "use": "L1 93% L3 89% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "thornvine-lasher",
+   "name": "Thornvine Lasher",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "2/17",
+    "use": "L1 85% L3 79% L10 86%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/12",
+    "use": "L1 85% L3 79% L10 90%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "ember-wisp",
+   "name": "Ember Firefly",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "4/6",
+    "use": "L1 79% L3 73% L10 87%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 79% L3 73% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "tide-spirit",
+   "name": "Tide Seahorse",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/5",
+    "L10": "4/10",
+    "use": "L1 108%! L3 100%! L10 107%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/12",
+    "use": "L1 108%! L3 100%! L10 102%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "stoneheart-golem",
+   "name": "Stoneheart Tortoise",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/23",
+    "L10": "4/30",
+    "use": "L1 93% L3 90% L10 92%"
+   },
+   "after": {
+    "stats": "5/17",
+    "L10": "6/24",
+    "use": "L1 93% L3 90% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "gale-sprite",
+   "name": "Whirlwind Swift",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/8",
+    "L10": "1/13",
+    "use": "L1 46% L3 43% L10 57%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 65% L3 66% L10 66%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "stormcaller",
+   "name": "Stormcaller Owl",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/29",
+    "L10": "1/42",
+    "use": "L1 93% L3 89% L10 94%"
+   },
+   "after": {
+    "stats": "5/17",
+    "L10": "7/24",
+    "use": "L1 93% L3 89% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "minnow-skitter",
+   "name": "Minnow Skitter",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/9",
+    "L10": "1/13",
+    "use": "L1 97% L3 90% L10 96%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 97% L3 90% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pufferfish-bulwark",
+   "name": "Pufferfish Bulwark",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/18",
+    "L10": "1/24",
+    "use": "L1 89% L3 83% L10 88%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/15",
+    "use": "L1 89% L3 83% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "raccoon-warlord",
+   "name": "Raccoon Warlord",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/17",
+    "L10": "4/23",
+    "use": "L1 99% L3 95% L10 93%"
+   },
+   "after": {
+    "stats": "4/16",
+    "L10": "5/20",
+    "use": "L1 96% L3 90% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "turtle-bastion",
+   "name": "Turtle Bastion",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/23",
+    "L10": "3/29",
+    "use": "L1 91% L3 88% L10 92%"
+   },
+   "after": {
+    "stats": "4/17",
+    "L10": "5/23",
+    "use": "L1 91% L3 88% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "chipmunk-skirmisher",
+   "name": "Chipmunk Skirmisher",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "1/3",
+    "L10": "1/5",
+    "use": "L1 95% L3 88% L10 90%"
+   },
+   "after": {
+    "stats": "1/3",
+    "L10": "1/4",
+    "use": "L1 95% L3 88% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "nautilus-drifter",
+   "name": "Nautilus Drifter",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/9",
+    "L10": "4/12",
+    "use": "L1 86% L3 80% L10 79%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "4/12",
+    "use": "L1 89% L3 83% L10 79%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "alpha-howler",
+   "name": "Alpha Howler",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "7/7",
+    "L10": "8/12",
+    "use": "L1 103%! L3 99% L10 103%!"
+   },
+   "after": {
+    "stats": "5/13",
+    "L10": "6/18",
+    "use": "L1 103%! L3 99% L10 103%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "tusked-vanguard",
+   "name": "Tusked Vanguard",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "2/16",
+    "use": "L1 106%! L3 99% L10 102%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/12",
+    "use": "L1 106%! L3 99% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "snapper-hatchling",
+   "name": "Snapper Hatchling",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 0,
+   "before": {
+    "stats": "1/7",
+    "L10": "1/10",
+    "use": "L0 81% L1 81% L3 83% L10 84%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/7",
+    "use": "L0 89% L1 89% L3 83% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "chipmunk-stockpiler",
+   "name": "Chipmunk Stockpiler",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/9",
+    "L10": "1/11",
+    "use": "L1 107%! L3 99% L10 100%!"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 107%! L3 99% L10 100%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "badger-sapper",
+   "name": "Badger Sapper",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/12",
+    "L10": "3/16",
+    "use": "L1 100% L3 93% L10 99%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/13",
+    "use": "L1 96% L3 90% L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "raven-harbinger",
+   "name": "Raven Harbinger",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "3/6",
+    "use": "L1 55% L3 52% L10 66%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/8",
+    "use": "L1 64% L3 72% L10 72%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "antler-skirmisher",
+   "name": "Antler Skirmisher",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/15",
+    "L10": "4/19",
+    "use": "L1 103%! L3 96% L10 100%"
+   },
+   "after": {
+    "stats": "4/12",
+    "L10": "5/16",
+    "use": "L1 103%! L3 96% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "stag-knight",
+   "name": "Stag Champion",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/14",
+    "L10": "7/17",
+    "use": "L1 99% L3 96% L10 98%"
+   },
+   "after": {
+    "stats": "5/13",
+    "L10": "6/19",
+    "use": "L1 96% L3 93% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "dam-wall",
+   "name": "Dam Wall",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/21",
+    "L10": "0/29",
+    "use": "L1 83% L3 77% L10 86%"
+   },
+   "after": {
+    "stats": "0/21",
+    "L10": "0/29",
+    "use": "L1 83% L3 77% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "adder-ambusher",
+   "name": "Adder Ambusher",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/14",
+    "L10": "2/19",
+    "use": "L1 109%! L3 101%! L10 108%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/12",
+    "use": "L1 109%! L3 101%! L10 107%!"
+   },
+   "raised": [
+    "ambush 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "squires-mount",
+   "name": "Squire's Mount",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/14",
+    "L10": "5/16",
+    "use": "L1 112%! L3 104%! L10 100%"
+   },
+   "after": {
+    "stats": "4/14",
+    "L10": "5/16",
+    "use": "L1 112%! L3 104%! L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "puddle-hopper",
+   "name": "Puddle Hopper",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/7",
+    "L10": "1/9",
+    "use": "L1 101%! L3 93% L10 97%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/6",
+    "use": "L1 77% L3 72% L10 98%"
+   },
+   "raised": [
+    "pierce 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "poison-dart-croaker",
+   "name": "Poison Dart Croaker",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "3/9",
+    "use": "L1 87% L3 83% L10 89%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 87% L3 83% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hanging-loafer",
+   "name": "Hanging Loafer",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/23",
+    "L10": "3/30",
+    "use": "L1 92% L3 89% L10 92%"
+   },
+   "after": {
+    "stats": "5/14",
+    "L10": "6/21",
+    "use": "L1 92% L3 89% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "glacial-ape-king",
+   "name": "Glacial Ape-King",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "6/40",
+    "L10": "8/50",
+    "use": "L1 100%! L3 97% L10 99%"
+   },
+   "after": {
+    "stats": "8/34",
+    "L10": "10/44",
+    "use": "L1 100%! L3 97% L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "quill-volley",
+   "name": "Quill Volley",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/14",
+    "L10": "1/18",
+    "use": "L1 108%! L3 101%! L10 102%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/12",
+    "use": "L1 108%! L3 101%! L10 102%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "stone-turtle-warden",
+   "name": "Stone Turtle Warden",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/4",
+    "L10": "4/9",
+    "use": "L1 77% L3 72% L10 86%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/10",
+    "use": "L1 80% L3 75% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "quill-thorn-boar",
+   "name": "Quill-Thorn Boar",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/6",
+    "L10": "4/12",
+    "use": "L1 103%! L3 96% L10 102%!"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 103%! L3 96% L10 102%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "pack-wolf-reaver",
+   "name": "Pack Wolf Reaver",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/14",
+    "L10": "3/19",
+    "use": "L1 100% L3 97% L10 96%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "4/16",
+    "use": "L1 96% L3 93% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "raven-hexcaller",
+   "name": "Raven Hexcaller",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/2",
+    "L10": "4/4",
+    "use": "L1 69% L3 64% L10 87%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "3/8",
+    "use": "L1 63% L3 81% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "shrine-acolyte",
+   "name": "Shrine Acolyte",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/14",
+    "use": "L1 95% L3 89% L10 97%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 89% L3 83% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "shrine-high-priest",
+   "name": "Shrine High Priest",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/15",
+    "use": "L1 92% L3 86% L10 92%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/12",
+    "use": "L1 87% L3 81% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "blessed-avatar",
+   "name": "Blessed Avatar",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/13",
+    "L10": "4/17",
+    "use": "L1 99% L3 93% L10 98%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 95% L3 88% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hollow-oath-keeper",
+   "name": "Hollow Oath-Keeper",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/13",
+    "L10": "4/16",
+    "use": "L1 106%! L3 98% L10 100%!"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "4/16",
+    "use": "L1 106%! L3 98% L10 100%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "bone-diviner",
+   "name": "Bone Diviner",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/5",
+    "L10": "5/8",
+    "use": "L1 76% L3 71% L10 85%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "4/11",
+    "use": "L1 76% L3 71% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "colony",
+   "name": "Colony",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/11",
+    "L10": "0/17",
+    "use": "L1 98% L3 91% L10 134%!"
+   },
+   "after": {
+    "stats": "0/11",
+    "L10": "0/17",
+    "use": "L1 98% L3 91% L10 134%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "nest",
+   "name": "Nest",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/10",
+    "L10": "0/14",
+    "use": "L1 98% L3 91% L10 95%"
+   },
+   "after": {
+    "stats": "0/10",
+    "L10": "0/14",
+    "use": "L1 98% L3 91% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "howler-monkey",
+   "name": "Howler Monkey",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/3",
+    "L10": "2/8",
+    "use": "L1 107%! L3 100% L10 136%!"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/8",
+    "use": "L1 93% L3 87% L10 136%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "toucan-courier",
+   "name": "Toucan Courier",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/9",
+    "use": "L1 132%! L3 122%! L10 119%!"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/7",
+    "use": "L1 132%! L3 122%! L10 117%!"
+   },
+   "raised": [
+    "foraging 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "poison-dart-frog",
+   "name": "Poison Dart Frog",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/1",
+    "L10": "3/4",
+    "use": "L1 71% L3 66% L10 131%!"
+   },
+   "after": {
+    "stats": "1/3",
+    "L10": "2/7",
+    "use": "L1 83% L3 78% L10 131%!"
+   },
+   "raised": [],
+   "notRaised": [
+    "poisonous"
+   ],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "termite-mound",
+   "name": "Termite Mound",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/11",
+    "L10": "0/14",
+    "use": "L1 80% L3 74% L10 85%"
+   },
+   "after": {
+    "stats": "0/11",
+    "L10": "0/14",
+    "use": "L1 80% L3 74% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "tundra-musk-ox",
+   "name": "Tundra Musk Ox",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/20",
+    "L10": "2/28",
+    "use": "L1 112%! L3 108%! L10 112%!"
+   },
+   "after": {
+    "stats": "4/14",
+    "L10": "4/20",
+    "use": "L1 112%! L3 108%! L10 107%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "permafrost-mammoth",
+   "name": "Permafrost Mammoth",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "8/7",
+    "L10": "8/12",
+    "use": "L1 106%! L3 99% L10 100%!"
+   },
+   "after": {
+    "stats": "5/16",
+    "L10": "5/20",
+    "use": "L1 106%! L3 99% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "ice-crevasse-wolf",
+   "name": "Ice-Crevasse Wolf",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/17",
+    "L10": "1/21",
+    "use": "L1 110%! L3 102%! L10 109%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/12",
+    "use": "L1 110%! L3 102%! L10 109%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "moray-ambusher",
+   "name": "Moray Ambusher",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/5",
+    "L10": "4/8",
+    "use": "L1 109%! L3 102%! L10 100%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/11",
+    "use": "L1 109%! L3 102%! L10 100%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "alpine-avalanche",
+   "name": "Avalanche Bear",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/11",
+    "L10": "6/14",
+    "use": "L1 100% L3 93% L10 100%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "5/16",
+    "use": "L1 96% L3 90% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "mire-witch-heron",
+   "name": "Mire Witch-Heron",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/8",
+    "L10": "2/12",
+    "use": "L1 71% L3 67% L10 85%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "3/9",
+    "use": "L1 71% L3 67% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "marsh-gas-toad",
+   "name": "Marsh Gas Toad",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/11",
+    "L10": "1/18",
+    "use": "L1 82% L3 77% L10 88%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/12",
+    "use": "L1 82% L3 77% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "glowworm-cluster",
+   "name": "Glowworm Cluster",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/11",
+    "L10": "1/14",
+    "use": "L1 114%! L3 106%! L10 98%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/8",
+    "use": "L1 114%! L3 106%! L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "sulfur-vent-crab",
+   "name": "Sulfur Vent Crab",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/3",
+    "L10": "4/8",
+    "use": "L1 105%! L3 98% L10 107%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 100% L3 93% L10 107%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "boreal-elk",
+   "name": "Boreal Elk",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/5",
+    "L10": "5/9",
+    "use": "L1 112%! L3 105%! L10 112%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/12",
+    "use": "L1 112%! L3 105%! L10 112%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "barnacle-fortress",
+   "name": "Barnacle Fortress",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/10",
+    "L10": "0/13",
+    "use": "L1 78% L3 73% L10 88%"
+   },
+   "after": {
+    "stats": "0/10",
+    "L10": "0/12",
+    "use": "L1 78% L3 73% L10 89%"
+   },
+   "raised": [
+    "armor 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pelican-diver",
+   "name": "Pelican Diver",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "2/13",
+    "use": "L1 88% L3 82% L10 87%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/10",
+    "use": "L1 88% L3 82% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "mangrove-mudskipper",
+   "name": "Mangrove Mudskipper",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/7",
+    "L10": "1/10",
+    "use": "L1 95% L3 88% L10 93%"
+   },
+   "after": {
+    "stats": "2/4",
+    "L10": "2/7",
+    "use": "L1 95% L3 88% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "fiddler-crab-swarm",
+   "name": "Fiddler Crab Swarm",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "1/8",
+    "L10": "1/12",
+    "use": "L1 90% L3 83% L10 91%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/9",
+    "use": "L1 90% L3 83% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "wound-reaver",
+   "name": "Gila Monster",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/17",
+    "L10": "1/21",
+    "use": "L1 114%! L3 107%! L10 122%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/12",
+    "use": "L1 114%! L3 107%! L10 122%!"
+   },
+   "raised": [],
+   "notRaised": [
+    "poison"
+   ],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "war-drum-mandrill",
+   "name": "War-Drum Mandrill",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/11",
+    "L10": "5/15",
+    "use": "L1 101%! L3 98% L10 118%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "5/15",
+    "use": "L1 101%! L3 98% L10 118%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "feral-tuskboar",
+   "name": "Feral Tuskboar",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/12",
+    "L10": "3/16",
+    "use": "L1 99% L3 92% L10 98%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/13",
+    "use": "L1 99% L3 92% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "trickster-fox",
+   "name": "Trickster Fox",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/12",
+    "L10": "2/15",
+    "use": "L1 113%! L3 105%! L10 98%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "3/12",
+    "use": "L1 113%! L3 105%! L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "old-growth-tortoise",
+   "name": "Old-Growth Tortoise",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/14",
+    "L10": "2/20",
+    "use": "L1 87% L3 82% L10 87%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/14",
+    "use": "L1 87% L3 82% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "shimmerwing-stag",
+   "name": "Shimmerwing Stag",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/13",
+    "L10": "3/17",
+    "use": "L1 81% L3 76% L10 84%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/14",
+    "use": "L1 81% L3 76% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "reef-manta-glider",
+   "name": "Reef Manta Glider",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "3/9",
+    "use": "L1 72% L3 67% L10 84%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 72% L3 67% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "narwhal-lancer",
+   "name": "Narwhal Lancer",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/8",
+    "L10": "4/13",
+    "use": "L1 75% L3 70% L10 85%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/13",
+    "use": "L1 75% L3 70% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "frost-hare-sprinter",
+   "name": "Frost Hare Sprinter",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/4",
+    "L10": "3/8",
+    "use": "L1 93% L3 86% L10 115%!"
+   },
+   "after": {
+    "stats": "2/4",
+    "L10": "3/7",
+    "use": "L1 93% L3 86% L10 109%!"
+   },
+   "raised": [
+    "frostbite 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "porcupine-roller",
+   "name": "Porcupine Roller",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/2",
+    "L10": "3/4",
+    "use": "L1 125%! L3 116%! L10 103%!"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/7",
+    "use": "L1 125%! L3 116%! L10 103%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "trash-panda-trickster",
+   "name": "Trash Panda Trickster",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/4",
+    "L10": "2/6",
+    "use": "L1 110%! L3 102%! L10 110%!"
+   },
+   "after": {
+    "stats": "2/4",
+    "L10": "2/6",
+    "use": "L1 110%! L3 102%! L10 110%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "slowpoke-sentinel",
+   "name": "Slowpoke Sentinel",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/2",
+    "L10": "3/4",
+    "use": "L1 94% L3 87% L10 92%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/7",
+    "use": "L1 94% L3 87% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "canopy-sloth-guardian",
+   "name": "Canopy Sloth Guardian",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/15",
+    "L10": "3/20",
+    "use": "L1 62% L3 58% L10 69%"
+   },
+   "after": {
+    "stats": "3/13",
+    "L10": "4/17",
+    "use": "L1 66% L3 62% L10 69%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "migration-leader",
+   "name": "Migration Leader",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/9",
+    "L10": "2/13",
+    "use": "L1 70% L3 66% L10 84%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/10",
+    "use": "L1 70% L3 66% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "shepherds-bark",
+   "name": "Shepherd",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/14",
+    "L10": "3/17",
+    "use": "L1 101%! L3 94% L10 98%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/14",
+    "use": "L1 101%! L3 94% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "pack-rat-looter",
+   "name": "Pack Rat Looter",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/14",
+    "use": "L1 101%! L3 94% L10 98%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 95% L3 88% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "shrine-bell-ringer",
+   "name": "Shrine Bell-Ringer",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/12",
+    "L10": "1/17",
+    "use": "L1 88% L3 82% L10 88%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 83% L3 77% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "phoenix-fledgling",
+   "name": "Phoenix Fledgling",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/10",
+    "L10": "3/17",
+    "use": "L1 84% L3 79% L10 103%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/14",
+    "use": "L1 89% L3 83% L10 103%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "pyroclast-wyrm",
+   "name": "Pyroclast Wyrm",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/12",
+    "L10": "3/17",
+    "use": "L1 92% L3 89% L10 93%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/14",
+    "use": "L1 92% L3 86% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "frost-thistle-lynx",
+   "name": "Frost Thistle Lynx",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/15",
+    "L10": "1/19",
+    "use": "L1 103%! L3 96% L10 105%!"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "3/11",
+    "use": "L1 103%! L3 96% L10 105%!"
+   },
+   "raised": [
+    "bleed 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "elder-tortoise",
+   "name": "Elder Tortoise",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/6",
+    "L10": "6/10",
+    "use": "L1 73% L3 68% L10 86%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "5/13",
+    "use": "L1 73% L3 68% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "tidepool-trapper-crab",
+   "name": "Tidepool Trapper Crab",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/7",
+    "L10": "1/11",
+    "use": "L1 82% L3 76% L10 83%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 90% L3 83% L10 83%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "glasswing-moth",
+   "name": "Glasswing Moth",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "2/11",
+    "use": "L1 133%! L3 123%! L10 115%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/8",
+    "use": "L1 133%! L3 123%! L10 115%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "chapel-tortoise",
+   "name": "Chapel Tortoise",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/10",
+    "L10": "1/14",
+    "use": "L1 85% L3 79% L10 86%"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/8",
+    "use": "L1 85% L3 79% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "bramblewood-bonebreaker",
+   "name": "Bonebreaker",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/13",
+    "L10": "6/18",
+    "use": "L1 105%! L3 98% L10 101%!"
+   },
+   "after": {
+    "stats": "5/13",
+    "L10": "6/18",
+    "use": "L1 105%! L3 98% L10 101%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "red-dragon",
+   "name": "Red Dragon",
+   "map": 0,
+   "rarity": "mythic",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "3/19",
+    "L10": "5/28",
+    "use": "L1 76% L3 73% L10 85%"
+   },
+   "after": {
+    "stats": "4/16",
+    "L10": "7/22",
+    "use": "L1 76% L3 71% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "white-dragon",
+   "name": "White Dragon",
+   "map": 0,
+   "rarity": "divine",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/24",
+    "L10": "3/34",
+    "use": "L1 73% L3 70% L10 80%"
+   },
+   "after": {
+    "stats": "5/15",
+    "L10": "7/22",
+    "use": "L1 73% L3 70% L10 80%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "blue-dragon",
+   "name": "Blue Dragon",
+   "map": 0,
+   "rarity": "legendary",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "3/19",
+    "L10": "5/31",
+    "use": "L1 77% L3 74% L10 86%"
+   },
+   "after": {
+    "stats": "4/16",
+    "L10": "7/25",
+    "use": "L1 77% L3 73% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "green-dragon",
+   "name": "Green Dragon",
+   "map": 0,
+   "rarity": "mythic",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "3/22",
+    "L10": "5/40",
+    "use": "L1 66% L3 65% L10 85%"
+   },
+   "after": {
+    "stats": "5/16",
+    "L10": "8/31",
+    "use": "L1 66% L3 65% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "black-dragon",
+   "name": "Black Dragon",
+   "map": 0,
+   "rarity": "ancient",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "10/10",
+    "L10": "13/15",
+    "use": "L1 88% L3 84% L10 91%"
+   },
+   "after": {
+    "stats": "7/19",
+    "L10": "10/25",
+    "use": "L1 88% L3 84% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pill-bug",
+   "name": "Pill Bug",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/9",
+    "L10": "1/12",
+    "use": "L1 105%! L3 97% L10 106%!"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/9",
+    "use": "L1 105%! L3 97% L10 106%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "echo-keeper",
+   "name": "Echo Keeper",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "2/12",
+    "use": "L1 108%! L3 101%! L10 102%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 108%! L3 101%! L10 102%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "marsh-wisp",
+   "name": "Wisp Newt",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/11",
+    "use": "L1 85% L3 79% L10 85%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/8",
+    "use": "L1 85% L3 79% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "bog-revenant",
+   "name": "Revenant Bog Turtle",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 101%! L3 94% L10 100%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 101%! L3 94% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "the-unremembered",
+   "name": "Unremembered Heron",
+   "map": 0,
+   "rarity": "rare",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "3/10",
+    "L10": "4/14",
+    "use": "L1 92% L3 86% L10 93%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/14",
+    "use": "L1 92% L3 86% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "cinder-imp",
+   "name": "Cinder Imp",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/6",
+    "L10": "2/9",
+    "use": "L1 70% L3 65% L10 85%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 85% L3 79% L10 80%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "ash-imp",
+   "name": "Ash Imp",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/9",
+    "use": "L1 94% L3 88% L10 92%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 94% L3 88% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pit-glutton",
+   "name": "Pit Glutton",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "3/14",
+    "use": "L1 86% L3 80% L10 85%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/11",
+    "use": "L1 86% L3 80% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "brimstone-hound",
+   "name": "African Wild Dog",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/11",
+    "L10": "1/15",
+    "use": "L1 98% L3 92% L10 96%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 98% L3 92% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "blackmass-acolyte",
+   "name": "Blackmass Rat",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/2",
+    "L10": "3/5",
+    "use": "L1 96% L3 89% L10 98%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 96% L3 89% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "dread-bell",
+   "name": "Dread Bell",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/10",
+    "L10": "0/14",
+    "use": "L1 85% L3 79% L10 84%"
+   },
+   "after": {
+    "stats": "0/10",
+    "L10": "0/14",
+    "use": "L1 85% L3 79% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "tithe-collector",
+   "name": "Tithe Collector",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "3/15",
+    "use": "L1 96% L3 89% L10 95%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 96% L3 89% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "lurking-dread",
+   "name": "Lurking Dread",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/11",
+    "L10": "1/15",
+    "use": "L1 76% L3 71% L10 78%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 76% L3 71% L10 78%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "puppeteer-imp",
+   "name": "Puppeteer Imp",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/2",
+    "L10": "3/8",
+    "use": "L1 96% L3 90% L10 96%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "3/8",
+    "use": "L1 96% L3 90% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "the-sixfold",
+   "name": "The Sixfold",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "6/20",
+    "L10": "7/26",
+    "use": "L1 99% L3 96% L10 98%"
+   },
+   "after": {
+    "stats": "6/19",
+    "L10": "7/25",
+    "use": "L1 96% L3 93% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "chapel-sparrow",
+   "name": "Chapel Sparrow",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/2",
+    "L10": "2/5",
+    "use": "L1 81% L3 75% L10 85%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/5",
+    "use": "L1 71% L3 66% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "candle-moth",
+   "name": "Candle Moth",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/6",
+    "L10": "1/9",
+    "use": "L1 90% L3 83% L10 92%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/6",
+    "use": "L1 71% L3 66% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hymn-wren",
+   "name": "Hymn Wren",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/10",
+    "use": "L1 93% L3 86% L10 91%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/8",
+    "use": "L1 93% L3 86% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "abbey-goose",
+   "name": "Abbey Goose",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/1",
+    "L10": "2/4",
+    "use": "L1 48% L3 45% L10 61%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/5",
+    "use": "L1 65% L3 81% L10 65%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "golden-magpie",
+   "name": "Golden Magpie",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/6",
+    "L10": "1/10",
+    "use": "L1 93% L3 87% L10 94%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/7",
+    "use": "L1 76% L3 71% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "friar-badger",
+   "name": "Friar Badger",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/12",
+    "L10": "2/16",
+    "use": "L1 109%! L3 102%! L10 98%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "3/12",
+    "use": "L1 109%! L3 102%! L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "storm-heron",
+   "name": "Storm Heron",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "2/12",
+    "use": "L1 95% L3 88% L10 94%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 95% L3 88% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "vigil-owl",
+   "name": "Vigil Owl",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/3",
+    "L10": "4/9",
+    "use": "L1 95% L3 88% L10 94%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/12",
+    "use": "L1 90% L3 84% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "cathedral-eagle",
+   "name": "Cathedral Eagle",
+   "map": 0,
+   "rarity": "legendary",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "3/13",
+    "use": "L1 78% L3 73% L10 85%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "4/10",
+    "use": "L1 73% L3 68% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "missingno",
+   "name": "MissingNo.",
+   "map": 0,
+   "rarity": "unique",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 78% L3 73% L10 84%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 78% L3 73% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "weredog",
+   "name": "Weredog",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/10",
+    "use": "L1 107%! L3 100% L10 101%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "2/8",
+    "use": "L1 107%! L3 100% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "parish-sergeant",
+   "name": "Parish Sergeant",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/11",
+    "L10": "1/12",
+    "use": "L1 90% L3 84% L10 89%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "2/8",
+    "use": "L1 90% L3 84% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "night-watchman",
+   "name": "Night Watchman",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/3",
+    "L10": "1/5",
+    "use": "L1 83% L3 77% L10 83%"
+   },
+   "after": {
+    "stats": "1/3",
+    "L10": "1/4",
+    "use": "L1 83% L3 77% L10 76%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "shieldbearer-hound",
+   "name": "Shieldbearer Hound",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/15",
+    "L10": "5/21",
+    "use": "L1 107%! L3 103%! L10 100%"
+   },
+   "after": {
+    "stats": "5/15",
+    "L10": "5/20",
+    "use": "L1 107%! L3 103%! L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "yeti-chieftain",
+   "name": "Yeti Chieftain",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/20",
+    "L10": "5/25",
+    "use": "L1 107%! L3 103%! L10 100%"
+   },
+   "after": {
+    "stats": "5/17",
+    "L10": "6/22",
+    "use": "L1 107%! L3 103%! L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "old-willow-of-the-ford",
+   "name": "Old Willow of the Ford",
+   "map": 53,
+   "rarity": "legendary",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/40",
+    "L10": "3/46",
+    "use": "L1 87% L3 88% L10 83%"
+   },
+   "after": {
+    "stats": "7/25",
+    "L10": "8/31",
+    "use": "L1 87% L3 88% L10 84%"
+   },
+   "raised": [
+    "regen 3 -> 3, L7 4"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "puddle-changeling",
+   "name": "Puddle Changeling",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/1",
+    "L10": "1/5",
+    "use": "L1 39% L3 36% L10 54%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/5",
+    "use": "L1 63% L3 88% L10 72%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hedge-changeling",
+   "name": "Hedge Changeling",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "0/5",
+    "L10": "0/18",
+    "use": "L1 51% L3 47% L10 92%"
+   },
+   "after": {
+    "stats": "0/7",
+    "L10": "0/18",
+    "use": "L1 62% L3 63% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "glass-changeling",
+   "name": "Glass Changeling",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/6",
+    "L10": "5/8",
+    "use": "L1 85% L3 79% L10 96%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "4/11",
+    "use": "L1 79% L3 74% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "willow-o-wisp",
+   "name": "Marsh Firefly",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/3",
+    "L10": "5/8",
+    "use": "L1 97% L3 91% L10 96%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 97% L3 91% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "thornwood-palisade",
+   "name": "Thornwood Palisade",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/16",
+    "L10": "0/20",
+    "use": "L1 95% L3 89% L10 95%"
+   },
+   "after": {
+    "stats": "0/16",
+    "L10": "0/20",
+    "use": "L1 95% L3 89% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "malachite-golem",
+   "name": "Glyptodon",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/28",
+    "L10": "3/34",
+    "use": "L1 111%! L3 107%! L10 112%!"
+   },
+   "after": {
+    "stats": "5/19",
+    "L10": "7/22",
+    "use": "L1 111%! L3 107%! L10 112%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "irradiated-couatl",
+   "name": "Irradiated Couatl",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/17",
+    "L10": "5/23",
+    "use": "L1 88% L3 85% L10 87%"
+   },
+   "after": {
+    "stats": "5/14",
+    "L10": "6/20",
+    "use": "L1 88% L3 85% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "heartwood-treant",
+   "name": "Heartwood Treant",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/19",
+    "L10": "2/26",
+    "use": "L1 86% L3 84% L10 85%"
+   },
+   "after": {
+    "stats": "4/13",
+    "L10": "5/17",
+    "use": "L1 86% L3 84% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "quarry-troll",
+   "name": "Quarry Troll",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/13",
+    "L10": "3/19",
+    "use": "L1 87% L3 81% L10 89%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "4/16",
+    "use": "L1 87% L3 81% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "crown-pretender",
+   "name": "Crown Pretender",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/11",
+    "L10": "4/15",
+    "use": "L1 95% L3 89% L10 96%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/15",
+    "use": "L1 95% L3 89% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "rainmaker-frog",
+   "name": "Rainmaker Frog",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 88% L3 82% L10 89%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 88% L3 82% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "lunar-howler",
+   "name": "Lunar Howler",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/2",
+    "L10": "5/6",
+    "use": "L1 94% L3 88% L10 94%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/10",
+    "use": "L1 94% L3 88% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "skull-vulture",
+   "name": "Skull Vulture",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "3/7",
+    "use": "L1 84% L3 78% L10 85%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/8",
+    "use": "L1 84% L3 78% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "the-contradiction",
+   "name": "The Contradiction",
+   "map": 0,
+   "rarity": "superrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/25",
+    "L10": "2/31",
+    "use": "L1 112%! L3 108%! L10 112%!"
+   },
+   "after": {
+    "stats": "5/16",
+    "L10": "5/20",
+    "use": "L1 112%! L3 108%! L10 107%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "ashbone-ghoul",
+   "name": "Ashbone Ghoul",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "1/5",
+    "L10": "3/11",
+    "use": "L1 75% L3 70% L10 109%!"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "3/11",
+    "use": "L1 69% L3 64% L10 109%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "cinder-skeleton",
+   "name": "Cinder Skeleton",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/14",
+    "use": "L1 108%! L3 110%! L10 111%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 101%! L3 104%! L10 111%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "magma-wraith",
+   "name": "Magma Wraith",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/9",
+    "L10": "1/13",
+    "use": "L1 95% L3 98% L10 96%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 95% L3 98% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pall-wraith",
+   "name": "Pall Wraith",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/14",
+    "L10": "3/17",
+    "use": "L1 93% L3 87% L10 90%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/14",
+    "use": "L1 93% L3 87% L10 90%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "obsidian-lich",
+   "name": "Obsidian Lich",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/4",
+    "L10": "4/7",
+    "use": "L1 85% L3 79% L10 84%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/10",
+    "use": "L1 89% L3 83% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "ember-revenant",
+   "name": "Cassowary",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/17",
+    "L10": "5/23",
+    "use": "L1 120%! L3 115%! L10 119%!"
+   },
+   "after": {
+    "stats": "5/14",
+    "L10": "6/20",
+    "use": "L1 120%! L3 115%! L10 119%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "creeper",
+   "name": "Creeper",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/12",
+    "L10": "2/19",
+    "use": "L1 75% L3 70% L10 89%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "4/13",
+    "use": "L1 71% L3 66% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pigeon-peon",
+   "name": "Pigeon Peon",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/4",
+    "L10": "2/8",
+    "use": "L1 90% L3 84% L10 93%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 99% L3 92% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "gatling-hog",
+   "name": "Gatling Hog",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/9",
+    "use": "L1 108%! L3 101%! L10 98%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 108%! L3 101%! L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "dung-beetle",
+   "name": "Dung Beetle",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/5",
+    "L10": "1/7",
+    "use": "L1 98% L3 91% L10 95%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "1/4",
+    "use": "L1 91% L3 84% L10 80%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "thorny-devil",
+   "name": "Thorny Devil",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/20",
+    "L10": "1/24",
+    "use": "L1 111%! L3 103%! L10 100%"
+   },
+   "after": {
+    "stats": "3/14",
+    "L10": "4/15",
+    "use": "L1 111%! L3 103%! L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "buzzed-chipmunk",
+   "name": "Buzzed Chipmunk",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/13",
+    "L10": "4/18",
+    "use": "L1 96% L3 89% L10 97%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "5/15",
+    "use": "L1 96% L3 89% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "fox-sharpshot",
+   "name": "Fox Sharpshot",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/11",
+    "L10": "5/13",
+    "use": "L1 107%! L3 100%! L10 99%"
+   },
+   "after": {
+    "stats": "4/11",
+    "L10": "4/16",
+    "use": "L1 107%! L3 100%! L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "monitor-rambler",
+   "name": "Monitor Rambler",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/16",
+    "L10": "2/22",
+    "use": "L1 100%! L3 97% L10 101%!"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "4/16",
+    "use": "L1 100%! L3 97% L10 101%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "bramble-hoglet",
+   "name": "Bramble Hoglet",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/9",
+    "L10": "1/11",
+    "use": "L1 111%! L3 103%! L10 99%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 111%! L3 103%! L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "the-gannet-queen",
+   "name": "The Gannet Queen",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/16",
+    "L10": "1/21",
+    "use": "L1 97% L3 95% L10 105%!"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "3/12",
+    "use": "L1 97% L3 95% L10 99%"
+   },
+   "raised": [
+    "pounce 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "caiman-hatchling",
+   "name": "Caiman Hatchling",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 0,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L0 90% L1 90% L3 90% L10 88%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L0 90% L1 90% L3 90% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "harbor-seal",
+   "name": "Harbor Seal",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/13",
+    "L10": "2/19",
+    "use": "L1 118%! L3 110%! L10 118%!"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/13",
+    "use": "L1 118%! L3 110%! L10 118%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "rabid-jackal",
+   "name": "Rabid Jackal",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/2",
+    "L10": "2/5",
+    "use": "L1 98% L3 91% L10 97%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/5",
+    "use": "L1 91% L3 84% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "mirrorhide-mutant",
+   "name": "Mirrorhide Mutant",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "3/15",
+    "use": "L1 94% L3 88% L10 93%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/12",
+    "use": "L1 94% L3 88% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "shallows-fry",
+   "name": "Shallows Fry",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 0,
+   "before": {
+    "stats": "3/2",
+    "L10": "3/5",
+    "use": "L0 89% L1 89% L3 90% L10 87%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L0 89% L1 89% L3 90% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "wandering-mage",
+   "name": "Wandering Mage",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/16",
+    "L10": "5/22",
+    "use": "L1 99% L3 96% L10 99%"
+   },
+   "after": {
+    "stats": "4/15",
+    "L10": "6/18",
+    "use": "L1 96% L3 93% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "rafflesia",
+   "name": "Rafflesia",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/2",
+    "L10": "2/8",
+    "use": "L1 83% L3 78% L10 87%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/8",
+    "use": "L1 78% L3 73% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "smoke-raccoon",
+   "name": "Smokescreen Raccoon",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "4/13",
+    "use": "L1 89% L3 83% L10 92%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/13",
+    "use": "L1 89% L3 83% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "blister-beetle",
+   "name": "Blister Beetle",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/1",
+    "L10": "3/4",
+    "use": "L1 75% L3 70% L10 83%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/7",
+    "use": "L1 75% L3 70% L10 83%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "colossal-squid",
+   "name": "Colossal Squid",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/25",
+    "L10": "5/33",
+    "use": "L1 94% L3 96% L10 97%"
+   },
+   "after": {
+    "stats": "6/19",
+    "L10": "7/27",
+    "use": "L1 94% L3 96% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "lantern-spark-fly",
+   "name": "Lantern Spark Fly",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "3/11",
+    "use": "L1 91% L3 85% L10 103%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/11",
+    "use": "L1 91% L3 85% L10 103%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "baby-bat",
+   "name": "Baby Bat",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "3/10",
+    "use": "L1 121%! L3 112%! L10 127%!"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/10",
+    "use": "L1 121%! L3 112%! L10 127%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "jay-pilferer",
+   "name": "Jay Pilferer",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "2/12",
+    "use": "L1 93% L3 87% L10 92%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 93% L3 87% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "mongoose-duelist",
+   "name": "Mongoose Duelist",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/14",
+    "L10": "3/19",
+    "use": "L1 109%! L3 102%! L10 100%"
+   },
+   "after": {
+    "stats": "4/11",
+    "L10": "4/16",
+    "use": "L1 109%! L3 102%! L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "aye-aye-prowler",
+   "name": "Aye-aye Prowler",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/4",
+    "L10": "5/8",
+    "use": "L1 101%! L3 94% L10 139%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "4/11",
+    "use": "L1 101%! L3 94% L10 139%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "moon-jerboa",
+   "name": "Moon Jerboa",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/4",
+    "L10": "4/4",
+    "use": "L1 114%! L3 106%! L10 100%"
+   },
+   "after": {
+    "stats": "3/7",
+    "L10": "3/7",
+    "use": "L1 114%! L3 106%! L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "werebadger",
+   "name": "Werebadger",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/18",
+    "L10": "5/22",
+    "use": "L1 110%! L3 106%! L10 101%!"
+   },
+   "after": {
+    "stats": "5/15",
+    "L10": "5/20",
+    "use": "L1 110%! L3 106%! L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "tarantula-hawk",
+   "name": "Tarantula Hawk",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/12",
+    "L10": "4/16",
+    "use": "L1 114%! L3 106%! L10 100%"
+   },
+   "after": {
+    "stats": "4/12",
+    "L10": "4/16",
+    "use": "L1 114%! L3 106%! L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "box-turtle",
+   "name": "Box Turtle",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/11",
+    "use": "L1 106%! L3 99% L10 101%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/8",
+    "use": "L1 106%! L3 99% L10 101%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "velvet-worm",
+   "name": "Velvet Worm",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/6",
+    "L10": "4/10",
+    "use": "L1 96% L3 94% L10 118%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/12",
+    "use": "L1 91% L3 85% L10 115%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "glowing-gecko",
+   "name": "Glowing Gecko",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/9",
+    "L10": "6/13",
+    "use": "L1 95% L3 89% L10 96%"
+   },
+   "after": {
+    "stats": "4/12",
+    "L10": "5/16",
+    "use": "L1 95% L3 89% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "gloom-gibbon",
+   "name": "Gloom Gibbon",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 95% L3 88% L10 95%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 95% L3 88% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "seed-cache-squirrel",
+   "name": "Seed-cache Squirrel",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/10",
+    "use": "L1 97% L3 91% L10 115%!"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 97% L3 91% L10 106%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "leafcutter-gardener",
+   "name": "Leafcutter Gardener",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/4",
+    "L10": "2/5",
+    "use": "L1 109%! L3 101%! L10 86%"
+   },
+   "after": {
+    "stats": "2/4",
+    "L10": "2/5",
+    "use": "L1 109%! L3 101%! L10 89%"
+   },
+   "raised": [
+    "delivery 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "lotus-frog",
+   "name": "Lotus Frog",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/7",
+    "L10": "3/13",
+    "use": "L1 95% L3 88% L10 96%"
+   },
+   "after": {
+    "stats": "3/7",
+    "L10": "3/12",
+    "use": "L1 95% L3 88% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "vampire-bat-nurse",
+   "name": "Vampire Bat Nurse",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/1",
+    "L10": "4/4",
+    "use": "L1 44% L3 45% L10 117%!"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "3/7",
+    "use": "L1 77% L3 72% L10 117%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "lichen-tortoise",
+   "name": "Lichen Tortoise",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/14",
+    "L10": "4/19",
+    "use": "L1 98% L3 91% L10 97%"
+   },
+   "after": {
+    "stats": "4/11",
+    "L10": "5/16",
+    "use": "L1 98% L3 91% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "swift-fox",
+   "name": "Swift Fox",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "3/5",
+    "use": "L1 101%! L3 94% L10 99%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 101%! L3 94% L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "slow-loris",
+   "name": "Slow Loris",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/7",
+    "L10": "5/9",
+    "use": "L1 114%! L3 106%! L10 141%!"
+   },
+   "after": {
+    "stats": "3/7",
+    "L10": "4/12",
+    "use": "L1 114%! L3 106%! L10 141%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "mayfly-dancer",
+   "name": "Mayfly Dancer",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 77% L3 72% L10 85%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 77% L3 72% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "glass (Fragile): down to 1 : 1.8"
+   ]
+  },
+  {
+   "id": "sawfish",
+   "name": "Sawfish",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/4",
+    "L10": "3/7",
+    "use": "L1 96% L3 89% L10 96%"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/8",
+    "use": "L1 96% L3 89% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "fruit-bat-familiar",
+   "name": "Fruit-bat Familiar",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "3/14",
+    "use": "L1 95% L3 89% L10 96%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 95% L3 89% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hellbender",
+   "name": "Hellbender",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/4",
+    "L10": "2/8",
+    "use": "L1 93% L3 86% L10 91%"
+   },
+   "after": {
+    "stats": "2/4",
+    "L10": "2/8",
+    "use": "L1 93% L3 86% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "woodpecker-sapper",
+   "name": "Woodpecker Sapper",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/5",
+    "L10": "5/9",
+    "use": "L1 68% L3 63% L10 87%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "4/12",
+    "use": "L1 68% L3 63% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "snow-bunting-archer",
+   "name": "Snow Bunting Archer",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/9",
+    "use": "L1 111%! L3 103%! L10 110%!"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 111%! L3 103%! L10 106%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "salamander-pyromancer",
+   "name": "Salamander Pyromancer",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/12",
+    "L10": "3/19",
+    "use": "L1 80% L3 77% L10 85%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/16",
+    "use": "L1 80% L3 77% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "starfall-owl",
+   "name": "Starfall Owl",
+   "map": 0,
+   "rarity": "legendary",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/26",
+    "L10": "6/34",
+    "use": "L1 112%! L3 106%! L10 100%!"
+   },
+   "after": {
+    "stats": "6/23",
+    "L10": "8/28",
+    "use": "L1 112%! L3 106%! L10 100%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "elephant-nose-fish",
+   "name": "Elephant-nose Fish",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "3/14",
+    "use": "L1 98% L3 91% L10 98%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/11",
+    "use": "L1 98% L3 91% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "piranha-shoal",
+   "name": "Piranha Shoal",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/10",
+    "L10": "3/14",
+    "use": "L1 110%! L3 103%! L10 99%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "3/12",
+    "use": "L1 110%! L3 103%! L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "chilli-parrot",
+   "name": "Chilli Parrot",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/10",
+    "L10": "3/14",
+    "use": "L1 95% L3 89% L10 96%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/11",
+    "use": "L1 100% L3 93% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "platypus-spur",
+   "name": "Platypus",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "4/5",
+    "L10": "4/9",
+    "use": "L1 108%! L3 100%! L10 107%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/9",
+    "use": "L1 108%! L3 100%! L10 103%!"
+   },
+   "raised": [
+    "poison 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "paper-wasp",
+   "name": "Paper Wasp",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 93% L3 86% L10 91%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 93% L3 86% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "weaver-bird",
+   "name": "Weaver Bird",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/6",
+    "L10": "3/10",
+    "use": "L1 109%! L3 101%! L10 99%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/10",
+    "use": "L1 103%! L3 95% L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "leaf-chameleon",
+   "name": "Leaf Chameleon",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/8",
+    "L10": "5/13",
+    "use": "L1 91% L3 89% L10 120%!"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "5/13",
+    "use": "L1 91% L3 89% L10 120%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "skunk-gasser",
+   "name": "Skunk Gasser",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "3/13",
+    "use": "L1 101%! L3 94% L10 100%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "4/10",
+    "use": "L1 96% L3 90% L10 100%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "flagellant-vulture",
+   "name": "Flagellant Vulture",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 96% L3 90% L10 97%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/16",
+    "use": "L1 96% L3 90% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "vampire-finch",
+   "name": "Vampire Finch",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/16",
+    "L10": "3/20",
+    "use": "L1 93% L3 87% L10 95%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "5/14",
+    "use": "L1 93% L3 87% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "springbok-pronker",
+   "name": "Springbok Pronker",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "3/9",
+    "use": "L1 96% L3 89% L10 98%"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/9",
+    "use": "L1 96% L3 89% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "supernova-jelly",
+   "name": "Supernova Jelly",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/14",
+    "use": "L1 85% L3 79% L10 85%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 80% L3 75% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "lovebird",
+   "name": "Lovebird",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/12",
+    "L10": "2/16",
+    "use": "L1 112%! L3 104%! L10 102%!"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "3/12",
+    "use": "L1 112%! L3 104%! L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "lyrebird-mimic",
+   "name": "Lyrebird Mimic",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/7",
+    "L10": "5/11",
+    "use": "L1 98% L3 92% L10 99%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/13",
+    "use": "L1 98% L3 92% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "chained-binturong",
+   "name": "Chained Binturong",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/10",
+    "L10": "7/16",
+    "use": "L1 109%! L3 106%! L10 130%!"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "6/19",
+    "use": "L1 109%! L3 106%! L10 130%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "rimefire-salamander",
+   "name": "Rimefire Salamander",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/11",
+    "use": "L1 112%! L3 104%! L10 129%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/8",
+    "use": "L1 112%! L3 104%! L10 129%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "rimeheart-colossus",
+   "name": "Rimeheart Mammoth",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/23",
+    "L10": "4/29",
+    "use": "L1 84% L3 87% L10 85%"
+   },
+   "after": {
+    "stats": "5/17",
+    "L10": "6/23",
+    "use": "L1 84% L3 87% L10 85%"
+   },
+   "raised": [
+    "frostbite 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "trebuchet-crew",
+   "name": "Trebuchet Crew",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/24",
+    "L10": "0/29",
+    "use": "L1 100% L3 93% L10 110%!"
+   },
+   "after": {
+    "stats": "0/24",
+    "L10": "0/29",
+    "use": "L1 100% L3 93% L10 110%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "great-gate",
+   "name": "Great Gate",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/16",
+    "L10": "0/22",
+    "use": "L1 81% L3 76% L10 84%"
+   },
+   "after": {
+    "stats": "0/16",
+    "L10": "0/22",
+    "use": "L1 81% L3 76% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "goose-sentry",
+   "name": "Goose Sentry",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/10",
+    "L10": "4/13",
+    "use": "L1 94% L3 88% L10 94%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/13",
+    "use": "L1 94% L3 88% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "sea-cucumber",
+   "name": "Sea Cucumber",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/5",
+    "L10": "5/8",
+    "use": "L1 112%! L3 104%! L10 99%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "3/12",
+    "use": "L1 112%! L3 104%! L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "grovebearer-dragon-turtle",
+   "name": "Grovebearer Dragon-Turtle",
+   "map": 0,
+   "rarity": "legendary",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "6/6",
+    "L10": "12/14",
+    "use": "L1 63% L3 63% L10 96%"
+   },
+   "after": {
+    "stats": "4/13",
+    "L10": "9/23",
+    "use": "L1 64% L3 65% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "ashmantle-fiend",
+   "name": "Ashmantle Fiend",
+   "map": 0,
+   "rarity": "unique",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/22",
+    "L10": "7/28",
+    "use": "L1 88% L3 84% L10 88%"
+   },
+   "after": {
+    "stats": "6/19",
+    "L10": "7/28",
+    "use": "L1 88% L3 84% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "grotto-lobster",
+   "name": "Grotto Lobster",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/11",
+    "L10": "4/16",
+    "use": "L1 84% L3 82% L10 95%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/16",
+    "use": "L1 84% L3 82% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "sandfish",
+   "name": "Sandfish",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/10",
+    "L10": "3/15",
+    "use": "L1 104%! L3 97% L10 99%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/12",
+    "use": "L1 104%! L3 97% L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "water-vole",
+   "name": "Water Vole",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/4",
+    "L10": "1/9",
+    "use": "L1 68% L3 63% L10 86%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/6",
+    "use": "L1 68% L3 63% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "signal-crayfish",
+   "name": "Signal Crayfish",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "2/16",
+    "use": "L1 98% L3 91% L10 97%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/12",
+    "use": "L1 98% L3 91% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "woodcock-lookout",
+   "name": "Woodcock Lookout",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/8",
+    "L10": "2/13",
+    "use": "L1 90% L3 84% L10 89%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/10",
+    "use": "L1 90% L3 84% L10 89%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "field-vole",
+   "name": "Field Vole",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "1/6",
+    "L10": "1/9",
+    "use": "L1 95% L3 92% L10 100%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/6",
+    "use": "L1 80% L3 78% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [
+    "diurnal"
+   ],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "fulmar-spitter",
+   "name": "Fulmar Spitter",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "3/5",
+    "L10": "4/8",
+    "use": "L1 96% L3 90% L10 98%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 96% L3 90% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pyrenean-desman",
+   "name": "Pyrenean Desman",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/11",
+    "use": "L1 85% L3 79% L10 86%"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/8",
+    "use": "L1 85% L3 79% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "swamp-rabbit",
+   "name": "Swamp Rabbit",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/4",
+    "L10": "1/9",
+    "use": "L1 68% L3 63% L10 86%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/6",
+    "use": "L1 68% L3 63% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "giant-water-bug",
+   "name": "Giant Water Bug",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/3",
+    "L10": "3/6",
+    "use": "L1 85% L3 79% L10 92%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 85% L3 79% L10 94%"
+   },
+   "raised": [
+    "pounce 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "marsh-harrier",
+   "name": "Marsh Harrier",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/4",
+    "L10": "5/5",
+    "use": "L1 76% L3 71% L10 87%"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "3/11",
+    "use": "L1 76% L3 71% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "sea-hare",
+   "name": "Sea Hare",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/10",
+    "L10": "2/14",
+    "use": "L1 100%! L3 94% L10 93%"
+   },
+   "after": {
+    "stats": "3/7",
+    "L10": "3/11",
+    "use": "L1 100%! L3 94% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "parrotfish",
+   "name": "Parrotfish",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/14",
+    "use": "L1 94% L3 88% L10 94%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 88% L3 82% L10 95%"
+   },
+   "raised": [
+    "pierce 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hedge-weasel",
+   "name": "Hedge Weasel",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/5",
+    "L10": "4/8",
+    "use": "L1 81% L3 76% L10 86%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/11",
+    "use": "L1 81% L3 76% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "harp-seal-pup",
+   "name": "Harp Seal Pup",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 0,
+   "before": {
+    "stats": "1/6",
+    "L10": "1/10",
+    "use": "L0 93% L1 93% L3 93% L10 91%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/7",
+    "use": "L0 77% L1 77% L3 72% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "musk-ox-calf",
+   "name": "Musk Ox Calf",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 0,
+   "before": {
+    "stats": "3/10",
+    "L10": "3/13",
+    "use": "L0 102%! L1 102%! L3 100% L10 92%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "3/12",
+    "use": "L0 102%! L1 102%! L3 100% L10 89%"
+   },
+   "raised": [
+    "frostbite 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "exo-podas",
+   "name": "Exo-podas",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/15",
+    "L10": "4/20",
+    "use": "L1 99% L3 95% L10 98%"
+   },
+   "after": {
+    "stats": "4/15",
+    "L10": "5/16",
+    "use": "L1 99% L3 95% L10 99%"
+   },
+   "raised": [
+    "armor 1 -> 1, L10 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "galactic-condor",
+   "name": "Galactic Condor",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/8",
+    "L10": "5/14",
+    "use": "L1 70% L3 66% L10 86%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "5/14",
+    "use": "L1 70% L3 66% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "pink-maus",
+   "name": "Pink Maus",
+   "map": 0,
+   "rarity": "unique",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "6/6",
+    "L10": "8/8",
+    "use": "L1 85% L3 83% L10 84%"
+   },
+   "after": {
+    "stats": "4/12",
+    "L10": "5/17",
+    "use": "L1 85% L3 83% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5"
+   ]
+  },
+  {
+   "id": "nyoogle",
+   "name": "Nyoogle",
+   "map": 0,
+   "rarity": "superrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/16",
+    "L10": "1/22",
+    "use": "L1 85% L3 84% L10 86%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/13",
+    "use": "L1 85% L3 84% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "tobasco-drakon",
+   "name": "Habanero Drakon",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/11",
+    "L10": "3/12",
+    "use": "L1 128%! L3 120%! L10 113%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "3/12",
+    "use": "L1 128%! L3 120%! L10 113%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "demo-panda",
+   "name": "Kegfuse Panda",
+   "map": 0,
+   "rarity": "superrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/11",
+    "L10": "4/16",
+    "use": "L1 97% L3 93% L10 100%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/15",
+    "use": "L1 97% L3 93% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "petrified-tree",
+   "name": "Petrified Tree",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/42",
+    "L10": "0/56",
+    "use": "L1 92% L3 88% L10 92%"
+   },
+   "after": {
+    "stats": "0/42",
+    "L10": "0/56",
+    "use": "L1 92% L3 88% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "bucketknee-wolf",
+   "name": "Bucketknee Wolf",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/10",
+    "L10": "6/12",
+    "use": "L1 100% L3 93% L10 93%"
+   },
+   "after": {
+    "stats": "4/12",
+    "L10": "5/15",
+    "use": "L1 96% L3 90% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "armory",
+   "name": "Armory",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/16",
+    "L10": "0/19",
+    "use": "L1 86% L3 81% L10 86%"
+   },
+   "after": {
+    "stats": "0/16",
+    "L10": "0/19",
+    "use": "L1 86% L3 81% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "ember-tetra",
+   "name": "Ember Tetra",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 97% L3 91% L10 98%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/9",
+    "use": "L1 97% L3 91% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "coffer-mimic",
+   "name": "Coffer Mimic",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/8",
+    "L10": "0/12",
+    "use": "L1 67% L3 62% L10 84%"
+   },
+   "after": {
+    "stats": "0/8",
+    "L10": "0/12",
+    "use": "L1 67% L3 62% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "dam-keeper-beaver",
+   "name": "Dam-Keeper Beaver",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "2/17",
+    "use": "L1 88% L3 82% L10 89%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/12",
+    "use": "L1 88% L3 82% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "moat-snapper",
+   "name": "Moat Snapper",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/13",
+    "L10": "5/17",
+    "use": "L1 100% L3 97% L10 100%!"
+   },
+   "after": {
+    "stats": "4/13",
+    "L10": "4/16",
+    "use": "L1 100% L3 97% L10 93%"
+   },
+   "raised": [
+    "pounce 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "cane-toad",
+   "name": "Cane Toad",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/15",
+    "L10": "2/19",
+    "use": "L1 97% L3 90% L10 96%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/12",
+    "use": "L1 97% L3 90% L10 99%"
+   },
+   "raised": [
+    "poison 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "oyster-bank",
+   "name": "Oyster Bank",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/13",
+    "L10": "0/16",
+    "use": "L1 81% L3 76% L10 75%"
+   },
+   "after": {
+    "stats": "0/13",
+    "L10": "0/16",
+    "use": "L1 81% L3 76% L10 75%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "musk-ox-matriarch",
+   "name": "Musk Ox Matriarch",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/17",
+    "L10": "3/22",
+    "use": "L1 105%! L3 101%! L10 99%"
+   },
+   "after": {
+    "stats": "4/14",
+    "L10": "5/16",
+    "use": "L1 105%! L3 101%! L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "termite-forager",
+   "name": "Termite Forager",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/6",
+    "use": "L1 105%! L3 97% L10 83%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/6",
+    "use": "L1 105%! L3 97% L10 85%"
+   },
+   "raised": [
+    "delivery 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "talus-pika",
+   "name": "Talus Pika",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/5",
+    "L10": "2/8",
+    "use": "L1 106%! L3 99% L10 118%!"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/8",
+    "use": "L1 97% L3 90% L10 118%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "bog-shrew",
+   "name": "Bog Shrew",
+   "map": 0,
+   "rarity": "common",
+   "owner": true,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/9",
+    "use": "L1 103%! L3 96% L10 98%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 103%! L3 96% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "mire-rat",
+   "name": "Mire Rat",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 98% L3 91% L10 91%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 98% L3 91% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "kelpborn-otter",
+   "name": "Kelpborn Otter",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/9",
+    "use": "L1 89% L3 83% L10 91%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 89% L3 83% L10 85%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "selkie-wavebinder",
+   "name": "Selkie Wavebinder",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/13",
+    "L10": "4/17",
+    "use": "L1 93% L3 87% L10 92%"
+   },
+   "after": {
+    "stats": "4/10",
+    "L10": "5/14",
+    "use": "L1 93% L3 87% L10 92%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "marmot-stonecutter",
+   "name": "Marmot Stonecutter",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/12",
+    "L10": "1/16",
+    "use": "L1 97% L3 90% L10 95%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/10",
+    "use": "L1 91% L3 85% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "carrion-crow",
+   "name": "Carrion Crow",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/4",
+    "L10": "2/8",
+    "use": "L1 89% L3 83% L10 91%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 96% L3 90% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hazel-coppice",
+   "name": "Hazel Coppice",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/14",
+    "L10": "0/18",
+    "use": "L1 94% L3 87% L10 93%"
+   },
+   "after": {
+    "stats": "0/14",
+    "L10": "0/18",
+    "use": "L1 94% L3 87% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "moonshell-snail",
+   "name": "Moonshell Snail",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/15",
+    "L10": "1/19",
+    "use": "L1 108%! L3 101%! L10 98%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "3/12",
+    "use": "L1 108%! L3 101%! L10 94%"
+   },
+   "raised": [
+    "magicArmor 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "sphagnum-vole",
+   "name": "Sphagnum Vole",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "3/15",
+    "use": "L1 93% L3 87% L10 94%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "4/12",
+    "use": "L1 93% L3 87% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "static-fennec",
+   "name": "Static Fennec",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/9",
+    "L10": "3/13",
+    "use": "L1 107%! L3 100% L10 95%"
+   },
+   "after": {
+    "stats": "3/9",
+    "L10": "3/12",
+    "use": "L1 107%! L3 100% L10 91%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "magpie-collector",
+   "name": "Magpie Collector",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/11",
+    "use": "L1 84% L3 78% L10 84%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "3/8",
+    "use": "L1 84% L3 78% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "mother-carrier",
+   "name": "Mother Carrier",
+   "map": 56,
+   "rarity": "heroic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "0/25",
+    "L10": "0/28",
+    "use": "L1 82% L3 76% L10 100%"
+   },
+   "after": {
+    "stats": "0/25",
+    "L10": "0/27",
+    "use": "L1 82% L3 76% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [
+    "fletcher"
+   ],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "bloodworm",
+   "name": "Bloodworm",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/9",
+    "use": "L1 105%! L3 98% L10 100%!"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/6",
+    "use": "L1 99% L3 93% L10 96%"
+   },
+   "raised": [
+    "poison 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "night-algae",
+   "name": "Dinoflagellates",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/3",
+    "L10": "1/5",
+    "use": "L1 115%! L3 107%! L10 104%!"
+   },
+   "after": {
+    "stats": "1/3",
+    "L10": "1/4",
+    "use": "L1 115%! L3 107%! L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "pistol-shrimp",
+   "name": "Pistol Shrimp",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/4",
+    "L10": "5/7",
+    "use": "L1 87% L3 81% L10 86%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/10",
+    "use": "L1 91% L3 85% L10 86%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "unicorn",
+   "name": "Unicorn",
+   "map": 0,
+   "rarity": "mythic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "7/21",
+    "L10": "9/26",
+    "use": "L1 91% L3 87% L10 88%"
+   },
+   "after": {
+    "stats": "7/21",
+    "L10": "9/26",
+    "use": "L1 91% L3 87% L10 88%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx",
+   "map": 0,
+   "rarity": "mythic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "9/33",
+    "L10": "9/38",
+    "use": "L1 120%! L3 112%! L10 100%"
+   },
+   "after": {
+    "stats": "9/33",
+    "L10": "9/36",
+    "use": "L1 120%! L3 112%! L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "griffin",
+   "name": "Griffin",
+   "map": 0,
+   "rarity": "mythic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "10/22",
+    "L10": "10/25",
+    "use": "L1 122%! L3 115%! L10 100%!"
+   },
+   "after": {
+    "stats": "9/25",
+    "L10": "9/28",
+    "use": "L1 122%! L3 115%! L10 100%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "nudibranch",
+   "name": "Nudibranch",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/9",
+    "L10": "5/12",
+    "use": "L1 103%! L3 96% L10 99%"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/15",
+    "use": "L1 103%! L3 96% L10 99%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "victoria-regia",
+   "name": "Victoria Regia",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/14",
+    "L10": "2/17",
+    "use": "L1 100%! L3 94% L10 99%"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "3/12",
+    "use": "L1 100%! L3 94% L10 94%"
+   },
+   "raised": [
+    "bulldoze 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "peat-smoke-shaman",
+   "name": "Peat-smoke Shaman",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/12",
+    "L10": "1/13",
+    "use": "L1 88% L3 82% L10 77%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/8",
+    "use": "L1 83% L3 77% L10 81%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "bog-lungfish",
+   "name": "Bog Lungfish",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/13",
+    "use": "L1 107%! L3 99% L10 102%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/10",
+    "use": "L1 100%! L3 94% L10 102%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "mossmother-newt",
+   "name": "Mossmother Newt",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/8",
+    "L10": "1/9",
+    "use": "L1 83% L3 77% L10 74%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/6",
+    "use": "L1 83% L3 77% L10 74%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "reed-dart-bittern",
+   "name": "Reed-dart Bittern",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 105%! L3 98% L10 97%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 105%! L3 98% L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "hoatzin",
+   "name": "Hoatzin",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/9",
+    "use": "L1 104%! L3 97% L10 100%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "2/8",
+    "use": "L1 104%! L3 97% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "smuggler-slingrat",
+   "name": "Smuggler Slingrat",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/5",
+    "L10": "1/9",
+    "use": "L1 91% L3 85% L10 90%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/6",
+    "use": "L1 86% L3 80% L10 90%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "snapgun-shrimp",
+   "name": "Snapgun Shrimp",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/7",
+    "L10": "1/10",
+    "use": "L1 94% L3 88% L10 92%"
+   },
+   "after": {
+    "stats": "1/4",
+    "L10": "2/7",
+    "use": "L1 76% L3 71% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "quill-flinger-porcupine",
+   "name": "Quill-flinger Porcupine",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/10",
+    "L10": "2/12",
+    "use": "L1 112%! L3 104%! L10 98%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 102%! L3 95% L10 98%"
+   },
+   "raised": [],
+   "notRaised": [
+    "thorns"
+   ],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "acorn-pelter-squirrel",
+   "name": "Acorn-pelter Squirrel",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/6",
+    "L10": "2/9",
+    "use": "L1 97% L3 91% L10 95%"
+   },
+   "after": {
+    "stats": "2/6",
+    "L10": "2/8",
+    "use": "L1 97% L3 91% L10 90%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "yeti-tracker",
+   "name": "Yeti Tracker",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/11",
+    "L10": "2/13",
+    "use": "L1 112%! L3 105%! L10 98%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "3/10",
+    "use": "L1 112%! L3 105%! L10 98%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "icefletch-fox",
+   "name": "Icefletch Fox",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/9",
+    "use": "L1 98% L3 91% L10 108%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "2/8",
+    "use": "L1 98% L3 91% L10 104%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "sand-flinger-antlion",
+   "name": "Sand-flinger Antlion",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/10",
+    "use": "L1 106%! L3 98% L10 108%!"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "2/8",
+    "use": "L1 106%! L3 98% L10 101%!"
+   },
+   "raised": [
+    "trap 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "stonecracker-vulture",
+   "name": "Stonecracker Vulture",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/9",
+    "L10": "2/12",
+    "use": "L1 116%! L3 108%! L10 114%!"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/8",
+    "use": "L1 110%! L3 103%! L10 110%!"
+   },
+   "raised": [
+    "pierce 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "adder",
+   "name": "Adder",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/7",
+    "L10": "2/9",
+    "use": "L1 99% L3 92% L10 98%"
+   },
+   "after": {
+    "stats": "2/7",
+    "L10": "2/8",
+    "use": "L1 99% L3 92% L10 94%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/14",
+    "L10": "3/18",
+    "use": "L1 127%! L3 118%! L10 109%!"
+   },
+   "after": {
+    "stats": "4/11",
+    "L10": "4/15",
+    "use": "L1 127%! L3 118%! L10 109%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "sea-bass",
+   "name": "Sea Bass",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/6",
+    "L10": "3/9",
+    "use": "L1 105%! L3 98% L10 100%"
+   },
+   "after": {
+    "stats": "2/8",
+    "L10": "3/9",
+    "use": "L1 100% L3 93% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "osprey-plunger",
+   "name": "Osprey Plunger",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/14",
+    "L10": "3/18",
+    "use": "L1 118%! L3 110%! L10 118%!"
+   },
+   "after": {
+    "stats": "3/11",
+    "L10": "4/15",
+    "use": "L1 118%! L3 110%! L10 118%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "mole-cricket-megaphone",
+   "name": "Mole Cricket Megaphone",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/21",
+    "L10": "1/27",
+    "use": "L1 109%! L3 102%! L10 103%!"
+   },
+   "after": {
+    "stats": "4/12",
+    "L10": "4/16",
+    "use": "L1 109%! L3 102%! L10 97%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "praying-mantis-striker",
+   "name": "Praying Mantis Striker",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/15",
+    "L10": "2/20",
+    "use": "L1 128%! L3 123%! L10 127%!"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/14",
+    "use": "L1 128%! L3 119%! L10 127%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "soft-shell-crab-newmoult",
+   "name": "Newly Moulted Crab",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/11",
+    "L10": "7/13",
+    "use": "L1 131%! L3 122%! L10 128%!"
+   },
+   "after": {
+    "stats": "4/14",
+    "L10": "6/16",
+    "use": "L1 131%! L3 122%! L10 128%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "sunfish",
+   "name": "Sunbasker Mola",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/13",
+    "L10": "3/21",
+    "use": "L1 77% L3 77% L10 87%"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "5/15",
+    "use": "L1 77% L3 77% L10 87%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "coelacanth",
+   "name": "Living-fossil Coelacanth",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/24",
+    "L10": "4/31",
+    "use": "L1 102%! L3 96% L10 102%!"
+   },
+   "after": {
+    "stats": "6/18",
+    "L10": "6/24",
+    "use": "L1 102%! L3 96% L10 100%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "saiga",
+   "name": "Steppe Saiga",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "1/8",
+    "L10": "1/11",
+    "use": "L1 77% L3 72% L10 84%"
+   },
+   "after": {
+    "stats": "2/5",
+    "L10": "2/8",
+    "use": "L1 77% L3 72% L10 84%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "red-panda",
+   "name": "Ringtail Red Panda",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/10",
+    "L10": "3/15",
+    "use": "L1 74% L3 69% L10 93%"
+   },
+   "after": {
+    "stats": "3/8",
+    "L10": "4/12",
+    "use": "L1 79% L3 74% L10 93%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "hooded-pitohui",
+   "name": "Hooded Pitohui",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/15",
+    "L10": "2/21",
+    "use": "L1 150%! L3 140%! L10 145%!"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/15",
+    "use": "L1 150%! L3 140%! L10 145%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "bullet-ant-sentry",
+   "name": "Bullet Ant Sentry",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/15",
+    "L10": "2/19",
+    "use": "L1 165%! L3 153%! L10 161%!"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "3/12",
+    "use": "L1 150%! L3 139%! L10 150%!"
+   },
+   "raised": [
+    "poison 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "name": "Inkcoat Jaguar",
+   "map": 0,
+   "rarity": "veryrare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/18",
+    "L10": "5/24",
+    "use": "L1 136%! L3 132%! L10 135%!"
+   },
+   "after": {
+    "stats": "5/15",
+    "L10": "6/21",
+    "use": "L1 136%! L3 132%! L10 135%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "spectral-tarsier",
+   "name": "Spectral Tarsier",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/13",
+    "L10": "4/16",
+    "use": "L1 175%! L3 164%! L10 169%!"
+   },
+   "after": {
+    "stats": "3/12",
+    "L10": "4/15",
+    "use": "L1 168%! L3 157%! L10 165%!"
+   },
+   "raised": [
+    "backstab 1 -> 1, L7 2"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "night-monkey-lookout",
+   "name": "Night Monkey Lookout",
+   "map": 0,
+   "rarity": "common",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "2/15",
+    "L10": "3/19",
+    "use": "L1 166%! L3 154%! L10 161%!"
+   },
+   "after": {
+    "stats": "3/10",
+    "L10": "4/14",
+    "use": "L1 150%! L3 139%! L10 150%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "nightgrazer-tapir",
+   "name": "Nightgrazer Tapir",
+   "map": 0,
+   "rarity": "uncommon",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/25",
+    "L10": "4/32",
+    "use": "L1 141%! L3 135%! L10 136%!"
+   },
+   "after": {
+    "stats": "5/19",
+    "L10": "6/26",
+    "use": "L1 141%! L3 135%! L10 136%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "goliath-birdeater",
+   "name": "Goliath Birdeater",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/15",
+    "L10": "3/20",
+    "use": "L1 136%! L3 133%! L10 132%!"
+   },
+   "after": {
+    "stats": "3/15",
+    "L10": "4/17",
+    "use": "L1 136%! L3 128%! L10 132%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "wall (Guardian / Taunt): up to 1 : 5",
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "gloomcanopy-harpy",
+   "name": "Gloomcanopy Harpy",
+   "map": 0,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "6/13",
+    "L10": "7/18",
+    "use": "L1 124%! L3 120%! L10 124%!"
+   },
+   "after": {
+    "stats": "5/16",
+    "L10": "6/21",
+    "use": "L1 124%! L3 120%! L10 124%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "the-bushmaster",
+   "name": "The Bushmaster",
+   "map": 0,
+   "rarity": "unique",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/20",
+    "L10": "5/26",
+    "use": "L1 122%! L3 122%! L10 122%!"
+   },
+   "after": {
+    "stats": "5/17",
+    "L10": "6/23",
+    "use": "L1 122%! L3 122%! L10 122%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "name": "Moonlit Assassin Bug",
+   "map": 0,
+   "rarity": "rare",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/17",
+    "L10": "3/23",
+    "use": "L1 133%! L3 134%! L10 131%!"
+   },
+   "after": {
+    "stats": "4/14",
+    "L10": "5/17",
+    "use": "L1 133%! L3 134%! L10 131%!"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": [
+    "over before SHAPE1 (out of play): reshaped at its own use, still over"
+   ]
+  },
+  {
+   "id": "rivergate-admiral",
+   "name": "Rivergate Admiral",
+   "map": 53,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/23",
+    "L10": "5/33",
+    "use": "L1 98% L3 94% L10 98%"
+   },
+   "after": {
+    "stats": "5/20",
+    "L10": "7/26",
+    "use": "L1 98% L3 91% L10 96%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "rivergate-consul",
+   "name": "Rivergate Consul",
+   "map": 56,
+   "rarity": "heroic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/27",
+    "L10": "5/38",
+    "use": "L1 95% L3 91% L10 95%"
+   },
+   "after": {
+    "stats": "6/21",
+    "L10": "8/27",
+    "use": "L1 95% L3 91% L10 95%"
+   },
+   "raised": [
+    "armor 2 -> 2, L4 3, L10 4"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "imperator-of-rivergate",
+   "name": "Imperator of Rivergate",
+   "map": 60,
+   "rarity": "unique",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "5/24",
+    "L10": "7/33",
+    "use": "L1 95% L3 91% L10 96%"
+   },
+   "after": {
+    "stats": "6/21",
+    "L10": "8/27",
+    "use": "L1 95% L3 91% L10 96%"
+   },
+   "raised": [
+    "inspiring 2 -> 2, L4 3, L10 4"
+   ],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "sunspire-high-cantor",
+   "name": "Sunspire High Cantor",
+   "map": 53,
+   "rarity": "epic",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "3/22",
+    "L10": "4/29",
+    "use": "L1 96% L3 92% L10 95%"
+   },
+   "after": {
+    "stats": "5/16",
+    "L10": "6/23",
+    "use": "L1 96% L3 92% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  },
+  {
+   "id": "sunfeather-matriarch",
+   "name": "Sunfeather Matriarch",
+   "map": 60,
+   "rarity": "unique",
+   "owner": false,
+   "from": 1,
+   "before": {
+    "stats": "4/21",
+    "L10": "5/30",
+    "use": "L1 95% L3 91% L10 95%"
+   },
+   "after": {
+    "stats": "5/18",
+    "L10": "7/24",
+    "use": "L1 95% L3 91% L10 95%"
+   },
+   "raised": [],
+   "notRaised": [],
+   "trimmed": [],
+   "shape": []
+  }
+ ]
+}
