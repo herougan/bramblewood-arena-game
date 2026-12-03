@@ -17098,7 +17098,7 @@
     "tags": [],
     "test": false,
     "uuid": "9b560dd8-d052-4dce-ae47-0c17c7b96742",
-    "wait": 0,
+    "wait": 1,
     "basic": true,
     "attack": 2,
     "flavor": "No banner, no faction \u2014 just a walking stick, a full pack, and a knack for showing up exactly when a new adventure needs a guide.",

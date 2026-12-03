@@ -4112,7 +4112,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-huge-codex": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.",
   "ui.coin1-coin": "Coin: this side strikes first this round, and its skills go first on a tie.",
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
-  "ui.sk-huge-one": "On this board it takes 1 slot."
+  "ui.sk-huge-one": "On this board it takes 1 slot.",
+  "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

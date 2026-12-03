@@ -33807,6 +33807,7 @@ function tutorialLeaderJoin(m){
     try{ SoundKit.leaderFanfare && SoundKit.leaderFanfare(); }catch(e){}
     setTimeout(()=>{ if(matchState !== m) return; const w = document.getElementById('leaderWidget'); if(!w) return;
       try{ markCoachSeen('leader'); }catch(e){}
+      if(m.mode === 'tutorial'){ maybeShowCoachTip(); return; } /* 2026-12-05 (TUT1205): the tutorial's own g-leader-summon step says it instead */
       showCoachTip({id:'leader-slot', text:TX('coach.your-leader-goes-here-you-always')}, w); }, 1500);
   };
 }
@@ -50218,6 +50219,12 @@ const GUIDED_STEPS = [
   {id:'g-deck', stage:1, fadeMs:5000, when:m=> m.round>=3 /* 2026-12-04 (TUT1204): was 4, but the scripted fight ends in round 3, so the tip never showed */ && Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('coach.your-deck-you-draw-1-card'), anchor:()=> document.getElementById('deckWidgetBottom')},
   // Leader and Wait (2026-10-13, user: "Playing the leader shows a tutorial about Wait that pauses the battle until OK. Point at
   // the wait timer until it ticks -1 on the next upkeep"): optional steps, they wait for your leader to land.
+  // 2026-12-05 (package TUT1205, decision TUT1204-2 a): part 2 asks you to summon your leader before the fight can go on (the lock keeps Pass and the rest shut);
+  // it waits for the round the leader can be paid for (the Traveller costs 0, so that is round 1) and ends when the leader stands on the field.
+  {id:'g-leader-summon', stage:2, action:true, noDim:true, allow:['.coach-tip', '#handStrip', '#leaderWidgetWrap', '#leaderWidget', '#rowMine', '#battlefieldEl', '#quitMatchBtn'],
+    when:m=>{ try{ return m.leaderUid == null && !!m.leaderDefId && m.engine.canPlay(m.players[myPidInMatch(m)], m.leaderDefId, null); }catch(e){ return false; } },
+    done:m=> m.leaderUid != null,
+    text:TX('coach.tut1205-summon-your-leader'), anchor:()=> document.getElementById('leaderWidget')},
   {id:'g-leader-wait', stage:2, block:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=> !!tutLeaderCard(m) && (tutLeaderCard(m).wait||0) > 0,
     text:TX('coach.your-leader-has-to-wait-it'), anchor:()=> tutLeaderWaitEl()},
   {id:'g-wait-tick', stage:2, action:true, optional:true, noDim:true /* UI12 (GG5) */, when:m=>{ const c = tutLeaderCard(m); if(!c) return false; if(m._leaderWait0 == null) m._leaderWait0 = c.wait||0; return true; },
