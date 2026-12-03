@@ -68,7 +68,9 @@ for(const code of CODES){
   const F = L.fight(f.m, f.n), inSk1 = f.no <= 20; // F: the fight as it stands (pool, caps, kept cards, size)
   // 2026-12-04 (ROAD53): a size move (--size) is judged on every rule but the size itself (ROADFIX8-1 a)
   const sizeMsg = p=> /^\d+ cards, not \d+$/.test(p), grown = (trial, curD)=> size(trial) !== size(curD);
-  const newBreaks = (trial, curD)=>{ const g = grown(trial, curD), probs = d=> F.problems(d).filter(p=> !(g && sizeMsg(p))), was = new Set(probs(curD)); if(probs(trial).some(p=> !was.has(p))) return true;
+  // 2026-12-04 (ROAD53): SKLEAD1 (owner 12-01 22:43): a move never leaves a skirmish's leader in its own deck at 1-2 copies (tests/lead)
+  const leadHeld = d=> (f.n.kind || 'skirmish') === 'skirmish' && Array.isArray(f.n.leaders) && f.n.leaders.some(id=> d[id] > 0 && d[id] < 3);
+  const newBreaks = (trial, curD)=>{ if(leadHeld(trial) && !leadHeld(curD)) return true; const g = grown(trial, curD), probs = d=> F.problems(d).filter(p=> !(g && sizeMsg(p))), was = new Set(probs(curD)); if(probs(trial).some(p=> !was.has(p))) return true;
     if(!inSk1) return false; if(!g) return !SK1.ok(f.m.id, f.n.key, trial, curD); const w2 = new Set(SK1.breaks(f.m.id, f.n.key, curD)); return SK1.breaks(f.m.id, f.n.key, trial).some(b=> !sizeMsg(b) && !w2.has(b)); };
   for(let step = 0; step < STEPS && !good(cur.win); step++){
     const easy = cur.win > want, d = node.deck, cands = [], seen = new Set();
