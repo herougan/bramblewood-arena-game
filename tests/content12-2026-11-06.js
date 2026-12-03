@@ -24,7 +24,8 @@ plan.rows.filter(r=> !EDITED.has(r.id) && !redesigned(r.id, '2026-11-07')).forEa
   ok(c && c.attack === r.now[0] && c.health === r.now[1], `fold: ${r.id} is ${r.now.join('/')} (file ${c && c.attack}/${c && c.health})`);
   const srt = o=> JSON.stringify(Object.keys(o || {}).sort().reduce((m, k)=> (m[k] = o[k], m), {})); // ENG35 (2026-11-07): a fused skill comes back flat, its parts after the other keys
   ok(c && srt(c.effects) === srt(r.effects), `fold: ${r.id} effects`); });
-ok(by['terrier-pup'].effects.guardian === true && by['terrier-pup'].health === 5, 'Terrier Pup 2/5 Guardian (owner 11-03)');
+// 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way): 2/5 -> 2/6 (use L1 85% -> 93%, docs/balance/buff1-2026-12-03.md)
+ok(by['terrier-pup'].effects.guardian === true && by['terrier-pup'].health === 6, 'Terrier Pup 2/6 Guardian (owner 11-03; BUFF1b +1 Health)');
 // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set both lines (Field Mouse: Plunder 1 {Lumber}; Driftwood Crab: Armor 1 + the On Attacked Lumber trigger)
 const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by[id].creatorNote || '');
 ok(by['field-mouse'].effects.pickpocket === 1 || sv1('field-mouse'), 'Field Mouse Pickpocket 1 (owner 11-05; or its SKILLVAR1 line)');

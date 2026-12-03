@@ -91,7 +91,8 @@ function why(c, r){ // the skill parts that weigh most at the level where it mis
 const RATIO = args.includes('--ratio'), RATIO_TOL = Math.log(1.5) + 1e-9;
 const lrat = (a, h, a0, h0)=> a0 > 0 && h0 > 0 && a > 0 && h > 0 ? Math.abs(Math.log((a / h) / (a0 / h0))) : 0;
 const OWNER_OK = new Set(args.includes('--owner-ok') ? args[args.indexOf('--owner-ok') + 1].split(',') : []);
-const SHAPE = args.includes('--shape'); // SHAPE1 (2026-12-03): the reshape pass at the end of this file; the BUDGET3 fit below runs without it
+const BUFF = args.includes('--buff'), FILL = args.includes('--fill'); // BUFF1 / LVLFILL1 (2026-12-03): the modes at the end of this file, on SHAPE1's helpers
+const SHAPE = args.includes('--shape') || BUFF || FILL; // SHAPE1 (2026-12-03): the reshape pass at the end of this file; the BUDGET3 fit below runs without it
 if(!SHAPE){
 const midOver = r=>{ const c = by[r.id]; for(let Lv = Math.max(1, r.from); Lv <= 10; Lv++) if(!ctx.T.budgetAt(c, Lv, r.from).ok) return true; return false; };
 const rows = L.measure(ctx, cards).filter(r=> r.scope === 'm0-50' && (!ONLY || r.id === ONLY)).filter(r=> r.status !== 'band' || (OWNER_OK.has(r.id) && midOver(r) && (r.status = 'over')));
@@ -219,14 +220,16 @@ function shapeMain(){
   function caps(k, A, H){ const sc = BB.capScores(k.archer ? 0 : A * k.hib, H, k.S, k.e, B, {m: k.m}); return {ok: sc.x1 <= k.N * (k.a1 || 1) + 1e-9 && sc.x2 <= k.N2 * (k.a2 || 1) + 1e-9, u: sc.x1 / k.N}; }
   function solve(d, from, tgt, allSteps){ const lvs = LVs(from), K = lvs.map((Lv, i)=> Object.assign(constsAt(d, Lv, from), tgt.allow ? tgt.allow[i] : {})), out = [];
     for(let i = 0; i < lvs.length; i++){ const Lv = lvs[i], k = K[i], prev = out[i - 1], uT = tgt.u[i], rT = tgt.r[i];
-      const later = (A, H)=> K.slice(i + 1).every(kk=> caps(kk, A, H).ok);
+      const later = (A, H)=> K.slice(i + 1).every((kk, j)=>{ const m = tgt.min && tgt.min[i + 1 + j]; return caps(kk, m ? Math.max(A, m.a) : A, m ? Math.max(H, m.h) : H).ok; }); // BUFF1: the lowest stats a later level can hold
       const tryAll = stepOk=>{ let best = null;
         const As = tgt.fixA ? [tgt.fixA[i]] : prev ? [prev.A, prev.A + 1, prev.A + 2, prev.A + 3] : Array.from({length: Math.max(1, Math.ceil(k.N / 3))}, (_, j)=> j + 1);
         As.forEach(A=>{ const h0 = prev ? prev.H : 1, h1 = prev ? prev.H + 14 : Math.ceil(k.N) + 2;
           for(let H = h0; H <= h1; H++){ if(prev && !stepOk && (A !== prev.A || H !== prev.H)) continue;
-            const c = caps(k, A, H); if(!c.ok || (bandLv(Lv, from) && c.u <= L.FLOOR + 0.004) || !later(A, H)) continue;
+            if(tgt.min && (A < tgt.min[i].a || H < tgt.min[i].h)) continue; // BUFF1: a buff never lowers a level's Attack or Health
+            if(tgt.hard && A > 0 && !tgt.fixA && (H / A < tgt.hard[i][0] - 1e-9 || H / A > tgt.hard[i][1] + 1e-9)) continue; // BUFF1: the shape, rough by a quarter at most
+            const c = caps(k, A, H); if(!c.ok || (bandLv(Lv, from) && c.u <= (tgt.floor || L.FLOOR) + 0.004) || !later(A, H)) continue; // tgt.floor: BUFF1's 86% at Levels 1 / 3 / 10
             const q = A > 0 && !tgt.fixA ? H / A : null, out_ = q == null ? 0 : Math.max(0, Math.log(q / tgt.hi), Math.log(tgt.lo / q)), dt = q == null ? 0 : Math.abs(Math.log(q / rT));
-            const sc = 6 * out_ + 0.4 * dt + 6 * Math.abs(c.u - uT) + (prev ? 0.02 * ((A - prev.A) + (H - prev.H)) : 0);
+            const sc = (tgt.shapeW != null ? tgt.shapeW : 6) * out_ + 0.4 * dt + 6 * Math.abs(c.u - uT) + (prev ? 0.02 * ((A - prev.A) + (H - prev.H)) : 0);
             if(!best || sc < best.sc - 1e-9) best = {A, H, sc, u: c.u}; } });
         return best; };
       const pick = (!prev || allSteps || tgt.steps.has(Lv)) ? tryAll(true) : (tryAll(false) || tryAll(true));
@@ -257,7 +260,7 @@ function shapeMain(){
     // skill raises, the core (dearest) first
     const lacking = [], raises = [];
     numericKeys(d).forEach(k=>{ const V = lineAt(d, k, from); if(!V.some(v=> v != null)) return; const kind = skillKind(k);
-      const W = newLine(V, from, lad); if(!W || JSON.stringify(W) === JSON.stringify(V)) return;
+      const W = capLine(newLine(V, from, lad), rangeOf(k)); if(!W || JSON.stringify(W) === JSON.stringify(V)) return; // BUFF1: inside the skill's numRange
       if(kind !== 'size'){ if(V.some(v=> v === 1)) lacking.push({k, kind}); return; }
       const price = T.cardS({[k]: V.find(v=> v != null)}, d).S; raises.push({k, V, W, price}); });
     raises.sort((a, b)=> b.price - a.price);
@@ -285,6 +288,8 @@ function shapeMain(){
     const dist = a=> ({p25: q(a, 0.25), median: q(a, 0.5), p75: q(a, 0.75), under2_5: a.filter(x=> x < 2.5).length, in2_5to4: a.filter(x=> x >= 2.5 && x <= 4).length, over4: a.filter(x=> x > 4).length});
     return {cards: rows.length, attack0: a0, ratioL1: dist(r1), ratioL10: dist(r10), params: {printed: num, at1: one, pctAt1: Math.round(1000 * one / Math.max(1, num)) / 10, allLevels: numAll, allLevelsAt1: oneAll, pctAllLevelsAt1: Math.round(1000 * oneAll / Math.max(1, numAll)) / 10},
       skillShare: {skilled: sh1.length, L1median: q(sh1, 0.5), L1p75: q(sh1, 0.75), L10median: q(sh10, 0.5), L10p25: q(sh10, 0.25), L10p75: q(sh10, 0.75)}, band: st}; }
+  // BUFF1 / LVLFILL1 (2026-12-03): the modes at the end of this file, on the helpers above
+  if(BUFF || FILL) return (BUFF ? buffMain : fillMain)({SH1, skillKind, ladder, fxAt, LVs, bandLv, readAt, numericKeys, lineAt, newLine, writeLine, constsAt, caps, solve, withStats, okFor, counts});
   const inScope = r=> IDS ? IDS.has(r.id) && ['m0-50', 'unplaced', 'm51+'].includes(r.scope) : REST ? (r.scope === 'unplaced' || r.scope === 'm51+') : r.scope === 'm0-50';
   const rows0 = L.measure(ctx, cards).filter(r=> inScope(r) && (!ONLY || r.id === ONLY));
   const before = counts(cards, rows0);
@@ -324,4 +329,235 @@ function shapeMain(){
     console.log('-> ' + path.relative(L.ROOT, OUT)); }
 }
 const fmtLine = (V, from)=>{ const o = []; V.forEach((v, i)=>{ if(v != null && (!o.length || v !== V[i - 1])) o.push((o.length ? 'L' + (from + i) + ' ' : '') + v); }); return o.join(', '); };
+
+// ===== BUFF1 =====
+// 2026-12-03 (package BUFF1, owner 12-03 15:18: "Card balancing - buff up those weak cards. Amorhinga shouldnt be pierce 12! No use! Pierce is
+// log budget - like 3, 5, 6..."):
+//   node tools/budget3/fit_2026_12_03.js --buff [--dry] [--card <id>]   fix list docs/balance/buff1/fixes-2026-12-03.json (apply_2026_12_03.js)
+// 1. Ranges: canonical/skill-costs.json numRange {key: {min, max, why}}, a skill's sensible printed and level-line numbers. A line outside its
+//    range is re-drawn: over the max, its start stays (brought inside the range) and it ends at the max, its steps at the levels they were
+//    (+1 each; with less room than steps the last ones stay, with more the extra goes to the biggest old steps); under the min, it shifts up
+//    to start at the min (capped at the max). Every measured
+//    creature, in play or not. A card re-drawn only for its range keeps its stats when its use moves under 3 points at every level; else its
+//    stats are solved at its old use (SHAPE1's solve), so the freed budget goes to Attack / Health in its shape.
+// 2. Buff: every Maps 0-50 creature in play under BUFF.LOW (85%) of N at Level 1, 3 or 10 (Level 0 for base-0 cards). Skill numbers first
+//    (SHAPE1's ladder for its map, inside their range, skills under 45% of N at Levels 1 and 10), then Attack / Health by SHAPE1's solve at
+//    each level's max(its use, BUFF.TGT 92%), at least BUFF.FLOOR (86%) at Levels 1 / 3 / 10, in its shape (1 : 2.5-4, walls 1 : 5, glass
+//    1 : 1.8, never a quarter past those ends; 0-Attack, Archer and Hibernate Attack kept), no level's Attack or Health below its old value.
+//    A card no stat line lifts to 86% takes the one with the highest lowest use (partial). A buff that makes two in-play cards' printed lines
+//    the same (CONTENT11-1) hands the earlier-map card's new printed Health point to a Level 4 step.
+//    Skills, their levels of learning, rarity, cost and Wait stay. Not moved, flagged with why: the owner's cards (config refit.ownerCards;
+//    Bee Drone is one), cards an owner live edit still holds, a Maps 0-50 card over a cap before.
+const NUMR = (ctx.table && ctx.table.numRange) || {}, BUFF_ = {LOW: 0.85, TGT: 0.92, FLOOR: 0.86, MOVE: 0.03};
+function rangeOf(k){ const r = NUMR[k]; return r && typeof r === 'object' && typeof r.min === 'number' && typeof r.max === 'number' ? r : null; }
+function capLine(W, r){ return W && r ? W.map(v=> v == null ? v : Math.min(r.max, v)) : W; } // a raised line kept under its max
+const numLike = v=> v === true || typeof v === 'number' || (v && typeof v === 'object' && !Array.isArray(v) && typeof v.v === 'number');
+const line1 = (H, d, k, from)=> H.LVs(from).map(Lv=>{ const v = H.fxAt(d, Lv, from)[k]; return v === true ? 1 : typeof v === 'number' ? v : null; }); // true reads 1
+function redraw(V, r){ const idx = V.findIndex(v=> v != null); if(idx < 0) return null; const vals = V.filter(v=> v != null);
+  if(vals.every(v=> v >= r.min && v <= r.max)) return null;
+  if(vals.some(v=> v > r.max)){ const s = Math.min(r.max, Math.max(V[idx], r.min)), room = r.max - s, jumps = [];
+    for(let i = idx + 1; i < V.length; i++) if(V[i] != null && V[i - 1] != null && V[i] > V[i - 1]) jumps.push({i, size: V[i] - V[i - 1], add: 0});
+    if(room < jumps.length) jumps.slice(jumps.length - room).forEach(j=>{ j.add = 1; }); // the last steps stay, +1 each
+    else { jumps.forEach(j=>{ j.add = 1; }); for(let left = room - jumps.length; left > 0; left--) jumps.slice().sort((a, b)=> b.size / (b.add + 1) - a.size / (a.add + 1))[0].add++; } // the rest by size
+    let v = s; return V.map((x, i)=>{ if(x == null) return null; const j = jumps.find(y=> y.i === i); if(j) v += j.add; return v; }); }
+  const sh = r.min - Math.min(...vals); return V.map(v=> v == null ? null : Math.min(r.max, v + sh)); }
+// write a line (true read as 1) back: its learn entries in effects / levelSkills (true kept for 1, a {v} family keeps its parameters), its
+// steps as levelBonus skills at each change (a step stored as a family object keeps its other parameters)
+function writeLine1(H, d, k, W, from){ const idx = W.findIndex(v=> v != null), lb = d.levelBonus = d.levelBonus || {}, objAt = {}, XP = ctx.BB.XP;
+  // the stored key that reads as k (k itself, or a family root whose parameters make it k: daunt {v, lasts: 'lasting'} reads weaken)
+  const keyIn = o=> o && Object.keys(o).find(sk=> numLike(o[sk]) && k in (XP({[sk]: o[sk]}) || {}));
+  let last = null; // a family object keeps its other parameters at every step
+  const set = (o, v)=>{ const sk = keyIn(o); if(!sk) return; const cur = o[sk];
+    if(cur && typeof cur === 'object'){ if(!last) last = {sk, obj: cur}; o[sk] = Object.assign({}, cur, {v}); } else o[sk] = v === 1 && cur === true ? true : v; };
+  if(d.effects) set(d.effects, W[idx]);
+  Object.keys(d.levelSkills || {}).forEach(Lv=>{ const o = d.levelSkills[Lv], v = W[Math.max(0, +Lv - from)]; if(o && v != null) set(o, v); });
+  Object.keys(lb).forEach(Lv=>{ const o = lb[Lv], s = o && o.skills, sk = keyIn(s); if(sk){ if(s[sk] && typeof s[sk] === 'object') objAt[Lv] = {sk, obj: s[sk]}; delete s[sk]; if(!Object.keys(s).length) delete o.skills; if(!Object.keys(o).length) delete lb[Lv]; } });
+  for(let i = idx + 1; i < W.length; i++){ const Lv = String(from + i); if(objAt[Lv]) last = objAt[Lv];
+    if(W[i] != null && W[i] !== W[i - 1]){ const o = lb[Lv] = lb[Lv] || {}; o.skills = Object.assign(o.skills || {}, last ? {[last.sk]: Object.assign({}, last.obj, {v: W[i]})} : {[k]: W[i]}); } }
+  const sorted = {}; Object.keys(lb).sort((a, b)=> a - b).forEach(Lv=>{ sorted[Lv] = lb[Lv]; }); d.levelBonus = sorted;
+  return JSON.stringify(line1(H, d, k, from)) === JSON.stringify(W); }
+const rangedKeys = (H, c, from)=>{ const ks = new Set(); H.LVs(from).forEach(Lv=> Object.entries(H.fxAt(c, Lv, from)).forEach(([k, v])=>{ if((v === true || typeof v === 'number') && rangeOf(k)) ks.add(k); })); return [...ks]; };
+const stepLevels = c=> new Set(Object.keys(c.levelBonus || {}).filter(Lv=> c.levelBonus[Lv] && (c.levelBonus[Lv].attack || c.levelBonus[Lv].health)).map(Number));
+function buffMain(H){
+  // BUFF1b (2026-12-03, BUFF1-1 a): --owner-ok id,id fits those owner cards too; --tag T writes fixes-T-2026-12-03.json with pkg T
+  const TAGB = args.includes('--tag') ? args[args.indexOf('--tag') + 1] : null, OUT = path.join(L.ROOT, 'docs', 'balance', 'buff1', 'fixes' + (TAGB ? '-' + TAGB : '') + '-2026-12-03.json'), BB = ctx.BB, SH1 = H.SH1;
+  const scopes = ['m0-50', 'unplaced', 'm51+'], all = L.measure(ctx, cards).filter(r=> scopes.includes(r.scope) && (!ONLY || r.id === ONLY));
+  const lowAt = r=> r.rows.filter(x=> x.u1 < BUFF_.LOW).map(x=> x.L === 'start' ? 0 : x.L), minBand = (d, from)=> Math.min(...check(d, from).rows.map(x=> x.u1));
+  const useRows = (d, from)=> H.LVs(from).map(Lv=> H.readAt(d, Lv, from));
+  const fixes = [], flags = [], table = [];
+  all.forEach(r=>{ const c = by[r.id], from = r.from, weak = r.scope === 'm0-50' && lowAt(r).length > 0;
+    const lines = rangedKeys(H, c, from).map(k=>{ const rg = rangeOf(k), V = line1(H, c, k, from), W = redraw(V, rg); return W ? {k, V, W, rg} : null; }).filter(Boolean);
+    if(!lines.length && !weak) return;
+    const lineStr = x=> x.k + ' ' + fmtLine(x.V, from) + ' -> ' + fmtLine(x.W, from) + ' (range ' + x.rg.min + '-' + x.rg.max + ')';
+    const ose = ownerStatEdit(c), base = {id: c.id, map: r.map, scope: r.scope, weak: weak ? 'L' + lowAt(r).join('/') : null, ranges: lines.map(lineStr)};
+    if((ctx.OWNER.has(c.id) || ose) && !OWNER_OK.has(c.id)){ flags.push(Object.assign(base, {kind: 'owner', why: (ose ? 'owner live edit holds its stats (' + JSON.stringify(ose) + ')' : 'owner card (config refit.ownerCards)') + ': ' + why(c, r)})); return; }
+    if(r.status === 'over' && r.scope === 'm0-50'){ flags.push(Object.assign(base, {kind: 'over', why: 'over a cap before: ' + why(c, Object.assign({}, r, {rows: r.rows.filter(x=> !x.ok)}))})); return; }
+    const d = clone(c), bad = lines.filter(x=> !writeLine1(H, d, x.k, x.W, from)).map(x=> x.k);
+    if(bad.length){ flags.push(Object.assign(base, {kind: 'form', why: 'its line could not be written back: ' + bad.join(', ')})); return; }
+    const relaxOver = r.status === 'over', old = useRows(c, from);
+    let res = null, mode = null, raisedUsed = [];
+    // a range-only card keeps its stats when its use moves little and it stays in band; a card over a cap before (out of play) keeps them
+    // (BUDGET3 left those for when they are placed; a cut line's freed budget pays off what it was over)
+    if(!weak){ const now = useRows(d, from), small = now.every((x, i)=> Math.abs(x.u1 - old[i].u1) < BUFF_.MOVE);
+      if((small && check(d, from).ok) || relaxOver){ res = d; mode = 'range'; } }
+    if(!res){
+      const e10 = BB.XP(H.fxAt(d, 10, from)) || {}, wall = !!(e10.guardian || e10.taunt), glass = !!e10.fragile, notes = [];
+      const tgt = {lo: glass ? SH1.GLASS_LO : SH1.LO, hi: wall ? SH1.WALL_HI : SH1.HI, steps: stepLevels(c), u: [], r: []};
+      H.LVs(from).forEach((Lv, i)=>{ const s = statsAt(c, Lv, from), q = s.a > 0 ? s.h / s.a : null, u0 = Math.min(SH1.USE_HI, Math.max(SH1.USE_LO, old[i].u1));
+        tgt.u.push(weak ? Math.max(BUFF_.TGT, u0) : relaxOver ? Math.min(SH1.USE_HI, old[i].u1) : u0); tgt.r.push(q == null ? 3.25 : Math.min(tgt.hi, Math.max(tgt.lo, q))); });
+      if(relaxOver) tgt.allow = old.map(x=> ({a1: Math.max(1, x.x1 / x.N + 1e-6), a2: Math.max(1, x.x2 / x.N2 + 1e-6)}));
+      // the shape is rough, not loose: each level's Health per Attack stays within a quarter of the shape's ends (1 : 2-5; walls to 1 : 6.25,
+      // glass to 1 : 1.44), or within its own old ratio when that already sits outside (a 1/4 may go 1/5 or 2/4, not 1/6)
+      tgt.hard = H.LVs(from).map(Lv=>{ const s = statsAt(c, Lv, from), q = s.a > 0 ? s.h / s.a : null; return [Math.min(tgt.lo / 1.25, q || 99), Math.max(tgt.hi * 1.25, q || 0)]; });
+      const ex = BB.XP(c.effects || {}) || {}; if(!(c.attack > 0) || ex.archer || ex.hibernate) tgt.fixA = H.LVs(from).map(Lv=> statsAt(c, Lv, from).a);
+      // skill numbers first (weak cards): SHAPE1's ladder for the card's map, inside the range, the dearest first, skills under SHARE_CAP of N
+      const raises = []; if(weak){ const lad = H.ladder(r.map, c.rarity);
+        H.numericKeys(d).forEach(k=>{ const V = H.lineAt(d, k, from); if(!V.some(v=> v != null) || H.skillKind(k) !== 'size') return;
+          const W = capLine(H.newLine(V, from, lad), rangeOf(k)); if(!W || JSON.stringify(W) === JSON.stringify(V)) return;
+          raises.push({k, V, W, price: ctx.T.cardS({[k]: V.find(v=> v != null)}, d).S}); });
+        raises.sort((a, b)=> b.price - a.price); }
+      const share = (x, Lv)=>{ const rd = H.readAt(x, Lv, from); return rd.S / rd.N; };
+      const build = rs=>{ const x = clone(d); for(const ra of rs){ if(!H.writeLine(x, ra.k, ra.W, from)) return null; } return x; };
+      let use = raises.slice();
+      while(use.length){ const x = build(use); if(x && [from === 0 ? 0 : 1, 10].every(Lv=> share(x, Lv) <= Math.max(SH1.SHARE_CAP, share(d, Lv) + 1e-6))) break; use.pop(); }
+      const grows = (y, rs)=>{ if(!rs.length) return true; const p = (a, h)=> 3 * a + h, o1 = statsAt(c, from, from), o10 = statsAt(c, 10, from), n10 = statsAt(y, 10, from);
+        return !(p(o10.a, o10.h) > p(o1.a, o1.h)) || p(n10.a, n10.h) > p(y.attack, y.health); };
+      // the step levels kept, else steps anywhere; a partial lift takes the one with the higher lowest use at Levels 1 / 3 / 10
+      // the shape weighs as in SHAPE1 (6) for a full lift; for a partial lift the use counts more (1.5), inside the ends above
+      const fits = (x, floor, rs)=>{ const t = Object.assign({}, tgt, {floor, shapeW: floor ? 6 : 1.5}); let best = null;
+        for(const all_ of [false, true]){ const st = H.solve(x, from, t, all_); if(!st) continue; const y = H.withStats(x, from, st);
+          if(!(H.okFor(y, from, tgt.allow) && grows(y, rs))) continue; const m = minBand(y, from); if(floor){ if(m >= BUFF_.LOW) return y; continue; }
+          if(!best || m > best.m + 1e-9) best = {y, m}; }
+        return best && best.y; };
+      // no level's Attack or Health goes down (tgt.min), unless no stat line fits that way (a re-drawn line that costs more)
+      const minSt = relaxOver ? null : H.LVs(from).map(Lv=> statsAt(c, Lv, from));
+      for(const [floor, mn] of weak ? [[BUFF_.FLOOR, minSt], [null, minSt], [null, null]] : [[null, minSt], [null, null]]){ let u = use.slice(); tgt.min = mn;
+        for(;;){ const x = build(u); const y = x && fits(x, floor, u); if(y){ res = y; raisedUsed = u; mode = weak ? (floor ? 'buff' : 'partial') : 'range+stats'; if(!mn && minSt) mode += ' (a stat down)'; break; } if(!u.length) break; u.pop(); }
+        if(res) break; }
+      // a range re-fit that lifts no level's stats keeps the card's own table (no churn)
+      if(res && !weak && check(d, from).ok && H.LVs(from).every(Lv=>{ const a = statsAt(res, Lv, from), b = statsAt(c, Lv, from); return 3 * a.a + a.h <= 3 * b.a + b.h; })){ res = d; mode = 'range'; raisedUsed = []; }
+      if(!res){ flags.push(Object.assign(base, {kind: 'nofit', why: 'no stat line fits' + (lines.length ? ' after its range' : '') + ': ' + why(c, r)})); return; }
+      if(mode === 'partial' && !lines.length && !raisedUsed.length && minBand(res, from) <= Math.min(...r.rows.map(x=> x.u1)) + 1e-9) return; // BUFF1b: a partial lift that lifts nothing (a table shuffle) is no change
+    }
+    const keys = ['attack', 'health', 'effects', 'levelSkills', 'levelBonus'], fromF = {}, toF = {};
+    keys.forEach(k=>{ const a = c[k] === undefined ? null : c[k], b0 = res[k] === undefined ? null : res[k], empty = v=> v && typeof v === 'object' && !Object.keys(v).length, b = empty(b0) && a == null ? null : b0;
+      if(JSON.stringify(a) !== JSON.stringify(b)){ fromF[k] = a; toF[k] = b; } });
+    if(!Object.keys(toF).length) return;
+    const s10a = statsAt(c, 10, from), s10b = statsAt(res, 10, from), ua = fmtRows(check(c, from).rows), ub = fmtRows(check(res, from).rows);
+    const row = {id: c.id, name: c.name, map: r.map, scope: r.scope, rarity: c.rarity, from, mode, weak: base.weak,
+      before: {stats: c.attack + '/' + c.health, L10: s10a.a + '/' + s10a.h, use: ua}, after: {stats: res.attack + '/' + res.health, L10: s10b.a + '/' + s10b.h, use: ub},
+      ranges: base.ranges, raised: raisedUsed.map(ra=> ra.k + ' ' + fmtLine(ra.V, from) + ' -> ' + fmtLine(ra.W, from))};
+    table.push(row);
+    const note = `${row.before.stats} -> ${row.after.stats} (Level 10 ${row.before.L10} -> ${row.after.L10})` + (row.ranges.length ? '; ' + row.ranges.join('; ') : '') + (row.raised.length ? '; raised ' + row.raised.join('; ') : '') + `; use ${ua} -> ${ub}` + (mode === 'partial' ? ' (as far as its caps allow)' : '') + '.';
+    fixes.push({id: c.id, pkg: TAGB || 'BUFF1', map: r.map, from: fromF, to: toF, before: ua, after: ub, note}); });
+  // CONTENT11-1 (tests/content12-2026-11-06.js 2): no two in-play non-starter cards share a whole printed line. A twin BUFF1 made: the card on
+  // the earlier map gives its new printed Health point back to a Level 4 step (its Level 4-10 unchanged, never under its old stats), else flagged.
+  const LMP = require(path.join(L.ROOT, 'tools', 'lib_map_pools.js')), srt = v=> Array.isArray(v) ? v.map(srt) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k=> [k, srt(v[k])])) : v;
+  const live = c=> !(c.token || c.test || c.pool || c.field || c.hidden || c.rarity === 'starter' || c.basic || c.attack == null || c.id === 'house-cat') && LMP.budgetHold(c.id) !== 'unplaced';
+  const lineKey = c=>{ const e = Object.assign({}, c.effects || {}); delete e.resist; return JSON.stringify([c.cost || 0, c.stoneCost || 0, c.metalCost || 0, c.wait || 0, c.attack, c.health, srt(e), srt(c.levelSkills || {})]); };
+  const withFix = (c, f)=>{ const d = clone(c); Object.keys(f.to).forEach(k=>{ if(f.to[k] === null) delete d[k]; else d[k] = f.to[k]; }); return d; };
+  { const now = cards.map(c=>{ const f = fixes.find(x=> x.id === c.id); return f ? withFix(c, f) : c; }), groups = {}, mapOf = id=> ctx.LB.CARD_DEFS_BASELINE[id] ? ctx.G.cardObtainMap(ctx.LB.CARD_DEFS_BASELINE[id]) : 99;
+    now.filter(live).forEach(c=>{ (groups[lineKey(c)] = groups[lineKey(c)] || []).push(c.id); });
+    Object.values(groups).filter(g=> g.length > 1 && g.some(id=> fixes.some(f=> f.id === id))).forEach(g=>{ g.sort((a, b)=> mapOf(a) - mapOf(b)).slice(0, -1).forEach(id=>{
+      const f = fixes.find(x=> x.id === id), c = by[id]; if(!f){ flags.push({id, kind: 'twin', ranges: [], why: 'shares its whole line with ' + g.join(', ')}); return; }
+      const from = ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[id] || c), d = withFix(c, f), at = String(Math.max(4, from + 1)); d.health -= 1;
+      const lb = d.levelBonus = clone(d.levelBonus || {}), o = lb[at] = lb[at] || {}; o.health = (o.health || 0) + 1; const sorted = {}; Object.keys(lb).sort((a, b)=> a - b).forEach(Lv=>{ sorted[Lv] = lb[Lv]; }); d.levelBonus = sorted;
+      const notDown = H.LVs(from).every(Lv=>{ const a = statsAt(d, Lv, from), b = statsAt(c, Lv, from); return a.a >= b.a && a.h >= b.h; }), free = !now.some(x=> x.id !== id && live(x) && lineKey(x) === lineKey(d));
+      if(!(d.health >= 1 && check(d, from).ok && notDown && free)){ flags.push({id, kind: 'twin', ranges: [], why: 'BUFF1 made its whole line the same as ' + g.filter(x=> x !== id).join(', ') + '; no Level 4 hand-back fits'}); return; }
+      ['attack', 'health', 'levelBonus'].forEach(k=>{ const a = c[k] === undefined ? null : c[k]; if(JSON.stringify(a) !== JSON.stringify(d[k])){ f.from[k] = a; f.to[k] = d[k]; } else { delete f.from[k]; delete f.to[k]; } });
+      if(!Object.keys(f.to).length){ fixes.splice(fixes.indexOf(f), 1); table.splice(table.findIndex(t=> t.id === id), 1); return; } // a re-run: already its untwinned self
+      const row = table.find(t=> t.id === id), ub = fmtRows(check(d, from).rows); row.after.stats = d.attack + '/' + d.health; row.after.use = ub; row.twin = 'not the same line as ' + g.filter(x=> x !== id).join(', ') + ': printed Health -1, given back at Level ' + at; if(minBand(d, from) < BUFF_.LOW) row.mode = 'partial';
+      f.after = ub; f.note = f.note.replace(/ -> \d+\/\d+ \(Level 10/, ' -> ' + row.after.stats + ' (Level 10').replace(/ -> L[^.]*\.$/, ' -> ' + ub + ' (' + row.twin + ').'); }); }); }
+  // counts: Maps 0-50 creatures in play under 85% at Levels 1 / 3 / 10 (Level 0), before and after
+  const fixed = cards.map(c=>{ const f = fixes.find(x=> x.id === c.id); if(!f) return c; const d = clone(c); Object.keys(f.to).forEach(k=>{ if(f.to[k] === null) delete d[k]; else d[k] = f.to[k]; }); return d; });
+  const tally = list=>{ const rs = L.measure(ctx, list).filter(r=> r.scope === 'm0-50'), w = rs.filter(r=> lowAt(r).length), at = {}; w.forEach(r=> lowAt(r).forEach(Lv=>{ at[Lv] = (at[Lv] || 0) + 1; }));
+    const st = {band: 0, over: 0, under: 0}; rs.forEach(r=>{ st[r.status]++; });
+    const out = rs.filter(r=> rangedKeys(H, list.find(c=> c.id === r.id), r.from).some(k=>{ const rg = rangeOf(k); return line1(H, list.find(c=> c.id === r.id), k, r.from).some(v=> v != null && (v < rg.min || v > rg.max)); })).length;
+    return {creatures: rs.length, under85: w.length, under85At: at, underFloor: rs.filter(r=> r.rows.some(x=> x.ok && !x.band)).length, band: st, outOfRange: out}; };
+  const before = ONLY ? null : tally(cards), after = ONLY ? null : tally(fixed);
+  const byMode = {}; table.forEach(t=>{ byMode[t.mode] = (byMode[t.mode] || 0) + 1; }); const byFlag = {}; flags.forEach(f=>{ byFlag[f.kind] = (byFlag[f.kind] || 0) + 1; });
+  console.log(`BUFF1: ${fixes.length} cards changed ${JSON.stringify(byMode)}; flagged ${flags.length} ${JSON.stringify(byFlag)}`);
+  if(before){ console.log('  before', JSON.stringify(before)); console.log('  after ', JSON.stringify(after)); }
+  if(ONLY) table.forEach(t=> console.log(JSON.stringify(t, null, 1))); flags.forEach(f=> console.log(`  FLAG ${f.id} (${f.kind}${f.weak ? ', weak ' + f.weak : ''}${f.ranges.length ? ', ' + f.ranges.join('; ') : ''}): ${f.why}`));
+  if(!DRY && !ONLY){ fs.mkdirSync(path.dirname(OUT), {recursive: true});
+    const ranges = Object.fromEntries(Object.entries(NUMR).filter(([k])=> k !== '_about'));
+    fs.writeFileSync(OUT, JSON.stringify({_about: 'BUFF1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --buff; apply with tools/budget3/apply_2026_12_03.js <this file>', counts: {before, after}, ranges, flags, cards: fixes}, null, 1) + '\n');
+    fs.writeFileSync(OUT.replace('fixes', 'cards'), JSON.stringify({_about: 'BUFF1 per-card before / after (stats, Level 10 stats, use of N at Levels 1 / 3 / 10, lines re-drawn into their range, skill lines raised)', cards: table}, null, 1) + '\n');
+    console.log('-> ' + path.relative(L.ROOT, OUT)); }
+}
+
+// ===== LVLFILL1 =====
+// 2026-12-03 (package BUFF1 / LVLFILL1, owner 12-03 15:18: "Ill define lvl 1 and 10 when designing, you fill the gaps"): --fill writes Levels 2-9
+// of a card from its Level 1 and Level 10 forms.
+//   node tools/budget3/fit_2026_12_03.js --fill <id>[,<id>] [--l10 '{"attack":3,"health":12,"effects":{...}}'] [--dry] [--tag T]
+//   Level 1: the card as printed (its Level 0-1 skills; a base-0 card's Level 1 row kept). Level 10: --l10 (one card; effects = every skill it
+//   has at Level 10, its values absolute), else the card's own Level 10 form (a re-fill keeps both ends). Writes docs/balance/buff1/fill[-T]-2026-12-03.json
+//   (a fix list for apply_2026_12_03.js); --dry prints the table only.
+//   Skills: one Level 1 lacks is learnt early, the cheapest first, at Levels 2, 3, 5 (then 6, 8), each at the first of its slots where that level
+//   stays inside both caps (Hatchling and Regeneration at Level 1, the rule). A new number starts at half its Level 10 value (rounded up, at
+//   least its range's min); a number that grows steps +1 at Levels 4 / 7 / 10 after it is learnt (more than 3 steps: spread evenly).
+//   Stats: each level the stat pair nearest the curve that grows with N(L) from Level 1 to Level 10 (3 points an Attack), inside both caps at
+//   N(L), never down, never past Level 10's.
+function fillMain(H){
+  const ids = (args[args.indexOf('--fill') + 1] || '').split(',').filter(Boolean), L10J = args.includes('--l10') ? JSON.parse(args[args.indexOf('--l10') + 1]) : null;
+  const TAGF = args.includes('--tag') ? args[args.indexOf('--tag') + 1] : null, OUT = path.join(L.ROOT, 'docs', 'balance', 'buff1', 'fill' + (TAGF ? '-' + TAGF : '') + '-2026-12-03.json');
+  if(!ids.length || (L10J && ids.length > 1)) throw new Error('usage: --fill <id>[,<id>] [--l10 <json> (one card)]');
+  const BB = ctx.BB, fixes = [], tables = [], MIL = [4, 7, 10];
+  const val = v=> v === true ? 1 : typeof v === 'number' ? v : null;
+  ids.forEach(id=>{ const c = by[id]; if(!c) throw new Error('no card ' + id);
+    const from = ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[c.id] || c), lo = Math.max(1, from), warn = [];
+    const s1 = statsAt(c, lo, from), e1 = BB.XP(H.fxAt(c, lo, from)) || {};
+    const s10 = L10J ? {a: L10J.attack, h: L10J.health} : statsAt(c, 10, from), e10 = L10J ? BB.XP(Object.assign({}, e1, L10J.effects || {})) || {} : BB.XP(H.fxAt(c, 10, from)) || {};
+    if(s10.a < s1.a || s10.h < s1.h) throw new Error(id + ': Level 10 stats under Level 1');
+    Object.keys(e1).forEach(k=>{ if(!(k in e10)) warn.push(k + ' is at Level 1 but not at Level 10: kept'); });
+    // the skill plan: learnt keys (cheapest first) and numeric lines
+    const learnt = Object.keys(e10).filter(k=> !(k in e1) && e10[k] != null && e10[k] !== false).sort((a, b)=> ctx.T.cardS({[a]: e10[a]}, c).S - ctx.T.cardS({[b]: e10[b]}, c).S);
+    const grow = Object.keys(e10).filter(k=> k in e1 && val(e1[k]) != null && val(e10[k]) != null && val(e10[k]) > val(e1[k]));
+    Object.keys(e10).forEach(k=>{ const rg = rangeOf(k), v = val(e10[k]); if(rg && v != null && (v < rg.min || v > rg.max)) warn.push(k + ' ' + v + ' at Level 10 is outside its range ' + rg.min + '-' + rg.max); });
+    const stepsFor = (v0, v1, learn)=>{ const need = v1 - v0, out = {}; if(need <= 0) return out; const av = MIL.filter(Lv=> Lv > learn);
+      if(need <= av.length){ const pick = need === 1 ? [av.includes(7) ? 7 : av[av.length - 1]] : need === 2 ? [av[0], av[av.length - 1]] : av.slice(0, need); pick.forEach((Lv, i)=>{ out[Lv] = v0 + i + 1; }); }
+      else for(let i = 1; i <= need; i++){ const Lv = Math.round(learn + (10 - learn) * i / need); out[Lv] = Math.max(out[Lv] || 0, v0 + i); }
+      return out; };
+    const slots0 = [2, 3, 5, 6, 8].filter(Lv=> Lv > lo);
+    const plan = learn=>{ const fx = {}; for(let Lv = lo; Lv <= 10; Lv++) fx[Lv] = {};
+      grow.forEach(k=>{ const st = stepsFor(val(e1[k]), val(e10[k]), lo); Object.keys(st).forEach(Lv=>{ fx[Lv][k] = st[Lv]; }); });
+      learnt.forEach(k=>{ const Ln = learn[k], v = typeof e10[k] === 'number' ? e10[k] : null; if(v == null){ fx[Ln][k] = e10[k]; return; } const rg = rangeOf(k), s = Math.min(v, Math.max(rg ? rg.min : 1, Math.ceil(v / 2)));
+        fx[Ln][k] = s; const st = stepsFor(s, v, Ln); Object.keys(st).forEach(Lv=>{ fx[Lv][k] = st[Lv]; }); });
+      return fx; };
+    // the card for a plan and a stat table: levelSkills for the learnt keys, levelBonus stat steps and skill steps (Levels lo+1..10)
+    const make = (learn, st)=>{ const d = clone(c), fx = plan(learn), lb = {}, ls = {};
+      Object.keys(c.levelBonus || {}).forEach(Lv=>{ if(+Lv <= lo || +Lv > 10) lb[Lv] = clone(c.levelBonus[Lv]); });
+      Object.keys(c.levelSkills || {}).forEach(Lv=>{ if(+Lv <= lo){ const o = Object.assign({}, c.levelSkills[Lv]); learnt.forEach(k=>{ delete o[k]; }); if(Object.keys(o).length) ls[Lv] = o; } });
+      if(d.effects) learnt.forEach(k=>{ delete d.effects[k]; });
+      learnt.forEach(k=>{ const Ln = String(learn[k]); ls[Ln] = Object.assign(ls[Ln] || {}, {[k]: fx[learn[k]][k]}); });
+      for(let Lv = lo + 1; Lv <= 10; Lv++){ const o = {}, sk = {}; if(st){ const da = st[Lv].a - st[Lv - 1].a, dh = st[Lv].h - st[Lv - 1].h; if(da) o.attack = da; if(dh) o.health = dh; }
+        Object.keys(fx[Lv]).forEach(k=>{ if(!learnt.includes(k) || learn[k] !== Lv) sk[k] = fx[Lv][k]; }); if(Object.keys(sk).length) o.skills = sk; if(Object.keys(o).length) lb[String(Lv)] = o; }
+      const sorted = {}; Object.keys(lb).sort((a, b)=> a - b).forEach(Lv=>{ sorted[Lv] = lb[Lv]; }); d.levelBonus = sorted;
+      if(Object.keys(ls).length) d.levelSkills = ls; else delete d.levelSkills; return d; };
+    // stats: the nearest pair to the N-shaped curve at each level, inside both caps, never down, never past Level 10
+    const stats = learn=>{ const d0 = make(learn, null), N1 = H.constsAt(d0, lo, from).N, N10 = H.constsAt(d0, 10, from).N, st = {[lo]: s1};
+      for(let Lv = lo + 1; Lv < 10; Lv++){ const k = H.constsAt(d0, Lv, from), w = Math.max(0, Math.min(1, (k.N - N1) / Math.max(1e-9, N10 - N1))), p = st[Lv - 1];
+        const ea = s1.a + (s10.a - s1.a) * w, eh = s1.h + (s10.h - s1.h) * w; let best = null;
+        for(let A = p.a; A <= s10.a; A++) for(let Hh = p.h; Hh <= s10.h; Hh++){ if(!H.caps(k, A, Hh).ok) continue; const sc = 3 * Math.abs(A - ea) + Math.abs(Hh - eh); if(!best || sc < best.sc - 1e-9) best = {a: A, h: Hh, sc}; }
+        if(!best) return {fail: Lv}; st[Lv] = {a: best.a, h: best.h}; }
+      st[10] = s10; return {st}; };
+    const learn = {}; learnt.forEach((k, i)=>{ learn[k] = ['hatchling', 'regen'].includes(k) ? lo : slots0[Math.min(i, slots0.length - 1)]; });
+    let got = stats(learn), guard = 0;
+    while(got.fail && guard++ < 40){ const late = learnt.filter(k=> learn[k] <= got.fail && learn[k] < 9 && !['hatchling', 'regen'].includes(k)).sort((a, b)=> learn[b] - learn[a])[0]; if(!late) break; learn[late]++; got = stats(learn); }
+    if(got.fail){ warn.push('Level ' + got.fail + ' breaks a cap at every stat pair: not filled'); tables.push({id, warn}); return; }
+    const d = make(learn, got.st), rows = [];
+    for(let Lv = from; Lv <= 10; Lv++){ const rd = H.readAt(d, Lv, from), s = statsAt(d, Lv, from), fx = BB.XP(H.fxAt(d, Lv, from)) || {}, prev = Lv > from ? BB.XP(H.fxAt(d, Lv - 1, from)) || {} : {};
+      const ch = Object.keys(fx).filter(k=> Lv === from || JSON.stringify(fx[k]) !== JSON.stringify(prev[k])).map(k=> fx[k] === true ? k : k + ' ' + JSON.stringify(fx[k]));
+      rows.push({L: Lv, stats: s.a + '/' + s.h, skills: ch.join(', '), use: Math.round(rd.u1 * 100) + '%' + (rd.ok ? '' : '!')}); }
+    rows.filter(x=> x.use.endsWith('!')).forEach(x=> warn.push('Level ' + x.L + ' is over a cap (' + x.use + ')' + (x.L === 10 ? ': the given Level 10 form breaks the budget' : '')));
+    const e10b = BB.XP(H.fxAt(d, 10, from)) || {}, s10b = statsAt(d, 10, from);
+    if(s10b.a !== s10.a || s10b.h !== s10.h || Object.keys(e10).some(k=> JSON.stringify(e10b[k]) !== JSON.stringify(e10[k]))) warn.push('Level 10 does not match the given form');
+    tables.push({id, name: c.name, from, learn, rows, warn});
+    const keys = ['effects', 'levelSkills', 'levelBonus'], fromF = {}, toF = {};
+    keys.forEach(k=>{ const a = c[k] === undefined ? null : c[k], b = d[k] === undefined ? null : d[k]; if(JSON.stringify(a) !== JSON.stringify(b)){ fromF[k] = a; toF[k] = b; } });
+    if(Object.keys(toF).length) fixes.push({id, pkg: 'LVLFILL1', from: fromF, to: toF, note: 'Levels ' + (lo + 1) + '-9 filled from its Level 1 (' + s1.a + '/' + s1.h + ') and Level 10 (' + s10.a + '/' + s10.h + ') forms: ' + rows.map(x=> 'L' + x.L + ' ' + x.stats + ' ' + x.use).join(', ') + '.'});
+  });
+  tables.forEach(t=>{ console.log(`LVLFILL1 ${t.id}${t.learn ? ' learnt ' + JSON.stringify(t.learn) : ''}${t.warn.length ? ' WARN ' + t.warn.join('; ') : ''}`); (t.rows || []).forEach(x=> console.log(`  L${x.L}  ${x.stats.padEnd(6)} ${x.use.padStart(5)}  ${x.skills}`)); });
+  if(!DRY){ fs.mkdirSync(path.dirname(OUT), {recursive: true}); fs.writeFileSync(OUT, JSON.stringify({_about: 'LVLFILL1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --fill ' + ids.join(',') + (L10J ? ' --l10 ' + JSON.stringify(L10J) : '') + '; apply with tools/budget3/apply_2026_12_03.js <this file>', tables, cards: fixes}, null, 1) + '\n'); console.log('-> ' + path.relative(L.ROOT, OUT)); }
+}
 if(SHAPE) shapeMain();
