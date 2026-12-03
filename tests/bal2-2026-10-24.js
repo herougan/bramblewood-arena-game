@@ -41,7 +41,10 @@ ok(G.roadEnemyScheduleLevel(40, 0.85) === 7 && G.roadEnemyScheduleLevel(20, 0.85
 const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.tower && !m.endless);
 // 2026-12-03 (TESTFIX24): MAPORDER1-B made Map 20 The Pale Desert, whose last fight is the finale (18-A-9, kind worldboss on the road curve)
 const m20 = mains[20], boss20 = m20 && G.roadCurveFights(m20).find(n=> /^(boss|worldboss)$/.test(n.kind)); if(boss20) G.NODE_MAP_HINT.set(boss20, m20.id);
-ok(boss20 && G.roadEnemyLevelExact(boss20) === 5, `1. the Map 20 boss fights at Lv 5 (got ${boss20 && G.roadEnemyLevelExact(boss20)})`);
+// 2026-12-04 (ROAD53): SIDE2-4 e (owner 11-15 23:00 "Apply them") set the Pale Desert finale (18-A-9) at Level 3, as tests/bal3 (SIDE24) lists it;
+// ROAD50-52's level 1.5 on it is gone. The schedule's Lv 5 is checked on a bare copy, the owner's exception on the fight
+const bare20 = boss20 && Object.assign({}, boss20); if(bare20){ delete bare20.enemyLevel; G.NODE_MAP_HINT.set(bare20, m20.id); }
+ok(boss20 && G.roadEnemyLevelExact(bare20) === 5 && (G.roadEnemyLevelExact(boss20) === 5 || (boss20.key === '18-A-9' && boss20.enemyLevel === 3)), `1. the Map 20 boss fights at Lv 5, or SIDE2-4 e's 3 (got ${boss20 && G.roadEnemyLevelExact(boss20)})`);
 let past = [];
 mains.forEach((m, no)=> G.roadCurveFights(m).forEach(n=>{ G.NODE_MAP_HINT.set(n, m.id); const L = G.roadEnemyLevelExact(n); if(no < 20 && L > 4 + 1e-9) past.push(n.key + ' ' + L); }));
 ok(!past.length, '1. no main fight before Map 20 fights above Lv 4: ' + past.join(', '));

@@ -51,6 +51,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const E = require(path.join(ROOT, 'bramblewood-engine.js'));
 const APP = path.join(ROOT, 'arena_app.js');
+const NL = require(path.join(ROOT, 'tools', 'road50', 'no_levels.js')); // 2026-12-04 (ROAD53): no per-fight Enemy level on the road
 const src = fs.readFileSync(APP, 'utf8');
 const argv = process.argv.slice(2), CMD = argv[0] || 'list';
 const nums = argv.filter(a=> /^\d+$/.test(a)).map(Number);
@@ -171,6 +172,8 @@ function measure(f, node, games, seed0, deckOverride){
     hpLost: Math.round(r.hpLost * 1000) / 10, cpu: r.cpu, stage: r.stage === 'road' ? 'road ' + r.deckMap : r.stage, level: r.level, hp: r.hp, shield: r.shield, overridden: r.overridden};
 }
 const verdict = w=> w > HI * 100 ? 'easy' : w < LO * 100 ? 'hard' : 'ok';
+// 2026-12-04 (ROAD53): the hqHp (bramble units, before BRAMBLE_SCALE) that plays Health h, so a Health search is in the game's own scale
+const hqHpPlaying = h=> Math.round(h / G.BRAMBLE_SCALE);
 
 // ---- fixes: CPU deck tweak, then shieldOverride, then bramble Health
 const typesOf = id=> [...((CARD_DEFS_BASELINE[id]||{}).archetypes||[]), ...((CARD_DEFS_BASELINE[id]||{}).species||[])];
@@ -313,15 +316,17 @@ function tune(f, before, top){
     if(best && (inBand(best.r.win) || !easy)){ node = best.nn; cur = best.r; shield = best.s; }
   }
   // 3. Health (only lower: hqHp can't raise a bramble past its own Health)
+  // 2026-12-04 (ROAD53): h is the Health the fight plays (cur.hp, at BRAMBLE_SCALE); hqHp is written in bramble units (the game halves it
+  // again in skirmishCastle). Was: hqHp searched up to cur.hp - 1, so every cut played under half the bramble's Health
   let hqHp = null;
   if(!inBand(cur.win) && !easy){
-    let lo = 6, hi = cur.hp - 1, best = null;
+    let lo = 3, hi = cur.hp - 1, best = null;
     for(let it = 0; it < 6 && lo <= hi; it++){
-      const h = Math.floor((lo + hi) / 2), nn = Object.assign({}, node, {hqHp: h}); const r = tryNode(nn, {hqHp: h});
-      if(inBand(r.win) && (!best || h > best.h)) best = {h, r, nn};
+      const h = Math.floor((lo + hi) / 2), v = hqHpPlaying(h), nn = Object.assign({}, node, {hqHp: v}); const r = tryNode(nn, {hqHp: v});
+      if(inBand(r.win) && (!best || h > best.h)) best = {h, v, r, nn};
       if(r.win < LO * 100 + 3) hi = h - 1; else lo = h + 1;
     }
-    if(best){ node = best.nn; cur = best.r; hqHp = best.h; }
+    if(best){ node = best.nn; cur = best.r; hqHp = best.v; }
   }
   return {moves, deck: moves.length ? node.deck : null, shieldOverride: shield, hqHp, after: cur, trail};
 }
@@ -387,6 +392,8 @@ const WIDE = argv.includes('--wide'); // 2026-10-19 (BF3): a wider deck search f
 const DECKS_ONLY = argv.includes('--decks-only'); // 2026-10-19 (BF3): deck moves only (the enemy's level is the owner's schedule)
 let SK1m = null; const SK1 = ()=> SK1m || (SK1m = require('./road50/skir1_rules.js')); // 2026-12-03 (ROAD50): skir1's deck rules checked before a curve move is taken
 const LEVELS = argv.includes('--levels'); // 2026-12-03 (ROAD50): the Enemy level first, then the Shield, then the deck (curveTune)
+// 2026-12-04 (ROAD53; owner BAL2-1 "use our agreed philosophy and schedule, not my balancing"): --levels wrote per-fight Enemy levels; it is refused
+if(LEVELS){ console.error('--levels: per-fight Enemy levels are off the road (BAL2-1, ROAD53); tune with the Shield and the deck'); process.exit(2); }
 const RULE_START = argv.includes('--rule'), SHIELD_X = +opt('shieldx', 0), HP_FLOOR = +opt('hpfloor', 0);
 const stripRule = n=>{ const c = Object.assign({}, n); delete c.shieldOverride; delete c.hqHp; return c; };
 function curveTune(f, band, steps){
@@ -444,13 +451,15 @@ function curveTune(f, band, steps){
   const hpRound = ()=>{
     if(DECKS_ONLY) return;
     if(good(cur.win) || cur.win > want || cur.shield > 0) return;
-    let a = HP_FLOOR ? Math.max(6, Math.round(cur.hp * HP_FLOOR)) : 6, b = cur.hp - 1, best = null;
+    // 2026-12-04 (ROAD53): h is the played Health (cur.hp is at BRAMBLE_SCALE), written as the hqHp that plays it (hqHpPlaying); the
+    // --hpfloor share is of the played Health. Was: hqHp searched up to cur.hp - 1, so ROAD50's cuts played at 20-47% of the bramble
+    let a = HP_FLOOR ? Math.max(3, Math.round(cur.hp * HP_FLOOR)) : 3, b = cur.hp - 1, best = null;
     for(let it = 0; it < 6 && a <= b; it++){
-      const h = Math.floor((a + b) / 2), nn = Object.assign({}, node, {hqHp: h}), r = T(nn, {hqHp: h});
-      if(!best || off(r.win) < off(best.r.win)) best = {h, r, nn};
+      const h = Math.floor((a + b) / 2), v = hqHpPlaying(h), nn = Object.assign({}, node, {hqHp: v}), r = T(nn, {hqHp: v});
+      if(!best || off(r.win) < off(best.r.win)) best = {h, v, r, nn};
       if(r.win < want) b = h - 1; else a = h + 1;
     }
-    if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; hqHp = best.h; }
+    if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; hqHp = best.v; }
   };
   // 2026-12-03 (package ROAD50 phase 2b; coordinator 12-03: "Levels and Shield come first, card swaps within the fight's theme and map list
   // second"): --levels searches the fight's Enemy level (node.enemyLevel, the skirmish editor's override; half-level steps, from 3 under to 4
@@ -679,6 +688,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     let line = mm[1];
     const was = (line.match(/deck:(\{[^}]*\})/) || [])[1];
     if(x.deck) line = line.replace(/deck:\{[^}]*\}/, ()=> 'deck:' + JSON.stringify(x.deck) + (x.note ? ` /* ${x.note.replace(/\*\//g, '')}${was ? '; deck (was ' + was + ')' : ''} */` : ''));
+    if(x.enemyLevel != null){ try{ NL.guard(x, 'apply'); }catch(e){ console.log(e.message); continue; } } // 2026-12-04 (ROAD53): a fix may clear a level, never set one
     if(x.enemyLevel !== undefined){ line = line.replace(/enemyLevel:[\d.]+, ?/, ''); if(x.enemyLevel != null) line = line.replace(/kind:/, `enemyLevel:${x.enemyLevel}, kind:`);
       if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); }
     if(x.hqHp != null) line = /hqHp:\d+/.test(line) ? line.replace(/hqHp:\d+/, 'hqHp:' + x.hqHp) : line.replace(/deck:/, `hqHp:${x.hqHp}, deck:`);
