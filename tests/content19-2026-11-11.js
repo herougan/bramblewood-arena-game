@@ -26,7 +26,8 @@ const OUT = L.budgetHold('sea-bass') === 'unplaced';
 // ---- 1. the card -----------------------------------------------------------------------------------------------------------------------
 ok(!!c, '1 sea-bass is in canonical/cards.json'); if(!c){ console.log(`content19: ${n - fail}/${n} ok`); process.exit(1); }
 ok(c.name === 'Sea Bass' && c.rarity === 'common' && c.cost === 1 && c.wait === 1, `1 Sea Bass, common, 1 Lumber, Wait 1 (${c.name} ${c.rarity} ${c.cost}/${c.wait})`);
-ok(c.attack === 3 && c.health === 6, `1 stats 3/6 (${c.attack}/${c.health})`);
+// 2026-12-03 (SHAPE1): reshaped 3/6 -> 2/8 (1 : 2.5-4 at its own use; docs/balance/shape1-2026-12-03.md); the swing checks below read its Attack
+ok(c.attack === 2 && c.health === 8, `1 stats 2/8 (${c.attack}/${c.health})`);
 ok(JSON.stringify(c.species) === '["Fish"]' && c.animal === 'sea bass' && c.dmgType === 'physical', '1 species Fish, animal sea bass, physical damage (as the other reef fish)');
 ok(c.archetypes.includes('Fish') && c.archetypes.includes('Coral Reef'), `1 Types Coral Reef + Fish (Swarm counts Types, not species): ${c.archetypes}`);
 { const fx = c.effects || {}, keys = Object.keys(fx);
@@ -85,10 +86,10 @@ ok(!Object.values(extras).some(v=> Array.isArray(v) && v.includes('sea-bass')), 
     put(e, P, 1, 'reef-shark', -1); ok(e.swarmBonusOf(P, s) === 2, `4 the Reef Shark (a Fish) counts too (+${e.swarmBonusOf(P, s)})`);
     put(e, P, 1, 'clownfish-scout', -2); ok(e.swarmBonusOf(P, s) === 2, `4 the Clownfish Scout (Coral Reef only, no Fish Type) does not (+${e.swarmBonusOf(P, s)})`); }
   { const {e, P} = mk(), s = put(e, P, 1, 'sea-bass', 0), t = put(e, P, 2, 'c19-wall', 0), ev = []; e.debugAttack(P, so, s.uid, {}, ev);
-    ok(t.hp === 497, `4 a swing lands its 3 (${500 - t.hp})`);
+    ok(t.hp === 500 - c.attack, `4 a swing lands its ${c.attack} (${500 - t.hp})`);
     const w = ev.find(x=> x.type === 'wave'); ok(w && w.attDefId === 'sea-bass' && w.n === 1, `4 Wave 1: the hit is a wave event of 1 column (${w && w.n})`); }
   { const {e, P} = mk(), s = put(e, P, 1, 'sea-bass', 0); put(e, P, 1, 'sea-bass', 1); const t = put(e, P, 2, 'c19-wall', 0); e.syncPhaseStats(P, so, []); const ev = []; e.debugAttack(P, so, s.uid, {}, ev);
-    ok(t.hp === 496, `4 with a second Sea Bass beside it the swing is 3 + 1 (${500 - t.hp})`); } }
+    ok(t.hp === 500 - c.attack - 1, `4 with a second Sea Bass beside it the swing is ${c.attack} + 1 (${500 - t.hp})`); } }
 
 // ---- 5. texts, art prompt, docs ---------------------------------------------------------------------------------------------------------
 const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
