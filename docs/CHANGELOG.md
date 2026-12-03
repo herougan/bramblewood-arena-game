@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package PACKS3d (Thornvine Lasher gains Bleed, War-drum Mandrill re-fit)
+- Thornvine Lasher (Rare, Pack 5) gains Bleed 2 (3 at Level 7, 4 at Level 10), body 3/8 kept: it no longer shares Rivergate Recruit's vanilla line. War-drum Mandrill 3/11 -> 2/8 (fit tool, skills kept; `tools/budget3/fit_2026_12_03.js --ids` now fits named cards out of Maps 0-50 too).
 ## 2026-12-03 Package PACKS3c (Dune Jackal and Ember Centipede at 2/5)
 - Dune Jackal and Ember Centipede are 2/5 (1 : 2.5), not the 1/6 PACKS3b fitted; level tables re-fit in band (Dune Jackal Level 10 3/8, Ember Centipede 2/6: its Level 10 Attack step became Health). `docs/balance/budget3/fixes-PACKS3c-2026-12-03.json`.
 ## 2026-12-03 Package PACKS3b (Packs 4 and 5 pay out, Pack 5 complete, the Glass Dunes Sandstorm back)

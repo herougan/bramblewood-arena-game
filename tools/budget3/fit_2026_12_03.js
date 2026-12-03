@@ -95,7 +95,9 @@ const BUFF = args.includes('--buff'), FILL = args.includes('--fill'); // BUFF1 /
 const SHAPE = args.includes('--shape') || BUFF || FILL; // SHAPE1 (2026-12-03): the reshape pass at the end of this file; the BUDGET3 fit below runs without it
 if(!SHAPE){
 const midOver = r=>{ const c = by[r.id]; for(let Lv = Math.max(1, r.from); Lv <= 10; Lv++) if(!ctx.T.budgetAt(c, Lv, r.from).ok) return true; return false; };
-const rows = L.measure(ctx, cards).filter(r=> r.scope === 'm0-50' && (!ONLY || r.id === ONLY)).filter(r=> r.status !== 'band' || (OWNER_OK.has(r.id) && midOver(r) && (r.status = 'over')));
+// 2026-12-03 (PACKS3d): --ids a,b --tag T fits only those cards, in or out of Maps 0-50 (budget2 still checks an out-of-play re-fit card's band), into fixes-T-2026-12-03.json
+const IDS0 = args.includes('--ids') ? new Set(args[args.indexOf('--ids') + 1].split(',')) : null;
+const rows = L.measure(ctx, cards).filter(r=> (IDS0 ? IDS0.has(r.id) : r.scope === 'm0-50') && (!ONLY || r.id === ONLY)).filter(r=> r.status !== 'band' || (OWNER_OK.has(r.id) && midOver(r) && (r.status = 'over')));
 const fixes = [], flags = [];
 rows.forEach(r=>{ const c = by[r.id], ose = ownerStatEdit(c);
   if(ctx.OWNER.has(c.id) && !OWNER_OK.has(c.id)){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner card (config refit.ownerCards): ' + why(c, r)}); return; }
@@ -111,7 +113,8 @@ fixes.forEach(f=> console.log(`  ${f.id}: ${f.note}`)); flags.forEach(f=> consol
 // a re-run keeps the fits already on the list (applied cards read in band now) and adds or replaces the new ones
 // --tag T (BUDGET3b): the fits carry pkg T and its flags go to flagsBy[T], so the first pass's flags stay on record
 const TAG = args.includes('--tag') ? args[args.indexOf('--tag') + 1] : null; if(TAG) fixes.forEach(f=>{ f.pkg = TAG; });
-if(!DRY && !ONLY){ const fx = L.J('docs/balance/budget3/fixes-2026-12-03.json'), mine = new Set(fixes.map(f=> f.id)); fx.cards = (fx.cards || []).filter(f=> !mine.has(f.id)).concat(fixes); if(TAG) (fx.flagsBy = fx.flagsBy || {})[TAG] = flags; else fx.flags = flags; fs.writeFileSync(FIX, JSON.stringify(fx, null, 1) + '\n'); console.log('-> docs/balance/budget3/fixes-2026-12-03.json'); }
+if(!DRY && !ONLY && IDS0){ const out = path.join(L.ROOT, 'docs', 'balance', 'budget3', 'fixes-' + (TAG || 'ids') + '-2026-12-03.json'); fs.writeFileSync(out, JSON.stringify({_about: 'tools/budget3/fit_2026_12_03.js' + process.argv.slice(2).map(a=> ' ' + a).join('') + '; apply with tools/budget3/apply_2026_12_03.js', prices: [], cards: fixes, flags}, null, 1) + '\n'); console.log('-> ' + path.relative(L.ROOT, out)); }
+else if(!DRY && !ONLY){ const fx = L.J('docs/balance/budget3/fixes-2026-12-03.json'), mine = new Set(fixes.map(f=> f.id)); fx.cards = (fx.cards || []).filter(f=> !mine.has(f.id)).concat(fixes); if(TAG) (fx.flagsBy = fx.flagsBy || {})[TAG] = flags; else fx.flags = flags; fs.writeFileSync(FIX, JSON.stringify(fx, null, 1) + '\n'); console.log('-> docs/balance/budget3/fixes-2026-12-03.json'); }
 }
 
 // ===== SHAPE1 =====
