@@ -3,7 +3,7 @@
 // Shield first, then card swaps within the fight's theme and map list. Keep the deck rules (the skir1 checker) and BOSSLVL1"): re-picks named
 // road fights toward their road-curve target (the band each row of the --from measure carries, skirmish_pass bandOf).
 //   1. (removed 2026-12-04, ROAD53: no per-fight Enemy level on the road, owner BAL2-1; tools/road50/no_levels.js guards the output)
-//   2. Shield (shieldOverride): an easy fight up to 2x the rule (owner BF3 16:22, "none over ~2x the rule"), a hard one down to 0.
+//   2. Shield (shieldOverride): an easy fight up to 2x the rule (owner BF3 16:22, "none over ~2x the rule"; --shieldmax=K: K x the rule), a hard one down to 0.
 //   3. The deck: moves of 1, 2 or all copies of a card to another card of the fight's own pool (its map list + SPECIAL, its reward and kept cards:
 //      tools/skir1/lib_fight_2026_11_11.js), the size, the copy caps and the different-card range kept; kept cards (first-clear cards, leaders in
 //      the deck, the showcase) stay at 1 copy at least; a move may add no deck-rule break the deck does not already have (skir1's fight rules on
@@ -24,6 +24,7 @@ const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const SK1 = require('../road50/skir1_rules.js');
 const NL = require('../road50/no_levels.js'); // 2026-12-04 (ROAD53): the no-Enemy-level guard
 const argv = process.argv.slice(2), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
+const SHX = +opt('shieldmax', 2); // 2026-12-04 (ROAD53): an easy fight's Shield goes up to the rule x this (ROAD53: 1, BAL19-1's "never above the rule")
 const SIZE = argv.includes('--size'); // 2026-12-04 (ROAD53): deck size as a lever (ROADFIX8-1 a)
 const GAMES = +opt('games', 100), SEED = +opt('seed', 6100), SCREEN = +opt('screen', 24), SG = +opt('sgames', 40), STEPS = +opt('steps', 4), CONFIRM = +opt('confirm', 3);
 const FIX = path.join(ROOT, 'docs', 'balance', opt('fixes', 'road51-r1-fixes') + '.jsonl');
@@ -58,7 +59,7 @@ for(const code of CODES){
   if(!good(cur.win) && f.m.id !== 'mpd' && !Array.isArray(f.n.shieldOverride)){
     const c = Object.assign({}, node); delete c.shieldOverride; G.NODE_MAP_HINT.set(c, f.m.id);
     const rule = G.ruleShieldOf(c), base = sumOv(node.shieldOverride) != null ? sumOv(node.shieldOverride) : rule, easy = cur.win > want;
-    if(easy ? base < 2 * rule : base > 0){ let a = easy ? base + 1 : 0, b = easy ? Math.max(base, 2 * rule) : base - 1, best = null;
+    if(easy ? base < SHX * rule : base > 0){ let a = easy ? base + 1 : 0, b = easy ? Math.max(base, Math.round(SHX * rule)) : base - 1, best = null;
       for(let it = 0; it < 6 && a <= b; it++){ const sv = Math.floor((a + b) / 2), nn = Object.assign({}, node, {shieldOverride: sv}), r = T(nn, {shield: sv});
         if(!best || off(r.win) < off(best.r.win)) best = {sv, r, nn}; if(r.win > want) a = sv + 1; else b = sv - 1; }
       if(best && off(best.r.win) < off(cur.win) - 2){ node = best.nn; cur = best.r; shield = best.sv; } }
