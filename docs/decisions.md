@@ -60,6 +60,14 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
 
 ## Decided
 
+**ROAD51-1. Road fights the allowed levers cannot reach** · Decide · Balance · asked 2026-12-03 · decided 2026-12-03
+- After 3 rounds at 100 games (Enemy level, Shield up to 2x the rule, swaps in the fight's list), these stay off: Thistlewood 1-1 to 1-4 at 96-100% (target 80-90: Map 1 enemies stay Level 0, Shield rule 1, Health lowered earlier); Clovermead 2-3, 2-4 at 86-89% (60-70: 10-card decks run dry by round 7); Root Gate 12-3 at 33% (60: K14 and 6 different cards leave no legal swap); The Goliath's Shadow 36-4 at 0% (22: every game ends in a stall draw).
+  - a) Next road pass may raise those brambles' Health toward the rule, grow Clovermead's decks to 15 and give Root Gate one K14 exception; the Goliath's Shadow stall goes to an engine check.
+  - b) Leave them as they are.
+  - c) You redesign those fights by hand.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "decide by yourself") → a) next road pass raises those brambles' Health toward the rule, grows Clovermead's decks to 15, gives Root Gate one K14 exception; the Goliath's Shadow stall goes to an engine check
+
 **SKDIST2-1. The Maps 21-40 premiere plan** · Decide · Skills · asked 2026-12-03 · decided 2026-12-03
 - Two premieres a map: Prepare and Ambush on 21, Momentum and the x2 tokens on 22 ... Evomax from 31, fossils from 35. Most are trigger forms of Maps 0-20 skills. Today Map 21 premieres four. The plan names the cards that carry each and what moves off.
   - a) Use it for tonight's redesign
