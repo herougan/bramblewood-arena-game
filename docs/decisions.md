@@ -53,6 +53,30 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
 
 ## Decided
 
+**HUGE1-1. Huge: targeting, first map, Converge** · Decide · Skills · asked 2026-12-03 · decided 2026-12-03
+- Huge (your 11-30 list) is built: one unit over two slots, blocks both columns, swings at what faces its own slot, else its other half, else the bramble. Its first carrier is Sperm Whale Elder on Map 32 (Maps 21-40 are mostly skills from 0-20, your 12-01 22:11). A Huge unit on a board stops Converge there (no free pair to pull into).
+  - a) Keep all three as built
+  - b) Huge swings at both columns
+  - c) Move Huge past Map 40
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Keep all three as built; revisit in your playtest
+
+**SKCAP2-1. 50 cards over the 2.5 skill count after the skill lines** · Decide · Skills · asked 2026-12-03 · decided 2026-12-03
+- SKILLVAR1 / BIOAUDIT1 level lines put 50 in-play cards over BAL34-2 a's 2.5 count (Owl Fletcher 4, Owl Sentinel 4, Echo Screecher 4, White Dragon 4.5, Snow Ermine 3, Dromedary 3 ...). Your rule 11-10: "2-3 skill limit, strictly".
+  - a) Allow 3 (your 2-3 words); trim cards over 3 to 3 in the next card design pass, with the thin-intro fixes
+  - b) Keep 2.5; trim all 50
+  - c) Leave them for your playtest redesign
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Allow 3; cards over 3 trimmed to 3 in SKSPREAD2 (after this release)
+
+**BUDGET3-1. 11 of your cards sit outside their budget band** · Decide · Balance · asked 2026-12-03 · decided 2026-12-03
+- After the budget pass every other Maps 0-50 card is in band. Your cards were not touched. Over: Bee Drone (Level 10: 132%), Worker Ant 113% (Level 0), Peak Condor 112%, Pincushion Urchin (Level 10: 114%), Meadow Rabbit (Level 3: 118%), Pond Algae 111%, Robin Redbreast 104%, Bramble Sprout 101%, and two that On Attack Lumber's measured price (3) pushed over: Gull Thief 107%, Forager Ant (Level 7: 100.1%). Under: Wolf Spider Mother (Level 3: 59%).
+  - a) Claude trims or lifts each with the smallest stat change (skills kept)
+  - b) Keep them; they play right by feel
+  - c) Pick per card
+- **Default:** a
+- **Outcome:** Your words 2026-12-03 07:41: "Decision for 11 cards: a." → a) Claude trims or lifts each with the smallest stat change (skills kept) (BUDGET3b)
+
 **SKDESIGN1-1. Fight names no animal on the map fits** · Decide · Content · asked 2026-12-02 · decided 2026-12-02
 - The new decks follow each fight's name, but six names fit nothing on their map: Raccoon Heist and Frost Vanguard (Map 0), Sloth Boughs (Map 18, a kinkajou leads), Reaver's Hollow (Map 21, a bear leads), The Frost Yeti King (Map 29, a wild yak leads), The Blessed Avatar (Map 32, a ram leads).
   - a) Rename them to their decks (Farm Raid, Shrike's Vanguard, Kinkajou Boughs, Bear's Hollow, The Wild Yak King, The Mountain Ram)
@@ -100,7 +124,7 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Your answer 2026-12-01: "Both a (Recommended)" → a) Let them grow toward 20 cards
 
-**UIFX1-1. Battlefield art on wide screens** · Decide · Art · asked 2026-12-01 · decided 2026-12-01
+**UIFX1-2. Battlefield art on wide screens** · Decide · Art · asked 2026-12-01 · decided 2026-12-01
 - The new battlefield images are 256 px wide. On a phone they look right; on a 1366 px screen the game crops the middle strip and stretches it, so it looks blocky. Options: keep the crop, show the whole picture with plain sides, or generate wider battlefield shots for desktop.
   - a) Whole picture, plain sides on wide screens
   - b) Keep the crop
