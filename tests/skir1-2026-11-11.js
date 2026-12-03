@@ -95,7 +95,9 @@ for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   ok(ids.length >= f.dMin && ids.length <= f.dMax, `${code}: ${ids.length} different cards (${f.dMin}-${f.dMax})`);
   ids.forEach(id => ok(d[id] <= f.cap(id), `${code}: ${id} x${d[id]} within its cap ${f.cap(id)}`));
   // 2026-11-24 (ROADFIX3): REFIT11-2 a (owner 11-22 21:28) lets 6-3 Toad Chorus carry one pool card at 2 copies (REFIT20: Constrictor Coil x2)
-  const K14_OK = { '6-3': ['constrictor-coil x2'] };
+  // 2026-12-04 (ROAD52): ROAD51-1 a (decided 12-03) gives Root Gate 0-B-3 (code 12-3) one K14 exception: K14 and 6 different cards left no legal swap at 33-41%
+  // (target 60); Earthworm x4 for the Beetle Grunts (worms at the root gate) reads 41 -> 55 on fresh seeds. 0-B-3 only; the rule is unchanged for every other fight
+  const K14_OK = { '6-3': ['constrictor-coil x2'], '0-B-3': ['earthworm x4'] };
   ok(!f.k14(d).filter(x => !(K14_OK[code] || []).includes(x)).length || SIDE2_OPEN[code], `${code}: K14 (${f.k14(d).join('; ')})`);
   if (f.unlock < 21) ids.forEach(id => ok(!M.stone(D[id]), `${code}: no Stone card before Map 21 (${id})`));
   G.NODE_MAP_HINT.set(n, m.id); const now = G.skirmishLeadersOf(n, m.id) || [];

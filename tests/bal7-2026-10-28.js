@@ -94,7 +94,8 @@ const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUE
 
 // ---- K14: skirmish decks, non-map-unique cards at most 1 copy each and 6 in all ---------------------------------------------------------
 // 2026-11-24 (ROADFIX3): REFIT11-2 a (owner 11-22 21:28) lets 6-3 Toad Chorus carry one pool card at 2 copies (REFIT20: Constrictor Coil x2)
-{ const K14_OK = { '6-3': ['constrictor-coil x2'] };
+// 2026-12-04 (ROAD52): ROAD51-1 a (decided 12-03) gives Root Gate 0-B-3 one exception, Earthworm x4 (as tests/skir1); 0-B-3 only
+{ const K14_OK = { '6-3': ['constrictor-coil x2'], '0-B-3': ['earthworm x4'] };
   // 2026-12-03 (TESTFIX24): SIDE2-2 e (owner, BALREL1 11-15) lets a side map's deck carry a Carried card at 2 copies, as tests/skir1's K14 reads it; SKDESIGN1's side decks use that
   const sideX2 = (f, v)=> { const m = MAPS.find(x=> x.id === f.map), q = /^(\S+) x2$/.exec(v); return !!(m && m.sub && q); };
   const K = require(path.join(ROOT, 'tools', 'bal7_k14_decks_2026_10_28.js')), F = K.fights(), bad = F.filter(f=> K.violations(f, f.n.deck).filter(v=> !(K14_OK[f.key] || []).includes(v) && !sideX2(f, v)).length);
