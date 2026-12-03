@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package AMB2 (weather and earth ambience)
+- Sand gusts on every desert map and in any Sandstorm fight; a distant earth rumble on volcano, lava, ash and ice-volcano maps (and rounds 1, 4, 7 of their fights); a muffled fog bed with dulled scene sounds on Mist and Fog; rain now plays over the map's own sounds (beds -40%) instead of replacing them.
+- `tests/amb2-2026-12-03.js`; `tests/sand-gusts-2026-10-19.js` re-pointed.
+
 ## 2026-12-03 Package BUDGET3b (owner cards into band, BUDGET3-1 a)
 - 10 of the owner's 11 cards fitted with the smallest stat change, skills and shape kept (Peak Condor 2/5 -> 1/3, Worker Ant 1/6 -> 1/4, Meadow Rabbit 3/3 -> 2/3, Pond Algae 1/8 -> 1/6, Robin Redbreast 1/3 -> 1/2, Bramble Sprout 1/5 -> 1/4, Gull Thief 1/7 -> 1/6; Forager Ant, Pincushion Urchin, Wolf Spider Mother and Fungal Colossus by level-table steps); Bee Drone fits no stat line (its growing Bee Swarmling); Maps 0-50: 1 over / 591 in band / 0 under (`docs/balance/budget3-2026-12-03.md`).
 
@@ -42,6 +46,11 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 - **Arrival (10) / farewell (9):** `FX.V.cardArrival` / `cardFarewell`, at most 12 pixel bits; one farewell every 0.5 s. Effects Low: a third; None and reduced motion: none, skins still.
 - **Card backs (10):** CSS designs (art: PERSONAL6) on your deck pile, draws, riffle, overdraw, pack and reward backs; structure / bramble / field keep a corner glyph. Rivals: live PvP sends a `look` message (checked; unknown ids dropped), Async ghosts carry it in the avatar record: their back, skins (rim), arrival and farewell.
 - **Lab / docs / test:** `manifest/personal3.js`, 2 inventory rows, catalogue; shots and GIF `docs/screens/personal3/`; `tests/personal3-2026-12-02.js` (53 checks); 1 text × 12 packs.
+## 2026-12-02 Package ENG1202 (PREPARE1, COIN1, HUGE1; engine)
+- **⬆️ Prepare N** (owner 12-02 23:08: "-N wait to a random ally 'waiting' card"): on play, one random ally still Waiting (never itself) loses N Wait, never below 0. Priced 2.0 a point (estimate). On Frostmoon Howler and Bumblebee Queen (Map 21), Prepare 1; budgets in band (fill 0.98 / 0.90). Look: `⏳ -N` float, the Wait ring ticks down; icon 🔔.
+- **The coin** (owner 12-01 00:03): this round's first striker resolves first on ties: round start (Regeneration, On Round Start, Per Turn), the upkeep (On Ready, Explode, per-turn gains) and a death sweep's pass (was player 1 first everywhere). A unit played into an enemy Ambush / Sentry: the coin holder strikes first; without the coin the Ambush lands first and a unit it kills does no Pounce / On Play. A 🪙 on the holder's bramble (the engine's coin; a single-unit pass such as Hype keeps it; a resumed match keeps it). Card-matrix against base: 0 failures, 55 results differ, 52 in event order only, 3 matches change (match187 open: winner 1 -> 2; match78 gravity: Health 96 -> 99; match194 gravity: 19 -> 20 rounds); the golden is already stale on base, not updated. The road moves (no measure: balance later).
+- **Huge** (owner 11-30 23:57: "takes up 2 slots. Is considered a -1"): on an open board it takes its slot and a free one beside it (outer first); can't be played without that room. One unit (one Health, one turn); an enemy facing either half hits it; it swings at what faces its own slot, else its other half, else the bramble; it can't be moved; death frees both slots; Gravity rows: one place. Priced -1. On the Sperm Whale Elder (Map 32). Nothing else may stand in, move into or be spawned into its second slot; a sweep, prong or column burst hits it once. The card sits half a slot over its tail cell (shots `docs/screens/eng1202/`); the CPU, co-op seats and the "+" targets only offer slots with room; on a Gravity board its text says it takes 1 slot.
+- Texts in 12 packs (`tools/i18n_2026_12_02_eng1202.json`); `canonical/skill-costs.json`, `skill-delivery.json`, `skill-counters.json`; test `tests/eng1202-2026-12-02.js`.
 
 ## 2026-12-02 Package CHEST1 (dungeon reward chest; owner 21:41 "do a good chest opening animation. maybe for dungeons reward")
 - **Chest:** a pixel chest (`FX.V.chestOpen`, bramblewood-fx-v.js section 10) lands with a thud and dust, wobbles 1-4 times by its rarest item while that rarity's colour leaks from the seam, bursts open (flash, rays, sparks in that colour), the loot rises one by one (rarest last), Collect. Tap to skip; a second tap or 2.6 s closes it.

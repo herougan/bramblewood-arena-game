@@ -437,7 +437,9 @@
   "warningColours": "none",
   "wound": "none",
   "crack": "none",
-  "excavate": "none"
+  "excavate": "none",
+  "prepare": "none",
+  "huge": "none"
  },
  "swing": [
   "boomerang",
@@ -621,6 +623,8 @@
   "weaponMaster": "ENG40: its arrow bonus as Fletcher's: arrows only (see fletcher)",
   "wound": "MAPORDER1-E (2026-12-01): rides the melee hit, as Wither",
   "crack": "MAPORDER1-E (2026-12-01): rides every hit and shot (SKILLDIST1: a drop shot carries it); strips Shield before the damage",
-  "excavate": "MAPORDER1-E (2026-12-01): On Play, Revive's Fossil kind: no hit of its own"
+  "excavate": "MAPORDER1-E (2026-12-01): On Play, Revive's Fossil kind: no hit of its own",
+  "prepare": "PREPARE1 (2026-12-02): On Play, a waiting ally loses Wait: no hit of its own",
+  "huge": "HUGE1 (2026-12-02): a body two slots wide: no hit of its own (its swing is the plain lane attack)"
  }
 }

@@ -450,21 +450,29 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   //    (trench roll-through to the next row, or a boss castle shielded while its entities stand).
   let passUpkeepIds = null, passAttackerIds = null, currentAttacker = null;
   let currentCritOn = false; // 2026-10-16: the current attacker's swing already rolled a Crit (an Exposed counter doesn't double it again)
-  let curInitiative = 2;
+  let curInitiative = 2; // who holds the coin: this round's first strike (resolveCombatInner), the next round's between rounds (resolveCombat's end)
+  // COIN1 (2026-12-02, owner 12-01 00:03: "If you have the 'coin' (priority), your skills go first on tie"): both players, the coin holder first
+  function coinFirst(players){ return curInitiative === 1 ? [players[1], players[2]] : [players[2], players[1]]; }
   let passOnlyUid = null; // Test Kit's manual Attack: only this card acts in the pass
   function inUpkeep(pl){ return !passUpkeepIds || passUpkeepIds.includes(pl.id); }
   function isSuddenDeath(){ return suddenDeath; }
   function allBoardCards(pl){ return [...pl.row.left, ...pl.row.center, ...pl.row.right]; }
+  // HUGE1 (2026-12-02, owner 11-30 23:57: "takes up 2 slots"): on an open board a Huge unit stands in its slot and the one beside it
+  // (c.hugeDir -1 / +1, set by putInSlot); the second slot is its tail. One unit: one Health, one turn, one target. Gravity rows: one place.
+  function hugeTailOf(c){ return slotMode && c && c.hugeDir && Number.isInteger(c.slot) ? c.slot + c.hugeDir : null; }
+  function unitSlots(c){ const t = hugeTailOf(c); return t == null ? [c.slot] : [c.slot, t]; }
+  const hugeRoom = (pl, s, occ)=> !occ.has(s) && inSlotCols(s) && !eqRubbleBlocks(pl, s); // a free slot a Huge unit's tail can take
   // Keeps every card's slot consistent with the row array it lives in, and keeps the arrays sorted
   // nearest-centre first (the order the rest of the engine and the renderer already assume).
   // Cards pushed by effects/tokens without a slot (or moved to the other flank) get the next free
   // slot just beyond that flank's outermost card.
   function syncSlots(pl){
     if(!slotMode) return;
-    const used = new Set();
+    const used = new Set(allBoardCards(pl).map(hugeTailOf).filter(t=> t != null)); // HUGE1: nothing else may stand in a Huge unit's tail
+    const fixC = used.has(0) ? pl.row.center.splice(0) : []; // HUGE1: a Huge tail holds the centre: a unit put there finds a slot outward
     pl.row.center.forEach(c=>{ c.slot = 0; used.add(0); });
-    [['left',-1],['right',1]].forEach(([side,sign])=>{
-      const keep = [], fix = [];
+    [['left',-1],['right',1]].forEach(([side,sign], si)=>{
+      const keep = [], fix = si ? [] : fixC.map(c=>{ c.slot = null; return c; });
       pl.row[side].forEach(c=>{
         if(Number.isInteger(c.slot) && Math.sign(c.slot)===sign && !used.has(c.slot)){ used.add(c.slot); keep.push(c); }
         else fix.push(c);
@@ -502,17 +510,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(recordEvents && events) events.push({type:'converge', side:sideOf(srcPid), defId:srcCard.defId, uid:srcCard.uid, targetSide:sideOf(pid), moves});
     });
   }
-  function occupiedSlots(pl){ syncSlots(pl); const set = new Set(); allBoardCards(pl).forEach(c=>{ if(c.hp>0) set.add(c.slot); }); return set; }
+  function occupiedSlots(pl){ syncSlots(pl); const set = new Set(); allBoardCards(pl).forEach(c=>{ if(c.hp>0) unitSlots(c).forEach(sl=> set.add(sl)); }); return set; } // + a Huge unit's tail (HUGE1)
   // Legal placement slots in open/gladiator: any empty slot next to one of your live cards, or the
   // centre when you have nothing on the field.
   // 2026-10-19 (package BU, owner on an iPhone: "You should always be able to play a card in the centre column."): the centre
   // column (slot 0) is legal whenever it is empty, even when none of your units stands beside it (a row pushed or thinned to one
   // side, e.g. units at 2..4 after the ones at 0 and 1 died). Every other slot still needs a live unit of yours beside it.
-  function legalSlots(pl){
+  function legalSlots(pl, defId){
     if(!slotMode) return [];
     const occ = occupiedSlots(pl);
+    // HUGE1 (2026-12-02): a Huge card (defId) needs a free slot beside the one it goes into, for its tail
+    if(defId && ((CARD_DEFS[defId] || {}).effects || {}).huge) return legalSlots(pl).filter(sl=> hugeRoom(pl, sl - 1, occ) || hugeRoom(pl, sl + 1, occ));
     // A cage (Caged Fight) takes its slot but isn't one of your cards: it doesn't open the slots beside it.
-    const own = new Set(); allBoardCards(pl).forEach(c=>{ if(c.hp>0 && !c.cageOf) own.add(c.slot); });
+    const own = new Set(); allBoardCards(pl).forEach(c=>{ if(c.hp>0 && !c.cageOf) unitSlots(c).forEach(sl=> own.add(sl)); }); // + a Huge unit's tail opens the slot beyond it (HUGE1)
     if(own.size===0) return (occ.has(0) ? [-1, 1].filter(n=> !occ.has(n)) : [0]).filter(sl=> !eqRubbleBlocks(pl, sl) && inSlotCols(sl)); // + Rubble (EQ, 2026-10-19); + slotCols (AR3)
     const out = new Set();
     own.forEach(sl=>{ [sl-1, sl+1].forEach(n=>{ if(!occ.has(n)) out.add(n); }); });
@@ -522,8 +532,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Resolves a placement request to a concrete slot: a number is taken as-is if legal; a
   // 'left'/'right'/'center' string (L/R buttons, AI, leader summon) picks the legal slot on that
   // side nearest the centre, falling back to the other side. Returns null if nothing is legal.
-  function resolvePlacementSlot(pl, side){
-    const legal = legalSlots(pl);
+  function resolvePlacementSlot(pl, side, defId){
+    const legal = legalSlots(pl, defId); // + a Huge card's room (HUGE1)
     if(!legal.length) return null;
     if(typeof side==='number') return legal.includes(side) ? side : null;
     const want = side==='left' ? -1 : (side==='right' ? 1 : 0);
@@ -531,7 +541,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const same = legal.filter(sl=> want===0 || sl===0 || Math.sign(sl)===want).sort(byDist);
     return (same.length ? same : legal.slice().sort(byDist))[0];
   }
-  function frontCardAt(pl, slot){ return allBoardCards(pl).find(c=> c.hp > 0 && c.slot === slot) || null; }
+  function frontCardAt(pl, slot){ return allBoardCards(pl).find(c=> c.hp > 0 && (c.slot === slot || hugeTailOf(c) === slot)) || null; } // + a Huge unit's tail (HUGE1)
   function legalReserveSlots(pl, r){
     if(!pl || !pl.reserve || !(r >= 1 && r <= pl.reserve.length)) return [];
     const ahead = r === 1 ? new Set(allBoardCards(pl).filter(c=> c.hp > 0 && Number.isInteger(c.slot)).map(c=> c.slot)) : new Set(Object.keys(pl.reserve[r-2]).map(Number));
@@ -548,7 +558,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // with a homeRow: every other row of the side); their centres are never a cell for this player, whatever stands beside them. Every other
   // free cell follows the rule above. The W10 interim exception (an ally in your centre opened the slots beside it) is no longer needed for
   // plays; it stays only as a safety net for a unit MOVED into your centre (a pull to the centre), so a player is never shut out.
-  function ownedCells(pl, mine, homeRow, otherHomes){
+  function ownedCells(pl, mine, homeRow, otherHomes, defId){ // + defId: a Huge card's front-row cells need room for its tail (HUGE1)
     if(!slotMode || !pl) return [];
     const nRows = 1 + (pl.reserve ? pl.reserve.length : 0), occ0 = occupiedSlots(pl);
     const others = new Set(homeRow == null ? (otherHomes || []) : (otherHomes || Array.from({length: nRows}, (_, r)=> r)).filter(r=> r !== homeRow));
@@ -557,11 +567,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const units = r=> r === 0 ? allBoardCards(pl).filter(c=> c.hp > 0 && Number.isInteger(c.slot) && !c.cageOf)
       : Object.keys(pl.reserve[r-1] || {}).map(k=> pl.reserve[r-1][k]).filter(c=> c && c.hp > 0 && Number.isInteger(c.slot));
     let own = 0;
-    for(let r = 0; r < nRows; r++) units(r).forEach(c=>{ if(!mine(c, r)) return; own++; add(r, c.slot - 1); add(r, c.slot + 1); add(r - 1, c.slot); add(r + 1, c.slot); });
+    for(let r = 0; r < nRows; r++) units(r).forEach(c=>{ if(!mine(c, r)) return; own++; (r ? [c.slot] : unitSlots(c)).forEach(sl=>{ add(r, sl - 1); add(r, sl + 1); add(r - 1, sl); add(r + 1, sl); }); }); // + both halves of a Huge unit (HUGE1)
     if(homeRow != null){ add(homeRow, 0);
       // nothing of yours on the board and another unit holds your row's centre (ENG17: only by a move now, never a play): the slots beside it
       if(!own && !free(homeRow, 0)){ add(homeRow, -1); add(homeRow, 1); } }
-    return [...out.values()].sort((a, b)=> a.row - b.row || a.slot - b.slot);
+    const huge = defId && ((CARD_DEFS[defId] || {}).effects || {}).huge;
+    return [...out.values()].filter(x=> !huge || x.row || hugeRoom(pl, x.slot - 1, occ0) || hugeRoom(pl, x.slot + 1, occ0)).sort((a, b)=> a.row - b.row || a.slot - b.slot);
   }
   // 2026-10-23 (package AR3): a free cell of the board, for placeCard's popts.freeSlot (a co-op seat plays into any free cell of its own
   // half, not only beside a unit): row 0 = the front, r >= 1 = that reserve row. Inside slotCols, no Rubble on the front.
@@ -688,7 +699,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function rowTargetAt(foe, sl, viewer){ // viewer (ENG15, 2026-10-31): a True Sight striker finds an Invisible unit
     if(!foe) return null;
     const hittable = c=> !!(c && !c.gap && c.hp > 0 && !c.cageOf && !isInvisible(c, viewer));
-    const f = allBoardCards(foe).find(c=> c.slot === sl && hittable(c)); if(f) return {card:f, row:0};
+    const f = allBoardCards(foe).find(c=> unitSlots(c).includes(sl) && hittable(c)); if(f) return {card:f, row:0}; // + a Huge unit's tail (HUGE1)
     for(let r = 0; r < (foe.reserve || []).length; r++){ const c = foe.reserve[r][sl]; if(hittable(c)) return {card:c, row:r + 1}; }
     return null;
   }
@@ -715,6 +726,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // (reserveStrike, a middle- / back-row unit's strike as damageCard alone, is gone since 2026-10-19, package TS: that strike is now
   // the unit's real swing in resolveCombat's main order, see rowSwing there; reserveVolley runs it one unit per pass.)
   function putInSlot(pl, card, slot){
+    // HUGE1 (2026-12-02): a Huge unit's tail takes the free slot beside it, the outer one first (from the centre: the right); none free: one slot
+    if(slotMode && effectsOf(card).huge){ const occ = occupiedSlots(pl), out = Math.sign(slot) || 1; card.hugeDir = [out, -out].find(d=> hugeRoom(pl, slot + d, occ)) || 0; }
     card.slot = slot;
     const side = slot===0 ? 'center' : (slot<0 ? 'left' : 'right');
     pl.row[side].push(card);
@@ -1885,13 +1898,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // 2026-10-22 (package FX2, owner 14:12: "Landslide 1/4 chance to deal 3"): 3 (was 5); a map's own landslideDmg is capped at HAZARD_HIT_MAX (5).
     if(rules.landslide && rnd() < landslideOdds()){ const n = hazardHit(rules.landslideDmg, LANDSLIDE_DMG); const cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c)) return; victims.push([pid, c]); }));
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'landslide', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'physical', 'landslideHit')); } }
     // FIELD3 (2026-12-01): Icefall (rules.icefall %, default 25): Landslide's rule as falling ice: three columns, 3 cold, Flyers and Mountain Climbers spared.
     if(rules.icefall && rnd() < Math.min(100, fxN(rules.icefall, 25)) / 100){ const n = LANDSLIDE_DMG, cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c)) return; victims.push([pid, c]); }));
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
     // Crushing Depths: N (5) water damage to every unit; Tide units and Swimmers take half (rounded down); water Resist halves it again.
@@ -2073,8 +2086,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const scorchSweep = ()=>{ const cols = {1: combatColumnsOf(players[1]), 2: combatColumnsOf(players[2])};
       const keys = [...new Set([...Object.keys(cols[1]), ...Object.keys(cols[2])].map(Number))].sort((x, y)=> x - y);
       if(recordEvents && events) events.push({type:'fieldTick', field:'wildfireSweep', round, cols: keys, dmg: VOLCANO_EVERY});
+      const seen = new Set(); // HUGE1 (2026-12-02): a Huge unit's two columns burn it once
       keys.forEach(col=> [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
-        if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c)) return;
+        if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c) || seen.has(c)) return; seen.add(c);
         const hp0 = c.hp; damageCardFlat(c, VOLCANO_EVERY, 'heat'); burnt = true;
         if(recordEvents && events) events.push({type:'fieldTick', field:'wildfire', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); })); }; // FX3 (2026-10-23)
     // Comets (2026-10-14, user: "After eruption, the cycle resets, but for the next 3 turns, comets rain down, dealing 2-5 (random)
@@ -2225,7 +2239,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const ps = players || curPlayers, pl = ps && [ps[1], ps[2]].find(p=> p && rowsUnitsOf(p).includes(c)); return pl ? !ritualMet(pl, c) : true; }
   // a column map (combatColumnsOf / rowColsOf) with the units in their Ritual left out: the enemy's view of the line
   function ritualOut(cols){ if(!cols || !Object.keys(cols).some(k=> cols[k] && inRitual(cols[k].card))) return cols;
-    const m = {}; Object.keys(cols).forEach(k=>{ if(!(cols[k] && inRitual(cols[k].card))) m[k] = cols[k]; }); return m; }
+    const m = {}; Object.getOwnPropertyNames(cols).forEach(k=>{ if(!(cols[k] && inRitual(cols[k].card))) Object.defineProperty(m, k, Object.getOwnPropertyDescriptor(cols, k)); }); return m; } // + a Huge unit's tail, still hidden from loops (HUGE1)
   // Devour, Sacrifice and Beware need per-unit skills sometimes (Devour can grant one), so a devoured unit moves to a
   // derived definition: a copy of its card with the granted skills merged in. derivedDefs is exported so the app can
   // render it.
@@ -2313,7 +2327,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(slotMode){
       syncSlots(players[1]); syncSlots(players[2]);
       const edge = Math.max(1, ...[1,2].flatMap(pid=> players[pid] ? (tRow ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).filter(c=> c.hp > 0 && !c.gap).map(c=> Math.abs(c.slot)) : []));
-      const s0 = t.slot, occ = new Map((tRow ? Object.values(rowMap).filter(c=> c && !c.gap) /* a body not yet swept still holds its slot */ : allBoardCards(pl).filter(live)).filter(c=> c !== t).map(c=> [c.slot, c]));
+      const s0 = t.slot, occ = new Map((tRow ? Object.values(rowMap).filter(c=> c && !c.gap) /* a body not yet swept still holds its slot */ : allBoardCards(pl).filter(live)).filter(c=> c !== t).flatMap(c=> unitSlots(c).map(sl=> [sl, c]))); // + a Huge unit's tail: crashed into (HUGE1)
       // 2026-10-21 (package BX, owner: "the enemy pushed my units to the left. It failed as there were no more units in that direction,
       // it was the 'frontier'. This shouldn't be the case, the unit should be pushed by Wave 1."): the board's edge no longer stops a
       // push; the frontier, the one column just past the outermost unit (the slot a card could be played into beside it), is open, so a
@@ -4435,7 +4449,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       rowGroups.forEach(group=>{ const live = group.filter(c=> c && c.hp > 0 && !c.gap);
         let posOf;
         if(slotMode){ syncSlots(pl); posOf = c=> c.slot; } else { const order = physicalRowOrder(pl); posOf = c=> order.indexOf(c); }
-        const taken = new Set(live.map(posOf));
+        const taken = new Set(live.flatMap(c=> slotMode ? unitSlots(c) : [posOf(c)])); // + a Huge unit's tail is a filled slot (HUGE1)
         live.forEach(c=>{ const e = (CARD_DEFS[c.defId]||{}).effects || {};
           const pv = v=> Array.isArray(v) ? [Number(v[0])||0, Number(v[1])||0] : (v === true ? [1,1] : [Number(v)||0, Number(v)||0]);
           let a = 0, h = 0; const p = posOf(c), near = [p-2, p-1, p+1, p+2];
@@ -4734,6 +4748,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(slotMode){
       syncSlots(pl);
       allBoardCards(pl).forEach(c=>{ map[c.slot] = {kind:'card', card:c, dir: c.slot<0 ? 1 : (c.slot>0 ? -1 : 0)}; });
+      // HUGE1 (2026-12-02): the tail column looks up the unit, non-enumerable so column loops meet it once (area hits dedupe their lookups)
+      allBoardCards(pl).forEach(c=>{ const t = hugeTailOf(c); if(t != null && !map[t]) Object.defineProperty(map, t, {value:{kind:'card', card:c, dir: t<0 ? 1 : (t>0 ? -1 : 0), tail:true}, enumerable:false}); });
       return map;
     }
     if(pl.row.center.length>1) throw new Error('combatColumnsOf: row.center held '+pl.row.center.length+' cards — it must never hold more than 1 (see placeCard\'s auto-center-if-empty rule and the collapse-in refill guard)');
@@ -4777,6 +4793,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(slotMode){
       const e = enemyCols[myCol];
       if(e && e.kind==='card' && e.card.hp>0 && e.card.diveAloft == null /* ENG32 (2026-11-07, owner 09:47 #11): a diver aloft / under / low doesn't block: the swing goes on to its bramble */ && !inRitual(e.card) /* ENG-RC1 (2026-11-12): nor one in its Ritual */ && e.card.playingDead == null /* ENG36 (2026-11-08): nor a unit playing dead (Thanatosis) */){ e.col = myCol; return e; }
+      const me = myCols && myCols[myCol], tail = me && !me.tail ? hugeTailOf(me.card) : null;
+      if(tail != null) return resolveLiveTarget(null, enemyCols, tail); // HUGE1 (2026-12-02): nothing faces a Huge unit's own column: it swings at what faces its tail
       return {kind:'hq'}; // empty column opposite: castle (Gladiator: routed into the enemy leader by damageHQ)
     }
     const myKeys = Object.keys(myCols).map(Number).sort((a,b)=>a-b);
@@ -5232,8 +5250,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(popts && popts.parasiteOn != null){ if(!isParasiteDef(CARD_DEFS[hc.defId]) || popts.reserve || evoBase) return false;
       paraHost = parasiteTargets(players, playerId).find(c=> c.uid === popts.parasiteOn) || null; if(!paraHost) return false; }
     // popts.freeSlot (2026-10-23, package AR3): a numeric side is taken as-is when that cell is free (freeCellOk), beside a unit or not
-    const freeFront = !!(popts && popts.freeSlot && !popts.reserve && !evoBase && typeof side === 'number' && freeCellOk(pl, 0, side));
-    const targetSlot = slotMode && !evoBase ? (freeFront ? side : resolvePlacementSlot(pl, side)) : null;
+    const freeFront = !!(popts && popts.freeSlot && !popts.reserve && !evoBase && typeof side === 'number' && freeCellOk(pl, 0, side) && (!((CARD_DEFS[hc.defId] || {}).effects || {}).huge || [side - 1, side + 1].some(n=> hugeRoom(pl, n, occupiedSlots(pl))))); // + a Huge card's room (HUGE1)
+    const targetSlot = slotMode && !evoBase ? (freeFront ? side : resolvePlacementSlot(pl, side, hc.defId)) : null; // + a Huge card's room (HUGE1)
     const fdef = CARD_DEFS[hc.defId];
     const firstCardEver = !pl.cardsPlayedEver; // Vanguard (2026-10-17): the first card this player plays this game (any card)
     if(fdef && fdef.field && FIELDS[fdef.field.id]){ pl.cardsPlayedEver = (pl.cardsPlayedEver||0) + 1;
@@ -5300,8 +5318,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId:hc.defId, uid:boardCard.uid, boardSide:actualSide, slot:boardCard.slot, consterned: boardCard.consterned || undefined}); eng26LeaderBoonEvent(boardCard, sideOf(playerId), events); /* ENG26 */ // + Consternation (2026-10-16)
     if(boardCard.vanguardUp && recordEvents && events) events.push({type:'statusFx', kind:'vanguard', side:sideOf(playerId), attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:sideOf(playerId), targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:boardCard.vanguardUp}); // Vanguard (2026-10-17)
     boardCard._readyAtPlay = true; // ENG10 (2026-10-26, ENG9-7): its Wait-0 Ready comes from readyOnArrival below, not from applyOnSpawnEffects
-    applyOnSpawnEffects(players, sideOf, playerId, boardCard, stats, events);
-    fireSpawnFamilyTriggers(players, sideOf, playerId, boardCard, stats, events, 'played');
+    arriveWithCoin(players, sideOf, playerId, boardCard, stats, events);
     // Chained (Devilry, 2026-09-17, per explicit request: "other ways like when opponent unit
     // enters the battlefield"): every chained card belonging to the OPPONENT of whoever just
     // played this card gets its enemySpawn break condition checked — "opponent" is from each
@@ -5320,6 +5337,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return true;
   }
 
+  // COIN1 (2026-12-02): an arrival meeting an enemy Ambush / Sentry is a tie: without the coin the enemy strikes first, and a unit it kills does no arrival skills.
+  function arriveWithCoin(players, sideOf, playerId, boardCard, stats, events){
+    const watched = curInitiative !== playerId && upkeepUnitsOf(players[otherId(playerId)]).some(a=> a && a.hp > 0 && (effectsOf(a).ambush || trigsOf(CARD_DEFS[a.defId]).some(t=> t.on === 'onEnemyEnter')));
+    if(watched) springAmbush(players, sideOf, playerId, boardCard, stats, events);
+    if(boardCard.hp > 0) applyOnSpawnEffects(players, sideOf, playerId, boardCard, stats, events);
+    fireSpawnFamilyTriggers(players, sideOf, playerId, boardCard, stats, events, 'played');
+  }
   // Debug spawn (2026-09-22, Test Suite feature — Sandbox Test Battle mode, tasks #309-314):
   // places ANY card directly onto a player's board, bypassing every real-match gate placeCard
   // enforces — no hand slot to remove it from, no Lumber/Grace/Devilry/Exile cost paid, no
@@ -5337,13 +5361,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const boardCard = makeBoardCard(defId);
     applyArrivalPerks(pl, boardCard);
     let actualSide;
-    if(slotMode){ const sl = resolvePlacementSlot(pl, side); if(sl===null) return false; actualSide = putInSlot(pl, boardCard, sl); }
+    if(slotMode){ const sl = resolvePlacementSlot(pl, side, defId); if(sl===null) return false; actualSide = putInSlot(pl, boardCard, sl); }
     else { actualSide = pl.row.center.length===0 ? 'center' : side; pl.row[actualSide].push(boardCard); }
     ensureStat(stats, sideOf(playerId), defId).played++;
     if(recordEvents && events) events.push({type:'play', side:sideOf(playerId), defId, uid:boardCard.uid, boardSide:actualSide, slot:boardCard.slot});
     boardCard._readyAtPlay = true; // ENG10 (2026-10-26, ENG9-7): its Wait-0 Ready comes from readyOnArrival below, not from applyOnSpawnEffects
-    applyOnSpawnEffects(players, sideOf, playerId, boardCard, stats, events);
-    fireSpawnFamilyTriggers(players, sideOf, playerId, boardCard, stats, events, 'played');
+    arriveWithCoin(players, sideOf, playerId, boardCard, stats, events);
     const opponent = players[otherId(playerId)];
     ['left','center','right'].forEach(s=> opponent.row[s].forEach(c=>{
       if(c.hp>0 && c.chained) maybeBreakChain(players, sideOf, otherId(playerId), c, stats, events, {kind:'enemySpawn'});
@@ -5365,7 +5388,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // null when nothing is free within 15 columns. Every unit an ability puts on an open board's front row comes through here (Spawn,
   // Spawner, Brood, Twin, Sprout, Duplicate, a death's tokens, On Attacked spawns, Mirage, a Relic); a raid's middle / back rows keep
   // rowFreeSlotNear, the same rule within that row.
-  function nearestFreeSlot(pl, s0, selfOk){ syncSlots(pl); const used = new Set(allBoardCards(pl).map(c=> c.slot)), free = sl=> !used.has(sl); s0 = Number.isInteger(s0) ? s0 : 0;
+  function nearestFreeSlot(pl, s0, selfOk){ syncSlots(pl); const used = new Set(allBoardCards(pl).flatMap(unitSlots)), /* + a Huge unit's tail (HUGE1) */ free = sl=> !used.has(sl); s0 = Number.isInteger(s0) ? s0 : 0;
     if(selfOk && free(s0)) return s0;
     for(let d = 1; d < 16; d++){ const a = free(s0 - d), b = free(s0 + d); if(a && b) return rnd() < .5 ? s0 - d : s0 + d; if(a) return s0 - d; if(b) return s0 + d; }
     return null; }
@@ -5392,10 +5415,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       allBoardCards(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf && !stuckFast(c) && effectsOf(c).restless).forEach(c=>{ // + Webbed (2026-10-17)
         syncSlots(pl); syncSlots(foe);
         const foes = allBoardCards(foe).filter(x=> x && !x.gap && x.hp > 0 && !x.cageOf && Number.isInteger(x.slot)); if(!foes.length) return;
-        const s0 = c.slot; if(foes.some(x=> x.slot === s0)) return;
-        const best = Math.min(...foes.map(x=> Math.abs(x.slot - s0))); const near = foes.filter(x=> Math.abs(x.slot - s0) === best);
-        const dirs = [...new Set(near.map(x=> Math.sign(x.slot - s0)))]; const dir = dirs.length > 1 ? (rnd() < .5 ? -1 : 1) : dirs[0];
-        const d = s0 + dir, other = allBoardCards(pl).find(x=> x !== c && x.slot === d && !x.gap) || null;
+        const s0 = c.slot, fs = foes.flatMap(unitSlots); if(fs.includes(s0)) return; // + a Huge foe's tail faces it too (HUGE1)
+        const best = Math.min(...fs.map(sl=> Math.abs(sl - s0))); const near = fs.filter(sl=> Math.abs(sl - s0) === best);
+        const dirs = [...new Set(near.map(sl=> Math.sign(sl - s0)))]; const dir = dirs.length > 1 ? (rnd() < .5 ? -1 : 1) : dirs[0];
+        const d = s0 + dir, other = allBoardCards(pl).find(x=> x !== c && (x.slot === d || hugeTailOf(x) === d) && !x.gap) || null; // + a Huge unit's tail (HUGE1)
         if(other && other.hp > 0 && (stuckFast(other) || other.cageOf)) return;
         c.slot = d; if(other) other.slot = s0; relayoutRow(pl);
         if(recordEvents && events) events.push({type:'restless', side:sideOf(pid), uid:c.uid, defId:c.defId, from:s0, to:d, swapUid: other ? other.uid : null});
@@ -5780,7 +5803,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const pl = players[playerId];
     if(!CARD_DEFS[defId]) return false;
     if(!canPlay(pl, defId, null)) return false;
-    const leaderSlot = slotMode ? resolvePlacementSlot(pl, side) : null;
+    const leaderSlot = slotMode ? resolvePlacementSlot(pl, side, defId) : null;
     if(slotMode && leaderSlot===null) return false;
     pl.lumber -= costOfCard(defId);
     pl.grace -= graceCostOfCard(defId); payOreCosts(pl, defId);
@@ -5808,8 +5831,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     eng26LeaderBoonEvent(boardCard, sideOf(playerId), events); // ENG26
     if(boardCard.surged && recordEvents && events) events.push({type:'statusFx', kind:'surge', side:sideOf(playerId), attUid:boardCard.uid, attDefId:defId, targetSide:sideOf(playerId), targetUid:boardCard.uid, targetDefId:defId, atk:rules.bossSurge.atk||0, hp:rules.bossSurge.hp||0});
     boardCard._readyAtPlay = true; // ENG10 (2026-10-26, ENG9-7): its Wait-0 Ready comes from readyOnArrival below, not from applyOnSpawnEffects
-    applyOnSpawnEffects(players, sideOf, playerId, boardCard, stats, events);
-    fireSpawnFamilyTriggers(players, sideOf, playerId, boardCard, stats, events, 'played');
+    arriveWithCoin(players, sideOf, playerId, boardCard, stats, events);
     const opp = players[otherId(playerId)];
     ['left','center','right'].forEach(s=> opp.row[s].forEach(c=>{
       if(c.hp>0 && c.chained) maybeBreakChain(players, sideOf, otherId(playerId), c, stats, events, {kind:'enemySpawn'});
@@ -6097,7 +6119,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const f = floorAt(en.pid, en.to); if(!f) continue;
         floorTrigs(players, sideOf, en.pid, f, c, 'onEnterSlot', stats, events);
         if(f.kind === 'ice' && c.hp > 0 && !floorImmune(c, f) && !stuckFast(c) && !c.cageOf){
-          const live = new Set(allBoardCards(pl).filter(x=> x && x !== c && !x.gap && x.hp > 0).map(x=> x.slot));
+          const live = new Set(allBoardCards(pl).filter(x=> x && x !== c && !x.gap && x.hp > 0).flatMap(unitSlots)); // + a Huge unit's tail (HUGE1)
           const free = d=> Math.abs(en.to + d) <= EQ_DEF.iceEdge && !live.has(en.to + d);
           let dir = en.fresh || en.from === en.to ? (rnd() < .5 ? -1 : 1) : Math.sign(en.to - en.from);
           if(!free(dir) && (en.fresh || en.from === en.to)) dir = -dir;
@@ -6358,7 +6380,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const q = eq2DropQ.splice(0, eq2DropQ.length);
     q.forEach(({nc, slot, hostUid})=>{ const pid = nc.parasitePid, pl = players && players[pid]; if(!pl) return;
       nc.parasiteOf = null; nc._eqAt = null;
-      const free = slotMode && Number.isInteger(slot) && inSlotCols(slot) && !allBoardCards(pl).some(c=> c && !c.gap && c.hp > 0 && c.slot === slot);
+      const free = slotMode && Number.isInteger(slot) && inSlotCols(slot) && !allBoardCards(pl).some(c=> c && !c.gap && c.hp > 0 && unitSlots(c).includes(slot)); // + a Huge unit's tail (HUGE1)
       if(free && nc.hp > 0){ const lane = putInSlot(pl, nc, slot); relayoutRow(pl);
         if(recordEvents && events){ events.push({type:'parasiteDrop', side:sideOf(pid), uid:nc.uid, defId:nc.defId, slot, placed:true, hostUid, atk:nc.atk, hp:nc.hp, maxHp:nc.maxHp});
           events.push({type:'spawn', side:sideOf(pid), defId:nc.defId, count:1, cause:'parasite', uids:[nc.uid], lane, slot}); } }
@@ -6485,7 +6507,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const sk1N = (src, k)=> numN((src && src.effects ? src.effects : effectsOf(src))[k], SK1_DEF[k]);
   const sk1Ev = (events, ev)=>{ if(recordEvents && events) events.push(ev); };
   // Anchor: one more reason stuckFast says no.
-  function sk1Anchored(c){ return !!(c && effectsOf(c).anchor); }
+  function sk1Anchored(c){ return !!(c && (effectsOf(c).anchor || hugeTailOf(c) != null)); } // + a Huge unit in its two slots can't be moved (HUGE1, 2026-12-02)
   // Exposed: a hiding dodge (SK1_HIDING) doesn't roll on an Exposed unit.
   function sk1Unhidden(c, reason){ return !!(c && c.exposed > 0 && SK1_HIDING.has(reason)); }
   // An Exposed Stealth attacker swings as anyone does: its def is seen without its hiding keys while it is Exposed.
@@ -6685,8 +6707,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(recordEvents && events) events.push({type:'bloodlustLeap', side:sideOf(pid), uid:c.uid, defId:c.defId, from:s0, to:c.slot, row:myRow, targetSide:sideOf(otherId(pid)), targetUid:t.uid, targetDefId:t.defId});
       runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onMove', stats || {}, events, {movedCard: c});
       return true; }
-    if(allBoardCards(foe).some(x=> x && !x.gap && x.hp > 0 && x.slot === c.slot)) return false; // something stepped in front of it already
-    const mine = new Set(allBoardCards(me).filter(x=> x && !x.gap && x.hp > 0 && x !== c).map(x=> x.slot));
+    if(frontCardAt(foe, c.slot)) return false; // something stepped in front of it already (+ a Huge unit's tail, HUGE1)
+    const mine = new Set(allBoardCards(me).filter(x=> x && !x.gap && x.hp > 0 && x !== c).flatMap(unitSlots));
     const prey = allBoardCards(foe).filter(x=> x && !x.gap && x.hp > 0 && !x.cageOf && !isStructureCard(x) && !isInvisible(x) && Number.isInteger(x.slot) && !mine.has(x.slot));
     if(!prey.length) return false;
     const s0 = c.slot, best = Math.min(...prey.map(x=> Math.abs(x.slot - s0))), near = prey.filter(x=> Math.abs(x.slot - s0) === best);
@@ -7006,7 +7028,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     'nursing', 'cure', 'kingSlayer', 'demolisher', 'predator', 'brittle', 'web', 'prayerWard', 'shieldwall', 'banner', 'herald', 'harbinger', 'corpsefeeder', 'stench',
     'proliferate', 'carrion', 'venomMaster', 'fletcher', 'herbalist', 'spiteful', 'retribution'];
   const SK3_ACTIONS = ['duplicate', 'devourGrave', 'buffAll', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'vulnerable', 'barrage', 'smokeScreen', 'magnet', 'graveCall'];
-  const SK3_KW = ['spawner', 'harbinger', 'corpsefeeder', 'warcry', 'stench', 'silence', 'stymie', 'exhaust', 'petrify'];
+  const SK3_KW = ['spawner', 'harbinger', 'corpsefeeder', 'warcry', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'prepare' /* PREPARE1 (2026-12-02) */];
   const sk3N = (e, k)=> numN(e && e[k], SK3_DEF[k]);
   function sk3Sig(e){ let s = ''; for(const k of SK3_KW) if(e[k]) s += k + ':' + JSON.stringify(e[k]) + ';'; return s; }
   // The keywords' triggers (appended to the card's own by trigsOf).
@@ -7016,6 +7038,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.corpsefeeder){ const n = sk3N(e, 'corpsefeeder'); list.push({on:'perTurn', do:'devourGrave', amount:n, amount2:n, keyword:'corpsefeeder'}); }
     if(e.warcry){ const n = sk3N(e, 'warcry'); list.push({on:'onSpawn', do:'buffAll', who:'ally', amount:n, amount2:n, keyword:'warcry'}); }
     if(e.stench) list.push({on:'onSpawn', do:'stench', who:'enemy', sub:'area', amount: sk3N(e, 'stench'), keyword:'stench'});
+    if(e.prepare) list.push({on:'onSpawn', do:'prepare', amount: numN(e.prepare, 1), keyword:'prepare'}); // PREPARE1 (2026-12-02): Prepare N, On Play
     ['silence', 'stymie', 'exhaust', 'petrify'].forEach(k=>{ if(e[k]) list.push({on:'onAttack', do:k, who:'enemy', sub:'adjacent', amount: sk3N(e, k), keyword:k}); });
     return list;
   }
@@ -7519,7 +7542,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(slotMode){
         syncSlots(players[1]); syncSlots(players[2]);
         const edge = Math.max(1, ...[1,2].flatMap(p=> players[p] ? allBoardCards(players[p]).filter(c=> c.hp > 0 && !c.gap).map(c=> Math.abs(c.slot)) : []));
-        const opts = []; for(let s = -edge; s <= edge; s++){ if(s === t.slot) continue; const o = allBoardCards(pl).find(c=> c !== t && c.slot === s && c.hp > 0 && !c.gap); if(o && (stuckFast(o) || o.cageOf)) continue; opts.push(s); }
+        const opts = []; for(let s = -edge; s <= edge; s++){ if(s === t.slot) continue; const o = allBoardCards(pl).find(c=> c !== t && (c.slot === s || hugeTailOf(c) === s) && c.hp > 0 && !c.gap); if(o && (stuckFast(o) || o.cageOf)) continue; /* + a Huge unit's tail (HUGE1) */ opts.push(s); }
         if(!opts.length) return;
         const s0 = t.slot, d = opts[Math.floor(rnd()*opts.length)], o = allBoardCards(pl).find(c=> c !== t && c.slot === d) || null;
         t.slot = d; ev.moves.push({uid:t.uid, from:s0, to:d}); if(o){ o.slot = s0; ev.moves.push({uid:o.uid, from:d, to:s0}); } relayoutRow(pl);
@@ -7634,7 +7657,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!pl || !t) return [];
     if(slotMode && Number.isInteger(t.slot)){ const r = reserveRowOf(pl, t); // a middle / back-row unit: the units beside it in its own row (2026-10-19, RR)
       if(r) return [pl.reserve[r - 1][t.slot - 1], pl.reserve[r - 1][t.slot + 1]].filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf);
-      return liveFoesOf(pl).filter(c=> c !== t && Number.isInteger(c.slot) && Math.abs(c.slot - t.slot) === 1); }
+      return liveFoesOf(pl).filter(c=> c !== t && Number.isInteger(c.slot) && unitSlots(c).some(u=> unitSlots(t).some(v=> Math.abs(u - v) === 1))); } // + beside either half of a Huge unit (HUGE1)
     const order = physicalRowOrder(pl), i = order.indexOf(t); if(i < 0) return [];
     return [order[i-1], order[i+1]].filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf);
   }
@@ -8895,6 +8918,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // and actions"): the debuff-side counterpart to Reduce Wait — delays a target's next
         // action by pushing its Wait counter UP by N rounds, instead of Stun's full skip.
         // Grant Fast-forward N (ENG23, 2026-11-04): N fast-forward tokens (Fast Forward counters) on itself (default), an ally or every ally.
+        // PREPARE1 (2026-12-02, owner 23:08: "-N wait to a random ally 'waiting' card"): one random ally of yours still Waiting (not itself) loses N Wait, never below 0
+        case 'prepare': {
+          const w = eng38Pick(upkeepUnitsOf(pl).filter(c=> c && !c.gap && !c.cageOf && c.hp > 0 && c.wait > 0 && c.uid !== boardCard.uid));
+          if(w){ const n = Math.min(w.wait, Math.max(1, Math.round(Number(t.amount) || 1))); w.wait -= n;
+            if(recordEvents && events) events.push({type:'statusFx', kind:'prepare', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:w.defId, targetUid:w.uid, amount:n, wait:w.wait}); }
+          break;
+        }
         case 'grantFastForward': {
           const who = t.who || 'self', sub = t.sub || 'adjacent', n = Math.max(1, Math.round(Number(t.amount)||1));
           if(who === 'self'){ if(eng23GrantFF(boardCard, n) && recordEvents && events) events.push({type:'statusFx', kind:'grantFastForward', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:n}); }
@@ -9183,7 +9213,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiChooseSlot(players, aiId, defId){
     if(!slotMode || !aiAim) return null;
     const d = CARD_DEFS[defId] || {}; if(d.field || d.cardType === 'spell' || d.cardType === 'equipment') return null;
-    const ai = players[aiId], foe = players[otherId(aiId)]; let legal = legalSlots(ai); if(!legal.length) return null;
+    const ai = players[aiId], foe = players[otherId(aiId)]; let legal = legalSlots(ai, defId); if(!legal.length) return null; // + a Huge card's room (HUGE1)
     const atk = Number(d.attack) || 0, hp = Number(d.health) || 0, ready = !(Number(d.wait) > 0);
     const across = sl=> aiFront(foe, sl); // FOG1 (EN, 2026-10-23): what it can see across
     // Prayer tokens (2026-10-19, package E): a Prayer unit's tokens die with it, so every CPU level keeps it out of a slot where
@@ -9389,9 +9419,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiPlanPlay(players, aiId, scored){
     const ai = players[aiId], foe = players[otherId(aiId)], smartest = aiSmartest(); let best = null;
     const better = (s, sl)=> !best || s > best.s + 1e-9 || (Math.abs(s - best.s) <= 1e-9 && sl != null && best.sl != null && (Math.abs(sl) < Math.abs(best.sl) || (Math.abs(sl) === Math.abs(best.sl) && aiLaneTie(foe, sl, best.sl) === sl)));
-    const legalAll = legalSlots(ai);
+    const legalAll0 = legalSlots(ai);
     scored.forEach(([hc, worth])=>{ if(!(worth > -50)) return; const d = CARD_DEFS[hc.defId] || {};
       const slotted = !d.cardType && !d.field && !isEvoluteDef(hc.defId) && !isParasiteDef(d);
+      const legalAll = (d.effects || {}).huge ? legalSlots(ai, hc.defId) : legalAll0; // HUGE1 (2026-12-02): a Huge card's room
       if(!slotted || !legalAll.length){ const s = worth + AI_PLAN_NEUTRAL; if(better(s, null)) best = {hc, sl: null, s}; return; }
       const pk = packPlacementFor(ai, hc.defId), legal = pk != null && legalAll.includes(pk) ? [pk] : legalAll;
       const score = aiSlotScorerSmartest(players, aiId, hc.defId);
@@ -9446,7 +9477,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiBestKillNow(players, aiId, defId){
     if(!slotMode) return 0; const d = CARD_DEFS[defId] || {}, atk = Number(d.attack) || 0; if(d.cardType || Number(d.wait) > 0 || atk <= 0) return 0;
     const foe = players[otherId(aiId)]; let best = 0;
-    legalSlots(players[aiId]).forEach(sl=>{ const f = aiFront(foe, sl); // FOG1 (EN)
+    legalSlots(players[aiId], defId).forEach(sl=>{ const f = aiFront(foe, sl); // FOG1 (EN); + a Huge card's room (HUGE1)
       if(f && atk + aiBonusVs(d, f) >= (f.hp || 0) && aiSightMissAt(defId, aiId, f) < 0.5){ const v = (f.atk || 0) + (f.hp || 0) * 0.45; if(v > best) best = v; } });
     return best;
   }
@@ -9582,7 +9613,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let best = null;
     legal.forEach(sl=>{ const a = aiFront(foe, sl); if(!a || frontCardAt(ai, sl)) return; const odds = aiSwingOdds(a); if(!(odds > 0)) return;
       const after = aiIncomingOnBramble(players, aiId, sl);
-      units.forEach(hc=>{ const d = CARD_DEFS[hc.defId], key = [incoming - after, Number(d.health)||0, -Math.abs(sl)];
+      units.forEach(hc=>{ const d = CARD_DEFS[hc.defId], key = [incoming - after, Number(d.health)||0, -Math.abs(sl)]; if((d.effects || {}).huge && !legalSlots(ai, hc.defId).includes(sl)) return; // HUGE1: its room
         if(!best || key[0] > best.key[0] || (key[0] === best.key[0] && (key[1] > best.key[1] || (key[1] === best.key[1] && key[2] > best.key[2])))) best = {hc, slot: sl, before: incoming, after, key}; }); });
     return best && best.key[0] > 0 ? best : null;
   }
@@ -9937,7 +9968,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // 2026-10-19 (package RR, owner 22:10: "all the skills should work as if they were at the front"): in a raid (RESERVE_ACTS) every row's
     // units (front, then middle, then back: upkeepUnitsOf) get their round start: Renewal, Regeneration, Bloom, Nursing, Healing, Cure,
     // Satiety, On Round Start and Per Turn; and the allies those heal are found in every row. (Was: the front row only.)
-    [players[1], players[2]].filter(inUpkeep).forEach(pl=>{
+    coinFirst(players).filter(inUpkeep).forEach(pl=>{ // COIN1 (2026-12-02): the coin holder's side first (was player 1's)
       const each = fn=> RESERVE_ACTS ? upkeepUnitsOf(pl).forEach(fn) : ['left','center','right'].forEach(side=> pl.row[side].forEach(fn)); // (live rows outside a raid, as before)
       each(c=>{
         const def = CARD_DEFS[c.defId];
@@ -10517,7 +10548,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
   }
   function endOfRoundUpkeep(players, sideOf, stats, events){
-    const p1=players[1], p2=players[2];
+    const [p1, p2] = coinFirst(players); // COIN1 (2026-12-02): the coin holder's side first (On Ready, Explode, the per-turn gains)
     sk1PunishTick(players, sideOf, stats, events); // Punish N (2026-10-19, package SK1, flagged): the round's hitters pay first
     try{ eq2ParasiteTick(players, sideOf, stats, events, true); }catch(e){} // Gorge (ENG10, 2026-10-26, PROP1-3): the second, half-strength feed as the round ends
     bleedFadeAtEnd(players, sideOf, events); // EN3 (2026-10-23)
@@ -10856,7 +10887,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events){ const sd = sideOf ? sideOf(pid) : (pid===1 ? 'A' : 'B'); events.push({type:'statusFx', kind:'exploitFade', side:sd, targetSide:sd, targetUid:c.uid, targetDefId:c.defId, amount:had}); } }); });
   }
   function removeDeadCardsPass(players, sideOf, killCredit, stats, events, kills){
-    const p1=players[1], p2=players[2];
+    const [p1, p2] = coinFirst(players); // COIN1 (2026-12-02): deaths in one pass, the coin holder's side first (was player 1's)
     const deadEntries = [];
     eng33PlayDead(players, sideOf, killCredit, events); // ENG33 (2026-11-07): Thanatosis: a first fall is no death; it plays dead at 1 Health
     [p1,p2].forEach(pl=>{
@@ -11426,9 +11457,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     passUpkeepIds = (pass && pass.upkeepIds) || null;
     passAttackerIds = (pass && pass.attackerIds) || null;
     passOnlyUid = (pass && pass.onlyUid) || null;
-    combatDepth++;
+    combatDepth++; const coin0 = curInitiative;
     try { return resolveCombatInner(players, sideOf, stats, events, firstAttackerSide); }
-    finally { combatDepth--; passUpkeepIds = null; passAttackerIds = null; passOnlyUid = null; currentAttacker = null; currentCritOn = false; }
+    finally { combatDepth--; passUpkeepIds = null; passAttackerIds = null; passOnlyUid = null; currentAttacker = null; currentCritOn = false;
+      curInitiative = pass ? coin0 : otherId(firstAttackerSide || 2); } // COIN1 (2026-12-02): a round passes the coin (the first strike alternates); a single-unit pass keeps it
   }
   function resolveCombatInner(players, sideOf, stats, events, firstAttackerSide){
     curInitiative = firstAttackerSide || 2; // On Turn Start's 'yours'/'opponent's' = who strikes first this round
@@ -11997,7 +12029,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // unit attacks").
       { const ie = attDef.effects || {}, insp = Number(ie.inspiring)||0, fric = Number(ie.friction)||0;
         // 2026-10-22 (package GD2, GD-1): + the allies in front of / behind it where the rows fight (frontBehindOf; none elsewhere).
-        if(insp > 0 || fric > 0) [liveSelf.col - 1, liveSelf.col + 1].map(col=> liveOwnCols[col]).concat(frontBehindOf(players[a.attId], a.att).map(card=> ({kind:'card', card}))).forEach(en=>{ if(!en || en.kind!=='card' || !en.card || !(en.card.hp > 0)) return; const ally = en.card;
+        if(insp > 0 || fric > 0) [liveSelf.col - 1, liveSelf.col + 1].map(col=> liveOwnCols[col]).concat(frontBehindOf(players[a.attId], a.att).map(card=> ({kind:'card', card}))).forEach(en=>{ if(!en || en.kind!=='card' || !en.card || !(en.card.hp > 0) || en.card === a.att /* its own Huge tail (HUGE1) */) return; const ally = en.card;
           // ENG21 (2026-11-03, owner 20:28, decision ENG21-1): N Inspiration tokens (+2 Attack each, they stack) until the ally's next landing hit.
           if(insp > 0){ ally.inspTokens = (ally.inspTokens||0) + insp; ally.inspired = (ally.inspired||0) + insp * INSPIRE_TOKEN_ATK; if(recordEvents && events) events.push({type:'statusFx', kind:'inspired', side:mySide, attUid:a.att.uid, attDefId:a.att.defId, targetUid:ally.uid, targetDefId:ally.defId, amount:insp * INSPIRE_TOKEN_ATK, tokens:insp, total:ally.inspTokens}); }
           if(fric > 0){ const fd = damageCardFlat(ally, fric, 'physical', a.att.defId); if(recordEvents && events) events.push({type:'friction', side:mySide, attUid:a.att.uid, attDefId:a.att.defId, targetSide:mySide, targetUid:ally.uid, targetDefId:ally.defId, dmg:fd, mods:dnModsFor(ally.uid)}); }
@@ -12021,8 +12053,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const sweepN = (attDef.effects && Number(attDef.effects.sweep) > 0 && target.kind==='card') ? Number(attDef.effects.sweep) + (((perksOfSide(mySide)||{}).brambleStorm) ? 1 : 0) : 0; // + Wildpath "Bramble Storm"
       const sweepCols = (sweepN && target.reserveRow) ? ritualOut(rowColsOf(players[a.enemyId], target.reserveRow)) /* ENG-RC1 */ : liveEnemyCols;
       const sweepNear = sweepN ? target.card : null, sweepCol = sweepN ? target.col : null;
+      const struck = new Set(target && target.kind === 'card' && target.card ? [target.card] : []); // HUGE1 (2026-12-02): one swing meets a Huge unit once, not once a column
       const sweepStrike = (col, dir)=>{
         const entry = sweepCols[col];
+        if(entry && entry.card && hugeTailOf(entry.card) != null){ if(struck.has(entry.card)) return; struck.add(entry.card); }
         if(!entry || entry.kind!=='card' || !entry.card || entry.card.hp<=0){
           if(recordEvents && events) events.push({type:'sweepWhiff', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), nearUid:sweepNear.uid, dir});
           return;
@@ -12053,6 +12087,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
             const lineTag = o=> (line && forkPlan) ? Object.assign(o, {forkSwing:forkPlan.id, forkLine:line.off, half: line.half || undefined}) : o;
             const strikeAtk = (line && line.half) ? halfAtk(atkThisRound) : atkThisRound; // (a middle / back-row swing's prong: its row share, rowHalf below, 2026-10-19 RR)
             const flankEntry = liveEnemyCols[flankCol];
+            if(flankEntry && flankEntry.card && hugeTailOf(flankEntry.card) != null){ if(struck.has(flankEntry.card)) return; struck.add(flankEntry.card); } // HUGE1: its other column
             if(flankEntry && flankEntry.kind==='card' && flankEntry.card.hp>0){
               const c2raw = flankEntry.card;
               // ENG29 (2026-11-07, owner 07:55): a Guardian takes the prong's attempt before any dodge roll; the rolls are the Guardian's own
@@ -12585,7 +12620,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
   return { ...EQ_API /* 2026-10-19 (package EQ) */, c18HabitatBonus /* CONTENT18 (2026-11-08): the app's wave summons and its test */, endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ /* 2026-11-06 (package ENG27): for its test */, isMagicDmg, blockerReady, reviveFromGrave, spendOnReady /* 2026-10-26 (package ENG9): for its test */, fortifyParts, buildSizeOf, deliveryResOf, shotRedirect /* 2026-11-03 (package ENG22): for the app and its test */, boonState: players=> boonStateOf(players && players[boonPid()]) /* 2026-10-24 (package DF3): the selfish boon's count */, redirectToGuardian /* 2026-10-22 (package GD): for its test */, adjacentOf, spellwardFor /* 2026-10-22 (package GD2): for its test; Spellward since 2026-10-23 (EN) */, aiFogFor /* 2026-10-23 (package EN, FOG1): for its test */, hitModsFor: dnModsFor /* 2026-10-22 (package DN2): the last damage marks on a unit, display only (the raid smacks) */, tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES /* 2026-10-18 (owner 23:05): the Legendary dodge hook */,
-    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */ };
+    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */ };
 }
 
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){

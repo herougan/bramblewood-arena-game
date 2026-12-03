@@ -181,3 +181,7 @@ In `bramblewood-fx-v.js` (`CUES`, from `SoundKit.prim`); `candleCatch` and `rite
 | `seaSurge` | a sea boss's water rises | a swelling low surge, a falling wash | 1.5 s |
 | `candleCatch` | a Ritual condition is met (its candle lights) | a soft fwip and a tick | 0.16 s |
 | `riteLift` | a Ritual completes (the darkness lifts) | a rising three-note shimmer | 0.5 s |
+| `ambSand` (Ambience layer) | any desert-biome map (Glass Dunes, Pale Desert) on the map and in fights; every fight under the Sandstorm field (gusts about twice as often, stronger) | a 2-4 s gust of wind and grains, 8-20 s apart (3.5-9 s in a storm); none in rain | 2-4 s |
+| `ambRumble` (Ambience layer) | volcano, lava and ash maps (kinds 2, 8, 10) and the ice volcano m22, map and fights; also at the start of rounds 1, 4, 7 of a fight | a very low 40-90 Hz swell, felt more than heard, every 25-50 s | 1.5-3 s |
+| `ambFog` (Ambience layer) | misty maps (Maps 0 and the Old Bramble) and any fight with the Fog or Mist field | a muffled breeze bed, the scene's other sounds through a 1.2 kHz lowpass, a lone far drip or bird now and then; eases in and out over 2 s | bed |
+| `ambRain` (Ambience layer) | a rainy fight or map view (or the Rain atmosphere) | the rain beds and drips over the map's own scene, whose beds drop 40%; thunder still comes from lightningStrike() | bed |

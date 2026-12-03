@@ -5227,5 +5227,14 @@
  "Faction track": "진영 트랙",
  "Your side's next faction card, and the map whose first clear gives it.": "내 진영의 다음 카드와, 첫 클리어로 그 카드를 주는 맵.",
  "Faction cards are limited: they can't be fused or melted.": "진영 카드는 한정품: 융합하거나 녹일 수 없습니다.",
+ "Prepare": "준비",
+ "When played, a random waiting ally loses {n} Wait.": "낼 때 대기 중인 무작위 아군 하나의 대기가 {n} 줄어요.",
+ "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "아직 대기 중인 아군만 골라요. 자신은 제외예요. 대기는 0 밑으로 내려가지 않아요.",
+ "Huge": "거대",
+ "Takes 2 slots. One unit: one Health, one turn.": "칸 2개를 차지해요. 유닛은 하나: 체력 하나, 행동 한 번.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "옆에 빈칸이 하나 필요해요(바깥쪽 먼저). 어느 쪽 절반을 마주한 적이든 이 유닛을 공격해요. 자기 칸을 마주한 적을, 없으면 다른 절반의 적을 공격해요. 옮길 수 없어요.",
+ "Coin: this side strikes first this round, and its skills go first on a tie.": "동전: 이번 라운드에 이쪽이 먼저 공격하고, 동시에 일어나면 스킬이 먼저 처리돼요.",
+ "{att} prepares {name}: Wait -{n}.": "{att}이(가) {name}을(를) 준비시켰어요: 대기 -{n}.",
+ "On this board it takes 1 slot.": "이 판에서는 칸 1개만 차지해요.",
  "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "포일 사본과 레벨 5 이상 카드를 꾸밉니다. 다시 탭하면 해제됩니다."
 }

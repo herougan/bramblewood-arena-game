@@ -2238,3 +2238,12 @@ Design: `docs/design/personal1-2026-12-02.md` (PERSONAL3), SKINS1 sections 1-5 (
 | Card backs (`.p3b-<slug>`, 10) | ✅ | every back of yours (deck pile, riffle, draw flips, overdraw, pack and reward backs, the Detail card's back); a rival's on their pile and their cards' flips | an SVG design in CSS (no art yet: PERSONAL6) over every kind; structure / bramble / field keep a corner glyph | static |
 
 `skinAura` (VFX2) stays in the Lab: the skins draw inside the card (one layer) instead of a second layer behind it.
+
+## 2026-12-02 additions (package ENG1202): Prepare, the coin, Huge
+Rules: `bramblewood-engine.js` (the `prepare` action, `coinFirst` / `arriveWithCoin`, `hugeTailOf`); this table only describes.
+
+| Effect | Status | Where it plays | How | Low |
+|---|---|---|---|---|
+| ⬆️ Prepare (`statusFx` prepare) | ✅ | a Prepare unit arrives and a waiting ally loses Wait | `⏳ -N` float on the ally, the Wait ring ticks down (`updateCardWaitDisplay`, waitTick's tone); a log line | as the float |
+| The coin 🪙 (`.coin-token`) | ✅ | on the bramble of the side that strikes first this round (odd rounds the enemy, even rounds you) | one small coin at the tile's corner; its tooltip says its skills go first on ties | static |
+| Huge (`.is-huge-l` / `.is-huge-r`, `.huge-tail`) | ✅ | a Huge unit on an open board | the card shifts half a slot over its tail cell (CSS `left`: GSAP owns transform and translate on cards; the shift holds while it dies), the tail cell an empty spacer with no "+" | static |
