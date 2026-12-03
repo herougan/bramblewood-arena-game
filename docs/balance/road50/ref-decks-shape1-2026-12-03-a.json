@@ -1,0 +1,517 @@
+{
+ "road": {
+  "25": {
+   "pool": 395,
+   "score": 50,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 1
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 3
+    },
+    {
+     "id": "talon-archer",
+     "name": "Talon Archer",
+     "n": 1
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Siege Rhino",
+     "n": 2
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    }
+   ],
+   "level": 4.8,
+   "generated": "2026-12-03"
+  },
+  "26": {
+   "pool": 400,
+   "score": 91.7,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "glasswing-butterfly",
+     "name": "Glasswing Butterfly",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 1
+    }
+   ],
+   "level": 4.98,
+   "generated": "2026-12-03"
+  },
+  "27": {
+   "pool": 405,
+   "score": 52.8,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "glasswing-butterfly",
+     "name": "Glasswing Butterfly",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 1
+    }
+   ],
+   "level": 5.16,
+   "generated": "2026-12-03"
+  },
+  "28": {
+   "pool": 417,
+   "score": 56.3,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "glasswing-butterfly",
+     "name": "Glasswing Butterfly",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 1
+    }
+   ],
+   "level": 5.34,
+   "generated": "2026-12-03"
+  },
+  "29": {
+   "pool": 426,
+   "score": 79.8,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    }
+   ],
+   "level": 5.52,
+   "generated": "2026-12-03"
+  },
+  "30": {
+   "pool": 437,
+   "score": 52.5,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    }
+   ],
+   "level": 5.7,
+   "generated": "2026-12-03"
+  },
+  "31": {
+   "pool": 443,
+   "score": 92.9,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "Ür-Elk",
+     "n": 1
+    },
+    {
+     "id": "ironback-gorilla",
+     "name": "Ironback Gorilla",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat Cutthroat",
+     "n": 1
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake Flock",
+     "n": 1
+    }
+   ],
+   "level": 5.88,
+   "generated": "2026-12-03"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=walk --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "walk: the cards at least 6 of 10 BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..10) hold arriving at the map, up to the middle player's copies"
+}

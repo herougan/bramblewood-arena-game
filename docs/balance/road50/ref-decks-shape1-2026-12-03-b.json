@@ -1,0 +1,424 @@
+{
+ "road": {
+  "32": {
+   "pool": 462,
+   "score": 45,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 2
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "n": 2
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "n": 3
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 3
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
+     "n": 1
+    }
+   ],
+   "level": 6.06,
+   "generated": "2026-12-03"
+  },
+  "33": {
+   "pool": 469,
+   "score": 7.3,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 2
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "n": 3
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 3
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat Cloud",
+     "n": 1
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus Icebreaker",
+     "n": 1
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "n": 1
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    }
+   ],
+   "level": 6.24,
+   "generated": "2026-12-03"
+  },
+  "34": {
+   "pool": 472,
+   "score": 52.1,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "n": 3
+    },
+    {
+     "id": "bramblewood-macaque",
+     "name": "Bramblewood Macaque",
+     "n": 3
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 3
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus Icebreaker",
+     "n": 1
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "n": 1
+    },
+    {
+     "id": "kraken-spawnling",
+     "name": "Giant Pacific Octopus",
+     "n": 1
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "stag-beetle",
+     "name": "Stag Beetle",
+     "n": 2
+    }
+   ],
+   "level": 6.42,
+   "generated": "2026-12-03"
+  },
+  "36": {
+   "pool": 474,
+   "score": 27.1,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "n": 3
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "n": 1
+    },
+    {
+     "id": "ossuary-lammergeier",
+     "name": "Ossuary Lammergeier",
+     "n": 1
+    },
+    {
+     "id": "stag-beetle",
+     "name": "Stag Beetle",
+     "n": 2
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe Herald",
+     "n": 1
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
+     "n": 1
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    }
+   ],
+   "level": 6.78,
+   "generated": "2026-12-03"
+  },
+  "41": {
+   "pool": 488,
+   "score": 86.5,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "n": 3
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "n": 1
+    },
+    {
+     "id": "stag-beetle",
+     "name": "Stag Beetle",
+     "n": 2
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
+     "n": 1
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "n": 2
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "n": 1
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "upside-down-bat",
+     "name": "Upside-Down Bat",
+     "n": 1
+    }
+   ],
+   "level": 7.68,
+   "generated": "2026-12-03"
+  },
+  "42": {
+   "pool": 488,
+   "score": 81.3,
+   "cards": [
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "n": 2
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern Strider",
+     "n": 1
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "n": 3
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "n": 1
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
+     "n": 1
+    },
+    {
+     "id": "clap-net-trapper",
+     "name": "Clap-net Trapper",
+     "n": 3
+    },
+    {
+     "id": "teatime-toad",
+     "name": "Teatime Toad",
+     "n": 1
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "n": 1
+    },
+    {
+     "id": "ibex-rockcaller",
+     "name": "Ibex Rockcaller",
+     "n": 1
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish Spearman",
+     "n": 2
+    },
+    {
+     "id": "carrion-fly-swarm",
+     "name": "Carrion Fly Swarm",
+     "n": 2
+    },
+    {
+     "id": "otter-flag-bearer",
+     "name": "Otter Flag Bearer",
+     "n": 1
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    }
+   ],
+   "level": 7.86,
+   "generated": "2026-12-03"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=walk --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "walk: the cards at least 6 of 10 BAL24 players (tools/opt/ref5_prog.js walk, seeds bal24-1..10) hold arriving at the map, up to the middle player's copies"
+}

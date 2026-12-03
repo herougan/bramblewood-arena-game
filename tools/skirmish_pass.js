@@ -137,7 +137,9 @@ function ownedAt(mapNo){ // expectedPlayerDeck's pool arriving at main map mapNo
 function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
   const strength = id=> BAL[id] != null ? BAL[id] : 40 + power(id) * 2;
   const ids = ownedAt(mapNo).sort((a, b)=> strength(b) - strength(a) || (a < b ? -1 : 1));
-  const cap = id=> Math.min(4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10, POOL_KIND === 'walk' ? walkPoolAt(mapNo)[id] || 0 : 4); // ROAD50: --pool=walk, the copies held
+  // ROAD50 (2026-12-03): --pool=walk, the copies held; and the game's copy ladder (maxCopiesForRarity: a Rare 3, a Very Rare 2), which DCAP above
+  // predates (Maps 1-24's decks hold 4 of some Rares, e.g. Otter Centurion)
+  const cap = id=> Math.min(4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10, G.maxCopiesForRarity(CARD_DEFS_BASELINE[id].rarity), POOL_KIND === 'walk' ? walkPoolAt(mapNo)[id] || 0 : 4);
   const fill = start=>{ const deck = Object.assign({}, start||{}); let n = deckSize(deck); for(const id of ids){ if(deck[id]) continue; const k = Math.min(cap(id), 20 - n); if(k <= 0) break; deck[id] = k; n += k; } return deck; };
   let deck = fill();
   if(Object.keys(deck).filter(id=> (CARD_DEFS_BASELINE[id].cost||0) >= 2).length >= 2){ const lum = ids.filter(isLumberMaker).slice(0, 2); deck = fill(Object.fromEntries(lum.map(id=> [id, Math.min(3, cap(id))]))); }
@@ -383,6 +385,7 @@ const SHIELD_CAP = +opt('shieldcap', 0); // --shieldcap=K: an easy fight's Shiel
 // and a lower Health goes no further than --hpfloor (a share of the bramble's own Health, 0.6)
 const WIDE = argv.includes('--wide'); // 2026-10-19 (BF3): a wider deck search for the fights still off the curve (round 3)
 const DECKS_ONLY = argv.includes('--decks-only'); // 2026-10-19 (BF3): deck moves only (the enemy's level is the owner's schedule)
+const LEVELS = argv.includes('--levels'); // 2026-12-03 (ROAD50): the Enemy level first, then the Shield, then the deck (curveTune)
 const RULE_START = argv.includes('--rule'), SHIELD_X = +opt('shieldx', 0), HP_FLOOR = +opt('hpfloor', 0);
 const stripRule = n=>{ const c = Object.assign({}, n); delete c.shieldOverride; delete c.hqHp; return c; };
 function curveTune(f, band, steps){
@@ -447,9 +450,25 @@ function curveTune(f, band, steps){
     }
     if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; hqHp = best.h; }
   };
-  deckRound(steps || 6, true); shieldRound(); hpRound();
-  if(!good(cur.win)){ deckRound(3, false); shieldRound(); }
-  return {moves, deck: moves.length ? node.deck : null, shieldOverride: shield, hqHp, after: cur, good: good(cur.win), trail, rule: RULE_START || undefined};
+  // 2026-12-03 (package ROAD50 phase 2b; coordinator 12-03: "Levels and Shield come first, card swaps within the fight's theme and map list
+  // second"): --levels searches the fight's Enemy level (node.enemyLevel, the skirmish editor's override; half-level steps, from 3 under to 4
+  // over the road's, Lv 0-10) before the Shield and the deck; BOSSLVL1's boss unit still takes the higher of that and its own level
+  let enemyLevel;
+  const levelRound = ()=>{
+    if(good(cur.win)) return;
+    const base = G.roadEnemyLevelExact(node), easy = cur.win > want, half = v=> Math.round(v * 2) / 2;
+    let a = easy ? half(base) + 0.5 : Math.max(0, half(base) - 3), b = easy ? Math.min(10, half(base) + 4) : half(base) - 0.5, best = null;
+    for(let it = 0; it < 5 && a <= b; it++){
+      const L = half((a + b) / 2), nn = Object.assign({}, node, {enemyLevel: L}), r = T(nn, {enemyLevel: L});
+      if(!best || off(r.win) < off(best.r.win)) best = {L, r, nn};
+      if(r.win > want) a = L + 0.5; else b = L - 0.5;
+    }
+    if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; enemyLevel = best.L; }
+  };
+  if(LEVELS){ levelRound(); shieldRound(); deckRound(steps || 6, true); hpRound(); if(!good(cur.win)) deckRound(3, false); }
+  else { deckRound(steps || 6, true); shieldRound(); hpRound();
+    if(!good(cur.win)){ deckRound(3, false); shieldRound(); } }
+  return {moves, deck: moves.length ? node.deck : null, shieldOverride: shield, hqHp, enemyLevel, after: cur, good: good(cur.win), trail, rule: RULE_START || undefined};
 }
 
 // ---- commands
@@ -538,7 +557,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
   console.log('fights off the road curve to tune', todo.length);
   for(const f of todo){ const b = before.find(r=> r.map === f.map && r.key === f.key) || {win: null}, t = Date.now(), band = fightBand(f), fx = curveTune(f, band, +opt('steps', 6));
     fs.appendFileSync(OUT, JSON.stringify(Object.assign(rowOf(f, {}), {before: b.win == null ? fx.trail[0].win : b.win, target: band.t * 100, lo: band.lo * 100, hi: band.hi * 100, role: band.role, ms: Date.now() - t}, fx)) + '\n');
-    console.log(f.code, b.win, '-> target', Math.round(band.t * 100), ':', fx.after.win, fx.good ? 'green' : 'OFF', JSON.stringify(fx.moves), fx.shieldOverride, fx.hqHp); }
+    console.log(f.code, b.win, '-> target', Math.round(band.t * 100), ':', fx.after.win, fx.good ? 'green' : 'OFF', JSON.stringify(fx.moves), fx.shieldOverride, fx.hqHp, fx.enemyLevel == null ? '' : 'Lv ' + fx.enemyLevel); }
 } else if(CMD === 'weak'){
   // 2026-11-02 (package BAL11, owner on BAL10-6, 14:10: "help me create the worse deck given the cards in the map list (excluding babies
   // etc.)"): every fight of --from more than --gap (default 20) points under its road-curve target gets its enemy deck built again from its
