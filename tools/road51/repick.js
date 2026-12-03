@@ -2,8 +2,7 @@
 // 2026-12-03 (package ROAD51; coordinator 12-03: "targeted rounds on just those maps and fights, at 100 games a try ... Change Enemy level and
 // Shield first, then card swaps within the fight's theme and map list. Keep the deck rules (the skir1 checker) and BOSSLVL1"): re-picks named
 // road fights toward their road-curve target (the band each row of the --from measure carries, skirmish_pass bandOf).
-//   1. Enemy level (node.enemyLevel, half steps, 3 under to 4 over the road's, Lv 0-10; never on Maps 0-1, EB-3). Going down stops at the deck's
-//      lowest card base level: levelledEnemyDeck never plays a road copy under its card's own level, so a lower override changes nothing.
+//   1. (removed 2026-12-04, ROAD53: no per-fight Enemy level on the road, owner BAL2-1; tools/road50/no_levels.js guards the output)
 //   2. Shield (shieldOverride): an easy fight up to 2x the rule (owner BF3 16:22, "none over ~2x the rule"), a hard one down to 0.
 //   3. The deck: moves of 1, 2 or all copies of a card to another card of the fight's own pool (its map list + SPECIAL, its reward and kept cards:
 //      tools/skir1/lib_fight_2026_11_11.js), the size, the copy caps and the different-card range kept; kept cards (first-clear cards, leaders in
@@ -21,6 +20,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const SK1 = require('../road50/skir1_rules.js');
+const NL = require('../road50/no_levels.js'); // 2026-12-04 (ROAD53): the no-Enemy-level guard
 const argv = process.argv.slice(2), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const GAMES = +opt('games', 100), SEED = +opt('seed', 6100), SCREEN = +opt('screen', 24), SG = +opt('sgames', 40), STEPS = +opt('steps', 4), CONFIRM = +opt('confirm', 3);
 const FIX = path.join(ROOT, 'docs', 'balance', opt('fixes', 'road51-r1-fixes') + '.jsonl');
@@ -49,16 +49,8 @@ for(const code of CODES){
   const T = (nn, what, games)=>{ const r = measure(f, nn, games || GAMES); trail.push({what, win: r.win, games: games || GAMES}); return r; };
   let node = Object.assign({}, f.n), cur = T(node, 'start'); const easy0 = cur.win > want;
   let enemyLevel, shield, deckMoves = [];
-  // 1. Enemy level
-  if(!good(cur.win) && G.earlyEnemyLevel(f.n) == null){
-    const bare = Object.assign({}, f.n); delete bare.enemyLevel; G.NODE_MAP_HINT.set(bare, f.m.id);
-    const road = G.roadEnemyLevelExact(bare), now = G.roadEnemyLevelExact(node), easy = cur.win > want, half = v=> Math.round(v * 2) / 2;
-    const floor = Math.min(...Object.keys(node.deck).map(id=> G.cardBaseLevel(D[id] || {}) || 0));
-    let a = easy ? half(now) + 0.5 : Math.max(0, half(road) - 3, floor), b = easy ? Math.min(10, half(road) + 4) : half(now) - 0.5, best = null;
-    for(let it = 0; it < 5 && a <= b; it++){ const Lv = half((a + b) / 2), nn = Object.assign({}, node, {enemyLevel: Lv}), r = T(nn, {enemyLevel: Lv});
-      if(!best || off(r.win) < off(best.r.win)) best = {Lv, r, nn}; if(r.win > want) a = Lv + 0.5; else b = Lv - 0.5; }
-    if(best && off(best.r.win) < off(cur.win) - 2){ node = best.nn; cur = best.r; enemyLevel = best.Lv; }
-  }
+  // 1. Enemy level: removed 2026-12-04 (ROAD53; owner BAL2-1 "use our agreed philosophy and schedule, not my balancing"): the fight plays at its
+  // schedule level; ROAD51 / ROAD52's level search wrote per-fight levels the owner's rule does not allow
   // 2. Shield
   if(!good(cur.win) && f.m.id !== 'mpd' && !Array.isArray(f.n.shieldOverride)){
     const c = Object.assign({}, node); delete c.shieldOverride; G.NODE_MAP_HINT.set(c, f.m.id);
@@ -98,6 +90,6 @@ for(const code of CODES){
   const note = `${opt('tag', '2026-12-03 (ROAD51)')}: toward the road curve (target ${want}), ${trail[0].win} -> ${cur.win} at ${GAMES} games on seeds ${SEED}; ${bits}`;
   const out = {map: f.m.id, key: f.n.key, code, name: f.n.name, kind: f.n.kind || 'skirmish', target: want, lo, hi, before: row.win, start: trail[0].win, after: cur.win, good: good(cur.win), ms: Date.now() - t0, apply: changed};
   if(changed){ out.deck = node.deck; out.note = note; } if(enemyLevel !== undefined) out.enemyLevel = enemyLevel; if(shield !== undefined) out.shieldOverride = shield;
-  out.trail = trail; fs.appendFileSync(FIX, JSON.stringify(out) + '\n');
+  out.trail = trail; NL.guard(out, 'repick'); fs.appendFileSync(FIX, JSON.stringify(out) + '\n'); // 2026-12-04 (ROAD53): never a per-fight Enemy level
   console.log(code.padEnd(8), String(row.win).padEnd(5), 'start', String(trail[0].win).padEnd(5), '-> target', want, ':', cur.win, good(cur.win) ? 'green' : 'OFF', bits || 'no move', `${Math.round((Date.now() - t0) / 1000)}s`);
 }
