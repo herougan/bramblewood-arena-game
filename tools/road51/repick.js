@@ -9,20 +9,20 @@
 //      tools/skir1/lib_fight_2026_11_11.js), the size, the copy caps and the different-card range kept; kept cards (first-clear cards, leaders in
 //      the deck, the showcase) stay at 1 copy at least; a move may add no deck-rule break the deck does not already have (skir1's fight rules on
 //      every map, and on Maps 0-20 also its map rules: tools/road50/skir1_rules.js). Each step screens up to --screen moves (two thirds the top of
-//      the stat score's order in the wanted direction, a third spread over the rest) at --sgames games, the best 3 at the full games; a step
+//      the stat score's order in the wanted direction, a third spread over the rest) at --sgames games, the best --confirm (3) at the full games; a step
 //      must close the gap by 2+ points. Theme: a card new to the deck shares a species, an animal group or a habitat type (Forest, Coastal, ...)
 //      with a card of the deck or a leader (the fight's own animals and place).
 // Trials play --games games on --seed (seed + 37g; not the measure seeds). The leader, showcase, size and theme stay (a new card comes from the map's
 // list only). Output: docs/balance/<fixes>.jsonl for `node tools/skirmish_pass.js apply --fixes=<fixes>`.
 //   node tools/road51/repick.js --from=<tag>[,<tag>] --codes=12-4,11-7 [--games=100] [--seed=6100] [--fixes=road51-r1-fixes] [--screen=24] [--sgames=40]
-//        [--steps=4] [--no-levels] [--no-shield]
+//        [--steps=4] [--confirm=3]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const SK1 = require('../road50/skir1_rules.js');
 const argv = process.argv.slice(2), opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-const GAMES = +opt('games', 100), SEED = +opt('seed', 6100), SCREEN = +opt('screen', 24), SG = +opt('sgames', 40), STEPS = +opt('steps', 4);
+const GAMES = +opt('games', 100), SEED = +opt('seed', 6100), SCREEN = +opt('screen', 24), SG = +opt('sgames', 40), STEPS = +opt('steps', 4), CONFIRM = +opt('confirm', 3);
 const FIX = path.join(ROOT, 'docs', 'balance', opt('fixes', 'road51-r1-fixes') + '.jsonl');
 const rows = {}; opt('from', '').split(',').filter(Boolean).forEach(t=> fs.readFileSync(path.join(ROOT, 'docs', 'balance', `skirmish-pass-${t}.jsonl`), 'utf8').split('\n').filter(Boolean).forEach(l=>{ const r = JSON.parse(l); rows[r.code] = r; }));
 const CODES = opt('codes', '').split(',').filter(Boolean);
@@ -88,7 +88,7 @@ for(const code of CODES){
     if(!legal.length){ trail.push({what: 'no legal move', win: cur.win}); break; }
     const top = Math.ceil(SCREEN * 2 / 3), rest = legal.slice(top), nr = SCREEN - top;
     const pick = legal.length <= SCREEN ? legal : legal.slice(0, top).concat(Array.from({length: nr}, (_, i)=> rest[Math.round(i * (rest.length - 1) / Math.max(1, nr - 1))]));
-    const screened = pick.map(c=> Object.assign(c, {r: T(Object.assign({}, node, {deck: c.t}), {move: c.why}, SG)})).sort((p, q)=> P(p.r, easy) - P(q.r, easy)).slice(0, 3);
+    const screened = pick.map(c=> Object.assign(c, {r: T(Object.assign({}, node, {deck: c.t}), {move: c.why}, SG)})).sort((p, q)=> P(p.r, easy) - P(q.r, easy)).slice(0, CONFIRM);
     let best = null; screened.forEach(c=>{ const r = T(Object.assign({}, node, {deck: c.t}), {move: c.why}); if(!best || P(r, easy) < P(best.r, easy)) best = {c, r}; });
     if(!best || P(best.r, easy) > P(cur, easy) - 2) break;
     node = Object.assign({}, node, {deck: best.c.t}); cur = best.r; deckMoves.push(best.c.why);
