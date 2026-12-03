@@ -94,6 +94,9 @@ mains.forEach((m, mi)=>{
     rows, candidates: cands.length});
 });
 
+// 2026-12-04 (FIXC3): FIXC1 removed these four skirmishes' card rows; they keep a season / faction pack, so an apply never wipes them
+const KEEP_PACKS = {'m1:0-3': {kind: 'free', id: 'bronze'}, 'mlb:22-LB-3': {kind: 'free', id: 'gold'}, 'mlb:22-LB-4': {kind: 'faction', id: 'mine'}, 'mlb:22-LB-5': {kind: 'free', id: 'gold'}};
+Object.entries(KEEP_PACKS).forEach(([k, v])=>{ if(!table[k] && !packs[k]) packs[k] = v; });
 const mode = process.argv[2] || 'plan';
 const line = r=> `Map ${String(r.map).padStart(2)} ${r.id.padEnd(4)} ${r.name.padEnd(24)} sk ${r.before.skirmishes} | before: excl ${r.before.exclusive}, pack card ${r.before.packCard}, pack/token ${r.before.packOrToken}, none ${r.before.none} | after: excl ${r.after.exclusive}, pack card ${r.after.packCard}, pack ${r.after.pack + r.after.packOrToken}, none 0 | ` +
   r.rows.map(x=> x.key + ':' + (x.kind === 'packCard' ? '🃏' + x.cards[0] : x.kind === 'exclusive' ? (x.isNew ? '★NEW ' : '★') + x.cards.join('+') : x.kind === 'pack' ? '🎁' + x.what : x.kind === 'pack-or-token' ? '🎁' + x.what : '—')).join(' ');
