@@ -64,7 +64,8 @@ function fit(c, dir){
   const tryOne = (b, t)=>{ if(!b.da && !b.dh && !t.edits.length) return;
     const d = Object.assign({}, c, {attack: A + b.da, health: H + b.dh}); if(t.lb) d.levelBonus = t.lb;
     const n10 = statsAt(d, 10, from); if(n10.h < 1 || (s10.a >= 1 && n10.a < 1)) return;
-    if(shapeOf(d.attack, d.health) !== shape1 || ![shape10, shape1].includes(shapeOf(n10.a, n10.h))) return; // Level 10: its old shape or its Level 1 one
+    if(RATIO && (lrat(d.attack, d.health, A, H) > RATIO_TOL || lrat(n10.a, n10.h, s10.a, s10.h) > RATIO_TOL)) return;
+    if(!RATIO && (shapeOf(d.attack, d.health) !== shape1 || ![shape10, shape1].includes(shapeOf(n10.a, n10.h)))) return; // Level 10: its old shape or its Level 1 one
     for(let Lv = from + 1; Lv <= 10; Lv++){ const s = statsAt(d, Lv, from); if(s.h < 1) return; }
     const ck = check(d, from); if(!ck.ok) return;
     const t10a = n10.a - s10.a - b.da, t10h = n10.h - s10.h - b.dh; // the level table's net change to the Level 10 form
@@ -83,11 +84,19 @@ function why(c, r){ // the skill parts that weigh most at the level where it mis
   const s = ctx.T.cardS(f.effects, f), top = s.parts.filter(p=> p[2]).sort((x, y)=> Math.abs(y[2]) - Math.abs(x[2])).slice(0, 3).map(p=> p[1] + ' ' + p[2]);
   return `L${Lv} ${Math.round(at.u1 * 100)}% of N ${at.N} (cap 2 ${Math.round(at.u2 * 100)}%), S ${s.S}: ${top.join(', ') || 'no skill'}`; }
 
-const rows = L.measure(ctx, cards).filter(r=> r.scope === 'm0-50' && r.status !== 'band' && (!ONLY || r.id === ONLY));
+// 2026-12-03 (BUDGET3b, owner 07:41 on BUDGET3-1: "Decision for 11 cards: a."): --owner-ok id,id fits those owner cards too (smallest stat change, skills
+// kept), and a named card in band at Levels 1 / 3 / 10 but over a cap at another level (Forager Ant at Level 7) is fitted as over
+// --ratio (BUDGET3b, ATKHP1 in docs/project-state.md: existing cards keep their current shape): the shape is the card's own Attack : Health ratio, not
+// its class: Levels 1 and 10 stay within a factor of 1.5 of their old ratio (a 2/5 is not made 2/2 or 1/5; 1/3 is 0.33 against 0.4); then the same order
+const RATIO = args.includes('--ratio'), RATIO_TOL = Math.log(1.5) + 1e-9;
+const lrat = (a, h, a0, h0)=> a0 > 0 && h0 > 0 && a > 0 && h > 0 ? Math.abs(Math.log((a / h) / (a0 / h0))) : 0;
+const OWNER_OK = new Set(args.includes('--owner-ok') ? args[args.indexOf('--owner-ok') + 1].split(',') : []);
+const midOver = r=>{ const c = by[r.id]; for(let Lv = Math.max(1, r.from); Lv <= 10; Lv++) if(!ctx.T.budgetAt(c, Lv, r.from).ok) return true; return false; };
+const rows = L.measure(ctx, cards).filter(r=> r.scope === 'm0-50' && (!ONLY || r.id === ONLY)).filter(r=> r.status !== 'band' || (OWNER_OK.has(r.id) && midOver(r) && (r.status = 'over')));
 const fixes = [], flags = [];
 rows.forEach(r=>{ const c = by[r.id], ose = ownerStatEdit(c);
-  if(ctx.OWNER.has(c.id)){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner card (config refit.ownerCards): ' + why(c, r)}); return; }
-  if(ose){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner live edit holds its stats (' + JSON.stringify(ose) + '): ' + why(c, r)}); return; }
+  if(ctx.OWNER.has(c.id) && !OWNER_OK.has(c.id)){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner card (config refit.ownerCards): ' + why(c, r)}); return; }
+  if(ose && !OWNER_OK.has(c.id)){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner live edit holds its stats (' + JSON.stringify(ose) + '): ' + why(c, r)}); return; }
   const f = fit(c, r.status); if(!f){ flags.push({id: c.id, status: r.status, kind: 'nofit', why: 'no stat line fits: ' + why(c, r)}); return; }
   const from = {attack: c.attack, health: c.health}, to = {attack: f.d.attack, health: f.d.health};
   if(f.t.edits.length){ from.levelBonus = c.levelBonus; to.levelBonus = f.d.levelBonus; }
@@ -97,4 +106,6 @@ rows.forEach(r=>{ const c = by[r.id], ose = ownerStatEdit(c);
 console.log(`BUDGET3 fit: ${rows.length} Maps 0-50 creatures out of band; ${fixes.length} fitted, ${flags.length} flagged (${flags.filter(f=> f.kind === 'owner').length} owner, ${flags.filter(f=> f.kind === 'nofit').length} no fit)`);
 fixes.forEach(f=> console.log(`  ${f.id}: ${f.note}`)); flags.forEach(f=> console.log(`  FLAG ${f.id} (${f.status}): ${f.why}`));
 // a re-run keeps the fits already on the list (applied cards read in band now) and adds or replaces the new ones
-if(!DRY && !ONLY){ const fx = L.J('docs/balance/budget3/fixes-2026-12-03.json'), mine = new Set(fixes.map(f=> f.id)); fx.cards = (fx.cards || []).filter(f=> !mine.has(f.id)).concat(fixes); fx.flags = flags; fs.writeFileSync(FIX, JSON.stringify(fx, null, 1) + '\n'); console.log('-> docs/balance/budget3/fixes-2026-12-03.json'); }
+// --tag T (BUDGET3b): the fits carry pkg T and its flags go to flagsBy[T], so the first pass's flags stay on record
+const TAG = args.includes('--tag') ? args[args.indexOf('--tag') + 1] : null; if(TAG) fixes.forEach(f=>{ f.pkg = TAG; });
+if(!DRY && !ONLY){ const fx = L.J('docs/balance/budget3/fixes-2026-12-03.json'), mine = new Set(fixes.map(f=> f.id)); fx.cards = (fx.cards || []).filter(f=> !mine.has(f.id)).concat(fixes); if(TAG) (fx.flagsBy = fx.flagsBy || {})[TAG] = flags; else fx.flags = flags; fs.writeFileSync(FIX, JSON.stringify(fx, null, 1) + '\n'); console.log('-> docs/balance/budget3/fixes-2026-12-03.json'); }

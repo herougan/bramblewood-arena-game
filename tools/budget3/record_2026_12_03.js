@@ -8,7 +8,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), L = require('./lib_2026_12_03.js');
 const ctx = L.load(), cards = L.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
-const B = n=> L.J('docs/balance/budget3/' + n + '-2026-12-03.json'), before = B('before'), mid = B('after-prices'), after = B('after'), fix = B('fixes');
+const B = n=> L.J('docs/balance/budget3/' + n + '-2026-12-03.json'), before = B('before'), mid = B('after-prices'), after = B('after'), fix = B('fixes'), afterB = (()=>{ try{ return B('after-b'); }catch(e){ return null; } })(); // BUDGET3b (owner 07:41 on BUDGET3-1)
 const SK = Object.fromEntries(ctx.table.skills.map(s=> [s.id, s]));
 // BUDGET3's call on each indirect (tertiary) price: fixed here from a decided measure, kept (measured in context), bench (the RESBENCH method
 // applies but was not run: no sims in this package), method (a new price method is needed). Keys: skill ids or 'T on>do[:resource]'.
@@ -61,6 +61,7 @@ out.push('**Band** (the one `tests/budget2-2026-10-31.js`, `tools/skill_costs.js
 out.push('## Counts', '', 'Maps 0-50 = creatures in play whose first map (`cardObtainMap`) is 0-50: main and side maps, starters, faction cards, rewards. Out of play = on no list (`isOutOfPlay`). Not creatures = equipment and eggs (their own pricing), counted apart.', '');
 out.push('| Scope | Cards | Over | In band | Under |', '|---|---:|---:|---:|---:|');
 out.push(`| Maps 0-50, before | ${line('m0-50', before)} |`, `| Maps 0-50, after the price fixes | ${line('m0-50', mid)} |`, `| Maps 0-50, after the re-fit | ${line('m0-50', after)} |`);
+if(afterB) out.push(`| Maps 0-50, after BUDGET3b (the owner cards) | ${line('m0-50', afterB)} |`);
 out.push(`| Maps 51+ (counts only, no edits) | ${line('m51+', after)} |`, `| Out of play (counts only, no edits) | ${line('unplaced', after)} |`, `| Not creatures, Maps 0-50 | ${line('notCreature:m0-50', after)} |`, '');
 out.push(`Under 80% of N at any of the levels (inside the caps; not the band's floor, for comparison with the 12-03 quick count): ${before.under80} before, ${after.under80} after (the Delivery / Forestry carriers dropped to 63-80% when those prices fell).`, '');
 out.push('The quick count of 12-03 (143 over of 943) took every measured card. 129 of the over cards are out of play (on no map list): Spectral Tarsier, Night Monkey Lookout, Bullet Ant Sentry, Toucan Courier, Hooded Pitohui, Slow Loris, Nightgrazer Tapir and Aye-aye Prowler among them. They are not edited here.', '');
@@ -84,14 +85,20 @@ out.push('', 'Other rows on these cards still marked theoretical or estimate (co
   `- Measured at 1,000 fights (SKMPRICE / BAL32; the row's flag is stale): ${grp('measured')}.`, `- Priced by another mechanism (body multiplier, a parameter, a modifier, measured threshold uptime): ${grp('elsewhere')}.`, '');
 out.push('## Re-fit cards', '', 'Attack, Health and the levelBonus steps only; every skill and its level of learning kept; no skill parameter changed. The fit is BUDGET2\'s rule (smallest relative change, theme shape kept) extended to the level table (`tools/budget3/fit_2026_12_03.js`).', '');
 out.push('| Card | Map | Was | Stats | Use before | Use after | Change |', '|---|---:|---|---|---|---|---|');
-fix.cards.forEach(f=>{ const lbs = f.to.levelBonus ? 'levelBonus ' + f.note.split('; levelBonus ')[1].replace(' (skills and their levels kept).', '') : ''; out.push(`| ${f.id} | ${f.map} | ${f.status} | ${f.from.attack}/${f.from.health} -> ${f.to.attack}/${f.to.health} | ${f.before} | ${f.after} | ${lbs || 'printed stats'} |`); });
-out.push('', '## Flagged, not moved', '', 'Owner cards (`tools/pipeline/config.json` refit.ownerCards) and cards whose owner live edit set the stats they hold. Why the budget reads them out of band:', '');
+const refitRow = f=>{ const lbs = f.to.levelBonus ? 'levelBonus ' + f.note.split('; levelBonus ')[1].replace(' (skills and their levels kept).', '') : ''; out.push(`| ${f.id} | ${f.map} | ${f.status} | ${f.from.attack}/${f.from.health} -> ${f.to.attack}/${f.to.health} | ${f.before} | ${f.after} | ${lbs || 'printed stats'} |`); };
+fix.cards.filter(f=> !f.pkg).forEach(refitRow);
+out.push('', '## Flagged, not moved in BUDGET3', '', 'Owner cards (`tools/pipeline/config.json` refit.ownerCards) and cards whose owner live edit set the stats they hold. Why the budget reads them out of band:', '');
 out.push('| Card | Status | Why |', '|---|---|---|'); (fix.flags || []).forEach(f=> out.push(`| ${f.id} | ${f.status} | ${f.why.replace(/\|/g, '/')} |`));
 // a cap broken at a level between 1 and 10 other than the three measured (tests/lvl10-2026-11-18.js check 2 reads every level)
 const midBreaks = scope.map(id=>{ const c = by[id], from = ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[id] || c), bad = [];
   for(let Lv = Math.max(2, from + 1); Lv <= 10; Lv++){ if(L.LEVELS.includes(Lv)) continue; const b = ctx.T.budgetAt(c, Lv, from); if(!b.ok) bad.push('L' + Lv + ' ' + Math.round(b.x1 / b.N * 1000) / 10 + '%'); }
   return bad.length ? {id, bad, owner: L.owned(ctx, c)} : null; }).filter(Boolean);
-out.push('', `Caps broken at another level (2, 4-9; the band is read at 1, 3 and 10): ${midBreaks.map(m=> m.id + (m.owner ? ' (owner card)' : '') + ' ' + m.bad.join(', ')).join('; ') || 'none'}.`);
+out.push('', `Caps broken at another level now (2, 4-9; the band is read at 1, 3 and 10): ${midBreaks.map(m=> m.id + (m.owner ? ' (owner card)' : '') + ' ' + m.bad.join(', ')).join('; ') || 'none'}.`);
+if(afterB){ const b3 = fix.cards.filter(f=> f.pkg === 'BUDGET3b');
+  out.push('', '## BUDGET3b: the owner cards (2026-12-03)', '', 'Owner 07:41 on BUDGET3-1: "Decision for 11 cards: a." (Claude trims or lifts each with the smallest stat change, skills kept). The same fit, with the shape read as the card\'s own Attack : Health ratio (ATKHP1: existing cards keep their current shape): Levels 1 and 10 stay within a factor of 1.5 of their old ratio, so Peak Condor is 1/3 (0.33 against 0.4), not 2/2 or 1/5. Every level 1-10 inside both caps (Forager Ant was over at Level 7 only). Fungal Colossus (not an owner card) takes one level-table step: its On Death token is Bramble Sprout, and the token-growth price (LVL11) reads the token\'s stats, so the Sprout\'s trim (1/5 -> 1/4) put the Colossus 0.03 over at Level 8.', '');
+  out.push(`Maps 0-50: ${line('m0-50', after).split(' | ').slice(1).join(' / ')} (over / in band / under) -> ${line('m0-50', afterB).split(' | ').slice(1).join(' / ')}.`, '');
+  out.push('| Card | Map | Was | Stats | Use before | Use after | Change |', '|---|---:|---|---|---|---|---|'); b3.forEach(refitRow);
+  ((fix.flagsBy || {}).BUDGET3b || []).forEach(f=> out.push('', `Not fitted: ${f.id} (${f.status}), ${f.why}. Its On Attack Bee Swarmling grows with the drone's level (LVL11): 5.4 at Level 1, 6.75 at 4, 12.15 from 7; even 1/2 with no level growth breaks cap 1 at Level 7, so only a skill change (or a review of the token-growth price) fits it.`)); }
 out.push('', '## Data and tools', '', '- `docs/balance/budget3/fixes-2026-12-03.json`: the fix list (prices, cards, flags); `node tools/budget3/apply_2026_12_03.js [--dry]` applies it (re-runs skip what is set).',
   '- `node tools/budget3/measure_2026_12_03.js --out <file>`: the counts; `before-`, `after-prices-` and `after-2026-12-03.json` are its outputs.', '- `node tools/budget3/fit_2026_12_03.js [--dry]`: the fits and flags; `node tools/budget3/record_2026_12_03.js`: the price check and this record.', '');
 fs.writeFileSync(path.join(L.ROOT, 'docs/balance/budget3-2026-12-03.md'), out.join('\n'));

@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package BUDGET3b (owner cards into band, BUDGET3-1 a)
+- 10 of the owner's 11 cards fitted with the smallest stat change, skills and shape kept (Peak Condor 2/5 -> 1/3, Worker Ant 1/6 -> 1/4, Meadow Rabbit 3/3 -> 2/3, Pond Algae 1/8 -> 1/6, Robin Redbreast 1/3 -> 1/2, Bramble Sprout 1/5 -> 1/4, Gull Thief 1/7 -> 1/6; Forager Ant, Pincushion Urchin, Wolf Spider Mother and Fungal Colossus by level-table steps); Bee Drone fits no stat line (its growing Bee Swarmling); Maps 0-50: 1 over / 591 in band / 0 under (`docs/balance/budget3-2026-12-03.md`).
+
 ## 2026-12-03 Package TESTFIX24 (triage of the 12-02 CI failures; stale pins re-pointed)
 - Tests only. `docs/test-triage-2026-12-03.md`: 104 failing tests, one row each (A 46, A + B 7, A + C 9, B 17, B + C 3, C 21); 17 class C problems listed for briefing.
 - Re-pointed in 62 tests (6 commits: eng, en, ref/opt, ui/ux, content, rest) to MAPORDER1-A/B/D/E, SKILLVAR1, SKDESIGN1 / SKLEAD1, FIELD3, BIOAUDIT1, FACTION2, PACKS2, UIORDER1, PERSONAL2; each with a dated TESTFIX24 comment. No durable rule weakened, no skip list.

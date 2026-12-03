@@ -49,7 +49,8 @@ function applyCards(list){
     if(keys.every(k=> same(now(k), f.to[k]))){ out.kept.push(f.id); return; }
     if(!keys.every(k=> same(now(k), f.from[k] === undefined ? null : f.from[k]))){ out.conflict.push(f.id); return; }
     keys.forEach(k=>{ if(f.to[k] === null) delete c[k]; else c[k] = f.to[k]; });
-    c.creatorNote = ((c.creatorNote || '').trim() + ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ' + f.note).trim();
+    const stamp = f.pkg === 'BUDGET3b' ? ' 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: "Decision for 11 cards: a."): ' : ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ';
+    c.creatorNote = ((c.creatorNote || '').trim() + stamp + f.note).trim();
     out.set.push(f.id); });
   if(!DRY && out.set.length) fs.writeFileSync(CARDS, asciiJson(cards));
   return out;
