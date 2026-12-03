@@ -2,13 +2,13 @@
  "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
  "generated": "2026-12-03",
  "totals": {
-  "add": 18,
+  "add": 16,
   "addCards": 16,
-  "addConcept": 2,
-  "rm": 32,
+  "addConcept": 0,
+  "rm": 31,
   "rmMove": 12,
   "rmKeep": 3,
-  "rmDrop": 17,
+  "rmDrop": 16,
   "rmStuck": 0
  },
  "stuck": [],
@@ -136,16 +136,7 @@
    "list": 12,
    "newHere": 11,
    "target": 11,
-   "add": [
-    {
-     "key": "swift",
-     "skill": "Swift",
-     "cards": [],
-     "open": true,
-     "concept": null,
-     "why": "no existing card carries Swift and fits Map 1's theme and rarity cap"
-    }
-   ],
+   "add": [],
    "remove": [
     {
      "key": "diurnal",
@@ -195,27 +186,6 @@
      ]
     },
     {
-     "key": "nocturnal",
-     "skill": "Nocturnal",
-     "card": "dormouse",
-     "cardName": "Dormouse",
-     "kind": "drop",
-     "to": null,
-     "also": 23,
-     "text": "drop Dormouse from Map 1 (also on Map 23)",
-     "why": "Dormouse is already on Map 23's list, so it is not lost; Nocturnal is not meant to be New! on Map 1",
-     "yes": [],
-     "no": [
-      [
-       "mf",
-       "dormouse"
-      ]
-     ],
-     "keys": [
-      "nocturnal"
-     ]
-    },
-    {
      "key": "slow",
      "skill": "Slow",
      "card": "slow-worm",
@@ -262,7 +232,6 @@
     "for": [
      "robin-redbreast",
      "hedgerow-shrew",
-     "dormouse",
      "slow-worm",
      "opossum-faker"
     ],
@@ -1208,14 +1177,6 @@
    "newHere": 11,
    "target": 9,
    "add": [
-    {
-     "key": "carnage",
-     "skill": "Carnage",
-     "cards": [],
-     "open": true,
-     "concept": null,
-     "why": "no existing card carries Carnage and fits Map 11's theme and rarity cap"
-    },
     {
      "key": "carrion",
      "skill": "Carrion",

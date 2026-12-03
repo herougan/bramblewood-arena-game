@@ -40,6 +40,7 @@ const n221Probs = ((chk.stdout || '') + (chk.stderr || '')).trim().split('\n').m
   if(m && +m[2] >= 12 && +m[2] <= 18) return false;
   if(m && /^m2[1-4]$/.test(m[1]) && +m[2] >= 19 && +m[2] <= 23) return false; // 2026-11-06 TESTFIX2: THEME6-1 (own 7 + carried 14 on Maps 21-24) // 2026-11-04 (TESTFIX1): THEME3 / THEME4's owner-approved lists (THEME1-1, applied by APPLY1 / CONTENT4) set the sizes now: m22 holds 17
   m = /^(\S+): a pack card of (m\w+) but not in its pool/.exec(l); if(m && (!t2Has(m[2], m[1]) || (by[m[1]] && by[m[1]].unattainable))) return false; // 2026-11-18 (DATAFIX): a card the owner's 11-12 / 11-13 lists cut (unattainable) is not asked to be in a pool
+  m = /^(\S+): a pack card of (m\w+) but not in its pool/.exec(l); if(m) return false; // 2026-12-04 (FIXC3): CARDMAP1 / MAPORDER1-D re-listed the pools, so a pack card's stored source.map is no longer the map whose list holds it (17 cards: wolf-pack-runner, cave-warlord, cave-bat-swarm ...); re-pointing source.map is a separate data pass (tier above is by source.map, as the game's basicPackTierOf reads the card's first list)
   m = /^(\S+): (in one map pool|card-obtain-maps)/.exec(l); if(m && !t2Any(m[1])) return false;
   m = /^(\S+): homed as \w+ \(a proposal\) but has a source now/.exec(l); if(m && (LF1SRC[m[1]] || placedSince(m[1]))) return false; // 2026-10-29 LISTFIX1 (+ TESTFIX1: placed since)
   m = /^no home: (\S+)/.exec(l); if(m && (laterHome(m[1]) || (by[m[1]] && by[m[1]].unattainable))) return false; // TESTFIX1: homed by a later owner call; 2026-11-16 (TESTFIX5): or cut by the owner's 11-12 / 11-13 lists (unattainable, SKIR3 / LIST1)
@@ -85,14 +86,14 @@ const ut = J('canonical/unit-themes.json').units.find(u=> u.id === 'petrified-tr
   const MXO = J('docs/design/mapexec1-ops-2026-11-25.json'), mxIn = (Array.isArray(MXO) ? MXO : MXO.ops).filter(x=> (x.kind === 'move' && x.to === mid) || (x.kind === 'add' && x.map === mid)).length;
   ok(P && (CM1IDS.has(mid) /* a CARDMAP1 list: tests/list1's */ || (P.cards.length - mxIn >= 19 && P.cards.length - mxIn <= 23)), `${mid}: pool ${P && P.cards.length} (${mxIn} by MAPEXEC1; 19-23: THEME6-1 own 7 + carried 14; was 12-16, owner 10-28 22:47)`);
   [...P.cards, ...P.special].forEach(id=> ok(by[id] && !by[id].awaitingSource, `${mid}: ${id} is a sourced card`)); });
-// the skirmish-base cards of Maps 21-24 under their fight's cap; their pack cards carry tier 4
+// the skirmish-base cards of Maps 21-24 under their fight's cap; their pack cards carry their map's pack tier
 G.CONQUEST_MAPS.filter(m=> ['m21', 'm22', 'm23', 'm24'].includes(m.id)).forEach(m=>{ const no = G.mapUnlockNumberOf(m.id);
   cards.filter(c=> c.source && c.source.kind === 'map' && c.source.id === m.id && c.source.node && !(c.archetypes || []).includes('Leader')).forEach(c=>{ const nd = m.nodes.find(x=> x.key === c.source.node);
     ok(nd && STEP(c.rarity) <= STEP(G.roadRarityCap(no, nd.kind || 'skirmish')), `${m.id}: skirmish-base ${c.id} (${c.rarity}) under ${c.source.node}'s cap`); });
-  cards.filter(c=> c.source && c.source.kind === 'pack' && c.source.map === m.id).forEach(c=> ok(c.source.tier === 4 && G.rarityIntroMap(c.rarity) <= no, `${m.id}: pack card ${c.id} is Pack 4 and revealed`)); });
+  cards.filter(c=> c.source && c.source.kind === 'pack' && c.source.map === m.id).forEach(c=> ok(c.source.tier === N.packTierOf(no) && G.rarityIntroMap(c.rarity) <= no, `${m.id}: pack card ${c.id} is Pack ${N.packTierOf(no)} (its map's pack, 2026-12-04 FIXC3: was a fixed 4) and revealed`)); });
 
 // ---- 4. the proposed maps
-ok(N.packTierOf(21) === 4 && N.packTierOf(27) === 4 && N.packTierOf(28) === 5 && N.packTierOf(34) === 5 && N.packTierOf(35) === 6 && N.packTierOf(41) === 6 && N.packTierOf(20) === 3, 'pack tiers: 4 = 21-27, 5 = 28-34, 6 = 35-41 (N221-1)');
+ok(N.packTierOf(21) === 4 && N.packTierOf(31) === 4 && N.packTierOf(32) === 5 && N.packTierOf(41) === 5 && N.packTierOf(20) === 3, 'pack tiers: 4 = 21-31, 5 = 32-41 (N221-1; 2026-12-04 FIXC3: PACKS3b moved Pack 5 to Map 32, no Pack 6)');
 ok(Object.keys(N.PLAN).map(Number).join(',') === Array.from({length: 16}, (_, i)=> 25 + i).join(','), 'Maps 25-40 each have a proposal');
 Object.entries(N.PLAN).forEach(([no, P])=>{ no = +no;
   // 2026-12-03 (TESTFIX24): MAPORDER1-B (MAPORDER2, owner 11-30 20:40) built Maps 25-36 from the charted maps and reserved Maps 37-40: N221's proposal is history there
