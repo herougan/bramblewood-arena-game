@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ratio --ids war-drum-mandrill --tag PACKS3d; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "war-drum-mandrill",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 101%! L3 98% L10 118%!",
+   "after": "L1 76% L3 75% L10 99%",
+   "note": "over L1 101%! L3 98% L10 118%! -> L1 76% L3 75% L10 99%; 3/11 -> 2/8 (skills and their levels kept).",
+   "why": "L1 101% of N 23.49 (cap 2 38%), S 3.77: intimidate 2.27, durian 1.5",
+   "pkg": "PACKS3d"
+  }
+ ],
+ "flags": []
+}

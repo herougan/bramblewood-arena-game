@@ -21997,5 +21997,385 @@
   "priority": 3,
   "themeNotes": "PERSONAL3 (FX.V section 11); docs/design/personal1-2026-12-02.md.",
   "inGameHook": "deathVfx → p3Farewell (arena_app.js PERSONAL3 block)"
+ },
+ {
+  "id": "sk-slow-clock",
+  "area": "combat-skill",
+  "name": "Slow clock",
+  "trigger": "hit by a Slow unit, once a round a unit",
+  "current": "FX.V section 12 (VFX6): Slow clock",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: hit by a Slow unit, once a round a unit",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-prepare-clock",
+  "area": "combat-skill",
+  "name": "Prepare clock",
+  "trigger": "statusFx prepare (⬆️ Prepare: an ally\\",
+  "current": "FX.V section 12 (VFX6): Prepare clock",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx prepare (⬆️ Prepare: an ally\\",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-draw-flick",
+  "area": "combat-skill",
+  "name": "Draw flick",
+  "trigger": "draw right after a trigger drawCard (the round-start draw stays quiet), your side only",
+  "current": "FX.V section 12 (VFX6): Draw flick",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: draw right after a trigger drawCard (the round-start draw stays quiet), your side only",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-immunity-shimmer",
+  "area": "combat-skill",
+  "name": "Immunity shimmer",
+  "trigger": "statusFx eng36Resist {immune} on an Immunity unit, once a round a unit",
+  "current": "FX.V section 12 (VFX6): Immunity shimmer",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx eng36Resist {immune} on an Immunity unit, once a round a unit",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-detonate-blast",
+  "area": "combat-skill",
+  "name": "Detonate blast",
+  "trigger": "statusFx detonate (its hit makes the Poison tick N times)",
+  "current": "FX.V section 12 (VFX6): Detonate blast",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx detonate (its hit makes the Poison tick N times)",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-parasite-burrow",
+  "area": "combat-skill",
+  "name": "Parasite burrow",
+  "trigger": "parasiteAttach, on the host",
+  "current": "FX.V section 12 (VFX6): Parasite burrow",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: parasiteAttach, on the host",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-crack-split",
+  "area": "combat-skill",
+  "name": "Crack splits the Shield",
+  "trigger": "shieldSoak {crack} (Crack N takes Shield off the target)",
+  "current": "FX.V section 12 (VFX6): Crack splits the Shield",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: shieldSoak {crack} (Crack N takes Shield off the target)",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-harden-glow",
+  "area": "combat-skill",
+  "name": "Harden glow",
+  "trigger": "statusFx harden (⬆️ / 💀 Harden: an ally gains Hardened)",
+  "current": "FX.V section 12 (VFX6): Harden glow",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx harden (⬆️ / 💀 Harden: an ally gains Hardened)",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-embolden-glow",
+  "area": "combat-skill",
+  "name": "Embolden glow",
+  "trigger": "statusFx embolden (an ally gains Emboldened)",
+  "current": "FX.V section 12 (VFX6): Embolden glow",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx embolden (an ally gains Emboldened)",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-pack-howl-wave",
+  "area": "combat-skill",
+  "name": "Pack Howl wave",
+  "trigger": "triggerFired onAllyPlayed on a Pack Howl unit (a Wolf lands beside it)",
+  "current": "FX.V section 12 (VFX6): Pack Howl wave",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: triggerFired onAllyPlayed on a Pack Howl unit (a Wolf lands beside it)",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-damage-spark",
+  "area": "combat-skill",
+  "name": "Skill damage spark",
+  "trigger": "the hit that follows a triggerFired damage action",
+  "current": "FX.V section 12 (VFX6): Skill damage spark",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: the hit that follows a triggerFired damage action",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-anchor-clank",
+  "area": "combat-skill",
+  "name": "Anchor clank",
+  "trigger": "play of an Anchor unit (it cannot be moved from here), 320 ms in",
+  "current": "FX.V section 12 (VFX6): Anchor clank",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: play of an Anchor unit (it cannot be moved from here), 320 ms in",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-exile-puff",
+  "area": "combat-skill",
+  "name": "Exile Self",
+  "trigger": "triggerFired onDeath exileSelf",
+  "current": "FX.V section 12 (VFX6): Exile Self",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: triggerFired onDeath exileSelf",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-remember-echo",
+  "area": "combat-skill",
+  "name": "Remember",
+  "trigger": "remember (a Remember unit returns from the Removal Zone), 350 ms in",
+  "current": "FX.V section 12 (VFX6): Remember",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: remember (a Remember unit returns from the Removal Zone), 350 ms in",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-bloom-seed",
+  "area": "combat-skill",
+  "name": "Bloom copy",
+  "trigger": "bloom with a copy (not Parasite\\",
+  "current": "FX.V section 12 (VFX6): Bloom copy",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: bloom with a copy (not Parasite\\",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-proliferate-hop",
+  "area": "combat-skill",
+  "name": "Proliferate",
+  "trigger": "statusFx proliferate (the Poison on one unit spreads to another)",
+  "current": "FX.V section 12 (VFX6): Proliferate",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx proliferate (the Poison on one unit spreads to another)",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-heat-flare",
+  "area": "combat-skill",
+  "name": "Heat",
+  "trigger": "statusFx stateSkill heat on (the field is hot), once a round a unit",
+  "current": "FX.V section 12 (VFX6): Heat",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: statusFx stateSkill heat on (the field is hot), once a round a unit",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-undead-mend",
+  "area": "combat-skill",
+  "name": "Undead mend",
+  "trigger": "undeadHeal, once a round a unit",
+  "current": "FX.V section 12 (VFX6): Undead mend",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: undeadHeal, once a round a unit",
+  "added": "2026-12-03"
+ },
+ {
+  "id": "sk-dogfighter-clip",
+  "area": "combat-skill",
+  "name": "Dogfighter",
+  "trigger": "hit by a Dogfighter unit on a flyer, at the impact",
+  "current": "FX.V section 12 (VFX6): Dogfighter",
+  "quality": "good — VFX6",
+  "priority": 3,
+  "themeNotes": "VFX6 (FX.V section 12).",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "vfx6.js",
+  "inGameHook": "onEvent: hit by a Dogfighter unit on a flyer, at the impact",
+  "added": "2026-12-03"
  }
 ]
