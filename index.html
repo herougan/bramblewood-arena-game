@@ -30715,7 +30715,7 @@ function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.im
 function hashStr(s){ let h = 2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h>>>0; }
 function rngFor(...parts){ return mulberry32(hashStr(parts.join('|'))); }
 function power(d){ const fx = Object.keys(d.effects||{}).length; return ((d.attack||0) + (d.health||0)*0.45 + fx*1.5) / (1 + 0.3*(d.wait||0)) - 0.6*(d.cost||0); }
-function pool(defs){ return Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && !defs[id].hallOfFame && !defs[id].pool /* 2026-10-19 (package AN): pool cards aren't live */ &&!String(id).includes('~')).sort((a,b)=> power(defs[a])-power(defs[b]) || (a<b?-1:1)); }
+function pool(defs){ const pw = {}; /* 2026-12-04 (package PERF1204): power once per card, not twice per compare (it was 60% of autobattle CPU) */ const ids = Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && !defs[id].hallOfFame && !defs[id].pool /* 2026-10-19 (package AN): pool cards aren't live */ &&!String(id).includes('~')); ids.forEach(id=> pw[id] = power(defs[id])); return ids.sort((a,b)=> pw[a]-pw[b] || (a<b?-1:1)); }
 function pickN(r, arr, n, exclude){ const ex = new Set(exclude||[]); const out = []; let guard = 0; while(out.length<n && guard++<500){ const v = arr[Math.floor(r()*arr.length)]; if(!ex.has(v) && !out.includes(v)) out.push(v); } return out; }
 function baseId(id){ return String(id).split('~')[0]; }
 // Top-rank deck caps (2026-10-22, package DR; owner: Legendary 3 / Mythic 2 / each rank above 1 per deck, the leader included). The numbers and the
@@ -62685,7 +62685,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '1ff25048d76b', BUILD_CARD_HASH = '56a3892a5f158153e601abebf728c2c93d3eff9e7b11b3a467ab5235da5f1cbc';
+const BUILD_ID = '5cae8aa59943', BUILD_CARD_HASH = '56a3892a5f158153e601abebf728c2c93d3eff9e7b11b3a467ab5235da5f1cbc';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
