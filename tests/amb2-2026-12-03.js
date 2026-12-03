@@ -75,6 +75,8 @@ const eq = (a, b)=> JSON.stringify((a || []).slice().sort()) === JSON.stringify(
   ok(storm.gusts() > calm.gusts() * 1.4, `1. a Sandstorm gusts more often (${storm.gusts()} vs ${calm.gusts()} in 10 min)`);
   ok(storm.X.SAND_STORM.gainMin > storm.X.SAND_GUST.gainMin && storm.X.SAND_STORM.gainMax > storm.X.SAND_GUST.gainMax && storm.X.SAND_STORM.gainMax <= 0.12, '1. and stronger, still under the beds'); }
 
+{ const w = world(); w.X.syncMatchAmbience(fight('md', {_fr: {glassStorm: true}})); ok(eq(L(w), ['sand']), '1. a Glass-storm fight: the sandstorm gusts'); w.clock.run(600000);
+  const ticks = w.all.filter(o=> o.kind === 'osc' && o.type === 'triangle' && o.frequency.calls[0] && o.frequency.calls[0][1] >= 3800).length; ok(ticks > 0 && ticks < w.gusts(), `1. with a glassy tick on a few (${ticks} of ${w.gusts()})`); }
 // ---- 2. rain on the map's own scene
 { const w = world(), m = fight('mpd', {_rain: true}); w.X.syncMatchAmbience(m); const i = w.A.info();
   ok(i.kind === 4 && i.flavor === 'mpd' && eq(i.layers, ['rain']), `2. a rainy Pale Desert keeps its scene and flavour (kind ${i.kind}, ${i.flavor}) and adds rain; no sand in rain (${i.layers})`);

@@ -6833,7 +6833,7 @@ const Ambience = (()=>{
   const farDrip = sc=>{ const f = rnd(900, 1500); blip(sc, f, f * 0.6, 0.06, 'sine', 0.03); };
   const farBird = sc=>{ const f = rnd(2300, 3200); blip(sc, f, f * 1.2, 0.09, 'sine', 0.018); blip(sc, f * 1.05, f * 1.25, 0.08, 'sine', 0.012, 0.14); };
   const LAYERS = {
-    sand: {dest:'bus', start:ls=> sandGustLoop(ls, {setTimeout:(f, ms)=> setTimeout(f, ms), rand:Math.random, G:()=> ls.storm ? SAND_STORM : SAND_GUST, play:p=> sandGust(ls, p), sfx:sfxNow})},
+    sand: {dest:'bus', start:ls=> sandGustLoop(ls, {setTimeout:(f, ms)=> setTimeout(f, ms), rand:Math.random, G:()=> ls.storm ? SAND_STORM : SAND_GUST, play:p=>{ sandGust(ls, p); if(ls.glass && Math.random() < 0.4){ const f = rnd(3800, 5200); blip(ls, f, f * 0.97, 0.14, 'triangle', 0.007, rnd(0.3, Math.max(0.4, p.dur - 0.3))); } }, sfx:sfxNow})}, // glass storm: a faint glassy tick on a few gusts
     rumble: {dest:'bus', start:ls=> runEvent(ls, earthRumble, 25, 50)},
     fog: {dest:'bus', start:ls=>{ bed(ls, {freq:320, gain:0.016, lfo:0.06, depth:0.6}); runEvent(ls, sc=>{ (Math.random() < 0.5 ? farDrip : farBird)(sc); }, 9, 22); },
       on:(sc, yes)=> ease(sc.lp.frequency, yes ? 1200 : 18000)},
@@ -6852,7 +6852,7 @@ const Ambience = (()=>{
       if(want[n] && !has){ const lg = c.createGain(); lg.gain.setValueAtTime(0.0001, c.currentTime); lg.gain.linearRampToValueAtTime(1, c.currentTime + 2); lg.connect(L.dest === 'out' ? sc.out : sc.bus);
         const ls = sc.layers[n] = {bus:lg, nodes:[], timers:[], alive:true, kind:sc.kind, flavor:sc.flavor}; L.start(ls); if(L.on) L.on(sc, true); }
       else if(!want[n] && has){ delete sc.layers[n]; killLayer(has); if(L.on) L.on(sc, false); } });
-    if(sc.layers.sand) sc.layers.sand.storm = !!fx.storm;
+    if(sc.layers.sand){ sc.layers.sand.storm = !!fx.storm; sc.layers.sand.glass = !!fx.glass; }
   }
   function retire(sc){
     if(!sc) return; sc.alive = false; sc.timers.forEach(clearTimeout);
@@ -7459,13 +7459,13 @@ function ambienceKindForMatch(m){
 const AMB_SAND_BIOMES = new Set(['desert', 'paledesert']), AMB_RUMBLE_KINDS = new Set([2, 8, 10]);
 function ambienceFx(mapId, o){
   o = o || {}; const k = (typeof BramblewoodShaders!=='undefined' && BramblewoodShaders.MAP_KIND) ? BramblewoodShaders.MAP_KIND[mapId] : null;
-  return {rain: !!o.rain, storm: !!o.sandstorm, sand: !o.rain && (AMB_SAND_BIOMES.has(MAP_BIOME_OF[mapId]) || !!o.sandstorm),
+  return {rain: !!o.rain, storm: !!o.sandstorm, glass: !!o.glass, sand: !o.rain && (AMB_SAND_BIOMES.has(MAP_BIOME_OF[mapId]) || !!o.sandstorm),
     rumble: AMB_RUMBLE_KINDS.has(k) || mapId === 'm22', fog: !!o.fog || MISTY_MAPS.has(mapId)};
 }
 function ambienceFxForMatch(m){
   const fr = (m && matchFieldRules(m)) || {}, fe = (m && fieldEffectOf(m)) || null; let rain = false;
   try{ rain = (typeof loadAtmosphere==='function' && loadAtmosphere()==='rain') || matchIsRainy(m); }catch(e){}
-  return ambienceFx(m && m.conquestNode && m.conquestNode.mapId, {rain, sandstorm: !!fr.sandstorm || fe === 'sandstorm', fog: !!(fr.misty || fr.fog) || fe === 'fog'});
+  return ambienceFx(m && m.conquestNode && m.conquestNode.mapId, {rain, sandstorm: !!fr.sandstorm || !!fr.glassStorm || fe === 'sandstorm', glass: !!fr.glassStorm, fog: !!(fr.misty || fr.fog) || fe === 'fog'});
 }
 // Called with each fight render: the layers follow the fight's fields, and a new round gets its rumble.
 function syncMatchAmbience(m){
