@@ -185,7 +185,9 @@ for(const mapId of ['mu', 'm10', 'm5']){
 
 // ---- 5. the measurements
 { let j = null; try{ j = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'df3-boons-2026-10-24.json'), 'utf8')); }catch(e){}
-  ok(j && Array.isArray(j.rows) && j.rows.length === challenge.length, '5. every challenge skirmish is measured (docs/balance/df3-boons-2026-10-24.json)');
+  // 2026-12-03 (FIELD4, owner 12-03 15:18): 13-4 and 20-4 left the challenges with their Wild Rage boon (Rage, on no Maps 0-40 card); their 10-24 rows stay as history
+  const FIELD4_LEFT = new Set(['13-4', '20-4']);
+  ok(j && Array.isArray(j.rows) && j.rows.filter(r=> !FIELD4_LEFT.has(r.key)).length === challenge.length, '5. every challenge skirmish is measured (docs/balance/df3-boons-2026-10-24.json)');
   (j && j.rows || []).forEach(r=> ok(r.withBoon != null && r.withoutBoon != null && r.count && r.count.on, `5. ${r.code}: measured with and without ${r.boon}`)); }
 
 // ---- 6. the page (source)

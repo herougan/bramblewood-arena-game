@@ -7,7 +7,8 @@
    "fogOdds": "Thick Fog miss chance in %, default 33; not built",
    "every": "Funky Spores acts every N rounds from round 2"
   },
-  "pending": "maps marked pending:true have no fights yet; their node keys are placeholders"
+  "pending": "maps marked pending:true have no fights yet; their node keys are placeholders",
+  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 Sandstorm / Glass-storm -> Restless Sky, Mirage (boss: Quicksand 3; Dry premieres on Map 20); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7."
  },
  "_fields": {
   "misty": {
@@ -502,13 +503,14 @@
   "mapId": "mf",
   "name": "Thistlewood",
   "pool": [
-   "undergrowth",
+   "twilight",
    "midsummer",
-   "rain"
+   "rain",
+   "timberFair"
   ],
   "fights": {
    "1-1": [
-    "undergrowth"
+    "twilight"
    ],
    "1-2": [
     "midsummer"
@@ -517,19 +519,19 @@
     "rain"
    ],
    "1-4": [
-    "undergrowth",
+    "twilight",
     "rain"
    ]
   },
   "boss": {
    "node": "1-5",
    "picks": [
-    "undergrowth",
-    "midsummer"
+    "twilight",
+    "timberFair"
    ],
    "tuned": {
-    "undergrowth": {
-     "canopy": true
+    "timberFair": {
+     "lumberEvery": 2
     }
    }
   }
@@ -574,44 +576,44 @@
   "mapId": "ml",
   "name": "The Long Grass",
   "pool": [
-   "tallGrass",
    "undergrowth",
-   "firstBlood",
-   "midsummer"
+   "midsummer",
+   "windy",
+   "cloudy"
   ],
   "fights": {
    "15-1": [
     "undergrowth"
    ],
    "15-2": [
-    "firstBlood"
+    "windy"
    ],
    "15-3": [
-    "tallGrass"
-   ],
-   "15-4": [
-    "tallGrass",
     "midsummer"
    ],
+   "15-4": [
+    "undergrowth",
+    "cloudy"
+   ],
    "15-5": [
-    "firstBlood",
-    "undergrowth"
+    "windy",
+    "midsummer"
    ],
    "15-6": [
-    "tallGrass",
-    "firstBlood"
+    "undergrowth",
+    "windy"
    ]
   },
   "boss": {
    "node": "15-7",
    "picks": [
-    "tallGrass",
-    "firstBlood",
-    "midsummer"
+    "undergrowth",
+    "midsummer",
+    "windy"
    ],
    "tuned": {
-    "firstBlood": {
-     "firstBlood": 2
+    "windy": {
+     "wind": "gale"
     }
    }
   }
@@ -930,27 +932,27 @@
   "mapId": "mr",
   "name": "The Redwood Deep",
   "pool": [
-   "canopy",
+   "undergrowth",
    "fog",
    "rain",
    "timberFair"
   ],
   "fights": {
    "13-1": [
-    "canopy"
+    "undergrowth"
    ],
    "13-2": [
     "fog"
    ],
    "13-3": [
-    "canopy",
+    "undergrowth",
     "timberFair"
    ],
    "13-4": [
     "rain"
    ],
    "13-5": [
-    "canopy",
+    "undergrowth",
     "fog"
    ],
    "13-6": [
@@ -958,14 +960,14 @@
     "timberFair"
    ],
    "13-7": [
-    "canopy",
+    "undergrowth",
     "rain"
    ]
   },
   "boss": {
    "node": "13-8",
    "picks": [
-    "canopy",
+    "undergrowth",
     "fog"
    ],
    "tuned": {
@@ -1156,7 +1158,7 @@
    "crushingDepths",
    "dark",
    "highTide",
-   "fogOfWar"
+   "awash"
   ],
   "fights": {
    "10-A-1": [
@@ -1165,11 +1167,11 @@
    ],
    "10-A-2": [
     "highTide",
-    "fogOfWar"
+    "awash"
    ],
    "10-A-3": [
     "crushingDepths",
-    "fogOfWar"
+    "awash"
    ],
    "10-A-4": [
     "dark",
@@ -1194,20 +1196,20 @@
   "mapId": "m5",
   "name": "Savanna Reaches",
   "pool": [
-   "firstBlood",
    "heatwave",
+   "thunderstorm",
    "wildfire",
    "windy"
   ],
   "fights": {
    "14-1": [
-    "firstBlood"
+    "thunderstorm"
    ],
    "14-2": [
     "heatwave"
    ],
    "14-3": [
-    "firstBlood",
+    "thunderstorm",
     "windy"
    ],
    "14-4": [
@@ -1215,7 +1217,7 @@
     "windy"
    ],
    "14-5": [
-    "firstBlood",
+    "thunderstorm",
     "heatwave"
    ],
    "14-6": [
@@ -1223,19 +1225,19 @@
     "windy"
    ],
    "14-7": [
-    "firstBlood",
+    "thunderstorm",
     "wildfire"
    ]
   },
   "boss": {
    "node": "14-8",
    "picks": [
-    "firstBlood",
+    "thunderstorm",
     "heatwave"
    ],
    "tuned": {
-    "firstBlood": {
-     "firstBlood": 3
+    "heatwave": {
+     "heatLevel": 2
     }
    }
   }
@@ -1244,31 +1246,31 @@
   "mapId": "my",
   "name": "The Canopy",
   "pool": [
-   "canopy",
+   "undergrowth",
    "rain",
    "thunderstorm",
-   "tallGrass"
+   "tangledRoots"
   ],
   "fights": {
    "14-A-1": [
-    "canopy"
+    "undergrowth"
    ],
    "14-A-2": [
-    "tallGrass",
+    "tangledRoots",
     "rain"
    ],
    "14-A-3": [
     "rain"
    ],
    "14-A-4": [
-    "canopy",
+    "undergrowth",
     "thunderstorm"
    ]
   },
   "boss": {
    "node": "14-A-5",
    "picks": [
-    "canopy",
+    "undergrowth",
     "rain",
     "thunderstorm"
    ],
@@ -1284,45 +1286,45 @@
   "name": "The Glass Dunes",
   "pool": [
    "quicksand",
-   "sandstorm",
    "heatwave",
-   "glassStorm"
+   "restless",
+   "mirage"
   ],
   "fights": {
    "18-1": [
-    "sandstorm"
+    "restless"
    ],
    "18-2": [
     "quicksand",
     "heatwave"
    ],
    "18-3": [
-    "sandstorm",
+    "restless",
     "quicksand"
    ],
    "18-4": [
-    "sandstorm",
+    "restless",
     "heatwave"
    ],
    "18-5": [
-    "glassStorm",
+    "mirage",
     "quicksand"
    ],
    "18-6": [
     "heatwave",
-    "sandstorm"
+    "restless"
    ]
   },
   "boss": {
    "node": "18-7",
    "picks": [
     "quicksand",
-    "sandstorm",
+    "restless",
     "heatwave"
    ],
    "tuned": {
-    "sandstorm": {
-     "sandstorm": "blind"
+    "quicksand": {
+     "quicksand": 3
     }
    }
   }
@@ -1495,7 +1497,7 @@
    "slippery",
    "dark",
    "freezing",
-   "icefall"
+   "frozen"
   ],
   "fights": {
    "17-A-1": [
@@ -1504,7 +1506,7 @@
    ],
    "17-A-2": [
     "freezing",
-    "icefall"
+    "frozen"
    ],
    "17-A-3": [
     "slippery",
@@ -1516,7 +1518,7 @@
    "picks": [
     "slippery",
     "dark",
-    "icefall"
+    "frozen"
    ],
    "tuned": {
     "slippery": {
@@ -1641,7 +1643,7 @@
   "pool": [
    "thunderstorm",
    "gale",
-   "hail",
+   "icefall",
    "rain"
   ],
   "fights": {
@@ -1650,12 +1652,12 @@
     "gale"
    ],
    "11-A-2": [
-    "hail",
+    "icefall",
     "rain"
    ],
    "11-A-3": [
     "thunderstorm",
-    "hail"
+    "icefall"
    ]
   },
   "boss": {
@@ -1663,7 +1665,7 @@
    "picks": [
     "thunderstorm",
     "gale",
-    "hail"
+    "icefall"
    ],
    "tuned": {
     "thunderstorm": {
@@ -1998,7 +2000,7 @@
    "dark",
    "landslide",
    "sulphurFumes",
-   "fogOfWar"
+   "haunted"
   ],
   "fights": {
    "8-1": [
@@ -2007,7 +2009,7 @@
    ],
    "8-2": [
     "landslide",
-    "fogOfWar"
+    "haunted"
    ],
    "8-3": [
     "sulphurFumes",
@@ -2015,14 +2017,14 @@
    ],
    "8-4": [
     "dark",
-    "fogOfWar"
+    "haunted"
    ],
    "8-5": [
     "sulphurFumes",
     "landslide"
    ],
    "8-6": [
-    "fogOfWar",
+    "haunted",
     "sulphurFumes"
    ],
    "8-7": [
@@ -2089,7 +2091,7 @@
   "pool": [
    "dark",
    "tangledRoots",
-   "fogOfWar",
+   "sporeCloud",
    "haunted"
   ],
   "fights": {
@@ -2098,12 +2100,12 @@
     "tangledRoots"
    ],
    "35-2": [
-    "fogOfWar",
+    "sporeCloud",
     "haunted"
    ],
    "35-3": [
     "dark",
-    "fogOfWar"
+    "sporeCloud"
    ],
    "35-4": [
     "tangledRoots",
@@ -2176,7 +2178,7 @@
    "tallGrass",
    "twilight",
    "rain",
-   "leylines1"
+   "tangledRoots"
   ],
   "fights": {
    "37-1": [
@@ -2185,7 +2187,7 @@
    ],
    "37-2": [
     "rain",
-    "leylines1"
+    "tangledRoots"
    ],
    "37-3": [
     "tallGrass",
@@ -2193,11 +2195,11 @@
    ],
    "37-4": [
     "twilight",
-    "leylines1"
+    "tangledRoots"
    ],
    "37-5": [
     "tallGrass",
-    "leylines1"
+    "tangledRoots"
    ]
   },
   "boss": {
@@ -2205,11 +2207,11 @@
    "picks": [
     "tallGrass",
     "twilight",
-    "leylines1"
+    "tangledRoots"
    ],
    "tuned": {
-    "leylines1": {
-     "leylines3": true
+    "tangledRoots": {
+     "count": 2
     }
    }
   },
@@ -2317,37 +2319,37 @@
   "mapId": "r22",
   "name": "Deep Jungle 4 (NEW)",
   "pool": [
-   "canopy",
+   "undergrowth",
    "rain",
    "thunderstorm",
-   "fogOfWar"
+   "swampFever"
   ],
   "fights": {
    "40-1": [
-    "canopy",
-    "fogOfWar"
+    "undergrowth",
+    "swampFever"
    ],
    "40-2": [
     "rain",
     "thunderstorm"
    ],
    "40-3": [
-    "canopy",
+    "undergrowth",
     "rain"
    ],
    "40-4": [
     "thunderstorm",
-    "fogOfWar"
+    "swampFever"
    ],
    "40-5": [
-    "canopy",
+    "undergrowth",
     "thunderstorm"
    ]
   },
   "boss": {
    "node": "40-6",
    "picks": [
-    "canopy",
+    "undergrowth",
     "rain",
     "thunderstorm"
    ],

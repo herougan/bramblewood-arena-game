@@ -41,7 +41,9 @@ const bossR = (mid, k)=> G.fightRules(mid, MAPS.find(m=> m.id === mid).nodes.fin
 ok(bossR('mr', '13-8').fogOdds === 50 && bossR('mr', '13-8').field === 'fog', '3. the Stag-Lord: Fog 1 in 2');
 ok(bossR('mq', '1-A-5').thunderstormCount === 2 && bossR('m7', '10-9').awashCount === 2 && bossR('m8', '6-8').hauntedCount === 2, '3. Clovermead / Coral Current / Sable Swampmire bosses: ×2 a side');
 ok(bossR('mpd', '18-A-9').heatLevel === 3 && bossR('mpd', '18-A-9').quicksand === 3, '3. the Pale Desert finale tunes two');
-ok(bossR('mi', '17-A-4').slippery === 50 && bossR('mi', '17-A-4').icefall === 25 && bossR('mi', '17-A-4').dark === 'dark', '3. the Hollow King: Slippery 50 + Icefall + Darkness');
+// 2026-12-03 (FIELD4, owner 12-03 15:18): Icefall names Mountain Climbers, first on Map 26, so it moved from the Ice Hollow (Map 23, now Frigid) to the Aerie Vault (for Hail)
+ok(bossR('mi', '17-A-4').slippery === 50 && bossR('mi', '17-A-4').field === 'frozen' && !bossR('mi', '17-A-4').icefall && bossR('mi', '17-A-4').dark === 'dark', '3. the Hollow King: Slippery 50 + Frigid + Darkness');
+ok(bossR('mv', '11-A-4').icefall === 25 && bossR('mv', '11-A-4').thunderstorm === 2 && !bossR('mv', '11-A-4').hail, '3. the Roost Mother: Storm 2 a bolt + Gale + Icefall (FIELD4)');
 // the table defaults the file turns off, the backdrops it keeps, the fallback
 { const r = bossR('mo', '0-B-4'); ok(r.misty === true && r.tangledRootsCount === 2, '4. The Old Bramble boss: Mist kept, Roots ×2'); }
 ok(G.fightRules('m4', MAPS.find(m=> m.id === 'm4').nodes.find(x=> x.key === '8-2')).dark === false, '4. Caves & Alcoves 8-2: no Darkness (Landslide + Fog of War)');
