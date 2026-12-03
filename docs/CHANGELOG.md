@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package SHAPE1 (skill philosophy; every card reshaped to 1 : 2.5-4 with skills off 1)
+- 553 Maps 0-50 creatures and 275 others reshaped: Attack : Health at Level 1 in range 160 -> 542 of 577. Skill numbers at 1 down from 74% to 37% (ladder 1-2 / 2-3 / 2-4 by map). Each card keeps its share of N at every level, and 24 cards were trimmed to 3 skills. "Skill philosophy (SHAPE1)" is in `docs/project-state.md` section 7; record in `docs/balance/shape1-2026-12-03.md`.
+
 ## 2026-12-03 Package AMB2 (weather and earth ambience)
 - Sand gusts on every desert map and in any Sandstorm fight; a distant earth rumble on volcano, lava, ash and ice-volcano maps (and rounds 1, 4, 7 of their fights); a muffled fog bed with dulled scene sounds on Mist and Fog; rain now plays over the map's own sounds (beds -40%) instead of replacing them.
 - `tests/amb2-2026-12-03.js`; `tests/sand-gusts-2026-10-19.js` re-pointed.

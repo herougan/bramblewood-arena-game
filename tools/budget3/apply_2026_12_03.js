@@ -2,6 +2,7 @@
 // 2026-12-03 (package BUDGET3, owner 12-03 00:56 "Budget pass now (Recommended)": over- and under-budget cards back into band, skills and
 // flavour kept): applies a BUDGET3 fix list to canonical/skill-costs.json (prices) and canonical/cards.json (card stats / level tables).
 //   node tools/budget3/apply_2026_12_03.js [fixes.json] [--dry]      default docs/balance/budget3/fixes-2026-12-03.json
+//   SHAPE1 (2026-12-03): node tools/budget3/apply_2026_12_03.js docs/balance/shape1/fixes[-rest]-2026-12-03.json (cards only; effects, levelSkills too)
 // Fix list: {prices: [{table: 'skills' | 'pairs', id, set: {field: value}, why}], cards: [{id, from: {...}, to: {...}, why}]}.
 //   A price entry keeps the fields it replaces in budget3Was and its reason in budget3 (a re-run that finds the price already set skips it).
 //   A card entry names only the fields it changes (attack, health, levelBonus, effects ...); it is written when the card still holds `from`,
@@ -49,7 +50,9 @@ function applyCards(list){
     if(keys.every(k=> same(now(k), f.to[k]))){ out.kept.push(f.id); return; }
     if(!keys.every(k=> same(now(k), f.from[k] === undefined ? null : f.from[k]))){ out.conflict.push(f.id); return; }
     keys.forEach(k=>{ if(f.to[k] === null) delete c[k]; else c[k] = f.to[k]; });
-    const stamp = f.pkg === 'BUDGET3b' ? ' 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: "Decision for 11 cards: a."): ' : ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ';
+    // SHAPE1 (2026-12-03): the reshape's fix lists (tools/budget3/fit_2026_12_03.js --shape) carry pkg SHAPE1 and get their own line
+    const stamp = f.pkg === 'SHAPE1' ? ' 2026-12-03 (SHAPE1 reshape, owner 08:25: "Increase our attack-health ratio for all current cards and rebalance again"; skills not left at 1): '
+      : f.pkg === 'BUDGET3b' ? ' 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: "Decision for 11 cards: a."): ' : ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ';
     c.creatorNote = ((c.creatorNote || '').trim() + stamp + f.note).trim();
     out.set.push(f.id); });
   if(!DRY && out.set.length) fs.writeFileSync(CARDS, asciiJson(cards));

@@ -1,0 +1,241 @@
+{
+ "_about": "SHAPE1 (2026-12-03): fixes the package checks asked for after the reshape: one Health point moved on 5 cards that came out identical to another card (tests/content12, CONTENT11-1), Bee Knight back to 1/2 and Cottontail / Pond Trout to 2/4 (their vanilla Level 0 at N(0)) (tests/budget2: its Level 1 skills priced at N(0) at its start level); apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "cards": [
+  {
+   "id": "soldier-ant",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 8,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "note": "twin of rivergate-recruit after the reshape (content12 CONTENT11-1: no identical lines): 3/8 -> 3/7, the Level 10 form kept; use L1 91% L3 85% L10 89%."
+  },
+  {
+   "id": "fox-kit",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 8,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 9,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "twin of bear-cub (and of compost-grub at 2/7) after the reshape (content12 CONTENT11-1: no identical lines): 2/8 -> 2/9 (its line before SHAPE1, 1 : 4.5), the Level 10 form kept; use L0 98% L1 98% L3 91% L10 87%."
+  },
+  {
+   "id": "courier-pigeon",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 3,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "twin of daily-post after the reshape (content12 CONTENT11-1: no identical lines): 1/4 -> 1/3, the Level 10 form kept; use L1 75% L3 70% L10 96%."
+  },
+  {
+   "id": "nectar-vintner",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "nursing": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 3,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "nursing": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "twin of clover-butterfly after the reshape (content12 CONTENT11-1: no identical lines): 1/4 -> 1/3, the Level 10 form kept; use L1 75% L3 70% L10 71%."
+  },
+  {
+   "id": "pangolin-roller",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "twin of tardigrade after the reshape (content12 CONTENT11-1: no identical lines): 3/11 -> 3/12, the Level 10 form kept; use L1 75% L3 70% L10 74%."
+  },
+  {
+   "id": "bee-knight",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "diurnal": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 2,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "skills": {
+       "diurnal": 3
+      }
+     }
+    }
+   },
+   "note": "back to 1/2 (1 : 2, under the shape: at its start level the budget prices its Level 1 skills at N(0), where 1/3 is over), the point moved to Level 7; Level 10 kept; use L1 83% L3 77% L10 93%."
+  },
+  {
+   "id": "cottontail",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "note": "2/5 -> 2/4 (1 : 2, under the shape: a T-1 / T-2 tutorial card whose vanilla Level 0 must fit N(0) 10.68, tests/budget2), the point moved to Level 7; Level 10 kept; use L0 81% L1 81% L3 75% L10 83%."
+  },
+  {
+   "id": "pond-trout",
+   "pkg": "SHAPE1",
+   "from": {
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "note": "2/5 -> 2/4 (1 : 2, under the shape: a T-1 / T-2 tutorial card whose vanilla Level 0 must fit N(0) 10.68, tests/budget2), the point moved to Level 7; Level 10 kept; use L0 81% L1 81% L3 75% L10 83%."
+  }
+ ]
+}
