@@ -20644,7 +20644,7 @@ const FEATURE_SPOTS = [
   {key:'stomp', icon:'🐾', name:'Stomping Grounds', mapNumber:21, get map(){ return mapIdAt(21); }, get after(){ return nthFightKey(this.map, 3); }, dialogue:'unlock_stomp', tabs:['stomp'], go:()=> switchTab('stomp')},
   {key:'testlab', icon:'🧪', name:'Test Lab', mapNumber:21, get map(){ return mapIdAt(21); }, after:null, dialogue:'unlock_testlab', tabs:['sandbox'], go:()=>{ playSubTab = 'sandbox'; switchTab('play'); }},
   // 2026-12-03 (package PACKS3b): Pack 4 (Rimefire Coffers) from Map 21, Pack 5 (Gloomroot Trunks) from Map 32, as the Map 0-20 merchants.
-  {key:'shop4', icon:'❄️', /* 2026-12-03 (FIXC2): the sled emoji is not in the emoji atlas sets; ❄️ is already there */ name:'Frost Peddler', mapNumber:21, get map(){ return mapIdAt(21); }, after:null, dialogue:'unlock_shop4', tabs:[], merchant:true, pack:'rimefire', go:()=> switchTab('shop')},
+  {key:'shop4', icon:'❄️', name:'Frost Peddler', mapNumber:21, get map(){ return mapIdAt(21); }, after:null, dialogue:'unlock_shop4', tabs:[], merchant:true, pack:'rimefire', go:()=> switchTab('shop')}, // 2026-12-03 (FIXC2): ❄️, as the sled emoji is not in the emoji atlas sets
   {key:'shop5', icon:'🐢', name:'Mossback Trader', mapNumber:32, get map(){ return mapIdAt(32); }, after:null, dialogue:'unlock_shop5', tabs:[], merchant:true, pack:'gloomroot', go:()=> switchTab('shop')},
   // Flea Market (2026-10-10, user: "The Market becomes its own page, renamed Flea Market. Unlocked at Map 30"): player
   // trading moves out of the Shop into its own place, on Map 31 (Map 30 under the numbering of the day). Since 2026-11-30 (MAPORDER1-B)
