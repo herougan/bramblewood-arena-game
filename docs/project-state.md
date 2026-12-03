@@ -284,8 +284,8 @@ Source: `bramblewood-engine.js` (the AI) and `bramblewood-autobattle.js`.
 - **Elite-kind fights deal the CPU a 4-card opening hand** (elite, champion, mini-boss). **Built (ENG14, 2026-10-30).** [owner X25]
 - **The CPU does not save Lumber for its leader,** so costly leaders rarely come out (revisit with the difficulty retune). [LEAD-4]
 - **The CPU plays through fog from its own side:** it never sees a fogged unit it could not reach. [FOG1, EN-8]
-- **The CPU keeps a Lumber reserve and pitches only to reach it or to afford a high-value card** (it knows its deck's average cost; low-cost decks should not pitch rapidly). **Decided, not built yet (action item A2).** [EN6-3; owner #33]
-- **The CPU scores every option each turn (each playable card in each slot, or pitch), Bloom chances included, and takes the best.** **Decided, not built yet (action item A1).** [owner note #26]
+- **The CPU keeps a Lumber reserve and pitches only to reach it or to afford a high-value card** (it knows its deck's average cost; low-cost decks should not pitch rapidly). **Built (AI3, 2026-10-26; A2).** [EN6-3; owner #33]
+- **The CPU scores every option each turn (each playable card in each slot, or pitch), Bloom chances included, and takes the best.** **Built (AI3, 2026-10-26; A1).** [owner note #26]
 
 ## 7. Cards and budget
 
