@@ -1,0 +1,2227 @@
+{
+ "_about": "SKDIST2 + FIELD4 + PACKS3 (2026-12-03; owner 12-03 15:18). Design data for docs/design/skdist2-2026-12-03.md. maps0to20: today's premieres by the hub's Skills view (tools/skdist2_premieres.py); left: what left Maps 0-20 with the maps that moved; plan21to40: the premiere plan (design, not applied: the owner redesigns the cards); field4: the reference table tests/field4-2026-12-03.js reads and the audit. Packs: docs/design/packs3-2026-12-03.json.",
+ "rules": {
+  "premiere": "the first road list whose cards carry the skill at any level (a side map at the number it opens on; the tutorial, the endless dungeons and Specials not counted): the hub's Skills view",
+  "counted": "a new skill family or a new trigger form; light flags and kinds of a known family ride free",
+  "light": [
+   "Flying",
+   "Tide",
+   "Diurnal",
+   "Nocturnal",
+   "Crepuscular",
+   "Dry",
+   "Heat",
+   "Frostbite",
+   "Mountain Climber",
+   "Keen Sense",
+   "Darksight",
+   "Purblind",
+   "Slow",
+   "Recoil",
+   "Fragile",
+   "Feeble",
+   "Heavy Metal",
+   "Hatchling",
+   "resistances"
+  ],
+  "cap": "two counted premieres a map at most (rules 10-21 RP)",
+  "spread": "a common mechanic 3-4 carriers in its run, a niche one 2-3 (owner 12-02 00:27)",
+  "ladder": "Maps 21-30 Level 1 → 10: 2 → 3; Maps 31-40: 2 → 3, Rare and up 2 → 4; +1 at Levels 4 / 7 / 10 (SHAPE1)"
+ },
+ "maps0to20": [
+  {
+   "map": 0,
+   "name": "Bramblewood Outskirts",
+   "run": "A Fields",
+   "premieres": [
+    {
+     "skill": "swarm",
+     "label": "Swarm",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Ant Scout"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "diurnal",
+     "label": "Diurnal",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Duckling",
+      "Honey Bee"
+     ],
+     "runCarriers": 4,
+     "light": true
+    },
+    {
+     "skill": "tide",
+     "label": "Tide",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Duck Paddler",
+      "Silver Minnow"
+     ],
+     "runCarriers": 2,
+     "light": true
+    },
+    {
+     "skill": "flying",
+     "label": "Flying",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Honey Bee",
+      "Bee Forager",
+      "Bee Sentry"
+     ],
+     "runCarriers": 8,
+     "light": true
+    },
+    {
+     "skill": "regen",
+     "label": "Regenerate",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Earthworm"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "evasive",
+     "label": "Evasive",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Rabbit Kit"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "hatchling",
+     "label": "Hatchling",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Rabbit Kit"
+     ],
+     "runCarriers": 1,
+     "light": true
+    },
+    {
+     "skill": "nursing",
+     "label": "Nursing",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Bee Forager"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "poison",
+     "label": "Venomous",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Bee Sentry"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "foraging",
+     "label": "Foraging",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Chipmunk Forager"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "draw",
+     "label": "Draw",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Worker Ant"
+     ],
+     "runCarriers": 3,
+     "light": false
+    }
+   ],
+   "forms": [
+    "draw ⚔️"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 1,
+   "name": "Thistlewood",
+   "run": "A Fields",
+   "premieres": [
+    {
+     "skill": "thorns",
+     "label": "Thorns",
+     "list": "mf",
+     "side": false,
+     "carriers": [
+      "Bramble Sprout",
+      "Hedgehog Scout",
+      "Spitfire Sawfly Grubs"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "guardian",
+     "label": "Guardian",
+     "list": "mf",
+     "side": false,
+     "carriers": [
+      "Chipmunk Cavalry",
+      "Terrier Pup",
+      "Opossum Faker",
+      "Spitfire Sawfly Grubs"
+     ],
+     "runCarriers": 9,
+     "light": false
+    },
+    {
+     "skill": "inspiring",
+     "label": "Inspiring",
+     "list": "mf",
+     "side": false,
+     "carriers": [
+      "Chipmunk Cavalry",
+      "Cricket Drummer",
+      "Robin Redbreast"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "nocturnal",
+     "label": "Nocturnal",
+     "list": "mf",
+     "side": false,
+     "carriers": [
+      "Dormouse"
+     ],
+     "runCarriers": 1,
+     "light": true
+    },
+    {
+     "skill": "slow",
+     "label": "Slow",
+     "list": "mf",
+     "side": false,
+     "carriers": [
+      "Slow-worm"
+     ],
+     "runCarriers": 1,
+     "light": true
+    },
+    {
+     "skill": "thanatosis",
+     "label": "Thanatosis",
+     "list": "mf",
+     "side": false,
+     "carriers": [
+      "Slow-worm",
+      "Opossum Faker"
+     ],
+     "runCarriers": 2,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 2,
+   "name": "Clovermead",
+   "run": "A Fields",
+   "premieres": [
+    {
+     "skill": "overwhelm",
+     "label": "Overwhelm",
+     "list": "mq",
+     "side": false,
+     "carriers": [
+      "Buck Brawler"
+     ],
+     "runCarriers": 4,
+     "light": false
+    },
+    {
+     "skill": "plunder",
+     "label": "Plunder",
+     "list": "mq",
+     "side": false,
+     "carriers": [
+      "Field Crow",
+      "Field Mouse"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "forestry",
+     "label": "Forestry",
+     "list": "mq",
+     "side": false,
+     "carriers": [
+      "Land Tiller",
+      "Rodent King"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "speed",
+     "label": "Swift",
+     "list": "mq",
+     "side": false,
+     "carriers": [
+      "Puddle Skimmer"
+     ],
+     "runCarriers": 3,
+     "light": false
+    }
+   ],
+   "forms": [
+    "draw ⬆️"
+   ],
+   "kinds": [
+    "swift"
+   ]
+  },
+  {
+   "map": 3,
+   "name": "The Long Grass",
+   "run": "A Fields",
+   "premieres": [
+    {
+     "skill": "sweep",
+     "label": "Cleave",
+     "list": "ml",
+     "side": false,
+     "carriers": [
+      "Elderhorn Monarch",
+      "Fox Warchief",
+      "Gilded Roadwarden"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "pierce",
+     "label": "Pierce",
+     "list": "ml",
+     "side": false,
+     "carriers": [
+      "Gale Swift"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "pounce",
+     "label": "Pounce",
+     "list": "ml",
+     "side": false,
+     "carriers": [
+      "Gilded Roadwarden",
+      "Warhorse Charger",
+      "Grass Viper"
+     ],
+     "runCarriers": 3,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 4,
+   "name": "Pebble Beach",
+   "run": "B Coast",
+   "premieres": [
+    {
+     "skill": "armor",
+     "label": "Armor",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Conch Crawler",
+      "Driftwood Crab",
+      "Limpet Clinger",
+      "Open-Ocean Hermit Crab",
+      "Sea Turtle Elder",
+      "Tide Pool Crab"
+     ],
+     "runCarriers": 6,
+     "light": false
+    },
+    {
+     "skill": "shield",
+     "label": "Shield",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Conch Crawler",
+      "Open-Ocean Hermit Crab",
+      "Tide Pool Crab"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "delivery",
+     "label": "Delivery",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Driftwood Crab",
+      "Gull Thief"
+     ],
+     "runCarriers": 3,
+     "light": false
+    }
+   ],
+   "forms": [
+    "delivery 🛡",
+    "delivery ⚔️"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 5,
+   "name": "Gannet Cliffs",
+   "run": "B Coast",
+   "premieres": [
+    {
+     "skill": "arrow",
+     "label": "Arrow",
+     "list": "mc",
+     "side": false,
+     "carriers": [
+      "Shell-drop Gull",
+      "Eagle Sharpshooter",
+      "Peak Condor"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "dogfighter",
+     "label": "Dogfighter",
+     "list": "mc",
+     "side": false,
+     "carriers": [
+      "Great Skua"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "bleed",
+     "label": "Bleed",
+     "list": "mc",
+     "side": false,
+     "carriers": [
+      "Great Skua"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "delivery 💚"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 6,
+   "name": "Lilypad Reach",
+   "run": "C River & swamp",
+   "premieres": [
+    {
+     "skill": "bloomCopy",
+     "label": "Bloom",
+     "list": "mp",
+     "side": false,
+     "carriers": [
+      "Pond Algae"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "reach",
+     "label": "Reach",
+     "list": "mp",
+     "side": false,
+     "carriers": [
+      "Raft Spider"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "rampart",
+     "label": "Rampart",
+     "list": "mp",
+     "side": false,
+     "carriers": [
+      "Riverworks Bastion"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "delivery 🎯"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 7,
+   "name": "Gatorback Swamp",
+   "run": "C River & swamp",
+   "premieres": [
+    {
+     "skill": "strangle",
+     "label": "Strangle",
+     "list": "mw",
+     "side": false,
+     "carriers": [
+      "Black Caiman",
+      "Crocodile Ambusher"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "cure",
+     "label": "Cure",
+     "list": "mw",
+     "side": false,
+     "carriers": [
+      "Marsh-mallow Hare",
+      "Mudpuppy"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "intimidate",
+     "label": "Intimidate",
+     "list": "mw",
+     "side": false,
+     "carriers": [
+      "Swamp Alligator"
+     ],
+     "runCarriers": 2,
+     "light": false
+    }
+   ],
+   "forms": [
+    "poison ⬆️"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 8,
+   "name": "Sable Swampmire",
+   "run": "C River & swamp",
+   "premieres": [
+    {
+     "skill": "parasite",
+     "label": "Parasite",
+     "list": "m8",
+     "side": false,
+     "carriers": [
+      "Blowfly Maggots",
+      "Lamprey",
+      "Barrow Leech"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "sap",
+     "label": "Leech",
+     "list": "m8",
+     "side": false,
+     "carriers": [
+      "Lamprey"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "poison 💀",
+    "delivery ⬆️"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 9,
+   "name": "The Morel Hollow",
+   "run": "D Old woods",
+   "premieres": [
+    {
+     "skill": "buff",
+     "label": "Empower (grow)",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Baby Horned Capybara",
+      "Bog Behemoth"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "taunt",
+     "label": "Taunt",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Bog Behemoth"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "poisonPowder",
+     "label": "Poison Powder",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Fungus Gnat Cloud",
+      "Puffball"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "web",
+     "label": "Web",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Fungus Gnat Cloud"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "carrion",
+     "label": "Carrion",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Leopard Slug",
+      "Corpse-flower Beetle"
+     ],
+     "runCarriers": 4,
+     "light": false
+    },
+    {
+     "skill": "sleepPowder",
+     "label": "Sleep Powder",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Amber Cicada",
+      "Honey Fungus"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "onDeathSpawn",
+     "label": "💀 Spawn",
+     "list": "mu",
+     "side": false,
+     "carriers": [
+      "Millipede Hauler"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "poisonBarbs",
+     "label": "Poison Barbs",
+     "list": "mg",
+     "side": true,
+     "carriers": [
+      "Pincushion Urchin"
+     ],
+     "runCarriers": 6,
+     "light": false
+    },
+    {
+     "skill": "octolash",
+     "label": "Octolash",
+     "list": "mg",
+     "side": true,
+     "carriers": [
+      "Octopus Tactician"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "buff ✅",
+    "shield ✅"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 10,
+   "name": "The Briar Maze",
+   "run": "D Old woods",
+   "premieres": [
+    {
+     "skill": "recoil",
+     "label": "Recoil",
+     "list": "mh",
+     "side": false,
+     "carriers": [
+      "Barkplate Beetle"
+     ],
+     "runCarriers": 1,
+     "light": true
+    },
+    {
+     "skill": "bulldoze",
+     "label": "Bulldoze",
+     "list": "mh",
+     "side": false,
+     "carriers": [
+      "Bison Bulldozer",
+      "Quillguard"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "stealth",
+     "label": "Stealth",
+     "list": "mh",
+     "side": false,
+     "carriers": [
+      "Cunning Vixen",
+      "Fawn Scout"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "proliferate",
+     "label": "Proliferate",
+     "list": "mz",
+     "side": true,
+     "carriers": [
+      "Plague Gnat Cloud"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "buff 🎯"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 11,
+   "name": "The Redwood Deep",
+   "run": "D Old woods",
+   "premieres": [
+    {
+     "skill": "twinStrike",
+     "label": "Twin Strike",
+     "list": "mr",
+     "side": false,
+     "carriers": [
+      "Grizzly Vanguard"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 12,
+   "name": "The Old Bramble",
+   "run": "D Old woods",
+   "premieres": [
+    {
+     "skill": "illuminate",
+     "label": "Illuminate",
+     "list": "mo",
+     "side": false,
+     "carriers": [
+      "Garden Tiger Moth",
+      "Glow-worm"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "damage",
+     "label": "Deal damage",
+     "list": "mo",
+     "side": false,
+     "carriers": [
+      "Barn Owl"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "exploit",
+     "label": "Vulnerable (Exploit)",
+     "list": "mo",
+     "side": false,
+     "carriers": [
+      "Stoat Cutthroat"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "broodkeeper",
+     "label": "Broodkeeper",
+     "list": "mo",
+     "side": false,
+     "carriers": [
+      "Wolf Spider Mother"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "damage ⬆️",
+    "shield ⬆️"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 13,
+   "name": "The Kelp Mangroves",
+   "run": "E Ocean",
+   "premieres": [
+    {
+     "skill": "electricity",
+     "label": "Electricity",
+     "list": "mk",
+     "side": false,
+     "carriers": [
+      "Electric Ray",
+      "Voltaic Eel"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "daunt",
+     "label": "Daunt",
+     "list": "mk",
+     "side": false,
+     "carriers": [
+      "Electric Ray"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "crabClaws",
+     "label": "Crab Claws",
+     "list": "mk",
+     "side": false,
+     "carriers": [
+      "Ironclaw Fiddler"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "invisible",
+     "label": "Invisible",
+     "list": "mk",
+     "side": false,
+     "carriers": [
+      "Kelpmask Sea Dragon"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": [
+    "weaken"
+   ]
+  },
+  {
+   "map": 14,
+   "name": "Sunken Hollow",
+   "run": "E Ocean",
+   "premieres": [
+    {
+     "skill": "fork",
+     "label": "Fork",
+     "list": "m2",
+     "side": false,
+     "carriers": [
+      "Giant Pacific Octopus"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "buff 🛡"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 15,
+   "name": "Coral Current",
+   "run": "E Ocean",
+   "premieres": [
+    {
+     "skill": "wave",
+     "label": "Wave",
+     "list": "m7",
+     "side": false,
+     "carriers": [
+      "Riptide Eel",
+      "Coral Current Eel"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "herbalist",
+     "label": "Herbalist",
+     "list": "ms",
+     "side": true,
+     "carriers": [
+      "Newt Doctor"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [
+    "nursing ✅"
+   ],
+   "kinds": []
+  },
+  {
+   "map": 16,
+   "name": "The Sunken Depths",
+   "run": "E Ocean",
+   "premieres": [],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 17,
+   "name": "Savanna Reaches",
+   "run": "F Hot",
+   "premieres": [
+    {
+     "skill": "mighty",
+     "label": "Mighty",
+     "list": "m5",
+     "side": false,
+     "carriers": [
+      "Acacia Giraffe",
+      "Marula Elephant"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "carnage",
+     "label": "Carnage",
+     "list": "m5",
+     "side": false,
+     "carriers": [
+      "Dust Hyena"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "siege",
+     "label": "Siege",
+     "list": "m5",
+     "side": false,
+     "carriers": [
+      "Marula Monkey",
+      "Siege Rhino"
+     ],
+     "runCarriers": 4,
+     "light": false
+    },
+    {
+     "skill": "snipe",
+     "label": "Snipe",
+     "list": "m5",
+     "side": false,
+     "carriers": [
+      "Marula Monkey",
+      "Spitting Cobra"
+     ],
+     "runCarriers": 4,
+     "light": false
+    },
+    {
+     "skill": "expose",
+     "label": "Expose",
+     "list": "m5",
+     "side": false,
+     "carriers": [
+      "Spitting Cobra"
+     ],
+     "runCarriers": 6,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 18,
+   "name": "The Canopy",
+   "run": "F Hot",
+   "premieres": [
+    {
+     "skill": "pack",
+     "label": "Pack",
+     "list": "my",
+     "side": false,
+     "carriers": [
+      "Dhole Runner"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "ghost",
+     "label": "Ghost",
+     "list": "my",
+     "side": false,
+     "carriers": [
+      "Glasswing Butterfly"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "sturdy",
+     "label": "Sturdy",
+     "list": "my",
+     "side": false,
+     "carriers": [
+      "Ironback Gorilla"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "packLeader",
+     "label": "Pack Leader",
+     "list": "my",
+     "side": false,
+     "carriers": [
+      "Dhole Matriarch"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 19,
+   "name": "The Glass Dunes",
+   "run": "F Hot",
+   "premieres": [
+    {
+     "skill": "trap",
+     "label": "Trap",
+     "list": "md",
+     "side": false,
+     "carriers": [
+      "Sand Widow",
+      "Antlion Pit"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "corrode",
+     "label": "Corrode",
+     "list": "md",
+     "side": false,
+     "carriers": [
+      "Caustic Scorpion"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  },
+  {
+   "map": 20,
+   "name": "The Pale Desert",
+   "run": "F Hot",
+   "premieres": [
+    {
+     "skill": "dry",
+     "label": "Dry",
+     "list": "mpd",
+     "side": false,
+     "carriers": [
+      "Dune Jackal Scout",
+      "Dromedary",
+      "Fennec Fox",
+      "Pale Oryx"
+     ],
+     "runCarriers": 4,
+     "light": true
+    }
+   ],
+   "forms": [],
+   "kinds": []
+  }
+ ],
+ "left": {
+  "withMovedMaps": [
+   {
+    "skill": "Keen Sense",
+    "was": "Map 8 Caves & Alcoves (Quarry Mole, Cave Olm, Echo Screecher)",
+    "now": 21,
+    "plan": "33 (with the caves; a sense, not counted)"
+   },
+   {
+    "skill": "Darksight (Keen Sense kind)",
+    "was": "Map 8 Caves & Alcoves",
+    "now": 33,
+    "plan": "33"
+   },
+   {
+    "skill": "💀 Deal damage",
+    "was": "Map 8 Caves & Alcoves",
+    "now": 22,
+    "plan": "28 (💀 Landslide)"
+   },
+   {
+    "skill": "Paralysis Powder",
+    "was": "Map 11 Eyrie Heights (Apollo Butterfly, Nightshade Moth)",
+    "now": 25,
+    "plan": "25"
+   },
+   {
+    "skill": "Fletcher",
+    "was": "Map 11 Eyrie Heights (Eagle-Owl Quartermaster)",
+    "now": 26,
+    "plan": "26"
+   },
+   {
+    "skill": "🔁 Deal damage (On Action)",
+    "was": "Map 16 The Glimmer Depths (side)",
+    "now": 34,
+    "plan": "34"
+   },
+   {
+    "skill": "Rend",
+    "was": "Map 16 The Pinewood Taiga (owner's 11-22 sheet)",
+    "now": 21,
+    "plan": "22 (x2 tokens)"
+   },
+   {
+    "skill": "Momentum",
+    "was": "Map 17 Wolfsbane Tundra (Snow Ermine, Ice-Crevasse Wolf)",
+    "now": 21,
+    "plan": "22"
+   },
+   {
+    "skill": "Offspring",
+    "was": "Map 17 Wolfsbane Tundra (Ringed Seal, Polar Bear)",
+    "now": 21,
+    "plan": "23"
+   },
+   {
+    "skill": "Frostbite",
+    "was": "Maps 16-17 Taiga / Tundra",
+    "now": 22,
+    "plan": "22 (a weather state, rides free)"
+   },
+   {
+    "skill": "Arrow (Flaming)",
+    "was": "Map 19 Ashen Spurn (owner's sheet)",
+    "now": 29,
+    "plan": "29 (an Arrow kind, rides free)"
+   },
+   {
+    "skill": "Fire Bolt",
+    "was": "Map 20-B the Dragon Lair (owner's sheet)",
+    "now": 30,
+    "plan": "30 (rides free)"
+   },
+   {
+    "skill": "⬆️ Stun",
+    "was": "Map 20 The Sundered Peak (Ash Cloud Condor)",
+    "now": 32,
+    "plan": "32"
+   }
+  ],
+  "stayed": [
+   "Web (8 → 9)",
+   "Illuminate (8 → 12)",
+   "Evasive (0)",
+   "Daunt (11 → 13)",
+   "Sturdy (16 → 18)"
+  ],
+  "otherReasons": [
+   "Meiosis (old Map 4, Planarian → Regenerate)",
+   "Trident (old 9, Anhinga Spearbird → Pierce)",
+   "Repair and Harbinger (old 13, the Redwood lumberjacks and Tasmanian Devil / Monarch Wingblade)",
+   "Dynamite (old 12 → now 41)",
+   "Evolute (old 18, Canopy Sloth Guardian → Evomax from 31)",
+   "Bulwark (old 13 side, Peat-cutter Vole → now 25)",
+   "Ambush (old 15, Grass Viper → Pounce; Adder Ambusher → Frostfen)"
+  ],
+  "cameIn": [
+   "Slow, Thanatosis (1)",
+   "Plunder (2)",
+   "Dogfighter (5)",
+   "Cure (7)",
+   "✅ grow (9)",
+   "Proliferate (10, Mycelium Deep)",
+   "Invisible (13)",
+   "Fork (14)",
+   "Carnage (17)",
+   "Pack, Ghost (18)"
+  ],
+  "source": "the same computation on the pre-reorder road (commit 38431c85c^: 11-25 lists and cards, old map numbers) and the owner's 11-22 sheet (tools/hub/map_skill_table.js OWNER_SHEET)"
+ },
+ "plan21to40": [
+  {
+   "map": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "run": "G Cold 21-24",
+   "premieres": [
+    {
+     "skill": "Prepare ⬆️",
+     "type": "new (PREPARE1, built)",
+     "base": "Wait (Slow 1, Bulldoze 10) and the support line (Swarm 0, Inspiring 1)",
+     "carriers": [
+      "Owl Sentinel (Prepare beside Expose; was Keen Sense)",
+      "Woodland Caribou (Sturdy + Prepare; was Momentum)"
+     ],
+     "spread": "3 on lists in the run with Beluga (22); Frostmoon Howler (Pack 4 extra, built)",
+     "numbers": "1 → 2 (a Wait point is worth about two stat points; PREPARE1 prices 2.0 a point)",
+     "gap": ""
+    },
+    {
+     "skill": "Ambush",
+     "type": "kin of Pounce 3 and Trap 19 (strikes the enemy that lands in front)",
+     "base": "Pounce, Trap",
+     "carriers": [
+      "Timber Wolf Pack Leader (Ambush + Pack; Momentum leaves)"
+     ],
+     "spread": "4 by Map 26: Polar Bear (22), Caldera Snow Leopard (25), Snow Leopard (26)",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "Momentum: Woodland Caribou, Timber Wolf Pack Leader → Map 22",
+    "Offspring: Snowshoe Hare → Map 23 (give it Swift)",
+    "Rend: Mallard Halberdier → Map 22 (Reach + Pierce 2 back)"
+   ],
+   "rides": [
+    "Keen Sense (Owl Sentinel; a sense, not counted)",
+    "the Frigid field"
+   ]
+  },
+  {
+   "map": 22,
+   "id": "m6",
+   "name": "Wolfsbane Tundra",
+   "run": "G Cold 21-24",
+   "premieres": [
+    {
+     "skill": "Momentum",
+     "type": "kin of the 🎯 On Kill grow (Map 10) and Carnage (17)",
+     "base": "buff 🎯, Carnage",
+     "carriers": [
+      "Snow Ermine (Evasive + Momentum)",
+      "Polar Bear (Ambush + Momentum; Offspring leaves)"
+     ],
+     "spread": "3 with Arctic Fox Raider (23: Pounce + Momentum)",
+     "numbers": "1 → 2 (each kill stacks)",
+     "gap": ""
+    },
+    {
+     "skill": "x2 tokens, On Hit (Harden, Rend)",
+     "type": "SKILLS3-10, first rung: Harden lays Sturdy tokens on the ally beside, Rend Vulnerable tokens on the unit hit",
+     "base": "Mighty 17, Sturdy 18, Exploit 12",
+     "carriers": [
+      "Ringed Seal (Harden)",
+      "Walrus Icebreaker (Rend; Pulverise → Map 30)"
+     ],
+     "spread": "4 with Arc Bat (23, Enfeeble) and Glacier Wolf Pack (28, Embrittle)",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "Pulverise: Walrus Icebreaker → Map 30",
+    "Offspring: Polar Bear → Map 23",
+    "💀 damage: Pinecone Sapper → Map 28 (give it Thorns)",
+    "Keen Sense (L5): Beluga → Prepare (Inspiring + Prepare)"
+   ],
+   "rides": [
+    "Frostbite (Snow Ermine, Ice Petrel; a weather state, as Heat)",
+    "Ice Arrow (Ice Petrel; an Arrow kind)"
+   ]
+  },
+  {
+   "map": 23,
+   "id": "mi",
+   "name": "The Ice Hollow",
+   "run": "G Cold 21-24",
+   "premieres": [
+    {
+     "skill": "Offspring",
+     "type": "kin of 💀 Spawn (Map 9) and Brood (12): copies on arrival",
+     "base": "On Death Spawn, Broodkeeper",
+     "carriers": [
+      "Lemming Swarm (Swarm + Offspring)"
+     ],
+     "spread": "2 with Alpine Salamander (27); niche",
+     "numbers": "1 → 2 (copies)",
+     "gap": ""
+    },
+    {
+     "skill": "⬆️ Delay",
+     "type": "Hold's ⬆️ form: +Wait to the foes beside on arrival",
+     "base": "Bulldoze 10, Slow 1",
+     "carriers": [
+      "Glacier Yak"
+     ],
+     "spread": "1 on a list",
+     "numbers": "2 → 3",
+     "gap": "a second carrier: a Frostfen card (Map 24)"
+    }
+   ],
+   "off": [],
+   "rides": [
+    "Enfeeble (Arc Bat; the x2 tokens of Map 22)",
+    "Frostbite (Arctic Fox Raider)"
+   ]
+  },
+  {
+   "map": 24,
+   "id": "r18",
+   "name": "Frostfen (not built)",
+   "run": "G Cold 21-24",
+   "premieres": [
+    {
+     "skill": "Wound",
+     "type": "new (SKILLDIST1-3, built): its hits stop healing for N rounds",
+     "base": "Bleed 5 against Nursing 0 and Cure 7",
+     "carriers": [],
+     "spread": "none on a list yet",
+     "numbers": "1 → 2 (rounds)",
+     "gap": "Frostfen has no list. Candidates: Wolfsbane Harrier (Map 22 Special, Wound 2), Pack Wolf Reaver, Gila Monster (both unplaced)"
+    }
+   ],
+   "off": [],
+   "rides": [],
+   "note": "One slot free for Frostfen's own card."
+  },
+  {
+   "map": 25,
+   "id": "m10",
+   "name": "Eyrie Heights",
+   "run": "H Highlands 25-28",
+   "premieres": [
+    {
+     "skill": "Paralysis Powder",
+     "type": "the Powders' third, beside Poison and Sleep Powder (9)",
+     "base": "Poison Powder, Sleep Powder",
+     "carriers": [
+      "Nightshade Moth",
+      "Apollo Butterfly"
+     ],
+     "spread": "2; niche",
+     "numbers": "2 → 3",
+     "gap": ""
+    },
+    {
+     "skill": "Backstab",
+     "type": "kin of Stealth 10: double on a Waiting, Shocked or Exposed target",
+     "base": "Stealth 10, Expose 17",
+     "carriers": [
+      "Nightshade Moth (COMBO2 #16 with the Powder)"
+     ],
+     "spread": "introduced here, paid off in the Deep Jungle (Aye-aye, Spectral Tarsier, Inkcoat Jaguar)",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "Anchor: Chamois Leaper → Map 27 (Pounce + Mountain Climber)",
+    "Bulwark: Wild Yak → past Map 40 (Daunt + Guardian)"
+   ],
+   "rides": [
+    "Daunt (13)",
+    "Diurnal"
+   ]
+  },
+  {
+   "map": 26,
+   "id": "mv",
+   "name": "The Aerie Vault",
+   "run": "H Highlands 25-28",
+   "premieres": [
+    {
+     "skill": "Fletcher 🌐",
+     "type": "Arrow's aura: every shot of yours +N",
+     "base": "Arrow 5, Snipe 17",
+     "carriers": [
+      "Owl Fletcher",
+      "Eagle-Owl Quartermaster"
+     ],
+     "spread": "2; niche",
+     "numbers": "1 → 2 (+1 on every ally shot)",
+     "gap": ""
+    },
+    {
+     "skill": "Crack",
+     "type": "new (SKILLDIST1-3, built): hits strip up to N Shield first",
+     "base": "Pierce 3 against Shield 4",
+     "carriers": [
+      "Stonedrop Vulture",
+      "Snow Leopard"
+     ],
+     "spread": "4 with Grindstone Boar and Quillback Elder (29)",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "🃏 On Pitch gain: Chipmunk Hoarder → Map 36 (Forestry only)",
+    "Bulwark: Eyrie Warden → past Map 40 (Flying, Pounce + Guardian)"
+   ],
+   "rides": [
+    "Mountain Climber (Snow Leopard: the counter of the Icefall field FIELD4 moved here)",
+    "Archer kind (Stonedrop Vulture's drop)"
+   ]
+  },
+  {
+   "map": 27,
+   "id": "m21",
+   "name": "The Quiet Summit",
+   "run": "H Highlands 25-28",
+   "premieres": [
+    {
+     "skill": "🤝 Grant",
+     "type": "the ally form: each ally you play gains a skill",
+     "base": "Swift 2, Inspiring 1",
+     "carriers": [
+      "Bar-headed Goose Leader (grants Swift)"
+     ],
+     "spread": "1; niche",
+     "numbers": "-",
+     "gap": "a second 🤝 carrier (Cape Buffalo Bulwark is on Map 41)"
+    },
+    {
+     "skill": "Anchor",
+     "type": "kin of Guardian 1: nothing can move it",
+     "base": "Guardian, against Wave 15 and the Currents",
+     "carriers": [
+      "Pearl Mussel Anchorer",
+      "Mountain Goat Climber"
+     ],
+     "spread": "3 with Pack Mule (32)",
+     "numbers": "- (no number)",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "⬆️ Rend: Fumarole Ibex → Map 29 (Pounce + Mountain Climber)"
+   ],
+   "rides": [
+    "Tangleweed (Strangle's bind kind, Strangler Fig Sapling)",
+    "Offspring (Alpine Salamander)",
+    "Dogfighter"
+   ]
+  },
+  {
+   "map": 28,
+   "id": "m22",
+   "name": "The Rimefire Caldera",
+   "run": "H Highlands 25-28",
+   "premieres": [
+    {
+     "skill": "💀 Landslide",
+     "type": "the damage family's 💀 form: rocks on the foes facing it as it falls",
+     "base": "⬆️ damage 12, the Landslide field 5",
+     "carriers": [
+      "Scree Goat"
+     ],
+     "spread": "3 with Marine Iguana (32) and Sulfur Cinder Moth (34)",
+     "numbers": "2 → 3",
+     "gap": ""
+    },
+    {
+     "skill": "Frenzy",
+     "type": "kin of Twin Strike 11: with any status on it, it strikes twice and each hit Bleeds",
+     "base": "Twin Strike, Bleed 5",
+     "carriers": [
+      "Ember Jackal"
+     ],
+     "spread": "1 (+ Ravenous Wolverine, Special); signature",
+     "numbers": "- (no number)",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "Hunter: Grave-Grin Hyena → past Map 40"
+   ],
+   "rides": [
+    "Heat (Cinder Stoker; a weather state)",
+    "Embrittle (Glacier Wolf Pack; the x2 tokens)",
+    "Frostbite"
+   ]
+  },
+  {
+   "map": 29,
+   "id": "m3",
+   "name": "Ashen Spurn",
+   "run": "I Volcano 29-32",
+   "premieres": [
+    {
+     "skill": "⏱️ Forged Blade",
+     "type": "Delivery's per-turn form: pays Stone to forge a blade each turn",
+     "base": "Delivery 4; Stone from Map 29",
+     "carriers": [
+      "Anvilwhisker Otter",
+      "Woodpecker Finch"
+     ],
+     "spread": "2",
+     "numbers": "1 → 2",
+     "gap": ""
+    },
+    {
+     "skill": "⬆️ Rend",
+     "type": "x2 tokens, second rung (SKILLS3-10): On Play, Vulnerable tokens on the foe facing it",
+     "base": "Rend (22)",
+     "carriers": [
+      "Grindstone Boar (⬆️ Rend + Crack; Pounce leaves)",
+      "Obsidian Scorpion (Venomous + ⬆️ Rend; Armor leaves)"
+     ],
+     "spread": "2",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "Armourer: Anvilwhisker Otter (L4) → past Map 40 (Caddisfly Casemaker, Map 42)"
+   ],
+   "rides": [
+    "Arrow (Flaming) (Quillback Elder, Fire Salamander)",
+    "Delivery {Stone} (Woodpecker Finch: the Stone tier)"
+   ]
+  },
+  {
+   "map": 30,
+   "id": "m9",
+   "name": "Basalt Foundry",
+   "run": "I Volcano 29-32",
+   "premieres": [
+    {
+     "skill": "Immunity",
+     "type": "kin of Cure 7: no Poison sticks",
+     "base": "Cure, Venomous 0",
+     "carriers": [
+      "Honey Badger Fury"
+     ],
+     "spread": "1; signature (+ Venomlord Serpent, Special)",
+     "numbers": "- (no number)",
+     "gap": ""
+    },
+    {
+     "skill": "Pulverise",
+     "type": "kin of Pierce 3: ignores and breaks Armor, double on Structures",
+     "base": "Pierce, Armor 4",
+     "carriers": [
+      "Kamchatka Bear (Pounce + Pulverise; its 🎯 grow leaves)"
+     ],
+     "spread": "2 with Cave Bear (31: Mighty + Pulverise; Siege leaves)",
+     "numbers": "- (no number)",
+     "gap": ""
+    }
+   ],
+   "off": [],
+   "rides": [
+    "Fire Bolt (Firefly Swarm)",
+    "Heat (Lava Lizard)",
+    "Dry (Land Iguana)"
+   ]
+  },
+  {
+   "map": 31,
+   "id": "me",
+   "name": "Eye of the Volcano",
+   "run": "I Volcano 29-32",
+   "premieres": [
+    {
+     "skill": "Stem",
+     "type": "new family: Evomax (owner: \"Evomax creatures slowly get introduced at Map 31+\")",
+     "base": "Hatchling 0 (reads \"?\" until Evomax)",
+     "carriers": [],
+     "spread": "none on a list yet",
+     "numbers": "-",
+     "gap": "Slowpoke Sentinel (SKILLVAR1 §4: Armor 2, Stem) onto the list; SKILL_REVEAL_MAP's Hatchling to Map 31"
+    },
+    {
+     "skill": "💀 heal",
+     "type": "Nursing's 💀 form: heals the allies beside as it dies",
+     "base": "Nursing 0, ✅ heal 15",
+     "carriers": [
+      "Carrion Beetle (Carrion + 💀 heal)"
+     ],
+     "spread": "2 with Nene Goose (its ✅ heal → 💀 heal)",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [],
+   "rides": []
+  },
+  {
+   "map": 32,
+   "id": "m11",
+   "name": "The Sundered Peak (+ Volcano Lair)",
+   "run": "I Volcano 29-32",
+   "premieres": [
+    {
+     "skill": "Huge",
+     "type": "new (HUGE1, built): takes two slots, one unit",
+     "base": "Guardian / walls (it blocks two columns)",
+     "carriers": [],
+     "spread": "none on a list yet",
+     "numbers": "- (priced -1)",
+     "gap": "Ancient Sloth Titan (Map 32 Special) onto the list; the Sperm Whale Elder (Pack 5 extra) is the second"
+    },
+    {
+     "skill": "⬆️ Stun",
+     "type": "Hold's ⬆️ form: stuns the foes beside on arrival",
+     "base": "Paralysis Powder 25, Sleep Powder 9",
+     "carriers": [
+      "Ash Cloud Condor",
+      "Gaur (Volcano Lair)"
+     ],
+     "spread": "2",
+     "numbers": "-",
+     "gap": ""
+    }
+   ],
+   "off": [
+    "⚔️ On Attack grow: Rockslide Ram → past Map 40 (Pounce + Overwhelm)",
+    "Gash: Komodo Warlord (Volcano Lair) → Map 34 as ⬆️ Bleed (Venomous + Bleed)"
+   ],
+   "rides": [
+    "Fire Bolt and 💀 damage (Marine Iguana)",
+    "Frostbite (Mountain Hare)"
+   ]
+  },
+  {
+   "map": 33,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "run": "J Underground 33-36",
+   "premieres": [
+    {
+     "skill": "Evolute",
+     "type": "Evomax: played onto a Stem or a Hatchling",
+     "base": "Hatchling 0, Stem 31",
+     "carriers": [],
+     "spread": "none on a list yet",
+     "numbers": "-",
+     "gap": "Canopy Sloth Guardian (SKILLVAR1 §4: Guardian, Evolute) onto the list"
+    }
+   ],
+   "off": [],
+   "rides": [
+    "Keen Sense and Darksight return with the caves (Cave Olm, Star-nosed Mole, Echo Screecher, Giant Cave Huntsman; senses, not counted)",
+    "Purblind (a drawback)"
+   ],
+   "note": "One slot free."
+  },
+  {
+   "map": 34,
+   "id": "mn",
+   "name": "The Glimmer Depths",
+   "run": "J Underground 33-36",
+   "premieres": [
+    {
+     "skill": "🔁 On Action damage",
+     "type": "the damage family's per-action form",
+     "base": "⬆️ damage 12",
+     "carriers": [
+      "Fruit Bat"
+     ],
+     "spread": "1",
+     "numbers": "1 → 2",
+     "gap": "a second carrier"
+    },
+    {
+     "skill": "⬆️ Bleed (Gash)",
+     "type": "Bleed's ⬆️ form: N Bleed on the foe facing it on arrival",
+     "base": "Bleed 5",
+     "carriers": [
+      "Whip Spider (⬆️ Bleed + Ambush)"
+     ],
+     "spread": "1 (Komodo Warlord moves its Gash here only if wanted)",
+     "numbers": "2 → 3",
+     "gap": ""
+    }
+   ],
+   "off": [],
+   "rides": []
+  },
+  {
+   "map": 35,
+   "id": "mlb",
+   "name": "The Long Burrow",
+   "run": "J Underground 33-36",
+   "premieres": [
+    {
+     "skill": "Excavate",
+     "type": "new (SKILLDIST1-3, built): ⬆️ graveyard creatures return as Fossils",
+     "base": "Carrion 9, 💀 Spawn 9",
+     "carriers": [],
+     "spread": "none on a list yet",
+     "numbers": "1 → 2",
+     "gap": "Naked Mole-rat Digger (Map 35 Special) onto the list; fossils stay rare (owner: about one in three maps)"
+    },
+    {
+     "skill": "Puncture",
+     "type": "kin of Pierce and Siege: landed melee hits also hit the bramble",
+     "base": "Siege 17",
+     "carriers": [
+      "Badger Sapper"
+     ],
+     "spread": "1 (+ Beetle Battering-Ram, Map 41)",
+     "numbers": "1 → 2",
+     "gap": ""
+    }
+   ],
+   "off": [],
+   "rides": [
+    "Heavy Metal (Ore-Smelter Mole; a tag)",
+    "Delivery {Metal} and 🎯 gain Metal (the Metal tier)"
+   ]
+  },
+  {
+   "map": 36,
+   "id": "mjd",
+   "name": "The Deep Dark",
+   "run": "J Underground 33-36",
+   "premieres": [
+    {
+     "skill": "💀 Draw",
+     "type": "Draw's death form",
+     "base": "⬆️ Draw 2, ⚔️ Draw 0",
+     "carriers": [
+      "Cave Cricket"
+     ],
+     "spread": "1",
+     "numbers": "1",
+     "gap": "a second carrier"
+    },
+    {
+     "skill": "🃏 On Pitch gain",
+     "type": "Delivery's pitch form: pitched, it pays Lumber",
+     "base": "Delivery 4, the pitch (Map 0)",
+     "carriers": [
+      "Cave Swiftlet (🃏 gain; Delivery leaves)"
+     ],
+     "spread": "1 (+ Chipmunk Hoarder moved off Map 26)",
+     "numbers": "1 → 2",
+     "gap": "a second carrier"
+    }
+   ],
+   "off": [],
+   "rides": []
+  },
+  {
+   "map": 37,
+   "id": "r19",
+   "name": "Deep Jungle I (not built)",
+   "run": "K Deep Jungle 37-40",
+   "premieres": [
+    {
+     "skill": "💀 Poisonous",
+     "type": "Venomous's 💀 form: its killer gets N Poison",
+     "base": "Venomous 0, 💀 poison 8",
+     "carriers": [
+      "Poison Dart Frog (NEWCARDS3 line)"
+     ],
+     "spread": "2 with The Bushmaster (40, L5)",
+     "numbers": "1 → 2",
+     "gap": "Map 37 has no list"
+    },
+    {
+     "skill": "Alpha",
+     "type": "Evomax, third step",
+     "base": "Evolute 33",
+     "carriers": [
+      "Raven Hexcaller or Hanging Loafer (SKILLVAR1 §4)"
+     ],
+     "spread": "1",
+     "numbers": "-",
+     "gap": "Map 37 has no list"
+    }
+   ],
+   "off": [],
+   "rides": [
+    "Feeble (Slow Loris; a drawback)"
+   ]
+  },
+  {
+   "map": 38,
+   "id": "r20",
+   "name": "Deep Jungle II (not built)",
+   "run": "K Deep Jungle 37-40",
+   "premieres": [
+    {
+     "skill": "Wither",
+     "type": "new (SKILLDIST1-3, built): N max Health off for good",
+     "base": "Weaken 13",
+     "carriers": [
+      "Moonlit Assassin Bug"
+     ],
+     "spread": "1; signature",
+     "numbers": "1 → 2",
+     "gap": "Map 38 has no list"
+    },
+    {
+     "skill": "Relict + ⬆️ Revive",
+     "type": "the fossils' payoff (both built)",
+     "base": "Excavate 35",
+     "carriers": [
+      "Living-fossil Coelacanth"
+     ],
+     "spread": "1; rare by design",
+     "numbers": "1",
+     "gap": "Map 38 has no list"
+    }
+   ],
+   "off": [],
+   "rides": []
+  },
+  {
+   "map": 39,
+   "id": "r21",
+   "name": "Deep Jungle III (not built)",
+   "run": "K Deep Jungle 37-40",
+   "premieres": [
+    {
+     "skill": "💀 Warning Colours",
+     "type": "Venomous's second 💀 form: poisons its killer and warns foes off",
+     "base": "Venomous, 💀 Poisonous 37",
+     "carriers": [
+      "Hooded Pitohui"
+     ],
+     "spread": "1; signature",
+     "numbers": "2 → 3",
+     "gap": "Map 39 has no list"
+    },
+    {
+     "skill": "Omega",
+     "type": "Evomax, fourth step",
+     "base": "Alpha 37",
+     "carriers": [
+      "Bone Diviner (SKILLVAR1 §4)"
+     ],
+     "spread": "1",
+     "numbers": "-",
+     "gap": "Map 39 has no list"
+    }
+   ],
+   "off": [],
+   "rides": [
+    "Backstab pays off (Spectral Tarsier, Inkcoat Jaguar)"
+   ]
+  },
+  {
+   "map": 40,
+   "id": "r22",
+   "name": "Deep Jungle IV (not built)",
+   "run": "K Deep Jungle 37-40",
+   "premieres": [
+    {
+     "skill": "Chrysalis",
+     "type": "Evomax, the cocoon",
+     "base": "Hatchling 0",
+     "carriers": [
+      "Cocoon (SKILLVAR1 §4)"
+     ],
+     "spread": "1",
+     "numbers": "-",
+     "gap": "Map 40 has no list"
+    },
+    {
+     "skill": "💀 Detonate",
+     "type": "Venomous's payoff: as it dies, the Poison on its killer ticks N times at once",
+     "base": "Venomous, Poisonous 37",
+     "carriers": [
+      "Bullet Ant Sentry"
+     ],
+     "spread": "1 (+ Bogfire Newt, Pack 2 extra)",
+     "numbers": "2 → 3",
+     "gap": "Map 40 has no list"
+    }
+   ],
+   "off": [],
+   "rides": []
+  }
+ ],
+ "pastForty": [
+  "Bulwark (the Goldfeather walls, Map 41)",
+  "Armourer (Caddisfly Casemaker, Map 42)",
+  "Hunter",
+  "⚔️ On Attack grow",
+  "💀 Rend (the x2 tokens' third rung)",
+  "Rage, and with it the Wild Rage boon",
+  "Lone Wolf (Taiga Lynx, Map 41)",
+  "Shade, Boomerang, Chilli, Durian, Meld (SKILLVAR1's jungle signatures: new families, rule 10-21 \"new skills return past Map 40\")",
+  "First Blood (needs a card with Quick: no Maps 0-40 card has it)",
+  "High Canopy (names Bounty, first on Map 41)"
+ ],
+ "field4": {
+  "rule": "a field fails when its Environment text (text and short) or the rule behind it names a skill or keyword whose premiere is later than the map; the Map Codex lines are notes; statuses a field lays itself and states it grants explain themselves",
+  "refs": {
+   "undergrowth": [
+    "pounce",
+    "speed",
+    "evasive"
+   ],
+   "canopy": [
+    "pounce",
+    "speed",
+    "evasive",
+    "flying",
+    "bounty"
+   ],
+   "tallGrass": [
+    "stealth",
+    "backstab",
+    "pounce"
+   ],
+   "firstBlood": [
+    "quick"
+   ],
+   "midsummer": [
+    "diurnal"
+   ],
+   "longNight": [
+    "nocturnal"
+   ],
+   "twilight": [
+    "nocturnal",
+    "diurnal"
+   ],
+   "cloudy": [
+    "diurnal"
+   ],
+   "ashRain": [
+    "diurnal"
+   ],
+   "restless": [],
+   "misty": [],
+   "fog": [
+    "flying"
+   ],
+   "windy": [
+    "flying"
+   ],
+   "gale": [
+    "flying"
+   ],
+   "tide": [
+    "tide"
+   ],
+   "highTide": [],
+   "rapids": [],
+   "tideSpout": [],
+   "awash": [
+    "wave"
+   ],
+   "crushingDepths": [],
+   "landslide": [
+    "flying"
+   ],
+   "landslide15": [
+    "flying"
+   ],
+   "quicksand": [
+    "flying"
+   ],
+   "ashy": [
+    "flying"
+   ],
+   "graspingBriars": [
+    "flying"
+   ],
+   "tangledRoots": [],
+   "sulphurFumes": [
+    "dry",
+    "flying"
+   ],
+   "sandstorm": [
+    "dry"
+   ],
+   "sandstormBlind": [
+    "dry",
+    "keenSense",
+    "sonar",
+    "storm"
+   ],
+   "glassStorm": [
+    "dry"
+   ],
+   "icefall": [
+    "flying",
+    "mountainClimber"
+   ],
+   "fogOfWar": [
+    "darksight",
+    "keenEye",
+    "illuminate"
+   ],
+   "leylines1": [
+    "diurnal",
+    "nocturnal",
+    "crepuscular",
+    "tide",
+    "fullMoon",
+    "moonborn"
+   ],
+   "leylines3": [],
+   "frostbiteTune": [
+    "frostbite"
+   ],
+   "rain": [],
+   "frozen": [],
+   "heatwave": [],
+   "heatwave2": [],
+   "dark": [],
+   "pitch": [],
+   "hail": [],
+   "freezing": [],
+   "thunderstorm": [],
+   "swampFever": [],
+   "swampFever25": [],
+   "sporeCloud": [],
+   "funkySpores": [],
+   "haunted": [],
+   "mirage": [],
+   "consternation": [],
+   "slippery": [],
+   "lavaSpout": [],
+   "wildfire": [],
+   "volcano": [],
+   "rookRow": [],
+   "bishopPath": [],
+   "quietContemplation": [],
+   "timberFair": []
+  },
+  "boons": {
+   "venomGlands": [
+    "poison"
+   ],
+   "secondBurrow": [],
+   "wildRage": [
+    "rage"
+   ],
+   "risingTide": [
+    "tide"
+   ],
+   "sandVeil": [],
+   "snowVeil": [
+    "evasive"
+   ],
+   "skyAmbush": [
+    "flying"
+   ],
+   "emberBorn": [],
+   "blindFury": [],
+   "hiveChorus": [
+    "swarm"
+   ],
+   "siegeTrain": [
+    "siege"
+   ],
+   "restlessDead": [
+    "revive"
+   ]
+  },
+  "audit": [
+   {
+    "map": 1,
+    "where": "Thistlewood (mf)",
+    "field": "Undergrowth (1-1, 1-4, boss 1-5, which the boss stepped up to High Canopy)",
+    "names": "Pounce (3), Swift (2); High Canopy also Bounty (41)",
+    "fix": "Twilight in its place; boss Twilight + Timber Fair, tuned to Lumber every 2 rounds (Map 0's tune). Undergrowth stays from Map 3"
+   },
+   {
+    "map": 3,
+    "where": "The Long Grass (ml)",
+    "field": "Tall Grass (15-3, 15-4, 15-6, boss); First Blood (15-2, 15-5, 15-6, boss)",
+    "names": "Stealth (10), Backstab (25); Quick (no Maps 0-40 card)",
+    "fix": "Undergrowth is the signature (the long grass as cover), with Midsummer, Windy and Cloudy; boss Undergrowth + Midsummer + Windy, tuned Windy → Gale"
+   },
+   {
+    "map": 11,
+    "where": "The Redwood Deep (mr)",
+    "field": "High Canopy (13-1, 13-3, 13-5, 13-7, boss 13-8)",
+    "names": "Bounty (41)",
+    "fix": "Undergrowth, its own weaker form (Pounce +2, Swift dodge; Flyers keep their dodge); the boss keeps Fog 1 in 2"
+   },
+   {
+    "map": 11,
+    "where": "The Redwood Deep (mr)",
+    "field": "Wild Rage boon (13-4)",
+    "names": "Rage (no Maps 0-40 card)",
+    "fix": "boon and challenge flag left (no Rage unit in the deck: it did nothing); Enemy level, deck and Shield kept"
+   },
+   {
+    "map": 16,
+    "where": "The Sunken Depths (mj)",
+    "field": "Fog of War (10-A-2, 10-A-3)",
+    "names": "Darksight (33), True Sight (no card)",
+    "fix": "Underwater Currents"
+   },
+   {
+    "map": 17,
+    "where": "Savanna Reaches (m5)",
+    "field": "First Blood, the signature (14-1, 14-3, 14-5, 14-7, boss)",
+    "names": "Quick (no Maps 0-40 card: it did nothing)",
+    "fix": "Thunderstorm (savanna storms); Scorching I is the signature; boss Thunderstorm + Scorching I, tuned Scorching II"
+   },
+   {
+    "map": 18,
+    "where": "The Canopy (my)",
+    "field": "High Canopy (14-A-1, 14-A-4, boss); Tall Grass (14-A-2)",
+    "names": "Bounty (41); Backstab (25)",
+    "fix": "Undergrowth; Tangled Roots (lianas) beside Rain on 14-A-2"
+   },
+   {
+    "map": 19,
+    "where": "The Glass Dunes (md)",
+    "field": "Sandstorm (18-1, 18-3, 18-4, 18-6, boss); Glass-storm (18-5); the boss tuned it to the Blinding Sandstorm",
+    "names": "Dry (20); Blinding also Keen Sense (21), Sonar and Storm (no card)",
+    "fix": "Restless Sky (scorching days, cold nights) and Mirage; boss Quicksand + Restless Sky + Scorching I, tuned Quicksand 3. The Sandstorm stays on the Pale Desert (Map 20), where Dry premieres"
+   },
+   {
+    "map": 23,
+    "where": "The Ice Hollow (mi)",
+    "field": "Icefall (17-A-2, boss 17-A-4)",
+    "names": "Mountain Climber (26)",
+    "fix": "Frigid; Icefall moves later, to the Aerie Vault (Map 26: Snow Leopard brings Mountain Climber), in Hail's place"
+   },
+   {
+    "map": 25,
+    "where": "The Undercroft (muc, endless side map)",
+    "field": "First Blood (floors 1-3, 46-48); High Canopy (floors 13-15)",
+    "names": "Quick; Bounty",
+    "fix": "its floors read Savanna's and the Redwood's first elite (undercroftTheme): those two node rules are now Scorching I and Undergrowth"
+   },
+   {
+    "map": 32,
+    "where": "The Sundered Peak (m11)",
+    "field": "Wild Rage boon (20-4)",
+    "names": "Rage",
+    "fix": "as 13-4"
+   },
+   {
+    "map": 33,
+    "where": "Caves & Alcoves (m4)",
+    "field": "Fog of War (8-2, 8-4, 8-6)",
+    "names": "True Sight (no card)",
+    "fix": "Haunted (old bones in the alcoves)"
+   },
+   {
+    "map": 35,
+    "where": "The Long Burrow (pool only: its fights are endless floors)",
+    "field": "Fog of War",
+    "names": "True Sight",
+    "fix": "Spore Cloud"
+   },
+   {
+    "map": 37,
+    "where": "Deep Jungle I (pool only, not built)",
+    "field": "Leylines I",
+    "names": "Crepuscular, Full Moon, Moonborn (no Maps 0-40 card)",
+    "fix": "Tangled Roots; boss Roots ×2 a side"
+   },
+   {
+    "map": 40,
+    "where": "Deep Jungle IV (pool only, not built)",
+    "field": "High Canopy; Fog of War",
+    "names": "Bounty; True Sight",
+    "fix": "Undergrowth; Swamp Fever"
+   }
+  ],
+  "codexNotes": [
+   "Haunted: \"Ghosts and Atheists aren't scared\" (Ghost from 18, Atheist on no card)",
+   "Wildfire and Scorched Ground: Mountain Climbers are spared (from 26)",
+   "Ashy: Darksight, Keen Sense and Echolocation see through the ash",
+   "Mirage: the Illusion copies Flying, Tide, Swimmer, Haste and Speed",
+   "Crushing Depths: Swimmers and Tide units with Water Resist take none",
+   "Quiet Contemplation: the list of what it turns off (Twin Strike, Frenzy, Crit, Rage ...)",
+   "Thunderstorm and Spore Cloud: Wet, Resist, poison-proof units",
+   "Darkness: Darksight and Nocturnal see, Illuminate lights"
+  ],
+  "left": {
+   "18-4": "The Glass Dunes' challenge \"Sandstorm\" keeps Sand Veil, which needs a Sandstorm: idle until Dry premieres on Map 19 (decision FIELD4-1)"
+  }
+ }
+}

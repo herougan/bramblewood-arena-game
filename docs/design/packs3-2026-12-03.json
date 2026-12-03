@@ -1,0 +1,901 @@
+{
+ "_about": "PACKS3 (2026-12-03; owner 12-03 15:18 \"You can also build the two packs for map 21-40\"; 12-01 00:21 rules). Pack 4 = Maps 21-31, Pack 5 = Maps 32-40 (arena_app.js PACK_SCHEDULE). Wired: canonical/pack-extras.json \"4\" and \"5\". Lists are the game's own (packTierCardIds) after the wiring.",
+ "rules": [
+  "size: the first packs' size (PACKS2: 64), 10+ pack-only extras each",
+  "a card is in the pack of its first map list (a side map at its opening number); extras are pack-only (canonical/pack-extras.json)",
+  "skirmish rewards and Specials are never pack cards",
+  "no faction card in a basic pack: the predictable track gives your side only; the faction pack (2 of your side + 1 open slot: half a Ford card, half the other side's) is where the other side's cards come; faction cards are never fused, fed or disenchanted (FACTION2, built)",
+  "no magical creatures on Maps 0-40; Evomax and fossil cards are map-placed, not extras"
+ ],
+ "packs": {
+  "4": {
+   "maps": [
+    21,
+    31
+   ],
+   "size": 64,
+   "mapCards": [
+    {
+     "id": "cone-cutter-squirrel",
+     "name": "Cone-cutter Squirrel",
+     "rarity": "common",
+     "map": 21,
+     "list": "mt"
+    },
+    {
+     "id": "mallard-halberdier",
+     "name": "Mallard Halberdier",
+     "rarity": "rare",
+     "map": 21,
+     "list": "mt"
+    },
+    {
+     "id": "owl-sentinel",
+     "name": "Owl Sentinel",
+     "rarity": "common",
+     "map": 21,
+     "list": "mt"
+    },
+    {
+     "id": "pinecone-crossbill",
+     "name": "Pinecone Crossbill",
+     "rarity": "common",
+     "map": 21,
+     "list": "mt"
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "rarity": "common",
+     "map": 21,
+     "list": "mt"
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "rarity": "uncommon",
+     "map": 22,
+     "list": "m6"
+    },
+    {
+     "id": "beluga",
+     "name": "Beluga",
+     "rarity": "rare",
+     "map": 22,
+     "list": "m6"
+    },
+    {
+     "id": "ice-petrel",
+     "name": "Ice Petrel",
+     "rarity": "uncommon",
+     "map": 22,
+     "list": "m6"
+    },
+    {
+     "id": "pinecone-sapper",
+     "name": "Pinecone Sapper",
+     "rarity": "common",
+     "map": 22,
+     "list": "m6"
+    },
+    {
+     "id": "ringed-seal",
+     "name": "Ringed Seal",
+     "rarity": "common",
+     "map": 22,
+     "list": "m6"
+    },
+    {
+     "id": "snow-ermine",
+     "name": "Snow Ermine",
+     "rarity": "common",
+     "map": 22,
+     "list": "m6"
+    },
+    {
+     "id": "arc-bat",
+     "name": "Arc Bat",
+     "rarity": "rare",
+     "map": 23,
+     "list": "mi"
+    },
+    {
+     "id": "arctic-fox-raider",
+     "name": "Arctic Fox Raider",
+     "rarity": "rare",
+     "map": 23,
+     "list": "mi"
+    },
+    {
+     "id": "badger-berserker",
+     "name": "Badger Berserker",
+     "rarity": "rare",
+     "map": 23,
+     "list": "mi"
+    },
+    {
+     "id": "glacier-yak",
+     "name": "Glacier Yak",
+     "rarity": "common",
+     "map": 23,
+     "list": "mi"
+    },
+    {
+     "id": "lemming-swarm",
+     "name": "Lemming Swarm",
+     "rarity": "common",
+     "map": 23,
+     "list": "mi"
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "rarity": "uncommon",
+     "map": 25,
+     "list": "m10"
+    },
+    {
+     "id": "caldera-snow-leopard",
+     "name": "Caldera Snow Leopard",
+     "rarity": "veryrare",
+     "map": 25,
+     "list": "m10"
+    },
+    {
+     "id": "golden-eagle-diver",
+     "name": "Golden Eagle",
+     "rarity": "uncommon",
+     "map": 25,
+     "list": "m10"
+    },
+    {
+     "id": "nightshade-moth",
+     "name": "Nightshade Moth",
+     "rarity": "common",
+     "map": 25,
+     "list": "m10"
+    },
+    {
+     "id": "yeti",
+     "name": "Wild Yak",
+     "rarity": "common",
+     "map": 25,
+     "list": "m10"
+    },
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "rarity": "common",
+     "map": 26,
+     "list": "mv"
+    },
+    {
+     "id": "chipmunk-hoarder",
+     "name": "Chipmunk Hoarder",
+     "rarity": "common",
+     "map": 26,
+     "list": "mv"
+    },
+    {
+     "id": "eyrie-warden",
+     "name": "Eyrie Warden",
+     "rarity": "common",
+     "map": 26,
+     "list": "mv"
+    },
+    {
+     "id": "gangrenous-leech",
+     "name": "Gangrenous Leech",
+     "rarity": "uncommon",
+     "map": 26,
+     "list": "mv"
+    },
+    {
+     "id": "stonedrop-vulture",
+     "name": "Stonedrop Vulture",
+     "rarity": "uncommon",
+     "map": 26,
+     "list": "mv"
+    },
+    {
+     "id": "alpine-salamander",
+     "name": "Alpine Salamander",
+     "rarity": "common",
+     "map": 27,
+     "list": "m21"
+    },
+    {
+     "id": "alpine-swift",
+     "name": "Alpine Swift",
+     "rarity": "common",
+     "map": 27,
+     "list": "m21"
+    },
+    {
+     "id": "archerfish",
+     "name": "Archerfish",
+     "rarity": "uncommon",
+     "map": 27,
+     "list": "m21"
+    },
+    {
+     "id": "bar-headed-goose-leader",
+     "name": "Bar-headed Goose Leader",
+     "rarity": "uncommon",
+     "map": 27,
+     "list": "m21"
+    },
+    {
+     "id": "fumarole-ibex",
+     "name": "Fumarole Ibex",
+     "rarity": "rare",
+     "map": 27,
+     "list": "m21"
+    },
+    {
+     "id": "mountain-goat-climber",
+     "name": "Mountain Goat Climber",
+     "rarity": "uncommon",
+     "map": 27,
+     "list": "m21"
+    },
+    {
+     "id": "ashwing-ptarmigan",
+     "name": "Ashwing Ptarmigan",
+     "rarity": "rare",
+     "map": 28,
+     "list": "m22"
+    },
+    {
+     "id": "cinder-gecko",
+     "name": "Cinder Gecko",
+     "rarity": "common",
+     "map": 28,
+     "list": "m22"
+    },
+    {
+     "id": "cinder-stoker",
+     "name": "Cinder Stoker",
+     "rarity": "common",
+     "map": 28,
+     "list": "m22"
+    },
+    {
+     "id": "glacier-wolf-pack",
+     "name": "Glacier Wolf Pack",
+     "rarity": "common",
+     "map": 28,
+     "list": "m22"
+    },
+    {
+     "id": "scree-goat",
+     "name": "Scree Goat",
+     "rarity": "uncommon",
+     "map": 28,
+     "list": "m22"
+    },
+    {
+     "id": "basalt-boar",
+     "name": "Basalt Boar",
+     "rarity": "common",
+     "map": 29,
+     "list": "m3"
+    },
+    {
+     "id": "cinder-hornet",
+     "name": "Cinder Hornet",
+     "rarity": "common",
+     "map": 29,
+     "list": "m3"
+    },
+    {
+     "id": "obsidian-scorpion",
+     "name": "Obsidian Scorpion",
+     "rarity": "rare",
+     "map": 29,
+     "list": "m3"
+    },
+    {
+     "id": "quillback-elder",
+     "name": "Quillback Elder",
+     "rarity": "common",
+     "map": 29,
+     "list": "m3"
+    },
+    {
+     "id": "woodpecker-finch",
+     "name": "Woodpecker Finch",
+     "rarity": "uncommon",
+     "map": 29,
+     "list": "m3"
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Ember Centipede",
+     "rarity": "common",
+     "map": 30,
+     "list": "m9"
+    },
+    {
+     "id": "firefly-swarm",
+     "name": "Firefly Swarm",
+     "rarity": "uncommon",
+     "map": 30,
+     "list": "m9"
+    },
+    {
+     "id": "honey-badger-fury",
+     "name": "Honey Badger Fury",
+     "rarity": "common",
+     "map": 30,
+     "list": "m9"
+    },
+    {
+     "id": "lava-lizard",
+     "name": "Lava Lizard",
+     "rarity": "uncommon",
+     "map": 30,
+     "list": "m9"
+    },
+    {
+     "id": "pumice-beetle",
+     "name": "Pumice Beetle",
+     "rarity": "uncommon",
+     "map": 30,
+     "list": "m9"
+    },
+    {
+     "id": "stalactite-golem",
+     "name": "Stalactite Pill Bug",
+     "rarity": "common",
+     "map": 30,
+     "list": "m9"
+    },
+    {
+     "id": "berserker-boar",
+     "name": "Berserker Boar",
+     "rarity": "common",
+     "map": 31,
+     "list": "me"
+    },
+    {
+     "id": "magma-titan",
+     "name": "Cape Buffalo",
+     "rarity": "common",
+     "map": 31,
+     "list": "me"
+    },
+    {
+     "id": "deep-cave-troll",
+     "name": "Cave Bear",
+     "rarity": "common",
+     "map": 31,
+     "list": "me"
+    },
+    {
+     "id": "nene-goose",
+     "name": "Nene Goose",
+     "rarity": "uncommon",
+     "map": 31,
+     "list": "me"
+    }
+   ],
+   "extras": [
+    {
+     "id": "boreal-elk",
+     "name": "Boreal Elk",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "frost-thistle-lynx",
+     "name": "Frost Thistle Lynx",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "frostmoon-howler",
+     "name": "Frostmoon Howler",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "ice-fish",
+     "name": "Ice Fish",
+     "rarity": "epic",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "ice-crevasse-wolf",
+     "name": "Ice-Crevasse Wolf",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "snow-bunting-archer",
+     "name": "Snow Bunting Archer",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "snow-owl-sentinel",
+     "name": "Snow Owl Sentinel",
+     "rarity": "superrare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "talus-pika",
+     "name": "Talus Pika",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "tundra-musk-ox",
+     "name": "Tundra Musk Ox",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "wolf-pack-runner",
+     "name": "Wolf Pack Runner",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "yeti-snarer",
+     "name": "Yeti Snarer",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    }
+   ],
+   "rarity": {
+    "common": 32,
+    "rare": 13,
+    "uncommon": 16,
+    "veryrare": 1,
+    "epic": 1,
+    "superrare": 1
+   },
+   "wired": true,
+   "added": [
+    "boreal-elk",
+    "snow-bunting-archer",
+    "tundra-musk-ox",
+    "talus-pika",
+    "frost-thistle-lynx",
+    "ice-crevasse-wolf"
+   ],
+   "optional": [
+    "alpha-howler",
+    "bramblewood-lynx"
+   ]
+  },
+  "5": {
+   "maps": [
+    32,
+    40
+   ],
+   "size": 48,
+   "target": 64,
+   "mapCards": [
+    {
+     "id": "ash-cloud-condor",
+     "name": "Ash Cloud Condor",
+     "rarity": "rare",
+     "map": 32,
+     "list": "m11"
+    },
+    {
+     "id": "fire-salamander",
+     "name": "Fire Salamander",
+     "rarity": "uncommon",
+     "map": 32,
+     "list": "mx"
+    },
+    {
+     "id": "granite-ox-golem",
+     "name": "Gaur",
+     "rarity": "rare",
+     "map": 32,
+     "list": "mx"
+    },
+    {
+     "id": "komodo-warlord",
+     "name": "Komodo Warlord",
+     "rarity": "common",
+     "map": 32,
+     "list": "mx"
+    },
+    {
+     "id": "mountain-hare",
+     "name": "Mountain Hare",
+     "rarity": "common",
+     "map": 32,
+     "list": "m11"
+    },
+    {
+     "id": "pack-mule",
+     "name": "Pack Mule",
+     "rarity": "common",
+     "map": 32,
+     "list": "m11"
+    },
+    {
+     "id": "rockslide-ram",
+     "name": "Rockslide Ram",
+     "rarity": "uncommon",
+     "map": 32,
+     "list": "m11"
+    },
+    {
+     "id": "cave-flitter",
+     "name": "Cave Flitter",
+     "rarity": "uncommon",
+     "map": 33,
+     "list": "m4"
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "rarity": "common",
+     "map": 33,
+     "list": "m4"
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Ghost Crayfish",
+     "rarity": "uncommon",
+     "map": 33,
+     "list": "m4"
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "rarity": "common",
+     "map": 33,
+     "list": "m4"
+    },
+    {
+     "id": "spitting-spider",
+     "name": "Spitting Spider",
+     "rarity": "uncommon",
+     "map": 34,
+     "list": "mn"
+    },
+    {
+     "id": "static-bat",
+     "name": "Static Bat",
+     "rarity": "uncommon",
+     "map": 34,
+     "list": "mn"
+    },
+    {
+     "id": "subterraneaner",
+     "name": "Subterraneaner",
+     "rarity": "uncommon",
+     "map": 34,
+     "list": "mn"
+    },
+    {
+     "id": "sulfur-cinder-moth",
+     "name": "Sulfur Cinder Moth",
+     "rarity": "common",
+     "map": 34,
+     "list": "mn"
+    },
+    {
+     "id": "whip-spider",
+     "name": "Whip Spider",
+     "rarity": "uncommon",
+     "map": 34,
+     "list": "mn"
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "rarity": "common",
+     "map": 36,
+     "list": "mjd"
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Cave Pseudoscorpion",
+     "rarity": "common",
+     "map": 36,
+     "list": "mjd"
+    },
+    {
+     "id": "cave-swiftlet",
+     "name": "Cave Swiftlet",
+     "rarity": "common",
+     "map": 36,
+     "list": "mjd"
+    },
+    {
+     "id": "orca-vanguard",
+     "name": "Orca Vanguard",
+     "rarity": "common",
+     "map": 36,
+     "list": "mjd"
+    }
+   ],
+   "extras": [
+    {
+     "id": "badger-stonemason",
+     "name": "Badger Stonemason",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "bobbit-worm",
+     "name": "Bobbit Worm",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "bolas-spider",
+     "name": "Bolas Spider",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "ember-revenant",
+     "name": "Cassowary",
+     "rarity": "veryrare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "cave-warlord",
+     "name": "Cave Warlord",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "dynamite-packrat",
+     "name": "Dynamite Packrat",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "fossa-ambusher",
+     "name": "Fossa Ambusher",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "geode-scorpion",
+     "name": "Geode Scorpion",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "glass-frog",
+     "name": "Glassbelly Frog",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "hagfish-silencer",
+     "name": "Hagfish Silencer",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "howler-monkey",
+     "name": "Howler Monkey",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "leafcutter-gardener",
+     "name": "Leafcutter Gardener",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "opah",
+     "name": "Moonlit Opah",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "kakapo",
+     "name": "Mossback Kakapo",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "rafflesia",
+     "name": "Rafflesia",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "oarfish",
+     "name": "Ribbonking Oarfish",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "tapir",
+     "name": "Saddle Tapir",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "goblin-shark",
+     "name": "Sling-jaw Goblin Shark",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "sperm-whale-elder",
+     "name": "Sperm Whale Elder",
+     "rarity": "epic",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "okapi",
+     "name": "Stripeleg Okapi",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "the-gannet-queen",
+     "name": "The Gannet Queen",
+     "rarity": "uncommon",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "thornvine-lasher",
+     "name": "Thornvine Lasher",
+     "rarity": "rare",
+     "map": null,
+     "list": null
+    },
+    {
+     "id": "voltwing-bat",
+     "name": "Voltwing Bat",
+     "rarity": "common",
+     "map": null,
+     "list": null
+    }
+   ],
+   "rarity": {
+    "rare": 12,
+    "uncommon": 16,
+    "common": 18,
+    "veryrare": 1,
+    "epic": 1
+   },
+   "wired": true,
+   "added": [
+    "howler-monkey",
+    "rafflesia",
+    "leafcutter-gardener",
+    "the-gannet-queen",
+    "thornvine-lasher",
+    "ember-revenant"
+   ],
+   "pending": [
+    "baby-bat",
+    "badger-sapper",
+    "vampire-bat-nurse",
+    "trash-panda-trickster",
+    "toucan-courier",
+    "slow-loris",
+    "aye-aye-prowler",
+    "old-growth-tortoise",
+    "leaf-chameleon",
+    "hooded-pitohui",
+    "bullet-ant-sentry",
+    "spectral-tarsier",
+    "chained-binturong",
+    "night-monkey-lookout",
+    "nightgrazer-tapir",
+    "gloomcanopy-harpy"
+   ],
+   "pendingWhy": "a cards.json step after the stat merge: the first five (the Long Burrow's own pack cards, Trash Panda Trickster and Toucan Courier, only on endless or tutorial lists) carry a stale unattainable flag that tests/bal7 M3 rejects once they are in play; the other 11 are NEWCARDS3 Deep Jungle cards awaiting a source, and Hooded Pitohui, Spectral Tarsier, Nightgrazer Tapir and Gloomcanopy Harpy are over budget at Map 32 (or they wait for Maps 37-40's lists)"
+  }
+ },
+ "firstPacksToday": {
+  "1": 60,
+  "2": 67,
+  "3": 67
+ },
+ "notInPacks": {
+  "skirmish37to40": [
+   "velvet-worm",
+   "poison-dart-frog",
+   "gloom-gibbon",
+   "chilli-parrot",
+   "inkcoat-jaguar",
+   "war-drum-mandrill",
+   "the-bushmaster",
+   "goliath-birdeater"
+  ],
+  "special": [
+   "moonlit-assassin-bug"
+  ]
+ },
+ "followUps": [
+  "the map end of Maps 21-40 still pays the gold pack (Pack 3, mapEndPackId); no shop pack for pools 4-5",
+  "BASIC_PACK_TIERS = [1, 2, 3, 4]: drops and the base track never deal Pack 5",
+  "the 12 newly obtainable cards still carry the data flag unattainable: true (the game ignores it; tests/bal7 M3 lets a basic-pack card with no source map keep it): clear it with the cards.json step",
+  "Packs 1-3 drifted from 64 to 60 / 67 / 67 since PACKS2 (BIOAUDIT1, REWFIX1 list moves)"
+ ]
+}

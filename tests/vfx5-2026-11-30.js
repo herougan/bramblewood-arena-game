@@ -100,7 +100,7 @@ const EVENTS = [
     const swap = (map, key)=> pg.evaluate(([map, key])=>{ matchState.conquestNode = {mapId:map, nodeId:key}; renderMatchUI(); }, [map, key]);
     await swap('mr', '13-1'); await pg.waitForTimeout(300);
     const dodge = R(`{type:'evaded', reason:'canopy', side:'A', attUid:${U('1:0')}, attDefId:'badger-sapper', targetSide:'B', targetUid:${U('2:0')}, targetDefId:'lone-grey-wolf'}`);
-    ok(await lit(pg, dodge) === 'canopy', 'a High Canopy dodge lights its card');
+    ok(await lit(pg, dodge) === 'undergrowth', 'a canopy dodge lights its card (13-1 is Undergrowth since FIELD4, 2026-12-03: High Canopy names Bounty, first past Map 40)');
     ok(await lit(pg, dodge) === '', 'a second dodge within 600 ms does not restart it');
     await swap('m11', '20-9'); await pg.waitForTimeout(300);
     ok((await lit(pg, R(`{type:'statusFx', kind:'surge', side:'B', attUid:${U('2:0')}, attDefId:'lone-grey-wolf', targetUid:${U('2:0')}, targetDefId:'lone-grey-wolf', atk:2, hp:4}`))).includes('bossSurge'), 'the boss surging lights Boss surge');
@@ -113,10 +113,10 @@ const EVENTS = [
     const tideB = await lit(pg, `envCardsFire([{type:'tide', tide:'flow', round:3}], matchState)`); await pg.waitForTimeout(800);
     const tideC = await lit(pg, `envCardsFire([{type:'tide', tide:'ebb', round:4}], matchState)`);
     ok(tideA === 'tide' && tideB === '' && tideC === 'tide', `the Tide card lights when the tide turns, not every round (${tideA} / ${tideB} / ${tideC})`);
-    // the ambient kinds by the fight's rules (Spore Cloud 7-1, Swamp Fever 5-1, Undergrowth 1-1, Tall Grass 15-1, Thunderstorm keeps storm)
+    // the ambient kinds by the fight's rules (Spore Cloud 7-1, Swamp Fever 5-1, Undergrowth 13-1 and 15-1, Thunderstorm keeps storm; 2026-12-03 FIELD4: Thistlewood 1-1 is Twilight now, The Redwood Deep 13-1 Undergrowth)
     // 2026-11-30: pin dry weather first; matchIsRainy follows the day's weather, so the test failed on rainy days
-    const kinds = await pg.evaluate(()=> { try{ window.matchIsRainy = ()=> false; }catch(e){} return 0; }).then(()=> pg.evaluate(()=> [['mu', '7-1'], ['mw', '5-1'], ['mf', '1-1'], ['ml', '15-1'], ['m10', '11-5']].map(([m, k])=> FX.V.fieldKind({conquestNode:{mapId:m, nodeId:k}})).join()));
-    ok(kinds === 'spore,spore,leaf,leaf,storm', 'fieldKind: Spore Cloud / Swamp Fever spore, Undergrowth / Tall Grass leaf, Thunderstorm storm (' + kinds + ')');
+    const kinds = await pg.evaluate(()=> { try{ window.matchIsRainy = ()=> false; }catch(e){} return 0; }).then(()=> pg.evaluate(()=> [['mu', '7-1'], ['mw', '5-1'], ['mr', '13-1'], ['ml', '15-1'], ['m10', '11-5']].map(([m, k])=> FX.V.fieldKind({conquestNode:{mapId:m, nodeId:k}})).join()));
+    ok(kinds === 'spore,spore,leaf,leaf,storm', 'fieldKind: Spore Cloud / Swamp Fever spore, Undergrowth leaf, Thunderstorm storm (' + kinds + ')');
     const shown = await pg.evaluate(l=>{ const bf = document.getElementById('battlefieldEl'), out = []; for(const lv of ['high', 'low']){ localStorage.setItem('bramblewood_fx_level', lv); applyFxLevel();
       ['spore', 'leaf'].forEach(k=>{ const layer = FX.V.fieldAmbient(bf, k); out.push(k + ':' + (layer && getComputedStyle(layer).display !== 'none' ? layer.children.length : 0)); }); } FX.V.fieldAmbient(bf, null); return out.join(' '); });
     ok(shown === 'spore:17 leaf:13 spore:0 leaf:0', 'the spore / leaf layers draw at High (a glow + 16 / 12 motes) and are hidden at Low (' + shown + ')');
