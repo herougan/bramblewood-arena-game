@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package TESTFIX26 (re-check of the 57 CI failures on 246841feb)
+- Tests and tools only: 17 tests re-pointed to SHAPE1 / BUFF1 / FIXC1 / ROAD50 / AMB2 / MAPORDER1 (helpers `skillShapedTo`, `bandTierOf`); fixed the Lab journey and ref5 crash (tools/opt/ref5_prog.js), the unit-themes variant fit (tools/unit_themes.js) and regenerated unit themes, map swap suggestions, the Pale Desert measure and the Maps 15-18 / 23 reference-deck report; 14 of the 53 pass, the rest are balance numbers or listed bugs (ROAD50's Enemy levels and hqHp scale, SKLEAD1 leaders, four unpaid first clears) in `docs/test-triage-2026-12-03.md`.
+
 ## 2026-12-04 Package ENG1204 (Goliath's Shadow stall, Anchor event)
 - An Anchored (or Huge) unit that a Wave push, Converge, Mind Control, Scurry, Tornado, a Restless swap or an ice slide can't move now emits `anchorHold` (how: push / pull / swap / slide), and VFX6's chain clank plays on it instead of on landing; the refusal itself and every fight result are unchanged (card-matrix: only the new event in the histograms). The Goliath's Shadow (36-4) draws 100% because of its data, not the engine: its Pitch Black is tuned to Absolute darkness (`canonical/map-fields.json` 10-B-4, from FIELD3), where every swing and shot without sight misses, the bramble too, and neither the road deck nor the CPU deck has any sight; Pitch Black measures 7 of 30 wins (target 22%).
 
