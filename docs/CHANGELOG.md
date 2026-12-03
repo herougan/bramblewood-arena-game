@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Packages SKDIST2 + FIELD4 + PACKS3 (skill premieres 0-40, fields before premieres, Packs 4-5)
+- No field on Maps 0-40 names a skill before it premieres (owner 12-03 15:18): Undergrowth leaves Thistlewood (Twilight), Tall Grass and First Blood the Long Grass and Savanna (Undergrowth, Windy, Cloudy; Thunderstorm), High Canopy the Redwood Deep and the Canopy (Undergrowth), the Sandstorm the Glass Dunes (Restless Sky, Mirage), Icefall the Ice Hollow (Frigid; Icefall to the Aerie Vault), Fog of War Maps 16 and 33; Wild Rage leaves 13-4 and 20-4. Design: the Maps 0-20 skill list in today's order and a two-a-map premiere plan for Maps 21-40 (`docs/design/skdist2-2026-12-03.md`); Pack 4 at 64 and Pack 5 at 48 of 64 in `canonical/pack-extras.json` (16 more wait for a cards.json step) (`docs/design/packs3-2026-12-03.json`). `tools/skdist2_premieres.py`, `tests/field4-2026-12-03.js`; field3 / vfx5 / bal3 / df3 pins re-pointed.
+
 ## 2026-12-03 Package ROAD50, phase 2a (Map reference decks for Maps 25-50, a record)
 - Tools only, nothing baked into the game. `bash tools/road50/ref_decks.sh decks|ladder [stamp]`: `skirmish_pass.js decks --pool=walk --out` builds Maps 25-50's reference decks by Maps 0-24's search on the cards the BAL24 players hold there (packs, rewards, faction track); the BAL24 ladder tool takes Maps 25-50 (own output dirs). Dry run on today's cards: `docs/balance/road50/ref-decks-walk-2026-12-03.json` (and `ref-decks-road-2026-12-03.json`, Maps 0-24's rewards-only pool, for comparison). It is rebuilt on SHAPE1's cards before the phase 2b measure.
 ## 2026-12-03 Package SHAPE1 (skill philosophy; every card reshaped to 1 : 2.5-4 with skills off 1)
