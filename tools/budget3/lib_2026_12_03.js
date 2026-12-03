@@ -24,7 +24,7 @@ function scopeOf(ctx, c){
 }
 const r3 = v=> Math.round(v * 1000) / 1000;
 // one level's reading: cap 1 use (x1 / N), cap 2 use (x2 / N2), inside both caps, inside the band
-function at(ctx, c, L, from){ const b = L === 'start' ? ctx.T.budget(c) : ctx.T.budgetAt(c, L, from);
+function at(ctx, c, L, from){ const b = L === 'start' ? ctx.T.budgetAt(c, 0, 0) /* 2026-12-03 (FIXC2): a base-0 card is checked at Level 0 (N(0), its Level 0 skills), as tests/budget2 and tut2 do; was T.budget(c), which read it at Level 1 */ : ctx.T.budgetAt(c, L, from);
   return {L, x1: b.x1, N: b.N, x2: b.x2, N2: b.N2, u1: r3(b.x1 / b.N), u2: r3(b.x2 / b.N2), ok: b.ok, band: b.ok && b.x1 > FLOOR * b.N, S: b.S, missing: b.missing}; }
 function reading(ctx, c){
   const d = ctx.LB.CARD_DEFS_BASELINE[c.id] || c, from = ctx.G.cardBaseLevel(d), rows = LEVELS.map(L=> at(ctx, c, L, from));

@@ -1,0 +1,351 @@
+{
+ "_about": "LVLFILL1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --fill marula-elephant,anhinga-spearbird,beaver-feller; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "tables": [
+  {
+   "id": "marula-elephant",
+   "name": "Marula Elephant",
+   "from": 1,
+   "learn": {
+    "mighty": 5
+   },
+   "rows": [
+    {
+     "L": 1,
+     "stats": "4/15",
+     "skills": "guardian, regen 4",
+     "use": "96%"
+    },
+    {
+     "L": 2,
+     "stats": "4/15",
+     "skills": "",
+     "use": "92%"
+    },
+    {
+     "L": 3,
+     "stats": "4/15",
+     "skills": "",
+     "use": "89%"
+    },
+    {
+     "L": 4,
+     "stats": "4/16",
+     "skills": "",
+     "use": "89%"
+    },
+    {
+     "L": 5,
+     "stats": "4/16",
+     "skills": "mighty",
+     "use": "100%"
+    },
+    {
+     "L": 6,
+     "stats": "4/16",
+     "skills": "",
+     "use": "97%"
+    },
+    {
+     "L": 7,
+     "stats": "4/16",
+     "skills": "",
+     "use": "94%"
+    },
+    {
+     "L": 8,
+     "stats": "5/16",
+     "skills": "",
+     "use": "99%"
+    },
+    {
+     "L": 9,
+     "stats": "5/17",
+     "skills": "",
+     "use": "98%"
+    },
+    {
+     "L": 10,
+     "stats": "5/17",
+     "skills": "",
+     "use": "96%"
+    }
+   ],
+   "warn": []
+  },
+  {
+   "id": "anhinga-spearbird",
+   "name": "Anhinga Spearbird",
+   "from": 1,
+   "learn": {},
+   "rows": [
+    {
+     "L": 1,
+     "stats": "3/10",
+     "skills": "tide, pierce 6, reach",
+     "use": "92%"
+    },
+    {
+     "L": 2,
+     "stats": "3/10",
+     "skills": "",
+     "use": "89%"
+    },
+    {
+     "L": 3,
+     "stats": "3/11",
+     "skills": "",
+     "use": "90%"
+    },
+    {
+     "L": 4,
+     "stats": "3/11",
+     "skills": "tide 2",
+     "use": "89%"
+    },
+    {
+     "L": 5,
+     "stats": "3/11",
+     "skills": "",
+     "use": "86%"
+    },
+    {
+     "L": 6,
+     "stats": "4/12",
+     "skills": "",
+     "use": "99%"
+    },
+    {
+     "L": 7,
+     "stats": "4/12",
+     "skills": "tide 3",
+     "use": "97%"
+    },
+    {
+     "L": 8,
+     "stats": "4/12",
+     "skills": "",
+     "use": "94%"
+    },
+    {
+     "L": 9,
+     "stats": "4/13",
+     "skills": "",
+     "use": "95%"
+    },
+    {
+     "L": 10,
+     "stats": "4/13",
+     "skills": "tide 4",
+     "use": "93%"
+    }
+   ],
+   "warn": []
+  },
+  {
+   "id": "beaver-feller",
+   "name": "Beaver Feller",
+   "from": 1,
+   "learn": {},
+   "rows": [
+    {
+     "L": 1,
+     "stats": "2/8",
+     "skills": "triggers [{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}], pierce 3",
+     "use": "91%"
+    },
+    {
+     "L": 2,
+     "stats": "2/8",
+     "skills": "",
+     "use": "88%"
+    },
+    {
+     "L": 3,
+     "stats": "2/9",
+     "skills": "",
+     "use": "90%"
+    },
+    {
+     "L": 4,
+     "stats": "2/9",
+     "skills": "",
+     "use": "87%"
+    },
+    {
+     "L": 5,
+     "stats": "2/10",
+     "skills": "",
+     "use": "89%"
+    },
+    {
+     "L": 6,
+     "stats": "3/10",
+     "skills": "",
+     "use": "100%"
+    },
+    {
+     "L": 7,
+     "stats": "3/10",
+     "skills": "pierce 4",
+     "use": "97%"
+    },
+    {
+     "L": 8,
+     "stats": "3/11",
+     "skills": "",
+     "use": "98%"
+    },
+    {
+     "L": 9,
+     "stats": "3/12",
+     "skills": "",
+     "use": "100%"
+    },
+    {
+     "L": 10,
+     "stats": "3/12",
+     "skills": "",
+     "use": "97%"
+    }
+   ],
+   "warn": []
+  }
+ ],
+ "cards": [
+  {
+   "id": "marula-elephant",
+   "pkg": "LVLFILL1",
+   "from": {
+    "levelBonus": {
+     "8": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "8": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Levels 2-9 filled from its Level 1 (4/15) and Level 10 (5/17) forms: L1 4/15 96%, L2 4/15 92%, L3 4/15 89%, L4 4/16 89%, L5 4/16 100%, L6 4/16 97%, L7 4/16 94%, L8 5/16 99%, L9 5/17 98%, L10 5/17 96%."
+  },
+  {
+   "id": "anhinga-spearbird",
+   "pkg": "LVLFILL1",
+   "from": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "6": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "tide": 3
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "note": "Levels 2-9 filled from its Level 1 (3/10) and Level 10 (4/13) forms: L1 3/10 92%, L2 3/10 89%, L3 3/11 90%, L4 3/11 89%, L5 3/11 86%, L6 4/12 99%, L7 4/12 97%, L8 4/12 94%, L9 4/13 95%, L10 4/13 93%."
+  },
+  {
+   "id": "beaver-feller",
+   "pkg": "LVLFILL1",
+   "from": {
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Levels 2-9 filled from its Level 1 (2/8) and Level 10 (3/12) forms: L1 2/8 91%, L2 2/8 88%, L3 2/9 90%, L4 2/9 87%, L5 2/10 89%, L6 3/10 100%, L7 3/10 97%, L8 3/11 98%, L9 3/12 100%, L10 3/12 97%."
+  }
+ ]
+}

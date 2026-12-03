@@ -1,0 +1,129 @@
+{
+ "_about": "SHAPE1 (2026-12-03, owner 08:25): tools/budget3/fit_2026_12_03.js --shape --ids badger-berserker --tag fixc2b; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "counts": {
+  "before": {
+   "cards": 1,
+   "attack0": 0,
+   "ratioL1": {
+    "p25": 3.5,
+    "median": 3.5,
+    "p75": 3.5,
+    "under2_5": 0,
+    "in2_5to4": 1,
+    "over4": 0
+   },
+   "ratioL10": {
+    "p25": 3.8,
+    "median": 3.8,
+    "p75": 3.8,
+    "under2_5": 0,
+    "in2_5to4": 1,
+    "over4": 0
+   },
+   "params": {
+    "printed": 0,
+    "at1": 0,
+    "pctAt1": 0,
+    "allLevels": 0,
+    "allLevelsAt1": 0,
+    "pctAllLevelsAt1": 0
+   },
+   "skillShare": {
+    "skilled": 1,
+    "L1median": 0.04,
+    "L1p75": 0.04,
+    "L10median": 0.03,
+    "L10p25": 0.03,
+    "L10p75": 0.03
+   },
+   "band": {
+    "band": 1,
+    "over": 0,
+    "under": 0
+   }
+  },
+  "after": {
+   "cards": 1,
+   "attack0": 0,
+   "ratioL1": {
+    "p25": 3.25,
+    "median": 3.25,
+    "p75": 3.25,
+    "under2_5": 0,
+    "in2_5to4": 1,
+    "over4": 0
+   },
+   "ratioL10": {
+    "p25": 3.8,
+    "median": 3.8,
+    "p75": 3.8,
+    "under2_5": 0,
+    "in2_5to4": 1,
+    "over4": 0
+   },
+   "params": {
+    "printed": 0,
+    "at1": 0,
+    "pctAt1": 0,
+    "allLevels": 0,
+    "allLevelsAt1": 0,
+    "pctAllLevelsAt1": 0
+   },
+   "skillShare": {
+    "skilled": 1,
+    "L1median": 0.04,
+    "L1p75": 0.04,
+    "L10median": 0.03,
+    "L10p25": 0.03,
+    "L10p75": 0.03
+   },
+   "band": {
+    "band": 1,
+    "over": 0,
+    "under": 0
+   }
+  }
+ },
+ "lacking": {},
+ "trimmed": [],
+ "flags": [],
+ "cards": [
+  {
+   "id": "badger-berserker",
+   "pkg": "SHAPE1",
+   "map": 21,
+   "from": {
+    "health": 14,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 13,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 99% L3 93% L10 97%",
+   "after": "L1 96% L3 89% L10 97%",
+   "note": "4/14 -> 4/13 (Level 10 5/19 -> 5/19); use L1 96% L3 89% L10 97%."
+  }
+ ]
+}

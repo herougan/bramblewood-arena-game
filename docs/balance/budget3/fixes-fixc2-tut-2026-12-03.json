@@ -1,0 +1,3 @@
+{"_about": "FIXC2 (2026-12-03): Silver Minnow is a T-1/T-2 card at Level 0 (tut2); the fitters checked it at Level 1. Smallest change: Health 5 -> 4 (2/4 = 1:2, like Pond Trout and Cottontail; the 1:2.5-4 shape cannot hold at N(0) 10.68 without cutting Attack). Hand-written because the fit tool flags it an owner card; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [{"id": "silver-minnow", "from": {"health": 5}, "to": {"health": 4}, "why": "FIXC2: Level 0 2A+H = 10 <= N(0) 10.68 (was 11)"}]}

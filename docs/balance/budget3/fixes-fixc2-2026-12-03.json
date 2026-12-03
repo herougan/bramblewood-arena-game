@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids bramblewood-macaque --tag fixc2; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "bramblewood-macaque",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 8
+   },
+   "before": "L1 104%! L3 110%! L10 106%!",
+   "after": "L1 91% L3 97% L10 96%",
+   "note": "over L1 104%! L3 110%! L10 106%! -> L1 91% L3 97% L10 96%; 3/11 -> 3/8 (skills and their levels kept).",
+   "why": "L1 104% of N 22.09 (cap 2 49%), S 3.07: snipe 2, siege 1.07",
+   "pkg": "fixc2"
+  }
+ ],
+ "flags": []
+}

@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package FIXC2 (TESTFIX25 C-items and Level 0 fits)
+- The 4 TESTFIX25 C-items and the Level 0 / cap fits: the Frost Peddler's icon is ❄️ (the atlas has it), Effects Lab skips shop4/5 like shop2/3, MAP_FOCUS_SKILLS rows 12 / 13 / 33 point at carried skills (Bleed, Daunt, Keen Sense), `docs/balance/buff1/fill-2026-12-03.json` made (3 demo cards, written not applied), BUDGET3's Level 0 check reads base-0 cards at Level 0, Silver Minnow 2/5 -> 2/4, Bramblewood Macaque 3/11 -> 3/8, Badger Berserker 4/14 -> 4/13 with its level table re-fit.
+
 ## 2026-12-03 Package TESTFIX25 (triage of the 38 CI failures new on 12-03)
 - Tests only: 28 stale pins re-pointed to SHAPE1, BUFF1 / BUFF1b, BUDGET3b, ROAD50 phase 2b, FIELD4, UI1203 and ENG52's pricing (helper `shapedTo` in tests/lib/redesign.js); left: 4 balance numbers (bl, lvl10, trench, tut2) and 4 class C problems (emoji atlas 🛷, two Lab entries without inventory rows, the map focus table, a skill doc's missing file), listed in `docs/test-triage-2026-12-03.md`.
 
