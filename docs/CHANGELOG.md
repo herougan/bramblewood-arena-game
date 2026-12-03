@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package ENG1204 (Goliath's Shadow stall, Anchor event)
+- An Anchored (or Huge) unit that a Wave push, Converge, Mind Control, Scurry, Tornado, a Restless swap or an ice slide can't move now emits `anchorHold` (how: push / pull / swap / slide), and VFX6's chain clank plays on it instead of on landing; the refusal itself and every fight result are unchanged (card-matrix: only the new event in the histograms). The Goliath's Shadow (36-4) draws 100% because of its data, not the engine: its Pitch Black is tuned to Absolute darkness (`canonical/map-fields.json` 10-B-4, from FIELD3), where every swing and shot without sight misses, the bramble too, and neither the road deck nor the CPU deck has any sight; Pitch Black measures 7 of 30 wins (target 22%).
+
 ## 2026-12-03 Package FIXC2b (owner: "Apply all 16 now")
 - 7 level-cap cards re-fit (SHAPE1 fit; deep-cave-troll, quillback-elder Health down, level tables of all 7), 9 base-0 starters inside N(0) (Compost Grub 2/5, Bear Cub 2/8, Fox Kit 2/7, four kits 2/4, River Carp and Burrow Rabbit 2/8), the Ice Hollow sled marker glyph is ❄️.
 

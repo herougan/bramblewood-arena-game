@@ -60,7 +60,7 @@ const EVENTS = [
   ['Dogfighter: a hit on a flyer (dogfighterClip)', R(`{type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'hawk-arrowkeeper', targetSide:'A', targetUid:${U('1:0')}, targetDefId:'bee-drone', dmg:2}`), 900],
   ['Damage: the hit after a damage action (damageSpark)', `(()=>{ renderVfxForEvent(${TF('perTurn', 'damage', U('2:0'), 'lone-grey-wolf')}); renderVfxForEvent({type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'lone-grey-wolf', targetSide:'A', targetUid:${U('1:0')}, targetDefId:'badger-sapper', dmg:1, ranged:true}); })()`, 900],
   ['Draw: a draw after a drawCard trigger (drawFlick)', `(()=>{ renderVfxForEvent(${TF('perTurn', 'drawCard', U('1:0'), 'badger-sapper', 'A')}); renderVfxForEvent({type:'draw', side:'A', defId:'quarry-mole', uid:98765}); })()`, 700],
-  ['Anchor: an Anchor unit lands (anchorClank)', R(`{type:'play', side:'A', defId:'pack-mule', uid:${U('1:0')}}`), 800],
+  ['Anchor: an Anchor unit holds against a push (anchorClank; ENG1204: the engine\'s anchorHold, was a stand-in on landing)', R(`{type:'anchorHold', side:'A', defId:'pack-mule', uid:${U('1:0')}, how:'push'}`), 800],
   ['Crack: Crack takes Shield (crackSplit)', R(`{type:'shieldSoak', uid:${U('2:0')}, defId:'lone-grey-wolf', soaked:1, left:0, crack:true, attDefId:'quillback-elder'}`), 900],
   ['Parasite: a parasite attaches (parasiteBurrow)', R(`{type:'parasiteAttach', side:'A', uid:77777, defId:'gangrenous-leech', atk:1, hp:1, maxHp:1, wait:0, targetSide:'B', targetUid:${U('2:0')}, targetDefId:'lone-grey-wolf'}`), 900],
   ['Remember: a unit returns (rememberEcho)', R(`{type:'remember', side:'A', defId:'marsh-wisp', spent:2, uid:${U('1:0')}}`), 1000],

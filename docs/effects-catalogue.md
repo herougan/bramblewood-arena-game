@@ -2261,7 +2261,7 @@ Owner 12-03 15:18 ("view every single unique animation for skills used so far fr
 | Harden / Embolden | ring glow + a shield / a blade (hardenClang, emboldenRise) | statusFx harden / embolden |
 | Pack Howl | sound-wave rings, a wolf's head (howlRing) | triggerFired onAllyPlayed |
 | Damage | flash and spark at the impact (sparkZap) | the hit after a triggerFired damage |
-| Anchor | chain links drop and clank (chainClank) | play of an Anchor unit |
+| Anchor | chain links drop and clank (chainClank) | an Anchor (or Huge) unit holds against a push, pull, swap or slide (`anchorHold`, ENG1204) |
 | Exile Self | wisps spiral, a ring closes (exileWhoosh) | triggerFired onDeath exileSelf |
 | Remember | echoes gather into the returned unit (echoGather) | remember |
 | Bloom Copy | the copy sprouts leaves and a plus (seedPop) | bloom with a copy |

@@ -493,7 +493,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const pl = players[pid]; if(!pl) return;
       const live = allBoardCards(pl).filter(c=> c.hp>0);
       if(live.length < 2 && !(live.length === 1 && slotMode && live[0].slot !== 0)) return;
-      if(live.some(c=> c.pinned || sk1Anchored(c))) return; // + Anchor holds the board still too (2026-10-19, package SK1)
+      if(live.filter(c=> anchorHeld(c, sideOf(pid), 'pull', events)).length || live.some(c=> c.pinned)) return; // + Anchor holds the board still too (2026-10-19, package SK1); ENG1204: each says so
       if(!slotMode){ return; } // a slotless row is always packed already
       syncSlots(pl);
       const order = live.slice().sort((a, b)=> a.slot - b.slot), n = order.length;
@@ -2288,7 +2288,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // 2026-10-18 (audit 4): killCredit is the swing's kill-credit book, when a swing pushes (see washPush's crash).
   function waveHit(players, sideOf, attPid, att, t, events, stats, killCredit){
     const tpid = otherId(attPid), pl = players[tpid], fx = effectsOf(att), v = fx.wave;
-    if(!pl || !t || !(t.hp > 0) || stuckFast(t) || t.cageOf || !v) return null; // + Webbed can't be pushed (2026-10-17)
+    if(!pl || !t || !(t.hp > 0) || stuckFast(t, sideOf(tpid), 'push', events) || t.cageOf || !v) return null; // + Webbed can't be pushed (2026-10-17)
     let dir = v === 'left' ? -1 : v === 'right' ? 1 : 0;
     if(v === 'alternate'){ att.waveFlip = !att.waveFlip; dir = att.waveFlip ? -1 : 1; }
     const ev = {type:'wave', side:sideOf(attPid), attUid:att.uid, attDefId:att.defId, targetSide:sideOf(tpid), targetUid:t.uid, targetDefId:t.defId, moves:[], blocked:false, slotMode};
@@ -5419,7 +5419,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const best = Math.min(...fs.map(sl=> Math.abs(sl - s0))); const near = fs.filter(sl=> Math.abs(sl - s0) === best);
         const dirs = [...new Set(near.map(sl=> Math.sign(sl - s0)))]; const dir = dirs.length > 1 ? (rnd() < .5 ? -1 : 1) : dirs[0];
         const d = s0 + dir, other = allBoardCards(pl).find(x=> x !== c && (x.slot === d || hugeTailOf(x) === d) && !x.gap) || null; // + a Huge unit's tail (HUGE1)
-        if(other && other.hp > 0 && (stuckFast(other) || other.cageOf)) return;
+        if(other && other.hp > 0 && (stuckFast(other, sideOf(pid), 'swap', events) || other.cageOf)) return;
         c.slot = d; if(other) other.slot = s0; relayoutRow(pl);
         if(recordEvents && events) events.push({type:'restless', side:sideOf(pid), uid:c.uid, defId:c.defId, from:s0, to:d, swapUid: other ? other.uid : null});
         runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onMove', stats || {}, events, {movedCard: c});
@@ -5434,7 +5434,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const s0 = c.slot, best = Math.min(...foes.map(x=> Math.abs(x.slot - s0))), near = foes.filter(x=> Math.abs(x.slot - s0) === best);
         const dirs = [...new Set(near.map(x=> Math.sign(x.slot - s0)))]; const dir = dirs.length > 1 ? (rnd() < .5 ? -1 : 1) : dirs[0];
         const d = s0 + dir, other = rw[d] || null;
-        if(other && other.hp > 0 && (stuckFast(other) || other.cageOf)) return;
+        if(other && other.hp > 0 && (stuckFast(other, sideOf(pid), 'swap', events) || other.cageOf)) return;
         delete rw[s0]; c.slot = d; rw[d] = c; if(other){ other.slot = s0; rw[s0] = other; }
         if(recordEvents && events) events.push({type:'restless', side:sideOf(pid), uid:c.uid, defId:c.defId, from:s0, to:d, swapUid: other ? other.uid : null, row:i + 1});
         runCustomTriggers(players, sideOf, pid, c, CARD_DEFS[c.defId], 'onMove', stats || {}, events, {movedCard: c});
@@ -6118,7 +6118,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(lone && eqCarrier(c)){ delete pl.eqSlots[en.to]; eqMeet(players, sideOf, en.pid, c, lone.defId, events, 'pickup', lone.dur, lone.lives); } // + its durability (EQ2) and lives (ENG10)
         const f = floorAt(en.pid, en.to); if(!f) continue;
         floorTrigs(players, sideOf, en.pid, f, c, 'onEnterSlot', stats, events);
-        if(f.kind === 'ice' && c.hp > 0 && !floorImmune(c, f) && !stuckFast(c) && !c.cageOf){
+        if(f.kind === 'ice' && c.hp > 0 && !floorImmune(c, f) && !stuckFast(c, sideOf(en.pid), 'slide', events) && !c.cageOf){
           const live = new Set(allBoardCards(pl).filter(x=> x && x !== c && !x.gap && x.hp > 0).flatMap(unitSlots)); // + a Huge unit's tail (HUGE1)
           const free = d=> Math.abs(en.to + d) <= EQ_DEF.iceEdge && !live.has(en.to + d);
           let dir = en.fresh || en.from === en.to ? (rnd() < .5 ? -1 : 1) : Math.sign(en.to - en.from);
@@ -6508,6 +6508,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const sk1Ev = (events, ev)=>{ if(recordEvents && events) events.push(ev); };
   // Anchor: one more reason stuckFast says no.
   function sk1Anchored(c){ return !!(c && (effectsOf(c).anchor || hugeTailOf(c) != null)); } // + a Huge unit in its two slots can't be moved (HUGE1, 2026-12-02)
+  // ENG1204 (2026-12-04, VFX6's chain clank had no cue): an Anchored (or Huge) unit that a push, pull, swap or slide meets says it held,
+  // {type:'anchorHold', how}. The event only: no roll, the same refusal as before.
+  function anchorHeld(c, side, how, events){ const a = sk1Anchored(c); if(a && how) sk1Ev(events, {type:'anchorHold', side, uid:c.uid, defId:c.defId, how}); return a; }
   // Exposed: a hiding dodge (SK1_HIDING) doesn't roll on an Exposed unit.
   function sk1Unhidden(c, reason){ return !!(c && c.exposed > 0 && SK1_HIDING.has(reason)); }
   // An Exposed Stealth attacker swings as anyone does: its def is seen without its hiding keys while it is Exposed.
@@ -6684,7 +6687,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     t.webbed = Math.max(t.webbed||0, rounds); t._webbedJustSet = true;
     if(recordEvents && events) events.push({type:'statusFx', kind:'webbed', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:rounds});
   }
-  function stuckFast(c){ return !!(c && (c.pinned || c.webbed > 0 || c.pinDown > 0 /* Bola's Pin (ENG14) */ || lassoHeld(c) || lassoHolding(c) /* Lasso, both ends (ENG15) */ || sk1Anchored(c))); } // a pinned (Gladiator) or Webbed unit can't be moved; + Anchor (2026-10-19, package SK1)
+  function stuckFast(c, side, how, events){ return !!(c && (c.pinned || c.webbed > 0 || c.pinDown > 0 /* Bola's Pin (ENG14) */ || lassoHeld(c) || lassoHolding(c) /* Lasso, both ends (ENG15) */ || anchorHeld(c, side, how, events) /* ENG1204: with how, says so */)); } // a pinned (Gladiator) or Webbed unit can't be moved; + Anchor (2026-10-19, package SK1)
   // Bloodlust (2026-10-17 rework, user: "Bloodlust: when this unit kills an opposing unit, it jumps to oppose next available
   // creature* unit if possible. However, it deals 1/2 damage to structures and brambles."): open boards only (packed rows close up
   // on their own). When its swing kills the unit facing it, it leaps to face the nearest enemy creature (not a Structure, not a
@@ -7535,7 +7538,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // (swapping with whoever stands there) and take 1 damage; a flyer is flung harder and takes 2.
   function tornadoStrike(players, sideOf, pid, src, n, stats, events){
     const tpid = otherId(pid), pl = players[tpid]; if(!pl) return null;
-    const pool = liveFoesOf(pl).filter(c=> !stuckFast(c) && !relictOf(c) /* ENG24 */); const picks = []; // + Webbed (2026-10-17)
+    const pool = liveFoesOf(pl).filter(c=> !stuckFast(c, sideOf(tpid), 'swap', events) && !relictOf(c) /* ENG24 */); const picks = []; // + Webbed (2026-10-17)
     while(picks.length < n && pool.length) picks.push(pool.splice(Math.floor(rnd()*pool.length), 1)[0]);
     const ev = {type:'tornado', side:sideOf(pid), attUid:src.uid, attDefId:src.defId, targetSide:sideOf(tpid), slotMode, moves:[], swaps:[], hits:picks.map(c=> c.uid)};
     picks.forEach(t=>{
@@ -9032,7 +9035,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Mind Control (2026-10-10): takes a unit from the opposing field and puts it on this side (a free slot needed).
         case 'mindControl': {
           const target = resolveGeneralTarget(players, playerId, boardCard, 'enemy', t.sub || 'random');
-          if(!target || !target.card || target.card.hp<=0 || sk1Anchored(target.card)) break; // + Anchor: it can't be dragged across (2026-10-19, package SK1)
+          if(!target || !target.card || target.card.hp<=0 || anchorHeld(target.card, sideOf(otherId(playerId)), 'pull', events)) break; // + Anchor: it can't be dragged across (2026-10-19, package SK1)
           const c = target.card, foe = players[otherId(playerId)];
           let mySlot = null; if(slotMode){ mySlot = resolvePlacementSlot(pl, rnd() < .5 ? 'left' : 'right'); if(mySlot===null) break; }
           for(const lane of ['left','center','right']){ const k = foe.row[lane].indexOf(c); if(k >= 0){ foe.row[lane].splice(k, 1); break; } }
@@ -9073,7 +9076,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // no-op if the enemy has fewer than 2 live creatures out.
         case 'swapPositions': {
           const liveCards = [];
-          ['left','center','right'].forEach(side=> enemy.row[side].forEach((c,idx)=>{ if(c.hp>0 && !c.pinned && !sk1Anchored(c)) liveCards.push({side, idx, card:c}); })); // + Anchor can't be swapped (2026-10-19, package SK1)
+          ['left','center','right'].forEach(side=> enemy.row[side].forEach((c,idx)=>{ if(c.hp>0 && !c.pinned && !anchorHeld(c, sideOf(otherId(playerId)), 'swap', events)) liveCards.push({side, idx, card:c}); })); // + Anchor can't be swapped (2026-10-19, package SK1)
           if(liveCards.length>=2){
             let iA = Math.floor(rnd()*liveCards.length), iB = Math.floor(rnd()*liveCards.length);
             while(iB===iA) iB = Math.floor(rnd()*liveCards.length);
