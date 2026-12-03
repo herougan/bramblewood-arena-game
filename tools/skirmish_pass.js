@@ -455,7 +455,7 @@ function curveTune(f, band, steps){
   // over the road's, Lv 0-10) before the Shield and the deck; BOSSLVL1's boss unit still takes the higher of that and its own level
   let enemyLevel;
   const levelRound = ()=>{
-    if(good(cur.win)) return;
+    if(good(cur.win) || G.earlyEnemyLevel(f.n) != null) return; // Maps 0 and 1 keep EARLY_ENEMY_LEVEL (EB-3: Map 0's enemies at Level 0)
     const base = G.roadEnemyLevelExact(node), easy = cur.win > want, half = v=> Math.round(v * 2) / 2;
     let a = easy ? half(base) + 0.5 : Math.max(0, half(base) - 3), b = easy ? Math.min(10, half(base) + 4) : half(base) - 0.5, best = null;
     for(let it = 0; it < 5 && a <= b; it++){
