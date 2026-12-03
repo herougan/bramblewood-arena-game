@@ -51897,7 +51897,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=af90d301ec", "es": "assets/lang/es.js?v=4a4e4f198e", "fr": "assets/lang/fr.js?v=ace0464deb", "id": "assets/lang/id.js?v=3f0cf4014c", "it": "assets/lang/it.js?v=a4560cd685", "ja": "assets/lang/ja.js?v=409e69eb8c", "ko": "assets/lang/ko.js?v=931b0ac57e", "pt": "assets/lang/pt.js?v=26cb112415", "ta": "assets/lang/ta.js?v=07837a9279", "tl": "assets/lang/tl.js?v=5eb8b78377", "zh-Hans": "assets/lang/zh-Hans.js?v=4d427f0f22", "zh-Hant": "assets/lang/zh-Hant.js?v=c0fb44f3dc"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=af90d301ec", "es": "assets/lang/es.js?v=4a4e4f198e", "fr": "assets/lang/fr.js?v=ace0464deb", "id": "assets/lang/id.js?v=3f0cf4014c", "it": "assets/lang/it.js?v=a4560cd685", "ja": "assets/lang/ja.js?v=992f45260f", "ko": "assets/lang/ko.js?v=b11cdff786", "pt": "assets/lang/pt.js?v=26cb112415", "ta": "assets/lang/ta.js?v=b5a18a9352", "tl": "assets/lang/tl.js?v=9ab62b946a", "zh-Hans": "assets/lang/zh-Hans.js?v=4d427f0f22", "zh-Hant": "assets/lang/zh-Hant.js?v=c0fb44f3dc"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -62684,7 +62684,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'd52180d293fb', BUILD_CARD_HASH = 'a7dbc53ca868ed6ca0c7e1ba90c0ea44ba47e3f0492ec007a3d22987f9ee68cc';
+const BUILD_ID = 'beef74e460e2', BUILD_CARD_HASH = 'a7dbc53ca868ed6ca0c7e1ba90c0ea44ba47e3f0492ec007a3d22987f9ee68cc';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed

@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package TX1203 (draft-language polish)
+- ENG1202, PACKS3b and water-tip texts checked in 12 packs: Japanese Huge texts use the pack's 枠 for slots; Rimefire / Gloomroot / Mossback shop names in tl, ta, ja, ko follow the packs' own place and card names (tl, ta, ja, ko stay drafts for a native read).
 ## 2026-12-03 Package PACKS3d (Thornvine Lasher gains Bleed, War-drum Mandrill re-fit)
 - Thornvine Lasher (Rare, Pack 5) gains Bleed 2 (3 at Level 7, 4 at Level 10), body 3/8 kept: it no longer shares Rivergate Recruit's vanilla line. War-drum Mandrill 3/11 -> 2/8 (fit tool, skills kept; `tools/budget3/fit_2026_12_03.js --ids` now fits named cards out of Maps 0-50 too).
 ## 2026-12-03 Package PACKS3c (Dune Jackal and Ember Centipede at 2/5)

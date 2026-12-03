@@ -1,0 +1,121 @@
+{
+ "tx": {
+  "ui.sk-huge": {
+   "en": "Takes 2 slots. One unit: one Health, one turn.",
+   "fr": "Occupe 2 cases. Une seule unité : une Santé, un tour.",
+   "de": "Belegt 2 Felder. Eine Einheit: ein Leben, ein Zug.",
+   "es": "Ocupa 2 casillas. Una unidad: una Salud, un turno.",
+   "it": "Occupa 2 caselle. Un’unità sola: una Salute, un turno.",
+   "pt": "Ocupa 2 casas. Uma unidade: uma Vida, um turno.",
+   "tl": "Sumasakop ng 2 puwesto. Isang unit: isang Buhay, isang turno.",
+   "ta": "2 இடங்களை எடுக்கும். ஒரே அலகு: ஒரு உயிர், ஒரு முறை.",
+   "id": "Memakai 2 slot. Satu unit: satu Nyawa, satu giliran.",
+   "zh-Hans": "占据2个格子。仍是一个单位：一份生命，一次行动。",
+   "zh-Hant": "佔據2個格子。仍是一個單位：一份生命，一次行動。",
+   "ja": "2枠を占める。1体のユニット：体力1つ、行動1回。",
+   "ko": "칸 2개를 차지해요. 유닛은 하나: 체력 하나, 행동 한 번."
+  },
+  "ui.sk-huge-codex": {
+   "en": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.",
+   "fr": "Il faut une case libre à côté (l’extérieure d’abord). Un ennemi face à l’une des moitiés la frappe ; elle frappe celui face à sa propre case, sinon l’autre moitié. Elle ne peut pas être déplacée.",
+   "de": "Braucht ein freies Feld daneben (zuerst das äußere). Ein Gegner vor einer der Hälften trifft sie; sie schlägt den vor ihrem eigenen Feld, sonst vor der anderen Hälfte. Sie kann nicht bewegt werden.",
+   "es": "Necesita una casilla libre al lado (primero la exterior). Un enemigo frente a cualquiera de sus mitades la golpea; ella golpea al que está frente a su casilla, si no, a la otra mitad. No se puede mover.",
+   "it": "Serve una casella libera accanto (prima quella esterna). Un nemico di fronte a una delle due metà la colpisce; lei colpisce quello di fronte alla sua casella, altrimenti all’altra metà. Non può essere spostata.",
+   "pt": "Precisa de uma casa livre ao lado (a de fora primeiro). Um inimigo diante de qualquer metade a acerta; ela ataca o que está diante da própria casa, senão a outra metade. Não pode ser movida.",
+   "tl": "Kailangan ng bakanteng puwesto sa tabi (ang nasa labas muna). Tatamaan ito ng kalabang nakaharap sa alinmang kalahati; tinatamaan nito ang nasa harap ng sariling puwesto, kung wala ay ang sa kabilang kalahati. Hindi ito maililipat.",
+   "ta": "அருகில் ஒரு காலி இடம் தேவை (வெளிப்புறம் முதலில்). எந்தப் பாதியை எதிர்கொள்ளும் எதிரியும் அதைத் தாக்கும்; அது தன் இடத்தை எதிர்கொள்பவரை, இல்லையெனில் மறுபாதியைத் தாக்கும். அதை நகர்த்த முடியாது.",
+   "id": "Perlu slot kosong di sebelahnya (yang luar dulu). Musuh yang menghadap salah satu bagiannya menyerangnya; ia menyerang yang menghadap slotnya sendiri, jika tidak, bagian lainnya. Tidak bisa dipindah.",
+   "zh-Hans": "需要旁边有一个空格（先选外侧）。面对任一半的敌人都会攻击它；它攻击面对自身格子的敌人，否则攻击另一半前方的敌人。它无法被移动。",
+   "zh-Hant": "需要旁邊有一個空格（先選外側）。面對任一半的敵人都會攻擊它；它攻擊面對自身格子的敵人，否則攻擊另一半前方的敵人。它無法被移動。",
+   "ja": "隣に空き枠が必要（外側が優先）。どちらの半分に向かう敵もこれを攻撃できる。こちらは自分の枠に向かう敵を、いなければもう半分の敵を攻撃する。移動はできない。",
+   "ko": "옆에 빈칸이 하나 필요해요(바깥쪽 먼저). 어느 쪽 절반을 마주한 적이든 이 유닛을 공격해요. 자기 칸을 마주한 적을, 없으면 다른 절반의 적을 공격해요. 옮길 수 없어요."
+  },
+  "ui.sk-huge-one": {
+   "en": "On this board it takes 1 slot.",
+   "fr": "Sur ce plateau, elle occupe 1 case.",
+   "de": "Auf diesem Brett belegt sie 1 Feld.",
+   "es": "En este tablero ocupa 1 casilla.",
+   "it": "Su questo campo occupa 1 casella.",
+   "pt": "Neste tabuleiro ocupa 1 casa.",
+   "tl": "Sa board na ito, 1 puwesto lang ang sakop nito.",
+   "ta": "இந்தப் பலகையில் இது 1 இடம் மட்டுமே எடுக்கும்.",
+   "id": "Di papan ini ia memakai 1 slot.",
+   "zh-Hans": "在此棋盘上只占1个格子。",
+   "zh-Hant": "在此棋盤上只佔1個格子。",
+   "ja": "この盤面では1枠だけ占める。",
+   "ko": "이 판에서는 칸 1개만 차지해요."
+  }
+ },
+ "flavor": {
+  "Rimefire Coffer": {
+   "fr": "Coffre de Givrefeu",
+   "de": "Raureiffeuer-Schatulle",
+   "es": "Cofre de Escarcha Ígnea",
+   "it": "Scrigno di Brinafuoco",
+   "pt": "Cofre de Geada Ígnea",
+   "tl": "Kaban ng Yelo’t Apoy",
+   "ta": "பனித்தீ பெட்டகம்",
+   "id": "Peti Rimefire",
+   "zh-Hans": "霜火宝匣",
+   "zh-Hant": "霜火寶匣",
+   "ja": "霜火の小箱",
+   "ko": "서리불 보물함"
+  },
+  "Gloomroot Trunk": {
+   "fr": "Malle de Sombreracine",
+   "de": "Dunkelwurzel-Truhe",
+   "es": "Baúl de Raíz Umbría",
+   "it": "Baule di Radicombra",
+   "pt": "Baú de Raiz Sombria",
+   "tl": "Baul ng Madilim na Ugat",
+   "ta": "இருள்வேர் பெட்டி",
+   "id": "Koper Gloomroot",
+   "zh-Hans": "幽根箱笼",
+   "zh-Hant": "幽根箱籠",
+   "ja": "薄闇の根の長持",
+   "ko": "어둠뿌리 궤짝"
+  },
+  "Mossback Trader": {
+   "fr": "Marchand Dos-de-mousse",
+   "de": "Moosrücken-Händler",
+   "es": "Mercader Lomo de Musgo",
+   "it": "Mercante Dorsomuschio",
+   "pt": "Mercador Costa-de-musgo",
+   "tl": "Mangangalakal na May Lumot sa Likod",
+   "ta": "பாசி முதுகு வணிகர்",
+   "id": "Pedagang Punggung Lumut",
+   "zh-Hans": "苔背商人",
+   "zh-Hant": "苔背商人",
+   "ja": "苔背の商人",
+   "ko": "이끼등 상인"
+  },
+  "Rimefire Coffers. Ice and fire in one box?": {
+   "fr": "Des Coffres de Givrefeu. La glace et le feu dans une boîte ?",
+   "de": "Raureiffeuer-Schatullen. Eis und Feuer in einer Kiste?",
+   "es": "Cofres de Escarcha Ígnea. ¿Hielo y fuego en una caja?",
+   "it": "Scrigni di Brinafuoco. Ghiaccio e fuoco in una scatola?",
+   "pt": "Cofres de Geada Ígnea. Gelo e fogo numa caixa só?",
+   "tl": "Mga Kaban ng Yelo’t Apoy. Yelo at apoy sa iisang kahon?",
+   "ta": "பனித்தீ பெட்டகங்கள். ஒரே பெட்டியில் பனியும் நெருப்புமா?",
+   "id": "Peti Rimefire. Es dan api dalam satu kotak?",
+   "zh-Hans": "霜火宝匣。冰与火装在一个盒子里？",
+   "zh-Hant": "霜火寶匣。冰與火裝在一個盒子裡？",
+   "ja": "霜火の小箱。氷と炎がひと箱に？",
+   "ko": "서리불 보물함. 얼음과 불이 한 상자에?"
+  },
+  "Gloomroot Trunks. They smell of deep soil.": {
+   "fr": "Des Malles de Sombreracine. Elles sentent la terre profonde.",
+   "de": "Dunkelwurzel-Truhen. Sie riechen nach tiefer Erde.",
+   "es": "Baúles de Raíz Umbría. Huelen a tierra honda.",
+   "it": "Bauli di Radicombra. Sanno di terra profonda.",
+   "pt": "Baús de Raiz Sombria. Cheiram a terra funda.",
+   "tl": "Mga Baul ng Madilim na Ugat. Amoy malalim na lupa.",
+   "ta": "இருள்வேர் பெட்டிகள். ஆழ்ந்த மண் வாசனை.",
+   "id": "Koper Gloomroot. Baunya tanah dalam.",
+   "zh-Hans": "幽根箱笼。闻起来有深土的气味。",
+   "zh-Hant": "幽根箱籠。聞起來有深土的氣味。",
+   "ja": "薄闇の根の長持。深い土のにおいがする。",
+   "ko": "어둠뿌리 궤짝. 깊은 흙냄새가 나."
+  }
+ }
+}
