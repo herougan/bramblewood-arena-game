@@ -25,9 +25,9 @@ const MAPS = G.CONQUEST_MAPS, mains = G.mainConquestMaps ? G.mainConquestMaps() 
 const STEP = r=> G.roadRarityStep(r || 'common');
 
 // ---------------------------------------------------------------- pack tiers (owner call N221-1)
-const PACK_TIERS = [[1, 0, 6], [2, 7, 13], [3, 14, 20], [4, 21, 27], [5, 28, 34], [6, 35, 41]];
+const PACK_TIERS = [[1, 0, 6], [2, 7, 13], [3, 14, 20], [4, 21, 31], [5, 32, 99]]; // 2026-12-04 (FIXC3): PACKS3b's split (Pack 4 Maps 21-31, Pack 5 from Map 32; was 21-27 / 28-34 / 35-41 with a Pack 6)
 const packTierOf = n=> (PACK_TIERS.find(([, a, b])=> n >= a && n <= b) || [null])[0];
-const LIVE_TIERS = [1, 2, 3, 4]; // arena_app.js BASIC_PACK_TIERS
+const LIVE_TIERS = [1, 2, 3, 4, 5]; // arena_app.js BASIC_PACK_TIERS (2026-12-04 FIXC3: + Pack 5, PACKS3b)
 
 // ---------------------------------------------------------------- placements onto maps that exist (applied)
 // Petrified Tree: petrified forests form under volcanic ash; the Rimefire Caldera (Map 22) is the volcano of Maps 21-24 and a Stone maker
