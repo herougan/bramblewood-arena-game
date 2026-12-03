@@ -5224,5 +5224,14 @@
  "Faction track": "Ruta de facción",
  "Your side's next faction card, and the map whose first clear gives it.": "La próxima carta de tu bando y el mapa cuya primera victoria la da.",
  "Faction cards are limited: they can't be fused or melted.": "Las cartas de facción son limitadas: no se fusionan ni se funden.",
+ "Prepare": "Preparar",
+ "When played, a random waiting ally loses {n} Wait.": "Al jugarse, un aliado en espera al azar pierde {n} de Espera.",
+ "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "Solo se elige un aliado aún en Espera, nunca ella misma. La Espera nunca baja de 0.",
+ "Huge": "Enorme",
+ "Takes 2 slots. One unit: one Health, one turn.": "Ocupa 2 casillas. Una unidad: una Salud, un turno.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Necesita una casilla libre al lado (primero la exterior). Un enemigo frente a cualquiera de sus mitades la golpea; ella golpea al que está frente a su casilla, si no, a la otra mitad. No se puede mover.",
+ "Coin: this side strikes first this round, and its skills go first on a tie.": "Moneda: este lado ataca primero esta ronda, y sus habilidades van primero en un empate.",
+ "{att} prepares {name}: Wait -{n}.": "{att} prepara a {name}: Espera -{n}.",
+ "On this board it takes 1 slot.": "En este tablero ocupa 1 casilla.",
  "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Viste tus copias con brillo y tus cartas de nivel 5+. Toca otra vez para quitarlo."
 }

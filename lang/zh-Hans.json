@@ -5225,5 +5225,14 @@
  "Faction track": "阵营路线",
  "Your side's next faction card, and the map whose first clear gives it.": "你阵营的下一张卡，以及首通后给它的地图。",
  "Faction cards are limited: they can't be fused or melted.": "阵营卡数量有限：不能融合或熔解。",
+ "Prepare": "准备",
+ "When played, a random waiting ally loses {n} Wait.": "打出时，随机一个等待中的友军减少{n}等待。",
+ "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "只选仍在等待的友军，不含自身。等待不会低于0。",
+ "Huge": "巨型",
+ "Takes 2 slots. One unit: one Health, one turn.": "占据2个格子。仍是一个单位：一份生命，一次行动。",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "需要旁边有一个空格（先选外侧）。面对任一半的敌人都会攻击它；它攻击面对自身格子的敌人，否则攻击另一半前方的敌人。它无法被移动。",
+ "Coin: this side strikes first this round, and its skills go first on a tie.": "硬币：本回合此方先攻，平局时其技能先结算。",
+ "{att} prepares {name}: Wait -{n}.": "{att}让{name}做好准备：等待-{n}。",
+ "On this board it takes 1 slot.": "在此棋盘上只占1个格子。",
  "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "装饰你的闪卡副本和 5 级以上的卡牌。再点一次即可卸下。"
 }

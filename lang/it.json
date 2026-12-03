@@ -5226,5 +5226,14 @@
  "Faction track": "Percorso di fazione",
  "Your side's next faction card, and the map whose first clear gives it.": "La prossima carta della tua parte e la mappa il cui primo completamento la dà.",
  "Faction cards are limited: they can't be fused or melted.": "Le carte di fazione sono limitate: non si fondono né si sciolgono.",
+ "Prepare": "Preparare",
+ "When played, a random waiting ally loses {n} Wait.": "Quando giocata, un alleato in attesa a caso perde {n} di Attesa.",
+ "Only an ally still Waiting is picked, never itself. Wait never drops below 0.": "Viene scelto solo un alleato ancora in Attesa, mai lei stessa. L’Attesa non scende mai sotto 0.",
+ "Huge": "Enorme",
+ "Takes 2 slots. One unit: one Health, one turn.": "Occupa 2 caselle. Un’unità sola: una Salute, un turno.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.": "Serve una casella libera accanto (prima quella esterna). Un nemico di fronte a una delle due metà la colpisce; lei colpisce quello di fronte alla sua casella, altrimenti all’altra metà. Non può essere spostata.",
+ "Coin: this side strikes first this round, and its skills go first on a tie.": "Moneta: questo lato colpisce per primo in questo round, e le sue abilità vanno prima in caso di parità.",
+ "{att} prepares {name}: Wait -{n}.": "{att} prepara {name}: Attesa -{n}.",
+ "On this board it takes 1 slot.": "Su questo campo occupa 1 casella.",
  "Dresses your foil copies and Level 5+ cards. Tap again to take it off.": "Veste le tue copie in lamina e le carte di livello 5+. Tocca di nuovo per toglierlo."
 }

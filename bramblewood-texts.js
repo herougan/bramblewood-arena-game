@@ -4103,7 +4103,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fx2-track": "Faction track",
   "ui.fx2-track-tip": "Your side's next faction card, and the map whose first clear gives it.",
   "ui.fx2-limited": "Faction cards are limited: they can't be fused or melted.",
-  "ui.p3-foil-note": "Dresses your foil copies and Level 5+ cards. Tap again to take it off."
+  "ui.p3-foil-note": "Dresses your foil copies and Level 5+ cards. Tap again to take it off.",
+  "ui.skn-prepare": "Prepare",
+  "ui.sk-prepare": "When played, a random waiting ally loses {n} Wait.",
+  "ui.sk-prepare-codex": "Only an ally still Waiting is picked, never itself. Wait never drops below 0.",
+  "ui.skn-huge": "Huge",
+  "ui.sk-huge": "Takes 2 slots. One unit: one Health, one turn.",
+  "ui.sk-huge-codex": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.",
+  "ui.coin1-coin": "Coin: this side strikes first this round, and its skills go first on a tie.",
+  "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
+  "ui.sk-huge-one": "On this board it takes 1 slot."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
