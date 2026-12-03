@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package UIFIX3 (rain as a random event, fewer creature bubbles, one leader arrival, skirmish panel margin)
+- Fight rain is now a seeded random weather event (rainy biomes and seasons likelier, deserts almost never, caves never; may start or stop between rounds with a 0.7 s fade; lightning only in rain; the sound layer follows; visual only, the engine's Rain field also shows rain). A round change no longer counts against the effects auto-lower (the Tide turn tore the shader rain out); Low's CSS rain draws half the streaks, thinner. Creature bubbles: kills, deaths, big hits and a leader's arrival only, one on screen, 7 s per side. A leader arrival cannot play twice. The skirmish panel keeps its Fight pill and rank emblem inside with a margin (390 and 1366). Test tests/uifix3-2026-12-03.js.
+
 ## 2026-12-03 Package ROAD50, phase 2a (Map reference decks for Maps 25-50, a record)
 - Tools only, nothing baked into the game. `bash tools/road50/ref_decks.sh decks|ladder [stamp]`: `skirmish_pass.js decks --pool=walk --out` builds Maps 25-50's reference decks by Maps 0-24's search on the cards the BAL24 players hold there (packs, rewards, faction track); the BAL24 ladder tool takes Maps 25-50 (own output dirs). Dry run on today's cards: `docs/balance/road50/ref-decks-walk-2026-12-03.json` (and `ref-decks-road-2026-12-03.json`, Maps 0-24's rewards-only pool, for comparison). It is rebuilt on SHAPE1's cards before the phase 2b measure.
 ## 2026-12-03 Package SHAPE1 (skill philosophy; every card reshaped to 1 : 2.5-4 with skills off 1)
