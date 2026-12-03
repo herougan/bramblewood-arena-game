@@ -3,7 +3,7 @@
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
 ## 2026-12-03 Package ROAD51 (targeted road rounds on the worst maps, 100 games a try)
-- Rounds 1-2: 32 of 42 re-picks kept on fresh seeds (Enemy level, Shield, then swaps inside the fight's list and animals; leaders, showcases, sizes and skir1's rules kept): Maps 0-20 in band 106 -> 112 of 151, Maps 0-50 175 -> 190 of 264, beyond 20 18 -> 6 (100 games a fight). Files `docs/balance/road51-r*-fixes*.jsonl`, `skirmish-pass-road51-*.jsonl`; tools `tools/road51/`.
+- Rounds 1-3: 39 of 53 re-picks kept on fresh seeds (Enemy level, Shield, then swaps inside the fight's list and animals; leaders, showcases, sizes and skir1's rules kept): Maps 0-20 in band 106 -> 114 of 151, Maps 0-50 175 -> 192 of 264, beyond 20 18 -> 6 (100 games a fight). Files `docs/balance/road51-r*-fixes*.jsonl`, `skirmish-pass-road51-*.jsonl`; tools `tools/road51/`.
 
 ## 2026-12-03 Package UIFIX4
 - Pip pages on a card's bottom edge are centred again: a pip slot is as wide as the pip shown, not the widest page (ui1203 back to 73/73).
