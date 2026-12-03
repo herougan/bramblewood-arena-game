@@ -1,0 +1,668 @@
+{
+ "package": "THINFIX1",
+ "date": "2026-12-04",
+ "counts": {
+  "later": 22,
+  "light": 7,
+  "plan": 9,
+  "sig": 2,
+  "need": 21
+ },
+ "rows": [
+  {
+   "map": 1,
+   "list": "mf",
+   "skill": "Nocturnal",
+   "key": "nocturnal",
+   "now": "Dormouse",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 1,
+   "list": "mf",
+   "skill": "Slow",
+   "key": "slow",
+   "now": "Slow-worm",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 2,
+   "list": "mq",
+   "skill": "Overwhelm",
+   "key": "overwhelm",
+   "now": "Buck Brawler",
+   "ok": "OK later: Map 3 Fox Warchief, Map 3 Pronghorn Racer, Map 3 Warhorse Charger",
+   "status": "later"
+  },
+  {
+   "map": 2,
+   "list": "mq",
+   "skill": "Swift",
+   "key": "speed",
+   "now": "Puddle Skimmer",
+   "ok": "OK later: Map 3 Gale Swift, Map 3 Pronghorn Racer, Map 5 Beachcomber Sanderling",
+   "status": "later"
+  },
+  {
+   "map": 3,
+   "list": "ml",
+   "skill": "Pierce",
+   "key": "pierce",
+   "now": "Gale Swift",
+   "ok": "OK later: Map 4 Anvil Thrush, Map 4 Oystercatcher, Map 5 Cormorant",
+   "status": "later"
+  },
+  {
+   "map": 5,
+   "list": "mc",
+   "skill": "Bleed",
+   "key": "bleed",
+   "now": "Great Skua",
+   "ok": "OK later: Map 7 Crocodile Ambusher, Map 7 Swamp Alligator, Map 8 Mosquito Cloud",
+   "status": "later"
+  },
+  {
+   "map": 5,
+   "list": "mc",
+   "skill": "Dogfighter",
+   "key": "dogfighter",
+   "now": "Great Skua",
+   "ok": "No",
+   "status": "need",
+   "number": "1→2",
+   "suggest": [
+    "Eagle Sharpshooter (eagle; has Arrow, Flying: becomes 3)",
+    "Razorbill (razorbill; has Flying, Swift: becomes 3)"
+   ]
+  },
+  {
+   "map": 6,
+   "list": "mp",
+   "skill": "Bloom",
+   "key": "bloomCopy",
+   "now": "Pond Algae",
+   "ok": "OK later: Map 9 Puffball, Map 9 Honey Fungus",
+   "status": "later"
+  },
+  {
+   "map": 6,
+   "list": "mp",
+   "skill": "Rampart",
+   "key": "rampart",
+   "now": "Riverworks Bastion",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Lodge Engineer (beaver; has Delivery, Forestry: becomes 3)",
+    "Beaver Builder (beaver; has Guardian, Pierce: becomes 3)"
+   ]
+  },
+  {
+   "map": 6,
+   "list": "mp",
+   "skill": "Reach",
+   "key": "reach",
+   "now": "Raft Spider",
+   "ok": "OK later: Map 8 Trident Caiman",
+   "status": "later"
+  },
+  {
+   "map": 7,
+   "list": "mw",
+   "skill": "Intimidate",
+   "key": "intimidate",
+   "now": "Swamp Alligator",
+   "ok": "OK later: Map 8 Booming Bittern",
+   "status": "later"
+  },
+  {
+   "map": 8,
+   "list": "m8",
+   "skill": "Leech (Sap)",
+   "key": "sap",
+   "now": "Lamprey",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Mosquito Cloud (mosquito; has Bleed, Flying: becomes 3)",
+    "Barrow Leech (leech; has Flying, Parasite: becomes 3)"
+   ]
+  },
+  {
+   "map": 9,
+   "list": "mu",
+   "skill": "💀 Spawn",
+   "key": "onDeathSpawn",
+   "now": "Millipede Hauler",
+   "ok": "OK later: Map 10 Fungal Colossus",
+   "status": "later"
+  },
+  {
+   "map": 9,
+   "list": "mu",
+   "skill": "Taunt",
+   "key": "taunt",
+   "now": "Bog Behemoth",
+   "ok": "OK later: Map 10 Briarback Hedgehog, Map 12 Proboscis Monkey",
+   "status": "later"
+  },
+  {
+   "map": 9,
+   "list": "mu",
+   "skill": "Web",
+   "key": "web",
+   "now": "Fungus Gnat Cloud",
+   "ok": "OK later: Map 10 Gallery Orb-Weaver, Map 12 Glow-worm",
+   "status": "later"
+  },
+  {
+   "map": 9,
+   "list": "mg",
+   "skill": "Octolash",
+   "key": "octolash",
+   "now": "Octopus Tactician",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Driftwood Crab (crab claws; has Armor, Delivery: becomes 3). Weak fit: the side map list is 5 cards, so a signature is also fine; Fork (Map 14) is its kin"
+   ]
+  },
+  {
+   "map": 9,
+   "list": "mg",
+   "skill": "Poison Barbs",
+   "key": "poisonBarbs",
+   "now": "Pincushion Urchin",
+   "ok": "OK later: Map 10 Ladybird Guard, Map 10 Rootworm Colony, Map 10 Bombardier Beetle",
+   "status": "later"
+  },
+  {
+   "map": 10,
+   "list": "mh",
+   "skill": "Recoil",
+   "key": "recoil",
+   "now": "Barkplate Beetle",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 10,
+   "list": "mz",
+   "skill": "Proliferate",
+   "key": "proliferate",
+   "now": "Plague Gnat Cloud",
+   "ok": "No",
+   "status": "need",
+   "number": "1→2",
+   "suggest": [
+    "Rootworm Colony (worm; has Poison, Poison Barbs: becomes 3)",
+    "Blowfly Maggots (maggot; has Parasite, Poison: becomes 3)"
+   ]
+  },
+  {
+   "map": 11,
+   "list": "mr",
+   "skill": "Twin Strike",
+   "key": "twinStrike",
+   "now": "Grizzly Vanguard",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Redwood Woodpecker (woodpecker; has Pierce: becomes 2)",
+    "Tomcat (cat; has Pierce, Swift: becomes 3)"
+   ]
+  },
+  {
+   "map": 12,
+   "list": "mo",
+   "skill": "Broodkeeper",
+   "key": "broodkeeper",
+   "now": "Wolf Spider Mother",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3 (the Mother is at 1: lift it)",
+   "suggest": [
+    "Hedgehog Matron (hedgehog; has Shield, Thorns: becomes 3)",
+    "Farm Dog (dog; has no skill: becomes 1)"
+   ]
+  },
+  {
+   "map": 12,
+   "list": "mo",
+   "skill": "⬆️ Deal damage",
+   "key": "damage",
+   "now": "Barn Owl",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3",
+   "suggest": [
+    "Bramble Sprout (hedgehog; has Thorns: becomes 2)",
+    "Strangler Fig (strangler fig; has Strangle, Thorns: becomes 3)"
+   ]
+  },
+  {
+   "map": 12,
+   "list": "mo",
+   "skill": "Exploit (Vulnerable)",
+   "key": "exploit",
+   "now": "Stoat Cutthroat",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3 (range 1-4)",
+   "suggest": [
+    "Grass Snake (grass snake; has Pounce, Thanatosis: becomes 3)",
+    "Firetail Trickster (fox; has Evasive, Pounce: becomes 3)"
+   ]
+  },
+  {
+   "map": 13,
+   "list": "mk",
+   "skill": "Crab Claws",
+   "key": "crabClaws",
+   "now": "Ironclaw Fiddler",
+   "ok": "OK later: Map 16 Mantis Shrimp",
+   "status": "later"
+  },
+  {
+   "map": 13,
+   "list": "mk",
+   "skill": "Daunt",
+   "key": "daunt",
+   "now": "Electric Ray",
+   "ok": "OK later: Map 15 Moon Jelly, Map 16 Cuttlefish Illusionist",
+   "status": "later"
+  },
+  {
+   "map": 13,
+   "list": "mk",
+   "skill": "Invisible",
+   "key": "invisible",
+   "now": "Kelpmask Sea Dragon",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3 (range 1-4)",
+   "suggest": [
+    "Booming Bittern (bittern; has Intimidate: becomes 2)",
+    "Mangrove Monitor (monitor lizard; has Armor, Poison: becomes 3)"
+   ]
+  },
+  {
+   "map": 14,
+   "list": "m2",
+   "skill": "Fork",
+   "key": "fork",
+   "now": "Giant Pacific Octopus",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Lion's Mane Jelly (jellyfish tentacles; has Poison Barbs, Reach: becomes 3). Kin Octolash is on Map 9"
+   ]
+  },
+  {
+   "map": 15,
+   "list": "ms",
+   "skill": "Herbalist",
+   "key": "herbalist",
+   "now": "Newt Doctor",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3 (range 1-4)",
+   "suggest": [
+    "Muskrat Reedgatherer (muskrat; has Forestry: becomes 2)",
+    "Nutria Reedcutter (nutria; has Forestry, Plunder: becomes 3)"
+   ]
+  },
+  {
+   "map": 17,
+   "list": "m5",
+   "skill": "Carnage",
+   "key": "carnage",
+   "now": "Dust Hyena",
+   "ok": "No",
+   "status": "need",
+   "number": "N 3-5, as the Hyena (a death threshold, not laddered)",
+   "suggest": [
+    "Tasmanian Devil (tasmanian devil; has Carrion, Intimidate: becomes 3)",
+    "Crocodile Ambusher (crocodile; has Bleed, Strangle: becomes 3)"
+   ]
+  },
+  {
+   "map": 17,
+   "list": "m5",
+   "skill": "Expose",
+   "key": "expose",
+   "now": "Spitting Cobra",
+   "ok": "OK later: Map 19 Dune Jackal, Map 19 Roadrunner Courier, Map 19 Dust-devil Kestrel",
+   "status": "later"
+  },
+  {
+   "map": 18,
+   "list": "my",
+   "skill": "Ghost",
+   "key": "ghost",
+   "now": "Glasswing Butterfly",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Kinkajou Lurker (kinkajou; has Nocturnal: becomes 2)",
+    "Jaguar Stalker (jaguar; has Pierce, Stealth: becomes 3)"
+   ]
+  },
+  {
+   "map": 18,
+   "list": "my",
+   "skill": "Pack",
+   "key": "pack",
+   "now": "Dhole Runner",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3 (range 1-4)",
+   "suggest": [
+    "Bramblewood Macaque (macaque troop; has Siege, Snipe: becomes 3)",
+    "Proboscis Monkey (proboscis monkey; has Taunt, Tide: becomes 3)"
+   ]
+  },
+  {
+   "map": 18,
+   "list": "my",
+   "skill": "Pack Leader",
+   "key": "packLeader",
+   "now": "Dhole Matriarch",
+   "ok": "No",
+   "status": "need",
+   "number": "no number",
+   "suggest": [
+    "Give Pack its 2 carriers first (Pack Leader pays Pack off); optional second leader Silverback Brawler (gorilla troop; has Guardian, Sweep: becomes 3)"
+   ]
+  },
+  {
+   "map": 18,
+   "list": "my",
+   "skill": "Sturdy",
+   "key": "sturdy",
+   "now": "Ironback Gorilla",
+   "ok": "OK later: Map 21 Woodland Caribou",
+   "status": "later"
+  },
+  {
+   "map": 19,
+   "list": "md",
+   "skill": "Corrode",
+   "key": "corrode",
+   "now": "Caustic Scorpion",
+   "ok": "No",
+   "status": "need",
+   "number": "2→3 (range 1-4)",
+   "suggest": [
+    "Antlion Pit (antlion; has Trap: becomes 2)",
+    "Sand Widow (widow spider; has Poison, Trap: becomes 3)"
+   ]
+  },
+  {
+   "map": 19,
+   "list": "md",
+   "skill": "Dry",
+   "key": "dry",
+   "now": "Dune Jackal",
+   "ok": "OK later: Map 20 Dune Jackal Scout, Map 20 Dromedary, Map 20 Fennec Fox",
+   "status": "later"
+  },
+  {
+   "map": 21,
+   "list": "mt",
+   "skill": "Ambush",
+   "key": "ambush",
+   "now": "Timber Wolf Pack Leader",
+   "ok": "OK later: Map 22 Polar Bear. Plan: Ambush premieres here, 4 carriers by Map 26",
+   "status": "later"
+  },
+  {
+   "map": 21,
+   "list": "mt",
+   "skill": "Keen Sense",
+   "key": "keenSense",
+   "now": "Owl Sentinel",
+   "ok": "OK later: Map 22 Beluga",
+   "status": "later"
+  },
+  {
+   "map": 21,
+   "list": "mt",
+   "skill": "Offspring",
+   "key": "offspring",
+   "now": "Snowshoe Hare",
+   "ok": "OK later: Map 22 Polar Bear, Map 23 Lemming Swarm. Plan: moves to Map 23 (Lemming Swarm, Alpine Salamander 27)",
+   "status": "later"
+  },
+  {
+   "map": 21,
+   "list": "mt",
+   "skill": "Rend",
+   "key": "rend",
+   "now": "Mallard Halberdier",
+   "ok": "OK, Plan: Rend leaves Map 21 (Reach + Pierce 2 back); returns as ⬆️ Rend, Map 29, 2 carriers",
+   "status": "plan"
+  },
+  {
+   "map": 22,
+   "list": "m6",
+   "skill": "Harden",
+   "key": "harden",
+   "now": "Ringed Seal",
+   "ok": "OK, Plan: x2 tokens premiere Map 22, 4 carriers (Ringed Seal, Walrus Icebreaker, Arc Bat 23, Glacier Wolf Pack 28)",
+   "status": "plan"
+  },
+  {
+   "map": 22,
+   "list": "m6",
+   "skill": "Pulverise",
+   "key": "pulverise",
+   "now": "Walrus Icebreaker",
+   "ok": "OK, Plan: Walrus moves to Map 30; Kamchatka Bear 30 + Cave Bear 31 = 2",
+   "status": "plan"
+  },
+  {
+   "map": 23,
+   "list": "mi",
+   "skill": "⬆️ Delay (addWait)",
+   "key": "addWait",
+   "now": "Glacier Yak",
+   "ok": "No. Plan flags a gap: a second ⬆️ Delay carrier from Frostfen (Map 24, no list yet)",
+   "status": "need",
+   "number": "2→3 (Yak is at 2)",
+   "suggest": [
+    "Dormouse (dormouse; has Nocturnal: becomes 2)",
+    "Riptide Eel (eel; has Tide, Wave: becomes 3)"
+   ]
+  },
+  {
+   "map": 23,
+   "list": "mi",
+   "skill": "Enfeeble",
+   "key": "enfeeble",
+   "now": "Arc Bat",
+   "ok": "OK, Plan: rides free as a x2-tokens kind (Map 22 premiere)",
+   "status": "plan"
+  },
+  {
+   "map": 25,
+   "list": "m10",
+   "skill": "Anchor",
+   "key": "anchor",
+   "now": "Chamois Leaper",
+   "ok": "OK later: Map 27 Mountain Goat Climber, Map 27 Pearl Mussel Anchorer. Plan: Anchor moves to Map 27, 3 carriers",
+   "status": "later"
+  },
+  {
+   "map": 25,
+   "list": "m10",
+   "skill": "Backstab",
+   "key": "backstab",
+   "now": "Nightshade Moth",
+   "ok": "OK, Plan: introduced here, paid off in the Deep Jungle (Aye-aye, Spectral Tarsier, Inkcoat Jaguar): the owner's \"capitalising at a later chapter\"",
+   "status": "plan"
+  },
+  {
+   "map": 25,
+   "list": "m10",
+   "skill": "Bulwark",
+   "key": "bulwark",
+   "now": "Wild Yak",
+   "ok": "OK later: Map 26 Eyrie Warden",
+   "status": "later"
+  },
+  {
+   "map": 26,
+   "list": "mv",
+   "skill": "Mountain Climber",
+   "key": "mountainClimber",
+   "now": "Snow Leopard",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 27,
+   "list": "m21",
+   "skill": "🤝 Grant",
+   "key": "grant",
+   "now": "Bar-headed Goose Leader",
+   "ok": "No. Plan flags a gap: a second 🤝 carrier (Cape Buffalo Bulwark is Map 41)",
+   "status": "need",
+   "number": "no number (which skill it grants is your call)",
+   "suggest": [
+    "Alpine Marmot (marmot colony; has Guardian, Shield: becomes 3)",
+    "Pika Hoarder (pika; has Delivery, Foraging: becomes 3)"
+   ]
+  },
+  {
+   "map": 28,
+   "list": "m22",
+   "skill": "Fragile",
+   "key": "fragile",
+   "now": "Glacier Wolf Pack",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 28,
+   "list": "m22",
+   "skill": "Frenzy",
+   "key": "frenzy",
+   "now": "Ember Jackal",
+   "ok": "Signature. Plan: signature on one card (+ Ravenous Wolverine, Special)",
+   "status": "sig",
+   "number": "no number",
+   "suggest": [
+    "Grave-Grin Hyena (hyena; has Hunter, which the plan moves past Map 40, so it swaps 1 for 1)"
+   ]
+  },
+  {
+   "map": 28,
+   "list": "m22",
+   "skill": "Heat",
+   "key": "heat",
+   "now": "Cinder Stoker",
+   "ok": "OK later: Map 30 Lava Lizard",
+   "status": "later"
+  },
+  {
+   "map": 28,
+   "list": "m22",
+   "skill": "Hunter",
+   "key": "hunter",
+   "now": "Grave-Grin Hyena",
+   "ok": "OK, Plan: Hunter goes past Map 40; it leaves Map 28",
+   "status": "plan"
+  },
+  {
+   "map": 28,
+   "list": "m22",
+   "skill": "💀 Landslide",
+   "key": "landslide",
+   "now": "Scree Goat",
+   "ok": "OK, Plan: 💀 Landslide premieres here, 3 carriers (Scree Goat, Marine Iguana 32, Sulfur Cinder Moth 34)",
+   "status": "plan"
+  },
+  {
+   "map": 29,
+   "list": "m3",
+   "skill": "Armourer",
+   "key": "armourer",
+   "now": "Anvilwhisker Otter",
+   "ok": "OK, Plan: Armourer goes past Map 40 (Caddisfly Casemaker, Map 42); it leaves Map 29",
+   "status": "plan"
+  },
+  {
+   "map": 30,
+   "list": "m9",
+   "skill": "Immunity",
+   "key": "immunity",
+   "now": "Honey Badger Fury",
+   "ok": "Signature. Plan: signature on one card (+ Venomlord Serpent, Special)",
+   "status": "sig"
+  },
+  {
+   "map": 32,
+   "list": "m11",
+   "skill": "⬆️ Stun",
+   "key": "stun",
+   "now": "Ash Cloud Condor",
+   "ok": "OK, Plan: ⬆️ Stun premieres here, 2 carriers (Ash Cloud Condor, Gaur on the Volcano Lair side map)",
+   "status": "plan"
+  },
+  {
+   "map": 32,
+   "list": "mx",
+   "skill": "Gash",
+   "key": "gash",
+   "now": "Komodo Warlord",
+   "ok": "No. Plan: Gash becomes ⬆️ Bleed on Map 34 (Whip Spider, 1 carrier); Komodo Warlord may keep Gash on Map 32 \"only if wanted\"",
+   "status": "need",
+   "number": "2→3 as ⬆️ Bleed on Map 34",
+   "suggest": [
+    "Subterraneaner (mole; has Ambush, Stealth: becomes 3)",
+    "Glimmer Spider (spider; has Illuminate, Poison: becomes 3)"
+   ]
+  },
+  {
+   "map": 33,
+   "list": "m4",
+   "skill": "Purblind",
+   "key": "purblind",
+   "now": "Star-nosed Mole",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 35,
+   "list": "mlb",
+   "skill": "Heavy Metal",
+   "key": "heavyMetal",
+   "now": "Ore-Smelter Mole",
+   "ok": "OK, light flag (rides free, SKDIST2 / owner 11-30)",
+   "status": "light"
+  },
+  {
+   "map": 35,
+   "list": "mlb",
+   "skill": "Puncture",
+   "key": "puncture",
+   "now": "Badger Sapper",
+   "ok": "No. Plan: Badger Sapper + Beetle Battering-Ram (Map 41, too late)",
+   "status": "need",
+   "number": "1→2 (plan)",
+   "suggest": [
+    "Prospector Mole (mole; has Delivery: becomes 2)",
+    "Cape Buffalo (cape buffalo; has Exploit, Mighty: becomes 3)"
+   ]
+  }
+ ]
+}
