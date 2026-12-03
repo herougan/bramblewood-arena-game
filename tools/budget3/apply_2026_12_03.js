@@ -3,6 +3,7 @@
 // flavour kept): applies a BUDGET3 fix list to canonical/skill-costs.json (prices) and canonical/cards.json (card stats / level tables).
 //   node tools/budget3/apply_2026_12_03.js [fixes.json] [--dry]      default docs/balance/budget3/fixes-2026-12-03.json
 //   SHAPE1 (2026-12-03): node tools/budget3/apply_2026_12_03.js docs/balance/shape1/fixes[-rest]-2026-12-03.json (cards only; effects, levelSkills too)
+//   BUFF1 / LVLFILL1 (2026-12-03): docs/balance/buff1/fixes-2026-12-03.json, docs/balance/buff1/fill[-T]-2026-12-03.json (cards only)
 // Fix list: {prices: [{table: 'skills' | 'pairs', id, set: {field: value}, why}], cards: [{id, from: {...}, to: {...}, why}]}.
 //   A price entry keeps the fields it replaces in budget3Was and its reason in budget3 (a re-run that finds the price already set skips it).
 //   A card entry names only the fields it changes (attack, health, levelBonus, effects ...); it is written when the card still holds `from`,
@@ -51,7 +52,10 @@ function applyCards(list){
     if(!keys.every(k=> same(now(k), f.from[k] === undefined ? null : f.from[k]))){ out.conflict.push(f.id); return; }
     keys.forEach(k=>{ if(f.to[k] === null) delete c[k]; else c[k] = f.to[k]; });
     // SHAPE1 (2026-12-03): the reshape's fix lists (tools/budget3/fit_2026_12_03.js --shape) carry pkg SHAPE1 and get their own line
-    const stamp = f.pkg === 'SHAPE1' ? ' 2026-12-03 (SHAPE1 reshape, owner 08:25: "Increase our attack-health ratio for all current cards and rebalance again"; skills not left at 1): '
+    // BUFF1 / LVLFILL1 (2026-12-03): tools/budget3/fit_2026_12_03.js --buff / --fill
+    const stamp = f.pkg === 'BUFF1' ? ' 2026-12-03 (BUFF1, owner 15:18: "buff up those weak cards ... Pierce is log budget - like 3, 5, 6"; skill numbers in their range): '
+      : f.pkg === 'LVLFILL1' ? ' 2026-12-03 (LVLFILL1, owner 15:18: "Ill define lvl 1 and 10 when designing, you fill the gaps"): '
+      : f.pkg === 'SHAPE1' ? ' 2026-12-03 (SHAPE1 reshape, owner 08:25: "Increase our attack-health ratio for all current cards and rebalance again"; skills not left at 1): '
       : f.pkg === 'BUDGET3b' ? ' 2026-12-03 (BUDGET3b re-fit, owner 07:41 on BUDGET3-1: "Decision for 11 cards: a."): ' : ' 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 "Budget pass now"): ';
     c.creatorNote = ((c.creatorNote || '').trim() + stamp + f.note).trim();
     out.set.push(f.id); });

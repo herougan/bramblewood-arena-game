@@ -56,8 +56,11 @@ C.SHOOTERS.forEach(s=>{
   const sug = Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id); // 2026-11-13 TESTFIX3: or an owner Yes pick of LIST1 awaiting placement
   if(!placed) ok((!roadListed.has(s.id) || sug) && !inExtras(s.id), `1 ${s.id} is on no map list (the endless dungeons' / tower's mixed lists aside, or an 11-11 suggestion) and in no pack's extras`);
   if(!placed) ok(sug ? c.awaitingSource && !c.source : L.budgetHold(s.id) === 'unplaced', `1 ${s.id} is out of play (unplaced), or a suggestion awaiting its source`);
-  const b = TB.budget(Object.assign({}, c, {obtainMap: s.map[2]}), {level: 1});
-  ok(b.ok, `1 ${s.id} fits the budget at its suggested map (Map ${s.map[2]}: 2A+H+S ${b.x1} / N ${b.N})`);
+  // 2026-12-03 (BUFF1): a card placed later than its suggested map (Archerfish on Map 27) is budgeted at the map it is placed on
+  // (canonical/card-obtain-maps.json), where BUFF1 lifted it toward 92% of N
+  const om = JSON.parse(rd('canonical/card-obtain-maps.json')).maps[s.id], bm = placed && om != null && om > s.map[2] ? om : s.map[2];
+  const b = TB.budget(Object.assign({}, c, {obtainMap: bm}), {level: 1});
+  ok(b.ok, `1 ${s.id} fits the budget at its suggested map, or the later map it is placed on (Map ${bm}: 2A+H+S ${b.x1} / N ${b.N})`);
   ok(Object.keys(fx).filter(k=> k !== 'triggers').length + (fx.triggers || []).length <= 2, `1 ${s.id}: two skills at most`);
   if(s.new){ if(!placed) ok(c.awaitingSource && c.unattainable && /CONTENT18/.test(c.creatorNote || ''), `1 ${s.id} is new: awaitingSource, unattainable, a CONTENT18 note`);
     ok(c.name.split(/[\s-]+/).length <= 2 && !/[A-Z][a-z]+ean\b/.test(c.name), `1 ${s.id}: a simple common name (${c.name})`); }
