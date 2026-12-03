@@ -171,8 +171,9 @@ async function browser(){
     // ===== #7 the enemy level on the preview, #14 ✏️ / art review, #28 the kind chip, #26 Create card, #5 Tutorial II
     for(const w of [1366, 390]){
       const [ctx, pg] = await open(w, true);
+      // 2026-12-04 (TESTFIX26): ROAD50 phase 2b (12-03) gave most road fights their own Enemy level; "a blank goes back to the curve" needs a fight on the curve, so one without it
       const pick = await pg.evaluate(`(()=>{ // a fight whose road level is over a deck card's own level
-        for(const mp of mainConquestMaps()){ for(const nd of mp.nodes){ if(!nd.deck || baseKind(nd.kind||'') === 'tutorial' || nd.cardLevels && Object.keys(nd.cardLevels).length) continue; const L = roadEnemyLevel(nd); if(L < 3) continue;
+        for(const mp of mainConquestMaps()){ for(const nd of mp.nodes){ if(!nd.deck || baseKind(nd.kind||'') === 'tutorial' || nd.cardLevels && Object.keys(nd.cardLevels).length || nd.enemyLevel != null) continue; const L = roadEnemyLevel(nd); if(L < 3) continue;
           const id = Object.keys(nd.deck).find(id=> CARD_DEFS_BASELINE[id] && CARD_DEFS_BASELINE[id].attack > 0 && cardBaseLevel(CARD_DEFS_BASELINE[id]) < L && !CARD_DEFS_BASELINE[id].levelStats);
           if(id) return {map: mp.id, key: nd.key, id, L, kind: nd.kind}; } } return null; })()`);
       ok(!!pick, `B#7@${w} found a fight with a road level over its card's level (${JSON.stringify(pick)})`);

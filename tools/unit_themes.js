@@ -419,13 +419,15 @@ function fitBody(base, tier, rarity){
 // split in the base's own shape (its Attack share of 2A+H), and A·H stays under FIT of N2. A base with 0 Attack (a wall) keeps 0.
 // A dangerous version should not come out smaller than its base: when N at the tier's Lumber is too small for that, it pays up to 3
 // more Lumber; if even that is not enough (an over-budget base), it is kept and flagged belowBase for the owner.
+// 2026-12-04 (TESTFIX26): the stat term is the budget's own (BUDGET2, 2026-10-31: 3A + H, attackWeight), not 2A+H: with 2 a body read over FIT of N
+const AW = +require('../bramblewood-budget.js').DEFAULTS.attackWeight || 2;
 function bodyFromN(base, tier, rarity){
-  const share = base.attack > 0 ? (2 * base.attack) / Math.max(1, 2 * base.attack + base.health) : 0; // the base's Attack share of 2A+H
+  const share = base.attack > 0 ? (AW * base.attack) / Math.max(1, AW * base.attack + base.health) : 0; // the base's Attack share of AW·A+H
   let out = null;
   for(let extra = 0; extra <= 3; extra++){
     const d = {cost: base.cost + tier.lumber + extra, wait: base.wait + tier.wait, attack: 0, health: 0, rarity, effects: {}, source: {kind: 'map'}};
     const b0 = SCT.budget(d), T1 = b0.N * FIT, T2 = b0.N2 * FIT;
-    let A = base.attack > 0 ? Math.max(1, Math.floor(T1 * share / 2)) : 0, H = Math.max(1, Math.floor(T1 - 2 * A));
+    let A = base.attack > 0 ? Math.max(1, Math.floor(T1 * share / AW)) : 0, H = Math.max(1, Math.floor(T1 - AW * A));
     for(let k = 0; k < 500 && A * H > T2; k++){ if(A > 1 && 2 * A > H) A--; else if(H > 1) H--; else break; } // the product limit: trim the bigger side
     d.attack = A; d.health = H; const b = SCT.budget(d);
     out = {body: {cost: d.cost, wait: d.wait, attack: A, health: H, dmg: base.dmg, resist: base.resist.slice()}, N: b.N, N2: b.N2, x1: b.x1, x2: b.x2, ok: b.ok, extraLumber: extra,
@@ -452,6 +454,7 @@ Object.keys(groups).sort().forEach(k=>{
     const m = targetMap(biome, base.firstMap, tier.stages); if(!m) return;
     const id = tier.id + '-' + base.id; if(byId[id] || ROW[id]) return;
     const cap = G.roadRarityCap(m.no, 'skirmish'), rStep = Math.min(rarStep(base.rarity) + tier.rarity, rarStep(cap)), rarity = RSTEPS[rStep];
+    if(rStep < rarStep(base.rarity)) return; // 2026-12-04 (TESTFIX26): the later map's cap is under the base's rarity (Bog Revenant, a Rare, on Map 8): no stepped-up variant fits there
     const f = bodyFromN(base.body, tier, rarity), old = fitBody(base.body, tier, rarity); // 2026-10-19 (package UT): the body from N; the old multiplier draft beside it
     const mb = MAP_BIOME[m.id], bios = base.biomes.slice(); if(mb && !bios.includes(mb)) bios.push(mb);
     const nameP = NAME_PROPOSALS[id] || ((m.name || '').replace(/^The /, '').split(/\s+/)[0] + ' ' + base.name);

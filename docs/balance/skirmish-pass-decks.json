@@ -489,11 +489,6 @@
      "n": 4
     },
     {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
-     "n": 4
-    },
-    {
      "id": "millipede-hauler",
      "name": "Millipede Hauler",
      "n": 4
@@ -502,10 +497,16 @@
      "id": "otter-centurion",
      "name": "Otter Centurion",
      "n": 4
+    },
+    {
+     "id": "leafy-sea-dragon",
+     "name": "Kelpmask Sea Dragon",
+     "n": 4
     }
    ],
    "level": 3,
-   "generated": "2026-11-30"
+   "generated": "2026-11-30",
+   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
   },
   "16": {
    "pool": 85,
@@ -522,11 +523,6 @@
      "n": 4
     },
     {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
-     "n": 4
-    },
-    {
      "id": "millipede-hauler",
      "name": "Millipede Hauler",
      "n": 4
@@ -535,10 +531,16 @@
      "id": "otter-centurion",
      "name": "Otter Centurion",
      "n": 4
+    },
+    {
+     "id": "leafy-sea-dragon",
+     "name": "Kelpmask Sea Dragon",
+     "n": 4
     }
    ],
    "level": 3.18,
-   "generated": "2026-11-30"
+   "generated": "2026-11-30",
+   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
   },
   "17": {
    "pool": 86,
@@ -555,11 +557,6 @@
      "n": 4
     },
     {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
-     "n": 4
-    },
-    {
      "id": "millipede-hauler",
      "name": "Millipede Hauler",
      "n": 4
@@ -568,10 +565,16 @@
      "id": "otter-centurion",
      "name": "Otter Centurion",
      "n": 4
+    },
+    {
+     "id": "leafy-sea-dragon",
+     "name": "Kelpmask Sea Dragon",
+     "n": 4
     }
    ],
    "level": 3.36,
-   "generated": "2026-11-30"
+   "generated": "2026-11-30",
+   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
   },
   "18": {
    "pool": 89,
@@ -580,11 +583,6 @@
     {
      "id": "ent",
      "name": "Barn Owl",
-     "n": 4
-    },
-    {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
      "n": 4
     },
     {
@@ -601,10 +599,16 @@
      "id": "rock-pool-starfish",
      "name": "Rock Pool Starfish",
      "n": 4
+    },
+    {
+     "id": "leafy-sea-dragon",
+     "name": "Kelpmask Sea Dragon",
+     "n": 4
     }
    ],
    "level": 3.54,
-   "generated": "2026-11-30"
+   "generated": "2026-11-30",
+   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
   },
   "19": {
    "pool": 92,
@@ -773,18 +777,19 @@
      "n": 4
     },
     {
-     "id": "tide-spirit",
-     "name": "Tide Seahorse",
-     "n": 4
-    },
-    {
      "id": "tunnel-ant",
      "name": "Tunnel Ant",
      "n": 1
+    },
+    {
+     "id": "leafy-sea-dragon",
+     "name": "Kelpmask Sea Dragon",
+     "n": 4
     }
    ],
    "level": 4.44,
-   "generated": "2026-11-30"
+   "generated": "2026-11-30",
+   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
   },
   "24": {
    "pool": 117,

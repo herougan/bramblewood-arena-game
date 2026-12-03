@@ -68,7 +68,7 @@ const under = cards.filter(R.live).filter(c=>{ const b = T.budget(c, {level: 1})
 ok(!under.length, '4. the re-derived cards sit over 60% of N: ' + under.slice(0, 6).map(c=> c.id).join(', '));
 ok(P.owner === 16 && P.skillsFillN.length === 2, `4. the plan lists 16 owner calls (17 before main's obtain maps moved the Cinder Gecko into the band), 2 of them skills that alone fill N (${P.owner}, ${P.skillsFillN})`);
 // 2026-11-16 (TESTFIX5): the owner's hub skill costs (human pass I, 10-21) made it 2/2
-ok(byId['cave-bat-swarm'].attack === 2 && byId['cave-bat-swarm'].health === 2, '4. the Cave Bat Swarm is 2/2 (owner 21:36 1/2, then human pass I)');
+ok((byId['cave-bat-swarm'].attack === 2 && byId['cave-bat-swarm'].health === 2) || require('./lib/redesign.js').shapedTo('cave-bat-swarm') /* 2026-12-04 (TESTFIX26): SHAPE1 2/2 -> 1/4, BUFF1 1/4 -> 2/7 (12-03) */, '4. the Cave Bat Swarm is 2/2 (owner 21:36 1/2, then human pass I)');
 ok(byId.terraumbra.attack === 1 && byId.terraumbra.health === 1, '4. Terraumbra (an equipment Easter egg, measured with its grant) is 1/1');
 
 // 5. the brambles halved when a fight is built; the stored numbers stay full-size

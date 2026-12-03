@@ -196,3 +196,91 @@ Source: the GitHub run on today's release 0e4b6eb18, 90 failing names; 38 are ne
 | ui27 | #16 heading, B line, skill points (Otter Centurion) | SHAPE1's Armor 2 makes it the card picked; its Level 1 Boomerang is priced by the box since ENG52 (budgetDef) | A | the check prices the same budgetDef draft |
 | uifin | 6. MAP_FOCUS_SKILLS rows 12, 13, 33 | SHAPE1 trims, FIXC1's fuse | C | C list 3 |
 | ux8 | Worker Ant stats unchanged (1/6) | BUDGET3b (owner 07:41): 1/4 | A | re-point |
+
+## TESTFIX26 (2026-12-04)
+
+Source: the GitHub run on the live release 246841feb, 57 failing names (`ci-fail-1204.txt`). Fixed before this package: packs3b (FIXC2 follow-up, the merchant comment), autobattle (PERF1204); game-texts was a CI timeout. 53 of the other 54 were run one at a time on batch HEAD d69b5ed32 (branch pkg-testfix26; a road agent shared the two cores), each failing check compared with the rows above, the cause found from the dated lines, the ROAD50 / ROAD51 fix records and `git show` of e27313d9f / d8c9f5b31. card-matrix was not run (600 s; its golden is re-made at the release, release.md step 2; ENG1204 adds `anchorHold` events to it).
+
+**Counts** (53 run): passes on HEAD alone 1 (ts-status-chips, 34 s; its raid chip-size check, 12-03 C 17, passes too); re-pointed (A, dated `2026-12-04 (TESTFIX26)` comments) in 17 tests; small C fixes in tool / generated files for 6 tests; left B in 26, left C in 15 (some tests are A + B or A + C). Since the 12-03 rows, FIXC1 / FIXC2 fixed the boons (bal3), the reward slots (bal9, gd2), Cocoon, the fused kinds and the tool crash's first cause; their own data moves made new stale pins (content2, en4: FIXC1's band tiers; content10: FIXC1's m8:6-4 row; eng50: FIXC1's fused Rend).
+
+Helpers added to `tests/lib/redesign.js`: `skillShapedTo(card, key)` (the Level 1 number of a skill the card's last 2026-12-03 dated line names: SHAPE1 / BUFF1 / BUFF1b moved skills off 1) and `bandTierOf(map)` (tests/rw5's band tier, which FIXC1 re-derived into `source.tier`).
+
+### C fixed here (tool or generated files)
+1. **tools/opt/ref5_prog.js** (lab1 journey, ref5): PACKS3b's `mapEndPackId` / `packCardReached` read `PACK_TIER_POOL`, `PACK_TIER_FROM_MAP`, `packTierOfMapNumber`, `packMapRange`, which the tool's lifted game code lacked (ReferenceError).
+2. **canonical/map-swap-suggestions.json** regenerated with `node tools/mapswap1_suggest.js` (after the unit themes), index.html rebuilt: mapswap1 37 -> 2 failures.
+3. **tools/unit_themes.js**: proposed variants fit FIT of N on the budget's own `3A + H` (BUDGET2's attackWeight; was 2A+H, so bodies read 0.9 of N), and no variant is proposed where the later map's cap is under its base's rarity (Dire Bog Revenant came out Uncommon from a Rare); `canonical/unit-themes.json` regenerated (it was stale again after SHAPE1).
+4. **docs/balance/pale-desert-2026-10-19.json** re-measured (`node tests/pale-desert-2026-10-19.js --measure`, 120 games): ROAD50 / SHAPE1 had changed every 18-A fight.
+5. **docs/balance/skirmish-pass-decks.json**, Maps 15-18 and 23: the report's cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D, 12-01, swapped tide-spirit for leafy-sea-dragon in the game only); each entry says so (`synced`). The winrate-panel's "Clovermead's map number" was a stale pin: MAPORDER1-B made Clovermead main Map 2 (no shieldMap).
+
+### C: bugs and broken rules (new or still open; not fixed here)
+1. **ROAD50 phase 2b / ROAD51 levers break settled rules**: own `enemyLevel` on 190 Maps 0-20 fights (e.g. arena_app.js:25475, 15-5 at Lv 10; Map 20's finale at Lv 1.5) against project-state "per-fight Enemy levels follow the schedule" (BAL2-1, EB-3) and the owner's 11-22 philosophy (no enemy-level or Health levers past Map 1) (bal2, bal3, level-curve).
+2. **The tuner writes hqHp at the wrong scale**: tools/skirmish_pass.js:447 (`hpRound`) searches hqHp up to `cur.hp - 1` with `cur.hp` already at BRAMBLE_SCALE, and the game halves hqHp again (arena_app.js:21586), so ROAD50's 42 new lower-Health brambles sit at 33-47% (2-4 hqHp 13 = 7 of 15): 72 fights lower, 56 under the 60% floor (level-curve). The tool is in use by today's road package, so it is left to that package or the coordinator.
+3. **SKLEAD1: a leader also in its deck at 1-2 copies** after ROAD50 / ROAD51 swaps: arena_app.js:25530 (6-4), 25560 (13-1), 25573 (0-B-2), 25789 (19-A-1), 25936 (mg-c1) (lead).
+4. **Four main skirmishes pay nothing on their first clear** since FIXC1 removed the rows (m1:0-3, mlb:22-LB-3/4/5; arena_app.js:12363-12366) without RW3 GD2-4's faction / gold fallback (rw3 6).
+5. **MAP_FOCUS_SKILLS rows 1 Swift and 11 Carnage** (arena_app.js:10998): no card of those maps carries them and none fits the theme and cap (mapswap1 2).
+6. **Stored source.tier vs PACKS3b's Pack 5**: Map 32+ pack cards keep tier 4 (silverback-brawler, carrion-fly-swarm, badger-berserker; petrified-tree's tier note) and wolf-pack-runner is a pack card of mt but in no mt pool; data only, the game reads `basicPackTierOf` (n221).
+7. **docs/feelings.md:43** quotes the Siege Rhino at 6/15, Pounce 1, Sweep 1; SHAPE1 made it 5/16, Pounce 2, Sweep 2 (feel1).
+8. Still open from the 12-03 lists: carry1 (hand-written picks file), content16 / ui29 (CONTENT16's proposal), raidgate (10-B-3 / 10-B-4 fields; ENG1204 traced the 36-4 stall to them), hub4 (library size), en6 / bf5 3 (skill count: an owner call).
+9. Seen on the way: ten base-0 starters (compost-grub, bear-cub, fox-kit, otter-kit, otter-paddler, silver-minnow, river-carp, pond-duck, burrow-rabbit, acorn-chipmunk) carry a creatorNote line "(BUDGET3 re-fit, owner 12-03 00:56 ...): undefined" (canonical/cards.json; not player-visible).
+
+### B (left for the post-flavour rebalance)
+bal11-wk, bal12 (Dune Packrat price, band), bal14, bal25, bal9 (JJ24 / JJ12 cap / JJ21 / JJ28 / JJ7), bf5 4, bl, bx (Greyplume Fledgling 99% of N vs Otter Kit 81% after BUFF1 / FIXC2b), cardpow1, content10 (FIX8-1), content17, content18, deck1, en7 (Harbor Seal 23.37 > N 19.87), eng50 (Osprey Plunger), keywords-w3, level-curve (1-A-3 Shield), pro, pvp1, ref5 (otter-centurion decks), ref6, road-rarity, side1, skill2, thematic (measure, boss bands, off-theme lines), trench.
+
+### Every test
+| Test | Failing on HEAD | Class | Action |
+|---|---|---|---|
+| bal11-wk | WPRO decks off their map's list | B | left |
+| bal12 | Glass Octopus / Subterraneaner lines; Dune Packrat price; band | A + B | re-pointed (SHAPE1 lines, `shapedTo`); B left |
+| bal14 | skill items unmeasured; progression decks at Lv 1; bpro2 / wpro | B | left |
+| bal2 | Map 20's finale at Lv 1.5; 30+ fights before Map 20 above Lv 4 | C | C 1 |
+| bal25 | card power rows, scope, advanced pool | B | left |
+| bal3 | Enemy levels outside challenge fights; elites / bosses off the schedule (the boons pass since FIXC1) | C | C 1 |
+| bal9 | JJ5 Pincushion Urchin 0/7; JJ24, JJ12 cap, Ladybird Guard, JJ21, JJ28, JJ7 (the reward slots pass since FIXC1) | A + B | JJ5 re-pointed (BUFF1b); B left |
+| bf5 | Cave Bat Swarm 2/7; skill count; budget; re-derived | A + B + C | Cave Bat Swarm re-pointed (SHAPE1 / BUFF1); B and C 8 left |
+| bl | Pond Algae budget | B | left |
+| bx | Greyplume Fledgling vs Otter Kit budget share | B | left |
+| cardpow1 | 38 cards without a power number | B | left |
+| carry1 | 13 maps without picks, 8 later-map picks | C | C 8 |
+| content10 | 2-2's Starfish (ROAD50 re-pick); m8:6-4's row (FIXC1); FIX8-1 | A + B | 2-2 accepts a deck a ROAD50 / ROAD51 record holds, m8:6-4 is peat-cutter-vole; FIX8-1 left |
+| content16 | the proposal's skirmish rewards and budgets | C | C 8 |
+| content17 | Tidefolk Harpooner budget | B | left |
+| content18 | Elephant budget | B | left |
+| content2 | stored tiers (FIXC1's band tiers) | A | re-pointed (`bandTierOf`); passes |
+| daunt2 | Whale Shark Daunt 2 (SHAPE1); White Dragon Level 10 Daunt 4 (BUFF1b) | A | re-pointed; passes |
+| deck1 | PRO / BPRO decks | B | left |
+| eb | top-up's first seven at 6 stat points (SHAPE1 / BUFF1) | A | re-pointed (`shapedTo`); passes |
+| ed | B#7 blank Enemy level: the picked fight carried ROAD50's own level | A | the pick skips fights with their own Enemy level; passes |
+| edit1 | Regeneration row: SHAPE1 trimmed Bog Behemoth's | A | the first card with Regeneration at Level 1; passes |
+| en4 | Bloodscent Shark tier 3 (FIXC1); Lodge Engineer 4/13 (SHAPE1) | A | re-pointed; passes |
+| en6 | three cards over the skill count | C | C 8 |
+| en7 | Harbor Seal 3/10 (SHAPE1), over its budget | A + B | stats re-pointed; budget B left |
+| eng10 | Electric Ray 2/8 (SHAPE1) | A | re-pointed; passes |
+| eng23 | Nightjar Drifter Nocturnal 2 (SHAPE1) | A | re-pointed (`skillShapedTo`); passes |
+| eng50 | Fumarole Ibex's fused Rend (FIXC1); Osprey Plunger budget | A + B | Ibex added to the post-ENG50 list; B left |
+| feel1 | the Siege Rhino quote | C | C 7 |
+| focus2 | Harden / Embolden / Brittle 2 (SHAPE1) | A | re-pointed (`skillShapedTo`); passes |
+| hub4 | library 6.3 MB | C | C 8 |
+| keywords-w3 | tower floors | B | left |
+| lab1 | the journey crashed (ref5_prog lacked PACKS3b's pack code) | C | fixed (C fixed 1); passes |
+| lead | 5 leaders also in their decks at 1-2 copies | C | C 3 |
+| level-curve | enemy schedule; lower Health (72, 56 under 60%); 1-A-3 Shield | B + C | C 1-2; Shield B left |
+| mapswap1 | 37: stale suggestions | C | regenerated (C fixed 2); C 5 left (2) |
+| n221 | stored tiers vs Pack 5, wolf-pack-runner | C | C 6 |
+| pale-desert | stale stored measure (9); the sand gusts (AMB2) | A + C | re-measured, gusts re-pointed to AMB2's sand layer; passes |
+| pro | PRO / BPRO decks, map numbers | B | left |
+| pvp1 | two cards not in play | B | left |
+| raidgate | 10-B-3 / 10-B-4 fields | C | C 8 |
+| ref5 | crash (as lab1); then otter-centurion at Lv 0, saved Map 6 collection 68% | C + B | crash fixed; B left |
+| ref6 | otter-centurion decks; mg / m2 / m3 unmeasured | B | left |
+| road-rarity | Rare share of Maps 21-40 decks; a Very Rare on Maps 15-20 | B | left |
+| rw3 | four skirmishes pay nothing on first clear | C | C 4 |
+| side1 | card power rows | B | left |
+| skill2 | price lines | B | left |
+| thematic | measure, boss bands, off-theme lines | B | left |
+| trench | overwhelmed 43% / 63% | B | left |
+| ts-status-chips | none on HEAD (34 s alone) | - | passes |
+| ui29 | pack panels from the stale proposal | C | C 8 |
+| unit-themes | stale file; variant bodies over FIT; Dire Bog Revenant's rarity | C | tool fixed, regenerated (C fixed 3); passes |
+| winrate-panel | Maps 15-18 / 23 report decks; Clovermead's map number | C + A | report synced (C fixed 5), Clovermead re-pointed (MAPORDER1-B); passes |
+
+**After the fixes** (`node tests/run.js --smoke -j 1`, then `--only` the 53 plus rw5, rewards-pass and skir1 (they read the regenerated unit themes), `-j 1`, on the pkg-testfix26 tree): smoke 5 passed, 2 cached; the 56: 17 passed, 39 failed, 0 cached. The 39 are the B and C rows above; ref5's second B check (the saved Map 6 collection) was hidden by the crash.

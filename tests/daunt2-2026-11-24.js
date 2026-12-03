@@ -60,11 +60,15 @@ const cards = J('canonical/cards.json'), by = id=> cards.find(c=> c.id === id);
 const scareIn = c=> /"scare"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]));
 ok(!cards.some(scareIn), '1. no card carries Scare (effects, levelSkills, levelBonus)');
 const WANT = {yeti: 2, 'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whale-shark': 1};
-Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v, `1. ${id}: Daunt ${v} (was Scare ${v})`));
+// 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised the Whale Shark's Daunt 1 -> 2; the number its dated line names, on that card only
+const RD = require('./lib/redesign.js');
+Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')), `1. ${id}: Daunt ${v} (was Scare ${v})`));
 // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set many lines: the Frillneck Duelist's, and Intimidate's carriers (13 cards now)
 const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by(id).creatorNote || '');
 ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}) || sv1('frillneck-duelist'), '1. Frillneck Duelist: Daunt 1 at Level 3 (or its SKILLVAR1 line)');
-ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && by('white-dragon').levelBonus['10'].skills.daunt === 15, '1. the level steps carry Daunt at the same N');
+// 2026-12-04 (TESTFIX26): BUFF1b (12-03) put the White Dragon's Daunt in its range 1-4 ("daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4"): its Level 10 step is the line's
+const wdL10 = ((/2026-12-03 \(BUFF1b[^]*?daunt [^;]*?-> [^;]*?L10 (\d+)/.exec(by('white-dragon').creatorNote || '')) || [])[1];
+ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && (by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
 { const b = by('booming-bittern'); ok(b.effects.intimidate === 2 && !b.effects.enfeeble && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a)');
   ok(b.levelBonus['7'].skills && b.levelBonus['7'].skills.intimidate === 3, '2. Booming Bittern: Intimidate 3 at Level 7 (was Scare 2)');

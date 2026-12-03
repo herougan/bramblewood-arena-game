@@ -65,7 +65,7 @@ const tx = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT, app = rd('aren
   // 2026-10-31 (package BUDGET2): both re-fit again under 3A + H (their creatorNote carries the line; docs/balance/budget2-refit-2026-10-31.json)
   const b2 = id=> /BUDGET2 re-fit/.test(cid[id].creatorNote || '');
   ok((cid['peak-condor'].health === 7 || b2('peak-condor')) && ((cid['riptide-eel'].attack === 9 && cid['riptide-eel'].health === 6) || b2('riptide-eel')), 'ENG9-4 the Reload cards re-fit up: Peak Condor 4/7, Riptide Eel 9/6 (or BUDGET2\'s 3A + H re-fit)');
-  ok(rc ? cid['electric-ray'].attack === 3 && cid['electric-ray'].health === 8 : (cid['electric-ray'].attack === 4 && cid['electric-ray'].health === 9), 'ENG9-4 the Electric Ray back to 4/9 (3/8 since RECOST1)'); }
+  ok((rc ? cid['electric-ray'].attack === 3 && cid['electric-ray'].health === 8 : (cid['electric-ray'].attack === 4 && cid['electric-ray'].health === 9)) || require('./lib/redesign.js').shapedTo('electric-ray') /* 2026-12-04 (TESTFIX26): SHAPE1 (12-03) 3/8 -> 2/8 */, 'ENG9-4 the Electric Ray back to 4/9 (3/8 since RECOST1)'); }
 
 // ---- ENG9-5 Flora and Mushroom --------------------------------------------------------------------------------------------------------
 { const TX = require(path.join(ROOT, 'bramblewood-taxonomy.js'));

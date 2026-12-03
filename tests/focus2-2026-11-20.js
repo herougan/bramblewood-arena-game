@@ -102,7 +102,8 @@ const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: ['meerkat-sentry'], 
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), BB = require('../bramblewood-budget.js');
   const pct = d=> Math.max(...[1, SC.levelOf(d)].map(L=> { const b = T.budget(d, {level: L}); return Math.max(b.x1 / b.N, b.x2 / b.N2); })) * 100;
   Object.entries(CARRIERS).forEach(([k, ids])=> ids.forEach(id=>{ const d = by[id];
-    ok(d && d.effects && d.effects[k] === 1, `6. ${id} carries ${k} 1`);
+    // 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised these to 2; the number the card's dated line names
+    ok(d && d.effects && (d.effects[k] === 1 || (d.effects[k] > 1 && d.effects[k] === require('./lib/redesign.js').skillShapedTo(d, k))), `6. ${id} carries ${k} 1`);
     if(!d) return; const p = pct(d), b = T.budget(d, {level: 1});
     ok(p <= 100 + 1e-9 && !b.missing.length, `6. ${id} at or under its budget (${p.toFixed(1)}%)`);
     ok(BB.skillCountOf(d.effects) <= 2, `6. ${id}: two skills at most`); }));
