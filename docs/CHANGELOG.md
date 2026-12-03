@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-03 Package PACKS3c (Dune Jackal and Ember Centipede at 2/5)
+- Dune Jackal and Ember Centipede are 2/5 (1 : 2.5), not the 1/6 PACKS3b fitted; level tables re-fit in band (Dune Jackal Level 10 3/8, Ember Centipede 2/6: its Level 10 Attack step became Health). `docs/balance/budget3/fixes-PACKS3c-2026-12-03.json`.
 ## 2026-12-03 Package PACKS3b (Packs 4 and 5 pay out, Pack 5 complete, the Glass Dunes Sandstorm back)
 - Map clears on Maps 21-31 pay Pack 4 and from Map 32 Pack 5; drops there deal from that pack. New shop packs: the Rimefire Coffer (155, Frost Peddler, Map 21) and the Gloomroot Trunk (195, Mossback Trader, Map 32); texts in 12 packs. Pack 5 has 63 cards (5 stale flags cleared, 10 Deep Jungle cards placed; Chained Binturong is a Devil, Map 66 on, so it waits). Dune Jackal gains Dry, so the Sandstorm is back on the Glass Dunes (boss: Quicksand 3). Budget maps follow (PACK_TIER_FROM_MAP 4:21, 5:32), and 19 cards were fitted to them (`docs/balance/budget3/fixes-PACKS3b-2026-12-03.json`). Test: `tests/packs3b-2026-12-03.js`.
 ## 2026-12-03 Package HUBFX1 (hub Effects Lab: Skills on Maps 0-40)

@@ -1,0 +1,78 @@
+{
+ "_about": "2026-12-03 (package PACKS3c, coordinator after PACKS3b): Dune Jackal and Ember Centipede at 2/5 (1 : 2.5), not 1/6; their level tables re-fit in band. Applied with tools/budget3/apply_2026_12_03.js.",
+ "prices": [],
+ "cards": [
+  {
+   "id": "dune-jackal",
+   "status": "band",
+   "from": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "note": "band L1 80% L3 80% L10 84% -> band L1 93% L3 92% L10 98%; 1/6 -> 2/5, Level 10 2/8 -> 3/8 (PACKS3c, coordinator 12-03: the owner's 1 : 2.5-4 Attack : Health shape; skills and their levels kept)",
+   "why": "PACKS3c: 2/5 instead of BUDGET3 --ratio's 1/6 (the 1.5x ratio guard is a tool guard, not an owner rule); level table re-fit in band",
+   "pkg": "PACKS3c"
+  },
+  {
+   "id": "ember-centipede",
+   "status": "band",
+   "from": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "poison": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "poison": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "band L1 73% L3 68% L10 88% -> band L1 85% L3 79% L10 88%; 1/6 -> 2/5, Level 10 2/6 -> 2/6 (PACKS3c, coordinator 12-03: the owner's 1 : 2.5-4 Attack : Health shape; skills and their levels kept)",
+   "why": "PACKS3c: 2/5 instead of BUDGET3 --ratio's 1/6 (the 1.5x ratio guard is a tool guard, not an owner rule); level table re-fit in band",
+   "pkg": "PACKS3c"
+  }
+ ]
+}
