@@ -2247,3 +2247,26 @@ Rules: `bramblewood-engine.js` (the `prepare` action, `coinFirst` / `arriveWithC
 | ⬆️ Prepare (`statusFx` prepare) | ✅ | a Prepare unit arrives and a waiting ally loses Wait | `⏳ -N` float on the ally, the Wait ring ticks down (`updateCardWaitDisplay`, waitTick's tone); a log line | as the float |
 | The coin 🪙 (`.coin-token`) | ✅ | on the bramble of the side that strikes first this round (odd rounds the enemy, even rounds you) | one small coin at the tile's corner; its tooltip says its skills go first on ties | static |
 | Huge (`.is-huge-l` / `.is-huge-r`, `.huge-tail`) | ✅ | a Huge unit on an open board | the card shifts half a slot over its tail cell (CSS `left`: GSAP owns transform and translate on cards; the shift holds while it dies), the tail cell an empty spacer with no "+" | static |
+
+## 2026-12-03 additions (package VFX6): a look for 26 more skills on Maps 0-40
+Owner 12-03 15:18 ("view every single unique animation for skills used so far from map 0-40"). Code: `bramblewood-fx-v.js` section 12 (`FX.V`, `vfx6Event`), Lab `manifest/vfx6.js` (key V6, Low variant each), map table `tools/hub/skill_anims.json`. Each under 520 ms, at most ~12 nodes, transform / opacity only; Effects Low smaller, reduced motion and None still.
+| Skill | Look | Trigger |
+|---|---|---|
+| Slow / Prepare | a clock over the unit: hand drags + a z / spins back + -1 (clockDrag, clockRewind) | hit by a Slow unit (once a round) / statusFx prepare |
+| Draw | a card back flicks from the deck into the hand (cardFlick) | a draw right after a trigger's drawCard (the round-start draw stays quiet) |
+| Immunity | blue ring, shield, the status bounces off in dots (shimmerBounce) | statusFx eng36Resist {immune} |
+| Detonate | flash, flames, bits (blastBoom) | statusFx detonate |
+| Parasite | a grub burrows in, dust, green throb (burrowScratch) | parasiteAttach |
+| Crack | a crack, the Shield splits in two (armourSplit) | shieldSoak {crack} |
+| Harden / Embolden | ring glow + a shield / a blade (hardenClang, emboldenRise) | statusFx harden / embolden |
+| Pack Howl | sound-wave rings, a wolf's head (howlRing) | triggerFired onAllyPlayed |
+| Damage | flash and spark at the impact (sparkZap) | the hit after a triggerFired damage |
+| Anchor | chain links drop and clank (chainClank) | play of an Anchor unit |
+| Exile Self | wisps spiral, a ring closes (exileWhoosh) | triggerFired onDeath exileSelf |
+| Remember | echoes gather into the returned unit (echoGather) | remember |
+| Bloom Copy | the copy sprouts leaves and a plus (seedPop) | bloom with a copy |
+| Proliferate | poison drops hop carrier to target (hopPlip) | statusFx proliferate |
+| Heat | flame and embers (heatKindle) | stateSkill heat on |
+| Undead | bones knit, a plus (boneKnit) | undeadHeal |
+| Dogfighter | glint, feathers fly off the flyer (featherSnap) | hit on a flyer |
+Pointed at existing looks in the hub table: Speed (it is Swift's key in the data: no card has a plain Speed N, so no clock; the Swift dash), Herbalist, Fletcher, Reach, Hunter (Cull claw), Stem (Hatchling pop), Spawner (Brood burst). Left without a look (passives with no moment of their own): Leader, Storm, Sequestration, Meld, Mountain Climber, Feeble, Sunshy, Full Moon, Weakness, Kin Rally, Grant, Armourer, Forge Weapon, Renewal, Core Evil, Inherent Darkness, Skyfall, Excavate, Heavy Metal.

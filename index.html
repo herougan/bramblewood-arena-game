@@ -49465,6 +49465,8 @@ M.hooks.fieldRes = function(m, pid, p, mine, env){
    GIFs docs/screens/vfx5/.
    2026-12-02 (package CHEST1): section 10, the loot chest before a reward screen: chestOpen(items, o) / chestStop() / chestState()
    [chestThud, chestRattle, chestBurst, lootPop; SoundKit's rareRise and unlockChime]. Lab: manifest/chest1.js, GIF docs/screens/chest1/.
+   2026-12-03 (package VFX6): section 12, the skills on Maps 0-40 that had no look: slow / prepare clocks, drawFlick, immunityShimmer, detonateBlast, parasiteBurrow, crackSplit,
+   hardenGlow / emboldenGlow, packHowlWave, damageSpark, anchorClank, exilePuff, rememberEcho, bloomSeed, proliferateHop, heatFlare, undeadMend, dogfighterClip (Spawner joins brood). Lab: manifest/vfx6.js.
    2026-12-02 (package PERSONAL3): section 11, the Wardrobe's card looks: cardArrival(el, kind, o) as a unit lands, cardFarewell(el | {x, y, w, h},
    kind, o) as it dies (ARRIVALS / FAREWELLS list the kinds). No cue of their own (the play and death sounds stay). Lab: manifest/personal3.js.
    ============================================================ */
@@ -50703,7 +50705,7 @@ M.owns = function(ev){
   if(!ev || RM() || !lvOK()) return false; const T = ev.type;
   if(T === 'triggerFired') return !!TRIG[ev.hook];
   if(T === 'gash' || T === 'overwhelmHQ' || T === 'decayTick') return true;
-  if(T === 'spawn') return (ev.cause === 'onDeathSpawn' && ev.kind !== 'meiosis') || ev.kind === 'offspring';
+  if(T === 'spawn') return (ev.cause === 'onDeathSpawn' && ev.kind !== 'meiosis') || ev.kind === 'offspring' || ev.kind === 'spawner'; // 2026-12-03 (VFX6): + Spawner
   if(T === 'hit' || T === 'hitHQ'){ const d = defsNow(); return siegeHit(ev, d) || keenHit(ev, d, typeof matchState !== 'undefined' ? matchState : null); } // VFX3
   if(T === 'statusFx' && ev.kind === 'stateSkill') return !!(ev.on && COUNT[ev.name]); // VFX3
   return T === 'statusFx' && ['constrict', 'webbed', 'momentum', 'wetChain'].includes(ev.kind);
@@ -50803,10 +50805,146 @@ function vfx4Event(ev, env, o){
   const s = memo(m), seen = s.lead || (s.lead = new Set()); if(seen.has(ev.uid)) return; seen.add(ev.uid);
   env.at(300, ()=>{ const t = env.el(ev.uid); if(t && t.isConnected) M.bossAct(fam, t, o); });
 }
+// =====================================================================================================================
+// 12. VFX6 (2026-12-03, owner 15:18 "view every single unique animation for skills used so far from map 0-40"): the Maps 0-40 skills that had no
+//     look of their own, one small look each, built from the sprites and helpers above (transform / opacity only, one rect read, no filter or
+//     blend mode, at most ~12 nodes, 330-520 ms; Effects Low the minimal version, reduced motion / None: nothing). Lab: manifest/vfx6.js.
+//     slowClock (a hit by a Slow unit) [clockDrag] · prepareClock (⬆️ Prepare) [clockRewind] ·
+//     drawFlick(deck, hand) (a card a skill drew) [cardFlick] · immunityShimmer (a status held off) [shimmerBounce] · detonateBlast [blastBoom] ·
+//     parasiteBurrow [burrowScratch] · crackSplit (Crack splits the Shield) [armourSplit] · hardenGlow / emboldenGlow [hardenClang / emboldenRise] ·
+//     packHowlWave (a Wolf lands beside a Pack Howl unit) [howlRing] · damageSpark (a skill's damage) [sparkZap] · anchorClank (an Anchor unit
+//     lands) [chainClank] · exilePuff (Exile Self on death) [exileWhoosh] · rememberEcho [echoGather] · bloomSeed (Bloom's copy) [seedPop] ·
+//     proliferateHop(from, to) [hopPlip] · heatFlare (Heat state on) [heatKindle] · undeadMend [boneKnit] · dogfighterClip [featherSnap]
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  clock:   {pal:{o:'#3a2a18', f:'#fff6dc'}, rows:['.ooooo.', 'offfffo', 'offfffo', 'offfffo', 'offfffo', 'offfffo', '.ooooo.']},
+  hand:    {pal:{r:'#e0301e'}, rows:['r', 'r', 'r', 'r', '.', '.', '.']},
+  chev:    {pal:{y:'#ffe066', o:'#c27a12'}, rows:['y..y..', '.y..y.', '..y..y', '.y..y.', 'y..y..']},
+  zz:      {pal:{b:'#9ad0ff'}, rows:['bbb', '..b', '.b.', 'b..', 'bbb']},
+  cardBk:  {pal:{o:'#2a1a4a', b:'#5a3a8a', l:'#b39ae0'}, rows:['ooooo', 'obbbo', 'oblbo', 'obbbo', 'oblbo', 'obbbo', 'ooooo']},
+  chain:   {pal:{g:'#c4cddd', d:'#4d5460'}, rows:['.gg.', 'g..d', 'g..d', 'g..d', '.dd.']},
+});
+Object.assign(CUES, {
+  cardFlick(P){ P.fnoise(0.1, 0.05, {type:'highpass', freq:3200, freqEnd:5200, attack:0.005}); P.sweep(500, 900, 0.08, 'triangle', 0.02, 0.06); },
+  clockDrag(P){ [0, 0.15, 0.34].forEach(d=> P.tone(620, 0.04, 'square', 0.02, d)); P.sweep(300, 170, 0.35, 'sine', 0.03, 0.1); },
+  clockRewind(P){ for(let i = 0; i < 6; i++) P.tone(1700 - i*130, 0.02, 'square', 0.016, i*0.04); P.tone(990, 0.1, 'sine', 0.03, 0.26); },
+  shimmerBounce(P){ [1760, 2349, 2960].forEach((f, i)=> P.tone(f, 0.12, 'sine', 0.02, i*0.05)); P.fnoise(0.12, 0.03, {type:'highpass', freq:5200, attack:0.01}); },
+  blastBoom(P){ P.fnoise(0.3, 0.12, {type:'lowpass', freq:1800, freqEnd:200, attack:0.002}); P.sweep(140, 45, 0.3, 'sine', 0.12); P.tone(2400, 0.04, 'square', 0.03); },
+  burrowScratch(P){ [0, 0.07, 0.14, 0.21].forEach(d=> P.fnoise(0.05, 0.05, {type:'bandpass', freq:900, q:2, attack:0.002, delay:d})); P.sweep(240, 140, 0.18, 'sawtooth', 0.015, 0.22); },
+  armourSplit(P){ P.tone(260, 0.06, 'square', 0.04); P.fnoise(0.14, 0.09, {type:'highpass', freq:2600, attack:0.001, delay:0.05, crackle:0.06}); P.tone(1500, 0.08, 'triangle', 0.02, 0.08); },
+  hardenClang(P){ P.tone(520, 0.2, 'triangle', 0.05); P.tone(780, 0.24, 'sine', 0.03, 0.01); P.fnoise(0.06, 0.05, {type:'highpass', freq:3500, attack:0.001}); },
+  emboldenRise(P){ P.sweep(260, 520, 0.22, 'sawtooth', 0.03); P.sweep(390, 780, 0.22, 'triangle', 0.02, 0.04); P.tone(1040, 0.12, 'sine', 0.03, 0.22); },
+  sparkZap(P){ P.fnoise(0.06, 0.08, {type:'highpass', freq:3800, attack:0.001}); P.tone(1900, 0.05, 'square', 0.025); P.tone(1200, 0.07, 'triangle', 0.02, 0.03); },
+  chainClank(P){ P.tone(180, 0.1, 'square', 0.05); [0.05, 0.1, 0.17].forEach((d, i)=> P.tone(1900 + i*260, 0.03, 'square', 0.02, d)); P.fnoise(0.12, 0.06, {type:'bandpass', freq:2400, q:2, attack:0.001, delay:0.04}); },
+  exileWhoosh(P){ P.sweep(900, 200, 0.35, 'sine', 0.035); P.fnoise(0.35, 0.04, {type:'bandpass', freq:1800, freqEnd:400, q:1.4, attack:0.04}); },
+  echoGather(P){ [0, 0.08, 0.16].forEach((d, i)=> P.sweep(300 + i*90, 560 + i*140, 0.2, 'sine', 0.02, d)); P.tone(1320, 0.2, 'sine', 0.03, 0.34); },
+  seedPop(P){ P.sweep(400, 1000, 0.07, 'sine', 0.03); P.fnoise(0.1, 0.04, {type:'bandpass', freq:1800, q:1.4, attack:0.002, delay:0.05}); P.tone(1320, 0.1, 'sine', 0.025, 0.12); },
+  hopPlip(P){ [0, 0.1, 0.2].forEach((d, i)=> P.sweep(700 + i*80, 1200 + i*80, 0.05, 'sine', 0.025, d)); },
+  heatKindle(P){ P.fnoise(0.3, 0.06, {type:'bandpass', freq:500, freqEnd:2000, q:0.8, attack:0.04, crackle:0.05}); P.sweep(200, 420, 0.3, 'triangle', 0.02); },
+  boneKnit(P){ [0, 0.08, 0.16].forEach(d=> P.fnoise(0.03, 0.06, {type:'bandpass', freq:1500, q:3, attack:0.001, delay:d})); P.tone(880, 0.12, 'sine', 0.03, 0.26); },
+  featherSnap(P){ P.fnoise(0.08, 0.05, {type:'highpass', freq:4200, attack:0.001}); P.sweep(1800, 900, 0.12, 'triangle', 0.02, 0.02); },
+});
+M.CUES = Object.keys(CUES);
+const L6 = (el, o, fn)=>{ const c = begin(el); if(!c) return NONE(); return all(fn(c, pxFor(c.w) + 1, speedOf(o), lowOf(o), o).filter(Boolean)); };
+// a ring (the arc sprite) swelling out of a point
+const swell = (x, y, px, sp, s1, ms, delay)=> fly('arc', x, y, px, [{transform:'scale(.4)', opacity:0}, {transform:'scale(.7)', opacity:1, offset:.2}, {transform:`scale(${s1})`, opacity:0}], ms/sp, {ease:steps(6), delay:(delay || 0)/sp});
+// the small sprite popping over a card (up: how far it rises as it fades)
+const popAt = (name, x, y, px, sp, ms, up, delay, s0)=> fly(name, x, y, px, POP(s0, up), ms/sp, {ease:steps(5), delay:(delay || 0)/sp});
+// a clock above the card whose hand turns `turns` times (negative: backwards) over ms
+const clockOn = (c, px, sp, turns, ms)=>{ const y = c.y - c.h*.4;
+  return [popAt('clock', c.x, y, px, sp, ms, -3, 0, .4), fly('hand', c.x, y, px, [{transform:'rotate(0deg) scale(.4)', opacity:0}, {transform:'rotate(0deg) scale(1)', opacity:1, offset:.15},
+    {transform:`rotate(${turns*360}deg) scale(1)`, opacity:1, offset:.85}, {transform:`rotate(${turns*360}deg) scale(1)`, opacity:0}], ms/sp, {ease:steps(12)})]; };
+// bits flying out from a point (n of them), each a sprite from the list
+const burst = (c, px, sp, names, n, R, ms, delay, x, y)=> Array.from({length:n}, (_, i)=>{ const a = -Math.PI/2 + (i - (n - 1)/2)*(Math.PI*1.3/Math.max(1, n - 1)), r = R*(.75 + (i % 3)*.15);
+  return fly(names[i % names.length], x == null ? c.x : x, y == null ? c.y : y, px - 1, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.15},
+    {transform:`translate(${(Math.cos(a)*r).toFixed(1)}px, ${(Math.sin(a)*r).toFixed(1)}px) scale(.7)`, opacity:0}], ms/sp, {ease:steps(6), delay:((delay || 0) + i*15)/sp}); });
+// Slow: the clock's hand drags a quarter turn, a sleepy z drifts up (480 ms)
+M.slowClock = (el, o)=> L6(el, o, (c, px, sp, lo)=> clockOn(c, px, sp, .3, 480).concat(lo ? [] : [fly('zz', c.x + c.w*.25, c.y - c.h*.3, px - 1, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:'translateY(-4px) scale(1)', opacity:1, offset:.4}, {transform:`translateY(${(-c.h*.22).toFixed(0)}px) scale(1)`, opacity:0}], 480/sp, {ease:steps(6)})]));
+// Prepare: an ally's Wait clock spins back and its -1 pops beside it (440 ms)
+M.prepareClock = (el, o)=> L6(el, o, (c, px, sp, lo)=> clockOn(c, px, sp, -1.5, 440).concat([popAt('minus1', c.x + c.w*.3, c.y - c.h*.4, px, sp, 360, -5, 120, .3)]));
+// Draw: a card back flicks out of the deck, spinning, into the hand (360 ms); a glint where it lands
+M.drawFlick = function(deck, hand, o){ o = o || {}; const a = begin(deck), r = hand && hand.getBoundingClientRect && hand.getBoundingClientRect(); if(!a || !r || !r.width) return NONE();
+  const px = pxFor(a.w), sp = speedOf(o), dx = r.left + Math.min(r.width*.3, 60) - a.x, dy = r.top + r.height*.5 - a.y, T = (x, y, rot, s)=> `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px) rotate(${rot}deg) scale(${s})`;
+  const ps = [fly('cardBk', a.x, a.y, px, [{transform:T(0, 0, 0, .6), opacity:0}, {transform:T(dx*.15, dy*.15 - 14, -12, 1), opacity:1, offset:.2}, {transform:T(dx*.7, dy*.7 - 10, 160, 1), opacity:1, offset:.7}, {transform:T(dx, dy, 180, .8), opacity:0}], 360/sp, {ease:steps(8)})];
+  if(!lowOf(o)) ps.push(popAt('glint', a.x + dx, a.y + dy, px, sp, 240, 0, 260, .3)); return all(ps); };
+// Immunity: a blue ring flashes round the unit and the status bounces off in three green dots (420 ms)
+M.immunityShimmer = (el, o)=> L6(el, o, (c, px, sp, lo)=> [swell(c.x, c.y, px, sp, 2.2, 380), popAt('shield', c.x, c.y, px, sp, 400, -4, 0, .5)].concat(lo ? [] : [-1, 0, 1].map((k, i)=> fly('spore', c.x + k*c.w*.2, c.y, px, [{transform:'translate(0,0)', opacity:0}, {transform:'translate(0,0)', opacity:1, offset:.2}, {transform:`translate(${k*c.w*.55}px, ${(-c.h*.35).toFixed(0)}px)`, opacity:0}], 340/sp, {ease:steps(6), delay:(100 + i*30)/sp}))));
+// Detonate: the Poison goes off, a flash and flames, bits fly (420 ms)
+M.detonateBlast = (el, o)=> L6(el, o, (c, px, sp, lo)=>{ nudge(el, [{translate:'0 0'}, {translate:'4px -3px', offset:.25}, {translate:'-3px 2px', offset:.55}, {translate:'0 0'}], 280/sp, 60/sp);
+  return [popAt('flash', c.x, c.y, px + 1, sp, 300, 0, 0, .4), popAt('flame', c.x, c.y, px + 1, sp, 420, -6, 40, .4)].concat(lo ? [] : burst(c, px, sp, ['chip', 'rot', 'spark'], 6, c.w*.55, 380, 60)); });
+// Parasite: a grub drops onto the unit, burrows in with a puff of dust and a green throb (460 ms)
+M.parasiteBurrow = (el, o)=> L6(el, o, (c, px, sp, lo)=> [fly('grub', c.x, c.y - c.h*.55, px + 1, [{transform:'translateY(0) scale(1)', opacity:0}, {transform:'translateY(0) scale(1)', opacity:1, offset:.15}, {transform:`translateY(${(c.h*.5).toFixed(0)}px) scale(1)`, opacity:1, offset:.6}, {transform:`translateY(${(c.h*.55).toFixed(0)}px) scale(.2)`, opacity:0}], 380/sp, {ease:steps(7)}),
+  popAt('rot', c.x, c.y, px + 1, sp, 340, 0, 220, .3)].concat(lo ? [] : [-1, 1].map((k, i)=> fly('dust', c.x + k*c.w*.15, c.y, px, [{transform:'scale(.5)', opacity:0}, {transform:'scale(.8)', opacity:.9, offset:.2}, {transform:`translate(${k*14}px, -6px) scale(1.4)`, opacity:0}], 300/sp, {ease:steps(4), delay:(200 + i*30)/sp}))));
+// Crack: a crack runs over the Shield and its two halves split apart (380 ms)
+M.crackSplit = (el, o)=> L6(el, o, (c, px, sp, lo)=> [fly('crack', c.x, c.y, px + 1, [{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.3}, {transform:'scale(1.1)', opacity:1, offset:.7}, {transform:'scale(1.1)', opacity:0}], 380/sp, {ease:steps(5)})]
+  .concat(lo ? [] : [-1, 1].map((k, i)=> fly('shard', c.x + k*px*2, c.y, px + 1, [{transform:'translate(0,0) rotate(0deg)', opacity:0}, {transform:'translate(0,0) rotate(0deg)', opacity:1, offset:.3}, {transform:`translate(${k*c.w*.3}px, ${(c.h*.18).toFixed(0)}px) rotate(${k*70}deg)`, opacity:0}], 340/sp, {ease:steps(5), delay:120/sp}))));
+// Harden / Embolden: a brief glow (a ring) and the shield / the blade pops over the unit (400 ms)
+const glow = (el, o, name, sparks)=> L6(el, o, (c, px, sp, lo)=> [swell(c.x, c.y, px, sp, 2, 360), popAt(name, c.x, c.y, px + 1, sp, 400, -6, 0, .4)].concat(lo ? [] : burst(c, px, sp, sparks, 4, c.w*.45, 340, 80, c.x, c.y)));
+M.hardenGlow = (el, o)=> glow(el, o, 'shield', ['glint']);
+M.emboldenGlow = (el, o)=> glow(el, o, 'sword', ['spark']);
+// Pack Howl: sound-wave rings leave the howler and a wolf's head stamps in (400 ms)
+M.packHowlWave = (el, o)=> L6(el, o, (c, px, sp, lo)=> [0, 1, 2].slice(0, lo ? 1 : 3).map(i=> swell(c.x, c.y - c.h*.3, px, sp, 2 + i*.5, 340, i*90)).concat([popAt('wolf', c.x, c.y - c.h*.1, px, sp, 400, -4, 60, .4)]));
+// a skill's Damage: a spark and a flash at the point of impact (300 ms)
+M.damageSpark = (el, o)=> L6(el, o, (c, px, sp, lo)=> [popAt('flash', c.x, c.y, px, sp, 220, 0, 0, .3), popAt('spark', c.x, c.y, px + 1, sp, 300, 0, 40, .4)].concat(lo ? [] : burst(c, px, sp, ['spark'], 4, c.w*.4, 260, 40)));
+// Anchor: two chain links drop onto the unit and clank, a flash at the lock (420 ms)
+M.anchorClank = (el, o)=> L6(el, o, (c, px, sp, lo)=> { nudge(el, [{translate:'0 0'}, {translate:'0 4px', offset:.3}, {translate:'0 -1px', offset:.6}, {translate:'0 0'}], 260/sp, 150/sp);
+  return [-1, 1].slice(0, lo ? 1 : 2).map((k, i)=> fly('chain', c.x + k*c.w*.18, c.y, px + 1, [{transform:`translateY(${(-c.h*.7).toFixed(0)}px)`, opacity:0}, {transform:`translateY(${(-c.h*.3).toFixed(0)}px)`, opacity:1, offset:.25}, {transform:'translateY(2px)', opacity:1, offset:.5}, {transform:'translateY(0)', opacity:1, offset:.8}, {transform:'translateY(0)', opacity:0}], 420/sp, {ease:steps(7), delay:(i*60)/sp}))
+    .concat([popAt('flash', c.x, c.y, px, sp, 200, 0, 170, .3)]); });
+// Exile Self: wisps spiral off the unit and a ring closes on it (440 ms)
+M.exilePuff = (el, o)=> L6(el, o, (c, px, sp, lo)=> [fly('ring', c.x, c.y, px, [{transform:'scale(1.4)', opacity:0}, {transform:'scale(1.2)', opacity:1, offset:.2}, {transform:'scale(.1)', opacity:0}], 440/sp, {ease:steps(7)})].concat(burst(c, px, sp, ['wisp'], lo ? 2 : 5, c.h*.5, 440, 0)));
+// Remember: four echoes drift in and gather into the unit that came back, a glint on it (520 ms)
+M.rememberEcho = (el, o)=> L6(el, o, (c, px, sp, lo)=> [0, 1, 2, 3].slice(0, lo ? 2 : 4).map(i=>{ const a = i*Math.PI/2 + .6, R = c.w*.8; return fly('orb', c.x + Math.cos(a)*R, c.y + Math.sin(a)*R*.8, px, [{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.2}, {transform:`translate(${(-Math.cos(a)*R).toFixed(0)}px, ${(-Math.sin(a)*R*.8).toFixed(0)}px) scale(.4)`, opacity:0}], 360/sp, {ease:steps(7), delay:(i*40)/sp}); })
+  .concat([popAt('glint', c.x, c.y, px + 1, sp, 300, 0, 320, .3)]));
+// Bloom: the copy sprouts, leaves burst out of it and a green plus pops (420 ms)
+M.bloomSeed = (el, o)=> L6(el, o, (c, px, sp, lo)=> [popAt('plus', c.x, c.y, px, sp, 400, -6, 0, .3)].concat(burst(c, px, sp, ['leaf'], lo ? 2 : 5, c.w*.5, 380, 40)));
+// Proliferate: three poison drops hop from the carrier to the target and splash (480 ms)
+M.proliferateHop = function(from, to, o){ o = o || {}; const a = begin(from), b = begin(to); if(!b) return NONE(); const px = pxFor(b.w) + 1, sp = speedOf(o), ps = [];
+  if(a) for(let i = 0; i < (lowOf(o) ? 1 : 3); i++){ const dx = b.x - a.x, dy = b.y - a.y;
+    ps.push(fly('drop', a.x, a.y, px, [{transform:'translate(0,0)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(0)}px, ${(dy*.5 - 26).toFixed(0)}px)`, opacity:1, offset:.45}, {transform:`translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`, opacity:1, offset:.9}, {transform:`translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`, opacity:0}], 360/sp, {ease:steps(8), delay:(i*70)/sp})); }
+  ps.push(popAt('rot', b.x, b.y, px, sp, 320, 0, a ? 280 : 0, .3)); return all(ps); };
+// Heat: embers lift off the unit as the field's heat takes hold, a flame flickers up (440 ms)
+M.heatFlare = (el, o)=> L6(el, o, (c, px, sp, lo)=> [popAt('flame', c.x, c.y - c.h*.1, px + 1, sp, 440, -8, 0, .4)].concat(lo ? [] : burst(c, px, sp, ['ember', 'spark'], 5, c.h*.5, 400, 60)));
+// Undead: three bones slide back into place and a green plus knits the wound (440 ms)
+M.undeadMend = (el, o)=> L6(el, o, (c, px, sp, lo)=> [-1, 0, 1].slice(0, lo ? 1 : 3).map((k, i)=> fly('bone', c.x + k*c.w*.4, c.y + (k ? c.h*.2 : -c.h*.3), px, [{transform:`translate(${k*10}px, -8px) rotate(${k*40}deg) scale(.6)`, opacity:0}, {transform:`translate(${k*6}px, -4px) rotate(${k*20}deg) scale(1)`, opacity:1, offset:.25}, {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, offset:.7}, {transform:'translate(0,0) scale(1)', opacity:0}], 360/sp, {ease:steps(6), delay:(i*60)/sp}))
+  .concat([popAt('plus', c.x, c.y, px, sp, 300, -5, 250, .3)]));
+// Dogfighter: the flyer is clipped, feathers fly off it and a claw glint cuts across (400 ms)
+M.dogfighterClip = (el, o)=> L6(el, o, (c, px, sp, lo)=> [popAt('glint', c.x, c.y, px + 1, sp, 260, 0, 0, .3)].concat(burst(c, px, sp, ['feather'], lo ? 2 : 5, c.w*.55, 400, 30)));
+// the events: each look once per round and unit (env.once); a draw / a damage hit has no mark of its own, so the trigger's action before it says so
+function vfx6Event(ev, env, o){
+  const T = ev.type, el = env.el, fx = env.fxOf, K = ev.kind, s = memo(env.match), now = (name, fn)=> tick(()=>{ snd(name); fn(); });
+  if(T !== 'draw' && T !== 'triggerFired') s.drawSide = null;
+  if(T === 'hit' && ev.attUid != null && !ev.source){ const af = fx(ev.attDefId), a = el(ev.attUid);
+    if(a && af.slow && env.once('fxv-slow' + ev.attUid)) now('clockDrag', ()=> M.slowClock(a, o));
+    if(af.dogfighter && fx(ev.targetDefId).flying && (ev.dmg || 0) > 0 && env.once('fxv-dog' + ev.attUid)){ const t = el(ev.targetUid); if(t) env.at(env.hitAtMs(ev), ()=>{ if(t.isConnected){ snd('featherSnap'); M.dogfighterClip(t, o); } }); }
+    if(s.dmgUid === ev.attUid){ s.dmgUid = null; const t = el(ev.targetUid); if(t) env.at(env.hitAtMs(ev), ()=>{ if(t.isConnected){ snd('sparkZap'); M.damageSpark(t, o); } }); }
+    return; }
+  if(T === 'triggerFired'){ const a = ev.action;
+    s.dmgUid = a === 'damage' ? ev.uid : null; s.drawSide = a === 'drawCard' ? ev.side : null;
+    if(a === 'exileSelf' && ev.hook === 'onDeath'){ const t = el(ev.uid); if(t) now('exileWhoosh', ()=> M.exilePuff(t, o)); }
+    if(ev.hook === 'onAllyPlayed' && fx(ev.defId).packHowl && env.once('fxv-howl' + ev.uid)){ const t = el(ev.uid); if(t) now('howlRing', ()=> M.packHowlWave(t, o)); }
+    return; }
+  if(T === 'draw'){ if(s.drawSide !== ev.side || !isMine(ev.side) || !env.once('fxv-draw' + ev.uid)) return;
+    const deck = document.getElementById('deckWidgetBottom'), hand = document.getElementById('handStrip'); if(deck && hand) now('cardFlick', ()=> M.drawFlick(deck, hand, o)); return; }
+  if(T === 'play' && fx(ev.defId).anchor && env.once('fxv-anchor' + ev.uid)){ env.at(320, ()=>{ const t = el(ev.uid); if(t && t.isConnected){ snd('chainClank'); M.anchorClank(t, o); } }); return; }
+  if(T === 'shieldSoak' && ev.crack){ const t = el(ev.uid); if(t && env.once('fxv-crack' + ev.uid)) env.at(env.hitAtMs(ev), ()=>{ if(t.isConnected){ snd('armourSplit'); M.crackSplit(t, o); } }); return; }
+  if(T === 'parasiteAttach'){ const t = el(ev.targetUid); if(t) env.at(200, ()=>{ if(t.isConnected){ snd('burrowScratch'); M.parasiteBurrow(t, o); } }); return; }
+  if(T === 'remember' && ev.uid != null){ env.at(350, ()=>{ const t = el(ev.uid); if(t && t.isConnected){ snd('echoGather'); M.rememberEcho(t, o); } }); return; }
+  if(T === 'bloom' && !ev.failed && ev.copyUid != null && !ev.parasite){ env.at(260, ()=>{ const t = el(ev.copyUid); if(t && t.isConnected){ snd('seedPop'); M.bloomSeed(t, o); } }); return; }
+  if(T === 'undeadHeal' && env.once('fxv-undead' + ev.uid)){ const t = el(ev.uid); if(t) now('boneKnit', ()=> M.undeadMend(t, o)); return; }
+  if(T !== 'statusFx') return;
+  const t = el(ev.targetUid);
+  if(K === 'eng36Resist' && ev.immune && t && fx(ev.targetDefId).immunity && env.once('fxv-imm' + ev.targetUid)) now('shimmerBounce', ()=> M.immunityShimmer(t, o));
+  else if(K === 'detonate' && t) now('blastBoom', ()=> M.detonateBlast(t, o));
+  else if(K === 'harden' && t) now('hardenClang', ()=> M.hardenGlow(t, o));
+  else if(K === 'embolden' && t) now('emboldenRise', ()=> M.emboldenGlow(t, o));
+  else if(K === 'prepare' && t) now('clockRewind', ()=> M.prepareClock(t, o));
+  else if(K === 'proliferate' && t) now('hopPlip', ()=> M.proliferateHop(el(ev.fromUid), t, o));
+  else if(K === 'stateSkill' && ev.name === 'heat' && ev.on){ const a = el(ev.attUid); if(a && env.once('fxv-heat' + ev.attUid)) now('heatKindle', ()=> M.heatFlare(a, o)); }
+}
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
@@ -62546,7 +62684,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '240c47bf0403', BUILD_CARD_HASH = 'b6943d26ebd92b7f870c62b87b58b03864e2cb8ed084132d1648ad4567c10532';
+const BUILD_ID = '8b07d2bfe9c5', BUILD_CARD_HASH = 'b6943d26ebd92b7f870c62b87b58b03864e2cb8ed084132d1648ad4567c10532';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
