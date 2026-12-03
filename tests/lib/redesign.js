@@ -39,4 +39,12 @@ function redesigned(idOrCard, since = '2026-11-16') {
 // 2026-11-19 (TESTFIX6): LVL10 moved skills a card learns later into levelSkills; "does this card carry X" reads its skills by Level 10
 const BB = require(path.join(ROOT, 'bramblewood-budget.js'));
 const skillsAt10 = idOrCard => { const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard; return c ? BB.levelEffectsAt(c, 10) : {}; };
-module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10 };
+// 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped every card in play, BUDGET3b / BUFF1 / BUFF1b (owner 07:41, 15:18) re-fit or buffed
+// some again; each wrote a dated line "A/H -> A'/H'". A pin on a card's earlier Level 1 stats accepts the stats the last such line names
+function shapedTo(idOrCard) {
+  const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard;
+  const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-03 \()/).filter(s => /^2026-12-03 \(/.test(s));
+  const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
+  return !!last && c.attack === +last[3] && c.health === +last[4];
+}
+module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo };

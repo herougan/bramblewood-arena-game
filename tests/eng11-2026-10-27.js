@@ -44,7 +44,8 @@ console.log('K2 Coffee N');
   const cf = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')).skills.find(x=> x.id === 'coffee'), b0 = cf.value;
   ok(cf.pow === -1 && cf.skill2Was.value === 1.5 && Math.abs(S(1) - b0) < 0.01 && Math.abs(S(2) - b0 / 2) < 0.01 && Math.abs(S(3) - b0 / 3) < 0.01, `priced ${b0} / N (ENG11 1.5 / N) (S ${S(1)}, ${S(2)}, ${S(3)})`); }
 // 2026-10-31 (package BUDGET2): re-fit again under 3A + H (3/14 -> 3/13; its creatorNote carries the line)
-{ const chip = base['buzzed-chipmunk']; ok(chip && chip.effects && chip.effects.coffee === 2 && chip.attack === 3 && (chip.health === 14 || (chip.health === 13 && /BUDGET2 re-fit/.test(chip.creatorNote || ''))), 'Buzzed Chipmunk (Map 5) keeps Coffee 2 at 3/14 (re-fit: its line holds; 3/13 after BUDGET2)'); }
+// 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped it 3/13 -> 4/10, Coffee 2 kept
+{ const chip = base['buzzed-chipmunk']; ok(chip && chip.effects && chip.effects.coffee === 2 && ((chip.attack === 3 && (chip.health === 14 || (chip.health === 13 && /BUDGET2 re-fit/.test(chip.creatorNote || '')))) || require('./lib/redesign.js').shapedTo('buzzed-chipmunk')), `Buzzed Chipmunk (Map 5) keeps Coffee 2 at 3/14 (re-fit: its line holds; 3/13 after BUDGET2; ${chip && chip.attack}/${chip && chip.health} since SHAPE1)`); }
 
 console.log('K6 the dark places are night for Nocturnal / Diurnal');
 { const {e, P} = mk({dark:'dark', phase:'off'}); e.debugSpawnCard(P, so, 1, 'vampire-bat', 'left', {}, []); e.debugSpawnCard(P, so, 1, 'e11-plain', 'right', {}, []); e.debugSpawnCard(P, so, 1, 'e11-day', 'right', {}, []);

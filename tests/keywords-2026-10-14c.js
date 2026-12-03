@@ -90,7 +90,9 @@ const dealt = (e, P, attUid, tgt)=>{ const hp = tgt.hp; e.debugAttack(P, so, att
   const w = cards.filter(c=> require('./lib/redesign.js').skillsAt10(c).wave).map(c=> c.id).sort(); // 2026-11-19 (TESTFIX6): LVL10 gave the Leviathan Wave at Level 3 (levelSkills)
   // 2026-11-02 (QA1): which cards carry Wave is card data (canonical/cards.json decides; the card passes since moved it off the Dolphin Knight
   // and the Tide Pool Crab and onto the Selkie Wavebinder), so the check is that Wave stays on a handful of cards, the Leviathan among them
-  ok(w.length >= 3 && w.includes('fathom-leviathan'), `Wave is on sea cards, the Fathom Leviathan among them (${w})`); }
+  // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25; SKCAP2-1 a, 3 skills) trimmed the Leviathan's Level 3 Wave; Wave stays on a handful of sea cards
+  const levTrim = /2026-12-03 \(SHAPE1 reshape[^.]*trimmed[^.;]*\bwave\b/.test((cards.find(c=> c.id === 'fathom-leviathan') || {}).creatorNote || '');
+  ok(w.length >= 3 && (w.includes('fathom-leviathan') || levTrim), `Wave is on sea cards, the Fathom Leviathan among them until SHAPE1's trim (${w})`); }
 
 // ---- 4. Perma-tide
 { const {e, P} = mk({permaTide:true}); e.roundStart(P, 1, so, {}, []); ok(e.getTide() === 'flow', 'Perma-tide: Flow from round 1, with no Tide card played');

@@ -153,7 +153,8 @@ const wear = ev=> ev.filter(x=> x.type === 'equipWear');
 { const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8')), by = id=> cards.find(c=> c.id === id);
   const L = by('clinging-leech'), Bb = by('barnacle-bulwark'), R = by('reefback-turtle');
   ok(L && L.effects.parasite && ((L.awaitingSource === true && !L.source) || /\(MAPORDER1-D\): PACKS2/.test(L.creatorNote || '') /* 2026-12-01 (MAPORDER1-D): a PACKS2 Pack 2 extra */), 'Clinging Leech: Parasite, awaiting a source (or placed by PACKS2)');
-  ok(Bb && Bb.effects.guardian && Bb.effects.armor === 1 && Bb.source.kind === 'raid' && Bb.raid === 'goliath' && Bb.health >= 15, `Barnacle Bulwark: a tanky Guardian raider (Goliath; ${Bb && Bb.attack}/${Bb && Bb.health})`);
+  // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25, "skills not left at 1") raised its Armor 1 -> 2; still a tanky Guardian
+  ok(Bb && Bb.effects.guardian && (Bb.effects.armor === 1 || (Bb.effects.armor > 1 && /2026-12-03 \(SHAPE1 reshape/.test(Bb.creatorNote || ''))) && Bb.source.kind === 'raid' && Bb.raid === 'goliath' && Bb.health >= 15, `Barnacle Bulwark: a tanky Guardian raider (Goliath; ${Bb && Bb.attack}/${Bb && Bb.health})`);
   ok(R && R.effects.guardian && R.effects.shell === 2 && R.source.kind === 'raid' && R.health >= 15, `Reefback Turtle: a tanky Guardian raider (Goliath; ${R && R.attack}/${R && R.health})`);
   if(!process.argv.includes('--world=half')) process.argv.push('--world=half');
   const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')), costs = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')), T = SC.make(costs);

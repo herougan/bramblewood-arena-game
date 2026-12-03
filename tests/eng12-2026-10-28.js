@@ -87,12 +87,14 @@ ok(BB.zeitS('diurnal', {diurnal: true, diurnalGrant: {evasive: true}}).S === 0 &
   // 2026-11-04 (TESTFIX1): BAL11 (2026-11-02, call BAL11-2) prices the time of day at the card's home share (zeitHome, the Owl's 0.665 night) and
   // re-fit the Owl to 1/3: its Nocturnal part is 5.7 now (was 5.07 at the flat share)
   ok(noc && noc[2] === 5.42 /* 2026-11-24 (TESTFIX10: SKMPRICE re-priced Dark Sight 3 -> 0.18; was 5.7) */ && owl.effects.nocturnal === 3, `L11 the Owl Nightwatch's Nocturnal 3: 4.77 + the dark-sight 0.3 (${noc && noc[2]})`);
-  ok(owl.attack === 1 && owl.health === 3 /* 2026-10-30 RECOST1: 1/6 -> 1/5 after Stealth 1.5 -> 2 (the post-balance queue); was 1/6; TESTFIX1: BAL11 (BAL11-2) 1/5 -> 1/3 */ && b.ok, `L11 ... and it is re-fitted to ${owl.attack}/${owl.health} (was 1/8), within both caps (${b.x1} / ${b.N})`);
+  // 2026-12-03 (TESTFIX25): BUFF1 (owner 12-03 15:18) buffed the Owl 1/3 -> 1/4, and SHAPE1 / BUFF1 the Great Horned Owl 2/14 -> 4/13 (below); their dated lines name the stats, the caps still hold
+  const { shapedTo } = require('./lib/redesign.js');
+  ok(((owl.attack === 1 && owl.health === 3) || shapedTo(owl)) /* 2026-10-30 RECOST1: 1/6 -> 1/5 after Stealth 1.5 -> 2 (the post-balance queue); was 1/6; TESTFIX1: BAL11 (BAL11-2) 1/5 -> 1/3 */ && b.ok, `L11 ... and it is re-fitted to ${owl.attack}/${owl.health} (was 1/8), within both caps (${b.x1} / ${b.N})`);
   const moved = {'great-horned-owl': '2/14', 'raccoon-bandit': '4/7', 'weredog': '2/7', 'night-watchman': '1/3', 'sunspire-choirmother': '3/4', 'vampire-bat': '2/5', 'kinkajou-lurker': '5/9', 'electric-catfish': '2/8'};
   const m1 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/bal7-m1-rebalance-2026-10-28.json'), 'utf8')).plan.filter(p=> p.move).map(p=> p.id)); /* 2026-10-28 (BAL7, M1): the contribution re-balance moved these cards again (docs/balance/bal7-m1-rebalance-2026-10-28.json) */
   const HOLD = id=>{ const h = require(path.join(ROOT, 'tools', 'lib_map_pools.js')).budgetHold(id); if(h) console.log(`  · ${id}: budget not checked, ${h}`); return !!h; }; // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): an 'unplaced' card or one 'pending' the owner's re-fit (step 3) is reported, not failed
   const bg2 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/budget2-refit-2026-10-31.json'), 'utf8')).changes.map(r=> r.id)); // 2026-10-31 (BUDGET2): re-fit under 3A + H
-  const bad = Object.keys(moved).filter(id=> !m1.has(id) && !bg2.has(id)).filter(id=>{ const c = card(id); return `${c.attack}/${c.health}` !== moved[id] || !(T.budget(c).ok || HOLD(id)); });
+  const bad = Object.keys(moved).filter(id=> !m1.has(id) && !bg2.has(id)).filter(id=>{ const c = card(id); return (`${c.attack}/${c.health}` !== moved[id] && !shapedTo(id)) || !(T.budget(c).ok || HOLD(id)); });
   ok(!bad.length, `L5/L11 the re-fitted cards hold their new lines within both caps (${bad.join(', ') || 'all'})`);
   ok(T.skillCost('nocturnal', 4) === 6.36 /* BUDGET2: 0.53 x 3 x 4 */ && T.skillCost('shock', {chance: 40, duration: 1}) === BB.shockS({chance: 40, duration: 1}, 0), 'L5/L11 skill_costs prices one skill the same way without a card');
   const eel = T.budget(card('voltaic-eel')).parts.find(x=> x[1] === 'shock'), cat = T.budget(card('electric-catfish')).parts.find(x=> x[1] === 'shockBolt');

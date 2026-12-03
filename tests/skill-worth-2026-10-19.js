@@ -34,7 +34,9 @@ ok(x1.m && x1.m.copies > 0 || x1.m.copiesPerGame > 0, 'metrics count the copies 
 ok(x1.m.avoided > 0, 'Armor 1 shows up as damage avoided (soaked)');
 // a tiny measurement, twice, on fresh labs
 const tiny = (()=>{ const runs = SW.plan(table, SW.makeLab({games:2}).defs, {baselines:['b1'], mid:'b1', combos:0}).filter(r=> r.kind === 'skill' && r.id === 'armor' && r.ctx === 'plain' && !r.tag); return runs[0]; })();
-ok(tiny && tiny.b === 'b1' && tiny.value === 1, 'the plan has Armor at its typical value (1) on b1');
+// 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25, "skills not left at 1") made Armor 2 the commonest on live cards (was 1); the plan takes the commonest
+const armTyp = (()=>{ const m = SW.census(SW.makeLab({games:2}).defs).vals.armor || {}; const top = Object.entries(m).sort((a, b)=> b[1] - a[1] || a[0].localeCompare(b[0]))[0]; return top ? JSON.parse(top[0]) : null; })();
+ok(tiny && tiny.b === 'b1' && armTyp >= 1 && tiny.value === armTyp, `the plan has Armor at its typical value (${armTyp}; 1 before SHAPE1) on b1`);
 if(tiny){ const m1 = SW.makeLab({games:2}).measure(tiny), m2 = SW.makeLab({games:2}).measure(tiny); delete m1.ms; delete m2.ms;
   ok(JSON.stringify(m1) === JSON.stringify(m2), 'a tiny measurement is deterministic');
   ok(m1.S && typeof m1.S.all === 'number' && typeof m1.h2h.dh === 'number' && typeof m1.ref.da === 'number', 'a measurement reports ΔHealth, ΔAttack and S');

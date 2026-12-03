@@ -36,7 +36,10 @@ const all = [].concat(design.otters, design.hummingbirds, design.generic);
 const missing = all.filter(r=> !byId[r.id] || !isPool(byId[r.id]) || sideOf(byId[r.id]) !== r.side.replace(/^generic$/, 'generic'));
 ok(!missing.length, '1. every design card is in cards.json on its side of the Factions pool: ' + missing.map(r=> r.id).join(', '));
 const DEV = {'shell-cracker': [2, 6]}; // the design's 2/7 is the Farm Dog's twin line (tests/content12): 2/6
-const statBad = all.filter(r=> byId[r.id] && (byId[r.id].attack !== (DEV[r.id] || [r.attack])[0] || byId[r.id].health !== (DEV[r.id] || [0, r.health])[1] || byId[r.id].cost !== r.cost || byId[r.id].wait !== r.wait || byId[r.id].rarity !== r.rarity));
+// 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25) reshaped every faction card's Level 1 stats (BUFF1 / BUFF1b, owner 15:18, buffed some again);
+// a card's stats may be the ones its last dated line names, cost / Wait / rarity stay the design's
+const { shapedTo } = require('./lib/redesign.js');
+const statBad = all.filter(r=> byId[r.id] && (((byId[r.id].attack !== (DEV[r.id] || [r.attack])[0] || byId[r.id].health !== (DEV[r.id] || [0, r.health])[1]) && !shapedTo(byId[r.id])) || byId[r.id].cost !== r.cost || byId[r.id].wait !== r.wait || byId[r.id].rarity !== r.rarity));
 ok(!statBad.length, '1. Level 1 stats, cost, Wait and rarity as the design (the refits; one twin-line fix): ' + statBad.map(r=> r.id).join(', '));
 const NEW = all.filter(r=> r.new).map(r=> r.id);
 ok(NEW.length === 30 && design.otters.filter(r=> r.new).length === 8 && design.hummingbirds.filter(r=> r.new).length === 12 && design.generic.filter(r=> r.new).length === 10, `1. 30 new cards: 8 Otter, 12 Hummingbird, 10 Ford folk (${NEW.length})`);
