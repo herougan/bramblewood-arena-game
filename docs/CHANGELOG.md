@@ -4,6 +4,8 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 
 ## 2026-12-05 Package TUT1205 (tutorial leader)
 - The Wandering Traveller has Wait 2, so Part 2's leader Wait lesson plays; Part 2 now asks you to drag your leader onto the field (it waits until you can pay for them, and Pass stays shut until you do), replacing the old leader-slot tip there (12 packs).
+## 2026-12-04 Package ROAD54 (third road round)
+- Two more re-tune rounds on the 17 Maps 0-20 fights 20+ off and the worst maps (Shield up to the rule, themed swaps from each fight's list, deck growth; no Enemy levels): 15 of 39 moves kept on fresh seeds, 1-A-3's Shield back on the rule (SKIR3's 12 was over 2x); Maps 0-20 84 / 96 / 16 of 151 in band / within 10 / beyond 20 (100 games, seeds 321000; ROAD53 80 / 90 / 17).
 
 ## 2026-12-04 Package TUT1204 (onboarding check after the card reshape)
 - Played the tutorial end to end at 390 and 1366 (Otters and Hummingbirds): both parts win as scripted, coach texts name no stale stats, Level 0 cards read 2/4. Fixed: the Deck tip never showed (the fight ends in round 3; now round 3), the Initiative tip covered your leader's card, the first-deck window cut off its last row, the castle's win line sat over the Win window, speech bubbles 11.5 to 12 px. Also: the rain loading tip now says rain can roll in and stop during a battle (12 packs); on a phone the map's title panel sits below the two-row top bar.
