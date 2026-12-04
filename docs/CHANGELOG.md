@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package CARDPOW3 (card power ratings after the reshape)
+- Every card a player can own on Maps 0-50 re-rated after the 12-03 reshape (400 + 400 games a card), and the card editor's power badge rebuilt from it. Measure only, no card changes. Record: `docs/balance/cardpow3-2026-12-04.md`. Flying, Evasive and Swift play above their price, Stealth plays below it, and Wait 3+ / Lumber 2+ cards play far under their budget.
 ## 2026-12-05 Package TUT1205 (tutorial leader)
 - The Wandering Traveller has Wait 2, so Part 2's leader Wait lesson plays; Part 2 now asks you to drag your leader onto the field (it waits until you can pay for them, and Pass stays shut until you do), replacing the old leader-slot tip there (12 packs).
 ## 2026-12-04 Package ROAD54 (third road round)
