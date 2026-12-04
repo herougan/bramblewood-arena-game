@@ -8,6 +8,20 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 
 
 
+## 12-05 00:52-01:48 Owner: lag, battlefield gallery, bees, fungal lines, music, new sea cards, small cards, Maps 0-2 ants and bees, Forestry, skill list, execute the moves
+Verbatim (00:52): "in the master hub, show me what battlefield backgrounds we have designed so far. Im thinking of reusing some of them as the general background during battle, while picking one for the battlefield - up-res-ing it. / Note with the new changes, the game is very laggy. Check visually that you are not redrawing stuff again / The bees in the first few map are too big. Use the high-qual bees instead - remove the small old bees, then reduce the size of those new bees. / The fungal lines in morrel hollow - they lag. Make them lag less."
+Verbatim (01:03): "Note the lag starts the moment you enter the game. its not battlefield only"
+Verbatim (01:12): "are there free classical music we can use?" (answered; decision MUSIC1-1)
+Verbatim (01:43): "Sea Urchin with Rock/Clam hats / Colobocentrotus / Royal flush sea slug / Wrong way salmon image - redo / The small cards - just don't put the name. Put the context pips and cost pips very close together. Same symbols now stack very close together. Normally they should be close, but in here, condensed really tightly. / Notes: Can we spread out the ants and bees abit in the first 3 maps. So the first map is focused on the ants maybe, so 2 of them, then the next one is map 1 or 2. For the bees, the first 1 in map 0 with no flying at lvl 0, the other 2 in map 1."
+Answers (01:46): bees = "Bee sprites on screen"; new sea cards = "You design all. But the 3 new cards are in general - may not ncessarily be assigned now."
+Verbatim (01:48): "Don't introduce forestry till realllly late in the game. Can you show your skill list to me in the master hub? I asked for this before I think - is it in design? I think you can move it to design tab. I realise your cards and map movements changes havent been executed yet. Then release."
+- [ ] PERF1205: lag from boot (home screen first), redraws, Morel Hollow fungal lines
+- [x] HUBBF1: hub Battlefields tab with picks (published 12-05)
+- [ ] UI1205: small cards without the name, pips tight; bee sprites (keep the high-quality ones, drop the small old ones, smaller)
+- [ ] SKDIST3: execute SKDIST2's Maps 21-40 card and map moves; Forestry off Maps 0-40; Maps 0-2 ants and bees spread; 3 new sea cards designed (not placed)
+- [ ] HUBDESIGN1: the skill list (Maps 0-20 list, 21-40 premieres) in the hub's Design tab
+- [ ] ART23: Wrong-Way Salmon redo and the 3 new sea cards (PixelLab needs the owner's sign-in)
+
 ## 12-02 23:08 Owner: Prepare, top-down battlefields
 Verbatim: "New skill Prepare. Can be laid somewhere between Map 18-28. The battlefields, can you generate some samples of them from a topdown view, so it looks like im placing creatures directly onto the field? Highlight the from the top view". Asked what Prepare does; owner: "-N wait to a random ally 'waiting' card".
 - [x] REWFIX1 (from TESTFIX21's rewards-pass, Claude's calls under the standing order): selkie-wavebinder: drop its leftover pack source (unattainable); glowworm-cluster (Ecclesia line) off Map 34 (Ecclesia from 77; no magic on 0-40) → a natural cave card; Volcano Lair: one unique reward on 20-B-4 (keep the fire-drake hatchling, move the caldera wyrm per SUBMAP_KEEP); Smugglers' Grotto's unique card onto its last node.
