@@ -235302,6 +235302,180 @@
    "statBase": 18.25,
    "measuredAt": "2026-12-04T13:40:59.987Z",
    "seconds": 93
+  },
+  "map21|prepare=1": {
+   "key": "prepare=1",
+   "ctx": "map21",
+   "bramble": 15,
+   "id": "prepare",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 1,
+   "nCards": 1,
+   "cards": [
+    "frostmoon-howler"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 1.4552,
+     "lo": 0.3733,
+     "hi": 2.157
+    },
+    {
+     "fights": 400,
+     "m": 1.7639,
+     "lo": 1.344,
+     "hi": 2.4969
+    }
+   ],
+   "fingerprint": "d5de560e99f2",
+   "canonRate": {
+    "m": 0.0412,
+    "lo": 0.0348,
+    "hi": 0.047
+   },
+   "statRate": {
+    "m": 0.0347,
+    "lo": 0.0253,
+    "hi": 0.0475
+   },
+   "kappa": {
+    "m": 0.8416,
+    "lo": 0.6306,
+    "hi": 1.1525
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0437,
+    "worthStat": {
+     "m": -1.2613,
+     "lo": -2.4,
+     "hi": -0.4651
+    }
+   },
+   "test": {
+    "effects": {
+     "prepare": 1
+    },
+    "gain": 0.0488,
+    "worth": {
+     "m": 1.1828,
+     "lo": 0.7448,
+     "hi": 1.7207
+    },
+    "worthRuler": {
+     "m": 1.7639,
+     "lo": 1.344,
+     "hi": 2.4969
+    },
+    "worthStat": {
+     "m": 1.4054,
+     "lo": 0.8406,
+     "hi": 2.2128
+    },
+    "price": 2,
+    "net": -0.2361,
+    "verdict": "within its interval",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 13.5,
+   "measuredAt": "2026-12-04T14:13:02.246Z",
+   "seconds": 298
+  },
+  "map21|prepare=2": {
+   "key": "prepare=2",
+   "ctx": "map21",
+   "bramble": 15,
+   "id": "prepare",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 2,
+   "nCards": 1,
+   "cards": [
+    "bumblebee-queen"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 1.5655,
+     "lo": 0.448,
+     "hi": 2.2758
+    },
+    {
+     "fights": 400,
+     "m": 1.9488,
+     "lo": 1.7192,
+     "hi": 2.7258
+    }
+   ],
+   "fingerprint": "d5de560e99f2",
+   "canonRate": {
+    "m": 0.0412,
+    "lo": 0.0348,
+    "hi": 0.047
+   },
+   "statRate": {
+    "m": 0.0347,
+    "lo": 0.0253,
+    "hi": 0.0475
+   },
+   "kappa": {
+    "m": 0.8416,
+    "lo": 0.6306,
+    "hi": 1.1525
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0437,
+    "worthStat": {
+     "m": -1.2613,
+     "lo": -2.4,
+     "hi": -0.4651
+    }
+   },
+   "test": {
+    "effects": {
+     "prepare": 2
+    },
+    "gain": 0.0588,
+    "worth": {
+     "m": 1.4254,
+     "lo": 1.007,
+     "hi": 2.0174
+    },
+    "worthRuler": {
+     "m": 1.9488,
+     "lo": 1.7192,
+     "hi": 2.7258
+    },
+    "worthStat": {
+     "m": 1.6937,
+     "lo": 1,
+     "hi": 2.5532
+    },
+    "price": 4,
+    "net": -2.0512,
+    "verdict": "over-priced",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 13.5,
+   "measuredAt": "2026-12-04T14:13:22.760Z",
+   "seconds": 20
   }
  }
 }
