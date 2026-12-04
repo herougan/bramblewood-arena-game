@@ -235138,6 +235138,170 @@
    "statBase": 18.25,
    "measuredAt": "2026-12-04T13:18:50.110Z",
    "seconds": 107
+  },
+  "global|tribute=2": {
+   "key": "tribute=2",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "tribute",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 2,
+   "nCards": 3,
+   "cards": [
+    "rivergate-toll-keeper",
+    "sunfeather-nectar-steward",
+    "ford-crane"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 0,
+     "lo": 0,
+     "hi": 0
+    }
+   ],
+   "fingerprint": "d5de560e99f2",
+   "canonRate": {
+    "m": 0.0177,
+    "lo": 0.0145,
+    "hi": 0.0241
+   },
+   "statRate": {
+    "m": 0.0116,
+    "lo": 0.0034,
+    "hi": 0.0206
+   },
+   "kappa": {
+    "m": 0.6541,
+    "lo": 0.1847,
+    "hi": 1.0209
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0112,
+    "worthStat": {
+     "m": -0.973,
+     "lo": -5.7143,
+     "hi": 0.4545
+    }
+   },
+   "test": {
+    "effects": {
+     "tribute": 2
+    },
+    "gain": 0,
+    "worth": {
+     "m": 0,
+     "lo": 0,
+     "hi": 0
+    },
+    "worthRuler": {
+     "m": 0,
+     "lo": 0,
+     "hi": 0
+    },
+    "worthStat": {
+     "m": 0,
+     "lo": 0,
+     "hi": 0
+    },
+    "price": 1,
+    "net": -1,
+    "verdict": "over-priced",
+    "between": [
+     "-",
+     "shell 2 (0.57)"
+    ]
+   },
+   "statBase": 18.25,
+   "measuredAt": "2026-12-04T13:39:03.037Z",
+   "seconds": 15
+  },
+  "global|embolden=2": {
+   "key": "embolden=2",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "embolden",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 2,
+   "nCards": 1,
+   "cards": [
+    "meerkat-sentry"
+   ],
+   "fights": 1000,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 1000,
+     "m": 3.0642,
+     "lo": 2.8791,
+     "hi": 3.6407
+    }
+   ],
+   "fingerprint": "d5de560e99f2",
+   "canonRate": {
+    "m": 0.0242,
+    "lo": 0.0217,
+    "hi": 0.0267
+   },
+   "statRate": {
+    "m": 0.0216,
+    "lo": 0.0174,
+    "hi": 0.0253
+   },
+   "kappa": {
+    "m": 0.8919,
+    "lo": 0.7335,
+    "hi": 1.0392
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.008,
+    "worthStat": {
+     "m": -0.3705,
+     "lo": -0.88,
+     "hi": 0.0564
+    }
+   },
+   "test": {
+    "effects": {
+     "embolden": 2
+    },
+    "gain": 0.0764,
+    "worth": {
+     "m": 3.1546,
+     "lo": 2.7801,
+     "hi": 3.5624
+    },
+    "worthRuler": {
+     "m": 3.0642,
+     "lo": 2.8791,
+     "hi": 3.6407
+    },
+    "worthStat": {
+     "m": 3.5369,
+     "lo": 2.8972,
+     "hi": 4.3758
+    },
+    "price": 3.68,
+    "net": -0.6158,
+    "verdict": "over-priced",
+    "between": [
+     "rage (3.01)",
+     "armor 2 (3.7)"
+    ]
+   },
+   "statBase": 18.25,
+   "measuredAt": "2026-12-04T13:40:59.987Z",
+   "seconds": 93
   }
  }
 }
