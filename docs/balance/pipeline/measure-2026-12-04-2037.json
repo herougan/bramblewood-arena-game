@@ -1,0 +1,257 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-04T12:37:24.826Z",
+ "finished": "2026-12-04T13:07:51.896Z",
+ "durationSec": 1827.1,
+ "args": [
+  "--only-file",
+  "docs/balance/price3/measure-items.json",
+  "--minutes",
+  "30"
+ ],
+ "head": "3c08aa90a",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "d5de560e99f2",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "poisonPowder=2",
+   "poisonPowder=1",
+   "sleepPowder=1",
+   "dogfighter=1",
+   "offspring=1",
+   "delivery=1",
+   "delivery={\"v\":1,\"res\":\"pearl\"}",
+   "delivery={\"v\":1,\"res\":\"uranium\"}",
+   "paralysisPowder=2",
+   "dogfighter=2",
+   "crack=2",
+   "rend=2",
+   "rend={\"v\":1,\"when\":\"play\"}",
+   "harden=2",
+   "harden=1",
+   "wound=2",
+   "prepare=2",
+   "prepare=1",
+   "enfeeble=2",
+   "brittle=2",
+   "masonry=2",
+   "warningColours=2",
+   "excavate=2",
+   "huge",
+   "fortify={\"armor\":1}",
+   "hype=2",
+   "encore",
+   "crack=4",
+   "wound=1",
+   "delivery={\"v\":1,\"res\":\"stone\"}",
+   "delivery={\"v\":1,\"res\":\"metal\"}"
+  ]
+ },
+ "counts": {
+  "items": 32,
+  "measured": 21,
+  "reused": 0,
+  "stopped early": 20,
+  "fights saved": 13800,
+  "left (--minutes)": 11
+ },
+ "changed": [
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "field": "worth",
+   "old": "4.3071",
+   "new": "4.8014 [3.6012, 6.0845] at 200 fights, price on carriers 1"
+  },
+  {
+   "id": "poisonPowder=2",
+   "field": "worth",
+   "old": "7.6177",
+   "new": "7.3571 [5.9983, 8.8113] at 200 fights, price on carriers 7.62"
+  },
+  {
+   "id": "poisonPowder=1",
+   "field": "worth",
+   "old": "4.2203",
+   "new": "3.0792 [2.8366, 3.9767] at 200 fights, price on carriers 4.22"
+  },
+  {
+   "id": "sleepPowder=1",
+   "field": "worth",
+   "old": "4.4228",
+   "new": "5.315 [4.258, 6.8448] at 200 fights, price on carriers 4.42"
+  },
+  {
+   "id": "dogfighter=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.285 [0.0518, 0.6527] at 400 fights, price on carriers 0.35"
+  },
+  {
+   "id": "offspring=1",
+   "field": "worth",
+   "old": "0.4049",
+   "new": "0.9869 [0.4733, 1.6114] at 700 fights, price on carriers 0.365"
+  },
+  {
+   "id": "delivery=1",
+   "field": "worth",
+   "old": "3.6496",
+   "new": "4.2228 [3.0227, 5.1567] at 200 fights, price on carriers 2.5"
+  },
+  {
+   "id": "delivery={\"v\":1,\"res\":\"pearl\"}",
+   "field": "worth",
+   "old": "3.8006",
+   "new": "4.0815 [2.96, 4.86] at 400 fights, price on carriers 0.94"
+  },
+  {
+   "id": "delivery={\"v\":1,\"res\":\"uranium\"}",
+   "field": "worth",
+   "old": "-0.0665",
+   "new": "-0.6344 [-1.14, -0.3163] at 700 fights, price on carriers 0.94"
+  },
+  {
+   "id": "paralysisPowder=2",
+   "field": "worth",
+   "old": "-",
+   "new": "8.63 [7.125, 9.975] at 200 fights, price on carriers 5.57"
+  },
+  {
+   "id": "dogfighter=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.6781 [0.3325, 1.2165] at 400 fights, price on carriers 0.7"
+  },
+  {
+   "id": "crack=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0712 [0, 0.7143] at 200 fights, price on carriers 0.6"
+  },
+  {
+   "id": "rend=2",
+   "field": "worth",
+   "old": "-",
+   "new": "3.1686 [2.8229, 3.9649] at 200 fights, price on carriers 5.29"
+  },
+  {
+   "id": "rend={\"v\":1,\"when\":\"play\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.805 [1.973, 3.153] at 200 fights, price on carriers 1"
+  },
+  {
+   "id": "harden=2",
+   "field": "worth",
+   "old": "-",
+   "new": "2.8097 [1.8348, 3.2339] at 200 fights, price on carriers 2.3"
+  },
+  {
+   "id": "harden=1",
+   "field": "worth",
+   "old": "2.8272",
+   "new": "1.3115 [0.6408, 1.8449] at 1000 fights, price on carriers 2"
+  },
+  {
+   "id": "wound=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4405 [0.1849, 0.9593] at 400 fights, price on carriers 1"
+  },
+  {
+   "id": "prepare=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.7141 [0.285, 1.4086] at 400 fights, price on carriers 4"
+  },
+  {
+   "id": "prepare=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4405 [0.1096, 1.0156] at 400 fights, price on carriers 2"
+  },
+  {
+   "id": "enfeeble=2",
+   "field": "worth",
+   "old": "-",
+   "new": "2.5891 [1.8367, 3.0716] at 200 fights, price on carriers 2.41"
+  },
+  {
+   "id": "brittle=2",
+   "field": "worth",
+   "old": "-",
+   "new": "3.1686 [2.8312, 3.9753] at 200 fights, price on carriers 3.15"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "why": "under-priced: worth 4.8014 against 1 on the carriers"
+  },
+  {
+   "id": "poisonPowder=1",
+   "why": "over-priced: worth 3.0792 against 4.22 on the carriers"
+  },
+  {
+   "id": "delivery=1",
+   "why": "under-priced: worth 4.2228 against 2.5 on the carriers"
+  },
+  {
+   "id": "delivery={\"v\":1,\"res\":\"pearl\"}",
+   "why": "under-priced: worth 4.0815 against 0.94 on the carriers"
+  },
+  {
+   "id": "delivery={\"v\":1,\"res\":\"uranium\"}",
+   "why": "over-priced: worth -0.6344 against 0.94 on the carriers"
+  },
+  {
+   "id": "paralysisPowder=2",
+   "why": "under-priced: worth 8.63 against 5.57 on the carriers"
+  },
+  {
+   "id": "rend=2",
+   "why": "over-priced: worth 3.1686 against 5.29 on the carriers"
+  },
+  {
+   "id": "rend={\"v\":1,\"when\":\"play\"}",
+   "why": "under-priced: worth 2.805 against 1 on the carriers"
+  },
+  {
+   "id": "harden=1",
+   "why": "interval still wide at 1000 fights (se 0.31); measure again with --fights 1000,2000"
+  },
+  {
+   "id": "prepare=2",
+   "why": "over-priced: worth 0.7141 against 4 on the carriers"
+  },
+  {
+   "id": "prepare=1",
+   "why": "over-priced: worth 0.4405 against 2 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 21
+ },
+ "notes": [
+  "11 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-04-2037.json"
+}

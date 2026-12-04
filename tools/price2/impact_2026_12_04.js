@@ -13,7 +13,8 @@ const args = process.argv.slice(2), opt = k=> args.includes(k) ? args[args.index
 const file = opt('--costs') || opt('--patch'); if(!file) { console.error('usage: --costs <table.json> | --patch <patch.json> [--label L] [--out F] [--write-table F]'); process.exit(2); }
 let table = JSON.parse(fs.readFileSync(file, 'utf8'));
 if(opt('--patch')){ const p = table; table = L.J('canonical/skill-costs.json'); Object.assign(table.budget, p.budget || {});
-  Object.entries(p.skills || {}).forEach(([id, v])=>{ const e = table.skills.find(s=> s.id === id); if(!e) throw new Error('no skill ' + id); e.value = v; }); }
+  // 2026-12-04 (PRICE3): a skill's patch may be {value, pow} (a fitted N curve) as well as a plain value
+  Object.entries(p.skills || {}).forEach(([id, v])=>{ const e = table.skills.find(s=> s.id === id); if(!e) throw new Error('no skill ' + id); if(v && typeof v === 'object') Object.assign(e, v); else e.value = v; }); }
 if(opt('--write-table')) fs.writeFileSync(opt('--write-table'), JSON.stringify(table));
 const A = L.load(), B = L.load(table), cards = L.J('canonical/cards.json');
 const rowsOf = ctx=> Object.fromEntries(L.measure(ctx, cards).filter(r=> r.scope === 'm0-50').map(r=> [r.id, r]));

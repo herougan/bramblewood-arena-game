@@ -1,0 +1,7 @@
+["plunder={\"v\":1,\"res\":\"lumber\"}", "poisonPowder=2", "poisonPowder=1", "sleepPowder=1", "dogfighter=1", "offspring=1",
+ "delivery=1", "delivery={\"v\":1,\"res\":\"pearl\"}", "delivery={\"v\":1,\"res\":\"uranium\"}",
+ "paralysisPowder=2", "dogfighter=2", "crack=2", "rend=2", "rend={\"v\":1,\"when\":\"play\"}", "harden=2", "harden=1", "wound=2",
+ "prepare=2", "prepare=1", "enfeeble=2", "brittle=2", "masonry=2", "warningColours=2", "excavate=2", "huge", "fortify={\"armor\":1}",
+ "hype=2", "encore", "crack=4",
+ {"key": "wound=1", "id": "wound", "n": 1, "test": {"wound": 1}},
+ "delivery={\"v\":1,\"res\":\"stone\"}", "delivery={\"v\":1,\"res\":\"metal\"}"]
