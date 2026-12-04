@@ -47649,6 +47649,7 @@ function leaderThroneVfx(uid, opts){
   // chord, a growl for theirs), then the fanfare / war drum under it
   try{ SoundKit.leaderSlam && SoundKit.leaderSlam(enemy); if(enemy){ SoundKit.castleCollapse && SoundKit.castleCollapse(); } else setTimeout(()=>{ try{ SoundKit.leaderFanfare(); }catch(e){} }, 160); }catch(e){}
   vis5LeaderSlam(def, enemy);
+  try{ if(window.FX && FX.V && FX.V.leaderArrive) FX.V.leaderArrive(uidKey0, {defId, at: landed ? 60 : 480}); }catch(e){} // 2026-12-05 (FX1205, F1): a Natural Leader's rings on its slot, inside UIFIX3's one arrival (Low and reduced motion too)
   if(!fxAtLeast('med') || !hasGsap() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const r = el.getBoundingClientRect();
   // the drop: the card falls onto its spot from above, a touch too big, and settles
@@ -57104,6 +57105,7 @@ function fxBatchVfx(ev){
   // 2026-10-19 (package BU): the raid boss's smack still shows under reduced motion, as a flash on the struck cards (FX.F)
   const FX = window.FX; if(!FX || !ev) return;
   if(ev.type === 'powder' && (reducedMotion() || fxLevel() === 'none')){ try{ if(FX.H && FX.H.powder1Event) FX.H.powder1Event(ev, fxEnv()); }catch(e){} return; } // 2026-11-18 (package FXAUD2): the powder keeps its cue at Effects None / reduced motion (no puff)
+  if(reducedMotion() && fxLevel() !== 'none' && FX.V && FX.V.rmEvent){ try{ FX.V.rmEvent(ev, fxEnv()); }catch(e){} } // 2026-12-05 (FX1205): the skill pips' 250 ms static flash and cue under reduced motion
   if((reducedMotion() && ev.type !== 'raidSmack') || fxLevel() === 'none') return;
   let env = null;
   FX_BATCHES.forEach(k=>{ const M = FX[k]; if(!M || typeof M.onEvent !== 'function') return;
