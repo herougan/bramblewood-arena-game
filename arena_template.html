@@ -2996,7 +2996,7 @@
   .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
   @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
   .tfx-gradient{background:linear-gradient(90deg, var(--tfx-g1, var(--accent)), var(--tfx-g2, var(--attack)), var(--tfx-g3, var(--health)), var(--tfx-g1, var(--accent))) 0 50% / 200% 100% repeat-x;
-    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s linear infinite;}
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s steps(30) infinite;} /* 2026-12-05 (PERF1205b): a sliding background repaints the text every frame (2 paints a frame on Home); 30 steps a cycle = 8 repaints a second, the same drift */
   @keyframes tfxGradient{to{background-position:200% 50%;}}
   .home-play .home-sub .tfx-gradient{--tfx-g1:var(--accent-ink); --tfx-g2:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-g3:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
   .po2-rar .tfx-gradient{--tfx-g1:#fff; --tfx-g2:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-g3:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
@@ -5225,7 +5225,7 @@
   .conquest-layout.has-map-art .map-trail-svg line, .conquest-layout.has-map-art .map-trail-svg polyline{stroke:rgba(255,248,225,.85); stroke-width:.75; filter:drop-shadow(0 0 1.2px rgba(0,0,0,.75));}
   .map-decor.map-tree{z-index:0; opacity:.95; filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));}
   .map-decor.map-small{opacity:.85;}
-  .map-mover{position:absolute; z-index:1; pointer-events:none; user-select:none; line-height:1; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); will-change:left, top, transform;}
+  .map-mover{position:absolute; z-index:1; pointer-events:none; user-select:none; line-height:1; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); will-change:transform, translate;} /* 2026-12-05 (PERF1205b): legs move by `translate`, not left / top */
   .map-mover.mv-firefly{filter:drop-shadow(0 0 6px rgba(255,240,120,.95));}
   .map-trail-svg{position:absolute; inset:0; width:100%; height:100%;}
   .map-trail-svg polyline, .map-trail-svg line{fill:none; stroke:rgba(255,255,255,.45); stroke-width:.6; stroke-dasharray:2.2,1.6; stroke-linecap:round;}

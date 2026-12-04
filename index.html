@@ -2996,7 +2996,7 @@
   .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
   @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
   .tfx-gradient{background:linear-gradient(90deg, var(--tfx-g1, var(--accent)), var(--tfx-g2, var(--attack)), var(--tfx-g3, var(--health)), var(--tfx-g1, var(--accent))) 0 50% / 200% 100% repeat-x;
-    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s linear infinite;}
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s steps(30) infinite;} /* 2026-12-05 (PERF1205b): a sliding background repaints the text every frame (2 paints a frame on Home); 30 steps a cycle = 8 repaints a second, the same drift */
   @keyframes tfxGradient{to{background-position:200% 50%;}}
   .home-play .home-sub .tfx-gradient{--tfx-g1:var(--accent-ink); --tfx-g2:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-g3:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
   .po2-rar .tfx-gradient{--tfx-g1:#fff; --tfx-g2:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-g3:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
@@ -5281,7 +5281,7 @@
   .conquest-layout.has-map-art .map-trail-svg line, .conquest-layout.has-map-art .map-trail-svg polyline{stroke:rgba(255,248,225,.85); stroke-width:.75; filter:drop-shadow(0 0 1.2px rgba(0,0,0,.75));}
   .map-decor.map-tree{z-index:0; opacity:.95; filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));}
   .map-decor.map-small{opacity:.85;}
-  .map-mover{position:absolute; z-index:1; pointer-events:none; user-select:none; line-height:1; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); will-change:left, top, transform;}
+  .map-mover{position:absolute; z-index:1; pointer-events:none; user-select:none; line-height:1; transform:translate(-50%,-50%); filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); will-change:transform, translate;} /* 2026-12-05 (PERF1205b): legs move by `translate`, not left / top */
   .map-mover.mv-firefly{filter:drop-shadow(0 0 6px rgba(255,240,120,.95));}
   .map-trail-svg{position:absolute; inset:0; width:100%; height:100%;}
   .map-trail-svg polyline, .map-trail-svg line{fill:none; stroke:rgba(255,255,255,.45); stroke-width:.6; stroke-dasharray:2.2,1.6; stroke-linecap:round;}
@@ -44368,6 +44368,7 @@ M.stopMapAmbience = function(){ if(curAmb){ curAmb.layer.fadeOut(.5); if(curAmb.
 // 2. Day and night on the map (2026-10-15, map-day-night-tint): the map art is graded by the player's clock (or the
 //    atmosphere they picked): dawn blush, dusk amber, night blue with stars, and lantern pools at the fights and spots.
 // ============================================================
+// 2026-12-05 (package PERF1205b): the 16 night stars carry no mix-blend-mode of their own (inside the multiply night layer each opacity step was extra main-thread work); white over the group looks the same
 css('tod', `
 .conquest-layout > .fxe-tod{position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:inherit; animation:fxeTodIn 1.6s ease both;}
 .fxe-tod.tod-dawn{background:linear-gradient(180deg, rgba(255,176,150,.30), rgba(255,214,170,.12) 45%, rgba(120,130,190,.10)); mix-blend-mode:soft-light;}
@@ -44375,7 +44376,7 @@ css('tod', `
 .fxe-tod.tod-dusk{background:linear-gradient(180deg, rgba(255,150,80,.55), rgba(220,120,120,.45) 50%, rgba(110,80,150,.55)); mix-blend-mode:multiply;}
 .fxe-tod.tod-dusk::after{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 50% at 85% 0%, rgba(255,170,90,.32), transparent 70%); mix-blend-mode:screen;}
 .fxe-tod.tod-night{background:radial-gradient(ellipse 120% 90% at 50% 45%, rgba(70,90,170,.62), rgba(30,40,90,.8)); mix-blend-mode:multiply;}
-.fxe-tod.tod-night i{position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; box-shadow:0 0 4px 1px rgba(200,220,255,.8); mix-blend-mode:screen; animation:fxeStar 3s ease-in-out infinite;}
+.fxe-tod.tod-night i{position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; box-shadow:0 0 4px 1px rgba(200,220,255,.8); animation:fxeStar 3s ease-in-out infinite;}
 .fxe-lant{position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; pointer-events:none; z-index:0;
   background:radial-gradient(circle, rgba(255,206,120,.42), rgba(255,170,80,.16) 45%, transparent 70%); animation:fxeLant 3.2s ease-in-out infinite, fxeTodIn 1.6s ease both;}
 .fxe-lant.is-dusk{opacity:.55;}
@@ -62980,7 +62981,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '121da6c2e4bb', BUILD_CARD_HASH = 'cb644ca50bbbb4572ffb1ba80f694d27a87bf687c33c84b2c636436ead783c83';
+const BUILD_ID = '4aaadebcdc63', BUILD_CARD_HASH = 'cb644ca50bbbb4572ffb1ba80f694d27a87bf687c33c84b2c636436ead783c83';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -68372,6 +68373,8 @@ function artWarmAffordsAll(){
   // no Network Information API (Safari, Firefox): a touch-first device is taken for a phone on mobile data, a mouse-first one for a desktop
   try{ const c = navigator.connection; if(!c) return !(window.matchMedia && matchMedia('(pointer: coarse)').matches); return !(c.saveData || c.type === 'cellular' || /(^|-)(2g|3g)$/.test(c.effectiveType || '')); }catch(e){ return true; }
 }
+let warmInflight = 0, warmLastInput = 0;
+try{ ['pointerdown','keydown','wheel','touchstart'].forEach(ev=> window.addEventListener(ev, ()=>{ warmLastInput = performance.now(); }, {passive:true, capture:true})); }catch(e){}
 function warmCardArt(){
   const defs = getCardDefs(), mine = [], rest = [];
   try{
@@ -68387,12 +68390,16 @@ function warmCardArt(){
     const step = deadline=>{
       if(document.hidden){ setTimeout(()=> step(null), 5000); return; }
       if(typeof matchState !== 'undefined' && matchState && !matchState.over){ setTimeout(()=> step(null), 3000); return; } // 2026-12-05 (package PERF1205): no warm-up decoding during a fight (the fight preload has loaded what it shows; the trace showed about 300 image decodes a second beside the board)
-      while(i < urls.length && (!deadline || deadline.timeRemaining() > 4)){
-        const u = urls[i++]; warmedArt.add(u);
-        const img = new Image(); img.decoding = 'async'; if(low) img.fetchPriority = 'low'; img.src = u; if(img.decode) img.decode().catch(()=>{});
-        if(!deadline && i % 12 === 0) break;
+      // 2026-12-05 (package PERF1205b, owner: "the lag starts the moment you enter the game"): the pass used to start every image the idle slice allowed (hundreds at once: 1.2 s of main-thread work in one second at 4x, ~9.5 s after load);
+      // now at most 6 decodes are in flight, 3-4 images a slice (the all-cards pass rests 160 ms between slices), and it stands still for 2 s after any tap / key / scroll, so a phone answers the player first
+      if(performance.now() - warmLastInput < 2000){ setTimeout(()=> step(null), 700); return; }
+      let n = 0;
+      while(i < urls.length && warmInflight < 6 && n < (low ? 3 : 4) && (!deadline || deadline.timeRemaining() > 4)){
+        const u = urls[i++]; warmedArt.add(u); n++;
+        const img = new Image(); img.decoding = 'async'; if(low) img.fetchPriority = 'low'; img.src = u;
+        if(img.decode){ warmInflight++; img.decode().catch(()=>{}).then(()=>{ warmInflight--; }); }
       }
-      if(i < urls.length) idle(step);
+      if(i < urls.length) (warmInflight >= 6 || low ? (f=> setTimeout(()=> idle(f), low ? 160 : 120)) : idle)(step); // the all-cards pass: 3 images, then 160 ms rest, then wait for an idle slice (about a 25% duty at 4x, ~70 s for 900)
     };
     (window.requestIdleCallback || (f=> setTimeout(()=> f(null), 800)))(step);
   };
@@ -85749,7 +85756,7 @@ function startMapAdornments(canvas, map){
 }
 async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
   const alive = ()=> token===mapMoverToken && el.isConnected;
-  const track = ()=>{ const x = parseFloat(el.style.left), y = parseFloat(el.style.top); if(isFinite(x) && isFinite(y) && posStore) posStore[idx] = {x, y}; };
+  const track = ()=>{ if(posStore) posStore[idx] = {x: cur.x, y: cur.y}; }; // (2026-12-05, PERF1205b: the leg's tween stores the in-between spot; this stores the rest spot)
   await sleep(resumed ? 200 + Math.random()*600 : Math.random()*1500);
   while(alive()){
     // Most of the time hop to another plant; sometimes just idle-wander nearby.
@@ -85760,7 +85767,10 @@ async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
     const dur = Math.max(1.2, dist/speed);
     gsap.set(el, {scaleX: emojiFacing(el.textContent, tgt.x < cur.x)});
     const wob = kind==='fish' ? 4 : kind==='firefly' ? 10 : 14;
-    gsap.to(el, {left: tgt.x+'%', top: tgt.y+'%', duration: dur, ease:'sine.inOut', onUpdate: track});
+    // 2026-12-05 (package PERF1205b): the leg moves by the `translate` property (GSAP keeps `transform` for the wobble and the rosette), not by tweening left / top, which laid the map out again every frame (60 layouts a second with 3 butterflies); left / top jump to the target once, at the end of the leg
+    const cv = el.parentElement, cw = (cv && cv.clientWidth) || 0, ch = (cv && cv.clientHeight) || 0, dx = (tgt.x - cur.x)/100*cw, dy = (tgt.y - cur.y)/100*ch, from = cur, prog = {p:0};
+    el.style.left = from.x+'%'; el.style.top = from.y+'%';
+    gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
     gsap.to(el, {y: -wob, duration: .28, repeat: Math.max(1, Math.round(dur/.28)), yoyo:true, ease:'sine.inOut'});
     if(kind==='firefly') gsap.to(el, {opacity:.25, duration:.6, repeat: Math.round(dur/.6), yoyo:true});
     await sleep(dur*1000);

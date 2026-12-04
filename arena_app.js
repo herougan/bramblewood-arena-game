@@ -9725,6 +9725,8 @@ function artWarmAffordsAll(){
   // no Network Information API (Safari, Firefox): a touch-first device is taken for a phone on mobile data, a mouse-first one for a desktop
   try{ const c = navigator.connection; if(!c) return !(window.matchMedia && matchMedia('(pointer: coarse)').matches); return !(c.saveData || c.type === 'cellular' || /(^|-)(2g|3g)$/.test(c.effectiveType || '')); }catch(e){ return true; }
 }
+let warmInflight = 0, warmLastInput = 0;
+try{ ['pointerdown','keydown','wheel','touchstart'].forEach(ev=> window.addEventListener(ev, ()=>{ warmLastInput = performance.now(); }, {passive:true, capture:true})); }catch(e){}
 function warmCardArt(){
   const defs = getCardDefs(), mine = [], rest = [];
   try{
@@ -9740,12 +9742,16 @@ function warmCardArt(){
     const step = deadline=>{
       if(document.hidden){ setTimeout(()=> step(null), 5000); return; }
       if(typeof matchState !== 'undefined' && matchState && !matchState.over){ setTimeout(()=> step(null), 3000); return; } // 2026-12-05 (package PERF1205): no warm-up decoding during a fight (the fight preload has loaded what it shows; the trace showed about 300 image decodes a second beside the board)
-      while(i < urls.length && (!deadline || deadline.timeRemaining() > 4)){
-        const u = urls[i++]; warmedArt.add(u);
-        const img = new Image(); img.decoding = 'async'; if(low) img.fetchPriority = 'low'; img.src = u; if(img.decode) img.decode().catch(()=>{});
-        if(!deadline && i % 12 === 0) break;
+      // 2026-12-05 (package PERF1205b, owner: "the lag starts the moment you enter the game"): the pass used to start every image the idle slice allowed (hundreds at once: 1.2 s of main-thread work in one second at 4x, ~9.5 s after load);
+      // now at most 6 decodes are in flight, 3-4 images a slice (the all-cards pass rests 160 ms between slices), and it stands still for 2 s after any tap / key / scroll, so a phone answers the player first
+      if(performance.now() - warmLastInput < 2000){ setTimeout(()=> step(null), 700); return; }
+      let n = 0;
+      while(i < urls.length && warmInflight < 6 && n < (low ? 3 : 4) && (!deadline || deadline.timeRemaining() > 4)){
+        const u = urls[i++]; warmedArt.add(u); n++;
+        const img = new Image(); img.decoding = 'async'; if(low) img.fetchPriority = 'low'; img.src = u;
+        if(img.decode){ warmInflight++; img.decode().catch(()=>{}).then(()=>{ warmInflight--; }); }
       }
-      if(i < urls.length) idle(step);
+      if(i < urls.length) (warmInflight >= 6 || low ? (f=> setTimeout(()=> idle(f), low ? 160 : 120)) : idle)(step); // the all-cards pass: 3 images, then 160 ms rest, then wait for an idle slice (about a 25% duty at 4x, ~70 s for 900)
     };
     (window.requestIdleCallback || (f=> setTimeout(()=> f(null), 800)))(step);
   };
@@ -27102,7 +27108,7 @@ function startMapAdornments(canvas, map){
 }
 async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
   const alive = ()=> token===mapMoverToken && el.isConnected;
-  const track = ()=>{ const x = parseFloat(el.style.left), y = parseFloat(el.style.top); if(isFinite(x) && isFinite(y) && posStore) posStore[idx] = {x, y}; };
+  const track = ()=>{ if(posStore) posStore[idx] = {x: cur.x, y: cur.y}; }; // (2026-12-05, PERF1205b: the leg's tween stores the in-between spot; this stores the rest spot)
   await sleep(resumed ? 200 + Math.random()*600 : Math.random()*1500);
   while(alive()){
     // Most of the time hop to another plant; sometimes just idle-wander nearby.
@@ -27113,7 +27119,10 @@ async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
     const dur = Math.max(1.2, dist/speed);
     gsap.set(el, {scaleX: emojiFacing(el.textContent, tgt.x < cur.x)});
     const wob = kind==='fish' ? 4 : kind==='firefly' ? 10 : 14;
-    gsap.to(el, {left: tgt.x+'%', top: tgt.y+'%', duration: dur, ease:'sine.inOut', onUpdate: track});
+    // 2026-12-05 (package PERF1205b): the leg moves by the `translate` property (GSAP keeps `transform` for the wobble and the rosette), not by tweening left / top, which laid the map out again every frame (60 layouts a second with 3 butterflies); left / top jump to the target once, at the end of the leg
+    const cv = el.parentElement, cw = (cv && cv.clientWidth) || 0, ch = (cv && cv.clientHeight) || 0, dx = (tgt.x - cur.x)/100*cw, dy = (tgt.y - cur.y)/100*ch, from = cur, prog = {p:0};
+    el.style.left = from.x+'%'; el.style.top = from.y+'%';
+    gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
     gsap.to(el, {y: -wob, duration: .28, repeat: Math.max(1, Math.round(dur/.28)), yoyo:true, ease:'sine.inOut'});
     if(kind==='firefly') gsap.to(el, {opacity:.25, duration:.6, repeat: Math.round(dur/.6), yoyo:true});
     await sleep(dur*1000);

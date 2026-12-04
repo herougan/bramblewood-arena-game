@@ -557,6 +557,7 @@ M.stopMapAmbience = function(){ if(curAmb){ curAmb.layer.fadeOut(.5); if(curAmb.
 // 2. Day and night on the map (2026-10-15, map-day-night-tint): the map art is graded by the player's clock (or the
 //    atmosphere they picked): dawn blush, dusk amber, night blue with stars, and lantern pools at the fights and spots.
 // ============================================================
+// 2026-12-05 (package PERF1205b): the 16 night stars carry no mix-blend-mode of their own (inside the multiply night layer each opacity step was extra main-thread work); white over the group looks the same
 css('tod', `
 .conquest-layout > .fxe-tod{position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:inherit; animation:fxeTodIn 1.6s ease both;}
 .fxe-tod.tod-dawn{background:linear-gradient(180deg, rgba(255,176,150,.30), rgba(255,214,170,.12) 45%, rgba(120,130,190,.10)); mix-blend-mode:soft-light;}
@@ -564,7 +565,7 @@ css('tod', `
 .fxe-tod.tod-dusk{background:linear-gradient(180deg, rgba(255,150,80,.55), rgba(220,120,120,.45) 50%, rgba(110,80,150,.55)); mix-blend-mode:multiply;}
 .fxe-tod.tod-dusk::after{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 50% at 85% 0%, rgba(255,170,90,.32), transparent 70%); mix-blend-mode:screen;}
 .fxe-tod.tod-night{background:radial-gradient(ellipse 120% 90% at 50% 45%, rgba(70,90,170,.62), rgba(30,40,90,.8)); mix-blend-mode:multiply;}
-.fxe-tod.tod-night i{position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; box-shadow:0 0 4px 1px rgba(200,220,255,.8); mix-blend-mode:screen; animation:fxeStar 3s ease-in-out infinite;}
+.fxe-tod.tod-night i{position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; box-shadow:0 0 4px 1px rgba(200,220,255,.8); animation:fxeStar 3s ease-in-out infinite;}
 .fxe-lant{position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; pointer-events:none; z-index:0;
   background:radial-gradient(circle, rgba(255,206,120,.42), rgba(255,170,80,.16) 45%, transparent 70%); animation:fxeLant 3.2s ease-in-out infinite, fxeTodIn 1.6s ease both;}
 .fxe-lant.is-dusk{opacity:.55;}
