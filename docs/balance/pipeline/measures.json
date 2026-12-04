@@ -233975,65 +233975,65 @@
     "sworn-shieldbearer",
     "ringed-seal"
    ],
-   "fights": 1000,
-   "converged": false,
+   "fights": 2000,
+   "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 1.6858,
-     "lo": 1.0864,
-     "hi": 2.2627
+     "fights": 2000,
+     "m": 1.5311,
+     "lo": 1.056,
+     "hi": 1.9099
     }
    ],
    "fingerprint": "d5de560e99f2",
    "canonRate": {
-    "m": 0.0242,
-    "lo": 0.0217,
-    "hi": 0.0267
+    "m": 0.0251,
+    "lo": 0.0238,
+    "hi": 0.0274
    },
    "statRate": {
-    "m": 0.0216,
-    "lo": 0.0174,
-    "hi": 0.0253
+    "m": 0.0244,
+    "lo": 0.0214,
+    "hi": 0.0276
    },
    "kappa": {
-    "m": 0.8919,
-    "lo": 0.7335,
-    "hi": 1.0392
+    "m": 0.9721,
+    "lo": 0.8395,
+    "hi": 1.0752
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.008,
+    "gain": -0.0082,
     "worthStat": {
-     "m": -0.3705,
-     "lo": -0.88,
-     "hi": 0.0564
+     "m": -0.335,
+     "lo": -0.6723,
+     "hi": -0.071
     }
    },
    "test": {
     "effects": {
      "harden": 2
     },
-    "gain": 0.039,
+    "gain": 0.0395,
     "worth": {
-     "m": 1.6109,
-     "lo": 1.2216,
-     "hi": 1.995
+     "m": 1.5712,
+     "lo": 1.2892,
+     "hi": 1.8201
     },
     "worthRuler": {
-     "m": 1.6858,
-     "lo": 1.0864,
-     "hi": 2.2627
+     "m": 1.5311,
+     "lo": 1.056,
+     "hi": 1.9099
     },
     "worthStat": {
-     "m": 1.8061,
-     "lo": 1.351,
-     "hi": 2.3743
+     "m": 1.6164,
+     "lo": 1.3118,
+     "hi": 1.9906
     },
     "price": 2.3,
-    "net": -0.6142,
+    "net": -0.7689,
     "verdict": "over-priced",
     "between": [
      "shell 2 (0.57)",
@@ -234041,8 +234041,8 @@
     ]
    },
    "statBase": 18.25,
-   "measuredAt": "2026-12-04T13:28:52.742Z",
-   "seconds": 46
+   "measuredAt": "2026-12-04T14:04:49.223Z",
+   "seconds": 1427
   },
   "global|wound=2": {
    "key": "wound=2",
