@@ -329,7 +329,6 @@
  "A white bundle on the pack ice, drinking the richest milk in the sea.": "流氷の上の白いかたまり。海でいちばん濃いミルクを飲んでいる。",
  "A whole street of shells, and every one of them is occupied.": "通りじゅう貝殻だらけで、どれも空き家じゃない。",
  "A whole village lives inside the hedge walls.": "生け垣の壁の中に、村がまるごと住んでいる。",
- "A wide clover meadow past the Outskirts — rabbits, bees and mice, and nobody in a hurry.": "外れの先に広がるクローバーの草原――ウサギ、ハチ、ネズミ、そして急いでいる者は誰もいない。",
  "A wide, still pond full of lily pads, beaver dams and very territorial ducks.": "睡蓮の葉、ビーバーのダム、縄張り意識の強いカモでいっぱいの、広く静かな池。",
  "A wingbeat of ash and grit — the first thing anyone opposite it does is cough and freeze.": "灰と砂のはばたき――向かいに立った者は、まず咳きこみ、そして凍りつく。",
  "a Woodland Egg": "森の卵",
@@ -588,7 +587,6 @@
  "Beat the Walrus Icebreaker flawlessly…": "セイウチの砕氷船を無傷で倒す…",
  "Beaver Dam": "ビーバーのダム",
  "Beavers know timber, and timber knows how to throw a rock over a wall.": "ビーバーは木材を知っている。そして木材は、城壁越しに岩を投げる方法を知っている。",
- "Bee Lines": "ハチの直線",
  "Beep beep, and it is already gone.": "ミッミッ、そしてもういない。",
  "Beer": "ビール",
  "Beer: {v1} of {v2}": "ビール：{v2}中{v1}",
@@ -3631,7 +3629,6 @@
  "The Barbican": "バービカン",
  "The basket was a picnic hamper. The patchwork was the bedspread. The bow was always a bow.": "かごはピクニック用のバスケットだった。つぎはぎはベッドカバーだった。弓は最初から弓だった。",
  "The Battlements": "胸壁",
- "The bees fly in straight lines. Straight at you.": "ハチはまっすぐ飛ぶ。まっすぐあなたに向かって。",
  "The beetles and ants call it the cart. It never complains, and it never stops.": "甲虫やアリはそれを荷車と呼ぶ。決して文句を言わず、決して止まらない。",
  "The bell has no clapper. It rings anyway, and something under the moss answers.": "その鐘に舌はない。それでも鳴り、苔の下で何かが応える。",
  "The biggest fish in the sea lives on the smallest things in it.": "海でいちばん大きな魚は、海でいちばん小さなものを食べて生きる。",
@@ -4945,5 +4942,11 @@
  "Open the warm ones first.": "温かいのから開けな。",
  "A tortoise trader, trunks strapped to a mossy shell.": "コケむした甲羅に長持をくくりつけた亀の商人。",
  "Gloomroot Trunks. They smell of deep soil.": "薄闇の根の長持。深い土のにおいがする。",
- "Slow trader, good stock. Take your time.": "のろい商人、品は確か。ゆっくり選びな。"
+ "Slow trader, good stock. Take your time.": "のろい商人、品は確か。ゆっくり選びな。",
+ "Never leaves the pool bare-headed: today a rock, tomorrow a clam shell, and if the tide takes the hat it walks home in a bottle cap.": "帽子なしでは潮だまりを出ない。今日は石、明日は貝殻、潮に帽子をさらわれたら、ビンのふたをかぶって帰る。",
+ "Its flat spines lie like roof shingles, so the surf slides off and nothing pries it from the rock.": "平たいトゲは屋根瓦のように重なり、波は滑り落ち、岩から引きはがせるものはない。",
+ "Five frilled lobes, all of one suit: it flaps through the shallows and deals you a fresh hand.": "ひだのある五枚の葉、すべて同じスート。浅瀬をはためいて、新しい手札を配ってくれる。",
+ "Wing Lines": "翼の直線",
+ "The pigeons fly in straight lines. Straight at you.": "ハトはまっすぐ飛ぶ。まっすぐあなたへ。",
+ "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "外れの先に広がるクローバーの草地——ウサギ、ハト、ネズミ、急ぐ者は誰もいない。"
 }

@@ -2,6 +2,12 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package SKDIST3 (Maps 21-40 skill moves, no Forestry before Map 40, Maps 0-2 ants and bees, three sea cards)
+- SKDIST2's Maps 21-40 plan is on the cards: 24 cards swapped skills so every counted skill premieres on its plan map (Prepare on 21, Momentum / Rend on 22, Pulverise on 30 ...); 8 re-fitted by the budget. Gaps with no card on a list yet (Wound, Stem, Huge, Evolute, Excavate, Maps 37-40) are listed in `docs/design/skdist3-2026-12-05.md`.
+- Forestry is past Map 40 (owner 12-05: "Don't introduce forestry till realllly late"): 11 cards got Foraging, Delivery, Armor or Guardian instead.
+- Maps 0-2: Map 0 is the ants' map (Ant Scout, Worker Ant) with one bee (Honey Bee, no Flying at Level 0); Map 1 takes the Bee Forager, Bee Sentry and Soldier Ant; Map 2 has none ("Bee Lines" is now "Wing Lines"). Decks and texts follow.
+- Three new sea cards, unplaced: Collector Urchin, Shingle Urchin, Royal Flush Sea Slug (names, flavour in 12 languages; art prompts in the doc).
+
 ## 2026-12-05 Package TESTFIX28 (two CI-only failures: ed B#9a, console1's Deep Dark)
 - Forfeit and Admin Auto-win end the fight at once even while the Triggers lesson ("This chip is a trigger") is up. Before, they waited for its Got it, and nothing happened until then (`waitForBlockingCoach`: a forced end never waits on a tip).
 - Tests: ed-2026-10-21's B#9a opens the Triggers lesson before Auto-win, so it always covers the case that hung on CI (a random opening hand with a trigger card), and prints why on failure; B#9 marks the lesson seen. console1 puts its seeded save back when headless Chromium reloads the `file://` page on an empty localStorage (about 1 reload in 3), and checks that the page starts from it. Details: `docs/test-triage-2026-12-03.md`, TESTFIX28.

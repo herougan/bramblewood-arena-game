@@ -18,7 +18,7 @@ Verbatim (01:48): "Don't introduce forestry till realllly late in the game. Can 
 - [ ] PERF1205: lag from boot (home screen first), redraws, Morel Hollow fungal lines
 - [x] HUBBF1: hub Battlefields tab with picks (published 12-05)
 - [ ] UI1205: small cards without the name, pips tight; bee sprites (keep the high-quality ones, drop the small old ones, smaller)
-- [ ] SKDIST3: execute SKDIST2's Maps 21-40 card and map moves; Forestry off Maps 0-40; Maps 0-2 ants and bees spread; 3 new sea cards designed (not placed)
+- [x] SKDIST3 (2026-12-05, docs/design/skdist3-2026-12-05.md): execute SKDIST2's Maps 21-40 card and map moves; Forestry off Maps 0-40; Maps 0-2 ants and bees spread; 3 new sea cards designed (not placed)
 - [ ] HUBDESIGN1: the skill list (Maps 0-20 list, 21-40 premieres) in the hub's Design tab
 - [ ] ART23: Wrong-Way Salmon redo and the 3 new sea cards (PixelLab needs the owner's sign-in)
 

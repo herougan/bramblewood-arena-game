@@ -1,0 +1,118 @@
+{
+ "_about": "LVLFILL1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --fill shingle-urchin --l10 {\"attack\":3,\"health\":10,\"effects\":{\"tide\":true,\"anchor\":true,\"armor\":3}}; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "tables": [
+  {
+   "id": "shingle-urchin",
+   "name": "Shingle Urchin",
+   "from": 1,
+   "learn": {
+    "armor": 2
+   },
+   "rows": [
+    {
+     "L": 1,
+     "stats": "2/6",
+     "skills": "tide, anchor",
+     "use": "62%"
+    },
+    {
+     "L": 2,
+     "stats": "2/6",
+     "skills": "armor 2",
+     "use": "77%"
+    },
+    {
+     "L": 3,
+     "stats": "2/7",
+     "skills": "",
+     "use": "79%"
+    },
+    {
+     "L": 4,
+     "stats": "2/7",
+     "skills": "",
+     "use": "76%"
+    },
+    {
+     "L": 5,
+     "stats": "2/8",
+     "skills": "",
+     "use": "78%"
+    },
+    {
+     "L": 6,
+     "stats": "3/8",
+     "skills": "",
+     "use": "87%"
+    },
+    {
+     "L": 7,
+     "stats": "3/9",
+     "skills": "armor 3",
+     "use": "93%"
+    },
+    {
+     "L": 8,
+     "stats": "3/9",
+     "skills": "",
+     "use": "90%"
+    },
+    {
+     "L": 9,
+     "stats": "3/10",
+     "skills": "",
+     "use": "91%"
+    },
+    {
+     "L": 10,
+     "stats": "3/10",
+     "skills": "",
+     "use": "89%"
+    }
+   ],
+   "warn": []
+  }
+ ],
+ "cards": [
+  {
+   "id": "shingle-urchin",
+   "pkg": "LVLFILL1",
+   "from": {
+    "levelSkills": {
+     "2": {
+      "armor": 1
+     }
+    },
+    "levelBonus": null
+   },
+   "to": {
+    "levelSkills": {
+     "2": {
+      "armor": 2
+     }
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Levels 2-9 filled from its Level 1 (2/6) and Level 10 (3/10) forms: L1 2/6 62%, L2 2/6 77%, L3 2/7 79%, L4 2/7 76%, L5 2/8 78%, L6 3/8 87%, L7 3/9 93%, L8 3/9 90%, L9 3/10 91%, L10 3/10 89%."
+  }
+ ]
+}

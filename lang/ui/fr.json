@@ -329,7 +329,6 @@
  "A white bundle on the pack ice, drinking the richest milk in the sea.": "Une boule blanche sur la banquise, qui boit le lait le plus riche de la mer.",
  "A whole street of shells, and every one of them is occupied.": "Toute une rue de coquilles, et chacune est occupée.",
  "A whole village lives inside the hedge walls.": "Tout un village vit dans les murs de la haie.",
- "A wide clover meadow past the Outskirts — rabbits, bees and mice, and nobody in a hurry.": "Un grand pré de trèfle passé la Lisière : lapins, abeilles et souris, et personne de pressé.",
  "A wide, still pond full of lily pads, beaver dams and very territorial ducks.": "Un grand étang calme rempli de nénuphars, de barrages de castors et de canards très territoriaux.",
  "A wingbeat of ash and grit — the first thing anyone opposite it does is cough and freeze.": "Un battement d’ailes de cendre et de suie : tous ceux qui lui font face toussent, puis se figent.",
  "a Woodland Egg": "un Œuf des bois",
@@ -588,7 +587,6 @@
  "Beat the Walrus Icebreaker flawlessly…": "Battez le Morse brise-glace sans faute…",
  "Beaver Dam": "Barrage de castors",
  "Beavers know timber, and timber knows how to throw a rock over a wall.": "Les castors s’y connaissent en bois, et le bois sait lancer une pierre par-dessus un mur.",
- "Bee Lines": "Lignes d’abeilles",
  "Beep beep, and it is already gone.": "Bip bip, et il est déjà parti.",
  "Beer": "Bière",
  "Beer: {v1} of {v2}": "Bière : {v1} sur {v2}",
@@ -3631,7 +3629,6 @@
  "The Barbican": "La Barbacane",
  "The basket was a picnic hamper. The patchwork was the bedspread. The bow was always a bow.": "Le panier était un panier de pique-nique. Le patchwork était le couvre-lit. L’arc a toujours été un arc.",
  "The Battlements": "Les Remparts",
- "The bees fly in straight lines. Straight at you.": "Les abeilles volent en ligne droite. Droit sur vous.",
  "The beetles and ants call it the cart. It never complains, and it never stops.": "Les scarabées et les fourmis l’appellent la charrette. Il ne se plaint jamais, et ne s’arrête jamais.",
  "The bell has no clapper. It rings anyway, and something under the moss answers.": "La cloche n’a pas de battant. Elle sonne quand même, et quelque chose sous la mousse répond.",
  "The biggest fish in the sea lives on the smallest things in it.": "Le plus gros poisson de la mer vit des plus petites choses qu'elle contient.",
@@ -4945,5 +4942,11 @@
  "Open the warm ones first.": "Ouvre d’abord les chauds.",
  "A tortoise trader, trunks strapped to a mossy shell.": "Une tortue marchande, des malles sanglées sur sa carapace moussue.",
  "Gloomroot Trunks. They smell of deep soil.": "Des Malles de Sombreracine. Elles sentent la terre profonde.",
- "Slow trader, good stock. Take your time.": "Marchand lent, bon stock. Prends ton temps."
+ "Slow trader, good stock. Take your time.": "Marchand lent, bon stock. Prends ton temps.",
+ "Never leaves the pool bare-headed: today a rock, tomorrow a clam shell, and if the tide takes the hat it walks home in a bottle cap.": "Ne quitte jamais la mare nu-tête : un caillou aujourd'hui, une coquille demain, et si la marée emporte le chapeau, il rentre avec un bouchon de bouteille.",
+ "Its flat spines lie like roof shingles, so the surf slides off and nothing pries it from the rock.": "Ses piquants plats se couchent comme des bardeaux, si bien que les vagues glissent dessus et que rien ne le décolle du rocher.",
+ "Five frilled lobes, all of one suit: it flaps through the shallows and deals you a fresh hand.": "Cinq lobes frangés, tous de la même couleur : il bat des lobes dans les hauts-fonds et vous distribue une nouvelle main.",
+ "Wing Lines": "Lignes d'ailes",
+ "The pigeons fly in straight lines. Straight at you.": "Les pigeons volent en ligne droite. Droit sur vous.",
+ "A wide clover meadow past the Outskirts — rabbits, pigeons and mice, and nobody in a hurry.": "Une vaste prairie de trèfle au-delà des Confins — lapins, pigeons et souris, et personne ne se presse."
 }

@@ -1,13 +1,13 @@
 {
  "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "totals": {
-  "add": 16,
-  "addCards": 16,
+  "add": 15,
+  "addCards": 15,
   "addConcept": 0,
   "rm": 31,
-  "rmMove": 12,
-  "rmKeep": 3,
+  "rmMove": 13,
+  "rmKeep": 2,
   "rmDrop": 16,
   "rmStuck": 0
  },
@@ -18,50 +18,10 @@
    "id": "m1",
    "name": "Bramblewood Outskirts",
    "cap": "common",
-   "list": 16,
-   "newHere": 16,
+   "list": 14,
+   "newHere": 14,
    "target": 10,
    "add": [
-    {
-     "key": "forestry",
-     "skill": "Forestry",
-     "have": 0,
-     "cards": [
-      {
-       "id": "land-tiller",
-       "name": "Land Tiller",
-       "rarity": "common",
-       "why": "a meadow forest creature · common · moves from Map 2 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "m1",
-       "land-tiller"
-      ]
-     ],
-     "why": "Forestry is in Map 0's table row and no card on the list carries it"
-    },
-    {
-     "key": "nursing",
-     "skill": "Nursing",
-     "have": 1,
-     "cards": [
-      {
-       "id": "clover-butterfly",
-       "name": "Clover Butterfly",
-       "rarity": "common",
-       "why": "a meadow forest creature · common · moves from Map 10 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "m1",
-       "clover-butterfly"
-      ]
-     ],
-     "why": "Nursing is in Map 0's table row and no card on the list carries it"
-    },
     {
      "key": "swarm",
      "skill": "Swarm",
@@ -81,73 +41,70 @@
       ]
      ],
      "why": "Swarm is in Map 0's table row and no card on the list carries it"
-    }
-   ],
-   "remove": [
-    {
-     "key": "flying",
-     "skill": "Flying",
-     "card": "bee-forager",
-     "cardName": "Bee Forager",
-     "kind": "drop",
-     "to": null,
-     "also": 1,
-     "text": "drop Bee Forager from Map 0 (Map 1 shows Flying too)",
-     "why": "Bee Forager carries Flying, which Map 1's list shows too; here it is New! outside the table row, so the card leaves the list (no later map fits it)",
-     "yes": [],
-     "no": [
-      [
-       "m1",
-       "bee-forager"
-      ]
-     ],
-     "keys": [
-      "flying"
-     ]
     },
     {
-     "key": "flying",
-     "skill": "Flying",
-     "card": "bee-sentry",
-     "cardName": "Bee Sentry",
-     "kind": "drop",
-     "to": null,
-     "also": 1,
-     "text": "drop Bee Sentry from Map 0 (Map 1 shows Flying too)",
-     "why": "Bee Sentry carries Flying, which Map 1's list shows too; here it is New! outside the table row, so the card leaves the list (no later map fits it)",
-     "yes": [],
-     "no": [
+     "key": "foraging",
+     "skill": "Foraging",
+     "have": 0,
+     "cards": [
+      {
+       "id": "hedgerow-shrew",
+       "name": "Hedgerow Shrew",
+       "rarity": "common",
+       "why": "a meadow forest creature · common · moves from Map 1 (carried there)"
+      },
+      {
+       "id": "land-tiller",
+       "name": "Land Tiller",
+       "rarity": "common",
+       "why": "a meadow forest creature · common · moves from Map 2 (carried there)"
+      },
+      {
+       "id": "chipmunk-hoarder",
+       "name": "Chipmunk Hoarder",
+       "rarity": "common",
+       "why": "the squirrel family of the map's list · common · moves from Map 26 (carried there)"
+      }
+     ],
+     "yes": [
       [
        "m1",
-       "bee-sentry"
+       "hedgerow-shrew"
+      ],
+      [
+       "m1",
+       "land-tiller"
+      ],
+      [
+       "m1",
+       "chipmunk-hoarder"
       ]
      ],
-     "keys": [
-      "flying"
-     ]
+     "why": "Foraging is in Map 0's table row and no card on the list carries it"
     }
-   ]
+   ],
+   "remove": []
   },
   {
    "n": 1,
    "id": "mf",
    "name": "Thistlewood",
    "cap": "uncommon",
-   "list": 12,
-   "newHere": 11,
+   "list": 14,
+   "newHere": 14,
    "target": 11,
    "add": [],
    "remove": [
     {
-     "key": "diurnal",
-     "skill": "Diurnal",
+     "key": "flying",
+     "skill": "Flying, Diurnal",
      "card": "robin-redbreast",
      "cardName": "Robin Redbreast",
      "kind": "move",
      "to": 21,
      "also": null,
      "text": "move Robin Redbreast from Map 1 to Map 21 (a later map, outside the table, that fits Robin Redbreast)",
-     "why": "Robin Redbreast carries Diurnal; Map 21's table row has it, so it shows there as intended",
+     "why": "Robin Redbreast carries Flying; Map 21's table row has it, so it shows there as intended",
      "yes": [
       [
        "mt",
@@ -161,7 +118,51 @@
       ]
      ],
      "keys": [
+      "flying",
       "diurnal"
+     ]
+    },
+    {
+     "key": "flying",
+     "skill": "Flying, Nursing",
+     "card": "bee-forager",
+     "cardName": "Bee Forager",
+     "kind": "drop",
+     "to": null,
+     "also": 2,
+     "text": "drop Bee Forager from Map 1 (Map 2 shows Flying too)",
+     "why": "Bee Forager carries Flying, which Map 2's list shows too; here it is New! outside the table row, so the card leaves the list (no later map fits it)",
+     "yes": [],
+     "no": [
+      [
+       "mf",
+       "bee-forager"
+      ]
+     ],
+     "keys": [
+      "flying",
+      "nursing"
+     ]
+    },
+    {
+     "key": "flying",
+     "skill": "Flying",
+     "card": "bee-sentry",
+     "cardName": "Bee Sentry",
+     "kind": "drop",
+     "to": null,
+     "also": 2,
+     "text": "drop Bee Sentry from Map 1 (Map 2 shows Flying too)",
+     "why": "Bee Sentry carries Flying, which Map 2's list shows too; here it is New! outside the table row, so the card leaves the list (no later map fits it)",
+     "yes": [],
+     "no": [
+      [
+       "mf",
+       "bee-sentry"
+      ]
+     ],
+     "keys": [
+      "flying"
      ]
     },
     {
@@ -169,18 +170,13 @@
      "skill": "Foraging",
      "card": "hedgerow-shrew",
      "cardName": "Hedgerow Shrew",
-     "kind": "drop",
-     "to": null,
-     "also": 3,
-     "text": "drop Hedgerow Shrew from Map 1 (Map 3 shows Foraging too)",
-     "why": "Hedgerow Shrew carries Foraging, which Map 3's list shows too; here it is New! outside the table row, so the card leaves the list (no later map fits it)",
+     "kind": "keep",
+     "to": 0,
+     "also": null,
+     "text": "keep Hedgerow Shrew on Map 1 (Map 0 adds Foraging first)",
+     "why": "Foraging is New! here only because no card on Map 0 (whose row has it) carries it yet; the Map 0 add of Foraging shows it first, so Hedgerow Shrew stays",
      "yes": [],
-     "no": [
-      [
-       "mf",
-       "hedgerow-shrew"
-      ]
-     ],
+     "no": [],
      "keys": [
       "foraging"
      ]
@@ -231,6 +227,8 @@
    "replace": {
     "for": [
      "robin-redbreast",
+     "bee-forager",
+     "bee-sentry",
      "hedgerow-shrew",
      "slow-worm",
      "opossum-faker"
@@ -239,7 +237,7 @@
      {
       "id": "forager-ant",
       "name": "Forager Ant",
-      "why": "a meadow forest creature · common · on no list"
+      "why": "a meadow forest creature, the ant family of the map's list · common · on no list"
      },
      {
       "id": "muntjac-barker",
@@ -265,7 +263,7 @@
    "id": "mq",
    "name": "Clovermead",
    "cap": "uncommon",
-   "list": 16,
+   "list": 14,
    "newHere": 10,
    "target": 10,
    "add": [
@@ -291,38 +289,6 @@
     }
    ],
    "remove": [
-    {
-     "key": "forestry",
-     "skill": "Forestry",
-     "card": "land-tiller",
-     "cardName": "Land Tiller",
-     "kind": "keep",
-     "to": 0,
-     "also": null,
-     "text": "keep Land Tiller on Map 2 (Map 0 adds Forestry first)",
-     "why": "Forestry is New! here only because no card on Map 0 (whose row has it) carries it yet; the Map 0 add of Forestry shows it first, so Land Tiller stays",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "forestry"
-     ]
-    },
-    {
-     "key": "forestry",
-     "skill": "Forestry",
-     "card": "rodent-king",
-     "cardName": "Rodent King",
-     "kind": "keep",
-     "to": 0,
-     "also": null,
-     "text": "keep Rodent King on Map 2 (Map 0 adds Forestry first)",
-     "why": "Forestry is New! here only because no card on Map 0 (whose row has it) carries it yet; the Map 0 add of Forestry shows it first, so Rodent King stays",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "forestry"
-     ]
-    },
     {
      "key": "regen",
      "skill": "Regenerate",
@@ -378,8 +344,6 @@
    ],
    "replace": {
     "for": [
-     "land-tiller",
-     "rodent-king",
      "red-backed-salamander",
      "buck-brawler"
     ],
@@ -545,13 +509,13 @@
      "card": "open-ocean-hermit-crab",
      "cardName": "Open-Ocean Hermit Crab",
      "kind": "move",
-     "to": 36,
+     "to": 33,
      "also": null,
-     "text": "move Open-Ocean Hermit Crab from Map 4 to Map 36 (a later map, outside the table, that fits Open-Ocean Hermit Crab)",
-     "why": "Open-Ocean Hermit Crab carries Tide; Map 36's table row has it, so it shows there as intended",
+     "text": "move Open-Ocean Hermit Crab from Map 4 to Map 33 (a later map, outside the table, that fits Open-Ocean Hermit Crab)",
+     "why": "Open-Ocean Hermit Crab carries Tide; Map 33's table row has it, so it shows there as intended",
      "yes": [
       [
-       "mjd",
+       "m4",
        "open-ocean-hermit-crab"
       ]
      ],
