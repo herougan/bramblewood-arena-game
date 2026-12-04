@@ -74,7 +74,118 @@
     }
    },
    "models": {
-    "ols": {
+    "split": {
+     "n": 205,
+     "r2": 0.79,
+     "rmse": 7.18,
+     "b": 2.4,
+     "bSe": 0.18,
+     "a": -7.05,
+     "b2": {
+      "v": 0.71,
+      "se": 0.17,
+      "about": "power per x1 point on Lumber 2+ cards"
+     },
+     "wait": [
+      {
+       "group": "W1",
+       "n": 36,
+       "meanX1": 25.3,
+       "drawbackPower": -9.2,
+       "se": 2.76,
+       "fairCreditN": 3.84,
+       "fairLo": 1.58,
+       "fairHi": 6.09,
+       "creditNowN": 3.79,
+       "meanLevel": 1
+      },
+      {
+       "group": "W2",
+       "n": 110,
+       "meanX1": 29.62,
+       "drawbackPower": -17.03,
+       "se": 2.91,
+       "fairCreditN": 7.11,
+       "fairLo": 4.73,
+       "fairHi": 9.48,
+       "creditNowN": 8.17,
+       "meanLevel": 2
+      },
+      {
+       "group": "W3",
+       "n": 32,
+       "meanX1": 36.41,
+       "drawbackPower": -24.96,
+       "se": 3.47,
+       "fairCreditN": 10.41,
+       "fairLo": 7.58,
+       "fairHi": 13.25,
+       "creditNowN": 13.14,
+       "meanLevel": 3
+      },
+      {
+       "group": "W4+",
+       "n": 14,
+       "meanX1": 47.8,
+       "drawbackPower": -30.88,
+       "se": 4.59,
+       "fairCreditN": 12.88,
+       "fairLo": 9.13,
+       "fairHi": 16.64,
+       "creditNowN": 18.68,
+       "meanLevel": 4.43
+      }
+     ],
+     "lumber": [
+      {
+       "group": "L1",
+       "n": 95,
+       "meanX1": 28.56,
+       "drawbackPower": -23.62,
+       "se": 2.57,
+       "fairCreditN": 9.85,
+       "fairLo": 7.76,
+       "fairHi": 11.95,
+       "creditNowN": 3.15,
+       "meanLevel": 1
+      },
+      {
+       "group": "L2",
+       "n": 67,
+       "meanX1": 31.2,
+       "drawbackPower": -48.68,
+       "se": 2.82,
+       "fairCreditN": 20.31,
+       "fairLo": 18,
+       "fairHi": 22.61,
+       "creditNowN": 6.77,
+       "meanLevel": 2
+      },
+      {
+       "group": "L3+",
+       "n": 25,
+       "meanX1": 43.61,
+       "drawbackPower": -80.26,
+       "se": 4.59,
+       "fairCreditN": 33.48,
+       "fairLo": 29.73,
+       "fairHi": 37.23,
+       "creditNowN": 10.86,
+       "meanLevel": 3.2
+      }
+     ],
+     "solve": {
+      "wait": {
+       "p1": 3.53,
+       "p2": -0.22
+      },
+      "lumber": {
+       "p1": 8.22,
+       "p2": 0.23
+      }
+     }
+    },
+    "pooled": {
      "n": 205,
      "r2": 0.72,
      "rmse": 8.29,
@@ -85,6 +196,7 @@
       {
        "group": "W1",
        "n": 36,
+       "meanX1": 25.3,
        "drawbackPower": -5.86,
        "se": 3.15,
        "fairCreditN": 3.98,
@@ -96,6 +208,7 @@
       {
        "group": "W2",
        "n": 110,
+       "meanX1": 29.62,
        "drawbackPower": -13.54,
        "se": 3.32,
        "fairCreditN": 9.21,
@@ -107,6 +220,7 @@
       {
        "group": "W3",
        "n": 32,
+       "meanX1": 36.41,
        "drawbackPower": -21.82,
        "se": 3.98,
        "fairCreditN": 14.83,
@@ -118,6 +232,7 @@
       {
        "group": "W4+",
        "n": 14,
+       "meanX1": 47.8,
        "drawbackPower": -34.31,
        "se": 5.28,
        "fairCreditN": 23.32,
@@ -131,6 +246,7 @@
       {
        "group": "L1",
        "n": 95,
+       "meanX1": 28.56,
        "drawbackPower": -15.23,
        "se": 2.71,
        "fairCreditN": 10.35,
@@ -142,6 +258,7 @@
       {
        "group": "L2",
        "n": 67,
+       "meanX1": 31.2,
        "drawbackPower": -37.55,
        "se": 2.85,
        "fairCreditN": 25.52,
@@ -153,6 +270,7 @@
       {
        "group": "L3+",
        "n": 25,
+       "meanX1": 43.61,
        "drawbackPower": -54.96,
        "se": 3.89,
        "fairCreditN": 37.35,
@@ -175,57 +293,66 @@
     },
     "tier": {
      "n": 205,
-     "r2": 0.72,
-     "rmse": 8.3,
-     "b": 1.42,
-     "bSe": 0.2,
-     "a": 8.16,
+     "r2": 0.79,
+     "rmse": 7.19,
+     "b": 2.43,
+     "bSe": 0.21,
+     "a": -7.35,
+     "b2": {
+      "v": 0.74,
+      "se": 0.19,
+      "about": "power per x1 point on Lumber 2+ cards"
+     },
      "tier": {
-      "v": 0.59,
-      "se": 1.52
+      "v": -0.34,
+      "se": 1.33
      },
      "wait": [
       {
        "group": "W1",
        "n": 36,
-       "drawbackPower": -5.69,
-       "se": 3.19,
-       "fairCreditN": 4,
-       "fairLo": -0.39,
-       "fairHi": 8.4,
+       "meanX1": 25.3,
+       "drawbackPower": -9.3,
+       "se": 2.8,
+       "fairCreditN": 3.83,
+       "fairLo": 1.57,
+       "fairHi": 6.09,
        "creditNowN": 3.79,
        "meanLevel": 1
       },
       {
        "group": "W2",
        "n": 110,
-       "drawbackPower": -13.07,
-       "se": 3.54,
-       "fairCreditN": 9.19,
-       "fairLo": 4.31,
-       "fairHi": 14.08,
+       "meanX1": 29.62,
+       "drawbackPower": -17.32,
+       "se": 3.11,
+       "fairCreditN": 7.13,
+       "fairLo": 4.62,
+       "fairHi": 9.64,
        "creditNowN": 8.17,
        "meanLevel": 2
       },
       {
        "group": "W3",
        "n": 32,
-       "drawbackPower": -21.13,
-       "se": 4.37,
-       "fairCreditN": 14.86,
-       "fairLo": 8.84,
-       "fairHi": 20.88,
+       "meanX1": 36.41,
+       "drawbackPower": -25.37,
+       "se": 3.82,
+       "fairCreditN": 10.45,
+       "fairLo": 7.37,
+       "fairHi": 13.53,
        "creditNowN": 13.14,
        "meanLevel": 3
       },
       {
        "group": "W4+",
        "n": 14,
-       "drawbackPower": -33.16,
-       "se": 6.05,
-       "fairCreditN": 23.32,
-       "fairLo": 14.98,
-       "fairHi": 31.66,
+       "meanX1": 47.8,
+       "drawbackPower": -31.54,
+       "se": 5.25,
+       "fairCreditN": 12.99,
+       "fairLo": 8.75,
+       "fairHi": 17.22,
        "creditNowN": 18.68,
        "meanLevel": 4.43
       }
@@ -234,97 +361,109 @@
       {
        "group": "L1",
        "n": 95,
-       "drawbackPower": -14.97,
-       "se": 2.79,
-       "fairCreditN": 10.53,
-       "fairLo": 6.68,
-       "fairHi": 14.38,
+       "meanX1": 28.56,
+       "drawbackPower": -23.79,
+       "se": 2.65,
+       "fairCreditN": 9.8,
+       "fairLo": 7.65,
+       "fairHi": 11.94,
        "creditNowN": 3.15,
        "meanLevel": 1
       },
       {
        "group": "L2",
        "n": 67,
-       "drawbackPower": -37.17,
-       "se": 3.01,
-       "fairCreditN": 26.14,
-       "fairLo": 21.99,
-       "fairHi": 30.29,
+       "meanX1": 31.2,
+       "drawbackPower": -48.92,
+       "se": 2.98,
+       "fairCreditN": 20.15,
+       "fairLo": 17.74,
+       "fairHi": 22.55,
        "creditNowN": 6.77,
        "meanLevel": 2
       },
       {
        "group": "L3+",
        "n": 25,
-       "drawbackPower": -54.42,
-       "se": 4.14,
-       "fairCreditN": 38.27,
-       "fairLo": 32.56,
-       "fairHi": 43.98,
+       "meanX1": 43.61,
+       "drawbackPower": -80.64,
+       "se": 4.83,
+       "fairCreditN": 33.21,
+       "fairLo": 29.31,
+       "fairHi": 37.1,
        "creditNowN": 10.86,
        "meanLevel": 3.2
       }
      ],
      "solve": {
       "wait": {
-       "p1": 3.42,
-       "p2": 0.25
+       "p1": 3.53,
+       "p2": -0.22
       },
       "lumber": {
-       "p1": 10.05,
-       "p2": 0.18
+       "p1": 8.18,
+       "p2": 0.22
       }
      }
     },
     "weighted": {
      "n": 205,
-     "r2": 0.7,
-     "rmse": 8.35,
-     "b": 1.38,
-     "bSe": 0.16,
-     "a": 7.58,
+     "r2": 0.78,
+     "rmse": 7.21,
+     "b": 2.4,
+     "bSe": 0.18,
+     "a": -7.81,
+     "b2": {
+      "v": 0.64,
+      "se": 0.16,
+      "about": "power per x1 point on Lumber 2+ cards"
+     },
      "wait": [
       {
        "group": "W1",
        "n": 36,
-       "drawbackPower": -5.5,
-       "se": 3.1,
-       "fairCreditN": 3.99,
-       "fairLo": -0.41,
-       "fairHi": 8.39,
+       "meanX1": 25.3,
+       "drawbackPower": -9.18,
+       "se": 2.68,
+       "fairCreditN": 3.83,
+       "fairLo": 1.64,
+       "fairHi": 6.03,
        "creditNowN": 3.79,
        "meanLevel": 1
       },
       {
        "group": "W2",
        "n": 110,
-       "drawbackPower": -12.78,
-       "se": 3.29,
-       "fairCreditN": 9.26,
-       "fairLo": 4.59,
-       "fairHi": 13.94,
+       "meanX1": 29.62,
+       "drawbackPower": -16.61,
+       "se": 2.85,
+       "fairCreditN": 6.93,
+       "fairLo": 4.6,
+       "fairHi": 9.26,
        "creditNowN": 8.17,
        "meanLevel": 2
       },
       {
        "group": "W3",
        "n": 32,
-       "drawbackPower": -20.9,
-       "se": 3.97,
-       "fairCreditN": 15.15,
-       "fairLo": 9.51,
-       "fairHi": 20.8,
+       "meanX1": 36.41,
+       "drawbackPower": -24.24,
+       "se": 3.42,
+       "fairCreditN": 10.12,
+       "fairLo": 7.32,
+       "fairHi": 12.92,
        "creditNowN": 13.14,
        "meanLevel": 3
       },
       {
        "group": "W4+",
        "n": 14,
-       "drawbackPower": -32.47,
-       "se": 5.22,
-       "fairCreditN": 23.55,
-       "fairLo": 16.13,
-       "fairHi": 30.96,
+       "meanX1": 47.8,
+       "drawbackPower": -29.14,
+       "se": 4.48,
+       "fairCreditN": 12.16,
+       "fairLo": 8.5,
+       "fairHi": 15.83,
        "creditNowN": 18.68,
        "meanLevel": 4.43
       }
@@ -333,97 +472,109 @@
       {
        "group": "L1",
        "n": 95,
-       "drawbackPower": -14.39,
-       "se": 2.8,
-       "fairCreditN": 10.43,
-       "fairLo": 6.46,
-       "fairHi": 14.41,
+       "meanX1": 28.56,
+       "drawbackPower": -23.96,
+       "se": 2.64,
+       "fairCreditN": 10,
+       "fairLo": 7.84,
+       "fairHi": 12.16,
        "creditNowN": 3.15,
        "meanLevel": 1
       },
       {
        "group": "L2",
        "n": 67,
-       "drawbackPower": -35.27,
-       "se": 2.91,
-       "fairCreditN": 25.57,
-       "fairLo": 21.44,
-       "fairHi": 29.71,
+       "meanX1": 31.2,
+       "drawbackPower": -48.51,
+       "se": 2.93,
+       "fairCreditN": 20.25,
+       "fairLo": 17.85,
+       "fairHi": 22.65,
        "creditNowN": 6.77,
        "meanLevel": 2
       },
       {
        "group": "L3+",
        "n": 25,
-       "drawbackPower": -51.99,
-       "se": 3.88,
-       "fairCreditN": 37.7,
-       "fairLo": 32.18,
-       "fairHi": 43.22,
+       "meanX1": 43.61,
+       "drawbackPower": -80.57,
+       "se": 4.71,
+       "fairCreditN": 33.63,
+       "fairLo": 29.78,
+       "fairHi": 37.49,
        "creditNowN": 10.86,
        "meanLevel": 3.2
       }
      ],
      "solve": {
       "wait": {
-       "p1": 3.44,
-       "p2": 0.26
+       "p1": 3.52,
+       "p2": -0.25
       },
       "lumber": {
-       "p1": 9.87,
-       "p2": 0.18
+       "p1": 8.28,
+       "p2": 0.22
       }
      }
     },
     "noOwner": {
      "n": 183,
-     "r2": 0.73,
-     "rmse": 8.39,
-     "b": 1.47,
-     "bSe": 0.17,
-     "a": 8.34,
+     "r2": 0.8,
+     "rmse": 7.33,
+     "b": 2.39,
+     "bSe": 0.19,
+     "a": -7.78,
+     "b2": {
+      "v": 0.73,
+      "se": 0.18,
+      "about": "power per x1 point on Lumber 2+ cards"
+     },
      "wait": [
       {
        "group": "W1",
        "n": 32,
-       "drawbackPower": -5.08,
-       "se": 3.47,
-       "fairCreditN": 3.46,
-       "fairLo": -1.17,
-       "fairHi": 8.1,
+       "meanX1": 25.89,
+       "drawbackPower": -7.67,
+       "se": 3.05,
+       "fairCreditN": 3.21,
+       "fairLo": 0.71,
+       "fairHi": 5.71,
        "creditNowN": 3.79,
        "meanLevel": 1
       },
       {
        "group": "W2",
        "n": 100,
-       "drawbackPower": -13.36,
-       "se": 3.62,
-       "fairCreditN": 9.11,
-       "fairLo": 4.27,
-       "fairHi": 13.94,
+       "meanX1": 29.87,
+       "drawbackPower": -16.01,
+       "se": 3.18,
+       "fairCreditN": 6.7,
+       "fairLo": 4.09,
+       "fairHi": 9.31,
        "creditNowN": 8.17,
        "meanLevel": 2
       },
       {
        "group": "W3",
        "n": 28,
-       "drawbackPower": -22.04,
-       "se": 4.38,
-       "fairCreditN": 15.02,
-       "fairLo": 9.18,
-       "fairHi": 20.87,
+       "meanX1": 37.04,
+       "drawbackPower": -24.35,
+       "se": 3.84,
+       "fairCreditN": 10.2,
+       "fairLo": 7.05,
+       "fairHi": 13.34,
        "creditNowN": 13.14,
        "meanLevel": 3
       },
       {
        "group": "W4+",
        "n": 13,
-       "drawbackPower": -32.8,
-       "se": 5.73,
-       "fairCreditN": 22.36,
-       "fairLo": 14.7,
-       "fairHi": 30.02,
+       "meanX1": 48.22,
+       "drawbackPower": -29.17,
+       "se": 5.03,
+       "fairCreditN": 12.21,
+       "fairLo": 8.08,
+       "fairHi": 16.34,
        "creditNowN": 18.68,
        "meanLevel": 4.38
       }
@@ -432,97 +583,109 @@
       {
        "group": "L1",
        "n": 86,
-       "drawbackPower": -15.76,
-       "se": 3.02,
-       "fairCreditN": 10.74,
-       "fairLo": 6.71,
-       "fairHi": 14.77,
+       "meanX1": 28.88,
+       "drawbackPower": -23.76,
+       "se": 2.85,
+       "fairCreditN": 9.95,
+       "fairLo": 7.61,
+       "fairHi": 12.28,
        "creditNowN": 3.15,
        "meanLevel": 1
       },
       {
        "group": "L2",
        "n": 60,
-       "drawbackPower": -38.62,
-       "se": 3.13,
-       "fairCreditN": 26.32,
-       "fairLo": 22.14,
-       "fairHi": 30.5,
+       "meanX1": 31.17,
+       "drawbackPower": -48.9,
+       "se": 3.07,
+       "fairCreditN": 20.47,
+       "fairLo": 17.95,
+       "fairHi": 22.99,
        "creditNowN": 6.77,
        "meanLevel": 2
       },
       {
        "group": "L3+",
        "n": 24,
-       "drawbackPower": -56.32,
-       "se": 4.2,
-       "fairCreditN": 38.39,
-       "fairLo": 32.78,
-       "fairHi": 44.01,
+       "meanX1": 43.87,
+       "drawbackPower": -80.96,
+       "se": 4.95,
+       "fairCreditN": 33.89,
+       "fairLo": 29.83,
+       "fairHi": 37.95,
        "creditNowN": 10.86,
        "meanLevel": 3.21
       }
      ],
      "solve": {
       "wait": {
-       "p1": 3.38,
-       "p2": 0.25
+       "p1": 3.25,
+       "p2": -0.17
       },
       "lumber": {
-       "p1": 10.31,
-       "p2": 0.09
+       "p1": 8.29,
+       "p2": 0.23
       }
      }
     },
     "maps0to20": {
      "n": 115,
-     "r2": 0.67,
-     "rmse": 7.58,
-     "b": 1.54,
-     "bSe": 0.3,
-     "a": 5.72,
+     "r2": 0.74,
+     "rmse": 6.83,
+     "b": 2.58,
+     "bSe": 0.34,
+     "a": -7.69,
+     "b2": {
+      "v": 0.93,
+      "se": 0.29,
+      "about": "power per x1 point on Lumber 2+ cards"
+     },
      "wait": [
       {
        "group": "W1",
        "n": 15,
-       "drawbackPower": -10.35,
-       "se": 4.1,
-       "fairCreditN": 6.71,
-       "fairLo": 1.5,
-       "fairHi": 11.92,
+       "meanX1": 22.72,
+       "drawbackPower": -14.83,
+       "se": 3.8,
+       "fairCreditN": 5.75,
+       "fairLo": 2.86,
+       "fairHi": 8.64,
        "creditNowN": 3.79,
        "meanLevel": 1
       },
       {
        "group": "W2",
        "n": 67,
-       "drawbackPower": -16.16,
-       "se": 4.53,
-       "fairCreditN": 10.47,
-       "fairLo": 4.71,
-       "fairHi": 16.22,
+       "meanX1": 27.67,
+       "drawbackPower": -21.89,
+       "se": 4.24,
+       "fairCreditN": 8.49,
+       "fairLo": 5.27,
+       "fairHi": 11.71,
        "creditNowN": 8.17,
        "meanLevel": 2
       },
       {
        "group": "W3",
        "n": 17,
-       "drawbackPower": -24.82,
-       "se": 5.77,
-       "fairCreditN": 16.08,
-       "fairLo": 8.75,
-       "fairHi": 23.41,
+       "meanX1": 34.07,
+       "drawbackPower": -30.6,
+       "se": 5.33,
+       "fairCreditN": 11.87,
+       "fairLo": 7.82,
+       "fairHi": 15.92,
        "creditNowN": 13.14,
        "meanLevel": 3
       },
       {
        "group": "W4+",
        "n": 8,
-       "drawbackPower": -35.31,
-       "se": 7.99,
-       "fairCreditN": 22.88,
-       "fairLo": 12.73,
-       "fairHi": 33.03,
+       "meanX1": 44.43,
+       "drawbackPower": -37.99,
+       "se": 7.23,
+       "fairCreditN": 14.73,
+       "fairLo": 9.24,
+       "fairHi": 20.22,
        "creditNowN": 18.68,
        "meanLevel": 4.25
       }
@@ -531,44 +694,47 @@
       {
        "group": "L1",
        "n": 56,
-       "drawbackPower": -14.4,
-       "se": 3.83,
-       "fairCreditN": 9.33,
-       "fairLo": 4.47,
-       "fairHi": 14.19,
+       "meanX1": 27.04,
+       "drawbackPower": -23.54,
+       "se": 3.9,
+       "fairCreditN": 9.13,
+       "fairLo": 6.16,
+       "fairHi": 12.09,
        "creditNowN": 3.15,
        "meanLevel": 1
       },
       {
        "group": "L2",
        "n": 38,
-       "drawbackPower": -33.09,
-       "se": 4.2,
-       "fairCreditN": 21.44,
-       "fairLo": 16.1,
-       "fairHi": 26.78,
+       "meanX1": 29.48,
+       "drawbackPower": -44.92,
+       "se": 4.46,
+       "fairCreditN": 17.42,
+       "fairLo": 14.03,
+       "fairHi": 20.81,
        "creditNowN": 6.77,
        "meanLevel": 2
       },
       {
        "group": "L3+",
        "n": 11,
-       "drawbackPower": -49.36,
-       "se": 5.89,
-       "fairCreditN": 31.97,
-       "fairLo": 24.49,
-       "fairHi": 39.46,
+       "meanX1": 41.69,
+       "drawbackPower": -75.03,
+       "se": 7.36,
+       "fairCreditN": 29.1,
+       "fairLo": 23.5,
+       "fairHi": 34.69,
        "creditNowN": 10.86,
        "meanLevel": 3.27
       }
      ],
      "solve": {
       "wait": {
-       "p1": 4.6,
-       "p2": -0.01
+       "p1": 4.4,
+       "p2": -0.34
       },
       "lumber": {
-       "p1": 8.76,
+       "p1": 7.65,
        "p2": -0.03
       }
      }
@@ -603,15 +769,15 @@
     },
     "fit": {
      "wait": [
-      4.3,
-      9.18,
-      14.64,
-      20.69
+      3.86,
+      7.22,
+      10.05,
+      12.38
      ],
      "lumber": [
-      11.7,
-      23.75,
-      36.15
+      9.87,
+      20.27,
+      31.21
      ]
     }
    },

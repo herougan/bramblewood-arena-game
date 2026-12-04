@@ -1,0 +1,1761 @@
+{
+ "_about": "PRICE2 (2026-12-04): tools/price2/impact_2026_12_04.js --patch docs/balance/cardpow4/patch-wait-linear.json --label wait-linear --out docs/balance/cardpow4/impact-wait-linear.json --write-table /tmp/cp4/table-wait-linear.json",
+ "label": "wait-linear",
+ "costs": "docs/balance/cardpow4/patch-wait-linear.json",
+ "cards": 619,
+ "moved": 461,
+ "testBand": {
+  "leave": {
+   "n": 76,
+   "over": 76,
+   "owner": 10
+  },
+  "enter": 0,
+  "outAfter": 85,
+  "outBefore": 9
+ },
+ "fillBand": {
+  "leave": {
+   "n": 47,
+   "over": 47,
+   "owner": 7
+  },
+  "enter": 3,
+  "outAfter": 83,
+  "outBefore": 39,
+  "overAfter": 47,
+  "under85After": 36
+ },
+ "lists": {
+  "testBand": {
+   "leave": [
+    {
+     "id": "caustic-scorpion",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 102.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "yeti",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 112,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "otter-shieldback",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 96.5,
+     "fillAfter": 101.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "great-horned-owl",
+     "map": 25,
+     "owner": false,
+     "fillBefore": 91.3,
+     "fillAfter": 97.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "trapdoor-spider",
+     "map": 10,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 99.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fungal-colossus",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 94.7,
+     "fillAfter": 102.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "elder-willow",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 92.6,
+     "fillAfter": 109,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "reef-shark",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 96.8,
+     "fillAfter": 104.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "quillguard",
+     "map": 10,
+     "owner": false,
+     "fillBefore": 94.1,
+     "fillAfter": 98.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "komodo-warlord",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92.8,
+     "fillAfter": 102.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "crocodile-ambusher",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 94.2,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "octopus-tactician",
+     "map": 9,
+     "owner": false,
+     "fillBefore": 95.2,
+     "fillAfter": 98.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "eyrie-warden",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 95.4,
+     "fillAfter": 101.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "grizzly-vanguard",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 92.1,
+     "fillAfter": 99.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-warlord",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92,
+     "fillAfter": 104.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "elderhorn-monarch",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 108.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fox-warchief",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 95.3,
+     "fillAfter": 99.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "riverworks-bastion",
+     "map": 6,
+     "owner": true,
+     "fillBefore": 92.2,
+     "fillAfter": 109.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "venomlord-serpent",
+     "map": 8,
+     "owner": true,
+     "fillBefore": 96.2,
+     "fillAfter": 103.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cataphract-destrier",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 108.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "bog-behemoth",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 92,
+     "fillAfter": 102.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "buck-brawler",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 98.1,
+     "fillAfter": 102.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "ancient-sloth-titan",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92.5,
+     "fillAfter": 111.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sea-turtle-elder",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 90.7,
+     "fillAfter": 98.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "stalactite-golem",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.2,
+     "fillAfter": 104.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "deep-cave-troll",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.3,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "quillback-elder",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 92,
+     "fillAfter": 95.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "chipmunk-hoarder",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 92.5,
+     "fillAfter": 93.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "magma-titan",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "fen-mink",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 99.2,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 100,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "otter-ferryman",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "stoat-cutthroat",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 97.4,
+     "fillAfter": 98.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "old-shell",
+     "map": 4,
+     "owner": true,
+     "fillBefore": 92,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "hush-wing-spy",
+     "map": 22,
+     "owner": false,
+     "fillBefore": 90.1,
+     "fillAfter": 91.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "sunspire-choirmother",
+     "map": 20,
+     "owner": false,
+     "fillBefore": 96.9,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "truce-heron",
+     "map": 14,
+     "owner": false,
+     "fillBefore": 95.7,
+     "fillAfter": 99.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "badger-lumberjack",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 99.3,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "marching-elephant",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 105.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "siege-rhino",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 105.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "otter-flag-bearer",
+     "map": 6,
+     "owner": false,
+     "fillBefore": 93.1,
+     "fillAfter": 94.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "glass-octopus",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "scree-goat",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 95.6,
+     "fillAfter": 99.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "puffball-bombardier",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 92.9,
+     "fillAfter": 94.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ironback-gorilla",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 104,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "hercules-beetle",
+     "map": 18,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 95.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "archerfish",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98.1,
+     "fillAfter": 99.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "map": 19,
+     "owner": false,
+     "fillBefore": 98.2,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ibex-rockcaller",
+     "map": 25,
+     "owner": false,
+     "fillBefore": 90.4,
+     "fillAfter": 93.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "anaconda-coil",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "fire-hawk",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 96,
+     "fillAfter": 100,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "horned-lizard",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.7,
+     "fillAfter": 92.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "marshal-tuskwell",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 92.5,
+     "fillAfter": 101.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "fathom-leviathan",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 92.3,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "amber-cicada",
+     "map": 9,
+     "owner": false,
+     "fillBefore": 90.6,
+     "fillAfter": 98.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "old-sturgeon",
+     "map": 1,
+     "owner": true,
+     "fillBefore": 93.2,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "alligator-gar",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 92.5,
+     "fillAfter": 96.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "greater-siren",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 92.4,
+     "fillAfter": 96.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "raft-spider",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 98.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "leopard-slug",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 99.7,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "beluga",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 96.5,
+     "fillAfter": 100.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "greenland-shark",
+     "map": 23,
+     "owner": false,
+     "fillBefore": 88.4,
+     "fillAfter": 95.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ironclaw-fiddler",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 93,
+     "fillAfter": 99.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "inland-taipan",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 101.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "gnawed-matriarch",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 96.2,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "granite-ox-golem",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 91.8,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "man-o-war",
+     "map": 5,
+     "owner": false,
+     "fillBefore": 91.5,
+     "fillAfter": 95.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cobalt-talon-honour-guard",
+     "map": 8,
+     "owner": false,
+     "fillBefore": 88.9,
+     "fillAfter": 90.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "matamata",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 96.1,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "shoebill",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 96.5,
+     "fillAfter": 100.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "tidefolk-harpooner",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.4,
+     "fillAfter": 101.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "opossum-faker",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 100.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nightgrazer-tapir",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 99.6,
+     "fillAfter": 103.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "gloomcanopy-harpy",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 98.9,
+     "fillAfter": 101.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "crimson-wing-duelmaster",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "ford-giant-salamander",
+     "map": 50,
+     "owner": false,
+     "fillBefore": 97.4,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    }
+   ],
+   "enter": []
+  },
+  "fillBand": {
+   "leave": [
+    {
+     "id": "caustic-scorpion",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 102.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "yeti",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 112,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "otter-shieldback",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 96.5,
+     "fillAfter": 101.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fungal-colossus",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 94.7,
+     "fillAfter": 102.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "elder-willow",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 92.6,
+     "fillAfter": 109,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "reef-shark",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 96.8,
+     "fillAfter": 104.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "komodo-warlord",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92.8,
+     "fillAfter": 102.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "crocodile-ambusher",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 94.2,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "eyrie-warden",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 95.4,
+     "fillAfter": 101.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-warlord",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92,
+     "fillAfter": 104.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "elderhorn-monarch",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 108.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "riverworks-bastion",
+     "map": 6,
+     "owner": true,
+     "fillBefore": 92.2,
+     "fillAfter": 109.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "venomlord-serpent",
+     "map": 8,
+     "owner": true,
+     "fillBefore": 96.2,
+     "fillAfter": 103.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cataphract-destrier",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 108.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "bog-behemoth",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 92,
+     "fillAfter": 102.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "buck-brawler",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 98.1,
+     "fillAfter": 102.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "ancient-sloth-titan",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92.5,
+     "fillAfter": 111.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "stalactite-golem",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.2,
+     "fillAfter": 104.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "deep-cave-troll",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.3,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "magma-titan",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "fen-mink",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 99.2,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "otter-ferryman",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "old-shell",
+     "map": 4,
+     "owner": true,
+     "fillBefore": 92,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sunspire-choirmother",
+     "map": 20,
+     "owner": false,
+     "fillBefore": 96.9,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "badger-lumberjack",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 99.3,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "marching-elephant",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 105.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "siege-rhino",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 105.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "glass-octopus",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ironback-gorilla",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 104,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "map": 19,
+     "owner": false,
+     "fillBefore": 98.2,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "anaconda-coil",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "marshal-tuskwell",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 92.5,
+     "fillAfter": 101.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "fathom-leviathan",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 92.3,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "old-sturgeon",
+     "map": 1,
+     "owner": true,
+     "fillBefore": 93.2,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "leopard-slug",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 99.7,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "beluga",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 96.5,
+     "fillAfter": 100.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "inland-taipan",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 101.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "gnawed-matriarch",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 96.2,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "granite-ox-golem",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 91.8,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "matamata",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 96.1,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "shoebill",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 96.5,
+     "fillAfter": 100.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "tidefolk-harpooner",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.4,
+     "fillAfter": 101.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "opossum-faker",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 100.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nightgrazer-tapir",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 99.6,
+     "fillAfter": 103.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "gloomcanopy-harpy",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 98.9,
+     "fillAfter": 101.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "crimson-wing-duelmaster",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "ford-giant-salamander",
+     "map": 50,
+     "owner": false,
+     "fillBefore": 97.4,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    }
+   ],
+   "enter": [
+    {
+     "id": "frost-thistle-lynx",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 84.9,
+     "fillAfter": 85.8,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "ember-centipede",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 84.6,
+     "fillAfter": 85.7,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "pond-algae",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 84.7,
+     "fillAfter": 86.2,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    }
+   ]
+  },
+  "moved": 461
+ }
+}
