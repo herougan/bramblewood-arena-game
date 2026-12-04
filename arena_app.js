@@ -50512,10 +50512,13 @@ let coachPendingId = null;
 async function waitForBlockingCoach(m){
   if(!m || m.adminTest || !COACH_MODES.has(m.mode)) return;
   if(m.mode === 'liveRanked' || m.liveReplaying) return; // 2026-11-02 (FIX4): a live match never waits on a tip (see maybeShowCoachTip)
+  // 2026-12-05 (TESTFIX28): a forced end (Forfeit, Auto-win) has no fight to miss, so it never waits on a tip: Auto-win under the Triggers
+  // lesson (a pause tip, opened by a random opening hand) hung until Got it (ed B#9a on CI); the lesson gate leaves Forfeit / Auto-win pressable
+  if(m.forcedWinner != null) return;
   try{ maybeShowCoachTip(); }catch(e){}
   if(!(coachOpen && coachOpen.tip && (coachOpen.tip.block || coachOpen.tip.pause))) return;
   m._coachWait = true; document.documentElement.classList.add('bw-coach-wait');
-  try{ while(matchState === m && !m.over && coachOpen && coachOpen.tip && (coachOpen.tip.block || coachOpen.tip.pause)) await sleep(150); }
+  try{ while(matchState === m && !m.over && m.forcedWinner == null && coachOpen && coachOpen.tip && (coachOpen.tip.block || coachOpen.tip.pause)) await sleep(150); }
   finally{ m._coachWait = false; document.documentElement.classList.remove('bw-coach-wait'); }
   await sleep(250);
 }

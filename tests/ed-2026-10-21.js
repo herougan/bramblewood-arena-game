@@ -112,7 +112,9 @@ async function browser(){
     // ===== #9 (non-admin): the last blow lands, Quit during the end sign, Continue
     { const [ctx, pg] = await open(1366, false);
       ok(await startFight(pg), 'B#9 a Map 0 skirmish started');
-      await pg.evaluate("saveResumeSnapshot(); window.__edStale = localStorage.getItem(RESUME_KEY); 1");
+      // 2026-12-05 (TESTFIX28): a random opening hand with a trigger card opens the Triggers lesson (a pause tip), and a real round waits for its
+      // Got it (as PRFIX / TESTFIX17): seen, as for a player who had it, so the last blow below does not hang on the hand
+      await pg.evaluate("skipTriggerLesson(); hideCoachTip(); saveResumeSnapshot(); window.__edStale = localStorage.getItem(RESUME_KEY); 1");
       ok(await pg.evaluate("!!window.__edStale && JSON.parse(window.__edStale).matchUid === matchState.matchUid"), 'B#9 a resume save of this match exists before the last round (as Quit keeps)');
       const g0 = await gold(pg);
       await pg.evaluate("window.__edM = matchState; matchState.players[2].hq.shield = 0; matchState.players[2].hq.hp = 0; resolveRound(); 1"); // the enemy bramble at 0: a real last blow
@@ -154,11 +156,14 @@ async function browser(){
     // ===== #9 (admin): Auto-win, Quit at once, Continue, Auto-win again
     { const [ctx, pg] = await open(1366, true);
       ok(await startFight(pg), 'B#9a the fight started (admin)');
+      // 2026-12-05 (TESTFIX28): CI hung here (decided:false, enemy HQ 0, round 1) when the random opening hand opened the Triggers lesson (a pause tip):
+      // the auto-win's round waited for its Got it. The lesson is opened on purpose now, so this always covers it (waitForBlockingCoach: a forced end never waits)
+      ok(await pg.evaluate("(()=>{ showCoachTip(TRIGGER_LESSON[0], hqTileEl('B') || document.getElementById('rowMine')); return !!(coachOpen && coachOpen.tip && coachOpen.tip.pause); })()"), 'B#9a the Triggers lesson (a pause tip) is up as Auto-win is pressed');
       await pg.evaluate("saveResumeSnapshot(); window.__edStale = localStorage.getItem(RESUME_KEY); window.__edM = matchState; adminAutoWin(); 1");
       // 2026-11-19 (TESTFIX7): the auto-win's round decides 30-310 ms after the click (measured, one box); a flat 150 ms wait quit before it on a loaded machine
       // 2026-11-22 (TESTFIX8): the full run (browser parts back on) still ran out of the 5 s ceiling (decided:false, enemy HQ already 0); up to 20 s now
       await pg.evaluate("(async()=>{ for(let i = 0; i < 1000 && !window.__edM.resultDecided; i++) await new Promise(r=> setTimeout(r, 20)); })()"); // Quit as soon as it is decided
-      const q = await pg.evaluate("(()=>{ const was = matchState; leaveMatchResumable(); return {stays: matchState === was, snap: localStorage.getItem(RESUME_KEY), decided: !!window.__edM.resultDecided}; })()");
+      const q = await pg.evaluate("(()=>{ const m = window.__edM, was = matchState, why = {tip: coachOpen && coachOpen.tip ? coachOpen.tip.id : null, coachWait: !!m._coachWait, resolving: !!m.resolving, over: !!m.over, admin: adminModeEnabled, hq: m.players[2].hq.hp}; /* 2026-12-05 (TESTFIX28): why it is not decided */ leaveMatchResumable(); return {stays: matchState === was, decided: !!m.resultDecided, why, snap: localStorage.getItem(RESUME_KEY)}; })()");
       ok(q.decided && q.stays && q.snap === null, `B#9a Auto-win then Quit: the fight waits for its rewards, no resume save (${JSON.stringify(q)})`);
       for(let i = 0; i < 80; i++){ if(await pg.evaluate("!!window.__edM.rewardRecorded")) break; await pg.waitForTimeout(250); }
       const g1 = await gold(pg);

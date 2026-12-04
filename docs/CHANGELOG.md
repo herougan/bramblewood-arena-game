@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package TESTFIX28 (two CI-only failures: ed B#9a, console1's Deep Dark)
+- Forfeit and Admin Auto-win end the fight at once even while the Triggers lesson ("This chip is a trigger") is up. Before, they waited for its Got it, and nothing happened until then (`waitForBlockingCoach`: a forced end never waits on a tip).
+- Tests: ed-2026-10-21's B#9a opens the Triggers lesson before Auto-win, so it always covers the case that hung on CI (a random opening hand with a trigger card), and prints why on failure; B#9 marks the lesson seen. console1 puts its seeded save back when headless Chromium reloads the `file://` page on an empty localStorage (about 1 reload in 3), and checks that the page starts from it. Details: `docs/test-triage-2026-12-03.md`, TESTFIX28.
+
 ## 2026-12-05 Package CSSFIX1 (skill overlays back on screen)
 - Since the 12-03 release, the Effects Low / no-shader rain rule left nine gradients unclosed, and the browser dropped the rest of that stylesheet (about 57 KB), so skill overlays (arrows, rings, loot arcs) drew off-screen along with the other rules after it. The gradients are closed again; test tests/cssfix1-2026-12-05.js checks the brackets of every style block and that the overlays sit on screen.
 ## 2026-12-05 Package FX1206 (looks for the Maps 21-35 skills)

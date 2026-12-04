@@ -36,8 +36,14 @@ async function browser(){
       await pg.addInitScript(INIT);
       await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 180000}); await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1500);
       // a save that has cleared every map (opens The Deep Dark, the raid and Murgle Mayhem); then reload so the page starts from it
-      await pg.evaluate("(()=>{ const p = loadConquestProgress(); CONQUEST_MAPS.forEach(m=> (m.nodes||[]).forEach(n=>{ const id = conquestNodeId(m.id, n.key); if(!p.completed.includes(id)) p.completed.push(id); })); saveConquestProgress(p); try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} return 1; })()");
+      const seededN = await pg.evaluate("(()=>{ const p = loadConquestProgress(); CONQUEST_MAPS.forEach(m=> (m.nodes||[]).forEach(n=>{ const id = conquestNodeId(m.id, n.key); if(!p.completed.includes(id)) p.completed.push(id); })); saveConquestProgress(p); try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} return p.completed.length; })()");
+      // 2026-12-05 (TESTFIX28): headless Chromium starts about 1 in 3 reloads of a file:// page (an opaque origin) on an EMPTY localStorage (measured: the
+      // reloaded page boots with 0 keys and the game removes nothing), so the seed was lost and The Deep Dark stayed shut (CI, f509d830b). The reload
+      // is setup here, not under test: the seeded storage goes back in before the page's scripts when the browser dropped it
+      const seeded = await pg.evaluate("JSON.stringify(Object.fromEntries(Object.keys(localStorage).map(k=> [k, localStorage.getItem(k)])))");
+      await pg.addInitScript(s=>{ if(localStorage.getItem('bramblewood_conquest_progress_v1') == null){ const o = JSON.parse(s); Object.keys(o).forEach(k=> localStorage.setItem(k, o[k])); } }, seeded);
       await pg.reload({waitUntil: 'domcontentloaded'}); await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1500);
+      ok(await pg.evaluate("loadConquestProgress().completed.length") >= seededN, `${t} the page starts from the seeded save (${seededN} fights cleared)`);
       // the seeded player owns the copies their deck asks for (a real one gets them from the tutorial's starter packs)
       ok(await pg.evaluate("(()=>{ Object.entries(myDeckCounts||{}).forEach(([id, c])=>{ for(let i = ownedCount(id); i < c; i++) grantCardCopy(id); }); const t = window.showToast; window.showToast = ()=>{}; const r = deckSizeOkOrWarn(); window.showToast = t; return r; })()"), `${t} the seeded deck is playable`);
       await pg.evaluate("(()=>{ window.playDialogue = async ()=>({}); try{ const s = settleEnergy(); s.current = 200; saveEnergyState(s); }catch(e){} return 1; })()");
