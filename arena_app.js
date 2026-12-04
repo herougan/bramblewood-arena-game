@@ -26799,7 +26799,7 @@ const MAP_BIOMES = {
   swamp:   {trees:['🌳','🌲'], small:['🪷','🍄','🌿','🐸','🪵','🌾'], mover:{emoji:'✨', kind:'firefly', n:5}},
   forge:   {trees:['🗿','🪨'], small:['🔥','🪨','⚙️','🪨','💨'], mover:{emoji:'🔥', kind:'firefly', n:4}},
   alpine:  {trees:['🌲','🏔️','🌲'], small:['🪨','🌿','🪶','❄️','🌼'], mover:{emoji:'🦅', kind:'bird', n:2}},
-  meadow:  {trees:['🌳','🌻','🌳'], small:['🌼','🌾','🌷','🌱','🍀','🌼','🪨'], mover:{emoji:'🐝', kind:'butterfly', n:4}},
+  meadow:  {trees:['🌳','🌻','🌳'], small:['🌼','🌾','🌷','🌱','🍀','🌼','🪨'], mover:{emoji:'🦋', kind:'butterfly', n:0}}, // 2026-12-05 (package UI1205, owner 00:52): no little emoji bees on the first maps; the Clovermead ambience draws the good ones
   beach:   {trees:['🌴','🪨','🌴'], small:['🐚','🦀','🪸','🫧','🪨','⭐'], mover:{emoji:'🦀', kind:'fish', n:3}},
   // 2026-10-18 (package PD): the Pale Desert: no cacti or glass (the Glass Dunes'), only rocks, bones and dry tufts, and a vulture overhead.
   paledesert:{trees:['🪨','🦴','🪨'], small:['🦴','🪨','💀','🌾','🪶','🦴'], mover:{emoji:'🦅', kind:'bird', n:2}},

@@ -12374,6 +12374,14 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 :is(#myDeckList, #myDeckPool, #forgePool, #codexGrid, .dbp-pool, .mk-grid, .ro-deck-grid, .po2-sum-grid){--card-full-col:min(var(--card-full-w), calc((100% - 3 * var(--cs-gap)) / 4));}
 .card-tile[data-size="full"]{width:var(--card-full-w); max-width:100%;}
 .card-tile[data-size="compact"]{width:var(--card-compact-w);}
+/* 2026-12-05 (package UI1205, owner 01:43: "The small cards - just don't put the name. Put the context pips and cost pips very close together. ... condensed really tightly"):
+   a small card outside a match (reward, squad and deck previews, pack and chest strips) carries no name scroll, whatever its width, and its cost / wait / context pips sit in tight stacks:
+   the same symbol overlaps by more than half, the pills hug their pips. Cards in a match and full-size cards keep their own spacing. tests/ui1205-2026-12-05.js */
+.card-tile[data-size="compact"]:not(.match-field-tile, .match-castle-tile, .leader-card-face):not(:is(.hand-strip, #handStrip, .board-card, .drag-ghost-host) *) .nm{display:none !important;}
+.card-tile[data-size="compact"]:not(.match-field-tile, .match-castle-tile, .leader-card-face):not(:is(.hand-strip, #handStrip, .board-card, .drag-ghost-host) *) .pips i + i{margin-left:-.6em !important;}
+.card-tile[data-size="compact"]:not(.match-field-tile, .match-castle-tile, .leader-card-face):not(:is(.hand-strip, #handStrip, .board-card, .drag-ghost-host) *) :is(.costbadge, .waitbadge){padding:0 3px !important; gap:0 !important;}
+.card-tile[data-size="compact"]:not(.match-field-tile, .match-castle-tile, .leader-card-face):not(:is(.hand-strip, #handStrip, .board-card, .drag-ghost-host) *) .badges{gap:0 !important;}
+.card-tile[data-size="compact"]:not(.match-field-tile, .match-castle-tile, .leader-card-face):not(:is(.hand-strip, #handStrip, .board-card, .drag-ghost-host) *) .badges .abadge + .abadge{margin-left:-3px !important;}
 .card-tile[data-size="detail"]{width:var(--card-detail-w);}
 /* the name of a Full card is readable: about 12.5px at 120 (it was 9% of the card, 8px on the old 93px Codex tile), at least 9.5px */
 .card-tile[data-size="full"] .nm{font-size:max(9.5px, calc(var(--cw) * .105)) !important;}
