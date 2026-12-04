@@ -2,6 +2,12 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package PERF1205b (lag from boot: Home paints, map-screen layouts, boot art warm-up)
+- Home's gradient text (the Play subtitle, pills) steps 30 times a cycle instead of sliding every frame: 118 -> 21 paints a second. Same colours and speed.
+- Map screens: butterflies, birds and fireflies move by `translate` instead of tweening `left` / `top`: 45 -> 2 layouts a second. The look is unchanged.
+- The art warm-up no longer starts hundreds of decodes at once: at most 6 in flight, a rest between slices, and it waits 2 s after a tap, key or scroll. No more second-10 freeze on a phone (late long tasks 2-3 -> 0).
+- The night stars no longer carry their own blend mode. Record and numbers: `docs/perf-2026-12-05.md` (PERF1205b); test `tests/perf1205b-2026-12-05.js`.
+
 ## 2026-12-05 Package HUBDESIGN1 (hub: Skill list, Maps 0-40 in the Design tab)
 - Hub only, no game change. Design now opens on "Skill list, Maps 0-40": one row per map (number, name, field effects, the skills that premiere there with their carriers; new skills, light flags and forms marked), a filter box (skill or card name) and a "Premieres only" toggle; on a phone each map is a stacked card. It is built from `docs/design/skdist2-2026-12-03.json` and `docs/design/road-0-40-2026-12-03.md` at every hub build, so SKDIST3's changes show at the next build. The Library links its road doc to this panel.
 
