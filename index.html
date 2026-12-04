@@ -11411,6 +11411,19 @@
 .fx-float-host > .fx10-xeye{font:900 25px/1 system-ui, sans-serif; color:#2a2a2a; text-shadow:0 0 2px #fff, 0 0 4px #fff;}
 .fx-float-host > .fx10-ghost{width:28px; height:32px; border-radius:50% 50% 28% 28% / 60% 60% 40% 40%; box-shadow:0 0 8px 2px rgba(255,255,255,.7);
   background:radial-gradient(circle at 36% 40%, #2a2a33 0 2px, transparent 2.5px), radial-gradient(circle at 64% 40%, #2a2a33 0 2px, transparent 2.5px), linear-gradient(#fff, #e4e9f2);}
+/* 2026-12-05 (package FX1206): the overlays of arena_app.js fx1206Look, fixed and centred on their point, moved by WAAPI (transform / opacity only) */
+.fx1206{position:fixed; left:0; top:0; z-index:1200; pointer-events:none; translate:-50% -50%; --c:#fff;}
+.fx1206-ring{width:26px; height:26px; border-radius:50%; border:2px solid var(--c); box-shadow:0 0 8px 1px var(--c), inset 0 0 6px var(--c);}
+.fx1206-spark{width:16px; height:16px; border-radius:50%; background:radial-gradient(circle, #fff 0 25%, var(--c) 45%, transparent 72%); box-shadow:0 0 10px 3px var(--c);}
+.fx1206-chip{width:8px; height:6px; border-radius:2px; background:#a08a68; box-shadow:inset -1px -1px 0 #5e4c34, 0 0 0 1px rgba(40,28,14,.5);}
+.fx1206-fossil{border-radius:10px; box-shadow:inset 0 0 0 2px rgba(120,98,66,.6), inset 0 0 18px rgba(80,62,40,.55);
+  background:radial-gradient(circle at 30% 30%, rgba(95,78,55,.35) 0 3px, transparent 4px) 0 0/22px 19px, radial-gradient(circle at 70% 65%, rgba(95,78,55,.3) 0 2px, transparent 3px) 0 0/17px 23px, linear-gradient(160deg, rgba(232,214,170,.82), rgba(176,152,112,.86));}
+.fx1206-shadow{height:12px; border-radius:50%; background:radial-gradient(ellipse, rgba(20,14,8,.7), rgba(20,14,8,0) 70%);}
+.fx1206-rock{width:28px; height:24px; border-radius:46% 54% 42% 58% / 52% 44% 56% 48%; background:radial-gradient(circle at 35% 30%, #d8cbb2 0, #9a8466 45%, #5a4a36 85%); box-shadow:0 0 0 1px #3a2e20, 0 3px 6px rgba(0,0,0,.45);}
+.fx1206-glint{border-radius:10px; overflow:hidden;}
+.fx1206-glint > i{position:absolute; top:-15%; left:0; width:34%; height:130%; background:linear-gradient(90deg, rgba(220,235,250,0), rgba(240,248,255,.95) 50%, rgba(220,235,250,0)); box-shadow:0 0 10px rgba(200,225,250,.8);}
+.fx1206-mote{width:7px; height:7px; border-radius:50%; background:radial-gradient(circle, #f2e6ff 0 20%, #9b5cff 55%, rgba(80,30,160,0) 75%);}
+.fx1206-star{font:900 20px/1 system-ui, sans-serif; color:#d4b0ff; text-shadow:0 0 2px #2a1050, 0 0 8px #9b5cff;}
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}
@@ -62950,7 +62963,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'b8ed1072bdc4', BUILD_CARD_HASH = '4e9be46825163400f453b0afef28d9611e26584d77760641359f0bd1e32f863f';
+const BUILD_ID = 'c773538e4945', BUILD_CARD_HASH = '4e9be46825163400f453b0afef28d9611e26584d77760641359f0bd1e32f863f';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -104855,11 +104868,13 @@ async function discardCardByUid(uid, at){ // at: where the card was let go ({x, 
   if(onDiscardGains.length) gainChips.push(...onDiscardGains);
   // 2026-11-13 (package FX9 #7, owner: "Graveyard - transitions into new spot instead of teleporting (when card is pitched or played)"): your pitched card
   // flies from where you let it go (a drop) or from its place in your hand (a tap) into the pile and sinks in; the gain and the callout come as it lands (UI16's flight, which Auto already used)
+  const darkEv = darkPointBonus > 0 ? {type:'devilry', side:m.sideOf(activePid), defId:dc.defId, amount:darkPointBonus, pitch:true} : null; // 2026-12-05 (package FX1206): pitch, as the CPU's; Core Evil flares as the card lands
+  m._fx1206Pitch = darkEv; // ui16PitchToGrave's landing plays it
   if(activePid === viewerHandPid(m) && pitchTile) ui16PitchToGrave(m, pitchTile, {defId: dc.defId, gains: gainChips, at});
   else { if(gainChips.length) resourceGainVfx(discardZoneEl ? discardZoneEl.getBoundingClientRect() : null, gainChips);
-  if(gainChips.length) pitchCallout(gainChips, dcDef); }
+  if(gainChips.length) pitchCallout(gainChips, dcDef); if(darkEv){ m._fx1206Pitch = null; fx1206Vfx(darkEv); } }
   pushLog({type:'discard', side:m.sideOf(activePid), defId:dc.defId, resource:yieldInfo.resource, amount:yieldInfo.amount});
-  if(darkPointBonus>0) pushLog({type:'devilry', side:m.sideOf(activePid), defId:dc.defId, amount:darkPointBonus});
+  if(darkEv) pushLog(darkEv);
   pitchEv.forEach(ev=>{ try{ pushLog(ev); renderVfxForEvent(ev); }catch(e){} }); // On Pitch (2026-10-16)
   onDiscardRebuild.forEach(ev=>{ try{ pushLog(ev); renderVfxForEvent(ev); }catch(e){} }); // Rebuild castle On Discard (2026-10-17)
   }, 'pitch presentation');
@@ -105098,7 +105113,8 @@ function ui16PitchToGrave(m, tile, ev){
   const pile = ()=>{ const z = document.getElementById('dropDiscard'); return z && z.isConnected ? z : grave; }; // FX9 #7: the pile as it is now (the hand's redraw can move it)
   const land = ()=>{ if(matchState !== m) return; const gz = pile();
     try{ if(gz){ gz.classList.remove('ui16-grave-bump'); void gz.offsetWidth; gz.classList.add('ui16-grave-bump'); setTimeout(()=> gz.classList.remove('ui16-grave-bump'), 520); } }catch(e){}
-    try{ if(gains.length){ resourceGainVfx(gz ? gz.getBoundingClientRect() : null, gains); pitchCallout(gains, getCardDefs()[ev.defId]); } else if(!ev.gains) SoundKit.gold(); }catch(e){} };
+    try{ if(gains.length){ resourceGainVfx(gz ? gz.getBoundingClientRect() : null, gains); pitchCallout(gains, getCardDefs()[ev.defId]); } else if(!ev.gains) SoundKit.gold(); }catch(e){}
+    try{ const d = m._fx1206Pitch; if(d && d.defId === ev.defId){ m._fx1206Pitch = null; fx1206Vfx(d); } }catch(e){} }; // 2026-12-05 (package FX1206): Core Evil's flare (discardCardByUid's Dark Points)
   const lvl = (typeof fxLevel === 'function') ? fxLevel() : 'high';
   if(!grave || !document.body.animate || reducedMotion() || lvl === 'none'){ land(); return; }
   const g0 = grave.getBoundingClientRect(); if(!(g0.width > 0)){ land(); return; }
@@ -114416,7 +114432,7 @@ function eighthPassVfx(ev){
   if(ev.type === 'curseTick' && skillFxOnce('curse' + ev.uid)){ const t = el(ev.uid); if(t) F.curseDrain(t); }
   if(ev.type === 'frenzy' && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
   if(ev.type === 'gash' && F.bleedDrip && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))){ const t = el(ev.targetUid); if(t) F.bleedDrip(t); }           // reused: Gash's opening cut; 2026-11-27 (VFX2): FX.V.gashBleed instead
-  if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
+  if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
     // 2026-10-25 (package FIX3, F5, owner #17: "cards played disappear then appear again at the end of the round - no it's just tokens"): the
     // portal pops the new token's tile from 30% opacity, 140 ms (+60 per token) after the spawn, when the token has already landed at full
     // opacity: it showed, dropped to 30% and faded back in (seen headless: a 145-170 ms dip on a Brood token). The portal now plays over the
@@ -116151,6 +116167,138 @@ function fx10Vfx(ev){
   else if(t === 'statusFx' && k === 'skitter') go('skitterDash', ev.attUid, 'skitterPatter');
   else if(t === 'statusFx' && k === 'thanatosis') go('playDead', ev.targetUid, 'playDeadFlop');
 }
+// FX1206:BEGIN
+// 2026-12-05 (package FX1206; plan docs/design/fx45-2026-12-04.md, F4-F6): looks for the Maps 21-35 skills that had none, from events the engine already
+// sends, once an event. Transform / opacity on fixed overlays and the pip's own `scale` (GSAP owns the card's transform); no filter, blend mode or loop.
+// Effects Low: the pip and one mark; reduced motion: FX1205's 250 ms flash (.fxv-f12-flash) on the pip and the cue; Effects None: nothing. Renewal keeps
+// Cleanse's look (it is Cleanse's shorthand); the ★ gains keep FX.B's star and the pitch chip. Lab: tools/effects-lab/manifest/fx1206.js.
+// kind: the pip ([data-sk] key or a selector), the colour (ring, flash), the cue and when it plays (ms in)
+const FX1206 = {
+  forge:    {sk:['forgeWeapon', '.ab-trig'], c:'#ffb070', cue:'forgeRing', at:200},
+  excavate: {sk:['excavate'], c:'#e2cf9f', cue:'fossilDig', at:0},
+  skyfall:  {sk:['skyfall', '.ab-trig'], c:'#d9c7a8', cue:'skyWhistle', at:0},
+  kinRally: {sk:['kinRally'], c:'#ffd27a', cue:'kinHorn', at:280},
+  armourer: {sk:['armourer'], c:'#d6e6f2', cue:'armourTing', at:280},
+  grant:    {sk:['.ab-trig'], c:'#ffc1ea', cue:'grantChime', at:280},
+  darkness: {sk:['inherentDarkness'], c:'#b98cff', cue:'darkTick', at:400},
+  coreEvil: {sk:['coreEvil'], c:'#b98cff', cue:'darkTick', at:0},
+};
+const FX1206_CUES = {
+  forgeRing(P){ P.tone(1320, 0.18, 'triangle', 0.045); P.tone(1980, 0.24, 'sine', 0.025, 0.01); P.fnoise(0.07, 0.05, {type:'highpass', freq:3800, attack:0.001}); P.tone(2640, 0.3, 'sine', 0.012, 0.05); },
+  fossilDig(P){ [0, 0.09, 0.18].forEach(d=> P.fnoise(0.06, 0.05, {type:'bandpass', freq:700, q:1.6, attack:0.003, delay:d})); P.tone(110, 0.16, 'sine', 0.06, 0.26); P.tone(660, 0.12, 'triangle', 0.02, 0.34); },
+  skyWhistle(P){ P.sweep(1900, 520, 0.42, 'sine', 0.025); P.fnoise(0.4, 0.02, {type:'bandpass', freq:2400, freqEnd:700, q:2, attack:0.05}); },
+  kinHorn(P){ P.tone(523, 0.1, 'triangle', 0.035); P.tone(784, 0.18, 'triangle', 0.035, 0.09); },
+  armourTing(P){ P.tone(2637, 0.16, 'sine', 0.03); P.tone(3951, 0.12, 'sine', 0.015, 0.02); P.fnoise(0.05, 0.03, {type:'highpass', freq:6000, attack:0.001}); },
+  grantChime(P){ [1568, 2093, 2637].forEach((f, i)=> P.tone(f, 0.12, 'sine', 0.022, i*0.06)); },
+  darkTick(P){ P.tone(330, 0.12, 'square', 0.02); P.sweep(220, 140, 0.18, 'sawtooth', 0.02, 0.04); P.tone(990, 0.08, 'sine', 0.02, 0.1); },
+};
+function fx1206Install(S){ if(S && S.prim && !S.__fx1206){ S.__fx1206 = true; Object.keys(FX1206_CUES).forEach(k=>{ if(typeof S[k] !== 'function') S[k] = (...a)=>{ try{ FX1206_CUES[k](S.prim, ...a); }catch(e){} }; }); } return S; }
+try{ fx1206Install(SoundKit); }catch(e){}
+function fx1206Cue(name, at){ try{ const S = fx1206Install(SoundKit); if(S && typeof S[name] === 'function'){ if(at && S.at) S.at(at, ()=> S[name]()); else S[name](); } }catch(e){} }
+function fx1206Later(fn, ms){ const run = ()=>{ try{ fn(); }catch(e){} }; if(typeof gsap !== 'undefined') gsap.delayedCall(Math.max(0, ms || 0)/1000, run); else setTimeout(run, Math.max(0, ms || 0)); }
+// one fixed overlay centred on (x, y), gone when its animation ends
+function fx1206Node(cls, x, y, kf, ms, delay, text, easing){
+  const e = document.createElement('div'); e.className = 'fx1206 ' + cls; e.setAttribute('aria-hidden', 'true'); if(text) e.textContent = text;
+  e.style.left = x.toFixed(1) + 'px'; e.style.top = y.toFixed(1) + 'px'; document.body.appendChild(e);
+  try{ const a = e.animate(kf, {duration:Math.max(60, ms), delay:Math.max(0, delay || 0), easing:easing || 'cubic-bezier(.2,.7,.3,1)', fill:'both'}); a.onfinish = a.oncancel = ()=> e.remove(); }catch(err){ e.remove(); }
+  setTimeout(()=> e.remove(), (Math.max(60, ms) + Math.max(0, delay || 0))*4 + 3000); // never left behind, even if its animation never finishes (slow motion stretches it)
+  return e; }
+// a ring swelling out of (x, y); flat: laid on the ground under a card
+function fx1206Ring(x, y, kind, s1, ms, delay, flat){ const f = flat ? .32 : 1, S = v=> `scale(${v}, ${(v*f).toFixed(2)})`;
+  const e = fx1206Node('fx1206-ring', x, y, [{transform:S(.35), opacity:0}, {transform:S(.8), opacity:1, offset:.25}, {transform:S(s1), opacity:0}], ms, delay); e.style.setProperty('--c', FX1206[kind].c); return e; }
+// the pip squashes and stretches on its own `scale` property (FX1205's keyframes, bramblewood-fx-v.js squash)
+function fx1206Squash(pip, sp){ if(pip && pip.animate) try{ pip.animate([{scale:'1'}, {scale:'1.6 .7', offset:.22}, {scale:'.8 1.35', offset:.48}, {scale:'1.15 .92', offset:.74}, {scale:'1'}], {duration:440/(sp || 1), easing:'cubic-bezier(.5,1.75,.75,1.25)'}); }catch(e){} }
+function fx1206Pip(el, kind){ if(!el || !el.querySelector) return null; for(const k of FX1206[kind].sk){ const p = el.querySelector(k[0] === '.' ? k : `[data-sk="${k}"]`); if(p) return p.closest('.abadge') || p; } return null; }
+// where a pip's mark sits: the pip, else the badge strip, else the card
+function fx1206At(el, pip){ const t = pip || (el && el.querySelector && (el.querySelector('.badges:not(.only-bounty)') || el.querySelector('.card-tile'))) || el, r = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+  return r && r.width ? {x:r.left + r.width/2, y:r.top + r.height/2, w:r.width, h:r.height} : null; }
+function fx1206Flash(el, kind){ const t = fx1206Pip(el, kind) || (el && el.querySelector && el.querySelector('.badges:not(.only-bounty)')) || el; if(!t || !t.classList) return;
+  t.style.setProperty('--f12c', FX1206[kind].c); t.classList.add('fxv-f12-flash'); fx1206Later(()=>{ t.classList.remove('fxv-f12-flash'); t.style.removeProperty('--f12c'); }, 250); }
+// the look: a, the unit whose skill acted (its pip pops; Core Evil: the place the card landed); b, the other end (forge: the slot, excavate: the Fossil,
+// skyfall: the target, Kin Rally / Armourer / Grant: the ally); o: {level, speed, impact (skyfall: ms to the blow), toAlly (a Grant not set off by a play), noPip}
+function fx1206Look(kind, a, b, o){
+  o = o || {}; if(!FX1206[kind] || !document.body.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const sp = Math.max(1, o.speed || 1), lo = o.level === 'low', pip = fx1206Pip(a, kind);
+  const box = e=>{ if(e && e.x != null && !e.getBoundingClientRect) return {x:e.x, y:e.y, w:44, h:55, bot:e.y + 27}; // a point
+    const t = (e && e.querySelector && e.querySelector('.card-tile')) || e, r = t && t.getBoundingClientRect ? t.getBoundingClientRect() : null; return r && r.width ? {x:r.left + r.width/2, y:r.top + r.height/2, w:r.width, h:r.height, bot:r.bottom} : null; };
+  const pop = d=>{ const p = !o.noPip && fx1206At(a, pip); if(!p) return; fx1206Later(()=> fx1206Squash(pip, sp), d); fx1206Ring(p.x, p.y, kind, lo ? 1.6 : 2.3, 380/sp, d); };
+  const chips = (c, y, n, d)=>{ for(let i = 0; i < n; i++){ const g = -Math.PI*(.12 + .76*i/Math.max(1, n - 1)), R = c.w*(.38 + (i % 2)*.16);
+    fx1206Node('fx1206-chip', c.x, y, [{transform:'translate(0,0) rotate(0deg)', opacity:0}, {transform:'translate(0,0) rotate(0deg)', opacity:1, offset:.1}, {transform:`translate(${(Math.cos(g)*R).toFixed(1)}px, ${(Math.sin(g)*R*.7 - 4).toFixed(1)}px) rotate(${i % 2 ? 160 : -140}deg)`, opacity:0}], 420/sp, d + i*20/sp); } };
+  const rise = (cls, x, y, n, ms, d, up)=>{ for(let i = 0; i < n; i++) fx1206Node(cls, x + (i - (n - 1)/2)*9, y, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:'translateY(-6px) scale(1)', opacity:1, offset:.3}, {transform:`translateY(${-(up || 24) - i*5}px) scale(.6)`, opacity:0}], ms/sp, d + i*50/sp); };
+  if(kind === 'forge'){ pop(0); // the smith's hammer (Repair's two blows), then its blade arcs into the free slot, which bumps as it lands
+    if(!lo && window.FX && FX.V && FX.V.repairSparks) FX.V.repairSparks(a, {level:o.level, speed:sp});
+    if(b && window.SkillFX && SkillFX.lootArc) fx1206Later(()=>{ if(a.isConnected && b.isConnected) SkillFX.lootArc(a, b, {glyph:'🗡️', n:1}); }, 240/sp); return; }
+  if(kind === 'excavate'){ pop(0); const c = box(b); if(!c) return; // dug up: a dust ring on its slot, stone chips, a stone tint that fades off the Fossil
+    fx1206Ring(c.x, c.bot - c.h*.06, kind, 2.6, 520/sp, 0, true); if(!lo){ fx1206Ring(c.x, c.bot - c.h*.06, kind, 1.8, 520/sp, 120/sp, true); chips(c, c.bot - c.h*.1, 5, 40/sp); }
+    const t = fx1206Node('fx1206-fossil', c.x, c.y, [{opacity:.92}, {opacity:.92, offset:.35}, {opacity:0}], 680/sp, 0); t.style.width = c.w + 'px'; t.style.height = c.h + 'px'; return; }
+  if(kind === 'skyfall'){ pop(0); const c = box(b); if(!c) return; // a rock falls out of the sky onto the target, its shadow growing, and lands with the blow
+    const imp = Math.max(0, o.impact || 0), fall = Math.max(160, Math.min(imp || 380/sp, 380/sp)), t0 = Math.max(0, imp - fall), H = Math.min(c.y + 40, 260), dx = (c.w*.2).toFixed(0);
+    const sh = fx1206Node('fx1206-shadow', c.x, c.bot - 8, [{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:.7, offset:.9}, {transform:'scale(1.1)', opacity:0}], fall + 90, t0, '', 'ease-in'); sh.style.width = (c.w*.8).toFixed(0) + 'px';
+    fx1206Node('fx1206-rock', c.x, c.y, [{transform:`translate(${dx}px, ${-H}px) rotate(0deg)`, opacity:0}, {transform:`translate(${dx*.85}px, ${(-H*.85).toFixed(0)}px) rotate(30deg)`, opacity:1, offset:.12},
+      {transform:'translate(0,0) rotate(220deg)', opacity:1, offset:.95}, {transform:'translate(0,0) rotate(230deg) scale(.5)', opacity:0}], fall + 30, t0, '', 'cubic-bezier(.55,0,.9,.6)');
+    fx1206Ring(c.x, c.bot - c.h*.1, kind, 2.6, 460/sp, t0 + fall, true); if(!lo){ fx1206Ring(c.x, c.y, kind, 1.9, 360/sp, t0 + fall); chips(c, c.y, 5, t0 + fall); } return; }
+  if(kind === 'kinRally' || kind === 'armourer' || kind === 'grant'){ // a spark from the played ally to the unit that buffs it (a Grant on another hook: the other way), whose pip pops
+    const p = o.toAlly ? fx1206At(a, pip) : box(b), q = o.toAlly ? box(b) : fx1206At(a, pip); if(!p || !q) return; const dx = q.x - p.x, dy = q.y - p.y, T = 300/sp;
+    fx1206Node('fx1206-spark', p.x, p.y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:'translate(0,0) scale(1.3)', opacity:1, offset:.15}, {transform:`translate(${(dx*.5).toFixed(1)}px, ${(dy*.5 - 22).toFixed(1)}px) scale(1)`, opacity:1, offset:.55},
+      {transform:`translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(.7)`, opacity:0}], T, 0, '', 'ease-in-out').style.setProperty('--c', FX1206[kind].c);
+    if(o.toAlly) fx1206Ring(q.x, q.y, kind, lo ? 1.6 : 2.3, 380/sp, T*.9); else pop(T*.9);
+    const c = kind === 'armourer' && !lo ? box(b) : null; // Armourer: a steel glint runs over the ally
+    if(c){ const g = fx1206Node('fx1206-glint', c.x, c.y, [{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.8}, {opacity:0}], 440/sp, T*.9); g.style.width = c.w + 'px'; g.style.height = c.h + 'px';
+      const bar = document.createElement('i'); g.appendChild(bar); try{ bar.animate([{transform:'translateX(-120%) skewX(-18deg)'}, {transform:`translateX(${(c.w*1.2).toFixed(0)}px) skewX(-18deg)`}], {duration:440/sp, delay:T*.9, easing:'ease-out', fill:'both'}); }catch(e){} }
+    return; }
+  if(kind === 'darkness'){ const d = 400/sp; pop(d); const p = fx1206At(a, pip); if(p && !lo) rise('fx1206-mote', p.x, p.y, 3, 460, d, 22); return; } // as FX.B's ★ lands: the ★ pip pops, dark motes lift off it
+  if(kind === 'coreEvil'){ const p = box(a); if(!p) return; fx1206Ring(p.x, p.y, kind, 2.4, 460/sp, 0); if(lo) return; // where the card sinks: a dark flare, its ★ rising, embers
+    fx1206Ring(p.x, p.y, kind, 1.6, 420/sp, 120/sp);
+    fx1206Node('fx1206-star', p.x, p.y, [{transform:'translateY(4px) scale(.3) rotate(-90deg)', opacity:0}, {transform:'translateY(-6px) scale(1.25) rotate(0deg)', opacity:1, offset:.3}, {transform:`translateY(${-Math.max(26, p.h*.6).toFixed(0)}px) scale(.8)`, opacity:0}], 620/sp, 60/sp, '★');
+    rise('fx1206-mote', p.x, p.y, 4, 520, 80/sp, 30); }
+}
+// the events. Each look once an event object; the Skyfall family's rock claims the ranged blow after its Missile trigger (or Skyfall's play), before FX.A draws a missile
+const FX1206_SEEN = new WeakSet();
+function fx1206Draws(){ return fxAtLeast('low') && !reducedMotion() && !!document.body.animate && !document.hidden; }
+function fx1206Vfx(ev){
+  const m = matchState; if(!ev || !m || FX1206_SEEN.has(ev)) return;
+  const T = ev.type, defs = getCardDefs(), fx = d=> (defs[d] && defs[d].effects) || {}, el = u=> u == null ? null : boardCardEl(u), n1 = v=> v === true ? 1 : Number(v) || 0;
+  const s = m._fx1206 || (m._fx1206 = {sky:new Map(), ally:null});
+  if(T === 'triggerFired'){ s.ally = ev.hook === 'onAllyPlayed' ? String(ev.uid) : null; // a Missile trigger (Skyfall's family, not at the bramble): its next blow falls from the sky
+    if(ev.action === 'missile' && ev.uid != null && (fx(ev.defId).triggers || []).some(t=> t && t.do === 'missile' && t.on === ev.hook && !t.bramble)) s.sky.set(String(ev.uid), m.round); return; }
+  if((T === 'play' || T === 'spawn') && fx(ev.defId).skyfall) (T === 'play' ? [ev.uid] : ev.uids || []).forEach(u=>{ if(u != null) s.sky.set(String(u), m.round); });
+  let kind = null;
+  if((T === 'hit' || T === 'hitHQ' || T === 'evaded') && ev.ranged && ev.attUid != null && s.sky.get(String(ev.attUid)) === m.round){ const pa = m.pendingArrow, pb = m.pendingBolt;
+    if(ev._bolt || (pa && String(pa.uid) === String(ev.attUid)) || (pb && String(pb.uid) === String(ev.attUid))) return; // an arrow, a Bolt or lightning has its own delivery
+    s.sky.delete(String(ev.attUid)); kind = 'skyfall';
+    // the rock is the blow's delivery: the game's Bolt hand-off, so FX.A's missile and the plain thrown glyph (with its launch sound) step aside
+    if(fx1206Draws()){ const tag = m.pendingBolt = {uid:ev.attUid, element:'skyfall'}; Promise.resolve().then(()=>{ if(m.pendingBolt === tag) m.pendingBolt = null; }); } }
+  else if(T === 'equipLaid' && ev.forged && ev.byUid != null) kind = 'forge';
+  else if(T === 'spawn' && ev.kind === 'revive' && ev.fossil) kind = 'excavate';
+  else if(T === 'namedBuff' && ev.attUid != null && ev.targetUid != null && String(ev.attUid) !== String(ev.targetUid) && s.ally === String(ev.attUid)){ const f = fx(ev.attDefId);
+    if(f.kinRally && ev.amount > 0 && ev.amount === ev.amount2) kind = 'kinRally'; else if(f.armourer && !(ev.amount > 0) && ev.amount2 > 0) kind = 'armourer'; }
+  else if(T === 'statusFx' && ev.kind === 'grant' && ev.attUid != null && ev.targetUid != null && String(ev.attUid) !== String(ev.targetUid)) kind = 'grant';
+  else if(T === 'devilry' && ev.pitch && fx(ev.defId).coreEvil) kind = 'coreEvil';
+  else if(T === 'devilry' && !ev.pitch && ev.uid != null && fx(ev.defId).inherentDarkness && Number(ev.amount) === n1(fx(ev.defId).inherentDarkness)) kind = 'darkness';
+  if(!kind) return;
+  FX1206_SEEN.add(ev); if(fxLevel() === 'none' || document.hidden) return;
+  const k = FX1206[kind], sp = Math.max(1, m.speedMult || 1), rm = reducedMotion(), o = {level:fxLevel(), speed:sp, toAlly: kind === 'grant' && s.ally !== String(ev.attUid)};
+  let cueAt = k.at/sp;
+  if(kind === 'skyfall'){ o.impact = eighthHitAtMs(ev); cueAt = Math.max(0, o.impact - Math.max(160, Math.min(o.impact, 380/sp))); } // the whistle as the rock starts to fall
+  fx1206Later(()=>{ if(matchState !== m) return; let a = null, b = null;
+    if(kind === 'forge'){ a = el(ev.byUid); b = document.querySelector(`[data-w2cell="${ev.pid}:s${ev.slot}"]`); }
+    else if(kind === 'skyfall'){ a = el(ev.attUid); b = T === 'hitHQ' ? hqTileEl(ev.targetSide) : el(ev.targetUid); }
+    else if(kind === 'excavate'){ a = el(ev.nearUid); b = (ev.uids || []).map(el).filter(Boolean); }
+    else if(kind === 'coreEvil') a = (ev.side === 'A' ? 1 : 2) === viewerHandPid(m) ? document.getElementById('dropDiscard') : fx1206FoeSlot();
+    else if(kind === 'darkness') a = el(ev.uid);
+    else { a = el(ev.attUid); b = el(ev.targetUid); }
+    const pt = a && a.isConnected === undefined; // a point (the CPU's pitch slot), not an element
+    if(kind === 'excavate' ? !b.length : !(a && (a.isConnected || pt)) || (/^(kinRally|armourer|grant|skyfall)$/.test(kind) && !(b && b.isConnected))) return;
+    fx1206Later(()=>{ fx1206Cue(k.cue, pt ? null : a || b[0]); if(rm) fx1206Flash(pt ? document.getElementById('fieldResEnemy') : a || b[0], kind); }, cueAt);
+    if(rm) return;
+    if(kind === 'excavate') b.forEach((f, i)=> fx1206Later(()=>{ if(f.isConnected) fx1206Look(kind, a, f, Object.assign({noPip: i > 0}, o)); }, i*90/sp));
+    else fx1206Look(kind, a, b, o); }, kind === 'excavate' ? 140/sp : 0); // the Fossils are drawn first
+}
+// where the CPU's pitched card drops (enemyPitchVfx's slot, under their resources): its ★ pill if shown, else that point
+function fx1206FoeSlot(){ const p = document.getElementById('hudDevilryPillEnemy'); if(p && p.getBoundingClientRect().width) return p;
+  const bf = document.getElementById('battlefieldEl'), box = document.getElementById('fieldResEnemy'); if(!bf) return null; const br = bf.getBoundingClientRect(), r = box ? box.getBoundingClientRect() : {width:0, height:0}, w = innerWidth < 700 ? 44 : 60;
+  return {x:(r.width > 0 ? r.left : br.left + 12) + w*.6, y:(r.height > 0 ? r.bottom : br.top + 36) + 10 + w*.62}; }
+// FX1206:END
 // 2026-11-19 (package VFX2): Mind Control redraws the board with the unit on the caster's side, its old rect on ev._fromRect for FX.A.mindFlip.
 // In a replay it is moved in m.replayRows first (it stayed on the enemy row until the round's last redraw; slot lanes rebuilt from slots, as
 // for Restless); when played, the live rows already hold it there.
@@ -116203,6 +116351,7 @@ function renderVfxForEvent(ev){
   try{ sk2Vfx(ev); }catch(e){} // Package SK2 (2026-10-19)
   try{ field2Vfx(ev); }catch(e){} // field effects 2 (2026-10-16)
   try{ eighthPassVfx(ev); }catch(e){} // 29 more skill looks: Flying swoop, Armor, Fork, Pierce, the statuses, Sap, Bloom... (2026-10-15)
+  try{ fx1206Vfx(ev); }catch(e){} // 2026-12-05 (package FX1206): Forge Weapon, Excavate, the Skyfall family's rock (before FX.A's missile), Kin Rally / Armourer / Grant, Inherent Darkness, Core Evil
   try{ vfx2MindControlRows(ev); }catch(e){} // 2026-11-19 (package VFX2): before FX.A draws the crossing
   try{ fxBatchVfx(ev); }catch(e){} // the six effect batches, FX.A … FX.F (2026-10-15, docs/effects-lab-contract.md)
   try{ fx10Vfx(ev); }catch(e){} // 2026-11-13 (package FX10): ten skill looks

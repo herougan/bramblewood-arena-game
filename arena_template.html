@@ -11355,6 +11355,19 @@
 .fx-float-host > .fx10-xeye{font:900 25px/1 system-ui, sans-serif; color:#2a2a2a; text-shadow:0 0 2px #fff, 0 0 4px #fff;}
 .fx-float-host > .fx10-ghost{width:28px; height:32px; border-radius:50% 50% 28% 28% / 60% 60% 40% 40%; box-shadow:0 0 8px 2px rgba(255,255,255,.7);
   background:radial-gradient(circle at 36% 40%, #2a2a33 0 2px, transparent 2.5px), radial-gradient(circle at 64% 40%, #2a2a33 0 2px, transparent 2.5px), linear-gradient(#fff, #e4e9f2);}
+/* 2026-12-05 (package FX1206): the overlays of arena_app.js fx1206Look, fixed and centred on their point, moved by WAAPI (transform / opacity only) */
+.fx1206{position:fixed; left:0; top:0; z-index:1200; pointer-events:none; translate:-50% -50%; --c:#fff;}
+.fx1206-ring{width:26px; height:26px; border-radius:50%; border:2px solid var(--c); box-shadow:0 0 8px 1px var(--c), inset 0 0 6px var(--c);}
+.fx1206-spark{width:16px; height:16px; border-radius:50%; background:radial-gradient(circle, #fff 0 25%, var(--c) 45%, transparent 72%); box-shadow:0 0 10px 3px var(--c);}
+.fx1206-chip{width:8px; height:6px; border-radius:2px; background:#a08a68; box-shadow:inset -1px -1px 0 #5e4c34, 0 0 0 1px rgba(40,28,14,.5);}
+.fx1206-fossil{border-radius:10px; box-shadow:inset 0 0 0 2px rgba(120,98,66,.6), inset 0 0 18px rgba(80,62,40,.55);
+  background:radial-gradient(circle at 30% 30%, rgba(95,78,55,.35) 0 3px, transparent 4px) 0 0/22px 19px, radial-gradient(circle at 70% 65%, rgba(95,78,55,.3) 0 2px, transparent 3px) 0 0/17px 23px, linear-gradient(160deg, rgba(232,214,170,.82), rgba(176,152,112,.86));}
+.fx1206-shadow{height:12px; border-radius:50%; background:radial-gradient(ellipse, rgba(20,14,8,.7), rgba(20,14,8,0) 70%);}
+.fx1206-rock{width:28px; height:24px; border-radius:46% 54% 42% 58% / 52% 44% 56% 48%; background:radial-gradient(circle at 35% 30%, #d8cbb2 0, #9a8466 45%, #5a4a36 85%); box-shadow:0 0 0 1px #3a2e20, 0 3px 6px rgba(0,0,0,.45);}
+.fx1206-glint{border-radius:10px; overflow:hidden;}
+.fx1206-glint > i{position:absolute; top:-15%; left:0; width:34%; height:130%; background:linear-gradient(90deg, rgba(220,235,250,0), rgba(240,248,255,.95) 50%, rgba(220,235,250,0)); box-shadow:0 0 10px rgba(200,225,250,.8);}
+.fx1206-mote{width:7px; height:7px; border-radius:50%; background:radial-gradient(circle, #f2e6ff 0 20%, #9b5cff 55%, rgba(80,30,160,0) 75%);}
+.fx1206-star{font:900 20px/1 system-ui, sans-serif; color:#d4b0ff; text-shadow:0 0 2px #2a1050, 0 0 8px #9b5cff;}
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}
