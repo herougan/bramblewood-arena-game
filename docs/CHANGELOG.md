@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package TESTFIX27 (the 9 new CI failures on c042d91cd)
+- Emoji styles draw NAV3's Wardrobe 👗 and 8 cosmetics emoji (rescanned, sets and atlases rebuilt). The hub's Library panel shrinks from 6.5 MB to 1.5 MB: dated snapshots load from one lazy file, `lazy/lib-history.html` (publish it with the next hub). The game-texts round trip is about 3x faster (one-pass import, same output).
+- Tests and generated files: eng14, fix6, pale-desert, ts-status-chips and hub4 re-pointed or made deterministic; unit themes regenerated; 8 Pale Desert fights re-measured. card-matrix's golden not updated: 382 of its fights move because of engine changes (ENG1202's coin, ENG1204, RELPREP1) without changing an outcome. Details: `docs/test-triage-2026-12-03.md`, TESTFIX27.
+
 ## 2026-12-04 Package PRICE2 (skill prices and the Wait / Lumber terms, measured)
 - Measure and propose only; nothing changed. At the road's brambles (1,000 fights): Flying x1.25, Evasive x1.23, Swift x1.31, Stealth 9.25, Plunder 4.31 would be the new prices (94 Maps 0-50 cards would go over budget, 85 fit by a small trim). CARDPOW3's Stealth and heavy-card readings come from its 100-Health HQs and its whole-N yardstick. Record: `docs/balance/price2-2026-12-04.md`; decisions PRICE2-1, BUDGETF1-1.
 ## 2026-12-04 Package CARDPOW3 (card power ratings after the reshape)

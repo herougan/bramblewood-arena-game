@@ -29,14 +29,15 @@ sys.path.insert(0, os.path.join(root, 'tools', 'hub'))
 import library as L
 search = []
 elsewhere = {'fields-and-day-night-2026-10-09.md': ('design', 'Design', 'design-fields-and-day-night-2026-10-09'), 'i18n.md': ('guide', 'Guide', 'doc-i18n')}
-html, counts = L.build(root, md_html, anchor, _txt, elsewhere, search)
-print(json.dumps({'html': html, 'counts': counts, 'search': search, 'docs': L.list_docs(root), 'cls': {r: L.classify(r) for r in L.list_docs(root)}, 'dates': L.git_dates(root)}))
+hist = {}
+html, counts = L.build(root, md_html, anchor, _txt, elsewhere, search, history=hist)
+print(json.dumps({'html': html, 'counts': counts, 'search': search, 'docs': L.list_docs(root), 'cls': {r: L.classify(r) for r in L.list_docs(root)}, 'dates': L.git_dates(root), 'hist': hist, 'histFile': L.HISTORY_FILE, 'histText': L.history_file(hist)}))
 `;
 const r = cp.spawnSync('python3', ['-c', PY, ROOT], {encoding: 'utf8', maxBuffer: 1 << 28, timeout: 300000});
 ok(r.status === 0, '0. the library builds: ' + (r.stderr || '').slice(-400));
 let O = null; try{ O = JSON.parse(r.stdout); }catch(e){}
 if(!O){ console.log(`hub4: ${checks - fail}/${checks} passed`); process.exit(1); }
-const {html, counts, search, docs, cls, dates} = O;
+const {html, counts, search, docs, cls, dates, hist, histFile, histText} = O; // 2026-12-04 (TESTFIX27): built as build_hub.py builds it, the dated bodies in one lazy file
 
 // 1. classification
 const onDisk = []; (function walk(d, rel){ fs.readdirSync(d, {withFileTypes: true}).forEach(e=>{
@@ -66,7 +67,9 @@ ok((histHtml.match(/<li class="lib-row"/g) || []).length === counts.history, '2.
 ok(/<span class="lib-s">[^<]{20,}/.test(histHtml), '2. history rows carry a one-line summary');
 const histPanes = [...html.matchAll(/<div class="subpane lib-pane" data-group="lib" id="(lib-[a-z0-9-]+)" hidden>(.*?)(?=<div class="subpane lib-pane"|$)/gs)];
 const histIds = histPanes.filter(m=> /<b>history<\/b>/.test(m[2]));
-ok(histIds.length > 40 && histIds.every(m=> /<template class="lazy">/.test(m[2])), `2. history bodies are templates, stamped on demand (${histIds.length})`);
+// 2026-12-04 (TESTFIX27): a history pane's template points at its part of the shared lazy file, which holds the rendered doc
+ok(histIds.length > 40 && histIds.every(m=> m[2].includes(`<template class="lazy" data-src="${histFile}#${m[1]}--body"></template>`) && /^<div class="doc">/.test(hist[m[1]] || '') && histText.includes(`<div id="${m[1]}--body"><div class="doc">`)), `2. history bodies are templates, stamped on demand from ${histFile} (${histIds.length})`);
+ok(Object.keys(hist).length === histIds.length, `2. the lazy file holds the dated bodies only (${Object.keys(hist).length})`);
 ok(histPanes.filter(m=> !/<b>history<\/b>/.test(m[2])).every(m=> !/<template/.test(m[2])), '2. canonical and reference bodies are plain');
 ['action-items.md', 'CHANGELOG.md', 'decisions.md', 'progression-plan.md'].forEach(f=> ok(!html.includes(`id="lib-${f.slice(0, -3).toLowerCase().replace(/[^a-z0-9]+/g, '-')}"`), `2. ${f} is not repeated (its tab shows it)`));
 ok(/shown in 🎯 Action items →/.test(html) && /shown in 📚 Progression plan →/.test(html) && /shown in 🗳️ Decisions →/.test(html) && /shown in 🗒️ Changelog →/.test(html), '2. tab docs link to their tab');
@@ -80,15 +83,18 @@ ok(search.length > 500, `3. search entries added (${search.length})`);
 ok(search.every(e=> ['Library', 'History'].includes(e[0]) && e[1] && e[4].tab === 'doclib' && e[4].sub), '3. all entries are Library / History and jump to a pane');
 ok(search.some(e=> e[0] === 'Library') && search.some(e=> e[0] === 'History'), '3. both types present');
 const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(m=> m[1]));
-ok(search.every(e=> ids.has(e[4].sub) && (!e[4].el || ids.has(e[4].el))), '3. every jump target exists in the panel');
+ok(search.every(e=> ids.has(e[4].sub) && (!e[4].el || ids.has(e[4].el) || (hist[e[4].sub] || '').includes(` id="${e[4].el}"`))), '3. every jump target exists in the panel (a dated doc\'s sections in its part of the lazy file)');
 ok(search.some(e=> /node tests\/run\.js --smoke/.test(e[3]) && e[4].sub === 'lib-workflows-release'), '3. the release workflow can be found by its text');
 const sizeKB = Math.round(Buffer.byteLength(html) / 1024), searchKB = Math.round(Buffer.byteLength(JSON.stringify(search)) / 1024);
 console.log(`  library panel ${sizeKB} KB, search entries ${searchKB} KB (${search.length})`);
 ok(sizeKB < 6000 && searchKB < 2500, '3. the library stays inside its size budget (panel < 6 MB, search < 2.5 MB)');
+const histKB = Math.round(Buffer.byteLength(histText) / 1024); console.log(`  dated bodies ${histKB} KB in ${histFile}`);
+ok(histKB < 10000, `3. the dated snapshots' lazy file stays under 10 MB (fetched once, when one is opened; ${histKB} KB)`); // 2026-12-04 (TESTFIX27)
 
 // 4. wiring, the filter on a stub page, the note
 const bh = rd('tools/hub/build_hub.py');
 ok(bh.includes('import library as LIBMOD') && bh.includes('LIBMOD.build(') && bh.includes('data-tab="doclib"') && bh.includes('id="p-doclib"') && bh.includes('lazy(LIB_HTML)') && bh.includes('{LIB_JS}') && bh.includes('{LIB_CSS}'), '4. build_hub.py builds the Library tab (button, panel, script, styles)');
+ok(/LIBMOD\.build\([^)]*history=_lib_hist\)/.test(bh) && bh.includes('LIBMOD.history_file(_lib_hist)') && /\[u, part\] = t\.dataset\.src\.split\('#'\)/.test(bh) && bh.includes('all.getElementById(part)'), '4. build_hub.py writes the dated bodies\' lazy file and stamp() takes a pane\'s #part of it (2026-12-04, TESTFIX27)');
 ok(/function showSub\(id\)\{\{[^\n]*stamp\(pane\)/.test(bh), '4. opening a pane stamps its on-demand body');
 ok(/'Library':'📖'/.test(rd('tools/hub/hub_app.js')) && /'History':'🕰️'/.test(rd('tools/hub/hub_app.js')), '4. the global search shows Library and History results');
 ok(!/os\.makedirs|shutil\.copy|open\([^)]*'w'/.test(rd('tools/hub/library.py')), '4. the library writes no files (inline HTML, hub file count unchanged)');

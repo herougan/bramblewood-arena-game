@@ -51,15 +51,20 @@ const fightsOf = m=> m.nodes.filter(n=> n.kind !== 'tutorial' && n.kind !== 'rai
 function sigOf(node){
   const ref = G.referenceDeckFor('mpd', node), ids = [...new Set(Object.keys(node.deck || {}).concat(Object.keys(ref.deck)))].sort();
   return JSON.stringify([node.key, node.kind, node.deck, node.rules || null, node.hqHp || null, node.shieldOverride != null ? node.shieldOverride : null, node.characterId || null,
-    ids.map(id=>{ const d = defs[id] || {}; return [id, d.cost, d.wait, d.attack, d.health, d.effects]; }), ref.deckMap, ref.level]);
+    ids.map(id=>{ const d = defs[id] || {}; return [id, d.cost, d.wait, d.attack, d.health, d.effects]; }), ref.deckMap, ref.level,
+    ...(node.enemyLevel != null ? [node.enemyLevel] : [])]); // 2026-12-04 (TESTFIX27): a fight's own Enemy level too (ROAD53 dropped 18-A-2 / 18-A-3's unseen)
 }
 
 if(process.argv.includes('--measure')){
   const out = {note: 'The Pale Desert (side map 18-A) against the Map 18 reference deck: simulateReferenceFight, 120 games on seeds 9100 + 37g (the skirmish pass\'s and the win-rate panel\'s) and on fresh seeds 5100 + 37g. Written by node tests/pale-desert-2026-10-19.js --measure.', generated: new Date().toISOString().slice(0, 10), fights: []};
   const list = fightsOf(map), nonBoss = list.filter(n=> n.kind !== 'boss');
-  list.forEach(n=>{ const t = target(n, nonBoss.indexOf(n), nonBoss.length), a = G.simulateReferenceFight('mpd', n, 120), b = G.simulateReferenceFight('mpd', n, 120, {seed0: 5100});
+  // 2026-12-04 (TESTFIX27): --keys=18-A-1,18-A-4 re-measures only those fights; the stored rest is kept (ROAD53 re-picked five of the nine)
+  const only = (process.argv.find(a=> a.startsWith('--keys=')) || '').slice(7).split(',').filter(Boolean), kept = {};
+  if(only.length){ JSON.parse(fs.readFileSync(STORE, 'utf8')).fights.forEach(f=>{ kept[f.key] = f; }); list.forEach(n=>{ if(!only.includes(n.key)) out.fights.push(kept[n.key]); }); }
+  list.filter(n=> !only.length || only.includes(n.key)).forEach(n=>{ const t = target(n, nonBoss.indexOf(n), nonBoss.length), a = G.simulateReferenceFight('mpd', n, 120), b = G.simulateReferenceFight('mpd', n, 120, {seed0: 5100});
     out.fights.push({key: n.key, kind: n.kind, name: n.name, target: +t.toFixed(3), win: a.win, fresh: b.win, shield: a.shield, hp: a.hp, avgRounds: a.avgRounds && +a.avgRounds.toFixed(1), sig: sigOf(n)});
     console.log(n.key, n.kind.padEnd(8), 'target', (t * 100).toFixed(1), 'win', (a.win * 100).toFixed(1), 'fresh', (b.win * 100).toFixed(1)); });
+  const at = f=> list.findIndex(n=> n.key === f.key); out.fights.sort((a, b)=> at(a) - at(b)); // map order (the trail check reads it)
   fs.writeFileSync(STORE, JSON.stringify(out, null, 1) + '\n'); console.log('wrote', path.relative(ROOT, STORE)); process.exit(0);
 }
 

@@ -53,7 +53,8 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   round(e, P, 1); const ev = round(e, P, 1); /* 2026-11-06 (ENG27): pinned after round 1's swings, so round 2 */ ok(ev.some(x=> x.type === 'arrow' && x.uid === t.uid) && ev.some(x=> x.type === 'skipTurn' && x.uid === t.uid && x.reason === 'pinned'), 'a Pinned unit still shoots its Arrow (a skill) but loses its swing'); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'x-hitter', 0); t.pinDown = 1; ok(e.bolaPinnable(t) === false, 'not on a unit already Pinned');
   const w = put(e, P, 2, 'x-wall', 1); ok(e.bolaPinnable(w) === true, 'a fresh unit can be Pinned'); }
-ok(/function stuckFast\(c\)\{ return !!\(c && \(c\.pinned \|\| c\.webbed > 0 \|\| c\.pinDown > 0/.test(eng), 'a Pinned unit can\'t move or be moved (stuckFast)');
+// 2026-12-04 (TESTFIX27): ENG1204 gave stuckFast (side, how, events) so Anchor can report its refusal; the Pin term is still checked.
+ok(/function stuckFast\(c(?:, [\w, ]+)?\)\{ return !!\(c && \(c\.pinned \|\| c\.webbed > 0 \|\| c\.pinDown > 0/.test(eng),'a Pinned unit can\'t move or be moved (stuckFast)');
 { const costs = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')); const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(costs);
   const row = costs.skills.find(r=> r.id === 'bola');
   ok(row && row.plus === 'arrow' && SC.skillCost('bola', 1) === SC.skillCost('arrow', 1) + 2 && SC.skillCost('bola', 2) === SC.skillCost('arrow', 2) + 2, `Bola N = Arrow N + 2 (Bola 1 ${SC.skillCost('bola', 1)}, Bola 2 ${SC.skillCost('bola', 2)})`);

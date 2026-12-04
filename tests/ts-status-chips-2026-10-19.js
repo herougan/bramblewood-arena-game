@@ -51,6 +51,9 @@ async function browser(){
       const said = ch=> ch.classList.contains('sc-more') ? getComputedStyle(ch, '::after').content.replace(/"/g, '') : [...ch.childNodes].map(nd=> nd.nodeType === 3 ? nd.textContent : (nd.alt || nd.textContent || '')).join('');
       out.push({w: Math.round(t.width), cls: strip.className, onTop: s.top < t.top + 2 && s.bottom > t.top - 2, inside: s.left >= t.left - 1 && s.right <= t.right + 1,
         stripH: Math.round(s.height), chipH: chips.length ? Math.round(Math.max(...chips.map(c=> c.height))) : 0, chips: chips.length,
+        // 2026-12-04 (TESTFIX27): the size rule in layout pixels: the raid board's camera (#battlefieldInner's transform) rests at a scale that differs run to run,
+        // and rounding its screen pixels moved 18 px chips on 76 px cards (0.237) over 0.24 (16/66, 19/78)
+        chipL: shown.length ? Math.max(...shown.map(ch=> ch.offsetHeight)) : 0, wL: tile.offsetWidth,
         coversNumbers: chips.some(c=> hit(c, a) || hit(c, h)), more: shown.some(ch=> ch.classList.contains('sc-more')), text: shown.map(said).join(' ') }); });
     return out; })()`;
   try{
@@ -65,6 +68,8 @@ async function browser(){
         await pg.evaluate(SETUP); await pg.waitForTimeout(900);
         await pg.addStyleTag({content: '[class^="coach-"], .coach-tip, .coach-pointer, .coach-spotlight, .coach-shield{display:none !important;}'}); await pg.waitForTimeout(200); // no tutorial tips over the board
         const tag = `${kind}-${w}`;
+        // 2026-12-04 (TESTFIX27): measure the board at rest: the camera's zoom and the cards' entry transitions run on past the fixed waits (up to 4 s more)
+        await pg.waitForFunction("!document.getAnimations().some(a=> a.transitionProperty && a.playState === 'running')", null, {timeout: 4000, polling: 100}).catch(()=>{});
         if(SHOTS){ await pg.screenshot({path: path.join(OUT, `${SHOTS}-${tag}.png`)});
           // a close-up of the busiest visible stretch: the first visible card with statuses and its neighbours
           const bb = await pg.evaluate(`(()=>{ const vis = [...document.querySelectorAll('.board-card.is-poisoned')].map(e=> e.getBoundingClientRect()).filter(r=> r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth);
@@ -77,7 +82,8 @@ async function browser(){
         ok(ms.every(x=> x.onTop), `${tag}: every strip straddles its card's top edge (${ms.filter(x=> !x.onTop).map(x=> x.w).join(',')})`);
         ok(ms.every(x=> x.inside), `${tag}: no strip runs past its card's sides`);
         ok(ms.every(x=> !x.coversNumbers), `${tag}: no chip covers the Attack or Health number`);
-        ok(ms.every(x=> x.chipH > 0 && x.chipH <= Math.max(14, x.w * 0.24)), `${tag}: chips scale with the card (chip ${ms.map(x=> x.chipH + '/' + x.w).join(' ')})`);
+        // the rule as before: a chip at most 14 px on screen or 24% of its card; the 24% is read in layout pixels (it is the same at every zoom), the 14 px floor on screen
+        ok(ms.every(x=> x.chipL > 0 && (x.chipL <= x.wL * 0.24 || x.chipH <= 14)), `${tag}: chips scale with the card (chip ${ms.map(x=> x.chipL + '/' + x.wL).join(' ')} layout px; ${ms.map(x=> x.chipH + '/' + x.w).join(' ')} on screen)`);
         ok(ms.some(x=> x.more && /\+\d/.test(x.text)), `${tag}: a crowded strip condenses into "+N" (${ms.filter(x=> x.more).map(x=> x.text).join(' | ')})`);
         // Poison 3, Bleed 1, Sleep 2: a chip each where the card has 3 slots or more; on a 2-slot card, Poison 3 and "+2"
         // 2026-11-16 (TESTFIX5): UI53 (owner 11-13): a count of 1 shows the icon alone, like every chip, so Bleed 1 reads 🩸
