@@ -76,8 +76,16 @@ def title_summary(md, rel):
     if len(summ) > 190: summ = summ[:187].rsplit(' ', 1)[0] + '…'
     return title, summ
 
-def build(root, md_html, anchor, txt, elsewhere, search, dates=None):
-    """elsewhere: rel path -> (tab, label, sub|None) for docs rendered in another tab. Appends to `search`. Returns (panel_html, counts)."""
+# 2026-12-04 (TESTFIX27): the dated snapshots' bodies (5.1 of the panel's 6.5 MB, over its 6 MB budget) leave the panel for one shared lazy file
+# beside the hub (one file, not one per doc: the artifact's 512-file cap); each history pane keeps its shell and a stub that stamp() fills
+# with its part (#<pane id>--body), fetched once the first time a dated doc is opened. build_hub.py writes the file (this module writes none).
+HISTORY_FILE = 'lazy/lib-history.html'
+def history_file(history):
+    return ''.join(f'<div id="{sid}--body">{body}</div>' for sid, body in sorted(history.items()))
+
+def build(root, md_html, anchor, txt, elsewhere, search, dates=None, history=None):
+    """elsewhere: rel path -> (tab, label, sub|None) for docs rendered in another tab. Appends to `search`. Returns (panel_html, counts).
+    history: a dict to take the dated snapshots' bodies ({pane id: html}, for HISTORY_FILE); None keeps them inline."""
     dates = git_dates(root) if dates is None else dates
     rows = {'canonical': [], 'reference': [], 'history': []}; panes = ''
     counts = {'canonical': 0, 'reference': 0, 'history': 0, 'linked': 0, 'rendered_here': 0}
@@ -102,7 +110,8 @@ def build(root, md_html, anchor, txt, elsewhere, search, dates=None):
                 search.append([stype, s_t, title + (' (history)' if kind == 'history' else ''), s_x[:400 if kind == 'history' else 3000], {'tab': 'doclib', 'sub': sid, 'el': s_id}])  # 2026-11-05 (release 11-05a): history sections 1200 -> 400 chars, the page hit the 16MB publish cap
             if not secs: search.append([stype, title, rel, txt(h)[:1200], {'tab': 'doclib', 'sub': sid}])
             body = f'<div class="doc">{h}</div>'
-            if kind == 'history': body = '<template class="lazy">' + body + '</template>'  # rendered on demand: stamped out when opened
+            if kind == 'history' and history is not None: history[sid] = body; body = f'<template class="lazy" data-src="{HISTORY_FILE}#{sid}--body"></template>'
+            elif kind == 'history': body = '<template class="lazy">' + body + '</template>'  # rendered on demand: stamped out when opened
             panes += (f'<div class="subpane lib-pane" data-group="lib" id="{sid}" hidden><p class="lib-back"><a class="jump" href="#lib-index">← Library</a> · {meta}'
                       f'{" · <b>history</b>: a dated snapshot; the canonical source wins where they differ" if kind == "history" else ""}</p>'
                       f'{body}</div>')

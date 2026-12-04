@@ -266,15 +266,18 @@ fx_html += '</div>'
 # 2026-10-24 (package HUB4, owner G2 / item 71: "Everything within the master hub. Move the other .md files that are still relevant."): the 📖 Library tab
 # (tools/hub/library.py): every docs/**/*.md except docs/balance and docs/art, canonical + reference rendered, dated snapshots in a collapsed History
 # group rendered on demand. Docs that already have a tab (Design sheets, Claude's guide docs, Skills, Action items, Changelog, Decisions, Progression
-# plan) are linked to it, not repeated. The library is inline HTML in index.html: no extra files. (Tab id "doclib": "library" is the Visual Library.)
+# plan) are linked to it, not repeated. The library is inline HTML, but for the dated snapshots' bodies: one lazy file since 2026-12-04 (TESTFIX27). (Tab id "doclib": "library" is the Visual Library.)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'hub'))
 import library as LIBMOD
 _else = {f: ('design', '📐 Design', f'design-{f[:-3]}') for t, f in _dz}
 for t, f, src in GUIDE:
     if doc_src(f, src) is not None: _else.setdefault(f, ('guide', "🧠 Claude's guide", f'doc-{f[:-3]}'))
 for f in SKILLS: _else['skills/' + f] = ('guide', "🧠 Claude's guide", None)
-LIB_HTML, LIB_COUNTS = LIBMOD.build(ROOT, md_html, anchor, _txt, _else, SEARCH)
-print('library:', LIB_COUNTS)
+_lib_hist = {}  # 2026-12-04 (TESTFIX27): the dated snapshots' bodies go to one lazy file (library.py HISTORY_FILE), not the panel
+LIB_HTML, LIB_COUNTS = LIBMOD.build(ROOT, md_html, anchor, _txt, _else, SEARCH, history=_lib_hist)
+os.makedirs(os.path.join(OUT, 'lazy'), exist_ok=True)
+open(os.path.join(OUT, LIBMOD.HISTORY_FILE), 'w', encoding='utf-8').write(LIBMOD.history_file(_lib_hist))
+print('library:', LIB_COUNTS, '+', len(_lib_hist), 'dated bodies in', LIBMOD.HISTORY_FILE)
 LIB_CSS = open(os.path.join(ROOT, 'tools', 'hub', 'library_tab.css'), encoding='utf-8').read()
 LIB_JS = open(os.path.join(ROOT, 'tools', 'hub', 'library_tab.js'), encoding='utf-8').read()
 
@@ -924,9 +927,13 @@ const hub = window.hub = {{ onShow: {{}} }};
 // 2026-11-07 (HUB4): a template with data-src holds nothing; its HTML is a file beside this page. Fetched synchronously (same origin, a few
 // hundred KB) so every caller that opens a tab and then looks inside it keeps working unchanged.
 window.hubGet = u=>{{ const x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); if(x.status && x.status !== 200 || !x.status && !x.responseText) throw new Error(u + ' ' + x.status); return x.responseText; }};
+// 2026-12-04 (TESTFIX27): a data-src ending in #id is one part of a shared file (the Library's dated snapshots, lazy/lib-history.html), fetched once
+const hubParts = {{}};
 function stamp(p){{ const t = p && p.querySelector(':scope > template.lazy');
-  if(t && t.dataset.src){{ const h = document.createElement('template');
-    try{{ h.innerHTML = hubGet(t.dataset.src); }}catch(e){{ h.innerHTML = '<p class="dec-empty">Could not load ' + t.dataset.src + '. Reload the page (a file opened straight from disk cannot fetch: serve the folder, e.g. python3 -m http.server).</p>'; }}
+  if(t && t.dataset.src){{ const h = document.createElement('template'), [u, part] = t.dataset.src.split('#');
+    try{{ if(part){{ const all = hubParts[u] || (hubParts[u] = (()=>{{ const a = document.createElement('template'); a.innerHTML = hubGet(u); return a.content; }})()), el = all.getElementById(part);
+        if(!el) throw new Error(part); h.innerHTML = el.innerHTML; }}
+      else h.innerHTML = hubGet(t.dataset.src); }}catch(e){{ h.innerHTML = '<p class="dec-empty">Could not load ' + t.dataset.src + '. Reload the page (a file opened straight from disk cannot fetch: serve the folder, e.g. python3 -m http.server).</p>'; }}
     t.replaceWith(h.content); }}
   else if(t){{ t.replaceWith(t.content.cloneNode(true)); }} }}
 function show(id, keepScroll){{
@@ -985,7 +992,7 @@ LAZY_MIN = 25000
 open(os.path.join(OUT, 'search-index.json'), 'w', encoding='utf-8').write(SEARCH_JSON)
 os.makedirs(os.path.join(OUT, 'lazy'), exist_ok=True)
 _stubs = []; _used = set()
-_leaf = re.compile(r'<template class="lazy">((?:(?!<template class="lazy">).)*?)</template>', re.S)
+_leaf = re.compile(r'<template class="lazy">((?:(?!<template class="lazy").)*?)</template>', re.S)  # 2026-12-04 (TESTFIX27): a data-src stub inside (the Library's dated docs) is an inner template too, so the panel around it stays whole
 def _take(m):
     body = m.group(1)
     if len(body.encode('utf-8')) < LAZY_MIN: return m.group(0)

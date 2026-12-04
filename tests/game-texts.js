@@ -65,7 +65,10 @@ ok(!/Quit instead keeps the fight/.test(src.replace(/\/\/[^\n]*/g, '')), 'the ol
 
 // 4. the spreadsheet round trip
 try{
-  const out = execFileSync('python3', [path.join(R, 'tools', 'text', 'selftest.py')], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240000});
+  // 2026-12-04 (TESTFIX27): the CI run on c042d91cd hit the fixed 240 s on a loaded shard; the import is one pass now (136 s -> 46 s here
+  // under load), and the limit is the runner's own (tests/run.js BW_TEST_TIMEOUT, 600 s) less a minute, so this message wins over its kill
+  const cap = Math.max(240, (+process.env.BW_TEST_TIMEOUT || 600) - 60) * 1000;
+  const out = execFileSync('python3', [path.join(R, 'tools', 'text', 'selftest.py')], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: cap});
   ok(/all passed/.test(out), 'export -> edit every row -> import round trip: ' + out.trim().split('\n').slice(-3).join(' | '));
 }catch(e){ ok(false, 'round trip failed: ' + String((e.stdout || '') + (e.stderr || e.message)).trim().split('\n').slice(-8).join(' | ')); }
 

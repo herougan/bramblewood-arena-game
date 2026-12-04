@@ -1,29 +1,29 @@
 {
  "note": "The Pale Desert (side map 18-A) against the Map 18 reference deck: simulateReferenceFight, 120 games on seeds 9100 + 37g (the skirmish pass's and the win-rate panel's) and on fresh seeds 5100 + 37g. Written by node tests/pale-desert-2026-10-19.js --measure.",
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "fights": [
   {
    "key": "18-A-1",
    "kind": "skirmish",
    "name": "Bleached Flats",
    "target": 0.9,
-   "win": 0.875,
-   "fresh": 0.9083333333333333,
+   "win": 1,
+   "fresh": 0.9916666666666667,
    "shield": 10,
    "hp": 15,
-   "avgRounds": 10.2,
-   "sig": "[\"18-A-1\",\"skirmish\",{\"dromedary\":3,\"pale-oryx\":3,\"hollow-belly-rat\":3,\"horned-lizard\":3,\"caustic-scorpion\":1},{\"field\":\"heatwave\",\"heatLevel\":1},null,null,null,[[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"hollow-belly-rat\",1,1,4,11,{\"siege\":1}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9]"
+   "avgRounds": 9.1,
+   "sig": "[\"18-A-1\",\"skirmish\",{\"dromedary\":3,\"pale-oryx\":3,\"hollow-belly-rat\":3,\"horned-lizard\":3,\"caustic-scorpion\":1,\"roadrunner-courier\":1},{\"field\":\"heatwave\",\"heatLevel\":1},null,null,null,[[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"hollow-belly-rat\",1,1,4,11,{\"siege\":1}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"roadrunner-courier\",1,0,2,8,{\"expose\":1,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]}]],20,3.9]"
   },
   {
    "key": "18-A-2",
    "kind": "skirmish",
    "name": "Mirage Jackals",
    "target": 0.857,
-   "win": 0.7833333333333333,
-   "fresh": 0.8083333333333333,
+   "win": 0.9083333333333333,
+   "fresh": 0.9416666666666667,
    "shield": 10,
    "hp": 15,
-   "avgRounds": 8.9,
+   "avgRounds": 8.5,
    "sig": "[\"18-A-2\",\"skirmish\",{\"dune-jackal-scout\":4,\"barrel-cactus\":3,\"fennec-fox\":4,\"pale-oryx\":4,\"dromedary\":4,\"caustic-scorpion\":1},{\"field\":\"heatwave\",\"heatLevel\":1,\"mirage\":true},null,null,null,[[\"barrel-cactus\",1,2,3,12,{\"thorns\":2,\"triggers\":[{\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}]}],[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-jackal-scout\",1,0,2,5,{\"dry\":true,\"armor\":2,\"expose\":1}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"fennec-fox\",1,1,3,9,{\"dry\":true,\"expose\":1,\"trap\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9]"
   },
   {
@@ -31,11 +31,11 @@
    "kind": "skirmish",
    "name": "Dust Devils",
    "target": 0.814,
-   "win": 0.7416666666666667,
-   "fresh": 0.7333333333333333,
+   "win": 0.5583333333333333,
+   "fresh": 0.5166666666666667,
    "shield": 10,
    "hp": 15,
-   "avgRounds": 9,
+   "avgRounds": 9.3,
    "sig": "[\"18-A-3\",\"skirmish\",{\"dune-jackal\":4,\"dromedary\":3,\"pale-oryx\":4,\"dune-packrat\":2,\"roadrunner-courier\":1,\"sand-widow\":1},{\"boon\":\"sandVeil\",\"field\":\"heatwave\",\"heatLevel\":1,\"sandstorm\":true},null,null,null,[[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-jackal\",1,0,2,5,{\"dry\":true,\"speed\":{\"kind\":\"swift\"},\"expose\":2}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"roadrunner-courier\",1,0,2,8,{\"expose\":1,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]}],[\"sand-widow\",2,2,4,10,{\"poison\":2,\"trap\":3}]],20,3.9]"
   },
   {
@@ -43,48 +43,48 @@
    "kind": "skirmish",
    "name": "Meerkat Warrens",
    "target": 0.771,
-   "win": 0.7083333333333334,
-   "fresh": 0.7166666666666667,
+   "win": 0.775,
+   "fresh": 0.775,
    "shield": 10,
    "hp": 15,
-   "avgRounds": 10.6,
-   "sig": "[\"18-A-4\",\"skirmish\",{\"dune-packrat\":3,\"horned-lizard\":4,\"dromedary\":4,\"pale-oryx\":3,\"caustic-scorpion\":1},{\"sandstorm\":true,\"field\":\"heatwave\",\"heatLevel\":1},null,null,null,[[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9]"
+   "avgRounds": 10.9,
+   "sig": "[\"18-A-4\",\"skirmish\",{\"dune-packrat\":2,\"dromedary\":4,\"pale-oryx\":4,\"caustic-scorpion\":1,\"fennec-fox\":4},{\"sandstorm\":true,\"field\":\"heatwave\",\"heatLevel\":1},null,null,null,[[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"fennec-fox\",1,1,3,9,{\"dry\":true,\"expose\":1,\"trap\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9]"
   },
   {
    "key": "18-A-5",
    "kind": "skirmish",
    "name": "Vulture Road",
    "target": 0.729,
-   "win": 0.7916666666666666,
-   "fresh": 0.8083333333333333,
+   "win": 0.775,
+   "fresh": 0.7583333333333333,
    "shield": 30,
    "hp": 15,
-   "avgRounds": 12.4,
-   "sig": "[\"18-A-5\",\"skirmish\",{\"dromedary\":4,\"horned-lizard\":4,\"dune-jackal\":2,\"sand-widow\":1,\"roadrunner-courier\":1,\"pale-oryx\":3},{\"field\":\"heatwave\",\"heatLevel\":2},null,60,null,[[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-jackal\",1,0,2,5,{\"dry\":true,\"speed\":{\"kind\":\"swift\"},\"expose\":2}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"roadrunner-courier\",1,0,2,8,{\"expose\":1,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]}],[\"sand-widow\",2,2,4,10,{\"poison\":2,\"trap\":3}]],20,3.9]"
+   "avgRounds": 11.9,
+   "sig": "[\"18-A-5\",\"skirmish\",{\"dromedary\":4,\"dune-jackal\":3,\"sand-widow\":1,\"roadrunner-courier\":1,\"pale-oryx\":3,\"dune-packrat\":3},{\"field\":\"heatwave\",\"heatLevel\":2},null,60,null,[[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-jackal\",1,0,2,5,{\"dry\":true,\"speed\":{\"kind\":\"swift\"},\"expose\":2}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"roadrunner-courier\",1,0,2,8,{\"expose\":1,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]}],[\"sand-widow\",2,2,4,10,{\"poison\":2,\"trap\":3}]],20,3.9]"
   },
   {
    "key": "18-A-6",
    "kind": "skirmish",
    "name": "The Salt Pan",
    "target": 0.686,
-   "win": 0.7083333333333334,
-   "fresh": 0.7333333333333333,
+   "win": 0.7666666666666667,
+   "fresh": 0.8166666666666667,
    "shield": 10,
    "hp": 15,
-   "avgRounds": 9.5,
-   "sig": "[\"18-A-6\",\"skirmish\",{\"horned-lizard\":4,\"dune-jackal-scout\":3,\"pale-oryx\":3,\"dromedary\":2,\"antlion-pit\":1,\"roadrunner-courier\":1},{\"field\":\"heatwave\",\"heatLevel\":2,\"mirage\":true},null,null,null,[[\"antlion-pit\",1,1,3,12,{\"trap\":3}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dune-jackal-scout\",1,0,2,5,{\"dry\":true,\"armor\":2,\"expose\":1}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"roadrunner-courier\",1,0,2,8,{\"expose\":1,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]}]],20,3.9]"
+   "avgRounds": 8.9,
+   "sig": "[\"18-A-6\",\"skirmish\",{\"horned-lizard\":4,\"pale-oryx\":3,\"dromedary\":2,\"antlion-pit\":1,\"roadrunner-courier\":1,\"barrel-cactus\":3},{\"field\":\"heatwave\",\"heatLevel\":2,\"mirage\":true},null,null,null,[[\"antlion-pit\",1,1,3,12,{\"trap\":3}],[\"barrel-cactus\",1,2,3,12,{\"thorns\":2,\"triggers\":[{\"on\":\"onReady\",\"do\":\"heal\",\"amount\":10,\"who\":\"self\"}]}],[\"dromedary\",1,2,3,12,{\"dry\":true,\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}]}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"roadrunner-courier\",1,0,2,8,{\"expose\":1,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]}]],20,3.9]"
   },
   {
    "key": "18-A-7",
    "kind": "skirmish",
    "name": "Oryx Crossing",
    "target": 0.643,
-   "win": 0.6416666666666667,
-   "fresh": 0.6416666666666667,
+   "win": 0.6666666666666666,
+   "fresh": 0.575,
    "shield": 10,
    "hp": 15,
-   "avgRounds": 10.6,
-   "sig": "[\"18-A-7\",\"skirmish\",{\"pale-oryx\":4,\"dune-jackal-scout\":3,\"horned-lizard\":4,\"fennec-fox\":2,\"antlion-pit\":1,\"dune-packrat\":1},{\"sandstorm\":true,\"field\":\"heatwave\",\"heatLevel\":2},null,null,null,[[\"antlion-pit\",1,1,3,12,{\"trap\":3}],[\"dune-jackal-scout\",1,0,2,5,{\"dry\":true,\"armor\":2,\"expose\":1}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"fennec-fox\",1,1,3,9,{\"dry\":true,\"expose\":1,\"trap\":2}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9]"
+   "avgRounds": 10.4,
+   "sig": "[\"18-A-7\",\"skirmish\",{\"pale-oryx\":4,\"dune-jackal-scout\":3,\"fennec-fox\":2,\"dune-packrat\":3,\"sand-widow\":1,\"horned-lizard\":2},{\"sandstorm\":true,\"field\":\"heatwave\",\"heatLevel\":2},null,null,null,[[\"dune-jackal-scout\",1,0,2,5,{\"dry\":true,\"armor\":2,\"expose\":1}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"fennec-fox\",1,1,3,9,{\"dry\":true,\"expose\":1,\"trap\":2}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"pale-oryx\",1,1,2,8,{\"dry\":true,\"pierce\":3,\"pounce\":2}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}],[\"sand-widow\",2,2,4,10,{\"poison\":2,\"trap\":3}]],20,3.9]"
   },
   {
    "key": "18-A-8",
@@ -103,12 +103,12 @@
    "kind": "worldboss",
    "name": "The Quicksand Queen",
    "target": 0.4,
-   "win": 0.36666666666666664,
-   "fresh": 0.30833333333333335,
+   "win": 0.31666666666666665,
+   "fresh": 0.3333333333333333,
    "shield": 41,
    "hp": 17,
-   "avgRounds": 13.2,
-   "sig": "[\"18-A-9\",\"worldboss\",{\"quicksand-queen\":2,\"horned-lizard\":4,\"dune-packrat\":3,\"fennec-fox\":4,\"antlion-pit\":1,\"caustic-scorpion\":1,\"dune-jackal\":1},{\"mirage\":true,\"field\":\"heatwave\",\"heatLevel\":2,\"quicksand\":true},null,82,\"last-oasis\",[[\"antlion-pit\",1,1,3,12,{\"trap\":3}],[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dune-jackal\",1,0,2,5,{\"dry\":true,\"speed\":{\"kind\":\"swift\"},\"expose\":2}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"fennec-fox\",1,1,3,9,{\"dry\":true,\"expose\":1,\"trap\":2}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"quicksand-queen\",1,2,4,15,{\"trap\":2,\"strangle\":{\"v\":1,\"hold\":\"bind\"}}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9]"
+   "avgRounds": 13.3,
+   "sig": "[\"18-A-9\",\"worldboss\",{\"quicksand-queen\":2,\"horned-lizard\":4,\"dune-packrat\":3,\"fennec-fox\":4,\"antlion-pit\":1,\"caustic-scorpion\":1,\"dune-jackal\":1},{\"mirage\":true,\"field\":\"heatwave\",\"heatLevel\":2,\"quicksand\":true},null,82,\"last-oasis\",[[\"antlion-pit\",1,1,3,12,{\"trap\":3}],[\"caustic-scorpion\",1,2,4,12,{\"pounce\":2,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}],[\"dune-jackal\",1,0,2,5,{\"dry\":true,\"speed\":{\"kind\":\"swift\"},\"expose\":2}],[\"dune-packrat\",1,1,3,10,{\"delivery\":2,\"plunder\":{\"v\":1,\"res\":\"lumber\"}}],[\"dust-hyena\",0,0,2,8,{\"carnage\":5,\"triggers\":[{\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}]}],[\"ent\",1,1,3,10,{\"flying\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}]}],[\"fennec-fox\",1,1,3,9,{\"dry\":true,\"expose\":1,\"trap\":2}],[\"horned-lizard\",1,1,3,8,{\"thorns\":2}],[\"millipede-hauler\",1,2,3,12,{\"onDeathSpawn\":{\"defId\":\"worker-ant\",\"count\":3}}],[\"otter-centurion\",0,1,3,12,{\"boomerang\":true,\"armor\":2}],[\"quicksand-queen\",1,2,4,15,{\"trap\":2,\"strangle\":{\"v\":1,\"hold\":\"bind\"}}],[\"quillguard\",1,2,3,15,{\"thorns\":1,\"guardian\":true}]],20,3.9,3]"
   }
  ]
 }

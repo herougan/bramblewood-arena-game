@@ -112,8 +112,17 @@ def apply(rows, root=T.ROOT, dry=False):
     for rel, lst in edits.items():
         p = os.path.join(root, rel)
         src = open(p, encoding='utf-8').read()
-        for a, b, raw, r in sorted([e for e in lst if id(e[3]) not in dropped], key=lambda e: e[0], reverse=True):
-            src = src[:a] + raw + src[b:]
+        kept = sorted([e for e in lst if id(e[3]) not in dropped], key=lambda e: e[0])
+        # 2026-12-04 (TESTFIX27): one pass over the file (was a splice of the whole file per edit: quadratic, ~60 s of the CI round
+        # trip's 240 s on arena_app.js); edits that overlap (none expected) keep the old end-first splice, so the result is the same
+        if all(kept[i][1] <= kept[i + 1][0] and kept[i][0] < kept[i + 1][0] for i in range(len(kept) - 1)):
+            parts, pos = [], 0
+            for a, b, raw, r in kept:
+                parts.append(src[pos:a]); parts.append(raw); pos = b
+            parts.append(src[pos:]); src = ''.join(parts)
+        else:
+            for a, b, raw, r in sorted(kept, key=lambda e: e[0], reverse=True):
+                src = src[:a] + raw + src[b:]
         if not dry:
             open(p, 'w', encoding='utf-8').write(src)
     if table_changed and not dry:

@@ -53,7 +53,12 @@ function game(ctx, g, deal){
   ok(out('plan') === N, `5-7: dealt with leaderPlan, the leader comes out every game (${out('plan')}/${N})`);
   ok(runs.plan.every(r=> r.A.length <= 1), 'the leader is summoned at most once');
   ok(runs.plan.every(r=> !r.A.length || r.A[0].defId === ctx.ref.leader), 'it is the deck\'s leader that comes out');
-  const bOut = k=> runs[k].filter(r=> r.B.length).length; ok(bOut('plan') > 0, `5-7: the CPU still brings its leader out (${bOut('plan')}/${N})`);
+  // 2026-12-04 (TESTFIX27): ROAD53 dropped 5-7's own Enemy level 3 (BAL2-1: the schedule decides), so the CPU loses in about 8 rounds and,
+  // never banking Lumber (LEAD-4), never starts a turn with its cost-2 Old Snapjaw's 2 (0/12 here, 1/12 at Lv 3; the engine is unchanged).
+  // LEAD-4 says such a leader rarely comes out, so the check plays the same deal on 4-5, whose CPU leader (cost 1) LEAD-4 lets out.
+  const bOut = k=> runs[k].filter(r=> r.B.length).length, c45p = G.referenceFightSetup('m2', B.byKey('m2', '4-5'), {refSet: 'prog-1'});
+  const b45 = Array.from({length: N}, (_, g)=> game(c45p, g, 'plan')).filter(r=> r.B.length).length;
+  ok(b45 > 0, `4-5: with your leader dealt (leaderPlan), the CPU still brings its own leader out (${b45}/${N}; 5-7's cost-2 Old Snapjaw ${bOut('plan')}/${N})`);
   // 4-5, the CPU's side: the Drowned Matriarch in its deck is played from hand, Old Sturgeon leads
   // 2026-11-16 (TESTFIX5): the deck was rebuilt again (SKIR3 / BALREL); its leader is whatever skirmishLeadersOf names (Shoal Shark now), never the Drowned Matriarch
   // 2026-11-22 (TESTFIX8): REFIT4 took Shoal Shark out of 4-5 (docs/balance/refit4/refit4-fixes.jsonl), so the elite's showcase leader (SK: its strongest card) is the
