@@ -1,0 +1,4 @@
+["plunder={\"v\":1,\"res\":\"lumber\"}", "poisonPowder=2", "poisonPowder=1", "sleepPowder=1", "dogfighter=1", "offspring=1",
+ "paralysisPowder=2", "dogfighter=2", "rend=2", "rend={\"v\":1,\"when\":\"play\"}", "harden=2", "wound=2", "prepare=2", "prepare=1",
+ "enfeeble=2", "brittle=2", "warningColours=2", "excavate=2", "fortify={\"armor\":1}", "hype=2", "encore",
+ {"key": "wound=1", "id": "wound", "n": 1, "test": {"wound": 1}}]
