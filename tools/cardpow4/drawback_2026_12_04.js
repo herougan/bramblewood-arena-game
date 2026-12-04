@@ -38,19 +38,23 @@ const VARS = c=> [{k: 'base', v: {base: c.id}}].concat((c.wait || 0) >= 1 ? [{k:
   function pooled(rs, key){ const f = s=>{ const yard = mean(s.map(r=> r.dAtk + r.dHp3)) / mean(s.map(r=> r.x1Atk + r.x1Hp3)); return mean(s.map(r=> r[key])) / yard; };
     const est = f(rs), bs = []; for(let b = 0; b < 1000; b++){ const s = rs.map(()=> rs[Math.floor(rng.next() * rs.length)]); bs.push(f(s)); } bs.sort((a, b)=> a - b);
     return {n: rs.length, stepPower: r2(mean(rs.map(r=> r[key]))), yardPerX1: r2(mean(rs.map(r=> r.dAtk + r.dHp3)) / mean(rs.map(r=> r.x1Atk + r.x1Hp3))), stepX1: r2(est), lo: r2(bs[25]), hi: r2(bs[974])}; }
-  const steps = (key, lvKey, lvls)=> lvls.map(([nm, t])=>{ const rs = rows.filter(r=> r[key] != null && t(r[lvKey])); return Object.assign({level: nm, meanLevel: r2(mean(rs.map(r=> r[lvKey])))}, rs.length >= 3 ? pooled(rs, key) : {n: rs.length}); });
-  const wait = steps('dWait', 'W', [['1', w=> w === 1], ['2', w=> w === 2], ['3', w=> w === 3], ['4+', w=> w >= 4]]), lumber = steps('dLumber', 'Lu', [['1', l=> l === 1], ['2', l=> l === 2], ['3+', l=> l >= 3]]);
+  const steps2 = (key, lvKey, lvls, keep)=> lvls.map(([nm, t])=>{ const rs = rows.filter(r=> r[key] != null && t(r[lvKey]) && (!keep || keep(r))); return Object.assign({level: nm, meanLevel: r2(mean(rs.map(r=> r[lvKey])))}, rs.length >= 3 ? pooled(rs, key) : {n: rs.length}); });
+  const steps = (key, lvKey, lvls)=> steps2(key, lvKey, lvls, null);
+  const WL = [['1', w=> w === 1], ['2', w=> w === 2], ['3', w=> w === 3], ['4+', w=> w >= 4]];
+  const wait = steps('dWait', 'W', WL), lumber = steps('dLumber', 'Lu', [['1', l=> l === 1], ['2', l=> l === 2], ['3+', l=> l >= 3]]);
+  // 2026-12-04: the Wait steps on Lumber 0-1 cards alone: on Lumber 2+ cards stats barely move power (yardstick near 0), so mixed in they blur the ratio
+  const waitLight = steps2('dWait', 'W', WL, r=> r.Lu <= 1);
   // today's step credit c(W) - c(W-1) at this level, and the per / per2 that fit the measured steps (weighted by n)
   const stepNow = (p1, p2, w)=> LV * (p1 + p2 * (2 * w - 1));
   function solve(st){ let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0; st.filter(s=> s.stepX1 != null).forEach(s=>{ const x = 2 * s.meanLevel - 1, y = s.stepX1 / LV, w = s.n; s11 += w; s12 += w * x; s22 += w * x * x; t1 += w * y; t2 += w * x * y; });
     const det = s11 * s22 - s12 * s12; return {per: r2((t1 * s22 - t2 * s12) / det), per2: r2((s11 * t2 - s12 * t1) / det)}; }
-  wait.forEach(s=>{ s.stepNowX1 = r2(stepNow(g('perWait'), g('perWait2'), s.meanLevel)); s.stepBudgetF1 = r2(stepNow(1.5, 0.5, s.meanLevel)); });
+  wait.concat(waitLight).forEach(s=>{ if(s.meanLevel == null) return; s.stepNowX1 = r2(stepNow(g('perWait'), g('perWait2'), s.meanLevel)); s.stepBudgetF1 = r2(stepNow(1.5, 0.5, s.meanLevel)); });
   lumber.forEach(s=>{ s.stepNowX1 = r2(stepNow(g('perLumber'), g('perLumber2'), s.meanLevel)); s.stepBudgetF1 = r2(stepNow(2, 0.8, s.meanLevel)); });
   const out = {_about: 'CARDPOW4 (2026-12-04): tools/cardpow4/drawback_2026_12_04.js; paired Wait - 1 / Lumber - 1 / +1 Attack / +3 Health variants, global context, brambles 15, 6 copies',
     level: LEVEL, games: M, fingerprint: BL.fingerprint(), nPerBase: r2(LV), now: {perWait: g('perWait'), perWait2: g('perWait2'), perLumber: g('perLumber'), perLumber2: g('perLumber2')},
-    wait, lumber, fit: {wait: solve(wait), lumber: solve(lumber)}, rows};
+    wait, waitLight, lumber, fit: {wait: solve(wait), waitLight: solve(waitLight.filter(x=> x.stepX1 != null)), lumber: solve(lumber)}, rows};
   const f = path.join(OUT, `drawback-L${LEVEL}-${M}.json`); fs.writeFileSync(f, JSON.stringify(out, null, 1) + '\n');
   const ln = s=> `${s.level} n${s.n} step ${s.stepPower} pts / ${s.yardPerX1} a point = ${s.stepX1} [${s.lo}, ${s.hi}] x1 vs now ${s.stepNowX1}, BUDGETF1 ${s.stepBudgetF1}`;
-  console.log('Wait steps:\n  ' + wait.map(ln).join('\n  ')); console.log('Lumber steps:\n  ' + lumber.map(ln).join('\n  '));
+  console.log('Wait steps:\n  ' + wait.map(ln).join('\n  ')); console.log('Wait steps, Lumber 0-1 cards:\n  ' + waitLight.filter(x=> x.stepX1 != null).map(ln).join('\n  ')); console.log('Lumber steps:\n  ' + lumber.map(ln).join('\n  '));
   console.log('fit ' + JSON.stringify(out.fit) + ' now ' + JSON.stringify(out.now) + ' -> ' + path.relative(ROOT, f));
 })().catch(e=>{ console.error(e && e.stack || e); process.exit(1); });

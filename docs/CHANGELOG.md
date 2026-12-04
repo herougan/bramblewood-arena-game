@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package CARDPOW4 (heavy cards re-rated on the road's terms)
+- Measure and propose only; nothing changed. 175 heavy cards and 30 light controls were rated with 15-Health brambles and 6 copies each, at Levels 1 and 10, with 3-copy, low-Lumber-deck and paired Wait / Lumber step checks. BUDGETF1's Wait cut does not hold: Wait's credit is within 20% of its cost. Lumber 1 costs about 9.5 stat points against 3.2 credited, and stats barely lift Lumber 2+ cards. Record: `docs/balance/cardpow4-2026-12-04.md`; decision BUDGETF1-1 updated (default c).
 ## 2026-12-04 Package PRICE2 (skill prices and the Wait / Lumber terms, measured)
 - Measure and propose only; nothing changed. At the road's brambles (1,000 fights): Flying x1.25, Evasive x1.23, Swift x1.31, Stealth 9.25, Plunder 4.31 would be the new prices (94 Maps 0-50 cards would go over budget, 85 fit by a small trim). CARDPOW3's Stealth and heavy-card readings come from its 100-Health HQs and its whole-N yardstick. Record: `docs/balance/price2-2026-12-04.md`; decisions PRICE2-1, BUDGETF1-1.
 ## 2026-12-04 Package CARDPOW3 (card power ratings after the reshape)
