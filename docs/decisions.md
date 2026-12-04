@@ -1,8 +1,23 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-04). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-05). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**MUSIC1-1. Music: which free classical route?** · Decide · Audio · asked 2026-12-05
+- The game has no music yet (the Music slider drives the synth ambience). Old compositions are public domain, but a recording has its own copyright. a) Chiptune arrangements of public-domain pieces, played live by our own synth: no files, no licence question, fits the pixel art (Saint-Saëns' Carnival of the Animals, Vivaldi's Spring, Grieg's Mountain King for bosses, Satie for calm). b) Public-domain orchestral recordings (Musopen, Wikimedia Commons): real instruments, 3-5 MB a track, you download them (I can't make accounts).
+  - a) Chiptune arrangements, synthesised live.
+  - b) Public-domain recordings (Musopen / Commons).
+  - c) Both: chiptune in fights, recordings on Home and maps.
+  - d) No music for now.
+- **Default:** a
+
+**PRICE3-2. Price Crack from its Shield-foe measure?** · Decide · Balance · asked 2026-12-05
+- Measured against Shield foes (Map 26, 1,000 fights): Crack 2 is worth 0.91 (today 0.6), Crack 4 1.03 (today 1.2); past 2 it strips little more. Proposed: 0.80 x N^0.18. Its carriers meet few Shield foes, so this is the high end. 4 cards move, none leaves the budget band. Not yet measured (machine handed to the lag fix): Wound, Masonry, Delivery {Stone / Uranium}, Huge. Tribute and Delivery {Metal} read 0: nothing spends Gold or Metal yet.
+  - a) Set Crack to 0.80 x N^0.18 now.
+  - b) Wait for the other context measures; decide them together.
+  - c) Keep 0.3 a point.
+- **Default:** b
 
 **PRICE3-1. Re-price the 17 estimated skills measured today?** · Decide · Balance · asked 2026-12-04
 - Road brambles, 1,000 fights each. Up: Paralysis Powder (at 2: 5.6 → 8.2), Fortify 9.1 → 11.9, Excavate (at 2: 5 → 8.2), Hype, Encore. Down: Rend (at 2: 5.3 → 3.0), Prepare (at 2: 4 → 2), Poison Powder 1, Harden. Offspring copy 0.02 → 0.044. Plunder 1 → 4.31 repeats PRICE2-1. Applying: 12 Maps 0-50 cards over budget (8 Plunder), 10 trimmed, 2 yours held. Your Huge -1 reads 0; kept.
