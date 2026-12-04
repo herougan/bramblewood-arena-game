@@ -218,14 +218,23 @@ DESIGN = [
 # 2026-10-10 (user: "In subtabs - always hide the irrelevant info instead of going to that bookmark"): a row of
 # subtabs; picking one shows only that sheet.
 _dz = [(t, f) for t, f in DESIGN if os.path.exists(os.path.join(ROOT, 'docs', f))]
+# 2026-12-05 (package HUBDESIGN1, owner 01:48): "Skill list, Maps 0-40" is the first Design subtab (opens by default), built from docs/design/skdist2-*.json and road-0-40-*.md at every build
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'hub'))
+import skill_list_data as SLD
+SL_HTML, SL_SEARCH, SL_COUNTS = SLD.build(ROOT)
+SEARCH.extend(SL_SEARCH)
+print('skill list:', SL_COUNTS)
+SL_CSS = open(os.path.join(ROOT, 'tools', 'hub', 'skill_list_tab.css'), encoding='utf-8').read()
+SL_JS = open(os.path.join(ROOT, 'tools', 'hub', 'skill_list_tab.js'), encoding='utf-8').read()
 design_html = ('<div class="doc guide"><h1>Design</h1><p class="lede">Design sheets and audits. Nothing here is built unless its status says so; reply in chat to adopt or change any of it.</p>'
   '<a class="dash-card fx-go" href="#effects" data-go=\'{"tab":"effects","sub":"fx-effects-cards-0-20"}\'><b>🧩 Every effect, combo and count on Maps 0-20 → open the Effects tab</b></a>'  # 2026-11-27 (HUB5)
-  '<nav class="subtabs" data-group="design" aria-label="Design sheets">' + ''.join('<button type="button" data-show="design-' + f[:-3] + '" aria-pressed="' + ('true' if k == 0 else 'false') + '">' + H.escape(t) + '</button>' for k, (t, f) in enumerate(_dz)) + '</nav>')
+  '<nav class="subtabs" data-group="design" aria-label="Design sheets"><button type="button" data-show="design-skill-list" aria-pressed="true">Skill list, Maps 0-40</button>' + ''.join('<button type="button" data-show="design-' + f[:-3] + '" aria-pressed="false">' + H.escape(t) + '</button>' for k, (t, f) in enumerate(_dz)) + '</nav>'
+  '<div class="subpane" data-group="design" id="design-skill-list">' + SL_HTML + '</div>')
 for k, (t, f) in enumerate(_dz):
     pth = os.path.join(ROOT, 'docs', f)
     _h, _secs = anchor(md_html(open(pth, encoding="utf-8").read()), f'design-{f[:-3]}')  # 2026-10-15: searchable sections
     for sid, st, sx in _secs: SEARCH.append(['Design', st, t, sx[:4000], {'tab': 'design', 'sub': f'design-{f[:-3]}', 'el': sid}])
-    design_html += f'<div class="subpane" data-group="design" id="design-{f[:-3]}"{"" if k == 0 else " hidden"}><p class="note">claude/{f}</p><div class="doc">{_h}</div></div>'
+    design_html += f'<div class="subpane" data-group="design" id="design-{f[:-3]}" hidden><p class="note">claude/{f}</p><div class="doc">{_h}</div></div>'
 design_html += '</div>'
 rules_html = ''.join(f'<li>{r}</li>' for r in RULES)
 guide = ('<div class="doc guide"><h1>Claude\'s guide</h1>'
@@ -270,6 +279,7 @@ fx_html += '</div>'
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'hub'))
 import library as LIBMOD
 _else = {f: ('design', '📐 Design', f'design-{f[:-3]}') for t, f in _dz}
+_else['design/road-0-40-2026-12-03.md'] = ('design', '📐 Design', 'design-skill-list')  # 2026-12-05 (HUBDESIGN1): its table is the Skill list panel; the Library keeps a one-line link
 for t, f, src in GUIDE:
     if doc_src(f, src) is not None: _else.setdefault(f, ('guide', "🧠 Claude's guide", f'doc-{f[:-3]}'))
 for f in SKILLS: _else['skills/' + f] = ('guide', "🧠 Claude's guide", None)
@@ -766,7 +776,7 @@ details.card .doc h1{{font-size:22px;}} details.card .doc h2{{font-size:18px;}}
 .dk-t{{border-collapse:collapse; font-size:13px; margin:6px 0 10px; width:100%;}} .dk-t th, .dk-t td{{text-align:left; padding:3px 8px; border-top:1px solid var(--line, rgba(127,127,127,.2));}} .dk-t th{{font-weight:800;}}
 .dk-t s{{opacity:.6;}} .dk-two{{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;}} .dk-two > div{{min-width:0; overflow-x:auto;}}
 .dk-order li{{margin:6px 0;}} #p-decks details{{margin:4px 0;}} #p-decks summary{{cursor:pointer; padding:4px 0;}} .dk-map > details{{margin-left:16px;}}
-</style><style>{HUB_CSS}</style><style>{UT_CSS}</style><style>{HB_CSS}</style><style>{CH_CSS}</style><style>{CT_CSS}</style><style>{CV_CSS}</style><style>{PP_CSS}</style><style>{LIB_CSS}</style><style>{BF_CSS}</style><style>{RV_CSS}</style></head><body>
+</style><style>{HUB_CSS}</style><style>{UT_CSS}</style><style>{HB_CSS}</style><style>{CH_CSS}</style><style>{CT_CSS}</style><style>{CV_CSS}</style><style>{PP_CSS}</style><style>{LIB_CSS}</style><style>{BF_CSS}</style><style>{SL_CSS}</style><style>{RV_CSS}</style></head><body>
 <header><h1>🌿 Bramblewood</h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, changes, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
@@ -979,6 +989,7 @@ let SEARCH = null;  // 2026-11-07 (HUB4): search-index.json, fetched when the se
 {SC_INLINE}
 {UT_INLINE}
 {BF_INLINE}
+{SL_JS}
 {PP_INLINE}
 {RS_INLINE}
 {UC_INLINE}

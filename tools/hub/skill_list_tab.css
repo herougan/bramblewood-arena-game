@@ -1,0 +1,37 @@
+/* 2026-12-05 (package HUBDESIGN1): Design > Skill list, Maps 0-40. Table on a wide screen; on a phone every map is a stacked card (no sideways scroll, 14px+ text). */
+.sl-title{margin:4px 0 6px; font-size:1.35em; font-weight:800; font-family:inherit;}
+.sl-src{margin:0 0 10px;}
+.sl-bar{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:8px 0;}
+#slQ{flex:1 1 240px; min-width:0; max-width:420px; padding:9px 10px; font:inherit; font-size:16px;}
+.sl-tog{display:inline-flex; gap:6px; align-items:center; font-size:15px; min-height:32px; cursor:pointer;}
+.sl-key{margin:6px 0 10px; line-height:1.9;}
+.sl-t{width:100%; border-collapse:collapse; font-size:14px;}
+.sl-t th{text-align:left; padding:6px 8px; position:sticky; top:0; background:var(--bg, Canvas); border-bottom:2px solid rgba(127,127,127,.35);}
+.sl-t td{vertical-align:top; padding:8px; border-top:1px solid rgba(127,127,127,.25);}
+.sl-row[hidden]{display:none;}
+.sl-plan{background:rgba(127,127,127,.06);}
+.sl-n{white-space:nowrap; font-size:16px;} .sl-n small{display:block; font-size:11px; opacity:.7;}
+.sl-name{font-weight:700; min-width:9em;} .sl-f{min-width:10em;}
+.sl-ps{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
+.sl-p{line-height:1.45;} .sl-p.sl-hit{background:rgba(255,200,0,.22); border-radius:4px; outline:2px solid rgba(255,200,0,.5);}
+.sl-tag{display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:9px; border:1px solid currentColor; white-space:nowrap; vertical-align:1px;}
+.sl-new{color:#1a8a3a;} .sl-light{color:#8a6d00;} .sl-form{color:#3b6fd4;}
+.sl-thin{font-size:11px; font-weight:700; color:#b3541e; border:1px solid currentColor; border-radius:9px; padding:0 5px;}
+.sl-car{display:block; font-size:13px; opacity:.85;}
+.sl-run{font-size:12px; opacity:.7; margin-left:4px;}
+.sl-note{display:block; font-size:12px; opacity:.7;} .sl-gap{color:#b3541e; opacity:1;}
+.sl-none{margin:0; opacity:.6;}
+.sl-only .sl-p-form{display:none;} .sl-only .sl-p-light{display:none;}
+.sl-past{margin:14px 0;} .sl-past summary{cursor:pointer; font-weight:700;}
+@media (max-width:700px){
+  .sl-t, .sl-t tbody, .sl-t tr, .sl-t td{display:block; width:100%;}
+  .sl-t thead{display:none;}
+  .sl-row{border:1px solid rgba(127,127,127,.35); border-radius:8px; margin:0 0 10px; padding:6px 4px;}
+  .sl-row[hidden]{display:none;}
+  .sl-t td{border:0; padding:3px 8px;}
+  .sl-n{display:inline-block !important; width:auto !important; font-size:17px;} .sl-n small{display:inline; margin-left:6px;}
+  .sl-name{display:inline-block !important; width:auto !important; font-size:16px; min-width:0;}
+  .sl-f::before, .sl-s::before{content:attr(data-l); display:block; font-size:12px; font-weight:700; opacity:.6; text-transform:uppercase; letter-spacing:.03em;}
+  .sl-f{font-size:14px; min-width:0;}
+  .sl-p{font-size:15px;}
+}
