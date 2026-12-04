@@ -1,0 +1,237 @@
+BUDGET3 fit: 236 Maps 0-50 creatures out of band; 207 fitted, 29 flagged (27 owner, 2 no fit)
+  ent: over L1 101%! L3 94% L10 102%! -> L1 96% L3 89% L10 99%; 3/10 -> 3/9 (skills and their levels kept).
+  dolphin-knight: over L1 98% L3 101%! L10 95% -> L1 98% L3 96% L10 95%; 3/10 -> 3/10; levelBonus 3:0/2 4:0/0 7:0/2 10:0/1 -> 3:0/1 4:0/1 7:0/2 10:0/1 (skills and their levels kept).
+  caustic-scorpion: over L1 107%! L3 100% L10 104%! -> L1 96% L3 89% L10 96%; 4/12 -> 3/12 (skills and their levels kept).
+  otter-shieldback: over L1 106%! L3 99% L10 107%! -> L1 94% L3 87% L10 98%; 4/14 -> 4/11 (skills and their levels kept).
+  owl-fletcher: over L1 102%! L3 95% L10 93% -> L1 97% L3 91% L10 89%; 2/5 -> 2/4 (skills and their levels kept).
+  bramblewood-macaque: over L1 97% L3 104%! L10 102%! -> L1 97% L3 91% L10 91%; 3/8 -> 3/8; levelBonus 3:1/0 4:0/0 7:0/0 10:0/3 -> 4:0/0 7:0/0 10:0/3 (skills and their levels kept).
+  trapdoor-spider: over L1 105%! L3 98% L10 106%! -> L1 91% L3 85% L10 95%; 3/10 -> 2/10 (skills and their levels kept).
+  carrion-fly-swarm: over L1 98% L3 97% L10 101%! -> L1 98% L3 92% L10 97%; 2/5 -> 2/5; levelBonus 3:0/1 7:0/2 10:1/0 -> 7:0/2 10:1/0 (skills and their levels kept).
+  pike-lancer: over L1 102%! L3 95% L10 94% -> L1 98% L3 92% L10 91%; 3/7 -> 3/6 (skills and their levels kept).
+  quillguard: over L1 102%! L3 95% L10 104%! -> L1 95% L3 88% L10 98%; 3/15 -> 3/13 (skills and their levels kept).
+  raccoon-bandit: over L1 96% L3 100%! L10 97% -> L1 96% L3 90% L10 97%; 3/12 -> 3/12; levelBonus 3:1/0 4:0/0 7:0/1 10:0/1 -> 4:0/0 5:1/0 7:0/1 10:0/1 (skills and their levels kept).
+  badger-berserker: over L1 101%! L3 94% L10 102%! -> L1 97% L3 90% L10 99%; 4/13 -> 4/12 (skills and their levels kept).
+  beetle-battering-ram: over L1 99% L3 101%! L10 97% -> L1 93% L3 95% L10 92%; 4/14 -> 4/12 (skills and their levels kept).
+  boar-rampager: over L1 102%! L3 95% L10 100% -> L1 94% L3 88% L10 94%; 3/11 -> 3/9 (skills and their levels kept).
+  eagle-diver: over L1 98% L3 97% L10 102%! -> L1 98% L3 92% L10 98%; 2/8 -> 2/8; levelBonus 3:0/1 4:0/0 7:0/0 10:1/0 -> 4:0/0 7:0/0 10:1/0 (skills and their levels kept).
+  snapstick-turtle: over L1 103%! L3 96% L10 95% -> L1 84% L3 79% L10 81%; 3/8 -> 2/7 (skills and their levels kept).
+  buck-brawler: over L1 101%! L3 94% L10 98% -> L1 97% L3 91% L10 96%; 4/15 -> 4/14 (skills and their levels kept).
+  howler-monkey: under L1 61% L3 57% L10 91% -> L1 61% L3 61% L10 91%; 1/4 -> 1/4; levelBonus 4:0/0 7:1/2 10:0/2 -> 2:0/1 4:0/0 7:1/1 10:0/2 (skills and their levels kept).
+  strangler-vine: over L1 102%! L3 95% L10 99% -> L1 83% L3 78% L10 85%; 3/8 -> 2/6 (skills and their levels kept).
+  coral-polyp-colony: over L1 100%! L3 94% L10 99% -> L1 95% L3 89% L10 95%; 0/16 -> 0/15 (skills and their levels kept).
+  golden-eagle-diver: over L1 99% L3 97% L10 102%! -> L1 99% L3 97% L10 91%; 2/7 -> 2/7; levelBonus 3:0/1 7:0/0 10:1/0 -> 3:0/1 7:0/0 10:0/0 (skills and their levels kept).
+  rockslide-ram: over L1 101%! L3 94% L10 96% -> L1 97% L3 91% L10 93%; 4/12 -> 4/11 (skills and their levels kept).
+  obsidian-scorpion: over L1 103%! L3 103%! L10 104%! -> L1 91% L3 92% L10 95%; 3/9 -> 2/9 (skills and their levels kept).
+  pinecone-sapper: over L1 101%! L3 94% L10 98% -> L1 96% L3 90% L10 94%; 0/17 -> 0/16 (skills and their levels kept).
+  mangrove-monitor: over L1 101%! L3 94% L10 104%! -> L1 87% L3 81% L10 94%; 3/8 -> 2/8 (skills and their levels kept).
+  gangrenous-leech: over L1 102%! L3 95% L10 101%! -> L1 90% L3 84% L10 92%; 4/11 -> 3/11 (skills and their levels kept).
+  swarm-matriarch: over L1 102%! L3 95% L10 96% -> L1 75% L3 70% L10 76%; 3/8 -> 2/6 (skills and their levels kept).
+  chipmunk-hoarder: over L1 99% L3 106%! L10 104%! -> L1 99% L3 93% L10 93%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/0 10:0/2 -> 7:0/0 10:0/2 (skills and their levels kept).
+  cuttlefish-illusionist: over L1 102%! L3 95% L10 93% -> L1 97% L3 90% L10 89%; 3/7 -> 3/6 (skills and their levels kept).
+  owl-nightwatch: over L1 98% L3 97% L10 103%! -> L1 98% L3 91% L10 99%; 1/4 -> 1/4; levelBonus 3:0/1 4:0/0 10:1/0 -> 4:0/0 10:1/0 (skills and their levels kept).
+  basalt-boar: over L1 103%! L3 97% L10 98% -> L1 99% L3 93% L10 94%; 4/10 -> 4/9 (skills and their levels kept).
+  king-maker: over L1 104%! L3 97% L10 102%! -> L1 91% L3 85% L10 92%; 4/11 -> 3/11 (skills and their levels kept).
+  fen-mink: over L1 107%! L3 100% L10 98% -> L1 85% L3 79% L10 81%; 3/8 -> 2/7 (skills and their levels kept).
+  bogfire-newt: over L1 94% L3 103%! L10 99% -> L1 94% L3 87% L10 99%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/0 10:0/2 -> 4:1/0 7:0/0 10:0/2 (skills and their levels kept).
+  weathervane-swift: over L1 102%! L3 95% L10 104%! -> L1 89% L3 83% L10 94%; 4/11 -> 3/11 (skills and their levels kept).
+  otter-guard: over L1 103%! L3 96% L10 100% -> L1 98% L3 91% L10 84%; 2/8 -> 2/7; levelBonus 6:0/0 10:1/0 -> 6:0/0 10:0/0 (skills and their levels kept).
+  river-carp: over L0 107%! L1 95% L3 88% L10 100% -> L0 100% L1 88% L3 82% L10 95%; 2/8 -> 2/7 (skills and their levels kept).
+  duck-paddler: over L0 107%! L1 95% L3 96% L10 107%! -> L0 92% L1 81% L3 83% L10 97%; 2/8 -> 2/6 (skills and their levels kept).
+  burrow-rabbit: over L0 107%! L1 95% L3 88% L10 100% -> L0 100% L1 88% L3 82% L10 95%; 2/8 -> 2/7 (skills and their levels kept).
+  gold-throated-acolyte: over L1 104%! L3 97% L10 106%! -> L1 95% L3 88% L10 99%; 3/12 -> 3/10 (skills and their levels kept).
+  sunthroat-courier: over L1 99% L3 99% L10 102%! -> L1 99% L3 99% L10 79%; 2/6 -> 2/6; levelBonus 3:0/1 4:0/1 10:1/0 -> 3:0/1 (skills and their levels kept).
+  voidfeather-scout: over L1 102%! L3 95% L10 98% -> L1 75% L3 70% L10 78%; 3/8 -> 2/6 (skills and their levels kept).
+  crimson-wing-duelist-cadet: over L1 103%! L3 95% L10 103%! -> L1 94% L3 88% L10 97%; 2/5 -> 2/4 (skills and their levels kept).
+  cobalt-talon-skirmisher: over L1 103%! L3 95% L10 103%! -> L1 94% L3 88% L10 97%; 2/5 -> 2/4 (skills and their levels kept).
+  dominion-nestguard: over L1 99% L3 93% L10 101%! -> L1 99% L3 93% L10 98%; 3/9 -> 3/9; levelBonus 4:0/1 7:1/0 10:0/3 -> 7:1/0 10:0/3 (skills and their levels kept).
+  sunspire-envoy: over L1 101%! L3 94% L10 99% -> L1 96% L3 90% L10 96%; 3/9 -> 3/8 (skills and their levels kept).
+  quarry-mole: over L1 97% L3 100%! L10 95% -> L1 97% L3 95% L10 95%; 3/8 -> 3/8; levelBonus 3:0/2 7:0/1 10:0/1 -> 3:0/1 4:0/1 7:0/1 10:0/1 (skills and their levels kept).
+  beetle-grunt: over L1 103%! L3 96% L10 97% -> L1 68% L3 63% L10 70%; 2/6 -> 1/3 (skills and their levels kept).
+  otter-ferryman: over L1 108%! L3 100%! L10 107%! -> L1 95% L3 88% L10 97%; 3/7 -> 3/5 (skills and their levels kept).
+  stoat-cutthroat: over L1 103%! L3 96% L10 105%! -> L1 86% L3 80% L10 91%; 3/11 -> 2/10 (skills and their levels kept).
+  two-headed-calf: over L1 104%! L3 97% L10 100%! -> L1 91% L3 85% L10 91%; 3/8 -> 2/8 (skills and their levels kept).
+  teatime-toad: over L1 102%! L3 95% L10 102%! -> L1 87% L3 81% L10 91%; 3/8 -> 2/8 (skills and their levels kept).
+  snail-mail: over L1 101%! L3 98% L10 102%! -> L1 88% L3 86% L10 92%; 0/18 -> 0/15 (skills and their levels kept).
+  wolfsbane-alpha: over L1 100% L3 93% L10 101%! -> L1 100% L3 93% L10 99%; 4/12 -> 4/12; levelBonus 4:0/3 7:0/1 9:1/0 10:0/0 -> 4:0/2 7:0/1 9:1/0 10:0/0 (skills and their levels kept).
+  reef-admiral: over L1 97% L3 100%! L10 98% -> L1 97% L3 91% L10 98%; 4/13 -> 4/13; levelBonus 3:1/0 4:0/1 7:0/2 10:0/2 -> 4:0/1 5:1/0 7:0/2 10:0/2 (skills and their levels kept).
+  heron-hag: over L1 100%! L3 93% L10 102%! -> L1 93% L3 86% L10 96%; 3/12 -> 3/10 (skills and their levels kept).
+  rivergate-recruit: over L1 106%! L3 99% L10 97% -> L1 75% L3 70% L10 74%; 3/8 -> 2/6 (skills and their levels kept).
+  riverstone-slinger: over L1 101%! L3 94% L10 97% -> L1 96% L3 90% L10 93%; 3/10 -> 3/9 (skills and their levels kept).
+  optio-of-the-ford: over L1 104%! L3 97% L10 101%! -> L1 100% L3 93% L10 99%; 4/12 -> 4/11 (skills and their levels kept).
+  sunfeather-scout: over L1 105%! L3 98% L10 96% -> L1 98% L3 91% L10 90%; 2/5 -> 2/4 (skills and their levels kept).
+  lantern-bearer: over L1 105%! L3 97% L10 101%! -> L1 92% L3 86% L10 92%; 3/7 -> 3/5 (skills and their levels kept).
+  hush-wing-spy: over L1 97% L3 106%! L10 99% -> L1 97% L3 90% L10 99%; 1/5 -> 1/5; levelBonus 3:1/0 7:0/1 10:0/2 -> 5:1/0 7:0/1 10:0/2 (skills and their levels kept).
+  sunspire-choirmother: over L1 104%! L3 97% L10 104%! -> L1 92% L3 86% L10 95%; 3/9 -> 2/9 (skills and their levels kept).
+  truce-heron: over L1 103%! L3 97% L10 104%! -> L1 95% L3 89% L10 98%; 3/15 -> 3/13 (skills and their levels kept).
+  conch-crawler: over L1 101%! L3 100%! L10 98% -> L1 95% L3 94% L10 93%; 2/5 -> 2/4 (skills and their levels kept).
+  marching-elephant: over L1 105%! L3 102%! L10 95% -> L1 99% L3 96% L10 90%; 5/15 -> 5/13 (skills and their levels kept).
+  siege-rhino: over L1 105%! L3 99% L10 101%! -> L1 96% L3 90% L10 95%; 5/16 -> 5/13 (skills and their levels kept).
+  stonedrop-vulture: over L1 101%! L3 99% L10 99% -> L1 97% L3 95% L10 96%; 11/12 -> 11/11 (skills and their levels kept).
+  subterraneaner: over L1 101%! L3 94% L10 99% -> L1 97% L3 91% L10 96%; 3/11 -> 3/10 (skills and their levels kept).
+  shellwright-apprentice: over L1 103%! L3 96% L10 99% -> L1 84% L3 78% L10 85%; 2/6 -> 1/5 (skills and their levels kept).
+  otter-flag-bearer: over L1 101%! L3 94% L10 107%! -> L1 67% L3 63% L10 81%; 2/8 -> 1/5 (skills and their levels kept).
+  riverbed-diver: over L1 101%! L3 94% L10 100% -> L1 97% L3 91% L10 97%; 4/12 -> 4/11 (skills and their levels kept).
+  inkcloud-squid: over L1 106%! L3 99% L10 97% -> L1 100% L3 93% L10 92%; 3/7 -> 3/6 (skills and their levels kept).
+  abyss-lantern-squid: over L1 102%! L3 99% L10 103%! -> L1 95% L3 92% L10 98%; 4/13 -> 4/11 (skills and their levels kept).
+  glass-octopus: over L1 105%! L3 102%! L10 107%! -> L1 95% L3 92% L10 99%; 4/10 -> 4/7 (skills and their levels kept).
+  millipede-hauler: over L1 103%! L3 96% L10 101%! -> L1 95% L3 89% L10 95%; 3/12 -> 3/10 (skills and their levels kept).
+  fennec-fox: over L1 101%! L3 95% L10 95% -> L1 97% L3 91% L10 92%; 3/9 -> 3/8 (skills and their levels kept).
+  scree-goat: over L1 103%! L3 106%! L10 105%! -> L1 93% L3 96% L10 97%; 4/13 -> 3/13 (skills and their levels kept).
+  sunspire-sky-sovereign: over L1 98% L3 92% L10 100%! -> L1 98% L3 92% L10 98%; 4/14 -> 4/14; levelBonus 4:0/0 7:0/2 10:1/0 -> 4:0/0 7:0/1 10:1/0 (skills and their levels kept).
+  bombardier-beetle: over L1 103%! L3 96% L10 100% -> L1 95% L3 89% L10 94%; 3/10 -> 3/8 (skills and their levels kept).
+  cunning-vixen: over L1 96% L3 90% L10 101%! -> L1 92% L3 86% L10 97%; 2/8 -> 2/7 (skills and their levels kept).
+  balloon-archer: over L1 95% L3 101%! L10 96% -> L1 95% L3 89% L10 96%; 2/8 -> 2/8; levelBonus 3:1/0 4:0/0 7:0/1 10:0/0 -> 4:0/0 6:1/0 7:0/1 10:0/0 (skills and their levels kept).
+  alpine-marmot: over L1 105%! L3 102%! L10 104%! -> L1 90% L3 88% L10 93%; 3/8 -> 2/8 (skills and their levels kept).
+  mudpuppy: over L1 101%! L3 99% L10 99% -> L1 95% L3 94% L10 94%; 2/10 -> 2/9 (skills and their levels kept).
+  cave-olm: over L1 101%! L3 94% L10 101%! -> L1 88% L3 82% L10 91%; 3/8 -> 2/8 (skills and their levels kept).
+  vampire-bat: over L1 97% L3 97% L10 101%! -> L1 97% L3 91% L10 96%; 2/6 -> 2/6; levelBonus 3:0/1 4:0/0 7:0/0 10:0/0 -> 4:0/0 7:0/0 10:0/0 (skills and their levels kept).
+  rafflesia: under L1 55% L3 52% L10 62% -> L1 74% L3 70% L10 77%; 1/4 -> 2/6 (skills and their levels kept).
+  puffball-bombardier: over L1 100%! L3 94% L10 106%! -> L1 93% L3 87% L10 80%; 1/4 -> 1/3; levelBonus 7:1/1 10:0/2 -> 7:0/1 10:0/1 (skills and their levels kept).
+  otter-angler: over L1 103%! L3 96% L10 102%! -> L1 96% L3 90% L10 84%; 2/8 -> 2/7; levelBonus 4:0/0 7:0/0 10:1/0 -> 4:0/0 7:0/0 10:0/0 (skills and their levels kept).
+  static-bat: over L1 96% L3 104%! L10 99% -> L1 96% L3 89% L10 99%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/0 10:0/0 -> 7:0/0 8:1/0 10:0/0 (skills and their levels kept).
+  arc-bat: over L1 99% L3 100% L10 101%! -> L1 99% L3 100% L10 89%; 3/8 -> 3/8; levelBonus 3:0/2 4:0/1 7:0/0 10:1/0 -> 3:0/2 7:0/0 (skills and their levels kept).
+  ironback-gorilla: over L1 97% L3 94% L10 103%! -> L1 97% L3 94% L10 99%; 5/17 -> 5/17; levelBonus 2:0/1 4:0/2 7:1/0 9:0/2 10:0/2 -> 2:0/1 7:1/0 9:0/2 10:0/2 (skills and their levels kept).
+  baby-horned-capybara: over L1 105%! L3 97% L10 106%! -> L1 99% L3 92% L10 89%; 2/8 -> 2/7; levelBonus 5:0/0 10:1/0 -> 5:0/0 10:0/0 (skills and their levels kept).
+  border-collie: over L1 103%! L3 96% L10 103%! -> L1 98% L3 91% L10 99%; 3/12 -> 3/11 (skills and their levels kept).
+  dhole-runner: over L1 95% L3 102%! L10 98% -> L1 95% L3 89% L10 98%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/0 10:0/3 -> 4:1/0 7:0/0 10:0/3 (skills and their levels kept).
+  aye-aye-prowler: under L1 64% L3 60% L10 90% -> L1 64% L3 65% L10 90%; 2/7 -> 2/7; levelBonus 4:1/0 7:0/3 10:1/1 -> 2:0/1 4:1/0 7:0/2 10:1/1 (skills and their levels kept).
+  mudflat-godwit: over L1 102%! L3 95% L10 101%! -> L1 88% L3 82% L10 90%; 3/8 -> 2/8 (skills and their levels kept).
+  swordfish-spearman: over L1 100% L3 100% L10 100%! -> L1 100% L3 100% L10 92%; 4/13 -> 4/13; levelBonus 3:0/2 4:0/1 7:1/0 10:1/0 -> 3:0/2 4:0/1 10:1/0 (skills and their levels kept).
+  blue-ringed-octopus: over L1 103%! L3 96% L10 101%! -> L1 92% L3 86% L10 94%; 3/8 -> 2/8 (skills and their levels kept).
+  leafcutter-gardener: under L1 69% L3 65% L10 57% -> L1 69% L3 65% L10 68%; 2/4 -> 2/4; levelBonus 7:0/1 -> 4:1/0 7:0/1 (skills and their levels kept).
+  electric-ray: over L1 96% L3 102%! L10 102%! -> L1 92% L3 98% L10 99%; 2/8 -> 2/7 (skills and their levels kept).
+  vampire-bat-nurse: under L1 60% L3 56% L10 71% -> L1 71% L3 66% L10 79%; 2/5 -> 3/5 (skills and their levels kept).
+  hercules-beetle: over L1 99% L3 93% L10 105%! -> L1 89% L3 83% L10 97%; 4/11 -> 3/11 (skills and their levels kept).
+  tasmanian-devil: over L1 103%! L3 96% L10 99% -> L1 84% L3 79% L10 85%; 3/8 -> 2/7 (skills and their levels kept).
+  echidna-quillshot: over L1 99% L3 95% L10 102%! -> L1 99% L3 92% L10 99%; 4/10 -> 4/10; levelBonus 2:0/1 4:0/2 7:0/1 10:0/0 -> 4:0/2 7:0/1 10:0/0 (skills and their levels kept).
+  firefly-swarm: over L1 100% L3 96% L10 102%! -> L1 100% L3 96% L10 99%; 3/7 -> 3/7; levelBonus 4:0/0 7:0/2 9:1/0 10:0/0 -> 4:0/0 7:0/1 9:1/0 10:0/0 (skills and their levels kept).
+  archerfish: over L1 103%! L3 97% L10 105%! -> L1 87% L3 81% L10 92%; 3/11 -> 2/10 (skills and their levels kept).
+  ice-petrel: over L1 97% L3 101%! L10 95% -> L1 97% L3 90% L10 95%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/2 10:0/2 -> 4:1/0 7:0/2 10:0/2 (skills and their levels kept).
+  electric-catfish: over L1 100%! L3 94% L10 101%! -> L1 96% L3 90% L10 86%; 2/8 -> 2/7; levelBonus 4:0/0 7:1/0 10:0/0 -> 4:0/0 7:0/0 10:0/0 (skills and their levels kept).
+  dust-devil-kestrel: over L1 106%! L3 99% L10 104%! -> L1 94% L3 87% L10 95%; 4/12 -> 3/12 (skills and their levels kept).
+  ibex-rockcaller: over L1 97% L3 94% L10 103%! -> L1 97% L3 94% L10 99%; 4/13 -> 4/13; levelBonus 2:0/1 4:0/2 7:0/0 10:1/1 -> 2:0/1 7:0/0 10:1/1 (skills and their levels kept).
+  corpse-flower-beetle: over L1 98% L3 99% L10 101%! -> L1 98% L3 99% L10 98%; 4/11 -> 4/11; levelBonus 3:0/2 4:0/1 7:0/2 10:1/0 -> 3:0/2 7:0/2 10:1/0 (skills and their levels kept).
+  anaconda-coil: over L1 106%! L3 99% L10 101%! -> L1 87% L3 81% L10 87%; 3/12 -> 2/10 (skills and their levels kept).
+  fire-hawk: over L1 104%! L3 97% L10 105%! -> L1 97% L3 90% L10 99%; 4/16 -> 4/14 (skills and their levels kept).
+  antlion-pit: over L1 99% L3 93% L10 100%! -> L1 95% L3 89% L10 97%; 3/12 -> 3/11 (skills and their levels kept).
+  leopard-seal: over L1 101%! L3 94% L10 100% -> L1 97% L3 91% L10 97%; 5/14 -> 5/13 (skills and their levels kept).
+  cleaner-wrasse: over L1 95% L3 101%! L10 97% -> L1 95% L3 89% L10 97%; 3/12 -> 3/12; levelBonus 3:1/0 7:0/2 10:0/2 -> 4:1/0 7:0/2 10:0/2 (skills and their levels kept).
+  horned-lizard: over L1 97% L3 99% L10 105%! -> L1 84% L3 87% L10 95%; 3/8 -> 2/8 (skills and their levels kept).
+  fumarole-ibex: over L1 101%! L3 98% L10 101%! -> L1 93% L3 91% L10 95%; 4/10 -> 4/8 (skills and their levels kept).
+  howdah-archers: over L1 102%! L3 96% L10 95% -> L1 81% L3 76% L10 79%; 3/8 -> 2/6 (skills and their levels kept).
+  cottonmouth-matriarch: over L1 104%! L3 97% L10 104%! -> L1 88% L3 82% L10 92%; 4/12 -> 3/11 (skills and their levels kept).
+  hedgehog-herbalist: over L1 103%! L3 96% L10 101%! -> L1 94% L3 87% L10 94%; 3/10 -> 3/8 (skills and their levels kept).
+  amber-cicada: over L1 98% L3 95% L10 102%! -> L1 98% L3 92% L10 100%; 4/13 -> 4/13; levelBonus 2:0/1 4:0/1 7:0/1 9:1/0 10:0/1 -> 4:0/1 7:0/1 9:1/0 10:0/1 (skills and their levels kept).
+  pale-oryx: over L1 94% L3 100% L10 101%! -> L1 94% L3 100% L10 98%; 2/8 -> 2/8; levelBonus 3:1/0 4:0/1 7:0/2 10:0/1 -> 3:1/0 7:0/2 10:0/1 (skills and their levels kept).
+  quicksand-queen: over L1 101%! L3 97% L10 101%! -> L1 98% L3 94% L10 98%; 4/15 -> 4/14 (skills and their levels kept).
+  grass-snake: over L1 98% L3 100%! L10 97% -> L1 98% L3 96% L10 97%; 3/8 -> 3/8; levelBonus 3:0/2 4:0/0 7:0/0 10:0/1 -> 3:0/1 4:0/0 5:0/1 7:0/0 10:0/1 (skills and their levels kept).
+  grey-seal-bull: over L1 102%! L3 95% L10 100%! -> L1 97% L3 91% L10 97%; 3/12 -> 3/11 (skills and their levels kept).
+  muskrat-lodgekeeper: over L1 100%! L3 100%! L10 99% -> L1 89% L3 90% L10 91%; 4/11 -> 3/11 (skills and their levels kept).
+  great-crested-grebe: over L1 105%! L3 97% L10 96% -> L1 98% L3 92% L10 91%; 3/7 -> 3/6 (skills and their levels kept).
+  booming-bittern: over L1 102%! L3 95% L10 102%! -> L1 97% L3 91% L10 99%; 3/9 -> 3/8 (skills and their levels kept).
+  greater-siren: over L1 100%! L3 104%! L10 101%! -> L1 81% L3 87% L10 87%; 3/12 -> 2/10 (skills and their levels kept).
+  raft-spider: over L1 104%! L3 102%! L10 106%! -> L1 93% L3 92% L10 98%; 3/7 -> 3/5 (skills and their levels kept).
+  leopard-slug: over L1 108%! L3 101%! L10 108%! -> L1 96% L3 90% L10 86%; 2/8 -> 2/6; levelBonus 5:0/0 10:1/0 -> 5:0/0 10:0/0 (skills and their levels kept).
+  red-backed-salamander: over L1 94% L3 105%! L10 103%! -> L1 61% L3 74% L10 79%; 2/6 -> 1/4 (skills and their levels kept).
+  cave-swiftlet: over L1 103%! L3 96% L10 102%! -> L1 88% L3 82% L10 91%; 3/8 -> 2/8 (skills and their levels kept).
+  giant-cave-huntsman: over L1 101%! L3 96% L10 95% -> L1 97% L3 92% L10 92%; 4/12 -> 4/11 (skills and their levels kept).
+  proboscis-monkey: over L1 98% L3 96% L10 101%! -> L1 98% L3 91% L10 98%; 3/11 -> 3/11; levelBonus 3:0/1 4:0/1 7:0/2 10:1/0 -> 4:0/1 7:0/2 10:1/0 (skills and their levels kept).
+  horseshoe-crab: over L1 96% L3 102%! L10 102%! -> L1 91% L3 98% L10 98%; 2/8 -> 2/7 (skills and their levels kept).
+  yellow-bellied-sea-snake: over L1 96% L3 103%! L10 97% -> L1 96% L3 90% L10 97%; 2/9 -> 2/9; levelBonus 3:1/0 7:0/0 10:0/2 -> 5:1/0 7:0/0 10:0/2 (skills and their levels kept).
+  crown-of-thorns-star: over L1 100%! L3 93% L10 104%! -> L1 87% L3 81% L10 94%; 3/8 -> 2/8 (skills and their levels kept).
+  giant-clam: over L1 100%! L3 97% L10 100% -> L1 96% L3 94% L10 97%; 3/11 -> 3/10 (skills and their levels kept).
+  chamois-leaper: over L1 97% L3 101%! L10 97% -> L1 97% L3 90% L10 97%; 3/11 -> 3/11; levelBonus 3:1/0 4:0/0 7:0/0 10:0/2 -> 4:0/0 5:1/0 7:0/0 10:0/2 (skills and their levels kept).
+  alpine-swift: over L1 105%! L3 98% L10 98% -> L1 98% L3 91% L10 76%; 2/8 -> 2/7; levelBonus 7:1/0 10:0/0 -> 7:0/0 10:0/0 (skills and their levels kept).
+  alpine-salamander: over L1 104%! L3 97% L10 104%! -> L1 95% L3 89% L10 97%; 3/12 -> 3/10 (skills and their levels kept).
+  apollo-butterfly: over L1 104%! L3 97% L10 103%! -> L1 99% L3 92% L10 99%; 2/8 -> 2/7 (skills and their levels kept).
+  hawthorn-shieldbug: over L1 101%! L3 94% L10 99% -> L1 96% L3 89% L10 96%; 3/9 -> 3/8 (skills and their levels kept).
+  anvil-thrush: over L1 104%! L3 96% L10 106%! -> L1 96% L3 89% L10 100%; 2/7 -> 2/6 (skills and their levels kept).
+  polar-bear: over L1 98% L3 101%! L10 98% -> L1 98% L3 91% L10 98%; 4/16 -> 4/16; levelBonus 3:1/0 7:1/0 9:0/2 10:0/0 -> 4:1/0 7:1/0 9:0/2 10:0/0 (skills and their levels kept).
+  beluga: over L1 104%! L3 97% L10 97% -> L1 90% L3 84% L10 87%; 4/12 -> 3/11 (skills and their levels kept).
+  arctic-tern: over L1 98% L3 97% L10 102%! -> L1 98% L3 92% L10 98%; 3/8 -> 3/8; levelBonus 3:0/1 4:0/1 7:0/2 10:1/0 -> 4:0/1 7:0/2 10:1/0 (skills and their levels kept).
+  swordbill-challenger: over L1 99% L3 92% L10 101%! -> L1 99% L3 92% L10 98%; 3/9 -> 3/9; levelBonus 4:0/2 7:1/0 10:0/2 -> 4:0/1 7:1/0 10:0/2 (skills and their levels kept).
+  briarback-hedgehog: over L1 102%! L3 95% L10 100%! -> L1 82% L3 77% L10 86%; 3/8 -> 2/7 (skills and their levels kept).
+  clinging-leech: over L1 95% L3 102%! L10 96% -> L1 95% L3 89% L10 96%; 3/12 -> 3/12; levelBonus 3:1/0 7:0/2 10:0/2 -> 4:1/0 7:0/2 10:0/2 (skills and their levels kept).
+  gannet-nestweaver: over L1 100%! L3 100%! L10 103%! -> L1 69% L3 71% L10 80%; 2/6 -> 1/5 (skills and their levels kept).
+  redwood-woodpecker: over L1 96% L3 102%! L10 96% -> L1 96% L3 89% L10 96%; 3/12 -> 3/12; levelBonus 3:1/0 7:0/2 10:0/2 -> 4:1/0 7:0/2 10:0/2 (skills and their levels kept).
+  cone-cutter-squirrel: over L1 106%! L3 98% L10 98% -> L1 91% L3 85% L10 87%; 3/8 -> 2/8 (skills and their levels kept).
+  pumice-beetle: over L1 90% L3 84% L10 101%! -> L1 78% L3 73% L10 92%; 3/9 -> 2/9 (skills and their levels kept).
+  gnawed-matriarch: over L1 104%! L3 101%! L10 105%! -> L1 97% L3 94% L10 100%; 4/10 -> 4/8 (skills and their levels kept).
+  conger-eel: over L1 96% L3 104%! L10 98% -> L1 96% L3 90% L10 98%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/0 10:0/2 -> 5:1/0 7:0/0 10:0/2 (skills and their levels kept).
+  prospector-mole: over L1 98% L3 103%! L10 100% -> L1 98% L3 91% L10 100%; 3/12 -> 3/12; levelBonus 3:1/0 7:0/2 10:1/0 -> 5:1/0 7:0/2 10:1/0 (skills and their levels kept).
+  beaver-feller: over L1 99% L3 92% L10 105%! -> L1 87% L3 81% L10 96%; 2/8 -> 2/6 (skills and their levels kept).
+  sleepless-shrew: over L1 106%! L3 98% L10 95% -> L1 100% L3 93% L10 91%; 2/8 -> 2/7 (skills and their levels kept).
+  mist-net-otter: over L1 103%! L3 102%! L10 104%! -> L1 91% L3 91% L10 95%; 3/7 -> 3/5 (skills and their levels kept).
+  birdlime-dauber: over L1 100%! L3 97% L10 96% -> L1 96% L3 94% L10 93%; 3/11 -> 3/10 (skills and their levels kept).
+  peat-cutter-vole: over L1 102%! L3 95% L10 95% -> L1 96% L3 90% L10 91%; 2/7 -> 2/6 (skills and their levels kept).
+  bobbit-worm: over L1 101%! L3 94% L10 99% -> L1 91% L3 85% L10 92%; 5/13 -> 4/13 (skills and their levels kept).
+  man-o-war: over L1 100% L3 103%! L10 105%! -> L1 88% L3 92% L10 96%; 4/10 -> 4/7 (skills and their levels kept).
+  cobalt-talon-honour-guard: over L1 96% L3 108%! L10 101%! -> L1 96% L3 89% L10 81%; 2/8 -> 2/8; levelBonus 3:1/0 7:0/1 10:0/2 -> 10:0/2 (skills and their levels kept).
+  matamata: over L1 105%! L3 98% L10 106%! -> L1 97% L3 90% L10 100%; 4/10 -> 4/8 (skills and their levels kept).
+  shoebill: over L1 105%! L3 98% L10 102%! -> L1 97% L3 91% L10 96%; 4/13 -> 4/11 (skills and their levels kept).
+  shell-drop-gull: over L1 106%! L3 99% L10 100% -> L1 98% L3 91% L10 94%; 2/4 -> 2/3 (skills and their levels kept).
+  tidefolk-harpooner: over L1 105%! L3 102%! L10 104%! -> L1 98% L3 95% L10 99%; 4/15 -> 4/13 (skills and their levels kept).
+  pinecone-crossbill: over L1 96% L3 100%! L10 104%! -> L1 96% L3 95% L10 100%; 2/5 -> 2/5; levelBonus 3:0/2 7:0/1 10:1/0 -> 3:0/1 7:0/1 10:1/0 (skills and their levels kept).
+  glow-worm: over L1 106%! L3 103%! L10 105%! -> L1 77% L3 76% L10 83%; 3/8 -> 2/6 (skills and their levels kept).
+  tsetse-drainer: over L1 102%! L3 95% L10 96% -> L1 98% L3 91% L10 93%; 4/12 -> 4/11 (skills and their levels kept).
+  bar-headed-goose-leader: over L1 97% L3 90% L10 102%! -> L1 97% L3 90% L10 98%; 3/7 -> 3/7; levelBonus 4:0/3 10:1/2 -> 4:0/2 10:1/2 (skills and their levels kept).
+  opossum-faker: over L1 105%! L3 98% L10 105%! -> L1 95% L3 89% L10 98%; 3/10 -> 3/8 (skills and their levels kept).
+  strangler-fig-sapling: over L1 101%! L3 98% L10 102%! -> L1 95% L3 92% L10 97%; 4/15 -> 4/13 (skills and their levels kept).
+  spitfire-sawfly-grubs: over L1 101%! L3 95% L10 102%! -> L1 86% L3 81% L10 79%; 3/8 -> 2/8; levelBonus 4:0/2 7:0/2 8:0/0 10:0/1 -> 7:0/1 8:0/0 10:0/1 (skills and their levels kept).
+  leafy-sea-dragon: over L1 99% L3 98% L10 101%! -> L1 99% L3 98% L10 98%; 4/10 -> 4/10; levelBonus 4:0/1 7:0/2 10:1/0 -> 7:0/2 10:1/0 (skills and their levels kept).
+  okapi: over L1 98% L3 100%! L10 99% -> L1 98% L3 91% L10 99%; 4/16 -> 4/16; levelBonus 3:1/0 7:1/1 10:0/3 -> 4:1/0 7:1/1 10:0/3 (skills and their levels kept).
+  blobfish: over L1 101%! L3 101%! L10 99% -> L1 97% L3 98% L10 96%; 4/12 -> 4/11 (skills and their levels kept).
+  kakapo: over L1 100%! L3 98% L10 99% -> L1 97% L3 96% L10 96%; 4/15 -> 4/14 (skills and their levels kept).
+  tapir: over L1 100%! L3 94% L10 94% -> L1 97% L3 91% L10 92%; 4/14 -> 4/13 (skills and their levels kept).
+  hooded-pitohui: over L1 102%! L3 95% L10 102%! -> L1 92% L3 86% L10 95%; 3/10 -> 3/8 (skills and their levels kept).
+  nightgrazer-tapir: over L1 107%! L3 103%! L10 106%! -> L1 97% L3 94% L10 98%; 5/16 -> 5/13 (skills and their levels kept).
+  gloomcanopy-harpy: over L1 101%! L3 97% L10 101%! -> L1 98% L3 94% L10 99%; 5/15 -> 5/14 (skills and their levels kept).
+  wolfsbane-harrier: over L1 92% L3 104%! L10 96% -> L1 81% L3 93% L10 87%; 4/11 -> 3/11 (skills and their levels kept).
+  naked-mole-rat-digger: over L1 103%! L3 97% L10 97% -> L1 100% L3 94% L10 94%; 4/13 -> 4/12 (skills and their levels kept).
+  rivergate-bulwark: over L1 100%! L3 94% L10 97% -> L1 97% L3 91% L10 95%; 3/12 -> 3/11 (skills and their levels kept).
+  rivergate-toll-keeper: over L1 100% L3 93% L10 103%! -> L1 100% L3 93% L10 100%; 4/10 -> 4/10; levelBonus 4:0/2 7:0/3 10:1/0 -> 4:0/1 7:0/3 10:1/0 (skills and their levels kept).
+  prefect-of-rivergate: over L1 100% L3 96% L10 100%! -> L1 100% L3 93% L10 98%; 5/14 -> 5/14; levelBonus 2:0/1 4:0/1 6:0/1 7:0/3 10:1/0 -> 4:0/1 6:0/1 7:0/3 10:1/0 (skills and their levels kept).
+  crimson-wing-duelmaster: over L1 104%! L3 100%! L10 102%! -> L1 94% L3 91% L10 94%; 4/12 -> 3/12 (skills and their levels kept).
+  sunfeather-gatewarden: over L1 102%! L3 96% L10 102%! -> L1 98% L3 91% L10 99%; 3/12 -> 3/11 (skills and their levels kept).
+  green-backed-firecrown: over L1 101%! L3 95% L10 100% -> L1 98% L3 91% L10 97%; 4/13 -> 4/12 (skills and their levels kept).
+  ford-crayfish: over L1 101%! L3 94% L10 99% -> L1 95% L3 89% L10 82%; 2/8 -> 2/7; levelBonus 7:0/0 10:1/0 -> 7:0/0 (skills and their levels kept).
+  ford-polecat: over L1 103%! L3 96% L10 103%! -> L1 98% L3 92% L10 99%; 2/5 -> 2/4 (skills and their levels kept).
+  ford-pond-turtle: over L1 102%! L3 95% L10 98% -> L1 98% L3 91% L10 95%; 4/10 -> 4/9 (skills and their levels kept).
+  ford-black-stork: over L1 100%! L3 94% L10 101%! -> L1 95% L3 89% L10 98%; 3/10 -> 3/9 (skills and their levels kept).
+  truce-swan: over L1 101%! L3 94% L10 101%! -> L1 96% L3 90% L10 98%; 3/12 -> 3/11 (skills and their levels kept).
+  ford-capybara: over L1 100% L3 97% L10 102%! -> L1 100% L3 94% L10 99%; 4/13 -> 4/13; levelBonus 2:0/1 4:0/2 7:0/2 10:1/1 -> 4:0/2 7:0/2 10:1/1 (skills and their levels kept).
+  ford-crane: over L1 100%! L3 94% L10 100%! -> L1 88% L3 82% L10 91%; 4/11 -> 3/11 (skills and their levels kept).
+  ford-giant-salamander: over L1 103%! L3 97% L10 102%! -> L1 98% L3 92% L10 98%; 5/20 -> 5/18 (skills and their levels kept).
+  woodpecker-finch: over L1 103%! L3 96% L10 103%! -> L1 89% L3 83% L10 92%; 3/8 -> 2/8 (skills and their levels kept).
+  lava-lizard: over L1 95% L3 103%! L10 92% -> L1 90% L3 99% L10 88%; 3/9 -> 3/8 (skills and their levels kept).
+  nene-goose: over L1 102%! L3 102%! L10 100%! -> L1 98% L3 97% L10 97%; 3/12 -> 3/11 (skills and their levels kept).
+  fire-chaser-beetle: over L1 100%! L3 98% L10 100%! -> L1 96% L3 94% L10 97%; 3/10 -> 3/9 (skills and their levels kept).
+  FLAG bee-drone (over): owner card (config refit.ownerCards): L10 132% of N 19.08 (cap 2 73%), S 12.15: onAttack → spawnCard 12.15
+  FLAG owl-sentinel (over): owner card (config refit.ownerCards): L1 101% of N 26.93 (cap 2 34%), S 3.5: nocturnal 3.14, keenSense 0.27, expose 0.09
+  FLAG hawk-arrowkeeper (over): owner card (config refit.ownerCards): L1 104% of N 19.69 (cap 2 41%), S 8.52: arrow 6.26, diurnal 1.91, dogfighter 0.35
+  FLAG cypress-root-lurker (over): owner card (config refit.ownerCards): L1 102% of N 23.66 (cap 2 38%), S 4.21: strangle 4.21
+  FLAG rootworm-colony (over): owner card (config refit.ownerCards): L1 101% of N 20.86 (cap 2 37%), S 4.02: poisonBarbs 2.9, onDeath → poison 1.12
+  FLAG bee-sentry (over): owner card (config refit.ownerCards): L3 104% of N 15.16 (cap 2 34%), S 2.72: poison 2.72
+  FLAG tunnel-ant (over): owner card (config refit.ownerCards): L1 103% of N 20.86 (cap 2 38%), S 4.55: swarm 3.13, ambush 1.42
+  FLAG sparrow-chick (under): no stat line fits: L0 48% of N 16.61 (cap 2 10%), S 0: no skill
+  FLAG beaver-lumberjack (over): owner card (config refit.ownerCards): L1 102% of N 15.26 (cap 2 38%), S 2.54: delivery 2.2, pierce 0.34
+  FLAG drowned-matriarch (over): owner live edit holds its stats ({"attack":null,"health":12}): L1 100% of N 26.47 (cap 2 36%), S 5.55: fork 4.95, tide 0.5, leader 0.1
+  FLAG shoal-shark (over): owner live edit holds its stats ({"attack":3,"health":null}): L1 100% of N 26.23 (cap 2 34%), S 1.67: tide 1.34, overwhelm 0.33
+  FLAG badger-lumberjack (over): owner card (config refit.ownerCards): L1 106% of N 21.33 (cap 2 42%), S 3.5: onAttacked → gain 3.5
+  FLAG puddle-skimmer (over): owner card (config refit.ownerCards): L1 102% of N 16.89 (cap 2 40%), S 0: no skill
+  FLAG moonlit-hare (over): owner card (config refit.ownerCards): L3 101% of N 19.78 (cap 2 44%), S 0.9: nocturnalGrant 0.88, nocturnal 0.02
+  FLAG meerkat-wayfarer (over): no stat line fits: L0 56% of N 14.24 (cap 2 14%), S 4.96: inspiring 3.96, reach 1
+  FLAG newt-doctor (over): owner live edit holds its stats ({"attack":2,"health":7}): L3 103% of N 20.88 (cap 2 38%), S 4.57: nursing 4.57
+  FLAG moon-jelly (over): owner card (config refit.ownerCards): L3 103% of N 19.64 (cap 2 38%), S 4.26: weaken 2.64, onDeath → poison 1.12, tide 0.5
+  FLAG lions-mane-jelly (over): owner live edit holds its stats ({"attack":3,"health":11}): L1 103% of N 26.23 (cap 2 38%), S 7.12: poisonBarbs 6.12, reach 1
+  FLAG slow-worm (over): owner live edit holds its stats ({"attack":3,"health":8}): L1 105% of N 15.26 (cap 2 52%), S 0: no skill
+  FLAG pincushion-urchin (over): owner card (config refit.ownerCards): L10 106% of N 22.7 (cap 2 80%), S 16.94: poisonBarbs 16.44, tide 0.5
+  FLAG rock-pool-starfish (over): owner card (config refit.ownerCards): L1 106% of N 16.19 (cap 2 42%), S 6.11: diurnal 3.31, regen 2.3, tide 0.5
+  FLAG puffin-diver (over): owner live edit holds its stats ({"attack":3,"health":10}): L1 104% of N 18.53 (cap 2 46%), S 1.27: tide 0.93, pierce 0.34
+  FLAG old-sturgeon (over): owner card (config refit.ownerCards): L1 101% of N 28.1 (cap 2 39%), S 4.53: armor 3.7, tide 0.5, overwhelm 0.33
+  FLAG alligator-gar (over): owner live edit holds its stats ({"attack":3,"health":7}): L1 100% of N 26 (cap 2 36%), S 7.11: bleed 6.61, tide 0.5
+  FLAG truffle-piglet (over): owner live edit holds its stats ({"attack":null,"health":8}): L1 100% of N 19.93 (cap 2 38%), S 3: forestry 3
+  FLAG driftwood-crab (over): owner card (config refit.ownerCards): L3 102% of N 20.88 (cap 2 38%), S 4.26: armor 2.33, onAttacked → gain 1.93
+  FLAG nutria-reedcutter (over): owner live edit holds its stats ({"attack":3,"health":8}): L1 103% of N 20.4 (cap 2 39%), S 4: forestry 3, plunder 1
+  FLAG marsh-mallow-hare (over): owner card (config refit.ownerCards): L1 104% of N 16.89 (cap 2 48%), S 0.5: cure 0.5
+  FLAG cormorant (over): owner live edit holds its stats ({"attack":2,"health":null}): L10 101% of N 20.59 (cap 2 32%), S 4.19: diurnal 3.31, tide 0.5, pierce 0.38
