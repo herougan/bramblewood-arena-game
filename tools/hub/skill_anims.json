@@ -127,5 +127,13 @@
   {"id": "sk-herbalist", "skills": ["herbalist"]},
   {"id": "sk-fletcher", "skills": ["fletcher"]},
   {"id": "atk-reach-aim", "skills": ["reach"]},
-  {"id": "atk-cull", "skills": ["hunter"]}
+  {"id": "atk-cull", "skills": ["hunter"]},
+  {"id": "fun-fx1205-leader", "name": "Natural Leader arrival", "skills": ["leader"]},
+  {"id": "fun-fx1205-feeble", "name": "Feeble pip pulse", "skills": ["feeble"]},
+  {"id": "st-resist-weak-hit", "name": "Weakness: the doubled hit's mark", "skills": ["weakness"]},
+  {"id": "fun-fx1205-sunshy", "name": "Sun-shy blink", "skills": ["sunshy"]},
+  {"id": "fun-fx1205-storm", "name": "Storm bloom", "skills": ["storm"]},
+  {"id": "fun-fx1205-moon", "name": "Full Moon bloom", "skills": ["fullMoon"]},
+  {"id": "fun-fx1205-meld", "name": "Meld bloom", "skills": ["meld"]},
+  {"id": "fun-fx1205-sequester", "name": "Sequestration snatch", "skills": ["sequestration"]}
 ]}

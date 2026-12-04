@@ -65,6 +65,9 @@
    hardenGlow / emboldenGlow, packHowlWave, damageSpark, anchorClank, exilePuff, rememberEcho, bloomSeed, proliferateHop, heatFlare, undeadMend, dogfighterClip (Spawner joins brood). Lab: manifest/vfx6.js.
    2026-12-02 (package PERSONAL3): section 11, the Wardrobe's card looks: cardArrival(el, kind, o) as a unit lands, cardFarewell(el | {x, y, w, h},
    kind, o) as it dies (ARRIVALS / FAREWELLS list the kinds). No cue of their own (the play and death sounds stay). Lab: manifest/personal3.js.
+   2026-12-05 (package FX1205): section 13, the Maps 0-20 skills that still had none (docs/design/fx45-2026-12-04.md, steps 1-4): leaderArrive / leaderCrown
+   [crownTaDa], pipPulse (Feeble [featherHalf], Sun-shy [sunBlink]; Weakness keeps the DN mark), condBloom (Storm [stormHum], Full Moon [moonChime], Meld
+   [meldPlink]), seqSnatch [seqSnatch]; reduced motion: pipFlash through M.rmEvent. Lab: manifest/fx1205.js.
    ============================================================ */
 (function(root){
 'use strict';
@@ -1537,10 +1540,162 @@ function vfx6Event(ev, env, o){
   else if(K === 'proliferate' && t) now('hopPlip', ()=> M.proliferateHop(el(ev.fromUid), t, o));
   else if(K === 'stateSkill' && ev.name === 'heat' && ev.on){ const a = el(ev.attUid); if(a && env.once('fxv-heat' + ev.attUid)) now('heatKindle', ()=> M.heatFlare(a, o)); }
 }
+// =====================================================================================================================
+// 13. FX1205 (2026-12-05; plan docs/design/fx45-2026-12-04.md, build steps 1-4): the Maps 0-20 skills that still had no look of their own.
+//     F1 leaderCrown (a Natural Leader lands: two gold rings on its slot, glints rise) [crownTaDa], from the one leader arrival (leaderArrive:
+//     UIFIX3's leaderThroneVfx, or a plain play of the card; once a unit a fight) · F2 pipPulse(el, kind) (the card's own skill pip squashes and
+//     stretches as the passive changes a blow, its mark pops: Feeble ½ [featherHalf], Sun-shy a blinking sun on the miss [sunBlink]; once a
+//     blow; Weakness gets none: its doubled hit already carries the DN 💢 mark and markWeak cue, FX.B's weak stamp and the "Weak x2" pill, and a
+//     third x2 would say it again, so the hub points it at the Lab's st-resist-weak-hit) · F3 condBloom(el, kind, {others}) (one ring swells on the ground under the card as its condition turns on:
+//     Storm pale blue, sparks [stormHum], Full Moon silver, crescents, after the moon's own rise [moonChime], Meld bubbles and a thread to each Meld ally
+//     [meldPlink]) · F5 seqSnatch(thief, target) (Sequestration: a paw over the target, its skills hop to the thief; the grab keeps FXAUD2's
+//     swipeTone, seqSnatch is the landing on the thief). Transform / opacity only, on the pip (its own `scale` property) or fixed overlays (GSAP owns
+//     the card's transform); no filter, blend mode or loop; at most ~10 nodes, 380-560 ms. Effects Low: the pip and one ring or mark. Reduced
+//     motion: no motion, the pip (else the badge strip, else the card) holds a 250 ms static colour flash and the cue plays (M.rmEvent, called
+//     by fxBatchVfx); Effects None: nothing. Lab: manifest/fx1205.js.
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  sun:     {pal:{y:'#ffe066', o:'#f5a623', w:'#fff8d0'}, rows:['...y...', '.y.y.y.', '..ooo..', 'yyowoyy', '..ooo..', '.y.y.y.', '...y...']},
+  seqMote: {pal:{v:'#c79bff', w:'#ffffff', d:'#6b3fb0'}, rows:['.vv.', 'vwwv', 'vwwv', '.dd.']},
+  glintG:  {pal:{w:'#fff6d0', y:'#ffc23a'}, rows:['.y.', 'ywy', '.y.']},
+  moonS:   {pal:{w:'#f4f7ff', s:'#b9c6e4'}, rows:['.ww.', 'ws..', 'ws..', 'ws..', '.ww.']},
+});
+// a sprite with a one-pixel dark outline, so a small mark reads over any card art (the ½, x2 and sun over the pip)
+const outlined = (s, ink)=>{ const W = s.rows[0].length + 2, H = s.rows.length + 2, at = (x, y)=> (s.rows[y - 1] || '')[x - 1] || '.', on = (x, y)=> s.pal[at(x, y)] != null;
+  const rows = Array.from({length:H}, (_, y)=> Array.from({length:W}, (_, x)=> on(x, y) ? at(x, y) : [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dx, dy])=> on(x + dx, y + dy)) ? 'K' : '.').join(''));
+  return {pal:Object.assign({K:ink || '#1a1208'}, s.pal), rows}; };
+SPRITES.halfK = outlined({pal:{w:'#ffffff', g:'#d8d2c4'}, rows:['w....w.', 'w...w..', 'w..w...', '..w.ww.', '.w....g', 'w....g.', '....www']}); // a 1, the slash, a 2
+SPRITES.sunK = outlined(SPRITES.sun, '#5a3a00');
+SPRITES.seqMoteK = outlined(SPRITES.seqMote, '#2a1050');
+SPRITES.ringS = {pal:{w:'#ffffff', y:'#9fb0d8'}, rows:SPRITES.ring.rows};   // silver (Full Moon, Feeble)
+SPRITES.ringT = {pal:{w:'#d8fff6', y:'#2fb8a0'}, rows:SPRITES.ring.rows};   // teal (Meld)
+SPRITES.ringV = {pal:{w:'#efe0ff', y:'#7a3fc4'}, rows:SPRITES.ring.rows};   // violet (Sequestration)
+Object.assign(CUES, {
+  crownTaDa(P){ [784, 1047, 1568].forEach((f, i)=> P.tone(f, i < 2 ? 0.07 : 0.2, 'triangle', 0.03, i*0.08)); P.fnoise(0.18, 0.025, {type:'highpass', freq:5200, attack:0.02, delay:0.16}); },
+  featherHalf(P){ P.sweep(880, 440, 0.16, 'sine', 0.035); P.fnoise(0.12, 0.03, {type:'lowpass', freq:1600, freqEnd:500, attack:0.01}); },
+  sunBlink(P){ P.tone(2093, 0.05, 'sine', 0.03); P.tone(2093, 0.05, 'sine', 0.025, 0.11); P.sweep(400, 260, 0.14, 'triangle', 0.025, 0.2); },
+  stormHum(P){ P.sweep(90, 140, 0.4, 'sawtooth', 0.02); P.fnoise(0.3, 0.04, {type:'bandpass', freq:2400, q:2, attack:0.02, crackle:0.06}); P.tone(1760, 0.06, 'square', 0.015, 0.3); },
+  moonChime(P){ [1319, 1760, 2637].forEach((f, i)=> P.tone(f, 0.3, 'sine', 0.022, i*0.09)); P.sweep(330, 495, 0.4, 'sine', 0.02); },
+  meldPlink(P){ [0, 0.12].forEach((d, i)=> P.sweep(500 + i*200, 1000 + i*300, 0.06, 'sine', 0.03, d)); P.tone(1500, 0.14, 'sine', 0.025, 0.24); },
+  seqSnatch(P){ P.fnoise(0.12, 0.05, {type:'bandpass', freq:1400, freqEnd:3200, q:1.2, attack:0.005}); P.tone(1200, 0.04, 'square', 0.02, 0.1); P.sweep(600, 1100, 0.18, 'triangle', 0.025, 0.2); P.tone(1650, 0.1, 'sine', 0.025, 0.4); },
+});
+M.CUES = Object.keys(CUES);
+// kind: the pip (a [data-sk] key, or a selector), the reduced-motion flash colour, the ring, the mark over the pip, the bits that rise, the cue (cueAt: ms in)
+const F12 = {
+  leader:   {keys:['leader'], c:'#ffd23a', ring:'ring', bit:'glintG', cue:'crownTaDa'},
+  feeble:   {keys:['feeble'], c:'#efe9de', ring:'ringS', mark:'halfK', cue:'featherHalf'},
+  sunshy:   {keys:['sunshy', '.ab-blindnow'], c:'#ffe066', ring:'ringY', mark:'sunK', cue:'sunBlink'},
+  storm:    {keys:['storm', 'stormGrant'], c:'#9fd4ff', ring:'ringB', bit:'zap', cue:'stormHum'},
+  moon:     {keys:['fullMoon', 'fullMoonGrant'], c:'#e6ecff', ring:'ringS', bit:'moonS', cue:'moonChime'},
+  meld:     {keys:['meld'], c:'#9ff0e0', ring:'ringT', bit:'bubble', cue:'meldPlink'},
+  seq:      {keys:['sequestration'], c:'#c79bff', ring:'ringV', cue:'seqSnatch', cueAt:480},   // the grab keeps FXAUD2's swipeTone (w2SkillVfx); this is the landing
+};
+M.F12_KINDS = Object.keys(F12);
+css('f12', `.fxv-f12-thread{height:2px; border-radius:2px; transform-origin:0 50%; background:linear-gradient(90deg, rgba(159,240,224,0), #9ff0e0 20%, #e8fff9 50%, #9ff0e0 80%, rgba(159,240,224,0)); box-shadow:0 0 6px rgba(159,240,224,.8);}
+.fxv-f12-flash{box-shadow:0 0 0 2px var(--f12c), 0 0 10px 3px var(--f12c) !important; background-color:var(--f12c) !important;}`);
+// the card's own pip for the skill (the cycling slot when it sits on a hidden page); else null (Natural Leader has no board pip)
+const pipOf = (el, kind)=>{ if(!el || !el.querySelector) return null;
+  for(const k of F12[kind].keys){ const p = el.querySelector(k[0] === '.' ? k : `[data-sk="${k}"]`); if(p) return p.closest('.abadge') || p; } return null; };
+const stripOf = el=> (el && el.querySelector && el.querySelector('.badges:not(.only-bounty)')) || null;
+// where the mark and ring sit: the pip, else the badge strip, else the card's foot
+const anchorOf = (el, pip)=>{ const box = pip || stripOf(el), r = (box || tileOf(el)).getBoundingClientRect();
+  return box && r.width ? {x:r.left + r.width/2, y:r.top + r.height/2} : {x:r.left + r.width/2, y:r.bottom - r.height*.14}; };
+// every FX1205 node carries fxv-f12 (tests count them)
+const fly12 = (name, x, y, px, kf, ms, o)=>{ const e = pix(name, x, y, px, o && o.extra); e.classList.add('fxv-f12'); return play(e, kf, ms, o); };
+const pop12 = (name, x, y, px, sp, ms, up, delay)=> fly12(name, x, y, px, POP(.4, up), ms/sp, {ease:steps(5), delay:(delay || 0)/sp});
+// the pip squashes and stretches (asymmetric scale, the style guide's bouncy overshoot); its own `scale` property, so it never meets GSAP's transform
+const PIP_ANIM = new WeakMap();
+const squash = (pip, sp)=>{ if(!pip || !pip.animate) return; try{ const was = PIP_ANIM.get(pip); if(was) was.cancel();
+  PIP_ANIM.set(pip, pip.animate([{scale:'1'}, {scale:'1.6 .7', offset:.22}, {scale:'.8 1.35', offset:.48}, {scale:'1.15 .92', offset:.74}, {scale:'1'}], {duration:440/sp, easing:'cubic-bezier(.5,1.75,.75,1.25)'})); }catch(e){} };
+// a ring laid flat on the ground under the card (its slot), swelling out once
+const groundRing = (name, c, px, sp, ms, delay, s1)=>{ s1 = s1 || 2.4;
+  return fly12(name, c.x, c.y + c.h*.5, px, [{transform:'scale(.5, .13)', opacity:0}, {transform:'scale(1.3, .34)', opacity:1, offset:.25}, {transform:`scale(${s1}, ${(s1*.26).toFixed(2)})`, opacity:0}], ms/sp, {ease:steps(7), delay:(delay || 0)/sp}); };
+// n bits rising off the slot
+const riseBits = (name, c, px, sp, n, ms, delay)=> Array.from({length:n}, (_, i)=> fly12(name, c.x + ((i + .5)/n - .5)*c.w*.8, c.y + c.h*.38, px,
+  [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${(-c.h*.2).toFixed(0)}px) scale(1)`, opacity:1, offset:.35}, {transform:`translateY(${(-c.h*.55).toFixed(0)}px) scale(.8)`, opacity:0}], ms/sp, {ease:steps(7), delay:((delay || 0) + i*50)/sp}));
+// a thin thread drawn from one card to another (Meld), then fading
+const thread12 = (a, b, sp)=>{ const dx = b.x - a.x, dy = b.y - a.y, ang = (Math.atan2(dy, dx)*180/Math.PI).toFixed(1), e = layer('fxv-box fxv-f12-thread fxv-f12');
+  Object.assign(e.style, {left:a.x + 'px', top:(a.y - 1) + 'px', width:Math.hypot(dx, dy).toFixed(0) + 'px'});
+  return play(e, [{transform:`rotate(${ang}deg) scaleX(0)`, opacity:1}, {transform:`rotate(${ang}deg) scaleX(1)`, opacity:1, offset:.45}, {transform:`rotate(${ang}deg) scaleX(1)`, opacity:0}], 520/sp, {ease:'ease-out'}); };
+// F2: the pip pulse; kind feeble / sunshy (seq and the F3 kinds use squash alone)
+M.pipPulse = function(el, kind, o){ o = o || {}; const f = F12[kind], c = begin(el); if(!f || !c) return NONE();
+  const pip = pipOf(el, kind), a = anchorOf(el, pip), px = pxFor(c.w), sp = speedOf(o), lo = lowOf(o), my = a.y - Math.max(14, c.h*.22), ps = [];
+  squash(pip, sp);
+  if(!lo || !f.mark) ps.push(fly12(f.ring, a.x, a.y, Math.max(2, px - 1), [{transform:'scale(.3)', opacity:0}, {transform:'scale(.8)', opacity:1, offset:.25}, {transform:'scale(1.7)', opacity:0}], 380/sp, {ease:steps(6)}));
+  // the mark: one art pixel bigger than the ring, rising off the pip as it fades (the sun blinks three times on the way)
+  const up = Math.max(14, c.h*.2), T = (y, s)=> `translateY(${y.toFixed(0)}px) scale(${s})`;
+  if(f.mark === 'sunK') ps.push(fly12('sunK', a.x, my, px + 1, [{transform:T(6, .4), opacity:0}, {transform:T(0, 1.15), opacity:1, offset:.16}, {transform:T(-up*.2, 1), opacity:.15, offset:.32},
+    {transform:T(-up*.35, 1), opacity:1, offset:.48}, {transform:T(-up*.5, 1), opacity:.15, offset:.64}, {transform:T(-up*.65, 1), opacity:1, offset:.8}, {transform:T(-up, .9), opacity:0}], 560/sp, {ease:steps(10)}));
+  else if(f.mark) ps.push(fly12(f.mark, a.x, my, px + 1, [{transform:T(6, .4), opacity:0}, {transform:T(0, 1.2), opacity:1, offset:.22}, {transform:T(-up*.3, 1), opacity:1, offset:.6}, {transform:T(-up, .9), opacity:0}], 520/sp, {ease:steps(8)}));
+  return all(ps); };
+// F3: the condition bloom; kind storm / moon / meld (o.others: the other Meld units' elements)
+M.condBloom = function(el, kind, o){ o = o || {}; const f = F12[kind], c = begin(el); if(!f || !c) return NONE();
+  const px = pxFor(c.w), sp = speedOf(o), lo = lowOf(o), ps = [groundRing(f.ring, c, px, sp, 520, 0)];
+  squash(pipOf(el, kind), sp);
+  if(!lo) ps.push(groundRing(f.ring, c, px, sp, 520, 140, 1.8), ...riseBits(f.bit, c, px, sp, 3, 520, 80));
+  if(kind === 'meld') (o.others || []).slice(0, 3).forEach(t=>{ const b = t && t.isConnected && begin(t); if(!b) return;
+    ps.push(thread12({x:c.x, y:c.y + c.h*.3}, {x:b.x, y:b.y + b.h*.3}, sp)); squash(pipOf(t, 'meld'), sp); if(!lo) ps.push(pop12('bubble', b.x, b.y + b.h*.3, px, sp, 380, -5, 230)); });
+  return all(ps); };
+// F1: the Natural Leader's arrival on its slot (o.crown: a small crown pops too, where no throne crown plays over it)
+M.leaderCrown = function(el, o){ o = o || {}; const c = begin(el); if(!c) return NONE(); const px = pxFor(c.w), sp = speedOf(o), lo = lowOf(o);
+  squash(pipOf(el, 'leader'), sp);
+  const ps = [groundRing('ring', c, px, sp, 560, 0, 2.6)];
+  if(!lo) ps.push(groundRing('ring', c, px, sp, 560, 150, 1.9), ...riseBits('glintG', c, px, sp, 4, 560, 120));
+  if(o.crown) ps.push(pop12('crown', c.x, c.y - c.h*.42, px, sp, 520, -8, 60));
+  return all(ps); };
+// F5: Sequestration; a paw over the target, its skills (o.n, 1-3 motes) hop to the thief, a violet ring and the thief's pip as they land (480 ms in: seqSnatch)
+M.seqSnatch = function(thief, target, o){ o = o || {}; const b = begin(target); if(!b) return NONE();
+  const a = thief && thief.isConnected ? begin(thief) : null, px = pxFor(b.w), sp = speedOf(o), lo = lowOf(o), n = lo ? 1 : Math.max(1, Math.min(3, o.n || 2));
+  const ps = [fly12('paw', b.x, b.y - b.h*.05, px + 2, [{transform:'translateY(-10px) scale(.6)', opacity:0}, {transform:'translateY(0) scale(1.1)', opacity:1, offset:.25}, {transform:'translateY(2px) scale(.9)', opacity:1, offset:.5}, {transform:'translateY(-8px) scale(.7)', opacity:0}], 380/sp, {ease:steps(7)})];
+  for(let i = 0; i < n; i++){ const k = (i - (n - 1)/2)*16, dx = a ? a.x - b.x : k, dy = a ? a.y - b.y : -b.h*.6;
+    ps.push(fly12('seqMoteK', b.x + k*.5, b.y, px + 1, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:'translate(0,-6px) scale(1)', opacity:1, offset:.2},
+      {transform:`translate(${(dx*.5 + k).toFixed(0)}px, ${(dy*.5 - 28).toFixed(0)}px)`, opacity:1, offset:.6}, {transform:`translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px) scale(.8)`, opacity:0}], 420/sp, {ease:steps(9), delay:(150 + i*60)/sp})); }
+  if(a){ ps.push(fly12('ringV', a.x, a.y, px, [{transform:'scale(.3)', opacity:0}, {transform:'scale(.9)', opacity:1, offset:.3}, {transform:'scale(1.8)', opacity:0}], 360/sp, {ease:steps(6), delay:(480 + (n - 1)*60)/sp}));
+    later(()=>{ if(thief.isConnected) squash(pipOf(thief, 'seq'), sp); }, (480 + (n - 1)*60)/sp); }
+  return all(ps); };
+// reduced motion: the pip (else the badge strip, else the card) holds a flat colour for 250 ms; nothing moves
+M.pipFlash = function(el, kind){ const f = F12[kind]; if(!f || !el) return; const t = pipOf(el, kind) || stripOf(el) || tileOf(el); if(!t || !t.classList) return;
+  t.style.setProperty('--f12c', f.c); t.classList.add('fxv-f12-flash'); later(()=>{ t.classList.remove('fxv-f12-flash'); t.style.removeProperty('--f12c'); }, 250); };
+const fxLv = ()=>{ try{ return typeof fxLevel === 'function' ? fxLevel() : 'high'; }catch(e){ return 'high'; } };
+const curMatch = ()=>{ try{ return typeof matchState !== 'undefined' ? matchState : null; }catch(e){ return null; } };
+// F1's entry: leaderThroneVfx (arena_app.js, after UIFIX3's once-in-3-s guard) and a plain play of a Natural Leader card both call it; the look plays once
+// a unit a fight (memo), whichever comes first. opts: {defId, at (ms after the call), crown}. True when it will play.
+M.leaderArrive = function(uid, opts){ opts = opts || {}; if(!lvOK()) return false;
+  const el0 = uid && uid.nodeType ? uid : null, key = String(el0 ? el0.getAttribute('data-uid') : uid), defId = opts.defId || (el0 && el0.getAttribute('data-defid'));
+  if(!((defsNow()[defId] || {}).effects || {}).leader) return false;
+  const m = curMatch(), s = memo(m), seen = s.f12lead || (s.f12lead = new Set()); if(seen.has(key)) return false; seen.add(key);
+  later(()=>{ const t = (typeof boardCardEl === 'function' && boardCardEl(key)) || el0; if(!t || !t.isConnected) return; snd('crownTaDa');
+    if(RM()) M.pipFlash(t, 'leader'); else M.leaderCrown(t, {level:fxLv(), speed:Math.max(1, (m && m.speedMult) || 1), crown:!!opts.crown}); }, opts.at || 0);
+  return true; };
+// the events (rm: the reduced-motion pass, M.rmEvent). Each look once a blow / once a turning on; a re-dispatch of the same event object is ignored.
+const F12_SEEN = new WeakSet();
+function fx1205Event(ev, env, o, rm){
+  if(!ev || F12_SEEN.has(ev)) return; const T = ev.type, K = ev.kind, el = env.el, fx = env.fxOf, s = memo(env.match);
+  const show = (kind, get, ms, run)=>{ F12_SEEN.add(ev); env.at(ms || 0, ()=>{ const t = get(); if(!t || !t.isConnected) return; const f = F12[kind]; if(f.cue) later(()=> snd(f.cue), (f.cueAt || 0)/((o && o.speed) || 1)); if(rm) M.pipFlash(t, kind); else run(t); }); };
+  if((T === 'hit' || T === 'hitHQ') && (ev.dmg || 0) > 0){
+    if(ev.attUid != null && fx(ev.attDefId).feeble) show('feeble', ()=> el(ev.attUid), env.hitAtMs(ev), t=> M.pipPulse(t, 'feeble', o));
+    return; }
+  if(T === 'blindMiss' && !ev.night && ev.attUid != null && fx(ev.attDefId).sunshy){ // Sun-shy: its own swing misses by day (sightMiss); a dark-field miss says night
+    let ph = 'day'; try{ ph = env.match.engine.getPhase(); }catch(e){} if(ph === 'night') return;
+    show('sunshy', ()=> el(ev.attUid), env.hitAtMs(ev), t=> M.pipPulse(t, 'sunshy', o)); return; }
+  if(T === 'play' && ev.uid != null && !ev.reserve){ const f = fx(ev.defId);
+    if(f.leader && !ev.leader){ F12_SEEN.add(ev); M.leaderArrive(ev.uid, {defId:ev.defId, at:340, crown:true}); } // ev.leader: the throne path calls it (leaderThroneVfx)
+    if(f.meld){ const seen = s.f12meld || (s.f12meld = new Set()), others = ()=> sideCards(ev.side).filter(c=> c.getAttribute('data-uid') !== String(ev.uid) && fx(c.getAttribute('data-defid')).meld);
+      if(!seen.has(String(ev.uid)) && others().length){ seen.add(String(ev.uid)); show('meld', ()=> others().length ? el(ev.uid) : null, 360, t=> M.condBloom(t, 'meld', Object.assign({others:others()}, o))); } }
+    return; }
+  if(T !== 'statusFx') return;
+  if(K === 'stateSkill' && ev.name === 'storm' && ev.attUid != null){ const on = s.f12storm || (s.f12storm = new Set()), k = String(ev.attUid);
+    if(!ev.on){ on.delete(k); return; } if(on.has(k)) return; on.add(k); show('storm', ()=> el(ev.attUid), 0, t=> M.condBloom(t, 'storm', o)); return; }
+  if(K === 'fullMoon' && ev.attUid != null && (fx(ev.attDefId).fullMoon || fx(ev.attDefId).fullMoonGrant)){ const seen = s.f12moon || (s.f12moon = new Set()), k = String(ev.attUid);
+    if(seen.has(k)) return; seen.add(k); show('moon', ()=> el(ev.attUid), 260, t=> M.condBloom(t, 'moon', o)); return; } // after the moon's own rise (moonHowlVfx)
+  if(K === 'sequester' && ev.targetUid != null) show('seq', ()=> el(ev.attUid) || el(ev.targetUid), 0, ()=> M.seqSnatch(el(ev.attUid), el(ev.targetUid), Object.assign({n:(ev.skills || []).length}, o)));
+}
+// fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
