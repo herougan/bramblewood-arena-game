@@ -17,7 +17,8 @@ ok(/id="layoutSelect"/.test(tpl) && /v === 'A' \|\| v === 'C' \? v : 'B'/.test(a
   const en = keys.map(k=> (T.match(new RegExp('"' + k + '": "([^"]*)"')) || [])[1]);
   const bad = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].filter(c=>{ const p = JSON.parse(rd('lang/' + c + '.json')); return !en.every(e=> p[e]); });
   ok(!bad.length, 'every key translated in all 12 packs' + (bad.length ? ' (missing: ' + bad.join(',') + ')' : '')); }
-ok(/nav3-2026-12-04\.js/.test(rd('tests/run-all.sh')) && /Package NAV3/.test(rd('docs/CHANGELOG.md').slice(0, 4000)), 'run-all.sh line and CHANGELOG entry');
+// 2026-12-05 (CSSFIX1): the entry is looked for in the whole CHANGELOG; the first 4000 characters held it only until later packages' entries pushed it down
+ok(/nav3-2026-12-04\.js/.test(rd('tests/run-all.sh')) && /^## [0-9-]+ Package NAV3 /m.test(rd('docs/CHANGELOG.md')), 'run-all.sh line and CHANGELOG entry');
 
 function pw(){ try{ return require('playwright'); }catch(e){ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
