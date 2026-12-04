@@ -7,7 +7,7 @@
 // (perWait W + perWait2 W^2) x LV x the card's N multiplier, LV = scale x (1 + L / levelDiv). perWait / perWait2 / perLumber / perLumber2 are
 // solved from the fair credits (weighted by the group's cards), as PRICE2 did.
 //   node tools/cardpow4/fit_2026_12_04.js [--l1 <bench-contrib json>] [--l10 <bench-contrib json>]   (default: the largest stage on file)
-//   -> docs/balance/cardpow4/fit-2026-12-04.json and a summary
+//   [--out <file>] (default docs/balance/cardpow4/fit-2026-12-04.json; --l10 none for Level 1 alone) and a summary
 'use strict';
 const fs = require('fs'), path = require('path'), L3 = require('../budget3/lib_2026_12_03.js');
 const args = process.argv.slice(2), opt = k=> args.includes(k) ? args[args.indexOf(k) + 1] : null, ROOT = L3.ROOT, OUT = path.join(ROOT, 'docs/balance/cardpow4');
@@ -48,7 +48,7 @@ function model(rows, LV, o){ o = o || {};
   return out; }
 const credits = (LV, p1, p2, lv)=> r2(LV * (p1 * lv + p2 * lv * lv));
 const out = {_about: 'CARDPOW4 (2026-12-04): tools/cardpow4/fit_2026_12_04.js; bench contribution (6 copies, brambles 15) against the budget at the level played', levels: {}};
-[1, 10].forEach(LEVEL=>{ const file = opt('--l' + LEVEL) || latest(LEVEL); if(!file || !fs.existsSync(file)) return;
+[1, 10].forEach(LEVEL=>{ const file = opt('--l' + LEVEL) || latest(LEVEL); if(!file || file === 'none' || !fs.existsSync(file)) return;
   const R = rowsFor(file, LEVEL), rows = R.rows, LV = R.LV;
   const ms = {ols: model(rows, LV), tier: model(rows, LV, {tier: true}), weighted: model(rows, LV, {weighted: true}), heavyOnlyPlusControl: null,
     noOwner: model(rows.filter(r=> !r.owner), LV), maps0to20: model(rows.filter(r=> r.map <= 20), LV)};
@@ -60,7 +60,10 @@ const out = {_about: 'CARDPOW4 (2026-12-04): tools/cardpow4/fit_2026_12_04.js; b
   const ctl = rows.filter(r=> r.group === 'control'), fl = ols(ctl.map(r=> [1, r.N]), ctl.map(r=> r.power));
   const fb = r=> r.power - (fl.beta[0] + fl.beta[1] * r.N), spread = Object.fromEntries([['control', r=> r.group === 'control'], ['W2', r=> r.W === 2], ['W3', r=> r.W === 3], ['W4+', r=> r.W >= 4], ['L2', r=> r.Lu === 2], ['L3+', r=> r.Lu >= 3]]
     .map(([k, t])=>{ const rs = rows.filter(t); return [k, {n: rs.length, medianForBudget: r2(med(rs.map(fb))), medianPower: r2(med(rs.map(r=> r.power)))}]; }));
-  out.levels['L' + LEVEL] = {file: path.relative(ROOT, file), games: R.games, fingerprint: R.fingerprint, nPerBase: r2(LV), cards: rows.length, medianSe: r2(med(rows.map(r=> r.se))),
+  // how much stats move power inside each group (the common b is the fit's assumption): power on x1 within the group
+  const slope = rs=>{ if(rs.length < 4) return null; const f = ols(rs.map(r=> [1, r.x1]), rs.map(r=> r.power)); return {n: rs.length, b: r2(f.beta[1]), se: r2(f.se[1])}; };
+  const within = Object.fromEntries([['light (W0-1 L0-1)', r=> r.W <= 1 && r.Lu <= 1], ['W2 L0-1', r=> r.W === 2 && r.Lu <= 1], ['W3+ L0-1', r=> r.W >= 3 && r.Lu <= 1], ['L2', r=> r.Lu === 2], ['L3+', r=> r.Lu >= 3]].map(([k, t])=> [k, slope(rows.filter(t))]));
+  out.levels['L' + LEVEL] = {within,file: path.relative(ROOT, file), games: R.games, fingerprint: R.fingerprint, nPerBase: r2(LV), cards: rows.length, medianSe: r2(med(rows.map(r=> r.se))),
     lightLine: {a: r2(fl.beta[0]), perN: r2(fl.beta[1]), r2: r2(fl.r2), n: ctl.length}, spread, models: ms, credits: table,
     rows: rows.map(r=> Object.assign({}, r, {power: r2(r.power), se: r2(r.se), x1: r2(r.x1), N: r2(r.N), nWait: r2(r.nWait), nLumber: r2(r.nLumber), forBudget: r2(fb(r))}))};
   const m = ms.ols, ln = x=> `${x.group} n${x.n} ${x.drawbackPower}±${x.se} -> fair ${x.fairCreditN} [${x.fairLo}, ${x.fairHi}] now ${x.creditNowN}`;
@@ -69,5 +72,6 @@ const out = {_about: 'CARDPOW4 (2026-12-04): tools/cardpow4/fit_2026_12_04.js; b
   ['tier', 'weighted', 'noOwner', 'maps0to20'].forEach(k=> console.log(`  ${k}: b ${ms[k].b} wait fair ${ms[k].wait.map(x=> x.fairCreditN).join('/')} lumber ${ms[k].lumber.map(x=> x.fairCreditN).join('/')} solve ${JSON.stringify(ms[k].solve)}`));
   console.log('  solve ' + JSON.stringify(m.solve) + ' credits ' + JSON.stringify(table));
   console.log('  spread (for its budget on the light line) ' + JSON.stringify(spread));
+  console.log('  within-group power per x1 point ' + JSON.stringify(within));
 });
-fs.writeFileSync(path.join(OUT, 'fit-2026-12-04.json'), JSON.stringify(out, null, 1) + '\n');
+fs.writeFileSync(opt('--out') ? path.resolve(opt('--out')) : path.join(OUT, 'fit-2026-12-04.json'), JSON.stringify(out, null, 1) + '\n'); // --out: a sensitivity run's fit apart from the main one
