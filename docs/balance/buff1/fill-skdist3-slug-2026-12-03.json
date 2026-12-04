@@ -1,0 +1,111 @@
+{
+ "_about": "LVLFILL1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --fill royal-flush-sea-slug --l10 {\"attack\":3,\"health\":7,\"effects\":{\"tide\":true,\"evasive\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}]}}; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "tables": [
+  {
+   "id": "royal-flush-sea-slug",
+   "name": "Royal Flush Sea Slug",
+   "from": 1,
+   "learn": {
+    "evasive": 2
+   },
+   "rows": [
+    {
+     "L": 1,
+     "stats": "2/5",
+     "skills": "tide, triggers [{\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}]",
+     "use": "74%"
+    },
+    {
+     "L": 2,
+     "stats": "2/5",
+     "skills": "evasive",
+     "use": "81%"
+    },
+    {
+     "L": 3,
+     "stats": "2/5",
+     "skills": "",
+     "use": "79%"
+    },
+    {
+     "L": 4,
+     "stats": "2/6",
+     "skills": "",
+     "use": "82%"
+    },
+    {
+     "L": 5,
+     "stats": "2/6",
+     "skills": "",
+     "use": "79%"
+    },
+    {
+     "L": 6,
+     "stats": "3/6",
+     "skills": "",
+     "use": "92%"
+    },
+    {
+     "L": 7,
+     "stats": "3/6",
+     "skills": "",
+     "use": "89%"
+    },
+    {
+     "L": 8,
+     "stats": "3/7",
+     "skills": "",
+     "use": "91%"
+    },
+    {
+     "L": 9,
+     "stats": "3/7",
+     "skills": "",
+     "use": "89%"
+    },
+    {
+     "L": 10,
+     "stats": "3/7",
+     "skills": "",
+     "use": "86%"
+    }
+   ],
+   "warn": [
+    "Level 10 does not match the given form"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "royal-flush-sea-slug",
+   "pkg": "LVLFILL1",
+   "from": {
+    "levelSkills": {
+     "3": {
+      "evasive": true
+     }
+    },
+    "levelBonus": null
+   },
+   "to": {
+    "levelSkills": {
+     "2": {
+      "evasive": true
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "8": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Levels 2-9 filled from its Level 1 (2/5) and Level 10 (3/7) forms: L1 2/5 74%, L2 2/5 81%, L3 2/5 79%, L4 2/6 82%, L5 2/6 79%, L6 3/6 92%, L7 3/6 89%, L8 3/7 91%, L9 3/7 89%, L10 3/7 86%."
+  }
+ ]
+}

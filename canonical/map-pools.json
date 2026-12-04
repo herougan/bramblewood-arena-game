@@ -140,11 +140,15 @@
   "2026-12-02 NEWCARDS4 m9 (Map 30) cards: malachite-golem -> land-iguana (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 NEWCARDS4 m9 (Map 30) cards: ember-revenant -> kamchatka-bear (biome fit; docs/design/bioaudit1-2026-12-02.md)",
   "2026-12-02 NEWCARDS4 me (Map 31) cards: monitor-rambler -> nene-goose (biome fit; docs/design/bioaudit1-2026-12-02.md)",
-  "2026-12-02 NEWCARDS4 m11 (Map 32) special: sulfur-vent-crab -> fire-chaser-beetle (biome fit; docs/design/bioaudit1-2026-12-02.md)"
+  "2026-12-02 NEWCARDS4 m11 (Map 32) special: sulfur-vent-crab -> fire-chaser-beetle (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+  "2026-12-05 SKDIST3 Maps 0-2: Map 0 keeps 2 ants (Ant Scout, Worker Ant) and 1 bee (Honey Bee); Map 1 takes Bee Forager, Bee Sentry and Soldier Ant; Map 2 carries no ant or bee (owner 12-05 01:43)",
+  "2026-12-05 SKDIST3 mq (Map 2) cards: honey-bee -> cottontail (Map 2 carries no bee; owner 12-05 01:43)",
+  "2026-12-05 SKDIST3 mq (Map 2) cards: bee-forager -> robin-redbreast (Map 2 carries no bee)",
+  "2026-12-05 SKDIST3 mf (Map 1) cards: house-cat -> soldier-ant (Map 1 takes the next ant; the Bee Forager and Bee Sentry, starters, move in beside it)"
  ],
  "maps": {
   "m1": {
-   "cards": ["ant-scout", "duckling", "duck-paddler", "crossed-eyes", "honey-bee", "earthworm", "silver-minnow", "cottontail", "rabbit-kit", "bee-forager", "bee-sentry", "chipmunk-forager", "worker-ant", "pond-trout", "farm-dog", "house-cat"],
+   "cards": ["ant-scout", "duckling", "duck-paddler", "crossed-eyes", "honey-bee", "earthworm", "silver-minnow", "cottontail", "rabbit-kit", "chipmunk-forager", "worker-ant", "pond-trout", "farm-dog", "house-cat"],
    "submaps": {
     "mtut12": ["bee-knight", "earthworm", "pond-trout", "silver-minnow", "duckling", "cottontail", "crossed-eyes"],
     "mtut": ["ash-cloud-condor", "badger-berserker", "bee-knight", "burrow-rabbit", "caustic-scorpion", "dynamite-packrat", "eagle-sharpshooter", "earthworm", "golden-eagle-diver", "gull-thief", "otter-paddler", "pond-trout", "rockslide-ram", "scree-goat", "thornwood-palisade", "toucan-courier", "trash-panda-trickster", "worker-ant"]
@@ -152,14 +156,14 @@
    "special": ["elder-willow", "thorn-shrike"]
   },
   "mf": {
-   "cards": ["bramble-sprout", "chipmunk-cavalry", "cricket-drummer", "dormouse", "hedgehog-scout", "hedgerow-shrew", "slow-worm", "terrier-pup", "opossum-faker", "robin-redbreast", "spitfire-sawfly-grubs", "house-cat"],
+   "cards": ["bramble-sprout", "chipmunk-cavalry", "cricket-drummer", "dormouse", "hedgehog-scout", "hedgerow-shrew", "slow-worm", "terrier-pup", "opossum-faker", "robin-redbreast", "spitfire-sawfly-grubs", "bee-forager", "bee-sentry", "soldier-ant"],
    "submaps": {},
-   "special": ["jackrabbit-sprinter", "meadow-rabbit", "cottontail", "ant-scout", "compost-grub"]
+   "special": ["jackrabbit-sprinter", "meadow-rabbit", "cottontail", "compost-grub"]
   },
   "mq": {
-   "cards": ["buck-brawler", "courier-pigeon", "field-crow", "field-mouse", "land-tiller", "red-backed-salamander", "springtail-hopper", "lucky-hopper", "puddle-skimmer", "rodent-king", "chipmunk-cavalry", "cottontail", "robin-redbreast", "dormouse", "honey-bee", "bee-forager"],
+   "cards": ["buck-brawler", "courier-pigeon", "field-crow", "field-mouse", "land-tiller", "red-backed-salamander", "springtail-hopper", "lucky-hopper", "puddle-skimmer", "rodent-king", "chipmunk-cavalry", "cottontail", "robin-redbreast", "dormouse"],
    "submaps": {},
-   "special": ["meadow-rabbit", "ant-scout"]
+   "special": ["meadow-rabbit"]
   },
   "ml": {
    "cards": ["elderhorn-monarch", "fox-warchief", "gale-swift", "cataphract-destrier", "pronghorn-racer", "quarry-mole", "warhorse-charger", "border-collie", "grass-viper", "plains-zebra"],

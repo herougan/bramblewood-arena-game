@@ -1,0 +1,182 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ratio --ids pinecone-sapper,snowshoe-hare,timber-wolf-pack,fumarole-ibex,walrus-icebreaker,chamois-leaper,owl-sentinel,grave-grin-hyena --owner-ok owl-sentinel,grave-grin-hyena --tag skdist3; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "owl-sentinel",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "prepare": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 11,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "prepare": 2
+      }
+     }
+    }
+   },
+   "before": "L1 100% L3 93% L10 100%!",
+   "after": "L1 100% L3 93% L10 97%",
+   "note": "over L1 100% L3 93% L10 100%! -> L1 100% L3 93% L10 97%; 3/11 -> 3/11; levelBonus 4:0/1 7:1/0 10:0/1 -> 7:1/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 100% of N 38.52 (cap 2 31%), S 8.79: nocturnal 4.7, prepare 4, expose 0.09",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "pinecone-sapper",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 0,
+    "health": 17
+   },
+   "to": {
+    "attack": 0,
+    "health": 14
+   },
+   "before": "L1 107%! L3 99% L10 107%!",
+   "after": "L1 93% L3 86% L10 97%",
+   "note": "over L1 107%! L3 99% L10 107%! -> L1 93% L3 86% L10 97%; 0/17 -> 0/14 (skills and their levels kept).",
+   "why": "L1 107% of N 21.62 (cap 2 11%), S 6.03: thorns 3.22, sturdy 2.81",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "snowshoe-hare",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 114%! L3 106%! L10 109%!",
+   "after": "L1 98% L3 91% L10 97%",
+   "note": "over L1 114%! L3 106%! L10 109%! -> L1 98% L3 91% L10 97%; 2/8 -> 2/6 (skills and their levels kept).",
+   "why": "L1 114% of N 17.83 (cap 2 42%), S 0: no skill",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "timber-wolf-pack",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 113%! L3 109%! L10 111%!",
+   "after": "L1 93% L3 90% L10 96%",
+   "note": "over L1 113%! L3 109%! L10 111%! -> L1 93% L3 90% L10 96%; 3/11 -> 2/9 (skills and their levels kept).",
+   "why": "L1 113% of N 24.77 (cap 2 46%), S 7.92: pack 6.5, ambush 1.42",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "grave-grin-hyena",
+   "status": "over",
+   "map": 28,
+   "from": {
+    "attack": 4,
+    "health": 10
+   },
+   "to": {
+    "attack": 3,
+    "health": 8
+   },
+   "before": "L1 110%! L3 110%! L10 113%!",
+   "after": "L1 90% L3 91% L10 98%",
+   "note": "over L1 110%! L3 110%! L10 113%! -> L1 90% L3 91% L10 98%; 4/10 -> 3/8 (skills and their levels kept).",
+   "why": "L1 110% of N 24.42 (cap 2 44%), S 4.87: bleed 4.87",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "fumarole-ibex",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 10
+   },
+   "to": {
+    "attack": 3,
+    "health": 10
+   },
+   "before": "L1 107%! L3 103%! L10 104%!",
+   "after": "L1 96% L3 93% L10 96%",
+   "note": "over L1 107%! L3 103%! L10 104%! -> L1 96% L3 93% L10 96%; 4/10 -> 3/10 (skills and their levels kept).",
+   "why": "L1 107% of N 27.11 (cap 2 41%), S 6.96: mountainClimber 4, pounce 2.96",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "walrus-icebreaker",
+   "status": "over",
+   "map": 22,
+   "from": {
+    "attack": 5,
+    "health": 14
+   },
+   "to": {
+    "attack": 5,
+    "health": 12
+   },
+   "before": "L1 104%! L3 100%! L10 104%!",
+   "after": "L1 98% L3 95% L10 99%",
+   "note": "over L1 104%! L3 100%! L10 104%! -> L1 98% L3 95% L10 99%; 5/14 -> 5/12 (skills and their levels kept).",
+   "why": "L1 104% of N 32.89 (cap 2 41%), S 5.29: rend 5.29",
+   "pkg": "skdist3"
+  },
+  {
+   "id": "chamois-leaper",
+   "status": "over",
+   "map": 25,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 8
+   },
+   "before": "L1 105%! L3 108%! L10 102%!",
+   "after": "L1 94% L3 98% L10 94%",
+   "note": "over L1 105%! L3 108%! L10 102%! -> L1 94% L3 98% L10 94%; 3/11 -> 3/8 (skills and their levels kept).",
+   "why": "L1 105% of N 26.88 (cap 2 39%), S 8.15: pounce 4.15, mountainClimber 4",
+   "pkg": "skdist3"
+  }
+ ],
+ "flags": []
+}

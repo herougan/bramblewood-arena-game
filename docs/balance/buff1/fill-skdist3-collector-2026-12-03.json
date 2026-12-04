@@ -1,0 +1,122 @@
+{
+ "_about": "LVLFILL1 (2026-12-03, owner 15:18): tools/budget3/fit_2026_12_03.js --fill collector-urchin --l10 {\"attack\":2,\"health\":7,\"effects\":{\"tide\":true,\"armor\":3,\"thorns\":2}}; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "tables": [
+  {
+   "id": "collector-urchin",
+   "name": "Collector Urchin",
+   "from": 1,
+   "learn": {
+    "thorns": 2
+   },
+   "rows": [
+    {
+     "L": 1,
+     "stats": "1/5",
+     "skills": "tide, armor 1",
+     "use": "61%"
+    },
+    {
+     "L": 2,
+     "stats": "1/5",
+     "skills": "thorns 1",
+     "use": "76%"
+    },
+    {
+     "L": 3,
+     "stats": "1/5",
+     "skills": "",
+     "use": "73%"
+    },
+    {
+     "L": 4,
+     "stats": "1/6",
+     "skills": "armor 2",
+     "use": "83%"
+    },
+    {
+     "L": 5,
+     "stats": "1/6",
+     "skills": "",
+     "use": "80%"
+    },
+    {
+     "L": 6,
+     "stats": "2/6",
+     "skills": "",
+     "use": "92%"
+    },
+    {
+     "L": 7,
+     "stats": "2/6",
+     "skills": "thorns 2",
+     "use": "97%"
+    },
+    {
+     "L": 8,
+     "stats": "2/7",
+     "skills": "",
+     "use": "99%"
+    },
+    {
+     "L": 9,
+     "stats": "2/7",
+     "skills": "",
+     "use": "96%"
+    },
+    {
+     "L": 10,
+     "stats": "2/7",
+     "skills": "armor 3",
+     "use": "98%"
+    }
+   ],
+   "warn": []
+  }
+ ],
+ "cards": [
+  {
+   "id": "collector-urchin",
+   "pkg": "LVLFILL1",
+   "from": {
+    "levelSkills": {
+     "3": {
+      "thorns": 1
+     }
+    },
+    "levelBonus": null
+   },
+   "to": {
+    "levelSkills": {
+     "2": {
+      "thorns": 1
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "armor": 2
+      }
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "thorns": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "armor": 3
+      }
+     }
+    }
+   },
+   "note": "Levels 2-9 filled from its Level 1 (1/5) and Level 10 (2/7) forms: L1 1/5 61%, L2 1/5 76%, L3 1/5 73%, L4 1/6 83%, L5 1/6 80%, L6 2/6 92%, L7 2/6 97%, L8 2/7 99%, L9 2/7 96%, L10 2/7 98%."
+  }
+ ]
+}

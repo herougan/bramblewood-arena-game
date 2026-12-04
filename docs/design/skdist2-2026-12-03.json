@@ -1,5 +1,5 @@
 {
- "_about": "SKDIST2 + FIELD4 + PACKS3 (2026-12-03; owner 12-03 15:18). Design data for docs/design/skdist2-2026-12-03.md. maps0to20: today's premieres by the hub's Skills view (tools/skdist2_premieres.py); left: what left Maps 0-20 with the maps that moved; plan21to40: the premiere plan (design, not applied: the owner redesigns the cards); field4: the reference table tests/field4-2026-12-03.js reads and the audit. Packs: docs/design/packs3-2026-12-03.json.",
+ "_about": "SKDIST2 + FIELD4 + PACKS3 (2026-12-03; owner 12-03 15:18). Design data for docs/design/skdist2-2026-12-03.md. maps0to20: today's premieres by the hub's Skills view (tools/skdist2_premieres.py); left: what left Maps 0-20 with the maps that moved; plan21to40: the premiere plan (design, not applied: the owner redesigns the cards); field4: the reference table tests/field4-2026-12-03.js reads and the audit. Packs: docs/design/packs3-2026-12-03.json. SKDIST3 (2026-12-05): Forestry off Maps 0-40; Nursing and Venomous (the bees) on Map 1, Flying stays on Map 0 (Honey Bee, Level 1); the Maps 21-40 moves are applied (docs/design/skdist3-2026-12-05.md).",
  "rules": {
   "premiere": "the first road list whose cards carry the skill at any level (a side map at the number it opens on; the tutorial, the endless dungeons and Specials not counted): the hub's Skills view",
   "counted": "a new skill family or a new trigger form; light flags and kinds of a known family ride free",
@@ -75,9 +75,7 @@
      "list": "m1",
      "side": false,
      "carriers": [
-      "Honey Bee",
-      "Bee Forager",
-      "Bee Sentry"
+      "Honey Bee"
      ],
      "runCarriers": 8,
      "light": true
@@ -114,28 +112,6 @@
      ],
      "runCarriers": 1,
      "light": true
-    },
-    {
-     "skill": "nursing",
-     "label": "Nursing",
-     "list": "m1",
-     "side": false,
-     "carriers": [
-      "Bee Forager"
-     ],
-     "runCarriers": 2,
-     "light": false
-    },
-    {
-     "skill": "poison",
-     "label": "Venomous",
-     "list": "m1",
-     "side": false,
-     "carriers": [
-      "Bee Sentry"
-     ],
-     "runCarriers": 1,
-     "light": false
     },
     {
      "skill": "foraging",
@@ -243,6 +219,28 @@
      ],
      "runCarriers": 2,
      "light": false
+    },
+    {
+     "skill": "nursing",
+     "label": "Nursing",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Bee Forager"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "poison",
+     "label": "Venomous",
+     "list": "m1",
+     "side": false,
+     "carriers": [
+      "Bee Sentry"
+     ],
+     "runCarriers": 1,
+     "light": false
     }
    ],
    "forms": [],
@@ -272,18 +270,6 @@
      "carriers": [
       "Field Crow",
       "Field Mouse"
-     ],
-     "runCarriers": 2,
-     "light": false
-    },
-    {
-     "skill": "forestry",
-     "label": "Forestry",
-     "list": "mq",
-     "side": false,
-     "carriers": [
-      "Land Tiller",
-      "Rodent King"
      ],
      "runCarriers": 2,
      "light": false
@@ -1933,7 +1919,8 @@
   "Lone Wolf (Taiga Lynx, Map 41)",
   "Shade, Boomerang, Chilli, Durian, Meld (SKILLVAR1's jungle signatures: new families, rule 10-21 \"new skills return past Map 40\")",
   "First Blood (needs a card with Quick: no Maps 0-40 card has it)",
-  "High Canopy (names Bounty, first on Map 41)"
+  "High Canopy (names Bounty, first on Map 41)",
+  "Forestry (owner 2026-12-05 01:48: \"Don't introduce forestry till realllly late in the game\": off every Maps 0-40 card, SKDIST3)"
  ],
  "field4": {
   "rule": "a field fails when its Environment text (text and short) or the rule behind it names a skill or keyword whose premiere is later than the map; the Map Codex lines are notes; statuses a field lays itself and states it grants explain themselves",

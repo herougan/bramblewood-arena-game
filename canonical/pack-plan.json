@@ -1848,13 +1848,13 @@
   }
  },
  "summary": {
-  "liveCards": 915,
+  "liveCards": 918,
   "sourcesToday": {
    "faction": 85,
    "skirmish-unique": 132,
    "pack": 217,
    "base": 28,
-   "none": 345,
+   "none": 348,
    "pack-unique": 44,
    "reward": 19,
    "starter": 16,
@@ -1865,7 +1865,7 @@
    "skirmish-unique": 132,
    "pack": 249,
    "base": 28,
-   "none": 323,
+   "none": 326,
    "achievement": 10,
    "pack-unique": 39,
    "starter": 16,
@@ -9525,6 +9525,24 @@
     "skirmish:m11 20-7",
     "list:m11@32"
    ]
+  },
+  "collector-urchin": {
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list",
+   "awaitingSource": true
+  },
+  "shingle-urchin": {
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list",
+   "awaitingSource": true
+  },
+  "royal-flush-sea-slug": {
+   "source": "none",
+   "where": [],
+   "flag": "unobtainable: on no map list",
+   "awaitingSource": true
   }
  }
 }
