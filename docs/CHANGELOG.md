@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package PERF1205 (less redrawing: rain, atmosphere, Mycelium)
+- Rain at Effects Low / None no longer repaints the whole board every frame (one translating sheet instead of a sliding background; fewer, thinner streaks as before, one speed). The card-art warm-up waits during a fight (it decoded about 300 pictures a second beside the board). The night / dusk atmosphere motes draw at half size. The Mycelium foil grows its threads without an animated mask or filter; the Mycelium Deep's ambience caches its pools and thread lines. Dry Map 0 fight 4x: 548 -> 135 ms of main-thread time a second; rainy Low fight 4x: 659 -> 355, no long tasks, no 200 ms frames. Record: docs/perf-2026-12-05.md.
 ## 2026-12-05 Package CSSFIX1 (skill overlays back on screen)
 - Since the 12-03 release, the Effects Low / no-shader rain rule left nine gradients unclosed, and the browser dropped the rest of that stylesheet (about 57 KB), so skill overlays (arrows, rings, loot arcs) drew off-screen along with the other rules after it. The gradients are closed again; test tests/cssfix1-2026-12-05.js checks the brackets of every style block and that the overlays sit on screen.
 ## 2026-12-05 Package FX1206 (looks for the Maps 21-35 skills)
