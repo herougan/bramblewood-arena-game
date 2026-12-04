@@ -73,22 +73,25 @@ async function run(o) {
       anchors.forEach(a => items.push({ v: variantFor(c, { [a.id]: a.n }) })); if (test) items.push({ v: variantFor(c, test) }); if (o.placebo !== false) items.push({ v: variantFor(c, PLACEBO) }); });
     B.log(`canon (${X.name}, Level ${X.level}, ${X.k} copies, ${M} fights a variant): ${anchors.length} anchor points, ${carriers.length} carriers (${carriers.join(', ')}), ${items.length} variants${test ? ', test ' + JSON.stringify(test) : ''}`);
     await B.need(X, items, M);
-    const gainRaw = eff => { const d = new Float64Array(M); carriers.forEach(c => { const g = L.diff(B.scores(X, variantFor(c, eff), c, M), B.scores(X, { base: c }, c, M)); for (let i = 0; i < M; i++) d[i] += g[i] / carriers.length; }); return d; };
+    // 2026-12-05 (package PRICE3b): o.subset = the fights to read (indexes below M; e.g. those whose decks hold a skill's partner): every
+    // reading below on them alone, the same paired fights for the anchors and the test. Without it N = M and nothing changes.
+    const SUB = Array.isArray(o.subset) ? o.subset.filter(i => i >= 0 && i < M) : null, N = SUB ? SUB.length : M, scoresOf = (v, c) => { const s = B.scores(X, v, c, M); return SUB ? Float64Array.from(SUB, i => s[i]) : s; };
+    const gainRaw = eff => { const d = new Float64Array(N); carriers.forEach(c => { const g = L.diff(scoresOf(variantFor(c, eff), c), scoresOf({ base: c }, c)); for (let i = 0; i < N; i++) d[i] += g[i] / carriers.length; }); return d; };
     // the placebo (SKILL2): every reading less the placebo's gain once a key the variant adds (the CPU's cardValue counts effect keys)
-    const D0 = o.placebo !== false ? gainRaw(PLACEBO) : new Float64Array(M);
-    const gain = eff => { const d = gainRaw(eff), k = Object.keys(eff).length || 1; for (let i = 0; i < M; i++) d[i] -= k * D0[i]; return d; };
+    const D0 = o.placebo !== false ? gainRaw(PLACEBO) : new Float64Array(N);
+    const gain = eff => { const d = gainRaw(eff), k = Object.keys(eff).length || 1; for (let i = 0; i < N; i++) d[i] -= k * D0[i]; return d; };
     const DA = anchors.map(a => gain({ [a.id]: a.n })), DT = test ? gain(test) : null;
-    const dH = new Float64Array(M), dAt = new Float64Array(M); let nA = 0;
-    carriers.forEach(c => { const b = B.scores(X, { base: c }, c, M), h = L.diff(B.scores(X, { base: c, dH: 1 }, c, M), b); for (let i = 0; i < M; i++) dH[i] += h[i] / carriers.length;
-      const d = gm.D[c]; if (!(d.effects || {}).archer) { const a = L.diff(B.scores(X, { base: c, dA: 1 }, c, M), b); for (let i = 0; i < M; i++) dAt[i] += a[i]; nA++; } });
-    for (let i = 0; i < M; i++) dAt[i] /= Math.max(1, nA);
+    const dH = new Float64Array(N), dAt = new Float64Array(N); let nA = 0;
+    carriers.forEach(c => { const b = scoresOf({ base: c }, c), h = L.diff(scoresOf({ base: c, dH: 1 }, c), b); for (let i = 0; i < N; i++) dH[i] += h[i] / carriers.length;
+      const d = gm.D[c]; if (!(d.effects || {}).archer) { const a = L.diff(scoresOf({ base: c, dA: 1 }, c), b); for (let i = 0; i < N; i++) dAt[i] += a[i]; nA++; } });
+    for (let i = 0; i < N; i++) dAt[i] /= Math.max(1, nA);
     const P = anchors.map(a => a.price), P2 = P.reduce((t, p) => t + p * p, 0);
     // the canon rate: the median over the anchors of gain / price (robust: one anchor that suits these carriers far better or worse than
     // its price says moves it little); lsqRate is the least-squares line through 0, reported beside it
     const rateOf = (idx, skip) => { const v = []; DA.forEach((d, j) => { if (j !== skip) v.push(meanOf(d, idx) / P[j]); }); v.sort((a, b) => a - b); const n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
     const lsqRate = idx => { let s = 0, p2 = 0; DA.forEach((d, j) => { s += P[j] * meanOf(d, idx); p2 += P[j] * P[j]; }); return s / p2; };
     const statRate = idx => (meanOf(dAt, idx) + meanOf(dH, idx)) / (AW + 1); // per carrier: +1 Attack (AW points) and +1 Health (1 point)
-    const boots = bootIdx(M, BOOT, X.key + '|' + M);
+    const boots = bootIdx(N, BOOT, X.key + '|' + M + (SUB ? '|sub' + N : ''));
     const est = (f) => { const m = f(null), bs = boots.map(ix => f(ix)); return { m: L.r4(m), lo: L.r4(q(bs, 0.025)), hi: L.r4(q(bs, 0.975)) }; };
     const r = est(ix => rateOf(ix)), rl = est(ix => lsqRate(ix)), rs = est(ix => statRate(ix)), kappa = est(ix => statRate(ix) / rateOf(ix)), aInH = est(ix => meanOf(dAt, ix) / meanOf(dH, ix));
     // the anchors' line: R² of the least-squares line through 0, and each anchor from the others
@@ -97,7 +100,7 @@ async function run(o) {
     const loo = anchors.map((a, j) => { const w = est(ix => meanOf(DA[j], ix) / rateOf(ix, j)), ws = est(ix => meanOf(DA[j], ix) / statRate(ix));
       return Object.assign({}, a, { gain: L.r4(dm[j]), worth: w, worthStat: ws, off: !(a.price >= w.lo && a.price <= w.hi), offStat: !(a.price >= ws.lo && a.price <= ws.hi) }); });
     const res = { tool: 'tools/skill_canon_2026_10_31.js ' + VERSION, generated: new Date().toISOString(), fingerprint: L.fingerprint(),
-      context: { name: X.name, level: X.level, copies: X.k, fights: M, pool: X.pool.length, fields: X.fields.length, seed: X.seed, bramble: X.bramble /* BAL12 (2026-11-02): --bramble H */ }, carriers, attackWeight: AW,
+      context: { name: X.name, level: X.level, copies: X.k, fights: M, subset: SUB ? N : undefined /* PRICE3b */, pool: X.pool.length, fields: X.fields.length, seed: X.seed, bramble: X.bramble /* BAL12 (2026-11-02): --bramble H */ }, carriers, attackWeight: AW,
       canonRate: r, lsqRate: rl, statRate: rs, kappa, attackInHealth: aInH, line: { r2: L.r4(sst ? 1 - ssr / sst : null) }, placebo: o.placebo !== false ? { effects: PLACEBO, gain: L.r4(meanOf(D0)), worthStat: est(ix => meanOf(D0, ix) / statRate(ix)) } : null, anchors: loo,
       outside: loo.filter(a => a.off).map(a => a.key) };
     // the ruler: the anchors sorted by their gain, their prices made non-decreasing in gain (pool-adjacent-violators), and a gain read off

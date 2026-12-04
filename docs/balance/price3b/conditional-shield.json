@@ -1,0 +1,46 @@
+{
+ "_about": "PRICE3b (2026-12-05): tools/price3b/conditional_2026_12_05.js shield",
+ "context": "shield",
+ "map": 26,
+ "side": "B",
+ "partner": "shield",
+ "fights": 1000,
+ "withPartner": 964,
+ "without": 36,
+ "items": {
+  "crack=2": {
+   "test": {
+    "crack": 2
+   },
+   "price": 0.6,
+   "all": {
+    "m": 0.9092,
+    "lo": 0.6434,
+    "hi": 1.1468
+   },
+   "withPartner": {
+    "m": 0.9108,
+    "lo": 0.6696,
+    "hi": 1.139
+   },
+   "without": null
+  },
+  "crack=4": {
+   "test": {
+    "crack": 4
+   },
+   "price": 1.2,
+   "all": {
+    "m": 1.0304,
+    "lo": 0.7531,
+    "hi": 1.2818
+   },
+   "withPartner": {
+    "m": 1.0323,
+    "lo": 0.7704,
+    "hi": 1.295
+   },
+   "without": null
+  }
+ }
+}

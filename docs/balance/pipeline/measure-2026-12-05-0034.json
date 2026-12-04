@@ -1,0 +1,71 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-04T16:34:59.282Z",
+ "finished": "2026-12-04T17:02:20.192Z",
+ "durationSec": 1640.9,
+ "args": [
+  "--map",
+  "26",
+  "--pool-file",
+  "docs/balance/price3b/pool-shield.json",
+  "--only-file",
+  "docs/balance/price3b/items-shield.json",
+  "--carriers",
+  "hollow-oath-keeper,riverwing-envoy,rivergate-recruit,antler-skirmisher",
+  "--ctx-tag",
+  "p3b-shield",
+  "--fights",
+  "1000"
+ ],
+ "head": "cb41e15f8",
+ "inputs": {
+  "context": "map26@p3b-shield",
+  "bramble": 15,
+  "fingerprint": "8f8379b98e9e",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "crack=2",
+   "crack=4"
+  ]
+ },
+ "counts": {
+  "items": 2,
+  "measured": 2,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "crack=2",
+   "field": "worth",
+   "old": "-",
+   "new": "0.9092 [0.6434, 1.1468] at 1000 fights, price on carriers 0.6"
+  },
+  {
+   "id": "crack=4",
+   "field": "worth",
+   "old": "-",
+   "new": "1.0304 [0.7531, 1.2818] at 1000 fights, price on carriers 1.2"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 2
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-05-0034.json"
+}
