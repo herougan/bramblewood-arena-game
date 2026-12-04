@@ -1,15 +1,22 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-02). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-04). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
 
-**NAV3-1. Navigation: one bar everywhere, and where the main tabs live** · Decide · UI · asked 2026-12-03
-- Today the top bar changes between pages: Home shows 5 buttons, Map adds a key (4) and a dashed profile ring, and sub-pages add a pill row (Arena / Forge / Trek). Other games: Clash Royale, Marvel Snap and Pokémon TCG Live use a fixed bottom tab bar (4-5 places, thumb-reach, swipe between) with a fixed top strip for resources and profile; Hearthstone uses a hub of big tiles plus a back button.
-  - a) Phone: fixed bottom tab bar (Home, Road, Cards, Arena, Forge) + one fixed top strip (energy, coins, profile, settings), identical on every page; sub-pages get a page title + back chevron in the same spot. Desktop: the same tabs as a left rail.
-  - b) Keep top-only nav, but one fixed layout on every page: back/home at left, page title, then energy, profile, settings at right; sub-pages as a sticky tab row under it.
-  - c) A home hub of big tiles (Hearthstone) with a back button on every page; no tab bar.
+**PRICE2-1. Re-price Flying, Evasive, Swift, Stealth and Plunder?** · Decide · Balance · asked 2026-12-04
+- Measured on the road's 15-Health brambles, 1,000 fights each: Flying x1.19 → x1.25, Evasive x1.18 → x1.23, Swift x1.23 → x1.31, Stealth 6.88 → 9.25, Plunder 1 → 4.31. CARDPOW3 called Stealth over-priced, but its test uses 100-Health HQs, where bramble damage barely counts. Keep Reach, Carrion, Armor, Nocturnal and Forestry. Applying puts 94 Maps 0-50 cards over budget: 85 get a small stat trim (27 only in their level table), 9 are held (8 of yours, Plains Zebra).
+  - a) Apply all five; Claude trims the 85 cards and lists yours.
+  - b) Only the three multipliers (82 cards over, 75 trimmed).
+  - c) Keep today's prices.
 - **Default:** a
+
+**BUDGETF1-1. Change the Wait / Lumber terms of the budget?** · Decide · Balance · asked 2026-12-04
+- CARDPOW3's heavy-card gap is mostly its yardstick: it expects power to rise with the whole budget, Wait / Lumber credit included. Measured fairly, Wait 1-3 gets 25-40% too much credit and Lumber 2+ about 40% too little; slow-and-costly cards come out about even. But that test uses 100-Health HQs and fewer copies of costly cards. The fit: perWait 3 → 1.5, perWait2 0.25 → 0.5, perLumber 2.5 → 2, perLumber2 0.2 → 0.8. Both changes: 228 cards over budget. Lumber alone: none over, 20 more under 85%.
+  - a) Change both and refit.
+  - b) Lumber terms only.
+  - c) No change yet: re-rate heavy cards on a road-like test (15-Health brambles, equal copies) first.
+- **Default:** c
 
 **MAPORDER1-6. Clear the 89 folded live map rows** · Apply · Maps · asked 2026-12-01
 - All live map edits (layout, fight links, picks) are now in the repo files; clearing them changes nothing a player sees, except Sunken Hollow 4-2 and 4-5: players would get the repo's re-tuned decks (11-02 to 11-19) instead of your 10-21 live decks. That part is a separate statement and can be skipped. Needs your "apply it".
@@ -60,6 +67,30 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
 
 ## Decided
 
+**ROAD54-1. Road fights the allowed levers can't fix** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
+- Two more rounds (Shield up to the rule, themed swaps, grown decks) moved 4-A-2 into band and 4-A-4 / 12-4 / 14-3 closer, but 16 of 151 Maps 0-20 fights stay 20+ off. Too hard: 10-1 30%, 11-7 23%, 14-6 29%, 4-A-4 33%, 17-6 42%, 14-1 47%. Too easy: 2-4 100%, 3-5 96%, 18-3 95%, 7-A-3 91%, 7-3 89%, 3-7 88%, 19-7 74%. On most, every legal swap moves the wrong way (the deck is already its list's weakest or strongest).
+  - a) Give the too-hard ones ROADFIX8-2 a's lower level; re-card the too-easy ones in your redesign pass.
+  - b) Let their lists take a weaker / stronger card (a list change).
+  - c) Accept them for now.
+- **Default:** a
+- **Outcome:** Your answer 2026-12-04: "Accept for now" → c) accept them; you re-card them in your redesign pass
+
+**ROAD53-1. Road fights still 20+ off after the per-fight levels went** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
+- With ROAD50-52's own Enemy levels gone (BAL2-1), two rounds of Shield (up to the rule), themed swaps and grown decks leave 17 of 151 Maps 0-20 fights 20+ points off. Too hard: 4-A-4 12%, 12-4 13%, 11-7 23%, 10-1 38%, 14-6 39%, 11-5 40%, 17-6 42%, 14-1 49%, 14-3 53%, 4-A-2 58%. Too easy: 2-4 96%, 18-3 95%, 3-5 94%, 7-3 92%, 3-7 87%, 7-A-3 84%, 19-7 79%.
+  - a) A third round and re-cards from each fight's list (same levers).
+  - b) Give the too-hard ones ROADFIX8-2 a's lower level (listed in tests/bal3).
+  - c) Accept them for now; re-card them in your redesign pass.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "decide by yourself"; your BAL2-1: the schedule, not hand balancing) → a) a third round and re-cards from each fight's list, same levers (ROAD54)
+
+**ROAD52-1. Road fights the ROAD51-1 a levers still miss** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
+- ROAD52 tried every allowed lever at 100 games. Thistlewood 1-1 to 1-4 stay at 98-100% (target 80-90) at bramble Health 14-30, with your bramble held at 7, and at Enemy level 1-4: Map 1's reference deck outclasses its lists. The King's Den 11-7 stays at 24-35% (target 60): even at Level 0, Shield 0 and no leader it is 50%; its 12 lumber cards (pika, beaver, badger) carry it, and no list swap helped.
+  - a) Accept them for now (Thistlewood a warm-up, King's Den a spike) and re-card them in the redesign pass.
+  - b) Let the next road pass re-card them from outside their lists (Map 1 from Clovermead's commons, 11-7 with weaker foxes).
+  - c) You redesign them by hand.
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "decide by yourself") → a) accept them for now (Thistlewood a warm-up, King's Den a spike); re-card them in your redesign pass
+
 **ROAD51-1. Road fights the allowed levers cannot reach** · Decide · Balance · asked 2026-12-03 · decided 2026-12-03
 - After 3 rounds at 100 games (Enemy level, Shield up to 2x the rule, swaps in the fight's list), these stay off: Thistlewood 1-1 to 1-4 at 96-100% (target 80-90: Map 1 enemies stay Level 0, Shield rule 1, Health lowered earlier); Clovermead 2-3, 2-4 at 86-89% (60-70: 10-card decks run dry by round 7); Root Gate 12-3 at 33% (60: K14 and 6 different cards leave no legal swap); The Goliath's Shadow 36-4 at 0% (22: every game ends in a stall draw).
   - a) Next road pass may raise those brambles' Health toward the rule, grow Clovermead's decks to 15 and give Root Gate one K14 exception; the Goliath's Shadow stall goes to an engine check.
@@ -103,6 +134,29 @@ _Generated from `decisions.json` (2026-12-02). The hub has a searchable, filtera
   - b) Later
 - **Default:** a
 - **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Build it next: Pack 4 pays on Maps 21-31, Pack 5 on 32-40 (PACKS3b)
+
+**TUT1204-1. Tutorial: the leader Wait lesson never fires** · Decide · Onboarding · asked 2026-12-04 · decided 2026-12-04
+- The tutorial's Wait steps (g-leader-wait, g-wait-tick) need a leader with Wait, but the tutorial leader, Wandering Traveller, has Wait 0, so the lesson is dead.
+  - a) Give Wandering Traveller Wait 1 so the lesson plays
+  - b) Remove the two dead steps
+  - c) Teach Wait on a hand card instead
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) Wandering Traveller gets Wait 1 so the lesson plays (TUT1205)
+
+**TUT1204-2. Tutorial: Part 2 ends without the player summoning a leader** · Decide · Onboarding · asked 2026-12-04 · decided 2026-12-04
+- A new player can finish Part 2 without ever bringing out their leader, the game's signature move.
+  - a) Add a step: summon your leader before the fight can end
+  - b) Leave it optional
+- **Default:** a
+- **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → a) a 'summon your leader' step in Part 2 (TUT1205)
+
+**NAV3-1. Navigation: one bar everywhere, and where the main tabs live** · Decide · UI · asked 2026-12-03 · decided 2026-12-04
+- Today the top bar changes between pages: Home shows 5 buttons, Map adds a key (4) and a dashed profile ring, and sub-pages add a pill row (Arena / Forge / Trek). Other games: Clash Royale, Marvel Snap and Pokémon TCG Live use a fixed bottom tab bar (4-5 places, thumb-reach, swipe between) with a fixed top strip for resources and profile; Hearthstone uses a hub of big tiles plus a back button.
+  - a) Phone: fixed bottom tab bar (Home, Road, Cards, Arena, Forge) + one fixed top strip (energy, coins, profile, settings), identical on every page; sub-pages get a page title + back chevron in the same spot. Desktop: the same tabs as a left rail.
+  - b) Keep top-only nav, but one fixed layout on every page: back/home at left, page title, then energy, profile, settings at right; sub-pages as a sticky tab row under it.
+  - c) A home hub of big tiles (Hearthstone) with a back button on every page; no tab bar.
+- **Default:** a
+- **Outcome:** Your answer 2026-12-04: "all 3. Let me see the results too." → build a, b and c in the game, switchable, so you can try each (NAV3)
 
 **BUFF1-1. 51 of your cards are weak (under 85% of their budget)** · Decide · Balance · asked 2026-12-03 · decided 2026-12-03
 - BUFF1 lifted 287 other Maps 0-50 cards to 86%+ of N in their shape (26 part way). Your cards were not touched: 51 sit under 85% at Level 1, 3 or 10 (Bee Knight, Soldier Ant, Worker Ant, Owl Sentinel, Golden Eagle Diver, Krill Swarm, Old Sturgeon ...). 13 of yours also hold numbers outside the new ranges: Krill Swarm Tide 10, Golden Eagle Diver Daunt 9, Old Sturgeon Armor 6, the three dragons, Pierce 1-2 on six.
