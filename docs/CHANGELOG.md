@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package UI1205 (small cards without names, tight pips; smaller good bees)
+- Small cards outside a match (first-clear reward, enemy squad, deck and pack strips): no name scroll at any width; the same symbol overlaps by more than half, the cost / wait pills hug their pips, context pips overlap. Full cards and match cards unchanged (CSS after the Compact rule in `arena_template.html`).
+- Bees on Maps 0-2: the little emoji bees that wandered the Tutorial and Map 0 are gone (meadow mover n 0); the Clovermead ambience bees (the good, crisp ones) are drawn at half size (.026-.032 of the map height, was .05-.06); the map-cleared critters no longer open with an emoji bee.
+- Test: `tests/ui1205-2026-12-05.js`.
 ## 2026-12-05 Package TESTFIX29 (the 15 new CI failures after SKDIST3 / PERF1205)
 - Player-visible: the Map cards window no longer shows "add it" tiles for skills SKDIST3 moved away (Map 0 Foraging, Map 21 Momentum / Offspring / Rend, Maps 25-26 Anchor / Bulwark, Map 36 Delivery): those entries left `MAP_FOCUS_SKILLS`, whose SKDIST3 note (a `/* */` inside the table) also hid the table from four tests. The Low rain sheet now animates one `transform` with `will-change:transform`, so it gets its own compositor layer on older Chromium too (CI's 141 repainted it 135 times in 2 s); same look.
 - Data: unit-themes, animal-tags (Royal Flush Sea Slug reads as a sea slug, not a snail: `tools/animal_tags.py` name word), map swap suggestions regenerated; the 3 new sea cards power-rated (`card_balance.js` now keeps the report's scope counts in step when it folds cards in); card-matrix golden updated once (every diff is SKDIST3's card data).

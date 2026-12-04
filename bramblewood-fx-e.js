@@ -164,7 +164,7 @@ const AMB = {
   clover: {label:'Clover meadow: bees and drifting petals', pools:[{x:.8, y:.06, r:.8, c:[255,238,180], a:.2, pulse:[.2, .04]}],
     shafts:{n:3, c:[255,246,210], a:.15},
     parts:[{kind:'petal', n:20, c:[[255,214,232],[255,255,255],[255,190,214],[250,240,170]], s:[.013,.02], vx:[.012,.04], vy:[.006,.02], wob:.03},
-      {kind:'emoji', n:3, t:'🐝', s:[.05,.06], speed:.07},
+      {kind:'emoji', n:3, t:'🐝', s:[.026,.032], speed:.07}, // 2026-12-05 (package UI1205, owner 00:52): the good bees, about half the size (was .05-.06 of the map's height)
       {kind:'glow', n:8, c:[255,236,140], s:[.006,.01], vx:[-.01,.01], vy:[-.01,0], wob:.01, a:.6}]},
   cloverB: {label:'Clover leaves and golden pollen', pools:[{x:.3, y:.0, r:.9, c:[255,236,170], a:.18, pulse:[.15, .05]}],
     parts:[{kind:'leaf', n:12, c:[[90,170,70],[120,190,80],[70,150,60]], s:[.018,.026], vx:[.015,.035], vy:[.008,.02], wob:.03, clover:true},
@@ -968,7 +968,7 @@ M.mapCleared = function(canvas, opts){
   const glow = overlayAt(lay, 'fxe-glow'), ban = layer('fxe-at fxe-banner', `<div class="fb-rib">${opts.title || 'Map cleared!'}</div>${opts.name ? `<div class="fb-sub">${opts.name}</div>` : ''}`);
   ban.style.left = cx + 'px'; ban.style.top = top + 'px'; g.set(ban, {xPercent:-50, yPercent:-50});
   const rib = ban.querySelector('.fb-rib'), sub = ban.querySelector('.fb-sub');
-  const crit = opts.critters || ['🐝','🦋','🐞','🐿️','🦔','🐦'], walkers = [];
+  const crit = opts.critters || ['🦋','🐞','🐿️','🦔','🐦'], walkers = [];
   crit.slice(0, 6).forEach((e, i)=>{ const side = i % 2 ? 1 : -1, b = bit(cx + side*(rr.width/2 + 20), rr.top + rr.height*(.55 + (i % 3)*.12), e, 'fxe-crit', 22); walkers.push({b, side, i}); });
   sound('leaderFanfare');
   return new Promise(res=>{
