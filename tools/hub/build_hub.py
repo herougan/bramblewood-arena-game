@@ -450,6 +450,7 @@ LINKS = [('🔎', 'review', 'Review', 'Maps 0-40 for the morning review: every c
   ('🎚️', 'budget', 'Budget & stats', 'Edit the budget constants, card Attack / Health and the special monsters; see what flips'),  # 2026-10-19 (package HB)
   ('🧮', 'costs', 'Skill costs', 'Edit what skills, triggers and actions cost; see who goes over budget'),
   ('💰', 'ucosts', 'Upgrade & Forge costs', 'Edit what levelling, limit breaks, the Forge tiers, duplicates, prestige, disenchanting and gem sockets cost'),  # 2026-10-23 (package HUB2); + gem sockets (2026-10-24, package H1)
+  ('🏞️', 'battlefields', 'Battlefields', 'Every battlefield picture (battle floors, flat grounds, scenes, backings, frames), where the game uses it, and your picks for the general background and the battlefield to up-res'),  # 2026-12-05 (package HUBBF1)
   ('🗂', 'units', 'Units by theme', 'Every creature by biome, family and faction; pick units per map for the post-balance step'),
   ('📚', 'progress', 'Progression plan', 'Your definitions (base, skirmish base, Packs 1-3, faction pool ...), targets vs today, cards by advancement, mistakes, balancing suggestions'),  # 2026-10-23 (package HUB3)
   ('🧬', 'deckopt', 'Deck optimizer', 'The strongest deck per map, the difficulty ladder and how far each fight deck sits below it (tools/opt/deckopt.js)'),  # 2026-10-24 (owner 23:48)
@@ -643,6 +644,11 @@ CT_INLINE = (f'const CT_DATA = {_js(_ct)};\nconst CT_PACKS = {_js(H5.packs(ROOT,
 CT_CSS = _hubdir('cardtable_tab.css') + _hubdir('deckopt_summary.css') + _hubdir('mapcards_tab.css') + _hubdir('bench_tab.css')  # TOOLS1 (2026-10-28): the 🧪 Workbench
 # 2026-10-28 (package HUB9, owner 10-28 16:43): the 🗺️ Map cards tab; tools/hub/mapcards_data.py reads the map pools, cards, obtain maps, the game's rarity caps (mapcards_caps.js) and the CONTENT4 plan
 import mapcards_data as MCD
+# 2026-12-05 (package HUBBF1): the 🏞️ Battlefields tab: every battlefield picture (art/battlefields, grounds, scenes, backings, boardframes) as five lossless sprite sheets
+# (.hub/bf-<group>.webp) and the owner's picks in the db (collection battlefieldPicks; tools/hub/pull_battlefield_picks.md). No game code involved.
+import battlefields_data as BFD
+BF_INLINE = f'const BF_DATA = {_js(BFD.build(ROOT, OUT, HC["maps"]))};\n' + _hubdir('battlefields_tab.js')
+BF_CSS = _hubdir('battlefields_tab.css')
 MC_INLINE = f'const MC_DATA = {_js(MCD.mapcards(ROOT, CANON))};\n' + _hubdir('mapcards_tab.js')
 # 2026-12-01 (package REVIEW1, owner 00:21: "prepare the master hub, game's card list and skirmish list for my review tomorrow morning"): the 🔎 Review tab,
 # read from the design proposals on every build (tools/hub/review_data.py); a missing proposal reads "pending"
@@ -760,7 +766,7 @@ details.card .doc h1{{font-size:22px;}} details.card .doc h2{{font-size:18px;}}
 .dk-t{{border-collapse:collapse; font-size:13px; margin:6px 0 10px; width:100%;}} .dk-t th, .dk-t td{{text-align:left; padding:3px 8px; border-top:1px solid var(--line, rgba(127,127,127,.2));}} .dk-t th{{font-weight:800;}}
 .dk-t s{{opacity:.6;}} .dk-two{{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;}} .dk-two > div{{min-width:0; overflow-x:auto;}}
 .dk-order li{{margin:6px 0;}} #p-decks details{{margin:4px 0;}} #p-decks summary{{cursor:pointer; padding:4px 0;}} .dk-map > details{{margin-left:16px;}}
-</style><style>{HUB_CSS}</style><style>{UT_CSS}</style><style>{HB_CSS}</style><style>{CH_CSS}</style><style>{CT_CSS}</style><style>{CV_CSS}</style><style>{PP_CSS}</style><style>{LIB_CSS}</style><style>{RV_CSS}</style></head><body>
+</style><style>{HUB_CSS}</style><style>{UT_CSS}</style><style>{HB_CSS}</style><style>{CH_CSS}</style><style>{CT_CSS}</style><style>{CV_CSS}</style><style>{PP_CSS}</style><style>{LIB_CSS}</style><style>{BF_CSS}</style><style>{RV_CSS}</style></head><body>
 <header><h1>🌿 Bramblewood</h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, changes, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
@@ -784,12 +790,13 @@ details.card .doc h1{{font-size:22px;}} details.card .doc h2{{font-size:18px;}}
 <button role="tab" id="t-feelings" aria-controls="p-feelings" data-tab="feelings">💭 Feelings</button>
 <button role="tab" id="t-design" aria-controls="p-design" data-tab="design">📐 Design</button>
 </div>
-<button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="moreTabs">⋯ More (19)</button>
+<button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="moreTabs">⋯ More (20)</button>
 <div class="more-tabs" id="moreTabs">
 <button role="tab" id="t-changelog" aria-controls="p-changelog" data-tab="changelog">🗒️ Changelog</button>
 <button role="tab" id="t-budget" aria-controls="p-budget" data-tab="budget">🎚️ Budget &amp; stats</button>
 <button role="tab" id="t-costs" aria-controls="p-costs" data-tab="costs">🧮 Skill costs</button>
 <button role="tab" id="t-ucosts" aria-controls="p-ucosts" data-tab="ucosts">💰 Upgrade costs</button>
+<button role="tab" id="t-battlefields" aria-controls="p-battlefields" data-tab="battlefields">🏞️ Battlefields</button>
 <button role="tab" id="t-units" aria-controls="p-units" data-tab="units">🗂 Units by theme</button>
 <button role="tab" id="t-progress" aria-controls="p-progress" data-tab="progress">📚 Progression plan</button>
 <button role="tab" id="t-deckopt" aria-controls="p-deckopt" data-tab="deckopt">🧬 Deck optimizer</button>
@@ -834,6 +841,7 @@ details.card .doc h1{{font-size:22px;}} details.card .doc h2{{font-size:18px;}}
 <section class="panel" id="p-budget" role="tabpanel" aria-labelledby="t-budget" hidden><div class="bal hb" id="hbHost"><p class="dec-empty">Loading the budget…</p></div></section>
 <section class="panel" id="p-costs" role="tabpanel" aria-labelledby="t-costs" hidden><div class="bal sc" id="scHost"><p class="dec-empty">Loading the cost table…</p></div></section>
 <section class="panel" id="p-ucosts" role="tabpanel" aria-labelledby="t-ucosts" hidden><div class="bal sc" id="ucHost"><p class="dec-empty">Loading the upgrade costs…</p></div></section>
+<section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="t-battlefields" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
 <section class="panel" id="p-units" role="tabpanel" aria-labelledby="t-units" hidden><p class="hb-xlink pp-xlink"><b>📚 Progression plan:</b> your definitions (base, skirmish base, Packs 1-3, the faction pool ...), targets vs today and the cards by advancement are in <a href="#progress" data-tab="progress">their own tab</a>.</p><div class="bal ut" id="utHost"><p class="dec-empty">{'Loading the units…' if _ut else 'Run node tools/unit_themes.js, then rebuild the hub.'}</p></div></section>
 <section class="panel" id="p-progress" role="tabpanel" aria-labelledby="t-progress" hidden><div class="bal pp" id="ppHost"><p class="dec-empty">{'Loading the plan…' if _pp else 'Run node tools/progression_plan_2026_10_23.js, then rebuild the hub.'}</p></div></section>
 <section class="panel" id="p-deckopt" role="tabpanel" aria-labelledby="t-deckopt" hidden>{lazy(deckopt_html)}</section>
@@ -970,6 +978,7 @@ let SEARCH = null;  // 2026-11-07 (HUB4): search-index.json, fetched when the se
 {LIB_JS}
 {SC_INLINE}
 {UT_INLINE}
+{BF_INLINE}
 {PP_INLINE}
 {RS_INLINE}
 {UC_INLINE}

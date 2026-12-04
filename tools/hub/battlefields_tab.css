@@ -1,0 +1,30 @@
+/* battlefields_tab.css — the 🏞️ Battlefields tab (tools/hub/battlefields_tab.js). 2026-12-05 (package HUBBF1). Colours from tokens only, light and dark. */
+.bf .dec-head p{max-width:78ch;}
+.bf-status{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:10px 0; padding:8px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface); font-size:13.5px;}
+.bf-status.is-off{border-color:var(--ut-todo,#a1461f);}
+.bf-chosen{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; font-size:13px;}
+.bf-chosen b{align-self:center;}
+.bf-chip{display:inline-flex; align-items:center; gap:5px; padding:3px 4px 3px 10px; border-radius:999px; border:1px solid var(--accent); background:var(--surface); font:700 12px Nunito,system-ui,sans-serif;}
+.bf-chip button{border:0; background:none; color:var(--ink-muted); cursor:pointer; font-size:14px; padding:0 6px;}
+.bf-gh{font:800 18px 'Baloo 2',system-ui,sans-serif; margin:22px 0 4px; padding-top:8px; border-top:1px solid var(--line);}
+.bf-gh small{font:700 13px Nunito,system-ui,sans-serif; color:var(--ink-muted); margin-left:6px;}
+.bf-rh{font:800 14px Nunito,system-ui,sans-serif; margin:12px 0 4px; color:var(--ink-muted);}
+.bf-grid{display:flex; flex-wrap:wrap; gap:10px;}
+.bf-card{width:152px; display:flex; flex-direction:column; gap:4px; padding:6px; border-radius:12px; border:1px solid var(--line); background:var(--surface); font-size:11.5px; line-height:1.3;}
+.bf-card.is-gen{border-color:var(--ut-live,#2f7d43); box-shadow:inset 0 0 0 1px var(--ut-live,#2f7d43);}
+.bf-card.is-bf{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent);}
+.bf-card.is-gen.is-bf{border-style:dashed;}
+.bf-img{display:block; padding:0; border:0; border-radius:8px; background-repeat:no-repeat; background-color:#00000022; image-rendering:pixelated; cursor:zoom-in; max-width:100%;}
+.bf-img:focus-visible, .bf-pk:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.bf-cap{font-weight:800; font-size:12px;}
+.bf-file{color:var(--ink-muted); overflow-wrap:anywhere;} .bf-file code{font-size:10.5px;}
+.bf-use{color:var(--ink-muted);}
+.bf-use.no{color:var(--ut-todo,#a1461f);}
+.bf-pks{display:flex; flex-direction:column; gap:4px; margin-top:2px;}
+.bf-pk{font:700 11.5px Nunito,system-ui,sans-serif; padding:5px 6px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; text-align:center;}
+.bf-pk[aria-pressed="true"]{background:var(--ut-pick-bg,#e5f1e3); border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent);}
+.bf-lb{position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.82); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; overflow:auto;}
+.bf-lb[hidden]{display:none;}
+.bf-lb .bf-img{cursor:default; border-radius:0;}
+.bf-lbt{color:#fff; font:700 14px Nunito,system-ui,sans-serif; text-align:center; max-width:80ch;}
+.bf-lb .btn{flex:0 0 auto;}

@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package HUBBF1 (hub: the Battlefields tab)
+- Hub only, no game change. A new 🏞️ Battlefields tab (More menu) shows every battlefield picture: battle floors by map (shot 1 / shot 2), flat grounds, scenes, backings and board frames, each tappable to full size (pixel-crisp) with file name, pixel size and where the game uses it now. Two buttons per picture mark it as the general battle background or the battlefield to up-res; picks save to the hub's db (`battlefieldPicks`, `tools/hub/pull_battlefield_picks.md`). Pictures ship as five sprite sheets (`.hub/bf-*.webp`).
 ## 2026-12-05 Package CSSFIX1 (skill overlays back on screen)
 - Since the 12-03 release, the Effects Low / no-shader rain rule left nine gradients unclosed, and the browser dropped the rest of that stylesheet (about 57 KB), so skill overlays (arrows, rings, loot arcs) drew off-screen along with the other rules after it. The gradients are closed again; test tests/cssfix1-2026-12-05.js checks the brackets of every style block and that the overlays sit on screen.
 ## 2026-12-05 Package FX1206 (looks for the Maps 21-35 skills)
