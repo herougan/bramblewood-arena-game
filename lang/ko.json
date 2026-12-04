@@ -5239,5 +5239,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att}이(가) {name}을(를) 준비시켰어요: 대기 -{n}.",
  "On this board it takes 1 slot.": "이 판에서는 칸 1개만 차지해요.",
  "Rain can roll in during a battle, and stop again.": "전투 중에 비가 내리다가 다시 그치기도 해요.",
- "Drag your leader onto the field.": "리더를 필드로 끌어다 놓으세요."
+ "Drag your leader onto the field.": "리더를 필드로 끌어다 놓으세요.",
+ "Road": "로드",
+ "Bottom tabs": "하단 탭",
+ "Top bar": "상단 바",
+ "Home tiles": "홈 타일",
+ "Tap again to quit": "한 번 더 눌러 나가기",
+ "Layout": "레이아웃"
 }

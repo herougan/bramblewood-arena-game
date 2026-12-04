@@ -5237,5 +5237,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att}让{name}做好准备：等待-{n}。",
  "On this board it takes 1 slot.": "在此棋盘上只占1个格子。",
  "Rain can roll in during a battle, and stop again.": "战斗中可能突然下雨，也可能再次停下。",
- "Drag your leader onto the field.": "把你的领袖拖到场上。"
+ "Drag your leader onto the field.": "把你的领袖拖到场上。",
+ "Road": "征途",
+ "Bottom tabs": "底部标签",
+ "Top bar": "顶部栏",
+ "Home tiles": "主页方块",
+ "Tap again to quit": "再点一次退出",
+ "Layout": "布局"
 }

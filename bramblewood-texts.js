@@ -4113,7 +4113,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.coin1-coin": "Coin: this side strikes first this round, and its skills go first on a tie.",
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
   "ui.sk-huge-one": "On this board it takes 1 slot.",
-  "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field."
+  "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
+  "ui.nav3-road": "Road",
+  "ui.nav3-cards": "Cards",
+  "ui.nav3-layout-a": "Bottom tabs",
+  "ui.nav3-layout-b": "Top bar",
+  "ui.nav3-layout-c": "Home tiles",
+  "ui.nav3-quit-again": "Tap again to quit"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

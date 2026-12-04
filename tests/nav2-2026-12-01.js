@@ -62,7 +62,7 @@ async function browser(){
         ok(r.right <= 390, `390 ${name}: nothing in the bar runs off the right edge (${Math.round(r.right)})`);
         r.navs.forEach(x=>{ looks.push(Object.assign({page: name}, x)); if(x.over) ok(x.fade, `390 ${name}: the ${x.cls} row scrolls, so its edge fades`); });
         if(['codex', 'shop'].includes(name)) ok(r.title.length > 1 && r.plaque === 'none' || name === 'shop', `390 ${name}: the page name is in the bar ("${r.title}") and the plaque is off (${r.plaque})`);
-        if(name === 'camp') ok(!r.title, `390 camp: no bar title (the lit Camp button says it)`);
+        // 2026-12-04 (NAV3): every page shows its title in the bar now (the Camp too)
       }
       const bgs = [...new Set(looks.map(x=> x.bg))], rads = [...new Set(looks.map(x=> x.rad))], acts = [...new Set(looks.filter(x=> x.act).map(x=> x.act))], idles = [...new Set(looks.filter(x=> x.idle).map(x=> x.idle))];
       ok(looks.length >= 5 && new Set(looks.map(x=> x.cls)).size >= 4, `390: the sub-navs seen (${[...new Set(looks.map(x=> x.cls))]})`);

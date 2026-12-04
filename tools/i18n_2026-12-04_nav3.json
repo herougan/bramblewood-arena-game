@@ -1,0 +1,9 @@
+{"tx": {
+ "ui.nav3-road": {"en":"Road","fr":"Route","de":"Weg","es":"Camino","it":"Strada","pt":"Estrada","tl":"Daan","ta":"பாதை","id":"Jalan","zh-Hans":"征途","zh-Hant":"征途","ja":"ロード","ko":"로드"},
+ "ui.nav3-cards": {"en":"Cards","fr":"Cartes","de":"Karten","es":"Cartas","it":"Carte","pt":"Cartas","tl":"Mga Card","ta":"அட்டைகள்","id":"Kartu","zh-Hans":"卡牌","zh-Hant":"卡牌","ja":"カード","ko":"카드"},
+ "ui.nav3-layout-a": {"en":"Bottom tabs","fr":"Onglets en bas","de":"Tabs unten","es":"Pestañas abajo","it":"Schede in basso","pt":"Abas embaixo","tl":"Tab sa ibaba","ta":"கீழ் தாவல்கள்","id":"Tab bawah","zh-Hans":"底部标签","zh-Hant":"底部標籤","ja":"下タブ","ko":"하단 탭"},
+ "ui.nav3-layout-b": {"en":"Top bar","fr":"Barre du haut","de":"Obere Leiste","es":"Barra superior","it":"Barra in alto","pt":"Barra superior","tl":"Itaas na bar","ta":"மேல் பட்டை","id":"Bilah atas","zh-Hans":"顶部栏","zh-Hant":"頂部列","ja":"上バー","ko":"상단 바"},
+ "ui.nav3-layout-c": {"en":"Home tiles","fr":"Tuiles d'accueil","de":"Start-Kacheln","es":"Mosaicos de inicio","it":"Riquadri home","pt":"Blocos iniciais","tl":"Mga tile sa Home","ta":"முகப்பு ஓடுகள்","id":"Ubin Beranda","zh-Hans":"主页方块","zh-Hant":"主頁方塊","ja":"ホームタイル","ko":"홈 타일"},
+ "ui.nav3-quit-again": {"en":"Tap again to quit","fr":"Touchez encore pour quitter","de":"Nochmal tippen zum Beenden","es":"Toca otra vez para salir","it":"Tocca ancora per uscire","pt":"Toque de novo para sair","tl":"I-tap ulit para lumabas","ta":"வெளியேற மீண்டும் தட்டவும்","id":"Ketuk lagi untuk keluar","zh-Hans":"再点一次退出","zh-Hant":"再點一次退出","ja":"もう一度タップで終了","ko":"한 번 더 눌러 나가기"}
+},
+"pack": {"Layout": {"fr":"Disposition","de":"Layout","es":"Diseño","it":"Layout","pt":"Layout","tl":"Layout","ta":"தளவமைப்பு","id":"Tata letak","zh-Hans":"布局","zh-Hant":"版面","ja":"レイアウト","ko":"레이아웃"}}}

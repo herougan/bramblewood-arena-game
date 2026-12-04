@@ -64,7 +64,7 @@ async function browser(){
         await pg.evaluate(`switchTab('${tab}'); 1`); await pg.waitForTimeout(500);
         const r = await pg.evaluate(`(()=>{ const vis = e=>{ if(!e) return false; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
           const bars = [...document.querySelectorAll('.topbar')].filter(vis), bar = bars[0];
-          const core = ['homeNavBtn', 'ui14MapNavBtn', 'settingsBtn', 'energyPill', 'accountChip'].map(id=>{ const e = document.getElementById(id); const r = e && e.getBoundingClientRect(); return {id, vis: vis(e), inBar: !!(bar && e && bar.contains(e)), l: r ? r.left : -1, t: r ? r.top : -1, w: r ? r.width : 0, h: r ? r.height : 0}; });
+          const core = ['homeNavBtn', 'ui14MapNavBtn', 'energyPill', 'accountChip', 'settingsBtn'].map /* 2026-12-04 (NAV3): energy, profile, settings at the right */(id=>{ const e = document.getElementById(id); const r = e && e.getBoundingClientRect(); return {id, vis: vis(e), inBar: !!(bar && e && bar.contains(e)), l: r ? r.left : -1, t: r ? r.top : -1, w: r ? r.width : 0, h: r ? r.height : 0}; });
           const backs = [...document.querySelectorAll('.pb-back, .page-back-btn, .shop-back, .deck-back-btn, #statsBackBtn')].filter(vis);
           const homes = [...document.querySelectorAll('button')].filter(e=> vis(e) && /(^|\\s)Home$/i.test((e.getAttribute('aria-label') || '').trim()));
           const textBack = [...document.querySelectorAll('button')].filter(e=> vis(e) && /^(←|‹)\\s/.test((e.textContent || '').trim()));
@@ -73,7 +73,7 @@ async function browser(){
         ok(r.tab === tab && r.bars === 1, `${t}: one top bar (${r.bars})`);
         ok(r.core.every(c=> c.vis && c.inBar), `${t}: the fixed core is in the bar (${r.core.filter(c=> !c.vis || !c.inBar).map(c=> c.id)})`);
         // the core keeps its order (Home, Map, Settings, Energy, Account), left to right; on a phone a wrapped slot row sits under it
-        const ls = r.core.map(c=> c.l); ok(ls.every((l, i)=> i === 0 || l > ls[i - 1]), `${t}: the core runs Home, Map, Settings, Energy, Account (${ls.map(Math.round)})`);
+        const ls = r.core.map(c=> c.l); ok(ls.every((l, i)=> i === 0 || l > ls[i - 1]), `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)})`);
         ok(r.core.every(c=> c.h >= 30), `${t}: every core control is at least 30 px tall (${r.core.map(c=> Math.round(c.h))})`);
         ok(r.homes === 1, `${t}: one Home (${r.homes})`);
         ok(r.backs.length === (['home', 'play', 'trail'].includes(tab) ? r.backs.length : 1) && r.backs.length <= 1 && r.textBack === 0, `${t}: at most one back, an icon, no text back (${r.backs}, text ${r.textBack})`);

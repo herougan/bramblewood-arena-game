@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-04 Package NAV3 (the UIUX revamp's frame, three layouts)
+- Settings > Layout: A bottom tabs (44 px strip with energy, coins, avatar menu; Home / Road / Cards / Arena / Forge tabs, a 92 px rail on iPad and 224 px on PC; fights get a bottom bar: speed, log, ⋯, Pass), B top bar (default, today's bar in one fixed order, Codex tab row sticky), C home tiles (Forge and Trek tiles on Home, one back button in the same corner, same fight bar with big buttons). No pause button: the game has none. tests/nav3-2026-12-04.js; shots in docs/screens/nav3/.
 ## 2026-12-05 Package TUT1205 (tutorial leader)
 - The Wandering Traveller has Wait 2, so Part 2's leader Wait lesson plays; Part 2 now asks you to drag your leader onto the field (it waits until you can pay for them, and Pass stays shut until you do), replacing the old leader-slot tip there (12 packs).
 ## 2026-12-04 Package ROAD54 (third road round)

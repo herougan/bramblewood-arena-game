@@ -5237,5 +5237,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att}が{name}を準備：待機-{n}。",
  "On this board it takes 1 slot.": "この盤面では1枠だけ占める。",
  "Rain can roll in during a battle, and stop again.": "バトル中に雨が降り出すことも、また止むこともあります。",
- "Drag your leader onto the field.": "リーダーをフィールドにドラッグしましょう。"
+ "Drag your leader onto the field.": "リーダーをフィールドにドラッグしましょう。",
+ "Road": "ロード",
+ "Bottom tabs": "下タブ",
+ "Top bar": "上バー",
+ "Home tiles": "ホームタイル",
+ "Tap again to quit": "もう一度タップで終了",
+ "Layout": "レイアウト"
 }
