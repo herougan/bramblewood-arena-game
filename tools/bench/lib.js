@@ -96,7 +96,7 @@ function restFor(gm, X, i, card) {
 const restHas = (gm, X, i, card) => !!(card && fightOf(gm, X, i).R[card]);
 
 // ---------------------------------------------------------------- variants
-// v: {base: card id (null = the Blank), rm: [effect keys], rmTrig: 'on>do', add: {key: value}, addTrig: [trigger entries], dA, dH}
+// v: {base: card id (null = the Blank), rm: [effect keys], rmTrig: 'on>do', add: {key: value}, addTrig: [trigger entries], dA, dH, dW, dC (Wait, Lumber; CARDPOW4)}
 function vKey(v) {
   if (!v || !v.base) return '~blank';
   let s = v.base;
@@ -106,6 +106,8 @@ function vKey(v) {
   if (v.addTrig && v.addTrig.length) s += '|+T:' + JSON.stringify(v.addTrig);
   if (v.dA) s += '|a' + (v.dA > 0 ? '+' : '') + v.dA;
   if (v.dH) s += '|h' + (v.dH > 0 ? '+' : '') + v.dH;
+  if (v.dW) s += '|w' + (v.dW > 0 ? '+' : '') + v.dW; // 2026-12-04 (CARDPOW4): Wait and Lumber steps, for the paired drawback test
+  if (v.dC) s += '|c' + (v.dC > 0 ? '+' : '') + v.dC;
   return s;
 }
 const isPlain = v => v && v.base && vKey(v) === v.base;
@@ -127,6 +129,7 @@ function printedDef(gm, v) {
   if (!v || !v.base) return { id: BLANK, name: 'Blank', cost: 0, wait: 0, attack: 0, health: 1, rarity: 'common', effects: {} };
   const b = gm.D[v.base], o = Object.assign({}, b, { effects: variantEffects(gm, b.effects, v) });
   if (v.dA && o.attack != null) o.attack += v.dA; if (v.dH && o.health != null) o.health += v.dH;
+  if (v.dW) o.wait = Math.max(0, (o.wait || 0) + v.dW); if (v.dC) o.cost = Math.max(0, (o.cost || 0) + v.dC); // CARDPOW4 (2026-12-04)
   return o;
 }
 // the slot's copies as the engine sees them ({defId: k}); a plain card goes through deckopt.mineFor (the game's levelled "<id>@p<L>" copy),
@@ -136,7 +139,9 @@ function slotMine(gm, defs, v, level, k) {
   const plain = O.mineFor(gm, defs, { [v.base]: k }, level); if (isPlain(v)) return plain;
   const lid = Object.keys(plain)[0], key = vKey(v), id = v.base + '~b' + fnv(key).toString(36);
   if (!defs[id]) { const L = defs[lid], o = Object.assign({}, L, { id, benchVariant: key, effects: variantEffects(gm, L.effects, v) });
-    if (v.dA && o.attack != null) o.attack += v.dA; if (v.dH && o.health != null) o.health += v.dH; delete o.derivedFrom; defs[id] = o; }
+    if (v.dA && o.attack != null) o.attack += v.dA; if (v.dH && o.health != null) o.health += v.dH;
+    if (v.dW) o.wait = Math.max(0, (o.wait || 0) + v.dW); if (v.dC) o.cost = Math.max(0, (o.cost || 0) + v.dC); // CARDPOW4 (2026-12-04): after levelling, stats kept
+    delete o.derivedFrom; defs[id] = o; }
   return { [id]: k };
 }
 

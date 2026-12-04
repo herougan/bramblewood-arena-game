@@ -1,0 +1,41 @@
+{
+ "_about": "CARDPOW4 (2026-12-04): tools/cardpow4/lumber_2026_12_04.js",
+ "benchGlobal": {
+  "rests": {
+   "decks": 200,
+   "makersPer20": 1.11,
+   "meanLumberCost": 0.85
+  },
+  "opponents": {
+   "decks": 200,
+   "makersPer20": 1.01,
+   "meanLumberCost": 0.81
+  },
+  "poolSize": 887
+ },
+ "benchLumber01": {
+  "rests": {
+   "decks": 200,
+   "makersPer20": 1.07,
+   "meanLumberCost": 0.54
+  },
+  "opponents": {
+   "decks": 200,
+   "makersPer20": 0.93,
+   "meanLumberCost": 0.54
+  },
+  "poolSize": 738
+ },
+ "mapReference": {
+  "0-20": {
+   "decks": 25,
+   "makersPer20": 1.12,
+   "meanLumberCost": 0.41
+  },
+  "21-50": {
+   "decks": 20,
+   "makersPer20": 0.9,
+   "meanLumberCost": 0.4
+  }
+ }
+}
