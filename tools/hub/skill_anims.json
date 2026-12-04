@@ -135,5 +135,14 @@
   {"id": "fun-fx1205-storm", "name": "Storm bloom", "skills": ["storm"]},
   {"id": "fun-fx1205-moon", "name": "Full Moon bloom", "skills": ["fullMoon"]},
   {"id": "fun-fx1205-meld", "name": "Meld bloom", "skills": ["meld"]},
-  {"id": "fun-fx1205-sequester", "name": "Sequestration snatch", "skills": ["sequestration"]}
+  {"id": "fun-fx1205-sequester", "name": "Sequestration snatch", "skills": ["sequestration"]},
+  {"id": "fun-fx1206-kinrally", "name": "Kin Rally: the ally-played spark", "skills": ["kinRally"]},
+  {"id": "fun-fx1206-grant", "name": "Grant: the ally-played spark", "skills": ["grant"]},
+  {"id": "fun-fx1206-armourer", "name": "Armourer: the spark and steel glint", "skills": ["armourer"]},
+  {"id": "fun-fx1206-forge", "name": "Forge Weapon: the blade laid", "skills": ["forgeWeapon"]},
+  {"id": "sk-cleanse", "name": "Renewal: Cleanse's look (Renewal is Cleanse's shorthand)", "skills": ["renewal"]},
+  {"id": "fun-fx1206-coreevil", "name": "Core Evil: the pitch flare", "skills": ["coreEvil"]},
+  {"id": "fun-fx1206-darkness", "name": "Inherent Darkness: its star pip", "skills": ["inherentDarkness"]},
+  {"id": "fun-fx1206-skyfall", "name": "Skyfall: the rock from the sky", "skills": ["skyfall"]},
+  {"id": "fun-fx1206-excavate", "name": "Excavate: a Fossil dug up", "skills": ["excavate"]}
 ]}

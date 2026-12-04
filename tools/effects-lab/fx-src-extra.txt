@@ -237,3 +237,15 @@ EN20_CANDLE_SVG
 rt1Corners
 rt1RiteMarkup
 rt1Lift
+# FX1206 (2026-12-05): the looks for Forge Weapon, Excavate, Skyfall's rock, Kin Rally / Armourer / Grant, Inherent Darkness, Core Evil (manifest/fx1206.js)
+FX1206
+FX1206_CUES
+fx1206Install
+fx1206Later
+fx1206Node
+fx1206Ring
+fx1206Squash
+fx1206Pip
+fx1206At
+fx1206Flash
+fx1206Look
