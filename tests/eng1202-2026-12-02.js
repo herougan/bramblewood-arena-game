@@ -130,7 +130,9 @@ for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spaw
   const T0 = require(path.join(ROOT, 'bramblewood-texts.js')), en = keys.map(k=> T0.TEXT[k]).filter(Boolean);
   fs.readdirSync(path.join(ROOT, 'lang')).filter(f=> /\.json$/.test(f)).forEach(f=>{ const L = J('lang/' + f); ok(en.length === keys.length && en.every(s=> L[s]), `4. lang/${f} translates the new texts`); });
   const cards = J('canonical/cards.json'), withK = k=> cards.filter(c=> !c.pool && c.effects && c.effects[k]).map(c=> c.id);
-  ok(withK('prepare').length >= 2 && withK('prepare').length <= 3, `4. Prepare on 2-3 cards (${withK('prepare').join(', ')})`);
+  // 2026-12-05 (TESTFIX29): ENG1202 put Prepare 1 on its first two carriers; SKDIST2-1's plan (owner-decided, applied by SKDIST3) adds Owl Sentinel and Woodland Caribou
+  // (both first listed on Map 21, inside the owner's "between Map 18-28") and Beluga learning it at Level 5; was "2-3 cards" (ENG1202's own two)
+  ok(withK('prepare').sort().join() === 'bumblebee-queen,frostmoon-howler,owl-sentinel,woodland-caribou' && (((cards.find(c=> c.id === 'beluga') || {}).levelSkills || {})[5] || {}).prepare, `4. Prepare on ENG1202's two cards and SKDIST2-1's Owl Sentinel and Woodland Caribou, Beluga at Level 5 (${withK('prepare').join(', ')})`);
   ok(withK('huge').length >= 1 && withK('huge').length <= 2, `4. Huge on 1-2 cards (${withK('huge').join(', ')})`); }
 
 console.log(`eng1202: ${n - fail}/${n} passed`); if(fail) process.exit(1);

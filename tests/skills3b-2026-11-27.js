@@ -110,7 +110,9 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   const cards = J('canonical/cards.json'), pools = J('canonical/map-pools.json'), FORM_KEYS = ['rendPlay', 'rendDeath', 'rendAround', 'enfeeblePlay', 'enfeebleDeath', 'hardenPlay', 'hardenDeath', 'emboldenPlay', 'emboldenDeath'];
   const has = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> Object.keys(o).some(k=> FORM_KEYS.includes(k) || (['rend', 'enfeeble', 'harden', 'embolden'].includes(k) && o[k] && o[k].when)));
   // 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a (Maps 21-40 forms) puts the first form on Fumarole Ibex (Map 27); no other card carries one
-  ok(cards.filter(has).map(c=> c.id).join() === 'fumarole-ibex', '2. the one card with a ⬆️ / 💀 form: Fumarole Ibex (SKILLVAR1-1 a) ' + cards.filter(has).map(c=> c.id).join()); void pools; }
+  // 2026-12-05 (TESTFIX29): SKDIST2-1's Maps 21-40 plan (plan21to40, applied by SKDIST3) moves ⬆️ Rend off Fumarole Ibex (Pounce + Mountain Climber) onto
+  // Grindstone Boar (⬆️ Rend + Crack) and Obsidian Scorpion (Venomous + ⬆️ Rend); no other card carries a form; was Fumarole Ibex alone
+  ok(cards.filter(has).map(c=> c.id).sort().join() === 'grindstone-boar,obsidian-scorpion', '2. the cards with a ⬆️ / 💀 form: Grindstone Boar and Obsidian Scorpion (SKDIST2-1; SKILLVAR1-1 a put the first on Fumarole Ibex) ' + cards.filter(has).map(c=> c.id).join()); void pools; }
 
 // ================= 3. Wet yes / no, water vs Burn, fire vs Wet, dry weather, the shock chain (SKILLS3-7) =================
 { const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0), src = put(e, P, 1, 's3-hit1', 0);

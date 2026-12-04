@@ -65,9 +65,9 @@
   }
  ],
  "counts": {
-  "cards": 1020,
-  "creatures": 921,
-  "tagged": 923,
+  "cards": 1023,
+  "creatures": 924,
+  "tagged": 926,
   "animals": 413,
   "groups": 159,
   "withSubtype": 100,
@@ -94,7 +94,7 @@
    "ee": 8,
    "flavor": 14,
    "icon": 51,
-   "name": 684,
+   "name": 687,
    "proposed": 20,
    "type": 91
   },
@@ -10764,6 +10764,36 @@
    "creature": true,
    "animal": "beetle",
    "group": "beetle",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "collector-urchin",
+   "name": "Collector Urchin",
+   "icon": "🌰",
+   "creature": true,
+   "animal": "sea urchin",
+   "group": "urchin",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "shingle-urchin",
+   "name": "Shingle Urchin",
+   "icon": "🌰",
+   "creature": true,
+   "animal": "sea urchin",
+   "group": "urchin",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "royal-flush-sea-slug",
+   "name": "Royal Flush Sea Slug",
+   "icon": "🐌",
+   "creature": true,
+   "animal": "sea slug",
+   "group": "slug",
    "subtype": null,
    "how": "name"
   }

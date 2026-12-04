@@ -1117,14 +1117,14 @@
   }
  ],
  "counts": {
-  "units": 921,
-  "live": 917,
+  "units": 924,
+  "live": 920,
   "pool": 4,
-  "proposed": 142,
+  "proposed": 143,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 598,
+   "type": 601,
    "home map": 137,
    "fights": 41,
    "fallback": 87,
@@ -1145,7 +1145,7 @@
    "maze-briar": 15,
    "fungal": 8,
    "volcanic-ash": 74,
-   "coast": 33,
+   "coast": 36,
    "caves": 55,
    "swamp": 70,
    "long-grass": 12,
@@ -1167,10 +1167,10 @@
    "fish": 55,
    "construct": 12,
    "reptile": 55,
-   "mollusc": 26,
+   "mollusc": 27,
    "amphibian": 30,
    "spirit-undead": 15,
-   "sea-invertebrate": 9,
+   "sea-invertebrate": 11,
    "crustacean": 23,
    "dragon": 9,
    "fiend": 9,
@@ -1180,7 +1180,7 @@
   "faction": {
    "otters": 42,
    "beasts": 151,
-   "wild": 458,
+   "wild": 461,
    "hives": 22,
    "dogs-cats": 13,
    "spirits": 19,
@@ -1325,10 +1325,10 @@
    "vole": 7,
    "marten": 1,
    "shrew": 4,
-   "urchin": 1,
+   "urchin": 3,
    "starfish": 2,
    "limpet": 1,
-   "slug": 2,
+   "slug": 3,
    "gnat": 1,
    "springtail": 1,
    "pseudoscorpion": 1,
@@ -1734,8 +1734,8 @@
      2
     ],
     [
-     "bulwark",
-     2
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -1919,8 +1919,8 @@
    "subtype": null,
    "faction": "hives",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -1937,9 +1937,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mf": 2
+    }
    },
-   "source": null,
+   "source": "pack",
    "why": {
     "biome": "type Ants",
     "family": "species Insect",
@@ -2236,15 +2238,15 @@
      null
     ],
     [
-     "keenSense",
-     null
-    ],
-    [
      "nocturnal",
      2
     ],
     [
      "expose",
+     1
+    ],
+    [
+     "prepare",
      1
     ]
    ],
@@ -3193,7 +3195,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 11
+     "mf": 12
     }
    },
    "source": "pack",
@@ -3340,8 +3342,8 @@
    },
    "skills": [
     [
-     "forestry",
-     1
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -3931,8 +3933,8 @@
      3
     ],
     [
-     "gash",
-     3
+     "bleed",
+     2
     ]
    ],
    "types": [
@@ -4639,7 +4641,7 @@
    },
    "skills": [
     [
-     "forestry",
+     "armor",
      1
     ],
     [
@@ -4963,8 +4965,8 @@
      2
     ],
     [
-     "bulwark",
-     2
+     "guardian",
+     null
     ]
    ],
    "types": [
@@ -6446,7 +6448,7 @@
    },
    "skills": [
     [
-     "forestry",
+     "foraging",
      1
     ],
     [
@@ -9334,7 +9336,7 @@
      null
     ],
     [
-     "forestry",
+     "thorns",
      1
     ],
     [
@@ -9561,8 +9563,12 @@
    },
    "skills": [
     [
-     "trigger",
-     "onAttack→buff 1"
+     "pounce",
+     2
+    ],
+    [
+     "overwhelm",
+     null
     ]
    ],
    "types": [
@@ -10180,8 +10186,8 @@
      null
     ],
     [
-     "siege",
-     1
+     "pulverise",
+     null
     ]
    ],
    "types": [
@@ -10346,8 +10352,8 @@
      2
     ],
     [
-     "armor",
-     2
+     "rend",
+     "v 1, when play"
     ]
    ],
    "types": [
@@ -10613,14 +10619,14 @@
    "animalGroup": "pangolin",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 22,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 0,
-    "health": 17,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -10630,8 +10636,8 @@
      null
     ],
     [
-     "trigger",
-     "onDeath→damage 1"
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -10642,7 +10648,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 28,
+     "m6": 19,
      "m3": 4,
      "muc": 14
     }
@@ -10676,7 +10682,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -10686,8 +10692,8 @@
      null
     ],
     [
-     "offspring",
-     1
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -10698,8 +10704,7 @@
     "home": [],
     "fights": {
      "mt": 17,
-     "m6": 1,
-     "muc": 15
+     "muc": 12
     }
    },
    "source": "pack",
@@ -10731,15 +10736,15 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 11,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "momentum",
-     null
+     "pack",
+     2
     ],
     [
      "ambush",
@@ -12557,12 +12562,8 @@
    },
    "skills": [
     [
-     "forestry",
+     "foraging",
      1
-    ],
-    [
-     "trigger",
-     "onPitch→gain 1"
     ]
    ],
    "types": [
@@ -14035,11 +14036,11 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 2,
+     "m6": 22,
      "mi": 17,
      "m21": 18,
      "m22": 2,
-     "muc": 6
+     "muc": 12
     }
    },
    "source": "pack",
@@ -14561,21 +14562,21 @@
    "animalGroup": "hyena",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 28,
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 4,
-    "health": 10,
+    "attack": 3,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "hunter",
-     "v 2, vs wounded"
+     "bleed",
+     2
     ]
    ],
    "types": [
@@ -15129,8 +15130,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 4,
-     "mq": 1
+     "m1": 7
     }
    },
    "source": null,
@@ -15158,7 +15158,7 @@
    "faction": "hives",
    "size": "tiny",
    "stage": 1,
-   "firstMap": 0,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -15184,8 +15184,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 5,
-     "mq": 1
+     "mf": 2
     }
    },
    "source": null,
@@ -15213,7 +15212,7 @@
    "faction": "hives",
    "size": "small",
    "stage": 1,
-   "firstMap": 0,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -15235,7 +15234,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 8
+     "mf": 2
     }
    },
    "source": null,
@@ -15398,8 +15397,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 4,
-     "mf": 1,
+     "m1": 8,
      "md": 2
     }
    },
@@ -15491,7 +15489,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 2,
+     "m1": 5,
      "mtut": 3
     }
    },
@@ -15718,7 +15716,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 8,
+     "mf": 7,
      "mq": 1,
      "mtut": 1
     }
@@ -15766,8 +15764,8 @@
     "home": [],
     "fights": {
      "m1": 4,
-     "mf": 2,
-     "mq": 1
+     "mf": 1,
+     "mq": 2
     }
    },
    "source": null,
@@ -15857,7 +15855,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 2,
+     "m1": 5,
      "md": 2
     }
    },
@@ -17627,7 +17625,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 8,
+     "mf": 4,
      "mq": 1
     }
    },
@@ -19325,7 +19323,7 @@
    },
    "skills": [
     [
-     "forestry",
+     "foraging",
      1
     ]
    ],
@@ -22915,8 +22913,8 @@
    },
    "skills": [
     [
-     "pounce",
-     2
+     "rend",
+     "v 1, when play"
     ],
     [
      "crack",
@@ -33419,7 +33417,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 10,
     "dmg": "physical",
     "resist": []
@@ -33430,8 +33428,8 @@
      2
     ],
     [
-     "rend",
-     "v 1, when play"
+     "mountainClimber",
+     null
     ]
    ],
    "types": [
@@ -34039,8 +34037,8 @@
      null
     ],
     [
-     "rend",
-     2
+     "pierce",
+     3
     ]
    ],
    "types": [
@@ -34580,7 +34578,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 5,
-    "health": 14,
+    "health": 12,
     "dmg": "physical",
     "resist": [
      "cold"
@@ -34588,8 +34586,8 @@
    },
    "skills": [
     [
-     "pulverise",
-     null
+     "rend",
+     2
     ]
    ],
    "types": [
@@ -35708,7 +35706,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 4
+     "mf": 4,
+     "mq": 1
     }
    },
    "source": "pack",
@@ -37612,13 +37611,13 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "forestry",
+     "foraging",
      1
     ]
    ],
@@ -37947,8 +37946,8 @@
      null
     ],
     [
-     "delivery",
-     2
+     "trigger",
+     "onPitch→gain 1"
     ]
    ],
    "types": [
@@ -38052,7 +38051,7 @@
    },
    "skills": [
     [
-     "bleed",
+     "gash",
      2
     ],
     [
@@ -38173,7 +38172,7 @@
      1
     ],
     [
-     "forestry",
+     "delivery",
      1
     ]
    ],
@@ -38964,14 +38963,14 @@
    "animalGroup": "goat",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 25,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -38981,7 +38980,7 @@
      3
     ],
     [
-     "anchor",
+     "mountainClimber",
      null
     ]
    ],
@@ -39645,8 +39644,8 @@
    },
    "skills": [
     [
-     "offspring",
-     1
+     "momentum",
+     null
     ],
     [
      "ambush",
@@ -39832,7 +39831,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 13
+     "m6": 9
     }
    },
    "source": "pack",
@@ -40059,9 +40058,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 31,
+     "m6": 23,
      "mi": 13,
-     "muc": 12
+     "muc": 6
     }
    },
    "source": "pack",
@@ -40103,8 +40102,8 @@
      null
     ],
     [
-     "momentum",
-     null
+     "prepare",
+     1
     ]
    ],
    "types": [
@@ -41895,7 +41894,7 @@
    },
    "skills": [
     [
-     "forestry",
+     "delivery",
      1
     ],
     [
@@ -42063,8 +42062,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 6,
-     "m6": 1
+     "mt": 6
     }
    },
    "source": "pack",
@@ -43624,7 +43622,7 @@
    },
    "skills": [
     [
-     "forestry",
+     "delivery",
      1
     ]
    ],
@@ -50362,8 +50360,8 @@
      2
     ],
     [
-     "trigger",
-     "onKill→buff"
+     "pulverise",
+     null
     ]
    ],
    "types": [
@@ -50501,6 +50499,168 @@
    "why": {
     "biome": "home map m11",
     "family": "species Insect",
+    "faction": "default"
+   }
+  },
+  {
+   "id": "collector-urchin",
+   "name": "Collector Urchin",
+   "icon": "🌰",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "coast",
+    "reef-ocean"
+   ],
+   "family": "sea-invertebrate",
+   "sub": "Echinoderm",
+   "animal": "sea urchin",
+   "animalGroup": "urchin",
+   "subtype": null,
+   "faction": "wild",
+   "size": "tiny",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 0,
+    "wait": 1,
+    "attack": 1,
+    "health": 5,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "tide",
+     null
+    ],
+    [
+     "armor",
+     1
+    ]
+   ],
+   "types": [
+    "Coastal",
+    "Ocean",
+    "Echinoderm"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Coastal; type Ocean",
+    "family": "species Echinoderm",
+    "faction": "default"
+   }
+  },
+  {
+   "id": "shingle-urchin",
+   "name": "Shingle Urchin",
+   "icon": "🌰",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "coast",
+    "reef-ocean"
+   ],
+   "family": "sea-invertebrate",
+   "sub": "Echinoderm",
+   "animal": "sea urchin",
+   "animalGroup": "urchin",
+   "subtype": null,
+   "faction": "wild",
+   "size": "small",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 2,
+    "health": 6,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "tide",
+     null
+    ],
+    [
+     "anchor",
+     null
+    ]
+   ],
+   "types": [
+    "Coastal",
+    "Ocean",
+    "Echinoderm"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Coastal; type Ocean",
+    "family": "species Echinoderm",
+    "faction": "default"
+   }
+  },
+  {
+   "id": "royal-flush-sea-slug",
+   "name": "Royal Flush Sea Slug",
+   "icon": "🐌",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "coast",
+    "reef-ocean"
+   ],
+   "family": "mollusc",
+   "sub": "Mollusc",
+   "animal": "sea slug",
+   "animalGroup": "slug",
+   "subtype": null,
+   "faction": "wild",
+   "size": "small",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 0,
+    "wait": 1,
+    "attack": 2,
+    "health": 5,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "tide",
+     null
+    ],
+    [
+     "trigger",
+     "onSpawn→drawCard"
+    ]
+   ],
+   "types": [
+    "Coastal",
+    "Ocean",
+    "Mollusc"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Coastal; type Ocean",
+    "family": "species Mollusc",
     "faction": "default"
    }
   },
@@ -50938,7 +51098,7 @@
       1
      ],
      [
-      "forestry",
+      "delivery",
       1
      ]
     ],
@@ -52236,6 +52396,100 @@
     "biome": "Pincushion Urchin's ground, later on The Kelp Mangroves (Map 13)",
     "family": "from Pincushion Urchin",
     "faction": "from Pincushion Urchin"
+   }
+  },
+  {
+   "id": "elder-rock-pool-starfish",
+   "name": "Kelp Rock Pool Starfish",
+   "internalName": "Elder Rock Pool Starfish",
+   "nameProposal": true,
+   "icon": "⭐",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "coast",
+    "mangrove"
+   ],
+   "family": "sea-invertebrate",
+   "sub": "Echinoderm",
+   "animal": "starfish",
+   "animalGroup": "starfish",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 3,
+   "firstMap": 13,
+   "body": {
+    "cost": 1,
+    "wait": 2,
+    "attack": 4,
+    "health": 10,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Coastal",
+    "Echinoderm"
+   ],
+   "maps": {
+    "home": [
+     "mk"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "rock-pool-starfish",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 2,
+     "health": 2
+    },
+    "N": 27.91,
+    "N2": 135.89,
+    "x1": 22,
+    "x2": 40,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 1,
+     "wait": 2,
+     "attack": 4,
+     "health": 10
+    },
+    "baseSkills": [
+     [
+      "tide",
+      null
+     ],
+     [
+      "diurnal",
+      2
+     ],
+     [
+      "regen",
+      1
+     ]
+    ],
+    "map": "mk",
+    "mapName": "The Kelp Mangroves",
+    "mapNo": 13
+   },
+   "why": {
+    "biome": "Rock Pool Starfish's ground, later on The Kelp Mangroves (Map 13)",
+    "family": "from Rock Pool Starfish",
+    "faction": "from Rock Pool Starfish"
    }
   },
   {
@@ -56793,8 +57047,12 @@
     },
     "baseSkills": [
      [
-      "trigger",
-      "onAttack→buff 1"
+      "pounce",
+      2
+     ],
+     [
+      "overwhelm",
+      null
      ]
     ],
     "map": "m21",

@@ -387,6 +387,7 @@ if(V3){ out.v = 3; out.scope = {maxMap: SCOPE_MAX_MAP, rule: 'card-obtain-maps.j
   if(SCOPE_ALL && ONLY.length){ const full = path.join(OUT_DIR, 'card-power.json'), prev = fs.existsSync(full) ? JSON.parse(fs.readFileSync(full, 'utf8')) : null;
     if(prev){ const mine = new Set(rows.map(r=> r.id)); out.rows = (prev.rows || []).filter(r=> !mine.has(r.id)).concat(rows).sort((a, b)=> a.id < b.id ? -1 : 1);
       ['generated', 'games', 'filler', 'method', 'advanced', 'scope'].forEach(k=>{ if(prev[k] != null) out[k] = prev[k]; });
+      if(out.scope) out.scope = Object.assign({}, out.scope, {cards: out.rows.length, maps0to20: out.rows.filter(r=> r.scope !== 'extra').length}); // 2026-12-05 (TESTFIX29): the counts follow the folded rows (SKDIST3's 3 new cards left cards at 961 beside 964 rows; tests/bal25 'scope recorded')
       out.merged = (prev.merged || []).concat([{date: new Date().toISOString().slice(0, 10), games: N, cards: rows.map(r=> r.id)}]); } }
   out.fit = fitBudget(out.rows); }
 fs.writeFileSync(path.join(OUT_DIR, (V3 && SCOPE_ALL && ONLY.length ? 'card-power' : OUT_NAME) + '.json'), JSON.stringify(out, null, 1) + '\n'); // CARDPOW1: --scope=all --only folds into the full report

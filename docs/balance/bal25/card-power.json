@@ -13555,6 +13555,85 @@
    "ratedOn": "2026-11-30"
   },
   {
+   "id": "collector-urchin",
+   "name": "Collector Urchin",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 1,
+   "attack": 1,
+   "health": 5,
+   "skills": [
+    "tide",
+    "armor"
+   ],
+   "winRate": 15.8,
+   "advRate": 1.1,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 63,
+   "winRateAll": 15.8,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 4.5,
+    "rateAll": 1.1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 17.88,
+    "S": 2.83,
+    "x1": 10.83,
+    "x2": 7,
+    "N2": 55.77,
+    "ok": true
+   },
+   "map": 0,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     34.5
+    ],
+    "day": [
+     94,
+     8.5
+    ],
+    "night": [
+     90,
+     20
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     1
+    ],
+    "day": [
+     94,
+     2.5
+    ],
+    "night": [
+     90,
+     1
+    ]
+   },
+   "N": 17.88,
+   "scope": "extra",
+   "power": 8.5,
+   "expected": 34.7,
+   "forBudget": -26.2
+  },
+  {
    "id": "colony",
    "name": "Colony",
    "rarity": "rare",
@@ -29402,8 +29481,8 @@
    "N": 63.66,
    "scope": "extra",
    "power": 25.3,
-   "expected": 73.7,
-   "forBudget": -48.4,
+   "expected": 73.6,
+   "forBudget": -48.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50394,8 +50473,8 @@
    "N": 31.66,
    "scope": "extra",
    "power": 44,
-   "expected": 46.5,
-   "forBudget": -2.5,
+   "expected": 46.4,
+   "forBudget": -2.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50939,8 +51018,8 @@
    },
    "N": 23.07,
    "power": 25.6,
-   "expected": 39.2,
-   "forBudget": -13.6,
+   "expected": 39.1,
+   "forBudget": -13.5,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -54799,8 +54878,8 @@
    "N": 63.66,
    "scope": "extra",
    "power": 36.3,
-   "expected": 73.7,
-   "forBudget": -37.4,
+   "expected": 73.6,
+   "forBudget": -37.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -57862,6 +57941,85 @@
    "forBudget": -27.1
   },
   {
+   "id": "royal-flush-sea-slug",
+   "name": "Royal Flush Sea Slug",
+   "rarity": "rare",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "tide",
+    "triggers"
+   ],
+   "winRate": 26.5,
+   "advRate": 2.3,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 106,
+   "winRateAll": 26.5,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 9,
+    "rateAll": 2.3
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.05,
+    "S": 3.08,
+    "x1": 14.08,
+    "x2": 12.37,
+    "N2": 53.81,
+    "ok": true
+   },
+   "map": 0,
+   "rarityClass": "rare",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     45.5
+    ],
+    "day": [
+     94,
+     30.5
+    ],
+    "night": [
+     90,
+     30
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     6
+    ],
+    "day": [
+     94,
+     1
+    ],
+    "night": [
+     90,
+     2
+    ]
+   },
+   "N": 19.05,
+   "scope": "extra",
+   "power": 14.4,
+   "expected": 35.7,
+   "forBudget": -21.3
+  },
+  {
    "id": "ruby-throat-duelist",
    "name": "Ruby-Throat Duelist",
    "rarity": "rare",
@@ -60141,6 +60299,85 @@
    "expected": 43.1,
    "forBudget": 8.2,
    "ratedOn": "2026-11-30"
+  },
+  {
+   "id": "shingle-urchin",
+   "name": "Shingle Urchin",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "tide",
+    "anchor"
+   ],
+   "winRate": 13.8,
+   "advRate": 1.3,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 13.8,
+   "adv": {
+    "played": 397,
+    "games": 400,
+    "playedShare": 0.993,
+    "wins": 5,
+    "rateAll": 1.3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 1,
+    "x1": 13,
+    "x2": 12.25,
+    "N2": 77.22,
+    "ok": true
+   },
+   "map": 0,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     32.5
+    ],
+    "day": [
+     94,
+     12.5
+    ],
+    "night": [
+     90,
+     10
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     215,
+     2
+    ],
+    "day": [
+     93,
+     2
+    ],
+    "night": [
+     89,
+     1
+    ]
+   },
+   "N": 21.04,
+   "scope": "extra",
+   "power": 7.6,
+   "expected": 37.4,
+   "forBudget": -29.8
   },
   {
    "id": "shoal-shark",
@@ -75821,7 +76058,7 @@
  "scope": {
   "maxMap": 20,
   "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
-  "cards": 961,
+  "cards": 964,
   "maps0to20": 393,
   "extraFrom": "CARDPOW3 2026-12-04: Maps 0-20 scope re-rated (fresh pool and fit), then every card a player can own past Map 20 (--scope=all --only); 312 rows no player can own kept from the report before (marked ratedOn)"
  },
@@ -76094,6 +76331,15 @@
     "woodpecker-finch",
     "yeti",
     "yeti-snarer"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "games": 400,
+   "cards": [
+    "collector-urchin",
+    "royal-flush-sea-slug",
+    "shingle-urchin"
    ]
   }
  ],

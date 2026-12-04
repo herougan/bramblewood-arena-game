@@ -9902,10 +9902,12 @@
      translate loop (compositor only, stepped at 30 fps, paused while a round resolves). Streaks are at the old Low weight (0.6px, 9 of the 17); the three parallax
      speeds became one (about 600 px/s, the old mean); a different random scatter. CSS only, no script per frame. */
   .fxv-lowrain{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; border-radius:inherit; contain:strict;}
-  .fxv-lowrain > i{position:absolute; left:-12%; right:-12%; top:-480px; bottom:0; opacity:.3; transform:skewX(-14deg); will-change:translate; background-repeat:repeat; background-size:420px 480px;
+  .fxv-lowrain > i{position:absolute; left:-12%; right:-12%; top:-480px; bottom:0; opacity:.3; transform:skewX(-14deg); will-change:transform; background-repeat:repeat; background-size:420px 480px;
     background-image:radial-gradient(ellipse .6px 9px at 262px 284px, rgba(214,230,250,0.46) 0 40%, transparent 100%),radial-gradient(ellipse .6px 12px at 66px 192px, rgba(214,230,250,0.37) 0 40%, transparent 100%),radial-gradient(ellipse .6px 14px at 76px 24px, rgba(214,230,250,0.72) 0 40%, transparent 100%),radial-gradient(ellipse .6px 9px at 32px 405px, rgba(214,230,250,0.73) 0 40%, transparent 100%),radial-gradient(ellipse .6px 13px at 228px 52px, rgba(214,230,250,0.53) 0 40%, transparent 100%),radial-gradient(ellipse .6px 11px at 403px 217px, rgba(214,230,250,0.25) 0 40%, transparent 100%),radial-gradient(ellipse .6px 9px at 171px 411px, rgba(214,230,250,0.72) 0 40%, transparent 100%),radial-gradient(ellipse .6px 15px at 300px 350px, rgba(214,230,250,0.54) 0 40%, transparent 100%),radial-gradient(ellipse .6px 11px at 362px 131px, rgba(214,230,250,0.44) 0 40%, transparent 100%);
     animation:fxvLowRain .8s steps(24) infinite;}
-  @keyframes fxvLowRain{to{translate:0 480px;}}
+  /* 2026-12-05 (TESTFIX29): the loop moves `transform` alone (the lean rides in both keyframes): the `translate` property beside a static `transform` and will-change:translate
+     got no compositor layer in CI's Chromium 141 headless shell (no GPU), so the sheet repainted at every step (135 paints in 2 s); one transform property composites everywhere */
+  @keyframes fxvLowRain{from{transform:translate(0,0) skewX(-14deg);} to{transform:translate(0,480px) skewX(-14deg);}}
   .fxv-lowrain.is-paused > i{animation-play-state:paused;}
   @media (prefers-reduced-motion:reduce){ .fxv-lowrain > i{animation:none;} }
   .battlefield.is-raining{box-shadow:inset 0 0 0 999px rgba(40,60,90,.10);}

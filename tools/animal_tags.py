@@ -294,6 +294,7 @@ MANUAL = {
 # ---------- name words (longest first) ----------
 NAME_ANIMAL = [
   ('polar bear', 'polar bear'), ('honey badger', 'honey badger'), ('snow leopard', 'snow leopard'), ('leopard seal', 'leopard seal'), ('leopard slug', 'leopard slug'),
+  ('sea slug', 'sea slug'),  # 2026-12-05 (TESTFIX29): Royal Flush Sea Slug (SKDIST3) fell to its 🐌 icon and read as a snail
   ('sea turtle', 'sea turtle'), ('box turtle', 'box turtle'), ('sea krait', 'sea krait'), ('sea snake', 'sea snake'), ('whale shark', 'whale shark'),
   ('sperm whale', 'sperm whale'), ('humpback', 'humpback whale'), ('hammerhead', 'hammerhead shark'), ('greenland shark', 'greenland shark'),
   ('electric catfish', 'electric catfish'), ('horseshoe crab', 'horseshoe crab'), ('hermit crab', 'hermit crab'), ('fiddler crab', 'fiddler crab'),

@@ -1,7 +1,7 @@
 {
  "about": "CARDPOW1 (2026-11-16): every playable card, budget fill B / N at Levels 1-10 (the card editor's reading at each level: statsAtLevel, effectsAtLevel, N at the first map) and the card power test. tools/cardpow1/cardpow1_2026_11_16.js",
  "built": "2026-11-16",
- "commit": "636841ca3",
+ "commit": "26b8a090a",
  "band": [
   85,
   100
@@ -17,25 +17,25 @@
   "scope": {
    "maxMap": 20,
    "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
-   "cards": 961,
+   "cards": 964,
    "maps0to20": 393,
    "extraFrom": "CARDPOW3 2026-12-04: Maps 0-20 scope re-rated (fresh pool and fit), then every card a player can own past Map 20 (--scope=all --only); 312 rows no player can own kept from the report before (marked ratedOn)"
   }
  },
  "missingPrices": {},
  "summary": {
-  "cards": 954,
+  "cards": 957,
   "inPlay": 626,
   "maps0to20InPlay": 371,
-  "inBand": 692,
-  "under": 147,
+  "inBand": 683,
+  "under": 159,
   "over": 87,
-  "inPlayOutside": 60,
-  "maps0to20Outside": 36,
-  "jumps": 142,
-  "stalls": 358,
+  "inPlayOutside": 69,
+  "maps0to20Outside": 38,
+  "jumps": 145,
+  "stalls": 357,
   "noPrice": 0,
-  "powerRated": 937,
+  "powerRated": 940,
   "powerMissing": [
    "abbey-goose",
    "blessed-avatar",
@@ -3288,8 +3288,7 @@
    "map": 0,
    "obtainable": true,
    "lists": [
-    "Map 0",
-    "Map 2"
+    "Map 1"
    ],
    "baseLevel": 1,
    "attack": 0,
@@ -3425,7 +3424,7 @@
    "map": 0,
    "obtainable": true,
    "lists": [
-    "Map 0"
+    "Map 1"
    ],
    "baseLevel": 1,
    "attack": 2,
@@ -9306,6 +9305,142 @@
    "proposal": "0/8 -> 0/12 (85.7% at L1)"
   },
   {
+   "id": "collector-urchin",
+   "name": "Collector Urchin",
+   "kind": "creature",
+   "rarity": "uncommon",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 1,
+   "health": 5,
+   "wait": 1,
+   "lumber": 0,
+   "skills": "Tide, Armor 1",
+   "levelSkills": "2",
+   "fillL1": 60.6,
+   "fillL5": 73.3,
+   "fillL10": 79.4,
+   "N1": 17.88,
+   "B1": 10.83,
+   "S1": 2.83,
+   "cap2L1": true,
+   "verdict": "under",
+   "gainedL1to10": "1/2",
+   "curve": [
+    {
+     "L": 1,
+     "A": 1,
+     "H": 5,
+     "N": 17.88,
+     "B": 10.83,
+     "fill": 60.6,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 1,
+     "H": 5,
+     "N": 18.54,
+     "B": 14.05,
+     "fill": 75.8,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 1,
+     "H": 5,
+     "N": 19.2,
+     "B": 14.05,
+     "fill": 73.2,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 1,
+     "H": 6,
+     "N": 19.87,
+     "B": 15.05,
+     "fill": 75.7,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 1,
+     "H": 6,
+     "N": 20.54,
+     "B": 15.05,
+     "fill": 73.3,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 2,
+     "H": 6,
+     "N": 21.22,
+     "B": 18.05,
+     "fill": 85.1,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 2,
+     "H": 6,
+     "N": 21.9,
+     "B": 18.05,
+     "fill": 82.4,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 2,
+     "H": 7,
+     "N": 22.59,
+     "B": 19.05,
+     "fill": 84.3,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 2,
+     "H": 7,
+     "N": 23.28,
+     "B": 19.05,
+     "fill": 81.8,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 2,
+     "H": 7,
+     "N": 23.98,
+     "B": 19.05,
+     "fill": 79.4,
+     "ok": true
+    }
+   ],
+   "jumps": [
+    "L1->L2 +15.2",
+    "L6 85.1% (24.5 over its L1 fill)"
+   ],
+   "stalls": [],
+   "flags": [
+    "B1 under 60.6%",
+    "B2 jump: L1->L2 +15.2; L6 85.1% (24.5 over its L1 fill)"
+   ],
+   "owner": false,
+   "power": {
+    "n": -39,
+    "adv": -49,
+    "forBudget": -26.2,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "1/5 -> 2/7 (88.5% at L1)"
+  },
+  {
    "id": "colony",
    "name": "Colony",
    "kind": "creature",
@@ -12551,14 +12686,14 @@
    "health": 42,
    "wait": 5,
    "lumber": 3,
-   "skills": "Forestry 1",
+   "skills": "Guardian",
    "levelSkills": "",
-   "fillL1": 92.6,
-   "fillL5": 88.7,
-   "fillL10": 86.5,
+   "fillL1": 86.4,
+   "fillL5": 83.3,
+   "fillL10": 81.7,
    "N1": 48.59,
-   "B1": 45,
-   "S1": 3,
+   "B1": 42,
+   "S1": 0,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "0/10",
@@ -12568,8 +12703,8 @@
      "A": 0,
      "H": 42,
      "N": 48.59,
-     "B": 45,
-     "fill": 92.6,
+     "B": 42,
+     "fill": 86.4,
      "ok": true
     },
     {
@@ -12577,8 +12712,8 @@
      "A": 0,
      "H": 42,
      "N": 50.24,
-     "B": 45,
-     "fill": 89.6,
+     "B": 42,
+     "fill": 83.6,
      "ok": true
     },
     {
@@ -12586,8 +12721,8 @@
      "A": 0,
      "H": 42,
      "N": 51.9,
-     "B": 45,
-     "fill": 86.7,
+     "B": 42,
+     "fill": 80.9,
      "ok": true
     },
     {
@@ -12595,8 +12730,8 @@
      "A": 0,
      "H": 46,
      "N": 53.55,
-     "B": 49,
-     "fill": 91.5,
+     "B": 46,
+     "fill": 85.9,
      "ok": true
     },
     {
@@ -12604,8 +12739,8 @@
      "A": 0,
      "H": 46,
      "N": 55.22,
-     "B": 49,
-     "fill": 88.7,
+     "B": 46,
+     "fill": 83.3,
      "ok": true
     },
     {
@@ -12613,8 +12748,8 @@
      "A": 0,
      "H": 46,
      "N": 56.88,
-     "B": 49,
-     "fill": 86.1,
+     "B": 46,
+     "fill": 80.9,
      "ok": true
     },
     {
@@ -12622,8 +12757,8 @@
      "A": 0,
      "H": 48,
      "N": 58.56,
-     "B": 51,
-     "fill": 87.1,
+     "B": 48,
+     "fill": 82,
      "ok": true
     },
     {
@@ -12631,8 +12766,8 @@
      "A": 0,
      "H": 48,
      "N": 60.24,
-     "B": 51,
-     "fill": 84.7,
+     "B": 48,
+     "fill": 79.7,
      "ok": true
     },
     {
@@ -12640,8 +12775,8 @@
      "A": 0,
      "H": 51,
      "N": 61.92,
-     "B": 54,
-     "fill": 87.2,
+     "B": 51,
+     "fill": 82.4,
      "ok": true
     },
     {
@@ -12649,8 +12784,8 @@
      "A": 0,
      "H": 52,
      "N": 63.61,
-     "B": 55,
-     "fill": 86.5,
+     "B": 52,
+     "fill": 81.7,
      "ok": true
     }
    ],
@@ -19232,7 +19367,7 @@
    "power": {
     "n": -11,
     "adv": -43,
-    "forBudget": -48.4,
+    "forBudget": -48.3,
     "played": 319,
     "games": 400,
     "lowSample": false
@@ -22193,8 +22328,7 @@
    "map": 0,
    "obtainable": true,
    "lists": [
-    "Map 0",
-    "Map 2"
+    "Map 0"
    ],
    "baseLevel": 0,
    "attack": 1,
@@ -22464,8 +22598,7 @@
    "map": 0,
    "obtainable": true,
    "lists": [
-    "Map 0",
-    "Map 1"
+    "Map 0"
    ],
    "baseLevel": 1,
    "attack": 2,
@@ -23950,16 +24083,16 @@
    "health": 5,
    "wait": 0,
    "lumber": 0,
-   "skills": "Forestry 1",
+   "skills": "Foraging 1",
    "levelSkills": "",
-   "fillL1": 85.6,
-   "fillL5": 94.1,
-   "fillL10": 91.4,
+   "fillL1": 74.9,
+   "fillL5": 84.9,
+   "fillL10": 83.5,
    "N1": 12.92,
-   "B1": 11.06,
-   "S1": 3.06,
+   "B1": 9.68,
+   "S1": 1.68,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/2",
    "curve": [
     {
@@ -23967,8 +24100,8 @@
      "A": 1,
      "H": 5,
      "N": 12.92,
-     "B": 11.06,
-     "fill": 85.6,
+     "B": 9.68,
+     "fill": 74.9,
      "ok": true
     },
     {
@@ -23976,8 +24109,8 @@
      "A": 1,
      "H": 5,
      "N": 13.42,
-     "B": 11.06,
-     "fill": 82.4,
+     "B": 9.68,
+     "fill": 72.1,
      "ok": true
     },
     {
@@ -23985,8 +24118,8 @@
      "A": 1,
      "H": 5,
      "N": 13.92,
-     "B": 11.06,
-     "fill": 79.5,
+     "B": 9.68,
+     "fill": 69.5,
      "ok": true
     },
     {
@@ -23994,8 +24127,8 @@
      "A": 2,
      "H": 5,
      "N": 14.43,
-     "B": 14.06,
-     "fill": 97.4,
+     "B": 12.68,
+     "fill": 87.9,
      "ok": true
     },
     {
@@ -24003,8 +24136,8 @@
      "A": 2,
      "H": 5,
      "N": 14.94,
-     "B": 14.06,
-     "fill": 94.1,
+     "B": 12.68,
+     "fill": 84.9,
      "ok": true
     },
     {
@@ -24012,8 +24145,8 @@
      "A": 2,
      "H": 5,
      "N": 15.46,
-     "B": 14.06,
-     "fill": 90.9,
+     "B": 12.68,
+     "fill": 82,
      "ok": true
     },
     {
@@ -24021,8 +24154,8 @@
      "A": 2,
      "H": 5,
      "N": 15.98,
-     "B": 14.06,
-     "fill": 88,
+     "B": 12.68,
+     "fill": 79.3,
      "ok": true
     },
     {
@@ -24030,8 +24163,8 @@
      "A": 2,
      "H": 5,
      "N": 16.51,
-     "B": 14.06,
-     "fill": 85.2,
+     "B": 12.68,
+     "fill": 76.8,
      "ok": true
     },
     {
@@ -24039,8 +24172,8 @@
      "A": 2,
      "H": 7,
      "N": 17.04,
-     "B": 16.06,
-     "fill": 94.2,
+     "B": 14.68,
+     "fill": 86.2,
      "ok": true
     },
     {
@@ -24048,18 +24181,19 @@
      "A": 2,
      "H": 7,
      "N": 17.58,
-     "B": 16.06,
-     "fill": 91.4,
+     "B": 14.68,
+     "fill": 83.5,
      "ok": true
     }
    ],
    "jumps": [
-    "L3->L4 +17.9",
-    "L4 97.4% (11.8 over its L1 fill)"
+    "L3->L4 +18.4",
+    "L4 87.9% (13 over its L1 fill)"
    ],
    "stalls": [],
    "flags": [
-    "B2 jump: L3->L4 +17.9; L4 97.4% (11.8 over its L1 fill)"
+    "B1 under 74.9%",
+    "B2 jump: L3->L4 +18.4; L4 87.9% (13 over its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -24070,7 +24204,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "1/5 -> 2/5 (98.1% at L1)"
   },
   {
    "id": "lantern-spark-fly",
@@ -29824,14 +29958,14 @@
    "health": 6,
    "wait": 1,
    "lumber": 0,
-   "skills": "Forestry 1",
+   "skills": "Delivery 1",
    "levelSkills": "",
-   "fillL1": 89.4,
-   "fillL5": 82.9,
-   "fillL10": 88.7,
+   "fillL1": 86.4,
+   "fillL5": 80.3,
+   "fillL10": 86.6,
    "N1": 16.72,
-   "B1": 14.94,
-   "S1": 2.94,
+   "B1": 14.45,
+   "S1": 2.45,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/2",
@@ -29841,8 +29975,8 @@
      "A": 2,
      "H": 6,
      "N": 16.72,
-     "B": 14.94,
-     "fill": 89.4,
+     "B": 14.45,
+     "fill": 86.4,
      "ok": true
     },
     {
@@ -29850,8 +29984,8 @@
      "A": 2,
      "H": 6,
      "N": 17.34,
-     "B": 14.94,
-     "fill": 86.2,
+     "B": 14.45,
+     "fill": 83.3,
      "ok": true
     },
     {
@@ -29859,8 +29993,8 @@
      "A": 2,
      "H": 7,
      "N": 17.96,
-     "B": 15.94,
-     "fill": 88.8,
+     "B": 15.45,
+     "fill": 86,
      "ok": true
     },
     {
@@ -29868,8 +30002,8 @@
      "A": 2,
      "H": 7,
      "N": 18.59,
-     "B": 15.94,
-     "fill": 85.7,
+     "B": 15.45,
+     "fill": 83.1,
      "ok": true
     },
     {
@@ -29877,8 +30011,8 @@
      "A": 2,
      "H": 7,
      "N": 19.23,
-     "B": 15.94,
-     "fill": 82.9,
+     "B": 15.45,
+     "fill": 80.3,
      "ok": true
     },
     {
@@ -29886,8 +30020,8 @@
      "A": 2,
      "H": 7,
      "N": 19.87,
-     "B": 15.94,
-     "fill": 80.2,
+     "B": 15.45,
+     "fill": 77.8,
      "ok": true
     },
     {
@@ -29895,8 +30029,8 @@
      "A": 3,
      "H": 8,
      "N": 20.51,
-     "B": 19.94,
-     "fill": 97.2,
+     "B": 19.45,
+     "fill": 94.8,
      "ok": true
     },
     {
@@ -29904,8 +30038,8 @@
      "A": 3,
      "H": 8,
      "N": 21.16,
-     "B": 19.94,
-     "fill": 94.2,
+     "B": 19.45,
+     "fill": 91.9,
      "ok": true
     },
     {
@@ -29913,8 +30047,8 @@
      "A": 3,
      "H": 8,
      "N": 21.81,
-     "B": 19.94,
-     "fill": 91.4,
+     "B": 19.45,
+     "fill": 89.2,
      "ok": true
     },
     {
@@ -29922,8 +30056,8 @@
      "A": 3,
      "H": 8,
      "N": 22.47,
-     "B": 19.94,
-     "fill": 88.7,
+     "B": 19.45,
+     "fill": 86.6,
      "ok": true
     }
    ],
@@ -30090,14 +30224,14 @@
    "health": 10,
    "wait": 3,
    "lumber": 1,
-   "skills": "Forestry 1, Mountain Climber",
+   "skills": "Armor 1, Mountain Climber",
    "levelSkills": "",
-   "fillL1": 88.8,
-   "fillL5": 77.9,
-   "fillL10": 72,
+   "fillL1": 86.6,
+   "fillL5": 76,
+   "fillL10": 70.3,
    "N1": 32.71,
-   "B1": 29.06,
-   "S1": 7.06,
+   "B1": 28.33,
+   "S1": 6.33,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "0/2",
@@ -30107,8 +30241,8 @@
      "A": 4,
      "H": 10,
      "N": 32.71,
-     "B": 29.06,
-     "fill": 88.8,
+     "B": 28.33,
+     "fill": 86.6,
      "ok": true
     },
     {
@@ -30116,8 +30250,8 @@
      "A": 4,
      "H": 10,
      "N": 33.85,
-     "B": 29.06,
-     "fill": 85.8,
+     "B": 28.33,
+     "fill": 83.7,
      "ok": true
     },
     {
@@ -30125,8 +30259,8 @@
      "A": 4,
      "H": 10,
      "N": 34.99,
-     "B": 29.06,
-     "fill": 83.1,
+     "B": 28.33,
+     "fill": 81,
      "ok": true
     },
     {
@@ -30134,8 +30268,8 @@
      "A": 4,
      "H": 10,
      "N": 36.14,
-     "B": 29.06,
-     "fill": 80.4,
+     "B": 28.33,
+     "fill": 78.4,
      "ok": true
     },
     {
@@ -30143,8 +30277,8 @@
      "A": 4,
      "H": 10,
      "N": 37.29,
-     "B": 29.06,
-     "fill": 77.9,
+     "B": 28.33,
+     "fill": 76,
      "ok": true
     },
     {
@@ -30152,8 +30286,8 @@
      "A": 4,
      "H": 10,
      "N": 38.44,
-     "B": 29.06,
-     "fill": 75.6,
+     "B": 28.33,
+     "fill": 73.7,
      "ok": true
     },
     {
@@ -30161,8 +30295,8 @@
      "A": 4,
      "H": 11,
      "N": 39.6,
-     "B": 30.06,
-     "fill": 75.9,
+     "B": 29.33,
+     "fill": 74.1,
      "ok": true
     },
     {
@@ -30170,8 +30304,8 @@
      "A": 4,
      "H": 11,
      "N": 40.77,
-     "B": 30.06,
-     "fill": 73.7,
+     "B": 29.33,
+     "fill": 71.9,
      "ok": true
     },
     {
@@ -30179,8 +30313,8 @@
      "A": 4,
      "H": 11,
      "N": 41.94,
-     "B": 30.06,
-     "fill": 71.7,
+     "B": 29.33,
+     "fill": 69.9,
      "ok": true
     },
     {
@@ -30188,17 +30322,17 @@
      "A": 4,
      "H": 12,
      "N": 43.12,
-     "B": 31.06,
-     "fill": 72,
+     "B": 30.33,
+     "fill": 70.3,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 71.7% (17.1 under its L1 fill)"
+    "L9 69.9% (16.7 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 71.7% (17.1 under its L1 fill)"
+    "B2 stall: L9 69.9% (16.7 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -34474,7 +34608,7 @@
    "power": {
     "n": 11,
     "adv": -28,
-    "forBudget": -2.5,
+    "forBudget": -2.4,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -35007,7 +35141,7 @@
    "power": {
     "n": -11,
     "adv": -43,
-    "forBudget": -13.6,
+    "forBudget": -13.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -38629,7 +38763,7 @@
    "power": {
     "n": 5,
     "adv": -37,
-    "forBudget": -37.4,
+    "forBudget": -37.3,
     "played": 319,
     "games": 400,
     "lowSample": false
@@ -40363,6 +40497,141 @@
     "lowSample": false
    },
    "proposal": "1/8 -> 1/9 (89.9% at L1)"
+  },
+  {
+   "id": "royal-flush-sea-slug",
+   "name": "Royal Flush Sea Slug",
+   "kind": "creature",
+   "rarity": "rare",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 2,
+   "health": 5,
+   "wait": 1,
+   "lumber": 0,
+   "skills": "Tide, On Spawn: drawCard",
+   "levelSkills": "2",
+   "fillL1": 73.9,
+   "fillL5": 78.9,
+   "fillL10": 86.2,
+   "N1": 19.05,
+   "B1": 14.08,
+   "S1": 3.08,
+   "cap2L1": true,
+   "verdict": "under",
+   "gainedL1to10": "1/2",
+   "curve": [
+    {
+     "L": 1,
+     "A": 2,
+     "H": 5,
+     "N": 19.05,
+     "B": 14.08,
+     "fill": 73.9,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 2,
+     "H": 5,
+     "N": 19.75,
+     "B": 16.06,
+     "fill": 81.3,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 5,
+     "N": 20.45,
+     "B": 16.06,
+     "fill": 78.5,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 6,
+     "N": 21.15,
+     "B": 17.24,
+     "fill": 81.5,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 2,
+     "H": 6,
+     "N": 21.86,
+     "B": 17.24,
+     "fill": 78.9,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 3,
+     "H": 6,
+     "N": 22.58,
+     "B": 20.78,
+     "fill": 92,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 3,
+     "H": 6,
+     "N": 23.3,
+     "B": 20.78,
+     "fill": 89.2,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 3,
+     "H": 7,
+     "N": 24.02,
+     "B": 21.96,
+     "fill": 91.4,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 3,
+     "H": 7,
+     "N": 24.75,
+     "B": 21.96,
+     "fill": 88.7,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 3,
+     "H": 7,
+     "N": 25.49,
+     "B": 21.96,
+     "fill": 86.2,
+     "ok": true
+    }
+   ],
+   "jumps": [
+    "L6 92% (18.1 over its L1 fill)"
+   ],
+   "stalls": [],
+   "flags": [
+    "B1 under 73.9%",
+    "B2 jump: L6 92% (18.1 over its L1 fill)"
+   ],
+   "owner": false,
+   "power": {
+    "n": -28,
+    "adv": -48,
+    "forBudget": -21.3,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "2/5 -> 2/8 (89.7% at L1)"
   },
   {
    "id": "salamander-pyromancer",
@@ -42886,6 +43155,141 @@
    "proposal": "3/10 -> 3/11 (85% at L1)"
   },
   {
+   "id": "shingle-urchin",
+   "name": "Shingle Urchin",
+   "kind": "creature",
+   "rarity": "uncommon",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 2,
+   "health": 6,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Tide, Anchor",
+   "levelSkills": "2",
+   "fillL1": 61.8,
+   "fillL5": 77.6,
+   "fillL10": 84.5,
+   "N1": 21.04,
+   "B1": 13,
+   "S1": 1,
+   "cap2L1": true,
+   "verdict": "under",
+   "gainedL1to10": "1/4",
+   "curve": [
+    {
+     "L": 1,
+     "A": 2,
+     "H": 6,
+     "N": 21.04,
+     "B": 13,
+     "fill": 61.8,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 2,
+     "H": 6,
+     "N": 21.8,
+     "B": 16.7,
+     "fill": 76.6,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 7,
+     "N": 22.56,
+     "B": 17.7,
+     "fill": 78.5,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 7,
+     "N": 23.33,
+     "B": 17.7,
+     "fill": 75.9,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 2,
+     "H": 8,
+     "N": 24.1,
+     "B": 18.7,
+     "fill": 77.6,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 3,
+     "H": 8,
+     "N": 24.88,
+     "B": 21.7,
+     "fill": 87.2,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 3,
+     "H": 9,
+     "N": 25.67,
+     "B": 22.7,
+     "fill": 88.4,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 3,
+     "H": 9,
+     "N": 26.46,
+     "B": 22.7,
+     "fill": 85.8,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 3,
+     "H": 10,
+     "N": 27.25,
+     "B": 23.7,
+     "fill": 87,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 3,
+     "H": 10,
+     "N": 28.05,
+     "B": 23.7,
+     "fill": 84.5,
+     "ok": true
+    }
+   ],
+   "jumps": [
+    "L7 88.4% (26.6 over its L1 fill)"
+   ],
+   "stalls": [],
+   "flags": [
+    "B1 under 61.8%",
+    "B2 jump: L7 88.4% (26.6 over its L1 fill)"
+   ],
+   "owner": false,
+   "power": {
+    "n": -41,
+    "adv": -49,
+    "forBudget": -29.8,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "2/6 -> 3/8 (85.6% at L1)"
+  },
+  {
    "id": "shrine-acolyte",
    "name": "Shrine Acolyte",
    "kind": "creature",
@@ -44757,7 +45161,9 @@
    "rarity": "common",
    "map": 0,
    "obtainable": true,
-   "lists": [],
+   "lists": [
+    "Map 1"
+   ],
    "baseLevel": 1,
    "attack": 3,
    "health": 7,
@@ -57174,118 +57580,119 @@
    ],
    "baseLevel": 1,
    "attack": 3,
-   "health": 8,
+   "health": 7,
    "wait": 1,
    "lumber": 1,
-   "skills": "Forestry 1",
-   "levelSkills": "2",
-   "fillL1": 94,
-   "fillL5": 89,
-   "fillL10": 87.1,
+   "skills": "Foraging 1",
+   "levelSkills": "",
+   "fillL1": 83.1,
+   "fillL5": 72.5,
+   "fillL10": 72.9,
    "N1": 21.27,
-   "B1": 20,
-   "S1": 3,
+   "B1": 17.68,
+   "S1": 1.68,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "0/3",
    "curve": [
     {
      "L": 1,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 21.27,
-     "B": 20,
-     "fill": 94,
+     "B": 17.68,
+     "fill": 83.1,
      "ok": true
     },
     {
      "L": 2,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 22.04,
-     "B": 21.68,
-     "fill": 98.4,
+     "B": 17.68,
+     "fill": 80.2,
      "ok": true
     },
     {
      "L": 3,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 22.81,
-     "B": 21.68,
-     "fill": 95,
+     "B": 17.68,
+     "fill": 77.5,
      "ok": true
     },
     {
      "L": 4,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 23.59,
-     "B": 21.68,
-     "fill": 91.9,
+     "B": 17.68,
+     "fill": 74.9,
      "ok": true
     },
     {
      "L": 5,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 24.37,
-     "B": 21.68,
-     "fill": 89,
+     "B": 17.68,
+     "fill": 72.5,
      "ok": true
     },
     {
      "L": 6,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 25.15,
-     "B": 21.68,
-     "fill": 86.2,
+     "B": 17.68,
+     "fill": 70.3,
      "ok": true
     },
     {
      "L": 7,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 25.95,
-     "B": 21.68,
-     "fill": 83.5,
+     "B": 17.68,
+     "fill": 68.1,
      "ok": true
     },
     {
      "L": 8,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 26.74,
-     "B": 21.68,
-     "fill": 81.1,
+     "B": 17.68,
+     "fill": 66.1,
      "ok": true
     },
     {
      "L": 9,
      "A": 3,
-     "H": 8,
+     "H": 7,
      "N": 27.54,
-     "B": 21.68,
-     "fill": 78.7,
+     "B": 17.68,
+     "fill": 64.2,
      "ok": true
     },
     {
      "L": 10,
      "A": 3,
-     "H": 11,
+     "H": 10,
      "N": 28.35,
-     "B": 24.68,
-     "fill": 87.1,
+     "B": 20.68,
+     "fill": 72.9,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 78.7% (15.3 under its L1 fill)"
+    "L9 64.2% (18.9 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 78.7% (15.3 under its L1 fill)"
+    "B1 under 83.1%",
+    "B2 stall: L9 64.2% (18.9 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -57296,7 +57703,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "3/7 -> 3/8 (87.8% at L1)"
   },
   {
    "id": "lucky-hopper",
@@ -57988,14 +58395,14 @@
    "health": 15,
    "wait": 2,
    "lumber": 2,
-   "skills": "Forestry 1, Guardian",
+   "skills": "Foraging 1, Guardian",
    "levelSkills": "",
-   "fillL1": 91.5,
-   "fillL5": 89.1,
-   "fillL10": 84.7,
+   "fillL1": 87.1,
+   "fillL5": 85.2,
+   "fillL10": 81.3,
    "N1": 29.5,
-   "B1": 27,
-   "S1": 3,
+   "B1": 25.68,
+   "S1": 1.68,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/3",
@@ -58005,8 +58412,8 @@
      "A": 3,
      "H": 15,
      "N": 29.5,
-     "B": 27,
-     "fill": 91.5,
+     "B": 25.68,
+     "fill": 87.1,
      "ok": true
     },
     {
@@ -58014,8 +58421,8 @@
      "A": 3,
      "H": 15,
      "N": 30.54,
-     "B": 27,
-     "fill": 88.4,
+     "B": 25.68,
+     "fill": 84.1,
      "ok": true
     },
     {
@@ -58023,8 +58430,8 @@
      "A": 4,
      "H": 15,
      "N": 31.57,
-     "B": 30,
-     "fill": 95,
+     "B": 28.68,
+     "fill": 90.8,
      "ok": true
     },
     {
@@ -58032,8 +58439,8 @@
      "A": 4,
      "H": 15,
      "N": 32.61,
-     "B": 30,
-     "fill": 92,
+     "B": 28.68,
+     "fill": 87.9,
      "ok": true
     },
     {
@@ -58041,8 +58448,8 @@
      "A": 4,
      "H": 15,
      "N": 33.66,
-     "B": 30,
-     "fill": 89.1,
+     "B": 28.68,
+     "fill": 85.2,
      "ok": true
     },
     {
@@ -58050,8 +58457,8 @@
      "A": 4,
      "H": 15,
      "N": 34.71,
-     "B": 30,
-     "fill": 86.4,
+     "B": 28.68,
+     "fill": 82.6,
      "ok": true
     },
     {
@@ -58059,8 +58466,8 @@
      "A": 4,
      "H": 18,
      "N": 35.77,
-     "B": 33,
-     "fill": 92.3,
+     "B": 31.68,
+     "fill": 88.6,
      "ok": true
     },
     {
@@ -58068,8 +58475,8 @@
      "A": 4,
      "H": 18,
      "N": 36.83,
-     "B": 33,
-     "fill": 89.6,
+     "B": 31.68,
+     "fill": 86,
      "ok": true
     },
     {
@@ -58077,8 +58484,8 @@
      "A": 4,
      "H": 18,
      "N": 37.9,
-     "B": 33,
-     "fill": 87.1,
+     "B": 31.68,
+     "fill": 83.6,
      "ok": true
     },
     {
@@ -58086,8 +58493,8 @@
      "A": 4,
      "H": 18,
      "N": 38.97,
-     "B": 33,
-     "fill": 84.7,
+     "B": 31.68,
+     "fill": 81.3,
      "ok": true
     }
    ],
@@ -62578,10 +62985,10 @@
    "wait": 2,
    "lumber": 2,
    "skills": "Delivery 1",
-   "levelSkills": "9",
+   "levelSkills": "",
    "fillL1": 90.4,
    "fillL5": 87.9,
-   "fillL10": 91,
+   "fillL10": 83.4,
    "N1": 30.44,
    "B1": 27.53,
    "S1": 2.53,
@@ -62666,8 +63073,8 @@
      "A": 5,
      "H": 16,
      "N": 39.08,
-     "B": 36.56,
-     "fill": 93.6,
+     "B": 33.53,
+     "fill": 85.8,
      "ok": true
     },
     {
@@ -62675,8 +63082,8 @@
      "A": 5,
      "H": 16,
      "N": 40.18,
-     "B": 36.56,
-     "fill": 91,
+     "B": 33.53,
+     "fill": 83.4,
      "ok": true
     }
    ],
@@ -69472,14 +69879,14 @@
    "health": 8,
    "wait": 2,
    "lumber": 0,
-   "skills": "Forestry 1, Plunder",
+   "skills": "Delivery 1, Plunder",
    "levelSkills": "",
-   "fillL1": 92.4,
-   "fillL5": 84.6,
-   "fillL10": 92.6,
+   "fillL1": 90.2,
+   "fillL5": 82.6,
+   "fillL10": 91,
    "N1": 22.73,
-   "B1": 21,
-   "S1": 4,
+   "B1": 20.5,
+   "S1": 3.5,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/4",
@@ -69489,8 +69896,8 @@
      "A": 3,
      "H": 8,
      "N": 22.73,
-     "B": 21,
-     "fill": 92.4,
+     "B": 20.5,
+     "fill": 90.2,
      "ok": true
     },
     {
@@ -69498,8 +69905,8 @@
      "A": 3,
      "H": 8,
      "N": 23.54,
-     "B": 21,
-     "fill": 89.2,
+     "B": 20.5,
+     "fill": 87.1,
      "ok": true
     },
     {
@@ -69507,8 +69914,8 @@
      "A": 3,
      "H": 9,
      "N": 24.36,
-     "B": 22,
-     "fill": 90.3,
+     "B": 21.5,
+     "fill": 88.3,
      "ok": true
     },
     {
@@ -69516,8 +69923,8 @@
      "A": 3,
      "H": 9,
      "N": 25.19,
-     "B": 22,
-     "fill": 87.3,
+     "B": 21.5,
+     "fill": 85.4,
      "ok": true
     },
     {
@@ -69525,8 +69932,8 @@
      "A": 3,
      "H": 9,
      "N": 26.02,
-     "B": 22,
-     "fill": 84.6,
+     "B": 21.5,
+     "fill": 82.6,
      "ok": true
     },
     {
@@ -69534,8 +69941,8 @@
      "A": 3,
      "H": 9,
      "N": 26.85,
-     "B": 22,
-     "fill": 81.9,
+     "B": 21.5,
+     "fill": 80.1,
      "ok": true
     },
     {
@@ -69543,8 +69950,8 @@
      "A": 4,
      "H": 10,
      "N": 27.69,
-     "B": 26,
-     "fill": 93.9,
+     "B": 25.5,
+     "fill": 92.1,
      "ok": true
     },
     {
@@ -69552,8 +69959,8 @@
      "A": 4,
      "H": 10,
      "N": 28.53,
-     "B": 26,
-     "fill": 91.1,
+     "B": 25.5,
+     "fill": 89.4,
      "ok": true
     },
     {
@@ -69561,8 +69968,8 @@
      "A": 4,
      "H": 10,
      "N": 29.38,
-     "B": 26,
-     "fill": 88.5,
+     "B": 25.5,
+     "fill": 86.8,
      "ok": true
     },
     {
@@ -69570,17 +69977,17 @@
      "A": 4,
      "H": 12,
      "N": 30.23,
-     "B": 28,
-     "fill": 92.6,
+     "B": 27.5,
+     "fill": 91,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L6 81.9% (10.5 under its L1 fill)"
+    "L6 80.1% (10.1 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L6 81.9% (10.5 under its L1 fill)"
+    "B2 stall: L6 80.1% (10.1 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -89793,14 +90200,14 @@
    "health": 16,
    "wait": 1,
    "lumber": 0,
-   "skills": "Tide, Forestry 1, On Ready: buff",
+   "skills": "Tide, Thorns 1, On Ready: buff",
    "levelSkills": "",
-   "fillL1": 93.5,
-   "fillL5": 85.8,
-   "fillL10": 87.8,
+   "fillL1": 94.3,
+   "fillL5": 86.4,
+   "fillL10": 88.3,
    "N1": 21.39,
-   "B1": 20.01,
-   "S1": 4.01,
+   "B1": 20.17,
+   "S1": 4.17,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "0/5",
@@ -89810,8 +90217,8 @@
      "A": 0,
      "H": 16,
      "N": 21.39,
-     "B": 20.01,
-     "fill": 93.5,
+     "B": 20.17,
+     "fill": 94.3,
      "ok": true
     },
     {
@@ -89819,8 +90226,8 @@
      "A": 0,
      "H": 16,
      "N": 22.16,
-     "B": 20.01,
-     "fill": 90.3,
+     "B": 20.17,
+     "fill": 91,
      "ok": true
     },
     {
@@ -89828,8 +90235,8 @@
      "A": 0,
      "H": 16,
      "N": 22.93,
-     "B": 20.01,
-     "fill": 87.3,
+     "B": 20.17,
+     "fill": 88,
      "ok": true
     },
     {
@@ -89837,8 +90244,8 @@
      "A": 0,
      "H": 17,
      "N": 23.71,
-     "B": 21.01,
-     "fill": 88.6,
+     "B": 21.17,
+     "fill": 89.3,
      "ok": true
     },
     {
@@ -89846,8 +90253,8 @@
      "A": 0,
      "H": 17,
      "N": 24.5,
-     "B": 21.01,
-     "fill": 85.8,
+     "B": 21.17,
+     "fill": 86.4,
      "ok": true
     },
     {
@@ -89855,8 +90262,8 @@
      "A": 0,
      "H": 17,
      "N": 25.29,
-     "B": 21.01,
-     "fill": 83.1,
+     "B": 21.17,
+     "fill": 83.7,
      "ok": true
     },
     {
@@ -89864,8 +90271,8 @@
      "A": 0,
      "H": 19,
      "N": 26.08,
-     "B": 23.01,
-     "fill": 88.2,
+     "B": 23.17,
+     "fill": 88.8,
      "ok": true
     },
     {
@@ -89873,8 +90280,8 @@
      "A": 0,
      "H": 19,
      "N": 26.89,
-     "B": 23.01,
-     "fill": 85.6,
+     "B": 23.17,
+     "fill": 86.2,
      "ok": true
     },
     {
@@ -89882,8 +90289,8 @@
      "A": 0,
      "H": 19,
      "N": 27.69,
-     "B": 23.01,
-     "fill": 83.1,
+     "B": 23.17,
+     "fill": 83.7,
      "ok": true
     },
     {
@@ -89891,17 +90298,17 @@
      "A": 0,
      "H": 21,
      "N": 28.5,
-     "B": 25.01,
-     "fill": 87.8,
+     "B": 25.17,
+     "fill": 88.3,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L6 83.1% (10.4 under its L1 fill)"
+    "L6 83.7% (10.6 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L6 83.1% (10.4 under its L1 fill)"
+    "B2 stall: L6 83.7% (10.6 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -95137,8 +95544,8 @@
    "skills": "Tide, Inspiring 2",
    "levelSkills": "5",
    "fillL1": 96.5,
-   "fillL5": 91,
-   "fillL10": 83.5,
+   "fillL5": 95.8,
+   "fillL10": 87.6,
    "N1": 31.49,
    "B1": 30.4,
    "S1": 6.4,
@@ -95187,8 +95594,8 @@
      "A": 4,
      "H": 14,
      "N": 35.9,
-     "B": 32.67,
-     "fill": 91,
+     "B": 34.4,
+     "fill": 95.8,
      "ok": true
     },
     {
@@ -95196,8 +95603,8 @@
      "A": 4,
      "H": 14,
      "N": 37.02,
-     "B": 32.67,
-     "fill": 88.2,
+     "B": 34.4,
+     "fill": 92.9,
      "ok": true
     },
     {
@@ -95205,8 +95612,8 @@
      "A": 4,
      "H": 15,
      "N": 38.14,
-     "B": 33.67,
-     "fill": 88.3,
+     "B": 35.4,
+     "fill": 92.8,
      "ok": true
     },
     {
@@ -95214,8 +95621,8 @@
      "A": 4,
      "H": 15,
      "N": 39.27,
-     "B": 33.67,
-     "fill": 85.7,
+     "B": 35.4,
+     "fill": 90.1,
      "ok": true
     },
     {
@@ -95223,8 +95630,8 @@
      "A": 4,
      "H": 15,
      "N": 40.4,
-     "B": 33.67,
-     "fill": 83.3,
+     "B": 35.4,
+     "fill": 87.6,
      "ok": true
     },
     {
@@ -95232,18 +95639,14 @@
      "A": 4,
      "H": 16,
      "N": 41.53,
-     "B": 34.67,
-     "fill": 83.5,
+     "B": 36.4,
+     "fill": 87.6,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [
-    "L9 83.3% (13.2 under its L1 fill)"
-   ],
-   "flags": [
-    "B2 stall: L9 83.3% (13.2 under its L1 fill)"
-   ],
+   "stalls": [],
+   "flags": [],
    "owner": false,
    "power": {
     "n": 23,
@@ -95945,14 +96348,14 @@
    "health": 15,
    "wait": 2,
    "lumber": 3,
-   "skills": "Mighty, Siege 1",
+   "skills": "Mighty, Pulverise",
    "levelSkills": "",
-   "fillL1": 97.3,
-   "fillL5": 95,
-   "fillL10": 94.6,
+   "fillL1": 95.1,
+   "fillL5": 93,
+   "fillL10": 93,
    "N1": 36.86,
-   "B1": 35.86,
-   "S1": 5.86,
+   "B1": 35.05,
+   "S1": 5.05,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/7",
@@ -95962,8 +96365,8 @@
      "A": 5,
      "H": 15,
      "N": 36.86,
-     "B": 35.86,
-     "fill": 97.3,
+     "B": 35.05,
+     "fill": 95.1,
      "ok": true
     },
     {
@@ -95971,8 +96374,8 @@
      "A": 5,
      "H": 15,
      "N": 38.13,
-     "B": 35.86,
-     "fill": 94,
+     "B": 35.05,
+     "fill": 91.9,
      "ok": true
     },
     {
@@ -95980,8 +96383,8 @@
      "A": 5,
      "H": 15,
      "N": 39.4,
-     "B": 35.86,
-     "fill": 91,
+     "B": 35.05,
+     "fill": 89,
      "ok": true
     },
     {
@@ -95989,8 +96392,8 @@
      "A": 6,
      "H": 16,
      "N": 40.68,
-     "B": 39.86,
-     "fill": 98,
+     "B": 39.05,
+     "fill": 96,
      "ok": true
     },
     {
@@ -95998,8 +96401,8 @@
      "A": 6,
      "H": 16,
      "N": 41.97,
-     "B": 39.86,
-     "fill": 95,
+     "B": 39.05,
+     "fill": 93,
      "ok": true
     },
     {
@@ -96007,8 +96410,8 @@
      "A": 6,
      "H": 16,
      "N": 43.26,
-     "B": 39.86,
-     "fill": 92.1,
+     "B": 39.05,
+     "fill": 90.3,
      "ok": true
     },
     {
@@ -96016,8 +96419,8 @@
      "A": 6,
      "H": 18,
      "N": 44.55,
-     "B": 41.86,
-     "fill": 94,
+     "B": 41.05,
+     "fill": 92.1,
      "ok": true
     },
     {
@@ -96025,8 +96428,8 @@
      "A": 6,
      "H": 18,
      "N": 45.85,
-     "B": 41.86,
-     "fill": 91.3,
+     "B": 41.05,
+     "fill": 89.5,
      "ok": true
     },
     {
@@ -96034,8 +96437,8 @@
      "A": 6,
      "H": 18,
      "N": 47.15,
-     "B": 41.86,
-     "fill": 88.8,
+     "B": 41.05,
+     "fill": 87.1,
      "ok": true
     },
     {
@@ -96043,8 +96446,8 @@
      "A": 6,
      "H": 22,
      "N": 48.46,
-     "B": 45.86,
-     "fill": 94.6,
+     "B": 45.05,
+     "fill": 93,
      "ok": true
     }
    ],
@@ -96077,16 +96480,16 @@
    "health": 8,
    "wait": 1,
    "lumber": 0,
-   "skills": "Forestry 1, On Pitch: gain",
+   "skills": "Foraging 1",
    "levelSkills": "",
-   "fillL1": 92.5,
-   "fillL5": 92.9,
-   "fillL10": 86.8,
+   "fillL1": 72.5,
+   "fillL5": 75.4,
+   "fillL10": 71.8,
    "N1": 21.62,
-   "B1": 20,
-   "S1": 6,
+   "B1": 15.68,
+   "S1": 1.68,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/2",
    "curve": [
     {
@@ -96094,8 +96497,8 @@
      "A": 2,
      "H": 8,
      "N": 21.62,
-     "B": 20,
-     "fill": 92.5,
+     "B": 15.68,
+     "fill": 72.5,
      "ok": true
     },
     {
@@ -96103,8 +96506,8 @@
      "A": 2,
      "H": 8,
      "N": 22.4,
-     "B": 20,
-     "fill": 89.3,
+     "B": 15.68,
+     "fill": 70,
      "ok": true
     },
     {
@@ -96112,8 +96515,8 @@
      "A": 3,
      "H": 8,
      "N": 23.18,
-     "B": 23,
-     "fill": 99.2,
+     "B": 18.68,
+     "fill": 80.6,
      "ok": true
     },
     {
@@ -96121,8 +96524,8 @@
      "A": 3,
      "H": 8,
      "N": 23.97,
-     "B": 23,
-     "fill": 96,
+     "B": 18.68,
+     "fill": 77.9,
      "ok": true
     },
     {
@@ -96130,8 +96533,8 @@
      "A": 3,
      "H": 8,
      "N": 24.76,
-     "B": 23,
-     "fill": 92.9,
+     "B": 18.68,
+     "fill": 75.4,
      "ok": true
     },
     {
@@ -96139,8 +96542,8 @@
      "A": 3,
      "H": 8,
      "N": 25.56,
-     "B": 23,
-     "fill": 90,
+     "B": 18.68,
+     "fill": 73.1,
      "ok": true
     },
     {
@@ -96148,8 +96551,8 @@
      "A": 3,
      "H": 8,
      "N": 26.36,
-     "B": 23,
-     "fill": 87.3,
+     "B": 18.68,
+     "fill": 70.9,
      "ok": true
     },
     {
@@ -96157,8 +96560,8 @@
      "A": 3,
      "H": 8,
      "N": 27.17,
-     "B": 23,
-     "fill": 84.7,
+     "B": 18.68,
+     "fill": 68.8,
      "ok": true
     },
     {
@@ -96166,8 +96569,8 @@
      "A": 3,
      "H": 8,
      "N": 27.98,
-     "B": 23,
-     "fill": 82.2,
+     "B": 18.68,
+     "fill": 66.8,
      "ok": true
     },
     {
@@ -96175,17 +96578,15 @@
      "A": 3,
      "H": 10,
      "N": 28.8,
-     "B": 25,
-     "fill": 86.8,
+     "B": 20.68,
+     "fill": 71.8,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [
-    "L9 82.2% (10.3 under its L1 fill)"
-   ],
+   "stalls": [],
    "flags": [
-    "B2 stall: L9 82.2% (10.3 under its L1 fill)"
+    "B1 under 72.5%"
    ],
    "owner": false,
    "power": {
@@ -96196,7 +96597,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "2/8 -> 3/8 (86.4% at L1)"
   },
   {
    "id": "cinder-gecko",
@@ -97034,16 +97435,16 @@
    "health": 13,
    "wait": 3,
    "lumber": 3,
-   "skills": "Flying, Pounce 2, Bulwark 2",
+   "skills": "Flying, Pounce 2, Guardian",
    "levelSkills": "",
-   "fillL1": 95.4,
-   "fillL5": 88.9,
-   "fillL10": 87.9,
+   "fillL1": 78.2,
+   "fillL5": 73.8,
+   "fillL10": 74.8,
    "N1": 41.82,
-   "B1": 39.89,
-   "S1": 10.14,
+   "B1": 32.71,
+   "S1": 2.96,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/4",
    "curve": [
     {
@@ -97051,8 +97452,8 @@
      "A": 4,
      "H": 13,
      "N": 41.82,
-     "B": 39.89,
-     "fill": 95.4,
+     "B": 32.71,
+     "fill": 78.2,
      "ok": true
     },
     {
@@ -97060,8 +97461,8 @@
      "A": 4,
      "H": 14,
      "N": 43.25,
-     "B": 41.08,
-     "fill": 95,
+     "B": 33.9,
+     "fill": 78.4,
      "ok": true
     },
     {
@@ -97069,8 +97470,8 @@
      "A": 4,
      "H": 14,
      "N": 44.69,
-     "B": 41.08,
-     "fill": 91.9,
+     "B": 33.9,
+     "fill": 75.9,
      "ok": true
     },
     {
@@ -97078,8 +97479,8 @@
      "A": 4,
      "H": 15,
      "N": 46.13,
-     "B": 42.27,
-     "fill": 91.6,
+     "B": 35.09,
+     "fill": 76.1,
      "ok": true
     },
     {
@@ -97087,8 +97488,8 @@
      "A": 4,
      "H": 15,
      "N": 47.57,
-     "B": 42.27,
-     "fill": 88.9,
+     "B": 35.09,
+     "fill": 73.8,
      "ok": true
     },
     {
@@ -97096,8 +97497,8 @@
      "A": 4,
      "H": 16,
      "N": 49.02,
-     "B": 43.46,
-     "fill": 88.7,
+     "B": 36.28,
+     "fill": 74,
      "ok": true
     },
     {
@@ -97105,8 +97506,8 @@
      "A": 4,
      "H": 16,
      "N": 50.47,
-     "B": 43.46,
-     "fill": 86.1,
+     "B": 36.28,
+     "fill": 71.9,
      "ok": true
     },
     {
@@ -97114,8 +97515,8 @@
      "A": 4,
      "H": 16,
      "N": 51.93,
-     "B": 43.46,
-     "fill": 83.7,
+     "B": 36.28,
+     "fill": 69.9,
      "ok": true
     },
     {
@@ -97123,8 +97524,8 @@
      "A": 4,
      "H": 16,
      "N": 53.4,
-     "B": 43.46,
-     "fill": 81.4,
+     "B": 36.28,
+     "fill": 67.9,
      "ok": true
     },
     {
@@ -97132,17 +97533,18 @@
      "A": 5,
      "H": 17,
      "N": 54.87,
-     "B": 48.22,
-     "fill": 87.9,
+     "B": 41.04,
+     "fill": 74.8,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 81.4% (14 under its L1 fill)"
+    "L9 67.9% (10.3 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 81.4% (14 under its L1 fill)"
+    "B1 under 78.2%",
+    "B2 stall: L9 67.9% (10.3 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -97153,7 +97555,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "4/13 -> 4/16 (86.8% at L1)"
   },
   {
    "id": "firefly-swarm",
@@ -97704,25 +98106,25 @@
     "Map 32"
    ],
    "baseLevel": 1,
-   "attack": 4,
+   "attack": 3,
    "health": 10,
    "wait": 1,
    "lumber": 1,
-   "skills": "Pounce 2, Rend Play",
+   "skills": "Pounce 2, Mountain Climber",
    "levelSkills": "",
    "fillL1": 95.8,
    "fillL5": 87.1,
    "fillL10": 83.5,
    "N1": 27.11,
    "B1": 25.96,
-   "S1": 3.96,
+   "S1": 6.96,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "0/4",
    "curve": [
     {
      "L": 1,
-     "A": 4,
+     "A": 3,
      "H": 10,
      "N": 27.11,
      "B": 25.96,
@@ -97731,7 +98133,7 @@
     },
     {
      "L": 2,
-     "A": 4,
+     "A": 3,
      "H": 11,
      "N": 28.06,
      "B": 26.96,
@@ -97740,7 +98142,7 @@
     },
     {
      "L": 3,
-     "A": 4,
+     "A": 3,
      "H": 11,
      "N": 29.02,
      "B": 26.96,
@@ -97749,7 +98151,7 @@
     },
     {
      "L": 4,
-     "A": 4,
+     "A": 3,
      "H": 11,
      "N": 29.99,
      "B": 26.96,
@@ -97758,7 +98160,7 @@
     },
     {
      "L": 5,
-     "A": 4,
+     "A": 3,
      "H": 11,
      "N": 30.96,
      "B": 26.96,
@@ -97767,7 +98169,7 @@
     },
     {
      "L": 6,
-     "A": 4,
+     "A": 3,
      "H": 11,
      "N": 31.93,
      "B": 26.96,
@@ -97776,7 +98178,7 @@
     },
     {
      "L": 7,
-     "A": 4,
+     "A": 3,
      "H": 13,
      "N": 32.91,
      "B": 28.96,
@@ -97785,7 +98187,7 @@
     },
     {
      "L": 8,
-     "A": 4,
+     "A": 3,
      "H": 13,
      "N": 33.9,
      "B": 28.96,
@@ -97794,7 +98196,7 @@
     },
     {
      "L": 9,
-     "A": 4,
+     "A": 3,
      "H": 13,
      "N": 34.89,
      "B": 28.96,
@@ -97803,7 +98205,7 @@
     },
     {
      "L": 10,
-     "A": 4,
+     "A": 3,
      "H": 14,
      "N": 35.88,
      "B": 29.96,
@@ -99325,16 +99727,16 @@
    "health": 10,
    "wait": 1,
    "lumber": 1,
-   "skills": "Reach, Rend 2",
+   "skills": "Reach, Pierce 3",
    "levelSkills": "",
-   "fillL1": 93.3,
-   "fillL5": 91.4,
-   "fillL10": 87.2,
+   "fillL1": 75,
+   "fillL5": 75.4,
+   "fillL10": 73.4,
    "N1": 27.11,
-   "B1": 25.29,
-   "S1": 6.29,
+   "B1": 20.34,
+   "S1": 1.34,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/3",
    "curve": [
     {
@@ -99342,8 +99744,8 @@
      "A": 3,
      "H": 10,
      "N": 27.11,
-     "B": 25.29,
-     "fill": 93.3,
+     "B": 20.34,
+     "fill": 75,
      "ok": true
     },
     {
@@ -99351,8 +99753,8 @@
      "A": 3,
      "H": 10,
      "N": 28.06,
-     "B": 25.29,
-     "fill": 90.1,
+     "B": 20.34,
+     "fill": 72.5,
      "ok": true
     },
     {
@@ -99360,8 +99762,8 @@
      "A": 3,
      "H": 10,
      "N": 29.02,
-     "B": 25.29,
-     "fill": 87.1,
+     "B": 20.34,
+     "fill": 70.1,
      "ok": true
     },
     {
@@ -99369,8 +99771,8 @@
      "A": 4,
      "H": 10,
      "N": 29.99,
-     "B": 28.29,
-     "fill": 94.3,
+     "B": 23.34,
+     "fill": 77.8,
      "ok": true
     },
     {
@@ -99378,8 +99780,8 @@
      "A": 4,
      "H": 10,
      "N": 30.96,
-     "B": 28.29,
-     "fill": 91.4,
+     "B": 23.34,
+     "fill": 75.4,
      "ok": true
     },
     {
@@ -99387,8 +99789,8 @@
      "A": 4,
      "H": 10,
      "N": 31.93,
-     "B": 28.29,
-     "fill": 88.6,
+     "B": 23.34,
+     "fill": 73.1,
      "ok": true
     },
     {
@@ -99396,8 +99798,8 @@
      "A": 4,
      "H": 12,
      "N": 32.91,
-     "B": 30.29,
-     "fill": 92,
+     "B": 25.34,
+     "fill": 77,
      "ok": true
     },
     {
@@ -99405,8 +99807,8 @@
      "A": 4,
      "H": 12,
      "N": 33.9,
-     "B": 30.29,
-     "fill": 89.4,
+     "B": 25.34,
+     "fill": 74.7,
      "ok": true
     },
     {
@@ -99414,8 +99816,8 @@
      "A": 4,
      "H": 12,
      "N": 34.89,
-     "B": 30.29,
-     "fill": 86.8,
+     "B": 25.34,
+     "fill": 72.6,
      "ok": true
     },
     {
@@ -99423,14 +99825,16 @@
      "A": 4,
      "H": 13,
      "N": 35.88,
-     "B": 31.29,
-     "fill": 87.2,
+     "B": 26.34,
+     "fill": 73.4,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [],
-   "flags": [],
+   "flags": [
+    "B1 under 75%"
+   ],
    "owner": false,
    "power": {
     "n": 26,
@@ -99440,7 +99844,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "3/10 -> 4/12 (93.5% at L1)"
   },
   {
    "id": "mountain-goat-climber",
@@ -99867,14 +100271,14 @@
    "health": 9,
    "wait": 1,
    "lumber": 1,
-   "skills": "Venomous 2, Armor 2",
+   "skills": "Venomous 2, Rend Play",
    "levelSkills": "",
-   "fillL1": 97.6,
-   "fillL5": 95.1,
-   "fillL10": 90.4,
+   "fillL1": 87.6,
+   "fillL5": 86.4,
+   "fillL10": 82.9,
    "N1": 27.11,
-   "B1": 26.45,
-   "S1": 8.45,
+   "B1": 23.75,
+   "S1": 5.75,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/3",
@@ -99884,8 +100288,8 @@
      "A": 3,
      "H": 9,
      "N": 27.11,
-     "B": 26.45,
-     "fill": 97.6,
+     "B": 23.75,
+     "fill": 87.6,
      "ok": true
     },
     {
@@ -99893,8 +100297,8 @@
      "A": 3,
      "H": 9,
      "N": 28.06,
-     "B": 26.45,
-     "fill": 94.3,
+     "B": 23.75,
+     "fill": 84.6,
      "ok": true
     },
     {
@@ -99902,8 +100306,8 @@
      "A": 3,
      "H": 11,
      "N": 29.02,
-     "B": 28.45,
-     "fill": 98,
+     "B": 25.75,
+     "fill": 88.7,
      "ok": true
     },
     {
@@ -99911,8 +100315,8 @@
      "A": 3,
      "H": 12,
      "N": 29.99,
-     "B": 29.45,
-     "fill": 98.2,
+     "B": 26.75,
+     "fill": 89.2,
      "ok": true
     },
     {
@@ -99920,8 +100324,8 @@
      "A": 3,
      "H": 12,
      "N": 30.96,
-     "B": 29.45,
-     "fill": 95.1,
+     "B": 26.75,
+     "fill": 86.4,
      "ok": true
     },
     {
@@ -99929,8 +100333,8 @@
      "A": 3,
      "H": 12,
      "N": 31.93,
-     "B": 29.45,
-     "fill": 92.2,
+     "B": 26.75,
+     "fill": 83.8,
      "ok": true
     },
     {
@@ -99938,8 +100342,8 @@
      "A": 3,
      "H": 12,
      "N": 32.91,
-     "B": 29.45,
-     "fill": 89.5,
+     "B": 26.75,
+     "fill": 81.3,
      "ok": true
     },
     {
@@ -99947,8 +100351,8 @@
      "A": 3,
      "H": 12,
      "N": 33.9,
-     "B": 29.45,
-     "fill": 86.9,
+     "B": 26.75,
+     "fill": 78.9,
      "ok": true
     },
     {
@@ -99956,8 +100360,8 @@
      "A": 3,
      "H": 12,
      "N": 34.89,
-     "B": 29.45,
-     "fill": 84.4,
+     "B": 26.75,
+     "fill": 76.7,
      "ok": true
     },
     {
@@ -99965,17 +100369,17 @@
      "A": 4,
      "H": 12,
      "N": 35.88,
-     "B": 32.45,
-     "fill": 90.4,
+     "B": 29.75,
+     "fill": 82.9,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 84.4% (13.2 under its L1 fill)"
+    "L9 76.7% (10.9 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 84.4% (13.2 under its L1 fill)"
+    "B2 stall: L9 76.7% (10.9 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -100003,25 +100407,25 @@
    "health": 11,
    "wait": 2,
    "lumber": 1,
-   "skills": "Flying, Keen Sense, Nocturnal 2, Expose 1",
+   "skills": "Flying, Nocturnal 2, Expose 1, Prepare 1",
    "levelSkills": "",
-   "fillL1": 93.7,
-   "fillL5": 85.6,
-   "fillL10": 86.3,
+   "fillL1": 99.6,
+   "fillL5": 87.3,
+   "fillL10": 87.7,
    "N1": 29.15,
-   "B1": 27.3,
-   "S1": 3.5,
+   "B1": 29.03,
+   "S1": 5.23,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "1/2",
+   "gainedL1to10": "1/1",
    "curve": [
     {
      "L": 1,
      "A": 3,
      "H": 11,
      "N": 29.15,
-     "B": 27.3,
-     "fill": 93.7,
+     "B": 29.03,
+     "fill": 99.6,
      "ok": true
     },
     {
@@ -100029,8 +100433,8 @@
      "A": 3,
      "H": 11,
      "N": 30.17,
-     "B": 27.3,
-     "fill": 90.5,
+     "B": 29.03,
+     "fill": 96.2,
      "ok": true
     },
     {
@@ -100038,80 +100442,80 @@
      "A": 3,
      "H": 11,
      "N": 31.2,
-     "B": 27.3,
-     "fill": 87.5,
+     "B": 29.03,
+     "fill": 93,
      "ok": true
     },
     {
      "L": 4,
      "A": 3,
-     "H": 12,
+     "H": 11,
      "N": 32.23,
-     "B": 28.49,
-     "fill": 88.4,
+     "B": 29.03,
+     "fill": 90.1,
      "ok": true
     },
     {
      "L": 5,
      "A": 3,
-     "H": 12,
+     "H": 11,
      "N": 33.27,
-     "B": 28.49,
-     "fill": 85.6,
+     "B": 29.03,
+     "fill": 87.3,
      "ok": true
     },
     {
      "L": 6,
      "A": 3,
-     "H": 12,
+     "H": 11,
      "N": 34.31,
-     "B": 28.49,
-     "fill": 83,
+     "B": 29.03,
+     "fill": 84.6,
      "ok": true
     },
     {
      "L": 7,
      "A": 4,
-     "H": 12,
+     "H": 11,
      "N": 35.35,
-     "B": 32.06,
-     "fill": 90.7,
+     "B": 32.6,
+     "fill": 92.2,
      "ok": true
     },
     {
      "L": 8,
      "A": 4,
-     "H": 12,
+     "H": 11,
      "N": 36.4,
-     "B": 32.06,
-     "fill": 88.1,
+     "B": 32.6,
+     "fill": 89.6,
      "ok": true
     },
     {
      "L": 9,
      "A": 4,
-     "H": 12,
+     "H": 11,
      "N": 37.46,
-     "B": 32.06,
-     "fill": 85.6,
+     "B": 32.6,
+     "fill": 87,
      "ok": true
     },
     {
      "L": 10,
      "A": 4,
-     "H": 13,
+     "H": 12,
      "N": 38.52,
-     "B": 33.25,
-     "fill": 86.3,
+     "B": 33.79,
+     "fill": 87.7,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L6 83% (10.7 under its L1 fill)"
+    "L6 84.6% (15 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L6 83% (10.7 under its L1 fill)"
+    "B2 stall: L6 84.6% (15 under its L1 fill)"
    ],
    "owner": true,
    "power": {
@@ -100269,17 +100673,17 @@
    ],
    "baseLevel": 1,
    "attack": 0,
-   "health": 17,
+   "health": 14,
    "wait": 1,
    "lumber": 0,
-   "skills": "Sturdy, On Death: damage",
+   "skills": "Sturdy, Thorns 1",
    "levelSkills": "",
-   "fillL1": 94.4,
-   "fillL5": 90.5,
-   "fillL10": 91.7,
+   "fillL1": 92.6,
+   "fillL5": 89,
+   "fillL10": 90.4,
    "N1": 21.62,
-   "B1": 20.41,
-   "S1": 3.41,
+   "B1": 20.03,
+   "S1": 6.03,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "0/6",
@@ -100287,91 +100691,91 @@
     {
      "L": 1,
      "A": 0,
-     "H": 17,
+     "H": 14,
      "N": 21.62,
-     "B": 20.41,
-     "fill": 94.4,
+     "B": 20.03,
+     "fill": 92.6,
      "ok": true
     },
     {
      "L": 2,
      "A": 0,
-     "H": 17,
+     "H": 14,
      "N": 22.4,
-     "B": 20.41,
-     "fill": 91.1,
+     "B": 20.03,
+     "fill": 89.4,
      "ok": true
     },
     {
      "L": 3,
      "A": 0,
-     "H": 17,
+     "H": 14,
      "N": 23.18,
-     "B": 20.41,
-     "fill": 88.1,
+     "B": 20.03,
+     "fill": 86.4,
      "ok": true
     },
     {
      "L": 4,
      "A": 0,
-     "H": 19,
+     "H": 16,
      "N": 23.97,
-     "B": 22.41,
-     "fill": 93.5,
+     "B": 22.03,
+     "fill": 91.9,
      "ok": true
     },
     {
      "L": 5,
      "A": 0,
-     "H": 19,
+     "H": 16,
      "N": 24.76,
-     "B": 22.41,
-     "fill": 90.5,
+     "B": 22.03,
+     "fill": 89,
      "ok": true
     },
     {
      "L": 6,
      "A": 0,
-     "H": 19,
+     "H": 16,
      "N": 25.56,
-     "B": 22.41,
-     "fill": 87.7,
+     "B": 22.03,
+     "fill": 86.2,
      "ok": true
     },
     {
      "L": 7,
      "A": 0,
-     "H": 21,
+     "H": 18,
      "N": 26.36,
-     "B": 24.41,
-     "fill": 92.6,
+     "B": 24.03,
+     "fill": 91.2,
      "ok": true
     },
     {
      "L": 8,
      "A": 0,
-     "H": 21,
+     "H": 18,
      "N": 27.17,
-     "B": 24.41,
-     "fill": 89.8,
+     "B": 24.03,
+     "fill": 88.4,
      "ok": true
     },
     {
      "L": 9,
      "A": 0,
-     "H": 21,
+     "H": 18,
      "N": 27.98,
-     "B": 24.41,
-     "fill": 87.2,
+     "B": 24.03,
+     "fill": 85.9,
      "ok": true
     },
     {
      "L": 10,
      "A": 0,
-     "H": 23,
+     "H": 20,
      "N": 28.8,
-     "B": 26.41,
-     "fill": 91.7,
+     "B": 26.03,
+     "fill": 90.4,
      "ok": true
     }
    ],
@@ -101347,118 +101751,119 @@
    ],
    "baseLevel": 1,
    "attack": 2,
-   "health": 8,
+   "health": 6,
    "wait": 0,
    "lumber": 0,
-   "skills": "Evasive, Offspring 1",
+   "skills": "Evasive, Swift",
    "levelSkills": "",
-   "fillL1": 94.5,
-   "fillL5": 82.3,
-   "fillL10": 90.6,
+   "fillL1": 79.4,
+   "fillL5": 69.1,
+   "fillL10": 79,
    "N1": 17.83,
-   "B1": 16.85,
+   "B1": 14.16,
    "S1": 0,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/1",
    "curve": [
     {
      "L": 1,
      "A": 2,
-     "H": 8,
+     "H": 6,
      "N": 17.83,
-     "B": 16.85,
-     "fill": 94.5,
+     "B": 14.16,
+     "fill": 79.4,
      "ok": true
     },
     {
      "L": 2,
      "A": 2,
-     "H": 8,
+     "H": 6,
      "N": 18.48,
-     "B": 16.85,
-     "fill": 91.2,
+     "B": 14.16,
+     "fill": 76.6,
      "ok": true
     },
     {
      "L": 3,
      "A": 2,
-     "H": 8,
+     "H": 6,
      "N": 19.14,
-     "B": 16.85,
-     "fill": 88,
+     "B": 14.16,
+     "fill": 74,
      "ok": true
     },
     {
      "L": 4,
      "A": 2,
-     "H": 8,
+     "H": 6,
      "N": 19.81,
-     "B": 16.85,
-     "fill": 85.1,
+     "B": 14.16,
+     "fill": 71.5,
      "ok": true
     },
     {
      "L": 5,
      "A": 2,
-     "H": 8,
+     "H": 6,
      "N": 20.48,
-     "B": 16.85,
-     "fill": 82.3,
+     "B": 14.16,
+     "fill": 69.1,
      "ok": true
     },
     {
      "L": 6,
      "A": 2,
-     "H": 8,
+     "H": 6,
      "N": 21.15,
-     "B": 16.85,
-     "fill": 79.7,
+     "B": 14.16,
+     "fill": 67,
      "ok": true
     },
     {
      "L": 7,
      "A": 3,
-     "H": 8,
+     "H": 6,
      "N": 21.83,
-     "B": 20.46,
-     "fill": 93.7,
+     "B": 17.7,
+     "fill": 81.1,
      "ok": true
     },
     {
      "L": 8,
      "A": 3,
-     "H": 8,
+     "H": 6,
      "N": 22.52,
-     "B": 20.46,
-     "fill": 90.9,
+     "B": 17.7,
+     "fill": 78.6,
      "ok": true
     },
     {
      "L": 9,
      "A": 3,
-     "H": 8,
+     "H": 6,
      "N": 23.21,
-     "B": 20.46,
-     "fill": 88.2,
+     "B": 17.7,
+     "fill": 76.3,
      "ok": true
     },
     {
      "L": 10,
      "A": 3,
-     "H": 9,
+     "H": 7,
      "N": 23.91,
-     "B": 21.66,
-     "fill": 90.6,
+     "B": 18.88,
+     "fill": 79,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L6 79.7% (14.8 under its L1 fill)"
+    "L6 67% (12.4 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L6 79.7% (14.8 under its L1 fill)"
+    "B1 under 79.4%",
+    "B2 stall: L6 67% (12.4 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -101469,7 +101874,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "2/6 -> 2/7 (86% at L1)"
   },
   {
    "id": "stalactite-golem",
@@ -102290,26 +102695,26 @@
     "Map 21"
    ],
    "baseLevel": 1,
-   "attack": 3,
-   "health": 11,
+   "attack": 2,
+   "health": 9,
    "wait": 1,
    "lumber": 1,
-   "skills": "Momentum, Ambush 2",
+   "skills": "Pack 2, Ambush 2",
    "levelSkills": "",
    "fillL1": 92.5,
    "fillL5": 84.5,
    "fillL10": 88,
    "N1": 24.77,
    "B1": 22.92,
-   "S1": 2.92,
+   "S1": 7.92,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/3",
    "curve": [
     {
      "L": 1,
-     "A": 3,
-     "H": 11,
+     "A": 2,
+     "H": 9,
      "N": 24.77,
      "B": 22.92,
      "fill": 92.5,
@@ -102317,8 +102722,8 @@
     },
     {
      "L": 2,
-     "A": 3,
-     "H": 11,
+     "A": 2,
+     "H": 9,
      "N": 25.65,
      "B": 22.92,
      "fill": 89.4,
@@ -102326,8 +102731,8 @@
     },
     {
      "L": 3,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 10,
      "N": 26.54,
      "B": 23.92,
      "fill": 90.1,
@@ -102335,8 +102740,8 @@
     },
     {
      "L": 4,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 10,
      "N": 27.43,
      "B": 23.92,
      "fill": 87.2,
@@ -102344,8 +102749,8 @@
     },
     {
      "L": 5,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 10,
      "N": 28.32,
      "B": 23.92,
      "fill": 84.5,
@@ -102353,8 +102758,8 @@
     },
     {
      "L": 6,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 10,
      "N": 29.22,
      "B": 23.92,
      "fill": 81.9,
@@ -102362,8 +102767,8 @@
     },
     {
      "L": 7,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 10,
      "N": 30.13,
      "B": 26.92,
      "fill": 89.3,
@@ -102371,8 +102776,8 @@
     },
     {
      "L": 8,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 10,
      "N": 31.04,
      "B": 26.92,
      "fill": 86.7,
@@ -102380,8 +102785,8 @@
     },
     {
      "L": 9,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 10,
      "N": 31.95,
      "B": 26.92,
      "fill": 84.3,
@@ -102389,8 +102794,8 @@
     },
     {
      "L": 10,
-     "A": 4,
-     "H": 14,
+     "A": 3,
+     "H": 12,
      "N": 32.87,
      "B": 28.92,
      "fill": 88,
@@ -102561,16 +102966,16 @@
    "health": 24,
    "wait": 5,
    "lumber": 3,
-   "skills": "Daunt 2, Bulwark 2",
+   "skills": "Daunt 2, Guardian",
    "levelSkills": "",
-   "fillL1": 96.7,
-   "fillL5": 90.1,
-   "fillL10": 88.3,
+   "fillL1": 83.3,
+   "fillL5": 78.3,
+   "fillL10": 78,
    "N1": 53.5,
-   "B1": 51.74,
-   "S1": 9.74,
+   "B1": 44.56,
+   "S1": 2.56,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "2/4",
    "curve": [
     {
@@ -102578,8 +102983,8 @@
      "A": 6,
      "H": 24,
      "N": 53.5,
-     "B": 51.74,
-     "fill": 96.7,
+     "B": 44.56,
+     "fill": 83.3,
      "ok": true
     },
     {
@@ -102587,8 +102992,8 @@
      "A": 6,
      "H": 24,
      "N": 55.3,
-     "B": 51.74,
-     "fill": 93.6,
+     "B": 44.56,
+     "fill": 80.6,
      "ok": true
     },
     {
@@ -102596,8 +103001,8 @@
      "A": 6,
      "H": 24,
      "N": 57.12,
-     "B": 51.74,
-     "fill": 90.6,
+     "B": 44.56,
+     "fill": 78,
      "ok": true
     },
     {
@@ -102605,8 +103010,8 @@
      "A": 7,
      "H": 24,
      "N": 58.93,
-     "B": 54.74,
-     "fill": 92.9,
+     "B": 47.56,
+     "fill": 80.7,
      "ok": true
     },
     {
@@ -102614,8 +103019,8 @@
      "A": 7,
      "H": 24,
      "N": 60.75,
-     "B": 54.74,
-     "fill": 90.1,
+     "B": 47.56,
+     "fill": 78.3,
      "ok": true
     },
     {
@@ -102623,8 +103028,8 @@
      "A": 7,
      "H": 25,
      "N": 62.58,
-     "B": 55.74,
-     "fill": 89.1,
+     "B": 48.56,
+     "fill": 77.6,
      "ok": true
     },
     {
@@ -102632,8 +103037,8 @@
      "A": 7,
      "H": 27,
      "N": 64.41,
-     "B": 57.74,
-     "fill": 89.6,
+     "B": 50.56,
+     "fill": 78.5,
      "ok": true
     },
     {
@@ -102641,8 +103046,8 @@
      "A": 7,
      "H": 27,
      "N": 66.25,
-     "B": 57.74,
-     "fill": 87.2,
+     "B": 50.56,
+     "fill": 76.3,
      "ok": true
     },
     {
@@ -102650,8 +103055,8 @@
      "A": 7,
      "H": 28,
      "N": 68.09,
-     "B": 58.74,
-     "fill": 86.3,
+     "B": 51.56,
+     "fill": 75.7,
      "ok": true
     },
     {
@@ -102659,14 +103064,16 @@
      "A": 8,
      "H": 28,
      "N": 69.93,
-     "B": 61.74,
-     "fill": 88.3,
+     "B": 54.56,
+     "fill": 78,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [],
-   "flags": [],
+   "flags": [
+    "B1 under 83.3%"
+   ],
    "owner": false,
    "power": {
     "n": -5,
@@ -102676,7 +103083,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "6/24 -> 7/24 (88.9% at L1)"
   },
   {
    "id": "wolf-pack-runner",
@@ -102825,14 +103232,14 @@
    "health": 10,
    "wait": 1,
    "lumber": 1,
-   "skills": "Sturdy, Momentum",
+   "skills": "Sturdy, Prepare 1",
    "levelSkills": "",
-   "fillL1": 89.9,
-   "fillL5": 88.8,
-   "fillL10": 91.1,
+   "fillL1": 91.8,
+   "fillL5": 90.5,
+   "fillL10": 92.5,
    "N1": 25.94,
-   "B1": 23.31,
-   "S1": 4.31,
+   "B1": 23.81,
+   "S1": 4.81,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/5",
@@ -102842,8 +103249,8 @@
      "A": 3,
      "H": 10,
      "N": 25.94,
-     "B": 23.31,
-     "fill": 89.9,
+     "B": 23.81,
+     "fill": 91.8,
      "ok": true
     },
     {
@@ -102851,8 +103258,8 @@
      "A": 3,
      "H": 10,
      "N": 26.86,
-     "B": 23.31,
-     "fill": 86.8,
+     "B": 23.81,
+     "fill": 88.6,
      "ok": true
     },
     {
@@ -102860,8 +103267,8 @@
      "A": 4,
      "H": 10,
      "N": 27.78,
-     "B": 26.31,
-     "fill": 94.7,
+     "B": 26.81,
+     "fill": 96.5,
      "ok": true
     },
     {
@@ -102869,8 +103276,8 @@
      "A": 4,
      "H": 10,
      "N": 28.71,
-     "B": 26.31,
-     "fill": 91.6,
+     "B": 26.81,
+     "fill": 93.4,
      "ok": true
     },
     {
@@ -102878,8 +103285,8 @@
      "A": 4,
      "H": 10,
      "N": 29.64,
-     "B": 26.31,
-     "fill": 88.8,
+     "B": 26.81,
+     "fill": 90.5,
      "ok": true
     },
     {
@@ -102887,8 +103294,8 @@
      "A": 4,
      "H": 10,
      "N": 30.58,
-     "B": 26.31,
-     "fill": 86,
+     "B": 26.81,
+     "fill": 87.7,
      "ok": true
     },
     {
@@ -102896,8 +103303,8 @@
      "A": 4,
      "H": 13,
      "N": 31.52,
-     "B": 29.31,
-     "fill": 93,
+     "B": 29.81,
+     "fill": 94.6,
      "ok": true
     },
     {
@@ -102905,8 +103312,8 @@
      "A": 4,
      "H": 13,
      "N": 32.47,
-     "B": 29.31,
-     "fill": 90.3,
+     "B": 29.81,
+     "fill": 91.8,
      "ok": true
     },
     {
@@ -102914,8 +103321,8 @@
      "A": 4,
      "H": 13,
      "N": 33.42,
-     "B": 29.31,
-     "fill": 87.7,
+     "B": 29.81,
+     "fill": 89.2,
      "ok": true
     },
     {
@@ -102923,8 +103330,8 @@
      "A": 4,
      "H": 15,
      "N": 34.38,
-     "B": 31.31,
-     "fill": 91.1,
+     "B": 31.81,
+     "fill": 92.5,
      "ok": true
     }
    ],
@@ -103617,25 +104024,25 @@
    "health": 16,
    "wait": 2,
    "lumber": 1,
-   "skills": "Offspring 1, Ambush 2",
+   "skills": "Momentum, Ambush 2",
    "levelSkills": "",
-   "fillL1": 91.2,
-   "fillL5": 88.2,
-   "fillL10": 88,
+   "fillL1": 94,
+   "fillL5": 90.5,
+   "fillL10": 96.7,
    "N1": 32.89,
-   "B1": 29.98,
-   "S1": 1.42,
+   "B1": 30.92,
+   "S1": 2.92,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "2/2",
+   "gainedL1to10": "3/2",
    "curve": [
     {
      "L": 1,
      "A": 4,
      "H": 16,
      "N": 32.89,
-     "B": 29.98,
-     "fill": 91.2,
+     "B": 30.92,
+     "fill": 94,
      "ok": true
     },
     {
@@ -103643,8 +104050,8 @@
      "A": 4,
      "H": 16,
      "N": 34.03,
-     "B": 29.98,
-     "fill": 88.1,
+     "B": 30.92,
+     "fill": 90.9,
      "ok": true
     },
     {
@@ -103652,8 +104059,8 @@
      "A": 5,
      "H": 16,
      "N": 35.18,
-     "B": 33.04,
-     "fill": 93.9,
+     "B": 33.92,
+     "fill": 96.4,
      "ok": true
     },
     {
@@ -103661,8 +104068,8 @@
      "A": 5,
      "H": 16,
      "N": 36.33,
-     "B": 33.04,
-     "fill": 90.9,
+     "B": 33.92,
+     "fill": 93.4,
      "ok": true
     },
     {
@@ -103670,8 +104077,8 @@
      "A": 5,
      "H": 16,
      "N": 37.48,
-     "B": 33.04,
-     "fill": 88.2,
+     "B": 33.92,
+     "fill": 90.5,
      "ok": true
     },
     {
@@ -103679,8 +104086,8 @@
      "A": 5,
      "H": 16,
      "N": 38.65,
-     "B": 33.04,
-     "fill": 85.5,
+     "B": 33.92,
+     "fill": 87.8,
      "ok": true
     },
     {
@@ -103688,8 +104095,8 @@
      "A": 6,
      "H": 16,
      "N": 39.81,
-     "B": 36.1,
-     "fill": 90.7,
+     "B": 36.92,
+     "fill": 92.7,
      "ok": true
     },
     {
@@ -103697,8 +104104,8 @@
      "A": 6,
      "H": 16,
      "N": 40.98,
-     "B": 36.1,
-     "fill": 88.1,
+     "B": 36.92,
+     "fill": 90.1,
      "ok": true
     },
     {
@@ -103706,17 +104113,17 @@
      "A": 6,
      "H": 18,
      "N": 42.16,
-     "B": 38.14,
-     "fill": 90.5,
+     "B": 38.92,
+     "fill": 92.3,
      "ok": true
     },
     {
      "L": 10,
-     "A": 6,
+     "A": 7,
      "H": 18,
      "N": 43.34,
-     "B": 38.14,
-     "fill": 88,
+     "B": 41.92,
+     "fill": 96.7,
      "ok": true
     }
    ],
@@ -103878,17 +104285,17 @@
    ],
    "baseLevel": 1,
    "attack": 5,
-   "health": 14,
+   "health": 12,
    "wait": 2,
    "lumber": 1,
-   "skills": "Pulverise",
+   "skills": "Rend 2",
    "levelSkills": "",
-   "fillL1": 89,
-   "fillL5": 86.1,
-   "fillL10": 90.6,
+   "fillL1": 98.2,
+   "fillL5": 94.2,
+   "fillL10": 97.6,
    "N1": 32.89,
-   "B1": 29.26,
-   "S1": 0.26,
+   "B1": 32.29,
+   "S1": 5.29,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/7",
@@ -103896,91 +104303,91 @@
     {
      "L": 1,
      "A": 5,
-     "H": 14,
+     "H": 12,
      "N": 32.89,
-     "B": 29.26,
-     "fill": 89,
+     "B": 32.29,
+     "fill": 98.2,
      "ok": true
     },
     {
      "L": 2,
      "A": 5,
-     "H": 15,
+     "H": 13,
      "N": 34.03,
-     "B": 30.26,
-     "fill": 88.9,
+     "B": 33.29,
+     "fill": 97.8,
      "ok": true
     },
     {
      "L": 3,
      "A": 5,
-     "H": 15,
+     "H": 13,
      "N": 35.18,
-     "B": 30.26,
-     "fill": 86,
+     "B": 33.29,
+     "fill": 94.6,
      "ok": true
     },
     {
      "L": 4,
      "A": 5,
-     "H": 17,
+     "H": 15,
      "N": 36.33,
-     "B": 32.26,
-     "fill": 88.8,
+     "B": 35.29,
+     "fill": 97.1,
      "ok": true
     },
     {
      "L": 5,
      "A": 5,
-     "H": 17,
+     "H": 15,
      "N": 37.48,
-     "B": 32.26,
-     "fill": 86.1,
+     "B": 35.29,
+     "fill": 94.2,
      "ok": true
     },
     {
      "L": 6,
      "A": 5,
-     "H": 17,
+     "H": 15,
      "N": 38.65,
-     "B": 32.26,
-     "fill": 83.5,
+     "B": 35.29,
+     "fill": 91.3,
      "ok": true
     },
     {
      "L": 7,
      "A": 5,
-     "H": 20,
+     "H": 18,
      "N": 39.81,
-     "B": 35.26,
-     "fill": 88.6,
+     "B": 38.29,
+     "fill": 96.2,
      "ok": true
     },
     {
      "L": 8,
      "A": 5,
-     "H": 20,
+     "H": 18,
      "N": 40.98,
-     "B": 35.26,
-     "fill": 86,
+     "B": 38.29,
+     "fill": 93.4,
      "ok": true
     },
     {
      "L": 9,
      "A": 5,
-     "H": 20,
+     "H": 18,
      "N": 42.16,
-     "B": 35.26,
-     "fill": 83.6,
+     "B": 38.29,
+     "fill": 90.8,
      "ok": true
     },
     {
      "L": 10,
      "A": 6,
-     "H": 21,
+     "H": 19,
      "N": 43.34,
-     "B": 39.26,
-     "fill": 90.6,
+     "B": 42.29,
+     "fill": 97.6,
      "ok": true
     }
    ],
@@ -105342,17 +105749,17 @@
    ],
    "baseLevel": 1,
    "attack": 3,
-   "health": 11,
+   "health": 8,
    "wait": 1,
    "lumber": 1,
-   "skills": "Pounce 3, Anchor",
+   "skills": "Pounce 3, Mountain Climber",
    "levelSkills": "",
-   "fillL1": 91.7,
-   "fillL5": 90.1,
-   "fillL10": 83.3,
+   "fillL1": 93.6,
+   "fillL5": 91.7,
+   "fillL10": 84.7,
    "N1": 26.88,
-   "B1": 24.65,
-   "S1": 4.65,
+   "B1": 25.15,
+   "S1": 8.15,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/2",
@@ -105360,100 +105767,100 @@
     {
      "L": 1,
      "A": 3,
-     "H": 11,
+     "H": 8,
      "N": 26.88,
-     "B": 24.65,
-     "fill": 91.7,
+     "B": 25.15,
+     "fill": 93.6,
      "ok": true
     },
     {
      "L": 2,
      "A": 3,
-     "H": 11,
+     "H": 8,
      "N": 27.82,
-     "B": 24.65,
-     "fill": 88.6,
+     "B": 25.15,
+     "fill": 90.4,
      "ok": true
     },
     {
      "L": 3,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 28.78,
-     "B": 27.65,
-     "fill": 96.1,
+     "B": 28.15,
+     "fill": 97.8,
      "ok": true
     },
     {
      "L": 4,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 29.73,
-     "B": 27.65,
-     "fill": 93,
+     "B": 28.15,
+     "fill": 94.7,
      "ok": true
     },
     {
      "L": 5,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 30.7,
-     "B": 27.65,
-     "fill": 90.1,
+     "B": 28.15,
+     "fill": 91.7,
      "ok": true
     },
     {
      "L": 6,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 31.66,
-     "B": 27.65,
-     "fill": 87.3,
+     "B": 28.15,
+     "fill": 88.9,
      "ok": true
     },
     {
      "L": 7,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 32.64,
-     "B": 27.65,
-     "fill": 84.7,
+     "B": 28.15,
+     "fill": 86.2,
      "ok": true
     },
     {
      "L": 8,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 33.61,
-     "B": 27.65,
-     "fill": 82.3,
+     "B": 28.15,
+     "fill": 83.8,
      "ok": true
     },
     {
      "L": 9,
      "A": 4,
-     "H": 11,
+     "H": 8,
      "N": 34.59,
-     "B": 27.65,
-     "fill": 79.9,
+     "B": 28.15,
+     "fill": 81.4,
      "ok": true
     },
     {
      "L": 10,
      "A": 4,
-     "H": 13,
+     "H": 10,
      "N": 35.58,
-     "B": 29.65,
-     "fill": 83.3,
+     "B": 30.15,
+     "fill": 84.7,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 79.9% (11.8 under its L1 fill)"
+    "L9 81.4% (12.2 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 79.9% (11.8 under its L1 fill)"
+    "B2 stall: L9 81.4% (12.2 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -107484,110 +107891,110 @@
     "Map 28"
    ],
    "baseLevel": 1,
-   "attack": 4,
-   "health": 10,
+   "attack": 3,
+   "health": 7,
    "wait": 1,
    "lumber": 0,
-   "skills": "Cull",
+   "skills": "Bleed 2",
    "levelSkills": "",
-   "fillL1": 90.5,
-   "fillL5": 86.3,
-   "fillL10": 92.8,
+   "fillL1": 85.5,
+   "fillL5": 81.9,
+   "fillL10": 89,
    "N1": 24.42,
-   "B1": 22.09,
-   "S1": 0.09,
+   "B1": 20.87,
+   "S1": 4.87,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/5",
    "curve": [
     {
      "L": 1,
-     "A": 4,
-     "H": 10,
+     "A": 3,
+     "H": 7,
      "N": 24.42,
-     "B": 22.09,
-     "fill": 90.5,
+     "B": 20.87,
+     "fill": 85.5,
      "ok": true
     },
     {
      "L": 2,
-     "A": 4,
-     "H": 10,
+     "A": 3,
+     "H": 7,
      "N": 25.29,
-     "B": 22.09,
-     "fill": 87.3,
+     "B": 20.87,
+     "fill": 82.5,
      "ok": true
     },
     {
      "L": 3,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 9,
      "N": 26.17,
-     "B": 24.09,
-     "fill": 92.1,
+     "B": 22.87,
+     "fill": 87.4,
      "ok": true
     },
     {
      "L": 4,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 9,
      "N": 27.04,
-     "B": 24.09,
-     "fill": 89.1,
+     "B": 22.87,
+     "fill": 84.6,
      "ok": true
     },
     {
      "L": 5,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 9,
      "N": 27.93,
-     "B": 24.09,
-     "fill": 86.3,
+     "B": 22.87,
+     "fill": 81.9,
      "ok": true
     },
     {
      "L": 6,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 9,
      "N": 28.82,
-     "B": 24.09,
-     "fill": 83.6,
+     "B": 22.87,
+     "fill": 79.4,
      "ok": true
     },
     {
      "L": 7,
-     "A": 4,
-     "H": 15,
+     "A": 3,
+     "H": 12,
      "N": 29.71,
-     "B": 27.09,
-     "fill": 91.2,
+     "B": 25.87,
+     "fill": 87.1,
      "ok": true
     },
     {
      "L": 8,
-     "A": 4,
-     "H": 15,
+     "A": 3,
+     "H": 12,
      "N": 30.61,
-     "B": 27.09,
-     "fill": 88.5,
+     "B": 25.87,
+     "fill": 84.5,
      "ok": true
     },
     {
      "L": 9,
-     "A": 4,
-     "H": 15,
+     "A": 3,
+     "H": 12,
      "N": 31.51,
-     "B": 27.09,
-     "fill": 86,
+     "B": 25.87,
+     "fill": 82.1,
      "ok": true
     },
     {
      "L": 10,
-     "A": 5,
-     "H": 15,
+     "A": 4,
+     "H": 12,
      "N": 32.42,
-     "B": 30.09,
-     "fill": 92.8,
+     "B": 28.87,
+     "fill": 89,
      "ok": true
     }
    ],
@@ -108286,10 +108693,10 @@
    "wait": 1,
    "lumber": 2,
    "skills": "Every Turn: forgeWeapon",
-   "levelSkills": "4",
+   "levelSkills": "",
    "fillL1": 92.9,
-   "fillL5": 91.2,
-   "fillL10": 90.9,
+   "fillL5": 84.3,
+   "fillL10": 84.9,
    "N1": 31.43,
    "B1": 29.2,
    "S1": 4.2,
@@ -108329,8 +108736,8 @@
      "A": 4,
      "H": 14,
      "N": 34.73,
-     "B": 32.7,
-     "fill": 94.2,
+     "B": 30.2,
+     "fill": 87,
      "ok": true
     },
     {
@@ -108338,8 +108745,8 @@
      "A": 4,
      "H": 14,
      "N": 35.84,
-     "B": 32.7,
-     "fill": 91.2,
+     "B": 30.2,
+     "fill": 84.3,
      "ok": true
     },
     {
@@ -108347,8 +108754,8 @@
      "A": 4,
      "H": 14,
      "N": 36.95,
-     "B": 32.7,
-     "fill": 88.5,
+     "B": 30.2,
+     "fill": 81.7,
      "ok": true
     },
     {
@@ -108356,8 +108763,8 @@
      "A": 4,
      "H": 15,
      "N": 38.07,
-     "B": 33.7,
-     "fill": 88.5,
+     "B": 31.2,
+     "fill": 82,
      "ok": true
     },
     {
@@ -108365,8 +108772,8 @@
      "A": 4,
      "H": 15,
      "N": 39.19,
-     "B": 33.7,
-     "fill": 86,
+     "B": 31.2,
+     "fill": 79.6,
      "ok": true
     },
     {
@@ -108374,8 +108781,8 @@
      "A": 4,
      "H": 15,
      "N": 40.32,
-     "B": 33.7,
-     "fill": 83.6,
+     "B": 31.2,
+     "fill": 77.4,
      "ok": true
     },
     {
@@ -108383,14 +108790,18 @@
      "A": 5,
      "H": 16,
      "N": 41.46,
-     "B": 37.7,
-     "fill": 90.9,
+     "B": 35.2,
+     "fill": 84.9,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [],
-   "flags": [],
+   "stalls": [
+    "L9 77.4% (15.5 under its L1 fill)"
+   ],
+   "flags": [
+    "B2 stall: L9 77.4% (15.5 under its L1 fill)"
+   ],
    "owner": false,
    "power": {
     "n": -9,
@@ -108549,16 +108960,16 @@
    "health": 12,
    "wait": 1,
    "lumber": 1,
-   "skills": "Pounce 2, Crack 4, Recoil 1",
+   "skills": "Rend Play, Crack 4, Recoil 1",
    "levelSkills": "",
-   "fillL1": 87.8,
-   "fillL5": 90,
-   "fillL10": 86.1,
+   "fillL1": 80.4,
+   "fillL5": 83.5,
+   "fillL10": 80.6,
    "N1": 26.64,
-   "B1": 23.38,
-   "S1": 2.38,
+   "B1": 21.42,
+   "S1": 0.42,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/4",
    "curve": [
     {
@@ -108566,8 +108977,8 @@
      "A": 3,
      "H": 12,
      "N": 26.64,
-     "B": 23.38,
-     "fill": 87.8,
+     "B": 21.42,
+     "fill": 80.4,
      "ok": true
     },
     {
@@ -108575,8 +108986,8 @@
      "A": 3,
      "H": 12,
      "N": 27.58,
-     "B": 23.38,
-     "fill": 84.8,
+     "B": 21.42,
+     "fill": 77.7,
      "ok": true
     },
     {
@@ -108584,8 +108995,8 @@
      "A": 4,
      "H": 12,
      "N": 28.53,
-     "B": 26.38,
-     "fill": 92.5,
+     "B": 24.42,
+     "fill": 85.6,
      "ok": true
     },
     {
@@ -108593,8 +109004,8 @@
      "A": 4,
      "H": 13,
      "N": 29.48,
-     "B": 27.38,
-     "fill": 92.9,
+     "B": 25.42,
+     "fill": 86.2,
      "ok": true
     },
     {
@@ -108602,8 +109013,8 @@
      "A": 4,
      "H": 13,
      "N": 30.43,
-     "B": 27.38,
-     "fill": 90,
+     "B": 25.42,
+     "fill": 83.5,
      "ok": true
     },
     {
@@ -108611,8 +109022,8 @@
      "A": 4,
      "H": 13,
      "N": 31.39,
-     "B": 27.38,
-     "fill": 87.2,
+     "B": 25.42,
+     "fill": 81,
      "ok": true
     },
     {
@@ -108620,8 +109031,8 @@
      "A": 4,
      "H": 14,
      "N": 32.36,
-     "B": 28.38,
-     "fill": 87.7,
+     "B": 26.42,
+     "fill": 81.6,
      "ok": true
     },
     {
@@ -108629,8 +109040,8 @@
      "A": 4,
      "H": 14,
      "N": 33.33,
-     "B": 28.38,
-     "fill": 85.1,
+     "B": 26.42,
+     "fill": 79.3,
      "ok": true
     },
     {
@@ -108638,8 +109049,8 @@
      "A": 4,
      "H": 14,
      "N": 34.3,
-     "B": 28.38,
-     "fill": 82.7,
+     "B": 26.42,
+     "fill": 77,
      "ok": true
     },
     {
@@ -108647,14 +109058,16 @@
      "A": 4,
      "H": 16,
      "N": 35.28,
-     "B": 30.38,
-     "fill": 86.1,
+     "B": 28.42,
+     "fill": 80.6,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [],
-   "flags": [],
+   "flags": [
+    "B1 under 80.4%"
+   ],
    "owner": false,
    "power": {
     "n": -8,
@@ -108664,7 +109077,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "3/12 -> 4/12 (91.7% at L1)"
   },
   {
    "id": "cobalt-talon-captain",
@@ -108815,14 +109228,14 @@
    "health": 16,
    "wait": 1,
    "lumber": 2,
-   "skills": "Pounce 2, On Kill: buff",
+   "skills": "Pounce 2, Pulverise",
    "levelSkills": "",
-   "fillL1": 95.2,
-   "fillL5": 96.4,
-   "fillL10": 94.6,
+   "fillL1": 91.8,
+   "fillL5": 93.5,
+   "fillL10": 92.1,
    "N1": 34,
-   "B1": 32.36,
-   "S1": 4.36,
+   "B1": 31.22,
+   "S1": 3.22,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "2/4",
@@ -108832,8 +109245,8 @@
      "A": 4,
      "H": 16,
      "N": 34,
-     "B": 32.36,
-     "fill": 95.2,
+     "B": 31.22,
+     "fill": 91.8,
      "ok": true
     },
     {
@@ -108841,8 +109254,8 @@
      "A": 4,
      "H": 16,
      "N": 35.18,
-     "B": 32.36,
-     "fill": 92,
+     "B": 31.22,
+     "fill": 88.7,
      "ok": true
     },
     {
@@ -108850,8 +109263,8 @@
      "A": 5,
      "H": 16,
      "N": 36.36,
-     "B": 35.36,
-     "fill": 97.2,
+     "B": 34.22,
+     "fill": 94.1,
      "ok": true
     },
     {
@@ -108859,8 +109272,8 @@
      "A": 5,
      "H": 16,
      "N": 37.54,
-     "B": 35.36,
-     "fill": 94.2,
+     "B": 34.22,
+     "fill": 91.2,
      "ok": true
     },
     {
@@ -108868,8 +109281,8 @@
      "A": 5,
      "H": 18,
      "N": 38.74,
-     "B": 37.36,
-     "fill": 96.4,
+     "B": 36.22,
+     "fill": 93.5,
      "ok": true
     },
     {
@@ -108877,8 +109290,8 @@
      "A": 5,
      "H": 18,
      "N": 39.93,
-     "B": 37.36,
-     "fill": 93.6,
+     "B": 36.22,
+     "fill": 90.7,
      "ok": true
     },
     {
@@ -108886,8 +109299,8 @@
      "A": 5,
      "H": 18,
      "N": 41.14,
-     "B": 37.36,
-     "fill": 90.8,
+     "B": 36.22,
+     "fill": 88,
      "ok": true
     },
     {
@@ -108895,8 +109308,8 @@
      "A": 5,
      "H": 18,
      "N": 42.34,
-     "B": 37.36,
-     "fill": 88.2,
+     "B": 36.22,
+     "fill": 85.5,
      "ok": true
     },
     {
@@ -108904,8 +109317,8 @@
      "A": 5,
      "H": 20,
      "N": 43.56,
-     "B": 39.36,
-     "fill": 90.4,
+     "B": 38.22,
+     "fill": 87.7,
      "ok": true
     },
     {
@@ -108913,8 +109326,8 @@
      "A": 6,
      "H": 20,
      "N": 44.77,
-     "B": 42.36,
-     "fill": 94.6,
+     "B": 41.22,
+     "fill": 92.1,
      "ok": true
     }
    ],
@@ -111736,14 +112149,14 @@
    "health": 8,
    "wait": 1,
    "lumber": 0,
-   "skills": "Flying, Keen Sense, Delivery 2",
+   "skills": "Flying, Keen Sense, On Pitch: gain",
    "levelSkills": "",
    "fillL1": 97.1,
-   "fillL5": 84.9,
+   "fillL5": 85,
    "fillL10": 95.4,
    "N1": 24.19,
-   "B1": 23.49,
-   "S1": 3.26,
+   "B1": 23.5,
+   "S1": 3.27,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/3",
@@ -111753,7 +112166,7 @@
      "A": 3,
      "H": 8,
      "N": 24.19,
-     "B": 23.49,
+     "B": 23.5,
      "fill": 97.1,
      "ok": true
     },
@@ -111762,7 +112175,7 @@
      "A": 3,
      "H": 8,
      "N": 25.05,
-     "B": 23.49,
+     "B": 23.5,
      "fill": 93.8,
      "ok": true
     },
@@ -111771,8 +112184,8 @@
      "A": 3,
      "H": 8,
      "N": 25.92,
-     "B": 23.49,
-     "fill": 90.6,
+     "B": 23.5,
+     "fill": 90.7,
      "ok": true
     },
     {
@@ -111780,7 +112193,7 @@
      "A": 3,
      "H": 8,
      "N": 26.79,
-     "B": 23.49,
+     "B": 23.5,
      "fill": 87.7,
      "ok": true
     },
@@ -111789,8 +112202,8 @@
      "A": 3,
      "H": 8,
      "N": 27.66,
-     "B": 23.49,
-     "fill": 84.9,
+     "B": 23.5,
+     "fill": 85,
      "ok": true
     },
     {
@@ -111798,7 +112211,7 @@
      "A": 3,
      "H": 8,
      "N": 28.54,
-     "B": 23.49,
+     "B": 23.5,
      "fill": 82.3,
      "ok": true
     },
@@ -111807,8 +112220,8 @@
      "A": 3,
      "H": 11,
      "N": 29.43,
-     "B": 27.06,
-     "fill": 91.9,
+     "B": 27.07,
+     "fill": 92,
      "ok": true
     },
     {
@@ -111816,8 +112229,8 @@
      "A": 3,
      "H": 11,
      "N": 30.32,
-     "B": 27.06,
-     "fill": 89.2,
+     "B": 27.07,
+     "fill": 89.3,
      "ok": true
     },
     {
@@ -111825,7 +112238,7 @@
      "A": 3,
      "H": 11,
      "N": 31.22,
-     "B": 27.06,
+     "B": 27.07,
      "fill": 86.7,
      "ok": true
     },
@@ -111834,7 +112247,7 @@
      "A": 4,
      "H": 11,
      "N": 32.12,
-     "B": 30.63,
+     "B": 30.64,
      "fill": 95.4,
      "ok": true
     }
@@ -113450,14 +113863,14 @@
    "health": 9,
    "wait": 1,
    "lumber": 0,
-   "skills": "Carrion 1, Forestry 1",
+   "skills": "Carrion 1, Delivery 1",
    "levelSkills": "",
-   "fillL1": 92.4,
-   "fillL5": 84.4,
-   "fillL10": 82,
+   "fillL1": 90.3,
+   "fillL5": 82.6,
+   "fillL10": 80.4,
    "N1": 24.19,
-   "B1": 22.34,
-   "S1": 4.34,
+   "B1": 21.84,
+   "S1": 3.84,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/1",
@@ -113467,8 +113880,8 @@
      "A": 3,
      "H": 9,
      "N": 24.19,
-     "B": 22.34,
-     "fill": 92.4,
+     "B": 21.84,
+     "fill": 90.3,
      "ok": true
     },
     {
@@ -113476,8 +113889,8 @@
      "A": 3,
      "H": 9,
      "N": 25.05,
-     "B": 22.34,
-     "fill": 89.2,
+     "B": 21.84,
+     "fill": 87.2,
      "ok": true
     },
     {
@@ -113485,8 +113898,8 @@
      "A": 3,
      "H": 10,
      "N": 25.92,
-     "B": 23.34,
-     "fill": 90,
+     "B": 22.84,
+     "fill": 88.1,
      "ok": true
     },
     {
@@ -113494,8 +113907,8 @@
      "A": 3,
      "H": 10,
      "N": 26.79,
-     "B": 23.34,
-     "fill": 87.1,
+     "B": 22.84,
+     "fill": 85.3,
      "ok": true
     },
     {
@@ -113503,8 +113916,8 @@
      "A": 3,
      "H": 10,
      "N": 27.66,
-     "B": 23.34,
-     "fill": 84.4,
+     "B": 22.84,
+     "fill": 82.6,
      "ok": true
     },
     {
@@ -113512,8 +113925,8 @@
      "A": 3,
      "H": 10,
      "N": 28.54,
-     "B": 23.34,
-     "fill": 81.8,
+     "B": 22.84,
+     "fill": 80,
      "ok": true
     },
     {
@@ -113521,8 +113934,8 @@
      "A": 3,
      "H": 10,
      "N": 29.43,
-     "B": 23.34,
-     "fill": 79.3,
+     "B": 22.84,
+     "fill": 77.6,
      "ok": true
     },
     {
@@ -113530,8 +113943,8 @@
      "A": 3,
      "H": 10,
      "N": 30.32,
-     "B": 23.34,
-     "fill": 77,
+     "B": 22.84,
+     "fill": 75.3,
      "ok": true
     },
     {
@@ -113539,8 +113952,8 @@
      "A": 3,
      "H": 10,
      "N": 31.22,
-     "B": 23.34,
-     "fill": 74.8,
+     "B": 22.84,
+     "fill": 73.2,
      "ok": true
     },
     {
@@ -113548,17 +113961,17 @@
      "A": 4,
      "H": 10,
      "N": 32.12,
-     "B": 26.34,
-     "fill": 82,
+     "B": 25.84,
+     "fill": 80.4,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 74.8% (17.6 under its L1 fill)"
+    "L9 73.2% (17.1 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 74.8% (17.6 under its L1 fill)"
+    "B2 stall: L9 73.2% (17.1 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -114119,14 +114532,14 @@
    "health": 19,
    "wait": 4,
    "lumber": 3,
-   "skills": "Venomous 3, Gash 3",
+   "skills": "Venomous 3, Bleed 2",
    "levelSkills": "",
-   "fillL1": 92.8,
-   "fillL5": 85.2,
-   "fillL10": 84.7,
+   "fillL1": 97,
+   "fillL5": 88.9,
+   "fillL10": 87.9,
    "N1": 49.94,
-   "B1": 46.32,
-   "S1": 9.32,
+   "B1": 48.46,
+   "S1": 11.46,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/6",
@@ -114136,8 +114549,8 @@
      "A": 6,
      "H": 19,
      "N": 49.94,
-     "B": 46.32,
-     "fill": 92.8,
+     "B": 48.46,
+     "fill": 97,
      "ok": true
     },
     {
@@ -114145,8 +114558,8 @@
      "A": 6,
      "H": 19,
      "N": 51.63,
-     "B": 46.32,
-     "fill": 89.7,
+     "B": 48.46,
+     "fill": 93.9,
      "ok": true
     },
     {
@@ -114154,8 +114567,8 @@
      "A": 6,
      "H": 19,
      "N": 53.32,
-     "B": 46.32,
-     "fill": 86.9,
+     "B": 48.46,
+     "fill": 90.9,
      "ok": true
     },
     {
@@ -114163,8 +114576,8 @@
      "A": 6,
      "H": 21,
      "N": 55.03,
-     "B": 48.32,
-     "fill": 87.8,
+     "B": 50.46,
+     "fill": 91.7,
      "ok": true
     },
     {
@@ -114172,8 +114585,8 @@
      "A": 6,
      "H": 21,
      "N": 56.73,
-     "B": 48.32,
-     "fill": 85.2,
+     "B": 50.46,
+     "fill": 88.9,
      "ok": true
     },
     {
@@ -114181,8 +114594,8 @@
      "A": 6,
      "H": 21,
      "N": 58.44,
-     "B": 48.32,
-     "fill": 82.7,
+     "B": 50.46,
+     "fill": 86.3,
      "ok": true
     },
     {
@@ -114190,8 +114603,8 @@
      "A": 6,
      "H": 24,
      "N": 60.16,
-     "B": 51.32,
-     "fill": 85.3,
+     "B": 53.46,
+     "fill": 88.9,
      "ok": true
     },
     {
@@ -114199,8 +114612,8 @@
      "A": 6,
      "H": 24,
      "N": 61.88,
-     "B": 51.32,
-     "fill": 82.9,
+     "B": 53.46,
+     "fill": 86.4,
      "ok": true
     },
     {
@@ -114208,8 +114621,8 @@
      "A": 6,
      "H": 24,
      "N": 63.61,
-     "B": 51.32,
-     "fill": 80.7,
+     "B": 53.46,
+     "fill": 84,
      "ok": true
     },
     {
@@ -114217,17 +114630,17 @@
      "A": 7,
      "H": 25,
      "N": 65.34,
-     "B": 55.32,
-     "fill": 84.7,
+     "B": 57.46,
+     "fill": 87.9,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 80.7% (12.1 under its L1 fill)"
+    "L9 84% (13 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 80.7% (12.1 under its L1 fill)"
+    "B2 stall: L9 84% (13 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -116512,14 +116925,14 @@
    "health": 12,
    "wait": 1,
    "lumber": 1,
-   "skills": "On Attack: buff",
+   "skills": "Pounce 2, Stampede",
    "levelSkills": "",
-   "fillL1": 96.3,
-   "fillL5": 84.4,
-   "fillL10": 91.4,
+   "fillL1": 95.7,
+   "fillL5": 83.9,
+   "fillL10": 91,
    "N1": 28.51,
-   "B1": 27.46,
-   "S1": 3.46,
+   "B1": 27.29,
+   "S1": 3.29,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/4",
@@ -116529,8 +116942,8 @@
      "A": 4,
      "H": 12,
      "N": 28.51,
-     "B": 27.46,
-     "fill": 96.3,
+     "B": 27.29,
+     "fill": 95.7,
      "ok": true
     },
     {
@@ -116538,8 +116951,8 @@
      "A": 4,
      "H": 12,
      "N": 29.51,
-     "B": 27.46,
-     "fill": 93.1,
+     "B": 27.29,
+     "fill": 92.5,
      "ok": true
     },
     {
@@ -116547,8 +116960,8 @@
      "A": 4,
      "H": 12,
      "N": 30.52,
-     "B": 27.46,
-     "fill": 90,
+     "B": 27.29,
+     "fill": 89.4,
      "ok": true
     },
     {
@@ -116556,8 +116969,8 @@
      "A": 4,
      "H": 12,
      "N": 31.53,
-     "B": 27.46,
-     "fill": 87.1,
+     "B": 27.29,
+     "fill": 86.6,
      "ok": true
     },
     {
@@ -116565,8 +116978,8 @@
      "A": 4,
      "H": 12,
      "N": 32.54,
-     "B": 27.46,
-     "fill": 84.4,
+     "B": 27.29,
+     "fill": 83.9,
      "ok": true
     },
     {
@@ -116574,8 +116987,8 @@
      "A": 4,
      "H": 12,
      "N": 33.56,
-     "B": 27.46,
-     "fill": 81.8,
+     "B": 27.29,
+     "fill": 81.3,
      "ok": true
     },
     {
@@ -116583,8 +116996,8 @@
      "A": 5,
      "H": 13,
      "N": 34.59,
-     "B": 31.46,
-     "fill": 91,
+     "B": 31.29,
+     "fill": 90.5,
      "ok": true
     },
     {
@@ -116592,8 +117005,8 @@
      "A": 5,
      "H": 13,
      "N": 35.62,
-     "B": 31.46,
-     "fill": 88.3,
+     "B": 31.29,
+     "fill": 87.8,
      "ok": true
     },
     {
@@ -116601,8 +117014,8 @@
      "A": 5,
      "H": 13,
      "N": 36.65,
-     "B": 31.46,
-     "fill": 85.8,
+     "B": 31.29,
+     "fill": 85.4,
      "ok": true
     },
     {
@@ -116610,17 +117023,17 @@
      "A": 5,
      "H": 16,
      "N": 37.69,
-     "B": 34.46,
-     "fill": 91.4,
+     "B": 34.29,
+     "fill": 91,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L6 81.8% (14.5 under its L1 fill)"
+    "L6 81.3% (14.4 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L6 81.8% (14.5 under its L1 fill)"
+    "B2 stall: L6 81.3% (14.4 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -119071,16 +119484,16 @@
    "health": 10,
    "wait": 1,
    "lumber": 1,
-   "skills": "Bleed 2, Ambush 2",
+   "skills": "Gash 2, Ambush 2",
    "levelSkills": "5",
-   "fillL1": 93.8,
-   "fillL5": 89.2,
-   "fillL10": 85,
+   "fillL1": 76.6,
+   "fillL5": 74.1,
+   "fillL10": 71.9,
    "N1": 28.51,
-   "B1": 26.75,
-   "S1": 7.75,
+   "B1": 21.84,
+   "S1": 2.84,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "1/2",
    "curve": [
     {
@@ -119088,8 +119501,8 @@
      "A": 3,
      "H": 10,
      "N": 28.51,
-     "B": 26.75,
-     "fill": 93.8,
+     "B": 21.84,
+     "fill": 76.6,
      "ok": true
     },
     {
@@ -119097,8 +119510,8 @@
      "A": 3,
      "H": 10,
      "N": 29.51,
-     "B": 26.75,
-     "fill": 90.6,
+     "B": 21.84,
+     "fill": 74,
      "ok": true
     },
     {
@@ -119106,8 +119519,8 @@
      "A": 3,
      "H": 12,
      "N": 30.52,
-     "B": 28.75,
-     "fill": 94.2,
+     "B": 23.84,
+     "fill": 78.1,
      "ok": true
     },
     {
@@ -119115,8 +119528,8 @@
      "A": 3,
      "H": 12,
      "N": 31.53,
-     "B": 28.75,
-     "fill": 91.2,
+     "B": 23.84,
+     "fill": 75.6,
      "ok": true
     },
     {
@@ -119124,8 +119537,8 @@
      "A": 3,
      "H": 12,
      "N": 32.54,
-     "B": 29.02,
-     "fill": 89.2,
+     "B": 24.11,
+     "fill": 74.1,
      "ok": true
     },
     {
@@ -119133,8 +119546,8 @@
      "A": 3,
      "H": 12,
      "N": 33.56,
-     "B": 29.02,
-     "fill": 86.5,
+     "B": 24.11,
+     "fill": 71.8,
      "ok": true
     },
     {
@@ -119142,8 +119555,8 @@
      "A": 3,
      "H": 12,
      "N": 34.59,
-     "B": 29.02,
-     "fill": 83.9,
+     "B": 24.11,
+     "fill": 69.7,
      "ok": true
     },
     {
@@ -119151,8 +119564,8 @@
      "A": 3,
      "H": 12,
      "N": 35.62,
-     "B": 29.02,
-     "fill": 81.5,
+     "B": 24.11,
+     "fill": 67.7,
      "ok": true
     },
     {
@@ -119160,8 +119573,8 @@
      "A": 3,
      "H": 12,
      "N": 36.65,
-     "B": 29.02,
-     "fill": 79.2,
+     "B": 24.11,
+     "fill": 65.8,
      "ok": true
     },
     {
@@ -119169,17 +119582,18 @@
      "A": 4,
      "H": 12,
      "N": 37.69,
-     "B": 32.02,
-     "fill": 85,
+     "B": 27.11,
+     "fill": 71.9,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 79.2% (14.6 under its L1 fill)"
+    "L9 65.8% (10.8 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 79.2% (14.6 under its L1 fill)"
+    "B1 under 76.6%",
+    "B2 stall: L9 65.8% (10.8 under its L1 fill)"
    ],
    "owner": false,
    "power": {
@@ -119190,7 +119604,7 @@
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "3/10 -> 4/12 (94.1% at L1)"
   },
   {
    "id": "echo-matriarch",

@@ -2,13 +2,13 @@
  "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
  "generated": "2026-12-04",
  "totals": {
-  "add": 15,
-  "addCards": 15,
+  "add": 14,
+  "addCards": 14,
   "addConcept": 0,
   "rm": 31,
   "rmMove": 13,
-  "rmKeep": 2,
-  "rmDrop": 16,
+  "rmKeep": 1,
+  "rmDrop": 17,
   "rmStuck": 0
  },
  "stuck": [],
@@ -41,46 +41,6 @@
       ]
      ],
      "why": "Swarm is in Map 0's table row and no card on the list carries it"
-    },
-    {
-     "key": "foraging",
-     "skill": "Foraging",
-     "have": 0,
-     "cards": [
-      {
-       "id": "hedgerow-shrew",
-       "name": "Hedgerow Shrew",
-       "rarity": "common",
-       "why": "a meadow forest creature · common · moves from Map 1 (carried there)"
-      },
-      {
-       "id": "land-tiller",
-       "name": "Land Tiller",
-       "rarity": "common",
-       "why": "a meadow forest creature · common · moves from Map 2 (carried there)"
-      },
-      {
-       "id": "chipmunk-hoarder",
-       "name": "Chipmunk Hoarder",
-       "rarity": "common",
-       "why": "the squirrel family of the map's list · common · moves from Map 26 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "m1",
-       "hedgerow-shrew"
-      ],
-      [
-       "m1",
-       "land-tiller"
-      ],
-      [
-       "m1",
-       "chipmunk-hoarder"
-      ]
-     ],
-     "why": "Foraging is in Map 0's table row and no card on the list carries it"
     }
    ],
    "remove": []
@@ -170,13 +130,18 @@
      "skill": "Foraging",
      "card": "hedgerow-shrew",
      "cardName": "Hedgerow Shrew",
-     "kind": "keep",
-     "to": 0,
-     "also": null,
-     "text": "keep Hedgerow Shrew on Map 1 (Map 0 adds Foraging first)",
-     "why": "Foraging is New! here only because no card on Map 0 (whose row has it) carries it yet; the Map 0 add of Foraging shows it first, so Hedgerow Shrew stays",
+     "kind": "drop",
+     "to": null,
+     "also": 2,
+     "text": "drop Hedgerow Shrew from Map 1 (Map 2 shows Foraging too)",
+     "why": "Hedgerow Shrew carries Foraging, which Map 2's list shows too; here it is New! outside the table row, so the card leaves the list (no later map fits it)",
      "yes": [],
-     "no": [],
+     "no": [
+      [
+       "mf",
+       "hedgerow-shrew"
+      ]
+     ],
      "keys": [
       "foraging"
      ]
@@ -636,12 +601,21 @@
     ],
     "cards": [
      {
+      "id": "collector-urchin",
+      "name": "Collector Urchin",
+      "why": "a coast creature · uncommon · on no list"
+     },
+     {
       "id": "grey-seal-bull",
       "name": "Grey Seal Bull",
       "why": "a coast creature · uncommon · on no list"
      }
     ],
     "yes": [
+     [
+      "mb",
+      "collector-urchin"
+     ],
      [
       "mb",
       "grey-seal-bull"

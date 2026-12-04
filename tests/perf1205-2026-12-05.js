@@ -17,7 +17,9 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const T = rd('arena_template.html'), V = rd('bramblewood-fx-v.js'), E = rd('bramblewood-fx-e.js'), D = rd('bramblewood-fx-d.js'), A = rd('arena_app.js');
 { const rule = (T.match(/\.fxv-lowrain > i\{[^}]*\}/) || [''])[0], kf = (T.match(/@keyframes fxvLowRain\{[^\n]*\}/) || [''])[0];
   ok(rule && /animation:fxvLowRain \.8s steps\(24\) infinite/.test(rule) && /opacity:\.3;/.test(rule) && /transform:skewX\(/.test(rule), 'the low rain sheet: one stepped loop, low opacity, leaned');
-  ok(/translate:0 480px/.test(kf) && !/background-position/.test(kf), 'its keyframes move translate only');
+  // 2026-12-05 (TESTFIX29): the keyframes animate one transform (translate, then the same skewX lean) and the sheet asks for a transform layer: the `translate` property beside
+  // a static transform, with will-change:translate, repainted at every step in CI's Chromium 141 (135 paints); was /translate:0 480px/
+  ok(/from\{transform:translate\(0,0\) skewX\((-?[\d.]+deg)\);\} to\{transform:translate\(0,480px\) skewX\(\1\);\}/.test(kf) && !/background-position|[{; ]translate:/.test(kf) && /will-change:transform;/.test(rule), 'its keyframes move one transform only (the lean held), and the sheet asks for a transform layer');
   ok(!/is-raining:not\(\.has-shader\)::after/.test(T) && !/@keyframes rainFall/.test(T), 'the ::after rain with its sliding background-position is gone');
   ok(/\.fxv-lowrain\{[^}]*contain:strict/.test(T) && /\.fxv-lowrain\{[^}]*overflow:hidden/.test(T), 'the sheet is clipped to the board (contain strict, overflow hidden)');
   ok(/prefers-reduced-motion:reduce\)\{ \.fxv-lowrain > i\{animation:none;\} \}/.test(T), 'reduced motion (Effects High): the sheet stands still'); }
@@ -53,7 +55,11 @@ const FIGHT = "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{ski
       ok((s.afterContent === 'none' || s.afterContent === 'normal' || s.afterContent === '') && (s.bfAnim === 'none' || s.bfAnim === ''), 'the board has no ::after rain (' + s.afterContent + ' / ' + s.bfAnim + ')');
       const cdp = await ctx.newCDPSession(pg), evs = []; let done; const fin = new Promise(r=> done = r); cdp.on('Tracing.dataCollected', e=> evs.push(...e.value)); cdp.on('Tracing.tracingComplete', ()=> done());
       await cdp.send('Tracing.start', {categories: 'devtools.timeline', transferMode: 'ReportEvents'}); await pg.waitForTimeout(2000); await cdp.send('Tracing.end'); await fin;
-      const paints = evs.filter(e=> e.name === 'Paint').length; ok(paints < 40, `a 2 s trace of the rainy Low fight holds ${paints} paints (under 40; the sliding background-position made about 140)`);
+      // 2026-12-05 (TESTFIX29): a failure names the elements that repainted most (CI's Chromium differs from the dev machine's, where this reads 0)
+      const P = evs.filter(e=> e.name === 'Paint'), paints = P.length, by = {}; P.forEach(e=>{ const id = ((e.args || {}).data || {}).nodeId; by[id] = (by[id] || 0) + 1; }); let who = '';
+      if(paints >= 40){ try{ await cdp.send('DOM.getDocument', {depth: 0}); }catch(e){} for(const [id, c] of Object.entries(by).sort((x, y)=> y[1] - x[1]).slice(0, 3)){ let d = '?';
+        try{ const nd = (await cdp.send('DOM.describeNode', {backendNodeId: +id})).node; d = nd.nodeName + (((nd.attributes || []).join(' ').match(/class (\S+)/) || [])[1] ? '.' + (nd.attributes.join(' ').match(/class (\S+)/))[1] : ''); }catch(e){} who += `; ${c} on ${d}`; } }
+      ok(paints < 40, `a 2 s trace of the rainy Low fight holds ${paints} paints (under 40; the sliding background-position made about 140)${who}`);
       // its round resolves: paused; the results take it away
       await pg.evaluate("matchState.resolving = true; FX.V.lowRain(document.getElementById('battlefieldEl'), true, true); 1"); ok(await pg.evaluate("document.querySelector('.fxv-lowrain').classList.contains('is-paused') && document.querySelector('.fxv-lowrain > i').getAnimations().every(a=> a.playState === 'paused')"), 'the sheet pauses while a round resolves');
       await pg.evaluate("matchState.resolving = false; fxHook('resultsShown'); 1"); ok(!(await pg.evaluate("!!document.querySelector('.fxv-lowrain')")), 'the results take the sheet away');

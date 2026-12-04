@@ -81,8 +81,12 @@ let huid = 61000; const give = (pl, defId)=>{ const uid = huid++; pl.hand.push({
 const cards = JSON.parse(R('canonical/cards.json')), SP = require(path.join(ROOT, 'bramblewood-skillparams.js'));
 const every = cards.filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o && (o.deliveryEvery || (o.delivery && o.delivery.every))));
 ok(!every.length, `no card keeps Delivery every round (${every.map(c=> c.id).join(', ')})`);
-const forest = cards.filter(c=> c.effects && c.effects.forestry === 1).map(c=> c.id);
-ok(forest.length >= 11 && ['land-tiller', 'rodent-king', 'nautilus-drifter', 'chipmunk-hoarder'].every(id=> forest.includes(id)), `the every-round Lumber deliverers are Forestry 1 (${forest.length})`);
+// 2026-12-05 (TESTFIX29): Forestry is past Map 40 (owner 12-05 01:48: "Don't introduce forestry till realllly late in the game"); SKDIST3 gave its Maps 0-40 carriers
+// Foraging / Armor / Delivery / Thorns / Guardian. The every-round Lumber deliverers that remain are Forestry 1 and on no Maps 0-40 list; was 11+ named Maps 0-40 carriers
+const forestC = cards.filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o && o.forestry)), forest = forestC.map(c=> c.id);
+const LBG = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, POOLS = JSON.parse(R('canonical/map-pools.json')).maps;
+const on040 = id=> Object.keys(POOLS).some(m=> { const n = LBG.mapNumberOf(m); return n != null && n <= 40 && POOLS[m].cards.concat(POOLS[m].special || []).includes(id); });
+ok(forest.length >= 1 && forestC.every(c=> !c.effects || c.effects.forestry == null || c.effects.forestry === 1) && !forest.some(on040) && ['land-tiller', 'rodent-king', 'nautilus-drifter', 'chipmunk-hoarder'].every(id=> !forest.includes(id)), `the every-round Lumber deliverers are Forestry 1, none on a Maps 0-40 list (${forest.join(', ')}${forest.filter(on040).length ? '; on Maps 0-40: ' + forest.filter(on040).join(', ') : ''})`);
 ok(!cards.some(c=> c.effects && (c.effects.smelter)), 'no card carries the old Smelter key');
 // 2026-11-18 (TESTFIX): SKAUD1 merged Stonecutter into Masonry (docs/design/skaud1-2026-11-17.json); the old key must not come back
 ok(!cards.some(c=> c.effects && c.effects.stonecutter), 'Stonecutter merged into Masonry (SKAUD1): no card keeps it');

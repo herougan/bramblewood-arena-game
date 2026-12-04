@@ -100,7 +100,8 @@ async function browser(){
       keep.whenReady = t('scraper-of-skies').some(x=> x.whenReady === true); keep.once = t('nest').some(x=> x.once === true);
       keep.exileSelf = t('marsh-wisp').some(x=> x.do === 'exileSelf') && !t('marsh-wisp').some(x=> x.do === 'arrow');
       // 2026-11-19 (TESTFIX6): the sample cards moved on: ECONSK1 made Elder Willow's Delivery every round Forestry 1, SKAUD1 merged Magma Titan's lasting Exploit (Scar) into Exploit 3, the redesign took Hollow-belly Rat's Devour (Pit Glutton keeps one)
-      keep.forestry = read('elder-willow').forestry === 1; keep.exploit = read('magma-titan').exploit === 3; keep.devour = !!read('pit-glutton').devour;
+      // 2026-12-05 (TESTFIX29): Forestry is past Map 40 (owner 12-05 01:48) and Elder Willow is Guardian now (SKDIST3); the faction card Old Willow of the Ford keeps Forestry 1
+      keep.forestry = read('old-willow-of-the-ford').forestry === 1; keep.exploit = read('magma-titan').exploit === 3; keep.devour = !!read('pit-glutton').devour;
       return {n: Object.keys(CARD_DEFS_BASELINE).length, opened, thrown, keep}; })()`);
     rt.thrown = thrown0; rt.opened = opened0;
     ok(!rt.thrown.length && rt.opened === rt.n, `B b. the editor opens on all ${rt.n} cards (${rt.thrown.slice(0, 3).join(' | ')})`);

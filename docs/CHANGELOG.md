@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package TESTFIX29 (the 15 new CI failures after SKDIST3 / PERF1205)
+- Player-visible: the Map cards window no longer shows "add it" tiles for skills SKDIST3 moved away (Map 0 Foraging, Map 21 Momentum / Offspring / Rend, Maps 25-26 Anchor / Bulwark, Map 36 Delivery): those entries left `MAP_FOCUS_SKILLS`, whose SKDIST3 note (a `/* */` inside the table) also hid the table from four tests. The Low rain sheet now animates one `transform` with `will-change:transform`, so it gets its own compositor layer on older Chromium too (CI's 141 repainted it 135 times in 2 s); same look.
+- Data: unit-themes, animal-tags (Royal Flush Sea Slug reads as a sea slug, not a snail: `tools/animal_tags.py` name word), map swap suggestions regenerated; the 3 new sea cards power-rated (`card_balance.js` now keeps the report's scope counts in step when it folds cards in); card-matrix golden updated once (every diff is SKDIST3's card data).
+- Tests re-pointed to the owner's 12-05 orders and the SKDIST2-1 plan: econsk1, eng22, fin2 (Forestry past Map 40), eng1202 (Prepare on 4 cards), skills3b (⬆️ Rend on Grindstone Boar, Obsidian Scorpion), ux7, vfx3 (Keen Sense on Night Monkey Lookout), mapswap1, perf1205 (names what repainted when it fails). Triage: `docs/test-triage-2026-12-03.md` TESTFIX29.
+
 ## 2026-12-05 Package HUBDESIGN1 (hub: Skill list, Maps 0-40 in the Design tab)
 - Hub only, no game change. Design now opens on "Skill list, Maps 0-40": one row per map (number, name, field effects, the skills that premiere there with their carriers; new skills, light flags and forms marked), a filter box (skill or card name) and a "Premieres only" toggle; on a phone each map is a stacked card. It is built from `docs/design/skdist2-2026-12-03.json` and `docs/design/road-0-40-2026-12-03.md` at every hub build, so SKDIST3's changes show at the next build. The Library links its road doc to this panel.
 ## 2026-12-05 Package SKDIST3 (Maps 21-40 skill moves, no Forestry before Map 40, Maps 0-2 ants and bees, three sea cards)
