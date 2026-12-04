@@ -362,6 +362,9 @@ function ambience(host, key, opts){
 }
 M.ambience = ambience;
 
+const POOL_SPR = {};
+function poolSprite(c){ const k = c.join(','); let s = POOL_SPR[k]; if(s) return s; s = POOL_SPR[k] = document.createElement('canvas'); s.width = s.height = 96; const x = s.getContext('2d'), gr = x.createRadialGradient(48, 48, 0, 48, 48, 48);
+  gr.addColorStop(0, rgba(c, 1)); gr.addColorStop(.5, rgba(c, .4)); gr.addColorStop(1, rgba(c, 0)); x.fillStyle = gr; x.fillRect(0, 0, 96, 96); return s; }
 function draw(A, g, W, H, dt){
   const R = A.R, t = A.t, K = A.k * A.intensity;
   g.clearRect(0, 0, W, H);
@@ -377,7 +380,8 @@ function draw(A, g, W, H, dt){
       g.strokeStyle = 'rgba(255,226,170,.35)'; g.lineWidth = Math.max(1, H*.012); for(let k = 0; k < 5; k++){ const y = H*(.2 + k*.17) + Math.sin(t*2 + k)*H*.01; g.beginPath(); for(let x = 0; x <= W; x += 10){ const yy = y + Math.sin(x*.03 + t*3 + k)*H*.006; x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); }
       g.globalAlpha = 1; } } }
   (R.pools || []).forEach(P=>{ let a = P.a; if(P.pulse) a *= 1 + Math.sin(t*P.pulse[0]*6.28)*P.pulse[1]/P.a*.9; if(P.flicker) a *= .82 + .18*Math.sin(t*13 + Math.sin(t*7)*2) * Math.sin(t*5.3);
-    const x = P.x*W, y = P.y*H, rr = P.r*H, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, rgba(P.c, a*K)); gr.addColorStop(.5, rgba(P.c, a*.4*K)); gr.addColorStop(1, rgba(P.c, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H); });
+    // 2026-12-05 (package PERF1205): the pool is a cached 96 px gradient sprite drawn at its own box with globalAlpha (the same three stops, alpha scaled), not a new radial gradient filled over the whole canvas every frame
+    const x = P.x*W, y = P.y*H, rr = P.r*H; g.globalAlpha = Math.max(0, Math.min(1, a*K)); g.drawImage(poolSprite(P.c), x - rr, y - rr, rr*2, rr*2); g.globalAlpha = 1; });
   if(R.eclipse){ const E = R.eclipse, x = E.x*W, y = E.y*H, r = E.r*H, br = 1 + .08*Math.sin(t*1.3);
     const gr = g.createRadialGradient(x, y, r*.9, x, y, r*3.2*br); gr.addColorStop(0, rgba(E.c, 1*K)); gr.addColorStop(.18, rgba(E.c, .55*K)); gr.addColorStop(.45, rgba(E.c, .16*K)); gr.addColorStop(1, rgba(E.c, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     g.globalAlpha = K; g.fillStyle = '#120a1c'; g.beginPath(); g.arc(x, y, r, 0, 6.28); g.fill(); g.strokeStyle = rgba([255,240,210], .9*K); g.lineWidth = Math.max(1, H*.004); g.stroke();
@@ -398,9 +402,12 @@ function draw(A, g, W, H, dt){
   A.caus.forEach(c=>{ c.x += c.vx*dt; c.y += c.vy*dt; if(c.x < -.2 || c.x > 1.2) c.vx *= -1; if(c.y < -.2 || c.y > 1.2) c.vy *= -1;
     const s = sprite('fog', R.caustic.c), rr = c.r*H*(1 + .25*Math.sin(t*.8 + c.ph)); g.globalAlpha = R.caustic.a*K*(.6 + .4*Math.sin(t*1.1 + c.ph)); g.drawImage(s, c.x*W - rr*1.6, c.y*H - rr*.7, rr*3.2, rr*1.4); });
   g.globalAlpha = 1;
+  if(A.threads.length){ // 2026-12-05 (package PERF1205): the still base lines of every thread are drawn once per canvas size into a cached canvas and blitted at the fade's alpha; only the moving dashes are stroked each frame
+    const T0 = R.threads; if(!A._thBase || A._thBase.width !== W || A._thBase.height !== H){ const b = A._thBase = document.createElement('canvas'); b.width = W; b.height = H; const bg = b.getContext('2d'); bg.lineCap = 'round'; bg.strokeStyle = rgba(T0.c, T0.a*.35); bg.lineWidth = Math.max(1, H*.004);
+      A.threads.forEach(th=>{ const p = th.p; bg.beginPath(); bg.moveTo(p[0]*W, p[1]*H); bg.bezierCurveTo(p[2]*W, p[3]*H, p[4]*W, p[5]*H, p[6]*W, p[7]*H); bg.stroke(); }); }
+    g.globalAlpha = Math.max(0, Math.min(1, K)); g.drawImage(A._thBase, 0, 0); g.globalAlpha = 1; }
   A.threads.forEach(th=>{ const T = R.threads, p = th.p; g.lineCap = 'round';
     g.beginPath(); g.moveTo(p[0]*W, p[1]*H); g.bezierCurveTo(p[2]*W, p[3]*H, p[4]*W, p[5]*H, p[6]*W, p[7]*H);
-    g.setLineDash([]); g.strokeStyle = rgba(T.c, T.a*.35*K); g.lineWidth = Math.max(1, H*.004); g.stroke();
     g.setLineDash([H*.04, H*.5]); g.lineDashOffset = -(t*th.sp*H*.02 + th.ph*H*.02); g.strokeStyle = rgba(T.c2, T.a*1.6*K); g.lineWidth = Math.max(1.5, H*.008); g.stroke(); g.setLineDash([]); });
   A.fog.forEach(f=>{ const F = R.fog; f.x += f.vx*dt; if(F.sink){ f.y += F.sink*dt; if(f.y > .75){ f.y = rnd(-.1, .1); } }
     if(f.x > 1.3) f.x = -.3 - f.w*.5; if(f.x < -.3 - f.w*.5) f.x = 1.3;

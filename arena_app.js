@@ -9739,6 +9739,7 @@ function warmCardArt(){
     let i = 0;
     const step = deadline=>{
       if(document.hidden){ setTimeout(()=> step(null), 5000); return; }
+      if(typeof matchState !== 'undefined' && matchState && !matchState.over){ setTimeout(()=> step(null), 3000); return; } // 2026-12-05 (package PERF1205): no warm-up decoding during a fight (the fight preload has loaded what it shows; the trace showed about 300 image decodes a second beside the board)
       while(i < urls.length && (!deadline || deadline.timeRemaining() > 4)){
         const u = urls[i++]; warmedArt.add(u);
         const img = new Image(); img.decoding = 'async'; if(low) img.fetchPriority = 'low'; img.src = u; if(img.decode) img.decode().catch(()=>{});
@@ -41683,7 +41684,8 @@ function renderMatchUI(){
   renderBoard();
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; }); // 2026-10-23 (package UI4): which match drew these rows
   syncWindField(m); // 2026-10-15: the wind layer survives the repaint
-  try{ fxHook('matchUI', m); }catch(e){} // FX batch B (2026-10-15): darkness falls / lifts, field layers, dusk, perma-tide
+  try{ fxHook('matchUI', m); }catch(e){} try{ lowRainSync(m); }catch(e){} // 2026-12-05 (PERF1205): the rain sheet for Low / None / reduced motion (after FX.V's pixel rain, which covers Medium and up)
+  // FX batch B (2026-10-15): darkness falls / lifts, field layers, dusk, perma-tide
   try{ syncTideScene(m); }catch(e){} // the standing Tide's water (2026-10-18)
   if(!showPassOverlay) renderHand();
   wireDropZones();
@@ -57117,6 +57119,12 @@ function fxBatchVfx(ev){
   FX_BATCHES.forEach(k=>{ const M = FX[k]; if(!M || typeof M.onEvent !== 'function') return;
     try{ M.onEvent(ev, env || (env = fxEnv())); }catch(e){ if(window.__fxDebug) console.warn('FX.' + k + '.onEvent', e); } });
 }
+// 2026-12-05 (package PERF1205): the rain below Effects Medium (and with reduced motion) is FX.V's one translating .fxv-lowrain sheet, shown when the board is raining, no WebGL
+// rain (has-shader) and no pixel-rain layer cover it. It replaces the board's ::after whose sliding background-position repainted the whole board every frame.
+function lowRainSync(m){
+  const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.lowRain) return;
+  FX.V.lowRain(bf, !!m && !m.over && bf.classList.contains('is-raining') && !bf.classList.contains('has-shader') && !bf.querySelector(':scope > .fxv-field'), m && m.resolving);
+}
 function fxHook(name, ...args){
   const FX = window.FX; if(!FX || reducedMotion() || fxLevel() === 'none') return;
   let env = null;
@@ -67689,8 +67697,11 @@ function setAtmosphere(id){
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fx==='off' || reduce){ cv.hidden = true; return; }
   cv.hidden = false;
-  const fit = ()=>{ cv.width = innerWidth; cv.height = innerHeight; };
-  fit(); window.addEventListener('resize', fit);
+  // 2026-12-05 (package PERF1205, owner: "the lag starts the moment you enter the game"): the soft motes (golden hour / moonlit; the live clock at dawn, dusk and night)
+  // draw into a half-size backing store scaled up by CSS, a quarter of the pixels cleared, drawn and composited each frame at night. Rain and leaves keep full size (thin lines, emoji).
+  const K = (fx==='moonlit' || fx==='golden') ? .5 : 1;
+  const fit = ()=>{ cv.width = Math.round(innerWidth*K); cv.height = Math.round(innerHeight*K); ctx.setTransform(K,0,0,K,0,0); };
+  if(cv._fit) window.removeEventListener('resize', cv._fit); cv._fit = fit; fit(); window.addEventListener('resize', fit);
   const N = fx==='rain' ? 140 : fx==='autumn' ? 26 : (id==='live' ? 26 : 48);
   const rnd = Math.random;
   const ps = Array.from({length:N}, ()=> ({x: rnd()*innerWidth, y: rnd()*innerHeight, v: 0.3 + rnd(), p: rnd()*Math.PI*2, s: 1 + rnd()*2.5}));
@@ -67707,18 +67718,18 @@ function setAtmosphere(id){
     if(document.body.dataset.atmo !== id) return;
     atmoRaf = requestAnimationFrame(frame);
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
-    if(inFight){ if(!paused){ ctx.clearRect(0,0,cv.width,cv.height); paused = true; document.body.classList.add('in-fight'); } return; }
+    if(inFight){ if(!paused){ ctx.clearRect(0,0,innerWidth,innerHeight); paused = true; document.body.classList.add('in-fight'); } return; }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }
-    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,cv.width,cv.height); cv._fxCleared = true; } return; } cv._fxCleared = false;
+    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._fxCleared = true; } return; } cv._fxCleared = false;
     if(t - lastDraw < 32) return; lastDraw = t;
-    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.clearRect(0,0,innerWidth,innerHeight);
     ps.forEach((q,i)=>{
-      if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > cv.height){ q.y = -20; q.x = rnd()*cv.width + 60; }
+      if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > innerHeight){ q.y = -20; q.x = rnd()*innerWidth + 60; }
         ctx.strokeStyle = 'rgba(190,210,235,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - 3, q.y + 14); ctx.stroke(); }
-      else if(fx==='autumn'){ q.y += 1.4*q.v; q.x += Math.sin(t/900 + q.p)*1.6; if(q.y > cv.height+20){ q.y = -20; q.x = rnd()*cv.width; }
+      else if(fx==='autumn'){ q.y += 1.4*q.v; q.x += Math.sin(t/900 + q.p)*1.6; if(q.y > innerHeight+20){ q.y = -20; q.x = rnd()*innerWidth; }
         ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(Math.sin(t/700 + q.p)); ctx.globalAlpha = .75; ctx.font = (12 + q.s*4)+'px serif'; ctx.fillText(leaves[i%3], 0, 0); ctx.restore(); }
       else { // golden motes / moonlit fireflies
-        q.y -= 0.3*q.v; q.x += Math.sin(t/1400 + q.p)*0.6; if(q.y < -10){ q.y = cv.height + 10; q.x = rnd()*cv.width; }
+        q.y -= 0.3*q.v; q.x += Math.sin(t/1400 + q.p)*0.6; if(q.y < -10){ q.y = innerHeight + 10; q.x = rnd()*innerWidth; }
         const a = 0.35 + 0.35*Math.sin(t/(fx==='moonlit'?500:900) + q.p);
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });

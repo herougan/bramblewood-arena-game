@@ -511,6 +511,14 @@ M.fieldKind = function(m){
   if(r.undergrowth || r.canopy || r.tallGrass) return 'leaf';
   return null;
 };
+// 2026-12-05 (package PERF1205): Effects Low / None / reduced motion draw rain as one translating sheet (.fxv-lowrain, CSS above) instead of the board's ::after sliding
+// background-position (a repaint of the whole board every frame). arena_app.js lowRainSync adds it (fxHook skips at None and under reduced motion, so FX.V's hooks cannot).
+M.lowRain = function(bf, on, paused){
+  let e = bf.querySelector(':scope > .fxv-lowrain');
+  if(!on){ if(e) e.remove(); return null; }
+  if(!e){ e = document.createElement('div'); e.className = 'fxv-lowrain'; e.setAttribute('aria-hidden', 'true'); e.appendChild(document.createElement('i')); bf.insertBefore(e, bf.firstChild); }
+  e.classList.toggle('is-paused', !!paused); return e;
+};
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
   const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l) l.classList.toggle('is-paused', !!(m && m.resolving)); };
 
@@ -1726,7 +1734,7 @@ M.hooks.boardRendered = (m, env)=>{
     if(cages.length){ CAGED.add(m); later(()=> cages.forEach((c, i)=> later(()=>{ if(c.isConnected) M.cageClose(c, {level:env.level}); }, i*180)), 350); }
   }
 };
-M.hooks.resultsShown = ()=> M.fieldAmbient(document.getElementById('battlefieldEl'), null);
+M.hooks.resultsShown = ()=>{ const bf = document.getElementById('battlefieldEl'); if(bf) M.lowRain(bf, false); return M.fieldAmbient(bf, null); };
 // 2026-11-27 (VFX2): the status tokens tick down at upkeep (no event of their own: the badge's number drops when the card is next drawn,
 // incremental or full). Counts are read off the badges, per fight and unit; a kind whose badge is gone is forgotten (statusEnd took it).
 const TOKS = ['vulnerable', 'feeble', 'hardened', 'emboldened'];
