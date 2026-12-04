@@ -12,10 +12,10 @@ _Generated from `decisions.json` (2026-12-04). The hub has a searchable, filtera
 - **Default:** a
 
 **BUDGETF1-1. Change the Wait / Lumber terms of the budget?** · Decide · Balance · asked 2026-12-04
-- CARDPOW3's heavy-card gap is mostly its yardstick: it expects power to rise with the whole budget, Wait / Lumber credit included. Measured fairly, Wait 1-3 gets 25-40% too much credit and Lumber 2+ about 40% too little; slow-and-costly cards come out about even. But that test uses 100-Health HQs and fewer copies of costly cards. The fit: perWait 3 → 1.5, perWait2 0.25 → 0.5, perLumber 2.5 → 2, perLumber2 0.2 → 0.8. Both changes: 228 cards over budget. Lumber alone: none over, 20 more under 85%.
-  - a) Change both and refit.
-  - b) Lumber terms only.
-  - c) No change yet: re-rate heavy cards on a road-like test (15-Health brambles, equal copies) first.
+- Re-rated on the road's terms (15-Health brambles, 6 copies each, Levels 1 and 10), BUDGETF1's cut does not hold: Wait's credit is within 20% of its cost. Lumber is the gap: one Lumber costs a card about 9.5 stat points, credited 3.2. Stats barely lift Lumber 2+ cards (each Lumber is a pitched card), so no budget term fixes those.
+  - a) perLumber 2.5 → 8, Wait kept: 18 cards lifted now, 380 under 85% until a buff pass.
+  - b) BUDGETF1's terms (228 over budget): not supported.
+  - c) No change; Lumber 2+ costs go to your redesign.
 - **Default:** c
 
 **MAPORDER1-6. Clear the 89 folded live map rows** · Apply · Maps · asked 2026-12-01
