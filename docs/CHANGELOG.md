@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package PRICE3b (the skill prices PRICE3 could not read, measured where they act; partial)
+- Measure and propose only; nothing changed. Crack measured against Shield foes (Map 26 with a Shield pool, 1,000 fights): 0.91 at Crack 2, 1.03 at Crack 4 (estimate 0.6 / 1.2); proposed 0.80 x N^0.18 (decision PRICE3-2), 4 cards move, none leaves the budget band. Stopped early for the lag work: Wound, Masonry, Delivery {Stone / Uranium} and Huge not yet measured (pools and runner ready, `tools/price3b/`); Tribute and Delivery {Metal} read 0 by the engine (nothing spends Gold or Metal yet). `docs/balance/price3b-2026-12-05.md`.
 ## 2026-12-05 Package CSSFIX1 (skill overlays back on screen)
 - Since the 12-03 release, the Effects Low / no-shader rain rule left nine gradients unclosed, and the browser dropped the rest of that stylesheet (about 57 KB), so skill overlays (arrows, rings, loot arcs) drew off-screen along with the other rules after it. The gradients are closed again; test tests/cssfix1-2026-12-05.js checks the brackets of every style block and that the overlays sit on screen.
 ## 2026-12-05 Package FX1206 (looks for the Maps 21-35 skills)
