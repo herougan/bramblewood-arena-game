@@ -1,0 +1,40 @@
+{
+ "_about": "PRICE2 (2026-12-04): tools/price2/impact_2026_12_04.js --patch docs/balance/price3b/patch-crack.json --label crack --out docs/balance/price3b/impact-crack.json",
+ "label": "crack",
+ "costs": "docs/balance/price3b/patch-crack.json",
+ "cards": 619,
+ "moved": 4,
+ "testBand": {
+  "leave": {
+   "n": 0,
+   "over": 0,
+   "owner": 0
+  },
+  "enter": 0,
+  "outAfter": 9,
+  "outBefore": 9
+ },
+ "fillBand": {
+  "leave": {
+   "n": 0,
+   "over": 0,
+   "owner": 0
+  },
+  "enter": 0,
+  "outAfter": 39,
+  "outBefore": 39,
+  "overAfter": 0,
+  "under85After": 39
+ },
+ "lists": {
+  "testBand": {
+   "leave": [],
+   "enter": []
+  },
+  "fillBand": {
+   "leave": [],
+   "enter": []
+  },
+  "moved": 4
+ }
+}
