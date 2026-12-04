@@ -15,9 +15,11 @@ const lineOf = re=> (src.match(re) || [''])[0];
 
 // ---- 1. the grace window and the thinner CSS rain
 ok(/settleUntil = now \+ 2500/.test(src) && /if\(now < settleUntil\)/.test(src), '1. FxAutoLower ignores the frames of a round change');
-{ const m = /html\[data-fx="low"\] \.battlefield\.is-raining:not\(\.has-shader\)::after[^{]*\{background-image:([^;]*);/.exec(tpl), full = /\.battlefield\.is-raining:not\(\.has-shader\)::after\{content:''[^}]*?background-image:([^;]*);/.exec(tpl);
+// 2026-12-05 (PERF1205): the Low rain is now one translating sheet (.fxv-lowrain > i) and the full ::after sheet is gone, so "half or less" reads
+// against the old full sheet's 17 streaks: at most 9
+{ const m = /\.fxv-lowrain > i\{[^}]*?background-image:([^;]*);/.exec(tpl);
   const cnt = s=> (s.match(/radial-gradient/g) || []).length;
-  ok(m && full && cnt(m[1]) <= Math.ceil(cnt(full[1]) / 2), `1. low rain draws ${m && cnt(m[1])} of ${full && cnt(full[1])} streaks (half or less)`);
+  ok(m && cnt(m[1]) >= 1 && cnt(m[1]) <= 9, `1. low rain draws ${m && cnt(m[1])} streaks (half of the old 17 or less)`);
   ok(m && !/ellipse 1px/.test(m[1]) && /ellipse \.6px/.test(m[1]), '1. and thinner (0.6px)'); }
 
 // ---- 2. rain schedule
