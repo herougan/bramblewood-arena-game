@@ -27122,10 +27122,12 @@ async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
     // 2026-12-05 (package PERF1205b): the leg moves by the `translate` property (GSAP keeps `transform` for the wobble and the rosette), not by tweening left / top, which laid the map out again every frame (60 layouts a second with 3 butterflies); left / top jump to the target once, at the end of the leg
     const cv = el.parentElement, cw = (cv && cv.clientWidth) || 0, ch = (cv && cv.clientHeight) || 0, dx = (tgt.x - cur.x)/100*cw, dy = (tgt.y - cur.y)/100*ch, from = cur, prog = {p:0};
     el.style.left = from.x+'%'; el.style.top = from.y+'%';
-    gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
+    const leg = gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
     gsap.to(el, {y: -wob, duration: .28, repeat: Math.max(1, Math.round(dur/.28)), yoyo:true, ease:'sine.inOut'});
     if(kind==='firefly') gsap.to(el, {opacity:.25, duration:.6, repeat: Math.round(dur/.6), yoyo:true});
-    await sleep(dur*1000);
+    // 2026-12-05 (TESTFIX30): wait for the leg's own tween, not a wall-clock sleep(dur): after a long frame GSAP's lag smoothing runs the tween late, and the next leg set left / top
+    // to its start while the old translate still held (the critter leapt a whole leg, then the late onComplete cleared the new leg's translate)
+    await leg;
     if(!alive()) return;
     gsap.to(el, {y:0, opacity:1, duration:.15});
     cur = tgt; track();

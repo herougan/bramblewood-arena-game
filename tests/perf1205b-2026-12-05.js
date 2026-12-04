@@ -19,7 +19,9 @@ const T = rd('arena_template.html'), A = rd('arena_app.js'), E = rd('bramblewood
   ok(m && /will-change:transform, translate/.test(m) && !/will-change:[^;]*\b(left|top)\b/.test(m), 'the map mover keeps a layer for transform / translate only (no left / top in will-change)'); }
 { const i = A.indexOf('async function moverLoop('), j = A.indexOf('function mapDecorHTML('), f = A.slice(i, j);
   ok(i > 0 && j > i && /el\.style\.translate = /.test(f) && !/gsap\.to\(el, \{left:/.test(f), 'a mover leg moves by the translate property; no tween of left / top');
-  ok(/onComplete: \(\)=>\{ if\(!alive\(\)\) return; el\.style\.left = tgt\.x/.test(f), 'left / top jump to the target once, at the end of the leg'); }
+  ok(/onComplete: \(\)=>\{ if\(!alive\(\)\) return; el\.style\.left = tgt\.x/.test(f), 'left / top jump to the target once, at the end of the leg');
+  // 2026-12-05 (TESTFIX30): the next leg waits for this leg's tween (GSAP time), not a wall-clock sleep(dur), which a long frame let run ahead (CI: leftMoved 1)
+  ok(/const leg = gsap\.to\(prog,/.test(f) && /await leg;/.test(f) && !/await sleep\(dur\*1000\)/.test(f), 'the next leg starts when this leg\'s tween ends, not after a wall-clock sleep'); }
 { const i = E.indexOf('.fxe-tod.tod-night i{'), line = E.slice(i, E.indexOf('\n', i));
   ok(i > 0 && /animation:fxeStar/.test(line) && !/mix-blend-mode/.test(line), 'the night stars twinkle by opacity with no blend mode of their own'); }
 { const i = E.indexOf('function ambLoop('), amb = E.slice(i, E.indexOf('\n}', i)), k = A.indexOf('const frame = t=>{\n    if(document.body.dataset.atmo !== id) return;'), atmo = A.slice(k, A.indexOf('\n  };', k));
@@ -62,10 +64,13 @@ const OWNJS = "adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature
       await pg.waitForTimeout(9000);
       const movers = await pg.evaluate("document.querySelectorAll('.map-mover').length"); ok(movers >= 1, 'the map has its movers (' + movers + ')');
       // watch the movers for a while: when one is mid-leg, translate is set and left / top do not change from one sample to the next
+      // 2026-12-05 (TESTFIX30): watched on a slow box on every machine: a 0.55-0.7 s stall every 1.5 s (GSAP's lag smoothing counts each as 33 ms, so the legs' tweens fall
+      // behind the wall clock, as on CI); before the fix this caught 4 leaps in 20 s here (CI: 1 in 347 samples)
       const seen = await pg.evaluate(async()=>{ let legs = 0, leftMoved = 0; const last = new Map();
+        const stall = setInterval(()=>{ const e = performance.now() + 550 + Math.random()*150; while(performance.now() < e){} }, 1500);
         for(let k = 0; k < 120; k++){ document.querySelectorAll('.map-mover').forEach(el=>{ const tr = el.style.translate, key = el.style.left + '/' + el.style.top;
           if(tr && tr !== '0px 0px'){ legs++; if(last.has(el) && last.get(el) !== key) leftMoved++; last.set(el, key); } else last.delete(el); }); await new Promise(r=> setTimeout(r, 100)); }
-        return {legs, leftMoved}; });
+        clearInterval(stall); return {legs, leftMoved}; });
       ok(seen.legs > 0, 'a mover was seen mid-leg, moved by translate (' + JSON.stringify(seen) + ')');
       ok(seen.leftMoved === 0, 'while a leg runs, left / top stay put (' + JSON.stringify(seen) + ')');
       const t = await trace(ctx, pg, 3000);

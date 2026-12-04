@@ -11254,7 +11254,9 @@
 #battlefieldEl > .sky-fx.tone-night.nstep-1{background-color:rgba(30,52,120,.26); box-shadow:inset 0 0 120px 30px rgba(8,14,44,.35);}
 #battlefieldEl > .sky-fx.tone-night.nstep-2{background-color:rgba(28,48,114,.31); box-shadow:inset 0 0 120px 30px rgba(7,12,40,.40);}
 #battlefieldEl > .sky-fx.tone-night.nstep-3{background-color:rgba(30,52,120,.26); box-shadow:inset 0 0 120px 30px rgba(8,14,44,.35);}
-#battlefieldEl > .sky-fx.tone-misty{mix-blend-mode:normal; animation:mistyTint 90s ease-in-out infinite;
+/* 2026-12-05 (TESTFIX30): stepped, a new tint every 0.5 s (steps per 22.5 s leg): a smooth background-color loop repainted the whole board every frame on browsers that do not
+   composite it (CI's Chromium 141: 37 paints in 2 s of a Map 0 fight; was 90s ease-in-out) */
+#battlefieldEl > .sky-fx.tone-misty{mix-blend-mode:normal; animation:mistyTint 90s steps(45) infinite;
   background-image:radial-gradient(ellipse 80% 60% at 30% 40%, rgba(255,255,255,.18), transparent 70%), radial-gradient(ellipse 70% 50% at 75% 65%, rgba(255,255,255,.14), transparent 70%);}
 @keyframes mistyTint{
   0%,100%{background-color:rgba(236,232,222,.30);}

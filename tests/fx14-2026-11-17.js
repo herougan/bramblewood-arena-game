@@ -117,10 +117,14 @@ const RUNS = [ // [name, js, selector that must appear, selector that must not]
     ok(left === 0, `${name}: nothing left behind (${left})`); ok(errs.length === e0, `${name}: no console error ${errs.slice(e0, e0 + 2).join(' | ')}`);
   }
   // the bolt's flight is short: the shot is still in the mouth until ~0.26 s before the hit, then flies ~0.33 s
-  const fl = await pg.evaluate(async u=>{ const a = boardCardEl(u.a), t = boardCardEl(u.t); const t0 = performance.now(); FX.H.boltShot(a, t, {element:'fire', total:1080});
+  // 2026-12-05 (TESTFIX30): measured against the hit (onImpact), not the wall clock: the bolt runs on GSAP's ticker, so on a slow box (CI, ~18 frames a second) the whole
+  // shot slides a few frames later (left at 908 ms of 1080; a CPU throttled 8x here: left 934 / 968, hit 1277 / 1343, still 343 / 375 ms apart). Same 0.3 s window, from the hit:
+  // left 600-900 ms of a 1080 ms hit = 180-480 ms before it (was fl.t > 600 && fl.t < 900)
+  const fl = await pg.evaluate(async u=>{ const a = boardCardEl(u.a), t = boardCardEl(u.t); const t0 = performance.now(); let hit = null; FX.H.boltShot(a, t, {element:'fire', total:1080, onImpact: ()=>{ hit = performance.now() - t0; }});
     let moved = null; const r0 = await new Promise(res=>{ const tick = ()=>{ const e = document.querySelector('.fxh-pj.fire'); if(e){ const y = e.getBoundingClientRect().top; if(moved == null) moved = {y, t:0}; else if(Math.abs(y - moved.y) > 12 && !moved.t){ moved.t = performance.now() - t0; } }
-      if(performance.now() - t0 > 1600) res(moved); else requestAnimationFrame(tick); }; tick(); }); await new Promise(r=> setTimeout(r, 400)); return r0; }, {a: await pg.evaluate(()=> window.__u['1:0']), t: await pg.evaluate(()=> window.__u['2:0'])});
-  ok(fl && fl.t > 600 && fl.t < 900, 'a bolt leaves the mouth ~0.33 s before its hit (left at ' + (fl && Math.round(fl.t)) + ' ms of 1080)');
+      if(performance.now() - t0 > 2400 || (hit != null && moved && moved.t)) res(moved); else requestAnimationFrame(tick); }; tick(); }); await new Promise(r=> setTimeout(r, 400)); return r0 && Object.assign(r0, {hit}); }, {a: await pg.evaluate(()=> window.__u['1:0']), t: await pg.evaluate(()=> window.__u['2:0'])});
+  const ahead = fl && fl.t && fl.hit != null ? fl.hit - fl.t : null;
+  ok(ahead != null && ahead > 180 && ahead < 480, 'a bolt leaves the mouth ~0.33 s before its hit (left at ' + (fl && Math.round(fl.t)) + ' ms, hit at ' + (fl && fl.hit != null ? Math.round(fl.hit) : '-') + ' ms: ' + (ahead == null ? '-' : Math.round(ahead)) + ' ms ahead)');
   // reduced motion / Effects None keep the old looks
   await pg.emulateMedia({reducedMotion: 'reduce'});
   ok(await pg.evaluate(()=> FX.H.arrowShot(boardCardEl(window.__u['1:-1']), boardCardEl(window.__u['2:0']), {}) === false), 'reduced motion: arrowShot steps aside (the game keeps bowShot)');

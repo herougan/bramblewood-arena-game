@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package TESTFIX30 (perf1205, perf1205b, fx14: CI-only failures after PERF1205b)
+- Player-visible: Map 0's mist tint now changes in small steps every 0.5 s (same colours, same 90 s loop) instead of a smooth background-color slide that repainted the whole board every frame on browsers that do not composite it (CI's Chromium 141: 37 paints in 2 s). Map critters no longer leap a whole leg after a long frame: the next leg waits for the last one's tween, not a wall-clock sleep (`moverLoop`).
+- Tests: perf1205 counts main-thread paints on every Chromium (composited background-color animation off) and pins night (`?tod=night`); perf1205b samples the movers under simulated slow-box stalls; fx14 times the bolt's leave against its hit, not the wall clock. Triage: `docs/test-triage-2026-12-03.md` TESTFIX30.
 ## 2026-12-05 Package UI1205 (small cards without names, tight pips; smaller good bees)
 - Small cards outside a match (first-clear reward, enemy squad, deck and pack strips): no name scroll at any width; the same symbol overlaps by more than half, the cost / wait pills hug their pips, context pips overlap. Full cards and match cards unchanged (CSS after the Compact rule in `arena_template.html`).
 - Bees on Maps 0-2: the little emoji bees that wandered the Tutorial and Map 0 are gone (meadow mover n 0); the Clovermead ambience bees (the good, crisp ones) are drawn at half size (.026-.032 of the map height, was .05-.06); the map-cleared critters no longer open with an emoji bee.

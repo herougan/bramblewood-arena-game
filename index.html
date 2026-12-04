@@ -11310,7 +11310,9 @@
 #battlefieldEl > .sky-fx.tone-night.nstep-1{background-color:rgba(30,52,120,.26); box-shadow:inset 0 0 120px 30px rgba(8,14,44,.35);}
 #battlefieldEl > .sky-fx.tone-night.nstep-2{background-color:rgba(28,48,114,.31); box-shadow:inset 0 0 120px 30px rgba(7,12,40,.40);}
 #battlefieldEl > .sky-fx.tone-night.nstep-3{background-color:rgba(30,52,120,.26); box-shadow:inset 0 0 120px 30px rgba(8,14,44,.35);}
-#battlefieldEl > .sky-fx.tone-misty{mix-blend-mode:normal; animation:mistyTint 90s ease-in-out infinite;
+/* 2026-12-05 (TESTFIX30): stepped, a new tint every 0.5 s (steps per 22.5 s leg): a smooth background-color loop repainted the whole board every frame on browsers that do not
+   composite it (CI's Chromium 141: 37 paints in 2 s of a Map 0 fight; was 90s ease-in-out) */
+#battlefieldEl > .sky-fx.tone-misty{mix-blend-mode:normal; animation:mistyTint 90s steps(45) infinite;
   background-image:radial-gradient(ellipse 80% 60% at 30% 40%, rgba(255,255,255,.18), transparent 70%), radial-gradient(ellipse 70% 50% at 75% 65%, rgba(255,255,255,.14), transparent 70%);}
 @keyframes mistyTint{
   0%,100%{background-color:rgba(236,232,222,.30);}
@@ -62989,7 +62991,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '508ce06dc2cd', BUILD_CARD_HASH = 'cb644ca50bbbb4572ffb1ba80f694d27a87bf687c33c84b2c636436ead783c83';
+const BUILD_ID = '57202fc10f8e', BUILD_CARD_HASH = 'cb644ca50bbbb4572ffb1ba80f694d27a87bf687c33c84b2c636436ead783c83';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -85778,10 +85780,12 @@ async function moverLoop(el, spots, kind, token, cur, posStore, idx, resumed){
     // 2026-12-05 (package PERF1205b): the leg moves by the `translate` property (GSAP keeps `transform` for the wobble and the rosette), not by tweening left / top, which laid the map out again every frame (60 layouts a second with 3 butterflies); left / top jump to the target once, at the end of the leg
     const cv = el.parentElement, cw = (cv && cv.clientWidth) || 0, ch = (cv && cv.clientHeight) || 0, dx = (tgt.x - cur.x)/100*cw, dy = (tgt.y - cur.y)/100*ch, from = cur, prog = {p:0};
     el.style.left = from.x+'%'; el.style.top = from.y+'%';
-    gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
+    const leg = gsap.to(prog, {p:1, duration: dur, ease:'sine.inOut', onUpdate: ()=>{ el.style.translate = (dx*prog.p).toFixed(1)+'px '+(dy*prog.p).toFixed(1)+'px'; if(posStore) posStore[idx] = {x: from.x + (tgt.x-from.x)*prog.p, y: from.y + (tgt.y-from.y)*prog.p}; }, onComplete: ()=>{ if(!alive()) return; el.style.left = tgt.x+'%'; el.style.top = tgt.y+'%'; el.style.translate = ''; }});
     gsap.to(el, {y: -wob, duration: .28, repeat: Math.max(1, Math.round(dur/.28)), yoyo:true, ease:'sine.inOut'});
     if(kind==='firefly') gsap.to(el, {opacity:.25, duration:.6, repeat: Math.round(dur/.6), yoyo:true});
-    await sleep(dur*1000);
+    // 2026-12-05 (TESTFIX30): wait for the leg's own tween, not a wall-clock sleep(dur): after a long frame GSAP's lag smoothing runs the tween late, and the next leg set left / top
+    // to its start while the old translate still held (the critter leapt a whole leg, then the late onComplete cleared the new leg's translate)
+    await leg;
     if(!alive()) return;
     gsap.to(el, {y:0, opacity:1, duration:.15});
     cur = tgt; track();

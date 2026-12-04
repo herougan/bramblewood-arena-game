@@ -30,6 +30,9 @@ ok(/function poolSprite\(c\)/.test(E) && !/\(R\.pools \|\| \[\]\)\.forEach\([^\n
   ok(blk.length > 200 && !/filter\s*:|mask-image|--fxd-g/.test(blk) && /animation:fxdMycGrow/.test(blk) && /scale:1 \.06/.test(blk), 'the Mycelium foil: grows by scale / opacity, no filter, no animated mask'); }
 ok(/matchState && !matchState\.over\)\{ setTimeout\(\(\)=> step\(null\), 3000\); return; \}/.test(A), 'the art warm-up waits while a fight is live');
 ok(/PERF1205/.test(V) && /PERF1205/.test(E) && /PERF1205/.test(D) && /PERF1205/.test(A), 'each guardrail carries its dated comment');
+// 2026-12-05 (TESTFIX30): Map 0 is misty, and its .sky-fx tint loop (mistyTint, 90 s of background-color) repainted the board every frame where the browser does not composite it
+// (CI's Chromium 141: 37 paints on DIV.sky-fx in the 2 s trace); stepped, it repaints twice a second
+ok(/#battlefieldEl > \.sky-fx\.tone-misty\{[^}]*animation:mistyTint 90s steps\(\d+\) infinite;/.test(T), 'the mist\'s tint loop is stepped, not a smooth background-color slide');
 ok(/Package PERF1205/.test(rd('docs/CHANGELOG.md')) && /tests\/perf1205-2026-12-05\.js/.test(rd('tests/run-all.sh')) && fs.existsSync(path.join(ROOT, 'docs/perf-2026-12-05.md')), 'CHANGELOG, run-all.sh, the record');
 
 // ---- 2 + 3. the built page
@@ -41,11 +44,14 @@ const OWNJS = "adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature
 const FIGHT = "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{skipEnergyCost:true,noAmbush:true}); await new Promise(r=> setTimeout(r, 2800)); const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 1200)); window.matchIsRainy = ()=> true; renderMatchUI(); await new Promise(r=> setTimeout(r, 1200)); return 1; })()";
 (async ()=>{
   const {chromium} = pw();
-  const b = await chromium.launch({executablePath: EXE, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+  // 2026-12-05 (TESTFIX30): the same paints on every machine: newer Chromium (157 on the dev box) composites background-color animations and painted 0 where CI's 141 painted
+  // every frame, so the feature is off here and the trace counts the main-thread path; and the time of day is pinned (?tod=night, the game's own preview hook: the live
+  // atmosphere at its heaviest, the moonlit motes) instead of the runner's clock
+  const b = await chromium.launch({executablePath: EXE, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-features=CompositeBGColorAnimation']});
   async function open(lvl, rm){
     const ctx = await b.newContext({viewport: {width: 390, height: 780}, reducedMotion: rm ? 'reduce' : 'no-preference'}), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e=> errs.push(String(e).slice(0, 80)));
-    await pg.addInitScript(INIT(lvl)); await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForTimeout(2500); await pg.evaluate(OWNJS + ' 1'); return {ctx, pg, errs};
+    await pg.addInitScript(INIT(lvl)); await pg.goto('file://' + path.join(ROOT, 'index.html') + '?tod=night'); await pg.waitForTimeout(2500); await pg.evaluate(OWNJS + ' 1'); return {ctx, pg, errs};
   }
   const sheet = ()=> `(()=>{ const e = document.querySelector('#battlefieldEl > .fxv-lowrain'), i = e && e.firstElementChild; const bf = document.getElementById('battlefieldEl'); const af = getComputedStyle(bf, '::after');
     return {has: !!e, running: !!(i && i.getAnimations().filter(a=> a.animationName === 'fxvLowRain' && a.playState === 'running').length), name: i ? getComputedStyle(i).animationName : '', afterContent: af.content, bfAnim: af.animationName, field: !!bf.querySelector(':scope > .fxv-field')}; })()`;
@@ -53,6 +59,7 @@ const FIGHT = "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{ski
     { const {ctx, pg, errs} = await open('low', false); await pg.evaluate(FIGHT);
       const s = await pg.evaluate(sheet()); ok(s.has && s.running, 'Effects Low, rain: the sheet is there and its loop runs (' + JSON.stringify(s) + ')');
       ok((s.afterContent === 'none' || s.afterContent === 'normal' || s.afterContent === '') && (s.bfAnim === 'none' || s.bfAnim === ''), 'the board has no ::after rain (' + s.afterContent + ' / ' + s.bfAnim + ')');
+      ok(await pg.evaluate("document.body.dataset.tod") === 'night', 'the clock is pinned to night (?tod=night)'); // 2026-12-05 (TESTFIX30)
       const cdp = await ctx.newCDPSession(pg), evs = []; let done; const fin = new Promise(r=> done = r); cdp.on('Tracing.dataCollected', e=> evs.push(...e.value)); cdp.on('Tracing.tracingComplete', ()=> done());
       await cdp.send('Tracing.start', {categories: 'devtools.timeline', transferMode: 'ReportEvents'}); await pg.waitForTimeout(2000); await cdp.send('Tracing.end'); await fin;
       // 2026-12-05 (TESTFIX29): a failure names the elements that repainted most (CI's Chromium differs from the dev machine's, where this reads 0)
