@@ -56,7 +56,8 @@ ok(rows.every(r=> r.byPhase && ['cycle', 'day', 'night'].reduce((s, k)=> s + r.b
 { const tot = {cycle: 0, day: 0, night: 0}; rows.forEach(r=> ['cycle', 'day', 'night'].forEach(k=> tot[k] += r.byPhase[k][0])); const all = tot.cycle + tot.day + tot.night;
   ok(Math.abs(tot.cycle / all - 0.5) < 0.06 && Math.abs(tot.day / all - 0.25) < 0.06 && Math.abs(tot.night / all - 0.25) < 0.06, 'phases near 50 / 25 / 25 over the played games (' + JSON.stringify(tot) + ')'); }
 // Faction-Starter
-{ const fs1 = rows.filter(r=> r.rarityClass === 'factionStarter'), should = rows.filter(r=> RAW[r.id].faction && OBT[r.id] == null && RAW[r.id].rarity === 'starter');
+// 2026-12-04 (CARDPOW3): the tool reads the rule on today's obtain maps (OBT_NOW); FACTION2 (12-02) took three faction Starters off the lists
+{ const fs1 = rows.filter(r=> r.rarityClass === 'factionStarter'), should = rows.filter(r=> RAW[r.id].faction && OBT_NOW[r.id] == null && RAW[r.id].rarity === 'starter');
   ok(fs1.length > 0 && fs1.length === should.length && fs1.every(r=> r.measuredAt === 0), 'Faction-Starter rows: exactly the rule, measured at Level 0 (' + fs1.length + ')');
   ok(rows.filter(r=> r.rarityClass !== 'factionStarter').every(r=> r.measuredAt === 1), 'other cards measured at Level 1');
   const st = rows.filter(r=> r.rarityClass === 'starter' && !RAW[r.id].faction);
@@ -64,7 +65,8 @@ ok(rows.every(r=> r.byPhase && ['cycle', 'day', 'night'].reduce((s, k)=> s + r.b
   ok(!st.length || avgN(fs1) < avgN(st), 'Faction-Starter N below the other Starters\' (' + avgN(fs1).toFixed(1) + ' vs ' + avgN(st).toFixed(1) + ')'); }
 ok(rows.every(r=> RAW[r.id].rarity === r.rarity || r.rarity === null), 'card data untouched: the report\'s rarity is the card\'s');
 // advanced
-{ const A = rep.advanced; ok(A && A.topShare === 0.4 && A.complete === true && A.measured === allRows.length, 'advanced pass complete, top 40%');
+// 2026-12-04 (CARDPOW3): the advanced pass plays the Maps 0-20 rows; extra rows fold in against that pool (CARDPOW1), so they are not counted
+{ const A = rep.advanced; ok(A && A.topShare === 0.4 && A.complete === true && A.measured === rows.length, 'advanced pass complete, top 40% (' + (A && A.measured) + ' of ' + rows.length + ')');
   ok(A.poolCards === 20 && !A.restFrom, 'advanced opponent recorded: 20 top-pool cards (2026-11-10 BAL34, BAL25-1 b; was 5 + the field)');
   ok(JSON.parse(read('docs/balance/bal25/adv-calibration-2026-11-07.json')).rows.some(r=> /picked/.test(r.opponent)), 'the calibration of the mix is committed');
   const elig = rows.filter(r=> r.winRate != null && r.played >= 20);
