@@ -1,0 +1,131 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-04T08:55:30.236Z",
+ "finished": "2026-12-04T09:23:17.585Z",
+ "durationSec": 1667.3,
+ "args": [
+  "--only-file",
+  "docs/balance/price2/measure-items-1000.json",
+  "--fights",
+  "1000",
+  "--force"
+ ],
+ "head": "1f837903d",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "6713934e30a1",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "evasive",
+   "speed={\"kind\":\"swift\"}",
+   "stealth",
+   "carrion=2",
+   "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "armor=3",
+   "armor=2",
+   "flying"
+  ]
+ },
+ "counts": {
+  "items": 8,
+  "measured": 8,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "evasive",
+   "field": "worth",
+   "old": "4.3778",
+   "new": "4.1506 [3.6029, 4.6247] at 1000 fights, price on carriers 3.285"
+  },
+  {
+   "id": "speed={\"kind\":\"swift\"}",
+   "field": "worth",
+   "old": "5.1243",
+   "new": "5.6201 [5.1099, 6.2306] at 1000 fights, price on carriers 4.1975"
+  },
+  {
+   "id": "stealth",
+   "field": "worth",
+   "old": "9.4079",
+   "new": "9.247 [8.4482, 10.0042] at 1000 fights, price on carriers 6.88"
+  },
+  {
+   "id": "carrion=2",
+   "field": "worth",
+   "old": "2.8567",
+   "new": "2.6382 [2.3695, 2.9239] at 1000 fights, price on carriers 2.68"
+  },
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "field": "worth",
+   "old": "4.8014",
+   "new": "4.3071 [3.7401, 4.7059] at 1000 fights, price on carriers 1"
+  },
+  {
+   "id": "armor=3",
+   "field": "worth",
+   "old": "6.4911",
+   "new": "6.4952 [5.9803, 7.135] at 1000 fights, price on carriers 4.85"
+  },
+  {
+   "id": "armor=2",
+   "field": "worth",
+   "old": "4.5949",
+   "new": "4.8123 [4.5814, 5.1903] at 1000 fights, price on carriers 3.7"
+  },
+  {
+   "id": "flying",
+   "field": "worth",
+   "old": "3.4367",
+   "new": "4.5652 [3.9828, 4.7554] at 1000 fights, price on carriers 3.4675"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "speed={\"kind\":\"swift\"}",
+   "why": "under-priced: worth 5.6201 against 4.1975 on the carriers"
+  },
+  {
+   "id": "stealth",
+   "why": "under-priced: worth 9.247 against 6.88 on the carriers"
+  },
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "why": "under-priced: worth 4.3071 against 1 on the carriers"
+  },
+  {
+   "id": "armor=3",
+   "why": "under-priced: worth 6.4952 against 4.85 on the carriers"
+  },
+  {
+   "id": "armor=2",
+   "why": "under-priced: worth 4.8123 against 3.7 on the carriers"
+  },
+  {
+   "id": "flying",
+   "why": "under-priced: worth 4.5652 against 3.4675 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 8
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-04-1655.json"
+}

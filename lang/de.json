@@ -5236,5 +5236,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att} bereitet {name} vor: Warten -{n}.",
  "On this board it takes 1 slot.": "Auf diesem Brett belegt sie 1 Feld.",
  "Rain can roll in during a battle, and stop again.": "Mitten im Kampf kann Regen einsetzen und wieder aufhören.",
- "Drag your leader onto the field.": "Zieh deinen Anführer aufs Feld."
+ "Drag your leader onto the field.": "Zieh deinen Anführer aufs Feld.",
+ "Road": "Weg",
+ "Bottom tabs": "Tabs unten",
+ "Top bar": "Obere Leiste",
+ "Home tiles": "Start-Kacheln",
+ "Tap again to quit": "Nochmal tippen zum Beenden",
+ "Layout": "Layout"
 }

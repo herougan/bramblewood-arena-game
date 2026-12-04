@@ -1,0 +1,152 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-04T08:35:44.575Z",
+ "finished": "2026-12-04T08:55:13.652Z",
+ "durationSec": 1169.1,
+ "args": [
+  "--only-file",
+  "docs/balance/price2/measure-items.json"
+ ],
+ "head": "1f837903d",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "6713934e30a1",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "flying",
+   "evasive",
+   "speed={\"kind\":\"swift\"}",
+   "stealth",
+   "reach",
+   "carrion=2",
+   "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "armor=3",
+   "nocturnal",
+   "forestry=1",
+   "armor=2"
+  ]
+ },
+ "counts": {
+  "items": 11,
+  "measured": 11,
+  "reused": 0,
+  "stopped early": 11,
+  "fights saved": 8100,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "flying",
+   "field": "worth",
+   "old": "2.9482",
+   "new": "3.4367 [2.9066, 4.435] at 200 fights, price on carriers 3.4675"
+  },
+  {
+   "id": "evasive",
+   "field": "worth",
+   "old": "3.5595",
+   "new": "4.3778 [3.2867, 5.5622] at 200 fights, price on carriers 3.285"
+  },
+  {
+   "id": "speed={\"kind\":\"swift\"}",
+   "field": "worth",
+   "old": "4.451",
+   "new": "5.1243 [3.9873, 6.4049] at 200 fights, price on carriers 4.1975"
+  },
+  {
+   "id": "stealth",
+   "field": "worth",
+   "old": "6.8758",
+   "new": "9.4079 [7.3625, 11.2266] at 200 fights, price on carriers 6.88"
+  },
+  {
+   "id": "reach",
+   "field": "worth",
+   "old": "0.0994",
+   "new": "-0.233 [-0.6629, 0.0674] at 700 fights, price on carriers 1"
+  },
+  {
+   "id": "carrion=2",
+   "field": "worth",
+   "old": "2.2411",
+   "new": "2.8567 [2.4009, 3.4374] at 200 fights, price on carriers 2.68"
+  },
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "field": "worth",
+   "old": "4.2401",
+   "new": "4.8014 [3.4743, 6.1476] at 200 fights, price on carriers 1"
+  },
+  {
+   "id": "armor=3",
+   "field": "worth",
+   "old": "4.6897",
+   "new": "6.4911 [5.1667, 7.901] at 200 fights, price on carriers 4.85"
+  },
+  {
+   "id": "nocturnal",
+   "field": "worth",
+   "old": "-",
+   "new": "2.2993 [1.609, 2.8344] at 400 fights, price on carriers 1.61"
+  },
+  {
+   "id": "forestry=1",
+   "field": "worth",
+   "old": "5.6191",
+   "new": "6.65 [6.65, 6.65] at 200 fights, price on carriers 3"
+  },
+  {
+   "id": "armor=2",
+   "field": "worth",
+   "old": "-",
+   "new": "4.5949 [3.7, 5.1567] at 200 fights, price on carriers 3.7"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "evasive",
+   "why": "under-priced: worth 4.3778 against 3.285 on the carriers"
+  },
+  {
+   "id": "stealth",
+   "why": "under-priced: worth 9.4079 against 6.88 on the carriers"
+  },
+  {
+   "id": "reach",
+   "why": "over-priced: worth -0.233 against 1 on the carriers"
+  },
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "why": "under-priced: worth 4.8014 against 1 on the carriers"
+  },
+  {
+   "id": "armor=3",
+   "why": "under-priced: worth 6.4911 against 4.85 on the carriers"
+  },
+  {
+   "id": "forestry=1",
+   "why": "under-priced: worth 6.65 against 3 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 11
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-04-1635.json"
+}

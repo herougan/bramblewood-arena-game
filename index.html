@@ -16252,6 +16252,104 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{order:9; flex:1 0 100%; justify-content:center; --match-card-h:clamp(110px, (100vw - 140px) / 4.3, 200px); --match-card-w:calc(var(--match-card-h) * .8);}
 }
 /* NAV2:END */
+/* NAV3:BEGIN 2026-12-04 (package NAV3, owner NAV3-1 "all 3"): three switchable frames. html[data-layout] A bottom tabs, B top bar, C home tiles. All share one fixed bar; !important because it overrides the per-page bar rules above. */
+html{--n3-rail:0px;}
+#nav3Tabs, #nav3Menu, #nav3FightBar, #nav3Sheet, #nav3Back, #nav3Coins, #nav3Avatar{display:none;}
+html[data-layout] .topbar-wrap{position:fixed !important; top:0 !important; left:var(--n3-rail) !important; right:0 !important; width:auto !important; max-width:none !important; margin:0 !important; padding:env(safe-area-inset-top, 0px) max(10px, env(safe-area-inset-left, 0px)) 0 max(10px, env(safe-area-inset-right, 0px)) !important; z-index:95; pointer-events:none;}
+html[data-layout] .topbar{pointer-events:auto; max-width:1220px; margin:6px auto 0 !important; flex-wrap:wrap !important; justify-content:flex-start !important; row-gap:4px;}
+html[data-layout] .topbar .page-back-bar, html[data-layout] #appWrap.tab-play:not(.in-match) .topbar .page-back-bar{display:contents !important;}
+html[data-layout] .topbar::after{display:none !important;}
+html[data-layout] .topbar .pb-title{display:block !important; order:5; flex:1 1 0; min-width:0;}
+html[data-layout] .topbar .pb-back{order:1; margin:0 !important;} html[data-layout] #homeNavBtn{order:2} html[data-layout] #ui14MapNavBtn{order:3} html[data-layout] #dungeonKeyBtnTop{order:4}
+html[data-layout] .topbar .energy-pill{order:6} html[data-layout] #nav3Coins{order:7} html[data-layout] .topbar .account-chip{order:8} html[data-layout] .topbar .settings-wrap{order:9}
+html[data-layout] .topbar .sync-ind, html[data-layout] .topbar .user-pill, html[data-layout] .topbar .db-pill{order:10}
+html[data-layout] #appWrap .topbar .pb-shortcuts{order:20; flex:0 1 100%; justify-content:flex-start; margin:0; max-width:100%;}
+html[data-layout] #appWrap.tab-play:not(.in-match) .topbar, html[data-layout] #appWrap.tab-play:not(.in-match) .topbar-wrap{background:none;}
+html[data-layout="B"] .topbar, html[data-layout="C"] .topbar{padding:4px 6px !important;}
+html[data-layout] .topbar .energy-pill{margin-left:auto;}
+html[data-layout] #appWrap:not(.in-match):not(.tab-play) .content-wrap{padding-top:calc(var(--nav2-bar-h, 52px) + env(safe-area-inset-top, 0px) + 18px);}
+html[data-layout] #appWrap:not(.in-match) .play-subtabs-row{margin-top:calc(var(--nav2-bar-h, 52px) + env(safe-area-inset-top, 0px) + 6px);}
+html[data-layout] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{margin-top:0;}
+/* B: today's bar, one fixed order; the Codex's tab row stays under it */
+html[data-layout="B"] #appWrap:not(.in-match) .codex-sub-tabs{position:sticky; top:calc(var(--nav2-bar-h, 52px) + env(safe-area-inset-top, 0px) + 12px); z-index:60;}
+/* C: a back button in the same corner on every page, no tab bar; the hub's tiles are bigger */
+html[data-layout="C"] #appWrap:not(.tab-home) #nav3Back{display:inline-flex; order:1; align-items:center; justify-content:center; width:44px; height:44px; font-size:28px; line-height:1; padding:0 0 3px; border-radius:50%; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); cursor:pointer;}
+html[data-layout="C"] .topbar .page-back-bar .pb-back, html[data-layout="C"] #homeNavBtn, html[data-layout="C"] #ui14MapNavBtn, html[data-layout="C"] #dungeonKeyBtnTop{display:none !important;}
+html[data-layout="C"] #appWrap.tab-home .home-grid .home-tile{min-height:132px;}
+/* A: a 44 px strip (energy, coins, avatar; Settings, Wardrobe, Profile in the avatar menu) and a bottom tab bar */
+html[data-layout="A"] .topbar-wrap{padding-left:0 !important; padding-right:0 !important; background:var(--surface); border-bottom:1px solid var(--surface-border); box-shadow:0 2px 10px rgba(0,0,0,.18);}
+html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar-wrap{background:var(--surface);}
+html[data-layout="A"] .topbar{max-width:none; margin:0 !important; padding:0 10px !important; min-height:44px; align-items:center; border-radius:0 !important;}
+html[data-layout="A"] .topbar::before{display:none;}
+html[data-layout="A"] #appWrap.tab-play:not(.in-match) .topbar{padding:0 10px; border-radius:0;}
+html[data-layout="A"] .topbar::after{display:none !important;}
+html[data-layout="A"] #homeNavBtn, html[data-layout="A"] #ui14MapNavBtn, html[data-layout="A"] #dungeonKeyBtnTop, html[data-layout="A"] .topbar .settings-btn, html[data-layout="A"] #accountChip, html[data-layout="A"] .topbar .sync-ind, html[data-layout="A"] .topbar .pb-shortcuts.n3-empty, html[data-layout="A"] #arenaNavBtnPlay, html[data-layout="A"] #forgeNavBtnPlay{display:none !important;}
+html[data-layout="A"] .topbar .settings-wrap{position:static; order:9; width:0; height:0;}
+html[data-layout="A"] #nav3Coins{display:inline-flex; height:34px;} html[data-layout="A"] #nav3Coins svg{width:16px; height:16px;}
+html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
+html[data-layout="A"] #nav3Avatar{margin:2px 0; display:inline-flex; order:8; width:40px; height:40px; min-width:40px; padding:0; justify-content:center; align-items:center; border-radius:50%;}
+html[data-layout="A"] .topbar:not(:has(.pb-back))::before{content:none;}
+html[data-layout="A"] body[data-tab="home"] .topbar::before{content:'Bramblewood'; display:block; position:static; inset:auto; flex:1 1 0; font:800 17px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink); background:none; border:0; box-shadow:none; z-index:auto;}
+html[data-layout="A"] body.n3-root .topbar .pb-back{display:none;}
+html[data-layout="A"] #appWrap .topbar .pb-shortcuts{order:20; padding:2px 0 6px; background:none; border:0; box-shadow:none;}
+html[data-layout="A"] #appWrap:not(.in-match):not(.tab-play) .content-wrap{padding-top:calc(var(--nav2-bar-h, 44px) + env(safe-area-inset-top, 0px) + 12px);}
+html[data-layout="A"] #appWrap:not(.in-match) .play-subtabs-row{margin-top:calc(var(--nav2-bar-h, 44px) + env(safe-area-inset-top, 0px) + 6px);}
+html[data-layout="A"] .wrap{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
+html[data-layout="A"] #nav3Tabs{display:flex; position:fixed; z-index:96; left:0; right:0; bottom:0; height:calc(56px + env(safe-area-inset-bottom, 0px)); padding-bottom:env(safe-area-inset-bottom, 0px); background:var(--surface); border-top:1px solid var(--surface-border); box-shadow:0 -2px 10px rgba(0,0,0,.18);}
+html[data-layout="A"] #nav3Tabs button{flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:56px; padding:0; background:none; border:0; color:var(--ink-muted); font:700 12px/1.1 'Baloo 2', system-ui, sans-serif; cursor:pointer;}
+html[data-layout="A"] #nav3Tabs .n3i{display:grid; place-items:center; width:30px; height:30px; font-size:20px; line-height:1; border-radius:50%; transition:transform .15s;}
+html[data-layout="A"] #nav3Tabs button.is-here{color:var(--accent-strong);}
+html[data-layout="A"] #nav3Tabs button.is-here .n3i{width:44px; height:44px; margin-top:-22px; font-size:24px; background:var(--accent); color:var(--accent-ink); box-shadow:0 3px 8px rgba(0,0,0,.3); border:3px solid var(--surface);}
+html[data-layout="A"] #nav3Tabs button.is-locked{opacity:.45;}
+html[data-layout="A"] body.bw-in-match #nav3Tabs, html[data-layout="A"] body.conquest-immersive #nav3Tabs, html[data-layout="A"] body.pg-has-vs #nav3Tabs{display:none !important;}
+html[data-layout="A"] .signin-banner{bottom:calc(70px + env(safe-area-inset-bottom, 0px)) !important;}
+@media (min-width:900px){ html[data-layout="A"] .signin-banner{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important;} }
+html[data-layout="A"] #nav3Menu:not([hidden]){display:block; position:fixed; z-index:120; top:calc(48px + env(safe-area-inset-top, 0px)); right:10px; min-width:200px; padding:6px; background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.28);}
+html[data-layout="A"] #nav3Menu button{display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px; background:none; border:0; border-radius:10px; color:var(--ink); font:700 15px 'Baloo 2', system-ui, sans-serif; text-align:left; cursor:pointer;}
+html[data-layout="A"] #nav3Menu button:hover{background:var(--surface-2);}
+html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(66px + env(safe-area-inset-bottom, 0px)) !important;}
+@media (min-width:900px){
+  html[data-layout="A"]{--n3-rail:92px;}
+  html[data-layout="A"] #appWrap{padding-left:var(--n3-rail);}
+  html[data-layout="A"] .wrap{padding-bottom:34px;}
+  html[data-layout="A"] #nav3Tabs{top:0; right:auto; width:var(--n3-rail); height:auto; flex-direction:column; justify-content:flex-start; gap:6px; padding:64px 8px 8px; border-top:0; border-right:1px solid var(--surface-border); box-shadow:2px 0 10px rgba(0,0,0,.18);}
+  html[data-layout="A"] #nav3Tabs button{flex:0 0 auto; width:100%; min-height:64px; border-radius:12px;}
+  html[data-layout="A"] #nav3Tabs button.is-here{background:var(--surface-2);}
+  html[data-layout="A"] #nav3Tabs button.is-here .n3i{width:34px; height:34px; margin-top:0; font-size:20px; border-width:0;}
+  html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row{bottom:calc(14px + env(safe-area-inset-bottom, 0px)) !important; left:var(--n3-rail);}
+}
+@media (min-width:1300px){
+  html[data-layout="A"]{--n3-rail:224px;}
+  html[data-layout="A"] body[data-tab="home"] .topbar::before{content:'';}
+  html[data-layout="A"] #nav3Tabs::before{content:'Bramblewood'; display:block; position:absolute; top:12px; left:20px; font:800 20px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
+  html[data-layout="A"] #nav3Tabs button{flex-direction:row; justify-content:flex-start; gap:14px; padding:0 18px; min-height:52px; font-size:15px;}
+}
+/* A and C in fights: the HUD's quick actions move to one bottom bar (the real buttons stay, hidden, and get clicked) */
+html[data-layout="B"] #appWrap.in-match .top-row-controls > .btn, html[data-layout="B"] #appWrap.in-match .top-row-controls .settings-btn{min-width:40px; height:40px;}
+html[data-layout="B"] #appWrap.in-match .top-row-controls{justify-content:flex-end; gap:6px;}
+html[data-layout="A"] body.bw-in-match #nav3FightBar, html[data-layout="C"] body.bw-in-match #nav3FightBar{display:flex; position:fixed; z-index:96; left:0; right:0; bottom:0; gap:8px; align-items:center; padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); background:var(--surface); border-top:1px solid var(--surface-border);}
+#nav3FightBar button{flex:0 0 auto; min-width:44px; height:44px; padding:0 12px; border-radius:12px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font:800 15px 'Baloo 2', system-ui, sans-serif; cursor:pointer;}
+#nav3FightBar button[hidden]{display:none;}
+#nav3FightBar .n3-pass{margin-left:auto; min-width:108px; background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong); text-transform:uppercase; letter-spacing:.03em;}
+#nav3FightBar .n3-pass.disabled{opacity:.5; pointer-events:none;}
+html[data-layout="A"] #nav3FightBar .n3-c{display:none;}
+html[data-layout="C"] #nav3FightBar button{height:52px; min-width:52px; font-size:18px;}
+html[data-layout="C"] #nav3FightBar .n3-pass{font-size:16px;}
+html[data-layout="A"] #appWrap.in-match .top-row-controls > :not(.hud-opponent-tag):not(.hud-ref-tag), html[data-layout="C"] #appWrap.in-match .top-row-controls > :not(.hud-opponent-tag):not(.hud-ref-tag), html[data-layout="A"] #appWrap.in-match #skipZone, html[data-layout="C"] #appWrap.in-match #skipZone{position:fixed !important; left:-9999px !important; width:1px !important; height:1px !important; overflow:hidden; opacity:0; pointer-events:none;}
+html[data-layout="A"] #appWrap.in-match .top-row-controls .settings-wrap, html[data-layout="C"] #appWrap.in-match .top-row-controls .settings-wrap{display:block !important;}
+html[data-layout="A"] #appWrap.in-match .top-row-controls .settings-panel, html[data-layout="C"] #appWrap.in-match .top-row-controls .settings-panel{position:fixed !important; top:auto !important; bottom:72px; left:12px; right:12px; margin:0 auto; opacity:1; pointer-events:auto;}
+html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match{--mc-top:calc(214px + 60px); padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px)) !important; box-sizing:border-box;}
+#nav3Sheet:not([hidden]){display:block; position:fixed; z-index:120; left:10px; right:10px; bottom:calc(66px + env(safe-area-inset-bottom, 0px)); max-width:420px; margin-left:auto; padding:8px; background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.35);}
+#nav3Sheet button{display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px; background:none; border:0; border-radius:10px; color:var(--ink); font:700 15px 'Baloo 2', system-ui, sans-serif; text-align:left; cursor:pointer;}
+#nav3Sheet button.is-armed{background:var(--attack); color:#fff;}
+/* wide screens: the fight's actions are a rail at the right edge (iPad landscape and PC) */
+@media (min-width:900px){
+  html[data-layout="A"] body.bw-in-match #nav3FightBar, html[data-layout="C"] body.bw-in-match #nav3FightBar{left:auto; right:10px; top:50%; bottom:auto; transform:translateY(-50%); flex-direction:column; width:76px; padding:8px; border:1px solid var(--surface-border); border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,.3);}
+  #nav3FightBar button{width:100%;} #nav3FightBar .n3-pass{margin:8px 0 0; min-width:0; font-size:13px;}
+  html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match{padding-bottom:6px !important; padding-right:92px; --mc-top:214px;}
+  #nav3Sheet:not([hidden]){left:auto; right:96px; bottom:auto; top:50%; transform:translateY(-50%); width:260px;}
+}
+/* NAV3:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
@@ -16461,6 +16559,7 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
           <select id="battlefieldBgSelect" aria-label="Battlefield background"></select>
         </div>
             <div class="settings-row"><div class="settings-row-label"><span>🌐 Language</span></div><select class="lang-select" aria-label="Language"></select></div>
+            <div class="settings-row"><div class="settings-row-label"><span>🧭 Layout</span></div><select id="layoutSelect" aria-label="Layout"></select></div><!-- 2026-12-04 (NAV3): A bottom tabs / B top bar / C home tiles -->
             <div class="settings-row">
               <div class="settings-row-label"><span>✨ Atmosphere</span></div>
               <select id="atmosphereSelect" aria-label="Atmosphere"></select>
@@ -51902,7 +52001,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1c253cd685", "es": "assets/lang/es.js?v=82ca6870c1", "fr": "assets/lang/fr.js?v=01ab05e132", "id": "assets/lang/id.js?v=9a745553b6", "it": "assets/lang/it.js?v=1f7a62d4d9", "ja": "assets/lang/ja.js?v=c9204b5a9b", "ko": "assets/lang/ko.js?v=1b0ca8c1dc", "pt": "assets/lang/pt.js?v=33b59073ae", "ta": "assets/lang/ta.js?v=5ed27ae17a", "tl": "assets/lang/tl.js?v=e5241e8b82", "zh-Hans": "assets/lang/zh-Hans.js?v=cd07d001b2", "zh-Hant": "assets/lang/zh-Hant.js?v=cd67f3f34c"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=fdc746bfab", "es": "assets/lang/es.js?v=2ed4c97459", "fr": "assets/lang/fr.js?v=2b252383f5", "id": "assets/lang/id.js?v=1f55b5cf1b", "it": "assets/lang/it.js?v=191cabf0b1", "ja": "assets/lang/ja.js?v=52c8ad22a7", "ko": "assets/lang/ko.js?v=a73ad6d58b", "pt": "assets/lang/pt.js?v=d2aed363ff", "ta": "assets/lang/ta.js?v=c0de4a4937", "tl": "assets/lang/tl.js?v=cde257454f", "zh-Hans": "assets/lang/zh-Hans.js?v=561ed71c34", "zh-Hant": "assets/lang/zh-Hant.js?v=798276a1ae"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 
 let lang = 'en', pack = null;
@@ -56142,7 +56241,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.coin1-coin": "Coin: this side strikes first this round, and its skills go first on a tie.",
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
   "ui.sk-huge-one": "On this board it takes 1 slot.",
-  "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field."
+  "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
+  "ui.nav3-road": "Road",
+  "ui.nav3-cards": "Cards",
+  "ui.nav3-layout-a": "Bottom tabs",
+  "ui.nav3-layout-b": "Top bar",
+  "ui.nav3-layout-c": "Home tiles",
+  "ui.nav3-quit-again": "Tap again to quit"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
@@ -62690,7 +62795,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = 'aa9e31901b2d', BUILD_CARD_HASH = '4e9be46825163400f453b0afef28d9611e26584d77760641359f0bd1e32f863f';
+const BUILD_ID = '56bfd0031f1d', BUILD_CARD_HASH = '4e9be46825163400f453b0afef28d9611e26584d77760641359f0bd1e32f863f';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -74545,7 +74650,7 @@ function refreshEnergyHud(){
     const textEl = document.getElementById(textId);
     if(textEl && textEl.innerHTML !== html) textEl.innerHTML = html;
     if(pill) pill.classList.toggle('energy-low', low);
-  });  try{ refreshEnergyButtons(); }catch(e){}
+  });  try{ refreshEnergyButtons(); nav3Coins(); }catch(e){}
 }
 // Raid Points (2026-09-29, per explicit request: "Playing raids require both Raid points and
 // energy. Add this new resource."): a second gate on Online Raid specifically, layered on TOP of
@@ -119356,7 +119461,7 @@ function renderHome(){
           : `<button class="btn primary big home-menu-btn home-tile home-play" data-hometab="play"${sub.playMap ? ` data-fix8map="${escapeAttr(sub.playMap)}"` : ''}><span class="tab-emoji">⚔️</span><span>Play</span>${sub.play ? `<small class="home-sub">${textFxHTML(sub.play, 'gradient') /* TEXTFX1 */}</small>` : ''}</button>`}
         ${arenaHome ? arenaTile : ''}
         ${raidHome || dgHome ? `<button class="btn primary big home-menu-btn home-tile" id="homeRaidBtn"><span class="tab-emoji">🐲</span><span>${escapeHtml(drLabel)}</span><small class="home-sub">${escapeHtml(sub.raid || (dgHome ? dungeonTabLabel() : 'Team up against a raid boss'))}</small></button>` : ''}
-        ${big('deck','⛺','Camp')}${big('shop','🛒', merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')}${big('codex','📖','Codex')}
+        ${big('deck','⛺','Camp')}${big('shop','🛒', merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')}${big('codex','📖','Codex')}${nav3Layout() === 'C' ? `${tabOpen('forge') ? `<button class="btn primary big home-menu-btn home-tile" id="homeForgeBtn"><span class="tab-emoji">🔨</span><span>${escapeHtml(TX('ui.u4-forge'))}</span></button>` : ''}${res4TrailOpen() ? `<button class="btn primary big home-menu-btn home-tile" id="homeTrekBtn"><span class="tab-emoji">🚐</span><span>${escapeHtml(TX('ui.res4-trail-name'))}</span></button>` : ''}` : ''}
       </div>
       ${'' /* 2026-11-17 (package NAV1, owner 23:43: "button-cards are hanging awkwardly, not tethered to the central buttons"): the pages are tiles above;
          the notes (panels and the smaller pages) sit together on one board under them. The Nest, Inventory and Wildpaths moved into the Camp's bar. */}
@@ -119387,6 +119492,7 @@ function renderHome(){
   const cb = document.getElementById('homeCommunityBtn');
   if(cb) cb.addEventListener('click', e=>{ e.stopPropagation(); const t = community[0]; if(t) switchTab(t); });
   const ab = document.getElementById('homeArenaBtn'); if(ab) ab.addEventListener('click', ()=> homeGo('play', 'arena'));
+  { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }); const tk = document.getElementById('homeTrekBtn'); if(tk) tk.addEventListener('click', ()=> switchTab('trail')); } // 2026-12-04 (NAV3): layout C's hub holds the map's Forge and Trek buttons
   const rb = document.getElementById('homeRaidBtn'); if(rb) rb.addEventListener('click', ()=> homeGo('play', raidHome ? 'raid' : 'dungeons')); // NAV1
   setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 900);
   wireHomeMenuFlourish(root);
@@ -121008,11 +121114,75 @@ function refreshPageBar(tab){
   }
   nav2Sync();
 }
+// NAV3:BEGIN
+// 2026-12-04 (package NAV3, owner NAV3-1 "all 3"): three switchable frames around the same pages (Settings > Layout): A bottom tabs, B top bar (default), C home tiles.
+// html[data-layout] drives the CSS; the frame only calls switchTab / the sub-tab handlers and clicks the fight's real buttons.
+const NAV3_KEY = 'bramblewood_layout';
+function nav3Layout(){ try{ const v = localStorage.getItem(NAV3_KEY); return v === 'A' || v === 'C' ? v : 'B'; }catch(e){ return 'B'; } }
+function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} nav3Apply(); try{ if(currentTab === 'home') renderHome(); refreshPageBar(); }catch(e){} }
+const NAV3_CARDS_TABS = ['codex', 'deck', 'nest', 'inventory', 'promotion'];
+const NAV3_TABS = [
+  {k: 'home', ico: '🏠', label: ()=> _t('Home'), go: ()=> switchTab('home'), here: ()=> currentTab === 'home'},
+  {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav3-road'), here: ()=> (currentTab === 'play' && !['arena', 'raid', 'dungeons'].includes(playSubTab)) || currentTab === 'trail',
+    go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest' && !playerStatsOpen) return; ui14GoToMap(); }},
+  {k: 'cards', ico: '🃏', label: ()=> TX('ui.nav3-cards'), go: ()=> homeGo('codex'), here: ()=> NAV3_CARDS_TABS.includes(currentTab) && !(currentTab === 'codex' && codexSubTab === 'forge')},
+  {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: ()=> currentTab === 'play' && playSubTab === 'arena'},
+  {k: 'forge', ico: '🔨', label: ()=> TX('ui.u4-forge'), open: 'forge', go: ()=>{ exitConquestImmersive(); codexSubTab = 'forge'; switchTab('codex'); }, here: ()=> currentTab === 'codex' && codexSubTab === 'forge'}];
+function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return; const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
+function nav3Mount(){
+  if(document.getElementById('nav3Tabs')) return;
+  const tb = document.querySelector('.topbar'), chip = document.getElementById('accountChip'); if(!tb) return;
+  const mk = (tag, id, cls, html)=>{ const e = document.createElement(tag); e.id = id; if(cls) e.className = cls; if(html) e.innerHTML = html; return e; };
+  const back = mk('button', 'nav3Back', 'pb-back', '<span aria-hidden="true">‹</span>'); back.type = 'button'; back.setAttribute('aria-label', _t('Back')); tb.insertBefore(back, tb.firstChild);
+  back.addEventListener('click', ()=>{ const b = document.querySelector('#pageBackBar .pb-back'); if(b) b.click(); else switchTab('home'); });
+  const coins = mk('span', 'nav3Coins', 'energy-pill'); coins.setAttribute('aria-label', 'Maple Leaves'); tb.insertBefore(coins, chip);
+  const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
+  const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
+    if(t.open && !tabOpen(t.open)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
+  document.body.appendChild(nav);
+  const menu = mk('div', 'nav3Menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
+  const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
+  av.addEventListener('click', e=>{ e.stopPropagation(); if(!menu.hidden){ menu.hidden = true; return; } const its = items(); menu.innerHTML = its.map((x, i)=> `<button type="button" role="menuitem" data-i="${i}"><span aria-hidden="true">${x[0]}</span>${escapeHtml(x[1])}</button>`).join(''); menu.hidden = false;
+    menu.onclick = ev=>{ const b = ev.target.closest('[data-i]'); if(!b) return; menu.hidden = true; setTimeout(its[+b.dataset.i][2], 0); }; }); // after this click has bubbled, or the Settings panel's outside-click closer shuts it
+  document.addEventListener('click', e=>{ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
+  // the fight's action bar (A and C): buttons that click the real ones in the HUD, so their wiring and state stay where they are
+  const fb = mk('div', 'nav3FightBar'); fb.setAttribute('role', 'toolbar');
+  fb.innerHTML = `<button type="button" data-real="ffBtn" id="n3fSpeed"></button><button type="button" data-real="battleLogHudBtn" id="n3fLog">📜</button><button type="button" data-real="fsBtn" class="n3-c">⤢</button><button type="button" data-real="settingsBtnHud" class="n3-c">⚙️</button><button type="button" id="n3fMore" aria-haspopup="true">⋯</button><button type="button" data-real="skipZone" id="n3fPass" class="n3-pass"></button>`;
+  document.body.appendChild(fb);
+  const sheet = mk('div', 'nav3Sheet'); sheet.hidden = true; document.body.appendChild(sheet);
+  const closeSheet = ()=>{ sheet.hidden = true; };
+  fb.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return;
+    if(b.id === 'n3fMore'){ if(!sheet.hidden) return closeSheet(); sheet.innerHTML = ['fsBtn', 'settingsBtnHud'].concat(TRC_EXTRA_IDS.filter(x=> x !== 'fsBtn')).map(id=>{ const r = document.getElementById(id); if(!r) return ''; const ico = (r.querySelector('.trc-ico') || r).textContent.trim().slice(0, 2) || '•';
+        return `<button type="button" data-real="${id}"><span aria-hidden="true">${escapeHtml(ico)}</span>${escapeHtml(r.getAttribute('aria-label') || r.title || '')}</button>`; }).join(''); sheet.hidden = false; return; }
+    const r = document.getElementById(b.dataset.real); if(r) r.click(); setTimeout(nav3FightSync, 60); });
+  sheet.addEventListener('click', e=>{ const b = e.target.closest('[data-real]'); if(!b) return; const id = b.dataset.real;
+    if(id === 'quitMatchBtn' && !b.classList.contains('is-armed')){ b.classList.add('is-armed'); b.lastChild.textContent = ' ' + TX('ui.nav3-quit-again'); return; } // tap twice to quit
+    closeSheet(); const r = document.getElementById(id); if(r) r.click(); });
+  document.addEventListener('pointerdown', e=>{ if(!sheet.hidden && !sheet.contains(e.target) && e.target.id !== 'n3fMore') closeSheet(); }, true);
+  const vp = document.getElementById('view-play'); if(vp) new MutationObserver(nav3FightSync).observe(vp, {childList: true});
+}
+function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
+  set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
+  set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
+  fb.querySelectorAll('[data-real]').forEach(b=>{ const r = document.getElementById(b.dataset.real); if(b.id !== 'n3fSpeed' && b.id !== 'n3fPass'){ b.hidden = !r; if(r) b.setAttribute('aria-label', r.getAttribute('aria-label') || r.title || ''); } }); }
+function nav3Sync(){
+  try{ nav3Mount(); }catch(e){ console.error('[nav3]', e); }
+  const L = nav3Layout(); document.documentElement.dataset.layout = L;
+  const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = t.open && !tabOpen(t.open);
+    b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); });
+  try{ nav3Coins(); nav3FightSync(); }catch(e){}
+  document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.k !== 'home' && t.here() && !['trail', 'deck', 'nest', 'inventory', 'promotion'].includes(currentTab) && !(currentTab === 'play' && playSubTab === 'autobattle'))); // 2026-12-04 (NAV3): tab roots show no back chevron in A
+  document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
+}
+function nav3Apply(){ document.querySelectorAll('select[id^="layoutSelect"]').forEach(x=>{ x.value = nav3Layout(); }); nav3Sync(); }
+// NAV3:END
 // 2026-12-01 (package NAV2): after a draw, every sub-nav row gets its edge fade (syncSubtabsFade) and the bar's phone title is the page's sign
 const NAV2_SUBNAVS = '.page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs';
 function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
-  const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); if(!t) return;
-  const s = v && (v.dataset.sign ? v : v.querySelector('[data-sign]')); t.textContent = s ? s.dataset.sign.replace(/^\S+\s+/, '') : ''; }); }
+  const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
+  const s = v && (v.dataset.sign ? v : v.querySelector('[data-sign]')); t.textContent = s ? s.dataset.sign.replace(/^\S+\s+/, '') : (currentTab === 'play' ? TX(playSubTab === 'arena' ? 'ui.u4-arena' : 'ui.nav3-road') : ''); }); } // 2026-12-04 (NAV3): the map's title; the frame follows every page draw (nav3Sync above)
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
 try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){} // the Play pages' panes start under the floating bar (one or two rows)
 function shopBackHTML(){ return ''; } // 2026-11-27 (UISWEEP3, STATE2-2): the bar's ↩ is the one back (the Shop's text button is gone)
@@ -125322,6 +125492,7 @@ function switchTab(tab, covered){
     wrap.classList.toggle('tab-home', tab==='home');
     wrap.classList.toggle('tab-play', tab==='play');
   }
+  nav3Sync(); // 2026-12-04 (NAV3)
 }
 document.getElementById('homeNavBtn').addEventListener('click', ()=>{ if(currentTab === 'home') return; try{ SoundKit.woodKnock(); }catch(e){} switchTab('home'); });
 // 2026-11-02 (package UI14, owner JJ16): the topbar's 🗺️ goes straight to the conquest map (the map you were on), from any feature page (Codex,
@@ -125342,7 +125513,7 @@ function ui14GoToMap(){
 document.getElementById('ui14MapNavBtn').addEventListener('click', ui14GoToMap);
 // Energy HUD (2026-09-22): the topbar pill is always in the DOM (unlike per-tab currency rows),
 // so one ticking interval keeps its countdown live everywhere, not just on tabs that re-render.
-refreshEnergyHud();
+refreshEnergyHud(); nav3Sync(); // 2026-12-04 (NAV3): the saved layout is on before the first page shows
 bwLoop(refreshEnergyHud, 1000, ()=> !fxaud2InMatch()); // 2026-11-18 (FXAUD2): sleeps while a fight is up; // 2026-11-18 (POLL1): none while hidden (it catches up when the tab returns)
 // Idle battlefield chatter (2026-09-29, per explicit request — the 6th of the 6 speech triggers,
 // "Idle"): the one trigger with no underlying combat event to hang off of at all, unlike On Spawn/
@@ -126451,6 +126622,7 @@ function wireSettingsButton(idSuffix){
   }
   // (the ⚠️ Danger warnings select left Settings 2026-10-15)
   wireLanguageSelects();
+  { const ls = document.getElementById('layoutSelect'+idSuffix); if(ls){ ls.innerHTML = [['A', 'ui.nav3-layout-a'], ['B', 'ui.nav3-layout-b'], ['C', 'ui.nav3-layout-c']].map(([v, k])=> `<option value="${v}">${escapeHtml(TX(k))}</option>`).join(''); ls.value = nav3Layout(); ls.addEventListener('change', ()=> nav3SetLayout(ls.value)); } } // 2026-12-04 (NAV3)
   const atmo = document.getElementById('atmosphereSelect'+idSuffix);
   if(atmo){
     atmo.innerHTML = ATMOSPHERES.map(x=> `<option value="${x.id}">${x.label}</option>`).join('');

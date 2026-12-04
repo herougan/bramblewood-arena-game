@@ -5238,5 +5238,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att} menyiapkan {name}: Tunggu -{n}.",
  "On this board it takes 1 slot.": "Di papan ini ia memakai 1 slot.",
  "Rain can roll in during a battle, and stop again.": "Hujan bisa turun di tengah pertempuran, lalu berhenti lagi.",
- "Drag your leader onto the field.": "Seret Pemimpinmu ke medan."
+ "Drag your leader onto the field.": "Seret Pemimpinmu ke medan.",
+ "Road": "Jalan",
+ "Bottom tabs": "Tab bawah",
+ "Top bar": "Bilah atas",
+ "Home tiles": "Ubin Beranda",
+ "Tap again to quit": "Ketuk lagi untuk keluar",
+ "Layout": "Tata letak"
 }

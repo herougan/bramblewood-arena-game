@@ -1,0 +1,2256 @@
+{
+ "_about": "PRICE2 (2026-12-04): tools/price2/impact_2026_12_04.js --patch docs/balance/price2/patch-price2-all.json --label price2-all --out docs/balance/price2/impact-price2-all.json --write-table /tmp/price2/table-price2-all.json",
+ "label": "price2-all",
+ "costs": "docs/balance/price2/patch-price2-all.json",
+ "cards": 619,
+ "moved": 180,
+ "testBand": {
+  "leave": {
+   "n": 94,
+   "over": 94,
+   "owner": 11
+  },
+  "enter": 0,
+  "outAfter": 103,
+  "outBefore": 9
+ },
+ "fillBand": {
+  "leave": {
+   "n": 62,
+   "over": 62,
+   "owner": 7
+  },
+  "enter": 7,
+  "outAfter": 94,
+  "outBefore": 39,
+  "overAfter": 62,
+  "under85After": 32
+ },
+ "lists": {
+  "testBand": {
+   "leave": [
+    {
+     "id": "ent",
+     "map": 12,
+     "owner": false,
+     "fillBefore": 95.4,
+     "fillAfter": 100,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "raven-scout",
+     "map": 11,
+     "owner": true,
+     "fillBefore": 95.3,
+     "fillAfter": 99.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fawn-scout",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 88.1,
+     "fillAfter": 102.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-flitter",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.2,
+     "fillAfter": 103.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "field-mouse",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 92.9,
+     "fillAfter": 118.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "jaguar-stalker",
+     "map": 18,
+     "owner": false,
+     "fillBefore": 91.7,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "savanna-cheetah",
+     "map": 17,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 103.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "plains-zebra",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 98.9,
+     "fillAfter": 103.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "mountain-goat-climber",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "blind-cave-fish",
+     "map": 36,
+     "owner": false,
+     "fillBefore": 97.2,
+     "fillAfter": 101.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "gull-thief",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 89,
+     "fillAfter": 92.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "mangrove-kingfisher",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 92.4,
+     "fillAfter": 99.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "swarm-matriarch",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 96.1,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "dune-jackal",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 92.7,
+     "fillAfter": 97.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "raccoon-nightcrew",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 91.5,
+     "fillAfter": 106.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "duckling-squadron",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 97.8,
+     "fillAfter": 102.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "owl-nightwatch",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 104.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "feral-tomcat",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 95.3,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "jackrabbit-sprinter",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 90.5,
+     "fillAfter": 96.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sulfur-cinder-moth",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 96,
+     "fillAfter": 100.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nightshade-moth",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98.3,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "voltaic-eel",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 89.3,
+     "fillAfter": 93.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "bee-sentry",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 82.5,
+     "fillAfter": 86.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cobalt-talon-fledgling",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "crimson-wing-recruit",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 105.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "violet-vane-fletcher",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "dominion-nestguard",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 94,
+     "fillAfter": 98.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fleetfootd",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.6,
+     "fillAfter": 105.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "nectar-vintner",
+     "map": 2,
+     "owner": false,
+     "fillBefore": 83.9,
+     "fillAfter": 87.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "upside-down-bat",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 95.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "mirror-moth",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 94.6,
+     "fillAfter": 103.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "sergeant-bramblefox",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 99.9,
+     "fillAfter": 115.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nectar-sipper",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.3,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "sunfeather-scout",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.2,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "lantern-bearer",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 101.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "hush-wing-spy",
+     "map": 22,
+     "owner": false,
+     "fillBefore": 90.1,
+     "fillAfter": 103.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ruby-throat-duelist",
+     "map": 18,
+     "owner": false,
+     "fillBefore": 89.6,
+     "fillAfter": 100,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "sunspire-choirmother",
+     "map": 20,
+     "owner": false,
+     "fillBefore": 96.9,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "truce-heron",
+     "map": 14,
+     "owner": false,
+     "fillBefore": 95.7,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "puddle-skimmer",
+     "map": 2,
+     "owner": true,
+     "fillBefore": 93.8,
+     "fillAfter": 99.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "subterraneaner",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 104.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "riverbed-diver",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 100.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "hummingbird-needler",
+     "map": 9,
+     "owner": false,
+     "fillBefore": 93.5,
+     "fillAfter": 97.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "inkcloud-squid",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 98.1,
+     "fillAfter": 102.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "glass-octopus",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 105.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sunspire-sky-sovereign",
+     "map": 40,
+     "owner": false,
+     "fillBefore": 94.7,
+     "fillAfter": 99,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cunning-vixen",
+     "map": 10,
+     "owner": false,
+     "fillBefore": 90.8,
+     "fillAfter": 100.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "field-crow",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.8,
+     "fillAfter": 130.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "map": 6,
+     "owner": false,
+     "fillBefore": 96.2,
+     "fillAfter": 100.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "voltwing-bat",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92.6,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "static-bat",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 91,
+     "fillAfter": 97.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "star-nosed-mole",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 93.5,
+     "fillAfter": 99.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "pronghorn-racer",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 93.9,
+     "fillAfter": 99.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "map": 19,
+     "owner": false,
+     "fillBefore": 98.2,
+     "fillAfter": 102.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ashwing-ptarmigan",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.8,
+     "fillAfter": 106.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "tax-collector-teal",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 93.8,
+     "fillAfter": 112.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "razorbill",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 89.5,
+     "fillAfter": 100.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "peregrine-stooper",
+     "map": 5,
+     "owner": true,
+     "fillBefore": 96.5,
+     "fillAfter": 106.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "great-crested-grebe",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-cricket",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-swiftlet",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "giant-cave-huntsman",
+     "map": 33,
+     "owner": false,
+     "fillBefore": 94.7,
+     "fillAfter": 100.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "yellow-bellied-sea-snake",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 90.9,
+     "fillAfter": 93.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "alpine-swift",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 109.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "apollo-butterfly",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "mountain-hare",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 100,
+     "fillAfter": 104.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "anvil-thrush",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 94.6,
+     "fillAfter": 99.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "arctic-tern",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 91.8,
+     "fillAfter": 96.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "map": 1,
+     "owner": true,
+     "fillBefore": 94.1,
+     "fillAfter": 121.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "greyplume-fledgling",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "swordbill-challenger",
+     "map": 24,
+     "owner": false,
+     "fillBefore": 92.9,
+     "fillAfter": 97.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nutria-reedcutter",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 92.4,
+     "fillAfter": 107,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dune-packrat",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "conger-eel",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 90.9,
+     "fillAfter": 93.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "beachcomber-sanderling",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 89.2,
+     "fillAfter": 94.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "gale-swift",
+     "map": 3,
+     "owner": false,
+     "fillBefore": 77.8,
+     "fillAfter": 86.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cobalt-talon-honour-guard",
+     "map": 8,
+     "owner": false,
+     "fillBefore": 88.9,
+     "fillAfter": 93.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "shell-drop-gull",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "pinecone-crossbill",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 89.5,
+     "fillAfter": 92.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "tsetse-drainer",
+     "map": 41,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 102,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "bar-headed-goose-leader",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 91.6,
+     "fillAfter": 95.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "hooded-pitohui",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 96.3,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "gloomcanopy-harpy",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 98.9,
+     "fillAfter": 103.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "crimson-wing-duelmaster",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 101.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sunfeather-gatewarden",
+     "map": 41,
+     "owner": false,
+     "fillBefore": 96.6,
+     "fillAfter": 101.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "green-backed-firecrown",
+     "map": 46,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ford-dragonfly",
+     "map": 3,
+     "owner": false,
+     "fillBefore": 75.3,
+     "fillAfter": 84.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ford-black-stork",
+     "map": 29,
+     "owner": false,
+     "fillBefore": 94.6,
+     "fillAfter": 99,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "truce-swan",
+     "map": 41,
+     "owner": false,
+     "fillBefore": 95.1,
+     "fillAfter": 99.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ford-crane",
+     "map": 47,
+     "owner": false,
+     "fillBefore": 95.4,
+     "fillAfter": 100,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "woodpecker-finch",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.8,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "lava-lizard",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 90,
+     "fillAfter": 95.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "nene-goose",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3
+     ],
+     "under": []
+    }
+   ],
+   "enter": []
+  },
+  "fillBand": {
+   "leave": [
+    {
+     "id": "bee-drone",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 97.4,
+     "fillAfter": 100.4,
+     "statusBefore": "over",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fawn-scout",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 88.1,
+     "fillAfter": 102.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-flitter",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.2,
+     "fillAfter": 103.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "field-mouse",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 92.9,
+     "fillAfter": 118.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "jaguar-stalker",
+     "map": 18,
+     "owner": false,
+     "fillBefore": 91.7,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "savanna-cheetah",
+     "map": 17,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 103.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "plains-zebra",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 98.9,
+     "fillAfter": 103.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "mountain-goat-climber",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 100.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "blind-cave-fish",
+     "map": 36,
+     "owner": false,
+     "fillBefore": 97.2,
+     "fillAfter": 101.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "swarm-matriarch",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 96.1,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "raccoon-nightcrew",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 91.5,
+     "fillAfter": 106.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "duckling-squadron",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 97.8,
+     "fillAfter": 102.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "owl-nightwatch",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 104.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "feral-tomcat",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 95.3,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "sulfur-cinder-moth",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 96,
+     "fillAfter": 100.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nightshade-moth",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98.3,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "cobalt-talon-fledgling",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "crimson-wing-recruit",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 105.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "violet-vane-fletcher",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "fleetfootd",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.6,
+     "fillAfter": 105.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "mirror-moth",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 94.6,
+     "fillAfter": 103.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "sergeant-bramblefox",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 99.9,
+     "fillAfter": 115.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nectar-sipper",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.3,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "sunfeather-scout",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.2,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "lantern-bearer",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 101.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "hush-wing-spy",
+     "map": 22,
+     "owner": false,
+     "fillBefore": 90.1,
+     "fillAfter": 103.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sunspire-choirmother",
+     "map": 20,
+     "owner": false,
+     "fillBefore": 96.9,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "truce-heron",
+     "map": 14,
+     "owner": false,
+     "fillBefore": 95.7,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "subterraneaner",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 104.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "riverbed-diver",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 100.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "inkcloud-squid",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 98.1,
+     "fillAfter": 102.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "glass-octopus",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 105.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "cunning-vixen",
+     "map": 10,
+     "owner": false,
+     "fillBefore": 90.8,
+     "fillAfter": 100.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "field-crow",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.8,
+     "fillAfter": 130.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "honeyjoe-brewer",
+     "map": 6,
+     "owner": false,
+     "fillBefore": 96.2,
+     "fillAfter": 100.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "voltwing-bat",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 92.6,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3
+     ],
+     "under": []
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "map": 19,
+     "owner": false,
+     "fillBefore": 98.2,
+     "fillAfter": 102.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ashwing-ptarmigan",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.8,
+     "fillAfter": 106.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "tax-collector-teal",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 93.8,
+     "fillAfter": 112.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "razorbill",
+     "map": 1,
+     "owner": false,
+     "fillBefore": 89.5,
+     "fillAfter": 100.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "peregrine-stooper",
+     "map": 5,
+     "owner": true,
+     "fillBefore": 96.5,
+     "fillAfter": 106.8,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "great-crested-grebe",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-cricket",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 100.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "cave-swiftlet",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 101.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "giant-cave-huntsman",
+     "map": 33,
+     "owner": false,
+     "fillBefore": 94.7,
+     "fillAfter": 100.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "alpine-swift",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98,
+     "fillAfter": 109.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "apollo-butterfly",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 101.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "mountain-hare",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 100,
+     "fillAfter": 104.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "map": 1,
+     "owner": true,
+     "fillBefore": 94.1,
+     "fillAfter": 121.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "greyplume-fledgling",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "nutria-reedcutter",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 92.4,
+     "fillAfter": 107,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dune-packrat",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "shell-drop-gull",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 96.7,
+     "fillAfter": 100.2,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "tsetse-drainer",
+     "map": 41,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 102,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1
+     ],
+     "under": []
+    },
+    {
+     "id": "hooded-pitohui",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 96.3,
+     "fillAfter": 100.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "gloomcanopy-harpy",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 98.9,
+     "fillAfter": 103.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "crimson-wing-duelmaster",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 97.6,
+     "fillAfter": 101.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sunfeather-gatewarden",
+     "map": 41,
+     "owner": false,
+     "fillBefore": 96.6,
+     "fillAfter": 101.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "green-backed-firecrown",
+     "map": 46,
+     "owner": false,
+     "fillBefore": 97.1,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "woodpecker-finch",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.8,
+     "fillAfter": 101.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nene-goose",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97,
+     "fillAfter": 101.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3
+     ],
+     "under": []
+    }
+   ],
+   "enter": [
+    {
+     "id": "bee-knight",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 83,
+     "fillAfter": 85.4,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "bee-sentry",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 82.5,
+     "fillAfter": 86.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "courier-pigeon",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 84.4,
+     "fillAfter": 87.7,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "nectar-vintner",
+     "map": 2,
+     "owner": false,
+     "fillBefore": 83.9,
+     "fillAfter": 87.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "ember-centipede",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 84.6,
+     "fillAfter": 88.6,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "baby-bat",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 83.5,
+     "fillAfter": 86.4,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "gale-swift",
+     "map": 3,
+     "owner": false,
+     "fillBefore": 77.8,
+     "fillAfter": 86.6,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      10
+     ],
+     "under": []
+    }
+   ]
+  },
+  "moved": 180
+ }
+}

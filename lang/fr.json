@@ -5237,5 +5237,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att} prépare {name} : Attente -{n}.",
  "On this board it takes 1 slot.": "Sur ce plateau, elle occupe 1 case.",
  "Rain can roll in during a battle, and stop again.": "La pluie peut se mettre à tomber en plein combat, puis s’arrêter.",
- "Drag your leader onto the field.": "Fais glisser ton Chef sur le terrain."
+ "Drag your leader onto the field.": "Fais glisser ton Chef sur le terrain.",
+ "Road": "Route",
+ "Bottom tabs": "Onglets en bas",
+ "Top bar": "Barre du haut",
+ "Home tiles": "Tuiles d'accueil",
+ "Tap again to quit": "Touchez encore pour quitter",
+ "Layout": "Disposition"
 }

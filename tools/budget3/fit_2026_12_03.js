@@ -20,7 +20,9 @@
 const fs = require('fs'), path = require('path'), L = require('./lib_2026_12_03.js');
 const args = process.argv.slice(2), DRY = args.includes('--dry'), ONLY = args.includes('--card') ? args[args.indexOf('--card') + 1] : null;
 const FIX = path.join(L.ROOT, 'docs', 'balance', 'budget3', 'fixes-2026-12-03.json');
-const ctx = L.load(), cards = L.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
+// 2026-12-04 (PRICE2): --costs <file> reads a whole skill-costs table in place of canonical/skill-costs.json (proposed prices, its budget
+// section's terms and missMultBy), for a --dry what-if; nothing else changes
+const ctx = L.load(args.includes('--costs') ? JSON.parse(fs.readFileSync(args[args.indexOf('--costs') + 1], 'utf8')) : undefined), cards = L.J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
 const SHAPES = L.J('tools/pipeline/config.json').refit.themeShapes, clone = o=> JSON.parse(JSON.stringify(o)), r3 = v=> Math.round(v * 1000) / 1000;
 const shapeOf = (a, h)=> SHAPES.findIndex(([lo, hi])=> { const q = h > 0 ? a / h : 99; return q >= lo && q < hi; });
 

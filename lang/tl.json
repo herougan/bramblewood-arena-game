@@ -5237,5 +5237,11 @@
  "{att} prepares {name}: Wait -{n}.": "Inihanda ng {att} ang {name}: Hintay -{n}.",
  "On this board it takes 1 slot.": "Sa board na ito, 1 puwesto lang ang sakop nito.",
  "Rain can roll in during a battle, and stop again.": "Puwedeng biglang umulan sa gitna ng laban, at tumigil ulit.",
- "Drag your leader onto the field.": "I-drag ang iyong Pinuno sa larangan."
+ "Drag your leader onto the field.": "I-drag ang iyong Pinuno sa larangan.",
+ "Road": "Daan",
+ "Bottom tabs": "Tab sa ibaba",
+ "Top bar": "Itaas na bar",
+ "Home tiles": "Mga tile sa Home",
+ "Tap again to quit": "I-tap ulit para lumabas",
+ "Layout": "Layout"
 }

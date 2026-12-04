@@ -5238,5 +5238,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att} prepara {name}: Attesa -{n}.",
  "On this board it takes 1 slot.": "Su questo campo occupa 1 casella.",
  "Rain can roll in during a battle, and stop again.": "La pioggia può arrivare durante una battaglia e poi smettere.",
- "Drag your leader onto the field.": "Trascina il tuo Capo in campo."
+ "Drag your leader onto the field.": "Trascina il tuo Capo in campo.",
+ "Road": "Strada",
+ "Bottom tabs": "Schede in basso",
+ "Top bar": "Barra in alto",
+ "Home tiles": "Riquadri home",
+ "Tap again to quit": "Tocca ancora per uscire",
+ "Layout": "Layout"
 }

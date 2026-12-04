@@ -5239,5 +5239,11 @@
  "{att} prepares {name}: Wait -{n}.": "{att} {name}-ஐத் தயார்படுத்துகிறது: காத்திரு -{n}.",
  "On this board it takes 1 slot.": "இந்தப் பலகையில் இது 1 இடம் மட்டுமே எடுக்கும்.",
  "Rain can roll in during a battle, and stop again.": "போரின் நடுவில் மழை வரலாம், மீண்டும் நிற்கவும் செய்யலாம்.",
- "Drag your leader onto the field.": "உங்கள் தலைவரை களத்தில் இழுத்து விடுங்கள்."
+ "Drag your leader onto the field.": "உங்கள் தலைவரை களத்தில் இழுத்து விடுங்கள்.",
+ "Road": "பாதை",
+ "Bottom tabs": "கீழ் தாவல்கள்",
+ "Top bar": "மேல் பட்டை",
+ "Home tiles": "முகப்பு ஓடுகள்",
+ "Tap again to quit": "வெளியேற மீண்டும் தட்டவும்",
+ "Layout": "தளவமைப்பு"
 }
