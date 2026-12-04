@@ -1,0 +1,444 @@
+{
+ "_about": "PRICE2 (2026-12-04): tools/price2/impact_2026_12_04.js --patch docs/balance/price3/patch-price3-all.json --label price3-all --out docs/balance/price3/impact-price3-all.json --write-table /tmp/p3/t-all.json",
+ "label": "price3-all",
+ "costs": "docs/balance/price3/patch-price3-all.json",
+ "cards": 619,
+ "moved": 37,
+ "testBand": {
+  "leave": {
+   "n": 12,
+   "over": 12,
+   "owner": 3
+  },
+  "enter": 0,
+  "outAfter": 21,
+  "outBefore": 9
+ },
+ "fillBand": {
+  "leave": {
+   "n": 16,
+   "over": 12,
+   "owner": 3
+  },
+  "enter": 0,
+  "outAfter": 55,
+  "outBefore": 39,
+  "overAfter": 12,
+  "under85After": 43
+ },
+ "lists": {
+  "testBand": {
+   "leave": [
+    {
+     "id": "field-mouse",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 92.9,
+     "fillAfter": 118.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "raccoon-nightcrew",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 91.5,
+     "fillAfter": 106.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nightshade-moth",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98.3,
+     "fillAfter": 108.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "sergeant-bramblefox",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 99.9,
+     "fillAfter": 115.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "shellwright-apprentice",
+     "map": 22,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 109.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "field-crow",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.8,
+     "fillAfter": 125.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "tax-collector-teal",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 93.8,
+     "fillAfter": 107.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "apollo-butterfly",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 109.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "map": 1,
+     "owner": true,
+     "fillBefore": 94.1,
+     "fillAfter": 113,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nutria-reedcutter",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 92.4,
+     "fillAfter": 107,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dune-packrat",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "naked-mole-rat-digger",
+     "map": 35,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 109.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    }
+   ],
+   "enter": []
+  },
+  "fillBand": {
+   "leave": [
+    {
+     "id": "field-mouse",
+     "map": 0,
+     "owner": true,
+     "fillBefore": 92.9,
+     "fillAfter": 118.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "raccoon-nightcrew",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 91.5,
+     "fillAfter": 106.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nightshade-moth",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 98.3,
+     "fillAfter": 108.9,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "frostmoon-howler",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 87.6,
+     "fillAfter": 81.1,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "sergeant-bramblefox",
+     "map": 11,
+     "owner": false,
+     "fillBefore": 99.9,
+     "fillAfter": 115.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "shellwright-apprentice",
+     "map": 22,
+     "owner": false,
+     "fillBefore": 96.4,
+     "fillAfter": 109.4,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "field-crow",
+     "map": 0,
+     "owner": false,
+     "fillBefore": 99.8,
+     "fillAfter": 125.5,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "tax-collector-teal",
+     "map": 42,
+     "owner": false,
+     "fillBefore": 93.8,
+     "fillAfter": 107.7,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "fungus-gnat-cloud",
+     "map": 7,
+     "owner": false,
+     "fillBefore": 92.9,
+     "fillAfter": 84.5,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "apollo-butterfly",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 97.5,
+     "fillAfter": 109.1,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "glintsnatch-magpie",
+     "map": 1,
+     "owner": true,
+     "fillBefore": 94.1,
+     "fillAfter": 113,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "nutria-reedcutter",
+     "map": 7,
+     "owner": true,
+     "fillBefore": 92.4,
+     "fillAfter": 107,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "dune-packrat",
+     "map": 13,
+     "owner": false,
+     "fillBefore": 91.2,
+     "fillAfter": 104.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    },
+    {
+     "id": "bumblebee-queen",
+     "map": 21,
+     "owner": false,
+     "fillBefore": 89.5,
+     "fillAfter": 80.6,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "fossa-ambusher",
+     "map": 32,
+     "owner": false,
+     "fillBefore": 91.9,
+     "fillAfter": 84.3,
+     "statusBefore": "band",
+     "statusAfter": "band",
+     "over": [],
+     "under": []
+    },
+    {
+     "id": "naked-mole-rat-digger",
+     "map": 35,
+     "owner": false,
+     "fillBefore": 98.7,
+     "fillAfter": 109.3,
+     "statusBefore": "band",
+     "statusAfter": "over",
+     "over": [
+      1,
+      3,
+      10
+     ],
+     "under": []
+    }
+   ],
+   "enter": []
+  },
+  "moved": 37
+ }
+}

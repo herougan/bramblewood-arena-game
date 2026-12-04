@@ -1,0 +1,174 @@
+{
+ "_about": "PRICE3 (2026-12-04): tools/price2/impact_2026_12_04.js --patch with one skill of patch-price3-all.json at a time",
+ "rows": [
+  {
+   "id": "plunder",
+   "moved": 8,
+   "leaveTest": 8,
+   "owner": 3,
+   "fillLeave": 8,
+   "fillUnder": 0,
+   "list": [
+    "field-mouse (map 0, owner): fill 92.9% -> 118.5%, band -> over over at L1/3/10",
+    "raccoon-nightcrew (map 7): fill 91.5% -> 106.9%, band -> over over at L1/10",
+    "sergeant-bramblefox (map 11): fill 99.9% -> 115.7%, band -> over over at L1/3/10",
+    "field-crow (map 0): fill 99.8% -> 125.5%, band -> over over at L1/3/10",
+    "tax-collector-teal (map 42): fill 93.8% -> 107.7%, band -> over over at L1/3/10",
+    "glintsnatch-magpie (map 1, owner): fill 94.1% -> 113%, band -> over over at L1/3/10",
+    "nutria-reedcutter (map 7, owner): fill 92.4% -> 107%, band -> over over at L1/3/10",
+    "dune-packrat (map 13): fill 91.2% -> 104.3%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "poisonPowder",
+   "moved": 4,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 1,
+   "fillUnder": 1,
+   "list": []
+  },
+  {
+   "id": "sleepPowder",
+   "moved": 2,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "dogfighter",
+   "moved": 4,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "paralysisPowder",
+   "moved": 2,
+   "leaveTest": 2,
+   "owner": 0,
+   "fillLeave": 2,
+   "fillUnder": 0,
+   "list": [
+    "nightshade-moth (map 21): fill 98.3% -> 108.9%, band -> over over at L1/3/10",
+    "apollo-butterfly (map 21): fill 97.5% -> 109.1%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "rend",
+   "moved": 2,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 1,
+   "fillUnder": 1,
+   "list": []
+  },
+  {
+   "id": "rendPlay",
+   "moved": 1,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "harden",
+   "moved": 3,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "prepare",
+   "moved": 2,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 2,
+   "fillUnder": 2,
+   "list": []
+  },
+  {
+   "id": "enfeeble",
+   "moved": 2,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "brittle",
+   "moved": 1,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "warningColours",
+   "moved": 1,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "excavate",
+   "moved": 1,
+   "leaveTest": 1,
+   "owner": 0,
+   "fillLeave": 1,
+   "fillUnder": 0,
+   "list": [
+    "naked-mole-rat-digger (map 35): fill 98.7% -> 109.3%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "fortify",
+   "moved": 1,
+   "leaveTest": 1,
+   "owner": 0,
+   "fillLeave": 1,
+   "fillUnder": 0,
+   "list": [
+    "shellwright-apprentice (map 22): fill 96.4% -> 109.4%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "hype",
+   "moved": 1,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "encore",
+   "moved": 1,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  },
+  {
+   "id": "embolden",
+   "moved": 1,
+   "leaveTest": 0,
+   "owner": 0,
+   "fillLeave": 0,
+   "fillUnder": 0,
+   "list": []
+  }
+ ]
+}
