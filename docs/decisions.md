@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-04). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**PRICE3-1. Re-price the 17 estimated skills measured today?** · Decide · Balance · asked 2026-12-04
+- Road brambles, 1,000 fights each. Up: Paralysis Powder (at 2: 5.6 → 8.2), Fortify 9.1 → 11.9, Excavate (at 2: 5 → 8.2), Hype, Encore. Down: Rend (at 2: 5.3 → 3.0), Prepare (at 2: 4 → 2), Poison Powder 1, Harden. Offspring copy 0.02 → 0.044. Plunder 1 → 4.31 repeats PRICE2-1. Applying: 12 Maps 0-50 cards over budget (8 Plunder), 10 trimmed, 2 yours held. Your Huge -1 reads 0; kept.
+  - a) Apply all; Claude trims the 10 cards and lists yours.
+  - b) All but Plunder (left to PRICE2-1): 4 cards trimmed.
+  - c) Keep today's prices.
+- **Default:** a
+
 **PRICE2-1. Re-price Flying, Evasive, Swift, Stealth and Plunder?** · Decide · Balance · asked 2026-12-04
 - Measured on the road's 15-Health brambles, 1,000 fights each: Flying x1.19 → x1.25, Evasive x1.18 → x1.23, Swift x1.23 → x1.31, Stealth 6.88 → 9.25, Plunder 1 → 4.31. CARDPOW3 called Stealth over-priced, but its test uses 100-Health HQs, where bramble damage barely counts. Keep Reach, Carrion, Armor, Nocturnal and Forestry. Applying puts 94 Maps 0-50 cards over budget: 85 get a small stat trim (27 only in their level table), 9 are held (8 of yours, Plains Zebra).
   - a) Apply all five; Claude trims the 85 cards and lists yours.
