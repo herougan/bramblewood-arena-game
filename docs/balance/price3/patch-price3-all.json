@@ -1,0 +1,4 @@
+{"_about": "PRICE3 (2026-12-04): every price the dry plan sets from today's global measures (docs/balance/price3/price-plan.json), plus Rend on play (rendPlay) and Prepare at its Map 21 reading (the global 0.42 / 0.54 under-reads it: few Waiting allies); Huge (the owner's -1), Offspring (a budget constant) and the readings of nothing are left out",
+ "skills": {"plunder": 4.31, "poisonPowder": {"value": 3.01, "pow": 1.266}, "sleepPowder": 4.88, "dogfighter": {"value": 0.31, "pow": 0.887},
+  "paralysisPowder": 6.94, "rend": 2.46, "rendPlay": 1.5, "harden": {"value": 1.31, "pow": 0.223}, "prepare": {"value": 1.76, "pow": 0.148},
+  "enfeeble": 2.19, "brittle": 2.59, "warningColours": 0.55, "excavate": 4.1, "fortify": 11.91, "hype": 2.96, "encore": 1.98, "embolden": 2.67}}

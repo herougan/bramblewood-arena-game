@@ -1,0 +1,225 @@
+{
+ "_about": "PRICE3 (2026-12-04): tools/price2/impact_2026_12_04.js --patch with one skill of patch-price3-all.json at a time (Maps 0-50 in-play creatures)",
+ "rows": [
+  {
+   "id": "plunder",
+   "patch": 4.31,
+   "moved": 8,
+   "testLeave": 8,
+   "ownerLeave": 3,
+   "fillLeave": 8,
+   "testLeaveList": [
+    "test-band leave field-mouse (map 0, owner): fill 92.9% -> 118.5%, band -> over over at L1/3/10",
+    "test-band leave raccoon-nightcrew (map 7): fill 91.5% -> 106.9%, band -> over over at L1/10",
+    "test-band leave sergeant-bramblefox (map 11): fill 99.9% -> 115.7%, band -> over over at L1/3/10",
+    "test-band leave field-crow (map 0): fill 99.8% -> 125.5%, band -> over over at L1/3/10",
+    "test-band leave tax-collector-teal (map 42): fill 93.8% -> 107.7%, band -> over over at L1/3/10",
+    "test-band leave glintsnatch-magpie (map 1, owner): fill 94.1% -> 113%, band -> over over at L1/3/10",
+    "test-band leave nutria-reedcutter (map 7, owner): fill 92.4% -> 107%, band -> over over at L1/3/10",
+    "test-band leave dune-packrat (map 13): fill 91.2% -> 104.3%, band -> over over at L1/3/10"
+   ],
+   "fillLeaveList": [
+    "fill-band leave field-mouse (map 0, owner): fill 92.9% -> 118.5%, band -> over over at L1/3/10",
+    "fill-band leave raccoon-nightcrew (map 7): fill 91.5% -> 106.9%, band -> over over at L1/10",
+    "fill-band leave sergeant-bramblefox (map 11): fill 99.9% -> 115.7%, band -> over over at L1/3/10",
+    "fill-band leave field-crow (map 0): fill 99.8% -> 125.5%, band -> over over at L1/3/10",
+    "fill-band leave tax-collector-teal (map 42): fill 93.8% -> 107.7%, band -> over over at L1/3/10",
+    "fill-band leave glintsnatch-magpie (map 1, owner): fill 94.1% -> 113%, band -> over over at L1/3/10",
+    "fill-band leave nutria-reedcutter (map 7, owner): fill 92.4% -> 107%, band -> over over at L1/3/10",
+    "fill-band leave dune-packrat (map 13): fill 91.2% -> 104.3%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "poisonPowder",
+   "patch": {
+    "value": 3.01,
+    "pow": 1.266
+   },
+   "moved": 4,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 1,
+   "testLeaveList": [],
+   "fillLeaveList": [
+    "fill-band leave fungus-gnat-cloud (map 7): fill 92.9% -> 84.5%, band -> band"
+   ]
+  },
+  {
+   "id": "sleepPowder",
+   "patch": 4.88,
+   "moved": 2,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "dogfighter",
+   "patch": {
+    "value": 0.31,
+    "pow": 0.887
+   },
+   "moved": 4,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "paralysisPowder",
+   "patch": 6.94,
+   "moved": 2,
+   "testLeave": 2,
+   "ownerLeave": 0,
+   "fillLeave": 2,
+   "testLeaveList": [
+    "test-band leave nightshade-moth (map 21): fill 98.3% -> 108.9%, band -> over over at L1/3/10",
+    "test-band leave apollo-butterfly (map 21): fill 97.5% -> 109.1%, band -> over over at L1/3/10"
+   ],
+   "fillLeaveList": [
+    "fill-band leave nightshade-moth (map 21): fill 98.3% -> 108.9%, band -> over over at L1/3/10",
+    "fill-band leave apollo-butterfly (map 21): fill 97.5% -> 109.1%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "rend",
+   "patch": 2.46,
+   "moved": 2,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 1,
+   "testLeaveList": [],
+   "fillLeaveList": [
+    "fill-band leave fossa-ambusher (map 32): fill 91.9% -> 84.3%, band -> band"
+   ]
+  },
+  {
+   "id": "rendPlay",
+   "patch": 1.5,
+   "moved": 1,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "harden",
+   "patch": {
+    "value": 1.31,
+    "pow": 0.223
+   },
+   "moved": 3,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "prepare",
+   "patch": {
+    "value": 1.76,
+    "pow": 0.148
+   },
+   "moved": 2,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 1,
+   "testLeaveList": [],
+   "fillLeaveList": [
+    "fill-band leave bumblebee-queen (map 21): fill 89.5% -> 84.2%, band -> band"
+   ]
+  },
+  {
+   "id": "enfeeble",
+   "patch": 2.19,
+   "moved": 2,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "brittle",
+   "patch": 2.59,
+   "moved": 1,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "warningColours",
+   "patch": 0.55,
+   "moved": 1,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "excavate",
+   "patch": 4.1,
+   "moved": 1,
+   "testLeave": 1,
+   "ownerLeave": 0,
+   "fillLeave": 1,
+   "testLeaveList": [
+    "test-band leave naked-mole-rat-digger (map 35): fill 98.7% -> 109.3%, band -> over over at L1/3/10"
+   ],
+   "fillLeaveList": [
+    "fill-band leave naked-mole-rat-digger (map 35): fill 98.7% -> 109.3%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "fortify",
+   "patch": 11.91,
+   "moved": 1,
+   "testLeave": 1,
+   "ownerLeave": 0,
+   "fillLeave": 1,
+   "testLeaveList": [
+    "test-band leave shellwright-apprentice (map 22): fill 96.4% -> 109.4%, band -> over over at L1/3/10"
+   ],
+   "fillLeaveList": [
+    "fill-band leave shellwright-apprentice (map 22): fill 96.4% -> 109.4%, band -> over over at L1/3/10"
+   ]
+  },
+  {
+   "id": "hype",
+   "patch": 2.96,
+   "moved": 1,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "encore",
+   "patch": 1.98,
+   "moved": 1,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  },
+  {
+   "id": "embolden",
+   "patch": 2.67,
+   "moved": 1,
+   "testLeave": 0,
+   "ownerLeave": 0,
+   "fillLeave": 0,
+   "testLeaveList": [],
+   "fillLeaveList": []
+  }
+ ]
+}

@@ -1,0 +1,1637 @@
+[
+ {
+  "id": "plunder",
+  "value": 1,
+  "scale": "n",
+  "owner": false,
+  "all": 9,
+  "m20": 7,
+  "m40": 7,
+  "cards": [
+   {
+    "id": "field-mouse",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 0,
+    "deck": 2,
+    "first": 0,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   },
+   {
+    "id": "raccoon-nightcrew",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 7,
+    "deck": 9,
+    "first": 7,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "sergeant-bramblefox",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 11,
+    "deck": 11,
+    "first": 11,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 0
+   },
+   {
+    "id": "field-crow",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 0,
+    "deck": 2,
+    "first": 0,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   },
+   {
+    "id": "jay-pilferer",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 0
+   },
+   {
+    "id": "tax-collector-teal",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 42,
+    "deck": 42,
+    "first": 42,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   },
+   {
+    "id": "glintsnatch-magpie",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 1,
+    "first": 1,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 0
+   },
+   {
+    "id": "nutria-reedcutter",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 7,
+    "deck": 7,
+    "first": 7,
+    "token": false,
+    "pool": false,
+    "wait": 2
+   },
+   {
+    "id": "dune-packrat",
+    "v": "{\"v\":1,\"res\":\"lumber\"}",
+    "inPlay": true,
+    "om": 13,
+    "deck": 20,
+    "first": 13,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "poisonPowder",
+  "value": 4.22,
+  "scale": "n",
+  "owner": false,
+  "all": 4,
+  "m20": 3,
+  "m40": 4,
+  "cards": [
+   {
+    "id": "plague-gnat-cloud",
+    "v": "2",
+    "inPlay": true,
+    "om": 7,
+    "deck": 10,
+    "first": 7,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "ash-moth",
+    "v": "2",
+    "inPlay": true,
+    "om": 32,
+    "deck": 32,
+    "first": 32,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 0
+   },
+   {
+    "id": "puffball-bombardier",
+    "v": "2",
+    "inPlay": true,
+    "om": 7,
+    "deck": 9,
+    "first": 7,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "fungus-gnat-cloud",
+    "v": "1",
+    "inPlay": true,
+    "om": 7,
+    "deck": 9,
+    "first": 7,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   }
+  ]
+ },
+ {
+  "id": "deliveryRes",
+  "value": -1.56,
+  "scale": "fixed",
+  "paramOf": "delivery.res",
+  "owner": false,
+  "all": 6,
+  "m20": 2,
+  "m40": 5,
+  "cards": [
+   {
+    "id": "irradiated-axolotl",
+    "v": "{\"v\":1,\"res\":\"uranium\"}",
+    "inPlay": true,
+    "om": 13,
+    "first": 13,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "ore-smelter-mole",
+    "v": "{\"v\":1,\"res\":\"metal\"}",
+    "inPlay": true,
+    "om": 35,
+    "deck": 35,
+    "first": 35,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "giant-clam",
+    "v": "{\"v\":1,\"res\":\"pearl\"}",
+    "inPlay": true,
+    "om": 13,
+    "deck": 15,
+    "first": 13,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 2
+   },
+   {
+    "id": "oyster-bank",
+    "v": "{\"v\":1,\"res\":\"pearl\"}",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "gravel-mole",
+    "v": "{\"v\":1,\"res\":\"stone\"}",
+    "inPlay": true,
+    "om": 32,
+    "first": 32,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "woodpecker-finch",
+    "v": "{\"v\":1,\"res\":\"stone\"}",
+    "inPlay": true,
+    "om": 21,
+    "deck": 25,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "dogfighter",
+  "value": 0.35,
+  "scale": "n",
+  "owner": false,
+  "all": 4,
+  "m20": 2,
+  "m40": 4,
+  "cards": [
+   {
+    "id": "hawk-arrowkeeper",
+    "v": "1",
+    "inPlay": true,
+    "om": 5,
+    "deck": 5,
+    "first": 5,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "archerfish",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 27,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "alpine-swift",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 27,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "great-skua",
+    "v": "1",
+    "inPlay": true,
+    "om": 5,
+    "deck": 5,
+    "first": 5,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "sleepPowder",
+  "value": 4.42,
+  "scale": "n",
+  "owner": false,
+  "all": 2,
+  "m20": 2,
+  "m40": 2,
+  "cards": [
+   {
+    "id": "amber-cicada",
+    "v": "1",
+    "inPlay": true,
+    "om": 9,
+    "deck": 9,
+    "first": 9,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 3
+   },
+   {
+    "id": "phoenix-mushrooms",
+    "v": "1",
+    "inPlay": true,
+    "om": 0,
+    "deck": 9,
+    "first": 0,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "offspring",
+  "value": 0,
+  "scale": "fixed",
+  "owner": false,
+  "all": 6,
+  "m20": 1,
+  "m40": 5,
+  "cards": [
+   {
+    "id": "snowshoe-hare",
+    "v": "1",
+    "inPlay": true,
+    "om": 21,
+    "deck": 21,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   },
+   {
+    "id": "swarm-matriarch",
+    "v": "1",
+    "inPlay": true,
+    "om": 7,
+    "first": 7,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "puddle-changeling",
+    "v": "1",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   },
+   {
+    "id": "alpine-salamander",
+    "v": "1",
+    "inPlay": true,
+    "om": 21,
+    "deck": 27,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "polar-bear",
+    "v": "1",
+    "inPlay": true,
+    "om": 22,
+    "deck": 22,
+    "first": 22,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 2
+   },
+   {
+    "id": "lemming-swarm",
+    "v": "1",
+    "inPlay": true,
+    "om": 21,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   }
+  ]
+ },
+ {
+  "id": "chrysalis",
+  "value": 0,
+  "scale": "fixed",
+  "owner": false,
+  "all": 1,
+  "m20": 1,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "egg-bug",
+    "v": "true",
+    "inPlay": true,
+    "om": 5,
+    "first": 5,
+    "token": false,
+    "pool": false,
+    "wait": 5
+   }
+  ]
+ },
+ {
+  "id": "crack",
+  "value": 0.3,
+  "scale": "n",
+  "owner": false,
+  "all": 4,
+  "m20": 0,
+  "m40": 4,
+  "cards": [
+   {
+    "id": "quillback-elder",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 25,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   },
+   {
+    "id": "grindstone-boar",
+    "v": "4",
+    "inPlay": true,
+    "om": 29,
+    "deck": 29,
+    "first": 29,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "stonedrop-vulture",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 26,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "snow-leopard",
+    "v": "2",
+    "inPlay": true,
+    "om": 26,
+    "deck": 26,
+    "first": 26,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "rend",
+  "value": 4.3,
+  "scale": "n",
+  "owner": false,
+  "all": 3,
+  "m20": 0,
+  "m40": 3,
+  "cards": [
+   {
+    "id": "fumarole-ibex",
+    "v": "{\"v\":1,\"when\":\"play\"}",
+    "inPlay": true,
+    "om": 21,
+    "deck": 27,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "mallard-halberdier",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 21,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "fossa-ambusher",
+    "v": "2",
+    "inPlay": true,
+    "om": 32,
+    "first": 32,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "harden",
+  "value": 2,
+  "scale": "n",
+  "owner": false,
+  "all": 3,
+  "m20": 0,
+  "m40": 2,
+  "cards": [
+   {
+    "id": "tundra-musk-ox",
+    "v": "1",
+    "inPlay": true,
+    "om": 21,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   },
+   {
+    "id": "sworn-shieldbearer",
+    "v": "2",
+    "inPlay": true,
+    "om": 41,
+    "first": 41,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "ringed-seal",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 22,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "wound",
+  "value": 0.5,
+  "scale": "n",
+  "owner": false,
+  "all": 3,
+  "m20": 0,
+  "m40": 2,
+  "cards": [
+   {
+    "id": "pack-wolf-reaver",
+    "v": "1",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   },
+   {
+    "id": "wound-reaver",
+    "v": "1",
+    "inPlay": false,
+    "om": null,
+    "deck": 25,
+    "first": 25,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "wolfsbane-harrier",
+    "v": "2",
+    "inPlay": true,
+    "om": 22,
+    "deck": 22,
+    "first": 22,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "prepare",
+  "value": 2,
+  "scale": "n",
+  "owner": false,
+  "all": 2,
+  "m20": 0,
+  "m40": 2,
+  "cards": [
+   {
+    "id": "frostmoon-howler",
+    "v": "1",
+    "inPlay": true,
+    "om": 21,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "bumblebee-queen",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   }
+  ]
+ },
+ {
+  "id": "paralysisPowder",
+  "value": 4.72,
+  "scale": "n",
+  "owner": false,
+  "all": 2,
+  "m20": 0,
+  "m40": 2,
+  "cards": [
+   {
+    "id": "nightshade-moth",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 25,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 0
+   },
+   {
+    "id": "apollo-butterfly",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 25,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "enfeeble",
+  "value": 2.1,
+  "scale": "n",
+  "owner": false,
+  "all": 2,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "arc-bat",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 23,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 2
+   },
+   {
+    "id": "tsetse-drainer",
+    "v": "2",
+    "inPlay": true,
+    "om": 41,
+    "first": 41,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "brittle",
+  "value": 2.74,
+  "scale": "n",
+  "owner": false,
+  "all": 2,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "glacier-wolf-pack",
+    "v": "2",
+    "inPlay": true,
+    "om": 21,
+    "deck": 28,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 1
+   },
+   {
+    "id": "glasswing-moth",
+    "v": "2",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "wait": 0
+   }
+  ]
+ },
+ {
+  "id": "masonry",
+  "value": 1.2,
+  "scale": "n",
+  "owner": false,
+  "all": 2,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "badger-stonemason",
+    "v": "2",
+    "inPlay": true,
+    "om": 32,
+    "first": 32,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   },
+   {
+    "id": "marmot-stonecutter",
+    "v": "1",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "rendPlay",
+  "value": 1,
+  "scale": "n",
+  "kindOf": "rend.when=play",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "fumarole-ibex",
+    "v": "{\"v\":1,\"when\":\"play\"}",
+    "inPlay": true,
+    "om": 21,
+    "deck": 27,
+    "first": 21,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "warningColours",
+  "value": 0.9,
+  "scale": "n",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "hooded-pitohui",
+    "v": "2",
+    "inPlay": true,
+    "om": 32,
+    "first": 32,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "excavate",
+  "value": 2.5,
+  "scale": "n",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "naked-mole-rat-digger",
+    "v": "2",
+    "inPlay": true,
+    "om": 35,
+    "first": 35,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "huge",
+  "value": -1,
+  "scale": "fixed",
+  "owner": true,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "sperm-whale-elder",
+    "v": "true",
+    "inPlay": true,
+    "om": 32,
+    "first": 32,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 3
+   }
+  ]
+ },
+ {
+  "id": "fortify",
+  "value": 9.06,
+  "scale": "fixed",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "shellwright-apprentice",
+    "v": "{\"armor\":1}",
+    "inPlay": true,
+    "om": 22,
+    "first": 22,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "hype",
+  "value": 2.25,
+  "scale": "n",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "crimson-wing-drumcaller",
+    "v": "2",
+    "inPlay": true,
+    "om": 23,
+    "first": 23,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "encore",
+  "value": 1.13,
+  "scale": "fixed",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 1,
+  "cards": [
+   {
+    "id": "secretary-bird-stomper",
+    "v": "true",
+    "inPlay": true,
+    "om": 41,
+    "deck": 29,
+    "first": 29,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "evolute",
+  "value": -3.63,
+  "scale": "fixed",
+  "owner": false,
+  "all": 3,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "gale-sprite",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 0
+   },
+   {
+    "id": "raven-harbinger",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   },
+   {
+    "id": "canopy-sloth-guardian",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   }
+  ]
+ },
+ {
+  "id": "evoluteAlpha",
+  "value": 3,
+  "scale": "fixed",
+  "owner": true,
+  "all": 3,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "stormcaller",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 3,
+    "wait": 4
+   },
+   {
+    "id": "hanging-loafer",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 4
+   },
+   {
+    "id": "raven-hexcaller",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "king",
+  "value": 2.7,
+  "scale": "fixed",
+  "owner": false,
+  "all": 3,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "rivergate-consul",
+    "v": "true",
+    "inPlay": true,
+    "om": 56,
+    "first": 56,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   },
+   {
+    "id": "imperator-of-rivergate",
+    "v": "true",
+    "inPlay": true,
+    "om": 60,
+    "first": 60,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   },
+   {
+    "id": "sunfeather-matriarch",
+    "v": "true",
+    "inPlay": true,
+    "om": 60,
+    "first": 60,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   }
+  ]
+ },
+ {
+  "id": "tribute",
+  "value": 0.5,
+  "scale": "n",
+  "owner": false,
+  "all": 3,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "rivergate-toll-keeper",
+    "v": "2",
+    "inPlay": true,
+    "om": 44,
+    "first": 44,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "sunfeather-nectar-steward",
+    "v": "2",
+    "inPlay": true,
+    "om": 44,
+    "first": 44,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   },
+   {
+    "id": "ford-crane",
+    "v": "2",
+    "inPlay": true,
+    "om": 47,
+    "first": 47,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "hoardRes",
+  "value": 0,
+  "scale": "fixed",
+  "paramOf": "hoard.res",
+  "owner": false,
+  "all": 2,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "quarry-troll",
+    "v": "{\"v\":1,\"res\":\"stone\"}",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 2
+   },
+   {
+    "id": "iron-warden",
+    "v": "{\"v\":1,\"res\":\"metal\"}",
+    "inPlay": true,
+    "om": 42,
+    "deck": 42,
+    "first": 42,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 3
+   }
+  ]
+ },
+ {
+  "id": "embolden",
+  "value": 3.2,
+  "scale": "n",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "meerkat-sentry",
+    "v": "2",
+    "inPlay": true,
+    "om": 41,
+    "first": 41,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "evoluteOmega",
+  "value": 3,
+  "scale": "fixed",
+  "owner": true,
+  "all": 1,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "bone-diviner",
+    "v": "true",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 2,
+    "wait": 2
+   }
+  ]
+ },
+ {
+  "id": "stem",
+  "value": 2,
+  "scale": "fixed",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "slowpoke-sentinel",
+    "v": "{\"gives\":{\"armor\":1}}",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "stemGrant",
+  "value": 0.5,
+  "scale": "fixed",
+  "paramOf": "stem.gives",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "slowpoke-sentinel",
+    "v": "{\"gives\":{\"armor\":1}}",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "assault",
+  "value": 3.39,
+  "scale": "n",
+  "owner": false,
+  "all": 1,
+  "m20": 0,
+  "m40": 0,
+  "cards": [
+   {
+    "id": "praying-mantis-striker",
+    "v": "2",
+    "inPlay": false,
+    "om": null,
+    "first": null,
+    "token": false,
+    "pool": false,
+    "lumber": 1,
+    "wait": 1
+   }
+  ]
+ },
+ {
+  "id": "rendDeath",
+  "value": 0.5,
+  "scale": "n",
+  "kindOf": "rend.when=death",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "rendAround",
+  "value": -0.3,
+  "scale": "n",
+  "kindOf": "rend.when=death,who=around",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "enfeeblePlay",
+  "value": 0.8,
+  "scale": "n",
+  "kindOf": "enfeeble.when=play",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "enfeebleDeath",
+  "value": 0.5,
+  "scale": "n",
+  "kindOf": "enfeeble.when=death",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "hardenPlay",
+  "value": 1.2,
+  "scale": "n",
+  "kindOf": "harden.when=play",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "hardenDeath",
+  "value": 0.9,
+  "scale": "n",
+  "kindOf": "harden.when=death",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "emboldenPlay",
+  "value": 2.2,
+  "scale": "n",
+  "kindOf": "embolden.when=play",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "emboldenDeath",
+  "value": 1.7,
+  "scale": "n",
+  "kindOf": "embolden.when=death",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "attunement",
+  "value": 3.2,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "skitter",
+  "value": 3.5,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "deliveryEvery",
+  "value": 6.65,
+  "scale": "half",
+  "kindOf": "delivery.every=round",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "tribeDeliveryRes",
+  "value": 0,
+  "scale": "fixed",
+  "paramOf": "tribeDelivery.res",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "rageAt",
+  "value": 1.5,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "grantSkill",
+  "value": 3.35,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "doubleTime",
+  "value": 6.38,
+  "scale": "fixed",
+  "kindOf": "twinStrike.shots=true",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "unfortify",
+  "value": -2.83,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "tally",
+  "value": 4.8,
+  "scale": "n",
+  "kindOf": "carnage.who=foes",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "almanac",
+  "value": 7.95,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "onslaught",
+  "value": 6.8,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "riled",
+  "value": 5.87,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "kingly",
+  "value": 3.5,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "shapeshifter",
+  "value": 0.1,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "gilded",
+  "value": 8,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "championed",
+  "value": 2,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "veteran",
+  "value": 2,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "matured",
+  "value": 3,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "mulligan",
+  "value": -0.1,
+  "scale": "fixed",
+  "owner": true,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "consecration",
+  "value": 3.5,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "desecration",
+  "value": 5.9,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "quarrying",
+  "value": 3.6,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "mining",
+  "value": 5.4,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "refining",
+  "value": 1.5,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "metallurgy",
+  "value": 0,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "prospecting",
+  "value": 0.5,
+  "scale": "n",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ },
+ {
+  "id": "barter",
+  "value": 1,
+  "scale": "fixed",
+  "owner": false,
+  "all": 0,
+  "m20": 0,
+  "m40": 0,
+  "cards": []
+ }
+]

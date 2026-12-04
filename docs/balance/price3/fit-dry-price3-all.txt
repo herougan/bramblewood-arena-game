@@ -1,0 +1,22 @@
+BUDGET3 fit: 21 Maps 0-50 creatures out of band; 16 fitted, 5 flagged (3 owner, 2 no fit)
+  howler-monkey: under L1 61% L3 57% L10 91% -> L1 61% L3 61% L10 91%; 1/4 -> 1/4; levelBonus 4:0/0 7:1/2 10:0/2 -> 2:0/1 4:0/0 7:1/1 10:0/2 (skills and their levels kept).
+  raccoon-nightcrew: over L1 107%! L3 100% L10 100%! -> L1 84% L3 78% L10 83%; 3/8 -> 2/6 (skills and their levels kept).
+  nightshade-moth: over L1 109%! L3 102%! L10 105%! -> L1 80% L3 75% L10 83%; 2/8 -> 1/5 (skills and their levels kept).
+  wandering-traveller: under L1 60% L3 56% L10 61% -> L1 60% L3 60% L10 61%; 2/8 -> 2/8; levelBonus 7:1/0 10:0/2 -> 2:0/1 7:1/0 10:0/1 (skills and their levels kept).
+  sergeant-bramblefox: over L1 116%! L3 108%! L10 105%! -> L1 92% L3 86% L10 88%; 3/8 -> 2/6 (skills and their levels kept).
+  shellwright-apprentice: over L1 109%! L3 102%! L10 103%! -> L1 91% L3 85% L10 89%; 2/6 -> 1/5 (skills and their levels kept).
+  field-crow: over L1 125%! L3 117%! L10 130%! -> L1 79% L3 74% L10 96%; 2/4 -> 1/2 (skills and their levels kept).
+  rafflesia: under L1 55% L3 52% L10 62% -> L1 75% L3 70% L10 77%; 1/4 -> 2/6 (skills and their levels kept).
+  aye-aye-prowler: under L1 64% L3 60% L10 90% -> L1 64% L3 65% L10 90%; 2/7 -> 2/7; levelBonus 4:1/0 7:0/3 10:1/1 -> 2:0/1 4:1/0 7:0/2 10:1/1 (skills and their levels kept).
+  leafcutter-gardener: under L1 69% L3 65% L10 57% -> L1 69% L3 65% L10 68%; 2/4 -> 2/4; levelBonus 7:0/1 -> 4:1/0 7:0/1 (skills and their levels kept).
+  vampire-bat-nurse: under L1 57% L3 53% L10 68% -> L1 67% L3 63% L10 76%; 2/5 -> 3/5 (skills and their levels kept).
+  tax-collector-teal: over L1 108%! L3 108%! L10 102%! -> L1 83% L3 85% L10 83%; 3/9 -> 2/7 (skills and their levels kept).
+  apollo-butterfly: over L1 109%! L3 102%! L10 107%! -> L1 99% L3 92% L10 99%; 2/8 -> 2/6 (skills and their levels kept).
+  glintsnatch-magpie: over L1 113%! L3 105%! L10 121%! -> L1 81% L3 75% L10 97%; 2/5 -> 2/1 (skills and their levels kept).
+  dune-packrat: over L1 104%! L3 105%! L10 101%! -> L1 96% L3 97% L10 95%; 3/10 -> 3/8 (skills and their levels kept).
+  naked-mole-rat-digger: over L1 109%! L3 103%! L10 109%! -> L1 96% L3 90% L10 99%; 4/13 -> 3/12 (skills and their levels kept).
+  FLAG bee-drone (over): owner card (config refit.ownerCards): L10 132% of N 19.08 (cap 2 73%), S 12.15: onAttack → spawnCard 12.15
+  FLAG field-mouse (over): owner card (config refit.ownerCards): L1 119% of N 12.92 (cap 2 50%), S 4.31: plunder 4.31
+  FLAG sparrow-chick (under): no stat line fits: L0 48% of N 16.61 (cap 2 10%), S 0: no skill
+  FLAG meerkat-wayfarer (under): no stat line fits: L0 51% of N 15.72 (cap 2 12%), S 4.96: inspiring 3.96, reach 1
+  FLAG nutria-reedcutter (over): owner live edit holds its stats ({"attack":3,"health":8}): L1 107% of N 22.73 (cap 2 42%), S 7.31: plunder 4.31, forestry 3
