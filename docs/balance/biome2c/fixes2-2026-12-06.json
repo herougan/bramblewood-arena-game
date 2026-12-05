@@ -1,0 +1,70 @@
+{
+ "_about": "BIOME2-C second fit list",
+ "prices": [],
+ "cards": [
+  {
+   "id": "collector-urchin",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "armor": 2
+      }
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "thorns": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "armor": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "armor": 2
+      }
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "thorns": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "armor": 3
+      }
+     }
+    }
+   },
+   "before": "L1 65% L3 77% L10 101%!",
+   "after": "L1 65% L3 77% L10 97%",
+   "note": "over L1 65% L3 77% L10 101%! -> L1 65% L3 77% L10 97%; 1/6 -> 1/6; levelBonus 4:0/1 6:1/0 7:0/0 8:0/1 10:0/0 -> 4:0/0 6:1/0 7:0/0 8:0/1 10:0/0 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: placed on Pebble Beach (3); health 5 -> 6 then the L8 step dropped, L10 back under the cap"
+  }
+ ]
+}
