@@ -573,52 +573,6 @@
   }
  },
  "3": {
-  "mapId": "ml",
-  "name": "The Long Grass",
-  "pool": [
-   "undergrowth",
-   "midsummer",
-   "windy",
-   "cloudy"
-  ],
-  "fights": {
-   "15-1": [
-    "undergrowth"
-   ],
-   "15-2": [
-    "windy"
-   ],
-   "15-3": [
-    "midsummer"
-   ],
-   "15-4": [
-    "undergrowth",
-    "cloudy"
-   ],
-   "15-5": [
-    "windy",
-    "midsummer"
-   ],
-   "15-6": [
-    "undergrowth",
-    "windy"
-   ]
-  },
-  "boss": {
-   "node": "15-7",
-   "picks": [
-    "undergrowth",
-    "midsummer",
-    "windy"
-   ],
-   "tuned": {
-    "windy": {
-     "wind": "gale"
-    }
-   }
-  }
- },
- "4": {
   "mapId": "mb",
   "name": "Pebble Beach",
   "pool": [
@@ -652,6 +606,51 @@
    "tuned": {
     "tide": {
      "highTide": true
+    }
+   }
+  }
+ },
+ "4": {
+  "mapId": "mp",
+  "name": "Lilypad Reach",
+  "pool": [
+   "tide",
+   "rain",
+   "fog",
+   "thunderstorm"
+  ],
+  "fights": {
+   "2-A-1": [
+    "tide"
+   ],
+   "2-A-2": [
+    "rain"
+   ],
+   "2-A-3": [
+    "fog"
+   ],
+   "2-A-4": [
+    "tide",
+    "rain"
+   ],
+   "2-A-5": [
+    "thunderstorm",
+    "fog"
+   ],
+   "2-A-6": [
+    "tide",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "2-A-7",
+   "picks": [
+    "tide",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "thunderstorm": {
+     "thunderstorm": 2
     }
    }
   }
@@ -701,51 +700,6 @@
   }
  },
  "6": {
-  "mapId": "mp",
-  "name": "Lilypad Reach",
-  "pool": [
-   "tide",
-   "rain",
-   "fog",
-   "thunderstorm"
-  ],
-  "fights": {
-   "2-A-1": [
-    "tide"
-   ],
-   "2-A-2": [
-    "rain"
-   ],
-   "2-A-3": [
-    "fog"
-   ],
-   "2-A-4": [
-    "tide",
-    "rain"
-   ],
-   "2-A-5": [
-    "thunderstorm",
-    "fog"
-   ],
-   "2-A-6": [
-    "tide",
-    "fog"
-   ]
-  },
-  "boss": {
-   "node": "2-A-7",
-   "picks": [
-    "tide",
-    "thunderstorm"
-   ],
-   "tuned": {
-    "thunderstorm": {
-     "thunderstorm": 2
-    }
-   }
-  }
- },
- "7": {
   "mapId": "mw",
   "name": "Gatorback Swamp",
   "pool": [
@@ -790,7 +744,7 @@
    }
   }
  },
- "8": {
+ "7": {
   "mapId": "m8",
   "name": "Sable Swampmire",
   "pool": [
@@ -839,7 +793,7 @@
    }
   }
  },
- "9": {
+ "8": {
   "mapId": "mu",
   "name": "The Morel Hollow",
   "pool": [
@@ -882,7 +836,7 @@
    }
   }
  },
- "10": {
+ "9": {
   "mapId": "mh",
   "name": "The Briar Maze",
   "pool": [
@@ -928,7 +882,7 @@
    }
   }
  },
- "11": {
+ "10": {
   "mapId": "mr",
   "name": "The Redwood Deep",
   "pool": [
@@ -977,7 +931,7 @@
    }
   }
  },
- "12": {
+ "11": {
   "mapId": "mo",
   "name": "The Old Bramble",
   "pool": [
@@ -1012,7 +966,7 @@
    }
   }
  },
- "13": {
+ "12": {
   "mapId": "mk",
   "name": "The Kelp Mangroves",
   "pool": [
@@ -1059,7 +1013,7 @@
    }
   }
  },
- "14": {
+ "13": {
   "mapId": "m2",
   "name": "Sunken Hollow",
   "pool": [
@@ -1098,7 +1052,7 @@
    }
   }
  },
- "15": {
+ "14": {
   "mapId": "m7",
   "name": "Coral Current",
   "pool": [
@@ -1151,7 +1105,7 @@
    }
   }
  },
- "16": {
+ "15": {
   "mapId": "mj",
   "name": "The Sunken Depths",
   "pool": [
@@ -1188,6 +1142,52 @@
    "tuned": {
     "dark": {
      "dark": "pitch"
+    }
+   }
+  }
+ },
+ "16": {
+  "mapId": "ml",
+  "name": "The Long Grass",
+  "pool": [
+   "undergrowth",
+   "midsummer",
+   "windy",
+   "cloudy"
+  ],
+  "fights": {
+   "15-1": [
+    "undergrowth"
+   ],
+   "15-2": [
+    "windy"
+   ],
+   "15-3": [
+    "midsummer"
+   ],
+   "15-4": [
+    "undergrowth",
+    "cloudy"
+   ],
+   "15-5": [
+    "windy",
+    "midsummer"
+   ],
+   "15-6": [
+    "undergrowth",
+    "windy"
+   ]
+  },
+  "boss": {
+   "node": "15-7",
+   "picks": [
+    "undergrowth",
+    "midsummer",
+    "windy"
+   ],
+   "tuned": {
+    "windy": {
+     "wind": "gale"
     }
    }
   }

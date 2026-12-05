@@ -4641,7 +4641,7 @@
  "Clear all": "全部清除",
  "Style {s} · skill {n}%": "類型 {s} · 技能 {n}%",
  "Armoured Shield": "裝甲護盾",
- "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map 6). Keys today: {n}.": "Murgle Mayhem 已開啟！到 Sable Swampmire（地圖 6）找 🐸。今日鑰匙：{n}。",
+ "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Murgle Mayhem 已開啟！到 Sable Swampmire（地圖 {m}）找 🐸。今日鑰匙：{n}。",
  "{n} keys today": "今日鑰匙 {n}",
  "Touch and hold a card on the board to see where it will strike.": "長按場上的卡牌，可以看到它會攻擊哪裡。",
  "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "點按卡牌可加入一張；點按它的 − 角可移除一張。按 💾 儲存牌組以保留變更。",

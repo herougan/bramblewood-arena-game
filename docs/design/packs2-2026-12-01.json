@@ -435,17 +435,14 @@
    "rodent-king"
   ],
   "3": [
-   "border-collie",
-   "gale-swift",
-   "quarry-mole"
-  ],
-  "4": [
    "conch-herald",
    "driftwood-crab",
    "rock-pool-starfish"
   ],
-  "mg": [
-   "octopus-tactician"
+  "4": [
+   "riverworks-bastion",
+   "grass-snake",
+   "lodge-engineer"
   ],
   "5": [
    "balloon-archer",
@@ -453,55 +450,49 @@
    "eagle-sharpshooter"
   ],
   "6": [
-   "riverworks-bastion",
-   "grass-snake",
-   "lodge-engineer"
-  ],
-  "7": [
    "mudpuppy",
    "fire-ant-raft"
   ],
-  "ms": [
-   "newt-doctor"
-  ],
-  "8": [
+  "7": [
    "booming-bittern",
    "lamprey"
   ],
-  "9": [
+  "8": [
    "millipede-hauler",
    "amber-cicada"
   ],
-  "mz": [
-   "rootworm-colony"
-  ],
-  "10": [
+  "9": [
    "quillguard",
    "cunning-vixen"
   ],
-  "11": [
+  "10": [
    "redwood-woodpecker",
    "monarch-wingblade"
   ],
-  "12": [
+  "11": [
    "ent",
    "strangler-vine"
   ],
-  "13": [
+  "12": [
    "voltaic-eel",
    "banded-sea-krait"
   ],
-  "14": [
+  "13": [
    "muskrat-lodgekeeper",
    "platypus-spur"
   ],
-  "15": [
+  "14": [
    "coral-polyp-colony",
    "krill-swarm"
   ],
-  "16": [
+  "15": [
    "blue-ringed-octopus",
    "great-barracuda"
+  ],
+  "16": [
+   "border-collie",
+   "gale-swift",
+   "quarry-mole"
   ],
   "17": [
    "savanna-cheetah",
@@ -567,9 +558,6 @@
    "ossuary-lammergeier",
    "magma-salamander"
   ],
-  "mx": [
-   "caldera-wyrm"
-  ],
   "33": [
    "echo-screecher",
    "giant-cave-huntsman"
@@ -601,6 +589,18 @@
   "40": [
    "the-bushmaster",
    "goliath-birdeater"
+  ],
+  "mg": [
+   "octopus-tactician"
+  ],
+  "ms": [
+   "newt-doctor"
+  ],
+  "mz": [
+   "rootworm-colony"
+  ],
+  "mx": [
+   "caldera-wyrm"
   ]
  },
  "mapOnly": {
@@ -611,35 +611,35 @@
   "1": [
    "jackrabbit-sprinter"
   ],
-  "4": [
+  "3": [
    "salvager-hermit-crab",
    "old-shell"
   ],
   "5": [
    "hawk-arrowkeeper"
   ],
-  "7": [
+  "6": [
    "bog-leech",
    "mudflat-godwit",
    "old-snapjaw"
   ],
-  "8": [
+  "7": [
    "venomlord-serpent",
    "heron-hag"
   ],
-  "9": [
+  "8": [
    "sleepless-shrew",
    "wolf-spider-mother"
   ],
-  "11": [
+  "10": [
    "owl-nightwatch",
    "raven-scout",
    "sergeant-bramblefox"
   ],
-  "14": [
+  "13": [
    "drowned-matriarch"
   ],
-  "15": [
+  "14": [
    "reef-admiral"
   ],
   "17": [

@@ -1,5 +1,5 @@
 {
- "_about": "CARDMAP1 (2026-11-30): proposed card assignment for Maps 0-40 on the MAPORDER2 runs. cards = own list cards (first list in map order); special = map-source cards on the SPECIAL tier; carried = the travelling list cards first owned earlier; packBonus = suggested pack-only cards. Not applied. docs/design/cardmap1-2026-11-30.md.",
+ "_about": "CARDMAP1 (2026-11-30): proposed card assignment for Maps 0-40 on the MAPORDER2 runs. cards = own list cards (first list in map order); special = map-source cards on the SPECIAL tier; carried = the travelling list cards first owned earlier; packBonus = suggested pack-only cards. Not applied. docs/design/cardmap1-2026-11-30.md. 2026-12-05 (MAPORDER3): the keys follow the maps to the road order of that day; Mallard Marauder moves from mp to ml (Rare over the Map 5 floor at Lilypad Reach).",
  "0": {
   "mapId": "m1",
   "name": "Bramblewood Outskirts",
@@ -86,32 +86,6 @@
   ]
  },
  "3": {
-  "mapId": "ml",
-  "name": "The Long Grass",
-  "run": "A Fields",
-  "new": false,
-  "ownTarget": 10,
-  "carriedTarget": 5,
-  "cards": [
-   "elderhorn-monarch",
-   "fox-warchief",
-   "gale-swift",
-   "cataphract-destrier",
-   "pronghorn-racer",
-   "quarry-mole",
-   "warhorse-charger",
-   "border-collie",
-   "grass-viper",
-   "plains-zebra"
-  ],
-  "special": [],
-  "carried": [],
-  "packBonus": [
-   "muntjac-barker",
-   "turtle-bastion"
-  ]
- },
- "4": {
   "mapId": "mb",
   "name": "Pebble Beach",
   "run": "B Coast",
@@ -143,6 +117,34 @@
   "packBonus": [
    "grey-seal-bull",
    "razorbill"
+  ]
+ },
+ "4": {
+  "mapId": "mp",
+  "name": "Lilypad Reach",
+  "run": "C River & swamp",
+  "new": false,
+  "ownTarget": 10,
+  "carriedTarget": 5,
+  "cards": [
+   "beaver-builder",
+   "muskrat-reedgatherer",
+   "pond-algae",
+   "raft-spider",
+   "riverworks-bastion",
+   "water-shrew",
+   "grass-snake",
+   "lodge-engineer",
+   "old-sturgeon"
+  ],
+  "special": [],
+  "carried": [
+   "beaver-lumberjack",
+   "duck-paddler"
+  ],
+  "packBonus": [
+   "pond-paddler",
+   "diving-bell-spider"
   ]
  },
  "5": {
@@ -180,35 +182,6 @@
   ]
  },
  "6": {
-  "mapId": "mp",
-  "name": "Lilypad Reach",
-  "run": "C River & swamp",
-  "new": false,
-  "ownTarget": 10,
-  "carriedTarget": 5,
-  "cards": [
-   "beaver-builder",
-   "muskrat-reedgatherer",
-   "pond-algae",
-   "raft-spider",
-   "riverworks-bastion",
-   "water-shrew",
-   "grass-snake",
-   "lodge-engineer",
-   "old-sturgeon",
-   "mallard-marauder"
-  ],
-  "special": [],
-  "carried": [
-   "beaver-lumberjack",
-   "duck-paddler"
-  ],
-  "packBonus": [
-   "pond-paddler",
-   "diving-bell-spider"
-  ]
- },
- "7": {
   "mapId": "mw",
   "name": "Gatorback Swamp",
   "run": "C River & swamp",
@@ -240,7 +213,7 @@
    "giant-water-bug"
   ]
  },
- "8": {
+ "7": {
   "mapId": "m8",
   "name": "Sable Swampmire",
   "run": "C River & swamp",
@@ -274,7 +247,7 @@
    "peat-smoke-shaman"
   ]
  },
- "9": {
+ "8": {
   "mapId": "mu",
   "name": "The Morel Hollow",
   "run": "D Old woods",
@@ -308,7 +281,7 @@
    "puddle-hopper"
   ]
  },
- "10": {
+ "9": {
   "mapId": "mh",
   "name": "The Briar Maze",
   "run": "D Old woods",
@@ -338,7 +311,7 @@
    "owl-fletcher"
   ]
  },
- "11": {
+ "10": {
   "mapId": "mr",
   "name": "The Redwood Deep",
   "run": "D Old woods",
@@ -371,7 +344,7 @@
    "moat-snapper"
   ]
  },
- "12": {
+ "11": {
   "mapId": "mo",
   "name": "The Old Bramble",
   "run": "D Old woods",
@@ -406,7 +379,7 @@
    "pill-bug"
   ]
  },
- "13": {
+ "12": {
   "mapId": "mk",
   "name": "The Kelp Mangroves",
   "run": "E Ocean",
@@ -437,7 +410,7 @@
    "mangrove-kingfisher"
   ]
  },
- "14": {
+ "13": {
   "mapId": "m2",
   "name": "Sunken Hollow",
   "run": "E Ocean",
@@ -473,7 +446,7 @@
    "lionfish"
   ]
  },
- "15": {
+ "14": {
   "mapId": "m7",
   "name": "Coral Current",
   "run": "E Ocean",
@@ -507,7 +480,7 @@
    "nautiloid"
   ]
  },
- "16": {
+ "15": {
   "mapId": "mj",
   "name": "The Sunken Depths",
   "run": "E Ocean",
@@ -538,6 +511,33 @@
   "packBonus": [
    "selkie-wavebinder",
    "conger-eel"
+  ]
+ },
+ "16": {
+  "mapId": "ml",
+  "name": "The Long Grass",
+  "run": "A Fields",
+  "new": false,
+  "ownTarget": 10,
+  "carriedTarget": 5,
+  "cards": [
+   "elderhorn-monarch",
+   "fox-warchief",
+   "gale-swift",
+   "cataphract-destrier",
+   "pronghorn-racer",
+   "quarry-mole",
+   "warhorse-charger",
+   "border-collie",
+   "grass-viper",
+   "plains-zebra",
+   "mallard-marauder"
+  ],
+  "special": [],
+  "carried": [],
+  "packBonus": [
+   "muntjac-barker",
+   "turtle-bastion"
   ]
  },
  "17": {

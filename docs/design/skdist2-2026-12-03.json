@@ -33,6 +33,10 @@
    "map": 0,
    "name": "Bramblewood Outskirts",
    "run": "A Fields",
+   "forms": [
+    "draw ⚔️"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "swarm",
@@ -135,16 +139,14 @@
      "runCarriers": 3,
      "light": false
     }
-   ],
-   "forms": [
-    "draw ⚔️"
-   ],
-   "kinds": []
+   ]
   },
   {
    "map": 1,
    "name": "Thistlewood",
    "run": "A Fields",
+   "forms": [],
+   "kinds": [],
    "premieres": [
     {
      "skill": "thorns",
@@ -223,7 +225,7 @@
     {
      "skill": "nursing",
      "label": "Nursing",
-     "list": "m1",
+     "list": "mf",
      "side": false,
      "carriers": [
       "Bee Forager"
@@ -234,7 +236,7 @@
     {
      "skill": "poison",
      "label": "Venomous",
-     "list": "m1",
+     "list": "mf",
      "side": false,
      "carriers": [
       "Bee Sentry"
@@ -242,14 +244,18 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [],
-   "kinds": []
+   ]
   },
   {
    "map": 2,
    "name": "Clovermead",
    "run": "A Fields",
+   "forms": [
+    "draw ⬆️"
+   ],
+   "kinds": [
+    "swift"
+   ],
    "premieres": [
     {
      "skill": "overwhelm",
@@ -285,69 +291,34 @@
      "runCarriers": 3,
      "light": false
     }
-   ],
-   "forms": [
-    "draw ⬆️"
-   ],
-   "kinds": [
-    "swift"
    ]
   },
   {
    "map": 3,
-   "name": "The Long Grass",
-   "run": "A Fields",
+   "name": "Pebble Beach",
+   "run": "B Coast",
+   "forms": [
+    "delivery 🛡",
+    "delivery ⚔️"
+   ],
+   "kinds": [],
    "premieres": [
-    {
-     "skill": "sweep",
-     "label": "Cleave",
-     "list": "ml",
-     "side": false,
-     "carriers": [
-      "Elderhorn Monarch",
-      "Fox Warchief",
-      "Gilded Roadwarden"
-     ],
-     "runCarriers": 3,
-     "light": false
-    },
     {
      "skill": "pierce",
      "label": "Pierce",
      "list": "ml",
      "side": false,
      "carriers": [
-      "Gale Swift"
+      "Anvil Thrush",
+      "Oystercatcher"
      ],
      "runCarriers": 1,
      "light": false
     },
     {
-     "skill": "pounce",
-     "label": "Pounce",
-     "list": "ml",
-     "side": false,
-     "carriers": [
-      "Gilded Roadwarden",
-      "Warhorse Charger",
-      "Grass Viper"
-     ],
-     "runCarriers": 3,
-     "light": false
-    }
-   ],
-   "forms": [],
-   "kinds": []
-  },
-  {
-   "map": 4,
-   "name": "Pebble Beach",
-   "run": "B Coast",
-   "premieres": [
-    {
      "skill": "armor",
      "label": "Armor",
-     "list": "mb",
+     "list": "ml",
      "side": false,
      "carriers": [
       "Conch Crawler",
@@ -363,7 +334,7 @@
     {
      "skill": "shield",
      "label": "Shield",
-     "list": "mb",
+     "list": "ml",
      "side": false,
      "carriers": [
       "Conch Crawler",
@@ -376,7 +347,7 @@
     {
      "skill": "delivery",
      "label": "Delivery",
-     "list": "mb",
+     "list": "ml",
      "side": false,
      "carriers": [
       "Driftwood Crab",
@@ -385,17 +356,70 @@
      "runCarriers": 3,
      "light": false
     }
-   ],
-   "forms": [
-    "delivery 🛡",
-    "delivery ⚔️"
-   ],
-   "kinds": []
+   ]
+  },
+  {
+   "map": 4,
+   "name": "Lilypad Reach",
+   "run": "C River & swamp",
+   "forms": [],
+   "kinds": [],
+   "premieres": [
+    {
+     "skill": "bloomCopy",
+     "label": "Bloom",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Pond Algae"
+     ],
+     "runCarriers": 1,
+     "light": false
+    },
+    {
+     "skill": "reach",
+     "label": "Reach",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Raft Spider"
+     ],
+     "runCarriers": 2,
+     "light": false
+    },
+    {
+     "skill": "pounce",
+     "label": "Pounce",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Water Shrew",
+      "Grass Snake"
+     ],
+     "runCarriers": 3,
+     "light": false
+    },
+    {
+     "skill": "rampart",
+     "label": "Rampart",
+     "list": "mb",
+     "side": false,
+     "carriers": [
+      "Riverworks Bastion"
+     ],
+     "runCarriers": 1,
+     "light": false
+    }
+   ]
   },
   {
    "map": 5,
    "name": "Gannet Cliffs",
    "run": "B Coast",
+   "forms": [
+    "delivery 💚"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "arrow",
@@ -432,65 +456,21 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "delivery 💚"
-   ],
-   "kinds": []
+   ]
   },
   {
    "map": 6,
-   "name": "Lilypad Reach",
-   "run": "C River & swamp",
-   "premieres": [
-    {
-     "skill": "bloomCopy",
-     "label": "Bloom",
-     "list": "mp",
-     "side": false,
-     "carriers": [
-      "Pond Algae"
-     ],
-     "runCarriers": 1,
-     "light": false
-    },
-    {
-     "skill": "reach",
-     "label": "Reach",
-     "list": "mp",
-     "side": false,
-     "carriers": [
-      "Raft Spider"
-     ],
-     "runCarriers": 2,
-     "light": false
-    },
-    {
-     "skill": "rampart",
-     "label": "Rampart",
-     "list": "mp",
-     "side": false,
-     "carriers": [
-      "Riverworks Bastion"
-     ],
-     "runCarriers": 1,
-     "light": false
-    }
-   ],
-   "forms": [
-    "delivery 🎯"
-   ],
-   "kinds": []
-  },
-  {
-   "map": 7,
    "name": "Gatorback Swamp",
    "run": "C River & swamp",
+   "forms": [
+    "poison ⬆️"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "strangle",
      "label": "Strangle",
-     "list": "mw",
+     "list": "mp",
      "side": false,
      "carriers": [
       "Black Caiman",
@@ -502,7 +482,7 @@
     {
      "skill": "cure",
      "label": "Cure",
-     "list": "mw",
+     "list": "mp",
      "side": false,
      "carriers": [
       "Marsh-mallow Hare",
@@ -514,7 +494,7 @@
     {
      "skill": "intimidate",
      "label": "Intimidate",
-     "list": "mw",
+     "list": "mp",
      "side": false,
      "carriers": [
       "Swamp Alligator"
@@ -522,21 +502,22 @@
      "runCarriers": 2,
      "light": false
     }
-   ],
-   "forms": [
-    "poison ⬆️"
-   ],
-   "kinds": []
+   ]
   },
   {
-   "map": 8,
+   "map": 7,
    "name": "Sable Swampmire",
    "run": "C River & swamp",
+   "forms": [
+    "poison 💀",
+    "delivery ⬆️"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "parasite",
      "label": "Parasite",
-     "list": "m8",
+     "list": "mw",
      "side": false,
      "carriers": [
       "Blowfly Maggots",
@@ -549,7 +530,7 @@
     {
      "skill": "sap",
      "label": "Leech",
-     "list": "m8",
+     "list": "mw",
      "side": false,
      "carriers": [
       "Lamprey"
@@ -557,22 +538,22 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "poison 💀",
-    "delivery ⬆️"
-   ],
-   "kinds": []
+   ]
   },
   {
-   "map": 9,
+   "map": 8,
    "name": "The Morel Hollow",
    "run": "D Old woods",
+   "forms": [
+    "buff ✅",
+    "shield ✅"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "buff",
      "label": "Empower (grow)",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Baby Horned Capybara",
@@ -584,7 +565,7 @@
     {
      "skill": "taunt",
      "label": "Taunt",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Bog Behemoth"
@@ -595,7 +576,7 @@
     {
      "skill": "poisonPowder",
      "label": "Poison Powder",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Fungus Gnat Cloud",
@@ -607,7 +588,7 @@
     {
      "skill": "web",
      "label": "Web",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Fungus Gnat Cloud"
@@ -618,7 +599,7 @@
     {
      "skill": "carrion",
      "label": "Carrion",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Leopard Slug",
@@ -630,7 +611,7 @@
     {
      "skill": "sleepPowder",
      "label": "Sleep Powder",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Amber Cicada",
@@ -642,7 +623,7 @@
     {
      "skill": "onDeathSpawn",
      "label": "💀 Spawn",
-     "list": "mu",
+     "list": "m8",
      "side": false,
      "carriers": [
       "Millipede Hauler"
@@ -653,7 +634,7 @@
     {
      "skill": "poisonBarbs",
      "label": "Poison Barbs",
-     "list": "mg",
+     "list": "m8",
      "side": true,
      "carriers": [
       "Pincushion Urchin"
@@ -664,7 +645,7 @@
     {
      "skill": "octolash",
      "label": "Octolash",
-     "list": "mg",
+     "list": "m8",
      "side": true,
      "carriers": [
       "Octopus Tactician"
@@ -672,22 +653,21 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "buff ✅",
-    "shield ✅"
-   ],
-   "kinds": []
+   ]
   },
   {
-   "map": 10,
+   "map": 9,
    "name": "The Briar Maze",
    "run": "D Old woods",
+   "forms": [
+    "buff 🎯"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "recoil",
      "label": "Recoil",
-     "list": "mh",
+     "list": "mu",
      "side": false,
      "carriers": [
       "Barkplate Beetle"
@@ -698,7 +678,7 @@
     {
      "skill": "bulldoze",
      "label": "Bulldoze",
-     "list": "mh",
+     "list": "mu",
      "side": false,
      "carriers": [
       "Bison Bulldozer",
@@ -710,7 +690,7 @@
     {
      "skill": "stealth",
      "label": "Stealth",
-     "list": "mh",
+     "list": "mu",
      "side": false,
      "carriers": [
       "Cunning Vixen",
@@ -722,7 +702,7 @@
     {
      "skill": "proliferate",
      "label": "Proliferate",
-     "list": "mz",
+     "list": "mu",
      "side": true,
      "carriers": [
       "Plague Gnat Cloud"
@@ -730,21 +710,21 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "buff 🎯"
-   ],
-   "kinds": []
+   ]
   },
   {
-   "map": 11,
+   "map": 10,
    "name": "The Redwood Deep",
    "run": "D Old woods",
+   "forms": [
+    "delivery 🎯"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "twinStrike",
      "label": "Twin Strike",
-     "list": "mr",
+     "list": "mh",
      "side": false,
      "carriers": [
       "Grizzly Vanguard"
@@ -752,19 +732,22 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [],
-   "kinds": []
+   ]
   },
   {
-   "map": 12,
+   "map": 11,
    "name": "The Old Bramble",
    "run": "D Old woods",
+   "forms": [
+    "damage ⬆️",
+    "shield ⬆️"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "illuminate",
      "label": "Illuminate",
-     "list": "mo",
+     "list": "mr",
      "side": false,
      "carriers": [
       "Garden Tiger Moth",
@@ -776,7 +759,7 @@
     {
      "skill": "damage",
      "label": "Deal damage",
-     "list": "mo",
+     "list": "mr",
      "side": false,
      "carriers": [
       "Barn Owl"
@@ -787,7 +770,7 @@
     {
      "skill": "exploit",
      "label": "Vulnerable (Exploit)",
-     "list": "mo",
+     "list": "mr",
      "side": false,
      "carriers": [
       "Stoat Cutthroat"
@@ -798,7 +781,7 @@
     {
      "skill": "broodkeeper",
      "label": "Broodkeeper",
-     "list": "mo",
+     "list": "mr",
      "side": false,
      "carriers": [
       "Wolf Spider Mother"
@@ -806,22 +789,21 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "damage ⬆️",
-    "shield ⬆️"
-   ],
-   "kinds": []
+   ]
   },
   {
-   "map": 13,
+   "map": 12,
    "name": "The Kelp Mangroves",
    "run": "E Ocean",
+   "forms": [],
+   "kinds": [
+    "weaken"
+   ],
    "premieres": [
     {
      "skill": "electricity",
      "label": "Electricity",
-     "list": "mk",
+     "list": "mo",
      "side": false,
      "carriers": [
       "Electric Ray",
@@ -833,7 +815,7 @@
     {
      "skill": "daunt",
      "label": "Daunt",
-     "list": "mk",
+     "list": "mo",
      "side": false,
      "carriers": [
       "Electric Ray"
@@ -844,7 +826,7 @@
     {
      "skill": "crabClaws",
      "label": "Crab Claws",
-     "list": "mk",
+     "list": "mo",
      "side": false,
      "carriers": [
       "Ironclaw Fiddler"
@@ -855,7 +837,7 @@
     {
      "skill": "invisible",
      "label": "Invisible",
-     "list": "mk",
+     "list": "mo",
      "side": false,
      "carriers": [
       "Kelpmask Sea Dragon"
@@ -863,21 +845,21 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [],
-   "kinds": [
-    "weaken"
    ]
   },
   {
-   "map": 14,
+   "map": 13,
    "name": "Sunken Hollow",
    "run": "E Ocean",
+   "forms": [
+    "buff 🛡"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "fork",
      "label": "Fork",
-     "list": "m2",
+     "list": "mk",
      "side": false,
      "carriers": [
       "Giant Pacific Octopus"
@@ -885,21 +867,21 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "buff 🛡"
-   ],
-   "kinds": []
+   ]
   },
   {
-   "map": 15,
+   "map": 14,
    "name": "Coral Current",
    "run": "E Ocean",
+   "forms": [
+    "nursing ✅"
+   ],
+   "kinds": [],
    "premieres": [
     {
      "skill": "wave",
      "label": "Wave",
-     "list": "m7",
+     "list": "m2",
      "side": false,
      "carriers": [
       "Riptide Eel",
@@ -911,7 +893,7 @@
     {
      "skill": "herbalist",
      "label": "Herbalist",
-     "list": "ms",
+     "list": "m2",
      "side": true,
      "carriers": [
       "Newt Doctor"
@@ -919,24 +901,44 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [
-    "nursing ✅"
-   ],
-   "kinds": []
+   ]
+  },
+  {
+   "map": 15,
+   "name": "The Sunken Depths",
+   "run": "E Ocean",
+   "forms": [],
+   "kinds": [],
+   "premieres": []
   },
   {
    "map": 16,
-   "name": "The Sunken Depths",
-   "run": "E Ocean",
-   "premieres": [],
+   "name": "The Long Grass",
+   "run": "F Hot",
    "forms": [],
-   "kinds": []
+   "kinds": [],
+   "premieres": [
+    {
+     "skill": "sweep",
+     "label": "Cleave",
+     "list": "ml",
+     "side": false,
+     "carriers": [
+      "Elderhorn Monarch",
+      "Fox Warchief",
+      "Gilded Roadwarden"
+     ],
+     "runCarriers": 3,
+     "light": false
+    }
+   ]
   },
   {
    "map": 17,
    "name": "Savanna Reaches",
    "run": "F Hot",
+   "forms": [],
+   "kinds": [],
    "premieres": [
     {
      "skill": "mighty",
@@ -996,14 +998,14 @@
      "runCarriers": 6,
      "light": false
     }
-   ],
-   "forms": [],
-   "kinds": []
+   ]
   },
   {
    "map": 18,
    "name": "The Canopy",
    "run": "F Hot",
+   "forms": [],
+   "kinds": [],
    "premieres": [
     {
      "skill": "pack",
@@ -1049,14 +1051,14 @@
      "runCarriers": 1,
      "light": false
     }
-   ],
-   "forms": [],
-   "kinds": []
+   ]
   },
   {
    "map": 19,
    "name": "The Glass Dunes",
    "run": "F Hot",
+   "forms": [],
+   "kinds": [],
    "premieres": [
     {
      "skill": "trap",
@@ -1080,33 +1082,27 @@
      ],
      "runCarriers": 1,
      "light": false
+    },
+    {
+     "skill": "dry",
+     "label": "Dry",
+     "list": "md",
+     "side": false,
+     "carriers": [
+      "Dune Jackal"
+     ],
+     "runCarriers": 4,
+     "light": true
     }
-   ],
-   "forms": [],
-   "kinds": []
+   ]
   },
   {
    "map": 20,
    "name": "The Pale Desert",
    "run": "F Hot",
-   "premieres": [
-    {
-     "skill": "dry",
-     "label": "Dry",
-     "list": "mpd",
-     "side": false,
-     "carriers": [
-      "Dune Jackal Scout",
-      "Dromedary",
-      "Fennec Fox",
-      "Pale Oryx"
-     ],
-     "runCarriers": 4,
-     "light": true
-    }
-   ],
    "forms": [],
-   "kinds": []
+   "kinds": [],
+   "premieres": []
   }
  ],
  "left": {

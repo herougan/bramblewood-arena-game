@@ -4641,7 +4641,7 @@
  "Clear all": "Burahin lahat",
  "Style {s} · skill {n}%": "Istilo {s} · skill {n}%",
  "Armoured Shield": "Kalasag na may Baluti",
- "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map 6). Keys today: {n}.": "Bukas na ang Murgle Mayhem! Hanapin ang 🐸 sa Sable Swampmire (Mapa 6). Mga susi ngayon: {n}.",
+ "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Bukas na ang Murgle Mayhem! Hanapin ang 🐸 sa Sable Swampmire (Mapa {m}). Mga susi ngayon: {n}.",
  "{n} keys today": "{n} susi ngayon",
  "Touch and hold a card on the board to see where it will strike.": "Pindutin at hawakan ang isang card sa board para makita kung saan ito tatama.",
  "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "Pindutin ang isang card para magdagdag ng kopya; pindutin ang − na sulok nito para mag-alis ng isa. Pindutin ang 💾 I-save ang deck para itago ang mga pagbabago.",

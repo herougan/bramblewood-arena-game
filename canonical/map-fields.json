@@ -336,134 +336,8 @@
     }
    }
   },
-  "ml": {
-   "map": 3,
-   "name": "The Long Grass",
-   "pool": [
-    "undergrowth",
-    "midsummer",
-    "windy",
-    "cloudy"
-   ],
-   "fights": {
-    "15-1": {
-     "fields": [
-      "undergrowth"
-     ],
-     "rules": {
-      "undergrowth": true,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "15-2": {
-     "fields": [
-      "windy"
-     ],
-     "rules": {
-      "wind": "windy",
-      "misty": false,
-      "dark": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "15-3": {
-     "fields": [
-      "midsummer"
-     ],
-     "rules": {
-      "phase": "day",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "15-4": {
-     "fields": [
-      "undergrowth",
-      "cloudy"
-     ],
-     "rules": {
-      "undergrowth": true,
-      "cloudy": true,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "15-5": {
-     "fields": [
-      "windy",
-      "midsummer"
-     ],
-     "rules": {
-      "wind": "windy",
-      "phase": "day",
-      "misty": false,
-      "dark": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "15-6": {
-     "fields": [
-      "undergrowth",
-      "windy"
-     ],
-     "rules": {
-      "undergrowth": true,
-      "wind": "windy",
-      "misty": false,
-      "dark": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "15-7": {
-     "fields": [
-      "undergrowth",
-      "midsummer",
-      "windy"
-     ],
-     "tuned": [
-      "windy"
-     ],
-     "rules": {
-      "undergrowth": true,
-      "phase": "day",
-      "wind": "gale",
-      "misty": false,
-      "dark": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    }
-   }
-  },
   "mb": {
-   "map": 4,
+   "map": 3,
    "name": "Pebble Beach",
    "pool": [
     "tide",
@@ -552,6 +426,134 @@
       "wind": false,
       "permaTide": false,
       "rapids": false,
+      "tideSpout": false
+     }
+    }
+   }
+  },
+  "mp": {
+   "map": 4,
+   "name": "Lilypad Reach",
+   "pool": [
+    "tide",
+    "rain",
+    "fog",
+    "thunderstorm"
+   ],
+   "fights": {
+    "2-A-1": {
+     "fields": [
+      "tide"
+     ],
+     "rules": {
+      "tide": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-A-2": {
+     "fields": [
+      "rain"
+     ],
+     "rules": {
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-A-3": {
+     "fields": [
+      "fog"
+     ],
+     "rules": {
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-A-4": {
+     "fields": [
+      "tide",
+      "rain"
+     ],
+     "rules": {
+      "tide": true,
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-A-5": {
+     "fields": [
+      "thunderstorm",
+      "fog"
+     ],
+     "rules": {
+      "thunderstorm": 1,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-A-6": {
+     "fields": [
+      "tide",
+      "fog"
+     ],
+     "rules": {
+      "tide": true,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "2-A-7": {
+     "fields": [
+      "tide",
+      "thunderstorm"
+     ],
+     "tuned": [
+      "thunderstorm"
+     ],
+     "rules": {
+      "tide": true,
+      "thunderstorm": 2,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
       "tideSpout": false
      }
     }
@@ -679,136 +681,8 @@
     }
    }
   },
-  "mp": {
-   "map": 6,
-   "name": "Lilypad Reach",
-   "pool": [
-    "tide",
-    "rain",
-    "fog",
-    "thunderstorm"
-   ],
-   "fights": {
-    "2-A-1": {
-     "fields": [
-      "tide"
-     ],
-     "rules": {
-      "tide": true,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-A-2": {
-     "fields": [
-      "rain"
-     ],
-     "rules": {
-      "field": "rain",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-A-3": {
-     "fields": [
-      "fog"
-     ],
-     "rules": {
-      "field": "fog",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-A-4": {
-     "fields": [
-      "tide",
-      "rain"
-     ],
-     "rules": {
-      "tide": true,
-      "field": "rain",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-A-5": {
-     "fields": [
-      "thunderstorm",
-      "fog"
-     ],
-     "rules": {
-      "thunderstorm": 1,
-      "field": "fog",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-A-6": {
-     "fields": [
-      "tide",
-      "fog"
-     ],
-     "rules": {
-      "tide": true,
-      "field": "fog",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "2-A-7": {
-     "fields": [
-      "tide",
-      "thunderstorm"
-     ],
-     "tuned": [
-      "thunderstorm"
-     ],
-     "rules": {
-      "tide": true,
-      "thunderstorm": 2,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    }
-   }
-  },
   "mw": {
-   "map": 7,
+   "map": 6,
    "name": "Gatorback Swamp",
    "pool": [
     "swampFever",
@@ -936,7 +810,7 @@
    }
   },
   "m8": {
-   "map": 8,
+   "map": 7,
    "name": "Sable Swampmire",
    "pool": [
     "swampFever",
@@ -1082,7 +956,7 @@
    }
   },
   "mu": {
-   "map": 9,
+   "map": 8,
    "name": "The Morel Hollow",
    "pool": [
     "sporeCloud",
@@ -1196,7 +1070,7 @@
    }
   },
   "mh": {
-   "map": 10,
+   "map": 9,
    "name": "The Briar Maze",
    "pool": [
     "graspingBriars",
@@ -1327,7 +1201,7 @@
    }
   },
   "mr": {
-   "map": 11,
+   "map": 10,
    "name": "The Redwood Deep",
    "pool": [
     "undergrowth",
@@ -1473,7 +1347,7 @@
    }
   },
   "mo": {
-   "map": 12,
+   "map": 11,
    "name": "The Old Bramble",
    "pool": [
     "misty",
@@ -1553,7 +1427,7 @@
    }
   },
   "mk": {
-   "map": 13,
+   "map": 12,
    "name": "The Kelp Mangroves",
    "pool": [
     "tide",
@@ -1685,7 +1559,7 @@
    }
   },
   "m2": {
-   "map": 14,
+   "map": 13,
    "name": "Sunken Hollow",
    "pool": [
     "rapids",
@@ -1780,7 +1654,7 @@
    }
   },
   "m7": {
-   "map": 15,
+   "map": 14,
    "name": "Coral Current",
    "pool": [
     "awash",
@@ -1943,7 +1817,7 @@
    }
   },
   "mj": {
-   "map": 16,
+   "map": 15,
    "name": "The Sunken Depths",
    "pool": [
     "crushingDepths",
@@ -2033,6 +1907,132 @@
       "wind": false,
       "permaTide": false,
       "rapids": false,
+      "tideSpout": false
+     }
+    }
+   }
+  },
+  "ml": {
+   "map": 16,
+   "name": "The Long Grass",
+   "pool": [
+    "undergrowth",
+    "midsummer",
+    "windy",
+    "cloudy"
+   ],
+   "fights": {
+    "15-1": {
+     "fields": [
+      "undergrowth"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "15-2": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "15-3": {
+     "fields": [
+      "midsummer"
+     ],
+     "rules": {
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "15-4": {
+     "fields": [
+      "undergrowth",
+      "cloudy"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "cloudy": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "15-5": {
+     "fields": [
+      "windy",
+      "midsummer"
+     ],
+     "rules": {
+      "wind": "windy",
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "15-6": {
+     "fields": [
+      "undergrowth",
+      "windy"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "15-7": {
+     "fields": [
+      "undergrowth",
+      "midsummer",
+      "windy"
+     ],
+     "tuned": [
+      "windy"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "phase": "day",
+      "wind": "gale",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
       "tideSpout": false
      }
     }

@@ -144,7 +144,8 @@
   "2026-12-05 SKDIST3 Maps 0-2: Map 0 keeps 2 ants (Ant Scout, Worker Ant) and 1 bee (Honey Bee); Map 1 takes Bee Forager, Bee Sentry and Soldier Ant; Map 2 carries no ant or bee (owner 12-05 01:43)",
   "2026-12-05 SKDIST3 mq (Map 2) cards: honey-bee -> cottontail (Map 2 carries no bee; owner 12-05 01:43)",
   "2026-12-05 SKDIST3 mq (Map 2) cards: bee-forager -> robin-redbreast (Map 2 carries no bee)",
-  "2026-12-05 SKDIST3 mf (Map 1) cards: house-cat -> soldier-ant (Map 1 takes the next ant; the Bee Forager and Bee Sentry, starters, move in beside it)"
+  "2026-12-05 SKDIST3 mf (Map 1) cards: house-cat -> soldier-ant (Map 1 takes the next ant; the Bee Forager and Bee Sentry, starters, move in beside it)",
+  "2026-12-05 MAPORDER3 mp (Map 4) -> ml (Map 16): mallard-marauder moves back to the Long Grass (Rare, over the Map 5 floor at Lilypad Reach's new Map 4; CARDMAP1-2 had moved it off the Long Grass at Map 3)"
  ],
  "maps": {
   "m1": {
@@ -166,7 +167,7 @@
    "special": ["meadow-rabbit"]
   },
   "ml": {
-   "cards": ["elderhorn-monarch", "fox-warchief", "gale-swift", "cataphract-destrier", "pronghorn-racer", "quarry-mole", "warhorse-charger", "border-collie", "grass-viper", "plains-zebra"],
+   "cards": ["elderhorn-monarch", "fox-warchief", "gale-swift", "cataphract-destrier", "pronghorn-racer", "quarry-mole", "warhorse-charger", "border-collie", "grass-viper", "plains-zebra", "mallard-marauder"],
    "submaps": {},
    "special": []
   },
@@ -183,7 +184,7 @@
    "special": ["hawk-arrowkeeper"]
   },
   "mp": {
-   "cards": ["beaver-builder", "muskrat-reedgatherer", "pond-algae", "raft-spider", "riverworks-bastion", "water-shrew", "grass-snake", "lodge-engineer", "old-sturgeon", "mallard-marauder", "beaver-lumberjack", "duck-paddler"],
+   "cards": ["beaver-builder", "muskrat-reedgatherer", "pond-algae", "raft-spider", "riverworks-bastion", "water-shrew", "grass-snake", "lodge-engineer", "old-sturgeon", "beaver-lumberjack", "duck-paddler"],
    "submaps": {},
    "special": []
   },

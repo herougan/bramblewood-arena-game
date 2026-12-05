@@ -80,8 +80,8 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
 { const m = /const MAP_FOCUS_SKILLS = (\{[^;]*?\});/.exec(app), T = m ? Function('return ' + m[1])() : {};
   // 2026-12-03 (TESTFIX24): MAPORDER1-D keyed the focus table by MAPORDER2 numbers (Intimidate's row is Map 7, Eyrie Heights m10 is Map 25) and CARDMAP1 lists the Bittern first on Map 8
   const IR = Object.keys(T).filter(k=> T[k].includes('intimidate'));
-  ok(IR.length === 1 && IR[0] === '7', '2. Intimidate is on one row of the map skill table (Map 7, MAPORDER2 numbers): ' + IR.join());
-  ok(J('canonical/card-obtain-maps.json').maps['booming-bittern'] === 8, '2. Map 8 is Booming Bittern\'s first map (CARDMAP1)');
+  ok(IR.length === 1 && IR[0] === '6' /* 2026-12-05 (MAPORDER3): Gatorback Swamp is Map 6; was 7 */, '2. Intimidate is on one row of the map skill table (Map 6, MAPORDER3 numbers): ' + IR.join());
+  ok(J('canonical/card-obtain-maps.json').maps['booming-bittern'] === 7 /* 2026-12-05 (MAPORDER3): Sable Swampmire is Map 7; was 8 */, '2. Map 7 is Booming Bittern\'s first map (CARDMAP1, MAPORDER3 numbers)');
   // owner 11-25 00:13 ("daunt can stay, at eeyrie heights"): Daunt is on Map 11's row (Eyrie Heights, m10: Golden Eagle), and no card on a main list of
   // Maps 0-10 carries plain Daunt (Daunt {lasts} is Weaken / Stench, other skills); the main ids in road order as REF_DECK_SETS mainOf
   const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B

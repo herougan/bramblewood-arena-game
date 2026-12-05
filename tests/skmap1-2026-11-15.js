@@ -31,7 +31,7 @@ async function browser(){
       const r = await pg.evaluate(`(async()=>{
         window.showToast = ()=>{}; adminModeEnabled = true; const out = {};
         const open = async ()=>{ openSkillsByMap(); await new Promise(r=> setTimeout(r, 50)); return document.getElementById('skmap1Overlay'); };
-        const F2 = 4; // 2026-12-01 (MAPORDER1-D): the Pebble Beach row (Armor, Pierce, Shield, Tide ...) follows its map to Map 4 (was Map 2 in the old order)
+        const F2 = 3; // 2026-12-05 (MAPORDER3, owner 12-05 12:06): Pebble Beach is Map 3 (was 4). 2026-12-01 (MAPORDER1-D): the Pebble Beach row (Armor, Pierce, Shield, Tide ...) follows its map to Map 4 (was Map 2 in the old order)
         const rowOf = (ov, n)=> ov.querySelector('[data-skm-map="' + n + '"]'), chips = (row, i)=> [...row.querySelectorAll('.skm-part')[i].querySelectorAll('.skm-chip')];
         let ov = await open(); out.rows = ov.querySelectorAll('.skm-row').length; out.totals = document.getElementById('skmTotals').textContent;
         const tide = chips(rowOf(ov, F2), 0).find(c=> /^Armor /.test(c.textContent)); out.tideNew = !!tide && tide.classList.contains('is-new') && tide.classList.contains('is-focus'); // UX7: Map 2's focus skill (2026-11-16: Armor in the REDESIGN2 table)
