@@ -27,7 +27,7 @@ ok(!/filter\s*:|mix-blend-mode|infinite|iterations/.test(blk), 'app: the block k
 ok(!/\.animate\(\[[^\]]*\b(width|height|left|top|margin)\s*:/.test(blk) && !/(\{|, )(width|height|left|top|margin):[^}]*offset/.test(blk), 'app: keyframes move transform / scale / opacity only');
 { const css = T.slice(T.indexOf('/* 2026-12-05 (package FX1207)'), T.indexOf('/* 2026-11-13 (package FX9, owner 23:47 #6)'));
   ok(/\.fx1206-tick\{/.test(css) && /\.fx1206-hold\{/.test(css) && /\.fx1206-climber\{/.test(css) && !/filter\s*:|mix-blend-mode|animation\s*:/.test(css), 'CSS: the tick, footholds and climber; no filter, blend mode or CSS animation'); }
-ok(/if\(emptyHealEvent\(ev\) \|\| \(ev && ev\.type === 'climb'\)\) return null;/.test(A), 'app: climb prints no battle-log line (no raw "climb")');
+ok(/\n  if\(ev && ev\.type === 'climb'\) return null;/.test(A), 'app: climb prints no battle-log line (no raw "climb")');
 ok((()=>{ try{ new Function(man); return true; }catch(e){ console.log('   ', e.message); return false; } })(), 'the Lab manifest parses');
 const IDS = {heavyMetal:'fun-fx1207-heavymetal', mountainClimber:'fun-fx1207-climb'};
 { const ids = [...man.matchAll(/'(fun-fx1207-[a-z]+)'/g)].map(m=> m[1]), hub = JSON.parse(rd('tools/hub/skill_anims.json')).anims;

@@ -52724,7 +52724,8 @@ function ui32FieldLog(ev, nm){
 }
 let ui32LastFieldKey = null; // the field line just printed (renderLogLine); any other line clears it
 function logText(ev){
-  if(emptyHealEvent(ev) || (ev && ev.type === 'climb')) return null; // 2026-12-05 (package FX1207): climb is a look only (Mountain Climber's foothold), no line
+  if(emptyHealEvent(ev)) return null;
+  if(ev && ev.type === 'climb') return null; // 2026-12-05 (package FX1207): climb is a look only (Mountain Climber's foothold), no line
   if(ev && !ev.__t12 && revealTut12()) return tut12LogMask(logText(Object.assign({}, ev, {__t12: true}))); // SKL0 (2026-10-29): T-1 / T-2 // 2026-10-19 (package HN): no "+0" line
   const defs = getCardDefs();
   const nm = id=> defs[id] ? `${defs[id].icon} ${defs[id].name}` : id;

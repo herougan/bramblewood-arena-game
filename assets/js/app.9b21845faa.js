@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b28887c1782c', BUILD_CARD_HASH = '91f641336bd747e329b03a0e7b98d265df4127acfdf24339ab4ae9c1160251a1';
+const BUILD_ID = '6ad976cf3d90', BUILD_CARD_HASH = '91f641336bd747e329b03a0e7b98d265df4127acfdf24339ab4ae9c1160251a1';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -38728,7 +38728,8 @@ function ui32FieldLog(ev, nm){
 }
 let ui32LastFieldKey = null;
 function logText(ev){
-  if(emptyHealEvent(ev) || (ev && ev.type === 'climb')) return null;
+  if(emptyHealEvent(ev)) return null;
+  if(ev && ev.type === 'climb') return null;
   if(ev && !ev.__t12 && revealTut12()) return tut12LogMask(logText(Object.assign({}, ev, {__t12: true})));
   const defs = getCardDefs();
   const nm = id=> defs[id] ? `${defs[id].icon} ${defs[id].name}` : id;
