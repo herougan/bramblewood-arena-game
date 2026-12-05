@@ -1630,8 +1630,8 @@ const PILL_ID = {lumber:'hudLumberPill', grace:'hudGracePill', devilry:'hudDevil
 const pillFor = (kind, side, env)=> document.getElementById(PILL_ID[kind] + (mineSide(side, env) ? '' : 'Enemy'));
 const rowOf = (side, env)=> document.getElementById(mineSide(side, env) ? 'rowMine' : 'rowEnemy');
 const cardsOn = (side, env)=> $$(':scope > .board-card[data-defid]', rowOf(side, env) || document.createElement('div'));
-// Which passives a resource gain wakes up.
-const PASSIVE_ON = {lumber:['lumberjack', 'timber'], stone:['rockSolid', 'heavyMetal'], metal:['ironWill', 'heavyMetal']};
+// Which passives a resource gain wakes up. 2026-12-05 (package FX1207): not Heavy Metal, whose +1 drops on its pip at each gain (arena_app.js fx1206Look 'heavyMetal').
+const PASSIVE_ON = {lumber:['lumberjack', 'timber'], stone:['rockSolid'], metal:['ironWill']};
 const lastEcho = {};
 M.onEvent = function(ev, env){
   // 2026-10-19 (package BU): the boss's smacks are the raid's big telegraphed blows, so they show from Low effects up (the tentacle

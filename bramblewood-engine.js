@@ -1762,7 +1762,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // units a side get chilled; each gets +1 Wait. Units weak to cold also take 1 ice damage.
       const fc = Math.max(1, Number(rules.frostCount)||1, Number(rules.frostWait)||1), immune = new Set(rules.frostResist||[]);
       let iced = false;
-      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbs(c)) return false; /* Mountain Climber (2026-10-16) */ if(pid === 2 && immune.size && txIsAny(d, immune)) return false; /* 2026-10-21 (package TX) */ return true; });
+      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false; /* Mountain Climber (2026-10-16) */ if(pid === 2 && immune.size && txIsAny(d, immune)) return false; /* 2026-10-21 (package TX) */ return true; });
         // Freeze counters (2026-10-14, user: "Freeze - instead of giving a +Wait, it gives a freeze counter. The clock DOES +1. But
         // it looks icy"): the chill is a freeze counter now, not +1 Wait; it holds the unit exactly as long (see endOfRoundUpkeep).
         for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!eng36Lands(c, 'freeze')) continue; /* ENG36 (2026-11-08) */ c.frozen = (c.frozen||0) + 1;
@@ -1778,7 +1778,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // 2026-10-23 (package FX3, owner 01:57 note 7: "1 damage for every turn ones"): every level burns for 1 (was L); the level is the
       // number of units, L+1 a side (2, 3, 4).
       const L = Math.max(1, Math.min(3, Number(rules.heatLevel)||1));
-      [1,2].forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbs(c)); // + Mountain Climber (2026-10-16)
+      [1,2].forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbsPast(c, sideOf(pid), f, events)); // + Mountain Climber (2026-10-16)
         for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; const hp0 = c.hp;
           damageCardFlat(c, VOLCANO_EVERY, 'heat'); const dmg = Math.max(0, hp0 - c.hp); // weakness doubles inside damageCardFlat; 1 at every level (FX3)
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, mods:dnModsFor(c.uid)}); } }); // + mods (DN2, 2026-10-22)
@@ -1871,7 +1871,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Leylines II: +1 Lumber a round to each side (the game has no mana: Lumber is what cards cost). Leylines III: +1 Lumber and +1 Stone.
     if(rules.leylines2 || rules.leylines3) [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
       const l = (rules.leylines2 ? 1 : 0) + (rules.leylines3 ? 1 : 0); const got = addLumber(pl, l); ev({type:'lumber', side:sideOf(pid), defId:null, amount:got, rule:true, leylines:true});
-      if(rules.leylines3){ const st = addOre(pl, 'stone', 1); ev({type:'stone', side:sideOf(pid), defId:null, amount:st, rule:true, leylines:true}); } });
+      if(rules.leylines3){ const st = addOre(pl, 'stone', 1); ev({type:'stone', side:sideOf(pid), defId:null, amount:st, bonus:(st - 1) || undefined, rule:true, leylines:true}); } });
     // Leylines III: the lines burn: 1 magic damage (3 until 2026-10-22, package FX) to every unit and to both castles (a castle never drops below 1 from it). Atheists: none.
     if(rules.leylines3){ const ly = FIELD_DMG_DEFAULT; ev({type:'fieldTick', field:'leylines', round, amount:ly});
       [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
@@ -1898,13 +1898,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // 2026-10-22 (package FX2, owner 14:12: "Landslide 1/4 chance to deal 3"): 3 (was 5); a map's own landslideDmg is capped at HAZARD_HIT_MAX (5).
     if(rules.landslide && rnd() < landslideOdds()){ const n = hazardHit(rules.landslideDmg, LANDSLIDE_DMG); const cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'landslide', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'landslide', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'physical', 'landslideHit')); } }
     // FIELD3 (2026-12-01): Icefall (rules.icefall %, default 25): Landslide's rule as falling ice: three columns, 3 cold, Flyers and Mountain Climbers spared.
     if(rules.icefall && rnd() < Math.min(100, fxN(rules.icefall, 25)) / 100){ const n = LANDSLIDE_DMG, cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbs(c) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
+        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'icefall', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
     // Crushing Depths: N (5) water damage to every unit; Tide units and Swimmers take half (rounded down); water Resist halves it again.
@@ -2068,14 +2068,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const o = rules.enemyOre; const P2 = players[2];
     if(o && P2){ if(o.stone) addOre(P2, 'stone', o.stone); if(o.metal && round % Math.max(1, o.metalEvery||2) === 0) addOre(P2, 'metal', o.metal); }
     const heatProof = c=>{ const d = CARD_DEFS[c.defId] || {}, er = (d.effects && d.effects.resist) || []; return (d.resist||[]).includes('heat') || (d.resist||[]).includes('fire') || er.includes('heat') || er.includes('fire'); }; // + effects.resist (2026-10-23, package FX4: Lava Waders' granted Fire Resistance)
-    const groundProof = c=> heatProof(c) || climbs(c); // Mountain Climber (2026-10-16): the volcano's ground hazards pass it by (Immolation is a unit's, not the ground's)
+    const groundProof = (c, pid, hz)=> heatProof(c) || climbsPast(c, sideOf(pid), hz, events); // Mountain Climber (2026-10-16): the volcano's ground hazards pass it by (Immolation is a unit's, not the ground's)
     let burnt = false;
     [1,2].forEach(pid=>{ const pl = players[pid]; if(pl) allBoardCards(pl).forEach(c=>{ if(c && c.petrified && !(c.petrifyLeft > 0)) c.petrified = false; }); }); // last round's stone wears off (not a Petrify N's, 2026-10-19 SK3: its own count)
     if(paused) return; // Field Breaker (2026-10-19, package GI): no eruption, comet or lava this round
     // ground (2026-10-14, user: "The damage effect of the volcanic ground - firstly has to be renamed, secondly, have to show damage
     // numbers!"): the old guaranteed eruption every round is Scorched Ground now (field 'scorched'); the volcano's Eruption hazard
     // keeps its name. dmg is what the unit really lost.
-    const erupt = (n, ground)=> [1,2].forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !groundProof(c)); if(!cs.length) return;
+    const erupt = (n, ground)=> [1,2].forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !groundProof(c, pid, ground ? 'scorched' : 'eruption')); if(!cs.length) return;
       const c = cs[Math.floor(rnd()*cs.length)]; const hp0 = c.hp; damageCardFlat(c, n, 'heat'); burnt = true;
       if(recordEvents && events) events.push({type:'fieldTick', field: ground ? 'scorched' : 'eruption', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), mods:dnModsFor(c.uid)}); }); // + mods (DN2)
     // 2026-10-23 (package FX4, owner on FX3-1: "Still do the line of fire thing ... all take 1 fire damage. It doing damage one by one as
@@ -2088,7 +2088,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(recordEvents && events) events.push({type:'fieldTick', field:'wildfireSweep', round, cols: keys, dmg: VOLCANO_EVERY});
       const seen = new Set(); // HUGE1 (2026-12-02): a Huge unit's two columns burn it once
       keys.forEach(col=> [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
-        if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c) || seen.has(c)) return; seen.add(c);
+        if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c, pid, 'wildfire') || seen.has(c)) return; seen.add(c);
         const hp0 = c.hp; damageCardFlat(c, VOLCANO_EVERY, 'heat'); burnt = true;
         if(recordEvents && events) events.push({type:'fieldTick', field:'wildfire', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); })); }; // FX3 (2026-10-23)
     // Comets (2026-10-14, user: "After eruption, the cycle resets, but for the next 3 turns, comets rain down, dealing 2-5 (random)
@@ -2098,7 +2098,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       cometRounds -= 1;
       if(recordEvents && events) events.push({type:'fieldTick', field:'cometRain', round, left: cometRounds});
       // 2026-10-22 (package FX2): 1 fire each (was a random 2-5): comets fall on every unit three rounds running, so 1 is the most that keeps a round's average at 1.
-      [1,2].forEach(pid=> allLive(players[pid]).filter(c=> !c.cageOf && !climbs(c)).forEach(c=>{ const n = VOLCANO_HIT, hp0 = c.hp; damageCardFlat(c, n, 'heat'); burnt = true;
+      [1,2].forEach(pid=> allLive(players[pid]).filter(c=> !c.cageOf && !climbsPast(c, sideOf(pid), 'comet', events)).forEach(c=>{ const n = VOLCANO_HIT, hp0 = c.hp; damageCardFlat(c, n, 'heat'); burnt = true;
         if(recordEvents && events) events.push({type:'fieldTick', field:'comet', side:sideOf(pid), uid:c.uid, defId:c.defId, roll:n, dmg:Math.max(0, hp0 - c.hp), mods:dnModsFor(c.uid)}); })); // + mods (DN2)
     }
     const vc = round > 1 ? volcanoChances(round) : null;
@@ -2109,10 +2109,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const keys = [...new Set([...Object.keys(cols[1]), ...Object.keys(cols[2])].map(Number))].sort((x, y)=> x - y);
         if(keys.length){ const col = keys[Math.floor(rnd()*keys.length)];
           [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
-            if(!c || c.gap || !(c.hp > 0) || c.cageOf || isFlyingCard(c) || climbs(c)) return;
+            if(!c || c.gap || !(c.hp > 0) || c.cageOf || isFlyingCard(c) || climbsPast(c, sideOf(pid), 'lavaTide', events)) return;
             const hp0 = c.hp; damageCardFlat(c, VOLCANO_SINGLE, 'heat'); burnt = true; // 2 (FX3, 2026-10-23: a single-target chance hit, a unit a side; FX2 had 1, before it 3)
             if(recordEvents && events) events.push({type:'fieldTick', field:'lavaTide', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); }); } } // + mods (DN2)
-      if(stone) [1,2].forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !c.cageOf && !climbs(c)); if(!cs.length) return;
+      if(stone) [1,2].forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !c.cageOf && !climbsPast(c, sideOf(pid), 'petrify', events)); if(!cs.length) return;
         const c = cs[Math.floor(rnd()*cs.length)]; c.petrified = true;
         if(recordEvents && events) events.push({type:'fieldTick', field:'petrify', side:sideOf(pid), uid:c.uid, defId:c.defId}); });
       if(boom){ erupt(volcanoSingleHit(rules.eruption)); // 2 by default, a map's own number at most 3 (FX3, 2026-10-23; FX2 had 1, at most 5)
@@ -5942,6 +5942,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Normal skills are fine"): a Relict counts as a Mountain Climber for every field and terrain hazard (and Avalanche, Landslide, Earthquake),
   // and relictOf gates the rest of the field: see the ENG24 block by eng24Sequester.
   function climbs(c){ const e = c ? effectsOf(c) : null; return !!(e && (e.mountainClimber || e.relict)); }
+  // 2026-12-05 (package FX1207): climbs(c) at a hazard's sweep, plus a cosmetic 'climb' event when Mountain Climber is what lets it pass the unit by (the client's foothold look; no rule reads it)
+  function climbsPast(c, side, hazard, events){ const y = climbs(c); if(y && recordEvents && events && effectsOf(c).mountainClimber) events.push({type:'climb', side, uid:c.uid, defId:c.defId, hazard}); return y; }
   function relictOf(c){ return !!(c && c.kind !== 'hq' && effectsOf(c).relict); }
   // ENG36 (2026-11-08, owner 11-07, Thanatosis rework: "attacks pass through to the bramble (a random arrow can still hit it)"): a unit playing
   // dead is hidden from aimed swings, shots and skills (isInvisible) and blocks no swing (resolveLiveTarget: the swing goes on to its bramble),
@@ -6926,7 +6928,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!(n > 0)) return; const side = sideOf(pl.id);
     if(res === 'gold'){ const g = addGold(pl, n); if(g && recordEvents && events) events.push({type:'gold', side, defId:c.defId, uid:c.uid, amount:g, why:cause}); return; }
     if(res === 'lumber'){ addLumber(pl, n); ensureStat(stats, side, c.defId).lumberGenerated += n; if(recordEvents && events) events.push({type:'lumber', side, defId:c.defId, uid:c.uid, amount:n, cause}); return; }
-    if(res === 'stone' || res === 'metal'){ const got = addOre(pl, res, n); if(recordEvents && events) events.push({type:res, side, defId:c.defId, uid:c.uid, amount: res === 'metal' ? got : n, cause}); return; }
+    if(res === 'stone' || res === 'metal'){ const got = addOre(pl, res, n); if(recordEvents && events) events.push({type:res, side, defId:c.defId, uid:c.uid, amount: res === 'metal' ? got : n, bonus:(got - n) || undefined, cause}); return; } // 2026-12-05 (package FX1207): bonus, Heavy Metal's part (its look reads it)
     if(res === 'uranium'){ pl.uranium = (pl.uranium||0) + n; if(recordEvents && events) events.push({type:'uranium', side, defId:c.defId, uid:c.uid, amount:n, cause}); return; }
     if(res === 'pearl'){ pl.pearls = (pl.pearls||0) + n; if(recordEvents && events) events.push({type:'pearl', side, defId:c.defId, uid:c.uid, amount:n, cause}); return; }
     if(res === 'grace'){ pl.grace = (pl.grace||0) + n; ensureStat(stats, side, c.defId).graceGenerated += n; if(recordEvents && events) events.push({type:'grace', side, defId:c.defId, uid:c.uid, amount:n, cause}); }
@@ -7564,7 +7566,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Avalanche N: when it arrives, N cold damage to every enemy unit that isn't flying, and each one it hits gets +1 Wait.
   function avalancheStrike(players, sideOf, pid, src, n, stats, events){
     const tpid = otherId(pid), pl = players[tpid]; if(!pl) return;
-    const hit = liveFoesOf(pl).filter(c=> !effectsOf(c).flying && !climbs(c)); // + Mountain Climber (2026-10-16)
+    const hit = liveFoesOf(pl).filter(c=> !effectsOf(c).flying && !climbsPast(c, sideOf(tpid), 'avalanche', events)); // + Mountain Climber (2026-10-16)
     if(recordEvents && events) events.push({type:'avalanche', side:sideOf(pid), attUid:src.uid, attDefId:src.defId, targetSide:sideOf(tpid), n, hits:hit.map(c=> c.uid)});
     hit.forEach(c=>{ c.wait = (c.wait||0) + 1; if(recordEvents && events) events.push({type:'statusFx', kind:'avalancheWait', side:sideOf(pid), attDefId:src.defId, attUid:src.uid, targetSide:sideOf(tpid), targetDefId:c.defId, targetUid:c.uid, amount:1});
       fireDamageAction(players, sideOf, pid, src.defId, n, 'cold', {kind:'card', card:c}, stats, events, {}, src.uid); });
@@ -8194,7 +8196,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(slotMode){ const s0 = card.slot; cols = allBoardCards(enemy).filter(c=> c.hp > 0 && Number.isInteger(c.slot) && Math.abs(c.slot - s0) <= 1); }
     else { const opp = opposingCardOf(players, ownerId, card); if(opp){ const order = physicalRowOrder(enemy), i = order.indexOf(opp.card); cols = [order[i-1], opp.card, order[i+1]].filter(c=> c && c.hp > 0); } }
     if(recordEvents && events) events.push({type:'earthquake', side:sideOf(ownerId), defId:card.defId, uid:card.uid, amount, landslide:true});
-    cols.forEach(c=>{ const d = CARD_DEFS[c.defId]; if((d && d.effects && d.effects.flying) || climbs(c)) return; // + Mountain Climber (2026-10-16)
+    cols.forEach(c=>{ const d = CARD_DEFS[c.defId]; if((d && d.effects && d.effects.flying) || climbsPast(c, sideOf(otherId(ownerId)), 'landslide', events)) return; // + Mountain Climber (2026-10-16)
       fireDamageAction(players, sideOf, ownerId, card.defId, amount, 'physical', {kind:'card', card:c}, stats, events, null, card.uid); });
   }
   function fireEarthquake(players, sideOf, ownerId, attCard, amount, stats, events){
@@ -8208,9 +8210,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // 'earthquake' event fires once, before the per-target hits, so the front end can play a
     // single "the ground shook" flourish that actually matches what triggered it.
     if(recordEvents && events) events.push({type:'earthquake', side:sideOf(ownerId), defId:attCard.defId, uid:attCard.uid, amount});
-    const grounded = c=>{ const cDef = CARD_DEFS[c.defId]; return c.hp > 0 && !(cDef && cDef.effects && cDef.effects.flying) && !climbs(c); }; // Earthquake never hits Flying units (nor a Mountain Climber, 2026-10-16)
+    const grounded = (c, pid)=>{ const cDef = CARD_DEFS[c.defId]; return c.hp > 0 && !(cDef && cDef.effects && cDef.effects.flying) && !climbsPast(c, sideOf(pid), 'earthquake', events); }; // Earthquake never hits Flying units (nor a Mountain Climber, 2026-10-16)
     ['left','center','right'].forEach(side=> enemy.row[side].slice().forEach(c=>{
-      if(!grounded(c)) return;
+      if(!grounded(c, otherId(ownerId))) return;
       const before = events ? events.length : 0;
       fireDamageAction(players, sideOf, ownerId, attCard.defId, amount, 'physical', {kind:'card', card:c}, stats, events, null, attCard.uid);
       if(recordEvents && events) for(let i = before; i < events.length; i++) if(events[i].type==='hit' || events[i].type==='evaded') events[i].quake = true;
@@ -8219,7 +8221,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // units too, every one but the caster itself.
     const own = players[ownerId];
     ['left','center','right'].forEach(side=> own.row[side].slice().forEach(c=>{
-      if(c === attCard || !grounded(c)) return;
+      if(c === attCard || !grounded(c, ownerId)) return;
       const r = damageCard(c, amount, 'physical', null);
       ensureStat(stats, sideOf(ownerId), c.defId).taken += r.dmg;
       if(recordEvents && events) events.push({type:'hit', side:sideOf(ownerId), attDefId:attCard.defId, attUid:attCard.uid, targetSide:sideOf(ownerId), targetDefId:c.defId, targetUid:c.uid, mods:dnModsFor(c.uid), dmg:r.dmg, dmgType:'physical', armorBlocked:r.armorBlocked, armorSoaked:r.armorSoaked||0, friendly:true, quake:true});
@@ -8627,8 +8629,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         case 'gain': {
           const amt = t.amount||0;
           if(t.resource==='grace'){ pl.grace += amt; ensureStat(stats,mySide,boardCard.defId).graceGenerated += amt; if(recordEvents&&events) events.push({type:'grace', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
-          else if(t.resource==='metal' || t.resource==='uranium'){ const got = t.resource==='metal' ? addOre(pl, 'metal', amt) : (pl.uranium = (pl.uranium||0) + amt, amt); if(recordEvents&&events) events.push({type:t.resource, side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:got}); }
-          else if(t.resource==='stone'){ addOre(pl, 'stone', amt); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
+          else if(t.resource==='metal' || t.resource==='uranium'){ const got = t.resource==='metal' ? addOre(pl, 'metal', amt) : (pl.uranium = (pl.uranium||0) + amt, amt); if(recordEvents&&events) events.push({type:t.resource, side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:got, bonus:(got - amt) || undefined}); }
+          else if(t.resource==='stone'){ const got = addOre(pl, 'stone', amt); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt, bonus:(got - amt) || undefined}); }
           else if(t.resource==='pearl'){ pl.pearls = (pl.pearls||0) + amt; if(recordEvents&&events) events.push({type:'pearl', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); } // EN8 (2026-10-24): Pearl Bed
           else if(t.resource==='gold'){ const g = addGold(pl, amt); if(g && recordEvents&&events) events.push({type:'gold', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:g, why:'delivery'}); } // ECONSK1 (2026-11-16): Delivery {Gold}
           else if(t.resource==='devilry'){ pl.devilry += amt; ensureStat(stats,mySide,boardCard.defId).devilryGenerated += amt; if(recordEvents&&events) events.push({type:'devilry', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:amt}); }
@@ -8642,7 +8644,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // tracked in the Simulator's results-table columns yet (those are a fixed column set),
         // so there's nothing meaningful to add them to there today; the resource still lands on
         // the player and floats/pings its HUD pill correctly either way (see arena_app.js).
-        case 'gainStone': addOre(pl, 'stone', t.amount||0); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
+        case 'gainStone': { const got = addOre(pl, 'stone', t.amount||0); if(recordEvents&&events) events.push({type:'stone', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0, bonus:(got - (t.amount||0)) || undefined}); break; }
         case 'gainLumber': addLumber(pl, t.amount||0); if(recordEvents&&events) events.push({type:'lumber', side:mySide, defId:boardCard.defId, uid:boardCard.uid, amount:t.amount||0}); break;
         // 2026-09-19 ("units that required the old resource, stone, or lumber, now change to
         // requiring lumber"): refine used to consume 1 Stone; now that discarding a unit only

@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package FX1207 (looks for Heavy Metal and Mountain Climber)
+- Heavy Metal: on each gain of Stone or Metal, the carrier's 🤘 pip pops and a +1 🪨 / 🔩 drops onto it with a thunk (FX.F's once-a-match "+1 ore" badge steps aside). Mountain Climber: when a hazard passes the unit by (Frigid, Scorching, the volcano, Landslide, Icefall, Avalanche, Earthquake), a little climber scrambles up three footholds on the card (once a round). Each has its own cue; reduced motion: the pip's 250 ms flash and the cue. Hub list of skills without a look: 2 -> 0.
+- Engine, cosmetic only: ore gain events carry `bonus` (Heavy Metal's part); a new `climb` event {side, uid, defId, hazard}. Same boards, RNG draws and event streams otherwise (800 hazard fights against the old engine; card-matrix's 38,000 signatures identical). Test `tests/fx1207-2026-12-05.js`; Lab `manifest/fx1207.js`.
+
 ## 2026-12-05 Package ADMINREQ1 (admin: Card wanted requests, art flags that clear themselves)
 - Admin only: a map's card list has "Card wanted" (pick a skill, optional note up to 200 characters). The request shows as a tile the admin can remove; it hides once a card on that map's list (Yes picks, chosen list) carries the skill at any level up to 10; "Show met" lists the met ones. Saved as the admin's own card_overrides row `__cfg:card-wants:<mapId>` {kind, mapId, mapNo, wants:[{skill, note, at}]}: no new table, no SQL.
 - An art-rejected flag stores the art it was raised on (`artReview.art`) and hides (badge, "art rejected only" filter, Rejected art list) once the card's art changes; old flags without it still show.

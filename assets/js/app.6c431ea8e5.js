@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6d255af57dc1', BUILD_CARD_HASH = '91f641336bd747e329b03a0e7b98d265df4127acfdf24339ab4ae9c1160251a1';
+const BUILD_ID = 'b28887c1782c', BUILD_CARD_HASH = '91f641336bd747e329b03a0e7b98d265df4127acfdf24339ab4ae9c1160251a1';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -38728,7 +38728,7 @@ function ui32FieldLog(ev, nm){
 }
 let ui32LastFieldKey = null;
 function logText(ev){
-  if(emptyHealEvent(ev)) return null;
+  if(emptyHealEvent(ev) || (ev && ev.type === 'climb')) return null;
   if(ev && !ev.__t12 && revealTut12()) return tut12LogMask(logText(Object.assign({}, ev, {__t12: true})));
   const defs = getCardDefs();
   const nm = id=> defs[id] ? `${defs[id].icon} ${defs[id].name}` : id;
@@ -42654,6 +42654,8 @@ const FX1206 = {
   grant:    {sk:['.ab-trig'], c:'#ffc1ea', cue:'grantChime', at:280},
   darkness: {sk:['inherentDarkness'], c:'#b98cff', cue:'darkTick', at:400},
   coreEvil: {sk:['coreEvil'], c:'#b98cff', cue:'darkTick', at:0},
+  heavyMetal: {sk:['heavyMetal', '.ico-heavy-metal'], c:'#a9bfd6', cue:'heavyClank', at:120},
+  climb:      {sk:['mountainClimber', '.ico-mountainclimber'], c:'#d8c49a', cue:'climbScuff', at:0},
 };
 const FX1206_CUES = {
   forgeRing(P){ P.tone(1320, 0.18, 'triangle', 0.045); P.tone(1980, 0.24, 'sine', 0.025, 0.01); P.fnoise(0.07, 0.05, {type:'highpass', freq:3800, attack:0.001}); P.tone(2640, 0.3, 'sine', 0.012, 0.05); },
@@ -42663,6 +42665,8 @@ const FX1206_CUES = {
   armourTing(P){ P.tone(2637, 0.16, 'sine', 0.03); P.tone(3951, 0.12, 'sine', 0.015, 0.02); P.fnoise(0.05, 0.03, {type:'highpass', freq:6000, attack:0.001}); },
   grantChime(P){ [1568, 2093, 2637].forEach((f, i)=> P.tone(f, 0.12, 'sine', 0.022, i*0.06)); },
   darkTick(P){ P.tone(330, 0.12, 'square', 0.02); P.sweep(220, 140, 0.18, 'sawtooth', 0.02, 0.04); P.tone(990, 0.08, 'sine', 0.02, 0.1); },
+  heavyClank(P){ P.tone(98, 0.24, 'sawtooth', 0.03); P.tone(147, 0.24, 'sawtooth', 0.022); P.fnoise(0.06, 0.05, {type:'bandpass', freq:2200, q:3, attack:0.001}); P.tone(1760, 0.22, 'sine', 0.014, 0.03); },
+  climbScuff(P){ [0, 0.2, 0.4].forEach((d, i)=> P.fnoise(0.05, 0.04, {type:'bandpass', freq:900 + i*350, q:2, attack:0.002, delay:d})); P.sweep(420, 840, 0.5, 'triangle', 0.012); P.tone(1320, 0.06, 'triangle', 0.02, 0.58); },
 };
 function fx1206Install(S){ if(S && S.prim && !S.__fx1206){ S.__fx1206 = true; Object.keys(FX1206_CUES).forEach(k=>{ if(typeof S[k] !== 'function') S[k] = (...a)=>{ try{ FX1206_CUES[k](S.prim, ...a); }catch(e){} }; }); } return S; }
 try{ fx1206Install(SoundKit); }catch(e){}
@@ -42712,6 +42716,20 @@ function fx1206Look(kind, a, b, o){
     if(c){ const g = fx1206Node('fx1206-glint', c.x, c.y, [{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.8}, {opacity:0}], 440/sp, T*.9); g.style.width = c.w + 'px'; g.style.height = c.h + 'px';
       const bar = document.createElement('i'); g.appendChild(bar); try{ bar.animate([{transform:'translateX(-120%) skewX(-18deg)'}, {transform:`translateX(${(c.w*1.2).toFixed(0)}px) skewX(-18deg)`}], {duration:440/sp, delay:T*.9, easing:'ease-out', fill:'both'}); }catch(e){} }
     return; }
+  if(kind === 'heavyMetal'){ pop(0); const p = fx1206At(a, pip); if(!p) return;
+    const y = p.y - p.h/2 - 9;
+    fx1206Node('fx1206-tick', p.x, y, [{transform:'translateY(-26px) scale(1.5)', opacity:0, easing:'cubic-bezier(.4,0,.6,1.6)'}, {transform:'translateY(0) scale(1.1, .9)', opacity:1, offset:.22, easing:'ease-out'},
+      {transform:'translateY(-2px) scale(1)', opacity:1, offset:.6, easing:'ease-in'}, {transform:`translateY(${lo ? -16 : -26}px) scale(.9)`, opacity:0}], 900/sp, 0, '+1' + (o.ore === 'metal' ? '🔩' : '🪨'), 'linear');
+    if(!lo){ fx1206Ring(p.x, y + 8, kind, 2, 320/sp, 190/sp, true); chips({x:p.x, w:Math.max(26, p.w)}, y + 6, 3, 190/sp); } return; }
+  if(kind === 'climb'){ const c = box(a); if(!c) return;
+    const P = [0, 1, 2].map(i=> ({x:c.x - c.w*.22 + i*c.w*.22, y:c.bot - c.h*(.2 + .26*i)})), D = 900/sp, at = [.12, .42, .72];
+    if(lo){ fx1206Ring(P[0].x, P[0].y + 12, kind, 1.8, 380/sp, 0, true); pop(100/sp); return; }
+    const kf = [{transform:'translate(0, 6px) scale(.6)', opacity:0}, {transform:'translate(0, 0) scale(1)', opacity:1, offset:at[0]}], xy = (q, dy)=> `${(q.x - P[0].x).toFixed(1)}px, ${(q.y - P[0].y + (dy || 0)).toFixed(1)}px`;
+    [1, 2].forEach(i=> kf.push({transform:`translate(${xy({x:(P[i - 1].x + P[i].x)/2, y:(P[i - 1].y + P[i].y)/2}, -12)}) scale(1.05, .95)`, opacity:1, offset:at[i] - .15, easing:'ease-out'}, {transform:`translate(${xy(P[i])}) scale(1)`, opacity:1, offset:at[i]}));
+    kf.push({transform:`translate(${xy(P[2], -6)}) scale(.8)`, opacity:0});
+    P.forEach((q, i)=>{ fx1206Node('fx1206-hold', q.x, q.y + 13, [{transform:'scaleX(.2)', opacity:0}, {transform:'scaleX(1)', opacity:1, offset:.12}, {transform:'scaleX(1)', opacity:1, offset:.85}, {transform:'scaleX(1)', opacity:0}], D + 200/sp, i*60/sp, '', 'linear');
+      fx1206Ring(q.x, q.y + 14, kind, 1.6, 300/sp, D*at[i], true); });
+    fx1206Node('fx1206-climber', P[0].x, P[0].y, kf, D, 0, '🧗', 'linear'); pop(D*at[2]); return; }
   if(kind === 'darkness'){ const d = 400/sp; pop(d); const p = fx1206At(a, pip); if(p && !lo) rise('fx1206-mote', p.x, p.y, 3, 460, d, 22); return; }
   if(kind === 'coreEvil'){ const p = box(a); if(!p) return; fx1206Ring(p.x, p.y, kind, 2.4, 460/sp, 0); if(lo) return;
     fx1206Ring(p.x, p.y, kind, 1.6, 420/sp, 120/sp);
@@ -42739,6 +42757,8 @@ function fx1206Vfx(ev){
   else if(T === 'statusFx' && ev.kind === 'grant' && ev.attUid != null && ev.targetUid != null && String(ev.attUid) !== String(ev.targetUid)) kind = 'grant';
   else if(T === 'devilry' && ev.pitch && fx(ev.defId).coreEvil) kind = 'coreEvil';
   else if(T === 'devilry' && !ev.pitch && ev.uid != null && fx(ev.defId).inherentDarkness && Number(ev.amount) === n1(fx(ev.defId).inherentDarkness)) kind = 'darkness';
+  else if((T === 'stone' || T === 'metal') && ev.bonus > 0) kind = 'heavyMetal';
+  else if(T === 'climb' && ev.uid != null){ const seen = s.climb || (s.climb = new Set()), ck = ev.uid + ':' + m.round; if(seen.has(ck)) return; seen.add(ck); kind = 'climb'; }
   if(!kind) return;
   FX1206_SEEN.add(ev); if(fxLevel() === 'none' || document.hidden) return;
   const k = FX1206[kind], sp = Math.max(1, m.speedMult || 1), rm = reducedMotion(), o = {level:fxLevel(), speed:sp, toAlly: kind === 'grant' && s.ally !== String(ev.attUid)};
@@ -42749,13 +42769,15 @@ function fx1206Vfx(ev){
     else if(kind === 'skyfall'){ a = el(ev.attUid); b = T === 'hitHQ' ? hqTileEl(ev.targetSide) : el(ev.targetUid); }
     else if(kind === 'excavate'){ a = el(ev.nearUid); b = (ev.uids || []).map(el).filter(Boolean); }
     else if(kind === 'coreEvil') a = (ev.side === 'A' ? 1 : 2) === viewerHandPid(m) ? document.getElementById('dropDiscard') : fx1206FoeSlot();
-    else if(kind === 'darkness') a = el(ev.uid);
+    else if(kind === 'darkness' || kind === 'climb') a = el(ev.uid);
+    else if(kind === 'heavyMetal'){ b = [...document.querySelectorAll((trSideMine(ev.side) ? '#rowMine' : '#rowEnemy') + ' .board-card[data-uid]')].filter(c=> fx(c.getAttribute('data-defid')).heavyMetal); a = b[0]; }
     else { a = el(ev.attUid); b = el(ev.targetUid); }
     const pt = a && a.isConnected === undefined;
     if(kind === 'excavate' ? !b.length : !(a && (a.isConnected || pt)) || (/^(kinRally|armourer|grant|skyfall)$/.test(kind) && !(b && b.isConnected))) return;
     fx1206Later(()=>{ fx1206Cue(k.cue, pt ? null : a || b[0]); if(rm) fx1206Flash(pt ? document.getElementById('fieldResEnemy') : a || b[0], kind); }, cueAt);
     if(rm) return;
     if(kind === 'excavate') b.forEach((f, i)=> fx1206Later(()=>{ if(f.isConnected) fx1206Look(kind, a, f, Object.assign({noPip: i > 0}, o)); }, i*90/sp));
+    else if(kind === 'heavyMetal') b.forEach(c=> fx1206Look(kind, c, null, Object.assign({ore:T}, o)));
     else fx1206Look(kind, a, b, o); }, kind === 'excavate' ? 140/sp : 0);
 }
 function fx1206FoeSlot(){ const p = document.getElementById('hudDevilryPillEnemy'); if(p && p.getBoundingClientRect().width) return p;

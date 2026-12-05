@@ -144,5 +144,7 @@
   {"id": "fun-fx1206-coreevil", "name": "Core Evil: the pitch flare", "skills": ["coreEvil"]},
   {"id": "fun-fx1206-darkness", "name": "Inherent Darkness: its star pip", "skills": ["inherentDarkness"]},
   {"id": "fun-fx1206-skyfall", "name": "Skyfall: the rock from the sky", "skills": ["skyfall"]},
-  {"id": "fun-fx1206-excavate", "name": "Excavate: a Fossil dug up", "skills": ["excavate"]}
+  {"id": "fun-fx1206-excavate", "name": "Excavate: a Fossil dug up", "skills": ["excavate"]},
+  {"id": "fun-fx1207-heavymetal", "name": "Heavy Metal: the bonus ore", "skills": ["heavyMetal"]},
+  {"id": "fun-fx1207-climb", "name": "Mountain Climber: the climb", "skills": ["mountainClimber"]}
 ]}
