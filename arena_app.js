@@ -49414,7 +49414,7 @@ function skyClassFor(tone, shade){ return 'sky-fx tone-' + tone + (shade ? ' nst
 function skyStepFamily(t){ return (t === 'dawn' || t === 'day' || t === 'dusk') ? 'day' : t === 'night' ? 'night' : null; }
 // Ease the layer to `cls` over SKY_STEP_MS, `elapsed` ms of it already gone (a rebuilt layer picking up a step mid-way).
 function skyStepApply(sky, cls, elapsed){
-  const d = SKY_STEP_MS + 'ms cubic-bezier(.45,.05,.55,.95)';
+  const d = SKY_STEP_MS + 'ms steps(24)'; // 2026-12-05 (PERF1205c): a smooth 10 s ease of background-color / box-shadow repainted the board every frame on Chromium without composited colour animations (CI's 141, older phones); 24 steps = a new tint every 0.42 s, one repaint each, the same end colour
   sky.style.transition = `background-color ${d}, box-shadow ${d}`; sky.style.transitionDelay = elapsed > 0 ? `-${Math.round(elapsed)}ms` : '0ms';
   sky.className = cls;
   setTimeout(()=>{ if(sky.className === cls){ sky.style.transition = ''; sky.style.transitionDelay = ''; } if(skyStepEase && skyStepEase.to === cls && performance.now() - skyStepEase.t0 >= SKY_STEP_MS) skyStepEase = null; }, Math.max(0, SKY_STEP_MS - (elapsed||0)) + 120);

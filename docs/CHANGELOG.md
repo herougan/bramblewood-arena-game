@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package PERF1205c (third perf pass: what repaints on older Chromium; where the map / Home cost sits)
+- Player-visible: the 10 s day / night tint change in a fight now moves in 24 small steps (same end colours) instead of a smooth ease that repainted the whole board every frame on browsers that do not composite colour animations (480 paints in 4 s -> under 60 there); the Home pill's shimmer text steps 15 times a cycle instead of 30 (same colours and speed; 8 -> 4 repaints a second). Nothing else looks different.
+- Measured, not changed: boot is parse / compile (the 19 MB page, about 1.3 s of native "program" time at 1x; the JS itself about 0.4 s); the map screens' cost is mostly the two 30 fps canvases (ambience and atmosphere), not the CSS animation families (see docs/perf-2026-12-05.md).
+- Test: `tests/perf1205c-2026-12-05.js`.
 ## 2026-12-05 Package TESTFIX30 (perf1205, perf1205b, fx14: CI-only failures after PERF1205b)
 - Player-visible: Map 0's mist tint now changes in small steps every 0.5 s (same colours, same 90 s loop) instead of a smooth background-color slide that repainted the whole board every frame on browsers that do not composite it (CI's Chromium 141: 37 paints in 2 s). Map critters no longer leap a whole leg after a long frame: the next leg waits for the last one's tween, not a wall-clock sleep (`moverLoop`).
 - Tests: perf1205 counts main-thread paints on every Chromium (composited background-color animation off) and pins night (`?tod=night`); perf1205b samples the movers under simulated slow-box stalls; fx14 times the bolt's leave against its hit, not the wall clock. Triage: `docs/test-triage-2026-12-03.md` TESTFIX30.

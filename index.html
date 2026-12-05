@@ -2996,7 +2996,7 @@
   .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
   @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
   .tfx-gradient{background:linear-gradient(90deg, var(--tfx-g1, var(--accent)), var(--tfx-g2, var(--attack)), var(--tfx-g3, var(--health)), var(--tfx-g1, var(--accent))) 0 50% / 200% 100% repeat-x;
-    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s steps(30) infinite;} /* 2026-12-05 (PERF1205b): a sliding background repaints the text every frame (2 paints a frame on Home); 30 steps a cycle = 8 repaints a second, the same drift */
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s steps(15) infinite;} /* 2026-12-05 (PERF1205c): 30 -> 15 steps (4 repaints a second, the Home pill's text is small and the drift is still smooth enough to read as a shimmer) */ /* 2026-12-05 (PERF1205b): a sliding background repaints the text every frame (2 paints a frame on Home); 30 steps a cycle = 8 repaints a second, the same drift */
   @keyframes tfxGradient{to{background-position:200% 50%;}}
   .home-play .home-sub .tfx-gradient{--tfx-g1:var(--accent-ink); --tfx-g2:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-g3:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
   .po2-rar .tfx-gradient{--tfx-g1:#fff; --tfx-g2:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-g3:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
@@ -62991,7 +62991,7 @@ function cheat2Boot(){
 //   a different build id      → this copy is out of date: offer Update (reload);
 //   same build, other hash    → the server's card data for this build doesn't match: report corruption;
 //   card data in this page ≠ the hash it was built with → this copy's data is corrupted: offer Reload.
-const BUILD_ID = '57202fc10f8e', BUILD_CARD_HASH = 'cb644ca50bbbb4572ffb1ba80f694d27a87bf687c33c84b2c636436ead783c83';
+const BUILD_ID = '5285786059db', BUILD_CARD_HASH = 'cb644ca50bbbb4572ffb1ba80f694d27a87bf687c33c84b2c636436ead783c83';
 try{ cheat2Boot(); }catch(e){} // CHEAT2 (2026-11-16): the seal check before the game's first save, and the clock
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3; // 2026-11-16 (coordinator): an open, visible tab re-checks every 5 minutes (it used to wait an hour, so a deploy went unnoticed until a manual refresh) // 2026-11-18 (package POLL1, owner OWN-1117-3): 20 minutes (was 5); a tab coming back to the screen or the window gaining focus checks as soon as that has passed
@@ -108072,7 +108072,7 @@ function skyClassFor(tone, shade){ return 'sky-fx tone-' + tone + (shade ? ' nst
 function skyStepFamily(t){ return (t === 'dawn' || t === 'day' || t === 'dusk') ? 'day' : t === 'night' ? 'night' : null; }
 // Ease the layer to `cls` over SKY_STEP_MS, `elapsed` ms of it already gone (a rebuilt layer picking up a step mid-way).
 function skyStepApply(sky, cls, elapsed){
-  const d = SKY_STEP_MS + 'ms cubic-bezier(.45,.05,.55,.95)';
+  const d = SKY_STEP_MS + 'ms steps(24)'; // 2026-12-05 (PERF1205c): a smooth 10 s ease of background-color / box-shadow repainted the board every frame on Chromium without composited colour animations (CI's 141, older phones); 24 steps = a new tint every 0.42 s, one repaint each, the same end colour
   sky.style.transition = `background-color ${d}, box-shadow ${d}`; sky.style.transitionDelay = elapsed > 0 ? `-${Math.round(elapsed)}ms` : '0ms';
   sky.className = cls;
   setTimeout(()=>{ if(sky.className === cls){ sky.style.transition = ''; sky.style.transitionDelay = ''; } if(skyStepEase && skyStepEase.to === cls && performance.now() - skyStepEase.t0 >= SKY_STEP_MS) skyStepEase = null; }, Math.max(0, SKY_STEP_MS - (elapsed||0)) + 120);

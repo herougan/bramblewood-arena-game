@@ -2996,7 +2996,7 @@
   .tfx-flicker{animation:tfxFlicker 2.8s steps(1, end) infinite;}
   @keyframes tfxFlicker{0%, 100%{opacity:1;} 7%{opacity:.55;} 9%{opacity:1;} 41%{opacity:.8;} 43%{opacity:1;} 68%{opacity:.45;} 70%{opacity:.9;} 72%{opacity:1;}}
   .tfx-gradient{background:linear-gradient(90deg, var(--tfx-g1, var(--accent)), var(--tfx-g2, var(--attack)), var(--tfx-g3, var(--health)), var(--tfx-g1, var(--accent))) 0 50% / 200% 100% repeat-x;
-    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s steps(30) infinite;} /* 2026-12-05 (PERF1205b): a sliding background repaints the text every frame (2 paints a frame on Home); 30 steps a cycle = 8 repaints a second, the same drift */
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; animation:tfxGradient 3.6s steps(15) infinite;} /* 2026-12-05 (PERF1205c): 30 -> 15 steps (4 repaints a second, the Home pill's text is small and the drift is still smooth enough to read as a shimmer) */ /* 2026-12-05 (PERF1205b): a sliding background repaints the text every frame (2 paints a frame on Home); 30 steps a cycle = 8 repaints a second, the same drift */
   @keyframes tfxGradient{to{background-position:200% 50%;}}
   .home-play .home-sub .tfx-gradient{--tfx-g1:var(--accent-ink); --tfx-g2:color-mix(in srgb, var(--accent-ink) 55%, var(--health)); --tfx-g3:color-mix(in srgb, var(--accent-ink) 55%, var(--attack));}
   .po2-rar .tfx-gradient{--tfx-g1:#fff; --tfx-g2:color-mix(in srgb, #fff 45%, var(--rarity-a)); --tfx-g3:color-mix(in srgb, #fff 45%, var(--rarity-b));} /* the pill's own white (.po2-rar), in both themes */
