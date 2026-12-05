@@ -1,8 +1,82 @@
-/* balance_edit_tab.css — the 🎚️ Budget & stats tab (2026-10-19, package HB). Builds on the Skill costs tab's classes (sc-*, hub_app.css)
-   and the hub's tokens; tables scroll inside .bal-wrap, never the page. */
+/* balance_edit_tab.css — the hub's editors: the 🧮 Cost editor (skill_costs_tab.js), 📐 Budget constants, 👹 Special monsters and a card's ✏️ Edit mode
+   (balance_edit_tab.js). 2026-10-19 (package HB) for the Budget & stats tab; 2026-12-06 (package HUB5Xb): the editors came back inside the six tabs, so the
+   cost editor's sc-* rules and the tables' bal-t rules that HUB5X took out of hub_app.css live here now. Tables scroll inside .bal-wrap, never the page. */
+/* ---------- the cost editor and the shared sc-* parts (from hub_app.css before HUB5X) ---------- */
+.sc-json{display:block; width:100%; height:160px; margin-top:8px; font:12px ui-monospace,Menlo,monospace; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px;}
+.sc-grid{display:grid; grid-template-columns:minmax(300px,420px) minmax(0,1fr); gap:16px; align-items:start; margin-top:14px;}
+@media (max-width:1100px){ .sc-grid{grid-template-columns:minmax(0,1fr);} }
+.sc-ed{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px; min-width:0;}
+@media (min-width:1101px){ .sc-ed{position:sticky; top:12px; max-height:calc(100vh - 120px); display:flex; flex-direction:column;} .sc-rows{overflow:auto; min-height:0;} }
+@media (max-width:1100px){ .sc-rows{max-height:60vh; overflow:auto;} }
+.sc-kinds{display:flex; flex-wrap:wrap;} .sc-kinds button{flex:1 1 auto;}
+/* Combos view (2026-10-19, package DC) */
+.sc-cbh{font-size:.95rem; margin:12px 6px 4px;} .sc-cbh small{font-weight:400; color:var(--ink-muted);} .sc-cbf{margin:4px 6px; line-height:2;} .sc-cb .sc-ms{flex-basis:96px;}
+.sc-hint{color:var(--ink-muted); font-size:13px; margin:6px 2px;}
+.sc-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0;}
+.sc-bar input[type=search]{flex:1 1 180px; min-width:0; font:15px Nunito,system-ui,sans-serif; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--ink);}
+.sc-bar select{flex:1 1 150px; min-width:0; max-width:100%; font:600 14px Nunito,system-ui,sans-serif; padding:6px 8px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink);}
+.sc-row{display:flex; gap:8px; align-items:center; padding:6px; border-top:1px solid var(--line); border-radius:8px;}
+.sc-row.is-ed{background:var(--sc-ed-bg); box-shadow:inset 3px 0 0 var(--sc-ed);}
+.sc-lb{flex:1; min-width:0;} .sc-lb b{display:block; font-size:14.5px; line-height:1.25;}
+.sc-lb small{display:block; color:var(--ink-muted); font-size:12px; line-height:1.35; overflow-wrap:anywhere;}
+.sc-lb code{font:600 11.5px ui-monospace,Menlo,monospace;}
+.sc-in{flex:0 0 auto; display:grid; grid-template-columns:76px 28px; gap:0 4px; align-items:center;}
+.sc-in input{grid-column:1; width:76px; font:700 15px Nunito,system-ui,sans-serif; padding:5px 6px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums;}
+.sc-in input:focus-visible, .sc-rst:focus-visible, .sc-t tr[data-id]:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+.sc-seed{grid-column:1; grid-row:2; font-size:11px; color:var(--ink-muted); text-align:center;}
+.sc-rst{grid-column:2; grid-row:1; width:28px; height:28px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; font-size:14px; line-height:1;}
+.sc-rst[hidden]{display:block; visibility:hidden;}
+/* 2026-10-19 (package SW): the measured value next to each entry, and Apply */
+.sc-ms{flex:0 0 64px; display:flex; flex-direction:column; align-items:center; gap:3px;}
+.sc-mv{display:flex; flex-direction:column; align-items:center; line-height:1.15;} .sc-mv small{font-size:10.5px; color:var(--ink-muted);}
+.sc-mv b{font:800 14px Nunito,system-ui,sans-serif; font-variant-numeric:tabular-nums;}
+.sc-ms.c-high .sc-mv b{color:var(--sc-ok);} .sc-ms.c-low .sc-mv b{color:var(--ink-muted); font-style:italic;} .sc-ms.is-none .sc-mv b{color:var(--ink-muted);}
+.sc-apply{font:700 12px Nunito,system-ui,sans-serif; padding:2px 9px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer;}
+.sc-apply:disabled{opacity:.45; cursor:default;} .sc-apply:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+.sc-cards{min-width:0;}
+.sc-sum{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-bottom:6px;}
+.sc-tile{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px 12px; display:flex; flex-direction:column; min-width:0;}
+.sc-tile b{font:800 24px 'Baloo 2',system-ui,sans-serif; line-height:1.1; font-variant-numeric:tabular-nums;}
+.sc-tile span{font-size:13px; color:var(--ink-muted);}
+.sc-tile.v-over{background:var(--sc-over-bg);} .sc-tile.v-over b{color:var(--sc-over);}
+.sc-tile.v-under{background:var(--sc-under-bg);} .sc-tile.v-under b{color:var(--sc-under);}
+.sc-t td.num{font-variant-numeric:tabular-nums; text-align:right;}
+.sc-t td:first-child{white-space:normal; min-width:150px;} .sc-t td:first-child small{display:block; white-space:nowrap;}
+.sc-t td:nth-child(3){white-space:normal; min-width:110px;}
+.sc-t td small{color:var(--ink-muted);}
+.sc-t td.bad{color:var(--sc-over); font-weight:800;}
+.sc-t td s{color:var(--ink-muted);}
+.sc-t tr[data-id]{cursor:pointer;}
+.sc-t tr[data-id]:hover td{background:var(--surface-2);}
+.sc-t tr.v-over td:first-child{box-shadow:inset 4px 0 0 var(--sc-over);} .sc-t tr.v-under td:first-child{box-shadow:inset 4px 0 0 var(--sc-under);}
+.sc-t tr.v-over .sc-v{color:var(--sc-over); font-weight:800;} .sc-t tr.v-under .sc-v{color:var(--sc-under); font-weight:700;} .sc-t tr.v-ok .sc-v{color:var(--sc-ok);}
+.sc-t tr.sc-detail td{white-space:normal; background:var(--surface-2); font-size:13px;}
+.sc-foot{color:var(--ink-muted); font-size:13px;}
+@media (max-width:600px){ .sc-t{font-size:12.5px;} .sc-t td, .sc-t th{padding:5px 6px;} .sc-t td:nth-child(3), .sc-t th:nth-child(3){display:none;} }
+.bal-wrap{overflow-x:auto; margin-top:12px; border-radius:12px; border:1px solid var(--line);}
+.bal-t{width:100%; border-collapse:collapse; font-size:13.5px;}
+.bal-t th{position:sticky; top:0; text-align:left; padding:8px 10px; background:var(--surface-2); color:var(--ink); font-weight:800; border-bottom:2px solid var(--line); cursor:pointer; white-space:nowrap; user-select:none;}
+.bal-t th[aria-sort]::after{content:' ▾'; opacity:.6;} .bal-t th[aria-sort=ascending]::after{content:' ▴';}
+.bal-t td{padding:6px 10px; border-top:1px solid var(--line); white-space:nowrap;}
+.bal-t td.num{text-align:right; font-variant-numeric:tabular-nums;}
+.sc-formula{color:var(--ink-muted); font-size:13px; margin:4px 0 8px;}
+
+/* ---------- 2026-12-06 (HUB5Xb): the Skills and costs view bar, the budget-use table, a card's Edit mode ---------- */
+.sks.sks-v{padding-bottom:0;} .sks-v .subtabs{margin:0;}
+.hb-ut td:first-child{white-space:normal; min-width:150px;} .hb-ut tr.v-ok .sc-v{color:var(--sc-ok);} .hb-ut tr.v-over .sc-v{color:var(--sc-over); font-weight:800;} .hb-ut tr.v-under .sc-v{color:var(--sc-under);}
+.cdd-edb{margin:6px 0 0;} .cdd-edb .btn[aria-pressed=true]{background:var(--sc-ed-bg); border-color:var(--sc-ed);}
+.ce-box{border:1px solid var(--sc-ed); border-radius:12px; padding:10px; margin:10px 0; background:var(--surface);}
+.ce-box .sc-status{font-size:13px; padding:6px 10px;}
+.ce-stats{display:flex; flex-wrap:wrap; gap:8px 14px; margin:10px 0 4px;}
+.ce-in{display:flex; flex-direction:column; gap:2px; font-size:13px; font-weight:700;} .ce-in small{font-weight:600; color:var(--ink-muted); font-size:11.5px;}
+.ce-in .hb-num{width:72px; font-size:16px;}
+.ce-sum{font-size:13.5px; margin:6px 0;} .ce-st-over{color:var(--sc-over);} .ce-st-in{color:var(--sc-ok);} .ce-st-under{color:var(--sc-under);} .ce-sum small{color:var(--ink-muted);}
+.ce-t td, .ce-t th{white-space:nowrap;} .ce-t th{font-size:12px;} .ce-t td.ce-ch{color:var(--sc-ed); font-weight:800;}
+.ce-t .hb-num{width:52px; padding:2px 4px; font-size:13px; font-weight:600;} .ce-t .hb-num.is-step{font-weight:800;} .ce-t .hb-num.is-car{border-style:dashed; border-color:var(--sc-ed);}
+.ce-cn{overflow-wrap:anywhere;} .ce-act{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+@media (max-width:640px){ .ce-in .hb-num{width:64px;} .ce-t .hb-num{width:46px;} }
+/* ---------- the budget constants and the special monsters (the Budget & stats tab's own rules) ---------- */
 .hb .hb-xlink, .hb-xlink{font-size:14px; margin:4px 0 12px; color:var(--ink-muted);} .hb-xlink a{color:var(--link); font-weight:700;}
-.hb-views{display:flex; flex-wrap:wrap; margin:12px 0 4px; max-width:100%;} .hb-views button{flex:1 1 auto;}
-.hb-views button b{font-weight:700; font-size:11.5px; opacity:.8;}
 .hb-grid{grid-template-columns:minmax(300px,460px) minmax(0,1fr);}
 @media (max-width:1100px){ .hb-grid{grid-template-columns:minmax(0,1fr);} }
 .hb-rows{max-height:none;}
@@ -30,26 +104,18 @@
 .hb-num{width:56px; font:700 14px Nunito,system-ui,sans-serif; padding:4px 5px; border-radius:7px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums;}
 .hb-num.is-ch{border-color:var(--sc-ed); background:var(--sc-ed-bg); box-shadow:inset 0 0 0 1px var(--sc-ed);}
 .hb-num:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
-.hb-ct td.hb-name, .hb-mt td.hb-name{cursor:pointer; white-space:normal; min-width:150px;}
-.hb-ct td.hb-name b, .hb-mt td.hb-name b{display:block; line-height:1.25;}
-.hb-ct td.hb-name small, .hb-mt td.hb-name small{display:block; white-space:normal; color:var(--ink-muted); overflow-wrap:anywhere;}
-.hb-ct td.hb-name:focus-visible, .hb-mt td.hb-name:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;}
-.hb-ct tr.is-ed td:first-child, .hb-mt tr.is-ed td:first-child{background:var(--sc-ed-bg);}
-.hb-ct td.hb-sk{white-space:normal; min-width:150px; max-width:260px;} .hb-ct td.hb-sk .chip{font-size:11.5px; margin:1px 3px 1px 0;}
+.hb-mt td.hb-name{cursor:pointer; white-space:normal; min-width:150px;}
 .hb-mt td.hb-sk{white-space:normal; min-width:140px; max-width:240px;}
 .hb-mt td:nth-child(2), .hb-mt td:nth-child(14), .hb-mt td:nth-child(17){white-space:normal; min-width:120px; max-width:240px;}
-.hb-ct td:nth-child(3), .hb-ct th:nth-child(3){display:table-cell;}
 .hb .sc-t td:nth-child(3), .hb .sc-t th:nth-child(3){display:table-cell;}
-.hb-ct tr.v-ok td:first-child{box-shadow:inset 4px 0 0 var(--sc-ok);}
 .hb-mt tr.v-ok td:first-child{box-shadow:inset 4px 0 0 var(--sc-ok);} .hb-mt tr.v-over td:first-child{box-shadow:inset 4px 0 0 var(--sc-over);}
 .hb-mt tr.v-over .sc-v{color:var(--sc-over); font-weight:800;} .hb-mt tr.v-ok .sc-v{color:var(--sc-ok);}
-.hb-ct .sc-v small, .hb-mt .sc-v small{font-weight:600;}
 .hb-det{display:flex; flex-direction:column; gap:6px; max-width:900px; white-space:normal;}
 .hb-note{display:flex; flex-direction:column; gap:3px; font-size:13px; font-weight:700;}
 .hb-note textarea{font:14px Nunito,system-ui,sans-serif; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); width:100%; max-width:560px; resize:vertical;}
 .hb-det .hb-rst{align-self:flex-start;}
 .hb-mt td code, .hb-det code{font:600 11px ui-monospace,Menlo,monospace; overflow-wrap:anywhere;}
-@media (max-width:600px){ .hb-views button{font-size:12.5px; padding:6px 8px;} .hb-num{width:48px;} .hb .sc-in{grid-template-columns:70px 0;} .hb .sc-in input{width:70px;} }
+@media (max-width:600px){ .hb-num{width:48px;} .hb .sc-in{grid-template-columns:70px 0;} .hb .sc-in input{width:70px;} }
 .hb .hb-ed{position:static; max-height:none; display:block;} .hb .hb-ed .sc-rows{overflow:visible; max-height:none;}
 .hb-rar .chip b{display:inline; font-size:inherit;}
 .hb-mt td.hb-name{min-width:200px;} .hb-mt td:nth-child(2){min-width:170px;} .hb-mt td.hb-sk{min-width:170px;}

@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package HUB5Xb (the hub's editors back inside the six tabs; hub only)
+- The editors HUB5X dropped (owner 10-19 17:44: "... s.t. i can edit the values") are back without a new tab: 🎴 Cards: a card's detail has ✏️ Edit (Attack, Health, Wait, skill numbers per level with the next levels following, a note for its creatorNote, its budget use live); 🎴 Cards → 🧮 Skills and costs: Cost editor (measured column, Apply) and Budget constants (Reset to file, every card's budget % and flips live); 🗺️ Biomes → 👹 Special monsters. Same db collections and shapes (skillCosts, budgetEdits, cardEdits, monsterEdits); cardEdits may also carry wait and skills, which `tools/hub/apply_balance_edits.js` now writes (and a note-only edit, once). Old #budget / #costs links open the editors.
+- index.html 0.68 MB to 1.21 MB (under 1.5 MB: the cost table without its history notes, the monster rows lazy); `python3 tools/hub/build.py` checks the editors render: hub check ok. tests/hb-2026-10-19.js follows the new places (all assertions kept, plus Wait / skill-number checks).
+
 ## 2026-12-06 Package HUBTESTS (tests and hub docs follow the six-tab hub; tests and docs only)
 - Eleven tests had checks for hub tabs HUB5X moved or dropped. Moved: skill costs (now Cards, Skills and costs), the budget file read by the hub (card_data.js and the budget3 lib), the progression plan and feelings (now in Docs), and a built-page check that reads the external app script. Removed with a dated comment: the Skill costs Combos view and measured column, Units by theme, Upgrade costs, Resources, Review, and the Library wiring. Every game-data and tool check stays.
 - `.claude/skills/hub/SKILL.md` and `docs/workflows/release.md` describe the six tabs, index.html under 1.5 MB and no Claude's guide tab.

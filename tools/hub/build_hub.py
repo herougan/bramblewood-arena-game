@@ -4,14 +4,18 @@
 I expect 5-7 tabs only. / Hub page rebuild ok"; 12-05 21:17: "action items, card design, biome design are the core things i want to see ...
 then one page for art related and one for vfx related"): six tabs, no More menu.
   🎯 Actions   open decisions (the decision cards), the balancing line, the open backlog, the last 10 changelog entries (+ every action-item section, lazy)
-  🎴 Cards     one filterable list; a row opens the card: art, stats and skill text per level, budget use at L1 / L10, map and pack, art flag, card wants
-               view 2: Skills and costs (every skill, its text, cost, range, carriers, first map; triggers and actions)
+  🎴 Cards     one filterable list; a row opens the card: art, stats and skill text per level, budget use at L1 / L10, map and pack, art flag, card wants,
+               and an Edit mode (HUB5Xb: Attack, Health, Wait, skill numbers per level, a creatorNote note -> db cardEdits)
+               view 2: Skills and costs (every skill, its text, cost, range, carriers, first map; triggers and actions; HUB5Xb: the cost editor with the
+               measured column and Apply -> skillCosts, and the budget constants -> budgetEdits)
   🗺️ Biomes    Maps 0-40 and side maps: zone, light, day and night, fields, first-time skills, signature animals, road balance per map, card wants
+               view 2 (HUB5Xb): Special monsters (raid, boss and Tower monsters' Attack and Health -> monsterEdits)
   🎨 Art       Art queue (flags, redo list, prompts, open art work, map art, cards without art) · Battlefields (picks in the db, unchanged) · Visual Library
   ✨ VFX       Effects Lab · VFX Playground · Skill animations (skill_anims + the Effects 0-20 docs) · Chips & FX (marks in the db, unchanged)
   📖 Docs      the canonical docs and the newest design / balance docs, each readable here (lazy) or on GitHub
 Dropped from the hub (they stay in the repo): Home's tiles, Review, Deck optimizer, Resources, Dialogues, Claude's guide, the Library and its dated
-history, the full changelog, Balance / Budget / Upgrade costs / Units / Progression / Curves / Difficulty / Decks / Card table / Map cards tabs.
+history, the full changelog, Balance / Upgrade costs / Units / Progression / Curves / Difficulty / Decks / Card table / Map cards tabs (HUB5Xb brought back
+the Budget & stats and Skill costs editors inside Cards and Biomes, above).
 Old tab ids still open their new home (show()'s ALIAS in this file). The data: tools/hub/card_data.js (the built game) and tools/hub/hub5x_data.py."""
 import json, os, re, shutil, subprocess, sys, math, datetime, html as H
 import markdown
@@ -212,6 +216,8 @@ for c in LIVE:
     elif ar.get('status') == 'rejected': x['af'] = 2
     cards_list.append(x)
     det = {'lv': c['lv'], 'fl': c['fl'], 'ar': c['ar'], 'f': _fights.get(c['id'], [])[:30], 'nf': len(_fights.get(c['id'], []))}
+    _cn = (_canon.get(c['id']) or {}).get('creatorNote') or ''
+    if _cn: det['cn'] = ('…' if len(_cn) > 300 else '') + _cn[-300:]  # 2026-12-06 (HUB5Xb): the end of its creatorNote, shown in the Edit mode
     if c['id'] in _flag: det['flag'] = [_flag[c['id']].get('reason') or '', (_flag[c['id']].get('at') or '')[:10]]
     elif ar.get('status') == 'rejected': det['redo'] = ar.get('reason', '')
     cards_detail[c['id']] = det
@@ -220,6 +226,80 @@ CARDS_JSON = _js({'cols': cols, 'maps': _maps_list, 'skills': {k: v for k, v in 
 os.makedirs(os.path.join(OUT, 'lazy'), exist_ok=True)
 open(os.path.join(OUT, 'lazy', 'cards-detail.json'), 'w', encoding='utf-8').write(json.dumps(cards_detail, ensure_ascii=False, separators=(',', ':')))
 SKILLS_HTML, _sk_search = HX.skills(ROOT, CD); SEARCH.extend(_sk_search)
+
+# 7b) The editors (2026-12-06, package HUB5Xb; owner 10-19 17:44: "Where is our balance, monsters, and skills file -> can it be put into the artefact for my
+# assessment. Also s.t. i can edit the values"). HUB5X dropped them with their tabs; they come back inside the six tabs with the same db collections and
+# document shapes, so tools/hub/apply_skill_costs.js, tools/hub/apply_balance_edits.js and the pull guides keep working:
+#   🎴 Cards: a card's detail has an Edit mode (Attack, Health, Wait, skill numbers per level, a note for its creatorNote) -> cardEdits
+#   🎴 Cards -> Skills and costs: the cost editor with the measured column and Apply (skill_costs_tab.js) -> skillCosts; the budget constants -> budgetEdits
+#   🗺️ Biomes -> Special monsters: the raid, boss and Tower monsters' Attack and Health -> monsterEdits
+# SC_SEED is canonical/skill-costs.json without its history notes (the ...Was objects, measuredHow, appliedAt ...; notes cut to 100 characters): 421 KB -> about
+# 140 KB, and every card's S and budget read the same (checked against the full table for all 976 cards when this was written). The special monsters' rows
+# (about 95 KB) are lazy/monsters.json, fetched when an editor first opens, so index.html stays well under its 1.5 MB.
+def _slim_cost(e):
+    o = {}
+    for k, v in e.items():
+        if isinstance(v, (dict, list)): continue
+        if isinstance(v, str) and len(v) > 40:
+            if k in ('note', 'measuredWhy'): v = v[:100] + '…'
+            elif k == 'ownerSet': v = True
+            elif k != 'label': continue
+        o[k] = v
+    return o
+_sc_full = json.load(open(os.path.join(ROOT, 'canonical', 'skill-costs.json'), encoding='utf-8'))
+_sc_seed = {k: ([_slim_cost(e) for e in v] if k in ('skills', 'triggers', 'actions', 'modifiers') else v) for k, v in _sc_full.items() if k != '_about'}
+def _sc_card(d):
+    x = {'id': d['id'], 'n': d.get('name', d['id']), 'r': d.get('rarity') or None, 'c': d.get('cost') or 0, 'w': d.get('wait') or 0,
+         'a': d.get('attack') or 0, 'h': d.get('health') or 0, 'e': d.get('effects') or {}}
+    for f in ('faction', 'basic', 'tutorial', 'quest'):
+        if d.get(f): x[f] = 1
+    if (d.get('source') or {}).get('kind'): x['k'] = d['source']['kind']
+    return x
+_sc_cards = [_sc_card(d) for d in CANON if not (d.get('token') or d.get('test') or d.get('hallOfFame') or d.get('baseId') or d.get('field') or d.get('pool'))]
+_om_path = os.path.join(ROOT, 'canonical', 'card-obtain-maps.json')
+_om = json.load(open(_om_path, encoding='utf-8')).get('maps', {}) if os.path.exists(_om_path) else {}
+_cd_om = {c['id']: c.get('om') for c in CD['cards']}
+_sm_path = os.path.join(ROOT, 'canonical', 'special-monsters.json')
+_sm = json.load(open(_sm_path, encoding='utf-8')) if os.path.exists(_sm_path) else None
+def _hb_monsters():
+    """The special monsters: every row of canonical/special-monsters.json's groups (package RJ), one key each (the db doc id); as the old Budget & stats tab."""
+    if not _sm: return []
+    rows = [(k, g['title'], r) for k, g in (_sm.get('groups') or {}).items() for r in g.get('rows', [])]
+    ids = {}
+    for _, _, r in rows: ids[r['id']] = ids.get(r['id'], 0) + 1
+    raids = json.load(open(os.path.join(ROOT, 'canonical', 'raids.json'), encoding='utf-8'))
+    rb = {b['id']: b for b in json.load(open(os.path.join(ROOT, 'canonical', 'raid-bosses.json'), encoding='utf-8'))}
+    seen, mons = set(), []
+    for gk, gt, r in rows:
+        where = r.get('node') or ((r.get('partName') or '') + ' · ' + (r.get('scenario') or '')).strip(' ·') or r.get('where') or ''
+        key = r['id'] if ids[r['id']] == 1 else (r['id'] + '@' + re.sub(r'[^a-z0-9]+', '-', where.lower()).strip('-'))[:120]
+        k0, n = key, 2
+        while key in seen: key = f'{k0}-{n}'; n += 1
+        seen.add(key)
+        src = {'computed': 1}
+        if gk == 'brambles':  # a raid part's bramble: the part fight's castleHp in canonical/raids.json
+            for rd_ in raids:
+                for p in rd_.get('parts', []):
+                    if p.get('id') == r.get('part') and 'castleHp' in (p.get('fight') or {}):
+                        src = {'file': 'canonical/raids.json', 'path': f"{rd_['id']}.parts[{p['id']}].fight.castleHp", 'now': p['fight']['castleHp']}
+        elif gk == 'async' and r['id'] in rb and 'hqHp' in rb[r['id']]:
+            src = {'file': 'canonical/raid-bosses.json', 'path': f"{r['id']}.hqHp", 'now': rb[r['id']]['hqHp']}
+        sc = r.get('score') or {}; bb = r.get('brBoss') or {}
+        stats = dict(r.get('stats') or {})
+        if src.get('now') is not None: stats['health'] = src['now']  # a bramble / async boss starts from its file's value today (RJ's run may predate it)
+        mons.append({'key': key, 'g': gk, 'gt': gt, 'id': r['id'], 'name': r['name'], 'where': where, 'role': r.get('role') or r.get('kind') or '',
+                     'st': stats, 'rj': (r.get('stats') or {}).get('health'), 'sk': r.get('skills') or '', 'S': sc.get('S') or 0, 'mm': sc.get('m') or 1, 'lv': r.get('level') or 1, 'map': r.get('map') or 0,
+                     'file': {'equiv': r.get('equivText') or '', 'brP': r.get('brPlayer'), 'brB': bb.get('perCopy') if bb.get('perCopy') is not None else bb.get('inPart'), 'brNote': bb.get('note') or ''},
+                     'flag': bool(r.get('flag')), 'why': (r.get('why') or '')[:300], 'src': src})
+    return mons
+_rw = re.search(r'const RATING_WEIGHT = (\{[^}]*\});', rd('arena_app.js'))
+# HB_DATA.cards: each budget card's obtain map (the Base's Map term), from canonical/card-obtain-maps.json, else the built game's cardObtainMap
+HB_DATA = {'cards': {x['id']: (_om.get(x['id']) if _om else _cd_om.get(x['id'])) or 0 for x in _sc_cards},
+           'monstersGenerated': (_sm or {}).get('generated'), 'obtainMaps': bool(_om),
+           'ratingWeight': json.loads(re.sub(r'(\w+):', r'"\1":', _rw.group(1))) if _rw else {}, 'maps': [[m['num'], m['name']] for m in _maps_list if not m['side']]}
+open(os.path.join(OUT, 'lazy', 'monsters.json'), 'w', encoding='utf-8').write(_js(_hb_monsters()))
+EDIT_INLINE = (f'const SC_SEED = {_js(_sc_seed)};\nconst SC_CARDS = {_js(_sc_cards)};\nconst SC_OBTAIN_MAPS = {_js(_om)};\nconst HB_DATA = {_js(HB_DATA)};\n'
+               + rd('bramblewood-budget.js') + '\n' + re.sub(r'^#!.*\n', '', rd('tools', 'skill_costs.js')) + '\n' + _hubdir('skill_costs_tab.js') + '\n' + _hubdir('balance_edit_tab.js'))
 
 # 8) 🎯 Actions: decisions (as before), the balancing line, the open backlog, the last 10 changelog entries; every action-item section in a lazy file.
 RD = HX.road(ROOT)
@@ -295,6 +375,8 @@ DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hi
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
 HUB_CSS = _hubdir('hub_app.css'); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('chips_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
+HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
+SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Cost editor'), ('skv-budget', '📐 Budget constants')]))
 HUB_JS = _hubdir('hub_app.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
 FONT_LINK = '<link rel="stylesheet" href="fonts/fonts.css">' if _fonts else '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">'
@@ -304,7 +386,7 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <title>Bramblewood Master Hub</title>
 {FONT_LINK}
 <script>/* 2026-10-15: theme choice (auto/light/dark) applied before paint */ try{{ const t = localStorage.getItem('hub.theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme = t; }}catch(e){{}}</script>
-<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style></head><body>
+<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style><style>{HB_CSS}</style></head><body>
 <header><h1>🌿 <span class="h1-l">Bramblewood</span></h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, maps, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
@@ -318,8 +400,12 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <label class="cd-chk"><input type="checkbox" id="cdX"> tokens and cards not obtainable</label></div>
 <p class="cd-count" id="cdN" aria-live="polite"></p><div class="cd-list" id="cdGrid"></div></div>
 <div class="cd-sheet" id="cdSheet" hidden><div class="cd-scrim" data-close></div><div class="cd-card" role="dialog" aria-modal="true" aria-labelledby="cdTitle"><button class="cd-x" data-close aria-label="Close">✕</button><div id="cdBody"></div></div></div></section>
-<section class="panel" id="p-skills" role="tabpanel" aria-labelledby="g-cards" hidden>{lazy(SKILLS_HTML)}</section>
+<section class="panel" id="p-skills" role="tabpanel" aria-labelledby="g-cards" hidden><div class="sks sks-v"><nav class="subtabs" data-group="skv" aria-label="Skills and costs views">{SKV_BTNS}</nav></div>
+<div class="subpane" data-group="skv" id="skv-list">{lazy(SKILLS_HTML)}</div>
+<div class="subpane" data-group="skv" id="skv-costs" hidden><div class="bal sc" id="scHost" data-nofold><p class="dec-empty">Loading the cost table…</p></div></div>
+<div class="subpane" data-group="skv" id="skv-budget" hidden><div class="bal hb" id="hbHost" data-nofold><p class="dec-empty">Loading the budget…</p></div></div></section>
 <section class="panel" id="p-biomes" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(BIOMES_HTML)}</section>
+<section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-biomes" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
 <section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-art" hidden>{lazy(ART_HTML)}</section>
 <section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-art" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
 <section class="panel fr" id="p-library" role="tabpanel" aria-labelledby="g-art" hidden><iframe title="Visual Library" data-src="library.html"></iframe></section>
@@ -374,6 +460,11 @@ const DEC = {decisions_json};
 {HUB_JS}
 {BF_INLINE}
 {CH_INLINE}
+</script>
+<script>/* 2026-12-06 (HUB5Xb): the editors (seeds, budget helper, cost model, the cost editor and the budget / card / monster editor) */
+{EDIT_INLINE}
+</script>
+<script>
 hub.start();
 </script></body></html>'''
 

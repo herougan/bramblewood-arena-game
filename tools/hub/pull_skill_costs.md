@@ -1,7 +1,8 @@
 # Applying the owner's Skill costs edits (for Claude)
 
 2026-10-18 (owner, 19:54: "Your bramble master hub should let me edit N values of all skills, triggers and actions"). The hub's
-🧮 Skill costs tab saves every edited number in the hub artifact's database. The shipped seeds stay in
+cost editor (since 2026-12-06, HUB5Xb: 🎴 Cards → 🧮 Skills and costs → 🧮 Cost editor; it was the 🧮 Skill costs tab) saves every edited number
+in the hub artifact's database. The shipped seeds stay in
 `canonical/skill-costs.json`; the database only holds the entries the owner changed.
 
 **Publishing.** The hub must be published with `capabilities: {db: {}}`, or the tab is read-only (it then shows "Edits can't be
@@ -18,8 +19,8 @@ saved here" and a Copy JSON button, and the owner pastes the JSON to you instead
 
 1. Read them with the ArtifactData tool: `action: "list"` (or `"query"`), `url` = the hub artifact, `collection: "skillCosts"`.
    Save the documents as a JSON array to a scratch file, e.g. `edits.json` = `[{kind, id, value, updatedAt}, …]`.
-   (If the owner pasted Copy JSON instead, that is already the whole table: write it to `canonical/skill-costs.json`, keeping
-   the file's formatting, and go to step 3.)
+   (If the owner pasted Copy JSON instead, that is the same edit list since HUB5Xb, `[{kind, id, value}, …]`: save it as `edits.json`
+   and go on. An older paste that is a whole table must not be written over the file: the hub's copy leaves the table's notes out.)
 2. Apply them: `node tools/hub/apply_skill_costs.js edits.json`. It sets each entry's `value` in `canonical/skill-costs.json`
    (kind `skill` → `skills`, `trigger` → `triggers`, `action` → `actions`, `modifier` → `modifiers`), keeps the file's
    one-entry-per-line layout, and lists what changed and any id it doesn't know (an id the table no longer has: report it,

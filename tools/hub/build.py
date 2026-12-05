@@ -11,6 +11,8 @@ Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effe
     the artifact cap, the whole .hub reported by size; in Chromium at 1366 px and 390 px: every view of the six tabs renders text, the three framed
     pages (Effects Lab, VFX Playground, Visual Library) load with text, a card's detail opens with its level table, the search finds results, the six
     tab buttons sit on one row at 390 px, and no page error. Claude's guide (and its snapshot splice) left the hub with HUB5X.
+    2026-12-06 (HUB5Xb): + the Special monsters view renders, a card's Edit mode opens with its three stat inputs, the budget constants show their tiles and
+    the cost editor its rows and Apply buttons.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
 import functools, glob, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
 
@@ -20,7 +22,7 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'biomes', 'art', 'battlefields', 'effects', 'chips', 'docs']   # views whose panel text is counted
+TABS = ['actions', 'cards', 'skills', 'biomes', 'monsters', 'art', 'battlefields', 'effects', 'chips', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
 FRAMES = ['lab', 'playground', 'library']                                                         # views that are a framed page
 SIX = ['actions', 'cards', 'biomes', 'art', 'vfx', 'docs']
 
@@ -116,7 +118,20 @@ def check(shots=True):
                 pg.click('[data-grp="cards"]'); pg.wait_for_timeout(300); pg.click('#cdGrid .cd'); pg.wait_for_timeout(500)
                 rows = pg.evaluate("document.getElementById('cdSheet').hidden ? -1 : document.querySelectorAll('#cdBody .lv-t tbody tr').length")
                 if rows <= 0: print(f'FAIL: @{w}px a card detail did not open with its level table ({rows})'); ok = False
-                pg.keyboard.press('Escape'); pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
+                # 2026-12-06 (HUB5Xb): the editors: a card's Edit mode, the budget constants and the cost editor with its measured column and Apply
+                ed = -1
+                if pg.evaluate("(()=>{ const c = CARDS.cards.find(x=> !x.tok && hub.cardEditor && hub.cardEditor.has(x.id)); if(c) hub.openCard(c.id); return !!c; })()"):
+                    pg.click('#cdBody [data-cedit]'); pg.wait_for_timeout(300)
+                    ed = pg.evaluate("document.querySelectorAll('#cdEdit:not([hidden]) input[data-stat]').length")
+                pg.keyboard.press('Escape')
+                pg.evaluate("location.hash = 'budget'"); pg.wait_for_timeout(600)
+                tiles = pg.evaluate("document.querySelectorAll('#hbSum .sc-tile').length + '/' + document.querySelectorAll('#hbBody input[data-const]').length")
+                pg.evaluate("location.hash = 'costs'"); pg.wait_for_timeout(600)
+                cost = pg.evaluate("document.querySelectorAll('#scRows .sc-row').length + '/' + document.querySelectorAll('#scRows .sc-apply').length")
+                if w == 1366: print(f'  editors: card Edit {ed} inputs; budget tiles / constants {tiles}; cost rows / Apply buttons {cost}')
+                if ed != 3 or tiles.startswith('0') or cost.startswith('0') or cost.endswith('/0'): print(f'FAIL: @{w}px an editor did not render (card {ed}, budget {tiles}, costs {cost})'); ok = False
+                pg.evaluate("location.hash = 'cards'"); pg.wait_for_timeout(300)
+                pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
                 hits = pg.evaluate("document.querySelectorAll('#hubRes .hs-i').length")
                 pg.fill('#hubQ', 'savanna'); pg.wait_for_timeout(400)
                 types = pg.evaluate("[...document.querySelectorAll('#hubRes .hs-g')].map(g=> g.textContent.split(' ')[1]).join(',')")
