@@ -1,0 +1,89 @@
+{
+ "_about": "ROAD55 (2026-12-05, MAPORDER1-3 a \"then fit\"): cards MAPORDER3 moved to an earlier obtain map (13 -> 7) that went over a cap: tools/budget3/fit_2026_12_03.js --ids mangrove-monitor,electric-ray,horseshoe-crab --tag road55 --ratio; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "prices": [],
+ "cards": [
+  {
+   "id": "mangrove-monitor",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 97% L3 90% L10 101%!",
+   "after": "L1 97% L3 90% L10 98%",
+   "note": "over L1 97% L3 90% L10 101%! -> L1 97% L3 90% L10 98%; 3/7 -> 3/7; levelBonus 4:0/3 7:0/1 10:1/0 -> 4:0/2 7:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L10 101% of N 28.65 (cap 2 37%), S 5.97: armor 4.85, onDeath \u2192 poison 1.12",
+   "pkg": "road55"
+  },
+  {
+   "id": "electric-ray",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 96% L3 102%! L10 103%!",
+   "after": "L1 92% L3 98% L10 100%",
+   "note": "over L1 96% L3 102%! L10 103%! -> L1 92% L3 98% L10 100%; 2/8 -> 2/7 (skills and their levels kept).",
+   "why": "L3 102% of N 24.3 (cap 2 38%), S 7.82: electricity 4.68, weaken 2.64, tide 0.5",
+   "pkg": "road55"
+  },
+  {
+   "id": "horseshoe-crab",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 96% L3 102%! L10 102%!",
+   "after": "L1 91% L3 98% L10 98%",
+   "note": "over L1 96% L3 102%! L10 102%! -> L1 91% L3 98% L10 98%; 2/8 -> 2/7 (skills and their levels kept).",
+   "why": "L3 102% of N 23.06 (cap 2 38%), S 6.6: armor 3.7, regen 2.9",
+   "pkg": "road55"
+  }
+ ],
+ "flags": []
+}

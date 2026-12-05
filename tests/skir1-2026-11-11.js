@@ -85,7 +85,8 @@ for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   // 2026-12-02 (BIOAUDIT1): ROADFIX8-1 a (owner 12-01) lets the 9 too-easy fights grow toward 20 cards from their list (codes 19-7, 3-7, 6-6, 12-3, 3-6, 11-4, 6-5, 7-6, 3-3)
   // 2026-12-02 (ROAD1202): the post-release curve rounds grew 5 more too-easy decks under ROADFIX8-1 a (codes 20-2, 8-5, 6-3, 2-5, 6-1)
   // 2026-12-04 (ROAD53): its re-tune grew 6 more too-easy small decks under ROADFIX8-1 a (5-5, mg-c2, 1-A-3, 18-4, 1-A-2, 18-A-1), in place of ROAD50's levels
-  const ROADFIX8_GROW = new Set(['18-7', '15-7', '2-A-6', '0-B-3', '15-6', '13-4', '2-A-5', '5-6', '15-3', '18-A-2', '6-5', '2-A-3', '1-A-5', '2-A-1', '5-5', 'mg-c2', '1-A-3', '18-4', '1-A-2', '18-A-1']);
+  // 2026-12-05 (ROAD55): its re-tune after MAPORDER3 grew 6 more too-easy decks under ROADFIX8-1 a (keys 10-A-4, 2-A-4, 13-3, 6-7, 2-A-7, 13-6; mg-c2 again, 15 -> 17)
+  const ROADFIX8_GROW = new Set(['18-7', '15-7', '2-A-6', '0-B-3', '15-6', '13-4', '2-A-5', '5-6', '15-3', '18-A-2', '6-5', '2-A-3', '1-A-5', '2-A-1', '5-5', 'mg-c2', '1-A-3', '18-4', '1-A-2', '18-A-1', '10-A-4', '2-A-4', '13-3', '6-7', '2-A-7', '13-6']);
   // 2026-12-03 (TESTFIX23): the size is SKDESIGN1's (it kept the sizes the road tunes set; MAPORDER1 made six side maps main maps, so SIDE2-2 e's smaller
   // side decks no longer read as side); ROADFIX8-1 a and SIDE2-2 e still apply on top
   const size0 = sk ? L.size(sk.deck) : p.size;

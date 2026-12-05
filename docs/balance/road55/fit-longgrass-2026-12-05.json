@@ -1,0 +1,389 @@
+{
+ "_about": "ROAD55 (2026-12-05, MAPORDER1-3 a \"lists travel, then fit\" after MAPORDER3): BUFF1 lifts (tools/budget3/fit_2026_12_03.js --buff --tag road55, filtered to The Long Grass list, now Map 16) for the Long Grass cards under 85% of N at their new obtain map (13 by Pack range, 16 by map). Apply: node tools/budget3/apply_2026_12_03.js <this file>. Grass Viper is an owner card: flagged, not changed.",
+ "prices": [],
+ "cards": [
+  {
+   "id": "fox-warchief",
+   "pkg": "road55",
+   "map": 13,
+   "from": {
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "sweep": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "sweep": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "sweep": 4
+      }
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "sweep": 5
+      }
+     }
+    }
+   },
+   "before": "L1 86% L3 80% L10 87%",
+   "after": "L1 89% L3 92% L10 89%",
+   "note": "3/11 -> 3/12 (Level 10 4/15 -> 4/16); use L1 86% L3 80% L10 87% -> L1 89% L3 92% L10 89%."
+  },
+  {
+   "id": "warhorse-charger",
+   "pkg": "road55",
+   "map": 13,
+   "from": {
+    "effects": {
+     "pounce": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "7": {
+      "attack": 1
+     },
+     "8": {
+      "skills": {
+       "pounce": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "pounce": 2
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 86% L3 81% L10 87%",
+   "after": "L1 91% L3 91% L10 92%",
+   "note": "4/13 -> 4/13 (Level 10 5/17 -> 5/18); raised pounce 1, L8 2 -> 2, L7 3; use L1 86% L3 81% L10 87% -> L1 91% L3 91% L10 92%."
+  },
+  {
+   "id": "mallard-marauder",
+   "pkg": "road55",
+   "map": 13,
+   "from": {
+    "effects": {
+     "flying": true,
+     "pounce": 1,
+     "triggers": [
+      {
+       "on": "onKill",
+       "do": "gain",
+       "amount": 1,
+       "resource": "lumber"
+      }
+     ]
+    },
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "pounce": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "pounce": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "flying": true,
+     "pounce": 2,
+     "triggers": [
+      {
+       "on": "onKill",
+       "do": "gain",
+       "amount": 1,
+       "resource": "lumber"
+      }
+     ]
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "pounce": 4
+      }
+     }
+    }
+   },
+   "before": "L1 86% L3 80% L10 81%",
+   "after": "L1 92% L3 91% L10 93%",
+   "note": "2/7 -> 2/7 (Level 10 2/8 -> 3/8); raised pounce 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; use L1 86% L3 80% L10 81% -> L1 92% L3 91% L10 93%."
+  },
+  {
+   "id": "plains-zebra",
+   "pkg": "road55",
+   "map": 13,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 83% L3 77% L10 82%",
+   "after": "L1 90% L3 90% L10 98%",
+   "note": "2/6 -> 2/7 (Level 10 2/10 -> 3/10); use L1 83% L3 77% L10 82% -> L1 90% L3 90% L10 98%."
+  },
+  {
+   "id": "quarry-mole",
+   "pkg": "road55",
+   "map": 16,
+   "from": {
+    "health": 8,
+    "effects": {
+     "foraging": 1
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "foraging": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 9,
+    "effects": {
+     "foraging": 2
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "foraging": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 79% L3 82% L10 78%",
+   "after": "L1 91% L3 92% L10 93%",
+   "note": "3/8 -> 3/9 (Level 10 3/12 -> 4/12); raised foraging 1, L7 2 -> 2, L7 3; use L1 79% L3 82% L10 78% -> L1 91% L3 92% L10 93%."
+  },
+  {
+   "id": "border-collie",
+   "pkg": "road55",
+   "map": 16,
+   "from": {
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 14,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 85% L3 79% L10 85%",
+   "after": "L1 93% L3 87% L10 91%",
+   "note": "3/12 -> 3/14 (Level 10 4/16 -> 4/18); use L1 85% L3 79% L10 85% -> L1 93% L3 87% L10 91%."
+  },
+  {
+   "id": "pronghorn-racer",
+   "pkg": "road55",
+   "map": 13,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 83%",
+   "after": "L1 92% L3 92% L10 93%",
+   "note": "2/6 -> 2/8 (Level 10 3/8 -> 3/10); use L1 79% L3 74% L10 83% -> L1 92% L3 92% L10 93%."
+  },
+  {
+   "id": "gale-swift",
+   "pkg": "road55",
+   "map": 16,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 64% L3 59% L10 80%",
+   "after": "L1 99% L3 92% L10 93%",
+   "note": "1/4 -> 2/5 (Level 10 2/6 -> 2/8); use L1 64% L3 59% L10 80% -> L1 99% L3 92% L10 93%."
+  }
+ ],
+ "flags": [
+  {
+   "id": "grass-viper",
+   "map": 13,
+   "scope": "m0-50",
+   "weak": "L1/3/10",
+   "ranges": [],
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":2,\"health\":6}): L1 80% of N 17.13 (cap 2 25%), S 1.66: pounce 1.66"
+  }
+ ]
+}
