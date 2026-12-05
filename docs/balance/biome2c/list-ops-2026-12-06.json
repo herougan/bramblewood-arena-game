@@ -1,0 +1,485 @@
+{
+ "_about": "List edits of BIOME2-B and BIOME2-C (adds / removes on a map or side-map list, keyed by the list owner id) that the older list tests apply on top of CARDMAP1 and the dated swaps (tests/list1, tests/skir1). 2026-12-06.",
+ "ops": [
+  {
+   "map": "m2",
+   "op": "remove",
+   "id": "snapstick-turtle",
+   "by": "BIOME2-B 2026-12-05"
+  },
+  {
+   "map": "m2",
+   "op": "remove",
+   "id": "muskrat-lodgekeeper",
+   "by": "BIOME2-B 2026-12-05"
+  },
+  {
+   "map": "m5",
+   "op": "remove",
+   "id": "river-mink",
+   "by": "BIOME2-B 2026-12-05"
+  },
+  {
+   "map": "m21",
+   "op": "remove",
+   "id": "pearl-mussel-anchorer",
+   "by": "BIOME2-B 2026-12-05"
+  },
+  {
+   "map": "mk",
+   "op": "remove",
+   "id": "voltaic-eel",
+   "by": "BIOME2-B 2026-12-05"
+  },
+  {
+   "map": "mr",
+   "op": "remove",
+   "id": "feral-tomcat",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "ml",
+   "op": "add",
+   "id": "feral-tomcat",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mr",
+   "op": "remove",
+   "id": "anhinga-spearbird",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mw",
+   "op": "add",
+   "id": "anhinga-spearbird",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mx",
+   "op": "remove",
+   "id": "fire-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mu",
+   "op": "add",
+   "id": "fire-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mo",
+   "op": "remove",
+   "id": "proboscis-monkey",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mk",
+   "op": "add",
+   "id": "proboscis-monkey",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "remove",
+   "id": "clownfish-scout",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m7",
+   "op": "add",
+   "id": "clownfish-scout",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "remove",
+   "id": "shoal-shark",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mj",
+   "op": "add",
+   "id": "shoal-shark",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mr",
+   "op": "remove",
+   "id": "pika-hoarder",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mv",
+   "op": "add",
+   "id": "pika-hoarder",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m21",
+   "op": "remove",
+   "id": "alpine-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mv",
+   "op": "add",
+   "id": "alpine-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "my",
+   "op": "remove",
+   "id": "bramblewood-macaque",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m21",
+   "op": "remove",
+   "id": "fumarole-ibex",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mv",
+   "op": "remove",
+   "id": "red-billed-chough",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m9",
+   "op": "remove",
+   "id": "stalactite-golem",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m7",
+   "op": "remove",
+   "id": "voltaic-eel",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mr",
+   "op": "remove",
+   "id": "tasmanian-devil",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m5",
+   "op": "remove",
+   "id": "tasmanian-devil",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m5",
+   "op": "remove",
+   "id": "balloon-archer",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "md",
+   "op": "remove",
+   "id": "balloon-archer",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m21",
+   "op": "remove",
+   "id": "archerfish",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mk",
+   "op": "add",
+   "id": "archerfish",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mi",
+   "op": "remove",
+   "id": "ur-elk",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m6",
+   "op": "add",
+   "id": "ur-elk",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m11",
+   "op": "remove",
+   "id": "ossuary-lammergeier",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m10",
+   "op": "add",
+   "id": "ossuary-lammergeier",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m11",
+   "op": "remove",
+   "id": "magma-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mx",
+   "op": "remove",
+   "id": "magma-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m9",
+   "op": "add",
+   "id": "magma-salamander",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m4",
+   "op": "add",
+   "id": "blind-cave-fish",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m4",
+   "op": "add",
+   "id": "cave-cricket",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m4",
+   "op": "add",
+   "id": "cave-centipede",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m4",
+   "op": "add",
+   "id": "cave-pseudoscorpion",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "ml",
+   "op": "add",
+   "id": "field-vole",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mq",
+   "op": "add",
+   "id": "jay-pilferer",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mb",
+   "op": "add",
+   "id": "collector-urchin",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m7",
+   "op": "add",
+   "id": "royal-flush-sea-slug",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mp",
+   "op": "add",
+   "id": "water-vole",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mp",
+   "op": "add",
+   "id": "lotus-frog",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mc",
+   "op": "add",
+   "id": "grey-seal-bull",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mw",
+   "op": "add",
+   "id": "caiman-hatchling",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mk",
+   "op": "add",
+   "id": "mangrove-mudskipper",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mk",
+   "op": "add",
+   "id": "mangrove-kingfisher",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "add",
+   "id": "moray-ambusher",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "add",
+   "id": "grotto-lobster",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "add",
+   "id": "pistol-shrimp",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "add",
+   "id": "snapgun-shrimp",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mj",
+   "op": "add",
+   "id": "reef-manta-glider",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mv",
+   "op": "add",
+   "id": "marmot-stonecutter",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m4",
+   "op": "add",
+   "id": "guano-beetle",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mbb",
+   "op": "add",
+   "id": "red-panda",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "me",
+   "op": "add",
+   "id": "fire-chaser-beetle",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "add",
+   "id": "nurse-shark",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m2",
+   "op": "add",
+   "id": "flashlight-fish",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mi",
+   "op": "add",
+   "id": "ice-crawler",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mi",
+   "op": "add",
+   "id": "ice-worm",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mbb",
+   "op": "add",
+   "id": "bamboo-rat",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mbb",
+   "op": "add",
+   "id": "golden-pheasant",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mbb",
+   "op": "add",
+   "id": "bamboo-pit-viper",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mbb",
+   "op": "add",
+   "id": "takin",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mjr",
+   "op": "add",
+   "id": "giant-otter",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mjr",
+   "op": "add",
+   "id": "river-dolphin",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mif",
+   "op": "add",
+   "id": "bearded-seal",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mif",
+   "op": "add",
+   "id": "common-eider",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mif",
+   "op": "add",
+   "id": "bowhead-whale",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mif",
+   "op": "add",
+   "id": "arctic-cod",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mr",
+   "op": "add",
+   "id": "roosevelt-elk",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "mr",
+   "op": "add",
+   "id": "banana-slug",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m21",
+   "op": "add",
+   "id": "snowcock",
+   "by": "BIOME2-C 2026-12-06"
+  },
+  {
+   "map": "m21",
+   "op": "add",
+   "id": "himalayan-jumping-spider",
+   "by": "BIOME2-C 2026-12-06"
+  }
+ ]
+}

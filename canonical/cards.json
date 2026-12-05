@@ -8412,17 +8412,14 @@
       "Insect"
     ],
     "animal": "glowworm",
-    "creatorNote": "2026-10-19 retune (v5 L/10): was 2/6 (well under: 2A+H+S 46.3% -> 66.6% of N 29.55). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 human pass I (owner's hub skill costs): 1/9 -> 1/10. 2026-11-22 (NOC7, owner 13:22): placed on Map 7 (Morel Hollow) as its second Nocturnal carrier; stats kept. 2026-11-25 (CARDVET1b, owner 00:22 vet pass): was 0/1 1/10 {\"nocturnal\":true,\"prayer\":1}; now 0/1 1/11 {\"nocturnal\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}]}. 2026-12-02 (BIOAUDIT1): takes Lantern Spark Fly's place on mn (Map 34) and its reward mn 8-A-4 (biome fit, BIOAUDIT1 owner 12-02 00:27 standing order); source was {\"kind\":\"pack\",\"tier\":2,\"map\":\"mu\"}. 2026-12-02 (BIOAUDIT1): BIOAUDIT1 skill spread (owner 12-02 00:27 standing order): +illuminate (was {\"nocturnal\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}]}): Comes in on Glimmer Depths (S20) in the Lantern Spark Fly's place; levelBonus re-fit (LVL10 generator). 2026-12-02 (REWFIX1): Ecclesia line (from Map 77, no magic on Maps 0-40): off Map 34 and its 8-A-4 reward, awaiting a source; cave-flitter takes the Map 34 slot. 2026-12-03 (FIXC1): unattainable: true (awaiting a source, LISTFIX1 rule). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/11 -> 2/8 (Level 10 1/14 -> 3/8); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 114%! L3 106%! L10 98%. 2026-12-06 (BIOME2-C): placed on Caves & Alcoves (33)",
+    "creatorNote": "2026-10-19 retune (v5 L/10): was 2/6 (well under: 2A+H+S 46.3% -> 66.6% of N 29.55). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 human pass I (owner's hub skill costs): 1/9 -> 1/10. 2026-11-22 (NOC7, owner 13:22): placed on Map 7 (Morel Hollow) as its second Nocturnal carrier; stats kept. 2026-11-25 (CARDVET1b, owner 00:22 vet pass): was 0/1 1/10 {\"nocturnal\":true,\"prayer\":1}; now 0/1 1/11 {\"nocturnal\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}]}. 2026-12-02 (BIOAUDIT1): takes Lantern Spark Fly's place on mn (Map 34) and its reward mn 8-A-4 (biome fit, BIOAUDIT1 owner 12-02 00:27 standing order); source was {\"kind\":\"pack\",\"tier\":2,\"map\":\"mu\"}. 2026-12-02 (BIOAUDIT1): BIOAUDIT1 skill spread (owner 12-02 00:27 standing order): +illuminate (was {\"nocturnal\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}]}): Comes in on Glimmer Depths (S20) in the Lantern Spark Fly's place; levelBonus re-fit (LVL10 generator). 2026-12-02 (REWFIX1): Ecclesia line (from Map 77, no magic on Maps 0-40): off Map 34 and its 8-A-4 reward, awaiting a source; cave-flitter takes the Map 34 slot. 2026-12-03 (FIXC1): unattainable: true (awaiting a source, LISTFIX1 rule). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/11 -> 2/8 (Level 10 1/14 -> 3/8); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 114%! L3 106%! L10 98%. 2026-12-06 (BIOME2-C): stays unplaced: the Grace mechanic makes it an archetype card, kept off Maps 20+ lists (tests/content10).",
     "levelBonus": {
       "10": {
         "attack": 1
       }
     },
-    "source": {
-      "kind": "pack",
-      "tier": 5,
-      "map": "m4"
-    }
+    "unattainable": true,
+    "awaitingSource": true
   },
   {
     "id": "deep-cave-troll",
@@ -46599,7 +46596,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 9,
     "rarity": "common",
     "archetypes": [
       "Mountain"
@@ -46620,7 +46617,7 @@
       "tier": 4,
       "map": "mv"
     },
-    "creatorNote": "2026-10-24 (package EN8) placed in Pack 2, m10: Eyrie Heights (Map 11), alpine: Stonecutter 1 among the scree. Fit (EN8): the formula line on its 1:8 shape, 1/12 -> 1/12 (97% of N 16.24, S 1.8). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/12 -> 2/8 (Level 10 1/16 -> 3/10); use L1 91% L3 85% L10 95%. 2026-12-06 (BIOME2-C): placed on Edelweiss Meadow (26) 2026-12-06 (BIOME2-C): Masonry (a Stone skill, none before 29) -> Foraging 1 -> 2: marmots fatten on meadow plants.",
+    "creatorNote": "2026-10-24 (package EN8) placed in Pack 2, m10: Eyrie Heights (Map 11), alpine: Stonecutter 1 among the scree. Fit (EN8): the formula line on its 1:8 shape, 1/12 -> 1/12 (97% of N 16.24, S 1.8). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/12 -> 2/8 (Level 10 1/16 -> 3/10); use L1 91% L3 85% L10 95%. 2026-12-06 (BIOME2-C): placed on Edelweiss Meadow (26) 2026-12-06 (BIOME2-C): Masonry (a Stone skill, none before 29) -> Foraging 1 -> 2: marmots fatten on meadow plants. 2026-12-06 (BIOME2-C): 2/8 -> 2/9 (the Chipmunk Hoarder has the same line): Level 1 77%, Level 10 3/11 81% at the Pack 4 start.",
     "levelBonus": {
       "4": {
         "attack": 1
@@ -56146,7 +56143,7 @@
     "species": [
       "Fish"
     ],
-    "animal": "nurse shark",
+    "animal": "shark",
     "archetypes": [
       "Fish",
       "Ocean"
@@ -56201,7 +56198,7 @@
     "species": [
       "Fish"
     ],
-    "animal": "flashlight fish",
+    "animal": "fish",
     "archetypes": [
       "Fish",
       "Ocean"
@@ -56258,7 +56255,7 @@
     "species": [
       "Insect"
     ],
-    "animal": "ice crawler",
+    "animal": "cricket",
     "archetypes": [
       "Insect",
       "Frost"
@@ -56312,7 +56309,7 @@
     "species": [
       "Annelid"
     ],
-    "animal": "ice worm",
+    "animal": "worm",
     "archetypes": [
       "Worm",
       "Frost"
@@ -56368,7 +56365,7 @@
     "species": [
       "Rodent"
     ],
-    "animal": "bamboo rat",
+    "animal": "rat",
     "archetypes": [
       "Rodent",
       "Forest"
@@ -56427,7 +56424,7 @@
     "species": [
       "Bird"
     ],
-    "animal": "golden pheasant",
+    "animal": "bird",
     "archetypes": [
       "Bird",
       "Forest"
@@ -56487,7 +56484,7 @@
     "species": [
       "Reptile"
     ],
-    "animal": "bamboo pit viper",
+    "animal": "viper",
     "archetypes": [
       "Snake",
       "Forest"
@@ -56548,7 +56545,7 @@
     "species": [
       "Bovine"
     ],
-    "animal": "takin",
+    "animal": "goat",
     "archetypes": [
       "Ox",
       "Mountain"
@@ -56608,7 +56605,7 @@
     "species": [
       "Mustelid"
     ],
-    "animal": "giant otter",
+    "animal": "otter",
     "archetypes": [
       "Otter",
       "River"
@@ -56667,7 +56664,7 @@
     "species": [
       "Cetacean"
     ],
-    "animal": "river dolphin",
+    "animal": "dolphin",
     "archetypes": [
       "Cetacean",
       "River"
@@ -56726,7 +56723,7 @@
     "species": [
       "Pinniped"
     ],
-    "animal": "bearded seal",
+    "animal": "seal",
     "archetypes": [
       "Mammal",
       "Tundra"
@@ -56784,7 +56781,7 @@
     "species": [
       "Bird"
     ],
-    "animal": "common eider",
+    "animal": "duck",
     "archetypes": [
       "Bird",
       "Duck"
@@ -56854,7 +56851,7 @@
     "species": [
       "Cetacean"
     ],
-    "animal": "bowhead whale",
+    "animal": "whale",
     "archetypes": [
       "Cetacean",
       "Ocean"
@@ -56916,7 +56913,7 @@
     "species": [
       "Fish"
     ],
-    "animal": "arctic cod",
+    "animal": "fish",
     "archetypes": [
       "Fish",
       "Frost"
@@ -56965,7 +56962,7 @@
     "species": [
       "Crustacean"
     ],
-    "animal": "entoniscid isopod",
+    "animal": "shrimp",
     "archetypes": [
       "Crustacean",
       "Coastal"
@@ -57008,7 +57005,7 @@
     },
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a parasitic isopod that lives inside the body of crabs and drinks their blood: Parasite (it rides its host), Sap learnt early (the blood it takes heals it). Sized for Map 13 (Portunion / Entoniscidae)."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a parasitic isopod that lives inside the body of crabs and drinks their blood: Parasite (it rides its host), Sap learnt early (the blood it takes heals it). Sized for Map 13 (Portunion / Entoniscidae). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%."
   },
   {
     "id": "salp",
@@ -57059,7 +57056,7 @@
     },
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a barrel-shaped pelagic tunicate that buds long chains of clones: Swarm (the chain), Evasive learnt early (it is almost invisible in open water), Tide. Sized for Map 15 (Salpa / Thalia)."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a barrel-shaped pelagic tunicate that buds long chains of clones: Swarm (the chain), Evasive learnt early (it is almost invisible in open water), Tide. Sized for Map 15 (Salpa / Thalia). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%."
   },
   {
     "id": "myxozoan",
@@ -57073,7 +57070,7 @@
     "species": [
       "Cnidaria"
     ],
-    "animal": "myxozoan",
+    "animal": "fish",
     "archetypes": [
       "Fish",
       "River"
@@ -57107,7 +57104,7 @@
     },
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a microscopic cnidarian that parasitises fish (whirling disease): Parasite and Swarm (its spores come in millions); it grows by stats only. Sized for Map 7 (Myxobolus cerebralis)."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a microscopic cnidarian that parasitises fish (whirling disease): Parasite and Swarm (its spores come in millions); it grows by stats only. Sized for Map 7 (Myxobolus cerebralis). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%."
   },
   {
     "id": "polypodium-hydriforme",
@@ -57121,7 +57118,7 @@
     "species": [
       "Cnidaria"
     ],
-    "animal": "polypodium hydriforme",
+    "animal": "fish",
     "archetypes": [
       "Fish",
       "River"
@@ -57165,7 +57162,7 @@
     },
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a cnidarian that lives inside sturgeon eggs, then turns itself inside out and swims free: Parasite, Tide (the free-living stage), Regenerate learnt early. Sized for Map 10 (Polypodium hydriforme)."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a cnidarian that lives inside sturgeon eggs, then turns itself inside out and swims free: Parasite, Tide (the free-living stage), Regenerate learnt early. Sized for Map 10 (Polypodium hydriforme). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%."
   },
   {
     "id": "purple-sea-urchin",
@@ -57208,19 +57205,18 @@
       "5": {
         "health": 1
       },
-      "7": {
-        "health": 1,
+      "8": {
+        "health": 1
+      },
+      "9": {
         "skills": {
           "thorns": 2
         }
-      },
-      "9": {
-        "health": 1
       }
     },
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; an echinoid, the regular purple sea urchin that grazes kelp: Thorns (the spines), Foraging learnt early (the grazing), Tide. Sized for Map 3 (Strongylocentrotus purpuratus)."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; an echinoid, the regular purple sea urchin that grazes kelp: Thorns (the spines), Foraging learnt early (the grazing), Tide. Sized for Map 3 (Strongylocentrotus purpuratus). 2026-12-06 (BIOME2-C): re-sized for Map 0 (Pack 1 start): Level 1 2/5 88%, Level 10 2/8 95%."
   },
   {
     "id": "dendrogaster",
@@ -57234,7 +57230,7 @@
     "species": [
       "Crustacean"
     ],
-    "animal": "dendrogaster",
+    "animal": "snail",
     "archetypes": [
       "Crustacean",
       "Coastal"
@@ -57271,7 +57267,7 @@
     },
     "awaitingSource": true,
     "unattainable": true,
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a parasitic barnacle that lives inside starfish and eats their gonads: Parasite, Poison (the slow wasting of the host). Sized for Map 13 (Dendrogaster)."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a parasitic barnacle that lives inside starfish and eats their gonads: Parasite, Poison (the slow wasting of the host). Sized for Map 13 (Dendrogaster). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%."
   },
   {
     "id": "roosevelt-elk",
@@ -57280,12 +57276,12 @@
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 12,
+    "health": 11,
     "rarity": "uncommon",
     "species": [
       "Cervid"
     ],
-    "animal": "roosevelt elk",
+    "animal": "elk",
     "archetypes": [
       "Deer",
       "Forest"
@@ -57326,7 +57322,7 @@
       "tier": 2,
       "map": "mr"
     },
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3b, an optional card of the design, needed to keep mr's fights legal after the moves): *Cervus canadensis roosevelti*."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3b, an optional card of the design, needed to keep mr's fights legal after the moves): *Cervus canadensis roosevelti*. 2026-12-06 (BIOME2-C): 4/12 -> 4/11 (over at the Pack 2 start, the fitter's line): Level 1 97%, Level 10 5/15 95%."
   },
   {
     "id": "banana-slug",
@@ -57340,7 +57336,7 @@
     "species": [
       "Mollusc"
     ],
-    "animal": "banana slug",
+    "animal": "snail",
     "archetypes": [
       "Forest",
       "Snail"
@@ -57399,7 +57395,7 @@
     "species": [
       "Bird"
     ],
-    "animal": "himalayan snowcock",
+    "animal": "bird",
     "archetypes": [
       "Bird",
       "Mountain"
@@ -57449,12 +57445,12 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 6,
     "rarity": "common",
     "species": [
       "Arachnid"
     ],
-    "animal": "jumping spider",
+    "animal": "spider",
     "archetypes": [
       "Arachnid",
       "Mountain"
@@ -57486,8 +57482,7 @@
         }
       },
       "10": {
-        "attack": 1,
-        "health": 1
+        "attack": 1
       }
     },
     "source": {
@@ -57495,6 +57490,6 @@
       "tier": 4,
       "map": "m21"
     },
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3b, an optional card of the design, needed to keep m21's fights legal after the moves): *Euophrys omnisuperstes*."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3b, an optional card of the design, needed to keep m21's fights legal after the moves): *Euophrys omnisuperstes*. 2026-12-06 (BIOME2-C): 3/7 -> 3/6 and no Level 10 health step (over at the Pack 4 start): Level 1 3/6, Level 10 4/9."
   }
 ]

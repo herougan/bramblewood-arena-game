@@ -65,6 +65,7 @@ const MAP_BIOME = {m1:'meadow-forest', mtut:'meadow-forest', mo:'meadow-forest',
   m10:'mountain-sky', mv:'mountain-sky', mh:'maze-briar', mr:'redwood', m5:'savanna', my:'jungle', ml:'long-grass', mt:'taiga', m6:'tundra-ice', mi:'tundra-ice',
   md:'desert-glass', mpd:'pale-desert', m3:'volcanic-ash', m9:'volcanic-ash', m11:'volcanic-ash', me:'volcanic-ash', mx:'volcanic-ash', m21:'mountain-sky',
   m22:'volcanic-ash', mlb:'caves', m23:'village-keep', m24:'village-keep',
+  mwg:'river', mbb:'jungle', mjr:'jungle', mif:'tundra-ice' /* 2026-12-06 (BIOME2-C): the three river maps and the Ice Floes (BIOME2-B) had none */,
   mjd:'reef-ocean', tw:'cliffs', muc:'caves' /* 2026-12-03 (FIXC1): the Deep Dark, the Babel Spire, the Undercroft had none */};
 // Archetypes that say where a creature lives.
 const ARCH_BIOME = {River:'river', Pond:'river', Otter:'river', Beaver:'river', Coastal:'coast', Ocean:'reef-ocean', 'Coral Reef':'reef-ocean', Cetacean:'reef-ocean',
@@ -98,7 +99,7 @@ const FAMILIES = [
 const SPECIES_FAMILY = {Insect:'insect', Arachnid:'arachnid', Myriapod:'myriapod', Crustacean:'crustacean', Mollusc:'mollusc', Cnidarian:'sea-invertebrate', Echinoderm:'sea-invertebrate',
   Annelid:'worm', Fish:'fish', Amphibian:'amphibian', Reptile:'reptile', Bird:'bird', Plant:'plant', Undead:'spirit-undead', Dragon:'dragon', Elemental:'elemental',
   // 2026-10-21 (package TT): package TX's species names (bramblewood-taxonomy.js: a Cephalopod is a Mollusc; Cnidarian is now Cnidaria)
-  Cephalopod:'mollusc', Cnidaria:'sea-invertebrate'};
+  Cephalopod:'mollusc', Cnidaria:'sea-invertebrate', Tunicate:'sea-invertebrate' /* 2026-12-06 BIOME2-C: the Salp */};
 const MAMMALS = ['Mustelid', 'Rodent', 'Canid', 'Primate', 'Bat', 'Lagomorph', 'Felid', 'Feline', 'Bovine', 'Cervid', 'Suid', 'Ursid', 'Cetacean', 'Procyonid', 'Equid', 'Xenarthran',
   'Pinniped', 'Erinaceid', 'Herpestid', 'Megafauna', 'Hyaenid', 'Mammal'];
 MAMMALS.forEach(s=> SPECIES_FAMILY[s] = 'mammal');

@@ -331,7 +331,7 @@
    "special": ["ancient-sloth-titan", "ash-moth", "vampire-roost", "fire-drake-hatchling"]
   },
   "m4": {
-   "cards": ["cave-olm", "star-nosed-mole", "cave-flitter", "ghost-crayfish", "echo-screecher", "giant-cave-huntsman", "quarry-mole", "stalactite-golem", "gallery-orb-weaver", "corpse-flower-beetle", "wolf-spider-mother", "hawthorn-shieldbug", "driftwood-crab", "glow-worm", "cinder-gecko", "blind-cave-fish", "cave-cricket", "cave-centipede", "cave-pseudoscorpion", "glowworm-cluster", "guano-beetle"],
+   "cards": ["cave-olm", "star-nosed-mole", "cave-flitter", "ghost-crayfish", "echo-screecher", "giant-cave-huntsman", "quarry-mole", "stalactite-golem", "gallery-orb-weaver", "corpse-flower-beetle", "wolf-spider-mother", "hawthorn-shieldbug", "driftwood-crab", "glow-worm", "cinder-gecko", "blind-cave-fish", "cave-cricket", "cave-centipede", "cave-pseudoscorpion", "guano-beetle"],
    "submaps": {
     "mn": ["sulfur-cinder-moth", "glimmer-spider", "spitting-spider", "static-bat", "subterraneaner", "glow-worm", "gallery-orb-weaver", "echo-screecher", "stalactite-golem", "cave-olm", "quarry-mole", "giant-cave-huntsman", "barrow-leech-bat"],
     "mjd": ["blind-cave-fish", "cave-centipede", "cave-cricket", "cave-pseudoscorpion", "mantis-shrimp", "reef-shark", "riptide-eel", "coral-current-eel", "giant-clam", "sea-turtle-elder", "dolphin-knight", "crown-of-thorns-star", "electric-ray", "horseshoe-crab", "pincushion-urchin", "old-sturgeon", "orca-vanguard"],

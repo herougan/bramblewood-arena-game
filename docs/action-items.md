@@ -34,10 +34,11 @@ Verbatim (13:37): "What I noticed in our biome selection: Looking at the art, I 
 Verbatim (19:19-19:20): "continue after release" / "you can also apply it." → answer "Both": MAPORDER1-6 applied, standing permission for Claude's own clears, folds and flags (CLAUDE.md)
 Verbatim (21:15): "add an ice submap"
 Verbatim (21:17): "your biome changes - im all for. Please give a suggestion list here. / OK propose to me how to condense the master hub by at least 5x. I mean, action items, card design, biome design are the core things i want to see. / then one page for art related and one for vfx related"
-- [ ] BIOME2 build: A texts and day/night (done 12-05, BIOME2-A), B maps 34-36, Ice Hollow 7 fights, Ice Floes (done 12-05, BIOME2-B), C cards (35 moves, 30 placed, 22 new), D art (5 new, 9 retouches), plus an ice side map
+- [ ] BIOME2 build: A texts and day/night (done 12-05, BIOME2-A), B maps 34-36, Ice Hollow 7 fights, Ice Floes (done 12-05, BIOME2-B), C cards (done 12-06, BIOME2-C: 23 moved, 19 placed, 18 new + 6 unplaced), D art (5 new, 9 retouches), plus an ice side map
 - [ ] HUB5X: condense the hub to Actions, Cards, Biomes, Art, VFX (proposal sent 12-05)
 Verbatim (12-06 02:53): "continue, / Cards: / Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster / Again, try to condense the master hub by 1) dropping things irrelevant now. 2) fusing htings into one tab. I expect 5-7 tabs only. / Hub page rebuild ok"
-- [ ] NEWCARDS2: design the 6 new cards (Entoniscid Isopod, Salp, Myxozoa, Polypodium hydriforme, Echinoid, Dendrogaster), unplaced like the 12-05 sea cards
+- [x] NEWCARDS2: the 6 new cards designed and unplaced (done 12-06, BIOME2-C; prompts in docs/design/biome2c-2026-12-06.md; art still to make)
+- [ ] BIOME2-C follow-ups (owner calls): Orca to the Ice Floes needs more Deep Dark cave cards; Glowworm Cluster (Grace) placement; Frostfen and Maps 37-40 lists for 4 + 2 waiting cards; Shell on Map 34 is a third premiere there; art prompts for Roosevelt Elk, Banana Slug, Snowcock, Himalayan Jumping Spider
 
 ## 12-02 23:08 Owner: Prepare, top-down battlefields
 Verbatim: "New skill Prepare. Can be laid somewhere between Map 18-28. The battlefields, can you generate some samples of them from a topdown view, so it looks like im placing creatures directly onto the field? Highlight the from the top view". Asked what Prepare does; owner: "-N wait to a random ally 'waiting' card".
