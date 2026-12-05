@@ -1071,12 +1071,12 @@
   },
   "mh": {
    "map": 9,
-   "name": "The Briar Maze",
+   "name": "The Briar Glade",
    "pool": [
     "graspingBriars",
     "rookRow",
     "bishopPath",
-    "mirage"
+    "undergrowth"
    ],
    "fights": {
     "12-1": {
@@ -1146,11 +1146,11 @@
     "12-5": {
      "fields": [
       "bishopPath",
-      "mirage"
+      "undergrowth"
      ],
      "rules": {
       "bishopPath": true,
-      "mirage": true,
+      "undergrowth": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1163,11 +1163,11 @@
     "12-6": {
      "fields": [
       "graspingBriars",
-      "mirage"
+      "undergrowth"
      ],
      "rules": {
       "graspingBriars": true,
-      "mirage": true,
+      "undergrowth": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1428,7 +1428,7 @@
   },
   "mk": {
    "map": 12,
-   "name": "The Kelp Mangroves",
+   "name": "Mangrove Shallows",
    "pool": [
     "tide",
     "tangledRoots",
@@ -1560,12 +1560,12 @@
   },
   "m2": {
    "map": 13,
-   "name": "Sunken Hollow",
+   "name": "The Sea Grotto",
    "pool": [
     "rapids",
     "tide",
-    "fog",
-    "thunderstorm"
+    "dark",
+    "slippery"
    ],
    "fights": {
     "4-1": {
@@ -1585,13 +1585,12 @@
     "4-2": {
      "fields": [
       "tide",
-      "fog"
+      "dark"
      ],
      "rules": {
       "tide": true,
-      "field": "fog",
+      "dark": "dark",
       "misty": false,
-      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -1602,12 +1601,12 @@
     "4-3": {
      "fields": [
       "rapids",
-      "thunderstorm"
+      "slippery"
      ],
      "rules": {
       "permaTide": true,
       "rapids": true,
-      "thunderstorm": 1,
+      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1618,14 +1617,13 @@
     "4-4": {
      "fields": [
       "rapids",
-      "fog"
+      "dark"
      ],
      "rules": {
       "permaTide": true,
       "rapids": true,
-      "field": "fog",
+      "dark": "dark",
       "misty": false,
-      "dark": false,
       "wind": false,
       "highTide": false,
       "tideSpout": false
@@ -1634,16 +1632,13 @@
     "4-5": {
      "fields": [
       "rapids",
-      "thunderstorm"
+      "slippery"
      ],
-     "tuned": [
-      "thunderstorm"
-     ],
+     "tuned": [],
      "rules": {
       "permaTide": true,
       "rapids": true,
-      "thunderstorm": 1,
-      "thunderstormCount": 2,
+      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1660,7 +1655,7 @@
     "awash",
     "tide",
     "thunderstorm",
-    "mirage"
+    "rapids"
    ],
    "fights": {
     "10-1": {
@@ -1680,15 +1675,14 @@
     },
     "10-2": {
      "fields": [
-      "mirage"
+      "rapids"
      ],
      "rules": {
-      "mirage": true,
+      "permaTide": true,
+      "rapids": true,
       "misty": false,
       "dark": false,
       "wind": false,
-      "permaTide": false,
-      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -1727,17 +1721,16 @@
     },
     "10-5": {
      "fields": [
-      "mirage",
+      "rapids",
       "thunderstorm"
      ],
      "rules": {
-      "mirage": true,
+      "permaTide": true,
+      "rapids": true,
       "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
-      "permaTide": false,
-      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -1777,16 +1770,15 @@
     "10-8": {
      "fields": [
       "awash",
-      "mirage"
+      "rapids"
      ],
      "rules": {
       "awash": true,
-      "mirage": true,
+      "permaTide": true,
+      "rapids": true,
       "misty": false,
       "dark": false,
       "wind": false,
-      "permaTide": false,
-      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -1794,8 +1786,7 @@
     "10-9": {
      "fields": [
       "awash",
-      "tide",
-      "mirage"
+      "tide"
      ],
      "tuned": [
       "awash"
@@ -1804,7 +1795,6 @@
       "awash": true,
       "awashCount": 2,
       "tide": true,
-      "mirage": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1818,7 +1808,7 @@
   },
   "mj": {
    "map": 15,
-   "name": "The Sunken Depths",
+   "name": "The Open Blue",
    "pool": [
     "crushingDepths",
     "dark",
@@ -2286,7 +2276,7 @@
   },
   "md": {
    "map": 19,
-   "name": "The Glass Dunes",
+   "name": "The Singing Dunes",
    "pool": [
     "quicksand",
     "sandstorm",
@@ -3159,7 +3149,7 @@
   },
   "mv": {
    "map": 26,
-   "name": "The Aerie Vault",
+   "name": "Edelweiss Meadow",
    "pool": [
     "thunderstorm",
     "gale",
@@ -3351,7 +3341,7 @@
   },
   "m22": {
    "map": 28,
-   "name": "The Rimefire Caldera",
+   "name": "Rimefire Springs",
    "pool": [
     "frozen",
     "lavaSpout",
@@ -3634,7 +3624,7 @@
   },
   "m9": {
    "map": 30,
-   "name": "Basalt Foundry",
+   "name": "The Basalt Steps",
    "pool": [
     "ashy",
     "lavaSpout",

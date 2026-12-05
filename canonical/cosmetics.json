@@ -531,7 +531,7 @@
       "detail": "win 25 fights with it in your deck"
      },
      "map": 26,
-     "mapName": "The Aerie Vault",
+     "mapName": "Edelweiss Meadow",
      "era": "21-40",
      "look": "snow streaks drift across",
      "exists": "",
@@ -658,7 +658,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Maze",
+     "mapName": "The Briar Glade",
      "era": "0-20",
      "look": "engraved line pattern",
      "exists": "holo-etched",
@@ -674,7 +674,7 @@
       "detail": ""
      },
      "map": 16,
-     "mapName": "The Sunken Depths",
+     "mapName": "The Open Blue",
      "era": "0-20",
      "look": "cracked-ice grain, snow flecks",
      "exists": "holo-ice",
@@ -723,7 +723,7 @@
       "detail": ""
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "liquid gold ripples",
      "exists": "holo-molten",
@@ -887,7 +887,7 @@
       "detail": ""
      },
      "map": 19,
-     "mapName": "The Glass Dunes",
+     "mapName": "The Singing Dunes",
      "era": "0-20",
      "look": "a sand plume rises and settles",
      "exists": "",
@@ -1046,7 +1046,7 @@
       "detail": ""
      },
      "map": 14,
-     "mapName": "Sunken Hollow",
+     "mapName": "The Sea Grotto",
      "era": "0-20",
      "look": "a dark ink cloud blooms and clears",
      "exists": "",
@@ -1076,7 +1076,7 @@
       "detail": ""
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "crumbles into drifting ash",
      "exists": "",
@@ -1195,7 +1195,7 @@
       "detail": "your side's track, Map 14 band end"
      },
      "map": 14,
-     "mapName": "Sunken Hollow",
+     "mapName": "The Sea Grotto",
      "era": "0-20",
      "look": "your faction's crest on its colours",
      "exists": "",
@@ -1278,7 +1278,7 @@
       "detail": "reach Starwood rank (Map 30 cleared)"
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "a silver tree under a starfield",
      "exists": "",
@@ -1362,7 +1362,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Maze",
+     "mapName": "The Briar Glade",
      "era": "0-20",
      "look": "brambles with red berries",
      "exists": "art/boardframes/thorn.png",
@@ -1467,7 +1467,7 @@
       "detail": "1st place in an Arena 20 lobby (Map 30 cleared)"
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "hammered gold filigree",
      "exists": "art/boardframes/gold.png",
@@ -1535,9 +1535,9 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Maze",
+     "mapName": "The Briar Glade",
      "era": "0-20",
-     "look": "Briar Maze shot 2",
+     "look": "Briar Glade shot 2",
      "exists": "art/battlefields/mh-2.png",
      "glyph": "🏞️"
     },
@@ -1565,9 +1565,9 @@
       "detail": ""
      },
      "map": 19,
-     "mapName": "The Glass Dunes",
+     "mapName": "The Singing Dunes",
      "era": "0-20",
-     "look": "Glass Dunes shot 2",
+     "look": "Singing Dunes shot 2",
      "exists": "art/battlefields/md-2.png",
      "glyph": "🏞️"
     },
@@ -1773,7 +1773,7 @@
       "detail": ""
      },
      "map": 13,
-     "mapName": "The Kelp Mangroves",
+     "mapName": "Mangrove Shallows",
      "era": "0-20",
      "look": "kelp streamers sway",
      "exists": "",
@@ -1789,7 +1789,7 @@
       "detail": "your side's track, Map 14 band end"
      },
      "map": 14,
-     "mapName": "Sunken Hollow",
+     "mapName": "The Sea Grotto",
      "era": "0-20",
      "look": "your faction's pennant",
      "exists": "",
@@ -1838,7 +1838,7 @@
       "detail": ""
      },
      "map": 26,
-     "mapName": "The Aerie Vault",
+     "mapName": "Edelweiss Meadow",
      "era": "21-40",
      "look": "a nest and a perched eagle on top",
      "exists": "",
@@ -2449,7 +2449,7 @@
       "detail": ""
      },
      "map": 14,
-     "mapName": "Sunken Hollow",
+     "mapName": "The Sea Grotto",
      "era": "0-20",
      "look": "🐙",
      "exists": "",
@@ -2652,7 +2652,7 @@
       "detail": "reach Rating 1600"
      },
      "map": 10,
-     "mapName": "The Briar Maze",
+     "mapName": "The Briar Glade",
      "era": "0-20",
      "look": "title chip",
      "exists": "AVATAR_TITLES",
@@ -2668,7 +2668,7 @@
       "detail": ""
      },
      "map": 16,
-     "mapName": "The Sunken Depths",
+     "mapName": "The Open Blue",
      "era": "0-20",
      "look": "title chip",
      "exists": "",
@@ -2684,7 +2684,7 @@
       "detail": ""
      },
      "map": 19,
-     "mapName": "The Glass Dunes",
+     "mapName": "The Singing Dunes",
      "era": "0-20",
      "look": "title chip",
      "exists": "",
@@ -2964,7 +2964,7 @@
       "detail": "top 3 in ten Arena 20 lobbies (Map 30 cleared)"
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "dance + 3-colour gradient",
      "exists": "new",
@@ -3077,7 +3077,7 @@
       "detail": ""
      },
      "map": 19,
-     "mapName": "The Glass Dunes",
+     "mapName": "The Singing Dunes",
      "era": "0-20",
      "look": "heat-wobble sand gradient",
      "exists": "",
@@ -3279,7 +3279,7 @@
       "detail": ""
      },
      "map": 16,
-     "mapName": "The Sunken Depths",
+     "mapName": "The Open Blue",
      "era": "0-20",
      "look": "coral branch rim",
      "exists": "",
@@ -3360,7 +3360,7 @@
       "detail": "reach Starwood rank (Map 30 cleared)"
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "slow rainbow rim",
      "exists": "",
@@ -3481,7 +3481,7 @@
       "detail": "reach Sapling rank"
      },
      "map": 10,
-     "mapName": "The Briar Maze",
+     "mapName": "The Briar Glade",
      "era": "0-20",
      "look": "rabbit with star eyes",
      "exists": "",
@@ -3563,7 +3563,7 @@
       "detail": "1st place in an Arena 20 lobby (Map 30 cleared)"
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "a small dragon puffs sparks",
      "exists": "",
@@ -3879,7 +3879,7 @@
       "detail": ""
      },
      "map": 19,
-     "mapName": "The Glass Dunes",
+     "mapName": "The Singing Dunes",
      "era": "0-20",
      "look": "small sand eddies",
      "exists": "",
@@ -4053,7 +4053,7 @@
       "detail": ""
      },
      "map": 19,
-     "mapName": "The Glass Dunes",
+     "mapName": "The Singing Dunes",
      "era": "0-20",
      "look": "plucked oud phrase",
      "exists": "",
@@ -4098,7 +4098,7 @@
       "detail": ""
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "deep drum roll",
      "exists": "",
@@ -4183,7 +4183,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Maze",
+     "mapName": "The Briar Glade",
      "era": "0-20",
      "look": "flowers under a glassy panel",
      "exists": "",
@@ -4214,7 +4214,7 @@
       "detail": ""
      },
      "map": 16,
-     "mapName": "The Sunken Depths",
+     "mapName": "The Open Blue",
      "era": "0-20",
      "look": "coral-pink cloth, wave tooling",
      "exists": "",
@@ -4260,7 +4260,7 @@
       "detail": ""
      },
      "map": 28,
-     "mapName": "The Rimefire Caldera",
+     "mapName": "Rimefire Springs",
      "era": "21-40",
      "look": "feather tooling, quill clasp",
      "exists": "",
@@ -4460,7 +4460,7 @@
       "detail": ""
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "a small iron bowl of glowing coals",
      "exists": "",
@@ -4476,7 +4476,7 @@
       "detail": "reach Starwood rank (Map 30 cleared)"
      },
      "map": 30,
-     "mapName": "Basalt Foundry",
+     "mapName": "The Basalt Steps",
      "era": "21-40",
      "look": "a floating crystal with slow sparkles",
      "exists": "",

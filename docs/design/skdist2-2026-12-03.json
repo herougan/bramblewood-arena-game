@@ -657,7 +657,7 @@
   },
   {
    "map": 9,
-   "name": "The Briar Maze",
+   "name": "The Briar Glade",
    "run": "D Old woods",
    "forms": [
     "buff 🎯"
@@ -793,7 +793,7 @@
   },
   {
    "map": 12,
-   "name": "The Kelp Mangroves",
+   "name": "Mangrove Shallows",
    "run": "E Ocean",
    "forms": [],
    "kinds": [
@@ -849,7 +849,7 @@
   },
   {
    "map": 13,
-   "name": "Sunken Hollow",
+   "name": "The Sea Grotto",
    "run": "E Ocean",
    "forms": [
     "buff 🛡"
@@ -905,7 +905,7 @@
   },
   {
    "map": 15,
-   "name": "The Sunken Depths",
+   "name": "The Open Blue",
    "run": "E Ocean",
    "forms": [],
    "kinds": [],
@@ -1055,7 +1055,7 @@
   },
   {
    "map": 19,
-   "name": "The Glass Dunes",
+   "name": "The Singing Dunes",
    "run": "F Hot",
    "forms": [],
    "kinds": [],
@@ -1396,7 +1396,7 @@
   {
    "map": 26,
    "id": "mv",
-   "name": "The Aerie Vault",
+   "name": "Edelweiss Meadow",
    "run": "H Highlands 25-28",
    "premieres": [
     {
@@ -1475,7 +1475,7 @@
   {
    "map": 28,
    "id": "m22",
-   "name": "The Rimefire Caldera",
+   "name": "Rimefire Springs",
    "run": "H Highlands 25-28",
    "premieres": [
     {
@@ -1552,7 +1552,7 @@
   {
    "map": 30,
    "id": "m9",
-   "name": "Basalt Foundry",
+   "name": "The Basalt Steps",
    "run": "I Volcano 29-32",
    "premieres": [
     {
@@ -2117,7 +2117,7 @@
    },
    {
     "map": 16,
-    "where": "The Sunken Depths (mj)",
+    "where": "The Open Blue (mj)",
     "field": "Fog of War (10-A-2, 10-A-3)",
     "names": "Darksight (33), True Sight (no card)",
     "fix": "Underwater Currents"
@@ -2138,8 +2138,8 @@
    },
    {
     "map": 19,
-    "where": "The Glass Dunes (md)",
-    "field": "Sandstorm (18-1, 18-3, 18-4, 18-6, boss); Glass-storm (18-5); the boss tuned it to the Blinding Sandstorm",
+    "where": "The Singing Dunes (md)",
+    "field": "Sandstorm (18-1, 18-3, 18-4, 18-6, boss); Grit-storm (18-5); the boss tuned it to the Blinding Sandstorm",
     "names": "Dry (20); Blinding also Keen Sense (21), Sonar and Storm (no card)",
     "fix": "Restless Sky (scorching days, cold nights) and Mirage; boss Quicksand + Restless Sky + Scorching I, tuned Quicksand 3. The Sandstorm stays on the Pale Desert (Map 20), where Dry premieres"
    },
@@ -2148,7 +2148,7 @@
     "where": "The Ice Hollow (mi)",
     "field": "Icefall (17-A-2, boss 17-A-4)",
     "names": "Mountain Climber (26)",
-    "fix": "Frigid; Icefall moves later, to the Aerie Vault (Map 26: Snow Leopard brings Mountain Climber), in Hail's place"
+    "fix": "Frigid; Icefall moves later, to Edelweiss Meadow (Map 26: Snow Leopard brings Mountain Climber), in Hail's place"
    },
    {
     "map": 25,
@@ -2204,7 +2204,7 @@
    "Darkness: Darksight and Nocturnal see, Illuminate lights"
   ],
   "left": {
-   "18-4": "The Glass Dunes' challenge \"Sandstorm\" keeps Sand Veil, which needs a Sandstorm: idle until Dry premieres on Map 19 (decision FIELD4-1). Done in PACKS3b: Dune Jackal has Dry, the storm is back"
+   "18-4": "The Singing Dunes' challenge \"Sandstorm\" keeps Sand Veil, which needs a Sandstorm: idle until Dry premieres on Map 19 (decision FIELD4-1). Done in PACKS3b: Dune Jackal has Dry, the storm is back"
   }
  }
 }

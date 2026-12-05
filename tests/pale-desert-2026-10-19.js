@@ -70,7 +70,8 @@ if(process.argv.includes('--measure')){
 
 // --- 1. the map
 // 2026-11-30 (MAPORDER1-B): main Map 20 after the Glass Dunes (Map 19), the act-1 finale; keys stay 18-A-n (saves), codes read 20-n
-ok(map && !map.sub && !map.entry && map.unlockAfter === 'md' && map.name === 'The Pale Desert' && md && md.name === 'The Glass Dunes', '1. the Pale Desert is a main map, opening after the Glass Dunes');
+// 2026-12-05 (BIOME2-A): The Glass Dunes is The Singing Dunes now (owner BIOME2-1 a)
+ok(map && !map.sub && !map.entry && map.unlockAfter === 'md' && map.name === 'The Pale Desert' && md && md.name === 'The Singing Dunes', '1. the Pale Desert is a main map, opening after the Glass Dunes');
 ok(G.mapNumberOf('mpd') === 20 && G.mapNumberOf('md') === 19, `1. it is Map 20, the Glass Dunes Map 19 (${G.mapNumberOf('mpd')}, ${G.mapNumberOf('md')})`);
 ok(map.finalBoss === true && map.nodes[8].finalBoss === true, '1. the act-1 finale: the map and its boss carry the finale flair');
 ok(JSON.stringify(map.nodes.map(n=> n.key)) === JSON.stringify(KEYS), '1. nine fights 18-A-1 ... 18-A-9');

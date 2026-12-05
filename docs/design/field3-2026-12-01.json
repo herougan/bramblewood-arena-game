@@ -8,7 +8,7 @@
    "every": "Funky Spores acts every N rounds from round 2"
   },
   "pending": "maps marked pending:true have no fights yet; their node keys are placeholders",
-  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Glass-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7."
+  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Grit-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7."
  },
  "_fields": {
   "misty": {
@@ -280,7 +280,7 @@
    "built": true
   },
   "glassStorm": {
-   "name": "Glass-storm",
+   "name": "Grit-storm",
    "rules": {
     "glassStorm": true
    },
@@ -432,7 +432,7 @@
    "built": true
   },
   "rookRow": {
-   "name": "Rook's Row",
+   "name": "Straight Row",
    "rules": {
     "rookRow": true
    },
@@ -440,7 +440,7 @@
    "built": true
   },
   "bishopPath": {
-   "name": "Bishop's Path",
+   "name": "Slant Path",
    "rules": {
     "bishopPath": true
    },
@@ -838,12 +838,12 @@
  },
  "9": {
   "mapId": "mh",
-  "name": "The Briar Maze",
+  "name": "The Briar Glade",
   "pool": [
    "graspingBriars",
    "rookRow",
    "bishopPath",
-   "mirage"
+   "undergrowth"
   ],
   "fights": {
    "12-1": [
@@ -862,11 +862,11 @@
    ],
    "12-5": [
     "bishopPath",
-    "mirage"
+    "undergrowth"
    ],
    "12-6": [
     "graspingBriars",
-    "mirage"
+    "undergrowth"
    ]
   },
   "boss": {
@@ -968,7 +968,7 @@
  },
  "12": {
   "mapId": "mk",
-  "name": "The Kelp Mangroves",
+  "name": "Mangrove Shallows",
   "pool": [
    "tide",
    "tangledRoots",
@@ -1015,12 +1015,12 @@
  },
  "13": {
   "mapId": "m2",
-  "name": "Sunken Hollow",
+  "name": "The Sea Grotto",
   "pool": [
    "rapids",
    "tide",
-   "fog",
-   "thunderstorm"
+   "dark",
+   "slippery"
   ],
   "fights": {
    "4-1": [
@@ -1028,28 +1028,24 @@
    ],
    "4-2": [
     "tide",
-    "fog"
+    "dark"
    ],
    "4-3": [
     "rapids",
-    "thunderstorm"
+    "slippery"
    ],
    "4-4": [
     "rapids",
-    "fog"
+    "dark"
    ]
   },
   "boss": {
    "node": "4-5",
    "picks": [
     "rapids",
-    "thunderstorm"
+    "slippery"
    ],
-   "tuned": {
-    "thunderstorm": {
-     "count": 2
-    }
-   }
+   "tuned": {}
   }
  },
  "14": {
@@ -1059,14 +1055,14 @@
    "awash",
    "tide",
    "thunderstorm",
-   "mirage"
+   "rapids"
   ],
   "fights": {
    "10-1": [
     "awash"
    ],
    "10-2": [
-    "mirage"
+    "rapids"
    ],
    "10-3": [
     "tide"
@@ -1076,7 +1072,7 @@
     "tide"
    ],
    "10-5": [
-    "mirage",
+    "rapids",
     "thunderstorm"
    ],
    "10-6": [
@@ -1088,15 +1084,14 @@
    ],
    "10-8": [
     "awash",
-    "mirage"
+    "rapids"
    ]
   },
   "boss": {
    "node": "10-9",
    "picks": [
     "awash",
-    "tide",
-    "mirage"
+    "tide"
    ],
    "tuned": {
     "awash": {
@@ -1107,7 +1102,7 @@
  },
  "15": {
   "mapId": "mj",
-  "name": "The Sunken Depths",
+  "name": "The Open Blue",
   "pool": [
    "crushingDepths",
    "dark",
@@ -1283,7 +1278,7 @@
  },
  "19": {
   "mapId": "md",
-  "name": "The Glass Dunes",
+  "name": "The Singing Dunes",
   "pool": [
    "quicksand",
    "sandstorm",
@@ -1639,7 +1634,7 @@
  },
  "26": {
   "mapId": "mv",
-  "name": "The Aerie Vault",
+  "name": "Edelweiss Meadow",
   "pool": [
    "thunderstorm",
    "gale",
@@ -1717,7 +1712,7 @@
  },
  "28": {
   "mapId": "m22",
-  "name": "The Rimefire Caldera",
+  "name": "Rimefire Springs",
   "pool": [
    "frozen",
    "lavaSpout",
@@ -1816,7 +1811,7 @@
  },
  "30": {
   "mapId": "m9",
-  "name": "Basalt Foundry",
+  "name": "The Basalt Steps",
   "pool": [
    "ashy",
    "lavaSpout",

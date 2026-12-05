@@ -830,7 +830,7 @@
   {
    "id": "mh",
    "no": 10,
-   "name": "The Briar Maze",
+   "name": "The Briar Glade",
    "sub": false,
    "parent": null,
    "biome": "maze-briar"
@@ -854,7 +854,7 @@
   {
    "id": "mk",
    "no": 13,
-   "name": "The Kelp Mangroves",
+   "name": "Mangrove Shallows",
    "sub": false,
    "parent": null,
    "biome": "mangrove"
@@ -862,7 +862,7 @@
   {
    "id": "m2",
    "no": 14,
-   "name": "Sunken Hollow",
+   "name": "The Sea Grotto",
    "sub": false,
    "parent": null,
    "biome": "river"
@@ -878,7 +878,7 @@
   {
    "id": "mj",
    "no": 16,
-   "name": "The Sunken Depths",
+   "name": "The Open Blue",
    "sub": false,
    "parent": null,
    "biome": "reef-ocean"
@@ -902,7 +902,7 @@
   {
    "id": "md",
    "no": 19,
-   "name": "The Glass Dunes",
+   "name": "The Singing Dunes",
    "sub": false,
    "parent": null,
    "biome": "desert-glass"
@@ -950,7 +950,7 @@
   {
    "id": "mv",
    "no": 26,
-   "name": "The Aerie Vault",
+   "name": "Edelweiss Meadow",
    "sub": false,
    "parent": null,
    "biome": "mountain-sky"
@@ -966,7 +966,7 @@
   {
    "id": "m22",
    "no": 28,
-   "name": "The Rimefire Caldera",
+   "name": "Rimefire Springs",
    "sub": false,
    "parent": null,
    "biome": "volcanic-ash"
@@ -982,7 +982,7 @@
   {
    "id": "m9",
    "no": 30,
-   "name": "Basalt Foundry",
+   "name": "The Basalt Steps",
    "sub": false,
    "parent": null,
    "biome": "volcanic-ash"
@@ -25796,7 +25796,7 @@
    "why": {
     "biome": "home map mh",
     "family": "species Canid",
-    "faction": "fox / mouse / raccoon of the Briar Maze or Redwood"
+    "faction": "fox / mouse / raccoon of the Briar Glade or Redwood"
    }
   },
   {
@@ -51649,11 +51649,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Puffin Diver's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Puffin Diver's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Puffin Diver",
     "faction": "from Puffin Diver"
    }
@@ -51741,11 +51741,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Shell-drop Gull's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Shell-drop Gull's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Shell-drop Gull",
     "faction": "from Shell-drop Gull"
    }
@@ -51835,11 +51835,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Tide Pool Crab's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Tide Pool Crab's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Tide Pool Crab",
     "faction": "from Tide Pool Crab"
    }
@@ -51926,11 +51926,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Driftwood Crab's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Driftwood Crab's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Driftwood Crab",
     "faction": "from Driftwood Crab"
    }
@@ -52016,11 +52016,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Tide Seahorse's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Tide Seahorse's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Tide Seahorse",
     "faction": "from Tide Seahorse"
    }
@@ -52112,11 +52112,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Grey Seal Bull's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Grey Seal Bull's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Grey Seal Bull",
     "faction": "from Grey Seal Bull"
    }
@@ -52202,11 +52202,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Limpet Clinger's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Limpet Clinger's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Limpet Clinger",
     "faction": "from Limpet Clinger"
    }
@@ -52296,11 +52296,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Conch Crawler's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Conch Crawler's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Conch Crawler",
     "faction": "from Conch Crawler"
    }
@@ -52389,11 +52389,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Pincushion Urchin's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Pincushion Urchin's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Pincushion Urchin",
     "faction": "from Pincushion Urchin"
    }
@@ -52483,11 +52483,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Rock Pool Starfish's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Rock Pool Starfish's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Rock Pool Starfish",
     "faction": "from Rock Pool Starfish"
    }
@@ -57781,11 +57781,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Open-Ocean Hermit Crab's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Open-Ocean Hermit Crab's ground, later on The Open Blue (Map 16)",
     "family": "from Open-Ocean Hermit Crab",
     "faction": "from Open-Ocean Hermit Crab"
    }
@@ -57867,11 +57867,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Sling-jaw Goblin Shark's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Sling-jaw Goblin Shark's ground, later on The Open Blue (Map 16)",
     "family": "from Sling-jaw Goblin Shark",
     "faction": "from Sling-jaw Goblin Shark"
    }
@@ -57957,11 +57957,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Moonlit Opah's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Moonlit Opah's ground, later on The Open Blue (Map 16)",
     "family": "from Moonlit Opah",
     "faction": "from Moonlit Opah"
    }
@@ -58043,11 +58043,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Leopard Seal's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Leopard Seal's ground, later on The Open Blue (Map 16)",
     "family": "from Leopard Seal",
     "faction": "from Leopard Seal"
    }
@@ -58132,11 +58132,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Narwhal Lancer's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Narwhal Lancer's ground, later on The Open Blue (Map 16)",
     "family": "from Narwhal Lancer",
     "faction": "from Narwhal Lancer"
    }
@@ -58222,11 +58222,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Nautiloid's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Nautiloid's ground, later on The Open Blue (Map 16)",
     "family": "from Nautiloid",
     "faction": "from Nautiloid"
    }
@@ -58312,11 +58312,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Nudibranch's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Nudibranch's ground, later on The Open Blue (Map 16)",
     "family": "from Nudibranch",
     "faction": "from Nudibranch"
    }
@@ -58407,11 +58407,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Yellow-bellied Sea Snake's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Yellow-bellied Sea Snake's ground, later on The Open Blue (Map 16)",
     "family": "from Yellow-bellied Sea Snake",
     "faction": "from Yellow-bellied Sea Snake"
    }
@@ -58497,11 +58497,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Moon Jelly's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Moon Jelly's ground, later on The Open Blue (Map 16)",
     "family": "from Moon Jelly",
     "faction": "from Moon Jelly"
    }
@@ -58587,11 +58587,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Man o' War's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Man o' War's ground, later on The Open Blue (Map 16)",
     "family": "from Man o' War",
     "faction": "from Man o' War"
    }
@@ -58677,11 +58677,11 @@
      ]
     ],
     "map": "mj",
-    "mapName": "The Sunken Depths",
+    "mapName": "The Open Blue",
     "mapNo": 16
    },
    "why": {
-    "biome": "Bobbit Worm's ground, later on The Sunken Depths (Map 16)",
+    "biome": "Bobbit Worm's ground, later on The Open Blue (Map 16)",
     "family": "from Bobbit Worm",
     "faction": "from Bobbit Worm"
    }
@@ -58768,11 +58768,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Lotus Frog's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Lotus Frog's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Lotus Frog",
     "faction": "from Lotus Frog"
    }
@@ -58855,11 +58855,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Ferry Toll-Frog's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Ferry Toll-Frog's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Ferry Toll-Frog",
     "faction": "from Ferry Toll-Frog"
    }
@@ -58946,11 +58946,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Diving Bell Spider's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Diving Bell Spider's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Diving Bell Spider",
     "faction": "from Diving Bell Spider"
    }
@@ -59040,11 +59040,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Mallard Marauder's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Mallard Marauder's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Mallard Marauder",
     "faction": "from Mallard Marauder"
    }
@@ -59131,11 +59131,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Truce Heron's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Truce Heron's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Truce Heron",
     "faction": "from Truce Heron"
    }
@@ -59221,11 +59221,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Signal Crayfish's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Signal Crayfish's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Signal Crayfish",
     "faction": "from Signal Crayfish"
    }
@@ -59311,11 +59311,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Ford Crayfish's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Ford Crayfish's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Ford Crayfish",
     "faction": "from Ford Crayfish"
    }
@@ -59399,11 +59399,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Pufferfish Bulwark's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Pufferfish Bulwark's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Pufferfish Bulwark",
     "faction": "from Pufferfish Bulwark"
    }
@@ -59486,11 +59486,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Piranha Shoal's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Piranha Shoal's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Piranha Shoal",
     "faction": "from Piranha Shoal"
    }
@@ -59573,11 +59573,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Caddisfly Casemaker's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Caddisfly Casemaker's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Caddisfly Casemaker",
     "faction": "from Caddisfly Casemaker"
    }
@@ -59664,11 +59664,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Mayfly Dancer's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Mayfly Dancer's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Mayfly Dancer",
     "faction": "from Mayfly Dancer"
    }
@@ -59750,11 +59750,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Water Shrew's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Water Shrew's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Water Shrew",
     "faction": "from Water Shrew"
    }
@@ -59841,11 +59841,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Saddle Tapir's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Saddle Tapir's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Saddle Tapir",
     "faction": "from Saddle Tapir"
    }
@@ -59932,11 +59932,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Grass Snake's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Grass Snake's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Grass Snake",
     "faction": "from Grass Snake"
    }
@@ -60019,11 +60019,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Planarian's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Planarian's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Planarian",
     "faction": "from Planarian"
    }
@@ -60554,11 +60554,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Bog Behemoth's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Bog Behemoth's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Bog Behemoth",
     "faction": "from Bog Behemoth"
    }
@@ -60649,11 +60649,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Mudpuppy's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Mudpuppy's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Mudpuppy",
     "faction": "from Mudpuppy"
    }
@@ -60741,11 +60741,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Raft Spider's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Raft Spider's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Raft Spider",
     "faction": "from Raft Spider"
    }
@@ -60836,11 +60836,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Anhinga Spearbird's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Anhinga Spearbird's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Anhinga Spearbird",
     "faction": "from Anhinga Spearbird"
    }
@@ -60923,11 +60923,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Booming Bittern's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Booming Bittern's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Booming Bittern",
     "faction": "from Booming Bittern"
    }
@@ -61015,11 +61015,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Lamprey's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Lamprey's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Lamprey",
     "faction": "from Lamprey"
    }
@@ -61106,11 +61106,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Alligator Gar's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Alligator Gar's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Alligator Gar",
     "faction": "from Alligator Gar"
    }
@@ -61198,11 +61198,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Blowfly Maggots's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Blowfly Maggots's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Blowfly Maggots",
     "faction": "from Blowfly Maggots"
    }
@@ -61289,11 +61289,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Mosquito Cloud's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Mosquito Cloud's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Mosquito Cloud",
     "faction": "from Mosquito Cloud"
    }
@@ -61381,11 +61381,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Peat-cutter Vole's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Peat-cutter Vole's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Peat-cutter Vole",
     "faction": "from Peat-cutter Vole"
    }
@@ -61469,11 +61469,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Sphagnum Vole's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Sphagnum Vole's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Sphagnum Vole",
     "faction": "from Sphagnum Vole"
    }
@@ -61564,11 +61564,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Swamp Alligator's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Swamp Alligator's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Swamp Alligator",
     "faction": "from Swamp Alligator"
    }
@@ -61654,11 +61654,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Crocodile Ambusher's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Crocodile Ambusher's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Crocodile Ambusher",
     "faction": "from Crocodile Ambusher"
    }
@@ -61744,11 +61744,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Unremembered Heron's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Unremembered Heron's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Unremembered Heron",
     "faction": "from Unremembered Heron"
    }
@@ -61830,11 +61830,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Bog Leech's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Bog Leech's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Bog Leech",
     "faction": "from Bog Leech"
    }
@@ -61921,11 +61921,11 @@
      ]
     ],
     "map": "mk",
-    "mapName": "The Kelp Mangroves",
+    "mapName": "Mangrove Shallows",
     "mapNo": 13
    },
    "why": {
-    "biome": "Clinging Leech's ground, later on The Kelp Mangroves (Map 13)",
+    "biome": "Clinging Leech's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Clinging Leech",
     "faction": "from Clinging Leech"
    }
@@ -62183,11 +62183,11 @@
      ]
     ],
     "map": "m22",
-    "mapName": "The Rimefire Caldera",
+    "mapName": "Rimefire Springs",
     "mapNo": 28
    },
    "why": {
-    "biome": "Snow Bunting Archer's ground, later on The Rimefire Caldera (Map 28)",
+    "biome": "Snow Bunting Archer's ground, later on Rimefire Springs (Map 28)",
     "family": "from Snow Bunting Archer",
     "faction": "from Snow Bunting Archer"
    }
@@ -62277,11 +62277,11 @@
      ]
     ],
     "map": "m22",
-    "mapName": "The Rimefire Caldera",
+    "mapName": "Rimefire Springs",
     "mapNo": 28
    },
    "why": {
-    "biome": "Permafrost Mammoth's ground, later on The Rimefire Caldera (Map 28)",
+    "biome": "Permafrost Mammoth's ground, later on Rimefire Springs (Map 28)",
     "family": "from Permafrost Mammoth",
     "faction": "from Permafrost Mammoth"
    }
@@ -62367,11 +62367,11 @@
      ]
     ],
     "map": "m22",
-    "mapName": "The Rimefire Caldera",
+    "mapName": "Rimefire Springs",
     "mapNo": 28
    },
    "why": {
-    "biome": "Musk Ox Matriarch's ground, later on The Rimefire Caldera (Map 28)",
+    "biome": "Musk Ox Matriarch's ground, later on Rimefire Springs (Map 28)",
     "family": "from Musk Ox Matriarch",
     "faction": "from Musk Ox Matriarch"
    }

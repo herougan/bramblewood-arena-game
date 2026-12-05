@@ -17157,7 +17157,7 @@
   },
   "m2": {
    "map": 4,
-   "name": "Sunken Hollow",
+   "name": "The Sea Grotto",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -36001,7 +36001,7 @@
   },
   "mk": {
    "map": 9,
-   "name": "The Kelp Mangroves",
+   "name": "Mangrove Shallows",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -40387,7 +40387,7 @@
   "mj": {
    "map": 10,
    "side": "m7",
-   "name": "The Sunken Depths",
+   "name": "The Open Blue",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -45358,7 +45358,7 @@
   "mv": {
    "map": 11,
    "side": "m10",
-   "name": "The Aerie Vault",
+   "name": "Edelweiss Meadow",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -47952,7 +47952,7 @@
   },
   "mh": {
    "map": 12,
-   "name": "The Briar Maze",
+   "name": "The Briar Glade",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -66307,7 +66307,7 @@
   },
   "md": {
    "map": 18,
-   "name": "The Glass Dunes",
+   "name": "The Singing Dunes",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -73025,7 +73025,7 @@
   "m9": {
    "map": 19,
    "side": "m3",
-   "name": "Basalt Foundry",
+   "name": "The Basalt Steps",
    "field": {
     "rules": {
      "aiGuardLethal": true,
@@ -82480,7 +82480,7 @@
   },
   "m22": {
    "map": 22,
-   "name": "The Rimefire Caldera",
+   "name": "Rimefire Springs",
    "field": {
     "rules": {
      "aiGuardLethal": true,

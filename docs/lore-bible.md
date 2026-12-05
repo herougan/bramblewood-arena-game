@@ -116,7 +116,8 @@ Only a handful of creatures live in true societies: **ants, bees, termites and o
 ### Fish and other water folk
 - **Most fish** don't speak much and are tamed by the Otters as companions.
 - **The deep things** (kraken, cuttlefish, whales) are old, strange and independent. Raid bosses live here.
-- **The Deep Dark** (2026-11-19, package RAIDGATE): below The Sunken Depths the reef wall drops into black water, where the otters' last lantern still burns. Its four fights (The Last Lantern, The Crushing Dark, The Ink Wall, The Goliath's Shadow) are the deep's own people guarding the way down; past them lies the Goliath, the first raid.
+- **The Deep Dark** (2026-11-19, package RAIDGATE): below The Open Blue the reef wall drops into black water, where the otters' last lantern still burns. Its four fights (The Last Lantern, The Crushing Dark, The Ink Wall, The Goliath's Shadow) are the deep's own people guarding the way down; past them lies the Goliath, the first raid.
+- **Biome names (2026-12-05, BIOME2-A):** The Briar Glade (was the Briar Maze), Mangrove Shallows (the Kelp Mangroves), The Sea Grotto (Sunken Hollow), The Open Blue (the Sunken Depths), The Singing Dunes (the Glass Dunes), Edelweiss Meadow (the Aerie Vault), Rimefire Springs (the Rimefire Caldera), The Basalt Steps (the Basalt Foundry). Same places, plainer words: kelp, glass and mazes are out; the Old Bramble is the same wood by moonlight, Sable Swampmire the same bayou after dark.
 
 ### Subfactions to grow into (sketch, 2026-10-12)
 You said we'll build these out as we go. These are starting points to react to; nothing here is decided.
@@ -127,11 +128,11 @@ You said we'll build these out as we go. These are starting points to react to; 
 
 | Subfaction | Who they might be | Where they live | Board identity (fits a skill we have) |
 |---|---|---|---|
-| **The Ashen Choir** (cultists) | Moths, beetles and a few lost Hummingbirds who worship the dragons' old fire | The Ashen Peak, the Basalt Foundry | Devilry and Ritual: they sacrifice their own to call something bigger |
-| **The Greenhood Band** (Robin Hood raiders) | Foxes, magpies and outcast mice who rob the toll roads and share it out | The Briar Maze, the Redwood Deep | Swipe (stealing Lumber), Stealth, Backstab |
-| **The Hollow Kin** (cave dwellers) | Moles, bats, blind salamanders; the tiny cave voice from Sunken Hollow is one of theirs | Caves & Alcoves, Smugglers' Grotto | Converge (pulling a line together in the dark), Blind, Lantern |
-| **The Gnawed** (cannibals) | Rats and shrews who stopped caring what they eat; the road-folk's dark mirror | The Sable Swampmire, the Glass Dunes | Devour, Sap, Pack (they gather and grow) |
-| **The Tidefolk** (mer-people) | Otters who never came ashore, eels, seals: half-legend even to the Legion | Coral Current, the Kelp Mangroves | Tide, Wash, Fork |
+| **The Ashen Choir** (cultists) | Moths, beetles and a few lost Hummingbirds who worship the dragons' old fire | The Ashen Peak, the Basalt Steps | Devilry and Ritual: they sacrifice their own to call something bigger |
+| **The Greenhood Band** (Robin Hood raiders) | Foxes, magpies and outcast mice who rob the toll roads and share it out | The Briar Glade, the Redwood Deep | Swipe (stealing Lumber), Stealth, Backstab |
+| **The Hollow Kin** (cave dwellers) | Moles, bats, blind salamanders; the tiny cave voice from The Sea Grotto is one of theirs | Caves & Alcoves, Smugglers' Grotto | Converge (pulling a line together in the dark), Blind, Lantern |
+| **The Gnawed** (cannibals) | Rats and shrews who stopped caring what they eat; the road-folk's dark mirror | The Sable Swampmire, the Singing Dunes | Devour, Sap, Pack (they gather and grow) |
+| **The Tidefolk** (mer-people) | Otters who never came ashore, eels, seals: half-legend even to the Legion | Coral Current, Mangrove Shallows | Tide, Wash, Fork |
 
 **The dragons.** The Dragon Scales on the road hint that dragons were here before the border war. That's the thread to pull for:
 - the world boss on Map 20;
@@ -191,6 +192,6 @@ The first and third rows were renamed on 2026-11-03 (package CONTENT9, decision 
 ## First cards of the thin sub-factions (2026-10-24, package CONTENT2)
 
 Built from the table above; all awaiting a source (owner call CONTENT2-3). Their flavour names the people, so the unit themes tag them.
-- **The Gnawed** (the road-folk's dark mirror: the road-folk trade, the Gnawed take): Bog Shrew (Sap), Mire Rat (Pack), Hollow-belly Rat (Devour), Gnawed Matriarch (Pack + Pack Leader). Proposed homes: the Sable Swampmire and the Glass Dunes.
-- **The Tidefolk** (they call the Legion "the dry ones"): Kelpborn Otter (Tide), Conger Eel (Tide + Fork, it lives in a wreck they sank), Selkie Wavebinder (Tide + Wave; "half seal, half song"). Proposed homes: the Kelp Mangroves and Coral Current. The Kelpborn Otter has no Otter type on purpose: it is not the Legion's.
+- **The Gnawed** (the road-folk's dark mirror: the road-folk trade, the Gnawed take): Bog Shrew (Sap), Mire Rat (Pack), Hollow-belly Rat (Devour), Gnawed Matriarch (Pack + Pack Leader). Proposed homes: the Sable Swampmire and the Singing Dunes.
+- **The Tidefolk** (they call the Legion "the dry ones"): Kelpborn Otter (Tide), Conger Eel (Tide + Fork, it lives in a wreck they sank), Selkie Wavebinder (Tide + Wave; "half seal, half song"). Proposed homes: Mangrove Shallows and Coral Current. The Kelpborn Otter has no Otter type on purpose: it is not the Legion's.
 - **Supporting folk and Stone:** the Badger Stonemason turns timber into stone (Quarry); the Gravel Mole digs gravel for the Hollow Kin. Caves & Alcoves is where Stone is gathered and spent.
