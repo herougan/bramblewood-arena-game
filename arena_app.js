@@ -22490,7 +22490,7 @@ const ROAD_LEVEL_CURVE = {enemyFrom: 4, enemyGainPerMap: 0.0125, bossMaps: 0 /* 
 const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 // The mean 2A+H gain over Lv 1 of the live cards with stats at each level (tools/forge_curve_2026_10_19.js gain; the test checks it
 // against the cards), the BF curve; and the old +10% / +5% steps' (LEGACY_LEVEL_GAIN: 0.10 at Lv 3, 0.20 at 6, 0.30 at 9 ...).
-const FORGE_MEAN_GAIN = [[0, 1], [0.024, 2], [0.025, 3], [0.182, 4], [0.182, 5], [0.19, 6], [0.392, 7], [0.393, 8], [0.402, 9], [0.603, 10], [0.705, 11]]; // the live cards' mean gain (node tools/forge_curve_2026_10_19.js gain); 2026-12-01 (FACTION2): refreshed for the 30 new faction cards. The road reads the enemy schedule, not this
+const FORGE_MEAN_GAIN = [[0, 1], [0.024, 2], [0.025, 3], [0.175, 4], [0.175, 5], [0.183, 6], [0.373, 7], [0.374, 8], [0.383, 9], [0.576, 10], [0.673, 11]]; // the live cards' mean gain (node tools/forge_curve_2026_10_19.js gain); 2026-12-06 (coordinator): re-read after BIOME2-C's card moves and new cards; 2026-12-01 (FACTION2): refreshed for the 30 new faction cards. The road reads the enemy schedule, not this
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];
 function gainTableAt(pts, L){ L = Number(L) || 0; if(L <= pts[0][1]) return 0;
   for(let i = 1; i < pts.length; i++) if(L <= pts[i][1]) return pts[i-1][0] + (L - pts[i-1][1]) / (pts[i][1] - pts[i-1][1]) * (pts[i][0] - pts[i-1][0]);

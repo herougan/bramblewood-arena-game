@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '579da5ec72b4', BUILD_CARD_HASH = '9ed9c6d065fb1bb960744872c34ea7bae26ab59861edbe9f98f29e504786d7a9';
+const BUILD_ID = '7434cfbcb81a', BUILD_CARD_HASH = '9ed9c6d065fb1bb960744872c34ea7bae26ab59861edbe9f98f29e504786d7a9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16082,7 +16082,7 @@ const ROAD_LEVEL_CURVE = {enemyFrom: 4, enemyGainPerMap: 0.0125, bossMaps: 0  , 
   enemySchedule: {firstMap: 1, lv1To: 4, intro: {2: 5, 3: 10, 4: 15, 5: 20, 6: 30, 7: 40, 8: 60, 9: 80, 10: 100}, introAt: 0.9, introAtLong: 0.75, longWait: 10,
     spreadShare: 0.6, spreadMin: 2, spreadMax: 6, megaBoss: 11}};
 const LEVEL_STAT_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-const FORGE_MEAN_GAIN = [[0, 1], [0.024, 2], [0.025, 3], [0.182, 4], [0.182, 5], [0.19, 6], [0.392, 7], [0.393, 8], [0.402, 9], [0.603, 10], [0.705, 11]];
+const FORGE_MEAN_GAIN = [[0, 1], [0.024, 2], [0.025, 3], [0.175, 4], [0.175, 5], [0.183, 6], [0.373, 7], [0.374, 8], [0.383, 9], [0.576, 10], [0.673, 11]];
 const LEGACY_LEVEL_GAIN = [[0, 1], [0.10, 3], [0.20, 6], [0.30, 9], [0.35, 10], [0.45, 11]];
 function gainTableAt(pts, L){ L = Number(L) || 0; if(L <= pts[0][1]) return 0;
   for(let i = 1; i < pts.length; i++) if(L <= pts[i][1]) return pts[i-1][0] + (L - pts[i-1][1]) / (pts[i][1] - pts[i-1][1]) * (pts[i][0] - pts[i-1][0]);
