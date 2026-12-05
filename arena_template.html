@@ -12967,7 +12967,7 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
     box-shadow:0 0 0 1.5px color-mix(in srgb, var(--rarity-a, #c9a25a) 70%, #000), 0 2px 5px rgba(0,0,0,.45); z-index:7;}
   .card-tile .badges .abadge{font-size:max(11px, calc(var(--cw, 120px) * .125)) !important; line-height:1.2; color:#f3e6cc;}
   .card-tile .badges.badge-slots{gap:4px !important;}
-  .card-tile .badges .ab-poison{color:var(--poison); font-weight:800; font-family:'Baloo 2', system-ui, sans-serif; text-shadow:0 1px 0 #000;}
+  .card-tile .badges .ab-poison{color:var(--poison); font-weight:800; text-shadow:0 1px 0 #000;} /* 2026-12-06 (coordinator): the poison number takes the badges' own font (was 'Baloo 2', whose metrics sat it 1.2 px low in its capsule; mapui2 caught it once Platypus Spur joined Lilypad Reach's list) */
   .card-tile .poison-tag{display:none !important;}
   .card-tile .pitchbadge{left:auto !important; right:6px; transform:none !important;}
   .card-tile > .nm:has(~ .badges .abadge:nth-child(4)), .card-tile > .nm:has(~ .badges-2row){margin-top:revert-layer;} /* 2026-11-11 (PERF2): the name's own :has(), see the first copy */
