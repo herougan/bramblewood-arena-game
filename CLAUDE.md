@@ -6,7 +6,7 @@ Web card game (creature cards, lanes, maps, raids). One page built from many scr
 - Claude Project "Web-Battle-Game" holds design docs; `claude/START-HERE.md` there explains how a new chat sees the game.
 
 ## Hard rules
-- Live database writes (Supabase) only after the owner says "apply it" for that change. Read-only SQL is fine. Proposed SQL goes in `supabase/proposed/`.
+- Live database writes (Supabase): Claude may apply its own SQL proposals for clears, folds and flags (folded override rows, art / card-want flags) without asking each time (owner 2026-12-05: "you can also apply it", then "Both" to a standing permission). Back the rows up to a table first, keep the SQL in `supabase/proposed/` with its record, and report what changed. Anything else (schema, RLS / auth, player data, currencies or rewards) still waits for the owner's "apply it" for that change. Read-only SQL is fine.
 - Never buy anything (PixelLab, Supabase, Vercel, NightCafe plans, credits, domains). Never print tokens, create accounts or enter passwords.
 - The owner's email identifies them only; never send it anywhere.
 - Never use the watermarked stock image. Art prompts: always a background; avoid "no clothes", weapon words, "spiked", "studded", "monitor", "sperm", "corpse".
