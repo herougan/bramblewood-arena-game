@@ -27,6 +27,7 @@ if ((conflicted)); then
     case "$f" in
       docs/code-map.md|docs/guides/arena-app-index.md) regen=1; continue ;; # both come from tools/code_map.py: rewritten below, after the sources are settled
       index.html|version.json|assets/lang/*.js|docs/game-texts.xlsx|docs/dialogues-*.xlsx) git checkout --ours -- "$f" ;;
+      assets/js/*.js) git rm -q --cached -- "$f" 2>/dev/null; rm -f -- "$f"; continue ;; # 2026-12-05 (coordinator, PERF1205d): content-hashed build output; the rebuild below writes the right one and `git add -A` stages it
       lang/*.json|lang/ui/*.json) python3 tools/merge/merge_lang.py "$f" >/dev/null ;;
       docs/CHANGELOG.md|tests/run-all.sh) python3 tools/merge/union.py "$f" >/dev/null ;;
       canonical/cards.json) python3 tools/merge/merge_cards.py || { manual+=("$f"); continue; } ;;
