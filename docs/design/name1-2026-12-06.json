@@ -1,0 +1,2601 @@
+{
+ "rule": "NAME1 2026-12-06",
+ "firstSightings": [
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "honey bee",
+   "id": "bee-knight",
+   "old": "Bee Warden",
+   "new": "Western Honey Bee",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "earthworm",
+   "id": "earthworm",
+   "old": "Earthworm",
+   "new": "Earthworm",
+   "status": "kept-real"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "trout",
+   "id": "pond-trout",
+   "old": "Pond Trout",
+   "new": "Brown Trout",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "minnow",
+   "id": "silver-minnow",
+   "old": "Silver Minnow",
+   "new": "Minnow",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "duck",
+   "id": "duckling",
+   "old": "Duckling",
+   "new": "Duckling",
+   "status": "kept-real"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "rabbit",
+   "id": "cottontail",
+   "old": "Cottontail",
+   "new": "Cottontail",
+   "status": "kept-real"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut12",
+   "creature": "pigeon",
+   "id": "crossed-eyes",
+   "old": "Crossed-Eyes",
+   "new": "Rock Pigeon",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "condor",
+   "id": "ash-cloud-condor",
+   "old": "Ash Cloud Condor",
+   "new": "Andean Condor",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "badger",
+   "id": "badger-berserker",
+   "old": "Badger Berserker",
+   "new": "Badger",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "scorpion",
+   "id": "caustic-scorpion",
+   "old": "Caustic Scorpion",
+   "new": "Scorpion",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "pack rat",
+   "id": "dynamite-packrat",
+   "old": "Dynamite Packrat",
+   "new": "Packrat",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "eagle",
+   "id": "eagle-sharpshooter",
+   "old": "Eagle Sharpshooter",
+   "new": "Quivered Eagle",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "gull",
+   "id": "gull-thief",
+   "old": "Gull Thief",
+   "new": "Herring Gull",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "otter",
+   "id": "otter-paddler",
+   "old": "Otter Paddler",
+   "new": "River Otter",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "ram",
+   "id": "rockslide-ram",
+   "old": "Rockslide Ram",
+   "new": "Bighorn Sheep",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "mountain goat",
+   "id": "scree-goat",
+   "old": "Scree Goat",
+   "new": "Mountain Goat",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "hedgehog",
+   "id": "thornwood-palisade",
+   "old": "Thornwood Palisade",
+   "new": "Hedgehog",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "toucan",
+   "id": "toucan-courier",
+   "old": "Toucan Courier",
+   "new": "Toco Toucan",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "raccoon",
+   "id": "trash-panda-trickster",
+   "old": "Trash Panda Trickster",
+   "new": "Raccoon",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/mtut",
+   "creature": "ant",
+   "id": "worker-ant",
+   "old": "Worker Ant",
+   "new": "Wood Ant",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/main",
+   "creature": "chipmunk",
+   "id": "chipmunk-forager",
+   "old": "Chipmunk Forager",
+   "new": "Chipmunk",
+   "status": "renamed"
+  },
+  {
+   "map": 0,
+   "list": "m1/main",
+   "creature": "dog",
+   "id": "farm-dog",
+   "old": "Farm Dog",
+   "new": "Farm Dog",
+   "status": "kept-real"
+  },
+  {
+   "map": 0,
+   "list": "m1/main",
+   "creature": "cat",
+   "id": "house-cat",
+   "old": "House Cat",
+   "new": "House Cat",
+   "status": "kept-real"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "cricket",
+   "id": "cricket-drummer",
+   "old": "Cricket Drummer",
+   "new": "Field Cricket",
+   "status": "renamed"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "dormouse",
+   "id": "dormouse",
+   "old": "Dormouse",
+   "new": "Dormouse",
+   "status": "kept-real"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "shrew",
+   "id": "hedgerow-shrew",
+   "old": "Hedgerow Shrew",
+   "new": "Common Shrew",
+   "status": "renamed"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "slow-worm",
+   "id": "slow-worm",
+   "old": "Slow-worm",
+   "new": "Slow-worm",
+   "status": "kept-real"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "opossum",
+   "id": "opossum-faker",
+   "old": "Opossum Faker",
+   "new": "Virginia Opossum",
+   "status": "renamed"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "robin",
+   "id": "robin-redbreast",
+   "old": "Robin Redbreast",
+   "new": "Robin Redbreast",
+   "status": "kept-real"
+  },
+  {
+   "map": 1,
+   "list": "mf/main",
+   "creature": "caterpillar",
+   "id": "spitfire-sawfly-grubs",
+   "old": "Spitfire Sawfly Grubs",
+   "new": "Spitfire Grub",
+   "status": "renamed"
+  },
+  {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "crow",
+   "id": "field-crow",
+   "old": "Field Crow",
+   "new": "Hooded Crow",
+   "status": "renamed"
+  },
+  {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "mouse",
+   "id": "field-mouse",
+   "old": "Field Mouse",
+   "new": "Field Mouse",
+   "status": "kept-real"
+  },
+  {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "salamander",
+   "id": "red-backed-salamander",
+   "old": "Red-backed Salamander",
+   "new": "Red-backed Salamander",
+   "status": "kept-real"
+  },
+  {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "springtail",
+   "id": "springtail-hopper",
+   "old": "Springtail Hopper",
+   "new": "Springtail",
+   "status": "renamed"
+  },
+  {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "pond skater",
+   "id": "puddle-skimmer",
+   "old": "Puddle Skimmer",
+   "new": "Pond Skater",
+   "status": "renamed"
+  },
+  {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "jay",
+   "id": "jay-pilferer",
+   "old": "Jay Pilferer",
+   "new": "Eurasian Jay",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "thrush",
+   "id": "anvil-thrush",
+   "old": "Anvil Thrush",
+   "new": "Song Thrush",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "conch",
+   "id": "conch-crawler",
+   "old": "Conch Crawler",
+   "new": "Conch",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "crab",
+   "id": "driftwood-crab",
+   "old": "Driftwood Crab",
+   "new": "Driftwood Crab",
+   "status": "kept-owner",
+   "why": "owner's Driftwood Crab (CONTENT2)"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "limpet",
+   "id": "limpet-clinger",
+   "old": "Limpet Clinger",
+   "new": "Limpet",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "hermit crab",
+   "id": "open-ocean-hermit-crab",
+   "old": "Open-Ocean Hermit Crab",
+   "new": "Hermit Crab",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "oystercatcher",
+   "id": "oystercatcher",
+   "old": "Oystercatcher",
+   "new": "Oystercatcher",
+   "status": "kept-real"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "starfish",
+   "id": "rock-pool-starfish",
+   "old": "Rock Pool Starfish",
+   "new": "Common Starfish",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "sea turtle",
+   "id": "sea-turtle-elder",
+   "old": "Sea Turtle Elder",
+   "new": "Green Sea Turtle",
+   "status": "renamed"
+  },
+  {
+   "map": 3,
+   "list": "mb/main",
+   "creature": "sea urchin",
+   "id": "collector-urchin",
+   "old": "Collector Urchin",
+   "new": "Collector Urchin",
+   "status": "kept-real"
+  },
+  {
+   "map": 3,
+   "list": "mb/mg",
+   "creature": "octopus",
+   "id": "octopus-tactician",
+   "old": "Octopus Tactician",
+   "new": "Common Octopus",
+   "status": "renamed"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "beaver",
+   "id": "beaver-builder",
+   "old": "Beaver Builder",
+   "new": "Beaver",
+   "status": "renamed"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "muskrat",
+   "id": "muskrat-reedgatherer",
+   "old": "Muskrat Reedgatherer",
+   "new": "Muskrat",
+   "status": "renamed"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "algae",
+   "id": "pond-algae",
+   "old": "Pond Algae",
+   "new": "Pond Algae",
+   "status": "kept-real"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "raft spider",
+   "id": "raft-spider",
+   "old": "Raft Spider",
+   "new": "Raft Spider",
+   "status": "kept-real"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "grass snake",
+   "id": "grass-snake",
+   "old": "Grass Snake",
+   "new": "Grass Snake",
+   "status": "kept-real"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "sturgeon",
+   "id": "old-sturgeon",
+   "old": "Old Sturgeon",
+   "new": "Sturgeon",
+   "status": "renamed"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "vole",
+   "id": "water-vole",
+   "old": "Water Vole",
+   "new": "Water Vole",
+   "status": "kept-real"
+  },
+  {
+   "map": 4,
+   "list": "mp/main",
+   "creature": "frog",
+   "id": "lotus-frog",
+   "old": "Lotus Frog",
+   "new": "Green Frog",
+   "status": "renamed"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "sanderling",
+   "id": "beachcomber-sanderling",
+   "old": "Beachcomber Sanderling",
+   "new": "Sanderling",
+   "status": "renamed"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "cormorant",
+   "id": "cormorant",
+   "old": "Cormorant",
+   "new": "Cormorant",
+   "status": "kept-owner",
+   "why": "owner 11-08 #15: simple names (ENG37)"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "gannet",
+   "id": "gannet-nestweaver",
+   "old": "Gannet Nestweaver",
+   "new": "Northern Gannet",
+   "status": "renamed"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "kittiwake",
+   "id": "kittiwake-flock",
+   "old": "Kittiwake Flock",
+   "new": "Kittiwake",
+   "status": "renamed"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "puffin",
+   "id": "puffin-diver",
+   "old": "Puffin Diver",
+   "new": "Atlantic Puffin",
+   "status": "renamed"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "razorbill",
+   "id": "razorbill",
+   "old": "Razorbill",
+   "new": "Razorbill",
+   "status": "kept-real"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "great skua",
+   "id": "great-skua",
+   "old": "Great Skua",
+   "new": "Great Skua",
+   "status": "kept-real"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "peregrine falcon",
+   "id": "peregrine-stooper",
+   "old": "Peregrine Stooper",
+   "new": "Peregrine Falcon",
+   "status": "renamed"
+  },
+  {
+   "map": 5,
+   "list": "mc/main",
+   "creature": "grey seal",
+   "id": "grey-seal-bull",
+   "old": "Grey Seal Bull",
+   "new": "Grey Seal",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "caiman",
+   "id": "cypress-root-lurker",
+   "old": "Black Caiman",
+   "new": "Black Caiman",
+   "status": "kept-real"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "crocodile",
+   "id": "crocodile-ambusher",
+   "old": "Crocodile Ambusher",
+   "new": "Nile Crocodile",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "hare",
+   "id": "marsh-mallow-hare",
+   "old": "Marsh-mallow Hare",
+   "new": "Brown Hare",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "mudpuppy",
+   "id": "mudpuppy",
+   "old": "Mudpuppy",
+   "new": "Mudpuppy",
+   "status": "kept-real"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "nutria",
+   "id": "nutria-reedcutter",
+   "old": "Nutria Reedcutter",
+   "new": "Nutria",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "alligator",
+   "id": "swamp-alligator",
+   "old": "Swamp Alligator",
+   "new": "American Alligator",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "fire ant",
+   "id": "fire-ant-raft",
+   "old": "Fire Ant Raft",
+   "new": "Fire Ant",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "flatworm",
+   "id": "planarian-splitter",
+   "old": "Planarian",
+   "new": "Planarian",
+   "status": "kept-owner",
+   "why": "owner rename 2026-11-08 (FOLD5)"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "cottonmouth",
+   "id": "cottonmouth-matriarch",
+   "old": "Cottonmouth Matriarch",
+   "new": "Cottonmouth",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/main",
+   "creature": "anhinga",
+   "id": "anhinga-spearbird",
+   "old": "Anhinga Spearbird",
+   "new": "Anhinga",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/ms",
+   "creature": "python",
+   "id": "constrictor-coil",
+   "old": "Constrictor Coil",
+   "new": "Burmese Python",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/ms",
+   "creature": "newt",
+   "id": "newt-doctor",
+   "old": "Newt Doctor",
+   "new": "Eastern Newt",
+   "status": "renamed"
+  },
+  {
+   "map": 6,
+   "list": "mw/ms",
+   "creature": "carp",
+   "id": "river-carp",
+   "old": "River Carp",
+   "new": "Common Carp",
+   "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "maggot",
+   "id": "rot-swollen-carcass",
+   "old": "Blowfly Maggots",
+   "new": "Blowfly Maggots",
+   "status": "kept-real"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "lamprey",
+   "id": "lamprey",
+   "old": "Lamprey",
+   "new": "Lamprey",
+   "status": "kept-real"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "mosquito",
+   "id": "mosquito-cloud",
+   "old": "Mosquito Cloud",
+   "new": "Mosquito",
+   "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "bittern",
+   "id": "booming-bittern",
+   "old": "Booming Bittern",
+   "new": "Eurasian Bittern",
+   "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "matamata turtle",
+   "id": "matamata",
+   "old": "Matamata",
+   "new": "Matamata",
+   "status": "kept-real"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "gar",
+   "id": "alligator-gar",
+   "old": "Alligator Gar",
+   "new": "Alligator Gar",
+   "status": "kept-real"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "bat",
+   "id": "barrow-leech-bat",
+   "old": "Barrow Leech",
+   "new": "Common Vampire Bat",
+   "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "m8/mm",
+   "creature": "leech",
+   "id": "bog-leech",
+   "old": "Bog Leech",
+   "new": "Medicinal Leech",
+   "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "m8/mm",
+   "creature": "firefly",
+   "id": "willow-o-wisp",
+   "old": "Marsh Firefly",
+   "new": "Firefly",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "grub",
+   "id": "compost-grub",
+   "old": "Compost Grub",
+   "new": "Chafer Grub",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "capybara",
+   "id": "baby-horned-capybara",
+   "old": "Baby Horned Capybara",
+   "new": "Capybara",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "fungus gnat",
+   "id": "fungus-gnat-cloud",
+   "old": "Fungus Gnat Cloud",
+   "new": "Fungus Gnat",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "shieldbug",
+   "id": "hawthorn-shieldbug",
+   "old": "Hawthorn Shieldbug",
+   "new": "Hawthorn Shieldbug",
+   "status": "kept-real"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "leopard slug",
+   "id": "leopard-slug",
+   "old": "Leopard Slug",
+   "new": "Leopard Slug",
+   "status": "kept-real"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "cicada",
+   "id": "amber-cicada",
+   "old": "Amber Cicada",
+   "new": "Cicada",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "millipede",
+   "id": "millipede-hauler",
+   "old": "Millipede Hauler",
+   "new": "Millipede",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "puffball",
+   "id": "puffball-bombardier",
+   "old": "Puffball",
+   "new": "Puffball",
+   "status": "kept-owner",
+   "why": "owner rename 2026-11-13 (FOLD5)"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "beetle",
+   "id": "corpse-flower-beetle",
+   "old": "Corpse-flower Beetle",
+   "new": "Burying Beetle",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/main",
+   "creature": "mushroom",
+   "id": "phoenix-mushrooms",
+   "old": "Honey Fungus",
+   "new": "Honey Fungus",
+   "status": "kept-owner",
+   "why": "owner vet pass 2026-11-25 (CARDVET1a)"
+  },
+  {
+   "map": 8,
+   "list": "mu/mz",
+   "creature": "gnat",
+   "id": "plague-gnat-cloud",
+   "old": "Plague Gnat Cloud",
+   "new": "Gnat",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/mz",
+   "creature": "worm",
+   "id": "rootworm-colony",
+   "old": "Rootworm Colony",
+   "new": "Rootworm",
+   "status": "renamed"
+  },
+  {
+   "map": 8,
+   "list": "mu/mz",
+   "creature": "bombardier beetle",
+   "id": "bombardier-beetle",
+   "old": "Bombardier Beetle",
+   "new": "Bombardier Beetle",
+   "status": "kept-real"
+  },
+  {
+   "map": 8,
+   "list": "mu/mz",
+   "creature": "fungal colossus",
+   "id": "fungal-colossus",
+   "old": "Fungal Colossus",
+   "new": "Fungal Colossus",
+   "status": "kept-real"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "butterfly",
+   "id": "clover-butterfly",
+   "old": "Clover Butterfly",
+   "new": "Clouded Yellow",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "ladybird",
+   "id": "ladybird-guard",
+   "old": "Ladybird Guard",
+   "new": "Ladybird",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "bark beetle",
+   "id": "barkplate-beetle",
+   "old": "Barkplate Beetle",
+   "new": "Bark Beetle",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "bison",
+   "id": "bison-bulldozer",
+   "old": "Bison Bulldozer",
+   "new": "American Bison",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "fox",
+   "id": "cunning-vixen",
+   "old": "Cunning Vixen",
+   "new": "Red Fox",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "orb-weaver spider",
+   "id": "gallery-orb-weaver",
+   "old": "Gallery Orb-Weaver",
+   "new": "Orb-weaver Spider",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "deer",
+   "id": "fawn-scout",
+   "old": "Fawn Scout",
+   "new": "White-tailed Deer",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "porcupine",
+   "id": "quillguard",
+   "old": "Quillguard",
+   "new": "Porcupine",
+   "status": "renamed"
+  },
+  {
+   "map": 9,
+   "list": "mh/main",
+   "creature": "mole",
+   "id": "quarry-mole",
+   "old": "Quarry Mole",
+   "new": "European Mole",
+   "status": "renamed"
+  },
+  {
+   "map": 10,
+   "list": "mr/main",
+   "creature": "bear",
+   "id": "bear-cub",
+   "old": "Bear Cub",
+   "new": "Bear Cub",
+   "status": "kept-real"
+  },
+  {
+   "map": 10,
+   "list": "mr/main",
+   "creature": "woodpecker",
+   "id": "redwood-woodpecker",
+   "old": "Redwood Woodpecker",
+   "new": "Pileated Woodpecker",
+   "status": "renamed"
+  },
+  {
+   "map": 10,
+   "list": "mr/main",
+   "creature": "monarch butterfly",
+   "id": "monarch-wingblade",
+   "old": "Monarch Wingblade",
+   "new": "Monarch Butterfly",
+   "status": "renamed"
+  },
+  {
+   "map": 10,
+   "list": "mr/main",
+   "creature": "pine marten",
+   "id": "pine-marten",
+   "old": "Pine Marten",
+   "new": "Pine Marten",
+   "status": "kept-real"
+  },
+  {
+   "map": 10,
+   "list": "mr/main",
+   "creature": "elk",
+   "id": "roosevelt-elk",
+   "old": "Roosevelt Elk",
+   "new": "Roosevelt Elk",
+   "status": "kept-real"
+  },
+  {
+   "map": 10,
+   "list": "mr/main",
+   "creature": "snail",
+   "id": "banana-slug",
+   "old": "Banana Slug",
+   "new": "Banana Slug",
+   "status": "kept-real"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "moth",
+   "id": "garden-tiger-moth",
+   "old": "Garden Tiger Moth",
+   "new": "Garden Tiger Moth",
+   "status": "kept-real"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "glow-worm",
+   "id": "glow-worm",
+   "old": "Glow-worm",
+   "new": "Glow-worm",
+   "status": "kept-real"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "owl",
+   "id": "ent",
+   "old": "Barn Owl",
+   "new": "Barn Owl",
+   "status": "kept-real"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "carrion fly",
+   "id": "carrion-fly-swarm",
+   "old": "Carrion Fly Swarm",
+   "new": "Carrion Fly",
+   "status": "renamed"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "stoat",
+   "id": "stoat-cutthroat",
+   "old": "Stoat Cutthroat",
+   "new": "Stoat",
+   "status": "renamed"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "strangler fig",
+   "id": "strangler-vine",
+   "old": "Strangler Fig",
+   "new": "Strangler Fig",
+   "status": "kept-real"
+  },
+  {
+   "map": 11,
+   "list": "mo/main",
+   "creature": "wolf spider",
+   "id": "wolf-spider-mother",
+   "old": "Wolf Spider Mother",
+   "new": "Wolf Spider",
+   "status": "renamed"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "horseshoe crab",
+   "id": "horseshoe-crab",
+   "old": "Horseshoe Crab",
+   "new": "Horseshoe Crab",
+   "status": "kept-real"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "monitor lizard",
+   "id": "mangrove-monitor",
+   "old": "Mangrove Monitor",
+   "new": "Water Monitor",
+   "status": "renamed"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "sea krait",
+   "id": "banded-sea-krait",
+   "old": "Banded Sea Krait",
+   "new": "Banded Sea Krait",
+   "status": "kept-real"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "ray",
+   "id": "electric-ray",
+   "old": "Electric Ray",
+   "new": "Electric Ray",
+   "status": "kept-real"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "fishing cat",
+   "id": "fishing-cat",
+   "old": "Fishing Cat",
+   "new": "Fishing Cat",
+   "status": "kept-real"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "fiddler crab",
+   "id": "ironclaw-fiddler",
+   "old": "Ironclaw Fiddler",
+   "new": "Fiddler Crab",
+   "status": "renamed"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "manatee",
+   "id": "mangrove-manatee",
+   "old": "Mangrove Manatee",
+   "new": "Manatee",
+   "status": "renamed"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "leafy sea dragon",
+   "id": "leafy-sea-dragon",
+   "old": "Kelpmask Sea Dragon",
+   "new": "Leafy Sea Dragon",
+   "status": "renamed"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "proboscis monkey",
+   "id": "proboscis-monkey",
+   "old": "Proboscis Monkey",
+   "new": "Proboscis Monkey",
+   "status": "kept-real"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "archerfish",
+   "id": "archerfish",
+   "old": "Archerfish",
+   "new": "Archerfish",
+   "status": "kept-real"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "mudskipper",
+   "id": "mangrove-mudskipper",
+   "old": "Mangrove Mudskipper",
+   "new": "Mudskipper",
+   "status": "renamed"
+  },
+  {
+   "map": 12,
+   "list": "mk/main",
+   "creature": "kingfisher",
+   "id": "mangrove-kingfisher",
+   "old": "Mangrove Kingfisher",
+   "new": "Kingfisher",
+   "status": "renamed"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "jellyfish",
+   "id": "lions-mane-jelly",
+   "old": "Lion's Mane Jelly",
+   "new": "Lion's Mane Jelly",
+   "status": "kept-real"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "lionfish",
+   "id": "lionfish",
+   "old": "Lionfish",
+   "new": "Lionfish",
+   "status": "kept-real"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "eel",
+   "id": "conger-eel",
+   "old": "Conger Eel",
+   "new": "Conger Eel",
+   "status": "kept-real"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "dolphin",
+   "id": "dolphin-knight",
+   "old": "Dolphin Outrider",
+   "new": "Helmeted Dolphin",
+   "status": "renamed"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "pika",
+   "id": "pika-hoarder",
+   "old": "Pika Hoarder",
+   "new": "Pika",
+   "status": "renamed"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "moray eel",
+   "id": "moray-ambusher",
+   "old": "Moray Ambusher",
+   "new": "Moray Eel",
+   "status": "renamed"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "lobster",
+   "id": "grotto-lobster",
+   "old": "Grotto Lobster",
+   "new": "European Lobster",
+   "status": "renamed"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "shrimp",
+   "id": "pistol-shrimp",
+   "old": "Pistol Shrimp",
+   "new": "Pistol Shrimp",
+   "status": "kept-real"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "shark",
+   "id": "nurse-shark",
+   "old": "Nurse Shark",
+   "new": "Nurse Shark",
+   "status": "kept-real"
+  },
+  {
+   "map": 13,
+   "list": "m2/main",
+   "creature": "fish",
+   "id": "flashlight-fish",
+   "old": "Flashlight Fish",
+   "new": "Flashlight Fish",
+   "status": "kept-real"
+  },
+  {
+   "map": 14,
+   "list": "m7/main",
+   "creature": "giant clam",
+   "id": "giant-clam",
+   "old": "Giant Clam",
+   "new": "Giant Clam",
+   "status": "kept-real"
+  },
+  {
+   "map": 14,
+   "list": "m7/main",
+   "creature": "krill",
+   "id": "krill-swarm",
+   "old": "Krill Swarm",
+   "new": "Krill",
+   "status": "renamed"
+  },
+  {
+   "map": 14,
+   "list": "m7/main",
+   "creature": "coral",
+   "id": "coral-polyp-colony",
+   "old": "Coral Polyp Colony",
+   "new": "Coral",
+   "status": "renamed"
+  },
+  {
+   "map": 14,
+   "list": "m7/main",
+   "creature": "clownfish",
+   "id": "clownfish-scout",
+   "old": "Clownfish Scout",
+   "new": "Clownfish",
+   "status": "renamed"
+  },
+  {
+   "map": 14,
+   "list": "m7/main",
+   "creature": "sea slug",
+   "id": "royal-flush-sea-slug",
+   "old": "Royal Flush Sea Slug",
+   "new": "Royal Flush Sea Slug",
+   "status": "kept-owner",
+   "why": "owner named it 2026-12-05 01:43 (\"Royal flush sea slug\")"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "cuttlefish",
+   "id": "cuttlefish-illusionist",
+   "old": "Cuttlefish Illusionist",
+   "new": "Common Cuttlefish",
+   "status": "renamed"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "hammerhead shark",
+   "id": "hammerhead-shark",
+   "old": "Hammerhead Shark",
+   "new": "Hammerhead Shark",
+   "status": "kept-real"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "humpback whale",
+   "id": "humpback-elder",
+   "old": "Humpback Elder",
+   "new": "Humpback Whale",
+   "status": "renamed"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "wrasse",
+   "id": "cleaner-wrasse",
+   "old": "Cleaner Wrasse",
+   "new": "Cleaner Wrasse",
+   "status": "kept-real"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "blue-ringed octopus",
+   "id": "blue-ringed-octopus",
+   "old": "Blue-ringed Octopus",
+   "new": "Blue-ringed Octopus",
+   "status": "kept-real"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "barracuda",
+   "id": "great-barracuda",
+   "old": "Great Barracuda",
+   "new": "Great Barracuda",
+   "status": "kept-real"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "mantis shrimp",
+   "id": "mantis-shrimp",
+   "old": "Mantis Shrimp",
+   "new": "Mantis Shrimp",
+   "status": "kept-real"
+  },
+  {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "manta ray",
+   "id": "reef-manta-glider",
+   "old": "Reef Manta Glider",
+   "new": "Reef Manta Ray",
+   "status": "renamed"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "swift",
+   "id": "gale-swift",
+   "old": "Gale Swift",
+   "new": "Common Swift",
+   "status": "renamed"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "horse",
+   "id": "cataphract-destrier",
+   "old": "Gilded Roadwarden",
+   "new": "Barded Horse",
+   "status": "renamed"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "pronghorn",
+   "id": "pronghorn-racer",
+   "old": "Pronghorn Racer",
+   "new": "Pronghorn",
+   "status": "renamed"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "viper",
+   "id": "grass-viper",
+   "old": "Grass Viper",
+   "new": "European Adder",
+   "status": "renamed"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "zebra",
+   "id": "plains-zebra",
+   "old": "Plains Zebra",
+   "new": "Plains Zebra",
+   "status": "kept-real"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "mallard",
+   "id": "mallard-marauder",
+   "old": "Mallard Marauder",
+   "new": "Mallard",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "giraffe",
+   "id": "acacia-giraffe",
+   "old": "Acacia Giraffe",
+   "new": "Giraffe",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "hyena",
+   "id": "dust-hyena",
+   "old": "Dust Hyena",
+   "new": "Spotted Hyena",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "elephant",
+   "id": "marula-elephant",
+   "old": "Marula Elephant",
+   "new": "African Elephant",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "vervet monkey",
+   "id": "marula-monkey",
+   "old": "Marula Monkey",
+   "new": "Vervet Monkey",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "langur",
+   "id": "howdah-archers",
+   "old": "Howdah Archers",
+   "new": "Howdah Langurs",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "cobra",
+   "id": "spitting-cobra",
+   "old": "Spitting Cobra",
+   "new": "Spitting Cobra",
+   "status": "kept-real"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "cheetah",
+   "id": "savanna-cheetah",
+   "old": "Savanna Cheetah",
+   "new": "Cheetah",
+   "status": "renamed"
+  },
+  {
+   "map": 17,
+   "list": "m5/main",
+   "creature": "rhino",
+   "id": "siege-rhino",
+   "old": "Siege Rhino",
+   "new": "Armoured Rhino",
+   "status": "renamed"
+  },
+  {
+   "map": 18,
+   "list": "my/main",
+   "creature": "dhole",
+   "id": "dhole-runner",
+   "old": "Dhole Runner",
+   "new": "Dhole",
+   "status": "renamed"
+  },
+  {
+   "map": 18,
+   "list": "my/main",
+   "creature": "gorilla",
+   "id": "silverback-brawler",
+   "old": "Silverback Brawler",
+   "new": "Mountain Gorilla",
+   "status": "renamed"
+  },
+  {
+   "map": 18,
+   "list": "my/main",
+   "creature": "kinkajou",
+   "id": "kinkajou-lurker",
+   "old": "Kinkajou Lurker",
+   "new": "Kinkajou",
+   "status": "renamed"
+  },
+  {
+   "map": 18,
+   "list": "my/main",
+   "creature": "jaguar",
+   "id": "jaguar-stalker",
+   "old": "Jaguar Stalker",
+   "new": "Jaguar",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "armadillo",
+   "id": "armadillo-guard",
+   "old": "Armadillo Guard",
+   "new": "Nine-banded Armadillo",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "jackal",
+   "id": "dune-jackal",
+   "old": "Dune Jackal",
+   "new": "Golden Jackal",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "roadrunner",
+   "id": "roadrunner-courier",
+   "old": "Roadrunner Courier",
+   "new": "Greater Roadrunner",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "widow spider",
+   "id": "sand-widow",
+   "old": "Sand Widow",
+   "new": "Black Widow",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "antlion",
+   "id": "antlion-pit",
+   "old": "Antlion Pit",
+   "new": "Antlion",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "frilled lizard",
+   "id": "frillneck-duelist",
+   "old": "Frillneck Duelist",
+   "new": "Frilled Lizard",
+   "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "kestrel",
+   "id": "dust-devil-kestrel",
+   "old": "Dust-devil Kestrel",
+   "new": "Common Kestrel",
+   "status": "renamed"
+  },
+  {
+   "map": 20,
+   "list": "mpd/main",
+   "creature": "camel",
+   "id": "dromedary",
+   "old": "Dromedary",
+   "new": "Dromedary",
+   "status": "kept-real"
+  },
+  {
+   "map": 20,
+   "list": "mpd/main",
+   "creature": "fennec fox",
+   "id": "fennec-fox",
+   "old": "Fennec Fox",
+   "new": "Fennec Fox",
+   "status": "kept-real"
+  },
+  {
+   "map": 20,
+   "list": "mpd/main",
+   "creature": "rat",
+   "id": "hollow-belly-rat",
+   "old": "Hollow-belly Rat",
+   "new": "Brown Rat",
+   "status": "renamed"
+  },
+  {
+   "map": 20,
+   "list": "mpd/main",
+   "creature": "horned lizard",
+   "id": "horned-lizard",
+   "old": "Horned Lizard",
+   "new": "Horned Lizard",
+   "status": "kept-real"
+  },
+  {
+   "map": 20,
+   "list": "mpd/main",
+   "creature": "oryx",
+   "id": "pale-oryx",
+   "old": "Pale Oryx",
+   "new": "Arabian Oryx",
+   "status": "renamed"
+  },
+  {
+   "map": 20,
+   "list": "mpd/main",
+   "creature": "cactus",
+   "id": "barrel-cactus",
+   "old": "Barrel Cactus",
+   "new": "Barrel Cactus",
+   "status": "kept-real"
+  },
+  {
+   "map": 21,
+   "list": "mt/main",
+   "creature": "red squirrel",
+   "id": "cone-cutter-squirrel",
+   "old": "Cone-cutter Squirrel",
+   "new": "Red Squirrel",
+   "status": "renamed"
+  },
+  {
+   "map": 21,
+   "list": "mt/main",
+   "creature": "crossbill",
+   "id": "pinecone-crossbill",
+   "old": "Pinecone Crossbill",
+   "new": "Red Crossbill",
+   "status": "renamed"
+  },
+  {
+   "map": 21,
+   "list": "mt/main",
+   "creature": "wolf",
+   "id": "timber-wolf-pack",
+   "old": "Timber Wolf Pack Leader",
+   "new": "Grey Wolf",
+   "status": "renamed"
+  },
+  {
+   "map": 21,
+   "list": "mt/main",
+   "creature": "caribou",
+   "id": "woodland-caribou",
+   "old": "Woodland Caribou",
+   "new": "Woodland Caribou",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "ringed seal",
+   "id": "ringed-seal",
+   "old": "Ringed Seal",
+   "new": "Ringed Seal",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "arctic tern",
+   "id": "arctic-tern",
+   "old": "Arctic Tern",
+   "new": "Arctic Tern",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "petrel",
+   "id": "ice-petrel",
+   "old": "Ice Petrel",
+   "new": "Snow Petrel",
+   "status": "renamed"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "beluga",
+   "id": "beluga",
+   "old": "Beluga",
+   "new": "Beluga",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "polar bear",
+   "id": "polar-bear",
+   "old": "Polar Bear",
+   "new": "Polar Bear",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "walrus",
+   "id": "walrus-icebreaker",
+   "old": "Walrus Icebreaker",
+   "new": "Walrus",
+   "status": "renamed"
+  },
+  {
+   "map": 22,
+   "list": "m6/main",
+   "creature": "pangolin",
+   "id": "pinecone-sapper",
+   "old": "Pinecone Sapper",
+   "new": "Pangolin",
+   "status": "renamed"
+  },
+  {
+   "map": 22,
+   "list": "m6/mif",
+   "creature": "harp seal",
+   "id": "harp-seal-pup",
+   "old": "Harp Seal Pup",
+   "new": "Harp Seal",
+   "status": "renamed"
+  },
+  {
+   "map": 22,
+   "list": "m6/mif",
+   "creature": "narwhal",
+   "id": "narwhal-lancer",
+   "old": "Narwhal Lancer",
+   "new": "Narwhal",
+   "status": "renamed"
+  },
+  {
+   "map": 22,
+   "list": "m6/mif",
+   "creature": "harbor seal",
+   "id": "harbor-seal",
+   "old": "Harbor Seal",
+   "new": "Harbor Seal",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/mif",
+   "creature": "snowy owl",
+   "id": "snow-owl-sentinel",
+   "old": "Snow Owl Sentinel",
+   "new": "Snowy Owl",
+   "status": "renamed"
+  },
+  {
+   "map": 22,
+   "list": "m6/mif",
+   "creature": "seal",
+   "id": "bearded-seal",
+   "old": "Bearded Seal",
+   "new": "Bearded Seal",
+   "status": "kept-real"
+  },
+  {
+   "map": 22,
+   "list": "m6/mif",
+   "creature": "whale",
+   "id": "bowhead-whale",
+   "old": "Bowhead Whale",
+   "new": "Bowhead Whale",
+   "status": "kept-real"
+  },
+  {
+   "map": 23,
+   "list": "mi/main",
+   "creature": "yak",
+   "id": "glacier-yak",
+   "old": "Glacier Yak",
+   "new": "Yak",
+   "status": "renamed"
+  },
+  {
+   "map": 23,
+   "list": "mi/main",
+   "creature": "lemming",
+   "id": "lemming-swarm",
+   "old": "Lemming Swarm",
+   "new": "Lemming",
+   "status": "renamed"
+  },
+  {
+   "map": 23,
+   "list": "mi/main",
+   "creature": "arctic fox",
+   "id": "arctic-fox-raider",
+   "old": "Arctic Fox Raider",
+   "new": "Arctic Fox",
+   "status": "renamed"
+  },
+  {
+   "map": 23,
+   "list": "mi/main",
+   "creature": "greenland shark",
+   "id": "greenland-shark",
+   "old": "Greenland Shark",
+   "new": "Greenland Shark",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/main",
+   "creature": "chamois",
+   "id": "chamois-leaper",
+   "old": "Chamois Leaper",
+   "new": "Chamois",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/main",
+   "creature": "snow leopard",
+   "id": "caldera-snow-leopard",
+   "old": "Caldera Snow Leopard",
+   "new": "Snow Leopard",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/main",
+   "creature": "ibex",
+   "id": "ibex-rockcaller",
+   "old": "Ibex Rockcaller",
+   "new": "Alpine Ibex",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/main",
+   "creature": "lammergeier",
+   "id": "ossuary-lammergeier",
+   "old": "Ossuary Lammergeier",
+   "new": "Lammergeier",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "lynx",
+   "id": "bramblewood-lynx",
+   "old": "Bramblewood Lynx",
+   "new": "Lynx",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "olm",
+   "id": "cave-olm",
+   "old": "Cave Olm",
+   "new": "Cave Olm",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "squid",
+   "id": "colossal-squid",
+   "old": "Colossal Squid",
+   "new": "Colossal Squid",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "dung beetle",
+   "id": "dung-beetle",
+   "old": "Dung Beetle",
+   "new": "Dung Beetle",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "echidna",
+   "id": "echidna-quillshot",
+   "old": "Echidna Quillshot",
+   "new": "Short-beaked Echidna",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "fulmar",
+   "id": "fulmar-spitter",
+   "old": "Fulmar Spitter",
+   "new": "Fulmar Spitter",
+   "status": "kept-owner",
+   "why": "owner card"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "huntsman spider",
+   "id": "giant-cave-huntsman",
+   "old": "Giant Cave Huntsman",
+   "new": "Huntsman Spider",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "weasel",
+   "id": "hedge-weasel",
+   "old": "Hedge Weasel",
+   "new": "Least Weasel",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "hoopoe",
+   "id": "hoopoe-herald",
+   "old": "Hoopoe Herald",
+   "new": "Hoopoe",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "lyrebird",
+   "id": "lyrebird-mimic",
+   "old": "Lyrebird Mimic",
+   "new": "Superb Lyrebird",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "cape buffalo",
+   "id": "magma-titan",
+   "old": "Cape Buffalo",
+   "new": "Cape Buffalo",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "platypus",
+   "id": "platypus-spur",
+   "old": "Platypus",
+   "new": "Platypus",
+   "status": "kept-owner",
+   "why": "owner rename 2026-11-07 (FOLD5)"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "desman",
+   "id": "pyrenean-desman",
+   "old": "Pyrenean Desman",
+   "new": "Pyrenean Desman",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "wolverine",
+   "id": "ravenous-wolverine",
+   "old": "Ravenous Wolverine",
+   "new": "Wolverine",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "chough",
+   "id": "red-billed-chough",
+   "old": "Red-billed Chough",
+   "new": "Red-billed Chough",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "squirrel",
+   "id": "seed-cache-squirrel",
+   "old": "Seed-cache Squirrel",
+   "new": "Grey Squirrel",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "turtle",
+   "id": "stone-turtle-warden",
+   "old": "Stone Turtle Warden",
+   "new": "Painted Turtle",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "sunbittern",
+   "id": "sunbittern-strider",
+   "old": "Sunbittern Strider",
+   "new": "Sunbittern",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "swift fox",
+   "id": "swift-fox",
+   "old": "Swift Fox",
+   "new": "Swift Fox",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "swordfish",
+   "id": "swordfish-spearman",
+   "old": "Swordfish Spearman",
+   "new": "Swordfish",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "hawk",
+   "id": "talon-archer",
+   "old": "Talon Archer",
+   "new": "Red-tailed Hawk",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "pig",
+   "id": "truffle-piglet",
+   "old": "Truffle Piglet",
+   "new": "Pig",
+   "status": "renamed"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "weaver bird",
+   "id": "weaver-bird",
+   "old": "Weaver Bird",
+   "new": "Weaver Bird",
+   "status": "kept-real"
+  },
+  {
+   "map": 25,
+   "list": "m10/muc",
+   "creature": "whip spider",
+   "id": "whip-spider",
+   "old": "Whip Spider",
+   "new": "Whip Spider",
+   "status": "kept-real"
+  },
+  {
+   "map": 26,
+   "list": "mv/main",
+   "creature": "sparrow",
+   "id": "sparrow-chick",
+   "old": "Sparrow Chick",
+   "new": "House Sparrow",
+   "status": "renamed"
+  },
+  {
+   "map": 26,
+   "list": "mv/main",
+   "creature": "marmot",
+   "id": "alpine-marmot",
+   "old": "Alpine Marmot",
+   "new": "Alpine Marmot",
+   "status": "kept-real"
+  },
+  {
+   "map": 26,
+   "list": "mv/main",
+   "creature": "vulture",
+   "id": "stonedrop-vulture",
+   "old": "Stonedrop Vulture",
+   "new": "Egyptian Vulture",
+   "status": "renamed"
+  },
+  {
+   "map": 26,
+   "list": "mv/main",
+   "creature": "eagle owl",
+   "id": "eagle-owl-quartermaster",
+   "old": "Eagle-Owl Quartermaster",
+   "new": "Eagle-Owl",
+   "status": "renamed"
+  },
+  {
+   "map": 27,
+   "list": "m21/main",
+   "creature": "goose",
+   "id": "bar-headed-goose-leader",
+   "old": "Bar-headed Goose Leader",
+   "new": "Bar-headed Goose",
+   "status": "renamed"
+  },
+  {
+   "map": 27,
+   "list": "m21/main",
+   "creature": "bird",
+   "id": "snowcock",
+   "old": "Snowcock",
+   "new": "Snowcock",
+   "status": "kept-real"
+  },
+  {
+   "map": 27,
+   "list": "m21/main",
+   "creature": "spider",
+   "id": "himalayan-jumping-spider",
+   "old": "Himalayan Jumping Spider",
+   "new": "Himalayan Jumping Spider",
+   "status": "kept-real"
+  },
+  {
+   "map": 28,
+   "list": "m22/main",
+   "creature": "gecko",
+   "id": "cinder-gecko",
+   "old": "Cinder Gecko",
+   "new": "Tokay Gecko",
+   "status": "renamed"
+  },
+  {
+   "map": 28,
+   "list": "m22/main",
+   "creature": "ptarmigan",
+   "id": "ashwing-ptarmigan",
+   "old": "Ashwing Ptarmigan",
+   "new": "Rock Ptarmigan",
+   "status": "renamed"
+  },
+  {
+   "map": 28,
+   "list": "m22/main",
+   "creature": "tardigrade",
+   "id": "tardigrade",
+   "old": "Tardigrade",
+   "new": "Tardigrade",
+   "status": "kept-real"
+  },
+  {
+   "map": 29,
+   "list": "m3/main",
+   "creature": "boar",
+   "id": "basalt-boar",
+   "old": "Basalt Boar",
+   "new": "Wild Boar",
+   "status": "renamed"
+  },
+  {
+   "map": 29,
+   "list": "m3/main",
+   "creature": "hornet",
+   "id": "cinder-hornet",
+   "old": "Cinder Hornet",
+   "new": "European Hornet",
+   "status": "renamed"
+  },
+  {
+   "map": 30,
+   "list": "m9/main",
+   "creature": "centipede",
+   "id": "ember-centipede",
+   "old": "Ember Centipede",
+   "new": "Giant Centipede",
+   "status": "renamed"
+  },
+  {
+   "map": 30,
+   "list": "m9/main",
+   "creature": "honey badger",
+   "id": "honey-badger-fury",
+   "old": "Honey Badger Fury",
+   "new": "Honey Badger",
+   "status": "renamed"
+  },
+  {
+   "map": 30,
+   "list": "m9/main",
+   "creature": "lizard",
+   "id": "lava-lizard",
+   "old": "Lava Lizard",
+   "new": "Lava Lizard",
+   "status": "kept-real"
+  },
+  {
+   "map": 30,
+   "list": "m9/main",
+   "creature": "marine iguana",
+   "id": "magma-salamander",
+   "old": "Marine Iguana",
+   "new": "Marine Iguana",
+   "status": "kept-real"
+  },
+  {
+   "map": 31,
+   "list": "me/main",
+   "creature": "carrion beetle",
+   "id": "carrion-beetle",
+   "old": "Carrion Beetle",
+   "new": "Carrion Beetle",
+   "status": "kept-real"
+  },
+  {
+   "map": 32,
+   "list": "m11/main",
+   "creature": "mule",
+   "id": "pack-mule",
+   "old": "Pack Mule",
+   "new": "Pack Mule",
+   "status": "kept-real"
+  },
+  {
+   "map": 32,
+   "list": "m11/main",
+   "creature": "pill bug",
+   "id": "stalactite-golem",
+   "old": "Stalactite Pill Bug",
+   "new": "Common Pill Bug",
+   "status": "renamed"
+  },
+  {
+   "map": 32,
+   "list": "m11/mx",
+   "creature": "gaur",
+   "id": "granite-ox-golem",
+   "old": "Gaur",
+   "new": "Gaur",
+   "status": "kept-real"
+  },
+  {
+   "map": 32,
+   "list": "m11/mx",
+   "creature": "komodo dragon",
+   "id": "komodo-warlord",
+   "old": "Komodo Warlord",
+   "new": "Komodo Dragon",
+   "status": "renamed"
+  },
+  {
+   "map": 33,
+   "list": "m4/main",
+   "creature": "crayfish",
+   "id": "ghost-crayfish",
+   "old": "Ghost Crayfish",
+   "new": "Cave Crayfish",
+   "status": "renamed"
+  },
+  {
+   "map": 33,
+   "list": "m4/main",
+   "creature": "cavefish",
+   "id": "blind-cave-fish",
+   "old": "Blind Cave Fish",
+   "new": "Blind Cave Fish",
+   "status": "kept-real"
+  },
+  {
+   "map": 33,
+   "list": "m4/main",
+   "creature": "cave cricket",
+   "id": "cave-cricket",
+   "old": "Cave Cricket",
+   "new": "Cave Cricket",
+   "status": "kept-real"
+  },
+  {
+   "map": 33,
+   "list": "m4/main",
+   "creature": "pseudoscorpion",
+   "id": "cave-pseudoscorpion",
+   "old": "Cave Pseudoscorpion",
+   "new": "Pseudoscorpion",
+   "status": "renamed"
+  },
+  {
+   "map": 33,
+   "list": "m4/mn",
+   "creature": "spitting spider",
+   "id": "spitting-spider",
+   "old": "Spitting Spider",
+   "new": "Spitting Spider",
+   "status": "kept-real"
+  },
+  {
+   "map": 33,
+   "list": "m4/mjd",
+   "creature": "orca",
+   "id": "orca-vanguard",
+   "old": "Orca Vanguard",
+   "new": "Orca",
+   "status": "renamed"
+  },
+  {
+   "map": 34,
+   "list": "mwg/main",
+   "creature": "mink",
+   "id": "river-mink",
+   "old": "River Mink",
+   "new": "American Mink",
+   "status": "renamed"
+  },
+  {
+   "map": 34,
+   "list": "mwg/main",
+   "creature": "box turtle",
+   "id": "box-turtle",
+   "old": "Box Turtle",
+   "new": "Box Turtle",
+   "status": "kept-real"
+  },
+  {
+   "map": 34,
+   "list": "mwg/main",
+   "creature": "snapping turtle",
+   "id": "snapstick-turtle",
+   "old": "Snapstick Turtle",
+   "new": "Snapping Turtle",
+   "status": "renamed"
+  },
+  {
+   "map": 34,
+   "list": "mwg/main",
+   "creature": "mussel",
+   "id": "pearl-mussel-anchorer",
+   "old": "Pearl Mussel Anchorer",
+   "new": "Pearl Mussel",
+   "status": "renamed"
+  },
+  {
+   "map": 34,
+   "list": "mwg/main",
+   "creature": "fruit bat",
+   "id": "fruit-bat",
+   "old": "Fruit Bat",
+   "new": "Fruit Bat",
+   "status": "kept-real"
+  },
+  {
+   "map": 34,
+   "list": "mwg/main",
+   "creature": "oilbird",
+   "id": "oilbird",
+   "old": "Oilbird",
+   "new": "Oilbird",
+   "status": "kept-real"
+  },
+  {
+   "map": 35,
+   "list": "mbb/main",
+   "creature": "muntjac",
+   "id": "muntjac-barker",
+   "old": "Muntjac Barker",
+   "new": "Muntjac",
+   "status": "renamed"
+  },
+  {
+   "map": 35,
+   "list": "mbb/main",
+   "creature": "red panda",
+   "id": "red-panda",
+   "old": "Ringtail Red Panda",
+   "new": "Red Panda",
+   "status": "renamed"
+  },
+  {
+   "map": 35,
+   "list": "mbb/main",
+   "creature": "goat",
+   "id": "takin",
+   "old": "Takin",
+   "new": "Takin",
+   "status": "kept-real"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "hoatzin",
+   "id": "hoatzin",
+   "old": "Hoatzin",
+   "new": "Hoatzin",
+   "status": "kept-real"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "piranha",
+   "id": "piranha-shoal",
+   "old": "Piranha Shoal",
+   "new": "Red-bellied Piranha",
+   "status": "renamed"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "anaconda",
+   "id": "anaconda-coil",
+   "old": "Anaconda Coil",
+   "new": "Green Anaconda",
+   "status": "renamed"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "tapir",
+   "id": "tapir",
+   "old": "Saddle Tapir",
+   "new": "Lowland Tapir",
+   "status": "renamed"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "electric eel",
+   "id": "voltaic-eel",
+   "old": "Voltaic Eel",
+   "new": "Electric Eel",
+   "status": "renamed"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "swiftlet",
+   "id": "cave-swiftlet",
+   "old": "Cave Swiftlet",
+   "new": "Cave Swiftlet",
+   "status": "kept-real"
+  },
+  {
+   "map": 36,
+   "list": "mjr/main",
+   "creature": "glass frog",
+   "id": "glass-frog",
+   "old": "Glassbelly Frog",
+   "new": "Glass Frog",
+   "status": "renamed"
+  },
+  {
+   "map": 41,
+   "list": "m23/main",
+   "creature": "tortoise",
+   "id": "testudo-tortoise",
+   "old": "Testudo Tortoise",
+   "new": "Hermann's Tortoise",
+   "status": "renamed"
+  },
+  {
+   "map": 41,
+   "list": "m23/main",
+   "creature": "meerkat",
+   "id": "meerkat-burrower",
+   "old": "Meerkat Burrower",
+   "new": "Meerkat",
+   "status": "renamed"
+  },
+  {
+   "map": 41,
+   "list": "m23/main",
+   "creature": "fly",
+   "id": "tsetse-drainer",
+   "old": "Tsetse Drainer",
+   "new": "Tsetse Fly",
+   "status": "renamed"
+  },
+  {
+   "map": 41,
+   "list": "m23/main",
+   "creature": "snake",
+   "id": "rinkhals-spitter",
+   "old": "Rinkhals Spitter",
+   "new": "Rinkhals",
+   "status": "renamed"
+  },
+  {
+   "map": 42,
+   "list": "m24/main",
+   "creature": "swan",
+   "id": "gilded-swan-knight",
+   "old": "Gilded Swan Knight",
+   "new": "Gilded Swan",
+   "status": "renamed"
+  },
+  {
+   "map": 42,
+   "list": "m24/main",
+   "creature": "heron",
+   "id": "battlement-heron",
+   "old": "Battlement Heron",
+   "new": "Grey Heron",
+   "status": "renamed"
+  },
+  {
+   "map": 42,
+   "list": "m24/main",
+   "creature": "teal",
+   "id": "tax-collector-teal",
+   "old": "Tax-Collector Teal",
+   "new": "Coin Teal",
+   "status": "renamed"
+  }
+ ],
+ "laterCards": [
+  {
+   "id": "sanderling",
+   "old": "Sanderling",
+   "new": "Wavechaser Sanderling",
+   "kind": "later"
+  },
+  {
+   "id": "snow-leopard",
+   "old": "Snow Leopard",
+   "new": "Highland Snow Leopard",
+   "kind": "later"
+  }
+ ]
+}

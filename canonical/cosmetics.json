@@ -379,7 +379,7 @@
     },
     {
      "id": "card-skin:peregrine-stooper-stoop-lines",
-     "name": "Peregrine Stooper: Stoop Lines",
+     "name": "Peregrine Falcon: Stoop Lines",
      "rarity": "uncommon",
      "source": {
       "kind": "bossFirst",
@@ -524,7 +524,7 @@
     },
     {
      "id": "card-skin:snow-leopard-whiteout",
-     "name": "Snow Leopard: Whiteout",
+     "name": "Highland Snow Leopard: Whiteout",
      "rarity": "heroic",
      "source": {
       "kind": "milestone",

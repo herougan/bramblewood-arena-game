@@ -1,0 +1,184 @@
+Western Honey Bee|Abeille domestique|Westliche Honigbiene|Abeja melífera|Ape mellifera|Abelha-europeia|Pukyutan|மேற்கத்திய தேனீ|Lebah Madu Barat|西方蜜蜂|西方蜜蜂|セイヨウミツバチ|서양꿀벌
+Brown Trout|Truite fario|Bachforelle|Trucha común|Trota fario|Truta-de-rio|Brown Trout|பழுப்பு ட்ரவுட்|Trout Cokelat|褐鳟|褐鱒|ブラウントラウト|브라운송어
+Minnow|Vairon|Elritze|Piscardo|Sanguinerola|Peixe-ruivaco|Minnow|மின்னோ மீன்|Ikan Minnow|鲦鱼|鰷魚|ミノー|피래미
+Rock Pigeon|Pigeon biset|Felsentaube|Paloma bravía|Piccione selvatico|Pombo-comum|Kalapati|பாறைப் புறா|Merpati Batu|原鸽|原鴿|カワラバト|바위비둘기
+Andean Condor|Condor des Andes|Andenkondor|Cóndor andino|Condor delle Ande|Condor-dos-andes|Andean Condor|ஆண்டியன் கான்டார்|Kondor Andes|安第斯神鹫|安地斯神鷲|アンデスコンドル|안데스콘도르
+Badger|Blaireau|Dachs|Tejón|Tasso|Texugo|Badger|பேட்ஜர்|Luak|獾|獾|アナグマ|오소리
+Scorpion|Scorpion|Skorpion|Escorpión|Scorpione|Escorpião|Alakdan|தேள்|Kalajengking|蝎子|蠍子|サソリ|전갈
+Packrat|Rat à queue touffue|Buschratte|Rata cambalachera|Ratto di bosco|Rato-de-cauda-peluda|Packrat|பேக்ராட்|Tikus Penimbun|林鼠|林鼠|ウッドラット|우드랫
+Herring Gull|Goéland argenté|Silbermöwe|Gaviota argéntea|Gabbiano reale nordico|Gaivota-prateada|Seagull|ஹெர்ரிங் கடற்பறவை|Camar Herring|银鸥|銀鷗|セグロカモメ|재갈매기
+River Otter|Loutre de rivière|Flussotter|Nutria de río|Lontra di fiume|Lontra-de-rio|River Otter|ஆற்று நீர்நாய்|Berang-berang Sungai|河獭|河獺|カワウソ|강수달
+Bighorn Sheep|Mouflon des Rocheuses|Dickhornschaf|Borrego cimarrón|Montone delle Montagne Rocciose|Carneiro-selvagem-americano|Bighorn Sheep|பெரும்கொம்பு ஆடு|Domba Bighorn|大角羊|大角羊|オオツノヒツジ|큰뿔양
+Mountain Goat|Chèvre des montagnes|Schneeziege|Cabra blanca|Capra delle nevi|Cabra-das-rochosas|Kambing sa Bundok|மலை ஆடு|Kambing Gunung|雪羊|雪羊|シロイワヤギ|흰산양
+Hedgehog|Hérisson|Igel|Erizo|Riccio|Ouriço|Hedgehog|முள்ளெலி|Landak Kecil|刺猬|刺蝟|ハリネズミ|고슴도치
+Toco Toucan|Toucan toco|Riesentukan|Tucán toco|Tucano toco|Tucano-toco|Toco Toucan|டோகோ டூக்கன்|Tukan Toco|巨嘴鸟|巨嘴鳥|オニオオハシ|큰부리새
+Raccoon|Raton laveur|Waschbär|Mapache|Procione|Guaxinim|Raccoon|ரக்கூன்|Rakun|浣熊|浣熊|アライグマ|너구리
+Wood Ant|Fourmi rousse|Rote Waldameise|Hormiga roja de bosque|Formica rufa|Formiga-vermelha|Langgam|காட்டு எறும்பு|Semut Hutan|红褐林蚁|紅褐林蟻|ヨーロッパアカヤマアリ|숲개미
+Chipmunk|Tamia|Streifenhörnchen|Ardilla listada|Tamia|Esquilo-listrado|Chipmunk|சிப்மங்க்|Bajing Tanah|花栗鼠|花栗鼠|シマリス|다람쥐
+Field Cricket|Grillon champêtre|Feldgrille|Grillo campestre|Grillo campestre|Grilo-do-campo|Kuliglig|வயல் சிள்வண்டு|Jangkrik Ladang|田蟋蟀|田蟋蟀|エンマコオロギ|들귀뚜라미
+Common Shrew|Musaraigne carrelet|Waldspitzmaus|Musaraña común|Toporagno comune|Musaranho-comum|Common Shrew|பொது கூர்மூக்கெலி|Cerurut Biasa|普通鼩鼱|普通鼩鼱|トガリネズミ|뾰족뒤쥐
+Virginia Opossum|Opossum de Virginie|Nordamerikanisches Opossum|Zarigüeya de Virginia|Opossum della Virginia|Gambá-da-virgínia|Opossum|வர்ஜீனியா ஓப்பாசம்|Opossum Virginia|弗吉尼亚负鼠|維吉尼亞負鼠|バージニアオポッサム|버지니아주머니쥐
+Spitfire Grub|Larve de tenthrède|Spitfire-Larve|Larva de avispa sierra|Larva di tentredine|Larva de vespa-serra|Uod ng Spitfire|ஸ்பிட்ஃபயர் புழு|Larva Spitfire|喷火叶蜂幼虫|噴火葉蜂幼蟲|スピットファイアグラブ|스핏파이어 유충
+Hooded Crow|Corneille mantelée|Nebelkrähe|Corneja cenicienta|Cornacchia grigia|Gralha-cinzenta|Hooded Crow|பேட்டை காகம்|Gagak Berkerudung|冠鸦|冠鴉|ハイイロガラス|까마귀
+Springtail|Collembole|Springschwanz|Colémbolo|Collembolo|Colêmbolo|Springtail|ஸ்பிரிங்டெயில்|Ekorpegas|跳虫|跳蟲|トビムシ|톡토기
+Pond Skater|Gerris|Wasserläufer|Zapatero|Gerride|Alfaiate-de-água|Pond Skater|குளத்து வழுக்கி|Anggang-anggang|水黾|水黽|アメンボ|소금쟁이
+Eurasian Jay|Geai des chênes|Eichelhäher|Arrendajo euroasiático|Ghiandaia|Gaio-comum|Eurasian Jay|யூரேசிய ஜே|Jay Eurasia|松鸦|松鴉|カケス|어치
+Song Thrush|Grive musicienne|Singdrossel|Zorzal común|Tordo bottaccio|Tordo-músico|Song Thrush|பாடும் த்ரஷ்|Murai Penyanyi|欧歌鸫|歐歌鶇|ウタツグミ|노래지빠귀
+Conch|Lambi|Fechterschnecke|Caracola|Strombo|Concha-rainha|Kabibe|சங்கு|Kerang Konka|凤螺|鳳螺|ソデボラ|소라고둥
+Limpet|Patelle|Napfschnecke|Lapa|Patella|Lapa|Limpet|ஒட்டுச் சிப்பி|Siput Lapa|帽贝|帽貝|カサガイ|삿갓조개
+Hermit Crab|Bernard-l'ermite|Einsiedlerkrebs|Cangrejo ermitaño|Paguro|Caranguejo-eremita|Alimasag na Ermitanyo|துறவி நண்டு|Kelomang|寄居蟹|寄居蟹|ヤドカリ|소라게
+Common Starfish|Étoile de mer commune|Gemeiner Seestern|Estrella de mar común|Stella marina comune|Estrela-do-mar-comum|Bituin sa Dagat|பொது நட்சத்திர மீன்|Bintang Laut Biasa|普通海星|普通海星|マヒトデ|불가사리
+Green Sea Turtle|Tortue verte|Suppenschildkröte|Tortuga verde|Tartaruga verde|Tartaruga-verde|Pawikan|பச்சை கடல் ஆமை|Penyu Hijau|绿海龟|綠蠵龜|アオウミガメ|푸른바다거북
+Common Octopus|Poulpe commun|Gemeiner Krake|Pulpo común|Polpo comune|Polvo-comum|Pugita|பொது ஆக்டோபஸ்|Gurita Biasa|真蛸|真蛸|マダコ|문어
+Beaver|Castor|Biber|Castor|Castoro|Castor|Beaver|பீவர்|Berang-berang Kastor|河狸|河狸|ビーバー|비버
+Muskrat|Rat musqué|Bisamratte|Rata almizclera|Topo muschiato|Rato-almiscarado|Muskrat|மஸ்க்ராட்|Tikus Kesturi|麝鼠|麝鼠|マスクラット|사향쥐
+Sturgeon|Esturgeon|Stör|Esturión|Storione|Esturjão|Sturgeon|ஸ்டர்ஜன்|Ikan Sturgeon|鲟鱼|鱘魚|チョウザメ|철갑상어
+Green Frog|Grenouille verte|Grünfrosch|Rana verde|Rana verde|Rã-verde|Palaka|பச்சை தவளை|Katak Hijau|绿蛙|綠蛙|ミドリガエル|청개구리
+Sanderling|Bécasseau sanderling|Sanderling|Correlimos tridáctilo|Piovanello tridattilo|Pilrito-sanderlingo|Sanderling|சாண்டர்லிங்|Biru-laut Sanderling|三趾滨鹬|三趾濱鷸|ミユビシギ|세가락도요
+Northern Gannet|Fou de Bassan|Basstölpel|Alcatraz atlántico|Sula bassana|Ganso-patola|Northern Gannet|வடக்கு கேனட்|Gannet Utara|北鲣鸟|北鰹鳥|シロカツオドリ|북방얼가니새
+Kittiwake|Mouette tridactyle|Dreizehenmöwe|Gaviota tridáctila|Gabbiano tridattilo|Gaivota-tridáctila|Kittiwake|கிட்டிவேக்|Camar Kittiwake|三趾鸥|三趾鷗|ミツユビカモメ|삼색갈매기
+Atlantic Puffin|Macareux moine|Papageitaucher|Frailecillo atlántico|Pulcinella di mare|Papagaio-do-mar|Atlantic Puffin|அட்லாண்டிக் பஃபின்|Puffin Atlantik|北极海鹦|北極海鸚|ニシツノメドリ|대서양퍼핀
+Peregrine Falcon|Faucon pèlerin|Wanderfalke|Halcón peregrino|Falco pellegrino|Falcão-peregrino|Peregrine Falcon|பெரிக்ரின் பருந்து|Alap-alap Peregrine|游隼|遊隼|ハヤブサ|매
+Grey Seal|Phoque gris|Kegelrobbe|Foca gris|Foca grigia|Foca-cinzenta|Grey Seal|சாம்பல் கடல்நாய்|Anjing Laut Kelabu|灰海豹|灰海豹|ハイイロアザラシ|회색바다표범
+Nile Crocodile|Crocodile du Nil|Nilkrokodil|Cocodrilo del Nilo|Coccodrillo del Nilo|Crocodilo-do-nilo|Buwaya ng Nilo|நைல் முதலை|Buaya Nil|尼罗鳄|尼羅鱷|ナイルワニ|나일악어
+Brown Hare|Lièvre d'Europe|Feldhase|Liebre europea|Lepre europea|Lebre-europeia|Brown Hare|பழுப்பு முயல்|Kelinci Liar Coklat|欧洲野兔|歐洲野兔|ヨーロッパノウサギ|갈색토끼
+Nutria|Ragondin|Nutria|Coipú|Nutria|Ratão-do-banhado|Nutria|நியூட்ரியா|Nutria|海狸鼠|海狸鼠|ヌートリア|뉴트리아
+American Alligator|Alligator d'Amérique|Mississippi-Alligator|Caimán de anteojos americano|Alligatore americano|Aligátor-americano|Alligator|அமெரிக்க முதலை|Aligator Amerika|美洲短吻鳄|美洲短吻鱷|アメリカアリゲーター|미국악어
+Fire Ant|Fourmi de feu|Feuerameise|Hormiga de fuego|Formica di fuoco|Formiga-de-fogo|Langgam na Apoy|தீ எறும்பு|Semut Api|红火蚁|紅火蟻|アカヒアリ|붉은불개미
+Cottonmouth|Mocassin d'eau|Wassermokassinotter|Mocasín de agua|Mocassino d'acqua|Mocassim-d'água|Cottonmouth|காட்டன்மவுத்|Ular Cottonmouth|棉口蛇|棉口蛇|ヌママムシ|코튼마우스
+Anhinga|Anhinga d'Amérique|Schlangenhalsvogel|Anhinga americana|Anhinga americana|Biguatinga|Anhinga|அன்ஹிங்கா|Anhinga|美洲蛇鸟|美洲蛇鳥|アメリカヘビウ|아메리카뱀가마우지
+Burmese Python|Python molure birman|Dunkler Tigerpython|Pitón birmano|Pitone birmano|Píton-birmanesa|Burmese Python|பர்மிய மலைப்பாம்பு|Sanca Burma|缅甸蟒|緬甸蟒|ビルマニシキヘビ|버마비단뱀
+Eastern Newt|Triton vert|Grünlicher Wassermolch|Tritón verde oriental|Tritone verde|Tritão-oriental|Eastern Newt|கிழக்கு நியூட்|Newt Timur|东美蝾螈|東美蠑螈|ホクベイイモリ|동부영원
+Common Carp|Carpe commune|Karpfen|Carpa común|Carpa comune|Carpa-comum|Karpa|பொது கெண்டை|Ikan Mas|鲤鱼|鯉魚|コイ|잉어
+Mosquito|Moustique|Stechmücke|Mosquito|Zanzara|Mosquito|Lamok|கொசு|Nyamuk|蚊子|蚊子|カ|모기
+Eurasian Bittern|Butor étoilé|Rohrdommel|Avetoro común|Tarabuso|Abetouro-comum|Eurasian Bittern|யூரேசிய பிட்டர்ன்|Bittern Eurasia|大麻鳽|大麻鳽|サンカノゴイ|알락해오라기
+Common Vampire Bat|Vampire commun|Gemeiner Vampir|Vampiro común|Vampiro comune|Morcego-vampiro-comum|Common Vampire Bat|பொது ரத்தக்காட்டேரி வௌவால்|Kelelawar Vampir Biasa|普通吸血蝠|普通吸血蝠|ナミチスイコウモリ|흡혈박쥐
+Firefly|Luciole|Glühwürmchen|Luciérnaga|Lucciola|Pirilampo|Alitaptap|மின்மினிப் பூச்சி|Kunang-kunang|萤火虫|螢火蟲|ホタル|반딧불이
+Chafer Grub|Ver blanc de hanneton|Engerling|Gusano blanco|Larva di maggiolino|Larva de escaravelho|Uod ng Salagubang|வண்டு புழு|Uret|金龟子幼虫|金龜子幼蟲|コガネムシの幼虫|굼벵이
+Capybara|Capybara|Capybara|Capibara|Capibara|Capivara|Capybara|கேப்பிபாரா|Kapibara|水豚|水豚|カピバラ|카피바라
+Fungus Gnat|Sciaridé|Trauermücke|Mosquito de los hongos|Sciaride|Mosquito-do-fungo|Fungus Gnat|பூஞ்சை கொசு|Agas Jamur|蕈蚊|蕈蚊|キノコバエ|버섯파리
+Cicada|Cigale|Zikade|Cigarra|Cicala|Cigarra|Cicada|சிக்காடா|Tonggeret|蝉|蟬|セミ|매미
+Millipede|Mille-pattes|Tausendfüßer|Milpiés|Millepiedi|Piolho-de-cobra|Millipede|ஆயிரங்கால் புழு|Kaki Seribu|马陆|馬陸|ヤスデ|노래기
+Burying Beetle|Nécrophore|Totengräber|Escarabajo sepulturero|Necroforo|Escaravelho-coveiro|Burying Beetle|புதைக்கும் வண்டு|Kumbang Penguburan|埋葬虫|埋葬蟲|シデムシ|송장벌레
+Gnat|Moucheron|Mücke|Mosquito pequeño|Moscerino|Mosquito-pólvora|Gnat|சிறு கொசு|Agas|蚋|蚋|ブヨ|각다귀
+Rootworm|Chrysomèle des racines|Wurzelwurm|Gusano de la raíz|Diabrotica|Larva-das-raízes|Rootworm|வேர்ப் புழு|Cacing Akar|根虫|根蟲|ネクイムシ|뿌리벌레
+Clouded Yellow|Souci|Postillon|Colias común|Colias croceus|Amarelinha|Clouded Yellow|மேகமஞ்சள் பட்டாம்பூச்சி|Kupu-kupu Kuning Berawan|云黄粉蝶|雲黃粉蝶|モンキチョウ|노랑나비
+Ladybird|Coccinelle|Marienkäfer|Mariquita|Coccinella|Joaninha|Gintong Bubuyog|பொறிவண்டு|Kepik|瓢虫|瓢蟲|テントウムシ|무당벌레
+Bark Beetle|Scolyte|Borkenkäfer|Escarabajo de la corteza|Scolitide|Besouro-da-casca|Bark Beetle|பட்டை வண்டு|Kumbang Kulit Kayu|小蠹虫|小蠹蟲|キクイムシ|나무좀
+American Bison|Bison d'Amérique|Amerikanischer Bison|Bisonte americano|Bisonte americano|Bisão-americano|Bison|அமெரிக்க காட்டெருமை|Bison Amerika|美洲野牛|美洲野牛|アメリカバイソン|아메리카들소
+Red Fox|Renard roux|Rotfuchs|Zorro rojo|Volpe rossa|Raposa-vermelha|Pulang Soro|சிவப்பு நரி|Rubah Merah|赤狐|赤狐|アカギツネ|붉은여우
+Orb-weaver Spider|Épeire|Radnetzspinne|Araña de tela orbicular|Ragno tessitore|Aranha-de-teia-orbicular|Orb-weaver Spider|வட்ட வலை சிலந்தி|Laba-laba Jaring Bulat|圆蛛|圓蛛|コガネグモ|왕거미
+White-tailed Deer|Cerf de Virginie|Weißwedelhirsch|Ciervo de cola blanca|Cervo dalla coda bianca|Veado-de-cauda-branca|Usang Puting-buntot|வெள்ளை வால் மான்|Rusa Ekor Putih|白尾鹿|白尾鹿|オジロジカ|흰꼬리사슴
+Porcupine|Porc-épic|Stachelschwein|Puercoespín|Istrice|Porco-espinho|Porcupine|முள்ளம்பன்றி|Landak|豪猪|豪豬|ヤマアラシ|호저
+European Mole|Taupe d'Europe|Maulwurf|Topo europeo|Talpa europea|Toupeira-europeia|Nunal ng Europa|ஐரோப்பிய மச்செலி|Tikus Mondok Eropa|欧洲鼹|歐洲鼴|ヨーロッパモグラ|유럽두더지
+Pileated Woodpecker|Grand pic|Helmspecht|Pito crestirrojo|Picchio nero americano|Pica-pau-de-crista-vermelha|Pileated Woodpecker|பைலியேட்டட் மரங்கொத்தி|Pelatuk Jambul|黑啄木鸟|北美黑啄木鳥|エボシクマゲラ|검은머리딱따구리
+Monarch Butterfly|Monarque|Monarchfalter|Mariposa monarca|Monarca|Borboleta-monarca|Monarch Butterfly|மன்னர் பட்டாம்பூச்சி|Kupu-kupu Raja|帝王蝶|帝王蝶|オオカバマダラ|제왕나비
+Carrion Fly|Mouche à viande|Schmeißfliege|Mosca de la carne|Mosca della carne|Mosca-da-carne|Langaw|சவ ஈ|Lalat Bangkai|麻蝇|麻蠅|ニクバエ|검정파리
+Stoat|Hermine|Hermelin|Armiño|Ermellino|Arminho|Stoat|ஸ்டோட்|Cerpelai|白鼬|白鼬|オコジョ|담비
+Wolf Spider|Lycose|Wolfsspinne|Araña lobo|Ragno lupo|Aranha-lobo|Wolf Spider|ஓநாய் சிலந்தி|Laba-laba Serigala|狼蛛|狼蛛|ドクグモ|늑대거미
+Water Monitor|Varan malais|Bindenwaran|Varano acuático|Varano d'acqua|Varano-de-água|Bayawak|நீர் உடும்பு|Biawak Air|水巨蜥|水巨蜥|ミズオオトカゲ|물왕도마뱀
+Fiddler Crab|Crabe violoniste|Winkerkrabbe|Cangrejo violinista|Granchio violinista|Caranguejo-violinista|Alimasag na Biyolinista|ஃபிடலர் நண்டு|Kepiting Biola|招潮蟹|招潮蟹|シオマネキ|농게
+Manatee|Lamantin|Rundschwanzseekuh|Manatí|Lamantino|Peixe-boi|Manatee|கடல் பசு|Manatee|海牛|海牛|マナティー|매너티
+Leafy Sea Dragon|Dragon de mer feuillu|Fetzenfisch|Dragón marino frondoso|Drago marino foglioso|Dragão-marinho-folhado|Leafy Sea Dragon|இலை கடல் டிராகன்|Naga Laut Berdaun|叶海龙|葉海龍|リーフィーシードラゴン|리피시드래곤
+Mudskipper|Périophthalme|Schlammspringer|Saltarín del fango|Perioftalmo|Peixe-lama|Mudskipper|சேற்றுத் தாவி|Ikan Tembakul|弹涂鱼|彈塗魚|ムツゴロウ|말뚝망둥어
+Kingfisher|Martin-pêcheur|Eisvogel|Martín pescador|Martin pescatore|Guarda-rios|Kingfisher|மீன்கொத்தி|Raja Udang|翠鸟|翠鳥|カワセミ|물총새
+Pika|Pika|Pfeifhase|Pika|Pica|Pika|Pika|பைக்கா|Pika|鼠兔|鼠兔|ナキウサギ|우는토끼
+Moray Eel|Murène|Muräne|Morena|Murena|Moreia|Moray Eel|மோரே விலாங்கு|Belut Moray|海鳝|海鱔|ウツボ|곰치
+European Lobster|Homard européen|Europäischer Hummer|Bogavante europeo|Astice europeo|Lavagante-europeu|Lobster|ஐரோப்பிய இரால்|Lobster Eropa|欧洲龙虾|歐洲龍蝦|ヨーロッパロブスター|유럽바닷가재
+Krill|Krill|Krill|Krill|Krill|Krill|Krill|கிரில்|Krill|磷虾|磷蝦|オキアミ|크릴
+Coral|Corail|Koralle|Coral|Corallo|Coral|Korales|பவளம்|Karang|珊瑚|珊瑚|サンゴ|산호
+Clownfish|Poisson-clown|Clownfisch|Pez payaso|Pesce pagliaccio|Peixe-palhaço|Clownfish|கோமாளி மீன்|Ikan Badut|小丑鱼|小丑魚|クマノミ|흰동가리
+Common Cuttlefish|Seiche commune|Gemeine Sepia|Sepia común|Seppia comune|Choco-comum|Common Cuttlefish|பொது கட்டில்மீன்|Sotong Biasa|乌贼|烏賊|コウイカ|참갑오징어
+Humpback Whale|Baleine à bosse|Buckelwal|Ballena jorobada|Megattera|Baleia-jubarte|Humpback Whale|கூன் முதுகு திமிங்கிலம்|Paus Bungkuk|座头鲸|座頭鯨|ザトウクジラ|혹등고래
+Reef Manta Ray|Raie manta de récif|Riff-Mantarochen|Manta de arrecife|Manta di scogliera|Raia-manta-de-recife|Reef Manta Ray|பவளப்பாறை மந்தா|Pari Manta Karang|珊瑚礁蝠鲼|珊瑚礁蝠鱝|オニイトマキエイ|산호초만타가오리
+Common Swift|Martinet noir|Mauersegler|Vencejo común|Rondone comune|Andorinhão-preto|Common Swift|பொது ஸ்விஃப்ட்|Walet Biasa|普通楼燕|普通雨燕|アマツバメ|칼새
+Pronghorn|Antilocapre|Gabelbock|Berrendo|Antilocapra|Antilocapra|Pronghorn|ப்ராங்ஹார்ன்|Pronghorn|叉角羚|叉角羚|プロングホーン|가지뿔영양
+European Adder|Vipère péliade|Kreuzotter|Víbora común|Vipera comune|Víbora-comum|European Adder|ஐரோப்பிய அடர்|Ular Beludak Eropa|欧洲蝰|歐洲蝰|ヨーロッパクサリヘビ|유럽살무사
+Mallard|Canard colvert|Stockente|Ánade azulón|Germano reale|Pato-real|Mallard|மல்லார்டு வாத்து|Itik Mallard|绿头鸭|綠頭鴨|マガモ|청둥오리
+Giraffe|Girafe|Giraffe|Jirafa|Giraffa|Girafa|Giraffe|ஒட்டகச்சிவிங்கி|Jerapah|长颈鹿|長頸鹿|キリン|기린
+Spotted Hyena|Hyène tachetée|Tüpfelhyäne|Hiena manchada|Iena maculata|Hiena-malhada|Spotted Hyena|புள்ளி கழுதைப்புலி|Hyena Tutul|斑鬣狗|斑鬣狗|ブチハイエナ|점박이하이에나
+African Elephant|Éléphant d'Afrique|Afrikanischer Elefant|Elefante africano|Elefante africano|Elefante-africano|Elepante ng Aprika|ஆப்பிரிக்க யானை|Gajah Afrika|非洲象|非洲象|アフリカゾウ|아프리카코끼리
+Vervet Monkey|Singe vervet|Grüne Meerkatze|Mono vervet|Cercopiteco verde|Macaco-vervet|Vervet Monkey|வெர்வெட் குரங்கு|Monyet Vervet|黑长尾猴|黑長尾猴|ベルベットモンキー|버빗원숭이
+Cheetah|Guépard|Gepard|Guepardo|Ghepardo|Chita|Cheetah|சிவிங்கிப்புலி|Citah|猎豹|獵豹|チーター|치타
+Dhole|Dhole|Rothund|Dhole|Cuon|Cão-selvagem-asiático|Dhole|ஆசிய காட்டு நாய்|Ajag|豺|豺|ドール|승냥이
+Mountain Gorilla|Gorille de montagne|Berggorilla|Gorila de montaña|Gorilla di montagna|Gorila-da-montanha|Mountain Gorilla|மலை கொரில்லா|Gorila Gunung|山地大猩猩|山地大猩猩|マウンテンゴリラ|마운틴고릴라
+Kinkajou|Kinkajou|Wickelbär|Kinkajú|Kinkaju|Jupará|Kinkajou|கிங்கஜூ|Kinkaju|蜜熊|蜜熊|キンカジュー|킨카주
+Jaguar|Jaguar|Jaguar|Jaguar|Giaguaro|Onça-pintada|Jaguar|ஜாகுவார்|Jaguar|美洲豹|美洲豹|ジャガー|재규어
+Nine-banded Armadillo|Tatou à neuf bandes|Neunbinden-Gürteltier|Armadillo de nueve bandas|Armadillo a nove bande|Tatu-galinha|Siyam-na-banda na Armadillo|ஒன்பது கட்டு அர்மடில்லோ|Armadilo Sembilan Pita|九带犰狳|九帶犰狳|ココノオビアルマジロ|아홉띠아르마딜로
+Golden Jackal|Chacal doré|Goldschakal|Chacal dorado|Sciacallo dorato|Chacal-dourado|Golden Jackal|தங்க குள்ளநரி|Serigala Emas|亚洲胡狼|亞洲胡狼|キンイロジャッカル|황금자칼
+Greater Roadrunner|Grand géocoucou|Wegekuckuck|Correcaminos grande|Cuculo corridore|Corre-caminhos|Greater Roadrunner|பெரிய ரோட்ரன்னர்|Roadrunner Besar|走鹃|走鵑|オオミチバシリ|로드러너
+Black Widow|Veuve noire|Schwarze Witwe|Viuda negra|Vedova nera|Viúva-negra|Black Widow|கருப்பு விதவை சிலந்தி|Laba-laba Janda Hitam|黑寡妇蜘蛛|黑寡婦蜘蛛|クロゴケグモ|검은과부거미
+Antlion|Fourmilion|Ameisenlöwe|Hormiga león|Formicaleone|Formiga-leão|Antlion|எறும்புச் சிங்கம்|Undur-undur|蚁蛉|蟻蛉|アリジゴク|개미귀신
+Frilled Lizard|Dragon à collerette|Kragenechse|Lagarto de gorguera|Lucertola dal collare|Lagarto-de-gola|Frilled Lizard|சுருள் காலர் பல்லி|Kadal Berjumbai|伞蜥|傘蜥|エリマキトカゲ|목도리도마뱀
+Common Kestrel|Faucon crécerelle|Turmfalke|Cernícalo vulgar|Gheppio|Peneireiro-comum|Common Kestrel|பொது கெஸ்ட்ரல்|Alap-alap Kestrel|红隼|紅隼|チョウゲンボウ|황조롱이
+Arabian Oryx|Oryx d'Arabie|Arabische Oryx|Órice de Arabia|Orice d'Arabia|Órix-da-arábia|Arabian Oryx|அரேபிய ஓரிக்ஸ்|Oryx Arab|阿拉伯大羚羊|阿拉伯大羚羊|アラビアオリックス|아라비아오릭스
+Red Squirrel|Écureuil roux|Eichhörnchen|Ardilla roja|Scoiattolo rosso|Esquilo-vermelho|Pulang Ardilya|சிவப்பு அணில்|Tupai Merah|红松鼠|紅松鼠|アカリス|붉은다람쥐
+Red Crossbill|Bec-croisé des sapins|Fichtenkreuzschnabel|Piquituerto común|Crociere|Cruza-bico-comum|Red Crossbill|சிவப்பு குறுக்குமூக்கு|Paruh-silang Merah|红交嘴雀|紅交嘴雀|イスカ|흰죽지솔잣새
+Grey Wolf|Loup gris|Grauwolf|Lobo gris|Lupo grigio|Lobo-cinzento|Abuhing Lobo|சாம்பல் ஓநாய்|Serigala Abu-abu|灰狼|灰狼|ハイイロオオカミ|회색늑대
+Snow Petrel|Pétrel des neiges|Schneesturmvogel|Petrel de las nieves|Procellaria delle nevi|Petrel-das-neves|Snow Petrel|பனிப் பெட்ரல்|Petrel Salju|雪鹱|雪鸌|ユキドリ|흰풀마갈매기
+Walrus|Morse|Walross|Morsa|Tricheco|Morsa|Walrus|கடல் யானை|Walrus|海象|海象|セイウチ|바다코끼리
+Pangolin|Pangolin|Schuppentier|Pangolín|Pangolino|Pangolim|Pangolin|எறும்புண்ணி|Trenggiling|穿山甲|穿山甲|センザンコウ|천산갑
+Harp Seal|Phoque du Groenland|Sattelrobbe|Foca arpa|Foca della Groenlandia|Foca-da-gronelândia|Harp Seal|ஹார்ப் கடல்நாய்|Anjing Laut Harp|格陵兰海豹|豎琴海豹|タテゴトアザラシ|하프물범
+Narwhal|Narval|Narwal|Narval|Narvalo|Narval|Narwhal|நார்வால்|Narwhal|独角鲸|獨角鯨|イッカク|일각고래
+Snowy Owl|Harfang des neiges|Schneeeule|Búho nival|Gufo delle nevi|Coruja-das-neves|Snowy Owl|பனி ஆந்தை|Burung Hantu Salju|雪鸮|雪鴞|シロフクロウ|흰올빼미
+Yak|Yack|Yak|Yak|Yak|Iaque|Yak|யாக்|Yak|牦牛|犛牛|ヤク|야크
+Lemming|Lemming|Lemming|Lemming|Lemming|Lemingue|Lemming|லெம்மிங்|Lemming|旅鼠|旅鼠|レミング|레밍
+Arctic Fox|Renard polaire|Polarfuchs|Zorro ártico|Volpe artica|Raposa-do-ártico|Arctic Fox|ஆர்க்டிக் நரி|Rubah Arktik|北极狐|北極狐|ホッキョクギツネ|북극여우
+Chamois|Chamois|Gämse|Rebeco|Camoscio|Camurça|Chamois|ஷாமா மான்|Chamois|臆羚|岩羚羊|シャモア|샤무아
+Snow Leopard|Panthère des neiges|Schneeleopard|Leopardo de las nieves|Leopardo delle nevi|Leopardo-das-neves|Snow Leopard|பனிச் சிறுத்தை|Macan Tutul Salju|雪豹|雪豹|ユキヒョウ|눈표범
+Alpine Ibex|Bouquetin des Alpes|Alpensteinbock|Cabra montés alpina|Stambecco alpino|Íbex-alpino|Alpine Ibex|ஆல்பைன் ஐபெக்ஸ்|Ibeks Alpen|高山羱羊|高山羱羊|アルプスアイベックス|알프스아이벡스
+Lammergeier|Gypaète barbu|Bartgeier|Quebrantahuesos|Gipeto|Quebra-ossos|Lammergeier|லாமர்கெயர்|Elang Jenggot|胡兀鹫|胡兀鷲|ヒゲワシ|수염수리
+Lynx|Lynx|Luchs|Lince|Lince|Lince|Lynx|லின்க்ஸ்|Lynx|猞猁|猞猁|オオヤマネコ|스라소니
+Short-beaked Echidna|Échidné à nez court|Kurzschnabeligel|Equidna de pico corto|Echidna dal becco corto|Equidna-de-bico-curto|Short-beaked Echidna|குறுமூக்கு எக்கிட்னா|Echidna Paruh Pendek|短吻针鼹|短吻針鼴|ハリモグラ|바늘두더지
+Huntsman Spider|Araignée-chasseuse|Riesenkrabbenspinne|Araña cangrejo gigante|Ragno cacciatore|Aranha-caçadora|Huntsman Spider|ஹன்ட்ஸ்மேன் சிலந்தி|Laba-laba Pemburu|巨蟹蛛|巨蟹蛛|アシダカグモ|헌츠맨거미
+Least Weasel|Belette|Mauswiesel|Comadreja|Donnola|Doninha|Least Weasel|சிறு வீசல்|Musang Kecil|伶鼬|伶鼬|イイズナ|족제비
+Hoopoe|Huppe fasciée|Wiedehopf|Abubilla|Upupa|Poupa|Hoopoe|ஹூப்போ|Hoopoe|戴胜|戴勝|ヤツガシラ|후투티
+Superb Lyrebird|Ménure superbe|Graurücken-Leierschwanz|Ave lira soberbia|Uccello lira superbo|Ave-lira-soberba|Superb Lyrebird|சூப்பர்ப் லைர்பேர்டு|Burung Lira Agung|华丽琴鸟|華麗琴鳥|コトドリ|금조
+Wolverine|Glouton|Vielfraß|Glotón|Ghiottone|Glutão|Wolverine|வால்வரின்|Wolverine|狼獾|狼獾|クズリ|울버린
+Grey Squirrel|Écureuil gris|Grauhörnchen|Ardilla gris|Scoiattolo grigio|Esquilo-cinzento|Abuhing Ardilya|சாம்பல் அணில்|Tupai Abu-abu|灰松鼠|灰松鼠|トウブハイイロリス|회색다람쥐
+Painted Turtle|Tortue peinte|Zierschildkröte|Tortuga pintada|Tartaruga dipinta|Tartaruga-pintada|Painted Turtle|வண்ண ஆமை|Kura-kura Lukis|锦龟|錦龜|ニシキガメ|페인티드거북
+Sunbittern|Caurale soleil|Sonnenrallenreiher|Garza del sol|Tarabuso del sole|Pavãozinho-do-pará|Sunbittern|சன்பிட்டர்ன்|Sunbittern|日鳽|日鳽|ジャノメドリ|태양새
+Swordfish|Espadon|Schwertfisch|Pez espada|Pesce spada|Peixe-espada|Swordfish|வாள்மீன்|Ikan Todak|剑鱼|旗魚|メカジキ|황새치
+Red-tailed Hawk|Buse à queue rousse|Rotschwanzbussard|Aguililla colirroja|Poiana codarossa|Gavião-de-cauda-vermelha|Red-tailed Hawk|சிவப்புவால் பருந்து|Elang Ekor Merah|红尾鵟|紅尾鵟|アカオノスリ|붉은꼬리말똥가리
+Pig|Cochon|Schwein|Cerdo|Maiale|Porco|Baboy|பன்றி|Babi|猪|豬|ブタ|돼지
+House Sparrow|Moineau domestique|Haussperling|Gorrión común|Passera europea|Pardal-comum|Maya|வீட்டுச் சிட்டுக்குருவி|Burung Gereja|家麻雀|家麻雀|イエスズメ|집참새
+Egyptian Vulture|Percnoptère d'Égypte|Schmutzgeier|Alimoche común|Capovaccaio|Abutre-do-egito|Egyptian Vulture|எகிப்திய கழுகு|Burung Hering Mesir|白兀鹫|白兀鷲|エジプトハゲワシ|이집트독수리
+Eagle-Owl|Grand-duc d'Europe|Uhu|Búho real|Gufo reale|Bufo-real|Eagle-Owl|கழுகு ஆந்தை|Burung Hantu Elang|雕鸮|雕鴞|ワシミミズク|수리부엉이
+Bar-headed Goose|Oie à tête barrée|Streifengans|Ganso cabecinegro|Oca indiana|Ganso-de-cabeça-listrada|Bar-headed Goose|பட்டைத்தலை வாத்து|Angsa Kepala Bergaris|斑头雁|斑頭雁|インドガン|줄머리기러기
+Tokay Gecko|Gecko tokay|Tokee|Gecko tokay|Geco tokay|Osga-tocai|Tuko|தோக்கே பல்லி|Tokek|大壁虎|大壁虎|トッケイヤモリ|토케이도마뱀붙이
+Rock Ptarmigan|Lagopède alpin|Alpenschneehuhn|Lagópodo alpino|Pernice bianca|Lagópode-escocês|Rock Ptarmigan|பாறை ப்டார்மிகன்|Ptarmigan Batu|岩雷鸟|岩雷鳥|ライチョウ|바위뇌조
+Wild Boar|Sanglier|Wildschwein|Jabalí|Cinghiale|Javali|Baboy-ramo|காட்டுப்பன்றி|Babi Hutan|野猪|野豬|イノシシ|멧돼지
+European Hornet|Frelon européen|Hornisse|Avispón europeo|Calabrone|Vespão-europeu|Putakti|ஐரோப்பிய குளவி|Tawon Hornet Eropa|欧洲大黄蜂|歐洲大黃蜂|ヨーロッパホーネット|유럽장수말벌
+Giant Centipede|Scolopendre géante|Riesenläufer|Ciempiés gigante|Centopiedi gigante|Centopeia-gigante|Higanteng Alupihan|பெரிய நூறுகால் பூரான்|Kelabang Raksasa|巨型蜈蚣|巨型蜈蚣|オオムカデ|왕지네
+Honey Badger|Ratel|Honigdachs|Tejón melero|Tasso del miele|Texugo-do-mel|Honey Badger|தேன் பேட்ஜர்|Musang Madu|蜜獾|蜜獾|ミツアナグマ|벌꿀오소리
+Common Pill Bug|Cloporte commun|Gemeine Rollassel|Cochinilla de la humedad común|Onisco comune|Bicho-de-conta-comum|Karaniwang Pill Bug|பொது உருளைப் பூச்சி|Kutu Kapsul Biasa|常见鼠妇|常見鼠婦|ダンゴムシ|공벌레
+Komodo Dragon|Dragon de Komodo|Komodowaran|Dragón de Komodo|Drago di Komodo|Dragão-de-komodo|Komodo Dragon|கோமோடோ டிராகன்|Komodo|科莫多巨蜥|科摩多巨蜥|コモドオオトカゲ|코모도왕도마뱀
+Cave Crayfish|Écrevisse troglobie|Höhlenflusskrebs|Cangrejo de cueva|Gambero di grotta|Lagostim-de-caverna|Cave Crayfish|குகை நண்டு இறால்|Lobster Air Tawar Gua|洞穴螯虾|洞穴螯蝦|ホラアナザリガニ|동굴가재
+Pseudoscorpion|Pseudoscorpion|Pseudoskorpion|Pseudoescorpión|Pseudoscorpione|Pseudoescorpião|Pseudoscorpion|போலித் தேள்|Kalajengking Semu|伪蝎|偽蠍|カニムシ|가짜전갈
+Orca|Orque|Orca|Orca|Orca|Orca|Orca|ஓர்கா|Orca|虎鲸|虎鯨|シャチ|범고래
+American Mink|Vison d'Amérique|Amerikanischer Nerz|Visón americano|Visone americano|Vison-americano|American Mink|அமெரிக்க மிங்க்|Mink Amerika|美洲水貂|美洲水貂|アメリカミンク|아메리카밍크
+Snapping Turtle|Tortue serpentine|Schnappschildkröte|Tortuga mordedora|Tartaruga azzannatrice|Tartaruga-mordedora|Snapping Turtle|கடிக்கும் ஆமை|Kura-kura Penggigit|鳄龟|鱷龜|カミツキガメ|악어거북
+Pearl Mussel|Mulette perlière|Flussperlmuschel|Margaritona|Margaritana|Mexilhão-perlífero|Pearl Mussel|முத்துச் சிப்பி|Kerang Mutiara|珍珠蚌|珍珠蚌|カワシンジュガイ|진주담치
+Muntjac|Muntjac|Muntjak|Muntjac|Muntjak|Muntjac|Muntjac|முன்ட்ஜாக்|Kijang|麂|麂|キョン|문틱
+Red Panda|Panda roux|Kleiner Panda|Panda rojo|Panda rosso|Panda-vermelho|Red Panda|சிவப்பு பாண்டா|Panda Merah|小熊猫|小貓熊|レッサーパンダ|레서판다
+Red-bellied Piranha|Piranha à ventre rouge|Roter Piranha|Piraña de vientre rojo|Piranha ventre rosso|Piranha-vermelha|Piranha|சிவப்பு வயிற்று பிரானா|Piranha Perut Merah|红腹食人鲳|紅腹食人魚|ピラニア|붉은배피라냐
+Green Anaconda|Anaconda vert|Grüne Anakonda|Anaconda verde|Anaconda verde|Sucuri-verde|Green Anaconda|பச்சை அனகோண்டா|Anakonda Hijau|绿水蟒|綠水蚺|オオアナコンダ|그린아나콘다
+Lowland Tapir|Tapir terrestre|Flachlandtapir|Tapir de tierras bajas|Tapiro sudamericano|Anta|Tapir|தாழ்நில டாபிர்|Tapir Dataran Rendah|南美貘|南美貘|ブラジルバク|남미맥
+Electric Eel|Anguille électrique|Zitteraal|Anguila eléctrica|Anguilla elettrica|Enguia-elétrica|Electric Eel|மின்சார விலாங்கு|Belut Listrik|电鳗|電鰻|デンキウナギ|전기뱀장어
+Glass Frog|Grenouille de verre|Glasfrosch|Rana de cristal|Rana di vetro|Rã-de-vidro|Glass Frog|கண்ணாடித் தவளை|Katak Kaca|玻璃蛙|玻璃蛙|アマガエルモドキ|유리개구리
+Hermann's Tortoise|Tortue d'Hermann|Griechische Landschildkröte|Tortuga de Hermann|Testuggine di Hermann|Tartaruga-de-hermann|Hermann's Tortoise|ஹெர்மனின் ஆமை|Kura-kura Hermann|赫尔曼陆龟|赫曼陸龜|ヘルマンリクガメ|헤르만리쿠가메
+Meerkat|Suricate|Erdmännchen|Suricata|Suricato|Suricata|Meerkat|மீர்கேட்|Meerkat|狐獴|狐獴|ミーアキャット|미어캣
+Tsetse Fly|Mouche tsé-tsé|Tsetsefliege|Mosca tsetsé|Mosca tse-tse|Mosca-tsé-tsé|Tsetse Fly|ட்செட்சே ஈ|Lalat Tsetse|采采蝇|采采蠅|ツェツェバエ|체체파리
+Grey Heron|Héron cendré|Graureiher|Garza real|Airone cenerino|Garça-real|Grey Heron|சாம்பல் கொக்கு|Bangau Abu-abu|苍鹭|蒼鷺|アオサギ|왜가리
+Medicinal Leech|Sangsue médicinale|Medizinischer Blutegel|Sanguijuela medicinal|Sanguisuga medicinale|Sanguessuga-medicinal|Medicinal Leech|மருத்துவ அட்டை|Lintah Medis|药用水蛭|藥用水蛭|チスイビル|의료용거머리
+Brown Rat|Rat surmulot|Wanderratte|Rata parda|Ratto bruno|Ratazana|Daga|பழுப்பு எலி|Tikus Coklat|褐家鼠|褐鼠|ドブネズミ|시궁쥐
+Rinkhals|Rinkhals|Ringhalskobra|Rinkhals|Rinkhals|Rinkhals|Rinkhals|ரிங்கால்ஸ்|Rinkhals|环颈眼镜蛇|環頸眼鏡蛇|リンカルス|링칼스
+Wavechaser Sanderling|Bécasseau chasse-vagues|Wellenjäger-Sanderling|Correlimos cazaolas|Piovanello cacciaonde|Pilrito caça-ondas|Sanderling na Humahabol sa Alon|அலை துரத்தி சாண்டர்லிங்|Sanderling Pengejar Ombak|逐浪三趾滨鹬|逐浪三趾濱鷸|波追いミユビシギ|파도 쫓는 세가락도요
+Highland Snow Leopard|Panthère des neiges des hautes terres|Hochland-Schneeleopard|Leopardo de las nieves de las tierras altas|Leopardo delle nevi degli altopiani|Leopardo-das-neves das terras altas|Snow Leopard sa Kabundukan|மலைநாட்டு பனிச் சிறுத்தை|Macan Tutul Salju Dataran Tinggi|高地雪豹|高地雪豹|高地のユキヒョウ|고지대 눈표범
+Quivered Eagle|Aigle au carquois|Köcher-Adler|Águila con carcaj|Aquila con la faretra|Águia com aljava|Agila na may Talanga|அம்புக்கூட்டு கழுகு|Elang Berkantong Panah|背箭囊的鹰|背箭袋的鷹|矢筒を背負ったワシ|화살통 독수리
+Helmeted Dolphin|Dauphin casqué|Helm-Delfin|Delfín con casco|Delfino con elmo|Golfinho de elmo|Dolpin na may Helmet|தலைக்கவச டால்பின்|Lumba-lumba Berhelm|戴头盔的海豚|戴頭盔的海豚|兜をかぶったイルカ|투구 쓴 돌고래
+Coin Teal|Sarcelle à la pièce|Münz-Krickente|Cerceta de la moneda|Alzavola della moneta|Marreca da moeda|Teal na may Barya|நாணய டீல்|Itik Teal Koin|叼金币的绿翅鸭|叼金幣的綠翅鴨|コインをくわえたコガモ|동전 쇠오리
+Gilded Swan|Cygne doré|Vergoldeter Schwan|Cisne dorado|Cigno dorato|Cisne dourado|Gintong Sisne|பொன்முலாம் அன்னம்|Angsa Emas|镀金天鹅|鍍金天鵝|金色のハクチョウ|황금 백조
+Barded Horse|Cheval caparaçonné|Gepanzertes Pferd|Caballo con barda|Cavallo bardato|Cavalo com barda|Kabayong may Baluti|கவச குதிரை|Kuda Berzirah|披甲战马|披甲戰馬|馬鎧の馬|마갑 입은 말
+Howdah Langurs|Langurs au howdah|Howdah-Languren|Langures con howdah|Langur con howdah|Langures com howdah|Mga Langur sa Howdah|ஹவுடா லங்கூர்கள்|Lutung Howdah|象轿叶猴|象轎葉猴|ハウダの上のラングール|하우다 랑구르
+Armoured Rhino|Rhinocéros cuirassé|Gepanzertes Nashorn|Rinoceronte acorazado|Rinoceronte corazzato|Rinoceronte blindado|Nakabalot na Rinoseros|கவச காண்டாமிருகம்|Badak Berlapis Baja|披甲犀牛|披甲犀牛|鎧をまとったサイ|갑옷 입은 코뿔소

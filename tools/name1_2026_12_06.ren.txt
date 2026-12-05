@@ -1,0 +1,182 @@
+bee-knight|Western Honey Bee
+pond-trout|Brown Trout
+silver-minnow|Minnow
+crossed-eyes|Rock Pigeon
+ash-cloud-condor|Andean Condor
+badger-berserker|Badger
+caustic-scorpion|Scorpion
+dynamite-packrat|Packrat
+eagle-sharpshooter|Quivered Eagle
+gull-thief|Herring Gull
+otter-paddler|River Otter
+rockslide-ram|Bighorn Sheep
+scree-goat|Mountain Goat
+thornwood-palisade|Hedgehog
+toucan-courier|Toco Toucan
+trash-panda-trickster|Raccoon
+worker-ant|Wood Ant
+chipmunk-forager|Chipmunk
+cricket-drummer|Field Cricket
+hedgerow-shrew|Common Shrew
+opossum-faker|Virginia Opossum
+spitfire-sawfly-grubs|Spitfire Grub
+field-crow|Hooded Crow
+springtail-hopper|Springtail
+puddle-skimmer|Pond Skater
+jay-pilferer|Eurasian Jay
+anvil-thrush|Song Thrush
+conch-crawler|Conch
+limpet-clinger|Limpet
+open-ocean-hermit-crab|Hermit Crab
+rock-pool-starfish|Common Starfish
+sea-turtle-elder|Green Sea Turtle
+octopus-tactician|Common Octopus
+beaver-builder|Beaver
+muskrat-reedgatherer|Muskrat
+old-sturgeon|Sturgeon
+lotus-frog|Green Frog
+beachcomber-sanderling|Sanderling
+gannet-nestweaver|Northern Gannet
+kittiwake-flock|Kittiwake
+puffin-diver|Atlantic Puffin
+peregrine-stooper|Peregrine Falcon
+grey-seal-bull|Grey Seal
+crocodile-ambusher|Nile Crocodile
+marsh-mallow-hare|Brown Hare
+nutria-reedcutter|Nutria
+swamp-alligator|American Alligator
+fire-ant-raft|Fire Ant
+cottonmouth-matriarch|Cottonmouth
+anhinga-spearbird|Anhinga
+constrictor-coil|Burmese Python
+newt-doctor|Eastern Newt
+river-carp|Common Carp
+mosquito-cloud|Mosquito
+booming-bittern|Eurasian Bittern
+barrow-leech-bat|Common Vampire Bat
+willow-o-wisp|Firefly
+compost-grub|Chafer Grub
+baby-horned-capybara|Capybara
+fungus-gnat-cloud|Fungus Gnat
+amber-cicada|Cicada
+millipede-hauler|Millipede
+corpse-flower-beetle|Burying Beetle
+plague-gnat-cloud|Gnat
+rootworm-colony|Rootworm
+clover-butterfly|Clouded Yellow
+ladybird-guard|Ladybird
+barkplate-beetle|Bark Beetle
+bison-bulldozer|American Bison
+cunning-vixen|Red Fox
+gallery-orb-weaver|Orb-weaver Spider
+fawn-scout|White-tailed Deer
+quillguard|Porcupine
+quarry-mole|European Mole
+redwood-woodpecker|Pileated Woodpecker
+monarch-wingblade|Monarch Butterfly
+carrion-fly-swarm|Carrion Fly
+stoat-cutthroat|Stoat
+wolf-spider-mother|Wolf Spider
+mangrove-monitor|Water Monitor
+ironclaw-fiddler|Fiddler Crab
+mangrove-manatee|Manatee
+leafy-sea-dragon|Leafy Sea Dragon
+mangrove-mudskipper|Mudskipper
+mangrove-kingfisher|Kingfisher
+dolphin-knight|Helmeted Dolphin
+pika-hoarder|Pika
+moray-ambusher|Moray Eel
+grotto-lobster|European Lobster
+krill-swarm|Krill
+coral-polyp-colony|Coral
+clownfish-scout|Clownfish
+cuttlefish-illusionist|Common Cuttlefish
+humpback-elder|Humpback Whale
+reef-manta-glider|Reef Manta Ray
+gale-swift|Common Swift
+cataphract-destrier|Barded Horse
+pronghorn-racer|Pronghorn
+grass-viper|European Adder
+mallard-marauder|Mallard
+acacia-giraffe|Giraffe
+dust-hyena|Spotted Hyena
+marula-elephant|African Elephant
+marula-monkey|Vervet Monkey
+howdah-archers|Howdah Langurs
+savanna-cheetah|Cheetah
+siege-rhino|Armoured Rhino
+dhole-runner|Dhole
+silverback-brawler|Mountain Gorilla
+kinkajou-lurker|Kinkajou
+jaguar-stalker|Jaguar
+armadillo-guard|Nine-banded Armadillo
+dune-jackal|Golden Jackal
+roadrunner-courier|Greater Roadrunner
+sand-widow|Black Widow
+antlion-pit|Antlion
+frillneck-duelist|Frilled Lizard
+dust-devil-kestrel|Common Kestrel
+pale-oryx|Arabian Oryx
+cone-cutter-squirrel|Red Squirrel
+pinecone-crossbill|Red Crossbill
+timber-wolf-pack|Grey Wolf
+ice-petrel|Snow Petrel
+walrus-icebreaker|Walrus
+pinecone-sapper|Pangolin
+harp-seal-pup|Harp Seal
+narwhal-lancer|Narwhal
+snow-owl-sentinel|Snowy Owl
+glacier-yak|Yak
+lemming-swarm|Lemming
+arctic-fox-raider|Arctic Fox
+chamois-leaper|Chamois
+caldera-snow-leopard|Snow Leopard
+ibex-rockcaller|Alpine Ibex
+ossuary-lammergeier|Lammergeier
+bramblewood-lynx|Lynx
+echidna-quillshot|Short-beaked Echidna
+giant-cave-huntsman|Huntsman Spider
+hedge-weasel|Least Weasel
+hoopoe-herald|Hoopoe
+lyrebird-mimic|Superb Lyrebird
+ravenous-wolverine|Wolverine
+seed-cache-squirrel|Grey Squirrel
+stone-turtle-warden|Painted Turtle
+sunbittern-strider|Sunbittern
+swordfish-spearman|Swordfish
+talon-archer|Red-tailed Hawk
+truffle-piglet|Pig
+sparrow-chick|House Sparrow
+stonedrop-vulture|Egyptian Vulture
+eagle-owl-quartermaster|Eagle-Owl
+bar-headed-goose-leader|Bar-headed Goose
+cinder-gecko|Tokay Gecko
+ashwing-ptarmigan|Rock Ptarmigan
+basalt-boar|Wild Boar
+cinder-hornet|European Hornet
+ember-centipede|Giant Centipede
+honey-badger-fury|Honey Badger
+stalactite-golem|Common Pill Bug
+komodo-warlord|Komodo Dragon
+ghost-crayfish|Cave Crayfish
+cave-pseudoscorpion|Pseudoscorpion
+orca-vanguard|Orca
+river-mink|American Mink
+snapstick-turtle|Snapping Turtle
+pearl-mussel-anchorer|Pearl Mussel
+muntjac-barker|Muntjac
+red-panda|Red Panda
+piranha-shoal|Red-bellied Piranha
+anaconda-coil|Green Anaconda
+tapir|Lowland Tapir
+voltaic-eel|Electric Eel
+glass-frog|Glass Frog
+testudo-tortoise|Hermann's Tortoise
+meerkat-burrower|Meerkat
+tsetse-drainer|Tsetse Fly
+gilded-swan-knight|Gilded Swan
+battlement-heron|Grey Heron
+tax-collector-teal|Coin Teal
+bog-leech|Medicinal Leech
+rinkhals-spitter|Rinkhals
+hollow-belly-rat|Brown Rat

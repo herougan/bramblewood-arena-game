@@ -76,7 +76,7 @@ They are **friends with the large beasts**: the great stags, bears, boars and bi
 **On the board:**
 - Support: heal, buff, build structures; generate Lumber or Stone.
 - Defensive bodies; reliable, middling stats.
-- Mercenary versions exist (Badger Berserker), but they fight for pay, not a flag.
+- Mercenary versions exist (Badger), but they fight for pay, not a flag.
 
 **Voice:** practical, folksy, a bit weary. *"Another army through the turnips. Lovely."*
 
@@ -182,7 +182,7 @@ The first and third rows were renamed on 2026-11-03 (package CONTENT9, decision 
 |---|---|---|
 | Dominion Nestguard; "Sunfeather Dominion" in the old doc | "Dominion" reads as an empire; the Hummingbirds are tribes now | ✅ Done 2026-11-03: "Sunfeather Nestguard"; the faction is "the Sunfeather Tribes" (faction screen, Ambush pop-up "A Sunfeather war-band", Aurelia's raid line, the Sunthroat Courier's flavour) |
 | The old caste system (rank by colour) | Tribal, not a caste hierarchy | Keep the colours as **tribe** names (Crimson Wing tribe, etc.) |
-| Stag Knight, Bee Knight, Dolphin Knight, Cataphract Destrier | Medieval knights don't fit a pre-Roman world | ✅ Done 2026-11-03: Stag Champion, Bee Warden, Dolphin Outrider (its flavour lost the moat and the lance). The Cataphract Destrier had already become the Gilded Roadwarden. Not in this list and still a knight: the Gilded Swan Knight (Map 24's gilded guard; a possible next rename) |
+| Stag Knight, Bee Knight, Dolphin Knight, Cataphract Destrier | Medieval knights don't fit a pre-Roman world | ✅ Done 2026-11-03: Stag Champion, Bee Warden (now the Western Honey Bee), Dolphin Outrider (now the Helmeted Dolphin; its flavour lost the moat and the lance). The Cataphract Destrier had already become the Gilded Roadwarden. Not in this list and still a knight: the Gilded Swan Knight (now the Gilded Swan, NAME1 2026-12-06; Map 24's gilded guard; a possible next rename) |
 | War Hound, Armored Mastiff, Shepherd's Bark | ✅ Settled 2026-10-08 | Neutral friends of both peoples (see "Dogs and cats"); war dogs carry weapons in their mouths and stay four-legged. Art passes should drop any biped/armoured-knight look. |
 | Raccoon Warlord, Raccoon Bandit | Raccoons aren't covered by your list | Treat raccoons as road-folk (bandits and thieves), alongside rats |
 | Rodent King | Fits as a rat road-gang boss | Keep; flavour as "king of the road" |
@@ -192,6 +192,6 @@ The first and third rows were renamed on 2026-11-03 (package CONTENT9, decision 
 ## First cards of the thin sub-factions (2026-10-24, package CONTENT2)
 
 Built from the table above; all awaiting a source (owner call CONTENT2-3). Their flavour names the people, so the unit themes tag them.
-- **The Gnawed** (the road-folk's dark mirror: the road-folk trade, the Gnawed take): Bog Shrew (Sap), Mire Rat (Pack), Hollow-belly Rat (Devour), Gnawed Matriarch (Pack + Pack Leader). Proposed homes: the Sable Swampmire and the Singing Dunes.
+- **The Gnawed** (the road-folk's dark mirror: the road-folk trade, the Gnawed take): Bog Shrew (Sap), Mire Rat (Pack), Brown Rat (Devour; was Hollow-belly Rat), Gnawed Matriarch (Pack + Pack Leader). Proposed homes: the Sable Swampmire and the Singing Dunes.
 - **The Tidefolk** (they call the Legion "the dry ones"): Kelpborn Otter (Tide), Conger Eel (Tide + Fork, it lives in a wreck they sank), Selkie Wavebinder (Tide + Wave; "half seal, half song"). Proposed homes: Mangrove Shallows and Coral Current. The Kelpborn Otter has no Otter type on purpose: it is not the Legion's.
 - **Supporting folk and Stone:** the Badger Stonemason turns timber into stone (Quarry); the Gravel Mole digs gravel for the Hollow Kin. Caves & Alcoves is where Stone is gathered and spent.
