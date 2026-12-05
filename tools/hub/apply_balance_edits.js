@@ -8,7 +8,12 @@
 // ({id, data: {...}} or the plain body with its id), or the hub's Copy JSON (the same shape).
 //   budgetEdits   doc id = the constant -> canonical/skill-costs.json "budget" and bramblewood-budget.js DEFAULTS (a constant the
 //                 helper has no slot for, e.g. bandLow, goes to skill-costs.json only and is reported)
-//   cardEdits     doc id = card id -> canonical/cards.json attack / health, with a dated line appended to the card's creatorNote
+//   cardEdits     doc id = card id -> canonical/cards.json attack / health, with a dated line appended to the card's creatorNote.
+//                 2026-12-06 (package HUB5Xb, the card detail's Edit mode): also wait, and skills {"<level>": {key: N}} = from that level on the skill's
+//                 number is N, up to its next step (the hub's rule). Written where the number lives: a step at that level of levelBonus[L].skills or
+//                 levelSkills[L], the card's effects at its first level (doc field base), else a new levelBonus[L].skills step. Each edited skill is then
+//                 read back at every level (bramblewood-budget.js levelEffectsAt) against what the hub showed; a level that differs is listed under Check.
+//                 A note with no other change is appended to the creatorNote too (once: a note already there is not added again).
 //   monsterEdits  doc id = the monster's key -> a raid part's bramble: canonical/raids.json <raid>.parts[<part>].fight.castleHp;
 //                 an async raid boss: canonical/raid-bosses.json hqHp; every other monster's stats are computed (from card stats,
 //                 levels and the raid's tuning), so its edit is written to docs/balance/monster-overrides.json and reported.
@@ -49,15 +54,50 @@ if(dm && out.files.has('bramblewood-budget.js')){
 
 // ---------- cards ----------
 const CF = P('canonical', 'cards.json'), cards = JSON.parse(fs.readFileSync(CF, 'utf8')), byId = {}; cards.forEach(c=> byId[c.id] = c);
+let BBL = null; try{ BBL = require(P('bramblewood-budget.js')); }catch(e){ BBL = null; }
+// 2026-12-06 (HUB5Xb): the skill numbers per level. at(): the card's skills at Level L, as the game reads them (levelEffectsAt, from its first level)
+function skillSteps(c, d){
+  const steps = d.skills && typeof d.skills === 'object' ? d.skills : null; if(!steps) return [];
+  if(!BBL || !BBL.levelEffectsAt){ out.warn.push(`card ${c.name} (${c.id}): skill numbers not applied (bramblewood-budget.js levelEffectsAt not found)`); return []; }
+  const base = num(d.base) != null ? num(d.base) : (c.baseLevel != null ? +c.baseLevel : 1), at = (card, L)=> BBL.levelEffectsAt(card, L, null, base) || {};
+  const list = []; Object.keys(steps).filter(L=> /^\d+$/.test(L)).map(Number).sort((a, b)=> a - b).forEach(L=> Object.keys(steps[L] || {}).forEach(k=>{ const v = num(steps[L][k]); if(v != null && /^\w+$/.test(k)) list.push({L, k, v}); }));
+  const old = JSON.parse(JSON.stringify(c)), done = [];
+  list.forEach(({L, k, v})=>{ const was = at(old, L)[k], pv = d.prev && d.prev.skills && d.prev.skills[L] ? num(d.prev.skills[L][k]) : null;
+    if(typeof was !== 'number'){ out.warn.push(`card ${c.name} (${c.id}): ${k} at Level ${L} is ${was === undefined ? 'not there' : 'not a plain number (' + JSON.stringify(was) + ')'} in cards.json; ${k} ${v} not applied`); return; }
+    if(pv != null && pv !== was) out.warn.push(`card ${c.name} (${c.id}): the hub showed ${k} ${pv} at Level ${L}, the file now says ${was} (changed since the hub was built); applied anyway`);
+    if(was === v) return;
+    const lb = c.levelBonus && c.levelBonus[L] && c.levelBonus[L].skills, ls = c.levelSkills && c.levelSkills[L];
+    let where;
+    if(lb && k in lb){ lb[k] = v; where = `levelBonus ${L}`; }
+    else if(ls && k in ls){ ls[k] = v; where = `levelSkills ${L}`; }
+    else if(L <= base && c.effects && k in c.effects && typeof c.effects[k] === 'number'){ c.effects[k] = v; where = 'effects'; }
+    else { const lbo = c.levelBonus = c.levelBonus || {}, o = lbo[L] = lbo[L] || {}; o.skills = Object.assign({}, o.skills, {[k]: v}); where = `levelBonus ${L}, a new step`;
+      c.levelBonus = Object.fromEntries(Object.keys(lbo).sort((a, b)=> a - b).map(x=> [x, lbo[x]])); }
+    done.push({L, k, from: was, to: v, where}); });
+  // read each edited skill back at every level: the hub's rule (an edit holds up to the next step, the file's or an edited one) against the card as written
+  [...new Set(done.map(x=> x.k))].forEach(k=>{ let cur, prevF;
+    for(let l = Math.min(base, 10); l <= 10; l++){ const f = at(old, l)[k], e = list.find(x=> x.L === l && x.k === k), step = f !== undefined && (l === Math.min(base, 10) || f !== prevF); prevF = f;
+      if(f === undefined){ cur = undefined; continue; }
+      if(e) cur = e.v; else if(step || cur === undefined) cur = f;
+      const nowV = at(c, l)[k]; if(nowV !== cur){ out.warn.push(`card ${c.name} (${c.id}): ${k} reads ${nowV} at Level ${l} after the edit, the hub showed ${cur} (another step in levelSkills / levelBonus wins there): check it by hand`); break; } } });
+  return done;
+}
 C.forEach(d=>{ const c = byId[d._id]; if(!c){ out.warn.push(`card ${d._id}: not in cards.json, skipped`); return; }
-  const A = num(d.attack), H = num(d.health), pa = d.prev && num(d.prev.attack), ph = d.prev && num(d.prev.health);
-  if(pa != null && pa !== c.attack || ph != null && ph !== c.health) out.warn.push(`card ${c.name} (${c.id}): the hub edited it from ${pa}/${ph}, the file now says ${c.attack}/${c.health} (changed since the hub was built); applied anyway`);
-  const na = A == null ? c.attack : Math.round(A), nh = H == null ? c.health : Math.round(H), note = (d.note || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-  if(na === c.attack && nh === c.health){ if(note) out.warn.push(`card ${c.name} (${c.id}): a note but no stat change, not applied: "${note}"`); return; }
-  out.cards.push(`${c.name} (${c.id}): ${c.attack}/${c.health} -> ${na}/${nh}${note ? ' · "' + note + '"' : ''}`);
-  const when = (d.updatedAt || '').slice(0, 10) || today;
-  c.creatorNote = ((c.creatorNote || '') + ` ${when} (owner's hub edit, Budget & stats tab): ${c.attack}/${c.health} -> ${na}/${nh}${note ? ' (' + note + ')' : ''}.`).trim();
-  c.attack = na; c.health = nh; out.files.add('canonical/cards.json');
+  const A = num(d.attack), H = num(d.health), W = num(d.wait), pa = d.prev && num(d.prev.attack), ph = d.prev && num(d.prev.health), pw = d.prev && num(d.prev.wait);
+  if(pa != null && pa !== c.attack || ph != null && ph !== c.health || pw != null && pw !== c.wait) out.warn.push(`card ${c.name} (${c.id}): the hub edited it from ${pa}/${ph}${pw != null ? ' Wait ' + pw : ''}, the file now says ${c.attack}/${c.health} Wait ${c.wait} (changed since the hub was built); applied anyway`);
+  const na = A == null ? c.attack : Math.round(A), nh = H == null ? c.health : Math.round(H), nw = W == null ? c.wait : Math.round(W), note = (d.note || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const parts = [], when = (d.updatedAt || '').slice(0, 10) || today;
+  if(na !== c.attack || nh !== c.health) parts.push(`${c.attack}/${c.health} -> ${na}/${nh}`);
+  if(nw !== c.wait) parts.push(`Wait ${c.wait} -> ${nw}`);
+  skillSteps(c, d).forEach(x=> parts.push(`${x.k} at Level ${x.L} ${x.from} -> ${x.to} (${x.where})`));
+  if(!parts.length){
+    if(!note) return;
+    if((c.creatorNote || '').includes(note)){ out.warn.push(`card ${c.name} (${c.id}): a note but no change, and the note is already in its creatorNote: "${note}"`); return; }
+    out.cards.push(`${c.name} (${c.id}): note only · "${note}"`);
+    c.creatorNote = ((c.creatorNote || '') + ` ${when} (owner's hub note, Cards tab): ${note}.`).trim(); out.files.add('canonical/cards.json'); return; }
+  out.cards.push(`${c.name} (${c.id}): ${parts.join('; ')}${note ? ' · "' + note + '"' : ''}`);
+  c.creatorNote = ((c.creatorNote || '') + ` ${when} (owner's hub edit, Cards tab): ${parts.join('; ')}${note ? ' (' + note + ')' : ''}.`).trim();
+  c.attack = na; c.health = nh; c.wait = nw; out.files.add('canonical/cards.json');
 });
 
 // ---------- monsters ----------
@@ -94,7 +134,7 @@ M.forEach(d=>{ const key = d._id, id = d.id || key.split('@')[0], group = d.grou
 // ---------- report / write ----------
 const sec = (t, l)=>{ console.log(`${t} (${l.length})`); l.forEach(x=> console.log('  ' + x)); };
 console.log(`${DRY ? 'DRY RUN: nothing written. ' : ''}${B.length} budget, ${C.length} card, ${M.length} monster edit(s) read from ${src}`);
-sec('Budget constants', out.budget); sec('Card stats (canonical/cards.json)', out.cards); sec('Monsters written to their source', out.monsters); sec('Monsters on the override list (docs/balance/monster-overrides.json; computed stats, nothing reads it yet)', out.overrides);
+sec('Budget constants', out.budget); sec('Cards (canonical/cards.json: stats, Wait, skill numbers, notes)', out.cards); sec('Monsters written to their source', out.monsters); sec('Monsters on the override list (docs/balance/monster-overrides.json; computed stats, nothing reads it yet)', out.overrides);
 if(out.warn.length) sec('Check', out.warn);
 console.log('Files' + (DRY ? ' that would change' : ' written') + ': ' + ([...out.files].join(', ') || 'none'));
 if(DRY || !out.files.size) process.exit(0);

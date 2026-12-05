@@ -52,7 +52,10 @@ function budget(){
         try{ lines = describeEffects(Object.assign({}, d, {effects: fx}), null, {terse: true}).map(strip).filter(Boolean); }catch(e){}
         Object.keys(fx || {}).forEach(k=>{ const v = fx[k]; if(v != null && v !== false && v !== 0) keys.add(k); });
         const sig = lines.join('\n');
-        lv.push([L, st.attack, st.health, sig === prev ? null : lines]); prev = sig;
+        // 2026-12-06 (HUB5Xb): the plain skill numbers at this level ({key: N}), for the card detail's Edit mode; left out when there are none
+        const nv = {}; Object.keys(fx || {}).forEach(k=>{ if(typeof fx[k] === 'number' && k !== 'triggers') nv[k] = fx[k]; });
+        const row = [L, st.attack, st.health, sig === prev ? null : lines]; if(Object.keys(nv).length) row.push(nv);
+        lv.push(row); prev = sig;
       }
       cards.push({id, n: d.name, i: d.icon || '', r: d.rarity || '', sp: d.species || '', an: d.animal || '', ar: (d.archetypes || []).slice(0, 6), src, om, ml: ml ? [ml.n, ml.loc] : null, pk,
         b: base, c: d.cost || 0, w: d.wait || 0, ks: [...keys].filter(k=> k !== 'triggers').sort(), trig: ((d.effects || {}).triggers || []).length,

@@ -331,14 +331,14 @@ def skills(root, cd):
         rows.append(f'<tr data-hay="{E(hay)}" data-on="{1 if n else 0}" data-cat="{E(s["cat"])}"><td>{E(s["i"])}</td><td><b>{E(s["l"])}</b><br><code>{E(k)}</code></td><td>{E(s["cat"])}</td>'
                     f'<td class="sk-txt">{E(s["txt"])}</td><td class="n">{_cost_txt(cs)}{" <small>owner</small>" if cs and cs.get("ownerSet") else ""}</td>'
                     f'<td class="n">{(str(r["min"]) + "-" + str(r["max"])) if r else ""}</td><td class="n">{n or ""}</td><td class="n">{"" if fm is None or fm == 999 else fm}</td></tr>')
-        if n: search.append(['Skill', s['l'], f'{s["cat"]} · on {n} cards', s['txt'], {'tab': 'skills', 'el': 'sk-' + k}])
+        if n: search.append(['Skill', s['l'], f'{s["cat"]} · on {n} cards', s['txt'], {'tab': 'skills', 'sub': 'skv-list', 'el': 'sk-' + k}])
         rows[-1] = rows[-1].replace('<tr ', f'<tr id="sk-{E(k)}" ', 1)
     cats = sorted({s['cat'] for s in cd['skills'] if s['cat']})
     trig = ''.join(f'<tr><td>{E(t.get("label") or t["id"])}</td><td class="n">{E(t.get("value"))}</td><td>{E(t.get("note", ""))[:200]}</td></tr>' for t in S.get('triggers', []))
     act = ''.join(f'<tr><td>{E(a.get("label") or a["id"])}</td><td class="n">{E(a.get("value"))}{(" / " + E(a.get("per"))) if a.get("per") else ""}</td><td>{E((a.get("note") or "")[:200])}</td></tr>' for a in S.get('actions', []))
     html = ('<div class="sks" data-nofold><div class="dec-head"><h2>🧮 Skills and costs</h2><p>Every skill the game defines: its text (N is the card\'s number), its budget cost S '
             '(canonical/skill-costs.json: a fixed price, or value × N to the power shown), the sensible range of its number, how many cards carry it and the first map it can be found on. '
-            'Skills on cards come first. Edits go through Claude now (the old editable cost tab is retired).</p></div>'
+            'Skills on cards come first. To change a cost, use the Cost editor view (measured values, Apply); the budget\'s own numbers are in Budget constants (2026-12-06, HUB5Xb).</p></div>'
             '<div class="cd-bar"><input type="search" id="skQ" placeholder="Filter skills" aria-label="Filter skills" autocomplete="off">'
             '<select id="skC" aria-label="Category"><option value="">Any category</option>' + ''.join(f'<option>{E(c)}</option>' for c in cats) + '</select>'
             '<label class="cd-chk"><input type="checkbox" id="skO" checked> on cards only</label><span id="skN" class="note" role="status"></span></div>'

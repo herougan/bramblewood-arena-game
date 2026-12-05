@@ -1,4 +1,4 @@
-// skill_costs_tab.js — the 🧮 Skill costs tab, inlined into .hub/index.html by tools/hub/build_hub.py after hub_app.js and
+// skill_costs_tab.js — the 🧮 Cost editor (2026-12-06, HUB5Xb: a view of 🎴 Cards -> Skills and costs; it was the Skill costs tab), inlined into .hub/index.html by tools/hub/build_hub.py after hub_app.js and
 // tools/skill_costs.js (window.SkillCosts). Reads SC_SEED (canonical/skill-costs.json as shipped) and SC_CARDS (the cards the
 // balance tools measure), plus CARDS (maps, skill labels) from the Cards tab.
 // 2026-10-18 (owner, 19:54: "Your bramble master hub should let me edit N values of all skills, triggers and actions. Triggers
@@ -23,9 +23,10 @@
   const MEAS = {}; KINDS.forEach(([k])=> LIST[k].forEach(e=> MEAS[k + ':' + e.id] = {v: typeof e.measuredS === 'number' ? e.measuredS : null, conf: e.measuredConf || '', se: e.measuredSE, why: e.measuredWhy || '', off: e.measuredOff || ''}));
   const measGap = key=>{ const m = MEAS[key]; return m && m.v != null ? Math.abs(m.v - valueOf(key)) : -1; };
   const edits = {}; // "<kind>:<id>" -> value, from the db (or this visit only, when read-only)
-  const SKL = {}; (typeof CARDS !== 'undefined' ? CARDS.skills : []).forEach(s=> SKL[s.key] = s);
-  const MAPS = {}; (typeof CARDS !== 'undefined' ? CARDS.maps : []).forEach(m=> MAPS[m.id] = m);
-  const HCB = {}; (typeof CARDS !== 'undefined' ? CARDS.cards : []).forEach(c=> HCB[c.id] = c);
+  // 2026-12-06 (HUB5Xb): the six-tab hub's CARDS: skills {key: [label, icon]}, maps [{id, num, name, side}], cards [{id, ml: [n, mapId]}]
+  const SKL = {}; Object.entries(typeof CARDS !== 'undefined' ? CARDS.skills || {} : {}).forEach(([k, v])=> SKL[k] = {key: k, label: v[0], icon: v[1]});
+  const MAPS = {}; (typeof CARDS !== 'undefined' ? CARDS.maps : []).forEach(m=> MAPS[m.id] = Object.assign({}, m, {sub: m.side}));
+  const HCB = {}; (typeof CARDS !== 'undefined' ? CARDS.cards : []).forEach(c=> HCB[c.id] = {map: c.ml ? c.ml[1] : ''});
   const RN = {starter:'Starter', common:'Common', uncommon:'Uncommon', rare:'Rare', veryrare:'Very Rare', superrare:'Super Rare', epic:'Epic', heroic:'Heroic', unique:'Unique', legendary:'Legendary', mythic:'Mythic', ancient:'Ancient', quest:'Quest', questunique:'Quest Unique'};
   const rarName = r=> RN[r] || (r ? r : 'No rarity');
   const mapName = id=>{ const m = MAPS[id]; return m ? (m.num != null ? 'Map ' + m.num + (m.sub ? ' (side)' : '') + ': ' : '') + m.name : ''; };
@@ -146,15 +147,16 @@
     el.className = 'sc-status ' + (mode === 'on' ? 'is-on' : mode === 'pending' ? '' : 'is-off');
     el.innerHTML = `<span>${msg}</span>${copy}<span class="sc-copied" id="scCopied" aria-live="polite"></span>`;
   }
-  function tableJSON(){ const t = tableNow();
-    return '{\n' + Object.entries(t).map(([k, v])=> ' ' + JSON.stringify(k) + ': ' + (Array.isArray(v) && v.length && typeof v[0] === 'object' ? '[\n' + v.map(x=> '  ' + JSON.stringify(x)).join(',\n') + '\n ]' : JSON.stringify(v))).join(',\n') + '\n}\n'; }
+  // 2026-12-06 (HUB5Xb): Copy JSON is the edit list [{kind, id, value}] (what tools/hub/apply_skill_costs.js reads); the page's seed leaves the table's history
+  // notes out, so the whole table is no longer copied (it would drop them from canonical/skill-costs.json)
+  function editsJSON(){ return JSON.stringify(Object.keys(edits).map(key=>{ const [kind, ...rest] = key.split(':'); return {kind, id: rest.join(':'), value: edits[key]}; }), null, 1); }
   function copyJSON(btn){
-    const text = tableJSON(), out = $('scCopied');
+    const text = editsJSON(), out = $('scCopied');
     const fallback = ()=>{ if(out) out.innerHTML = 'Copy blocked here: select the text below and copy it.'; let ta = $('scJSON');
-      if(!ta){ ta = document.createElement('textarea'); ta.id = 'scJSON'; ta.className = 'sc-json'; ta.readOnly = true; ta.setAttribute('aria-label', 'Edited cost table as JSON'); $('scStatus').after(ta); }
+      if(!ta){ ta = document.createElement('textarea'); ta.id = 'scJSON'; ta.className = 'sc-json'; ta.readOnly = true; ta.setAttribute('aria-label', 'Cost edits as JSON'); $('scStatus').after(ta); }
       ta.value = text; ta.focus(); ta.select(); };
     try{ if(!navigator.clipboard || !navigator.clipboard.writeText){ fallback(); return; }
-      navigator.clipboard.writeText(text).then(()=>{ if(out) out.textContent = 'Copied ' + Object.keys(edits).length + ' edit(s) in the full table.'; }, fallback);
+      navigator.clipboard.writeText(text).then(()=>{ if(out) out.textContent = 'Copied ' + Object.keys(edits).length + ' edit(s) as JSON.'; }, fallback);
     }catch(e){ fallback(); }
   }
 
@@ -236,5 +238,5 @@
     $('scFoot').textContent = (list.length > MAX ? `Showing ${MAX} of ${list.length}; narrow the filters to see the rest. ` : `${list.length} card${list.length === 1 ? '' : 's'}. `)
       + 'Margin: how far inside the tighter rule is (negative = over). Tap a card for its S breakdown. N uses the level the card starts at (Base and quest cards 0, rewards 1).';
   }
-  hub.onShow.costs = build;
+  hub.onShow['skv-costs'] = build;  // 2026-12-06 (HUB5Xb): 🎴 Cards -> 🧮 Skills and costs -> 🧮 Cost editor (the old #costs link opens it there)
 })();

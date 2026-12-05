@@ -9,12 +9,14 @@
   const hub = window.hub = {onShow: {}};
 
   // ---------- views, tabs and lazy panels ----------
-  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes']],
+  // 2026-12-06 (HUB5Xb): + Biomes -> 👹 Special monsters (the monster editor, balance_edit_tab.js); the Skills and costs view holds the cost and budget editors
+  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes'], ['monsters', '👹 Special monsters']],
     art: [['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields'], ['library', '🖼️ Visual Library']],
     vfx: [['lab', '✨ Effects Lab'], ['playground', '🧪 VFX Playground'], ['effects', '🎞️ Skill animations'], ['chips', '🏷️ Chips & FX']], docs: [['docs', '📖 Docs']]};
-  const ALIAS = {master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'cards',
+  const ALIAS = {master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'skills',
     units: 'cards', costs: 'skills', ucosts: 'skills', decks: 'biomes', design: 'biomes', progress: 'biomes', curves: 'biomes', curve: 'biomes', difficulty: 'biomes',
     balance: 'biomes', deckopt: 'biomes', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
+  const SUBOF = {budget: 'skv-budget', costs: 'skv-costs', ucosts: 'skv-costs'};  // 2026-12-06 (HUB5Xb): old editor tab ids open their editor inside Skills and costs
   const grpOf = id=> Object.keys(GRP).find(g=> GRP[g].some(m=> m[0] === id));
   const grpLast = {};
   // a template with data-src holds nothing: its HTML is a file beside the page, fetched synchronously on first show (HUB4)
@@ -25,7 +27,7 @@
       t.replaceWith(h.content); }
     else if(t) t.replaceWith(t.content.cloneNode(true)); }
   function show(id){
-    id = ALIAS[id] || id; if(!$('p-' + id)) id = 'actions';
+    const sub = SUBOF[id]; id = ALIAS[id] || id; if(!$('p-' + id)) id = 'actions';
     document.querySelectorAll('main > .panel').forEach(p=> p.hidden = p.id !== 'p-' + id);
     const p = $('p-' + id); stamp(p); if(hub.onShow[id]) hub.onShow[id]();
     const gk = grpOf(id); grpLast[gk] = id;
@@ -35,12 +37,14 @@
         bar.innerHTML = GRP[gk].map(m=> '<button type="button" data-view="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>').join(''); p.prepend(bar); }
       bar.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.view === id))); }
     const fr = p.querySelector('iframe'); if(fr && !fr.src) fr.src = fr.dataset.src;
+    if(sub) showSub(sub);
     try{ history.replaceState(null, '', '#' + id); }catch(e){}
     try{ localStorage.setItem('hub.tab', id); }catch(e){}
   }
   function showSub(id){ const pane = $(id); if(!pane) return; const g = pane.dataset.group; stamp(pane);
     document.querySelectorAll('.subpane[data-group="' + g + '"]').forEach(p=> p.hidden = p !== pane);
-    document.querySelectorAll('.subtabs[data-group="' + g + '"] button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.show === id))); }
+    document.querySelectorAll('.subtabs[data-group="' + g + '"] button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.show === id)));
+    if(hub.onShow[id]) hub.onShow[id](); }  // 2026-12-06 (HUB5Xb): a sub-pane can have its own on-show (the Skills and costs editors)
   hub.show = show; hub.showSub = showSub;
 
   // ---------- auto-fold (HUB5, owner 11-27 18:37: "Collapse ... for each item in each tab"): doc sections become closed <details>.
@@ -116,7 +120,9 @@
   }
   hub.onShow.biomes = ()=> filter('bmQ', '#bmList details.bm', 'bmN', null, 'maps');
   hub.onShow.docs = ()=> filter('dcQ', '#dcList .dc-r', 'dcN', null, 'docs');
-  hub.onShow.skills = ()=>{ if($('skQ') && $('skQ').dataset.on) return;
+  // 2026-12-06 (HUB5Xb): Skills and costs has three sub-panes (Skill list, Cost editor, Budget constants); showing the view shows the one last open
+  hub.onShow.skills = ()=>{ const v = document.querySelector('#p-skills .subpane[data-group="skv"]:not([hidden])'); showSub(v ? v.id : 'skv-list'); };
+  hub.onShow['skv-list'] = ()=>{ if(!$('skQ') || $('skQ').dataset.on) return;
     filter('skQ', '#skBody tr', 'skN', r=> (!$('skO').checked || r.dataset.on === '1') && (!$('skC').value || r.dataset.cat === $('skC').value), 'skills');
     $('skO').addEventListener('change', ()=> hub.run_skQ()); $('skC').addEventListener('change', ()=> hub.run_skQ()); };
 
@@ -149,7 +155,7 @@
     const bind = (id, key, ev)=> $(id).addEventListener(ev || 'change', e=>{ st[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if(key === 'q') st.q = st.q.trim().toLowerCase(); render(); });
     bind('cdQ', 'q', 'input'); bind('cdM', 'm'); bind('cdR', 'r'); bind('cdS', 's'); bind('cdK', 'k'); bind('cdO', 'o'); bind('cdX', 'x');
     $('cdGrid').addEventListener('click', e=>{ const b = e.target.closest('.cd'); if(b) openCard(b.dataset.id); });
-    $('cdSheet').addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeCard(); });
+    $('cdSheet').addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeCard(); else if(e.target.closest('[data-cedit]')) setEdit(!editOn); });
     document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !$('cdSheet').hidden) closeCard(); });
     render();
   }
@@ -170,11 +176,18 @@
       || '<p class="dec-empty">Nothing matches. Clear a filter or the search.</p>';
   }
   const uniq = xs=>{ const seen = new Set(); return xs.filter(x=>{ const k = String(x || '').toLowerCase(); if(!k || seen.has(k)) return false; seen.add(k); return true; }); };  // species, animal and types without repeats
-  let DET = null, lastFocus = null;
+  let DET = null, lastFocus = null, curId = null, editOn = false;
   const det = ()=>{ if(!DET){ try{ DET = JSON.parse(hubGet('lazy/cards-detail.json')); }catch(e){ DET = {}; } } return DET; };
+  hub.cardDetail = id=> det()[id] || {};
+  // 2026-12-06 (HUB5Xb; owner 10-19 17:44: "... s.t. i can edit the values"): the detail's Edit mode. balance_edit_tab.js (hub.cardEditor) draws the form
+  // into #cdEdit and saves to the db collection cardEdits; the mode stays on from card to card until it is turned off.
+  function setEdit(on){ editOn = on; const b = document.querySelector('#cdBody [data-cedit]'), box = $('cdEdit'); if(!b || !box) return;
+    b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✏️ Done editing' : '✏️ Edit'; box.hidden = !on;
+    if(on) hub.cardEditor.open(curId, det()[curId] || {}, box); else hub.cardEditor.close(); }
   const bar = (v, lbl)=> v == null ? '' : `<div class="bud"><span>${lbl}</span><span class="bud-b"><i style="width:${Math.min(100, v)}%" class="${v > 100 ? 'over' : v < 60 ? 'under' : ''}"></i></span><b>${v}%</b></div>`;
   function openCard(id){
-    const c = BYID[id]; if(!c) return; buildCards(); lastFocus = document.activeElement;
+    const c = BYID[id]; if(!c) return; buildCards(); if(!$('cdSheet').contains(document.activeElement)) lastFocus = document.activeElement; curId = id;
+    const canEdit = !!(hub.cardEditor && hub.cardEditor.has(id));
     const d = det()[id] || {}, lv = d.lv || [];
     let last = []; lv.forEach(r=>{ if(r[3]) last = r[3]; });
     const rows = lv.map(r=> `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3] ? (r[3].length ? r[3].map(x=> esc(x.split(' — ')[0])).join('<br>') : '<i>no skills</i>') : '<span class="same">same</span>'}</td></tr>`).join('');
@@ -182,20 +195,23 @@
     const where = [c.om != null ? `First found by Map ${c.om}` : 'Not obtainable on the road yet', c.ml ? `on the list of ${mapTxt(c.ml[1])}` : '', c.pk ? `Pack ${c.pk}` : '', `source: ${SRC[c.src] || c.src || '?'}`].filter(Boolean).join(' · ');
     $('cdBody').innerHTML = `<div class="cdd-top r-${esc(c.r || 'none')}">${hub.thumb(c, 112)}<div><h2 id="cdTitle">${esc(c.n)}</h2>`
       + `<span class="rtx rtx-${esc(c.r || 'none')}">${esc(rarName(c.r))}</span> <code>${esc(c.id)}</code>${c.tok ? ' <span class="chip">token</span>' : ''}${c.un ? ' <span class="chip">not obtainable</span>' : ''}`
-      + `<p class="cdd-sp">${esc(uniq([c.sp, c.an].concat(d.ar || [])).join(' · '))}</p></div></div>`
+      + `<p class="cdd-sp">${esc(uniq([c.sp, c.an].concat(d.ar || [])).join(' · '))}</p>`
+      + (canEdit ? `<p class="cdd-edb"><button type="button" class="btn sm" data-cedit aria-pressed="false">✏️ Edit</button></p>` : '') + `</div></div>`
       + (d.flag ? `<p class="cdd-flag">🚩 <b>Your art flag</b> (${esc(d.flag[1])}): ${esc(d.flag[0] || 'no reason given')}</p>` : '')
       + (d.redo ? `<p class="cdd-redo">♻️ <b>Art redo:</b> ${esc(d.redo)}</p>` : '')
       + `<p class="cdd-where">${esc(where)}${c.ml ? ` <a href="#biomes" data-go="${esc(JSON.stringify({tab: 'biomes', el: 'bm-' + c.ml[1]}))}">Biome →</a>` : ''}</p>`
       + (w.length ? `<p class="cdd-want">🙋 Card wants on this map: ${esc(w.map(x=> x.skill + (x.note ? ' (' + x.note + ')' : '')).join(', '))}</p>` : '')
       + `<div class="cdd-stats"><div><b>${c.c}</b><small>Cost</small></div><div><b>${c.w}</b><small>Wait</small></div><div><b>${c.a}</b><small>Attack L${c.b}</small></div><div><b>${c.h}</b><small>Health L${c.b}</small></div></div>`
+      + (canEdit ? '<div id="cdEdit" class="ce-box" hidden></div>' : '')
       + (c.u1 != null ? `<h3>Budget use (cap 1)</h3>${bar(c.u1, 'Level 1')}${bar(c.u10, 'Level 10')}<p class="note">${esc(c.bst === 'band' ? 'In band at Levels 1, 3 and 10.' : c.bst === 'over' ? 'Over budget at some level.' : c.bst === 'under' ? 'Under 60% at some level.' : '')}</p>` : '')
       + `<h3>Skills at Level 10</h3>${last.length ? '<ul class="cdd-sk">' + last.map(x=> `<li>${esc(x)}</li>`).join('') + '</ul>' : '<p>None.</p>'}`
       + (rows ? `<h3>Level by level</h3><div class="bm-tw"><table class="lv-t"><thead><tr><th>Lv</th><th>⚔</th><th>❤</th><th>Skills</th></tr></thead><tbody>${rows}</tbody></table></div>` : '')
       + ((d.f || []).length ? `<h3>In ${d.nf} enemy deck${d.nf === 1 ? '' : 's'}</h3><ul class="cdd-f">${d.f.map(f=> `<li>Map ${esc(f[0])} · ${esc(f[2])} ${esc(f[3])}</li>`).join('')}${d.nf > d.f.length ? `<li>…and ${d.nf - d.f.length} more</li>` : ''}</ul>` : '')
       + (d.fl ? `<p class="cdd-fl">“${esc(d.fl)}”</p>` : '');
     $('cdSheet').hidden = false; $('cdSheet').querySelector('.cd-x').focus();
+    if(canEdit) setEdit(editOn); else if(hub.cardEditor) hub.cardEditor.close();
   }
-  function closeCard(){ const s = $('cdSheet'); if(!s || s.hidden) return; s.hidden = true; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function closeCard(){ const s = $('cdSheet'); if(!s || s.hidden) return; s.hidden = true; if(hub.cardEditor) hub.cardEditor.close(); const f = lastFocus; lastFocus = null; if(f && f.focus) f.focus(); }
   { const sh = $('cdSheet'); if(sh && sh.parentNode !== document.body) document.body.appendChild(sh); }  // the sheet shows over any tab (HUB8)
   hub.onShow.cards = buildCards;
 
