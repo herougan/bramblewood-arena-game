@@ -11,27 +11,6 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
   - c) Accept for now.
 - **Default:** a
 
-**BIOME2-1. Maps 0-40: common, beautiful zones** · Decide · Maps · asked 2026-12-05
-- Keep 24 maps (some get new text). Rename or retheme 10 strange ones: Briar Glade (no maze), Mangrove Shallows (no kelp), Sea Grotto, Open Blue, Singing Dunes (no glass), Edelweiss Meadow, Rimefire Springs, Basalt Steps (no foundry), and the Old Bramble and Sable Swampmire at night. Replace 34-36 with a river run into the jungle: Waterfall Gorge, Bamboo Forest, Jungle River. About 35 cards change map, 30 unplaced cards get one, 22 new cards.
-  - a) This lineup
-  - b) Renames and rethemes only
-  - c) Keep today's zones
-- **Default:** a
-
-**BIOME2-2. Where the caves go** · Decide · Maps · asked 2026-12-05
-- Three full cave maps, one every ten maps, each under the land around it: 13 the Sea Grotto (Sunken Hollow as a sea cave), 23 the Ice Hollow (glacier ice cave, 4 → 7 fights), 33 Caves & Alcoves (limestone cave, 2 → about 10 own cards). Glimmer Depths and the Deep Dark become side maps again (the Deep Dark keeps the raid gate); the Long Burrow stays endless.
-  - a) 13, 23, 33
-  - b) A cave run at 33-35 plus the Ice Hollow
-  - c) As a), plus a lava tube at 31
-- **Default:** a
-
-**BIOME2-3. Lighting plan for Maps 0-40** · Decide · Design · asked 2026-12-05
-- The road runs through a year and a day: spring morning on the fields, summer noon on the coast, swamp dusk, autumn woods, tropical sea, high summer, winter, thin mountain air, volcanic dusk, wet green rivers. Caves have no sky and one light source each. The Old Bramble and the Deep Jungle become night maps; the jungle is eerie by moonlight, fireflies and glowing fungi, not purple grass. New art, retouches and the day/night tints follow it.
-  - a) Adopt it for all map art and day/night
-  - b) New art only; existing art stays
-  - c) Not now
-- **Default:** a
-
 **MUSIC1-1. Music: which free classical route?** · Decide · Audio · asked 2026-12-05
 - The game has no music yet (the Music slider drives the synth ambience). Old compositions are public domain, but a recording has its own copyright. a) Chiptune arrangements of public-domain pieces, played live by our own synth: no files, no licence question, fits the pixel art (Saint-Saëns' Carnival of the Animals, Vivaldi's Spring, Grieg's Mountain King for bosses, Satie for calm). b) Public-domain orchestral recordings (Musopen, Wikimedia Commons): real instruments, 3-5 MB a track, you download them (I can't make accounts).
   - a) Chiptune arrangements, synthesised live.
@@ -117,6 +96,30 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
   - c) Accept for now.
 - **Default:** a
 - **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) rebuild the Map 17-24 reference decks the same way, then re-tune those maps (ROAD56). b) would change your Bee Drone, so it stays yours to raise.
+
+**BIOME2-1. Maps 0-40: common, beautiful zones** · Decide · Maps · asked 2026-12-05 · decided 2026-12-05
+- Keep 24 maps (some get new text). Rename or retheme 10 strange ones: Briar Glade (no maze), Mangrove Shallows (no kelp), Sea Grotto, Open Blue, Singing Dunes (no glass), Edelweiss Meadow, Rimefire Springs, Basalt Steps (no foundry), and the Old Bramble and Sable Swampmire at night. Replace 34-36 with a river run into the jungle: Waterfall Gorge, Bamboo Forest, Jungle River. About 35 cards change map, 30 unplaced cards get one, 22 new cards.
+  - a) This lineup
+  - b) Renames and rethemes only
+  - c) Keep today's zones
+- **Default:** a
+- **Outcome:** Your answer 2026-12-05 21:17: "your biome changes - im all for" → a)
+
+**BIOME2-2. Where the caves go** · Decide · Maps · asked 2026-12-05 · decided 2026-12-05
+- Three full cave maps, one every ten maps, each under the land around it: 13 the Sea Grotto (Sunken Hollow as a sea cave), 23 the Ice Hollow (glacier ice cave, 4 → 7 fights), 33 Caves & Alcoves (limestone cave, 2 → about 10 own cards). Glimmer Depths and the Deep Dark become side maps again (the Deep Dark keeps the raid gate); the Long Burrow stays endless.
+  - a) 13, 23, 33
+  - b) A cave run at 33-35 plus the Ice Hollow
+  - c) As a), plus a lava tube at 31
+- **Default:** a
+- **Outcome:** Your answer 2026-12-05 21:17: "your biome changes - im all for" → a)
+
+**BIOME2-3. Lighting plan for Maps 0-40** · Decide · Design · asked 2026-12-05 · decided 2026-12-05
+- The road runs through a year and a day: spring morning on the fields, summer noon on the coast, swamp dusk, autumn woods, tropical sea, high summer, winter, thin mountain air, volcanic dusk, wet green rivers. Caves have no sky and one light source each. The Old Bramble and the Deep Jungle become night maps; the jungle is eerie by moonlight, fireflies and glowing fungi, not purple grass. New art, retouches and the day/night tints follow it.
+  - a) Adopt it for all map art and day/night
+  - b) New art only; existing art stays
+  - c) Not now
+- **Default:** a
+- **Outcome:** Your answer 2026-12-05 21:17: "your biome changes - im all for" → a)
 
 **ROAD54-1. Road fights the allowed levers can't fix** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
 - Two more rounds (Shield up to the rule, themed swaps, grown decks) moved 4-A-2 into band and 4-A-4 / 12-4 / 14-3 closer, but 16 of 151 Maps 0-20 fights stay 20+ off. Too hard: 10-1 30%, 11-7 23%, 14-6 29%, 4-A-4 33%, 17-6 42%, 14-1 47%. Too easy: 2-4 100%, 3-5 96%, 18-3 95%, 7-A-3 91%, 7-3 89%, 3-7 88%, 19-7 74%. On most, every legal swap moves the wrong way (the deck is already its list's weakest or strongest).
