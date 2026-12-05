@@ -1506,6 +1506,18 @@
    "17-A-3": [
     "slippery",
     "freezing"
+   ],
+   "17-A-5": [
+    "dark",
+    "frozen"
+   ],
+   "17-A-6": [
+    "slippery",
+    "frozen"
+   ],
+   "17-A-7": [
+    "dark",
+    "freezing"
    ]
   },
   "boss": {
@@ -2044,124 +2056,148 @@
   }
  },
  "34": {
-  "mapId": "mn",
-  "name": "The Glimmer Depths",
+  "mapId": "mwg",
+  "name": "Waterfall Gorge",
   "pool": [
-   "mirage",
-   "dark",
+   "rapids",
    "slippery",
-   "consternation"
+   "misty",
+   "thunderstorm"
   ],
   "fights": {
-   "8-A-1": [
-    "mirage",
-    "dark"
+   "34-1": [
+    "rapids",
+    "slippery"
    ],
-   "8-A-2": [
+   "34-2": [
+    "misty",
+    "thunderstorm"
+   ],
+   "34-3": [
+    "rapids",
+    "misty"
+   ],
+   "34-4": [
     "slippery",
-    "consternation"
+    "thunderstorm"
    ],
-   "8-A-3": [
-    "mirage",
+   "34-5": [
+    "rapids",
+    "thunderstorm"
+   ],
+   "34-6": [
+    "misty",
     "slippery"
    ]
   },
   "boss": {
-   "node": "8-A-4",
+   "node": "34-7",
    "picks": [
-    "mirage",
-    "dark",
-    "consternation"
+    "rapids",
+    "slippery",
+    "thunderstorm"
    ],
    "tuned": {
-    "consternation": {
-     "consternation": 2
+    "slippery": {
+     "slippery": 50
     }
    }
   }
  },
  "35": {
-  "mapId": "mlb",
-  "name": "The Long Burrow",
+  "mapId": "mbb",
+  "name": "Bamboo Forest",
   "pool": [
-   "dark",
-   "tangledRoots",
-   "sporeCloud",
-   "haunted"
+   "undergrowth",
+   "rain",
+   "misty",
+   "tangledRoots"
   ],
   "fights": {
    "35-1": [
-    "dark",
-    "tangledRoots"
+    "undergrowth",
+    "misty"
    ],
    "35-2": [
-    "sporeCloud",
-    "haunted"
+    "rain",
+    "tangledRoots"
    ],
    "35-3": [
-    "dark",
-    "sporeCloud"
+    "undergrowth",
+    "rain"
    ],
    "35-4": [
     "tangledRoots",
-    "haunted"
+    "misty"
    ],
    "35-5": [
-    "dark",
-    "haunted"
+    "undergrowth",
+    "tangledRoots"
+   ],
+   "35-6": [
+    "rain",
+    "misty"
    ]
   },
   "boss": {
-   "node": "35-6",
+   "node": "35-7",
    "picks": [
-    "dark",
-    "tangledRoots",
-    "haunted"
+    "undergrowth",
+    "rain",
+    "tangledRoots"
    ],
    "tuned": {
-    "dark": {
-     "dark": "pitch"
-    },
     "tangledRoots": {
      "count": 2
     }
    }
-  },
-  "pending": true
+  }
  },
  "36": {
-  "mapId": "mjd",
-  "name": "The Deep Dark",
+  "mapId": "mjr",
+  "name": "Jungle River",
   "pool": [
-   "pitch",
-   "crushingDepths",
-   "highTide",
-   "awash"
+   "rain",
+   "thunderstorm",
+   "tide",
+   "tangledRoots"
   ],
   "fights": {
-   "10-B-1": [
-    "pitch",
-    "crushingDepths"
+   "36-1": [
+    "rain",
+    "tide"
    ],
-   "10-B-2": [
-    "crushingDepths",
-    "awash"
+   "36-2": [
+    "thunderstorm",
+    "tangledRoots"
    ],
-   "10-B-3": [
-    "pitch",
-    "highTide"
+   "36-3": [
+    "rain",
+    "tangledRoots"
+   ],
+   "36-4": [
+    "tide",
+    "thunderstorm"
+   ],
+   "36-5": [
+    "rain",
+    "thunderstorm"
+   ],
+   "36-6": [
+    "tide",
+    "tangledRoots"
    ]
   },
   "boss": {
-   "node": "10-B-4",
+   "node": "36-7",
    "picks": [
-    "pitch",
-    "crushingDepths",
-    "highTide"
+    "rain",
+    "thunderstorm",
+    "tide"
    ],
    "tuned": {
-    "pitch": {
-     "dark": "absolute"
+    "thunderstorm": {
+     "count": 2
     }
    }
   }

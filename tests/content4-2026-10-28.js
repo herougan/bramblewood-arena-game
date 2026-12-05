@@ -21,7 +21,7 @@ Object.entries(WANT).forEach(([id, rules])=>{ const m = MAPS.find(x=> x.id === i
   ok(m && JSON.stringify(m.mapField) === JSON.stringify(rules), `1. ${id} carries mapField ${JSON.stringify(rules)} (${m && JSON.stringify(m.mapField)})`);
   // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01): a fight canonical/map-fields.json lists plays its file's fields (over mapField); tests/eng16 checks the pools
   if(m) fights(m).filter(nd=> !((F3[id] || {}).fights || {})[nd.key]).forEach(nd=>{ const r = G.fightRules(id, nd); Object.entries(rules).forEach(([k, v])=> ok(r[k] === ((nd.rules || {})[k] != null ? nd.rules[k] : v), `1. ${id} ${nd.key}: ${k} is on`)); }); });
-ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */, '1. no other map carries a mapField');
+ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */ + 4 /* 2026-12-05 (BIOME2-B): the Waterfall Gorge, Bamboo Forest, Jungle River and Ice Floes each carry one */, '1. no other map carries a mapField');
 // 2026-12-03 (TESTFIX24): FIELD3 lists every Morel Hollow fight (its file's fields win), so the example is Volcano Lair, a map FIELD3 does not list
 { const m = MAPS.find(x=> x.id === 'mx'), nd = Object.assign({}, fights(m)[0], {rules: {sulphurFumes: false}});
   ok(!F3.mx && G.fightRules('mx', nd).sulphurFumes === false, "1. a fight's own rule wins (false switches the map's effect off)"); }
@@ -51,7 +51,7 @@ ok(G.mapNumberOf('m21') >= 20 && G.mapNumberOf('m21') <= 40, '2. and it sits in 
 
 // ---- 3. the measures
 { const rd = f=> R(f).trim().split('\n').map(l=> JSON.parse(l)), b = rd('docs/balance/skirmish-pass-content4-l2-before.jsonl'), a = rd('docs/balance/skirmish-pass-content4-l2-after.jsonl');
-  Object.keys(WANT).forEach(id=>{ const m = MAPS.find(x=> x.id === id); fights(m).forEach(nd=>{
+  Object.keys(WANT).forEach(id=>{ const m = MAPS.find(x=> x.id === id); fights(m).filter(nd=> !(id === 'mi' && ['17-A-5', '17-A-6', '17-A-7'].includes(nd.key)) /* 2026-12-05 (BIOME2-B): the Ice Hollow's new fights were never in the 10-28 measure */).forEach(nd=>{
     ok(b.some(x=> x.map === id && x.key === nd.key && x.games === 40) && a.some(x=> x.map === id && x.key === nd.key && x.games === 40), `3. ${id} ${nd.key} measured before and after (40 games)`); }); }); }
 
 // ---- 4. L7 is a proposal

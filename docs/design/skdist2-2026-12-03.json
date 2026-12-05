@@ -851,9 +851,7 @@
    "map": 13,
    "name": "The Sea Grotto",
    "run": "E Ocean",
-   "forms": [
-    "buff 🛡"
-   ],
+   "forms": [],
    "kinds": [],
    "premieres": [
     {
@@ -1004,7 +1002,9 @@
    "map": 18,
    "name": "The Canopy",
    "run": "F Hot",
-   "forms": [],
+   "forms": [
+    "buff 🛡"
+   ],
    "kinds": [],
    "premieres": [
     {
@@ -1296,7 +1296,8 @@
    ],
    "rides": [
     "Frostbite (Snow Ermine, Ice Petrel; a weather state, as Heat)",
-    "Ice Arrow (Ice Petrel; an Arrow kind)"
+    "Ice Arrow (Ice Petrel; an Arrow kind)",
+    "Molting (Harp Seal Pup, the Ice Floes side map, opens at 22; BIOME2-B: unplanned, one baby-card line; a new family on a map that already has five)"
    ]
   },
   {
@@ -1666,6 +1667,17 @@
      "spread": "none on a list yet",
      "numbers": "-",
      "gap": "Canopy Sloth Guardian (SKILLVAR1 §4: Guardian, Evolute) onto the list"
+    },
+    {
+     "skill": "💀 Draw",
+     "type": "Draw's death form (BIOME2-B: the Deep Dark is a side map of Caves & Alcoves again, so it counts at 33)",
+     "base": "⬆️ Draw 2, ⚔️ Draw 0",
+     "carriers": [
+      "Cave Cricket (the Deep Dark)"
+     ],
+     "spread": "1",
+     "numbers": "1",
+     "gap": "a second carrier"
     }
    ],
    "off": [],
@@ -1673,12 +1685,12 @@
     "Keen Sense and Darksight return with the caves (Cave Olm, Star-nosed Mole, Echo Screecher, Giant Cave Huntsman; senses, not counted)",
     "Purblind (a drawback)"
    ],
-   "note": "One slot free."
+   "note": "Two free slots became one: Evolute (no carrier yet) and 💀 Draw (the Deep Dark's Cave Cricket) premiere here."
   },
   {
    "map": 34,
-   "id": "mn",
-   "name": "The Glimmer Depths",
+   "id": "mwg",
+   "name": "Waterfall Gorge",
    "run": "J Underground 33-36",
    "premieres": [
     {
@@ -1699,18 +1711,31 @@
      "carriers": [
       "Whip Spider (⬆️ Bleed + Ambush)"
      ],
-     "spread": "1 (Komodo Warlord moves its Gash here only if wanted)",
+     "spread": "1",
      "numbers": "2 → 3",
      "gap": ""
+    },
+    {
+     "skill": "Shell",
+     "type": "BIOME2-B, unplanned: the first hit gives N Armor until the round ends (a placed ° card)",
+     "base": "Armor 3",
+     "carriers": [
+      "Box Turtle"
+     ],
+     "spread": "1",
+     "numbers": "3",
+     "gap": "owner call: keep, or swap the Box Turtle"
     }
    ],
    "off": [],
-   "rides": []
+   "rides": [
+    "Anchor stays on Map 27 with the Mountain Goat (Pearl Mussel Anchorer moved here)"
+   ]
   },
   {
    "map": 35,
-   "id": "mlb",
-   "name": "The Long Burrow",
+   "id": "mbb",
+   "name": "Bamboo Forest",
    "run": "J Underground 33-36",
    "premieres": [
     {
@@ -1718,9 +1743,9 @@
      "type": "new (SKILLDIST1-3, built): ⬆️ graveyard creatures return as Fossils",
      "base": "Carrion 9, 💀 Spawn 9",
      "carriers": [],
-     "spread": "none on a list yet",
+     "spread": "none on a list",
      "numbers": "1 → 2",
-     "gap": "Naked Mole-rat Digger (Map 35 Special) onto the list; fossils stay rare (owner: about one in three maps)"
+     "gap": "the Bamboo Rat (a new card, NEWCARDS); the Naked Mole-rat Digger is a Special of Caves & Alcoves (33)"
     },
     {
      "skill": "Puncture",
@@ -1734,29 +1759,19 @@
      "gap": ""
     }
    ],
-   "off": [],
+   "off": [
+    "Heavy Metal (a tag): Ore-Smelter Mole stays on the Long Burrow side map, so it premieres past Map 40 on the lists"
+   ],
    "rides": [
-    "Heavy Metal (Ore-Smelter Mole; a tag)",
-    "Delivery {Metal} and 🎯 gain Metal (the Metal tier)"
+    "Rage (Ringtail Red Panda, Level 4) is past Map 40 (rule 10-21): the Red Panda stays off the list until the owner decides"
    ]
   },
   {
    "map": 36,
-   "id": "mjd",
-   "name": "The Deep Dark",
+   "id": "mjr",
+   "name": "Jungle River",
    "run": "J Underground 33-36",
    "premieres": [
-    {
-     "skill": "💀 Draw",
-     "type": "Draw's death form",
-     "base": "⬆️ Draw 2, ⚔️ Draw 0",
-     "carriers": [
-      "Cave Cricket"
-     ],
-     "spread": "1",
-     "numbers": "1",
-     "gap": "a second carrier"
-    },
     {
      "skill": "🃏 On Pitch gain",
      "type": "Delivery's pitch form: pitched, it pays Lumber",
@@ -1764,13 +1779,48 @@
      "carriers": [
       "Cave Swiftlet (🃏 gain; Delivery leaves)"
      ],
-     "spread": "1 (+ Chipmunk Hoarder moved off Map 26)",
+     "spread": "1",
      "numbers": "1 → 2",
      "gap": "a second carrier"
+    },
+    {
+     "skill": "Poison Gas",
+     "type": "BIOME2-B, unplanned (a placed ° card)",
+     "base": "Poison",
+     "carriers": [
+      "Hoatzin"
+     ],
+     "spread": "1",
+     "numbers": "1 → 2",
+     "gap": "owner call: keep (the plan's carrier) or hold to the plan's two"
+    },
+    {
+     "skill": "Bloodlust",
+     "type": "BIOME2-B, unplanned (a placed ° card)",
+     "base": "Frenzy, Frenzy kin",
+     "carriers": [
+      "Piranha Shoal"
+     ],
+     "spread": "1",
+     "numbers": "-",
+     "gap": "owner call"
+    },
+    {
+     "skill": "⬆️ Spawner",
+     "type": "BIOME2-B, unplanned: spawns a Growth Sprout on arrival (a placed ° card)",
+     "base": "Brood 12",
+     "carriers": [
+      "Saddle Tapir"
+     ],
+     "spread": "1",
+     "numbers": "-",
+     "gap": "owner call"
     }
    ],
    "off": [],
-   "rides": []
+   "rides": [
+    "Boomerang (Howler Monkey) is past Map 40 (rule 10-21): left off the list"
+   ]
   },
   {
    "map": 37,

@@ -48,7 +48,8 @@ Object.keys(T).forEach(mid=>{
   news.forEach(k=> ok(m.nodes.some(n=> n.key === k), `${mid}: ${k} is a fight`));
   olds.forEach(k=> ok(!m.nodes.some(n=> n.key === k) && !news.includes(k), `${mid}: old key ${k} is not a key any more (translating twice is harmless)`));
   // 2026-12-03 (TESTFIX24): the owner's admin-added fights (m2-c1, m3-c1, mg-c1, mg-c2; MAPORDER1-A folded them) keep their own keys and never had an old one
-  m.nodes.filter(n=> n.kind !== 'tutorial' && !new RegExp('^' + mid + '-c\\d+$').test(n.key)).forEach(n=> ok(news.includes(n.key), `${mid}: ${n.key} has its old key`));
+  // 2026-12-05 (BIOME2-B): the Ice Hollow's three new fights (17-A-5, 17-A-6, 17-A-7) never had an old key
+  m.nodes.filter(n=> n.kind !== 'tutorial' && !new RegExp('^' + mid + '-c\\d+$').test(n.key) && !(mid === 'mi' && ['17-A-5', '17-A-6', '17-A-7'].includes(n.key))).forEach(n=> ok(news.includes(n.key), `${mid}: ${n.key} has its old key`));
   news.forEach(k=> ok(M.migrateNodeKey(mid, M.legacyNodeKey(mid, k)) === k, `${mid}: ${k} round-trips`));
 });
 // 2026-10-18 (package PD): a side map born after the rename (the Pale Desert, mpd) has its code as its key from the start (18-A-1 ...).

@@ -1,0 +1,136 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids platypus-spur,river-mink,signal-crayfish,box-turtle,snapstick-turtle,muskrat-lodgekeeper,pearl-mussel-anchorer,fruit-bat,whip-spider,oilbird,badger-sapper,muntjac-barker,boar-rampager,porcupine-roller,tusked-vanguard,woodland-brawler,hoatzin,piranha-shoal,anaconda-coil,tapir,voltaic-eel,cave-swiftlet,vampire-bat-nurse,glass-frog,harp-seal-pup,narwhal-lancer,harbor-seal,snow-owl-sentinel,naked-mole-rat-digger,glimmer-spider,blind-cave-fish,cave-centipede,ore-smelter-mole,cave-cricket,cave-pseudoscorpion,sulfur-cinder-moth,spitting-spider,subterraneaner,static-bat --tag biome2b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "blind-cave-fish",
+   "status": "over",
+   "map": 33,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 100%! L3 94% L10 97%",
+   "after": "L1 72% L3 67% L10 76%",
+   "note": "over L1 100%! L3 94% L10 97% -> L1 72% L3 67% L10 76%; 3/8 -> 2/6 (skills and their levels kept).",
+   "why": "L1 100% of N 20.63 (cap 2 38%), S 0.68: tide 0.5, darksight 0.18",
+   "pkg": "biome2b"
+  },
+  {
+   "id": "narwhal-lancer",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 2,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     }
+    }
+   },
+   "before": "L1 62% L3 58% L10 71%",
+   "after": "L1 62% L3 62% L10 71%",
+   "note": "under L1 62% L3 58% L10 71% -> L1 62% L3 62% L10 71%; 3/8 -> 3/8; levelBonus 4:0/2 7:1/1 10:0/2 -> 2:0/1 4:0/1 7:1/1 10:0/2 (skills and their levels kept).",
+   "why": "L3 58% of N 30.39 (cap 2 15%), S 0.68: tide 0.5, expose 0.18",
+   "pkg": "biome2b"
+  },
+  {
+   "id": "vampire-bat-nurse",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 5
+   },
+   "to": {
+    "attack": 3,
+    "health": 5
+   },
+   "before": "L1 57% L3 53% L10 68%",
+   "after": "L1 67% L3 63% L10 76%",
+   "note": "under L1 57% L3 53% L10 68% -> L1 67% L3 63% L10 76%; 2/5 -> 3/5 (skills and their levels kept).",
+   "why": "L1 57% of N 28.51 (cap 2 12%), S 5.21: nursing 2.91, sap 2.3",
+   "pkg": "biome2b"
+  },
+  {
+   "id": "harp-seal-pup",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L0 42% L1 56% L3 52% L10 67%",
+   "after": "L0 71% L1 84% L3 78% L10 88%",
+   "note": "under L0 42% L1 56% L3 52% L10 67% -> L0 71% L1 84% L3 78% L10 88%; 1/4 -> 2/6 (skills and their levels kept).",
+   "why": "L0 42% of N 16.85 (cap 2 8%), S 3: molting 3",
+   "pkg": "biome2b"
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "status": "over",
+   "map": 33,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 4,
+    "health": 12
+   },
+   "before": "L1 100%! L3 94% L10 94%",
+   "after": "L1 97% L3 91% L10 92%",
+   "note": "over L1 100%! L3 94% L10 94% -> L1 97% L3 91% L10 92%; 4/13 -> 4/12 (skills and their levels kept).",
+   "why": "L1 100% of N 29.91 (cap 2 37%), S 5: excavate 5",
+   "pkg": "biome2b"
+  }
+ ],
+ "flags": []
+}

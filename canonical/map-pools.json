@@ -145,7 +145,10 @@
   "2026-12-05 SKDIST3 mq (Map 2) cards: honey-bee -> cottontail (Map 2 carries no bee; owner 12-05 01:43)",
   "2026-12-05 SKDIST3 mq (Map 2) cards: bee-forager -> robin-redbreast (Map 2 carries no bee)",
   "2026-12-05 SKDIST3 mf (Map 1) cards: house-cat -> soldier-ant (Map 1 takes the next ant; the Bee Forager and Bee Sentry, starters, move in beside it)",
-  "2026-12-05 MAPORDER3 mp (Map 4) -> ml (Map 16): mallard-marauder moves back to the Long Grass (Rare, over the Map 5 floor at Lilypad Reach's new Map 4; CARDMAP1-2 had moved it off the Long Grass at Map 3)"
+  "2026-12-05 MAPORDER3 mp (Map 4) -> ml (Map 16): mallard-marauder moves back to the Long Grass (Rare, over the Map 5 floor at Lilypad Reach's new Map 4; CARDMAP1-2 had moved it off the Long Grass at Map 3)",
+  "2026-12-05 BIOME2-B (owner BIOME2-1/2/3 a): Maps 34-36 are Waterfall Gorge (mwg), Bamboo Forest (mbb) and Jungle River (mjr) with the plan's lists from today's cards; the Glimmer Depths, the Deep Dark and the Long Burrow are side maps of Caves & Alcoves (m4); the Ice Floes (mif) is a side map of Wolfsbane Tundra (m6). Moved: snapstick-turtle and muskrat-lodgekeeper (m2), river-mink (m5), pearl-mussel-anchorer (m21), voltaic-eel (mk), fruit-bat and whip-spider (mn), cave-swiftlet (mjd), oilbird, badger-sapper and vampire-bat-nurse (mlb).",
+  "2026-12-05 BIOME2-B mn (Map 8) cards: fruit-bat -> glimmer-spider (the Fruit Bat moved to Waterfall Gorge; the Glimmer Spider is already on the list)",
+  "2026-12-05 BIOME2-B mn (Map 8) cards: whip-spider -> glow-worm (the Whip Spider moved to Waterfall Gorge; the Glow Worm is already on the list)"
  ],
  "maps": {
   "m1": {
@@ -225,12 +228,12 @@
    "special": []
   },
   "mk": {
-   "cards": ["horseshoe-crab", "mangrove-monitor", "banded-sea-krait", "electric-ray", "fishing-cat", "ironclaw-fiddler", "mangrove-manatee", "leafy-sea-dragon", "voltaic-eel", "alligator-gar", "booming-bittern", "driftwood-crab", "nutria-reedcutter", "anhinga-spearbird"],
+   "cards": ["horseshoe-crab", "mangrove-monitor", "banded-sea-krait", "electric-ray", "fishing-cat", "ironclaw-fiddler", "mangrove-manatee", "leafy-sea-dragon", "alligator-gar", "booming-bittern", "driftwood-crab", "nutria-reedcutter", "anhinga-spearbird"],
    "submaps": {},
    "special": []
   },
   "m2": {
-   "cards": ["clownfish-scout", "kraken-spawnling", "snapstick-turtle", "lions-mane-jelly", "muskrat-lodgekeeper", "lionfish", "conger-eel", "shoal-shark", "dolphin-knight", "pond-algae", "grass-snake", "planarian-splitter", "beaver-lumberjack", "kittiwake-flock", "duck-paddler", "conch-crawler", "pika-hoarder"],
+   "cards": ["clownfish-scout", "kraken-spawnling", "lions-mane-jelly", "lionfish", "conger-eel", "shoal-shark", "dolphin-knight", "pond-algae", "grass-snake", "planarian-splitter", "beaver-lumberjack", "kittiwake-flock", "duck-paddler", "conch-crawler", "pika-hoarder"],
    "submaps": {},
    "special": ["drowned-matriarch"]
   },
@@ -245,7 +248,7 @@
    "special": ["kraken-spawnling"]
   },
   "m5": {
-   "cards": ["acacia-giraffe", "dust-hyena", "marula-elephant", "marula-monkey", "howdah-archers", "spitting-cobra", "savanna-cheetah", "siege-rhino", "plains-zebra", "stoat-cutthroat", "grizzly-vanguard", "tasmanian-devil", "badger-lumberjack", "balloon-archer", "cunning-vixen", "river-mink", "bramble-sprout", "crocodile-ambusher"],
+   "cards": ["acacia-giraffe", "dust-hyena", "marula-elephant", "marula-monkey", "howdah-archers", "spitting-cobra", "savanna-cheetah", "siege-rhino", "plains-zebra", "stoat-cutthroat", "grizzly-vanguard", "tasmanian-devil", "badger-lumberjack", "balloon-archer", "cunning-vixen", "bramble-sprout", "crocodile-ambusher"],
    "submaps": {},
    "special": ["hoopoe-herald", "pride-queen", "tallgrass-serval"]
   },
@@ -271,7 +274,9 @@
   },
   "m6": {
    "cards": ["ringed-seal", "snow-ermine", "arctic-tern", "ice-petrel", "beluga", "polar-bear", "walrus-icebreaker", "woodland-caribou", "cone-cutter-squirrel", "snowshoe-hare", "border-collie", "warhorse-charger", "elderhorn-monarch", "cataphract-destrier", "briarback-hedgehog", "pinecone-sapper"],
-   "submaps": {},
+   "submaps": {
+    "mif": ["walrus-icebreaker", "polar-bear", "ringed-seal", "beluga", "arctic-tern", "ice-petrel", "harp-seal-pup", "narwhal-lancer", "harbor-seal", "snow-owl-sentinel"]
+   },
    "special": ["lone-grey-wolf", "wolfsbane-alpha", "wolfsbane-harrier"]
   },
   "mi": {
@@ -292,7 +297,7 @@
    "special": ["frostbitten-wolverine", "gangrenous-leech", "swamp-alligator"]
   },
   "m21": {
-   "cards": ["alpine-salamander", "alpine-swift", "bar-headed-goose-leader", "mountain-goat-climber", "pearl-mussel-anchorer", "strangler-fig-sapling", "fumarole-ibex", "snow-leopard", "apollo-butterfly", "red-billed-chough", "glacier-yak", "peak-condor", "pika-hoarder", "eyrie-warden", "alpine-marmot", "archerfish", "marsh-mallow-hare", "newt-doctor", "stonedrop-vulture", "clownfish-scout"],
+   "cards": ["alpine-salamander", "alpine-swift", "bar-headed-goose-leader", "mountain-goat-climber", "strangler-fig-sapling", "fumarole-ibex", "snow-leopard", "apollo-butterfly", "red-billed-chough", "glacier-yak", "peak-condor", "pika-hoarder", "eyrie-warden", "alpine-marmot", "archerfish", "marsh-mallow-hare", "newt-doctor", "stonedrop-vulture", "clownfish-scout"],
    "submaps": {},
    "special": []
   },
@@ -325,21 +330,25 @@
   },
   "m4": {
    "cards": ["cave-olm", "star-nosed-mole", "cave-flitter", "ghost-crayfish", "echo-screecher", "giant-cave-huntsman", "quarry-mole", "stalactite-golem", "gallery-orb-weaver", "corpse-flower-beetle", "wolf-spider-mother", "hawthorn-shieldbug", "driftwood-crab", "glow-worm", "cinder-gecko"],
-   "submaps": {},
-   "special": ["echo-matriarch"]
+   "submaps": {
+    "mn": ["sulfur-cinder-moth", "glimmer-spider", "spitting-spider", "static-bat", "subterraneaner", "glow-worm", "gallery-orb-weaver", "echo-screecher", "stalactite-golem", "cave-olm", "quarry-mole", "giant-cave-huntsman", "barrow-leech-bat"],
+    "mjd": ["blind-cave-fish", "cave-centipede", "cave-cricket", "cave-pseudoscorpion", "orca-vanguard", "mantis-shrimp", "reef-shark", "riptide-eel", "coral-current-eel", "giant-clam", "sea-turtle-elder", "dolphin-knight", "crown-of-thorns-star", "electric-ray", "horseshoe-crab", "pincushion-urchin", "old-sturgeon"],
+    "mlb": ["baby-bat", "prospector-mole", "ore-smelter-mole", "basalt-boar", "grindstone-boar", "honey-badger-fury", "magma-titan"]
+   },
+   "special": ["echo-matriarch", "naked-mole-rat-digger"]
   },
-  "mn": {
-   "cards": ["fruit-bat", "sulfur-cinder-moth", "glimmer-spider", "spitting-spider", "static-bat", "subterraneaner", "whip-spider", "glow-worm", "gallery-orb-weaver", "echo-screecher", "stalactite-golem", "cave-olm", "quarry-mole", "giant-cave-huntsman", "barrow-leech-bat"],
+  "mwg": {
+   "cards": ["platypus-spur", "river-mink", "signal-crayfish", "box-turtle", "snapstick-turtle", "muskrat-lodgekeeper", "pearl-mussel-anchorer", "fruit-bat", "whip-spider", "oilbird"],
    "submaps": {},
-   "special": ["cave-flitter"]
+   "special": []
   },
-  "mlb": {
-   "cards": ["baby-bat", "badger-sapper", "prospector-mole", "oilbird", "ore-smelter-mole", "vampire-bat-nurse", "basalt-boar", "grindstone-boar", "honey-badger-fury", "magma-titan"],
+  "mbb": {
+   "cards": ["badger-sapper", "muntjac-barker", "boar-rampager", "porcupine-roller", "tusked-vanguard", "woodland-brawler"],
    "submaps": {},
-   "special": ["naked-mole-rat-digger"]
+   "special": []
   },
-  "mjd": {
-   "cards": ["blind-cave-fish", "cave-centipede", "cave-cricket", "cave-pseudoscorpion", "cave-swiftlet", "orca-vanguard", "mantis-shrimp", "reef-shark", "riptide-eel", "coral-current-eel", "giant-clam", "sea-turtle-elder", "dolphin-knight", "crown-of-thorns-star", "electric-ray", "horseshoe-crab", "pincushion-urchin", "old-sturgeon"],
+  "mjr": {
+   "cards": ["hoatzin", "piranha-shoal", "anaconda-coil", "tapir", "voltaic-eel", "cave-swiftlet", "vampire-bat-nurse", "glass-frog"],
    "submaps": {},
    "special": []
   },

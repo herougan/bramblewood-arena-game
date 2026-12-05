@@ -2931,6 +2931,55 @@
       "tideSpout": false
      }
     },
+    "17-A-5": {
+     "fields": [
+      "dark",
+      "frozen"
+     ],
+     "rules": {
+      "dark": "dark",
+      "field": "frozen",
+      "misty": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "17-A-6": {
+     "fields": [
+      "slippery",
+      "frozen"
+     ],
+     "rules": {
+      "slippery": 30,
+      "field": "frozen",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "17-A-7": {
+     "fields": [
+      "dark",
+      "freezing"
+     ],
+     "rules": {
+      "dark": "dark",
+      "freezing": true,
+      "misty": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
     "17-A-4": {
      "fields": [
       "slippery",
@@ -4300,57 +4349,71 @@
     }
    }
   },
-  "mn": {
+  "mwg": {
    "map": 34,
-   "name": "The Glimmer Depths",
+   "name": "Waterfall Gorge",
    "pool": [
-    "mirage",
-    "dark",
+    "rapids",
     "slippery",
-    "consternation"
+    "misty",
+    "thunderstorm"
    ],
    "fights": {
-    "8-A-1": {
+    "34-1": {
      "fields": [
-      "mirage",
-      "dark"
-     ],
-     "rules": {
-      "mirage": true,
-      "dark": "dark",
-      "misty": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "8-A-2": {
-     "fields": [
-      "slippery",
-      "consternation"
-     ],
-     "rules": {
-      "slippery": 30,
-      "consternation": 1,
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "8-A-3": {
-     "fields": [
-      "mirage",
+      "rapids",
       "slippery"
      ],
      "rules": {
-      "mirage": true,
+      "permaTide": true,
+      "rapids": true,
       "slippery": 30,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "34-2": {
+     "fields": [
+      "misty",
+      "thunderstorm"
+     ],
+     "rules": {
+      "misty": true,
+      "thunderstorm": 1,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "34-3": {
+     "fields": [
+      "rapids",
+      "misty"
+     ],
+     "rules": {
+      "permaTide": true,
+      "rapids": true,
+      "misty": true,
+      "dark": false,
+      "wind": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "34-4": {
+     "fields": [
+      "slippery",
+      "thunderstorm"
+     ],
+     "rules": {
+      "slippery": 30,
+      "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4360,20 +4423,186 @@
       "tideSpout": false
      }
     },
-    "8-A-4": {
+    "34-5": {
      "fields": [
-      "mirage",
-      "dark",
-      "consternation"
-     ],
-     "tuned": [
-      "consternation"
+      "rapids",
+      "thunderstorm"
      ],
      "rules": {
-      "mirage": true,
-      "dark": "dark",
-      "consternation": 2,
+      "permaTide": true,
+      "rapids": true,
+      "thunderstorm": 1,
       "misty": false,
+      "dark": false,
+      "wind": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "34-6": {
+     "fields": [
+      "misty",
+      "slippery"
+     ],
+     "rules": {
+      "misty": true,
+      "slippery": 30,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "34-7": {
+     "fields": [
+      "rapids",
+      "slippery",
+      "thunderstorm"
+     ],
+     "tuned": [
+      "slippery"
+     ],
+     "rules": {
+      "permaTide": true,
+      "rapids": true,
+      "slippery": 50,
+      "thunderstorm": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
+  },
+  "mbb": {
+   "map": 35,
+   "name": "Bamboo Forest",
+   "pool": [
+    "undergrowth",
+    "rain",
+    "misty",
+    "tangledRoots"
+   ],
+   "fights": {
+    "35-1": {
+     "fields": [
+      "undergrowth",
+      "misty"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "misty": true,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "35-2": {
+     "fields": [
+      "rain",
+      "tangledRoots"
+     ],
+     "rules": {
+      "field": "rain",
+      "tangledRoots": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "35-3": {
+     "fields": [
+      "undergrowth",
+      "rain"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "35-4": {
+     "fields": [
+      "tangledRoots",
+      "misty"
+     ],
+     "rules": {
+      "tangledRoots": true,
+      "misty": true,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "35-5": {
+     "fields": [
+      "undergrowth",
+      "tangledRoots"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "tangledRoots": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "35-6": {
+     "fields": [
+      "rain",
+      "misty"
+     ],
+     "rules": {
+      "field": "rain",
+      "misty": true,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "35-7": {
+     "fields": [
+      "undergrowth",
+      "rain",
+      "tangledRoots"
+     ],
+     "tuned": [
+      "tangledRoots"
+     ],
+     "rules": {
+      "undergrowth": true,
+      "field": "rain",
+      "tangledRoots": true,
+      "tangledRootsCount": 2,
+      "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -4383,52 +4612,24 @@
     }
    }
   },
-  "mlb": {
-   "map": 35,
-   "name": "The Long Burrow",
-   "pool": [
-    "dark",
-    "tangledRoots",
-    "sporeCloud",
-    "haunted"
-   ],
-   "fights": {},
-   "pending": true
-  },
-  "mjd": {
+  "mjr": {
    "map": 36,
-   "name": "The Deep Dark",
+   "name": "Jungle River",
    "pool": [
-    "pitch",
-    "crushingDepths",
-    "highTide",
-    "awash"
+    "rain",
+    "thunderstorm",
+    "tide",
+    "tangledRoots"
    ],
    "fights": {
-    "10-B-1": {
+    "36-1": {
      "fields": [
-      "pitch",
-      "crushingDepths"
+      "rain",
+      "tide"
      ],
      "rules": {
-      "dark": "pitch",
-      "crushingDepths": true,
-      "misty": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
-    "10-B-2": {
-     "fields": [
-      "crushingDepths",
-      "awash"
-     ],
-     "rules": {
-      "crushingDepths": true,
-      "awash": true,
+      "field": "rain",
+      "tide": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4438,38 +4639,111 @@
       "tideSpout": false
      }
     },
-    "10-B-3": {
+    "36-2": {
      "fields": [
-      "pitch",
-      "highTide"
+      "thunderstorm",
+      "tangledRoots"
      ],
      "rules": {
-      "dark": "pitch",
-      "highTide": true,
+      "thunderstorm": 1,
+      "tangledRoots": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
+      "highTide": false,
       "tideSpout": false
      }
     },
-    "10-B-4": {
+    "36-3": {
      "fields": [
-      "pitch",
-      "crushingDepths",
-      "highTide"
-     ],
-     "tuned": [
-      "pitch"
+      "rain",
+      "tangledRoots"
      ],
      "rules": {
-      "dark": "absolute",
-      "crushingDepths": true,
-      "highTide": true,
+      "field": "rain",
+      "tangledRoots": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "36-4": {
+     "fields": [
+      "tide",
+      "thunderstorm"
+     ],
+     "rules": {
+      "tide": true,
+      "thunderstorm": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "36-5": {
+     "fields": [
+      "rain",
+      "thunderstorm"
+     ],
+     "rules": {
+      "field": "rain",
+      "thunderstorm": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "36-6": {
+     "fields": [
+      "tide",
+      "tangledRoots"
+     ],
+     "rules": {
+      "tide": true,
+      "tangledRoots": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "36-7": {
+     "fields": [
+      "rain",
+      "thunderstorm",
+      "tide"
+     ],
+     "tuned": [
+      "thunderstorm"
+     ],
+     "rules": {
+      "field": "rain",
+      "thunderstorm": 1,
+      "thunderstormCount": 2,
+      "tide": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
       "tideSpout": false
      }
     }
