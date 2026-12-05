@@ -8407,6 +8407,12 @@ function fxLevelShown(){ const v = fxLevelSetting(); return (fxStyle() === 'mini
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); } // 2026-11-07 (package UI27 #15): no effects start while the tab is hidden (or just back)
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
+// 2026-12-05 (package PERF1205d, owner: "the lag starts the moment you enter the game"): the map's two always-on canvases (the ambience layer in
+// bramblewood-fx-e.js and #atmoCanvas) cost the most on a phone (both hidden: 932 -> 516 ms/s at CPU 4x). They draw at 20 fps under 768 px wide and at
+// Effects Low / Medium, 30 fps only on a wide screen at High, and stand still while a panel covers the map. Returns the minimum gap between draws in ms.
+function mapCanvasGap(){ try{ return (innerWidth < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
+let mapCoverAt = 0, mapCoverV = false;
+function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown(); /* UI27 #15: the setting, not the away state */ }catch(e){} }
 function setFxLevel(l){
   try{ localStorage.setItem(FX_KEY, l); }catch(e){}
@@ -59258,8 +59264,8 @@ function applyMyriad(){
   renderSimPools();
 }
 
-function buildWorkerBlobURL(){
-  const src = window.__BRAMBLEWOOD_ENGINE_SRC__ + `
+async function buildWorkerBlobURL(){ // 2026-12-05 (PERF1205d): async, the shipped page's engine text is a lazily loaded file
+  const src = (await window.__bwEngineText()) + `
 self.onmessage = function(e){
   const msg = e.data;
   if(msg.type !== 'run') return;
@@ -59344,7 +59350,7 @@ async function runSimulation(){
     if(blobUrl) URL.revokeObjectURL(blobUrl);
   };
   try{
-    blobUrl = buildWorkerBlobURL();
+    blobUrl = await buildWorkerBlobURL();
   } catch(err){
     showSimRunError(`Couldn't start the simulation: ${err && err.message ? err.message : 'an unexpected error occurred'}.`);
     finishRun();
@@ -67737,7 +67743,9 @@ function setAtmosphere(id){
     if(inFight){ if(!paused){ ctx.clearRect(0,0,innerWidth,innerHeight); paused = true; document.body.classList.add('in-fight'); } return; }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }
     if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._fxCleared = true; } return; } cv._fxCleared = false;
-    if(t - lastDraw < 32) return; lastDraw = t;
+    if(document.hidden) return;
+    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._coverCleared = true; } return; } cv._coverCleared = false; // 2026-12-05 (PERF1205d): nothing drawn under a panel on the map
+    if(t - lastDraw < mapCanvasGap() - 3) return; lastDraw = t;
     ctx.clearRect(0,0,innerWidth,innerHeight);
     ps.forEach((q,i)=>{
       if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > innerHeight){ q.y = -20; q.x = rnd()*innerWidth + 60; }

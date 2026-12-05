@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package PERF1205d (fourth perf pass: boot weight, the map's two canvases)
+- Player-visible: the game starts sooner. index.html fell from 19 MB to 2 MB: the engine and app scripts are now separate files (`assets/js/engine.<hash>.js`, `app.<hash>.js`, comments stripped, named by content, cached for a year) that the browser parses off the main thread and can code-cache. Boot at 4x CPU (a phone): DOMContentLoaded 5.8 s -> 3.0 s, main-thread CPU in the first 9 s 9.2 s -> 5.8 s. The map's ambience and atmosphere canvases draw at 20 fps under 768 px and at Effects Low / Medium (30 fps wide at High) and stand still under a panel.
+- Build: `assemble_arena.py` strips comments with acorn (`tools/build/strip_js.js`; `npm install --prefix tools acorn`, a dev tool); BW_INLINE=1 keeps the single unstripped file; `tools/merge/check_build_pair.sh` also checks assets/js; `vercel.json` caches assets/js immutable. Record: `docs/perf-2026-12-05.md`, test `tests/perf1205d-2026-12-05.js`.
+
 ## 2026-12-05 Package PERF1205c (third perf pass: what repaints on older Chromium; where the map / Home cost sits)
 - Player-visible: the 10 s day / night tint change in a fight now moves in 24 small steps (same end colours) instead of a smooth ease that repainted the whole board every frame on browsers that do not composite colour animations (480 paints in 4 s -> under 60 there); the Home pill's shimmer text steps 15 times a cycle instead of 30 (same colours and speed; 8 -> 4 repaints a second). Nothing else looks different.
 - Measured, not changed: boot is parse / compile (the 19 MB page, about 1.3 s of native "program" time at 1x; the JS itself about 0.4 s); the map screens' cost is mostly the two 30 fps canvases (ambience and atmosphere), not the CSS animation families (see docs/perf-2026-12-05.md).

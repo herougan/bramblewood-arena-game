@@ -632,7 +632,7 @@ gsap_block = (
     f"<script>if(typeof gsap!=='undefined' && typeof Flip!=='undefined'){{ gsap.registerPlugin(Flip); }}</script>\n"
     f"<script>\n{supabase_src}\n</script>\n"
 )
-out = sub_once(out, "</body>", f"{gsap_block}<script>\n{app_src}\n</script>\n</body>")
+out = sub_once(out, "</body>", f"{gsap_block}<script id=\"bwAppBlock\">\n{app_src}\n</script>\n</body>")  # 2026-12-05 (PERF1205d): id so the build can lift it out
 
 # Any other large inline image left in the page (the biome card textures in the stylesheet, each
 # pasted twice) moves to assets/tex/, named by content so duplicates collapse to one file. The
@@ -648,6 +648,63 @@ if not INLINE:
         data = base64.b64decode(b64)
         return asset_url("tex/%s.%s" % (hashlib.sha256(data).hexdigest()[:16], "jpg" if m.group(1)=="jpeg" else m.group(1)), data)
     out = _re.sub(r"data:image/(png|jpeg|webp|gif);base64,([A-Za-z0-9+/=]+)", _ext, out)
+# 2026-12-05 (package PERF1205d, owner: "the lag starts the moment you enter the game"): the page was 19 MB, 16.8 MB of it inline script that the browser
+# parsed and compiled on every visit (about 1.3 s native, seconds on a phone) and could never code-cache. The shipped build now (1) strips comments from the engine, app and style text
+# (and the blank lines they leave; tools/build/strip_js.js with acorn; no renaming, no reflowing: function names, messages and the text tests grep stay), and (2) writes the two big script
+# blocks as assets/js/engine.<hash>.js and assets/js/app.<hash>.js, named by content so a stale cached script can never pair with a new page, plus
+# assets/js/engine-text.<hash>.js (the engine text the Admin simulator hands its workers, loaded only when asked). Sources keep their comments.
+# BW_INLINE=1 (the single-file Artifact) keeps everything inline and unstripped. BW_NO_MINIFY=1 externalises without stripping (for diffing).
+def _strip_css(t):
+    """Comments out of a stylesheet (outside strings and url(...)), plus the blank lines and trailing spaces they leave. Nothing else changes."""
+    out, i, n = [], 0, len(t)
+    while i < n:
+        c = t[i]
+        if c == "/" and t.startswith("/*", i):
+            j = t.find("*/", i + 2); i = n if j < 0 else j + 2; out.append(" ")
+        elif c in "\"'":
+            j = i + 1
+            while j < n and t[j] != c: j += 2 if t[j] == "\\" else 1
+            out.append(t[i:j + 1]); i = j + 1
+        elif t.startswith("url(", i) and i + 4 < n and t[i + 4] not in "\"' ":
+            j = t.find(")", i); j = n - 1 if j < 0 else j; out.append(t[i:j + 1]); i = j + 1
+        else:
+            out.append(c); i += 1
+    return "\n".join(l.rstrip() for l in "".join(out).split("\n") if l.strip()) + "\n"
+def _minify(text, loader):
+    """2026-12-05 (PERF1205d): comments stripped, nothing renamed or reflowed (tools/build/strip_js.js with acorn; _strip_css), so the text tests grep still matches."""
+    if os.environ.get("BW_NO_MINIFY") == "1": return text
+    if loader == "css": return _strip_css(text)
+    import subprocess as _spm
+    env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
+    r = _spm.run(["node", SCRATCH + "tools/build/strip_js.js"], input=text.encode("utf-8"), capture_output=True, env=env)
+    if r.returncode != 0: raise SystemExit("strip_js failed on a script block (npm install --prefix tools acorn?):\n%s" % r.stderr.decode("utf-8", "replace")[:2000])
+    return r.stdout.decode("utf-8")
+def _js_asset(name, text):
+    data = text.encode("utf-8")
+    rel = "js/%s.%s.js" % (name, hashlib.sha256(data).hexdigest()[:10])
+    path = ASSETS + rel
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if not os.path.exists(path) or open(path, "rb").read() != data:
+        with open(path, "wb") as fh: fh.write(data)
+    _written.add(path)
+    return "assets/" + rel
+if not INLINE:
+    _EB, _EE = '<script id="bwEngineBlock">', "</script>"
+    _a = out.index(_EB) + len(_EB); _b = out.index(_EE, _a)
+    _blk = out[_a:_b]; _k = _blk.index("/*BW_ENGINE_END*/")
+    _eng, _gh = _minify(_blk[:_k], "js"), _minify(_blk[_k + len("/*BW_ENGINE_END*/"):], "js")
+    _eng_url = _js_asset("engine", _eng + "\n" + _gh)
+    _txt_url = _js_asset("engine-text", "window.__BW_ENGINE_TEXT=" + json.dumps(_eng + "\n", ensure_ascii=False).replace("</", "<\\/") + ";\n")
+    out = out[:_a - len(_EB)] + '<script id="bwEngineBlock" src="%s"></script>' % _eng_url + out[_b + len(_EE):]
+    out = out.replace("__ENGINE_TEXT_URL__", _txt_url, 1)
+    _AB = '<script id="bwAppBlock">\n'
+    _a = out.index(_AB); _b = out.index("\n</script>\n</body>", _a)
+    out = out[:_a] + '<script id="bwAppBlock" src="%s"></script>' % _js_asset("app", _minify(out[_a + len(_AB):_b], "js")) + out[_b + len("\n</script>"):]
+    # the stylesheets (all ahead of the first script): same stripping
+    _h = out.index('<script id="bwEngineBlock"')
+    out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]
+else:
+    out = out.replace("__ENGINE_TEXT_URL__", "", 1)
 with open(SCRATCH + "bramblewood-arena.html", "w", encoding="utf-8") as f:
     f.write(out)
 

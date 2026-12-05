@@ -12,16 +12,16 @@ ok(/<script id="bwEngineBlock">/.test(tpl) && !/__ENGINE_SRC_STRING__/.test(tpl)
 ok(/engine_src \+ "\\n\/\*BW_ENGINE_END\*\/\\n" \+ ghosts_src/.test(asm), '1. the assembler puts the end marker after the engine part');
 const builtP = path.join(ROOT, 'index.html');
 if(fs.existsSync(builtP)){
-  const built = fs.readFileSync(builtP, 'utf8');
+  // 2026-12-05 (PERF1205d): the shipped page keeps the engine in assets/js/engine.<hash>.js and the worker's engine text in assets/js/engine-text.<hash>.js (the page's lazy
+  // loader, __bwEngineText); the marker comment is stripped from the shipped text, so the check is that the text file is the head of the engine file.
+  const built = (fs.readFileSync.real || fs.readFileSync).call(fs, builtP, 'utf8');
   ok(!/window\.__BRAMBLEWOOD_ENGINE_SRC__ = "/.test(built), '1. the built page has no engine string literal');
-  ok(built.split('/*BW_ENGINE_END*/').length === 3 || built.split('/*BW_ENGINE_END*/').length === 2, '1. the marker is in the built page (once in the block, once in the getter)');
-  const a = built.indexOf('<script id="bwEngineBlock">'), b = built.indexOf('</script>', a);
-  const block = built.slice(a + '<script id="bwEngineBlock">'.length, b);
-  const g0 = built.indexOf("Object.defineProperty(window, '__BRAMBLEWOOD_ENGINE_SRC__'"), g1 = built.indexOf('</script>', g0);
-  const win = {}; const doc = {getElementById: id=> id === 'bwEngineBlock' ? {textContent: block} : null};
-  vm.runInNewContext(built.slice(g0, g1), {window: win, document: doc});
-  const src = win.__BRAMBLEWOOD_ENGINE_SRC__;
-  ok(typeof src === 'string' && src.length > 500000 && src.length < block.length && block.startsWith(src), '1. the getter returns the engine part: the head of the block, ' + (src && src.length));
+  const em = /<script id="bwEngineBlock" src="(assets\/js\/engine\.[0-9a-f]{10}\.js)"><\/script>/.exec(built), tm = /s\.src = '(assets\/js\/engine-text\.[0-9a-f]{10}\.js)'/.exec(built);
+  ok(em && tm, '1. the page names the engine file and the engine text file');
+  const block = em ? fs.readFileSync(path.join(ROOT, em[1]), 'utf8') : '';
+  const win = {}; if(tm) vm.runInNewContext(fs.readFileSync(path.join(ROOT, tm[1]), 'utf8'), {window: win});
+  const src = win.__BW_ENGINE_TEXT;
+  ok(typeof src === 'string' && src.length > 500000 && src.length < block.length && block.startsWith(src), '1. the engine text is the head of the engine file: ' + (src && src.length));
   let compiles = true; try{ new vm.Script(src + '\n;'); }catch(e){ compiles = false; }
   ok(compiles, '1. the engine text compiles on its own');
 }

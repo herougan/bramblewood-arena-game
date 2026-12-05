@@ -230,7 +230,9 @@ function runOne(t) {
   return new Promise(resolve => {
     const t0 = Date.now();
     const argv = [t.file, ...(t.extra ? t.extra.split(/\s+/) : [])];
-    const p = spawn(t.cmd, argv, { cwd: ROOT, env: process.env });
+    // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
+    const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js')).trim() } : process.env;
+    const p = spawn(t.cmd, argv, { cwd: ROOT, env });
     let out = '';
     // 2026-11-12: a hung test stalled the 11-12 suite for its whole 2-hour limit; one test may take 10 min (BW_TEST_TIMEOUT seconds), then it fails
     const cap = Math.max(TEST_TIMEOUT, TEST_CAPS[t.file] || 0), kill = setTimeout(() => { out += `\n(killed after ${cap}s)`; p.kill('SIGKILL'); }, cap * 1000);
