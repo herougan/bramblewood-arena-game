@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**ROAD55-1. Reference decks after MAPORDER3, and fights the levers can't fix** · Decide · Balance · asked 2026-12-05
+- Three rounds brought Maps 0-20 to 117 of 151 in band (96 on fresh seeds). Most of MAPORDER3's swing came from the rebuilt Map 3-16 reference decks (Bee Drone x4, your card, 132% of N at Level 10), not the map numbers. Maps 17-24 keep older, weaker decks, so Savanna Reaches reads 11 too hard. Still 20+ off: 19-7, 2-4, 18-3, 3-A-6 too easy; 3-A-4, 17-6 too hard; on Maps 21-40, 12 fights (22-8 0%, 33-1 30%, 31-2 97%).
+  - a) Rebuild the Map 17-24 reference decks the same way, then re-tune those maps.
+  - b) Re-fit Bee Drone to the budget, then rebuild the Map 3-24 decks.
+  - c) Accept for now.
+- **Default:** a
+
 **BIOME2-1. Maps 0-40: common, beautiful zones** · Decide · Maps · asked 2026-12-05
 - Keep 24 maps (some get new text). Rename or retheme 10 strange ones: Briar Glade (no maze), Mangrove Shallows (no kelp), Sea Grotto, Open Blue, Singing Dunes (no glass), Edelweiss Meadow, Rimefire Springs, Basalt Steps (no foundry), and the Old Bramble and Sable Swampmire at night. Replace 34-36 with a river run into the jungle: Waterfall Gorge, Bamboo Forest, Jungle River. About 35 cards change map, 30 unplaced cards get one, 22 new cards.
   - a) This lineup
