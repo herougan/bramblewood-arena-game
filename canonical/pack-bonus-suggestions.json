@@ -69,12 +69,6 @@
    "why": "near long grass, the fox family of the map's lists, budget fits Map 1 · uncommon"
   },
   {
-   "id": "muntjac-barker",
-   "map": "ml",
-   "mapNo": 3,
-   "why": "near long grass, the deer family of the map's lists, budget fits Map 1 · uncommon"
-  },
-  {
    "id": "barnacle-fortress",
    "map": "mb",
    "mapNo": 4,
@@ -123,12 +117,6 @@
    "why": "a river creature, the fish family of the map's lists · uncommon"
   },
   {
-   "id": "piranha-shoal",
-   "map": "mp",
-   "mapNo": 6,
-   "why": "a river creature, the fish family of the map's lists · uncommon"
-  },
-  {
    "id": "adder",
    "map": "mw",
    "mapNo": 7,
@@ -145,12 +133,6 @@
    "map": "mw",
    "mapNo": 7,
    "why": "a swamp creature, the salamander family of the map's lists · rare"
-  },
-  {
-   "id": "anaconda-coil",
-   "map": "m8",
-   "mapNo": 8,
-   "why": "a swamp creature, the snake family of the map's lists · rare"
   },
   {
    "id": "bog-revenant",
@@ -199,12 +181,6 @@
    "map": "mh",
    "mapNo": 10,
    "why": "a maze briar creature, the porcupine family of the map's lists · uncommon"
-  },
-  {
-   "id": "boar-rampager",
-   "map": "mr",
-   "mapNo": 11,
-   "why": "a redwood creature · rare"
   },
   {
    "id": "feral-tuskboar",
@@ -403,12 +379,6 @@
    "map": "m6",
    "mapNo": 22,
    "why": "a tundra ice creature · epic"
-  },
-  {
-   "id": "snow-owl-sentinel",
-   "map": "m6",
-   "mapNo": 22,
-   "why": "a tundra ice creature · superrare"
   },
   {
    "id": "yeti-tracker",
