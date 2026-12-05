@@ -649,25 +649,35 @@ if not INLINE:
         return asset_url("tex/%s.%s" % (hashlib.sha256(data).hexdigest()[:16], "jpg" if m.group(1)=="jpeg" else m.group(1)), data)
     out = _re.sub(r"data:image/(png|jpeg|webp|gif);base64,([A-Za-z0-9+/=]+)", _ext, out)
 # 2026-12-05 (package PERF1205d, owner: "the lag starts the moment you enter the game"): the page was 19 MB, 16.8 MB of it inline script that the browser
-# parsed and compiled on every visit (about 1.3 s native, seconds on a phone) and could never code-cache. The shipped build now (1) strips comments and
-# whitespace from the engine, app and style text with esbuild (no renaming: function names and error messages stay), and (2) writes the two big script
+# parsed and compiled on every visit (about 1.3 s native, seconds on a phone) and could never code-cache. The shipped build now (1) strips comments from the engine, app and style text
+# (and the blank lines they leave; tools/build/strip_js.js with acorn; no renaming, no reflowing: function names, messages and the text tests grep stay), and (2) writes the two big script
 # blocks as assets/js/engine.<hash>.js and assets/js/app.<hash>.js, named by content so a stale cached script can never pair with a new page, plus
 # assets/js/engine-text.<hash>.js (the engine text the Admin simulator hands its workers, loaded only when asked). Sources keep their comments.
 # BW_INLINE=1 (the single-file Artifact) keeps everything inline and unstripped. BW_NO_MINIFY=1 externalises without stripping (for diffing).
-def _find_esbuild():
-    import shutil
-    for c in (os.environ.get("BW_ESBUILD"), SCRATCH + "tools/node_modules/.bin/esbuild", shutil.which("esbuild"), "/opt/npm-tools/node_modules/.bin/esbuild"):
-        if c and os.path.exists(c): return c
-    for d in (os.environ.get("NODE_PATH") or "").split(os.pathsep):
-        if d and os.path.exists(d + "/.bin/esbuild"): return d + "/.bin/esbuild"
-    return None
+def _strip_css(t):
+    """Comments out of a stylesheet (outside strings and url(...)), plus the blank lines and trailing spaces they leave. Nothing else changes."""
+    out, i, n = [], 0, len(t)
+    while i < n:
+        c = t[i]
+        if c == "/" and t.startswith("/*", i):
+            j = t.find("*/", i + 2); i = n if j < 0 else j + 2; out.append(" ")
+        elif c in "\"'":
+            j = i + 1
+            while j < n and t[j] != c: j += 2 if t[j] == "\\" else 1
+            out.append(t[i:j + 1]); i = j + 1
+        elif t.startswith("url(", i) and i + 4 < n and t[i + 4] not in "\"' ":
+            j = t.find(")", i); j = n - 1 if j < 0 else j; out.append(t[i:j + 1]); i = j + 1
+        else:
+            out.append(c); i += 1
+    return "\n".join(l.rstrip() for l in "".join(out).split("\n") if l.strip()) + "\n"
 def _minify(text, loader):
+    """2026-12-05 (PERF1205d): comments stripped, nothing renamed or reflowed (tools/build/strip_js.js with acorn; _strip_css), so the text tests grep still matches."""
     if os.environ.get("BW_NO_MINIFY") == "1": return text
-    exe = _find_esbuild()
-    if not exe: raise SystemExit("esbuild not found: npm install --prefix tools esbuild (a dev tool, not shipped), or set BW_ESBUILD=/path/to/esbuild; BW_NO_MINIFY=1 skips stripping")
+    if loader == "css": return _strip_css(text)
     import subprocess as _spm
-    r = _spm.run([exe, "--loader=" + loader, "--minify-whitespace", "--legal-comments=none", "--log-level=error"], input=text.encode("utf-8"), capture_output=True)
-    if r.returncode != 0: raise SystemExit("esbuild failed on a %s block:\n%s" % (loader, r.stderr.decode("utf-8", "replace")[:2000]))
+    env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
+    r = _spm.run(["node", SCRATCH + "tools/build/strip_js.js"], input=text.encode("utf-8"), capture_output=True, env=env)
+    if r.returncode != 0: raise SystemExit("strip_js failed on a script block (npm install --prefix tools acorn?):\n%s" % r.stderr.decode("utf-8", "replace")[:2000])
     return r.stdout.decode("utf-8")
 def _js_asset(name, text):
     data = text.encode("utf-8")

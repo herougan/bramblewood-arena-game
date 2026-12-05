@@ -13,7 +13,7 @@ const rd = f=> rawRead.call(fs, path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
 
 const A = rd('arena_app.js'), E = rd('bramblewood-fx-e.js'), ASM = rd('assemble_arena.py'), T = rd('arena_template.html');
-ok(/PERF1205d/.test(ASM) && /assets\/js\//.test(ASM) && /--minify-whitespace/.test(ASM) && !/minify-identifiers/.test(ASM), 'the assembler strips and externalises, without renaming');
+ok(/PERF1205d/.test(ASM) && /assets\/js\//.test(ASM) && /strip_js.js/.test(ASM) && !/minify-identifiers/.test(ASM), 'the assembler strips and externalises, without renaming');
 ok(/function mapCanvasGap\(\)/.test(A) && /mapCanvasGap\(\) - 3/.test(A) && /mapCanvasGap/.test(E) && /mapCovered\(\)/.test(E), 'both canvases ask mapCanvasGap / mapCovered');
 ok(/__bwEngineText/.test(T) && /await buildWorkerBlobURL\(\)/.test(A), 'the simulator asks for its engine text through the lazy loader');
 ok(/assets\/js\/\(\.\*\)/.test(rd('vercel.json')) && /assets\/js/.test(rd('tools/merge/check_build_pair.sh')), 'vercel.json caches assets/js forever; check_build_pair names it');
@@ -30,7 +30,7 @@ for(const m of srcs){
   try{ new vm.Script(txt); ok(true, 'parses'); }catch(e){ ok(false, m[2] + ' does not parse: ' + e.message); }
   const lines = (txt.match(/^\s*\/\//gm) || []).length; // whole-line comments (the source has 16,000+ in the app; a few remain inside template-literal shader / CSS text)
   ok(lines < 60, `${m[2]}: ${lines} whole-line // comments (stripped)`);
-  ok(!/^\/\*/.test(txt) && txt.split('\n').length < 8000, m[2] + ': no leading banner, long lines (whitespace stripped)');
+  ok(!/^\s*\/\*/.test(txt) && !/\n\s*\n/.test(txt.slice(0, 300000)), m[2] + ': no leading banner, no blank lines left by the comments');
   ok(txt.length < (m[1] === 'bwAppBlock' ? 9e6 : 3.4e6), `${m[2]} is ${(txt.length / 1e6).toFixed(2)} MB (ceilings 9 / 3.4)`);
 }
 { const v = JSON.parse(rd('version.json')), app = srcs.find(m=> m[1] === 'bwAppBlock'), t = app && rawRead.call(fs, path.join(ROOT, app[2]), 'utf8'), b = t && /const BUILD_ID *= *["']([0-9a-f]+)["']/.exec(t);

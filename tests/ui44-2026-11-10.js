@@ -78,7 +78,7 @@ ok(/Saved as your pick; Claude folds it into the map later/.test(TEXT['ui.ui44-a
 ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pt', 'ta', 'tl', 'zh-Hans', 'zh-Hant'].forEach(c=>{ const d = JSON.parse(rd('lang/' + c + '.json')); keys.forEach(k=> ok(d[TEXT[k]] && d[TEXT[k]] !== TEXT[k], c + ' translates ' + k)); ok((d[TEXT['ui.ui44-target-tip']] || '').includes('{t}'), c + ' keeps {t}'); });
 // embed
 ok(/const UI44_SIDE = __SIDE_PROPOSALS__/.test(app) && /sub_once\(app_src, "__SIDE_PROPOSALS__"/.test(rd('assemble_arena.py')), 'proposals are embedded at build time by assemble_arena.py');
-const m = /const UI44_SIDE = (\{.*?\}); \/\/ \{subId/.exec(html);
+const m = /const UI44_SIDE = (\{.*?\});[ \t]*(?:\n|\/\/ \{subId)/.exec(html); // 2026-12-05 (PERF1205d): the shipped text has its trailing comment stripped
 let side = null; try{ side = m && JSON.parse(m[1]); }catch(e){}
 ok(side && side.mq && side.mq.fits.includes('lucky-hopper') && side.mq.add[0].id === 'meadow-rabbit' && side.mq.add[0].why, 'index.html embeds the fits and add ids with the why text');
 ok(side && Object.keys(side).length >= 15 && !('concepts' in side.mq) && !('off' in side.mq), 'only fits and add are embedded');
