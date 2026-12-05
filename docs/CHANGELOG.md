@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package ROAD56 (Map 17-23 reference decks rebuilt, then re-tuned)
+- Balance tools only (no card or rule change): the Map 17-23 reference decks rebuilt the MAPORDER3 way (`skirmish_pass.js decks --from=17 --to=24`). The old ones held cards a player cannot own there (Otter Centurion x4, Kelpmask Sea Dragon, Dust Hyena) and 4 copies of Rares, so the legal decks read Savanna, Taiga and Tundra harder. 2 curve rounds on Maps 17-23, 34 of 41 re-picks kept on fresh seeds (swaps, Shield within the rule, 1 deck grown). Maps 0-20 108 / 115 / 11 of 151, Maps 0-40 172 / 186 / 26 of 248 (seed 418000). Record: `docs/balance/road56-2026-12-05.md`; decision ROAD56-1.
+
 ## 2026-12-05 Package ADMINREQ1 (admin: Card wanted requests, art flags that clear themselves)
 - Admin only: a map's card list has "Card wanted" (pick a skill, optional note up to 200 characters). The request shows as a tile the admin can remove; it hides once a card on that map's list (Yes picks, chosen list) carries the skill at any level up to 10; "Show met" lists the met ones. Saved as the admin's own card_overrides row `__cfg:card-wants:<mapId>` {kind, mapId, mapNo, wants:[{skill, note, at}]}: no new table, no SQL.
 - An art-rejected flag stores the art it was raised on (`artReview.art`) and hides (badge, "art rejected only" filter, Rejected art list) once the card's art changes; old flags without it still show.
