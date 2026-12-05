@@ -55,7 +55,7 @@ Object.entries(CARRY).forEach(([id, k])=>{ ok(by[id] && (by[id].effects[k] != nu
   // 2026-11-25 (TESTFIX11): CARDVET1b took Meld off the Coral Polyp Colony (Armor at Level 6 instead); the Leafcutter keeps Meld {Quick}
   // 2026-12-03 (SHAPE1, SKCAP2-1 a): the Colony was trimmed to 3 skills and its Level 5 Armor went (docs/balance/shape1-2026-12-03.md); no Meld either way
   ok(AT10('leafcutter-gardener').meld.quick === true && !AT10('coral-polyp-colony').meld && !AT10('coral-polyp-colony').armor, 'Meld {Quick}; the Coral Polyp Colony without Meld (CARDVET1b) or Armor (SHAPE1 trim)'); }
-ok(!by['caiman-hatchling'].effects.quick && by['caiman-hatchling'].levelSkills['1'].ambush === 1 && !by['caiman-hatchling'].levelSkills['1'].quick, 'Caiman Hatchling: Ambush 1 at Level 1 too');
+ok(!by['caiman-hatchling'].effects.quick && by['caiman-hatchling'].levelSkills['1'].pounce === 1 && !by['caiman-hatchling'].levelSkills['1'].quick, 'Caiman Hatchling: Pounce 1 at Level 1 too' /* 2026-12-06 (BIOME2-C): Ambush (premieres 21) -> Pounce (4) for its Map 6 home */);
 ok(!by['old-sturgeon'].effects.relict && !by['ant-warrior'].effects.meld && !by['fire-ant-raft'].effects.meld, 'the owner\'s cards were not given a skill');
 
 // 4. Shell cards and the trims in band

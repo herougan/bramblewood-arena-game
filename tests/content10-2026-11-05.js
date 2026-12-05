@@ -60,8 +60,8 @@ const ROAD5X = fs.readdirSync(path.join(ROOT, 'docs', 'balance')).filter(f=> /^r
 const sortedDeck = d=> JSON.stringify(Object.entries(d || {}).sort()), road5xDeck = (mid, key)=> ROAD5X.some(r=> r.map === mid && r.key === key && r.deck && sortedDeck(r.deck) === sortedDeck(deckOf(mid, key)));
 ok(['2-2', '2-4', '2-5'].every(k=> !deckOf('mb', k)['sea-turtle-elder']) && ['2-2', '2-5'].every(k=> deckOf('mb', k)['rock-pool-starfish'] >= 2 || road5xDeck('mb', k)), '3. Sea Turtle Elder is out of 2-2, 2-4, 2-5; Rock Pool Starfish holds its slots in 2-2 and 2-5 (or ROAD50 / ROAD51 re-picked the deck)');
 // 2026-11-11 (SKIR1): the owner's 2026-11-11 Yes picks for Sunken Hollow keep the Shoal Shark and leave out both the Muskrat and the Alley Cat
-ok(pools.m2.cards.includes('shoal-shark') && !pools.m2.cards.includes('muskrat-reedgatherer'), '3. Sunken Hollow: Shoal Shark back, Muskrat Reedgatherer out');
-ok(!cards['shoal-shark'].unattainable && (cards['shoal-shark'].source.map === 'm2' || cards['shoal-shark'].source.id === 'm2' /* 2026-11-18 (DATAFIX): it is 4-5's reward now (bal9 JJ12 re-filled the slot) */), '3. Shoal Shark is a Sunken Hollow pack card again');
+ok(pools.mj.cards.includes('shoal-shark') /* 2026-12-06 (BIOME2-C): Shoal Shark moved from the Sea Grotto (13) to The Open Blue (15) */ && !pools.m2.cards.includes('muskrat-reedgatherer'), '3. The Open Blue: Shoal Shark (from the Sunken Hollow), Muskrat Reedgatherer out');
+ok(!cards['shoal-shark'].unattainable && (cards['shoal-shark'].source.map === 'mj' /* 2026-12-06 (BIOME2-C): was m2, its list moved to The Open Blue */ || cards['shoal-shark'].source.id === 'm2' /* 2026-11-18 (DATAFIX): it is 4-5's reward now (bal9 JJ12 re-filled the slot) */), '3. Shoal Shark is a Sunken Hollow pack card again');
 // 2026-11-12 (TESTFIX1): the owner's 11-12 picks for The Sundered Peak leave out the Chamois Leaper; the rule that stays is that the Glacier Wolf Pack is off the list
 ok(!pools.m11.cards.includes('glacier-wolf-pack'), '3. The Sundered Peak: Glacier Wolf Pack stays off the list');
 // 2026-11-13 TESTFIX3: LIST1 made the owner's 11-13 Yes picks the lists; an archetype card he picked himself (Brimstone Hound on Map 20-A) is his call and is exempt, with the decks SIDE2 built from those lists
@@ -71,7 +71,7 @@ G.CONQUEST_MAPS.filter(m=> !m.reserved && G.mapNumberOf(m.id) >= 20 && !['mm', '
   const ids = m.sub ? ((e.submaps || {})[m.id] || []) : e.cards.concat(e.special || []);
   ok(!ids.some(id=> arch(cards[id])), `3. ${m.id} (Map ${G.mapNumberOf(m.id)}): no archetype card on its list (${ids.filter(id=> arch(cards[id])).join(', ')})`);
   (m.nodes || []).forEach(nd=> ok(!Object.keys(nd.deck || {}).some(id=> arch(cards[id])), `3. ${nd.key}: no archetype card in its deck`)); });
-const REW = [['rock-pool-starfish', 'mb', '2-1'], ['driftwood-crab', 'mb', '2-5'], ['shoal-shark', 'm2', '4-5'], ['magma-salamander', 'm11', '20-9'], ['eagle-sharpshooter', 'mc', '3-7'], ['grindstone-boar', 'm3', '19-6']];
+const REW = [['rock-pool-starfish', 'mb', '2-1'], ['driftwood-crab', 'mb', '2-5'], ['shoal-shark', 'm2', '4-5'], ['magma-salamander', 'm9', '19-A-2'] /* 2026-12-06 (BIOME2-C): the Marine Iguana moved to the Basalt Steps (30), was m11 20-9 */, ['eagle-sharpshooter', 'mc', '3-7'], ['grindstone-boar', 'm3', '19-6']];
 // 2026-12-03 (TESTFIX24): MAPORDER1-D re-pointed rewards to the CARDMAP1 lists and BIOAUDIT1 / REWFIX1 moved some (each card's note says so): such a card moved on purpose
 const movedLater = id=> /2026-12-0[1-3] \((MAPORDER1-D|BIOAUDIT1|REWFIX1)\)/.test((cards[id] || {}).creatorNote || '');
 REW.forEach(([id, mid, node])=>{ const s = cards[id].source || {}; ok((s.kind === 'map' && s.id === mid && s.node === node) || movedLater(id), `3. ${id} is ${node}'s reward (or MAPORDER1-D / BIOAUDIT1 / REWFIX1 moved it)`); });

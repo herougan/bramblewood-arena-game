@@ -1,0 +1,269 @@
+{
+ "_about": "BIOME2-C fit list (subset of tools/budget3/fit_2026_12_03.js plus the Collector Urchin)",
+ "prices": [],
+ "cards": [
+  {
+   "id": "moray-ambusher",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 100%! L3 94% L10 88%",
+   "after": "L1 86% L3 80% L10 76%",
+   "note": "over L1 100%! L3 94% L10 88% -> L1 86% L3 80% L10 76%; 3/8 -> 2/7 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "mangrove-kingfisher",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "pounce": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "pounce": 3
+      }
+     }
+    }
+   },
+   "before": "L1 99% L3 99% L10 105%!",
+   "after": "L1 99% L3 99% L10 89%",
+   "note": "over L1 99% L3 99% L10 105%! -> L1 99% L3 99% L10 89%; 2/6 -> 2/6; levelBonus 3:0/1 7:0/1 10:1/0 -> 3:0/1 7:0/1 10:0/0 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "reef-manta-glider",
+   "status": "under",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 2,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 63% L3 59% L10 75%",
+   "after": "L1 63% L3 63% L10 75%",
+   "note": "under L1 63% L3 59% L10 75% -> L1 63% L3 63% L10 75%; 2/6 -> 2/6; levelBonus 4:0/2 7:1/1 10:0/1 -> 2:0/1 4:0/1 7:1/1 10:0/1 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "archerfish",
+   "status": "over",
+   "map": 12,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 107%! L3 100% L10 108%!",
+   "after": "L1 90% L3 84% L10 95%",
+   "note": "over L1 107%! L3 100% L10 108%! -> L1 90% L3 84% L10 95%; 3/11 -> 2/10 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "fire-salamander",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 117%! L3 109%! L10 109%!",
+   "after": "L1 99% L3 92% L10 95%",
+   "note": "over L1 117%! L3 109%! L10 109%! -> L1 99% L3 92% L10 95%; 3/8 -> 2/7 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "red-panda",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 61% L3 57% L10 71%",
+   "after": "L1 61% L3 60% L10 71%",
+   "note": "under L1 61% L3 57% L10 71% -> L1 61% L3 60% L10 71%; 3/8 -> 3/8; levelBonus 4:0/1 7:0/3 10:1/0 -> 2:0/1 7:0/3 10:1/0 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "bamboo-rat",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "excavate": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "excavate": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 89% L3 101%! L10 98%",
+   "after": "L1 89% L3 97% L10 98%",
+   "note": "over L1 89% L3 101%! L10 98% -> L1 89% L3 97% L10 98%; 4/11 -> 4/11; levelBonus 2:0/1 5:0/1 7:0/0 8:0/1 10:0/1 -> 5:0/1 7:0/0 8:0/1 9:0/1 10:0/1 (skills and their levels kept).",
+   "why": "BIOME2-C 2026-12-06: moved / placed / new card back inside the BUDGET3 band at its map"
+  },
+  {
+   "id": "collector-urchin",
+   "status": "under",
+   "map": 3,
+   "from": {
+    "health": 5
+   },
+   "to": {
+    "health": 6
+   },
+   "why": "BIOME2-C 2026-12-06: placed on Pebble Beach (3), L1 58% -> 64%, L10 94% -> 98% (no fitter line: it keeps its body shape class)"
+  }
+ ]
+}

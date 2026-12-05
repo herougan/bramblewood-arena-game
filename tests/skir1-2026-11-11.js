@@ -43,7 +43,8 @@ const L1 = J('docs/balance/list1/fold-2026-11-13.json'), sameSet = (a, b) => JSO
 const CM1 = J('docs/design/cardmap1-2026-11-30.json'), cm1 = {}; for (let k = 0; k <= 40; k++) cm1[CM1[k].mapId] = CM1[k].cards.concat(CM1[k].carried); Object.entries(CM1.sideMaps).filter(([, x]) => x.cards).forEach(([k, x]) => { cm1[k] = x.cards.concat(x.carried); });
 const SV3 = { 'tide-spirit': 'leafy-sea-dragon', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat', 'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord' };
 const SWAPS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\d\d-\d\d) [A-Z][A-Z0-9-]* (\S+) \(Map \d+\) \w+: (\S+) -> (\S+)/)).filter(x => x && x[1] >= '2026-12-02');
-const cm1Now = k => SWAPS.reduce((l, [, , mid, a, b]) => mid === k ? l.map(x => x === a ? b : x) : l, cm1[k].map(id => SV3[id] || id));
+const BIOME2_OPS = J('docs/balance/biome2c/list-ops-2026-12-06.json').ops; // 2026-12-06 (BIOME2-C): the adds / removes of BIOME2-B and -C
+const cm1Now = k => BIOME2_OPS.filter(o => o.map === k).reduce((l, o) => o.op === 'remove' ? l.filter(x => x !== o.id) : l.includes(o.id) ? l : l.concat(o.id), SWAPS.reduce((l, [, , mid, a, b]) => mid === k ? l.map(x => x === a ? b : x) : l, cm1[k].map(id => SV3[id] || id)));
 const keptCard = id => D[id] && (D[id].kind === 'baby' || D[id].rarity === 'starter' || !D[id].source || D[id].source.kind === 'base');
 const parentOf = s => Object.keys(pools).find(t => (pools[t].submaps || {})[s]);
 Object.entries(S3.side).forEach(([sid, r]) => { if (cm1[sid]) { const l = parentOf(sid) ? pools[parentOf(sid)].submaps[sid] : (pools[sid] || {}).cards || [], want = cm1Now(sid);
