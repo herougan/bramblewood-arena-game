@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package MAPORDER3 (owner 12:06: "move the long grass before savannah, iliypad after pebble beach")
+- Player-visible: the road reads Pebble Beach 3, Lilypad Reach 4, Gannet Cliffs 5, then Gatorback ... Sunken Depths 15, The Long Grass 16, Savanna Reaches 17 (Maps 0-2 and 18+ unchanged). Saves keep every map they had open; card lists, fields and skills travel with their maps; Mallard Marauder is back on the Long Grass; three cards re-fitted (Mangrove Monitor, Sergeant Bramblefox, Marsh-mallow Hare, 3/8 -> 3/7).
+- Skills: Cleave first shows on Map 16, Pounce on Map 4. Road Maps 0-20: in band 62 / within 10 74 / beyond 20 29 of 151 (was 100 / 111 / 23); a full re-tune is next. Record: `docs/design/maporder3-2026-12-05.md`.
+
 ## 2026-12-05 Package TESTFIX30 (perf1205, perf1205b, fx14: CI-only failures after PERF1205b)
 - Player-visible: Map 0's mist tint now changes in small steps every 0.5 s (same colours, same 90 s loop) instead of a smooth background-color slide that repainted the whole board every frame on browsers that do not composite it (CI's Chromium 141: 37 paints in 2 s). Map critters no longer leap a whole leg after a long frame: the next leg waits for the last one's tween, not a wall-clock sleep (`moverLoop`).
 - Tests: perf1205 counts main-thread paints on every Chromium (composited background-color animation off) and pins night (`?tod=night`); perf1205b samples the movers under simulated slow-box stalls; fx14 times the bolt's leave against its hit, not the wall clock. Triage: `docs/test-triage-2026-12-03.md` TESTFIX30.
