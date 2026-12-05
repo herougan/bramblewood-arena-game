@@ -5244,5 +5244,13 @@
  "Top bar": "Barra in alto",
  "Home tiles": "Riquadri home",
  "Tap again to quit": "Tocca ancora per uscire",
- "Layout": "Layout"
+ "Layout": "Layout",
+ "Card wanted": "Carta richiesta",
+ "Please add a card here that could have this skill.": "Aggiungi qui una carta che possa avere questa abilità.",
+ "Search skills": "Cerca abilità",
+ "Note (optional)": "Nota (facoltativa)",
+ "wanted": "richiesta",
+ "met": "soddisfatta",
+ "Show met ({n})": "Mostra soddisfatte ({n})",
+ "Remove request: {skill}": "Rimuovi richiesta: {skill}"
 }

@@ -5243,5 +5243,13 @@
  "Top bar": "Barre du haut",
  "Home tiles": "Tuiles d'accueil",
  "Tap again to quit": "Touchez encore pour quitter",
- "Layout": "Disposition"
+ "Layout": "Disposition",
+ "Card wanted": "Carte voulue",
+ "Please add a card here that could have this skill.": "Ajoute ici une carte pouvant avoir cette compétence.",
+ "Search skills": "Chercher",
+ "Note (optional)": "Note (facultatif)",
+ "wanted": "voulue",
+ "met": "satisfaite",
+ "Show met ({n})": "Voir satisfaites ({n})",
+ "Remove request: {skill}": "Retirer la demande : {skill}"
 }

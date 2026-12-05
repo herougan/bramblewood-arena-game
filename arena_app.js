@@ -5587,6 +5587,8 @@ function applyCloudCfgRow(r){
   const mpm = /^__cfg:map-pools:(.+)$/.exec(r.id); // 2026-10-22 (package MP): a map's card pools
   if(mpm){ applyCloudMapPools(mpm[1], r); return; }
   if(r.id === '__cfg:map-focus'){ mapFocusCfg = (r.deleted || !r.data) ? null : (r.data.focus || null); return; } // 2026-11-16 (UX7): the owner's focus skills a map (read only)
+  const cw = /^__cfg:card-wants:(.+)$/.exec(r.id); // 2026-12-05 (package ADMINREQ1): the admin's "Card wanted" requests (admin view only)
+  if(cw){ try{ ar1ApplyRow(cw[1], r); }catch(e){} return; }
   const mpk = /^__cfg:map-picks:(.+)$/.exec(r.id); // 2026-11-08 (package UI37): the owner's Yes / No prospect flags (admin view only)
   if(mpk){ try{ applyCloudMapPicks(mpk[1], r); }catch(e){} return; }
   const mr = /^__cfg:raid:(.+)$/.exec(r.id);
@@ -22782,10 +22784,13 @@ let pendingSkirmishReopen = null; // a Test fight returns you to the editor with
 // -- Art review (#14: "Also let me mark it in game with 'art rejected' with reason"): card.artReview = {status:'rejected', reason, at}
 // rides on the card itself and is saved by saveCard, the card editor's own save (a card_overrides row for a cloud admin, this browser
 // otherwise). Admins see a 🚫 corner on the card's tile; Admin's Manage Cards lists them (its Art rejected filter).
-function artReviewOf(d){ const r = d && d.artReview; return r && r.status === 'rejected' ? r : null; }
+// 2026-12-05 (package ADMINREQ1, owner 12-05 13:37): a flag hides itself once the card's art changes, so clearing it needs no database write. artReview.art = artSig(card.art)
+// at flag time; a flag without it (older rows) always shows.
+function artSig(a){ a = String(a || ''); let h = 5381; for(let i = 0; i < a.length; i++) h = ((h * 33) ^ a.charCodeAt(i)) >>> 0; return a.length + ':' + h.toString(36); }
+function artReviewOf(d){ const r = d && d.artReview; return r && r.status === 'rejected' && (!r.art || r.art === artSig(d.art)) ? r : null; }
 function applyArtReview(card, rejected, reason, at){
   if(!card) return card;
-  if(rejected) card.artReview = {status:'rejected', reason: String(reason || '').trim().slice(0, 300), at: at || new Date().toISOString()};
+  if(rejected) card.artReview = {status:'rejected', reason: String(reason || '').trim().slice(0, 300), at: at || new Date().toISOString(), art: artSig(card.art)};
   else delete card.artReview;
   return card;
 }
@@ -36242,6 +36247,97 @@ function ui37GroupsHTML0(top, defs, sp, rvMap, secKey){ secKey = secKey || 'card
   return grp('is-new', TX('ui.ui37-new'), sp.neu, 'new') + grp('is-car', TX('ui.ui37-carried'), sp.car, 'carried') // UI38: both open, no fold
     + part('chosen', TX('ui.rv1-chosen')) + part('maybe', TX('ui.rv1-maybe')) + part('cut', TX('ui.rv1-cut'));
 }
+// 2026-12-05 (package ADMINREQ1, owner 12-05 13:37: "a call in Map cards, like rejecting art ... 'Please add a card here, that potentially could have this ability'"):
+// the admin's Card wanted requests on a map's card list. Kept in this browser (bw_adminreq1_wants_v1) and published by the signed-in admin as a card_overrides row
+// `__cfg:card-wants:<mapId>` {kind:'card-wants', mapId, mapNo, wants:[{skill, note, at}]} (no new table; the game reads nothing from it). A want is met, and hides, once a card
+// the map's list holds (Yes picks and the chosen list) carries the skill at any level up to 10; an admin toggle shows the met ones. tools/admin/pull_requests.js reads the rows.
+const AR1_KEY = 'bw_adminreq1_wants_v1', ar1Local = (()=>{ let o = {}; try{ const v = JSON.parse(localStorage.getItem(AR1_KEY) || '{}'); if(v && typeof v === 'object' && !Array.isArray(v)) o = v; }catch(e){} return o; })();
+let ar1ShowMet = false; const ar1Timers = {};
+function ar1WantsOf(mapId){ const e = ar1Local[mapId]; return e && Array.isArray(e.wants) ? e.wants.filter(w=> w && typeof w.skill === 'string' && w.skill) : []; }
+function ar1Save(){ try{ localStorage.setItem(AR1_KEY, JSON.stringify(ar1Local)); }catch(e){} }
+function ar1Publish(mapId){
+  clearTimeout(ar1Timers[mapId]);
+  ar1Timers[mapId] = setTimeout(async ()=>{ try{ if(typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin) await cloudWriteCardOverride('__cfg:card-wants:' + mapId, {data: {kind: 'card-wants', mapId, mapNo: mapNumberOf(mapId), wants: ar1WantsOf(mapId)}, deleted: false, deleted_snapshot: null}); }catch(e){} }, 500);
+}
+function ar1SetWants(mapId, wants){ ar1Local[mapId] = {wants, localAt: Date.now()}; ar1Save(); ar1Publish(mapId); }
+function ar1ApplyRow(mapId, r){
+  const localAt = (ar1Local[mapId] && ar1Local[mapId].localAt) || 0, cloudAt = Date.parse(r.updated_at || '') || 0;
+  if(localAt && localAt > cloudAt){ setTimeout(()=>{ if(cloudCardAdmin) ar1Publish(mapId); }, 4000); return; }
+  if(r.deleted || !r.data) delete ar1Local[mapId]; else ar1Local[mapId] = {wants: Array.isArray(r.data.wants) ? r.data.wants : []};
+  ar1Save(); try{ if(ar1Live) ar1Live.draw(); }catch(e){}
+}
+function ar1CardCarries(d, skill){
+  if(!d) return false; if(cardHasSkill(d, skill)) return true;
+  for(let l = 1; l <= 10; l++){ const a = d.levelSkills && d.levelSkills[l], b = d.levelBonus && d.levelBonus[l] && d.levelBonus[l].skills;
+    if((a && cardHasSkill({effects: a}, skill)) || (b && cardHasSkill({effects: b}, skill))) return true; }
+  return false;
+}
+function ar1IsMet(skill, ids, defs){ return ids.some(id=> ar1CardCarries(defs[id], skill)); }
+// the cards the map's list holds: Yes picks (owner and admin adds) plus the review's chosen list
+function ar1ListIds(key, ok){
+  const defs = getCardDefs(), ids = new Set(ui47YesList(key)); try{ if(!ui44IsSub(key)) ui39ReviewMap(key, ok).forEach((v, id)=>{ if(v.kind === 'chosen') ids.add(id); }); }catch(e){}
+  return [...ids].filter(id=> defs[id]);
+}
+function ar1SkillList(){
+  const seen = new Set(); return SKILL_DEFS.filter(x=> x.key && x.label && !seen.has(x.key) && seen.add(x.key)).map(x=> ({key: x.key, label: String(x.label)})).sort((a, b)=> a.label.localeCompare(b.label));
+}
+// the dialog: search + skill list + note; resolves {skill, note} or null
+function ar1Dialog(){
+  return new Promise(resolve=>{
+    const list = ar1SkillList(); let pick = '';
+    const ov = document.createElement('div'); ov.className = 'modal-overlay bw-text-dialog ar1-dialog';
+    ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.ar1-title'))}">
+      <div class="modal-head-row"><h2>➕ ${escapeHtml(TX('ui.ar1-title'))}</h2><button type="button" class="modal-close-btn" data-x aria-label="${escapeAttr(TX('ui.ar1-cancel'))}">✕</button></div>
+      <p class="panel-sub">${escapeHtml(TX('ui.ar1-body'))}</p>
+      <input data-text-filter type="search" class="ar1-search" autocomplete="off" placeholder="${escapeAttr(TX('ui.ar1-search'))}" aria-label="${escapeAttr(TX('ui.ar1-search'))}">
+      <ul class="ar1-skills" role="listbox"></ul>
+      <input type="text" class="ar1-note" maxlength="200" placeholder="${escapeAttr(TX('ui.ar1-note'))}" aria-label="${escapeAttr(TX('ui.ar1-note'))}">
+      <div class="modal-actions"><button type="button" class="btn ghost" data-x>${escapeHtml(TX('ui.ar1-cancel'))}</button><button type="button" class="btn primary" data-ok disabled>${escapeHtml(TX('ui.ar1-add'))}</button></div></div>`;
+    document.body.appendChild(ov);
+    const ul = ov.querySelector('.ar1-skills'), q = ov.querySelector('.ar1-search'), note = ov.querySelector('.ar1-note'), okb = ov.querySelector('[data-ok]');
+    const paint = ()=>{ const t = q.value.trim().toLowerCase();
+      ul.innerHTML = list.filter(x=> !t || x.label.toLowerCase().includes(t)).map(x=> `<li role="option" data-ar1-skill="${escapeAttr(x.key)}" aria-selected="${x.key === pick}" class="${x.key === pick ? 'on' : ''}"><span aria-hidden="true">${escapeHtml(SKILL_ICON[x.key] || '•')}</span> ${escapeHtml(x.label)}</li>`).join('');
+      okb.disabled = !pick; };
+    const done = v=>{ ov.remove(); resolve(v); };
+    ov.querySelectorAll('[data-x]').forEach(b=> b.onclick = ()=> done(null)); ov.onclick = e=>{ if(e.target === ov) done(null); };
+    ul.onclick = e=>{ const li = e.target.closest('[data-ar1-skill]'); if(li){ pick = li.dataset.ar1Skill; paint(); } };
+    q.addEventListener('input', paint); okb.onclick = ()=>{ if(pick) done({skill: pick, note: note.value.trim().slice(0, 200)}); };
+    ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); done(null); } else if(e.key === 'Enter' && pick && e.target !== q){ e.preventDefault(); okb.click(); } });
+    paint(); q.focus();
+  });
+}
+let ar1Live = null;
+function ar1Css(){
+  if(document.getElementById('ar1Css')) return;
+  const st = document.createElement('style'); st.id = 'ar1Css';
+  st.textContent = '.ar1-box{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:6px 0; max-width:100%;} .ar1-tiles{flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none;}'
+    + ' .ar1-tile{display:flex; align-items:flex-start; gap:6px; max-width:100%; min-width:0; padding:6px 8px; border-radius:10px; border:1px dashed var(--accent); background:var(--surface-2); color:var(--ink);} .ar1-tile.is-met{opacity:.6; border-style:solid;}'
+    + ' .ar1-tile .ar1-t{min-width:0; overflow-wrap:anywhere;} .ar1-tile small{color:var(--ink-muted);} .ar1-x{flex:none; min-width:32px; min-height:32px;}'
+    + ' .ar1-skills{list-style:none; margin:6px 0; padding:0; max-height:220px; overflow-y:auto; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2);} .ar1-skills li{padding:8px 10px; cursor:pointer;} .ar1-skills li.on, .ar1-skills li:hover{background:var(--accent); color:var(--accent-ink);}'
+    + ' .ar1-search, .ar1-note{width:100%; box-sizing:border-box; font:inherit; padding:7px 10px; border-radius:10px; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink);}';
+  document.head.appendChild(st);
+}
+// mounted under the Add card box of a map's Prospects window (admin only; ui37Mount already returned for non-admins)
+function ar1Mount(after, key, ok){
+  ar1Css();
+  const box = document.createElement('div'); box.id = 'ar1Wants'; box.className = 'ar1-box'; after.insertAdjacentElement('afterend', box);
+  const draw = ()=>{
+    const defs = getCardDefs(), ids = ar1ListIds(key, ok), all = ar1WantsOf(key).map((w, i)=> ({w, i, met: ar1IsMet(w.skill, ids, defs)})), nMet = all.filter(x=> x.met).length;
+    const shown = all.filter(x=> !x.met || ar1ShowMet);
+    box.innerHTML = `<button type="button" class="btn small" id="ar1AddBtn">➕ ${escapeHtml(TX('ui.ar1-btn'))}</button>`
+      + (nMet ? `<label class="panel-sub"><input type="checkbox" id="ar1MetChk" ${ar1ShowMet ? 'checked' : ''}> ${escapeHtml(TX('ui.ar1-show-met', {n: nMet}))}</label>` : '')
+      + (shown.length ? `<ul class="ar1-tiles">${shown.map(({w, i, met})=> { const p = skillDefOf(w.skill), lab = p ? p.label : w.skill;
+        return `<li class="ar1-tile${met ? ' is-met' : ''}" data-ar1-want="${escapeAttr(w.skill)}"><span aria-hidden="true">${met ? '✔' : '➕'} ${escapeHtml(SKILL_ICON[w.skill] || '•')}</span><span class="ar1-t"><b>${escapeHtml(TX(met ? 'ui.ar1-met' : 'ui.ar1-wanted'))}: ${escapeHtml(lab)}</b>${w.note ? ` <small>${escapeHtml(w.note)}</small>` : ''}</span>`
+          + `<button type="button" class="btn small ghost ar1-x" data-ar1-rm="${i}" aria-label="${escapeAttr(TX('ui.ar1-remove', {skill: lab}))}" title="${escapeAttr(TX('ui.ar1-remove', {skill: lab}))}">✕</button></li>`; }).join('')}</ul>` : '');
+  };
+  box.addEventListener('click', async e=>{
+    const t = e.target; let b;
+    if(t.closest('#ar1AddBtn')){ e.stopPropagation(); const r = await ar1Dialog(); if(!r) return; ar1SetWants(key, ar1WantsOf(key).concat([{skill: r.skill, note: r.note, at: new Date().toISOString()}])); draw(); }
+    else if((b = t.closest('[data-ar1-rm]'))){ e.stopPropagation(); const i = Number(b.dataset.ar1Rm); ar1SetWants(key, ar1WantsOf(key).filter((_, j)=> j !== i)); draw(); }
+  });
+  box.addEventListener('change', e=>{ if(e.target.id === 'ar1MetChk'){ ar1ShowMet = e.target.checked; draw(); } });
+  ar1Live = {key, draw}; return {box, draw};
+}
 // called by pk1OpenMapCards once the window is drawn (admin, a main map only): the MAP list's section becomes the NEW! / Carried groups (it keeps the
 // section's data-rv-* so the Cut / Keep counts, Copy my picks and Export all still read its review tiles), the counters go to the top, and the
 // Thematic Recommendation section leaves (its main-map picks are in the groups as "Claude's pick"; side maps keep it in their own window).
@@ -36267,6 +36363,7 @@ function ui37Mount(ov, top, mapId, ok){
   addBox.innerHTML = `<button type="button" class="btn small" id="ui47AddBtn" aria-expanded="false" aria-controls="ui47AddPanel">➕ ${escapeHtml(TX('ui.ui47-add'))}</button><span class="panel-sub ui47-msg" id="ui47Msg" role="status"></span>`
     + `<div class="ui47-panel" id="ui47AddPanel" hidden><input data-text-filter type="search" id="ui47AddIn" class="ui47-in" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ui47AddList" aria-autocomplete="list" placeholder="${escapeAttr(TX('ui.ui47-add-ph'))}" aria-label="${escapeAttr(TX('ui.ui47-add-ph'))}"><ul class="ui47-list" id="ui47AddList" role="listbox"></ul></div>`;
   head.insertAdjacentElement('afterend', addBox);
+  const wantsBox = ar1Mount(addBox, key, ok); // 2026-12-05 (package ADMINREQ1): "Card wanted" requests
   const aBtn = addBox.querySelector('#ui47AddBtn'), aPanel = addBox.querySelector('#ui47AddPanel'), aIn = addBox.querySelector('#ui47AddIn'), aList = addBox.querySelector('#ui47AddList'), aMsg = addBox.querySelector('#ui47Msg');
   let aAct = 0, aRes = [];
   const aClose = ()=>{ aPanel.hidden = true; aBtn.setAttribute('aria-expanded', 'false'); aIn.setAttribute('aria-expanded', 'false'); aIn.value = ''; aList.innerHTML = ''; aRes = []; };
@@ -36288,7 +36385,7 @@ function ui37Mount(ov, top, mapId, ok){
   const draw = ()=>{ const keep = modal.scrollTop, defs = getCardDefs(), ok2 = id=> ok(id) && ui41Allowed(id, defs) /* 2026-11-09 (UI41): no faction cards */;
     if(isSub){ const sp = ui37ChosenFirst(ui44Split(mapId, defs, ok2), yes0, key); head.innerHTML = ui44HeadHTML(mapId, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(mapId, defs, sp, ui39ReviewMap(top, ok2, subSec), 'sub:' + mapId); }
     else { const sp = ui37ChosenFirst(ui37Split(top, defs, ok2), yes0, key); head.innerHTML = ui37HeadHTML(top, sp) + mapui2BarHTML(mapId); wrap.innerHTML = ui37GroupsHTML(top, defs, sp, ui39ReviewMap(top, ok2)); }
-    try{ wireRewardZoom(wrap); }catch(e){} rv2Update(ov); ui32McRefreshSkills(ov); /* 2026-11-11 (UI47 #2): Skills on these cards follows the Yes flags */ modal.scrollTop = keep; };
+    try{ wireRewardZoom(wrap); }catch(e){} try{ wantsBox.draw(); }catch(e){} rv2Update(ov); ui32McRefreshSkills(ov); /* 2026-11-11 (UI47 #2): Skills on these cards follows the Yes flags */ modal.scrollTop = keep; };
   const onClick = e=>{
     const t = e.target; let b;
     if((b = t.closest('[data-ui37-flag]'))){ e.stopPropagation(); const tile = b.closest('.ui37-tile'), id = tile.dataset.ui37Id, cur = ui42Shown(key, id), want = b.dataset.ui37Flag; if(cur !== want) ui37SetFlag(key, id, want === 'yes' ? 'yes' : ui47IsAdminAdded(key, id) ? 'no' : ''); draw(); return; } // 2026-11-09 (UI42): Yes sets Yes, No goes back to No (no flag); 2026-11-11 (owner 23:27): No on an admin add stores an explicit No, which beats the add

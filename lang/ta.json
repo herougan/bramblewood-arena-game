@@ -5245,5 +5245,13 @@
  "Top bar": "மேல் பட்டை",
  "Home tiles": "முகப்பு ஓடுகள்",
  "Tap again to quit": "வெளியேற மீண்டும் தட்டவும்",
- "Layout": "தளவமைப்பு"
+ "Layout": "தளவமைப்பு",
+ "Card wanted": "அட்டை தேவை",
+ "Please add a card here that could have this skill.": "இந்தத் திறனுடன் ஒரு அட்டையை இங்கே சேர்க்கவும்.",
+ "Search skills": "திறன் தேடு",
+ "Note (optional)": "குறிப்பு (விருப்பம்)",
+ "wanted": "தேவை",
+ "met": "நிறைவு",
+ "Show met ({n})": "நிறைவானவை ({n})",
+ "Remove request: {skill}": "கோரிக்கையை நீக்கு: {skill}"
 }

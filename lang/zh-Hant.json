@@ -5243,5 +5243,13 @@
  "Top bar": "頂部列",
  "Home tiles": "主頁方塊",
  "Tap again to quit": "再點一次退出",
- "Layout": "版面"
+ "Layout": "版面",
+ "Card wanted": "需要卡牌",
+ "Please add a card here that could have this skill.": "請在此新增可帶有此技能的卡牌。",
+ "Search skills": "搜尋技能",
+ "Note (optional)": "備註(選填)",
+ "wanted": "需要",
+ "met": "已滿足",
+ "Show met ({n})": "顯示已滿足 ({n})",
+ "Remove request: {skill}": "移除請求:{skill}"
 }

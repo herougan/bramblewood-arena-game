@@ -5242,5 +5242,13 @@
  "Top bar": "Barra superior",
  "Home tiles": "Mosaicos de inicio",
  "Tap again to quit": "Toca otra vez para salir",
- "Layout": "Diseño"
+ "Layout": "Diseño",
+ "Card wanted": "Carta pedida",
+ "Please add a card here that could have this skill.": "Añade aquí una carta que pueda tener esta habilidad.",
+ "Search skills": "Buscar habilidad",
+ "Note (optional)": "Nota (opcional)",
+ "wanted": "pedida",
+ "met": "cubierta",
+ "Show met ({n})": "Ver cubiertas ({n})",
+ "Remove request: {skill}": "Quitar petición: {skill}"
 }

@@ -5242,5 +5242,13 @@
  "Top bar": "Obere Leiste",
  "Home tiles": "Start-Kacheln",
  "Tap again to quit": "Nochmal tippen zum Beenden",
- "Layout": "Layout"
+ "Layout": "Layout",
+ "Card wanted": "Karte gesucht",
+ "Please add a card here that could have this skill.": "Bitte hier eine Karte mit dieser Fähigkeit ergänzen.",
+ "Search skills": "Fähigkeit suchen",
+ "Note (optional)": "Notiz (optional)",
+ "wanted": "gesucht",
+ "met": "erfüllt",
+ "Show met ({n})": "Erfüllte zeigen ({n})",
+ "Remove request: {skill}": "Wunsch entfernen: {skill}"
 }

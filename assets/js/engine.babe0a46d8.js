@@ -26880,7 +26880,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e6d41e2f9a", "es": "assets/lang/es.js?v=69a1f89098", "fr": "assets/lang/fr.js?v=cb2b348926", "id": "assets/lang/id.js?v=762953a181", "it": "assets/lang/it.js?v=c567840ad5", "ja": "assets/lang/ja.js?v=9ab5858b10", "ko": "assets/lang/ko.js?v=b473115e96", "pt": "assets/lang/pt.js?v=f49c7d2cb7", "ta": "assets/lang/ta.js?v=4487832a74", "tl": "assets/lang/tl.js?v=f4b49c05ef", "zh-Hans": "assets/lang/zh-Hans.js?v=494aa03598", "zh-Hant": "assets/lang/zh-Hant.js?v=16dd6cb697"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b5d6fa8e62", "es": "assets/lang/es.js?v=6daf673aab", "fr": "assets/lang/fr.js?v=270df52daf", "id": "assets/lang/id.js?v=5540f0be73", "it": "assets/lang/it.js?v=92ed00497c", "ja": "assets/lang/ja.js?v=c784cc9bac", "ko": "assets/lang/ko.js?v=bde67a9cba", "pt": "assets/lang/pt.js?v=ee08b68fbe", "ta": "assets/lang/ta.js?v=7304586c01", "tl": "assets/lang/tl.js?v=cd18d7621e", "zh-Hans": "assets/lang/zh-Hans.js?v=4d008a5864", "zh-Hant": "assets/lang/zh-Hant.js?v=1ff2d3950a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31104,7 +31104,18 @@ const TEXT =  {
   "ui.nav3-layout-a": "Bottom tabs",
   "ui.nav3-layout-b": "Top bar",
   "ui.nav3-layout-c": "Home tiles",
-  "ui.nav3-quit-again": "Tap again to quit"
+  "ui.nav3-quit-again": "Tap again to quit",
+  "ui.ar1-btn": "Card wanted",
+  "ui.ar1-title": "Card wanted",
+  "ui.ar1-body": "Please add a card here that could have this skill.",
+  "ui.ar1-search": "Search skills",
+  "ui.ar1-note": "Note (optional)",
+  "ui.ar1-add": "Add",
+  "ui.ar1-cancel": "Cancel",
+  "ui.ar1-wanted": "wanted",
+  "ui.ar1-met": "met",
+  "ui.ar1-show-met": "Show met ({n})",
+  "ui.ar1-remove": "Remove request: {skill}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -564,3 +564,4 @@ run node tests/perf1205b-2026-12-05.js   # 2026-12-05 (package PERF1205b): Home 
 run node tests/perf1205c-2026-12-05.js   # 2026-12-05 (package PERF1205c): Home gradient text 15 steps, the 10 s tint ease stepped; paint counts with composited colour animations off (older Chromium)
 run node tests/perf1205d-2026-12-05.js   # 2026-12-05 (package PERF1205d): shipped page small, engine / app external and content-hashed, stripped; file:// boot; simulator engine text; map canvases 20 fps on phones / Low / Med, nothing drawn under a panel
 run node tests/ui1205-2026-12-05.js   # 2026-12-05 (package UI1205): small cards carry no name and tight pip stacks; no old emoji bees on Maps 0-2, the Clovermead bees smaller
+run node tests/adminreq1-2026-12-05.js   # 2026-12-05 (package ADMINREQ1): Card wanted requests on the map list, art flags hide when the art changes, tools/admin/pull_requests.js

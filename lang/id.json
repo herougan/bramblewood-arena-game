@@ -5244,5 +5244,13 @@
  "Top bar": "Bilah atas",
  "Home tiles": "Ubin Beranda",
  "Tap again to quit": "Ketuk lagi untuk keluar",
- "Layout": "Tata letak"
+ "Layout": "Tata letak",
+ "Card wanted": "Kartu dicari",
+ "Please add a card here that could have this skill.": "Tambahkan kartu di sini yang bisa punya skill ini.",
+ "Search skills": "Cari skill",
+ "Note (optional)": "Catatan (opsional)",
+ "wanted": "dicari",
+ "met": "terpenuhi",
+ "Show met ({n})": "Tampilkan terpenuhi ({n})",
+ "Remove request: {skill}": "Hapus permintaan: {skill}"
 }

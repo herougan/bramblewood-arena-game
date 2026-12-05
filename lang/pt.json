@@ -5244,5 +5244,13 @@
  "Top bar": "Barra superior",
  "Home tiles": "Blocos iniciais",
  "Tap again to quit": "Toque de novo para sair",
- "Layout": "Layout"
+ "Layout": "Layout",
+ "Card wanted": "Carta pedida",
+ "Please add a card here that could have this skill.": "Adicione aqui uma carta que possa ter esta habilidade.",
+ "Search skills": "Buscar habilidade",
+ "Note (optional)": "Nota (opcional)",
+ "wanted": "pedida",
+ "met": "atendida",
+ "Show met ({n})": "Ver atendidas ({n})",
+ "Remove request: {skill}": "Remover pedido: {skill}"
 }

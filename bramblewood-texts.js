@@ -4119,7 +4119,18 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.nav3-layout-a": "Bottom tabs",
   "ui.nav3-layout-b": "Top bar",
   "ui.nav3-layout-c": "Home tiles",
-  "ui.nav3-quit-again": "Tap again to quit"
+  "ui.nav3-quit-again": "Tap again to quit",
+  "ui.ar1-btn": "Card wanted",
+  "ui.ar1-title": "Card wanted",
+  "ui.ar1-body": "Please add a card here that could have this skill.",
+  "ui.ar1-search": "Search skills",
+  "ui.ar1-note": "Note (optional)",
+  "ui.ar1-add": "Add",
+  "ui.ar1-cancel": "Cancel",
+  "ui.ar1-wanted": "wanted",
+  "ui.ar1-met": "met",
+  "ui.ar1-show-met": "Show met ({n})",
+  "ui.ar1-remove": "Remove request: {skill}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

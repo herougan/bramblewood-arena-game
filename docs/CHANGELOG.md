@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package ADMINREQ1 (admin: Card wanted requests, art flags that clear themselves)
+- Admin only: a map's card list has "Card wanted" (pick a skill, optional note up to 200 characters). The request shows as a tile the admin can remove; it hides once a card on that map's list (Yes picks, chosen list) carries the skill at any level up to 10; "Show met" lists the met ones. Saved as the admin's own card_overrides row `__cfg:card-wants:<mapId>` {kind, mapId, mapNo, wants:[{skill, note, at}]}: no new table, no SQL.
+- An art-rejected flag stores the art it was raised on (`artReview.art`) and hides (badge, "art rejected only" filter, Rejected art list) once the card's art changes; old flags without it still show.
+- `tools/admin/pull_requests.js rows.json [--all]` prints open wants and live art flags from a read-only dump (the SQL is in its header). Test: tests/adminreq1-2026-12-05.js.
+
 ## 2026-12-05 Package PERF1205d (fourth perf pass: boot weight, the map's two canvases)
 - Player-visible: the game starts sooner. index.html fell from 19 MB to 2 MB: the engine and app scripts are now separate files (`assets/js/engine.<hash>.js`, `app.<hash>.js`, comments stripped, named by content, cached for a year) that the browser parses off the main thread and can code-cache. Boot at 4x CPU (a phone): DOMContentLoaded 5.8 s -> 3.0 s, main-thread CPU in the first 9 s 9.2 s -> 5.8 s. The map's ambience and atmosphere canvases draw at 20 fps under 768 px and at Effects Low / Medium (30 fps wide at High) and stand still under a panel.
 - Build: `assemble_arena.py` strips comments with acorn (`tools/build/strip_js.js`; `npm install --prefix tools acorn`, a dev tool); BW_INLINE=1 keeps the single unstripped file; `tools/merge/check_build_pair.sh` also checks assets/js; `vercel.json` caches assets/js immutable. Record: `docs/perf-2026-12-05.md`, test `tests/perf1205d-2026-12-05.js`.

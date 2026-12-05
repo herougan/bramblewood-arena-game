@@ -5245,5 +5245,13 @@
  "Top bar": "상단 바",
  "Home tiles": "홈 타일",
  "Tap again to quit": "한 번 더 눌러 나가기",
- "Layout": "레이아웃"
+ "Layout": "레이아웃",
+ "Card wanted": "카드 요청",
+ "Please add a card here that could have this skill.": "이 스킬을 가질 수 있는 카드를 여기에 추가해 주세요.",
+ "Search skills": "스킬 검색",
+ "Note (optional)": "메모(선택)",
+ "wanted": "요청",
+ "met": "충족",
+ "Show met ({n})": "충족 보기 ({n})",
+ "Remove request: {skill}": "요청 삭제: {skill}"
 }

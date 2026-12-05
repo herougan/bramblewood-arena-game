@@ -5243,5 +5243,13 @@
  "Top bar": "Itaas na bar",
  "Home tiles": "Mga tile sa Home",
  "Tap again to quit": "I-tap ulit para lumabas",
- "Layout": "Layout"
+ "Layout": "Layout",
+ "Card wanted": "Kailangan ng card",
+ "Please add a card here that could have this skill.": "Magdagdag dito ng card na may ganitong skill.",
+ "Search skills": "Maghanap ng skill",
+ "Note (optional)": "Tala (opsyonal)",
+ "wanted": "hinahanap",
+ "met": "natugunan",
+ "Show met ({n})": "Ipakita ang natugunan ({n})",
+ "Remove request: {skill}": "Alisin ang hiling: {skill}"
 }
