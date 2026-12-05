@@ -1,0 +1,11 @@
+{
+ "_about": "2026-12-06 (package HUB5X): a snapshot of the live admin rows the hub shows in 🎨 Art (the owner's art flags) and 🗺️ Biomes / 🎴 Cards (card wants). The hub is static, so refresh this file before a hub build when the owner flags art or asks for a card: run the read-only SQL below (Supabase project xjctfwobcsyiztecutrb), then write artFlags (rows with data.artReview.status 'rejected': id, name, at, reason) and cardWants (map id -> data.wants of each '__cfg:card-wants:<map id>' row) here, with today's date in pulled. tools/admin/pull_requests.js reads the same rows.",
+ "sql": "select id, case when id like '__cfg:card-wants:%' then data else jsonb_build_object('name', data->'name', 'artReview', data->'artReview') end as data from card_overrides where id like '__cfg:card-wants:%' or data->'artReview' is not null order by id;",
+ "pulled": "2026-12-06",
+ "artFlags": [
+  {"id": "mudpuppy", "name": "Mudpuppy", "at": "2026-11-19T16:24:12.537Z", "reason": "Cute but generic. Background is very generic. Improve it loads, but i want it cute"},
+  {"id": "plague-gnat-cloud", "name": "Plague Gnat Cloud", "at": "2026-11-23T15:29:56.121Z", "reason": "AI art - why does the ball of gnats have eyes?"},
+  {"id": "tardigrade", "name": "Tardigrade", "at": "2026-12-04T17:33:09.248Z", "reason": ""}
+ ],
+ "cardWants": {}
+}
