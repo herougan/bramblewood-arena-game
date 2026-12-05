@@ -1,8 +1,50 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-05). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-06). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**BIOMESURVEY1-1. When the factions arrive** · Decide · Maps · asked 2026-12-06
+- Maps 0-40 stay natural. Evomax and fossils start there as planned, with natural carriers (Stem 31 to Chrysalis 40; Excavate 35, Relict 38). Sub-factions show only as flavour cards on their home maps until their side maps on 41-50. Scrapper opens with the Scrap Yard (45); Devilry comes through the Ashen Choir cult (61-65), learnt at 66; Ecclesia at 77. Cards on 0-40 are Series 0; each line gets its own category when its maps open.
+  - a) This timeline
+  - b) Sub-faction side maps already on 21-40 (natural animals)
+  - c) No faction hints before 41, Evomax and fossils included
+- **Default:** a
+
+**BIOMESURVEY1-2. Civilised cards on Maps 0-40 (CIV1)** · Decide · Cards · asked 2026-12-06
+- Civilised: a society's animal shown by gear on its body (barding, harness, pack saddle), natural pose, never upright. Today 33 list slots: on the curve for 0-20, about 28 short on 21-40. Plan: 0.5 a map on average at Map 0, rising to 2.5 at Map 40; 12 new cards, 7 re-arts; civilised majorities on the Long Grass (16), Smugglers' Grotto, a new war camp off the Savanna and an optional Legion ford.
+  - a) This plan
+  - b) 50% chance of 1 early, 0-2.5 at random later
+  - c) Civilised cards only on the civilised maps
+- **Default:** a
+
+**BIOMESURVEY1-3. A field of its own on every map** · Decide · Maps · asked 2026-12-06
+- 12 maps repeat other maps' fields (4, 6, 10, 11, 12, 18, 24, 26, 32, 34, 35, 36), and the Long Grass lost its Tall Grass. Haunted (ghosts) sits on 5 natural maps. Proposal: the field swaps in the survey (built fields, plus the planned Icefall and Funky Spores) and Haunted renamed (Owl Calls, Wolf Howl, Echoes ...), same rule. Maps 0-20 then need a road re-measure.
+  - a) Swaps and renames
+  - b) Renames only (Haunted, Geyser, Deer Run)
+  - c) Keep today's fields
+- **Default:** a
+
+**SKILLSURVEY1-1. Basic skills for Maps 0-10** · Decide · Skills · asked 2026-12-06
+- Maps 0-10 premiere 43 skills and 8 trigger forms (cap: 2 a map, about 22). Keep 29 basics (Swarm, Guardian, Armor, Pounce, Arrow, Venomous, Bleed, Strangle, Carrion ...). Move Thanatosis, Cure, Web, 💀 Spawn and Empower to Maps 11-20. Rampart, Octolash, Twin Strike, Bulldoze and Leech go later. Trigger forms wait until after Map 20 (⬆️ Draw stays). That makes 48 by Map 20 (SKILLDIST1 planned about 50).
+  - a) This split (section 4)
+  - b) The same, but keep today's trigger forms
+  - c) Keep today's premieres
+- **Default:** a
+
+**SKILLSURVEY1-2. Fold near-duplicate skills into families** · Decide · Skills · asked 2026-12-06
+- 16 families absorb their near-twins as kinds that ride free, as the arrows do: Gash into Bleed, Poison Barbs into Thorns, Fork into Cleave, Pack Leader into Pack, Puncture into Siege, Momentum and Carnage into Empower, Offspring, Spawner and Broodkeeper into Spawn, Exploit, Mighty and Sturdy into the x2 tokens, Shell into Armor, Invisible into Evasive, Daunt into Intimidate, and others. Engine rules stay; only premiere counts and names change.
+  - a) Fold all 16
+  - b) Fold only the one-card skills
+  - c) Keep them separate
+- **Default:** a
+
+**SKILLSURVEY1-3. Plain commons; fun skills on Rare and up** · Decide · Cards · asked 2026-12-06
+- 42 of the 88 early commons carry two skills or a trigger. On Maps 2-10, 2 of 100 new cards are plain. 12 fun skills sit on Commons (Twin Strike, Fork, Backstab, Immunity ...). On Maps 0-10, a Common gets at most one skill and 2-3 commons a map stay plain (light flags allowed). Maps 11-40 keep 1-2 plain cards a map. Fun skills go on Rare and up.
+  - a) Adopt
+  - b) Plain commons on Maps 0-3 only
+  - c) Leave the cards
+- **Default:** a
 
 **ROAD56-1. Savanna, Taiga and Tundra fights too hard for the rebuilt reference decks** · Decide · Balance · asked 2026-12-05
 - The old Map 17-23 reference decks held cards a player can't own there (Otter Centurion x4, Kelpmask Sea Dragon, Dust Hyena) and 4 copies of Rares. Rebuilt the MAPORDER3 way, they are legal but weaker: Savanna Reaches fell from -11 to -42, Taiga and Tundra to -28 / -34. Two rounds of swaps and Shield cuts recovered part; 17-6, 17-7, 22-1, 22-3, 22-7, 22-8, 21-4 stay 30-60 too hard: their lists have no weaker cards and Shield is already 0.
