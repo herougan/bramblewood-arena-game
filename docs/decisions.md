@@ -4,6 +4,27 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**BIOME2-1. Maps 0-40: common, beautiful zones** · Decide · Maps · asked 2026-12-05
+- Keep 24 maps (some get new text). Rename or retheme 10 strange ones: Briar Glade (no maze), Mangrove Shallows (no kelp), Sea Grotto, Open Blue, Singing Dunes (no glass), Edelweiss Meadow, Rimefire Springs, Basalt Steps (no foundry), and the Old Bramble and Sable Swampmire at night. Replace 34-36 with a river run into the jungle: Waterfall Gorge, Bamboo Forest, Jungle River. About 35 cards change map, 30 unplaced cards get one, 22 new cards.
+  - a) This lineup
+  - b) Renames and rethemes only
+  - c) Keep today's zones
+- **Default:** a
+
+**BIOME2-2. Where the caves go** · Decide · Maps · asked 2026-12-05
+- Three full cave maps, one every ten maps, each under the land around it: 13 the Sea Grotto (Sunken Hollow as a sea cave), 23 the Ice Hollow (glacier ice cave, 4 → 7 fights), 33 Caves & Alcoves (limestone cave, 2 → about 10 own cards). Glimmer Depths and the Deep Dark become side maps again (the Deep Dark keeps the raid gate); the Long Burrow stays endless.
+  - a) 13, 23, 33
+  - b) A cave run at 33-35 plus the Ice Hollow
+  - c) As a), plus a lava tube at 31
+- **Default:** a
+
+**BIOME2-3. Lighting plan for Maps 0-40** · Decide · Design · asked 2026-12-05
+- The road runs through a year and a day: spring morning on the fields, summer noon on the coast, swamp dusk, autumn woods, tropical sea, high summer, winter, thin mountain air, volcanic dusk, wet green rivers. Caves have no sky and one light source each. The Old Bramble and the Deep Jungle become night maps; the jungle is eerie by moonlight, fireflies and glowing fungi, not purple grass. New art, retouches and the day/night tints follow it.
+  - a) Adopt it for all map art and day/night
+  - b) New art only; existing art stays
+  - c) Not now
+- **Default:** a
+
 **MUSIC1-1. Music: which free classical route?** · Decide · Audio · asked 2026-12-05
 - The game has no music yet (the Music slider drives the synth ambience). Old compositions are public domain, but a recording has its own copyright. a) Chiptune arrangements of public-domain pieces, played live by our own synth: no files, no licence question, fits the pixel art (Saint-Saëns' Carnival of the Animals, Vivaldi's Spring, Grieg's Mountain King for bosses, Satie for calm). b) Public-domain orchestral recordings (Musopen, Wikimedia Commons): real instruments, 3-5 MB a track, you download them (I can't make accounts).
   - a) Chiptune arrangements, synthesised live.
