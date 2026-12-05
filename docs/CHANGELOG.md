@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-05 Package ROAD55 (the road back into band after MAPORDER3)
+- Cards (lists travel, then fit; MAPORDER1-3 a): 8 Long Grass cards lifted to their new obtain map's budget (Fox Warchief 3/12, Gale Swift 2/5, Pronghorn Racer 2/8, Quarry Mole 3/9, Border Collie 3/14, Plains Zebra 2/7, Warhorse Charger and Mallard Marauder Pounce 2 from Level 1); Mangrove Monitor, Electric Ray 2/7 and Horseshoe Crab 2/7 back under the caps; Grass Viper (owner card) flagged only.
+- Road: 4 rounds (3 on Maps 0-20, 1 on 21-40; Shield within the rule, themed swaps from each fight's list, 7 decks grown; no Enemy levels), 104 of 144 re-picks kept on fresh seeds. Maps 0-20 117 / 126 / 5 of 151 in band / within 10 / beyond 20 (seed 416000; fresh seed 417000: 96 / 113 / 6; MAPORDER3 62 / 74 / 29); Maps 0-40 177 / 200 / 18 of 248 (fresh 154 / 181 / 17). Record: `docs/balance/road55-2026-12-05.md`; decision ROAD55-1 (reference decks, the fights the levers can't fix).
+
 ## 2026-12-05 Package PERF1205c (third perf pass: what repaints on older Chromium; where the map / Home cost sits)
 - Player-visible: the 10 s day / night tint change in a fight now moves in 24 small steps (same end colours) instead of a smooth ease that repainted the whole board every frame on browsers that do not composite colour animations (480 paints in 4 s -> under 60 there); the Home pill's shimmer text steps 15 times a cycle instead of 30 (same colours and speed; 8 -> 4 repaints a second). Nothing else looks different.
 - Measured, not changed: boot is parse / compile (the 19 MB page, about 1.3 s of native "program" time at 1x; the JS itself about 0.4 s); the map screens' cost is mostly the two 30 fps canvases (ambience and atmosphere), not the CSS animation families (see docs/perf-2026-12-05.md).
