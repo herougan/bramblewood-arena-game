@@ -6,6 +6,8 @@ set -euo pipefail
 PW=1.56.0
 sudo mkdir -p /opt/pw-browsers && sudo chown "$(id -u)" /opt/pw-browsers
 npm install -g --no-fund --no-audit "playwright@$PW"
+# 2026-12-05 (coordinator, PERF1205d): the build strips comments with acorn (tools/build/strip_js.js), and tests that run assemble_arena.py need it
+npm install -g --no-fund --no-audit "acorn@8.18.0"
 # 2026-11-16 (coordinator): versions as on the dev machine (mapfx1 compares painter output); markdown for the hub tests
 # 2026-11-27 (package TESTFIX12): scipy too: tools/map_fx_spots_2026_10_31.py's ponds() imports it, and without it every pond map was
 # skipped ("error No module named scipy"), so mapfx1's MAP_FX_SPOTS check failed on CI only
