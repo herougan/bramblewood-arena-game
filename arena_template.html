@@ -16685,6 +16685,16 @@ Object.defineProperty(window, '__BRAMBLEWOOD_ENGINE_SRC__', {configurable: true,
   const el = document.getElementById('bwEngineBlock'), t = el ? el.textContent : '', k = t.indexOf('/*BW_ENGINE_END*/');
   return k < 0 ? t : t.slice(0, k);
 }});
+// 2026-12-05 (package PERF1205d): the shipped page keeps the engine in an external file, so the worker's engine text comes from
+// engine-text.<hash>.js (loaded on first ask, a plain script tag so it also works over file://); the inline build still cuts it from the block.
+window.__bwEngineText = function(){ return new Promise(function(res, rej){
+  var el = document.getElementById('bwEngineBlock'), t = el ? el.textContent : '';
+  if(t) return res(window.__BRAMBLEWOOD_ENGINE_SRC__);
+  if(window.__BW_ENGINE_TEXT) return res(window.__BW_ENGINE_TEXT);
+  var s = document.createElement('script'); s.src = '__ENGINE_TEXT_URL__';
+  s.onload = function(){ res(window.__BW_ENGINE_TEXT); }; s.onerror = function(){ rej(new Error('engine text did not load')); };
+  document.head.appendChild(s);
+}); };
 </script>
 </body>
 </html>

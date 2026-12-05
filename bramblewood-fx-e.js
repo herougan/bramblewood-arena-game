@@ -118,7 +118,7 @@ let ambRaf = 0, ambLast = 0;
 function ambLoop(now){
   ambRaf = 0; if(!AMB_LIVE.size) return;
   const dt = Math.min(0.1, (now - (ambLast || now))/1000);
-  if(now - ambLast >= 32){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
+  if(now - ambLast >= (typeof mapCanvasGap === 'function' ? mapCanvasGap() - 3 : 32)){ ambLast = now; const k = tscale(); AMB_LIVE.forEach(a=>{ try{ a.tick(dt*k); }catch(e){ a.stop(); } }); }
   if(AMB_LIVE.size) ambRaf = requestAnimationFrame(ambLoop);
 }
 const SPR = new Map();
@@ -343,15 +343,17 @@ function ambience(host, key, opts){
   A.tick = function(dt){
     if(!cv.isConnected){ A.gone += dt; if(A.gone > 3) A.stop(); return; }
     A.gone = 0; if(document.hidden) return;
+    if(typeof mapCovered === 'function' && mapCovered()) return; // 2026-12-05 (PERF1205d): a panel covers the map, so no frame is drawn (the last one stays under it)
     // 2026-11-21 (package UIQ2, owner 22:03 #1 "opening the conquest map lags"): the host's box is read every 16th tick (~0.5 s), not every
     // tick: a read each frame forced a layout of the whole page whenever anything else had touched the DOM (the map's opening above all)
     if(!A.r || ++A.rn >= 16){ A.r = host.getBoundingClientRect(); A.rn = 0; } const r = A.r; if(r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) return;
     const W = Math.max(2, Math.round(r.width*A.scale)), H = Math.max(2, Math.round(r.height*A.scale));
-    if(W !== A.W || H !== A.H){ cv.width = A.W = W; cv.height = A.H = H; }
+    if(W !== A.W || H !== A.H){ cv.width = A.W = W; cv.height = A.H = H; A._drawn = false; }
+    if(dt <= 0 && A._drawn && !A.dying && A.k >= 1 && !A.fx.length) return; // 2026-12-05 (PERF1205d): time stopped and the picture is up to date, nothing moved
     A.t += dt;
     if(A.dying){ A.k -= dt/A.dying; if(A.k <= 0){ A.stop(); return; } } else A.k = Math.min(1, A.k + dt/A.fade);
     if(A.fdur != null && A.t > A.fdur && !A.dying){ A.dying = 1.2; }
-    draw(A, g, W, H, dt);
+    draw(A, g, W, H, dt); A._drawn = true;
   };
   A.stop = ()=>{ AMB_LIVE.delete(A); cv.remove(); };
   A.fadeOut = s=>{ A.dying = s || 1; };
