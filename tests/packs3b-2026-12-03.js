@@ -35,7 +35,7 @@ const endRefs = n=>{ const m = mains[n]; return F.mapEndPackRefs(m.id, m.nodes.f
 // ---- 1. the map ends
 { const r25 = endRefs(25), r35 = endRefs(35);
   ok(mains[25].id === 'm10' && r25.length && r25[0].kind === 'end' && r25[0].id === 'rimefire' && pack(r25[0].id).pool === 4, `1. a Map 25 clear (${mains[25].name}) pays Pack 4, the Rimefire Coffer: ${JSON.stringify(r25)}`);
-  ok(mains[35].id === 'mlb' && r35.length && r35[0].id === 'gloomroot' && pack(r35[0].id).pool === 5, `1. a Map 35 clear (${mains[35].name}) pays Pack 5, the Gloomroot Trunk: ${JSON.stringify(r35)}`);
+  ok(mains[35].id === 'mbb' /* 2026-12-05 (BIOME2-B): Map 35 is the Bamboo Forest (was the Long Burrow) */ && r35.length && r35[0].id === 'gloomroot' && pack(r35[0].id).pool === 5, `1. a Map 35 clear (${mains[35].name}) pays Pack 5, the Gloomroot Trunk: ${JSON.stringify(r35)}`);
   const want = n=> n <= 6 ? 'bronze' : n <= 12 ? 'silver' : n <= 20 ? 'gold' : n <= 31 ? 'rimefire' : 'gloomroot';
   const off = []; for(let n = 0; n <= 60; n++) if(F.mapEndPackId(n) !== want(n)) off.push(`${n}: ${F.mapEndPackId(n)}`);
   ok(!off.length, '1. map ends: Packs 1-3 on Maps 0-20 as before, Pack 4 on 21-31, Pack 5 on 32 on: ' + off.slice(0, 6).join(', '));
@@ -58,7 +58,7 @@ const endRefs = n=>{ const m = mains[n]; return F.mapEndPackRefs(m.id, m.nodes.f
 // ---- 3. the drops
 { const node = {key: 'x', kind: 'skirmish', deck: {}}, roll = (mapId, n, seed)=>{ const rng = seeded(seed), out = []; for(let i = 0; i < n; i++) out.push(F.skirmishDropRoll(node, mapId, rng).id); return out; };
   ctx.reach = 40;
-  const d35 = roll('mlb', 400, 1203), d25 = roll('m10', 400, 1204), d5 = roll(mains[5].id, 400, 1205);
+  const d35 = roll('mbb', 400, 1203), d25 = roll('m10', 400, 1204), d5 = roll(mains[5].id, 400, 1205);
   ok(d35.length && d35.every(id=> id && G.basicPackTierOf(D[id]) === 5), '3. a drop on Map 35 comes from Pack 5: ' + d35.filter(id=> !id || G.basicPackTierOf(D[id]) !== 5).slice(0, 4).join(', '));
   ok(d25.every(id=> id && G.basicPackTierOf(D[id]) === 4), '3. a drop on Map 25 comes from Pack 4: ' + d25.filter(id=> !id || G.basicPackTierOf(D[id]) !== 4).slice(0, 4).join(', '));
   ok(new Set(d5.map(id=> G.basicPackTierOf(D[id]))).size >= 3, '3. a drop on Maps 0-20 still deals from every pack tier reached (RW5)');

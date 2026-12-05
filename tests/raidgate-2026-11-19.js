@@ -16,15 +16,16 @@ const pools = JSON.parse(rd('canonical/map-pools.json')).maps;
 // 1. the map (2026-11-30, MAPORDER1-B, MAPORDER2: main Map 36, the Underground run's last map, after The Glimmer Depths; the Long Burrow's
 // endless slot, 35, is passed over by the chain. Was a side map inside The Sunken Depths opening after Map 21)
 const dd = byId('mjd'), m21 = byId('m21');
-ok(dd && !dd.sub && !dd.entry && dd.shieldMap == null && G.mapNumberOf('mjd') === 36, '1. The Deep Dark is main Map 36');
-ok(dd && dd.unlockAfter === 'mn' && G.mapNumberOf('mn') === 34 && G.mapNumberOf('mlb') === 35, '1. it opens once Map 34, The Glimmer Depths, is cleared (the Long Burrow, 35, is skipped)');
+// 2026-12-05 (BIOME2-B, owner BIOME2-1 a): the Deep Dark is a side map of Caves & Alcoves (Map 33) again; it counts as Map 36 (shieldMap), Map 36 is the Jungle River
+ok(dd && dd.sub && dd.parent === 'm4' && dd.shieldMap === 36 && G.mapNumberOf('m4') === 33, '1. The Deep Dark is a side map of Caves & Alcoves (Map 33) that counts as Map 36');
+ok(dd && dd.entry && dd.entry.afterMapCleared === 'mn' && byId('mn').sub && byId('mn').parent === 'm4', '1. it opens once The Glimmer Depths (the other side map of Caves & Alcoves) is cleared');
 const fights = dd ? dd.nodes : [];
 ok(fights.length >= 3 && fights.length <= 4 && /boss/.test(fights[fights.length - 1].kind), '1. 3-4 fights, the last a boss');
 ok(fights.every((f, i)=> f.key === `10-B-${i + 1}`), '1. keys stay 10-B-1 ... (saves)');
 ok(fights.every(f=>{ try{ if(G.NODE_MAP_HINT) G.NODE_MAP_HINT.set(f, 'mjd'); }catch(e){} return G.nodeMapNumber(f) === 36; }), '1. its fights count as Map 36 (level and Shield)');
 // 2. decks: existing cards only, all on the map's own list, Map 21-sized
-const list = new Set((pools.mjd || {}).cards || []);
-ok(list.size >= 8, '2. its list is in canonical/map-pools.json (its own entry, mjd.cards)');
+const list = new Set((((pools.m4 || {}).submaps || {}).mjd) || []); // 2026-12-05 (BIOME2-B): its list is Caves & Alcoves' submap list
+ok(list.size >= 8, '2. its list is in canonical/map-pools.json (m4.submaps.mjd)');
 const sizes21 = m21.nodes.filter(x=> x.deck).map(x=> Object.values(x.deck).reduce((a, b)=> a + b, 0));
 fights.forEach(f=>{ const ids = Object.keys(f.deck || {}), size = ids.reduce((a, id)=> a + f.deck[id], 0);
   ok(ids.length && ids.every(id=> cards.has(id)), `2. ${f.key}: every card exists (no new cards)`);
@@ -43,10 +44,10 @@ const all = id=> byId(id).nodes.filter(x=> x.kind !== 'tutorial').map(x=> id + '
 const prog = done=> ({completed: done, ranks: {}});
 const mains = MAPS.filter(m=> !m.sub), upTo = k=> [].concat(...mains.slice(0, k + 1).map(m=> all(m.id)));
 const tut = [].concat(...MAPS.map(m=> m.nodes.filter(x=> x.kind === 'tutorial').map(x=> m.id + ':' + x.key)));
-const iGd = mains.findIndex(m=> m.id === 'mn'); mains.slice(0, iGd).forEach(m=> cleared.add(m.id));
-ok(!gate.isMapUnlocked(dd, prog(tut.concat(upTo(iGd - 1)))), '3. locked with every map before The Glimmer Depths cleared');
-cleared.add('mn');
-ok(gate.isMapUnlocked(dd, prog(tut.concat(upTo(iGd)))), '3. open once The Glimmer Depths (Map 34) is cleared');
+const iGd = mains.findIndex(m=> m.id === 'm4'); mains.slice(0, iGd).forEach(m=> cleared.add(m.id)); // 2026-12-05 (BIOME2-B): the host Caves & Alcoves (the Glimmer Depths is its other side map)
+ok(!gate.isMapUnlocked(dd, prog(tut.concat(upTo(iGd - 1)))), '3. locked with every map before Caves & Alcoves cleared');
+cleared.add('m4'); cleared.add('mn');
+ok(gate.isMapUnlocked(dd, prog(tut.concat(upTo(iGd)))), '3. open once Caves & Alcoves and The Glimmer Depths are cleared');
 ok(!gate.isMapUnlocked(dd, prog([])), '3. a fresh save has it locked');
 ok(HOST('mj') === undefined && !MAPS.some(m=> m.sub && m.entry && m.entry.host), '3. no side map is drawn inside another now (the host path stays for later ones)');
 ok(app.includes("CONQUEST_MAPS.filter(m=> m.sub && ((m.entry && m.entry.host) || m.parent)===map.id && m.entry"), '3. the entrance is drawn on its host map');

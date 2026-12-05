@@ -52,6 +52,10 @@ const MAP_SEASON = {
   mn:'deep',                    // The Glimmer Depths (Map 8)
   mj:'deep',                    // The Sunken Depths, under water (Map 10)
   mjd:'deep',                   // The Deep Dark, inside The Sunken Depths (2026-11-19, package RAIDGATE)
+  mwg:'summer',                // 2026-12-05 (BIOME2-B): Waterfall Gorge (Map 34)
+  mbb:'summer',                // Bamboo Forest (Map 35)
+  mjr:'coast',                 // Jungle River (Map 36)
+  mif:'winter',                // The Ice Floes, off Wolfsbane Tundra
   mv:'spring', muc:'deep',      // The Aerie Vault ("a thousand springs" of nests), The Undercroft dungeon (Map 11)
   my:'summer',                  // The Canopy, the rainforest roof (Map 14)
   mi:'deep',                    // The Ice Hollow, a cave (Map 17)

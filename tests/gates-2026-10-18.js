@@ -75,7 +75,8 @@ const mlb = CONQUEST_MAPS.find(m=> m.id === 'mlb');
 // 2026-10-23 (package TU2, owner AR-2): every daily dungeon is hidden from players for now (DAILY_DUNGEONS_HIDDEN), so the released Long
 // Burrow is a preview again while that switch is on; it still sits on the charted Map 22
 const ddHidden = /^const DAILY_DUNGEONS_HIDDEN = true;/m.test(src);
-ok(mlb && (ddHidden ? mlb.preview : !mlb.preview) && !mlb.sub && main.indexOf(mlb) === 35, 'the Long Burrow is main Map 35 (MAPORDER1-B), open unless the daily dungeons are hidden');
+// 2026-12-05 (BIOME2-B, owner BIOME2-1 a): the Long Burrow is an endless side dungeon of Caves & Alcoves (Map 33), no longer main Map 35 (Map 35 is the Bamboo Forest)
+ok(mlb && (ddHidden ? mlb.preview : !mlb.preview) && mlb.sub && mlb.parent === 'm4' && main.indexOf(CONQUEST_MAPS.find(m=> m.id === 'm4')) === 33, 'the Long Burrow is a side dungeon of Caves & Alcoves, Map 33 (BIOME2-B), open unless the daily dungeons are hidden');
 ok(/preview:!LONG_BURROW_RELEASED/.test(src), 'the switch drives the Long Burrow\'s preview flag');
 
 // the Flea Market sits on Map 31: nothing shows a lock for it

@@ -17,7 +17,7 @@ const subs = G.CONQUEST_MAPS.filter(m=> m.sub && !m.tower && !m.reserved);
 const fightsOf = m=> m.nodes.filter(x=> x.deck && Object.keys(x.deck).length && !/tutorial|raidboss|megaraid/.test(x.kind || ''));
 const logit = p=> Math.log(p / (1 - p)), near = (a, b, e)=> Math.abs(a - b) <= (e || 1e-6);
 // 2026-11-30 (MAPORDER1-B, MAPORDER2): 13 side maps became main maps; these stay side maps (the Babel Spire is main Map 50, not in the tools' list)
-ok(JSON.stringify(subs.map(m=> m.id).sort()) === JSON.stringify(['mg', 'mm', 'mtut', 'muc', 'ms', 'mx', 'mz'].sort()), `the side maps after MAPORDER2 (${subs.map(m=> m.id)})`);
+ok(JSON.stringify(subs.map(m=> m.id).sort()) === JSON.stringify(['mg', 'mm', 'mtut', 'muc', 'ms', 'mx', 'mz', 'mif', 'mn', 'mjd', 'mlb'].sort()) /* 2026-12-05 (BIOME2-B): + the Ice Floes (off Wolfsbane Tundra) and the Glimmer Depths, Deep Dark, Long Burrow (off Caves & Alcoves) */, `the side maps after MAPORDER2 (${subs.map(m=> m.id)})`);
 ok(G.sideMapAhead({sub: true}) === 1 && G.sideMapAhead({sub: true, aheadMaps: 0}) === 1 && G.sideMapAhead({sub: true, aheadMaps: 3}) === 3 && G.sideMapAhead({}) === 0, '1. sideMapAhead: 1 by default, a map\'s aheadMaps can raise it, never under 1; a main map 0');
 let checked = 0; const bad1 = [], bad2 = [], bad3 = [];
 for(const m of subs){
@@ -35,7 +35,8 @@ for(const m of subs){
     const t = G.roadCurveTarget(m.id, nd);
     if(t){ const ahead = G.fightMapNumber(nd) - G.nodeMapNumber(nd);
       // the main-map target at the same place, from the same rule
-      const main = t.role === 'boss' ? .40 : t.role === 'miniboss' ? .50 : Math.round((.90 - .30 * ((t.pos - 1) / Math.max(1, t.of - 1))) * 1000) / 1000;
+      // 2026-12-05 (BIOME2-B): a side map of a parent past Map 20 (the Ice Floes, the Glimmer Depths) reads the parent's own line (ROAD50's roadCurveLine by the parent's number); the fixed .90 / .30 / .50 / .40 held only up to Map 20
+      const LN = G.roadCurveLine(G.nodeMapNumber(nd)), main = t.role === 'boss' ? (LN.x ? LN.boss : .40) : t.role === 'miniboss' ? (LN.x ? LN.miniboss : .50) : Math.round((LN.first - (LN.first - LN.last) * ((t.pos - 1) / Math.max(1, t.of - 1))) * 1000) / 1000;
       const want = 1 / (1 + Math.exp(-(logit(main) - G.ROAD_CURVE_SIDE_DR * ahead)));
       if(!(ahead >= 0) || !near(t.t, Math.round(want * 1000) / 1000, 0.0011) || (ahead >= 1 && !(t.t < main))) bad3.push(`${m.id} ${nd.key}: target ${t.t} (main ${main}, ahead ${ahead})`); } } }
 ok(checked >= 100, `${checked} side-map fights checked`); // MAPORDER1-B: 120 (the endless floors included)
