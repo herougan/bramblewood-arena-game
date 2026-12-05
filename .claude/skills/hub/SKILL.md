@@ -1,6 +1,6 @@
 ---
 name: hub
-description: Use when the Bramblewood Master Hub artifact (decisions, backlog, cards, balance tabs, Effects Lab, Visual Library, Claude's guide) needs rebuilding, checking or republishing after docs, decisions, cards or effects changed. Builds and checks .hub/ with tools/hub/build.py; the coordinator publishes only the changed files. A release publishes it too (release skill).
+description: Use when the Bramblewood Master Hub artifact (six tabs: Actions, Cards, Biomes, Art, VFX, Docs) needs rebuilding, checking or republishing after docs, decisions, cards or effects changed. Builds and checks .hub/ with tools/hub/build.py; the coordinator publishes only the changed files. A release publishes it too (release skill).
 ---
 
 # Rebuild and check the hub
@@ -13,12 +13,14 @@ python3 tools/hub/build.py                 # builds .hub/, then checks; exit 0 i
 python3 tools/hub/build.py --no-shots      # skip the browser check
 python3 tools/hub/build.py --check-only    # re-check an existing .hub/
 ```
-The checks: `index.html` under 15.0 MB, under 495 files (the artifact cap is 511), every main tab renders text, no page error. Two builds of the same inputs are byte-identical.
+The checks (2026-12-06, HUB5X): `index.html` under 1.5 MB (`LIMIT` in `tools/hub/build.py`; the whole `.hub` size is printed), under 495 files (the artifact cap is 511), every view of the six tabs renders text at 1366 px and 390 px, the three framed pages load, a card detail opens, the search finds results, the six tab buttons sit on one row, no page error. Two builds of the same inputs are byte-identical.
 
 ## Sources
-- Tabs read the repo: `canonical/`, `docs/` (`decisions.json`, `action-items.md`, `CHANGELOG.md`), `tools/hub/*_tab.*`; Claude's guide shows `docs/skills/*.md`.
-- Three gitignored caches live in the main checkout (`.fxcat` Effects Lab, `.vislib` Visual Library, `.guide-src` project-only docs); a worktree finds them there. Missing ones fall back to `tools/hub/library-fallback.html` and `tools/hub/guide-snapshot.html`. Refresh the guide snapshot from a published hub: `python3 tools/hub/build.py --refresh-guide <that index.html>`.
-- Chips and FX tab: `node tools/hub/chips_inventory.js` after chips, statuses or card looks changed (`--check` says if stale). Owner marks: `tools/hub/pull_chip_review.md`. Other owner-edit round trips: `tools/hub/pull_*.md`.
+- The six tabs: 🎯 Actions (open decisions, balancing line, open backlog, last 10 changelog entries), 🎴 Cards (the list; the Skills and costs view), 🗺️ Biomes (Maps 0-40 and side maps, progression and difficulty, feelings pointers), 🎨 Art (queue, Battlefields, Visual Library), ✨ VFX (Effects Lab, VFX Playground, skill animations, Chips & FX), 📖 Docs (canonical and newest design / balance docs, including feelings and the progression plan). Old tab ids still open their new home (`ALIAS` in `tools/hub/hub_app.js`).
+- Dropped by the owner's order (2026-12-06; they stay in the repo): Home, Review, Deck optimizer, Resources, Dialogues, Claude's guide, the Library and its dated history, the full changelog, the old balance dashboards (Balance, Budget, Upgrade costs, Units, Progression, Curves, Difficulty, Decks, Card table, Map cards). Their `*_tab.js` files remain but nothing builds them.
+- Code: `tools/hub/build_hub.py` (page), `tools/hub/hub5x_data.py` (the panels' data), `tools/hub/card_data.js` (card data read from the built game, needs `index.html` and Chromium). The tabs read `canonical/`, `docs/` (`decisions.json`, `action-items.md`, `CHANGELOG.md`).
+- Two gitignored caches live in the main checkout (`.fxcat` Effects Lab, `.vislib` Visual Library); a worktree finds them there. A missing Visual Library falls back to `tools/hub/library-fallback.html`. There is no Claude's guide tab, no `.guide-src` and no `--refresh-guide` any more.
+- Chips and FX view: `node tools/hub/chips_inventory.js` after chips, statuses or card looks changed (`--check` says if stale). Owner marks: `tools/hub/pull_chip_review.md`. Battlefield picks: `tools/hub/pull_battlefield_picks.md`.
 - Effects Lab: `python3 tools/effects-lab/build.py` after the game is built (`add-effect` skill).
 
 ## Publish (coordinator only)

@@ -102,7 +102,7 @@ ok(!/\.value = s\./.test(src) && /value unchanged/.test(src), 'the tool writes m
 // 5. the hub
 const tab = rd('tools/hub/skill_costs_tab.js'), css = rd('tools/hub/hub_app.css'), bh = rd('tools/hub/build_hub.py');
 ok(/data-k="combo"/.test(tab) && /function renderCombos\(\)/.test(tab) && /Anti-synergies/.test(tab) && /Family multipliers/.test(tab), 'the Skill costs tab has the Combos view (synergies, anti-synergies, family multipliers)');
-ok(/SC_COMBOS/.test(bh) && /skill-combos-2026-10-19\.json/.test(bh), 'build_hub.py inlines the combos');
-ok(/\.sc-cbh\{/.test(css), 'the Combos view has its styles');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the old Skill costs tab with its Combos view (the Skills and costs view in Cards has no combos);
+// the two checks that the hub inlines SC_COMBOS and styles the Combos view are removed. The combo data, model and tool checks above stay.
 console.log(`skill-combos: ${checks - fail}/${checks} passed`);
 process.exit(fail ? 1 : 0);

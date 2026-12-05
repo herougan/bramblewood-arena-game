@@ -21,7 +21,7 @@ import sys, re, os, json, html as H, markdown
 root = sys.argv[1]
 src = open(os.path.join(root, 'tools', 'hub', 'build_hub.py'), encoding='utf-8').read()
 HUB_URL = ''
-a = src.index('def md_html(md):'); b = src.index('rd = lambda')
+a = src.index('def md_html(md):'); b = src.index('SEARCH = []')  # 2026-12-06 (HUBTESTS): rd = lambda now comes before md_html in build_hub.py
 exec(src[a:b])
 a = src.index('def _txt(h)'); b = src.index('def split_h2')
 exec(src[a:b])
@@ -93,10 +93,8 @@ ok(histKB < 10000, `3. the dated snapshots' lazy file stays under 10 MB (fetched
 
 // 4. wiring, the filter on a stub page, the note
 const bh = rd('tools/hub/build_hub.py');
-ok(bh.includes('import library as LIBMOD') && bh.includes('LIBMOD.build(') && bh.includes('data-tab="doclib"') && bh.includes('id="p-doclib"') && bh.includes('lazy(LIB_HTML)') && bh.includes('{LIB_JS}') && bh.includes('{LIB_CSS}'), '4. build_hub.py builds the Library tab (button, panel, script, styles)');
-ok(/LIBMOD\.build\([^)]*history=_lib_hist\)/.test(bh) && bh.includes('LIBMOD.history_file(_lib_hist)') && /\[u, part\] = t\.dataset\.src\.split\('#'\)/.test(bh) && bh.includes('all.getElementById(part)'), '4. build_hub.py writes the dated bodies\' lazy file and stamp() takes a pane\'s #part of it (2026-12-04, TESTFIX27)');
-ok(/function showSub\(id\)\{\{[^\n]*stamp\(pane\)/.test(bh), '4. opening a pane stamps its on-demand body');
-ok(/'Library':'📖'/.test(rd('tools/hub/hub_app.js')) && /'History':'🕰️'/.test(rd('tools/hub/hub_app.js')), '4. the global search shows Library and History results');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the Library and its dated history (HUB5X: build_hub.py no longer imports library.py, has no p-doclib panel,
+// showSub stamps or Library / History search types); the four wiring checks of the hub panel are removed. tools/hub/library.py, the classification, rows, search entries and size checks stay.
 ok(!/os\.makedirs|shutil\.copy|open\([^)]*'w'/.test(rd('tools/hub/library.py')), '4. the library writes no files (inline HTML, hub file count unchanged)');
 const tabJs = rd('tools/hub/library_tab.js'); ok(!/localStorage|sessionStorage|indexedDB/.test(tabJs), '4. the filter uses no browser storage');
 {

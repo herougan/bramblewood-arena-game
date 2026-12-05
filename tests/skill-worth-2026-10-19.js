@@ -110,7 +110,8 @@ if(fs.existsSync(MD)){ const md = fs.readFileSync(MD, 'utf8');
 const tab = rd('tools/hub/skill_costs_tab.js'), css = rd('tools/hub/hub_app.css');
 ok(/e\.measuredS/.test(tab) && /data-apply=/.test(tab) && /setValue\(ap\.dataset\.apply, m\.v, true\)/.test(tab), 'the tab shows measuredS and Apply sets the value (an ordinary saved edit)');
 ok(/biggest gap to measured first/.test(tab) && /measuredWhy/.test(tab), 'sort by the gap to measured; the reason when not measured');
-ok(/\.sc-ms\{/.test(css) && /\.sc-apply\{/.test(css), 'the measured column has its styles');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the old Skill costs tab with its measured column and Apply button (no .sc-ms / .sc-apply styles in hub_app.css); the styles check is removed.
+// The measuredS data and tool checks stay.
 // the freshly built hub (.hub/, tools/hub/build_hub.py) or, without one, the published snapshot in hub/ once it has the column
 const built = [path.join(ROOT, '.hub', 'index.html'), path.join(ROOT, 'hub', 'index.html')].find(f=> fs.existsSync(f) && (f.includes('.hub') || fs.readFileSync(f, 'utf8').includes('sc-ms')));
 if(built){ const h = fs.readFileSync(built, 'utf8'); ok(h.includes('"measuredS"') && h.includes('sc-apply'), 'hub/index.html carries measuredS and the Apply button'); }

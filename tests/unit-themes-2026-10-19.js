@@ -113,7 +113,8 @@ np.filter(n=> n.kind === 'raid-boss-unit').forEach(n=> ok(n.statsFrom === 'multi
 
 // 5. the hub
 const bh = rd('tools/hub/build_hub.py'), tab = rd('tools/hub/units_tab.js');
-ok(bh.includes('units_tab.js') && bh.includes("'unit-themes.json'") && bh.includes('id="p-units"') && bh.includes('data-tab="units"') && bh.includes('UT_DATA'), '5. build_hub.py builds the Units by theme tab with the data');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the Units by theme tab (HUB5X: no p-units panel); the check that build_hub.py builds it is removed.
+// The data, tools and queue checks of canonical/unit-themes.json stay.
 ok(/collection\('unitPicks'\)/.test(tab) && /\{map: m, unit: u, picked: !!picks\[key\], updatedAt: new Date\(\)\.toISOString\(\)\}/.test(tab), '5. picks persist in db collection unitPicks as {map, unit, picked, updatedAt}');
 ok(tab.includes("claude.use('db')") && tab.includes("mode = 'off'") && tab.includes("can't be saved here") && tab.includes('Copy JSON'), '5. read-only note + Copy JSON when db is null');
 ok(!/localStorage/.test(tab), '5. no localStorage for the picks');

@@ -102,7 +102,10 @@ if(win.SkillCosts && ant) ok(win.SkillCosts.make(table).budget(ant).S === T.budg
 
 // 6. the hub
 const bh = rd('tools/hub/build_hub.py'), tab = rd('tools/hub/skill_costs_tab.js');
-ok(bh.includes("skill_costs_tab.js") && bh.includes("'skill-costs.json'") && bh.includes('id="p-costs"') && bh.includes('data-tab="costs"'), 'build_hub.py builds the Skill costs tab with the table');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation moved the skill costs to Cards -> Skills and costs (HUB5X: HX.skills in tools/hub/hub5x_data.py reads
+// canonical/skill-costs.json; the editable cost tab is retired, its tab file stays). Same check, re-pointed: the hub builds the view with the table.
+const hx = rd('tools/hub/hub5x_data.py');
+ok(bh.includes('HX.skills(ROOT, CD)') && bh.includes('id="p-skills"') && hx.includes("'skill-costs.json'") && hx.includes('Skills and costs') && hx.includes('Cost S'), 'build_hub.py builds the Skills and costs view (Cards tab) with the table');
 ok(/claude\.use\('db'\)/.test(tab) && tab.includes("collection('skillCosts')"), 'the tab uses the db capability, collection skillCosts');
 ok(/set\(\{kind, id, value: edits\[key\], updatedAt:/.test(tab), 'one doc per edit: {kind, id, value, updatedAt}');
 ok(!/localStorage/.test(tab), 'no localStorage for the edits');

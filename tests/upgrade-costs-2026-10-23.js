@@ -105,7 +105,8 @@ fs.rmSync(tmp, {recursive: true, force: true});
 
 // 4. the hub tab
 const bh = rd('tools/hub/build_hub.py'), tab = rd('tools/hub/upgrade_costs_tab.js');
-ok(bh.includes('upgrade_costs_tab.js') && bh.includes("'upgrade-costs.json'") && bh.includes('upgrade_costs_lib.js') && bh.includes('id="p-ucosts"') && bh.includes('data-tab="ucosts"') && bh.includes('{UC_INLINE}'), '4. build_hub.py builds the Upgrade costs tab with the table and the lib');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the Upgrade costs tab (HUB5X: no p-ucosts panel); the check that build_hub.py builds it is removed.
+// The cost data, lib and the retired tab file's own checks stay.
 ok(/collection\('upgradeCosts'\)/.test(tab) && /claude\.use\('db'\)/.test(tab) && !/localStorage/.test(tab), '4. the tab keeps edits in the artifact db (collection upgradeCosts), not localStorage');
 ok(/Copy JSON/.test(tab) && /hub\.onShow\.ucosts/.test(tab), '4. Copy JSON fallback; shown through hub.onShow.ucosts');
 ok(fs.existsSync(path.join(ROOT, 'tools/hub/pull_upgrade_costs.md')), '4. tools/hub/pull_upgrade_costs.md says how Claude folds the edits');
