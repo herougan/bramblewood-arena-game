@@ -59,7 +59,7 @@ ok(OUT ? L.budgetHold('sea-bass') === 'unplaced' : L.budgetHold('sea-bass') === 
 
 // ---- 3. Map 10's list ------------------------------------------------------------------------------------------------------------------
 const pools = J('canonical/map-pools.json'), extras = J('canonical/pack-extras.json');
-ok(G.mapNumberOf('m7') === 15, '3 main map m7 (Coral Current) is Map 15 since MAPORDER1-B (was Map 10; its list travels with it)');
+ok(G.mapNumberOf('m7') === 14 /* 2026-12-05 (MAPORDER3): was 15 */, '3 main map m7 (Coral Current) is Map 14 since MAPORDER3 (Map 15 under MAPORDER1-B, was Map 10; its list travels with it)');
 ok(OUT ? !pools.maps.m7.cards.includes('sea-bass') : pools.maps.m7.cards.includes('sea-bass'), OUT ? '3 off Map 10\'s MAP list (SKIR3: not one of the owner\'s picks)' : '3 on Map 10\'s MAP list (canonical/map-pools.json m7 cards)');
 { const on = []; Object.entries(pools.maps).forEach(([k, e])=>{ if((e.cards || []).includes('sea-bass')) on.push(k); if((e.special || []).includes('sea-bass')) on.push(k + ' special'); Object.entries(e.submaps || {}).forEach(([s, l])=>{ if(l.includes('sea-bass')) on.push(s); }); });
   ok(OUT ? on.length === 0 : (on.length === 1 && on[0] === 'm7'), `3 ${OUT ? 'on no list at all' : 'on no other list, no SPECIAL, no submap'} (${on})`); }

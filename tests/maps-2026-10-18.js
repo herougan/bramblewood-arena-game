@@ -25,13 +25,13 @@ const byId = id=> CONQUEST_MAPS.find(m=> m.id === id);
 // 2026-11-30 (MAPORDER1-B, MAPORDER2): Lilypad Reach is main Map 6 now; the same entrance checks run on Smugglers' Grotto, still a side map of
 // Pebble Beach (Map 4), which waits on Map 9, The Morel Hollow (afterMapCleared "mu", its host's old distance)
 const mp = byId('mg'), mb = byId('mb'), lily = byId('mp');
-const mainsAll = CONQUEST_MAPS.filter(m=> !m.sub), mw = mainsAll[9];   // Map 9 by play order (mapIdAt(9)): the gate
-ok(lily && !lily.sub && !lily.entry && mainsAll[6] === lily && lily.unlockAfter === 'mc', 'Lilypad Reach is main Map 6, after Gannet Cliffs');
+const mainsAll = CONQUEST_MAPS.filter(m=> !m.sub), mw = mainsAll[8];   // Map 8 by play order (mapIdAt(8)): the gate (2026-12-05, MAPORDER3: was Map 9)
+ok(lily && !lily.sub && !lily.entry && mainsAll[4] === lily && lily.unlockAfter === 'mb', 'Lilypad Reach is main Map 4, after Pebble Beach (2026-12-05, MAPORDER3: was Map 6 after Gannet Cliffs)');
 
 // --- 1. the entry
-ok(mp && mp.sub && mp.parent === 'mb' && mp.name === "Smugglers' Grotto" && mainsAll[4] === mb, "Smugglers' Grotto is a side map of Pebble Beach (Map 4)");
+ok(mp && mp.sub && mp.parent === 'mb' && mp.name === "Smugglers' Grotto" && mainsAll[3] === mb, "Smugglers' Grotto is a side map of Pebble Beach (Map 3, MAPORDER3)");
 ok(mp && mp.entry.after === '2-2' && mp.entry.x === 86 && mp.entry.y === 24, 'its entrance has not moved (after 2-2, at 86/24)');
-ok(mp && mw && mp.entry.afterMapCleared === mw.id && mw.id === 'mu' && mw.name === 'The Morel Hollow', 'it waits on Map 9, The Morel Hollow (afterMapCleared "mu" = mapIdAt(9))');
+ok(mp && mw && mp.entry.afterMapCleared === mw.id && mw.id === 'mu' && mw.name === 'The Morel Hollow', 'it waits on Map 8, The Morel Hollow (afterMapCleared "mu" = mapIdAt(8), MAPORDER3)');
 
 // isMapUnlocked, run against a fake save
 const KIND_BASE = new Function(constLine('KIND_BASE') + '\nreturn KIND_BASE;')();
@@ -41,21 +41,21 @@ const H = new Function('CONQUEST_MAPS', 'KIND_BASE', 'getP', 'getFlags', [fn('co
   '\nreturn {isMapUnlocked, conquestMapCleared, conquestNodeId};')(CONQUEST_MAPS, KIND_BASE, ()=> progress, ()=> flags);
 const fights = m=> m.nodes.filter(n=> n.kind !== 'tutorial');
 const clearMap = (p, m)=> fights(m).forEach(n=> p.completed.push(H.conquestNodeId(m.id, n.key)));
-// every main map up to (not including) Map 9 cleared, so Pebble Beach's 2-2 is won
+// every main map up to (not including) Map 8 cleared, so Pebble Beach's 2-2 is won
 const mains = CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved), iw = mains.indexOf(mw);
-ok(iw > mains.indexOf(mb), 'Map 9 comes after Pebble Beach on the road');
+ok(iw > mains.indexOf(mb), 'Map 8 comes after Pebble Beach on the road');
 const before = {completed: [], clearedAt: {}}; mains.slice(0, iw).forEach(m=> clearMap(before, m));
 ok(before.completed.includes('mb:2-2'), 'the fake save has Pebble Beach 2-2');
 progress = before;
-ok(H.isMapUnlocked(mw, progress), 'Map 9 is open in the fake save');
-ok(!H.isMapUnlocked(mp, progress), "Smugglers' Grotto is locked while Map 9 is not cleared");
+ok(H.isMapUnlocked(mw, progress), 'Map 8 is open in the fake save');
+ok(!H.isMapUnlocked(mp, progress), "Smugglers' Grotto is locked while Map 8 is not cleared");
 progress = JSON.parse(JSON.stringify(before)); fights(mw).slice(0, -1).forEach(n=> progress.completed.push(H.conquestNodeId(mw.id, n.key)));
-ok(!H.isMapUnlocked(mp, progress), 'still locked with one Map 9 fight to go');
+ok(!H.isMapUnlocked(mp, progress), 'still locked with one Map 8 fight to go');
 progress = JSON.parse(JSON.stringify(before)); clearMap(progress, mw);
-ok(H.conquestMapCleared(mw.id) && H.isMapUnlocked(mp, progress), "Smugglers' Grotto opens once Map 9 is cleared");
+ok(H.conquestMapCleared(mw.id) && H.isMapUnlocked(mp, progress), "Smugglers' Grotto opens once Map 8 is cleared");
 // a save that already fought on it keeps it
 progress = JSON.parse(JSON.stringify(before)); progress.completed.push(H.conquestNodeId('mg', mp.nodes.find(n=> n.kind !== 'tutorial').key));
-ok(H.isMapUnlocked(mp, progress), "a save with a Smugglers' Grotto win keeps it open before Map 9 is cleared");
+ok(H.isMapUnlocked(mp, progress), "a save with a Smugglers' Grotto win keeps it open before Map 8 is cleared");
 // a fresh save: locked
 progress = {completed: [], clearedAt: {}};
 ok(!H.isMapUnlocked(mp, progress), 'a fresh save has it locked');
@@ -71,14 +71,14 @@ const html = entrances(mb, progress), btn = (html.match(/<button[^>]*data-lkey="
 ok(btn, "Pebble Beach draws the Smugglers' Grotto entrance");
 ok(!/data-lkey="~sub:mp"/.test(html), 'and no Lilypad Reach entrance (a main map now)');
 ok(/class="map-cave map-subcave is-locked/.test(btn) && /\sdisabled\s/.test(btn) && /mse-lock/.test(btn) && !/data-submap=/.test(btn), 'it is the normal locked cave mouth (the Grotto is a cave entrance: is-locked, disabled, padlock, no way in)');
-ok(/title="A sea cave — Clear The Morel Hollow \(Map 9\) to open"/.test(btn) && /aria-label="A sea cave — Clear The Morel Hollow \(Map 9\) to open"/.test(btn), 'it reads "Clear The Morel Hollow (Map 9) to open"');
+ok(/title="A sea cave — Clear The Morel Hollow \(Map 8\) to open"/.test(btn) && /aria-label="A sea cave — Clear The Morel Hollow \(Map 8\) to open"/.test(btn), 'it reads "Clear The Morel Hollow (Map 8) to open"');
 progress = JSON.parse(JSON.stringify(before)); clearMap(progress, mw);
 const open = (entrances(mb, progress).match(/<button[^>]*data-lkey="~sub:mg"[\s\S]*?<\/button>/) || [''])[0];
-ok(/data-submap="mg"/.test(open) && !/is-locked/.test(open) && /Smugglers' Grotto — 0\/\d+ cleared/.test(open), 'cleared Map 9: the entrance opens with its name and count');
-// another map's entrance names its own gate: the Sunken Grove on Gatorback Swamp waits on Map 15, Coral Current
+ok(/data-submap="mg"/.test(open) && !/is-locked/.test(open) && /Smugglers' Grotto — 0\/\d+ cleared/.test(open), 'cleared Map 8: the entrance opens with its name and count');
+// another map's entrance names its own gate: the Sunken Grove on Gatorback Swamp waits on Map 14, Coral Current
 progress = {completed: [], clearedAt: {}};
 const grove = (entrances(byId('mw'), progress).match(/<button[^>]*data-lkey="~sub:ms"[\s\S]*?<\/button>/) || [''])[0];
-ok(/Clear Coral Current \(Map 15\) to open/.test(grove), 'the Sunken Grove reads "Clear Coral Current (Map 15) to open"');
+ok(/Clear Coral Current \(Map 14\) to open/.test(grove), 'the Sunken Grove reads "Clear Coral Current (Map 14) to open"');
 
 // --- 3. the darkness
 const D = new Function([fn('setCaveMask'), fn('caveScreenHole')].join('\n') + '\nreturn {setCaveMask, caveScreenHole};')();

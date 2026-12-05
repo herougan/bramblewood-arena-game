@@ -4641,7 +4641,7 @@
  "Clear all": "すべて消去",
  "Style {s} · skill {n}%": "タイプ {s} · スキル {n}%",
  "Armoured Shield": "装甲シールド",
- "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map 6). Keys today: {n}.": "Murgle Mayhem が開きました！Sable Swampmire（マップ6）の 🐸 を探そう。今日のカギ：{n}。",
+ "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Murgle Mayhem が開きました！Sable Swampmire（マップ{m}）の 🐸 を探そう。今日のカギ：{n}。",
  "{n} keys today": "今日のカギ {n}",
  "Touch and hold a card on the board to see where it will strike.": "盤面のカードを長押しすると、どこを攻撃するか分かります。",
  "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "カードをタップすると1枚追加、その − の角をタップすると1枚外せます。変更を残すには 💾 デッキを保存 を押してね。",

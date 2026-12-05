@@ -58,7 +58,7 @@ const fightAt = (mapNo, kind)=>{ const m = mains[mapNo]; const n0 = m.nodes.find
     m.nodes.filter(x=> x.kind === 'skirmish').forEach(x=>{ G.NODE_MAP_HINT.set(x, id); const L = G.roadMapOfFight(x), S = G.ruleShieldOf(x); if(L < lastL - 1e-9 || S < lastS) mono = false; /* 2026-10-19 (BF): the map it counts as (its level depends on its deck now) */ lastL = L; lastS = S; });
     ok(mono, `2. ${id}: the map it counts as and the Shield climb floor by floor`); }
   const k10 = G.CONQUEST_MAPS.find(x=> x.id === 'mm').nodes.find(x=> x.floor === 10); G.NODE_MAP_HINT.set(k10, 'mm');
-  ok(G.roadMapOfFight(k10) === 8 + 1 + 4.5 && G.ruleShieldOf(k10) === Math.round(13.5 * 2), '2. the Murgle King on floor 10 counts as Map 13.5: its parent Map 8 (Sable Swampmire since MAPORDER1-B), a map ahead (BF), 4.5 maps of floors (its Shield 27 by rule)');
+  ok(G.roadMapOfFight(k10) === 7 + 1 + 4.5 && G.ruleShieldOf(k10) === Math.round(12.5 * 2), '2. the Murgle King on floor 10 counts as Map 12.5: its parent Map 7 (Sable Swampmire; Map 8 until MAPORDER3, 2026-12-05, owner 12-05 12:06), a map ahead (BF), 4.5 maps of floors (its Shield 27 by rule)');
   ok(/floorPct: \(ctx\.node\.floor - 1\) \* ENDLESS_FLOOR_CURVE\.floorPct/.test(B.src) && /floorPct: \(node\.floor - 1\) \* ENDLESS_FLOOR_CURVE\.floorPct/.test(B.src), '2. the game and the reference fight both use the floor curve'); }
 
 // ---- 3. overrides

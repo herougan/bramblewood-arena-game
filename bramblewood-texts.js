@@ -3830,7 +3830,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng52-act-nurse-text": "nurse a random hurt ally for {n}",
   "ui.eng52-log-nurse": "{name} nursed {target} for {n} HP. 💚",
   "ui.eng52-chip-nursing": "Nursing: heals a random hurt ally every upkeep",
-  "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map 6). Keys today: {n}.",
+  "ui.rel2-murgle-open": "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.",
   "ui.rel2-murgle-keys": "{n} keys today",
   "ui.rel2-tap-tip": "👁️ Touch and hold a card on the board to see where it will strike.",
   "ui.rel2-deck-help-touch": "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.",

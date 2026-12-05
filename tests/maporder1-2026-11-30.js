@@ -10,7 +10,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  âœ
 const MAPS = B.G.CONQUEST_MAPS, by = id=> MAPS.find(m=> m.id === id), mains = MAPS.filter(m=> !m.sub);
 
 // 1. the order (MAPORDER2): ids by number, reserved and endless slots
-const R = 'R', ORDER = ['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd',
+const R = 'R', ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','ml','m5','my','md','mpd',
   'mt','m6','mi',R,'m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd',R,R,R,R,'m23','m24',R,R,R,R,R,R,R,'tw'];
 ok(mains.length === 51, `51 main slots, Maps 0-50 (${mains.length})`);
 ORDER.forEach((id, i)=>{ const m = mains[i]; if(!m) return ok(false, `Map ${i} exists`);
@@ -25,10 +25,10 @@ ok(by('mjd').unlockAfter === 'mn' && by('m23').unlockAfter === 'mjd' && by('m10'
 
 // 3. side maps re-pointed: the same distance from their host's new number
 const ent = id=> by(id).entry || {};
-ok(by('mg').parent === 'mb' && ent('mg').afterMapCleared === 'mu' && by('mg').shieldMap === 9, "Smugglers' Grotto: Pebble Beach (4), after Map 9, Shield 9");
-ok(by('mz').parent === 'mu' && ent('mz').afterMapCleared === 'mh' && by('mz').shieldMap === 10, 'Mycelium Deep: Morel Hollow (9), after Map 10, Shield 10');
-ok(by('ms').parent === 'mw' && ent('ms').afterMapCleared === 'm7' && by('ms').shieldMap === 15, 'Sunken Grove: Gatorback (7), after Map 15, Shield 15');
-ok(by('mm').parent === 'm8' && ent('mm').afterMapCleared === 'mh' && by('mm').nodes[0].key === '6-MM-1' && by('mm').nodes[0].code === '8-MM-1', 'Murgle Mayhem: Map 8, after Map 10 (REL1-3); keys stay 6-MM-n, codes read 8-MM-n');
+ok(by('mg').parent === 'mb' && ent('mg').afterMapCleared === 'mu' && by('mg').shieldMap === 8 /* 2026-12-05 (MAPORDER3): was 9 */, "Smugglers' Grotto: Pebble Beach (3), after Map 8, Shield 8 (MAPORDER3 order)");
+ok(by('mz').parent === 'mu' && ent('mz').afterMapCleared === 'mh' && by('mz').shieldMap === 9 /* 2026-12-05 (MAPORDER3): was 10 */, 'Mycelium Deep: Morel Hollow (8), after Map 9, Shield 9 (MAPORDER3 order)');
+ok(by('ms').parent === 'mw' && ent('ms').afterMapCleared === 'm7' && by('ms').shieldMap === 14 /* 2026-12-05 (MAPORDER3): was 15 */, 'Sunken Grove: Gatorback (6), after Map 14, Shield 14 (MAPORDER3 order)');
+ok(by('mm').parent === 'm8' && ent('mm').afterMapCleared === 'mh' && by('mm').nodes[0].key === '6-MM-1' && by('mm').nodes[0].code === '7-MM-1' /* 2026-12-05 (MAPORDER3): was 8-MM-1 */, 'Murgle Mayhem: Map 7, after Map 9 (REL1-3, MAPORDER3 order); keys stay 6-MM-n, codes read 7-MM-n');
 ok(by('mlb').nodes[0].key === '22-LB-1' && by('mlb').nodes[0].code === '35-LB-1' && by('mlb').preview, 'the Long Burrow (Map 35): keys stay 22-LB-n, hidden');
 ok(by('mx').parent === 'm11' && ent('mx').after === '20-10', 'the Volcano Lair stays with the Sundered Peak');
 // the finale

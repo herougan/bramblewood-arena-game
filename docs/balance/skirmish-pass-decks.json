@@ -69,7 +69,40 @@
    "generated": "2026-11-30"
   },
   "3": {
-   "pool": 47,
+   "pool": 54,
+   "score": 85,
+   "cards": [
+    {
+     "id": "crimson-wing-recruit",
+     "name": "Crimson Recruit",
+     "n": 4
+    },
+    {
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
+     "n": 4
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 4
+    },
+    {
+     "id": "pond-trout",
+     "name": "Pond Trout",
+     "n": 4
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-05"
+  },
+  "4": {
+   "pool": 58,
    "score": 97.6,
    "cards": [
     {
@@ -88,26 +121,26 @@
      "n": 4
     },
     {
-     "id": "fleetfootd",
-     "name": "Fleetfoot'd",
+     "id": "pond-trout",
+     "name": "Pond Trout",
      "n": 4
     },
     {
-     "id": "lucky-hopper",
-     "name": "Lucky Hopper",
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
      "n": 4
     }
    ],
    "level": 0,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
   },
-  "4": {
-   "pool": 50,
-   "score": 78.4,
+  "5": {
+   "pool": 61,
+   "score": 72.6,
    "cards": [
     {
-     "id": "crimson-wing-recruit",
-     "name": "Crimson Recruit",
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
      "n": 4
     },
     {
@@ -116,8 +149,8 @@
      "n": 4
     },
     {
-     "id": "fleetfootd",
-     "name": "Fleetfoot'd",
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
      "n": 4
     },
     {
@@ -126,112 +159,36 @@
      "n": 4
     },
     {
-     "id": "phoenix-mushrooms",
-     "name": "Honey Fungus",
+     "id": "lodge-engineer",
+     "name": "Lodge Engineer",
      "n": 4
     }
    ],
    "level": 0,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
   },
-  "5": {
-   "pool": 53,
-   "score": 72.6,
+  "6": {
+   "pool": 65,
+   "score": 65.5,
    "cards": [
     {
-     "id": "otter-guard",
-     "name": "Otter Guard",
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "n": 4
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
      "n": 4
     },
     {
      "id": "conch-herald",
      "name": "Conch Herald",
-     "n": 2
-    },
-    {
-     "id": "border-collie",
-     "name": "Border Collie",
-     "n": 2
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "river-carp",
-     "name": "River Carp",
-     "n": 4
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-11-30"
-  },
-  "6": {
-   "pool": 57,
-   "score": 100,
-   "cards": [
-    {
-     "id": "otter-guard",
-     "name": "Otter Guard",
-     "n": 4
-    },
-    {
-     "id": "border-collie",
-     "name": "Border Collie",
-     "n": 2
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "river-carp",
-     "name": "River Carp",
-     "n": 4
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 4
-    },
-    {
-     "id": "balloon-archer",
-     "name": "Balloon Archer",
-     "n": 2
-    }
-   ],
-   "level": 0,
-   "generated": "2026-11-30"
-  },
-  "7": {
-   "pool": 59,
-   "score": 94,
-   "cards": [
-    {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
      "n": 4
     },
     {
@@ -241,306 +198,492 @@
     }
    ],
    "level": 0,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
+  },
+  "7": {
+   "pool": 69,
+   "score": 70.8,
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "n": 4
+    },
+    {
+     "id": "bog-leech",
+     "name": "Bog Leech",
+     "n": 1
+    },
+    {
+     "id": "peregrine-stooper",
+     "name": "Peregrine Stooper",
+     "n": 4
+    },
+    {
+     "id": "beaver-lumberjack",
+     "name": "Beaver Lumberjack",
+     "n": 4
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 3
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-05"
   },
   "8": {
-   "pool": 62,
-   "score": 93.8,
+   "pool": 72,
+   "score": 83.3,
    "cards": [
     {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
     },
     {
-     "id": "ant-scout",
-     "name": "Ant Scout",
-     "n": 4
+     "id": "bog-leech",
+     "name": "Bog Leech",
+     "n": 1
     },
     {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
+     "id": "meerkat-wayfarer",
+     "name": "Meerkat Wayfarer",
      "n": 4
     },
-    {
-     "id": "balloon-archer",
-     "name": "Balloon Archer",
-     "n": 4
-    },
-    {
-     "id": "beaver-lumberjack",
-     "name": "Beaver Lumberjack",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-11-30"
-  },
-  "9": {
-   "pool": 66,
-   "score": 68.1,
-   "cards": [
-    {
-     "id": "ant-scout",
-     "name": "Ant Scout",
-     "n": 4
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "balloon-archer",
-     "name": "Balloon Archer",
-     "n": 4
-    },
-    {
-     "id": "beaver-lumberjack",
-     "name": "Beaver Lumberjack",
-     "n": 4
-    },
-    {
-     "id": "booming-bittern",
-     "name": "Booming Bittern",
-     "n": 4
-    }
-   ],
-   "level": 0,
-   "generated": "2026-11-30"
-  },
-  "10": {
-   "pool": 68,
-   "score": 64.3,
-   "cards": [
     {
      "id": "cricket-drummer",
      "name": "Cricket Drummer",
      "n": 4
     },
     {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
-     "n": 4
+     "id": "cobalt-talon-skirmisher",
+     "name": "Cobalt Talon Skirmisher",
+     "n": 3
     },
     {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 4
-    },
-    {
-     "id": "thorn-shrike",
-     "name": "Thorn Shrike",
-     "n": 4
-    },
-    {
-     "id": "sheep",
-     "name": "Sheep",
+     "id": "opossum-faker",
+     "name": "Opossum Faker",
      "n": 4
     }
    ],
    "level": 0,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
   },
-  "11": {
-   "pool": 72,
-   "score": 68.8,
+  "9": {
+   "pool": 76,
+   "score": 86.9,
    "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "bog-leech",
+     "name": "Bog Leech",
+     "n": 1
+    },
+    {
+     "id": "sleepless-shrew",
+     "name": "Sleepless Shrew",
+     "n": 4
+    },
+    {
+     "id": "riverwing-envoy",
+     "name": "Riverwing Envoy",
+     "n": 4
+    },
+    {
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 3
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider Mother",
+     "n": 3
+    },
     {
      "id": "rock-pool-starfish",
      "name": "Rock Pool Starfish",
+     "n": 1
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-05"
+  },
+  "10": {
+   "pool": 78,
+   "score": 87.5,
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
+    },
+    {
+     "id": "bog-leech",
+     "name": "Bog Leech",
+     "n": 1
+    },
+    {
+     "id": "sleepless-shrew",
+     "name": "Sleepless Shrew",
+     "n": 4
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider Mother",
+     "n": 3
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 3
+    },
+    {
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
+    }
+   ],
+   "level": 0,
+   "generated": "2026-12-05"
+  },
+  "11": {
+   "pool": 83,
+   "score": 91.7,
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "bog-leech",
+     "name": "Bog Leech",
+     "n": 1
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider Mother",
+     "n": 3
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Rock Pool Starfish",
+     "n": 1
+    },
+    {
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 3
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Cricket Drummer",
+     "n": 1
     },
     {
      "id": "quillguard",
      "name": "Quillguard",
-     "n": 4
+     "n": 3
     },
     {
-     "id": "mallard-marauder",
-     "name": "Mallard Marauder",
-     "n": 4
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
     },
     {
-     "id": "border-collie",
-     "name": "Border Collie",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
+     "id": "sheep",
+     "name": "Sheep",
+     "n": 3
     }
    ],
    "level": 3,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
   },
   "12": {
-   "pool": 74,
-   "score": 93.8,
+   "pool": 85,
+   "score": 90.5,
    "cards": [
     {
-     "id": "mallard-marauder",
-     "name": "Mallard Marauder",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
     },
     {
-     "id": "border-collie",
-     "name": "Border Collie",
-     "n": 4
-    },
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
-    }
-   ],
-   "level": 3,
-   "generated": "2026-11-30"
-  },
-  "13": {
-   "pool": 75,
-   "score": 67.9,
-   "cards": [
-    {
-     "id": "worker-ant",
-     "name": "Worker Ant",
-     "n": 4
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "millipede-hauler",
-     "name": "Millipede Hauler",
-     "n": 4
-    },
-    {
-     "id": "clover-butterfly",
-     "name": "Clover Butterfly",
-     "n": 4
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 3
     },
     {
      "id": "cricket-drummer",
      "name": "Cricket Drummer",
-     "n": 4
+     "n": 1
+    },
+    {
+     "id": "sheep",
+     "name": "Sheep",
+     "n": 3
+    },
+    {
+     "id": "phoenix-mushrooms",
+     "name": "Honey Fungus",
+     "n": 1
+    },
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "n": 3
+    },
+    {
+     "id": "riverwing-envoy",
+     "name": "Riverwing Envoy",
+     "n": 3
+    },
+    {
+     "id": "peregrine-stooper",
+     "name": "Peregrine Stooper",
+     "n": 1
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
     }
    ],
    "level": 3,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
   },
-  "14": {
-   "pool": 78,
-   "score": 82,
+  "13": {
+   "pool": 87,
+   "score": 84.7,
    "cards": [
     {
-     "id": "worker-ant",
-     "name": "Worker Ant",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
     },
     {
-     "id": "tunnel-ant",
-     "name": "Tunnel Ant",
-     "n": 4
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 3
+    },
+    {
+     "id": "phoenix-mushrooms",
+     "name": "Honey Fungus",
+     "n": 1
+    },
+    {
+     "id": "peregrine-stooper",
+     "name": "Peregrine Stooper",
+     "n": 1
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 1
     },
     {
      "id": "ent",
      "name": "Barn Owl",
-     "n": 4
+     "n": 3
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 3
     },
     {
      "id": "hedgehog-scout",
      "name": "Hedgehog Scout",
+     "n": 3
+    }
+   ],
+   "level": 3,
+   "generated": "2026-12-05"
+  },
+  "14": {
+   "pool": 89,
+   "score": 75.9,
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
+    },
+    {
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 3
+    },
+    {
+     "id": "phoenix-mushrooms",
+     "name": "Honey Fungus",
+     "n": 1
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede Hauler",
+     "n": 1
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 3
     },
     {
      "id": "duck-paddler",
      "name": "Duck Paddler",
-     "n": 4
+     "n": 3
+    },
+    {
+     "id": "amber-cicada",
+     "name": "Amber Cicada",
+     "n": 1
+    },
+    {
+     "id": "riverwing-envoy",
+     "name": "Riverwing Envoy",
+     "n": 3
     }
    ],
    "level": 3,
-   "generated": "2026-11-30"
+   "generated": "2026-12-05"
   },
   "15": {
-   "pool": 82,
-   "score": 69.4,
+   "pool": 91,
+   "score": 68.3,
    "cards": [
     {
-     "id": "ent",
-     "name": "Barn Owl",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
     },
     {
-     "id": "duck-paddler",
-     "name": "Duck Paddler",
-     "n": 4
+     "id": "river-carp",
+     "name": "River Carp",
+     "n": 3
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
     },
     {
      "id": "millipede-hauler",
      "name": "Millipede Hauler",
-     "n": 4
+     "n": 1
     },
     {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 3
     },
     {
-     "id": "leafy-sea-dragon",
-     "name": "Kelpmask Sea Dragon",
-     "n": 4
+     "id": "amber-cicada",
+     "name": "Amber Cicada",
+     "n": 1
+    },
+    {
+     "id": "riverwing-envoy",
+     "name": "Riverwing Envoy",
+     "n": 3
+    },
+    {
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
     }
    ],
    "level": 3,
-   "generated": "2026-11-30",
-   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
+   "generated": "2026-12-05"
   },
   "16": {
-   "pool": 85,
-   "score": 93.3,
+   "pool": 93,
+   "score": 94.1,
    "cards": [
     {
-     "id": "ent",
-     "name": "Barn Owl",
+     "id": "bee-drone",
+     "name": "Bee Drone",
      "n": 4
     },
     {
-     "id": "duck-paddler",
-     "name": "Duck Paddler",
-     "n": 4
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
     },
     {
      "id": "millipede-hauler",
      "name": "Millipede Hauler",
-     "n": 4
+     "n": 1
     },
     {
-     "id": "otter-centurion",
-     "name": "Otter Centurion",
-     "n": 4
+     "id": "ent",
+     "name": "Barn Owl",
+     "n": 3
     },
     {
-     "id": "leafy-sea-dragon",
-     "name": "Kelpmask Sea Dragon",
-     "n": 4
+     "id": "worker-ant",
+     "name": "Worker Ant",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "quillguard",
+     "name": "Quillguard",
+     "n": 3
+    },
+    {
+     "id": "cobalt-talon-skirmisher",
+     "name": "Cobalt Talon Skirmisher",
+     "n": 3
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "n": 1
     }
    ],
    "level": 3.18,
-   "generated": "2026-11-30",
-   "synced": "2026-12-04 (TESTFIX26): cards re-read from arena_app.js WINRATE_REF_DECKS (MAPORDER1-D 12-01 swapped tide-spirit for leafy-sea-dragon in the game only); pool and score are from the search before the swap"
+   "generated": "2026-12-05"
   },
   "17": {
    "pool": 86,

@@ -4643,7 +4643,7 @@
  "Clear all": "அனைத்தும் அழி",
  "Style {s} · skill {n}%": "பாணி {s} · திறன் {n}%",
  "Armoured Shield": "கவச கேடயம்",
- "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map 6). Keys today: {n}.": "Murgle Mayhem திறந்துவிட்டது! Sable Swampmire (வரைபடம் 6) இல் 🐸 ஐத் தேடுங்கள். இன்றைய சாவிகள்: {n}.",
+ "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "Murgle Mayhem திறந்துவிட்டது! Sable Swampmire (வரைபடம் {m}) இல் 🐸 ஐத் தேடுங்கள். இன்றைய சாவிகள்: {n}.",
  "{n} keys today": "இன்று {n} சாவிகள்",
  "Touch and hold a card on the board to see where it will strike.": "பலகையில் உள்ள அட்டையை தொட்டுப் பிடித்தால் அது எங்கு தாக்கும் என்று தெரியும்.",
  "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "ஒரு நகலைச் சேர்க்க அட்டையைத் தொடுங்கள்; ஒன்றை நீக்க அதன் − மூலையைத் தொடுங்கள். மாற்றங்களை வைத்திருக்க 💾 டெக்கைச் சேமி அழுத்துங்கள்.",

@@ -4640,7 +4640,7 @@
  "Clear all": "Borrar todo",
  "Style {s} · skill {n}%": "Estilo {s} · habilidad {n}%",
  "Armoured Shield": "Escudo blindado",
- "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map 6). Keys today: {n}.": "¡Murgle Mayhem está abierto! Busca la 🐸 en Sable Swampmire (Mapa 6). Llaves de hoy: {n}.",
+ "Murgle Mayhem is open! Look for the 🐸 on Sable Swampmire (Map {m}). Keys today: {n}.": "¡Murgle Mayhem está abierto! Busca la 🐸 en Sable Swampmire (Mapa {m}). Llaves de hoy: {n}.",
  "{n} keys today": "{n} llaves hoy",
  "Touch and hold a card on the board to see where it will strike.": "Mantén pulsada una carta del tablero para ver dónde golpeará.",
  "Tap a card to add a copy; tap its − corner to take one out. Press 💾 Save deck to keep your changes.": "Toca una carta para añadir una copia; toca su esquina − para quitar una. Pulsa 💾 Guardar mazo para conservar tus cambios.",

@@ -45,9 +45,9 @@ ok(!bad3.length, '3. its road-curve targets sit a map\'s step under a main map\'
 // 2026-11-30 (MAPORDER1-B): Smugglers' Grotto (side map of Pebble Beach, Map 4) opens after Map 9 and counts as Map 9 (shieldMap 9), so your reference
 // deck is Map 9's too (the Pale Desert, which this checked, is main Map 20 now)
 { const sg = G.CONQUEST_MAPS.find(m=> m.id === 'mg'), f = sg.nodes.find(x=> x.kind === 'skirmish'); G.NODE_MAP_HINT.set(f, 'mg');
-  ok(G.mapNumberOf('mg') === 4 && G.fightMapNumber(f) === 9 && G.nodeMapNumber(f) === 9 && G.ruleShieldOf(f) === 9 && G.referenceDeckFor('mg', f).deckMap === 9, "1. Smugglers' Grotto (4-A): opens after Map 9 and counts as Map 9 for the enemy, the Shield and your deck"); }
+  ok(G.mapNumberOf('mg') === 3 && G.fightMapNumber(f) === 8 && G.nodeMapNumber(f) === 8 && G.ruleShieldOf(f) === 8 && G.referenceDeckFor('mg', f).deckMap === 8, "1. Smugglers' Grotto (3-A): opens after Map 8 and counts as Map 8 for the enemy, the Shield and your deck (2026-12-05, MAPORDER3: was 4-A, Map 9)"); }
 { const ob = G.CONQUEST_MAPS.find(m=> m.id === 'mo'), f = ob.nodes.find(x=> x.deck); G.NODE_MAP_HINT.set(f, 'mo');
-  ok(!ob.sub && G.fightMapNumber(f) === 12, '1. a come-back-later side map promoted to a main map counts as its own number (the Old Bramble: Map 12)'); }
+  ok(!ob.sub && G.fightMapNumber(f) === 11, '1. a come-back-later side map promoted to a main map counts as its own number (the Old Bramble: Map 11; 12 until MAPORDER3, 2026-12-05)'); }
 
 // ---- 4. the measure
 const rows = (()=>{ try{ return fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'skirmish-pass-bf-after.jsonl'), 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } })();
