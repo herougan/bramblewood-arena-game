@@ -31,6 +31,11 @@ Verbatim (13:37): "What I noticed in our biome selection: Looking at the art, I 
 - [ ] BIOME2: Maps 0-40 lineup of common, beautiful zones; 2-3 map-level caves; lighting plan (design + decisions, think together)
 - [ ] ADMINREQ1: admin "please add a card here with this ability" request on map cards; art flags and requests hide themselves once met (no database writes needed)
 - [ ] ART23 also: the owner's 3 art flags (tardigrade, plague-gnat-cloud, mudpuppy)
+Verbatim (19:19-19:20): "continue after release" / "you can also apply it." → answer "Both": MAPORDER1-6 applied, standing permission for Claude's own clears, folds and flags (CLAUDE.md)
+Verbatim (21:15): "add an ice submap"
+Verbatim (21:17): "your biome changes - im all for. Please give a suggestion list here. / OK propose to me how to condense the master hub by at least 5x. I mean, action items, card design, biome design are the core things i want to see. / then one page for art related and one for vfx related"
+- [ ] BIOME2 build: A texts and day/night, B maps 34-36 and side maps, C cards (35 moves, 30 placed, 22 new), D art (5 new, 9 retouches), plus an ice side map
+- [ ] HUB5X: condense the hub to Actions, Cards, Biomes, Art, VFX (proposal sent 12-05)
 
 ## 12-02 23:08 Owner: Prepare, top-down battlefields
 Verbatim: "New skill Prepare. Can be laid somewhere between Map 18-28. The battlefields, can you generate some samples of them from a topdown view, so it looks like im placing creatures directly onto the field? Highlight the from the top view". Asked what Prepare does; owner: "-N wait to a random ally 'waiting' card".

@@ -4,10 +4,10 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**ROAD55-1. Reference decks after MAPORDER3, and fights the levers can't fix** · Decide · Balance · asked 2026-12-05
-- Three rounds brought Maps 0-20 to 117 of 151 in band (96 on fresh seeds). Most of MAPORDER3's swing came from the rebuilt Map 3-16 reference decks (Bee Drone x4, your card, 132% of N at Level 10), not the map numbers. Maps 17-24 keep older, weaker decks, so Savanna Reaches reads 11 too hard. Still 20+ off: 19-7, 2-4, 18-3, 3-A-6 too easy; 3-A-4, 17-6 too hard; on Maps 21-40, 12 fights (22-8 0%, 33-1 30%, 31-2 97%).
-  - a) Rebuild the Map 17-24 reference decks the same way, then re-tune those maps.
-  - b) Re-fit Bee Drone to the budget, then rebuild the Map 3-24 decks.
+**ROAD56-1. Savanna, Taiga and Tundra fights too hard for the rebuilt reference decks** · Decide · Balance · asked 2026-12-05
+- The old Map 17-23 reference decks held cards a player can't own there (Otter Centurion x4, Kelpmask Sea Dragon, Dust Hyena) and 4 copies of Rares. Rebuilt the MAPORDER3 way, they are legal but weaker: Savanna Reaches fell from -11 to -42, Taiga and Tundra to -28 / -34. Two rounds of swaps and Shield cuts recovered part; 17-6, 17-7, 22-1, 22-3, 22-7, 22-8, 21-4 stay 30-60 too hard: their lists have no weaker cards and Shield is already 0.
+  - a) Put weaker cards from each map's theme into those fights' lists, then re-tune.
+  - b) Allow a lower bramble Health on these fights (BAL19-1 exception).
   - c) Accept for now.
 - **Default:** a
 
@@ -68,13 +68,6 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
   - c) No change; Lumber 2+ costs go to your redesign.
 - **Default:** c
 
-**MAPORDER1-6. Clear the 89 folded live map rows** · Apply · Maps · asked 2026-12-01
-- All live map edits (layout, fight links, picks) are now in the repo files; clearing them changes nothing a player sees, except Sunken Hollow 4-2 and 4-5: players would get the repo's re-tuned decks (11-02 to 11-19) instead of your 10-21 live decks. That part is a separate statement and can be skipped. Needs your "apply it".
-  - a) Apply it, with the re-tuned 4-2 / 4-5 decks
-  - b) Apply it, but keep your 10-21 decks for 4-2 / 4-5
-  - c) Not yet
-- **Default:** a
-
 **CPU2-1. Run the turn planner on the road CPU** · Decide · Engine · asked 2026-11-28
 - Road fights on Maps 0-20 use the Basic CPU, which skips the turn planner (your note #26 asks for it; A1, not built). Measured: with it, players win 2.9 ± 0.4 points less on Basic fights; road 107 → 84 of 131 in band, mostly Map 1 (1-2 drops 32). Map 1 would need a retune first.
   - a) Planner at Basic, noise kept; retune
@@ -116,6 +109,14 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**ROAD55-1. Reference decks after MAPORDER3, and fights the levers can't fix** · Decide · Balance · asked 2026-12-05 · decided 2026-12-05
+- Three rounds brought Maps 0-20 to 117 of 151 in band (96 on fresh seeds). Most of MAPORDER3's swing came from the rebuilt Map 3-16 reference decks (Bee Drone x4, your card, 132% of N at Level 10), not the map numbers. Maps 17-24 keep older, weaker decks, so Savanna Reaches reads 11 too hard. Still 20+ off: 19-7, 2-4, 18-3, 3-A-6 too easy; 3-A-4, 17-6 too hard; on Maps 21-40, 12 fights (22-8 0%, 33-1 30%, 31-2 97%).
+  - a) Rebuild the Map 17-24 reference decks the same way, then re-tune those maps.
+  - b) Re-fit Bee Drone to the budget, then rebuild the Map 3-24 decks.
+  - c) Accept for now.
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) rebuild the Map 17-24 reference decks the same way, then re-tune those maps (ROAD56). b) would change your Bee Drone, so it stays yours to raise.
 
 **ROAD54-1. Road fights the allowed levers can't fix** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
 - Two more rounds (Shield up to the rule, themed swaps, grown decks) moved 4-A-2 into band and 4-A-4 / 12-4 / 14-3 closer, but 16 of 151 Maps 0-20 fights stay 20+ off. Too hard: 10-1 30%, 11-7 23%, 14-6 29%, 4-A-4 33%, 17-6 42%, 14-1 47%. Too easy: 2-4 100%, 3-5 96%, 18-3 95%, 7-A-3 91%, 7-3 89%, 3-7 88%, 19-7 74%. On most, every legal swap moves the wrong way (the deck is already its list's weakest or strongest).
@@ -294,6 +295,14 @@ _Generated from `decisions.json` (2026-12-05). The hub has a searchable, filtera
   - c) Generate wide shots for desktop
 - **Default:** a
 - **Outcome:** Your answer 2026-12-01 to the Codex / Arena question: "All a (Recommended)" → a) Whole picture, plain sides on wide screens
+
+**MAPORDER1-6. Clear the 89 folded live map rows** · Apply · Maps · asked 2026-12-01 · decided 2026-12-05
+- All live map edits (layout, fight links, picks) are now in the repo files; clearing them changes nothing a player sees, except Sunken Hollow 4-2 and 4-5: players would get the repo's re-tuned decks (11-02 to 11-19) instead of your 10-21 live decks. That part is a separate statement and can be skipped. Needs your "apply it".
+  - a) Apply it, with the re-tuned 4-2 / 4-5 decks
+  - b) Apply it, but keep your 10-21 decks for 4-2 / 4-5
+  - c) Not yet
+- **Default:** a
+- **Outcome:** Your answer 2026-12-05: "Both" (apply it, plus a standing permission for clears, folds and flags). Applied 2026-12-05: 89 rows backed up to card_overrides_backup_20261201_maporder1a, 88 cleared (soft delete); __cfg:map-picks:m1 stays live (your 12-04 edit, after the fold).
 
 **RB3-1. Delivery is over-priced on its home maps** · Decide · Balance · asked 2026-12-01 · decided 2026-12-01
 - Delivery {Lumber} on Maps 5, 6 and 14 is worth 2.5 at N 1 and 3.0 at N 2 (priced 5.25 / 7.2). Map 5's Windfall makes it 0.5. Supersedes RES1-3's 3.9.
