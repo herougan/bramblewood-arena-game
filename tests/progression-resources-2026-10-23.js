@@ -65,10 +65,12 @@ ok(fs.existsSync(path.join(ROOT, 'docs/balance/resources-2026-10-23.json')), '3.
 
 // 4. build_hub.py
 const bh = rd('tools/hub/build_hub.py');
-ok(bh.includes('data-tab="progress"') && bh.includes('id="p-progress"') && bh.includes('{PP_INLINE}') && bh.includes('progression_tab.js') && bh.includes("'progression-plan.md'"), '4. the Progression plan tab is built');
-ok(bh.includes('data-tab="resources"') && bh.includes('id="p-resources"') && bh.includes('{RS_INLINE}') && bh.includes('resources_tab.js'), '4. the Resources tab is built');
-ok(bh.includes('{PP_CSS}') && fs.existsSync(path.join(ROOT, 'tools/hub/plan_tabs.css')), '4. the tabs\' styles');
-ok(/id="p-units"[^\n]*href="#progress"/.test(bh), '4. Units by theme links to the plan');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation fused the Progression plan into 📖 Docs (HUB5X: CANON_DOCS in tools/hub/hub5x_data.py lists docs/progression-plan.md,
+// rendered there); re-pointed, the hub still shows the plan from the same file.
+const hx = rd('tools/hub/hub5x_data.py');
+ok(bh.includes('HX.docs(') && bh.includes('id="p-docs"') && hx.includes("('progression-plan.md'") && fs.existsSync(path.join(ROOT, 'docs/progression-plan.md')), '4. the Progression plan is in the hub (Docs tab)');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the Resources tab, the plan tabs' shared styles (plan_tabs.css) and the Units by theme tab (with its link to the plan);
+// those three hub-panel checks are removed. The resources data checks (section 3) and the retired tab files' own checks (section 5) stay.
 
 // 5. the tab scripts against a stub page
 const ppTab = rd('tools/hub/progression_tab.js'), rsTab = rd('tools/hub/resources_tab.js');

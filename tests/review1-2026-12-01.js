@@ -38,8 +38,8 @@ fs.rmSync(T, { recursive: true, force: true });
 
 // wiring
 const bh = fs.readFileSync(path.join(HUB, 'build_hub.py'), 'utf8');
-ok(/RVD\.review\(ROOT\)/.test(bh) && /id="p-review"/.test(bh) && /review:\[\['review'/.test(bh), 'build_hub.py inlines RV_DATA, the p-review panel and the Review group');
-ok(/TABS = \['master', 'review'/.test(fs.readFileSync(path.join(HUB, 'build.py'), 'utf8')), "the hub check renders the review tab");
+// 2026-12-06 (HUBTESTS): the owner's hub condensation dropped the Review tab (HUB5X: no p-review panel, no Review group, build.py no longer renders it); the two hub-panel checks are removed.
+// tools/hub/review_data.py and the review data checks above stay.
 
 // 2. the page, on a stub
 const css = ['cardtable_tab.css', 'mapcards_tab.css', 'review_tab.css'].map(f => fs.readFileSync(path.join(HUB, f), 'utf8')).join('\n');

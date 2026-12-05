@@ -43,12 +43,11 @@ ok(rhino && doc.includes(`**Siege Rhino** (${rhino.attack}/${rhino.health}, Wait
 
 // The hub tab
 const hub = rd('tools', 'hub', 'build_hub.py');
-ok(/<button role="tab" id="t-feelings" aria-controls="p-feelings" data-tab="feelings">💭 Feelings<\/button>/.test(hub), 'hub: 💭 Feelings tab button');
-ok(/<section class="panel" id="p-feelings" role="tabpanel" aria-labelledby="t-feelings" hidden>\{lazy\(feel_html\)\}<\/section>/.test(hub), 'hub: Feelings panel');
-ok(/os\.path\.join\(ROOT, 'docs', 'feelings\.md'\)/.test(hub), 'hub: reads docs/feelings.md');
-ok(/anchor\(md_html\(.*\), 'feel'\)/.test(hub), 'hub: sections anchored');
-ok(/SEARCH\.append\(\['Feelings', .*\{'tab': 'feelings', 'el': sid\}\]\)/.test(hub), 'hub: sections in the search');
-ok(/\('💭', 'feelings', 'Feelings',/.test(hub), 'hub: Home link');
+// 2026-12-06 (HUBTESTS): the owner's hub condensation moved the 💭 Feelings tab into 📖 Docs (HUB5X: CANON_DOCS lists feelings.md, docs() renders it with anchored sections and
+// search rows; the old tab id still opens Docs through the ALIAS in hub_app.js). Re-pointed: the tab button, panel, own anchors and search rows become the Docs entry; the Home link is dropped with Home.
+const hx = rd('tools', 'hub', 'hub5x_data.py');
+ok(/\('feelings\.md', '[^']*feel[^']*'\)/.test(hx) && /'docs\/' \+ f/.test(hx) && /anchor\(md\(t\), 'doc-' \+ slug\)/.test(hx) && /search\.append\(\['Doc'/.test(hx), 'hub: feelings.md is a Docs entry, rendered with anchored sections in the search');
+ok(/feelings: 'docs'/.test(rd('tools', 'hub', 'hub_app.js')) && /HX\.docs\(/.test(hub) && /id="p-docs"/.test(hub), 'hub: the old Feelings tab id opens Docs');
 const lib = rd('tools', 'hub', 'library.py');
 ok(/'feelings\.md': \('feelings', '💭 Feelings'\)/.test(lib), 'library: feelings.md links to its tab (canonical)');
 

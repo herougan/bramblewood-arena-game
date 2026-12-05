@@ -17,7 +17,9 @@ for(const [id, m] of Object.entries(R.maps)){
   ok((m.chosen || []).every(e=> e.id && ['owner', 'claude', 'kept'].includes(e.by)) && (m.cut || []).every(e=> e.id && ['owner', 'claude'].includes(e.by)) && (m.maybe || []).every(e=> e.id), `1. map ${id}: entries carry id and by`);
 }
 ok(/__MAP_REVIEW__/.test(asm) && /canonical\/map-review\.json/.test(asm) && /const MAP_REVIEW = __MAP_REVIEW__;/.test(app), '1. the build inlines the review (assemble_arena.py, const MAP_REVIEW)');
-ok(!fs.existsSync(path.join(ROOT, 'index.html')) || /const MAP_REVIEW = \{"built":/.test(rd('index.html')), '1. index.html carries the inlined review (built)');
+// 2026-12-06 (HUBTESTS): since PERF1205d the built page's app block is the external script named by index.html (bwAppBlock, assets/js/app.<hash>.js), not inline text; read the built page and that script.
+const _built = (()=>{ if(!fs.existsSync(path.join(ROOT, 'index.html'))) return null; const h = rd('index.html'), m = h.match(/id="bwAppBlock" src="([^"]+)"/); return h + (m ? rd(m[1]) : ''); })();
+ok(_built === null || /const MAP_REVIEW = \{"built":/.test(_built), '1. index.html carries the inlined review (built)');
 // the lookup, run on the real source
 { const i = app.indexOf('function rv1ReviewOf('), body = app.slice(i, app.indexOf('\nfunction ', i + 10));
   const f = new Function('MAP_REVIEW', body + '\nreturn rv1ReviewOf;');
