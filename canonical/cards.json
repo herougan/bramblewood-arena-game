@@ -173,7 +173,7 @@
   },
   {
     "id": "dolphin-knight",
-    "name": "Bottlenose Dolphin",
+    "name": "Helmeted Dolphin",
     "icon": "\ud83d\udc2c",
     "cost": 0,
     "wait": 1,
@@ -5169,7 +5169,7 @@
   },
   {
     "id": "cataphract-destrier",
-    "name": "Arabian Horse",
+    "name": "Barded Horse",
     "icon": "\ud83d\udc34",
     "cost": 4,
     "wait": 4,
@@ -6217,7 +6217,7 @@
   },
   {
     "id": "eagle-sharpshooter",
-    "name": "Bald Eagle",
+    "name": "Quivered Eagle",
     "icon": "\ud83e\udd85",
     "cost": 2,
     "wait": 1,
@@ -25872,7 +25872,7 @@
   },
   {
     "id": "siege-rhino",
-    "name": "White Rhinoceros",
+    "name": "Armoured Rhino",
     "icon": "\ud83e\udd8f",
     "cost": 1,
     "wait": 3,
@@ -37058,7 +37058,7 @@
     "id": "howdah-archers",
     "cost": 1,
     "icon": "\ud83d\udc12",
-    "name": "Hanuman Langur",
+    "name": "Howdah Langurs",
     "tags": [],
     "test": false,
     "uuid": "710c5836-18c7-51c3-bfce-7c8e25586c93",
@@ -37486,7 +37486,7 @@
     "id": "tax-collector-teal",
     "cost": 0,
     "icon": "\ud83e\udd86",
-    "name": "Eurasian Teal",
+    "name": "Coin Teal",
     "tags": [],
     "test": false,
     "uuid": "3ceff59a-f451-5c86-9998-4e416876d34a",
@@ -37613,7 +37613,7 @@
     "id": "gilded-swan-knight",
     "cost": 1,
     "icon": "\ud83e\udda2",
-    "name": "Mute Swan",
+    "name": "Gilded Swan",
     "tags": [],
     "test": false,
     "uuid": "ac34bd59-3e0a-553a-8b0d-4391a7525d92",
@@ -56075,7 +56075,7 @@
   },
   {
     "id": "royal-flush-sea-slug",
-    "name": "Spanish Dancer",
+    "name": "Royal Flush Sea Slug",
     "icon": "\ud83d\udc0c",
     "cost": 0,
     "wait": 1,
@@ -56113,7 +56113,7 @@
         "evasive": true
       }
     },
-    "creatorNote": "2026-12-05 (SKDIST3): new card (owner 12-05 01:43 \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; Akera bullata, the bubble-shell sea slug that swims by flapping its lobes. Draw on arrival (the royal flush), Evasive learnt early (it flaps away), Tide. 2026-12-03 (LVLFILL1, owner 15:18: \"Ill define lvl 1 and 10 when designing, you fill the gaps\"): Levels 2-9 filled from its Level 1 (2/5) and Level 10 (3/7) forms: L1 2/5 74%, L2 2/5 81%, L3 2/5 79%, L4 2/6 82%, L5 2/6 79%, L6 3/6 92%, L7 3/6 89%, L8 3/7 91%, L9 3/7 89%, L10 3/7 86%. 2026-12-06 (BIOME2-C): placed on Coral Current (14): a Rare is under the floor on Map 3 2026-12-06 (NAME1): first sighting of sea slug; was Royal Flush Sea Slug.",
+    "creatorNote": "2026-12-05 (SKDIST3): new card (owner 12-05 01:43 \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; Akera bullata, the bubble-shell sea slug that swims by flapping its lobes. Draw on arrival (the royal flush), Evasive learnt early (it flaps away), Tide. 2026-12-03 (LVLFILL1, owner 15:18: \"Ill define lvl 1 and 10 when designing, you fill the gaps\"): Levels 2-9 filled from its Level 1 (2/5) and Level 10 (3/7) forms: L1 2/5 74%, L2 2/5 81%, L3 2/5 79%, L4 2/6 82%, L5 2/6 79%, L6 3/6 92%, L7 3/6 89%, L8 3/7 91%, L9 3/7 89%, L10 3/7 86%. 2026-12-06 (BIOME2-C): placed on Coral Current (14): a Rare is under the floor on Map 3",
     "levelBonus": {
       "4": {
         "health": 1

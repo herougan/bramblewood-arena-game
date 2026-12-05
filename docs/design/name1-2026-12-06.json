@@ -106,7 +106,7 @@
    "creature": "eagle",
    "id": "eagle-sharpshooter",
    "old": "Eagle Sharpshooter",
-   "new": "Bald Eagle",
+   "new": "Quivered Eagle",
    "status": "renamed"
   },
   {
@@ -1236,7 +1236,7 @@
    "creature": "dolphin",
    "id": "dolphin-knight",
    "old": "Dolphin Outrider",
-   "new": "Bottlenose Dolphin",
+   "new": "Helmeted Dolphin",
    "status": "renamed"
   },
   {
@@ -1335,8 +1335,9 @@
    "creature": "sea slug",
    "id": "royal-flush-sea-slug",
    "old": "Royal Flush Sea Slug",
-   "new": "Spanish Dancer",
-   "status": "renamed"
+   "new": "Royal Flush Sea Slug",
+   "status": "kept-owner",
+   "why": "owner named it 2026-12-05 01:43 (\"Royal flush sea slug\")"
   },
   {
    "map": 15,
@@ -1425,7 +1426,7 @@
    "creature": "horse",
    "id": "cataphract-destrier",
    "old": "Gilded Roadwarden",
-   "new": "Arabian Horse",
+   "new": "Barded Horse",
    "status": "renamed"
   },
   {
@@ -1506,7 +1507,7 @@
    "creature": "langur",
    "id": "howdah-archers",
    "old": "Howdah Archers",
-   "new": "Hanuman Langur",
+   "new": "Howdah Langurs",
    "status": "renamed"
   },
   {
@@ -1533,7 +1534,7 @@
    "creature": "rhino",
    "id": "siege-rhino",
    "old": "Siege Rhino",
-   "new": "White Rhinoceros",
+   "new": "Armoured Rhino",
    "status": "renamed"
   },
   {
@@ -2561,7 +2562,7 @@
    "creature": "swan",
    "id": "gilded-swan-knight",
    "old": "Gilded Swan Knight",
-   "new": "Mute Swan",
+   "new": "Gilded Swan",
    "status": "renamed"
   },
   {
@@ -2579,7 +2580,7 @@
    "creature": "teal",
    "id": "tax-collector-teal",
    "old": "Tax-Collector Teal",
-   "new": "Eurasian Teal",
+   "new": "Coin Teal",
    "status": "renamed"
   }
  ],

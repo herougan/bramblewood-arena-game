@@ -6,7 +6,6 @@ Andean Condor|Condor des Andes|Andenkondor|Cóndor andino|Condor delle Ande|Cond
 Badger|Blaireau|Dachs|Tejón|Tasso|Texugo|Badger|பேட்ஜர்|Luak|獾|獾|アナグマ|오소리
 Scorpion|Scorpion|Skorpion|Escorpión|Scorpione|Escorpião|Alakdan|தேள்|Kalajengking|蝎子|蠍子|サソリ|전갈
 Packrat|Rat à queue touffue|Buschratte|Rata cambalachera|Ratto di bosco|Rato-de-cauda-peluda|Packrat|பேக்ராட்|Tikus Penimbun|林鼠|林鼠|ウッドラット|우드랫
-Bald Eagle|Pygargue à tête blanche|Weißkopfseeadler|Águila calva|Aquila di mare testabianca|Águia-careca|Bald Eagle|வழுக்கைக் கழுகு|Elang Botak|白头海雕|白頭海鵰|ハクトウワシ|흰머리수리
 Herring Gull|Goéland argenté|Silbermöwe|Gaviota argéntea|Gabbiano reale nordico|Gaivota-prateada|Seagull|ஹெர்ரிங் கடற்பறவை|Camar Herring|银鸥|銀鷗|セグロカモメ|재갈매기
 River Otter|Loutre de rivière|Flussotter|Nutria de río|Lontra di fiume|Lontra-de-rio|River Otter|ஆற்று நீர்நாய்|Berang-berang Sungai|河獭|河獺|カワウソ|강수달
 Bighorn Sheep|Mouflon des Rocheuses|Dickhornschaf|Borrego cimarrón|Montone delle Montagne Rocciose|Carneiro-selvagem-americano|Bighorn Sheep|பெரும்கொம்பு ஆடு|Domba Bighorn|大角羊|大角羊|オオツノヒツジ|큰뿔양
@@ -83,19 +82,16 @@ Manatee|Lamantin|Rundschwanzseekuh|Manatí|Lamantino|Peixe-boi|Manatee|கடல
 Leafy Sea Dragon|Dragon de mer feuillu|Fetzenfisch|Dragón marino frondoso|Drago marino foglioso|Dragão-marinho-folhado|Leafy Sea Dragon|இலை கடல் டிராகன்|Naga Laut Berdaun|叶海龙|葉海龍|リーフィーシードラゴン|리피시드래곤
 Mudskipper|Périophthalme|Schlammspringer|Saltarín del fango|Perioftalmo|Peixe-lama|Mudskipper|சேற்றுத் தாவி|Ikan Tembakul|弹涂鱼|彈塗魚|ムツゴロウ|말뚝망둥어
 Kingfisher|Martin-pêcheur|Eisvogel|Martín pescador|Martin pescatore|Guarda-rios|Kingfisher|மீன்கொத்தி|Raja Udang|翠鸟|翠鳥|カワセミ|물총새
-Bottlenose Dolphin|Grand dauphin|Großer Tümmler|Delfín mular|Tursiope|Golfinho-roaz|Bottlenose Dolphin|பாட்டில்நோஸ் டால்பின்|Lumba-lumba Hidung Botol|宽吻海豚|寬吻海豚|バンドウイルカ|큰돌고래
 Pika|Pika|Pfeifhase|Pika|Pica|Pika|Pika|பைக்கா|Pika|鼠兔|鼠兔|ナキウサギ|우는토끼
 Moray Eel|Murène|Muräne|Morena|Murena|Moreia|Moray Eel|மோரே விலாங்கு|Belut Moray|海鳝|海鱔|ウツボ|곰치
 European Lobster|Homard européen|Europäischer Hummer|Bogavante europeo|Astice europeo|Lavagante-europeu|Lobster|ஐரோப்பிய இரால்|Lobster Eropa|欧洲龙虾|歐洲龍蝦|ヨーロッパロブスター|유럽바닷가재
 Krill|Krill|Krill|Krill|Krill|Krill|Krill|கிரில்|Krill|磷虾|磷蝦|オキアミ|크릴
 Coral|Corail|Koralle|Coral|Corallo|Coral|Korales|பவளம்|Karang|珊瑚|珊瑚|サンゴ|산호
 Clownfish|Poisson-clown|Clownfisch|Pez payaso|Pesce pagliaccio|Peixe-palhaço|Clownfish|கோமாளி மீன்|Ikan Badut|小丑鱼|小丑魚|クマノミ|흰동가리
-Spanish Dancer|Danseuse espagnole|Spanische Tänzerin|Bailarina española|Ballerina spagnola|Bailarina-espanhola|Spanish Dancer|ஸ்பானிஷ் நடனக்காரி|Penari Spanyol|西班牙舞者海蛞蝓|西班牙舞者海蛞蝓|スパニッシュダンサー|스패니시댄서
 Common Cuttlefish|Seiche commune|Gemeine Sepia|Sepia común|Seppia comune|Choco-comum|Common Cuttlefish|பொது கட்டில்மீன்|Sotong Biasa|乌贼|烏賊|コウイカ|참갑오징어
 Humpback Whale|Baleine à bosse|Buckelwal|Ballena jorobada|Megattera|Baleia-jubarte|Humpback Whale|கூன் முதுகு திமிங்கிலம்|Paus Bungkuk|座头鲸|座頭鯨|ザトウクジラ|혹등고래
 Reef Manta Ray|Raie manta de récif|Riff-Mantarochen|Manta de arrecife|Manta di scogliera|Raia-manta-de-recife|Reef Manta Ray|பவளப்பாறை மந்தா|Pari Manta Karang|珊瑚礁蝠鲼|珊瑚礁蝠鱝|オニイトマキエイ|산호초만타가오리
 Common Swift|Martinet noir|Mauersegler|Vencejo común|Rondone comune|Andorinhão-preto|Common Swift|பொது ஸ்விஃப்ட்|Walet Biasa|普通楼燕|普通雨燕|アマツバメ|칼새
-Arabian Horse|Cheval arabe|Araber|Caballo árabe|Cavallo arabo|Cavalo-árabe|Kabayong Arabo|அரேபிய குதிரை|Kuda Arab|阿拉伯马|阿拉伯馬|アラブ馬|아라비아말
 Pronghorn|Antilocapre|Gabelbock|Berrendo|Antilocapra|Antilocapra|Pronghorn|ப்ராங்ஹார்ன்|Pronghorn|叉角羚|叉角羚|プロングホーン|가지뿔영양
 European Adder|Vipère péliade|Kreuzotter|Víbora común|Vipera comune|Víbora-comum|European Adder|ஐரோப்பிய அடர்|Ular Beludak Eropa|欧洲蝰|歐洲蝰|ヨーロッパクサリヘビ|유럽살무사
 Mallard|Canard colvert|Stockente|Ánade azulón|Germano reale|Pato-real|Mallard|மல்லார்டு வாத்து|Itik Mallard|绿头鸭|綠頭鴨|マガモ|청둥오리
@@ -103,9 +99,7 @@ Giraffe|Girafe|Giraffe|Jirafa|Giraffa|Girafa|Giraffe|ஒட்டகச்சி
 Spotted Hyena|Hyène tachetée|Tüpfelhyäne|Hiena manchada|Iena maculata|Hiena-malhada|Spotted Hyena|புள்ளி கழுதைப்புலி|Hyena Tutul|斑鬣狗|斑鬣狗|ブチハイエナ|점박이하이에나
 African Elephant|Éléphant d'Afrique|Afrikanischer Elefant|Elefante africano|Elefante africano|Elefante-africano|Elepante ng Aprika|ஆப்பிரிக்க யானை|Gajah Afrika|非洲象|非洲象|アフリカゾウ|아프리카코끼리
 Vervet Monkey|Singe vervet|Grüne Meerkatze|Mono vervet|Cercopiteco verde|Macaco-vervet|Vervet Monkey|வெர்வெட் குரங்கு|Monyet Vervet|黑长尾猴|黑長尾猴|ベルベットモンキー|버빗원숭이
-Hanuman Langur|Langur hanuman|Hanuman-Langur|Langur hanuman|Lango hanuman|Langur-hanuman|Hanuman Langur|அனுமன் கருங்குரங்கு|Lutung Hanuman|哈努曼叶猴|哈努曼葉猴|ハヌマンラングール|하누만랑구르
 Cheetah|Guépard|Gepard|Guepardo|Ghepardo|Chita|Cheetah|சிவிங்கிப்புலி|Citah|猎豹|獵豹|チーター|치타
-White Rhinoceros|Rhinocéros blanc|Breitmaulnashorn|Rinoceronte blanco|Rinoceronte bianco|Rinoceronte-branco|Puting Rinoseros|வெள்ளை காண்டாமிருகம்|Badak Putih|白犀|白犀|シロサイ|흰코뿔소
 Dhole|Dhole|Rothund|Dhole|Cuon|Cão-selvagem-asiático|Dhole|ஆசிய காட்டு நாய்|Ajag|豺|豺|ドール|승냥이
 Mountain Gorilla|Gorille de montagne|Berggorilla|Gorila de montaña|Gorilla di montagna|Gorila-da-montanha|Mountain Gorilla|மலை கொரில்லா|Gorila Gunung|山地大猩猩|山地大猩猩|マウンテンゴリラ|마운틴고릴라
 Kinkajou|Kinkajou|Wickelbär|Kinkajú|Kinkaju|Jupará|Kinkajou|கிங்கஜூ|Kinkaju|蜜熊|蜜熊|キンカジュー|킨카주
@@ -175,11 +169,16 @@ Glass Frog|Grenouille de verre|Glasfrosch|Rana de cristal|Rana di vetro|Rã-de-v
 Hermann's Tortoise|Tortue d'Hermann|Griechische Landschildkröte|Tortuga de Hermann|Testuggine di Hermann|Tartaruga-de-hermann|Hermann's Tortoise|ஹெர்மனின் ஆமை|Kura-kura Hermann|赫尔曼陆龟|赫曼陸龜|ヘルマンリクガメ|헤르만리쿠가메
 Meerkat|Suricate|Erdmännchen|Suricata|Suricato|Suricata|Meerkat|மீர்கேட்|Meerkat|狐獴|狐獴|ミーアキャット|미어캣
 Tsetse Fly|Mouche tsé-tsé|Tsetsefliege|Mosca tsetsé|Mosca tse-tse|Mosca-tsé-tsé|Tsetse Fly|ட்செட்சே ஈ|Lalat Tsetse|采采蝇|采采蠅|ツェツェバエ|체체파리
-Mute Swan|Cygne tuberculé|Höckerschwan|Cisne vulgar|Cigno reale|Cisne-vulgar|Mute Swan|ஊமை அன்னம்|Angsa Bisu|疣鼻天鹅|疣鼻天鵝|コブハクチョウ|혹고니
 Grey Heron|Héron cendré|Graureiher|Garza real|Airone cenerino|Garça-real|Grey Heron|சாம்பல் கொக்கு|Bangau Abu-abu|苍鹭|蒼鷺|アオサギ|왜가리
-Eurasian Teal|Sarcelle d'hiver|Krickente|Cerceta común|Alzavola|Marreca-comum|Eurasian Teal|யூரேசிய டீல்|Itik Teal Eurasia|绿翅鸭|綠翅鴨|コガモ|쇠오리
 Medicinal Leech|Sangsue médicinale|Medizinischer Blutegel|Sanguijuela medicinal|Sanguisuga medicinale|Sanguessuga-medicinal|Medicinal Leech|மருத்துவ அட்டை|Lintah Medis|药用水蛭|藥用水蛭|チスイビル|의료용거머리
 Brown Rat|Rat surmulot|Wanderratte|Rata parda|Ratto bruno|Ratazana|Daga|பழுப்பு எலி|Tikus Coklat|褐家鼠|褐鼠|ドブネズミ|시궁쥐
 Rinkhals|Rinkhals|Ringhalskobra|Rinkhals|Rinkhals|Rinkhals|Rinkhals|ரிங்கால்ஸ்|Rinkhals|环颈眼镜蛇|環頸眼鏡蛇|リンカルス|링칼스
 Wavechaser Sanderling|Bécasseau chasse-vagues|Wellenjäger-Sanderling|Correlimos cazaolas|Piovanello cacciaonde|Pilrito caça-ondas|Sanderling na Humahabol sa Alon|அலை துரத்தி சாண்டர்லிங்|Sanderling Pengejar Ombak|逐浪三趾滨鹬|逐浪三趾濱鷸|波追いミユビシギ|파도 쫓는 세가락도요
 Highland Snow Leopard|Panthère des neiges des hautes terres|Hochland-Schneeleopard|Leopardo de las nieves de las tierras altas|Leopardo delle nevi degli altopiani|Leopardo-das-neves das terras altas|Snow Leopard sa Kabundukan|மலைநாட்டு பனிச் சிறுத்தை|Macan Tutul Salju Dataran Tinggi|高地雪豹|高地雪豹|高地のユキヒョウ|고지대 눈표범
+Quivered Eagle|Aigle au carquois|Köcher-Adler|Águila con carcaj|Aquila con la faretra|Águia com aljava|Agila na may Talanga|அம்புக்கூட்டு கழுகு|Elang Berkantong Panah|背箭囊的鹰|背箭袋的鷹|矢筒を背負ったワシ|화살통 독수리
+Helmeted Dolphin|Dauphin casqué|Helm-Delfin|Delfín con casco|Delfino con elmo|Golfinho de elmo|Dolpin na may Helmet|தலைக்கவச டால்பின்|Lumba-lumba Berhelm|戴头盔的海豚|戴頭盔的海豚|兜をかぶったイルカ|투구 쓴 돌고래
+Coin Teal|Sarcelle à la pièce|Münz-Krickente|Cerceta de la moneda|Alzavola della moneta|Marreca da moeda|Teal na may Barya|நாணய டீல்|Itik Teal Koin|叼金币的绿翅鸭|叼金幣的綠翅鴨|コインをくわえたコガモ|동전 쇠오리
+Gilded Swan|Cygne doré|Vergoldeter Schwan|Cisne dorado|Cigno dorato|Cisne dourado|Gintong Sisne|பொன்முலாம் அன்னம்|Angsa Emas|镀金天鹅|鍍金天鵝|金色のハクチョウ|황금 백조
+Barded Horse|Cheval caparaçonné|Gepanzertes Pferd|Caballo con barda|Cavallo bardato|Cavalo com barda|Kabayong may Baluti|கவச குதிரை|Kuda Berzirah|披甲战马|披甲戰馬|馬鎧の馬|마갑 입은 말
+Howdah Langurs|Langurs au howdah|Howdah-Languren|Langures con howdah|Langur con howdah|Langures com howdah|Mga Langur sa Howdah|ஹவுடா லங்கூர்கள்|Lutung Howdah|象轿叶猴|象轎葉猴|ハウダの上のラングール|하우다 랑구르
+Armoured Rhino|Rhinocéros cuirassé|Gepanzertes Nashorn|Rinoceronte acorazado|Rinoceronte corazzato|Rinoceronte blindado|Nakabalot na Rinoseros|கவச காண்டாமிருகம்|Badak Berlapis Baja|披甲犀牛|披甲犀牛|鎧をまとったサイ|갑옷 입은 코뿔소

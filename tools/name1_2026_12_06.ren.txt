@@ -6,7 +6,7 @@ ash-cloud-condor|Andean Condor
 badger-berserker|Badger
 caustic-scorpion|Scorpion
 dynamite-packrat|Packrat
-eagle-sharpshooter|Bald Eagle
+eagle-sharpshooter|Quivered Eagle
 gull-thief|Herring Gull
 otter-paddler|River Otter
 rockslide-ram|Bighorn Sheep
@@ -83,19 +83,18 @@ mangrove-manatee|Manatee
 leafy-sea-dragon|Leafy Sea Dragon
 mangrove-mudskipper|Mudskipper
 mangrove-kingfisher|Kingfisher
-dolphin-knight|Bottlenose Dolphin
+dolphin-knight|Helmeted Dolphin
 pika-hoarder|Pika
 moray-ambusher|Moray Eel
 grotto-lobster|European Lobster
 krill-swarm|Krill
 coral-polyp-colony|Coral
 clownfish-scout|Clownfish
-royal-flush-sea-slug|Spanish Dancer
 cuttlefish-illusionist|Common Cuttlefish
 humpback-elder|Humpback Whale
 reef-manta-glider|Reef Manta Ray
 gale-swift|Common Swift
-cataphract-destrier|Arabian Horse
+cataphract-destrier|Barded Horse
 pronghorn-racer|Pronghorn
 grass-viper|European Adder
 mallard-marauder|Mallard
@@ -103,9 +102,9 @@ acacia-giraffe|Giraffe
 dust-hyena|Spotted Hyena
 marula-elephant|African Elephant
 marula-monkey|Vervet Monkey
-howdah-archers|Hanuman Langur
+howdah-archers|Howdah Langurs
 savanna-cheetah|Cheetah
-siege-rhino|White Rhinoceros
+siege-rhino|Armoured Rhino
 dhole-runner|Dhole
 silverback-brawler|Mountain Gorilla
 kinkajou-lurker|Kinkajou
@@ -175,9 +174,9 @@ glass-frog|Glass Frog
 testudo-tortoise|Hermann's Tortoise
 meerkat-burrower|Meerkat
 tsetse-drainer|Tsetse Fly
-gilded-swan-knight|Mute Swan
+gilded-swan-knight|Gilded Swan
 battlement-heron|Grey Heron
-tax-collector-teal|Eurasian Teal
+tax-collector-teal|Coin Teal
 bog-leech|Medicinal Leech
 rinkhals-spitter|Rinkhals
 hollow-belly-rat|Brown Rat

@@ -53,7 +53,7 @@ def sub(path, pairs):
         assert a in t, (path, a); t = t.replace(a, b)
     open(path, 'w', encoding='utf8').write(t)
 sub('bramblewood-texts.js', [QUOTE]); sub('canonical/cosmetics.json', list(SKIN.items())); sub('arena_app.js', [("def:{name:'Cinder Gecko'", "def:{name:'Tokay Gecko'")])
-sub('docs/lore-bible.md', [('(Badger Berserker)', '(Badger)'), ('Bee Warden, Dolphin Outrider (its flavour', 'Bee Warden (now the Western Honey Bee), Dolphin Outrider (now the Bottlenose Dolphin; its flavour'),
-  ('the Gilded Swan Knight (Map 24', 'the Gilded Swan Knight (now the Mute Swan, NAME1 2026-12-06; Map 24'), ('Hollow-belly Rat (Devour)', 'Brown Rat (Devour; was Hollow-belly Rat)')])
+sub('docs/lore-bible.md', [('(Badger Berserker)', '(Badger)'), ('Bee Warden, Dolphin Outrider (its flavour', 'Bee Warden (now the Western Honey Bee), Dolphin Outrider (now the Helmeted Dolphin; its flavour'),
+  ('the Gilded Swan Knight (Map 24', 'the Gilded Swan Knight (now the Gilded Swan, NAME1 2026-12-06; Map 24'), ('Hollow-belly Rat (Devour)', 'Brown Rat (Devour; was Hollow-belly Rat)')])
 json.dump(rows, open('/tmp/name1_rows.json', 'w'), indent=1, ensure_ascii=False)
 print(len(rows), 'renamed;', 'missing translations:', sorted({r['new'] for r in rows} - set(TR)))
