@@ -1,72 +1,28 @@
 #!/usr/bin/env python3
 """One command that builds and checks the Master Hub (2026-11-07, package HUB3; owner: the hub should be maintainable by any agent).
 
-    python3 tools/hub/build.py                 build .hub/, splice the guide docs, check it
-    python3 tools/hub/build.py --check-only    only check the existing .hub/index.html
-    python3 tools/hub/build.py --refresh-guide <published index.html>
-                                               after a build: save the guide docs this build lacks (project-only docs, see below)
-                                               from a published copy into tools/hub/guide-snapshot.html
-    python3 tools/hub/build.py --no-shots      skip the Playwright check (size and file count are still checked)
+    python3 tools/hub/build.py                 build .hub/ and check it
+    python3 tools/hub/build.py --check-only    only check the existing .hub/
+    python3 tools/hub/build.py --no-shots      skip the browser check (size and file count are still checked)
 
 Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effects.html, 2026-11-11);
 (1) tools/hub/build_hub.py writes .hub/ (HUB_URL defaults to the published hub so links to the hub become tab links);
-(2) the guide splice: Claude's guide tab shows docs that live only in the claude.ai Project ("claude/<doc>.md"). When this checkout has no
-    .guide-src/ for them, their rendered pages come from tools/hub/guide-snapshot.html (committed, refreshed with --refresh-guide);
-(3) the check: index.html under 15.0 MB (served over http, because the page fetches lazy/ and search-index.json), file count under the artifact cap, every tab renders text and throws no page error.
+(2) the check. 2026-12-06 (package HUB5X, six tabs): index.html under 1.5 MB (was 15 MB; the owner asked for a small hub), the file count under
+    the artifact cap, the whole .hub reported by size; in Chromium at 1366 px and 390 px: every view of the six tabs renders text, the three framed
+    pages (Effects Lab, VFX Playground, Visual Library) load with text, a card's detail opens with its level table, the search finds results, the six
+    tab buttons sit on one row at 390 px, and no page error. Claude's guide (and its snapshot splice) left the hub with HUB5X.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
 import functools, glob, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, '.hub'); INDEX = os.path.join(OUT, 'index.html')
-SNAP = os.path.join(ROOT, 'tools', 'hub', 'guide-snapshot.html')
 HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
-# 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB once it has added its syntax-highlight runtime (~0.6 MB), so the real ceiling is about 15.4 MB.
-# The check fails above 15.0 MB (decimal, 15,000,000 bytes), a margin for the runtime and for growth.
-LIMIT = 15_000_000; MAX_FILES = 495
-TABS = ['master', 'review', 'actions', 'cards', 'balance', 'ctable', 'mapcards', 'decisions', 'guide', 'changelog', 'doclib', 'battlefields']
-GUIDE_HEAD = '<h2>The docs</h2><p class="note">Snapshots of the project docs at build time. The project copy is the source of truth. Pick one in the table above.</p>'
-SUB = '<div class="subpane" data-group="guide" id="doc-'
-
-def split_chunks(s, start):
-    """The guide's subpanes in s from `start`: {id: (begin, end)}; the last one ends where its div closes."""
-    body = s[start:]; st = [m.start() for m in re.finditer(re.escape(SUB), body)]; out = {}
-    for i, k in enumerate(st):
-        cid = re.match(re.escape(SUB) + r'([^"]+)"', body[k:]).group(1)
-        if i + 1 < len(st): e = start + st[i + 1]
-        else:
-            depth = 0; e = None
-            for m in re.finditer(r'<div\b|</div>', body[k:]):
-                depth += 1 if m.group(0) != '</div>' else -1
-                if depth == 0: e = start + k + m.end(); break
-        out['doc-' + cid] = (start + k, e)
-    return out
-
-def guide_region(s):
-    return s.index(GUIDE_HEAD) + len(GUIDE_HEAD)
-
-def guide_file(out_dir):
-    """2026-11-07 (HUB4): the file that holds Claude's guide: index.html (older builds) or the lazy/ file the build moved it to."""
-    for f in [os.path.join(out_dir, 'index.html')] + sorted(glob.glob(os.path.join(out_dir, 'lazy', '*.html'))):
-        if GUIDE_HEAD in open(f, encoding='utf-8').read(): return f
-    raise SystemExit('guide docs not found in ' + out_dir)
-
-def splice_guide():
-    if not os.path.exists(SNAP): print('guide splice: no snapshot, skipped'); return
-    gf = guide_file(OUT); new = open(gf, encoding='utf-8').read(); snap = open(SNAP, encoding='utf-8').read()
-    have = split_chunks(new, guide_region(new)); snc = split_chunks(snap, 0)
-    missing = [k for k in snc if k not in have]
-    add = ''.join(snap[snc[k][0]:snc[k][1]] for k in missing)
-    first = min(v[0] for v in have.values())
-    open(gf, 'w', encoding='utf-8').write(new[:first] + add + new[first:])
-    print('guide splice: added', [k[4:] for k in missing])
-
-def refresh_guide(published):
-    run_build_hub()  # a fresh build without the splice, so only the docs this checkout cannot render are saved
-    new = open(guide_file(OUT), encoding='utf-8').read(); old = open(guide_file(os.path.dirname(os.path.abspath(published))) if not GUIDE_HEAD in open(published, encoding='utf-8').read() else published, encoding='utf-8').read()
-    have = split_chunks(new, guide_region(new)); oc = split_chunks(old, guide_region(old))
-    miss = [k for k in oc if k not in have]
-    open(SNAP, 'w', encoding='utf-8').write(''.join(old[oc[k][0]:oc[k][1]] for k in miss))
-    print('guide snapshot saved:', [k[4:] for k in miss], os.path.getsize(SNAP), 'bytes')
+# 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
+# the whole .hub is printed (the Effects Lab page and its assets are most of it).
+LIMIT = 1_500_000; MAX_FILES = 495
+TABS = ['actions', 'cards', 'skills', 'biomes', 'art', 'battlefields', 'effects', 'chips', 'docs']   # views whose panel text is counted
+FRAMES = ['lab', 'playground', 'library']                                                         # views that are a framed page
+SIX = ['actions', 'cards', 'biomes', 'art', 'vfx', 'docs']
 
 # 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
 # (the 🧩 Effects tab) are remade from the built game whenever index.html is newer than a doc or a doc's stamp "(build <id>)" is not version.json's build id.
@@ -109,6 +65,9 @@ def build_lab():
     print('effects lab:', 'built' if r.returncode == 0 else 'build FAILED, the cached page is used: ' + (r.stderr or r.stdout).strip()[-300:])
 
 CHECK_JS = '''(tab)=>{ const p = document.querySelector('#p-' + tab); return p ? p.innerText.length : -1; }'''
+FRAME_JS = '''(tab)=>{ const f = document.querySelector('#p-' + tab + ' iframe'); try{ return f && f.contentDocument && f.contentDocument.body ? f.contentDocument.body.innerText.length : -1; }catch(e){ return -2; } }'''
+ROW_JS = '''()=>{ const b = [...document.querySelectorAll('nav.tabs6 [role=tab]')], n = document.querySelector('nav.tabs6');
+  return {n: b.length, rows: new Set(b.map(x=> Math.round(x.getBoundingClientRect().top))).size, over: n.scrollWidth - n.clientWidth}; }'''
 class _Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 def serve():
@@ -118,24 +77,51 @@ def serve():
 
 def check(shots=True):
     ok = True; size = os.path.getsize(INDEX)
-    nfiles = sum(len(fs) for _, _, fs in os.walk(OUT))
-    big = sorted(((os.path.getsize(os.path.join(dp, f)), os.path.relpath(os.path.join(dp, f), OUT)) for dp, _, fs in os.walk(OUT) for f in fs), reverse=True)[:3]
-    print(f'check: index.html {size / 1048576:.2f} MB (limit 15 MB), {nfiles} files (cap {MAX_FILES}); largest files: ' + ', '.join(f'{n} {b / 1048576:.1f} MB' for b, n in big))
-    if size >= LIMIT: print('FAIL: index.html is over 15.0 MB (the publisher refuses 16 MiB once it adds its code-highlight runtime)'); ok = False
+    files = [os.path.join(dp, f) for dp, _, fs in os.walk(OUT) for f in fs]; nfiles = len(files); total = sum(os.path.getsize(f) for f in files)
+    big = sorted(((os.path.getsize(f), os.path.relpath(f, OUT)) for f in files), reverse=True)[:4]
+    print(f'check: index.html {size / 1e6:.2f} MB (limit {LIMIT / 1e6:.1f} MB), {nfiles} files (cap {MAX_FILES}), whole .hub {total / 1e6:.1f} MB; largest: ' + ', '.join(f'{n} {b / 1e6:.1f} MB' for b, n in big))
+    if size >= LIMIT: print(f'FAIL: index.html is over {LIMIT / 1e6:.1f} MB: move a block into a lazy file (build_hub.py LAZY_MIN) or cut it'); ok = False
     if nfiles > MAX_FILES: print('FAIL: too many files'); ok = False
     lab = os.path.join(OUT, 'effects.html'); labtxt = open(lab, encoding='utf-8').read() if os.path.exists(lab) else ''
     if 'id="ideas2"' not in labtxt or 'IdeasFX2' not in labtxt:  # 2026-11-11 (LAB3): the Lab tab has the "Ideas 11-11" candidates
         print('FAIL: effects.html has no "Ideas 11-11" tab (IdeasFX2): python3 tools/effects-lab/build.py, then build the hub again'); ok = False
+    for f in ('playground.html', 'library.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json'):
+        if not os.path.exists(os.path.join(OUT, f)): print('FAIL: .hub/' + f + ' is missing'); ok = False
     if shots:
         from playwright.sync_api import sync_playwright
         srv, base = serve()
         with sync_playwright() as p:
             b = p.chromium.launch(); errs = []
-            for tab in TABS:
-                pg = b.new_page(viewport={'width': 1366, 'height': 900}); pg.on('pageerror', lambda e, t=tab: errs.append(f'{t}: {e}'))
-                pg.goto(base + 'index.html#' + tab); pg.wait_for_timeout(1500)
-                n = pg.evaluate(CHECK_JS, tab); print(f'  tab {tab}: {n} chars')
-                if n <= 0: ok = False
+            for w, h in ((1366, 900), (390, 844)):
+                for tab in TABS + FRAMES:
+                    pg = b.new_page(viewport={'width': w, 'height': h}); pg.on('pageerror', lambda e, t=tab, w=w: errs.append(f'{t} @{w}: {e}'))
+                    pg.goto(base + 'index.html#' + tab); pg.wait_for_timeout(1200)
+                    if tab in FRAMES:
+                        n = -1
+                        for _ in range(30):
+                            n = pg.evaluate(FRAME_JS, tab)
+                            if n > 0: break
+                            pg.wait_for_timeout(500)
+                    else: n = pg.evaluate(CHECK_JS, tab)
+                    if w == 1366: print(f'  view {tab}: {n} chars')
+                    if n <= 0: print(f'FAIL: view {tab} @{w}px shows no text ({n})'); ok = False
+                    pg.close()
+                pg = b.new_page(viewport={'width': w, 'height': h}); pg.on('pageerror', lambda e, w=w: errs.append(f'cards/search @{w}: {e}'))
+                pg.goto(base + 'index.html#cards'); pg.wait_for_timeout(1200)
+                r = pg.evaluate(ROW_JS)
+                if r['n'] != len(SIX) or r['rows'] != 1 or r['over'] > 1: print(f'FAIL: @{w}px the tab bar is not {len(SIX)} buttons on one row ({r})'); ok = False
+                for g in SIX:
+                    pg.click(f'[data-grp="{g}"]'); pg.wait_for_timeout(250)
+                    if pg.evaluate("document.querySelector('main > .panel:not([hidden])') ? 1 : 0") != 1: print(f'FAIL: tab {g} @{w}px shows no view'); ok = False
+                pg.click('[data-grp="cards"]'); pg.wait_for_timeout(300); pg.click('#cdGrid .cd'); pg.wait_for_timeout(500)
+                rows = pg.evaluate("document.getElementById('cdSheet').hidden ? -1 : document.querySelectorAll('#cdBody .lv-t tbody tr').length")
+                if rows <= 0: print(f'FAIL: @{w}px a card detail did not open with its level table ({rows})'); ok = False
+                pg.keyboard.press('Escape'); pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
+                hits = pg.evaluate("document.querySelectorAll('#hubRes .hs-i').length")
+                pg.fill('#hubQ', 'savanna'); pg.wait_for_timeout(400)
+                types = pg.evaluate("[...document.querySelectorAll('#hubRes .hs-g')].map(g=> g.textContent.split(' ')[1]).join(',')")
+                if w == 1366: print(f'  card detail: {rows} level rows; search "otter": {hits} results; "savanna" groups: {types}')
+                if hits <= 0 or 'Biome' not in types: print(f'FAIL: @{w}px the search found too little ({hits}, {types})'); ok = False
                 pg.close()
             b.close()
         srv.shutdown()
@@ -148,16 +134,9 @@ def run_build_hub():
 
 def main(a):
     if '--check-only' in a: return 0 if check('--no-shots' not in a) else 1
-    if '--refresh-guide' in a: refresh_guide(a[a.index('--refresh-guide') + 1]); return 0
-    dm = os.path.join(ROOT, 'docs', 'decisions.md'); before = open(dm, 'rb').read() if os.path.exists(dm) else b''
     build_lab()
     r = run_build_hub()
     if r: return r
-    if (open(dm, 'rb').read() if os.path.exists(dm) else b'') != before:
-        # build_hub.py regenerates docs/decisions.md from decisions.json after it has already read the old one for Claude's guide tab: build again
-        print('docs/decisions.md was regenerated; building again so the guide tab shows it'); r = run_build_hub()
-        if r: return r
-    splice_guide()
     return 0 if check('--no-shots' not in a) else 1
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

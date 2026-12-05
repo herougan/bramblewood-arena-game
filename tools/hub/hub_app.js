@@ -1,171 +1,215 @@
-// hub_app.js — inlined into .hub/index.html by tools/hub/build_hub.py, after the tab code (show, showSub, window.hub).
-// 2026-10-15 (user: "i think the main things you can do is to improve the master hub"): the 🎴 Cards tab (art thumbnails
-// from the cards-thumbs.webp sprite sheet, filters, a detail sheet with skills, source, balance and the decks that use the
-// card), the header's global search across cards, changelog, decisions, design and guide docs, dialogues and fights, the
-// theme toggle and the changelog's open/close-all. Reads the CARDS constant the build writes just above; the search text is fetched from search-index.json.
+// hub_app.js — the Master Hub's page script, inlined into .hub/index.html by tools/hub/build_hub.py after the CARDS constant.
+// 2026-12-06 (package HUB5X; owner 12-06 02:53: "condense the master hub ... I expect 5-7 tabs only"): six tabs (🎯 Actions, 🎴 Cards, 🗺️ Biomes, 🎨 Art,
+// ✨ VFX, 📖 Docs). A tab is one or more views; each view is a .panel with its old id (p-cards, p-battlefields, p-effects ...), so deep links and the
+// db-backed scripts (battlefields_tab.js, chips_tab.js) work unchanged. Old tab ids open their new home (ALIAS). Kept from before: lazy panels
+// (2026-10-15 / HUB4), the auto-fold of doc sections (HUB5), the card detail sheet opened by any [data-card-open] (HUB8), the global search and the theme.
 (function(){
   const $ = id=> document.getElementById(id);
-  const esc = s=> String(s==null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-  const hub = window.hub;
-  document.documentElement.style.setProperty('--cols', CARDS.cols);
-  const SK = {}; CARDS.skills.forEach(s=> SK[s.key] = s);
-  const MAPS = {}; CARDS.maps.forEach(m=> MAPS[m.id] = m);
-  const BYID = {}; CARDS.cards.forEach(c=> BYID[c.id] = c);
-  const RAR = ['starter', 'common', 'uncommon', 'rare', 'epic', 'heroic', 'legendary', 'unique', ''];
-  const rarName = r=> r ? r[0].toUpperCase() + r.slice(1) : 'No rarity';
-  const SRC = {map:'Conquest map', pack:'Packs', base:'Starting cards', raid:'Raid', nest:'Nest (eggs)', smith:'Blacksmith', design:'Design only (not placed)',
-    unsorted:'Unsorted', materia:'Materia', secret:'Secret', event:'Event'};
-  const mapLabel = m=> m ? (m.num != null ? `Map ${m.num}${m.sub ? ' (side)' : ''}: ` : '') + m.name : '';
-  const skLabel = s=>{ const d = SK[s.k]; return (d && d.icon ? d.icon + ' ' : '') + (d ? d.label : s.k) + (typeof s.v === 'number' ? ' ' + s.v : '') + (s.lv ? ` (Lv ${s.lv})` : ''); };
-  hub.thumb = (c, size)=> c.t < 0 ? `<span class="th" style="--s:${size}px" aria-hidden="true">${esc(c.icon || '🃏')}</span>`
-    : `<span class="th img" style="--s:${size}px;--x:${c.t % CARDS.cols};--y:${Math.floor(c.t / CARDS.cols)}" aria-hidden="true"></span>`;
-  CARDS.cards.forEach(c=>{ c.hay = [c.name, c.id, c.sp, c.f, (c.ar || []).join(' '), c.sk.map(s=> (SK[s.k] ? SK[s.k].label : s.k) + ' ' + s.k).join(' '), c.where, c.r].join(' ').toLowerCase(); });
+  const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
+  const hub = window.hub = {onShow: {}};
 
-  // 2026-11-27 (HUB5; owner 18:37: "Collapse the master hub ... for each tab, for each item in each tab"): every doc section, tool section and
-  // dashboard card becomes a closed <details> with a one-line title (+ a count), and each panel gets Expand all / Collapse all. A box is wrapped
-  // once, by its direct-child headings (h2, else h3; a section body is a box too, so its h3s fold as well); tabs that render later are caught by the observer.
-  // hub.go and the search call hubCollapse before looking for the target, so its ancestors open (go() below).
+  // ---------- views, tabs and lazy panels ----------
+  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes']],
+    art: [['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields'], ['library', '🖼️ Visual Library']],
+    vfx: [['lab', '✨ Effects Lab'], ['playground', '🧪 VFX Playground'], ['effects', '🎞️ Skill animations'], ['chips', '🏷️ Chips & FX']], docs: [['docs', '📖 Docs']]};
+  const ALIAS = {master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'cards',
+    units: 'cards', costs: 'skills', ucosts: 'skills', decks: 'biomes', design: 'biomes', progress: 'biomes', curves: 'biomes', curve: 'biomes', difficulty: 'biomes',
+    balance: 'biomes', deckopt: 'biomes', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
+  const grpOf = id=> Object.keys(GRP).find(g=> GRP[g].some(m=> m[0] === id));
+  const grpLast = {};
+  // a template with data-src holds nothing: its HTML is a file beside the page, fetched synchronously on first show (HUB4)
+  const hubGet = window.hubGet = u=>{ const x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); if(x.status && x.status !== 200 || !x.status && !x.responseText) throw new Error(u + ' ' + x.status); return x.responseText; };
+  function stamp(p){ const t = p && p.querySelector(':scope > template.lazy');
+    if(t && t.dataset.src){ const h = document.createElement('template');
+      try{ h.innerHTML = hubGet(t.dataset.src); }catch(e){ h.innerHTML = '<p class="dec-empty">Could not load ' + esc(t.dataset.src) + '. Reload the page (a file opened straight from disk cannot fetch: serve the folder, e.g. python3 -m http.server).</p>'; }
+      t.replaceWith(h.content); }
+    else if(t) t.replaceWith(t.content.cloneNode(true)); }
+  function show(id){
+    id = ALIAS[id] || id; if(!$('p-' + id)) id = 'actions';
+    document.querySelectorAll('main > .panel').forEach(p=> p.hidden = p.id !== 'p-' + id);
+    const p = $('p-' + id); stamp(p); if(hub.onShow[id]) hub.onShow[id]();
+    const gk = grpOf(id); grpLast[gk] = id;
+    document.querySelectorAll('[data-grp]').forEach(b=>{ const on = b.dataset.grp === gk; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    if(GRP[gk].length > 1){ let bar = p.querySelector(':scope > .grpbar');
+      if(!bar){ bar = document.createElement('nav'); bar.className = 'subtabs grpbar'; bar.setAttribute('aria-label', 'Views');
+        bar.innerHTML = GRP[gk].map(m=> '<button type="button" data-view="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>').join(''); p.prepend(bar); }
+      bar.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.view === id))); }
+    const fr = p.querySelector('iframe'); if(fr && !fr.src) fr.src = fr.dataset.src;
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    try{ localStorage.setItem('hub.tab', id); }catch(e){}
+  }
+  function showSub(id){ const pane = $(id); if(!pane) return; const g = pane.dataset.group; stamp(pane);
+    document.querySelectorAll('.subpane[data-group="' + g + '"]').forEach(p=> p.hidden = p !== pane);
+    document.querySelectorAll('.subtabs[data-group="' + g + '"] button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.show === id))); }
+  hub.show = show; hub.showSub = showSub;
+
+  // ---------- auto-fold (HUB5, owner 11-27 18:37: "Collapse ... for each item in each tab"): doc sections become closed <details>.
+  // Panels built as lists of their own (data-nofold: Actions, Cards, Biomes, Art queue, Skills, the Docs index) are left as they are.
   const hn = e=> /^H[1-6]$/.test(e.tagName) ? +e.tagName[1] : 9;
   function hxWrap(box, lvl){
-    const kids = [...box.children]; let made = 0;
+    const kids = [...box.children];
     for(let i = 0; i < kids.length; i++){ const h = kids[i]; if(h.tagName !== lvl) continue;
       const d = document.createElement('details'), sm = document.createElement('summary'), b = document.createElement('div'); d.className = 'hx'; b.className = 'hx-b';
       box.insertBefore(d, h); sm.appendChild(h); d.append(sm, b); let j = i + 1;
       while(j < kids.length && hn(kids[j]) > hn(h)) b.appendChild(kids[j++]);
-      i = j - 1; made++;
-      const n = b.querySelectorAll('li, tbody tr').length; if(n){ const c = document.createElement('small'); c.className = 'hx-n'; c.textContent = n; sm.appendChild(c); }
-    }
-    return made;
+      i = j - 1;
+      const n = b.querySelectorAll('li, tbody tr').length; if(n){ const c = document.createElement('small'); c.className = 'hx-n'; c.textContent = n; sm.appendChild(c); } }
   }
-  function hxBox(box){
-    if(box.dataset.hx) return; const has = t=> [...box.children].some(c=> c.tagName === t);
-    const lvl = has('H2') ? 'H2' : has('H3') ? 'H3' : ''; if(!lvl) return;
-    box.dataset.hx = 1; hxWrap(box, lvl);
-  }
-  window.hubCollapse = panel=>{
+  function hxBox(box){ if(box.dataset.hx) return; const has = t=> [...box.children].some(c=> c.tagName === t);
+    const lvl = has('H2') ? 'H2' : has('H3') ? 'H3' : ''; if(!lvl) return; box.dataset.hx = 1; hxWrap(box, lvl); }
+  const hubCollapse = window.hubCollapse = panel=>{
     if(!panel) return;
-    for(let k = 0; k < 3; k++) [...new Set([...panel.querySelectorAll('h2, h3')].map(h=> h.parentElement))].forEach(b=>{ if(!b.closest('summary, .dec-head') && !b.matches('summary, .dec-head')) hxBox(b); });  // 3 passes: h2 sections, then the h3s inside them
-    // a tool tab with no headings of its own (filters and one table): its whole body folds under the title, so the tab opens closed like the rest
+    for(let k = 0; k < 3; k++) [...new Set([...panel.querySelectorAll('h2, h3')].map(h=> h.parentElement))].forEach(b=>{ if(!b.closest('summary, .dec-head, [data-nofold]')) hxBox(b); });
     panel.querySelectorAll(':scope > .bal').forEach(bx=>{ const dh = bx.querySelector(':scope > .dec-head'), t = dh && dh.querySelector('h2');
       if(!t || bx.dataset.hxf || bx.querySelector('details.hx') || bx.children.length < 2) return; bx.dataset.hxf = 1;
       const d = document.createElement('details'), sm = document.createElement('summary'), b = document.createElement('div'); d.className = 'hx'; b.className = 'hx-b'; b.style.paddingLeft = 0;
-      sm.innerHTML = '<h3></h3>'; sm.firstChild.textContent = t.textContent + ': controls and tables'; const n = bx.querySelectorAll('tbody tr').length; if(n) sm.insertAdjacentHTML('beforeend', '<small class="hx-n">' + n + '</small>');
+      sm.innerHTML = '<h3></h3>'; sm.firstChild.textContent = t.textContent + ': controls and tables';
       [...bx.children].forEach(c=>{ if(c !== dh) b.appendChild(c); }); d.append(sm, b); bx.appendChild(d); });
-    if(!panel.querySelector(':scope > .hx-tools') && panel.querySelector('details')){ const t = document.createElement('p'); t.className = 'cl-tools hx-tools';
-      t.innerHTML = '<button type="button" data-hx="open">Expand all</button> <button type="button" data-hx="close">Collapse all</button>'; panel.prepend(t); panel.querySelectorAll('details[open]').forEach(d=> d.open = false); }  // closed by default, also the blocks that used to start open
+    if(!panel.querySelector(':scope > .hx-tools') && [...panel.querySelectorAll('details.hx')].some(d=> !d.closest('[data-nofold]'))){
+      const t = document.createElement('p'); t.className = 'cl-tools hx-tools';
+      t.innerHTML = '<button type="button" data-hx="open">Expand all</button> <button type="button" data-hx="close">Collapse all</button>';
+      const bar = panel.querySelector(':scope > .grpbar'); bar ? bar.after(t) : panel.prepend(t);
+      panel.querySelectorAll('details.hx[open]').forEach(d=> d.open = false); }
   };
-  { let raf = 0; new MutationObserver(()=>{ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; hubCollapse(document.querySelector('.panel:not([hidden])')); }); })
-      .observe(document.querySelector('main'), {childList:true, subtree:true, attributes:true, attributeFilter:['hidden']}); hubCollapse(document.querySelector('.panel:not([hidden])')); }
+  { let raf = 0; new MutationObserver(()=>{ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; hubCollapse(document.querySelector('main > .panel:not([hidden])')); }); })
+      .observe(document.querySelector('main'), {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']}); }
 
-  // ---------- go: one place that opens any target (tab, sub-tab, element, card, decision) ----------
+  // ---------- go: one place that opens any target (tab, view, sub-pane, element, card, decision, a map's cards) ----------
   hub.go = j=>{
-    if(j.card){ hub.show('cards'); openCard(j.card); return; }
-    if(j.dec){ hub.show('decisions'); if(window.hubFindDecision) window.hubFindDecision(j.dec); return; }
-    hub.show(j.tab); if(j.sub) hub.showSub(j.sub); hubCollapse(document.getElementById('p-' + j.tab));  // 2026-11-27 (HUB5): sections exist before the target is looked up
-    const el = j.el && document.getElementById(j.el); if(!el) return;
-    for(let p = el; p; p = p.parentElement) if(p.tagName === 'DETAILS') p.open = true;
-    el.scrollIntoView({block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    if(j.card){ openCard(j.card); return; }
+    if(j.dec){ show('actions'); if(window.hubFindDecision) window.hubFindDecision(j.dec); return; }
+    if(j.map){ show('cards'); buildCards(); const s = $('cdM'); if(s){ s.value = j.map; st.m = s.value || '*'; render(); } $('p-cards').scrollTop = 0; return; }
+    show(j.tab); if(j.sub){ showSub(j.sub); } const p = $('p-' + (ALIAS[j.tab] || j.tab)); hubCollapse(p);
+    const el = j.el ? $(j.el) : j.sub ? $(j.sub) : null; if(!el){ if(p) p.scrollTop = 0; return; }
+    for(let q = el; q; q = q.parentElement) if(q.tagName === 'DETAILS') q.open = true;
+    el.scrollIntoView({block: 'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   };
   document.addEventListener('click', e=>{
     const g = e.target.closest('[data-go]'); if(g){ e.preventDefault(); e.stopPropagation(); closeCard(); hub.go(JSON.parse(g.dataset.go)); return; }
-    const hx = e.target.closest('button[data-hx]'); if(hx){ const pn = hx.closest('.panel'); if(pn) pn.querySelectorAll('details').forEach(d=> d.open = hx.dataset.hx === 'open'); }  // 2026-11-29 (HUBFIX8): button only; hxBox also stamps data-hx on folded bodies, so any click inside a section collapsed everything
+    const o = e.target.closest('[data-card-open]'); if(o){ e.preventDefault(); e.stopPropagation(); openCard(o.dataset.cardOpen); return; }
+    const hx = e.target.closest('button[data-hx]'); if(hx){ const pn = hx.closest('.panel'); if(pn) pn.querySelectorAll('details.hx').forEach(d=> d.open = hx.dataset.hx === 'open'); return; }
+    const sb = e.target.closest('.subtabs button[data-show]'); if(sb){ showSub(sb.dataset.show); return; }
+    const vw = e.target.closest('[data-view]'); if(vw){ show(vw.dataset.view); return; }
+    const dc = e.target.closest('[data-doc]'); if(dc){ showSub(dc.dataset.show); hubCollapse($('p-docs')); const pn = $(dc.dataset.show); if(pn) pn.scrollIntoView({block: 'start'}); return; }
+    const dt = e.target.closest('[data-doc-top]'); if(dt){ e.preventDefault(); $('p-docs').scrollTop = 0; return; }
+    const cp = e.target.closest('[data-copy-text]'); if(cp){ const t0 = cp.textContent, done = m=>{ cp.textContent = m; setTimeout(()=> cp.textContent = t0, 1400); };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cp.dataset.copyText).then(()=> done('Copied'), ()=> done('Copy failed')); else done('Copy not available'); return; }
+    const bm = e.target.closest('[data-bm]'); if(bm){ document.querySelectorAll('#bmList details.bm').forEach(d=>{ if(!d.hidden) d.open = bm.dataset.bm === 'open'; }); return; }
+    const gb = e.target.closest('[data-grp]'); if(gb){ e.preventDefault(); show(grpLast[gb.dataset.grp] || GRP[gb.dataset.grp][0][0]); return; }
+    const t = e.target.closest('a[data-tab]'); if(t){ e.preventDefault(); show(t.dataset.tab); }
   }, true);
+  // a <details class="lz" data-src> fills itself from that file the first time it opens (the Actions tab's every-section list)
+  document.addEventListener('toggle', e=>{ const d = e.target; if(!d.matches || !d.matches('details.lz') || !d.open || d.dataset.done) return; d.dataset.done = 1;
+    try{ d.querySelector('.lz-b').innerHTML = hubGet(d.dataset.src); }catch(err){ d.querySelector('.lz-b').textContent = 'Could not load ' + d.dataset.src; } }, true);
+  document.querySelector('nav[role=tablist]').addEventListener('keydown', e=>{
+    const vis = [...document.querySelectorAll('nav[role=tablist] [role=tab]')], i = vis.findIndex(t=> t.getAttribute('aria-selected') === 'true'); let j = i;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % vis.length; else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + vis.length) % vis.length; else return;
+    e.preventDefault(); vis[j].click(); vis[j].focus(); });
 
-  // 2026-10-28 (package HUB8, L8; owner: "In the stat budget and card check sections, let the card names be clickable, opening card detail ...
-  // Color the rarity by its rarity."): any <button data-card-open="<card id>"> in any tab opens the Cards tab's detail sheet in place (no tab
-  // switch). Names are real buttons, so Enter / Space work. The sheet moves to <body> so it can show over a tab whose Cards panel is hidden.
-  // Rarity text wears .rtx .rtx-<key> (the --rc-<key> colours of cardtable_tab.css, which already have light and dark values).
-  const sheet0 = $('cdSheet'); if(sheet0 && sheet0.parentNode !== document.body) document.body.appendChild(sheet0);
-  document.addEventListener('click', e=>{
-    const o = e.target.closest('[data-card-open]'); if(!o) return;
-    e.preventDefault(); e.stopPropagation(); if(BYID[o.dataset.cardOpen]) openCard(o.dataset.cardOpen);
-  }, true);
-  hub.openCard = id=>{ if(BYID[id]) openCard(id); };
-  hub.hasCard = id=> !!BYID[id];
+  // ---------- filters on built lists (rows carry data-hay) ----------
+  function filter(qId, rows, nId, extra, label){
+    const q = $(qId); if(!q || q.dataset.on) return; q.dataset.on = 1;
+    const run = ()=>{ const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0, all = 0;
+      document.querySelectorAll(rows).forEach(r=>{ all++; const ok = terms.every(t=> (r.dataset.hay || '').includes(t)) && (!extra || extra(r)); r.hidden = !ok; if(ok) n++; });
+      if($(nId)) $(nId).textContent = `${n} of ${all} ${label}`; };
+    q.addEventListener('input', run); hub['run_' + qId] = run; run();
+  }
+  hub.onShow.biomes = ()=> filter('bmQ', '#bmList details.bm', 'bmN', null, 'maps');
+  hub.onShow.docs = ()=> filter('dcQ', '#dcList .dc-r', 'dcN', null, 'docs');
+  hub.onShow.skills = ()=>{ if($('skQ') && $('skQ').dataset.on) return;
+    filter('skQ', '#skBody tr', 'skN', r=> (!$('skO').checked || r.dataset.on === '1') && (!$('skC').value || r.dataset.cat === $('skC').value), 'skills');
+    $('skO').addEventListener('change', ()=> hub.run_skQ()); $('skC').addEventListener('change', ()=> hub.run_skQ()); };
 
-  // ---------- Cards tab ----------
-  let built = false;
-  const st = {q:'', r:'*', s:'*', m:'*', k:'*', a:'*', o:'rarity', x:false};
-  function opts(sel, list, all){ $(sel).innerHTML = `<option value="*">${esc(all)}</option>` + list.map(([v, l])=> `<option value="${esc(v)}">${esc(l)}</option>`).join(''); }
+  // ---------- 🎴 Cards: the list and the detail sheet ----------
+  document.documentElement.style.setProperty('--cols', CARDS.cols);
+  const BYID = {}, MAPS = {}; CARDS.cards.forEach(c=> BYID[c.id] = c); CARDS.maps.forEach(m=> MAPS[m.id] = m);
+  const RAR = ['starter', 'common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic'];
+  const RN = {veryrare: 'Very rare', superrare: 'Super rare'}, rarName = r=> r ? (RN[r] || r[0].toUpperCase() + r.slice(1)) : 'No rarity';
+  const rIdx = r=> { const i = RAR.indexOf(r); return i < 0 ? -1 : i; };
+  const SRC = {map: 'Map reward', pack: 'Packs', base: 'Starting cards', raid: 'Raid', nest: 'Nest', smith: 'Blacksmith', unsorted: 'Not placed', materia: 'Materia', secret: 'Secret', quest: 'Quest', starpath: 'Star path'};
+  const skL = k=> { const s = CARDS.skills[k]; return s ? (s[1] ? s[1] + ' ' : '') + s[0] : k; };
+  const mapNo = c=> c.ml ? c.ml[0] : c.om;
+  const mapTxt = id=> { const m = MAPS[id]; return m ? `Map ${m.num}${m.side ? ' (side)' : ''}: ${m.name}` : id; };
+  hub.thumb = (c, size)=> c.t < 0 ? `<span class="th" style="--s:${size}px" aria-hidden="true">${esc(c.i || '🃏')}</span>`
+    : `<span class="th img" style="--s:${size}px;--x:${c.t % CARDS.cols};--y:${Math.floor(c.t / CARDS.cols)}" aria-hidden="true"></span>`;
+  CARDS.cards.forEach(c=>{ c.hay = [c.n, c.id, c.sp, c.an, c.r, rarName(c.r), c.ks.map(skL).join(' '), c.ks.join(' '), c.ml ? MAPS[c.ml[1]] && MAPS[c.ml[1]].name : ''].join(' ').toLowerCase(); });
+  hub.hasCard = id=> !!BYID[id]; hub.openCard = id=> openCard(id);
+  let built = false; const st = {q: '', m: '*', r: '*', s: '*', k: '*', o: 'map', x: false};
+  const opts = (sel, list, all)=>{ $(sel).innerHTML = `<option value="*">${esc(all)}</option>` + list.map(([v, l])=> `<option value="${esc(v)}">${esc(l)}</option>`).join(''); };
   function buildCards(){
     if(built) return; built = true;
-    const live = CARDS.cards.filter(c=> !c.test && !c.tok), count = f=>{ const n = {}; live.forEach(c=> [].concat(f(c)).forEach(v=>{ if(v != null && v !== '') n[v] = (n[v] || 0) + 1; })); return n; };
-    const nr = count(c=> c.r || 'none');
-    opts('cdR', RAR.map(r=> r || 'none').filter(r=> nr[r]).map(r=> [r, `${rarName(r === 'none' ? '' : r)} (${nr[r]})`]), 'Any rarity');
-    const ns = count(c=> c.src || 'unsorted');
-    opts('cdS', Object.keys(ns).sort((a, b)=> ns[b] - ns[a]).map(s=> [s, `${SRC[s] || s} (${ns[s]})`]).concat([['un', `Not obtainable yet (${live.filter(c=> c.un).length})`]]), 'Any source');
-    const nm = count(c=> c.map);
-    opts('cdM', CARDS.maps.filter(m=> nm[m.id]).map(m=> [m.id, `${mapLabel(m)} (${nm[m.id]})`]), 'Any map');
-    const nk = count(c=> c.sk.map(s=> s.k));
-    opts('cdK', Object.keys(nk).sort((a, b)=> (SK[a] ? SK[a].label : a).localeCompare(SK[b] ? SK[b].label : b)).map(k=> [k, `${SK[k] && SK[k].icon ? SK[k].icon + ' ' : ''}${SK[k] ? SK[k].label : k} (${nk[k]})`]), 'Any skill');
-    const na = count(c=> c.ar || []);
-    opts('cdA', Object.keys(na).sort().map(a=> [a, `${a} (${na[a]})`]), 'Any type');
-    $('cdO').innerHTML = [['rarity', 'Sort: rarity'], ['name', 'Sort: name'], ['map', 'Sort: map order'], ['c', 'Sort: cost'], ['w', 'Sort: wait'], ['a', 'Sort: attack'], ['h', 'Sort: health'], ['wr', 'Sort: win rate'], ['nuse', 'Sort: most used']]
-      .map(([v, l])=> `<option value="${v}">${l}</option>`).join('');
-    $('cdLead').textContent = `${live.length} cards (plus ${CARDS.cards.length - live.length} tokens and test cards), straight from the build. Tap one for its skills, where it drops and which decks use it.`;
+    const live = CARDS.cards.filter(c=> !c.tok && !c.un), cnt = f=>{ const n = {}; live.forEach(c=> [].concat(f(c)).forEach(v=>{ if(v != null && v !== '') n[v] = (n[v] || 0) + 1; })); return n; };
+    const nm = cnt(c=> c.ml ? c.ml[1] : null);
+    opts('cdM', CARDS.maps.filter(m=> nm[m.id]).sort((a, b)=> a.num - b.num || a.side - b.side).map(m=> [m.id, `${mapTxt(m.id)} (${nm[m.id]})`]), 'Any map list');
+    const nr = cnt(c=> c.r || 'none'); opts('cdR', RAR.concat(['none']).filter(r=> nr[r]).map(r=> [r, `${rarName(r === 'none' ? '' : r)} (${nr[r]})`]), 'Any rarity');
+    const ns = cnt(c=> c.sp ? c.sp.split(', ') : []); opts('cdS', Object.keys(ns).sort().map(s=> [s, `${s} (${ns[s]})`]), 'Any species');
+    const nk = cnt(c=> c.ks); opts('cdK', Object.keys(nk).sort((a, b)=> skL(a).replace(/^\W+/, '').localeCompare(skL(b).replace(/^\W+/, ''))).map(k=> [k, `${skL(k)} (${nk[k]})`]), 'Any skill');
+    $('cdO').innerHTML = [['map', 'Sort: map order'], ['rarity', 'Sort: rarity'], ['name', 'Sort: name'], ['u1', 'Sort: budget at L1'], ['u10', 'Sort: budget at L10']].map(([v, l])=> `<option value="${v}">${l}</option>`).join('');
+    $('cdLead').textContent = `${live.length} cards you can get (plus ${CARDS.cards.length - live.length} tokens and cards not obtainable yet), read from the built game. Filter, then tap a card for its art, stats and skills per level, budget, map and pack.`;
     const bind = (id, key, ev)=> $(id).addEventListener(ev || 'change', e=>{ st[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if(key === 'q') st.q = st.q.trim().toLowerCase(); render(); });
-    bind('cdQ', 'q', 'input'); bind('cdR', 'r'); bind('cdS', 's'); bind('cdM', 'm'); bind('cdK', 'k'); bind('cdA', 'a'); bind('cdO', 'o'); bind('cdX', 'x');
+    bind('cdQ', 'q', 'input'); bind('cdM', 'm'); bind('cdR', 'r'); bind('cdS', 's'); bind('cdK', 'k'); bind('cdO', 'o'); bind('cdX', 'x');
     $('cdGrid').addEventListener('click', e=>{ const b = e.target.closest('.cd'); if(b) openCard(b.dataset.id); });
-    $('cdSheet').addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeCard();
-      const ed = e.target.closest('[data-edit-card]'); if(ed && hub.editCard){ const id = ed.dataset.editCard; lastFocus = null; closeCard(); hub.editCard(id); } });
+    $('cdSheet').addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeCard(); });
     document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !$('cdSheet').hidden) closeCard(); });
     render();
   }
-  const mapOrder = c=>{ const m = MAPS[c.map]; return m ? (m.num == null ? 999 : m.num) * 100 + (m.sub ? 50 : 0) + (parseInt(String(c.node).split('-').pop(), 10) || 0) : 1e6; };
+  const budTxt = c=> c.u1 == null ? '' : `💰 ${c.u1}%${c.u10 != null ? ' / ' + c.u10 + '%' : ''}`;
   function render(){
+    if(!built) return;
     const terms = st.q.split(/\s+/).filter(Boolean);
-    const list = CARDS.cards.filter(c=> (st.x || (!c.test && !c.tok)) && (st.r === '*' || (c.r || 'none') === st.r)
-      && (st.s === '*' || (st.s === 'un' ? c.un : (c.src || 'unsorted') === st.s)) && (st.m === '*' || c.map === st.m)
-      && (st.k === '*' || c.sk.some(s=> s.k === st.k)) && (st.a === '*' || (c.ar || []).includes(st.a)) && terms.every(t=> c.hay.includes(t)));
-    const o = st.o, num = (c, k)=> k === 'wr' ? (c.wr ? c.wr[0] : -1) : (c[k] || 0);
-    list.sort((a, b)=> o === 'name' ? a.name.localeCompare(b.name) : o === 'rarity' ? (RAR.indexOf(b.r || '') - RAR.indexOf(a.r || '')) || a.name.localeCompare(b.name)
-      : o === 'map' ? mapOrder(a) - mapOrder(b) || a.name.localeCompare(b.name) : (num(b, o) - num(a, o)) || a.name.localeCompare(b.name));
-    $('cdN').textContent = `${list.length} card${list.length === 1 ? '' : 's'}` + (list.some(c=> c.un) ? ' · faded ones are not obtainable yet' : '');
-    $('cdGrid').innerHTML = list.map(c=> `<button type="button" class="cd r-${c.r || 'none'}${c.un ? ' is-un' : ''}" data-id="${esc(c.id)}">${hub.thumb(c, 56)}<span>`
-      + `<b>${esc(c.name)}</b><span class="ln"><span class="rb rtx rtx-${c.r || 'none'}">${esc(rarName(c.r))}</span> · 🪵${c.c} · ⏳${c.w} · ⚔${c.a} · ❤${c.h}${c.wr ? ` · ${c.wr[0]}%` : ''}</span>`
-      + `<span class="sks">${c.sk.length ? esc(c.sk.map(skLabel).join(' · ')) : '<i style="opacity:.6">No skills</i>'}</span></span></button>`).join('')
+    const list = CARDS.cards.filter(c=> (st.x || (!c.tok && !c.un)) && (st.m === '*' || (c.ml && c.ml[1] === st.m)) && (st.r === '*' || (c.r || 'none') === st.r)
+      && (st.s === '*' || (c.sp || '').split(', ').includes(st.s)) && (st.k === '*' || c.ks.includes(st.k)) && terms.every(t=> c.hay.includes(t)));
+    const o = st.o, mo = c=> { const n = mapNo(c); return n == null ? 9999 : n * 10 + (c.ml && MAPS[c.ml[1]] && MAPS[c.ml[1]].side ? 5 : 0); };
+    list.sort((a, b)=> o === 'name' ? a.n.localeCompare(b.n) : o === 'rarity' ? (rIdx(b.r) - rIdx(a.r)) || a.n.localeCompare(b.n)
+      : o === 'u1' || o === 'u10' ? ((b[o] == null ? -1 : b[o]) - (a[o] == null ? -1 : a[o])) || a.n.localeCompare(b.n) : (mo(a) - mo(b)) || (rIdx(a.r) - rIdx(b.r)) || a.n.localeCompare(b.n));
+    $('cdN').textContent = `${list.length} card${list.length === 1 ? '' : 's'}` + (st.m !== '*' ? ` on ${mapTxt(st.m)}` : '') + (CARDS.wants[st.m] && CARDS.wants[st.m].length ? ` · card wants: ${CARDS.wants[st.m].map(w=> w.skill).join(', ')}` : '');
+    $('cdGrid').innerHTML = list.map(c=> `<button type="button" class="cd r-${esc(c.r || 'none')}${c.un ? ' is-un' : ''}" data-id="${esc(c.id)}">${hub.thumb(c, 44)}<span class="cd-m">`
+      + `<b>${esc(c.n)}${c.af === 1 ? ' <span title="your art flag">🚩</span>' : c.af === 2 ? ' <span title="art redo">♻️</span>' : ''}</b>`
+      + `<span class="ln"><span class="rtx rtx-${esc(c.r || 'none')}">${esc(rarName(c.r))}</span>${mapNo(c) != null ? ' · Map ' + mapNo(c) : ''}${c.pk ? ' · Pack ' + c.pk : ''} · ⚔${c.a} ❤${c.h} 🪵${c.c} ⏳${c.w}${c.u1 != null ? ' · ' + budTxt(c) : ''}</span>`
+      + `<span class="cd-sk">${c.ks.length ? esc(c.ks.map(skL).join(' · ')) : '<i>no skills</i>'}</span></span></button>`).join('')
       || '<p class="dec-empty">Nothing matches. Clear a filter or the search.</p>';
   }
-  let lastFocus = null;
+  const uniq = xs=>{ const seen = new Set(); return xs.filter(x=>{ const k = String(x || '').toLowerCase(); if(!k || seen.has(k)) return false; seen.add(k); return true; }); };  // species, animal and types without repeats
+  let DET = null, lastFocus = null;
+  const det = ()=>{ if(!DET){ try{ DET = JSON.parse(hubGet('lazy/cards-detail.json')); }catch(e){ DET = {}; } } return DET; };
+  const bar = (v, lbl)=> v == null ? '' : `<div class="bud"><span>${lbl}</span><span class="bud-b"><i style="width:${Math.min(100, v)}%" class="${v > 100 ? 'over' : v < 60 ? 'under' : ''}"></i></span><b>${v}%</b></div>`;
   function openCard(id){
-    buildCards(); const c = BYID[id]; if(!c) return; lastFocus = document.activeElement;
-    const m = MAPS[c.map], go = o=> esc(JSON.stringify(o));
-    const verdict = c.wr ? ({strong:'too strong', weak:'too weak', ok:'in band'})[c.wr[3]] || c.wr[3] : '';
-    $('cdBody').innerHTML = `<div class="cdd-top r-${c.r || 'none'}">${hub.thumb(c, 96)}<div><h2 id="cdTitle">${esc(c.name)}</h2>`
-      + `<span class="rb rtx rtx-${c.r || 'none'}">${esc(rarName(c.r))}</span> <code>${esc(c.id)}</code>${c.tok ? ' <span class="chip">token</span>' : ''}${c.test ? ' <span class="chip">test</span>' : ''}</div></div>`
-      + (hub.editCard && !c.tok && !c.test ? `<p class="cdd-edit"><button type="button" class="btn cdd-editbtn" data-edit-card="${esc(c.id)}">✏️ Edit card</button> <small>Attack, Health and the budget check, in 🎚️ Budget &amp; stats</small></p>` : '')
-      + `<div class="cdd-stats"><div><b>${c.c}</b><small>Cost</small></div><div><b>${c.w}</b><small>Wait</small></div><div><b>${c.a}</b><small>Attack</small></div><div><b>${c.h}</b><small>Health</small></div></div>`
-      + `<h3>Skills</h3>${c.sk.length ? '<p>' + c.sk.map(s=> `<span class="chip">${esc(skLabel(s))}</span>`).join('') + '</p>' : '<p>None.</p>'}`
-      + `<h3>Where to get it</h3><p>${esc(c.where || '—')}${c.un ? ' <span class="chip">not obtainable yet</span>' : ''}</p>`
-      + (m ? `<p><a href="#decks" data-go="${go({tab:'decks', el:('fight-' + c.map + '-' + c.node).replace(/[^\w-]/g, '_')})}">${esc(mapLabel(m))}${c.node ? ' · fight ' + esc(c.node) : ''} →</a></p>` : '')
-      + (c.wr ? `<h3>Balance</h3><p>Wins ${c.wr[0]}% of simulated games; its rarity's band is ${c.wr[1]}–${c.wr[2]}% (${esc(verdict)}). <a href="#balance" data-go="${go({tab:'balance'})}">Balance tab →</a></p>` : '')
-      + (c.use ? `<h3>In ${c.nuse} enemy deck${c.nuse === 1 ? '' : 's'}</h3><ul>${c.use.map(([el, l])=> `<li><a href="#decks" data-go="${go({tab:'decks', el})}">${esc(l)}</a></li>`).join('')}${c.nuse > c.use.length ? `<li>…and ${c.nuse - c.use.length} more</li>` : ''}</ul>` : '')
-      + ((c.ar || []).length || c.sp || c.f ? `<h3>Type</h3><p>${[c.f, ...(c.ar || [])].filter(Boolean).map(a=> `<span class="chip">${esc(a)}</span>`).join('')}${c.sp ? ` <small>species: ${esc(c.sp)}</small>` : ''}</p>` : '')
-      + (c.fl ? `<p class="cdd-fl">“${esc(c.fl)}”</p>` : '');
+    const c = BYID[id]; if(!c) return; buildCards(); lastFocus = document.activeElement;
+    const d = det()[id] || {}, lv = d.lv || [];
+    let last = []; lv.forEach(r=>{ if(r[3]) last = r[3]; });
+    const rows = lv.map(r=> `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3] ? (r[3].length ? r[3].map(x=> esc(x.split(' — ')[0])).join('<br>') : '<i>no skills</i>') : '<span class="same">same</span>'}</td></tr>`).join('');
+    const w = c.ml && CARDS.wants[c.ml[1]] || [];
+    const where = [c.om != null ? `First found by Map ${c.om}` : 'Not obtainable on the road yet', c.ml ? `on the list of ${mapTxt(c.ml[1])}` : '', c.pk ? `Pack ${c.pk}` : '', `source: ${SRC[c.src] || c.src || '?'}`].filter(Boolean).join(' · ');
+    $('cdBody').innerHTML = `<div class="cdd-top r-${esc(c.r || 'none')}">${hub.thumb(c, 112)}<div><h2 id="cdTitle">${esc(c.n)}</h2>`
+      + `<span class="rtx rtx-${esc(c.r || 'none')}">${esc(rarName(c.r))}</span> <code>${esc(c.id)}</code>${c.tok ? ' <span class="chip">token</span>' : ''}${c.un ? ' <span class="chip">not obtainable</span>' : ''}`
+      + `<p class="cdd-sp">${esc(uniq([c.sp, c.an].concat(d.ar || [])).join(' · '))}</p></div></div>`
+      + (d.flag ? `<p class="cdd-flag">🚩 <b>Your art flag</b> (${esc(d.flag[1])}): ${esc(d.flag[0] || 'no reason given')}</p>` : '')
+      + (d.redo ? `<p class="cdd-redo">♻️ <b>Art redo:</b> ${esc(d.redo)}</p>` : '')
+      + `<p class="cdd-where">${esc(where)}${c.ml ? ` <a href="#biomes" data-go="${esc(JSON.stringify({tab: 'biomes', el: 'bm-' + c.ml[1]}))}">Biome →</a>` : ''}</p>`
+      + (w.length ? `<p class="cdd-want">🙋 Card wants on this map: ${esc(w.map(x=> x.skill + (x.note ? ' (' + x.note + ')' : '')).join(', '))}</p>` : '')
+      + `<div class="cdd-stats"><div><b>${c.c}</b><small>Cost</small></div><div><b>${c.w}</b><small>Wait</small></div><div><b>${c.a}</b><small>Attack L${c.b}</small></div><div><b>${c.h}</b><small>Health L${c.b}</small></div></div>`
+      + (c.u1 != null ? `<h3>Budget use (cap 1)</h3>${bar(c.u1, 'Level 1')}${bar(c.u10, 'Level 10')}<p class="note">${esc(c.bst === 'band' ? 'In band at Levels 1, 3 and 10.' : c.bst === 'over' ? 'Over budget at some level.' : c.bst === 'under' ? 'Under 60% at some level.' : '')}</p>` : '')
+      + `<h3>Skills at Level 10</h3>${last.length ? '<ul class="cdd-sk">' + last.map(x=> `<li>${esc(x)}</li>`).join('') + '</ul>' : '<p>None.</p>'}`
+      + (rows ? `<h3>Level by level</h3><div class="bm-tw"><table class="lv-t"><thead><tr><th>Lv</th><th>⚔</th><th>❤</th><th>Skills</th></tr></thead><tbody>${rows}</tbody></table></div>` : '')
+      + ((d.f || []).length ? `<h3>In ${d.nf} enemy deck${d.nf === 1 ? '' : 's'}</h3><ul class="cdd-f">${d.f.map(f=> `<li>Map ${esc(f[0])} · ${esc(f[2])} ${esc(f[3])}</li>`).join('')}${d.nf > d.f.length ? `<li>…and ${d.nf - d.f.length} more</li>` : ''}</ul>` : '')
+      + (d.fl ? `<p class="cdd-fl">“${esc(d.fl)}”</p>` : '');
     $('cdSheet').hidden = false; $('cdSheet').querySelector('.cd-x').focus();
   }
   function closeCard(){ const s = $('cdSheet'); if(!s || s.hidden) return; s.hidden = true; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+  { const sh = $('cdSheet'); if(sh && sh.parentNode !== document.body) document.body.appendChild(sh); }  // the sheet shows over any tab (HUB8)
   hub.onShow.cards = buildCards;
 
-  // ---------- global search ----------
-  const TYPES = {'Card':'🎴', 'Decision':'🗳️', 'Action items':'🎯', 'Changelog':'🗒️', 'Design':'📐', 'Fight':'⚔️', 'Dialogue':'💬', 'Guide':'🧠', 'Library':'📖', 'History':'🕰️'};
+  // ---------- global search: cards from CARDS, the rest from search-index.json (fetched on first use, HUB4) ----------
+  const TYPES = {'Card': '🎴', 'Decision': '🗳️', 'Action items': '🎯', 'Biome': '🗺️', 'Skill': '🧮', 'Art': '🎨', 'Effects': '🎞️', 'Doc': '📖', 'Changelog': '🗒️'};
   const ORDER = Object.keys(TYPES);
-  // 2026-11-07 (HUB4): the page-text part of the index is search-index.json, loaded the first time the search box is used.
-  const IDX_CARDS = CARDS.cards.filter(c=> !c.test).map(c=> ({type:'Card', label:c.name, sub:`${rarName(c.r)} · ${c.sk.map(skLabel).join(', ') || 'no skills'}`, hay:c.hay, text:c.where, go:{card:c.id}, c}));
+  const IDX_CARDS = CARDS.cards.map(c=> ({type: 'Card', label: c.n, sub: `${rarName(c.r)}${mapNo(c) != null ? ' · Map ' + mapNo(c) : ''} · ${c.ks.map(skL).join(', ') || 'no skills'}`, hay: c.hay, text: '', go: {card: c.id}, c}));
   let IDX = null;
-  function loadIdx(){
-    if(IDX) return IDX;
-    let rows = []; try{ rows = JSON.parse(hubGet('search-index.json')); }catch(e){ console.warn('search-index.json not loaded', e); }
-    return IDX = IDX_CARDS.concat(rows.map(r=> ({type:r[0], label:r[1], sub:r[2], hay:(r[1] + ' ' + r[2] + ' ' + r[3]).toLowerCase(), text:r[3], go:r[4]})));
-  }
+  function loadIdx(){ if(IDX) return IDX; let rows = []; try{ rows = JSON.parse(hubGet('search-index.json')); }catch(e){ console.warn('search-index.json not loaded', e); }
+    return IDX = IDX_CARDS.concat(rows.map(r=> ({type: r[0], label: r[1], sub: r[2], hay: (r[1] + ' ' + r[2] + ' ' + r[3]).toLowerCase(), text: r[3], go: r[4]}))); }
   const q = $('hubQ'), res = $('hubRes'); let hits = [], sel = -1;
   const mark = (s, terms)=>{ let h = esc(s); terms.forEach(t=>{ if(t.length < 2) return; h = h.replace(new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
-  function snippet(text, terms){
-    if(!text) return ''; const low = text.toLowerCase(); let i = -1;
-    for(const t of terms){ i = low.indexOf(t); if(i >= 0) break; }
-    if(i < 0) return text.slice(0, 140);
-    const a = Math.max(0, i - 50); return (a ? '…' : '') + text.slice(a, a + 160) + (a + 160 < text.length ? '…' : '');
-  }
+  function snippet(text, terms){ if(!text) return ''; const low = text.toLowerCase(); let i = -1; for(const t of terms){ i = low.indexOf(t); if(i >= 0) break; }
+    if(i < 0) return text.slice(0, 140); const a = Math.max(0, i - 50); return (a ? '…' : '') + text.slice(a, a + 160) + (a + 160 < text.length ? '…' : ''); }
   function search(){
     const v = q.value.trim().toLowerCase(), terms = v.split(/\s+/).filter(Boolean);
     if(!terms.length){ res.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
@@ -184,7 +228,7 @@
     res.hidden = false; q.setAttribute('aria-expanded', 'true'); sel = hits.length ? 0 : -1; paint();
   }
   function paint(){ res.querySelectorAll('.hs-i').forEach(el=> el.setAttribute('aria-selected', String(+el.dataset.k === sel)));
-    const cur = $('hs-' + sel); if(cur) cur.scrollIntoView({block:'nearest'}); q.setAttribute('aria-activedescendant', sel >= 0 ? 'hs-' + sel : ''); }
+    const cur = $('hs-' + sel); if(cur) cur.scrollIntoView({block: 'nearest'}); q.setAttribute('aria-activedescendant', sel >= 0 ? 'hs-' + sel : ''); }
   function pick(k){ const e = hits[k]; if(!e) return; res.hidden = true; q.setAttribute('aria-expanded', 'false'); q.blur(); hub.go(e.go); }
   q.addEventListener('input', search);
   q.addEventListener('focus', ()=>{ if(q.value.trim()) search(); });
@@ -192,17 +236,20 @@
     if(e.key === 'ArrowDown'){ e.preventDefault(); if(hits.length){ sel = (sel + 1) % hits.length; paint(); } }
     else if(e.key === 'ArrowUp'){ e.preventDefault(); if(hits.length){ sel = (sel - 1 + hits.length) % hits.length; paint(); } }
     else if(e.key === 'Enter'){ e.preventDefault(); pick(sel); }
-    else if(e.key === 'Escape'){ res.hidden = true; q.setAttribute('aria-expanded', 'false'); }
-  });
+    else if(e.key === 'Escape'){ res.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
   res.addEventListener('mousedown', e=>{ const it = e.target.closest('.hs-i'); if(it){ e.preventDefault(); pick(+it.dataset.k); } });
   document.addEventListener('mousedown', e=>{ if(!e.target.closest('.hs')){ res.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', e=>{ if(e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey){ e.preventDefault(); q.focus(); q.select(); } });
 
-  // ---------- theme toggle: auto -> light -> dark ----------
+  // ---------- theme: auto -> light -> dark ----------
   const tb = $('hubTheme'), root = document.documentElement;
-  // 2026-11-28 (HUB7): the theme button shows an emoji only
   const setTheme = t=>{ if(t === 'light' || t === 'dark') root.dataset.theme = t; else delete root.dataset.theme;
     tb.textContent = t === 'light' ? '☀️' : t === 'dark' ? '🌙' : '🌓'; tb.title = tb.ariaLabel = 'Colour theme: ' + (t || 'auto'); try{ localStorage.setItem('hub.theme', t || 'auto'); }catch(e){} };
   setTheme(root.dataset.theme || 'auto');
   tb.addEventListener('click', ()=>{ const cur = root.dataset.theme || 'auto'; setTheme(cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto'); });
+
+  // the first view: the #hash, else the last one open, else Actions (the artifact frame may drop the hash)
+  // a #view link opens that view; any other #id scrolls to it if it exists (doc anchors) and otherwise does nothing
+  window.addEventListener('hashchange', ()=>{ const h = location.hash.slice(1); if(!h) return; if($('p-' + h) || ALIAS[h]) return show(h); const el = $(h); if(el) el.scrollIntoView(); });
+  hub.start = ()=> show(location.hash.slice(1) || (()=>{ try{ return localStorage.getItem('hub.tab'); }catch(e){ return ''; } })() || 'actions');
 })();
