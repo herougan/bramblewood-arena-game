@@ -21,6 +21,13 @@ Verbatim (01:48): "Don't introduce forestry till realllly late in the game. Can 
 - [x] SKDIST3 (2026-12-05, docs/design/skdist3-2026-12-05.md): execute SKDIST2's Maps 21-40 card and map moves; Forestry off Maps 0-40; Maps 0-2 ants and bees spread; 3 new sea cards designed (not placed)
 - [ ] HUBDESIGN1: the skill list (Maps 0-20 list, 21-40 premieres) in the hub's Design tab
 - [ ] ART23: Wrong-Way Salmon redo and the 3 new sea cards (PixelLab needs the owner's sign-in)
+Verbatim (12:06): "I asked you to move the long grass before savannah, iliypad after pebble beach."
+Verbatim (13:37): "What I noticed in our biome selection: Looking at the art, I want more thematic but beautiful (but rather common not strange zones) from Map 0-40. Lets think on this together / Biome lighting: Can think on this. Also not enough cave (map-level not sub-map level). Need 2-3. / (My thoughts are because, thematically, Biome selects creatures, creatures select abilities and card packs, and gameplay-wise, it's hard for me, (well to first design fun abilities or trigger-actions), but also to assign them to creatures that don't fit.) / (Add a call in Map cards, like rejecting art, it represents "Please add a card here, that potentially could have this ability".) / (By the way, are you able to see my art rejected flags? Do you always have to have me approve your sql statements to edit them? There aint no otehr way? Like creating another API key, put it in an exe, and run that one instead?)"
+- [ ] MAPORDER3: The Long Grass to 16 (before Savanna Reaches), Lilypad Reach to 4 (after Pebble Beach)
+- [ ] PERF1205c/d: map canvases, older-Chromium repaints, boot weight (19 MB page)
+- [ ] BIOME2: Maps 0-40 lineup of common, beautiful zones; 2-3 map-level caves; lighting plan (design + decisions, think together)
+- [ ] ADMINREQ1: admin "please add a card here with this ability" request on map cards; art flags and requests hide themselves once met (no database writes needed)
+- [ ] ART23 also: the owner's 3 art flags (tardigrade, plague-gnat-cloud, mudpuppy)
 
 ## 12-02 23:08 Owner: Prepare, top-down battlefields
 Verbatim: "New skill Prepare. Can be laid somewhere between Map 18-28. The battlefields, can you generate some samples of them from a topdown view, so it looks like im placing creatures directly onto the field? Highlight the from the top view". Asked what Prepare does; owner: "-N wait to a random ally 'waiting' card".
