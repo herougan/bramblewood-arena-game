@@ -4,6 +4,27 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**LORD1-1. The Lord set and where each sits** · Decide · Skills · asked 2026-12-06
+- 17 Lords on Maps 0-40, one map each (Herbalist +1). New: Ring of Horns (your all-allies Armor), Slipstream (Flying), Provisioner (Delivery, Foraging), Lead Hunter (Pounce), Quillmaster (Thorns), Gravedigger (On Perish), Bloodletter (Bleed), Colony Queen (Swarm). Built, now classed as Lords: Moonpull (Tide), Shock Attunement, Amplifier. Each sits on a map with 2+ cards of its family.
+  - a) This set and these homes
+  - b) Only the new ones for the families you listed (On Perish, Swarm, Bleed, Armor, Flying)
+  - c) Keep the 6 Lords
+- **Default:** a
+
+**LORD1-2. The bird height map** · Decide · Maps · asked 2026-12-06
+- Frigate Rock: a tropical sea stack, the advanced Gannet Cliffs (boobies are the gannets' cousins; frigatebirds rob them in the air). A side map of Gannet Cliffs that opens after Map 12; Dogfighter lives here. Own field Updraft: flyers are Quick. Nothing is displaced.
+  - a) Side map Frigate Rock
+  - b) Retheme The Canopy (18) as a main bird map
+  - c) No bird map; Dogfighter stays on Gannet Cliffs
+- **Default:** a
+
+**LORD1-3. When Ring of Horns fires** · Decide · Skills · asked 2026-12-06
+- Your signature-lord on the Musk Ox Matriarch (Wolfsbane Tundra): every ally +1 Armor for a round.
+  - a) On Emerge
+  - b) Once a fight, the first time it is Struck
+  - c) Every 3rd round
+- **Default:** a
+
 **RARPOW1-2. Power creep after Map 20** · Decide · Balance · asked 2026-12-06
 - Against your targets, Maps 1-20 cards sit on the line (median -0.2), but Maps 21-30 are 12 points over and 31-40 13 over: the budget's map term grows cards faster than your -10 to +10 slope. Starters sit 24 under even with their -5.
   - a) Lower the budget's map term to your slope, then re-fit Maps 21-40 down once cards and skills settle
