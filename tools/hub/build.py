@@ -25,7 +25,7 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 LIMIT = 1_500_000; MAX_FILES = 495
 TABS = ['actions', 'cards', 'skills', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
 FRAMES = ['lab', 'playground']                                                         # views that are a framed page
-SIX = ['actions', 'cards', 'biomes', 'art', 'vfx', 'docs']
+SIX = ['actions', 'cards', 'biomes', 'vfx', 'docs']   # 2026-12-06 (HUB6b): five tabs; the Art views are inside Biomes (the name SIX is kept for the tab list)
 
 # 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
 # (the 🧩 Effects tab) are remade from the built game whenever index.html is newer than a doc or a doc's stamp "(build <id>)" is not version.json's build id.
@@ -125,6 +125,8 @@ def check(shots=True):
                     pg.click('#cdBody [data-cedit]'); pg.wait_for_timeout(300)
                     ed = pg.evaluate("document.querySelectorAll('#cdEdit:not([hidden]) input[data-stat]').length")
                 pg.keyboard.press('Escape')
+                pg.evaluate("location.hash = 'art'"); pg.wait_for_timeout(600); ai = pg.evaluate(ART_JS)
+                if w == 1366: print(f'  art queue: {len(ai)} cards listed, thumbs checked against their own art'); ok = art_thumb_ok(ai) and ok
                 pg.evaluate("location.hash = 'budget'"); pg.wait_for_timeout(600)
                 tiles = pg.evaluate("document.querySelectorAll('#hbSum .sc-tile').length + '/' + document.querySelectorAll('#hbBody input[data-const]').length")
                 pg.evaluate("location.hash = 'costs'"); pg.wait_for_timeout(600)
@@ -149,7 +151,41 @@ def check(shots=True):
             b.close()
         srv.shutdown()
         if errs: print('FAIL: page errors', errs[:4]); ok = False
+    ok = check_art_flags() and ok
     print('hub check:', 'ok' if ok else 'FAILED'); return ok
+
+def check_art_flags():
+    """2026-12-06 (HUB6b): the hide rule (a stamped flag shows only while its stamp equals the game's art stamp) and each flag / redo thumb is its own card's art."""
+    import base64, io
+    from PIL import Image, ImageChops, ImageStat
+    ok = True; j = json.load(open(os.path.join(OUT, 'art-flags-check.json')))
+    for f in j['all']:
+        want = (not f['stamp']) or f['stamp'] == f['cur']
+        if want != (f['id'] in j['shown']): print(f"FAIL: art flag {f['id']} is {'hidden' if want else 'shown'} against the hide rule (stamp {f['stamp']}, game {f['cur']})"); ok = False
+    for cid in ('mudpuppy', 'plague-gnat-cloud'):   # re-arted 2026-11-26, after their flags
+        if cid in j['shown']: print(f'FAIL: {cid} was re-arted after its flag and must be hidden'); ok = False
+    return ok
+
+ART_JS = """() => [...document.querySelectorAll('#p-art .aq-i')].map(li=>{ const id = li.querySelector('[data-card-open]').dataset.cardOpen, c = CARDS.cards.find(x=> x.id === id), th = li.querySelector('.th.img');
+  return {id, t: c ? c.t : -9, x: th ? th.style.getPropertyValue('--x') : '', y: th ? th.style.getPropertyValue('--y') : '', cols: CARDS.cols}; })"""
+
+def art_thumb_ok(items):
+    """each listed card's tile in cards-thumbs.webp is that card's own art (canonical/cards.json), at the position the page points to"""
+    import base64, io
+    from PIL import Image, ImageChops, ImageStat
+    ok = True; sheet = Image.open(os.path.join(OUT, 'cards-thumbs.webp')).convert('RGBA'); T = 80
+    canon = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))}
+    if not items: print('FAIL: the Art queue lists no card'); return False
+    for it in items:
+        if it['t'] < 0 or int(it['x']) != it['t'] % it['cols'] or int(it['y']) != it['t'] // it['cols']: print(f"FAIL: art thumb of {it['id']} points at the wrong tile ({it})"); ok = False; continue
+        a = canon[it['id']].get('art') or ''
+        if not a.startswith('data:image'): continue
+        own = Image.open(io.BytesIO(base64.b64decode(a.split(',', 1)[1]))).convert('RGBA').resize((T, T))
+        tile = sheet.crop(((it['t'] % it['cols']) * T, (it['t'] // it['cols']) * T, (it['t'] % it['cols'] + 1) * T, (it['t'] // it['cols'] + 1) * T))
+        bg = Image.new('RGBA', (T, T), (128, 128, 128, 255))   # cut-outs are compared over grey; own tiles differ by 6-8, another card's by 30-140
+        d = sum(ImageStat.Stat(ImageChops.difference(Image.alpha_composite(bg, own).convert('RGB'), Image.alpha_composite(bg, tile).convert('RGB'))).mean) / 3
+        if d > 25: print(f"FAIL: the thumb of {it['id']} is not its own art (difference {d:.0f})"); ok = False
+    return ok
 
 def run_build_hub():
     env = dict(os.environ); env.setdefault('HUB_URL', HUB_URL); env['PYTHONHASHSEED'] = '0'  # fixed hash seed: set order, and so the page, is the same every build (diffable)

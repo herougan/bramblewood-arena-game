@@ -61,7 +61,7 @@ function budget(){
       cards.push({id, n: d.name, i: d.icon || '', r: d.rarity || '', sp: d.species || '', an: d.animal || '', ar: (d.archetypes || []).slice(0, 6), src, om, ml: ml ? [ml.n, ml.loc] : null, pk,
         b: base, c: d.cost || 0, w: d.wait || 0, ks: [...keys].filter(k=> k !== 'triggers').sort(), trig: ((d.effects || {}).triggers || []).length,
         tok: !!d.token, test: !!d.test, hid: !!d.hidden, un: !!d.unattainable, egg: (()=>{ try{ return isEasterEgg(d); }catch(e){ return !!d.easterEgg; } })(),
-        fl: d.flavor || '', lv});
+        fl: d.flavor || '', as: (()=>{ try{ return artSig(d.art); }catch(e){ return ''; } })(), lv});  // 2026-12-06 (HUB6b): the game's own art stamp, to hide an art flag once the art changed
     });
     const skills = [], seen = new Set();
     [].concat(typeof SKILL_DEFS !== 'undefined' ? SKILL_DEFS : [], typeof PASSIVE_DEFS !== 'undefined' ? PASSIVE_DEFS : []).forEach(s=>{

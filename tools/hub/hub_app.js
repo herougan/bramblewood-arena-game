@@ -10,8 +10,7 @@
 
   // ---------- views, tabs and lazy panels ----------
   // 2026-12-06 (HUB5Xb): + Biomes -> 👹 Special monsters (the monster editor, balance_edit_tab.js); the Skills and costs view holds the cost and budget editors
-  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters']],
-    art: [['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],
+  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters'], ['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],  // 2026-12-06 (HUB6b, owner 12:27: "Art page and biomes page can be fused"): Art is a part of Biomes
     vfx: [['vfx', '✨ Effects'], ['lab', '🔬 Effects Lab', 1], ['playground', '🧪 VFX Playground', 1]], docs: [['docs', '📖 Docs']]};  // 2026-12-06 (HUB6): a third item = a framed page opened from the Effects page, not in the view bar
   const ALIAS = {master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'skills',
     units: 'cards', costs: 'skills', ucosts: 'skills', decks: 'biomes', design: 'biomes', progress: 'biomes', curves: 'biomes', curve: 'biomes', difficulty: 'biomes',

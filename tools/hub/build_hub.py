@@ -142,6 +142,19 @@ FLAGS = json.load(open(os.path.join(ROOT, 'tools', 'hub', 'live_flags.json'), en
 WANTS = FLAGS.get('cardWants') or {}
 CANON = json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))
 _canon = {c['id']: c for c in CANON}
+# 2026-12-06 (HUB6b, owner 12:28: "the art beside the name is wrong"): the flags are read from canonical/cards.json (artReview, folded by FOLD9) plus any live row not folded yet.
+# The game's rule (arena_app.js artReviewOf): a flag with an art stamp hides once the card's art differs from it. The stamp to compare is the game's own (`as`, from card_data.js).
+_cur_art = {c['id']: c.get('as') for c in CD['cards']}
+_fl = {}
+for _c in CANON:
+    _r = _c.get('artReview') or {}
+    if _r.get('status') == 'rejected' and _r.get('art'): _fl[_c['id']] = {'id': _c['id'], 'name': _c['name'], 'at': _r.get('at') or '', 'reason': _r.get('reason') or '', 'stamp': _r['art']}
+for _f in FLAGS.get('artFlags', []): _fl.setdefault(_f['id'], dict(_f, stamp=''))
+FLAGS_ALL = sorted(_fl.values(), key=lambda f: f['at'])
+FLAGS['artFlags'] = [f for f in FLAGS_ALL if not f['stamp'] or f['stamp'] == _cur_art.get(f['id'])]   # a changed art hides its flag
+FLAGS_HIDDEN = [f['id'] for f in FLAGS_ALL if f not in FLAGS['artFlags']]
+json.dump({'shown': [f['id'] for f in FLAGS['artFlags']], 'all': [{'id': f['id'], 'stamp': f['stamp'], 'cur': _cur_art.get(f['id'])} for f in FLAGS_ALL]}, open(os.path.join(OUT, 'art-flags-check.json'), 'w'))  # read by tools/hub/build.py's check
+print('art flags:', [f['id'] for f in FLAGS['artFlags']], '· hidden (art changed):', FLAGS_HIDDEN)
 LIVE = [c for c in CD['cards'] if not c['test'] and not c['egg']]  # test cards and masked Easter eggs stay out of the hub
 print('cards:', len(LIVE), 'of', len(CD['cards']), '· skills', len(CD['skills']), '· maps', len(CD['maps']), '· game', CD.get('game'))
 
@@ -185,13 +198,13 @@ for c in LIVE:
     if c['tok']: x['tok'] = 1
     if c['un']: x['un'] = 1
     if c['id'] in _flag: x['af'] = 1
-    elif ar.get('status') == 'rejected': x['af'] = 2
+    elif ar.get('status') == 'rejected' and not ar.get('art'): x['af'] = 2
     cards_list.append(x)
     det = {'lv': c['lv'], 'fl': c['fl'], 'ar': c['ar'], 'f': _fights.get(c['id'], [])[:30], 'nf': len(_fights.get(c['id'], []))}
     _cn = (_canon.get(c['id']) or {}).get('creatorNote') or ''
     if _cn: det['cn'] = ('…' if len(_cn) > 300 else '') + _cn[-300:]  # 2026-12-06 (HUB5Xb): the end of its creatorNote, shown in the Edit mode
     if c['id'] in _flag: det['flag'] = [_flag[c['id']].get('reason') or '', (_flag[c['id']].get('at') or '')[:10]]
-    elif ar.get('status') == 'rejected': det['redo'] = ar.get('reason', '')
+    elif ar.get('status') == 'rejected' and not ar.get('art'): det['redo'] = ar.get('reason', '')
     cards_detail[c['id']] = det
 _maps_list = [{'id': m['id'], 'num': m['num'], 'name': m['name'], 'side': m['side']} for m in CD['maps'] if m['num'] is not None]
 CARDS_JSON = _js({'cols': cols, 'maps': _maps_list, 'skills': {k: v for k, v in _sk_names.items() if k in _used_sk}, 'wants': WANTS, 'flagsPulled': FLAGS.get('pulled'), 'cards': cards_list})
@@ -332,7 +345,7 @@ SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true"
 HUB_JS = _hubdir('hub_app.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
 FONT_LINK = '<link rel="stylesheet" href="fonts/fonts.css">' if _fonts else '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">'
-TABS6 = [('actions', '🎯', 'Actions'), ('cards', '🎴', 'Cards'), ('biomes', '🗺️', 'Biomes'), ('art', '🎨', 'Art'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
+TABS6 = [('actions', '🎯', 'Actions'), ('cards', '🎴', 'Cards'), ('biomes', '🗺️', 'Biomes'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
 _tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l}</span></button>' for g, i, l in TABS6)
 index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bramblewood Master Hub</title>
@@ -358,8 +371,8 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <section class="panel" id="p-biomes" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(BIOMES_HTML)}</section>
 <section class="panel" id="p-fields" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(FIELDS_HTML)}</section>
 <section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-biomes" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
-<section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-art" hidden>{lazy(ART_HTML)}</section>
-<section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-art" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
+<section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(ART_HTML)}</section>
+<section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-biomes" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
 <section class="panel" id="p-vfx" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_HTML}</section>
 <section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="Effects Lab" data-src="effects.html"></iframe></section>
 <section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="VFX Playground" data-src="playground.html"></iframe></section>

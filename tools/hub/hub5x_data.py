@@ -282,13 +282,13 @@ def art_queue(root, cd, flags, md, canon, thumb):
     fl = flags.get('artFlags', [])
     li = ''.join(f'<li class="aq-i">{thumb(f["id"])}<span><button type="button" class="cardlink" data-card-open="{E(f["id"])}">{E(f.get("name") or f["id"])}</button>'
                  f'<small>flagged {E((f.get("at") or "")[:10])}</small><span class="aq-why">{E(f.get("reason") or "(no reason given)")}</span></span></li>' for f in fl)
-    parts.append(f'<section class="aq"><h3>🚩 Your art flags <small>{len(fl)}</small></h3><p class="note">Live admin rows (card_overrides artReview, pulled {E(pulled)} with the read-only SQL in tools/hub/live_flags.json).</p><ul class="aq-l">{li or "<li>None open.</li>"}</ul></section>')
+    parts.append(f'<section class="aq"><h3>🚩 Your art flags <small>{len(fl)}</small></h3><p class="note">Your flags in canonical/cards.json (artReview, with the art stamp) plus live rows not folded yet (pulled {E(pulled)}, tools/hub/live_flags.json). A flag hides once the card\'s art changed (the game\'s rule).</p><ul class="aq-l">{li or "<li>None open.</li>"}</ul></section>')
     for f in fl: search.append(['Art', f'Art flag: {f.get("name") or f["id"]}', f.get('at', '')[:10], f.get('reason') or '', {'tab': 'art', 'el': 'aq-flags'}])
     # 2. the redo list in canonical/cards.json (artReview rejected)
-    redo = [c for c in canon if (c.get('artReview') or {}).get('status') == 'rejected']
+    redo = [c for c in canon if (c.get('artReview') or {}).get('status') == 'rejected' and not c['artReview'].get('art')]   # 2026-12-06 (HUB6b): a stamped one is a flag of yours (above)
     li = ''.join(f'<li class="aq-i">{thumb(c["id"])}<span><button type="button" class="cardlink" data-card-open="{E(c["id"])}">{E(c["name"])}</button>'
                  f'<span class="aq-why">{E(c["artReview"].get("reason", ""))}</span></span></li>' for c in redo)
-    parts.append(f'<section class="aq"><h3>♻️ Art redo list <small>{len(redo)}</small></h3><p class="note">Cards whose art is marked for a redo in canonical/cards.json (artReview); the reason holds the new subject.</p><ul class="aq-l">{li or "<li>None.</li>"}</ul></section>')
+    parts.append(f'<section class="aq"><h3>♻️ Art redo list <small>{len(redo)}</small></h3><p class="note">Cards whose art is marked for a redo in canonical/cards.json (artReview); the reason holds the new subject. The card is already renamed, its picture is still the old creature until redone.</p><ul class="aq-l">{li or "<li>None.</li>"}</ul></section>')
     for c in redo: search.append(['Art', f'Art redo: {c["name"]}', '', c['artReview'].get('reason', ''), {'tab': 'art', 'el': 'aq-redo'}])
     # 2026-12-06 (HUB6): the queue keeps your flags and the redo list; prompts, open art work, map art and cards without art left the build (the files stay)
     parts = [p.replace('<section class="aq">', f'<section class="aq" id="{i}">', 1) for p, i in zip(parts, ['aq-flags', 'aq-redo'])]
