@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 PACKS4-A2: the 8 Hamper cards take their new rarity and a Map 41 fit
+- Superb Lyrebird Super Rare (4/11, Confuse, learns Flying at Level 2), Migration Leader Very Rare (3/10, Flying + Inspiring), Elder Tortoise and Shepherd Rare, Weaver Bird, Pack Rat Looter, Chipmunk Stockpiler and Osprey Plunger Uncommon; each inside its band at Level 1 and Level 10, Levels 2-9 filled (LVLFILL1). budget2 passes again (it failed on Migration Leader and Elder Tortoise). Tool: tools/packs4a2_2026_12_06.js.
+
 ## 2026-12-06 Package FOLD9 (the owner's live card rows 11-19 .. 12-04 folded into cards.json; clearing proposed, not run)
 - 34 whole-card `card_overrides` rows (the owner's saves, laid over cards.json as whole cards, so players saw old stats and names) folded with FOLD8's rule (`tools/fold_server_overrides_2026_12_06.js`): effects on 24 cards, art flags on 3 (with the ADMINREQ1 art stamp), dmgType 3, levelSkills 2, limpet-clinger health, corpse-flower-beetle attack, tardigrade level 7. No deliberate renames: NAME1's names stand. The 154 other rows are already empty patches.
 - 9 of the 34 (camouflage-frog, dormouse, mountain-hare, lamprey, grass-viper, cypress-root-lurker, rot-swollen-carcass, water-shrew, booming-bittern) put the file over budget in card-pass / card-pool / budget2: their folded values were put back and their rows stay live (owner call FOLD9-1).
