@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package AUDIT1 - load size measured; `node tools/audit/run.js` audits the code
+- New `tools/audit/` (no game code touched): `run.js` writes `docs/audit/audit-<date>.md` and `.json` (each finding: file:line, what, fix, risk). `measure.js` (cold / warm load in headless Chromium), `coverage.js` (V8 + CSS coverage over a tour of menu, map, fight, codex, deck, camp grounds, nest, shop, settings), `static.js` (acorn: unreferenced functions, hot loops, timers, longest / deepest, duplicates, names, code-map gaps), `bytes.js`.
+- Test `tests/audit1-2026-12-06.js`: index.html and the built scripts may not grow past `tools/audit/budget.json` + 5%; the static pass runs on four small files.
 ## 2026-12-06 Package MAPSKILL - the Map cards skill panel: categories in order, split colours, Premieres
 - Owner 21:44 items 2 and 5. The panel lists New, Suggest New (beside New), To add, To remove, Don't include (black; Forestry and magic on Maps 0-40), carried, Suggested (carried), then Lord / Signature (yellow border, Signature with a shiny corner; `suggestLord` shows a "Suggest Lord" pill), each ranked by the map's biome and fields, then carriers. A pill can carry two inner pills (Counter + Suggest New). A two-state tile is split: left what it is, right what it becomes (To remove red | black, Suggest New blue | red). "Suggest New!" is "Suggest New". The hover says "Premieres: Map N" (and "planned Map M" when the table differs); the "No hit of its own", "none" and "One value" lines are gone. Test: `tests/mapskill-2026-12-06.js`.
 ## 2026-12-06 Package UIFIX5 - board frames only on The Morel Hollow; no low rain flash after a rain change
