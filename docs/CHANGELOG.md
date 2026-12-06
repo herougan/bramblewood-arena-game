@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package FOLD9b - the owner's 9 held redesigns in the file, numbers from card tests
+- Owner 11:30 (FOLD9-1 b: his redesigns gameplay-first, the budget a guide): the 9 cards whose live rows FOLD9 kept take his skills on today's cards, numbers re-fitted from `tools/card_balance.js` tests against their map band's peers (`tools/fold9b_2026_12_06.js`; numbers in each `creatorNote`). Level 1: Camouflage Frog 3/8 Tide, Poison 2; Dormouse 1/5 Foraging 1, Nocturnal 1 (+2 Health at night); Mountain Hare 2/8 Quick, Evasive; Lamprey 2/9 Sap; European Adder 1/4 Ambush 2, Strangle 1; Black Caiman 3/11 Guardian, Strangle 4; Blowfly Maggots 2/10 Spawner (Level 3 On Death spawn 3); Water Shrew 1/5 Nocturnal 1 (Level 2 Pounce, Level 3 Poison); Eurasian Bittern 2/6 Intimidate 2, Enfeeble 1, Nocturnal 2. Levels 2-9 by the LVLFILL1 fill.
+- Outside their band on the tests: Black Caiman (Level 1-9) and Water Shrew (Level 3-4), on the owner-card list (`tools/pipeline/config.json`); `tests/budget2` honours that list for these cards.
+- Proposed, not applied: `supabase/proposed/fold9b-2026-12-06.sql` clears their 9 live rows. Road: Map 6 gets harder (6-8 The Alligator King 40 -> 8%: Blowfly Maggots), a swap pass follows.
+
 ## 2026-12-06 HUB7: Skill premieres is back in Biomes; the hub names skills as the game does
 - Hub only, no game code (owner 13:32: "add back the list of premier skills per map list", "What does the skill Overwhelm do?"). Biomes has a Skill premieres view beside Field premieres: one row per map in road order (side maps under their map), with the skills that premiere there, the ones its cards use from earlier maps and its Lord / Signature skills. The skill survey's per-map appendix shows in Docs again. Skills carry the game's name (Stampede, not `overwhelm`; Constrict, Sleeping Powder, Progeny, Exploit, Broodmother, Speed) with the data key only in a tooltip; `build.py` checks the view and that no chip shows a data key where a label exists.
 ## 2026-12-06 Package NAV4 - one nav map (Tier 1 pages, one Tier 2 row), one top bar
