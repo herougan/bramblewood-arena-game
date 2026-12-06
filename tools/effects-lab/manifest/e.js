@@ -144,7 +144,7 @@ R({id:'map-dragon-scale-node', stage:'map', inGameHook:'renderConquestSubTab: .m
 R({id:'map-dragon-scale-found', stage:'ui', inGameHook:'rollDragonScale → fxHook(\'dragonScaleFound\', {index, total}) over the results', variants:[{key:'A', label:'The scale flips up, red glint, 2/8 → 3/8', play:async ctx=>{ await X().scaleFound({index:3, total:8, host:ctx.root}); }}]}); // 2026-10-18 (audit E4): there are 8 scales (DRAGON_SCALE_NODES), not 10
 
 // ---- feature spots: each opens in its own way (fxHook('mapSpotUnlock') in activateSpot) ----
-Object.keys(X().SPOT_LOOK).filter(k=> !/^shop[2-5]$/.test(k)) /* 2026-12-03 (FIXC2): shop4/5 (PACKS3b) have no inventory row either, same as shop2/3 */.forEach(k=>{
+Object.keys(X().SPOT_LOOK).filter(k=> !/^(shop[2-5]|hamper)$/.test(k)) /* 2026-12-03 (FIXC2): shop4/5 (PACKS3b) have no inventory row either, same as shop2/3; 2026-12-06 (TESTFIX32): nor the Hamper's spot (PACKS4-A) */.forEach(k=>{
   const L = X().SPOT_LOOK[k], vs = [{key:'A', label:L.icon + ' lifts off the map and opens (' + L.open + ')', play:async ctx=>{ const s = ctx.map.spot; s.querySelector('.map-spot-ico').textContent = L.icon; await ctx.wait(150); await X().spotUnlock(k, s, {host:ctx.root}); }}];
   if(k === 'deck') vs.push({key:'B', label:'The same, played on the spot itself (smaller)', play:async ctx=>{ const s = ctx.map.spot; await ctx.wait(150); await X().spotUnlock(k, s, {host:ctx.root, inPlace:true}); }});
   R({id:'map-spot-' + k, stage:'map', inGameHook:'activateSpot (first visit) → fxHook(\'mapSpotUnlock\', spotEl, \'' + k + '\')', note:'Plays over the next screen, since the game switches to the new place at once.', variants:vs});

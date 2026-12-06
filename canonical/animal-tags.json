@@ -93,10 +93,10 @@
    "art": 53,
    "ee": 8,
    "flavor": 14,
-   "icon": 58,
-   "name": 696,
+   "icon": 59,
+   "name": 694,
    "proposed": 20,
-   "type": 99
+   "type": 100
   },
   "topGroups": {
    "hummingbird": 44,
@@ -169,7 +169,7 @@
   },
   {
    "id": "crossed-eyes",
-   "name": "Crossed-Eyes",
+   "name": "Rock Pigeon",
    "animal": "pigeon",
    "subtype": null,
    "why": "a cross-eyed little bird (🐦); proposed: a pigeon"
@@ -190,7 +190,7 @@
   },
   {
    "id": "thornwood-palisade",
-   "name": "Thornwood Palisade",
+   "name": "Hedgehog",
    "animal": "hedgehog",
    "subtype": "structure",
    "why": "a wall of stakes; proposed: a hedgehog (all spines)"
@@ -339,7 +339,7 @@
   },
   {
    "id": "dolphin-knight",
-   "name": "Dolphin Outrider",
+   "name": "Helmeted Dolphin",
    "icon": "🐬",
    "creature": true,
    "animal": "dolphin",
@@ -349,13 +349,14 @@
   },
   {
    "id": "bee-knight",
-   "name": "Bee Warden",
+   "name": "Western Honey Bee",
    "icon": "🐝",
    "creature": true,
    "animal": "bee",
    "group": "bee",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "bee-drone",
@@ -369,7 +370,7 @@
   },
   {
    "id": "caustic-scorpion",
-   "name": "Caustic Scorpion",
+   "name": "Scorpion",
    "icon": "🦂",
    "creature": true,
    "animal": "scorpion",
@@ -541,7 +542,7 @@
   },
   {
    "id": "bramblewood-lynx",
-   "name": "Bramblewood Lynx",
+   "name": "Lynx",
    "icon": "🐈‍⬛",
    "creature": true,
    "animal": "lynx",
@@ -571,13 +572,14 @@
   },
   {
    "id": "silverback-brawler",
-   "name": "Silverback Brawler",
+   "name": "Mountain Gorilla",
    "icon": "🦍",
    "creature": true,
    "animal": "gorilla",
    "group": "ape",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "trapdoor-spider",
@@ -601,7 +603,7 @@
   },
   {
    "id": "compost-grub",
-   "name": "Compost Grub",
+   "name": "Chafer Grub",
    "icon": "🪱",
    "creature": true,
    "animal": "grub",
@@ -637,7 +639,7 @@
   },
   {
    "id": "cricket-drummer",
-   "name": "Cricket Drummer",
+   "name": "Field Cricket",
    "icon": "🦗",
    "creature": true,
    "animal": "cricket",
@@ -647,7 +649,7 @@
   },
   {
    "id": "carrion-fly-swarm",
-   "name": "Carrion Fly Swarm",
+   "name": "Carrion Fly",
    "icon": "🪰",
    "creature": true,
    "animal": "carrion fly",
@@ -657,13 +659,14 @@
   },
   {
    "id": "monarch-wingblade",
-   "name": "Monarch Wingblade",
+   "name": "Monarch Butterfly",
    "icon": "🦋",
    "creature": true,
    "animal": "monarch butterfly",
    "group": "butterfly",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "bramble-sprout",
@@ -806,7 +809,7 @@
   },
   {
    "id": "quillguard",
-   "name": "Quillguard",
+   "name": "Porcupine",
    "icon": "🦔",
    "creature": true,
    "animal": "porcupine",
@@ -817,7 +820,7 @@
   },
   {
    "id": "komodo-warlord",
-   "name": "Komodo Warlord",
+   "name": "Komodo Dragon",
    "icon": "🦎",
    "creature": true,
    "animal": "komodo dragon",
@@ -848,7 +851,7 @@
   },
   {
    "id": "badger-berserker",
-   "name": "Badger Berserker",
+   "name": "Badger",
    "icon": "🦡",
    "creature": true,
    "animal": "badger",
@@ -868,7 +871,7 @@
   },
   {
    "id": "crocodile-ambusher",
-   "name": "Crocodile Ambusher",
+   "name": "Nile Crocodile",
    "icon": "🐊",
    "creature": true,
    "animal": "crocodile",
@@ -938,7 +941,7 @@
   },
   {
    "id": "octopus-tactician",
-   "name": "Octopus Tactician",
+   "name": "Common Octopus",
    "icon": "🐙",
    "creature": true,
    "animal": "octopus",
@@ -988,13 +991,14 @@
   },
   {
    "id": "snapstick-turtle",
-   "name": "Snapstick Turtle",
+   "name": "Snapping Turtle",
    "icon": "🐢",
    "creature": true,
    "animal": "snapping turtle",
    "group": "turtle",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "chipmunk-stockpiler",
@@ -1078,13 +1082,13 @@
   },
   {
    "id": "fawn-scout",
-   "name": "Fawn Scout",
+   "name": "White-tailed Deer",
    "icon": "🦌",
    "creature": true,
    "animal": "deer",
    "group": "deer",
    "subtype": null,
-   "how": "name"
+   "how": "type"
   },
   {
    "id": "antler-skirmisher",
@@ -1148,7 +1152,7 @@
   },
   {
    "id": "beaver-builder",
-   "name": "Beaver Builder",
+   "name": "Beaver",
    "icon": "🦫",
    "creature": true,
    "animal": "beaver",
@@ -1188,13 +1192,14 @@
   },
   {
    "id": "grass-viper",
-   "name": "Grass Viper",
+   "name": "European Adder",
    "icon": "🐍",
    "creature": true,
    "animal": "viper",
    "group": "snake",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "adder-ambusher",
@@ -1208,7 +1213,7 @@
   },
   {
    "id": "constrictor-coil",
-   "name": "Constrictor Coil",
+   "name": "Burmese Python",
    "icon": "🐍",
    "creature": true,
    "animal": "python",
@@ -1330,7 +1335,7 @@
   },
   {
    "id": "cataphract-destrier",
-   "name": "Gilded Roadwarden",
+   "name": "Barded Horse",
    "icon": "🐴",
    "creature": true,
    "animal": "horse",
@@ -1430,7 +1435,7 @@
   },
   {
    "id": "mallard-marauder",
-   "name": "Mallard Marauder",
+   "name": "Mallard",
    "icon": "🦆",
    "creature": true,
    "animal": "mallard",
@@ -1450,17 +1455,18 @@
   },
   {
    "id": "sand-widow",
-   "name": "Sand Widow",
+   "name": "Black Widow",
    "icon": "🦂",
    "creature": true,
    "animal": "widow spider",
    "group": "spider",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "orca-vanguard",
-   "name": "Orca Vanguard",
+   "name": "Orca",
    "icon": "🐋",
    "creature": true,
    "animal": "orca",
@@ -1481,7 +1487,7 @@
   },
   {
    "id": "stone-turtle-warden",
-   "name": "Stone Turtle Warden",
+   "name": "Painted Turtle",
    "icon": "🐢",
    "creature": true,
    "animal": "turtle",
@@ -1531,7 +1537,7 @@
   },
   {
    "id": "eagle-sharpshooter",
-   "name": "Eagle Sharpshooter",
+   "name": "Quivered Eagle",
    "icon": "🦅",
    "creature": true,
    "animal": "eagle",
@@ -1646,7 +1652,7 @@
   },
   {
    "id": "jaguar-stalker",
-   "name": "Jaguar Stalker",
+   "name": "Jaguar",
    "icon": "🐆",
    "creature": true,
    "animal": "jaguar",
@@ -1656,7 +1662,7 @@
   },
   {
    "id": "toucan-courier",
-   "name": "Toucan Courier",
+   "name": "Toco Toucan",
    "icon": "🦜",
    "creature": true,
    "animal": "toucan",
@@ -1687,7 +1693,7 @@
   },
   {
    "id": "acacia-giraffe",
-   "name": "Acacia Giraffe",
+   "name": "Giraffe",
    "icon": "🦒",
    "creature": true,
    "animal": "giraffe",
@@ -1697,7 +1703,7 @@
   },
   {
    "id": "savanna-cheetah",
-   "name": "Savanna Cheetah",
+   "name": "Cheetah",
    "icon": "🐆",
    "creature": true,
    "animal": "cheetah",
@@ -1707,7 +1713,7 @@
   },
   {
    "id": "dust-hyena",
-   "name": "Dust Hyena",
+   "name": "Spotted Hyena",
    "icon": "🐕",
    "creature": true,
    "animal": "hyena",
@@ -1737,7 +1743,7 @@
   },
   {
    "id": "snow-owl-sentinel",
-   "name": "Snow Owl Sentinel",
+   "name": "Snowy Owl",
    "icon": "🦉",
    "creature": true,
    "animal": "snowy owl",
@@ -1757,7 +1763,7 @@
   },
   {
    "id": "arctic-fox-raider",
-   "name": "Arctic Fox Raider",
+   "name": "Arctic Fox",
    "icon": "🦊",
    "creature": true,
    "animal": "arctic fox",
@@ -1787,7 +1793,7 @@
   },
   {
    "id": "clownfish-scout",
-   "name": "Clownfish Scout",
+   "name": "Clownfish",
    "icon": "🐠",
    "creature": true,
    "animal": "clownfish",
@@ -1807,7 +1813,7 @@
   },
   {
    "id": "moray-ambusher",
-   "name": "Moray Ambusher",
+   "name": "Moray Eel",
    "icon": "🐍",
    "creature": true,
    "animal": "moray eel",
@@ -1818,7 +1824,7 @@
   },
   {
    "id": "sea-turtle-elder",
-   "name": "Sea Turtle Elder",
+   "name": "Green Sea Turtle",
    "icon": "🐢",
    "creature": true,
    "animal": "sea turtle",
@@ -1828,7 +1834,7 @@
   },
   {
    "id": "coral-polyp-colony",
-   "name": "Coral Polyp Colony",
+   "name": "Coral",
    "icon": "🪸",
    "creature": true,
    "animal": "coral",
@@ -1870,13 +1876,14 @@
   },
   {
    "id": "rockslide-ram",
-   "name": "Rockslide Ram",
+   "name": "Bighorn Sheep",
    "icon": "🐏",
    "creature": true,
    "animal": "ram",
    "group": "sheep",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "peak-condor",
@@ -1890,7 +1897,7 @@
   },
   {
    "id": "bog-leech",
-   "name": "Bog Leech",
+   "name": "Medicinal Leech",
    "icon": "🩸",
    "creature": true,
    "animal": "leech",
@@ -1900,7 +1907,7 @@
   },
   {
    "id": "swamp-alligator",
-   "name": "Swamp Alligator",
+   "name": "American Alligator",
    "icon": "🐊",
    "creature": true,
    "animal": "alligator",
@@ -1961,7 +1968,7 @@
   },
   {
    "id": "stalactite-golem",
-   "name": "Stalactite Pill Bug",
+   "name": "Common Pill Bug",
    "icon": "🗿",
    "creature": true,
    "animal": "pill bug",
@@ -2003,7 +2010,7 @@
   },
   {
    "id": "ash-cloud-condor",
-   "name": "Ash Cloud Condor",
+   "name": "Andean Condor",
    "icon": "🦅",
    "creature": true,
    "animal": "condor",
@@ -2064,7 +2071,7 @@
   },
   {
    "id": "pinecone-sapper",
-   "name": "Pinecone Sapper",
+   "name": "Pangolin",
    "icon": "🌰",
    "creature": true,
    "animal": "pangolin",
@@ -2085,7 +2092,7 @@
   },
   {
    "id": "timber-wolf-pack",
-   "name": "Timber Wolf Pack Leader",
+   "name": "Grey Wolf",
    "icon": "🐺",
    "creature": true,
    "animal": "wolf",
@@ -2105,7 +2112,7 @@
   },
   {
    "id": "gull-thief",
-   "name": "Gull Thief",
+   "name": "Herring Gull",
    "icon": "🕊️",
    "creature": true,
    "animal": "gull",
@@ -2145,7 +2152,7 @@
   },
   {
    "id": "mangrove-mudskipper",
-   "name": "Mangrove Mudskipper",
+   "name": "Mudskipper",
    "icon": "🐟",
    "creature": true,
    "animal": "mudskipper",
@@ -2155,7 +2162,7 @@
   },
   {
    "id": "mangrove-monitor",
-   "name": "Mangrove Monitor",
+   "name": "Water Monitor",
    "icon": "🦎",
    "creature": true,
    "animal": "monitor lizard",
@@ -2175,7 +2182,7 @@
   },
   {
    "id": "mangrove-kingfisher",
-   "name": "Mangrove Kingfisher",
+   "name": "Kingfisher",
    "icon": "🐦",
    "creature": true,
    "animal": "kingfisher",
@@ -2236,7 +2243,7 @@
   },
   {
    "id": "ravenous-wolverine",
-   "name": "Ravenous Wolverine",
+   "name": "Wolverine",
    "icon": "🦡",
    "creature": true,
    "animal": "wolverine",
@@ -2276,7 +2283,7 @@
   },
   {
    "id": "open-ocean-hermit-crab",
-   "name": "Open-Ocean Hermit Crab",
+   "name": "Hermit Crab",
    "icon": "🦀",
    "creature": true,
    "animal": "hermit crab",
@@ -2286,7 +2293,7 @@
   },
   {
    "id": "reef-manta-glider",
-   "name": "Reef Manta Glider",
+   "name": "Reef Manta Ray",
    "icon": "🐡",
    "creature": true,
    "animal": "manta ray",
@@ -2296,7 +2303,7 @@
   },
   {
    "id": "narwhal-lancer",
-   "name": "Narwhal Lancer",
+   "name": "Narwhal",
    "icon": "🐋",
    "creature": true,
    "animal": "narwhal",
@@ -2306,7 +2313,7 @@
   },
   {
    "id": "humpback-elder",
-   "name": "Humpback Elder",
+   "name": "Humpback Whale",
    "icon": "🐳",
    "creature": true,
    "animal": "humpback whale",
@@ -2316,7 +2323,7 @@
   },
   {
    "id": "dune-jackal",
-   "name": "Dune Jackal",
+   "name": "Golden Jackal",
    "icon": "🐕",
    "creature": true,
    "animal": "jackal",
@@ -2377,7 +2384,7 @@
   },
   {
    "id": "trash-panda-trickster",
-   "name": "Trash Panda Trickster",
+   "name": "Raccoon",
    "icon": "🦝",
    "creature": true,
    "animal": "raccoon",
@@ -2397,7 +2404,7 @@
   },
   {
    "id": "honey-badger-fury",
-   "name": "Honey Badger Fury",
+   "name": "Honey Badger",
    "icon": "🦡",
    "creature": true,
    "animal": "honey badger",
@@ -2437,7 +2444,7 @@
   },
   {
    "id": "cuttlefish-illusionist",
-   "name": "Cuttlefish Illusionist",
+   "name": "Common Cuttlefish",
    "icon": "🦑",
    "creature": true,
    "animal": "cuttlefish",
@@ -2537,7 +2544,7 @@
   },
   {
    "id": "rootworm-colony",
-   "name": "Rootworm Colony",
+   "name": "Rootworm",
    "icon": "🪱",
    "creature": true,
    "animal": "worm",
@@ -2620,7 +2627,7 @@
   },
   {
    "id": "basalt-boar",
-   "name": "Basalt Boar",
+   "name": "Wild Boar",
    "icon": "🐗",
    "creature": true,
    "animal": "boar",
@@ -2640,13 +2647,14 @@
   },
   {
    "id": "barrow-leech-bat",
-   "name": "Barrow Leech",
+   "name": "Common Vampire Bat",
    "icon": "🦇",
    "creature": true,
    "animal": "leech",
    "group": "leech",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "coral-current-eel",
@@ -2690,7 +2698,7 @@
   },
   {
    "id": "glacier-yak",
-   "name": "Glacier Yak",
+   "name": "Yak",
    "icon": "🐂",
    "creature": true,
    "animal": "yak",
@@ -2710,7 +2718,7 @@
   },
   {
    "id": "voltaic-eel",
-   "name": "Voltaic Eel",
+   "name": "Electric Eel",
    "icon": "🐍",
    "creature": true,
    "animal": "electric eel",
@@ -2720,7 +2728,7 @@
   },
   {
    "id": "cinder-hornet",
-   "name": "Cinder Hornet",
+   "name": "European Hornet",
    "icon": "🐝",
    "creature": true,
    "animal": "hornet",
@@ -2862,7 +2870,7 @@
   },
   {
    "id": "plague-gnat-cloud",
-   "name": "Plague Gnat Cloud",
+   "name": "Gnat",
    "icon": "🦟",
    "creature": true,
    "animal": "gnat",
@@ -2933,7 +2941,7 @@
   },
   {
    "id": "otter-paddler",
-   "name": "Otter Paddler",
+   "name": "River Otter",
    "icon": "🦦",
    "creature": true,
    "animal": "otter",
@@ -2988,7 +2996,7 @@
   },
   {
    "id": "worker-ant",
-   "name": "Worker Ant",
+   "name": "Wood Ant",
    "icon": "🐜",
    "creature": true,
    "animal": "ant",
@@ -3021,7 +3029,7 @@
   },
   {
    "id": "silver-minnow",
-   "name": "Silver Minnow",
+   "name": "Minnow",
    "icon": "🐟",
    "creature": true,
    "animal": "minnow",
@@ -3032,7 +3040,7 @@
   },
   {
    "id": "pond-trout",
-   "name": "Pond Trout",
+   "name": "Brown Trout",
    "icon": "🐟",
    "creature": true,
    "animal": "trout",
@@ -3043,7 +3051,7 @@
   },
   {
    "id": "river-carp",
-   "name": "River Carp",
+   "name": "Common Carp",
    "icon": "🐟",
    "creature": true,
    "animal": "carp",
@@ -3120,7 +3128,7 @@
   },
   {
    "id": "chipmunk-forager",
-   "name": "Chipmunk Forager",
+   "name": "Chipmunk",
    "icon": "🐿️",
    "creature": true,
    "animal": "chipmunk",
@@ -3262,7 +3270,7 @@
   },
   {
    "id": "quarry-mole",
-   "name": "Quarry Mole",
+   "name": "European Mole",
    "icon": "🪨",
    "creature": true,
    "animal": "mole",
@@ -3968,7 +3976,7 @@
   },
   {
    "id": "sparrow-chick",
-   "name": "Sparrow Chick",
+   "name": "House Sparrow",
    "icon": "🐦",
    "creature": true,
    "animal": "sparrow",
@@ -4274,7 +4282,7 @@
   },
   {
    "id": "crossed-eyes",
-   "name": "Crossed-Eyes",
+   "name": "Rock Pigeon",
    "icon": "🐦",
    "creature": true,
    "animal": "pigeon",
@@ -4510,7 +4518,7 @@
   },
   {
    "id": "stoat-cutthroat",
-   "name": "Stoat Cutthroat",
+   "name": "Stoat",
    "icon": "🗡️",
    "creature": true,
    "animal": "stoat",
@@ -4601,7 +4609,7 @@
   },
   {
    "id": "talon-archer",
-   "name": "Talon Archer",
+   "name": "Red-tailed Hawk",
    "icon": "🦅",
    "creature": true,
    "animal": "hawk",
@@ -5048,7 +5056,7 @@
   },
   {
    "id": "willow-o-wisp",
-   "name": "Marsh Firefly",
+   "name": "Firefly",
    "icon": "🪲",
    "creature": true,
    "animal": "firefly",
@@ -5100,7 +5108,7 @@
   },
   {
    "id": "thornwood-palisade",
-   "name": "Thornwood Palisade",
+   "name": "Hedgehog",
    "icon": "🪵",
    "creature": true,
    "animal": "hedgehog",
@@ -5111,7 +5119,7 @@
   },
   {
    "id": "conch-crawler",
-   "name": "Conch Crawler",
+   "name": "Conch",
    "icon": "🐚",
    "creature": true,
    "animal": "conch",
@@ -5280,7 +5288,7 @@
   },
   {
    "id": "puddle-skimmer",
-   "name": "Puddle Skimmer",
+   "name": "Pond Skater",
    "icon": "🦟",
    "creature": true,
    "animal": "pond skater",
@@ -5478,7 +5486,7 @@
   },
   {
    "id": "siege-rhino",
-   "name": "Siege Rhino",
+   "name": "Armoured Rhino",
    "icon": "🦏",
    "creature": true,
    "animal": "rhino",
@@ -5488,7 +5496,7 @@
   },
   {
    "id": "stonedrop-vulture",
-   "name": "Stonedrop Vulture",
+   "name": "Egyptian Vulture",
    "icon": "🪨",
    "creature": true,
    "animal": "vulture",
@@ -5499,7 +5507,7 @@
   },
   {
    "id": "newt-doctor",
-   "name": "Newt Doctor",
+   "name": "Eastern Newt",
    "icon": "🦎",
    "creature": true,
    "animal": "newt",
@@ -5747,7 +5755,7 @@
   },
   {
    "id": "millipede-hauler",
-   "name": "Millipede Hauler",
+   "name": "Millipede",
    "icon": "🐛",
    "creature": true,
    "animal": "millipede",
@@ -5807,7 +5815,7 @@
   },
   {
    "id": "scree-goat",
-   "name": "Scree Goat",
+   "name": "Mountain Goat",
    "icon": "🐐",
    "creature": true,
    "animal": "mountain goat",
@@ -5847,7 +5855,7 @@
   },
   {
    "id": "cunning-vixen",
-   "name": "Cunning Vixen",
+   "name": "Red Fox",
    "icon": "🦊",
    "creature": true,
    "animal": "fox",
@@ -5877,13 +5885,14 @@
   },
   {
    "id": "frillneck-duelist",
-   "name": "Frillneck Duelist",
+   "name": "Frilled Lizard",
    "icon": "🦎",
    "creature": true,
    "animal": "frilled lizard",
    "group": "lizard",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "monitor-rambler",
@@ -5897,7 +5906,7 @@
   },
   {
    "id": "dynamite-packrat",
-   "name": "Dynamite Packrat",
+   "name": "Packrat",
    "icon": "🧨",
    "creature": true,
    "animal": "pack rat",
@@ -5927,13 +5936,13 @@
   },
   {
    "id": "clover-butterfly",
-   "name": "Clover Butterfly",
+   "name": "Clouded Yellow",
    "icon": "🦋",
    "creature": true,
    "animal": "butterfly",
    "group": "butterfly",
    "subtype": null,
-   "how": "name"
+   "how": "icon"
   },
   {
    "id": "the-gannet-queen",
@@ -5967,7 +5976,7 @@
   },
   {
    "id": "meerkat-burrower",
-   "name": "Meerkat Burrower",
+   "name": "Meerkat",
    "icon": "🐿️",
    "creature": true,
    "animal": "meerkat",
@@ -6037,7 +6046,7 @@
   },
   {
    "id": "ember-centipede",
-   "name": "Ember Centipede",
+   "name": "Giant Centipede",
    "icon": "🐛",
    "creature": true,
    "animal": "centipede",
@@ -6047,7 +6056,7 @@
   },
   {
    "id": "cinder-gecko",
-   "name": "Cinder Gecko",
+   "name": "Tokay Gecko",
    "icon": "🦎",
    "creature": true,
    "animal": "gecko",
@@ -6087,7 +6096,7 @@
   },
   {
    "id": "field-crow",
-   "name": "Field Crow",
+   "name": "Hooded Crow",
    "icon": "🐦‍⬛",
    "creature": true,
    "animal": "crow",
@@ -6376,7 +6385,7 @@
   },
   {
    "id": "baby-horned-capybara",
-   "name": "Baby Horned Capybara",
+   "name": "Capybara",
    "icon": "🦫",
    "creature": true,
    "animal": "capybara",
@@ -6407,7 +6416,7 @@
   },
   {
    "id": "jay-pilferer",
-   "name": "Jay Pilferer",
+   "name": "Eurasian Jay",
    "icon": "🐦",
    "creature": true,
    "animal": "jay",
@@ -6437,7 +6446,7 @@
   },
   {
    "id": "dhole-runner",
-   "name": "Dhole Runner",
+   "name": "Dhole",
    "icon": "🐕",
    "creature": true,
    "animal": "dhole",
@@ -6477,7 +6486,7 @@
   },
   {
    "id": "hoopoe-herald",
-   "name": "Hoopoe Herald",
+   "name": "Hoopoe",
    "icon": "🐦",
    "creature": true,
    "animal": "hoopoe",
@@ -6487,7 +6496,7 @@
   },
   {
    "id": "sunbittern-strider",
-   "name": "Sunbittern Strider",
+   "name": "Sunbittern",
    "icon": "🐦",
    "creature": true,
    "animal": "sunbittern",
@@ -6497,7 +6506,7 @@
   },
   {
    "id": "kinkajou-lurker",
-   "name": "Kinkajou Lurker",
+   "name": "Kinkajou",
    "icon": "🐒",
    "creature": true,
    "animal": "kinkajou",
@@ -6547,7 +6556,7 @@
   },
   {
    "id": "marula-elephant",
-   "name": "Marula Elephant",
+   "name": "African Elephant",
    "icon": "🐘",
    "creature": true,
    "animal": "elephant",
@@ -6568,7 +6577,7 @@
   },
   {
    "id": "pika-hoarder",
-   "name": "Pika Hoarder",
+   "name": "Pika",
    "icon": "🐹",
    "creature": true,
    "animal": "pika",
@@ -6589,7 +6598,7 @@
   },
   {
    "id": "swordfish-spearman",
-   "name": "Swordfish Spearman",
+   "name": "Swordfish",
    "icon": "🐟",
    "creature": true,
    "animal": "swordfish",
@@ -6609,7 +6618,7 @@
   },
   {
    "id": "pronghorn-racer",
-   "name": "Pronghorn Racer",
+   "name": "Pronghorn",
    "icon": "🦌",
    "creature": true,
    "animal": "pronghorn",
@@ -6619,7 +6628,7 @@
   },
   {
    "id": "roadrunner-courier",
-   "name": "Roadrunner Courier",
+   "name": "Greater Roadrunner",
    "icon": "🐦",
    "creature": true,
    "animal": "roadrunner",
@@ -6689,7 +6698,7 @@
   },
   {
    "id": "seed-cache-squirrel",
-   "name": "Seed-cache Squirrel",
+   "name": "Grey Squirrel",
    "icon": "🐿️",
    "creature": true,
    "animal": "squirrel",
@@ -6709,7 +6718,7 @@
   },
   {
    "id": "lotus-frog",
-   "name": "Lotus Frog",
+   "name": "Green Frog",
    "icon": "🐸",
    "creature": true,
    "animal": "frog",
@@ -6900,7 +6909,7 @@
   },
   {
    "id": "echidna-quillshot",
-   "name": "Echidna Quillshot",
+   "name": "Short-beaked Echidna",
    "icon": "🦔",
    "creature": true,
    "animal": "echidna",
@@ -6940,13 +6949,14 @@
   },
   {
    "id": "ice-petrel",
-   "name": "Ice Petrel",
+   "name": "Snow Petrel",
    "icon": "🐦",
    "creature": true,
    "animal": "petrel",
    "group": "seabird",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "electric-catfish",
@@ -6960,7 +6970,7 @@
   },
   {
    "id": "dust-devil-kestrel",
-   "name": "Dust-devil Kestrel",
+   "name": "Common Kestrel",
    "icon": "🦅",
    "creature": true,
    "animal": "kestrel",
@@ -6970,7 +6980,7 @@
   },
   {
    "id": "ibex-rockcaller",
-   "name": "Ibex Rockcaller",
+   "name": "Alpine Ibex",
    "icon": "🐐",
    "creature": true,
    "animal": "ibex",
@@ -7001,7 +7011,7 @@
   },
   {
    "id": "corpse-flower-beetle",
-   "name": "Corpse-flower Beetle",
+   "name": "Burying Beetle",
    "icon": "🪲",
    "creature": true,
    "animal": "beetle",
@@ -7031,7 +7041,7 @@
   },
   {
    "id": "armadillo-guard",
-   "name": "Armadillo Guard",
+   "name": "Nine-banded Armadillo",
    "icon": "🦔",
    "creature": true,
    "animal": "armadillo",
@@ -7051,7 +7061,7 @@
   },
   {
    "id": "piranha-shoal",
-   "name": "Piranha Shoal",
+   "name": "Red-bellied Piranha",
    "icon": "🐟",
    "creature": true,
    "animal": "piranha",
@@ -7111,7 +7121,7 @@
   },
   {
    "id": "bison-bulldozer",
-   "name": "Bison Bulldozer",
+   "name": "American Bison",
    "icon": "🦬",
    "creature": true,
    "animal": "bison",
@@ -7131,7 +7141,7 @@
   },
   {
    "id": "anaconda-coil",
-   "name": "Anaconda Coil",
+   "name": "Green Anaconda",
    "icon": "🐍",
    "creature": true,
    "animal": "anaconda",
@@ -7233,7 +7243,7 @@
   },
   {
    "id": "antlion-pit",
-   "name": "Antlion Pit",
+   "name": "Antlion",
    "icon": "🐜",
    "creature": true,
    "animal": "antlion",
@@ -7293,7 +7303,7 @@
   },
   {
    "id": "snow-leopard",
-   "name": "Snow Leopard",
+   "name": "Highland Snow Leopard",
    "icon": "🐆",
    "creature": true,
    "animal": "snow leopard",
@@ -7333,17 +7343,18 @@
   },
   {
    "id": "marula-monkey",
-   "name": "Marula Monkey",
+   "name": "Vervet Monkey",
    "icon": "🐒",
    "creature": true,
    "animal": "vervet monkey",
    "group": "monkey",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "lyrebird-mimic",
-   "name": "Lyrebird Mimic",
+   "name": "Superb Lyrebird",
    "icon": "🐦",
    "creature": true,
    "animal": "lyrebird",
@@ -7383,7 +7394,7 @@
   },
   {
    "id": "ashwing-ptarmigan",
-   "name": "Ashwing Ptarmigan",
+   "name": "Rock Ptarmigan",
    "icon": "🐦",
    "creature": true,
    "animal": "ptarmigan",
@@ -7393,7 +7404,7 @@
   },
   {
    "id": "caldera-snow-leopard",
-   "name": "Caldera Snow Leopard",
+   "name": "Snow Leopard",
    "icon": "🐆",
    "creature": true,
    "animal": "snow leopard",
@@ -7424,7 +7435,7 @@
   },
   {
    "id": "howdah-archers",
-   "name": "Howdah Archers",
+   "name": "Howdah Langurs",
    "icon": "🐒",
    "creature": true,
    "animal": "langur",
@@ -7435,7 +7446,7 @@
   },
   {
    "id": "testudo-tortoise",
-   "name": "Testudo Tortoise",
+   "name": "Hermann's Tortoise",
    "icon": "🐢",
    "creature": true,
    "animal": "tortoise",
@@ -7496,7 +7507,7 @@
   },
   {
    "id": "tax-collector-teal",
-   "name": "Tax-Collector Teal",
+   "name": "Coin Teal",
    "icon": "🦆",
    "creature": true,
    "animal": "teal",
@@ -7506,7 +7517,7 @@
   },
   {
    "id": "battlement-heron",
-   "name": "Battlement Heron",
+   "name": "Grey Heron",
    "icon": "🐦",
    "creature": true,
    "animal": "heron",
@@ -7516,7 +7527,7 @@
   },
   {
    "id": "gilded-swan-knight",
-   "name": "Gilded Swan Knight",
+   "name": "Gilded Swan",
    "icon": "🦢",
    "creature": true,
    "animal": "swan",
@@ -7536,7 +7547,7 @@
   },
   {
    "id": "gallery-orb-weaver",
-   "name": "Gallery Orb-Weaver",
+   "name": "Orb-weaver Spider",
    "icon": "🕸️",
    "creature": true,
    "animal": "orb-weaver spider",
@@ -7546,7 +7557,7 @@
   },
   {
    "id": "cottonmouth-matriarch",
-   "name": "Cottonmouth Matriarch",
+   "name": "Cottonmouth",
    "icon": "🐍",
    "creature": true,
    "animal": "cottonmouth",
@@ -7566,7 +7577,7 @@
   },
   {
    "id": "eagle-owl-quartermaster",
-   "name": "Eagle-Owl Quartermaster",
+   "name": "Eagle-Owl",
    "icon": "🦉",
    "creature": true,
    "animal": "eagle owl",
@@ -7576,7 +7587,7 @@
   },
   {
    "id": "ossuary-lammergeier",
-   "name": "Ossuary Lammergeier",
+   "name": "Lammergeier",
    "icon": "🦅",
    "creature": true,
    "animal": "lammergeier",
@@ -7587,7 +7598,7 @@
   },
   {
    "id": "walrus-icebreaker",
-   "name": "Walrus Icebreaker",
+   "name": "Walrus",
    "icon": "🦭",
    "creature": true,
    "animal": "walrus",
@@ -7639,7 +7650,7 @@
   },
   {
    "id": "grotto-lobster",
-   "name": "Grotto Lobster",
+   "name": "European Lobster",
    "icon": "🦞",
    "creature": true,
    "animal": "lobster",
@@ -7649,7 +7660,7 @@
   },
   {
    "id": "amber-cicada",
-   "name": "Amber Cicada",
+   "name": "Cicada",
    "icon": "🦗",
    "creature": true,
    "animal": "cicada",
@@ -7669,7 +7680,7 @@
   },
   {
    "id": "pale-oryx",
-   "name": "Pale Oryx",
+   "name": "Arabian Oryx",
    "icon": "🦌",
    "creature": true,
    "animal": "oryx",
@@ -7699,7 +7710,7 @@
   },
   {
    "id": "river-mink",
-   "name": "River Mink",
+   "name": "American Mink",
    "icon": "🦦",
    "creature": true,
    "animal": "mink",
@@ -7749,7 +7760,7 @@
   },
   {
    "id": "ladybird-guard",
-   "name": "Ladybird Guard",
+   "name": "Ladybird",
    "icon": "🐞",
    "creature": true,
    "animal": "ladybird",
@@ -7759,7 +7770,7 @@
   },
   {
    "id": "hedgerow-shrew",
-   "name": "Hedgerow Shrew",
+   "name": "Common Shrew",
    "icon": "🐁",
    "creature": true,
    "animal": "shrew",
@@ -7819,7 +7830,7 @@
   },
   {
    "id": "rock-pool-starfish",
-   "name": "Rock Pool Starfish",
+   "name": "Common Starfish",
    "icon": "⭐",
    "creature": true,
    "animal": "starfish",
@@ -7839,7 +7850,7 @@
   },
   {
    "id": "sanderling",
-   "name": "Sanderling",
+   "name": "Wavechaser Sanderling",
    "icon": "🐦",
    "creature": true,
    "animal": "sanderling",
@@ -7849,7 +7860,7 @@
   },
   {
    "id": "grey-seal-bull",
-   "name": "Grey Seal Bull",
+   "name": "Grey Seal",
    "icon": "🦭",
    "creature": true,
    "animal": "grey seal",
@@ -7859,7 +7870,7 @@
   },
   {
    "id": "limpet-clinger",
-   "name": "Limpet Clinger",
+   "name": "Limpet",
    "icon": "🐚",
    "creature": true,
    "animal": "limpet",
@@ -7869,7 +7880,7 @@
   },
   {
    "id": "puffin-diver",
-   "name": "Puffin Diver",
+   "name": "Atlantic Puffin",
    "icon": "🦜",
    "creature": true,
    "animal": "puffin",
@@ -7889,7 +7900,7 @@
   },
   {
    "id": "kittiwake-flock",
-   "name": "Kittiwake Flock",
+   "name": "Kittiwake",
    "icon": "🕊️",
    "creature": true,
    "animal": "kittiwake",
@@ -7899,7 +7910,7 @@
   },
   {
    "id": "peregrine-stooper",
-   "name": "Peregrine Stooper",
+   "name": "Peregrine Falcon",
    "icon": "🦅",
    "creature": true,
    "animal": "peregrine falcon",
@@ -7969,7 +7980,7 @@
   },
   {
    "id": "old-sturgeon",
-   "name": "Old Sturgeon",
+   "name": "Sturgeon",
    "icon": "🐟",
    "creature": true,
    "animal": "sturgeon",
@@ -8009,7 +8020,7 @@
   },
   {
    "id": "mosquito-cloud",
-   "name": "Mosquito Cloud",
+   "name": "Mosquito",
    "icon": "🦟",
    "creature": true,
    "animal": "mosquito",
@@ -8019,7 +8030,7 @@
   },
   {
    "id": "fire-ant-raft",
-   "name": "Fire Ant Raft",
+   "name": "Fire Ant",
    "icon": "🐜",
    "creature": true,
    "animal": "fire ant",
@@ -8029,7 +8040,7 @@
   },
   {
    "id": "anhinga-spearbird",
-   "name": "Anhinga Spearbird",
+   "name": "Anhinga",
    "icon": "🐦‍⬛",
    "creature": true,
    "animal": "anhinga",
@@ -8049,7 +8060,7 @@
   },
   {
    "id": "booming-bittern",
-   "name": "Booming Bittern",
+   "name": "Eurasian Bittern",
    "icon": "🦤",
    "creature": true,
    "animal": "bittern",
@@ -8120,7 +8131,7 @@
   },
   {
    "id": "wolf-spider-mother",
-   "name": "Wolf Spider Mother",
+   "name": "Wolf Spider",
    "icon": "🕷️",
    "creature": true,
    "animal": "wolf spider",
@@ -8130,17 +8141,18 @@
   },
   {
    "id": "truffle-piglet",
-   "name": "Truffle Piglet",
+   "name": "Pig",
    "icon": "🐗",
    "creature": true,
    "animal": "pig",
    "group": "boar",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "fungus-gnat-cloud",
-   "name": "Fungus Gnat Cloud",
+   "name": "Fungus Gnat",
    "icon": "🦟",
    "creature": true,
    "animal": "fungus gnat",
@@ -8150,7 +8162,7 @@
   },
   {
    "id": "springtail-hopper",
-   "name": "Springtail Hopper",
+   "name": "Springtail",
    "icon": "🦗",
    "creature": true,
    "animal": "springtail",
@@ -8180,13 +8192,14 @@
   },
   {
    "id": "ghost-crayfish",
-   "name": "Ghost Crayfish",
+   "name": "Cave Crayfish",
    "icon": "🦞",
    "creature": true,
    "animal": "crayfish",
    "group": "lobster",
    "subtype": null,
-   "how": "name"
+   "how": "name",
+   "note": "NAME1 rename keeps the animal"
   },
   {
    "id": "cave-swiftlet",
@@ -8200,7 +8213,7 @@
   },
   {
    "id": "cave-pseudoscorpion",
-   "name": "Cave Pseudoscorpion",
+   "name": "Pseudoscorpion",
    "icon": "🦂",
    "creature": true,
    "animal": "pseudoscorpion",
@@ -8220,7 +8233,7 @@
   },
   {
    "id": "giant-cave-huntsman",
-   "name": "Giant Cave Huntsman",
+   "name": "Huntsman Spider",
    "icon": "🕷️",
    "creature": true,
    "animal": "huntsman spider",
@@ -8291,7 +8304,7 @@
   },
   {
    "id": "mangrove-manatee",
-   "name": "Mangrove Manatee",
+   "name": "Manatee",
    "icon": "🦭",
    "creature": true,
    "animal": "manatee",
@@ -8371,7 +8384,7 @@
   },
   {
    "id": "chamois-leaper",
-   "name": "Chamois Leaper",
+   "name": "Chamois",
    "icon": "🐐",
    "creature": true,
    "animal": "chamois",
@@ -8441,7 +8454,7 @@
   },
   {
    "id": "hedge-weasel",
-   "name": "Hedge Weasel",
+   "name": "Least Weasel",
    "icon": "🦡",
    "creature": true,
    "animal": "weasel",
@@ -8461,7 +8474,7 @@
   },
   {
    "id": "muntjac-barker",
-   "name": "Muntjac Barker",
+   "name": "Muntjac",
    "icon": "🦌",
    "creature": true,
    "animal": "muntjac",
@@ -8471,7 +8484,7 @@
   },
   {
    "id": "anvil-thrush",
-   "name": "Anvil Thrush",
+   "name": "Song Thrush",
    "icon": "🐦",
    "creature": true,
    "animal": "thrush",
@@ -8501,7 +8514,7 @@
   },
   {
    "id": "harp-seal-pup",
-   "name": "Harp Seal Pup",
+   "name": "Harp Seal",
    "icon": "🦭",
    "creature": true,
    "animal": "harp seal",
@@ -8531,7 +8544,7 @@
   },
   {
    "id": "lemming-swarm",
-   "name": "Lemming Swarm",
+   "name": "Lemming",
    "icon": "🐁",
    "creature": true,
    "animal": "lemming",
@@ -8541,7 +8554,7 @@
   },
   {
    "id": "krill-swarm",
-   "name": "Krill Swarm",
+   "name": "Krill",
    "icon": "🦐",
    "creature": true,
    "animal": "krill",
@@ -8863,7 +8876,7 @@
   },
   {
    "id": "ironclaw-fiddler",
-   "name": "Ironclaw Fiddler",
+   "name": "Fiddler Crab",
    "icon": "🦀",
    "creature": true,
    "animal": "fiddler crab",
@@ -8914,7 +8927,7 @@
   },
   {
    "id": "barkplate-beetle",
-   "name": "Barkplate Beetle",
+   "name": "Bark Beetle",
    "icon": "🪲",
    "creature": true,
    "animal": "bark beetle",
@@ -9029,7 +9042,7 @@
   },
   {
    "id": "gannet-nestweaver",
-   "name": "Gannet Nestweaver",
+   "name": "Northern Gannet",
    "icon": "🪶",
    "creature": true,
    "animal": "gannet",
@@ -9039,7 +9052,7 @@
   },
   {
    "id": "nutria-reedcutter",
-   "name": "Nutria Reedcutter",
+   "name": "Nutria",
    "icon": "🦫",
    "creature": true,
    "animal": "nutria",
@@ -9050,7 +9063,7 @@
   },
   {
    "id": "redwood-woodpecker",
-   "name": "Redwood Woodpecker",
+   "name": "Pileated Woodpecker",
    "icon": "🐦",
    "creature": true,
    "animal": "woodpecker",
@@ -9070,7 +9083,7 @@
   },
   {
    "id": "cone-cutter-squirrel",
-   "name": "Cone-cutter Squirrel",
+   "name": "Red Squirrel",
    "icon": "🐿️",
    "creature": true,
    "animal": "red squirrel",
@@ -9155,7 +9168,7 @@
   },
   {
    "id": "hollow-belly-rat",
-   "name": "Hollow-belly Rat",
+   "name": "Brown Rat",
    "icon": "🐀",
    "creature": true,
    "animal": "rat",
@@ -9271,7 +9284,7 @@
   },
   {
    "id": "beachcomber-sanderling",
-   "name": "Beachcomber Sanderling",
+   "name": "Sanderling",
    "icon": "🐦",
    "creature": true,
    "animal": "sanderling",
@@ -9312,7 +9325,7 @@
   },
   {
    "id": "marsh-mallow-hare",
-   "name": "Marsh-mallow Hare",
+   "name": "Brown Hare",
    "icon": "🐇",
    "creature": true,
    "animal": "hare",
@@ -9363,7 +9376,7 @@
   },
   {
    "id": "gale-swift",
-   "name": "Gale Swift",
+   "name": "Common Swift",
    "icon": "🐦",
    "creature": true,
    "animal": "swift",
@@ -9384,7 +9397,7 @@
   },
   {
    "id": "muskrat-reedgatherer",
-   "name": "Muskrat Reedgatherer",
+   "name": "Muskrat",
    "icon": "🦫",
    "creature": true,
    "animal": "muskrat",
@@ -9794,7 +9807,7 @@
   },
   {
    "id": "pinecone-crossbill",
-   "name": "Pinecone Crossbill",
+   "name": "Red Crossbill",
    "icon": "🐦",
    "creature": true,
    "animal": "crossbill",
@@ -9965,7 +9978,7 @@
   },
   {
    "id": "tsetse-drainer",
-   "name": "Tsetse Drainer",
+   "name": "Tsetse Fly",
    "icon": "🪰",
    "creature": true,
    "animal": "fly",
@@ -9995,7 +10008,7 @@
   },
   {
    "id": "bar-headed-goose-leader",
-   "name": "Bar-headed Goose Leader",
+   "name": "Bar-headed Goose",
    "icon": "🪿",
    "creature": true,
    "animal": "goose",
@@ -10015,7 +10028,7 @@
   },
   {
    "id": "opossum-faker",
-   "name": "Opossum Faker",
+   "name": "Virginia Opossum",
    "icon": "🐀",
    "creature": true,
    "animal": "rat",
@@ -10036,7 +10049,7 @@
   },
   {
    "id": "pearl-mussel-anchorer",
-   "name": "Pearl Mussel Anchorer",
+   "name": "Pearl Mussel",
    "icon": "🦪",
    "creature": true,
    "animal": "oyster",
@@ -10076,7 +10089,7 @@
   },
   {
    "id": "spitfire-sawfly-grubs",
-   "name": "Spitfire Sawfly Grubs",
+   "name": "Spitfire Grub",
    "icon": "🐛",
    "creature": true,
    "animal": "caterpillar",
@@ -10086,7 +10099,7 @@
   },
   {
    "id": "rinkhals-spitter",
-   "name": "Rinkhals Spitter",
+   "name": "Rinkhals",
    "icon": "🐍",
    "creature": true,
    "animal": "snake",
@@ -10139,7 +10152,7 @@
   },
   {
    "id": "leafy-sea-dragon",
-   "name": "Kelpmask Sea Dragon",
+   "name": "Leafy Sea Dragon",
    "icon": "🐠",
    "creature": true,
    "animal": "leafy sea dragon",
@@ -10216,7 +10229,7 @@
   },
   {
    "id": "tapir",
-   "name": "Saddle Tapir",
+   "name": "Lowland Tapir",
    "icon": "🐗",
    "creature": true,
    "animal": "tapir",
@@ -10227,7 +10240,7 @@
   },
   {
    "id": "glass-frog",
-   "name": "Glassbelly Frog",
+   "name": "Glass Frog",
    "icon": "🐸",
    "creature": true,
    "animal": "glass frog",
@@ -10238,7 +10251,7 @@
   },
   {
    "id": "red-panda",
-   "name": "Ringtail Red Panda",
+   "name": "Red Panda",
    "icon": "🦊",
    "creature": true,
    "animal": "red panda",

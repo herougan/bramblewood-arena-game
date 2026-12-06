@@ -47,7 +47,7 @@ ok(/psychicDampener:\{icon:'🧠', name:'Psychic Dampener', editor:'psychicdampe
   vm.runInContext(block + '\n;this.R = {revealAfterMet, maskHiddenSkills, cardRevealAfter};', ctx);
   const R = ctx.R;
   const m0 = R.maskHiddenSkills(mole);
-  ok(m0 !== mole && m0.name === 'Quarry Mole' && !Object.keys(m0.effects).length && m0._hiddenSkills === Object.keys(mole.effects).length, '8. before Map 0 is cleared: the name stays, every skill is the one "?"');
+  ok(m0 !== mole && m0.name === mole.name && mole.name === 'European Mole' && !Object.keys(m0.effects).length && m0._hiddenSkills === Object.keys(mole.effects).length, '8. before Map 0 is cleared: the name stays, every skill is the one "?"');
   const cloud = Object.assign({}, mole); delete cloud.revealAfter;
   ok(R.maskHiddenSkills(cloud) !== cloud, '8. a cloud edit saved without the field keeps the shipped gate');
   ok(R.maskHiddenSkills({id:'other', effects:{quick:true}}).effects.quick === true, '8. other cards are untouched');

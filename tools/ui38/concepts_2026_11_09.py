@@ -73,7 +73,7 @@ _RAW = {
         ('Alpine Chough', 'chough', 'crow', 'physical', 'common', 'A noisy crow that tumbles on the wind.'),
         ('Stoop Falcon', 'falcon', 'falcon', 'physical', 'uncommon', 'Folds its wings and dives on one target.'),
         ('Scree Vole', 'vole', 'vole', 'physical', 'common', 'Hides in loose rock; cheap and quick to replace.'),
-        ('Rock Ptarmigan', 'ptarmigan', 'ptarmigan', 'cold', 'common', 'Turns white with the snow and hides in plain sight.'),
+        ('Willow Ptarmigan', 'ptarmigan', 'ptarmigan', 'cold', 'common', 'Turns white with the snow and hides in plain sight.'),
         ('Ridge Stoat', 'stoat', 'weasel', 'physical', 'uncommon', 'A white-winter hunter on the ridges.'),
         ('Highmeadow Butterfly', 'butterfly', 'butterfly', 'physical', 'common', 'A meadow butterfly high above the tree line; a buffer.'),
         ('Pack Yak', 'yak', 'ox', 'cold', 'rare', 'Carries loads in a rope harness; a slow, big body.'),
