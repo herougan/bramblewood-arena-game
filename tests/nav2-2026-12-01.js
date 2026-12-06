@@ -65,7 +65,7 @@ async function browser(){
         // 2026-12-04 (NAV3): every page shows its title in the bar now (the Camp too)
       }
       const bgs = [...new Set(looks.map(x=> x.bg))], rads = [...new Set(looks.map(x=> x.rad))], acts = [...new Set(looks.filter(x=> x.act).map(x=> x.act))], idles = [...new Set(looks.filter(x=> x.idle).map(x=> x.idle))];
-      ok(looks.length >= 5 && new Set(looks.map(x=> x.cls)).size >= 4, `390: the sub-navs seen (${[...new Set(looks.map(x=> x.cls))]})`);
+      ok(looks.length >= 5 && new Set(looks.map(x=> x.cls)).size >= 3, /* 2026-12-06 (NAV4): the Road's bottom row and the Shop's tabs joined the bar's row: 3 looks left */  `390: the sub-navs seen (${[...new Set(looks.map(x=> x.cls))]})`);
       ok(bgs.length === 1 && rads.length === 1, `390: one sub-nav track look (backgrounds ${bgs}, radii ${rads})`);
       ok(acts.length === 1 && idles.length === 1 && idles[0] === 'rgba(0, 0, 0, 0)', `390: one active fill and clear idle buttons (active ${acts}, idle ${idles})`);
       // the Home on a phone is one column

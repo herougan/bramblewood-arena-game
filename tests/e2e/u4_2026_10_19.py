@@ -106,24 +106,19 @@ async def cluster_part(b, w, h, phone):
         check(r is not None, f'{tag} {tab}: the top bar is there')
         if not r: continue
         ids = [k['id'] for k in r['kids']]
-        slot = [i for i in ids if i in ('arenaNavBtnPlay', 'forgeNavBtnPlay')]
+        # 2026-12-06 (NAV4): the row's buttons (.pb-sc, no ids) sit with the bar; the Forge is a Camp Grounds button (checked below)
         core = ids[ids.index('homeNavBtn'):] if 'homeNavBtn' in ids else []
-        check(ids[:len(slot)] == slot and 'homeNavBtn' in ids and ids.index('homeNavBtn') > ids.index('forgeNavBtnPlay'), f'{tag} {tab}: the slot (Arena, Forge) comes first, then Home ({ids})') if 'forgeNavBtnPlay' in ids else check(False, f'{tag} {tab}: the Forge is in the slot ({ids})')
-        if 'arenaNavBtnPlay' in ids:
-            check(ids.index('arenaNavBtnPlay') + 1 == ids.index('forgeNavBtnPlay'), f'{tag} {tab}: Arena, Forge ({ids})')
-        else:
-            check(tab == 'arena', f'{tag} {tab}: no Arena button only on the Arena page ({ids})')
         check(core[:1] == ['homeNavBtn'] and [c for c in core if c in ('settingsBtn', 'energyPill', 'accountChip')] == ['settingsBtn', 'energyPill', 'accountChip'], f'{tag} {tab}: the core is Home, Map, Settings, Energy, Account in that order ({core})')
         check('ui14MapNavBtn' in ids and [k['here'] for k in r['kids'] if k['id'] == 'ui14MapNavBtn'] == [r['sub'] == 'conquest'], f'{tag} {tab}: 🗺️ is in the core on every page, filled (is-here) only on the map itself (sub {r["sub"]}, {ids})')
-        check(r['forgeEmoji'] == '🔨' and r['forgeLabel'] == 'The Forge', f'{tag} {tab}: the Forge is the 🔨 with its label ({r["forgeEmoji"]}, {r["forgeLabel"]})')
-        btns = [k for k in r['kids'] if k['id'] in ('homeNavBtn', 'arenaNavBtnPlay', 'forgeNavBtnPlay', 'settingsBtn')]
+        check('dungeonKeyBtnTop' not in ids, f'{tag} {tab}: no key button in the bar ({ids})')
+        btns = [k for k in r['kids'] if k['id'] in ('homeNavBtn', 'settingsBtn')]
         check(all(k['l'] >= 0 and k['r'] <= r['vw'] + 0.5 for k in r['kids']), f'{tag} {tab}: the whole bar is on screen ({[(k["id"], round(k["l"]), round(k["r"])) for k in r["kids"]]})')
-        check(len({round((k['t'] + k['b']) / 2) // 4 for k in r['kids']}) == 1, f'{tag} {tab}: every button of the bar shares one line ({[(k["id"], k["t"]) for k in btns]})')
+        check(len({round((k['t'] + k['b']) / 2) // 4 for k in r['kids'] if 'pb-sc' not in k['id']}) == 1, f'{tag} {tab}: every button of the top row shares one line ({[(k["id"], k["t"]) for k in btns]})')
         check(not r['scroller'], f'{tag} {tab}: no sideways-scrolling box around the bar ({r["scroller"]})')
         await shot(pg, f'cluster-{tab}-{tag}')
     # the Forge button goes to the Forge (2026-11-27, TESTFIX13: still #forgeNavBtnPlay, now the bar's slot)
-    await pg.evaluate("(()=>{ playSubTab = 'conquest'; switchTab('play'); return 1; })()"); await pg.wait_for_timeout(600)
-    await pg.evaluate("document.getElementById('forgeNavBtnPlay').click(); 1"); await pg.wait_for_timeout(900)
+    await pg.evaluate("(()=>{ switchTab('deck'); return 1; })()"); await pg.wait_for_timeout(600)
+    await pg.evaluate("document.querySelector('#pageBackBar [data-pbsc=\"forge\"]').click(); 1"); await pg.wait_for_timeout(900)
     went = await pg.evaluate("({tab: currentTab, sub: codexSubTab, forge: !!document.querySelector('#view-forge')})")
     check(went['tab'] == 'codex' and went['sub'] == 'forge' and went['forge'], f'{tag}: the Forge button opens the Forge ({went})')
     check(not errs, f'{tag}: no page errors on the Play screens ({errs[:2]})')

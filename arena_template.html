@@ -16321,6 +16321,16 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
   #nav3Sheet:not([hidden]){left:auto; right:96px; bottom:auto; top:50%; transform:translateY(-50%); width:260px;}
 }
 /* NAV3:END */
+/* NAV4:BEGIN 2026-12-06 (package NAV4): one bar on every page; the Tier 2 row is the only second bar (docs/design/nav4-2026-12-06.md) */
+.page-back-bar .pb-back[hidden]{display:grid !important; visibility:hidden;} /* the Main Menu keeps the back slot empty, so the bar never shifts */
+.nav1-shop-tabs{display:none !important;} /* Shop | Premium are marks in the bar's Tier 2 row now */
+#view-play .play-subtabs-row, #view-deck .play-subtabs{display:none !important;} /* the bottom Conquest | Practice | Test Lab row moved into the bar */
+.dungeon-key-btn{display:none !important;}
+@media (max-width:560px){ html[data-layout] .topbar .pb-title{white-space:normal !important; font-size:12px !important; letter-spacing:-.4px; line-height:1.05; display:flex !important; align-items:center; justify-content:center; min-height:36px; max-height:36px; overflow:hidden; text-align:center;} } /* a long name (Camp Grounds, Main Menu) takes two lines beside the buttons */
+.page-back-bar .pb-sc{position:relative;}
+.page-back-bar .pb-sc .dk-n{position:absolute; right:-2px; bottom:-2px; min-width:15px; height:15px; padding:0 3px; box-sizing:border-box; border-radius:8px; background:#e9c46a; color:#2b1d08; font:800 10px/15px 'Baloo 2', system-ui, sans-serif; text-align:center; font-style:normal;}
+.page-back-bar .pb-sc .dk-n.is-empty{background:#3a3f47; color:#e8e2d6; box-shadow:0 0 0 1.5px #9aa3ad inset;}
+/* NAV4:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
