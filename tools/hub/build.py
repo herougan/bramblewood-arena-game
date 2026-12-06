@@ -183,7 +183,10 @@ def art_thumb_ok(items):
     from PIL import Image, ImageChops, ImageStat
     ok = True; sheet = Image.open(os.path.join(OUT, 'cards-thumbs.webp')).convert('RGBA'); T = 80
     canon = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))}
-    if not items: print('FAIL: the Art queue lists no card'); return False
+    if not items:  # 2026-12-06 (coordinator): an empty queue is right only when no card carries a flag or a redo mark (ART25 answered them all)
+        want = [c['id'] for c in canon.values() if (c.get('artReview') or {}).get('status') in ('rejected', 'redo')]
+        if want: print('FAIL: the Art queue lists no card, but these are flagged:', want[:5]); return False
+        print('art queue: empty (no flagged card)'); return True
     for it in items:
         if it['t'] < 0 or int(it['x']) != it['t'] % it['cols'] or int(it['y']) != it['t'] // it['cols']: print(f"FAIL: art thumb of {it['id']} points at the wrong tile ({it})"); ok = False; continue
         a = canon[it['id']].get('art') or ''
