@@ -4,6 +4,27 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**BIOME4-1. Maps 21-45: Volcano at 40, pensive 41-45** · Decide · Maps · asked 2026-12-06
+- The volcano run moves to 37-40 and ends at the Sundered Peak, with the Volcano Lair as the submap inside (natural lava tubes). Rimefire Springs leaves the peaks for the taiga lowland (24: hot springs in snow, Frostfen folded in). Then Bamboo 28, a caravan market town 29 and a Legion river fort 30 (gear on natural animals), caves 31, gorge 32, Jungle River 33, Deep Jungle 34-36. 41-45: five quiet maps in the ash after the eruption. Goldfeather and two cities move to 46-49.
+  - a) This lineup
+  - b) As a), but keep the caves at 33: two new natural maps at 29-30, the market and fort as side maps, one Deep Jungle map
+  - c) Keep today's 21-36; add the volcano finale at 40 as a new map, Deep Jungle 37-39
+- **Default:** a
+
+**BIOME4-2. The Wandering leader joins by itself** · Decide · Combat · asked 2026-12-06
+- Today your leader waits beside the board and you pay to summon it. Proposal: on Maps 41-45 the Wandering Wizard walks onto your side at the start of every fight, free and without using your play, even when it is not in your deck. Your own leader still waits as usual. If it falls it is gone for that fight. After 45 it is an ordinary leader card.
+  - a) Maps 41-45 only, beside your own leader
+  - b) Always: a Wandering leader you choose as leader starts on the board, free, on every map
+  - c) Both a) and b)
+- **Default:** a
+
+**BIOME4-3. The Wandering Wizard at Map 41** · Decide · Cards · asked 2026-12-06
+- The held Wandering Mage (a cat in a starry hat, 4/15, Leader; planned as Map 51's free leader) becomes the Wandering Wizard. At the start of fight 41-1 it joins you in a short scene, like the Traveller in the tutorial, and the card is yours (1 copy, Level 1). Its attacks deal magic damage, though the magic era starts at 51.
+  - a) A gift at 41-1, keeps its magic damage
+  - b) A gift at 41-1, plain damage until Map 51, then magic
+  - c) Earned: the first-clear reward of Map 40's final fight
+- **Default:** a
+
 **BIOMESURVEY1-1. When the factions arrive** · Decide · Maps · asked 2026-12-06
 - Maps 0-40 stay natural. Evomax and fossils start there as planned, with natural carriers (Stem 31 to Chrysalis 40; Excavate 35, Relict 38). Sub-factions show only as flavour cards on their home maps until their side maps on 41-50. Scrapper opens with the Scrap Yard (45); Devilry comes through the Ashen Choir cult (61-65), learnt at 66; Ecclesia at 77. Cards on 0-40 are Series 0; each line gets its own category when its maps open.
   - a) This timeline
