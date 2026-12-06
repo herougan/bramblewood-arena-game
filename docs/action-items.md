@@ -12,6 +12,7 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte action items by Roadmap milestone"). The dated sections further down keep the owner's messages word for word and the finished items.
 
 ## 🎨 Design now: skills, biomes, creatures, cards (the current step)
+- [ ] SKILLSURVEY1b: mark Lord skills (improve others' skills of a type) and Signature skills (unique, thematic, like Octolash) in the survey; one column of their own; they don't count toward the premiere list (owner 12:31)
 - [ ] BIOME3: every map has at least one field of its own (BIOMESURVEY1-3, owner 11:43); sharing others is fine; the road re-measured after
 - [ ] CIV1: civilisation cards through Maps 0-40 (from 50% for 1 per map up to 0-2.5 per map; majority on civilisation maps such as war; armoured animals, nothing anthropomorphised). Plan in BIOMESURVEY1 section 3; build waits on BIOMESURVEY1-2
 - [ ] COLLECT1: collectathon challenges and puzzles (unlock exp, special art). Design done 12-06 (docs/design/collect1-2026-12-06.md; COLLECT1-1/2/3 decided a); build packages A-F after PACKS4
@@ -167,6 +168,10 @@ Nothing open yet (roadmap: closed playtest, user-testing forums, open beta).
 Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
+
+## 12-06 12:30-12:31 Owner: finish the hub work; Lord and Signature skills
+Verbatim (12:30, to "what should I do with the hub work"): "Finish it (Recommended)"
+Verbatim (12:31): "In Docs/Skillsurvey1: do note some skills as LORD and SIGNATURE skills. These do not count towards the unique list. LORD skills improve other's skills of some type. SIGNATURE skills are really unique and thematic like octolash. For these skills, don't lose them in the mess - i suggest an additional (one) column just for them."
 
 ## 12-06 12:20-12:28 Owner: card power targets (RARPOW1-1, verbatim in docs/decisions.json; map offset edited to -10 / +10 at 12:26); Art and Biomes tabs fused; art flags list shows the wrong art
 - [x] Recorded as RARPOW1-1 and in docs/project-state.md section 7
