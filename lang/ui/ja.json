@@ -2128,8 +2128,6 @@
  "Its hits have a {v1}% chance to {v2} for {v3}.": "攻撃が{v1}%の確率で{v3}の間{v2}。",
  "Its hits loose chain lightning: the bolt jumps from the target to an enemy unit adjacent to it, then on to one more, never the same unit twice. Each unit it jumps to takes {v1} lightning damage.": "攻撃で連鎖する雷を放つ：雷が対象から隣接する敵ユニットへ、さらにもう1体へと跳ぶ。同じユニットには二度跳ばない。跳んだ先のユニットはそれぞれ雷ダメージ{v1}。",
  "Its hits put {v1} Expose counter{s} on the target. Each later hit on it crits and removes 1.": "攻撃で対象に無防備カウンターを{v1}置く。以後その対象への攻撃はクリティカルになり1つ取り除く。",
- "Its hits shove a Ready target back: +{v1} Wait, so it loses its next swing. A unit already waiting can't be shoved again. (Stampede is different: its leftover damage goes into the bramble.)": "攻撃で準備OKの対象を押し戻す：待機+{v1}、次の一撃を失う。すでに待機中のユニットはもう押し戻せない。（暴走は違う：余ったダメージはいばらへ。）",
- "Its hits shove a Ready target back: +{v1} Wait.": "攻撃で準備OKの対象を押し戻す：待機+{v1}。",
  "Its hits take 1 Attack and knock out one of the target's skills.": "攻撃で攻撃力を1奪い、対象のスキルを1つ封じる。",
  "Its hits take {v1} Attack from the target for good.": "攻撃で対象の攻撃を永続的に{v1}奪う。",
  "Its hits Web the target for {v1} round{s}.": "攻撃で対象を{v1}ラウンドクモの巣で絡める。",
@@ -3511,7 +3509,6 @@
  "Swims like an otter, bites like a stoat, and answers to neither.": "カワウソのように泳ぎ、オコジョのように噛み、どちらにも従わない。",
  "Swims with only its neck above water, then spears whatever swims past.": "首だけを水面に出して泳ぎ、通りかかるものを突き刺す。",
  "Swings and triggers fail 1 in 2": "攻撃とトリガーが2分の1で失敗",
- "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). Speed and Haste add to it.": "速度2で攻撃（ボルトと同時）：他の攻撃と矢（速度0）より先。速度と加速は加算。",
  "swings left, ahead or right at random, and misses if nobody is there.": "左・前・右のどれかにランダムに攻撃し、誰もいなければ外れる。",
  "Swings that wide flat head through the shoal like a mallet, and senses who is hiding in the sand.": "幅広く平たい頭を槌のように群れの中で振り、砂に隠れているのは誰かを感じとる。",
  "Swipe": "かすめ取り",
@@ -4634,7 +4631,6 @@
  "{v1} bramble hit {v2} for {v3}.": "{v1}のいばらが{v2}に{v3}。",
  "{v1} breaks free of the web.": "{v1}がクモの巣から抜け出した。",
  "{v1} brought up +{v2} 🔩 Metal.": "{v1}が🔩金属を+{v2}掘り出した。",
- "{v1} bulldozes {v2} back (+{v3} Wait) 🚜": "{v1}が{v2}を押しのけた（待機+{v3}） 🚜",
  "{v1} burns 1 Lumber ({v2} left).": "{v1}が木材を1燃やす（残り{v2}）。",
  "{v1} burns on cursed ground ({v2}).": "{v1}が呪われた地面で燃える（{v2}）。",
  "{v1} burns {v2} for {v3}.": "{v1}が{v2}を{v3}焼いた。",
@@ -5009,5 +5005,6 @@
  "Sutler’s Wagon": "従軍商人の荷馬車",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "従軍商人の荷馬車だ。旅人たちが運びきれなかった品を買い取る。",
  "Hampers! A bit of every pack in each.": "バスケットだ！どれにも全部のパックが少しずつ。",
- "And one creature from the road, packed on top.": "てっぺんには、道で出会う生き物が一匹。"
+ "And one creature from the road, packed on top.": "てっぺんには、道で出会う生き物が一匹。",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "速度2で攻撃（ボルトと同時）：他の攻撃と矢（速度0）より先。より速いユニットは自分の速度のまま。"
 }

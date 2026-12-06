@@ -1087,7 +1087,7 @@ const PASSIVE_DEFS = [
   // a crit, but the counters decrease by 1."): N Expose counters; each later hit is a crit and uses one. Still can't miss.
   {key:'expose', category:'evergreen', label:'Expose', kind:'number', min:0, desc:v=>`Every landed attack puts ${v||1} Expose counter${(v||1)===1 ? '' : 's'} on the target. Each later hit on it is a crit (double damage) and removes 1 counter, and attacks at an Exposed unit can't miss.`},
   {key:'guardian', category:'passive', label:'Guardian', kind:'boolean', desc:()=>`Steps in front of an adjacent ally (beside it; in a raid, in front or behind) and takes the plain attacks aimed at it. Skills and area hits don't, and it never guards the bramble. A Guardian that steps in isn't covered by another Guardian. Taunt is different: it makes the enemies facing it aim at it.`} /* EN4 (2026-10-23, owner 22:23 #9: "Guardian shouldn't intercept an intercepting guardian."): EN3's one hop reverted */ /* EN3 (2026-10-23, owner 19:27 #2): not the bramble (call EN3-1) */ /* EN2 (2026-10-23, owner 13:16 #22): it moves in to take the hit; its reach vs Taunt's */ /* 2026-10-22 (package GD2, owner GD-3): swings only, no skills */ /* 2026-10-22 (package GD, owner N22-12): the four cardinal neighbours; area hits aren't redirected */,
-  {key:'quick', category:'passive', label:'Quick', kind:'boolean', desc:()=>`Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). Speed and Haste add to it.`}, // 2026-11-16 (ARROW1): Quick 2, bolts 2, arrows 0 after the swings
+  {key:'quick', category:'passive', label:'Quick', kind:'boolean', desc:()=>`Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.`}, // 2026-11-16 (ARROW1): Quick 2, bolts 2, arrows 0 after the swings // BIOME3 (2026-12-06, owner 21:44): Quick is the higher of 2 and its Speed (was Speed + 2)
   {key:'fastForward', category:'passive', label:'Fast Forward', kind:'number', min:0, desc:v=>`Arrives ${v} turn${v===1?'':'s'} ahead: before its first combat it takes ${v} extra turn${v===1?'':'s'} on its own (counting down its Wait, then swinging), then joins the normal order.`},
   {key:'swift', category:'passive', label:'Swift', kind:'boolean', desc:()=>`Always attacks first, before normal turn order (several Swift units go in normal order among themselves). Dodges combat attacks from non-Swift attackers 1 time in 2.`},
   {key:'reload', category:'evergreen', label:'Reload', kind:'number', min:0, desc:v=>`After attacking, sits out ${v} extra round${v===1?'':'s'} before attacking again.`},
@@ -1317,7 +1317,7 @@ const PASSIVE_DEFS = [
   {key:'toxin', category:'passive', label:'Toxin', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits add ${numOr(v, 1)} Toxin: a deadlier poison that deals its whole stack every round and never wears off. Nothing cures it (not Cure, Cleanse or Shedding).`},
   {key:'weaken', category:'passive', label:'Weaken', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits take ${numOr(v, 1)} Attack from the target for good.`},
   {key:'wilting', category:'passive', label:'Wilting', kind:'number', min:1, defaultValue:1, desc:v=>`A drawback: each time it is hit, it loses ${numOr(v, 1)} Attack for good.`},
-  {key:'bulldoze', category:'passive', label:'Bulldoze', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits shove a Ready target back: +${numOr(v, 1)} Wait, so it loses its next swing. A unit already waiting can't be shoved again. (Stampede is different: its leftover damage goes into the bramble.)`},
+  {key:'bulldoze', category:'passive', label:'Bulldoze', kind:'number', min:1, defaultValue:1, desc:()=> TX('ui.sk-bulldoze'), codexNote:TX('ui.sk-bulldoze-codex')}, // BIOME3 (2026-12-06, owner 21:56): its swing ploughs on to the centre (was +N Wait on a Ready target; N no longer counts)
   {key:'tangle', category:'passive', label:'Tangleweed', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits Bind the target for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}: a Bound unit can't attack (its Wait still counts down).`},
   {key:'strangle', category:'passive', label:'Strangle', kind:'number', min:1, defaultValue:2, desc:v=>`Its hits Bind the target for a round, and squeeze it: ${numOr(v, 2)} damage at the start of the round it is Bound.`},
   {key:'invincible', category:'passive', label:'Invincible', kind:'number', min:1, defaultValue:1, desc:v=>`Takes no damage of any kind for its first ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'} on the field.`},
@@ -3469,7 +3469,7 @@ Object.assign(SKILL_TEXT, {
   toxin: v=> `Its hits add ${numOr(v, 1)} Toxin: a poison that never wears off and can't be cured.`,
   weaken: v=> `Its hits take ${numOr(v, 1)} Attack from the target for good.`,
   wilting: v=> `Each time it is hit, it loses ${numOr(v, 1)} Attack for good.`,
-  bulldoze: v=> `Its hits shove a Ready target back: +${numOr(v, 1)} Wait.`,
+  bulldoze: ()=> TX('ui.sk-bulldoze'), // BIOME3 (2026-12-06): was the +N Wait shove
   tangle: v=> `Its hits Bind the target: it can't attack for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}.`,
   strangle: v=> `Its hits Bind the target for a round and squeeze it for ${numOr(v, 2)}.`,
   invincible: v=> `Takes no damage for its first ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}.`,
@@ -10701,7 +10701,7 @@ function abilityBadges(d, bopts){
   [['iceArrow', 'Ice Arrow', 2], ['twinShot', 'Twin Shot', 2], ['volley', 'Volley', 1], ['fireBolt', 'Fire Bolt', 2], ['acidBolt', 'Acid Bolt', 2], ['poisonBolt', 'Poison Bolt', 2], ['iceBolt', 'Ice Bolt', 2], ['shockBolt', 'Shock Bolt', 2], ['chilli', 'Chilli', 2]].forEach(([k, nm, dv])=>{
     if(e[k]) put(k, `<span class="ab-${k.toLowerCase()}" title="${escapeAttr(nm + ' ' + numOr(e[k], dv) + ': ' + ((SKILL_TEXT[k] && SKILL_TEXT[k](e[k])) || ''))}">${iconHTML(k, SKILL_ICON[k])}${n1(numOr(e[k], dv))}</span>`); });
   // W2 skills (2026-10-16): one chip each, with its number (dv = the default; 0 = a skill with no number).
-  [['venomous', 'Venomous', 2], ['toxin', 'Toxin', 1], ['weaken', 'Weaken', 1], ['wilting', 'Wilting', 1], ['bulldoze', 'Bulldoze', 1], ['tangle', 'Tangleweed', 1], ['strangle', 'Strangle', 2],
+  [['venomous', 'Venomous', 2], ['toxin', 'Toxin', 1], ['weaken', 'Weaken', 1], ['wilting', 'Wilting', 1], ['bulldoze', 'Bulldoze', 0 /* BIOME3 (2026-12-06): no number any more */], ['tangle', 'Tangleweed', 1], ['strangle', 'Strangle', 2],
     ['invincible', 'Invincible', 1], ['invisible', 'Invisible', 2], ['sonar', 'Echolocation', 0], ['poisonGas', 'Poison Gas', 2], ['absoluteZero', 'Absolute Zero', 0], ['spitfire', 'Spitfire', 2],
     ['slashBurn', 'Slash & Burn', 3], ['trap', 'Trap', 5], ['predator', 'Predator', 1], ['prey', 'Prey', 0], ['nova', 'Nova', 3], ['crystallise', 'Crystallise', 5], ['cure', 'Cure', 1],
     ['mountainClimber', 'Mountain Climber', 0], ['taunt', 'Taunt', 0], ['penance', 'Penance', 3], ['bloodTithe', 'Blood Tithe', 2], ['atheist', 'Atheist', 0]].forEach(([k, nm, dv])=>{ // + the Devilry payments (2026-10-16)
@@ -22085,7 +22085,7 @@ function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeo
 function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
 function fieldRowState(key){ if(key === 'boon'){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24) */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 // Rows that are in force from the first round (no event to wait for) count as happening when the fight starts.
-const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
+const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */, 'tunnelWind' /* BIOME3 (2026-12-06) */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
 // Volcano hazards with odds (2026-10-14, user: "Volcano: Lava Tide, Petrification, Eruption - 1%, 2%, 3% (Hovering says 'Very Low'),
 // 10/12/14% (Low), 20/22/24% (Medium), 45/50/55 and increasing (1/2 chance), 60 and above, (High)"). rules.volcano is the level;
 // rules.lavaTideChance / petrifyChance / eruptionChance override one hazard (0–100). The engine rolls them (volcanoTick); the
@@ -22222,7 +22222,8 @@ function fieldConditionRows(r){
   // 2026-10-16 (user: "Should sandstorm also have windy rules? I think so."): a Sandstorm or Glass-storm brings Windy's wind (unless the fight sets one).
   const wind = r.wind || ((r.sandstorm || r.glassStorm) ? 'windy' : null);
   const en20W = (Number(r.heavyWind) > 0 || Number(r.crosswind) > 0) ? ' ' + TX('ui.eng20-wind-codex') : ''; // ENG20-4 (2026-11-02): heavy and cross gusts, Map 30+
-  if(wind === 'gale') add('gale', '🌪️', 'Gale', WIND_TEXT.gale, '', WIND_SHORT.gale, WIND_CODEX.gale + en20W);
+  if(r.tunnelWind) add('tunnelWind', '🌬️', TX('ui.b3-tunnel-wind'), TX('ui.b3-tunnel-wind-text'), '', TX('ui.b3-tunnel-wind-short')); // BIOME3 (2026-12-06, owner 21:44): their Flyers always have the Tailwind (the engine's rollWind)
+  else if(wind === 'gale') add('gale', '🌪️', 'Gale', WIND_TEXT.gale, '', WIND_SHORT.gale, WIND_CODEX.gale + en20W);
   else if(wind) add('wind', '🌬️', 'Windy', WIND_TEXT.windy, '', WIND_SHORT.windy, WIND_CODEX.windy + en20W);
   // 2026-10-18 (package D): the owner's plain line on the face and in the detail; a Cast Darkness unit's dark says it lifts with it.
   const darkCast = r.darkCast ? ' ' + TX('ui.field-dark-cast') : '';
@@ -38262,7 +38263,7 @@ const FXL_SKILL_SETUPS = {
   toxin: {steps:['round', 'round', 'round'], note:'Three rounds: the Toxin stacks, and it never wears off.'},
   weaken: {steps:['round', 'round'], note:'Two rounds: the dummy loses 1 Attack each time it is hit.'},
   wilting: {steps:['round', 'round'], note:'The dummy in front hits it: it loses Attack each time.'},
-  bulldoze: {steps:['round', 'round'], note:'Its hit shoves the dummy back (+1 Wait): the dummy misses its next swing.'},
+  bulldoze: {mine:[{role:'subject', slot:2}], foes:[{role:'foe', slot:2}, {role:'foe2', slot:1}, {role:'foe3', slot:0}], note:'From the flank its swing ploughs on: the dummy in front and every unit on the way to the centre take the hit.'}, // BIOME3 (2026-12-06)
   tangle: {steps:['round', 'round'], note:'Its hit Binds the dummy: next round the dummy can\'t attack.'},
   strangle: {steps:['round', 'round'], note:'Its hit Binds the dummy; next round the vines squeeze it.'},
   invincible: {withhold:'subject', steps:[{spawn:'subject'}, 'round', 'round'], note:'It arrives Invincible: the first round\'s hits do nothing.'},
@@ -49787,7 +49788,7 @@ function liveWindState(pid){
     else { if(!m.engine.isWindy || !m.engine.isWindy()) return null; kind = (m.engine.getWindKind && m.engine.getWindKind()) || 'normal'; tail = m.engine.windSideOf(pid) === 'tail'; }
     const heavy = kind === 'heavy' || kind === 'heavyCross';
     if(kind === 'cross' || kind === 'heavyCross') return {k: 'cross', heavy, hp: heavy ? 5 : 2};
-    return {k: tail ? 'tail' : 'head', heavy};
+    return tail ? {k: 'tail', heavy} : null; // BIOME3 (2026-12-06, owner 21:44): a Headwind gives a Flyer nothing, so no mark (was 'head': -1 / -2 Attack)
   }catch(err){ return null; }
 }
 // 2026-10-24 (package BV, owner 17:01 #4: "If the flying x windy, the context pips should be in the same pill. E.g. wings + boots
@@ -49800,7 +49801,6 @@ function flyerWindPips(e, lw){
     // FIX7 (2026-11-03, review m1): per kind. Heavy Tailwind: the boot and one Fast Forward (⏩); Heavy Headwind: −2⚔; Crosswind: +0/2 (heavy +0/5).
     if(lw && lw.k === 'cross') out.push(`<span class="ab-windpair wind-live wind-cross${lw.heavy ? ' is-heavy' : ''}" title="${escapeAttr(TX(lw.heavy ? 'ui.eng20-wind-heavy-cross' : 'ui.eng20-wind-cross'))}"><span class="ab-wing">${iconHTML('flying', '🪽')}</span><b class="wind-x2 wind-cross-hp">+0/${lw.hp}</b></span>`);
     else if(lw && lw.k === 'tail') out.push(`<span class="ab-windpair wind-live wind-tail${lw.heavy ? ' is-heavy' : ''}" title="${escapeAttr(TX('ui.wind-tail-wing') + ' ' + TX('ui.wind-tail-quick') + (lw.heavy ? ' ' + TX('ui.eng20-float-heavy-tail') : ''))}"><span class="ab-wing">${iconHTML('flying', '🪽')}</span><span class="ab-quick ab-wind-quick">${iconHTML('quick', '👢')}</span>${lw.heavy ? '<b class="wind-x2 wind-ff">+⏩</b>' : ''}</span>`);
-    else if(lw) out.push(`<span class="ab-windpair wind-live wind-head${lw.heavy ? ' is-heavy' : ''}" title="${escapeAttr(lw.heavy ? TX('ui.eng20-float-heavy-head') : TX('ui.wind-head-wing'))}"><span class="ab-wing">${iconHTML('flying', '🪽')}</span><b class="wind-x2 wind-atk-cut">${lw.heavy ? '−2⚔' : '−1⚔'}</b></span>`); // ENG16 (2026-11-02, WIND-2 a): −1 Attack, no longer ×2
     else out.push(`<span class="ab-wing">${iconHTML('flying', '🪽')}</span>`); // 2026-10-06: 20% larger, it was easy to miss
   }
   if(e.quick && !(e.flying && lw && lw.k === 'tail')) out.push(`<span class="ab-quick">${iconHTML('quick', '👢')}</span>`); // Quick (2026-10-10, user: "use boots as a shorthand symbol")
@@ -52877,7 +52877,7 @@ function logText(ev){
     // OWN draw (side 'A') still names the card; the enemy's stays generic.
     case 'draw': return {cls:'', text: ev.side==='A' ? `${sideLabel(ev.side)} drew ${nm(ev.defId)}.` : `${sideLabel(ev.side)} drew a card.`};
     case 'phase': return {cls:'', text: ev.phase==='night' ? '🌙 Night falls.' : ev.phase==='twilight' ? '🌆 Twilight: day and night creatures are both awake.' : '☀️ Day breaks.'};
-    case 'wind': return !ev.windy ? {cls:'', text:'🍂 The wind drops for a round.'} : {cls:'', text: `🌬️ Strong wind from side ${ev.from}: Tailwind for its Flyers (Quick), Headwind for the other side's (−1 Attack).`}; // ENG16 (2026-11-02, WIND-2 a)
+    case 'wind': return !ev.windy ? {cls:'', text:'🍂 The wind drops for a round.'} : {cls:'', text: `🌬️ Strong wind from side ${ev.from}: Tailwind for its Flyers (Quick).`}; // ENG16 (2026-11-02, WIND-2 a) // BIOME3 (2026-12-06): the Headwind does nothing, so the line drops it
     case 'dawn': return {cls:'', text:'🌅 Dawn: both sides draw a card.'};
     case 'remember': return {cls:'gold', text:`🕯️ ${sideLabel(ev.side)} spent ${ev.spent} Echo${ev.spent===1?'':'es'}: ${nm(ev.defId)} returns from the Removal Zone, +${ev.spent}/+${ev.spent}.`};
     case 'cage': return {cls:'', text:`⛓️ ${nm(ev.leaderDefId)} is caged on ${ev.side==='A' ? 'your' : 'the enemy'} board (${ev.hp} HP).`};
@@ -53142,7 +53142,7 @@ function logText(ev){
         : ev.crashUid != null && !(ev.cols > 0) ? `〰️ ${who} slams ${nm(ev.targetDefId)} ${ev.dir} into the unit beside it!`
         : `〰️ ${who} ${ev.awash ? 'washes' : 'pushes'} ${nm(ev.targetDefId)} ${ev.dir}${cols}${ev.bounced ? ' (the edge turned it back)' : ''}${ev.swapUid != null ? ' (they swap places)' : ''}${ev.crashUid != null ? ', into another unit' : ''}!`}; } // Wave (2026-10-14); 2026-10-18: Wave N crashes, no swaps (swapUid only in old replays)
     case 'anchorHold': return null; // ENG1204 (2026-12-04): Anchor / Huge refused a move; the chain clank (FX.V) says it, no log line (as before)
-    case 'washCrash': return {cls:'', text:`💥 Crash!${nm(ev.defId)} and ${nm(ev.otherDefId)} each take ${ev.n} (${dnLogNum(ev.dmg, ev)} and ${dnLogNum(ev.otherDmg, ev, ev.otherMods || null)}).`}; // Wave N (2026-10-18; the skill and the field)
+    case 'washCrash': return {cls:'', text:`💥 Crash! ${nm(ev.defId)} and ${nm(ev.otherDefId)} each take ${ev.n} (${dnLogNum(ev.dmg, ev)} and ${dnLogNum(ev.otherDmg, ev, ev.otherMods || null)}).`}; // Wave N (2026-10-18; the skill and the field)
     // 2026-10-14 (sixth pass)
     case 'fireball': return {cls:'', text: ev.castle ? `🟠 ${nm(ev.attDefId)} hurls a fireball at the bramble!` : `🟠 ${nm(ev.attDefId)} hurls a fireball: it bursts over ${(ev.uids||[]).length} enemy unit${(ev.uids||[]).length===1?'':'s'} for ${ev.n} fire each!`};
     case 'meteor': return {cls:'', text: ev.castle ? `☄️ ${nm(ev.attDefId)} calls down a meteor on the bramble!` : `☄️ ${nm(ev.attDefId)} calls down a meteor: ${ev.n} to the unit it lands on${(ev.sideUids||[]).length ? `, ${ev.sideN} to ${(ev.sideUids||[]).length} beside it` : ''}. The crater burns.`};
@@ -55160,7 +55160,7 @@ function keywordCuesForHit(ev, attEl, targetEl){
   // because of Swipe/Sweep" from an ordinary simultaneous hit. Fires once per continuation hit,
   // same convention as Ambush/Siege/Rend just above.
   if((ev.type==='hit' || ev.type==='hitHQ') && (ev.fork || ev.swipe || ev.sweep) && targetEl && !ev._cleave && ev.forkSwing == null){ // a Fork swing labels itself once (forkSwingVfx, 2026-10-17) // a Cleave swing labels itself once (2026-10-15)
-    const label = ev.sweep ? '🪓 Cleave!' : ev.prong==='octolash' ? '🐙 Lash!' : ev.prong==='trident' ? '🔱 Trident!' : ev.prong==='pitchfork' ? '🔱 Pitchfork!' : '⇔ Fork!';
+    const label = ev.sweep ? '🪓 Cleave!' : ev.prong==='octolash' ? '🐙 Lash!' : ev.prong==='bulldoze' ? '🚜 Bulldoze!' /* BIOME3 (2026-12-06) */ : ev.prong==='trident' ? '🔱 Trident!' : ev.prong==='pitchfork' ? '🔱 Pitchfork!' : '⇔ Fork!';
     // 2026-10-12 (user: "The Fork float label appears too early"): it now shows 0.1 s before the damage number lands.
     const am = animMs(), at = ev.ranged ? am.windup + am.projectile : am.windup + am.impactPad;
     setTimeout(()=> { (ev.sweep ? SoundKit.sweepTone() : SoundKit.swipeTone()); floatText(targetEl, label, 'quick'); }, Math.max(0, at - 100));
@@ -56024,7 +56024,7 @@ function eighthPassVfx(ev){
     if(ev.attUid != null && ev.targetUid != null) (matchState._lastHitOf = matchState._lastHitOf || {})[ev.attUid] = ev.targetUid; // Sap drains the last unit it hit
     // 2026-10-16 (user: "Many flying cards throw a 'line' at the enemy to attack. Make them attack normally is okay."): no swoop trail
     // any more; a flyer lunges like everyone else and its shadow draws in under it (SkillFX.flyDescend, from animateAttacker).
-    if(a && t && ev.fork && ev.forkSwing == null && skillFxOnce('fork' + ev.attUid + ':' + ev.targetUid)) at(hitMs - 140, ()=>{ const a2 = el(ev.attUid), t2 = el(ev.targetUid); if(t2) F.forkProngs(a2, [t2], {kind: ev.prong}); });
+    if(a && t && ev.fork && ev.forkSwing == null && skillFxOnce('fork' + ev.attUid + ':' + ev.targetUid)) at(hitMs - 140, ()=>{ const a2 = el(ev.attUid), t2 = el(ev.targetUid); if(t2){ if(ev.prong === 'bulldoze') F.bulldozeShove(t2, {fromAbove: ev.targetSide === 'B'}); /* BIOME3 (2026-12-06): Bulldoze's line reuses the shove */ else F.forkProngs(a2, [t2], {kind: ev.prong}); } });
     // (passive Expose: the engine sends a statusFx 'expose' now, 2026-10-15, and its targetMark plays from there)
     if(t && ev.pierced) at(hitMs, ()=>{ const t2 = el(ev.targetUid); if(t2) F.pierceThrough(t2, {from: degFrom(el(ev.attUid), t2)}); });
     else if(t && (ev.armorBlocked || (Number(te.armor) > 0 && (ev.dmg||0) >= 0)) && (ev.armorBlocked || skillFxOnce('armor' + ev.targetUid)))
@@ -56744,7 +56744,7 @@ function field2LogText(ev, nm){
   if(ev.type === 'statusFx' && ev.kind === 'choking') return {cls:'', text:`💨 ${nm(ev.targetDefId)} is Choking: −${ev.amount} Attack this round.`}; // 2026-10-17
   if(ev.type === 'evaded' && ev.reason === 'ashy') return {cls:'', text:`🌫️ ${nm(ev.attDefId)} loses ${nm(ev.targetDefId)} in the ash and misses.`}; // 2026-10-17
   if((ev.type === 'lumber' || ev.type === 'stone') && ev.leylines) return {cls:'gold', text:`✴️ The ley lines: ${ev.side === 'A' ? 'you gain' : 'the enemy gains'} ${ev.amount} ${ev.type === 'stone' ? 'Stone 🪨' : 'Lumber 🪵'}.`};
-  if(ev.type === 'statusFx' && ev.kind === 'frightened') return {cls:'', text:`${(fieldAsActive('haunted') || {icon:'👻'}).icon} ${nm(ev.targetDefId)} is Frightened: it won't attack this round.`}; // BIOME3: Owl Calls, Wolf Howl ... show their own icon
+  if(ev.type === 'statusFx' && ev.kind === 'frightened') return {cls:'', text:(fieldAsActive('haunted') || {icon:'👻'}).icon + ` ${nm(ev.targetDefId)} is Frightened: it won't attack this round.`}; // BIOME3: Owl Calls, Wolf Howl ... show their own icon (outside the sentence, so the pack key stays)
   if(ev.type === 'slipFizzle') return {cls:'', text:`⛸️ ${nm(ev.defId)} slips: its skill fails.`};
   if(ev.type === 'evaded' && ev.reason === 'slippery') return {cls:'', text:`⛸️ ${nm(ev.attDefId)} slips on the ice and misses ${nm(ev.targetDefId)}.`};
   if(ev.type === 'evaded' && ev.reason === 'canopy') return {cls:'', text:`🌳 ${nm(ev.targetDefId)} darts through the branches: ${nm(ev.attDefId)} misses.`};
@@ -57034,7 +57034,6 @@ function w2LogText(ev, nm){
       case 'toxin': return {cls:'poison', text:`${a} leaves Toxin in ${t} (+${ev.amount}, ${ev.total} in all; it never wears off) ☣️`};
       case 'weaken': return {cls:'', text:`🪓 ${a} weakens ${t}: −${ev.amount} Attack for good`};
       case 'wilting': return {cls:'', text:`${t} wilts: −${ev.amount} Attack 🥀`};
-      case 'bulldoze': return {cls:'', text:`${a} bulldozes ${t} back (+${ev.amount} Wait) 🚜`};
       case 'tangled': return {cls:'', text: TX('ui.eng9-log-tangled', {a, t, n: ev.amount||1})}; // ENG9 (2026-10-26, G25)
       case 'poison': if(ev.via === 'barbs') return {cls:'poison', text: TX('ui.eng9-log-barbs', {a, t, n: ev.amount||0})}; break; // ENG9 (2026-10-26): Poison Barbs
       case 'bound': return {cls:'', text: ev.strangle ? `${a} wraps ${t} up: Bound, and squeezed for ${ev.strangle} next round 🪢` : `${a} tangles ${t}: Bound for ${ev.amount} round${ev.amount === 1 ? '' : 's'} 🪢`};
@@ -57083,7 +57082,6 @@ function w2SkillVfx(ev){
       case 'toxin': snd('poisonApply'); fl(el, `☣️ +${ev.amount}`, 'poison'); if(rc) rc.toxin = ev.total || ((rc.toxin||0) + (ev.amount||0)); if(el && fx()) F.toxinMark(el); refresh(ev.targetUid); break;
       case 'weaken': snd('weakenTone'); fl(el, `🪓 −${ev.amount}⚔`, 'debuff'); if(rc && rc.atk != null) rc.atk = Math.max(0, rc.atk - (ev.amount||0)); if(el && fx('low')) F.weakenDrain(el); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} break;
       case 'wilting': snd('wiltTone'); fl(el, `🥀 −${ev.amount}⚔`, 'debuff'); if(rc && rc.atk != null) rc.atk = Math.max(0, rc.atk - (ev.amount||0)); if(el && fx()) F.wilt(el); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} break;
-      case 'bulldoze': snd('swipeTone'); fl(el, `🚜 ⏪ +${ev.amount} Wait`, 'debuff wait-push'); if(rc) rc.wait = (rc.wait||0) + (ev.amount||0); if(el && fx('low')) F.bulldozeShove(el, {fromAbove: ev.targetSide === 'B'}); try{ updateCardWaitDisplay(ev.targetUid, rc ? rc.wait : (ev.amount||1)); }catch(e){} break;
       case 'wound': snd('scarMark'); fl(el, '🩹 ' + TX('ui.skn-wound'), 'debuff'); if(rc) rc.wound = Math.max(rc.wound||0, ev.amount||1); refresh(ev.targetUid); break; // MAPORDER1-E: the look is Scar's mark (renderVfxForEvent)
       case 'tangled': snd('curse'); fl(el, '🌿 ' + TX('ui.eng9-tangled-name'), 'debuff'); if(rc) rc.tangled = Math.max(rc.tangled||0, ev.amount||1); if(el && fx()) F.vineBind(el, {}); break; // ENG9 (2026-10-26, G25)
       case 'bound': snd('curse'); fl(el, ev.strangle ? '🪢 Strangled' : '🪢 Bound', 'debuff'); if(rc) rc.bound = Math.max(rc.bound||0, ev.amount||1); if(el && fx()) F.vineBind(el, {strangle: !!ev.strangle}); refresh(ev.targetUid); break;
@@ -58429,7 +58427,6 @@ function renderVfxForEvent(ev){
     else if(ev.kind==='shellDown'){ if(rc){ rc.shellUntil = null; rc.shellArmor = 0; rc.tempHp = 0; } try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} /* ENG19 (#14) */ }
     else if(ev.kind==='swimmer'){ try{ SoundKit.splash ? SoundKit.splash() : SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, '🏊 Quick!', 'quick'); }
     else if(ev.kind==='tailwind'){ try{ SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, ev.heavy ? '🪁 ' + TX('ui.eng20-float-heavy-tail') : ev.quick ? '🪁 Tailwind: Quick!' : '🪁 Tailwind!', 'quick'); }
-    else if(ev.kind==='headwind'){ if(el) floatText(el, ev.heavy ? '🌬️ ' + TX('ui.eng20-float-heavy-head') : TX('ui.wind-head-float'), 'debuff'); } /* ENG20-4: heavy */ // ENG16 (2026-11-02, WIND-2 a): a Headwind Flyer swings at -1 Attack this round
     else if(ev.kind==='bludgeon'){ const t = boardCardEl(ev.targetUid); if(t) floatText(t, '🔨 ' + [ev.atkLost ? '−1⚔' : '', ev.broke ? w2BrokeName(ev.broke) + ' broken' : ''].filter(Boolean).join(' · '), 'debuff'); if(ev.atkLost && rc && rc.atk != null){ rc.atk = Math.max(0, rc.atk - ev.atkLost); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} } } // 2026-10-16: -1 Attack, and any skill
     else if(ev.kind==='shed'){ try{ SoundKit.shedTone(); }catch(e){} if(el) floatText(el, ev.molt ? `🦀 +${ev.amount||1}/+${ev.amount||1} · ⏪ +1 Wait` : '🐍 +1/+1', 'heal'); if(ev.molt && rc){ rc.wait = (rc.wait||0) + 1; try{ updateCardWaitDisplay(ev.targetUid, rc.wait); }catch(e){} } } // Molting (2026-10-16): +N/+N and +1 Wait
     else if(ev.kind==='rocket'){ if(el) floatText(el, '🚀 Rocket!', 'quick'); }

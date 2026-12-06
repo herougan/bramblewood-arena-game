@@ -64,10 +64,10 @@ const stub = new Proxy(function(){ return ''; }, {get:(t, k)=> k === Symbol.toPr
 const g0 = {TX, console, Math, JSON, Object, Array, String, Number, Set, Map, RegExp, Date, Symbol, Boolean, Error, parseInt, parseFloat, isNaN, Infinity, NaN, undefined, escapeHtml: s=> String(s), adminModeEnabled: false};
 const ctx = vm.createContext(new Proxy(g0, {has: ()=> true, get: (t, k)=> k in t ? t[k] : (typeof k === 'string' && /^[A-Z_]+$/.test(k) ? {} : stub), set: (t, k, v)=>{ t[k] = v; return true; }}));
 const a3 = lineOf(/^const VOLCANO_LEVELS = /), b3 = lineOf(/^function simulateSkirmishVsDeckSeeded\(/, a3);
-let X = null; try{ vm.runInContext(L.slice(a3, b3).join('\n') + '\n' + B.grab('FIELD_TEXT') + '\n' + B.grab('arenaExtraRows') + '\n;this.__X = {fieldConditionRows, FIELD_AS, FIELD_TEXT, arenaExtraRows};', ctx); X = ctx.__X; }
+let X = null; try{ vm.runInContext(L.slice(a3, b3).join('\n') + '\n' + B.grab('CLOUDY_TEXT') + '\n' + B.grab('FIELD_TEXT') + '\n' + B.grab('arenaExtraRows') + '\n;this.__X = {fieldConditionRows, FIELD_AS, FIELD_TEXT, arenaExtraRows};', ctx); X = ctx.__X; }
 catch(e){ ok(false, '3. the Environment rows load in a sandbox: ' + e.message); }
 const peel = s=> String(s).replace(/<[^>]*>/g, '').replace(/ ×\d+$/, '').replace(/ · .*$/, '').replace(/ Chance each round: .*$/, '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
-const PACK = {}; CODES.forEach(c=>{ const d = Object.assign({}, J(`lang/ui/${c}.json`), J(`lang/${c}.json`)); const tpl = Object.keys(d).filter(k=> /\{\w+\}/.test(k)).map(k=> new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{\w+\\?\}|\{\w+\}/g, '(.+?)') + '$'));
+const PACK = {}; CODES.forEach(c=>{ const d = Object.assign({}, J(`lang/ui/${c}.json`), J(`lang/cards/${c}.json`), J(`lang/${c}.json`)); /* the build's merge order (a weather card's name lives in lang/cards) */ const tpl = Object.keys(d).filter(k=> /\{\w+\}/.test(k)).map(k=> new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{\w+\\?\}|\{\w+\}/g, '(.+?)') + '$'));
   PACK[c] = s=> d[s] != null || tpl.some(re=> re.test(s)); });
 const missing = [], texts = {};
 function need(where, s){ const t = peel(s); if(!t) { missing.push(`${where}: empty`); return; } texts[t] = 1; CODES.forEach(c=>{ if(!PACK[c](t)) missing.push(`${where} [${c}]: ${t.slice(0, 70)}`); }); }
@@ -113,6 +113,69 @@ ok(!diff.length && same === RENAMED.length * 2, `4. every renamed field plays it
 ok(play(FL.owlCalls.rules, 5) === play(FL.owlCalls.rules, 5) && play(FL.geyser.rules, 7) === play(FL.geyser.rules, 7), '4. a seed repeats (determinism)');
 ok(play(FL.owlCalls.rules, 5) !== play({}, 5), '4. a renamed field does something (Owl Calls frightens)');
 ok(!/As\b/.test((R('bramblewood-engine.js').match(/rules\.\w+As\b/g) || []).join(' ')), '4. the engine never reads a <key>As name');
+
+// ---- 5. Headwind does nothing; Tunnel Wind (owner 21:44 #3: "change Headwind's effect on Flying creatures to not double skill but instead, just
+// have 0 effect. In a tunnel map ... perma headwind on the player's side but tailwind on the opposing side")
+// a board of units at given slots: [[pid, defId, slot], ...]
+function board(rules, seed, units, defs2){
+  const e = E.makeSimEngine(defs2 || defs, E.mulberry32(seed), {recordEvents:true, battleMode:'open', rules}); const P = {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})};
+  units.forEach(([pid, id, slot])=>{ e.debugSpawnCard(P, so, pid, id, 'left', {}, []); const c = all(P[pid]).reduce((a, x)=> (!a || x.uid > a.uid) ? x : a, null); c.slot = slot;
+    const cs = all(P[pid]); P[pid].row.center = cs.filter(x=> x.slot === 0); P[pid].row.left = cs.filter(x=> x.slot < 0).sort((a, b)=> b.slot - a.slot); P[pid].row.right = cs.filter(x=> x.slot > 0).sort((a, b)=> a.slot - b.slot); e.syncSlots(P[pid]); });
+  return {e, P, rounds: k=>{ const out = []; for(let r = 1; r <= k; r++){ const ev = []; e.roundStart(P, r, so, {}, ev); e.resolveCombat(P, so, {}, ev, r); e.endOfRoundUpkeep(P, so, {}, ev); out.push(ev); } return out; }};
+}
+Object.assign(defs, {'b3-fly': U('b3-fly', {flying:true}, {attack:3, health:200}), 'b3-arch': U('b3-arch', {flying:true, arrow:2}, {attack:3, health:200}), 'b3-wall': U('b3-wall', {}, {attack:0, health:200})});
+{ // a heavy gale every round: no -1 / -2 Attack, no 'headwind' event, no shot twice on the side it blows into
+  let headHits = 0, cut = 0, hwEv = 0, heavy = 0, twice = 0;
+  [3, 8, 21].forEach(seed=>{ const b = board({wind:'gale', heavyWind:1}, seed, [[1, 'b3-fly', 0], [2, 'b3-fly', 0], [1, 'b3-arch', 1], [2, 'b3-arch', 1], [1, 'b3-wall', -1], [2, 'b3-wall', -1]]);
+    b.rounds(6).forEach(ev=>{ const w = ev.find(x=> x.type === 'wind'); if(!w || !w.windy) return; if(w.kind === 'heavy') heavy++; const head = w.from === 'A' ? 'B' : 'A';
+      ev.forEach(x=>{ if(x.type === 'statusFx' && x.kind === 'headwind') hwEv++;
+        if(x.type === 'hit' && x.side === head && /^b3-(fly|arch)$/.test(x.attDefId) && !x.fork && !x.ranged){ headHits++; if(x.dmg !== 3) cut++; } });
+      const shots = {}; ev.forEach(x=>{ if(x.type === 'arrow' && x.side === head) shots[x.uid] = (shots[x.uid] || 0) + 1; }); if(Object.values(shots).some(v=> v > 1)) twice++; }); });
+  ok(heavy >= 6 && headHits >= 6 && !cut && !hwEv && !twice, `5. a Headwind does nothing to a Flyer, heavy or not (${heavy} heavy gusts, ${headHits} Headwind swings at full Attack, ${cut} cut, ${hwEv} headwind events, ${twice} doubled shots)`);
+}
+{ // Tunnel Wind: from Player 2's end every round, no roll; their Flyers are Quick, ours get nothing
+  const run = seed=>{ const b = board({tunnelWind:true}, seed, [[1, 'b3-fly', 0], [2, 'b3-fly', 0]]); const out = b.rounds(5); return {b, out}; };
+  const t = run(4), winds = t.out.map(ev=> ev.find(x=> x.type === 'wind'));
+  ok(winds.every(w=> w && w.windy && w.from === 'B' && w.tunnel), '5. Tunnel Wind blows from their end every round: ' + winds.map(w=> w ? w.from : '-').join(''));
+  const tails = t.out.map(ev=> ev.filter(x=> x.type === 'statusFx' && x.kind === 'tailwind').map(x=> x.side).join('')).join('|');
+  ok(tails === 'B|B|B|B|B', '5. only their Flyer gets the Tailwind, every round (' + tails + ')');
+  ok(t.b.e.windSideOf(1) === 'head' && t.b.e.windSideOf(2) === 'tail' && (t.b.e.forecast().wind || {}).mode === 'tunnel', '5. our side is the Headwind side, theirs the Tailwind; the forecast says so');
+  ok(JSON.stringify(run(4).out) === JSON.stringify(t.out) && JSON.stringify(run(9).out) === JSON.stringify(run(9).out), '5. Tunnel Wind repeats on a seed (determinism)');
+  const plain = board({}, 4, [[1, 'b3-fly', 0], [2, 'b3-fly', 0]]).rounds(5);
+  ok(JSON.stringify(plain) !== JSON.stringify(t.out), '5. Tunnel Wind does something (their Flyer swings first)');
+  ok(JSON.stringify(users.tunnelWind) === '["mi"]', '5. Tunnel Wind is The Ice Hollow\'s own field: ' + JSON.stringify(users.tunnelWind));
+  if(X){ const tr = X.fieldConditionRows({tunnelWind: true}); ok(tr.length === 1 && tr[0].key === 'tunnelWind' && tr[0].name === TX('ui.b3-tunnel-wind'), '5. its Environment row: ' + tr.map(r=> r.key + ' ' + r.name).join(', ')); }
+}
+
+// ---- 6. Quick stacks as max(Speed, 2) (owner 21:44 #4: "if a unit gains quick (speed = 2) while it has speed >2, it stacks like ... Max(N, 2)")
+{ const SP = [[{quick:true}, 0], [{quick:true}, 1], [{quick:true}, 3], [{}, 3], [{blitz:true}, 1]]; SP.forEach(([fx], i)=>{ defs['b3-sp' + i] = U('b3-sp' + i, fx); });
+  const b = board({}, 1, []), got = SP.map(([, speed], i)=> b.e.swingSpeedOf({defId: 'b3-sp' + i, speed}));
+  ok(JSON.stringify(got) === '[2,2,3,3,11]', '6. Quick swings at the higher of 2 and its Speed (Quick 0 / 1 / 3, no Quick 3, Blitz 1): ' + JSON.stringify(got));
+  Object.assign(defs, {'b3-q3': U('b3-q3', {quick:true, speed:3}, {attack:1, health:200}), 'b3-s4': U('b3-s4', {speed:4}, {attack:1, health:200})});
+  const order = [5, 6, 7].map(seed=> board({}, seed, [[1, 'b3-q3', 0], [2, 'b3-s4', 0]]).rounds(1)[0].filter(x=> x.type === 'hit').map(x=> x.attDefId).join('>'));
+  ok(order.every(o=> o === 'b3-s4>b3-q3'), '6. Speed 4 swings before Quick + Speed 3 (was 5 against 4): ' + order.join(', '));
+}
+
+// ---- 7. Bulldoze (owner 21:56: "the creature's attack deals damage from opposing all the way to the centre")
+Object.assign(defs, {'b3-doz': U('b3-doz', {bulldoze:1}, {attack:3, health:200}), 'b3-dum': U('b3-dum', {}, {attack:0, health:60})});
+const dozeRun = (slot, foes, seed, id)=>{ const b = board({}, seed || 2, [[1, id || 'b3-doz', slot]].concat(foes.map(s=> [2, 'b3-dum', s]))); const ev = b.rounds(1)[0];
+  const hp = {}, wait = {}; all(b.P[2]).forEach(c=>{ hp[c.slot] = c.hp; wait[c.slot] = c.wait || 0; }); return {ev, hp, wait, line: ev.filter(x=> x.type === 'hit' && x.prong === 'bulldoze').length}; };
+{ const r = dozeRun(2, [2, 1, 0, -1]);
+  ok(r.hp[2] === 57 && r.hp[1] === 57 && r.hp[0] === 57 && r.hp[-1] === 60 && r.line === 2, '7. from slot 2 it hits 2, 1 and the centre, not -1: ' + JSON.stringify(r.hp));
+  const l = dozeRun(-2, [-2, -1, 0, 1]);
+  ok(l.hp[-2] === 57 && l.hp[-1] === 57 && l.hp[0] === 57 && l.hp[1] === 60, '7. from the left flank too: ' + JSON.stringify(l.hp));
+  const c = dozeRun(0, [1, 0, -1]);
+  ok(c.hp[0] === 57 && c.hp[1] === 60 && c.hp[-1] === 60 && !c.line, '7. a unit in the centre hits only the centre: ' + JSON.stringify(c.hp));
+  const g = dozeRun(2, [2, 0]);
+  ok(g.hp[2] === 57 && g.hp[0] === 57, '7. an empty slot on the way is passed over: ' + JSON.stringify(g.hp));
+  ok(![r, l, c, g].some(x=> x.ev.some(y=> y.type === 'statusFx' && y.kind === 'bulldoze')) && [r, l, c, g].every(x=> Object.values(x.wait).every(w=> w === 0)), '7. no Wait shove any more');
+  ok(JSON.stringify(dozeRun(2, [2, 1, 0], 13).ev) === JSON.stringify(dozeRun(2, [2, 1, 0], 13).ev), '7. a seed repeats (determinism)');
+  // the cards that carry it (base or a level line): each ploughs to the centre from the flank
+  const real = H.loadCardDefs(), carriers = Object.keys(real).filter(id=> JSON.stringify(real[id]).includes('"bulldoze"')).sort();
+  const live = carriers.filter(id=> ((real[id].effects || {}).bulldoze)); Object.assign(defs, Object.fromEntries(live.map(id=> [id, Object.assign({}, real[id], {wait: 0})])));
+  const hitLine = live.filter(id=> dozeRun(2, [2, 1, 0], 2, id).line >= 1);
+  ok(live.length >= 3 && hitLine.length === live.length, `7. every card with Bulldoze ploughs on (${hitLine.length}/${live.length}: ${live.join(', ')}; carriers incl. level lines: ${carriers.join(', ')})`);
+}
 
 console.log(fail ? `biome3: ${fail} of ${n} checks failed` : `biome3: all ${n} checks passed`);
 process.exit(fail ? 1 : 0);

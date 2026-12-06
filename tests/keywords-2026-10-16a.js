@@ -58,13 +58,13 @@ const fight = (e, P, ev, first)=> e.resolveCombat(P, so, {}, ev || [], first || 
   ok(t.atk === 2 && t.baseAtk === 2, `Weaken takes 1 Attack for good (${t.atk})`); }
 { const {e, P} = mk(); put(e, P, 1, 'w2-hit', 0); const t = put(e, P, 2, 'w2-wilt', 0); fight(e, P, [], 1);
   ok(t.atk === 4, `Wilting: hit once, 1 Attack gone (${t.atk})`); fight(e, P, [], 1); ok(t.atk === 3, `...and again (${t.atk})`); }
-// ---- Bulldoze: +1 Wait
-{ const {e, P} = mk(); put(e, P, 1, 'w2-bull', 0); const t = put(e, P, 2, 'w2-hit', 0); const ev = []; fight(e, P, ev, 1);
-  ok(ev.some(x=> x.type === 'statusFx' && x.kind === 'bulldoze' && x.targetUid === t.uid), 'Bulldoze shoves (event)');
-  ok(t.wait === 1, `the +1 Wait survives the round's upkeep (${t.wait})`);
-  const ev2 = []; fight(e, P, ev2, 2); ok(!ev2.some(x=> x.type === 'hit' && x.attUid === t.uid) && t.wait === 0, `so it misses the next round's swing, and can't be shoved again while it waits (${t.wait})`);
-  const ev3 = []; fight(e, P, ev3, 2); ok(ev3.some(x=> x.type === 'hit' && x.attUid === t.uid), 'it swings again the round after'); }
-{ const {e, P} = mk(); put(e, P, 1, 'w2-bull', 0); const t = put(e, P, 2, 'w2-wall', 0); t.wait = 2; fight(e, P, [], 1); ok(t.wait === 1, `Bulldoze leaves a waiting unit alone (${t.wait})`); }
+// ---- Bulldoze. BIOME3 (2026-12-06, owner 21:56: "the creature's attack deals damage from opposing all the way to the centre"): its swing ploughs
+// on from the unit it strikes to the centre column; no Wait shove any more (was +1 Wait on a Ready target)
+{ const {e, P} = mk(); put(e, P, 1, 'w2-bull', 2); const t = put(e, P, 2, 'w2-hit', 2), m = put(e, P, 2, 'w2-wall', 1), c = put(e, P, 2, 'w2-wall', 0), o = put(e, P, 2, 'w2-wall', -1); const ev = []; fight(e, P, ev, 1);
+  ok(!ev.some(x=> x.type === 'statusFx' && x.kind === 'bulldoze') && t.wait === 0, `Bulldoze no longer shoves (${t.wait})`);
+  ok([m, c].every(u=> ev.some(x=> x.type === 'hit' && x.prong === 'bulldoze' && x.targetUid === u.uid)) && !ev.some(x=> x.type === 'hit' && x.targetUid === o.uid), 'Bulldoze from slot 2 hits slots 1 and 0, not -1'); }
+{ const {e, P} = mk(); put(e, P, 1, 'w2-bull', 0); put(e, P, 2, 'w2-wall', 0); const s1 = put(e, P, 2, 'w2-wall', 1); const ev = []; fight(e, P, ev, 1);
+  ok(!ev.some(x=> x.type === 'hit' && x.targetUid === s1.uid), 'Bulldoze in the centre hits only the centre'); }
 // ---- Tangleweed: Bound for a round, can't attack; Strangle: squeezes
 // 2026-11-04 (TESTFIX1): ENG9 (2026-10-26, owner G25: "Tangleweed is too strong ... maybe it could be 50% to act") made Tangleweed lay Tangled
 // (a seeded coin: 1 in 2 the unit fumbles its swing), no longer Bound (only Strangle binds, OWN-Q1)

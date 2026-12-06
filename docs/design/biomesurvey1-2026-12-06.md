@@ -364,3 +364,59 @@ Natural ground only: no paving, tiles, rings, symbols, paths or anything man-mad
 - Contact sheets of `art/battlefields`, `art/grounds`, `art/scenes` and 40 civilised-candidate card arts, viewed by eye. The judgements of "old theme" and "upright" come from those sheets.
 - The prompt text in section 4 and the re-art prompts were checked for the banned words and weapon words.
 - No tests: docs only.
+
+## BIOME3 build (2026-12-06)
+
+Owner 11:43 (BIOMESURVEY1-3): "Each map can share field effects BUT there must be 1 unique one at least." Built: every Maps 0-40 map and side map plays a field no other map plays (`tests/biome3-2026-12-06.js`). A **renamed** field is a built rule under the map's own name (same rule, same events; `rules.<key>As`, `FIELD_AS` in `arena_app.js`). One new rule: **Tunnel Wind** (owner 21:44). No ghosts on Maps 0-40: every Haunted is a natural sound.
+
+| Map | Its own field | How |
+|---|---|---|
+| 0 Outskirts (+ Tutorial) | Mist | built; off 11, 27, 34, 35 |
+| 1 Thistlewood | Twilight | built |
+| 2 Clovermead | Cloudy | built; off 16, 27 |
+| 3 Pebble Beach | Tide-spout | built |
+| 4 Lilypad Reach | Still Water | Perma-tide renamed |
+| 5 Gannet Cliffs | Landslide (1 in 7) | built, its own odds |
+| 6 Gatorback Swamp | Cypress Knees | Tangled Roots renamed |
+| 7 Sable Swampmire | Eyes in the Water | Haunted renamed |
+| 8 Morel Hollow | Spore Cloud, Funky Spores | built (FIELD3) |
+| 9 Briar Glade | Grasping Briars, Straight Row, Slant Path | built |
+| 10 Redwood Deep | Fern Thicket | Undergrowth renamed |
+| 11 Old Bramble | Owl Calls | Haunted renamed; Fog for Mist |
+| 12 Mangrove Shallows | Mangrove Roots | Tangled Roots renamed |
+| 13 Sea Grotto | Sea Surge | River Rapids renamed |
+| 14 Coral Current | Underwater Currents | built |
+| 15 Open Blue | Crushing Depths, Ocean Swell | built; Underwater Currents renamed |
+| 16 Long Grass | Prairie Grass | Undergrowth renamed |
+| 17 Savanna Reaches | Wildfire Front | built; off 32 |
+| 18 Canopy | Lianas | Tangled Roots renamed |
+| 19 Singing Dunes | Grit-storm | built |
+| 20 Pale Desert | Mirage | built |
+| 21 Pinewood Taiga | Consternation, Wolf Howl | built; Haunted renamed |
+| 22 Wolfsbane Tundra | Hail | built; off 28 and the Ice Floes |
+| 23 Ice Hollow | Freezing, **Tunnel Wind** | built; new (Frost Tunnel, Glacier Gut) |
+| 24 Frostfen (to build) | Thin Ice | Slippery renamed |
+| 25 Eyrie Heights | Landslide | built |
+| 26 Edelweiss Meadow | Icefall | built (FIELD3) |
+| 27 Quiet Summit | Quiet Contemplation | built; Frigid for Cloudy and Mist |
+| 28 Rimefire Springs | Geyser | Lava Spout renamed, its own words |
+| 29 Ashen Spurn | Ashy | built; off 30 |
+| 30 Basalt Steps | Lava Spout | built |
+| 31 Eye of the Volcano | Volcano, Tremors | built; Haunted renamed |
+| 32 Sundered Peak | Ash Rain | built; off 29 and 31 |
+| 33 Caves & Alcoves | Cave-in, Echoes | Landslide and Haunted renamed |
+| 34 Waterfall Gorge | Waterfall Spray | Mist renamed |
+| 35 Bamboo Forest | Tall Grass | built |
+| 36 Jungle River | Flooded Forest | High Tide renamed |
+| 37-40 Deep Jungle (to build) | Jungle Dusk, Strangler Fig, Glowing Fungi, Monsoon | Twilight, Tangled Roots, Spore Cloud, Thunderstorm renamed |
+| Smugglers' Grotto | Cove Tide | Tide renamed |
+| The Sunken Grove | Rising Water | Tide renamed |
+| Murgle Mayhem | Frog Chorus | Haunted renamed |
+| The Mycelium Deep | Puffballs | Spore Cloud renamed |
+| The Ice Floes | Drifting Floes | Underwater Currents renamed |
+| The Glimmer Depths | Reflections | Mirage renamed |
+| The Deep Dark | Black Water | Crushing Depths renamed |
+| The Long Burrow | Burrow Dust | Mist renamed (no day or night underground) |
+| Volcano Lair | Scorched Ground | built |
+
+**Tunnel Wind** (owner 21:44): the wind always blows from the enemy's end. Their Flyers have a Tailwind (Quick) every round; yours fly into a Headwind, which now does nothing anywhere. Engine: `rules.tunnelWind` in `rollWind` (no roll).

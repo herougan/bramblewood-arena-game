@@ -66,18 +66,18 @@ const raidEngine = seed=> E.makeSimEngine(defs, E.mulberry32(seed || 7), {record
     const h = ctx.flyerWindPips({flying: true}, a).join(''); ok(/wind-cross/.test(h) && /\+0\/2/.test(h) && !/👢/.test(h) && !/⚔/.test(h), 'm1: the Crosswind pip: +0/2, no boot, no Attack cut'); }
   set({windy: true, mine: false, kind: 'heavyCross'}); { const a = ctx.liveWindState(1); ok(a.k === 'cross' && a.hp === 5 && a.heavy && /\+0\/5/.test(ctx.flyerWindPips({flying: true}, a).join('')), 'm1: a Heavy Crosswind: +0/5'); }
   set({windy: true, mine: true, kind: 'heavy'}); { const t = ctx.liveWindState(1), h = ctx.liveWindState(2);
-    ok(t.k === 'tail' && t.heavy && h.k === 'head' && h.heavy, 'm1: a Heavy wind: Tail at your back, Head on theirs, both heavy');
-    ok(/−2⚔/.test(ctx.flyerWindPips({flying: true}, h).join('')) && !/−1⚔/.test(ctx.flyerWindPips({flying: true}, h).join('')), 'm1: Heavy Headwind shows −2⚔ (the engine cuts 2)');
+    ok(t.k === 'tail' && t.heavy && h === null, 'm1: a Heavy wind: Tail at your back (heavy); no Head mark on theirs (BIOME3, 2026-12-06: a Headwind does nothing)');
+    ok(!/⚔/.test(ctx.flyerWindPips({flying: true}, h).join('')), 'm1: a Heavy Headwind Flyer shows its plain wing (was −2⚔)');
     ok(/👢/.test(ctx.flyerWindPips({flying: true}, t).join('')) && /⏩/.test(ctx.flyerWindPips({flying: true}, t).join('')), 'm1: Heavy Tailwind shows the boot and its extra Fast Forward'); }
-  set({windy: true, mine: true}); { const h = ctx.liveWindState(2); ok(h.k === 'head' && !h.heavy && /−1⚔/.test(ctx.flyerWindPips({flying: true}, h).join('')), 'm1: a plain Headwind still shows −1⚔'); }
+  set({windy: true, mine: true}); { const h = ctx.liveWindState(2); ok(h === null && !/⚔/.test(ctx.flyerWindPips({flying: true}, h).join('')), 'm1: a plain Headwind shows no mark (BIOME3; was −1⚔)'); }
   // before any wind event: the engine's own kind
   vm.runInContext('var matchState = {engine: __eng};', Object.assign(ctx, {__eng: eng0({isWindy: ()=> true, windSideOf: ()=> 'cross', getWindKind: ()=> 'cross'})}));
   ok(ctx.liveWindState(1).k === 'cross', 'm1: before the wind event, the engine\'s getWindKind decides (cross)');
   vm.runInContext('var matchState = {engine: __eng};', Object.assign(ctx, {__eng: eng0({isWindy: ()=> true, windSideOf: p=> p === 1 ? 'head' : 'tail', getWindKind: ()=> 'heavy'})}));
-  ok(ctx.liveWindState(1).k === 'head' && ctx.liveWindState(1).heavy, 'm1: before the wind event, a heavy Headwind from the engine');
+  ok(ctx.liveWindState(1) === null && ctx.liveWindState(2).k === 'tail' && ctx.liveWindState(2).heavy, 'm1: before the wind event, the engine decides (a heavy Tailwind; the Headwind side shows nothing)');
   const sf = fnSrc('syncWindField'); ok(/const cross = !!\(w && w\.windy && \(w\.kind === 'cross' \|\| w\.kind === 'heavyCross'\)\);/.test(sf) && /const want = cross \? null :/.test(sf), 'm1: a Crosswind draws no north / south wind layer');
   ok(/ev\.windy && ev\.kind !== 'cross' && ev\.kind !== 'heavyCross'\) matchState\._windLastMine = mine;/.test(app), 'm1: a Crosswind does not set the calm rounds\' breeze direction');
-  ok(/getWindKind: \(\)=> windNow \? windKind : null/.test(eng) && /EN20[^\n]*crossHp:2, heavyCrossHp:5, heavyHeadCut:2/.test(eng), 'm1: the marks\' numbers are the engine\'s (crossHp 2, heavyCrossHp 5, heavyHeadCut 2)'); }
+  ok(/getWindKind: \(\)=> windNow \? windKind : null/.test(eng) && /EN20[^\n]*crossHp:2, heavyCrossHp:5,/.test(eng), 'm1: the marks\' numbers are the engine\'s (crossHp 2, heavyCrossHp 5; heavyHeadCut gone, BIOME3)'); }
 
 // ---- m2: bleeding out as it attacks
 { const e = E.makeSimEngine(defs, E.mulberry32(3), {recordEvents: true, battleMode: 'open'}), P = {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})};

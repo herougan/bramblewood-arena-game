@@ -2128,8 +2128,6 @@
  "Its hits have a {v1}% chance to {v2} for {v3}.": "Ihre Treffer haben eine Chance von {v1} %, {v2} für {v3}.",
  "Its hits loose chain lightning: the bolt jumps from the target to an enemy unit adjacent to it, then on to one more, never the same unit twice. Each unit it jumps to takes {v1} lightning damage.": "Ihre Treffer lösen Kettenblitze aus: Der Blitz springt vom Ziel auf eine angrenzende gegnerische Einheit, dann auf noch eine, nie zweimal auf dieselbe Einheit. Jede Einheit, auf die er springt, erleidet {v1} Blitzschaden.",
  "Its hits put {v1} Expose counter{s} on the target. Each later hit on it crits and removes 1.": "Ihre Treffer legen {v1} Entblößt-Marke(n) auf das Ziel. Jeder spätere Treffer darauf ist kritisch und entfernt 1.",
- "Its hits shove a Ready target back: +{v1} Wait, so it loses its next swing. A unit already waiting can't be shoved again. (Stampede is different: its leftover damage goes into the bramble.)": "Ihre Treffer stoßen ein bereites Ziel zurück: +{v1} Warten, sodass es seinen nächsten Schlag verliert. Eine bereits wartende Einheit kann nicht noch einmal gestoßen werden. (Ansturm ist anders: Sein übriger Schaden geht auf die Dornenhecke.)",
- "Its hits shove a Ready target back: +{v1} Wait.": "Ihre Treffer stoßen ein bereites Ziel zurück: +{v1} Warten.",
  "Its hits take 1 Attack and knock out one of the target's skills.": "Ihre Treffer nehmen 1 Angriff und schalten eine Fähigkeit des Ziels aus.",
  "Its hits take {v1} Attack from the target for good.": "Ihre Treffer nehmen dem Ziel dauerhaft {v1} Angriff.",
  "Its hits Web the target for {v1} round{s}.": "Ihre Treffer umspinnen das Ziel für {v1} Runde(n).",
@@ -3511,7 +3509,6 @@
  "Swims like an otter, bites like a stoat, and answers to neither.": "Schwimmt wie ein Otter, beißt wie ein Hermelin und hört auf keinen von beiden.",
  "Swims with only its neck above water, then spears whatever swims past.": "Schwimmt nur mit dem Hals über Wasser und spießt dann auf, was vorbeischwimmt.",
  "Swings and triggers fail 1 in 2": "Schläge und Auslöser scheitern 1 zu 2",
- "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). Speed and Haste add to it.": "Schlägt mit Tempo 2 zu, zusammen mit Bolzen: vor anderen Hieben und Pfeilen (Tempo 0). Tempo und Eile addieren sich dazu.",
  "swings left, ahead or right at random, and misses if nobody is there.": "schlägt zufällig nach links, geradeaus oder rechts und verfehlt, wenn dort niemand ist.",
  "Swings that wide flat head through the shoal like a mallet, and senses who is hiding in the sand.": "Schwingt seinen breiten, flachen Kopf wie einen Hammer durch den Schwarm und spürt, wer sich im Sand versteckt.",
  "Swipe": "Stibitzen",
@@ -4634,7 +4631,6 @@
  "{v1} bramble hit {v2} for {v3}.": "{v1}: Dornenhecke trifft {v2} für {v3}.",
  "{v1} breaks free of the web.": "{v1} reißt sich aus dem Netz los.",
  "{v1} brought up +{v2} 🔩 Metal.": "{v1} hat +{v2} 🔩 Metall gefördert.",
- "{v1} bulldozes {v2} back (+{v3} Wait) 🚜": "{v1} schiebt {v2} zurück (+{v3} Warten) 🚜",
  "{v1} burns 1 Lumber ({v2} left).": "{v1} verbrennt 1 Holz (noch {v2}).",
  "{v1} burns on cursed ground ({v2}).": "{v1} brennt auf verfluchtem Boden ({v2}).",
  "{v1} burns {v2} for {v3}.": "{v1} verbrennt {v2} für {v3}.",
@@ -5009,5 +5005,6 @@
  "Sutler’s Wagon": "Marketenderwagen",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "Ein Marketenderwagen. Er kauft, was die Reisenden nicht weitertragen konnten.",
  "Hampers! A bit of every pack in each.": "Körbe! In jedem ein Stück von jedem Päckchen.",
- "And one creature from the road, packed on top.": "Und obendrauf ein Geschöpf von der Straße."
+ "And one creature from the road, packed on top.": "Und obendrauf ein Geschöpf von der Straße.",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "Schlägt mit Tempo 2 zu, zusammen mit Bolzen: vor anderen Hieben und Pfeilen (Tempo 0). Eine schnellere Einheit behält ihr Tempo."
 }

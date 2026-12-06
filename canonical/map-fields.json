@@ -77,6 +77,7 @@
   "tide",
   "tideAs",
   "tideSpout",
+  "tunnelWind",
   "twilight",
   "twilightAs",
   "undergrowth",
@@ -2916,16 +2917,17 @@
     "slippery",
     "dark",
     "freezing",
-    "frozen"
+    "frozen",
+    "tunnelWind"
    ],
    "fights": {
     "17-A-1": {
      "fields": [
-      "slippery",
+      "tunnelWind",
       "dark"
      ],
      "rules": {
-      "slippery": 30,
+      "tunnelWind": true,
       "dark": "dark",
       "misty": false,
       "wind": false,
@@ -2937,11 +2939,11 @@
     },
     "17-A-2": {
      "fields": [
-      "freezing",
+      "tunnelWind",
       "frozen"
      ],
      "rules": {
-      "freezing": true,
+      "tunnelWind": true,
       "field": "frozen",
       "misty": false,
       "dark": false,

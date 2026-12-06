@@ -3,7 +3,7 @@
 //   1  Remember fires once a card; the board strikes its line and drops its pip; a candlestick when it fires.
 //   2  Water counters (water damage adds them = damage, the tide fills dry units: Flood 2, Ebb 1); fire dries them 1 a point, then lights Burn.
 //   3  Stop, Drop and Roll: it rolls instead of burning (Wait +1).
-//   4  Heavy Headwind (-2 Attack, skills twice), Heavy Tailwind (Quick + 1 Fast Forward), Crosswind (+0/2 Flyers), Heavy Crosswind (+0/5).
+//   4  Heavy Headwind (nothing since BIOME3, 2026-12-06; was -2 Attack, skills twice), Heavy Tailwind (Quick + 1 Fast Forward), Crosswind (+0/2 Flyers), Heavy Crosswind (+0/5).
 //   5  A +0/N buff ending never kills, and damage eats the buff's Health first.
 //   6  The CPU's Devour (aiDevourPlan).
 //   7  King Slayer's bonus hits leaders too.
@@ -103,10 +103,10 @@ function windRound(rules, id, want, wallId){ for(let s = 1; s <= 200; s++){ cons
     e.roundStart(P, 1, so, {}, []); if(e.windSideOf(1) !== want) continue; const ev = []; e.resolveCombat(P, so, {}, ev, 2); return {e, P, F, ev}; } return null; }
 { const head = windRound({wind:'gale', heavyWind:1}, 'x-fly3', 'head'), tail = windRound({wind:'gale', heavyWind:1}, 'x-fly3', 'tail');
   const dmg = r=> { const h = r && r.ev.filter(x=> x.type === 'hit' && x.attUid === r.F.uid); return h ? h.map(x=> x.dmg) : null; };
-  ok(head && head.e.getWindKind() === 'heavy' && JSON.stringify(dmg(head)) === '[1]', `4: a Heavy Headwind cuts a 3-Attack Flyer to 1 (${JSON.stringify(dmg(head))})`);
+  ok(head && head.e.getWindKind() === 'heavy' && JSON.stringify(dmg(head)) === '[3]', `4: a Heavy Headwind does nothing: a 3-Attack Flyer hits for 3 (BIOME3, 2026-12-06, owner 21:44; was 1) (${JSON.stringify(dmg(head))})`);
   ok(tail && JSON.stringify(dmg(tail)) === '[3,3]' && tail.ev.some(x=> x.type === 'statusFx' && x.kind === 'tailwind' && x.heavy), `4: a Heavy Tailwind Flyer is Quick and swings once more (Fast Forward) (${JSON.stringify(dmg(tail))})`);
   const hw = windRound({wind:'gale', heavyWind:1}, 'x-hwfly', 'head'), arrows = hw ? hw.ev.filter(x=> x.type === 'arrow' && x.uid === hw.F.uid).length : -1;
-  ok(arrows === 2, `4: a Heavy Headwind doubles a Flyer's Arrow (${arrows})`);
+  ok(arrows === 1, `4: a Heavy Headwind no longer doubles a Flyer's Arrow (BIOME3; was 2) (${arrows})`);
   const nh = windRound({wind:'gale'}, 'x-hwfly', 'head'), a1 = nh ? nh.ev.filter(x=> x.type === 'arrow' && x.uid === nh.F.uid).length : -1;
   ok(a1 === 1 && nh.e.getWindKind() === 'normal', `4: a plain Headwind still doubles nothing (${a1})`); }
 { const {e, P} = mk(2, {wind:'gale', crosswind:1}); const F = spawn(e, P, 1, 'x-flyw'), G = spawn(e, P, 2, 'x-flyw'), L = spawn(e, P, 1, 'x-land', 'right'); const m0 = F.maxHp;

@@ -2128,8 +2128,6 @@
  "Its hits have a {v1}% chance to {v2} for {v3}.": "Ses coups ont {v1} % de chances de {v2} pendant {v3}.",
  "Its hits loose chain lightning: the bolt jumps from the target to an enemy unit adjacent to it, then on to one more, never the same unit twice. Each unit it jumps to takes {v1} lightning damage.": "Ses coups déclenchent une chaîne d’éclairs : l’éclair saute de la cible à une unité ennemie adjacente, puis à une autre, jamais deux fois la même. Chaque unité touchée subit {v1} dégâts de foudre.",
  "Its hits put {v1} Expose counter{s} on the target. Each later hit on it crits and removes 1.": "Ses coups placent {v1} marqueur{s} Exposé sur la cible. Chaque coup suivant sur elle est critique et en retire 1.",
- "Its hits shove a Ready target back: +{v1} Wait, so it loses its next swing. A unit already waiting can't be shoved again. (Stampede is different: its leftover damage goes into the bramble.)": "Ses coups repoussent une cible prête : +{v1} Attente, elle perd donc son prochain coup. Une unité déjà en attente ne peut pas être repoussée à nouveau. (La Ruée est différente : ses dégâts restants vont dans le roncier.)",
- "Its hits shove a Ready target back: +{v1} Wait.": "Ses coups repoussent une cible prête : +{v1} Attente.",
  "Its hits take 1 Attack and knock out one of the target's skills.": "Ses coups retirent 1 Attaque et neutralisent une des compétences de la cible.",
  "Its hits take {v1} Attack from the target for good.": "Ses coups retirent {v1} Attaque à la cible pour de bon.",
  "Its hits Web the target for {v1} round{s}.": "Ses coups engluent la cible dans une Toile pendant {v1} tour{s}.",
@@ -3511,7 +3509,6 @@
  "Swims like an otter, bites like a stoat, and answers to neither.": "Nage comme une loutre, mord comme une hermine, et n'obéit à aucune.",
  "Swims with only its neck above water, then spears whatever swims past.": "Nage avec seulement le cou hors de l'eau, puis transperce tout ce qui passe.",
  "Swings and triggers fail 1 in 2": "Coups et déclencheurs échouent 1 fois sur 2",
- "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). Speed and Haste add to it.": "Frappe à Vitesse 2, avec les carreaux : avant les autres frappes et les flèches (Vitesse 0). Vitesse et Hâte s’y ajoutent.",
  "swings left, ahead or right at random, and misses if nobody is there.": "frappe au hasard à gauche, devant ou à droite, et rate s’il n’y a personne.",
  "Swings that wide flat head through the shoal like a mallet, and senses who is hiding in the sand.": "Balance sa large tête plate dans le banc comme un maillet, et sent qui se cache dans le sable.",
  "Swipe": "Chapardage",
@@ -4634,7 +4631,6 @@
  "{v1} bramble hit {v2} for {v3}.": "{v1} : le roncier frappe {v2} pour {v3}.",
  "{v1} breaks free of the web.": "{v1} se libère de la toile.",
  "{v1} brought up +{v2} 🔩 Metal.": "{v1} a extrait +{v2} 🔩 Métal.",
- "{v1} bulldozes {v2} back (+{v3} Wait) 🚜": "{v1} repousse {v2} au bulldozer (+{v3} Attente) 🚜",
  "{v1} burns 1 Lumber ({v2} left).": "{v1} brûle 1 Bois (reste {v2}).",
  "{v1} burns on cursed ground ({v2}).": "{v1} brûle sur un sol maudit ({v2}).",
  "{v1} burns {v2} for {v3}.": "{v1} brûle {v2} pour {v3}.",
@@ -5009,5 +5005,6 @@
  "Sutler’s Wagon": "Carriole du vivandier",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "Une carriole de vivandier. Elle rachète ce que les voyageurs n’ont pu emporter.",
  "Hampers! A bit of every pack in each.": "Des paniers ! Un peu de chaque paquet dans chacun.",
- "And one creature from the road, packed on top.": "Et une créature de la route, posée sur le dessus."
+ "And one creature from the road, packed on top.": "Et une créature de la route, posée sur le dessus.",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "Frappe à Vitesse 2, avec les carreaux : avant les autres frappes et les flèches (Vitesse 0). Une unité plus rapide garde sa Vitesse."
 }

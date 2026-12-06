@@ -39,11 +39,12 @@ const shotOf = (ev, uid)=> idx(ev, x=> (x.type==='arrow' || x.type==='bolt') && 
   const pl = byDef(P[1], 'co-plain'), B = byDef(P[2], 'co-bolt'), A = byDef(P[2], 'co-archer'); const ev = []; e.resolveCombat(P, so, {}, ev, 1);
   const s = swingOf(ev, pl.uid), b = shotOf(ev, B.uid), a = shotOf(ev, A.uid);
   ok(b >= 0 && a >= 0 && s > b && a > s, `2. a bolt (Speed 1) before the Speed 0 swing, an arrow (Speed 0) after it (bolt ${b}, arrow ${a}, swing ${s})`); } // 2026-11-06 (ENG27, owner item 11: "Arrows and all arrow-likes are speed 0 (Slower than default). Bolts are speed 1.")
-// 3. Speed 3 beats Quick + Speed 1 (= 3, tie: initiative), which beats plain Quick (2)
+// 3. Speed 3 beats Quick + Speed 1 and plain Quick. BIOME3 (2026-12-06, owner 21:44: Quick stacks as Max(N, 2)): Quick + Speed 1 is 2, the same as
+//    plain Quick (was 3: a tie with Speed 3 on initiative, then ahead of plain Quick)
 { const {e, P} = mk(); e.debugSpawnCard(P, so, 1, 'co-quick', 'left', {}, []); e.debugSpawnCard(P, so, 1, 'co-qfast', 'right', {}, []); e.debugSpawnCard(P, so, 2, 'co-fast3', 'center', {}, []);
   const q = byDef(P[1], 'co-quick'), qf = byDef(P[1], 'co-qfast'), f3 = byDef(P[2], 'co-fast3'); const ev = []; e.resolveCombat(P, so, {}, ev, 2);
   const iq = swingOf(ev, q.uid), iqf = swingOf(ev, qf.uid), if3 = swingOf(ev, f3.uid);
-  ok(if3 < iqf && iqf < iq, `3. Speed 3 (initiative) ${if3}, Quick+1 ${iqf}, Quick ${iq}`); }
+  ok(if3 >= 0 && if3 < iqf && if3 < iq && e.swingSpeedOf(qf) === 2 && e.swingSpeedOf(q) === 2, `3. Speed 3 ${if3} before Quick+1 ${iqf} and Quick ${iq} (both Speed 2)`); }
 // 4. A Boomerang throw goes at Speed 0 since EN2 (2026-10-23, owner 13:16 #9; it was Speed 1): the plain swing from the side with
 //    initiative goes first
 { const {e, P} = mk(); e.debugSpawnCard(P, so, 1, 'co-plain', 'center', {}, []); e.debugSpawnCard(P, so, 2, 'co-boom', 'center', {}, []);

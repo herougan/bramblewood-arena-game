@@ -2128,8 +2128,6 @@
  "Its hits have a {v1}% chance to {v2} for {v3}.": "它的攻击有 {v1}% 几率{v2}，持续 {v3}。",
  "Its hits loose chain lightning: the bolt jumps from the target to an enemy unit adjacent to it, then on to one more, never the same unit twice. Each unit it jumps to takes {v1} lightning damage.": "它的攻击释放连锁闪电：闪电从目标跳到相邻的一个敌方单位，再跳到另一个，同一单位绝不跳两次。每个被跳到的单位受到 {v1} 点闪电伤害。",
  "Its hits put {v1} Expose counter{s} on the target. Each later hit on it crits and removes 1.": "它的攻击在目标身上放置 {v1} 个暴露标记。之后每次击中它都会暴击并移除 1 个。",
- "Its hits shove a Ready target back: +{v1} Wait, so it loses its next swing. A unit already waiting can't be shoved again. (Stampede is different: its leftover damage goes into the bramble.)": "它的攻击把可行动的目标推回：+{v1} 等待，使其错过下一次攻击。已经在等待的单位不能再被推。（践踏不同：它的剩余伤害会打到荆棘丛。）",
- "Its hits shove a Ready target back: +{v1} Wait.": "它的攻击把可行动的目标击退：+{v1} 等待。",
  "Its hits take 1 Attack and knock out one of the target's skills.": "它的攻击夺走 1 点攻击，并封住目标的一个技能。",
  "Its hits take {v1} Attack from the target for good.": "它的攻击永久夺走目标 {v1} 点攻击。",
  "Its hits Web the target for {v1} round{s}.": "它的攻击用蛛网缠住目标 {v1} 轮。",
@@ -3511,7 +3509,6 @@
  "Swims like an otter, bites like a stoat, and answers to neither.": "游起来像水獭，咬起来像白鼬，却谁也不服。",
  "Swims with only its neck above water, then spears whatever swims past.": "游泳时只露出脖子，然后把游过的东西一矛刺穿。",
  "Swings and triggers fail 1 in 2": "攻击和触发有 1/2 会失败",
- "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). Speed and Haste add to it.": "以速度 2 攻击，与弩箭同时：先于其他攻击和箭（速度 0）。速度和急速可叠加。",
  "swings left, ahead or right at random, and misses if nobody is there.": "随机向左、向前或向右攻击，那里没人就会落空。",
  "Swings that wide flat head through the shoal like a mallet, and senses who is hiding in the sand.": "像挥木槌一样在鱼群中甩动它宽扁的头，感知谁藏在沙里。",
  "Swipe": "顺手牵羊",
@@ -4634,7 +4631,6 @@
  "{v1} bramble hit {v2} for {v3}.": "{v1}的荆棘丛击中 {v2}，造成 {v3}。",
  "{v1} breaks free of the web.": "{v1} 挣脱了蛛网。",
  "{v1} brought up +{v2} 🔩 Metal.": "{v1} 挖出了 +{v2} 🔩 金属。",
- "{v1} bulldozes {v2} back (+{v3} Wait) 🚜": "{v1} 把 {v2} 推了回去（+{v3} 等待） 🚜",
  "{v1} burns 1 Lumber ({v2} left).": "{v1} 烧掉 1 木材（还剩 {v2}）。",
  "{v1} burns on cursed ground ({v2}).": "{v1} 在被诅咒的土地上燃烧（{v2}）。",
  "{v1} burns {v2} for {v3}.": "{v1} 灼烧 {v2}，造成 {v3}。",
@@ -5009,5 +5005,6 @@
  "Sutler’s Wagon": "随军货车",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "一辆随军货车。它收下旅人们带不走的东西。",
  "Hampers! A bit of every pack in each.": "提篮！每个里都有各个卡包的一点。",
- "And one creature from the road, packed on top.": "最上面还放着一只路上的生灵。"
+ "And one creature from the road, packed on top.": "最上面还放着一只路上的生灵。",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "以速度 2 攻击，与弩箭同时：先于其他攻击和箭（速度 0）。更快的单位保持自身速度。"
 }

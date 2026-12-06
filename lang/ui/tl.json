@@ -1161,7 +1161,6 @@
  "Its hits chain lightning on through 2 more enemy units adjacent to the target, {v1} lightning damage each.": "Kumakalat ang kadenang kidlat ng mga tama nito sa 2 pang kalabang yunit na katabi ng target, {v1} pinsalang kidlat bawat isa.",
  "Its hits deal {v1} more damage to Frozen units.": "Nagdudulot ang mga tama nito ng {v1} dagdag na pinsala sa mga yunit na Nagyelo.",
  "Its hits have a {v1}% chance to {v2} for {v3}.": "May {v1}% tsansa ang mga tama nito na {v2} nang {v3}.",
- "Its hits shove a Ready target back: +{v1} Wait.": "Itinutulak pabalik ng mga tama nito ang target na Handa: +{v1} Hintay.",
  "Its hits take 1 Attack and knock out one of the target's skills.": "Kumukuha ng 1 Atake ang mga tama nito at pinapatay ang isa sa mga kakayahan ng target.",
  "Its hits Web the target for {v1} round{s}.": "Sinasapot ng mga tama nito ang target sa loob ng {v1} round.",
  "Its hits wither: -{v1} max Health a round for 3 rounds, and no healing meanwhile.": "Nanlalanta ang mga tama nito: −{v1} max na Buhay bawat round sa loob ng 3 round, at walang paggaling habang ganoon.",
@@ -2726,5 +2725,6 @@
  "Sutler’s Wagon": "Kariton ng Tindero",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "Kariton ng tindero. Binibili nito ang hindi na madala ng mga manlalakbay.",
  "Hampers! A bit of every pack in each.": "Mga basket! May kaunti ng bawat pack sa bawat isa.",
- "And one creature from the road, packed on top.": "At isang nilalang mula sa daan, nasa ibabaw."
+ "And one creature from the road, packed on top.": "At isang nilalang mula sa daan, nasa ibabaw.",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "Umaatake sa Bilis 2, kasabay ng mga Bolt: bago ang ibang atake at mga Pana (Bilis 0). Ang mas mabilis na unit ay nananatili sa sariling Bilis."
 }

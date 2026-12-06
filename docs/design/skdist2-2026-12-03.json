@@ -2155,7 +2155,10 @@
     "tide"
    ],
    "reflections": [],
-   "blackWater": []
+   "blackWater": [],
+   "tunnelWind": [
+    "flying"
+   ]
   },
   "boons": {
    "venomGlands": [

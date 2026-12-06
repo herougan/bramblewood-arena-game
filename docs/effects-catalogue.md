@@ -928,9 +928,9 @@ it), else the side's own bramble; the `boomerangReturn` event names `homeUid` / 
 (`en2BoomOrphanFlight`). Price: 3 → 1.9 (Bananarang too).
 
 **Wind.** Tailwind: the side's Flyers are Quick for the round (their swing at Speed 2, `_windQuick`); no Fast Forward turn, so a Waiting Flyer
-still waits. Headwind: the side's Flyers get -1 Attack for the round (`headwindAtkCut`, read live by `effAtk`, never baked into the card; the
-board floats "Headwind: −1⚔" on the `statusFx` `headwind` event). Nothing goes off twice (`headwindTwice` is always false). While Ashy grounds the
-Flyers there is no Tailwind or Headwind. 2026-11-02 (FIX4, decision WIND-2 a, built in ENG16; was: a Headwind Flyer's active skills went off twice).
+still waits. Headwind: nothing (BIOME3, 2026-12-06, owner 21:44; heavy or not; no `headwind` event; was -1 Attack, WIND-2 a, and a Heavy
+Headwind's -2 Attack and skills twice, ENG20-4). Tunnel Wind (`rules.tunnelWind`, The Ice Hollow): a strong wind from Player 2's end every round,
+so only their Flyers get the Tailwind. While Ashy grounds the Flyers there is no Tailwind. Quick swings at the higher of 2 and its Speed (BIOME3).
 
 **Swarm** counts allies by Type only: the archetypes a card lists and the wider Types above them (Coral Reef is Ocean is Aquatic), never its
 species or animal (`swarmTypeShares`). Structures that share a Type count (ENG19, 2026-11-02; EN to ENG19 they didn't). The board's Attack follows the replay: as an ally dies mid-round the Swarm

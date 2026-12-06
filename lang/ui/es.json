@@ -2128,8 +2128,6 @@
  "Its hits have a {v1}% chance to {v2} for {v3}.": "Sus golpes tienen un {v1} % de probabilidad de {v2} durante {v3}.",
  "Its hits loose chain lightning: the bolt jumps from the target to an enemy unit adjacent to it, then on to one more, never the same unit twice. Each unit it jumps to takes {v1} lightning damage.": "Sus golpes sueltan una cadena de rayos: el rayo salta del objetivo a una unidad enemiga adyacente y luego a otra más, nunca dos veces a la misma. Cada unidad a la que salta recibe {v1} de daño eléctrico.",
  "Its hits put {v1} Expose counter{s} on the target. Each later hit on it crits and removes 1.": "Sus golpes ponen {v1} marcador{s} de Expuesto en el objetivo. Cada golpe posterior sobre él es crítico y quita 1.",
- "Its hits shove a Ready target back: +{v1} Wait, so it loses its next swing. A unit already waiting can't be shoved again. (Stampede is different: its leftover damage goes into the bramble.)": "Sus golpes empujan atrás a un objetivo listo: +{v1} de Espera, así que pierde su próximo golpe. Una unidad que ya está en espera no puede ser empujada otra vez. (Estampida es distinto: su daño sobrante va al zarzal.)",
- "Its hits shove a Ready target back: +{v1} Wait.": "Sus golpes empujan atrás a un objetivo listo: +{v1} de Espera.",
  "Its hits take 1 Attack and knock out one of the target's skills.": "Sus golpes quitan 1 de Ataque y anulan una de las habilidades del objetivo.",
  "Its hits take {v1} Attack from the target for good.": "Sus golpes le quitan {v1} de Ataque al objetivo para siempre.",
  "Its hits Web the target for {v1} round{s}.": "Sus golpes enredan al objetivo en una Telaraña durante {v1} ronda{s}.",
@@ -3511,7 +3509,6 @@
  "Swims like an otter, bites like a stoat, and answers to neither.": "Nada como una nutria, muerde como un armiño y no obedece a ninguno.",
  "Swims with only its neck above water, then spears whatever swims past.": "Nada con solo el cuello fuera del agua y luego ensarta lo que pase nadando.",
  "Swings and triggers fail 1 in 2": "Golpes y disparadores fallan 1 de cada 2",
- "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). Speed and Haste add to it.": "Golpea a Velocidad 2, con los virotes: antes de otros golpes y las flechas (Velocidad 0). Velocidad y Prisa se suman.",
  "swings left, ahead or right at random, and misses if nobody is there.": "golpea al azar a la izquierda, al frente o a la derecha, y falla si no hay nadie.",
  "Swings that wide flat head through the shoal like a mallet, and senses who is hiding in the sand.": "Pasa su cabeza ancha y plana por el banco como un mazo, y nota quién se esconde en la arena.",
  "Swipe": "Birlar",
@@ -4634,7 +4631,6 @@
  "{v1} bramble hit {v2} for {v3}.": "{v1}: el zarzal golpea a {v2} por {v3}.",
  "{v1} breaks free of the web.": "{v1} se libera de la telaraña.",
  "{v1} brought up +{v2} 🔩 Metal.": "{v1} sacó +{v2} 🔩 de Metal.",
- "{v1} bulldozes {v2} back (+{v3} Wait) 🚜": "{v1} empuja a {v2} hacia atrás (+{v3} de Espera) 🚜",
  "{v1} burns 1 Lumber ({v2} left).": "{v1} quema 1 de Madera (quedan {v2}).",
  "{v1} burns on cursed ground ({v2}).": "{v1} arde en suelo maldito ({v2}).",
  "{v1} burns {v2} for {v3}.": "{v1} quema a {v2} por {v3}.",
@@ -5009,5 +5005,6 @@
  "Sutler’s Wagon": "Carro del Vivandero",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "Un carro de vivandero. Compra lo que los viajeros no pudieron llevar.",
  "Hampers! A bit of every pack in each.": "¡Cestas! Un poco de cada sobre en cada una.",
- "And one creature from the road, packed on top.": "Y una criatura del camino, encima de todo."
+ "And one creature from the road, packed on top.": "Y una criatura del camino, encima de todo.",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "Golpea a Velocidad 2, con los virotes: antes de otros golpes y las flechas (Velocidad 0). Una unidad más rápida conserva su Velocidad."
 }

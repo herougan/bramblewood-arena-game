@@ -763,6 +763,14 @@
    "slot": "-",
    "built": true,
    "as": "crushingDepths"
+  },
+  "tunnelWind": {
+   "name": "Tunnel Wind",
+   "rules": {
+    "tunnelWind": true
+   },
+   "slot": "I",
+   "built": true
   }
  },
  "0": {
@@ -1786,15 +1794,16 @@
    "slippery",
    "dark",
    "freezing",
-   "frozen"
+   "frozen",
+   "tunnelWind"
   ],
   "fights": {
    "17-A-1": [
-    "slippery",
+    "tunnelWind",
     "dark"
    ],
    "17-A-2": [
-    "freezing",
+    "tunnelWind",
     "frozen"
    ],
    "17-A-3": [
