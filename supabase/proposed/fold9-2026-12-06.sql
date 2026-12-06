@@ -1,4 +1,4 @@
--- 2026-12-06 (package FOLD9). PROPOSED, NOT APPLIED. Record: supabase/proposed/fold9-2026-12-06.md
+-- 2026-12-06 (package FOLD9). APPLIED 2026-12-06 by Claude after deploy 537f03bae, under the owner's standing permission (12-05) for folded override clears: cleared 25, still whole 9, backed up 25, deleted 0. Record: supabase/proposed/fold9-2026-12-06.md
 -- Clears 25 of the 34 live whole-card rows (9 stay live, owner call FOLD9-1, see the record) -- the 25 are the card_overrides rows folded into canonical/cards.json (tools/fold_server_overrides_2026_12_06.js; plan:
 -- docs/balance/server-overrides/fold-plan-2026-12-06.json; input: card-overrides-dump-2026-12-06.json, every id and updated_at below is from it).
 -- Same shape as supabase/oneoff/20261119_fold8_clear_folded_overrides.sql: a card row becomes an empty patch ({"__patch": true}: the file's card),
