@@ -38,12 +38,13 @@ ok(/\.ux-kind\.on::before, \.ux-lv\.on::before, \.forge-chip\.on::before, \.cx-s
 // ---- 2. the Forge in the cluster
 const rp = B.grab('renderPlay');
 // 2026-11-27 (UISWEEP3): the Forge is a slot button of the one top bar (playSlotItems), after the Arena's; the key, ⚙️ and Energy are the bar's core
-ok(/id:'arenaNavBtnPlay'[^]*?id:'forgeNavBtnPlay'/.test(src) && !/id="settingsBtnPlaySub"|id="energyPillPlay"/.test(rp), '2. Arena, then Forge in the slot; ⚙️ and Energy are the bar\'s (no copies in the Play page)');
-ok(/tabOpen\('forge'\) \? \{id:'forgeNavBtnPlay', icon:'🔨', name:TX\('ui\.place-forge'\), label:TX\('ui\.u4-forge'\)\}/.test(B.grab('playSlotItems')), '2. the 🔨 Forge once the Forge is open, TX title / label');
-ok(/on\('forgeNavBtnPlay', \(\)=>\{ exitConquestImmersive\(\); codexSubTab = 'forge'; switchTab\('codex'\); \}\)/.test(B.grab('refreshPageBar')), '2. it goes to the Forge like the page bar\'s shortcut');
+// 2026-12-06 (NAV4): the Forge is a Camp Grounds row button (PAGE_SHORTCUTS); the Arena row (NAV4_T2) has no copies of Settings or Energy
+ok(/key: 'arena'[^]*?key: 'practice'/.test(src) && /key:'forge', icon:'🔨'/.test(src) && !/id="settingsBtnPlaySub"|id="energyPillPlay"/.test(rp), '2. Arena row, Forge in the Camp Grounds row; ⚙️ and Energy are the bar\'s (no copies in the Play page)');
+ok(/key:'forge', icon:'🔨', name:'Forge', open:\(\)=> tabOpen\('forge'\)/.test(src), '2. the 🔨 Forge once the Forge is open');
+ok(/key:'forge'[^\n]*go:\(\)=>\{ codexSubTab = 'forge'; switchTab\('codex'\); \}/.test(src), '2. it goes to the Forge through the Codex view');
 // 2026-11-27 (package TESTFIX12): UISWEEP2 moved the Autobattler to the Practice tab; its back button reads "← Practice" / "Back to Practice"
 // (ui.sw2-practice-back) and ui.u4-arena-back is gone by design
-ok(/id:'arenaNavBtnPlay', icon:'🏟️', name:TX\('ui\.u4-arena-tip'\), label:TX\('ui\.u4-arena'\)/.test(B.grab('playSlotItems')) && /TX\('ui\.sw2-practice-back'\)/.test(B.grab('playSlotItems')), '2. the Arena button\'s texts are TX keys now');
+ok(/key: 'arena', icon: '🏟️', get name\(\)\{ return TX\('ui\.u4-arena'\)/.test(src) && /TX\('ui\.sw2-practice-back'\)/.test(B.grab('refreshPageBar')), '2. the Arena button\'s texts are TX keys now');
 
 // ---- 3. the deck popup's Advancement sort
 const dp = B.grab('openDeckBuilderPopup');

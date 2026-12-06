@@ -4141,7 +4141,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.packs4c-series-n": "Series {n}",
   "ui.packs4c-all-series": "All series",
   "ui.packs4c-series-tip": "Series 0: every card of Maps 0-40. Factions: the faction cards.",
-  "ui.packs4c-chip-tip": "The set this card belongs to"
+  "ui.packs4c-chip-tip": "The set this card belongs to",
+  "ui.nav4-main-menu": "Main Menu",
+  "ui.nav4-map": "Map",
+  "ui.nav4-camp-grounds": "Camp Grounds",
+  "ui.nav4-shoppes": "Shoppes",
+  "ui.nav4-chest": "Chest",
+  "ui.nav4-test-lab": "Test Lab",
+  "ui.nav4-flea-market": "Flea Market"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

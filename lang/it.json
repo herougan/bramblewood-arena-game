@@ -5262,5 +5262,12 @@
  "Series {n}": "Serie {n}",
  "All series": "Tutte le serie",
  "Series 0: every card of Maps 0-40. Factions: the faction cards.": "Serie 0: tutte le carte delle mappe 0-40. Fazioni: le carte di fazione.",
- "The set this card belongs to": "Il set di questa carta"
+ "The set this card belongs to": "Il set di questa carta",
+ "Main Menu": "Menu principale",
+ "Map": "Mappa",
+ "Camp Grounds": "Accampamento",
+ "Shoppes": "Botteghe",
+ "Chest": "Baule",
+ "Test Lab": "Lab test",
+ "Flea Market": "Mercatino"
 }

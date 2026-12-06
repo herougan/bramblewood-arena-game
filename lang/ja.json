@@ -5261,5 +5261,12 @@
  "Series {n}": "シリーズ{n}",
  "All series": "全シリーズ",
  "Series 0: every card of Maps 0-40. Factions: the faction cards.": "シリーズ0：マップ0〜40の全カード。勢力：勢力カード。",
- "The set this card belongs to": "このカードのセット"
+ "The set this card belongs to": "このカードのセット",
+ "Main Menu": "メインメニュー",
+ "Map": "マップ",
+ "Camp Grounds": "キャンプ場",
+ "Shoppes": "お店",
+ "Chest": "チェスト",
+ "Test Lab": "テスト研究室",
+ "Flea Market": "蚤の市"
 }
