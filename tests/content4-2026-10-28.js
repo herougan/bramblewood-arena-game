@@ -13,7 +13,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  âœ
 const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, MAPS = G.CONQUEST_MAPS;
 
 // ---- 1. mapField
-const WANT = {mf: {undergrowth: true}, mq: {thunderstorm: true}, mu: {sporeCloud: true}, mn: {mirage: true}, mh: {graspingBriars: true}, my: {canopy: true, field: 'rain'} /* ENG16 (2026-11-02, JJ18): + Spring Rain */,
+const WANT = {mf: {undergrowth: true}, mq: {thunderstorm: true}, mu: {sporeCloud: true}, mn: {mirage: true, mirageAs: 'reflections'} /* BIOME3 (2026-12-06): Reflections, Mirage's rule under the side cave's name */, mh: {graspingBriars: true}, my: {canopy: true, field: 'rain'} /* ENG16 (2026-11-02, JJ18): + Spring Rain */,
   mi: {slippery: 30}, m9: {ashy: true}, mx: {sulphurFumes: true}, m23: {arrowSlits: true}, m24: {arrowSlits: true, bishopPath: true} /* ENG16 (2026-11-02, JJ18): + Bishop's Path */};
 const fights = m=> m.nodes.filter(nd=> !/tutorial|raidboss/.test(nd.kind || '') && !nd.virtual);
 const F3 = J('canonical/map-fields.json').maps;
@@ -21,7 +21,7 @@ Object.entries(WANT).forEach(([id, rules])=>{ const m = MAPS.find(x=> x.id === i
   ok(m && JSON.stringify(m.mapField) === JSON.stringify(rules), `1. ${id} carries mapField ${JSON.stringify(rules)} (${m && JSON.stringify(m.mapField)})`);
   // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01): a fight canonical/map-fields.json lists plays its file's fields (over mapField); tests/eng16 checks the pools
   if(m) fights(m).filter(nd=> !((F3[id] || {}).fights || {})[nd.key]).forEach(nd=>{ const r = G.fightRules(id, nd); Object.entries(rules).forEach(([k, v])=> ok(r[k] === ((nd.rules || {})[k] != null ? nd.rules[k] : v), `1. ${id} ${nd.key}: ${k} is on`)); }); });
-ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */ + 4 /* 2026-12-05 (BIOME2-B): the Waterfall Gorge, Bamboo Forest, Jungle River and Ice Floes each carry one */, '1. no other map carries a mapField');
+ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */ + 4 /* 2026-12-05 (BIOME2-B): the Waterfall Gorge, Bamboo Forest, Jungle River and Ice Floes each carry one */ + 3 /* BIOME3 (2026-12-06): Smugglers' Grotto's Cove Tide, Murgle Mayhem's Frog Chorus, the Long Burrow's Burrow Dust */, '1. no other map carries a mapField');
 // 2026-12-03 (TESTFIX24): FIELD3 lists every Morel Hollow fight (its file's fields win), so the example is Volcano Lair, a map FIELD3 does not list
 { const m = MAPS.find(x=> x.id === 'mx'), nd = Object.assign({}, fights(m)[0], {rules: {sulphurFumes: false}});
   ok(!F3.mx && G.fightRules('mx', nd).sulphurFumes === false, "1. a fight's own rule wins (false switches the map's effect off)"); }

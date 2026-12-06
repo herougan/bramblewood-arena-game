@@ -37,7 +37,8 @@ const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
 // 2026-12-01 (FIELD3): 17-5 → 17-8 (the one Map 17 fight with Freezing, Frost, Frostbite and the Frigid card together)
 // Map 17's 17-8, was 17-5 (Freezing, Frost, Frostbite and the Frigid weather card), three units a side
-const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
+// BIOME3 (2026-12-06): Freezing left the Tundra (The Ice Hollow's own field), so the staging puts it back on the Tundra boss for this board (Frost, Frostbite, Frigid stay)
+const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); MAP_FIELDS_BASE.maps.m6.fights['17-8'].rules.freezing = true; startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   const m = matchState, e = m.engine; m.resolving = true; const uids = {};
   [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
