@@ -4,13 +4,6 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**FOLD9-1. Your nine card edits from 11-21 to 11-24** · Decide · Cards · asked 2026-12-06
-- Your live edits on 34 cards were never folded into the game files. 25 are folded now. On 9 (Camouflage Frog, Dormouse, Mountain Hare, Lamprey, Grass Viper, Cypress Root Lurker, Rot-Swollen Carcass, Water Shrew, Booming Bittern) SHAPE1 later reshaped the stats, and your skills on the new stats go over the budget. Live still shows your 11-24 version of these 9 (old names and levels too).
-  - a) Your version as you saved it (stats and skills; they join the owner cards)
-  - b) Your skills, numbers re-fitted to the budget on today's stats
-  - c) Today's file cards; your 9 edits dropped
-- **Default:** b
-
 **BIOMESURVEY1-1. When the factions arrive** · Decide · Maps · asked 2026-12-06
 - Maps 0-40 stay natural. Evomax and fossils start there as planned, with natural carriers (Stem 31 to Chrysalis 40; Excavate 35, Relict 38). Sub-factions show only as flavour cards on their home maps until their side maps on 41-50. Scrapper opens with the Scrap Yard (45); Devilry comes through the Ashen Choir cult (61-65), learnt at 66; Ecclesia at 77. Cards on 0-40 are Series 0; each line gets its own category when its maps open.
   - a) This timeline
@@ -25,23 +18,16 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
   - c) Civilised cards only on the civilised maps
 - **Default:** a
 
-**BIOMESURVEY1-3. A field of its own on every map** · Decide · Maps · asked 2026-12-06
-- 12 maps repeat other maps' fields (4, 6, 10, 11, 12, 18, 24, 26, 32, 34, 35, 36), and the Long Grass lost its Tall Grass. Haunted (ghosts) sits on 5 natural maps. Proposal: the field swaps in the survey (built fields, plus the planned Icefall and Funky Spores) and Haunted renamed (Owl Calls, Wolf Howl, Echoes ...), same rule. Maps 0-20 then need a road re-measure.
-  - a) Swaps and renames
-  - b) Renames only (Haunted, Geyser, Deer Run)
-  - c) Keep today's fields
-- **Default:** a
-
 **SKILLSURVEY1-1. Basic skills for Maps 0-10** · Decide · Skills · asked 2026-12-06
-- Maps 0-10 premiere 43 skills and 8 trigger forms (cap: 2 a map, about 22). Keep 29 basics (Swarm, Guardian, Armor, Pounce, Arrow, Venomous, Bleed, Strangle, Carrion ...). Move Thanatosis, Cure, Web, 💀 Spawn and Empower to Maps 11-20. Rampart, Octolash, Twin Strike, Bulldoze and Leech go later. Trigger forms wait until after Map 20 (⬆️ Draw stays). That makes 48 by Map 20 (SKILLDIST1 planned about 50).
+- Maps 0-10 premiere 40 skills and 8 trigger forms (cap: 2 a map, about 22); Lord and Signature skills (Thanatosis, Octolash, Proliferate) are held apart. Keep 29 basics (Swarm, Guardian, Armor, Pounce, Arrow, Venomous, Bleed, Strangle, Carrion ...). Move Cure, Web, 💀 Spawn and Empower to Maps 11-20. Rampart, Twin Strike, Bulldoze and Leech go later. Trigger forms wait until after Map 20 (⬆️ Draw stays). That makes 46 by Map 20 (SKILLDIST1 planned about 50).
   - a) This split (section 4)
   - b) The same, but keep today's trigger forms
   - c) Keep today's premieres
 - **Default:** a
 
 **SKILLSURVEY1-2. Fold near-duplicate skills into families** · Decide · Skills · asked 2026-12-06
-- 16 families absorb their near-twins as kinds that ride free, as the arrows do: Gash into Bleed, Poison Barbs into Thorns, Fork into Cleave, Pack Leader into Pack, Puncture into Siege, Momentum and Carnage into Empower, Offspring, Spawner and Broodkeeper into Spawn, Exploit, Mighty and Sturdy into the x2 tokens, Shell into Armor, Invisible into Evasive, Daunt into Intimidate, and others. Engine rules stay; only premiere counts and names change.
-  - a) Fold all 16
+- 13 families absorb their near-twins as kinds that ride free, as the arrows do: Gash into Bleed, Poison Barbs into Thorns, Fork into Cleave, Puncture into Siege, Momentum and Carnage into Empower, Offspring and Spawner into Spawn, Exploit, Mighty and Sturdy into the x2 tokens, Shell into Armor, Invisible into Evasive, Daunt into Intimidate, and others. Engine rules stay; only premiere counts and names change.
+  - a) Fold all 13
   - b) Fold only the one-card skills
   - c) Keep them separate
 - **Default:** a
@@ -51,42 +37,6 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
   - a) Adopt
   - b) Plain commons on Maps 0-3 only
   - c) Leave the cards
-- **Default:** a
-
-**ROAD56-1. Savanna, Taiga and Tundra fights too hard for the rebuilt reference decks** · Decide · Balance · asked 2026-12-05
-- The old Map 17-23 reference decks held cards a player can't own there (Otter Centurion x4, Kelpmask Sea Dragon, Dust Hyena) and 4 copies of Rares. Rebuilt the MAPORDER3 way, they are legal but weaker: Savanna Reaches fell from -11 to -42, Taiga and Tundra to -28 / -34. Two rounds of swaps and Shield cuts recovered part; 17-6, 17-7, 22-1, 22-3, 22-7, 22-8, 21-4 stay 30-60 too hard: their lists have no weaker cards and Shield is already 0.
-  - a) Put weaker cards from each map's theme into those fights' lists, then re-tune.
-  - b) Allow a lower bramble Health on these fights (BAL19-1 exception).
-  - c) Accept for now.
-- **Default:** a
-
-**MUSIC1-1. Music: which free classical route?** · Decide · Audio · asked 2026-12-05
-- The game has no music yet (the Music slider drives the synth ambience). Old compositions are public domain, but a recording has its own copyright. a) Chiptune arrangements of public-domain pieces, played live by our own synth: no files, no licence question, fits the pixel art (Saint-Saëns' Carnival of the Animals, Vivaldi's Spring, Grieg's Mountain King for bosses, Satie for calm). b) Public-domain orchestral recordings (Musopen, Wikimedia Commons): real instruments, 3-5 MB a track, you download them (I can't make accounts).
-  - a) Chiptune arrangements, synthesised live.
-  - b) Public-domain recordings (Musopen / Commons).
-  - c) Both: chiptune in fights, recordings on Home and maps.
-  - d) No music for now.
-- **Default:** a
-
-**PRICE3-2. Price Crack from its Shield-foe measure?** · Decide · Balance · asked 2026-12-05
-- Measured against Shield foes (Map 26, 1,000 fights): Crack 2 is worth 0.91 (today 0.6), Crack 4 1.03 (today 1.2); past 2 it strips little more. Proposed: 0.80 x N^0.18. Its carriers meet few Shield foes, so this is the high end. 4 cards move, none leaves the budget band. Not yet measured (machine handed to the lag fix): Wound, Masonry, Delivery {Stone / Uranium}, Huge. Tribute and Delivery {Metal} read 0: nothing spends Gold or Metal yet.
-  - a) Set Crack to 0.80 x N^0.18 now.
-  - b) Wait for the other context measures; decide them together.
-  - c) Keep 0.3 a point.
-- **Default:** b
-
-**PRICE3-1. Re-price the 17 estimated skills measured today?** · Decide · Balance · asked 2026-12-04
-- Road brambles, 1,000 fights each. Up: Paralysis Powder (at 2: 5.6 → 8.2), Fortify 9.1 → 11.9, Excavate (at 2: 5 → 8.2), Hype, Encore. Down: Rend (at 2: 5.3 → 3.0), Prepare (at 2: 4 → 2), Poison Powder 1, Harden. Offspring copy 0.02 → 0.044. Plunder 1 → 4.31 repeats PRICE2-1. Applying: 12 Maps 0-50 cards over budget (8 Plunder), 10 trimmed, 2 yours held. Your Huge -1 reads 0; kept.
-  - a) Apply all; Claude trims the 10 cards and lists yours.
-  - b) All but Plunder (left to PRICE2-1): 4 cards trimmed.
-  - c) Keep today's prices.
-- **Default:** a
-
-**PRICE2-1. Re-price Flying, Evasive, Swift, Stealth and Plunder?** · Decide · Balance · asked 2026-12-04
-- Measured on the road's 15-Health brambles, 1,000 fights each: Flying x1.19 → x1.25, Evasive x1.18 → x1.23, Swift x1.23 → x1.31, Stealth 6.88 → 9.25, Plunder 1 → 4.31. CARDPOW3 called Stealth over-priced, but its test uses 100-Health HQs, where bramble damage barely counts. Keep Reach, Carrion, Armor, Nocturnal and Forestry. Applying puts 94 Maps 0-50 cards over budget: 85 get a small stat trim (27 only in their level table), 9 are held (8 of yours, Plains Zebra).
-  - a) Apply all five; Claude trims the 85 cards and lists yours.
-  - b) Only the three multipliers (82 cards over, 75 trimmed).
-  - c) Keep today's prices.
 - **Default:** a
 
 **BUDGETF1-1. Change the Wait / Lumber terms of the budget?** · Decide · Balance · asked 2026-12-04
@@ -137,6 +87,24 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**RARPOW1-1. Card power targets: rarity, map, over-level, starters** · Rule · Balance · asked 2026-12-06 · decided 2026-12-06
+- Power score 0-100, 50 = average. Super Rare 45-55; each rarity step up or down moves the band 2.5 (Legendary 55-65, Common 35-45). Map offset: Map 0 -10 to Map 100 +10 (0.2 a map; owner edit 12:26, against power creep). Over-level 1 (Level 11): Maps 0-20 catch up to Maps 21-40, and each over-level thins the gap. Starter cards -5 more, the gap 10% smaller each over-level. A target, not a gate.
+- **Outcome:** Owner 12-06 12:20 (verbatim): "btw rarity balancing - we will still update card rarities but generally, higher rarity = stronger baseline. Previously you used a score from 0-100, 50 meaning average. Then Super Rare should be defined as 45-55. each rarity upwards or downloads instigates a 2.5 difference. So I guess, Legendary are 55-65. I think that's okay. Map progress, idk how to calculate this on this 0-100 scale, but i guess, let's say map 0-100 is the max range of maps, then map 0 is -20, Map 100 is +20. A huge jump I know. But remember our over-level mechanic that balances things. At overlevel 1 (lvl 11), Map0-20 catches up to Map 21-40. and each overlevel thins the gap. Starter cards have another -5 debuff. Being super weak. This weakness by 10% every overlevel. Again this is just a target, in reality, having a assigned power of 56.5 - very difficult" (RARPOW1 measures the cards against it). Edit 12:26 (verbatim): "Edit: Map offset at -10 to 10 from Map 0-100. -20 to 20 encourages too much power creep. This is not just accidental, this is almost purposeful. (This is a pseudo RPG-like though, cards that can level up (heroes), traits the player can level up, items, emblems you can put on cards etc)"
+
+**RARITY1-1. Rarity bands on the 0-100 strength score** · Decide · Cards · asked 2026-12-06 · decided 2026-12-06
+- Higher rarity = stronger baseline. On a 0-100 strength score (50 = average), Super Rare is 45-55 and each rarity step moves both ends 2.5: Common 35-45, Uncommon 37.5-47.5, Rare 40-50, Very Rare 42.5-52.5, Super Rare 45-55, Epic 47.5-57.5, Heroic 50-60, Unique 52.5-62.5, Legendary 55-65, Mythic 57.5-67.5. Rarities still get updated.
+  - a) These bands
+- **Default:** a
+- **Outcome:** Owner 12-06 11:59: "btw rarity balancing - we will still update card rarities but generally, higher rarity = stronger baseline. Previously you used a score from 0-100, 50 meaning average. Then Super Rare should be defined as 45-55. each rarity upwards or downloads instigates a 2.5 difference. So I guess, Legendary are 55-65. I think that's okay." Bands recorded in project-state section 7 and the evaluation protocol; RARITY2 measures every card against them.
+
+**FOLD9-1. Your nine card edits from 11-21 to 11-24** · Decide · Cards · asked 2026-12-06 · decided 2026-12-06
+- Your live edits on 34 cards were never folded into the game files. 25 are folded now. On 9 (Camouflage Frog, Dormouse, Mountain Hare, Lamprey, Grass Viper, Cypress Root Lurker, Rot-Swollen Carcass, Water Shrew, Booming Bittern) SHAPE1 later reshaped the stats, and your skills on the new stats go over the budget. Live still shows your 11-24 version of these 9 (old names and levels too).
+  - a) Your version as you saved it (stats and skills; they join the owner cards)
+  - b) Your skills, numbers re-fitted to the budget on today's stats
+  - c) Today's file cards; your 9 edits dropped
+- **Default:** b
+- **Outcome:** Owner 12-06 11:30: "FOLD9-1: b. Save that all my redesigns are gameplay-first, you may rebalance based on your card testing. Skill budget is only a guide, not a real gate." b) his skills, numbers re-fitted on today's stats, rebalanced from card testing (FOLD9b).
 
 **PACKS4-1. The Super Pack: shape and price** · Decide · Packs · asked 2026-12-06 · decided 2026-12-06
 - The Wayfarers' Hamper: 11 cards, 2 from each of Packs 1-5 at that pack's own odds, plus 1 of 8 Hamper-only cards (road wanderers and hoarders: Lyrebird Mimic, Migration Leader, Elder Tortoise ...). 240 Maple Leaves: 21.8 a card against 26.2 for the small packs, 20% off the same cards bought small. Sold from Map 41 by the Sutler's Wagon, then from the Shop anywhere.
@@ -210,6 +178,22 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) Live is casual until fights are replayed; the plan only, nothing changes before MODES1 is built after CHEAT2-1.
 
+**BIOMESURVEY1-3. A field of its own on every map** · Decide · Maps · asked 2026-12-06 · decided 2026-12-06
+- 12 maps repeat other maps' fields (4, 6, 10, 11, 12, 18, 24, 26, 32, 34, 35, 36), and the Long Grass lost its Tall Grass. Haunted (ghosts) sits on 5 natural maps. Proposal: the field swaps in the survey (built fields, plus the planned Icefall and Funky Spores) and Haunted renamed (Owl Calls, Wolf Howl, Echoes ...), same rule. Maps 0-20 then need a road re-measure.
+  - a) Swaps and renames
+  - b) Renames only (Haunted, Geyser, Deer Run)
+  - c) Keep today's fields
+- **Default:** a
+- **Outcome:** Owner 12-06 11:43: "BIOMESURVEY1-3: one each map. b is not good enough for duplicate effects. Each map can share field effects BUT there must be 1 unique one at least." Every map keeps at least one field of its own; sharing others is fine (BIOME3).
+
+**ROAD56-1. Savanna, Taiga and Tundra fights too hard for the rebuilt reference decks** · Decide · Balance · asked 2026-12-05 · decided 2026-12-06
+- The old Map 17-23 reference decks held cards a player can't own there (Otter Centurion x4, Kelpmask Sea Dragon, Dust Hyena) and 4 copies of Rares. Rebuilt the MAPORDER3 way, they are legal but weaker: Savanna Reaches fell from -11 to -42, Taiga and Tundra to -28 / -34. Two rounds of swaps and Shield cuts recovered part; 17-6, 17-7, 22-1, 22-3, 22-7, 22-8, 21-4 stay 30-60 too hard: their lists have no weaker cards and Shield is already 0.
+  - a) Put weaker cards from each map's theme into those fights' lists, then re-tune.
+  - b) Allow a lower bramble Health on these fights (BAL19-1 exception).
+  - c) Accept for now.
+- **Default:** a
+- **Outcome:** Owner 12-06 11:44: "ROAD56-1: I won't do anything here yet, since we will only care about this ONCE all cards and their skills are settled." Parked until cards and skills are settled.
+
 **ROAD55-1. Reference decks after MAPORDER3, and fights the levers can't fix** · Decide · Balance · asked 2026-12-05 · decided 2026-12-05
 - Three rounds brought Maps 0-20 to 117 of 151 in band (96 on fresh seeds). Most of MAPORDER3's swing came from the rebuilt Map 3-16 reference decks (Bee Drone x4, your card, 132% of N at Level 10), not the map numbers. Maps 17-24 keep older, weaker decks, so Savanna Reaches reads 11 too hard. Still 20+ off: 19-7, 2-4, 18-3, 3-A-6 too easy; 3-A-4, 17-6 too hard; on Maps 21-40, 12 fights (22-8 0%, 33-1 30%, 31-2 97%).
   - a) Rebuild the Map 17-24 reference decks the same way, then re-tune those maps.
@@ -241,6 +225,39 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
   - c) Not now
 - **Default:** a
 - **Outcome:** Your answer 2026-12-05 21:17: "your biome changes - im all for" → a)
+
+**MUSIC1-1. Music: which free classical route?** · Decide · Audio · asked 2026-12-05 · decided 2026-12-06
+- The game has no music yet (the Music slider drives the synth ambience). Old compositions are public domain, but a recording has its own copyright. a) Chiptune arrangements of public-domain pieces, played live by our own synth: no files, no licence question, fits the pixel art (Saint-Saëns' Carnival of the Animals, Vivaldi's Spring, Grieg's Mountain King for bosses, Satie for calm). b) Public-domain orchestral recordings (Musopen, Wikimedia Commons): real instruments, 3-5 MB a track, you download them (I can't make accounts).
+  - a) Chiptune arrangements, synthesised live.
+  - b) Public-domain recordings (Musopen / Commons).
+  - c) Both: chiptune in fights, recordings on Home and maps.
+  - d) No music for now.
+- **Default:** a
+- **Outcome:** Owner 12-06 11:44: "MUSIC1-1: Chiptune feels smaller. can be a. But make it soft, and full of instrumentation - otherwise it sounds too simple like those simplex midi files." a) arrangements of public-domain pieces, soft and richly layered, not plain MIDI (MUSIC2).
+
+**PRICE3-2. Price Crack from its Shield-foe measure?** · Decide · Balance · asked 2026-12-05 · decided 2026-12-06
+- Measured against Shield foes (Map 26, 1,000 fights): Crack 2 is worth 0.91 (today 0.6), Crack 4 1.03 (today 1.2); past 2 it strips little more. Proposed: 0.80 x N^0.18. Its carriers meet few Shield foes, so this is the high end. 4 cards move, none leaves the budget band. Not yet measured (machine handed to the lag fix): Wound, Masonry, Delivery {Stone / Uranium}, Huge. Tribute and Delivery {Metal} read 0: nothing spends Gold or Metal yet.
+  - a) Set Crack to 0.80 x N^0.18 now.
+  - b) Wait for the other context measures; decide them together.
+  - c) Keep 0.3 a point.
+- **Default:** b
+- **Outcome:** Owner 12-06 11:43: "SKILL repricing can always happen as we go. don't need to ask me. When there's update- just update." a) Crack priced from its measure (PRICE4).
+
+**PRICE3-1. Re-price the 17 estimated skills measured today?** · Decide · Balance · asked 2026-12-04 · decided 2026-12-06
+- Road brambles, 1,000 fights each. Up: Paralysis Powder (at 2: 5.6 → 8.2), Fortify 9.1 → 11.9, Excavate (at 2: 5 → 8.2), Hype, Encore. Down: Rend (at 2: 5.3 → 3.0), Prepare (at 2: 4 → 2), Poison Powder 1, Harden. Offspring copy 0.02 → 0.044. Plunder 1 → 4.31 repeats PRICE2-1. Applying: 12 Maps 0-50 cards over budget (8 Plunder), 10 trimmed, 2 yours held. Your Huge -1 reads 0; kept.
+  - a) Apply all; Claude trims the 10 cards and lists yours.
+  - b) All but Plunder (left to PRICE2-1): 4 cards trimmed.
+  - c) Keep today's prices.
+- **Default:** a
+- **Outcome:** Owner 12-06 11:43: "SKILL repricing can always happen as we go. don't need to ask me. When there's update- just update." a) apply (PRICE4); his cards keep their skills (FOLD9-1 rule).
+
+**PRICE2-1. Re-price Flying, Evasive, Swift, Stealth and Plunder?** · Decide · Balance · asked 2026-12-04 · decided 2026-12-06
+- Measured on the road's 15-Health brambles, 1,000 fights each: Flying x1.19 → x1.25, Evasive x1.18 → x1.23, Swift x1.23 → x1.31, Stealth 6.88 → 9.25, Plunder 1 → 4.31. CARDPOW3 called Stealth over-priced, but its test uses 100-Health HQs, where bramble damage barely counts. Keep Reach, Carrion, Armor, Nocturnal and Forestry. Applying puts 94 Maps 0-50 cards over budget: 85 get a small stat trim (27 only in their level table), 9 are held (8 of yours, Plains Zebra).
+  - a) Apply all five; Claude trims the 85 cards and lists yours.
+  - b) Only the three multipliers (82 cards over, 75 trimmed).
+  - c) Keep today's prices.
+- **Default:** a
+- **Outcome:** Owner 12-06 11:43: "SKILL repricing can always happen as we go. don't need to ask me. When there's update- just update." a) apply the measured prices (PRICE4); his cards keep their skills (FOLD9-1 rule).
 
 **ROAD54-1. Road fights the allowed levers can't fix** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
 - Two more rounds (Shield up to the rule, themed swaps, grown decks) moved 4-A-2 into band and 4-A-4 / 12-4 / 14-3 closer, but 16 of 151 Maps 0-20 fights stay 20+ off. Too hard: 10-1 30%, 11-7 23%, 14-6 29%, 4-A-4 33%, 17-6 42%, 14-1 47%. Too easy: 2-4 100%, 3-5 96%, 18-3 95%, 7-A-3 91%, 7-3 89%, 3-7 88%, 19-7 74%. On most, every legal swap moves the wrong way (the deck is already its list's weakest or strongest).
