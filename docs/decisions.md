@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**FOLD9-1. Your nine card edits from 11-21 to 11-24** · Decide · Cards · asked 2026-12-06
+- Your live edits on 34 cards were never folded into the game files. 25 are folded now. On 9 (Camouflage Frog, Dormouse, Mountain Hare, Lamprey, Grass Viper, Cypress Root Lurker, Rot-Swollen Carcass, Water Shrew, Booming Bittern) SHAPE1 later reshaped the stats, and your skills on the new stats go over the budget. Live still shows your 11-24 version of these 9 (old names and levels too).
+  - a) Your version as you saved it (stats and skills; they join the owner cards)
+  - b) Your skills, numbers re-fitted to the budget on today's stats
+  - c) Today's file cards; your 9 edits dropped
+- **Default:** b
+
 **BIOMESURVEY1-1. When the factions arrive** · Decide · Maps · asked 2026-12-06
 - Maps 0-40 stay natural. Evomax and fossils start there as planned, with natural carriers (Stem 31 to Chrysalis 40; Excavate 35, Relict 38). Sub-factions show only as flavour cards on their home maps until their side maps on 41-50. Scrapper opens with the Scrap Yard (45); Devilry comes through the Ashen Choir cult (61-65), learnt at 66; Ecclesia at 77. Cards on 0-40 are Series 0; each line gets its own category when its maps open.
   - a) This timeline
@@ -130,6 +137,78 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**PACKS4-1. The Super Pack: shape and price** · Decide · Packs · asked 2026-12-06 · decided 2026-12-06
+- The Wayfarers' Hamper: 11 cards, 2 from each of Packs 1-5 at that pack's own odds, plus 1 of 8 Hamper-only cards (road wanderers and hoarders: Lyrebird Mimic, Migration Leader, Elder Tortoise ...). 240 Maple Leaves: 21.8 a card against 26.2 for the small packs, 20% off the same cards bought small. Sold from Map 41 by the Sutler's Wagon, then from the Shop anywhere.
+  - a) As proposed
+  - b) One mixed pool (Packs 1-5 + the 8 cards), 10 cards for 210; the 8 come rarely
+  - c) As a), but 10% off (270)
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) as proposed: your shape (Packs 1-5 + bonus cards), 20% off per card.
+
+**PACKS4-2. When the small packs go local** · Decide · Packs · asked 2026-12-06 · decided 2026-12-06
+- From this map on, the Pouch, Chest, Case, Coffer and Trunk (Subpacks) sell only at their travellers' stalls: Maps 5, 8, 13, 21 and 32. Elsewhere the Shop shows them greyed with a Go there button. The Hamper and the Mystery Booster sell as before. Map 45 is Reserved today, so the rule waits until it is charted.
+  - a) Map 45 (the Hamper opens on 41)
+  - b) Map 41, with the Hamper
+  - c) Map 50 (the Babel Spire)
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) Map 45, as you said ("after Map 45 maybe"); it waits until Map 45 is charted.
+
+**PACKS4-3. What Series 0 holds** · Decide · Cards · asked 2026-12-06 · decided 2026-12-06
+- Every card gets a set: Series 0 or Factions (the Factions pool, later the sub-factions). Series 0 can hold every other card first obtainable on Maps 0-40: Packs 1-5, the Hamper, the Mystery Booster, starter cards, skirmish rewards, Specials, Nest and raid cards (581). Or only your list: packs, Hamper, Mystery, starter and challenge rewards (424); skirmish rewards and Specials wait for a later call.
+  - a) Everything first obtainable on Maps 0-40
+  - b) Only your list
+  - c) As a), but the Mystery Booster's 10 odd cards get their own set
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) every non-faction card first obtainable on Maps 0-40 is Series 0, so every card has a set.
+
+**COLLECT1-1. How many collectathon cards in Series 0** · Decide · Content · asked 2026-12-06 · decided 2026-12-06
+- 24 cards, 6 per 10-map band: 2 puzzle chapters, a trail, a Codex set, a hidden fight and a feat set. They come from the 284 homeless cards that already have art, so no new art. That is about 4.5% of Series 0. Fewer gives fewer reasons to chase; more needs new cards and art.
+  - a) 24, 6 a band
+  - b) 12, 3 a band
+  - c) 41, one a main map
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) 24 cards, 6 a band, from cards that already have art.
+
+**COLLECT1-2. How a collectathon card is given** · Decide · Rewards · asked 2026-12-06 · decided 2026-12-06
+- Each challenge gives its card once. a) A full set at once (the rarity's deck limit, e.g. 3 of a Rare), so it is playable straight away. b) 1 copy; a perfect solve or a repeat gives more, up to the limit. c) 1 copy only, as a trophy. Either way they are Quest cards: never disenchanted.
+  - a) Full set at once
+  - b) 1 copy, more for perfect or repeats
+  - c) 1 copy, a trophy
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) a full set at once, so the card is playable straight away.
+
+**COLLECT1-3. The Scale Trail's dragon egg** · Decide · Content · asked 2026-12-06 · decided 2026-12-06
+- The Scale Trail (8 dragon scales on Maps 2-20) ends with the Red Dragon Egg, a Legendary dragon. Magic and Legendary both belong past Map 40. a) Keep the trail; its finale becomes a natural collectathon card, and the egg waits for Map 51+. b) Keep the egg as it is. c) Retire the trail. Players who own the egg keep it.
+  - a) Natural finale, egg to 51+
+  - b) Keep the egg
+  - c) Retire the trail
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) the trail gets a natural finale and the egg waits for Map 51+ (no magical creatures on Maps 0-40).
+
+**MODES1-1. Quick Match: how to make a game short** · Decide · Modes · asked 2026-12-06 · decided 2026-12-06
+- A normal fight runs 11-15 rounds. a) Same 20-card deck; brambles at 8 Health, a 4-card opening hand, sudden death from round 8 (units) and 10 (brambles): about 6-8 rounds, no new deck slot. b) A 10-card Quick deck (a new slot) and a 10-round cap. c) No new mode; Quick Battle stays. a and b are casual: no rating, no tickets, Quick Battle's pay.
+  - a) Short rules, same deck
+  - b) 10-card Quick deck
+  - c) No new mode
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) short rules, same deck.
+
+**MODES1-2. Group PvE: what comes first** · Decide · Multiplayer · asked 2026-12-06 · decided 2026-12-06
+- a) Async: the vault's CPU ally plays a friend's or guildmate's recorded deck at Level 1, so nobody needs to be online at once and no realtime is used; the live 2-seat room stays for friends. b) A live 3-seat vault type first (one more row; 3 players online at once). c) Neither for now; the raid's shared pool is the group mode.
+  - a) Ghost allies first
+  - b) Live 3-seat vault
+  - c) Neither for now
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) ghost allies first (no realtime cost).
+
+**MODES1-3. Live Ranked until fights are replayed** · Decide · PvP · asked 2026-12-06 · decided 2026-12-06
+- Live Ranked trusts the host: it alone reports the result, and both hands ride the broadcast. A server replay needs the match loop split out first (roadmap S3.1). a) Live becomes casual (friends, unranked) until the replay ships; the rating moves from stranger PvP only. b) Keep Live rated, with CHEAT2 F's flags. c) Hide Live until the replay.
+  - a) Casual until replay
+  - b) Keep rated with flags
+  - c) Hide Live until replay
+- **Default:** a
+- **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) Live is casual until fights are replayed; the plan only, nothing changes before MODES1 is built after CHEAT2-1.
 
 **ROAD55-1. Reference decks after MAPORDER3, and fights the levers can't fix** · Decide · Balance · asked 2026-12-05 · decided 2026-12-05
 - Three rounds brought Maps 0-20 to 117 of 151 in band (96 on fresh seeds). Most of MAPORDER3's swing came from the rebuilt Map 3-16 reference decks (Bee Drone x4, your card, 132% of N at Level 10), not the map numbers. Maps 17-24 keep older, weaker decks, so Savanna Reaches reads 11 too hard. Still 20+ off: 19-7, 2-4, 18-3, 3-A-6 too easy; 3-A-4, 17-6 too hard; on Maps 21-40, 12 fights (22-8 0%, 33-1 30%, 31-2 97%).
