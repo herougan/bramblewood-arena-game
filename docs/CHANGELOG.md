@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Packages CIV2 + SKSPREAD1 - the Briar Glade's civilised units; premieres spread over a map's first fights
+- Owner 21:44 items 6 and 7. The Briar Glade (Map 9) lists Terrier Pup and Land Tiller (Border Collie is 15-2's reward) and fields them in 12-3 and 12-4. Premieres spread by deck swaps on Maps 6 (5-1), 8 (7-1) and 18 (14-A-1). New `tools/skspread1_2026_12_06.js` (list per map), `tests/skspread1-2026-12-06.js` (no map shows all 3+ premieres in one fight). Maps 1, 2, 8 and 17 still show 3 in one fight (kept showcase and first-clear cards).
+
 ## 2026-12-06 Package MAPSKILL - the Map cards skill panel: categories in order, split colours, Premieres
 - Owner 21:44 items 2 and 5. The panel lists New, Suggest New (beside New), To add, To remove, Don't include (black; Forestry and magic on Maps 0-40), carried, Suggested (carried), then Lord / Signature (yellow border, Signature with a shiny corner; `suggestLord` shows a "Suggest Lord" pill), each ranked by the map's biome and fields, then carriers. A pill can carry two inner pills (Counter + Suggest New). A two-state tile is split: left what it is, right what it becomes (To remove red | black, Suggest New blue | red). "Suggest New!" is "Suggest New". The hover says "Premieres: Map N" (and "planned Map M" when the table differs); the "No hit of its own", "none" and "One value" lines are gone. Test: `tests/mapskill-2026-12-06.js`.
 ## 2026-12-06 Package UIFIX5 - board frames only on The Morel Hollow; no low rain flash after a rain change
