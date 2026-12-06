@@ -23,7 +23,8 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
+TABS = ['actions', 'cards', 'skills', 'biomes', 'skillprem', 'fields', 'monsters', 'art', 'battlefields', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
+SKP_JS = "(()=>{ const P = document.getElementById('p-VIEW'), sk = CARDS.skills || {}; const names = [...P.querySelectorAll('.bm-chip, .sl-p b')].map(x=> x.childNodes[0].textContent.trim()); const bad = names.filter(t=> sk[t] && sk[t][0] !== t); return {rows: P.querySelectorAll('tbody tr').length, chips: names.length, bad: bad.length}; })()"
 FRAMES = ['lab', 'playground']                                                         # views that are a framed page
 SIX = ['actions', 'cards', 'biomes', 'vfx', 'docs']   # 2026-12-06 (HUB6b): five tabs; the Art views are inside Biomes (the name SIX is kept for the tab list)
 
@@ -140,6 +141,13 @@ def check(shots=True):
                 vp = pg.evaluate("[...document.querySelectorAll('#vxList .vx .vx-existing, #vxList .vx .vx-proposed')].length + '/' + document.querySelectorAll('#vxList .vx .vx-previous').length")
                 if w == 1366: print(f'  vfx page: {vx}; previous filter (other tags / previous): {vp}')
                 if vx.startswith('0') or not vp.startswith('0/') or vp.endswith('/0'): print(f'FAIL: @{w}px the VFX page or its status filter did not work ({vx}, {vp})'); ok = False
+                # 2026-12-06 (HUB7): the Skill premieres view renders a row per map, and no skill is named by its data key where the game has a label (Stampede, not overwhelm)
+                sp = []
+                for view in ('skillprem', 'biomes'):
+                    pg.evaluate(f"location.hash = '{view}'"); pg.wait_for_timeout(600)
+                    sp.append(pg.evaluate(SKP_JS.replace('VIEW', view)))
+                if w == 1366: print(f'  skill premieres: {sp[0]["rows"]} map rows, {sp[0]["chips"]} skill names; data keys shown instead of the label: {sp[0]["bad"] + sp[1]["bad"]}')
+                if sp[0]['rows'] < 40 or sp[0]['chips'] < 50 or sp[0]['bad'] or sp[1]['bad']: print(f'FAIL: @{w}px Skill premieres ({sp})'); ok = False
                 pg.evaluate("location.hash = 'cards'"); pg.wait_for_timeout(300)
                 pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
                 hits = pg.evaluate("document.querySelectorAll('#hubRes .hs-i').length")

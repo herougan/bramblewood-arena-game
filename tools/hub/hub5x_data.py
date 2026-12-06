@@ -153,8 +153,26 @@ def _pill(t):
     return f'<span class="bm-pill {cls}" title="road fights in band of all">{t["band"]}/{t["n"]}</span>'
 
 
+SKC = 'docs/design/skill-classes-2026-12-06.json'
+def skill_names(cd):  # 2026-12-06 (HUB7, owner 13:32: "What does the skill Overwhelm do?"): the player-facing name per data key, as the game shows it (SKILL_DEFS label)
+    return {s['k']: s['l'] for s in cd['skills']}
+
+
+def classes(root, sn):
+    """(map -> [(icon, shown name, key)], normalised names held apart, normalised data keys held apart) from the Lord / Signature file."""
+    by_map, names, keys = {}, set(), set()
+    if os.path.exists(os.path.join(root, SKC)):
+        kc = json.load(open(os.path.join(root, SKC), encoding='utf-8'))
+        for kind, icon in (('lord', '👑 Lord'), ('signature', '✒️ Signature')):
+            for e in kc.get(kind, []):
+                mm = re.findall(r'Map (\d+)', e['why']); names.add(re.sub(r'[^a-z]', '', e['name'].lower())); keys.add(re.sub(r'[^a-z]', '', e['id'].lower()))
+                if mm: by_map.setdefault(int(mm[-1]), []).append((icon, sn.get(e['id']) or e['name'], e['id']))
+    return by_map, names, keys
+
+
 def biomes(root, cd, rd, wants, md):
     import skill_list_data as SLD
+    SN = skill_names(cd)
     lineup, light = plan(root)
     d = json.load(open(os.path.join(root, SKD), encoding='utf-8')) if os.path.exists(os.path.join(root, SKD)) else {'maps0to20': [], 'plan21to40': []}
     m20 = {m['map']: m for m in d.get('maps0to20', [])}; p40 = {m['map']: m for m in d.get('plan21to40', [])}
@@ -166,13 +184,7 @@ def biomes(root, cd, rd, wants, md):
     sides = [m for m in cd['maps'] if m['side'] and m['num'] is not None and 0 <= m['num'] <= 40 and m['id'] != 'mtut']
 
     # 2026-12-06 (HUB6b, owner: "an additional (one) column just for them"): Lord and Signature skills (docs/design/skill-classes-2026-12-06.json) sit in their own entry per map, out of the premieres
-    SKC = 'docs/design/skill-classes-2026-12-06.json'; ls_by_map = {}; ls_names = set()
-    if os.path.exists(os.path.join(root, SKC)):
-        kc = json.load(open(os.path.join(root, SKC), encoding='utf-8'))
-        for kind, icon in (('lord', '👑 Lord'), ('signature', '✒️ Signature')):
-            for e in kc.get(kind, []):
-                mm = re.findall(r'Map (\d+)', e['why']); ls_names.add(re.sub(r'[^a-z]', '', e['name'].lower()))
-                if mm: ls_by_map.setdefault(int(mm[-1]), []).append((icon, e['name']))
+    ls_by_map, ls_names, _ = classes(root, SN)
     ls_names |= {'forgedblade'}   # the survey's name for forgeWeapon
     held = lambda label: re.sub(r'[^a-z]', '', label.lower()) in ls_names
     def prem(n):
@@ -181,8 +193,8 @@ def biomes(root, cd, rd, wants, md):
             for p in [q for q in m20[n]['premieres'] if not held(q['label'])]:
                 tag = 'new, light' if p.get('light') else 'new'
                 if p.get('side'): tag += ', side map'
-                items.append(SLD._chip(p['label'], tag, 'light' if p.get('light') else 'new', p['carriers'])); words += [p['label']] + p['carriers']
-            for f in m20[n].get('forms', []) + m20[n].get('kinds', []): items.append(SLD._chip(f, 'form', 'form', [])); words.append(f)
+                items.append(SLD._chip(SN.get(p['skill'], p['label']), tag, 'light' if p.get('light') else 'new', p['carriers'], key=p['skill'] if p['skill'] in SN else '')); words += [SN.get(p['skill'], p['label'])] + p['carriers']
+            for f in m20[n].get('forms', []) + m20[n].get('kinds', []): items.append(SLD._chip(SN.get(f, f), 'form', 'form', [], key=f if f in SN else '')); words.append(SN.get(f, f))
         if n in p40:
             for p in [q for q in p40[n]['premieres'] if not held(q['skill'])]:
                 new = p['type'].lower().startswith('new')
@@ -202,7 +214,7 @@ def biomes(root, cd, rd, wants, md):
         # 2026-12-06 (HUB6): a row keeps its two most important facts; light, day and night, fields, signature animals, themes, verdict and card wants left the build
         dl = []
         if not sub: dl.append(('First-time skills', pw))
-        if not sub and ls_by_map.get(n): dl.append(('Lord / Signature', '<ul class="sl-ps">' + ''.join(f'<li class="sl-p"><b>{E(nm)}</b> <small>{ic}</small></li>' for ic, nm in ls_by_map[n]) + '</ul>')); pwords += [nm for ic, nm in ls_by_map[n]]
+        if not sub and ls_by_map.get(n): dl.append(('Lord / Signature', '<ul class="sl-ps">' + ''.join(f'<li class="sl-p"><b title="data key: {E(ky)}">{E(nm)}</b> <small>{ic}</small></li>' for ic, nm, ky in ls_by_map[n]) + '</ul>')); pwords += [nm for ic, nm, ky in ls_by_map[n]]
         dl.append(('Road balance', _road_cell(t)))
         body = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in dl)
         go = E(json.dumps({'tab': 'cards', 'map': m['id']}))
@@ -253,6 +265,48 @@ def field_premieres(cd):
             '<div class="bm-tw"><table class="sk-t fp-t"><thead><tr><th>Map</th><th>Premiere here</th><th>Existing (from earlier maps)</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
             '<h3>What each field does</h3><p class="note">The game\'s own player text (FIELD_TEXT in arena_app.js).</p>'
             '<div class="bm-tw"><table class="sk-t fp-t"><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>' + ft_rows + '</tbody></table></div></div>')
+
+# ---------- Skill premieres (2026-12-06, HUB7; owner 13:32: "add back the list of premier skills per map list") ----------
+def skill_premieres(root, cd):
+    """One row per map in road order (side maps under their map): the skills that premiere here (skdist2 0-20, the plan 21-40; Lord / Signature held apart),
+    the skills its cards use that premiered on an earlier map (from the built game's card lists), and its Lord / Signature skills. Names are the game's (SKILL_DEFS label), the data key is a tooltip."""
+    SN = skill_names(cd)
+    d = json.load(open(os.path.join(root, SKD), encoding='utf-8'))
+    m20 = {m['map']: m for m in d.get('maps0to20', [])}; p40 = {m['map']: m for m in d.get('plan21to40', [])}
+    by_map, lnames, lkeys = classes(root, SN); lnames |= {'forgedblade'}
+    norm = lambda x: re.sub(r'[^a-z]', '', x.lower())
+    mains = sorted([m for m in cd['maps'] if not m['side'] and m['num'] is not None and 0 <= m['num'] <= 40], key=lambda m: m['num'])
+    sides = [m for m in cd['maps'] if m['side'] and m['num'] is not None and 0 <= m['num'] <= 40 and m['id'] != 'mtut']
+    order = []
+    for m in mains: order += [(m, False)] + [(sd, True) for sd in sorted([sd for sd in sides if sd['num'] == m['num']], key=lambda sd: sd['name'])]
+    held_k = lambda k, lab='': norm(k) in lkeys or (lab and norm(lab) in lnames)
+    first = {}   # data key -> index in the road order of the map (side maps count with their map's number) it premieres on
+    for n in sorted(m20):
+        for p in m20[n]['premieres']:
+            if not held_k(p['skill'], p['label']): first.setdefault(p['skill'], n)
+    cardks = {}
+    for c in cd['cards']:
+        if c.get('ml') and not c['test'] and not c['tok']: cardks.setdefault(c['ml'][1], set()).update(k for k in c['ks'] if k in SN)
+    chip = lambda nm, key='': f'<span class="bm-chip"{(" title=" + chr(34) + "data key: " + E(key) + chr(34)) if key else ""}>{E(nm)}</span>'
+    rows, search = [], []
+    for m, sub in order:
+        n = m['num']; prem, plan = [], []
+        if not sub:
+            for p in m20.get(n, {}).get('premieres', []):
+                if not held_k(p['skill'], p['label']): prem.append(chip(SN.get(p['skill'], p['label']), p['skill'] if p['skill'] in SN else ''))
+            for p in p40.get(n, {}).get('premieres', []):
+                if not held_k(p['skill']): plan.append(chip(re.sub(r'\s*[^\w\s&\'-]+\s*$', '', p['skill']) or p['skill']) + '<small> plan</small>')
+        mine = {k for k in cardks.get(m['id'], set()) if first.get(k, 99) < n or (sub and first.get(k, 99) <= n)}
+        old = [chip(SN[k], k) for k in sorted(mine, key=lambda k: SN[k].lower())]
+        ls = '' if sub else ' '.join(f'<span class="bm-chip" title="data key: {E(ky)}">{E(nm)} <small>{ic}</small></span>' for ic, nm, ky in by_map.get(n, []))
+        none = '<span class="bm-none">none</span>'
+        rows.append(f'<tr{" class=\"fp-side\"" if sub else ""}><td><b>{E(m["icon"])} {E(m["name"])}</b> <small>{n}{"s" if sub else ""}</small></td>'
+                    f'<td>{" ".join(prem + plan) or none}</td><td>{" ".join(old) or none}</td><td>{ls or none}</td></tr>')
+        search.append(['Biome', f'Skill premieres, Map {n}: {m["name"]}', '', ' '.join(SN[k] for k in mine), {'tab': 'skillprem'}])
+    return ('<div class="fps" data-nofold><div class="dec-head"><h2>✨ Skill premieres</h2><p>One row per map in road order (side maps under their map): the skills that appear for the first time there, '
+            'the skills its cards use that came from earlier maps, and its 👑 Lord / ✒️ Signature skills (held out of the premieres). Names are the ones the game shows; hover a name for its data key. '
+            'Maps 21-40 show the premiere plan; their cards are not built yet.</p></div>'
+            '<div class="bm-tw"><table class="sk-t fp-t"><thead><tr><th>Map</th><th>Premiere here</th><th>Existing (from earlier maps)</th><th>👑 Lord / ✒️ Signature</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></div>'), search
 
 
 # ---------- Art ----------
@@ -370,7 +424,7 @@ CANON_DOCS = CANON_DOCS_ALL[:2]
 # 2026-12-06 (coordinator, after HUB6): the two surveys the owner is deciding on stay pinned (SKILLSURVEY1-1/2/3, BIOMESURVEY1-1/2); the skill survey keeps its
 # Lord / Signature section (owner 12:31: "don't lose them in the mess"), the biome survey the sections its open decisions point to.
 PIN_DOCS = ['docs/design/skillsurvey1-2026-12-06.md', 'docs/design/biomesurvey1-2026-12-06.md']
-DOC_KEEP = {'docs/design/skillsurvey1-2026-12-06.md': ['At a glance', 'Lord and Signature skills', '4. Proposed skill-setting per band (broad strokes)'],
+DOC_KEEP = {'docs/design/skillsurvey1-2026-12-06.md': ['At a glance', 'Lord and Signature skills', '4. Proposed skill-setting per band (broad strokes)', 'Appendix: per map'],  # 2026-12-06 (HUB7, owner 13:32): the per-map appendix is back
             'docs/design/biomesurvey1-2026-12-06.md': ['At a glance', '2. When the factions arrive', '3. Civilised cards (CIV1)']}
 RENDER_MAX = 130000  # docs larger than this are listed with a GitHub link only (decisions.md is 1 MB, the effects catalogue 0.3 MB)
 LATEST_N = 2
@@ -388,7 +442,18 @@ def _trim_md(f, t):
     return head + ''.join(chosen) + note
 
 
-def docs(root, md, anchor, txt):
+DOC_KEYS = ['overwhelm', 'strangle', 'broodkeeper', 'demolisher']   # data keys the docs use as names (the Lord and the Overwhelm / Stampede spill ...) that are not plain words
+
+
+def relabel(html, sn):
+    """2026-12-06 (HUB7, owner 13:32: "What does the skill Overwhelm do?"): a doc's text shows the game's name for a skill, the data key as a tooltip (text outside tags only)."""
+    pat = re.compile(r'\b(' + '|'.join(k.capitalize() for k in DOC_KEYS if k in sn) + r')\b')
+    def sub(m):
+        k = m.group(1).lower(); return f'<abbr title="data key: {k}">{E(sn[k])}</abbr>'
+    return ''.join(x if x.startswith('<') else pat.sub(sub, x) for x in re.split(r'(<[^>]*>)', html))
+
+
+def docs(root, md, anchor, txt, sn=None):
     """(index html, [(slug, title, body html)], search rows)."""
     rows, bodies, search = [], [], []
     latest = [f for f in PIN_DOCS if os.path.exists(os.path.join(root, f))][:LATEST_N]
@@ -412,7 +477,7 @@ def docs(root, md, anchor, txt):
                         f'<span class="dc-d">{E(desc)}</span></div><div class="dc-a">{read}<a class="btn sm" href="{GH}{E(f)}" target="_blank" rel="noopener">GitHub ↗</a></div></div>')
             search.append(['Doc', title, f, desc, {'tab': 'docs', 'sub': 'doc-' + slug} if render else {'tab': 'docs'}])
             if render:
-                h, secs = anchor(md(t), 'doc-' + slug)
+                h, secs = anchor(relabel(md(t), sn) if sn else md(t), 'doc-' + slug)
                 for sid, st, sx in secs: search.append(['Doc', st, os.path.basename(f), sx[:500], {'tab': 'docs', 'sub': 'doc-' + slug, 'el': sid}])
                 bodies.append((slug, f, h))
     head = ('<div class="dec-head"><h2>📖 Docs</h2><p>The current canonical docs and the newest design and balance docs. "Read here" opens a doc below the list; '
