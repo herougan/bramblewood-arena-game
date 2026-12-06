@@ -110,7 +110,6 @@ async def cluster_part(b, w, h, phone):
         core = ids[ids.index('homeNavBtn'):] if 'homeNavBtn' in ids else []
         check(core[:1] == ['homeNavBtn'] and [c for c in core if c in ('settingsBtn', 'energyPill', 'accountChip')] == ['settingsBtn', 'energyPill', 'accountChip'], f'{tag} {tab}: the core is Home, Map, Settings, Energy, Account in that order ({core})')
         check('ui14MapNavBtn' in ids and [k['here'] for k in r['kids'] if k['id'] == 'ui14MapNavBtn'] == [r['sub'] == 'conquest'], f'{tag} {tab}: 🗺️ is in the core on every page, filled (is-here) only on the map itself (sub {r["sub"]}, {ids})')
-        check('dungeonKeyBtnTop' not in ids, f'{tag} {tab}: no key button in the bar ({ids})')
         btns = [k for k in r['kids'] if k['id'] in ('homeNavBtn', 'settingsBtn')]
         check(all(k['l'] >= 0 and k['r'] <= r['vw'] + 0.5 for k in r['kids']), f'{tag} {tab}: the whole bar is on screen ({[(k["id"], round(k["l"]), round(k["r"])) for k in r["kids"]]})')
         check(len({round((k['t'] + k['b']) / 2) // 4 for k in r['kids'] if 'pb-sc' not in k['id']}) == 1, f'{tag} {tab}: every button of the top row shares one line ({[(k["id"], k["t"]) for k in btns]})')

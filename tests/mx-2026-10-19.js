@@ -167,13 +167,14 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
       await pg.addStyleTag({content: QUIET});
       const shot = async name=>{ if(SHOTS) await pg.screenshot({path: path.join(OUT, `${name}-${tag}.png`)}); };
       await pg.evaluate("(()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); adminModeEnabled = true; window.playDialogue = ()=> null; const s = loadDungeonTickets(); s.n = 0; saveDungeonTickets(s); window.deckSizeOkOrWarn = ()=> true; return 1; })()"); // 2026-11-04 (REG1): the starter deck holds copies a fresh test profile does not own (deckCopyProblem, package PG 10-23), so startRaidPartMatch opened no VS card or fight; the copy gate is waved through, as CS-D did for battle_ui
-      // 2. the key badge at 0: 2026-12-06 (NAV4) it is the Dungeons button's badge in the bar's row (the key button left the bar)
-      await pg.evaluate("(()=>{ playSubTab = 'raid'; switchTab('play'); try{ renderPlay(); }catch(e){} return 1; })()"); await pg.waitForTimeout(1200);
-      const kp = await pg.evaluate("(()=>{ const b = document.querySelector('#pageBackBar [data-pbsc=\"dungeons\"]'); if(!b) return null; const c = b.querySelector('.dk-n'), r = c.getBoundingClientRect(); return {text: c.textContent, empty: c.classList.contains('is-empty'), tip: b.title, shown: r.width > 0 && getComputedStyle(c).display !== 'none', bg: getComputedStyle(c).backgroundColor}; })()");
-      ok(kp && kp.text === '0' && kp.empty && kp.shown && /No keys left/.test(kp.tip) /* 2026-11-04 (REG1): UI6's X19 wording */, `${tag} 2. the Dungeons button's 🗝️ says 0, greyed, with the refill tip (${JSON.stringify(kp)})`);
+      // 2. the key badge at 0: the Play cluster, then the topbar on another tab
+      await pg.evaluate("(()=>{ conquestWorldView = false; playSubTab = 'conquest'; switchTab('play'); try{ renderPlay(); }catch(e){} return 1; })()"); await pg.waitForTimeout(1200);
+      const kp = await pg.evaluate("(()=>{ const b = document.getElementById('dungeonKeyBtnTop'); if(!b) return null; const c = b.querySelector('.dk-n'), r = c.getBoundingClientRect(); return {text: c.textContent, empty: b.classList.contains('is-empty'), tip: b.title, shown: r.width > 0 && getComputedStyle(c).display !== 'none', bg: getComputedStyle(c).backgroundColor}; })()");
+      ok(kp && kp.text === '0' && kp.empty && kp.shown && /No keys left/.test(kp.tip) /* 2026-11-04 (REG1): UI6's X19 wording */, `${tag} 2. the Play 🗝️ says 0, greyed, with the refill tip (${JSON.stringify(kp)})`);
       await shot('key-badge-0-play');
-      const kt = kp;
-      ok(kt && kt.text === '0' && kt.empty, `${tag} 2. the badge is greyed at 0 (${JSON.stringify(kt)})`);
+      await pg.evaluate("(()=>{ switchTab('codex'); return 1; })()"); await pg.waitForTimeout(900);
+      const kt = await pg.evaluate("(()=>{ const b = document.getElementById('dungeonKeyBtnTop'); if(!b || b.hidden) return null; const c = b.querySelector('.dk-n'); return {text: c.textContent, empty: b.classList.contains('is-empty')}; })()");
+      ok(kt && kt.text === '0' && kt.empty, `${tag} 2. the topbar 🗝️ says 0, greyed (${JSON.stringify(kt)})`);
       await shot('key-badge-0-topbar');
       // 1. the raid screen's line. Offline, the stand-ins wear the raid down through the week (standIns.perDayPct), so the Shield the page
       // shows is 50 x what is left; first that, then the raid frozen fresh (no stand-ins) for the pictures: 50.

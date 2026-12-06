@@ -56,7 +56,7 @@ async function browser(){
           const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab);
           const plaque = v ? getComputedStyle(v, '::after').content : 'none';
           const right = Math.max(...[...document.querySelectorAll('.topbar > *, .topbar .page-back-bar > *')].filter(vis).map(e=> e.getBoundingClientRect().right));
-          return {small, navs, labels, sc, title: t && vis(t) ? t.textContent : '', plaque, right, accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}; })()`);
+          return {small, navs, labels, sc, title: t && vis(t) ? t.textContent : (document.querySelector('#nav4Tier1 .is-here') || {}).title || '' /* 2026-12-06 (NAV4): on a phone the name is the highlighted Tier 1 button's */, plaque, right, accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}; })()`);
         ok(!r.small.length, `390 ${name}: every bar and sub-nav control is at least 44 x 44 px (${JSON.stringify(r.small)})`);
         ok(r.labels === r.sc, `390 ${name}: the bar's page buttons carry their labels (${r.labels} of ${r.sc})`);
         ok(r.right <= 390, `390 ${name}: nothing in the bar runs off the right edge (${Math.round(r.right)})`);

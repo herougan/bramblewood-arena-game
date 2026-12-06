@@ -4,6 +4,7 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 
 ## 2026-12-06 Package NAV4 - one nav map (Tier 1 pages, one Tier 2 row), one top bar
 - Owner 13:32 ("the Forge page calls it Forge incorrectly ... Forge, Camp, Inventory belong to Camp Grounds ... no more than 2 nav bars"): the top bar is the same on every page (back slot, Home, Map, title, energy, profile, settings); the title is the Tier 1 page's name (Main Menu, Map, Codex, Camp Grounds, Shoppes, Arena, Dungeons, Profile), so the Forge no longer reads "Codex". The key button left the bar.
+- Tier 1 is the bar: 🏠 Main Menu, 🗺️ Map, 📖 Codex, ⛺ Camp Grounds, 🛒 Shoppes, 🏟️ Arena, 🗝️ Dungeons (key count); the current one is highlighted; on a phone icons only, the row scrolls.
 - Tier 2 is one row: Camp Grounds (Camp, Forge, Nest, Stomping Grounds, Chest, Wildpaths), Map (Road, Trek), Arena (Arena, Practice, Test Lab), Dungeons (Raids, Dungeons), Shoppes (Shop, Premium, Flea Market), Profile (Profile, Achievements, Friends, Ranking, Guild). Inventory is Chest. The Road's Forge link, its bottom Conquest | Practice | Test Lab row and the Community strip are gone. Map: `docs/design/nav4-2026-12-06.md`; test `tests/nav4-2026-12-06.js`.
 
 ## 2026-12-06 HUB6: the hub keeps the 1-2 most important items per view; VFX is one tagged page

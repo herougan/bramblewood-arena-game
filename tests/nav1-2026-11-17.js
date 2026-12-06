@@ -88,8 +88,8 @@ async function browser(){
       ok(r.forge && r.backToCamp === 'deck' && r.nestToCamp === 'deck', `${t} Camp -> Forge -> back to Camp; Nest -> Camp (${r.forge}, ${r.backToCamp}, ${r.nestToCamp})`);
       ok(r.codex, `${t} the Codex is its own page (Browse, no Camp bar)`);
       ok(r.shop && r.premium && r.backToShop, `${t} the Shop page: Shop | Premium tabs, the buy counter shown, nothing bought (${r.shop}, ${r.premium}, ${r.backToShop})`);
-      ok(!r.dr.tabs.includes('road') && !r.dr.tabs.includes('arena') && r.dr.map && !r.dr.key && r.toMap === 'conquest', `${t} Dungeons: its own tabs only; 🗺️ in the bar (${JSON.stringify(r.dr)}, ${r.toMap})`);
-      ok(!r.conq.tabs.includes('raid') && !r.conq.tabs.includes('arena') && !r.conq.key && r.conq.n <= 6, `${t} Map: no Arena / Raid tabs, no key button, at most 6 row buttons (${JSON.stringify(r.conq)})`);
+      ok(!r.dr.tabs.includes('road') && !r.dr.tabs.includes('arena') && r.dr.map && r.dr.key && r.toMap === 'conquest', `${t} Dungeons: its own tabs only; 🗺️ and the 🗝️ in the bar (${JSON.stringify(r.dr)}, ${r.toMap})`);
+      ok(!r.conq.tabs.includes('raid') && !r.conq.tabs.includes('arena') && r.conq.key && r.conq.n <= 6, `${t} Map: no Arena / Raid tabs, the 🗝️ Tier 1 button shows, at most 6 row buttons (${JSON.stringify(r.conq)})`);
       ok(r.arena.tabs.every(k=> ['arena', 'practice', 'testlab'].includes(k)) && r.arena.map, `${t} Arena: a page of its own (${JSON.stringify(r.arena)})`);
       await ctx.close();
     }
