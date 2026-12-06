@@ -2104,7 +2104,58 @@
    "rookRow": [],
    "bishopPath": [],
    "quietContemplation": [],
-   "timberFair": []
+   "timberFair": [],
+   "stillWater": [],
+   "seaSurge": [],
+   "cypressKnees": [],
+   "mangroveRoots": [],
+   "lianas": [],
+   "stranglerFig": [],
+   "eyesInWater": [],
+   "owlCalls": [],
+   "wolfHowl": [],
+   "tremors": [],
+   "echoes": [],
+   "frogChorus": [],
+   "fernThicket": [
+    "pounce",
+    "speed",
+    "evasive"
+   ],
+   "prairieGrass": [
+    "pounce",
+    "speed",
+    "evasive"
+   ],
+   "oceanSwell": [
+    "wave"
+   ],
+   "driftingFloes": [
+    "wave"
+   ],
+   "thinIce": [],
+   "geyser": [],
+   "caveIn": [
+    "flying"
+   ],
+   "waterfallSpray": [],
+   "burrowDust": [],
+   "floodedForest": [],
+   "jungleDusk": [
+    "nocturnal",
+    "diurnal"
+   ],
+   "glowingFungi": [],
+   "puffballs": [],
+   "monsoon": [],
+   "coveTide": [
+    "tide"
+   ],
+   "risingWater": [
+    "tide"
+   ],
+   "reflections": [],
+   "blackWater": []
   },
   "boons": {
    "venomGlands": [
