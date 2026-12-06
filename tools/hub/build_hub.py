@@ -70,35 +70,7 @@ if not os.path.exists(os.path.join(OUT, 'playground.html')):
 if os.path.exists(os.path.join(OUT, 'playground.html')):
     _redoc('playground.html')
 
-# 2) Visual Library: near-duplicate screenshots pruned so the whole hub fits under the file limit.
-if not os.path.exists(os.path.join(VL, 'visual-library.html')):
-    shutil.copy(os.path.join(ROOT, 'tools', 'hub', 'library-fallback.html'), os.path.join(OUT, 'library.html'))
-else:
-  page = open(os.path.join(VL, 'visual-library.html'), encoding='utf-8').read()
-  raw = json.loads(re.search(r'const RAW = (\[.*?\]);\n', page, re.S).group(1))
-  def dhash(p):
-      im = Image.open(p).convert('L').resize((17, 16)); px = im.load()
-      return sum(1 << (y*16+x) for y in range(16) for x in range(16) if px[x, y] > px[x+1, y])
-  budget = MAX_FILES - len(lab_files) - 40  # 2026-12-06 (HUB5X): room for the sheets, lazy files and doc pages
-  keepers = {'detail_before_desk', 'detail_after_desk'}
-  for r in raw: r.append(dhash(os.path.join(VL, 'img', r[0] + '.webp')))
-  order = sorted(raw, key=lambda r: (r[3], r[4]), reverse=True)
-  for thr in range(4, 40, 2):
-      kept = []
-      for r in order:
-          protected = r[2].startswith('Card review') or r[1] in keepers or r[1].startswith('cards_')
-          if not protected and any(k[2] == r[2] and bin(k[8] ^ r[8]).count('1') <= thr for k in kept): continue
-          kept.append(r)
-      if len(kept) <= budget: break
-  kept_ids = {r[0] for r in kept}
-  raw2 = [r[:8] for r in raw if r[0] in kept_ids]
-  print(f'library: {len(raw)} -> {len(raw2)} shots (threshold {thr})')
-  page = re.sub(r'const RAW = \[.*?\];\n', lambda m: 'const RAW = ' + json.dumps(raw2, separators=(',', ':')) + ';\n', page, count=1, flags=re.S)
-  page = page.replace('the most one page can hold', 'near-duplicates pruned to fit').replace('</style>', '.lb[hidden]{display:none !important;}</style>', 1)
-  open(os.path.join(OUT, 'library.html'), 'w', encoding='utf-8').write(doc(page))
-  os.makedirs(os.path.join(OUT, 'img'))
-  for r in raw2: shutil.copy(os.path.join(VL, 'img', r[0] + '.webp'), os.path.join(OUT, 'img', r[0] + '.webp'))
-
+# 2) 2026-12-06 (HUB6): the Visual Library left the hub (Art keeps the queue and the Battlefields picks); library.html and img/ are no longer built.
 # 3) Markdown: links to other .md docs become plain names; links to the hub itself become tab links. Escaped by Python-Markdown; no raw tags added.
 def md_html(md):
     lines, prev = [], ''
@@ -304,17 +276,11 @@ EDIT_INLINE = (f'const SC_SEED = {_js(_sc_seed)};\nconst SC_CARDS = {_js(_sc_car
 # 8) 🎯 Actions: decisions (as before), the balancing line, the open backlog, the last 10 changelog entries; every action-item section in a lazy file.
 RD = HX.road(ROOT)
 BAL_LINE = HX.road_line(RD)
-_ai_intro, _ai_secs = split_h2(rd('docs', 'action-items.md'))
-_all_secs = ''.join(f'<details class="hx ai-sec" id="ai-{k}"><summary><h3>{E(t)}</h3></summary><div class="hx-b">{md_html(b)}</div></details>' for k, (t, b) in enumerate(_ai_secs))
-open(os.path.join(OUT, 'lazy', 'act-all.html'), 'w', encoding='utf-8').write(_all_secs)
 _open = HX.open_items(ROOT, md_html)
 _n_open = sum(len(x) for _, x in _open)
 for k, (t, it) in enumerate(_open):
     SEARCH.append(['Action items', t, f'{len(it)} open', _txt(' '.join(it))[:3000], {'tab': 'actions', 'el': f'todo-{k}'}])
 _todo = ''.join(f'<li class="todo-s" id="todo-{k}"><span class="todo-t">{E(t)}</span><ul>' + ''.join(f'<li>{x}</li>' for x in it) + '</ul></li>' for k, (t, it) in enumerate(_open))
-_cl_intro, _cl_secs = split_h2(rd('docs', 'CHANGELOG.md'))
-CL = [(t, md_html(b)) for t, b in _cl_secs[:10]]
-for k, (t, b) in enumerate(CL): SEARCH.append(['Changelog', t, '', _txt(b)[:1500], {'tab': 'actions', 'el': f'cl-{k}'}])
 _ai_date = HX.git_date(ROOT, 'docs/action-items.md')
 _built = datetime.date.today().isoformat()
 actions_html = (
@@ -324,64 +290,50 @@ actions_html = (
   f'<p class="act-bal" id="act-bal">⚖️ {E(BAL_LINE)} <a href="#biomes" data-tab="biomes">Per map in 🗺️ Biomes →</a></p>'
   f'<section class="act-s" id="act-dec"><h3 class="act-h">🗳️ Open decisions <small>{len(_open_dec)}</small></h3>'
   '<p class="note">Reply in chat with the id and your choice, e.g. "E1 yes".</p>'
-  '<div class="dec-bar"><div class="dec-seg dec-grp" id="decGrp" role="group" aria-label="Decision group"><button data-g="game" aria-pressed="true">🎮 Game <b id="gYETgame"></b></button><button data-g="architecture" aria-pressed="false">🏗️ Architecture <b id="gYETarchitecture"></b></button><button data-g="finance" aria-pressed="false">💰 Finance <b id="gYETfinance"></b></button><button data-g="idea" aria-pressed="false">💡 Ideas <b id="gYETidea"></b></button></div></div>'
-  '<div class="dec-bar"><div class="dec-seg" id="decSt" role="group" aria-label="Status" hidden><button data-st="YET" aria-pressed="true">⏳ Yet to decide <b id="cYET"></b></button><button data-st="DONE" aria-pressed="false">✅ Done <b id="cDONE"></b></button><button data-st="ALL" aria-pressed="false">All</button></div>'
+  '<div class="dec-bar"><div class="dec-seg dec-grp" id="decGrp" role="group" aria-label="Decision group"><button data-g="game" aria-pressed="true">🎮 Game <b id="gYETgame"></b></button><button data-g="other" aria-pressed="false">🏗️ Other <b id="gYETother"></b></button></div>'
   '<input type="search" id="decQ" placeholder="Search decisions…" aria-label="Search decisions"></div>'
-  '<div class="dec-chips" id="decAreas" role="group" aria-label="Area"></div><div class="dec-chips" id="decKinds" role="group" aria-label="Type"></div>'
   '<div id="decList" class="dec-list" aria-live="polite"></div></section>'
   f'<section class="act-s" id="act-todo"><h3 class="act-h">📋 Backlog: open items <small>{_n_open}</small></h3><p class="note">The unchecked lines of docs/action-items.md, newest section first.</p><ul class="todo">{_todo}</ul>'
-  f'<details class="lz" data-src="lazy/act-all.html"><summary>Every action-item section, done ones included ({len(_ai_secs)})</summary><div class="lz-b"></div></details></section>'
-  '<section class="act-s" id="act-cl"><h3 class="act-h">🗒️ Recently shipped <small>10</small></h3>'
-  + ''.join(f'<details class="cl" id="cl-{k}"><summary>{E(t)}</summary><div class="cl-b doc">{b}</div></details>' for k, (t, b) in enumerate(CL))
-  + '<p class="note">The full changelog is docs/CHANGELOG.md in the repo.</p></section></div>')
+  '</section></div>')
 
 # 9) 🗺️ Biomes
 BIOMES_HTML, _bm_search = HX.biomes(ROOT, CD, RD, WANTS, md_html); SEARCH.extend(_bm_search)
+
+FIELDS_HTML = HX.field_premieres(CD)  # 2026-12-06 (HUB6): the Biomes tab's Field premieres view
 
 # 10) 🎨 Art: the queue, the Battlefields gallery (BF_DATA, picks in the db collection battlefieldPicks: unchanged since HUBBF1) and the Visual Library.
 ART_HTML, _art_search = HX.art_queue(ROOT, CD, FLAGS, md_html, CANON, thumb_html); SEARCH.extend(_art_search)
 import battlefields_data as BFD
 BF_INLINE = f'const BF_DATA = {_js(BFD.build(ROOT, OUT, [dict(m, sub=m["side"]) for m in _maps_list]))};\n' + _hubdir('battlefields_tab.js')
 
-# 11) ✨ VFX: the Lab and the Playground (frames), the skill animations (skill_anims.json, the Lab entry each skill family plays) with the Effects 0-20 docs,
-# and Chips & FX (docs/chips-inventory.json; the owner's marks in the db collection chipReview, tools/hub/pull_chip_review.md).
-# 2026-11-29 (HUB8): the two generated effects docs are remade from the built game first when they are stale (build.py).
-import build as _HUBBUILD
-_HUBBUILD.refresh_effects_docs(ROOT)
-import skill_anims as SA
-_sa = SA.build(ROOT)
-_sa_rows = ''.join(f'<tr><td>{E(a["map"])}</td><td>{E(a.get("name") or "")} <code>{E(a["id"])}</code></td><td>{E(", ".join(s["l"] for s in a["skills"]))}</td></tr>' for a in sorted(_sa['anims'], key=lambda a: (a['map'], a['id'])))
-_sa_none = ', '.join(f'{s["l"]} (Map {s["map"]})' for s in _sa['none'])
-_FX = [('By card: symbols, combos, pairs', 'effects-cards-0-20.md'), ('By list: what each does, where it starts', 'effects-0-20.md'), ('Map skill table: New! skills per map', 'map-skill-table.md')]
-_FX = [(t, f) for t, f in _FX if os.path.exists(os.path.join(ROOT, 'docs', f))]
-fx_html = ('<div class="doc guide wide"><h1>Skill animations and effects, Maps 0-40</h1>'
-  f'<details class="sa" open><summary><b>Skill animations: {len(_sa["anims"])} Lab entries for {_sa["nSkills"]} skill families</b></summary>'
-  '<p class="note">tools/hub/skill_anims.json: which Effects Lab entry plays each skill family in a fight (open the Effects Lab view and search the id to watch it). '
-  f'First map is where the skill is first found. No animation of their own: {E(_sa_none) or "none"}.</p>'
-  f'<div class="bm-tw"><table class="sk-t"><thead><tr><th>First map</th><th>Lab entry</th><th>Skills</th></tr></thead><tbody>{_sa_rows}</tbody></table></div></details>'
-  '<nav class="subtabs" data-group="fx" aria-label="Effects views">' + ''.join('<button type="button" data-show="fx-' + f[:-3] + '" aria-pressed="' + ('true' if k == 0 else 'false') + '">' + E(t) + '</button>' for k, (t, f) in enumerate(_FX)) + '</nav>')
-for k, (t, f) in enumerate(_FX):
-    _h, _secs = anchor(md_html(rd('docs', f)), f'fx-{f[:-3]}')
-    for sid, st, sx in _secs: SEARCH.append(['Effects', st, t, sx[:1200], {'tab': 'effects', 'sub': f'fx-{f[:-3]}', 'el': sid}])
-    fx_html += f'<div class="subpane" data-group="fx" id="fx-{f[:-3]}"{"" if k == 0 else " hidden"}><p class="note">docs/{f} (generated)</p><div class="doc">{_h}</div></div>'
-fx_html += '</div>'
-_ch_path = os.path.join(ROOT, 'docs', 'chips-inventory.json')
-_ch = json.load(open(_ch_path, encoding='utf-8')) if os.path.exists(_ch_path) else None
-CH_INLINE = (f'const CH_DATA = {_js(_ch)};\n' + _hubdir('chips_tab.js')) if _ch else ''
+# 11) ✨ VFX (2026-12-06, HUB6): one page, one list of every effect with three tags (status, type, date added); the rows are lazy/vfx.json (tools/hub/vfx_data.py).
+# The Effects Lab and the VFX Playground stay as framed pages opened from the page's buttons.
+import vfx_data as VFXD
+_vfx_rows, _vfx_cnt = VFXD.build(ROOT)
+os.makedirs(os.path.join(OUT, 'lazy'), exist_ok=True)
+open(os.path.join(OUT, 'lazy', 'vfx.json'), 'w', encoding='utf-8').write(json.dumps(_vfx_rows, ensure_ascii=False, separators=(',', ':')))
+_vfx_sum = ' · '.join(f'<b>{sum(_vfx_cnt.get(s, {}).values())}</b> {s}' for s in VFXD.STATUS_ORDER)
+VFX_INLINE = _hubdir('vfx_tab.js')
+VFX_HTML = ('<div class="vxs" data-nofold><div class="dec-head"><h2>✨ Effects</h2><p>Every visual effect in one list: ' + _vfx_sum + '. '
+  '<b>existing</b> = in the game now, <b>proposed</b> = designed or built in the Lab only (or a moment with no look yet), <b>previous</b> = retired or replaced. Sources: the effects inventory, chips and statuses, the Lab idea tabs, FX45 and the 2026-12-06 proposals.</p>'
+  '<p class="vx-frames"><button type="button" class="btn sm" data-view="lab">🔬 Open the Effects Lab</button><button type="button" class="btn sm" data-view="playground">🧪 Open the VFX Playground</button></p></div>'
+  '<div class="cd-bar"><input type="search" id="vxQ" placeholder="Search name, id or note" aria-label="Search effects" autocomplete="off"><select id="vxS" aria-label="Status"></select><select id="vxT" aria-label="Type"></select><select id="vxD" aria-label="Date added"></select></div>'
+  '<p class="cd-count" id="vxN" role="status" aria-live="polite"></p><ul class="vx-list" id="vxList"></ul><p><button type="button" class="btn" id="vxMore" hidden>Show more</button></p></div>')
+VFX_BACK = '<p class="vx-back"><button type="button" class="btn sm" data-view="vfx">← All effects</button></p>'
 
 # 12) 📖 Docs: the index, and each rendered doc as a sub-pane (lazy).
 DOCS_HTML, _doc_bodies, _doc_search = HX.docs(ROOT, md_html, anchor, _txt); SEARCH.extend(_doc_search)
 DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hidden>' + lazy(f'<article class="doc"><p class="note">{E(f)} · <a href="{HX.GH}{E(f)}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="#docs" data-doc-top>↑ back to the list</a></p>{h}</article>') + '</div>' for slug, f, h in _doc_bodies)
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
-HUB_CSS = _hubdir('hub_app.css'); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('chips_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
+HUB_CSS = _hubdir('hub_app.css'); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('vfx_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
 HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
-SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Cost editor'), ('skv-budget', '📐 Budget constants')]))
+SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Costs and budget')]))
 HUB_JS = _hubdir('hub_app.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
 FONT_LINK = '<link rel="stylesheet" href="fonts/fonts.css">' if _fonts else '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">'
 TABS6 = [('actions', '🎯', 'Actions'), ('cards', '🎴', 'Cards'), ('biomes', '🗺️', 'Biomes'), ('art', '🎨', 'Art'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
-_tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g if g != "vfx" else "lab"}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l}</span></button>' for g, i, l in TABS6)
+_tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l}</span></button>' for g, i, l in TABS6)
 index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bramblewood Master Hub</title>
 {FONT_LINK}
@@ -396,23 +348,21 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <section class="panel" id="p-cards" role="tabpanel" aria-labelledby="g-cards" hidden><div class="cds" data-nofold>
 <div class="dec-head"><h2>🎴 Cards</h2><p id="cdLead"></p></div>
 <div class="cd-bar"><input type="search" id="cdQ" placeholder="Name, skill, species, animal…" aria-label="Search cards">
-<select id="cdM" aria-label="Map"></select><select id="cdR" aria-label="Rarity"></select><select id="cdS" aria-label="Species"></select><select id="cdK" aria-label="Skill"></select><select id="cdO" aria-label="Sort"></select>
-<label class="cd-chk"><input type="checkbox" id="cdX"> tokens and cards not obtainable</label></div>
+<select id="cdM" aria-label="Map"></select><select id="cdK" aria-label="Skill"></select></div>
 <p class="cd-count" id="cdN" aria-live="polite"></p><div class="cd-list" id="cdGrid"></div></div>
 <div class="cd-sheet" id="cdSheet" hidden><div class="cd-scrim" data-close></div><div class="cd-card" role="dialog" aria-modal="true" aria-labelledby="cdTitle"><button class="cd-x" data-close aria-label="Close">✕</button><div id="cdBody"></div></div></div></section>
 <section class="panel" id="p-skills" role="tabpanel" aria-labelledby="g-cards" hidden><div class="sks sks-v"><nav class="subtabs" data-group="skv" aria-label="Skills and costs views">{SKV_BTNS}</nav></div>
 <div class="subpane" data-group="skv" id="skv-list">{lazy(SKILLS_HTML)}</div>
-<div class="subpane" data-group="skv" id="skv-costs" hidden><div class="bal sc" id="scHost" data-nofold><p class="dec-empty">Loading the cost table…</p></div></div>
-<div class="subpane" data-group="skv" id="skv-budget" hidden><div class="bal hb" id="hbHost" data-nofold><p class="dec-empty">Loading the budget…</p></div></div></section>
+<div class="subpane" data-group="skv" id="skv-costs" hidden><div class="bal sc" id="scHost" data-nofold><p class="dec-empty">Loading the cost table…</p></div>
+<div class="bal hb" id="hbHost" data-nofold><p class="dec-empty">Loading the budget…</p></div></div></section>
 <section class="panel" id="p-biomes" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(BIOMES_HTML)}</section>
+<section class="panel" id="p-fields" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(FIELDS_HTML)}</section>
 <section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-biomes" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
 <section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-art" hidden>{lazy(ART_HTML)}</section>
 <section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-art" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
-<section class="panel fr" id="p-library" role="tabpanel" aria-labelledby="g-art" hidden><iframe title="Visual Library" data-src="library.html"></iframe></section>
-<section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden><iframe title="Effects Lab" data-src="effects.html"></iframe></section>
-<section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden><iframe title="VFX Playground" data-src="playground.html"></iframe></section>
-<section class="panel" id="p-effects" role="tabpanel" aria-labelledby="g-vfx" hidden>{lazy(fx_html)}</section>
-<section class="panel" id="p-chips" role="tabpanel" aria-labelledby="g-vfx" hidden><div class="bal ch" id="chHost"><p class="dec-empty">{'Loading the chips…' if _ch else 'Run node tools/hub/chips_inventory.js, then rebuild the hub.'}</p></div></section>
+<section class="panel" id="p-vfx" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_HTML}</section>
+<section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="Effects Lab" data-src="effects.html"></iframe></section>
+<section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="VFX Playground" data-src="playground.html"></iframe></section>
 <section class="panel" id="p-docs" role="tabpanel" aria-labelledby="g-docs" hidden>{DOCS_HTML}{DOCS_PANES}</section>
 </main>
 <script>
@@ -421,30 +371,22 @@ const DEC = {decisions_json};
   const items = DEC.items || [], esc = s=> String(s||'').replace(/[&<>"]/g, c=> ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
   // 2026-10-29 (package HUBDEC1, owner: separate the meta decisions): sub-tabs by item.group (game / architecture / finance / idea; none = game),
   // each with its own counts, area and type chips. The last sub-tab is remembered in localStorage. 2026-12-06 (HUB5X): inside 🎯 Actions.
-  const GROUPS = ['game', 'architecture', 'finance', 'idea'], grpOf = i=> GROUPS.includes(i.group) ? i.group : 'game';
+  const GROUPS = ['game', 'other'], grpOf = i=> (i.group && i.group !== 'game') ? 'other' : 'game';  // 2026-12-06 (HUB6): two groups, architecture / finance / ideas are 'Other'
   let grp = 'game'; try {{ const g = localStorage.getItem('hubDecGroup'); if(GROUPS.includes(g)) grp = g; }} catch(e) {{}}
-  let st = 'YET', area = '', kind = '', q = '';
+  let st = 'YET', q = '';
   const inGrp = ()=> items.filter(i=> grpOf(i)===grp);
   const count = s=> inGrp().filter(i=> i.status===s).length;
-  function counts(){{ document.getElementById('cYET').textContent = count('YET'); document.getElementById('cDONE').textContent = count('DONE');
-    GROUPS.forEach(g=> {{ const l = items.filter(i=> grpOf(i)===g); document.getElementById('gYET'+g).textContent = l.filter(i=> i.status==='YET').length; }}); }}
-  const chips = (el, vals, get, set)=>{{ el.innerHTML = '<button data-v="" aria-pressed="true">All</button>' + vals.map(v=> `<button data-v="${{esc(v)}}" aria-pressed="false">${{esc(v)}}</button>`).join('');
-    el.onclick = e=>{{ const b = e.target.closest('button'); if(!b) return; set(b.dataset.v); el.querySelectorAll('button').forEach(x=> x.setAttribute('aria-pressed', x===b)); render(); }}; }};
-  function chipsFor(){{ area = ''; kind = '';
-    chips(document.getElementById('decAreas'), [...new Set(inGrp().map(i=> i.area))].sort(), ()=>area, v=> area = v);
-    chips(document.getElementById('decKinds'), [...new Set(inGrp().map(i=> i.kind))].sort(), ()=>kind, v=> kind = v); }}
+  function counts(){{ GROUPS.forEach(g=> {{ const l = items.filter(i=> grpOf(i)===g); document.getElementById('gYET'+g).textContent = l.filter(i=> i.status==='YET').length; }}); }}
   function setGrp(g, keep){{ grp = g; try {{ localStorage.setItem('hubDecGroup', g); }} catch(e) {{}}
-    document.querySelectorAll('#decGrp button').forEach(x=> x.setAttribute('aria-pressed', x.dataset.g===g)); counts(); chipsFor(); if(!keep) render(); }}
+    document.querySelectorAll('#decGrp button').forEach(x=> x.setAttribute('aria-pressed', x.dataset.g===g)); counts(); if(!keep) render(); }}
   document.querySelectorAll('#decGrp button').forEach(b=> b.onclick = ()=> setGrp(b.dataset.g));
-  document.querySelectorAll('#decSt button').forEach(b=> b.onclick = ()=>{{ st = b.dataset.st; document.querySelectorAll('#decSt button').forEach(x=> x.setAttribute('aria-pressed', x===b)); render(); }});
   document.getElementById('decQ').oninput = e=>{{ q = e.target.value.trim().toLowerCase(); render(); }};
   window.hubFindDecision = id=>{{ const hit = items.find(i=> i.id.toLowerCase()===String(id).toLowerCase()); if(hit && grpOf(hit)!==grp) setGrp(grpOf(hit), true);
-    st = 'ALL'; area = ''; kind = ''; document.querySelectorAll('#decSt button').forEach(x=> x.setAttribute('aria-pressed', x.dataset.st==='ALL'));
-    document.querySelectorAll('#decAreas button, #decKinds button').forEach(x=> x.setAttribute('aria-pressed', x.dataset.v===''));
+    st = 'ALL';
     const inp = document.getElementById('decQ'); inp.value = id; q = id.toLowerCase(); render();
     const card = [...document.querySelectorAll('#decList .dec-card')].find(c=> c.querySelector('.dec-id').textContent.toLowerCase()===q); if(card){{ card.open = true; card.classList.add('flash'); card.scrollIntoView({{block:'start'}}); }} }};
   function render(){{
-    const list = inGrp().filter(i=> (st==='ALL' || i.status===st) && (!area || i.area===area) && (!kind || i.kind===kind) && (!q || JSON.stringify(i).toLowerCase().includes(q)));
+    const list = inGrp().filter(i=> (st==='ALL' || i.status===st) && (!q || JSON.stringify(i).toLowerCase().includes(q)));
     document.getElementById('decList').innerHTML = list.length ? list.map(i=> `<details class="dec-card ${{i.status==='DONE'?'done':''}}">
       <summary class="dec-top"><span class="dec-id">${{esc(i.id)}}</span><span class="dec-title">${{esc(i.title)}}</span><span class="dec-meta"><span class="dec-tag">${{esc(i.kind)}}</span><span class="dec-tag">${{esc(i.area)}}</span></span></summary>
       ${{i.body ? `<p class="dec-body">${{esc(i.body)}}</p>` : ''}}
@@ -459,7 +401,7 @@ const DEC = {decisions_json};
 <script>const CARDS = {CARDS_JSON};
 {HUB_JS}
 {BF_INLINE}
-{CH_INLINE}
+{VFX_INLINE}
 </script>
 <script>/* 2026-12-06 (HUB5Xb): the editors (seeds, budget helper, cost model, the cost editor and the budget / card / monster editor) */
 {EDIT_INLINE}

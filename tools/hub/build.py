@@ -11,6 +11,7 @@ Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effe
     the artifact cap, the whole .hub reported by size; in Chromium at 1366 px and 390 px: every view of the six tabs renders text, the three framed
     pages (Effects Lab, VFX Playground, Visual Library) load with text, a card's detail opens with its level table, the search finds results, the six
     tab buttons sit on one row at 390 px, and no page error. Claude's guide (and its snapshot splice) left the hub with HUB5X.
+    2026-12-06 (HUB6): the VFX tab is one page (tags + filters, checked), Art keeps two views, the Visual Library frame is gone.
     2026-12-06 (HUB5Xb): + the Special monsters view renders, a card's Edit mode opens with its three stat inputs, the budget constants show their tiles and
     the cost editor its rows and Apply buttons.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
@@ -22,8 +23,8 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'biomes', 'monsters', 'art', 'battlefields', 'effects', 'chips', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
-FRAMES = ['lab', 'playground', 'library']                                                         # views that are a framed page
+TABS = ['actions', 'cards', 'skills', 'biomes', 'fields', 'monsters', 'art', 'battlefields', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
+FRAMES = ['lab', 'playground']                                                         # views that are a framed page
 SIX = ['actions', 'cards', 'biomes', 'art', 'vfx', 'docs']
 
 # 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
@@ -87,7 +88,7 @@ def check(shots=True):
     lab = os.path.join(OUT, 'effects.html'); labtxt = open(lab, encoding='utf-8').read() if os.path.exists(lab) else ''
     if 'id="ideas2"' not in labtxt or 'IdeasFX2' not in labtxt:  # 2026-11-11 (LAB3): the Lab tab has the "Ideas 11-11" candidates
         print('FAIL: effects.html has no "Ideas 11-11" tab (IdeasFX2): python3 tools/effects-lab/build.py, then build the hub again'); ok = False
-    for f in ('playground.html', 'library.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json'):
+    for f in ('playground.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json', 'lazy/vfx.json'):
         if not os.path.exists(os.path.join(OUT, f)): print('FAIL: .hub/' + f + ' is missing'); ok = False
     if shots:
         from playwright.sync_api import sync_playwright
@@ -130,6 +131,13 @@ def check(shots=True):
                 cost = pg.evaluate("document.querySelectorAll('#scRows .sc-row').length + '/' + document.querySelectorAll('#scRows .sc-apply').length")
                 if w == 1366: print(f'  editors: card Edit {ed} inputs; budget tiles / constants {tiles}; cost rows / Apply buttons {cost}')
                 if ed != 3 or tiles.startswith('0') or cost.startswith('0') or cost.endswith('/0'): print(f'FAIL: @{w}px an editor did not render (card {ed}, budget {tiles}, costs {cost})'); ok = False
+                # 2026-12-06 (HUB6): the one VFX page lists every effect with the three tags, and its filters narrow the list
+                pg.evaluate("location.hash = 'vfx'"); pg.wait_for_timeout(600)
+                vx = pg.evaluate("document.querySelectorAll('#vxList .vx').length + '/' + document.getElementById('vxN').textContent")
+                pg.select_option('#vxS', 'previous'); pg.wait_for_timeout(200)
+                vp = pg.evaluate("[...document.querySelectorAll('#vxList .vx .vx-existing, #vxList .vx .vx-proposed')].length + '/' + document.querySelectorAll('#vxList .vx .vx-previous').length")
+                if w == 1366: print(f'  vfx page: {vx}; previous filter (other tags / previous): {vp}')
+                if vx.startswith('0') or not vp.startswith('0/') or vp.endswith('/0'): print(f'FAIL: @{w}px the VFX page or its status filter did not work ({vx}, {vp})'); ok = False
                 pg.evaluate("location.hash = 'cards'"); pg.wait_for_timeout(300)
                 pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
                 hits = pg.evaluate("document.querySelectorAll('#hubRes .hs-i').length")

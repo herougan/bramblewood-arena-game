@@ -35,7 +35,8 @@ function budget(){
     try{ adminModeEnabled = true; }catch(e){}
     const strip = s=> String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
     const words = k=> String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, c=> c.toUpperCase());
-    const fname = k=>{ try{ const f = FIELD_TEXT[k]; if(f && f.name) return f.name; }catch(e){} return words(k); };
+    const keyOf = {};
+    const fname = k=>{ try{ const f = FIELD_TEXT[k] || FIELD2[k]; if(f && f.name) return f.name; }catch(e){} keyOf[words(k)] = k; return words(k); };  // 2026-12-06 (HUB6): + FIELD2 (the newer fields)
     const raw = CARD_DEFS_BASELINE, cards = [];
     Object.keys(raw).forEach(id=>{ const d = raw[id]; if(!d || d.pool) return;
       let base = 1, om = null, ml = null, pk = 0, src = '';
@@ -76,7 +77,15 @@ function budget(){
         fights: (m.nodes || []).map(n=> ({key: n.key, name: n.name || '', kind: n.kind || '', deck: Object.keys(n.deck || {}), fields: F && F.fights && F.fights[n.key] ? (F.fights[n.key].fields || []).map(fname) : []}))};
     });
     let mainIds = []; try{ mainIds = mainConquestMaps().map(m=> m.id); }catch(e){}
-    return {cards, skills, maps, mainIds};
+    // 2026-12-06 (HUB6): each field's name -> the game's own player text (FIELD_TEXT), for the Field premieres table
+    const ftext = {}; try{ Object.keys(FIELD_TEXT).forEach(k=>{ const f = FIELD_TEXT[k]; if(f && f.name && f.text && !ftext[f.name]) ftext[f.name] = strip(f.text); });
+      Object.keys(FIELD2).forEach(k=>{ const f = FIELD2[k], x = f && (f.text || f.codex || f.short); if(f && f.name && x && !ftext[f.name]) ftext[f.name] = strip(x); }); }catch(e){}
+    // the game's three field catalogues (the Lab / ruleset / environment-card lists) name the rest
+    try{ [FXL_FIELDS, ARENA_RULESETS, FIELD_EFFECTS].forEach(L=> (L || []).forEach(f=>{ let x = ''; try{ x = typeof f.text === 'function' ? f.text() : f.text; }catch(e){} if(f && f.name && x && !ftext[f.name]) ftext[f.name] = strip(x); })); }catch(e){}
+    // the dynamic rows (fieldConditionRows) name the rest: Swamp Fever, Midsummer, Gale ... ; the first row of {key: true} (or the key's own value) is its text
+    try{ Object.keys(keyOf).forEach(n=>{ if(ftext[n]) return; const k = keyOf[n];
+      for(const v of [true, 1, 'blind', 'windy']){ let rows = []; try{ rows = fieldConditionRows({[k]: v}) || []; }catch(e){} const row = rows.find(r=> r.key === k || r.name === n) || rows[0]; if(row && row.text){ ftext[n] = strip(row.text); if(row.name && row.name !== n) ftext[row.name] = ftext[row.name] || strip(row.text); break; } } }); }catch(e){}
+    return {cards, skills, maps, mainIds, ftext};
   }, fields);
   await b.close();
   const bud = budget();
