@@ -20,6 +20,7 @@ Object.entries(A.ART19_BF_ALT).forEach(([id, k])=>{ for(let i = 2; i <= k + 1; i
 [...new Set(Object.values(A.ART19_FRAME))].forEach(f=> ok(have(`art/boardframes/${f}.png`), `1. art/boardframes/${f}.png exists`));
 [...Object.values(A.AREA_SPRITE_OF), 'daily', 'gate'].forEach(s=> ok(have(`art/areas/${s}.png`), `1. art/areas/${s}.png exists`));
 ok(!('m22' in A.ART19_FRAME), '1. Rimefire Caldera (ash, not drawn) keeps the plain edge');
+ok(Object.keys(A.ART19_FRAME).join() === 'mu', '1. 2026-12-06 (UIFIX5): only The Morel Hollow keeps a board frame');
 const bmc = fn('battlefieldMapClass');
 ok((bmc.match(/art19Cls\(/g) || []).length === 3 && !/sceneCls\(/.test(bmc), '1. battlefieldMapClass: every floor-art path (override, Arena / raid ground, the map) goes through art19Cls');
 ok(/!ART19_BF\.has\(id\)\) return sceneCls\(id\)/.test(fn('art19Cls')) && !/Math\.random/.test(fn('art19Cls')), '1. a map without a floor keeps its scene; the shot is picked without Math.random');
@@ -84,8 +85,8 @@ async function browser(){
         out.codexEmoji = !document.querySelector('.map-spot[data-spot="codex"] img'); return out; })()`);
       ['arena', 'forge', 'nest'].forEach(k=> ok(map[k], `${t} the ${k} spot shows its painted sprite (${map[k]})`));
       ok(map.codexEmoji, `${t} the Codex spot keeps its emoji`);
-      // fights: Map 0 (floor + wood frame), Sunken Hollow m2 (floor, no frame)
-      for(const [mapId, frame] of [['m1', 'wood'], ['m2', null]]){
+      // fights: Map 0 (floor; its wood frame went off 2026-12-06, UIFIX5), Sunken Hollow m2 (floor, no frame)
+      for(const [mapId, frame] of [['m1', null], ['m2', null]]){
         const r = await pg.evaluate(`(async()=>{ if(matchState){ try{ quitMatch && quitMatch(); }catch(e){} matchState = null; } switchTab('play'); const m = CONQUEST_MAPS.find(x=> x.id === '${mapId}'); startConquestMatch('${mapId}', m.nodes.find(n=> n.kind !== 'tutorial').key, {skipEnergyCost: true});
           await new Promise(r=> setTimeout(r, 2600)); const bf = document.getElementById('battlefieldEl'), f = bf && bf.querySelector('.bf-frame');
           return bf ? {cls: bf.className, bg: getComputedStyle(bf).backgroundImage, fd: getComputedStyle(f).display, fs: getComputedStyle(f).borderImageSource} : null; })()`);
