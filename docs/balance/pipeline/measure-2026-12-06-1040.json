@@ -1,0 +1,59 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-06T02:40:51.189Z",
+ "finished": "2026-12-06T03:17:58.871Z",
+ "durationSec": 2227.7,
+ "args": [
+  "--only",
+  "crabClaws",
+  "--fights",
+  "1000",
+  "--force",
+  "--minutes",
+  "20"
+ ],
+ "head": "974af8939",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "25569ec3d0a5",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "crabClaws"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "crabClaws",
+   "field": "worth",
+   "old": "0.0941",
+   "new": "-0.0708 [-0.4382, 0.2557] at 1000 fights, price on carriers 0.1"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-06-1040.json"
+}

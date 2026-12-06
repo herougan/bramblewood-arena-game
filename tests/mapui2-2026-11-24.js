@@ -59,7 +59,7 @@ async function browser() {
 
     // skills at a level, colour classes
     const C = await pg.evaluate(() => { const maps = mainConquestMaps(), m1 = maps[1].id, m4 = maps[4].id, real = getCardDefs(), mk = (id, fx, ls) => ({ id, name: id, attack: 2, health: 3, cost: 1, wait: 1, rarity: 'common', effects: fx, levelSkills: ls || {}, baseLevel: 0 });
-      const defs = Object.assign({}, real, { zA: mk('zA', { thorns: true }), zB: mk('zB', { poison: 2, decay: 1 }), zC: mk('zC', { flying: true }), zD: mk('zD', { thorns: true, regen: 1 }, { 3: { regen: 1 } }) });
+      const defs = Object.assign({}, real, { zA: mk('zA', { thorns: true }), zB: mk('zB', { poison: 2, decay: 1 }), zC: mk('zC', { flying: true }), zD: mk('zD', { thorns: true, armor: 1 }, { 3: { armor: 1 } }) /* 2026-12-06 (TESTFIX32): was regen; FOLD9 took Regenerate off the Red-backed Salamander, the last Thistlewood carrier, so it now shows as a Codex pick at every level */ });
       const html = (top, ids, lv) => { mapui2Lv = { mapId: top, lv }; const h = ui19McSkillsHTML(top, ids, defs, () => true, top, []); mapui2Lv = null; const d = document.createElement('div'); d.innerHTML = h; return d; };
       const tile = (d, k) => d.querySelector(`[data-ui19-skill="${k}"]`);
       const d1 = html(m1, ['zA', 'zB', 'zC'], 1), d3lo = html(m1, ['zD'], 1), d3hi = html(m1, ['zD'], 3);
@@ -67,7 +67,7 @@ async function browser() {
       const d4 = html(m4, ['zB', 'zC'], 1);
       return { thorns: cls(d1, 'thorns'), venom: cls(d1, 'poison'), flying: cls(d1, 'flying'), guardian: cls(d1, 'guardian'), venomPills: tile(d1, 'poison') ? tile(d1, 'poison').querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro, .ui35-pill.is-main').length : -1,
         thornsPills: tile(d1, 'thorns') ? tile(d1, 'thorns').querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro, .ui35-pill.is-main').length : -1,
-        regenLo: !!tile(d3lo, 'regen'), regenHi: !!tile(d3hi, 'regen'), m4venom: cls(d4, 'poison'), m4venomPills: ['poison', 'decay'].map(k => tile(d4, k) ? tile(d4, k).querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro').length : -1).join(), m4decay: cls(d4, 'decay'), heads: d1.querySelectorAll('.ui32-sk-head').length,
+        regenLo: !!tile(d3lo, 'armor'), regenHi: !!tile(d3hi, 'armor'), m4venom: cls(d4, 'poison'), m4venomPills: ['poison', 'decay'].map(k => tile(d4, k) ? tile(d4, k).querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro').length : -1).join(), m4decay: cls(d4, 'decay'), heads: d1.querySelectorAll('.ui32-sk-head').length,
         legend: [...d1.querySelectorAll('.uiq2-legend span')].map(x => x.className).join() }; });
     ok(/is-new/.test(C.thorns) && !/is-focus-remove/.test(C.thorns), '2. Thorns (in the Map 1 row, new here) is red: ' + C.thorns);
     ok(/is-new/.test(C.venom) && /is-focus-remove/.test(C.venom), '2. Venomous (poison; new, in no row) is To remove: ' + C.venom);

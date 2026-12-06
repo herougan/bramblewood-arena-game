@@ -1156,29 +1156,29 @@
   "units": 948,
   "live": 944,
   "pool": 4,
-  "proposed": 140,
+  "proposed": 141,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
    "type": 621,
    "home map": 140,
-   "fights": 42,
-   "fallback": 87,
-   "name": 27,
+   "fights": 45,
+   "fallback": 88,
+   "name": 23,
    "manual": 22,
    "other": 9
   },
   "biome": {
-   "river": 108,
-   "meadow-forest": 168,
+   "river": 106,
+   "meadow-forest": 169,
    "reef-ocean": 71,
    "desert-glass": 30,
-   "mountain-sky": 53,
+   "mountain-sky": 54,
    "taiga": 19,
    "village-keep": 43,
-   "jungle": 39,
+   "jungle": 38,
    "redwood": 12,
-   "maze-briar": 15,
+   "maze-briar": 16,
    "fungal": 8,
    "volcanic-ash": 73,
    "coast": 39,
@@ -1215,8 +1215,8 @@
   },
   "faction": {
    "otters": 43,
-   "beasts": 155,
-   "wild": 480,
+   "beasts": 156,
+   "wild": 479,
    "hives": 22,
    "dogs-cats": 13,
    "spirits": 19,
@@ -1524,7 +1524,7 @@
   },
   {
    "id": "dolphin-knight",
-   "name": "Dolphin Outrider",
+   "name": "Helmeted Dolphin",
    "icon": "🐬",
    "status": "live",
    "rarity": "rare",
@@ -1585,7 +1585,7 @@
   },
   {
    "id": "bee-knight",
-   "name": "Bee Warden",
+   "name": "Western Honey Bee",
    "icon": "🐝",
    "status": "live",
    "rarity": "common",
@@ -1681,7 +1681,7 @@
   },
   {
    "id": "caustic-scorpion",
-   "name": "Caustic Scorpion",
+   "name": "Scorpion",
    "icon": "🦂",
    "status": "live",
    "rarity": "uncommon",
@@ -2572,7 +2572,7 @@
   },
   {
    "id": "bramblewood-lynx",
-   "name": "Bramblewood Lynx",
+   "name": "Lynx",
    "icon": "🐈‍⬛",
    "status": "live",
    "rarity": "rare",
@@ -2718,11 +2718,12 @@
   },
   {
    "id": "silverback-brawler",
-   "name": "Silverback Brawler",
+   "name": "Mountain Gorilla",
    "icon": "🦍",
    "status": "live",
    "rarity": "common",
    "biomes": [
+    "mountain-sky",
     "jungle"
    ],
    "family": "mammal",
@@ -2764,7 +2765,7 @@
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on jungle",
+    "biome": "name; fights mostly on jungle",
     "family": "species Primate",
     "faction": "default"
    }
@@ -2871,7 +2872,7 @@
   },
   {
    "id": "compost-grub",
-   "name": "Compost Grub",
+   "name": "Chafer Grub",
    "icon": "🪱",
    "status": "live",
    "rarity": "common",
@@ -2895,7 +2896,12 @@
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "foraging",
+     1
+    ]
+   ],
    "types": [
     "Worm",
     "Annelid"
@@ -3023,7 +3029,7 @@
   },
   {
    "id": "cricket-drummer",
-   "name": "Cricket Drummer",
+   "name": "Field Cricket",
    "icon": "🦗",
    "status": "live",
    "rarity": "common",
@@ -3074,7 +3080,7 @@
   },
   {
    "id": "carrion-fly-swarm",
-   "name": "Carrion Fly Swarm",
+   "name": "Carrion Fly",
    "icon": "🪰",
    "status": "live",
    "rarity": "rare",
@@ -3087,7 +3093,7 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "small",
    "stage": 2,
    "firstMap": 11,
    "body": {
@@ -3131,7 +3137,7 @@
   },
   {
    "id": "monarch-wingblade",
-   "name": "Monarch Wingblade",
+   "name": "Monarch Butterfly",
    "icon": "🦋",
    "status": "live",
    "rarity": "rare",
@@ -3881,7 +3887,7 @@
   },
   {
    "id": "quillguard",
-   "name": "Quillguard",
+   "name": "Porcupine",
    "icon": "🦔",
    "status": "live",
    "rarity": "rare",
@@ -3937,7 +3943,7 @@
   },
   {
    "id": "komodo-warlord",
-   "name": "Komodo Warlord",
+   "name": "Komodo Dragon",
    "icon": "🦎",
    "status": "live",
    "rarity": "common",
@@ -4108,7 +4114,7 @@
   },
   {
    "id": "badger-berserker",
-   "name": "Badger Berserker",
+   "name": "Badger",
    "icon": "🦡",
    "status": "live",
    "rarity": "rare",
@@ -4213,7 +4219,7 @@
   },
   {
    "id": "crocodile-ambusher",
-   "name": "Crocodile Ambusher",
+   "name": "Nile Crocodile",
    "icon": "🐊",
    "status": "live",
    "rarity": "common",
@@ -4239,12 +4245,12 @@
    },
    "skills": [
     [
-     "strangle",
-     2
-    ],
-    [
      "bleed",
      1
+    ],
+    [
+     "ambush",
+     4
     ]
    ],
    "types": [
@@ -4599,7 +4605,7 @@
   },
   {
    "id": "octopus-tactician",
-   "name": "Octopus Tactician",
+   "name": "Common Octopus",
    "icon": "🐙",
    "status": "live",
    "rarity": "uncommon",
@@ -4867,7 +4873,7 @@
   },
   {
    "id": "snapstick-turtle",
-   "name": "Snapstick Turtle",
+   "name": "Snapping Turtle",
    "icon": "🐢",
    "status": "live",
    "rarity": "common",
@@ -4927,7 +4933,7 @@
    "name": "Chipmunk Stockpiler",
    "icon": "🐿️",
    "status": "live",
-   "rarity": "common",
+   "rarity": "uncommon",
    "biomes": [
     "meadow-forest"
    ],
@@ -4938,13 +4944,13 @@
    "subtype": null,
    "faction": "supporting-folk",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 6,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -4963,7 +4969,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "usual ground of Chipmunk",
     "family": "species Rodent",
@@ -5361,7 +5366,7 @@
   },
   {
    "id": "fawn-scout",
-   "name": "Fawn Scout",
+   "name": "White-tailed Deer",
    "icon": "🦌",
    "status": "live",
    "rarity": "rare",
@@ -5718,7 +5723,7 @@
   },
   {
    "id": "beaver-builder",
-   "name": "Beaver Builder",
+   "name": "Beaver",
    "icon": "🦫",
    "status": "live",
    "rarity": "common",
@@ -5926,7 +5931,7 @@
   },
   {
    "id": "grass-viper",
-   "name": "Grass Viper",
+   "name": "European Adder",
    "icon": "🐍",
    "status": "live",
    "rarity": "uncommon",
@@ -6006,7 +6011,7 @@
     ],
     [
      "poison",
-     1
+     3
     ]
    ],
    "types": [
@@ -6031,7 +6036,7 @@
   },
   {
    "id": "constrictor-coil",
-   "name": "Constrictor Coil",
+   "name": "Burmese Python",
    "icon": "🐍",
    "status": "live",
    "rarity": "common",
@@ -6675,7 +6680,7 @@
   },
   {
    "id": "cataphract-destrier",
-   "name": "Gilded Roadwarden",
+   "name": "Barded Horse",
    "icon": "🐴",
    "status": "live",
    "rarity": "common",
@@ -7218,7 +7223,7 @@
   },
   {
    "id": "mallard-marauder",
-   "name": "Mallard Marauder",
+   "name": "Mallard",
    "icon": "🦆",
    "status": "live",
    "rarity": "rare",
@@ -7339,7 +7344,7 @@
   },
   {
    "id": "sand-widow",
-   "name": "Sand Widow",
+   "name": "Black Widow",
    "icon": "🦂",
    "status": "live",
    "rarity": "common",
@@ -7396,7 +7401,7 @@
   },
   {
    "id": "orca-vanguard",
-   "name": "Orca Vanguard",
+   "name": "Orca",
    "icon": "🐋",
    "status": "live",
    "rarity": "common",
@@ -7503,7 +7508,7 @@
   },
   {
    "id": "stone-turtle-warden",
-   "name": "Stone Turtle Warden",
+   "name": "Painted Turtle",
    "icon": "🐢",
    "status": "live",
    "rarity": "common",
@@ -7769,7 +7774,7 @@
   },
   {
    "id": "eagle-sharpshooter",
-   "name": "Eagle Sharpshooter",
+   "name": "Quivered Eagle",
    "icon": "🦅",
    "status": "live",
    "rarity": "common",
@@ -8334,7 +8339,7 @@
   },
   {
    "id": "jaguar-stalker",
-   "name": "Jaguar Stalker",
+   "name": "Jaguar",
    "icon": "🐆",
    "status": "live",
    "rarity": "rare",
@@ -8389,7 +8394,7 @@
   },
   {
    "id": "toucan-courier",
-   "name": "Toucan Courier",
+   "name": "Toco Toucan",
    "icon": "🦜",
    "status": "live",
    "rarity": "common",
@@ -8558,7 +8563,7 @@
   },
   {
    "id": "acacia-giraffe",
-   "name": "Acacia Giraffe",
+   "name": "Giraffe",
    "icon": "🦒",
    "status": "live",
    "rarity": "common",
@@ -8612,7 +8617,7 @@
   },
   {
    "id": "savanna-cheetah",
-   "name": "Savanna Cheetah",
+   "name": "Cheetah",
    "icon": "🐆",
    "status": "live",
    "rarity": "veryrare",
@@ -8669,7 +8674,7 @@
   },
   {
    "id": "dust-hyena",
-   "name": "Dust Hyena",
+   "name": "Spotted Hyena",
    "icon": "🐕",
    "status": "live",
    "rarity": "uncommon",
@@ -8832,7 +8837,7 @@
   },
   {
    "id": "snow-owl-sentinel",
-   "name": "Snow Owl Sentinel",
+   "name": "Snowy Owl",
    "icon": "🦉",
    "status": "live",
    "rarity": "superrare",
@@ -8943,7 +8948,7 @@
   },
   {
    "id": "arctic-fox-raider",
-   "name": "Arctic Fox Raider",
+   "name": "Arctic Fox",
    "icon": "🦊",
    "status": "live",
    "rarity": "rare",
@@ -9108,7 +9113,7 @@
   },
   {
    "id": "clownfish-scout",
-   "name": "Clownfish Scout",
+   "name": "Clownfish",
    "icon": "🐠",
    "status": "live",
    "rarity": "common",
@@ -9219,7 +9224,7 @@
   },
   {
    "id": "moray-ambusher",
-   "name": "Moray Ambusher",
+   "name": "Moray Eel",
    "icon": "🐍",
    "status": "live",
    "rarity": "common",
@@ -9278,7 +9283,7 @@
   },
   {
    "id": "sea-turtle-elder",
-   "name": "Sea Turtle Elder",
+   "name": "Green Sea Turtle",
    "icon": "🐢",
    "status": "live",
    "rarity": "common",
@@ -9349,7 +9354,7 @@
   },
   {
    "id": "coral-polyp-colony",
-   "name": "Coral Polyp Colony",
+   "name": "Coral",
    "icon": "🪸",
    "status": "live",
    "rarity": "uncommon",
@@ -9362,7 +9367,7 @@
    "animalGroup": "coral",
    "subtype": "structure",
    "faction": "wild",
-   "size": "swarm",
+   "size": "medium",
    "stage": 3,
    "firstMap": 14,
    "body": {
@@ -9579,7 +9584,7 @@
   },
   {
    "id": "rockslide-ram",
-   "name": "Rockslide Ram",
+   "name": "Bighorn Sheep",
    "icon": "🐏",
    "status": "live",
    "rarity": "uncommon",
@@ -9696,7 +9701,7 @@
   },
   {
    "id": "bog-leech",
-   "name": "Bog Leech",
+   "name": "Medicinal Leech",
    "icon": "🩸",
    "status": "live",
    "rarity": "uncommon",
@@ -9749,7 +9754,7 @@
   },
   {
    "id": "swamp-alligator",
-   "name": "Swamp Alligator",
+   "name": "American Alligator",
    "icon": "🐊",
    "status": "live",
    "rarity": "common",
@@ -10083,7 +10088,7 @@
   },
   {
    "id": "stalactite-golem",
-   "name": "Stalactite Pill Bug",
+   "name": "Common Pill Bug",
    "icon": "🗿",
    "status": "live",
    "rarity": "common",
@@ -10307,7 +10312,7 @@
   },
   {
    "id": "ash-cloud-condor",
-   "name": "Ash Cloud Condor",
+   "name": "Andean Condor",
    "icon": "🦅",
    "status": "live",
    "rarity": "rare",
@@ -10320,7 +10325,7 @@
    "animalGroup": "vulture",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "medium",
    "stage": 4,
    "firstMap": 18,
    "body": {
@@ -10643,7 +10648,7 @@
   },
   {
    "id": "pinecone-sapper",
-   "name": "Pinecone Sapper",
+   "name": "Pangolin",
    "icon": "🌰",
    "status": "live",
    "rarity": "common",
@@ -10755,7 +10760,7 @@
   },
   {
    "id": "timber-wolf-pack",
-   "name": "Timber Wolf Pack Leader",
+   "name": "Grey Wolf",
    "icon": "🐺",
    "status": "live",
    "rarity": "common",
@@ -10769,7 +10774,7 @@
    "animalGroup": "wolf",
    "subtype": null,
    "faction": "beasts",
-   "size": "swarm",
+   "size": "small",
    "stage": 4,
    "firstMap": 21,
    "body": {
@@ -10870,7 +10875,7 @@
   },
   {
    "id": "gull-thief",
-   "name": "Gull Thief",
+   "name": "Herring Gull",
    "icon": "🕊️",
    "status": "live",
    "rarity": "common",
@@ -11092,7 +11097,7 @@
   },
   {
    "id": "mangrove-mudskipper",
-   "name": "Mangrove Mudskipper",
+   "name": "Mudskipper",
    "icon": "🐟",
    "status": "live",
    "rarity": "common",
@@ -11147,7 +11152,7 @@
   },
   {
    "id": "mangrove-monitor",
-   "name": "Mangrove Monitor",
+   "name": "Water Monitor",
    "icon": "🦎",
    "status": "live",
    "rarity": "common",
@@ -11258,7 +11263,7 @@
   },
   {
    "id": "mangrove-kingfisher",
-   "name": "Mangrove Kingfisher",
+   "name": "Kingfisher",
    "icon": "🐦",
    "status": "live",
    "rarity": "rare",
@@ -11590,7 +11595,7 @@
   },
   {
    "id": "ravenous-wolverine",
-   "name": "Ravenous Wolverine",
+   "name": "Wolverine",
    "icon": "🦡",
    "status": "live",
    "rarity": "rare",
@@ -11805,7 +11810,7 @@
   },
   {
    "id": "open-ocean-hermit-crab",
-   "name": "Open-Ocean Hermit Crab",
+   "name": "Hermit Crab",
    "icon": "🦀",
    "status": "live",
    "rarity": "common",
@@ -11864,7 +11869,7 @@
   },
   {
    "id": "reef-manta-glider",
-   "name": "Reef Manta Glider",
+   "name": "Reef Manta Ray",
    "icon": "🐡",
    "status": "live",
    "rarity": "common",
@@ -11919,7 +11924,7 @@
   },
   {
    "id": "narwhal-lancer",
-   "name": "Narwhal Lancer",
+   "name": "Narwhal",
    "icon": "🐋",
    "status": "live",
    "rarity": "common",
@@ -11973,7 +11978,7 @@
   },
   {
    "id": "humpback-elder",
-   "name": "Humpback Elder",
+   "name": "Humpback Whale",
    "icon": "🐳",
    "status": "live",
    "rarity": "common",
@@ -11986,7 +11991,7 @@
    "animalGroup": "whale",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 3,
    "firstMap": 15,
    "body": {
@@ -12036,7 +12041,7 @@
   },
   {
    "id": "dune-jackal",
-   "name": "Dune Jackal",
+   "name": "Golden Jackal",
    "icon": "🐕",
    "status": "live",
    "rarity": "common",
@@ -12370,7 +12375,7 @@
   },
   {
    "id": "trash-panda-trickster",
-   "name": "Trash Panda Trickster",
+   "name": "Raccoon",
    "icon": "🦝",
    "status": "live",
    "rarity": "common",
@@ -12476,7 +12481,7 @@
   },
   {
    "id": "honey-badger-fury",
-   "name": "Honey Badger Fury",
+   "name": "Honey Badger",
    "icon": "🦡",
    "status": "live",
    "rarity": "common",
@@ -12684,7 +12689,7 @@
   },
   {
    "id": "cuttlefish-illusionist",
-   "name": "Cuttlefish Illusionist",
+   "name": "Common Cuttlefish",
    "icon": "🦑",
    "status": "live",
    "rarity": "common",
@@ -12954,7 +12959,7 @@
    "name": "Migration Leader",
    "icon": "🦆",
    "status": "live",
-   "rarity": "common",
+   "rarity": "veryrare",
    "biomes": [
     "river"
    ],
@@ -12964,14 +12969,14 @@
    "animalGroup": "duck",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 6,
+    "attack": 3,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -12979,6 +12984,10 @@
     [
      "flying",
      null
+    ],
+    [
+     "inspiring",
+     1
     ]
    ],
    "types": [
@@ -12990,7 +12999,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "usual ground of Duck",
     "family": "species Bird",
@@ -13109,7 +13117,7 @@
    "name": "Shepherd",
    "icon": "🐕‍🦺",
    "status": "live",
-   "rarity": "common",
+   "rarity": "rare",
    "biomes": [
     "village-keep"
    ],
@@ -13120,13 +13128,13 @@
    "subtype": null,
    "faction": "dogs-cats",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 11,
+    "attack": 4,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -13145,7 +13153,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "usual ground of Dog",
     "family": "species Canid",
@@ -13205,7 +13212,7 @@
   },
   {
    "id": "rootworm-colony",
-   "name": "Rootworm Colony",
+   "name": "Rootworm",
    "icon": "🪱",
    "status": "live",
    "rarity": "common",
@@ -13218,7 +13225,7 @@
    "animalGroup": "worm",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "small",
    "stage": 2,
    "firstMap": 9,
    "body": {
@@ -13263,7 +13270,7 @@
    "name": "Pack Rat Looter",
    "icon": "🐀",
    "status": "live",
-   "rarity": "common",
+   "rarity": "uncommon",
    "biomes": [
     "meadow-forest"
    ],
@@ -13274,13 +13281,13 @@
    "subtype": null,
    "faction": "road-folk",
    "size": "swarm",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
-    "health": 8,
+    "attack": 3,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -13299,7 +13306,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Mouse",
     "family": "species Rodent",
@@ -13638,7 +13644,7 @@
   },
   {
    "id": "basalt-boar",
-   "name": "Basalt Boar",
+   "name": "Wild Boar",
    "icon": "🐗",
    "status": "live",
    "rarity": "common",
@@ -13754,7 +13760,7 @@
   },
   {
    "id": "barrow-leech-bat",
-   "name": "Barrow Leech",
+   "name": "Common Vampire Bat",
    "icon": "🦇",
    "status": "live",
    "rarity": "rare",
@@ -14040,7 +14046,7 @@
   },
   {
    "id": "glacier-yak",
-   "name": "Glacier Yak",
+   "name": "Yak",
    "icon": "🐂",
    "status": "live",
    "rarity": "common",
@@ -14162,7 +14168,7 @@
   },
   {
    "id": "voltaic-eel",
-   "name": "Voltaic Eel",
+   "name": "Electric Eel",
    "icon": "🐍",
    "status": "live",
    "rarity": "rare",
@@ -14224,7 +14230,7 @@
   },
   {
    "id": "cinder-hornet",
-   "name": "Cinder Hornet",
+   "name": "European Hornet",
    "icon": "🐝",
    "status": "live",
    "rarity": "common",
@@ -14288,7 +14294,7 @@
    "name": "Elder Tortoise",
    "icon": "🐢",
    "status": "live",
-   "rarity": "common",
+   "rarity": "rare",
    "biomes": [
     "river"
    ],
@@ -14298,14 +14304,14 @@
    "animalGroup": "turtle",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 3,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 5,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -14329,7 +14335,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type River",
     "family": "species Reptile",
@@ -14339,7 +14344,7 @@
     "tier": "elder",
     "of": null,
     "kind": "existing",
-    "audience": "enemy-only"
+    "audience": "player"
    }
   },
   {
@@ -14697,7 +14702,7 @@
   },
   {
    "id": "plague-gnat-cloud",
-   "name": "Plague Gnat Cloud",
+   "name": "Gnat",
    "icon": "🦟",
    "status": "live",
    "rarity": "common",
@@ -14710,7 +14715,7 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 1,
    "body": {
@@ -15046,7 +15051,7 @@
   },
   {
    "id": "otter-paddler",
-   "name": "Otter Paddler",
+   "name": "River Otter",
    "icon": "🦦",
    "status": "live",
    "rarity": "starter",
@@ -15289,7 +15294,7 @@
   },
   {
    "id": "worker-ant",
-   "name": "Worker Ant",
+   "name": "Wood Ant",
    "icon": "🐜",
    "status": "live",
    "rarity": "starter",
@@ -15452,7 +15457,7 @@
   },
   {
    "id": "silver-minnow",
-   "name": "Silver Minnow",
+   "name": "Minnow",
    "icon": "🐟",
    "status": "live",
    "rarity": "starter",
@@ -15497,12 +15502,11 @@
   },
   {
    "id": "pond-trout",
-   "name": "Pond Trout",
+   "name": "Brown Trout",
    "icon": "🐟",
    "status": "live",
    "rarity": "starter",
    "biomes": [
-    "river",
     "meadow-forest"
    ],
    "family": "fish",
@@ -15537,19 +15541,18 @@
    "source": null,
    "base": true,
    "why": {
-    "biome": "name; fights mostly on meadow-forest",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Fish",
     "faction": "default"
    }
   },
   {
    "id": "river-carp",
-   "name": "River Carp",
+   "name": "Common Carp",
    "icon": "🐟",
    "status": "live",
    "rarity": "starter",
    "biomes": [
-    "river",
     "swamp"
    ],
    "family": "fish",
@@ -15583,7 +15586,7 @@
    "source": null,
    "base": true,
    "why": {
-    "biome": "name; fights mostly on swamp",
+    "biome": "fights mostly on swamp",
     "family": "species Fish",
     "faction": "default"
    }
@@ -15864,7 +15867,7 @@
   },
   {
    "id": "chipmunk-forager",
-   "name": "Chipmunk Forager",
+   "name": "Chipmunk",
    "icon": "🐿️",
    "status": "live",
    "rarity": "starter",
@@ -16556,7 +16559,7 @@
   },
   {
    "id": "quarry-mole",
-   "name": "Quarry Mole",
+   "name": "European Mole",
    "icon": "🪨",
    "status": "live",
    "rarity": "common",
@@ -17432,7 +17435,7 @@
   },
   {
    "id": "sparrow-chick",
-   "name": "Sparrow Chick",
+   "name": "House Sparrow",
    "icon": "🐦",
    "status": "live",
    "rarity": "starter",
@@ -18627,7 +18630,7 @@
   },
   {
    "id": "crossed-eyes",
-   "name": "Crossed-Eyes",
+   "name": "Rock Pigeon",
    "icon": "🐦",
    "status": "live",
    "rarity": "starter",
@@ -19796,7 +19799,7 @@
   },
   {
    "id": "stoat-cutthroat",
-   "name": "Stoat Cutthroat",
+   "name": "Stoat",
    "icon": "🗡️",
    "status": "live",
    "rarity": "rare",
@@ -20227,7 +20230,7 @@
   },
   {
    "id": "talon-archer",
-   "name": "Talon Archer",
+   "name": "Red-tailed Hawk",
    "icon": "🦅",
    "status": "live",
    "rarity": "veryrare",
@@ -20239,7 +20242,7 @@
    "animal": "hawk",
    "animalGroup": "hawk",
    "subtype": null,
-   "faction": "wild",
+   "faction": "beasts",
    "size": "small",
    "stage": 1,
    "firstMap": 1,
@@ -20281,7 +20284,7 @@
    "why": {
     "biome": "usual ground of Bird",
     "family": "species Bird",
-    "faction": "default"
+    "faction": "hunter type / name"
    }
   },
   {
@@ -21979,12 +21982,12 @@
   },
   {
    "id": "willow-o-wisp",
-   "name": "Marsh Firefly",
+   "name": "Firefly",
    "icon": "🪲",
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "swamp"
+    "meadow-forest"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -22025,7 +22028,7 @@
    "source": "pack",
    "enemyOnly": true,
    "why": {
-    "biome": "name",
+    "biome": "usual ground of Insect",
     "family": "species Insect",
     "faction": "default"
    }
@@ -22134,7 +22137,7 @@
   },
   {
    "id": "thornwood-palisade",
-   "name": "Thornwood Palisade",
+   "name": "Hedgehog",
    "icon": "🪵",
    "status": "live",
    "rarity": "rare",
@@ -22189,7 +22192,7 @@
   },
   {
    "id": "conch-crawler",
-   "name": "Conch Crawler",
+   "name": "Conch",
    "icon": "🐚",
    "status": "live",
    "rarity": "common",
@@ -22331,10 +22334,6 @@
     [
      "tide",
      3
-    ],
-    [
-     "speed",
-     "kind swift"
     ],
     [
      "overwhelm",
@@ -23044,7 +23043,7 @@
   },
   {
    "id": "puddle-skimmer",
-   "name": "Puddle Skimmer",
+   "name": "Pond Skater",
    "icon": "🦟",
    "status": "live",
    "rarity": "uncommon",
@@ -23926,7 +23925,7 @@
   },
   {
    "id": "siege-rhino",
-   "name": "Siege Rhino",
+   "name": "Armoured Rhino",
    "icon": "🦏",
    "status": "live",
    "rarity": "veryrare",
@@ -23984,7 +23983,7 @@
   },
   {
    "id": "stonedrop-vulture",
-   "name": "Stonedrop Vulture",
+   "name": "Egyptian Vulture",
    "icon": "🪨",
    "status": "live",
    "rarity": "uncommon",
@@ -24043,7 +24042,7 @@
   },
   {
    "id": "newt-doctor",
-   "name": "Newt Doctor",
+   "name": "Eastern Newt",
    "icon": "🦎",
    "status": "live",
    "rarity": "uncommon",
@@ -25269,7 +25268,7 @@
   },
   {
    "id": "millipede-hauler",
-   "name": "Millipede Hauler",
+   "name": "Millipede",
    "icon": "🐛",
    "status": "live",
    "rarity": "uncommon",
@@ -25589,7 +25588,7 @@
   },
   {
    "id": "scree-goat",
-   "name": "Scree Goat",
+   "name": "Mountain Goat",
    "icon": "🐐",
    "status": "live",
    "rarity": "uncommon",
@@ -25792,7 +25791,7 @@
   },
   {
    "id": "cunning-vixen",
-   "name": "Cunning Vixen",
+   "name": "Red Fox",
    "icon": "🦊",
    "status": "live",
    "rarity": "uncommon",
@@ -25951,7 +25950,7 @@
   },
   {
    "id": "frillneck-duelist",
-   "name": "Frillneck Duelist",
+   "name": "Frilled Lizard",
    "icon": "🦎",
    "status": "live",
    "rarity": "rare",
@@ -26060,7 +26059,7 @@
   },
   {
    "id": "dynamite-packrat",
-   "name": "Dynamite Packrat",
+   "name": "Packrat",
    "icon": "🧨",
    "status": "live",
    "rarity": "uncommon",
@@ -26210,12 +26209,11 @@
   },
   {
    "id": "clover-butterfly",
-   "name": "Clover Butterfly",
+   "name": "Clouded Yellow",
    "icon": "🦋",
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest",
     "maze-briar"
    ],
    "family": "insect",
@@ -26257,7 +26255,7 @@
    },
    "source": "pack",
    "why": {
-    "biome": "name; fights mostly on maze-briar",
+    "biome": "fights mostly on maze-briar",
     "family": "species Insect",
     "faction": "default"
    }
@@ -26441,7 +26439,7 @@
   },
   {
    "id": "meerkat-burrower",
-   "name": "Meerkat Burrower",
+   "name": "Meerkat",
    "icon": "🐿️",
    "status": "live",
    "rarity": "common",
@@ -26834,7 +26832,7 @@
   },
   {
    "id": "ember-centipede",
-   "name": "Ember Centipede",
+   "name": "Giant Centipede",
    "icon": "🐛",
    "status": "live",
    "rarity": "common",
@@ -26848,7 +26846,7 @@
    "animalGroup": "centipede",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "large",
    "stage": 4,
    "firstMap": 30,
    "body": {
@@ -26891,7 +26889,7 @@
   },
   {
    "id": "cinder-gecko",
-   "name": "Cinder Gecko",
+   "name": "Tokay Gecko",
    "icon": "🦎",
    "status": "live",
    "rarity": "common",
@@ -27129,7 +27127,7 @@
   },
   {
    "id": "field-crow",
-   "name": "Field Crow",
+   "name": "Hooded Crow",
    "icon": "🐦‍⬛",
    "status": "live",
    "rarity": "common",
@@ -27175,7 +27173,7 @@
    },
    "source": "pack",
    "why": {
-    "biome": "name",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -27565,7 +27563,7 @@
     "wait": 1,
     "attack": 1,
     "health": 4,
-    "dmg": "physical",
+    "dmg": "poison",
     "resist": []
    },
    "skills": [
@@ -28273,7 +28271,7 @@
   },
   {
    "id": "baby-horned-capybara",
-   "name": "Baby Horned Capybara",
+   "name": "Capybara",
    "icon": "🦫",
    "status": "live",
    "rarity": "common",
@@ -28375,7 +28373,7 @@
   },
   {
    "id": "jay-pilferer",
-   "name": "Jay Pilferer",
+   "name": "Eurasian Jay",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -28526,7 +28524,7 @@
   },
   {
    "id": "dhole-runner",
-   "name": "Dhole Runner",
+   "name": "Dhole",
    "icon": "🐕",
    "status": "live",
    "rarity": "common",
@@ -28757,7 +28755,7 @@
   },
   {
    "id": "hoopoe-herald",
-   "name": "Hoopoe Herald",
+   "name": "Hoopoe",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -28815,7 +28813,7 @@
   },
   {
    "id": "sunbittern-strider",
-   "name": "Sunbittern Strider",
+   "name": "Sunbittern",
    "icon": "🐦",
    "status": "live",
    "rarity": "uncommon",
@@ -28868,7 +28866,7 @@
   },
   {
    "id": "kinkajou-lurker",
-   "name": "Kinkajou Lurker",
+   "name": "Kinkajou",
    "icon": "🐒",
    "status": "live",
    "rarity": "uncommon",
@@ -29129,7 +29127,7 @@
   },
   {
    "id": "marula-elephant",
-   "name": "Marula Elephant",
+   "name": "African Elephant",
    "icon": "🐘",
    "status": "live",
    "rarity": "uncommon",
@@ -29243,7 +29241,7 @@
   },
   {
    "id": "pika-hoarder",
-   "name": "Pika Hoarder",
+   "name": "Pika",
    "icon": "🐹",
    "status": "live",
    "rarity": "common",
@@ -29345,7 +29343,7 @@
   },
   {
    "id": "swordfish-spearman",
-   "name": "Swordfish Spearman",
+   "name": "Swordfish",
    "icon": "🐟",
    "status": "live",
    "rarity": "rare",
@@ -29449,7 +29447,7 @@
   },
   {
    "id": "pronghorn-racer",
-   "name": "Pronghorn Racer",
+   "name": "Pronghorn",
    "icon": "🦌",
    "status": "live",
    "rarity": "common",
@@ -29505,7 +29503,7 @@
   },
   {
    "id": "roadrunner-courier",
-   "name": "Roadrunner Courier",
+   "name": "Greater Roadrunner",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -29861,7 +29859,7 @@
   },
   {
    "id": "seed-cache-squirrel",
-   "name": "Seed-cache Squirrel",
+   "name": "Grey Squirrel",
    "icon": "🐿️",
    "status": "live",
    "rarity": "common",
@@ -29968,7 +29966,7 @@
   },
   {
    "id": "lotus-frog",
-   "name": "Lotus Frog",
+   "name": "Green Frog",
    "icon": "🐸",
    "status": "live",
    "rarity": "uncommon",
@@ -30965,7 +30963,7 @@
   },
   {
    "id": "echidna-quillshot",
-   "name": "Echidna Quillshot",
+   "name": "Short-beaked Echidna",
    "icon": "🦔",
    "status": "live",
    "rarity": "superrare",
@@ -31174,7 +31172,7 @@
   },
   {
    "id": "ice-petrel",
-   "name": "Ice Petrel",
+   "name": "Snow Petrel",
    "icon": "🐦",
    "status": "live",
    "rarity": "uncommon",
@@ -31283,7 +31281,7 @@
   },
   {
    "id": "dust-devil-kestrel",
-   "name": "Dust-devil Kestrel",
+   "name": "Common Kestrel",
    "icon": "🦅",
    "status": "live",
    "rarity": "veryrare",
@@ -31344,7 +31342,7 @@
   },
   {
    "id": "ibex-rockcaller",
-   "name": "Ibex Rockcaller",
+   "name": "Alpine Ibex",
    "icon": "🐐",
    "status": "live",
    "rarity": "veryrare",
@@ -31522,7 +31520,7 @@
   },
   {
    "id": "corpse-flower-beetle",
-   "name": "Corpse-flower Beetle",
+   "name": "Burying Beetle",
    "icon": "🪲",
    "status": "live",
    "rarity": "rare",
@@ -31535,13 +31533,13 @@
    "animalGroup": "beetle",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 8,
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
+    "attack": 2,
     "health": 11,
     "dmg": "physical",
     "resist": []
@@ -31676,7 +31674,7 @@
   },
   {
    "id": "armadillo-guard",
-   "name": "Armadillo Guard",
+   "name": "Nine-banded Armadillo",
    "icon": "🦔",
    "status": "live",
    "rarity": "common",
@@ -31777,7 +31775,7 @@
   },
   {
    "id": "piranha-shoal",
-   "name": "Piranha Shoal",
+   "name": "Red-bellied Piranha",
    "icon": "🐟",
    "status": "live",
    "rarity": "uncommon",
@@ -32089,7 +32087,7 @@
   },
   {
    "id": "bison-bulldozer",
-   "name": "Bison Bulldozer",
+   "name": "American Bison",
    "icon": "🦬",
    "status": "live",
    "rarity": "uncommon",
@@ -32150,7 +32148,7 @@
    "name": "Weaver Bird",
    "icon": "🐦",
    "status": "live",
-   "rarity": "common",
+   "rarity": "uncommon",
    "biomes": [
     "savanna"
    ],
@@ -32160,14 +32158,14 @@
    "animalGroup": "songbird",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
-    "health": 8,
+    "attack": 3,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -32187,7 +32185,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Savanna",
     "family": "species Bird",
@@ -32196,7 +32193,7 @@
   },
   {
    "id": "anaconda-coil",
-   "name": "Anaconda Coil",
+   "name": "Green Anaconda",
    "icon": "🐍",
    "status": "live",
    "rarity": "rare",
@@ -32711,7 +32708,7 @@
   },
   {
    "id": "antlion-pit",
-   "name": "Antlion Pit",
+   "name": "Antlion",
    "icon": "🐜",
    "status": "live",
    "rarity": "uncommon",
@@ -33010,7 +33007,7 @@
   },
   {
    "id": "snow-leopard",
-   "name": "Snow Leopard",
+   "name": "Highland Snow Leopard",
    "icon": "🐆",
    "status": "live",
    "rarity": "veryrare",
@@ -33234,7 +33231,7 @@
   },
   {
    "id": "marula-monkey",
-   "name": "Marula Monkey",
+   "name": "Vervet Monkey",
    "icon": "🐒",
    "status": "live",
    "rarity": "common",
@@ -33290,10 +33287,10 @@
   },
   {
    "id": "lyrebird-mimic",
-   "name": "Lyrebird Mimic",
+   "name": "Superb Lyrebird",
    "icon": "🐦",
    "status": "live",
-   "rarity": "uncommon",
+   "rarity": "superrare",
    "biomes": [
     "meadow-forest"
    ],
@@ -33304,13 +33301,13 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 10,
+    "attack": 4,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -33330,7 +33327,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Forest",
     "family": "species Bird",
@@ -33507,7 +33503,7 @@
   },
   {
    "id": "ashwing-ptarmigan",
-   "name": "Ashwing Ptarmigan",
+   "name": "Rock Ptarmigan",
    "icon": "🐦",
    "status": "live",
    "rarity": "rare",
@@ -33567,7 +33563,7 @@
   },
   {
    "id": "caldera-snow-leopard",
-   "name": "Caldera Snow Leopard",
+   "name": "Snow Leopard",
    "icon": "🐆",
    "status": "live",
    "rarity": "veryrare",
@@ -33744,7 +33740,7 @@
   },
   {
    "id": "howdah-archers",
-   "name": "Howdah Archers",
+   "name": "Howdah Langurs",
    "icon": "🐒",
    "status": "live",
    "rarity": "rare",
@@ -33801,7 +33797,7 @@
   },
   {
    "id": "testudo-tortoise",
-   "name": "Testudo Tortoise",
+   "name": "Hermann's Tortoise",
    "icon": "🐢",
    "status": "live",
    "rarity": "rare",
@@ -34117,7 +34113,7 @@
   },
   {
    "id": "tax-collector-teal",
-   "name": "Tax-Collector Teal",
+   "name": "Coin Teal",
    "icon": "🦆",
    "status": "live",
    "rarity": "uncommon",
@@ -34171,7 +34167,7 @@
   },
   {
    "id": "battlement-heron",
-   "name": "Battlement Heron",
+   "name": "Grey Heron",
    "icon": "🐦",
    "status": "live",
    "rarity": "rare",
@@ -34224,7 +34220,7 @@
   },
   {
    "id": "gilded-swan-knight",
-   "name": "Gilded Swan Knight",
+   "name": "Gilded Swan",
    "icon": "🦢",
    "status": "live",
    "rarity": "superrare",
@@ -34326,7 +34322,7 @@
   },
   {
    "id": "gallery-orb-weaver",
-   "name": "Gallery Orb-Weaver",
+   "name": "Orb-weaver Spider",
    "icon": "🕸️",
    "status": "live",
    "rarity": "uncommon",
@@ -34385,7 +34381,7 @@
   },
   {
    "id": "cottonmouth-matriarch",
-   "name": "Cottonmouth Matriarch",
+   "name": "Cottonmouth",
    "icon": "🐍",
    "status": "live",
    "rarity": "rare",
@@ -34493,7 +34489,7 @@
   },
   {
    "id": "eagle-owl-quartermaster",
-   "name": "Eagle-Owl Quartermaster",
+   "name": "Eagle-Owl",
    "icon": "🦉",
    "status": "live",
    "rarity": "rare",
@@ -34553,7 +34549,7 @@
   },
   {
    "id": "ossuary-lammergeier",
-   "name": "Ossuary Lammergeier",
+   "name": "Lammergeier",
    "icon": "🦅",
    "status": "live",
    "rarity": "superrare",
@@ -34612,7 +34608,7 @@
   },
   {
    "id": "walrus-icebreaker",
-   "name": "Walrus Icebreaker",
+   "name": "Walrus",
    "icon": "🦭",
    "status": "live",
    "rarity": "veryrare",
@@ -34908,7 +34904,7 @@
   },
   {
    "id": "grotto-lobster",
-   "name": "Grotto Lobster",
+   "name": "European Lobster",
    "icon": "🦞",
    "status": "live",
    "rarity": "rare",
@@ -34961,7 +34957,7 @@
   },
   {
    "id": "amber-cicada",
-   "name": "Amber Cicada",
+   "name": "Cicada",
    "icon": "🦗",
    "status": "live",
    "rarity": "uncommon",
@@ -35063,7 +35059,7 @@
   },
   {
    "id": "pale-oryx",
-   "name": "Pale Oryx",
+   "name": "Arabian Oryx",
    "icon": "🦌",
    "status": "live",
    "rarity": "uncommon",
@@ -35234,7 +35230,7 @@
   },
   {
    "id": "river-mink",
-   "name": "River Mink",
+   "name": "American Mink",
    "icon": "🦦",
    "status": "live",
    "rarity": "uncommon",
@@ -35481,11 +35477,15 @@
    },
    "skills": [
     [
-     "pounce",
-     1
+     "thanatosis",
+     null
     ],
     [
-     "thanatosis",
+     "slow",
+     null
+    ],
+    [
+     "tide",
      null
     ]
    ],
@@ -35511,7 +35511,7 @@
   },
   {
    "id": "ladybird-guard",
-   "name": "Ladybird Guard",
+   "name": "Ladybird",
    "icon": "🐞",
    "status": "live",
    "rarity": "common",
@@ -35563,7 +35563,7 @@
   },
   {
    "id": "hedgerow-shrew",
-   "name": "Hedgerow Shrew",
+   "name": "Common Shrew",
    "icon": "🐁",
    "status": "live",
    "rarity": "common",
@@ -35749,10 +35749,6 @@
     [
      "diurnal",
      2
-    ],
-    [
-     "inspiring",
-     1
     ]
    ],
    "types": [
@@ -35763,7 +35759,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 1
+     "mq": 1,
+     "mb": 1
     }
    },
    "source": "pack",
@@ -35859,8 +35856,8 @@
      null
     ],
     [
-     "poisonBarbs",
-     2
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -35885,7 +35882,7 @@
   },
   {
    "id": "rock-pool-starfish",
-   "name": "Rock Pool Starfish",
+   "name": "Common Starfish",
    "icon": "⭐",
    "status": "live",
    "rarity": "common",
@@ -35986,7 +35983,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 10
+     "mb": 9
     }
    },
    "source": "pack",
@@ -35998,7 +35995,7 @@
   },
   {
    "id": "sanderling",
-   "name": "Sanderling",
+   "name": "Wavechaser Sanderling",
    "icon": "🐦",
    "status": "pool",
    "rarity": "common",
@@ -36053,7 +36050,7 @@
   },
   {
    "id": "grey-seal-bull",
-   "name": "Grey Seal Bull",
+   "name": "Grey Seal",
    "icon": "🦭",
    "status": "live",
    "rarity": "uncommon",
@@ -36110,7 +36107,7 @@
   },
   {
    "id": "limpet-clinger",
-   "name": "Limpet Clinger",
+   "name": "Limpet",
    "icon": "🐚",
    "status": "live",
    "rarity": "common",
@@ -36130,7 +36127,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 0,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -36141,7 +36138,7 @@
     ],
     [
      "armor",
-     1
+     2
     ]
    ],
    "types": [
@@ -36165,7 +36162,7 @@
   },
   {
    "id": "puffin-diver",
-   "name": "Puffin Diver",
+   "name": "Atlantic Puffin",
    "icon": "🦜",
    "status": "live",
    "rarity": "common",
@@ -36277,7 +36274,7 @@
   },
   {
    "id": "kittiwake-flock",
-   "name": "Kittiwake Flock",
+   "name": "Kittiwake",
    "icon": "🕊️",
    "status": "live",
    "rarity": "common",
@@ -36290,7 +36287,7 @@
    "animalGroup": "gull",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 5,
    "body": {
@@ -36338,7 +36335,7 @@
   },
   {
    "id": "peregrine-stooper",
-   "name": "Peregrine Stooper",
+   "name": "Peregrine Falcon",
    "icon": "🦅",
    "status": "live",
    "rarity": "uncommon",
@@ -36546,10 +36543,6 @@
      null
     ],
     [
-     "delivery",
-     2
-    ],
-    [
      "guardian",
      null
     ]
@@ -36729,7 +36722,7 @@
   },
   {
    "id": "old-sturgeon",
-   "name": "Old Sturgeon",
+   "name": "Sturgeon",
    "icon": "🐟",
    "status": "live",
    "rarity": "uncommon",
@@ -36955,7 +36948,7 @@
   },
   {
    "id": "mosquito-cloud",
-   "name": "Mosquito Cloud",
+   "name": "Mosquito",
    "icon": "🦟",
    "status": "live",
    "rarity": "common",
@@ -36968,7 +36961,7 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 7,
    "body": {
@@ -37010,7 +37003,7 @@
   },
   {
    "id": "fire-ant-raft",
-   "name": "Fire Ant Raft",
+   "name": "Fire Ant",
    "icon": "🐜",
    "status": "live",
    "rarity": "uncommon",
@@ -37024,7 +37017,7 @@
    "animalGroup": "ant",
    "subtype": null,
    "faction": "hives",
-   "size": "swarm",
+   "size": "small",
    "stage": 2,
    "firstMap": 6,
    "body": {
@@ -37072,7 +37065,7 @@
   },
   {
    "id": "anhinga-spearbird",
-   "name": "Anhinga Spearbird",
+   "name": "Anhinga",
    "icon": "🐦‍⬛",
    "status": "live",
    "rarity": "uncommon",
@@ -37187,7 +37180,7 @@
   },
   {
    "id": "booming-bittern",
-   "name": "Booming Bittern",
+   "name": "Eurasian Bittern",
    "icon": "🦤",
    "status": "live",
    "rarity": "uncommon",
@@ -37275,6 +37268,10 @@
     [
      "pounce",
      1
+    ],
+    [
+     "bleed",
+     2
     ]
    ],
    "types": [
@@ -37586,7 +37583,7 @@
   },
   {
    "id": "wolf-spider-mother",
-   "name": "Wolf Spider Mother",
+   "name": "Wolf Spider",
    "icon": "🕷️",
    "status": "live",
    "rarity": "rare",
@@ -37613,12 +37610,12 @@
    },
    "skills": [
     [
-     "swarm",
-     "Arachnid"
+     "brood",
+     2
     ],
     [
-     "broodkeeper",
-     1
+     "swarm",
+     "Arachnid"
     ]
    ],
    "types": [
@@ -37644,7 +37641,7 @@
   },
   {
    "id": "truffle-piglet",
-   "name": "Truffle Piglet",
+   "name": "Pig",
    "icon": "🐗",
    "status": "live",
    "rarity": "uncommon",
@@ -37696,7 +37693,7 @@
   },
   {
    "id": "fungus-gnat-cloud",
-   "name": "Fungus Gnat Cloud",
+   "name": "Fungus Gnat",
    "icon": "🦟",
    "status": "live",
    "rarity": "common",
@@ -37710,7 +37707,7 @@
    "animalGroup": "gnat",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 8,
    "body": {
@@ -37718,7 +37715,7 @@
     "wait": 0,
     "attack": 1,
     "health": 4,
-    "dmg": "physical",
+    "dmg": "poison",
     "resist": []
    },
    "skills": [
@@ -37757,7 +37754,7 @@
   },
   {
    "id": "springtail-hopper",
-   "name": "Springtail Hopper",
+   "name": "Springtail",
    "icon": "🦗",
    "status": "live",
    "rarity": "common",
@@ -37832,8 +37829,8 @@
    },
    "skills": [
     [
-     "regen",
-     1
+     "nursing",
+     2
     ]
    ],
    "types": [
@@ -37911,7 +37908,7 @@
   },
   {
    "id": "ghost-crayfish",
-   "name": "Ghost Crayfish",
+   "name": "Cave Crayfish",
    "icon": "🦞",
    "status": "live",
    "rarity": "uncommon",
@@ -38024,7 +38021,7 @@
   },
   {
    "id": "cave-pseudoscorpion",
-   "name": "Cave Pseudoscorpion",
+   "name": "Pseudoscorpion",
    "icon": "🦂",
    "status": "live",
    "rarity": "common",
@@ -38134,7 +38131,7 @@
   },
   {
    "id": "giant-cave-huntsman",
-   "name": "Giant Cave Huntsman",
+   "name": "Huntsman Spider",
    "icon": "🕷️",
    "status": "live",
    "rarity": "rare",
@@ -38147,7 +38144,7 @@
    "animalGroup": "spider",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 25,
    "body": {
@@ -38535,7 +38532,7 @@
   },
   {
    "id": "mangrove-manatee",
-   "name": "Mangrove Manatee",
+   "name": "Manatee",
    "icon": "🦭",
    "status": "live",
    "rarity": "rare",
@@ -39004,7 +39001,7 @@
   },
   {
    "id": "chamois-leaper",
-   "name": "Chamois Leaper",
+   "name": "Chamois",
    "icon": "🐐",
    "status": "live",
    "rarity": "uncommon",
@@ -39395,7 +39392,7 @@
   },
   {
    "id": "hedge-weasel",
-   "name": "Hedge Weasel",
+   "name": "Least Weasel",
    "icon": "🦡",
    "status": "live",
    "rarity": "uncommon",
@@ -39501,7 +39498,7 @@
   },
   {
    "id": "muntjac-barker",
-   "name": "Muntjac Barker",
+   "name": "Muntjac",
    "icon": "🦌",
    "status": "live",
    "rarity": "uncommon",
@@ -39558,7 +39555,7 @@
   },
   {
    "id": "anvil-thrush",
-   "name": "Anvil Thrush",
+   "name": "Song Thrush",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -39732,7 +39729,7 @@
   },
   {
    "id": "harp-seal-pup",
-   "name": "Harp Seal Pup",
+   "name": "Harp Seal",
    "icon": "🦭",
    "status": "live",
    "rarity": "common",
@@ -39902,7 +39899,7 @@
   },
   {
    "id": "lemming-swarm",
-   "name": "Lemming Swarm",
+   "name": "Lemming",
    "icon": "🐁",
    "status": "live",
    "rarity": "common",
@@ -39916,7 +39913,7 @@
    "animalGroup": "vole",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "small",
    "stage": 4,
    "firstMap": 23,
    "body": {
@@ -39957,7 +39954,7 @@
   },
   {
    "id": "krill-swarm",
-   "name": "Krill Swarm",
+   "name": "Krill",
    "icon": "🦐",
    "status": "live",
    "rarity": "common",
@@ -39972,7 +39969,7 @@
    "animalGroup": "shrimp",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "small",
    "stage": 3,
    "firstMap": 14,
    "body": {
@@ -41015,7 +41012,7 @@
   },
   {
    "id": "ironclaw-fiddler",
-   "name": "Ironclaw Fiddler",
+   "name": "Fiddler Crab",
    "icon": "🦀",
    "status": "live",
    "rarity": "rare",
@@ -41284,7 +41281,7 @@
   },
   {
    "id": "barkplate-beetle",
-   "name": "Barkplate Beetle",
+   "name": "Bark Beetle",
    "icon": "🪲",
    "status": "live",
    "rarity": "uncommon",
@@ -41873,7 +41870,7 @@
   },
   {
    "id": "gannet-nestweaver",
-   "name": "Gannet Nestweaver",
+   "name": "Northern Gannet",
    "icon": "🪶",
    "status": "live",
    "rarity": "common",
@@ -41928,7 +41925,7 @@
   },
   {
    "id": "nutria-reedcutter",
-   "name": "Nutria Reedcutter",
+   "name": "Nutria",
    "icon": "🦫",
    "status": "live",
    "rarity": "common",
@@ -41957,10 +41954,6 @@
     [
      "delivery",
      1
-    ],
-    [
-     "plunder",
-     "v 1, res lumber"
     ]
    ],
    "types": [
@@ -41985,7 +41978,7 @@
   },
   {
    "id": "redwood-woodpecker",
-   "name": "Redwood Woodpecker",
+   "name": "Pileated Woodpecker",
    "icon": "🐦",
    "status": "live",
    "rarity": "uncommon",
@@ -42085,7 +42078,7 @@
   },
   {
    "id": "cone-cutter-squirrel",
-   "name": "Cone-cutter Squirrel",
+   "name": "Red Squirrel",
    "icon": "🐿️",
    "status": "live",
    "rarity": "common",
@@ -42497,7 +42490,7 @@
   },
   {
    "id": "hollow-belly-rat",
-   "name": "Hollow-belly Rat",
+   "name": "Brown Rat",
    "icon": "🐀",
    "status": "live",
    "rarity": "uncommon",
@@ -43075,7 +43068,7 @@
   },
   {
    "id": "beachcomber-sanderling",
-   "name": "Beachcomber Sanderling",
+   "name": "Sanderling",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -43102,11 +43095,11 @@
    },
    "skills": [
     [
-     "speed",
-     "kind swift"
+     "foraging",
+     1
     ],
     [
-     "foraging",
+     "delivery",
      1
     ]
    ],
@@ -43295,7 +43288,7 @@
   },
   {
    "id": "marsh-mallow-hare",
-   "name": "Marsh-mallow Hare",
+   "name": "Brown Hare",
    "icon": "🐇",
    "status": "live",
    "rarity": "common",
@@ -43541,7 +43534,7 @@
   },
   {
    "id": "gale-swift",
-   "name": "Gale Swift",
+   "name": "Common Swift",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -43657,7 +43650,7 @@
   },
   {
    "id": "muskrat-reedgatherer",
-   "name": "Muskrat Reedgatherer",
+   "name": "Muskrat",
    "icon": "🦫",
    "status": "live",
    "rarity": "common",
@@ -45643,7 +45636,7 @@
   },
   {
    "id": "pinecone-crossbill",
-   "name": "Pinecone Crossbill",
+   "name": "Red Crossbill",
    "icon": "🐦",
    "status": "live",
    "rarity": "common",
@@ -46463,8 +46456,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 98,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -46493,7 +46486,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "usual ground of Bird",
     "family": "species Bird",
@@ -46502,7 +46494,7 @@
   },
   {
    "id": "tsetse-drainer",
-   "name": "Tsetse Drainer",
+   "name": "Tsetse Fly",
    "icon": "🪰",
    "status": "live",
    "rarity": "rare",
@@ -46650,7 +46642,7 @@
   },
   {
    "id": "bar-headed-goose-leader",
-   "name": "Bar-headed Goose Leader",
+   "name": "Bar-headed Goose",
    "icon": "🪿",
    "status": "live",
    "rarity": "uncommon",
@@ -46752,7 +46744,7 @@
   },
   {
    "id": "opossum-faker",
-   "name": "Opossum Faker",
+   "name": "Virginia Opossum",
    "icon": "🐀",
    "status": "live",
    "rarity": "uncommon",
@@ -46860,7 +46852,7 @@
   },
   {
    "id": "pearl-mussel-anchorer",
-   "name": "Pearl Mussel Anchorer",
+   "name": "Pearl Mussel",
    "icon": "🦪",
    "status": "live",
    "rarity": "uncommon",
@@ -47063,7 +47055,7 @@
   },
   {
    "id": "spitfire-sawfly-grubs",
-   "name": "Spitfire Sawfly Grubs",
+   "name": "Spitfire Grub",
    "icon": "🐛",
    "status": "live",
    "rarity": "uncommon",
@@ -47118,7 +47110,7 @@
   },
   {
    "id": "rinkhals-spitter",
-   "name": "Rinkhals Spitter",
+   "name": "Rinkhals",
    "icon": "🐍",
    "status": "live",
    "rarity": "rare",
@@ -47375,7 +47367,7 @@
   },
   {
    "id": "leafy-sea-dragon",
-   "name": "Kelpmask Sea Dragon",
+   "name": "Leafy Sea Dragon",
    "icon": "🐠",
    "status": "live",
    "rarity": "uncommon",
@@ -47738,7 +47730,7 @@
   },
   {
    "id": "tapir",
-   "name": "Saddle Tapir",
+   "name": "Lowland Tapir",
    "icon": "🐗",
    "status": "live",
    "rarity": "uncommon",
@@ -47793,7 +47785,7 @@
   },
   {
    "id": "glass-frog",
-   "name": "Glassbelly Frog",
+   "name": "Glass Frog",
    "icon": "🐸",
    "status": "live",
    "rarity": "common",
@@ -47847,7 +47839,7 @@
   },
   {
    "id": "red-panda",
-   "name": "Ringtail Red Panda",
+   "name": "Red Panda",
    "icon": "🦊",
    "status": "live",
    "rarity": "uncommon",
@@ -51977,8 +51969,8 @@
   },
   {
    "id": "dire-gallery-orb-weaver",
-   "name": "Glimmer Gallery Orb-Weaver",
-   "internalName": "Dire Gallery Orb-Weaver",
+   "name": "Glimmer Orb-weaver Spider",
+   "internalName": "Dire Orb-weaver Spider",
    "nameProposal": true,
    "icon": "🕸️",
    "status": "proposed",
@@ -52060,9 +52052,9 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Gallery Orb-Weaver's ground, later on The Glimmer Depths (Map 33)",
-    "family": "from Gallery Orb-Weaver",
-    "faction": "from Gallery Orb-Weaver"
+    "biome": "Orb-weaver Spider's ground, later on The Glimmer Depths (Map 33)",
+    "family": "from Orb-weaver Spider",
+    "faction": "from Orb-weaver Spider"
    }
   },
   {
@@ -52177,7 +52169,7 @@
     "wait": 1,
     "attack": 2,
     "health": 12,
-    "dmg": "physical",
+    "dmg": "poison",
     "resist": []
    },
    "skills": [],
@@ -52244,8 +52236,8 @@
   },
   {
    "id": "dire-corpse-flower-beetle",
-   "name": "Glimmer Corpse-flower Beetle",
-   "internalName": "Dire Corpse-flower Beetle",
+   "name": "Glimmer Burying Beetle",
+   "internalName": "Dire Burying Beetle",
    "nameProposal": true,
    "icon": "🪲",
    "status": "proposed",
@@ -52259,14 +52251,14 @@
    "animalGroup": "beetle",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 33,
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 4,
-    "health": 14,
+    "attack": 3,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
@@ -52293,13 +52285,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.27
+     "attack": 1.5,
+     "health": 1.55
     },
     "N": 32.94,
     "N2": 189.28,
     "x1": 26,
-    "x2": 56,
+    "x2": 51,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -52309,8 +52301,8 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 6,
-     "health": 14
+     "attack": 3,
+     "health": 17
     },
     "baseSkills": [
      [
@@ -52327,9 +52319,9 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Corpse-flower Beetle's ground, later on The Glimmer Depths (Map 33)",
-    "family": "from Corpse-flower Beetle",
-    "faction": "from Corpse-flower Beetle"
+    "biome": "Burying Beetle's ground, later on The Glimmer Depths (Map 33)",
+    "family": "from Burying Beetle",
+    "faction": "from Burying Beetle"
    }
   },
   {
@@ -52421,8 +52413,8 @@
   },
   {
    "id": "dire-barrow-leech-bat",
-   "name": "Glimmer Barrow Leech",
-   "internalName": "Dire Barrow Leech",
+   "name": "Glimmer Common Vampire Bat",
+   "internalName": "Dire Common Vampire Bat",
    "nameProposal": true,
    "icon": "🦇",
    "status": "proposed",
@@ -52505,9 +52497,9 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Barrow Leech's ground, later on The Glimmer Depths (Map 33)",
-    "family": "from Barrow Leech",
-    "faction": "from Barrow Leech"
+    "biome": "Common Vampire Bat's ground, later on The Glimmer Depths (Map 33)",
+    "family": "from Common Vampire Bat",
+    "faction": "from Common Vampire Bat"
    }
   },
   {
@@ -52602,7 +52594,7 @@
   {
    "id": "dire-octopus-tactician",
    "name": "Glimmer Octopus Admiral",
-   "internalName": "Dire Octopus Tactician",
+   "internalName": "Dire Common Octopus",
    "nameProposal": true,
    "icon": "🐙",
    "status": "proposed",
@@ -52684,15 +52676,15 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Octopus Tactician's ground, later on The Glimmer Depths (Map 33)",
-    "family": "from Octopus Tactician",
-    "faction": "from Octopus Tactician"
+    "biome": "Common Octopus's ground, later on The Glimmer Depths (Map 33)",
+    "family": "from Common Octopus",
+    "faction": "from Common Octopus"
    }
   },
   {
    "id": "dire-gannet-nestweaver",
-   "name": "Eyrie Gannet Nestweaver",
-   "internalName": "Dire Gannet Nestweaver",
+   "name": "Eyrie Northern Gannet",
+   "internalName": "Dire Northern Gannet",
    "nameProposal": true,
    "icon": "🪶",
    "status": "proposed",
@@ -52774,15 +52766,15 @@
     "mapNo": 25
    },
    "why": {
-    "biome": "Gannet Nestweaver's ground, later on Eyrie Heights (Map 25)",
-    "family": "from Gannet Nestweaver",
-    "faction": "from Gannet Nestweaver"
+    "biome": "Northern Gannet's ground, later on Eyrie Heights (Map 25)",
+    "family": "from Northern Gannet",
+    "faction": "from Northern Gannet"
    }
   },
   {
    "id": "elder-peregrine-stooper",
-   "name": "Eyrie Peregrine Stooper",
-   "internalName": "Elder Peregrine Stooper",
+   "name": "Eyrie Peregrine Falcon",
+   "internalName": "Elder Peregrine Falcon",
    "nameProposal": true,
    "icon": "🦅",
    "status": "proposed",
@@ -52870,9 +52862,9 @@
     "mapNo": 25
    },
    "why": {
-    "biome": "Peregrine Stooper's ground, later on Eyrie Heights (Map 25)",
-    "family": "from Peregrine Stooper",
-    "faction": "from Peregrine Stooper"
+    "biome": "Peregrine Falcon's ground, later on Eyrie Heights (Map 25)",
+    "family": "from Peregrine Falcon",
+    "faction": "from Peregrine Falcon"
    }
   },
   {
@@ -52969,8 +52961,8 @@
   },
   {
    "id": "elder-puffin-diver",
-   "name": "Mangrove Puffin Diver",
-   "internalName": "Elder Puffin Diver",
+   "name": "Mangrove Atlantic Puffin",
+   "internalName": "Elder Atlantic Puffin",
    "nameProposal": true,
    "icon": "🦜",
    "status": "proposed",
@@ -53053,9 +53045,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Puffin Diver's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Puffin Diver",
-    "faction": "from Puffin Diver"
+    "biome": "Atlantic Puffin's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Atlantic Puffin",
+    "faction": "from Atlantic Puffin"
    }
   },
   {
@@ -53336,7 +53328,7 @@
   {
    "id": "dire-grey-seal-bull",
    "name": "Breakwater Seal Bull",
-   "internalName": "Dire Grey Seal Bull",
+   "internalName": "Dire Grey Seal",
    "nameProposal": true,
    "icon": "🦭",
    "status": "proposed",
@@ -53424,15 +53416,15 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Grey Seal Bull's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Grey Seal Bull",
-    "faction": "from Grey Seal Bull"
+    "biome": "Grey Seal's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Grey Seal",
+    "faction": "from Grey Seal"
    }
   },
   {
    "id": "dire-limpet-clinger",
-   "name": "Mangrove Limpet Clinger",
-   "internalName": "Dire Limpet Clinger",
+   "name": "Mangrove Limpet",
+   "internalName": "Dire Limpet",
    "nameProposal": true,
    "icon": "🐚",
    "status": "proposed",
@@ -53481,7 +53473,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": null,
-     "health": 1.4
+     "health": 1.75
     },
     "N": 18.1,
     "N2": 57.15,
@@ -53506,7 +53498,7 @@
      ],
      [
       "armor",
-      1
+      2
      ]
     ],
     "map": "mk",
@@ -53514,15 +53506,15 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Limpet Clinger's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Limpet Clinger",
-    "faction": "from Limpet Clinger"
+    "biome": "Limpet's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Limpet",
+    "faction": "from Limpet"
    }
   },
   {
    "id": "elder-conch-crawler",
-   "name": "Mangrove Conch Crawler",
-   "internalName": "Elder Conch Crawler",
+   "name": "Mangrove Conch",
+   "internalName": "Elder Conch",
    "nameProposal": true,
    "icon": "🐚",
    "status": "proposed",
@@ -53608,9 +53600,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Conch Crawler's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Conch Crawler",
-    "faction": "from Conch Crawler"
+    "biome": "Conch's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Conch",
+    "faction": "from Conch"
    }
   },
   {
@@ -53692,8 +53684,8 @@
       null
      ],
      [
-      "poisonBarbs",
-      2
+      "thorns",
+      1
      ]
     ],
     "map": "mk",
@@ -53708,8 +53700,8 @@
   },
   {
    "id": "elder-rock-pool-starfish",
-   "name": "Mangrove Rock Pool Starfish",
-   "internalName": "Elder Rock Pool Starfish",
+   "name": "Mangrove Common Starfish",
+   "internalName": "Elder Common Starfish",
    "nameProposal": true,
    "icon": "⭐",
    "status": "proposed",
@@ -53795,15 +53787,15 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Rock Pool Starfish's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Rock Pool Starfish",
-    "faction": "from Rock Pool Starfish"
+    "biome": "Common Starfish's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Common Starfish",
+    "faction": "from Common Starfish"
    }
   },
   {
    "id": "dire-caustic-scorpion",
    "name": "Bone-Dune Scorpion",
-   "internalName": "Dire Caustic Scorpion",
+   "internalName": "Dire Scorpion",
    "nameProposal": true,
    "icon": "🦂",
    "status": "proposed",
@@ -53886,9 +53878,9 @@
     "mapNo": 20
    },
    "why": {
-    "biome": "Caustic Scorpion's ground, later on The Pale Desert (Map 20)",
-    "family": "from Caustic Scorpion",
-    "faction": "from Caustic Scorpion"
+    "biome": "Scorpion's ground, later on The Pale Desert (Map 20)",
+    "family": "from Scorpion",
+    "faction": "from Scorpion"
    }
   },
   {
@@ -53980,8 +53972,8 @@
   },
   {
    "id": "dire-meerkat-burrower",
-   "name": "Pale Meerkat Burrower",
-   "internalName": "Dire Meerkat Burrower",
+   "name": "Pale Meerkat",
+   "internalName": "Dire Meerkat",
    "nameProposal": true,
    "icon": "🐿️",
    "status": "proposed",
@@ -54061,9 +54053,9 @@
     "mapNo": 20
    },
    "why": {
-    "biome": "Meerkat Burrower's ground, later on The Pale Desert (Map 20)",
-    "family": "from Meerkat Burrower",
-    "faction": "from Meerkat Burrower"
+    "biome": "Meerkat's ground, later on The Pale Desert (Map 20)",
+    "family": "from Meerkat",
+    "faction": "from Meerkat"
    }
   },
   {
@@ -54341,8 +54333,8 @@
   },
   {
    "id": "dire-wolf-spider-mother",
-   "name": "Caves Wolf Spider Mother",
-   "internalName": "Dire Wolf Spider Mother",
+   "name": "Caves Wolf Spider",
+   "internalName": "Dire Wolf Spider",
    "nameProposal": true,
    "icon": "🕷️",
    "status": "proposed",
@@ -54413,12 +54405,12 @@
     },
     "baseSkills": [
      [
-      "swarm",
-      "Arachnid"
+      "brood",
+      2
      ],
      [
-      "broodkeeper",
-      1
+      "swarm",
+      "Arachnid"
      ]
     ],
     "map": "m4",
@@ -54426,9 +54418,9 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Wolf Spider Mother's ground, later on Caves & Alcoves (Map 33)",
-    "family": "from Wolf Spider Mother",
-    "faction": "from Wolf Spider Mother"
+    "biome": "Wolf Spider's ground, later on Caves & Alcoves (Map 33)",
+    "family": "from Wolf Spider",
+    "faction": "from Wolf Spider"
    }
   },
   {
@@ -54706,7 +54698,7 @@
   {
    "id": "dire-millipede-hauler",
    "name": "Ironcoil Millipede",
-   "internalName": "Dire Millipede Hauler",
+   "internalName": "Dire Millipede",
    "nameProposal": true,
    "icon": "🐛",
    "status": "proposed",
@@ -54786,15 +54778,15 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Millipede Hauler's ground, later on Caves & Alcoves (Map 33)",
-    "family": "from Millipede Hauler",
-    "faction": "from Millipede Hauler"
+    "biome": "Millipede's ground, later on Caves & Alcoves (Map 33)",
+    "family": "from Millipede",
+    "faction": "from Millipede"
    }
   },
   {
    "id": "dire-rootworm-colony",
-   "name": "Caves Rootworm Colony",
-   "internalName": "Dire Rootworm Colony",
+   "name": "Caves Rootworm",
+   "internalName": "Dire Rootworm",
    "nameProposal": true,
    "icon": "🪱",
    "status": "proposed",
@@ -54809,7 +54801,7 @@
    "animalGroup": "worm",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "medium",
    "stage": 4,
    "firstMap": 33,
    "body": {
@@ -54876,15 +54868,15 @@
     "mapNo": 33
    },
    "why": {
-    "biome": "Rootworm Colony's ground, later on Caves & Alcoves (Map 33)",
-    "family": "from Rootworm Colony",
-    "faction": "from Rootworm Colony"
+    "biome": "Rootworm's ground, later on Caves & Alcoves (Map 33)",
+    "family": "from Rootworm",
+    "faction": "from Rootworm"
    }
   },
   {
    "id": "dire-toucan-courier",
    "name": "Cloudbeak Toucan",
-   "internalName": "Dire Toucan Courier",
+   "internalName": "Dire Toco Toucan",
    "nameProposal": true,
    "icon": "🦜",
    "status": "proposed",
@@ -54971,9 +54963,9 @@
     "mapNo": 32
    },
    "why": {
-    "biome": "Toucan Courier's ground, later on The Sundered Peak (Map 32)",
-    "family": "from Toucan Courier",
-    "faction": "from Toucan Courier"
+    "biome": "Toco Toucan's ground, later on The Sundered Peak (Map 32)",
+    "family": "from Toco Toucan",
+    "faction": "from Toco Toucan"
    }
   },
   {
@@ -55779,9 +55771,99 @@
    }
   },
   {
+   "id": "dire-clover-butterfly",
+   "name": "Old Clouded Yellow",
+   "internalName": "Dire Clouded Yellow",
+   "nameProposal": true,
+   "icon": "🦋",
+   "status": "proposed",
+   "rarity": "uncommon",
+   "biomes": [
+    "maze-briar",
+    "meadow-forest"
+   ],
+   "family": "insect",
+   "sub": "Insect",
+   "animal": "butterfly",
+   "animalGroup": "butterfly",
+   "subtype": null,
+   "faction": "wild",
+   "size": "small",
+   "stage": 2,
+   "firstMap": 11,
+   "body": {
+    "cost": 1,
+    "wait": 0,
+    "attack": 1,
+    "health": 11,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Insect",
+    "Insect"
+   ],
+   "maps": {
+    "home": [
+     "mo"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "clover-butterfly",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 2.2
+    },
+    "N": 18.1,
+    "N2": 57.15,
+    "x1": 14,
+    "x2": 11,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 1,
+     "wait": 0,
+     "attack": 1,
+     "health": 8
+    },
+    "baseSkills": [
+     [
+      "flying",
+      null
+     ],
+     [
+      "nursing",
+      1
+     ]
+    ],
+    "map": "mo",
+    "mapName": "The Old Bramble",
+    "mapNo": 11
+   },
+   "why": {
+    "biome": "Clouded Yellow's ground, later on The Old Bramble (Map 11)",
+    "family": "from Clouded Yellow",
+    "faction": "from Clouded Yellow"
+   }
+  },
+  {
    "id": "dire-fawn-scout",
-   "name": "Old Fawn Scout",
-   "internalName": "Dire Fawn Scout",
+   "name": "Old White-tailed Deer",
+   "internalName": "Dire White-tailed Deer",
    "nameProposal": true,
    "icon": "🦌",
    "status": "proposed",
@@ -55859,9 +55941,9 @@
     "mapNo": 11
    },
    "why": {
-    "biome": "Fawn Scout's ground, later on The Old Bramble (Map 11)",
-    "family": "from Fawn Scout",
-    "faction": "from Fawn Scout"
+    "biome": "White-tailed Deer's ground, later on The Old Bramble (Map 11)",
+    "family": "from White-tailed Deer",
+    "faction": "from White-tailed Deer"
    }
   },
   {
@@ -56129,8 +56211,8 @@
   },
   {
    "id": "dire-anvil-thrush",
-   "name": "Old Anvil Thrush",
-   "internalName": "Dire Anvil Thrush",
+   "name": "Old Song Thrush",
+   "internalName": "Dire Song Thrush",
    "nameProposal": true,
    "icon": "🐦",
    "status": "proposed",
@@ -56212,15 +56294,15 @@
     "mapNo": 11
    },
    "why": {
-    "biome": "Anvil Thrush's ground, later on The Old Bramble (Map 11)",
-    "family": "from Anvil Thrush",
-    "faction": "from Anvil Thrush"
+    "biome": "Song Thrush's ground, later on The Old Bramble (Map 11)",
+    "family": "from Song Thrush",
+    "faction": "from Song Thrush"
    }
   },
   {
    "id": "elder-field-crow",
    "name": "Old Bramble Crow",
-   "internalName": "Elder Field Crow",
+   "internalName": "Elder Hooded Crow",
    "nameProposal": true,
    "icon": "🐦‍⬛",
    "status": "proposed",
@@ -56301,9 +56383,9 @@
     "mapNo": 11
    },
    "why": {
-    "biome": "Field Crow's ground, later on The Old Bramble (Map 11)",
-    "family": "from Field Crow",
-    "faction": "from Field Crow"
+    "biome": "Hooded Crow's ground, later on The Old Bramble (Map 11)",
+    "family": "from Hooded Crow",
+    "faction": "from Hooded Crow"
    }
   },
   {
@@ -56399,8 +56481,8 @@
   },
   {
    "id": "elder-ladybird-guard",
-   "name": "Old Ladybird Guard",
-   "internalName": "Elder Ladybird Guard",
+   "name": "Old Ladybird",
+   "internalName": "Elder Ladybird",
    "nameProposal": true,
    "icon": "🐞",
    "status": "proposed",
@@ -56479,15 +56561,15 @@
     "mapNo": 11
    },
    "why": {
-    "biome": "Ladybird Guard's ground, later on The Old Bramble (Map 11)",
-    "family": "from Ladybird Guard",
-    "faction": "from Ladybird Guard"
+    "biome": "Ladybird's ground, later on The Old Bramble (Map 11)",
+    "family": "from Ladybird",
+    "faction": "from Ladybird"
    }
   },
   {
    "id": "dire-bison-bulldozer",
-   "name": "Old Bison Bulldozer",
-   "internalName": "Dire Bison Bulldozer",
+   "name": "Old American Bison",
+   "internalName": "Dire American Bison",
    "nameProposal": true,
    "icon": "🦬",
    "status": "proposed",
@@ -56570,9 +56652,9 @@
     "mapNo": 11
    },
    "why": {
-    "biome": "Bison Bulldozer's ground, later on The Old Bramble (Map 11)",
-    "family": "from Bison Bulldozer",
-    "faction": "from Bison Bulldozer"
+    "biome": "American Bison's ground, later on The Old Bramble (Map 11)",
+    "family": "from American Bison",
+    "faction": "from American Bison"
    }
   },
   {
@@ -57098,7 +57180,7 @@
      ],
      [
       "poison",
-      1
+      3
      ]
     ],
     "map": "mo",
@@ -57817,8 +57899,8 @@
   },
   {
    "id": "dire-rockslide-ram",
-   "name": "Quiet Rockslide Ram",
-   "internalName": "Dire Rockslide Ram",
+   "name": "Quiet Bighorn Sheep",
+   "internalName": "Dire Bighorn Sheep",
    "nameProposal": true,
    "icon": "🐏",
    "status": "proposed",
@@ -57900,9 +57982,9 @@
     "mapNo": 27
    },
    "why": {
-    "biome": "Rockslide Ram's ground, later on The Quiet Summit (Map 27)",
-    "family": "from Rockslide Ram",
-    "faction": "from Rockslide Ram"
+    "biome": "Bighorn Sheep's ground, later on The Quiet Summit (Map 27)",
+    "family": "from Bighorn Sheep",
+    "faction": "from Bighorn Sheep"
    }
   },
   {
@@ -58094,8 +58176,8 @@
   },
   {
    "id": "elder-redwood-woodpecker",
-   "name": "Pinewood Redwood Woodpecker",
-   "internalName": "Elder Redwood Woodpecker",
+   "name": "Pinewood Pileated Woodpecker",
+   "internalName": "Elder Pileated Woodpecker",
    "nameProposal": true,
    "icon": "🐦",
    "status": "proposed",
@@ -58173,15 +58255,15 @@
     "mapNo": 21
    },
    "why": {
-    "biome": "Redwood Woodpecker's ground, later on The Pinewood Taiga (Map 21)",
-    "family": "from Redwood Woodpecker",
-    "faction": "from Redwood Woodpecker"
+    "biome": "Pileated Woodpecker's ground, later on The Pinewood Taiga (Map 21)",
+    "family": "from Pileated Woodpecker",
+    "faction": "from Pileated Woodpecker"
    }
   },
   {
    "id": "dire-monarch-wingblade",
-   "name": "Pinewood Monarch Wingblade",
-   "internalName": "Dire Monarch Wingblade",
+   "name": "Pinewood Monarch Butterfly",
+   "internalName": "Dire Monarch Butterfly",
    "nameProposal": true,
    "icon": "🦋",
    "status": "proposed",
@@ -58269,9 +58351,9 @@
     "mapNo": 21
    },
    "why": {
-    "biome": "Monarch Wingblade's ground, later on The Pinewood Taiga (Map 21)",
-    "family": "from Monarch Wingblade",
-    "faction": "from Monarch Wingblade"
+    "biome": "Monarch Butterfly's ground, later on The Pinewood Taiga (Map 21)",
+    "family": "from Monarch Butterfly",
+    "faction": "from Monarch Butterfly"
    }
   },
   {
@@ -58449,7 +58531,7 @@
   {
    "id": "dire-open-ocean-hermit-crab",
    "name": "Sunken Hermit Crab",
-   "internalName": "Dire Open-Ocean Hermit Crab",
+   "internalName": "Dire Hermit Crab",
    "nameProposal": true,
    "icon": "🦀",
    "status": "proposed",
@@ -58535,9 +58617,9 @@
     "mapNo": 15
    },
    "why": {
-    "biome": "Open-Ocean Hermit Crab's ground, later on The Open Blue (Map 15)",
-    "family": "from Open-Ocean Hermit Crab",
-    "faction": "from Open-Ocean Hermit Crab"
+    "biome": "Hermit Crab's ground, later on The Open Blue (Map 15)",
+    "family": "from Hermit Crab",
+    "faction": "from Hermit Crab"
    }
   },
   {
@@ -59526,8 +59608,8 @@
   },
   {
    "id": "dire-lotus-frog",
-   "name": "Mangrove Lotus Frog",
-   "internalName": "Dire Lotus Frog",
+   "name": "Mangrove Green Frog",
+   "internalName": "Dire Green Frog",
    "nameProposal": true,
    "icon": "🐸",
    "status": "proposed",
@@ -59610,9 +59692,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Lotus Frog's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Lotus Frog",
-    "faction": "from Lotus Frog"
+    "biome": "Green Frog's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Green Frog",
+    "faction": "from Green Frog"
    }
   },
   {
@@ -60673,11 +60755,15 @@
     },
     "baseSkills": [
      [
-      "pounce",
-      1
+      "thanatosis",
+      null
      ],
      [
-      "thanatosis",
+      "slow",
+      null
+     ],
+     [
+      "tide",
       null
      ]
     ],
@@ -61497,8 +61583,8 @@
   },
   {
    "id": "dire-anhinga-spearbird",
-   "name": "Mangrove Anhinga Spearbird",
-   "internalName": "Dire Anhinga Spearbird",
+   "name": "Mangrove Anhinga",
+   "internalName": "Dire Anhinga",
    "nameProposal": true,
    "icon": "🐦‍⬛",
    "status": "proposed",
@@ -61585,15 +61671,15 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Anhinga Spearbird's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Anhinga Spearbird",
-    "faction": "from Anhinga Spearbird"
+    "biome": "Anhinga's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Anhinga",
+    "faction": "from Anhinga"
    }
   },
   {
    "id": "elder-booming-bittern",
-   "name": "Mangrove Booming Bittern",
-   "internalName": "Elder Booming Bittern",
+   "name": "Mangrove Eurasian Bittern",
+   "internalName": "Elder Eurasian Bittern",
    "nameProposal": true,
    "icon": "🦤",
    "status": "proposed",
@@ -61672,9 +61758,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Booming Bittern's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Booming Bittern",
-    "faction": "from Booming Bittern"
+    "biome": "Eurasian Bittern's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Eurasian Bittern",
+    "faction": "from Eurasian Bittern"
    }
   },
   {
@@ -61862,8 +61948,8 @@
   },
   {
    "id": "dire-mosquito-cloud",
-   "name": "Mangrove Mosquito Cloud",
-   "internalName": "Dire Mosquito Cloud",
+   "name": "Mangrove Mosquito",
+   "internalName": "Dire Mosquito",
    "nameProposal": true,
    "icon": "🦟",
    "status": "proposed",
@@ -61878,7 +61964,7 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "swarm",
+   "size": "small",
    "stage": 3,
    "firstMap": 12,
    "body": {
@@ -61946,9 +62032,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Mosquito Cloud's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Mosquito Cloud",
-    "faction": "from Mosquito Cloud"
+    "biome": "Mosquito's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Mosquito",
+    "faction": "from Mosquito"
    }
   },
   {
@@ -62224,8 +62310,8 @@
   },
   {
    "id": "dire-crocodile-ambusher",
-   "name": "Mangrove Crocodile Ambusher",
-   "internalName": "Dire Crocodile Ambusher",
+   "name": "Mangrove Nile Crocodile",
+   "internalName": "Dire Nile Crocodile",
    "nameProposal": true,
    "icon": "🐊",
    "status": "proposed",
@@ -62294,12 +62380,12 @@
     },
     "baseSkills": [
      [
-      "strangle",
-      2
-     ],
-     [
       "bleed",
       1
+     ],
+     [
+      "ambush",
+      4
      ]
     ],
     "map": "mk",
@@ -62307,15 +62393,15 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Crocodile Ambusher's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Crocodile Ambusher",
-    "faction": "from Crocodile Ambusher"
+    "biome": "Nile Crocodile's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Nile Crocodile",
+    "faction": "from Nile Crocodile"
    }
   },
   {
    "id": "elder-swamp-alligator",
-   "name": "Mangrove Swamp Alligator",
-   "internalName": "Elder Swamp Alligator",
+   "name": "Mangrove American Alligator",
+   "internalName": "Elder American Alligator",
    "nameProposal": true,
    "icon": "🐊",
    "status": "proposed",
@@ -62402,9 +62488,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Swamp Alligator's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Swamp Alligator",
-    "faction": "from Swamp Alligator"
+    "biome": "American Alligator's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from American Alligator",
+    "faction": "from American Alligator"
    }
   },
   {
@@ -62500,7 +62586,7 @@
   {
    "id": "dire-bog-leech",
    "name": "Swampmire Leech",
-   "internalName": "Dire Bog Leech",
+   "internalName": "Dire Medicinal Leech",
    "nameProposal": true,
    "icon": "🩸",
    "status": "proposed",
@@ -62578,9 +62664,9 @@
     "mapNo": 12
    },
    "why": {
-    "biome": "Bog Leech's ground, later on Mangrove Shallows (Map 12)",
-    "family": "from Bog Leech",
-    "faction": "from Bog Leech"
+    "biome": "Medicinal Leech's ground, later on Mangrove Shallows (Map 12)",
+    "family": "from Medicinal Leech",
+    "faction": "from Medicinal Leech"
    }
   },
   {

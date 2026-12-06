@@ -5680,8 +5680,8 @@
      "role": "Hides in loose rock; cheap and quick to replace."
     },
     {
-     "id": "concept-rock-ptarmigan",
-     "name": "Rock Ptarmigan",
+     "id": "concept-willow-ptarmigan",
+     "name": "Willow Ptarmigan",
      "animal": "ptarmigan",
      "family": "ptarmigan",
      "element": "cold",

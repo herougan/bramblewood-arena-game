@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 TESTFIX32: the 18 test failures this batch caused (NAME1, FOLD9, PACKS4-A / A2 / C)
+- Data: `tools/animal_tags.py` keeps the 13 renamed cards' old `animal` (its MANUAL table); animal tags and unit themes regenerated. FOLD9 follow-ups: the Cicada's folded Forestry (a Map 7-2 reward, against the owner's 12-05 no Forestry before Map 41 rule) is back to Sleep Powder 1, the Red-backed Salamander's stale levelSkills 2 Nursing is dropped, one Robin Redbreast replaces an oystercatcher in the Map 2 fight 2-3 (the Robin is a plain card now, Map 2 must show two), the UI38 concept "Rock Ptarmigan" (a card name since NAME1) is the "Willow Ptarmigan", `crabClaws` re-measured at 1,000 fights.
+- Tests re-pointed to the new canonical names / values (Western Honey Bee, Helmeted Dolphin, Fiddler Crab, Bark Beetle, European Mole, Barded Horse, Armor 2 rows, the Codex filter reset with `series`); the Lab skips the Hamper spot like shop2-5. No rule loosened.
+
 ## 2026-12-06 PACKS4-A2: the 8 Hamper cards take their new rarity and a Map 41 fit
 - Superb Lyrebird Super Rare (4/11, Confuse, learns Flying at Level 2), Migration Leader Very Rare (3/10, Flying + Inspiring), Elder Tortoise and Shepherd Rare, Weaver Bird, Pack Rat Looter, Chipmunk Stockpiler and Osprey Plunger Uncommon; each inside its band at Level 1 and Level 10, Levels 2-9 filled (LVLFILL1). budget2 passes again (it failed on Migration Leader and Elder Tortoise). Tool: tools/packs4a2_2026_12_06.js.
 ## 2026-12-06 Package PACKS4-C (Series 0 and Factions, PACKS4-3 a)

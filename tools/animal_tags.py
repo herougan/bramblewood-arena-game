@@ -43,6 +43,20 @@ SUBTYPES = OrderedDict([
 
 # ---------- hand-checked: id -> (animal, subtype or None, how, note). how: art / flavor / name / icon / proposed ----------
 MANUAL = {
+  # 2026-12-06 (TESTFIX32): NAME1 renamed these first-sighting cards; the animal stays what it was (rule: a rename never changes `animal`)
+  'bee-knight': ('bee', None, 'name', 'NAME1 rename keeps the animal'),
+  'silverback-brawler': ('gorilla', None, 'name', 'NAME1 rename keeps the animal'),
+  'monarch-wingblade': ('monarch butterfly', None, 'name', 'NAME1 rename keeps the animal'),
+  'snapstick-turtle': ('snapping turtle', None, 'name', 'NAME1 rename keeps the animal'),
+  'grass-viper': ('viper', None, 'name', 'NAME1 rename keeps the animal'),
+  'sand-widow': ('widow spider', None, 'name', 'NAME1 rename keeps the animal'),
+  'rockslide-ram': ('ram', None, 'name', 'NAME1 rename keeps the animal'),
+  'barrow-leech-bat': ('leech', None, 'name', 'NAME1 rename keeps the animal'),
+  'frillneck-duelist': ('frilled lizard', None, 'name', 'NAME1 rename keeps the animal'),
+  'ice-petrel': ('petrel', None, 'name', 'NAME1 rename keeps the animal'),
+  'marula-monkey': ('vervet monkey', None, 'name', 'NAME1 rename keeps the animal'),
+  'truffle-piglet': ('pig', None, 'name', 'NAME1 rename keeps the animal'),
+  'ghost-crayfish': ('crayfish', None, 'name', 'NAME1 rename keeps the animal'),
   'armory': ('beaver', 'structure', 'flavor', 'a beaver-built lodge of racks and pegs'), # 2026-10-19 (package EQ)
   'petrified-tree': ('owl', 'plant', 'proposed', 'no art yet; proposed: an owl, like the Ent (the old tree an owl lives in). Package SK2 card with no animal: added at the EQ merge so the tool runs, an owner call'), # 2026-10-19 (package EQ merge)
   # elementals, spirits, ghosts: their art shows the animal they take

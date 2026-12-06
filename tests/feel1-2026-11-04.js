@@ -36,7 +36,9 @@ const mustBeCards = ['Siege Rhino', 'Cave Bear', 'Mouse Sapper', 'Polar Bear', '
   'Phoenix Fledgling', 'Golden Eagle' /* 2026-11-18: renamed from Golden Eagle Diver on main */, 'Caiman Hatchling', 'Ibex Rockcaller', 'Eyrie Warden', 'Cave Warlord', 'Salamander Pyromancer', 'Starfall Owl',
   'Berserker Boar', 'Cinder Skeletons', 'Wolfsbane Alpha', 'Wolf Spider Mother', 'Ant Warrior', 'Woodcock Lookout', 'Dormouse', 'Ant Scout', 'Echo Screecher',
   'Gorge Wyrm', 'Fathom Leviathan', 'Elder Tortoise', 'Amber Cicada', 'Royal Guard', 'Beetle Battering-Ram', 'Sandfish', 'Raven Scout'];
-for(const n of mustBeCards){ const base = n.replace(/s$/, ''); ok(names.has(n) || names.has(base), `cards.json has "${n}"`); ok(doc.includes(n), `feelings.md names "${n}"`); }
+// 2026-12-06 (TESTFIX32): NAME1 renamed these first-sighting cards (ids unchanged); feelings.md keeps the names it was written with, so they are checked by id
+const NAME1_IDS = {'Siege Rhino': 'siege-rhino', 'Booming Bittern': 'booming-bittern', 'Newt Doctor': 'newt-doctor', 'Ibex Rockcaller': 'ibex-rockcaller', 'Wolf Spider Mother': 'wolf-spider-mother', 'Amber Cicada': 'amber-cicada'};
+for(const n of mustBeCards){ const base = n.replace(/s$/, ''); ok(names.has(n) || names.has(base) || (NAME1_IDS[n] && cards.some(c=> c.id === NAME1_IDS[n])), `cards.json has "${n}"`); ok(doc.includes(n), `feelings.md names "${n}"`); }
 const rhino = cards.find(c=> c.id === 'siege-rhino');
 // 2026-11-18 (FEEL1 follow-up): the 11-17 redesign made it 5/15 Siege 3 + Sweep 1; the doc's quote must match the card
 ok(rhino && doc.includes(`**Siege Rhino** (${rhino.attack}/${rhino.health}, Wait ${rhino.wait}, Siege ${(rhino.effects || {}).siege}`), 'feelings.md quotes the Siege Rhino as the card stands');

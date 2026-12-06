@@ -161,7 +161,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
     "Takes the plain attacks aimed at its adjacent allies (not the bramble)."];
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8'));
     const cn = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'cards', code + '.json'), 'utf8'));
-    ok(keys.every(k=> p[k]) && !p["Takes the plain attacks aimed at its adjacent allies."] && ['Dam-Keeper Beaver', 'Moat Snapper', 'Briarback Hedgehog', 'Barkplate Beetle'].every(k=> cn[k]), `lang ${code}: the EN3 texts and the four card names`); });
+    ok(keys.every(k=> p[k]) && !p["Takes the plain attacks aimed at its adjacent allies."] && ['Dam-Keeper Beaver', 'Moat Snapper', 'Briarback Hedgehog', 'Bark Beetle'].every(k=> cn[k]), `lang ${code}: the EN3 texts and the four card names`); });
   const cat = fs.readFileSync(path.join(ROOT, 'docs/effects-catalogue.md'), 'utf8'); ok(/2026-10-23 additions \(package EN3\)/.test(cat) && /rampartShare/.test(cat) && /bleedFadeAtEnd/.test(cat), 'docs/effects-catalogue.md: EN3');
   const dec = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/decisions.json'), 'utf8')), ids = (dec.decisions || dec.items || dec).map ? (dec.decisions || dec.items || dec).map(d=> d.id) : [];
   ok(['EN3-1', 'EN3-2', 'EN3-3', 'EN3-4', 'EN3-5', 'EN3-6', 'EN3-7', 'EN3-8'].every(i=> ids.includes(i)), 'decisions EN3-1 .. EN3-8');

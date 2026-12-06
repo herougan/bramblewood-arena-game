@@ -64,9 +64,10 @@ const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-cos
   const d = JSON.parse(fs.readFileSync(q, 'utf8')), row = k=> d.rows.find(r=> r.key === k);
   ok(fs.existsSync(q.replace(/\.json$/, '.md')), '3. --quick writes its markdown summary beside the JSON');
   ok(d.vanillaWr > 0.1 && d.vanillaWr < 0.9, `3. the vanilla deck wins some and loses some (${d.vanillaWr})`);
-  ok(['mono:{"armor":1}', 'mono:{"nocturnal":true}', 'multi:armor=1', 'multi-:armor=1', 'multi:nocturnal'].every(row), '3. the mono, multi and companions-only rows: ' + d.rows.map(r=> r.key).join(' '));
+  // 2026-12-06 (TESTFIX32): no in-play card carries Armor 1 any more (FOLD9 / the Hamper re-fit), so the plan's Armor rows are Armor 2
+  ok(['mono:{"armor":2}', 'mono:{"nocturnal":true}', 'multi:armor=2', 'multi-:armor=2', 'multi:nocturnal'].every(row), '3. the mono, multi and companions-only rows: ' + d.rows.map(r=> r.key).join(' '));
   ok(row('multi:nocturnal') && row('multi:nocturnal').marginal && Number.isFinite(row('multi:nocturnal').marginal.worth), '3. --multi reports the marginal worth');
-  const a = row('mono:{"armor":1}'); ok(a && Number.isFinite(a.worth) && a.paid > 0 && a.byField && a.byField.daynight && a.byField.tide, '3. worth, paid and the per-field reading (Day/Night, Tide)');
+  const a = row('mono:{"armor":2}'); ok(a && Number.isFinite(a.worth) && a.paid > 0 && a.byField && a.byField.daynight && a.byField.tide, '3. worth, paid and the per-field reading (Day/Night, Tide)');
   ok(d.setup.mix.profiles.length > 5 && d.setup.fieldConfig.p.common === 0.2, '3. the setup (the mix and the field config) is in the JSON');
   console.log(`  --quick (2 skills, mono + multi, 2 jobs): ${Math.round(ms / 1000)} s, ${d.games} games, vanilla ${d.vanillaWr}, Armor 1 worth ${a.worth} (S table ${a.Stable}), Nocturnal by Day/Night ${row('mono:{"nocturnal":true}').byField.daynight ? row('mono:{"nocturnal":true}').byField.daynight.worth : '–'} vs none ${row('mono:{"nocturnal":true}').byField.none ? row('mono:{"nocturnal":true}').byField.none.worth : '–'}`);
   const s1 = path.join(dir, 's1.json'), s2 = path.join(dir, 's2.json'), small = ['--mono', '--skills', 'quick', '--games', '40', '--curve-games', '10', '--quick'];

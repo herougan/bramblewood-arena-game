@@ -9,7 +9,7 @@ const CODES = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Ha
 const cards = JSON.parse(rd('canonical/cards.json')), by = id=> cards.find(c=> c.id === id);
 const app = rd('arena_app.js'), tpl = rd('arena_template.html'), texts = rd('bramblewood-texts.js');
 // ---- 1. the names
-const NAMES = {'dominion-nestguard': 'Sunfeather Nestguard', 'stag-knight': 'Stag Champion', 'bee-knight': 'Bee Warden', 'dolphin-knight': 'Dolphin Outrider', 'cataphract-destrier': 'Gilded Roadwarden'};
+const NAMES = {'dominion-nestguard': 'Sunfeather Nestguard', 'stag-knight': 'Stag Champion', 'bee-knight': 'Western Honey Bee', 'dolphin-knight': 'Helmeted Dolphin', 'cataphract-destrier': 'Barded Horse'};
 for(const [id, n] of Object.entries(NAMES)) ok(by(id) && by(id).name === n, `1. ${id} is "${n}" (${by(id) && by(id).name})`);
 ok(!/Dominion|Knight\b.*questions|moat/.test(by('dolphin-knight').flavor + by('sunthroat-courier').flavor), '1. the Dolphin and Sunthroat flavour name no Dominion, moat or lance');
 ok(!cards.some(c=> /Dominion/.test((c.name || '') + ' ' + (c.flavor || ''))), '1. no card name or flavour says Dominion');
@@ -20,17 +20,17 @@ ok(/name:'Sunfeather Tribes'/.test(app) && /title:'Sunfeather Tribes'/.test(app)
 ok(!/Bee Knight|Stag Knight|Dolphin Knight/.test(texts.split('\n').filter(l=> !/^\s*\/\//.test(l)).join('\n')), '1. bramblewood-texts.js names no old knight');
 const OLD = ['Sunfeather Dominion', 'Dominion Nestguard', 'Stag Knight', 'Bee Knight', 'Dolphin Knight', 'Even the Dominion cannot fell that thing alone.', 'A Dominion patrol drops out of the canopy.',
   'Carries messages the Dominion would rather you not read.', 'Rides the moat like open water. Lance first, questions never.', 'The best-laid plans of mice and otters often meet a Bee Knight.'];
-const NEWR = ['Sunfeather Tribes', 'Sunfeather Nestguard', 'Stag Champion', 'Bee Warden', 'Dolphin Outrider', 'Even the Sunfeather Tribes cannot fell that thing alone.', 'A Sunfeather war-band drops out of the canopy.',
-  'Carries messages between the tribes. Some were never meant for you.', 'Rides the bow-wave ahead of the patrol. Spear first, questions never.', 'The best-laid plans of mice and otters often meet a Bee Warden.'];
+const NEWR = ['Sunfeather Tribes', 'Sunfeather Nestguard', 'Stag Champion', 'Western Honey Bee', 'Helmeted Dolphin', 'Even the Sunfeather Tribes cannot fell that thing alone.', 'A Sunfeather war-band drops out of the canopy.',
+  'Carries messages between the tribes. Some were never meant for you.', 'Rides the bow-wave ahead of the patrol. Spear first, questions never.', 'The best-laid plans of mice and otters often meet a Western Honey Bee.'];
 const packs = {}; for(const c of CODES){ packs[c] = {root: JSON.parse(rd(`lang/${c}.json`)), ui: JSON.parse(rd(`lang/ui/${c}.json`)), cards: JSON.parse(rd(`lang/cards/${c}.json`))}; }
 const tr = (c, en)=> packs[c].root[en] || packs[c].ui[en] || packs[c].cards[en];
 for(const c of CODES){
   ok(OLD.every(k=> !(k in packs[c].root) && !(k in packs[c].ui) && !(k in packs[c].cards)), `1. ${c}: the old rows are gone`);
   ok(NEWR.every(k=> tr(c, k)), `1. ${c}: every renamed row is translated`);
-  ok(['Bee Warden', 'Stag Champion', 'Dolphin Outrider', 'Sunfeather Nestguard'].every(k=> k in packs[c].root), `1. ${c}: the card names were renamed in place in the root pack`);
-  ok(!/Ritter|Chevalier|Caballero|Cavaliere|Cavaleir|Kabalyero|மாவீரன்|Ksatria|骑士|騎士|騎士|기사/.test(['Bee Warden', 'Stag Champion', 'Dolphin Outrider'].map(k=> tr(c, k)).join(' ')), `1. ${c}: no "knight" left in the three names`);
+  ok(['Western Honey Bee', 'Stag Champion', 'Helmeted Dolphin', 'Sunfeather Nestguard'].every(k=> k in packs[c].root), `1. ${c}: the card names were renamed in place in the root pack`);
+  ok(!/Ritter|Chevalier|Caballero|Cavaliere|Cavaleir|Kabalyero|மாவீரன்|Ksatria|骑士|騎士|騎士|기사/.test(['Western Honey Bee', 'Stag Champion', 'Helmeted Dolphin'].map(k=> tr(c, k)).join(' ')), `1. ${c}: no "knight" left in the three names`);
 }
-{ const keys = Object.keys(packs.de.root), i = keys.indexOf('Bee Warden'), j = keys.indexOf('Bee Forager'); ok(i >= 0 && Math.abs(i - (j >= 0 ? j : i)) < 40, '1. de: Bee Warden kept the old row\'s place (key order kept)'); }
+{ const keys = Object.keys(packs.de.root), i = keys.indexOf('Western Honey Bee'), j = keys.indexOf('Bee Forager'); ok(i >= 0 && Math.abs(i - (j >= 0 ? j : i)) < 40, '1. de: Bee Warden kept the old row\'s place (key order kept)'); }
 // ---- 2. the curiosities
 const CUR = {m8: 'bones', mk: 'kelpknot', mh: 'thread', ml: 'cartwheel', mt: 'antler', m6: 'wolfsbane', md: 'glassrose', m22: 'kettle', m23: 'payroll', m24: 'coin'};
 const ci = app.indexOf('const MAP_CURIOSITIES = ['), ce = app.indexOf('\n];', ci), curSrc = app.slice(ci, ce);
@@ -59,7 +59,7 @@ for(const [map, key] of Object.entries(CUR)){
 ok(/DRAFTS: Maps 6, 9, 12, 15, 16, 17, 18, 22, 23, 24/.test(dlg), '2. the scripts are marked as drafts for the owner');
 // ---- 3. the lore bible
 const lb = rd('docs/lore-bible.md');
-ok(/✅ Done 2026-11-03: "Sunfeather Nestguard"/.test(lb) && /✅ Done 2026-11-03: Stag Champion, Bee Warden, Dolphin Outrider/.test(lb) && !/proposals, nothing renamed yet/.test(lb), '3. the lore bible marks the renames done');
+ok(/✅ Done 2026-11-03: "Sunfeather Nestguard"/.test(lb) && /✅ Done 2026-11-03: Stag Champion, Bee Warden \(now the Western Honey Bee\), Dolphin Outrider \(now the Helmeted Dolphin/.test(lb) && !/proposals, nothing renamed yet/.test(lb), '3. the lore bible marks the renames done');
 // ---- 4. the checker: runs, prints every main map with threats, writes nothing
 const before = ['canonical/cards.json', 'canonical/map-pools.json', 'arena_app.js'].map(p=> fs.statSync(path.join(ROOT, p)).mtimeMs);
 let out = ''; try{ out = cp.execFileSync('node', [path.join(ROOT, 'tools/content9/answers_2026_11_03.js'), '--json'], {encoding: 'utf8', maxBuffer: 1 << 26}); }catch(e){ ok(false, '4. the checker runs: ' + e.message); }

@@ -30,7 +30,7 @@ ok(by['terrier-pup'].effects.guardian === true && by['terrier-pup'].health === 6
 const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by[id].creatorNote || '');
 ok(by['field-mouse'].effects.pickpocket === 1 || sv1('field-mouse'), 'Field Mouse Pickpocket 1 (owner 11-05; or its SKILLVAR1 line)');
 ok(!by['driftwood-crab'].effects.delivery && (by['driftwood-crab'].effects.crabClaws || (sv1('driftwood-crab') && (by['driftwood-crab'].effects.triggers || []).some(t=> t.on === 'onAttacked' && t.resource === 'lumber'))), 'Driftwood Crab: his On Attacked Lumber, no renamed Delivery');
-ok(by['bee-knight'].name === 'Bee Warden', 'Bee Warden keeps its TEXT1-1 name');
+ok(by['bee-knight'].name === 'Western Honey Bee', 'Bee Warden (TEXT1-1) is Western Honey Bee since NAME1');
 // 2026-11-12 (TESTFIX1): the clearing SQL was applied (CONTENT12-4) and moved from supabase/proposed/ to supabase/oneoff/; read it from either place. Not a SKIR3 break.
 const sqlP = ['proposed', 'oneoff'].map(d=> path.join(ROOT, 'supabase', d, '20261106_clear_folded_overrides_4.sql')).find(f=> fs.existsSync(f));
 const sql = fs.readFileSync(sqlP, 'utf8');

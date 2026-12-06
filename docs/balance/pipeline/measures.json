@@ -1881,77 +1881,65 @@
     "signal-crayfish",
     "ironclaw-fiddler"
    ],
-   "fights": 700,
+   "fights": 1000,
    "converged": true,
    "stages": [
     {
-     "fights": 200,
-     "m": -0.1376,
-     "lo": -1.9173,
-     "hi": 1.0111
-    },
-    {
-     "fights": 400,
-     "m": 0.1323,
-     "lo": -0.675,
-     "hi": 0.9167
-    },
-    {
-     "fights": 700,
-     "m": 0.0941,
-     "lo": -0.4346,
-     "hi": 0.5503
+     "fights": 1000,
+     "m": -0.0708,
+     "lo": -0.4382,
+     "hi": 0.2557
     }
    ],
-   "fingerprint": "f73c55d83377",
+   "fingerprint": "25569ec3d0a5",
    "canonRate": {
-    "m": 0.0202,
-    "lo": 0.0176,
-    "hi": 0.0227
+    "m": 0.0203,
+    "lo": 0.0184,
+    "hi": 0.0224
    },
    "statRate": {
-    "m": 0.0198,
-    "lo": 0.015,
-    "hi": 0.0243
+    "m": 0.0186,
+    "lo": 0.0151,
+    "hi": 0.0221
    },
    "kappa": {
-    "m": 0.9778,
-    "lo": 0.7813,
-    "hi": 1.213
+    "m": 0.9156,
+    "lo": 0.7468,
+    "hi": 1.0746
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0029,
+    "gain": -0.0015,
     "worthStat": {
-     "m": 0.1445,
-     "lo": -0.3077,
-     "hi": 0.616
+     "m": -0.0805,
+     "lo": -0.6043,
+     "hi": 0.3193
     }
    },
    "test": {
     "effects": {
      "crabClaws": true
     },
-    "gain": 0.003,
+    "gain": -0.0026,
     "worth": {
-     "m": 0.1501,
-     "lo": -0.6644,
-     "hi": 0.8193
+     "m": -0.129,
+     "lo": -0.8085,
+     "hi": 0.4722
     },
     "worthRuler": {
-     "m": 0.0941,
-     "lo": -0.4346,
-     "hi": 0.5503
+     "m": -0.0708,
+     "lo": -0.4382,
+     "hi": 0.2557
     },
     "worthStat": {
-     "m": 0.1535,
-     "lo": -0.6605,
-     "hi": 0.8571
+     "m": -0.1409,
+     "lo": -0.9465,
+     "hi": 0.561
     },
     "price": 0.1,
-    "net": -0.0059,
+    "net": -0.1708,
     "verdict": "within its interval",
     "between": [
      "-",
@@ -1959,8 +1947,8 @@
     ]
    },
    "statBase": 21.25,
-   "measuredAt": "2026-12-06T00:14:09.379Z",
-   "seconds": 278
+   "measuredAt": "2026-12-06T03:17:58.819Z",
+   "seconds": 2226
   },
   "global|illuminate": {
    "key": "illuminate",

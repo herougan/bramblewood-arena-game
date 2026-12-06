@@ -106,7 +106,7 @@ ok(/ov\.className = 'card-inspect ci-split'/.test(fnSrc('openCardInspector')) &&
 // ---- filters reset
 { const s = fnSrc('syncTextFilterPage'), r = fnSrc('resetPageFilters');
   ok(/if\(k !== textFilterPage\)\{ if\(neKeepFiltersOnce\) neKeepFiltersOnce = false; else resetPageFilters\(\); \}/.test(s), '19:27 entering a page resets its filters');
-  ok(/archetype:'', animal:'', phylum:'', rarity:'', mechLine:'', kind:'', skills:\[\]/.test(r) && /forgeFilter = 'all'/.test(r) && /localStorage\.setItem\(UI_FILTERS_KEY/.test(r) && !/sort/.test(r.replace(/\/\/.*$/mg, '')), '19:27 every filter (in memory and saved), not the sort');
+  ok(/archetype:'', animal:'', phylum:'', rarity:'', series:'', mechLine:'', kind:'', skills:\[\]/.test(r) && /forgeFilter = 'all'/.test(r) && /localStorage\.setItem\(UI_FILTERS_KEY/.test(r) && !/sort/.test(r.replace(/\/\/.*$/mg, '')), '19:27 every filter (in memory and saved), not the sort');
   ok(/neKeepFiltersOnce = true/.test(fnSrc('codexShowCardsWithSkill')), '19:27 "Show cards with this skill" keeps its pick'); }
 // ---- EN5 Guardian
 { const g = fnSrc('en2GuardStepIn');

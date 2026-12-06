@@ -65,13 +65,14 @@ async function browser(){
       ok(sv.fx && !sv.ls && await rows() === r0, `@${w} the x takes the level off again: Swarm is a base skill, no levelSkills`);
 
       // ---- 2 Hatchling / Regeneration at Level 1 and up
-      await open('compost-grub');
+      // 2026-12-06 (TESTFIX32): was compost-grub; FOLD9 gave the Chafer Grub base Foraging 1, so a Hatchling-only baby is the Fox Kit
+      await open('fox-kit');
       const hg = await pg.evaluate("[...document.querySelectorAll('#skillRows .skill-row')].map(r=> ({k: r.querySelector('[data-sk=key]').value, lv: r.querySelector('.sk-lv').hidden ? null : r.querySelector('[data-sk=lv]').value, opts: [...r.querySelectorAll('[data-sk=lv] option')].map(o=> o.value).join(',')}))");
       // 2026-11-06 ENG25 moved every Baby's Hatchling to levelSkills 1, so the row shows Lv 1
       ok(hg.length === 1 && hg[0].k === 'hatchling' && hg[0].lv === '1', `@${w} a Baby's Hatchling has a row, at Lv 1 ${JSON.stringify(hg)}`);
       sv = await pg.evaluate("(()=>{ const d = readEditorFormIntoCard(); return {fx: d.effects.hatchling, ls: d.levelSkills}; })()");
       ok(sv.fx === undefined && sv.ls && sv.ls['1'] && sv.ls['1'].hatchling === true && !(sv.ls['0'] && sv.ls['0'].hatchling), `@${w} Save keeps it at Level 1, unchanged ${JSON.stringify(sv)}`);
-      await open('compost-grub');
+      await open('fox-kit');
       await pg.click('#addSkill'); await pg.waitForTimeout(250);
       for(const key of ['regen']){ // 2026-11-06 ENG25: the Baby already has Hatchling; Regeneration is a passive now
         const i = (await rows()) - 1; // the new row is the last one
