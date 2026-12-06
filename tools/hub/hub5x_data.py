@@ -423,11 +423,12 @@ CANON_DOCS_ALL = [
 CANON_DOCS = CANON_DOCS_ALL[:2]
 # 2026-12-06 (coordinator, after HUB6): the two surveys the owner is deciding on stay pinned (SKILLSURVEY1-1/2/3, BIOMESURVEY1-1/2); the skill survey keeps its
 # Lord / Signature section (owner 12:31: "don't lose them in the mess"), the biome survey the sections its open decisions point to.
-PIN_DOCS = ['docs/design/skillsurvey1-2026-12-06.md', 'docs/design/biomesurvey1-2026-12-06.md']
+PIN_DOCS = ['docs/design/skillsurvey1-2026-12-06.md', 'docs/design/biomesurvey1-2026-12-06.md', 'docs/design/biome4-2026-12-06.md']  # 2026-12-06: BIOME4-1/2/3 are open too
 DOC_KEEP = {'docs/design/skillsurvey1-2026-12-06.md': ['At a glance', 'Lord and Signature skills', '4. Proposed skill-setting per band (broad strokes)', 'Appendix: per map'],  # 2026-12-06 (HUB7, owner 13:32): the per-map appendix is back
-            'docs/design/biomesurvey1-2026-12-06.md': ['At a glance', '2. When the factions arrive', '3. Civilised cards (CIV1)']}
+            'docs/design/biomesurvey1-2026-12-06.md': ['At a glance', '2. When the factions arrive', '3. Civilised cards (CIV1)'],
+            'docs/design/biome4-2026-12-06.md': ['2. The proposed lineup 21-45', '3. The Wandering leader']}
 RENDER_MAX = 130000  # docs larger than this are listed with a GitHub link only (decisions.md is 1 MB, the effects catalogue 0.3 MB)
-LATEST_N = 2
+LATEST_N = 3
 
 
 def _slug(f):
