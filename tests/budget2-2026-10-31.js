@@ -51,8 +51,11 @@ ok(['bee-drone', 'worker-ant'].every(id=> !plan.changes.some(r=> r.id === id)), 
 // no in-play card left outside its band that was inside under 2A + H
 { const before = new Set((plan.counts.outsideBeforeIds || []).map(s=> s.replace(/ \(out of play\)$/, ''))), held = new Set(plan.held.map(h=> h.id));
   const BAL12H = new Set((js('docs/balance/bal12/refit-2026-11-02.json').held || []).map(h=> h.id));
+  // 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: "Skill budget is only a guide, not a real gate"): a FOLD9b card (tools/fold9b_2026_12_06.js)
+  // that card tests put outside its band is on the owner-card list (tools/pipeline/config.json refit.ownerCards) and may sit there; other cards still fail
+  const OWNC = new Set(js('tools/pipeline/config.json').refit.ownerCards), FOLD9B = new Set(['camouflage-frog', 'dormouse', 'mountain-hare', 'lamprey', 'grass-viper', 'cypress-root-lurker', 'rot-swollen-carcass', 'water-shrew', 'booming-bittern'].filter(id=> OWNC.has(id)));
   const out = cards.filter(c=> LB.CARD_DEFS_BASELINE[c.id] && !c.pool && !c.token && !c.test && !c.easterEgg && SC.measured(c) && c.health != null && !lmp.isOutOfPlay(G, LB.CARD_DEFS_BASELINE[c.id]))
-    .filter(c=>{ const b = T.budget(c), b1 = T.budget(c, {level: 1}); return !(b.ok && b1.ok && b.x1 > 0.6 * b.N); }).filter(c=> !before.has(c.id) && !held.has(c.id) && !KO.isKnown(c.id) && !SK2.has(c.id) && !BAL12H.has(c.id)).map(c=> c.id); // 2026-10-31 SKILL2: its own held / named cards; 2026-11-02 BAL12: the cards its re-fit held (BAL12-1)
+    .filter(c=>{ const b = T.budget(c), b1 = T.budget(c, {level: 1}); return !(b.ok && b1.ok && b.x1 > 0.6 * b.N); }).filter(c=> !before.has(c.id) && !held.has(c.id) && !KO.isKnown(c.id) && !SK2.has(c.id) && !BAL12H.has(c.id) && !FOLD9B.has(c.id)).map(c=> c.id); // 2026-10-31 SKILL2: its own held / named cards; 2026-11-02 BAL12: the cards its re-fit held (BAL12-1)
   ok(!out.length, `2. no in-play card outside its band but those outside before BUDGET2 or held: ${out.slice(0, 6).join(', ') || 'none'}`); }
 ok(js('docs/balance/listfix1-pending-budget-2026-10-29.json').count === 0, '2. LISTFIX1\'s pending list is empty (War Elephant fits)');
 

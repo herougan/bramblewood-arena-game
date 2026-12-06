@@ -5944,20 +5944,24 @@
    "animalGroup": "snake",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "tiny",
    "stage": 3,
    "firstMap": 16,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 6,
+    "attack": 1,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "pounce",
+     "ambush",
+     2
+    ],
+    [
+     "strangle",
      1
     ]
    ],
@@ -9942,12 +9946,12 @@
    },
    "skills": [
     [
-     "strangle",
-     1
-    ],
-    [
      "guardian",
      null
+    ],
+    [
+     "strangle",
+     3
     ]
    ],
    "types": [
@@ -13344,12 +13348,8 @@
      null
     ],
     [
-     "evasive",
-     null
-    ],
-    [
-     "trigger",
-     "onKill→buff"
+     "poison",
+     2
     ]
    ],
    "types": [
@@ -14405,25 +14405,21 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 7,
    "body": {
     "cost": 3,
     "wait": 2,
-    "attack": 5,
-    "health": 15,
-    "dmg": "physical",
+    "attack": 2,
+    "health": 10,
+    "dmg": "poison",
     "resist": []
    },
    "skills": [
     [
-     "parasite",
-     null
-    ],
-    [
-     "trigger",
-     "onDeath→poison 3"
+     "spawner",
+     "maggot-swarmling"
     ]
    ],
    "types": [
@@ -17647,21 +17643,25 @@
    "animalGroup": "mouse",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
+    "attack": 1,
     "health": 5,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "nocturnal",
+     "foraging",
      1
+    ],
+    [
+     "nocturnal",
+     "v 1, hp 2"
     ]
    ],
    "types": [
@@ -32001,16 +32001,12 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 3,
+    "attack": 2,
     "health": 8,
     "dmg": "shock",
     "resist": []
    },
    "skills": [
-    [
-     "parasite",
-     null
-    ],
     [
      "sap",
      null
@@ -36595,7 +36591,7 @@
    },
    "skills": [
     [
-     "poison",
+     "nocturnal",
      1
     ]
    ],
@@ -37199,14 +37195,22 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "intimidate",
+     2
+    ],
+    [
+     "enfeeble",
+     1
+    ],
+    [
+     "nocturnal",
      2
     ]
    ],
@@ -39300,19 +39304,19 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
+    "attack": 2,
     "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "evasive",
+     "quick",
      null
     ],
     [
-     "frostbite",
-     2
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -60576,7 +60580,7 @@
     },
     "baseSkills": [
      [
-      "poison",
+      "nocturnal",
       1
      ]
     ],
@@ -61728,8 +61732,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.33,
-     "health": 1.44
+     "attack": 2,
+     "health": 2.17
     },
     "N": 31.71,
     "N2": 175.41,
@@ -61744,12 +61748,20 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 5,
-     "health": 15
+     "attack": 4,
+     "health": 12
     },
     "baseSkills": [
      [
       "intimidate",
+      2
+     ],
+     [
+      "enfeeble",
+      1
+     ],
+     [
+      "nocturnal",
       2
      ]
     ],
@@ -61788,8 +61800,8 @@
    "body": {
     "cost": 2,
     "wait": 0,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 11,
     "dmg": "shock",
     "resist": []
    },
@@ -61817,12 +61829,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1
+     "health": 1.38
     },
     "N": 21.9,
     "N2": 83.67,
     "x1": 17,
-    "x2": 24,
+    "x2": 22,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -61832,14 +61844,10 @@
      },
      "cost": 2,
      "wait": 0,
-     "attack": 4,
-     "health": 9
+     "attack": 3,
+     "health": 11
     },
     "baseSkills": [
-     [
-      "parasite",
-      null
-     ],
      [
       "sap",
       null
@@ -62055,15 +62063,15 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "huge",
+   "size": "large",
    "stage": 3,
    "firstMap": 12,
    "body": {
     "cost": 4,
     "wait": 3,
-    "attack": 6,
-    "health": 18,
-    "dmg": "physical",
+    "attack": 4,
+    "health": 24,
+    "dmg": "poison",
     "resist": []
    },
    "skills": [],
@@ -62089,13 +62097,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.2,
-     "health": 1.2
+     "attack": 2,
+     "health": 2.4
     },
     "N": 46,
     "N2": 369.12,
     "x1": 36,
-    "x2": 108,
+    "x2": 96,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -62105,17 +62113,13 @@
      },
      "cost": 4,
      "wait": 3,
-     "attack": 9,
-     "health": 18
+     "attack": 4,
+     "health": 20
     },
     "baseSkills": [
      [
-      "parasite",
-      null
-     ],
-     [
-      "trigger",
-      "onDeath→poison 3"
+      "spawner",
+      "maggot-swarmling"
      ]
     ],
     "map": "mk",
