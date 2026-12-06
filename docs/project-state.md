@@ -129,7 +129,7 @@ Each keyword's price lives in `canonical/skill-costs.json`; its behaviour in the
 - **Hoard is taken; the hand-count skills are Full Hand N and Lean N.** Plenty stays at 4+ cards. [EN6-1, EN6-3, EN6-5]
 - **Backstab also triggers on a target that is Waiting, Shocked or Exposed.** [EN-5, D21]
 - **Swarm counts other allies only; Swarm by Type counts the Type tree.** [UI4-2, EN2-6]
-- **Headwind doubles Shots, Snipe and On Action; Tailwind is Quick.** [EN2-3, EN2-4]
+- **Tailwind is Quick; a Headwind does nothing to a Flyer** (heavy or not; was -1 Attack, and a Heavy Headwind's skills twice). **Quick swings at the higher of 2 and its Speed** (not Speed + 2). [owner 2026-12-06 21:44, BIOME3; was EN2-3, EN2-4, WIND-2 a]
 - **Nocturnal "at night only" counts Twilight as night.** [CX1]
 - **The dark places are night for Nocturnal / Diurnal:** a fight with its own darkness (Darkness, Pitch Black, Absolute) counts as night for the time-givers; a Nocturnal unit sees in the dark there; a Diurnal one gets no bonus and stays dark-blind. The real phase (pill, dawn, moon, Night-blind, Sun-shy) is unchanged. **Built (ENG11, 2026-10-27).** [owner K6, 10-27 11:22; no decision id]
 - **Scorching burns only by day (Twilight too); where the fight has no day or night it burns every round.** **Built (ENG11, 2026-10-27).** [owner K10, 10-27 11:22; no decision id]
@@ -270,7 +270,7 @@ Canonical: `canonical/map-pools.json` (card pools), the maps in `arena_app.js`, 
 - **Raid fights aim at about 60% for each warm-up (Left Tentacle, Right Tentacle, Tail) and 40% for the Core**, measured at the unlock map's decks (was: "raid bosses sit near 20%", RW2-4). [RAIDBAL1-1] MP1 (2026-11-23) measured the Goliath at the Map 21 gate at warm-ups about 72%, the Core 73%; the fight brambles 940 / 1040 / 670 / 250 (`canonical/raids.json`, was 780 / 930 / 560 / 100) measure about 64% / 34%; **applied 2026-11-23** (commit eda6693c5; the cloud row `__cfg:raid:goliath` is deleted, so the file is live). **A raid fight pays 1 Leaf per 24 raid damage and 3 Dust per 95** (`RAID_ATTEMPT_PAY`, was 48 / 190), halved by ECON1: about 7 Leaves + 5 Dust per Energy. **Built (MP1, 2026-11-23).**
 - **The first raid opens after Map 21** (owner 2026-11-19 00:02): The Deep Dark, a side map inside The Sunken Depths (Map 10's side map), opens once Map 21 is cleared; 4 fights at Map 21 strength; its boss clear opens the Goliath (toast, Home note). Was: the Raid Banner on Map 13. A player who already opened the raid keeps it. The raid cards' obtain map stays 13 for now (balance call). **Built (RAIDGATE, 2026-11-19).** [OWN-1119-1, default a, asked]
 
-- **Heavy and cross winds:** a Heavy Headwind is -2 Attack with the Flyers' active skills twice; a Heavy Tailwind is Quick + one Fast Forward; a Crosswind gives every Flyer on both sides +0/2 for the round (Heavy +0/5), no back or face. Only from Map 30 (a strong gust 1 in 4 heavy, 15% across); no windy map is that far yet. The calm wind pill shows still air. **Built (ENG20, 2026-11-02).** [owner 2026-11-02 22:44; owner 22:49; ENG20-4]
+- **Heavy and cross winds:** a Heavy Headwind does nothing (BIOME3, 2026-12-06; was -2 Attack with the Flyers' active skills twice); a Heavy Tailwind is Quick + one Fast Forward; a Crosswind gives every Flyer on both sides +0/2 for the round (Heavy +0/5), no back or face. Only from Map 30 (a strong gust 1 in 4 heavy, 15% across); no windy map is that far yet. The calm wind pill shows still air. **Built (ENG20, 2026-11-02).** [owner 2026-11-02 22:44; owner 22:49; ENG20-4]
 
 ## 6. CPU
 

@@ -14,7 +14,7 @@ const R = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 ok(cp.spawnSync('python3', [path.join(ROOT, 'tools/field3_apply.py'), '--check']).status === 0, '1. canonical/map-fields.json is tools/field3_apply.py\'s output');
 const D = JSON.parse(R('docs/design/field3-2026-12-01.json')), MF = JSON.parse(R('canonical/map-fields.json')), G = B.G, MAPS = G.CONQUEST_MAPS;
 const COUNT = {sporeCloud:'sporeCloudCount', tangledRoots:'tangledRootsCount', graspingBriars:'graspingBriarsCount', haunted:'hauntedCount', thunderstorm:'thunderstormCount', awash:'awashCount'};
-const want = (fid, tuned)=>{ const r = Object.assign({}, D._fields[fid].rules); Object.entries(tuned || {}).forEach(([k, v])=>{ if(k === 'count') r[COUNT[fid]] = v; else if(k === 'every') r.funkySporesEvery = v; else r[k] = v; }); return r; };
+const want = (fid, tuned)=>{ const r = Object.assign({}, D._fields[fid].rules); Object.entries(tuned || {}).forEach(([k, v])=>{ if(k === 'count') r[COUNT[D._fields[fid].as || fid]] = v; /* BIOME3 (2026-12-06): a renamed field counts on its base's key */ else if(k === 'every') r.funkySporesEvery = v; else r[k] = v; }); return r; };
 const setOf = r=> Object.keys(D._fields).filter(fid=> Object.entries(D._fields[fid].rules).every(([k, v])=> r[k] === v || (v === true && r[k]) || (k === 'heatLevel' && r.field === 'heatwave' && r.heatLevel > 0))).sort().join('+');
 let fights = 0;
 for(let i = 0; i <= 40; i++){ const e = D[String(i)], mid = e.mapId, map = MAPS.find(m=> m.id === mid);
@@ -45,7 +45,7 @@ ok(bossR('mpd', '18-A-9').heatLevel === 3 && bossR('mpd', '18-A-9').quicksand ==
 ok(bossR('mi', '17-A-4').slippery === 50 && bossR('mi', '17-A-4').field === 'frozen' && !bossR('mi', '17-A-4').icefall && bossR('mi', '17-A-4').dark === 'dark', '3. the Hollow King: Slippery 50 + Frigid + Darkness');
 ok(bossR('mv', '11-A-4').icefall === 25 && bossR('mv', '11-A-4').thunderstorm === 2 && !bossR('mv', '11-A-4').hail, '3. the Roost Mother: Storm 2 a bolt + Gale + Icefall (FIELD4)');
 // the table defaults the file turns off, the backdrops it keeps, the fallback
-{ const r = bossR('mo', '0-B-4'); ok(r.misty === true && r.tangledRootsCount === 2, '4. The Old Bramble boss: Mist kept, Roots ×2'); }
+{ const r = bossR('mo', '0-B-4'); ok(!r.misty && r.tangledRootsCount === 2 && r.haunted && r.hauntedAs === 'owlCalls', '4. The Old Bramble boss: Roots ×2 and Owl Calls; Mist is Map 0\'s own (BIOME3, 2026-12-06; was Mist kept)'); }
 ok(G.fightRules('m4', MAPS.find(m=> m.id === 'm4').nodes.find(x=> x.key === '8-2')).dark === false, '4. Caves & Alcoves 8-2: no Darkness (Landslide + Fog of War)');
 ok(G.fightRules('md', MAPS.find(m=> m.id === 'md').nodes.find(x=> x.key === '18-1')).wind === 'windy', '4. The Glass Dunes keep their Windy backdrop');
 ok(G.fightRules('mt', MAPS.find(m=> m.id === 'mt').nodes.find(x=> x.key === '16-2')).phase === 'cycle', '4. The Pinewood Taiga without The Long Night cycles');

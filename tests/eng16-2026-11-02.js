@@ -33,10 +33,10 @@ function windRound(id, want, wallId){ for(let s = 1; s <= 120; s++){ const {e, P
     e.roundStart(P, 1, so, {}, []); if(e.windSideOf(1) !== want) continue; const ev = []; e.resolveCombat(P, so, {}, ev, 2); return {e, P, F, ev}; } return null; }
 { const r = windRound('x-hwfly', 'head'); const arrows = r ? r.ev.filter(x=> x.type === 'arrow' && x.uid === r.F.uid).length : -1;
   ok(r && arrows === 1, `WIND-2: a Headwind no longer doubles Arrow (${arrows} arrows)`);
-  ok(r && r.ev.some(x=> x.type === 'statusFx' && x.kind === 'headwind' && x.attUid === r.F.uid), 'WIND-2: the Headwind Flyer gets its statusFx headwind (the -1 Attack float)'); }
+  ok(r && !r.ev.some(x=> x.type === 'statusFx' && x.kind === 'headwind'), 'WIND-2: no statusFx headwind any more (BIOME3, 2026-12-06, owner 21:44: a Headwind does nothing)'); }
 { const head = windRound('x-fly3', 'head', 'x-wallw'), tail = windRound('x-fly3', 'tail', 'x-wallw');
   const dmg = r=> { const h = r && r.ev.find(x=> x.type === 'hit' && x.attUid === r.F.uid); return h ? h.dmg : null; };
-  ok(dmg(head) === 2, `WIND-2: a 3-Attack Flyer in a Headwind hits for 2 (${dmg(head)})`);
+  ok(dmg(head) === 3, `WIND-2: a 3-Attack Flyer in a Headwind hits for 3 (BIOME3: no cut; was 2) (${dmg(head)})`);
   ok(dmg(tail) === 3, `WIND-2: in a Tailwind it hits for 3 (${dmg(tail)})`);
   ok(tail && tail.ev.some(x=> x.type === 'statusFx' && x.kind === 'tailwind' && x.quick), 'WIND-2: the Tailwind Flyer is Quick (statusFx tailwind, quick)'); }
 { // calm or Ashy: no cut
@@ -48,11 +48,11 @@ function windRound(id, want, wallId){ for(let s = 1; s <= 120; s++){ const {e, P
   const t = {tail:0, head:0, calm:0}; const {e, P} = mk(77, {wind:'windy'}); spawn(e, P, 1, 'x-wall'); spawn(e, P, 2, 'x-wall');
   for(let r = 1; r <= 1500; r++){ e.roundStart(P, r, so, {}, []); const w = e.windSideOf(1); t[w || 'calm']++; }
   ok(Object.values(t).every(v=> Math.abs(v / 1500 - 1/3) < 0.05), `WIND-2: Windy rolls 1/3 each way or calm (${JSON.stringify(t)})`); }
-ok(/function headwindTwice\(card, pid, side, events\)\{ if\(!\(isHeavyWind\(\) && headwindDouble\(card, pid\)\)\) return false;/.test(eng) /* 2026-11-02 (ENG20-4): off but for a Heavy Headwind */ && /- headwindAtkCut\(card\)\)/.test(eng), 'WIND-2: the engine: headwindTwice is off, effAtk takes the Headwind cut');
-['ui.fx-windy', 'ui.fxx-windy', 'ui.fx-gale', 'ui.wind-head-wing', 'ui.wind-pill-back', 'ui.wind-pill-face'].forEach(k=>
-  ok(TXT[k] && /-1 Attack/.test(TXT[k]) && !/twice/.test(TXT[k]), `WIND-2: ${k} says -1 Attack, not twice`));
+ok(/function headwindTwice\(\)\{ return false; \}/.test(eng) && !/headwindAtkCut\(/.test(eng) /* BIOME3 (2026-12-06, owner 21:44): no cut, no doubling, heavy or not */, 'WIND-2: the engine: headwindTwice is off and effAtk takes no Headwind cut');
+['ui.fx-windy', 'ui.fxx-windy', 'ui.fx-gale', 'ui.wind-pill-back', 'ui.wind-pill-face'].forEach(k=> // BIOME3 (2026-12-06): Quick only, no -1 Attack (ui.wind-head-wing is gone)
+  ok(TXT[k] && /Quick/.test(TXT[k]) && !/-1 Attack/.test(TXT[k]) && !/twice/.test(TXT[k]), `WIND-2: ${k} says Quick, no -1 Attack, not twice`));
 ok(!/Headwind/.test(TXT['ui.fxx-quiet-contemplation']), 'WIND-2: Quiet Contemplation no longer lists the Headwind (nothing to stop)');
-ok(!/trigger twice/.test(app.slice(app.indexOf('function windPillHTML'), app.indexOf('function windPillHTML') + 1200)) && /wind-atk-cut">\$\{lw\.heavy \? '−2⚔' : '−1⚔'\}/.test(app) /* 2026-11-04 (TESTFIX1): ENG20 (2026-11-02) added the heavy wind's −2 */, 'WIND-2: the wind pill and the Headwind wing pip say −1 Attack');
+ok(!/trigger twice/.test(app.slice(app.indexOf('function windPillHTML'), app.indexOf('function windPillHTML') + 1200)) && !/wind-atk-cut/.test(app) /* BIOME3 (2026-12-06): no Headwind pip (was −1⚔ / heavy −2⚔) */, 'WIND-2: the wind pill says no twice, and no Headwind wing pip');
 
 // ---- JJ17: Milling ------------------------------------------------------------------------------------------------------------
 function millRound(lum){ const {e, P} = mk(3); spawn(e, P, 1, 'x-mill'); spawn(e, P, 2, 'x-wallw'); P[1].lumber = lum; const ev = []; e.roundStart(P, 1, so, {}, ev); e.resolveCombat(P, so, {}, ev, 1); return {lum: P[1].lumber, ev}; }

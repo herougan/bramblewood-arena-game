@@ -1161,7 +1161,6 @@
  "Its hits chain lightning on through 2 more enemy units adjacent to the target, {v1} lightning damage each.": "Pukulannya merambatkan petir berantai ke 2 unit musuh lagi yang bersebelahan dengan target, masing-masing {v1} kerusakan petir.",
  "Its hits deal {v1} more damage to Frozen units.": "Pukulannya memberi {v1} kerusakan lebih ke unit yang Beku.",
  "Its hits have a {v1}% chance to {v2} for {v3}.": "Pukulannya berpeluang {v1}% untuk {v2} selama {v3}.",
- "Its hits shove a Ready target back: +{v1} Wait.": "Pukulannya mendorong mundur target yang Siap: +{v1} Tunggu.",
  "Its hits take 1 Attack and knock out one of the target's skills.": "Pukulannya mengambil 1 Serangan dan melumpuhkan salah satu keahlian target.",
  "Its hits Web the target for {v1} round{s}.": "Pukulannya menjerat target dalam Jaring selama {v1} ronde.",
  "Its hits wither: -{v1} max Health a round for 3 rounds, and no healing meanwhile.": "Pukulannya melayukan: −{v1} Nyawa maks per ronde selama 3 ronde, dan tanpa pemulihan selama itu.",
@@ -2726,5 +2725,6 @@
  "Sutler’s Wagon": "Gerobak Pedagang",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "Gerobak pedagang. Ia membeli apa yang tak bisa dibawa para pengembara.",
  "Hampers! A bit of every pack in each.": "Keranjang! Sedikit dari tiap pak di masing-masing.",
- "And one creature from the road, packed on top.": "Dan satu makhluk dari jalan, di paling atas."
+ "And one creature from the road, packed on top.": "Dan satu makhluk dari jalan, di paling atas.",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "Menyerang di Kecepatan 2, bersama Bolt: sebelum serangan lain dan Panah (Kecepatan 0). Unit yang lebih cepat tetap memakai Kecepatannya."
 }

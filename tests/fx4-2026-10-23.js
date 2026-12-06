@@ -109,7 +109,8 @@ const fnSrc = name=>{ const i = app.indexOf('function ' + name + '('); if(i < 0)
   ok((om['sparrow-chick'] || 0) === LBG.G.cardObtainMap(LBG.CARD_DEFS_BASELINE['sparrow-chick']), `EB-1. obtainable from the map DF-1 gives (Map ${om['sparrow-chick'] || 0})`); }
 // ---- the fights: Wildfire Front on 14-6 (savanna) and 20-8 (volcano), one ground fire there
 { const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, node = (mid, k)=> G.CONQUEST_MAPS.find(m=> m.id === mid).nodes.find(n=> n.key === k);
-  for(const [mid, k] of [['m5', '14-6'], ['m11', '20-8']]){ const r = G.fightRules(mid, node(mid, k));
+  ok(!G.fightRules('m11', node('m11', '20-8')).wildfire, '20-8: Wildfire Front left the Sundered Peak (BIOME3, 2026-12-06: Savanna Reaches\' own)');
+  for(const [mid, k] of [['m5', '14-6']]){ const r = G.fightRules(mid, node(mid, k));
     ok(r.wildfire === true && !(Number(r.eruption) > 0) && r.field !== 'heatwave', `${k}: Wildfire Front, no Scorched Ground or Scorching beside it (${r.wildfire}, ${r.eruption}, ${r.field})`); }
   // 2026-12-01 (FIELD3): 20-7 → me 20-A-3 (Map 32 no longer carries Scorched Ground; Map 31 volcano fights do)
   const r7 = G.fightRules('me', node('me', '20-A-3')); ok(Number(r7.eruption) > 0 && !r7.wildfire, 'me 20-A-3 keeps Scorched Ground (was 20-7)'); }

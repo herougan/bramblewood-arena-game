@@ -8,7 +8,8 @@
    "every": "Funky Spores acts every N rounds from round 2"
   },
   "pending": "maps marked pending:true have no fights yet; their node keys are placeholders",
-  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Grit-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7."
+  "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Grit-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7.",
+  "biome3": "2026-12-06 (BIOME3, owner BIOMESURVEY1-3): every map holds a field no other map plays (tests/biome3-2026-12-06.js). A renamed field is a built rule under the map's own name: its rules carry <key>As = its id (arena_app.js FIELD_AS gives the name, icon and art) and \"as\" names the FIELD3 id it renames."
  },
  "_fields": {
   "misty": {
@@ -462,6 +463,314 @@
    },
    "slot": "NEW",
    "built": false
+  },
+  "stillWater": {
+   "name": "Still Water",
+   "rules": {
+    "permaTide": true,
+    "permaTideAs": "stillWater"
+   },
+   "slot": "T",
+   "built": true
+  },
+  "seaSurge": {
+   "name": "Sea Surge",
+   "rules": {
+    "permaTide": true,
+    "rapids": true,
+    "permaTideAs": "seaSurge"
+   },
+   "slot": "T",
+   "built": true,
+   "as": "rapids"
+  },
+  "cypressKnees": {
+   "name": "Cypress Knees",
+   "rules": {
+    "tangledRoots": true,
+    "tangledRootsAs": "cypressKnees"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "tangledRoots"
+  },
+  "mangroveRoots": {
+   "name": "Mangrove Roots",
+   "rules": {
+    "tangledRoots": true,
+    "tangledRootsAs": "mangroveRoots"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "tangledRoots"
+  },
+  "lianas": {
+   "name": "Lianas",
+   "rules": {
+    "tangledRoots": true,
+    "tangledRootsAs": "lianas"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "tangledRoots"
+  },
+  "stranglerFig": {
+   "name": "Strangler Fig",
+   "rules": {
+    "tangledRoots": true,
+    "tangledRootsAs": "stranglerFig"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "tangledRoots"
+  },
+  "eyesInWater": {
+   "name": "Eyes in the Water",
+   "rules": {
+    "haunted": true,
+    "hauntedAs": "eyesInWater"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "haunted"
+  },
+  "owlCalls": {
+   "name": "Owl Calls",
+   "rules": {
+    "haunted": true,
+    "hauntedAs": "owlCalls"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "haunted"
+  },
+  "wolfHowl": {
+   "name": "Wolf Howl",
+   "rules": {
+    "haunted": true,
+    "hauntedAs": "wolfHowl"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "haunted"
+  },
+  "tremors": {
+   "name": "Tremors",
+   "rules": {
+    "haunted": true,
+    "hauntedAs": "tremors"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "haunted"
+  },
+  "echoes": {
+   "name": "Echoes",
+   "rules": {
+    "haunted": true,
+    "hauntedAs": "echoes"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "haunted"
+  },
+  "frogChorus": {
+   "name": "Frog Chorus",
+   "rules": {
+    "haunted": true,
+    "hauntedAs": "frogChorus"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "haunted"
+  },
+  "fernThicket": {
+   "name": "Fern Thicket",
+   "rules": {
+    "undergrowth": true,
+    "undergrowthAs": "fernThicket"
+   },
+   "slot": "G",
+   "built": true,
+   "as": "undergrowth"
+  },
+  "prairieGrass": {
+   "name": "Prairie Grass",
+   "rules": {
+    "undergrowth": true,
+    "undergrowthAs": "prairieGrass"
+   },
+   "slot": "G",
+   "built": true,
+   "as": "undergrowth"
+  },
+  "oceanSwell": {
+   "name": "Ocean Swell",
+   "rules": {
+    "awash": true,
+    "awashAs": "oceanSwell"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "awash"
+  },
+  "driftingFloes": {
+   "name": "Drifting Floes",
+   "rules": {
+    "awash": true,
+    "awashAs": "driftingFloes"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "awash"
+  },
+  "thinIce": {
+   "name": "Thin Ice",
+   "rules": {
+    "slippery": 30,
+    "slipperyAs": "thinIce"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "slippery"
+  },
+  "geyser": {
+   "name": "Geyser",
+   "rules": {
+    "lavaSpout": true,
+    "lavaSpoutAs": "geyser"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "lavaSpout"
+  },
+  "caveIn": {
+   "name": "Cave-in",
+   "rules": {
+    "landslide": 25,
+    "landslideAs": "caveIn"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "landslide"
+  },
+  "waterfallSpray": {
+   "name": "Waterfall Spray",
+   "rules": {
+    "misty": true,
+    "mistyAs": "waterfallSpray"
+   },
+   "slot": "P",
+   "built": true,
+   "as": "misty"
+  },
+  "burrowDust": {
+   "name": "Burrow Dust",
+   "rules": {
+    "misty": true,
+    "mistyAs": "burrowDust"
+   },
+   "slot": "P",
+   "built": true,
+   "as": "misty"
+  },
+  "floodedForest": {
+   "name": "Flooded Forest",
+   "rules": {
+    "highTide": true,
+    "highTideAs": "floodedForest"
+   },
+   "slot": "T",
+   "built": true,
+   "as": "highTide"
+  },
+  "jungleDusk": {
+   "name": "Jungle Dusk",
+   "rules": {
+    "twilight": true,
+    "twilightAs": "jungleDusk"
+   },
+   "slot": "P",
+   "built": true,
+   "as": "twilight"
+  },
+  "glowingFungi": {
+   "name": "Glowing Fungi",
+   "rules": {
+    "sporeCloud": true,
+    "sporeCloudAs": "glowingFungi"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "sporeCloud"
+  },
+  "puffballs": {
+   "name": "Puffballs",
+   "rules": {
+    "sporeCloud": true,
+    "sporeCloudAs": "puffballs"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "sporeCloud"
+  },
+  "monsoon": {
+   "name": "Monsoon",
+   "rules": {
+    "thunderstorm": 1,
+    "thunderstormAs": "monsoon"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "thunderstorm"
+  },
+  "coveTide": {
+   "name": "Cove Tide",
+   "rules": {
+    "tide": true,
+    "tideAs": "coveTide"
+   },
+   "slot": "T",
+   "built": true,
+   "as": "tide"
+  },
+  "risingWater": {
+   "name": "Rising Water",
+   "rules": {
+    "tide": true,
+    "tideAs": "risingWater"
+   },
+   "slot": "T",
+   "built": true,
+   "as": "tide"
+  },
+  "reflections": {
+   "name": "Reflections",
+   "rules": {
+    "mirage": true,
+    "mirageAs": "reflections"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "mirage"
+  },
+  "blackWater": {
+   "name": "Black Water",
+   "rules": {
+    "crushingDepths": true,
+    "crushingDepthsAs": "blackWater"
+   },
+   "slot": "-",
+   "built": true,
+   "as": "crushingDepths"
+  },
+  "tunnelWind": {
+   "name": "Tunnel Wind",
+   "rules": {
+    "tunnelWind": true
+   },
+   "slot": "I",
+   "built": true
   }
  },
  "0": {
@@ -614,14 +923,14 @@
   "mapId": "mp",
   "name": "Lilypad Reach",
   "pool": [
-   "tide",
+   "stillWater",
    "rain",
    "fog",
    "thunderstorm"
   ],
   "fights": {
    "2-A-1": [
-    "tide"
+    "stillWater"
    ],
    "2-A-2": [
     "rain"
@@ -630,7 +939,7 @@
     "fog"
    ],
    "2-A-4": [
-    "tide",
+    "stillWater",
     "rain"
    ],
    "2-A-5": [
@@ -638,14 +947,14 @@
     "fog"
    ],
    "2-A-6": [
-    "tide",
+    "stillWater",
     "fog"
    ]
   },
   "boss": {
    "node": "2-A-7",
    "picks": [
-    "tide",
+    "stillWater",
     "thunderstorm"
    ],
    "tuned": {
@@ -705,7 +1014,7 @@
   "pool": [
    "swampFever",
    "fog",
-   "tangledRoots",
+   "cypressKnees",
    "tide"
   ],
   "fights": {
@@ -716,7 +1025,7 @@
     "fog"
    ],
    "5-3": [
-    "tangledRoots",
+    "cypressKnees",
     "swampFever"
    ],
    "5-4": [
@@ -728,7 +1037,7 @@
    ],
    "5-6": [
     "fog",
-    "tangledRoots"
+    "cypressKnees"
    ]
   },
   "boss": {
@@ -750,7 +1059,7 @@
   "pool": [
    "swampFever",
    "fog",
-   "haunted",
+   "eyesInWater",
    "tangledRoots"
   ],
   "fights": {
@@ -769,25 +1078,25 @@
    ],
    "6-5": [
     "swampFever",
-    "haunted"
+    "eyesInWater"
    ],
    "6-6": [
     "fog",
     "swampFever"
    ],
    "6-7": [
-    "haunted",
+    "eyesInWater",
     "tangledRoots"
    ]
   },
   "boss": {
    "node": "6-8",
    "picks": [
-    "haunted",
+    "eyesInWater",
     "swampFever"
    ],
    "tuned": {
-    "haunted": {
+    "eyesInWater": {
      "count": 2
     }
    }
@@ -886,27 +1195,27 @@
   "mapId": "mr",
   "name": "The Redwood Deep",
   "pool": [
-   "undergrowth",
+   "fernThicket",
    "fog",
    "rain",
    "timberFair"
   ],
   "fights": {
    "13-1": [
-    "undergrowth"
+    "fernThicket"
    ],
    "13-2": [
     "fog"
    ],
    "13-3": [
-    "undergrowth",
+    "fernThicket",
     "timberFair"
    ],
    "13-4": [
     "rain"
    ],
    "13-5": [
-    "undergrowth",
+    "fernThicket",
     "fog"
    ],
    "13-6": [
@@ -914,14 +1223,14 @@
     "timberFair"
    ],
    "13-7": [
-    "undergrowth",
+    "fernThicket",
     "rain"
    ]
   },
   "boss": {
    "node": "13-8",
    "picks": [
-    "undergrowth",
+    "fernThicket",
     "fog"
    ],
    "tuned": {
@@ -935,29 +1244,27 @@
   "mapId": "mo",
   "name": "The Old Bramble",
   "pool": [
-   "misty",
    "tangledRoots",
-   "haunted"
+   "owlCalls",
+   "fog"
   ],
   "fights": {
    "0-B-1": [
-    "misty",
     "tangledRoots"
    ],
    "0-B-2": [
-    "haunted"
+    "owlCalls"
    ],
    "0-B-3": [
-    "misty",
-    "haunted"
+    "owlCalls",
+    "fog"
    ]
   },
   "boss": {
    "node": "0-B-4",
    "picks": [
-    "misty",
     "tangledRoots",
-    "haunted"
+    "owlCalls"
    ],
    "tuned": {
     "tangledRoots": {
@@ -971,7 +1278,7 @@
   "name": "Mangrove Shallows",
   "pool": [
    "tide",
-   "tangledRoots",
+   "mangroveRoots",
    "fog",
    "swampFever25"
   ],
@@ -980,7 +1287,7 @@
     "tide"
    ],
    "9-2": [
-    "tangledRoots"
+    "mangroveRoots"
    ],
    "9-3": [
     "tide",
@@ -988,10 +1295,10 @@
    ],
    "9-4": [
     "tide",
-    "tangledRoots"
+    "mangroveRoots"
    ],
    "9-5": [
-    "tangledRoots",
+    "mangroveRoots",
     "swampFever25"
    ],
    "9-6": [
@@ -1003,7 +1310,7 @@
    "node": "9-7",
    "picks": [
     "tide",
-    "tangledRoots",
+    "mangroveRoots",
     "fog"
    ],
    "tuned": {
@@ -1017,32 +1324,32 @@
   "mapId": "m2",
   "name": "The Sea Grotto",
   "pool": [
-   "rapids",
+   "seaSurge",
    "tide",
    "dark",
    "slippery"
   ],
   "fights": {
    "4-1": [
-    "rapids"
+    "seaSurge"
    ],
    "4-2": [
     "tide",
     "dark"
    ],
    "4-3": [
-    "rapids",
+    "seaSurge",
     "slippery"
    ],
    "4-4": [
-    "rapids",
+    "seaSurge",
     "dark"
    ]
   },
   "boss": {
    "node": "4-5",
    "picks": [
-    "rapids",
+    "seaSurge",
     "slippery"
    ],
    "tuned": {}
@@ -1107,7 +1414,7 @@
    "crushingDepths",
    "dark",
    "highTide",
-   "awash"
+   "oceanSwell"
   ],
   "fights": {
    "10-A-1": [
@@ -1116,11 +1423,11 @@
    ],
    "10-A-2": [
     "highTide",
-    "awash"
+    "oceanSwell"
    ],
    "10-A-3": [
     "crushingDepths",
-    "awash"
+    "oceanSwell"
    ],
    "10-A-4": [
     "dark",
@@ -1145,14 +1452,13 @@
   "mapId": "ml",
   "name": "The Long Grass",
   "pool": [
-   "undergrowth",
+   "prairieGrass",
    "midsummer",
-   "windy",
-   "cloudy"
+   "windy"
   ],
   "fights": {
    "15-1": [
-    "undergrowth"
+    "prairieGrass"
    ],
    "15-2": [
     "windy"
@@ -1161,22 +1467,21 @@
     "midsummer"
    ],
    "15-4": [
-    "undergrowth",
-    "cloudy"
+    "prairieGrass"
    ],
    "15-5": [
     "windy",
     "midsummer"
    ],
    "15-6": [
-    "undergrowth",
+    "prairieGrass",
     "windy"
    ]
   },
   "boss": {
    "node": "15-7",
    "picks": [
-    "undergrowth",
+    "prairieGrass",
     "midsummer",
     "windy"
    ],
@@ -1244,14 +1549,14 @@
    "undergrowth",
    "rain",
    "thunderstorm",
-   "tangledRoots"
+   "lianas"
   ],
   "fights": {
    "14-A-1": [
     "undergrowth"
    ],
    "14-A-2": [
-    "tangledRoots",
+    "lianas",
     "rain"
    ],
    "14-A-3": [
@@ -1388,7 +1693,7 @@
   "pool": [
    "frozen",
    "longNight",
-   "haunted",
+   "wolfHowl",
    "consternation"
   ],
   "fights": {
@@ -1397,12 +1702,12 @@
     "longNight"
    ],
    "16-2": [
-    "haunted",
+    "wolfHowl",
     "consternation"
    ],
    "16-3": [
     "frozen",
-    "haunted"
+    "wolfHowl"
    ],
    "16-4": [
     "longNight",
@@ -1414,7 +1719,7 @@
    ],
    "16-6": [
     "longNight",
-    "haunted"
+    "wolfHowl"
    ]
   },
   "boss": {
@@ -1422,7 +1727,7 @@
    "picks": [
     "frozen",
     "longNight",
-    "haunted"
+    "wolfHowl"
    ],
    "tuned": {
     "frozen": {
@@ -1437,7 +1742,6 @@
   "pool": [
    "frozen",
    "hail",
-   "freezing",
    "windy"
   ],
   "fights": {
@@ -1446,12 +1750,11 @@
     "hail"
    ],
    "17-2": [
-    "freezing",
+    "hail",
     "windy"
    ],
    "17-3": [
-    "frozen",
-    "freezing"
+    "frozen"
    ],
    "17-4": [
     "hail",
@@ -1462,8 +1765,7 @@
     "windy"
    ],
    "17-6": [
-    "hail",
-    "freezing"
+    "hail"
    ],
    "17-7": [
     "frozen",
@@ -1474,8 +1776,8 @@
    "node": "17-8",
    "picks": [
     "frozen",
-    "freezing",
-    "hail"
+    "hail",
+    "windy"
    ],
    "tuned": {
     "frozen": {
@@ -1492,15 +1794,16 @@
    "slippery",
    "dark",
    "freezing",
-   "frozen"
+   "frozen",
+   "tunnelWind"
   ],
   "fights": {
    "17-A-1": [
-    "slippery",
+    "tunnelWind",
     "dark"
    ],
    "17-A-2": [
-    "freezing",
+    "tunnelWind",
     "frozen"
    ],
    "17-A-3": [
@@ -1540,44 +1843,38 @@
   "pool": [
    "frozen",
    "fog",
-   "swampFever",
-   "tangledRoots"
+   "thinIce"
   ],
   "fights": {
    "24-1": [
     "frozen",
-    "swampFever"
+    "thinIce"
    ],
    "24-2": [
-    "fog",
-    "tangledRoots"
+    "fog"
    ],
    "24-3": [
     "frozen",
-    "tangledRoots"
+    "fog"
    ],
    "24-4": [
-    "fog",
-    "swampFever"
+    "thinIce",
+    "fog"
    ],
    "24-5": [
-    "tangledRoots",
-    "swampFever"
+    "frozen"
    ]
   },
   "boss": {
    "node": "24-6",
    "picks": [
     "frozen",
-    "swampFever",
-    "tangledRoots"
+    "fog",
+    "thinIce"
    ],
    "tuned": {
     "frozen": {
      "frostCount": 2
-    },
-    "tangledRoots": {
-     "count": 2
     }
    }
   },
@@ -1685,28 +1982,27 @@
   "mapId": "m21",
   "name": "The Quiet Summit",
   "pool": [
-   "cloudy",
+   "frozen",
    "midsummer",
-   "misty",
    "quietContemplation"
   ],
   "fights": {
    "21-1": [
-    "cloudy"
+    "frozen"
    ],
    "21-2": [
     "midsummer"
    ],
    "21-3": [
-    "misty"
+    "frozen",
+    "midsummer"
    ],
    "21-4": [
-    "midsummer",
-    "cloudy"
+    "midsummer"
    ],
    "21-5": [
-    "misty",
-    "quietContemplation"
+    "quietContemplation",
+    "frozen"
    ]
   },
   "boss": {
@@ -1727,46 +2023,40 @@
   "name": "Rimefire Springs",
   "pool": [
    "frozen",
-   "lavaSpout",
-   "hail",
+   "geyser",
    "sulphurFumes"
   ],
   "fights": {
    "22-1": [
-    "frozen",
-    "hail"
+    "frozen"
    ],
    "22-2": [
     "sulphurFumes",
-    "lavaSpout"
+    "geyser"
    ],
    "22-3": [
     "frozen",
     "sulphurFumes"
    ],
    "22-4": [
-    "hail",
-    "lavaSpout"
+    "geyser"
    ],
    "22-5": [
     "frozen",
-    "lavaSpout"
+    "geyser"
    ],
    "22-6": [
-    "hail",
     "sulphurFumes"
    ],
    "22-7": [
-    "frozen",
-    "hail"
+    "frozen"
    ]
   },
   "boss": {
    "node": "22-8",
    "picks": [
     "frozen",
-    "lavaSpout",
-    "hail"
+    "geyser"
    ],
    "tuned": {
     "frozen": {
@@ -1782,7 +2072,6 @@
   "pool": [
    "heatwave",
    "windy",
-   "ashRain",
    "ashy"
   ],
   "fights": {
@@ -1791,12 +2080,10 @@
     "windy"
    ],
    "19-2": [
-    "ashRain",
     "ashy"
    ],
    "19-3": [
-    "heatwave",
-    "ashRain"
+    "heatwave"
    ],
    "19-4": [
     "windy",
@@ -1825,21 +2112,19 @@
   "mapId": "m9",
   "name": "The Basalt Steps",
   "pool": [
-   "ashy",
    "lavaSpout",
    "sulphurFumes",
    "heatwave"
   ],
   "fights": {
    "19-A-1": [
-    "ashy"
+    "lavaSpout"
    ],
    "19-A-2": [
     "lavaSpout",
     "sulphurFumes"
    ],
    "19-A-3": [
-    "ashy",
     "heatwave"
    ],
    "19-A-4": [
@@ -1847,7 +2132,6 @@
     "heatwave"
    ],
    "19-A-5": [
-    "ashy",
     "lavaSpout"
    ],
    "19-A-6": [
@@ -1855,7 +2139,6 @@
     "heatwave"
    ],
    "19-A-7": [
-    "ashy",
     "sulphurFumes"
    ],
    "19-A-8": [
@@ -1872,7 +2155,7 @@
    "picks": [
     "lavaSpout",
     "heatwave",
-    "ashy"
+    "sulphurFumes"
    ],
    "tuned": {
     "heatwave": {
@@ -1887,29 +2170,25 @@
   "pool": [
    "volcano",
    "sulphurFumes",
-   "haunted",
-   "ashRain"
+   "tremors"
   ],
   "fights": {
    "20-A-1": [
     "volcano",
-    "haunted"
+    "tremors"
    ],
    "20-A-2": [
     "sulphurFumes",
-    "haunted"
+    "tremors"
    ],
    "20-A-3": [
-    "volcano",
-    "ashRain"
+    "volcano"
    ],
    "20-A-5": [
-    "ashRain",
     "sulphurFumes"
    ],
    "20-A-6": [
-    "haunted",
-    "ashRain"
+    "tremors"
    ],
    "20-A-7": [
     "volcano",
@@ -1921,7 +2200,7 @@
    "picks": [
     "volcano",
     "sulphurFumes",
-    "haunted"
+    "tremors"
    ],
    "tuned": {
     "volcano": {
@@ -1939,7 +2218,6 @@
   "pool": [
    "heatwave",
    "windy",
-   "wildfire",
    "ashRain"
   ],
   "fights": {
@@ -1948,7 +2226,6 @@
     "windy"
    ],
    "20-2": [
-    "wildfire",
     "ashRain"
    ],
    "20-3": [
@@ -1956,15 +2233,13 @@
     "ashRain"
    ],
    "20-4": [
-    "windy",
-    "wildfire"
+    "windy"
    ],
    "20-5": [
     "heatwave",
     "windy"
    ],
    "20-6": [
-    "wildfire",
     "ashRain"
    ],
    "20-7": [
@@ -1972,11 +2247,9 @@
     "ashRain"
    ],
    "20-8": [
-    "windy",
-    "wildfire"
+    "windy"
    ],
    "20-9": [
-    "wildfire",
     "windy",
     "ashRain"
    ]
@@ -2005,18 +2278,18 @@
   "name": "Caves & Alcoves",
   "pool": [
    "dark",
-   "landslide",
+   "caveIn",
    "sulphurFumes",
-   "haunted"
+   "echoes"
   ],
   "fights": {
    "8-1": [
     "dark",
-    "landslide"
+    "caveIn"
    ],
    "8-2": [
-    "landslide",
-    "haunted"
+    "caveIn",
+    "echoes"
    ],
    "8-3": [
     "sulphurFumes",
@@ -2024,14 +2297,14 @@
    ],
    "8-4": [
     "dark",
-    "haunted"
+    "echoes"
    ],
    "8-5": [
     "sulphurFumes",
-    "landslide"
+    "caveIn"
    ],
    "8-6": [
-    "haunted",
+    "echoes",
     "sulphurFumes"
    ],
    "8-7": [
@@ -2043,13 +2316,13 @@
    "node": "8-8",
    "picks": [
     "dark",
-    "landslide"
+    "caveIn"
    ],
    "tuned": {
     "dark": {
      "dark": "pitch"
     },
-    "landslide": {
+    "caveIn": {
      "landslide": 50
     }
    }
@@ -2061,7 +2334,7 @@
   "pool": [
    "rapids",
    "slippery",
-   "misty",
+   "waterfallSpray",
    "thunderstorm"
   ],
   "fights": {
@@ -2070,12 +2343,12 @@
     "slippery"
    ],
    "34-2": [
-    "misty",
+    "waterfallSpray",
     "thunderstorm"
    ],
    "34-3": [
     "rapids",
-    "misty"
+    "waterfallSpray"
    ],
    "34-4": [
     "slippery",
@@ -2086,7 +2359,7 @@
     "thunderstorm"
    ],
    "34-6": [
-    "misty",
+    "waterfallSpray",
     "slippery"
    ]
   },
@@ -2108,41 +2381,37 @@
   "mapId": "mbb",
   "name": "Bamboo Forest",
   "pool": [
-   "undergrowth",
+   "tallGrass",
    "rain",
-   "misty",
    "tangledRoots"
   ],
   "fights": {
    "35-1": [
-    "undergrowth",
-    "misty"
+    "tallGrass"
    ],
    "35-2": [
     "rain",
     "tangledRoots"
    ],
    "35-3": [
-    "undergrowth",
+    "tallGrass",
     "rain"
    ],
    "35-4": [
-    "tangledRoots",
-    "misty"
+    "tangledRoots"
    ],
    "35-5": [
-    "undergrowth",
+    "tallGrass",
     "tangledRoots"
    ],
    "35-6": [
-    "rain",
-    "misty"
+    "rain"
    ]
   },
   "boss": {
    "node": "35-7",
    "picks": [
-    "undergrowth",
+    "tallGrass",
     "rain",
     "tangledRoots"
    ],
@@ -2159,13 +2428,13 @@
   "pool": [
    "rain",
    "thunderstorm",
-   "tide",
+   "floodedForest",
    "tangledRoots"
   ],
   "fights": {
    "36-1": [
     "rain",
-    "tide"
+    "floodedForest"
    ],
    "36-2": [
     "thunderstorm",
@@ -2176,7 +2445,7 @@
     "tangledRoots"
    ],
    "36-4": [
-    "tide",
+    "floodedForest",
     "thunderstorm"
    ],
    "36-5": [
@@ -2184,7 +2453,7 @@
     "thunderstorm"
    ],
    "36-6": [
-    "tide",
+    "floodedForest",
     "tangledRoots"
    ]
   },
@@ -2193,7 +2462,7 @@
    "picks": [
     "rain",
     "thunderstorm",
-    "tide"
+    "floodedForest"
    ],
    "tuned": {
     "thunderstorm": {
@@ -2206,38 +2475,35 @@
   "mapId": "r19",
   "name": "Deep Jungle 1 (NEW)",
   "pool": [
-   "tallGrass",
-   "twilight",
+   "jungleDusk",
    "rain",
    "tangledRoots"
   ],
   "fights": {
    "37-1": [
-    "tallGrass",
-    "twilight"
+    "jungleDusk"
    ],
    "37-2": [
     "rain",
     "tangledRoots"
    ],
    "37-3": [
-    "tallGrass",
+    "jungleDusk",
     "rain"
    ],
    "37-4": [
-    "twilight",
     "tangledRoots"
    ],
    "37-5": [
-    "tallGrass",
+    "jungleDusk",
     "tangledRoots"
    ]
   },
   "boss": {
    "node": "37-6",
    "picks": [
-    "tallGrass",
-    "twilight",
+    "jungleDusk",
+    "rain",
     "tangledRoots"
    ],
    "tuned": {
@@ -2252,46 +2518,40 @@
   "mapId": "r20",
   "name": "Deep Jungle 2 (NEW)",
   "pool": [
-   "undergrowth",
-   "swampFever",
-   "graspingBriars",
-   "fog"
+   "longNight",
+   "fog",
+   "stranglerFig"
   ],
   "fights": {
    "38-1": [
-    "undergrowth",
-    "swampFever"
+    "longNight",
+    "stranglerFig"
    ],
    "38-2": [
-    "graspingBriars",
     "fog"
    ],
    "38-3": [
-    "undergrowth",
-    "graspingBriars"
-   ],
-   "38-4": [
-    "swampFever",
+    "stranglerFig",
     "fog"
    ],
+   "38-4": [
+    "longNight"
+   ],
    "38-5": [
-    "undergrowth",
+    "longNight",
     "fog"
    ]
   },
   "boss": {
    "node": "38-6",
    "picks": [
-    "undergrowth",
-    "swampFever",
-    "graspingBriars"
+    "longNight",
+    "fog",
+    "stranglerFig"
    ],
    "tuned": {
-    "graspingBriars": {
+    "stranglerFig": {
      "count": 2
-    },
-    "swampFever": {
-     "swampFever": 75
     }
    }
   },
@@ -2301,45 +2561,39 @@
   "mapId": "r21",
   "name": "Deep Jungle 3 (NEW)",
   "pool": [
-   "haunted",
-   "sporeCloud",
-   "restless",
-   "mirage"
+   "longNight",
+   "glowingFungi",
+   "rain"
   ],
   "fights": {
    "39-1": [
-    "haunted",
-    "restless"
+    "longNight",
+    "glowingFungi"
    ],
    "39-2": [
-    "sporeCloud",
-    "mirage"
+    "rain"
    ],
    "39-3": [
-    "haunted",
-    "sporeCloud"
+    "glowingFungi",
+    "rain"
    ],
    "39-4": [
-    "restless",
-    "mirage"
+    "longNight"
    ],
    "39-5": [
-    "haunted",
-    "mirage"
+    "longNight",
+    "rain"
    ]
   },
   "boss": {
    "node": "39-6",
    "picks": [
-    "haunted",
-    "restless",
-    "sporeCloud"
+    "longNight",
+    "glowingFungi",
+    "rain"
    ],
    "tuned": {
-    "sporeCloud": {
-     "count": 2
-    },
-    "haunted": {
+    "glowingFungi": {
      "count": 2
     }
    }
@@ -2350,42 +2604,39 @@
   "mapId": "r22",
   "name": "Deep Jungle 4 (NEW)",
   "pool": [
-   "undergrowth",
-   "rain",
-   "thunderstorm",
-   "swampFever"
+   "longNight",
+   "monsoon",
+   "rain"
   ],
   "fights": {
    "40-1": [
-    "undergrowth",
-    "swampFever"
+    "longNight",
+    "monsoon"
    ],
    "40-2": [
-    "rain",
-    "thunderstorm"
+    "rain"
    ],
    "40-3": [
-    "undergrowth",
+    "monsoon",
     "rain"
    ],
    "40-4": [
-    "thunderstorm",
-    "swampFever"
+    "longNight"
    ],
    "40-5": [
-    "undergrowth",
-    "thunderstorm"
+    "longNight",
+    "rain"
    ]
   },
   "boss": {
    "node": "40-6",
    "picks": [
-    "undergrowth",
-    "rain",
-    "thunderstorm"
+    "longNight",
+    "monsoon",
+    "rain"
    ],
    "tuned": {
-    "thunderstorm": {
+    "monsoon": {
      "count": 2
     }
    }

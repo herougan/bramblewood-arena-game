@@ -1161,7 +1161,6 @@
  "Its hits chain lightning on through 2 more enemy units adjacent to the target, {v1} lightning damage each.": "Os seus golpes propagam relâmpagos em cadeia por mais 2 unidades inimigas adjacentes ao alvo, {v1} de dano elétrico cada.",
  "Its hits deal {v1} more damage to Frozen units.": "Os seus golpes causam mais {v1} de dano a unidades Congeladas.",
  "Its hits have a {v1}% chance to {v2} for {v3}.": "Os seus golpes têm {v1}% de hipótese de {v2} durante {v3}.",
- "Its hits shove a Ready target back: +{v1} Wait.": "Os seus golpes empurram um alvo Pronto para trás: +{v1} de Espera.",
  "Its hits take 1 Attack and knock out one of the target's skills.": "Os seus golpes tiram 1 de Ataque e anulam uma das habilidades do alvo.",
  "Its hits Web the target for {v1} round{s}.": "Os seus golpes prendem o alvo na Teia durante {v1} ronda(s).",
  "Its hits wither: -{v1} max Health a round for 3 rounds, and no healing meanwhile.": "Os seus golpes murcham: −{v1} de Vida máx. por ronda durante 3 rondas, e entretanto sem cura.",
@@ -2726,5 +2725,6 @@
  "Sutler’s Wagon": "Carroça do Vivandeiro",
  "A sutler’s wagon. It buys what the travellers could not carry on.": "Uma carroça de vivandeiro. Compra o que os viajantes não puderam levar.",
  "Hampers! A bit of every pack in each.": "Cestos! Um pouco de cada pacote em cada um.",
- "And one creature from the road, packed on top.": "E uma criatura da estrada, por cima."
+ "And one creature from the road, packed on top.": "E uma criatura da estrada, por cima.",
+ "Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.": "Ataca com Velocidade 2, com os virotes: antes dos outros golpes e das flechas (Velocidade 0). Uma unidade mais rápida mantém a sua Velocidade."
 }

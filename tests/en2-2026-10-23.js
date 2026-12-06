@@ -143,7 +143,7 @@ function windRound(id, want, wallId){ for(let s = 1; s <= 80; s++){ const {e, P}
     ok(keys.every(k=> p[k]) && cp['Fiddler Crab'], `lang ${code}: EN2 texts and the card name`); });
   const cat = fs.readFileSync(path.join(ROOT, 'docs/effects-catalogue.md'), 'utf8');
   // 2026-11-02 (FIX4, WIND-2 a): the Headwind no longer doubles skills (HEADWIND_HOOKS); the catalogue names its -1 Attack (headwindAtkCut)
-  ok(/Guardian and Taunt reach different units/.test(cat) && /headwindAtkCut/.test(cat),'docs/effects-catalogue.md: Guardian vs Taunt, the wind'); }
+  ok(/Guardian and Taunt reach different units/.test(cat) && /Headwind: nothing/.test(cat) /* BIOME3 (2026-12-06): was headwindAtkCut */,'docs/effects-catalogue.md: Guardian vs Taunt, the wind'); }
 
 console.log(`en2-2026-10-23: ${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);

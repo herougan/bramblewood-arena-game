@@ -24,29 +24,29 @@ const constLine = name=>{ const m = src.match(new RegExp('^const ' + name + ' = 
   const eng0 = o=> Object.assign({isAshy: ()=> false, isWindy: ()=> false, windSideOf: ()=> null}, o || {});
   ctx.matchState = {engine: eng0(), _windNow: {windy:true, mine:true}};
   ok(ctx.liveWindState(1) && ctx.liveWindState(1).k === 'tail', 'the wind from your side: your Flyers have a Tailwind');
-  ok(ctx.liveWindState(2) && ctx.liveWindState(2).k === 'head', '... and the other side\'s a Headwind');
+  ok(ctx.liveWindState(2) === null, '... and the other side\'s Headwind gives no mark (BIOME3, 2026-12-06, owner 21:44: a Headwind does nothing)');
   ctx.matchState._windNow = {windy:true, mine:false};
-  ok(ctx.liveWindState(1).k === 'head' && ctx.liveWindState(2).k === 'tail', 'the other way round when it blows from their side');
+  ok(ctx.liveWindState(1) === null && ctx.liveWindState(2).k === 'tail', 'the other way round when it blows from their side');
   ctx.matchState._windNow = {windy:false, mine:true}; ok(ctx.liveWindState(1) === null && ctx.liveWindState(2) === null, 'a calm round: no marks');
   ctx.matchState = {engine: eng0({isAshy: ()=> true}), _windNow: {windy:true, mine:true}}; ok(ctx.liveWindState(1) === null, 'Ashy grounds the Flyers: no marks');
-  ctx.matchState = {engine: eng0({isWindy: ()=> true, windSideOf: p=> p === 2 ? 'tail' : 'head'})}; ok(ctx.liveWindState(2).k === 'tail' && ctx.liveWindState(1).k === 'head', 'before any wind event: the engine\'s own windSideOf');
+  ctx.matchState = {engine: eng0({isWindy: ()=> true, windSideOf: p=> p === 2 ? 'tail' : 'head'})}; ok(ctx.liveWindState(2).k === 'tail' && ctx.liveWindState(1) === null, 'before any wind event: the engine\'s own windSideOf');
   ctx.matchState = {engine: eng0(), over: true, _windNow: {windy:true, mine:true}}; ok(ctx.liveWindState(1) === null, 'a finished match: no marks');
   ok(ctx.liveWindState(0) === null && ctx.liveWindState(undefined) === null, 'no side (a hand card, the Codex): no marks'); }
 // the engine's rules the marks describe
 // 2026-11-03 (package FIX7, stale since ENG20-4): windSideOf gives 'cross' in a Crosswind (no back or face), so the regex allows that branch.
 ok(/function windSideOf\(pid\)\{ return !windNow \? null : (isCrosswind\(\) \? 'cross' (\/\*[^*]*\*\/ )?: )?\(pid === windFrom \? 'tail' : 'head'\); \}/.test(eng), 'engine: the side the wind blows from is the Tailwind side');
 // 2026-11-06 TESTFIX2: ENG24 (2026-11-04) made Relict pass the wind by: the Headwind / Tailwind lines carry a `!relictOf(card)` / `!e.relict` term
-ok(/function headwindDouble\(card, pid\)\{ return windNow && isFlyingCard\(card\) && !relictOf\(card\) \/\* ENG24 \*\/ && !ashyNow\(\) && windSideOf\(pid\) === 'head'; \}/.test(eng), 'engine: a Headwind doubles a Flyer\'s skills and triggers (not while Ashy)');
+ok(/function headwindTwice\(\)\{ return false; \}/.test(eng) && !/function headwindDouble\(/.test(eng), 'engine: a Headwind doubles nothing (BIOME3, 2026-12-06; was: a Flyer\'s skills and triggers twice)');
 ok(/\(wind && e\.flying && !e\.relict \/\* ENG24 \*\/ && !ashyNow\(\) && windSideOf\(pid\) === 'tail'\) \? 'tailwind'/.test(eng) && /c\.ffCounters = \(c\.ffCounters\|\|0\) \+ 1;/.test(eng), 'engine: a Tailwind gives a Flyer an extra (Fast Forward) turn');
 { const ab = fnSrc('abilityBadges'); ok(!!ab, 'abilityBadges exists');
   ok(/const lw = e\.flying && bopts && bopts\.live \? liveWindState\(bopts\.live\.pid\) : null;/.test(ab), 'a board Flyer asks liveWindState for its side');
   // 2026-10-24 (package BV, owner 17:01 #4): the wind's marks are one pip now (flyerWindPips): wing + boot, or wing + ×2
   const fw = fnSrc('flyerWindPips'); ok(!!fw && /(out\.push\(\.\.\.flyerWindPips\(e, lw\)\)|flyerWindPips\(e, lw\)\.forEach\(h=> put\('flying', h\)\))/.test(ab), 'the Flyer\'s pips come from flyerWindPips'); // 2026-12-03 (TESTFIX24): UIORDER1 (11-28) puts them through put('flying', ...)
   // 2026-11-03 (package FIX7, review m1): the pair's class carries the heavy look (is-heavy), a Heavy Headwind shows −2⚔, a Crosswind its +0/N
-  ok(/class="ab-windpair wind-live wind-tail\$\{/.test(fw) && /class="ab-windpair wind-live wind-head\$\{/.test(fw) && /<b class="wind-x2 wind-atk-cut">\$\{lw\.heavy \? '−2⚔' : '−1⚔'\}<\/b>/.test(fw) /* ENG16 (2026-11-02, WIND-2 a): −1⚔, was ×2 */ && /wind-cross-hp">\+0\/\$\{lw\.hp\}/.test(fw), 'the wing is lit with its boot (Tailwind) or its −1⚔ (Headwind) in one pip');
+  ok(/class="ab-windpair wind-live wind-tail\$\{/.test(fw) && !/wind-head/.test(fw) && !/wind-atk-cut/.test(fw) /* BIOME3 (2026-12-06): no Headwind pip (was −1⚔, ENG16; ×2 before) */ && /wind-cross-hp">\+0\/\$\{lw\.hp\}/.test(fw), 'the wing is lit with its boot (Tailwind) in one pip; a Headwind shows the plain wing');
   ok(/if\(e\.quick && !\(e\.flying && lw && lw\.k === 'tail'\)\)/.test(fw), 'a Tailwind takes the Flyer\'s own Quick boot into the pair');
-  ok(/TX\('ui\.wind-tail-wing'\)/.test(fw) && /TX\('ui\.wind-head-wing'\)/.test(fw) && /TX\('ui\.wind-tail-quick'\)/.test(fw), 'the marks\' titles are TX keys'); }
-['ui.wind-tail-wing', 'ui.wind-head-wing', 'ui.wind-tail-quick'].forEach(k=> ok(texts.includes('"' + k + '": '), 'TX key ' + k));
+  ok(/TX\('ui\.wind-tail-wing'\)/.test(fw) && /TX\('ui\.wind-tail-quick'\)/.test(fw), 'the marks\' titles are TX keys (ui.wind-head-wing gone with the Headwind mark, BIOME3)'); }
+['ui.wind-tail-wing', 'ui.wind-tail-quick'].forEach(k=> ok(texts.includes('"' + k + '": '), 'TX key ' + k));
 ok(/\.ab-tide\.tide-live, \.wind-live\{/.test(tpl), '.wind-live shares the .tide-live highlight rule');
 ok(/pid: live\.pid/.test(src) && /packChainBonus: c\.packChainBonus\|\|0, pid: opts\.pid, /.test(src) /* 2026-11-04 (TESTFIX1): UI3 / UI11 put more fields after pid */, 'the board card passes its side (pid) down to the badges');
 ok(/syncWindField\(matchState\); syncWindBadges\(\);/.test(src) && !!fnSrc('syncWindBadges'), 'the wind event re-marks the Flyers on the board at once (syncWindBadges)');

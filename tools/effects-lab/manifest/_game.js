@@ -19,6 +19,7 @@ def('escapeAttr', s=> (s == null || s === false ? '' : String(s)).replace(/"/g, 
 def('fightSafe', (fn)=>{ try{ return fn(); }catch(e){ return null; } });
 def('pullKillTrigger', ()=>{});
 def('matchFieldRules', m=> (m && m._rules) || {});
+def('fieldAsActive', ()=> null); // 2026-12-06 (BIOME3): the Frightened float asks for a map's renamed Haunted (Owl Calls ...); the Lab plays the plain one
 def('renderBoard', ()=>{}); def('renderHand', ()=>{}); def('updateHqHpDisplay', ()=>{}); def('displayHqDamage', ()=>{});
 def('updateCardHpDisplay', ()=>{}); def('updateCardStatusDisplay', ()=>{}); def('updateCardAtkDisplay', ()=>{}); def('updateCardWaitDisplay', ()=>{});
 def('shakeEl', el=>{ if(!el || typeof gsap === 'undefined') return; const t = el.querySelector('.card-tile') || el; gsap.timeline().to(t, {x:-5, duration:.05}).to(t, {x:5, duration:.07}).to(t, {x:0, duration:.05, clearProps:'x'}); });

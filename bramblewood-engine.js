@@ -1530,6 +1530,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // face (at Player 2's back), 1 in 3 calm. Gale: always strong, 1 in 2 either way. The field texts (WIND_TEXT in arena_app.js) say these odds.
   function rollWind(players, sideOf, events){
     const mode = windMode(); windNow = false; windFrom = 0; windKind = 'normal'; // + a Sandstorm's wind (2026-10-16); ENG20: the kind
+    // BIOME3 (2026-12-06, owner 21:44: "a tunnel map ... perma headwind on the player's side but tailwind on the opposing side"): rules.tunnelWind,
+    // Tunnel Wind: a strong wind every round from Player 2's end (no roll, never heavy or across), so only their Flyers get the Tailwind.
+    if(rules.tunnelWind){ windNow = true; windGusts += 1; windFrom = 2;
+      if(windRound !== turnNo){ windRound = turnNo; if(recordEvents && events) events.push({type:'wind', windy:true, from: sideOf ? sideOf(2) : 'B', round: turnNo, tunnel:true}); } return; }
     if(mode !== 'windy' && mode !== 'gale') return;
     const calm = mode === 'windy' && rnd() < 1/3;
     if(calm){ if(recordEvents && events && windRound !== turnNo){ windRound = turnNo; events.push({type:'wind', windy:false, round: turnNo}); } return; }
@@ -1550,7 +1554,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     out.phase = ph; out.phaseChanges = !!(ph && ph !== getPhase());
     if(permaTide) out.tide = 'flow'; // Perma-tide (2026-10-14)
     else if(tideStart !== null && r > tideStart){ const d = r - tideStart; out.tide = rules.highTide ? ({0:'high', 2:'flow'}[d % 4] || 'ebb') : (d % 2 === 1 ? 'flow' : 'ebb'); }
-    const wm = windMode(); if(wm === 'gale' || wm === 'windy') out.wind = {random:true, mode:wm}; // a roll each round (2026-10-16): which way stays hidden
+    const wm = windMode(); if(rules.tunnelWind) out.wind = {random:false, mode:'tunnel'}; /* BIOME3 (2026-12-06): always from their end */ else if(wm === 'gale' || wm === 'windy') out.wind = {random:true, mode:wm}; // a roll each round (2026-10-16): which way stays hidden
     if(field){ out.field = field.id; out.fieldLeft = field.rounds; }
     const vc = r >= 2 ? volcanoChances(r) : null;
     if(rules.tideSpout && r >= 2) out.tideSpout = true; // a spout bursts somewhere next round (2026-10-14)
@@ -1564,19 +1568,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function isWindy(){ return windNow; }
   function windSideOf(pid){ return !windNow ? null : isCrosswind() ? 'cross' /* ENG20-4: no back or face */ : (pid === windFrom ? 'tail' : 'head'); }
   function isFlyingCard(c){ const e = c && (CARD_DEFS[c.defId]||{}).effects; return !!(e && e.flying); }
-  function headwindDouble(card, pid){ return windNow && isFlyingCard(card) && !relictOf(card) /* ENG24 */ && !ashyNow() && windSideOf(pid) === 'head'; } // Ashy grounds the flyers (2026-10-17)
-  // 2026-10-19 (package RV): Headwind's ×2, unless Quiet Contemplation stills it (logged once per doubling it stops).
-  // ENG16 (2026-11-02, WIND-2 a, owner 11-02: "Wind have been too strong"): the Headwind doubles nothing any more. A Headwind Flyer
-  // swings at -1 Attack instead (headwindAtkCut, read by effAtk); the Tailwind stays Quick. headwindTwice is kept (always false) so the
-  // old call sites (runCustomTriggersAt's On Action, the shots, Snipe) read the same; nothing goes off twice.
-  // ENG20-4 (2026-11-02): a Heavy Headwind brings the doubling back, for its Flyers' active skills only (not under Quiet Contemplation).
-  function headwindTwice(card, pid, side, events){ if(!(isHeavyWind() && headwindDouble(card, pid))) return false; return !quietStills(card, side, events, 'headwind'); }
-  // ENG16 (2026-11-02, WIND-2 a): -1 Attack for a Flyer on the side the strong wind blows INTO (not while Ashy grounds it). Live, never
-  // baked into .atk, like Corrode. Quiet Contemplation leaves it alone (a cut is no doubling).
-  function headwindAtkCut(card){ if(!windNow || !card || !isFlyingCard(card) || ashyNow() || relictOf(card) /* ENG24 */) return 0; const pid = pidOfLive(card); return (pid && windSideOf(pid) === 'head') ? (isHeavyWind() ? EN20.heavyHeadCut : 1) /* ENG20-4: heavy -2 */ : 0; }
-  // EN2 (2026-10-23, owner 17:01 #15: "Btw on headwind - its not action twice but skills twice! Like arrow. (not passives though)"): what a
-  // Headwind doubles is a Flyer's active skills: its Speed-1 shots (Arrow, Fire / Ice Arrow, Twin Shot, Volley, the Bolts, Spitfire), Snipe,
-  // and its On Action skills (Archer's Arrow). Its swing, its passives and its other triggers (On Hit, On Death, On Play ...) go once.
+  // BIOME3 (2026-12-06, owner 21:44: "change Headwind's effect on Flying creatures to not double skill but instead, just have 0 effect"): a
+  // Headwind does nothing to a Flyer, heavy or not (was -1 Attack, ENG16 WIND-2 a; a Heavy Headwind -2 Attack and its active skills twice,
+  // ENG20-4). The Tailwind stays Quick (a Heavy Tailwind + one Fast Forward). headwindTwice is kept (always false) so the old call sites
+  // (runCustomTriggersAt's On Action, the shots, Snipe) read the same.
+  function headwindTwice(){ return false; }
   const HEADWIND_HOOKS = new Set(['onAction']);
   // Seeing (2026-10-13, 10:57 list: "Sun-shyness ... Blind during the day. Night-blindness - blind at night. Perma-blind in cave.
   // ... normal units are only blind in complete darkness"): night alone no longer dims anyone. A unit swings blind (misses 1 in
@@ -2670,7 +2666,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     });
   }
   // 2026-10-17: one rule for the whole main order. A unit's swing goes at its Speed (c.speed above: its own Speed, Haste, a Haste ally
-  // beside it) on top of a base: Quick 2, everyone else 0. Its shots are separate actions at their family's Speed (shotSpeedOf below).
+  // beside it) on top of a base: Quick 2, everyone else 0 (BIOME3, 2026-12-06: Quick is the higher of 2 and its Speed, not a sum). Its shots are separate actions at their family's Speed (shotSpeedOf below).
   // c.speed (the board's badge) leaves the base out; Quick shows as its own boots icon.
   // 2026-11-16 (ARROW1, owner 11-16 23:10: "Arrows are slower than normal speed (speed 0), while Bolts are faster, at speed 2"): the
   // owner's numbers are the engine's (Quick 2 since ENG27): a Bolt shot (BOLT_SHOT_KEYS) goes at 2, with Quick swings (by column).
@@ -2685,7 +2681,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // slowRank). ARROW1 (2026-11-16): a unit with an arrow and a bolt has two shot actions, each at its family's Speed (fam 'arrow' / 'bolt';
   // no fam: the old single action, at 2 when it has a bolt).
   const BLITZ_SPEED = 10;
-  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = (e.quick && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); return (Number(c && c.speed)||0) + (e.blitz ? BLITZ_SPEED : quickNow ? 2 : 0); }
+  // BIOME3 (2026-12-06, owner 21:44: "if a unit gains quick (speed = 2) while it has speed >2, it stacks like ... Max(N, 2)"): Quick swings at
+  // the higher of its Speed and 2, never lower (was Speed + 2). Blitz still adds its 10.
+  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = (e.quick && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
   // POWDER1 (2026-11-17, owner 11-17 17:32, OWN-1117-1: "Powders would be Speed -1 actions"): a powder puff (POWDERS) goes at -1, after the arrows.
   const POWDER_SPEED = -1;
   function shotSpeedOf(c, fam){ const e = effectsOf(c); return e.blitz ? BLITZ_SPEED : fam === 'powder' ? POWDER_SPEED : (fam === 'bolt' || (fam !== 'arrow' && BOLT_SHOT_KEYS.some(k=> e[k]))) ? SHOT_SPEED : 0; }
@@ -4480,7 +4478,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function dauntOf(card){ const c0 = Math.max(0, (card && card.dauntN)||0); const d = card && card.daunts; if(!d || !d.length) return c0; let t = c0; for(const x of d) if(x.until >= combatNo) t += x.n; return t; } // + Render's Daunt counters (EN8, 2026-10-25)
   function en8DauntUse(card, events, sideOf, pid, why){ if(!card || !(card.dauntN > 0)) return; card.dauntN -= 1; if(recordEvents && events) events.push({type:'statusFx', kind:'dauntFade', side:sideOf ? sideOf(pid) : undefined, targetUid:card.uid, targetDefId:card.defId, left:card.dauntN, why}); }
   function effAtk(card){
-    const base = Math.max(0, (card.atk||0) + (card.rallyBonus||0) + (card.worshipBonus||0) + (card.natureBonus||0) + (card.packBonus||0) + (card.kinBonus||0) + (card.sk1Atk||0) /* Formation / Isolation (SK1) */ + hoardBonus(card) - (card.corrode||0) - dauntOf(card) - sk3StenchOf(card) - headwindAtkCut(card)); /* - a Headwind (ENG16, 2026-11-02, WIND-2) */ // + Hoard N (2026-10-17); - Stench (2026-10-19, package SK3)
+    const base = Math.max(0, (card.atk||0) + (card.rallyBonus||0) + (card.worshipBonus||0) + (card.natureBonus||0) + (card.packBonus||0) + (card.kinBonus||0) + (card.sk1Atk||0) /* Formation / Isolation (SK1) */ + hoardBonus(card) - (card.corrode||0) - dauntOf(card) - sk3StenchOf(card)); /* BIOME3 (2026-12-06): no Headwind cut any more (was - headwindAtkCut, ENG16) */ // + Hoard N (2026-10-17); - Stench (2026-10-19, package SK3)
     // Stagger (2026-09-24): applied as a final multiplier on top of Corrode, same relationship
     // Shock's 1.5x has to computeHitDamage's own base-damage calc — floor (not round/ceil) so a
     // staggered hit always rounds toward the weaker outcome, never back up to its pre-stagger value.
@@ -7482,8 +7480,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(recordEvents && events) events.push({type:'statusFx', kind:'toxin', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n, total:t.toxin}); }
     if(t && t.hp > 0 && e.weaken){ const n = Math.min(w2N(attDef, 'weaken'), Math.max(0, t.atk||0)); if(n > 0){ t.atk -= n; t.baseAtk = Math.max(0, (t.baseAtk||0) - n);
       if(recordEvents && events) events.push({type:'statusFx', kind:'weaken', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n}); } }
-    if(t && t.hp > 0 && e.bulldoze && !t.cageOf && !(t.wait > 0)){ /* a Ready unit only, so a shove can't lock a unit out for good */ const n = w2N(attDef, 'bulldoze'); t.wait = (t.wait||0) + n; t._bulldozeHold = true; /* this round's upkeep doesn't tick it straight back off */
-      if(recordEvents && events) events.push({type:'statusFx', kind:'bulldoze', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n}); }
+    // BIOME3 (2026-12-06, owner 21:56): Bulldoze no longer shoves (+N Wait on a Ready target, 2026-10-16); its swing ploughs on to the centre (resolveCombat).
     if(t && t.hp > 0 && e.tangle) tangleUnit(att, t, w2N(attDef, 'tangle'), side, tSide, events); // ENG9 (2026-10-26, G25): Tangled (was Bound)
     if(t && t.hp > 0 && e.strangle) bindUnit(att, t, 1, w2N(attDef, 'strangle'), side, tSide, events);
     if(t && t.hp > 0 && e.constrict) constrictUnit(att, t, 1, w2N(attDef, 'constrict'), side, tSide, events); // ENG36 (2026-11-08)
@@ -7790,7 +7787,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   //     burnPerHit (1) Burn (stacking; 1 fire at each round's start, one counter off a tick). Field fire lights nothing. A unit that resists fire
   //     (Resist, Immune, Dry) never burns. A water hit puts Burn out.
   //   Stop, Drop and Roll (effects.dropRoll): when it would start Burning it rolls instead: no Burn, Wait +1. The hit's damage still lands.
-  const EN20 = Object.assign({burnRounds:2, burnPerHit:1 /* ENG28 (2026-11-07) */, burnDmg:1, rollWait:1, crossHp:2, heavyCrossHp:5, heavyHeadCut:2, lumberFeastN:3}, (opts && opts.eng20) || {});
+  const EN20 = Object.assign({burnRounds:2, burnPerHit:1 /* ENG28 (2026-11-07) */, burnDmg:1, rollWait:1, crossHp:2, heavyCrossHp:5, lumberFeastN:3} /* BIOME3 (2026-12-06): heavyHeadCut gone (a Headwind does nothing) */, (opts && opts.eng20) || {});
   function en20Ev(card, kind, extra){ if(!recordEvents || !shieldEvents || !card) return; const pid = ownerPidOfCard(card), side = shieldSideOf ? shieldSideOf(pid) : (pid===1 ? 'A' : 'B');
     shieldEvents.push(Object.assign({type:'statusFx', kind, side, attUid:card.uid, attDefId:card.defId, targetSide:side, targetUid:card.uid, targetDefId:card.defId}, extra || {})); }
   function en20Elements(card, y, dmgType, ignite){
@@ -10638,7 +10635,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.invincible>0) c.invincible -= 1; // Invincible N / Invisible N (2026-10-16): one of its first N rounds is over
       if(c.invisible>0) c.invisible -= 1;
       if(c.diveAloft != null && combatNo > c.diveAloft){ c.diveAloft = null; if(recordEvents && events) events.push({type:'diveLand', side:sideOf(pl.id), uid:c.uid, defId:c.defId, mode:c.diveMode}); } // EN7 (2026-10-24): a diver that could not strike lands
-      let moltedNow = !!c._bulldozeHold; c._bulldozeHold = false; // Molting / Bulldoze (2026-10-16): Wait gained this round isn't ticked straight back off below
+      let moltedNow = false; // Molting (2026-10-16): Wait gained this round isn't ticked straight back off below (BIOME3, 2026-12-06: Bulldoze no longer adds Wait)
       // Shedding N (2026-10-13, user: "the idea of molting or shedding - getting stronger as time progresses"): every N rounds on the
       // field it sheds its skin: +1/+1 for good, and Poison, Bleed, Corrosion, Scar and Expose fall away with the old skin.
       { const shN = Number(((CARD_DEFS[c.defId]||{}).effects||{}).shedding === true ? 3 : ((CARD_DEFS[c.defId]||{}).effects||{}).shedding) || 0;
@@ -11441,8 +11438,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!pass){ const flow = tideRising(), wind = isWindy(); // strong wind: the Flyers on the Tailwind side get the extra turn (2026-10-13)
       if(flow || wind) for(const pid of [1,2]){ const pl = players[pid]; if(!pl) continue;
         for(const c of upkeepUnitsOf(pl)){ if(!c || !(c.hp > 0) || c._speedCombat === combatNo) continue; const e = (CARD_DEFS[c.defId]||{}).effects || {}; // + a raid's middle / back rows (2026-10-19, RR)
-          // ENG16 (2026-11-02, WIND-2 a): a Headwind Flyer is told it swings at -1 Attack this round (the cut itself lives in effAtk).
-          if(wind && e.flying && !ashyNow() && windSideOf(pid) === 'head' && !(flow && e.swimmer)){ c._speedCombat = combatNo; if(recordEvents && events) events.push({type:'statusFx', kind:'headwind', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount: isHeavyWind() ? -EN20.heavyHeadCut : -1, heavy: isHeavyWind() || undefined /* ENG20-4 */}); continue; }
+          // BIOME3 (2026-12-06): a Headwind Flyer gets nothing (no -1 Attack and no 'headwind' event any more; was ENG16, WIND-2 a).
           const why = (flow && e.swimmer && (e.swimmer === 'quickAttack' || (e.swimmerGrant && e.swimmerGrant.fastForward))) ? 'swimmer' : (wind && e.flying && !e.relict /* ENG24 */ && !ashyNow() && windSideOf(pid) === 'tail') ? 'tailwind' : null; if(!why) continue; // no Tailwind while Ashy (2026-10-17)
           // EN2 (2026-10-23, owner 17:34 #15: "Wind doesnt give flyers fast-forwards! Just quick. Fast forwards doesn't allow a 'waiting'
           // unit to attack."): a Tailwind Flyer is Quick this round (its swing at Speed 2, swingSpeedOf: _windQuick), not a Fast Forward
@@ -12468,6 +12464,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           .sort((x, y)=> x - y), (x, y)=> lanesO.dist(x) - lanesO.dist(y), 7, true); // ENG38 (2026-11-09): the 7 nearest, a tie for the last place at random (was: the left one)
           if(cols.length && recordEvents && events) events.push({type:'statusFx', kind:'octolash', side:mySide, attUid:a.att.uid, attDefId:a.att.defId, targetUid:a.att.uid, targetDefId:a.att.defId, amount:cols.length + 1});
           cols.forEach(c=>{ const lt = liveEnemyCols[c]; if(extraHitBlind(lt && lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'octolash', targetUid: lt && lt.card ? lt.card.uid : null}); return; } forkStrike(c, false, 'octolash'); swingLanded = true; }); }
+      // Bulldoze (BIOME3, 2026-12-06, owner 21:56: "Bulldoze: Now instead, the creature's attack deals damage from opposing all the way to the
+      // centre."): the swing ploughs on from the unit it strikes to the centre column (0: the middle of every board, open or Collapse), the centre
+      // included. Each enemy on the way takes the full hit with its on-hit effects (forkStrike) and rolls its own miss and dodge; a miss on the
+      // main swing doesn't stop it. A unit struck in the centre: nothing more. Was (2026-10-16): +N Wait on a Ready target; N no longer counts.
+      if(attDef.effects && attDef.effects.bulldoze && target && target.kind === 'card' && Number(target.col) && !target.reserveRow){
+        const st = target.col > 0 ? -1 : 1;
+        for(let c = target.col + st; st > 0 ? c <= 0 : c >= 0; c += st){ const lt = liveEnemyCols[c]; if(!(lt && lt.kind === 'card' && lt.card && lt.card.hp > 0)) continue;
+          if(extraHitBlind(lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'bulldoze', targetUid:lt.card.uid}); continue; }
+          forkStrike(c, false, 'bulldoze'); swingLanded = true; } }
       // Fork / Trident / Pitchfork prongs (2026-10-15, see prongSpec above): the other nearest units in range. A miss or dodge on
       // the main swing never cancels them (2026-10-12, user: "When the Fork unit misses, it should still continue to hit L and R");
       // Blind and the dark roll once per prong.

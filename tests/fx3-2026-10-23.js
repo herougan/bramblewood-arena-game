@@ -54,7 +54,9 @@ for(const L of [1, 2, 3]){ const {e, P} = mk({field:'heatwave', heatLevel:L}); c
 const B = require('../tools/lib_bramble.js'), G = B.G;
 const node = (mid, key)=> G.CONQUEST_MAPS.find(m=> m.id === mid).nodes.find(n=> n.key === key);
 // 2026-12-01 (FIELD3): 20-5 → 20-2, 20-7 → 20-4 (Map 32 wildfire fights), 20-10 → 20-R (the Map 32 world boss, Eruption 3): 20-5/20-7/20-10 carry no ground fire any more
-['20-2', '20-6', '20-4', '20-8', '20-9', '20-R'].forEach(k=>{ const r = G.fightRules('m11', node('m11', k));
+// BIOME3 (2026-12-06, BIOMESURVEY1-3): Wildfire Front left the Sundered Peak (Savanna Reaches' own field), so 20-2 / 20-4 / 20-6 / 20-8 / 20-9 carry no ground fire
+['20-2', '20-6', '20-4', '20-8', '20-9'].forEach(k=>{ const r = G.fightRules('m11', node('m11', k)); ok(!r.wildfire && r.field !== 'heatwave', `3. ${k}: no Wildfire Front any more, no Scorching (${r.field}, ${r.wildfire})`); });
+['20-R'].forEach(k=>{ const r = G.fightRules('m11', node('m11', k));
   ok((Number(r.eruption) > 0 || r.wildfire) && r.field !== 'heatwave' && !r.heatLevel, `3. ${k}: one ground fire (Scorched Ground, or Wildfire Front since FX4), no Scorching on top (${r.field}, ${r.eruption}, ${r.wildfire})`); });
 // 2026-12-01 (FIELD3): 22-7 → me 20-A-3 (Map 31 volcano; the 22 map's fights carry no ground fire now)
 { const r = G.fightRules('me', node('me', '20-A-3')); ok(Number(r.eruption) > 0 && r.field !== 'heatwave', '3. me 20-A-3: one ground fire too'); }

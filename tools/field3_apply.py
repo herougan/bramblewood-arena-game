@@ -27,7 +27,7 @@ EXTRA_KEYS = ['heatLevel', 'phaseLen', 'canopy', 'leylines3', 'frostCount', 'fro
 def rules_of(fid, fields, tuned):
     r = dict(fields[fid]['rules'])
     for k, v in (tuned or {}).items():
-        if k == 'count': r[COUNT_KEY[fid]] = v
+        if k == 'count': r[COUNT_KEY[fields[fid].get('as', fid)]] = v  # BIOME3 (2026-12-06): a renamed field counts on its base's key
         elif k == 'every' and fid == 'funkySpores': r['funkySporesEvery'] = v
         else: r[k] = v
     return r

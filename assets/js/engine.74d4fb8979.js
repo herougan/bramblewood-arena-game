@@ -1325,6 +1325,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   let windNow = false, windFrom = 0, windGusts = 0, windRound = -1;
   function rollWind(players, sideOf, events){
     const mode = windMode(); windNow = false; windFrom = 0; windKind = 'normal';
+    if(rules.tunnelWind){ windNow = true; windGusts += 1; windFrom = 2;
+      if(windRound !== turnNo){ windRound = turnNo; if(recordEvents && events) events.push({type:'wind', windy:true, from: sideOf ? sideOf(2) : 'B', round: turnNo, tunnel:true}); } return; }
     if(mode !== 'windy' && mode !== 'gale') return;
     const calm = mode === 'windy' && rnd() < 1/3;
     if(calm){ if(recordEvents && events && windRound !== turnNo){ windRound = turnNo; events.push({type:'wind', windy:false, round: turnNo}); } return; }
@@ -1343,7 +1345,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     out.phase = ph; out.phaseChanges = !!(ph && ph !== getPhase());
     if(permaTide) out.tide = 'flow';
     else if(tideStart !== null && r > tideStart){ const d = r - tideStart; out.tide = rules.highTide ? ({0:'high', 2:'flow'}[d % 4] || 'ebb') : (d % 2 === 1 ? 'flow' : 'ebb'); }
-    const wm = windMode(); if(wm === 'gale' || wm === 'windy') out.wind = {random:true, mode:wm};
+    const wm = windMode(); if(rules.tunnelWind) out.wind = {random:false, mode:'tunnel'};   else if(wm === 'gale' || wm === 'windy') out.wind = {random:true, mode:wm};
     if(field){ out.field = field.id; out.fieldLeft = field.rounds; }
     const vc = r >= 2 ? volcanoChances(r) : null;
     if(rules.tideSpout && r >= 2) out.tideSpout = true;
@@ -1357,9 +1359,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function isWindy(){ return windNow; }
   function windSideOf(pid){ return !windNow ? null : isCrosswind() ? 'cross'   : (pid === windFrom ? 'tail' : 'head'); }
   function isFlyingCard(c){ const e = c && (CARD_DEFS[c.defId]||{}).effects; return !!(e && e.flying); }
-  function headwindDouble(card, pid){ return windNow && isFlyingCard(card) && !relictOf(card)   && !ashyNow() && windSideOf(pid) === 'head'; }
-  function headwindTwice(card, pid, side, events){ if(!(isHeavyWind() && headwindDouble(card, pid))) return false; return !quietStills(card, side, events, 'headwind'); }
-  function headwindAtkCut(card){ if(!windNow || !card || !isFlyingCard(card) || ashyNow() || relictOf(card)  ) return 0; const pid = pidOfLive(card); return (pid && windSideOf(pid) === 'head') ? (isHeavyWind() ? EN20.heavyHeadCut : 1)   : 0; }
+  function headwindTwice(){ return false; }
   const HEADWIND_HOOKS = new Set(['onAction']);
   function darkCasterLive(players){ const P = players || curPlayers; if(!P) return false;
     return [1, 2].some(pid=> P[pid] && P[pid].row && allBoardCards(P[pid]).some(c=> c && !c.gap && c.hp > 0 && ((CARD_DEFS[c.defId]||{}).effects||{}).castDarkness)); }
@@ -2091,7 +2091,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   const SHOT_SPEED = 2;
   const BLITZ_SPEED = 10;
-  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = (e.quick && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); return (Number(c && c.speed)||0) + (e.blitz ? BLITZ_SPEED : quickNow ? 2 : 0); }
+  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = (e.quick && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
   const POWDER_SPEED = -1;
   function shotSpeedOf(c, fam){ const e = effectsOf(c); return e.blitz ? BLITZ_SPEED : fam === 'powder' ? POWDER_SPEED : (fam === 'bolt' || (fam !== 'arrow' && BOLT_SHOT_KEYS.some(k=> e[k]))) ? SHOT_SPEED : 0; }
   const NOT_A_HIT = new Set(['poison', 'bleed', 'decay', 'curse', 'recoil']);
@@ -3170,7 +3170,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function dauntOf(card){ const c0 = Math.max(0, (card && card.dauntN)||0); const d = card && card.daunts; if(!d || !d.length) return c0; let t = c0; for(const x of d) if(x.until >= combatNo) t += x.n; return t; }
   function en8DauntUse(card, events, sideOf, pid, why){ if(!card || !(card.dauntN > 0)) return; card.dauntN -= 1; if(recordEvents && events) events.push({type:'statusFx', kind:'dauntFade', side:sideOf ? sideOf(pid) : undefined, targetUid:card.uid, targetDefId:card.defId, left:card.dauntN, why}); }
   function effAtk(card){
-    const base = Math.max(0, (card.atk||0) + (card.rallyBonus||0) + (card.worshipBonus||0) + (card.natureBonus||0) + (card.packBonus||0) + (card.kinBonus||0) + (card.sk1Atk||0)   + hoardBonus(card) - (card.corrode||0) - dauntOf(card) - sk3StenchOf(card) - headwindAtkCut(card));
+    const base = Math.max(0, (card.atk||0) + (card.rallyBonus||0) + (card.worshipBonus||0) + (card.natureBonus||0) + (card.packBonus||0) + (card.kinBonus||0) + (card.sk1Atk||0)   + hoardBonus(card) - (card.corrode||0) - dauntOf(card) - sk3StenchOf(card));
     return (card.staggered>0) ? base*0.5 : base;
   }
   let healWork = 0;
@@ -5172,8 +5172,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(recordEvents && events) events.push({type:'statusFx', kind:'toxin', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n, total:t.toxin}); }
     if(t && t.hp > 0 && e.weaken){ const n = Math.min(w2N(attDef, 'weaken'), Math.max(0, t.atk||0)); if(n > 0){ t.atk -= n; t.baseAtk = Math.max(0, (t.baseAtk||0) - n);
       if(recordEvents && events) events.push({type:'statusFx', kind:'weaken', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n}); } }
-    if(t && t.hp > 0 && e.bulldoze && !t.cageOf && !(t.wait > 0)){   const n = w2N(attDef, 'bulldoze'); t.wait = (t.wait||0) + n; t._bulldozeHold = true;
-      if(recordEvents && events) events.push({type:'statusFx', kind:'bulldoze', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n}); }
     if(t && t.hp > 0 && e.tangle) tangleUnit(att, t, w2N(attDef, 'tangle'), side, tSide, events);
     if(t && t.hp > 0 && e.strangle) bindUnit(att, t, 1, w2N(attDef, 'strangle'), side, tSide, events);
     if(t && t.hp > 0 && e.constrict) constrictUnit(att, t, 1, w2N(attDef, 'constrict'), side, tSide, events);
@@ -5410,7 +5408,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'statusFx', kind:'unitShield', side:sideOf(pid), attDefId:src ? src.defId : c.defId, attUid:src ? src.uid : c.uid, targetSide:sideOf(pid), targetDefId:c.defId, targetUid:c.uid, amount:n, total:c.shield});
     return n;
   }
-  const EN20 = Object.assign({burnRounds:2, burnPerHit:1  , burnDmg:1, rollWait:1, crossHp:2, heavyCrossHp:5, heavyHeadCut:2, lumberFeastN:3}, (opts && opts.eng20) || {});
+  const EN20 = Object.assign({burnRounds:2, burnPerHit:1  , burnDmg:1, rollWait:1, crossHp:2, heavyCrossHp:5, lumberFeastN:3}  , (opts && opts.eng20) || {});
   function en20Ev(card, kind, extra){ if(!recordEvents || !shieldEvents || !card) return; const pid = ownerPidOfCard(card), side = shieldSideOf ? shieldSideOf(pid) : (pid===1 ? 'A' : 'B');
     shieldEvents.push(Object.assign({type:'statusFx', kind, side, attUid:card.uid, attDefId:card.defId, targetSide:side, targetUid:card.uid, targetDefId:card.defId}, extra || {})); }
   function en20Elements(card, y, dmgType, ignite){
@@ -7330,7 +7328,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.invincible>0) c.invincible -= 1;
       if(c.invisible>0) c.invisible -= 1;
       if(c.diveAloft != null && combatNo > c.diveAloft){ c.diveAloft = null; if(recordEvents && events) events.push({type:'diveLand', side:sideOf(pl.id), uid:c.uid, defId:c.defId, mode:c.diveMode}); }
-      let moltedNow = !!c._bulldozeHold; c._bulldozeHold = false;
+      let moltedNow = false;
       { const shN = Number(((CARD_DEFS[c.defId]||{}).effects||{}).shedding === true ? 3 : ((CARD_DEFS[c.defId]||{}).effects||{}).shedding) || 0;
         if(shN > 0 && c.hp > 0){ c.shedAge = (c.shedAge||0) + 1; if(c.shedAge % shN === 0){ c.atk += 1; c.baseAtk = (c.baseAtk||0) + 1; c.maxHp += 1; c.hp += 1; c.poison = 0; c.gpoison = 0;   c.bleed = 0; c.corrode = 0; c.scar = 0; c.exposed = 0; c.exploit = 0;
           if(recordEvents && events) events.push({type:'statusFx', kind:'shed', side:sideOf(pl.id), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(pl.id), targetDefId:c.defId, targetUid:c.uid, amount:1}); } } }
@@ -7871,7 +7869,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!pass){ const flow = tideRising(), wind = isWindy();
       if(flow || wind) for(const pid of [1,2]){ const pl = players[pid]; if(!pl) continue;
         for(const c of upkeepUnitsOf(pl)){ if(!c || !(c.hp > 0) || c._speedCombat === combatNo) continue; const e = (CARD_DEFS[c.defId]||{}).effects || {};
-          if(wind && e.flying && !ashyNow() && windSideOf(pid) === 'head' && !(flow && e.swimmer)){ c._speedCombat = combatNo; if(recordEvents && events) events.push({type:'statusFx', kind:'headwind', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount: isHeavyWind() ? -EN20.heavyHeadCut : -1, heavy: isHeavyWind() || undefined  }); continue; }
           const why = (flow && e.swimmer && (e.swimmer === 'quickAttack' || (e.swimmerGrant && e.swimmerGrant.fastForward))) ? 'swimmer' : (wind && e.flying && !e.relict   && !ashyNow() && windSideOf(pid) === 'tail') ? 'tailwind' : null; if(!why) continue;
           if(why === 'tailwind'){ c._windQuick = combatNo; c._speedCombat = combatNo;
             const hv = isHeavyWind() && !quietStills(c, sideOf(pid), events, 'tailwind'); if(hv) c.ffCounters = (c.ffCounters||0) + 1;
@@ -8459,6 +8456,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           .sort((x, y)=> x - y), (x, y)=> lanesO.dist(x) - lanesO.dist(y), 7, true);
           if(cols.length && recordEvents && events) events.push({type:'statusFx', kind:'octolash', side:mySide, attUid:a.att.uid, attDefId:a.att.defId, targetUid:a.att.uid, targetDefId:a.att.defId, amount:cols.length + 1});
           cols.forEach(c=>{ const lt = liveEnemyCols[c]; if(extraHitBlind(lt && lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'octolash', targetUid: lt && lt.card ? lt.card.uid : null}); return; } forkStrike(c, false, 'octolash'); swingLanded = true; }); }
+      if(attDef.effects && attDef.effects.bulldoze && target && target.kind === 'card' && Number(target.col) && !target.reserveRow){
+        const st = target.col > 0 ? -1 : 1;
+        for(let c = target.col + st; st > 0 ? c <= 0 : c >= 0; c += st){ const lt = liveEnemyCols[c]; if(!(lt && lt.kind === 'card' && lt.card && lt.card.hp > 0)) continue;
+          if(extraHitBlind(lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'bulldoze', targetUid:lt.card.uid}); continue; }
+          forkStrike(c, false, 'bulldoze'); swingLanded = true; } }
       if(prongCols.length){
         prongCols.forEach(ln=>{ const c = ln.col;
           const pT = liveEnemyCols[c];
@@ -26882,7 +26884,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=20b2300a54", "es": "assets/lang/es.js?v=2b9918f1f3", "fr": "assets/lang/fr.js?v=b5f489ea8c", "id": "assets/lang/id.js?v=1d6cb79df7", "it": "assets/lang/it.js?v=63eea65a92", "ja": "assets/lang/ja.js?v=4010ab692a", "ko": "assets/lang/ko.js?v=373c318069", "pt": "assets/lang/pt.js?v=0b8adfafa8", "ta": "assets/lang/ta.js?v=ef894be32e", "tl": "assets/lang/tl.js?v=569fa79efd", "zh-Hans": "assets/lang/zh-Hans.js?v=1b6fa4a087", "zh-Hant": "assets/lang/zh-Hant.js?v=2f30d29b10"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6b1a65f8a0", "es": "assets/lang/es.js?v=91128ae92f", "fr": "assets/lang/fr.js?v=d51ea55ed6", "id": "assets/lang/id.js?v=ea4dcec471", "it": "assets/lang/it.js?v=8bfe941a83", "ja": "assets/lang/ja.js?v=68daac78c4", "ko": "assets/lang/ko.js?v=aff2c6febe", "pt": "assets/lang/pt.js?v=ec36c3f095", "ta": "assets/lang/ta.js?v=c07e9453ae", "tl": "assets/lang/tl.js?v=dea7a688b5", "zh-Hans": "assets/lang/zh-Hans.js?v=3d3fedc09d", "zh-Hant": "assets/lang/zh-Hant.js?v=d4da9f5f3b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28320,17 +28322,15 @@ const TEXT =  {
   "ui.fxx-petrify": "From round 2, for the round.",
   "ui.fx-eruption": "May burn a unit a side for {n}, then 3 rounds of comets.",
   "ui.fxx-eruption": "From round 2. After an eruption the odds reset, and comets hit every unit for 1 fire (fire-resistant units take half).",
-  "ui.fx-windy": "Wind turns each round (back, face, calm): Tailwind Flyers are Quick, Headwind Flyers get -1 Attack.",
-  "ui.fxx-windy": "Each round the wind is at your back, in your face, or calm (1 in 3 each). Tailwind: your Flyers are Quick. Headwind: your Flyers get -1 Attack.",
-  "ui.fx-gale": "Strong wind every round, back or face: Tailwind Flyers are Quick, Headwind Flyers get -1 Attack.",
+  "ui.fx-windy": "Wind turns each round (back, face, calm): Tailwind Flyers are Quick.",
+  "ui.fxx-windy": "Each round the wind is at your back, in your face, or calm (1 in 3 each). Tailwind: your Flyers are Quick. Headwind: no effect.",
+  "ui.fx-gale": "Strong wind every round, back or face: Tailwind Flyers are Quick.",
   "ui.fxx-gale": "It blows a random way: at your back or in your face (1 in 2 each).",
   "ui.fx-swamp-fever": "From round 2, every unit may catch 1 Poison each round ({odds}).",
   "ui.fxx-swamp-fever": "Structures never catch it.",
   "ui.wind-tail-wing": "Flying – Tailwind: Quick this round (swings at Speed 2; a Waiting unit still waits)",
-  "ui.wind-head-wing": "Flying – Headwind: -1 Attack this round",
-  "ui.wind-head-float": "🌬️ Headwind: −1⚔",
-  "ui.wind-pill-back": "Your Flyers are Quick; theirs get -1 Attack.",
-  "ui.wind-pill-face": "Their Flyers are Quick; yours get -1 Attack.",
+  "ui.wind-pill-back": "Your Flyers are Quick.",
+  "ui.wind-pill-face": "Their Flyers are Quick.",
   "ui.wind-tail-quick": "Tailwind: Quick this round (swings at Speed 2)",
   "ui.back-to-home": "Back to Home",
   "ui.home-profile": "Profile",
@@ -30191,18 +30191,17 @@ const TEXT =  {
   "ui.eng20-wind-calm-tip": "Calm: no wind",
   "ui.eng20-wind-heavy-back": "Heavy wind at your back",
   "ui.eng20-wind-heavy-face": "Heavy wind in your face",
-  "ui.eng20-wind-heavy-tail": "Your Flyers are Quick and swing once more first; theirs get -2 Attack, and their shots and skills go off twice.",
-  "ui.eng20-wind-heavy-head": "Their Flyers are Quick and swing once more first; yours get -2 Attack, and your shots and skills go off twice.",
+  "ui.eng20-wind-heavy-tail": "Your Flyers are Quick and swing once more first.",
+  "ui.eng20-wind-heavy-head": "Their Flyers are Quick and swing once more first.",
   "ui.eng20-wind-cross-name": "Crosswind",
   "ui.eng20-wind-heavy-cross-name": "Heavy Crosswind",
   "ui.eng20-wind-cross": "It blows across the board: every Flyer, both sides, +0/2 this round.",
   "ui.eng20-wind-heavy-cross": "It blows hard across the board: every Flyer, both sides, +0/5 this round.",
-  "ui.eng20-wind-codex": "From Map 30 a strong gust can be heavy (1 in 4) or blow across (about 1 in 7). Heavy Tailwind: Flyers Quick and one Fast Forward. Heavy Headwind: Flyers -2 Attack, their shots and skills twice. Crosswind: every Flyer +0/2 for the round (heavy: +0/5).",
+  "ui.eng20-wind-codex": "From Map 30 a strong gust can be heavy (1 in 4) or blow across (about 1 in 7). Heavy Tailwind: Flyers Quick and one Fast Forward. Crosswind: every Flyer +0/2 for the round (heavy: +0/5).",
   "ui.eng20-float-burn": "Burning",
   "ui.eng20-float-douse": "Fire out",
   "ui.eng20-float-roll": "Stop, drop and roll!",
   "ui.eng20-log-burn": "{name} burns for {n}.",
-  "ui.eng20-float-heavy-head": "Heavy Headwind: −2⚔",
   "ui.eng20-float-heavy-tail": "Heavy Tailwind!",
   "ui.eng21-sk-inspiring": "Attacking gives adjacent allies {n} Inspiration: +1 Attack each on every hit of their next turn.",
   "ui.eng21-insp-tip": "Inspiration {n}: +{atk} Attack on every hit of its next turn; kept if it lands none.",
@@ -31129,6 +31128,37 @@ const TEXT =  {
   "ui.packs4c-all-series": "All series",
   "ui.packs4c-series-tip": "Series 0: every card of Maps 0-40. Factions: the faction cards.",
   "ui.packs4c-chip-tip": "The set this card belongs to",
+  "ui.b3-still-water": "Still Water",
+  "ui.b3-sea-surge": "Sea Surge",
+  "ui.b3-cypress-knees": "Cypress Knees",
+  "ui.b3-mangrove-roots": "Mangrove Roots",
+  "ui.b3-lianas": "Lianas",
+  "ui.b3-strangler-fig": "Strangler Fig",
+  "ui.b3-eyes-in-water": "Eyes in the Water",
+  "ui.b3-owl-calls": "Owl Calls",
+  "ui.b3-wolf-howl": "Wolf Howl",
+  "ui.b3-tremors": "Tremors",
+  "ui.b3-echoes": "Echoes",
+  "ui.b3-frog-chorus": "Frog Chorus",
+  "ui.b3-fern-thicket": "Fern Thicket",
+  "ui.b3-prairie-grass": "Prairie Grass",
+  "ui.b3-ocean-swell": "Ocean Swell",
+  "ui.b3-drifting-floes": "Drifting Floes",
+  "ui.b3-thin-ice": "Thin Ice",
+  "ui.b3-geyser": "Geyser",
+  "ui.b3-geyser-text": "From round 2, a geyser scalds a random column: 1 fire damage to the units there, both sides.",
+  "ui.b3-cave-in": "Cave-in",
+  "ui.b3-waterfall-spray": "Waterfall Spray",
+  "ui.b3-burrow-dust": "Burrow Dust",
+  "ui.b3-flooded-forest": "Flooded Forest",
+  "ui.b3-jungle-dusk": "Jungle Dusk",
+  "ui.b3-glowing-fungi": "Glowing Fungi",
+  "ui.b3-puffballs": "Puffballs",
+  "ui.b3-monsoon": "Monsoon",
+  "ui.b3-cove-tide": "Cove Tide",
+  "ui.b3-rising-water": "Rising Water",
+  "ui.b3-reflections": "Reflections",
+  "ui.b3-black-water": "Black Water",
   "ui.nav4-main-menu": "Main Menu",
   "ui.nav4-map": "Map",
   "ui.nav4-camp-grounds": "Camp Grounds",
@@ -31143,7 +31173,12 @@ const TEXT =  {
   "ui.mapsk-dni": "Don't include",
   "ui.mapsk-dni-forestry": "Forestry waits for Map 41",
   "ui.mapsk-dni-magic": "Magic stays off Maps 0-40",
-  "ui.mapsk-sug-lord": "Suggest Lord"
+  "ui.mapsk-sug-lord": "Suggest Lord",
+  "ui.b3-tunnel-wind": "Tunnel Wind",
+  "ui.b3-tunnel-wind-text": "Wind blows from their end every round: their Flyers are Quick (Tailwind); yours fly into a Headwind (no effect).",
+  "ui.b3-tunnel-wind-short": "Their Flyers always Quick",
+  "ui.sk-bulldoze": "Its swing ploughs on to the centre: every enemy on the way takes the full hit.",
+  "ui.sk-bulldoze-codex": "A unit that strikes the centre hits only the centre. Each enemy on the way rolls its own miss and dodge, and takes the hit's effects."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
