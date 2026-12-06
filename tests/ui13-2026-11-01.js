@@ -29,9 +29,9 @@ ok(BABY.length === 21, `the BABY list is read (${BABY.length})`);
 ok(BABY.every(id=> byId[id] && byId[id].kind === 'baby'), 'every BABY card has kind "baby" (' + BABY.filter(id=> !(byId[id] && byId[id].kind === 'baby')).join(', ') + ')');
 const kinds = cards.filter(c=> 'kind' in c);
 ok(kinds.every(c=> c.kind === 'baby') && kinds.length === BABY.length, `only Baby is stored, and only on the list (${kinds.length} cards with a kind)`);
-const K = new Function(fnSrc('cardKindOf') + '\nreturn cardKindOf;')();
-ok(K(byId['caiman-hatchling']) === 'baby' && K(byId['duckling']) === 'baby' && K(byId['otter-paddler']) === 'faction' && K(byId['cobalt-talon-skirmisher']) === 'faction' && K(byId['grass-viper']) === 'base',
-  'cardKindOf: Baby wins (Duckling is a faction starter but Baby), a faction card is Faction, the rest Base');
+const K = new Function('cardSourceOf', fnSrc('isFactionPoolDef') + fnSrc('cardKindOf') + '\nreturn cardKindOf;')(d=> d.source || {kind: 'base'}); // 2026-12-06 (PACKS4-C): Faction = the Factions pool, read through isFactionPoolDef
+ok(K(byId['caiman-hatchling']) === 'baby' && K(byId['duckling']) === 'baby' && K(byId['otter-centurion']) === 'faction' && K(byId['otter-paddler']) === 'base' && K(byId['grass-viper']) === 'base',
+  'cardKindOf: Baby wins (Duckling is a starter but Baby), a Factions-pool card is Faction, the rest (starters too, PACKS4-C) Base');
 ok(/cardKindChipHTML\(d\) \/\* 2026-11-01 \(package UI13, HH1\)/.test(fnSrc('openCardDetail')), 'the card detail shows the kind chip beside the rarity');
 ok(/id="fKind"/.test(app) && /if\(k\.value === 'baby'\) c\.kind = 'baby'; else delete c\.kind;/.test(fnSrc('readEditorFormIntoCard')), 'the editor has a Kind field; Save stores only Baby');
 { const up = fnSrc('rv2Update'), op = fnSrc('pk1OpenMapCards');

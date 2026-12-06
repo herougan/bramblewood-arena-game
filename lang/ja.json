@@ -5255,5 +5255,11 @@
  "Hamper cards": "バスケットのカード",
  "Only in the Wayfarers’ Hamper": "旅人のバスケットだけ",
  "The Wayfarers’ Hamper (from the Sutler’s Wagon)": "旅人のバスケット（従軍商人の荷馬車から）",
- "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "パック1-5から各2枚、さらに{n}枚のバスケットのカードから1枚。"
+ "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "パック1-5から各2枚、さらに{n}枚のバスケットのカードから1枚。",
+ "Series": "シリーズ",
+ "Series 0": "シリーズ0",
+ "Series {n}": "シリーズ{n}",
+ "All series": "全シリーズ",
+ "Series 0: every card of Maps 0-40. Factions: the faction cards.": "シリーズ0：マップ0〜40の全カード。勢力：勢力カード。",
+ "The set this card belongs to": "このカードのセット"
 }

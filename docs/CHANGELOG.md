@@ -4,6 +4,10 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 
 ## 2026-12-06 PACKS4-A2: the 8 Hamper cards take their new rarity and a Map 41 fit
 - Superb Lyrebird Super Rare (4/11, Confuse, learns Flying at Level 2), Migration Leader Very Rare (3/10, Flying + Inspiring), Elder Tortoise and Shepherd Rare, Weaver Bird, Pack Rat Looter, Chipmunk Stockpiler and Osprey Plunger Uncommon; each inside its band at Level 1 and Level 10, Levels 2-9 filled (LVLFILL1). budget2 passes again (it failed on Migration Leader and Elder Tortoise). Tool: tools/packs4a2_2026_12_06.js.
+## 2026-12-06 Package PACKS4-C (Series 0 and Factions, PACKS4-3 a)
+- Every card has a set, worked out by `cardSeriesOf` (never stored; an owner `series` field wins): Series 0 = 573 cards, Factions = the 85-card Factions pool, none for Easter eggs, tokens, materia, heroes and cards not obtainable yet.
+- Codex: a Series select (All series, Series 0, Factions) beside Rarity; the card details carry a set chip. Frames unchanged. Bands view already fixed by PACKS4-A.
+- The "Faction" kind chip now means the Factions pool (the 27 `base` starters read Base, 72 pool cards no longer read Base). `docs/project-state.md`: pack tiers and "packs cost Maple Leaves" corrected. 7 texts x 12 packs; `tests/packs4c-2026-12-06.js`.
 
 ## 2026-12-06 Package FOLD9 (the owner's live card rows 11-19 .. 12-04 folded into cards.json; clearing proposed, not run)
 - 34 whole-card `card_overrides` rows (the owner's saves, laid over cards.json as whole cards, so players saw old stats and names) folded with FOLD8's rule (`tools/fold_server_overrides_2026_12_06.js`): effects on 24 cards, art flags on 3 (with the ADMINREQ1 art stamp), dmgType 3, levelSkills 2, limpet-clinger health, corpse-flower-beetle attack, tardigrade level 7. No deliberate renames: NAME1's names stand. The 154 other rows are already empty patches.

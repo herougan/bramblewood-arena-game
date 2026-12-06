@@ -5256,5 +5256,11 @@
  "Hamper cards": "Cartas do cesto",
  "Only in the Wayfarers’ Hamper": "Só no Cesto dos Viajantes",
  "The Wayfarers’ Hamper (from the Sutler’s Wagon)": "O Cesto dos Viajantes (da Carroça do Vivandeiro)",
- "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "2 de cada pacote 1-5, depois 1 das {n} cartas do cesto."
+ "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "2 de cada pacote 1-5, depois 1 das {n} cartas do cesto.",
+ "Series": "Série",
+ "Series 0": "Série 0",
+ "Series {n}": "Série {n}",
+ "All series": "Todas as séries",
+ "Series 0: every card of Maps 0-40. Factions: the faction cards.": "Série 0: todas as cartas dos mapas 0-40. Facções: as cartas de facção.",
+ "The set this card belongs to": "O conjunto desta carta"
 }
