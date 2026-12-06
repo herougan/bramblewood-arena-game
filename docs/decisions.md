@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**RARPOW1-2. Power creep after Map 20** · Decide · Balance · asked 2026-12-06
+- Against your targets, Maps 1-20 cards sit on the line (median -0.2), but Maps 21-30 are 12 points over and 31-40 13 over: the budget's map term grows cards faster than your -10 to +10 slope. Starters sit 24 under even with their -5.
+  - a) Lower the budget's map term to your slope, then re-fit Maps 21-40 down once cards and skills settle
+  - b) Keep it; over-levels and the RPG layers carry the gap
+  - c) Re-measure at 400 games first, then decide
+- **Default:** a
+
 **BIOME4-1. Maps 21-45: Volcano at 40, pensive 41-45** · Decide · Maps · asked 2026-12-06
 - The volcano run moves to 37-40 and ends at the Sundered Peak, with the Volcano Lair as the submap inside (natural lava tubes). Rimefire Springs leaves the peaks for the taiga lowland (24: hot springs in snow, Frostfen folded in). Then Bamboo 28, a caravan market town 29 and a Legion river fort 30 (gear on natural animals), caves 31, gorge 32, Jungle River 33, Deep Jungle 34-36. 41-45: five quiet maps in the ash after the eruption. Goldfeather and two cities move to 46-49.
   - a) This lineup
