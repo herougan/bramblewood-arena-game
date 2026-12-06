@@ -10,7 +10,7 @@ the core things i want to see ... then one page for art related and one for vfx 
   skills(root, cd)           the Skills and costs view: every skill, its text, cost, range, carriers and first map; triggers and actions
   docs(root, md, anchor, txt)       the 📖 Docs index and the docs it renders
 Text from markdown goes through md (Python-Markdown, escaped); every other string is html-escaped here. No raw tags from the docs."""
-import json, os, re, subprocess, html as H
+import json, re, os, re, subprocess, html as H
 
 E = lambda s: H.escape('' if s is None else str(s))
 GH = 'https://github.com/herougan/bramblewood-arena-game/blob/main/'
@@ -165,16 +165,26 @@ def biomes(root, cd, rd, wants, md):
     mains = sorted([m for m in cd['maps'] if not m['side'] and m['num'] is not None and 0 <= m['num'] <= 40], key=lambda m: m['num'])
     sides = [m for m in cd['maps'] if m['side'] and m['num'] is not None and 0 <= m['num'] <= 40 and m['id'] != 'mtut']
 
+    # 2026-12-06 (HUB6b, owner: "an additional (one) column just for them"): Lord and Signature skills (docs/design/skill-classes-2026-12-06.json) sit in their own entry per map, out of the premieres
+    SKC = 'docs/design/skill-classes-2026-12-06.json'; ls_by_map = {}; ls_names = set()
+    if os.path.exists(os.path.join(root, SKC)):
+        kc = json.load(open(os.path.join(root, SKC), encoding='utf-8'))
+        for kind, icon in (('lord', '👑 Lord'), ('signature', '✒️ Signature')):
+            for e in kc.get(kind, []):
+                mm = re.findall(r'Map (\d+)', e['why']); ls_names.add(re.sub(r'[^a-z]', '', e['name'].lower()))
+                if mm: ls_by_map.setdefault(int(mm[-1]), []).append((icon, e['name']))
+    ls_names |= {'forgedblade'}   # the survey's name for forgeWeapon
+    held = lambda label: re.sub(r'[^a-z]', '', label.lower()) in ls_names
     def prem(n):
         items, words = [], []
         if n in m20:
-            for p in m20[n]['premieres']:
+            for p in [q for q in m20[n]['premieres'] if not held(q['label'])]:
                 tag = 'new, light' if p.get('light') else 'new'
                 if p.get('side'): tag += ', side map'
                 items.append(SLD._chip(p['label'], tag, 'light' if p.get('light') else 'new', p['carriers'])); words += [p['label']] + p['carriers']
             for f in m20[n].get('forms', []) + m20[n].get('kinds', []): items.append(SLD._chip(f, 'form', 'form', [])); words.append(f)
         if n in p40:
-            for p in p40[n]['premieres']:
+            for p in [q for q in p40[n]['premieres'] if not held(q['skill'])]:
                 new = p['type'].lower().startswith('new')
                 items.append(SLD._chip(p['skill'], ('new' if new else 'form') + ', plan', 'new' if new else 'form', p['carriers'])); words += [p['skill']] + p['carriers']
         return (f'<ul class="sl-ps">{"".join(items)}</ul>' if items else '<span class="bm-none">nothing new premieres here</span>'), words
@@ -192,6 +202,7 @@ def biomes(root, cd, rd, wants, md):
         # 2026-12-06 (HUB6): a row keeps its two most important facts; light, day and night, fields, signature animals, themes, verdict and card wants left the build
         dl = []
         if not sub: dl.append(('First-time skills', pw))
+        if not sub and ls_by_map.get(n): dl.append(('Lord / Signature', '<ul class="sl-ps">' + ''.join(f'<li class="sl-p"><b>{E(nm)}</b> <small>{ic}</small></li>' for ic, nm in ls_by_map[n]) + '</ul>')); pwords += [nm for ic, nm in ls_by_map[n]]
         dl.append(('Road balance', _road_cell(t)))
         body = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in dl)
         go = E(json.dumps({'tab': 'cards', 'map': m['id']}))
