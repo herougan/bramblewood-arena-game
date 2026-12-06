@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package UIFIX5 - board frames only on The Morel Hollow; no low rain flash after a rain change
+- Owner 21:44 (#1, #9): the battlefield 9-slice frames are off on every map except The Morel Hollow's (`ART19_FRAME` holds `mu` only; the pictures stay in `art/boardframes/`). At Effects Medium and up, a click after rain turned on or off no longer shows the low-quality rain sheet for a second or two: the redraw added the sheet before the WebGL rain was put back; `lowRainSync` now leaves the rain to the shader at Medium and up. Low, None and reduced motion keep the sheet. Test `tests/uifix5-2026-12-06.js`.
+
 ## 2026-12-06 HUB7: Skill premieres is back in Biomes; the hub names skills as the game does
 - Hub only, no game code (owner 13:32: "add back the list of premier skills per map list", "What does the skill Overwhelm do?"). Biomes has a Skill premieres view beside Field premieres: one row per map in road order (side maps under their map), with the skills that premiere there, the ones its cards use from earlier maps and its Lord / Signature skills. The skill survey's per-map appendix shows in Docs again. Skills carry the game's name (Stampede, not `overwhelm`; Constrict, Sleeping Powder, Progeny, Exploit, Broodmother, Speed) with the data key only in a tooltip; `build.py` checks the view and that no chip shows a data key where a label exists.
 ## 2026-12-06 Package NAV4 - one nav map (Tier 1 pages, one Tier 2 row), one top bar

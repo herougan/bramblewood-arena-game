@@ -10108,9 +10108,7 @@ const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
-const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:'sandy-beach', mc:'feather', mp:'moss', mw:'acid', m8:'acid', mu:'mushroom', mh:'thorn', mo:'root',
-  mk:'kelp', m7:'coral', mj:'coral', m5:'sand', md:'sand', my:'bamboo', mpd:'bone', mt:'pine-bark', m6:'snow', m21:'snow', mi:'ice', mfr:'ice', m10:'feather', mv:'stone', m4:'stone',
-  m3:'lava-rock', m9:'metal', marena:'metal', me:'obsidian', m11:'obsidian', mn:'crystal', mlb:'mud', mjd:'glow-moss', mj1:'crystal', mj2:'bamboo', mj3:'glow-moss', mj4:'glow-moss', m23:'brick', m24:'gold'};
+const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
   if(document.getElementById('art19Css')) return;
   const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
@@ -57335,7 +57333,10 @@ function fxBatchVfx(ev){
 // rain (has-shader) and no pixel-rain layer cover it. It replaces the board's ::after whose sliding background-position repainted the whole board every frame.
 function lowRainSync(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.lowRain) return;
-  FX.V.lowRain(bf, !!m && !m.over && bf.classList.contains('is-raining') && !bf.classList.contains('has-shader') && !bf.querySelector(':scope > .fxv-field'), m && m.resolving);
+  // 2026-12-06 (package UIFIX5, owner: "rain transitions, then I click any button, it turns on the low-qual rain for 1-2s"): a click redraws the board, and the WebGL rain
+  // (has-shader) is only put back by mountBattleWeather further down the same redraw, so the sheet was added for one pass; at Medium and up the shader (or FX.V's pixel rain) is the rain
+  const covered = !!m && !m.testKit && fxAtLeast('med') && shadersEnabled();
+  FX.V.lowRain(bf, !!m && !m.over && bf.classList.contains('is-raining') && !covered && !bf.classList.contains('has-shader') && !bf.querySelector(':scope > .fxv-field'), m && m.resolving);
 }
 function fxHook(name, ...args){
   const FX = window.FX; if(!FX || reducedMotion() || fxLevel() === 'none') return;

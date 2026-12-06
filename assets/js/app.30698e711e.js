@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'a8e37e6fe5b3', BUILD_CARD_HASH = 'd50c3f09b1fc334e829f66d43183b50494178ab41f6fd06f6a4a436a395f1dbe';
+const BUILD_ID = 'fa9bb852975c', BUILD_CARD_HASH = 'd50c3f09b1fc334e829f66d43183b50494178ab41f6fd06f6a4a436a395f1dbe';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7083,9 +7083,7 @@ const ART_V = {"areas/arena":"c9e76f1b83","areas/daily":"66b6a70be3","areas/dung
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
-const ART19_FRAME = {m1:'wood', mf:'wood', mq:'wood', mr:'wood', ml:'brick', mb:'sandy-beach', mc:'feather', mp:'moss', mw:'acid', m8:'acid', mu:'mushroom', mh:'thorn', mo:'root',
-  mk:'kelp', m7:'coral', mj:'coral', m5:'sand', md:'sand', my:'bamboo', mpd:'bone', mt:'pine-bark', m6:'snow', m21:'snow', mi:'ice', mfr:'ice', m10:'feather', mv:'stone', m4:'stone',
-  m3:'lava-rock', m9:'metal', marena:'metal', me:'obsidian', m11:'obsidian', mn:'crystal', mlb:'mud', mjd:'glow-moss', mj1:'crystal', mj2:'bamboo', mj3:'glow-moss', mj4:'glow-moss', m23:'brick', m24:'gold'};
+const ART19_FRAME = {mu:'mushroom'};
 function art19Css(){
   if(document.getElementById('art19Css')) return;
   const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
@@ -42387,7 +42385,8 @@ function fxBatchVfx(ev){
 }
 function lowRainSync(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.lowRain) return;
-  FX.V.lowRain(bf, !!m && !m.over && bf.classList.contains('is-raining') && !bf.classList.contains('has-shader') && !bf.querySelector(':scope > .fxv-field'), m && m.resolving);
+  const covered = !!m && !m.testKit && fxAtLeast('med') && shadersEnabled();
+  FX.V.lowRain(bf, !!m && !m.over && bf.classList.contains('is-raining') && !covered && !bf.classList.contains('has-shader') && !bf.querySelector(':scope > .fxv-field'), m && m.resolving);
 }
 function fxHook(name, ...args){
   const FX = window.FX; if(!FX || reducedMotion() || fxLevel() === 'none') return;
