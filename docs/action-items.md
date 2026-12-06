@@ -54,7 +54,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Later (owner 22:41 #7, "eventually"): assign base and faction cards across the maps ("Next Faction Card" unlock), the map editor previews each
 
 ## ⚖️ Balance (after cards and skills settle; ROAD56-1)
-- [ ] RARPOW1: measure every in-play Maps 0-40 card on the 0-100 power scale against the owner's targets (RARPOW1-1: rarity band, map offset, starters -5); report the outliers and propose rarity moves or stat changes
+- [ ] RARPOW1 (first pass done 12-06: docs/balance/rarpow1-2026-12-06.md; Maps 21-40 about 12 over the slope, decision RARPOW1-2): measure every in-play Maps 0-40 card on the 0-100 power scale against the owner's targets (RARPOW1-1: rarity band, map offset, starters -5); report the outliers and propose rarity moves or stat changes
 - [ ] RARITY2: map the card-testing ratings onto the 0-100 strength score (50 = average) and list every card outside its rarity band (RARITY1-1, owner 11:59); propose rarity moves or number tunes
 - [ ] PRICE4: apply the measured skill prices (PRICE2-1, PRICE3-1, PRICE3-2 and the pipeline measures; owner 11:43 "just update"); his cards keep their skills
 - [ ] FOLD9b: FOLD9-1 b, the owner's 9 cards keep his skills, numbers re-fitted from card testing; rule saved (CLAUDE.md, project-state section 7)
