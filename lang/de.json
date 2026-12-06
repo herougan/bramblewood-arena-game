@@ -5267,5 +5267,15 @@
  "Shoppes": "Läden",
  "Chest": "Truhe",
  "Test Lab": "Testlabor",
- "Flea Market": "Flohmarkt"
+ "Flea Market": "Flohmarkt",
+ "Premieres": "Premiere",
+ "planned Map {n}": "geplant Karte {n}",
+ "No map yet": "Noch keine Karte",
+ "Don't include": "Nicht aufnehmen",
+ "Forestry waits for Map 41": "Forstwirtschaft kommt erst ab Karte 41",
+ "Magic stays off Maps 0-40": "Keine Magie auf Karten 0-40",
+ "Suggest Lord": "Lord vorschlagen",
+ "Suggest New": "Vorschlag NEU",
+ "Blue / red = suggest New": "Blau / rot = Vorschlag NEU",
+ "Red / black = to remove": "Rot / schwarz = entfernen"
 }

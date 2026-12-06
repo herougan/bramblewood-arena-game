@@ -5269,5 +5269,15 @@
  "Shoppes": "Lojas",
  "Chest": "Baú",
  "Test Lab": "Lab de testes",
- "Flea Market": "Feira"
+ "Flea Market": "Feira",
+ "Premieres": "Estreia",
+ "planned Map {n}": "previsto Mapa {n}",
+ "No map yet": "Nenhum mapa ainda",
+ "Don't include": "Não incluir",
+ "Forestry waits for Map 41": "Silvicultura espera pelo Mapa 41",
+ "Magic stays off Maps 0-40": "Sem magia nos Mapas 0-40",
+ "Suggest Lord": "Sugerir Senhor",
+ "Suggest New": "Sugerida NOVA",
+ "Blue / red = suggest New": "Azul / vermelho = sugerida NOVA",
+ "Red / black = to remove": "Vermelho / preto = remover"
 }

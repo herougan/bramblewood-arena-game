@@ -5269,5 +5269,15 @@
  "Shoppes": "Toko-toko",
  "Chest": "Peti",
  "Test Lab": "Lab Uji",
- "Flea Market": "Pasar Loak"
+ "Flea Market": "Pasar Loak",
+ "Premieres": "Debut",
+ "planned Map {n}": "direncanakan Peta {n}",
+ "No map yet": "Belum ada peta",
+ "Don't include": "Jangan disertakan",
+ "Forestry waits for Map 41": "Forestry menunggu Peta 41",
+ "Magic stays off Maps 0-40": "Tanpa sihir di Peta 0-40",
+ "Suggest Lord": "Sarankan Lord",
+ "Suggest New": "Disarankan BARU",
+ "Blue / red = suggest New": "Biru / merah = disarankan BARU",
+ "Red / black = to remove": "Merah / hitam = hapus"
 }

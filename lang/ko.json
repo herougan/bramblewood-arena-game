@@ -5270,5 +5270,15 @@
  "Shoppes": "상점가",
  "Chest": "보관함",
  "Test Lab": "테스트 랩",
- "Flea Market": "벼룩시장"
+ "Flea Market": "벼룩시장",
+ "Premieres": "첫 등장",
+ "planned Map {n}": "예정 맵 {n}",
+ "No map yet": "아직 맵 없음",
+ "Don't include": "넣지 않기",
+ "Forestry waits for Map 41": "임업은 맵 41까지 보류",
+ "Magic stays off Maps 0-40": "맵 0-40에는 마법 없음",
+ "Suggest Lord": "로드 추천",
+ "Suggest New": "추천 신규",
+ "Blue / red = suggest New": "파랑 / 빨강 = 추천 신규",
+ "Red / black = to remove": "빨강 / 검정 = 제거 예정"
 }

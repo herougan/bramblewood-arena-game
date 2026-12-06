@@ -18,7 +18,7 @@ ok(fs.existsSync(path.join(ROOT, 'docs/design/mapui2-2026-11-24.md')), '1. the d
 ok(/typeof MAP_SPECIAL_SKILL_NAMES !== 'undefined' \? MAP_SPECIAL_SKILL_NAMES : \{\}/.test(app), '1. MAP_SPECIAL_SKILL_NAMES is read behind a typeof guard');
 ok(/constrict:'⛓️'/.test(app) && /swift:'🥾'/.test(app) && /onDeathSpawn:'🐛'/.test(app), '1. Constrict ⛓️, Swift 🥾, Progeny 🐛');
 ok(!/if\(d && d\.key === 'swift'\) d\.hidden = true;/.test(app) && /x\.key === 'swift'/.test(app), '1. Swift is pickable again');
-ok(/\.is-new\.is-focus-remove\{background:linear-gradient\(90deg, #2b2b2b 50%, #c62828 50%\)/.test(tpl), '1. To remove is black left, red right');
+ok(/\.is-new\.is-focus-remove\{background:linear-gradient\(90deg, #c62828 50%, #2b2b2b 50%\)/.test(tpl), '1. To remove is red left, black right (2026-12-06, MAPSKILL: left = what it is, right = what it becomes)');
 ok(/@keyframes mfxSway\{0%\{transform:rotate\(0\); opacity:0;\}/.test(tpl), '1. the sway starts at rest (rotate 0, hidden)');
 ok(/translate\(-50%, calc\(52% \+ 2px\)\)/.test(tpl) && /\.abadge\{translate:0 \.06em;\}/.test(tpl), '1. the context pips sit 2 px lower and their numbers .06em lower');
 ok(!/ui32-sk-head is-/.test(app.slice(app.indexOf('function ui19McSkillsHTML'), app.indexOf('// UI19_MC_SKILLS:END'))), '1. no group heading in the skill list');
@@ -77,7 +77,7 @@ async function browser() {
     ok(C.venomPills === 0 && C.thornsPills === 0, '2. a New! or To remove tile wears no Suggested / Sugg. Intro / Intro / Main pill');
     ok(!C.regenLo && C.regenHi, '2. a skill a card learns at level 3 is in the list at 3 and not at 1');
     ok(C.m4venomPills === '0,0', '2. Map 4 Venomous carried by a card wears no Suggested: ' + C.m4venomPills);
-    ok(C.heads === 0 && /is-new,is-add,is-rem,is-sugnew,is-sugg,is-carried/.test(C.legend) /* 2026-11-26 (FIXPACK1): + Suggest New! */, '2. one list; the legend names New!, To add, To remove, Suggest New!, Suggested, Carried: ' + C.legend);
+    ok(C.heads === 0 && /is-new,is-sugnew,is-add,is-rem,is-sugg,is-carried/.test(C.legend) /* 2026-11-26 (FIXPACK1): + Suggest New; 2026-12-06 (MAPSKILL): beside New */, '2. one list; the legend names New!, To add, To remove, Suggest New!, Suggested, Carried: ' + C.legend);
 
     // the rewards of the map only
     const R = await pg.evaluate(() => { adminModeEnabled = true; const maps = mainConquestMaps(); const res = []; maps.slice(0, 12).forEach(m => { const own = new Set((m.nodes || []).map(x => skirmishCode(m.id, x.key))); pk1OpenMapCards(m.id);

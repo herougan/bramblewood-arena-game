@@ -15780,17 +15780,22 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-other{border-color:var(--surface-border); background:transparent; color:var(--ink-muted); opacity:.8;}
 .ui35-pill.is-counter{background:#2f6fd0; color:#fff;} .ui35-pill.is-focus{background:#c62828; color:#fff;} .ui19-sk .ui34-cn{background:color-mix(in srgb, #2f6fd0 24%, transparent);}
 /* ===== 2026-11-24 (package MAPUI2, owner 23:39 #6 #8): one colour rule for the merged skill list. Red = NEW!; red / blue = in the table row, on no card (To add); BLACK left, RED right = NEW! but in neither the row nor its Special / Faction column (To remove; was red left, black right); blue = Suggested / Counter / Codex, on no card; grey = carried (a listed card has it), the side-map and special skills too. The gold level bar sits under the list. ===== */
-.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-new.is-focus-remove{background:linear-gradient(90deg, #2b2b2b 50%, #c62828 50%); border-color:#c62828; border-left-color:#555; color:#fff;}
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-new.is-focus-remove{background:linear-gradient(90deg, #c62828 50%, #2b2b2b 50%); border-color:#555; border-left-color:#c62828; color:#fff;} /* 2026-12-06 (MAPSKILL): left half = what it is (New, red), right half = what it becomes (removed, black) */
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-focus-remove .ui19-sk-main b{color:#fff;}
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-carried, .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-other{border-color:var(--surface-border); border-style:solid; background:color-mix(in srgb, #8a8f99 16%, var(--bg)); color:var(--ink); opacity:1;}
 .uiq2-legend .is-add{border-color:#2f6fd0; border-left-color:#c62828; background:linear-gradient(90deg, color-mix(in srgb, #c62828 40%, var(--bg)) 50%, color-mix(in srgb, #2f6fd0 40%, var(--bg)) 50%);}
-.uiq2-legend .is-rem{border-color:#c62828; border-left-color:#555; background:linear-gradient(90deg, #2b2b2b 50%, color-mix(in srgb, #c62828 60%, var(--bg)) 50%); color:#fff;}
+.uiq2-legend .is-rem{border-color:#555; border-left-color:#c62828; background:linear-gradient(90deg, color-mix(in srgb, #c62828 60%, var(--bg)) 50%, #2b2b2b 50%); color:#fff;}
 .uiq2-legend{grid-template-columns:repeat(3, auto);}
 @media (max-width:560px){ .uiq2-legend{grid-template-columns:1fr 1fr;} }
 /* 2026-11-26 (FIXPACK1, owner 11-25 00:16): Suggest New! (on no earlier map: adding it makes it New!) = blue with a red edge and its own pill; Suggested (carried) stays plain blue */
-.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new{border-color:#c62828; box-shadow:inset 3px 0 0 #c62828;}
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new{background:linear-gradient(90deg, color-mix(in srgb, #3b7de0 40%, var(--bg)) 50%, color-mix(in srgb, #c62828 40%, var(--bg)) 50%); border-color:#c62828; border-left-color:#2f6fd0;} /* 2026-12-06 (MAPSKILL): Suggest New = blue (suggested) | red (becomes New) */
 .ui28-sug.is-sug-new{background:#2f6fd0; box-shadow:0 0 0 1.5px #c62828;}
-.uiq2-legend .is-sugnew{border-color:#c62828; box-shadow:inset 3px 0 0 #c62828; background:color-mix(in srgb, #3b7de0 24%, var(--bg));}
+.uiq2-legend .is-sugnew{border-color:#c62828; border-left-color:#2f6fd0; background:linear-gradient(90deg, color-mix(in srgb, #3b7de0 40%, var(--bg)) 50%, color-mix(in srgb, #c62828 40%, var(--bg)) 50%);}
+/* 2026-12-06 (MAPSKILL): Don't include = black (a rule forbids it here); Lord / Signature = yellow border, Signature with a shiny top-right corner; Suggest Lord inner pill */
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-dni{background:#2b2b2b; border-color:#555; color:#fff;} .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-dni .ui19-sk-main b{color:#fff;}
+.ui35-pill.is-dni{background:#fff; color:#2b2b2b;} .ui35-pill.is-sug-lord{background:#f2c200; color:#2b2b2b;}
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-lord, .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sig{border-color:#f2c200; box-shadow:0 0 0 1px #f2c200;}
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sig{position:relative; overflow:hidden;} .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sig::after{content:''; position:absolute; top:0; right:0; width:12px; height:12px; background:linear-gradient(225deg, #fff 0 38%, #ffe27a 39% 60%, transparent 61%); pointer-events:none;}
 .ui35-pill.is-cx{background:#2f6fd0; color:#fff;}
 .mui2-lv{display:flex; flex-wrap:wrap; align-items:center; gap:3px; margin:6px 0 2px;}
 .mui2-lv-t{font:800 10.5px/1 'Baloo 2',system-ui,sans-serif; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-muted); margin-right:3px;}

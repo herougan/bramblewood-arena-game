@@ -5268,5 +5268,15 @@
  "Shoppes": "Mga Tindahan",
  "Chest": "Baul",
  "Test Lab": "Test Lab",
- "Flea Market": "Flea Market"
+ "Flea Market": "Flea Market",
+ "Premieres": "Unang labas",
+ "planned Map {n}": "planong Mapa {n}",
+ "No map yet": "Wala pang mapa",
+ "Don't include": "Huwag isama",
+ "Forestry waits for Map 41": "Maghihintay ang Forestry hanggang Mapa 41",
+ "Magic stays off Maps 0-40": "Walang magic sa Mapa 0-40",
+ "Suggest Lord": "Imungkahi ang Lord",
+ "Suggest New": "Iminungkahing BAGO",
+ "Blue / red = suggest New": "Asul / pula = iminungkahing BAGO",
+ "Red / black = to remove": "Pula / itim = tanggalin"
 }

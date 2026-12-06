@@ -26882,7 +26882,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5b79fce28c", "es": "assets/lang/es.js?v=78e44f6c75", "fr": "assets/lang/fr.js?v=835051fb6d", "id": "assets/lang/id.js?v=4a0a7339be", "it": "assets/lang/it.js?v=ebafef5cea", "ja": "assets/lang/ja.js?v=9e9d6b446a", "ko": "assets/lang/ko.js?v=70eee90121", "pt": "assets/lang/pt.js?v=2d5b816b20", "ta": "assets/lang/ta.js?v=32488ad023", "tl": "assets/lang/tl.js?v=40e19613d7", "zh-Hans": "assets/lang/zh-Hans.js?v=f3d71bfb23", "zh-Hant": "assets/lang/zh-Hant.js?v=9bfaa9386b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=20b2300a54", "es": "assets/lang/es.js?v=2b9918f1f3", "fr": "assets/lang/fr.js?v=b5f489ea8c", "id": "assets/lang/id.js?v=1d6cb79df7", "it": "assets/lang/it.js?v=63eea65a92", "ja": "assets/lang/ja.js?v=4010ab692a", "ko": "assets/lang/ko.js?v=373c318069", "pt": "assets/lang/pt.js?v=0b8adfafa8", "ta": "assets/lang/ta.js?v=ef894be32e", "tl": "assets/lang/tl.js?v=569fa79efd", "zh-Hans": "assets/lang/zh-Hans.js?v=1b6fa4a087", "zh-Hant": "assets/lang/zh-Hant.js?v=2f30d29b10"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30918,7 +30918,7 @@ const TEXT =  {
   "ui.mapui2-lv": "Level",
   "ui.mapui2-lv-tip": "Gold: levels met on this map. Dark: below 1 or above 10.",
   "ui.mapui2-leg-add": "Red / blue = to add",
-  "ui.mapui2-leg-rem": "Black / red = to remove",
+  "ui.mapui2-leg-rem": "Red / black = to remove",
   "ui.skn-intimidate": "Intimidate",
   "ui.sk-intimidate": "The enemy facing it attacks for {n} less.",
   "ui.sk-intimidate-codex": "Works while it is on the board, Ready or not. Attacks only, not skills. Intimidate and Majesty on one enemy don't add up: the biggest counts.",
@@ -30932,9 +30932,9 @@ const TEXT =  {
   "ui.eng19-bc-poisonkill": "Poison kill: an enemy unit died of poison while this unit was on the board",
   "ui.fp1-dungeon-rules": "Dungeon Rules",
   "ui.fp1-multiplayer-rules": "Multiplayer Rules",
-  "ui.fp1-sug-new": "Suggest New!",
+  "ui.fp1-sug-new": "Suggest New",
   "ui.fp1-sug-new-tip": "On no earlier map: adding it here makes it New!",
-  "ui.fp1-leg-sug-new": "Blue, red edge = suggest New!",
+  "ui.fp1-leg-sug-new": "Blue / red = suggest New",
   "ui.dungeon2-clear": "Part won: the enemies left die and 3 cards from your Graveyard go back into your deck (an Ecclesia deck: 3 exiled cards back to the Graveyard).",
   "ui.dungeon2-deck-back": "♻️ {n} from your Graveyard back to your deck",
   "ui.dungeon2-exile-back": "♻️ {n} exiled back to your Graveyard",
@@ -31135,7 +31135,15 @@ const TEXT =  {
   "ui.nav4-shoppes": "Shoppes",
   "ui.nav4-chest": "Chest",
   "ui.nav4-test-lab": "Test Lab",
-  "ui.nav4-flea-market": "Flea Market"
+  "ui.nav4-flea-market": "Flea Market",
+  "ui.mapsk-premiere": "Premieres",
+  "ui.mapsk-map": "Map {n}",
+  "ui.mapsk-planned": "planned Map {n}",
+  "ui.mapsk-none": "No map yet",
+  "ui.mapsk-dni": "Don't include",
+  "ui.mapsk-dni-forestry": "Forestry waits for Map 41",
+  "ui.mapsk-dni-magic": "Magic stays off Maps 0-40",
+  "ui.mapsk-sug-lord": "Suggest Lord"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
