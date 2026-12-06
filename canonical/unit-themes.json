@@ -9951,7 +9951,7 @@
     ],
     [
      "strangle",
-     4
+     3
     ]
    ],
    "types": [
@@ -32002,7 +32002,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 9,
+    "health": 8,
     "dmg": "shock",
     "resist": []
    },
@@ -61829,7 +61829,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.22
+     "health": 1.38
     },
     "N": 21.9,
     "N2": 83.67,
