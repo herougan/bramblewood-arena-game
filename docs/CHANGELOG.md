@@ -2,6 +2,8 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+- **ART25 (2026-12-06): new PixelLab art for 33 cards.** Wrong-Way Salmon (redo), Collector Urchin, Shingle Urchin, Royal Flush Sea Slug, Entoniscid Isopod, Salp, Myxozoan, Polypodium hydriforme, Dendrogaster, Tardigrade (owner flag), Roosevelt Elk, Banana Slug, Snowcock, Himalayan Jumping Spider, and the NAME1 renames whose art showed the old creature: Barn Owl (`ent`), Wild Yak, Black Caiman, Marine Iguana, Komodo Hatchling, Gila Monster, Griffon Vulture, Giant Pacific Octopus, Cape Buffalo, Blowfly Maggots, Gnat, African Wild Dog, Firefly, Glyptodon, The Caldera Komodo, Cassowary, Gaur, Mudpuppy. Prompts in `art/cards/<id>.prompt.txt`, tool `tools/art/art25_import_2026_12_06.py`.
+
 ## 2026-12-06 HUB7: Skill premieres is back in Biomes; the hub names skills as the game does
 - Hub only, no game code (owner 13:32: "add back the list of premier skills per map list", "What does the skill Overwhelm do?"). Biomes has a Skill premieres view beside Field premieres: one row per map in road order (side maps under their map), with the skills that premiere there, the ones its cards use from earlier maps and its Lord / Signature skills. The skill survey's per-map appendix shows in Docs again. Skills carry the game's name (Stampede, not `overwhelm`; Constrict, Sleeping Powder, Progeny, Exploit, Broodmother, Speed) with the data key only in a tooltip; `build.py` checks the view and that no chip shows a data key where a label exists.
 ## 2026-12-06 Package NAV4 - one nav map (Tier 1 pages, one Tier 2 row), one top bar

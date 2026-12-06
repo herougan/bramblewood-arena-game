@@ -28,13 +28,27 @@ PICKS = {
  'polypodium-hydriforme': ('D', 4, 'full-body character in a small scene, centred, slight low angle: a cute pale lilac polypodium with a soft round body and a frilly crown of short tentacles, bursting out of one golden-orange sturgeon egg in a clutch of eggs on a river gravel bed, river background with brown-green water, a dark sturgeon shape far behind and soft afternoon light, one bright orange accent. ' + NAT + 'no hands, anatomically correct cnidarian: a soft sac-like body, a ring of tentacles around one mouth, no eyes, no limbs'),
  'dendrogaster': ('A', 0, 'full-body character in a small scene, centred, slight low angle: a cute pale orange dendrogaster, a soft branching sac with many short finger-like lobes, nestled inside the opened arm of a pink-orange starfish like a small bouquet, sea grotto background with electric-blue light and sea fans on the rock walls, one bright orange accent. ' + NAT + 'no hands, anatomically correct parasitic barnacle: a soft branching sac with no shell, one small opening, no limbs'),
  'tardigrade': ('B', 0, 'full-body character in a small scene, centred, slight low angle: a plump tan-brown tardigrade water bear with a smooth segmented barrel body and a small blunt snout with a tiny round mouth, no face expression, walking on moss, a single bright water droplet beside it, ' + NAT + 'no hands, anatomically correct tardigrade: one plump segmented body, exactly four pairs of short stubby legs (eight legs) each ending in tiny claws, the rear pair at the back, no wings. Background: close-up of a green moss forest floor with soft light'),
+ 'himalayan-jumping-spider': ('A', 0, 'full-body character in a small scene, centred, slight low angle: ' + 'a cute small black-and-brown Himalayan jumping spider with big round forward-facing eyes, two huge central eyes and six smaller eyes, mid-leap across a gap between two snowy rocks, a silk thread trailing behind, ' + NAT + 'no hands, anatomically correct spider: exactly two body segments, a head-chest segment and a round abdomen, eight legs all attached to the front segment, two small pedipalps near the face, high snowy mountain summit background with thin air and pale blue sky, one bright cyan accent'),
+ 'banana-slug': ('D', 1, 'full-body character in a small scene, centred, slight low angle: ' + 'a cute fat bright banana-yellow banana slug with dark brown spots, two long upper eye stalks and two short lower feelers, gliding over a mossy fallen log with a glossy slime trail behind it, ' + NAT + 'no hands, anatomically correct slug: one long soft legless body, no shell, a small breathing pore on the right side of the mantle, redwood forest background with ferns, mist and green light shafts, one bright yellow accent'),
+ 'roosevelt-elk': ('A', 1, 'full-body character in a small scene, centred, slight low angle: ' + 'a cute massive Roosevelt elk bull with a dark brown neck mane, tan flanks and a wide crown of antlers, standing in a stream of a misty old redwood grove, mouth slightly open as it bugles, a ferny forest floor, ' + NAT + 'no hands, anatomically correct elk: four sturdy legs with split hooves, a heavy body, a short tail, one pair of branching antlers, towering redwood trunks and soft green light shafts behind, one bright amber accent'),
+ 'snowcock': ('A', 1, 'full-body character in a small scene, centred, slight low angle: ' + 'a cute plump grey-brown Himalayan snowcock with a white throat, a chestnut-striped neck and a pale belly, calling loudly with its beak open on a rocky ledge, two chicks behind it, ' + NAT + 'no hands, anatomically correct partridge-like bird: two strong legs, two folded wings, one short beak, a short rounded tail, high snowy mountain summit background with thin air, pale blue sky and drifting snow, one bright orange-red accent'),
 }
 REASONS = {'wrong-way-salmon': 'owner 12-05 redo', 'tardigrade': 'owner art flag 12-04 (no reason given); old art: sad human-like face, tick-like look'}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); ap.add_argument('ids', nargs='*'); a = ap.parse_args()
     cards = os.path.join(ROOT, 'canonical', 'cards.json'); text = open(cards, encoding='utf-8').read()
+    import art25_prompts_redo as R  # item 6: the NAME1 / CARDVET redo cards, one pre-trimmed 128 px cell each
+    FULL = dict(R.REDO); FULL['mudpuppy'] = R.MUDPUPPY
     for cid in (a.ids or list(PICKS)):
+        if cid in FULL:
+            v, p = FULL[cid]; crop = 0
+            if cid != 'mudpuppy': p = PREFIX + p + SUFFIX
+            im = Image.open(os.path.join(a.src, cid + '.png')).convert('RGB'); img = a7.finish(im)
+            path = os.path.join(ROOT, 'art', 'cards', cid + '.png'); img.save(path, optimize=True)
+            open(os.path.join(ROOT, 'art', 'cards', cid + '.prompt.txt'), 'w').write('# ART25 2026-12-06, PixelLab Create image (Pro, 128x128, 2x2, background removal off), variant %s picked (1 run of 4); description sent:\n%s\n' % (v, p))
+            assert a2.may_replace(text, cid, force=True)
+            text = a2.set_art(text, cid, 'data:image/png;base64,' + base64.b64encode(open(path, 'rb').read()).decode('ascii')); print('art:', cid, img.size); continue
         v, crop, p = PICKS[cid][:3]
         assert a2.may_replace(text, cid, force=True)  # new cards have no art; the two redo cards carry the owner's reason above
         im = Image.open(os.path.join(a.src, cid + '.png')).convert('RGB')
