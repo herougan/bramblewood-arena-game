@@ -1,5 +1,5 @@
 -- 2026-12-06 (package FOLD9b, owner 11:30 on FOLD9-1: "b. Save that all my redesigns are gameplay-first, you may rebalance based on your card testing").
--- PROPOSED, NOT APPLIED. Record: supabase/proposed/fold9b-2026-12-06.md
+-- APPLIED 2026-12-07 by Claude after deploy 844037771, under the owner's standing permission (12-05) for folded override clears: cleared 9, still whole 0, backed up 9, deleted 0. Record: supabase/proposed/fold9b-2026-12-06.md
 -- Clears the 9 live whole-card rows FOLD9 kept live (camouflage-frog, dormouse, mountain-hare, lamprey, grass-viper, cypress-root-lurker,
 -- rot-swollen-carcass, water-shrew, booming-bittern): their skills are now in canonical/cards.json with numbers re-fitted from card testing
 -- (FOLD9-1 b), so the rows only hide the file's card (his 11-23 / 11-24 stats, old names and levels). Every id and updated_at below is from
