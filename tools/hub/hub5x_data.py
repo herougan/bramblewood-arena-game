@@ -367,8 +367,11 @@ CANON_DOCS_ALL = [
 # 2026-12-06 (HUB6, owner: "a human can only keep track of the most important 1-2 items"): two canonical docs, the newest two design docs (the skill survey is pinned first),
 # and each rendered doc keeps its first two sections (DOC_KEEP names the two that matter for a doc the owner reads).
 CANON_DOCS = CANON_DOCS_ALL[:2]
-PIN_DOCS = ['docs/design/skillsurvey1-2026-12-06.md']
-DOC_KEEP = {'docs/design/skillsurvey1-2026-12-06.md': ['At a glance', '4. Proposed skill-setting per band (broad strokes)']}
+# 2026-12-06 (coordinator, after HUB6): the two surveys the owner is deciding on stay pinned (SKILLSURVEY1-1/2/3, BIOMESURVEY1-1/2); the skill survey keeps its
+# Lord / Signature section (owner 12:31: "don't lose them in the mess"), the biome survey the sections its open decisions point to.
+PIN_DOCS = ['docs/design/skillsurvey1-2026-12-06.md', 'docs/design/biomesurvey1-2026-12-06.md']
+DOC_KEEP = {'docs/design/skillsurvey1-2026-12-06.md': ['At a glance', 'Lord and Signature skills', '4. Proposed skill-setting per band (broad strokes)'],
+            'docs/design/biomesurvey1-2026-12-06.md': ['At a glance', '2. When the factions arrive', '3. Civilised cards (CIV1)']}
 RENDER_MAX = 130000  # docs larger than this are listed with a GitHub link only (decisions.md is 1 MB, the effects catalogue 0.3 MB)
 LATEST_N = 2
 
