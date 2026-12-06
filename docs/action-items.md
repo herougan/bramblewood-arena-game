@@ -181,6 +181,9 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-06 22:06 Owner: the map table first; doublers and halvers; Bolts after Arrows; delete temp files after
+Verbatim (22:06): "Do Item 12 first, so i can copy and paste onto my sheet and continue my work. Include all the doubler and halvers (2x damage dealt, 1/2 damage taken, 2x damage taken, 1/2 damage dealt) and include some recommendations if Map 20-40 doesnt havent enuff skills. Remember bolts will be a 0-40 skill, appearing after arrows. Regarding deletion - delete all gif, png, and misc files once youre done"
+
 ## 12-06 21:56 Owner: Bulldoze
 Verbatim (21:56): "Bulldoze: Now instead, the creature's attack deals damage from opposing all the way to the centre."
 - [ ] BIOME3 also (D): Bulldoze hits the opposing enemy and every enemy between it and the centre (replaces the Wait shove)
