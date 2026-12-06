@@ -312,6 +312,7 @@ actions_html = (
 # 9) 🗺️ Biomes
 BIOMES_HTML, _bm_search = HX.biomes(ROOT, CD, RD, WANTS, md_html); SEARCH.extend(_bm_search)
 
+SKP_HTML, _skp_search = HX.skill_premieres(ROOT, CD); SEARCH.extend(_skp_search)  # 2026-12-06 (HUB7): the Biomes tab's Skill premieres view
 FIELDS_HTML = HX.field_premieres(CD)  # 2026-12-06 (HUB6): the Biomes tab's Field premieres view
 
 # 10) 🎨 Art: the queue, the Battlefields gallery (BF_DATA, picks in the db collection battlefieldPicks: unchanged since HUBBF1) and the Visual Library.
@@ -335,7 +336,7 @@ VFX_HTML = ('<div class="vxs" data-nofold><div class="dec-head"><h2>✨ Effects<
 VFX_BACK = '<p class="vx-back"><button type="button" class="btn sm" data-view="vfx">← All effects</button></p>'
 
 # 12) 📖 Docs: the index, and each rendered doc as a sub-pane (lazy).
-DOCS_HTML, _doc_bodies, _doc_search = HX.docs(ROOT, md_html, anchor, _txt); SEARCH.extend(_doc_search)
+DOCS_HTML, _doc_bodies, _doc_search = HX.docs(ROOT, md_html, anchor, _txt, HX.skill_names(CD)); SEARCH.extend(_doc_search)
 DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hidden>' + lazy(f'<article class="doc"><p class="note">{E(f)} · <a href="{HX.GH}{E(f)}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="#docs" data-doc-top>↑ back to the list</a></p>{h}</article>') + '</div>' for slug, f, h in _doc_bodies)
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
@@ -369,6 +370,7 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <div class="subpane" data-group="skv" id="skv-costs" hidden><div class="bal sc" id="scHost" data-nofold><p class="dec-empty">Loading the cost table…</p></div>
 <div class="bal hb" id="hbHost" data-nofold><p class="dec-empty">Loading the budget…</p></div></div></section>
 <section class="panel" id="p-biomes" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(BIOMES_HTML)}</section>
+<section class="panel" id="p-skillprem" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(SKP_HTML)}</section>
 <section class="panel" id="p-fields" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(FIELDS_HTML)}</section>
 <section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-biomes" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
 <section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(ART_HTML)}</section>
