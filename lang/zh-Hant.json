@@ -5268,5 +5268,15 @@
  "Shoppes": "商店街",
  "Chest": "寶箱",
  "Test Lab": "測試室",
- "Flea Market": "跳蚤市場"
+ "Flea Market": "跳蚤市場",
+ "Premieres": "首次登場",
+ "planned Map {n}": "計劃 地圖 {n}",
+ "No map yet": "暫無地圖",
+ "Don't include": "不要加入",
+ "Forestry waits for Map 41": "林業要到地圖 41 才用",
+ "Magic stays off Maps 0-40": "地圖 0-40 不含魔法",
+ "Suggest Lord": "建議 領主",
+ "Suggest New": "建議 新",
+ "Blue / red = suggest New": "藍 / 紅 = 建議 新",
+ "Red / black = to remove": "紅 / 黑 = 待移除"
 }

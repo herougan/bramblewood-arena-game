@@ -5268,5 +5268,15 @@
  "Shoppes": "Boutiques",
  "Chest": "Coffre",
  "Test Lab": "Labo test",
- "Flea Market": "Marché aux puces"
+ "Flea Market": "Marché aux puces",
+ "Premieres": "Première",
+ "planned Map {n}": "prévu Carte {n}",
+ "No map yet": "Aucune carte",
+ "Don't include": "Exclure",
+ "Forestry waits for Map 41": "La Sylviculture attend la Carte 41",
+ "Magic stays off Maps 0-40": "Pas de magie sur les Cartes 0-40",
+ "Suggest Lord": "Suggérer Seigneur",
+ "Suggest New": "Suggéré NOUVEAU",
+ "Blue / red = suggest New": "Bleu / rouge = suggéré NOUVEAU",
+ "Red / black = to remove": "Rouge / noir = à retirer"
 }

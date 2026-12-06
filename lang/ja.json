@@ -5268,5 +5268,15 @@
  "Shoppes": "お店",
  "Chest": "チェスト",
  "Test Lab": "テスト研究室",
- "Flea Market": "蚤の市"
+ "Flea Market": "蚤の市",
+ "Premieres": "初登場",
+ "planned Map {n}": "予定 マップ {n}",
+ "No map yet": "まだマップなし",
+ "Don't include": "入れない",
+ "Forestry waits for Map 41": "林業はマップ41まで待つ",
+ "Magic stays off Maps 0-40": "マップ0-40に魔法なし",
+ "Suggest Lord": "ロード提案",
+ "Suggest New": "提案 NEW",
+ "Blue / red = suggest New": "青 / 赤 = 提案 NEW",
+ "Red / black = to remove": "赤 / 黒 = 削除予定"
 }

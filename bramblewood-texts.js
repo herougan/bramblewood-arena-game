@@ -3931,7 +3931,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.mapui2-lv": "Level",
   "ui.mapui2-lv-tip": "Gold: levels met on this map. Dark: below 1 or above 10.",
   "ui.mapui2-leg-add": "Red / blue = to add",
-  "ui.mapui2-leg-rem": "Black / red = to remove",
+  "ui.mapui2-leg-rem": "Red / black = to remove",
   "ui.skn-intimidate": "Intimidate",
   "ui.sk-intimidate": "The enemy facing it attacks for {n} less.",
   "ui.sk-intimidate-codex": "Works while it is on the board, Ready or not. Attacks only, not skills. Intimidate and Majesty on one enemy don't add up: the biggest counts.",
@@ -3945,9 +3945,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eng19-bc-poisonkill": "Poison kill: an enemy unit died of poison while this unit was on the board",
   "ui.fp1-dungeon-rules": "Dungeon Rules",
   "ui.fp1-multiplayer-rules": "Multiplayer Rules",
-  "ui.fp1-sug-new": "Suggest New!",
+  "ui.fp1-sug-new": "Suggest New",
   "ui.fp1-sug-new-tip": "On no earlier map: adding it here makes it New!",
-  "ui.fp1-leg-sug-new": "Blue, red edge = suggest New!",
+  "ui.fp1-leg-sug-new": "Blue / red = suggest New",
   "ui.dungeon2-clear": "Part won: the enemies left die and 3 cards from your Graveyard go back into your deck (an Ecclesia deck: 3 exiled cards back to the Graveyard).",
   "ui.dungeon2-deck-back": "♻️ {n} from your Graveyard back to your deck",
   "ui.dungeon2-exile-back": "♻️ {n} exiled back to your Graveyard",
@@ -4148,7 +4148,15 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.nav4-shoppes": "Shoppes",
   "ui.nav4-chest": "Chest",
   "ui.nav4-test-lab": "Test Lab",
-  "ui.nav4-flea-market": "Flea Market"
+  "ui.nav4-flea-market": "Flea Market",
+  "ui.mapsk-premiere": "Premieres",
+  "ui.mapsk-map": "Map {n}",
+  "ui.mapsk-planned": "planned Map {n}",
+  "ui.mapsk-none": "No map yet",
+  "ui.mapsk-dni": "Don't include",
+  "ui.mapsk-dni-forestry": "Forestry waits for Map 41",
+  "ui.mapsk-dni-magic": "Magic stays off Maps 0-40",
+  "ui.mapsk-sug-lord": "Suggest Lord"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

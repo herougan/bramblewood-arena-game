@@ -91,7 +91,7 @@ function landRate(attId, defId, n){ let hit = 0; for(let s = 1; s <= n; s++){ co
   ok(/class="ui19-sk is-counter/.test(f) && !/data-ui19-skill=/.test(f), 'a counter tile is its own (is-counter), not a Main / Other tile'); }
 { const f = fn(app, 'ui19McSkillsHTML');
   ok(/ui34CounterRows\(flaggedMain, defs, have\)/.test(f), 'ui19McSkillsHTML counts the MAIN group\'s cards and leaves out what Main / Other show');
-  ok(!/hd\('counters'/.test(f) && f.indexOf('${ctrTiles}') > f.indexOf('${flaggedMain.map(li).join(\'\')}') && f.indexOf('${ctrTiles}') < f.indexOf('${recs.map(rli).join(\'\')}'), 'UI35 (2026-11-08): the Counter tiles follow the Main tiles in the one list, before the recommendations (a Counter pill, no heading)');
+  ok(!/hd\('counters'/.test(f) && f.indexOf('ctr.forEach((r, i)=>') > f.indexOf('flaggedMain.forEach(r=> put(') && f.indexOf('ctr.forEach((r, i)=>') < f.indexOf('recs.forEach(r=> put('), 'UI35 (2026-11-08): the Counter tiles follow the Main tiles in the one list, before the recommendations (a Counter pill, no heading)');
   ok(/ctrKeys\.has\(r\.key\)/.test(f) && /ctrKeys\.has\(kw\)/.test(f) && /\.\.\.ctrKeys/.test(f), 'a counter is a tile once: the blue group drops it (recommendations, keyword tile, Sugg. Intro tiles)'); }
 ok((app.match(/ui32McRefreshSkills\(ov\)/g) || []).length >= 4 && /ui19McSkillsHTML\(c\.top, g\.main, defs, c\.ok, c\.mapId, g\.other\)/.test(fn(app, 'ui32McRefreshSkills')), 'the Counters follow UI32\'s refresh (they are drawn by ui19McSkillsHTML)');
 

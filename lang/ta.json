@@ -5270,5 +5270,15 @@
  "Shoppes": "கடைகள்",
  "Chest": "பெட்டி",
  "Test Lab": "சோதனைக் கூடம்",
- "Flea Market": "பிளே மார்க்கெட்"
+ "Flea Market": "பிளே மார்க்கெட்",
+ "Premieres": "அறிமுகம்",
+ "planned Map {n}": "திட்டம்: வரைபடம் {n}",
+ "No map yet": "இன்னும் வரைபடம் இல்லை",
+ "Don't include": "சேர்க்க வேண்டாம்",
+ "Forestry waits for Map 41": "வனவியல் வரைபடம் 41 வரை காத்திருக்கும்",
+ "Magic stays off Maps 0-40": "வரைபடங்கள் 0-40 இல் மாயம் இல்லை",
+ "Suggest Lord": "லார்டு பரிந்துரை",
+ "Suggest New": "பரிந்துரை புதிது",
+ "Blue / red = suggest New": "நீலம் / சிவப்பு = பரிந்துரை புதிது",
+ "Red / black = to remove": "சிவப்பு / கருப்பு = நீக்க"
 }

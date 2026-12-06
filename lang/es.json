@@ -5267,5 +5267,15 @@
  "Shoppes": "Tiendas",
  "Chest": "Cofre",
  "Test Lab": "Lab de pruebas",
- "Flea Market": "Mercadillo"
+ "Flea Market": "Mercadillo",
+ "Premieres": "Estreno",
+ "planned Map {n}": "previsto Mapa {n}",
+ "No map yet": "Aún ningún mapa",
+ "Don't include": "No incluir",
+ "Forestry waits for Map 41": "Silvicultura espera al Mapa 41",
+ "Magic stays off Maps 0-40": "Sin magia en los Mapas 0-40",
+ "Suggest Lord": "Sugerir Señor",
+ "Suggest New": "Sugerida NUEVA",
+ "Blue / red = suggest New": "Azul / rojo = sugerida NUEVA",
+ "Red / black = to remove": "Rojo / negro = quitar"
 }

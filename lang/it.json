@@ -5269,5 +5269,15 @@
  "Shoppes": "Botteghe",
  "Chest": "Baule",
  "Test Lab": "Lab test",
- "Flea Market": "Mercatino"
+ "Flea Market": "Mercatino",
+ "Premieres": "Debutto",
+ "planned Map {n}": "previsto Mappa {n}",
+ "No map yet": "Nessuna mappa",
+ "Don't include": "Non includere",
+ "Forestry waits for Map 41": "Silvicoltura attende la Mappa 41",
+ "Magic stays off Maps 0-40": "Niente magia nelle Mappe 0-40",
+ "Suggest Lord": "Suggerisci Signore",
+ "Suggest New": "Suggerita NUOVA",
+ "Blue / red = suggest New": "Blu / rosso = suggerita NUOVA",
+ "Red / black = to remove": "Rosso / nero = da togliere"
 }

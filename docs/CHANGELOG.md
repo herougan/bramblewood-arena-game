@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package MAPSKILL - the Map cards skill panel: categories in order, split colours, Premieres
+- Owner 21:44 items 2 and 5. The panel lists New, Suggest New (beside New), To add, To remove, Don't include (black; Forestry and magic on Maps 0-40), carried, Suggested (carried), then Lord / Signature (yellow border, Signature with a shiny corner; `suggestLord` shows a "Suggest Lord" pill), each ranked by the map's biome and fields, then carriers. A pill can carry two inner pills (Counter + Suggest New). A two-state tile is split: left what it is, right what it becomes (To remove red | black, Suggest New blue | red). "Suggest New!" is "Suggest New". The hover says "Premieres: Map N" (and "planned Map M" when the table differs); the "No hit of its own", "none" and "One value" lines are gone. Test: `tests/mapskill-2026-12-06.js`.
+
 ## 2026-12-06 HUB7: Skill premieres is back in Biomes; the hub names skills as the game does
 - Hub only, no game code (owner 13:32: "add back the list of premier skills per map list", "What does the skill Overwhelm do?"). Biomes has a Skill premieres view beside Field premieres: one row per map in road order (side maps under their map), with the skills that premiere there, the ones its cards use from earlier maps and its Lord / Signature skills. The skill survey's per-map appendix shows in Docs again. Skills carry the game's name (Stampede, not `overwhelm`; Constrict, Sleeping Powder, Progeny, Exploit, Broodmother, Speed) with the data key only in a tooltip; `build.py` checks the view and that no chip shows a data key where a label exists.
 ## 2026-12-06 Package NAV4 - one nav map (Tier 1 pages, one Tier 2 row), one top bar
