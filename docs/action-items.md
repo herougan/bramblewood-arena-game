@@ -16,7 +16,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] TRIG2: trigger names On Perish (On Death), On Strike (On Attack), On Struck (On Attacked), On Emerge (On Play) (owner 21:44 item 8)
 - [ ] SKSPREAD1: a map's premiered skills spread over its first few fights (owner 21:44 item 7)
 - [ ] CIV2: Briar Glade gets 2 more civilised units, the only civilised map on 0-20 (owner 21:44 item 6)
-- [ ] LORD1: which Lord skills should exist (create the missing; the owner's all-allies +1 Armor for a turn as a Signature-Lord), where each goes on 0-40 (about one each), the bird height map for the Dogfighter, the copy-pastable Map 0-50 table (owner 21:44 items 5, 11, 12)
+- [ ] LORD1 (design done 12-06: docs/design/lord1-2026-12-06.md, 17 Lords, LORD1-1/2/3 yours; the map table sent): which Lord skills should exist (create the missing; the owner's all-allies +1 Armor for a turn as a Signature-Lord), where each goes on 0-40 (about one each), the bird height map for the Dogfighter, the copy-pastable Map 0-50 table (owner 21:44 items 5, 11, 12)
 - [ ] BIOME4: Maps 21-45 lineup: Volcano at 40 with an inner submap; a pensive 41-45 (empty fields after something happened), the Wandering leader auto-summons, Wandering Wizard at 41; hot springs and taiga away from peaks and volcanoes; war and city maps (owner 13:32)
 - [ ] SKILLSURVEY1b: mark Lord skills (improve others' skills of a type) and Signature skills (unique, thematic, like Octolash) in the survey; one column of their own; they don't count toward the premiere list (owner 12:31)
 - [ ] BIOME3: every map has at least one field of its own (BIOMESURVEY1-3, owner 11:43); sharing others is fine; the road re-measured after
@@ -180,6 +180,10 @@ Nothing open yet (roadmap: closed playtest, user-testing forums, open beta).
 Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
+
+## 12-06 22:24 Owner: downloads
+Verbatim (22:24): "You have permission to use my download folder and downlod it yourself. DO NOT ASK ME."
+- [x] Passed to ART25: it downloads the art itself through the Downloads folder
 
 ## 12-06 22:06 Owner: the map table first; doublers and halvers; Bolts after Arrows; delete temp files after
 Verbatim (22:06): "Do Item 12 first, so i can copy and paste onto my sheet and continue my work. Include all the doubler and halvers (2x damage dealt, 1/2 damage taken, 2x damage taken, 1/2 damage dealt) and include some recommendations if Map 20-40 doesnt havent enuff skills. Remember bolts will be a 0-40 skill, appearing after arrows. Regarding deletion - delete all gif, png, and misc files once youre done"
