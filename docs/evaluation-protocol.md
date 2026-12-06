@@ -86,6 +86,9 @@ The Map reference should win **at most 15%** against the map's strongest deck (i
 - **PRO win rate vs your reference decks**: the decks the fight draws (N-SK: BPRO, else PRO; N-WK: WPRO), their mean win rate against the map's 10 reference-ladder decks. **Target band 15-30%**, shown in Admin's skirmish details, green in band, red outside. **Strong decks (N-SK) have no upper limit** (owner SKWK6-2, 2026-11-22 21:28: "too strong is good - we kind of don't care how strong it is, except that it may be a signal that a card or two is overpowered"): above 30% is fine and only flags its cards for a look; below 15% is accepted when the map list allows no stronger deck (SKWK6-1: it flags a weak card).
 - Source: the newest `docs/balance/pro-ease-*.json` that plays `map` and `ladder-1..10` (`node tools/opt/pro_ease.js --maps 0-20 --kind all --ref map,ladder`), baked by `assemble_arena.py` (`__BAL24_PRO_MARKS__`). The pro_ease fight is each deck as its own PRO fight (its showcase leader, no SPECIAL swap), not the N-SK random draw.
 
+### Rarity bands (owner 2026-12-06 11:59, RARITY1-1)
+A card's strength score is 0-100 with 50 = the average in-play card (RARITY2 fixes how card-testing ratings map onto it). Super Rare 45-55; each rarity step up or down moves both ends 2.5 (Common 35-45 ... Legendary 55-65, Mythic 57.5-67.5; the full list is in `docs/project-state.md` section 7).
+
 ### Rules of thumb
 - **The climb:** a map should be at least about as hard as the one before. A map whose average win rate is above the previous map's by more than the tolerance, or a boss easier than the map before, is "out of step" (the Difficulty tab lists them).
 - **Noise first.** At 40 games a fight's result carries about +/-15 points (95%), so one reading a few points outside its band may be noise. Re-measure on fresh seeds before changing a deck.

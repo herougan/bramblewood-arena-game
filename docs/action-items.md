@@ -52,6 +52,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Later (owner 22:41 #7, "eventually"): assign base and faction cards across the maps ("Next Faction Card" unlock), the map editor previews each
 
 ## ⚖️ Balance (after cards and skills settle; ROAD56-1)
+- [ ] RARITY2: map the card-testing ratings onto the 0-100 strength score (50 = average) and list every card outside its rarity band (RARITY1-1, owner 11:59); propose rarity moves or number tunes
 - [ ] PRICE4: apply the measured skill prices (PRICE2-1, PRICE3-1, PRICE3-2 and the pipeline measures; owner 11:43 "just update"); his cards keep their skills
 - [ ] FOLD9b: FOLD9-1 b, the owner's 9 cards keep his skills, numbers re-fitted from card testing; rule saved (CLAUDE.md, project-state section 7)
 - [ ] OWNER 2026-12-04 (answers, verbatim): release: "continue, then release when finished"; ROAD54-1: "Accept for now"; NAV3-1: "all 3. Let me see the results too." → NAV3: build all three navigation frames in the game, switchable from Settings, phone / iPad / PC; release when finished.
