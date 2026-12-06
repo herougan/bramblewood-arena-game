@@ -84,6 +84,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Re-measures (balance): bal14's 78 unmeasured skill items, the Pale Desert's stored measure, thematic's measure, skirmish-pass-decks.json (winrate-panel).
 
 ## ✨ Content and polish: UI / UX, VFX, hub, personalisation
+- [ ] HUB6 also (owner 12:27-12:28): fuse the Art tab into Biomes; the art flags list hides re-arted cards and shows each card's own thumb
 - [ ] HUB6 also: a Field premieres sub-tab beside the skill premieres (map | premieres | existing) and a table of what each field does (owner 11:51)
 - [ ] MUSIC2: music, arrangements of public-domain pieces, soft and richly layered, not plain MIDI (MUSIC1-1 a, owner 11:44)
 - [ ] UI1205: small cards without the name, pips tight; bee sprites (keep the high-quality ones, drop the small old ones, smaller)
@@ -167,7 +168,7 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
-## 12-06 12:20 Owner: card power targets (RARPOW1-1, recorded verbatim in docs/decisions.json)
+## 12-06 12:20-12:28 Owner: card power targets (RARPOW1-1, verbatim in docs/decisions.json; map offset edited to -10 / +10 at 12:26); Art and Biomes tabs fused; art flags list shows the wrong art
 - [x] Recorded as RARPOW1-1 and in docs/project-state.md section 7
 
 ## 12-06 11:43-11:51 Owner: unique fields, repricing, econ parked, milestones, music, ROAD56-1, PixelLab, field premieres
