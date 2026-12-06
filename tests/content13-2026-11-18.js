@@ -23,7 +23,7 @@ spec.forEach(id=>{ const c = by[id];
   ok(!c.awaitingSource && c.uuid && c.numericId >= 9228 && /^data:image\/png;base64,/.test(c.art) && c.flavor && c.icon && c.creatorNote, id + ': fields, art, no awaitingSource');
   const b = K.budget(c); ok(outOfPlay(id) || (b.ok && !(b.missing || []).length), id + ': budget ok (or out of play)');
   ok(!P0.needsRetire(c.effects), id + ': no retired key');
-  ok(listed(id) || inExtras(id) || outOfPlay(id), id + ': on a map list, in a pack\'s extras, or flagged out of play'); });
+  ok(listed(id) || inExtras(id) || outOfPlay(id) || (c.source && c.source.kind === 'pack' && c.source.tier === 98) /* 2026-12-06 (PACKS4-A): the Osprey Plunger is a Hamper card */, id + ': on a map list, in a pack\'s extras, a Hamper card, or flagged out of play'); });
 const so = id=> id === 1 ? 'A' : 'B';
 const defs = Object.assign({}, H.loadCardDefs(), { 'c13-dummy': {id:'c13-dummy', name:'dummy', attack:0, health:500, wait:0, cost:0, effects:{}}, 'c13-ally': {id:'c13-ally', name:'ally', attack:1, health:50, wait:0, cost:0, effects:{}} });
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];

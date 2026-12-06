@@ -1093,6 +1093,7 @@ const SPOT_LOOK = {
   deck:{icon:'⛺', name:'Camp', open:'tent'}, nest:{icon:'🪺', name:'Nest', open:'nest'}, quests:{icon:'📜', name:'Notices', open:'papers'},
   shop:{icon:'🛒', name:'Traveller’s Cart', open:'awning'}, shop2:{icon:'🏮', name:'Ember Peddler', open:'awning'}, shop3:{icon:'🐫', name:'Gilded Caravan', open:'awning'},
   shop4:{icon:'❄️', name:'Frost Peddler', open:'awning'}, shop5:{icon:'🐢', name:'Mossback Trader', open:'awning'}, // 2026-12-03 (PACKS3b): the Pack 4 and 5 merchants
+  hamper:{icon:'🛞', name:'Sutler’s Wagon', open:'awning'}, // 2026-12-06 (PACKS4-A): the Hamper's merchant
   forge:{icon:'🔨', name:'The Forge', open:'forge'}, codex:{icon:'📖', name:'Codex', open:'book', glyphs:['❦','✦','✧'], col:'#ffe08a'},
   skillcodex:{icon:'📘', name:'Skill Codex', open:'book', glyphs:['ᚱ','ᛟ','✦'], col:'#8fc2ff'}, mapcodex:{icon:'🗺️', name:'Map Codex', open:'compass'},
   arena:{icon:'🏟️', name:'The Arena', open:'banners'}, questboard:{icon:'📌', name:'Quest Board', open:'pin'}, raid:{icon:'🐲', name:'Raid Banner', open:'raidbanner'},

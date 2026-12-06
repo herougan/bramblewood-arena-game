@@ -103,7 +103,7 @@ ok(/#myDeckList \.deck-stack\{display:block; width:var\(--card-full-col\)/.test(
   packs.forEach(p=>{ const o = OLD[p.id];
     // 2026-11-23 (ECON1 phase 2, owner 11-22 23:08 "a pack should instead contain 5 cards by default now", ECON1-1 a): 5 cards at the Leaves-only
     // prices (tests/econ1-2026-11-23.js pins them); RES3's 3-card prices are history. The Collector price below is unchanged.
-    ok(p.cards === 5, `G15. ${p.name}: 5 cards (ECON1)`);
+    ok(p.cards === (p.id === 'hamper' ? 11 : 5) /* 2026-12-06 (PACKS4-A, PACKS4-1 a): the Hamper holds 11 */, `G15. ${p.name}: ${p.id === 'hamper' ? 11 : 5} cards (ECON1; the Hamper PACKS4-1)`);
     ok(!(p.cost.gems > 0), `G15. ${p.name}: ${p.cost.gold} Leaves, no Gold Leaves (ECON1-1 a)`);
     if(p.collectorCost) ok(Math.abs(p.collectorCost.gold - o.gold * 12 / 10 * 5) <= 0.5 && Math.abs((p.collectorCost.gems||0) - o.gems * 12 / 10 * 5) <= 0.5, `G15. Collector ${p.name}: 5 cards at the old Collector price per card`); });
   const adv = new Function('TX', 'RES3_COLLECTOR_CARDS', fnSrc('advancedPackOf') + '\nreturn advancedPackOf;')(()=> 'C', 5)(Object.assign({}, packs[1]));

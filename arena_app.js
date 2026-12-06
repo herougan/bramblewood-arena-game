@@ -4820,7 +4820,7 @@ function easterEggMaskDef(d){ return {id:'ee-mask', name:'???', icon:'🥚', cos
 // (PACK_TIER_FROM_MAP: the end-of-map packs, Pack 1 from Map 0, Pack 2 from Map 7, Pack 3 from Map 14, mapEndPackId), never before its
 // rarity's main-line reveal (ROAD_MAIN_FROM / RARITY_INTRO). A tier no pack pays yet (4) is its pool map. A map reward or secret: the
 // main-line map that unlocks its map. Was: a pack card at its pool map (or Map 5 with none); a side map's reward at its parent's number.
-const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MAPORDER1-B): the Nest spot follows the cliffs to Map 5 */, smith: 11, starpath: 21 /* CONTENT18 (2026-11-08): a star path's card, from the Wildpaths' first map (WILDPATH_FROM_MAP, declared later) */};
+const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MAPORDER1-B): the Nest spot follows the cliffs to Map 5 */, smith: 11, starpath: 21 /* CONTENT18 (2026-11-08): a star path's card, from the Wildpaths' first map (WILDPATH_FROM_MAP, declared later) */, hamper: 41 /* 2026-12-06 (package PACKS4-A): the Hamper pool (98), the Sutler's Wagon's map */};
 // 2026-12-01 (package MAPORDER1-D, PACKS2 a, owner 12-01 07:48): the basic packs' map ranges; Packs 1-5 hold cards, 6+ are the owner's schedule to Map 190.
 // A pack's source tier is its number up to 10, then 100 + its number (Pack 11 = tier 111), so it never reads as the Factions pool (11) or the Mystery Booster (99).
 const PACK_SCHEDULE = [[1, 0, 6], [2, 7, 12], [3, 13, 20], [4, 21, 31], [5, 32, 40], [6, 41, 50], [7, 51, 60], [8, 61, 70], [9, 71, 80], [10, 81, 90], [11, 91, 100], [12, 101, 115], [13, 116, 130], [14, 131, 145], [15, 146, 160], [16, 161, 175], [17, 176, 190]].map(([pack, from, to])=> ({pack, from, to, tier: pack <= 10 ? pack : 100 + pack}));
@@ -4843,7 +4843,7 @@ function cardObtainMap(d){
   if(!d || isEasterEgg(d)) return 0;
   const s = cardSourceOf(d);
   if(s.kind === 'map' || s.kind === 'secret'){ const n = s.id ? mapUnlockNumberOf(s.id) : null; return n == null ? 0 : n; }
-  if(s.kind === 'pack' && Number(s.tier) === 99) return OBTAIN_MAP_OF.mystery; if(s.kind === 'pack' && Number(s.tier) === 11) return faction2MapOf(d.id); if(s.kind === 'pack' && Number(s.tier) > 11 && Number(s.tier) < 100) return OBTAIN_MAP_OF.pack;
+  if(s.kind === 'pack' && Number(s.tier) === 99) return OBTAIN_MAP_OF.mystery; if(s.kind === 'pack' && Number(s.tier) === 98) return OBTAIN_MAP_OF.hamper; if(s.kind === 'pack' && Number(s.tier) === 11) return faction2MapOf(d.id); if(s.kind === 'pack' && Number(s.tier) > 11 && Number(s.tier) < 100) return OBTAIN_MAP_OF.pack;
   // 2026-10-28 (package PACK1): a basic-pack card's pack and map come from the map lists (basicPackTierOf, cardFirstMapList), not from
   // source.tier / source.map. A basic-pack card in no map list and no pack extras is in no pack: not obtainable, Map 0 (as any unobtainable card).
   const pt = basicPackTierOf(d);
@@ -4964,6 +4964,7 @@ function cardWhereToGetText(d){
   if(src.kind==='base') return src.tutorialReward ? 'Reward for winning the tutorial' : 'Available from the start';
   if(src.kind==='map' && src.node){ const f = findConquestNode(src.id, src.node); return f ? `Win ${f.node.name} in ${f.map.name} (Conquest)` : 'A Conquest reward'; }
   if(src.kind==='pack' && d.faction === 'base') return TX('ui.codex-base-tip'); // 2026-10-19 (package UT, owner: "Base cards just mean they come from Skirmish rewards, not Card Packs")
+  if(src.kind==='pack' && Number(src.tier)===98) return TX('ui.packs4a-where-hamper'); // 2026-12-06 (package PACKS4-A)
   if(src.kind==='pack' && (Number(src.tier)===99 || Number(src.tier) >= 11)) return Number(src.tier)===99 ? 'The Mystery Booster (from the wandering trader)' : TX('ui.rp-where-faction') /* 2026-10-21 (package RP): faction rewards are in no pack since 2026-10-13 (BASIC_PACK_POOLS); this said "Any basic pack" */;
   if(typeof rw3IsReward === 'function' && rw3IsReward(d)) return TX('ui.rw3-elsewhere', {code: rw3CodeOf(d.derivedFrom || d.id)}); if(typeof rw3IsBaby === 'function' && rw3IsBaby(d)) return TX('ui.rw3-where-general'); // 2026-11-22 (REWARD3)
   // 2026-10-28 (package PACK1): the pack the map lists put it in (basicPackTierOf), or a pack's extras; was source.tier
@@ -5201,14 +5202,15 @@ function mapBandOf(num){
 // pool 99 the advanced Mystery Booster.
 // 2026-10-19 (package CX, owner 14:07: "Rename all the pool names to simple names like just 'Factions'"): Factions, Packs and Mystery
 // Booster; the packs' names and "in every basic pack" moved to the tooltip.
-function packPoolSection(k){ return k === 11 ? {label:TX('ui.cx-sec-factions'), tip:TX('ui.cx-sec-factions-tip')} : k === 99 ? {label:TX('ui.cx-sec-mystery'), tip:TX('ui.cx-sec-mystery-tip')}
-  : k >= 1 && k <= 3 && typeof packTierName === 'function' && packTierName(k) ? {label:TX('ui.rw5-cx-pack', {n: k, name: packTierName(k)}), tip:TX('ui.rw5-cx-pack-tip', {from: [0, 7, 14][k - 1], to: [6, 13, 20][k - 1]})} /* RW5 */
-  : k === 4 && typeof packTierName === 'function' ? {label:TX('ui.rw5-cx-pack-later'), tip:TX('ui.rw5-cx-pack-later-tip')} : {label:TX('ui.cx-sec-packs'), tip:TX('ui.cx-sec-packs-tip')}; }
-// 2026-10-23 (package RW5, item 15 and the 19:27 note: "the codex should name the pack, not just 'Packs'"): one section per pack tier, named
-// for its pack (Pack 1 · Hedgerow Pouch ...); tier 4 (after Map 20) is "Later packs".
-function packSectionOf(src, pre){ const t = Number(src.tier) || 1; const k = t === 99 ? 99 : (t >= 11 && t <= 13) ? 11 : (t >= 1 && t <= 4 ? t : 1);
+// 2026-12-06 (package PACKS4-A): every pack a shop row sells is named (Packs 1-5, Maps from PACK_SCHEDULE); 98 the Hamper cards; another basic tier is "Later packs".
+function packPoolSection(k){ const row = k >= 1 && k <= 10 && typeof PACK_SCHEDULE !== 'undefined' ? PACK_SCHEDULE[k - 1] : null;
+  return k === 11 ? {label:TX('ui.cx-sec-factions'), tip:TX('ui.cx-sec-factions-tip')} : k === 99 ? {label:TX('ui.cx-sec-mystery'), tip:TX('ui.cx-sec-mystery-tip')} : k === 98 ? {label:TX('ui.packs4a-cx-hamper'), tip:TX('ui.packs4a-cx-hamper-tip')}
+  : row && typeof packTierName === 'function' && packTierName(k) ? {label:TX('ui.rw5-cx-pack', {n: k, name: packTierName(k)}), tip:TX('ui.rw5-cx-pack-tip', {from: row.from, to: row.to})} /* RW5 */
+  : row ? {label:TX('ui.rw5-cx-pack-later'), tip:TX('ui.rw5-cx-pack-later-tip')} : {label:TX('ui.cx-sec-packs'), tip:TX('ui.cx-sec-packs-tip')}; }
+// 2026-10-23 (package RW5): one section per pack tier, named for its pack (Pack 1 · Hedgerow Pouch ...); a tier no pack sells yet is "Later packs" (k 10).
+function packSectionOf(src, pre){ const t = Number(src.tier) || 1; const k = t === 99 || t === 98 ? t : (t >= 11 && t <= 13) ? 11 : (t >= 1 && t <= 10 && typeof packTierName === 'function' && packTierName(t)) ? t : 10;
   // 2026-10-13 (user: "Move the factions pool first, before the Base pool"): the factions' own cards lead the Codex.
-  return Object.assign({key: pre + '-pk-' + k, order: k === 11 ? [-1, 0, 0, ''] : [2, k === 99 ? 9 : k, 0, '']}, packPoolSection(k)); }
+  return Object.assign({key: pre + '-pk-' + k, order: k === 11 ? [-1, 0, 0, ''] : [2, k >= 98 ? k - 87 : k, 0, '']}, packPoolSection(k)); }
 function packTierName(t){ const id = Object.keys(PACK_TIER_POOL).find(k=> PACK_TIER_POOL[k] === t); const p = id && SHOP_PACKS_DEFAULT.find(x=> x.id === id); return p ? p.name : null; }
 // Easter eggs' own Codex section (2026-10-19, package EE), last before the materia, in every view but the per-source ones.
 // 2026-10-19 (package CX): "Easter eggs", with "not obtainable yet" as its tooltip.
@@ -5254,7 +5256,7 @@ function codexViewSectionOf(d, view){
     if(src.kind!=='pack') return null;
     const tier = Math.max(1, Number(src.tier)||1);
     if(tier >= 11 && tier <= 13) return Object.assign({key:'pk-factions', order:[0,0,0,'']}, packPoolSection(11)); // the Factions pool, first (2026-10-13)
-    return Object.assign({key:`pk-${tier}`, order:[tier,0,0,'']}, tier === 99 ? packPoolSection(99) : {label:`Pack pool ${tier}`}); // 2026-10-19 (package CX): short names
+    return Object.assign({key:`pk-${tier}`, order:[tier,0,0,'']}, tier >= 98 && tier <= 99 ? packPoolSection(tier) /* PACKS4-A: + the Hamper (98) */ : {label:`Pack pool ${tier}`}); // 2026-10-19 (package CX): short names
   }
   if(view==='event'){
     if(src.kind!=='event') return null;
@@ -20069,6 +20071,12 @@ const DIALOGUES = {
     {who:'swiftpaw', text:'Gloomroot Trunks. They smell of deep soil.', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
     {label:'go', who:'traveller', text:'Slow trader, good stock. Take your time.'},
   ]},
+  // 2026-12-06 (package PACKS4-A): the Sutler's Wagon sells the Wayfarers' Hamper
+  unlock_hamper: {lines:[
+    {who:'traveller', text:'A sutler’s wagon. It buys what the travellers could not carry on.'},
+    {who:'swiftpaw', text:'Hampers! A bit of every pack in each.', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
+    {label:'go', who:'traveller', text:'And one creature from the road, packed on top.'},
+  ]},
   unlock_wanderer: {lines:[
     {who:'traveller', text:'Someone made camp here. Someone who doesn’t stay anywhere long.'},
     {who:'swiftpaw', text:'The wandering trader! The one with the mystery boosters.', options:[{label:'Where are they?', goto:'go'}], silent:'go'},
@@ -20686,6 +20694,7 @@ const FEATURE_SPOTS = [
   // 2026-12-03 (package PACKS3b): Pack 4 (Rimefire Coffers) from Map 21, Pack 5 (Gloomroot Trunks) from Map 32, as the Map 0-20 merchants.
   {key:'shop4', icon:'❄️', name:'Frost Peddler', mapNumber:21, get map(){ return mapIdAt(21); }, after:null, dialogue:'unlock_shop4', tabs:[], merchant:true, pack:'rimefire', go:()=> switchTab('shop')}, // 2026-12-03 (FIXC2): ❄️, as the sled emoji is not in the emoji atlas sets
   {key:'shop5', icon:'🐢', name:'Mossback Trader', mapNumber:32, get map(){ return mapIdAt(32); }, after:null, dialogue:'unlock_shop5', tabs:[], merchant:true, pack:'gloomroot', go:()=> switchTab('shop')},
+  {key:'hamper', icon:'🛞', name:'Sutler’s Wagon', mapNumber:41, get map(){ return mapIdAt(41); }, after:null, dialogue:'unlock_hamper', tabs:[], merchant:true, pack:'hamper', go:()=> switchTab('shop')}, // 2026-12-06 (package PACKS4-A): the Hamper from Map 41
   // Flea Market (2026-10-10, user: "The Market becomes its own page, renamed Flea Market. Unlocked at Map 30"): player
   // trading moves out of the Shop into its own place, on Map 31 (Map 30 under the numbering of the day). Since 2026-11-30 (MAPORDER1-B)
   // Map 31 is charted (Eye of the Volcano), so the spot opens there on the road; before, only Admin → unlocks opened it.
@@ -62592,7 +62601,7 @@ async function importDeckCodeFlow(btnEl){
 // a localStorage-persisted admin edit (see saveShopPacksOverride/renderRollTableAdmin) on top of
 // this default, falling back cleanly if no override exists or it fails to parse. This default
 // array itself is never mutated at runtime.
-const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5 // % of a Materia Unit per booster (forge economy v2)
+const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5; 2026-12-06 (PACKS4-A): the Hamper 10 // % of a Materia Unit per booster (forge economy v2)
 // Pack numbers (2026-10-16, placement and rarity; user: "packs after Map 20 progressively contain fewer and fewer commons. Pack 1-3
 // contain 40-50% common. Pack 4-6 will contain 35-45%. Pack 7 onwards, 30-35%, 30% is the floor"). Packs count in the order they go
 // on sale along the road: Pack 1 the Hedgerow Pouch (Map 5), Pack 2 the Tidemire Chest (Map 8), Pack 3 the Highcrest Case (Map 13).
@@ -62644,6 +62653,9 @@ const SHOP_PACKS_DEFAULT = [
   // (x1.25 a pack: 80, 100, 125, 155, 195); the Collector pack is 6x (advancedPackOf); the rest as the Highcrest Case.
   {id:'rimefire', packNo:4, name:'Rimefire Coffer', icon:'❄️', cost:{gold:155, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:4, foilChance:0.02, foilGuaranteed:false},
   {id:'gloomroot', packNo:5, name:'Gloomroot Trunk', icon:'🍄', cost:{gold:195, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:5, foilChance:0.02, foilGuaranteed:false},
+  // 2026-12-06 (package PACKS4-A, PACKS4-1 a): the Super Pack, sold by the Sutler's Wagon (Map 41). slots [pool, cards]: 2 from each of Packs 1-5 at that pack's own
+  // odds, then 1 Hamper card (pool 98), 11 in all, for 240 (20% under the same cards bought small). Last in the table, so it is the wanderer's deal once on sale.
+  {id:'hamper', name:'Wayfarers’ Hamper', icon:'🧺', cost:{gold:240, gems:0}, cards:11, slots:[[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [98, 1]], newGuaranteed:false, dust:0, metal:0, levelChance:0.8, unlockChance:0, pool:98, foilChance:0.02, foilGuaranteed:false},
 ];
 const FOIL_FINISHES = [
   {key:'auto', label:'By rarity', hint:'pearl for Rare to Super Rare, rainbow for Epic up to Unique, cosmos for Legendary and up'},
@@ -62698,12 +62710,14 @@ function shopsTitle(){ return merchantsUnlocked().length >= 2 ? 'Shops' : 'The T
 const SHOP_PACKS_OVERRIDE_KEY = 'bramblewood_arena_shop_packs_override';
 function getShopPacks(){
   // Published (cloud) table first, then an unpublished edit on this device, then the shipped default.
-  if(cloudShopPacks) return cloudShopPacks.map(normalizePack);
+  // 2026-12-06 (package PACKS4-A): a saved table gets the shipped packs it does not have yet (the Hamper), at the end; the editor removes none.
+  const withNew = list=> list.concat(SHOP_PACKS_DEFAULT.filter(d=> !list.some(p=> p && p.id === d.id))).map(normalizePack);
+  if(cloudShopPacks) return withNew(cloudShopPacks);
   try{
     const raw = localStorage.getItem(SHOP_PACKS_OVERRIDE_KEY);
     if(raw){
       const parsed = JSON.parse(raw);
-      if(Array.isArray(parsed) && parsed.length) return parsed.map(normalizePack);
+      if(Array.isArray(parsed) && parsed.length) return withNew(parsed);
     }
   }catch(e){ /* fall through to the shipped default below */ }
   return SHOP_PACKS_DEFAULT.map(normalizePack);
@@ -62784,7 +62798,7 @@ function refreshShopAfford(){
 // when it gets large"). Three shelves: single packs (straight), sets of 10/25 tied with string (a crooked shelf) and crates
 // of 50/100 (a stepped shelf). Jars and loaves fill the gaps. Hovering an item shows its details; clicking puts it on the
 // counter below, where the buy button is.
-const PACK_TINT = {bronze:'#5f8f3e', silver:'#8a4b25', gold:'#b8862b', mystery:'#6b3fa0'};
+const PACK_TINT = {bronze:'#5f8f3e', silver:'#8a4b25', gold:'#b8862b', mystery:'#6b3fa0', hamper:'#9a6a2e' /* 2026-12-06 (PACKS4-A): wicker */};
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
 let shopSelected = null; // 'packId:qty'
 let shopMode = 'normal'; // 2026-11-12 (package SHOP1, owner note 4): 'normal' | 'premium'; the tickets (Gold Leaf goods) sit in the Premium shop
@@ -62856,7 +62870,7 @@ function shelfPriceHTML(c){ return [c.gold ? `${mapleLeafIconHTML()}${c.gold}` :
 function shelfDetailHTML(p, qty){
   const st = shelfStatus(p), c = shelfPrice(p, qty), poolN = packCardPool(null, p.pool||1).length;
   const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance` /* RES3 (2026-10-26, G15): no bonus cards */ : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${'' /* 2026-10-23 (RW3, DV4): no new-card guarantee any more */}${p.metal ? ` · 🔩 ${p.metal} Metal` : ''}${p.kroon && currencyShown('kroon') /* 2026-10-23 (TU2) */ ? ` · 👑 ${p.kroon} Krooni` : ''}`;
-  const from = (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
+  const from = p.slots ? TX('ui.packs4a-shelf-from', {n: poolN}) /* 2026-12-06 (PACKS4-A): the Hamper */ : (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
   return `<b class="sd-name">${escapeHtml(p.name)}${qty > 1 ? ` ×${qty}` : ''}</b>
     <span class="sd-line">${what}</span><span class="sd-line">${from}${p.foilChance ? ` ${fmtDropPct(+p.foilChance)} foil per card.` : ''}</span>
     <span class="sd-price">${shelfPriceHTML(c)}${c.discount ? ` <small>(${Math.round(c.discount*1000)/10}% off)</small>` : ''}</span>${st ? `<span class="sd-why">${escapeHtml(st.why)}</span>` : ''}`;
@@ -63942,6 +63956,8 @@ const packRecentPulls = {};
 // opts (2026-10-23, package RW5; never passed for a pack you buy, RW3): {newFirst: a card you don't own yet while one is left (the reward
 // packs, REWARD_NEW_FIRST), gated: the pool up to the map you reached (packCardPool's gate)}.
 function rollPackCards(pack, opts){
+  // 2026-12-06 (package PACKS4-A): a slots pack (the Hamper) rolls each [pool, n] as that pool's own shop pack (its odds), a pool no shop pack sells (98) at this pack's weights; in slot order
+  if(Array.isArray(pack.slots)){ const rows = getShopPacks(); return pack.slots.flatMap(([pool, n])=> rollPackCards(Object.assign({}, rows.find(p=> !p.slots && PACK_TIER_POOL[p.id] === pool) || {pool, rarityWeights: pack.rarityWeights}, {cards: n}), opts)); }
   const defs = getCardDefs(), pool = packCardPool(defs, pack.pool||1, false, !!(opts && opts.gated));
   if(!pool.length) return [];
   const weights = Object.assign({}, PACK_RARITY_WEIGHT, pack.rarityWeights||{});
@@ -64036,7 +64052,7 @@ function packSetCost(pack, qty){
 // packs, violet for Mystery, the faction's own tint for faction packs.
 function packTintVars(pack){
   const id = String(pack && pack.id || '');
-  const T = {bronze:['#e0a05a','#8a4f1e','#ffd7a0'], silver:['#e6ebf2','#8a96a8','#ffffff'], gold:['#ffe08a','#b8841c','#fff4c2'], mystery:['#b48ce8','#4a2a7a','#efe0ff']};
+  const T = {bronze:['#e0a05a','#8a4f1e','#ffd7a0'], silver:['#e6ebf2','#8a96a8','#ffffff'], gold:['#ffe08a','#b8841c','#fff4c2'], mystery:['#b48ce8','#4a2a7a','#efe0ff'], hamper:['#e3c27e','#7a5222','#fff1cf'] /* 2026-12-06 (PACKS4-A) */};
   const fp = (typeof FACTION_PACKS!=='undefined') ? FACTION_PACKS[id.replace(/^fp-/, '')] : null;
   const t = T[id] || (fp ? [fp.tint, '#2a2a3a', '#ffffff'] : T.bronze);
   return `--pk1:${t[0]}; --pk2:${t[1]}; --pk3:${t[2]};`;

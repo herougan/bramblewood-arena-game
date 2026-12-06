@@ -20770,6 +20770,7 @@ const SPOT_LOOK = {
   deck:{icon:'⛺', name:'Camp', open:'tent'}, nest:{icon:'🪺', name:'Nest', open:'nest'}, quests:{icon:'📜', name:'Notices', open:'papers'},
   shop:{icon:'🛒', name:'Traveller’s Cart', open:'awning'}, shop2:{icon:'🏮', name:'Ember Peddler', open:'awning'}, shop3:{icon:'🐫', name:'Gilded Caravan', open:'awning'},
   shop4:{icon:'❄️', name:'Frost Peddler', open:'awning'}, shop5:{icon:'🐢', name:'Mossback Trader', open:'awning'},
+  hamper:{icon:'🛞', name:'Sutler’s Wagon', open:'awning'},
   forge:{icon:'🔨', name:'The Forge', open:'forge'}, codex:{icon:'📖', name:'Codex', open:'book', glyphs:['❦','✦','✧'], col:'#ffe08a'},
   skillcodex:{icon:'📘', name:'Skill Codex', open:'book', glyphs:['ᚱ','ᛟ','✦'], col:'#8fc2ff'}, mapcodex:{icon:'🗺️', name:'Map Codex', open:'compass'},
   arena:{icon:'🏟️', name:'The Arena', open:'banners'}, questboard:{icon:'📌', name:'Quest Board', open:'pin'}, raid:{icon:'🐲', name:'Raid Banner', open:'raidbanner'},
@@ -26881,7 +26882,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d9c9c50afd", "es": "assets/lang/es.js?v=d02ff7d821", "fr": "assets/lang/fr.js?v=51ec9f3a3d", "id": "assets/lang/id.js?v=ef91188fee", "it": "assets/lang/it.js?v=fbf0084e79", "ja": "assets/lang/ja.js?v=755a8dbcad", "ko": "assets/lang/ko.js?v=fde4ab50c5", "pt": "assets/lang/pt.js?v=800d36d93b", "ta": "assets/lang/ta.js?v=1b0b2c662f", "tl": "assets/lang/tl.js?v=59a2d2fe87", "zh-Hans": "assets/lang/zh-Hans.js?v=80dc704b49", "zh-Hant": "assets/lang/zh-Hant.js?v=2d49785a8b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2f0ba1bb4e", "es": "assets/lang/es.js?v=4156c20843", "fr": "assets/lang/fr.js?v=fc2632c5e7", "id": "assets/lang/id.js?v=91bc4c741d", "it": "assets/lang/it.js?v=4d1b9931b9", "ja": "assets/lang/ja.js?v=e05f300ef3", "ko": "assets/lang/ko.js?v=a84e09bff0", "pt": "assets/lang/pt.js?v=6beca402a6", "ta": "assets/lang/ta.js?v=1f369765f1", "tl": "assets/lang/tl.js?v=3f678e923e", "zh-Hans": "assets/lang/zh-Hans.js?v=303cbc09aa", "zh-Hant": "assets/lang/zh-Hant.js?v=4d8fb2b09d"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31116,7 +31117,11 @@ const TEXT =  {
   "ui.ar1-wanted": "wanted",
   "ui.ar1-met": "met",
   "ui.ar1-show-met": "Show met ({n})",
-  "ui.ar1-remove": "Remove request: {skill}"
+  "ui.ar1-remove": "Remove request: {skill}",
+  "ui.packs4a-cx-hamper": "Hamper cards",
+  "ui.packs4a-cx-hamper-tip": "Only in the Wayfarers’ Hamper",
+  "ui.packs4a-where-hamper": "The Wayfarers’ Hamper (from the Sutler’s Wagon)",
+  "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
