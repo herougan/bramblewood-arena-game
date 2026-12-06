@@ -13,7 +13,7 @@ DIR = 'docs/balance/server-overrides/'
 ARGS = sys.argv[1:] + [None] * 3; DUMPF, OUTF, SINCE = ARGS[0] or 'card-overrides-dump-2026-10-19.json', ARGS[1] or 'file-field-history-2026-10-19.json', ARGS[2] or '2026-10-09'
 _d = json.load(open(DIR + DUMPF)); _d = _d['rows'] if isinstance(_d, dict) else _d
 ids = [r['id'] for r in _d if not r['id'].startswith('__cfg:')]
-FIELDS = ['rarity', 'name', 'cost', 'wait', 'effects', 'faction', 'flavor', 'resist', 'source', 'icon', 'species', 'archetypes', 'dmgType', 'attack', 'health', 'art', 'locked', 'hidden', 'types']
+FIELDS = ['rarity', 'name', 'cost', 'wait', 'effects', 'faction', 'flavor', 'resist', 'source', 'icon', 'species', 'archetypes', 'dmgType', 'attack', 'health', 'art', 'locked', 'hidden', 'types', 'levelBonus', 'levelSkills', 'animal', 'subtype', 'kind']  # 2026-12-06 (FOLD9): the last five added, whole-card rows carry them too
 log = subprocess.check_output(['git', 'log', '--first-parent', '--reverse', '--since=' + SINCE, '--format=%h %cI', '--', 'canonical/cards.json'], text=True).split('\n')
 log = [l.split(' ') for l in log if l.strip()]
 prev, last = {}, {}

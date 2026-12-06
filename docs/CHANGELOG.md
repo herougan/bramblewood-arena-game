@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package FOLD9 (the owner's live card rows 11-19 .. 12-04 folded into cards.json; clearing proposed, not run)
+- 34 whole-card `card_overrides` rows (the owner's saves, laid over cards.json as whole cards, so players saw old stats and names) folded with FOLD8's rule (`tools/fold_server_overrides_2026_12_06.js`): effects on 24 cards, art flags on 3 (with the ADMINREQ1 art stamp), dmgType 3, levelSkills 2, limpet-clinger health, corpse-flower-beetle attack, tardigrade level 7. No deliberate renames: NAME1's names stand. The 154 other rows are already empty patches.
+- `supabase/proposed/fold9-2026-12-06.sql` (+ `.md`): backs up and empties the 34 rows (not run; waits on the owner's go). Dump, file history (now also levelBonus, levelSkills, animal, subtype, kind) and plan in `docs/balance/server-overrides/`.
+
 ## 2026-12-06 Package NAME1 (the first time you see a creature, it has its basic name)
 - Owner 03:04: "the first time you see each creature, please use its basic name! Save the advanced names for repeat animals." 182 first-sighting cards renamed (civilised cards named by their visible gear: Barded Horse, Armoured Rhino, Howdah Langurs ...) to the creature's plain name (Ant Scout style titles gone: Worker Ant -> Wood Ant, Badger Berserker -> Badger, Grey Seal Bull -> Grey Seal, Octopus Tactician -> Common Octopus); 8 owner-set names and 96 real common names kept; two later cards took advanced names (Highland Snow Leopard, Wavechaser Sanderling). Ids unchanged, creatorNote records the old name, all 12 lang/cards packs and lang/<code>.json follow (drafted translations, for the i18n review). The table, the kept list, the `animal` mismatches and the live override rows that still set old names: docs/design/name1-2026-12-06.md. Test: tests/name1-2026-12-06.js (recomputes first sightings, so a map move that changes one is caught).
 

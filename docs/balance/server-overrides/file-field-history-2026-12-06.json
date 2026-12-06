@@ -1,0 +1,674 @@
+{
+ "beachcomber-sanderling|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "newt-doctor|effects": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "mudpuppy|source": {
+  "commit": "f3ab0a7dc",
+  "at": "2026-11-18T10:52:39+08:00"
+ },
+ "shoal-shark|source": {
+  "commit": "1649f00e9",
+  "at": "2026-12-06T04:08:38+08:00"
+ },
+ "lamprey|source": {
+  "commit": "f3ab0a7dc",
+  "at": "2026-11-18T10:52:39+08:00"
+ },
+ "grass-viper|source": {
+  "commit": "f3ab0a7dc",
+  "at": "2026-11-18T10:52:39+08:00"
+ },
+ "adder-ambusher|source": {
+  "commit": "f3ab0a7dc",
+  "at": "2026-11-18T10:52:39+08:00"
+ },
+ "newt-doctor|source": {
+  "commit": "f3ab0a7dc",
+  "at": "2026-11-18T10:52:39+08:00"
+ },
+ "mudpuppy|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "robin-redbreast|levelBonus": {
+  "commit": "75d0213bf",
+  "at": "2026-11-18T22:04:40+08:00"
+ },
+ "field-mouse|levelBonus": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "beachcomber-sanderling|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "limpet-clinger|levelBonus": {
+  "commit": "7c2eabe79",
+  "at": "2026-11-19T09:47:29+08:00"
+ },
+ "dormouse|levelBonus": {
+  "commit": "e27313d9f",
+  "at": "2026-12-03T08:56:07+08:00"
+ },
+ "red-backed-salamander|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "pincushion-urchin|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "shoal-shark|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "water-shrew|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "mosquito-cloud|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "lamprey|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "crocodile-ambusher|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "plague-gnat-cloud|levelBonus": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "booming-bittern|levelBonus": {
+  "commit": "61acc5ec2",
+  "at": "2026-11-25T00:18:35+08:00"
+ },
+ "grass-viper|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "adder-ambusher|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "adder-ambusher|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "adder-ambusher|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "adder-ambusher|levelSkills": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "giant-water-bug|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "nutria-reedcutter|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "muskrat-lodgekeeper|levelBonus": {
+  "commit": "23d12e808",
+  "at": "2026-12-06T00:00:39+08:00"
+ },
+ "grass-snake|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "newt-doctor|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "cypress-root-lurker|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "wolf-spider-mother|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "leopard-slug|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "leopard-slug|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "leopard-slug|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "leopard-slug|levelSkills": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "rot-swollen-carcass|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "rot-swollen-carcass|health": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|levelBonus": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|levelSkills": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "fungus-gnat-cloud|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "puffball-bombardier|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "corpse-flower-beetle|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "camouflage-frog|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "amber-cicada|effects": {
+  "commit": "75d0213bf",
+  "at": "2026-11-18T22:04:40+08:00"
+ },
+ "amber-cicada|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "amber-cicada|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "amber-cicada|levelSkills": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "compost-grub|levelBonus": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "mountain-hare|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "tardigrade|levelBonus": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "limpet-clinger|effects": {
+  "commit": "7c2eabe79",
+  "at": "2026-11-19T09:47:29+08:00"
+ },
+ "limpet-clinger|attack": {
+  "commit": "7c2eabe79",
+  "at": "2026-11-19T09:47:29+08:00"
+ },
+ "limpet-clinger|health": {
+  "commit": "7c2eabe79",
+  "at": "2026-11-19T09:47:29+08:00"
+ },
+ "water-shrew|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "water-shrew|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "water-shrew|levelSkills": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "muskrat-lodgekeeper|effects": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "muskrat-lodgekeeper|levelSkills": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "booming-bittern|effects": {
+  "commit": "d9870e9da",
+  "at": "2026-11-25T08:51:47+08:00"
+ },
+ "shoal-shark|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "grass-snake|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "puffball-bombardier|effects": {
+  "commit": "61acc5ec2",
+  "at": "2026-11-25T00:18:35+08:00"
+ },
+ "cypress-root-lurker|name": {
+  "commit": "cfce8ad8a",
+  "at": "2026-11-25T08:51:23+08:00"
+ },
+ "cypress-root-lurker|flavor": {
+  "commit": "cfce8ad8a",
+  "at": "2026-11-25T08:51:23+08:00"
+ },
+ "cypress-root-lurker|icon": {
+  "commit": "cfce8ad8a",
+  "at": "2026-11-25T08:51:23+08:00"
+ },
+ "cypress-root-lurker|species": {
+  "commit": "cfce8ad8a",
+  "at": "2026-11-25T08:51:23+08:00"
+ },
+ "cypress-root-lurker|archetypes": {
+  "commit": "cfce8ad8a",
+  "at": "2026-11-25T08:51:23+08:00"
+ },
+ "cypress-root-lurker|animal": {
+  "commit": "cfce8ad8a",
+  "at": "2026-11-25T08:51:23+08:00"
+ },
+ "booming-bittern|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "cypress-root-lurker|subtype": {
+  "commit": "b8e771a6f",
+  "at": "2026-11-26T00:19:40+08:00"
+ },
+ "mudpuppy|art": {
+  "commit": "41be17dce",
+  "at": "2026-11-26T23:44:01+08:00"
+ },
+ "plague-gnat-cloud|art": {
+  "commit": "41be17dce",
+  "at": "2026-11-26T23:44:01+08:00"
+ },
+ "rot-swollen-carcass|name": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|flavor": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|icon": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|species": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|archetypes": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|attack": {
+  "commit": "7ac42ef59",
+  "at": "2026-11-28T06:33:50+08:00"
+ },
+ "rot-swollen-carcass|animal": {
+  "commit": "570715702",
+  "at": "2026-12-01T10:08:58+08:00"
+ },
+ "muskrat-lodgekeeper|source": {
+  "commit": "23d12e808",
+  "at": "2026-12-06T00:00:39+08:00"
+ },
+ "grass-snake|source": {
+  "commit": "570715702",
+  "at": "2026-12-01T10:08:58+08:00"
+ },
+ "corpse-flower-beetle|source": {
+  "commit": "570715702",
+  "at": "2026-12-01T10:08:58+08:00"
+ },
+ "amber-cicada|source": {
+  "commit": "570715702",
+  "at": "2026-12-01T10:08:58+08:00"
+ },
+ "tardigrade|source": {
+  "commit": "b7891a236",
+  "at": "2026-12-02T02:45:18+08:00"
+ },
+ "mudpuppy|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "field-mouse|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "plague-gnat-cloud|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "plague-gnat-cloud|levelSkills": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "grass-viper|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "giant-water-bug|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "nutria-reedcutter|effects": {
+  "commit": "dc444eda2",
+  "at": "2026-12-05T02:52:20+08:00"
+ },
+ "newt-doctor|levelSkills": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "corpse-flower-beetle|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "camouflage-frog|effects": {
+  "commit": "540392d0c",
+  "at": "2026-12-01T11:05:56+08:00"
+ },
+ "red-backed-salamander|effects": {
+  "commit": "b7891a236",
+  "at": "2026-12-02T02:45:18+08:00"
+ },
+ "red-backed-salamander|levelSkills": {
+  "commit": "b7891a236",
+  "at": "2026-12-02T02:45:18+08:00"
+ },
+ "fungus-gnat-cloud|effects": {
+  "commit": "b7891a236",
+  "at": "2026-12-02T02:45:18+08:00"
+ },
+ "tardigrade|effects": {
+  "commit": "b7891a236",
+  "at": "2026-12-02T02:45:18+08:00"
+ },
+ "lamprey|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "mountain-hare|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "robin-redbreast|health": {
+  "commit": "37e815cb5",
+  "at": "2026-12-03T08:04:16+08:00"
+ },
+ "dormouse|effects": {
+  "commit": "e27313d9f",
+  "at": "2026-12-03T08:56:07+08:00"
+ },
+ "water-shrew|source": {
+  "commit": "d4da2e5af",
+  "at": "2026-12-05T14:22:44+08:00"
+ },
+ "mosquito-cloud|source": {
+  "commit": "e27313d9f",
+  "at": "2026-12-03T08:56:07+08:00"
+ },
+ "crocodile-ambusher|source": {
+  "commit": "d4da2e5af",
+  "at": "2026-12-05T14:22:44+08:00"
+ },
+ "plague-gnat-cloud|source": {
+  "commit": "d4da2e5af",
+  "at": "2026-12-05T14:22:44+08:00"
+ },
+ "nutria-reedcutter|source": {
+  "commit": "d4da2e5af",
+  "at": "2026-12-05T14:22:44+08:00"
+ },
+ "cypress-root-lurker|source": {
+  "commit": "d4da2e5af",
+  "at": "2026-12-05T14:22:44+08:00"
+ },
+ "rot-swollen-carcass|source": {
+  "commit": "e27313d9f",
+  "at": "2026-12-03T08:56:07+08:00"
+ },
+ "camouflage-frog|source": {
+  "commit": "e27313d9f",
+  "at": "2026-12-03T08:56:07+08:00"
+ },
+ "mountain-hare|source": {
+  "commit": "6025b4a96",
+  "at": "2026-12-04T04:37:52+08:00"
+ },
+ "beachcomber-sanderling|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "red-backed-salamander|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "red-backed-salamander|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "lamprey|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "crocodile-ambusher|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "crocodile-ambusher|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "plague-gnat-cloud|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "plague-gnat-cloud|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "booming-bittern|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "adder-ambusher|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "giant-water-bug|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "giant-water-bug|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "nutria-reedcutter|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "nutria-reedcutter|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "muskrat-lodgekeeper|health": {
+  "commit": "23d12e808",
+  "at": "2026-12-06T00:00:39+08:00"
+ },
+ "grass-snake|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "newt-doctor|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "cypress-root-lurker|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "cypress-root-lurker|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "leopard-slug|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "puffball-bombardier|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "camouflage-frog|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "camouflage-frog|health": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "amber-cicada|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "compost-grub|attack": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "compost-grub|health": {
+  "commit": "0c2e53020",
+  "at": "2026-12-03T21:14:27+08:00"
+ },
+ "mountain-hare|effects": {
+  "commit": "d8802e238",
+  "at": "2026-12-03T09:41:22+08:00"
+ },
+ "mountain-hare|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "mudpuppy|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "pincushion-urchin|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "shoal-shark|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "mosquito-cloud|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "muskrat-lodgekeeper|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "grass-snake|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "wolf-spider-mother|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "wolf-spider-mother|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "corpse-flower-beetle|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "tardigrade|attack": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "tardigrade|health": {
+  "commit": "de6a35f62",
+  "at": "2026-12-03T16:18:12+08:00"
+ },
+ "beachcomber-sanderling|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "limpet-clinger|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "mosquito-cloud|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "crocodile-ambusher|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "plague-gnat-cloud|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "booming-bittern|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "grass-viper|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "nutria-reedcutter|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "newt-doctor|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "wolf-spider-mother|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "fungus-gnat-cloud|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "corpse-flower-beetle|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "amber-cicada|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ },
+ "compost-grub|name": {
+  "commit": "165955320",
+  "at": "2026-12-06T07:36:51+08:00"
+ }
+}
