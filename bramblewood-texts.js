@@ -4130,7 +4130,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ar1-wanted": "wanted",
   "ui.ar1-met": "met",
   "ui.ar1-show-met": "Show met ({n})",
-  "ui.ar1-remove": "Remove request: {skill}"
+  "ui.ar1-remove": "Remove request: {skill}",
+  "ui.packs4a-cx-hamper": "Hamper cards",
+  "ui.packs4a-cx-hamper-tip": "Only in the Wayfarers’ Hamper",
+  "ui.packs4a-where-hamper": "The Wayfarers’ Hamper (from the Sutler’s Wagon)",
+  "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

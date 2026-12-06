@@ -5250,5 +5250,9 @@
  "Waterfall Gorge": "Garganta de la Cascada",
  "Bamboo Forest": "Bosque de Bambú",
  "Jungle River": "Río de la Selva",
- "The Ice Floes": "Los Témpanos"
+ "The Ice Floes": "Los Témpanos",
+ "Hamper cards": "Cartas de la cesta",
+ "Only in the Wayfarers’ Hamper": "Solo en la Cesta de los Viajeros",
+ "The Wayfarers’ Hamper (from the Sutler’s Wagon)": "La Cesta de los Viajeros (del Carro del Vivandero)",
+ "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "2 de cada sobre 1-5 y 1 de las {n} cartas de la cesta."
 }

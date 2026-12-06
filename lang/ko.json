@@ -5253,5 +5253,9 @@
  "Waterfall Gorge": "폭포 협곡",
  "Bamboo Forest": "대나무 숲",
  "Jungle River": "정글 강",
- "The Ice Floes": "유빙"
+ "The Ice Floes": "유빙",
+ "Hamper cards": "바구니 카드",
+ "Only in the Wayfarers’ Hamper": "나그네의 바구니에만",
+ "The Wayfarers’ Hamper (from the Sutler’s Wagon)": "나그네의 바구니 (종군 상인의 마차에서)",
+ "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "팩 1-5에서 각 2장, 그리고 바구니 카드 {n}장 중 1장."
 }
