@@ -5263,5 +5263,12 @@
  "Series {n}": "시리즈 {n}",
  "All series": "모든 시리즈",
  "Series 0: every card of Maps 0-40. Factions: the faction cards.": "시리즈 0: 맵 0-40의 모든 카드. 세력: 세력 카드.",
- "The set this card belongs to": "이 카드의 세트"
+ "The set this card belongs to": "이 카드의 세트",
+ "Main Menu": "메인 메뉴",
+ "Map": "지도",
+ "Camp Grounds": "캠프장",
+ "Shoppes": "상점가",
+ "Chest": "보관함",
+ "Test Lab": "테스트 랩",
+ "Flea Market": "벼룩시장"
 }

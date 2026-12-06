@@ -96,7 +96,8 @@ async function browser(){
       await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r=> r.abort()); // fonts and the like: not needed
       const wide = id=> pg.evaluate(`document.documentElement.scrollWidth <= innerWidth && (()=>{ const p = document.getElementById(${JSON.stringify(id)}); return p.scrollWidth <= p.clientWidth + 1; })()`);
       // 2a-2d: 🎴 Cards -> 🧮 Skills and costs -> 📐 Budget constants (was the #budget tab)
-      await pg.addInitScript(STUB); await pg.goto(BASE + '#skills'); await pg.click('#p-skills .subtabs button[data-show=skv-budget]');
+      await pg.addInitScript(STUB); await pg.goto(BASE + '#skills'); await pg.click('#p-skills .subtabs button[data-show=skv-costs]');  // 2026-12-06 (HUB6): the budget constants share the Costs and budget pane
+      
       await pg.waitForSelector('#hbSum .sc-tile', {timeout: 30000}); await pg.waitForTimeout(300);
       ok(await pg.evaluate("document.querySelector('input[data-const=perWait]').value") === '6.5', `2a. ${w}: a saved budget edit loads`);
       const t0 = await pg.innerText('#hbSum'); await pg.fill('input[data-const=levelLinDiv]', '2'); await pg.waitForTimeout(900);

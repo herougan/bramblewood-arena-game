@@ -67,9 +67,11 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       }
       // ---- the Map and its buttons
       await go(pg, "playSubTab = 'conquest'; switchTab('play')");
-      const mp = await pg.evaluate(()=> ({forge: tabOpen('forge'), forgeBtn: !!document.getElementById('forgeNavBtnPlay'), arenaBtn: !!document.getElementById('arenaNavBtnPlay'), drBtn: !!document.getElementById('nav1DrBtnPlay'), trek: res4TrailOpen(), trekBtn: !!document.getElementById('trailNavBtnPlay')}));
-      ok(mp.forgeBtn && mp.arenaBtn, tag + 'Map: Arena and Forge buttons exist (' + JSON.stringify(mp) + ')');
-      ok(!mp.trek || mp.trekBtn || L === 'C', tag + 'Map: Trek reachable');
+      // 2026-12-06 (NAV4): the Map's row holds Road and Trek; Arena and Dungeons are Main Menu pages, the Forge is a Camp Grounds page
+      const mp = await pg.evaluate(()=> ({trek: res4TrailOpen(), trekBtn: !!document.querySelector('#pageBackBar [data-pbsc="trek"]')}));
+      ok(!mp.trek || mp.trekBtn || L === 'C', tag + 'Map: Trek reachable (' + JSON.stringify(mp) + ')');
+      await go(pg, "switchTab('deck')"); ok(await pg.evaluate(()=> !tabOpen('forge') || !!document.querySelector('#pageBackBar [data-pbsc="forge"]')), tag + 'Camp Grounds holds Forge');
+      await go(pg, "playSubTab = 'conquest'; switchTab('play')");
       if(L === 'C'){ await go(pg, "switchTab('home')"); ok(await pg.evaluate(()=> !!document.getElementById('homeForgeBtn') || !tabOpen('forge')), tag + 'Home tiles hold Forge'); }
       // ---- the bar is identical across pages (phone)
       const sig = async(js)=>{ await go(pg, js); return pg.evaluate(()=>{ const q = s=>{ const e = document.querySelector(s); if(!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','); };

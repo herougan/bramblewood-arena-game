@@ -1,0 +1,9 @@
+{"tx": {
+"ui.nav4-main-menu": {"en":"Main Menu","fr":"Menu principal","de":"Hauptmenü","es":"Menú principal","it":"Menu principale","pt":"Menu principal","tl":"Pangunahing Menu","ta":"முதன்மை மெனு","id":"Menu Utama","zh-Hans":"主菜单","zh-Hant":"主選單","ja":"メインメニュー","ko":"메인 메뉴"},
+"ui.nav4-map": {"en":"Map","fr":"Carte","de":"Karte","es":"Mapa","it":"Mappa","pt":"Mapa","tl":"Mapa","ta":"வரைபடம்","id":"Peta","zh-Hans":"地图","zh-Hant":"地圖","ja":"マップ","ko":"지도"},
+"ui.nav4-camp-grounds": {"en":"Camp Grounds","fr":"Campement","de":"Lagerplatz","es":"Campamento","it":"Accampamento","pt":"Acampamento","tl":"Kampo","ta":"முகாம் தளம்","id":"Area Kemah","zh-Hans":"营地","zh-Hant":"營地","ja":"キャンプ場","ko":"캠프장"},
+"ui.nav4-shoppes": {"en":"Shoppes","fr":"Boutiques","de":"Läden","es":"Tiendas","it":"Botteghe","pt":"Lojas","tl":"Mga Tindahan","ta":"கடைகள்","id":"Toko-toko","zh-Hans":"商店街","zh-Hant":"商店街","ja":"お店","ko":"상점가"},
+"ui.nav4-chest": {"en":"Chest","fr":"Coffre","de":"Truhe","es":"Cofre","it":"Baule","pt":"Baú","tl":"Baul","ta":"பெட்டி","id":"Peti","zh-Hans":"宝箱","zh-Hant":"寶箱","ja":"チェスト","ko":"보관함"},
+"ui.nav4-test-lab": {"en":"Test Lab","fr":"Labo test","de":"Testlabor","es":"Lab de pruebas","it":"Lab test","pt":"Lab de testes","tl":"Test Lab","ta":"சோதனைக் கூடம்","id":"Lab Uji","zh-Hans":"测试室","zh-Hant":"測試室","ja":"テスト研究室","ko":"테스트 랩"},
+"ui.nav4-flea-market": {"en":"Flea Market","fr":"Marché aux puces","de":"Flohmarkt","es":"Mercadillo","it":"Mercatino","pt":"Feira","tl":"Flea Market","ta":"பிளே மார்க்கெட்","id":"Pasar Loak","zh-Hans":"跳蚤市场","zh-Hant":"跳蚤市場","ja":"蚤の市","ko":"벼룩시장"}
+}}

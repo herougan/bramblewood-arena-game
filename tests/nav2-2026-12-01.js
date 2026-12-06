@@ -56,7 +56,7 @@ async function browser(){
           const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab);
           const plaque = v ? getComputedStyle(v, '::after').content : 'none';
           const right = Math.max(...[...document.querySelectorAll('.topbar > *, .topbar .page-back-bar > *')].filter(vis).map(e=> e.getBoundingClientRect().right));
-          return {small, navs, labels, sc, title: t && vis(t) ? t.textContent : '', plaque, right, accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}; })()`);
+          return {small, navs, labels, sc, title: t && vis(t) ? t.textContent : (document.querySelector('#nav4Tier1 .is-here') || {}).title || '' /* 2026-12-06 (NAV4): on a phone the name is the highlighted Tier 1 button's */, plaque, right, accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}; })()`);
         ok(!r.small.length, `390 ${name}: every bar and sub-nav control is at least 44 x 44 px (${JSON.stringify(r.small)})`);
         ok(r.labels === r.sc, `390 ${name}: the bar's page buttons carry their labels (${r.labels} of ${r.sc})`);
         ok(r.right <= 390, `390 ${name}: nothing in the bar runs off the right edge (${Math.round(r.right)})`);
@@ -65,7 +65,7 @@ async function browser(){
         // 2026-12-04 (NAV3): every page shows its title in the bar now (the Camp too)
       }
       const bgs = [...new Set(looks.map(x=> x.bg))], rads = [...new Set(looks.map(x=> x.rad))], acts = [...new Set(looks.filter(x=> x.act).map(x=> x.act))], idles = [...new Set(looks.filter(x=> x.idle).map(x=> x.idle))];
-      ok(looks.length >= 5 && new Set(looks.map(x=> x.cls)).size >= 4, `390: the sub-navs seen (${[...new Set(looks.map(x=> x.cls))]})`);
+      ok(looks.length >= 5 && new Set(looks.map(x=> x.cls)).size >= 3, /* 2026-12-06 (NAV4): the Road's bottom row and the Shop's tabs joined the bar's row: 3 looks left */  `390: the sub-navs seen (${[...new Set(looks.map(x=> x.cls))]})`);
       ok(bgs.length === 1 && rads.length === 1, `390: one sub-nav track look (backgrounds ${bgs}, radii ${rads})`);
       ok(acts.length === 1 && idles.length === 1 && idles[0] === 'rgba(0, 0, 0, 0)', `390: one active fill and clear idle buttons (active ${acts}, idle ${idles})`);
       // the Home on a phone is one column

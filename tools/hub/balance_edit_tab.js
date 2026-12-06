@@ -388,7 +388,7 @@
     $('hbMfoot').textContent = `${list.length} row${list.length === 1 ? '' : 's'}. N needed = max(2A+H+S, 3·√(A·H+S·|S|)); in band when both rules hold at the level it fights at. Equivalent card: the lowest rarity from its own, then the lowest level up to 11, whose N holds it (its own Wait and Lumber); past Level 11 it is a Legendary on the N line. BR as player = the rarity's weight × (1 + 0.31 × (Level − 1)). Tap a name for RJ's reasoning, a note and Reset to file.`;
   }
 
-  hub.onShow['skv-budget'] = buildBudget;
+  { const costs = hub.onShow['skv-costs']; hub.onShow['skv-costs'] = ()=>{ if(costs) costs(); buildBudget(); }; }  // 2026-12-06 (HUB6): the cost editor and the budget constants share one pane
   hub.onShow.monsters = buildMons;
   // for tests and Claude: the page's state (read-only copies)
   hub.balanceEdits = ()=> JSON.parse(editsJSON());

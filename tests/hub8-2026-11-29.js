@@ -26,7 +26,8 @@ const kept = py(`print(B.refresh_effects_docs(${JSON.stringify(T)}))`); // the t
 ok(/WARNING: effects docs not regenerated/.test(kept) && kept.split('\n').filter(l => /WARNING/.test(l)).length === 1 && /kept$/.test(kept), 'a failed regeneration prints one warning and keeps the docs: ' + kept.slice(-120));
 ok(fs.readFileSync(path.join(T, 'docs', 'effects-0-20.md'), 'utf8') === DOC, 'the last docs are untouched');
 fs.rmSync(T, { recursive: true, force: true });
-ok(/refresh_effects_docs\(ROOT\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'hub', 'build_hub.py'), 'utf8')), 'build_hub.py refreshes the docs before it reads them');
+// 2026-12-06 (HUB6): the hub no longer reads the two generated effects docs (the VFX page reads the inventories), so build_hub.py has no refresh call; build.py still has refresh_effects_docs
+ok(!/refresh_effects_docs\(ROOT\)/.test(fs.readFileSync(path.join(ROOT, 'tools', 'hub', 'build_hub.py'), 'utf8')) && /def refresh_effects_docs/.test(fs.readFileSync(path.join(ROOT, 'tools', 'hub', 'build.py'), 'utf8')), 'build_hub.py no longer reads the effects docs; build.py keeps refresh_effects_docs');
 
 // 2. the generated docs
 const cards = fs.readFileSync(path.join(ROOT, 'docs', 'effects-cards-0-20.md'), 'utf8'), list = fs.readFileSync(path.join(ROOT, 'docs', 'effects-0-20.md'), 'utf8');

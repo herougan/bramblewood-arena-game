@@ -4,6 +4,8 @@
 
 Docs only: no change to cards, maps, code or tests. The owner designs the skill variants himself (e.g. Nursing on death, Nursing + Armor); those cells are marked ★.
 
+**Update 12:31 (SKILLSURVEY1b):** 11 skills are now 👑 Lord or ✒️ Signature (section "Lord and Signature skills" below). They sit in their own column, out of the premiere counts and the cap; every count in this doc is redone without them.
+
 ## At a glance
 
 | | Maps 0-10 | 11-20 | 21-30 | 31-40 |
@@ -12,20 +14,22 @@ Docs only: no change to cards, maps, code or tests. The owner designs the skill 
 | New cards | 129 | 90 | 72 | 55 |
 | Cards with skills / plain | 116 / 13 | 88 / 2 | 70 / 2 | 54 / 1 |
 | Distinct skill sets (used once) | 87 (68) | 82 (76) | 64 (59) | 51 (48) |
-| Counted premieres today (cap 2 a map) | **51** (cap 22) | **26** (cap 20) | 20 (cap 20) | 12 + 13 planned (cap 20) |
-| After the proposal (section 4) | 30 | 18 | 17 | 19 |
+| Counted premieres today (cap 2 a map) | **48** (cap 22) | **22** (cap 20) | 17 (cap 20) | 11 + 13 planned (cap 20) |
+| After the proposal (section 4) | 30 | 16 | 14 | 19 |
+| **👑 Lord / ✒️ Signature** (held apart, not counted) | 3: ✒️ Thanatosis, ✒️ Octolash, 👑 Proliferate | 4: 👑 Broodkeeper, ✒️ Crab Claws, 👑 Herbalist, 👑 Pack Leader | 3: 👑 Fletcher, 👑 Grant, ✒️ Forged Blade | 1: ✒️ Bloodlust |
 
 - **The rule "fewer skill sets than cards" fails everywhere:** almost every card has its own set. On Maps 2-10, 2 of 100 new cards are plain.
-- **Maps 0-20 introduce 66 skill families and 11 trigger forms** (SKILLDIST1-1 a planned about 50).
-- **Maps 21-40 already follow the cap,** apart from five unplanned premieres from the new BIOME2 lists.
+- **Maps 0-20 introduce 59 counted skill families and 11 trigger forms** (SKILLDIST1-1 a planned about 50), plus 7 Lord / Signature skills held apart.
+- **Maps 21-40 already follow the cap,** apart from four unplanned premieres from the new BIOME2 lists (a fifth, ✒️ Bloodlust, is held apart).
 
 **How it is counted**
 - **Premiere:** the first road list whose cards carry the skill at any level. A side map counts at the number it opens on; Map 0 includes the tutorial list. This matches `tools/skdist2_premieres.py` and the hub's Skills view (run on today's `canonical/cards.json` and `canonical/map-pools.json`). Map numbers are after MAPORDER3 and BIOME2-B.
 - **Counted:** a skill family, or a new trigger form (⬆️ On Play, 💀 On Death, 🎯 On Kill, ✅ On Ready, 🔁, 🃏, 🤝, 🌐).
 - **Rides free:** the light flags (Flying, Tide, Diurnal, Nocturnal, Dry, Heat, Frostbite, Mountain Climber, Keen Sense, Hatchling, and the drawbacks), plus a new kind of a family the player already knows (ARROW1).
+- **Held apart:** 👑 Lord and ✒️ Signature skills (next section). They are not counted and don't use the cap; every table by map or band shows them in a "Lord / Signature" column or row of their own.
 - **Cap:** 2 counted premieres a map (rules 10-21 RP). SKILLDIST1-1 (a) allowed 2-3 a map on Maps 0-20, about 50 by Map 20.
 - **Cards 0-40:** how many distinct cards on Maps 0-40 lists carry the skill at any level.
-- **Skill set:** a card's counted skills. The owner's sense also takes in stats and type; this survey counts only the skill part. **Plain** means no counted skill.
+- **Skill set:** a card's counted skills, Lord / Signature included. The owner's sense also takes in stats and type; this survey counts only the skill part. **Plain** means no counted skill.
 - **New cards:** cards whose first list falls in the band.
 - **Tags:**
   - BASIC: fits a plain common.
@@ -34,46 +38,69 @@ Docs only: no change to cards, maps, code or tests. The owner designs the skill 
   - LATE: should wait past Map 40.
   - "→ X kind" means fold it into family X (decision 2).
 
-## 1. The skill catalogue (107 skills on Maps 0-40 lists, 14 planned)
+## Lord and Signature skills (held apart)
+
+**Owner, 2026-12-06 12:31 (verbatim):** "In Docs/Skillsurvey1: do note some skills as LORD and SIGNATURE skills. These do not count towards the unique list. LORD skills improve other's skills of some type. SIGNATURE skills are really unique and thematic like octolash. For these skills, don't lose them in the mess - i suggest an additional (one) column just for them."
+
+- **👑 Lord:** raises other units' skill numbers, or hands them a skill. *Not Lord:* skills that give allies stats or status tokens (Inspiring, Empower, Shield ⬆️, Harden, Prepare): they help allies but leave their skills alone.
+- **✒️ Signature:** one creature's (or one kind's) famous trait, done as a rule no other skill has. *Not Signature:* thematic skills that are a shared family (Electricity, Web, Strangle, Immunity), a known family under a new name (Landslide, Shell), or system steps (Evomax, fossils).
+- **What "held apart" means:** not a premiere, not under the cap of 2 a map, and not folded into a family (3f). They still make a card's skill set (a card with only Octolash is not plain). None of the 14 planned skills is either.
+- Data: `docs/design/skill-classes-2026-12-06.json` (engine ids).
+
+| | Skill | Premiere | Carriers on 0-40 lists | Why |
+|---|---|---|---|---|
+| 👑 | Proliferate | 9 | Gnat (Level 5) | every Poison your side lays spreads to the next unit |
+| 👑 | Broodkeeper | 11 | Wolf Spider | units your skills make arrive with +N/+N |
+| 👑 | Herbalist | 14 | Eastern Newt (Level 5), Mountain Goat Climber, Red-billed Chough | every heal on your units heals N more |
+| 👑 | Pack Leader | 18 | Dhole Matriarch | joins every Pack unit of its type into one chain |
+| 👑 | 🌐 Fletcher | 26 | Owl Fletcher, Eagle-Owl | every arrow on your side deals N more |
+| 👑 | 🤝 Grant | 27 | Bar-headed Goose | gives allies a skill (Swift) |
+| ✒️ | Thanatosis | 1 | Virginia Opossum, Slow-worm, Grass Snake | plays dead: up again at 1 Health |
+| ✒️ | Octolash | 8 | Common Octopus, Blue-ringed Octopus | eight arms: lashes the 8 nearest units |
+| ✒️ | Crab Claws | 12 | Fiddler Crab, European Lobster, Mantis Shrimp (since the survey also Signal Crayfish, 34) | pinches sideways, never straight ahead |
+| ✒️ | ⏱️ Forged Blade | 29 | Woodpecker Finch, Anvilwhisker Otter | the tool users: makes a blade an ally picks up |
+| ✒️ | Bloodlust | 36 | Red-bellied Piranha | after a kill, leaps to the next prey |
+
+## 1. The skill catalogue (107 skills on Maps 0-40 lists: 96 counted + 11 Lord / Signature held apart; 14 planned)
 
 The categories, with counts:
 
-| Category | Skills on 0-40 lists | BASIC | CORE | FUN | LATE | Planned rows, no card on a list (Relict + Revive share one) |
-|---|---|---|---|---|---|---|
-| Attack shape (how it swings) | 13 | 4 | 3 | 6 | 0 | 0 |
-| Shots, reach and shock | 8 | 2 | 4 | 2 | 0 | 0 |
-| Armour-breaking and siege | 6 | 1 | 3 | 2 | 0 | 0 |
-| Defence | 12 | 4 | 4 | 3 | 1 | 0 |
-| Movement / position | 4 | 2 | 2 | 0 | 0 | 1 |
-| Tempo / control (Wait, holds, weaken) | 13 | 2 | 8 | 3 | 0 | 0 |
-| Resource / economy | 5 | 3 | 1 | 1 | 0 | 0 |
-| Sustain / healing | 5 | 2 | 2 | 1 | 0 | 0 |
-| Afflictions and marks | 10 | 2 | 5 | 2 | 1 | 5 |
-| Board / allies and growth | 11 | 2 | 4 | 4 | 1 | 0 |
-| Information / stealth | 6 | 3 | 2 | 1 | 0 | 0 |
-| Death / summon | 7 | 1 | 5 | 1 | 0 | 7 |
-| Terrain / time (light flags) | 7 | 7 | 0 | 0 | 0 | 0 |
-| **All** | **107** | **35** | **43** | **26** | **3** | **13** |
+| Category | Counted skills on 0-40 lists | BASIC | CORE | FUN | LATE | Planned rows, no card on a list (Relict + Revive share one) | Lord / Signature (held apart) |
+|---|---|---|---|---|---|---|---|
+| Attack shape (how it swings) | 10 | 4 | 2 | 4 | 0 | 0 | ✒️ Octolash, ✒️ Crab Claws, ✒️ Bloodlust |
+| Shots, reach and shock | 7 | 2 | 4 | 1 | 0 | 0 | 👑 Fletcher |
+| Armour-breaking and siege | 6 | 1 | 3 | 2 | 0 | 0 | - |
+| Defence | 12 | 4 | 4 | 3 | 1 | 0 | - |
+| Movement / position | 4 | 2 | 2 | 0 | 0 | 1 | - |
+| Tempo / control (Wait, holds, weaken) | 13 | 2 | 8 | 3 | 0 | 0 | - |
+| Resource / economy | 4 | 3 | 1 | 0 | 0 | 0 | ✒️ Forged Blade |
+| Sustain / healing | 4 | 2 | 2 | 0 | 0 | 0 | 👑 Herbalist |
+| Afflictions and marks | 9 | 2 | 5 | 1 | 1 | 5 | 👑 Proliferate |
+| Board / allies and growth | 8 | 2 | 4 | 1 | 1 | 0 | 👑 Broodkeeper, 👑 Pack Leader, 👑 Grant |
+| Information / stealth | 6 | 3 | 2 | 1 | 0 | 0 | - |
+| Death / summon | 6 | 1 | 4 | 1 | 0 | 7 | ✒️ Thanatosis |
+| Terrain / time (light flags) | 7 | 7 | 0 | 0 | 0 | 0 | - |
+| **All** | **96** | **35** | **41** | **17** | **3** | **13** | **11** (6 👑, 5 ✒️) |
 
-### Attack shape (how it swings) (13)
+### Attack shape (how it swings) (10, + 3 ✒️)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
 | Overwhelm | 2 | 15 | BASIC |  |
 | Swift | 2 | 18 | BASIC |  |
 | Pounce | 4 | 34 | BASIC |  |
-| Octolash | 8 | 2 | FUN | sea skill on a woods side map (8) |
+| Octolash | 8 | 2 | ✒️ Signature | sea skill on a woods side map (8) |
 | Recoil | 9 | 5 | BASIC | light (drawback) |
 | Twin Strike | 10 | 2 | FUN | only on Commons; → 28 beside Frenzy |
-| Crab Claws | 12 | 3 | CORE |  |
+| Crab Claws | 12 | 3 | ✒️ Signature |  |
 | Fork | 13 | 1 | FUN | → Cleave kind |
 | Cleave | 16 | 6 | CORE |  |
 | Ambush | 21 | 6 | CORE |  |
 | Backstab | 25 | 1 | FUN | 1 card, a Common |
 | Frenzy | 28 | 1 | FUN | 1 card |
-| Bloodlust | 36 | 1 | FUN | unplanned premiere |
+| Bloodlust | 36 | 1 | ✒️ Signature | unplanned premiere |
 
-### Shots, reach and shock (8)
+### Shots, reach and shock (7, + 1 👑)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
@@ -83,7 +110,7 @@ The categories, with counts:
 | Deal damage | 11 | 4 | CORE |  |
 | Electricity | 12 | 7 | CORE | on 2 bats and a platypus |
 | Snipe | 17 | 4 | CORE |  |
-| 🌐 Fletcher | 26 | 2 | FUN |  |
+| 🌐 Fletcher | 26 | 2 | 👑 Lord |  |
 | 💀 Landslide | 28 | 1 | FUN | = 💀 Deal damage |
 
 ### Armour-breaking and siege (6)
@@ -142,7 +169,7 @@ The categories, with counts:
 | Paralysis Powder | 25 | 2 | FUN | Powders kind |
 | ⬆️ Stun | 32 | 2 | FUN |  |
 
-### Resource / economy (5)
+### Resource / economy (4, + 1 ✒️)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
@@ -150,9 +177,9 @@ The categories, with counts:
 | Foraging | 0 | 16 | BASIC |  |
 | Plunder | 2 | 5 | BASIC |  |
 | Delivery | 3 | 25 | CORE | 6 trigger forms; filler on 13 Commons |
-| ⏱️ Forged Blade | 29 | 2 | FUN |  |
+| ⏱️ Forged Blade | 29 | 2 | ✒️ Signature |  |
 
-### Sustain / healing (5)
+### Sustain / healing (4, + 1 👑)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
@@ -160,9 +187,9 @@ The categories, with counts:
 | Nursing | 1 | 10 | BASIC | ★ variants: owner |
 | Cure | 6 | 3 | CORE |  |
 | Leech | 7 | 3 | CORE |  |
-| Herbalist | 14 | 3 | FUN | → a Nursing variant |
+| Herbalist | 14 | 3 | 👑 Lord | was: → a Nursing variant |
 
-### Afflictions and marks (10 + 5 planned)
+### Afflictions and marks (9, + 1 👑, + 5 planned)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
@@ -170,7 +197,7 @@ The categories, with counts:
 | Bleed | 5 | 13 | BASIC |  |
 | Parasite | 7 | 4 | CORE |  |
 | Poison Powder | 8 | 3 | CORE | Powders (one family) |
-| Proliferate | 9 | 1 | FUN | 1 card, a Common; → Venomous kind |
+| Proliferate | 9 | 1 | 👑 Lord | 1 card, a Common; was: → Venomous kind |
 | Exploit | 11 | 4 | CORE | → x2 tokens, first rung |
 | Expose | 17 | 10 | CORE |  |
 | Rend | 22 | 3 | CORE | x2 tokens |
@@ -182,21 +209,21 @@ The categories, with counts:
 | 💀 Warning Colours | (39) | 0 | FUN | plan |
 | 💀 Detonate | (40) | 0 | FUN | plan |
 
-### Board / allies and growth (11)
+### Board / allies and growth (8, + 3 👑)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
 | Swarm | 0 | 11 | BASIC |  |
 | Inspiring | 1 | 7 | BASIC |  |
 | Empower | 8 | 11 | CORE | 3 trigger forms |
-| Broodkeeper | 11 | 1 | FUN | → Spawn kind |
+| Broodkeeper | 11 | 1 | 👑 Lord | was: → Spawn kind |
 | Carnage | 17 | 1 | FUN | → Empower kind |
 | Mighty | 17 | 4 | CORE | a x2 token |
 | Pack | 18 | 3 | CORE |  |
-| Pack Leader | 18 | 1 | FUN | → Pack kind |
+| Pack Leader | 18 | 1 | 👑 Lord | was: → Pack kind |
 | Molting | 22 | 1 | LATE | unplanned; 1 card |
 | Momentum | 22 | 2 | CORE | = 🎯 Empower |
-| 🤝 Grant | 27 | 1 | FUN | 1 card |
+| 🤝 Grant | 27 | 1 | 👑 Lord | 1 card |
 
 ### Information / stealth (6)
 
@@ -209,12 +236,12 @@ The categories, with counts:
 | Keen Sense | 33 | 8 | BASIC | light |
 | Purblind | 33 | 1 | BASIC | light (drawback) |
 
-### Death / summon (7 + 7 planned)
+### Death / summon (6, + 1 ✒️, + 7 planned)
 
 | Skill | Premiere | Cards 0-40 | Tag | Note |
 |---|---|---|---|---|
 | Hatchling | 0 | 5 | BASIC | light; Evomax prep |
-| Thanatosis | 1 | 3 | CORE |  |
+| Thanatosis | 1 | 3 | ✒️ Signature |  |
 | Bloom | 4 | 4 | CORE |  |
 | Carrion | 8 | 7 | CORE |  |
 | 💀 Spawn | 8 | 2 | CORE |  |
@@ -242,28 +269,28 @@ The categories, with counts:
 
 **Trigger forms already on Maps 0-40** (count as premieres; in the order they first show):
 
-| Map | Form |
-|---|---|
-| 0 | Draw ⚔️ |
-| 2 | Draw ⬆️ |
-| 3 | Delivery 🛡, Delivery ⚔️ |
-| 5 | Delivery 💚 |
-| 6 | Venomous ⬆️ |
-| 7 | Venomous 💀, Delivery ⬆️ |
-| 8 | Empower ✅, Shield ✅ |
-| 9 | Empower 🎯 |
-| 10 | Delivery 🎯 |
-| 11 | Deal damage ⬆️, Shield ⬆️ |
-| 14 | Nursing ✅ |
-| 18 | Empower 🛡 |
-| 23 | ⬆️ Delay |
-| 27 | 🤝 Grant |
-| 29 | ⏱️ Forged Blade |
-| 31 | Nursing 💀 |
-| 32 | ⬆️ Stun, Deal damage 💀 |
-| 33 | Draw 💀 |
-| 34 | Deal damage 🔁 |
-| 36 | ⬆️ Spawner, Delivery 🃏 |
+| Map | Form | Lord / Signature (held apart) |
+|---|---|---|
+| 0 | Draw ⚔️ | |
+| 2 | Draw ⬆️ | |
+| 3 | Delivery 🛡, Delivery ⚔️ | |
+| 5 | Delivery 💚 | |
+| 6 | Venomous ⬆️ | |
+| 7 | Venomous 💀, Delivery ⬆️ | |
+| 8 | Empower ✅, Shield ✅ | |
+| 9 | Empower 🎯 | |
+| 10 | Delivery 🎯 | |
+| 11 | Deal damage ⬆️, Shield ⬆️ | |
+| 14 | Nursing ✅ | |
+| 18 | Empower 🛡 | |
+| 23 | ⬆️ Delay | |
+| 27 | - | 👑 🤝 Grant |
+| 29 | - | ✒️ ⏱️ Forged Blade |
+| 31 | Nursing 💀 | |
+| 32 | ⬆️ Stun, Deal damage 💀 | |
+| 33 | Draw 💀 | |
+| 34 | Deal damage 🔁 | |
+| 36 | ⬆️ Spawner, Delivery 🃏 | |
 
 That is **12 forms on Maps 0-10**. SKILLDIST1 allowed only ⬆️ Draw before Map 20.
 
@@ -279,8 +306,9 @@ That is **12 forms on Maps 0-10**. SKILLDIST1 allowed only ⬆️ Draw before Ma
 | Categories the animals call for | Board / allies (ants, bees) · Resource (chipmunks, crows) · Sustain (worms, bees) · Defence (hedgehogs, shells) · Shots (plunge-divers) · Afflictions (gators, leeches) · Control (gators, spores) · Death (slugs, fungi) · Stealth (fox, fawn) |
 | Basic skills that belong | Swarm, Foraging, Regenerate, Evasive, Draw · Guardian, Thorns, Nursing, Inspiring, Venomous · Swift, Overwhelm, Plunder · Armor, Shield, Pierce, Delivery · Reach, Pounce, Bloom · Arrow, Bleed · Strangle, Intimidate · Parasite · Carrion, Powders, Taunt · Stealth (29) |
 | Unique cards vs skill sets | 129 new · 116 with skills, 13 plain (11 on Maps 0-1: 7 starters, 4 commons) · 87 distinct sets, 68 used once · **Maps 2-10: 2 of 100 new cards plain** |
-| Over-crowded | **51 counted premieres against a cap of 22:** Map 8 has 10, Map 1 has 6, Map 0 has 5, Maps 2-7 and 9 have 4 each · 8 trigger forms counted · filler skills on Commons: Guardian 20, Armor 19, Delivery 13, Venomous 12, Pierce 10 |
+| Over-crowded | **48 counted premieres against a cap of 22:** Map 8 has 9, Maps 0 and 1 have 5, Maps 2-7 have 4 each, Map 9 has 3 · 8 trigger forms counted · filler skills on Commons: Guardian 20, Armor 19, Delivery 13, Venomous 12, Pierce 10 |
 | Missing | Plain commons (the owner's "wasted" slots). No basic category is missing. |
+| **👑 Lord / ✒️ Signature** (held apart) | ✒️ Thanatosis (1: the opossum, slow-worm and grass snake play dead) · ✒️ Octolash (8, a sea skill on the Smugglers' Grotto side map) · 👑 Proliferate (9, on a Common Gnat) |
 
 ### Maps 11-20: moonlit wood, sea, plains to desert
 
@@ -288,10 +316,11 @@ That is **12 forms on Maps 0-10**. SKILLDIST1 allowed only ⬆️ Draw before Ma
 |---|---|
 | Biomes | 11 moonlit old wood · 12-15 sea (Mangrove Shallows, Sea Grotto cave, Coral Current, Open Blue; side map: Sunken Grove 14) · 16-20 Long Grass, Savanna, Canopy, Singing Dunes, Pale Desert |
 | Categories the animals call for | Information (glow-worms, moths) · Shots and shock (rays, eels, cobras) · Movement (currents) · Attack shape (crabs, octopus, big cats) · Armour-breaking (rhinos, monkeys) · Marks (cobra, jackals) · Board (dholes, elephants) · Control (antlions) |
-| Skills that belong | Illuminate, Deal damage, x2 tokens (Exploit first) · Electricity, Crab Claws, Wave · Cleave · Siege, Snipe, Expose, Pack · Trap, Corrode (13). The proposal adds five from Maps 0-10: Thanatosis, Cure, Web, 💀 Spawn, Empower |
+| Skills that belong | Illuminate, Deal damage, x2 tokens (Exploit first) · Electricity, Wave · Cleave · Siege, Snipe, Expose, Pack · Trap, Corrode (12). The proposal adds four from Maps 0-10: Cure, Web, 💀 Spawn, Empower |
 | Unique cards vs skill sets | 90 new (129 on the lists) · 88 with skills, 2 plain · 82 distinct sets, 76 used once · 54 families in use |
-| Over-crowded | Maps 11, 17 and 18 have 5 each, Map 12 has 4, Map 14 has 3 · 7 skills with one card: Broodkeeper, Invisible, Fork, Carnage, Ghost, Pack Leader, Corrode |
-| Missing | Nothing basic. Maps 13, 15, 16 and 20 have 6 free premiere slots between them, enough for the five skills moved up from Maps 0-10. |
+| Over-crowded | Map 17 has 5, Maps 11 and 18 have 4 each, Map 12 has 3 · 5 counted skills with one card: Invisible, Fork, Carnage, Ghost, Corrode |
+| Missing | Nothing basic. Maps 13, 15, 16 and 20 have 6 free premiere slots between them, enough for the four skills moved up from Maps 0-10. |
+| **👑 Lord / ✒️ Signature** (held apart) | 👑 Broodkeeper (11) · ✒️ Crab Claws (12, the crabs and lobster) · 👑 Herbalist (14) · 👑 Pack Leader (18) · ✒️ Octolash if it moves to the sea run (section 4) |
 
 ### Maps 21-30: cold lowland, highlands, volcano slopes
 
@@ -299,10 +328,11 @@ That is **12 forms on Maps 0-10**. SKILLDIST1 allowed only ⬆️ Draw before Ma
 |---|---|
 | Biomes | 21-24 Taiga, Tundra (side map: Ice Floes), Ice Hollow cave, Frostfen (not built) · 25-28 Eyrie Heights, Edelweiss Meadow, Quiet Summit, Rimefire Springs · 29-30 Ashen Spurn, Basalt Steps |
 | Categories the animals call for | Board and tokens (seals huddle, wolves) · Growth (ermine) · Tempo (the owl's watch, the yak) · Death (lemmings) · Afflictions (Wound: the harrier) · Control (moths) · Shots (owls) · Armour-breaking (the bone-dropping vulture, bears) · Movement (goats) · Resource (the tool-using finch and otter) · Defence (honey badger) |
-| Skills that belong | No new basics: this band is for new forms, as the SKDIST2 plan already says (applied by SKDIST3) · Prepare, Ambush · Momentum, x2 token rungs · ⬆️ Delay, Offspring · Wound · Paralysis Powder, Backstab · Fletcher, Crack · Grant, Anchor · 💀 Landslide, Frenzy · Forged Blade, ⬆️ Rend · Immunity, Pulverise |
+| Skills that belong | No new basics: this band is for new forms, as the SKDIST2 plan already says (applied by SKDIST3) · Prepare, Ambush · Momentum, x2 token rungs · ⬆️ Delay, Offspring · Wound · Paralysis Powder, Backstab · Crack · Anchor · 💀 Landslide, Frenzy · ⬆️ Rend · Immunity, Pulverise |
 | Unique cards vs skill sets | 72 new (118 on the lists; Frostfen has none) · 70 with skills, 2 plain · 64 distinct sets, 59 used once · 51 families in use |
 | Over-crowded | Map 22 has 4 (Molting is unplanned, from the Ice Floes) · Map 23 has 3 (the plan lets Enfeeble ride free) |
 | Missing | Map 24's list (Wound's premiere) · a second card for Harden, ⬆️ Delay, Enfeeble, Grant, Backstab, Frenzy, Landslide and Immunity |
+| **👑 Lord / ✒️ Signature** (held apart) | 👑 🌐 Fletcher (26, the owls) · 👑 🤝 Grant (27, the goose) · ✒️ ⏱️ Forged Blade (29, the tool-using finch and otter) |
 
 ### Maps 31-40: volcano top, cave, river run, Deep Jungle
 
@@ -312,23 +342,23 @@ That is **12 forms on Maps 0-10**. SKILLDIST1 allowed only ⬆️ Draw before Ma
 | Categories the animals call for | Death (Evomax; fossils: the bamboo rat) · Sustain (beetle) · Movement (Huge: the sloth) · Control (condor) · Information (cave senses) · Shots (fruit bat) · Afflictions (whip spider, jungle frogs) · Armour-breaking (badger) · Resource (swiftlet) |
 | Skills that belong | No new basics: rare tooling · Stem, 💀 heal · Huge, ⬆️ Stun · Evolute, 💀 Draw · 🔁 Deal damage, ⬆️ Bleed · Excavate, Puncture · 🃏 On Pitch gain · 37-40: the jungle poisons, the Evomax steps and the fossils |
 | Unique cards vs skill sets | 55 new (92 on the lists; Maps 37-40 have none) · 54 with skills, 1 plain · 51 distinct sets, 48 used once · 48 families in use |
-| Over-crowded | Map 34 has 3 (Shell is unplanned) · Map 36 has 4 (Poison Gas, Bloodlust and ⬆️ Spawner are unplanned) |
+| Over-crowded | Map 34 has 3 (Shell is unplanned) · Map 36 has 3 (Poison Gas and ⬆️ Spawner are unplanned) |
 | Missing | **13 planned skills with no card on a list:** Stem (its first list today is Map 42), Huge, Evolute, Excavate, and the nine Map 37-40 skills (eight premiere slots). Wound (24) makes 14. |
+| **👑 Lord / ✒️ Signature** (held apart) | ✒️ Bloodlust (36, the piranha; unplanned) |
 
 ## 3. Problems in today's data
 
-**3a. Too many premieres a map (cap 2):** 19 of the 36 map numbers with a list go over (appendix).
-- Maps 0-10: 51 against a cap of 22.
-- Maps 11-20: 26 against a cap of 20.
+**3a. Too many premieres a map (cap 2; Lord / Signature not counted):** 18 of the 36 map numbers with a list go over (appendix).
+- Maps 0-10: 48 against a cap of 22.
+- Maps 11-20: 22 against a cap of 20.
 - The worst:
-  - Map 8 has 10: Morel Hollow 7, Smugglers' Grotto 2, and one form.
-  - Map 1 has 6.
-  - Maps 0, 11, 17 and 18 have 5 each.
+  - Map 8 has 9: Morel Hollow 7, Smugglers' Grotto 1 (Poison Barbs; ✒️ Octolash is held apart), and one form.
+  - Maps 0, 1 and 17 have 5 each.
 
 **3b. Premiering too early.**
 - 12 trigger forms on Maps 0-10: the Delivery forms 🛡 ⚔️ 💚 ⬆️ 🎯, Venomous ⬆️ and 💀, Shield ✅, Empower ✅ and 🎯, Draw ⚔️ and ⬆️.
-- Sea skills in the autumn-woods band: Octolash and Poison Barbs premiere on Smugglers' Grotto (8), four maps before the sea run.
-- Skills above basic in the basic band: Rampart (4, one card), Twin Strike (10), Proliferate (9), Thanatosis (1).
+- Sea skills in the autumn-woods band: Octolash and Poison Barbs premiere on Smugglers' Grotto (8), four maps before the sea run. (Octolash is now ✒️ Signature: the count no longer minds, the biome still does.)
+- Skills above basic in the basic band: Rampart (4, one card), Twin Strike (10), Proliferate (9, now 👑), Thanatosis (1, now ✒️).
 
 **3c. Early commons carry too much.**
 - 42 of the 88 commons and starters first seen on Maps 0-10 carry two counted skills or a trigger.
@@ -361,34 +391,31 @@ That is **12 forms on Maps 0-10**. SKILLDIST1 allowed only ⬆️ Draw before Ma
 - **Body skills that the animal doesn't suggest:** Armor on the Dune Jackal Scout (20); Guardian on the Puffin Diver (5, Level 2) and the Giant Pacific Octopus (13).
 - **Strangle on the Black Caiman and the Crocodile Ambusher** (6) reads as a constrictor's squeeze. It fits if its text reads as a death roll. Otherwise the swamp leads with Bleed and Intimidate, and Strangle waits for the Anaconda (36).
 
-**3f. Near-duplicates that could merge.** Keep the family; the others become kinds or forms that ride free, as the arrows do. The engine rules stay.
+**3f. Near-duplicates that could merge.** Keep the family; the others become kinds or forms that ride free, as the arrows do. The engine rules stay. Lord and Signature skills are held apart, not folded, so Pack Leader, Herbalist, Proliferate and Broodkeeper left this table (16 rows → 13).
 
 | Family | Folds in | Why |
 |---|---|---|
 | Bleed | Gash | Gash is ⬆️ Bleed |
 | Thorns | Poison Barbs | "Thorns that deal poison" |
 | Cleave | Fork | both hit the units beside the target |
-| Pack | Pack Leader | Pack's chain link (one card) |
 | Siege | Puncture | both add damage to the bramble |
 | Empower 🎯 | Momentum, Carnage | +Attack on kills or on deaths it sees |
-| 💀 Spawn | Offspring, Spawner, Broodkeeper | all make tokens; only the trigger differs |
+| 💀 Spawn | Offspring, Spawner | all make tokens; only the trigger differs |
 | x2 tokens | Exploit, Rend, Harden, Enfeeble, Mighty, Sturdy | one ladder (SKILLS3-10); Exploit is a weak Rend |
 | Powders | Sleep Powder, Paralysis Powder, Poison Gas | POWDER1 already treats them as one family |
 | Armor | Shell | Armor that comes up when hit |
 | Evasive | Invisible | both can't be found; Evasive is the camouflage kind |
 | Intimidate | Daunt | both cut the foe's Attack |
-| Venomous | Proliferate | poison that spreads |
 | Bulldoze | ⬆️ Delay | both add Wait to foes |
 | Twin Strike | Frenzy | strikes twice; Frenzy only while it has a status |
-| Nursing | Herbalist | a heal aura: a Nursing variant ★ |
 
 **3g. Skills nobody carries.**
 - **One card on Maps 0-40 (24 skills):**
-  - Maps 4-19: Rampart, Proliferate, Broodkeeper, Invisible, Fork, Carnage, Ghost, Pack Leader, Corrode
-  - Maps 22-30: Harden, Molting, ⬆️ Delay, Enfeeble, Backstab, Grant, Frenzy, Landslide, Immunity
-  - Maps 34-36: Gash, Shell, Puncture, Bloodlust, Poison Gas, Spawner
+  - Maps 4-19: Rampart, 👑 Proliferate, 👑 Broodkeeper, Invisible, Fork, Carnage, Ghost, 👑 Pack Leader, Corrode
+  - Maps 22-30: Harden, Molting, ⬆️ Delay, Enfeeble, Backstab, 👑 Grant, Frenzy, Landslide, Immunity
+  - Maps 34-36: Gash, Shell, Puncture, ✒️ Bloodlust, Poison Gas, Spawner
 - **Planned premieres with no card on a list (14):** Wound, Stem, Huge, Evolute, Excavate, 💀 Poisonous, Alpha, Wither, Relict, Revive, Warning Colours, Omega, Chrysalis, 💀 Detonate.
-- **Unplanned premieres from the BIOME2-B lists:** Molting (22), Shell (34), Poison Gas, Bloodlust and ⬆️ Spawner (36).
+- **Unplanned premieres from the BIOME2-B lists:** Molting (22), Shell (34), Poison Gas and ⬆️ Spawner (36); ✒️ Bloodlust (36) too, held apart.
 
 ## 4. Proposed skill-setting per band (broad strokes)
 
@@ -401,41 +428,42 @@ Legend:
 - plain text: settled (it premieres there today and fits the biome)
 - → : moves or folds (decisions 1 and 2)
 - ★ : waits for the owner's skill design
+- 👑 / ✒️ : Lord / Signature, held apart: not counted below, number = premiere map
 
-| Category | 0-10: basic (Commons: 0-1 skill) | 11-20: signature | 21-30: new forms | 31-40: rare tooling |
-|---|---|---|---|---|
-| Attack shape | Swift, Overwhelm, Pounce | Cleave (Fork as a kind), Crab Claws | Ambush, Backstab; → Twin Strike at 28 (Frenzy as its kind) | Bloodlust as an Empower 🎯 kind |
-| Shots, reach, shock | Arrow (Dogfighter as a kind), Reach | Electricity, Snipe, ⬆️ Deal damage | 🌐 Fletcher, 💀 Deal damage (Landslide); Ice Arrow rides free | 🔁 Deal damage; Arrow (Flaming) and Fire Bolt ride free |
-| Armour-breaking, siege | Pierce | Siege, Corrode | Crack, Pulverise | Puncture as a Siege kind |
-| Defence | Guardian, Thorns (Poison Barbs as a kind), Armor, Shield, Taunt | Sturdy (a x2 token) | Immunity; Harden (a x2 token) | Shell as an Armor kind; ★ combo walls (e.g. Guardian + Armor tooling) |
-| Movement / position | Flying (light) | Wave | Anchor | Huge |
-| Tempo / control | Strangle, Intimidate, Powders (Poison, Sleep) | → Web; Trap; Daunt as an Intimidate kind | Prepare; → Bulldoze joins ⬆️ Delay at 23; Paralysis Powder rides free | ⬆️ Stun |
-| Resource / economy | Foraging, Draw (+ ⬆️ Draw), Plunder, Delivery (plain, On Ready) | - | ⏱️ Forged Blade; ★ Delivery forms (💚 ⬆️ 🎯 🛡 ⚔️) | 🃏 On Pitch gain, 💀 Draw |
-| Sustain / healing | Regenerate, Nursing (plain) | → Cure; ★ Nursing ✅ and Herbalist as Nursing variants | ★ Nursing variants (on death, combos, + Armor); Wound (24) as the counter | ★ 💀 heal (31); → Leech (36, with the bats) |
-| Afflictions, marks | Venomous (Proliferate as a kind), Bleed, Parasite | Expose; Exploit (the x2 tokens' first rung) | Wound; Rend, Enfeeble, ⬆️ Rend (x2 tokens); ★ Venomous ⬆️ and 💀 | ⬆️ Bleed (Gash); 💀 Poisonous, Warning Colours, Detonate, Wither |
-| Board / allies, growth | Swarm, Inspiring | → Empower ✅ (Carnage as a kind), Pack (Pack Leader as a kind), Mighty (a x2 token) | 🤝 Grant; Empower 🎯 (Momentum) | - |
-| Information / stealth | Evasive, Stealth | Illuminate; Invisible as an Evasive kind | - | Keen Sense, Darksight (light) |
-| Death / summon | Carrion, Bloom | → Thanatosis; → 💀 Spawn (Broodkeeper as a kind) | ⬆️ Spawn (Offspring; Spawner later as a kind) | Evomax: Stem 31, Evolute 33, Alpha 37, Omega 39, Chrysalis 40 · Fossils: Excavate 35, Relict + Revive 38 |
-| Past Map 40 | → Rampart (with the walls), → Octolash (or a Rare top kind of Cleave) | → Ghost | → Molting | → Poison Gas (or a Powders kind) |
+| Category | 0-10: basic (Commons: 0-1 skill) | 11-20: map skills | 21-30: new forms | 31-40: rare tooling | 👑 Lord / ✒️ Signature (held apart, any band) |
+|---|---|---|---|---|---|
+| Attack shape | Swift, Overwhelm, Pounce | Cleave (Fork as a kind) | Ambush, Backstab; → Twin Strike at 28 (Frenzy as its kind) | - | ✒️ Octolash (8 today; the sea run, 12-15, fits the biome) · ✒️ Crab Claws (12) · ✒️ Bloodlust (36) |
+| Shots, reach, shock | Arrow (Dogfighter as a kind), Reach | Electricity, Snipe, ⬆️ Deal damage | 💀 Deal damage (Landslide); Ice Arrow rides free | 🔁 Deal damage; Arrow (Flaming) and Fire Bolt ride free | 👑 🌐 Fletcher (26) |
+| Armour-breaking, siege | Pierce | Siege, Corrode | Crack, Pulverise | Puncture as a Siege kind | - |
+| Defence | Guardian, Thorns (Poison Barbs as a kind), Armor, Shield, Taunt | Sturdy (a x2 token) | Immunity; Harden (a x2 token) | Shell as an Armor kind; ★ combo walls (e.g. Guardian + Armor tooling) | - |
+| Movement / position | Flying (light) | Wave | Anchor | Huge | - |
+| Tempo / control | Strangle, Intimidate, Powders (Poison, Sleep) | → Web; Trap; Daunt as an Intimidate kind | Prepare; → Bulldoze joins ⬆️ Delay at 23; Paralysis Powder rides free | ⬆️ Stun | - |
+| Resource / economy | Foraging, Draw (+ ⬆️ Draw), Plunder, Delivery (plain, On Ready) | - | ★ Delivery forms (💚 ⬆️ 🎯 🛡 ⚔️) | 🃏 On Pitch gain, 💀 Draw | ✒️ ⏱️ Forged Blade (29) |
+| Sustain / healing | Regenerate, Nursing (plain) | → Cure; ★ Nursing ✅ as a Nursing variant | ★ Nursing variants (on death, combos, + Armor); Wound (24) as the counter | ★ 💀 heal (31); → Leech (36, with the bats) | 👑 Herbalist (14) |
+| Afflictions, marks | Venomous, Bleed, Parasite | Expose; Exploit (the x2 tokens' first rung) | Wound; Rend, Enfeeble, ⬆️ Rend (x2 tokens); ★ Venomous ⬆️ and 💀 | ⬆️ Bleed (Gash); 💀 Poisonous, Warning Colours, Detonate, Wither | 👑 Proliferate (9) |
+| Board / allies, growth | Swarm, Inspiring | → Empower ✅ (Carnage as a kind), Pack, Mighty (a x2 token) | Empower 🎯 (Momentum) | - | 👑 Broodkeeper (11) · 👑 Pack Leader (18) · 👑 🤝 Grant (27) |
+| Information / stealth | Evasive, Stealth | Illuminate; Invisible as an Evasive kind | - | Keen Sense, Darksight (light) | - |
+| Death / summon | Carrion, Bloom | → 💀 Spawn | ⬆️ Spawn (Offspring; Spawner later as a kind) | Evomax: Stem 31, Evolute 33, Alpha 37, Omega 39, Chrysalis 40 · Fossils: Excavate 35, Relict + Revive 38 | ✒️ Thanatosis (1; held apart, so the count no longer moves it off the opossum's map) |
+| Past Map 40 | → Rampart (with the walls) | → Ghost | → Molting | → Poison Gas (or a Powders kind) | - (Octolash no longer goes past 40) |
 
 **What it gives**
 
-| Band | Counted premieres today | After | Cap: 2 a map / SKILLDIST1's 2-3 | Note |
-|---|---|---|---|---|
-| 0-10 | 51 (43 families + 8 forms) | 30 | 22 / 33 | Maps 0-1 stay the starter kit (10 basics, the owner's own picks such as the drummer's Inspire); inside the band the card-data step spreads the rest to 2-3 a map |
-| 11-20 | 26 | 18 | 20 / 30 | fits; Maps 13, 15, 16 and 20 take the five moved up |
-| 21-30 | 20 | 17 | 20 | every map 2 or fewer; 3 slots left for ★ variants |
-| 31-40 | 12 + 13 planned | 19 | 20 | every map 2 or fewer once 37-40 are built |
-| By Map 20 | 77 | 48 | 42 / 63 | SKILLDIST1-1 (a): about 50 |
+| Band | Counted premieres today | After | Cap: 2 a map / SKILLDIST1's 2-3 | Note | 👑 Lord / ✒️ Signature (held apart) |
+|---|---|---|---|---|---|
+| 0-10 | 48 (40 families + 8 forms) | 30 | 22 / 33 | Maps 0-1 stay the starter kit (10 basics, the owner's own picks such as the drummer's Inspire); inside the band the card-data step spreads the rest to 2-3 a map | 3: ✒️ Thanatosis, ✒️ Octolash, 👑 Proliferate |
+| 11-20 | 22 | 16 | 20 / 30 | fits; Maps 13, 15, 16 and 20 take the four moved up | 4: 👑 Broodkeeper, ✒️ Crab Claws, 👑 Herbalist, 👑 Pack Leader (5 if Octolash moves to the sea run) |
+| 21-30 | 17 | 14 | 20 | every map 2 or fewer; 6 slots left for ★ variants | 3: 👑 Fletcher, 👑 Grant, ✒️ Forged Blade |
+| 31-40 | 11 + 13 planned | 19 | 20 | every map 2 or fewer once 37-40 are built | 1: ✒️ Bloodlust |
+| By Map 20 | 70 | 46 | 42 / 63 | SKILLDIST1-1 (a): about 50 | 7 |
 
 **Settled and open**
 - **Settled:** the 21-40 premieres (SKDIST2, applied by SKDIST3) and the biome lineup (BIOME2-1 a).
 - **Open, for the owner's skill design (★):**
-  - the Nursing variants (✅, 💀, combos, + Armor), and Herbalist as one of them
+  - the Nursing variants (✅, 💀, combos, + Armor); Herbalist is now 👑 Lord, not one of them
   - the Delivery forms
   - the Venomous ⬆️ and 💀 forms ahead of the jungle trio
   - combo walls (Guardian + Armor tooling)
-  - which of Octolash and Twin Strike stays a Rare signature
+  - where ✒️ Octolash premieres (Map 8 today, or the sea run 12-15); Twin Strike goes to 28
 - **Card work this implies** (a later card-data package, after the decisions):
   - strip the second skill from about 40 early Commons, and the first from 2-3 per map
   - move the FUN skills in 3d to Rare+ cards
@@ -445,46 +473,46 @@ Legend:
 ## 5. Owner decisions (added to `docs/decisions.json`)
 
 - **SKILLSURVEY1-1: basic skills for Maps 0-10.** a) the split in section 4 (default) · b) the same, but keep today's trigger forms · c) keep today's premieres.
-- **SKILLSURVEY1-2: fold near-duplicates into families.** a) fold all 16 rows of 3f (default) · b) fold only the one-card skills · c) keep them separate.
+- **SKILLSURVEY1-2: fold near-duplicates into families.** a) fold all 13 rows of 3f (default; was 16 before the Lord skills left it) · b) fold only the one-card skills · c) keep them separate.
 - **SKILLSURVEY1-3: plain commons and FUN rarity.** a) Commons on Maps 0-10 get at most one skill, with 2-3 plain a map, and FUN skills go on Rare and up (default) · b) plain commons on Maps 0-3 only · c) leave the cards as they are.
 
-## Appendix: per map (new cards, distinct skill sets among them, plain cards, counted premieres; ⚠ over 2)
+## Appendix: per map (new cards, distinct skill sets among them, plain cards, counted premieres; ⚠ over 2; Lord / Signature held apart)
 
-| Map | Lists | New cards | Skill sets | Plain | Premieres (counted) |
-|---|---|---|---|---|---|
-| 0 | Bramblewood Outskirts, tutorial (side) | 15 | 5 | 9 | 5 ⚠: Swarm, Regenerate, Evasive, Foraging, Draw |
-| 1 | Thistlewood | 14 | 10 | 2 | 6 ⚠: Thorns, Guardian, Inspiring, Thanatosis, Nursing, Venomous |
-| 2 | Clovermead | 10 | 9 | 0 | 4 ⚠: Overwhelm, Plunder, Swift, Draw ⬆️ |
-| 3 | Pebble Beach | 11 | 8 | 0 | 4 ⚠: Pierce, Armor, Shield, Delivery |
-| 4 | Lilypad Reach | 10 | 9 | 0 | 4 ⚠: Bloom, Reach, Rampart, Pounce |
-| 5 | Gannet Cliffs | 11 | 10 | 0 | 4 ⚠: Arrow, Dogfighter, Bleed, Delivery 💚 |
-| 6 | Gatorback Swamp | 9 | 9 | 0 | 4 ⚠: Strangle, Cure, Intimidate, Venomous ⬆️ |
-| 7 | Sable Swampmire | 10 | 10 | 0 | 4 ⚠: Parasite, Leech, Venomous 💀, Delivery ⬆️ |
-| 8 | The Morel Hollow, Smugglers' Grotto (side) | 14 | 13 | 1 | 10 ⚠: Empower, Taunt, Poison Powder, Web, Carrion, Sleep Powder, 💀 Spawn, Poison Barbs, Octolash, Shield ✅ |
-| 9 | The Briar Glade, The Mycelium Deep (side) | 14 | 14 | 0 | 4 ⚠: Bulldoze, Stealth, Proliferate, Empower 🎯 |
-| 10 | The Redwood Deep | 11 | 10 | 1 | 2: Twin Strike, Delivery 🎯 |
-| 11 | The Old Bramble | 11 | 11 | 0 | 5 ⚠: Illuminate, Deal damage, Exploit, Broodkeeper, Shield ⬆️ |
-| 12 | Mangrove Shallows | 8 | 8 | 0 | 4 ⚠: Electricity, Daunt, Crab Claws, Invisible |
-| 13 | The Sea Grotto | 7 | 7 | 0 | 1: Fork |
-| 14 | Coral Current, The Sunken Grove (side) | 12 | 11 | 1 | 3 ⚠: Wave, Herbalist, Nursing ✅ |
-| 15 | The Open Blue | 8 | 8 | 0 | 0: - |
-| 16 | The Long Grass | 10 | 10 | 0 | 1: Cleave |
-| 17 | Savanna Reaches | 9 | 9 | 0 | 5 ⚠: Mighty, Carnage, Siege, Snipe, Expose |
-| 18 | The Canopy | 9 | 8 | 1 | 5 ⚠: Pack, Ghost, Sturdy, Pack Leader, Empower 🛡 |
-| 19 | The Singing Dunes | 8 | 8 | 0 | 2: Trap, Corrode |
-| 20 | The Pale Desert | 8 | 8 | 0 | 0: - |
-| 21 | The Pinewood Taiga | 7 | 7 | 0 | 2: Prepare, Ambush |
-| 22 | Wolfsbane Tundra, Ice Floes (side) | 12 | 10 | 1 | 4 ⚠: Harden, Momentum, Rend, Molting |
-| 23 | The Ice Hollow | 7 | 7 | 0 | 3 ⚠: ⬆️ Delay, Offspring, Enfeeble |
-| 25 | Eyrie Heights | 7 | 7 | 0 | 2: Paralysis Powder, Backstab |
-| 26 | Edelweiss Meadow | 9 | 8 | 0 | 2: 🌐 Fletcher, Crack |
-| 27 | The Quiet Summit | 7 | 7 | 0 | 2: 🤝 Grant, Anchor |
-| 28 | Rimefire Springs | 8 | 6 | 1 | 2: 💀 Landslide, Frenzy |
-| 29 | Ashen Spurn | 7 | 7 | 0 | 1: ⏱️ Forged Blade |
-| 30 | The Basalt Steps | 8 | 8 | 0 | 2: Immunity, Pulverise |
-| 31 | Eye of the Volcano | 6 | 6 | 0 | 1: Nursing 💀 |
-| 32 | The Sundered Peak, Volcano Lair (side) | 10 | 9 | 0 | 2: ⬆️ Stun, Deal damage 💀 |
-| 33 | Caves & Alcoves, The Glimmer Depths (side), The Deep Dark (side) | 16 | 16 | 0 | 1: Draw 💀 |
-| 34 | Waterfall Gorge | 10 | 10 | 0 | 3 ⚠: Shell, Gash (⬆️ Bleed), Deal damage 🔁 |
-| 35 | Bamboo Forest | 6 | 5 | 1 | 1: Puncture |
-| 36 | Jungle River | 7 | 7 | 0 | 4 ⚠: Poison Gas, Bloodlust, ⬆️ Spawner, Delivery 🃏 |
+| Map | Lists | New cards | Skill sets | Plain | Premieres (counted) | 👑 Lord / ✒️ Signature |
+|---|---|---|---|---|---|---|
+| 0 | Bramblewood Outskirts, tutorial (side) | 15 | 5 | 9 | 5 ⚠: Swarm, Regenerate, Evasive, Foraging, Draw | |
+| 1 | Thistlewood | 14 | 10 | 2 | 5 ⚠: Thorns, Guardian, Inspiring, Nursing, Venomous | ✒️ Thanatosis |
+| 2 | Clovermead | 10 | 9 | 0 | 4 ⚠: Overwhelm, Plunder, Swift, Draw ⬆️ | |
+| 3 | Pebble Beach | 11 | 8 | 0 | 4 ⚠: Pierce, Armor, Shield, Delivery | |
+| 4 | Lilypad Reach | 10 | 9 | 0 | 4 ⚠: Bloom, Reach, Rampart, Pounce | |
+| 5 | Gannet Cliffs | 11 | 10 | 0 | 4 ⚠: Arrow, Dogfighter, Bleed, Delivery 💚 | |
+| 6 | Gatorback Swamp | 9 | 9 | 0 | 4 ⚠: Strangle, Cure, Intimidate, Venomous ⬆️ | |
+| 7 | Sable Swampmire | 10 | 10 | 0 | 4 ⚠: Parasite, Leech, Venomous 💀, Delivery ⬆️ | |
+| 8 | The Morel Hollow, Smugglers' Grotto (side) | 14 | 13 | 1 | 9 ⚠: Empower, Taunt, Poison Powder, Web, Carrion, Sleep Powder, 💀 Spawn, Poison Barbs, Shield ✅ | ✒️ Octolash |
+| 9 | The Briar Glade, The Mycelium Deep (side) | 14 | 14 | 0 | 3 ⚠: Bulldoze, Stealth, Empower 🎯 | 👑 Proliferate |
+| 10 | The Redwood Deep | 11 | 10 | 1 | 2: Twin Strike, Delivery 🎯 | |
+| 11 | The Old Bramble | 11 | 11 | 0 | 4 ⚠: Illuminate, Deal damage, Exploit, Shield ⬆️ | 👑 Broodkeeper |
+| 12 | Mangrove Shallows | 8 | 8 | 0 | 3 ⚠: Electricity, Daunt, Invisible | ✒️ Crab Claws |
+| 13 | The Sea Grotto | 7 | 7 | 0 | 1: Fork | |
+| 14 | Coral Current, The Sunken Grove (side) | 12 | 11 | 1 | 2: Wave, Nursing ✅ | 👑 Herbalist |
+| 15 | The Open Blue | 8 | 8 | 0 | 0: - | |
+| 16 | The Long Grass | 10 | 10 | 0 | 1: Cleave | |
+| 17 | Savanna Reaches | 9 | 9 | 0 | 5 ⚠: Mighty, Carnage, Siege, Snipe, Expose | |
+| 18 | The Canopy | 9 | 8 | 1 | 4 ⚠: Pack, Ghost, Sturdy, Empower 🛡 | 👑 Pack Leader |
+| 19 | The Singing Dunes | 8 | 8 | 0 | 2: Trap, Corrode | |
+| 20 | The Pale Desert | 8 | 8 | 0 | 0: - | |
+| 21 | The Pinewood Taiga | 7 | 7 | 0 | 2: Prepare, Ambush | |
+| 22 | Wolfsbane Tundra, Ice Floes (side) | 12 | 10 | 1 | 4 ⚠: Harden, Momentum, Rend, Molting | |
+| 23 | The Ice Hollow | 7 | 7 | 0 | 3 ⚠: ⬆️ Delay, Offspring, Enfeeble | |
+| 25 | Eyrie Heights | 7 | 7 | 0 | 2: Paralysis Powder, Backstab | |
+| 26 | Edelweiss Meadow | 9 | 8 | 0 | 1: Crack | 👑 🌐 Fletcher |
+| 27 | The Quiet Summit | 7 | 7 | 0 | 1: Anchor | 👑 🤝 Grant |
+| 28 | Rimefire Springs | 8 | 6 | 1 | 2: 💀 Landslide, Frenzy | |
+| 29 | Ashen Spurn | 7 | 7 | 0 | 0: - | ✒️ ⏱️ Forged Blade |
+| 30 | The Basalt Steps | 8 | 8 | 0 | 2: Immunity, Pulverise | |
+| 31 | Eye of the Volcano | 6 | 6 | 0 | 1: Nursing 💀 | |
+| 32 | The Sundered Peak, Volcano Lair (side) | 10 | 9 | 0 | 2: ⬆️ Stun, Deal damage 💀 | |
+| 33 | Caves & Alcoves, The Glimmer Depths (side), The Deep Dark (side) | 16 | 16 | 0 | 1: Draw 💀 | |
+| 34 | Waterfall Gorge | 10 | 10 | 0 | 3 ⚠: Shell, Gash (⬆️ Bleed), Deal damage 🔁 | |
+| 35 | Bamboo Forest | 6 | 5 | 1 | 1: Puncture | |
+| 36 | Jungle River | 7 | 7 | 0 | 3 ⚠: Poison Gas, ⬆️ Spawner, Delivery 🃏 | ✒️ Bloodlust |

@@ -15,12 +15,12 @@ const fn = name=>{ const i = app.indexOf('\nfunction ' + name + '('); if(i < 0) 
 const bar = app.slice(app.indexOf('const PAGE_SHORTCUTS = ['), app.indexOf('];', app.indexOf('const PAGE_SHORTCUTS = [')));
 ['deck', 'forge', 'nest', 'stomp', 'inventory', 'paths'].forEach(k=> ok(bar.includes(`key:'${k}'`), 'the Camp bar has ' + k));
 ['map', 'codex', 'shop', 'premium'].forEach(k=> ok(!bar.includes(`key:'${k}'`), 'the Camp bar leaves out ' + k));
-ok(/nav1InCamp\(tab\) \?/.test(fn('refreshPageBar')), 'the bar shows only on the Camp and its pages');
+ok(/nav4Items\(tab\)/.test(fn('refreshPageBar')), 'the bar draws the page Tier 2 row (NAV4)');
 // Shop & Premium
 ok(/nav1ShopTabsHTML\(\)/.test(fn('renderShop')) && /data-nav1shop/.test(fn('renderShop')) && /role="tablist"/.test(fn('nav1ShopTabsHTML')), 'the Shop page has Shop | Premium tabs');
 // Play: three pages
 ok(/'dr'/.test(fn('nav1PlayPage')) && /'arena'/.test(fn('nav1PlayPage')), 'Play view: Conquest, Arena, Dungeons & Raids');
-ok(/nav1PlayTabs\(\)\.length > 1/.test(fn('renderPlay')) && /id="ui14MapNavBtn"/.test(tpl) && /id:'nav1DrBtnPlay'/.test(fn('playSlotItems'))  /* 2026-11-27 (UISWEEP3): the bar's 🗺️ and the slot's 🐲 */, 'each Play page shows its own tabs; the corner cluster reaches Conquest and Dungeons & Raids');
+ok(/nav1PlayTabs\(\)\.length > 1/.test(fn('renderPlay')) && /id="ui14MapNavBtn"/.test(tpl) && /key: 'dungeons'/.test(app.slice(app.indexOf('const NAV4_T2')))  /* 2026-11-27 (UISWEEP3): the bar's 🗺️ and the slot's 🐲 */, 'each Play page shows its own tabs; the corner cluster reaches Conquest and Dungeons & Raids');
 // main menu
 const home = fn('renderHome');
 ok(/class="home-notes"/.test(home) && !/note-nest|note-inv|note-paths|homeCodexBtn/.test(home), 'Home: notes on one board; Nest, Inventory, Wildpaths moved into the Camp bar; the Codex is a tile');
@@ -61,7 +61,7 @@ async function browser(){
         out.sameW = nr.length > 0 && Math.max(...nr.map(r=> r.width)) - Math.min(...nr.map(r=> r.width)) < 3;
         // Camp -> Forge -> back to Camp
         homeGo('deck'); skip(); await wait(400);
-        const camp = [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc); out.camp = camp; out.wp = wildpathsOpen();
+        const camp = [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc).filter(k=> k !== 'sim' /* the admin-only Simulator */); out.camp = camp; out.wp = wildpathsOpen();
         document.querySelector('#pageBackBar [data-pbsc="forge"]').click(); skip(); await wait(500);
         out.forge = currentTab === 'codex' && codexSubTab === 'forge' && !!document.querySelector('#view-forge') && !!document.querySelector('#pageBackBar [data-pbsc="forge"].is-here');
         document.getElementById('pageBackBtn').click(); skip(); await wait(400); out.backToCamp = currentTab;
@@ -71,26 +71,26 @@ async function browser(){
         homeGo('codex'); skip(); await wait(400); out.codex = currentTab === 'codex' && codexSubTab === 'browse' && !document.querySelector('#pageBackBar .pb-shortcuts') && !!document.querySelector('.codex-sub-tabs');
         // Shop & Premium
         homeGo('shop'); skip(); await wait(400); const st = document.querySelector('#view-shop .nav1-shop-tabs');
-        out.shop = !!st && !document.querySelector('#pageBackBar .pb-shortcuts') && !!document.querySelector('#shopCounter');
-        st.querySelector('[data-nav1shop="premium"]').click(); skip(); await wait(300);
+        out.shop = !!st && !!document.querySelector('#pageBackBar [data-pbsc="premium"]') && !!document.querySelector('#shopCounter');
+        document.querySelector('#pageBackBar [data-pbsc="premium"]').click(); skip(); await wait(300);
         out.premium = shopMode === 'premium' && document.getElementById('view-shop').classList.contains('is-premium-shop');
-        document.querySelector('#view-shop [data-nav1shop="normal"]').click(); skip(); await wait(300); out.backToShop = shopMode === 'normal' && !!document.querySelector('#shopCounter [data-buypack], #shopCounter .btn');
+        document.querySelector('#pageBackBar [data-pbsc="shop"]').click(); skip(); await wait(300); out.backToShop = shopMode === 'normal' && !!document.querySelector('#shopCounter [data-buypack], #shopCounter .btn');
         // Play: three pages
-        const tabsOf = ()=> [...document.querySelectorAll('#view-play .play-subtabs:not([hidden]) [data-playtab]')].map(b=> b.dataset.playtab);
-        homeGo('play', 'raid'); await wait(700); out.dr = {tabs: tabsOf(), map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden, arena: !!document.getElementById('arenaNavBtnPlay'), key: !document.getElementById('dungeonKeyBtnTop').hidden /* 2026-11-27 (UISWEEP3): the key is the bar's, hidden on its own page */};
+        const tabsOf = ()=> [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc); // 2026-12-06 (NAV4): the Play pages' tabs are the bar's Tier 2 row
+        homeGo('play', 'raid'); await wait(700); out.dr = {tabs: tabsOf(), map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden, arena: false, key: !document.getElementById('dungeonKeyBtnTop').hidden /* 2026-11-27 (UISWEEP3): the key is the bar's, hidden on its own page */};
         document.getElementById('ui14MapNavBtn').click(); await wait(700); out.toMap = playSubTab;
-        out.conq = {tabs: tabsOf(), dr: !!document.getElementById('nav1DrBtnPlay'), key: !document.getElementById('dungeonKeyBtnTop').hidden, n: document.querySelectorAll('#pageBackBar .pb-sc').length};
+        out.conq = {tabs: tabsOf(), dr: false, key: !document.getElementById('dungeonKeyBtnTop').hidden, n: document.querySelectorAll('#pageBackBar .pb-sc').length};
         homeGo('play', 'arena'); await wait(700); out.arena = {tabs: tabsOf(), map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden};
         switchTab('home'); await wait(200); return out; })()`);
       ok(['play', 'homeArenaBtn', 'homeRaidBtn', 'deck', 'shop', 'codex'].every(x=> r.tiles.includes(x)), `${t} Home tiles are the pages (${r.tiles})`);
       ok(r.beside === (w > 560) && r.tethered && r.sameW, `${t} the notes sit on one board ${w > 560 ? 'in a rail beside the tiles, top-aligned' : "under the tiles, the grid's width"}, one size (${r.beside}, ${r.tethered}, ${r.sameW}, ${JSON.stringify(r.rail)})`);
-      ok(r.camp.join() === 'deck,forge,nest,stomp,inventory' + (r.wp ? ',paths' : ''), `${t} the Camp bar: Camp, Forge, Nest, Stomping Grounds, Inventory, Wildpaths once open (${r.camp}; Wildpaths open: ${r.wp})`);
+      ok(r.camp.join() === 'deck,forge,nest,stomp,inventory' + (r.wp ? ',paths' : ''), `${t} the Camp bar: Camp, Forge, Nest, Stomping Grounds, Chest, Wildpaths once open (${r.camp}; Wildpaths open: ${r.wp})`);
       ok(r.forge && r.backToCamp === 'deck' && r.nestToCamp === 'deck', `${t} Camp -> Forge -> back to Camp; Nest -> Camp (${r.forge}, ${r.backToCamp}, ${r.nestToCamp})`);
       ok(r.codex, `${t} the Codex is its own page (Browse, no Camp bar)`);
       ok(r.shop && r.premium && r.backToShop, `${t} the Shop page: Shop | Premium tabs, the buy counter shown, nothing bought (${r.shop}, ${r.premium}, ${r.backToShop})`);
-      ok(!r.dr.tabs.includes('conquest') && !r.dr.tabs.includes('arena') && r.dr.map && r.dr.arena && !r.dr.key && r.toMap === 'conquest', `${t} Dungeons & Raids: its own tabs only; 🗺️ and 🏟️ in the corner (${JSON.stringify(r.dr)}, ${r.toMap})`);
-      ok(!r.conq.tabs.includes('raid') && !r.conq.tabs.includes('arena') && r.conq.dr !== r.conq.key && r.conq.n <= 6, `${t} Conquest: no Arena / Raid tabs; 🐲 in the corner (or the 🗝️ when it shows), at most 4 slot buttons (${JSON.stringify(r.conq)})`);
-      ok(r.arena.tabs.length === 0 && r.arena.map, `${t} Arena: a page of its own (${JSON.stringify(r.arena)})`);
+      ok(!r.dr.tabs.includes('road') && !r.dr.tabs.includes('arena') && r.dr.map && r.dr.key && r.toMap === 'conquest', `${t} Dungeons: its own tabs only; 🗺️ and the 🗝️ in the bar (${JSON.stringify(r.dr)}, ${r.toMap})`);
+      ok(!r.conq.tabs.includes('raid') && !r.conq.tabs.includes('arena') && r.conq.key && r.conq.n <= 6, `${t} Map: no Arena / Raid tabs, the 🗝️ Tier 1 button shows, at most 6 row buttons (${JSON.stringify(r.conq)})`);
+      ok(r.arena.tabs.every(k=> ['arena', 'practice', 'testlab'].includes(k)) && r.arena.map, `${t} Arena: a page of its own (${JSON.stringify(r.arena)})`);
       await ctx.close();
     }
   } finally { await b.close(); }
