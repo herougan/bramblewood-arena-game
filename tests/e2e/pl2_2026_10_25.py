@@ -248,7 +248,7 @@ async def run(b, url, w):
       adminModeEnabled = false; devModeEnabled = false; const pl = {whisper: tabOpen('autobattle'), dungeons: dungeonsTabOpen(), gd: gdPlayerOpen()};
       adminModeEnabled = true; const ad = {whisper: tabOpen('autobattle'), dungeons: dungeonsTabOpen()}; adminModeEnabled = false;
       playSubTab = 'arena'; pl2ArenaPane = 'coop'; switchTab('play'); await new Promise(r=> setTimeout(r, 900));
-      const tabs = [...document.querySelectorAll('.play-subtabs [data-playtab]')].map(b=> b.dataset.playtab);
+      const tabs = [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc);
       return {pl, ad, tabs, coop: !!document.querySelector('.pl2-coop-panel .dg-group'), ctabs: [...document.querySelectorAll('.pl2-arena-tabs .tab-btn')].map(b=> b.textContent.trim())};"""))
     ok(not r['pl']['whisper'] and r['ad']['whisper'], f'22:28 #6 Whisper\'s Game: Admin Mode only {r["pl"]} {r["ad"]}')
     # 2026-11-28 (TESTFIX14): the Group Dungeon opens after Map 16 (RES3 dd8730556, GD_OPEN_AFTER_MAP), so the setup clears Maps 0-16 (was 0-3); its Co-op tab shows once it is open; UISWEEP2 (cda8c9827, 2026-11-26): the Arena's nav is Ranked | Casual | Multiplayer (the Co-op pane), 3 tabs (was 2)

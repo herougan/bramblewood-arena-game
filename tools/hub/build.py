@@ -11,6 +11,7 @@ Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effe
     the artifact cap, the whole .hub reported by size; in Chromium at 1366 px and 390 px: every view of the six tabs renders text, the three framed
     pages (Effects Lab, VFX Playground, Visual Library) load with text, a card's detail opens with its level table, the search finds results, the six
     tab buttons sit on one row at 390 px, and no page error. Claude's guide (and its snapshot splice) left the hub with HUB5X.
+    2026-12-06 (HUB6): the VFX tab is one page (tags + filters, checked), Art keeps two views, the Visual Library frame is gone.
     2026-12-06 (HUB5Xb): + the Special monsters view renders, a card's Edit mode opens with its three stat inputs, the budget constants show their tiles and
     the cost editor its rows and Apply buttons.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
@@ -22,9 +23,10 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'biomes', 'monsters', 'art', 'battlefields', 'effects', 'chips', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
-FRAMES = ['lab', 'playground', 'library']                                                         # views that are a framed page
-SIX = ['actions', 'cards', 'biomes', 'art', 'vfx', 'docs']
+TABS = ['actions', 'cards', 'skills', 'biomes', 'skillprem', 'fields', 'monsters', 'art', 'battlefields', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
+SKP_JS = "(()=>{ const P = document.getElementById('p-VIEW'), sk = CARDS.skills || {}; const names = [...P.querySelectorAll('.bm-chip, .sl-p b')].map(x=> x.childNodes[0].textContent.trim()); const bad = names.filter(t=> sk[t] && sk[t][0] !== t); return {rows: P.querySelectorAll('tbody tr').length, chips: names.length, bad: bad.length}; })()"
+FRAMES = ['lab', 'playground']                                                         # views that are a framed page
+SIX = ['actions', 'cards', 'biomes', 'vfx', 'docs']   # 2026-12-06 (HUB6b): five tabs; the Art views are inside Biomes (the name SIX is kept for the tab list)
 
 # 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
 # (the 🧩 Effects tab) are remade from the built game whenever index.html is newer than a doc or a doc's stamp "(build <id>)" is not version.json's build id.
@@ -87,7 +89,7 @@ def check(shots=True):
     lab = os.path.join(OUT, 'effects.html'); labtxt = open(lab, encoding='utf-8').read() if os.path.exists(lab) else ''
     if 'id="ideas2"' not in labtxt or 'IdeasFX2' not in labtxt:  # 2026-11-11 (LAB3): the Lab tab has the "Ideas 11-11" candidates
         print('FAIL: effects.html has no "Ideas 11-11" tab (IdeasFX2): python3 tools/effects-lab/build.py, then build the hub again'); ok = False
-    for f in ('playground.html', 'library.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json'):
+    for f in ('playground.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json', 'lazy/vfx.json'):
         if not os.path.exists(os.path.join(OUT, f)): print('FAIL: .hub/' + f + ' is missing'); ok = False
     if shots:
         from playwright.sync_api import sync_playwright
@@ -124,12 +126,28 @@ def check(shots=True):
                     pg.click('#cdBody [data-cedit]'); pg.wait_for_timeout(300)
                     ed = pg.evaluate("document.querySelectorAll('#cdEdit:not([hidden]) input[data-stat]').length")
                 pg.keyboard.press('Escape')
+                pg.evaluate("location.hash = 'art'"); pg.wait_for_timeout(600); ai = pg.evaluate(ART_JS)
+                if w == 1366: print(f'  art queue: {len(ai)} cards listed, thumbs checked against their own art'); ok = art_thumb_ok(ai) and ok
                 pg.evaluate("location.hash = 'budget'"); pg.wait_for_timeout(600)
                 tiles = pg.evaluate("document.querySelectorAll('#hbSum .sc-tile').length + '/' + document.querySelectorAll('#hbBody input[data-const]').length")
                 pg.evaluate("location.hash = 'costs'"); pg.wait_for_timeout(600)
                 cost = pg.evaluate("document.querySelectorAll('#scRows .sc-row').length + '/' + document.querySelectorAll('#scRows .sc-apply').length")
                 if w == 1366: print(f'  editors: card Edit {ed} inputs; budget tiles / constants {tiles}; cost rows / Apply buttons {cost}')
                 if ed != 3 or tiles.startswith('0') or cost.startswith('0') or cost.endswith('/0'): print(f'FAIL: @{w}px an editor did not render (card {ed}, budget {tiles}, costs {cost})'); ok = False
+                # 2026-12-06 (HUB6): the one VFX page lists every effect with the three tags, and its filters narrow the list
+                pg.evaluate("location.hash = 'vfx'"); pg.wait_for_timeout(600)
+                vx = pg.evaluate("document.querySelectorAll('#vxList .vx').length + '/' + document.getElementById('vxN').textContent")
+                pg.select_option('#vxS', 'previous'); pg.wait_for_timeout(200)
+                vp = pg.evaluate("[...document.querySelectorAll('#vxList .vx .vx-existing, #vxList .vx .vx-proposed')].length + '/' + document.querySelectorAll('#vxList .vx .vx-previous').length")
+                if w == 1366: print(f'  vfx page: {vx}; previous filter (other tags / previous): {vp}')
+                if vx.startswith('0') or not vp.startswith('0/') or vp.endswith('/0'): print(f'FAIL: @{w}px the VFX page or its status filter did not work ({vx}, {vp})'); ok = False
+                # 2026-12-06 (HUB7): the Skill premieres view renders a row per map, and no skill is named by its data key where the game has a label (Stampede, not overwhelm)
+                sp = []
+                for view in ('skillprem', 'biomes'):
+                    pg.evaluate(f"location.hash = '{view}'"); pg.wait_for_timeout(600)
+                    sp.append(pg.evaluate(SKP_JS.replace('VIEW', view)))
+                if w == 1366: print(f'  skill premieres: {sp[0]["rows"]} map rows, {sp[0]["chips"]} skill names; data keys shown instead of the label: {sp[0]["bad"] + sp[1]["bad"]}')
+                if sp[0]['rows'] < 40 or sp[0]['chips'] < 50 or sp[0]['bad'] or sp[1]['bad']: print(f'FAIL: @{w}px Skill premieres ({sp})'); ok = False
                 pg.evaluate("location.hash = 'cards'"); pg.wait_for_timeout(300)
                 pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
                 hits = pg.evaluate("document.querySelectorAll('#hubRes .hs-i').length")
@@ -141,7 +159,41 @@ def check(shots=True):
             b.close()
         srv.shutdown()
         if errs: print('FAIL: page errors', errs[:4]); ok = False
+    ok = check_art_flags() and ok
     print('hub check:', 'ok' if ok else 'FAILED'); return ok
+
+def check_art_flags():
+    """2026-12-06 (HUB6b): the hide rule (a stamped flag shows only while its stamp equals the game's art stamp) and each flag / redo thumb is its own card's art."""
+    import base64, io
+    from PIL import Image, ImageChops, ImageStat
+    ok = True; j = json.load(open(os.path.join(OUT, 'art-flags-check.json')))
+    for f in j['all']:
+        want = (not f['stamp']) or f['stamp'] == f['cur']
+        if want != (f['id'] in j['shown']): print(f"FAIL: art flag {f['id']} is {'hidden' if want else 'shown'} against the hide rule (stamp {f['stamp']}, game {f['cur']})"); ok = False
+    for cid in ('mudpuppy', 'plague-gnat-cloud'):   # re-arted 2026-11-26, after their flags
+        if cid in j['shown']: print(f'FAIL: {cid} was re-arted after its flag and must be hidden'); ok = False
+    return ok
+
+ART_JS = """() => [...document.querySelectorAll('#p-art .aq-i')].map(li=>{ const id = li.querySelector('[data-card-open]').dataset.cardOpen, c = CARDS.cards.find(x=> x.id === id), th = li.querySelector('.th.img');
+  return {id, t: c ? c.t : -9, x: th ? th.style.getPropertyValue('--x') : '', y: th ? th.style.getPropertyValue('--y') : '', cols: CARDS.cols}; })"""
+
+def art_thumb_ok(items):
+    """each listed card's tile in cards-thumbs.webp is that card's own art (canonical/cards.json), at the position the page points to"""
+    import base64, io
+    from PIL import Image, ImageChops, ImageStat
+    ok = True; sheet = Image.open(os.path.join(OUT, 'cards-thumbs.webp')).convert('RGBA'); T = 80
+    canon = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))}
+    if not items: print('FAIL: the Art queue lists no card'); return False
+    for it in items:
+        if it['t'] < 0 or int(it['x']) != it['t'] % it['cols'] or int(it['y']) != it['t'] // it['cols']: print(f"FAIL: art thumb of {it['id']} points at the wrong tile ({it})"); ok = False; continue
+        a = canon[it['id']].get('art') or ''
+        if not a.startswith('data:image'): continue
+        own = Image.open(io.BytesIO(base64.b64decode(a.split(',', 1)[1]))).convert('RGBA').resize((T, T))
+        tile = sheet.crop(((it['t'] % it['cols']) * T, (it['t'] // it['cols']) * T, (it['t'] % it['cols'] + 1) * T, (it['t'] // it['cols'] + 1) * T))
+        bg = Image.new('RGBA', (T, T), (128, 128, 128, 255))   # cut-outs are compared over grey; own tiles differ by 6-8, another card's by 30-140
+        d = sum(ImageStat.Stat(ImageChops.difference(Image.alpha_composite(bg, own).convert('RGB'), Image.alpha_composite(bg, tile).convert('RGB'))).mean) / 3
+        if d > 25: print(f"FAIL: the thumb of {it['id']} is not its own art (difference {d:.0f})"); ok = False
+    return ok
 
 def run_build_hub():
     env = dict(os.environ); env.setdefault('HUB_URL', HUB_URL); env['PYTHONHASHSEED'] = '0'  # fixed hash seed: set order, and so the page, is the same every build (diffable)

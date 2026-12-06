@@ -25,10 +25,10 @@ def _road(root):  # map -> (name, fields) from the markdown table
 
 def _e(s): return H.escape(str(s))
 
-def _chip(label, tag, cls, carriers, extra=''):
+def _chip(label, tag, cls, carriers, extra='', key=''):  # 2026-12-06 (HUB7): key = the data key, shown only as a tooltip
     t = f'<span class="sl-tag sl-{cls}">{_e(tag)}</span>' if tag else ''
     car = f'<span class="sl-car">{_e("; ".join(carriers))}</span>' if carriers else ''
-    return f'<li class="sl-p sl-p-{cls}"><b>{_e(label)}</b> {t}{car}{extra}</li>'
+    return f'<li class="sl-p sl-p-{cls}"><b{(" title=" + chr(34) + "data key: " + _e(key) + chr(34)) if key else ""}>{_e(label)}</b> {t}{car}{extra}</li>'
 
 def build(root):
     d = json.load(open(os.path.join(root, JSON_F), encoding='utf-8'))

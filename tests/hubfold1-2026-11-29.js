@@ -14,13 +14,14 @@ srv.listen(0, async ()=>{
     for(const w of [1366, 390]){
       const pg = await b.newPage({viewport: {width: w, height: 800}});
       await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.waitForFunction("window.hub && hub.show", null, {timeout: 30000});
-      await pg.evaluate("hub.show('effects')"); await pg.waitForSelector('#p-effects details.hx details.hx > summary', {state: 'attached', timeout: 30000}); await pg.waitForTimeout(500);
-      await pg.locator('#p-effects details.hx > summary').first().click();
-      await pg.locator('#p-effects details.hx details.hx > summary').nth(1).click(); await pg.waitForTimeout(300);
-      const s = await pg.evaluate("[...document.querySelectorAll('#p-effects details.hx')].slice(0, 3).map(d=> d.open ? 1 : 0).join('')");
+      await pg.evaluate("hub.show('docs'); hub.showSub('doc-project-state'); hubCollapse(document.getElementById('p-docs'))");  // 2026-12-06 (HUB6): the Effects doc left the hub; project-state has the nested ### sections
+       await pg.waitForSelector('#doc-project-state details.hx details.hx > summary', {state: 'attached', timeout: 30000}); await pg.waitForTimeout(500);
+      await pg.locator('#doc-project-state details.hx > summary').first().click();
+      await pg.locator('#doc-project-state details.hx details.hx > summary').nth(1).click(); await pg.waitForTimeout(300);
+      const s = await pg.evaluate("[...document.querySelectorAll('#doc-project-state details.hx')].slice(0, 3).map(d=> d.open ? 1 : 0).join('')");
       ok(s === '101', `${w}: parent stays open and the nested section opens (state ${s})`);
-      await pg.locator('#p-effects details.hx details.hx > summary').nth(1).click(); await pg.waitForTimeout(200);
-      ok(await pg.evaluate("[...document.querySelectorAll('#p-effects details.hx')].slice(0, 3).map(d=> d.open ? 1 : 0).join('')") === '100', `${w}: the nested section closes on its own`);
+      await pg.locator('#doc-project-state details.hx details.hx > summary').nth(1).click(); await pg.waitForTimeout(200);
+      ok(await pg.evaluate("[...document.querySelectorAll('#doc-project-state details.hx')].slice(0, 3).map(d=> d.open ? 1 : 0).join('')") === '100', `${w}: the nested section closes on its own`);
       await pg.close();
     }
   }catch(e){ ok(false, 'browser: ' + e.message.slice(0, 200)); }

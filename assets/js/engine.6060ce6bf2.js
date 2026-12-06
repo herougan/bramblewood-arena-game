@@ -26882,7 +26882,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=24137f2fe0", "es": "assets/lang/es.js?v=205fb7fa2e", "fr": "assets/lang/fr.js?v=aa213dd36d", "id": "assets/lang/id.js?v=e1df2d2341", "it": "assets/lang/it.js?v=b7ca7e2400", "ja": "assets/lang/ja.js?v=690b7f6718", "ko": "assets/lang/ko.js?v=52d6cc3fa3", "pt": "assets/lang/pt.js?v=4049d16ca8", "ta": "assets/lang/ta.js?v=79a2690d65", "tl": "assets/lang/tl.js?v=0210bc44ef", "zh-Hans": "assets/lang/zh-Hans.js?v=236d2a9edd", "zh-Hant": "assets/lang/zh-Hant.js?v=c88786f827"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5b79fce28c", "es": "assets/lang/es.js?v=78e44f6c75", "fr": "assets/lang/fr.js?v=835051fb6d", "id": "assets/lang/id.js?v=4a0a7339be", "it": "assets/lang/it.js?v=ebafef5cea", "ja": "assets/lang/ja.js?v=9e9d6b446a", "ko": "assets/lang/ko.js?v=70eee90121", "pt": "assets/lang/pt.js?v=2d5b816b20", "ta": "assets/lang/ta.js?v=32488ad023", "tl": "assets/lang/tl.js?v=40e19613d7", "zh-Hans": "assets/lang/zh-Hans.js?v=f3d71bfb23", "zh-Hant": "assets/lang/zh-Hant.js?v=9bfaa9386b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31128,7 +31128,14 @@ const TEXT =  {
   "ui.packs4c-series-n": "Series {n}",
   "ui.packs4c-all-series": "All series",
   "ui.packs4c-series-tip": "Series 0: every card of Maps 0-40. Factions: the faction cards.",
-  "ui.packs4c-chip-tip": "The set this card belongs to"
+  "ui.packs4c-chip-tip": "The set this card belongs to",
+  "ui.nav4-main-menu": "Main Menu",
+  "ui.nav4-map": "Map",
+  "ui.nav4-camp-grounds": "Camp Grounds",
+  "ui.nav4-shoppes": "Shoppes",
+  "ui.nav4-chest": "Chest",
+  "ui.nav4-test-lab": "Test Lab",
+  "ui.nav4-flea-market": "Flea Market"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

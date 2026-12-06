@@ -73,7 +73,7 @@ async def main():
         await pg.click('#settingsBtn')
         await pg.click('#homeCommunityBtn'); await pg.wait_for_timeout(150)
         # 2026-10-15 (user: "Friends should be the default section"): Community opens on Friends
-        check(await pg.evaluate("currentTab==='friends' && !document.getElementById('communityTabs').hidden"), 'Community should open the community page with its switcher')
+        check(await pg.evaluate("currentTab==='friends' && !!document.querySelector('#pageBackBar [data-pbsc=friends].is-here')"), 'Community should open the community page with its switcher (the Profile row of the bar, NAV4)')
         await pg.evaluate("switchTab('home'); 1"); await pg.wait_for_timeout(150)
         # 3: card levels
         await pg.evaluate("myCardLevels['bee-drone']=3; switchTab('codex'); 1"); await pg.wait_for_timeout(300)

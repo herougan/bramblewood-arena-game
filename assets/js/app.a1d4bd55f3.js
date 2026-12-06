@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6252b82d3ffc', BUILD_CARD_HASH = 'd50c3f09b1fc334e829f66d43183b50494178ab41f6fd06f6a4a436a395f1dbe';
+const BUILD_ID = 'a8e37e6fe5b3', BUILD_CARD_HASH = 'd50c3f09b1fc334e829f66d43183b50494178ab41f6fd06f6a4a436a395f1dbe';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21192,15 +21192,16 @@ function dungeonKeyBtnHTML(id){
 }
 function refreshTopbarDungeonKey(tab){
   const b = document.getElementById('dungeonKeyBtnTop'); if(!b) return;
-  const show = tab !== 'home' && !(tab === 'play' && nav1PlayPage() === 'dr') && dailyDungeonsOpen(); b.hidden = !show; if(!show) return;
+  const show = dailyDungeonsOpen() || tabOpen('raid'); b.hidden = !show; if(!show) return;
   const k = dungeonKeyBadge(dungeonTicketsLeft());
   b.title = k.tip; b.setAttribute('aria-label', k.tip); b.classList.toggle('is-empty', k.empty); const c = b.querySelector('.dk-n'); if(c) c.textContent = k.text;
 }
 function openDungeonsFromKey(){
   if(typeof matchState !== 'undefined' && matchState && !matchState.over) return;
-  if(!dailyDungeonsOpen()) return;
+  if(!dailyDungeonsOpen() && !tabOpen('raid')) return;
+  if(nav4Of(currentTab) === 'dungeons') return;
   try{ SoundKit.woodKnock(); }catch(e){}
-  playSubTab = 'dungeons'; try{ playerStatsOpen = false; }catch(e){} try{ exitConquestImmersive(); }catch(e){}
+  playSubTab = dailyDungeonsOpen() ? 'dungeons' : 'raid'; try{ playerStatsOpen = false; }catch(e){} try{ exitConquestImmersive(); }catch(e){}
   if(currentTab !== 'play') switchTab('play'); else renderPlay();
 }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('.dungeon-key-btn'); if(b){ e.preventDefault(); openDungeonsFromKey(); } });
@@ -45543,7 +45544,7 @@ function syncCommunityTabs(tab){
   if(tab !== 'friends') try{ npcSuggestRevealed = false; }catch(e){}
   let bar = document.getElementById('communityTabs');
   const on = COMMUNITY_TABS.some(([t])=> t === tab), open = COMMUNITY_TABS.filter(([t])=> tabOpen(t));
-  if(!on || open.length < 2){ if(bar) bar.hidden = true; return; }
+  if(true || !on || open.length < 2){ if(bar) bar.hidden = true; return; }
   const view = document.getElementById('view-' + tab); if(!view) return;
   if(!bar){ bar = document.createElement('div'); bar.id = 'communityTabs'; bar.className = 'community-tabs'; }
   if(bar.nextElementSibling !== view) view.parentNode.insertBefore(bar, view);
@@ -46861,47 +46862,83 @@ function renderShopShelves(grid, signedIn){
 let shopTab = 'packs';
 let shopCameFrom = null, pageCameFrom = null;
 const PAGE_SHORTCUTS = [
-  {key:'deck', icon:'⛺', name:'Camp', open:()=> tabOpen('deck'), go:()=> switchTab('deck'), here:t=> t==='deck'},
+  {key:'deck', icon:'⛺', name:'Camp', open:()=> tabOpen('deck'), go:()=> nav4DeckGo('list'), here:t=> t==='deck' && deckSubTab !== 'sim'},
   {key:'forge', icon:'🔨', name:'Forge', open:()=> tabOpen('forge'), go:()=>{ codexSubTab = 'forge'; switchTab('codex'); }, here:t=> t==='codex' && codexSubTab === 'forge'},
   {key:'nest', icon:'🪺', name:'Nest', open:()=> tabOpen('nest'), go:()=> switchTab('nest'), here:t=> t==='nest'},
   {key:'stomp', icon:'🐾', name:'Stomping Grounds', open:()=> tabOpen('stomp'), go:()=> switchTab('stomp'), here:t=> t==='stomp'},
-  {key:'inventory', icon:'🎒', name:'Inventory', open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
+  {key:'inventory', icon:'🎒', get name(){ return TX('ui.nav4-chest'); }, open:()=> tabOpen('inventory'), go:()=> switchTab('inventory'), here:t=> t==='inventory'},
+  {key:'sim', icon:'📊', get name(){ return _t('Simulator'); }, open:()=> tabOpen('deck') && adminEntryVisible(), go:()=> nav4DeckGo('sim'), here:t=> t==='deck' && deckSubTab === 'sim'},
   {key:'paths', get icon(){ return wildpathsLogoSVG(18); }, name:'Wildpaths', open:()=> wildpathsOpen(), go:()=> switchTab('paths'), here:t=> t==='paths'},
 ];
+function nav4DeckGo(sub){ deckSubTab = sub; if(currentTab === 'deck'){ renderDeckSection(); refreshPageBar('deck'); } else switchTab('deck'); }
 function nav1InCamp(tab){ return PAGE_SHORTCUTS.some(x=> x.here(tab)); }
 const PB_BACK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5 9l4.5 4.5"/><path d="M5 9h9.5a4.75 4.75 0 0 1 0 9.5H11"/></svg>';
 var pageBackOverride = null;
 function backBtnHTML(id, label){ return `<button type="button" class="pb-back" id="${id}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}">${PB_BACK_SVG}</button>`; }
-function playSlotItems(){
-  const arenaBack = playSubTab === 'autobattle';
-  return {back: arenaBack ? backBtnHTML('arenaNavBtnPlay', TX('ui.sw2-practice-back')) : '',
-    items: [
-      !arenaBack && tabOpen('arena') && playSubTab !== 'arena' ? {id:'arenaNavBtnPlay', icon:'🏟️', name:TX('ui.u4-arena-tip'), label:TX('ui.u4-arena')} : null,
-      tabOpen('forge') ? {id:'forgeNavBtnPlay', icon:'🔨', name:TX('ui.place-forge'), label:TX('ui.u4-forge')} : null,
-      tabOpen('raid') && nav1PlayPage() !== 'dr' && !dailyDungeonsOpen() ? {id:'nav1DrBtnPlay', icon:'🐲', name:TX('ui.nav1-dungeons-raids')} : null,
-      res4TrailOpen() ? {id:'trailNavBtnPlay', icon:'🚐', name:TX('ui.res4-trail-name'), label:TX('ui.res4-trail-short'), attr:'data-trail-badge'} : null].filter(Boolean)};
+function nav4Of(tab){
+  if(tab === 'play') return ['arena', 'practice', 'autobattle', 'sandbox'].includes(playSubTab) ? 'arena' : ['raid', 'dungeons'].includes(playSubTab) ? 'dungeons' : 'map';
+  if(tab === 'codex') return codexSubTab === 'forge' ? 'camp' : 'codex';
+  if(tab === 'trail') return 'map';
+  if(['deck', 'nest', 'stomp', 'inventory', 'paths', 'promotion'].includes(tab)) return 'camp';
+  if(['shop', 'market'].includes(tab)) return 'shops';
+  if(['profile', 'achievements', 'friends', 'ranking', 'guild'].includes(tab)) return 'profile';
+  return tab;
 }
+const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
+function nav4Title(tab){ const f = NAV4_TITLE[nav4Of(tab || currentTab)]; return f ? f() : ''; }
+function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; try{ playerStatsOpen = false; }catch(e){} exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
+function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && document.querySelector('[data-nav1shop="' + mode + '"]'); if(b){ b.click(); return; } shopMode = mode; shopSelected = null; switchTab('shop'); }; }
+const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
+const NAV4_T2 = {
+  map: [
+    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
+    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
+  arena: [
+    {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, get tip(){ return TX('ui.u4-arena-tip'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('arena'), here: ()=> currentTab === 'play' && playSubTab === 'arena'},
+    {key: 'practice', icon: '🤖', get name(){ return TX('ui.sw2-practice'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('practice'), here: ()=> currentTab === 'play' && playSubTab === 'practice' || playSubTab === 'autobattle'},
+    {key: 'testlab', icon: '🧪', get name(){ return TX('ui.nav4-test-lab'); }, open: ()=> adminModeEnabled || featureUnlocked('testlab'), go: nav4PlayGo('sandbox'), here: ()=> currentTab === 'play' && playSubTab === 'sandbox'}],
+  dungeons: [
+    {key: 'raid', icon: '🐲', get name(){ return raidTabLabel(); }, open: ()=> tabOpen('raid'), go: nav4PlayGo('raid'), here: ()=> currentTab === 'play' && playSubTab === 'raid'},
+    {key: 'dungeons', icon: '🗝️', get name(){ return _t('Dungeons'); }, open: ()=> dungeonsTabOpen(), go: nav4PlayGo('dungeons'), here: ()=> currentTab === 'play' && playSubTab === 'dungeons'}],
+  camp: PAGE_SHORTCUTS,
+  shops: [
+    {key: 'shop', icon: '🛒', get name(){ return _t('Shop'); }, open: ()=> true, go: nav4ShopGo('normal'), here: ()=> currentTab === 'shop' && shopMode !== 'premium'},
+    {key: 'premium', icon: '🍂', get name(){ return TX('ui.shop1-premium'); }, open: ()=> true, go: nav4ShopGo('premium'), here: ()=> currentTab === 'shop' && shopMode === 'premium'},
+    {key: 'market', icon: '🧺', get name(){ return TX('ui.nav4-flea-market'); }, open: ()=> tabOpen('market'), go: ()=> switchTab('market'), here: ()=> currentTab === 'market'}],
+  profile: [
+    {key: 'profile', icon: '👤', get name(){ return _t('Profile'); }, open: ()=> true, go: ()=> switchTab('profile'), here: ()=> currentTab === 'profile'},
+    {key: 'achievements', icon: '🏅', get name(){ return _t('Achievements'); }, open: ()=> true, go: ()=>{ achvFilter = 'all'; switchTab('achievements'); }, here: ()=> currentTab === 'achievements'},
+    ...COMMUNITY_TABS.map(([t, ic, l])=> ({key: t, icon: ic, get name(){ return _t(l); }, open: ()=> tabOpen(t), go: ()=> switchTab(t), here: ()=> currentTab === t}))],
+};
+const NAV4_T1 = [
+  {key: 'codex', icon: '📖', get name(){ return _t('Codex'); }, open: ()=> tabOpen('codex'), go: ()=> homeGo('codex')},
+  {key: 'camp', icon: '⛺', get name(){ return TX('ui.nav4-camp-grounds'); }, open: ()=> tabOpen('deck'), go: ()=> homeGo('deck')},
+  {key: 'shops', icon: '🛒', get name(){ return TX('ui.nav4-shoppes'); }, open: ()=> tabOpen('shop'), go: ()=> homeGo('shop')},
+  {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, open: ()=> tabOpen('arena'), go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }}];
+function nav4Tier1Sync(tab){
+  const nav = document.getElementById('nav4Tier1'); if(!nav) return;
+  const sec = nav4Of(tab), key = document.getElementById('dungeonKeyBtnTop');
+  NAV4_T1.forEach(x=>{ let b = nav.querySelector('[data-t1="' + x.key + '"]');
+    if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'home-nav-btn ne-home-icon nav4-t1'; b.dataset.t1 = x.key; b.innerHTML = `<span class="tab-emoji" aria-hidden="true">${x.icon}</span>`; b.onclick = ()=>{ if(matchState && !matchState.over) return; try{ SoundKit.woodKnock(); }catch(e){} if(!b.classList.contains('is-here')) x.go(); }; nav.insertBefore(b, key); }
+    let open = false; try{ open = x.open(); }catch(e){} const nm = x.name; b.hidden = !open; b.title = nm; b.setAttribute('aria-label', nm); b.classList.toggle('is-here', sec === x.key); b.toggleAttribute('aria-current', sec === x.key); });
+  if(key) key.classList.toggle('is-here', sec === 'dungeons');
+  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2; }catch(e){} });
+}
+function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 function refreshPageBar(tab){
   tab = tab || (typeof currentTab !== 'undefined' ? currentTab : 'home');
   const bar = document.getElementById('pageBackBar'); if(!bar) return;
-  const PLAY = tab === 'play', FEATURE = !['home','play','admin'].includes(tab); bar.hidden = !FEATURE && !PLAY; if(bar.hidden){ bar.innerHTML = ''; return; }
-  try{ refreshTopbarDungeonKey(tab); ui14SyncMapNav(tab); }catch(e){}
-  const c = pageCameFrom, back = c && c.tab === 'play' ? 'Back to the map' : c && c.tab !== 'home' && c.tab !== tab ? 'Back' : 'Home';
-  let sc = nav1InCamp(tab) ? PAGE_SHORTCUTS.filter(x=>{ try{ return x.open(); }catch(e){ return false; } }) : [];
-  let lead = FEATURE ? backBtnHTML('pageBackBtn', back) : '';
-  if(PLAY){ const ps = playSlotItems(); lead = ps.back; sc = ps.items.map(x=> Object.assign({key:x.id, here:()=>false}, x)); }
-  const many = sc.length > (PLAY ? 0 : 1); bar.classList.toggle('has-many', many); bar.classList.toggle('is-play', PLAY);
-  bar.innerHTML = `${lead}<b class="pb-title" id="pbTitle"></b>${sc.length > (PLAY ? 0 : 1) ? `<nav class="pb-shortcuts" aria-label="${escapeAttr(_t('Camp'))}">${sc.map(x=> `<button type="button" class="pb-sc ${x.here(tab) ? 'is-here' : ''}" ${PLAY ? `id="${x.key}"` : `data-pbsc="${x.key}"`} ${x.attr || ''} title="${escapeAttr(x.name)}" aria-label="${escapeAttr(x.name)}" ${x.here(tab) ? 'aria-current="page"' : ''}><span aria-hidden="true">${x.icon}</span><b>${escapeHtml(x.label || x.name)}</b></button>`).join('')}</nav>` : ''}`;
-  bar.querySelectorAll('[data-pbsc]').forEach(b=> b.onclick = ()=>{ const x = PAGE_SHORTCUTS.find(y=> y.key === b.dataset.pbsc); if(x && !x.here(tab)) x.go(); });
-  const bb = bar.querySelector('#pageBackBtn'); if(bb) bb.onclick = ()=>{ if(pageBackOverride){ pageBackOverride(); return; } const c2 = pageCameFrom; pageCameFrom = null; if(c2 && c2.tab === 'play'){ if(c2.sub) playSubTab = c2.sub; if(c2.map) conquestSelectedMap = c2.map; } if(c2 && c2.forge) codexSubTab = 'forge'; switchTab(c2 && c2.tab !== tab ? c2.tab : 'home'); };
-  if(PLAY){
-    const knock = ()=>{ try{ SoundKit.woodKnock(); }catch(e){} };
-    const on = (id, fn)=>{ const b = document.getElementById(id); if(b) b.addEventListener('click', ()=>{ knock(); fn(); }); };
-    on('arenaNavBtnPlay', ()=>{ playSubTab = playSubTab === 'autobattle' ? 'practice' : 'arena'; exitConquestImmersive(); renderPlay(); });
-    on('nav1DrBtnPlay', ()=>{ playSubTab = 'raid'; playerStatsOpen = false; exitConquestImmersive(); renderPlay(); });
-    on('forgeNavBtnPlay', ()=>{ exitConquestImmersive(); codexSubTab = 'forge'; switchTab('codex'); });
-    on('trailNavBtnPlay', ()=>{ exitConquestImmersive(); switchTab('trail'); }); try{ res4TrailRefreshBadges(); }catch(e){}
-  }
+  bar.hidden = tab === 'admin'; if(bar.hidden){ bar.innerHTML = ''; return; }
+  try{ refreshTopbarDungeonKey(tab); ui14SyncMapNav(tab); nav4Tier1Sync(tab); }catch(e){}
+  const c = pageCameFrom, home = tab === 'home', play = tab === 'play', back = c && c.tab === 'play' ? 'Back to the map' : c && c.tab !== 'home' && c.tab !== tab ? 'Back' : 'Home';
+  const sc = nav4Items(tab), many = sc.length > 1; bar.classList.toggle('has-many', many); bar.classList.remove('is-play');
+  const lead = backBtnHTML('pageBackBtn', home || (play && playSubTab !== 'autobattle') ? _t('Back') : play && playSubTab === 'autobattle' ? TX('ui.sw2-practice-back') : back).replace('<button ', home ? '<button hidden ' : '<button ');
+  bar.innerHTML = `${lead}<b class="pb-title" id="pbTitle"></b>${many ? `<nav class="pb-shortcuts" aria-label="${escapeAttr(nav4Title(tab))}">${sc.map(x=> `<button type="button" class="pb-sc ${x.here(tab) ? 'is-here' : ''}" data-pbsc="${x.key}" ${x.attr || ''} title="${escapeAttr(x.tip || x.name)}" aria-label="${escapeAttr(x.name)}" ${x.here(tab) ? 'aria-current="page"' : ''}><span aria-hidden="true">${x.icon}</span><b>${escapeHtml(x.name)}</b></button>`).join('')}</nav>` : ''}`;
+  bar.querySelectorAll('[data-pbsc]').forEach(b=> b.onclick = ()=>{ const x = sc.find(y=> y.key === b.dataset.pbsc); if(x && !x.here(tab)){ try{ SoundKit.woodKnock(); }catch(e){} x.go(); } });
+  const bb = bar.querySelector('#pageBackBtn'); if(bb) bb.onclick = ()=>{ if(pageBackOverride){ pageBackOverride(); return; }
+    if(play){ exitConquestImmersive(); if(playSubTab === 'autobattle'){ playSubTab = 'practice'; renderPlay(); } else switchTab('home'); return; }
+    const c2 = pageCameFrom; pageCameFrom = null; if(c2 && c2.tab === 'play'){ if(c2.sub) playSubTab = c2.sub; if(c2.map) conquestSelectedMap = c2.map; } if(c2 && c2.forge) codexSubTab = 'forge'; switchTab(c2 && c2.tab !== tab ? c2.tab : 'home'); };
+  try{ res4TrailRefreshBadges(); }catch(e){}
   nav2Sync();
 }
 const NAV3_KEY = 'bramblewood_layout';
@@ -46966,7 +47003,7 @@ function nav3Apply(){ document.querySelectorAll('select[id^="layoutSelect"]').fo
 const NAV2_SUBNAVS = '.page-back-bar .pb-shortcuts, .play-subtabs, .codex-sub-tabs, .pl2-arena-tabs';
 function nav2Sync(){ requestAnimationFrame(()=>{ document.querySelectorAll(NAV2_SUBNAVS).forEach(syncSubtabsFade);
   const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab); nav3Sync(); if(!t) return;
-  const s = v && (v.dataset.sign ? v : v.querySelector('[data-sign]')); t.textContent = s ? s.dataset.sign.replace(/^\S+\s+/, '') : (currentTab === 'play' ? TX(playSubTab === 'arena' ? 'ui.u4-arena' : 'ui.nav3-road') : ''); }); }
+  t.textContent = nav4Title(currentTab); }); }
 document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest(NAV2_SUBNAVS)) nav2Sync(); }); window.addEventListener('resize', nav2Sync, {passive: true});
 try{ const tb = document.querySelector('.topbar'); if(tb && window.ResizeObserver) { let h = 0; new ResizeObserver(()=>{ const v = tb.offsetHeight; if(v && v !== h){ h = v; const w = document.getElementById('appWrap'); if(w) w.style.setProperty('--nav2-bar-h', v + 'px'); } }).observe(tb); } }catch(e){}
 function shopBackHTML(){ return ''; }
@@ -47047,7 +47084,7 @@ function nav1ShopTabsHTML(){ const prem = shopMode === 'premium';
   return `<div class="nav1-shop-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.nav1-shop-tabs'))}">${[['normal', '🛒', TX('ui.shop1-normal')], ['premium', '🍂', TX('ui.shop1-premium')]].map(([k, ico, name])=> { const on = prem === (k === 'premium');
     return `<button type="button" class="btn small ${on ? 'primary' : ''}" role="tab" data-nav1shop="${k}" aria-selected="${on}"><span aria-hidden="true">${ico}</span> ${escapeHtml(name)}</button>`; }).join('')}</div>`; }
 function renderShop(){
-  const root = document.getElementById('view-shop');
+  const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){}
   try{ ensureMarketStreet(); }catch(e){}
   const tabsHTML = '';
   shopTab = 'packs';
@@ -50397,7 +50434,7 @@ const PLACES = {
   deck: {cls:'tent-scene', icon:'⛺', sign:'Camp', ambience:'tent'},
   shop: {cls:'cart-scene', icon:'🧳', get sign(){ return shopsTitle(); }, ambience:'cart'},
   market: {cls:'flea-scene', icon:'🧺', sign:'Flea Market', ambience:'cart'},
-  inventory: {cls:'satchel-scene', icon:'🎒', sign:'Inventory', ambience:'tent'},
+  inventory: {cls:'satchel-scene', icon:'🎒', get sign(){ return TX('ui.nav4-chest'); }, ambience:'tent'},
   nest: {cls:'nest-scene', icon:'🪺', sign:'The Nest', ambience:'nest'},
   codex: {cls:'codex-scene', icon:'📖', sign:'Codex', ambience:''},
 };
@@ -50529,7 +50566,7 @@ function ui14SyncMapNav(tab){
   const b = document.getElementById('ui14MapNavBtn'); if(!b) return;
   let open = true; try{ open = !!loadTutorialDone(); }catch(e){}
   const t = TX('ui.ui14-map-nav'); b.title = t; b.setAttribute('aria-label', t);
-  b.hidden = !open; b.classList.toggle('is-here', tab === 'play' && playSubTab === 'conquest');
+  b.hidden = !open; b.classList.toggle('is-here', nav4Of(tab) === 'map');
 }
 function ui14GoToMap(){
   if(typeof matchState !== 'undefined' && matchState && !matchState.over) return;

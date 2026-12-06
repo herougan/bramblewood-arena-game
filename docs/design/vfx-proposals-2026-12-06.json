@@ -1,0 +1,285 @@
+{
+ "_about": "2026-12-06 (HUB6, owner 11:30: \"help me add more\"): proposed VFX for Maps 0-40, natural biomes only (nothing magical or anthropomorphised). Proposals only, nothing is built. The hub VFX page reads this file. cost: cheap CSS = transform / opacity on a few elements; cheap canvas = one small canvas, a few dozen sprites, paused off screen; avoid = would need filters, blend layers or per-card shaders.",
+ "entries": [
+  {
+   "id": "prop-01",
+   "name": "Clovermead: drifting seed fluff",
+   "type": "atmosphere",
+   "map": 2,
+   "note": "White clover seed fluff drifts across the field on a slow breeze; 6 to 8 sprites.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-02",
+   "name": "Old Bramble: moth flutter in moonlight",
+   "type": "atmosphere",
+   "map": 11,
+   "note": "Three pale moths loop slowly through a moonbeam; opacity and transform only.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-03",
+   "name": "Ice Hollow: breath mist and drip glints",
+   "type": "atmosphere",
+   "map": 23,
+   "note": "A thin cold mist at the floor and a glint travelling down an icicle every few seconds.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-04",
+   "name": "Frostfen: slow falling snow over reeds",
+   "type": "atmosphere",
+   "map": 24,
+   "note": "Large soft flakes fall past frozen reeds; two depth layers.",
+   "cost": "cheap canvas",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-05",
+   "name": "Edelweiss Meadow: pollen shimmer in thin air",
+   "type": "atmosphere",
+   "map": 26,
+   "note": "Sun-lit pollen specks hang and twinkle over the alpine grass.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-06",
+   "name": "Rimefire Springs: rising steam wisps",
+   "type": "atmosphere",
+   "map": 28,
+   "note": "Soft steam columns rise from the springs and thin out into the cold air.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-07",
+   "name": "Waterfall Gorge: spray haze at the rim",
+   "type": "atmosphere",
+   "map": 34,
+   "note": "A faint spray haze rises from the falls and beads on the screen edge.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-08",
+   "name": "Bamboo Forest: swaying culms and falling leaves",
+   "type": "atmosphere",
+   "map": 35,
+   "note": "Tall stalks sway in a slow wave and single leaves spiral down.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-09",
+   "name": "Jungle River: night insects and low mist",
+   "type": "atmosphere",
+   "map": 36,
+   "note": "Dim firefly-like beetle glows blink above a low river mist; no more than 10 dots.",
+   "cost": "cheap canvas",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-10",
+   "name": "Pale Desert: heat shimmer over the salt flat",
+   "type": "atmosphere",
+   "map": 20,
+   "note": "A faint wobble of the horizon line, done as a stretched strip, not a filter.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-11",
+   "name": "Gannet Cliffs: wave foam at the cliff foot",
+   "type": "battlefield",
+   "map": 5,
+   "note": "A foam line slides in and out along the bottom edge of the field.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-12",
+   "name": "Savanna Reaches: long grass bends in the wind",
+   "type": "battlefield",
+   "map": 17,
+   "note": "Grass blades along the field edge lean with the field wind direction.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-13",
+   "name": "Basalt Steps: cooling glow in the columns",
+   "type": "battlefield",
+   "map": 30,
+   "note": "Cracks between the columns pulse from orange to dark over four seconds.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-14",
+   "name": "Pinewood Taiga: snow slips off the branches",
+   "type": "battlefield",
+   "map": 21,
+   "note": "A small clump of snow falls from the top edge now and then, with a soft puff.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-15",
+   "name": "Sunshy: squint in the sun",
+   "type": "skill effect",
+   "map": 18,
+   "note": "By day the card dims a little and a small shade line crosses it; clears at night.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-16",
+   "name": "Mountain Climber: scree puffs",
+   "type": "skill effect",
+   "map": 16,
+   "note": "Small stone chips and a dust puff where the card lands on high ground.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-17",
+   "name": "Skyfall: a falling streak from above",
+   "type": "skill effect",
+   "map": 33,
+   "note": "A thin streak drops from the top of the field onto the target; one element, no trail canvas.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-18",
+   "name": "Heavy Metal: ore glints stack",
+   "type": "skill effect",
+   "map": 35,
+   "note": "Each ore gained adds a tiny glint on the card edge, up to five.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-19",
+   "name": "Feeble: a soft sag",
+   "type": "skill effect",
+   "map": 18,
+   "note": "The hit number shrinks a step and the card dips two pixels; no particles.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-20",
+   "name": "Sea creatures: slow bubble stream",
+   "type": "creature VFX",
+   "map": 14,
+   "note": "A thin stream of bubbles rises from reef and open-sea cards while they stand idle.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-21",
+   "name": "Birds of the cliffs: wing shuffle",
+   "type": "creature VFX",
+   "map": 25,
+   "note": "Perched birds ruffle and settle their wings every eight seconds or so.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-22",
+   "name": "Desert lizards: heat-ripple shuffle",
+   "type": "creature VFX",
+   "map": 19,
+   "note": "A one-pixel foot shuffle and a tail flick on a long timer.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-23",
+   "name": "Swamp reptiles: blink and nostril ripple",
+   "type": "creature VFX",
+   "map": 6,
+   "note": "A slow eye blink and a ripple ring at the waterline.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-24",
+   "name": "Map title: frost forms on the letters",
+   "type": "text VFX",
+   "map": 22,
+   "note": "The title appears with a thin rime growing along the letters, then fades.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-25",
+   "name": "Map title: letters sway like reeds",
+   "type": "text VFX",
+   "map": 4,
+   "note": "Each letter rises and settles in a slow wave on the Lilypad Reach title.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-26",
+   "name": "Damage number: heavy drop on a crit at the cave",
+   "type": "text VFX",
+   "map": 33,
+   "note": "On cave maps a crit number lands with a short echo ring; one extra element.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-27",
+   "name": "Round banner: dawn colour wash",
+   "type": "text VFX",
+   "map": 26,
+   "note": "The round banner takes a warm-to-cool colour wash that follows the time of day.",
+   "cost": "cheap CSS",
+   "status": "proposed",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "prop-28",
+   "name": "Deep Jungle: volumetric light shafts",
+   "type": "atmosphere",
+   "map": 37,
+   "note": "Light shafts through the canopy that react to every card; would need a blend layer per card, so listed only to be turned down.",
+   "cost": "avoid",
+   "status": "proposed",
+   "date": "2026-12-06"
+  }
+ ]
+}

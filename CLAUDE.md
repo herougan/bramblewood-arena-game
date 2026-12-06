@@ -64,6 +64,7 @@ Docs named `*-2026-10-*.md` are dated snapshots (history). When one disagrees wi
   - a cheaper model for UI from a clear spec, translations, docs and data edits;
   - the Explore agent for lookups.
 - The owner's card redesigns are gameplay-first (owner 2026-12-06 11:30: "all my redesigns are gameplay-first, you may rebalance based on your card testing. Skill budget is only a guide, not a real gate."): keep his skills and ideas; tune his cards' numbers from card testing (card power ratings, the road); a card of his may sit outside the budget band when testing supports it (record it in the owner-card list, not as a test skip).
+- Skill prices follow the measures without asking (owner 2026-12-06 11:43: "SKILL repricing can always happen as we go. don't need to ask me. When there's update- just update."): apply the pipeline's measured prices, report what moved.
 - Write the least code that works: walk the ladder in `docs/workflows/code-quality.md` (Ponytail rules, owner 2026-11-11) before writing code.
 - Code comments: a date and the reason, in the existing style. Each package adds a short entry at the top of `docs/CHANGELOG.md`.
 - Owner-facing reports: short, player-visible changes first, then decisions the owner needs to make.

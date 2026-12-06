@@ -5261,5 +5261,12 @@
  "Series {n}": "Serye {n}",
  "All series": "Lahat ng serye",
  "Series 0: every card of Maps 0-40. Factions: the faction cards.": "Serye 0: lahat ng card ng Mapa 0-40. Mga Paksiyon: ang mga card ng paksiyon.",
- "The set this card belongs to": "Ang set ng card na ito"
+ "The set this card belongs to": "Ang set ng card na ito",
+ "Main Menu": "Pangunahing Menu",
+ "Map": "Mapa",
+ "Camp Grounds": "Kampo",
+ "Shoppes": "Mga Tindahan",
+ "Chest": "Baul",
+ "Test Lab": "Test Lab",
+ "Flea Market": "Flea Market"
 }
