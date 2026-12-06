@@ -1,0 +1,3944 @@
+{
+ "_about": "FOLD9 (2026-12-06): the live card_overrides whole-card rows saved 11-19 16:24 .. 12-04 (34, mudpuppy of 11-19 included) folded into canonical/cards.json (tools/fold_server_overrides_2026_12_06.js). Field rule: the owner's value unless the file changed that field after his save; effects three-way merged; source / unattainable not folded.",
+ "generated": "2026-12-06",
+ "renames": [],
+ "cards": 34,
+ "alreadyFolded": [],
+ "rows": [
+  {
+   "id": "mudpuppy",
+   "name": "Mudpuppy",
+   "upd": "2026-11-19T16:24:47.939Z",
+   "server": [
+    2,
+    9
+   ],
+   "fileNow": [
+    2,
+    10
+   ],
+   "now": [
+    2,
+    10
+   ],
+   "changes": [
+    {
+     "field": "artReview",
+     "from": null,
+     "to": {
+      "at": "2026-11-19T16:24:12.537Z",
+      "reason": "Cute but generic. Background is very generic. Improve it loads, but i want it cute",
+      "status": "rejected",
+      "art": "39:ezf2el"
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 9,
+     "file": 10,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2,
+       "skills": {
+        "tide": 2
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "3": {
+       "health": 1
+      },
+      "7": {
+       "attack": 1,
+       "skills": {
+        "tide": 2
+       }
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "tide": true
+     },
+     "file": {
+      "tide": true,
+      "cure": 1,
+      "guardian": true
+     },
+     "result": {
+      "tide": true,
+      "cure": 1,
+      "guardian": true
+     },
+     "ownerChange": []
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "tide": true,
+    "cure": 1,
+    "guardian": true
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "robin-redbreast",
+   "name": "Robin Redbreast",
+   "upd": "2026-11-21T18:24:49.125Z",
+   "server": [
+    1,
+    3
+   ],
+   "fileNow": [
+    1,
+    2
+   ],
+   "now": [
+    1,
+    2
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "flying": true,
+      "diurnal": 2,
+      "inspiring": 1
+     },
+     "to": {
+      "flying": true,
+      "diurnal": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 3,
+     "file": 2,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T08:04:16+08:00",
+     "fileCommit": "37e815cb5"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "flying": true,
+    "diurnal": 2
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "field-mouse",
+   "name": "Field Mouse",
+   "upd": "2026-11-21T18:30:58.075Z",
+   "server": [
+    2,
+    5
+   ],
+   "fileNow": [
+    2,
+    5
+   ],
+   "now": [
+    2,
+    5
+   ],
+   "changes": [
+    {
+     "field": "levelSkills",
+     "from": null,
+     "to": {
+      "3": {
+       "pickpocket": true
+      }
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "plunder": {
+         "v": 2,
+         "res": "lumber"
+        }
+       }
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c"
+    }
+   ],
+   "kept": [
+    {
+     "field": "unattainable",
+     "server": true,
+     "file": null,
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {},
+     "file": {
+      "plunder": {
+       "v": 1,
+       "res": "lumber"
+      }
+     },
+     "result": {
+      "plunder": {
+       "v": 1,
+       "res": "lumber"
+      }
+     },
+     "ownerChange": [
+      {
+       "key": "pickpocket",
+       "base": 1,
+       "owner": null
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "plunder": {
+     "v": 1,
+     "res": "lumber"
+    }
+   },
+   "levelSkills": {
+    "3": {
+     "pickpocket": true
+    }
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "beachcomber-sanderling",
+   "name": "Sanderling",
+   "upd": "2026-11-21T18:32:49.940Z",
+   "server": [
+    1,
+    5
+   ],
+   "fileNow": [
+    1,
+    5
+   ],
+   "now": [
+    1,
+    5
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "speed": {
+       "kind": "swift"
+      },
+      "foraging": 1
+     },
+     "to": {
+      "foraging": 1,
+      "delivery": 1
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Beachcomber Sanderling",
+     "file": "Sanderling",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "7": {
+       "skills": {
+        "foraging": 2
+       }
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "delivery": 1
+     },
+     "file": {
+      "speed": {
+       "kind": "swift"
+      },
+      "foraging": 1
+     },
+     "result": {
+      "foraging": 1,
+      "delivery": 1
+     },
+     "ownerChange": [
+      {
+       "key": "speed",
+       "base": {
+        "kind": "swift"
+       },
+       "owner": null
+      },
+      {
+       "key": "delivery",
+       "base": null,
+       "owner": 1
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "foraging": 1,
+    "delivery": 1
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "limpet-clinger",
+   "name": "Limpet",
+   "upd": "2026-11-21T18:34:42.527Z",
+   "server": [
+    0,
+    8
+   ],
+   "fileNow": [
+    0,
+    10
+   ],
+   "now": [
+    0,
+    8
+   ],
+   "changes": [
+    {
+     "field": "health",
+     "from": 10,
+     "to": 8
+    },
+    {
+     "field": "effects",
+     "from": {
+      "tide": true,
+      "armor": 1
+     },
+     "to": {
+      "tide": true,
+      "armor": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Limpet Clinger",
+     "file": "Limpet",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "tide": true,
+    "armor": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "dormouse",
+   "name": "Dormouse",
+   "upd": "2026-11-23T14:59:45.132Z",
+   "server": [
+    2,
+    5
+   ],
+   "fileNow": [
+    2,
+    5
+   ],
+   "now": [
+    2,
+    5
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "nocturnal": 1
+     },
+     "to": {
+      "nocturnal": 1,
+      "nocturnalHp": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 1
+      },
+      "8": {
+       "skills": {
+        "foraging": 2
+       }
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 1
+      },
+      "8": {
+       "skills": {
+        "nocturnal": 2
+       }
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T08:56:07+08:00",
+     "fileCommit": "e27313d9f"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-03T08:56:07+08:00",
+     "fileCommit": "e27313d9f",
+     "server": {
+      "foraging": 1,
+      "nocturnal": 1,
+      "nocturnalHp": 2
+     },
+     "file": {
+      "nocturnal": 1
+     },
+     "result": {
+      "nocturnal": 1,
+      "nocturnalHp": 2
+     },
+     "ownerChange": [
+      {
+       "key": "nocturnal",
+       "base": null,
+       "owner": 1
+      },
+      {
+       "key": "nocturnalHp",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "nocturnal": 1,
+    "nocturnalHp": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "red-backed-salamander",
+   "name": "Red-backed Salamander",
+   "upd": "2026-11-23T15:01:45.500Z",
+   "server": [
+    3,
+    4
+   ],
+   "fileNow": [
+    2,
+    6
+   ],
+   "now": [
+    2,
+    6
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "regen": 1
+     },
+     "to": {
+      "nursing": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "attack",
+     "server": 3,
+     "file": 2,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 4,
+     "file": 6,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1,
+       "skills": {
+        "regen": 3
+       }
+      },
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "health": 2,
+       "skills": {
+        "regen": 4
+       }
+      }
+     },
+     "file": {
+      "5": {
+       "skills": {
+        "regen": 2
+       }
+      },
+      "7": {
+       "skills": {
+        "regen": 3,
+        "nursing": 2
+       }
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "regen": 4
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [
+    {
+     "field": "unattainable",
+     "server": true,
+     "file": null,
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-02T02:45:18+08:00",
+     "fileCommit": "b7891a236",
+     "server": {
+      "nursing": 2
+     },
+     "file": {
+      "regen": 1
+     },
+     "result": {
+      "nursing": 2
+     },
+     "ownerChange": [
+      {
+       "key": "regen",
+       "base": 2,
+       "owner": null
+      },
+      {
+       "key": "nursing",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "nursing": 2
+   },
+   "levelSkills": {
+    "2": {
+     "nursing": 1
+    }
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "pincushion-urchin",
+   "name": "Pincushion Urchin",
+   "upd": "2026-11-23T15:03:34.264Z",
+   "server": [
+    0,
+    6
+   ],
+   "fileNow": [
+    0,
+    7
+   ],
+   "now": [
+    0,
+    7
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "tide": true,
+      "poisonBarbs": 2
+     },
+     "to": {
+      "tide": true,
+      "thorns": 1
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 6,
+     "file": 7,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1,
+       "skills": {
+        "poisonBarbs": 3
+       }
+      },
+      "7": {
+       "health": 2,
+       "skills": {
+        "poisonBarbs": 4
+       }
+      },
+      "10": {
+       "health": 2,
+       "skills": {
+        "poisonBarbs": 5
+       }
+      }
+     },
+     "file": {
+      "4": {
+       "skills": {
+        "poisonBarbs": 3
+       }
+      },
+      "7": {
+       "skills": {
+        "poisonBarbs": 4
+       }
+      },
+      "10": {
+       "skills": {
+        "poisonBarbs": 5
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "tide": true,
+    "thorns": 1
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "shoal-shark",
+   "name": "Shoal Shark",
+   "upd": "2026-11-23T15:05:42.141Z",
+   "server": [
+    3,
+    10
+   ],
+   "fileNow": [
+    3,
+    11
+   ],
+   "now": [
+    3,
+    11
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "tide": 3,
+      "speed": {
+       "kind": "swift"
+      },
+      "overwhelm": true
+     },
+     "to": {
+      "tide": 3,
+      "overwhelm": true
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 10,
+     "file": 11,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1,
+       "skills": {
+        "tide": 6
+       }
+      },
+      "7": {
+       "health": 2,
+       "skills": {
+        "tide": 10
+       }
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "tide": 14
+       }
+      }
+     },
+     "file": {
+      "3": {
+       "health": 1
+      },
+      "10": {
+       "attack": 1,
+       "health": 2,
+       "skills": {
+        "tide": 4
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "id": "m2",
+      "kind": "map",
+      "node": "4-5"
+     },
+     "file": {
+      "kind": "pack",
+      "tier": 3,
+      "map": "mj"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "tide": 3
+     },
+     "file": {
+      "tide": 3,
+      "speed": {
+       "kind": "swift"
+      },
+      "overwhelm": true
+     },
+     "result": {
+      "tide": 3,
+      "overwhelm": true
+     },
+     "ownerChange": [
+      {
+       "key": "speed",
+       "base": {
+        "kind": "swift"
+       },
+       "owner": null
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "tide": 3,
+    "overwhelm": true
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "water-shrew",
+   "name": "Water Shrew",
+   "upd": "2026-11-23T15:12:09.226Z",
+   "server": [
+    1,
+    6
+   ],
+   "fileNow": [
+    1,
+    5
+   ],
+   "now": [
+    1,
+    5
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "poison": 1
+     },
+     "to": {
+      "poison": 1,
+      "nocturnal": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 6,
+     "file": 5,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "8": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelSkills",
+     "server": {
+      "2": {
+       "pounce": 1
+      },
+      "3": {
+       "poison": 1
+      }
+     },
+     "file": {
+      "5": {
+       "pounce": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "map": "m2",
+      "kind": "pack",
+      "tier": 1
+     },
+     "file": {
+      "kind": "pack",
+      "tier": 2,
+      "map": "m2"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "nocturnal": 2
+     },
+     "file": {
+      "poison": 1
+     },
+     "result": {
+      "poison": 1,
+      "nocturnal": 2
+     },
+     "ownerChange": [
+      {
+       "key": "evasive",
+       "base": true,
+       "owner": null
+      },
+      {
+       "key": "nocturnal",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "poison": 1,
+    "nocturnal": 2
+   },
+   "levelSkills": {
+    "5": {
+     "pounce": 1
+    }
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "mosquito-cloud",
+   "name": "Mosquito",
+   "upd": "2026-11-23T15:14:37.582Z",
+   "server": [
+    1,
+    4
+   ],
+   "fileNow": [
+    1,
+    5
+   ],
+   "now": [
+    1,
+    5
+   ],
+   "changes": [
+    {
+     "field": "levelSkills",
+     "from": null,
+     "to": {
+      "3": {
+       "sap": 1
+      }
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Mosquito Cloud",
+     "file": "Mosquito",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "health",
+     "server": 4,
+     "file": 5,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "skills": {
+        "bleed": 2
+       }
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "7": {
+       "skills": {
+        "bleed": 2
+       }
+      },
+      "8": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "map": "ms",
+      "kind": "pack",
+      "tier": 2
+     },
+     "file": {
+      "kind": "pack",
+      "tier": 3,
+      "map": "ms"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "flying": true,
+    "bleed": 1
+   },
+   "levelSkills": {
+    "3": {
+     "sap": 1
+    }
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "lamprey",
+   "name": "Lamprey",
+   "upd": "2026-11-23T15:24:08.440Z",
+   "server": [
+    2,
+    5
+   ],
+   "fileNow": [
+    3,
+    8
+   ],
+   "now": [
+    3,
+    8
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "parasite": true,
+      "sap": true
+     },
+     "to": {
+      "sap": true
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "attack",
+     "server": 2,
+     "file": 3,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "health",
+     "server": 5,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "attack": 1
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "3": {
+       "health": 1
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "sap": true
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "crocodile-ambusher",
+   "name": "Nile Crocodile",
+   "upd": "2026-11-23T15:28:00.519Z",
+   "server": [
+    3,
+    15
+   ],
+   "fileNow": [
+    4,
+    12
+   ],
+   "now": [
+    4,
+    12
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "strangle": 2,
+      "bleed": 1
+     },
+     "to": {
+      "bleed": 1,
+      "ambush": 4
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Crocodile Ambusher",
+     "file": "Nile Crocodile",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "attack",
+     "server": 3,
+     "file": 4,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 15,
+     "file": 12,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 1
+      },
+      "5": {
+       "skills": {
+        "strangle": 4
+       }
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "strangle": 6
+       }
+      },
+      "9": {
+       "health": 1
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "strangle": 10
+       }
+      }
+     },
+     "file": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 1
+      },
+      "5": {
+       "skills": {
+        "strangle": 3
+       }
+      },
+      "7": {
+       "skills": {
+        "bleed": 2,
+        "strangle": 4
+       }
+      },
+      "10": {
+       "attack": 1,
+       "health": 1,
+       "skills": {
+        "strangle": 5
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "bleed": 1,
+    "ambush": 4
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "plague-gnat-cloud",
+   "name": "Gnat",
+   "upd": "2026-11-23T15:30:13.240Z",
+   "server": [
+    2,
+    2
+   ],
+   "fileNow": [
+    1,
+    4
+   ],
+   "now": [
+    1,
+    4
+   ],
+   "changes": [
+    {
+     "field": "artReview",
+     "from": null,
+     "to": {
+      "at": "2026-11-23T15:29:56.121Z",
+      "reason": "AI art - why does the ball of gnats have eyes?",
+      "status": "rejected",
+      "art": "47:wujn6l"
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Plague Gnat Cloud",
+     "file": "Gnat",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "attack",
+     "server": 2,
+     "file": 1,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 2,
+     "file": 4,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {},
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c"
+    }
+   ],
+   "kept": [
+    {
+     "field": "unattainable",
+     "server": true,
+     "file": null,
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "proliferate": 1
+     },
+     "file": {
+      "poisonPowder": 2
+     },
+     "result": {
+      "poisonPowder": 2
+     },
+     "ownerChange": []
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "poisonPowder": 2
+   },
+   "levelSkills": {
+    "5": {
+     "proliferate": 1
+    }
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "booming-bittern",
+   "name": "Eurasian Bittern",
+   "upd": "2026-11-23T15:31:31.193Z",
+   "server": [
+    2,
+    10
+   ],
+   "fileNow": [
+    3,
+    9
+   ],
+   "now": [
+    3,
+    9
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "intimidate": 2
+     },
+     "to": {
+      "scare": 1,
+      "nocturnal": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Booming Bittern",
+     "file": "Eurasian Bittern",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "attack",
+     "server": 2,
+     "file": 3,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 10,
+     "file": 9,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "scare": 2
+       }
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "file": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "intimidate": 3
+       }
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-25T00:18:35+08:00",
+     "fileCommit": "61acc5ec2"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-11-25T08:51:47+08:00",
+     "fileCommit": "d9870e9da",
+     "server": {
+      "scare": 1,
+      "enfeeble": 1,
+      "nocturnal": 2
+     },
+     "file": {
+      "intimidate": 2
+     },
+     "result": {
+      "scare": 1,
+      "nocturnal": 2
+     },
+     "ownerChange": [
+      {
+       "key": "intimidate",
+       "base": 2,
+       "owner": null
+      },
+      {
+       "key": "scare",
+       "base": null,
+       "owner": 1
+      },
+      {
+       "key": "nocturnal",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "scare": 1,
+    "nocturnal": 2
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "grass-viper",
+   "name": "European Adder",
+   "upd": "2026-11-23T15:33:38.807Z",
+   "server": [
+    2,
+    6
+   ],
+   "fileNow": [
+    2,
+    6
+   ],
+   "now": [
+    2,
+    6
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "pounce": 1
+     },
+     "to": {
+      "pounce": 1,
+      "strangle": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Grass Viper",
+     "file": "European Adder",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2,
+       "skills": {
+        "ambush": 3
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "pounce": 2
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "ambush": 2,
+      "strangle": 2
+     },
+     "file": {
+      "pounce": 1
+     },
+     "result": {
+      "pounce": 1,
+      "strangle": 2
+     },
+     "ownerChange": [
+      {
+       "key": "strangle",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "pounce": 1,
+    "strangle": 2
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "adder-ambusher",
+   "name": "Adder Ambusher",
+   "upd": "2026-11-23T15:35:07.825Z",
+   "server": [
+    1,
+    10
+   ],
+   "fileNow": [
+    3,
+    11
+   ],
+   "now": [
+    3,
+    11
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "ambush": 1,
+      "poison": 1
+     },
+     "to": {
+      "ambush": 1,
+      "poison": 3
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "attack",
+     "server": 1,
+     "file": 3,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 10,
+     "file": 11,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "skills": {
+        "poison": 2,
+        "ambush": 2
+       }
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "ambush": 3,
+      "poison": 3
+     },
+     "file": {
+      "ambush": 1,
+      "poison": 1
+     },
+     "result": {
+      "ambush": 1,
+      "poison": 3
+     },
+     "ownerChange": [
+      {
+       "key": "poison",
+       "base": null,
+       "owner": 3
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "ambush": 1,
+    "poison": 3
+   },
+   "rarity": "rare"
+  },
+  {
+   "id": "giant-water-bug",
+   "name": "Giant Water Bug",
+   "upd": "2026-11-23T15:35:56.493Z",
+   "server": [
+    2,
+    5
+   ],
+   "fileNow": [
+    2,
+    6
+   ],
+   "now": [
+    2,
+    6
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "tide": true,
+      "poison": 1,
+      "pounce": 1
+     },
+     "to": {
+      "tide": true,
+      "poison": 1,
+      "pounce": 1,
+      "bleed": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 5,
+     "file": 6,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1,
+       "skills": {
+        "poison": 3
+       }
+      },
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "poison": 4
+       }
+      }
+     },
+     "file": {
+      "4": {
+       "health": 1,
+       "skills": {
+        "poison": 2
+       }
+      },
+      "7": {
+       "skills": {
+        "pounce": 2
+       }
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "poison": 3
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "tide": true,
+      "bleed": 2,
+      "poison": 2
+     },
+     "file": {
+      "tide": true,
+      "poison": 1,
+      "pounce": 1
+     },
+     "result": {
+      "tide": true,
+      "poison": 1,
+      "pounce": 1,
+      "bleed": 2
+     },
+     "ownerChange": [
+      {
+       "key": "bleed",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "tide": true,
+    "poison": 1,
+    "pounce": 1,
+    "bleed": 2
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "nutria-reedcutter",
+   "name": "Nutria",
+   "upd": "2026-11-23T15:36:06.667Z",
+   "server": [
+    3,
+    7
+   ],
+   "fileNow": [
+    3,
+    8
+   ],
+   "now": [
+    3,
+    8
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "delivery": 1,
+      "plunder": {
+       "v": 1,
+       "res": "lumber"
+      }
+     },
+     "to": {
+      "delivery": 1
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Nutria Reedcutter",
+     "file": "Nutria",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "health",
+     "server": 7,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "file": {
+      "3": {
+       "health": 1
+      },
+      "7": {
+       "attack": 1,
+       "health": 1
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-05T02:52:20+08:00",
+     "fileCommit": "dc444eda2",
+     "server": {
+      "forestry": 1
+     },
+     "file": {
+      "delivery": 1,
+      "plunder": {
+       "v": 1,
+       "res": "lumber"
+      }
+     },
+     "result": {
+      "delivery": 1
+     },
+     "ownerChange": [
+      {
+       "key": "plunder",
+       "base": {
+        "v": 1,
+        "res": "lumber"
+       },
+       "owner": null
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "delivery": 1
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "muskrat-lodgekeeper",
+   "name": "Muskrat Lodgekeeper",
+   "upd": "2026-11-24T15:01:29.236Z",
+   "server": [
+    3,
+    8
+   ],
+   "fileNow": [
+    4,
+    15
+   ],
+   "now": [
+    4,
+    15
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "tide": true,
+      "delivery": 2,
+      "guardian": true
+     },
+     "to": {
+      "tide": true,
+      "guardian": true
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "attack",
+     "server": 3,
+     "file": 4,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "health",
+     "server": 8,
+     "file": 15,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T00:00:39+08:00",
+     "fileCommit": "23d12e808"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "attack": 1,
+       "skills": {
+        "tide": 2
+       }
+      },
+      "7": {
+       "attack": 1,
+       "health": 1
+      },
+      "8": {
+       "health": 1,
+       "skills": {
+        "tide": 3
+       }
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "tide": 4
+       }
+      }
+     },
+     "file": {
+      "3": {
+       "attack": 1
+      },
+      "7": {
+       "attack": 1,
+       "health": 1
+      },
+      "10": {
+       "health": 3,
+       "skills": {
+        "delivery": 3
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T00:00:39+08:00",
+     "fileCommit": "23d12e808"
+    },
+    {
+     "field": "levelSkills",
+     "server": {
+      "2": {
+       "delivery": 2
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "id": "m2",
+      "kind": "map",
+      "node": "4-4"
+     },
+     "file": {
+      "kind": "map",
+      "id": "mwg",
+      "node": "34-6"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238",
+     "server": {
+      "tide": true,
+      "guardian": true
+     },
+     "file": {
+      "tide": true,
+      "delivery": 2,
+      "guardian": true
+     },
+     "result": {
+      "tide": true,
+      "guardian": true
+     },
+     "ownerChange": [
+      {
+       "key": "delivery",
+       "base": 1,
+       "owner": null
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "tide": true,
+    "guardian": true
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "grass-snake",
+   "name": "Grass Snake",
+   "upd": "2026-11-24T15:04:21.585Z",
+   "server": [
+    3,
+    11
+   ],
+   "fileNow": [
+    3,
+    8
+   ],
+   "now": [
+    3,
+    8
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "pounce": 1,
+      "thanatosis": true
+     },
+     "to": {
+      "thanatosis": true,
+      "slow": true,
+      "tide": true
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 11,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "file": {
+      "3": {
+       "health": 2
+      },
+      "4": {
+       "skills": {
+        "pounce": 2
+       }
+      },
+      "7": {
+       "skills": {
+        "pounce": 3
+       }
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "pounce": 4
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "map": "mw",
+      "kind": "pack",
+      "tier": 1
+     },
+     "file": {
+      "kind": "map",
+      "id": "mp",
+      "node": "2-A-1"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "slow": true,
+      "tide": true
+     },
+     "file": {
+      "pounce": 1,
+      "thanatosis": true
+     },
+     "result": {
+      "thanatosis": true,
+      "slow": true,
+      "tide": true
+     },
+     "ownerChange": [
+      {
+       "key": "pounce",
+       "base": 3,
+       "owner": null
+      },
+      {
+       "key": "slow",
+       "base": null,
+       "owner": true
+      },
+      {
+       "key": "tide",
+       "base": null,
+       "owner": true
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "thanatosis": true,
+    "slow": true,
+    "tide": true
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "newt-doctor",
+   "name": "Eastern Newt",
+   "upd": "2026-11-24T15:05:22.102Z",
+   "server": [
+    2,
+    7
+   ],
+   "fileNow": [
+    2,
+    8
+   ],
+   "now": [
+    2,
+    8
+   ],
+   "changes": [],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Newt Doctor",
+     "file": "Eastern Newt",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "health",
+     "server": 7,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "skills": {
+        "nursing": 2
+       }
+      }
+     },
+     "file": {
+      "3": {
+       "attack": 1
+      },
+      "7": {
+       "skills": {
+        "nursing": 3,
+        "herbalist": 3
+       }
+      },
+      "10": {
+       "skills": {
+        "nursing": 4
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "nursing": 2
+   },
+   "levelSkills": {
+    "5": {
+     "herbalist": 2
+    }
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "cypress-root-lurker",
+   "name": "Black Caiman",
+   "upd": "2026-11-24T15:19:04.246Z",
+   "server": [
+    2,
+    10
+   ],
+   "fileNow": [
+    3,
+    11
+   ],
+   "now": [
+    3,
+    11
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "strangle": 1,
+      "guardian": true
+     },
+     "to": {
+      "guardian": true,
+      "strangle": 4
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "icon",
+     "server": "🌳",
+     "file": "🐊",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-25T08:51:23+08:00",
+     "fileCommit": "cfce8ad8a"
+    },
+    {
+     "field": "name",
+     "server": "Cypress Root Lurker",
+     "file": "Black Caiman",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-25T08:51:23+08:00",
+     "fileCommit": "cfce8ad8a"
+    },
+    {
+     "field": "animal",
+     "server": "alligator",
+     "file": "caiman",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-25T08:51:23+08:00",
+     "fileCommit": "cfce8ad8a"
+    },
+    {
+     "field": "attack",
+     "server": 2,
+     "file": 3,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 10,
+     "file": 11,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "species",
+     "server": [
+      "Plant"
+     ],
+     "file": [
+      "Reptile"
+     ],
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-25T08:51:23+08:00",
+     "fileCommit": "cfce8ad8a"
+    },
+    {
+     "field": "subtype",
+     "server": "plant",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-26T00:19:40+08:00",
+     "fileCommit": "b8e771a6f"
+    },
+    {
+     "field": "archetypes",
+     "server": [
+      "Swamp",
+      "Tree"
+     ],
+     "file": [
+      "Swamp",
+      "Reptile"
+     ],
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-25T08:51:23+08:00",
+     "fileCommit": "cfce8ad8a"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "5": {
+       "skills": {
+        "strangle": 2
+       }
+      },
+      "7": {
+       "health": 1
+      },
+      "8": {
+       "health": 1
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "strangle": 3
+       }
+      }
+     },
+     "file": {
+      "4": {
+       "health": 2
+      },
+      "5": {
+       "skills": {
+        "strangle": 2
+       }
+      },
+      "7": {
+       "health": 1
+      },
+      "8": {
+       "health": 1
+      },
+      "10": {
+       "skills": {
+        "strangle": 3
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [
+    {
+     "field": "flavor",
+     "server": "md5 5ccc03c05bba0376c79b5d15ffef5229",
+     "file": "differs (not fetched)"
+    }
+   ],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "guardian": true,
+    "strangle": 4
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "wolf-spider-mother",
+   "name": "Wolf Spider",
+   "upd": "2026-11-24T15:23:50.043Z",
+   "server": [
+    1,
+    6
+   ],
+   "fileNow": [
+    3,
+    10
+   ],
+   "now": [
+    3,
+    10
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "swarm": [
+       "Arachnid"
+      ],
+      "broodkeeper": 1
+     },
+     "to": {
+      "brood": 2,
+      "swarm": [
+       "Arachnid"
+      ]
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Wolf Spider Mother",
+     "file": "Wolf Spider",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "attack",
+     "server": 1,
+     "file": 3,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "health",
+     "server": 6,
+     "file": 10,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 2,
+       "skills": {
+        "broodkeeper": 2
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "attack": 1,
+       "skills": {
+        "broodkeeper": 2
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "brood": 2,
+    "swarm": [
+     "Arachnid"
+    ]
+   },
+   "rarity": "rare"
+  },
+  {
+   "id": "leopard-slug",
+   "name": "Leopard Slug",
+   "upd": "2026-11-24T15:25:14.501Z",
+   "server": [
+    1,
+    11
+   ],
+   "fileNow": [
+    2,
+    8
+   ],
+   "now": [
+    2,
+    8
+   ],
+   "changes": [],
+   "conflicts": [
+    {
+     "field": "attack",
+     "server": 1,
+     "file": 2,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 11,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 1
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "5": {
+       "skills": {
+        "nocturnal": 2
+       }
+      },
+      "10": {
+       "attack": 1,
+       "skills": {
+        "nocturnal": 3
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelSkills",
+     "server": {
+      "3": {
+       "carrion": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "corrode": 1,
+      "nocturnal": 1
+     },
+     "file": {
+      "nocturnal": 1,
+      "carrion": 2
+     },
+     "result": {
+      "nocturnal": 1,
+      "carrion": 2
+     },
+     "ownerChange": []
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "nocturnal": 1,
+    "carrion": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "rot-swollen-carcass",
+   "name": "Blowfly Maggots",
+   "upd": "2026-11-24T15:26:51.869Z",
+   "server": [
+    2,
+    10
+   ],
+   "fileNow": [
+    5,
+    15
+   ],
+   "now": [
+    5,
+    15
+   ],
+   "changes": [
+    {
+     "field": "dmgType",
+     "from": null,
+     "to": "poison"
+    },
+    {
+     "field": "effects",
+     "from": {
+      "parasite": true,
+      "triggers": [
+       {
+        "on": "onDeath",
+        "do": "poison",
+        "amount": 3,
+        "who": "killer"
+       }
+      ]
+     },
+     "to": {
+      "triggers": [
+       {
+        "on": "onDeath",
+        "do": "poison",
+        "amount": 3,
+        "who": "killer"
+       }
+      ],
+      "spawner": "maggot-swarmling"
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "icon",
+     "server": "💀",
+     "file": "🪱",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "name",
+     "server": "Rot-Swollen Carcass",
+     "file": "Blowfly Maggots",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "attack",
+     "server": 2,
+     "file": 5,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "health",
+     "server": 10,
+     "file": 15,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "species",
+     "server": [
+      "Annelid"
+     ],
+     "file": [
+      "Insect"
+     ],
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "archetypes",
+     "server": [
+      "Worm",
+      "Swamp"
+     ],
+     "file": [
+      "Insect",
+      "Swamp"
+     ],
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 2
+      },
+      "8": {
+       "attack": 1
+      }
+     },
+     "file": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "attack": 1,
+       "health": 1
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    },
+    {
+     "field": "levelSkills",
+     "server": {
+      "3": {
+       "onDeathSpawn": {
+        "count": 3,
+        "defId": "maggot-swarmling"
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-11-28T06:33:50+08:00",
+     "fileCommit": "7ac42ef59"
+    }
+   ],
+   "kept": [
+    {
+     "field": "flavor",
+     "server": "md5 b98ecacaad3b6a46cd00275bf009137f",
+     "file": "differs (not fetched)"
+    },
+    {
+     "field": "source",
+     "server": {
+      "map": "m8",
+      "kind": "pack",
+      "tier": 1
+     },
+     "file": {
+      "kind": "pack",
+      "tier": 2,
+      "map": "m8"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "spawner": "maggot-swarmling"
+     },
+     "file": {
+      "parasite": true,
+      "triggers": [
+       {
+        "on": "onDeath",
+        "do": "poison",
+        "amount": 3,
+        "who": "killer"
+       }
+      ]
+     },
+     "result": {
+      "triggers": [
+       {
+        "on": "onDeath",
+        "do": "poison",
+        "amount": 3,
+        "who": "killer"
+       }
+      ],
+      "spawner": "maggot-swarmling"
+     },
+     "ownerChange": [
+      {
+       "key": "swarm",
+       "base": [
+        "Insect"
+       ],
+       "owner": null
+      },
+      {
+       "key": "parasite",
+       "base": true,
+       "owner": null
+      },
+      {
+       "key": "spawner",
+       "base": null,
+       "owner": "maggot-swarmling"
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "triggers": [
+     {
+      "on": "onDeath",
+      "do": "poison",
+      "amount": 3,
+      "who": "killer"
+     }
+    ],
+    "spawner": "maggot-swarmling"
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "fungus-gnat-cloud",
+   "name": "Fungus Gnat",
+   "upd": "2026-11-24T15:26:57.334Z",
+   "server": [
+    1,
+    4
+   ],
+   "fileNow": [
+    1,
+    4
+   ],
+   "now": [
+    1,
+    4
+   ],
+   "changes": [
+    {
+     "field": "dmgType",
+     "from": "physical",
+     "to": "poison"
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Fungus Gnat Cloud",
+     "file": "Fungus Gnat",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "skills": {
+        "poisonPowder": 2
+       }
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "8": {
+       "skills": {
+        "poisonPowder": 2
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-02T02:45:18+08:00",
+     "fileCommit": "b7891a236",
+     "server": {
+      "flying": true,
+      "poisonPowder": 1
+     },
+     "file": {
+      "flying": true,
+      "poisonPowder": 1,
+      "web": 1
+     },
+     "result": {
+      "flying": true,
+      "poisonPowder": 1,
+      "web": 1
+     },
+     "ownerChange": []
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "flying": true,
+    "poisonPowder": 1,
+    "web": 1
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "puffball-bombardier",
+   "name": "Puffball",
+   "upd": "2026-11-24T15:27:01.784Z",
+   "server": [
+    1,
+    5
+   ],
+   "fileNow": [
+    1,
+    4
+   ],
+   "now": [
+    1,
+    4
+   ],
+   "changes": [
+    {
+     "field": "dmgType",
+     "from": "physical",
+     "to": "poison"
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 5,
+     "file": 4,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "7": {
+       "attack": 1,
+       "health": 1
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-11-25T00:18:35+08:00",
+     "fileCommit": "61acc5ec2",
+     "server": {
+      "bloomCopy": {
+       "mode": "and",
+       "when": [
+        "wet",
+        "kill"
+       ]
+      },
+      "poisonPowder": 2
+     },
+     "file": {
+      "poisonPowder": 2,
+      "bloomCopy": {
+       "when": [
+        "wet",
+        "poisonkill"
+       ],
+       "mode": "and"
+      }
+     },
+     "result": {
+      "poisonPowder": 2,
+      "bloomCopy": {
+       "when": [
+        "wet",
+        "poisonkill"
+       ],
+       "mode": "and"
+      }
+     },
+     "ownerChange": []
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "poisonPowder": 2,
+    "bloomCopy": {
+     "when": [
+      "wet",
+      "poisonkill"
+     ],
+     "mode": "and"
+    }
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "corpse-flower-beetle",
+   "name": "Burying Beetle",
+   "upd": "2026-11-24T15:27:17.451Z",
+   "server": [
+    2,
+    16
+   ],
+   "fileNow": [
+    4,
+    11
+   ],
+   "now": [
+    2,
+    11
+   ],
+   "changes": [
+    {
+     "field": "attack",
+     "from": 4,
+     "to": 2
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Corpse-flower Beetle",
+     "file": "Burying Beetle",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "health",
+     "server": 16,
+     "file": 11,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "attack": 1
+      },
+      "10": {
+       "health": 3
+      }
+     },
+     "file": {
+      "3": {
+       "health": 2
+      },
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2,
+       "skills": {
+        "carrion": 2
+       }
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "carrion": 2
+     },
+     "file": {
+      "carrion": 1,
+      "triggers": [
+       {
+        "on": "onDeath",
+        "do": "poison",
+        "amount": 1,
+        "who": "killer"
+       }
+      ]
+     },
+     "result": {
+      "carrion": 1,
+      "triggers": [
+       {
+        "on": "onDeath",
+        "do": "poison",
+        "amount": 1,
+        "who": "killer"
+       }
+      ]
+     },
+     "ownerChange": []
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "carrion": 1,
+    "triggers": [
+     {
+      "on": "onDeath",
+      "do": "poison",
+      "amount": 1,
+      "who": "killer"
+     }
+    ]
+   },
+   "rarity": "rare"
+  },
+  {
+   "id": "camouflage-frog",
+   "name": "Camouflage Frog",
+   "upd": "2026-11-24T15:27:54.085Z",
+   "server": [
+    3,
+    5
+   ],
+   "fileNow": [
+    3,
+    8
+   ],
+   "now": [
+    3,
+    8
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "tide": true,
+      "evasive": true,
+      "triggers": [
+       {
+        "on": "onKill",
+        "do": "buff",
+        "amount2": 1,
+        "who": "self"
+       }
+      ]
+     },
+     "to": {
+      "tide": true,
+      "triggers": [
+       {
+        "on": "onKill",
+        "do": "buff",
+        "amount2": 1,
+        "who": "self"
+       }
+      ],
+      "poison": 2
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "health",
+     "server": 5,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "tide": 2
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "4": {
+       "health": 1,
+       "skills": {
+        "tide": 2
+       }
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "tide": 3
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "map": "m8",
+      "kind": "pack",
+      "tier": 1
+     },
+     "file": {
+      "kind": "pack",
+      "tier": 2,
+      "map": "m8"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-01T11:05:56+08:00",
+     "fileCommit": "540392d0c",
+     "server": {
+      "tide": true,
+      "poison": 2
+     },
+     "file": {
+      "tide": true,
+      "evasive": true,
+      "triggers": [
+       {
+        "on": "onKill",
+        "do": "buff",
+        "amount2": 1,
+        "who": "self"
+       }
+      ]
+     },
+     "result": {
+      "tide": true,
+      "triggers": [
+       {
+        "on": "onKill",
+        "do": "buff",
+        "amount2": 1,
+        "who": "self"
+       }
+      ],
+      "poison": 2
+     },
+     "ownerChange": [
+      {
+       "key": "evasive",
+       "base": true,
+       "owner": null
+      },
+      {
+       "key": "poison",
+       "base": null,
+       "owner": 2
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "tide": true,
+    "triggers": [
+     {
+      "on": "onKill",
+      "do": "buff",
+      "amount2": 1,
+      "who": "self"
+     }
+    ],
+    "poison": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "amber-cicada",
+   "name": "Cicada",
+   "upd": "2026-11-24T15:28:34.086Z",
+   "server": [
+    1,
+    22
+   ],
+   "fileNow": [
+    4,
+    13
+   ],
+   "now": [
+    4,
+    13
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "sleepPowder": 1
+     },
+     "to": {
+      "forestry": 1,
+      "guardian": true
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Amber Cicada",
+     "file": "Cicada",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "attack",
+     "server": 1,
+     "file": 4,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 22,
+     "file": 13,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 3
+      },
+      "9": {
+       "health": 1
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "2": {
+       "health": 1
+      },
+      "4": {
+       "health": 1,
+       "skills": {
+        "sleepPowder": 2
+       }
+      },
+      "7": {
+       "health": 1
+      },
+      "9": {
+       "attack": 1
+      },
+      "10": {
+       "health": 1,
+       "skills": {
+        "sleepPowder": 3
+       }
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "map": "ml",
+      "kind": "pack",
+      "tier": 3
+     },
+     "file": {
+      "kind": "map",
+      "id": "mu",
+      "node": "7-2"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "forestry": 1,
+    "guardian": true
+   },
+   "levelSkills": {
+    "5": {
+     "triggers": [
+      {
+       "on": "onReady",
+       "do": "shield",
+       "amount": 2,
+       "who": "ally",
+       "sub": "all"
+      }
+     ]
+    }
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": "compost-grub",
+   "name": "Chafer Grub",
+   "upd": "2026-11-24T15:29:19.919Z",
+   "server": [
+    1,
+    10
+   ],
+   "fileNow": [
+    2,
+    5
+   ],
+   "now": [
+    2,
+    5
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": null,
+     "to": {
+      "foraging": 1
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "name",
+     "server": "Compost Grub",
+     "file": "Chafer Grub",
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-06T07:36:51+08:00",
+     "fileCommit": "165955320"
+    },
+    {
+     "field": "attack",
+     "server": 1,
+     "file": 2,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    },
+    {
+     "field": "health",
+     "server": 10,
+     "file": 5,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T21:14:27+08:00",
+     "fileCommit": "0c2e53020"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "3": {
+       "health": 1
+      },
+      "5": {
+       "health": 1
+      },
+      "10": {
+       "health": 1
+      }
+     },
+     "file": {
+      "3": {
+       "health": 1
+      },
+      "10": {
+       "attack": 1
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238"
+    }
+   ],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "foraging": 1
+   },
+   "levelSkills": {
+    "1": {
+     "hatchling": true
+    }
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "mountain-hare",
+   "name": "Mountain Hare",
+   "upd": "2026-11-24T16:15:19.780Z",
+   "server": [
+    2,
+    4
+   ],
+   "fileNow": [
+    3,
+    8
+   ],
+   "now": [
+    3,
+    8
+   ],
+   "changes": [
+    {
+     "field": "effects",
+     "from": {
+      "evasive": true,
+      "frostbite": 2
+     },
+     "to": {
+      "evasive": true,
+      "quick": true
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "field": "attack",
+     "server": 2,
+     "file": 3,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "health",
+     "server": 4,
+     "file": 8,
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    },
+    {
+     "field": "levelBonus",
+     "server": {
+      "4": {
+       "health": 1
+      },
+      "7": {
+       "health": 2
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "file": {
+      "7": {
+       "health": 2,
+       "skills": {
+        "frostbite": 3
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "kept": "file (changed after the server save)",
+     "fileAt": "2026-12-03T16:18:12+08:00",
+     "fileCommit": "de6a35f62"
+    }
+   ],
+   "kept": [
+    {
+     "field": "source",
+     "server": {
+      "map": "m10",
+      "kind": "pack",
+      "tier": 2
+     },
+     "file": {
+      "kind": "pack",
+      "tier": 5,
+      "map": "m11"
+     },
+     "why": "echo of the build; the map lists decide"
+    }
+   ],
+   "merged": [
+    {
+     "field": "effects",
+     "fileAt": "2026-12-03T09:41:22+08:00",
+     "fileCommit": "d8802e238",
+     "server": {
+      "quick": true,
+      "evasive": true
+     },
+     "file": {
+      "evasive": true,
+      "frostbite": 2
+     },
+     "result": {
+      "evasive": true,
+      "quick": true
+     },
+     "ownerChange": [
+      {
+       "key": "frostbite",
+       "base": 1,
+       "owner": null
+      },
+      {
+       "key": "quick",
+       "base": null,
+       "owner": true
+      }
+     ]
+    }
+   ],
+   "renames": [],
+   "effects": {
+    "evasive": true,
+    "quick": true
+   },
+   "rarity": "common"
+  },
+  {
+   "id": "tardigrade",
+   "name": "Tardigrade",
+   "upd": "2026-12-04T17:33:09.248Z",
+   "server": [
+    4,
+    12
+   ],
+   "fileNow": [
+    4,
+    12
+   ],
+   "now": [
+    4,
+    12
+   ],
+   "changes": [
+    {
+     "field": "artReview",
+     "from": null,
+     "to": {
+      "at": "2026-12-04T17:33:09.248Z",
+      "reason": "",
+      "status": "rejected",
+      "art": "41:12ul6yn"
+     }
+    },
+    {
+     "field": "levelBonus",
+     "from": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "attack": 1
+      },
+      "8": {
+       "health": 1
+      },
+      "10": {
+       "health": 2
+      }
+     },
+     "to": {
+      "4": {
+       "health": 2
+      },
+      "7": {
+       "health": 1
+      },
+      "8": {
+       "health": 1
+      },
+      "10": {
+       "health": 2
+      }
+     }
+    }
+   ],
+   "conflicts": [],
+   "kept": [],
+   "merged": [],
+   "renames": [],
+   "effects": {
+    "sturdy": true
+   },
+   "rarity": "rare"
+  }
+ ]
+}
