@@ -47,7 +47,7 @@ Verbatim (12-06 03:04): "What decides it all - why do I keep going back to the d
 - [ ] COLLECT1: collectathon challenges and puzzles (unlock exp, special art). Design done 12-06 (docs/design/collect1-2026-12-06.md; COLLECT1-1/2/3 decided a); build packages A-F after PACKS4
 - [ ] MODES1: quick, group PvE and PvP. Design done 12-06 (docs/design/modes1-2026-12-06.md; MODES1-1/2/3 decided a); stages 0-4, ranked play waits on CHEAT2-1
 - [ ] ART24: more scene and natural floor art to pick from (no artificial iconography); needs PixelLab sign-in
-- [ ] FOLD9: fold the owner's 33 live card edits of 11-21 .. 12-04 (never folded), then clear the folded card rows (188 live rows mask cards.json, e.g. NAME1's names on 17 cards)
+- [ ] FOLD9: the owner's 34 live card edits of 11-19 .. 12-04 were never folded. Done 12-06: 25 folded (rows cleared after the release, supabase/proposed/fold9-2026-12-06.sql); 9 kept live over budget, owner call FOLD9-1
 - [ ] BIOME2-C follow-ups (owner calls): Orca to the Ice Floes needs more Deep Dark cave cards; Glowworm Cluster (Grace) placement; Frostfen and Maps 37-40 lists for 4 + 2 waiting cards; Shell on Map 34 is a third premiere there; art prompts for Roosevelt Elk, Banana Slug, Snowcock, Himalayan Jumping Spider
 
 ## 12-02 23:08 Owner: Prepare, top-down battlefields
