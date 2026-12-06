@@ -8,11 +8,11 @@ const ROOT = path.join(__dirname, '..'), L = require('./skir1/lib_fight_2026_11_
 const POOLF = path.join(ROOT, 'canonical', 'map-pools.json'), APP = path.join(ROOT, 'arena_app.js');
 const WRITE = process.argv.includes('--write');
 // [node key, {card: new copies} (0 removes), why]
-const DECKS = require('./skspread1_decks_2026_12_06.json');
+const DECKS = require(path.resolve(process.argv.find(a => /\.json$/.test(a)) || path.join(__dirname, 'skspread1_decks_2026_12_06.json')));
 const pools = JSON.parse(fs.readFileSync(POOLF, 'utf8'));
 let list = pools.maps.mh.cards;
 ['terrier-pup', 'land-tiller'].forEach(id => { if (!list.includes(id)) list.push(id); });
-if (WRITE) { // the list note first, so the legality check below reads the new list
+if (WRITE && !pools._changes.some(x => /CIV2 mh/.test(x))) { // the list note first, so the legality check below reads the new list
   const raw = fs.readFileSync(POOLF, 'utf8');
   pools._changes.push('2026-12-06 CIV2 mh (Map 9) cards: + terrier-pup, + land-tiller (the Briar Glade is the one civilised map of 0-20: a farm terrier and a mouse at the plough; owner 12-06 21:44 item 6)');
   const ind = /^\{\n( +)"/.exec(raw); fs.writeFileSync(POOLF, JSON.stringify(pools, null, ind ? ind[1].length : 2) + (raw.endsWith('\n') ? '\n' : ''));
