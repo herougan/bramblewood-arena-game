@@ -4134,7 +4134,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.packs4a-cx-hamper": "Hamper cards",
   "ui.packs4a-cx-hamper-tip": "Only in the Wayfarers’ Hamper",
   "ui.packs4a-where-hamper": "The Wayfarers’ Hamper (from the Sutler’s Wagon)",
-  "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards."
+  "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards.",
+  "ui.packs4c-factions": "Factions",
+  "ui.packs4c-series": "Series",
+  "ui.packs4c-series-0": "Series 0",
+  "ui.packs4c-series-n": "Series {n}",
+  "ui.packs4c-all-series": "All series",
+  "ui.packs4c-series-tip": "Series 0: every card of Maps 0-40. Factions: the faction cards.",
+  "ui.packs4c-chip-tip": "The set this card belongs to"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

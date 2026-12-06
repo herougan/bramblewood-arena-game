@@ -5257,5 +5257,11 @@
  "Hamper cards": "바구니 카드",
  "Only in the Wayfarers’ Hamper": "나그네의 바구니에만",
  "The Wayfarers’ Hamper (from the Sutler’s Wagon)": "나그네의 바구니 (종군 상인의 마차에서)",
- "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "팩 1-5에서 각 2장, 그리고 바구니 카드 {n}장 중 1장."
+ "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "팩 1-5에서 각 2장, 그리고 바구니 카드 {n}장 중 1장.",
+ "Series": "시리즈",
+ "Series 0": "시리즈 0",
+ "Series {n}": "시리즈 {n}",
+ "All series": "모든 시리즈",
+ "Series 0: every card of Maps 0-40. Factions: the faction cards.": "시리즈 0: 맵 0-40의 모든 카드. 세력: 세력 카드.",
+ "The set this card belongs to": "이 카드의 세트"
 }

@@ -5255,5 +5255,11 @@
  "Hamper cards": "Card ng Basket",
  "Only in the Wayfarers’ Hamper": "Sa Basket ng mga Manlalakbay lang",
  "The Wayfarers’ Hamper (from the Sutler’s Wagon)": "Ang Basket ng mga Manlalakbay (mula sa Kariton ng Tindero)",
- "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "2 mula sa bawat Pack 1-5, saka 1 sa {n} card ng Basket."
+ "2 from each of Packs 1-5, then 1 of {n} Hamper cards.": "2 mula sa bawat Pack 1-5, saka 1 sa {n} card ng Basket.",
+ "Series": "Serye",
+ "Series 0": "Serye 0",
+ "Series {n}": "Serye {n}",
+ "All series": "Lahat ng serye",
+ "Series 0: every card of Maps 0-40. Factions: the faction cards.": "Serye 0: lahat ng card ng Mapa 0-40. Mga Paksiyon: ang mga card ng paksiyon.",
+ "The set this card belongs to": "Ang set ng card na ito"
 }

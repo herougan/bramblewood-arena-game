@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package PACKS4-C (Series 0 and Factions, PACKS4-3 a)
+- Every card has a set, worked out by `cardSeriesOf` (never stored; an owner `series` field wins): Series 0 = 573 cards, Factions = the 85-card Factions pool, none for Easter eggs, tokens, materia, heroes and cards not obtainable yet.
+- Codex: a Series select (All series, Series 0, Factions) beside Rarity; the card details carry a set chip. Frames unchanged. Bands view already fixed by PACKS4-A.
+- The "Faction" kind chip now means the Factions pool (the 27 `base` starters read Base, 72 pool cards no longer read Base). `docs/project-state.md`: pack tiers and "packs cost Maple Leaves" corrected. 7 texts x 12 packs; `tests/packs4c-2026-12-06.js`.
+
 ## 2026-12-06 Package FOLD9 (the owner's live card rows 11-19 .. 12-04 folded into cards.json; clearing proposed, not run)
 - 34 whole-card `card_overrides` rows (the owner's saves, laid over cards.json as whole cards, so players saw old stats and names) folded with FOLD8's rule (`tools/fold_server_overrides_2026_12_06.js`): effects on 24 cards, art flags on 3 (with the ADMINREQ1 art stamp), dmgType 3, levelSkills 2, limpet-clinger health, corpse-flower-beetle attack, tardigrade level 7. No deliberate renames: NAME1's names stand. The 154 other rows are already empty patches.
 - 9 of the 34 (camouflage-frog, dormouse, mountain-hare, lamprey, grass-viper, cypress-root-lurker, rot-swollen-carcass, water-shrew, booming-bittern) put the file over budget in card-pass / card-pool / budget2: their folded values were put back and their rows stay live (owner call FOLD9-1).

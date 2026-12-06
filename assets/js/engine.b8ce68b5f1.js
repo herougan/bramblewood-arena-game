@@ -26882,7 +26882,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2f0ba1bb4e", "es": "assets/lang/es.js?v=4156c20843", "fr": "assets/lang/fr.js?v=fc2632c5e7", "id": "assets/lang/id.js?v=91bc4c741d", "it": "assets/lang/it.js?v=4d1b9931b9", "ja": "assets/lang/ja.js?v=e05f300ef3", "ko": "assets/lang/ko.js?v=a84e09bff0", "pt": "assets/lang/pt.js?v=6beca402a6", "ta": "assets/lang/ta.js?v=1f369765f1", "tl": "assets/lang/tl.js?v=3f678e923e", "zh-Hans": "assets/lang/zh-Hans.js?v=303cbc09aa", "zh-Hant": "assets/lang/zh-Hant.js?v=4d8fb2b09d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=24137f2fe0", "es": "assets/lang/es.js?v=205fb7fa2e", "fr": "assets/lang/fr.js?v=aa213dd36d", "id": "assets/lang/id.js?v=e1df2d2341", "it": "assets/lang/it.js?v=b7ca7e2400", "ja": "assets/lang/ja.js?v=690b7f6718", "ko": "assets/lang/ko.js?v=52d6cc3fa3", "pt": "assets/lang/pt.js?v=4049d16ca8", "ta": "assets/lang/ta.js?v=79a2690d65", "tl": "assets/lang/tl.js?v=0210bc44ef", "zh-Hans": "assets/lang/zh-Hans.js?v=236d2a9edd", "zh-Hant": "assets/lang/zh-Hant.js?v=c88786f827"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31121,7 +31121,14 @@ const TEXT =  {
   "ui.packs4a-cx-hamper": "Hamper cards",
   "ui.packs4a-cx-hamper-tip": "Only in the Wayfarers’ Hamper",
   "ui.packs4a-where-hamper": "The Wayfarers’ Hamper (from the Sutler’s Wagon)",
-  "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards."
+  "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards.",
+  "ui.packs4c-factions": "Factions",
+  "ui.packs4c-series": "Series",
+  "ui.packs4c-series-0": "Series 0",
+  "ui.packs4c-series-n": "Series {n}",
+  "ui.packs4c-all-series": "All series",
+  "ui.packs4c-series-tip": "Series 0: every card of Maps 0-40. Factions: the faction cards.",
+  "ui.packs4c-chip-tip": "The set this card belongs to"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
