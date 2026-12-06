@@ -97,9 +97,11 @@ async function browser(){
       ok(c.pane === 'casual' && c.ids[0] && c.ids[1] && !c.ids[2] && !c.ids[3], `#14 ${w} px Arena, Casual: Pass & Play and Caged Fight (two players) in the tent, no computer modes (${JSON.stringify(c)})`);
       // Practice: Conquest's second tab
       await pg.evaluate("playSubTab = 'conquest'; switchTab('play')"); await pg.waitForTimeout(700);
-      const tabs = await pg.evaluate("[...document.querySelectorAll('.play-subtabs .tab-btn')].map(x=> x.getAttribute('data-playtab'))");
-      ok(tabs.includes('conquest') && tabs.includes('practice') && !tabs.includes('arena'), `#14 ${w} px Conquest page tabs: Conquest | Practice (${tabs.join(', ')})`);
-      await pg.click('.play-subtabs [data-playtab="practice"]'); await pg.waitForTimeout(700);
+      const tabs = await pg.evaluate("[...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(x=> x.getAttribute('data-pbsc'))"); // 2026-12-06 (NAV4): the Arena page's row holds Arena | Practice (| Test Lab); Practice left the Map
+      await pg.evaluate("playSubTab='arena'; switchTab('play'); renderPlay()"); await pg.waitForTimeout(500);
+      const tabs2 = await pg.evaluate("[...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(x=> x.getAttribute('data-pbsc'))");
+      ok(!tabs.includes('arena') && !tabs.includes('practice') && tabs2.includes('arena') && tabs2.includes('practice'), `#14 ${w} px Map row: Road | Trek; Arena row: Arena | Practice (${tabs.join(', ')} / ${tabs2.join(', ')})`);
+      await pg.click('#pageBackBar [data-pbsc="practice"]'); await pg.waitForTimeout(700);
       const p = await pg.evaluate(`(()=>{ const t = document.querySelector('.ar3-tent'); return {sub: playSubTab, ids: ['startVsAiBtn', 'startGauntletBtn', 'startCagedAiBtn'].map(id=> !!(t && t.querySelector('#' + id))), pvp: !!document.getElementById('startPvpBtn')}; })()`);
       ok(p.sub === 'practice' && p.ids.every(Boolean) && !p.pvp, `#14 ${w} px Practice: Quick Battle, Gauntlet and Caged Fight (computer) in the tent (${JSON.stringify(p)})`);
       await pg.evaluate("document.getElementById('startVsAiBtn').click()"); await pg.waitForTimeout(1500);

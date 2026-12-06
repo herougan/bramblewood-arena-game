@@ -10,13 +10,12 @@
 
   // ---------- views, tabs and lazy panels ----------
   // 2026-12-06 (HUB5Xb): + Biomes -> 👹 Special monsters (the monster editor, balance_edit_tab.js); the Skills and costs view holds the cost and budget editors
-  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes'], ['monsters', '👹 Special monsters']],
-    art: [['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields'], ['library', '🖼️ Visual Library']],
-    vfx: [['lab', '✨ Effects Lab'], ['playground', '🧪 VFX Playground'], ['effects', '🎞️ Skill animations'], ['chips', '🏷️ Chips & FX']], docs: [['docs', '📖 Docs']]};
+  const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes'], ['skillprem', '✨ Skill premieres'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters'], ['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],  // 2026-12-06 (HUB6b, owner 12:27: "Art page and biomes page can be fused"): Art is a part of Biomes
+    vfx: [['vfx', '✨ Effects'], ['lab', '🔬 Effects Lab', 1], ['playground', '🧪 VFX Playground', 1]], docs: [['docs', '📖 Docs']]};  // 2026-12-06 (HUB6): a third item = a framed page opened from the Effects page, not in the view bar
   const ALIAS = {master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'skills',
     units: 'cards', costs: 'skills', ucosts: 'skills', decks: 'biomes', design: 'biomes', progress: 'biomes', curves: 'biomes', curve: 'biomes', difficulty: 'biomes',
-    balance: 'biomes', deckopt: 'biomes', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
-  const SUBOF = {budget: 'skv-budget', costs: 'skv-costs', ucosts: 'skv-costs'};  // 2026-12-06 (HUB5Xb): old editor tab ids open their editor inside Skills and costs
+    balance: 'biomes', deckopt: 'biomes', library: 'art', effects: 'vfx', chips: 'vfx', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
+  const SUBOF = {budget: 'skv-costs', costs: 'skv-costs', ucosts: 'skv-costs'};  // 2026-12-06 (HUB5Xb): old editor tab ids open their editor inside Skills and costs
   const grpOf = id=> Object.keys(GRP).find(g=> GRP[g].some(m=> m[0] === id));
   const grpLast = {};
   // a template with data-src holds nothing: its HTML is a file beside the page, fetched synchronously on first show (HUB4)
@@ -32,9 +31,9 @@
     const p = $('p-' + id); stamp(p); if(hub.onShow[id]) hub.onShow[id]();
     const gk = grpOf(id); grpLast[gk] = id;
     document.querySelectorAll('[data-grp]').forEach(b=>{ const on = b.dataset.grp === gk; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
-    if(GRP[gk].length > 1){ let bar = p.querySelector(':scope > .grpbar');
+    if(GRP[gk].filter(m=> !m[2]).length > 1){ let bar = p.querySelector(':scope > .grpbar');
       if(!bar){ bar = document.createElement('nav'); bar.className = 'subtabs grpbar'; bar.setAttribute('aria-label', 'Views');
-        bar.innerHTML = GRP[gk].map(m=> '<button type="button" data-view="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>').join(''); p.prepend(bar); }
+        bar.innerHTML = GRP[gk].filter(m=> !m[2]).map(m=> '<button type="button" data-view="' + m[0] + '" aria-pressed="false">' + m[1] + '</button>').join(''); p.prepend(bar); }
       bar.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.view === id))); }
     const fr = p.querySelector('iframe'); if(fr && !fr.src) fr.src = fr.dataset.src;
     if(sub) showSub(sub);
@@ -120,11 +119,11 @@
   }
   hub.onShow.biomes = ()=> filter('bmQ', '#bmList details.bm', 'bmN', null, 'maps');
   hub.onShow.docs = ()=> filter('dcQ', '#dcList .dc-r', 'dcN', null, 'docs');
-  // 2026-12-06 (HUB5Xb): Skills and costs has three sub-panes (Skill list, Cost editor, Budget constants); showing the view shows the one last open
+  // 2026-12-06 (HUB5Xb): Skills and costs has two sub-panes (Skill list; Costs and budget, HUB6); showing the view shows the one last open
   hub.onShow.skills = ()=>{ const v = document.querySelector('#p-skills .subpane[data-group="skv"]:not([hidden])'); showSub(v ? v.id : 'skv-list'); };
   hub.onShow['skv-list'] = ()=>{ if(!$('skQ') || $('skQ').dataset.on) return;
-    filter('skQ', '#skBody tr', 'skN', r=> (!$('skO').checked || r.dataset.on === '1') && (!$('skC').value || r.dataset.cat === $('skC').value), 'skills');
-    $('skO').addEventListener('change', ()=> hub.run_skQ()); $('skC').addEventListener('change', ()=> hub.run_skQ()); };
+    filter('skQ', '#skBody tr', 'skN', r=> !$('skO').checked || r.dataset.on === '1', 'skills');
+    $('skO').addEventListener('change', ()=> hub.run_skQ()); };
 
   // ---------- 🎴 Cards: the list and the detail sheet ----------
   document.documentElement.style.setProperty('--cols', CARDS.cols);
@@ -147,13 +146,10 @@
     const live = CARDS.cards.filter(c=> !c.tok && !c.un), cnt = f=>{ const n = {}; live.forEach(c=> [].concat(f(c)).forEach(v=>{ if(v != null && v !== '') n[v] = (n[v] || 0) + 1; })); return n; };
     const nm = cnt(c=> c.ml ? c.ml[1] : null);
     opts('cdM', CARDS.maps.filter(m=> nm[m.id]).sort((a, b)=> a.num - b.num || a.side - b.side).map(m=> [m.id, `${mapTxt(m.id)} (${nm[m.id]})`]), 'Any map list');
-    const nr = cnt(c=> c.r || 'none'); opts('cdR', RAR.concat(['none']).filter(r=> nr[r]).map(r=> [r, `${rarName(r === 'none' ? '' : r)} (${nr[r]})`]), 'Any rarity');
-    const ns = cnt(c=> c.sp ? c.sp.split(', ') : []); opts('cdS', Object.keys(ns).sort().map(s=> [s, `${s} (${ns[s]})`]), 'Any species');
     const nk = cnt(c=> c.ks); opts('cdK', Object.keys(nk).sort((a, b)=> skL(a).replace(/^\W+/, '').localeCompare(skL(b).replace(/^\W+/, ''))).map(k=> [k, `${skL(k)} (${nk[k]})`]), 'Any skill');
-    $('cdO').innerHTML = [['map', 'Sort: map order'], ['rarity', 'Sort: rarity'], ['name', 'Sort: name'], ['u1', 'Sort: budget at L1'], ['u10', 'Sort: budget at L10']].map(([v, l])=> `<option value="${v}">${l}</option>`).join('');
     $('cdLead').textContent = `${live.length} cards you can get (plus ${CARDS.cards.length - live.length} tokens and cards not obtainable yet), read from the built game. Filter, then tap a card for its art, stats and skills per level, budget, map and pack.`;
     const bind = (id, key, ev)=> $(id).addEventListener(ev || 'change', e=>{ st[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if(key === 'q') st.q = st.q.trim().toLowerCase(); render(); });
-    bind('cdQ', 'q', 'input'); bind('cdM', 'm'); bind('cdR', 'r'); bind('cdS', 's'); bind('cdK', 'k'); bind('cdO', 'o'); bind('cdX', 'x');
+    bind('cdQ', 'q', 'input'); bind('cdM', 'm'); bind('cdK', 'k');  // 2026-12-06 (HUB6): the list keeps search, Map and Skill; the rarity, species, sort and token filters left the build
     $('cdGrid').addEventListener('click', e=>{ const b = e.target.closest('.cd'); if(b) openCard(b.dataset.id); });
     $('cdSheet').addEventListener('click', e=>{ if(e.target.closest('[data-close]')) closeCard(); else if(e.target.closest('[data-cedit]')) setEdit(!editOn); });
     document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !$('cdSheet').hidden) closeCard(); });

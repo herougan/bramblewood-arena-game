@@ -12,6 +12,8 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte action items by Roadmap milestone"). The dated sections further down keep the owner's messages word for word and the finished items.
 
 ## 🎨 Design now: skills, biomes, creatures, cards (the current step)
+- [ ] BIOME4: Maps 21-45 lineup: Volcano at 40 with an inner submap; a pensive 41-45 (empty fields after something happened), the Wandering leader auto-summons, Wandering Wizard at 41; hot springs and taiga away from peaks and volcanoes; war and city maps (owner 13:32)
+- [ ] SKILLSURVEY1b: mark Lord skills (improve others' skills of a type) and Signature skills (unique, thematic, like Octolash) in the survey; one column of their own; they don't count toward the premiere list (owner 12:31)
 - [ ] BIOME3: every map has at least one field of its own (BIOMESURVEY1-3, owner 11:43); sharing others is fine; the road re-measured after
 - [ ] CIV1: civilisation cards through Maps 0-40 (from 50% for 1 per map up to 0-2.5 per map; majority on civilisation maps such as war; armoured animals, nothing anthropomorphised). Plan in BIOMESURVEY1 section 3; build waits on BIOMESURVEY1-2
 - [ ] COLLECT1: collectathon challenges and puzzles (unlock exp, special art). Design done 12-06 (docs/design/collect1-2026-12-06.md; COLLECT1-1/2/3 decided a); build packages A-F after PACKS4
@@ -52,6 +54,8 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Later (owner 22:41 #7, "eventually"): assign base and faction cards across the maps ("Next Faction Card" unlock), the map editor previews each
 
 ## ⚖️ Balance (after cards and skills settle; ROAD56-1)
+- [ ] RARPOW1 (first pass done 12-06: docs/balance/rarpow1-2026-12-06.md; Maps 21-40 about 12 over the slope, decision RARPOW1-2): measure every in-play Maps 0-40 card on the 0-100 power scale against the owner's targets (RARPOW1-1: rarity band, map offset, starters -5); report the outliers and propose rarity moves or stat changes
+- [ ] RARITY2: map the card-testing ratings onto the 0-100 strength score (50 = average) and list every card outside its rarity band (RARITY1-1, owner 11:59); propose rarity moves or number tunes
 - [ ] PRICE4: apply the measured skill prices (PRICE2-1, PRICE3-1, PRICE3-2 and the pipeline measures; owner 11:43 "just update"); his cards keep their skills
 - [ ] FOLD9b: FOLD9-1 b, the owner's 9 cards keep his skills, numbers re-fitted from card testing; rule saved (CLAUDE.md, project-state section 7)
 - [ ] OWNER 2026-12-04 (answers, verbatim): release: "continue, then release when finished"; ROAD54-1: "Accept for now"; NAV3-1: "all 3. Let me see the results too." → NAV3: build all three navigation frames in the game, switchable from Settings, phone / iPad / PC; release when finished.
@@ -82,6 +86,9 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Re-measures (balance): bal14's 78 unmeasured skill items, the Pale Desert's stored measure, thematic's measure, skirmish-pass-decks.json (winrate-panel).
 
 ## ✨ Content and polish: UI / UX, VFX, hub, personalisation
+- [ ] HUB7: skill premieres per map back in the hub (map | premieres | existing | Lord / Signature); player names (Stampede, not Overwhelm) (owner 13:32)
+- [ ] NAV4: nav tiers (Tier 1: Main Menu, Settings, Profile, Map, Codex, Camp Grounds, City?, Shoppes, Arena, Dungeons; Tier 2 sub-nav; Tier 3 in-page); never more than 2 nav bars; one consistent top bar; Camp Grounds = Camp, Forge, Nest, Stomping Grounds, Chest; the Forge page header (owner 13:32)
+- [ ] HUB6 also (owner 12:27-12:28): fuse the Art tab into Biomes; the art flags list hides re-arted cards and shows each card's own thumb
 - [ ] HUB6 also: a Field premieres sub-tab beside the skill premieres (map | premieres | existing) and a table of what each field does (owner 11:51)
 - [ ] MUSIC2: music, arrangements of public-domain pieces, soft and richly layered, not plain MIDI (MUSIC1-1 a, owner 11:44)
 - [ ] UI1205: small cards without the name, pips tight; bee sprites (keep the high-quality ones, drop the small old ones, smaller)
@@ -164,6 +171,18 @@ Nothing open yet (roadmap: closed playtest, user-testing forums, open beta).
 Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
+
+## 12-06 13:32 Owner: nav tiers, Forge header, Overwhelm, skill premieres per map, Maps 21-45
+Verbatim (13:32, with 4 screenshots of the top bars): "1. Battlefield Borders: 2. At the Forge page, it incorrectly calls it Forge. 3. Forge, Camp, Inventory -> Chest, etc. belong to "Camp Grounds" as a whole. (idk about how we would name things, but basically:) Highest level nav tier: Main Menu, Settings, Profile, Map, Codex, Camp Ground, City (maybe), Shoppes, Arena, Dungeons. Within their pages, they have sub-nav bars, tier 2. Then within those sub-nav page, they have their own nav window like their own main menu if needed. Tier 3. So no more than 2 nav bars at once. Look at the SS, not consistent. 4. What does the skill Overwhelm do? 5. Please add back the list of premier skills per map list again. I notice biomes 21-40 are not complete. Actually good, cause I wanted the volcano to be Map 40 w/ a submap inside the volcano itself. Map 41-45 would be a pensive one. Thinking on empty fields on what happened. The wandering leader also auto-summons itself (even when not from deck) at the start of battle. At Map 41, you get Wandering Wizard. Next, I want there to be a hot and cold biome that is NOT the top of mountains or by the volcanoes. Maybe hot springs and taigas. Also space for war related an city related maps."
+- [x] 4. Overwhelm = Stampede (data key overwhelm): leftover damage from a kill carries into the enemy bramble (answered 13:40)
+- [ ] 1. "Battlefield Borders:" came through cut off (asked 13:40)
+
+## 12-06 12:30-12:31 Owner: finish the hub work; Lord and Signature skills
+Verbatim (12:30, to "what should I do with the hub work"): "Finish it (Recommended)"
+Verbatim (12:31): "In Docs/Skillsurvey1: do note some skills as LORD and SIGNATURE skills. These do not count towards the unique list. LORD skills improve other's skills of some type. SIGNATURE skills are really unique and thematic like octolash. For these skills, don't lose them in the mess - i suggest an additional (one) column just for them."
+
+## 12-06 12:20-12:28 Owner: card power targets (RARPOW1-1, verbatim in docs/decisions.json; map offset edited to -10 / +10 at 12:26); Art and Biomes tabs fused; art flags list shows the wrong art
+- [x] Recorded as RARPOW1-1 and in docs/project-state.md section 7
 
 ## 12-06 11:43-11:51 Owner: unique fields, repricing, econ parked, milestones, music, ROAD56-1, PixelLab, field premieres
 Verbatim (11:43): "BIOMESURVEY1-3: one each map. b is not good enough for duplicate effects. Each map can share field effects BUT there must be 1 unique one at least. / SKILL repricing can always happen as we go. don't need to ask me. When there's update- just update. / Move away all Econ action items for now. Let's do them once we reach that seciton. Could you split hte action items by Roadmap milestone. e.g. marketing, beta-testing, .... economy, design etc."

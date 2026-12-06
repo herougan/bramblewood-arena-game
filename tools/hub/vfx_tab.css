@@ -1,0 +1,9 @@
+/* vfx_tab.css — the ✨ VFX page (2026-12-06, HUB6). Tokens only. */
+.vxs .vx-list{list-style:none; margin:8px 0; padding:0; display:grid; gap:6px;}
+.vxs .vx{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px 12px; display:grid; gap:2px;}
+.vxs .vx-h{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; justify-content:space-between;}
+.vxs .vx-tags{display:flex; flex-wrap:wrap; gap:4px;}
+.vxs .vx-t{font:700 11px Nunito,system-ui,sans-serif; padding:1px 8px; border-radius:999px; background:var(--surface-2); color:var(--ink-muted);}
+.vxs .vx-existing{background:var(--ok-bg); color:var(--ok);} .vxs .vx-proposed{background:var(--mid-bg); color:var(--mid);} .vxs .vx-previous{background:var(--bad-bg); color:var(--bad);}
+.vxs .vx-n{font:13.5px Nunito,system-ui,sans-serif; color:var(--ink-muted);} .vxs .vx code{font-size:11px; color:var(--ink-muted); overflow-wrap:anywhere;}
+.vxs .vx-frames{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0;}

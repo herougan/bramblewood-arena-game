@@ -6612,14 +6612,13 @@
      (same throughout)"): the 🗝️ key with today's Dungeon tickets on a small gold badge; the same round button as Home beside it. */
   .dungeon-key-btn{position:relative;}
   .dungeon-key-btn[hidden]{display:none !important;}
-  .dungeon-key-btn .dk-n{position:absolute; right:-4px; bottom:-4px; min-width:16px; height:16px; padding:0 4px; box-sizing:border-box; border-radius:8px; background:#e9c46a; color:#2b1d08; font:800 10.5px/16px 'Baloo 2', system-ui, sans-serif; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.45); pointer-events:none;}
+  .dungeon-key-btn .dk-n{position:absolute; right:-4px; bottom:-4px; min-width:16px; height:16px; padding:0 4px; box-sizing:border-box; border-radius:8px; background:#e9c46a; color:#2b1d08; font:800 12px/16px 'Baloo 2', system-ui, sans-serif; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.45); pointer-events:none;}
   .dungeon-key-btn.is-here{box-shadow:0 0 0 2px var(--accent);}
   /* 2026-10-19 (package MX): out of keys: the key greys, the badge still says 0 (an empty, outlined badge) */
   .dungeon-key-btn.is-empty .tab-emoji{filter:grayscale(1) opacity(.55);}
   .dungeon-key-btn.is-empty .dk-n{background:#3a3f47; color:#e8e2d6; box-shadow:0 0 0 1.5px #9aa3ad inset, 0 1px 3px rgba(0,0,0,.45);}
   .topbar .dungeon-key-btn{padding:7px 10px;}
-  #appWrap.in-match .dungeon-key-btn{display:none !important;}
-  /* The Dungeons tab in Play (2026-10-15, user: "Maybe, it's its own, just another tab in 'Play'."). */
+  #appWrap.in-match   /* The Dungeons tab in Play (2026-10-15, user: "Maybe, it's its own, just another tab in 'Play'."). */
   .dungeons-panel{max-width:860px; margin:0 auto;}
   .dungeons-panel .dg-head h2{margin:0 0 2px;}
   .dungeons-panel .dg-tickets{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:6px 0 14px; padding:8px 12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--surface-border); font-size:13.5px;}
@@ -15384,9 +15383,9 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
     repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 3px), var(--surface);} }
 /* JJ16: the top-right nav (🏠 🗺️ 🗝️ ⚙️ energy, account, feedback): one height (32px, 28px on a phone), round icon buttons, and one gap between all of them */
 .topbar{column-gap:10px;}
-.topbar > .home-nav-btn.ne-home-icon{width:32px; height:32px; padding:0 !important; border-radius:50%; justify-content:center; gap:0; box-sizing:border-box; margin:0;}
-.topbar > .home-nav-btn.ne-home-icon .tab-emoji{font-size:16px; line-height:1;}
-.topbar > .dungeon-key-btn{height:32px; padding:0 10px !important; border-radius:999px; box-sizing:border-box; margin:0;}
+.topbar .home-nav-btn.ne-home-icon{width:32px; height:32px; padding:0 !important; border-radius:50%; justify-content:center; gap:0; box-sizing:border-box; margin:0;}
+.topbar .home-nav-btn.ne-home-icon .tab-emoji{font-size:16px; line-height:1;}
+.topbar .dungeon-key-btn{height:32px; padding:0 10px !important; border-radius:999px; box-sizing:border-box; margin:0;}
 .topbar .settings-wrap{display:flex; align-items:center; margin:0;}
 .topbar .settings-btn{width:32px !important; height:32px !important;}
 .topbar .energy-pill, .topbar .account-chip{height:32px; box-sizing:border-box; margin:0;}
@@ -15394,9 +15393,9 @@ html.bw-touch-dragging, body.bw-touch-dragging{overscroll-behavior:none;} /* 202
 @media (max-width:560px){
   .topbar{column-gap:6px;}
   /* 2026-11-16 (package UX3): 36px tap targets on a phone (were 28px); the 5 controls still fit 390px */
-  .topbar > .home-nav-btn.ne-home-icon, .topbar .settings-btn, .topbar .feedback-btn{width:36px !important; height:36px !important;}
-  .topbar > .home-nav-btn.ne-home-icon .tab-emoji{font-size:16px;}
-  .topbar > .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:36px;}
+  .topbar .home-nav-btn.ne-home-icon, .topbar .settings-btn, .topbar .feedback-btn{width:36px !important; height:36px !important;}
+  .topbar .home-nav-btn.ne-home-icon .tab-emoji{font-size:16px;}
+  .topbar .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:36px;}
   .topbar .account-chip{font-size:12px;}
 }
 /* 2026-11-16 (package UX3): the 👤 is a dark glyph; on a cream disc it reads in dark mode too */
@@ -16080,7 +16079,7 @@ body.bw-in-match .signin-banner{display:none;}
 .topbar .page-back-bar .pb-back{width:32px; height:32px; flex:0 0 auto;}
 .topbar .page-back-bar .pb-back svg{width:20px; height:20px;}
 .topbar .page-back-bar .pb-shortcuts{margin:0; min-width:0; overflow-x:auto; scrollbar-width:none;}
-.topbar > .home-nav-btn.ne-home-icon.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);}
+.topbar .home-nav-btn.ne-home-icon.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);}
 .topbar .account-chip{flex:0 0 auto;}
 #feedbackBtn.has-queue{box-shadow:0 0 0 2px #e3a32b;}
 #appWrap.tab-play:not(.in-match) .topbar-wrap{position:fixed; top:12px; right:104px; left:auto; width:auto; max-width:calc(100vw - 116px); padding:0; z-index:60;}
@@ -16116,8 +16115,8 @@ body.play-full #appWrap.tab-play:not(.in-match) .topbar-wrap{right:16px; max-wid
 .topbar{position:relative; isolation:isolate; padding:4px 6px; border-radius:26px; column-gap:6px;}
 .topbar::before{content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; background:color-mix(in srgb, var(--surface) 92%, transparent); border:1px solid color-mix(in srgb, var(--surface-border) 75%, transparent); box-shadow:0 4px 14px rgba(0,0,0,.22);}
 #appWrap.tab-play:not(.in-match) .topbar{margin:0; padding:4px 6px; border-radius:26px; background:none;}
-.topbar > .home-nav-btn.ne-home-icon, .topbar .settings-btn{width:40px !important; height:40px !important;}
-.topbar > .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:40px;}
+.topbar .home-nav-btn.ne-home-icon, .topbar .settings-btn{width:40px !important; height:40px !important;}
+.topbar .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:40px;}
 .topbar .page-back-bar .pb-back{width:40px; height:40px;}
 .topbar .pb-title{display:none; flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:800 15px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink); text-align:left;}
 /* 3. one sub-nav look: the Camp / Play bar slot, Play's tabs, the Codex tabs, the Arena and Camp inner modes */
@@ -16139,8 +16138,8 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .pl2-arena-tabs).fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image:linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent);}
 /* 4. touch: every nav control at least 44 px */
 @media (max-width:560px), (pointer:coarse){
-  .topbar > .home-nav-btn.ne-home-icon, .topbar .settings-btn{width:44px !important; height:44px !important;}
-  .topbar > .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:44px;}
+  .topbar .home-nav-btn.ne-home-icon, .topbar .settings-btn{width:44px !important; height:44px !important;}
+  .topbar .dungeon-key-btn, .topbar .energy-pill, .topbar .account-chip{height:44px;}
   .topbar .account-chip{min-width:44px;}
   .topbar .page-back-bar .pb-back{width:44px; height:44px;}
   #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn, #appWrap .deck-switch-row .play-subtabs .tab-btn{min-height:44px; min-width:44px;}
@@ -16321,6 +16320,18 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
   #nav3Sheet:not([hidden]){left:auto; right:96px; bottom:auto; top:50%; transform:translateY(-50%); width:260px;}
 }
 /* NAV3:END */
+/* NAV4:BEGIN 2026-12-06 (package NAV4): one bar on every page; the Tier 2 row is the only second bar (docs/design/nav4-2026-12-06.md) */
+.page-back-bar .pb-back[hidden]{display:grid !important; visibility:hidden;} /* the Main Menu keeps the back slot empty, so the bar never shifts */
+.nav1-shop-tabs{display:none !important;} /* Shop | Premium are marks in the bar's Tier 2 row now */
+#view-play .play-subtabs-row, #view-deck .play-subtabs{display:none !important;} /* the bottom Conquest | Practice | Test Lab row moved into the bar */
+.nav4-tier1{display:flex; align-items:center; gap:6px; flex:1 1 0; min-width:72px; order:2; overflow-x:auto; scrollbar-width:none; padding:2px 0;}
+.nav4-tier1::-webkit-scrollbar{display:none;} .nav4-tier1 > *{flex:0 0 auto; order:0 !important;}
+.nav4-tier1 .home-nav-btn.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);}
+.nav4-tier1 .nav4-t1[hidden]{display:none !important;}
+@media (max-width:560px){ html[data-layout="B"] .topbar .pb-title{display:none !important;} .nav4-tier1{gap:4px;} } /* the current page's name rides on its button (aria-label); the row scrolls */
+html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */
+html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout="A"] .topbar .page-back-bar .pb-back, html[data-layout="A"] body[data-tab="home"] .topbar .pb-title{display:none !important;} /* layout A: the frame's own back and names; the bar's copies stay in the page for the code that clicks them */
+/* NAV4:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
@@ -16483,12 +16494,12 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
          strip is gone — this single Home button is the one persistent way back to that menu from
          anywhere else in the app. Hidden while already on Home (see switchTab()). -->
     <!-- 2026-10-24 (package NE, owner 17:34 #21: "Home is reduced to just an icon as well"): the 🏠 alone; its name stays in title / aria-label. -->
-    <button class="home-nav-btn ne-home-icon" id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠</span></button>
+    <nav class="nav4-tier1" id="nav4Tier1" aria-label="Main"><button class="home-nav-btn ne-home-icon" id="homeNavBtn" type="button" title="Home" aria-label="Home"><span class="tab-emoji" aria-hidden="true">🏠</span></button>
     <!-- 2026-11-02 (package UI14, owner JJ16: "feature pages (Codex etc.): a top-right nav button straight to the conquest map"): 🗺️ beside 🏠; ui14SyncMapNav() in arena_app.js. -->
     <button class="home-nav-btn ne-home-icon ui14-map-nav" id="ui14MapNavBtn" type="button" title="Conquest map" aria-label="Conquest map" hidden><span class="tab-emoji" aria-hidden="true">🗺️</span></button>
     <!-- 2026-10-16 (user: "the daily dungeon key logo visible in small beside HOME and ARENA ... (same throughout)"): the 🗝️ Dungeons key
          beside Home on every other screen; refreshTopbarDungeonKey() in arena_app.js shows it once a daily dungeon is open. -->
-    <button class="home-nav-btn dungeon-key-btn" id="dungeonKeyBtnTop" type="button" title="Daily Dungeons" aria-label="Daily Dungeons" hidden><span class="tab-emoji">🗝️</span><span class="dk-n" aria-hidden="true">0</span></button>
+    <button class="home-nav-btn dungeon-key-btn" id="dungeonKeyBtnTop" type="button" title="Daily Dungeons" aria-label="Daily Dungeons" hidden><span class="tab-emoji">🗝️</span><span class="dk-n" aria-hidden="true">0</span></button></nav>
     <!-- Task #124 (2026-09-17, "promote this to a website with login and google SSO. use OAuth
          if its free"): the Artifact platform's real, no-setup identity primitive is the `user`
          capability (see initUserAuth() in arena_app.js) — it recognizes whoever the CLAUDE.AI

@@ -4172,7 +4172,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.b3-cove-tide": "Cove Tide",
   "ui.b3-rising-water": "Rising Water",
   "ui.b3-reflections": "Reflections",
-  "ui.b3-black-water": "Black Water"
+  "ui.b3-black-water": "Black Water",
+  "ui.nav4-main-menu": "Main Menu",
+  "ui.nav4-map": "Map",
+  "ui.nav4-camp-grounds": "Camp Grounds",
+  "ui.nav4-shoppes": "Shoppes",
+  "ui.nav4-chest": "Chest",
+  "ui.nav4-test-lab": "Test Lab",
+  "ui.nav4-flea-market": "Flea Market"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
