@@ -197,8 +197,8 @@ Verbatim (21:28): "continue"
 - [x] UXG (merged): Back to the map on the results, stat legend, reward names on phones, Road / Trek tips, a one-time map toast
 - [x] TESTFIX38 (shipped 20c54464e): the 21 tests that broke during the 12-07 push all pass. 5 real regressions fixed (Camp deck switcher hidden by UXD; UXC phone sizes on the raid board; status chips over the Wait clock; a late render throwing on a replaced view); 12 re-pointed to intended changes; 4 were load. Triage: docs/test-triage-2026-12-08.md
 - [x] Road check Maps 0-20 (seed 618000): 74 / 86 / 21 of 151; pipeline tournament: 21 of 129 fights flagged
-- [ ] UXH: nothing covers the node panel's Fight button (a tap was lost); the Wait tip off the hand and Pass; Mist / drops explained; UX1207's 700 ms poll moved off setInterval
-- [ ] ENGPREV2: Cleave / Octolash / Bulldoze extra targets in the engine report and the landing preview
+- [x] UXH (shipped eb33fb9b1): the Marshal / Traveller bubbles dock clear of the node panel's Fight button; coach tips over the hand / Pass dock above the hand; "Drop chance per win" and a field-effect tip; the squad row on the first phone screen; UX1207's 700 ms poll replaced by events
+- [x] ENGPREV2 (shipped eb33fb9b1): the landing preview shows Cleave / Octolash / Bulldoze extra targets (one swingExtras function for the fight and the preview; 158 seeded road fights identical; card-matrix 0 diffs)
 
 ## 12-07 14:13 Owner: one more effect / shader, more background art, end at 16:00
 Verbatim (14:12): "Nice!"
