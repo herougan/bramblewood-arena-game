@@ -2408,7 +2408,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 10
+     "mf": 10,
+     "mh": 1
     }
    },
    "source": "pack",
@@ -2760,7 +2761,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "my": 4
+     "my": 6
     }
    },
    "source": "pack",
@@ -6898,7 +6899,7 @@
     "home": [],
     "fights": {
      "mw": 1,
-     "mu": 12,
+     "mu": 10,
      "muc": 4
     }
    },
@@ -9804,7 +9805,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15,
+     "mw": 13,
      "m8": 2,
      "m10": 4,
      "ms": 5,
@@ -9964,7 +9965,7 @@
     "fights": {
      "mw": 11,
      "m8": 4,
-     "mu": 2,
+     "mu": 3,
      "ms": 5
     }
    },
@@ -19383,6 +19384,7 @@
     "home": [],
     "fights": {
      "mq": 7,
+     "mh": 1,
      "m24": 1
     }
    },
@@ -25310,7 +25312,7 @@
      "mu"
     ],
     "fights": {
-     "mu": 3
+     "mu": 4
     }
    },
    "source": "map",
@@ -26250,7 +26252,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 13
+     "mh": 12
     }
    },
    "source": "pack",
@@ -27993,7 +27995,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "my": 8
+     "my": 6
     }
    },
    "source": "pack",
@@ -28313,7 +28315,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 5
+     "mu": 3
     }
    },
    "source": "pack",
@@ -32516,8 +32518,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 4,
-   "firstMap": 32,
+   "stage": 2,
+   "firstMap": 8,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -32546,6 +32548,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "mu": 3,
      "mx": 4
     }
    },
@@ -35546,7 +35549,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 21,
+     "mh": 19,
      "muc": 12
     }
    },
@@ -37076,7 +37079,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 2,
-   "firstMap": 7,
+   "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -37107,6 +37110,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "mw": 2,
      "mr": 4,
      "mk": 2,
      "mm": 100
@@ -37573,7 +37577,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 8,
+     "mu": 7,
      "mz": 15,
      "muc": 4
     }
@@ -41271,7 +41275,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 15,
+     "mh": 16,
      "m6": 1,
      "muc": 12
     }
@@ -41968,7 +41972,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 14,
+     "mw": 15,
      "mk": 3,
      "ms": 10
     }
@@ -43331,7 +43335,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 14
+     "mw": 13
     }
    },
    "source": "pack",
@@ -63898,13 +63902,13 @@
    }
   },
   {
-   "id": "dire-cinder-stoker",
-   "name": "Sundered Cinder Stoker",
-   "internalName": "Dire Cinder Stoker",
+   "id": "dire-fire-salamander",
+   "name": "Sundered Fire Salamander",
+   "internalName": "Dire Fire Salamander",
    "nameProposal": true,
    "icon": "🦎",
    "status": "proposed",
-   "rarity": "uncommon",
+   "rarity": "rare",
    "biomes": [
     "volcanic-ash"
    ],
@@ -63919,9 +63923,101 @@
    "firstMap": 32,
    "body": {
     "cost": 2,
-    "wait": 0,
+    "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 12,
+    "dmg": "physical",
+    "resist": [
+     "heat"
+    ]
+   },
+   "skills": [],
+   "types": [
+    "Newt",
+    "Volcanic",
+    "Amphibian"
+   ],
+   "maps": {
+    "home": [
+     "m11"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "fire-salamander",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1.5,
+     "health": 1.71
+    },
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 36,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 3,
+     "health": 11
+    },
+    "baseSkills": [
+     [
+      "arrow",
+      "v 1, type fire"
+     ],
+     [
+      "regen",
+      2
+     ]
+    ],
+    "map": "m11",
+    "mapName": "The Sundered Peak",
+    "mapNo": 32
+   },
+   "why": {
+    "biome": "Fire Salamander's ground, later on The Sundered Peak (Map 32)",
+    "family": "from Fire Salamander",
+    "faction": "from Fire Salamander"
+   }
+  },
+  {
+   "id": "elder-cinder-stoker",
+   "name": "Sundered Cinder Stoker",
+   "internalName": "Elder Cinder Stoker",
+   "nameProposal": true,
+   "icon": "🦎",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "volcanic-ash"
+   ],
+   "family": "amphibian",
+   "sub": "Amphibian",
+   "animal": "salamander",
+   "animalGroup": "salamander",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 32,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 9,
     "dmg": "heat",
     "resist": []
    },
@@ -63938,33 +64034,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "dire",
+    "tier": "elder",
     "of": "cinder-stoker",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 2,
-    "wait": 0,
-    "rarityStep": 1,
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
     "eff": {
      "attack": 1,
-     "health": 1.33
+     "health": 1.5
     },
-    "N": 21.9,
-    "N2": 83.67,
-    "x1": 17,
-    "x2": 24,
+    "N": 23.32,
+    "N2": 94.87,
+    "x1": 18,
+    "x2": 27,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.4,
-      "health": 1.5
+      "attack": 1.8,
+      "health": 2
      },
      "cost": 1,
-     "wait": 0,
-     "attack": 3,
-     "health": 7
+     "wait": 1,
+     "attack": 4,
+     "health": 9
     },
     "baseSkills": [
      [
@@ -63980,102 +64076,6 @@
     "biome": "Cinder Stoker's ground, later on The Sundered Peak (Map 32)",
     "family": "from Cinder Stoker",
     "faction": "from Cinder Stoker"
-   }
-  },
-  {
-   "id": "elder-rimefire-salamander",
-   "name": "Sundered Rimefire Salamander",
-   "internalName": "Elder Rimefire Salamander",
-   "nameProposal": true,
-   "icon": "🦎",
-   "status": "proposed",
-   "rarity": "superrare",
-   "biomes": [
-    "volcanic-ash",
-    "tundra-ice"
-   ],
-   "family": "amphibian",
-   "sub": "Amphibian",
-   "animal": "salamander",
-   "animalGroup": "salamander",
-   "subtype": "elemental",
-   "faction": "wild",
-   "size": "large",
-   "stage": 4,
-   "firstMap": 32,
-   "body": {
-    "cost": 2,
-    "wait": 2,
-    "attack": 4,
-    "health": 15,
-    "dmg": "physical",
-    "resist": [
-     "cold",
-     "heat"
-    ]
-   },
-   "skills": [],
-   "types": [
-    "Newt",
-    "Volcanic",
-    "Frost",
-    "Amphibian",
-    "Elemental"
-   ],
-   "maps": {
-    "home": [
-     "m11"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "elder",
-    "of": "rimefire-salamander",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
-    "eff": {
-     "attack": 2,
-     "health": 2.14
-    },
-    "N": 34.17,
-    "N2": 203.68,
-    "x1": 27,
-    "x2": 60,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.8,
-      "health": 2
-     },
-     "cost": 2,
-     "wait": 2,
-     "attack": 4,
-     "health": 14
-    },
-    "baseSkills": [
-     [
-      "arrow",
-      "v 1, type fire"
-     ],
-     [
-      "iceArrow",
-      1
-     ]
-    ],
-    "map": "m11",
-    "mapName": "The Sundered Peak",
-    "mapNo": 32
-   },
-   "why": {
-    "biome": "Rimefire Salamander's ground, later on The Sundered Peak (Map 32)",
-    "family": "from Rimefire Salamander",
-    "faction": "from Rimefire Salamander"
    }
   },
   {

@@ -63145,7 +63145,7 @@ function nav4Tier1Sync(tab){
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'home-nav-btn ne-home-icon nav4-t1'; b.dataset.t1 = x.key; b.innerHTML = `<span class="tab-emoji" aria-hidden="true">${x.icon}</span>`; b.onclick = ()=>{ if(matchState && !matchState.over) return; try{ SoundKit.woodKnock(); }catch(e){} if(!b.classList.contains('is-here')) x.go(); }; nav.insertBefore(b, key); }
     let open = false; try{ open = x.open(); }catch(e){} const nm = x.name; b.hidden = !open; b.title = nm; b.setAttribute('aria-label', nm); b.classList.toggle('is-here', sec === x.key); b.toggleAttribute('aria-current', sec === x.key); });
   if(key) key.classList.toggle('is-here', sec === 'dungeons');
-  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2; }catch(e){} }); // the row scrolls: the current page's button is brought into view
+  requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ const pin = document.getElementById('homeNavBtn'), x = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft; nav.scrollLeft = Math.min(x - nav.clientWidth / 2 + cur.offsetWidth / 2, x - (pin && pin !== cur ? pin.offsetWidth + 6 : 0)); }catch(e){} }); // the row scrolls: the current page's button is brought into view // 2026-12-07 (TESTFIX33): measured inside the row (offsetLeft counted from the bar), never under the pinned 🏠
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 // NAV4:END

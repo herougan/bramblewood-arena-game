@@ -52,14 +52,19 @@ async function browser(){
     await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:120000}); await pg.waitForTimeout(2500);
     await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); 1");
     const MEASURE = `(()=>{ const box = id=>{ const e = document.getElementById(id); if(!e) return null; const cs = getComputedStyle(e); if(cs.display === 'none' || cs.visibility === 'hidden') return null;
-        const r = e.getBoundingClientRect(); return r.width && r.height ? {id, l:r.left, t:r.top, r:r.right, b:r.bottom} : null; };
+        const r = e.getBoundingClientRect(); if(!r.width || !r.height) return null;
+        // 2026-12-07 (TESTFIX33): NAV4 put 🏠 / 🗺️ / 🗝️ in the Tier 1 row, which scrolls sideways on a phone (docs/design/nav4-2026-12-06.md); a button is measured by
+        // the part the row shows (a part scrolled out is clipped, not on screen); one scrolled fully out is not on screen; the row itself must sit inside the viewport (below)
+        const row = e.parentElement && e.parentElement.closest('#nav4Tier1'); if(row){ const q = row.getBoundingClientRect(), l = Math.max(r.left, q.left), rr = Math.min(r.right, q.right);
+          return rr - l > 1 ? {id, l, t:r.top, r:rr, b:r.bottom, clipped: l > r.left + 0.5 || rr < r.right - 0.5} : null; }
+        return {id, l:r.left, t:r.top, r:r.right, b:r.bottom}; };
       const all = ['homeNavBtn', 'ui14MapNavBtn', 'arenaNavBtnPlay', 'forgeNavBtnPlay' /* 2026-10-19 (package U4) */, 'dungeonKeyBtnTop', 'settingsBtn', 'energyPill', 'accountChip' /* 2026-11-27 (UISWEEP3): the one top bar's ids */, 'conquestWorldBtn', 'conquestAdminBtn', 'conquestFsBtn', 'conquestHomeBtn'].map(box).filter(Boolean);
       // 2026-10-19 (package U3): the phone map strip is back on the cluster's line; its chips must not sit under any of these buttons
       const strip = (()=>{ const L = document.getElementById('conquestMapList'); if(!L || !box('conquestMapList')) return null; const lr = L.getBoundingClientRect(), cs = [...L.querySelectorAll('.conquest-map-item')].map(c=> c.getBoundingClientRect()).filter(r=> r.width && r.right > lr.left && r.left < lr.right); return cs.length ? {l: Math.max(lr.left, Math.min(...cs.map(r=> r.left))), r: Math.min(lr.right, Math.max(...cs.map(r=> r.right))), t: Math.min(...cs.map(r=> r.top)), b: Math.max(...cs.map(r=> r.bottom))} : null; })(); /* its chips */ if(strip) all.forEach(x=>{ if(x.id !== 'conquestWorldBtn' && x.id !== 'conquestFsBtn' && x.id !== 'conquestAdminBtn' && x.id !== 'conquestHomeBtn' && strip.r > x.l + 1 && strip.l < x.r - 1 && strip.t < x.b - 1 && x.t < strip.b - 1) all.hitStrip = (all.hitStrip || []).concat(x.id); });
       const hit = []; for(let i = 0; i < all.length; i++) for(let j = i + 1; j < all.length; j++){ const a = all[i], c = all[j]; if(a.l < c.r - 1 && c.l < a.r - 1 && a.t < c.b - 1 && c.t < a.b - 1) hit.push(a.id + '/' + c.id); }
       if(all.hitStrip) hit.push(...all.hitStrip.map(id=> 'strip/' + id));
-      const g = id=> all.find(x=> x.id === id); return {hit, fs: g('conquestFsBtn'), world: g('conquestWorldBtn'), admin: g('conquestAdminBtn'), home: g('conquestHomeBtn') || g('homeNavBtn'), /* the cluster's 🌰 (2026-10-19, package U3) */
-        inside: all.every(x=> x.l >= 0 && x.r <= innerWidth + 1 && x.t >= 0)}; })()`;
+      const g = id=> all.find(x=> x.id === id); return {hit, fs: g('conquestFsBtn'), world: g('conquestWorldBtn'), admin: g('conquestAdminBtn'), home: [g('conquestHomeBtn'), g('homeNavBtn')].find(x=> x && !x.clipped) /* the cluster's 🌰 (2026-10-19, package U3); TESTFIX33: whole, not clipped by the row */,
+        inside: all.every(x=> x.l >= 0 && x.r <= innerWidth + 1 && x.t >= 0) && (()=>{ const n = document.getElementById('nav4Tier1'); if(!n || getComputedStyle(n).display === 'none') return true; const q = n.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth + 1 && q.top >= 0; })()}; })()`;
     for(const admin of [false, true]) for(const imm of [false, true]) for(const [w, h] of SIZES){
       await pg.setViewportSize({width:w, height:h});
       await pg.evaluate(`(()=>{ adminModeEnabled = ${admin}; exitConquestImmersive(); playSubTab = 'conquest'; switchTab('play'); if(${imm}){ document.body.classList.add('conquest-immersive'); renderConquestSubTab(document.getElementById('playSubBody')); } return 1; })()`);

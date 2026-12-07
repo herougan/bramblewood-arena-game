@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 TESTFIX33: the 10 test failures new on CI this batch (NAV4, MAPSKILL, CIV2, FOLD9b, HUB7, RARPOW1)
+- **Phones: the 🏠 stays on screen.** NAV4's sideways-scrolling Tier 1 row scrolled the 🏠 off (Map at 360 px, Arena / Raid at 390): it is pinned at the row's start, and the row brings the current page's button in beside it (measured inside the row; it counted from the bar before).
+- Data: `canonical/unit-themes.json` regenerated (animal tags unchanged); `docs/balance/card-balance.json` records the advanced pool of RARPOW1's basic-only run (`card_balance.js --resume --report-only` on a progress file rebuilt from its rows; measured 0, complete false, rows unchanged).
+- Tests re-pointed: ux7 / ux8 / ux9 to MAPSKILL's category order (late skills last of the carried group), list1 to CIV2's dated Briar Glade adds, focus2 to the Bittern's FOLD9b Enfeeble 1, feel1 to HUB7's `relabel()` docs call, mobile-nav measures the Tier 1 row's buttons by the part the row shows (the 🏠 must be whole). No rule loosened.
+
 ## 2026-12-06 Packages CIV2 + SKSPREAD1 - the Briar Glade's civilised units; premieres spread over a map's first fights
 - Owner 21:44 items 6 and 7. The Briar Glade (Map 9) lists Terrier Pup and Land Tiller (Border Collie is 15-2's reward) and fields them in 12-3 and 12-4. Premieres spread by deck swaps on Maps 6 (5-1), 8 (7-1) and 18 (14-A-1). New `tools/skspread1_2026_12_06.js` (list per map), `tests/skspread1-2026-12-06.js` (no map shows all 3+ premieres in one fight). Maps 1, 2, 8 and 17 still show 3 in one fight (kept showcase and first-clear cards).
 

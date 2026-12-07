@@ -48,7 +48,8 @@ const hub = rd('tools', 'hub', 'build_hub.py');
 // 2026-12-06 (HUBTESTS): the owner's hub condensation moved the 💭 Feelings tab into 📖 Docs (HUB5X: CANON_DOCS lists feelings.md, docs() renders it with anchored sections and
 // search rows; the old tab id still opens Docs through the ALIAS in hub_app.js). Re-pointed: the tab button, panel, own anchors and search rows become the Docs entry; the Home link is dropped with Home.
 const hx = rd('tools', 'hub', 'hub5x_data.py');
-ok(/\('feelings\.md', '[^']*feel[^']*'\)/.test(hx) && /'docs\/' \+ f/.test(hx) && /anchor\(md\(t\), 'doc-' \+ slug\)/.test(hx) && /search\.append\(\['Doc'/.test(hx), 'hub: feelings.md is a Docs entry, rendered with anchored sections in the search');
+// 2026-12-07 (TESTFIX33): HUB7 wraps the rendered markdown in relabel() (game skill names) before anchor(); re-pointed to that call.
+ok(/\('feelings\.md', '[^']*feel[^']*'\)/.test(hx) && /'docs\/' \+ f/.test(hx) && /anchor\(relabel\(md\(t\), sn\) if sn else md\(t\), 'doc-' \+ slug\)/.test(hx) && /search\.append\(\['Doc'/.test(hx), 'hub: feelings.md is a Docs entry, rendered with anchored sections in the search');
 ok(/feelings: 'docs'/.test(rd('tools', 'hub', 'hub_app.js')) && /HX\.docs\(/.test(hub) && /id="p-docs"/.test(hub), 'hub: the old Feelings tab id opens Docs');
 const lib = rd('tools', 'hub', 'library.py');
 ok(/'feelings\.md': \('feelings', '💭 Feelings'\)/.test(lib), 'library: feelings.md links to its tab (canonical)');

@@ -99,7 +99,9 @@ const dealt = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.attU
 // 2026-11-25 (TESTFIX11): CARDVET1a took Harden off the Ladybird Guard (Poison Barbs 1) and Enfeeble off the Bittern (no Maps 0-20 row uses them)
 const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: ['meerkat-sentry'], enfeeble: [], brittle: ['glacier-wolf-pack']};
 { const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
-  ok(!by['ladybird-guard'].effects.harden && by['ladybird-guard'].effects.poisonBarbs === 1 && !by['booming-bittern'].effects.enfeeble, '6. CARDVET1a: Ladybird Guard Poison Barbs 1 (no Harden), Bittern without Enfeeble');
+  // 2026-12-07 (TESTFIX33): FOLD9b (owner FOLD9-1 b, 12-06 11:30) folded his Bittern redesign, Enfeeble 1 back on; re-pointed to the card's dated FOLD9b line
+  const bit = by['booming-bittern'], fold9b = /\(FOLD9b, FOLD9-1 b[^)]*\):[^\n]*Enfeeble 1/.test(bit.creatorNote || '');
+  ok(!by['ladybird-guard'].effects.harden && by['ladybird-guard'].effects.poisonBarbs === 1 && (fold9b ? bit.effects.enfeeble === 1 : !bit.effects.enfeeble), '6. CARDVET1a: Ladybird Guard Poison Barbs 1 (no Harden), Bittern without Enfeeble (FOLD9b: the owner\'s Enfeeble 1)');
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), BB = require('../bramblewood-budget.js');
   const pct = d=> Math.max(...[1, SC.levelOf(d)].map(L=> { const b = T.budget(d, {level: L}); return Math.max(b.x1 / b.N, b.x2 / b.N2); })) * 100;
   Object.entries(CARRIERS).forEach(([k, ids])=> ids.forEach(id=>{ const d = by[id];
