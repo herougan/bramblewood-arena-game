@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '542d7c82e568', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = '9d73dbea6e6e', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4803,7 +4803,7 @@ const Ambience = (()=>{
     current(){ return cur ? cur.kind : null; },
     setVolume(v){ vol = v; const c = C(); if(master && c) master.gain.setTargetAtTime(vol*LEVEL, c.currentTime, 0.1); if(vol <= 0){ retire(cur); cur = null; } else apply(); },
     duck(keep, holdMs){
-      try{ BattleMusic.duck(keep, holdMs); }catch(e){}
+      try{ Songbook.duck(keep, holdMs); }catch(e){}
       const c = C(); if(!master || !c || document.hidden) return;
       const t = c.currentTime, g = master.gain;
       try{ g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }catch(e){}
@@ -4812,289 +4812,178 @@ const Ambience = (()=>{
     },
   };
 })();
-const BATTLE_MUSIC_KEY = 'bramblewood_battle_music';
+const BATTLE_MUSIC_KEY = 'bramblewood_battle_music', CALM_MUSIC_KEY = 'bramblewood_calm_music';
 function musicLevel(key, def){ try{ const v = localStorage.getItem(key); if(v === 'off') return 0; if(v === 'on' || v == null) return def; const n = Number(v); return isFinite(n) ? Math.max(0, Math.min(1, n)) : def; }catch(e){ return def; } }
 function setMusicLevel(key, v){ try{ localStorage.setItem(key, String(Math.max(0, Math.min(1, v)))); }catch(e){} }
 function battleMusicVolume(){ return musicLevel(BATTLE_MUSIC_KEY, 0.6); }
-function battleMusicOn(){ return battleMusicVolume() > 0; }
-const BattleMusic = (()=>{
-  const C = ()=> (typeof SoundKit!=='undefined' && SoundKit.audioContext) ? SoundKit.audioContext() : null;
-  const LEVEL = 0.5;
-  const vol = ()=> battleMusicVolume();
-  const BANDS = {
-    legion: {bpm:84,  root:146.83, mode:[0,2,3,5,7,9,10], prog:[0,3,4,0], lead:'brass', perc:'drum', pad:'drone'},
-    beast:  {bpm:76,  root:110.00, mode:[0,2,3,5,7,8,10], prog:[0,5,3,4], lead:'brass', perc:'drum', pad:'drone'},
-    tribes: {bpm:104, root:293.66, mode:[0,2,4,7,9],      prog:[0,3,4,0], lead:'flute', perc:'shaker', pad:'air'},
-    folk:   {bpm:98,  root:261.63, mode:[0,2,4,7,9],      prog:[0,4,3,0], lead:'flute', perc:'shaker', pad:'air'},
-    road:   {bpm:96,  root:196.00, mode:[0,2,4,5,7,9,10], prog:[0,5,3,4], lead:'pluck', perc:'tap',    pad:'reed'},
-    hive:   {bpm:112, root:220.00, mode:[0,2,3,5,7,8,10], prog:[0,0,5,4], lead:'pluck', perc:'tap',    pad:'reed'},
-    deep:   {bpm:62,  root:98.00,  mode:[0,2,3,5,7,9,10], prog:[0,3,5,4], lead:'flute', perc:null,     pad:'drone'},
-  };
-  let st = null, master = null, noiseBuf = null;
-  const r = (a,b)=> a + Math.random()*(b-a);
-  const pick = a=> a[Math.floor(Math.random()*a.length)];
-  function out(c){ if(!master){ master = c.createGain(); master.gain.value = 0; master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); } return master; }
-  function noise(c){ if(noiseBuf) return noiseBuf; const n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for(let i=0;i<n;i++) d[i] = Math.random()*2-1; return (noiseBuf = b); }
-  const freqOf = (band, deg, oct)=>{ const m = band.mode, n = m.length; const o = Math.floor(deg/n) + (oct||0); return band.root * Math.pow(2, (m[((deg % n)+n)%n] + 12*o)/12); };
-  function env(c, g, t, a, peak, d){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
-  function osc(c, type, f, t, dur, peak, a, filt, detune){
-    const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; if(detune) o.detune.value = detune;
-    let node = o; if(filt){ const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = filt; o.connect(fl); node = fl; }
-    node.connect(g); g.connect(st.bus); env(c, g, t, a || 0.01, peak, dur); o.start(t); o.stop(t + (a||0.01) + dur + 0.05); return o;
-  }
-  function nz(c, t, dur, peak, type, f, q){ const s = c.createBufferSource(); s.buffer = noise(c); const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 0.8; const g = c.createGain(); s.connect(fl); fl.connect(g); g.connect(st.bus); env(c, g, t, 0.004, peak, dur); s.start(t, Math.random()*0.5); s.stop(t + dur + 0.05); }
-  const VOICE = {
-    brass: (c, f, t, d)=>{ osc(c, 'sawtooth', f, t, d, 0.05, 0.08, 900); osc(c, 'sawtooth', f, t, d, 0.03, 0.08, 700, 7); },
-    flute: (c, f, t, d)=>{ const o = osc(c, 'sine', f, t, d, 0.06, 0.05); const v = c.createOscillator(), vg = c.createGain(); v.frequency.value = 5.2; vg.gain.value = f*0.012; v.connect(vg); vg.connect(o.frequency); v.start(t); v.stop(t + d + 0.1); nz(c, t, 0.08, 0.012, 'bandpass', f*2, 2); },
-    pluck: (c, f, t, d)=>{ osc(c, 'triangle', f, t, Math.min(d, 0.45), 0.07, 0.003); osc(c, 'sine', f*2, t, 0.18, 0.02, 0.002); },
+function menuMusicVolume(){ return musicLevel(CALM_MUSIC_KEY, 0.6); }
+const SONGBOOK = {
+  menu: {name:'Morning Mood', by:'Grieg', place:'Main Menu', slider:'menu', bpm:84, beats:3,
+    ph:{A:{mel:'B5:1 G#5:.5 F#5:1 E5:.5 | F#5:1 G#5:.5 B5:1 G#5:.5 | F#5:1 E5:.5 F#5:.5 G#5:.5 F#5:.5 | G#5:1 B5:.5 G#5:1 B5:.5 | C#6:1 G#5:.5 C#6:1 B5:.5 | G#5:1 F#5:.5 E5:1.5 | r:3 | r:3',
+      fill:'r:18 | B4:1 G#4:.5 F#4:1 E4:.5 | F#4:1.5 D#4:1.5', ch:'E | E | E | E | A | E | E | B7sus4 B7'}},
+    form:[{ph:'A', lead:'flute', dyn:.6, acc:'arp68', bass:'root', fill:'clarinet'},
+      {ph:'A', lead:'oboe', oct:-12, dyn:.74, acc:'arp68', bass:'root5', counter:'flute', clo:76, chi:88, move:true, fill:'flute', foct:12, perc:'lilt'}]},
+  road: {name:'Greensleeves', by:'Traditional', place:'Map and road', slider:'menu', bpm:116, beats:3,
+    ph:{A:{mel:'C5:2 D5:1 | E5:1.5 F5:.5 E5:1 | D5:2 B4:1 | G4:1.5 A4:.5 B4:1 | C5:2 A4:1 | A4:1.5 G#4:.5 A4:1 | B4:2 G#4:1 | E4:2 A4:1', ch:'Am | C | G | Em | F | Dm | E | E'},
+      A2:{mel:'C5:2 D5:1 | E5:1.5 F5:.5 E5:1 | D5:2 B4:1 | G4:1.5 A4:.5 B4:1 | C5:1.5 B4:.5 A4:1 | G#4:1.5 F#4:.5 G#4:1 | A4:3 | r:3', ch:'Am | C | G | Em | Am | E | Am | Am G'},
+      B:{mel:'G5:3 | G5:1.5 F#5:.5 E5:1 | D5:2 B4:1 | G4:1.5 A4:.5 B4:1 | C5:2 A4:1 | A4:1.5 G#4:.5 A4:1 | B4:2 G#4:1 | E4:3', ch:'C | G | G | Em | F | Dm | E | E'},
+      B2:{mel:'G5:3 | G5:1.5 F#5:.5 E5:1 | D5:2 B4:1 | G4:1.5 A4:.5 B4:1 | C5:1.5 B4:.5 A4:1 | G#4:1.5 F#4:.5 G#4:1 | A4:3 | r:2 A4:1', ch:'C | G | G | Em | Am | E | Am | Am'}},
+    form:[{ph:'A', lead:'flute', dyn:.58, acc:'lute34', bass:'root'},
+      {ph:'A2', lead:'strings', dyn:.66, acc:'lute34', bass:'root5', counter:'clarinet', clo:55, chi:67, perc:'waltz'},
+      {ph:'B', lead:'oboe', dyn:.76, acc:'arp34', bass:'root5', counter:'clarinet', clo:55, chi:67, move:true, perc:'waltz'},
+      {ph:'B2', lead:'flute', dbl:'strings', doct:-12, dyn:.64, acc:'arp34', bass:'root', perc:'shake3'}]},
+  camp: {name:'Gymnopedie No. 1', by:'Satie', place:'Camp Grounds', slider:'menu', bpm:76, beats:3,
+    ph:{I:{mel:'r:12', ch:'Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7'},
+      M:{mel:'r:1 F#5:1 A5:1 | G5:1 F#5:1 C#5:1 | B4:1 C#5:1 D5:1 | A4:3 | F#4:12', ch:'Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7 | Gmaj7 | Dmaj7'}},
+    form:[{ph:'I', lead:'flute', dyn:.55, acc:'gymno', bass:'gymno'},
+      {ph:'M', lead:'flute', dyn:.6, acc:'gymno', bass:'gymno'},
+      {ph:'M', lead:'strings', dbl:'celesta', doct:12, dv:.3, dyn:.66, acc:'gymno', bass:'gymno', counter:'clarinet', clo:62, chi:74, move:true}]},
+  battle: {name:'Symphony No. 40', by:'Mozart', place:'Fights', slider:'battle', bpm:126, beats:4,
+    ph:{S:{mel:'D5:1 Eb5:.5 D5:.5 D5:1 Eb5:.5 D5:.5 | D5:1 Bb5:1 r:1 Bb5:.5 A5:.5 | G5:1 G5:.5 F5:.5 Eb5:1 Eb5:.5 D5:.5 | C5:1 C5:1 r:1 D5:.5 C5:.5 | C5:1 D5:.5 C5:.5 C5:1 D5:.5 C5:.5 | C5:1 A5:1 r:1 A5:.5 G5:.5 | F#5:1 F#5:.5 Eb5:.5 D5:1 D5:.5 C5:.5 | Bb4:1 Bb4:1 r:1 Eb5:.5 D5:.5',
+      ch:'Gm | Gm | Cm | D7 | D7 | D7 | D7 | Gm'}},
+    form:[{ph:'S', lead:'strings', dyn:.6, acc:'pulse8', bass:'beat', perc:'pulse'},
+      {ph:'S', lead:'strings', dbl:'flute', doct:12, dv:.4, dyn:.72, acc:'pulse8', bass:'beat', counter:'horn', clo:55, chi:67, move:true, perc:'drive'}]},
+  boss: {name:'In the Hall of the Mountain King', by:'Grieg', place:'Boss and elite fights', slider:'battle', bpm:132, beats:4, bo:1,
+    ph:{K:{mel:'B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:1 | E#4:.5 C#4:.5 E#4:1 E4:.5 C4:.5 E4:1 | B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:.5 B4:.5 | A4:.5 F#4:.5 D4:.5 F#4:.5 A4:2', ch:'Bm | C#7 C | Bm | D'}},
+    form:[{ph:'K', lead:'clarinet', dyn:.56, bass:'beat', perc:'stalk'},
+      {ph:'K', lead:'oboe', dbl:'clarinet', doct:-12, dv:.5, dyn:.66, bass:'beat', perc:'stalk', counter:'horn', clo:50, chi:62},
+      {ph:'K', lead:'strings', oct:12, dbl:'oboe', dyn:.8, acc:'pulse8', bass:'ost8', counter:'horn', clo:50, chi:62, move:true, perc:'storm'},
+      {ph:'K', lead:'strings', oct:12, dbl:'celesta', doct:12, dv:.35, dyn:.72, acc:'pulse8', bass:'ost8', counter:'horn', clo:50, chi:62, perc:'storm'}]},
+  victory: {name:'Ode to Joy', by:'Beethoven', place:'Victory', slider:'battle', sting:true, bpm:144, beats:4,
+    ph:{V:{mel:'F#5:1 F#5:1 G5:1 A5:1 | A5:1 G5:1 F#5:1 E5:1 | D5:1 D5:1 E5:1 F#5:1 | E5:1.5 D5:.5 D5:2 | r:4', ch:'D | D A | D | A7 D | D'}},
+    form:[{ph:'V', lead:'flute', dbl:'strings', doct:-12, dv:.6, dyn:.8, acc:'roll', bass:'root', counter:'horn', clo:57, chi:69, perc:'fanfare'}]},
+  defeat: {name:'Funeral March', by:'Chopin', place:'Defeat', slider:'battle', sting:true, bpm:76, beats:4,
+    ph:{D:{mel:'Bb4:1 Bb4:.75 Bb4:.25 Bb4:2 | Db5:.75 C5:.25 C5:.75 Bb4:.25 Bb4:.75 A4:.25 Bb4:1 | r:4', ch:'Bbm | Bbm F | Bbm'}},
+    form:[{ph:'D', lead:'strings', oct:-12, dbl:'clarinet', dv:.5, dyn:.6, bass:'root', perc:'dirge'}]},
+};
+const Music2 = (()=>{
+  const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11}, QUAL = {'':[0,4,7], m:[0,3,7], '7':[0,4,7,10], maj7:[0,4,7,11], m7:[0,3,7,10], dim:[0,3,6], sus4:[0,5,7], '7sus4':[0,5,7,10]};
+  const acc = s=> s === '#' ? 1 : s === 'b' ? -1 : 0, pcOf = s=> (PC[s[0]] + acc(s[1]) + 12) % 12;
+  const midiOf = s=>{ const m = /^([A-G])([#b]?)(-?\d)$/.exec(s); return 12*(+m[3] + 1) + PC[m[1]] + acc(m[2]); };
+  const tokens = str=> str.split(/[\s|]+/).filter(Boolean).map(t=>{ const [n, d] = t.split(':'); return [n === 'r' ? null : midiOf(n), +d]; });
+  function chordsOf(str, B){ return str.split('|').flatMap((bar, i)=>{ const syms = bar.trim().split(/\s+/); return syms.map((sym, k)=>{
+    const m = /^([A-G][#b]?)(maj7|m7|7sus4|sus4|dim|m|7)?(?:\/([A-G][#b]?))?$/.exec(sym), root = pcOf(m[1]);
+    return {sym, b: i*B + k*B/syms.length, d: B/syms.length, root, iv: QUAL[m[2] || ''], bass: m[3] ? pcOf(m[3]) : root}; }); }); }
+  function tone(s, x, isBass){ const oct = Math.floor(x + 1e-6), i = Math.round((x - oct)*10), n = s.iv.length;
+    return 12*(oct + 1) + (isBass && !i ? s.bass : s.root + (i < n ? s.iv[i] : s.iv[i - n] + 12)); }
+  const ACC = {
+    arp68: {inst:'harp', ev:[[0,3.0,.7],[.5,3.2,.5],[1,4.0,.55],[1.5,4.1,.5],[2,4.2,.55],[2.5,4.1,.45]]},
+    arp34: {inst:'harp', ev:[[0,3.0,.7],[1,3.2,.5],[1.5,4.0,.45],[2,4.1,.5],[2.5,4.0,.4]]},
+    lute34: {inst:'lute', ev:[[0,3.0,.75],[1,[3.2,4.0,4.1],.5],[2,[3.2,4.0,4.1],.45]]},
+    gymno: {inst:'harp', ev:[[1,[3.1,3.2,3.3],.55],[2,[3.1,3.2,3.3],.45]]},
+    pulse8: {inst:'pizz', ev:[0,.5,1,1.5,2,2.5,3,3.5].map((b, k)=> [b, [3.1,3.2], k % 2 ? .35 : .5])},
+    roll: {inst:'harp', ev:[[0,[3.0,3.2,4.0,4.1,4.2,5.0],.6]]},
   };
   const PERC = {
-    drum:   (c, t, s, lvl)=>{ if([0, 6, 8, 11].includes(s) || (lvl > 1 && s === 14)){ const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(s % 8 ? 110 : 85, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.22); o.connect(g); g.connect(st.bus); env(c, g, t, 0.004, s % 8 ? 0.10 : 0.16, 0.26); o.start(t); o.stop(t + 0.32); nz(c, t, 0.05, 0.03, 'lowpass', 900); } },
-    shaker: (c, t, s, lvl)=>{ if(s % 2 === 0 || lvl > 1) nz(c, t, 0.05, s % 4 === 2 ? 0.035 : 0.018, 'highpass', 6500); if(lvl > 1 && (s === 4 || s === 12)){ nz(c, t, 0.08, 0.05, 'bandpass', 1500, 1.4); nz(c, t + 0.012, 0.06, 0.03, 'bandpass', 1300, 1.4); } },
-    tap:    (c, t, s, lvl)=>{ if(s % 4 === 0) nz(c, t, 0.06, 0.04, 'bandpass', s % 8 ? 2400 : 900, 3); if(lvl > 1 && s % 4 === 2) nz(c, t, 0.03, 0.02, 'highpass', 5000); },
+    lilt: [[0,'drum',.4],[1.5,'shaker',.45],[2,'shaker',.3],[2.5,'shaker',.35]],
+    waltz: [[0,'drum',.45],[1,'shaker',.35],[2,'shaker',.3]],
+    shake3: [[1,'shaker',.35],[2,'shaker',.3]],
+    pulse: [[0,'drum',.4],[2,'drum',.3],[1,'tick',.3],[3,'tick',.3]],
+    drive: [[0,'drum',.5],[2,'drum',.4],[1,'tick',.3],[3,'tick',.3],[.5,'shaker',.25],[1.5,'shaker',.3],[2.5,'shaker',.25],[3.5,'shaker',.3]],
+    stalk: [[0,'drum',.45],[2,'drum',.35],[1,'tick',.25],[3,'tick',.3]],
+    storm: [[0,'timp',.6],[1,'drum',.4],[2,'drum',.5],[3,'drum',.4],[3.5,'drum',.3],[.5,'shaker',.3],[1.5,'shaker',.3],[2.5,'shaker',.3],[3.5,'shaker',.35]],
+    fanfare: [[0,'timp',.5]],
+    dirge: [[0,'drum',.45],[1,'drum',.25],[2,'drum',.35],[3,'drum',.25]],
   };
-  const PAD = {
-    drone: (c, band, deg, t, d)=>{ osc(c, 'sawtooth', freqOf(band, deg, -1), t, d, 0.022, 0.6, 380); osc(c, 'sine', freqOf(band, deg + 4, -1), t, d, 0.016, 0.6); },
-    air:   (c, band, deg, t, d)=>{ [0, 2, 4].forEach(k=> osc(c, 'sine', freqOf(band, deg + k, 0), t, d, 0.012, 0.5)); },
-    reed:  (c, band, deg, t, d)=>{ [0, 2, 4].forEach(k=>{ const f = freqOf(band, deg + k, 0); osc(c, 'sawtooth', f, t, d, 0.008, 0.25, 1400, -6); osc(c, 'sawtooth', f, t, d, 0.008, 0.25, 1400, 6); }); },
+  const BASS = {
+    root: (s, put)=> put(s.b, 0, s.d*0.97, .75),
+    root5: (s, put)=>{ if(s.d < 2) return put(s.b, 0, s.d*0.95, .75); put(s.b, 0, s.d/2*0.95, .75); put(s.b + s.d/2, .2, s.d/2*0.95, .6); },
+    beat: (s, put)=>{ for(let b = 0; b < s.d - 1e-6; b++) put(s.b + b, b % 2 ? .2 : 0, 0.7, b ? .55 : .75); },
+    ost8: (s, put)=>{ for(let b = 0; b < s.d - 1e-6; b += 0.5) put(s.b + b, 0, 0.4, b % 1 ? .45 : .65); },
+    gymno: (s, put)=> put(s.b, 0, s.d*0.95, .6),
   };
-  let previewLvl = null;
-  function intensity(){
-    if(previewLvl != null) return previewLvl;
-    const m = typeof matchState !== 'undefined' ? matchState : null; if(!m) return 0;
-    let lo = 1; try{ [1, 2].forEach(p=>{ const h = m.players[p].hq; lo = Math.min(lo, h.hp / h.maxHp); }); }catch(e){}
-    if((typeof suddenDeathSky === 'function' && suddenDeathSky(m)) || lo < 0.3) return 2;
-    return (m.round >= 5 || lo < 0.6) ? 1 : 0;
+  const MIX = {mel:[1, 0, .32], dbl:[.75, .12, .4], counter:[.8, -.28, .4], padL:[.9, -.45, .5], padR:[.9, .45, .5], acc:[.85, .3, .42], bass:[1, 0, .08], perc:[.75, -.12, .18]};
+  function seeded(s){ return ()=>{ s = (s*16807) % 2147483647; return (s - 1)/2147483646; }; }
+  const hash = k=> Array.from(k).reduce((h, ch)=> (h*31 + ch.charCodeAt(0)) % 2147483646, 7) + 1;
+  function arrange(key, lite){
+    const P = SONGBOOK[key], spb = 60/P.bpm, B = P.beats, R = seeded(hash(key)), ev = [];
+    let bar0 = 0;
+    P.form.forEach(S=>{
+      const ph = P.ph[S.ph], segs = chordsOf(ph.ch, B), n = segs.length ? Math.round((segs[segs.length - 1].b + segs[segs.length - 1].d)/B) : 0;
+      const segAt = b=> segs.find(s=> b < s.b + s.d - 1e-6) || segs[segs.length - 1];
+      const add = (inst, part, b, m, dB, vel, jit)=>{ const sw = 0.88 + 0.12*Math.sin(Math.PI*(Math.floor(b/B) + 0.5)/n);
+        ev.push({inst, part, t: (bar0*B + b)*spb + (R()*2 - 1)*jit, f: 440*Math.pow(2, (m - 69)/12), d: dB*spb, v: Math.min(1, vel*(S.dyn || 0.7)*sw*(1 + (R()*2 - 1)*0.07))}); };
+      const line = (str, inst, part, oct, vel)=>{ let b = 0; tokens(str).forEach(([m, d])=>{ if(m != null) add(inst, part, b, m + (oct || 0), d*0.95, vel, 0.008); b += d; }); };
+      line(ph.mel, S.lead, 'mel', S.oct, 0.9);
+      for(let i = 0, k = 0; i < segs.length; k++){ let j = i, d = 0; while(j < segs.length && segs[j].sym === segs[i].sym){ d += segs[j].d; j++; }
+        const s = segs[i]; s.iv.forEach((iv, q)=> add('pad', (q + k) % 2 ? 'padR' : 'padL', s.b, 55 + ((s.root + iv + 5) % 12), d + 0.15, 0.55, 0.01)); i = j; }
+      segs.forEach(s=> BASS[S.bass || 'root'](s, (b, x, dB, vel)=> add('bass', 'bass', b, tone(s, x + (P.bo || 2), true), dB, vel, 0.004)));
+      if(lite) return void(bar0 += n);
+      if(S.dbl) line(ph.mel, S.dbl, 'dbl', S.doct, S.dv || 0.45);
+      if(S.fill && ph.fill) line(ph.fill, S.fill, 'counter', S.foct, 0.6);
+      if(S.counter){ let prev = null; const near = (s, avoid)=>{ const c = []; [1, 3, 2, 0].forEach(q=>{ if(q >= s.iv.length) return; const pc = (s.root + s.iv[q]) % 12; for(let m = S.clo; m <= S.chi; m++) if(m % 12 === pc && m !== avoid) c.push(m); });
+          return prev == null ? c[0] : c.reduce((a, m)=> Math.abs(m - prev) < Math.abs(a - prev) ? m : a, c[0]); };
+        segs.forEach(s=>{ const halves = S.move && s.d >= 2 ? 2 : 1; for(let h = 0; h < halves; h++){ const m = near(s, h ? prev : null); if(m == null) continue; add(S.counter, 'counter', s.b + h*s.d/halves, m, s.d/halves*0.96, 0.55, 0.01); prev = m; } }); }
+      if(S.acc){ const A = ACC[S.acc]; for(let bar = 0; bar < n; bar++) A.ev.forEach(([b, x, vel])=>{ const bb = bar*B + b, s = segAt(bb); [].concat(x).forEach((y, q)=> add(A.inst, 'acc', bb + q*0.02/spb, tone(s, y), 1.2, vel, 0.004)); }); }
+      if(S.perc) for(let bar = 0; bar < n; bar++) PERC[S.perc].forEach(([b, inst, vel])=>{ const bb = bar*B + b; add(inst, 'perc', bb, inst === 'timp' ? tone(segAt(bb), 2.0, true) : 50, 0.3, vel, 0.003); });
+      bar0 += n;
+    });
+    const L = bar0*B*spb;
+    ev.forEach(e=>{ if(e.t < 0) e.t = P.sting ? 0 : e.t + L; });
+    return {L, ev, sting: !!P.sting};
   }
-  function stillWanted(){ if(previewLvl != null) return vol() > 0; const m = typeof matchState !== 'undefined' ? matchState : null; return !!(m && !m.over && !m.testKit && currentTab === 'play' && battleMusicOn() && vol() > 0); }
-  function scheduleBar(c, t0){
-    const band = st.band, lvl = st.lvl = intensity(), spb = 60 / (band.bpm * (lvl > 1 ? 1.06 : 1) * (st.slow > 0 ? 0.85 : 1)), step = spb / 4; if(st.slow > 0) st.slow--;
-    const deg = band.prog[st.bar % band.prog.length], barLen = step*16;
-    PAD[band.pad](c, band, deg, t0, barLen*0.95);
-    let last = deg + 7;
-    for(let s = 0; s < 16; s++){
-      const t = t0 + s*step + (s % 2 ? step*0.08 : 0);
-      if(band.perc && lvl >= 1) PERC[band.perc](c, t, s, lvl);
-      if(lvl >= 2 && s % 4 === 0) osc(c, band.pad === 'air' ? 'triangle' : 'sine', freqOf(band, deg + (s === 8 ? 4 : 0), -2), t, step*3, 0.07, 0.01, 600);
-      const grid = band.lead === 'pluck' ? 2 : lvl >= 2 ? 2 : 4;
-      const chance = band.lead === 'pluck' ? 0.75 : [0.35, 0.5, 0.7][lvl];
-      if(s % grid === 0 && Math.random() < chance){
-        last = Math.max(deg + 3, Math.min(deg + 11, last + pick([-2, -1, -1, 1, 1, 2, 0, 4 - (last - deg) % 7])));
-        if(band.lead === 'pluck' && s % 4 === 2) last = deg + pick([2, 4, 7]);
-        VOICE[band.lead](c, freqOf(band, last, 0), t, step*grid*(band.lead === 'pluck' ? 0.9 : 1.6));
-      }
-    }
-    st.bar++;
-    return t0 + barLen;
-  }
-  function tick(){
-    if(!st) return;
-    const c = C(); if(!c || c.state !== 'running') return;
-    if(!stillWanted()){ stop(); return; }
-    if(document.hidden) return;
-    while(st.next < c.currentTime + 0.6) st.next = scheduleBar(c, Math.max(st.next, c.currentTime + 0.05));
-  }
-  function play(people){
-    if(!battleMusicOn() || vol() <= 0) return;
-    const band = BANDS[people] || BANDS.folk;
-    if(st && st.band === band) return;
-    const c = C(); if(!c) return;
-    if(st) stop(true);
-    const bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.exponentialRampToValueAtTime(1, c.currentTime + 2.5);
-    const lp = c.createBiquadFilter(), dl = c.createDelay(0.05); lp.type = 'lowpass'; lp.frequency.value = 18000; dl.delayTime.value = 0.008; bus.connect(lp); lp.connect(dl); dl.connect(out(c));
-    master.gain.setTargetAtTime(vol()*LEVEL, c.currentTime, 0.2);
-    st = {band, bus, lp, dl, bar:0, lvl:0, slow:0, next: c.currentTime + 0.3, timer: setInterval(tick, 150)};
-  }
-  function stop(quick){
-    if(!st) return; const s = st; st = null; clearInterval(s.timer);
-    const c = C(); if(!c) return;
-    try{ s.bus.gain.cancelScheduledValues(c.currentTime); s.bus.gain.setValueAtTime(Math.max(0.0001, s.bus.gain.value), c.currentTime); s.bus.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (quick ? 0.4 : 1.8)); }catch(e){}
-    setTimeout(()=>{ try{ s.bus.disconnect(); s.dl.disconnect(); }catch(e){} }, quick ? 600 : 2200);
-  }
-  function warp(ms){
-    const c = C(); if(!c || !st || !st.dl || vol() <= 0 || !battleMusicOn()) return false; try{ if(reducedMotion()) return false; }catch(e){}
-    const t = c.currentTime, d = Math.max(0.3, (ms || 900)/1000), lfo = c.createOscillator(), dep = c.createGain();
-    lfo.frequency.value = 3; dep.gain.setValueAtTime(0, t); dep.gain.linearRampToValueAtTime(0.0012, t + 0.15); dep.gain.setValueAtTime(0.0012, t + d - 0.2); dep.gain.linearRampToValueAtTime(0, t + d);
-    lfo.connect(dep); dep.connect(st.dl.delayTime); lfo.start(t); lfo.stop(t + d + 0.05); lfo.onended = ()=>{ try{ dep.disconnect(); }catch(e){} };
-    const f = st.lp.frequency; f.cancelScheduledValues(t); f.setValueAtTime(18000, t); f.exponentialRampToValueAtTime(700, t + d*0.5); f.exponentialRampToValueAtTime(18000, t + d);
-    st.slow = 1; return true;
-  }
-  return {
-    play, stop, warp,
-    preview(people, lvl){ if(people == null){ previewLvl = null; stop(); return; } previewLvl = Math.max(0, Math.min(2, lvl|0)); if(st) stop(); setTimeout(()=> play(people), st ? 400 : 0); },
-    playing(){ return st ? Object.keys(BANDS).find(k=> BANDS[k] === st.band) : null; },
-    level(){ return st ? st.lvl : null; },
-    setVolume(v){ const c = C(); if(master && c) master.gain.setTargetAtTime(v*LEVEL, c.currentTime, 0.1); if(v <= 0) stop(); },
-    duck(keep, holdMs){ const c = C(); if(!master || !c || !st) return; const t = c.currentTime, g = master.gain; try{ g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }catch(e){} g.setTargetAtTime(vol()*LEVEL*(keep == null ? 0.5 : keep), t, 0.02); g.setTargetAtTime(vol()*LEVEL, t + (holdMs || 300)/1000, 0.25); },
+  let R = Math.random;
+  function osc(c, type, f, t, stop, det){ const o = c.createOscillator(); o.type = type; o.frequency.value = f; if(det) o.detune.value = det; o.start(t); o.stop(stop); return o; }
+  function env(c, t, a, peak, end, rel){ const g = c.createGain(), p = g.gain, e = Math.max(t + a, end); p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + a); p.setValueAtTime(peak, e); p.setTargetAtTime(0, e, rel/3); return g; }
+  function decay(c, t, peak, tau){ const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 0.003); g.gain.setTargetAtTime(0, t + 0.003, tau); return g; }
+  function vib(c, t, stop, f, depth, delay, rate){ const l = osc(c, 'sine', rate, t, stop), g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(f*depth, t + delay); l.connect(g); return g; }
+  function lowpass(c, f, q){ const b = c.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = f; b.Q.value = q || 0.5; return b; }
+  function noise(c, nz, t, stop, type, f, q){ const n = c.createBufferSource(); n.buffer = nz; n.loop = true; const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; n.connect(b); n.start(t, R()*0.5); n.stop(stop); return b; }
+  function bowed(c, o, t, f, d, v, a, r, peak){ const end = t + d, stop = end + r*1.6, lp = lowpass(c, Math.min(5200, 500 + f*3)*(0.7 + 0.5*v), 0.4), g = env(c, t, a, peak*v, end, r), vb = vib(c, t, stop, f, 0.0035, a + 0.25, 4.6 + R()*0.8);
+    [-7, 7].forEach(det=>{ const s = osc(c, 'sawtooth', f, t, stop, det); vb.connect(s.frequency); s.connect(lp); }); lp.connect(g); g.connect(o); return stop; }
+  function pluck(c, o, t, f, v, type, tau, bright, peak){ const s = osc(c, type, f, t, t + tau*4), lp = lowpass(c, 1, 0.8), g = decay(c, t, peak*v, tau);
+    lp.frequency.setValueAtTime(Math.min(9000, f*bright)*(0.6 + 0.6*v), t); lp.frequency.setTargetAtTime(Math.max(200, f*1.5), t, tau*0.35); s.connect(lp); lp.connect(g); g.connect(o); return t + tau*4; }
+  const INST = {
+    strings: (c, o, t, f, d, v)=> bowed(c, o, t, f, d, v, 0.09, 0.3, 0.085),
+    pad: (c, o, t, f, d, v)=> bowed(c, o, t, f, d, v, 0.7, 1.0, 0.045),
+    flute(c, o, t, f, d, v, nz){ const end = t + d, stop = end + 0.25, g = env(c, t, 0.07, 0.11*v, end, 0.15), vb = vib(c, t, stop, f, 0.005, 0.45, 5.1), s = osc(c, 'sine', f, t, stop), tr = osc(c, 'triangle', f, t, stop), tg = c.createGain(), ng = c.createGain();
+      tg.gain.value = 0.22; ng.gain.value = 0.12; vb.connect(s.frequency); vb.connect(tr.frequency); s.connect(g); tr.connect(tg); tg.connect(g); noise(c, nz, t, stop, 'bandpass', Math.min(9000, f*2), 1.2).connect(ng); ng.connect(g); g.connect(o); return stop; },
+    oboe(c, o, t, f, d, v){ const end = t + d, stop = end + 0.2, g = env(c, t, 0.05, 0.075*v, end, 0.12), vb = vib(c, t, stop, f, 0.004, 0.35, 5.4), s = osc(c, 'sawtooth', f, t, stop), pk = c.createBiquadFilter(), lp = lowpass(c, Math.min(3200, f*4.5)*(0.75 + 0.35*v));
+      pk.type = 'peaking'; pk.frequency.value = 1150; pk.Q.value = 1.4; pk.gain.value = 7; vb.connect(s.frequency); s.connect(pk); pk.connect(lp); lp.connect(g); g.connect(o); return stop; },
+    clarinet(c, o, t, f, d, v){ const end = t + d, g = env(c, t, 0.05, 0.07*v, end, 0.1), s = osc(c, 'square', f, t, end + 0.16), lp = lowpass(c, Math.min(2200, f*3)*(0.7 + 0.4*v)); s.connect(lp); lp.connect(g); g.connect(o); return end + 0.16; },
+    horn(c, o, t, f, d, v){ const end = t + d, stop = end + 0.3, g = env(c, t, 0.08, 0.09*v, end, 0.18), s = osc(c, 'triangle', f, t, stop), w = osc(c, 'sawtooth', f, t, stop, 4), wg = c.createGain(), lp = lowpass(c, 1, 0.6), top = Math.min(1600, f*4)*(0.6 + 0.5*v);
+      wg.gain.value = 0.3; lp.frequency.setValueAtTime(top*0.4, t); lp.frequency.linearRampToValueAtTime(top, t + 0.09); lp.frequency.setTargetAtTime(top*0.7, t + 0.09, 0.3); s.connect(lp); w.connect(wg); wg.connect(lp); lp.connect(g); g.connect(o); return stop; },
+    harp(c, o, t, f, d, v){ const tau = 0.35 + 0.5*Math.sqrt(220/f), h = osc(c, 'sine', f*2, t, t + tau*2), hg = decay(c, t, 0.025*v, tau*0.4); h.connect(hg); hg.connect(o); return pluck(c, o, t, f, v, 'triangle', tau, 10, 0.12); },
+    lute: (c, o, t, f, d, v)=> pluck(c, o, t, f, v, 'sawtooth', 0.28 + 0.2*Math.sqrt(220/f), 6, 0.07),
+    pizz: (c, o, t, f, d, v)=> pluck(c, o, t, f, v, 'triangle', 0.13, 5, 0.1),
+    celesta(c, o, t, f, d, v){ [[1, 0.07, 1.1], [2, 0.022, 0.45], [4.02, 0.008, 0.18]].forEach(([k, a, tau])=>{ const s = osc(c, 'sine', f*k, t, t + tau*4), g = decay(c, t, a*v, tau); s.connect(g); g.connect(o); }); return t + 4.4; },
+    bass(c, o, t, f, d, v){ const end = Math.max(t + d, t + 0.03), stop = end + 0.25, g = c.createGain(), p = g.gain, pk = 0.2*v, s = osc(c, 'sine', f, t, stop), tr = osc(c, 'triangle', f, t, stop), tg = c.createGain(), lp = lowpass(c, 520);
+      p.setValueAtTime(0, t); p.linearRampToValueAtTime(pk, t + 0.012); p.setTargetAtTime(pk*0.6, t + 0.012, 0.25); p.setTargetAtTime(0, end, 0.05); tg.gain.value = 0.45; s.connect(lp); tr.connect(tg); tg.connect(lp); lp.connect(g); g.connect(o); return stop; },
+    drum(c, o, t, f, d, v, nz){ const s = osc(c, 'sine', 1, t, t + 0.6), g = decay(c, t, 0.32*v, 0.1), ng = decay(c, t, 0.12*v, 0.025); s.frequency.setValueAtTime(140, t); s.frequency.exponentialRampToValueAtTime(70, t + 0.12); s.connect(g); g.connect(o); noise(c, nz, t, t + 0.2, 'lowpass', 1100, 0.7).connect(ng); ng.connect(o); return t + 0.6; },
+    timp(c, o, t, f, d, v, nz){ const s = osc(c, 'sine', f, t, t + 2.5), g = decay(c, t, 0.3*v, 0.5), ng = decay(c, t, 0.08*v, 0.05); s.frequency.setTargetAtTime(f*0.97, t, 0.3); s.connect(g); g.connect(o); noise(c, nz, t, t + 0.3, 'lowpass', 400, 0.7).connect(ng); ng.connect(o); return t + 2.5; },
+    shaker(c, o, t, f, d, v, nz){ const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16*v, t + 0.014); g.gain.setTargetAtTime(0, t + 0.014, 0.028); noise(c, nz, t, t + 0.18, 'bandpass', 6800, 0.9).connect(g); g.connect(o); return t + 0.18; },
+    tick(c, o, t, f, d, v){ const s = osc(c, 'sine', 1250, t, t + 0.1), g = decay(c, t, 0.06*v, 0.014); s.connect(g); g.connect(o); return t + 0.1; },
   };
+  function hall(c){ const sr = c.sampleRate, n = Math.floor(sr*2), pre = Math.floor(sr*0.018), b = c.createBuffer(2, n, sr);
+    for(let ch = 0; ch < 2; ch++){ const d = b.getChannelData(ch); let lp = 0; for(let i = pre; i < n; i++){ const x = (i - pre)/(n - pre), k = 0.35 + 0.55*x; lp += (1 - k)*((R()*2 - 1) - lp); d[i] = lp*Math.pow(1 - x, 2.2); } } return b; }
+  const TAIL = 2.4, TARGET_RMS = 0.14, WIN = 1;
+  const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 1500}) : setTimeout(f, 30);
+  function render(key, o){ o = o || {};
+    const OC = typeof OfflineAudioContext !== 'undefined' ? OfflineAudioContext : (typeof webkitOfflineAudioContext !== 'undefined' ? webkitOfflineAudioContext : null);
+    if(!SONGBOOK[key] || !OC) return Promise.resolve(null);
+    const plan = arrange(key, !!o.lite), sr = o.sr || 32000, solo = o.part ? new Set([].concat(o.part)) : null;
+    let oc; try{ oc = new OC(2, Math.ceil((plan.L + TAIL)*sr), sr); }catch(e){ oc = new OC(2, Math.ceil((plan.L + TAIL)*44100), 44100); }
+    const myR = R = seeded(hash(key) + 1);
+    const nz = oc.createBuffer(1, oc.sampleRate, oc.sampleRate), nd = nz.getChannelData(0); for(let i = 0; i < nd.length; i++) nd[i] = R()*2 - 1;
+    const out = oc.createGain(); out.connect(oc.destination);
+    let verb = null; if(!o.lite && !solo){ verb = oc.createConvolver(); verb.buffer = hall(oc); const w = oc.createGain(); w.gain.value = 0.5; verb.connect(w); w.connect(out); }
+    const buses = {}, bus = part=>{ if(buses[part]) return buses[part]; const [lv, pan, send] = MIX[part], g = oc.createGain(), p = oc.createStereoPanner(); g.gain.value = lv; p.pan.value = pan; g.connect(p); p.connect(out);
+      if(verb){ const s = oc.createGain(); s.gain.value = send; p.connect(s); s.connect(verb); } return (buses[part] = g); };
+    const ev = (solo ? plan.ev.filter(e=> solo.has(e.part.replace(/^pad[LR]$/, 'pad'))) : plan.ev).slice().sort((a, b)=> a.t - b.t), total = plan.L + TAIL, live = [], t0 = Date.now();
+    let i = 0, built = 0;
+    const sched = upTo=>{ const s0 = Date.now(); R = myR; while(i < ev.length && ev[i].t < upTo){ const e = ev[i++], vg = oc.createGain(); vg.connect(bus(e.part)); live.push([vg, INST[e.inst](oc, vg, e.t, e.f, e.d, e.v, nz)]); } built += Date.now() - s0; };
+    return new Promise((res, rej)=> idle(()=>{ try{ sched(WIN + 0.25);
+      for(let s = WIN; s < total - 0.1; s += WIN) oc.suspend(s).then(()=>{ try{ for(let k = live.length - 1; k >= 0; k--) if(live[k][1] < s){ live[k][0].disconnect(); live.splice(k, 1); } sched(s + WIN + 0.25); }catch(err){ rej(err); } oc.resume(); });
+      oc.startRendering().then(buf=>{ const N = Math.round(plan.L*buf.sampleRate);
+        for(let ch = 0; ch < buf.numberOfChannels; ch++){ const d = buf.getChannelData(ch); if(!plan.sting) for(let k = N; k < d.length; k++) d[k - N] += d[k]; }
+        let sum = 0, cnt = 0, pk = 0; const a = buf.getChannelData(0), b = buf.getChannelData(1), end = plan.sting ? a.length : N;
+        for(let k = 0; k < end; k += 7){ const x = Math.max(Math.abs(a[k]), Math.abs(b[k])); sum += a[k]*a[k] + b[k]*b[k]; cnt += 2; if(x > pk) pk = x; }
+        const rms = Math.sqrt(sum/Math.max(1, cnt)) || 1e-9;
+        res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.9/Math.max(pk, 1e-9)), rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
+    }catch(err){ rej(err); } }));
+  }
+  return {render, arrange, chordsOf, tokens, midiOf};
 })();
-const CALM_MUSIC_KEY = 'bramblewood_calm_music';
-function menuMusicVolume(){ return musicLevel(CALM_MUSIC_KEY, 0.6); }
-function calmMusicOn(){ return menuMusicVolume() > 0; }
-const CalmMusic = (()=>{
-  const C = ()=> (typeof SoundKit!=='undefined' && SoundKit.audioContext) ? SoundKit.audioContext() : null;
-  const LEVEL = 0.55;
-  const vol = ()=> menuMusicVolume();
-  const MAJOR = [0,2,4,5,7,9,11];
-  const KEYS = [146.83, 130.81, 164.81, 174.61, 196.00];
-  const PROGS = [[0,5,3,4],[0,3,5,4],[5,3,0,4],[0,2,3,3],[3,0,4,5]];
-  let st = null, master = null, verb = null;
-  const r = (a,b)=> a + Math.random()*(b-a), pick = a=> a[Math.floor(Math.random()*a.length)];
-  function out(c){
-    if(master) return master;
-    master = c.createGain(); master.gain.value = 0; master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination);
-    try{
-      const n = Math.floor(c.sampleRate*3.2), b = c.createBuffer(2, n, c.sampleRate);
-      for(let ch=0; ch<2; ch++){ const d = b.getChannelData(ch); let lp = 0; for(let i=0;i<n;i++){ lp = lp*0.82 + (Math.random()*2-1)*0.18; d[i] = lp*Math.pow(1 - i/n, 2.6); } }
-      verb = c.createConvolver(); verb.buffer = b; const wet = c.createGain(); wet.gain.value = 0.55; verb.connect(wet); wet.connect(master);
-    }catch(e){ verb = null; }
-    return master;
-  }
-  const fq = (root, deg, oct)=>{ const o = Math.floor(deg/7) + (oct||0); return root * Math.pow(2, (MAJOR[((deg%7)+7)%7] + 12*o)/12); };
-  function note(c, f, t, peak, len){
-    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3200, f*6); lp.Q.value = 0.3;
-    const a = c.createOscillator(), b = c.createOscillator(), bg = c.createGain();
-    a.type = 'sine'; a.frequency.value = f; b.type = 'triangle'; b.frequency.value = f*2; b.detune.value = 3; bg.gain.value = 0.18;
-    a.connect(g); b.connect(bg); bg.connect(g); g.connect(lp); lp.connect(st.bus); if(verb) lp.connect(verb);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(peak*0.35, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    lp.frequency.setValueAtTime(Math.min(3200, f*6), t); lp.frequency.exponentialRampToValueAtTime(Math.max(300, f*1.5), t + len);
-    a.start(t); b.start(t); a.stop(t + len + 0.05); b.stop(t + len + 0.05);
-  }
-  function newPiece(){ return {root: pick(KEYS), prog: pick(PROGS), bpm: r(58, 70), bars: 0, len: 8 + 4*Math.floor(r(0, 3)), mel: 7 + pick([0, 2, 4])}; }
-  function scheduleBar(c, t0){
-    const p = st.piece, beat = 60/p.bpm, barLen = beat*4;
-    const deg = p.prog[Math.floor(p.bars/2) % p.prog.length];
-    if(p.bars === p.len){ st.piece = newPiece(); st.rest = 1; }
-    if(st.rest > 0){ st.rest--; p.bars++; return t0 + barLen*1.5; }
-    if(p.bars % 2 === 0 || Math.random() < 0.4) note(c, fq(p.root, deg, -1), t0, 0.08, barLen*1.8);
-    if(Math.random() < 0.55) note(c, fq(p.root, deg + 4, -1), t0 + beat*2, 0.05, barLen*1.2);
-    const tones = [0, 2, 4].map(k=> deg + k);
-    if(Math.random() < 0.6) tones.forEach((d, i)=> note(c, fq(p.root, d, 0), t0 + beat*(1 + i*0.33), 0.035, barLen*1.3));
-    for(let b = 0; b < 4; b++){
-      if(Math.random() < (b === 0 ? 0.3 : 0.38)){
-        p.mel = Math.max(deg + 2, Math.min(deg + 11, p.mel + pick([-2, -1, -1, 1, 1, 2, 0])));
-        const ofs = b*beat + (Math.random() < 0.3 ? beat*0.5 : 0);
-        note(c, fq(p.root, p.mel, 1), t0 + ofs, 0.05, beat*r(2.2, 3.6));
-      }
-    }
-    p.bars++;
-    return t0 + barLen;
-  }
-  function wanted(){
-    if(!calmMusicOn() || vol() <= 0 || document.hidden) return false;
-    const m = typeof matchState !== 'undefined' ? matchState : null;
-    if(m && !m.over && currentTab === 'play') return false;
-    try{ if(typeof songbookPlace === 'function' && songbookPlace()) return false; }catch(e){}
-    return true;
-  }
-  function tick(){
-    const c = C(); if(!c || c.state !== 'running') return;
-    if(!wanted()){ if(st) stop(); return; }
-    if(!st) start(c);
-    while(st && st.next < c.currentTime + 0.8) st.next = scheduleBar(c, Math.max(st.next, c.currentTime + 0.05));
-  }
-  function start(c){
-    const bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.exponentialRampToValueAtTime(1, c.currentTime + 4); bus.connect(out(c));
-    master.gain.setTargetAtTime(vol()*LEVEL, c.currentTime, 0.3);
-    st = {bus, piece: newPiece(), rest: 0, next: c.currentTime + 1.2};
-  }
-  function stop(){
-    if(!st) return; const s = st; st = null;
-    const c = C(); if(!c) return;
-    try{ s.bus.gain.cancelScheduledValues(c.currentTime); s.bus.gain.setValueAtTime(Math.max(0.0001, s.bus.gain.value), c.currentTime); s.bus.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 2.5); }catch(e){}
-    setTimeout(()=>{ try{ s.bus.disconnect(); }catch(e){} }, 3000);
-  }
-  bwLoop(tick, 400, ()=>{ if(st) return true; const c = C(); return !!c && c.state === 'running' && wanted(); });
-  return {
-    stop, playing(){ return !!st; },
-    setVolume(v){ const c = C(); if(master && c) master.gain.setTargetAtTime(v*LEVEL, c.currentTime, 0.15); if(v <= 0) stop(); },
-  };
-})();
-const SONGBOOK = {
-  bakery: {name:'Flour and Copper', place:'Shop', bpm:132, beats:3, root:293.66, scale:[0,2,4,5,7,9,11], lead:'reed', comp:'oompah',
-    chords:[0,0,3,0, 4,4,0,0, 3,3,0,5, 1,4,0,0],
-    mel:['4:2 2:1','4:1 5:1 4:1','5:2 3:1','2:3', '1:1 2:1 3:1','4:2 3:1','2:1 1:1 0:1','1:3', '3:2 5:1','7:2 5:1','4:2 2:1','5:3', '1:1 3:1 5:1','4:1 6:1 8:1','7:2 4:1','7:3']},
-  armoury: {name:'Tent Pegs', place:'Camp', bpm:104, beats:4, root:392.00, scale:[0,2,4,5,7,9,10], lead:'fife', comp:'march',
-    chords:[0,0,3,0, 4,3,0,0],
-    mel:['0:1 2:1 4:1 4:1','5:1 4:1 2:2','3:1 5:1 7:1 5:1','4:4', '4:1 6:1 8:1 6:1','5:1 3:1 5:1 3:1','2:1 1:1 0:1 2:1','0:3 -:1']},
-  forge: {name:'Bellows', place:'Forge', bpm:84, beats:4, root:146.83, scale:[0,2,3,5,7,9,10], lead:'brass', comp:'anvil',
-    chords:[0,0,6,0, 0,0,3,4],
-    mel:['0:1.5 0:0.5 2:1 3:1','4:3 -:1','6:1.5 4:0.5 3:1 2:1','0:4', '0:1.5 0:0.5 2:1 3:1','4:2 6:2','5:1 4:1 3:1 2:1','4:4']},
-  nest: {name:'Down Feather', place:'Nest', bpm:66, beats:3, root:349.23, scale:[0,2,4,5,7,9,11], lead:'musicbox', comp:'lullaby',
-    chords:[0,5,3,4, 0,5,1,4],
-    mel:['4:1 2:1 4:1','5:2 4:1','3:1 5:1 3:1','1:3', '4:1 2:1 4:1','7:2 5:1','4:1 3:1 1:1','0:3']},
-  arena: {name:'Sand and Banners', place:'Arena', bpm:112, beats:4, root:293.66, scale:[0,2,4,5,7,9,10], lead:'brass', comp:'march',
-    chords:[0,0,6,0, 3,4,0,0],
-    mel:['0:0.5 0:0.5 4:1 4:1 5:1','6:2 4:2','3:1 4:1 6:1 7:1','4:4', '7:0.5 7:0.5 6:1 4:1 6:1','5:1 3:1 4:2','2:1 3:1 4:1 6:1','7:3 -:1']},
-  conquest: {name:'The Long Road', place:'Conquest map', bpm:92, beats:4, root:196.00, scale:[0,2,4,5,7,9,11], lead:'flute', comp:'walk',
-    chords:[0,3,4,0, 5,3,4,0],
-    mel:['4:2 5:1 4:1','2:3 -:1','3:1 4:1 5:1 7:1','4:4', '5:2 4:1 2:1','3:2 2:1 0:1','1:1 2:1 4:1 1:1','0:3 -:1']},
-  map_water: {name:'Lily and Current', place:'Water maps', bpm:84, beats:3, root:261.63, scale:[0,2,4,5,7,9,11], lead:'kalimba', comp:'lullaby', gain:0.9,
-    chords:[0,5,3,4, 0,5,1,4],
-    mel:['2:1 4:1 7:1','5:3','4:1 2:1 4:1','1:3', '2:1 4:1 7:1','9:2 7:1','5:1 4:1 1:1','0:3']},
-  map_fire: {name:'Cinder Path', place:'Volcano maps', bpm:80, beats:4, root:130.81, scale:[0,1,4,5,7,8,10], lead:'brass', comp:'anvil', gain:0.85,
-    chords:[0,0,1,0, 0,5,1,0],
-    mel:['0:2 1:1 4:1','5:3 -:1','4:1 5:1 7:2','4:4', '7:2 8:1 7:1','5:2 4:2','1:1 4:1 1:1 0:1','0:4']},
-  map_cave: {name:'Echoes Below', place:'Caves', bpm:58, beats:4, root:110.00, scale:[0,1,3,5,7,8,10], lead:'flute', comp:'lament', gain:0.85, drips:true,
-    chords:[0,0,5,0, 0,1,5,0],
-    mel:['4:3 -:1','3:2 1:2','0:4','-:4', '7:3 5:1','4:2 3:2','1:3 -:1','0:4']},
-  map_sand: {name:'Long Shadows', place:'Savanna and desert', bpm:94, beats:4, root:220.00, scale:[0,2,4,7,9], lead:'kalimba', comp:'walk', gain:0.9,
-    chords:[0,0,3,0, 4,3,0,0],
-    mel:['0:1 2:1 3:2','4:3 -:1','3:1 2:1 0:2','1:4', '3:1 4:1 5:2','4:2 3:2','2:1 1:1 0:2','0:4']},
-  map_snow: {name:'First Frost', place:'Snow maps', bpm:70, beats:4, root:293.66, scale:[0,2,4,5,7,9,11], lead:'celesta', comp:'harp', gain:0.85,
-    chords:[0,3,5,4, 0,3,1,4],
-    mel:['4:2 7:2','6:3 -:1','5:1 4:1 2:2','4:4', '7:2 9:2','8:3 -:1','7:1 5:1 4:2','2:4']},
-  map_swamp: {name:'Murk and Moss', place:'Swamps', bpm:66, beats:4, root:146.83, scale:[0,2,3,5,7,8,10], lead:'reed', comp:'lament', gain:0.8,
-    chords:[0,5,0,4, 0,5,3,4],
-    mel:['0:1 2:1 3:2','2:2 0:2','5:1 4:1 3:2','2:4', '3:1 4:1 5:2','7:2 5:2','4:1 3:1 2:2','0:4']},
-  map_sky: {name:'Thermals', place:'Heights and canopy', bpm:88, beats:3, root:349.23, scale:[0,2,4,6,7,9,11], lead:'flute', comp:'harp', gain:0.85,
-    chords:[0,1,0,4, 0,1,5,4],
-    mel:['4:2 6:1','7:3','6:1 4:1 2:1','4:3', '7:2 9:1','11:3','9:1 7:1 6:1','7:3']},
-  map_forest: {name:'Old Roots', place:'Deep forest', bpm:76, beats:4, root:196.00, scale:[0,2,3,5,7,9,10], lead:'marimba', comp:'walk', gain:0.9,
-    chords:[0,6,3,4, 0,6,3,0],
-    mel:['0:1 2:1 4:2','3:2 2:2','4:1 6:1 7:2','6:4', '7:1 6:1 4:2','3:2 4:2','2:1 3:1 1:2','0:4']},
-  raid: {name:'Drums Under the Hill', place:'Raids', bpm:70, beats:4, root:110.00, scale:[0,2,3,5,7,8,10], lead:'brass', comp:'war',
-    chords:[0,0,5,4, 0,0,3,4],
-    mel:['0:3 2:1','3:2 2:2','0:3 -:1','-:4', '4:3 5:1','3:2 2:2','1:2 2:2','0:4']},
-  victory: {name:'Laurels', place:'Victory', sting:true, bpm:120, beats:4, root:261.63, scale:[0,2,4,5,7,9,11], lead:'brass', comp:'fanfare',
-    chords:[0,4,0], mel:['0:0.5 2:0.5 4:0.5 7:2.5','6:0.5 5:0.5 4:0.5 6:2.5','7:4']},
-  defeat: {name:'Fallen Leaves', place:'Defeat', sting:true, bpm:66, beats:4, root:220.00, scale:[0,2,3,5,7,8,10], lead:'flute', comp:'lament',
-    chords:[0,5,0], mel:['4:1 3:1 2:2','1:1.5 3:0.5 2:2','0:4']},
-  twinkle: {name:'Twinkle, Twinkle', place:'Home', rhyme:true, bpm:84, beats:4, root:261.63, scale:[0,2,4,5,7,9,11], lead:'celesta', comp:'nursery', gain:0.85,
-    chords:[0,3,0,4, 0,4,0,4, 0,3,0,4],
-    mel:['0:1 0:1 4:1 4:1','5:1 5:1 4:2','3:1 3:1 2:1 2:1','1:1 1:1 0:2','4:1 4:1 3:1 3:1','2:1 2:1 1:2','4:1 4:1 3:1 3:1','2:1 2:1 1:2','0:1 0:1 4:1 4:1','5:1 5:1 4:2','3:1 3:1 2:1 2:1','1:1 1:1 0:2']},
-  lamb: {name:'Mary Had a Little Lamb', place:'Home', rhyme:true, bpm:96, beats:4, root:293.66, scale:[0,2,4,5,7,9,11], lead:'kalimba', comp:'nursery', gain:0.85,
-    chords:[0,0,4,0, 0,0,4,0],
-    mel:['2:1 1:1 0:1 1:1','2:1 2:1 2:2','1:1 1:1 1:2','2:1 4:1 4:2','2:1 1:1 0:1 1:1','2:1 2:1 2:1 2:1','1:1 1:1 2:1 1:1','0:4']},
-  jacques: {name:'Frère Jacques', place:'Home', rhyme:true, bpm:92, beats:4, root:246.94, scale:[0,2,4,5,7,9,11], lead:'marimba', comp:'nursery', gain:0.85,
-    chords:[0,0,0,0, 0,4,0,0],
-    mel:['0:1 1:1 2:1 0:1','0:1 1:1 2:1 0:1','2:1 3:1 4:2','2:1 3:1 4:2','4:0.5 5:0.5 4:0.5 3:0.5 2:1 0:1','4:0.5 5:0.5 4:0.5 3:0.5 2:1 0:1','0:1 -3:1 0:2','0:1 -3:1 0:2']},
-  buns: {name:'Hot Cross Buns', place:'Home', rhyme:true, bpm:88, beats:4, root:329.63, scale:[0,2,4,5,7,9,11], lead:'celesta', comp:'nursery', gain:0.85,
-    chords:[0,4,0,0],
-    mel:['2:1 1:1 0:2','2:1 1:1 0:2','0:0.5 0:0.5 0:0.5 0:0.5 1:0.5 1:0.5 1:0.5 1:0.5','2:1 1:1 0:2']},
-  rowboat: {name:'Row, Row, Row Your Boat', place:'Home', rhyme:true, bpm:72, beats:3, root:261.63, scale:[0,2,4,5,7,9,11], lead:'kalimba', comp:'nursery', gain:0.85,
-    chords:[0,0,0,0, 0,0,4,0],
-    mel:['0:1.5 0:1.5','0:1 1:0.5 2:1.5','2:1 1:0.5 2:1 3:0.5','4:3','7:0.5 7:0.5 7:0.5 4:0.5 4:0.5 4:0.5','2:0.5 2:0.5 2:0.5 0:0.5 0:0.5 0:0.5','4:1 3:0.5 2:1 1:0.5','0:3']},
-  bridge: {name:'London Bridge', place:'Home', rhyme:true, bpm:100, beats:4, root:293.66, scale:[0,2,4,5,7,9,11], lead:'marimba', comp:'nursery', gain:0.85,
-    chords:[0,0,4,0, 0,0,4,0],
-    mel:['4:1.5 5:0.5 4:1 3:1','2:1 3:1 4:2','1:1 2:1 3:2','2:1 3:1 4:2','4:1.5 5:0.5 4:1 3:1','2:1 3:1 4:2','1:2 4:2','2:1 0:3']},
-  battle: {name:'Briar and Steel', place:'Battles', bpm:116, beats:4, root:146.83, scale:[0,2,3,5,7,9,10], lead:'horn', comp:'skirmish', gain:0.6,
-    chords:[0,0,6,0, 3,3,4,4],
-    mel:['0:1 2:0.5 3:0.5 4:2','3:1 2:1 0:2','6:1 4:1 3:1 4:1','2:3 -:1', '4:1 6:0.5 7:0.5 8:2','7:1 6:1 4:2','3:1 4:1 6:1 4:1','0:3 -:1']},
-  elite: {name:'Hard Ground', place:'Elite battles', bpm:126, beats:4, root:130.81, scale:[0,1,3,5,7,8,10], lead:'horn', comp:'war', gain:0.62,
-    chords:[0,0,5,0, 0,6,5,4],
-    mel:['0:0.5 0:0.5 3:1 4:2','5:1 4:1 3:2','0:0.5 0:0.5 3:1 7:2','6:2 4:2', '7:0.5 7:0.5 6:1 5:2','4:1 3:1 1:2','0:1 1:1 3:1 4:1','0:3 -:1']},
-  boss: {name:'The Old Crown', place:'Boss battles', bpm:92, beats:4, root:110.00, scale:[0,2,3,5,7,8,10], lead:'horn', comp:'bossdrums', gain:0.66,
-    chords:[0,0,5,4, 0,0,3,4],
-    mel:['0:2 3:1 4:1','5:3 4:1','7:2 5:1 4:1','3:4', '0:1 3:1 5:1 7:1','8:2 7:2','5:1 4:1 3:1 1:1','0:4']},
-  worldboss: {name:'The Caldera Heart', place:'World boss', bpm:84, beats:4, root:73.42, scale:[0,1,4,5,7,8,10], lead:'brass', comp:'bossdrums', gain:0.72, rumble:true,
-    chords:[0,0,1,0, 0,5,1,0],
-    mel:['0:2 1:1 2:1','4:3 2:1','5:2 4:1 2:1','1:4', '7:1 8:1 7:1 5:1','4:2 2:2','1:1 2:1 1:1 0:1','0:3 -:1', '0:0.5 0:0.5 4:1 5:2','8:2 7:2','5:1 4:1 2:1 1:1','0:4']},
-  codex: {name:'Margins', place:'Codex', bpm:76, beats:4, root:220.00, scale:[0,2,3,5,7,8,10], lead:'flute', comp:'harp',
-    chords:[0,5,2,6, 3,0,4,0],
-    mel:['4:2 3:1 2:1','2:4','4:1 5:1 6:2','4:4', '3:2 2:1 0:1','2:2 4:2','1:3 -:1','0:4']},
-};
 const MAP_MUSIC = {
   mwg:'map_water', mbb:'map_sky', mjr:'map_swamp', mif:'map_snow',
   m1:'conquest', mq:'conquest', mf:'conquest', ml:'conquest', mh:'conquest', mo:'conquest', ms:'map_swamp', mn:'map_cave', mv:'map_sky', mi:'map_snow',
@@ -5111,185 +5000,72 @@ const PL2_RESULTS_DUCK = 0.3, PL2_MAP_FADE_IN = 4;
 function pl2ResultsPhase(){ try{ const m = typeof matchState !== 'undefined' ? matchState : null, tab = typeof currentTab !== 'undefined' ? currentTab : null;
   const w = document.getElementById('appWrap'); return !!(m && m.over && tab === 'play' && w && w.classList.contains('in-match') && m.mode !== 'sandbox' && !m.testKit); }catch(e){ return false; } }
 function songbookPlace(){
-  const tab = typeof currentTab !== 'undefined' ? currentTab : null;
-  const m = typeof matchState !== 'undefined' ? matchState : null;
+  const tab = typeof currentTab !== 'undefined' ? currentTab : null, m = typeof matchState !== 'undefined' ? matchState : null;
   if(m && (!m.over || pl2ResultsPhase()) && tab === 'play'){ if(m.mode === 'sandbox' || m.testKit) return null;
     const k = m.conquestNode && typeof baseKind === 'function' ? baseKind(m.conquestNode.kind || '') : '';
-    if(m.conquestNode && m.conquestNode.kind === 'worldboss') return 'worldboss';
-    if(['boss','finalboss','raidboss'].includes(k) || ['raidOnline','raidOffline'].includes(m.mode) || m.raidBoss) return 'boss';
-    if(k === 'elite') return 'elite';
+    if(m._musicHot || (m.conquestNode && m.conquestNode.kind === 'worldboss') || ['boss','finalboss','raidboss','elite'].includes(k) || ['raidOnline','raidOffline'].includes(m.mode) || m.raidBoss) return 'boss';
+    if(!m.over){ let lo = 1; try{ [1, 2].forEach(p=>{ const h = m.players[p].hq; lo = Math.min(lo, h.hp / h.maxHp); }); }catch(e){}
+      if(lo < 0.3 || (typeof suddenDeathSky === 'function' && suddenDeathSky(m))){ m._musicHot = true; return 'boss'; } }
     return 'battle'; }
-  if(tab === 'home'){ const rhymes = Object.keys(SONGBOOK).filter(k=> SONGBOOK[k].rhyme); return rhymes[Math.floor(Date.now()/240000) % rhymes.length]; }
-  if(tab === 'play' && !(m && !m.over)){ const sub = typeof playSubTab !== 'undefined' ? playSubTab : null; if(sub === 'arena') return 'arena'; if(sub === 'raid') return 'raid'; if(sub === 'conquest'){ try{ if(typeof conquestWorldView !== 'undefined' && conquestWorldView) return 'conquest'; }catch(e){} return MAP_MUSIC[typeof conquestSelectedMap !== 'undefined' ? conquestSelectedMap : ''] || 'conquest'; } }
-  if(tab === 'shop' || tab === 'market') return 'bakery';
-  if(tab === 'nest') return 'nest';
-  if(tab === 'deck') return 'armoury';
-  if(tab === 'codex'){ try{ if(typeof forgeOnScreen === 'function' && forgeOnScreen()) return 'forge'; }catch(e){} return 'codex'; }
-  return null;
+  if(m && !m.over && tab === 'play') return null;
+  if(tab === 'play'){ const sub = typeof playSubTab !== 'undefined' ? playSubTab : null; return sub === 'conquest' || sub === 'raid' ? 'road' : 'menu'; }
+  return ['deck', 'nest', 'codex', 'shop', 'market', 'stomp', 'trail', 'chest'].includes(tab) ? 'camp' : 'menu';
 }
 const Songbook = (()=>{
-  const C = ()=> (typeof SoundKit!=='undefined' && SoundKit.audioContext) ? SoundKit.audioContext() : null;
-  const LEVEL = 0.5;
-  const vol = ()=> (typeof menuMusicVolume === 'function' ? menuMusicVolume() : 0.6);
-  let st = null, master = null, verb = null, noiseBuf = null, preview = null;
-  function out(c){
-    if(master) return master;
-    master = c.createGain(); master.gain.value = 0; master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination);
-    const mk = ()=>{ try{
-      const n = Math.floor(c.sampleRate*2.2), b = c.createBuffer(2, n, c.sampleRate);
-      for(let ch=0; ch<2; ch++){ const d = b.getChannelData(ch); let lp = 0; for(let i=0;i<n;i++){ lp = lp*0.8 + (Math.random()*2-1)*0.2; const e = 1 - i/n; d[i] = lp*e*e*e; } }
-      const v = c.createConvolver(); v.buffer = b; const wet = c.createGain(); wet.gain.value = 0.35; v.connect(wet); wet.connect(master); verb = v;
-    }catch(e){ verb = null; } };
-    if(typeof requestIdleCallback === 'function') requestIdleCallback(mk, {timeout: 3000}); else setTimeout(mk, 1500);
-    return master;
-  }
-  function noise(c){ if(noiseBuf) return noiseBuf; const n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for(let i=0;i<n;i++) d[i] = Math.random()*2-1; return (noiseBuf = b); }
-  const fq = (th, deg, oct)=>{ const n = th.scale.length, o = Math.floor(deg/n) + (oct||0); return th.root * Math.pow(2, (th.scale[((deg % n)+n)%n] + 12*o)/12); };
-  function send(c, node){ node.connect(st.bus); if(verb) node.connect(verb); }
-  function envGain(c, t, a, peak, hold, rel){ const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.exponentialRampToValueAtTime(0.0001, t + a + hold + rel); return g; }
-  const INST = {
-    reed(c, f, t, len, v){ const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700; const g = envGain(c, t, 0.025, 0.05*v, Math.max(0.02, len - 0.1), 0.09);
-      [-6, 6].forEach(cents=>{ const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = cents; const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 5.5; vg.gain.value = 3; vib.connect(vg); vg.connect(o.detune); o.connect(lp); o.start(t); o.stop(t + len + 0.2); vib.start(t); vib.stop(t + len + 0.2); });
-      lp.connect(g); send(c, g); },
-    fife(c, f, t, len, v){ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*2; const sq = c.createOscillator(); sq.type = 'square'; sq.frequency.value = f*2; const sg = c.createGain(); sg.gain.value = 0.12;
-      const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 6; vg.gain.value = f*0.012; vib.connect(vg); vg.connect(o.frequency); const g = envGain(c, t, 0.02, 0.06*v, Math.max(0.02, len*0.8 - 0.05), 0.08);
-      o.connect(g); sq.connect(sg); sg.connect(g); [o, sq, vib].forEach(x=>{ x.start(t); x.stop(t + len + 0.2); }); send(c, g); },
-    brass(c, f, t, len, v){ const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 2;
-      lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(1400, t + 0.08); lp.frequency.exponentialRampToValueAtTime(700, t + Math.max(0.15, len));
-      const g = envGain(c, t, 0.05, 0.07*v, Math.max(0.02, len - 0.12), 0.15); o.connect(lp); lp.connect(g); o.start(t); o.stop(t + len + 0.3); send(c, g); },
-    musicbox(c, f, t, len, v){ [[1, 0.05], [4.0, 0.012], [6.3, 0.005]].forEach(([k, a])=>{ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*2*k; const g = envGain(c, t, 0.004, a*v, 0.01, k > 1 ? 0.35 : 1.6); o.connect(g); o.start(t); o.stop(t + 2); send(c, g); }); },
-    flute(c, f, t, len, v){ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*2; const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 4.8; vg.gain.value = f*0.01; vib.connect(vg); vg.connect(o.frequency);
-      const n = c.createBufferSource(); n.buffer = noise(c); const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f*2; bp.Q.value = 8; const ng = c.createGain(); ng.gain.value = 0.25; n.connect(bp); bp.connect(ng);
-      const g = envGain(c, t, 0.08, 0.045*v, Math.max(0.02, len - 0.15), 0.25); o.connect(g); ng.connect(g); [o, vib, n].forEach(x=>{ x.start(t); x.stop(t + len + 0.4); }); send(c, g); },
-    pluck(c, f, t, len, v){ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2400, t); lp.frequency.exponentialRampToValueAtTime(500, t + 0.3);
-      const g = envGain(c, t, 0.004, 0.06*v, 0.01, Math.min(0.9, 0.25 + len*0.3)); o.connect(lp); lp.connect(g); o.start(t); o.stop(t + 1.2); send(c, g); },
-    harp(c, f, t, len, v){ [[1, 0.035, 'triangle'], [2, 0.012, 'sine']].forEach(([k, a, ty])=>{ const o = c.createOscillator(); o.type = ty; o.frequency.value = f*k; const g = envGain(c, t, 0.003, a*v, 0.01, 1.4); o.connect(g); o.start(t); o.stop(t + 1.6); send(c, g); }); },
-    celesta(c, f, t, len, v){ [[2, 0.05, 0.004], [4, 0.012, 0.003], [6.04, 0.005, 0.002]].forEach(([k, a, at])=>{ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*k; const g = envGain(c, t, at, a*v, 0.01, Math.min(1.6, 0.5 + len*0.5)); o.connect(g); o.start(t); o.stop(t + 2); send(c, g); }); },
-    kalimba(c, f, t, len, v){ [[2, 0.055], [5.4, 0.01]].forEach(([k, a])=>{ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*k; const g = envGain(c, t, 0.003, a*v, 0.005, k > 3 ? 0.12 : Math.min(1.2, 0.4 + len*0.4)); o.connect(g); o.start(t); o.stop(t + 1.6); send(c, g); }); },
-    marimba(c, f, t, len, v){ [[1, 0.07], [4, 0.014], [10, 0.004]].forEach(([k, a])=>{ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*k; const g = envGain(c, t, 0.002, a*v, 0.004, k > 1 ? 0.08 : Math.min(0.9, 0.3 + len*0.3)); o.connect(g); o.start(t); o.stop(t + 1.2); send(c, g); }); },
-    softpad(c, f, t, len, v){ const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; const g = envGain(c, t, 0.35, 0.018*v, Math.max(0.05, len - 0.6), 0.5); [-5, 5].forEach(cents=>{ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = cents; o.connect(lp); o.start(t); o.stop(t + len + 0.7); }); lp.connect(g); send(c, g); },
-    horn(c, f, t, len, v){ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; const o2 = c.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = f; const g2 = c.createGain(); g2.gain.value = 0.25; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(1100, t + 0.1); lp.frequency.exponentialRampToValueAtTime(650, t + Math.max(0.15, len));
-      const g = envGain(c, t, 0.06, 0.06*v, Math.max(0.02, len - 0.12), 0.2); o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); [o, o2].forEach(x=>{ x.start(t); x.stop(t + len + 0.35); }); send(c, g); },
-    bass(c, f, t, len, v){ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; const g = envGain(c, t, 0.01, 0.09*v, Math.max(0.02, len*0.5), 0.2); o.connect(g); o.start(t); o.stop(t + len + 0.4); g.connect(st.bus); },
-    drone(c, f, t, len, v){ [0, 7].forEach(semi=>{ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f*Math.pow(2, semi/12); const g = envGain(c, t, 0.6, 0.03*v, Math.max(0.1, len - 1), 0.8); o.connect(g); o.start(t); o.stop(t + len + 1); g.connect(st.bus); }); },
-    anvil(c, t, v, hi){ [[hi ? 2730 : 2260, 0.03], [hi ? 4120 : 3380, 0.016], [hi ? 6050 : 5110, 0.008]].forEach(([f, a])=>{ const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; const g = envGain(c, t, 0.002, a*v, 0.005, 0.9); o.connect(g); o.start(t); o.stop(t + 1); send(c, g); });
-      const n = c.createBufferSource(); n.buffer = noise(c); const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000; const g = envGain(c, t, 0.001, 0.04*v, 0.005, 0.06); n.connect(hp); hp.connect(g); n.start(t); n.stop(t + 0.1); g.connect(st.bus); },
-    tap(c, t, v, accent){ const n = c.createBufferSource(); n.buffer = noise(c); const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = accent ? 1800 : 2600; bp.Q.value = 1.2; const g = envGain(c, t, 0.002, (accent ? 0.06 : 0.03)*v, 0.005, accent ? 0.12 : 0.06); n.connect(bp); bp.connect(g); n.start(t); n.stop(t + 0.2); g.connect(st.bus); },
-  };
-  function drip(c, t){
-    const f = 900 + Math.random()*900, o = c.createOscillator(); o.type = 'sine';
-    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f*2.4, t + 0.05);
-    const g = envGain(c, t, 0.002, 0.028 + Math.random()*0.02, 0.01, 0.16);
-    const pan = c.createStereoPanner ? c.createStereoPanner() : null; if(pan){ pan.pan.value = Math.random()*1.6 - 0.8; o.connect(g); g.connect(pan); send(c, pan); } else { o.connect(g); send(c, g); }
-    o.start(t); o.stop(t + 0.3);
-    if(verb){ const echo = c.createDelay(1); echo.delayTime.value = 0.28 + Math.random()*0.2; const eg = c.createGain(); eg.gain.value = 0.35; g.connect(echo); echo.connect(eg); eg.connect(verb); }
-  }
-  function rumble(c, t, len){
-    const n = c.createBufferSource(); n.buffer = noise(c); n.loop = true; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 90; lp.Q.value = 0.7;
-    const g = envGain(c, t, len*0.4, 0.16, len*0.2, len*0.4); n.connect(lp); lp.connect(g); g.connect(st.bus); n.start(t); n.stop(t + len + 0.2);
-  }
-  const parse = str=> str.trim().split(/\s+/).map(tok=>{ const [d, b] = tok.split(':'); return {deg: d === '-' ? null : Number(d), beats: Number(b)||1}; });
-  function scheduleBar(c, t0){
-    const th = SONGBOOK[st.key], beat = 60/th.bpm, B = th.beats, i = st.bar % th.mel.length, ch = th.chords[i % th.chords.length];
-    const rep = Math.floor(st.bar / th.mel.length);
-    if(i === 0 && st.bar > 0 && !st.rested){ st.rested = true; return t0 + beat*B; }
-    st.rested = false;
-    if(th.comp === 'oompah'){ INST.bass(c, fq(th, ch, -2), t0, beat, 1); [1, 2].forEach(k=> [0, 2, 4].forEach(d=> INST.pluck(c, fq(th, ch + d, -1), t0 + beat*k, beat*0.6, 0.3))); }
-    else if(th.comp === 'march'){ INST.bass(c, fq(th, ch, -2), t0, beat, 1); INST.bass(c, fq(th, ch + 4, -2), t0 + beat*2, beat, 0.8);
-      for(let k=0; k<B; k++){ INST.tap(c, t0 + beat*k, 1, k % 2 === 1); } if(i % 4 === 3){ for(let k=0; k<4; k++) INST.tap(c, t0 + beat*3 + k*beat/4, 0.7, false); } }
-    else if(th.comp === 'anvil'){ if(i % 4 === 0) INST.drone(c, fq(th, 0, -2), t0, beat*B*4, 1); INST.anvil(c, t0, 1, false); INST.anvil(c, t0 + beat*2, 0.8, true); INST.bass(c, fq(th, ch, -1), t0, beat*2, 0.7); }
-    else if(th.comp === 'lullaby'){ [0, 4, 2].forEach((d, k)=> INST.musicbox(c, fq(th, ch + d, -1), t0 + beat*k, beat, 0.32)); }
-    else if(th.comp === 'walk'){ INST.pluck(c, fq(th, ch, -2), t0, beat, 0.8); INST.pluck(c, fq(th, ch + 4, -2), t0 + beat*2, beat, 0.6); INST.tap(c, t0 + beat, 0.5, false); INST.tap(c, t0 + beat*3, 0.5, false); }
-    else if(th.comp === 'war'){ if(i % 4 === 0) INST.drone(c, fq(th, 0, -1), t0, beat*B*4, 1); [0, 1.5, 2, 3].forEach((k, j)=> INST.tap(c, t0 + beat*k, j === 0 ? 1.3 : 0.8, true)); INST.bass(c, fq(th, ch, -1), t0, beat*2, 0.8); }
-    else if(th.comp === 'fanfare'){ if(i === 0) for(let k = 0; k < 8; k++) INST.tap(c, t0 + k*beat/8, 0.6 + k*0.05, false); [0, 2, 4].forEach(d=> INST.brass(c, fq(th, ch + d, -1), t0 + beat*(i === 2 ? 0 : 2), beat*(i === 2 ? 4 : 2), 0.45)); INST.bass(c, fq(th, ch, -2), t0, beat*B, 1); }
-    else if(th.comp === 'nursery'){ INST.softpad(c, fq(th, ch, -1), t0, beat*B, 1); INST.softpad(c, fq(th, ch + 2, -1), t0, beat*B, 0.8); INST.softpad(c, fq(th, ch + 4, -1), t0, beat*B, 0.7);
-      for(let k = 0; k < B; k++) INST.kalimba(c, fq(th, ch + [0, 4, 2, 4][k % 4], -1), t0 + beat*k, beat, 0.28); INST.bass(c, fq(th, ch, -2), t0, beat*B*0.8, 0.45); }
-    else if(th.comp === 'skirmish'){ INST.bass(c, fq(th, ch, -2), t0, beat, 0.9); INST.bass(c, fq(th, ch, -2), t0 + beat*2, beat, 0.75);
-      for(let k = 0; k < B*2; k++) INST.pluck(c, fq(th, ch + [0, 4, 7, 4][k % 4], -1), t0 + k*beat/2, beat/2, 0.22); for(let k = 0; k < B; k++) INST.tap(c, t0 + beat*k, k % 2 ? 0.9 : 0.6, k % 2 === 1); }
-    else if(th.comp === 'bossdrums'){ if(i % 4 === 0) INST.drone(c, fq(th, 0, -2), t0, beat*B*4, 1.2); [0, 0.75, 1.5, 2, 3, 3.5].forEach((k, j)=> INST.tap(c, t0 + beat*k, j % 3 === 0 ? 1.4 : 0.9, true)); INST.bass(c, fq(th, ch, -2), t0, beat*2, 1); INST.bass(c, fq(th, ch + 4, -2), t0 + beat*2, beat*2, 0.9); }
-    else if(th.comp === 'lament'){ if(i === 0) INST.drone(c, fq(th, 0, -2), t0, beat*B*3, 1); [0, 2, 4].forEach((d, k)=> INST.harp(c, fq(th, ch + d, -1), t0 + k*beat*0.6, beat, 0.35)); }
-    else if(th.comp === 'harp'){ const pat = [0, 2, 4, 7, 9, 7, 4, 2]; pat.forEach((d, k)=> INST.harp(c, fq(th, ch + d, -1), t0 + k*beat/2, beat/2, k === 0 ? 0.6 : 0.4)); INST.bass(c, fq(th, ch, -2), t0, beat*B, 0.6); }
-    if(th.drips){ const nd = Math.random() < 0.5 ? 1 : 2; for(let k = 0; k < nd; k++) drip(c, t0 + Math.random()*beat*B); }
-    if(th.rumble) rumble(c, t0, beat*B);
-    let t = t0; const lift = (rep % 2 === 1 && i >= th.mel.length/2) ? 7 : 0;
-    parse(th.mel[i]).forEach((n, k)=>{
-      if(n.deg !== null){
-        if(rep > 0 && k === 0 && Math.random() < 0.25) INST[th.lead](c, fq(th, n.deg + lift + 1, 0), t - beat*0.12, beat*0.12, 0.6);
-        INST[th.lead](c, fq(th, n.deg + lift, 0), t, n.beats*beat, 1.35);
-      }
-      t += n.beats*beat;
-    });
-    st.bar++;
-    return t0 + beat*B;
-  }
-  function wanted(){
-    if(vol() <= 0 || document.hidden) return null;
-    if(preview) return preview;
-    return songbookPlace();
-  }
-  let pl2WasResults = false;
-  function start(c, key){
-    const fade = pl2WasResults ? PL2_MAP_FADE_IN : 1.5;
-    const bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.exponentialRampToValueAtTime(1, c.currentTime + fade); bus.connect(out(c));
-    master.gain.setTargetAtTime(vol()*LEVEL*((SONGBOOK[key]||{}).gain || 1), c.currentTime, 0.3);
-    st = {key, bus, bar:0, next: c.currentTime + 0.6, rested:false, ducked:false};
-  }
-  function stop(){
-    if(!st) return; const s = st; st = null; const c = C(); if(!c) return;
-    try{ s.bus.gain.cancelScheduledValues(c.currentTime); s.bus.gain.setValueAtTime(Math.max(0.0001, s.bus.gain.value), c.currentTime); s.bus.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.5); }catch(e){}
-    setTimeout(()=>{ try{ s.bus.disconnect(); }catch(e){} }, 2000);
-  }
+  const C = ()=> (typeof SoundKit !== 'undefined' && SoundKit.audioContext) ? SoundKit.audioContext() : null;
+  const LEVEL = 0.5, CACHE_MAX = 30e6, FADE_OUT = 1.6, FADE_IN = 2.2, FREE_AFTER_MS = 60000;
+  const NEXT = {menu:['road'], road:['battle', 'camp'], camp:['road'], battle:['victory', 'defeat', 'boss'], boss:['victory', 'defeat']};
+  const cache = new Map(); let cur = null, master = null, lp = null, dl = null, preview = null, busy = null, failed = {}, quietSince = 0, pl2WasResults = false;
+  const level = key=> (SONGBOOK[key] || {}).slider === 'battle' ? battleMusicVolume() : menuMusicVolume();
+  const idOf = key=>{ let lite = false; try{ lite = SoundKit.getReducedSound(); }catch(e){} return key + (lite ? '|lite' : ''); };
+  function out(c){ if(master) return master; master = c.createGain(); master.gain.value = LEVEL; lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000; dl = c.createDelay(0.05); dl.delayTime.value = 0.008;
+    lp.connect(dl); dl.connect(master); master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); return master; }
+  const bytes = ()=>{ let n = 0; cache.forEach(r=> n += r.buf.length*r.buf.numberOfChannels*4); return n; };
+  function keep(id, r){ cache.delete(id); cache.set(id, r); for(const k of Array.from(cache.keys())){ if(bytes() <= CACHE_MAX) break; if(k !== id && !(cur && cur.id === k)) cache.delete(k); } }
+  function fetch(id){ if(cache.has(id) || busy || failed[id]) return false; const [key, lite] = id.split('|'); busy = id;
+    Music2.render(key, {lite: !!lite}).then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
+  function voice(c, r, gain, fadeIn, dest, loop){ const src = c.createBufferSource(), v = c.createGain(), g = c.createGain(); src.buffer = r.buf;
+    if(loop){ src.loop = true; src.loopStart = 0; src.loopEnd = r.N / r.buf.sampleRate; }
+    v.gain.value = gain; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(r.gain, c.currentTime + fadeIn); src.connect(v); v.connect(g); g.connect(dest); src.start(c.currentTime + 0.02);
+    src.onended = ()=>{ try{ g.disconnect(); }catch(e){} }; return {src, v, g, norm: r.gain}; }
+  function fade(p, secs){ const c = C(); if(!p || !c) return; try{ const t = c.currentTime; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(Math.max(0.0001, p.g.gain.value), t); p.g.gain.exponentialRampToValueAtTime(0.0001, t + secs); p.src.stop(t + secs + 0.05); }catch(e){} }
+  function wanted(){ try{ if(SoundKit.getMasterVolume() <= 0) return null; }catch(e){} const key = preview || songbookPlace(); return key && level(key) > 0 ? key : null; }
   function tick(){
     const c = C(); if(!c || c.state !== 'running') return;
-    const key = wanted();
-    if(!key){ if(st) stop(); return; }
-    if(st && st.key !== key) stop();
-    if(!st) start(c, key);
-    const res = !preview && pl2ResultsPhase();
-    if(st && res !== st.ducked){ st.ducked = res; try{ st.bus.gain.cancelScheduledValues(c.currentTime); st.bus.gain.setTargetAtTime(res ? PL2_RESULTS_DUCK : 1, c.currentTime, res ? 0.25 : 1.2); }catch(e){} }
-    pl2WasResults = res || (pl2WasResults && !!st && st.ducked);
-    while(st && st.next < c.currentTime + 0.8) st.next = scheduleBar(c, Math.max(st.next, c.currentTime + 0.05));
+    const key = wanted(), id = key && idOf(key), res = !preview && pl2ResultsPhase();
+    if(!id){ if(cur){ fade(cur, FADE_OUT); cur = null; } if(!quietSince) quietSince = Date.now(); if(!busy && Date.now() - quietSince > FREE_AFTER_MS) cache.clear(); }
+    else { quietSince = 0;
+      if(!cur || cur.id !== id){ if(cache.has(id)){ fade(cur, FADE_OUT); keep(id, cache.get(id)); cur = Object.assign(voice(c, cache.get(id), level(key), pl2WasResults ? PL2_MAP_FADE_IN : FADE_IN, (out(c), lp), true), {id, key}); } else fetch(id); }
+      if(cur){ const v = level(cur.key); if(Math.abs(cur.v.gain.value - v) > 1e-3) cur.v.gain.setTargetAtTime(v, c.currentTime, 0.1); }
+      if(cur && cur.id === id && res !== !!cur.ducked){ cur.ducked = res; try{ cur.g.gain.cancelScheduledValues(c.currentTime); cur.g.gain.setTargetAtTime(cur.norm*(res ? PL2_RESULTS_DUCK : 1), c.currentTime, res ? 0.25 : 1.2); }catch(e){} }
+      if(!busy && cur && cur.id === id) (NEXT[cur.key] || []).some(k=> fetch(idOf(k))); }
+    pl2WasResults = res || (pl2WasResults && !!cur && !!cur.ducked);
   }
-  bwLoop(tick, 300, ()=>{ if(st) return true; const c = C(); return !!c && c.state === 'running' && !!wanted(); });
+  bwLoop(tick, 300, ()=>{ if(cur || busy) return true; const c = C(); return !!c && c.state === 'running' && !!wanted(); });
+  function warp(ms){
+    const c = C(); if(!c || !cur || !dl || (SONGBOOK[cur.key] || {}).slider !== 'battle' || level(cur.key) <= 0) return false; try{ if(reducedMotion()) return false; }catch(e){}
+    const t = c.currentTime, d = Math.max(0.3, (ms || 900)/1000), lfo = c.createOscillator(), dep = c.createGain();
+    lfo.frequency.value = 3; dep.gain.setValueAtTime(0, t); dep.gain.linearRampToValueAtTime(0.0012, t + 0.15); dep.gain.setValueAtTime(0.0012, t + d - 0.2); dep.gain.linearRampToValueAtTime(0, t + d);
+    lfo.connect(dep); dep.connect(dl.delayTime); lfo.start(t); lfo.stop(t + d + 0.05); lfo.onended = ()=>{ try{ dep.disconnect(); }catch(e){} };
+    const f = lp.frequency; f.cancelScheduledValues(t); f.setValueAtTime(18000, t); f.exponentialRampToValueAtTime(700, t + d*0.5); f.exponentialRampToValueAtTime(18000, t + d);
+    const r = cur.src.playbackRate; r.cancelScheduledValues(t); r.setValueAtTime(1, t); r.linearRampToValueAtTime(0.88, t + d*0.5); r.linearRampToValueAtTime(1, t + d); return true;
+  }
   return {
-    stop, playing(){ return st ? st.key : null; }, themes: SONGBOOK,
-    preview(key){ preview = key && SONGBOOK[key] ? key : null; if(!preview) stop(); else { try{ const c = C(); if(c && c.state === 'suspended') c.resume(); }catch(e){} tick(); } },
-    setVolume(v){ const c = C(); if(master && c) master.gain.setTargetAtTime(v*LEVEL, c.currentTime, 0.15); if(v <= 0) stop(); },
-    wantsPlace(){ return !!wanted(); },
+    themes: SONGBOOK, warp, playing(){ return cur ? cur.key : null; },
+    stop(){ fade(cur, 0.4); cur = null; },
+    setVolume(){ tick(); },
+    preview(key){ preview = key && SONGBOOK[key] && !SONGBOOK[key].sting ? key : null; try{ const c = C(); if(c && c.state === 'suspended') c.resume(); }catch(e){} tick(); },
     sting(key){
       if(ui27Away()) return;
       try{ if(key === 'victory' || key === 'defeat') SoundKit[key](); }catch(e){}
-      const th = SONGBOOK[key], c = C(); if(!th || !c || vol() <= 0) return;
-      try{ if(c.state === 'suspended') c.resume(); }catch(e){}
-      const keep = st; out(c); master.gain.setTargetAtTime(vol()*LEVEL, c.currentTime, 0.1);
-      const bus = c.createGain(); bus.gain.value = 1.15; bus.connect(master);
-      st = {key, bus, bar:0, next: c.currentTime + 0.05, rested:false};
-      try{ let t = st.next; for(let k = 0; k < th.mel.length; k++) t = scheduleBar(c, t); } finally { st = keep; }
-      setTimeout(()=>{ try{ bus.disconnect(); }catch(e){} }, 9000);
+      const c = C(), id = idOf(key), r = cache.get(id); if(!c || !SONGBOOK[key] || level(key) <= 0) return;
+      try{ if(SoundKit.getMasterVolume() <= 0) return; }catch(e){}
+      if(!r){ fetch(id); return; } keep(id, r); voice(c, r, level(key), 0.02, out(c), false);
     },
-    render(key, secs){
-      const th = SONGBOOK[key]; if(!th || typeof OfflineAudioContext === 'undefined') return Promise.resolve(null);
-      const oc = new OfflineAudioContext(2, Math.ceil(44100*(secs||30)), 44100);
-      const keep = {st, master, verb, noiseBuf};
-      master = null; verb = null; noiseBuf = null;
-      try{
-        out(oc); master.gain.value = LEVEL;
-        const bus = oc.createGain(); bus.gain.value = 1; bus.connect(master);
-        st = {key, bus, bar:0, next:0.1, rested:false};
-        while(st.next < (secs||30)) st.next = scheduleBar(oc, st.next);
-      } finally { st = keep.st; master = keep.master; verb = keep.verb; noiseBuf = keep.noiseBuf; }
-      return oc.startRendering();
-    },
+    duck(keep, holdMs){ const c = C(); if(!master || !c || !cur) return; const t = c.currentTime, g = master.gain; try{ g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }catch(e){} g.setTargetAtTime(LEVEL*(keep == null ? 0.5 : keep), t, 0.02); g.setTargetAtTime(LEVEL, t + (holdMs || 300)/1000, 0.25); },
+    info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes()}; },
   };
 })();
-function rivalPeopleForMatch(m){
-  try{
-    if(m.conquestNode){ const map = CONQUEST_MAPS.find(x=> x.id === m.conquestNode.mapId), node = map && map.nodes.find(n=> n.key === m.conquestNode.nodeId); if(node) return node.people || peopleOfDeck(node.deck); }
-    const p = m.players[2], counts = {};
-    (p.deck||[]).concat((p.hand||[]).map(c=> c.defId)).forEach(id=>{ const k = typeof id === 'string' ? id : id && id.defId; if(k) counts[k] = (counts[k]||0) + 1; });
-    return peopleOfDeck(counts);
-  }catch(e){ return 'folk'; }
-}
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);
 function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) ? id : null; }
 function ambienceKindForMatch(m){
@@ -31749,7 +31525,6 @@ function wireDropZones(){
   try{ maybeDeckShuffle(matchState); }catch(e){}
   if(matchState && !matchState._pixRevealed){ matchState._pixRevealed = true; if(!document.querySelector('.vs-opener, .vs-screen')) try{ pixelReveal(); }catch(e){} }
   try{ syncMatchAmbience(matchState); }catch(e){}
-  try{ if(matchState && !matchState.over && !matchState.testKit) BattleMusic.play(matchState._music || (matchState._music = rivalPeopleForMatch(matchState))); }catch(e){}
   const logHud = document.getElementById('battleLogHudBtn');
   if(logHud) logHud.addEventListener('click', ()=>{ const t = document.getElementById('battleLogToggle'); if(t) t.click(); });
   const battleLogToggle = document.getElementById('battleLogToggle');
@@ -42225,7 +42000,7 @@ function funkyBanner(){
 }
 function field3Vfx(ev){
   if(!ev || ev.type !== 'fieldTick' || !matchState) return; const m = matchState, rc = ev.uid != null && m.replayCards ? m.replayCards[ev.uid] : null;
-  if(ev.field === 'funkySpores' && ev.uid == null){ try{ if(fxAtLeast('low')) BattleMusic.warp(window.FX && FX.V ? FX.V.FUNKY_WARP_MS : 900); }catch(e){} try{ funkyBanner(); }catch(e){} return; }
+  if(ev.field === 'funkySpores' && ev.uid == null){ try{ if(fxAtLeast('low')) Songbook.warp(window.FX && FX.V ? FX.V.FUNKY_WARP_MS : 900); }catch(e){} try{ funkyBanner(); }catch(e){} return; }
   if(ev.field === 'funkySpores'){ const el = boardCardEl(ev.uid); if(rc) rc.poison = ev.total != null ? ev.total : (rc.poison||0) + 1;
     if(el) try{ floatText(el, TX('ui.en7-float-poison', {n: 1}), 'poison'); SoundKit.poisonApply(); if(window.FX && FX.V && !reducedMotion()) FX.V.fieldMark(el, {kind:'poison', level: fxAtLeast('med') ? 'high' : 'low'}); }catch(e){}
     try{ updateCardStatusDisplay(ev.uid); }catch(e){} return; }
@@ -51575,9 +51350,9 @@ function wireSettingsButton(idSuffix){
     sfx:   {el: document.getElementById('sfxVolumeSlider'+idSuffix),   val: document.getElementById('sfxVolumeVal'+idSuffix),   get: ()=>SoundKit.getSfxVolume(),   set: v=>SoundKit.setSfxVolume(v)},
     voice: {el: document.getElementById('voiceVolumeSlider'+idSuffix), val: document.getElementById('voiceVolumeVal'+idSuffix), get: ()=>SoundKit.getVoiceVolume(), set: v=>SoundKit.setVoiceVolume(v)},
     battleMusic: {el: document.getElementById('battleMusicSlider'+idSuffix), val: document.getElementById('battleMusicVal'+idSuffix), get: ()=> battleMusicVolume(),
-      set: v=>{ setMusicLevel(BATTLE_MUSIC_KEY, v); try{ BattleMusic.setVolume(v); if(v > 0 && matchState && !matchState.over) BattleMusic.play(matchState._music || (matchState._music = rivalPeopleForMatch(matchState))); }catch(e){} }},
+      set: v=>{ setMusicLevel(BATTLE_MUSIC_KEY, v); try{ Songbook.setVolume(); }catch(e){} }},
     menuMusic: {el: document.getElementById('menuMusicSlider'+idSuffix), val: document.getElementById('menuMusicVal'+idSuffix), get: ()=> menuMusicVolume(),
-      set: v=>{ setMusicLevel(CALM_MUSIC_KEY, v); try{ CalmMusic.setVolume(v); Songbook.setVolume(v); }catch(e){} }},
+      set: v=>{ setMusicLevel(CALM_MUSIC_KEY, v); try{ Songbook.setVolume(); }catch(e){} }},
   };
   Object.values(sliders).forEach(s=>{
     if(!s.el) return;
