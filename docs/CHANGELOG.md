@@ -5,6 +5,9 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 ## 2026-12-07 TESTFIX35 - the Effects Lab plays again
 - The Lab's lifter (`tools/effects-lab/sync_fx_src.py`) cut `VFXC_WORDS` (a table over two lines) at its first newline, which left the Lab's copy of the game code a syntax error: 232 of 2456 Lab plays failed. It now matches a table whose first line leaves a `[` open, and refreshes tables too; `vfxcAt` has its own line; `DN_CRIT_MARK` / `FLOAT_ICON` are lifted. lab-errors: 0 of 2456 fail.
 
+## 2026-12-07 Package UXD - the screens outside the fight: Shop leads with packs, calmer Forge, no Camp gap
+- Owner 08:26 ("improve the uiux"), pass 4 (audit `docs/design/uxd-2026-12-07.md`). Shop: one short line plus an info toggle, packs first (the wandering merchant moves below them). Forge: Cobble docks at the bottom edge (it covered the intro); the extras button, deck scope and Sort are chips. Camp: the 130 px gap above My Decks is gone. Profile: the level shows once. Sub-nav rows snap and open on the current tab. Map: the title is a small chip on a phone's first look. Raid teasers shrink; the Home Shops line keeps its icon.
+- Test `tests/uxd-2026-12-07.js` (390 px, light and dark). Texts `ui.uxd-shop-short`, `ui.uxd-more` in 12 packs (Tagalog, Tamil, Japanese, Korean still need a native read).
 ## 2026-12-07 TESTFIX34 - two unused texts out
 - `ui.eng35-one-value` / `ui.eng35-none` left the text table (MAPSKILL removed their last uses; game-texts flagged them). `tests/eng35-2026-11-07.js` re-pointed: 12 keys, and it reads the hashed `assets/js` scripts for the params helper (the asset split had made that check fail).
 ## 2026-12-07 Package UXC - the fight screen on a phone: 40 px HUD buttons, readable stats, playable cards ringed

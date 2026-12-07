@@ -61692,7 +61692,7 @@ function homeTileDetails(){
   try{ const d = (myDecks||[]).find(x=> x.id===activeDeckId); out.deck = `${(d && d.name) || 'Your deck'} · ⚔ ${mainDeckLevel(myDeckCounts, myLeaderId) || 1}`; }catch(e){}
   try{ const defs = getCardDefs(), ids = Object.keys(defs).filter(id=> !defs[id].test && !defs[id].token && !isHofVariant(defs[id])); out.codex = (()=>{ const c = collectionStats(); return `${c.owned} / ${c.total} cards`; })(); }catch(e){}
   try{ const owned = Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length; out.nest = owned ? `${owned} card${owned===1?'':'s'} collected` : 'Win cards to fill it'; }catch(e){}
-  try{ const packs = (typeof SHOP_PACKS_DEFAULT!=='undefined' ? SHOP_PACKS_DEFAULT : []).filter(x=> packOnSale(x) && x.cost && x.cost.gold); if(packs.length){ const c = Math.min(...packs.map(x=> x.cost.gold)); out.shop = `Packs from ${c} 🍁`; } }catch(e){}
+  try{ const packs = (typeof SHOP_PACKS_DEFAULT!=='undefined' ? SHOP_PACKS_DEFAULT : []).filter(x=> packOnSale(x) && x.cost && x.cost.gold); if(packs.length){ const c = Math.min(...packs.map(x=> x.cost.gold)); out.shop = `Packs from ${c}\u00a0🍁`; } }catch(e){}
   try{ const live = liveRaidDefs(); if(live.length) out.raid = live.length >= 2 ? `${live.length} bosses this week` : `This week: ${live[0].name}`; }catch(e){}
   return out;
 }
@@ -63458,6 +63458,7 @@ function refreshPageBar(tab){
     const c2 = pageCameFrom; pageCameFrom = null; if(c2 && c2.tab === 'play'){ if(c2.sub) playSubTab = c2.sub; if(c2.map) conquestSelectedMap = c2.map; } if(c2 && c2.forge) codexSubTab = 'forge'; switchTab(c2 && c2.tab !== tab ? c2.tab : 'home'); };
   try{ res4TrailRefreshBadges(); }catch(e){}
   nav2Sync();
+  requestAnimationFrame(()=>{ const row = bar.querySelector('.pb-shortcuts'), cur = row && row.querySelector('.pb-sc.is-here, .pb-sc[aria-current]'); if(cur && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, row.scrollLeft + cur.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - cur.offsetWidth) / 2); }); // 2026-12-07 (UXD): the open page's tab is scrolled into view (Stomping Grounds was cut off)
 }
 // NAV3:BEGIN
 // 2026-12-04 (package NAV3, owner NAV3-1 "all 3"): three switchable frames around the same pages (Settings > Layout): A bottom tabs, B top bar (default), C home tiles.
@@ -63629,13 +63630,13 @@ function renderShop(){
   const prem = shopMode === 'premium'; // 2026-11-12 (package SHOP1): the Premium shop (picked on the places strip, UI52)
   const merchants = merchantsUnlocked();
   root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
-      <p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
-      ${prem ? '' : wanderingMerchantShopHTML()}
+      <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
       ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 Sign in to open packs — it's free.</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
       <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
     </div>
     ${prem ? '' : factionPackShelfHTML()}
     <div class="shop-pack-grid" id="shopPackGrid"></div>
+    ${prem ? '' : wanderingMerchantShopHTML() /* 2026-12-07 (UXD): the wandering merchant card sits under the packs, not before them */}
     <div class="panel shop-reveal-panel" id="shopRevealPanel" hidden>
       <div class="forge-preview-wrap" id="shopRevealMount"></div>
       <p id="shopRevealText"></p>
@@ -66757,7 +66758,6 @@ function profileTilesHTML(){
   const pct = (a, b)=> b ? Math.round(a/b*100) : 0;
   const tile = (ico, big, label, sub, bar, tip)=> `<div class="pf-tile" title="${escapeAttr(tip)}"><span class="pf-tile-ico">${ico}</span><b>${big}</b><span class="pf-tile-k">${label}</span>${bar!=null ? `<span class="pf-tile-bar"><span style="width:${bar}%"></span></span>` : ''}<small>${sub}</small></div>`;
   return `<section class="pf-tiles">
-    ${tile('⭐', L.level, 'Player level', `${L.into}/${L.need} XP to ${L.level+1}`, Math.round(L.into/L.need*100), 'Your player level, from wins, first clears, medals and quests')}
     ${tile('📚', c.levelSum, 'Collection level', `the sum of every owned card's level (max ${c.levelMax})`, pct(c.levelSum, c.levelMax), 'Every card you own, added up by its Forge level')}
     ${tile('🗂️', pct(c.owned, c.total) + '%', 'Collection', `${c.owned} of ${c.total} cards unlocked`, pct(c.owned, c.total), 'How many of the game’s cards you have unlocked')}
     ${tile('🎨', pct(c.skins, c.skinTotal) + '%', 'Skins', `${c.skins} of ${c.skinTotal} (plain + foil per card)`, pct(c.skins, c.skinTotal), 'Each card has a plain print and a foil; more finishes are coming')}
@@ -68462,10 +68462,11 @@ function mapHeadSeenList(){ try{ const a = JSON.parse(localStorage.getItem(MAP_H
 function mapHeadFolded(map){
   if(!map || !map.id) return false;
   if(mapHeadLastMap !== map.id){ mapHeadLastMap = map.id; mapHeadOpen = false; if(mapHeadFirstLook !== map.id) mapHeadFirstLook = null; }
-  if(mapHeadFirstLook === map.id) return false;
+  const phone = window.matchMedia && matchMedia('(max-width:560px)').matches; // 2026-12-07 (UXD): on a phone the first look is the small chip too (the full panel covered a quarter of the map)
+  if(mapHeadFirstLook === map.id) return phone;
   const seen = mapHeadSeenList(); if(seen.includes(map.id)) return true;
   seen.push(map.id); try{ localStorage.setItem(MAP_HEAD_SEEN_KEY, JSON.stringify(seen)); }catch(e){}
-  mapHeadFirstLook = map.id; return false;
+  mapHeadFirstLook = map.id; return phone;
 }
 function mapHeadlineHTML(map){
   const dl = isDailyDungeonMap(map) ? dungeonTicketLineHTML(map) : '';
