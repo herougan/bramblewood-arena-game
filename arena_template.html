@@ -16338,6 +16338,25 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
 html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */
 html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout="A"] .topbar .page-back-bar .pb-back, html[data-layout="A"] body[data-tab="home"] .topbar .pb-title{display:none !important;} /* layout A: the frame's own back and names; the bar's copies stay in the page for the code that clicks them */
 /* NAV4:END */
+/* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
+.kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
+.forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
+.achv-f.is-on{background:var(--accent); border-color:var(--accent);}
+.deck-size-warn-pill, .deck-size-ok-pill{color:var(--accent-strong);} /* was a fixed brown, 2.8:1 on dark */
+.dialogue-dock .dlg-name, .dlg-name, .achv-reward-preview .hud-pill, .inv-new, .conquest-node .cn-kind, .map-node .map-node-code, .map-node-hidden.is-gated .map-node-code{font-size:11px;} /* 9.5-10.5 px labels */
+#appWrap small, .cx-lvlsk i{font-size:max(11px, .83em);} /* 10-10.8 px helper lines and the Codex skill labels */
+#appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs).has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);}
+@media (max-width:640px){
+  .btn.small, #appWrap:not(.in-match) :not(.codex-sub-tabs) > .btn.small, .pg-tab.pg-corner, .modal-close-btn, .dlg-hide, .topbar .dungeon-key-btn{min-height:40px;}
+  .modal-close-btn, .dlg-hide, .pg-tab.pg-corner, #appWrap:not(.in-match) .ux-lv{min-width:40px;} #signInBannerGoogle, #signInBannerLater, #appWrap #conquestFsBtn, #appWrap .cx-score-achv{min-height:40px;} #conquestFsBtn{width:40px; height:40px;} .dlg-hide{width:40px; height:40px; line-height:40px;} .modal-close-btn{width:40px; height:40px;} .topbar .dungeon-key-btn{min-width:40px;}
+  #appWrap:not(.in-match) :is(.forge-chip, .forge-mode, .ux-kind, .ux-lv, .achv-f, .facility-tab, .cx-sk-chip, .ar3-chip-btn){min-height:40px;}
+  #appWrap:not(.in-match) :is(#cxSearch, .forge-search, .forge-sort, .forge-toolbar > .btn){min-height:40px; height:40px;}
+  .forge-toolbar .forge-chip{height:40px;}
+  #appWrap:not(.in-match) :is(input:not([type=range], [type=checkbox], [type=radio]), select, [id^=matchLogTab]){min-height:40px;}
+}
+@media (max-width:560px){ body:not(.pg-in-match) .dialogue-dock{top:132px;} } /* below the top bar and its sub-nav row, not over them */
+.ar3-chip .deck-size-warn-pill{color:#f3c27a;} .ar3-chip .deck-size-ok-pill{color:#a8e6a1;} .ar3-chip b{color:inherit !important;} /* these chips are dark in both themes */
+/* UX1207:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
