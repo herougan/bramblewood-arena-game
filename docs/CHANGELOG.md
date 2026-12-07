@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 UXI - one phone breakpoint again
+- The six `@media (max-width:640px)` blocks of UXB / UXC / UXD (40 px touch targets, Settings close button, fight HUD, results panel, forge toolbar) are now `max-width:560px`; 390 px phones are unchanged, 1366 unchanged. On 561-640 px screens the 40 px targets and phone-only tweaks no longer apply (forge filter chips and toolbar are slightly shorter; layout the same). Shots: `docs/screens/uxi/`.
+
 ## 2026-12-08 TESTFIX39 - the 67 tests that already failed before the 12-07 push, triaged
 - `docs/test-triage-2026-12-08b.md`: one line per test. 32 tests had stale pins and are re-pointed with dated comments (22 pass now; 10 still fail on data). The pins came from MAPORDER3's renumbering, BIOME2-B / C's side maps and moves, NAME1's names, AUDIT2's gated functions (a promise), PERF1205d's runner preload, FOLD9b / SKDIST3 / ROAD55 lines and NAV4's Tier 2 row. 31 are data / balance / generated-file failures, left for those tracks with the numbers. 2 need owner calls (CARRY1's picks, the skill count), plus one inside daunt2 (Daunt on Map 13). 2 are load flakes (ed, ui2: 3 of 3 alone).
 - `tests/lib/redesign.js`: `poolList` (side maps' lists under their parent), `oldName` (NAME1), `biomeMoved` (BIOME2-B / C), `restatedTo` (dated stat lines after 12-03, read by `shapedTo`). No game code, canonical data, balance numbers or goldens changed; no rule loosened.

@@ -16393,11 +16393,11 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 .forge-toolbar .forge-search{flex:1 0 100%;}
 .forge-toolbar > .btn, .forge-toolbar select.forge-sort{border-radius:999px; font:700 13px/1.1 'Baloo 2',system-ui,sans-serif; padding:4px 12px; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); min-height:36px; height:auto; box-sizing:border-box;} /* 2026-12-07 (UXD): the extras button and the two selects look like the filter chips */
 .forge-toolbar select.forge-sort{padding-right:8px;} .forge-toolbar select.forge-sort.is-on{background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong);}
-@media (max-width:640px){ #appWrap:not(.in-match) .forge-toolbar > .btn, #appWrap:not(.in-match) .forge-toolbar select.forge-sort, #appWrap:not(.in-match) .forge-toolbar .forge-search{height:40px; min-height:40px;} .forge-toolbar{gap:6px;} }
+@media (max-width:560px){ #appWrap:not(.in-match) .forge-toolbar > .btn, #appWrap:not(.in-match) .forge-toolbar select.forge-sort, #appWrap:not(.in-match) .forge-toolbar .forge-search{height:40px; min-height:40px;} .forge-toolbar{gap:6px;} } /* 2026-12-08 (UXI): the five stray 640 px queries of UXB-UXD are the 560 phone breakpoint */
 body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;} /* 2026-12-07 (UXD): Cobble's bubble sat over the first lines of the page (phone) and the hero panel's corner (desktop); it docks at the bottom edge */
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs){scroll-snap-type:x proximity; scroll-padding-inline:12px;} #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs) > *{scroll-snap-align:center;}
 .shop-guest-cta{flex-wrap:nowrap; margin:4px 0;} .shop-guest-cta > span{font-size:13px; line-height:1.25;} .shop-guest-cta .btn{flex:0 0 auto;}
-@media (max-width:640px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
+@media (max-width:560px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
 /* UXD:END */
 /* UXE:BEGIN 2026-12-07 (package UXE): Home tiles compact on phones, one Arena status row, coach tip docked clear of the board (docs/design/uxe-2026-12-07.md) */
 @media (max-width:560px){
@@ -16435,7 +16435,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 .dialogue-dock .dlg-name, .dlg-name, .achv-reward-preview .hud-pill, .inv-new, .conquest-node .cn-kind, .map-node .map-node-code, .map-node-hidden.is-gated .map-node-code{font-size:11px;} /* 9.5-10.5 px labels */
 #appWrap small, .cx-lvlsk i{font-size:max(11px, .83em);} /* 10-10.8 px helper lines and the Codex skill labels */
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs).has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);}
-@media (max-width:640px){
+@media (max-width:560px){
   .btn.small, #appWrap:not(.in-match) :not(.codex-sub-tabs) > .btn.small, .pg-tab.pg-corner, .modal-close-btn, .dlg-hide, .topbar .dungeon-key-btn{min-height:40px;}
   .modal-close-btn, .dlg-hide, .pg-tab.pg-corner, #appWrap:not(.in-match) .ux-lv{min-width:40px;} #signInBannerGoogle, #signInBannerLater, #appWrap #conquestFsBtn, #appWrap .cx-score-achv{min-height:40px;} #conquestFsBtn{width:40px; height:40px;} #appWrap #conquestAdminBtn{width:40px; height:40px;} /* 2026-12-07 (UXB): 🚨 as wide as ⛶ so it sits exactly under it (was 38 vs 40) */ .dlg-hide{width:40px; height:40px; line-height:40px;} .modal-close-btn{width:40px; height:40px;} .topbar .dungeon-key-btn{min-width:40px;}
   #appWrap:not(.in-match) :is(.forge-chip, .forge-mode, .ux-kind, .ux-lv, .achv-f, .facility-tab, .cx-sk-chip, .ar3-chip-btn){min-height:40px;}
@@ -16458,18 +16458,18 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 }
 /* 2026-12-07 (UXB): the Settings sheet had no close button on a phone (only a tap outside) */
 .settings-panel-title{display:flex; align-items:center; justify-content:space-between;} .settings-close{display:none; width:40px; height:40px; margin:-8px -8px -8px 0; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font-size:16px; cursor:pointer;}
-@media (max-width:640px){ .settings-close{display:inline-flex; align-items:center; justify-content:center;} .settings-panel-title{position:sticky; top:-16px; z-index:2; background:inherit; padding:8px 0; margin-top:-8px;} }
+@media (max-width:560px){ .settings-close{display:inline-flex; align-items:center; justify-content:center;} .settings-panel-title{position:sticky; top:-16px; z-index:2; background:inherit; padding:8px 0; margin-top:-8px;} }
 body.settings-open .dialogue-dock{display:none;}
 /* UXB:END */
 /* UXC:BEGIN 2026-12-07 (package UXC): the fight screen on a phone: HUD buttons 40 px, stat numbers on small board cards 11.5 px, playable hand cards ringed (docs/design/uxc-2026-12-07.md) */
-@media (max-width:640px){
+@media (max-width:560px){
   #view-play .top-row-controls > .btn.small{min-height:40px; height:40px; min-width:40px;}
   #appWrap:not(.mb2-raid) #view-play .top-row-controls .settings-btn, #appWrap:not(.mb2-raid) #view-play #settingsBtnHud{width:40px !important; height:40px !important; min-width:40px;}
   .board-card .card-tile .atk, .board-card .card-tile .hp{font-size:11.5px !important;}
 }
 .hand-strip .card-tile.playable:not(.armed){box-shadow:0 0 0 2px color-mix(in srgb, var(--health) 55%, transparent), 0 0 10px color-mix(in srgb, var(--health) 45%, transparent);}
 /* UXC step 2 (2026-12-07): results first and compact, bigger Wait / cost marks, unplayable cards dimmed (no per-card filter), readable status chips and bramble health, a "acts this round" marker, the landing preview */
-@media (max-width:640px){
+@media (max-width:560px){
   .winloss-card:has(.rw-panel) .winloss-stats, .winloss-card .winloss-stats{display:flex !important; flex-direction:column;}
   .winloss-card .winloss-stats > .rw-panel{order:5; margin-top:8px !important; padding:10px !important;}
   .winloss-card .rw-panel .rw-sec.rw-seen-cards .rw-cards, .winloss-card .rw-panel.has-split .rw-half .rw-seen-cards .rw-cards{flex-wrap:nowrap !important; transform:none !important; overflow-x:auto; justify-content:flex-start !important; gap:6px !important; padding-bottom:4px; max-height:120px;}
