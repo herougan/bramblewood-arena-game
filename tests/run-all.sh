@@ -588,3 +588,4 @@ run node tests/uxd-2026-12-07.js   # 2026-12-07 (package UXD): non-fight screens
 run node tests/uxb-2026-12-07.js   # 2026-12-07 (package UXB): one .chip class, sign-in banner on the first screen only, no clipping in German / Tamil, page fades off with reduced motion
 run node tests/uxc-2026-12-07.js   # 2026-12-07 (package UXC): fight HUD 40 px, stat numbers >= 11 px, playable cards ringed
 run node tests/uxe-2026-12-07.js   # 2026-12-07 (package UXE): compact Home tiles, one Arena status row, coach tip docked clear of the board, empty default deck
+run node tests/uxf-2026-12-07.js   # 2026-12-07 (package UXF): first-session fixes (short Traveller / first-deck lines, results contrast, combat tip clear of the Bramble)

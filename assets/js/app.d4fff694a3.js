@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd15c8ef50f55', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'e9fae75ca393', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -37268,6 +37268,7 @@ function showCoachTip(tip, anchorEl){
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
+    if(tip.id === 'g-combat' && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), br = bf && bf.getBoundingClientRect(); if(br && br.height > 0){ y = br.bottom - b.offsetHeight - 8; below = false; } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} }
     b.classList.toggle('below', below);
