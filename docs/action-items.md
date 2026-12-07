@@ -185,6 +185,7 @@ Verbatim (14:12): "Nice!"
 Verbatim (14:13): "Do one additional vfx/card vfx/shader and more art generation for backgrounds, boundary, battlefield backgrounds, aiming to end at 1600"
 - [ ] VFXE: a holographic foil shader on the card close-up (pointer-driven sheen, sparkles, stronger by rarity and on Shiny copies; one WebGL context)
 - [ ] ART26: battlefield backgrounds for road maps without one, new battle scenes (bg + floor) for biomes without one, 4-6 board frame candidates in the Morel Hollow style (not switched on; the owner picks)
+  - 14:40 blocked: no generator reachable (the owner's computer was not linked: no built-in browser, no Claude in Chrome). Ready to run: battlefield art for marena, mabyss, mtut, mg, mz, ms, mx, mm, m23, m24, tw, muc, mdg (256x256 palette PNGs, art/battlefields/); new scene slugs (128x128 RGB, art/scenes/, slug tuple in assemble_arena.py ~351, SCENE_OF_MAP ~10048); frames 256x256 palette PNGs (ART19_FRAME has only mu:'mushroom'). At most 40 NightCafe credits.
 
 ## 12-07 08:14-08:26 Owner: continue; 8 hours on UI / UX, sound and effects
 Verbatim (08:14): "continue"
