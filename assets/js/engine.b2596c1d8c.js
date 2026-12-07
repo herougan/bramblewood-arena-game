@@ -7952,6 +7952,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!why) why = !target ? 'none' : target.kind === 'hq' ? 'castle' : 'across';
     return {target, why, liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget};
   }
+  function swingExtras(players, a, attDef, aim, liveOwnCols, liveSelf, part){
+    const e = attDef.effects || {}, t = aim.target, cols = aim.liveEnemyCols, out = []; if(!t || t.kind !== 'card') return out;
+    const at = (map, c)=>{ const en = map[c]; return en && en.kind === 'card' && en.card && en.card.hp > 0 ? en.card : null; };
+    if(part !== 'after' && Number(e.sweep) > 0){ const sc = t.reserveRow ? ritualOut(rowColsOf(players[a.enemyId], t.reserveRow))   : cols;
+      out.push({why:'cleave', col:t.col - 1, card:at(sc, t.col - 1)}, {why:'cleave', col:t.col + 1, card:at(sc, t.col + 1)}); }
+    if(part === 'cleave') return out;
+    if(aim.octoAtk){ const lanesO = prongLanes(liveOwnCols, cols, liveSelf.col), byDist = (x, y)=> lanesO.dist(x) - lanesO.dist(y);
+      const cand = Object.keys(cols).map(Number).filter(c=> c !== t.col && at(cols, c)).sort((x, y)=> x - y);
+      (part === 'peek' ? cand.filter(c=> cand.filter(d=> byDist(d, c) < 0).length < 7) : eng38TopN(cand, byDist, 7, true)).forEach(c=> out.push({why:'octolash', col:c, card:at(cols, c)})); }
+    if(e.bulldoze && Number(t.col) && !t.reserveRow){ const st = t.col > 0 ? -1 : 1;
+      for(let c = t.col + st; st > 0 ? c <= 0 : c >= 0; c += st) out.push({why:'bulldoze', col:c, card:at(cols, c)}); }
+    return out;
+  }
   const AIM_GRID = [0.125, 0.375, 0.625, 0.875];
   function swingTargets(players, pid, slot, defId){
     const pl = players && players[pid], foe = players && players[otherId(pid)]; if(!slotMode || !pl || !foe) return null;
@@ -7966,14 +7979,17 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const self = liveColOf(pl, att.uid), a = {att, attId:pid, enemyId:otherId(pid)}, attDef = sk1Unhide(att, CARD_DEFS[att.defId]), sideOf = p=> p === 1 ? 'A' : 'B', stack = [[]];
       for(let runs = 0; self && stack.length && runs < 256; runs++){ const pre = stack.pop(); let i = 0;
         rnd = ()=>{ if(i >= pre.length){ for(let k = 1; k < AIM_GRID.length; k++) stack.push(pre.slice(0, i).concat(k)); pre.push(0); } return AIM_GRID[pre[i++]]; };
-        const m = swingAim(players, sideOf, a, attDef, self, combatColumnsOf(pl), null, true), t = m.target;
+        const own = combatColumnsOf(pl), m = swingAim(players, sideOf, a, attDef, self, own, null, true), t = m.target;
         const ts = m.tipsyMiss ? [{kind:'miss'}] : !t ? [] : [t.kind === 'hq' ? {kind:'hq'} : cardT(t.card, m.forkPlan && m.forkPlan.main.half)].concat(m.prongCols.map(l=> cardT(m.liveEnemyCols[l.col].card, l.half)));
+        const xs = new Set(ts.map(x=> x.uid)), ex = [];
+        if(!m.tipsyMiss) swingExtras(players, a, attDef, m, own, self, 'peek').forEach(x=>{ if(x.card && !xs.has(x.card.uid)){ xs.add(x.card.uid); ex.push(Object.assign(cardT(x.card), {why:x.why})); } });
         const key = m.why + ':' + ts.map(x=> x.uid != null ? x.uid : x.kind).join(',');
-        if(!outs.has(key)) outs.set(key, {reason:m.why, targets:ts}); }
+        if(!outs.has(key)) outs.set(key, {reason:m.why, targets:ts, extras:ex}); }
     } finally { rnd = rnd0; curPlayers = cur0; pl.row = row0; }
-    const options = [...outs.values()], seen = new Set(), targets = []; if(!options.length) return null;
+    const options = [...outs.values()], seen = new Set(), targets = [], extras = []; if(!options.length) return null;
     options.forEach(o=> o.targets.forEach(x=>{ const k = x.uid != null ? x.uid : x.kind; if(!seen.has(k)){ seen.add(k); targets.push(x); } }));
-    return {reason: options.every(o=> o.reason === options[0].reason) ? options[0].reason : 'random', random: options.length > 1, targets, options};
+    options.forEach(o=> o.extras.forEach(x=>{ if(!seen.has(x.uid)){ seen.add(x.uid); extras.push(x); } }));
+    return {reason: options.every(o=> o.reason === options[0].reason) ? options[0].reason : 'random', random: options.length > 1, targets, extras, options};
   }
   function resolveCombat(players, sideOf, stats, events, firstAttackerSide, pass){
     try{ syncPhaseStats(players, sideOf, events); }catch(e){}
@@ -8199,7 +8215,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(!liveSelf){ pending = pickNextAttacker(); continue; }
       const liveOwnCols = rowSwing ? rowColsOf(players[a.attId], rowSwing) : combatColumnsOf(players[a.attId]);
       const aim = swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, false);
-      const target = aim.target, {liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget} = aim;
+      const target = aim.target, {liveEnemyCols, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget} = aim;
       const tallGrassStab = !!(rules.tallGrass && backstabBonus > 0) && !quietOn();
       const halfAtk = n=> n > 0 ? n / 2 : 0;
       const mainHalf = !!(forkPlan && forkPlan.main.half);
@@ -8222,7 +8238,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       let swingLanded = false;
       const sweepN = (attDef.effects && Number(attDef.effects.sweep) > 0 && target.kind==='card') ? Number(attDef.effects.sweep) + (((perksOfSide(mySide)||{}).brambleStorm) ? 1 : 0) : 0;
       const sweepCols = (sweepN && target.reserveRow) ? ritualOut(rowColsOf(players[a.enemyId], target.reserveRow))   : liveEnemyCols;
-      const sweepNear = sweepN ? target.card : null, sweepCol = sweepN ? target.col : null;
+      const sweepNear = sweepN ? target.card : null, cleave = swingExtras(players, a, attDef, aim, liveOwnCols, liveSelf, 'cleave');
       const struck = new Set(target && target.kind === 'card' && target.card ? [target.card] : []);
       const sweepStrike = (col, dir)=>{
         const entry = sweepCols[col];
@@ -8308,7 +8324,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       let boomMiss = !!blindNow;
       const extraHitBlind = card=>{ if(!card || card.exposed > 0 || trueStrikes(a.att)) return false;
         if(a.att.blind > 0) return rnd() < 0.5; const sm = sightMiss(a.att, otherId(a.enemyId)); return sm > 0 && (sm >= 1 || rnd() < sm); };
-      if(sweepN) sweepStrike(sweepCol - 1, 'left');
+      if(sweepN) sweepStrike(cleave[0].col, 'left');
       if(blindNow){
         if(recordEvents && events) events.push(fkTag({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:target.kind, targetUid: target.kind === 'card' && target.card ? target.card.uid : undefined, night: nightMiss || undefined}));
       } else
@@ -8487,16 +8503,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(healedHq>0){ a.att.hp += healedHq; if(recordEvents && events) events.push({type:'sap', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, amount:healedHq}); }
         }
       }
-      if(sweepN) sweepStrike(sweepCol + 1, 'right');
-      if(octoAtk && target && target.kind === 'card'){ const mainCol = target.col, lanesO = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col); const cols = eng38TopN(Object.keys(liveEnemyCols).map(Number).filter(c=> c !== mainCol && liveEnemyCols[c] && liveEnemyCols[c].kind==='card' && liveEnemyCols[c].card && liveEnemyCols[c].card.hp > 0)
-          .sort((x, y)=> x - y), (x, y)=> lanesO.dist(x) - lanesO.dist(y), 7, true);
-          if(cols.length && recordEvents && events) events.push({type:'statusFx', kind:'octolash', side:mySide, attUid:a.att.uid, attDefId:a.att.defId, targetUid:a.att.uid, targetDefId:a.att.defId, amount:cols.length + 1});
-          cols.forEach(c=>{ const lt = liveEnemyCols[c]; if(extraHitBlind(lt && lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'octolash', targetUid: lt && lt.card ? lt.card.uid : null}); return; } forkStrike(c, false, 'octolash'); swingLanded = true; }); }
-      if(attDef.effects && attDef.effects.bulldoze && target && target.kind === 'card' && Number(target.col) && !target.reserveRow){
-        const st = target.col > 0 ? -1 : 1;
-        for(let c = target.col + st; st > 0 ? c <= 0 : c >= 0; c += st){ const lt = liveEnemyCols[c]; if(!(lt && lt.kind === 'card' && lt.card && lt.card.hp > 0)) continue;
-          if(extraHitBlind(lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'bulldoze', targetUid:lt.card.uid}); continue; }
-          forkStrike(c, false, 'bulldoze'); swingLanded = true; } }
+      if(sweepN) sweepStrike(cleave[1].col, 'right');
+      const late = swingExtras(players, a, attDef, aim, liveOwnCols, liveSelf, 'after'), lashes = late.filter(x=> x.why === 'octolash');
+      if(lashes.length && recordEvents && events) events.push({type:'statusFx', kind:'octolash', side:mySide, attUid:a.att.uid, attDefId:a.att.defId, targetUid:a.att.uid, targetDefId:a.att.defId, amount:lashes.length + 1});
+      lashes.forEach(({col:c})=>{ const lt = liveEnemyCols[c]; if(extraHitBlind(lt && lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'octolash', targetUid: lt && lt.card ? lt.card.uid : null}); return; } forkStrike(c, false, 'octolash'); swingLanded = true; });
+      late.forEach(({why, col:c})=>{ const lt = liveEnemyCols[c]; if(why !== 'bulldoze' || !(lt && lt.kind === 'card' && lt.card && lt.card.hp > 0)) return;
+        if(extraHitBlind(lt.card)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'fork', prong:'bulldoze', targetUid:lt.card.uid}); return; }
+        forkStrike(c, false, 'bulldoze'); swingLanded = true; });
       if(prongCols.length){
         prongCols.forEach(ln=>{ const c = ln.col;
           const pT = liveEnemyCols[c];

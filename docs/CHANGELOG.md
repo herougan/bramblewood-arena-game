@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 Package ENGPREV2 - the landing preview shows Cleave, Octolash and Bulldoze's extra targets
+- UXG's gap: the extra targets of Cleave (the two sides), Octolash (the 7 nearest lashes) and Bulldoze (every unit from the one it strikes to the centre) were picked inside the combat loop, so the preview showed only the main target. Their choice moved into one function, `swingExtras`, which the loop calls at the same points (Cleave's sides before the hit, the lashes and the path after it) with the same rolls; `swingTargets` now also gives `extras: [{unit, why: 'cleave' | 'octolash' | 'bulldoze'}]` (an Octolash tie for the last lash offers both). No rule changed: card matrix and the seeded road measure (Maps 0-20, 158 fights) identical before and after.
+- With a Cleave, Octolash or Bulldoze card armed, a landing slot reads the main target and its extras joined with " + ", as Trident's lines (a random aim keeps "?" and lists them in the tooltip). Test `tests/engprev2-2026-12-08.js`.
+
 ## 2026-12-08 TESTFIX38 - the 21 tests the 12-07 / 12-08 batch broke
 - Four game fixes: the deck editor's switcher row (deck chips, New, Manage decks, Delete) shows again (UXD's empty-row rule hid it); the raid board keeps its card-sized status chips and bramble Health (UXC's phone sizes made a chip a third of a raid card and ran the Health into the 🔷 Shield); beside a Wait clock a phone card shows a chip and "+N" (three 16 px chips covered the clock); a map render that AUDIT2's data gate runs late on a replaced view no longer throws. 🔈 🔉 joined the emoji sets and atlases.
 - 12 tests re-pointed to the batch's intended changes (UXB, UXC, VFXC, VFXD, VFX1207, SFX1207, MUSIC2, TRIG2, AUDIT2); fx11, vfxd, lookahead and fin2's time are load (alone on head they pass; fin2 40 s, lookahead about 210 s, both no slower than base). Verdicts per test: `docs/test-triage-2026-12-08.md`.
