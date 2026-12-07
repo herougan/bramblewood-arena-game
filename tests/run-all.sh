@@ -582,3 +582,4 @@ run node tests/sfx1207-2026-12-07.js   # 2026-12-07 (package SFX1207): the maste
 run node tests/music2-2026-12-07.js   # 2026-12-07 (package MUSIC2): seven public-domain pieces credited, arranged in parts (3+ at once, humanised, gentle dynamics); the player rides the sliders, Master 0, Reduced sound, crossfades, a bounded cache; Chromium renders: non-silent, 3+ parts together, unclipped past the limiter, a click-free loop point, render time
 run node tests/ux1207-2026-12-07.js   # 2026-12-07 (package UX1207): phone rules on the main screens: 40 px targets, no overflow, 11 px text, 4.5:1, one primary action
 run node tests/uxb-2026-12-07.js   # 2026-12-07 (package UXB): one .chip class, sign-in banner on the first screen only, no clipping in German / Tamil, page fades off with reduced motion
+run node tests/uxc-2026-12-07.js   # 2026-12-07 (package UXC): fight HUD 40 px, stat numbers >= 11 px, playable cards ringed

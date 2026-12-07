@@ -42770,6 +42770,8 @@ function renderBoard(opts){
   function slotRowHTML(pl, rows, dance, scatter, nextDanceStyle){
     const bySlot = new Map(), hugeTail = new Set(); // HUGE1 (2026-12-02): a Huge unit is drawn once, shifted over its two slots; its tail cell is an empty spacer
     [...rows.left, ...rows.center, ...rows.right].forEach(c=>{ if(!Number.isInteger(c.slot)) return; bySlot.set(c.slot, c); if(c.hugeDir && c.hp > 0) hugeTail.add(c.slot + c.hugeDir); });
+    // 2026-12-07 (package UXC): what stands across from a legal slot (read-only from the rows): the foe's unit there, else their bramble
+    const faceOf = sl=>{ const fr = pl.id === 1 ? p2Rows : p1Rows, fc = [...fr.left, ...fr.center, ...fr.right].find(x=> x.slot === sl && !x.gap && x.hp > 0 && !x.cageOf); return fc ? ((defs[fc.defId] || {}).name || '') : '\u{1F3F0}'; };
     let html = '';
     // Desecrate (2026-10-10): cursed cells show a sigil with their damage per round, occupied or not.
     const curseMap = (()=>{ try{ return m.engine.getCurses ? m.engine.getCurses() : {}; }catch(e){ return {}; } })();
@@ -42793,7 +42795,7 @@ function renderBoard(opts){
         html += `<div class="board-card center-slot-empty${tgt ? ' slot-target is-centre-target' : ''}${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s0"${tgt ? ` data-slot="0" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"` : ' aria-hidden="true"'}><div class="center-slot-inner">✦</div>${mark}</div>`;
         continue;
       }
-      if(pl.id===viewerPid && legalForViewer.has(sl)) html += `<div class="board-card slot-target${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s${sl}" data-slot="${sl}" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"><span class="slot-target-plus">＋</span>${mark}</div>`;
+      if(pl.id===viewerPid && legalForViewer.has(sl)) html += `<div class="board-card slot-target${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s${sl}" data-slot="${sl}" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"><span class="slot-target-plus">＋</span><span class="slot-faces" aria-hidden="true">⚔ ${escapeHtml(faceOf(sl))}</span>${mark}</div>`;
       else { const hz = hazardMap[pl.id + ':s' + sl]; html += `<div class="board-card empty-slot${cur ? ' is-cursed' : ''}${hz ? ' w2-hazard' + (hz.scorch > 0 ? ' w2-scorch' : '') : ''}" data-w2cell="${pl.id}:s${sl}"${mark ? '' : ' aria-hidden="true"'}>${mark}</div>`; } // a trap / burning ground shows on its empty slot (2026-10-16)
     }
     return html;
@@ -42863,14 +42865,15 @@ function renderBoard(opts){
     const slotSig = slotView ? `K${curseSig}S${slotRange}{${[...legalForViewer].join(',')}}(${[...rows.left, ...rows.center, ...rows.right].map(c=>c.uid+'@'+c.slot).join(',')})` : '';
     return slotSig + `L${maxLeft}[${rows.left.map(cardSigPiece).join('|')}]C[${rows.center.map(cardSigPiece).join('|')}]R${maxRight}[${rows.right.map(cardSigPiece).join('|')}]`; // (dance flag dropped 2026-10-08: the dance is retired, no rebuild needed)
   }
-  const sig2 = rowSignature(p2Rows, dancingSide===2) + (m._fog ? m._fog.key : ''); // + who is fogged (2026-10-21, package FOG)
+  const faceSig = slotView ? [...legalForViewer].map(sl=> [...p1Rows.left, ...p1Rows.center, ...p1Rows.right, ...p2Rows.left, ...p2Rows.center, ...p2Rows.right].filter(x=> x.slot === sl && x.hp > 0).map(x=> x.uid).join('.')).join(',') : ''; // 2026-12-07 (UXC): the landing preview names what is across
+  const sig2 = rowSignature(p2Rows, dancingSide===2) + (m._fog ? m._fog.key : '') + faceSig; // + who is fogged (2026-10-21, package FOG)
   // 2026-10-30 (package COOP3, owner W4: "I couldn't play cards in the other slots"): the signature held only the front rows, so in a group
   // dungeon a play into the middle row (the CPU ally's, or yours there) and that row's "+" targets never redrew it: the ally's card stayed
   // invisible and a "+" stayed on a slot already taken (the claim was then refused). Your side's signature now carries your middle row's
   // cards, its targets for you and your claims waiting.
   const coopResSig = m.coop ? (()=>{ try{ const pl = m.players[1], show = !m.over && !m.resolving && !m.awaitingPass && !gdMyDone(m);
     return 'R' + (pl.reserve || []).map((rw, i)=> Object.keys(rw).map(k=> rw[k] ? k + '=' + cardSigPiece(rw[k]) : '').join(',') + '/' + (show ? CoopM.rowLegalSlots(m.coop.T, i + 1, m.coop.seat).join(',') : '')).join(';') + 'P' + Object.keys((GD.s && GD.s.pending) || {}).join(','); }catch(e){ return ''; } })() : '';
-  const sig1 = rowSignature(p1Rows, dancingSide===1) + coopResSig;
+  const sig1 = rowSignature(p1Rows, dancingSide===1) + coopResSig + faceSig;
   const touchedUidsThisRender = new Set([
     ...attackingUids, ...enteringUids, ...shovedUids,
     ...(opts.collapseLandingUids||[]), ...(opts.attackSpawnLandingUids||[]),
@@ -45149,6 +45152,7 @@ function boardCardHTML(c, defs, opts){
     c.petrified ? 'is-petrified' : '', // Petrification (2026-10-14): grey stone for the round
     c.crowned ? 'is-crowned' : '', (c.transformed && trTfName(d)) ? ('tf-on tf-' + trTfName(d)) : '', // Package TR (2026-10-21): the Crown's holder; a named Transform's look
     vis3ShieldAmount(c) > 0 ? 'has-shield' : '', // 2026-11-06 (package UI23 #1/#18): any Shield left (with Shell's / Bolster's temporary Health, as the 💠 pip counts); 2026-10-21 (package UI3, owner: "Shield on the card. The health becomes blue to represent the shield"): its Health number is blue while it holds a Shield
+    (c.wait <= 0 && !(c.frozen > 0) && !c.allyOf && !c.cageOf && matchState && !matchState.over && !matchState.resolving) ? 'acts-now' : '', // 2026-12-07 (package UXC): read-only from state: no Wait or freeze left, so it acts this round
     isLowHp(c) ? 'is-low-hp' : '', // Stagger (2026-09-24, task #109) — physical's elemental status, mirrors Shock's tint
     opts.dance ? 'is-dancing' : '', // victory dance (2026-09-16), see rowHTML above
     opts.scatter ? 'is-scattering' : '', // unit scatter on loss/draw (2026-09-17), see rowHTML above
@@ -50844,6 +50848,9 @@ function showCoachTip(tip, anchorEl){
       const xs = [x].concat(...keep.map(k=> [k.right + 8, k.left - bw - 8])).filter(v=> v >= 8 && v + bw <= W - 8);
       outer: for(const cy of ys) for(const cx of xs) if(!hits(cx, cy)){ x = cx; below = cy > r.top; y = cy; break outer; }
     }
+    // 2026-12-07 (package UXC): on a phone a passive tip never sits over the fight HUD row (speed, log, Settings, Forfeit): it drops below it
+    if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
+      if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} } // 2026-11-19 (package REL3): a second ring
     b.classList.toggle('below', below);
