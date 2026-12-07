@@ -6012,6 +6012,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
+  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck'}; // 2026-12-07 (package UXE): the same table as FX.V's TRIG_SND, for Effects None (On Ready has no cue of its own)
   let hookAt = -1e9; // 2026-12-07 (package SFX2): when a trigger last played its own cue (hookCue)
   const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
@@ -6054,6 +6055,8 @@ const SoundKit = (()=>{
     duck: duckBus,
     // 2026-12-07 (package SFX2): a trigger's own cue (FX.V: On Emerge / Perish / Strike / Struck); the generic chime the game plays right after it stands aside
     hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; f(); hookAt = perfNow(); return true; }, // stamped after its first-play bake
+    // 2026-12-07 (package UXE): Effects None (FX.V not running): a trigger's own cue instead of the generic chime; true when it played one or FX.V just did (stands aside, once), false: play the generic chime
+    hookFallback(hook){ if(perfNow() - hookAt < 250){ hookAt = -1e9; return true; } return !!HOOK_CUE[hook] && K.hookCue(HOOK_CUE[hook]); },
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -6739,7 +6742,7 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble', 'hookCue']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
@@ -55325,7 +55328,7 @@ function pullKillTrigger(attUid){
 // for that trigger glows (the one whose data-hook matches; any of its badges if none does), with the trigger's chime.
 function triggerFiredVfx(ev){
   if(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) return; // 2026-11-27 (VFX2): ⬆️ On Play / 💀 On Death / ⚔️ On Attack / ✅ On Ready get FX.V.trigLook and its own cue instead of the badge glow
-  try{ SoundKit.trigger && SoundKit.trigger(); }catch(e){}
+  try{ if(!(SoundKit.hookFallback && SoundKit.hookFallback(ev.hook))) SoundKit.trigger && SoundKit.trigger(); }catch(e){}
   const el = boardCardEl(ev.uid); if(!el || !el.isConnected) return;
   const all = [...el.querySelectorAll('.ab-trig')]; if(!all.length) return;
   const mine = all.filter(b=> b.dataset.hook === ev.hook), list = mine.length ? mine : all;

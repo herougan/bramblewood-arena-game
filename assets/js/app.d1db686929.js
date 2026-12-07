@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f4ae919173a3', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = '749f4eaa55db', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4044,6 +4044,7 @@ const SoundKit = (()=>{
     return true;
   }
   const SX_MARK_DELAY = 0.075;
+  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck'};
   let hookAt = -1e9;
   const K = {
     isMuted(){ return sfxVolume<=0; },
@@ -4079,6 +4080,7 @@ const SoundKit = (()=>{
     dest(group, c){ if(c && c !== ctx) return null; c = c || acRaw(); if(!c) return null; const b = busOf(c); return b[group] || b.fx; },
     duck: duckBus,
     hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; f(); hookAt = perfNow(); return true; },
+    hookFallback(hook){ if(perfNow() - hookAt < 250){ hookAt = -1e9; return true; } return !!HOOK_CUE[hook] && K.hookCue(HOOK_CUE[hook]); },
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -4517,7 +4519,7 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble', 'hookCue']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
@@ -12784,7 +12786,7 @@ function loadMyDeck(){
     const raw = localStorage.getItem('bramblewood_arena_deck');
     if(raw) return JSON.parse(raw);
   }catch(e){}
-  return {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1}  ;
+  return {};
 }
 function saveMyDeck(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} try{ saveDeckLooks(); }catch(e){}   if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function deckTotal(counts){ return Object.values(counts||{}).reduce((a,b)=> a + (typeof b === 'number' ? b : 0), 0); }
@@ -18518,6 +18520,7 @@ function renderArenaSubTabInner(body, title){
         <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
       </section>
     </div>`;
+  { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } }
   arenaWireModes(body, ()=> renderArenaSubTab(body));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); }));
   wireArenaFieldShowcase(body);
@@ -37257,6 +37260,14 @@ function showCoachTip(tip, anchorEl){
     }
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
+    b.classList.remove('uxe-dock');
+    if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      if(br && hr && hr.height > 0 && y < br.bottom && y + bh > br.top){
+        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        const dh = b.offsetHeight, dy = hr.top - dh - 6;
+        if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
+        else b.classList.remove('uxe-dock'); } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} }
     b.classList.toggle('below', below);
@@ -40651,7 +40662,7 @@ function pullKillTrigger(attUid){
 }
 function triggerFiredVfx(ev){
   if(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) return;
-  try{ SoundKit.trigger && SoundKit.trigger(); }catch(e){}
+  try{ if(!(SoundKit.hookFallback && SoundKit.hookFallback(ev.hook))) SoundKit.trigger && SoundKit.trigger(); }catch(e){}
   const el = boardCardEl(ev.uid); if(!el || !el.isConnected) return;
   const all = [...el.querySelectorAll('.ab-trig')]; if(!all.length) return;
   const mine = all.filter(b=> b.dataset.hook === ev.hook), list = mine.length ? mine : all;

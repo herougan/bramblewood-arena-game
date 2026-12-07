@@ -68,6 +68,10 @@ const render = (w, call)=>{ w.tick(1000); w.ac.currentTime = 0; const from = w.a
     ok(after === 0 && later > 0, `2. the generic chime right after it stands aside (${after}), once: the next one plays (${later})`);
     ok(stale > 0, `2. a generic chime 300 ms after a hook cue plays (${stale})`);
     ok(w.K.hookCue('noSuchCue') === false, '2. hookCue of an unknown cue plays nothing'); }
+  { const w = kit({}); let s = w.ac.sources.length; w.K.hookFallback('onDeath'); const own = w.ac.sources.length - s; w.tick(20); s = w.ac.sources.length; w.K.hookFallback('onDeath'); const twice = w.ac.sources.length - s; w.tick(1000);
+    s = w.ac.sources.length; w.K.hookFallback('onReady') || w.K.trigger(); const none = w.ac.sources.length - s; w.tick(1000); s = w.ac.sources.length; w.K.trigger(); const plain = w.ac.sources.length - s;
+    ok(own > 0 && twice === 0, `2. UXE: hookFallback('onDeath') plays its own cue (${own} sources) and the generic chime right after stands aside (${twice})`);
+    ok(none > 0 && plain > 0, `2. UXE: a hook with no cue of its own (${none}) and trigger() alone (${plain}) play the generic chime`); }
   { const w = kit({}); for(let r = 0; r < 2; r++) CUES.forEach(([, call])=> call(w.K)); const st = w.K.stats(); ok(st.peakLive <= 14, `2. a burst of every new cue twice: at most 14 at once (peak ${st.peakLive})`); }
 }
 // ---- 3. the wiring: bramblewood-fx-v.js in a vm, SoundKit a recorder (cue names; at() keeps the element)
@@ -154,7 +158,7 @@ function fxvWorld(){
     await new Promise(r=> srv.listen(0, r)); const port = srv.address().port, b = await M.playwright().chromium.launch({executablePath: M.chromium()}), errs = [];
     const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','high'); localStorage.setItem('bramblewood_fx_auto','off');"
       + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
-    const OPEN = `(async()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id, n])=>{ for(let i = 0; i < n; i++) unlockCardForPlayer(id, 'test'); });
+    const OPEN = `(async()=>{ if(!deckTotal(myDeckCounts)) myDeckCounts = {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1}; /* UXE: a fresh profile's deck is empty now */ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id, n])=>{ for(let i = 0; i < n; i++) unlockCardForPlayer(id, 'test'); });
       saveEnergyState({current: 60, lastRegenAt: Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-8');
       await new Promise(r=> setTimeout(r, 2600)); const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
       const m = matchState, e = m.engine; m.resolving = true; const u = {}; [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
@@ -184,7 +188,9 @@ function fxvWorld(){
       s = await fire(rmp, {type: 'statusFx', kind: 'frightened'}, 900, 'frightTone'); ok(s.includes('frightTone'), `4. reduced motion: Frightened: ${s.join(',')}`);
       await rmp.close();
       const none = await open(false, 'none');
-      s = await fire(none, {type: 'triggerFired', hook: 'onAttacked', action: 'buff'}, 900, 'trigger'); ok(s.includes('trigger') && !s.includes('trigStruck'), `4. Effects None: the game's generic chime (FX.V does not run): ${s.join(',')}`);
+      s = await fire(none, {type: 'triggerFired', hook: 'onAttacked', action: 'buff'}, 900, 'trigStruck'); ok(s.includes('trigStruck') && !s.includes('trigger'), `4. Effects None (FX.V does not run): On Struck plays its own cue, not the generic chime (UXE): ${s.join(',')}`);
+      s = await fire(none, {type: 'triggerFired', hook: 'onDeath', action: 'buff'}, 900, 'trigWisp'); ok(s.includes('trigWisp') && !s.includes('trigger'), `4. Effects None: On Perish plays trigWisp (UXE): ${s.join(',')}`);
+      s = await fire(none, {type: 'triggerFired', hook: 'onReady', action: 'buff'}, 900, 'trigger'); ok(s.includes('trigger'), `4. Effects None: a trigger with no cue of its own keeps the generic chime (UXE): ${s.join(',')}`);
       await none.close();
       ok(!errs.length, '4. no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
     }catch(e){ ok(false, '4. the browser part ran: ' + e.message); }
