@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "ஒட்டுண்ணி உன் எட்டும் தூரத்திலுள்ள எதிரி அலகில் ஒட்டிக்கொள்ளும்.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "தார் தோய்ந்த ஒரு கிளை, முழுதாக அணையவே அணையாது. அதைப் பிடித்திருப்பவர் பார்க்கிறார், பார்க்கப்படுகிறார்.",
  "A quest card: given by a quest, never in packs.": "தேடல் அட்டை: ஒரு தேடலால் வழங்கப்படும், பொதிகளில் ஒருபோதும் இல்லை.",
- "A quiet tune in the rival's style that builds as the fight heats up.": "போட்டியாளரின் பாணியில் மெல்லிய இசை; சண்டை சூடுபிடிக்கச் சூடுபிடிக்கும்.",
  "a raid": "ஒரு படையெடுப்பு",
  "A Raid Ticket: one more Raid attempt.": "ஒரு ரெய்டு சீட்டு: இன்னும் ஒரு ரெய்டு முயற்சி.",
  "a random deck built from this map's card list.": "இந்த வரைபடத்தின் அட்டைப் பட்டியலிலிருந்து உருவாக்கிய ஒரு சீரற்ற டெக்.",
@@ -3780,7 +3779,6 @@
  "Show the map's story": "வரைபடத்தின் கதையைக் காட்டு",
  "Hide the map's story": "வரைபடத்தின் கதையை மறை",
  "The sound of each place: birds, wind, water, drips.": "ஒவ்வொரு இடத்தின் ஒலி: பறவைகள், காற்று, நீர், சொட்டுகள்.",
- "A slow, quiet piano on the map and in menus.": "வரைபடத்திலும் பட்டியல்களிலும் மெதுவான, அமைதியான பியானோ.",
  "Still listed": "இன்னும் பட்டியலில்",
  "This cut is not in the game yet: the card is still on this list.": "இந்த நீக்கம் இன்னும் விளையாட்டில் இல்லை: அட்டை இன்னும் இந்தப் பட்டியலில் உள்ளது.",
  "Kept for its fight": "அதன் போருக்காக வைக்கப்பட்டது",
@@ -5335,5 +5333,7 @@
  "On Emerge": "தோன்றும்போது",
  "Master": "முதன்மை",
  "Reduced sound": "குறைந்த ஒலி",
- "No ambience or echo, fewer sounds at once.": "சூழல் ஒலி, எதிரொலி இல்லை; ஒரே நேரத்தில் குறைந்த ஒலிகள்."
+ "No ambience or echo, fewer sounds at once.": "சூழல் ஒலி, எதிரொலி இல்லை; ஒரே நேரத்தில் குறைந்த ஒலிகள்.",
+ "Mozart in fights; Grieg for bosses and close finishes.": "சண்டைகளில் மொசார்ட்; தலைவன் சண்டைகளுக்கும் நெருக்கமான முடிவுகளுக்கும் க்ரீக்.",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "மெனுக்களில் க்ரீக், வரைபடத்தில் கிரீன்ஸ்லீவ்ஸ், முகாம் தளத்தில் சாட்டி."
 }

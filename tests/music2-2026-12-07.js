@@ -6,7 +6,7 @@
 //   3. the player (Songbook on a recording Web Audio stand-in): each loop rides its slider, 0 / Master 0 play and render nothing, Reduced sound
 //      renders the lite version, a new place crossfades in only once rendered, the cache stays under its byte cap (never the playing loop) and
 //      is freed after a minute of silence, stings, warp, the settings hooks
-//   4. the renders (headless Chromium's OfflineAudioContext, as in the game): non-silent; 3+ parts sounding together (solo stems); under full scale
+//   4. the renders (headless Chromium's OfflineAudioContext, as in the game; "render part not run" without playwright or Chromium): non-silent; 3+ parts sounding together (solo stems); under full scale
 //      past the bus's compressor and limiter at full sliders; the loop point joins without a click; render time per loop on this box
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -129,7 +129,9 @@ function player(o = {}){
   ok(!/setInterval\(|requestAnimationFrame\(/.test(app.slice(app.indexOf('// MUSIC2:BEGIN'), app.indexOf('\n})();\n', app.indexOf('\nconst Songbook = (()=>{')))), '3. no timers or frame callbacks of its own (the 300 ms bwLoop only)');
 
   // ---- 4. the renders in Chromium
-  let kit = null; try{ kit = await M.open(); }catch(e){ ok(false, '4. headless Chromium for the renders: ' + e.message); }
+  // the renders need playwright and Chromium (tools/ci/setup_tests.sh installs both on CI); without them the checks above still run and this says so
+  let kit = null; if(!M.playwright() || !M.chromium()) console.log(`  (render part not run: no ${M.playwright() ? 'Chromium (set BW_CHROMIUM)' : 'playwright'}; sections 1-3 ran)`);
+  else try{ kit = await M.open(); }catch(e){ ok(false, '4. headless Chromium for the renders: ' + e.message); }
   if(kit){
     const DYN = vm.runInNewContext('(' + /const SFX_DYN = (\{[^\n]*\});/.exec(app)[1] + ')');
     const BOUND_MS = 15000; // measured 3.7-5.5 s a loop on this 2-core box

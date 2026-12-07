@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "기생은 닿는 범위의 적 유닛에만 붙을 수 있어요.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "송진에 푹 젖은 가지라 좀처럼 완전히 꺼지지 않아요. 든 사람은 보고, 또 보여요.",
  "A quest card: given by a quest, never in packs.": "퀘스트 카드: 퀘스트로 얻으며 팩에는 없다.",
- "A quiet tune in the rival's style that builds as the fight heats up.": "상대 스타일의 잔잔한 곡으로, 전투가 달아오를수록 고조돼요.",
  "a raid": "레이드",
  "A Raid Ticket: one more Raid attempt.": "레이드 티켓: 레이드 도전 1회 추가.",
  "a random deck built from this map's card list.": "이 맵의 카드 목록으로 만든 무작위 덱.",
@@ -3780,7 +3779,6 @@
  "Show the map's story": "지도 이야기 보기",
  "Hide the map's story": "지도 이야기 숨기기",
  "The sound of each place: birds, wind, water, drips.": "장소마다 다른 소리: 새, 바람, 물, 물방울.",
- "A slow, quiet piano on the map and in menus.": "지도와 메뉴에서 느리고 조용한 피아노가 흐릅니다.",
  "Still listed": "아직 목록에 있음",
  "This cut is not in the game yet: the card is still on this list.": "이 제외는 아직 게임에 반영되지 않았습니다: 카드가 아직 이 목록에 있습니다.",
  "Kept for its fight": "전투용으로 유지",
@@ -5335,5 +5333,7 @@
  "On Emerge": "등장 시",
  "Master": "마스터",
  "Reduced sound": "사운드 줄이기",
- "No ambience or echo, fewer sounds at once.": "환경음과 잔향 없음, 동시에 나는 소리 감소."
+ "No ambience or echo, fewer sounds at once.": "환경음과 잔향 없음, 동시에 나는 소리 감소.",
+ "Mozart in fights; Grieg for bosses and close finishes.": "전투는 모차르트, 보스전과 접전은 그리그.",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "메뉴는 그리그, 지도는 그린슬리브스, 캠프장은 사티."
 }

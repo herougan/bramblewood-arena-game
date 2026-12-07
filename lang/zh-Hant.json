@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "寄生體只能掛在你夠得著的敵方單位上。",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "一根浸透松脂的樹枝，永遠不會徹底熄滅。持有它的人能看見，也會被看見。",
  "A quest card: given by a quest, never in packs.": "任務卡：由任務給予，不會出現在卡包中。",
- "A quiet tune in the rival's style that builds as the fight heats up.": "符合對手風格的輕柔旋律，戰況越激烈越熱鬧。",
  "a raid": "一場突襲",
  "A Raid Ticket: one more Raid attempt.": "突襲券：多一次突襲機會。",
  "a random deck built from this map's card list.": "由本地圖卡牌清單組成的隨機牌組。",
@@ -3777,7 +3776,6 @@
  "Show the map's story": "顯示地圖故事",
  "Hide the map's story": "隱藏地圖故事",
  "The sound of each place: birds, wind, water, drips.": "每個地方的聲音：鳥鳴、風聲、水聲、滴答聲。",
- "A slow, quiet piano on the map and in menus.": "地圖和選單中舒緩安靜的鋼琴聲。",
  "Still listed": "仍在列表中",
  "This cut is not in the game yet: the card is still on this list.": "這次刪減還未進入遊戲：這張卡仍在此列表中。",
  "Kept for its fight": "為其戰鬥保留",
@@ -5333,5 +5331,7 @@
  "On Emerge": "登場時",
  "Master": "總音量",
  "Reduced sound": "精簡音效",
- "No ambience or echo, fewer sounds at once.": "無環境音和回聲，同時播放的音效更少。"
+ "No ambience or echo, fewer sounds at once.": "無環境音和回聲，同時播放的音效更少。",
+ "Mozart in fights; Grieg for bosses and close finishes.": "戰鬥時是莫札特；首領戰與膠著收尾是葛利格。",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "選單是葛利格，地圖是《綠袖子》，營地是薩提。"
 }

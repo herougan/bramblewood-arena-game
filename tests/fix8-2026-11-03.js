@@ -85,7 +85,7 @@ const fn = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw n
   const rd = rel=> JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
   CODES.forEach(c=>{
     const main = rd('lang/' + c + '.json'), ui = rd('lang/ui/' + c + '.json'), pack = Object.assign({}, ui, main), t = createTranslator(pack), goat = pack['Goat Ledge'];
-    ['The sound of each place: birds, wind, water, drips.', 'A slow, quiet piano on the map and in menus.'].forEach(k=> ok(typeof main[k] === 'string' && main[k] !== k, `${c}: Settings hint "${k.slice(0, 24)}..." is translated`));
+    ['The sound of each place: birds, wind, water, drips.', 'Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.' /* MUSIC2 */].forEach(k=> ok(typeof main[k] === 'string' && main[k] !== k, `${c}: Settings hint "${k.slice(0, 24)}..." is translated`));
     if(goat){ const r = t('Next: Goat Ledge'); ok(r && r.includes(goat), `${c}: "Next: Goat Ledge" keeps the map name whole (${r})`); }
     ok(t('Next: Thistlewood at Gate') != null, `${c}: "Next: {v1} at {v2}" still matches a name with " at " in it`);
     const cl = t('Thistlewood 4/5 cleared'); ok(cl && !/cleared/.test(cl) && /4\/5|4\/5/.test(cl), `${c}: "Thistlewood 4/5 cleared" is translated (${cl})`);
