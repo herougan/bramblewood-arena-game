@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f43fe1d69d78', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'b9eab0b38ebd', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -31897,6 +31897,18 @@ function renderBoard(opts){
     m._slotRange = slotRange;
   }
   try{ fogCompute(m, p1Rows, p2Rows, defs, slotView); }catch(e){ m._fog = null; }
+  const armedUid = slotView && m.engine.swingTargets ? m.selectedUid : null, armedDef = armedUid != null ? ((m.players[viewerPid].hand || []).find(h=> h.uid === armedUid) || {}).defId : null;
+  const fogged = t=> !!(m._fog && t.uid != null && m._fog.fogged.has(t.uid));
+  let landFaces = new Map();
+  if(armedDef){ let key = null; try{ key = JSON.stringify([armedUid, armedDef, viewerPid, [...legalForViewer], m.engine.turnNo(), m.engine.getField(), m._fog ? m._fog.key : '', [1, 2].map(p=> [m.players[p].row, m.players[p].reserve || null])]); }catch(e){}
+    if(key && m._landCache && m._landCache.key === key) landFaces = m._landCache.faces;
+    else { legalForViewer.forEach(sl=>{ let r = null; try{ r = m.engine.swingTargets(m.players, viewerPid, sl, armedDef); }catch(e){} if(!r) return;
+        const nm = t=> t.kind === 'hq' ? '\u{1F3F0}' : t.kind === 'miss' ? TX('ui.engprev-miss') : fogged(t) ? '?' : ((defs[t.defId] || {}).name || '?');
+        const names = r.targets.map(nm), dg = r.targets.filter(t=> t.dodge && !fogged(t));
+        landFaces.set(sl, {text: (r.random ? '?' : names.join(' + ') || '—') + (dg.some(t=> t.dodge.sure) ? ' \u{1F6AB}' : '') + (dg.some(t=> !t.dodge.sure) ? ' \u{1F4A8}' : ''),
+          picks: r.random && names.length <= 2 ? names.join(' / ') : '',
+          title: [r.random ? TX('ui.engprev-random', {list: names.join(', ')}) : names.join(' + ')].concat(dg.map(t=> TX(t.dodge.sure ? 'ui.engprev-sure-miss' : 'ui.engprev-dodge', {name: nm(t)}))).join(' · ')}); });
+      m._landCache = key ? {key, faces: landFaces} : null; } }
   function slotRowHTML(pl, rows, dance, scatter, nextDanceStyle){
     const bySlot = new Map(), hugeTail = new Set();
     [...rows.left, ...rows.center, ...rows.right].forEach(c=>{ if(!Number.isInteger(c.slot)) return; bySlot.set(c.slot, c); if(c.hugeDir && c.hp > 0) hugeTail.add(c.slot + c.hugeDir); });
@@ -31919,7 +31931,7 @@ function renderBoard(opts){
         html += `<div class="board-card center-slot-empty${tgt ? ' slot-target is-centre-target' : ''}${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s0"${tgt ? ` data-slot="0" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"` : ' aria-hidden="true"'}><div class="center-slot-inner">✦</div>${mark}</div>`;
         continue;
       }
-      if(pl.id===viewerPid && legalForViewer.has(sl)) html += `<div class="board-card slot-target${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s${sl}" data-slot="${sl}" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"><span class="slot-target-plus">＋</span><span class="slot-faces" aria-hidden="true">⚔ ${escapeHtml(faceOf(sl))}</span>${mark}</div>`;
+      if(pl.id===viewerPid && legalForViewer.has(sl)) html += `<div class="board-card slot-target${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s${sl}" data-slot="${sl}" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"><span class="slot-target-plus">＋</span>${(lf=> `<span class="slot-faces" aria-hidden="true"${lf ? ` title="${escapeAttr(lf.title)}"` : ''}>⚔ ${escapeHtml(lf ? lf.text : faceOf(sl))}${lf && lf.picks ? `<br><small>${escapeHtml(lf.picks)}</small>` : ''}</span>`)(landFaces.get(sl))  }${mark}</div>`;
       else { const hz = hazardMap[pl.id + ':s' + sl]; html += `<div class="board-card empty-slot${cur ? ' is-cursed' : ''}${hz ? ' w2-hazard' + (hz.scorch > 0 ? ' w2-scorch' : '') : ''}" data-w2cell="${pl.id}:s${sl}"${mark ? '' : ' aria-hidden="true"'}>${mark}</div>`; }
     }
     return html;
@@ -31960,10 +31972,11 @@ function renderBoard(opts){
     return slotSig + `L${maxLeft}[${rows.left.map(cardSigPiece).join('|')}]C[${rows.center.map(cardSigPiece).join('|')}]R${maxRight}[${rows.right.map(cardSigPiece).join('|')}]`;
   }
   const faceSig = slotView ? [...legalForViewer].map(sl=> [...p1Rows.left, ...p1Rows.center, ...p1Rows.right, ...p2Rows.left, ...p2Rows.center, ...p2Rows.right].filter(x=> x.slot === sl && x.hp > 0).map(x=> x.uid).join('.')).join(',') : '';
-  const sig2 = rowSignature(p2Rows, dancingSide===2) + (m._fog ? m._fog.key : '') + faceSig;
+  const landSig = pid=> pid === viewerPid && landFaces.size ? JSON.stringify([...landFaces]) : '';
+  const sig2 = rowSignature(p2Rows, dancingSide===2) + (m._fog ? m._fog.key : '') + faceSig + landSig(2);
   const coopResSig = m.coop ? (()=>{ try{ const pl = m.players[1], show = !m.over && !m.resolving && !m.awaitingPass && !gdMyDone(m);
     return 'R' + (pl.reserve || []).map((rw, i)=> Object.keys(rw).map(k=> rw[k] ? k + '=' + cardSigPiece(rw[k]) : '').join(',') + '/' + (show ? CoopM.rowLegalSlots(m.coop.T, i + 1, m.coop.seat).join(',') : '')).join(';') + 'P' + Object.keys((GD.s && GD.s.pending) || {}).join(','); }catch(e){ return ''; } })() : '';
-  const sig1 = rowSignature(p1Rows, dancingSide===1) + coopResSig + faceSig;
+  const sig1 = rowSignature(p1Rows, dancingSide===1) + coopResSig + faceSig + landSig(1);
   const touchedUidsThisRender = new Set([
     ...attackingUids, ...enteringUids, ...shovedUids,
     ...(opts.collapseLandingUids||[]), ...(opts.attackSpawnLandingUids||[]),
@@ -33733,7 +33746,7 @@ function renderHand(){
       if(e && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); if(m.selectedUid === uid) m.selectedUid = null; discardCardByUid(uid); return; }
       if(m.selectedUid !== uid) SoundKit.pickup();
       m.selectedUid = (m.selectedUid===uid) ? null : uid;
-      renderHand(); updateControlsDisabled(); refreshDiscardZone();
+      renderHand(); updateControlsDisabled(); refreshDiscardZone(); if(isSlotMatch(m) && !m.resolving) renderBoard();
       const again = document.querySelector(`#handStrip [data-handuid="${uid}"]`); if(again) again.focus({preventScroll:true});
     });
     el.addEventListener('keydown', e=>{

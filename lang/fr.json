@@ -5342,5 +5342,9 @@
  "Story": "Histoire",
  "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.": "Loutres : solides murs de boucliers. Colibris : voltigeurs rapides qui frappent en premier.",
  "Take my deck": "Prendre mon deck",
- "XP raises your Level. You earn it in fights.": "L'XP fait monter ton niveau. Tu la gagnes en combat."
+ "XP raises your Level. You earn it in fights.": "L'XP fait monter ton niveau. Tu la gagnes en combat.",
+ "A random pick: {list}": "Un choix au hasard : {list}",
+ "{name} may dodge (Flying)": "{name} peut esquiver (Vol)",
+ "a miss": "un coup dans le vide",
+ "This swing always misses {name}": "Ce coup rate toujours {name}"
 }

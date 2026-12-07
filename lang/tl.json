@@ -5342,5 +5342,9 @@
  "Story": "Kuwento",
  "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.": "Otter: matibay na shield wall. Hummingbird: mabibilis na lumilipad na unang tumatama.",
  "Take my deck": "Kunin ang deck ko",
- "XP raises your Level. You earn it in fights.": "Pinapataas ng XP ang Level mo. Nakukuha ito sa mga laban."
+ "XP raises your Level. You earn it in fights.": "Pinapataas ng XP ang Level mo. Nakukuha ito sa mga laban.",
+ "A random pick: {list}": "Random na pili: {list}",
+ "{name} may dodge (Flying)": "Maaaring umilag si {name} (Lumilipad)",
+ "a miss": "sablay",
+ "This swing always misses {name}": "Laging sablay ang atakeng ito kay {name}"
 }

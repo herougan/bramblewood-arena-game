@@ -5344,5 +5344,9 @@
  "Story": "이야기",
  "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.": "수달: 단단한 방패 벽. 벌새: 먼저 공격하는 빠른 비행 유닛.",
  "Take my deck": "내 덱 받기",
- "XP raises your Level. You earn it in fights.": "XP는 레벨을 올려요. 전투에서 얻어요."
+ "XP raises your Level. You earn it in fights.": "XP는 레벨을 올려요. 전투에서 얻어요.",
+ "A random pick: {list}": "무작위 선택: {list}",
+ "{name} may dodge (Flying)": "{name}이(가) 회피할 수 있음 (비행)",
+ "a miss": "빗나감",
+ "This swing always misses {name}": "이 공격은 {name}에게 항상 빗나감"
 }
