@@ -180,6 +180,12 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-07 14:13 Owner: one more effect / shader, more background art, end at 16:00
+Verbatim (14:12): "Nice!"
+Verbatim (14:13): "Do one additional vfx/card vfx/shader and more art generation for backgrounds, boundary, battlefield backgrounds, aiming to end at 1600"
+- [ ] VFXE: a holographic foil shader on the card close-up (pointer-driven sheen, sparkles, stronger by rarity and on Shiny copies; one WebGL context)
+- [ ] ART26: battlefield backgrounds for road maps without one, new battle scenes (bg + floor) for biomes without one, 4-6 board frame candidates in the Morel Hollow style (not switched on; the owner picks)
+
 ## 12-07 08:14-08:26 Owner: continue; 8 hours on UI / UX, sound and effects
 Verbatim (08:14): "continue"
 Verbatim (08:26): "you got the next 8 hours to improve the uiux of the game and beefup the sfx, vfx"
