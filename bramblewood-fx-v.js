@@ -1719,6 +1719,14 @@ Object.assign(CUES, {
   rollTone(P){ [0, 0.09].forEach(d=> P.fnoise(0.05, 0.08, {type:'lowpass', freq:600, attack:0.003, delay:d})); P.tone(1320, 0.08, 'triangle', 0.045, 0.18); },
   resistTone(P){ P.tone(1568, 0.12, 'sine', 0.045); P.tone(2349, 0.1, 'sine', 0.03, 0.04); P.fnoise(0.06, 0.04, {type:'highpass', freq:4500, attack:0.002}); },
   // Swarm: a light insect flutter (band-passed wing grains over a faint hum); SoundKit plays it at most once in 260 ms (GAP), however many units
+  // keywords: a Flyer's swing swoops in; the wind turns (k: 'tail' at your back and rising, 'head' at you and falling, 'cross' two puffs); Bulldoze ploughs on to the
+  // centre (a rolling rumble into a thud); Barrage's volley (four quick strings)
+  flySwoop(P){ P.fnoise(0.22, 0.06, {type:'bandpass', freq:2600, freqEnd:700, q:1.2, attack:0.07}); P.sweep(900, 420, 0.18, 'sine', 0.025, 0.02); P.fnoise(0.06, 0.04, {type:'bandpass', freq:1500, q:2, attack:0.01, delay:0.17}); },
+  windGust(P, k){ if(k === 'cross'){ [0, 0.16].forEach(d=> P.fnoise(0.18, 0.06, {type:'bandpass', freq:700, freqEnd:1300, q:0.9, attack:0.06, delay:d})); return; } const up = k === 'tail';
+    P.fnoise(0.34, 0.07, {type:'bandpass', freq:up ? 400 : 1600, freqEnd:up ? 1600 : 450, q:0.8, attack:0.12}); P.sweep(up ? 900 : 1400, up ? 1400 : 800, 0.28, 'sine', 0.008, 0.04); },
+  bulldozeRumble(P){ P.fnoise(0.3, 0.1, {type:'lowpass', freq:260, freqEnd:120, attack:0.04}); P.sweep(72, 46, 0.3, 'sine', 0.09);
+    [0.05, 0.13, 0.21].forEach(d=> P.fnoise(0.04, 0.05, {type:'bandpass', freq:900, q:1.5, crackle:0.08, attack:0.003, delay:d})); P.fnoise(0.06, 0.08, {type:'lowpass', freq:500, attack:0.003, delay:0.28}); },
+  volley(P){ [0, 0.06, 0.12, 0.18].forEach((d, i)=>{ P.sweep(360 - i*15, 170, 0.08, 'triangle', 0.05, d); P.fnoise(0.1, 0.04, {type:'bandpass', freq:2600, freqEnd:900, q:1.3, attack:0.01, delay:d + 0.01}); }); },
   swarmBuzz(P){ for(let i = 0; i < 8; i++) P.fnoise(0.03, 0.13, {type:'bandpass', freq:i % 2 ? 2900 : 2300, q:5, attack:0.004, delay:i*0.026}); P.tone(520, 0.2, 'triangle', 0.025); P.tone(560, 0.16, 'triangle', 0.018, 0.05); },
 });
 M.CUES = Object.keys(CUES);
@@ -1729,11 +1737,20 @@ function sfx2Event(ev, env, rm){
   const T = ev.type, K = ev.kind, el = env.el, fx = env.fxOf;
   if(T === 'statusFx'){ const u = ev.targetUid != null ? ev.targetUid : ev.attUid;
     const c = SFX2_STATUS[K] || (K === 'eng36Resist' && (rm || !(ev.immune && fx(ev.targetDefId).immunity)) ? 'resistTone' : null); // VFX6's shimmer has its own cue
+    if(K === 'barrage'){ if(env.once('sfx2-volley' + ev.attUid)) sndAt(el(ev.attUid), 'volley'); return; }
     if(c && env.once('sfx2-' + K + ':' + u)) sndAt(el(u), c);
     return; }
   if(T === 'witherTick'){ if(env.once('sfx2-wither')) sndAt(el(ev.uid), 'witherTickTone'); return; } // one a round, however many units wither
-  if(T !== 'hit') return;
+  // the wind starts or turns (the game draws its layer and pill, silent): one gust, which way it blows for you
+  if(T === 'wind'){ const s = memo(env.match), k = !ev.windy ? null : (ev.kind === 'cross' || ev.kind === 'heavyCross') ? 'cross' : isMine(ev.from) ? 'tail' : 'head', was = s.sfx2Wind;
+    s.sfx2Wind = k; if(k && k !== was) sndAt(null, 'windGust', k); return; }
+  if(T !== 'hit' && T !== 'evaded') return;
   const af = fx(ev.attDefId);
+  // a Flyer's swing swoops in (the shadow look had no cue), once a round a unit
+  if(af.flying && !ev.ranged && !ev.source && ev.attUid != null && env.once('sfx2-fly' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 170), ()=> sndAt(el(ev.attUid), 'flySwoop'));
+  if(T !== 'hit') return;
+  // Bulldoze ploughs on from the unit it hit to the centre: one rumble a swing (the game's swipe cue and float stay)
+  if(ev.prong === 'bulldoze' && ev.attUid != null && env.once('sfx2-bull' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 80), ()=> sndAt(el(ev.targetUid), 'bulldozeRumble'));
   // Swarm attacks with its bonus up (the game's bug crawl has no cue), once a round a unit
   if(af.swarm && (ev.dmg || 0) > 0 && !ev.source && ev.attUid != null && swarmOf(ev.attUid) > 0 && env.once('sfx2-swarm' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 120), ()=> sndAt(el(ev.attUid), 'swarmBuzz'));
 }
