@@ -16387,7 +16387,7 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 .uxd-info{margin:4px 0 8px;} .uxd-info > summary{display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; cursor:pointer; min-height:40px; font-weight:700; color:var(--ink);} .uxd-info > summary::-webkit-details-marker{display:none;}
 .uxd-info > summary i{font-style:normal; flex:0 0 auto; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink);}
 .uxd-info[open] > summary i{background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong);} .uxd-info > .panel-sub{margin:2px 0 6px;}
-#view-deck > .play-subtabs-row{display:none !important;} /* 2026-12-07 (UXD): the empty row kept a 120 px top margin, a 130 px gap above My Decks */
+#view-deck > .play-subtabs-row:not(.deck-switch-row){display:none !important;} /* 2026-12-07 (UXD): the empty row kept a 120 px top margin, a 130 px gap above My Decks; 2026-12-08 (TESTFIX38): not the deck editor's row (deck chips, New, Manage decks, Delete), which it hid too */
 .pf-tiles{grid-template-columns:repeat(3, minmax(0,1fr));} /* three tiles now: the Player level one repeated the XP card */
 @media (max-width:899px){ .pf-tiles{grid-template-columns:repeat(2, minmax(0,1fr));} .pf-tiles > .pf-tile:last-child:nth-child(odd){grid-column:1 / -1;} }
 .forge-toolbar .forge-search{flex:1 0 100%;}
@@ -16474,8 +16474,13 @@ body.settings-open .dialogue-dock{display:none;}
   .winloss-card .winloss-stats > .rw-panel, .winloss-card .rw-panel .rw-sec.rw-seen-cards, .winloss-card .rw-panel .rw-seen-cards .rw-cards{min-width:0; max-width:100%; box-sizing:border-box;}
   #handStrip .card-tile .costbadge, #handStrip .card-tile .waitbadge{height:19px !important; min-width:28px !important; font-size:12px !important; padding:0 4px !important;}
   #handStrip .card-tile :is(.costbadge, .waitbadge) .pips{font-size:13px;} #handStrip .card-tile :is(.costbadge, .waitbadge) .pips i, #handStrip .card-tile :is(.costbadge, .waitbadge) .pips img{width:13px; height:13px;}
-  .board-card .card-tile .badges-bottom.status-chips{--sc-h:16px;}
-  .card-tile.is-castle .stats .hp, .hq-tile .hp{font-size:15px !important;}
+  /* 2026-12-08 (TESTFIX38): not on the raid board, whose small cards are zoomed (a 49 px card shows about 90 px): the card-sized chips and Health read there already; a fixed 16 px chip was a third of the card and 15 px Health ran into the boss's 🔷 Shield */
+  #appWrap:not(.mb2-raid) .board-card .card-tile .badges-bottom.status-chips{--sc-h:16px;}
+  /* 2026-12-08 (TESTFIX38): beside the Wait clock a 75 px phone card has room for two 16 px chips, not three (they covered the clock by 7 px): a chip and "+N", as on a small card */
+  #appWrap:not(.mb2-raid) .board-card .card-tile > .waitbadge ~ .status-chips.o2 > .abadge:nth-child(n+2){display:none !important;}
+  #appWrap:not(.mb2-raid) .board-card .card-tile > .waitbadge ~ .status-chips.o2 > .sc-more{display:inline-flex;}
+  #appWrap:not(.mb2-raid) .board-card .card-tile > .waitbadge ~ .status-chips > .sc-more::after{content:attr(data-m2);}
+  #appWrap:not(.mb2-raid) .card-tile.is-castle .stats .hp, #appWrap:not(.mb2-raid) .hq-tile .hp{font-size:15px !important;}
 }
 .hand-strip .card-tile.unplayable{opacity:.45; filter:none;}
 .board-card.acts-now::after{content:'\25B6'; position:absolute; left:50%; top:-8px; transform:translateX(-50%); z-index:7; width:16px; height:12px; line-height:12px; text-align:center; font-size:11px; border-radius:6px; background:var(--accent); color:var(--accent-ink); pointer-events:none; box-shadow:0 1px 2px rgba(0,0,0,.4);}
