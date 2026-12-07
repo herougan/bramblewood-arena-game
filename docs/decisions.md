@@ -4,6 +4,20 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**DESP1-1. What Desperado does at 25% Health or less** · Decide · Skills · asked 2026-12-07
+- Rage (Map 45): below half Health, 2x Attack and takes half. Your Desperado idea: at 25% or less, Twin Strike and takes half. Twin Strike is close to 2x Attack, so (a) is Rage with a lower trigger. (b) keeps the last-gasp feel but makes it the reckless one: Twin Strike, and its hits ignore Armor and Shield, with no damage cut.
+  - a) Twin Strike + takes half (your idea)
+  - b) Twin Strike + its hits ignore Armor and Shield (no damage cut)
+  - c) Twin Strike only
+- **Default:** b
+
+**ART26-1. Which new board frames to switch on** · Pick · Art · asked 2026-12-07
+- Six new frame candidates in the Morel Hollow style: lily pond, autumn leaf, cloud stone, honeycomb, driftwood, bramble. Only Morel Hollow's frame is on today (your 12-06 call). Pick any to switch on, and say which map each goes to if not the suggested one (lily pond: a pond map, honeycomb: a bee map, driftwood: a beach map, cloud stone: a sky map, autumn leaf: a forest map, bramble: Old Bramble).
+  - a) None: keep only Morel Hollow's
+  - b) Switch on the ones I name, on the suggested maps
+  - c) All six on the suggested maps
+- **Default:** a
+
 **LORD1-1. The Lord set and where each sits** · Decide · Skills · asked 2026-12-06
 - 17 Lords on Maps 0-40, one map each (Herbalist +1). New: Ring of Horns (your all-allies Armor), Slipstream (Flying), Provisioner (Delivery, Foraging), Lead Hunter (Pounce), Quillmaster (Thorns), Gravedigger (On Perish), Bloodletter (Bleed), Colony Queen (Swarm). Built, now classed as Lords: Moonpull (Tide), Shock Attunement, Amplifier. Each sits on a map with 2+ cards of its family.
   - a) This set and these homes
