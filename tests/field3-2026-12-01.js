@@ -120,7 +120,7 @@ ok(/const MAP_FIELDS_BASE = __MAP_FIELDS__;/.test(app) && /"__MAP_FIELDS__"/.tes
 ok(/funkySpores:\s*\{icon:'🍄'/.test(app) && /icefall:\s*\{icon:'🧊'/.test(app), '9. the Environment rows for Funky Spores and Icefall');
 ok(/FIELD_PIP = Object\.fromEntries\(\['funkySpores', 'icefall'/.test(app), '9. their ⏱ pips');
 ok(/function field3LogText/.test(app) && /function field3Vfx/.test(app) && /function funkyStamp/.test(app), '9. the log, the board and the timing');
-ok(/warp\(ms\)\{/.test(app) && /play, stop, warp,/.test(app), '9. BattleMusic.warp');
+ok(/function warp\(ms\)\{/.test(app) && /themes: SONGBOOK, warp,/.test(app) && /Songbook\.warp\(window\.FX/.test(app), '9. the music warp (Songbook.warp since MUSIC2)');
 ok(/function field3Event/.test(fxv) && /field3Event\(ev, env, o\)/.test(fxv) && /M\.sporeVolley = /.test(fxv) && /funky:\[18/.test(fxv), '9. FX.V section 9 and the funky layer');
 ok(fs.existsSync(path.join(ROOT, 'tools/effects-lab/manifest/field3.js')), '9. the Effects Lab entries');
 ok(/'funkySpores', 'icefall' \/\* FIELD3 \*\/\]\.filter/.test(eng), '9. the field-breaker sees both');

@@ -55,8 +55,8 @@ ok(fxhCues.length > 500, '1. the FX.H cue table was cut out');
   ['fx', 'music', 'amb'].forEach(g=> ok(w.K.dest(g) && w.K.dest(g).outs[0] === master, `2. the ${g} group feeds the master`));
   ok(w.K.dest('music', {}) === null, '2. another context (an offline render) gets no bus');
   ok(ac.nodes.some(x=> x.kind === 'verb' && x.buffer && x.buffer.length === Math.floor(ac.sampleRate * 1.2)), '2. a 1.2 s generated reverb');
-  ok(/SoundKit\.dest\('amb', c\)\) \|\| c\.destination/.test(app) && (app.match(/SoundKit\.dest\('music', c\)\) \|\| c\.destination/g) || []).length === 3, '2. the ambience and the three musics connect to the bus');
-  ok(!/\.connect\(c\.destination\)/.test(app.slice(app.indexOf('const Ambience = (()=>{'), app.indexOf('function rivalPeopleForMatch'))), '2. nothing in the ambience or music connects straight to the speakers');
+  ok(/SoundKit\.dest\('amb', c\)\) \|\| c\.destination/.test(app) && (app.match(/SoundKit\.dest\('music', c\)\) \|\| c\.destination/g) || []).length === 1, '2. the ambience and the music player connect to the bus (one player since MUSIC2)');
+  ok(!/\.connect\(c\.destination\)/.test(app.slice(app.indexOf('const Ambience = (()=>{'), app.indexOf('const MATCH_AMBIENCE_FLAVOR'))), '2. nothing in the ambience or music connects straight to the speakers');
   ok(/g\.connect\(a\.out\)/.test(rd('bramblewood-cinematic.js')) && !/\.connect\(a?\.?c\.destination\)/.test(rd('bramblewood-cinematic.js')), '2. the cinematic cues go through the bus');
 }
 // ---- 3. the mixer
