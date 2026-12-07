@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd15c8ef50f55', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'c3360dc62ed8', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4377,7 +4377,7 @@ const SoundKit = (()=>{
       fnoise(0.07, 0.05, {type:'bandpass', freq:2400, freqEnd:1400, q:1.1, attack:0.004, delay:0.06}); tone(500, 0.07, 'sine', 0.035, 0.02); tone(760, 0.07, 'sine', 0.03, 0.09); },
     codeCopy(){ tone(1400,0.03,'sine',0.07); tone(1800,0.03,'sine',0.06,0.03); },
     codeImport(){ tone(600,0.06,'triangle',0.07); tone(900,0.08,'triangle',0.06,0.06); },
-    deny(){ tone(220,0.09,'square',0.08); tone(160,0.12,'square',0.07,0.06); },
+    deny(){ tone(233, 0.12, 'triangle', 0.07); tone(175, 0.16, 'triangle', 0.065, 0.09); fnoise(0.05, 0.03, {type:'lowpass', freq:400, attack:0.003}); },
     dullTap(){ tone(120,0.1,'triangle',0.09); noise(0.03,0.04); },
     quick(){ tone(1200,0.035,'triangle',0.06); tone(1650,0.035,'triangle',0.05,0.025); },
     stealthTone(){ tone(220,0.12,'sine',0.05); tone(160,0.15,'sine',0.04,0.06); },
@@ -4515,6 +4515,27 @@ const SoundKit = (()=>{
     fieldCold(){ fnoise(1.0, 0.05, {type:'bandpass', freq:1800, freqEnd:3200, q:3, attack:0.4}); [0.35, 0.6, 0.85].forEach((d, i)=> tone([2637, 3136, 2794][i], 0.25, 'sine', 0.014, d)); },
     fieldSpores(){ [0, 0.25, 0.5].forEach(d=> fnoise(0.18, 0.035, {type:'bandpass', freq:900, freqEnd:500, q:1.4, attack:0.05, delay:d})); swell(147, 1.0, 'triangle', 0.02, 0, 0.35); },
     fieldStone(){ fnoise(0.9, 0.16, {type:'lowpass', freq:320, freqEnd:120, attack:0.3}); [0.4, 0.55, 0.72].forEach(d=> fnoise(0.04, 0.045, {type:'bandpass', freq:2000, q:2, crackle:0.05, delay:d})); },
+    packReveal(tier){ tier = tier | 0;
+      if(tier < 4){ tone(523, 0.18, 'triangle', 0.045); return; }
+      if(tier < 7){ tone(784, 0.2, 'triangle', 0.045); tone(1175, 0.28, 'sine', 0.035, 0.07); return; }
+      const leg = tier >= 11;
+      fnoise(leg ? 0.9 : 0.5, 0.025, {type:'highpass', freq:4000, freqEnd:7500, q:0.7, crackle:0.04, attack:leg ? 0.35 : 0.15});
+      [1047, 1319, 1568].forEach((f, i)=> tone(f, 0.3, 'sine', 0.035, 0.05 + i*0.06));
+      if(leg){ swell(392, 1.2, 'triangle', 0.04, 0, 0.45); swell(587, 1.1, 'sine', 0.025, 0.08, 0.45); tone(2093, 0.6, 'sine', 0.025, 0.55); } },
+    newCard(){ fnoise(0.05, 0.04, {type:'bandpass', freq:3200, freqEnd:5000, q:1.2, attack:0.003}); [659, 784, 988, 1319].forEach((f, i)=> tone(f, 0.22, 'triangle', 0.04, 0.03 + i*0.06)); tone(2637, 0.28, 'sine', 0.015, 0.24); },
+    forgeUpgrade(){ tone(1100, 0.06, 'square', 0.03); tone(2200, 0.3, 'sine', 0.02); tone(140, 0.12, 'sine', 0.035);
+      fnoise(0.45, 0.018, {type:'highpass', freq:2500, freqEnd:5000, q:0.7, crackle:0.08, attack:0.05, delay:0.05}); [523, 659, 784].forEach((f, i)=> tone(f, 0.2, 'triangle', 0.04, 0.15 + i*0.08)); },
+    disenchant(){ fnoise(0.35, 0.035, {type:'bandpass', freq:2400, freqEnd:900, q:0.9, crackle:0.12, attack:0.02}); [2637, 2349, 1976, 1568].forEach((f, i)=> tone(f, 0.12, 'sine', 0.025, 0.12 + i*0.07)); },
+    xpFill(){ [523, 587, 659, 784, 880, 1047].forEach((f, i)=> tone(f, 0.09, 'sine', 0.025, i*0.07)); fnoise(0.45, 0.012, {type:'bandpass', freq:1500, freqEnd:4000, q:1, attack:0.3}); },
+    achievement(){ tone(392, 0.5, 'sine', 0.03); [784, 988, 1319].forEach((f, i)=> tone(f, 0.25, 'triangle', 0.045, i*0.08)); tone(2637, 0.28, 'sine', 0.015, 0.22); },
+    nodeUnlock(){ fnoise(0.06, 0.035, {type:'bandpass', freq:2600, freqEnd:4200, q:1, attack:0.004}); tone(880, 0.2, 'triangle', 0.04, 0.05); tone(1319, 0.3, 'sine', 0.03, 0.13); },
+    mapOpen(){ fnoise(0.6, 0.04, {type:'bandpass', freq:1400, freqEnd:3400, q:0.7, attack:0.1, crackle:0.04}); fnoise(0.06, 0.03, {type:'lowpass', freq:520, freqEnd:240, attack:0.004, delay:0.55});
+      swell(392, 1.0, 'triangle', 0.03, 0.25, 0.35); [784, 988, 1175].forEach((f, i)=> tone(f, 0.4, 'sine', 0.025, 0.6 + i*0.1)); },
+    merchantBell(){ [0, 0.14].forEach(d=>{ tone(1760, 0.25, 'sine', 0.04, d); tone(4224, 0.12, 'sine', 0.012, d); }); [2500, 3100, 2800].forEach((f, i)=> tone(f, 0.06, 'triangle', 0.03, 0.3 + i*0.05)); },
+    rewardClaim(){ [2600, 3100, 2800, 3300, 2950].forEach((f, i)=> tone(f, 0.06, 'triangle', 0.03, [0, 0.04, 0.09, 0.13, 0.18][i]));
+      tone(180, 0.08, 'sine', 0.06, 0.22); fnoise(0.04, 0.04, {type:'lowpass', freq:700, attack:0.003, delay:0.22}); [784, 1175].forEach((f, i)=> tone(f, 0.2, 'sine', 0.035, 0.26 + i*0.06)); },
+    energyRefill(){ sweep(300, 900, 0.3, 'triangle', 0.035); fnoise(0.3, 0.02, {type:'bandpass', freq:800, freqEnd:3000, q:1, attack:0.2}); tone(1568, 0.25, 'sine', 0.04, 0.28); tone(2349, 0.2, 'sine', 0.015, 0.3); },
+    deckSave(){ fnoise(0.06, 0.04, {type:'bandpass', freq:2800, freqEnd:1400, q:1, attack:0.003}); tone(300, 0.06, 'sine', 0.06, 0.05); tone(200, 0.08, 'sine', 0.04, 0.08); tone(1319, 0.18, 'triangle', 0.025, 0.12); },
   };
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
@@ -4522,7 +4543,8 @@ const SoundKit = (()=>{
     'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
-    gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
+    gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25,
+    packReveal:0.3, newCard:0.25, achievement:0.25, mapOpen:0.25, forgeUpgrade:0.2, nodeUnlock:0.15};
   const DUCK = {castleCollapse:[0.35, 1100], bossSting:[0.35, 1200], earthquakeTone:[0.45, 700], overwhelmTone:[0.5, 500], boom:[0.55, 350], victory:[0.3, 2600],
     defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
   const AMB = new Set(['fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone']), GAP = {swarmBuzz: 260};
@@ -10288,7 +10310,7 @@ function wireAchievementsPanel(){
     btn.addEventListener('click', ()=>{
       const id = btn.getAttribute('data-achv');
       if(!claimAchievement(id)) return;
-      SoundKit.buffUp();
+      SoundKit.achievement();
       { const def = ACHIEVEMENT_DEFS.find(a=> a.id===id); rewardRush(btn.getBoundingClientRect(), def ? def.reward : {}); }
       const panel = document.querySelector('.achievements-panel');
       if(panel) panel.outerHTML = achievementsPanelHTML();
@@ -11382,8 +11404,8 @@ function openEnergyPanel(anchor){
   const r = anchor.getBoundingClientRect(), w = Math.min(isAdmin ? 290 : 260, innerWidth - 24);
   pop.style.width = w + 'px'; pop.style.top = Math.min(innerHeight - (isAdmin ? 290 : 160), r.bottom + 8) + 'px'; pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width/2 - w/2)) + 'px';
   const done = msg=>{ refreshEnergyHud(); try{ refreshEnergyButtons(); }catch(e){} closeEnergyPanel(); showToast(msg, 'ok'); };
-  const fb = pop.querySelector('#epFree'); if(fb) fb.onclick = ()=>{ if(freeEnergyClaimedToday()) return; const st = settleEnergy(); st.current += FREE_ENERGY_AMOUNT; saveEnergyState(st); try{ localStorage.setItem(FREE_ENERGY_KEY, todayKey()); }catch(e){} try{ SoundKit.gold && SoundKit.gold(); }catch(e){} done(`⚡ +${FREE_ENERGY_AMOUNT} Energy. Come back tomorrow for more.`); };
-  const cb = pop.querySelector('#epCapsule'); if(cb) cb.onclick = ()=>{ const from = cb.getBoundingClientRect(); if(useEnergyCapsule()){ try{ SoundKit.gold && SoundKit.gold(); }catch(e){} done(`🔋 +${ENERGY_CAPSULE_AMOUNT} Energy from a capsule.`); try{ ui2EnergyZap(from); }catch(e){} } };
+  const fb = pop.querySelector('#epFree'); if(fb) fb.onclick = ()=>{ if(freeEnergyClaimedToday()) return; const st = settleEnergy(); st.current += FREE_ENERGY_AMOUNT; saveEnergyState(st); try{ localStorage.setItem(FREE_ENERGY_KEY, todayKey()); }catch(e){} try{ SoundKit.energyRefill(); }catch(e){} done(`⚡ +${FREE_ENERGY_AMOUNT} Energy. Come back tomorrow for more.`); };
+  const cb = pop.querySelector('#epCapsule'); if(cb) cb.onclick = ()=>{ const from = cb.getBoundingClientRect(); if(useEnergyCapsule()){ try{ SoundKit.energyRefill(); }catch(e){} done(`🔋 +${ENERGY_CAPSULE_AMOUNT} Energy from a capsule.`); try{ ui2EnergyZap(from); }catch(e){} } };
   pop.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#epFree:not([disabled]), #epCapsule'); if(b) try{ fxHook('energyRefill', b.id === 'epCapsule' ? ENERGY_CAPSULE_AMOUNT : FREE_ENERGY_AMOUNT, b.id, b.getBoundingClientRect()); }catch(_){} }, true);
   const inf = pop.querySelector('#epInfinite'); if(inf) inf.onchange = ()=>{ ui17SetInfiniteEnergy(inf.checked); const head = pop.querySelector('.ep-count'); const st = settleEnergy(); if(head) head.textContent = st.ui17Inf ? '⚡ ∞' : `⚡ ${st.current}/${energyMax()}`; };
   const rb = pop.querySelector('#epRefill'); if(rb) rb.onclick = ()=>{ const st = settleEnergy(); st.current = Math.max(st.current, energyMax()); saveEnergyState(st); done('⚡ Energy full.'); };
@@ -12452,7 +12474,7 @@ function openForgeBulk(kind, btn){
     const modal = ov.querySelector('.fbulk'); modal.classList.add('is-running');
     ov.querySelector('.modal-actions').innerHTML = '';
     ov.querySelector('.fb-blurb').textContent = fuse ? 'Feeding the spare copies to the fire…' : 'Melting the spare copies down…';
-    try{ fuse ? (SoundKit.materiaForm && SoundKit.materiaForm()) : (SoundKit.burnAway && SoundKit.burnAway()); }catch(e){}
+    try{ fuse ? (SoundKit.materiaForm && SoundKit.materiaForm()) : SoundKit.disenchant(); }catch(e){}
     const cards = [...ov.querySelectorAll('.fb-card')], totalEl = ov.querySelector('.fb-total-val'), totalBox = ov.querySelector('.fb-total');
     const rm = reducedMotion(), step = rm ? 0 : Math.max(45, Math.min(110, 1300 / Math.max(1, cards.length))), T = rm ? 0 : cards.length * step + 450;
     const tr = totalBox.getBoundingClientRect();
@@ -15034,7 +15056,7 @@ function enterSubMap(id, el, body){
   const mr = mainEl.getBoundingClientRect(), r = el.getBoundingClientRect();
   if(!subMapIsDark(sm)){
     const lay = document.getElementById('conquestLayout') || mainEl, lr = lay.getBoundingClientRect();
-    try{ SoundKit && SoundKit.play && SoundKit.play('whoosh'); }catch(e){}
+    try{ SoundKit.mapUnroll(); }catch(e){}
     document.documentElement.classList.add('submap-zooming');
     const za = mapOnlyZoom(lay, 1, SUBMAP_PUSH_ZOOM, r.left + r.width/2 - lr.left, r.top + r.height/2 - lr.top, 480, t=> t*t, true);
     za.onfinish = ()=>{ conquestVeiledMap = id;
@@ -15043,7 +15065,7 @@ function enterSubMap(id, el, body){
     return;
   }
   mainEl.style.transformOrigin = `${r.left + r.width/2 - mr.left}px ${r.top + r.height/2 - mr.top}px`;
-  try{ SoundKit && SoundKit.play && SoundKit.play('whoosh'); }catch(e){}
+  try{ SoundKit.mapUnroll(); }catch(e){}
   const vw = window.innerWidth, vh = window.innerHeight, scr = {left:0, top:0, width:vw, height:vh};
   const cx = r.left + r.width/2, cy = r.top + r.height/2;
   const iris = subMapIris(scr, cx, cy);
@@ -15240,7 +15262,7 @@ function wandererMapHTML(map, positions){
 function visitWanderer(el){
   const w = wanderingMerchantToday(); if(!w) return;
   const st = wandererState(), first = !st.found;
-  if(first){ st.found = true; st.where = w.mapName; saveWandererState(st); try{ SoundKit.pitchChime && SoundKit.pitchChime(); }catch(e){} }
+  if(first){ st.found = true; st.where = w.mapName; saveWandererState(st); try{ SoundKit.merchantBell(); }catch(e){} }
   const bang = el && el.querySelector('.map-spot-new'); if(bang) bang.remove();
   if(el) el.classList.add('is-found');
   showSpeechBubble(el, `${w.icon} ${w.line}`);
@@ -17312,6 +17334,7 @@ function pl1XpOnMapShow(){
   document.body.appendChild(el);
   const bar = el.querySelector('.fxf-xp'), calm = reducedMotion() || !fxAtLeast('med') || !hasGsap();
   const done = ()=>{ setTimeout(()=>{ el.classList.add('is-out'); setTimeout(()=>{ el.remove(); refreshLevelBadge(); }, 400); }, calm ? 1600 : 1100); };
+  if(!calm) setTimeout(()=>{ try{ SoundKit.xpFill(); }catch(e){} }, 300);
   Promise.resolve(window.FX.F.xpBarFill(bar, spec, {calm, delay:.25, sound: k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} }})).then(done, done);
 }
 function rewardXpBarHTML(m){
@@ -17680,7 +17703,7 @@ function rewardRush(fromRect, reward, opts){
   if(opts.xp) entries.push(['xp', opts.xp]);
   if(!entries.length) return;
   const total = entries.reduce((a, [, v])=> a + v, 0);
-  try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
+  try{ SoundKit.rewardClaim(); }catch(e){}
   clearTimeout(_rrFade);
   const rows = entries.map(([k, v])=>{
     const glyph = k === 'xp' ? '⭐' : CURRENCY_META[k].glyph;
@@ -17731,7 +17754,7 @@ function questRewardFlight(fromRect, res){
   const items = Object.entries(res.reward||{}).map(([k, v])=> ({glyph: (CURRENCY_META[k]||{}).glyph || '🎁', text: `+${v}`, label: (CURRENCY_META[k]||{label:k}).label}));
   if(res.xp) items.push({glyph:'⭐', text:`+${res.xp}`, label:'XP'});
   const live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('role', 'status'); live.textContent = `${res.title} ${items.map(i=> i.text + ' ' + i.label).join(', ')}`; document.body.appendChild(live); setTimeout(()=> live.remove(), 4000);
-  try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
+  try{ SoundKit.rewardClaim(); }catch(e){}
   const cx = fromRect.left + fromRect.width/2, cy = fromRect.top + fromRect.height/2;
   try{ if(window.confettiBurst) confettiBurst(cx, cy); else if(window.starFallVfx){ const o = document.createElement('div'); o.style.cssText = `position:fixed; left:${fromRect.left}px; top:${fromRect.top}px; width:${fromRect.width}px; height:${fromRect.height}px; pointer-events:none`; document.body.appendChild(o); starFallVfx.celebrate(o, 5); setTimeout(()=> o.remove(), 2500); } }catch(e){}
   const rib = document.createElement('div'); rib.className = 'qf-ribbon'; rib.textContent = '🏆 ' + res.title; rib.style.left = cx + 'px'; rib.style.top = (cy - 30) + 'px'; document.body.appendChild(rib);
@@ -22304,7 +22327,7 @@ function renderConquestSubTab(body){
     const selMap = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap);
     const pops = selMap && isMapUnlocked(selMap, progress) ? HIDDEN_SKIRMISHES.filter(h=> h.map === selMap.id && hiddenJustRevealed(h.node.key) && selMap.nodes.some(n=> n.key === h.node.key)) : [];
     pops.forEach(h=> hiddenPopNow.add(h.node.key));
-    if(pops.length){ setTimeout(()=> hiddenPopNow.clear(), 2600); markHiddenPopped(pops.map(h=> h.node.key)); pops.forEach((h, i)=> setTimeout(()=>{ try{ showToast(TX('toast.hidden-skirmish-found', {v1: h.node.icon, v2: h.node.name, v3: h.node.code}), 'ok'); SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} }, 700 + i*600)); } }
+    if(pops.length){ setTimeout(()=> hiddenPopNow.clear(), 2600); markHiddenPopped(pops.map(h=> h.node.key)); pops.forEach((h, i)=> setTimeout(()=>{ try{ showToast(TX('toast.hidden-skirmish-found', {v1: h.node.icon, v2: h.node.name, v3: h.node.code}), 'ok'); SoundKit.nodeUnlock(); }catch(e){} }, 700 + i*600)); } }
   const wrapEl = document.getElementById('appWrap');
   if(wrapEl) wrapEl.classList.remove('wide-map');
   const prevMain = body.querySelector('.conquest-main');
@@ -22313,7 +22336,7 @@ function renderConquestSubTab(body){
   const loadTok = ++conquestMapLoadToken, loadAlive = ()=> loadTok === conquestMapLoadToken;
   setTimeout(()=>{ const nm = body.querySelector('.conquest-main'); if(nm && keepScroll != null) nm.scrollTop = keepScroll; if(Math.abs(window.scrollY - keepPage) > 2) window.scrollTo(0, keepPage); }, 0);
   const worldOpen = worldRevealed();
-  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ showToast(window.matchMedia && matchMedia('(max-width:899px)').matches ? TX('toast.the-world-opens-up-phone') : TX('toast.the-world-opens-up-every-map'), 'ok');   SoundKit.unlock && SoundKit.unlock(); }catch(e){} }, 600); }
+  if(worldOpen && !loadDialogueFlags()['world_revealed_toast'] && !adminModeEnabled){ setDialogueFlag('world_revealed_toast', true); setTimeout(()=>{ try{ showToast(window.matchMedia && matchMedia('(max-width:899px)').matches ? TX('toast.the-world-opens-up-phone') : TX('toast.the-world-opens-up-every-map'), 'ok');   SoundKit.mapOpen(); }catch(e){} }, 600); }
   document.body.classList.toggle('world-hidden', !worldOpen);
   document.body.classList.toggle('cq-opening', !loadTutorial2Done() && conquestSelectedMap==='m1' && !adminModeEnabled);
   body.innerHTML = `
@@ -38712,7 +38735,7 @@ function rewardCardsReveal(){
     const lock = card.querySelector('.rw-lock'), at = t0 + i*0.9*pace;
     gsap.set(card.querySelector('.card-tile'), {filter:'grayscale(.8) brightness(.7)'});
     const tl = gsap.timeline({delay:at}); tl.timeScale(1/pace);
-    tl.add(()=>{ splash(card, 'Card unlocked!', 'is-unlock'); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.quick && SoundKit.quick(); }catch(e){} });
+    tl.add(()=>{ splash(card, 'Card unlocked!', 'is-unlock'); try{ SoundKit.newCard(); }catch(e){} });
     if(lock) tl.to(lock, {rotation:-14, duration:.06, repeat:5, yoyo:true, ease:'sine.inOut'}, .1)
       .add(()=>{ lock.classList.add('broken'); try{ SoundKit.lockBreak && SoundKit.lockBreak(); }catch(e){} lockShards(lock); }, .5);
     tl.to(card.querySelector('.card-tile'), {filter:'grayscale(0) brightness(1.35)', duration:.25, ease:'power2.out'}, .5)
@@ -44862,7 +44885,7 @@ function renderForge(){
   root.querySelectorAll('[data-fuse-castle]').forEach(b=> b.addEventListener('click', ()=>{ const id = b.dataset.fuseCastle, v = fuseCastleDuplicates(id); if(!v){ denyShake(b); return; } renderForge(); showToast(TX('toast.fused-spare-castle-of-credit', {n: v.n, s: v.n===1?'':'s', dust: v.dust}), 'ok'); }));
   { const fe = document.getElementById('forgeTierEditBtn'); if(fe) fe.addEventListener('click', openForgeTierEditor); }
   const fuBtn = document.getElementById('forgeUpgradeBtn');
-  if(fuBtn) fuBtn.addEventListener('click', ()=>{ const t = upgradeForge(); if(!t){ denyShake(fuBtn); return; } try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} renderForge(); showToast(TX('toast.the-forge-is-now-the-lv', {name: t.name, cap: t.cap}), 'ok'); });
+  if(fuBtn) fuBtn.addEventListener('click', ()=>{ const t = upgradeForge(); if(!t){ denyShake(fuBtn); return; } try{ SoundKit.forgeUpgrade(); }catch(e){} renderForge(); showToast(TX('toast.the-forge-is-now-the-lv', {name: t.name, cap: t.cap}), 'ok'); });
   const lbBtn = document.getElementById('forgeLimitBreakBtn');
   if(lbBtn) lbBtn.addEventListener('click', ()=> forgeLimitBreak(lbBtn));
   const meltBtn = document.getElementById('forgeMeltBtn');
@@ -44871,7 +44894,7 @@ function renderForge(){
     if(forgeMeltArmed !== id){ forgeMeltArmed = id; renderForge(); setTimeout(()=>{ if(forgeMeltArmed === id){ forgeMeltArmed = null; try{ renderForge(); }catch(e){} } }, 6000); return; }
     forgeMeltArmed = null; const v = meltCard(id, forgeUid(id)); if(!v){ denyShake(meltBtn); return; }
     fxHook('forgeMelt', document.querySelector('#anvilStage .forge-preview'), v);
-    try{ SoundKit.burnAway && SoundKit.burnAway(); }catch(e){} renderForge(); showToast(TX('toast.melted-down-back', {dust: v.dust, v2: v.gold ? ' and ' + v.gold + ' Maple Leaves' : ''}), 'ok'); });
+    try{ SoundKit.disenchant(); }catch(e){} renderForge(); showToast(TX('toast.melted-down-back', {dust: v.dust, v2: v.gold ? ' and ' + v.gold + ' Maple Leaves' : ''}), 'ok'); });
   const preBtn = document.getElementById('forgePrestigeBtn');
   if(preBtn) preBtn.addEventListener('click', ()=> forgePrestige(preBtn));
   root.querySelectorAll('[data-promote]').forEach(b=> b.addEventListener('click', ()=>{ if(forgeBusy) return; forgePromotePick = b.dataset.promote; renderForge(); }));
@@ -46628,7 +46651,7 @@ function commitDeckDraft(){
   deckDraftOn = false;
   try{ saveMyDeck(); saveMyCharacter(); saveMyLeader(); } finally { deckDraftOn = !!deckEditingId; }
   deckDirty = false; refreshDeckSaveBar();
-  try{ SoundKit.codeImport && SoundKit.codeImport(); }catch(e){}
+  try{ SoundKit.deckSave(); }catch(e){}
 }
 function discardDeckDraft(){
   const id = activeDeckId;
@@ -48884,6 +48907,7 @@ function openPackAnimation(pack, opened, opts){
       if(!c || c.classList.contains('is-revealed')) return;
       c.classList.add('is-revealed'); dcSetFace(c, 'front'); sfx('cardFlip');
       const r = deckO.results[+c.dataset.i], d = defOf(r.id);
+      sfx('packReveal', tierOf(r.id));
       fxHook('packCardRevealed', c, r, d);
       if(stage){ const t = tierOf(r.id); if(t >= 4 || r.isNew){ stage.style.setProperty('--ray', rarityStops(d.rarity||'common')[0]); stage.classList.add('is-rays'); stage.classList.toggle('is-rays-big', t >= 7); } }
       { const rar = tierOf(r.id) >= 4 && c.querySelector('.po2-rar'); if(rar) rar.innerHTML = textFxHTML(rar.textContent, 'gradient'); }
@@ -48896,7 +48920,7 @@ function openPackAnimation(pack, opened, opts){
       c.setAttribute('aria-label', `${d.name}${r.isNew ? ', new card' : ''}${r.bonusCopy ? ', bonus: a second copy' : ''}`);
       if(r.bonusCopy) later(()=>{ if(!c.isConnected) return; c.classList.add('is-bonus'); sfx('unlockChime'); burst(c, ['✨','➕','✨'], 14); }, r.isNew ? 1100 : 650);
       if(r.isNew || r.seenNew){
-        later(()=>{ c.classList.add('is-new-moment'); sfx('unlockChime'); burst(c, ['✨','🌟','🎉','🐾'], 22); overlay.classList.add('po2-flash'); }, 600);
+        later(()=>{ c.classList.add('is-new-moment'); sfx('newCard'); burst(c, ['✨','🌟','🎉','🐾'], 22); overlay.classList.add('po2-flash'); }, 600);
         later(()=> overlay.classList.remove('po2-flash'), 900);
         hint.textContent = featureUnlockedSafe('nest') ? 'New card! It’s in your Nest now.' : 'New card! It’s in your collection now.';
       } else {
@@ -51578,7 +51602,7 @@ function showMapVeil(host, map, layer){
   const cave = mapBlotsOut(map);
   const v = document.createElement('div'); v.className = 'map-veil' + (cave ? ' is-cave' : ''); v.setAttribute('role', 'status');
   v.innerHTML = `<div class="mv-card"><span class="mv-ico" aria-hidden="true">${map.icon||'🗺️'}</span><b class="mv-name">${escapeHtml(map.name)}</b>${n!=null ? `<small class="mv-num">Map ${n}</small>` : ''}<span class="mv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Loading the map…</span></div>`;
-  host.appendChild(v); try{ SoundKit.mapUnroll(); }catch(e){}
+  host.appendChild(v); try{ SoundKit.mapOpen(); }catch(e){}
   const t0 = performance.now();
   let done = false;
   const lift = ()=>{ if(done) return; done = true; const wait = Math.max(0, 350 - (performance.now() - t0));
