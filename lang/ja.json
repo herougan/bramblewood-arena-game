@@ -5345,5 +5345,6 @@
  "XP raises your Level. You earn it in fights.": "XPでレベルが上がる。戦いで手に入る。",
  "A random pick: {list}": "ランダムに選ぶ：{list}",
  "{name} may dodge (Flying)": "{name}は回避するかも（飛行）",
- "a miss": "空振り"
+ "a miss": "空振り",
+ "This swing always misses {name}": "この攻撃は{name}に必ず外れる"
 }

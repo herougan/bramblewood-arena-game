@@ -5346,5 +5346,6 @@
  "XP raises your Level. You earn it in fights.": "XP menaikkan Level-mu. Kamu mendapatkannya dari pertarungan.",
  "A random pick: {list}": "Pilihan acak: {list}",
  "{name} may dodge (Flying)": "{name} bisa menghindar (Terbang)",
- "a miss": "meleset"
+ "a miss": "meleset",
+ "This swing always misses {name}": "Serangan ini selalu meleset dari {name}"
 }

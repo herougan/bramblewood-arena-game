@@ -5347,5 +5347,6 @@
  "XP raises your Level. You earn it in fights.": "XP는 레벨을 올려요. 전투에서 얻어요.",
  "A random pick: {list}": "무작위 선택: {list}",
  "{name} may dodge (Flying)": "{name}이(가) 회피할 수 있음 (비행)",
- "a miss": "빗나감"
+ "a miss": "빗나감",
+ "This swing always misses {name}": "이 공격은 {name}에게 항상 빗나감"
 }

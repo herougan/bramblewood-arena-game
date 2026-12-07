@@ -4199,7 +4199,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uxf-xp-note": "XP raises your Level. You earn it in fights.",
   "ui.engprev-random": "A random pick: {list}",
   "ui.engprev-dodge": "{name} may dodge (Flying)",
-  "ui.engprev-miss": "a miss"
+  "ui.engprev-miss": "a miss",
+  "ui.engprev-sure-miss": "This swing always misses {name}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

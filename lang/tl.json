@@ -5345,5 +5345,6 @@
  "XP raises your Level. You earn it in fights.": "Pinapataas ng XP ang Level mo. Nakukuha ito sa mga laban.",
  "A random pick: {list}": "Random na pili: {list}",
  "{name} may dodge (Flying)": "Maaaring umilag si {name} (Lumilipad)",
- "a miss": "sablay"
+ "a miss": "sablay",
+ "This swing always misses {name}": "Laging sablay ang atakeng ito kay {name}"
 }

@@ -5345,5 +5345,6 @@
  "XP raises your Level. You earn it in fights.": "经验值会提升你的等级，战斗中即可获得。",
  "A random pick: {list}": "随机选择：{list}",
  "{name} may dodge (Flying)": "{name}可能闪避（飞行）",
- "a miss": "落空"
+ "a miss": "落空",
+ "This swing always misses {name}": "这一击总是打不中{name}"
 }

@@ -3102,6 +3102,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function keenNoseVs(ad, dd){ return (!!(ad && ad.keenSense) && !(dd && dd.flying)) || !!(ad && ad.sonar); }
   function flyLevelOf(e){ return e ? ((e.mach || e.antiAirOnly) ? 2 : e.flying ? 1 : 0) : 0; }
   function attFlyLevelOf(e){ return Math.max(flyLevelOf(e), (e && e.reach && !(Number(e.reach) < 0)) ? 1 : 0); }
+  const hitL = (ad, dd, defCard, spot)=> r=> (!(ad.trueStrike || spot) || legendaryDodge(r, dd[r])) && !sk1Unhidden(defCard, r);
+  function flyDodgeOf(ad, dd, defCard, L){
+    const aFly = attFlyLevelOf(ad), grounded = defCard.webbed > 0 || heldFast(defCard) || defCard.bound > 0 || defCard.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow();
+    if(ad.antiAirOnly && !(flyLevelOf(dd) > 0 && !grounded)) return {why:'antiAir', sure:true};
+    if(dd.mach && !grounded && !ad.antiAirOnly) return (!aFly && !rangedSwingOf(ad)) ? {why:'mach', sure:true} : L('mach') ? {why:'mach'} : null;
+    return (dd.flying && L('flying') && !grounded && !aFly && !rangedSwingOf(ad)) ? {why:'flying'} : null;
+  }
   function combatHitLands(attCard, defCard, singleTarget){
     const ad = (CARD_DEFS[attCard.defId] && CARD_DEFS[attCard.defId].effects) || {};
     const dd = (CARD_DEFS[defCard.defId] && CARD_DEFS[defCard.defId].effects) || {};
@@ -3110,16 +3117,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(defCard.playingDead != null && defCard.hp > 0){ lastMissReason = 'playingDead'; return false; }
     const spot = sk3Spotted(attCard);
     if(isInvisible(defCard, attCard) && !spot){ lastMissReason = 'invisible'; return false; }
-    const L = r=> (!(ad.trueStrike || spot) || legendaryDodge(r, dd[r])) && !sk1Unhidden(defCard, r);
+    const L = hitL(ad, dd, defCard, spot);
     const webbed = defCard.webbed > 0;
     const held = heldFast(defCard);
     const cc5 = !!dd.canopyCover && L('canopyCover') && en5CanopyCover(defCard) && en5FromAbove(ad);
     if(singleTarget && !webbed && ((dd.evasive && L('evasive') && !held && !keenNoseVs(ad, dd)  ) || (L('prey') && preyAlert(defCard)) || (L('tide') && tideEvades(defCard, CARD_DEFS[attCard.defId])) || (L('canopy') && canopySwift(dd)) || cc5) && !ad.fencing && rnd() < (dd.evasive && defCard.boon === 'snowVeil' ? 2/3 : 0.5)){ lastMissReason = dd.evasive ? 'evasive' : canopySwift(dd) ? 'canopy' : cc5 ? 'canopyCover' : 'evasive'; if(dd.evasive && defCard.boon === 'snowVeil') boonFire(defCard, 'dodge'); return false; }
     if(dd.swift && L('swift') && !webbed && !ad.swift && !ad.fencing && rnd() < 0.5){ lastMissReason = 'swift'; return false; }
-    const aFly = attFlyLevelOf(ad)  , grounded = webbed || held || defCard.bound > 0 || defCard.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow();
-    if(ad.antiAirOnly && !(flyLevelOf(dd) > 0 && !grounded)){ lastMissReason = 'antiAir'; return false; }
-    if(dd.mach && !grounded && !ad.antiAirOnly){ if(!aFly && !rangedSwingOf(ad)  ){ lastMissReason = 'mach'; return false; } if(L('mach') && rnd() < 0.5){ lastMissReason = 'mach'; return false; } }
-    else if(dd.flying && L('flying') && !grounded && !aFly && !rangedSwingOf(ad)   && rnd() < 0.5){ lastMissReason = 'flying'; return false; }
+    { const fd = flyDodgeOf(ad, dd, defCard, L); if(fd && (fd.sure || rnd() < 0.5)){ lastMissReason = fd.why; return false; } }
     if(L('slippery') && slips()){ lastMissReason = 'slippery'; return false; }
     if(defCard.smoke > 0 && L('smoke') && !ad.sonar && rnd() < 0.5){ lastMissReason = 'smoke'; return false; }
     if(dd.illusory && L('illusory') && rnd() < dodgeChance(dd.illusory)){ lastMissReason = 'illusory'; return false; }
@@ -7955,8 +7959,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const att = d ? {uid:'swingTargets', defId, slot, hp:d.health, maxHp:d.health, atk:d.attack, baseAtk:d.attack, wait:0} : allBoardCards(pl).find(c=> c.slot === slot && c.hp > 0 && !c.gap);
     if(!att) return null;
     const row0 = pl.row, rnd0 = rnd, cur0 = curPlayers, outs = new Map(), ad = effectsOf(att);
-    const dodgeOf = c=>{ const dd = effectsOf(c); if(!(dd.flying || dd.mach) || c.webbed > 0 || heldFast(c) || c.bound > 0 || c.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow()) return undefined;
-      return dd.mach ? (ad.antiAirOnly ? undefined : 'mach') : (!attFlyLevelOf(ad) && !rangedSwingOf(ad) && !ad.trueStrike) ? 'flying' : undefined; };
+    const dodgeOf = c=>{ const dd = effectsOf(c), fd = flyDodgeOf(ad, dd, c, hitL(ad, dd, c, sk3Spotted(att))); return fd ? {why: fd.why, sure: !!fd.sure} : undefined; };
     const cardT = (c, half)=> ({kind:'card', uid:c.uid, defId:c.defId, slot:c.slot, row:reserveRowOf(foe, c), half: half || undefined, dodge: dodgeOf(c)});
     if(d){ pl.row = Object.assign({}, row0, {left: row0.left.slice(), center: row0.center.slice(), right: row0.right.slice()}); pl.row[slot < 0 ? 'left' : slot > 0 ? 'right' : 'center'].push(att); }
     try{ curPlayers = players;
@@ -27027,7 +27030,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=baf93baea6", "es": "assets/lang/es.js?v=4202f609ae", "fr": "assets/lang/fr.js?v=9ae04f040c", "id": "assets/lang/id.js?v=97dffb5084", "it": "assets/lang/it.js?v=06f4795c8b", "ja": "assets/lang/ja.js?v=0e19546028", "ko": "assets/lang/ko.js?v=39ef1791fa", "pt": "assets/lang/pt.js?v=dace35548b", "ta": "assets/lang/ta.js?v=f66d07947d", "tl": "assets/lang/tl.js?v=ba8552c1b8", "zh-Hans": "assets/lang/zh-Hans.js?v=99bd9840e8", "zh-Hant": "assets/lang/zh-Hant.js?v=1b6a6eafe0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=00ac5c8485", "es": "assets/lang/es.js?v=f60ba112f6", "fr": "assets/lang/fr.js?v=a6c8f75bcf", "id": "assets/lang/id.js?v=c3874bf065", "it": "assets/lang/it.js?v=a8705b873f", "ja": "assets/lang/ja.js?v=5af8d9271e", "ko": "assets/lang/ko.js?v=0ea625adf4", "pt": "assets/lang/pt.js?v=5431872e80", "ta": "assets/lang/ta.js?v=c950c685be", "tl": "assets/lang/tl.js?v=517ca57cd1", "zh-Hans": "assets/lang/zh-Hans.js?v=4dbbe5200a", "zh-Hant": "assets/lang/zh-Hant.js?v=298b88e5c0"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31331,7 +31334,8 @@ const TEXT =  {
   "ui.uxf-xp-note": "XP raises your Level. You earn it in fights.",
   "ui.engprev-random": "A random pick: {list}",
   "ui.engprev-dodge": "{name} may dodge (Flying)",
-  "ui.engprev-miss": "a miss"
+  "ui.engprev-miss": "a miss",
+  "ui.engprev-sure-miss": "This swing always misses {name}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

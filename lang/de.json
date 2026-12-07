@@ -5344,5 +5344,6 @@
  "XP raises your Level. You earn it in fights.": "XP erhöht dein Level. Du verdienst sie in Kämpfen.",
  "A random pick: {list}": "Zufällige Wahl: {list}",
  "{name} may dodge (Flying)": "{name} kann ausweichen (Fliegend)",
- "a miss": "ein Fehlschlag"
+ "a miss": "ein Fehlschlag",
+ "This swing always misses {name}": "Dieser Schlag verfehlt {name} immer"
 }

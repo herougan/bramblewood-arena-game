@@ -9,6 +9,9 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const H = require('./lib/harness.js');
 const ROOT = H.ROOT, E = H.Engine, defs = H.loadCardDefs();
+// two test units for the flying meter (no card has Mach or Anti-air)
+defs['test-mach'] = Object.assign({}, defs['acorn-chipmunk'], {id: 'test-mach', effects: {mach: true}});
+defs['test-antiair'] = Object.assign({}, defs['acorn-chipmunk'], {id: 'test-antiair', effects: {antiAirOnly: true}});
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 
 // A slot board: cards at exact slots, Ready (Wait 0). A: [{id, slot, ...fields}], B likewise. B's units swing for 0 unless given atk.
@@ -60,8 +63,17 @@ const spots = res=> res ? res.targets.map(t=> t.kind === 'card' ? t.slot + ':' +
   ok(r && r.reason === 'tipsy' && r.random && r.options.length === 3 && r.targets.some(t=> t.kind === 'miss'), 'random: a Tipsy unit drifts left, stays or goes right (a miss on an empty column) (' + JSON.stringify(r) + ')'); }
 // Flying is a dodge on the hit, not an aim: the target is the Flyer, marked may-dodge for a ground melee swing only
 { const b = board([], [{id: 'bee-sentry', slot: 0}]), fly = id=> (b.eng.swingTargets(b.players, 1, 0, id).targets[0] || {}).dodge;
-  ok(fly('acorn-chipmunk') === 'flying', 'a ground melee swing at a Flyer: may dodge');
+  ok(JSON.stringify(fly('acorn-chipmunk')) === '{"why":"flying","sure":false}', 'a ground melee swing at a Flyer: may dodge (a roll)');
   ok(fly('mist-net-otter') === undefined && fly('otter-centurion') === undefined && fly('cobalt-talon-fledgling') === undefined, 'Reach, a ranged swing (Boomerang) and a Flyer\'s swing: no Flying dodge'); }
+// the one flying-meter rule (flyDodgeOf, combatHitLands' too): Mach is a sure miss for a ground swing, a roll for Reach; Anti-air always misses a ground unit
+{ const b = board([], [{id: 'test-mach', slot: 0}]), g = board([], [{id: 'acorn-chipmunk', slot: 0}]);
+  const dz = (bb, id)=> JSON.stringify((bb.eng.swingTargets(bb.players, 1, 0, id).targets[0] || {}).dodge);
+  ok(dz(b, 'acorn-chipmunk') === '{"why":"mach","sure":true}' && dz(b, 'mist-net-otter') === '{"why":"mach","sure":false}' && dz(g, 'test-antiair') === '{"why":"antiAir","sure":true}',
+    'Mach: sure miss for a ground swing, a roll for Reach; Anti-air at a ground unit: sure miss (' + [dz(b, 'acorn-chipmunk'), dz(b, 'mist-net-otter'), dz(g, 'test-antiair')].join(' ') + ')');
+  let always = true; for(let seed = 1; seed <= 12; seed++){ const bb = board([{id: 'acorn-chipmunk', slot: 0}], [{id: 'test-mach', slot: 0}], 300 + seed), ev = [];
+    bb.eng.resolveCombat(bb.players, H.sideOf, {}, ev, 2); const me = ev.filter(e=> e.attUid === bb.uidAt(1, 0) && (e.type === 'hit' || e.type === 'evaded'));
+    if(!me.length || me.some(e=> e.type !== 'evaded' || e.reason !== 'mach')) always = false; }
+  ok(always, 'the loop agrees: a ground swing at a Mach unit misses every time (12 seeds)'); }
 
 // ---- 2. read-only: no draw from the fight's RNG, no event, the board unchanged
 { const b = board([{id: 'acorn-chipmunk', slot: 0, tipsy: 1}], [{id: 'acorn-chipmunk', slot: -1}, {id: 'sheep', slot: 1}, {id: 'acorn-chipmunk', slot: 0}]);
@@ -70,6 +82,15 @@ const spots = res=> res ? res.targets.map(t=> t.kind === 'card' ? t.slot + ':' +
   b.eng.swingTargets(b.players, 1, 0);
   ok(b.draws() === d0, 'swingTargets draws nothing from the fight\'s RNG (' + (b.draws() - d0) + ' draws)');
   ok(JSON.stringify(b.players) === snap, 'swingTargets leaves the board as it was'); }
+// a diver about to strike (Dive's branch) and a Fork unit on the board: the preview neither lands the diver nor moves the Fork swing counter
+{ const A = [{id: 'acorn-chipmunk', slot: -1, diveAloft: -1, diveMode: 'fly'}, {id: 'kraken-spawnling', slot: 1}], B = [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}];
+  const x = board(A, B, 77), y = board(A, B, 77), snap = JSON.stringify(x.players), d0 = x.draws();
+  const dv = x.eng.swingTargets(x.players, 1, -1), fk = x.eng.swingTargets(x.players, 1, 1); x.eng.swingTargets(x.players, 1, 2, 'kraken-spawnling');
+  ok(dv && dv.reason === 'dive' && fk && fk.reason === 'fork', 'the diver previews as dive, the Fork unit as fork (' + (dv && dv.reason) + ', ' + (fk && fk.reason) + ')');
+  ok(JSON.stringify(x.players) === snap && x.draws() === d0, 'the diver is still aloft and nothing was drawn');
+  const ids = bb=>{ const ev = []; bb.eng.resolveCombat(bb.players, H.sideOf, {}, ev, 2); return ev.filter(e=> e.type === 'forkSwing').map(e=> e.swing).join(','); };
+  const ix = ids(x), iy = ids(y);
+  ok(ix !== '' && ix === iy, 'the Fork swing counter stayed put: the next swing numbers match a board never previewed (' + ix + ' vs ' + iy + ')'); }
 
 // ---- 3. the loop and the preview never disagree: the unit's real swing (one round, many seeds) is always among the preview's targets
 const CASES = [
@@ -105,6 +126,7 @@ CASES.forEach(([name, A, B])=>{
 // ---- 4. wiring: the preview code reads the engine function; CHANGELOG and run-all.sh
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 ok(/engine\.swingTargets\(/.test(app) && /ENGPREV1/.test(app), 'arena_app.js: the landing preview reads engine.swingTargets');
+ok(/isSlotMatch\(m\) && !m\.resolving\) renderBoard\(\)/.test(app), 'arming a card redraws the board only between rounds (no redraw while a round resolves)');
 ok(/^## [0-9-]+ Package ENGPREV1 /m.test(fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8')) && /engprev1-2026-12-07\.js/.test(fs.readFileSync(path.join(ROOT, 'tests/run-all.sh'), 'utf8')), 'CHANGELOG entry and run-all.sh line');
 
 // ---- 5. page check: on each landing slot of an armed card the page shows swingTargets' answer
@@ -148,9 +170,23 @@ else (async()=>{
     r.out.forEach(o=>{ const w = o.want; if(!w) return;
       if(w.random) ok(o.text.includes('?') && w.targets.every(t=> t.kind === 'miss' || o.title.includes(nm(t))), 'slot ' + o.sl + ': a random pick reads "?" and lists the picks in its tooltip (' + o.text + ' / ' + o.title + ')');
       else ok(w.targets.every(t=> o.text.includes(nm(t))), 'slot ' + o.sl + ': shows swingTargets\' target(s) (' + o.text + ' vs ' + w.reason + ' ' + w.targets.map(nm).join('+') + ')');
-      ok(w.targets.some(t=> t.dodge) === o.text.includes('\u{1F4A8}'), 'slot ' + o.sl + ': the may-dodge mark exactly when a Flyer may dodge (' + o.text + ')'); });
+      ok(w.targets.some(t=> t.dodge) === /\u{1F4A8}|\u{1F6AB}/u.test(o.text), 'slot ' + o.sl + ': the dodge mark exactly when a target may dodge or is always missed (' + o.text + ')'); });
     const near = r.out.filter(o=> Math.abs(o.sl - r.at) === 1 && o.want && o.want.reason === 'taunt');
     ok(near.length > 0 && near.every(o=> o.text.includes(r.names[r.tauntId])), 'a slot beside the foe\'s Taunt unit (' + r.tauntId + ') reads it, not what is across (' + near.map(o=> o.sl + ':' + o.text).join(' | ') + ')');
+    // Reach landing between two units: "?" with both picks on a second line; a plain card facing a Flyer: 💨; a redraw on the same board reuses the faces
+    const r2 = await pg.evaluate(async()=>{ const m = matchState, e = m.engine, me = m.players[1], foe = m.players[2];
+      const txt = el=> [...el.childNodes].map(x=> x.nodeType === 3 ? x.textContent : x.tagName === 'IMG' ? (x.alt || '') : txt(x)).join('');
+      const put = (pl, id, s)=>{ const c = e.makeBoardCard(id); c.wait = 0; c.slot = s; pl.row[s < 0 ? 'left' : s > 0 ? 'right' : 'center'].push(c); e.syncSlots(pl); };
+      me.row = {left: [], center: [], right: []}; foe.row = {left: [], center: [], right: []};
+      put(me, 'acorn-chipmunk', 0); put(foe, 'bee-sentry', -2); put(foe, 'acorn-chipmunk', 0); me.hand.push({uid: 991, defId: 'mist-net-otter'}, {uid: 992, defId: 'antler-skirmisher'});
+      const face = sl=>{ const f = document.querySelector(`#rowMine .slot-target[data-slot="${sl}"] .slot-faces`); return f ? {text: txt(f), small: f.querySelector('small') ? txt(f.querySelector('small')) : ''} : null; };
+      m.selectedUid = 991; renderBoard(); await new Promise(z=> setTimeout(z, 300)); const reach = face(-1);
+      let calls = 0; const st = e.swingTargets; e.swingTargets = (...a)=>{ calls++; return st(...a); }; renderBoard(); renderBoard(); e.swingTargets = st;
+      foe.row.left[0].slot = -1; e.syncSlots(foe); m.selectedUid = 992; renderBoard(); await new Promise(z=> setTimeout(z, 300)); const plain = face(-1);
+      return {reach, calls, plain}; });
+    ok(r2.reach && r2.reach.text.includes('?') && /Bee Sentry \/ Acorn Chipmunk|Acorn Chipmunk \/ Bee Sentry/.test(r2.reach.small), 'Reach between two units: "?" with the two picks on a second line, for touch (' + JSON.stringify(r2.reach) + ')');
+    ok(r2.calls === 0, 'a redraw on the same board and armed card reuses the cached faces (' + r2.calls + ' engine calls)');
+    ok(r2.plain && r2.plain.text.includes('Bee Sentry') && r2.plain.text.includes('\u{1F4A8}'), 'a plain card facing a Flyer: its name and the may-dodge mark (' + JSON.stringify(r2.plain) + ')');
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); srv.close(); }
   done();

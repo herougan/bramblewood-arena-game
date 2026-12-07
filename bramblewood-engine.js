@@ -4349,6 +4349,17 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // attacker a Reach unit counts as Flying level 1 on the flying meter, so a Flyer never dodges it and a Mach unit (level 2) still dodges it
   // 1 in 2, as a flyer's swing. The same odds as Reach's ranged swing gave since ENG34; as a target a Reach unit stays a ground unit (0).
   function attFlyLevelOf(e){ return Math.max(flyLevelOf(e), (e && e.reach && !(Number(e.reach) < 0)) ? 1 : 0); }
+  // ENGPREV1 (2026-12-07): which dodges may roll (L) and the flying meter's miss on a swing, shared by combatHitLands and swingTargets' preview
+  const hitL = (ad, dd, defCard, spot)=> r=> (!(ad.trueStrike || spot) || legendaryDodge(r, dd[r])) && !sk1Unhidden(defCard, r);
+  // Anti-air hits only an airborne Flyer / Mach unit; a Mach unit is missed by every non-flying, non-ranged swing and 1 in 2 by the rest; a Flyer
+  // dodges a ground melee swing 1 in 2 (ENG27, ENG34, ENG37: Reach is level 1). Grounded: Webbed, Pinned, Lassoed, Bound, diving, High Canopy, Ashy.
+  // null, or {why, sure}: sure is a certain miss, else a 1-in-2 roll.
+  function flyDodgeOf(ad, dd, defCard, L){
+    const aFly = attFlyLevelOf(ad), grounded = defCard.webbed > 0 || heldFast(defCard) || defCard.bound > 0 || defCard.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow();
+    if(ad.antiAirOnly && !(flyLevelOf(dd) > 0 && !grounded)) return {why:'antiAir', sure:true};
+    if(dd.mach && !grounded && !ad.antiAirOnly) return (!aFly && !rangedSwingOf(ad)) ? {why:'mach', sure:true} : L('mach') ? {why:'mach'} : null;
+    return (dd.flying && L('flying') && !grounded && !aFly && !rangedSwingOf(ad)) ? {why:'flying'} : null;
+  }
   function combatHitLands(attCard, defCard, singleTarget){
     const ad = (CARD_DEFS[attCard.defId] && CARD_DEFS[attCard.defId].effects) || {};
     const dd = (CARD_DEFS[defCard.defId] && CARD_DEFS[defCard.defId].effects) || {};
@@ -4361,7 +4372,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // True Strike (2026-10-18): no dodge or miss roll at all (Illusory included); Invisible, above, still can't be hit.
     // + 2026-10-18 (owner 23:05): except a Legendary dodge (legendaryDodge): L(reason) is false only for True Strike at a plain dodge,
     // and is checked before that dodge's roll, so True Strike draws no random numbers unless a Legendary dodge is in play.
-    const L = r=> (!(ad.trueStrike || spot) || legendaryDodge(r, dd[r])) && !sk1Unhidden(defCard, r);
+    const L = hitL(ad, dd, defCard, spot);
     const webbed = defCard.webbed > 0; // Webbed (2026-10-17): no Evasive, Prey, Tide, canopy, Swift or Flying dodge (Smoke, fog and the rest still count)
     const held = heldFast(defCard); // ENG15 (2026-10-31, owner Y3): Bola's Pin or a Lasso: no Flying and no Evasive dodge
     // Fencing (2026-10-14, user: "fencing = cannot miss Evade creatures"): a precise blade isn't dodged: no Evade and no Swift roll.
@@ -4376,14 +4387,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const cc5 = !!dd.canopyCover && L('canopyCover') && en5CanopyCover(defCard) && en5FromAbove(ad);
     if(singleTarget && !webbed && ((dd.evasive && L('evasive') && !held && !keenNoseVs(ad, dd) /* DAUNT2: Keen Sense finds an Evasive unit */) || (L('prey') && preyAlert(defCard)) || (L('tide') && tideEvades(defCard, CARD_DEFS[attCard.defId])) || (L('canopy') && canopySwift(dd)) || cc5) && !ad.fencing && rnd() < (dd.evasive && defCard.boon === 'snowVeil' ? 2/3 : 0.5)){ lastMissReason = dd.evasive ? 'evasive' : canopySwift(dd) ? 'canopy' : cc5 ? 'canopyCover' : 'evasive'; if(dd.evasive && defCard.boon === 'snowVeil') boonFire(defCard, 'dodge'); return false; } // 2 in 3: Snow Veil, a selfish boon (2026-10-24, DF3) // + Prey (2026-10-16)
     if(dd.swift && L('swift') && !webbed && !ad.swift && !ad.fencing && rnd() < 0.5){ lastMissReason = 'swift'; return false; }
-    // High Canopy (2026-10-16, user: "Flying loses its benefit"): under the treetops a Flyer has nowhere to fly off to: no Flying dodge.
-    // ENG27 (2026-11-06, owner item 11): the flying meter (flyLevelOf). Anti-air's swing hits only a Flying / Mach unit (100%) and the bramble:
-    // a ground unit takes nothing from it. A Mach unit (level 2) is missed by every non-flying swing; a flying one (Flying, Mach, Anti-air)
-    // or a ranged one (Reach, a thrown Boomerang) misses it 1 in 2; Anti-air never. Grounded (Webbed, Pinned, Bound, diving, High Canopy, Ashy) it is a plain unit.
-    const aFly = attFlyLevelOf(ad) /* ENG37: Reach is level 1 */, grounded = webbed || held || defCard.bound > 0 || defCard.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow();
-    if(ad.antiAirOnly && !(flyLevelOf(dd) > 0 && !grounded)){ lastMissReason = 'antiAir'; return false; }
-    if(dd.mach && !grounded && !ad.antiAirOnly){ if(!aFly && !rangedSwingOf(ad) /* ENG34 (2026-11-07): a ranged swing, canonical/skill-delivery.json swing (Reach, Boomerang, Bananarang, the old Anti-air) */){ lastMissReason = 'mach'; return false; } if(L('mach') && rnd() < 0.5){ lastMissReason = 'mach'; return false; } }
-    else if(dd.flying && L('flying') && !grounded && !aFly && !rangedSwingOf(ad) /* ENG34: one list of ranged swings */ && rnd() < 0.5){ lastMissReason = 'flying'; return false; } // Reach (2026-10-09): ground units that can hit flyers
+    { const fd = flyDodgeOf(ad, dd, defCard, L); if(fd && (fd.sure || rnd() < 0.5)){ lastMissReason = fd.why; return false; } } // ENGPREV1 (2026-12-07): the flying meter, one rule with the landing preview
     // Slippery (2026-10-16, user: "all units have 1/2 to miss"): every swing at a unit can skid off (1 in 2 by default).
     if(L('slippery') && slips()){ lastMissReason = 'slippery'; return false; }
     // Smoke (2026-10-14, Smoke Bomb): an ally hidden in smoke makes attacks at it miss 1 in 2 until the end of the next round.
@@ -11417,17 +11421,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
     return false;
   }
-  // ENGPREV1 (2026-12-07): the swing's aim, one function for the combat loop (resolveCombatInner) and the page's landing preview (swingTargets),
-  // so the two can't disagree. Moved here unchanged from the loop, in the same order with the same rolls; only the reason (why) is new, and
-  // peek (the preview) leaves the diver and the Fork numbering alone. Its events go out only with events (the loop's).
+  // 2026-12-07 (package ENGPREV1): the swing's aim, shared by the combat loop and swingTargets so they can't disagree; peek: no event, no state change
   function swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, peek){
     const rowSwing = a.reserve || 0;
+    // a middle- or back-row swing (package RR, 2026-10-19) aims at the closest enemy row holding a unit in its column, else the front row; every shape below works on that row
     let rowAim = 0; if(rowSwing){ const rt0 = rowTargetAt(players[a.enemyId], a.slot, a.att); rowAim = rt0 ? rt0.row : 0; }
     let liveEnemyCols = ritualOut(rowAim ? rowColsOf(players[a.enemyId], rowAim) : combatColumnsOf(players[a.enemyId])); // ENG-RC1 (2026-11-12): a unit in its Ritual is an empty slot to every swing shape
     // Stealth: ignores normal targeting entirely and always hits the enemy HQ directly.
     const unblock = !!(attDef.effects && (attDef.effects.stealth || (attDef.effects.rainrunner && field && field.id === 'rain')));
     let target = unblock ? {kind:'hq'} : rowSwing ? rowSwingTarget(players[a.enemyId], a.slot, a.att) : resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col); // Rainrunner: unblockable in the rain (2026-10-12)
-    let why = unblock ? 'stealth' : null; // ENGPREV1: the reason swingTargets reports, set where a branch below changes the aim
+    let why = unblock ? 'stealth' : null; // the reason swingTargets reports, set where a branch below changes the aim
     // Trident / Pitchfork / Octolash (2026-10-12, user: "Maybe Pitchfork is Trident + Pierce. Trident is Sweep ... When a unit
     // with these skills attack Left or Right, but it's the castle - it should hit the castle instead ... Add a new skill
     // Octolash - hit 8 nearest opposing units in front of this unit"). Trident strikes the unit in front and both columns
@@ -11588,13 +11591,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!why) why = !target ? 'none' : target.kind === 'hq' ? 'castle' : 'across';
     return {target, why, liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget};
   }
-  // ENGPREV1 (2026-12-07, UXF: the landing preview named the unit across, wrong for Taunt, Backstab, Stealth, Trident, Reach ...): who the
-  // unit in a slot, or a defId card about to land in that empty slot, would swing at, read-only (open / slot boards). It runs swingAim, the
-  // loop's own aim, with the fight's rnd swapped for a replay over AIM_GRID, so every roll's outcomes are tried and none is drawn from the
-  // fight; a landing card stands in a copy of the row. {reason, random, targets, options}: reason is swingAim's (across, castle, stealth,
-  // backstab, claws, reach, warned, taunt, dive, fork, trident, pitchfork, tipsy, row, none; 'random' when the options differ in it); targets
-  // is every option's targets: {kind:'card', uid, defId, slot, row, half, dodge} | {kind:'hq'} | {kind:'miss'}; dodge 'flying' / 'mach' when
-  // that unit's flying dodge may roll on the hit (combatHitLands' flying meter: a roll on the hit, not an aim). null: no unit / a taken slot.
+  // 2026-12-07 (package ENGPREV1): who a unit in a slot (or a defId card landing there) would swing at, read-only: swingAim with every roll replayed over AIM_GRID
   const AIM_GRID = [0.125, 0.375, 0.625, 0.875]; // one try per quarter: every pick among up to 4 comes up
   function swingTargets(players, pid, slot, defId){
     const pl = players && players[pid], foe = players && players[otherId(pid)]; if(!slotMode || !pl || !foe) return null;
@@ -11602,8 +11599,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const att = d ? {uid:'swingTargets', defId, slot, hp:d.health, maxHp:d.health, atk:d.attack, baseAtk:d.attack, wait:0} : allBoardCards(pl).find(c=> c.slot === slot && c.hp > 0 && !c.gap);
     if(!att) return null;
     const row0 = pl.row, rnd0 = rnd, cur0 = curPlayers, outs = new Map(), ad = effectsOf(att);
-    const dodgeOf = c=>{ const dd = effectsOf(c); if(!(dd.flying || dd.mach) || c.webbed > 0 || heldFast(c) || c.bound > 0 || c.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow()) return undefined;
-      return dd.mach ? (ad.antiAirOnly ? undefined : 'mach') : (!attFlyLevelOf(ad) && !rangedSwingOf(ad) && !ad.trueStrike) ? 'flying' : undefined; };
+    const dodgeOf = c=>{ const dd = effectsOf(c), fd = flyDodgeOf(ad, dd, c, hitL(ad, dd, c, sk3Spotted(att))); return fd ? {why: fd.why, sure: !!fd.sure} : undefined; }; // {why, sure}: sure always misses, else a roll
     const cardT = (c, half)=> ({kind:'card', uid:c.uid, defId:c.defId, slot:c.slot, row:reserveRowOf(foe, c), half: half || undefined, dodge: dodgeOf(c)});
     if(d){ pl.row = Object.assign({}, row0, {left: row0.left.slice(), center: row0.center.slice(), right: row0.right.slice()}); pl.row[slot < 0 ? 'left' : slot > 0 ? 'right' : 'center'].push(att); }
     try{ curPlayers = players;
@@ -12043,14 +12039,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const liveSelf = rowSwing ? {col:a.slot, dir:0} : liveColOf(players[a.attId], a.att.uid);
       if(!liveSelf){ pending = pickNextAttacker(); continue; } // shouldn't happen (hp>0 just checked), but nothing to attack from
       const liveOwnCols = rowSwing ? rowColsOf(players[a.attId], rowSwing) : combatColumnsOf(players[a.attId]); // its own row (Inspiring / Friction's neighbours)
-      // 2026-10-19 (package RR, owner 22:10: "Raid: Back units cleave the same way as the front units. And all the skills should work as
-      // if they were at the front okay!"): a middle- or back-row swing aims at a row: the closest enemy row holding a unit in its column
-      // (rowTargetAt, the row it strikes), else the front row (nothing in its column anywhere: it faces the front row, as a front-row
-      // unit with an empty column does). Every swing shape is worked out on that row's map exactly as a front-row swing's is on the
-      // enemy front row: Fork / Trident / Pitchfork lines (its column ±1 / ±2 in that row), Crab claws (L / R in that row), Tipsy's
-      // drift, Octolash's 8 nearest (in that row), Rook / Bishop lane bonuses, Taunt (a Taunt unit in that row, within a column, draws
-      // it), Backstab (the nearest unit in that row; none there: the closest other row's nearest). (Was TS: all of these off.)
-      // ENGPREV1 (2026-12-07): the target choice is swingAim's (above resolveCombat), the one the landing preview reads (swingTargets)
+      // 2026-12-07 (package ENGPREV1): the target choice is swingAim's, the one the landing preview reads
       const aim = swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, false);
       const target = aim.target, {liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget} = aim;
       // Tall Grass (2026-10-16, user: "Backstab and pounce does 2x damage"): a Backstab (a hit on a unit not directly in front) lands double.

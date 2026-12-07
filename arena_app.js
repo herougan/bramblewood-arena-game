@@ -42814,16 +42814,19 @@ function renderBoard(opts){
     m._slotRange = slotRange;
   }
   try{ fogCompute(m, p1Rows, p2Rows, defs, slotView); }catch(e){ m._fog = null; } // 2026-10-21 (package FOG): who the player can see (information only)
-  // 2026-12-07 (package ENGPREV1; UXF: the across-only preview was wrong for Taunt, Backstab, Stealth, Trident, Reach ...): with a card armed,
-  // each landing slot reads the engine's swingTargets (the combat loop's own aim, read-only): "⚔ <name>", "⚔ 🏰", a Trident's lines joined,
-  // "⚔ ?" for a random pick (the picks in its tooltip), 💨 on a Flyer that may dodge the hit; a fogged foe stays "?". Nothing armed: UXC's faceOf.
-  const armedDef = slotView && m.selectedUid != null && m.engine.swingTargets ? ((m.players[viewerPid].hand || []).find(h=> h.uid === m.selectedUid) || {}).defId : null;
-  const landFaces = new Map(), fogged = t=> !!(m._fog && t.uid != null && m._fog.fogged.has(t.uid));
-  if(armedDef) legalForViewer.forEach(sl=>{ let r = null; try{ r = m.engine.swingTargets(m.players, viewerPid, sl, armedDef); }catch(e){} if(!r) return;
-    const nm = t=> t.kind === 'hq' ? '\u{1F3F0}' : t.kind === 'miss' ? TX('ui.engprev-miss') : fogged(t) ? '?' : ((defs[t.defId] || {}).name || '?');
-    const names = r.targets.map(nm), fly = r.targets.filter(t=> t.dodge && !fogged(t));
-    landFaces.set(sl, {text: (r.random ? '?' : names.join(' + ') || '—') + (fly.length ? ' \u{1F4A8}' : ''),
-      title: [r.random ? TX('ui.engprev-random', {list: names.join(', ')}) : names.join(' + ')].concat(fly.map(t=> TX('ui.engprev-dodge', {name: nm(t)}))).join(' · ')}); });
+  // 2026-12-07 (package ENGPREV1): an armed card's landing slots read engine.swingTargets (the combat loop's own aim), cached per armed card and board
+  const armedUid = slotView && m.engine.swingTargets ? m.selectedUid : null, armedDef = armedUid != null ? ((m.players[viewerPid].hand || []).find(h=> h.uid === armedUid) || {}).defId : null;
+  const fogged = t=> !!(m._fog && t.uid != null && m._fog.fogged.has(t.uid));
+  let landFaces = new Map();
+  if(armedDef){ let key = null; try{ key = JSON.stringify([armedUid, armedDef, viewerPid, [...legalForViewer], m.engine.turnNo(), m.engine.getField(), m._fog ? m._fog.key : '', [1, 2].map(p=> [m.players[p].row, m.players[p].reserve || null])]); }catch(e){}
+    if(key && m._landCache && m._landCache.key === key) landFaces = m._landCache.faces;
+    else { legalForViewer.forEach(sl=>{ let r = null; try{ r = m.engine.swingTargets(m.players, viewerPid, sl, armedDef); }catch(e){} if(!r) return;
+        const nm = t=> t.kind === 'hq' ? '\u{1F3F0}' : t.kind === 'miss' ? TX('ui.engprev-miss') : fogged(t) ? '?' : ((defs[t.defId] || {}).name || '?');
+        const names = r.targets.map(nm), dg = r.targets.filter(t=> t.dodge && !fogged(t)); // dodge.sure: always misses (💨 a roll, 🚫 a sure miss)
+        landFaces.set(sl, {text: (r.random ? '?' : names.join(' + ') || '—') + (dg.some(t=> t.dodge.sure) ? ' \u{1F6AB}' : '') + (dg.some(t=> !t.dodge.sure) ? ' \u{1F4A8}' : ''),
+          picks: r.random && names.length <= 2 ? names.join(' / ') : '', // no tooltip on touch: two picks show on a second line
+          title: [r.random ? TX('ui.engprev-random', {list: names.join(', ')}) : names.join(' + ')].concat(dg.map(t=> TX(t.dodge.sure ? 'ui.engprev-sure-miss' : 'ui.engprev-dodge', {name: nm(t)}))).join(' · ')}); });
+      m._landCache = key ? {key, faces: landFaces} : null; } }
   function slotRowHTML(pl, rows, dance, scatter, nextDanceStyle){
     const bySlot = new Map(), hugeTail = new Set(); // HUGE1 (2026-12-02): a Huge unit is drawn once, shifted over its two slots; its tail cell is an empty spacer
     [...rows.left, ...rows.center, ...rows.right].forEach(c=>{ if(!Number.isInteger(c.slot)) return; bySlot.set(c.slot, c); if(c.hugeDir && c.hp > 0) hugeTail.add(c.slot + c.hugeDir); });
@@ -42852,7 +42855,7 @@ function renderBoard(opts){
         html += `<div class="board-card center-slot-empty${tgt ? ' slot-target is-centre-target' : ''}${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s0"${tgt ? ` data-slot="0" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"` : ' aria-hidden="true"'}><div class="center-slot-inner">✦</div>${mark}</div>`;
         continue;
       }
-      if(pl.id===viewerPid && legalForViewer.has(sl)) html += `<div class="board-card slot-target${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s${sl}" data-slot="${sl}" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"><span class="slot-target-plus">＋</span>${(lf=> `<span class="slot-faces" aria-hidden="true"${lf ? ` title="${escapeAttr(lf.title)}"` : ''}>⚔ ${escapeHtml(lf ? lf.text : faceOf(sl))}</span>`)(landFaces.get(sl)) /* ENGPREV1 */}${mark}</div>`;
+      if(pl.id===viewerPid && legalForViewer.has(sl)) html += `<div class="board-card slot-target${cur ? ' is-cursed' : ''}" data-w2cell="${pl.id}:s${sl}" data-slot="${sl}" title="Play here${cur ? ` (cursed: ${cur} a round)` : ''}"><span class="slot-target-plus">＋</span>${(lf=> `<span class="slot-faces" aria-hidden="true"${lf ? ` title="${escapeAttr(lf.title)}"` : ''}>⚔ ${escapeHtml(lf ? lf.text : faceOf(sl))}${lf && lf.picks ? `<br><small>${escapeHtml(lf.picks)}</small>` : ''}</span>`)(landFaces.get(sl)) /* ENGPREV1 */}${mark}</div>`;
       else { const hz = hazardMap[pl.id + ':s' + sl]; html += `<div class="board-card empty-slot${cur ? ' is-cursed' : ''}${hz ? ' w2-hazard' + (hz.scorch > 0 ? ' w2-scorch' : '') : ''}" data-w2cell="${pl.id}:s${sl}"${mark ? '' : ' aria-hidden="true"'}>${mark}</div>`; } // a trap / burning ground shows on its empty slot (2026-10-16)
     }
     return html;
@@ -45818,7 +45821,7 @@ function renderHand(){
       if(e && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); if(m.selectedUid === uid) m.selectedUid = null; discardCardByUid(uid); return; }
       if(m.selectedUid !== uid) SoundKit.pickup();
       m.selectedUid = (m.selectedUid===uid) ? null : uid; // tap again to un-arm
-      renderHand(); updateControlsDisabled(); refreshDiscardZone(); if(isSlotMatch(m)) renderBoard(); // + ENGPREV1 (2026-12-07): the landing slots preview the armed card's swing
+      renderHand(); updateControlsDisabled(); refreshDiscardZone(); if(isSlotMatch(m) && !m.resolving) renderBoard(); // + ENGPREV1 (2026-12-07): the landing slots preview the armed card's swing (never mid-round: it would cut the animations)
       const again = document.querySelector(`#handStrip [data-handuid="${uid}"]`); if(again) again.focus({preventScroll:true});
     });
     // Keyboard play (story pass, US-47): Enter/Space arms the card; ↑ plays it (left half, or the

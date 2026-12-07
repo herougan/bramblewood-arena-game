@@ -5346,5 +5346,6 @@
  "XP raises your Level. You earn it in fights.": "XP aumenta seu nível. Você a ganha em combates.",
  "A random pick: {list}": "Escolha aleatória: {list}",
  "{name} may dodge (Flying)": "{name} pode esquivar (Voo)",
- "a miss": "um golpe no vazio"
+ "a miss": "um golpe no vazio",
+ "This swing always misses {name}": "Este golpe sempre erra {name}"
 }
