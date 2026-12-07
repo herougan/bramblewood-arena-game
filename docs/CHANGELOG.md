@@ -5,6 +5,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 ART26 follow-up - the Abyss keeps its dark ground
+- The new mabyss battle floor (a bright shallow reef) is not wired: under the Abyss's murk and marine snow it read as a dark veil, and the Abyss is the dark deep. The file stays in art/battlefields/ as a spare.
+
 ## 2026-12-07 TESTFIX37 - audit1 finds its CHANGELOG entry by heading
 - `tests/audit1-2026-12-06.js` looked for "AUDIT1" in the first 6000 characters of the CHANGELOG; later entries pushed it out. It now matches the entry's own heading.
 

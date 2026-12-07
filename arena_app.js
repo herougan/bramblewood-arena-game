@@ -10077,7 +10077,7 @@ const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
 // drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
 const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
-const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mabyss','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the 13 maps that had no battle floor */]);
+const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the maps that had no battle floor; mabyss's picture (a bright shallow reef) is kept as a spare, not wired: the Abyss is the dark deep with its own murk and marine snow */]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
