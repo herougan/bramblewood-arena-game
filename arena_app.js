@@ -6012,6 +6012,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
+  let hookAt = -1e9; // 2026-12-07 (package SFX2): when a trigger last played its own cue (hookCue)
   const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
     // talks to get/setSfxVolume directly), kept only in case an external caller still does.
@@ -6051,6 +6052,8 @@ const SoundKit = (()=>{
     },
     dest(group, c){ if(c && c !== ctx) return null; c = c || acRaw(); if(!c) return null; const b = busOf(c); return b[group] || b.fx; }, // another context (an offline render) plays direct
     duck: duckBus,
+    // 2026-12-07 (package SFX2): a trigger's own cue (FX.V: On Emerge / Perish / Strike / Struck); the generic chime the game plays right after it stands aside
+    hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; hookAt = perfNow(); f(); return true; },
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -6148,7 +6151,7 @@ const SoundKit = (()=>{
     unlockChime(){ [659, 880, 1319].forEach((f, i)=> tone(f, 0.22, 'triangle', 0.05, i*0.07)); tone(1760, 0.4, 'sine', 0.03, 0.22); },
     lockBreak(){ tone(320, 0.06, 'square', 0.05); tone(1900, 0.08, 'triangle', 0.04, 0.02); tone(2600, 0.12, 'sine', 0.03, 0.05); },
     // Trigger chime (2026-10-08): soft and neutral, under every triggered ability.
-    trigger(){ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
+    trigger(){ if(perfNow() - hookAt < 80) return; /* 2026-12-07 (package SFX2): a trigger that just played its own cue (hookCue) */ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
     // Knocked out (2026-10-06): a soft thump as the card falls back, then a dry rustle of leaves.
     // Pixel shatter (2026-10-06): a token breaks into bits — a glassy, chiptune cascade of tiny blips.
     pixelShatter(){
@@ -6729,7 +6732,7 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};

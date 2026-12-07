@@ -291,9 +291,11 @@ Object.assign(CUES, {
   howlRing(P){ P.sweep(320, 620, 0.35, 'sine', 0.05); P.sweep(620, 520, 0.3, 'sine', 0.04, 0.35); P.sweep(480, 920, 0.3, 'triangle', 0.015, 0.05); },
   hammerTink(P){ [0, 0.2].forEach(d=>{ P.tone(1800, 0.05, 'square', 0.03, d); P.tone(2700, 0.08, 'sine', 0.025, d + 0.005); P.fnoise(0.04, 0.05, {type:'highpass', freq:4000, attack:0.001, delay:d}); }); },
   trigRise(P){ P.sweep(520, 1560, 0.16, 'triangle', 0.035); P.tone(1560, 0.06, 'sine', 0.02, 0.15); },
-  trigWisp(P){ P.sweep(700, 300, 0.3, 'sine', 0.03); P.fnoise(0.3, 0.025, {type:'bandpass', freq:900, freqEnd:400, q:2, attack:0.05}); },
+  trigWisp(P){ P.sweep(700, 300, 0.2, 'sine', 0.03); P.fnoise(0.2, 0.025, {type:'bandpass', freq:900, freqEnd:400, q:2, attack:0.04}); }, // 2026-12-07 (package SFX2): under 250 ms, as the other trigger cues
   trigClash(P){ P.fnoise(0.06, 0.07, {type:'highpass', freq:3800, attack:0.001}); P.tone(2100, 0.07, 'square', 0.02, 0.01); P.tone(1400, 0.1, 'triangle', 0.025, 0.03); },
   trigCheck(P){ P.tone(880, 0.06, 'sine', 0.035); P.tone(1320, 0.12, 'sine', 0.035, 0.07); },
+  // 2026-12-07 (package SFX2): 🛡️ On Struck: a padded knock, then the unit answers with two quick notes (it had the generic chime)
+  trigStruck(P){ P.fnoise(0.05, 0.05, {type:'lowpass', freq:900, freqEnd:300, attack:0.002}); P.tone(262, 0.07, 'triangle', 0.03); P.tone(587, 0.06, 'triangle', 0.028, 0.06); P.tone(880, 0.1, 'sine', 0.022, 0.11); },
   wetZap(P){ P.fnoise(0.08, 0.07, {type:'highpass', freq:3000, attack:0.001, crackle:0.06}); [0.07, 0.14, 0.21].forEach(d=> P.fnoise(0.05, 0.05, {type:'bandpass', freq:2400, q:2, attack:0.001, delay:d})); P.tone(140, 0.2, 'sawtooth', 0.02); },
   warnPulse(P){ [0, 0.12].forEach(d=> P.tone(1240, 0.08, 'square', 0.03, d)); P.sweep(900, 600, 0.2, 'triangle', 0.02, 0.24); },
   rendBurst(P){ P.fnoise(0.18, 0.09, {type:'bandpass', freq:1600, freqEnd:500, q:1, attack:0.002}); P.sweep(600, 200, 0.22, 'sawtooth', 0.025, 0.02); },
@@ -765,6 +767,10 @@ M.repairSparks = function(el, o){ o = o || {}; const c = begin(el); if(!c) retur
 // ⬆️ On Play: arrows burst up off the card · 💀 On Death: a skull wisp rises · ⚔️ On Attack: two swords cross · ✅ On Ready: a check stamps in (≤ 320 ms)
 const TRIG = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onReady:'trigCheck'};
 M.TRIG_HOOKS = Object.keys(TRIG);
+// 2026-12-07 (package SFX2): each trigger's cue, played now through SoundKit.hookCue (the game's generic chime that follows stands aside): On Struck
+// (no look of its own) from Effects Low up, and all of them under reduced motion
+const TRIG_SND = Object.assign({onAttacked:'trigStruck'}, TRIG);
+const hookNow = name=>{ const S = soundKit(); if(S && S.hookCue) S.hookCue(name); };
 M.trigLook = function(el, hook, o){ o = o || {}; const c = begin(el); if(!c || !TRIG[hook]) return NONE(); const px = pxFor(c.w) + 1, sp = speedOf(o), ps = [], lo = lowOf(o);
   if(hook === 'onSpawn'){ (lo ? [0] : [-.25, 0, .25]).forEach((f, i)=> ps.push(fly('uparrow', c.x + f*c.w, c.y + c.h*.3, px, [{transform:'translateY(0)', opacity:0}, {transform:`translateY(${-c.h*.3}px)`, opacity:1, offset:.35},
       {transform:`translateY(${-c.h*.75}px)`, opacity:0}], 280/sp, {ease:steps(6), delay:(f ? 40 : 0)/sp})));
@@ -1362,6 +1368,7 @@ function vfx2Event(ev, env, o){
     else if(sideHas(ev.side, 'herbalist', env) && env.once('fxv-herb' + ev.targetUid)) now('leafSwirl', ()=> M.herbLeaves(t, o));
     return; }
   if(T === 'rebuild' && ev.repair && (ev.amount || 0) > 0){ const c = hq(ev.side); if(c) now('hammerTink', ()=> M.repairSparks(c, o)); return; }
+  if(T === 'triggerFired' && ev.hook === 'onAttacked'){ hookNow(TRIG_SND.onAttacked); return; } // 2026-12-07 (package SFX2): the badge glow stays, its own cue
   if(T === 'triggerFired' && TRIG[ev.hook]){ const t = el(ev.uid); if(!t) return;
     // 💀 Rend {around}: the skull wisp first, then the burst from where it fell; its rend events then mark each unit hit
     if(ev.hook === 'onDeath' && ev.action === 'rend' && env.fxOf(ev.defId).rendAround){ const c0 = centre(tileOf(t)); if(c0.w){ memo(env.match).rend.set(String(ev.uid), c0); env.at(240, ()=>{ snd('rendBurst'); M.rendAround(c0, o); }); } }
@@ -1699,7 +1706,7 @@ function fx1205Event(ev, env, o, rm){
   if(K === 'sequester' && ev.targetUid != null) show('seq', ()=> el(ev.attUid) || el(ev.targetUid), 0, ()=> M.seqSnatch(el(ev.attUid), el(ev.targetUid), Object.assign({n:(ev.skills || []).length}, o)));
 }
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
