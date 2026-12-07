@@ -173,8 +173,9 @@
    "map": 16,
    "note": "Small stone chips and a dust puff where the card lands on high ground.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: vfxdScree at a Mountain Climber's landing (vfx7Land); its climb event keeps FX1207's climber. Lab fun-vfxd-scree"
   },
   {
    "id": "prop-17",
@@ -183,8 +184,9 @@
    "map": 33,
    "note": "A thin streak drops from the top of the field onto the target; one element, no trail canvas.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: vfxdStreak on the blow FX1206 draws as Skyfall's rock (FX1206_SEEN). Lab fun-vfxd-skyfall"
   },
   {
    "id": "prop-18",
@@ -193,8 +195,9 @@
    "map": 35,
    "note": "Each ore gained adds a tiny glint on the card edge, up to five.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: vfxdOre / vfxdGlints from the stone / metal bonus event, up to five glints. Lab fun-vfxd-ore"
   },
   {
    "id": "prop-19",
@@ -214,8 +217,9 @@
    "map": 14,
    "note": "A thin stream of bubbles rises from reef and open-sea cards while they stand idle.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: the sea idle (vfxdIdle), Ocean / Coral Reef creatures. Lab fun-vfxd-idle-sea"
   },
   {
    "id": "prop-21",
@@ -224,8 +228,9 @@
    "map": 25,
    "note": "Perched birds ruffle and settle their wings every eight seconds or so.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: the bird idle, birds with Mountain / Coastal / Ocean / Eagle / Vulture, 7-9 s a card. Lab fun-vfxd-idle-bird"
   },
   {
    "id": "prop-22",
@@ -234,8 +239,9 @@
    "map": 19,
    "note": "A one-pixel foot shuffle and a tail flick on a long timer.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: the lizard idle, Desert reptiles (no snake or turtle), 11-17 s a card. Lab fun-vfxd-idle-lizard"
   },
   {
    "id": "prop-23",
@@ -244,8 +250,9 @@
    "map": 6,
    "note": "A slow eye blink and a ripple ring at the waterline.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXD: the swamp idle (lid sweep, waterline ripple), Swamp / Mangrove reptiles. Lab fun-vfxd-idle-swamp"
   },
   {
    "id": "prop-24",
