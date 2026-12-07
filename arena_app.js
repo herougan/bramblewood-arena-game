@@ -25411,6 +25411,7 @@ function renderArenaSubTabInner(body, title){
         <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
       </section>
     </div>`;
+  { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
