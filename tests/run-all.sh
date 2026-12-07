@@ -586,3 +586,4 @@ run node tests/ux1207-2026-12-07.js   # 2026-12-07 (package UX1207): phone rules
 run node tests/uxd-2026-12-07.js   # 2026-12-07 (package UXD): non-fight screens at 390: Shop packs first, Forge chips and Cobble, no Camp gap, one Profile level, sub-nav in view, compact map title
 run node tests/uxb-2026-12-07.js   # 2026-12-07 (package UXB): one .chip class, sign-in banner on the first screen only, no clipping in German / Tamil, page fades off with reduced motion
 run node tests/uxc-2026-12-07.js   # 2026-12-07 (package UXC): fight HUD 40 px, stat numbers >= 11 px, playable cards ringed
+run node tests/uxe-2026-12-07.js   # 2026-12-07 (package UXE): compact Home tiles, one Arena status row, coach tip docked clear of the board, empty default deck

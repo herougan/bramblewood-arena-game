@@ -6012,6 +6012,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
+  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck'}; // 2026-12-07 (package UXE): the same table as FX.V's TRIG_SND, for Effects None (On Ready has no cue of its own)
   let hookAt = -1e9; // 2026-12-07 (package SFX2): when a trigger last played its own cue (hookCue)
   const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
@@ -6054,6 +6055,8 @@ const SoundKit = (()=>{
     duck: duckBus,
     // 2026-12-07 (package SFX2): a trigger's own cue (FX.V: On Emerge / Perish / Strike / Struck); the generic chime the game plays right after it stands aside
     hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; f(); hookAt = perfNow(); return true; }, // stamped after its first-play bake
+    // 2026-12-07 (package UXE): Effects None (FX.V not running): a trigger's own cue instead of the generic chime; true when it played one or FX.V just did (stands aside, once), false: play the generic chime
+    hookFallback(hook){ if(perfNow() - hookAt < 250){ hookAt = -1e9; return true; } return !!HOOK_CUE[hook] && K.hookCue(HOOK_CUE[hook]); },
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -6739,7 +6742,7 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble', 'hookCue']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
@@ -18053,7 +18056,7 @@ function loadMyDeck(){
     const raw = localStorage.getItem('bramblewood_arena_deck');
     if(raw) return JSON.parse(raw);
   }catch(e){}
-  return {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1} /* 2026-10-23 (release 10-23): within PG's copy limits (Rare 3, Common 5) */;
+  return {}; // 2026-12-07 (package UXE): a fresh profile owns none of the old default's cards ("you own 0"); the starter grant fills the deck when the tutorial gives the cards (was 20 cards of the 2026-10-23 default)
 }
 function saveMyDeck(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} try{ saveDeckLooks(); }catch(e){} /* 2026-10-16: which copies are Shiny / alt art */ if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function deckTotal(counts){ return Object.values(counts||{}).reduce((a,b)=> a + (typeof b === 'number' ? b : 0), 0); } // 2026-10-19 (package SY2): numbers only (a cloud row's counts may carry the deck's meta object)
@@ -25411,6 +25414,7 @@ function renderArenaSubTabInner(body, title){
         <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
       </section>
     </div>`;
+  { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
@@ -50865,6 +50869,15 @@ function showCoachTip(tip, anchorEl){
     // 2026-12-07 (package UXC): on a phone a passive tip never sits over the fight HUD row (speed, log, Settings, Forfeit): it drops below it
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
+    // 2026-12-07 (package UXE): on a phone a passive tip that would sit over the board docks as a slim banner between the board and your hand (left of Pass), so it covers no unit and no landing slot; Got it stays a 40 px target
+    b.classList.remove('uxe-dock');
+    if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      if(br && hr && hr.height > 0 && y < br.bottom && y + bh > br.top){
+        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        const dh = b.offsetHeight, dy = hr.top - dh - 6;
+        if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
+        else b.classList.remove('uxe-dock'); } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} } // 2026-11-19 (package REL3): a second ring
     b.classList.toggle('below', below);
@@ -55315,7 +55328,7 @@ function pullKillTrigger(attUid){
 // for that trigger glows (the one whose data-hook matches; any of its badges if none does), with the trigger's chime.
 function triggerFiredVfx(ev){
   if(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) return; // 2026-11-27 (VFX2): ⬆️ On Play / 💀 On Death / ⚔️ On Attack / ✅ On Ready get FX.V.trigLook and its own cue instead of the badge glow
-  try{ SoundKit.trigger && SoundKit.trigger(); }catch(e){}
+  try{ if(!(SoundKit.hookFallback && SoundKit.hookFallback(ev.hook))) SoundKit.trigger && SoundKit.trigger(); }catch(e){}
   const el = boardCardEl(ev.uid); if(!el || !el.isConnected) return;
   const all = [...el.querySelectorAll('.ab-trig')]; if(!all.length) return;
   const mine = all.filter(b=> b.dataset.hook === ev.hook), list = mine.length ? mine : all;

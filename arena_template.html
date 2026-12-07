@@ -16381,6 +16381,19 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 .shop-guest-cta{flex-wrap:nowrap; margin:4px 0;} .shop-guest-cta > span{font-size:13px; line-height:1.25;} .shop-guest-cta .btn{flex:0 0 auto;}
 @media (max-width:640px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
 /* UXD:END */
+/* UXE:BEGIN 2026-12-07 (package UXE): Home tiles compact on phones, one Arena status row, coach tip docked clear of the board (docs/design/uxe-2026-12-07.md) */
+@media (max-width:560px){
+  #view-home .home-grid{gap:8px; margin-top:2px;}
+  #view-home .home-grid > .home-tile:not(.home-play){display:grid !important; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:8px; row-gap:0; align-items:center; justify-items:start; text-align:left; min-height:56px !important; padding:6px 10px; font-size:16px;}
+  #view-home .home-grid > .home-tile:not(.home-play) .tab-emoji{grid-row:1 / span 2; font-size:20px !important;}
+  #view-home .home-grid > .home-tile:not(.home-play) > span:nth-child(2){grid-column:2; line-height:1.1; min-width:0; max-width:100%; overflow-wrap:anywhere;} #view-home .home-grid > .home-tile:not(.home-play) .home-sub{overflow-wrap:anywhere;}
+  #view-home .home-grid > .home-tile:not(.home-play) .home-sub{grid-column:2; margin:0; max-width:100%; font-size:11px; line-height:1.15; white-space:normal;}
+  #view-home .home-grid > .home-play{min-height:84px !important;} #view-home .home-grid > .home-play .tab-emoji{font-size:30px !important;}
+}
+.ar3-chips > .ar3-std-deck{border-radius:999px; background:rgba(22,12,5,.78); color:#fbecd6; border:1px solid rgba(255,255,255,.18); font-size:13px; padding:4px 12px; min-height:30px;} .ar3-chips .ar3-deckchip .deck-size-badge{white-space:nowrap;}
+@media (max-width:560px){ .ar3-chips{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; padding-bottom:2px; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent);} .ar3-tent .ar3-chips > .ar3-deckchip{order:5; flex:0 0 auto;} .ar3-chips::-webkit-scrollbar{display:none;} .ar3-chips > *{flex:0 0 auto; white-space:nowrap; scroll-snap-align:start;} .ar3-chips .ar3-chip-btn{min-height:40px; min-width:40px; justify-content:center;} .ar3-tent{gap:8px;} .ar3-pvp-btn{min-height:96px;} .ar3-pvp-ico{font-size:28px;} }
+.coach-tip.uxe-dock{max-width:var(--dock-w); width:var(--dock-w); box-sizing:border-box; padding:8px 10px; gap:6px; font-size:13px; line-height:1.3; flex-direction:row; align-items:center; flex-wrap:wrap;} .coach-tip.uxe-dock::after{display:none;} .coach-tip.uxe-dock .coach-text{flex:1 1 140px; min-width:0;} .coach-tip.uxe-dock .coach-ok{min-height:40px; min-width:64px; margin-left:auto;}
+/* UXE:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
