@@ -16365,6 +16365,22 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
 html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */
 html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout="A"] .topbar .page-back-bar .pb-back, html[data-layout="A"] body[data-tab="home"] .topbar .pb-title{display:none !important;} /* layout A: the frame's own back and names; the bar's copies stay in the page for the code that clicks them */
 /* NAV4:END */
+/* UXD:BEGIN 2026-12-07 (package UXD): non-fight screens: Shop leads with the packs, Forge toolbar in one chip row and Cobble docked below the content on phones, no Camp gap, Profile without the duplicate level, scroll-snapping sub-nav rows (docs/design/uxd-2026-12-07.md) */
+.uxd-info{margin:4px 0 8px;} .uxd-info > summary{display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; cursor:pointer; min-height:40px; font-weight:700; color:var(--ink);} .uxd-info > summary::-webkit-details-marker{display:none;}
+.uxd-info > summary i{font-style:normal; flex:0 0 auto; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink);}
+.uxd-info[open] > summary i{background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong);} .uxd-info > .panel-sub{margin:2px 0 6px;}
+#view-deck > .play-subtabs-row{display:none !important;} /* 2026-12-07 (UXD): the empty row kept a 120 px top margin, a 130 px gap above My Decks */
+.pf-tiles{grid-template-columns:repeat(3, minmax(0,1fr));} /* three tiles now: the Player level one repeated the XP card */
+@media (max-width:899px){ .pf-tiles{grid-template-columns:repeat(2, minmax(0,1fr));} .pf-tiles > .pf-tile:last-child:nth-child(odd){grid-column:1 / -1;} }
+.forge-toolbar .forge-search{flex:1 0 100%;}
+.forge-toolbar > .btn, .forge-toolbar select.forge-sort{border-radius:999px; font:700 13px/1.1 'Baloo 2',system-ui,sans-serif; padding:4px 12px; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); min-height:36px; height:auto; box-sizing:border-box;} /* 2026-12-07 (UXD): the extras button and the two selects look like the filter chips */
+.forge-toolbar select.forge-sort{padding-right:8px;} .forge-toolbar select.forge-sort.is-on{background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong);}
+@media (max-width:640px){ #appWrap:not(.in-match) .forge-toolbar > .btn, #appWrap:not(.in-match) .forge-toolbar select.forge-sort, #appWrap:not(.in-match) .forge-toolbar .forge-search{height:40px; min-height:40px;} .forge-toolbar{gap:6px;} }
+body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;} /* 2026-12-07 (UXD): Cobble's bubble sat over the first lines of the page (phone) and the hero panel's corner (desktop); it docks at the bottom edge */
+#appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs){scroll-snap-type:x proximity; scroll-padding-inline:12px;} #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs) > *{scroll-snap-align:center;}
+.shop-guest-cta{flex-wrap:nowrap; margin:4px 0;} .shop-guest-cta > span{font-size:13px; line-height:1.25;} .shop-guest-cta .btn{flex:0 0 auto;}
+@media (max-width:640px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
+/* UXD:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */

@@ -4189,7 +4189,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-bulldoze": "Its swing ploughs on to the centre: every enemy on the way takes the full hit.",
   "ui.sk-bulldoze-codex": "A unit that strikes the centre hits only the centre. Each enemy on the way rolls its own miss and dodge, and takes the hit's effects.",
   "ui.sfx1207-master": "Master",
-  "ui.sfx1207-reduced": "Reduced sound"
+  "ui.sfx1207-reduced": "Reduced sound",
+  "ui.uxd-shop-short": "Pick a pack to open.",
+  "ui.uxd-more": "More info"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -26884,7 +26884,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=0179c31343", "es": "assets/lang/es.js?v=b861a49c4f", "fr": "assets/lang/fr.js?v=0338d264b7", "id": "assets/lang/id.js?v=b45bcad956", "it": "assets/lang/it.js?v=5999d0c408", "ja": "assets/lang/ja.js?v=52ed27b9ec", "ko": "assets/lang/ko.js?v=213e1cd940", "pt": "assets/lang/pt.js?v=8f5f1db8fb", "ta": "assets/lang/ta.js?v=520512d500", "tl": "assets/lang/tl.js?v=56bda683f3", "zh-Hans": "assets/lang/zh-Hans.js?v=0cbe6e7743", "zh-Hant": "assets/lang/zh-Hant.js?v=547307775a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=048db07bba", "es": "assets/lang/es.js?v=8c9194d8d4", "fr": "assets/lang/fr.js?v=cb9fdb469c", "id": "assets/lang/id.js?v=952d80ecb8", "it": "assets/lang/it.js?v=9820ea0fa5", "ja": "assets/lang/ja.js?v=19e15dd14f", "ko": "assets/lang/ko.js?v=baeb592433", "pt": "assets/lang/pt.js?v=d96156f6f2", "ta": "assets/lang/ta.js?v=d0b0573639", "tl": "assets/lang/tl.js?v=16f54ca667", "zh-Hans": "assets/lang/zh-Hans.js?v=de20ce5a46", "zh-Hant": "assets/lang/zh-Hant.js?v=510a4eb48a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31178,7 +31178,9 @@ const TEXT =  {
   "ui.sk-bulldoze": "Its swing ploughs on to the centre: every enemy on the way takes the full hit.",
   "ui.sk-bulldoze-codex": "A unit that strikes the centre hits only the centre. Each enemy on the way rolls its own miss and dodge, and takes the hit's effects.",
   "ui.sfx1207-master": "Master",
-  "ui.sfx1207-reduced": "Reduced sound"
+  "ui.sfx1207-reduced": "Reduced sound",
+  "ui.uxd-shop-short": "Pick a pack to open.",
+  "ui.uxd-more": "More info"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
