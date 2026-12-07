@@ -16381,6 +16381,16 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 .shop-guest-cta{flex-wrap:nowrap; margin:4px 0;} .shop-guest-cta > span{font-size:13px; line-height:1.25;} .shop-guest-cta .btn{flex:0 0 auto;}
 @media (max-width:640px){ #appWrap:not(.in-match) .cqh-chip{min-height:40px;} .raid-preview-card .rp-blurb{display:none;} .raid-preview-card{padding-bottom:8px;} } /* 2026-12-07 (UXD): the map name chip is a 40 px target; the veiled raid teasers drop their unreadable blurred blurb and shrink */
 /* UXD:END */
+/* UXE:BEGIN 2026-12-07 (package UXE): Home tiles compact on phones, one Arena status row, coach tip docked clear of the board (docs/design/uxe-2026-12-07.md) */
+@media (max-width:560px){
+  #view-home .home-grid{gap:8px; margin-top:2px;}
+  #view-home .home-grid > .home-tile:not(.home-play){display:grid !important; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:8px; row-gap:0; align-items:center; justify-items:start; text-align:left; min-height:56px !important; padding:6px 10px; font-size:16px;}
+  #view-home .home-grid > .home-tile:not(.home-play) .tab-emoji{grid-row:1 / span 2; font-size:20px !important;}
+  #view-home .home-grid > .home-tile:not(.home-play) > span:nth-child(2){grid-column:2; line-height:1.1;}
+  #view-home .home-grid > .home-tile:not(.home-play) .home-sub{grid-column:2; margin:0; max-width:100%; font-size:11px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #view-home .home-grid > .home-play{min-height:84px !important;} #view-home .home-grid > .home-play .tab-emoji{font-size:30px !important;}
+}
+/* UXE:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
