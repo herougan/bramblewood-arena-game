@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '631ab36306f5', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = '096ba9e72490', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -22503,6 +22503,7 @@ function renderConquestSubTab(body){
     if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
+  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait && !map.sub) setTimeout(()=> vfxcTitle(mapNumberOf(map.id) | 0, 0), 300); }catch(e){}
   try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(ak == null ? 0 : ak, map.id, ambienceFx(map.id, {rain: worldRaining() && mapIsOutdoors(map.id)})); }catch(e){}
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress);
   try{ if(window.BramblewoodWorld) BramblewoodWorld.arrive(map, conquestShaderHost(), document.getElementById('conquestCanvas')); }catch(e){}
@@ -39814,6 +39815,7 @@ function floatText(el, text, cls, opts){
   pictoRe.lastIndex = 0;
   const heavyHit = !!o.heavy || (/^-\d+$/.test(String(text)) && Math.abs(parseInt(text, 10)) >= 8 && !cls);
   f.className = 'dmg-float'+(cls?(' '+cls):'')+(heavyHit?' heavy':'');
+  { const wc = /\d/.test(raw) ? null : vfxcWordColour(raw); if(wc){ f.classList.add('df-word'); f.style.setProperty('--vp', wc); } }
   const icon = (raw.match(pictoRe) || []).join('').replace(/️/g, '');
   const num = raw.replace(pictoRe, '').trim() || raw;
   const calm = reducedMotion() || !fxAtLeast('low');
@@ -39832,11 +39834,13 @@ function floatText(el, text, cls, opts){
   const enemyRow = !!el.closest('#rowEnemy, [data-row="enemy"]'), mineRow = !!el.closest('#rowMine, [data-row="mine"]');
   const spread = mineRow ? 13.8 : 12;
   const onBar = !!(el.classList && el.classList.contains('hq-float-anchor'));
-  const dx = onBar ? 0 : Math.random()*spread*2 - spread;
-  const dy0 = Math.random()*10-5;
+  const lane = vfxcLane(el);
+  const dx = onBar ? 0 : Math.random()*spread*2 - spread + (lane ? (lane % 2 ? 1 : -1)*Math.ceil(lane/2)*10 : 0);
+  const dy0 = Math.random()*10-5 + lane*20;
   const top0 = o.top0 != null ? o.top0 : enemyRow ? 12 : 40;
   const travel = 0.9 + Math.random()*0.2;
   let big = calm ? 1.1 : classes.includes('crit') ? 1.75 : heavyHit ? 1.6 : 1.45;
+  { const amt = /^[-+]?\d+$/.test(String(text).trim()) ? Math.abs(parseInt(text, 10)) : 0; if(!calm && amt >= 14) big = Math.max(big, 1.9); else if(!calm && amt > 0 && amt <= 2 && !classes.includes('crit')) big = 1.3; }
   el.appendChild(f);
   if(o.fit) dnFitBatch(el, f, place); else place();
   function place(cw, fw){
@@ -43025,6 +43029,116 @@ function vfx7End(kind, battlefield, tiles){
   (tiles || []).forEach(t=>{ const b = t && t.getBoundingClientRect(); if(b && b.width) n += vfx7Burst('castleDust', b, {level:fxLevel(), speed:sp, salt:9}); });
   return n;
 }
+const vfxcLive = {a:[]}, vfxcAt = {a:[]};
+const vfxcK = n=> fxAtLeast('high') ? n : Math.max(1, Math.round(n*.6));
+function vfxcN(cls, x, y, pts, ms, delay, o){
+  vfxcLive.a = vfxcLive.a.filter(e=> e.isConnected); if(vfxcLive.a.length >= 28) return null;
+  const n = pts.length, kf = pts.map((p, i)=>({transform:`translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${p[4] || 0}deg) scale(${p[2] == null ? 1 : p[2]})`, opacity:p[3] == null ? 1 : p[3], offset:i/(n - 1)}));
+  const e = fx1206Node(cls, x, y, kf, ms, delay, o && o.text, 'ease-out'); if(o){ if(o.c) e.style.setProperty('--c', o.c); if(o.w) e.style.width = o.w + 'px'; if(o.h) e.style.height = o.h + 'px'; }
+  vfxcLive.a.push(e); return e;
+}
+const vfxcDef = id=> (typeof liveCards !== 'undefined' && liveCards[id]) || CARD_DEFS_BASELINE[id] || null;
+const vfxcMid = r=> [r.left + r.width/2, r.top + r.height/2];
+const vfxcRing = (x, y, c, big, ms, delay, flat)=>{ const e = vfxcN('fx1206-ring', x, y, [[0, 0, .4, 0], [0, 0, 1, 1], [0, 0, big, 0]], ms, delay, {c}); if(e && flat) e.style.scale = '1 .32'; return e; };
+const VFXC_LOOKS = {
+  stampede(r, r2, sp, K){ const [x, y] = vfxcMid(r), [tx, ty] = r2 ? vfxcMid(r2) : [x, y - 120];
+    for(let i = 0; i < K(4); i++){ const t = (i + 1)/5; vfxcN('vfx7-dust', x + (tx - x)*t, y + (ty - y)*t, [[0, 0, .6, 0], [0, -4, 1.6, .95], [0, -12, 2.4, 0]], 430/sp, i*80/sp); }
+    vfxcRing(tx, ty, '#ffcf6a', 3, 400/sp, 330/sp); },
+  ambush(r, r2, sp, K){ const [x, y] = vfxcMid(r), w = Math.max(30, r.width*.95);
+    [[-28, '#5b3a99'], [-34, '#efe3ff']].slice(0, K(2) > 1 ? 2 : 1).forEach(([a, c], i)=> vfxcN('vfxc-bar', x, y, [[-w*.45, -w*.2, .6, 0, a], [0, 0, 1, 1, a], [w*.45, w*.2, 1, 0, a]], 300/sp, i*50/sp, {c, w, h:i ? 3 : 7})); },
+  momentum(r, r2, sp, K){ const [x, y] = vfxcMid(r);
+    for(let i = 0; i < K(3); i++) vfxcN('vfxc-chev', x + (i - 1)*r.width*.22, y + r.height*.25, [[0, 0, .6, 0], [0, -r.height*.25, 1, 1], [0, -r.height*.55, 1, 0]], 620/sp, i*110/sp, {c:'#ffd24a'});
+    vfxcRing(x, y, '#ffb23a', 2.2, 380/sp, 0); },
+  recoil(r, r2, sp, K){ const [x, y] = vfxcMid(r);
+    for(let i = 0; i < K(5); i++){ const a = (i - 2)*.35; vfxcN('vfxc-chip', x, y + r.height*.2, [[0, 0, .6, 0], [Math.sin(a)*r.width*.4, r.height*.25, 1, 1], [Math.sin(a)*r.width*.7, r.height*.5, .7, 0]], 460/sp, i*25/sp, {c:'#c9b79a'}); }
+    vfxcRing(x, y + r.height*.3, '#bfae92', 2.4, 360/sp, 0); },
+  bulwark(r, r2, sp, K){ const [x] = vfxcMid(r), by = r.bottom - r.height*.08;
+    for(let i = 0; i < K(4); i++) vfxcN('vfxc-chip', x + (i - 1.5)*r.width*.22, by, [[0, 8, .5, 0], [0, -r.height*.14, 1.7, 1], [0, -r.height*.1, 1.5, 0]], 640/sp, i*60/sp, {c:'#9aa7b8'});
+    vfxcRing(x, by, '#aab6c6', 2.8, 380/sp, 0, true); },
+  siege(r, r2, sp, K){ const [x, y] = vfxcMid(r), w = r.width*.8;
+    vfxcN('vfxc-bar', x, y, [[0, -8, .5, 0, 70], [0, 0, 1, 1, 70], [0, 4, 1, 0, 70]], 420/sp, 0, {c:'#3a2c20', w, h:3});
+    for(let i = 0; i < K(5); i++){ const dx = (i - 2)*r.width*.18; vfxcN('vfxc-chip', x, y, [[0, 0, .6, 0], [dx*.6, -r.height*.35 - i*3, 1, 1], [dx, r.height*.2, .8, 0]], 560/sp, i*30/sp, {c:'#8d7d6a'}); } },
+  landslide(r, r2, sp, K){ const [x] = vfxcMid(r);
+    for(let i = 0; i < K(3); i++) vfxcN('vfxc-chip', x + (i - 1)*r.width*.25, r.top, [[0, -r.height*.8, 1.3, 0], [0, -r.height*.2, 1.5, 1], [0, r.height*.6, 1.2, 0]], 420/sp, i*70/sp, {c:'#8a7a66'});
+    vfxcRing(x, r.bottom - r.height*.06, '#cbb89a', 2.8, 400/sp, 280/sp, true); },
+  sunshy(r, r2, sp, K){ const [x] = vfxcMid(r);
+    vfxcN('vfx7-rays', x, r.top + r.height*.1, [[0, 0, .5, 0, 0], [0, 0, 1.2, 1, 12], [0, 0, 1.8, 0, 28]], 520/sp, 0, {c:'#ffe27a'});
+    vfxcN('vfxc-shade', x, r.top + r.height*.2, [[0, -4, 1, 0], [0, 6, 1, 1], [0, 16, 1, 0]], 560/sp, 80/sp, {w:r.width*.9, h:r.height*.4}); },
+  purblind(r, r2, sp, K){ const [x] = vfxcMid(r), y = r.top + r.height*.12;
+    for(let i = 0; i < K(3); i++){ const a = i*2.1; vfxcN('vfxc-q', x, y, [[Math.cos(a)*14, Math.sin(a)*5, .5, 0], [Math.cos(a + 1.6)*16, Math.sin(a + 1.6)*6 - 6, 1, 1], [Math.cos(a + 3.2)*14, Math.sin(a + 3.2)*5 - 12, .8, 0]], 760/sp, i*110/sp, {c:'#ffd9a0', text:'?'}); } },
+  molting(r, r2, sp, K){ const [x, y] = vfxcMid(r);
+    for(let i = 0; i < K(6); i++){ const dx = (i - 2.5)*r.width*.16; vfxcN('vfxc-flake', x + dx*.3, y - r.height*.2, [[0, 0, .6, 0, 0], [dx*.5, r.height*.2, 1, 1, 80], [dx, r.height*.55, .8, 0, 200]], 780/sp, i*60/sp, {c:'#e8d9b4'}); }
+    vfxcRing(x, y, '#f0e4c4', 2.4, 400/sp, 0); },
+  fencing(r, r2, sp, K){ const [x, y] = vfxcMid(r), w = Math.max(28, r.width*.8);
+    for(let i = 0; i < K(2); i++){ const a = i ? 38 : -38; vfxcN('vfxc-bar', x, y, [[-Math.cos(a*.0175)*w*.4, -Math.sin(a*.0175)*w*.4, .5, 0, a], [0, 0, 1, 1, a], [Math.cos(a*.0175)*w*.4, Math.sin(a*.0175)*w*.4, 1, 0, a]], 240/sp, i*70/sp, {c:'#dff3ff', w, h:3.5}); } },
+  pack(r, r2, sp, K){ const [x, y] = vfxcMid(r), [tx, ty] = r2 ? vfxcMid(r2) : [x + r.width*.8, y]; const d = Math.hypot(tx - x, ty - y), a = Math.atan2(ty - y, tx - x)*57.3, mx = (x + tx)/2, my = (y + ty)/2;
+    vfxcN('vfxc-link', mx, my, [[0, 0, .7, 0, a], [0, 0, 1, 1, a], [0, 0, 1, 0, a]], 640/sp, 0, {c:'#e9b86a', w:Math.max(24, d*.9), h:4}); vfxcRing(x, y, '#e9b86a', 2.2, 380/sp, 0); },
+  packLeader(r, r2, sp, K){ const [x, y] = vfxcMid(r); vfxcRing(x, y, '#ffd24a', 3, 460/sp, 0); vfxcRing(x, y, '#ffe9a0', 2, 360/sp, 90/sp);
+    VFXC_LOOKS.pack(r, r2, sp, K); }
+};
+const VFXC_IDS = Object.keys(VFXC_LOOKS);
+function vfxcLook(id, el, el2){
+  const L = VFXC_LOOKS[id]; if(!L || !el || !vfx7Draws()) return 0;
+  const now = performance.now(), q = vfxcAt.a; while(q.length && now - q[0] > 400) q.shift(); if(q.length >= 6) return 0; q.push(now);
+  vfx7Later(el, r=>{ const t = el2 && ((el2.querySelector && el2.querySelector('.card-tile')) || el2), r2 = t && t.getBoundingClientRect(); L(r, r2 && r2.width ? r2 : null, vfx7Speed(), vfxcK); });
+  return 1;
+}
+function vfxcPackmates(uid, side){
+  const m = matchState, pl = m && m.players && m.players[side === 'A' ? 1 : 2]; if(!pl || !pl.row) return [];
+  return [].concat(pl.row.left || [], pl.row.center || [], pl.row.right || []).filter(c=>{ const e = c && c.uid !== uid && c.hp > 0 && (vfxcDef(c.defId) || {}).effects; return e && (e.pack || e.packLeader); }).map(c=> boardCardEl(c.uid)).filter(Boolean);
+}
+function vfxcSkillVfx(ev){
+  if(!ev || !vfx7Draws()) return; const fx = id=> (vfxcDef(id) || {}).effects || {}, T = ev.type;
+  if(T === 'overwhelmHQ') vfxcLook('stampede', boardCardEl(ev.attUid), hqTileEl(ev.targetSide));
+  else if(T === 'statusFx'){ if(ev.kind === 'momentum' || ev.kind === 'recoil' || ev.kind === 'bulwark') vfxcLook(ev.kind, boardCardEl(ev.attUid)); else if(ev.kind === 'shed' && ev.molt) vfxcLook('molting', boardCardEl(ev.attUid)); }
+  else if(T === 'fieldTick' && ev.field === 'landslide') (ev.uids || []).slice(0, 3).forEach(u=> vfxcLook('landslide', boardCardEl(u)));
+  else if(T === 'blindMiss'){ const e = fx(ev.attDefId); if(e.sunshy) vfxcLook('sunshy', boardCardEl(ev.attUid)); else if(e.purblind) vfxcLook('purblind', boardCardEl(ev.attUid)); }
+  else if(T === 'play'){ const e = fx(ev.defId); if(e.pack || e.packLeader){ const mates = vfxcPackmates(ev.uid, ev.side), me = boardCardEl(ev.uid); if(me){ fx1206Later(()=>{ const m2 = mates.slice(0, e.packLeader ? 3 : 1); if(!m2.length) vfxcLook(e.packLeader ? 'packLeader' : 'pack', boardCardEl(ev.uid)); m2.forEach(o=> vfxcLook(e.packLeader ? 'packLeader' : 'pack', boardCardEl(ev.uid), o)); }, 450/vfx7Speed()); } } }
+}
+function vfxcImpact(ev){
+  if(!ev || !vfx7Draws()) return; const fx = id=> (vfxcDef(id) || {}).effects || {};
+  if(ev.type === 'hitHQ'){ const t = hqTileEl(ev.targetSide); if(ev.siege) vfxcLook('siege', t); if(ev.bulwark > 0) vfxcLook('bulwark', t); return; }
+  if(ev.type !== 'hit') return; const t = boardCardEl(ev.targetUid);
+  if(ev.ambush) vfxcLook('ambush', t); else if(fx(ev.attDefId).fencing) vfxcLook('fencing', t);
+}
+const VFXC_WORDS = [[/poison|envenom/i, '#7bd35a'], [/bleed/i, '#e0554f'], [/stun/i, '#e3a42a'], [/shield|bulwark|armou?r/i, '#6fb4ff'], [/burn|scorch|ablaze/i, '#ff8a3d'], [/freez|frozen|frost|chill/i, '#8fdcff'],
+  [/evaded|dodge|\bmiss/i, '#d8dde6'], [/block/i, '#9aa7b8'], [/weaken|feeble|exposed|wither|curse/i, '#b98cff'], [/confus|tipsy|blind|dizz/i, '#e6a0e0']];
+function vfxcWordColour(raw){ const t = String(raw || ''); if(t.length > 24 || !/[A-Za-z]{3}/.test(t)) return null; for(const [re, c] of VFXC_WORDS) if(re.test(t)) return c; return null; }
+const vfxcLanes = new WeakMap();
+function vfxcLane(el){ const now = performance.now(); let a = (vfxcLanes.get(el) || []).filter(t=> now - t < 450); const n = a.length % 4; a.push(now); vfxcLanes.set(el, a); return n; }
+function vfxcTag(el, text, c, ms){
+  if(!el || !fxAtLeast('low') || document.hidden || !document.body.animate) return null; const t = (el.querySelector && el.querySelector('.card-tile')) || el, r = t.getBoundingClientRect(); if(!r.width) return null;
+  const sp = vfx7Speed(), up = reducedMotion() ? 0 : Math.max(18, r.height*.3), lane = vfxcLane(el);
+  return vfxcN('vfxc-tag', r.left + r.width/2 + (lane % 2 ? 1 : -1)*lane*8, r.top + r.height*.18 + lane*18, [[0, 0, .6, 0], [0, -up*.35, 1.08, 1], [0, -up*.6, 1, 1], [0, -up, 1, 0]], (ms || 1100)/sp, 0, {c, text});
+}
+function vfxcChain(ev){
+  if(!ev || ev.type !== 'chainLightning' || !Array.isArray(ev.uids) || !ev.uids.length) return 0;
+  return vfxcTag(boardCardEl(ev.targetUid), 'Chain ×' + (ev.uids.length + 1), '#d9a400', 1100) ? 1 : 0;
+}
+function vfxcMapNo(){ try{ const m = matchState, mid = m && m.conquestNode && m.conquestNode.mapId; return mid ? (mapNumberOf(mid) | 0) : 0; }catch(e){ return 0; } }
+function vfxcCaveEcho(el, crit){
+  if(!crit || !el || !vfx7Draws()) return 0; const m = matchState, ids = (m && (m._vfx7 || (m._vfx7 = vfx7LooksFor(m)))) || [];
+  if(!(vfxcMapNo() === 33 || ids.includes('echoes') || ids.includes('caveIn'))) return 0;
+  vfx7Later(el, r=>{ const [x, y] = vfxcMid(r); vfxcN('fx1206-ring', x, y, [[0, 0, .6, 0], [0, 0, 1.4, .8], [0, 0, 5, 0]], 760/vfx7Speed(), 140/vfx7Speed(), {c:'#c9d4ff'}); }); return 1;
+}
+const VFXC_WASH = {dawn:['#f4a37a', '#7fb4e6'], day:['#f1d37a', '#6fb1e8'], dusk:['#e98a4f', '#7b5fc4'], night:['#3c4b9c', '#2f8f9a']};
+function vfxcRoundTag(ev){
+  const m = matchState; if(!ev || ev.type !== 'roundStart' || !m || m.testKit || m.over || !vfx7Draws()) return null;
+  const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(!r || !r.width) return null;
+  const w = VFXC_WASH[currentTimeOfDay()] || VFXC_WASH.day, sp = vfx7Speed();
+  const e = vfxcN('vfxc-tag', r.left + r.width/2, r.top + 20, [[0, -8, .7, 0], [0, 0, 1.05, 1], [0, 0, 1, 1], [0, 4, 1, 0]], 1300/sp, 120/sp, {c:w[0], text:'Round ' + (ev.round | 0)});
+  if(e){ e.style.background = `linear-gradient(90deg, ${w[0]}, ${w[1]})`; e.dataset.tod = currentTimeOfDay(); } return e;
+}
+function vfxcTitle(mapNo, tries){
+  if(!fxAtLeast('med') || reducedMotion() || document.hidden || !document.body.animate || (mapNo !== 22 && mapNo !== 4)) return 0;
+  const n = document.querySelector('.fxg-title-stage .fxg-tc-name'); if(!n){ if((tries | 0) < 16) setTimeout(()=> vfxcTitle(mapNo, (tries | 0) + 1), 200); return 0; }
+  if(n.dataset.vfxc) return 0; n.dataset.vfxc = '1';
+  if(mapNo === 22){ n.animate([{textShadow:'0 0 0 rgba(235,250,255,0)'}, {textShadow:'0 -1px 0 #f4fcff, 0 1px 0 #cfeeff, 0 0 4px rgba(207,238,255,.9)', offset:.6}, {textShadow:'0 -1px 0 #f4fcff, 0 1px 0 #cfeeff, 0 0 6px rgba(207,238,255,.9)'}], {duration:1700, delay:900, fill:'both'}); return 1; }
+  const txt = n.textContent; if(!txt || txt.length > 40 || n.children.length) return 0; n.textContent = '';
+  [...txt].forEach((ch, i)=>{ const s = document.createElement('span'); s.textContent = ch; s.style.display = 'inline-block'; if(ch === ' ') s.style.whiteSpace = 'pre'; n.appendChild(s);
+    try{ s.animate([{translate:'0 0'}, {translate:'0 -6px', offset:.35}, {translate:'0 1px', offset:.7}, {translate:'0 0'}], {duration:900, delay:1000 + i*70, easing:'ease-in-out'}); }catch(e){} });
+  return 2;
+}
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return;
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; }
@@ -43066,6 +43180,8 @@ function renderVfxForEvent(ev){
   try{ fxBatchVfx(ev); }catch(e){}
   try{ fx10Vfx(ev); }catch(e){}
   try{ vfx1207Round(ev); }catch(e){}
+  try{ vfxcSkillVfx(ev); }catch(e){}
+  try{ vfxcChain(ev); vfxcRoundTag(ev); }catch(e){}
   if(ev && ev.type==='statusFx' && ['esprit','berserk','grit','momentum','chilli','bloodlust'].includes(ev.kind)){
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.attUid];
     if(rc){ rc.atk = (rc.atk||0) + (ev.amount||0); if(ev.kind==='esprit' && ev.hp){ rc.hp += ev.hp; rc.maxHp += ev.hp; } if(ev.hiveMind){ rc.hp += 1; rc.maxHp += 1; } }
@@ -43179,6 +43295,7 @@ function renderVfxForEvent(ev){
         hqHitBigVfx(targetEl, ev.dmg);
         dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false});
         try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){}
+        try{ vfxcImpact(ev); }catch(e){}
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);
         if(typeof maybeSpeakHQ==='function' && (ev.dmg||0) >= 8) maybeSpeakHQ(ev.targetSide, 'castleOnHit');
@@ -43190,6 +43307,8 @@ function renderVfxForEvent(ev){
           else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId);
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){}
           if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){}
+          if(vn <= 0) try{ vfxcImpact(ev); }catch(e){}
+          if(vn <= 0 && ev.crit && !ev.ambush) try{ vfxcCaveEcho(boardCardEl(ev.targetUid), true); }catch(e){}
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }
         armorBadgeGlow(targetEl, ev);
         const rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];

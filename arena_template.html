@@ -11389,6 +11389,17 @@
 .vfx7-dust{width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #e6d6b4 0 35%, rgba(230,214,180,0) 72%);}
 .vfx7-mote{width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #fff 0 25%, rgba(235,240,255,.9) 45%, rgba(200,210,255,0) 75%);}
 .vfx7-feather{width:7px; height:16px; border-radius:50% 50% 50% 50% / 80% 80% 20% 20%; background:linear-gradient(90deg, #f4efe4, #d7cdb8); box-shadow:0 0 0 1px rgba(90,80,60,.35);}
+/* 2026-12-07 (package VFXC): the skill looks (stampede, ambush, momentum ...) and the text pops, drawn like VFX1207's nodes: fixed `.fx1206` spans moved by WAAPI transform / opacity only (no filter, blend, loop) */
+.vfxc-chip{width:10px; height:10px; border-radius:25% 45% 30% 40%; background:var(--c); box-shadow:0 0 0 1px rgba(40,30,20,.35);}
+.vfxc-bar{width:40px; height:3px; border-radius:2px; background:linear-gradient(90deg, transparent, var(--c) 25%, #fff 50%, var(--c) 75%, transparent);}
+.vfxc-chev{width:18px; height:13px; background:var(--c); clip-path:polygon(50% 0, 100% 100%, 50% 70%, 0 100%); box-shadow:none;}
+.vfxc-flake{width:13px; height:7px; border-radius:50%; background:var(--c); box-shadow:0 0 0 1px rgba(90,70,40,.3);}
+.vfxc-shade{width:60px; height:20px; border-radius:6px; background:linear-gradient(rgba(20,16,30,.55), rgba(20,16,30,0));}
+.vfxc-q{font:900 18px/1 system-ui, sans-serif; color:var(--c); text-shadow:0 1px 0 #3a2a10, 0 0 4px rgba(0,0,0,.5);}
+.vfxc-link{width:40px; height:4px; border-radius:2px; background:repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px);}
+.vfxc-tag{font:800 12px/1 system-ui, sans-serif; padding:3px 7px; border-radius:9px; color:#fff; background:var(--c); border:1px solid rgba(255,255,255,.55); text-shadow:0 1px 1px rgba(0,0,0,.5); white-space:nowrap;}
+/* a status word floating over a card (Poisoned, Stunned, Evaded ...) sits on a dark pill with an edge in the status colour, so it reads over any art; a damage number is unchanged */
+.dmg-float.df-word{background:rgba(22,16,28,.74); border:2px solid var(--vp, #bbb); border-radius:14px; padding:0 9px; -webkit-text-stroke:0;}
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}
