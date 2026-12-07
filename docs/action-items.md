@@ -200,7 +200,7 @@ Verbatim (21:28): "continue"
 - [x] UXH (shipped eb33fb9b1): the Marshal / Traveller bubbles dock clear of the node panel's Fight button; coach tips over the hand / Pass dock above the hand; "Drop chance per win" and a field-effect tip; the squad row on the first phone screen; UX1207's 700 ms poll replaced by events
 - [x] ENGPREV2 (shipped eb33fb9b1): the landing preview shows Cleave / Octolash / Bulldoze extra targets (one swingExtras function for the fight and the preview; 158 seeded road fights identical; card-matrix 0 diffs)
 - [x] TESTFIX39 (merged): the 67 tests that failed before the 12-07 push, triaged (docs/test-triage-2026-12-08b.md): 32 stale pins re-pointed (22 now pass), 2 load flakes, 31 + 10 left as DATA (skill prices behind measures, BIOME2-B decks and rewards, cut cards re-listed, FOLD9 level tables, budgets, reference decks, road Shield / Health overrides, stale generated files, the 640 px media queries) and 3 owner calls (SKCOUNT1-1, DAUNT2-1 filed; CARRY1's picks are superseded by the owner's design pass sheet)
-- [ ] UXI: the 12-07 UX packages' 640 px media queries back to the 560 / 900 breakpoints
+- [x] UXI (shipped 35716be8f): the 12-07 UX packages' 640 px media queries back to the 560 phone breakpoint (only the Forge's 40 px targets change at 561-640 px)
 - [ ] DATA track (from TESTFIX39): BIOME2-B deck caps and off-list cards, mbb rewards still in packs, Caiman Hatchling / Archerfish re-listed after the owner's cut, FOLD9 level tables (Adder Ambusher, Limpet, Red-backed Salamander), reference decks to rebake. Waits for the owner's design pass where it touches cards
 
 ## 12-07 14:13 Owner: one more effect / shader, more background art, end at 16:00
