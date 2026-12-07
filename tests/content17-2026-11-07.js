@@ -102,7 +102,7 @@ C17.NEW.forEach(s=>{ const c = by[s.id]; ok(!!c, `${s.id}: in cards.json`); if(!
   ok(/CONTENT17/.test(c.creatorNote || ''), `${s.id}: creatorNote names CONTENT17`);
   ok(Object.values(c17).some(e=> e.groups && e.groups.some(g=> g.picks.some(p=> p.id === s.id))), `${s.id}: a pick on at least one map`);
   packs.forEach(p=>{ ok(!!p.cards[c.name], `${s.id}: name in lang/cards/${p.code}`); ok(!!p.ui[c.flavor], `${s.id}: flavour in lang/ui/${p.code}`); });
-  const sec = prompts.split(/\n### /).find(x=> x.split('\n')[0].trim() === c.name); ok(!!sec, `${s.id}: an art prompt in docs/art-style-prompts.md`);
+  const sec = prompts.split(/\n### /).find(x=> [c.name, require('./lib/redesign.js').oldName(c)].includes(x.split('\n')[0].trim())); ok(!!sec, `${s.id}: an art prompt in docs/art-style-prompts.md`); // 2026-12-08 (TESTFIX39): the prompt keeps its pre-NAME1 heading (Pinecone Crossbill, now Red Crossbill)
   if(sec){ const body = sec.split('\n').slice(1).join('\n').toLowerCase(); ok(/background/.test(body), `${s.id}: the prompt has a background`);
     BANNED.forEach(w=> ok(!body.includes(w), `${s.id}: the prompt avoids "${w}"`)); }
 });

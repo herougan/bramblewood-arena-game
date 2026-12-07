@@ -30,6 +30,9 @@ const placeOf = Object.fromEntries(C2.NEW.filter(s=> s.place).map(s=> [s.id, s.p
 // 2026-12-03 (TESTFIX24): MAPORDER1-D (CARDMAP1 lists, PACKS2) and BIOAUDIT1 placed cards CONTENT2 left awaiting or moved them (Hollow-belly Rat
 // 18-A-1's reward, Conger Eel on m2, Rodent King 1-A-2's reward): a card with a source and such a dated note is placed on purpose
 const { bandTierOf } = require('./lib/redesign.js'); // 2026-12-04 (TESTFIX26)
+// 2026-12-08 (TESTFIX39): the game's pack of a map (PACKS3b's PACK_SCHEDULE: [pack, first map, last map]) and the pack-extras ids
+const PSCH = JSON.parse(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8').match(/\nconst PACK_SCHEDULE = (\[[^\n]*?\])\.map/)[1]), packOfMap = m=> { const n = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf(m), r = PSCH.find(([p, a, b])=> n >= a && n <= b); return r ? r[0] : null; };
+const PX = new Set(Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'pack-extras.json'), 'utf8'))).filter(([k])=> /^\d+$/.test(k)).flatMap(([, ids])=> ids));
 const laterPlaced = id=> { const c = by[id]; return !!(c && c.source && !c.awaitingSource && /2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(c.creatorNote || '')); };
 const probs = (chk.stdout || '').trim().split('\n').filter(l=> l && !/^(ok:|\d+ problem)/.test(l)).filter(l=>{ const m = /^not in pool (\S+)$/.exec(l); return !(m && placeOf[m[1]] && !(T2[placeOf[m[1]]] || []).includes(m[1])); }).filter(l=>{ const m = /^should await a source (\S+)$/.exec(l); return !(m && laterPlaced(m[1])); });
 // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): "over budget <id>" is reported, not failed, for a card that is unplaced
@@ -52,7 +55,10 @@ for(const s of C2.NEW){ const c = by[s.id];
     const c10 = s.id === 'driftwood-crab' && c.source && c.source.kind === 'map' && c.source.id === map && c.source.node === '2-5';
     const dfx = c.source && c.source.kind === 'map' && c.source.id === map && new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ').test(c.creatorNote || ''); // 2026-11-19 (TESTFIX6): DATAFIX made it a reward of the same map
     // 2026-12-04 (TESTFIX26): FIXC1 (12-03) re-derived the stored tier from the map's band after MAPORDER1-B renumbered the maps (tests/rw5 checks it)
-    ok(c10 || dfx || laterPlaced(s.id) || (c.source && c.source.kind === 'pack' && c.source.map === map && (c.source.tier === tier || c.source.tier === bandTierOf(map)) && !c.awaitingSource), `${s.id}: a Pack ${tier} card of ${map}${c10 ? ' (CONTENT10: now 2-5\'s reward)' : ''}`);
+    // 2026-12-08 (TESTFIX39): MAPORDER1-D's CARDMAP1 lists (12-01) moved the Pumice Beetle to m9 / m11 (Maps 30-31, Pack 4 on PACKS3b's PACK_SCHEDULE), and the Gravel Mole and
+    // Badger Stonemason are pack extras (canonical/pack-extras.json, FIXC3 12-04: on no list, the extras' tier): a pack card at its own list's pack, or a pack extra, is in play
+    const nowPack = c.source && c.source.kind === 'pack' && !c.awaitingSource && !c.unattainable && ((c.source.map && require('./lib/redesign.js').poolList(c.source.map).includes(s.id) && c.source.tier === packOfMap(c.source.map)) || PX.has(s.id));
+    ok(c10 || dfx || laterPlaced(s.id) || nowPack || (c.source && c.source.kind === 'pack' && c.source.map === map && (c.source.tier === tier || c.source.tier === bandTierOf(map)) && !c.awaitingSource), `${s.id}: a Pack ${tier} card of ${map}${c10 ? ' (CONTENT10: now 2-5\'s reward)' : ''}`);
     ok(laterPlaced(s.id) || pools[map].cards.includes(s.id) === (T2[map] || []).includes(s.id), `${s.id}: its place on ${map}'s list follows THEME2`); } // 2026-10-28 APPLY1: lists follow THEME2
   else ok(laterPlaced(s.id) || (c.awaitingSource && !c.source && /proposed:/.test(c.creatorNote)), `${s.id}: awaiting a source, with a proposed one (or placed by MAPORDER1-D / BIOAUDIT1)`); }
 const gnawed = ['bog-shrew', 'mire-rat', 'hollow-belly-rat', 'gnawed-matriarch'], tide = ['kelpborn-otter', 'conger-eel', 'selkie-wavebinder'];
@@ -126,11 +132,13 @@ const before = Object.fromEntries(R('docs/balance/skirmish-pass-content2-before.
 after.forEach(r=>{ const b = before[r.code]; ok(r.green === 'green' || Math.abs(r.win - r.target) <= Math.abs(b.win - b.target), `${r.code}: in its band or no worse (${b.win} -> ${r.win}, target ${r.target})`); });
 
 // ---- 4. the rename and the flavour
-ok(by['cataphract-destrier'].name === 'Gilded Roadwarden', 'Cataphract Destrier is the Gilded Roadwarden (id kept)');
+// 2026-12-08 (TESTFIX39): NAME1 (owner 12-06 03:04: a first sighting has its basic name) renamed the Gilded Roadwarden the Barded Horse (its creatorNote says so); the old name stays gone
+const RW = by['cataphract-destrier'].name, RW_OK = RW === 'Gilded Roadwarden' || require('./lib/redesign.js').oldName(by['cataphract-destrier']) === 'Gilded Roadwarden';
+ok(RW_OK, `Cataphract Destrier is the Gilded Roadwarden, or NAME1's ${RW} (id kept)`);
 ok(!/two of it/.test(by['mirrorhide-mutant'].flavor) && by['mirrorhide-mutant'].effects.mimic, 'Mirrorhide Mutant\'s flavour fits Mimic');
 for(const code of CODES){
   const cpk = J(`lang/cards/${code}.json`), ui = J(`lang/ui/${code}.json`), main = J(`lang/${code}.json`);
-  ok(cpk['Gilded Roadwarden'] && !cpk['Cataphract Destrier'] && !main['Cataphract Destrier'], `${code}: the new name, the old one gone`);
+  ok(cpk[RW] && !cpk['Cataphract Destrier'] && !main['Cataphract Destrier'], `${code}: the new name (${RW}), the old one gone`);
   ok(ui[by['mirrorhide-mutant'].flavor] && !Object.keys(ui).some(k=> /Now there are two of it/.test(k)), `${code}: Mirrorhide's new line, the old one gone`);
   const miss = C2.NEW.filter(s=> !cpk[by[s.id].name] || !ui[by[s.id].flavor]).map(s=> s.id);
   ok(!miss.length, `${code}: every new card's name and flavour (${miss.join(', ')})`); }

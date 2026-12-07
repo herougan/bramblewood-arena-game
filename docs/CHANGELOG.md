@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 TESTFIX39 - the 67 tests that already failed before the 12-07 push, triaged
+- `docs/test-triage-2026-12-08b.md`: one line per test. 32 tests had stale pins and are re-pointed with dated comments (22 pass now; 10 still fail on data). The pins came from MAPORDER3's renumbering, BIOME2-B / C's side maps and moves, NAME1's names, AUDIT2's gated functions (a promise), PERF1205d's runner preload, FOLD9b / SKDIST3 / ROAD55 lines and NAV4's Tier 2 row. 31 are data / balance / generated-file failures, left for those tracks with the numbers. 2 need owner calls (CARRY1's picks, the skill count), plus one inside daunt2 (Daunt on Map 13). 2 are load flakes (ed, ui2: 3 of 3 alone).
+- `tests/lib/redesign.js`: `poolList` (side maps' lists under their parent), `oldName` (NAME1), `biomeMoved` (BIOME2-B / C), `restatedTo` (dated stat lines after 12-03, read by `shapedTo`). No game code, canonical data, balance numbers or goldens changed; no rule loosened.
+
 ## 2026-12-08 Package UXH - bubbles off the node panel, the Wait tip off your hand, a clearer node panel
 - UXG 4: with a node panel open (Map 0 node 0-1) the Marshal and Traveller bubbles dock under the top bar, so they no longer cover the node row or the Fight button (a first Fight tap was lost to the "I'm ready." button). UXG 5: on a phone a coach tip that would sit over your hand or Pass (the Wait tip) docks in the strip above the hand, as UXE does over the board. UXG 6: "Possible drops" now reads "Drop chance per win:", a not-yet-seen field effect (Mist ?) explains itself on a tap, and a slimmer reward strip brings the squad row onto the first 390x844 screen. Texts `ui.uxh-*` in 12 packs (Tagalog, Tamil, Japanese, Korean still need a native read).
 - POLL: the sub-nav fade ran on an always-on 700 ms setInterval (UX1207); scroll, click and resize drive it now. poll1 gains two checks (no setInterval in that block, at most 20 bare sites). Test `tests/uxh-2026-12-08.js`.

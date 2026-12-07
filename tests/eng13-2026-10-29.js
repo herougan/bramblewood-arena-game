@@ -52,7 +52,7 @@ const round = (e, P, first)=>{ const ev = []; e.resolveCombat(P, so, {}, ev, fir
   // 2026-11-19 (TESTFIX7): FOLD8 folded the owner's 11-18 edit giving Slow-worm Slow (its budget is FOLD8-1, not this check)
   // 2026-11-27 (package TESTFIX12): + NEWCARDS1's Pressure Blobfish (Sturdy + Slow, its stats fitted with Slow; awaiting source, on no list:
   // its home and strength are owner calls NEWCARDS1-1 / -2). Not INSPIRE2.
-  ok(cards.filter(c=> c.effects && c.effects.slow).map(c=> c.id).sort().join(',') === 'ancient-sloth-titan,blobfish,garden-snail,old-growth-tortoise,slow-worm', 'Slow is on the three cards the owner named (ENG13-2), Slow-worm (his 11-18 edit) and Blobfish (NEWCARDS1)');
+  ok(cards.filter(c=> c.effects && c.effects.slow).map(c=> c.id).sort().join(',') === 'ancient-sloth-titan,banana-slug,blobfish,garden-snail,grass-snake,old-growth-tortoise,slow-worm' /* 2026-12-08 (TESTFIX39): + Grass Snake (the owner's live row, folded 11-24: Thanatosis, Slow, Tide) and BIOME2-C's new Banana Slug (12-06) */, 'Slow is on the three cards the owner named (ENG13-2), Slow-worm (his 11-18 edit), Grass Snake (his 11-24 edit), Blobfish (NEWCARDS1) and Banana Slug (BIOME2-C)');
   const TXT = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
   ok(TXT['ui.eng13-slow-name'] === 'Slow' && /same Speed/.test(TXT['ui.eng13-slow']), 'Slow has its TX name and line');
   ok(app.includes("PASSIVE_DEFS.push({key:'slow', category:'passive', label:TX('ui.eng13-slow-name')") && app.includes("Object.assign(SKILL_ICON, {slow:'🐌'})") && app.includes("Object.assign(SKILL_TEXT, {slow: ()=> TX('ui.eng13-slow')})"), 'arena_app.js: the passive row, the 🐌 icon and the skill line');

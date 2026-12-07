@@ -189,7 +189,7 @@ async function browser(){
       __E5.rec.games = []; __E5.rec.on = true; __E5.rec.label = 'ui'; __E5.rec.between = true;
       try{ setDialogueFlag('boss:${f.map}:${f.key}', true); }catch(e){}
       forcedNextSeed = ${seed};
-      const started = startConquestMatch('${f.map}', '${f.key}', {skipEnergyCost: true, noAmbush: true, refSet: 'ladder-1'}); // a fresh save owns no deck: the map's first reference-ladder deck
+      const started = await startConquestMatch('${f.map}', '${f.key}', {skipEnergyCost: true, noAmbush: true, refSet: 'ladder-1'}); // a fresh save owns no deck: the map's first reference-ladder deck; 2026-12-08 (TESTFIX39): a refSet start waits on the reference-deck file (AUDIT2's bwGate) and returns a promise of the same result
       const m = matchState; __E5.rec.on = false;
       if(!started || !m || m.mode !== 'conquest') return {err: 'did not start (' + started + ', ' + (m && m.mode) + ')'};
       m.speedMult = ${speed}; m.autoplay = true; const t0 = Date.now();

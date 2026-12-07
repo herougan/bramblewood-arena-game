@@ -126,7 +126,8 @@ subs.forEach(m=>{ const rw = live.filter(c=> c.source && c.source.kind === 'map'
   if(rw.length){ const last = m.nodes.filter(x=> x.kind !== 'tutorial').slice(-1)[0], nd = m.nodes.find(x=> x.key === rw[0].source.node);
     ok(nd && (nd === last || /boss|worldboss|dungeon/.test(nd.kind || '')), `6. ${m.name}: its unique card is its boss's or last fight's (${nd && nd.key} ${nd && nd.kind})`); } });
 const gate = m=> m.entry && m.entry.afterMapCleared ? mapNo(m.entry.afterMapCleared) : null;
-ok(gate(MAPS.find(m=> m.id === 'mg')) === 9, '6. Smugglers\' Grotto opens after Map 9 (owner; 2026-12-02 (MAPORDER1): the same map, its id mu, was Map 7 before the renumbering)');
+// 2026-12-08 (TESTFIX39): the owner's gate is The Morel Hollow (mu); MAPORDER3 (12-05) renumbered it Map 8 (was 9)
+ok(MAPS.find(m=> m.id === 'mg').entry.afterMapCleared === 'mu' && gate(MAPS.find(m=> m.id === 'mg')) === 8, '6. Smugglers\' Grotto opens after The Morel Hollow, Map 8 (owner; 2026-12-02 (MAPORDER1): the same map, its id mu, was Map 7 before the renumbering, Map 9 before MAPORDER3)');
 // the Pale Desert keeps the gate it was built with on 10-19 (the whole Glass Dunes cleared; tests/pale-desert-2026-10-19.js): an owner call
 const GATE_KEPT = {mpd: 'the whole Glass Dunes (Map 18) cleared, as built on 2026-10-19'};
 subs.filter(m=> m.id !== 'mtut' && !GATE_KEPT[m.id] && mapNo(m.parent) <= 19).forEach(m=>{ const g = gate(m);

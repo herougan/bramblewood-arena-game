@@ -85,7 +85,7 @@ MAPS.forEach(m=> (m.nodes || []).forEach(nd=>{ const ids = new Set(Object.keys(n
   ((nd.dungeon && nd.dungeon.waveDecks) || []).forEach(w=> w && Object.keys(w).forEach(id=> ids.add(id)));
   ids.forEach(id=>{ if(!defs[id]) bad.push(`${nd.key}: no card ${id}`); else if(defs[id].pool) bad.push(`${nd.key}: pool card ${id}`); }); }));
 const BUILT = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.CONQUEST_MAPS; // 2026-12-03 (TESTFIX24): an endless dungeon's floors (PACKS2 rewards on 22-LB-*) exist once the game builds them
-cards.filter(c=> c.source && c.source.kind === 'map' && c.source.node).forEach(c=>{ const m = MAPS.find(x=> x.id === c.source.id), mb = BUILT.find(x=> x.id === c.source.id && x.endless); if(!m || !(m.nodes.some(x=> x.key === c.source.node) || (mb && mb.nodes.some(x=> x.key === c.source.node)))) bad.push(`${c.id}: reward of a missing fight ${c.source.id}/${c.source.node}`); if(c.pool) bad.push(`${c.id}: a pool card with a source`); });
+cards.filter(c=> c.source && c.source.kind === 'map' && c.source.node).forEach(c=>{ const mb = BUILT.find(x=> x.id === c.source.id && x.endless), m = MAPS.find(x=> x.id === c.source.id) || mb /* 2026-12-08 (TESTFIX39): BIOME2-B (12-05) made The Long Burrow an endless side dungeon built at load, in no source list */; if(!m || !(m.nodes.some(x=> x.key === c.source.node) || (mb && mb.nodes.some(x=> x.key === c.source.node)))) bad.push(`${c.id}: reward of a missing fight ${c.source.id}/${c.source.node}`); if(c.pool) bad.push(`${c.id}: a pool card with a source`); });
 ok(!bad.length, '2. every deck card and every reward is a live card on a real fight: ' + bad.slice(0, 6).join('; '));
 
 // ---- 3. rarity caps and copies
@@ -145,7 +145,7 @@ ok(rows.every(r=> r.games === 120), '6. 120 games a fight');
 // ---- 7. the docs
 const md = read('docs/thematic-pass-2026-10-19.md');
 ok(fs.existsSync(path.join(ROOT, 'docs', 'thematic-pass-2026-10-19.xlsx')), '7. the spreadsheet');
-ok(REC.every(p=> md.includes(p.name)) && left.every(id=> md.includes(defs[id].name)), '7. the doc lists every placed card and the ones left in the pool');
+ok(REC.every(p=> md.includes(p.name)) && left.every(id=> md.includes(defs[id].name) || md.includes(require('./lib/redesign.js').oldName(id) || '\u0000')) /* 2026-12-08 (TESTFIX39): the 10-19 doc keeps pre-NAME1 names (NAME1 gave the Sanderling the advanced name Wavechaser Sanderling, 12-06) */, '7. the doc lists every placed card and the ones left in the pool');
 ok(/^# /.test(md) && md.includes('Badger Berserker') && md.includes('Pelican Diver'), '7. the doc names the drift it fixed');
 // 2026-10-19 (LV): later packages' entries sit above it; 2026-10-21 (package TT): so many now that a fixed window misses it: its own dated heading
 ok(/^## 2026-10-19 \(package TH: the thematic pass\)$/m.test(read('docs/CHANGELOG.md')), '7. a CHANGELOG entry (its dated heading)');

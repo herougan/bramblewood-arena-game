@@ -65,7 +65,8 @@ const cards = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'canonical',
   // 2026-11-18 (TESTFIX): + the Glow-worm (FOLD6, REDESIGN3: an obtainable Illuminate + Web card)
   // 2026-12-01 (SKILLVAR1): the Level 10 list is the six above plus ash-moth, firefly-swarm, garden-tiger-moth, glimmer-spider (learn Illuminate by Level 10 on the approved lines)
   // 2026-12-03 (TESTFIX24): + the Glowworm Cluster (BIOAUDIT1 skill spread, owner 12-02 00:27 standing order: +Illuminate)
-  ok(lamps === 'ash-moth,firefly-swarm,garden-tiger-moth,glimmer-spider,glow-worm,glowworm-cluster,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'ash-moth,firefly-swarm,garden-tiger-moth,glimmer-spider,glow-worm,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'glow-worm,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch', `6. the three lantern cards, the Nyoogle, the Sulfur Cinder Moth and the Torch carry Illuminate (${lamps})`);
+  // 2026-12-08 (TESTFIX39): + the Flashlight Fish, BIOME2-C's new card for m2 (12-06, owner BIOME2-1/2/3 a): its light organ is Illuminate
+  ok(lamps === 'ash-moth,firefly-swarm,flashlight-fish,garden-tiger-moth,glimmer-spider,glow-worm,glowworm-cluster,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'ash-moth,firefly-swarm,garden-tiger-moth,glimmer-spider,glow-worm,glowworm-cluster,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'ash-moth,firefly-swarm,garden-tiger-moth,glimmer-spider,glow-worm,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch' || lamps === 'glow-worm,lantern-bearer,lantern-spark-fly,nyoogle,otter-lantern-bearer,sulfur-cinder-moth,torch', `6. the three lantern cards, the Nyoogle, the Sulfur Cinder Moth and the Torch carry Illuminate (${lamps})`);
   ok(!cards.some(c=> (c.effects||{}).lantern), '6. no card still carries Lantern'); }
 ok(/\{key:'illuminate', category:'passive', label:'Illuminate', kind:'boolean',/.test(src) && /\{key:'lantern', category:'passive', hidden:true, retired:true,/.test(src), '6. Illuminate in the editor; Lantern retired');
 ok(/function unitLightKindOf\(c, d\)/.test(src) && /Number\(e\.immolation\) > 0\) return 'fire'/.test(src) && /\.board-card \.unit-light\.ul-leader\{/.test(tpl) && /\.battlefield\.is-dark-scene \.board-card \.unit-light\{opacity:1;\}/.test(tpl), '6. leaders and Light Aura units glow at night and in the dark');
@@ -73,7 +74,8 @@ ok(/mask-image:var\(--unit-lights, none\)/.test(tpl) && /function syncUnitLightP
 
 // ---- 14. Swift
 // 2026-11-18 (TESTFIX): SKAUD1 (OWN-1117-3) merged Quick into Swift, the reverse of 10-15's rename: now no card carries Quick, and Dune Jackal is Swift
-{ const qk = cards.filter(c=> (c.effects||{}).quick).map(c=> c.id); ok(!qk.length, `14. no card carries Quick since SKAUD1 (${qk})`);
+// 2026-12-08 (TESTFIX39): FOLD9b (owner 12-06 11:30, FOLD9-1 b: his redesigns are gameplay-first) gives his Mountain Hare Quick + Evasive; only an owner redesign brings Quick back
+{ const qk = cards.filter(c=> (c.effects||{}).quick && !(c.id === 'mountain-hare' && /\(FOLD9b, [^)]*\): his [^.]*Quick/.test(c.creatorNote || ''))).map(c=> c.id); ok(!qk.length, `14. no card carries Quick since SKAUD1 (${qk}), but the owner's FOLD9b Mountain Hare`);
   ok(require('./lib/redesign.js').skillsAt10('dune-jackal').swift === true /* 2026-11-19 (TESTFIX6): stored fused as speed {kind: swift} */, '14. Dune Jackal keeps its speed (Swift since SKAUD1)'); }
 
 // ---- 18. Full moon

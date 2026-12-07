@@ -70,11 +70,12 @@ ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {d
 const wdL10 = ((/2026-12-03 \(BUFF1b[^]*?daunt [^;]*?-> [^;]*?L10 (\d+)/.exec(by('white-dragon').creatorNote || '')) || [])[1];
 ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && (by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
-{ const b = by('booming-bittern'); ok(b.effects.intimidate === 2 && !b.effects.enfeeble && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a)');
+// 2026-12-08 (TESTFIX39): FOLD9b (owner 12-06 11:30, FOLD9-1 b: his redesigns gameplay-first) puts back his Enfeeble 1 (Intimidate 2, Enfeeble 1, Nocturnal 2), as focus2 reads it (TESTFIX33)
+{ const b = by('booming-bittern'); ok(b.effects.intimidate === 2 && (!b.effects.enfeeble || (b.effects.enfeeble === 1 && /\(FOLD9b, [^)]*\)[^.]*Enfeeble 1/.test(b.creatorNote || ''))) && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a; the owner\'s FOLD9b Enfeeble 1)');
   ok(b.levelBonus['7'].skills && b.levelBonus['7'].skills.intimidate === 3, '2. Booming Bittern: Intimidate 3 at Level 7 (was Scare 2)');
   { const it = cards.filter(c=> /"intimidate"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]))).map(c=> c.id).sort();
     // (and BIOAUDIT1's skill spread, owner 12-02 00:27 standing order: Swamp Alligator; NEWCARDS4's new Lava Lizard)
-    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '');
+    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '') || /2026-12-06 \(BIOME2-C\): [^.]*-> Intimidate \d/.test(by(id).creatorNote || '') || /^2026-12-06 \(BIOME2-C\): new card/.test(by(id).creatorNote || '') /* 2026-12-08 (TESTFIX39): BIOME2-C's skill swaps (Red Panda: Rage -> Intimidate 1 at Level 4) and its new cards (Giant Otter) */;
     ok(it.filter(id=> !later(id) || ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].includes(id)).join() === 'booming-bittern,ironclaw-fiddler,puddle-hopper', '2. Intimidate: the Bittern, Puddle Hopper and the Ironclaw Fiddler (CARDVET1a/b), and SKILLVAR1 / BIOAUDIT1 / NEWCARDS4 lines only: ' + it.join()); } }
 const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('arena_template.html');
 { const m = /const MAP_FOCUS_SKILLS = (\{[^;]*?\});/.exec(app), T = m ? Function('return ' + m[1])() : {};
@@ -86,10 +87,11 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   // Maps 0-10 carries plain Daunt (Daunt {lasts} is Weaken / Stench, other skills); the main ids in road order as REF_DECK_SETS mainOf
   const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B
   ok((T[M10] || []).includes('daunt'), `9. Daunt is on Eyrie Heights' row of the map skill table (Map ${M10})`);
-  const pools = J('canonical/map-pools.json').maps, early = ['m1', 'mf', 'mb', 'mc', 'm2', 'mw', 'm8', 'mu', 'm4', 'mk', 'm7'];
+  // 2026-12-08 (TESTFIX39): the early main maps by today's numbers (MAPORDER1-B / MAPORDER3 / BIOME2-B moved them; m4 is Map 33 now): every main map before Eyrie Heights
+  const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, pools = J('canonical/map-pools.json').maps, early = LB.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && !m.tower && LB.mapNumberOf(m.id) != null && LB.mapNumberOf(m.id) < M10).map(m=> m.id);
   const plainDaunt = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {}), Object.values(c.levelBonus || {}).map(r=> r.skills || {})).some(x=> x.daunt != null && !(x.daunt && typeof x.daunt === 'object' && x.daunt.lasts));
   const first = early.filter(m=> ((pools[m] || {}).cards || []).some(id=> by(id) && plainDaunt(by(id))));
-  ok(!first.length && ((pools.m10 || {}).cards || []).includes('golden-eagle-diver') && plainDaunt(by('golden-eagle-diver')), `9. no earlier main map shows Daunt first (${first}); Golden Eagle carries it on Map 11`); }
+  ok(!first.length && ((pools.m10 || {}).cards || []).includes('golden-eagle-diver') && plainDaunt(by('golden-eagle-diver')), `9. no earlier main map shows Daunt first (${first.map(m=> m + ': ' + pools[m].cards.filter(id=> by(id) && plainDaunt(by(id))).join(' + '))}); Golden Eagle carries it on Eyrie Heights (Map ${M10})`); }
 
 // ================= 3. price, delivery, registry, icon =================
 { const sk = J('canonical/skill-costs.json').skills.find(s=> s.id === 'intimidate'); ok(sk && sk.scale === 'n' && sk.value > 0 && sk.pow > 0 && /Majesty/.test(sk.note || ''), '3. Intimidate has a price (scale n, from Majesty)');

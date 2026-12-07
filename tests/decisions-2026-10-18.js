@@ -77,7 +77,8 @@ ok(/function rollEggDrop\(node, mapId, firstClear\)\{\n  const p = eggChanceFor\
 
 // --- 4. Lilypad Reach
 // 2026-11-30 (MAPORDER1-B): Lilypad Reach is main Map 6 itself now (after Gannet Cliffs, Map 5)
-{ const mp = CONQUEST_MAPS.find(m=> m.id === 'mp'); ok(mp && !mp.sub && mapAt(6) === mp && mp.unlockAfter === mapAt(5).id, `4. Lilypad Reach is Map 6, after Map 5 (${mapAt(5).name})`);
+// 2026-12-08 (TESTFIX39): MAPORDER3 (owner 12-05 12:06 "iliypad after pebble beach") made it Map 4, after Pebble Beach (Map 3)
+{ const mp = CONQUEST_MAPS.find(m=> m.id === 'mp'); ok(mp && !mp.sub && mapAt(4) === mp && mp.unlockAfter === mapAt(3).id, `4. Lilypad Reach is Map 4, after Map 3 (${mapAt(3).name})`);
   ok(/gateMap\.name \+ \(!gateMap\.sub && mapNumberOf\(gateMap\.id\) != null \? ` \(Map \$\{mapNumberOf\(gateMap\.id\)\}\)` : ''\)/.test(fn('subMapEntrancesHTML')), '4. the lock names the map and its number'); }
 
 // --- 5. cost 5+

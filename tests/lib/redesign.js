@@ -45,8 +45,32 @@ function shapedTo(idOrCard) {
   const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard;
   const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-03 \()/).filter(s => /^2026-12-03 \(/.test(s));
   const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
+  return (!!last && c.attack === +last[3] && c.health === +last[4]) || restatedTo(c);
+}
+// 2026-12-08 (TESTFIX39): the re-fits after SHAPE1 write the same dated "A/H -> A'/H'" line (ROAD55's "lists travel, then fit" re-fit after MAPORDER3,
+// BIOME2-C's placements, 12-05 / 12-06): a pin on the Level 1 stats accepts the stats the last such line dated 12-04 or later names
+function restatedTo(c) {
+  const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-\d\d \()/).filter(s => /^2026-12-(0[4-9]|[12]\d) \(/.test(s));
+  const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
   return !!last && c.attack === +last[3] && c.health === +last[4];
 }
+// 2026-12-08 (TESTFIX39): BIOME2-B (12-05) made The Glimmer Depths, The Deep Dark, The Long Burrow and the Ice Floes side maps: their list is
+// map-pools.json maps[<parent>].submaps[<id>] (an id array), not maps[<id>]. A map's list, main or side (cards, then SPECIAL), or [] if none
+const POOLS = J('canonical/map-pools.json').maps;
+function poolList(mapId) {
+  const p = POOLS[mapId]; if (p) return (p.cards || []).concat(p.special || []);
+  const par = Object.values(POOLS).find(x => (x.submaps || {})[mapId]); return par ? par.submaps[mapId].slice() : [];
+}
+// 2026-12-08 (TESTFIX39): NAME1 (owner 12-06 03:04) renamed 182 first-sighting cards and wrote "(NAME1): ... was <old name>." on each;
+// a doc or decision written before it names the card by that old name
+function oldName(idOrCard) {
+  const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard;
+  const m = /\(NAME1\)[^.]*?; was ([^.;]+)\./.exec((c && c.creatorNote) || ''); return m ? m[1].trim() : null;
+}
+// 2026-12-08 (TESTFIX39): BIOME2-B / BIOME2-C (owner BIOME2-1/2/3 a, 12-05 / 12-06) moved or placed cards by biome, each with a dated
+// "(BIOME2-B) ... placed on" / "(BIOME2-C): moved: ..." / "(BIOME2-C): placed on ..." line on the card
+const biomeMoved = idOrCard => { const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard;
+  return /2026-12-0[56] \(BIOME2-[BC]\)[^.]*?(: moved:|placed on )/.test((c && c.creatorNote) || ''); };
 // 2026-12-04 (TESTFIX26): the Level 1 number of `key` the card's last 2026-12-03 dated line names ("harden 1 -> 2, L7 3", "daunt 3, L4 6 ... -> 3, L10 4"),
 // or null: a pin on a skill number SHAPE1 / BUFF1 / BUFF1b moved off 1 accepts that number on that card only
 function skillShapedTo(idOrCard, key) {
@@ -63,4 +87,5 @@ function bandTierOf(mapId) {
   const unlock = id => { const m = byId(id); if (!m) return null; if (!m.sub) return G.mapNumberOf(id); const a = m.entry && m.entry.afterMapCleared; return Math.max(G.mapNumberOf(id) || 0, a ? unlock(a) || 0 : 0); };
   const n = unlock(mapId); return n == null ? null : n <= 6 ? 1 : n <= 13 ? 2 : n <= 20 ? 3 : 4;
 }
-module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo, skillShapedTo, bandTierOf };
+module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo, skillShapedTo, bandTierOf,
+  restatedTo, poolList, oldName, biomeMoved };

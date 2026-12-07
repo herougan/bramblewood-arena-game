@@ -10,6 +10,7 @@
 //   5. P24-17 a bramble's healing heals an ally, never the bramble or a Structure; 6. Rampart covers its column and the next ones only;
 //   7. the resource skills, Pearls paying, Windfall; 8. data: prices, texts, cards, Stem before Map 20, fightRules flags, Leafcutter.
 'use strict';
+const R39 = require('./lib/redesign.js'); // 2026-12-08 (TESTFIX39)
 const fs = require('fs'), path = require('path');
 const H = require('./lib/harness.js');
 const E = H.Engine, ROOT = H.ROOT || path.join(__dirname, '..');
@@ -174,7 +175,7 @@ for(const lv of [0, 1, 2]){
   const picked11 = (m, id)=> [(PICKS11[m] || {}).yes, ADM11[m], SUG11[m]].some(l=> (l || []).includes(id));
   // 2026-11-12 (SKIR3): the lists are now the owner's 11-12 picks under the limits; a card he left out is off its list
   const PICKS12 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/design/map-picks-owner-2026-11-12.json'), 'utf8')).maps, picked12 = (m, id)=> [(PICKS12[m] || {}).yes, ADM11[m]].some(l=> (l || []).includes(id));
-  C.NEW.forEach(s=>{ const c = by[s.id], m = s.place[0], on = (pools[m].cards || []).includes(s.id); ok(c && !c.faction && (on === (T2[m] || []).includes(s.id) || on === picked11(m, s.id) || on === picked12(m, s.id)) && c.source && c.source.map === m || (c && /\(MAPORDER1-D\): PACKS2/.test(c.creatorNote || '') /* 2026-12-01 (MAPORDER1-D): PACKS2 re-sourced it (the Salvager is Pebble Beach's map-only Special) */ || (c && /\(BIOAUDIT1\): takes [^.]*'s place on/.test(c.creatorNote || '') /* 2026-12-03 (TESTFIX24): BIOAUDIT1 moved it to another map's list (Prospector Mole to mlb) */)), `${s.id}: its source is ${m}, its place on ${m}'s list follows THEME2, no faction (or PACKS2's)`); });
+  C.NEW.forEach(s=>{ const c = by[s.id], m = s.place[0], on = (pools[m].cards || []).includes(s.id); ok(c && !c.faction && (on === (T2[m] || []).includes(s.id) || on === picked11(m, s.id) || on === picked12(m, s.id)) && c.source && c.source.map === m || (c && /\(MAPORDER1-D\): PACKS2/.test(c.creatorNote || '') /* 2026-12-01 (MAPORDER1-D): PACKS2 re-sourced it (the Salvager is Pebble Beach's map-only Special) */ || (c && /\(BIOAUDIT1\): takes [^.]*'s place on/.test(c.creatorNote || '') /* 2026-12-03 (TESTFIX24): BIOAUDIT1 moved it to another map's list (Prospector Mole to mlb) */) || (c && !c.faction && R39.biomeMoved(c) && c.source && R39.poolList(c.source.map).includes(s.id) /* 2026-12-08 (TESTFIX39): BIOME2-C (12-06) placed it on its biome's list (Marmot Stonecutter on Edelweiss Meadow, mv), its source map */)), `${s.id}: its source is ${m}, its place on ${m}'s list follows THEME2, no faction (or PACKS2's)`); });
   // 2026-11-18 (TESTFIX): SKAUD1 merged or removed Stonecutter, Prospector, Felling and Driftwood (docs/design/skaud1-2026-11-17.json): no carrier owed
   const RETIRED = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/design/skaud1-2026-11-17.json'), 'utf8')).skills.filter(x=> ['merge', 'remove'].includes(x.verdict)).map(x=> x.key));
   // 2026-11-25 (TESTFIX11): CARDVET1a took Salvage off its carriers (no Maps 0-20 row uses it; docs/design/cardvet1a-2026-11-25.md); it stays priced and in the engine

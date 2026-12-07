@@ -26,6 +26,7 @@ try {
   tmps.push(W);
   git(R, 'init', '-q', '-b', 'main');
   put(R, 'tests/run.js', fs.readFileSync(path.join(ROOT, 'tests', 'run.js'), 'utf8'));
+  put(R, 'tests/lib/built-page.js', fs.readFileSync(path.join(ROOT, 'tests', 'lib', 'built-page.js'), 'utf8')); // 2026-12-08 (TESTFIX39): since PERF1205d (12-05) the runner preloads it into every node test (--require)
   put(R, 'tests/run-all.sh', 'run node tests/t1.js   # trivial\nrun node tests/t2.js   # reads electron and .github files\n');
   put(R, 'tests/t1.js', "// t1\nprocess.exit(0);\n");
   put(R, 'tests/t2.js', "const fs=require('fs'),path=require('path');const r=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');\nr('electron/main.js'); r('.github/workflows/w.yml');\n");

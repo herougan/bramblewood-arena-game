@@ -161,7 +161,7 @@ ok(/return \(firstClear \? 10 : 0\) \+/.test(fnSrc('dungeonGoldLeavesFor')), '3.
   ok(cap === W.keysPerDay && /s\.n = Math\.min\(dungeonKeyCap\(\) \+ 1, s\.n \+ 1\)/.test(src), '4. the assumption is the game\'s: ' + cap + ' keys a day, +1 on Monday');
   const keys = W.keysPerDay * 7 + W.mondayKeys, each = keys / W.dungeons;
   ok(keys === 22 && each === 11, '4. 22 keys a week, 11 won floors in each dungeon');
-  ok(/\{mapId:'mm', mapNumber:8\}[^\n]*\n\s*\{mapId:'muc', mapNumber:25/.test(src) /* 2026-11-30 (MAPORDER1-B): their hosts are Maps 8 and 25 */, '4. Murgle Mayhem and the Undercroft are the first two daily dungeons');
+  ok(/\{mapId:'mm', mapNumber:7\}[^\n]*\n\s*\{mapId:'muc', mapNumber:25/.test(src) /* 2026-11-30 (MAPORDER1-B): their hosts are Maps 8 and 25 */ /* 2026-12-08 (TESTFIX39): MAPORDER3 (12-05) made Sable Swampmire Map 7 */, '4. Murgle Mayhem and the Undercroft are the first two daily dungeons');
   // a Common card's road from Level 0 to 10, from the canonical table
   let dust = Math.round(UC.materiaUnit.dust / UC.moteDivisor), gold = Math.round(UC.materiaUnit.gold / UC.moteDivisor);
   for(let L = 1; L <= 9; L++){ dust += Math.round(UC.forgeStepDust[L] * UC.levelCostMult.common); gold += Math.round(UC.forgeStepDust[L] * 2 / 3 * UC.levelCostMult.common); }

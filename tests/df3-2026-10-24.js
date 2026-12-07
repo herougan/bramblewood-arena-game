@@ -159,7 +159,8 @@ for(const {m, n, no, b} of challenge){ const code = n.code || n.key;
   const capNo = m.sub ? G.mapUnlockNumberOf(m.id) : no;
   ids.forEach(id=> ok(G.roadRarityOk(D[id].rarity, capNo, 'skirmish', m.id), `3. ${code}: ${id} (${D[id].rarity}) inside the road's rarity cap`));
   // 2026-12-03 (TESTFIX24): SKLEAD1 (owner 12-01 22:43): any card may lead a skirmish and its deck avoids holding the leader; SKDESIGN1 carded the leaders so
-  ok(G.skirmishLeadersOf(n, m.id).every(id=> n.deck[id] || (D[id] && /\(SKDESIGN1, /.test(lineOf(code)))), `3. ${code}: it leads with a card of its deck (or, since SKLEAD1, a card SKDESIGN1 named)`); }
+  // 2026-12-08 (TESTFIX39): BIOME2-C (12-06) repaired 20-B-1's deck to its pool and left its Granite Ox Golem leader out of the deck, as SKLEAD1 asks; a leader off the deck is a card of the fight's own list
+  ok(G.skirmishLeadersOf(n, m.id).every(id=> n.deck[id] || (D[id] && /\(SKDESIGN1, /.test(lineOf(code))) || (D[id] && require('./lib/redesign.js').poolList(m.id).includes(id))), `3. ${code}: it leads with a card of its deck (or, since SKLEAD1, a card SKDESIGN1 named or one of its map's list)`); }
 // 2026-12-03 (TESTFIX24): MAPORDER1-B promoted side maps to main slots (The Pale Desert, Bubble Beast ...); their challenge fights keep side keys (N-A-k) and the side rule above
 const mainCh = challenge.filter(c=> !c.m.sub && !/-[A-Z]-\d+$/.test(c.n.key)), byPair = {};
 mainCh.forEach(c=>{ const k = Math.floor((c.no - 5) / 2); byPair[k] = (byPair[k] || 0) + 1; });

@@ -49,7 +49,7 @@ for (const [mid, adds] of Object.entries(ADDS)) for (const [id, x] of Object.ent
   if (cm1[mid] && !cm1[mid].includes(id)) { ok(!(pools[mid] ? pools[mid].cards : []).includes(id), `${mid}: ${id} is off its list (CARDMAP1)`); continue; }
   if (SWAPPED[mid + ' ' + id]) { ok(!(pools[mid] ? pools[mid].cards : []).includes(id), `${mid}: ${id} is off its list (${SWAPPED[mid + ' ' + id]} swapped it, dated note)`); continue; }
   if (l1(mid) && (l1(mid).dropped || []).includes(id)) { ok(!(pools[mid].cards || []).includes(id), `${mid}: ${id} is off its list (LIST1 dropped it)`); continue; }
-  if (l1(mid) && ((l1(mid).added || []).includes(id) || (l1(mid).kept || []).includes(id))) { ok((pools[mid].cards || []).includes(id), `${mid}: ${id} is on its list (LIST1 picks)`); continue; }
+  if (l1(mid) && ((l1(mid).added || []).includes(id) || (l1(mid).kept || []).includes(id))) { ok((pools[mid].cards || []).includes(id) || require('./lib/redesign.js').biomeMoved(id) /* 2026-12-08 (TESTFIX39): BIOME2-C (12-06) moved it by biome (the Tasmanian Devil left Maps 0-40) */, `${mid}: ${id} is on its list (LIST1 picks)`); continue; }
   if (s3off(mid, id)) { ok(!(pools[mid].cards || []).includes(id) && !(ADMIN[mid] || []).includes(id), `${mid}: ${id} is off its list (SKIR3: the owner's 11-12 picks under the limits)`); continue; }
   if ((LF3[mid] || {})[id]) { ok(!(pools[mid].cards || []).includes(id) && !(ADMIN[mid] || []).includes(id) && !(SUGGEST[mid] || []).includes(id), `${mid}: ${id} is off its list again (LISTFIX3: a cut card)`); continue; }
   ok(D[id], `${mid}: ${id} is a card`); if (!D[id]) continue;
@@ -131,5 +131,5 @@ const DEC = J('docs/balance/skir2/decisions-2026-11-11.json').items || [];
 DEC.forEach(x => ok(/^SKIR2-\d+$/.test(x.id) && words(x.body) + words((x.options || []).join(' ')) < 100 && x.default === 'a', x.id + ': body and options under 100 words, default a'));
 const keepAdds = DEC.find(x => /Keep SKIR2's list adds/.test(x.title || ''));
 ok(keepAdds, 'a draft decision "Keep SKIR2\'s list adds"');
-if (keepAdds) Object.values(ADDS).forEach(o => Object.keys(o).forEach(id => ok(keepAdds.body.includes(D[id].name), `"Keep SKIR2's list adds" names ${D[id].name}`)));
+if (keepAdds) Object.values(ADDS).forEach(o => Object.keys(o).forEach(id => ok(keepAdds.body.includes(D[id].name) || keepAdds.body.includes(require('./lib/redesign.js').oldName(D[id]) || '\u0000') /* 2026-12-08 (TESTFIX39): the decision was written before NAME1's renames (12-06) */, `"Keep SKIR2's list adds" names ${D[id].name}`)));
 console.log(`skir2: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

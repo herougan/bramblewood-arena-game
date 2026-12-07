@@ -37,7 +37,8 @@ const firstOf = (map, kind)=> map.nodes.find(x=> x.kind === kind && !(x.rewards 
 { const m = MAIN[10], node = firstOf(m, 'elite'); const t = node && tierOf(node, m); ok(!node || (t.first.gold === 140 && t.first.dust === 102), '3. a Map 10 elite pays 140 / 102'); }
 { const t = tierOf(firstOf(MAIN[10], 'skirmish')); ok(t.first.gold === 80, '3. without a map argument the node finds its map (mapOfNode)'); }
 { const ms = G.CONQUEST_MAPS.find(m=> m.id === 'ms'), node = ms.nodes.find(x=> x.key === '5-A-1'), t = tierOf(node, ms);
-  ok(G.mapUnlockNumberOf('ms') === 15 && t.first.gold === 100 && t.first.dust === 35, `3. the Sunken Grove (opens at Map 15 since MAPORDER1-B) pays like Map 15: 5-A-1 100 / 35 (got ${t.first.gold} / ${t.first.dust})`); }
+  // 2026-12-08 (TESTFIX39): MAPORDER3 (12-05) moved its opening map to 14; it still pays like the map it opens at (40 + 4n Leaves, 20 + n Dust, the rows above)
+  const u = G.mapUnlockNumberOf('ms'); ok(u === 14 && t.first.gold === 40 + 4 * u && t.first.dust === 20 + u, `3. the Sunken Grove (opens at Map ${u} since MAPORDER3) pays like Map ${u}: 5-A-1 ${40 + 4 * u} / ${20 + u} (got ${t.first.gold} / ${t.first.dust})`); }
 { const mm = G.CONQUEST_MAPS.find(m=> m.id === 'mm'), node = mm.nodes[0], t = tierOf(node, mm), dp = val('DAILY_DUNGEON_PAY').mm;
   ok(t.first.gold === node.rewards.first.gold + dp.gold && t.first.dust === node.rewards.first.dust + dp.dust, '3. a daily dungeon floor keeps its own first clear (no growth)'); }
 ok(tierOf({kind: 'skirmish', tower: true, key: 'x'}).first.gold === 40 && tierOf({kind: 'skirmish', pro: true, key: 'x'}).first.gold === 40, '3. the Spire and PRO fights pay the flat row');

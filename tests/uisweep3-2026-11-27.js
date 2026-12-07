@@ -68,12 +68,16 @@ async function browser(){
           const backs = [...document.querySelectorAll('.pb-back, .page-back-btn, .shop-back, .deck-back-btn, #statsBackBtn')].filter(vis);
           const homes = [...document.querySelectorAll('button')].filter(e=> vis(e) && /(^|\\s)Home$/i.test((e.getAttribute('aria-label') || '').trim()));
           const textBack = [...document.querySelectorAll('button')].filter(e=> vis(e) && /^(←|‹)\\s/.test((e.textContent || '').trim()));
-          return {tab: currentTab, bars: bars.length, core, backs: backs.map(e=> e.id || e.className), homes: homes.length, textBack: textBack.length, slots: bar ? [...bar.querySelectorAll('.pb-sc')].filter(vis).map(e=> e.getBoundingClientRect().height) : []}; })()`);
+          const hb = document.getElementById('homeNavBtn'), mb = document.getElementById('ui14MapNavBtn'), mapAfterHome = !!(hb && mb && (hb.compareDocumentPosition(mb) & Node.DOCUMENT_POSITION_FOLLOWING));
+          return {tab: currentTab, bars: bars.length, core, mapAfterHome, backs: backs.map(e=> e.id || e.className), homes: homes.length, textBack: textBack.length, slots: bar ? [...bar.querySelectorAll('.pb-sc')].filter(vis).map(e=> e.getBoundingClientRect().height) : []}; })()`);
         const t = `${w} ${tab}`;
         ok(r.tab === tab && r.bars === 1, `${t}: one top bar (${r.bars})`);
         ok(r.core.every(c=> c.vis && c.inBar), `${t}: the fixed core is in the bar (${r.core.filter(c=> !c.vis || !c.inBar).map(c=> c.id)})`);
         // the core keeps its order (Home, Map, Settings, Energy, Account), left to right; on a phone a wrapped slot row sits under it
-        const ls = r.core.map(c=> c.l); ok(ls.every((l, i)=> i === 0 || l > ls[i - 1]), `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)})`);
+        // 2026-12-08 (TESTFIX39): NAV4 (owner 12-06 13:32): on a phone the Tier 1 row scrolls and keeps 🏠 pinned at its start (TESTFIX33), bringing the page's own button in beside it,
+        // so the 🗺️ can sit scrolled under the 🏠: there it is checked by row order (after Home, ending before Energy); Home, Energy, Account, Settings keep their screen order
+        const ls = r.core.map(c=> c.l), inOrder = a=> a.every((l, i)=> i === 0 || l > a[i - 1]);
+        ok(w > 700 ? inOrder(ls) : inOrder([ls[0], ls[2], ls[3], ls[4]]) && r.mapAfterHome && r.core[1].l + r.core[1].w <= r.core[2].l + 1, `${t}: the core runs Home, Map, Energy, Account, Settings (${ls.map(Math.round)}${w > 700 ? '' : '; Map after Home in the scrolling row: ' + r.mapAfterHome})`);
         ok(r.core.every(c=> c.h >= 30), `${t}: every core control is at least 30 px tall (${r.core.map(c=> Math.round(c.h))})`);
         ok(r.homes === 1, `${t}: one Home (${r.homes})`);
         ok(r.backs.length === (['home', 'play', 'trail'].includes(tab) ? r.backs.length : 1) && r.backs.length <= 1 && r.textBack === 0, `${t}: at most one back, an icon, no text back (${r.backs}, text ${r.textBack})`);

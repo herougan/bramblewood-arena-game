@@ -17,14 +17,14 @@ ok((sql.match(/^update card_overrides set data = /gm) || []).every(() => true) &
 const P = J('canonical/map-pools.json'), ops = J('docs/design/mapexec1-ops-2026-11-25.json'), C = {}; J('canonical/cards.json').forEach(c => { C[c.id] = c; });
 ok(ops.length >= 40, '2. the swaps are recorded (' + ops.length + ' ops)');
 // 2026-12-01 (MAPORDER1-D): the CARDMAP1 lists (owner CARDMAP1-1 a) re-wrote both maps of some ops later; such an op is recorded as superseded by a later dated note naming the card on that map
-const later = P._changes.filter(x => /^2026-12-01 MAPORDER1-D /.test(x)), superseded = o => later.some(x => [o.map, o.to].filter(Boolean).some(m => x.includes(' ' + m + ' ')) && new RegExp('[+-]' + o.card + '\\b').test(x));
+const later = P._changes.filter(x => /^2026-12-01 MAPORDER1-D /.test(x)), superseded = o => later.some(x => [o.map, o.to].filter(Boolean).some(m => x.includes(' ' + m + ' ')) && new RegExp('[+-]' + o.card + '\\b').test(x)) || require('./lib/redesign.js').biomeMoved(o.card) /* 2026-12-08 (TESTFIX39): BIOME2-C (12-06) moved the card again by biome (a dated "moved:" line on it: Proboscis Monkey to Mangrove Shallows, Clownfish to Coral Current) */;
 ops.forEach(o => { const l = (P.maps[o.map] || {}).cards || [], to = o.to && (P.maps[o.to] || {}).cards;
   ok(!!C[o.card], '2. ' + o.card + ' is a card'); if (superseded(o)) return;
   if (o.kind === 'add') ok(l.includes(o.card), `2. ${o.card} is on ${o.map}`);
   else if (o.kind === 'drop') ok(!l.includes(o.card), `2. ${o.card} is off ${o.map}`);
   else ok(!l.includes(o.card) && to && to.includes(o.card), `2. ${o.card} moved ${o.map} -> ${o.to}`);
   if (o.kind === 'add') ok(!C[o.card].awaitingSource && C[o.card].rarity !== 'starter' && !(C[o.card].source && C[o.card].source.kind === 'map'), `2. ${o.card}: a placed pack card (no awaiting, starter or skirmish reward)`); });
-ok(Array.isArray(P._changes) && P._changes.filter(x => /^2026-11-25 MAPEXEC1 /.test(x)).length === ops.length && P._changes.every(x => /^2026-1[12]-\d\d [A-Z]+\d+(-[A-Z0-9]+)? \S/.test(x)), '2. one dated note per op in map-pools.json (later packages add their own)'); // 2026-12-01 (MAPORDER1-D): its notes follow // 2026-12-03 (TESTFIX23): MAPORDER1-E, BIOAUDIT1, NEWCARDS4 and REWFIX1 add their own dated notes too: every later note is dated and names its package
+ok(Array.isArray(P._changes) && P._changes.filter(x => /^2026-11-25 MAPEXEC1 /.test(x)).length === ops.length && P._changes.every(x => /^2026-1[12]-\d\d \(?[A-Z]+\d+(-[A-Z0-9]+)?\)?:? \S/.test(x)) /* 2026-12-08 (TESTFIX39): BIOME2-C writes its package in brackets, "2026-12-06 (BIOME2-C): ..." */, '2. one dated note per op in map-pools.json (later packages add their own)'); // 2026-12-01 (MAPORDER1-D): its notes follow // 2026-12-03 (TESTFIX23): MAPORDER1-E, BIOAUDIT1, NEWCARDS4 and REWFIX1 add their own dated notes too: every later note is dated and names its package
 Object.values(P.maps).forEach(m => ok(new Set(m.cards).size === m.cards.length, '2. no duplicate on a list'));
 // 3. browser
 async function browser() {
