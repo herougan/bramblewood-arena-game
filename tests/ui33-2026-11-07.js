@@ -50,8 +50,8 @@ async function browser(){
         const rows = [...box.querySelectorAll('.ui33-trg')].map(x=> x.textContent), lis = [...box.querySelectorAll('li')].map(x=> x.textContent);
         const live = (()=>{ try{ const d = getCardDefs()['the-unremembered']; return describeEffects(d, null, {terse:true}).join('|'); }catch(e){ return 'ERR ' + e; } })();
         return {rows, lis, live}; })()`);
-      ok(h.rows.length === 1 && /On Death/.test(h.rows[0]) && /exile/i.test(h.rows[0]), 'heron hover: one gloss row, On Death ... exile (' + JSON.stringify(h.rows) + ')');
-      ok(h.lis.some(t=> /On Death/.test(t) && /exile/i.test(t)), 'heron hover: its ability line lists the exile on death (' + JSON.stringify(h.lis) + ')');
+      ok(h.rows.length === 1 && /On Perish/.test(h.rows[0]) && /exile/i.test(h.rows[0]), 'heron hover: one gloss row, On Perish ... exile (' + JSON.stringify(h.rows) + ')');
+      ok(h.lis.some(t=> /On Perish/.test(t) && /exile/i.test(t)), 'heron hover: its ability line lists the exile on perish (' + JSON.stringify(h.lis) + ')');
       if(SHOTS){ const el = await pg.$('#heronBox'); if(el) await el.screenshot({path: path.join(SHOTS, 'heron-hover.png')}); }
       await ctx.close();
     }

@@ -27,7 +27,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.evaluate(()=>{ switchTab('play'); startConquestMatch('m3', '19-1', {skipEnergyCost: true, noAmbush: true, refSet: 'ladder-1'}); });
     await pg.waitForTimeout(6000);
     await pg.evaluate(()=>{ matchState.speedMult = 3; matchState.autoplay = true; }); await pg.waitForTimeout(7000);
-    for(let i = 0; i < 8; i++){ await pg.evaluate(()=>{ matchState.autoplay = false; }); await pg.waitForTimeout(2500);
+    for(let i = 0; i < 12; i++){ if(await pg.evaluate(()=> !matchState || matchState.over)){ await pg.evaluate(()=>{ switchTab('play'); startConquestMatch('m3', '19-1', {skipEnergyCost: true, noAmbush: true, refSet: 'ladder-1'}); }); await pg.waitForTimeout(6000); await pg.evaluate(()=>{ matchState.speedMult = 3; matchState.autoplay = true; }); await pg.waitForTimeout(5000); } // a fight that ended early starts again
+      await pg.evaluate(()=>{ if(matchState) matchState.autoplay = false; }); await pg.waitForTimeout(2500);
       if(await pg.evaluate(()=> !!document.querySelector('#handStrip .card-tile.playable:not(.armed)') && !!document.querySelector('#handStrip .card-tile.unplayable'))) break;
       await pg.evaluate(()=>{ matchState.autoplay = true; }); await pg.waitForTimeout(3000); }
     const r = await pg.evaluate(()=>{ const o = {small: [], badge: [], over: document.documentElement.scrollWidth - innerWidth, nBadge: 0, ring: null, dim: null};
@@ -36,12 +37,33 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       const pl = document.querySelector('#handStrip .card-tile.playable:not(.armed)'), un = document.querySelector('#handStrip .card-tile.unplayable');
       if(pl) o.ring = getComputedStyle(pl).boxShadow; if(un) o.dim = parseFloat(getComputedStyle(un).opacity);
       return o; });
+    // step 2: marks, previews, badges
+    const r2 = await pg.evaluate(()=>{ const o = {acts: document.querySelectorAll('.board-card.acts-now').length, waitActs: document.querySelectorAll('.board-card.acts-now .waitbadge').length, badge: [], chips: [], hp: []};
+      document.querySelectorAll('#handStrip .card-tile .costbadge, #handStrip .card-tile .waitbadge').forEach(e=>{ const x = e.getBoundingClientRect(); if(x.width > 2) o.badge.push(Math.round(parseFloat(getComputedStyle(e).fontSize)) + '/' + Math.round(x.height)); });
+      document.querySelectorAll('.board-card .status-chips > .abadge').forEach(e=>{ if(e.getBoundingClientRect().width > 2) o.chips.push(parseFloat(getComputedStyle(e).fontSize)); });
+      document.querySelectorAll('.card-tile.is-castle .stats .hp').forEach(e=>{ if(e.getBoundingClientRect().width > 2) o.hp.push(parseFloat(getComputedStyle(e).fontSize)); });
+      const c = document.querySelector('#handStrip .card-tile.playable:not(.armed)'); if(c) c.click(); return o; });
+    ok(r2.acts > 0 && r2.waitActs === 0, 'units with no Wait left carry the acts-now mark, units on a clock do not (' + r2.acts + ' marked, ' + r2.waitActs + ' with a clock)');
+    ok(r2.badge.length > 0 && r2.badge.every(x=> +x.split('/')[0] >= 11 && +x.split('/')[1] >= 18), 'hand cost / Wait marks are >= 11 px text and >= 18 px tall (' + r2.badge.join(' ') + ')');
+    ok(r2.chips.every(f=> f >= 11), 'status chips are >= 11 px (' + r2.chips.join(',') + ')');
+    ok(r2.hp.length > 0 && r2.hp.every(f=> f >= 14), 'bramble health numbers are >= 14 px (' + r2.hp.join(',') + ')');
+    await pg.waitForTimeout(800);
+    const faces = await pg.evaluate(()=> [...document.querySelectorAll('.board-card.slot-target .slot-faces')].map(e=> e.textContent.trim() + '+' + e.querySelectorAll('img').length));
+    ok(faces.length > 0 && faces.every(t=> /\+[1-9]/.test(t) || t.replace(/\+\d+$/, '').length > 2), 'an armed card shows what stands across from each landing slot (' + faces.join(' | ') + ')');
     ok(!r.small.length, 'HUD buttons are at least 40 px (' + r.small.join(', ') + ')');
     ok(r.nBadge > 0 && !r.badge.length, 'board stat numbers are at least 11 px at 390 (' + r.nBadge + ' seen, small: ' + r.badge.join(',') + ')');
     ok(r.over <= 0, 'no sideways overflow at 390 (' + r.over + ')');
     ok(r.ring && r.ring !== 'none', 'a playable hand card has a ring');
     ok(r.dim === null || r.dim < 1, 'an unplayable hand card is dimmed (' + r.dim + ')');
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 2).join(' | '));
+    // the first-fight coach tip never sits over the HUD row on a phone
+    { const pc = await b.newPage({viewport: {width: 390, height: 844}}); await pc.addInitScript(SKIP.replace(/localStorage\.setItem\('bramblewood_coach_seen'[^;]*;/, '')); await pc.goto(`http://127.0.0.1:${port}/`);
+      await pc.waitForFunction(()=> typeof switchTab === 'function', null, {timeout: 120000});
+      await pc.evaluate(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} switchTab('play'); startConquestMatch('m3', '19-1', {skipEnergyCost: true, noAmbush: true, refSet: 'ladder-1'}); });
+      await pc.waitForTimeout(6500);
+      const t = await pc.evaluate(()=>{ const tip = document.querySelector('.coach-tip:not(.is-blocking)'), hud = document.querySelector('#view-play .top-row-controls'); if(!tip || !hud) return null; const a = tip.getBoundingClientRect(), h = hud.getBoundingClientRect(); return {tipTop: a.top, tipBottom: a.bottom, hudTop: h.top, hudBottom: h.bottom}; });
+      ok(!t || t.tipTop >= t.hudBottom - 1 || t.tipBottom <= t.hudTop + 1, 'a passive coach tip does not cover the fight HUD row (' + JSON.stringify(t) + ')');
+      await pc.close(); }
   } finally { await b.close(); srv.close(); }
   console.log(fail ? `uxc: ${fail} of ${n} checks FAILED` : `uxc: all ${n} checks passed`); process.exit(fail ? 1 : 0);
 })();

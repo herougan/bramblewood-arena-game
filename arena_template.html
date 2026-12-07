@@ -16395,6 +16395,20 @@ body.settings-open .dialogue-dock{display:none;}
   .board-card .card-tile .atk, .board-card .card-tile .hp{font-size:11.5px !important;}
 }
 .hand-strip .card-tile.playable:not(.armed){box-shadow:0 0 0 2px color-mix(in srgb, var(--health) 55%, transparent), 0 0 10px color-mix(in srgb, var(--health) 45%, transparent);}
+/* UXC step 2 (2026-12-07): results first and compact, bigger Wait / cost marks, unplayable cards dimmed (no per-card filter), readable status chips and bramble health, a "acts this round" marker, the landing preview */
+@media (max-width:640px){
+  .winloss-card:has(.rw-panel) .winloss-stats, .winloss-card .winloss-stats{display:flex !important; flex-direction:column;}
+  .winloss-card .winloss-stats > .rw-panel{order:5; margin-top:8px !important; padding:10px !important;}
+  .winloss-card .rw-panel .rw-sec.rw-seen-cards .rw-cards, .winloss-card .rw-panel.has-split .rw-half .rw-seen-cards .rw-cards{flex-wrap:nowrap !important; transform:none !important; overflow-x:auto; justify-content:flex-start !important; gap:6px !important; padding-bottom:4px; max-height:120px;}
+  .winloss-card .rw-seen-cards .rw-cards > *, .winloss-card .rw-seen-cards .card-tile{flex:0 0 auto !important; width:78px !important;}
+  #handStrip .card-tile .costbadge, #handStrip .card-tile .waitbadge{height:19px !important; min-width:28px !important; font-size:12px !important; padding:0 4px !important;}
+  #handStrip .card-tile :is(.costbadge, .waitbadge) .pips{font-size:13px;} #handStrip .card-tile :is(.costbadge, .waitbadge) .pips i, #handStrip .card-tile :is(.costbadge, .waitbadge) .pips img{width:13px; height:13px;}
+  .board-card .card-tile .badges-bottom.status-chips{--sc-h:16px;}
+  .card-tile.is-castle .stats .hp, .hq-tile .hp{font-size:15px !important;}
+}
+.hand-strip .card-tile.unplayable{opacity:.45; filter:none;}
+.board-card.acts-now::after{content:'\25B6'; position:absolute; left:50%; top:-8px; transform:translateX(-50%); z-index:7; width:16px; height:12px; line-height:12px; text-align:center; font-size:11px; border-radius:6px; background:var(--accent); color:var(--accent-ink); pointer-events:none; box-shadow:0 1px 2px rgba(0,0,0,.4);}
+.board-card.slot-target{position:relative;} .board-card.slot-target .slot-faces{position:absolute; left:2px; right:2px; bottom:3px; font:800 11px/1.2 'Baloo 2',system-ui,sans-serif; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff8e0; text-shadow:0 0 3px #1a1006, 0 1px 3px #1a1006;}
 /* UXC:END */
 
 </style>
