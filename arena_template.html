@@ -16388,6 +16388,14 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 @media (max-width:640px){ .settings-close{display:inline-flex; align-items:center; justify-content:center;} .settings-panel-title{position:sticky; top:-16px; z-index:2; background:inherit; padding:8px 0; margin-top:-8px;} }
 body.settings-open .dialogue-dock{display:none;}
 /* UXB:END */
+/* UXC:BEGIN 2026-12-07 (package UXC): the fight screen on a phone: HUD buttons 40 px, stat numbers on small board cards 11.5 px, playable hand cards ringed (docs/design/uxc-2026-12-07.md) */
+@media (max-width:640px){
+  #view-play .top-row-controls > .btn.small{min-height:40px; height:40px; min-width:40px;}
+  #appWrap:not(.mb2-raid) #view-play .top-row-controls .settings-btn, #appWrap:not(.mb2-raid) #view-play #settingsBtnHud{width:40px !important; height:40px !important; min-width:40px;}
+  .board-card .card-tile .atk, .board-card .card-tile .hp{font-size:11.5px !important;}
+}
+.hand-strip .card-tile.playable:not(.armed){box-shadow:0 0 0 2px color-mix(in srgb, var(--health) 55%, transparent), 0 0 10px color-mix(in srgb, var(--health) 45%, transparent);}
+/* UXC:END */
 
 </style>
 
