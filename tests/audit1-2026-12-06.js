@@ -8,7 +8,8 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), rd = f=> (fs.readFileSync.real || fs.readFileSync).call(fs, path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
 for(const f of ['run.js', 'lib.js', 'static.js', 'coverage.js', 'measure.js', 'bytes.js', 'budget.json']) ok(fs.existsSync(path.join(ROOT, 'tools/audit', f)), 'tools/audit/' + f + ' exists');
-ok(/AUDIT1/.test(rd('docs/CHANGELOG.md').slice(0, 6000)) && /audit1-2026-12-06/.test(rd('tests/run-all.sh')), 'CHANGELOG entry and run-all.sh line');
+// 2026-12-07 (coordinator): later entries push AUDIT1 past the first 6000 characters, so look for its own heading
+ok(/^## 2026-12-06 Package AUDIT1 /m.test(rd('docs/CHANGELOG.md')) && /audit1-2026-12-06/.test(rd('tests/run-all.sh')), 'CHANGELOG entry and run-all.sh line');
 const B = JSON.parse(rd('tools/audit/budget.json')), tol = 1 + B.tolerance_pct / 100;
 let sizes = null; try{ sizes = require('../tools/audit/bytes.js').sizes(); }catch(e){ ok(false, 'bytes.sizes() failed: ' + e.message); }
 if(sizes){ for(const k of Object.keys(B.bytes)){ ok(sizes[k] !== undefined, k + ' is built'); if(sizes[k] !== undefined) ok(sizes[k] <= B.bytes[k] * tol, `${k} is ${sizes[k]} bytes; budget ${B.bytes[k]} + ${B.tolerance_pct}% = ${Math.round(B.bytes[k] * tol)}`); } }

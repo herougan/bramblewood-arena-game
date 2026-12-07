@@ -5,6 +5,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 TESTFIX37 - audit1 finds its CHANGELOG entry by heading
+- `tests/audit1-2026-12-06.js` looked for "AUDIT1" in the first 6000 characters of the CHANGELOG; later entries pushed it out. It now matches the entry's own heading.
+
 ## 2026-12-07 Package SFX3 - sound outside the fight: packs by rarity, the Forge, progress, the map, a soft "nope"
 - Owner 08:26 ("beefup the sfx"), after SFX2. Audit of the moments outside the fight (`docs/design/sfx3-2026-12-07.md`). **Pack reveals** now sound their rarity: Common a plain pluck, Rare a brighter two-note, Epic a short shimmer, Legendary a shimmer and swell (about 1 s). A **new card** has its own chime (pack and rewards). **Forge**: levelling the Forge rings the anvil with embers; Melt / bulk melt hiss and sparkle down (was a fight cue). **Progress**: the XP bar's fill has a rising run; claiming an achievement, a quest or a reward rush has its own chime and coins. **Map**: a map's first look unrolls paper with a chime swell; a hidden node found flicks paper; entering a sub-map no longer plays the card-slap; the wandering merchant rings a shop bell. Daily / capsule Energy fills up; a saved deck clacks softly.
 - **Every refusal** (deny, about 20 places) is a soft low "nope" instead of two square-wave buzzes.
