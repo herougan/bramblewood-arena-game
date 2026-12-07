@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 TESTFIX35 - the Effects Lab plays again
+- The Lab's lifter (`tools/effects-lab/sync_fx_src.py`) cut `VFXC_WORDS` (a table over two lines) at its first newline, which left the Lab's copy of the game code a syntax error: 232 of 2456 Lab plays failed. It now matches a table whose first line leaves a `[` open, and refreshes tables too; `vfxcAt` has its own line; `DN_CRIT_MARK` / `FLOAT_ICON` are lifted. lab-errors: 0 of 2456 fail.
+
 ## 2026-12-07 TESTFIX34 - two unused texts out
 - `ui.eng35-one-value` / `ui.eng35-none` left the text table (MAPSKILL removed their last uses; game-texts flagged them). `tests/eng35-2026-11-07.js` re-pointed: 12 keys, and it reads the hashed `assets/js` scripts for the params helper (the asset split had made that check fail).
 ## 2026-12-07 Package UXC - the fight screen on a phone: 40 px HUD buttons, readable stats, playable cards ringed

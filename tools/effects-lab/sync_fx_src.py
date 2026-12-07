@@ -17,7 +17,9 @@ def block_end(src, i):
     # 2026-10-21 (package LAB2): a table opened with [ on its first line (const HATCH_CRACKS = [ ... ];) is matched on its brackets
     op, cl = '{', '}'
     if '{' not in src[i:nl]:
-        if src[i:nl].rstrip().endswith('['): op, cl = '[', ']'
+        # 2026-12-07 (coordinator, lab-errors): or any first line that leaves a [ open (const VFXC_WORDS = [[/poison/i, '#7bd35a'], ... over two lines);
+        # cutting it at the newline left fx-src.js a syntax error, so every lifted function went missing in the Lab
+        if src[i:nl].rstrip().endswith('[') or src[i:nl].count('[') > src[i:nl].count(']'): op, cl = '[', ']'
         else: return nl  # one-line declaration (e.g. const f = ()=> expr;)
     k = src.index(op, i); stack = []  # 'b' = brace, 't' = inside template-literal text
     while k < len(src):
@@ -45,7 +47,8 @@ def block_end(src, i):
         k += 1
     raise ValueError('unbalanced')
 
-decl = re.compile(r'^(?:function\s+(\w+)\s*\(|const\s+(\w+)\s*=\s*(?:\(\s*\(\s*\)\s*=>\s*\{|\{|\(\))|async function\s+(\w+)\s*\()', re.M)
+# 2026-12-07 (coordinator, lab-errors): + tables (const X = [ ...), so a table lifted wrongly before is refreshed too
+decl = re.compile(r'^(?:function\s+(\w+)\s*\(|const\s+(\w+)\s*=\s*(?:\(\s*\(\s*\)\s*=>\s*\{|\{|\(\)|\[)|async function\s+(\w+)\s*\()', re.M)
 changed = []
 for m in list(decl.finditer(fx))[::-1]:
     name = m.group(1) or m.group(2) or m.group(3)

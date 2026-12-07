@@ -58146,7 +58146,8 @@ function vfx7End(kind, battlefield, tiles){
 // Sun-shy, Purblind, Molting, Fencing, Pack, Pack Leader), each keyed to the skill's own event, drawn like VFX1207's nodes (fixed `.fx1206` spans, WAAPI transform / opacity, no filter /
 // blend / loop). Decorative: Effects Medium (about 60% of the pieces) and High; Low / None / reduced motion / a hidden tab draw nothing (the floating words and sounds stay).
 // A look is `fn(r, r2, sp, K)`: r the anchor card's box, r2 a second box (the castle, a target), sp the fight speed, K(n) the piece count for this Effects level. At most 6 looks in 400 ms, 28 live pieces.
-const vfxcLive = {a:[]}, vfxcAt = {a:[]};
+const vfxcLive = {a:[]};
+const vfxcAt = {a:[]}; // 2026-12-07 (coordinator): its own line, so the Effects Lab's lifter (sync_fx_src.py) copies it
 const vfxcK = n=> fxAtLeast('high') ? n : Math.max(1, Math.round(n*.6));
 // one piece: pts are [x, y, scale, opacity, rotateDeg] (evenly spaced), o {c colour, w / h size, text}
 function vfxcN(cls, x, y, pts, ms, delay, o){

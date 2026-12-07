@@ -293,3 +293,6 @@ vfxcCaveEcho
 VFXC_WASH
 vfxcRoundTag
 vfxcTitle
+# 2026-12-07 (coordinator, lab-errors): floatText reads the float icons
+DN_CRIT_MARK
+FLOAT_ICON
