@@ -10681,6 +10681,37 @@ void main(){
   }
   gl_FragColor = outc;
 }`;
+const FOIL_FRAG = COMMON + `
+uniform sampler2D u_tex; uniform vec2 u_texSize; uniform vec2 u_grid; uniform vec2 u_focus;
+vec3 hue(float h){ return clamp(abs(mod(h*6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); }
+void main(){
+  vec2 uv = vec2(gl_FragCoord.x/u_res.x, 1.0 - gl_FragCoord.y/u_res.y);
+  float ca = u_res.x/u_res.y, ia = u_texSize.x/u_texSize.y;
+  vec2 s = ca > ia ? vec2(1.0, ia/ca) : vec2(ca/ia, 1.0);
+  vec2 iu = u_focus*(1.0 - s) + uv*s;                       // object-fit: cover at the art's object-position
+  vec2 id = floor(iu*u_grid), cell = (id + 0.5)/u_grid;
+  vec4 art = texture2D(u_tex, cell); float lum = dot(art.rgb, vec3(0.299, 0.587, 0.114));
+  float t = u_time;
+  // the band: a diagonal stripe the pointer slides across (and turns a little); drifts slowly by itself
+  vec2 dir = normalize(vec2(0.75 + 0.35*u_mouse.y, 0.6));
+  float x = dot(cell - 0.5, dir) - 0.42*u_mouse.x - 0.12*sin(t*0.35);
+  float band = floor(clamp(1.0 - abs(x)/0.34, 0.0, 1.0)*4.0)/4.0;   // four steps, no smooth gradient
+  vec3 rb = hue(floor(fract(x*1.6 + 0.5*u_mouse.y + 0.3)*6.0)/6.0);  // six hue steps
+  float a = band*(0.24 + 0.40*lum)*u_int;
+  vec3 col = mix(rb, vec3(1.0), 0.25)*a;
+  // sparkles: a few bright art cells blink, as a one-cell plus
+  float sp = 0.0;
+  for(int k = 0; k < 5; k++){
+    vec2 o = k == 0 ? vec2(0.0) : k == 1 ? vec2(1.0, 0.0) : k == 2 ? vec2(-1.0, 0.0) : k == 3 ? vec2(0.0, 1.0) : vec2(0.0, -1.0);
+    vec2 c = id + o; float h = hash(c);
+    float on = step(1.0 - 0.02*u_int, h) * step(0.55, dot(texture2D(u_tex, (c + 0.5)/u_grid).rgb, vec3(0.299, 0.587, 0.114)));
+    float tw = pow(max(0.0, sin(t*1.7 + h*60.0)), 8.0);
+    sp = max(sp, on*tw*(k == 0 ? 1.0 : 0.55));
+  }
+  sp = floor(sp*3.0 + 0.5)/3.0;
+  col += vec3(sp); a = max(a, sp*0.9);
+  gl_FragColor = vec4(col, a)*art.a;
+}`;
 const MAP_KIND = {mtut:4, m21:9, mj:6, mf:0, mb:12, mg:3, mu:0, mp:1, mc:12, mw:7, mk:6, mh:4, mr:0, ml:4, mt:5, md:4, mpd:4  , my:0, m1:4, m2:1, m3:2, m4:3, m5:4, m6:5, m7:6, m8:7, m9:8, m10:9, m11:10, me:10, m12:3, m13:4, m14:10, m22:5, m23:4, m24:4};
 const layers = new Set();
 let raf = null, t0 = performance.now();
@@ -10704,8 +10735,8 @@ function isSupported(){
   return supported;
 }
 let pointer = [0, 0];
-let pointerClient = null;
-window.addEventListener('pointermove', e=>{ pointer = [(e.clientX/innerWidth)*2 - 1, (e.clientY/innerHeight)*2 - 1]; pointerClient = [e.clientX, e.clientY]; }, {passive:true, capture:true});
+let pointerClient = null, fingerClient = null;
+window.addEventListener('pointermove', e=>{ pointer = [(e.clientX/innerWidth)*2 - 1, (e.clientY/innerHeight)*2 - 1]; pointerClient = fingerClient = [e.clientX, e.clientY]; }, {passive:true, capture:true});
 window.addEventListener('deviceorientation', e=>{ if(e.gamma == null) return; pointer = [Math.max(-1, Math.min(1, e.gamma/30)), Math.max(-1, Math.min(1, (e.beta-40)/30))]; pointerClient = null; }, {passive:true});
 function mount(host, opts){
   opts = opts || {};
@@ -10713,20 +10744,20 @@ function mount(host, opts){
   const cv = document.createElement('canvas');
   cv.className = 'bw-shader ' + (opts.className || '');
   cv.setAttribute('aria-hidden', 'true');
-  const scene = opts.preset === 'scene';
+  const scene = opts.preset === 'scene', isFoil = opts.preset === 'foil';
   const gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: !scene, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power'});
   if(!gl) return null;
   let prog;
-  try{ prog = program(gl, scene ? SCENE_FRAG : MAP_FRAG); }catch(e){ console.warn('[shaders]', e.message); return null; }
+  try{ prog = program(gl, scene ? SCENE_FRAG : isFoil ? FOIL_FRAG : MAP_FRAG); }catch(e){ console.warn('[shaders]', e.message); return null; }
   gl.useProgram(prog);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = n=> gl.getUniformLocation(prog, n);
-  const u = {res: U('u_res'), time: U('u_time'), mouse: U('u_mouse'), int: U('u_int'), kind: U('u_kind'), tint: U('u_tint'), tex: U('u_tex'), texSize: U('u_texSize'), focus: U('u_focus'), depthTex: U('u_depthTex'), hasDepth: U('u_hasDepth'),
+  const u = {res: U('u_res'), time: U('u_time'), mouse: U('u_mouse'), int: U('u_int'), kind: U('u_kind'), tint: U('u_tint'), tex: U('u_tex'), texSize: U('u_texSize'), focus: U('u_focus'), grid: U('u_grid'), depthTex: U('u_depthTex'), hasDepth: U('u_hasDepth'),
     lights: U('u_lights'), lightCol: U('u_lightCol'), felt: U('u_felt'), wave: U('u_wave'), waveCol: U('u_waveCol'), cards: U('u_cards'), ncards: U('u_ncards')};
   if(!scene){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.kind, opts.kind || 0); gl.uniform1f(u.felt, opts.felt ? Number(opts.felt) : 0); }
-  const layer = {shadowSel: opts.shadows || null, host, cv, gl, u, scene, ready: !scene, scale: opts.scale || (scene ? 0.75 : 0.5), intensity: opts.intensity == null ? 1 : opts.intensity, w: 0, h: 0, mouse: [0,0], lights: []};
+  const layer = {shadowSel: opts.shadows || null, host, cv, gl, u, scene, foil: isFoil, ready: !scene && !isFoil, scale: opts.scale || (scene ? 0.75 : 0.5), intensity: opts.intensity == null ? 1 : opts.intensity, w: 0, h: 0, mouse: [0,0], lights: []};
   layer.flash = (x, y, color, strength, radius, life)=>{
     layer.lights.push({x, y, c: color || [1, 0.85, 0.6], s: strength == null ? 0.6 : strength, r: radius || 0.35, life: life || 520, t0: performance.now()});
     if(layer.lights.length > 4) layer.lights.shift();
@@ -10783,7 +10814,7 @@ function loop(now){
   frameNo++;
   layers.forEach(l=>{
     const busyFx = (l.lights && l.lights.length) || l.waveState;
-    if(!busyFx && (frameNo & 1) && l.ready && l.w) return;
+    if(!busyFx && (frameNo & (l.foil ? 3 : 1)) && l.ready && l.w) return;
     if(!l.host.isConnected || !l.cv.isConnected){ destroy(l); return; }
     if(document.hidden || !l.ready) return;
     const r = l.host.getBoundingClientRect();
@@ -10791,8 +10822,9 @@ function loop(now){
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(r.width * dpr * l.scale)), h = Math.max(1, Math.round(r.height * dpr * l.scale));
     if(w !== l.w || h !== l.h){ l.cv.width = w; l.cv.height = h; l.w = w; l.h = h; l.gl.viewport(0, 0, w, h); }
-    const pt = pointerClient ? [Math.max(-2, Math.min(2, (pointerClient[0] - r.left) / r.width * 2 - 1)), Math.max(-2, Math.min(2, (pointerClient[1] - r.top) / r.height * 2 - 1))] : pointer;
-    l.mouse[0] += (pt[0] - l.mouse[0]) * 0.08; l.mouse[1] += (pt[1] - l.mouse[1]) * 0.08;
+    const pc = l.foil ? fingerClient : pointerClient;
+    const pt = pc ? [Math.max(-2, Math.min(2, (pc[0] - r.left) / r.width * 2 - 1)), Math.max(-2, Math.min(2, (pc[1] - r.top) / r.height * 2 - 1))] : l.foil ? [0, 0] : pointer;
+    const ease = l.foil ? 0.3 : 0.08; l.mouse[0] += (pt[0] - l.mouse[0]) * ease; l.mouse[1] += (pt[1] - l.mouse[1]) * ease;
     const gl = l.gl, u = l.u;
     gl.uniform2f(u.res, w, h); gl.uniform1f(u.time, t); gl.uniform2f(u.mouse, l.mouse[0], l.mouse[1]); gl.uniform1f(u.int, l.intensity);
     if(!l.scene){
@@ -10860,7 +10892,30 @@ function precompile(){
     poll();
   });
 }
-const api = {mount, destroyAll, reattach, isSupported, precompile, MAP_KIND, _layers: layers};
+const FOIL_NONE = ['starter', 'common', 'uncommon', 'quest'], FOIL_LIGHT = ['rare', 'veryrare', 'superrare'];
+function foilStrength(tier, shiny){ return shiny ? 1 : FOIL_NONE.includes(tier || 'common') ? 0 : FOIL_LIGHT.includes(tier) ? 0.5 : 1; }
+let foilLayer = null;
+function foilOff(){ if(foilLayer) destroy(foilLayer); foilLayer = null; }
+function foil(host, opts){
+  opts = opts || {}; const img = host && host.querySelector('img'), k = foilStrength(opts.tier, opts.shiny);
+  if(!img || !k) return foilOff(), null;
+  let l = foilLayer && layers.has(foilLayer) ? foilLayer : null;
+  if(l) reattach(l, host); else if(!(l = foilLayer = mount(host, {preset: 'foil', className: 'vfxe-foil', scale: 0.5}))) return null;
+  l.intensity = k; l.ready = false;
+  const go = ()=>{
+    if(foilLayer !== l || !layers.has(l) || !img.naturalWidth) return;
+    const gl = l.gl; l.tex = l.tex || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, l.tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }catch(e){ return foilOff(); }
+    const w = img.naturalWidth, h = img.naturalHeight, m = Math.ceil(Math.max(w, h) / 96), apy = parseFloat(img.style.getPropertyValue('--apy'));
+    gl.uniform1i(l.u.tex, 0); gl.uniform2f(l.u.texSize, w, h); gl.uniform2f(l.u.grid, w / m, h / m); gl.uniform2f(l.u.focus, 0.5, isFinite(apy) ? apy / 100 : 0.5);
+    l.ready = true;
+  };
+  if(img.complete) go(); else img.addEventListener('load', go, {once: true});
+  return l;
+}
+const api = {mount, destroyAll, reattach, isSupported, precompile, foil, foilOff, foilStrength, MAP_KIND, _layers: layers};
 if(root) root.BramblewoodShaders = api;
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package VFXE - a holographic foil shader on the card close-up
+- Owner 14:13 ("one additional vfx/card vfx/shader"). The card close-up (Codex, deck editor) now shines: a rainbow band slides with the mouse or finger over the art and a few bright pixels sparkle, all in the art's own pixel steps. Rare cards get a light sheen, Epic and up the full one, any foil or Shiny copy always full; Commons none.
+- Real WebGL: a third layer kind in `bramblewood-shaders.js` (`foil` / `foilOff` / `foilStrength`), one GL context for the page, freed when the close-up closes; about 15 fps at half resolution. Effects Medium and up with shaders on; Low keeps the CSS foil, None and reduced motion move nothing, no WebGL falls back to the CSS foil.
+- Lab `fun-vfxe-foil` (5 variants), catalogue section, `tests/vfxe-2026-12-07.js`.
+
 ## 2026-12-07 TESTFIX36 - merge fixes for UXE and VFXD
 - The empty default deck (UXE 5) is reverted: 54 tests and the shot tool start fights on a fresh profile with the old fallback deck (11 of 17 sampled failed with no match). The creature idles keep at most 2 live at High and 1 at Medium (at 4x CPU, 3 live added 1.0 s of long tasks in 4.5 s; with 2, on and off measure the same). `tests/sfx2-2026-12-07.js` finds its CHANGELOG entry by heading, not in the first 3000 characters.
 

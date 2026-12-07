@@ -11414,6 +11414,10 @@
 .vfxd-streak{width:3px; height:60px; transform-origin:50% 100%; border-radius:2px; background:linear-gradient(rgba(255,244,214,0), rgba(255,236,190,.75) 70%, #fffbe8);}
 .vfxd-glint{width:11px; height:11px; background:linear-gradient(90deg, transparent 40%, #eef6ff 50%, transparent 60%) center / 100% 2px no-repeat, linear-gradient(0deg, transparent 40%, #eef6ff 50%, transparent 60%) center / 2px 100% no-repeat, radial-gradient(circle, #ffffff 0 18%, rgba(169,191,214,.6) 30%, transparent 55%);}
 /* VFXD:END */
+/* VFXE:BEGIN */
+/* 2026-12-07 (package VFXE): the close-up's holographic foil canvas sits over the art (under the frame and numbers, like VFXD's idles); its own pixels stay square */
+.card-tile .ico > .vfxe-foil{z-index:1; image-rendering:pixelated;}
+/* VFXE:END */
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}

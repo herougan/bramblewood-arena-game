@@ -588,3 +588,4 @@ run node tests/uxd-2026-12-07.js   # 2026-12-07 (package UXD): non-fight screens
 run node tests/uxb-2026-12-07.js   # 2026-12-07 (package UXB): one .chip class, sign-in banner on the first screen only, no clipping in German / Tamil, page fades off with reduced motion
 run node tests/uxc-2026-12-07.js   # 2026-12-07 (package UXC): fight HUD 40 px, stat numbers >= 11 px, playable cards ringed
 run node tests/uxe-2026-12-07.js   # 2026-12-07 (package UXE): compact Home tiles, one Arena status row, coach tip docked clear of the board, empty default deck
+run node tests/vfxe-2026-12-07.js   # 2026-12-07 (package VFXE, owner 14:13): the close-up's foil shader (strength by rarity / Shiny, one GL context reused and freed on close, none at Low / reduced motion, Lab entry)
