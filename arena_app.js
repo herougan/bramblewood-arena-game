@@ -50866,6 +50866,15 @@ function showCoachTip(tip, anchorEl){
     // 2026-12-07 (package UXC): on a phone a passive tip never sits over the fight HUD row (speed, log, Settings, Forfeit): it drops below it
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
+    // 2026-12-07 (package UXE): on a phone a passive tip that would sit over the board docks as a slim banner between the board and your hand (left of Pass), so it covers no unit and no landing slot; Got it stays a 40 px target
+    b.classList.remove('uxe-dock');
+    if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      if(br && hr && hr.height > 0 && y < br.bottom && y + bh > br.top){
+        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        const dh = b.offsetHeight, dy = hr.top - dh - 6;
+        if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
+        else b.classList.remove('uxe-dock'); } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} } // 2026-11-19 (package REL3): a second ring
     b.classList.toggle('below', below);
