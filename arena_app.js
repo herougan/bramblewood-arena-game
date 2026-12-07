@@ -2256,7 +2256,7 @@ PASSIVE_DEFS.push({key:'waterBolt', category:'evergreen', label:TX('ui.skn-water
 Object.assign(SKILL_ICON, {waterBolt:'💧'}); // not shared with another skill (Wash is 💦)
 // Grant's skills: the ones with a price row (canonical/skill-costs.json grant.<key>), so every Grant on a card is priced; t.skill names it and
 // t[t.skill] holds its value (true for a plain skill), the shape the engine and the price table read.
-function eng50GrantChoices(){ try{ return (SKILL_COSTS_TABLE.actions || []).filter(a=> /^grant\.[a-z]/.test(a.id)).map(a=> a.id.slice(6)).filter(k=> PASSIVE_DEFS.some(p=> p.key === k)); }catch(e){ return []; } }
+function eng50GrantChoices(){ try{ if(!bwDataReady('skill-costs')) bwData('skill-costs').then(()=>{}, ()=>{}); /* 2026-12-07 (AUDIT2): the list is empty until the table loads; the next render has it */ return (SKILL_COSTS_TABLE.actions || []).filter(a=> /^grant\.[a-z]/.test(a.id)).map(a=> a.id.slice(6)).filter(k=> PASSIVE_DEFS.some(p=> p.key === k)); }catch(e){ return []; } }
 function eng50GrantText(t){ const k = t && t.skill; if(!k) return ''; const p = PASSIVE_DEFS.find(x=> x.key === k), v = t[k];
   return ((p && p.label) || k) + (typeof v === 'number' && v > 0 && !(p && p.kind === 'boolean') ? ' ' + v : ''); }
 // ==== Package ENG24 (2026-11-04, owner 11-04 22:34 in docs/decisions.json; rules in bramblewood-engine.js, prices in canonical/skill-costs.json):
@@ -22685,6 +22685,33 @@ function simulateReferenceFight(mapId, node, games, opts){
   return {wins, losses, draws: games - wins - losses, n: games, win: wins / Math.max(1, games), avgRounds: wins ? winRounds / wins : null, hpLost: lost / Math.max(1, games),
     stage: ctx.ref.stage, deckMap: ctx.ref.deckMap, level: ctx.ref.level, deck: ctx.ref.deck, cpu: ctx.cpu, hp: ctx.sc.hp, shield: ctx.sc.shield, overridden: ctx.sc.overridden};
 }
+// 2026-12-07 (package AUDIT2): SKILL_COSTS_TABLE (426 KB) and REF_DECK_SETS (346 KB) are not in the shipped app script. The build writes each as
+// assets/js/<name>.<hash>.js (sets window.__BW_DATA[name]; a plain script tag, so it also works over file://) and lists the URLs in BW_DATA_URLS; the two
+// consts start empty and bwData(name) fills them (Object.assign) on first need. A source / inline build has no URLs and the tables stay inline.
+// The screens that read them are gated below (bwGate: the first call waits for the file, later calls run at once). Node tests / tools read this file's source.
+const BW_DATA_URLS = /*BW-DATA-URLS*/{}/*BW-DATA-URLS-END*/;
+const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
+function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
+function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
+function bwDataApply(name){ if(BW_DATA_LOADED[name]) return; Object.assign(name === 'ref-decks' ? REF_DECK_SETS : SKILL_COSTS_TABLE, __BW_DATA[name]); BW_DATA_LOADED[name] = true; if(name === 'skill-costs') SB_SC = null; }
+function bwData(name){
+  if(bwDataReady(name)) return Promise.resolve();
+  if(typeof __BW_DATA !== 'undefined' && __BW_DATA[name]){ bwDataApply(name); return Promise.resolve(); }
+  return BW_DATA_PENDING[name] || (BW_DATA_PENDING[name] = new Promise((res, rej)=>{
+    const s = document.createElement('script'); s.src = BW_DATA_URLS[name];
+    s.onload = ()=>{ try{ bwDataApply(name); res(); }catch(e){ delete BW_DATA_PENDING[name]; rej(e); } };
+    s.onerror = ()=>{ delete BW_DATA_PENDING[name]; rej(new Error('data file did not load: ' + name)); };
+    document.head.appendChild(s); }));
+}
+// fn waits for the named data files on its first call (when(...) says it needs them); a file that fails to load lets fn run on the empty table, as before the build split.
+function bwGate(names, fn, when){ return function(){
+  if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
+  const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
+openCardEditor = bwGate(['skill-costs'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
+renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks'], startProFight); pl2ProPreview = bwGate(['ref-decks'], pl2ProPreview);
+checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
+renderConquestSubTab = bwGate(['ref-decks'], renderConquestSubTab, ()=> adminModeEnabled || PRO_KEY_RE.test(conquestSelectedNodeKey || ''));
+startConquestMatch = bwGate(['ref-decks'], startConquestMatch, (m, n, o)=> adminModeEnabled || !!(o && o.refSet));
 // 2026-10-25 (package PREF, owner 10-25 17:53: "Can I toggle on a mode to use that map's reference deck as well - to override my deck."; 22:36
 // REF-2: "all Level 0 at Map 0, +1 level to 5 random cards per map"): the reference sets a fight can hand you instead of your deck. 'map' is the
 // map's reference deck above (referenceDeckFor, the one the road measure plays, at referencePlayerLevel). The others are files in

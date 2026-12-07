@@ -408,7 +408,9 @@ def _path_art_any(rel):
 app_src = _re.sub(r"art:'(art/raids/[a-z0-9_-]+\.(?:svg|png))'", lambda m: "art:'%s'" % _path_art_any(m.group(1)), app_src)
 app_src = sub_once(app_src, "__RAID_BOSSES__", raid_bosses_literal)
 # 2026-10-21 (package CX5): the canonical skill-cost table the hub folds into (tools/hub/apply_skill_costs.js), read by SkillCosts.make
-app_src = sub_once(app_src, "__SKILL_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False))
+# 2026-12-07 (package AUDIT2): the shipped build keeps this table (426 KB) and REF_DECK_SETS (346 KB) out of the app script; see the data files below
+_skill_costs_json = json.dumps(json.load(open(SCRATCH + "canonical/skill-costs.json", encoding="utf-8")), ensure_ascii=False)
+app_src = sub_once(app_src, "__SKILL_COSTS__", _skill_costs_json if os.environ.get("BW_INLINE") == "1" else "bwDataInit('skill-costs')")
 # 2026-10-23 (package HUB2): card upgrade and Forge costs (canonical/upgrade-costs.json); the hub Costs tab edits it, tools/fold_upgrade_costs.js folds the edits back
 app_src = sub_once(app_src, "__UPGRADE_COSTS__", json.dumps(json.load(open(SCRATCH + "canonical/upgrade-costs.json", encoding="utf-8")), ensure_ascii=False))
 # 2026-10-22 (package MP): which cards belong to which map (canonical/map-pools.json); the admin's live edits (card_overrides __cfg:map-pools:<id>) win over it at load, tools/fold_map_pools.js folds them back
@@ -690,6 +692,16 @@ def _js_asset(name, text):
     _written.add(path)
     return "assets/" + rel
 if not INLINE:
+    # 2026-12-07 (package AUDIT2): the two big tables as hashed data files fetched on first use (bwData in arena_app.js); the source keeps REF_DECK_SETS
+    # between its markers (the balance tools bake and read it there), so it is cut out here, not moved
+    _RS, _RE = "/*REF-DECK-SETS-START*/", "/*REF-DECK-SETS-END*/"
+    _a = out.index(_RS) + len(_RS); _b = out.index(_RE, _a)
+    _data_urls = {"ref-decks": _js_asset("ref-decks", '(window.__BW_DATA=window.__BW_DATA||{})["ref-decks"]=' + out[_a:_b] + ";\n"),
+                  "skill-costs": _js_asset("skill-costs", '(window.__BW_DATA=window.__BW_DATA||{})["skill-costs"]=' + _skill_costs_json + ";\n")}
+    out = out[:_a] + "bwDataInit('ref-decks')" + out[_b:]
+    _U0, _U1 = "/*BW-DATA-URLS*/", "/*BW-DATA-URLS-END*/"
+    _a = out.index(_U0) + len(_U0); _b = out.index(_U1, _a)
+    out = out[:_a] + json.dumps(_data_urls) + out[_b:]
     _EB, _EE = '<script id="bwEngineBlock">', "</script>"
     _a = out.index(_EB) + len(_EB); _b = out.index(_EE, _a)
     _blk = out[_a:_b]; _k = _blk.index("/*BW_ENGINE_END*/")

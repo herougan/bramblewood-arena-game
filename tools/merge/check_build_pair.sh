@@ -13,7 +13,8 @@ miss=0; named=""
 for f in $(grep -o 'src="assets/js/[^"]*"' index.html | sed 's/src="//;s/"$//'); do
   named="$named $f"; [ -f "$f" ] || { echo "BUILD PAIR MISMATCH: index.html names $f, which is not in the repo (rebuild and commit assets/js)"; miss=1; }
 done
-for f in assets/js/*.js; do [ -f "$f" ] || continue; case "$f" in assets/js/engine-text.*) continue;; esac; case " $named " in *" $f "*) ;; *) echo "BUILD PAIR MISMATCH: $f is not named by index.html (stale; rebuild)"; miss=1;; esac; done
+for f in assets/js/*.js; do [ -f "$f" ] || continue; case "$f" in assets/js/engine-text.*) continue;; assets/js/skill-costs.*|assets/js/ref-decks.*) grep -qF "$f" assets/js/app.*.js || { echo "BUILD PAIR MISMATCH: $f is not named by the app script (stale; rebuild)"; miss=1; }; continue;; esac; # 2026-12-07 (AUDIT2): the lazy data files are named by the app script, not index.html
+   case " $named " in *" $f "*) ;; *) echo "BUILD PAIR MISMATCH: $f is not named by index.html (stale; rebuild)"; miss=1;; esac; done
 [ -z "$named" ] && { echo "note: index.html names no assets/js script (inline build)"; }
 [ $miss = 1 ] && exit 1
 echo "scripts ok ($(echo $named | wc -w) external)"
