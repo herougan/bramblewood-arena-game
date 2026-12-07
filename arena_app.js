@@ -6738,6 +6738,7 @@ const SoundKit = (()=>{
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
   const DUCK = {castleCollapse:[0.35, 1100], bossSting:[0.35, 1200], earthquakeTone:[0.45, 700], overwhelmTone:[0.5, 500], boom:[0.55, 350], victory:[0.3, 2600],
     defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
+  const GAP = {swarmBuzz: 260}; // 2026-12-07 (package SFX2): Swarm's buzz plays at most once in GAP ms, however many units
   const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0};
   const perfNow = ()=> typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
   function cueGate(name, fn){
@@ -6745,7 +6746,7 @@ const SoundKit = (()=>{
       if(cue) return fn.apply(this, a); // a cue inside a cue is part of it
       const now = perfNow(), h = lastAt[name] || (lastAt[name] = []);
       while(h.length && now - h[0] > REPEAT_WIN) h.shift();
-      if(h.length && (now - h[h.length - 1] < REPEAT_MS || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
+      if(h.length && (now - h[h.length - 1] < (GAP[name] || REPEAT_MS) || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
       h.push(now);
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);

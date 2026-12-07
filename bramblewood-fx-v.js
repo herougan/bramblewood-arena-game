@@ -1718,6 +1718,8 @@ Object.assign(CUES, {
   douseTone(P){ P.fnoise(0.22, 0.055, {type:'highpass', freq:3000, freqEnd:1500, attack:0.01}); P.sweep(1200, 1800, 0.06, 'sine', 0.045, 0.12); },
   rollTone(P){ [0, 0.09].forEach(d=> P.fnoise(0.05, 0.08, {type:'lowpass', freq:600, attack:0.003, delay:d})); P.tone(1320, 0.08, 'triangle', 0.045, 0.18); },
   resistTone(P){ P.tone(1568, 0.12, 'sine', 0.045); P.tone(2349, 0.1, 'sine', 0.03, 0.04); P.fnoise(0.06, 0.04, {type:'highpass', freq:4500, attack:0.002}); },
+  // Swarm: a light insect flutter (band-passed wing grains over a faint hum); SoundKit plays it at most once in 260 ms (GAP), however many units
+  swarmBuzz(P){ for(let i = 0; i < 8; i++) P.fnoise(0.03, 0.13, {type:'bandpass', freq:i % 2 ? 2900 : 2300, q:5, attack:0.004, delay:i*0.026}); P.tone(520, 0.2, 'triangle', 0.025); P.tone(560, 0.16, 'triangle', 0.018, 0.05); },
 });
 M.CUES = Object.keys(CUES);
 // a cue one tick later (as snd), panned to where it happens when that element is on the board
@@ -1730,7 +1732,17 @@ function sfx2Event(ev, env, rm){
     if(c && env.once('sfx2-' + K + ':' + u)) sndAt(el(u), c);
     return; }
   if(T === 'witherTick'){ if(env.once('sfx2-wither')) sndAt(el(ev.uid), 'witherTickTone'); return; } // one a round, however many units wither
+  if(T !== 'hit') return;
+  const af = fx(ev.attDefId);
+  // Swarm attacks with its bonus up (the game's bug crawl has no cue), once a round a unit
+  if(af.swarm && (ev.dmg || 0) > 0 && !ev.source && ev.attUid != null && swarmOf(ev.attUid) > 0 && env.once('sfx2-swarm' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 120), ()=> sndAt(el(ev.attUid), 'swarmBuzz'));
 }
+const swarmOf = (uid, defId)=>{ try{ return typeof liveSwarmBonus === 'function' ? liveSwarmBonus(defId ? {uid, defId} : {uid}) || 0 : 0; }catch(e){ return 0; } };
+// Swarm grows (no event: its bonus is read off each Swarm unit as the board draws, like Lone Wolf's): one buzz when a bonus rises, per fight and unit
+function swarmSync(root, env){ const m = env.match; if(!m || !root || !root.querySelectorAll) return; const seen = memo(m).swarm || (memo(m).swarm = new Map()); let up = null;
+  (root.matches && root.matches('.board-card[data-uid]') ? [root] : [...root.querySelectorAll('.board-card[data-uid]')]).forEach(card=>{ const id = card.getAttribute('data-defid'); if(!env.fxOf(id).swarm) return;
+    const uid = card.getAttribute('data-uid'), v = swarmOf(Number(uid), id), was = seen.get(uid); seen.set(uid, v); if(was != null && v > was && !up) up = card; });
+  if(up) sndAt(up, 'swarmBuzz'); }
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
 M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ fx1205Event(ev, env, {level:'low'}, true); sfx2Event(ev, env, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
@@ -1760,7 +1772,7 @@ M.onEvent = function(ev, env){
 M.hooks.matchUI = (m, env)=> fieldSync(m, env);
 const CAGED = new WeakSet();
 M.hooks.boardRendered = (m, env)=>{
-  fieldSync(m, env); tokenSync(document.getElementById('battlefieldEl'), env); loneSync(document.getElementById('battlefieldEl'), env); // + VFX2's token ticks, VFX3's Lone Wolf
+  fieldSync(m, env); tokenSync(document.getElementById('battlefieldEl'), env); loneSync(document.getElementById('battlefieldEl'), env); swarmSync(document.getElementById('battlefieldEl'), env); // + VFX2's token ticks, VFX3's Lone Wolf, SFX2's Swarm
   // the Caged Fight: the cage is placed before the fight (no replayed event), so its slam plays the first time it is on screen
   if(m && m.caged && !CAGED.has(m) && !document.querySelector('.vs-screen')){
     const cages = [...document.querySelectorAll('#battlefieldEl .board-card .cage-bars')].map(b=> b.closest('.board-card')).filter(Boolean);
@@ -1776,7 +1788,7 @@ function tokenSync(root, env){ const m = env.match; if(!m || !root || !root.quer
     TOKS.forEach(f=>{ const b = card.querySelector('.abadge.' + f), key = uid + ':' + f; if(!b){ seen.delete(key); return; }
       const v = parseInt(String(b.textContent).replace(/\D+/g, ''), 10) || 0, was = seen.get(key); seen.set(key, v); if(was > v) ticks.push(b); }); });
   if(ticks.length) later(()=>{ snd('tokenTock'); ticks.slice(0, 6).forEach(b=>{ if(b.isConnected) M.tokenTick(b, {level:env.level}); }); }, 0); }
-M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); };
+M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); swarmSync(el, env); };
 // bossEntrance (arena_app.js) as a boss's versus opener closes; the raid's opener (startRaidFullBattle) for a raid part
 // 2026-11-29 (VFX4): the family by fight key (bossFamily), after the crown has landed (bossArrive below)
 M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level:env.level}), 750); };
