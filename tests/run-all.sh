@@ -594,3 +594,4 @@ run node tests/uxg-2026-12-08.js   # 2026-12-08 (package UXG): first-skirmish la
 run node tests/uxh-2026-12-08.js   # 2026-12-08 (package UXH): node-panel bubbles dock, coach tip over the hand, panel labels, no sub-nav poll
 run node tests/vfxe-2026-12-07.js   # 2026-12-07 (package VFXE, owner 14:13): the close-up's foil shader (strength by rarity / Shiny, one GL context reused and freed on close, none at Low / reduced motion, Lab entry)
 run node tests/engprev1-2026-12-07.js   # 2026-12-07 (package ENGPREV1): swingTargets (the loop's own aim, read-only): each reason, no RNG drawn, the loop's swing always among its targets; the landing preview shows it
+run node tests/engprev2-2026-12-08.js   # 2026-12-08 (package ENGPREV2): swingTargets' extras (swingExtras, the loop's own pick): Cleave / Octolash / Bulldoze, no RNG drawn, the loop's extra strikes always among them over 24 seeds; the landing slot joins them with " + "

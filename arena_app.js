@@ -42826,10 +42826,11 @@ function renderBoard(opts){
     if(key && m._landCache && m._landCache.key === key) landFaces = m._landCache.faces;
     else { legalForViewer.forEach(sl=>{ let r = null; try{ r = m.engine.swingTargets(m.players, viewerPid, sl, armedDef); }catch(e){} if(!r) return;
         const nm = t=> t.kind === 'hq' ? '\u{1F3F0}' : t.kind === 'miss' ? TX('ui.engprev-miss') : fogged(t) ? '?' : ((defs[t.defId] || {}).name || '?');
-        const names = r.targets.map(nm), dg = r.targets.filter(t=> t.dodge && !fogged(t)); // dodge.sure: always misses (💨 a roll, 🚫 a sure miss)
-        landFaces.set(sl, {text: (r.random ? '?' : names.join(' + ') || '—') + (dg.some(t=> t.dodge.sure) ? ' \u{1F6AB}' : '') + (dg.some(t=> !t.dodge.sure) ? ' \u{1F4A8}' : ''),
+        const names = r.targets.map(nm), xn = (r.extras || []).map(nm), dg = r.targets.concat(r.extras || []).filter(t=> t.dodge && !fogged(t)); // dodge.sure: always misses (💨 a roll, 🚫 a sure miss)
+        const all = names.concat(xn).join(' + '), plus = xn.length ? ' + ' + xn.join(' + ') : ''; // ENGPREV2 (2026-12-08): + Cleave / Octolash / Bulldoze extras, joined as Trident's lines
+        landFaces.set(sl, {text: (r.random ? '?' : all || '—') + (dg.some(t=> t.dodge.sure) ? ' \u{1F6AB}' : '') + (dg.some(t=> !t.dodge.sure) ? ' \u{1F4A8}' : ''),
           picks: r.random && names.length <= 2 ? names.join(' / ') : '', // no tooltip on touch: two picks show on a second line
-          title: [r.random ? TX('ui.engprev-random', {list: names.join(', ')}) : names.join(' + ')].concat(dg.map(t=> TX(t.dodge.sure ? 'ui.engprev-sure-miss' : 'ui.engprev-dodge', {name: nm(t)}))).join(' · ')}); });
+          title: [r.random ? TX('ui.engprev-random', {list: names.join(', ')}) + plus : all].concat(dg.map(t=> TX(t.dodge.sure ? 'ui.engprev-sure-miss' : 'ui.engprev-dodge', {name: nm(t)}))).join(' · ')}); });
       m._landCache = key ? {key, faces: landFaces} : null; } }
   function slotRowHTML(pl, rows, dance, scatter, nextDanceStyle){
     const bySlot = new Map(), hugeTail = new Set(); // HUGE1 (2026-12-02): a Huge unit is drawn once, shifted over its two slots; its tail cell is an empty spacer
