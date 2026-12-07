@@ -15,7 +15,7 @@ Headline changes only, newest first. The detail lives in git history, `MASTER.md
 - Lab: 8 entries (`fun-vfxd-*`), catalogue section, `tests/vfxd-2026-12-07.js`. Proposals prop-16 to 18, 20 to 23 are `existing`.
 
 ## 2026-12-07 TESTFIX35 - the Effects Lab plays again
-- The Lab's lifter (`tools/effects-lab/sync_fx_src.py`) cut `VFXC_WORDS` (a table over two lines) at its first newline, which left the Lab's copy of the game code a syntax error: 232 of 2456 Lab plays failed. It now matches a table whose first line leaves a `[` open, and refreshes tables too; `vfxcAt` has its own line; `DN_CRIT_MARK` / `FLOAT_ICON` are lifted. lab-errors: 0 of 2456 fail.
+- The Lab's lifter (`tools/effects-lab/sync_fx_src.py`) cut `VFXC_WORDS` (a table over two lines) at its first newline, which left the Lab's copy of the game code a syntax error: 232 of 2456 Lab plays failed. It now matches a table whose first line leaves a `[` open, and refreshes every top-level const (VFXD made `vfxcLanes` a Map); `vfxcAt` has its own line; `DN_CRIT_MARK` / `FLOAT_ICON` are lifted. lab-errors: 0 of 2456 fail.
 
 ## 2026-12-07 Package UXD - the screens outside the fight: Shop leads with packs, calmer Forge, no Camp gap
 - Owner 08:26 ("improve the uiux"), pass 4 (audit `docs/design/uxd-2026-12-07.md`). Shop: one short line plus an info toggle, packs first (the wandering merchant moves below them). Forge: Cobble docks at the bottom edge (it covered the intro); the extras button, deck scope and Sort are chips. Camp: the 130 px gap above My Decks is gone. Profile: the level shows once. Sub-nav rows snap and open on the current tab. Map: the title is a small chip on a phone's first look. Raid teasers shrink; the Home Shops line keeps its icon.
