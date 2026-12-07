@@ -58376,7 +58376,7 @@ function vfxdScree(el){
   if(!el || !vfx7Draws()) return 0;
   vfx7Later(el, r=>{ const sp = vfx7Speed(), x = r.left + r.width/2, y = r.bottom - 2, z = Math.max(6, r.width*.08); // from the card's bottom edge, so the chips tumble off below it
     for(let i = 0; i < vfxcK(5); i++){ const s = i % 2 ? 1 : -1, dx = s*r.width*(.3 + .1*(i >> 1)); vfxcN('vfxc-chip', x + s*r.width*.1, y, [[0, 0, .5, 0, 0], [dx*.5, -6 - 3*i, 1, 1, s*90], [dx, 14 + 3*i, .8, 0, s*220]], 560/sp, (40 + i*25)/sp, {c:'#8b7f70', w:z, h:z*.8}); }
-    vfxcN('vfx7-dust', x, y, [[0, 0, .8, 0], [0, -4, 2.4, .9], [0, -10, 3.4, 0]], 600/sp, 60/sp); });
+    vfxcN('vfxd-puff', x, y, [[0, 0, .8, 0], [0, -4, 2.4, .9], [0, -10, 3.4, 0]], 600/sp, 60/sp); }); // its own puff (VFX1207's landing keeps its two dust chips)
   return 1;
 }
 // prop-17 Skyfall: one thin streak falls from the field's top onto the target with FX1206's rock and lands with the blow (impact: ms to the blow); one element, no trail canvas
