@@ -198,7 +198,8 @@ Verbatim (08:26): "you got the next 8 hours to improve the uiux of the game and 
 - [x] TESTFIX34 / 35: unused eng35 texts out; the Effects Lab plays again (232 → 0 failing plays)
 - [x] VFXD (shipped c891e0c8b): creature idles (sea bubbles, cliff birds, desert lizards, swamp reptiles; at most 2 live at High, 1 at Medium), Mountain Climber scree, Skyfall streak, Heavy Metal glints; pops share one lane per card
 - [x] UXE (shipped c891e0c8b): compact Home tiles at 390, one Arena status row, coach tip docked above the hand, trigger cues at Effects None. Its empty default deck was reverted (54 tests start fights on a fresh profile)
-- [ ] SFX3: sounds outside the fight (packs and reveals by rarity, Forge, level-up, achievements, map travel, rewards, shop, "not allowed")
+- [x] SFX3 (merged, ships with this batch): sounds outside the fight: pack reveals by rarity, new card, Forge upgrade and melt, XP fill, achievement, reward claim, Energy refill, map open / unroll, hidden node, merchant bell, deck saved, a soft "nope" for refusals. Left: the results screen's "new achievement" chip is silent; pl2 C #10 (the fight theme ducking under the results) fails on the base too
+- [ ] ENGPREV1: a read-only target function in the engine, used by the combat loop and by the armed-card landing preview, so the preview is right for Stealth / Backstab / Tipsy / Taunt / Trident and ranged cards (UXF: the loop picks targets inline today); engine-architect
 - [ ] UXF: a new player's first session at 390 (tutorial, first results, first map), and the landing preview for Flying / ranged cards
 - [ ] Fresh-profile default deck: still 20 cards the player does not own (loadMyDeck fallback); fixing it needs the 54 fight tests to set their own deck first
 - [x] TRIG2 merged (On Perish / On Strike / On Struck / On Emerge; "On Spawn" also reads On Emerge)
