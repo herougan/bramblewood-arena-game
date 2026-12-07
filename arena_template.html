@@ -16357,6 +16357,18 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 @media (max-width:560px){ body:not(.pg-in-match) .dialogue-dock{top:132px;} } /* below the top bar and its sub-nav row, not over them */
 .ar3-chip .deck-size-warn-pill{color:#f3c27a;} .ar3-chip .deck-size-ok-pill{color:#a8e6a1;} .ar3-chip b{color:inherit !important;} /* these chips are dark in both themes */
 /* UX1207:END */
+/* UXB:BEGIN 2026-12-07 (package UXB): one chip class (.chip) on every screen's filters, tags and tabs: one size, spacing, font and selected state; the old family classes stay as hooks and for their own extras (dashed, counts) */
+.chip{box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:4px 12px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(255,255,255,.06)); color:var(--ink); font:700 13px/1.1 'Baloo 2',system-ui,sans-serif; white-space:nowrap; cursor:pointer;}
+.facility-tabs .chip, .forge-modes .chip{background:transparent; border-color:transparent; color:inherit;} .forge-modes .chip{color:#f3e2c2;}
+.chip:is(.on, .is-on, [aria-pressed="true"]){background:var(--accent); border-color:var(--accent-strong); color:var(--accent-ink) !important; box-shadow:none; text-shadow:none !important;}
+.chip:is(.on, .is-on, [aria-pressed="true"]):not([role="tab"])::before{content:'\2713'; font-weight:900; margin-right:1px;}
+.chip:focus-visible{outline:2px solid var(--accent-strong, #c77a1c); outline-offset:2px;}
+@media (max-width:560px){
+  .card-detail-card{--card-detail-w:min(64vw, (100dvh - 190px) * .62);} .card-detail-card .cd-dc .ci-hint{display:none;} .card-detail-card .cd-grid{gap:8px;} .card-detail-card .cd-chips{gap:4px;} /* 2026-12-07 (UXB): the close-up's art is smaller (about 280 px), so the chips and the first skill show at 390 without scrolling */
+  .pg-info{margin:0 0 6px;} .pg-info .pg-of{padding:4px 10px;} /* Codex: a slimmer page-count pill */
+}
+/* UXB:END */
+
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
