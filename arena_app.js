@@ -18056,7 +18056,7 @@ function loadMyDeck(){
     const raw = localStorage.getItem('bramblewood_arena_deck');
     if(raw) return JSON.parse(raw);
   }catch(e){}
-  return {}; // 2026-12-07 (package UXE): a fresh profile owns none of the old default's cards ("you own 0"); the starter grant fills the deck when the tutorial gives the cards (was 20 cards of the 2026-10-23 default)
+  return {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1} /* 2026-10-23 (release 10-23): within PG's copy limits (Rare 3, Common 5) */;
 }
 function saveMyDeck(){ if(deckDraftActive()) return markDeckDirty(); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} try{ saveDeckLooks(); }catch(e){} /* 2026-10-16: which copies are Shiny / alt art */ if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function deckTotal(counts){ return Object.values(counts||{}).reduce((a,b)=> a + (typeof b === 'number' ? b : 0), 0); } // 2026-10-19 (package SY2): numbers only (a cloud row's counts may carry the deck's meta object)

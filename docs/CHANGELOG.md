@@ -3,7 +3,7 @@
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
 ## 2026-12-07 Package UXE - compact Home, one Arena status row, a coach tip that leaves the board clear
-- Owner 08:26 ("improve the uiux", "beefup the sfx"), pass 5 (`docs/design/uxe-2026-12-07.md`). Phone Home: Arena / Raid / Camp / Shops / Codex are 56 px tiles, Codex shows on the first screen. Arena: tickets, rank and Standard deck sit in the one status row, the PvP tiles right under it. The first-fight coach tip docks above your hand (clear of units, slots and Pass). Trigger cues at Effects None: On Emerge / Perish / Strike / Struck play their own cue instead of the generic chime. A fresh profile's default deck is empty instead of 20 cards it does not own.
+- Owner 08:26 ("improve the uiux", "beefup the sfx"), pass 5 (`docs/design/uxe-2026-12-07.md`). Phone Home: Arena / Raid / Camp / Shops / Codex are 56 px tiles, Codex shows on the first screen. Arena: tickets, rank and Standard deck sit in the one status row, the PvP tiles right under it. The first-fight coach tip docks above your hand (clear of units, slots and Pass). Trigger cues at Effects None: On Emerge / Perish / Strike / Struck play their own cue instead of the generic chime. (The empty default deck for a fresh profile was reverted at merge: 54 tests start fights on a fresh profile with the old deck.)
 - Test `tests/uxe-2026-12-07.js`; `tests/sfx2-2026-12-07.js` extended (its Effects None check now expects the own cue; the harness gives itself a deck).
 
 ## 2026-12-07 TESTFIX35 - the Effects Lab plays again

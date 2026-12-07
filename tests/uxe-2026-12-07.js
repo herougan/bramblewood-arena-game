@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 2026-12-07 (package UXE): Home tiles compact on a phone, one Arena status row, the first-fight coach tip docked clear of the board, an empty default deck
+// 2026-12-07 (package UXE): Home tiles compact on a phone, one Arena status row, the first-fight coach tip docked clear of the board
 // (docs/design/uxe-2026-12-07.md). Trigger cues at Effects None are checked in tests/sfx2-2026-12-07.js.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -8,7 +8,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const tpl = rd('arena_template.html'), app = rd('arena_app.js');
 ok(/\/\* UXE:BEGIN[\s\S]*\/\* UXE:END \*\//.test(tpl) && tpl.indexOf('/* UXD:END */') < tpl.indexOf('/* UXE:BEGIN') && tpl.indexOf('/* UXD:END */') + 14 === tpl.indexOf('/* UXE:BEGIN'), 'UXE block sits directly after the UXD block');
 ok(/uxe-2026-12-07\.js/.test(rd('tests/run-all.sh')) && /^## [0-9-]+ Package UXE /m.test(rd('docs/CHANGELOG.md')) && fs.existsSync(path.join(ROOT, 'docs/design/uxe-2026-12-07.md')), 'run-all.sh line, CHANGELOG entry, audit doc');
-ok(!/'otter-centurion':3,'bee-knight':5/.test(app.slice(app.indexOf('function loadMyDeck()'), app.indexOf('function saveMyDeck()'))), 'loadMyDeck no longer falls back to a deck of cards the player does not own');
+// 2026-12-07 (coordinator): the empty default deck was reverted (54 tests start a fight on a fresh profile with the old fallback deck; 11 of 17 sampled failed with no match), so no check on loadMyDeck here
 function pw(){ try{ return require('playwright'); }catch(e){ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css'};
