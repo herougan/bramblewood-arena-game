@@ -165,7 +165,8 @@ ok(/\$\{profileUpgradesHTML\(\)/.test(fnSrc('renderProfile')), '5. the Profile s
   ok(/data-facility-upgrades="forge"[^>]*>.*<b>The Forge<\/b><small>2\/7 upgrades<\/small><em>one is ready<\/em>/.test(h) && /data-facility-upgrades="nest"/.test(h) && !/data-facility-upgrades="tavern"/.test(h), '5. one row per open place: upgrades bought / all, "one is ready"');
   ctx.featureUnlockedSafe = ()=> false; ok(ctx.P() === '', '5. nothing open: no summary');
   const t = ctx.T('nest', 'upgrades', [['cards', 'Cards'], ['upgrades', 'Up']]);
-  ok(/role="tablist"/.test(t) && /class="facility-tab on " data-facility-tab="nest:upgrades" aria-selected="true">Up/.test(t) && /data-facility-tab="nest:cards" aria-selected="false"/.test(t), '5. the tab bar marks the open tab'); }
+  // 2026-12-08 (TESTFIX38): UXB's one .chip class sits on every tab chip (class="chip facility-tab ...")
+  ok(/role="tablist"/.test(t) && /class="chip facility-tab on " data-facility-tab="nest:upgrades" aria-selected="true">Up/.test(t) && /data-facility-tab="nest:cards" aria-selected="false"/.test(t), '5. the tab bar marks the open tab'); }
 { const f = fnSrc('openFacilityUpgrades');
   ok(/forgeMode = 'facility'; codexSubTab = 'forge'; switchTab\('codex'\);/.test(f) && /nestTab = 'upgrades'; switchTab\('nest'\);/.test(f) && /tavernTab = 'upgrades'; openTavern\(\);/.test(f), '5. a summary row opens that place on its Upgrades tab'); }
 ok(/\.facility-tabs\{/.test(tpl) && /\.forge-mode\.has-ready::after/.test(tpl) && /\.pf-upgrades \.pf-upg-row\{/.test(tpl) && /\.cnp-dungeon-keys\{/.test(tpl), '5. the CSS');

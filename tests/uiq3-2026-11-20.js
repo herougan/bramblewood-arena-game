@@ -31,7 +31,7 @@ async function browser(){
       // 2026-12-01 (MAPORDER1-A): the build carries the owner's folded picks (canonical/map-picks.json), which hold every map 0-20; the list
       // mechanics are measured on no picks, as before the fold (the picks part below sets its own)
       for(const k in ui37Picks) delete ui37Picks[k];
-      openCardEditor(id); await wait(); out.before = chips(); out.imgs0 = document.querySelectorAll('#ceMapChips img.emoji').length; const form = document.querySelector('#editorOverlay .modal'); const tag = document.getElementById('fCardId');
+      await openCardEditor(id); /* 2026-12-08 (TESTFIX38): AUDIT2's bwGate: the first open waits for the skill-cost data file (a promise) */ await wait(); out.before = chips(); out.imgs0 = document.querySelectorAll('#ceMapChips img.emoji').length; const form = document.querySelector('#editorOverlay .modal'); const tag = document.getElementById('fCardId');
       // take the card out of every list (a live edit of each map's list), then put it back into one
       const tops = Object.keys(MAP_POOLS_BASE.maps), saved = JSON.stringify(mapPoolEdits);
       tops.forEach(t=>{ const e = mpEntry(t); const rm = a=> a.filter(x=> x !== id); mapPoolEdits[t] = {pool: {cards: rm(e.cards), special: rm(e.special), submaps: Object.fromEntries(Object.entries(e.submaps).map(([k, v])=> [k, rm(v)]))}, localAt: 0}; });

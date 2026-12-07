@@ -21,7 +21,8 @@ has(/bwLoop\(\(\)=>\{ try\{ fightWatchdog\(\); \}catch\(e\)\{\} \}, 1000, \(\)=>
 has(/bwLoop\(\(\)=>\{ try\{ playAnimWatchdog\(\); \}catch\(e\)\{\} \}, 200, \(\)=> !!matchState\);/, '2. play-animation watchdog only with a match (ENG51)');
 has(/bwLoop\(syncDungeonChip, 500, \(\)=> !!matchState\)/, '2. dungeon chip only with a match');
 has(/bwLoop\(syncCaveScreen, 400, \(\)=> document\.body\.classList\.contains\('cave-screen'\)\)/, '2. cave screen sync only on the cave screen');
-has(/bwLoop\(tick, 400,/, '2. calm music tick through bwLoop');
+// 2026-12-08 (TESTFIX38): MUSIC2 replaced the calm player with Songbook; its 300 ms tick is the one music loop, asleep while idle
+has(/bwLoop\(tick, 300, \(\)=>\{ if\(cur \|\| busy\) return true;/, '2. music tick (Songbook) through bwLoop');
 has(/bwLoop\(tick, 300,/, '2. songbook music tick through bwLoop');
 ok(/bwLoop\(\(\)=> ui7Tick\(Date\.now\(\)\), 1000, \(\)=> typeof matchState !== 'undefined' && !!matchState\)/.test(fxb), '2. held-card struggle tick only with a match');
 

@@ -113,6 +113,7 @@ const ALLOW = [
   '.fg-rf-big .card-tile { width:120px }', '.fg-rf-pick .card-tile { width:96px }', '.fg-rf-pick .card-tile { width:84px }', '.fg-rv-front > .card-tile { width:120px }', // the Forge's refine
   '.vis5-lead-art .card-tile { width:118px !important }', '.vis5-lead-art .card-tile { width:88px !important }', // the map panel's leader art (VIS5)
   '.env-hover .env-hover-card .card-tile { width:150px }',       // the Environment card's hover window (UIPOLISH1 #1, 2026-11-28): its own size, like the card editor's preview
+  '.winloss-card .rw-seen-cards .card-tile { width:78px !important }', // 2026-12-08 (TESTFIX38): UXC step 2's one scrolling row of new cards on the phone results (no token is 78 px: full 86, compact 64)
 ];
 const found = widths(css);
 const count = list=> list.reduce((o, k)=> (o[k] = (o[k] || 0) + 1, o), {});
