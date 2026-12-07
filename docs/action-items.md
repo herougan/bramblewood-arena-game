@@ -13,7 +13,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 
 ## 🎨 Design now: skills, biomes, creatures, cards (the current step)
 - [ ] BIOME3 also: Headwind gives Flying no effect on flying maps; a tunnel field (Headwind on your side, Tailwind on theirs); gaining Quick sets speed to max(speed, 2) (owner 21:44 items 3-4)
-- [ ] TRIG2: trigger names On Perish (On Death), On Strike (On Attack), On Struck (On Attacked), On Emerge (On Play) (owner 21:44 item 8)
+- [x] TRIG2 (done 12-07): trigger names On Perish (On Death), On Strike (On Attack), On Struck (On Attacked), On Emerge (On Play) (owner 21:44 item 8)
 - [x] SKSPREAD1 (done 12-07: Maps 6, 8 and 18 spread; Maps 1, 2, 8 keep 3 in fight 1 for their showcase cards; test warns): a map's premiered skills spread over its first few fights (owner 21:44 item 7)
 - [x] CIV2 (done 12-07: Terrier Pup and Land Tiller): Briar Glade gets 2 more civilised units, the only civilised map on 0-20 (owner 21:44 item 6)
 - [ ] LORD1 (design done 12-06: docs/design/lord1-2026-12-06.md, 17 Lords, LORD1-1/2/3 yours; the map table sent): which Lord skills should exist (create the missing; the owner's all-allies +1 Armor for a turn as a Signature-Lord), where each goes on 0-40 (about one each), the bird height map for the Dogfighter, the copy-pastable Map 0-50 table (owner 21:44 items 5, 11, 12)
@@ -180,6 +180,14 @@ Nothing open yet (roadmap: closed playtest, user-testing forums, open beta).
 Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
+
+## 12-07 08:14-08:26 Owner: continue; 8 hours on UI / UX, sound and effects
+Verbatim (08:14): "continue"
+Verbatim (08:26): "you got the next 8 hours to improve the uiux of the game and beefup the sfx, vfx"
+- [ ] SFX-1207: master bus and mixer, richer layered cues per skill family, ambience per field, busy-moment control
+- [ ] VFX-1207: the cheap proposals, looks for the BIOME3 unique fields, text VFX, juice on the core loop
+- [ ] UX-1207: a UI / UX audit of every screen, then fixes from the top
+- [x] TRIG2 merged (On Perish / On Strike / On Struck / On Emerge; "On Spawn" also reads On Emerge)
 
 ## 12-07 00:40 Owner: long maps
 Verbatim (00:40): "Some (rare) of the maps are long. Let map 41 and 42 be pensive and \"long\" either horizontally or vertically."
