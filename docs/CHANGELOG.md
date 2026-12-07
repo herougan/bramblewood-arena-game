@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package AUDIT2 - the skill-cost table and the reference decks load on first use
+- AUDIT1's first proposal. `SKILL_COSTS_TABLE` (426 KB) and `REF_DECK_SETS` (346 KB) are no longer in the boot script: the build writes each as `assets/js/skill-costs.<hash>.js` / `ref-decks.<hash>.js` (plain script tags, so file:// works; cached forever like the other hashed scripts), and `bwData(name)` in `arena_app.js` fetches one the first time a screen needs it (card editor, budget panel, Admin, a PRO / X-REF fight, the curve check; `bwGate`). The app script drops from 8.72 to 7.94 MB (about 11 ms less compile CPU; brotli about 110 KB less on a first visit); a fight and the Codex never fetch them. The source keeps both tables where the balance tools read and bake them; `BW_INLINE=1` keeps them inline. `tests/lib/built-page.js` puts the data ahead of the app for Node tests; `check_build_pair.sh` checks the app script names the data files; budget lowered. New `tests/audit2-2026-12-06.js`.
+
 ## 2026-12-06 Packages CIV2 + SKSPREAD1 - the Briar Glade's civilised units; premieres spread over a map's first fights
 - Owner 21:44 items 6 and 7. The Briar Glade (Map 9) lists Terrier Pup and Land Tiller (Border Collie is 15-2's reward) and fields them in 12-3 and 12-4. Premieres spread by deck swaps on Maps 6 (5-1), 8 (7-1) and 18 (14-A-1). New `tools/skspread1_2026_12_06.js` (list per map), `tests/skspread1-2026-12-06.js` (no map shows all 3+ premieres in one fight). Maps 1, 2, 8 and 17 still show 3 in one fight (kept showcase and first-clear cards).
 

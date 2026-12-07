@@ -7,7 +7,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const real = fs.readFileSync;
 function readBuilt(file){
   const html = real.call(fs, file || path.join(ROOT, 'index.html'), 'utf8');
-  return html.replace(/<script id="(bwEngineBlock|bwAppBlock)" src="(assets\/js\/[^"]+)"><\/script>/g, (m, id, src)=> '<script id="' + id + '">\n' + real.call(fs, path.join(ROOT, src), 'utf8') + '\n</script>');
+  // 2026-12-07 (package AUDIT2): the app loads its two big tables (skill costs, reference decks) from assets/js data files on first use; a test that evaluates the page text gets them inline ahead of the app, so they are there from the start
+  const data = fs.readdirSync(path.join(ROOT, 'assets/js')).filter(f=> /^(skill-costs|ref-decks)\.[0-9a-f]+\.js$/.test(f)).map(f=> '<script>\n' + real.call(fs, path.join(ROOT, 'assets/js', f), 'utf8') + '\n</script>').join('\n');
+  return html.replace(/(<script id="bwAppBlock")/, data + '\n$1').replace(/<script id="(bwEngineBlock|bwAppBlock)" src="(assets\/js\/[^"]+)"><\/script>/g, (m, id, src)=> '<script id="' + id + '">\n' + real.call(fs, path.join(ROOT, src), 'utf8') + '\n</script>');
 }
 if(!fs.__bwBuiltPatched && !process.env.BW_RAW_PAGE){
   fs.__bwBuiltPatched = true;
