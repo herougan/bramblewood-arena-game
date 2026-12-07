@@ -189,8 +189,11 @@ Verbatim (08:26): "you got the next 8 hours to improve the uiux of the game and 
 - [x] VFX1207 (shipped d95aa800c) and VFXC (shipped c50d8c0c6): field and map accents, core-loop juice, 13 looks for the word-only Maps 0-40 skills, text VFX (status pills, number lanes, chain counter, round tag, title frost / reeds)
 - [x] UX1207 / UXB (shipped d95aa800c), UXC and UXD (shipped c50d8c0c6): tap targets and readable text; one chip; fight screen on a phone (results first, next-to-act marker, landing preview, dimmed unplayable cards); Shop leads with packs, Forge bubble docked, Camp gap gone, one level on Profile, tab bars snap
 - [x] TESTFIX34 / 35: unused eng35 texts out; the Effects Lab plays again (232 → 0 failing plays)
-- [ ] VFXD: creature idles (sea bubbles, cliff birds, desert lizards, swamp reptiles), Mountain Climber, Skyfall, Heavy Metal
-- [ ] UXE: compact Home at 390, one Arena status row, coach tip off the board, trigger cues at Effects None, fresh-profile default deck
+- [x] VFXD (shipped c891e0c8b): creature idles (sea bubbles, cliff birds, desert lizards, swamp reptiles; at most 2 live at High, 1 at Medium), Mountain Climber scree, Skyfall streak, Heavy Metal glints; pops share one lane per card
+- [x] UXE (shipped c891e0c8b): compact Home tiles at 390, one Arena status row, coach tip docked above the hand, trigger cues at Effects None. Its empty default deck was reverted (54 tests start fights on a fresh profile)
+- [ ] SFX3: sounds outside the fight (packs and reveals by rarity, Forge, level-up, achievements, map travel, rewards, shop, "not allowed")
+- [ ] UXF: a new player's first session at 390 (tutorial, first results, first map), and the landing preview for Flying / ranged cards
+- [ ] Fresh-profile default deck: still 20 cards the player does not own (loadMyDeck fallback); fixing it needs the 54 fight tests to set their own deck first
 - [x] TRIG2 merged (On Perish / On Strike / On Struck / On Emerge; "On Spawn" also reads On Emerge)
 
 ## 12-07 00:40 Owner: long maps
