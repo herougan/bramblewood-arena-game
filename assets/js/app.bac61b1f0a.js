@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'fcc86d715038', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'ad3b748ca51d', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13006,7 +13006,7 @@ function deckSlotPanelHTML(where){
     <h3>🗂 ${escapeHtml(TX('ui.ui4-slots-title'))} <b>${used}/${n}</b></h3>${where === 'camp' && st && !gate ? neWalletHTML(['dust', 'gold']) : ''  }
     <div class="wp-stam-row"><span class="wp-stam-pips ds-slot-pips" role="img" aria-label="${escapeAttr(TX('ui.ui4-slots-aria', {used, n}))}">${pips}</span>
     ${!st ? `<small>${escapeHtml(TX('ui.ui4-slots-full'))}</small>` : gate ? `<small>${escapeHtml(TX('ui.ui4-slots-gate', {slot: st.slot, map: gate}))}</small>`
-      : `<button type="button" class="btn small primary" data-deck-slot-buy="${where}" ${deckSlotAffordable(st) ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.ui4-slots-buy', {slot: st.slot}))}${btnCostHTML(st.cost)}</button>`}</div></section>`;
+      : `<button type="button" class="btn small" data-deck-slot-buy="${where}" ${deckSlotAffordable(st) ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.ui4-slots-buy', {slot: st.slot}))}${btnCostHTML(st.cost)}</button>`}</div></section>`;
 }
 let neSlotJustOpened = 0;
 function neEmptySlotsHTML(){
@@ -46475,7 +46475,7 @@ function renderHeroHall(body){
 function addTentPoles(root){ if(root && !root.querySelector(':scope > .tent-pole')) root.insertAdjacentHTML('afterbegin', '<span class="tent-pole left" aria-hidden="true"></span><span class="tent-pole right" aria-hidden="true"></span>'); }
 function renderDeckSection(){ renderDeckSectionInner();
   try{ const root = document.getElementById('view-deck'); if(root && !deckEditingId && featureUnlockedSafe('tavern')){
-    root.insertAdjacentHTML('beforeend', `<section class="camp-tavern-door" aria-label="The Tavern"><span class="ctd-ico" aria-hidden="true">🍺</span><span class="ctd-txt"><b>The Tavern</b><small>Recruit a card with Beer, raise max Energy to 60 · 🍺 ${myCurrencies.beer||0} Beer</small></span><button type="button" class="btn small primary" id="campTavernBtn">Go to the Tavern</button></section>`);
+    root.insertAdjacentHTML('beforeend', `<section class="camp-tavern-door" aria-label="The Tavern"><span class="ctd-ico" aria-hidden="true">🍺</span><span class="ctd-txt"><b>The Tavern</b><small>Recruit a card with Beer, raise max Energy to 60 · 🍺 ${myCurrencies.beer||0} Beer</small></span><button type="button" class="btn small" id="campTavernBtn">Go to the Tavern</button></section>`);
     const b = root.querySelector('#campTavernBtn'); if(b) b.onclick = ()=> openTavern(); } }catch(e){} }
 function renderDeckSectionInner(){
   const root = document.getElementById('view-deck'); pageBackOverride = null;
@@ -46993,6 +46993,10 @@ function nav4Tier1Sync(tab){
   requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2; }catch(e){} });
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
+function ux1207TabFades(){ document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs').forEach(e=> e.classList.toggle('has-more', e.scrollWidth - e.clientWidth - e.scrollLeft > 6)); }
+{ let tm = 0; const go = ()=>{ clearTimeout(tm); tm = setTimeout(ux1207TabFades, 120); };
+  document.addEventListener('scroll', e=>{ if(e.target.classList && e.target.matches && e.target.matches('.pb-shortcuts, .codex-sub-tabs, .play-subtabs')) ux1207TabFades(); }, true);
+  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); setInterval(()=>{ if(!document.hidden) ux1207TabFades(); }, 700); }
 function refreshPageBar(tab){
   tab = tab || (typeof currentTab !== 'undefined' ? currentTab : 'home');
   const bar = document.getElementById('pageBackBar'); if(!bar) return;
@@ -47162,7 +47166,7 @@ function renderShop(){
   root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML()  }
       <p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
       ${prem ? '' : wanderingMerchantShopHTML()}
-      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 Sign in to open packs — it's free.</span><button type="button" class="btn primary" id="shopSignInBtn">Sign in</button></div>`}
+      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 Sign in to open packs — it's free.</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
       <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : ''  }
     </div>
     ${prem ? '' : factionPackShelfHTML()}

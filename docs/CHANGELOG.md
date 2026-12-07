@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package UX1207 - phone tap targets, readable text, one primary action
+- Owner 08:26. Audit of every main screen at 390 and 1366 (`docs/design/ux1207-2026-12-07.md`, 15 ranked issues). Fixed: chips, tabs, search and small buttons are 40 px tall on phones; text floor 11 px; selected chips, keyword words and the Arena deck pills pass contrast in light and dark; Camp and Shop have one primary button; sub-nav rows that scroll show a fade; Cobble's bubble starts below the sub-nav row.
+- Test `tests/ux1207-2026-12-07.js` (12 screens, 390 px, light and dark). Open: one chip class, Codex top bars, card close-up layout, sign-in banner (owner call).
+
 ## 2026-12-06 Package TRIG2 - trigger names: On Perish, On Strike, On Struck, On Emerge
 - Owner 21:44 item 8. Players now read On Perish (was On Death), On Strike (was On Attack), On Struck (was On Attacked) and On Emerge (was On Play, and the card label On Spawn: the same trigger; On Ally / Enemy / Column Spawn keep their names). Skill and keyword texts, the Codex, the trigger labels, card lines, the hub and `docs/effects-catalogue.md` / `docs/project-state.md` follow; engine keys (`onDeath`, `onAttack`, `onAttacked`, `onSpawn`) stay.
 - All 12 packs: the four names translated (Tagalog, Tamil, Japanese, Korean still need a native read), the sentences that used the old names re-keyed. Test `tests/trig2-2026-12-06.js`.
