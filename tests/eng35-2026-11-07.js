@@ -104,7 +104,9 @@ ok(E.skillDeliveryOf('arrowPoison') === 'ranged' && E.skillDeliveryOf('nocturnal
 { const I = require('../bramblewood-integrity.js'), flatList = cards.map(c=> SPL.expandDef(c));
   ok(I.cardDataHash(cards) === I.cardDataHash(flatList), 'the card-data hash is the same for cards.json (fused) and the flat cards the page gets'); }
 ok(/_sp35\.expand_def\(c\) for c in canonical/.test(rd('assemble_arena.py')) && /var __SKILL_PARAMS__ = /.test(rd('assemble_arena.py')), 'the build expands the cards for the page and puts the params file ahead of the engine');
-{ const html = fs.existsSync(path.join(ROOT, 'index.html')) ? rd('index.html') : '';
+{ const page = fs.existsSync(path.join(ROOT, 'index.html')) ? rd('index.html') : '';
+  // 2026-12-07 the page loads its scripts from hashed assets/js files (the asset split): read those too.
+  const html = page + [...page.matchAll(/src="(assets\/js\/[^"]+\.js)"/g)].map(m=> fs.existsSync(path.join(ROOT, m[1])) ? rd(m[1]) : '').join('\n');
   ok(/BramblewoodSkillParams = factory/.test(html) && /var __SKILL_PARAMS__ = \{/.test(html), 'index.html carries the params file and the helper');
   ok(!/"effects": \{[^}]*"nocturnal": \{"v"/.test(html), 'index.html card data is flat (no fused object reaches the page)'); }
 
@@ -140,8 +142,9 @@ ok(/\.eng35-sk-tip\{position:fixed;/.test(tpl) && /\.ui19-sk\[data-eng35-key\] \
 ok(/eng35FusedKey\(k0\)/.test(grab('ui18CardSkillKeys')) && /eng35ExpandDef\(liveCards\[id\]\)/.test(app), 'the skill lists count a part as its skill; cloud edits with fused skills are read');
 // texts
 const {TEXT} = require('../bramblewood-texts.js');
-const keys = ['default', 'number', 'stat', 'ability', 'params', 'one-value', 'none', 'delivery', 'dl-melee', 'dl-ranged', 'dl-none', 'leech-n', 'leech-n-short', 'leech-blank'].map(k=> 'ui.eng35-' + k);
-ok(keys.every(k=> TEXT[k]), 'the 14 TX keys exist');
+// 2026-12-07 MAPSKILL removed the last uses of eng35-one-value / eng35-none, so the keys left the text table.
+const keys = ['default', 'number', 'stat', 'ability', 'params', 'delivery', 'dl-melee', 'dl-ranged', 'dl-none', 'leech-n', 'leech-n-short', 'leech-blank'].map(k=> 'ui.eng35-' + k);
+ok(keys.every(k=> TEXT[k]), 'the 12 TX keys exist');
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pack = J('lang/' + code + '.json'); ok(keys.every(k=> pack[TEXT[k]] !== undefined), code + ' has every row'); }
 // ---- owner 23:26: "Just Fire Arrow and Fire Bolt is enough": the nine shot riders are parameters, not skills in the lists
 { const tail = app.slice(app.indexOf('const ENG35_RIDER_KEYS'));

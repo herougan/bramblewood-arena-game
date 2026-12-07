@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 TESTFIX34 - two unused texts out
+- `ui.eng35-one-value` / `ui.eng35-none` left the text table (MAPSKILL removed their last uses; game-texts flagged them). `tests/eng35-2026-11-07.js` re-pointed: 12 keys, and it reads the hashed `assets/js` scripts for the params helper (the asset split had made that check fail).
+
 ## 2026-12-07 Package UXB - second UX pass: one chip, a calmer Codex, the close-up, Settings close, page fades
 - Owner 08:26 ("improve the uiux"), pass 2. **One `.chip` class** now sits on every filter, tag and tab chip (Codex kinds / level / skills, Forge, Achievements, Camp / Nest tabs): one size, spacing, font and selected state (accent with a tick). The Codex drops its "Page 1 of 1" bar, so cards start about 45 px higher on a phone. The **card close-up** on a phone has smaller art (about 280 px) and no hint line, so art, stats and the first two skills show in one screen. The **sign-in banner** shows on the first screen only (once per session), not on every page. The admin 🚨 no longer overlaps ⛶ on phones. **Settings** has its own close button on phones and Cobble's bubble steps aside while it is open. The Forge's "Ready" chip is translated. **Page transitions**: a 180 ms fade / rise between pages and Tier 2 tabs (off with reduced motion or effects at None). Fight end screens, the tutorial past its first screen and German / Tamil on four screens were audited: no clipping found. Tests: `tests/uxb-2026-12-07.js`.
 

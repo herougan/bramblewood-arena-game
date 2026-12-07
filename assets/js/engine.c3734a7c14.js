@@ -30475,8 +30475,6 @@ const TEXT =  {
   "ui.eng35-stat": "Stat version",
   "ui.eng35-ability": "Ability version",
   "ui.eng35-params": "Parameters",
-  "ui.eng35-one-value": "One value, no parts",
-  "ui.eng35-none": "none",
   "ui.eng35-delivery": "Delivery",
   "ui.eng35-dl-melee": "Melee",
   "ui.eng35-dl-ranged": "Ranged",
