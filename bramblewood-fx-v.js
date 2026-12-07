@@ -295,7 +295,7 @@ Object.assign(CUES, {
   trigClash(P){ P.fnoise(0.06, 0.07, {type:'highpass', freq:3800, attack:0.001}); P.tone(2100, 0.07, 'square', 0.02, 0.01); P.tone(1400, 0.1, 'triangle', 0.025, 0.03); },
   trigCheck(P){ P.tone(880, 0.06, 'sine', 0.035); P.tone(1320, 0.12, 'sine', 0.035, 0.07); },
   // 2026-12-07 (package SFX2): 🛡️ On Struck: a padded knock, then the unit answers with two quick notes (it had the generic chime)
-  trigStruck(P){ P.fnoise(0.05, 0.05, {type:'lowpass', freq:900, freqEnd:300, attack:0.002}); P.tone(262, 0.07, 'triangle', 0.03); P.tone(587, 0.06, 'triangle', 0.028, 0.06); P.tone(880, 0.1, 'sine', 0.022, 0.11); },
+  trigStruck(P){ P.fnoise(0.05, 0.06, {type:'lowpass', freq:900, freqEnd:300, attack:0.002}); P.tone(262, 0.07, 'triangle', 0.035); P.tone(587, 0.06, 'triangle', 0.028, 0.06); P.tone(880, 0.1, 'sine', 0.022, 0.11); },
   wetZap(P){ P.fnoise(0.08, 0.07, {type:'highpass', freq:3000, attack:0.001, crackle:0.06}); [0.07, 0.14, 0.21].forEach(d=> P.fnoise(0.05, 0.05, {type:'bandpass', freq:2400, q:2, attack:0.001, delay:d})); P.tone(140, 0.2, 'sawtooth', 0.02); },
   warnPulse(P){ [0, 0.12].forEach(d=> P.tone(1240, 0.08, 'square', 0.03, d)); P.sweep(900, 600, 0.2, 'triangle', 0.02, 0.24); },
   rendBurst(P){ P.fnoise(0.18, 0.09, {type:'bandpass', freq:1600, freqEnd:500, q:1, attack:0.002}); P.sweep(600, 200, 0.22, 'sawtooth', 0.025, 0.02); },
@@ -1705,12 +1705,38 @@ function fx1205Event(ev, env, o, rm){
     if(seen.has(k)) return; seen.add(k); show('moon', ()=> el(ev.attUid), 260, t=> M.condBloom(t, 'moon', o)); return; } // after the moon's own rise (moonHowlVfx)
   if(K === 'sequester' && ev.targetUid != null) show('seq', ()=> el(ev.attUid) || el(ev.targetUid), 0, ()=> M.seqSnatch(el(ev.attUid), el(ev.targetUid), Object.assign({n:(ev.skills || []).length}, o)));
 }
+// =====================================================================================================================
+// 14. SFX2 (2026-12-07, owner 08:26 "beefup the sfx"): sounds for the battle events that had none (docs/design/sfx2-2026-12-07.md). No look:
+//     sfx2Event runs from M.onEvent and, under reduced motion, M.rmEvent. Bad statuses darker (low, falling), good ones brighter; each under 400 ms.
+// =====================================================================================================================
+Object.assign(CUES, {
+  witherTone(P){ P.sweep(330, 140, 0.26, 'sawtooth', 0.032); P.fnoise(0.24, 0.045, {type:'bandpass', freq:1400, freqEnd:500, q:1.2, crackle:0.08, attack:0.03}); P.tone(110, 0.2, 'sine', 0.05, 0.05); },
+  witherTickTone(P){ P.sweep(220, 130, 0.16, 'triangle', 0.055); P.fnoise(0.14, 0.04, {type:'bandpass', freq:900, freqEnd:400, q:1.2, crackle:0.06, attack:0.02}); },
+  frightTone(P){ [0, 0.05, 0.1].forEach((d, i)=> P.tone(494 - i*30, 0.05, 'triangle', 0.045, d)); P.sweep(300, 180, 0.18, 'sine', 0.05, 0.12); },
+  chokeTone(P){ P.fnoise(0.06, 0.1, {type:'lowpass', freq:1200, freqEnd:400, attack:0.003}); P.fnoise(0.07, 0.08, {type:'lowpass', freq:1000, freqEnd:350, attack:0.003, delay:0.12}); P.sweep(180, 120, 0.12, 'sawtooth', 0.035, 0.02); },
+  wakeTone(P){ P.sweep(660, 1320, 0.08, 'sine', 0.05); P.tone(1760, 0.1, 'sine', 0.045, 0.08); },
+  douseTone(P){ P.fnoise(0.22, 0.055, {type:'highpass', freq:3000, freqEnd:1500, attack:0.01}); P.sweep(1200, 1800, 0.06, 'sine', 0.045, 0.12); },
+  rollTone(P){ [0, 0.09].forEach(d=> P.fnoise(0.05, 0.08, {type:'lowpass', freq:600, attack:0.003, delay:d})); P.tone(1320, 0.08, 'triangle', 0.045, 0.18); },
+  resistTone(P){ P.tone(1568, 0.12, 'sine', 0.045); P.tone(2349, 0.1, 'sine', 0.03, 0.04); P.fnoise(0.06, 0.04, {type:'highpass', freq:4500, attack:0.002}); },
+});
+M.CUES = Object.keys(CUES);
+// a cue one tick later (as snd), panned to where it happens when that element is on the board
+const sndAt = (where, name, ...a)=> later(()=>{ const S = soundKit(); if(!S || typeof S[name] !== 'function') return; if(where && where.isConnected && S.at) S.at(where, ()=> S[name](...a)); else S[name](...a); }, 0);
+const SFX2_STATUS = {wither:'witherTone', frightened:'frightTone', choking:'chokeTone', wakeful:'wakeTone', en20Douse:'douseTone', en20Roll:'rollTone'};
+function sfx2Event(ev, env, rm){
+  const T = ev.type, K = ev.kind, el = env.el, fx = env.fxOf;
+  if(T === 'statusFx'){ const u = ev.targetUid != null ? ev.targetUid : ev.attUid;
+    const c = SFX2_STATUS[K] || (K === 'eng36Resist' && (rm || !(ev.immune && fx(ev.targetDefId).immunity)) ? 'resistTone' : null); // VFX6's shimmer has its own cue
+    if(c && env.once('sfx2-' + K + ':' + u)) sndAt(el(u), c);
+    return; }
+  if(T === 'witherTick'){ if(env.once('sfx2-wither')) sndAt(el(ev.uid), 'witherTickTone'); return; } // one a round, however many units wither
+}
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ fx1205Event(ev, env, {level:'low'}, true); sfx2Event(ev, env, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false); sfx2Event(ev, env, false);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
