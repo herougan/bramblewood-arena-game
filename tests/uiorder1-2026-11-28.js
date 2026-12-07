@@ -48,7 +48,8 @@ async function browser(){
     });
     const first = (arr, ...w)=> w.map(x=> arr.findIndex(l=> l.indexOf(x) >= 0));
     const asc = a=> a.every((v, i)=> v >= 0 && (i === 0 || v > a[i - 1]));
-    ok(asc(first(r.lines, 'Diurnal', 'Flying', 'Pounce', 'Thorns', 'Arrow', 'On Death')), 'describeEffects (hover / detail / Codex): Diurnal, Flying, Pounce, Thorns, Arrow, then the trigger: ' + JSON.stringify(r.lines.map(l=> l.slice(0, 14))));
+    // 2026-12-08 (TESTFIX38): TRIG2 renamed the On Death trigger to On Perish for players (the engine key onDeath stays)
+    ok(asc(first(r.lines, 'Diurnal', 'Flying', 'Pounce', 'Thorns', 'Arrow', 'On Perish')), 'describeEffects (hover / detail / Codex): Diurnal, Flying, Pounce, Thorns, Arrow, then the trigger: ' + JSON.stringify(r.lines.map(l=> l.slice(0, 14))));
     ok(r.face.join() === 'flying,pounce,thorns,arrow', 'card face strip: ' + r.face.join());
     ok(r.tile.join() === 'flying,pounce,thorns,arrow', 'list tile strip: ' + r.tile.join());
     ok(r.full.join() === 'flying,pounce,thorns,arrow', 'detail card strip: ' + r.full.join());

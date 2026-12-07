@@ -147,6 +147,7 @@ const EVENTS = [ // [name, the event, ms, cue, the pip the flash lands on]
       await board(pg); await level(pg, 'high'); const h = await count(pg, R(ev), ms);
       ok(h.n > 0, `${name}: draws at Effects High (${h.n} nodes)`);
       ok(h.snd.filter(s=> s === cue).length === 1, `${name}: its cue ${cue} plays once (${h.snd.join(',') || 'none'})`);
+      await board(pg); // 2026-12-08 (TESTFIX38): VFXD's ore glints add one per gain on the same card (k of 5), so the second event starts on a fresh board (new uids) like the first
       const twice = await count(pg, `(()=>{ const ev = ${ev}; renderVfxForEvent(ev); renderVfxForEvent(ev); })()`, ms);
       ok(twice.n === h.n && twice.snd.filter(s=> s === cue).length === 1, `${name}: one look an event object (${h.n} then ${twice.n} for two dispatches)`);
       await board(pg); await level(pg, 'low'); const l = await count(pg, R(ev), ms);

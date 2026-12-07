@@ -82,7 +82,8 @@ for(let lo = -6; lo <= 6; lo++) for(let hi = lo; hi <= 6; hi++){ const [a, b] = 
 ok(/function hqRibbonFloatAnchor\(side\)\{[^]*?const track = rib\.querySelector\('\.bf-hp-track'\)[^]*?const x = hqFillEndX\(rib, bar\)/.test(src), 'the castle number sits where the HP bar\'s fill ends (its screen rect)');
 ok(/function hqFillEndX\(rib, bar\)\{[^]*?parseFloat\(fill\.style\.width\)[^]*?return fromRight \? bar\.right - bar\.width\*pct : bar\.left \+ bar\.width\*pct;/.test(src), 'the fill\'s end: the bar\'s left edge plus the fill %, mirrored for a fill from the right');
 ok(/const barShift = onBar \? u3ClampOnBar\(el, f, big\) : 0;/.test(src) && /function u3ClampOnBar\(anchor, f, big\)/.test(src), 'and the number is kept fully on screen at very low or full Health');
-ok(/const onBar = !!\(el\.classList && el\.classList\.contains\('hq-float-anchor'\)\);\s*const dx = onBar \? 0 :/.test(src), 'and does not drift sideways');
+// 2026-12-08 (TESTFIX38): VFXC's text-pop lane line sits between the two (the lane's side step is in the non-bar branch)
+ok(/const onBar = !!\(el\.classList && el\.classList\.contains\('hq-float-anchor'\)\);\s*const lane = vfxcLane\(el\);[^\n]*\n\s*const dx = onBar \? 0 :/.test(src), 'and does not drift sideways');
 
 // ---- 3. Cleave: the crescent on the target's row, sized to the card
 ok(/function cleaveSlots\(evL, evM, evR\)\{[^]*?\(t && t\.parentElement === row\) \? t : sib\(d\)/.test(src), 'a side point is used only when its element is in the target\'s row (the 10-19 loop came from a point in the other row)');

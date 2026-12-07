@@ -30403,6 +30403,7 @@ function openSweepMenu(anchor, map, node, energyCost, body, how){
   const ib = m.querySelector('#smIdle'); if(ib) ib.onchange = ()=>{ setIdleSweepTarget(ib.checked ? map.id : null, node.key); showToast(ib.checked ? TX('toast.keep-auto-sweeping-here-spare-energy') : TX('toast.stopped-auto-sweeping-here'), 'ok'); };
 }
 function renderConquestSubTab(body){
+  if(body && !body.isConnected) return; // 2026-12-08 (TESTFIX38): AUDIT2's bwGate can run this after the ref-decks file loads, when the view it was given has been replaced (the newer render draws it; this one threw on a null map list)
   try{ uxgMapHint(); }catch(_){} // 2026-12-08 (UXG)
   // Until Tutorial II is won, the road starts in the Tutorial side map (2026-10-13).
   // 2026-10-22 (package TU, owner 11:58: "After completing T1, it doesn't progress. It's stuck there. (It might be because I reset my

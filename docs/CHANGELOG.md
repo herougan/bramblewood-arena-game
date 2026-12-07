@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 TESTFIX38 - the 21 tests the 12-07 / 12-08 batch broke
+- Four game fixes: the deck editor's switcher row (deck chips, New, Manage decks, Delete) shows again (UXD's empty-row rule hid it); the raid board keeps its card-sized status chips and bramble Health (UXC's phone sizes made a chip a third of a raid card and ran the Health into the 🔷 Shield); beside a Wait clock a phone card shows a chip and "+N" (three 16 px chips covered the clock); a map render that AUDIT2's data gate runs late on a replaced view no longer throws. 🔈 🔉 joined the emoji sets and atlases.
+- 12 tests re-pointed to the batch's intended changes (UXB, UXC, VFXC, VFXD, VFX1207, SFX1207, MUSIC2, TRIG2, AUDIT2); fx11, vfxd, lookahead and fin2's time are load (alone on head they pass; fin2 40 s, lookahead about 210 s, both no slower than base). Verdicts per test: `docs/test-triage-2026-12-08.md`.
+
 ## 2026-12-08 Package UXG - the first real skirmish: labelled chips and stats, a visible way back to the map
 - Walked the first real skirmish as a new player (390 px, light; `docs/design/uxg-2026-12-08.md`, top 6). Fixed the worst: results had no visible way back to the map (only the corner X), so conquest results now end with a "Back to the map" button; the fight stats (dealt / taken / best hit) carry a one-line legend on the first 3 results and each stat answers a tap; the reward chips show their names on a phone.
 - Map: Road and Trek have tips, the Energy pill already opens its own panel on a tap, and the first map visit after the tutorial says once what Energy, Road and Trek are. Texts `ui.uxg-*` in 12 packs (Tagalog, Tamil, Japanese, Korean still need a native read).

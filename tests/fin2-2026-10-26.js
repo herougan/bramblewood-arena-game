@@ -90,6 +90,7 @@ async function browser(){
     // every card opens in the editor, and a Save with no change keeps what the form can't show
     // 2026-11-20 (TESTFIX8): in slices of 40 cards, one evaluate each. All 953 in one synchronous task never let the page collect the
     // closed editors' DOM: the renderer grew past 4.4 GB, was OOM-killed, and the evaluate hung until the 600 s timeout (the 11-20 full run).
+    await pg.evaluate("typeof bwData === 'function' ? bwData('skill-costs') : null"); // 2026-12-08 (TESTFIX38): AUDIT2 gates the editor on the skill-cost data file (the first open waits for it); load it first, as a player's first open does
     const ids = await pg.evaluate('Object.keys(CARD_DEFS_BASELINE)'), thrown0 = []; let opened0 = 0;
     for(let s = 0; s < ids.length; s += 40){ const r = await pg.evaluate(`(()=>{ adminModeEnabled = true; const thrown = []; let opened = 0;
       for(const id of Object.keys(CARD_DEFS_BASELINE).slice(${s}, ${s + 40})){ try{ openCardEditor(id); opened++; readEditorFormIntoCard(); }catch(e){ thrown.push(id + ': ' + String(e).slice(0, 80)); } try{ closeCardEditor(); }catch(_){} }

@@ -51,7 +51,8 @@ C.grant('card-back:driftwood', 'test'); C.wear('card-back', 'card-back:driftwood
 
 // ---- wiring (static)
 ok(/ch\.on\('broadcast', \{event:'look'\}/.test(app) && /p3SendLook\(ch, false\)/.test(app), 'the live match sends and hears the look');
-ok(/function playLandingImpact[\s\S]{0,900}p3Landed\(el\)/.test(app) && /function deathVfx[\s\S]{0,900}p3Farewell\(el\)/.test(app), 'landing and death play the looks');
+// 2026-12-08 (TESTFIX38): VFX1207's landing dust line pushed the call past 900 characters; it must still sit inside the function (before its closing brace)
+ok(/function playLandingImpact\(uid\)\{(?:(?!\n\})[\s\S])*?p3Landed\(el\)/.test(app) && /function deathVfx[\s\S]{0,900}p3Farewell\(el\)/.test(app), 'landing and death play the looks');
 ok(/cardBackClass\('unit', 2\)/.test(app) && /cardBackClass\('unit', 1\)/.test(app) && /bwCardBackClass\(.*'rival'\)/.test(rd('bramblewood-fx-c.js')), 'the piles and the rival\'s flips draw their player\'s back');
 ok(fs.existsSync(path.join(ROOT, 'tools/effects-lab/manifest/personal3.js')) && /PERSONAL3/.test(rd('docs/effects-catalogue.md')), 'Lab manifest and catalogue entry');
 ok(/personal3-2026-12-02\.js/.test(rd('tests/run-all.sh')), 'registered in tests/run-all.sh');

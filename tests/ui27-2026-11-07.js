@@ -45,7 +45,8 @@ ok(/const UI27_KEEP_GATE = new Set\(\['sonar', 'keenSense'\]\);/.test(app) && /i
 ok(!/ui\.ui25-achv-cards|wa-cards">/.test(app), '#12 no "cards to claim" chip on the results');
 ok(/ui27AchvCardsPending\.push\(\.\.\.got\)/.test(app) && (app.match(/ui27RevealAchvCards\(\)/g) || []).length >= 2, '#12 Claim and Claim all show the cards');
 // 15
-ok(/function ac\(\)\{ return ui27Away\(\) \? null : acRaw\(\); \}/.test(app) && /function fxLevel\(\)\{ return ui27Away\(\) \? 'none' : fxLevelShown\(\); \}/.test(app), '#15 cues and effects are gated by ui27Away');
+// 2026-12-08 (TESTFIX38): SFX1207 added Master 0 to the same gate (nothing is built at Master 0); ui27Away still comes first
+ok(/function ac\(\)\{ return ui27Away\(\) \|\| masterVolume <= 0 \? null : acRaw\(\); \}/.test(app) && /function fxLevel\(\)\{ return ui27Away\(\) \? 'none' : fxLevelShown\(\); \}/.test(app), '#15 cues and effects are gated by ui27Away');
 ok(/document\.documentElement\.dataset\.fx = fxLevelShown\(\)/.test(app), '#15 data-fx keeps the setting');
 // 16
 { const i = app.indexOf('function ceBudgetHTML(d){'), body = app.slice(i, app.indexOf('\n}\n', i));

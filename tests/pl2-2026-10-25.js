@@ -87,7 +87,7 @@ ok(!('ui.pl1-boon-card' in T.TEXT) && packs.every(p=> !('{have}/{total} {theme}'
 
 // ---- C. audio
 ok(/prongTone\(kind\)\{/.test(app) && /SoundKit\.prongTone \? SoundKit\.prongTone\(ev\.kind\)/.test(app), 'C 00:02 #9: Fork / Trident / Pitchfork play their own tings');
-ok(/function pl2ResultsPhase\(\)/.test(app) && /const PL2_RESULTS_DUCK = 0\.3, PL2_MAP_FADE_IN = 4;/.test(app) && /res \? PL2_RESULTS_DUCK : 1/.test(app) && /pl2WasResults \? PL2_MAP_FADE_IN : 1\.5/.test(app),
+ok(/function pl2ResultsPhase\(\)/.test(app) && /const PL2_RESULTS_DUCK = 0\.3, PL2_MAP_FADE_IN = 4;/.test(app) && /res \? PL2_RESULTS_DUCK : 1/.test(app) && /pl2WasResults \? PL2_MAP_FADE_IN : FADE_IN/.test(app) && +(app.match(/\bFADE_IN = ([\d.]+)/) || [])[1] < 4 /* 2026-12-08 (TESTFIX38): MUSIC2's Songbook fades in over FADE_IN (2.2 s, was 1.5), still under the 4 s after results */,
   'C 00:02 #10: the fight\'s theme ducks under the results; the map\'s fades in after them');
 
 // ---- texts: every new TX text translated in the 12 packs
