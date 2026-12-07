@@ -5332,5 +5332,8 @@
  "On Perish": "அழியும்போது",
  "On Strike": "அடிக்கும்போது",
  "On Struck": "அடிபடும்போது",
- "On Emerge": "தோன்றும்போது"
+ "On Emerge": "தோன்றும்போது",
+ "Master": "முதன்மை",
+ "Reduced sound": "குறைந்த ஒலி",
+ "No ambience or echo, fewer sounds at once.": "சூழல் ஒலி, எதிரொலி இல்லை; ஒரே நேரத்தில் குறைந்த ஒலிகள்."
 }

@@ -5330,5 +5330,8 @@
  "On Perish": "消滅時",
  "On Strike": "打撃時",
  "On Struck": "被打撃時",
- "On Emerge": "登場時"
+ "On Emerge": "登場時",
+ "Master": "マスター",
+ "Reduced sound": "サウンド軽減",
+ "No ambience or echo, fewer sounds at once.": "環境音と残響なし、同時に鳴る音を減らします。"
 }

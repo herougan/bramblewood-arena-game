@@ -5330,5 +5330,8 @@
  "On Perish": "消亡時",
  "On Strike": "打擊時",
  "On Struck": "被打擊時",
- "On Emerge": "登場時"
+ "On Emerge": "登場時",
+ "Master": "總音量",
+ "Reduced sound": "精簡音效",
+ "No ambience or echo, fewer sounds at once.": "無環境音和回聲，同時播放的音效更少。"
 }

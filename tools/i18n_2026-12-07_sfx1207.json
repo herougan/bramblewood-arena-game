@@ -1,0 +1,7 @@
+{"tx": {
+  "ui.sfx1207-master": {"en": "Master", "fr": "Général", "de": "Gesamt", "es": "General", "it": "Generale", "pt": "Geral", "tl": "Pangunahin", "ta": "முதன்மை", "id": "Utama", "zh-Hans": "总音量", "zh-Hant": "總音量", "ja": "マスター", "ko": "마스터"},
+  "ui.sfx1207-reduced": {"en": "Reduced sound", "fr": "Son réduit", "de": "Weniger Ton", "es": "Sonido reducido", "it": "Suono ridotto", "pt": "Som reduzido", "tl": "Pinababang tunog", "ta": "குறைந்த ஒலி", "id": "Suara dikurangi", "zh-Hans": "精简音效", "zh-Hant": "精簡音效", "ja": "サウンド軽減", "ko": "사운드 줄이기"}
+ },
+ "pack": {
+  "No ambience or echo, fewer sounds at once.": {"fr": "Sans ambiance ni écho, moins de sons à la fois.", "de": "Ohne Ambiente und Hall, weniger Töne zugleich.", "es": "Sin ambiente ni eco, menos sonidos a la vez.", "it": "Niente ambiente né eco, meno suoni insieme.", "pt": "Sem ambiente nem eco, menos sons ao mesmo tempo.", "tl": "Walang ambience o echo, mas kaunting tunog nang sabay.", "ta": "சூழல் ஒலி, எதிரொலி இல்லை; ஒரே நேரத்தில் குறைந்த ஒலிகள்.", "id": "Tanpa suasana atau gema, lebih sedikit suara sekaligus.", "zh-Hans": "无环境音和回声，同时播放的音效更少。", "zh-Hant": "無環境音和回聲，同時播放的音效更少。", "ja": "環境音と残響なし、同時に鳴る音を減らします。", "ko": "환경음과 잔향 없음, 동시에 나는 소리 감소."}
+ }}

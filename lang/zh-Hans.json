@@ -5330,5 +5330,8 @@
  "On Perish": "消亡时",
  "On Strike": "打击时",
  "On Struck": "被打击时",
- "On Emerge": "登场时"
+ "On Emerge": "登场时",
+ "Master": "总音量",
+ "Reduced sound": "精简音效",
+ "No ambience or echo, fewer sounds at once.": "无环境音和回声，同时播放的音效更少。"
 }

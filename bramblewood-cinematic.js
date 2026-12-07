@@ -26,16 +26,16 @@ const ACTIVE = new Map();
 const SND = (()=>{
   let nb = null;
   const A = ()=>{ try{ const k = W.SoundKit; if(!k || !k.audioContext) return null; const v = k.getSfxVolume ? k.getSfxVolume() : 1; if(v <= 0) return null;
-    const c = k.audioContext(); if(!c) return null; if(c.state === 'suspended' && c.resume) c.resume(); return {c, v}; }catch(e){ return null; } };
+    const c = k.audioContext(); if(!c) return null; if(c.state === 'suspended' && c.resume) c.resume(); return {c, v, out: (k.dest && k.dest('fx')) || c.destination}; }catch(e){ return null; } }; // 2026-12-07 (SFX1207): through the master bus
   const env = (a, g, t, att, dur, peak)=>{ g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.0002, peak * a.v), t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
   const osc = (a, f0, f1, dur, type, peak, delay, att)=>{ const t = a.c.currentTime + (delay || 0), o = a.c.createOscillator(), g = a.c.createGain();
     o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + dur); env(a, g, t, att || .01, dur, peak);
-    o.connect(g); g.connect(a.c.destination); o.start(t); o.stop(t + dur + .05); return o; };
+    o.connect(g); g.connect(a.out); o.start(t); o.stop(t + dur + .05); return o; };
   const nz = (a, dur, peak, f0, f1, type, delay, att, q)=>{ const c = a.c, t = c.currentTime + (delay || 0);
     if(!nb || nb.sampleRate !== c.sampleRate){ nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = nb.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = nb; s.loop = true; f.type = type || 'lowpass'; f.Q.value = q || .8;
     f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); env(a, g, t, att || .01, dur, peak);
-    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t + dur + .05); };
+    s.connect(f); f.connect(g); g.connect(a.out); s.start(t); s.stop(t + dur + .05); };
   const wrap = fn=> (...args)=>{ try{ const a = A(); if(a) fn(a, ...args); }catch(e){} };
   return {
     rumble: wrap((a, d = 2, g = .22)=>{ nz(a, d, g, 140, 70, 'lowpass', 0, d * .45); osc(a, 46, 34, d, 'sine', g * .8, 0, d * .4); }),

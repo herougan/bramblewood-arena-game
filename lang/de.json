@@ -5329,5 +5329,8 @@
  "On Perish": "Beim Vergehen",
  "On Strike": "Beim Zuschlagen",
  "On Struck": "Wenn geschlagen",
- "On Emerge": "Beim Auftauchen"
+ "On Emerge": "Beim Auftauchen",
+ "Master": "Gesamt",
+ "Reduced sound": "Weniger Ton",
+ "No ambience or echo, fewer sounds at once.": "Ohne Ambiente und Hall, weniger Töne zugleich."
 }
