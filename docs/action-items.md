@@ -190,9 +190,12 @@ Verbatim (23:17): "Current design pass. (WIP) Once oyu are done reading these co
 
 ## 12-07 21:28 Owner: continue
 Verbatim (21:28): "continue"
-- [ ] ART26 retry (the owner's computer is linked again): battlefield backgrounds, battle scenes, board frame candidates
-- [ ] ENGPREV1: the engine's swing-target function shared by the combat loop and the landing preview
+- [x] ART26 (shipped 023129291): 12 new battle floors (marena, mg, mz, ms, mx, mm, m23, m24, mtut, tw, muc, mdg; mabyss's kept as a spare), 7 new scenes (meadow, river, seacliff, mushroom, savanna, springs, taiga), 6 frame candidates (ART26-1). Made with PixelLab (about 40 generations, no purchase), in the owner's Chrome because the built-in pane could not save downloads
+- [x] ENGPREV1 (shipped 023129291): one swing-aim function for the fight and the preview (158 seeded road fights identical); the preview shows Taunt / Backstab / Stealth / Trident / Reach targets, 💨 may dodge, 🚫 always misses. Left: Cleave / Octolash / Bulldoze extras are chosen after the hit (an engine report would be needed)
 - Background: the full test suite on the released build 222cebd2b
+- [x] Card-matrix golden accepted (823 diffs from the 12-06 / 12-07 card data changes)
+- [x] UXG (merged): Back to the map on the results, stat legend, reward names on phones, Road / Trek tips, a one-time map toast
+- [ ] TESTFIX38: 21 tests that passed before the 12-07 push fail now (triage: docs/test-triage-2026-12-08.md)
 
 ## 12-07 14:13 Owner: one more effect / shader, more background art, end at 16:00
 Verbatim (14:12): "Nice!"
