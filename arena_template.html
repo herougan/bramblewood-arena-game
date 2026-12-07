@@ -11400,6 +11400,20 @@
 .vfxc-tag{font:800 12px/1 system-ui, sans-serif; padding:3px 7px; border-radius:9px; color:#fff; background:var(--c); border:1px solid rgba(255,255,255,.55); text-shadow:0 1px 1px rgba(0,0,0,.5); white-space:nowrap;}
 /* a status word floating over a card (Poisoned, Stunned, Evaded ...) sits on a dark pill with an edge in the status colour, so it reads over any art; a damage number is unchanged */
 .dmg-float.df-word{background:rgba(22,16,28,.74); border:2px solid var(--vp, #bbb); border-radius:14px; padding:0 9px; -webkit-text-stroke:0;}
+/* VFXD:BEGIN */
+/* 2026-12-07 (package VFXD): creature idles drawn INSIDE the card's art box (.ico clips them and sits under the frame, the rarity band and the stat numbers) and three skill looks;
+   WAAPI transform / opacity only (no filter, blend mode or CSS loop) */
+.vfxd-host{position:absolute; inset:0; pointer-events:none; overflow:hidden; container-type:size;}
+.vfxd-p{position:absolute; display:block; opacity:0; pointer-events:none;}
+.vfxd-bub{width:9cqw; height:9cqw; margin:-4.5cqw 0 0 -4.5cqw; border-radius:50%; box-sizing:border-box; border:max(1px, 1.4cqw) solid rgba(228,247,255,.95); background:radial-gradient(circle at 34% 34%, #fff 0 16%, rgba(190,232,255,.35) 22%, transparent 60%); box-shadow:0 0 0 1px rgba(20,60,90,.35);}
+.vfxd-down{width:5cqw; height:11cqw; margin:-5.5cqw 0 0 -2.5cqw; border-radius:50% 50% 50% 50% / 75% 75% 25% 25%; background:linear-gradient(90deg, #fffdf6, #e2d8c4); box-shadow:0 0 0 1px rgba(80,70,50,.45);}
+.vfxd-grain{width:4.5cqw; height:4.5cqw; margin:-2.25cqw 0 0 -2.25cqw; border-radius:40%; background:var(--c); box-shadow:0 0 0 1px rgba(90,60,20,.55);}
+.vfxd-lid{width:100%; height:46%; transform-origin:50% 0; border-bottom:max(1px, 1.2cqw) solid rgba(150,170,96,.95); border-radius:0 0 50% 50% / 0 0 30% 30%; background:linear-gradient(rgba(34,44,22,.96), rgba(56,70,36,.92));}
+.vfxd-ripple{width:56%; height:14%; border-radius:50%; border:max(1.5px, 1.6cqw) solid rgba(220,240,226,.95); box-sizing:border-box;}
+.vfxd-puff{width:10px; height:10px; border-radius:50%; background:radial-gradient(circle, #d8cfc2 0 35%, rgba(190,180,165,0) 72%);}
+.vfxd-streak{width:3px; height:60px; transform-origin:50% 100%; border-radius:2px; background:linear-gradient(rgba(255,244,214,0), rgba(255,236,190,.75) 70%, #fffbe8);}
+.vfxd-glint{width:11px; height:11px; background:linear-gradient(90deg, transparent 40%, #eef6ff 50%, transparent 60%) center / 100% 2px no-repeat, linear-gradient(0deg, transparent 40%, #eef6ff 50%, transparent 60%) center / 2px 100% no-repeat, radial-gradient(circle, #ffffff 0 18%, rgba(169,191,214,.6) 30%, transparent 55%);}
+/* VFXD:END */
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}

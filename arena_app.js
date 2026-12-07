@@ -54257,9 +54257,9 @@ function floatText(el, text, cls, opts){
   const onBar = !!(el.classList && el.classList.contains('hq-float-anchor'));
   const lane = vfxcLane(el); // 2026-12-07 (package VFXC): a second number on the same card within 450 ms starts lower and a step to the side, so the two never sit on each other
   const dx = onBar ? 0 : Math.random()*spread*2 - spread + (lane ? (lane % 2 ? 1 : -1)*Math.ceil(lane/2)*10 : 0);
-  const dy0 = Math.random()*10-5 + lane*20;
+  const dy0 = vfxcLaneY(el); // 2026-12-07 (package VFXD, coordinator): the lane's start, below the card's pops still rising (was 20 px a lane and a random 5 px: a word pill is 40 px tall)
   const top0 = o.top0 != null ? o.top0 : enemyRow ? 12 : 40; // 2026-11-28 (UIPOLISH1 #7): a resource gain starts higher up the card (floatResourceGain)
-  const travel = 0.9 + Math.random()*0.2;
+  const travel = 1; // 2026-12-07 (package VFXD): every pop rises the same 54 px (was 0.9-1.1 at random), so vfxcLane knows where it is and the lanes hold
   let big = calm ? 1.1 : classes.includes('crit') ? 1.75 : heavyHit ? 1.6 : 1.45;
   { const amt = /^[-+]?\d+$/.test(String(text).trim()) ? Math.abs(parseInt(text, 10)) : 0; if(!calm && amt >= 14) big = Math.max(big, 1.9); else if(!calm && amt > 0 && amt <= 2 && !classes.includes('crit')) big = 1.3; } // 2026-12-07 (package VFXC): the number's size follows its amount (14+ biggest, 1-2 smallest)
   el.appendChild(f);
@@ -58140,6 +58140,7 @@ function vfx7Land(el, hp){
     fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.9, offset:.2}, {transform:S(big), opacity:0}], 380/sp, 60/sp).style.setProperty('--c', '#e6d6b4');
     if(fxAtLeast('high')) for(let i = 0; i < 2; i++){ const dx = (i ? 1 : -1)*r.width*.45;
       fx1206Node('vfx7-dust', x, y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(1)}px, -6px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${dx.toFixed(1)}px, -2px) scale(1.3)`, opacity:0}], 420/sp, 60/sp, '', 'ease-out'); } });
+  try{ if(((vfxcDef(el.getAttribute('data-defid')) || {}).effects || {}).mountainClimber) vfxdScree(el); }catch(e){} // 2026-12-07 (package VFXD, prop-16): a Mountain Climber's landing kicks up scree
   return 1;
 }
 // a death: a pale dust ring on the ground and motes of light rising off the spot (three at High, one at Medium), beside whatever death look plays
@@ -58269,14 +58270,30 @@ const VFXC_WORDS = [[/poison|envenom/i, '#7bd35a'], [/bleed/i, '#e0554f'], [/stu
   [/evaded|dodge|\bmiss/i, '#d8dde6'], [/block/i, '#9aa7b8'], [/weaken|feeble|exposed|wither|curse/i, '#b98cff'], [/confus|tipsy|blind|dizz/i, '#e6a0e0']];
 // the colour of a status word's pill (words only: any text with a digit is a number and stays as it was)
 function vfxcWordColour(raw){ const t = String(raw || ''); if(t.length > 24 || !/[A-Za-z]{3}/.test(t)) return null; for(const [re, c] of VFXC_WORDS) if(re.test(t)) return c; return null; }
-const vfxcLanes = new WeakMap();
-// which lane a new number takes on its card: 0 alone, then 1, 2, 3 (and round again) when others floated there within the last 450 ms
-function vfxcLane(el){ const now = performance.now(); let a = (vfxcLanes.get(el) || []).filter(t=> now - t < 450); const n = a.length % 4; a.push(now); vfxcLanes.set(el, a); return n; }
+// 2026-12-07 (package VFXD, coordinator: a "Chain x3" pill, a "Stunned!" pill and two numbers sat on one card): numbers, status words and the chain pill share one table a card
+// (keyed by its uid, so a host over the card counts too); a new pop starts one step below the lowest pop still rising there (where that pop is NOW, from the rise path below:
+// no layout read), so an older pop is always above it and rises ahead of it. The step clears the tallest pop (a heavy number's box: 45 px on a phone, 69 px wider).
+const vfxcLanes = new Map();
+const vfxcSmall = typeof matchMedia === 'function' ? matchMedia('(max-width:560px)') : null; // the floats' phone sizes (arena_template.html: 24 px, heavy 30 px)
+const VFXC_RISE = [[0, 0], [.103, 8], [.25, 22], [.402, 31], [.655, 40.6], [1, 54]]; // floatText's rise: [time fraction of its 870 ms, px up]
+function vfxcRise(age){ const t = Math.min(1, Math.max(0, age/870)); for(let i = 1; i < VFXC_RISE.length; i++){ const [t0, y0] = VFXC_RISE[i - 1], [t1, y1] = VFXC_RISE[i]; if(t <= t1) return y0 + (y1 - y0)*(t - t0)/(t1 - t0); } return 54; }
+function vfxcLaneKey(el){ const c = el && el.closest && el.closest('.board-card[data-uid]'); return c ? 'u' + c.getAttribute('data-uid') : el; }
+// which lane a new pop takes on its card (0 alone, then 1, 2, 3 ... for the others that floated there within 450 ms); `still` for a pop that fades in place (reduced motion)
+function vfxcLane(el, still){ const now = performance.now(), key = vfxcLaneKey(el), step = vfxcSmall && vfxcSmall.matches ? 48 : 72;
+  vfxcLanes.forEach((a, k)=>{ if(now - a[a.length - 1].t > 900) vfxcLanes.delete(k); });
+  const a = (vfxcLanes.get(key) || []).filter(p=> now - p.t < 900), low = a.reduce((m, p)=> Math.max(m, p.y - p.k*vfxcRise(now - p.t)), -1e9);
+  a.push({t:now, k:still ? 0 : 1, y:a.length ? Math.min(4*step, Math.max(0, low + step)) : 0}); vfxcLanes.set(key, a); return a.filter(p=> now - p.t < 450).length - 1; }
+// the px a card's newest pop starts below the first pop's spot (vfxcLane has just placed it)
+function vfxcLaneY(el){ const a = vfxcLanes.get(vfxcLaneKey(el)); return a && a.length ? a[a.length - 1].y : 0; }
 // a small pill that rises off a card and fades: text, colour, ms. Shown at Low and up; in reduced motion it only fades in place.
+// 2026-12-07 (package VFXD): from floatText's spot (its top at 12% of an enemy card, 40% of ours) and lane, rising on the same 870 ms path (ms no longer used), so it never sits on a number or a word
 function vfxcTag(el, text, c, ms){
   if(!el || !fxAtLeast('low') || document.hidden || !document.body.animate) return null; const t = (el.querySelector && el.querySelector('.card-tile')) || el, r = t.getBoundingClientRect(); if(!r.width) return null;
-  const sp = vfx7Speed(), up = reducedMotion() ? 0 : Math.max(18, r.height*.3), lane = vfxcLane(el);
-  return vfxcN('vfxc-tag', r.left + r.width/2 + (lane % 2 ? 1 : -1)*lane*8, r.top + r.height*.18 + lane*18, [[0, 0, .6, 0], [0, -up*.35, 1.08, 1], [0, -up*.6, 1, 1], [0, -up, 1, 0]], (ms || 1100)/sp, 0, {c, text});
+  vfxcLive.a = vfxcLive.a.filter(x=> x.isConnected); if(vfxcLive.a.length >= 28) return null;
+  const sp = vfx7Speed(), still = reducedMotion(), lane = vfxcLane(el, still), top0 = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? .12 : .4;
+  const kf = VFXC_RISE.map(([o, y], i)=> ({transform:`translateY(${still ? 0 : -y}px) scale(${i ? i === 1 ? 1.08 : 1 : .6})`, opacity:i && i < VFXC_RISE.length - 1 ? 1 : 0, offset:o}));
+  const e = fx1206Node('vfxc-tag', r.left + r.width/2 + (lane % 2 ? 1 : -1)*Math.ceil(lane/2)*10, r.top + r.height*top0 + vfxcLaneY(el) + 10, kf, 870/sp, 0, text, 'linear');
+  e.style.setProperty('--c', c); vfxcLive.a.push(e); return e;
 }
 // a chain of lightning that jumped: "Chain xN" over the unit it started on (the engine reports the jumped units)
 function vfxcChain(ev){
@@ -58313,6 +58330,97 @@ function vfxcTitle(mapNo, tries){
   return 2;
 }
 // VFXC:END
+// VFXD:BEGIN
+// 2026-12-07 (package VFXD, owner 08:26 "beef up the sfx, vfx"; proposals prop-16 to 18 and 20 to 23, docs/design/vfx-proposals-2026-12-06.json): creature idles and three skill looks.
+// Idles: a sea card's bubbles (prop-20), a cliff bird's wing ruffle (21), a desert lizard's foot shuffle and tail flick (22), a swamp reptile's blink and waterline ripple (23), picked by
+// the card's animal tags (species / archetypes in canonical/cards.json, tools/animal_tags.py). ONE timer (a tick every 1.4-3.2 s, no frame loop) plays one idle on a card whose own
+// random wait has run out, only while the board stands still (a fight on screen, no round playing out); at most 3 live (2 at Medium); Effects Low / None, reduced motion and a hidden
+// tab play none (vfx7Draws). The pieces live INSIDE the card's art box (.ico: overflow hidden, z-index 0, under the frame, the rarity band and the stat numbers, so they never cover
+// a number), placed in % (no layout read) and moved by WAAPI transform / opacity; the art itself moves only by its own translate / scale / rotate (GSAP keeps transform).
+const VFXD_WAIT = {sea:[5000, 8000], bird:[7000, 9000], lizard:[11000, 17000], swamp:[9000, 14000]}; // a card's wait between two of its idles (ms)
+const vfxdKinds = new Map();
+const vfxdT = {t:0};
+const VFXD_SEEN = new WeakSet();
+// a card's idle: lizard (a Desert reptile, no snake or turtle), swamp (a Swamp / Mangrove reptile), bird (of the cliffs: Mountain, Coastal, Ocean, Eagle, Vulture), sea (an Ocean / Coral Reef creature, no bird); else null
+function vfxdKind(defId){
+  if(vfxdKinds.has(defId)) return vfxdKinds.get(defId);
+  const d = vfxcDef(defId) || {}, s = d.species || [], a = d.archetypes || [], any = l=> l.some(x=> a.includes(x));
+  const k = !s.length ? null : s.includes('Reptile') && a.includes('Desert') && !any(['Snake', 'Turtle']) ? 'lizard' : s.includes('Reptile') && any(['Swamp', 'Mangrove']) ? 'swamp'
+    : s.includes('Bird') ? (any(['Mountain', 'Coastal', 'Ocean', 'Eagle', 'Vulture']) ? 'bird' : null) : any(['Ocean', 'Coral Reef']) ? 'sea' : null;
+  vfxdKinds.set(defId, k); return k;
+}
+// one idle on a board card: its length in ms, 0 when it did not start (no art box, or one already plays there)
+function vfxdIdle(kind, el){
+  const ico = el && el.querySelector && el.querySelector('.ico'); if(!ico || !VFXD_WAIT[kind] || ico.querySelector('.vfxd-host')) return 0;
+  const h = document.createElement('i'); h.className = 'vfxd-host'; h.setAttribute('aria-hidden', 'true'); ico.appendChild(h);
+  const art = ico.querySelector('img, .ico-emoji-fallback'), R = (a, b)=> a + (b - a)*Math.random(); let end = 0;
+  const P = (cls, x, y, kf, ms, d, c)=>{ const e = document.createElement('i'); e.className = 'vfxd-p vfxd-' + cls; e.style.left = x.toFixed(1) + '%'; e.style.top = y.toFixed(1) + '%'; if(c) e.style.setProperty('--c', c); h.appendChild(e);
+    end = Math.max(end, ms + d); const done = ()=>{ e.remove(); if(!h.childElementCount) h.remove(); }; try{ const a = e.animate(kf, {duration:ms, delay:d, easing:'ease-out', fill:'both'}); a.onfinish = a.oncancel = done; }catch(err){ done(); } }; // a piece at x / y % of the art; the host goes with its last piece
+  const A = (kf, ms)=>{ end = Math.max(end, ms); if(art) try{ art.animate(kf, {duration:ms, easing:'ease-in-out'}); }catch(err){} }; // the art itself, on its own translate / scale / rotate
+  // sizes and travel in cqw / cqh (the host is a size container), so a piece keeps its place on the art at every card size
+  if(kind === 'sea') for(let i = 0; i < vfxcK(4); i++){ const w = R(-3, 3).toFixed(1); // bubbles rise from the lower art to its top, swaying
+    P('bub', R(34, 66), 84, [{transform:'translate(0, 0) scale(.5)', opacity:0}, {transform:`translate(${w}cqw, -18cqh) scale(1)`, opacity:.95, offset:.2}, {transform:`translate(${-w}cqw, -50cqh) scale(1.1)`, opacity:.85, offset:.7}, {transform:`translate(${w/2}cqw, -70cqh) scale(1.25)`, opacity:0}], R(1500, 2100), i*260); }
+  else if(kind === 'bird'){ // the bird puffs its feathers twice and settles; down feathers slip off its sides
+    A([{scale:'1 1', translate:'0 0'}, {scale:'1.04 1.03', translate:'0 -1px', offset:.18}, {scale:'.985 1.01', translate:'0 0', offset:.32}, {scale:'1.035 1.025', translate:'0 -1px', offset:.48}, {scale:'.995 1', translate:'0 0', offset:.7}, {scale:'1 1', translate:'0 0'}], 900);
+    for(let i = 0; i < vfxcK(3); i++){ const s = i % 2 ? 1 : -1; P('down', 50 + s*R(16, 24), R(36, 54), [{transform:'translate(0, 0) rotate(0deg)', opacity:0}, {transform:`translate(${s*6}cqw, -4cqh) rotate(${s*40}deg)`, opacity:1, offset:.25}, {transform:`translate(${s*14}cqw, 12cqh) rotate(${-s*20}deg)`, opacity:0}], 1100, 160 + i*140); } }
+  else if(kind === 'lizard'){ // a one-pixel foot shuffle (left, right), then the tail flicks: the body twitches and a pinch of sand kicks off its back corner
+    A([{translate:'0 0', rotate:'0deg'}, {translate:'0 -1px', rotate:'-.5deg', offset:.1}, {translate:'0 0', rotate:'0deg', offset:.2}, {translate:'0 -1px', rotate:'.5deg', offset:.32}, {translate:'0 0', rotate:'0deg', offset:.44}, {translate:'0 0', rotate:'-1.4deg', offset:.6}, {translate:'0 0', rotate:'1deg', offset:.72}, {translate:'0 0', rotate:'0deg'}], 1100);
+    for(let i = 0; i < vfxcK(4); i++) P('grain', R(70, 80), 76, [{transform:'translate(0, 0)', opacity:0}, {transform:`translate(${6 + i*3}cqw, ${-8 - i*2}cqh)`, opacity:1, offset:.35}, {transform:`translate(${12 + i*4}cqw, 4cqh)`, opacity:0}], 460, 640 + i*40, '#e8c98e'); }
+  else if(kind === 'swamp'){ // a slow blink (a lid sweeps down over the art and lifts), then ripple rings spread at the waterline
+    P('lid', 0, 0, [{transform:'scaleY(0)', opacity:0}, {transform:'scaleY(1)', opacity:.8, offset:.3}, {transform:'scaleY(1)', opacity:.8, offset:.45}, {transform:'scaleY(0)', opacity:0}], 1000, 0);
+    for(let i = 0; i < vfxcK(2); i++) P('ripple', 50, 76, [{transform:'translate(-50%, -50%) scale(.3)', opacity:0}, {transform:'translate(-50%, -50%) scale(.8)', opacity:.85, offset:.2}, {transform:'translate(-50%, -50%) scale(1.8)', opacity:0}], 1300, 700 + i*380); }
+  setTimeout(()=> h.remove(), end*3 + 3000); // never left behind, even if its animations never finish (a hidden tab holds them)
+  return end;
+}
+// the board stands still: a fight on screen, not over, no round playing out (idles are for units waiting on the player)
+function vfxdStill(m){ return !!(m && !m.over && !m.resolving && !m.ending && !m.testKit) && vfx7Draws(); }
+function vfxdTick(){
+  vfxdT.t = 0; const m = matchState; if(!m || m.over) return; // stops with the fight; the next fight's first event starts it (vfxdVfx)
+  vfxdT.t = setTimeout(vfxdTick, 1400 + Math.random()*1800);
+  if(!vfxdStill(m) || document.querySelectorAll('.vfxd-host').length >= (fxAtLeast('high') ? 2 : 1)) return; // 2026-12-07 (coordinator): 2 live at High, 1 at Medium (was 3 / 2: at 4x CPU, 3 held live cost 1.0 s of long tasks in 4.5 s)
+  const now = performance.now(), nx = (m._vfxd || (m._vfxd = {next:new Map(), ore:new Map()})).next, ready = [];
+  document.querySelectorAll('#rowMine .board-card[data-uid], #rowEnemy .board-card[data-uid]').forEach(e=>{ const k = vfxdKind(e.getAttribute('data-defid')), u = e.getAttribute('data-uid'); if(!k) return;
+    if(!nx.has(u)) nx.set(u, now + Math.random()*VFXD_WAIT[k][1]); else if(nx.get(u) <= now) ready.push([e, k, u]); }); // a card first seen waits a random part of its wait, so the idles stagger
+  if(!ready.length) return; const [e, k, u] = ready[Math.floor(Math.random()*ready.length)], w = VFXD_WAIT[k];
+  if(vfxdIdle(k, e)) nx.set(u, now + w[0] + Math.random()*(w[1] - w[0]));
+}
+// prop-16 Mountain Climber: where a climber lands (vfx7Land), stone chips skitter out and a dust puff rises at its foot. Its own `climb` event (a hazard passes it by) keeps FX1207's climber.
+function vfxdScree(el){
+  if(!el || !vfx7Draws()) return 0;
+  vfx7Later(el, r=>{ const sp = vfx7Speed(), x = r.left + r.width/2, y = r.bottom - 2, z = Math.max(6, r.width*.08); // from the card's bottom edge, so the chips tumble off below it
+    for(let i = 0; i < vfxcK(5); i++){ const s = i % 2 ? 1 : -1, dx = s*r.width*(.3 + .1*(i >> 1)); vfxcN('vfxc-chip', x + s*r.width*.1, y, [[0, 0, .5, 0, 0], [dx*.5, -6 - 3*i, 1, 1, s*90], [dx, 14 + 3*i, .8, 0, s*220]], 560/sp, (40 + i*25)/sp, {c:'#8b7f70', w:z, h:z*.8}); }
+    vfxcN('vfxd-puff', x, y, [[0, 0, .8, 0], [0, -4, 2.4, .9], [0, -10, 3.4, 0]], 600/sp, 60/sp); }); // its own puff (VFX1207's landing keeps its two dust chips)
+  return 1;
+}
+// prop-17 Skyfall: one thin streak falls from the field's top onto the target with FX1206's rock and lands with the blow (impact: ms to the blow); one element, no trail canvas
+function vfxdStreak(el, impact){
+  if(!el || !vfx7Draws()) return 0; const sp = vfx7Speed(), fall = Math.max(160, Math.min(impact || 380/sp, 380/sp)), t0 = Math.max(0, (impact || 0) - fall);
+  vfx7Later(el, r=>{ const bf = document.getElementById('battlefieldEl'), top = bf ? bf.getBoundingClientRect().top : r.top - 240, x = r.left + r.width/2, y = r.top + r.height*.45, H = Math.max(40, y - top), L = Math.min(90, H*.5);
+    const e = fx1206Node('vfxd-streak', x, y - L/2, [{transform:`translateY(${(-H).toFixed(0)}px)`, opacity:0}, {transform:`translateY(${(-H*.9).toFixed(0)}px)`, opacity:1, offset:.1, easing:'ease-in'}, {transform:'translateY(0)', opacity:1, offset:.9}, {transform:'translateY(0) scaleY(.15)', opacity:0}], fall/.9, t0, '', 'linear');
+    e.style.height = L.toFixed(0) + 'px'; });
+  return 1;
+}
+// prop-18 Heavy Metal: each ore a carrier adds lights one more glint up its card's right edge (up to five, clear of the Health number), the newest the brightest, as FX1207's ore lands
+function vfxdOre(ev){
+  const m = matchState; if(!m) return 0; const st = m._vfxd || (m._vfxd = {next:new Map(), ore:new Map()}); let n = 0;
+  document.querySelectorAll((trSideMine(ev.side) ? '#rowMine' : '#rowEnemy') + ' .board-card[data-uid]').forEach(c=>{ if(!((vfxcDef(c.getAttribute('data-defid')) || {}).effects || {}).heavyMetal) return;
+    const u = c.getAttribute('data-uid'), k = Math.min(5, (st.ore.get(u) || 0) + 1); st.ore.set(u, k); n += vfxdGlints(c, k); }); // counted at every Effects level, drawn at Medium and up
+  return n;
+}
+function vfxdGlints(el, k){
+  if(!el || !vfx7Draws()) return 0;
+  vfx7Later(el, r=>{ const sp = vfx7Speed(), z = Math.max(11, r.width*.11); for(let i = 0; i < k; i++){ const last = i === k - 1;
+    vfxcN('vfxd-glint', r.right - r.width*.05, r.top + r.height*(.62 - .12*i), [[0, 0, .3, 0, 0], [0, 0, last ? 1.5 : 1, 1, 45], [0, 0, last ? 1.1 : .7, 0, 90]], (last ? 640 : 460)/sp, (200 + i*70)/sp, {w:z, h:z}); } });
+  return k;
+}
+// the event wiring (renderVfxForEvent): any fight event wakes the idle timer; Skyfall's blow (FX1206 claimed it: FX1206_SEEN) gets its streak; an ore gain with Heavy Metal's bonus its glints
+function vfxdVfx(ev){
+  if(!ev || VFXD_SEEN.has(ev)) return; VFXD_SEEN.add(ev); if(!vfxdT.t && matchState && !matchState.over) vfxdT.t = setTimeout(vfxdTick, 1500);
+  const T = ev.type;
+  if((T === 'hit' || T === 'hitHQ' || T === 'evaded') && ev.ranged && FX1206_SEEN.has(ev)) vfxdStreak(T === 'hitHQ' ? hqTileEl(ev.targetSide) : boardCardEl(ev.targetUid), eighthHitAtMs(ev));
+  else if((T === 'stone' || T === 'metal') && ev.bonus > 0) vfxdOre(ev);
+}
+// VFXD:END
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return; // 2026-10-19 (package HN): nothing healed, nothing shown
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; } // one Fork / Trident / Pitchfork swing (2026-10-17)
@@ -58357,6 +58465,7 @@ function renderVfxForEvent(ev){
   try{ vfx1207Round(ev); }catch(e){} // 2026-12-07 (package VFX1207): a round's field and map accents
   try{ vfxcSkillVfx(ev); }catch(e){} // 2026-12-07 (package VFXC): the looks of Stampede, Momentum, Recoil, Bulwark, Landslide, Sun-shy, Purblind, Molting, Pack
   try{ vfxcChain(ev); vfxcRoundTag(ev); }catch(e){} // 2026-12-07 (package VFXC): the chain counter, the round tag
+  try{ vfxdVfx(ev); }catch(e){} // 2026-12-07 (package VFXD): wakes the creature idles; Skyfall's streak, Heavy Metal's glints
   // 2026-10-10: attack changes during the replay keep the snapshot (and the number on the card) in step.
   if(ev && ev.type==='statusFx' && ['esprit','berserk','grit','momentum','chilli','bloodlust'].includes(ev.kind)){ // + Chilli, Bloodlust (2026-10-15)
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.attUid];

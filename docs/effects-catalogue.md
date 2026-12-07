@@ -2408,3 +2408,23 @@ Owner 08:26 ("beefup the sfx"). Audit: `docs/design/sfx2-2026-12-07.md`. Cues ar
 | Bulldoze ploughs to the centre (`hit` prong bulldoze, once a swing) | `bulldozeRumble` | a rolling low rumble with grit, ending in a thud |
 | Barrage (`statusFx barrage`) | `volley` | four quick bowstrings |
 | A fight's field, on its first round (at most two families, the map's first) | `fieldWind` / `fieldWater` / `fieldHeat` / `fieldCold` / `fieldSpores` / `fieldStone` | soft one-shots under 1.1 s on the ambience group (ducked by big hits; dropped at Reduced sound). Families: FX.V `SFX2_FIELD` over all 45 VFX1207 looks |
+
+## 2026-12-07 additions (package VFXD): creature idles, three skill looks, text pops that never overlap
+Code: the `VFXD` block in `arena_app.js` (`vfxdKind`, `vfxdIdle`, `vfxdTick`, `vfxdScree`, `vfxdStreak`, `vfxdOre`, `vfxdGlints`, `vfxdVfx`), the lanes in the `VFXC` block (`vfxcLane`, `vfxcLaneY`, `vfxcTag`), CSS `/* VFXD:BEGIN */` in `arena_template.html`, Lab `tools/effects-lab/manifest/vfxd.js` (ids `fun-vfxd-*`). Proposals prop-16 to 18 and 20 to 23 are `existing`; prop-28 (light shafts) stays turned down.
+
+**Creature idles** (decorative: Effects Medium about 60% of the pieces, High all; Low, None, reduced motion and a hidden tab none). One timer (a tick every 1.4-3.2 s, no frame loop) plays one idle on a card whose own random wait has run out, only while the board stands still (a fight on screen, no round playing out); at most 3 live (2 at Medium). The pieces live inside the card's art box (`.ico`: clipped, under the frame, the rarity band and the stat numbers), sized in `cqw` / `cqh`, moved by WAAPI transform / opacity; the art moves only by its own `translate` / `scale` / `rotate`.
+| Idle | Cards (card data: `species`, `archetypes`; `animal` from `tools/animal_tags.py`) | Wait a card | What shows |
+|---|---|---|---|
+| `sea` (prop-20) | an `Ocean` / `Coral Reef` creature that is no bird (about 77 cards) | 5-8 s | small bubbles rise from the lower art to its top, swaying |
+| `bird` (prop-21) | a bird with `Mountain`, `Coastal`, `Ocean`, `Eagle` or `Vulture` (about 37) | 7-9 s | the bird puffs its feathers twice and settles; down feathers slip off its sides |
+| `lizard` (prop-22) | a `Desert` reptile, no `Snake` or `Turtle` (5) | 11-17 s | a one-pixel foot shuffle, then a twitch and a pinch of sand off its back corner |
+| `swamp` (prop-23) | a `Swamp` / `Mangrove` reptile (about 11) | 9-14 s | a slow blink (a lid sweeps down over the art and lifts), then ripple rings at the waterline |
+
+**Skill looks** (Medium and up, added to FX1206 / FX1207's looks, which stay):
+| Look | Skill | Event | What shows |
+|---|---|---|---|
+| `vfxdScree` (prop-16) | Mountain Climber (`mountainClimber`) | the card's landing (`playLandingImpact` -> `vfx7Land`); the skill's own `climb` event (a hazard passes it by) keeps FX1207's climber | stone chips tumble off below the card, a dust puff at its foot |
+| `vfxdStreak` (prop-17) | Skyfall and its Missile-trigger family | the `hit` / `hitHQ` / `evaded` FX1206 claims as the rock's blow (`FX1206_SEEN`), timed by `eighthHitAtMs` | one thin streak drops from the field's top onto the target and lands with the blow |
+| `vfxdGlints` (prop-18) | Heavy Metal (`heavyMetal`) | `stone` / `metal` with `bonus` (Heavy Metal's part) | each gain lights one more glint up the carrier's right edge (counted per card, up to five; clear of the Health number), the newest the brightest |
+
+**Text pops** (coordinator, after `docs/screens/vfxc/390-text-pops.png`): numbers, status words and the "Chain xN" pill share one table a card (keyed by its uid). A new pop starts one step below the lowest pop still rising there (where it is now, from floatText's rise path: no layout read), so an older pop is always above and ahead of it; the step clears the tallest pop (48 px on a phone, 72 px wider). Every pop rises the same 54 px (the random travel is gone); the chain pill starts from floatText's spot and rises on its path. Lab `fun-vfxd-text-lanes`.

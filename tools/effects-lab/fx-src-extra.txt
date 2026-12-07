@@ -285,7 +285,12 @@ vfxcImpact
 VFXC_WORDS
 vfxcWordColour
 vfxcLanes
+vfxcSmall
+VFXC_RISE
+vfxcRise
+vfxcLaneKey
 vfxcLane
+vfxcLaneY
 vfxcTag
 vfxcChain
 vfxcMapNo
@@ -296,3 +301,17 @@ vfxcTitle
 # 2026-12-07 (coordinator, lab-errors): floatText reads the float icons
 DN_CRIT_MARK
 FLOAT_ICON
+# VFXD (2026-12-07): creature idles, scree, Skyfall's streak, Heavy Metal's glints (manifest/vfxd.js)
+VFXD_WAIT
+vfxdKinds
+vfxdT
+VFXD_SEEN
+vfxdKind
+vfxdIdle
+vfxdStill
+vfxdTick
+vfxdScree
+vfxdStreak
+vfxdOre
+vfxdGlints
+vfxdVfx
