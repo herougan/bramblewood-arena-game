@@ -16367,6 +16367,10 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
   .card-detail-card{--card-detail-w:min(64vw, (100dvh - 190px) * .62);} .card-detail-card .cd-dc .ci-hint{display:none;} .card-detail-card .cd-grid{gap:8px;} .card-detail-card .cd-chips{gap:4px;} /* 2026-12-07 (UXB): the close-up's art is smaller (about 280 px), so the chips and the first skill show at 390 without scrolling */
   .pg-info{margin:0 0 6px;} .pg-info .pg-of{padding:4px 10px;} /* Codex: a slimmer page-count pill */
 }
+/* 2026-12-07 (UXB): the Settings sheet had no close button on a phone (only a tap outside) */
+.settings-panel-title{display:flex; align-items:center; justify-content:space-between;} .settings-close{display:none; width:40px; height:40px; margin:-8px -8px -8px 0; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font-size:16px; cursor:pointer;}
+@media (max-width:640px){ .settings-close{display:inline-flex; align-items:center; justify-content:center;} .settings-panel-title{position:sticky; top:-16px; z-index:2; background:inherit; padding:8px 0; margin-top:-8px;} }
+body.settings-open .dialogue-dock{display:none;}
 /* UXB:END */
 
 </style>
@@ -16549,7 +16553,7 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
     <div class="settings-wrap">
       <button class="settings-btn" id="settingsBtn" type="button" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙️</button>
       <div class="settings-panel" id="settingsPanel" hidden>
-        <div class="settings-panel-title">Settings</div>
+        <div class="settings-panel-title"><span>Settings</span><button type="button" class="settings-close" aria-label="Close" title="Close">✕</button></div>
         <!-- 2026-12-07 (package SFX1207): the mixer's Master level and Reduced sound (SoundKit.setMasterVolume / setReducedSound) -->
         <div class="settings-row">
           <div class="settings-row-label"><span>🔈 Master</span><span class="settings-row-val" id="masterVolumeVal">100%</span></div>

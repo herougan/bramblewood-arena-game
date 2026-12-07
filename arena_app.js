@@ -41174,7 +41174,7 @@ function hudSettingsWidgetHTML(){
   return `<div class="settings-wrap">
     <button class="settings-btn" id="settingsBtnHud" type="button" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙️</button>
     <div class="settings-panel" id="settingsPanelHud" hidden>
-      <div class="settings-panel-title">Settings</div>
+      <div class="settings-panel-title"><span>Settings</span><button type="button" class="settings-close" aria-label="${escapeAttr(_t('Close'))}" title="${escapeAttr(_t('Close'))}">✕</button></div>
       ${(matchState && matchState.drawOffered && !matchState.over) ? `<div class="settings-row"><button type="button" class="btn small primary" id="acceptDrawHudBtn" style="width:100%">🤝 Accept the draw offer</button></div>` : ''}
       <div class="settings-row"><div class="settings-row-label"><span>🔈 ${escapeHtml(TX('ui.sfx1207-master'))}</span><span class="settings-row-val" id="masterVolumeValHud">100%</span></div><input type="range" id="masterVolumeSliderHud" min="0" max="100" step="1" aria-label="${escapeAttr(TX('ui.sfx1207-master'))}"></div>${'' /* 2026-12-07 (package SFX1207): the mixer's Master */}
       <div class="settings-row">
@@ -60302,7 +60302,7 @@ function renderForge(){
         <div class="forge-toolbar">
           <input data-text-filter autocomplete="off" type="search" id="forgeSearch" class="forge-search" placeholder="Search cards…" value="${escapeAttr(forgeSearch)}" aria-label="Search cards">
           <div class="forge-chips" role="group" aria-label="Filter">
-            ${[['all','All'],['ready',`${FORGE_MODES[forgeMode].icon} Ready${readyCount?` (${readyCount})`:''}`]].concat(forgeMode==='upgrade' ? [['leveled','Levelled'],['max','Max']] : []).map(([k,l])=> `<button type="button" class="chip forge-chip ${forgeFilter===k?'on':''}" data-forgefilter="${k}" aria-pressed="${forgeFilter===k}">${l}</button>`).join('')}
+            ${[['all','All'],['ready',`${FORGE_MODES[forgeMode].icon} ${_t('Ready')}${readyCount?` (${readyCount})`:''}`]].concat(forgeMode==='upgrade' ? [['leveled','Levelled'],['max','Max']] : []).map(([k,l])=> `<button type="button" class="chip forge-chip ${forgeFilter===k?'on':''}" data-forgefilter="${k}" aria-pressed="${forgeFilter===k}">${l}</button>`).join('')}
           </div>
           ${forgeMode==='fuse' ? (()=>{ const n = spareDuplicatesTotal(); return `<button type="button" class="btn small" id="forgeFuseAllBtn" ${n ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-fuse-all-tip'))}">🧩 ${escapeHtml(TX('ui.fg-fuse-all-btn'))}${n ? ` (${n})` : ''}</button>`; })() : '' /* 2026-10-19 (package FG): Fuse all extras lives on the Fuse tab */}
           ${forgeMode==='upgrade' ? (()=>{ const ds = disenchantSummary(); return `<button type="button" class="btn small" id="forgeDisBtn" ${ds.copies ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-dis-tip', {c: maxCopiesForRarity('common'), u: maxCopiesForRarity('uncommon'), r: maxCopiesForRarity('rare')}))}">♻️ ${escapeHtml(TX('ui.fg-dis-btn'))}${ds.copies ? ` · ${ds.copies} → ✨ ${ds.dust}` : ''}</button>`; })() : ''}
@@ -63355,6 +63355,12 @@ function ux1207TabFades(){ document.querySelectorAll('#appWrap .pb-shortcuts, #a
   document.addEventListener('scroll', e=>{ if(e.target.classList && e.target.matches && e.target.matches('.pb-shortcuts, .codex-sub-tabs, .play-subtabs')) ux1207TabFades(); }, true);
   document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); setInterval(()=>{ if(!document.hidden) ux1207TabFades(); }, 700); }
 // UX1207:END
+// UXB:BEGIN 2026-12-07 (package UXB): a short fade / rise between Tier 1 pages and Tier 2 tabs (docs/design/uxb-2026-12-07.md); opacity and transform only, nothing moves layout; off with reduced motion or effects at None
+function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ el.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
+document.addEventListener('click', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('.play-subtabs .tab-btn, .codex-sub-tabs > .btn')) return;
+  setTimeout(()=> uxbPageEnter(document.getElementById(currentTab === 'play' ? 'playSubBody' : currentTab === 'codex' ? 'codexBody' : '')), 0); });
+// UXB:END
+
 function refreshPageBar(tab){
   tab = tab || (typeof currentTab !== 'undefined' ? currentTab : 'home');
   const bar = document.getElementById('pageBackBar'); if(!bar) return;
@@ -67625,6 +67631,7 @@ function switchTab(tab, covered){
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
   tabSwitchSeq++; pageBackOverride = null;
+  if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0); // 2026-12-07 (UXB): the page fades in
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner(); // 2026-12-07 (UXB): the sign-in banner is for the first screen only, not every page (it was set to show once per session when it opened)
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) rel3CloseOnTabChange(); // 2026-11-19 (package REL3)
   setTimeout(()=>{ try{ pl2MapViewed(); }catch(e){} }, 0); // RES3 (2026-10-26, R8): waiting XP plays on whichever screen comes up
@@ -68898,7 +68905,7 @@ function wireSettingsButton(idSuffix){
     atmo.addEventListener('change', ()=> setAtmosphere(atmo.value));
   }
   const open = ()=>{
-    panel.hidden = false; SETTINGS_OPEN.add(idSuffix);
+    panel.hidden = false; SETTINGS_OPEN.add(idSuffix); settingsFlagSync();
     if(!idSuffix) renderSettingsLinks();
     if(atmo) atmo.value = loadAtmosphere();
     if(emSel){ emSel.value = EmojiStyle.get(); EmojiStyle.refreshCredits(); }
@@ -68906,7 +68913,7 @@ function wireSettingsButton(idSuffix){
     btn.setAttribute('aria-expanded','true');
   };
   const close = ()=>{
-    panel.hidden = true; SETTINGS_OPEN.delete(idSuffix);
+    panel.hidden = true; SETTINGS_OPEN.delete(idSuffix); settingsFlagSync();
     btn.classList.remove('is-open');
     btn.setAttribute('aria-expanded','false');
   };
@@ -68921,8 +68928,9 @@ var SETTINGS_OPEN = new Set(); // the settings panels (by id suffix) the player 
 // Global outside-click/Escape closes WHICHEVER settings panel is currently open (topbar or HUD
 // instance) — a single shared listener rather than one per instance, since the HUD instance's
 // button/panel get re-wired (and their old listeners garbage-collected) on every render.
+function settingsFlagSync(){ document.body.classList.toggle('settings-open', SETTINGS_OPEN.size > 0); } // 2026-12-07 (UXB): Cobble's bubble steps aside while Settings is open
 function closeAnyOpenSettingsPanel(){
-  SETTINGS_OPEN.clear();
+  SETTINGS_OPEN.clear(); settingsFlagSync();
   document.querySelectorAll('.settings-panel').forEach(p=>{
     if(p.hidden) return;
     p.hidden = true;
@@ -68937,6 +68945,7 @@ var settingsChangedAt = -1e9;
 ['change', 'input'].forEach(t=> document.addEventListener(t, e=>{ if(e.target && e.target.closest && e.target.closest('.settings-panel')) settingsChangedAt = performance.now(); }, true));
 document.addEventListener('click', e=>{ const t = e.target; if(t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap'))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAnyOpenSettingsPanel(); });
+document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); }); // 2026-12-07 (UXB): the sheet's own close button
 wireSettingsButton(''); // the topbar's own instance — wired once, here, at load
 
 // Language button (2026-09-20, per explicit request: "Language button on the btm left too") —
