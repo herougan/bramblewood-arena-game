@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package VFX1207 - field and map accents, the core loop's juice
+- Owner 08:26 "beef up the sfx, vfx". 31 field looks (every BIOME3 renamed field and Tunnel Wind: Owl Calls, Geyser, Frog Chorus, Tunnel Wind, Cove Tide, Still Water ...) and 14 map atmospheres (proposals prop-01 to prop-14, now `existing`) draw one light particle pass a round start (Effects Medium about 60%, High all; Low, None and reduced motion nothing). Hits show their size (ring, ray burst, a crit's gold double ring), cards land with dust, deaths leave a ground ring and motes, Feeble's attacker sags, the end beat adds glints / ash / castle rubble.
+- Finite passes in one fixed layer (28 sprites at most, transform / opacity, no filter / blend / canvas, nothing in a hidden tab). Lab: 55 entries (`fun-vfx1207-*`), catalogue section, `tests/vfx1207-2026-12-07.js`.
+
 ## 2026-12-06 Package TRIG2 - trigger names: On Perish, On Strike, On Struck, On Emerge
 - Owner 21:44 item 8. Players now read On Perish (was On Death), On Strike (was On Attack), On Struck (was On Attacked) and On Emerge (was On Play, and the card label On Spawn: the same trigger; On Ally / Enemy / Column Spawn keep their names). Skill and keyword texts, the Codex, the trigger labels, card lines, the hub and `docs/effects-catalogue.md` / `docs/project-state.md` follow; engine keys (`onDeath`, `onAttack`, `onAttacked`, `onSpawn`) stay.
 - All 12 packs: the four names translated (Tagalog, Tamil, Japanese, Korean still need a native read), the sentences that used the old names re-keyed. Test `tests/trig2-2026-12-06.js`.

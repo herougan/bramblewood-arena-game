@@ -48146,6 +48146,7 @@ function deathVfx(uid){
   // redirecting to a Guardian at 0 Health (redirectToGuardian checks hp > 0), so only the look outlived it.
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down') /* FX9 #5: no plates shown, none to break */){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
   try{ p3Farewell(el); }catch(e){} // 2026-12-02 (package PERSONAL3): the side's farewell look, beside whatever death plays
+  try{ vfx7Death(el); }catch(e){} // 2026-12-07 (package VFX1207): a ground ring and rising motes
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; } // 2026-10-15: a death per cause (FX.C.hooks.deathLook)
   const skull = document.createElement('div');
   skull.className = 'death-skull';
@@ -51798,6 +51799,7 @@ async function showEndSign(m){
   }
   if(m.endReason === 'raidTime'){ el.classList.add('end-raid-time'); const sub = document.createElement('small'); sub.className = 'end-sign-sub'; sub.textContent = `The raid ends after ${m.raidRoundCap} turns.`; el.appendChild(sub); }
   battlefield.appendChild(el);
+  try{ vfx7End(kind, battlefield, ['A', 'B'].filter(sd=> m.players[sd === 'A' ? 1 : 2].hq && m.players[sd === 'A' ? 1 : 2].hq.hp <= 0).map(hqTileEl)); }catch(e){} // 2026-12-07 (package VFX1207): glints / ash / castle rubble
   try{ if(kind==='victory') Songbook.sting('victory'); else if(kind==='defeat') Songbook.sting('defeat'); }catch(e){} // 2026-10-10: Songbook stings
   let tossMs = 0;
   if(m.winner===1 || m.winner===2) try{ tossMs = victoryParade(m.winner===1 ? 'rowMine' : 'rowEnemy') || 0; }catch(e){}
@@ -53413,6 +53415,7 @@ function playLandingImpact(uid){
   setTimeout(()=>{ el.classList.remove('landing-impact'); settleRestPose(el); /* ANIM1 (note 13) */ }, 300);
   pushNeighborCards(el, {distance:8, durationMs:220});
   waterRippleAt(el);
+  try{ const rc = matchState && matchState.replayCards && matchState.replayCards[uid]; vfx7Land(el, (rc && rc.maxHp) || 0); }catch(e){} // 2026-12-07 (package VFX1207): dust under the landing
   try{ p3Landed(el); }catch(e){} // 2026-12-02 (package PERSONAL3): a skin's rim pulse, the side's arrival look
 }
 // 2026-09-21 ("The spawning of a card should look sexier"): a quick golden ring pulse + a couple
@@ -58014,6 +58017,160 @@ function vfx2MindControlRows(ev){
   try{ SoundKit.confuseWarble(); }catch(e){}
   renderBoard({collapseLandingUids:[]});
 }
+// VFX1207:BEGIN
+// 2026-12-07 (package VFX1207, owner 08:26 "beef up the sfx, vfx"; proposals docs/design/vfx-proposals-2026-12-06.json): a light particle accent for each BIOME3 unique field and the
+// per-map atmospheres. FINITE: one short pass a round (a decorative loop would break "no loops while matchState is live"), at most ~12 sprites, each a CSS-shaped span moved
+// by WAAPI transform / opacity (no filter, no blend mode, no canvas, no layout read after the one box read per pass), in ONE fixed layer that is gone when the last sprite ends.
+// Effects Medium shows ~60% of the sprites, High all; Low / None / reduced motion / hidden tab draw none (the field's rule is in the field pill and the log anyway).
+// A look is a list of parts: s shape (dot ring wisp leaf glint streak band chip eye), c colour, n count, z [min, max] px, x / y start (fractions of the board), dx / dy travel
+// (fractions of the board's width / height), ms [min, max], o peak opacity, w sway px, g end scale, r / spin degrees, a aspect, hop px arc, blink, st stagger ms.
+const VFX7_LOOKS = {
+  // BIOME3 renamed / new fields (FIELD_AS ids, tunnelWind)
+  stillWater:    [{s:'ring', c:'#c4ecef', n:4, z:[16, 26], x:[.12, .88], y:[.45, .85], g:3.4, ms:[1900, 2700], o:.6, st:380}],
+  seaSurge:      [{s:'band', c:'#e6f6ff', n:2, z:[10, 16], x:[.5, .5], y:[.92, .96], dy:[-.5, -.4], ms:[1700, 2100], o:.4, st:420}, {s:'dot', c:'#ffffff', n:5, z:[3, 5], y:[.5, .9], dy:[-.2, -.1], ms:[900, 1300], o:.8}],
+  cypressKnees:  [{s:'wisp', c:'#9bc596', n:4, z:[34, 56], y:[.72, .92], dx:[.12, .28], ms:[2800, 3600], o:.3}],
+  mangroveRoots: [{s:'dot', c:'#a8d8cc', n:5, z:[3, 5], a:1.6, y:[0, .08], dy:[.3, .45], ms:[800, 1200], o:.7, st:260}],
+  lianas:        [{s:'leaf', c:'#74c35d', n:4, z:[8, 11], y:[0, .18], dx:[-.08, .08], dy:[.4, .6], w:14, spin:200, ms:[2300, 3300], o:.85}],
+  stranglerFig:  [{s:'leaf', c:'#58a247', n:4, z:[8, 11], y:[0, .18], dx:[-.08, .08], dy:[.4, .6], w:12, spin:-180, ms:[2300, 3300], o:.85}],
+  eyesInWater:   [{s:'eye', c:'#ffd35c', n:2, z:[5, 7], x:[.15, .85], y:[.45, .62], ms:[2200, 2800], o:.95, blink:1, st:700}],
+  owlCalls:      [{s:'eye', c:'#ffcf5a', n:1, z:[7, 9], x:[.12, .88], y:[.03, .1], ms:[2600, 3000], o:1, blink:1}, {s:'leaf', c:'#d9cba8', n:3, z:[7, 9], y:[.04, .12], dx:[-.06, .06], dy:[.3, .5], w:16, spin:120, ms:[2400, 3200], o:.8, st:240}],
+  wolfHowl:      [{s:'wisp', c:'#dfe9ff', n:3, z:[24, 36], x:[.2, .8], y:[.4, .6], dx:[-.04, .04], dy:[-.14, -.1], g:2, ms:[1800, 2400], o:.4, st:300}, {s:'glint', c:'#ffffff', n:2, z:[10, 14], y:[.02, .14], ms:[1100, 1500], o:1, st:500}],
+  tremors:       [{s:'dot', c:'#bba88c', n:8, z:[3, 6], y:[0, .06], dy:[.14, .3], ms:[600, 1000], o:.8, st:60}],
+  echoes:        [{s:'ring', c:'#d3dbff', n:3, z:[18, 22], x:[.42, .58], y:[.46, .54], g:6, ms:[1400, 1700], o:.55, st:330}],
+  frogChorus:    [{s:'dot', c:'#92e36d', n:3, z:[6, 8], y:[.62, .9], dx:[-.1, .1], hop:26, ms:[700, 900], o:.95, st:240}, {s:'ring', c:'#bfeab0', n:3, z:[10, 14], y:[.62, .9], g:3, ms:[900, 1200], o:.6, st:260}],
+  fernThicket:   [{s:'leaf', c:'#6dcf6b', n:3, z:[9, 12], y:[.1, .5], dx:[.05, .12], dy:[.15, .3], w:10, spin:90, ms:[2400, 3000], o:.8}, {s:'dot', c:'#bdea8c', n:4, z:[2, 4], y:[.5, .9], dy:[-.1, -.05], ms:[2000, 2600], o:.7}],
+  prairieGrass:  [{s:'streak', c:'#e8d27e', n:5, z:[2, 3], a:9, r:90, x:[.0, .2], y:[.3, .9], dx:[.4, .6], ms:[800, 1100], o:.6, st:140}],
+  oceanSwell:    [{s:'band', c:'#d3efff', n:2, z:[24, 34], y:[.84, .92], dy:[-.34, -.26], ms:[2200, 2600], o:.28, st:600}],
+  driftingFloes: [{s:'chip', c:'#ecf7ff', n:4, z:[11, 20], x:[0, .3], y:[.4, .9], dx:[.3, .5], w:4, ms:[3000, 3800], o:.7, st:260}],
+  thinIce:       [{s:'glint', c:'#e8f7ff', n:4, z:[14, 22], y:[.4, .9], ms:[650, 850], o:1, st:200}],
+  geyser:        [{s:'wisp', c:'#f4f8fa', n:3, z:[26, 42], x:[.25, .75], y:[.86, .94], dy:[-.55, -.4], g:2, ms:[1600, 2000], o:.55, st:200}, {s:'dot', c:'#e6f3fb', n:6, z:[3, 5], x:[.25, .75], y:[.85, .92], dx:[-.06, .06], hop:60, ms:[900, 1200], o:.85, st:100}],
+  caveIn:        [{s:'dot', c:'#a08e78', n:7, z:[3, 7], y:[0, .04], dy:[.3, .5], ms:[700, 950], o:.9, st:90}, {s:'wisp', c:'#b9aa94', n:2, z:[30, 44], y:[.5, .8], g:1.8, ms:[1400, 1800], o:.3, st:400}],
+  waterfallSpray:[{s:'dot', c:'#dbf2ff', n:8, z:[3, 5], y:[.5, .92], dx:[-.04, .04], dy:[-.3, -.14], ms:[1300, 1800], o:.7, st:110}],
+  burrowDust:    [{s:'dot', c:'#bb9f7c', n:8, z:[2, 4], dx:[.05, .12], dy:[.04, .1], w:6, ms:[2600, 3300], o:.55, st:160}],
+  floodedForest: [{s:'ring', c:'#a4e4d4', n:3, z:[14, 20], y:[.6, .92], g:3.2, ms:[1500, 2000], o:.6, st:420}],
+  jungleDusk:    [{s:'dot', c:'#ffb45e', n:6, z:[4, 6], y:[.2, .9], dx:[-.06, .06], dy:[-.08, .06], w:12, ms:[2600, 3300], o:.95, st:210}],
+  glowingFungi:  [{s:'dot', c:'#7dffd2', n:7, z:[4, 6], y:[.55, .95], dx:[-.03, .03], dy:[-.28, -.18], w:6, ms:[2300, 2900], o:.9, st:190}],
+  puffballs:     [{s:'wisp', c:'#dccb8c', n:3, z:[16, 24], y:[.7, .92], dy:[-.2, -.14], g:2.2, ms:[1600, 2000], o:.55, st:300}],
+  monsoon:       [{s:'streak', c:'#c3d8ff', n:10, z:[1.5, 2], a:12, r:14, y:[0, .1], dx:[-.09, -.06], dy:[.5, .8], ms:[500, 700], o:.7, st:70}],
+  coveTide:      [{s:'band', c:'#e2f8ff', n:2, z:[10, 16], y:[.94, .98], dy:[-.28, -.2], ms:[1900, 2300], o:.45, st:500}, {s:'glint', c:'#fff6dc', n:2, z:[10, 14], y:[.7, .92], ms:[900, 1100], o:1, st:400}],
+  risingWater:   [{s:'dot', c:'#9fd2ff', n:6, z:[3, 5], y:[.6, .95], dy:[-.22, -.12], ms:[1600, 2100], o:.75, st:170}, {s:'ring', c:'#bfe0ff', n:2, z:[12, 16], y:[.8, .95], g:3, ms:[1200, 1500], o:.55, st:500}],
+  reflections:   [{s:'glint', c:'#fff4c4', n:5, z:[10, 18], y:[.3, .9], ms:[800, 1100], o:1, st:170}],
+  blackWater:    [{s:'ring', c:'#7893b4', n:5, z:[5, 9], y:[.6, .95], dy:[-.34, -.2], ms:[2200, 2800], o:.6, st:260}],
+  tunnelWind:    [{s:'streak', c:'#e6f0ff', n:7, z:[1.5, 2], a:12, r:0, y:[0, .12], dy:[.5, .72], ms:[600, 900], o:.55, st:90}],
+  // per-map atmospheres (the 2026-12-06 proposals)
+  map2:  [{s:'dot', c:'#ffffff', n:6, z:[3, 5], y:[.3, .9], dx:[.3, .5], dy:[-.06, .06], w:8, ms:[3000, 3800], o:.8, st:260}],
+  map5:  [{s:'band', c:'#ffffff', n:2, z:[8, 12], y:[.92, .96], dy:[-.1, -.05], ms:[1700, 2100], o:.5, st:500}],
+  map11: [{s:'dot', c:'#e9ecff', n:3, z:[5, 7], y:[.2, .7], dx:[.1, .25], dy:[-.1, .05], w:24, ms:[3000, 3600], o:.85, st:500}],
+  map17: [{s:'streak', c:'#d9c274', n:5, z:[2, 3], a:9, r:90, x:[0, .2], y:[.4, .92], dx:[.4, .6], ms:[1000, 1300], o:.5, st:200}],
+  map20: [{s:'band', c:'#fff0c4', n:2, z:[26, 40], y:[.55, .8], ms:[2400, 2800], o:.14, st:700}],
+  map21: [{s:'chip', c:'#ffffff', n:4, z:[7, 11], y:[0, .05], dy:[.3, .5], ms:[800, 1100], o:.85, st:260}],
+  map23: [{s:'wisp', c:'#d9edff', n:3, z:[40, 60], y:[.84, .94], dx:[.1, .2], ms:[2800, 3400], o:.3, st:400}, {s:'glint', c:'#eafaff', n:2, z:[10, 14], x:[.1, .9], y:[.1, .4], dy:[.2, .3], ms:[800, 1000], o:1, st:900}],
+  map24: [{s:'dot', c:'#ffffff', n:8, z:[4, 7], y:[0, .08], dx:[-.05, .05], dy:[.6, .9], w:8, ms:[3200, 4000], o:.85, st:260}],
+  map26: [{s:'glint', c:'#fff2a0', n:6, z:[6, 10], y:[.25, .9], ms:[1300, 1700], o:.9, st:240}],
+  map28: [{s:'wisp', c:'#f0f6f8', n:3, z:[30, 46], y:[.86, .94], dy:[-.5, -.38], g:1.9, ms:[2000, 2500], o:.4, st:350}],
+  map30: [{s:'dot', c:'#ff9a4a', n:6, z:[3, 5], y:[.84, .96], dy:[-.14, -.08], ms:[2000, 2600], o:.85, st:260}],
+  map34: [{s:'wisp', c:'#dff3ff', n:3, z:[50, 80], y:[.8, .95], dy:[-.2, -.1], ms:[2600, 3200], o:.22, st:400}],
+  map35: [{s:'leaf', c:'#8cc455', n:4, z:[8, 11], y:[0, .15], dx:[-.1, .1], dy:[.5, .7], w:18, spin:260, ms:[2800, 3600], o:.85, st:320}],
+  map36: [{s:'dot', c:'#bdff6e', n:5, z:[3, 5], y:[.4, .92], dx:[-.05, .05], dy:[-.06, .04], w:10, blink:1, ms:[2600, 3000], o:.9, st:300}, {s:'wisp', c:'#bcd8c8', n:2, z:[44, 70], y:[.86, .95], dx:[.1, .2], ms:[3000, 3400], o:.22, st:600}],
+  // the end beat: gold glints on a win, ash on a defeat, rubble where a castle fell
+  win:        [{s:'glint', c:'#fff0a8', n:8, z:[12, 20], y:[.15, .8], ms:[700, 1000], o:1, st:110}],
+  lose:       [{s:'dot', c:'#8d8a96', n:8, z:[3, 6], y:[0, .1], dx:[-.05, .05], dy:[.5, .8], w:10, ms:[2400, 3200], o:.7, st:140}, {s:'wisp', c:'#6e6a78', n:2, z:[50, 80], y:[.85, .95], dx:[.05, .1], ms:[2400, 2800], o:.3, st:400}],
+  castleDust: [{s:'wisp', c:'#cdbb9a', n:5, z:[24, 40], x:[.1, .9], y:[.7, .92], dy:[-.5, -.3], g:1.8, ms:[1000, 1500], o:.6, st:120}, {s:'dot', c:'#a8957a', n:6, z:[3, 6], x:[.1, .9], y:[.6, .9], hop:30, dx:[-.2, .2], ms:[600, 900], o:.9, st:60}],
+};
+const VFX7_MAPS = {2:'map2', 5:'map5', 11:'map11', 17:'map17', 20:'map20', 21:'map21', 23:'map23', 24:'map24', 26:'map26', 28:'map28', 30:'map30', 34:'map34', 35:'map35', 36:'map36'}; // map number -> its atmosphere
+function vfx7Draws(){ return fxAtLeast('med') && !reducedMotion() && !!document.body.animate && !document.hidden; }
+// one pass of a look over a box ({left, top, width, height}); o: {level, speed, host}. Returns the number of sprites started.
+function vfx7Burst(id, box, o){
+  const parts = VFX7_LOOKS[id]; o = o || {}; if(!parts || !box || !(box.width > 0) || !document.body.animate) return 0;
+  const sp = Math.max(1, o.speed || 1), hi = (o.level || fxLevel()) === 'high', rnd = seededRng(hashStr(id + ':' + (o.salt || 0))), W = box.width, H = box.height; let layer = document.querySelector('.vfx7-layer'), made = 0;
+  if(!layer){ layer = document.createElement('div'); layer.className = 'vfx7-layer'; layer.setAttribute('aria-hidden', 'true'); (o.host || document.body).appendChild(layer); }
+  layer.style.cssText = `left:${box.left.toFixed(1)}px; top:${box.top.toFixed(1)}px; width:${W.toFixed(1)}px; height:${H.toFixed(1)}px;`;
+  const R = (a, d)=>{ a = a || d; return a[0] + (a[1] - a[0])*rnd(); };
+  parts.forEach(p=>{ const n = hi ? p.n : Math.max(1, Math.ceil(p.n*.6));
+    for(let i = 0; i < n && layer.childElementCount < 28; i++){
+      const z = R(p.z), ms = R(p.ms, [1500, 2500])/sp, x0 = R(p.x, [.05, .95])*W, y0 = R(p.y, [.1, .9])*H, dx = R(p.dx, [0, 0])*W, dy = R(p.dy, [0, 0])*H, sw = p.w || 0, g = p.g || 1, op = p.o || .7, e = document.createElement('i');
+      const wd = p.s === 'band' ? W*.55 : z, ht = p.s === 'band' ? z : z*(p.a || 1);
+      e.className = 'vfx7-s vfx7-' + p.s; e.style.cssText = `left:${(x0 - wd/2).toFixed(1)}px; top:${(y0 - ht/2).toFixed(1)}px; width:${wd.toFixed(1)}px; height:${ht.toFixed(1)}px; --c:${p.c};`; layer.appendChild(e); made++;
+      const T = [0, .15, .3, .5, .7, .85, 1], kf = T.map((t, k)=>{ const bx = dx*t + (sw ? Math.sin(t*Math.PI*2 + i*1.7)*sw*Math.sin(t*Math.PI) : 0), by = dy*t - (p.hop ? 4*p.hop*t*(1 - t) : 0), sc = 1 + (g - 1)*t;
+        const oc = p.blink ? [0, op, op, .05, op, op, 0][k] : (t < .2 ? op*t/.2 : t > .7 ? op*(1 - t)/.3 : op);
+        return {transform:`translate(${bx.toFixed(1)}px, ${by.toFixed(1)}px) rotate(${((p.r || 0) + (p.spin || 0)*t).toFixed(0)}deg) scale(${sc.toFixed(2)})`, opacity:+oc.toFixed(2), offset:t}; });
+      try{ const a = e.animate(kf, {duration:Math.max(120, ms), delay:i*(p.st || 120)/sp, easing:'linear', fill:'both'}); a.onfinish = a.oncancel = ()=>{ e.remove(); if(!layer.childElementCount) layer.remove(); }; }catch(err){ e.remove(); }
+    } });
+  setTimeout(()=>{ if(layer.isConnected && !layer.childElementCount) layer.remove(); }, 12000/sp + 2000); // never left behind (slow motion stretches the passes)
+  return made;
+}
+// the looks a fight plays: its unique fields (a renamed field's FIELD_AS id, Tunnel Wind) and its main map's atmosphere
+function vfx7LooksFor(m){
+  const ids = [];
+  try{ const rows = fieldConditionRows(matchFieldRules(m)); rows.forEach(r=>{ const id = r.as || (r.key === 'tunnelWind' ? 'tunnelWind' : null); if(id && VFX7_LOOKS[id] && !ids.includes(id)) ids.push(id); }); }catch(e){}
+  try{ const mid = m.conquestNode && m.conquestNode.mapId, cm = mid && (typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).find(x=> x.id === mid), a = cm && !cm.sub && VFX7_MAPS[mapNumberOf(mid)]; if(a) ids.unshift(a); }catch(e){}
+  return ids;
+}
+// each round start: the map's atmosphere and up to two of the fight's fields (rotating, so a crowded field never piles on), a third of a second apart
+function vfx1207Round(ev){
+  const m = matchState; if(!ev || ev.type !== 'roundStart' || !m || m.testKit || m.over || !vfx7Draws()) return;
+  const ids = m._vfx7 || (m._vfx7 = vfx7LooksFor(m)); if(!ids.length) return;
+  const isMap = i=> /^map\d+$/.test(i), atmo = isMap(ids[0]) ? [ids[0]] : [], fields = ids.filter(i=> !isMap(i)), k = Math.max(0, (ev.round || 1) - 1), pick = [];
+  for(let j = 0; j < Math.min(2, fields.length); j++) pick.push(fields[(k*2 + j) % fields.length]);
+  const run = atmo.concat(pick.filter((v, i, a)=> a.indexOf(v) === i)), sp = Math.max(1, m.speedMult || 1);
+  run.forEach((id, i)=> fx1206Later(()=>{ if(matchState !== m || !vfx7Draws()) return; const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(r && r.width) vfx7Burst(id, r, {level:fxLevel(), speed:sp, salt:ev.round | 0}); }, 250 + i*350/sp));
+}
+// ---- the core loop's juice (2026-12-07): a hit's size, a card landing, a death, the castle and the end sign. Decorative, so Medium and High only; the numbers, flashes and sounds stay as they were.
+const VFX7_HIT_C = {physical:'#ffe6b8', fire:'#ff9a4a', heat:'#ff9a4a', water:'#8fd0ff', ice:'#cfeeff', cold:'#cfeeff', poison:'#9be36d', lightning:'#fff08a', electric:'#fff08a', dark:'#b98cff', holy:'#fff2b0', earth:'#c8aa80'};
+const vfx7HitAt = [];
+function vfx7Speed(){ return Math.max(1, (matchState && matchState.speedMult) || 1); }
+// a blow's size shows on the target: 4+ a ring, 8+ (or any castle blow) a bigger ring and sparks (High), a crit a gold double ring and more sparks. Light hits stay as they were.
+// reads batched: every look of one tick measures its target first, then draws (a read after a write is a forced layout, and a volley is six hits at once)
+const vfx7Q = [];
+function vfx7Later(el, draw){ vfx7Q.push([el, draw]); if(vfx7Q.length > 1) return;
+  Promise.resolve().then(()=>{ const q = vfx7Q.splice(0), rs = q.map(([e])=>{ const t = (e.querySelector && e.querySelector('.card-tile')) || e; return t.getBoundingClientRect(); });
+    q.forEach(([e, d], k)=>{ if(rs[k].width) try{ d(rs[k]); }catch(err){} }); }); }
+function vfx7Hit(el, dmg, o){
+  o = o || {}; if(!el || o.blocked || !(dmg > 0) || !vfx7Draws()) return 0;
+  const tier = o.crit ? 3 : (o.hq || dmg >= 8) ? 2 : dmg >= 4 ? 1 : 0; if(!tier) return 0;
+  const now = performance.now(); while(vfx7HitAt.length && now - vfx7HitAt[0] > 400) vfx7HitAt.shift(); if(vfx7HitAt.length >= 6) return 0; vfx7HitAt.push(now); // a splash that hits six units draws six at most
+  const rays = tier >= 2 && fxAtLeast('high');
+  vfx7Later(el, r=>{ const c = VFX7_HIT_C[o.type] || VFX7_HIT_C.physical, x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v})`, big = [0, 2.1, 3, 3.8][tier];
+    fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:1, offset:.2}, {transform:S(big), opacity:0}], 340/sp, 0).style.setProperty('--c', c);
+    if(o.crit) fx1206Node('fx1206-ring', x, y, [{transform:S(.3), opacity:0}, {transform:S(.8), opacity:1, offset:.2}, {transform:S(big*1.3), opacity:0}], 420/sp, 70/sp).style.setProperty('--c', '#ffd36a');
+    if(rays){ const R = v=> `scale(${v}) rotate(`; // one ray burst, two for a crit: a single node each (no spark per piece)
+      for(let i = 0; i < (tier === 3 ? 2 : 1); i++) fx1206Node('vfx7-rays', x, y, [{transform:R(.4) + (i*15) + 'deg)', opacity:0}, {transform:R(1) + (i*15 + 10) + 'deg)', opacity:1, offset:.3}, {transform:R(Math.max(1.6, r.width/34)) + (i*15 + 25) + 'deg)', opacity:0}], 320/sp, i*40/sp, '', 'ease-out').style.setProperty('--c', o.crit ? '#ffe28a' : c); } });
+  return tier;
+}
+// a card landing: a flat dust ring under it (bigger for a big card) and, at High, two chips of dust thrown out
+function vfx7Land(el, hp){
+  if(!el || !vfx7Draws()) return 0;
+  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
+    fx1206Node('fx1206-ring', x, y, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.9, offset:.2}, {transform:S(big), opacity:0}], 380/sp, 60/sp).style.setProperty('--c', '#e6d6b4');
+    if(fxAtLeast('high')) for(let i = 0; i < 2; i++){ const dx = (i ? 1 : -1)*r.width*.45;
+      fx1206Node('vfx7-dust', x, y, [{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:`translate(${(dx*.5).toFixed(1)}px, -6px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${dx.toFixed(1)}px, -2px) scale(1.3)`, opacity:0}], 420/sp, 60/sp, '', 'ease-out'); } });
+  return 1;
+}
+// a death: a pale dust ring on the ground and motes of light rising off the spot (three at High, one at Medium), beside whatever death look plays
+function vfx7Death(el){
+  if(!el || !vfx7Draws()) return 0; const n = fxAtLeast('high') ? 3 : 1;
+  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.top + r.height/2, sp = vfx7Speed(), S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
+    fx1206Node('fx1206-ring', x, r.bottom - r.height*.06, [{transform:S(.4), opacity:0}, {transform:S(.9), opacity:.8, offset:.2}, {transform:S(2.6), opacity:0}], 420/sp, 0).style.setProperty('--c', '#cbb89a');
+    for(let i = 0; i < n; i++){ const dx = (i - (n - 1)/2)*r.width*.22, up = r.height*(.5 + (i%3)*.15);
+      fx1206Node('vfx7-mote', x + dx, y + r.height*.2, [{transform:'translateY(0) scale(.5)', opacity:0}, {transform:`translateY(${(-up*.4).toFixed(0)}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translateY(${(-up).toFixed(0)}px) scale(.4)`, opacity:0}], (700 + i*80)/sp, i*40/sp, '', 'ease-out'); } });
+  return n;
+}
+// Feeble (prop-19): the attacker whose blow lands at half sags a little (its tile dips and flattens on its own `translate` / `scale`, GSAP keeps `transform`) and a pale feather drifts down;
+// a reduction the player must see, so the sag shows at Low too (not in reduced motion; the number's 🪶 mark and the sound stay)
+function vfx7Feeble(el){
+  if(!el || !fxAtLeast('low') || reducedMotion() || document.hidden || !document.body.animate) return 0; const t = el.querySelector && el.querySelector('.card-tile'), r = t && t.getBoundingClientRect(); if(!r || !r.width) return 0;
+  const sp = vfx7Speed(); try{ t.animate([{translate:'0 0', scale:'1 1'}, {translate:'0 4px', scale:'1.04 .9', offset:.35}, {translate:'0 1px', scale:'1.02 .96', offset:.7}, {translate:'0 0', scale:'1 1'}], {duration:560/sp, easing:'ease-in-out'}); }catch(e){}
+  if(fxAtLeast('med')) fx1206Node('vfx7-feather', r.left + r.width/2, r.top + r.height*.3, [{transform:'translate(0,0) rotate(0deg)', opacity:0}, {transform:'translate(6px, 8px) rotate(30deg)', opacity:.95, offset:.25}, {transform:'translate(-4px, 22px) rotate(-20deg)', opacity:.9, offset:.6}, {transform:'translate(5px, 36px) rotate(25deg)', opacity:0}], 800/sp, 120/sp, '', 'linear');
+  return 1;
+}
+// the end beat: gold glints over a won board, ash drifting over a lost one, rubble dust where a castle fell (its own box)
+function vfx7End(kind, battlefield, tiles){
+  if(!vfx7Draws()) return 0; const sp = vfx7Speed(); let n = 0;
+  const r = battlefield && battlefield.getBoundingClientRect(); if(r && r.width && (kind === 'victory' || kind === 'defeat')) n += vfx7Burst(kind === 'victory' ? 'win' : 'lose', r, {level:fxLevel(), speed:sp, salt:7});
+  (tiles || []).forEach(t=>{ const b = t && t.getBoundingClientRect(); if(b && b.width) n += vfx7Burst('castleDust', b, {level:fxLevel(), speed:sp, salt:9}); });
+  return n;
+}
+// VFX1207:END
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return; // 2026-10-19 (package HN): nothing healed, nothing shown
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; } // one Fork / Trident / Pitchfork swing (2026-10-17)
@@ -58055,6 +58212,7 @@ function renderVfxForEvent(ev){
   try{ vfx2MindControlRows(ev); }catch(e){} // 2026-11-19 (package VFX2): before FX.A draws the crossing
   try{ fxBatchVfx(ev); }catch(e){} // the six effect batches, FX.A … FX.F (2026-10-15, docs/effects-lab-contract.md)
   try{ fx10Vfx(ev); }catch(e){} // 2026-11-13 (package FX10): ten skill looks
+  try{ vfx1207Round(ev); }catch(e){} // 2026-12-07 (package VFX1207): a round's field and map accents
   // 2026-10-10: attack changes during the replay keep the snapshot (and the number on the card) in step.
   if(ev && ev.type==='statusFx' && ['esprit','berserk','grit','momentum','chilli','bloodlust'].includes(ev.kind)){ // + Chilli, Bloodlust (2026-10-15)
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.attUid];
@@ -58273,6 +58431,7 @@ function renderVfxForEvent(ev){
         // 2026-10-15 (user: "The damage numbers to your castle should come from the battlefield respective HP bar instead. Since the
         // player's focus is in the centre."): the number rises from the middle of that side's HP ribbon on the field.
         dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false}); // 2026-10-17: + the element's emoji; DN2 (2026-10-22): <type><number><mark>, Bulwark is the ⛨
+        try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){} // 2026-12-07 (package VFX1207): a castle blow's ring and sparks
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);
         // Task #228 (Castle speech bubble presets): same intermittent-chatter treatment a
@@ -58284,6 +58443,8 @@ function renderVfxForEvent(ev){
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0; // UI32 (2026-11-07, owner 18:53 #2): a Venomous hit that does no damage shows the Venom it added, not "0"
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
           else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2)
+          if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){} // 2026-12-07 (package VFX1207): Feeble's sag
+          if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){} // 2026-12-07 (package VFX1207): the blow's size on the target
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }
         armorBadgeGlow(targetEl, ev); // 2026-10-15
         // Mirror the engine's own per-hit mutations into the replay snapshot (items #8/#9):

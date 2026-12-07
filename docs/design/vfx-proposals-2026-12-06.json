@@ -8,8 +8,9 @@
    "map": 2,
    "note": "White clover seed fluff drifts across the field on a slow breeze; 6 to 8 sprites.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map2 in arena_app.js, Lab fun-vfx1207-map2"
   },
   {
    "id": "prop-02",
@@ -18,8 +19,9 @@
    "map": 11,
    "note": "Three pale moths loop slowly through a moonbeam; opacity and transform only.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map11 in arena_app.js, Lab fun-vfx1207-map11"
   },
   {
    "id": "prop-03",
@@ -28,8 +30,9 @@
    "map": 23,
    "note": "A thin cold mist at the floor and a glint travelling down an icicle every few seconds.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map23 in arena_app.js, Lab fun-vfx1207-map23"
   },
   {
    "id": "prop-04",
@@ -38,8 +41,9 @@
    "map": 24,
    "note": "Large soft flakes fall past frozen reeds; two depth layers.",
    "cost": "cheap canvas",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map24 in arena_app.js, Lab fun-vfx1207-map24"
   },
   {
    "id": "prop-05",
@@ -48,8 +52,9 @@
    "map": 26,
    "note": "Sun-lit pollen specks hang and twinkle over the alpine grass.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map26 in arena_app.js, Lab fun-vfx1207-map26"
   },
   {
    "id": "prop-06",
@@ -58,8 +63,9 @@
    "map": 28,
    "note": "Soft steam columns rise from the springs and thin out into the cold air.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map28 in arena_app.js, Lab fun-vfx1207-map28"
   },
   {
    "id": "prop-07",
@@ -68,8 +74,9 @@
    "map": 34,
    "note": "A faint spray haze rises from the falls and beads on the screen edge.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map34 in arena_app.js, Lab fun-vfx1207-map34"
   },
   {
    "id": "prop-08",
@@ -78,8 +85,9 @@
    "map": 35,
    "note": "Tall stalks sway in a slow wave and single leaves spiral down.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map35 in arena_app.js, Lab fun-vfx1207-map35"
   },
   {
    "id": "prop-09",
@@ -88,8 +96,9 @@
    "map": 36,
    "note": "Dim firefly-like beetle glows blink above a low river mist; no more than 10 dots.",
    "cost": "cheap canvas",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map36 in arena_app.js, Lab fun-vfx1207-map36"
   },
   {
    "id": "prop-10",
@@ -98,8 +107,9 @@
    "map": 20,
    "note": "A faint wobble of the horizon line, done as a stretched strip, not a filter.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map20 in arena_app.js, Lab fun-vfx1207-map20"
   },
   {
    "id": "prop-11",
@@ -108,8 +118,9 @@
    "map": 5,
    "note": "A foam line slides in and out along the bottom edge of the field.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map5 in arena_app.js, Lab fun-vfx1207-map5"
   },
   {
    "id": "prop-12",
@@ -118,8 +129,9 @@
    "map": 17,
    "note": "Grass blades along the field edge lean with the field wind direction.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map17 in arena_app.js, Lab fun-vfx1207-map17"
   },
   {
    "id": "prop-13",
@@ -128,8 +140,9 @@
    "map": 30,
    "note": "Cracks between the columns pulse from orange to dark over four seconds.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map30 in arena_app.js, Lab fun-vfx1207-map30"
   },
   {
    "id": "prop-14",
@@ -138,8 +151,9 @@
    "map": 21,
    "note": "A small clump of snow falls from the top edge now and then, with a soft puff.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: VFX7_LOOKS.map21 in arena_app.js, Lab fun-vfx1207-map21"
   },
   {
    "id": "prop-15",
@@ -188,8 +202,9 @@
    "map": 18,
    "note": "The hit number shrinks a step and the card dips two pixels; no particles.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFX1207: vfx7Feeble in arena_app.js, Lab fun-vfx1207-feeble"
   },
   {
    "id": "prop-20",
