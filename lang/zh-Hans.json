@@ -5346,5 +5346,9 @@
  "A random pick: {list}": "随机选择：{list}",
  "{name} may dodge (Flying)": "{name}可能闪避（飞行）",
  "a miss": "落空",
- "This swing always misses {name}": "这一击总是打不中{name}"
+ "This swing always misses {name}": "这一击总是打不中{name}",
+ "Damage you dealt, damage you took, your biggest hit in one round.": "你造成的伤害、你受到的伤害、单回合最高一击。",
+ "Road: your map of fights.": "道路：你的战斗地图。",
+ "Trek: a monthly pass with steady rewards.": "旅程：提供稳定奖励的月度通行证。",
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "战斗消耗能量（每 5 分钟恢复 1）。道路是你的地图，旅程是月度通行证。"
 }

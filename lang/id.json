@@ -5347,5 +5347,9 @@
  "A random pick: {list}": "Pilihan acak: {list}",
  "{name} may dodge (Flying)": "{name} bisa menghindar (Terbang)",
  "a miss": "meleset",
- "This swing always misses {name}": "Serangan ini selalu meleset dari {name}"
+ "This swing always misses {name}": "Serangan ini selalu meleset dari {name}",
+ "Damage you dealt, damage you took, your biggest hit in one round.": "Kerusakan yang kamu beri, kerusakan yang kamu terima, pukulan terbesarmu dalam satu ronde.",
+ "Road: your map of fights.": "Jalan: peta pertarunganmu.",
+ "Trek: a monthly pass with steady rewards.": "Perjalanan: pass bulanan dengan hadiah rutin.",
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Pertarungan memakai Energi (1 kembali tiap 5 mnt). Jalan adalah petamu, Perjalanan pass bulanan."
 }

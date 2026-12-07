@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b9eab0b38ebd', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'f8bba2ac495f', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -22308,6 +22308,7 @@ function openSweepMenu(anchor, map, node, energyCost, body, how){
   const ib = m.querySelector('#smIdle'); if(ib) ib.onchange = ()=>{ setIdleSweepTarget(ib.checked ? map.id : null, node.key); showToast(ib.checked ? TX('toast.keep-auto-sweeping-here-spare-energy') : TX('toast.stopped-auto-sweeping-here'), 'ok'); };
 }
 function renderConquestSubTab(body){
+  try{ uxgMapHint(); }catch(_){}
   healTutorial2Flag(); rel2TellMurgle();
   try{ if(!matchState) resumeLastMap(); }catch(e){} rel2FirstMapHint();
   if(!loadTutorial2Done() && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit) && conquestSelectedMap !== 'mtut') conquestSelectedMap = 'mtut';
@@ -31219,6 +31220,7 @@ function renderMatchUI(){
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>`   : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
 
@@ -31378,6 +31380,7 @@ function renderMatchUI(){
       conquestSelectedMap = nb.mapId; playSubTab = 'conquest';
       if(!startConquestMatch(nb.mapId, nb.key)){ packHoldForReplay = 0; conquestSelectedNodeKey = nb.key; switchTab('play'); }
     });
+    { const mb = document.getElementById('uxgMapBtn'); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); }
     const wlQuitBtn = document.getElementById('wlQuitBtn'); if(wlQuitBtn) wlQuitBtn.addEventListener('click', ()=>{
       const won = m.mode === 'conquest' && m.winner === 1 && m.fightFirstClear && m.conquestNode && !m.adminTest ? m.conquestNode : null;
       endMatch();
@@ -38691,9 +38694,15 @@ function matchStatsHTML(m){
       <span title="${escapeAttr(m.mode==='raidOffline' ? TX('results.nv-dealt-side-tip', {dealt: totals.B.dealt}) : TX('results.damage-you-dealt-enemy', {dealt: totals.B.dealt}))}">${TX('results.dealt', {dealt: totals.A.dealt})}</span>${m.mode==='raidOffline' && m.raidBrambleDealt != null ? `<span title="${escapeAttr(TX('results.nv-bramble-dealt-tip'))}">${TX('results.nv-bramble-dealt', {n: m.raidBrambleDealt})}</span>` : ''  }
       <span title="${escapeAttr(TX('results.damage-you-took-enemy-took', {taken: totals.B.taken}))}">${TX('results.taken', {taken: totals.A.taken})}</span>
       <span title="${escapeAttr(TX('results.your-biggest-single-hit-enemy', {biggestHit: totals.B.biggestHit}))}">${TX('results.best-hit', {biggestHit: totals.A.biggestHit})}</span>
-    </div>
+    </div>${uxgLegendHTML()}
   </div>`;
 }
+const UXG_KEY = 'bramblewood_uxg_seen_v1';
+function uxgSeen(k, max){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || '{}'); return (o[k] || 0) >= (max || 1); }catch(e){ return false; } }
+function uxgBump(k){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || '{}'); o[k] = (o[k] || 0) + 1; localStorage.setItem(UXG_KEY, JSON.stringify(o)); }catch(e){} }
+function uxgLegendHTML(){ if(uxgSeen('legend', 3)) return ''; uxgBump('legend'); return `<p class="uxg-legend">${escapeHtml(TX('ui.uxg-stats-legend'))}</p>`; }
+function uxgMapHint(){ if(!loadTutorial2Done() || uxgSeen('map')) return; uxgBump('map'); setTimeout(()=> showToast(TX('ui.uxg-map-hint')), 1800); }
+document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });
 function wireWinLossRewardAnim(){
   const rewardsEl = document.querySelector('.winloss-conquest-rewards');
   if(!rewardsEl) return;
@@ -47310,8 +47319,8 @@ function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && docum
 const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
 const NAV4_T2 = {
   map: [
-    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
-    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
+    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, get tip(){ return TX('ui.uxg-road-tip'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
+    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, get tip(){ return TX('ui.uxg-trek-tip'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
   arena: [
     {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, get tip(){ return TX('ui.u4-arena-tip'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('arena'), here: ()=> currentTab === 'play' && playSubTab === 'arena'},
     {key: 'practice', icon: '🤖', get name(){ return TX('ui.sw2-practice'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('practice'), here: ()=> currentTab === 'play' && playSubTab === 'practice' || playSubTab === 'autobattle'},

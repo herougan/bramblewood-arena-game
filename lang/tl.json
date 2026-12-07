@@ -5346,5 +5346,9 @@
  "A random pick: {list}": "Random na pili: {list}",
  "{name} may dodge (Flying)": "Maaaring umilag si {name} (Lumilipad)",
  "a miss": "sablay",
- "This swing always misses {name}": "Laging sablay ang atakeng ito kay {name}"
+ "This swing always misses {name}": "Laging sablay ang atakeng ito kay {name}",
+ "Damage you dealt, damage you took, your biggest hit in one round.": "Pinsalang nagawa mo, pinsalang natanggap mo, ang pinakamalakas mong tama sa isang round.",
+ "Road: your map of fights.": "Daan: ang mapa ng mga laban mo.",
+ "Trek: a monthly pass with steady rewards.": "Paglalakbay: buwanang pass na may tuloy-tuloy na gantimpala.",
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Ang mga laban ay may Enerhiya (1 kada 5 min). Ang Daan ay mapa mo, ang Paglalakbay ay buwanang pass."
 }

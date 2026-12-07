@@ -5347,5 +5347,9 @@
  "A random pick: {list}": "Scelta a caso: {list}",
  "{name} may dodge (Flying)": "{name} può schivare (Volo)",
  "a miss": "un colpo a vuoto",
- "This swing always misses {name}": "Questo colpo manca sempre {name}"
+ "This swing always misses {name}": "Questo colpo manca sempre {name}",
+ "Damage you dealt, damage you took, your biggest hit in one round.": "Danni inflitti, danni subiti, il tuo colpo più forte in un round.",
+ "Road: your map of fights.": "Strada: la tua mappa degli scontri.",
+ "Trek: a monthly pass with steady rewards.": "Viaggio: un pass mensile con premi costanti.",
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Gli scontri costano Energia (1 ogni 5 min). Strada è la tua mappa, Viaggio un pass mensile."
 }

@@ -30403,6 +30403,7 @@ function openSweepMenu(anchor, map, node, energyCost, body, how){
   const ib = m.querySelector('#smIdle'); if(ib) ib.onchange = ()=>{ setIdleSweepTarget(ib.checked ? map.id : null, node.key); showToast(ib.checked ? TX('toast.keep-auto-sweeping-here-spare-energy') : TX('toast.stopped-auto-sweeping-here'), 'ok'); };
 }
 function renderConquestSubTab(body){
+  try{ uxgMapHint(); }catch(_){} // 2026-12-08 (UXG)
   // Until Tutorial II is won, the road starts in the Tutorial side map (2026-10-13).
   // 2026-10-22 (package TU, owner 11:58: "After completing T1, it doesn't progress. It's stuck there. (It might be because I reset my
   // account"): Admin Mode used to skip this, and Reset all keeps Admin Mode, so an admin's fresh account won T-0 and was sent to the
@@ -41703,6 +41704,7 @@ function renderMatchUI(){
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
 
@@ -41949,6 +41951,7 @@ function renderMatchUI(){
     // conquest map."): root cause, X (Back to the map) left the fight just won selected (package MK keeps the selection so a replay doesn't send
     // the pawn off), so the pawn stayed on it. A first clear now lets go of it: the panel closes and the pawn walks on to the next fight not yet
     // won (placeMapPawn's own pick; on a map with every fight won it stays where it stands). A replayed fight keeps MK's behaviour.
+    { const mb = document.getElementById('uxgMapBtn'); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); }
     const wlQuitBtn = document.getElementById('wlQuitBtn'); if(wlQuitBtn) wlQuitBtn.addEventListener('click', ()=>{
       const won = m.mode === 'conquest' && m.winner === 1 && m.fightFirstClear && m.conquestNode && !m.adminTest ? m.conquestNode : null;
       endMatch();
@@ -52694,9 +52697,16 @@ function matchStatsHTML(m){
       <span title="${escapeAttr(m.mode==='raidOffline' ? TX('results.nv-dealt-side-tip', {dealt: totals.B.dealt}) : TX('results.damage-you-dealt-enemy', {dealt: totals.B.dealt}))}">${TX('results.dealt', {dealt: totals.A.dealt})}</span>${m.mode==='raidOffline' && m.raidBrambleDealt != null ? `<span title="${escapeAttr(TX('results.nv-bramble-dealt-tip'))}">${TX('results.nv-bramble-dealt', {n: m.raidBrambleDealt})}</span>` : '' /* 2026-10-19 (NV): the part of it the raid scores */}
       <span title="${escapeAttr(TX('results.damage-you-took-enemy-took', {taken: totals.B.taken}))}">${TX('results.taken', {taken: totals.A.taken})}</span>
       <span title="${escapeAttr(TX('results.your-biggest-single-hit-enemy', {biggestHit: totals.B.biggestHit}))}">${TX('results.best-hit', {biggestHit: totals.A.biggestHit})}</span>
-    </div>
+    </div>${uxgLegendHTML()}
   </div>`;
 }
+// 2026-12-08 (package UXG): first-session labels. The fight stats get a one-line legend on the first 3 results screens; a tap on a stat says what it is (hover titles do not exist on a phone); the map says once what Energy / Road / Trek are
+const UXG_KEY = 'bramblewood_uxg_seen_v1';
+function uxgSeen(k, max){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || '{}'); return (o[k] || 0) >= (max || 1); }catch(e){ return false; } }
+function uxgBump(k){ try{ const o = JSON.parse(localStorage.getItem(UXG_KEY) || '{}'); o[k] = (o[k] || 0) + 1; localStorage.setItem(UXG_KEY, JSON.stringify(o)); }catch(e){} }
+function uxgLegendHTML(){ if(uxgSeen('legend', 3)) return ''; uxgBump('legend'); return `<p class="uxg-legend">${escapeHtml(TX('ui.uxg-stats-legend'))}</p>`; }
+function uxgMapHint(){ if(!loadTutorial2Done() || uxgSeen('map')) return; uxgBump('map'); setTimeout(()=> showToast(TX('ui.uxg-map-hint')), 1800); }
+document.addEventListener('click', e=>{ const t = e.target.closest && e.target.closest('.wls-compact > span'); if(t && t.title) showToast(t.title); });
 // 2026-09-26 ("is there any reward animation for finishing a skirmish, do it"): the win/loss
 // modal's own mount already pops in with a spring overshoot (see the hasGsap() block in
 // renderMatchUI above) and a real win already triggers starFallCelebration's falling stars +
@@ -63577,8 +63587,8 @@ function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && docum
 const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
 const NAV4_T2 = {
   map: [
-    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
-    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
+    {key: 'road', icon: '🗺️', get name(){ return TX('ui.nav3-road'); }, get tip(){ return TX('ui.uxg-road-tip'); }, open: ()=> true, go: ()=> ui14GoToMap(), here: ()=> currentTab === 'play' && playSubTab === 'conquest'},
+    {key: 'trek', icon: '🚐', get name(){ return TX('ui.res4-trail-short'); }, get tip(){ return TX('ui.uxg-trek-tip'); }, open: ()=> res4TrailOpen(), go: ()=>{ exitConquestImmersive(); switchTab('trail'); }, here: ()=> currentTab === 'trail', attr: 'data-trail-badge'}],
   arena: [
     {key: 'arena', icon: '🏟️', get name(){ return TX('ui.u4-arena'); }, get tip(){ return TX('ui.u4-arena-tip'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('arena'), here: ()=> currentTab === 'play' && playSubTab === 'arena'},
     {key: 'practice', icon: '🤖', get name(){ return TX('ui.sw2-practice'); }, open: ()=> tabOpen('arena'), go: nav4PlayGo('practice'), here: ()=> currentTab === 'play' && playSubTab === 'practice' || playSubTab === 'autobattle'},

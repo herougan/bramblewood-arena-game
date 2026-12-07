@@ -16418,6 +16418,11 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 .coach-tip.uxf-low{flex-direction:row; align-items:center; gap:8px; padding:8px 12px; font-size:13px; line-height:1.3;} .coach-tip.uxf-low .coach-text{flex:1 1 auto; min-width:0;} .coach-tip.uxf-low::after{display:none;} .coach-tip.uxf-low button{white-space:nowrap; flex:none;}
 .tr-moment .trm-note{flex-basis:100%; text-align:center; font-size:12px; opacity:.85;}
 /* UXF:END */
+/* UXG:BEGIN 2026-12-08 (package UXG): first real skirmish: a legend under the fight stats, labelled reward chips on a phone, a visible way back to the map */
+.uxg-legend{margin:6px 0 0; font-size:12px; line-height:1.35; text-align:center; color:var(--ink-muted);} .winloss-card.is-glory .uxg-legend, .winloss-card.is-fallen .uxg-legend{color:inherit; opacity:.8;}
+.wls-compact > span{cursor:pointer;} #uxgMapBtn{min-height:40px;}
+@media (max-width:560px){ .winloss-card .rw-cur .cur-label{display:inline;} }
+/* UXG:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */

@@ -4200,7 +4200,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.engprev-random": "A random pick: {list}",
   "ui.engprev-dodge": "{name} may dodge (Flying)",
   "ui.engprev-miss": "a miss",
-  "ui.engprev-sure-miss": "This swing always misses {name}"
+  "ui.engprev-sure-miss": "This swing always misses {name}",
+  "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
+  "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
+  "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
+  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

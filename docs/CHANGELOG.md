@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 Package UXG - the first real skirmish: labelled chips and stats, a visible way back to the map
+- Walked the first real skirmish as a new player (390 px, light; `docs/design/uxg-2026-12-08.md`, top 6). Fixed the worst: results had no visible way back to the map (only the corner X), so conquest results now end with a "Back to the map" button; the fight stats (dealt / taken / best hit) carry a one-line legend on the first 3 results and each stat answers a tap; the reward chips show their names on a phone.
+- Map: Road and Trek have tips, the Energy pill already opens its own panel on a tap, and the first map visit after the tutorial says once what Energy, Road and Trek are. Texts `ui.uxg-*` in 12 packs (Tagalog, Tamil, Japanese, Korean still need a native read).
+- Landing preview: the engine's `swingTargets` reports Fork / Trident prongs but not Cleave, Octolash or Bulldoze extras (they are picked after the hit), so the preview is unchanged; a read-only report of them is an engine task. Test `tests/uxg-2026-12-08.js`.
 ## ART26 (2026-12-07): battle floors, scenes, board frame candidates
 - 13 new battle floors (marena, mabyss, mg, mz, ms, mx, mm, m23, m24, mtut, tw, muc, mdg; mdg gets a MAP_BATTLEFIELD_CLASS entry), 7 new scenes (meadow, river, seacliff, mushroom, savanna, springs, taiga) mapped in SCENE_OF_MAP, 6 board frame candidates in art/boardframes/ (not switched on). Prompts: docs/art/art26-briefs.md.
 

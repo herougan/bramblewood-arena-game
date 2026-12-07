@@ -5348,5 +5348,9 @@
  "A random pick: {list}": "சீரற்ற தேர்வு: {list}",
  "{name} may dodge (Flying)": "{name} தப்பக்கூடும் (பறக்கும்)",
  "a miss": "தவறிய அடி",
- "This swing always misses {name}": "இந்த அடி {name} மீது எப்போதும் தவறும்"
+ "This swing always misses {name}": "இந்த அடி {name} மீது எப்போதும் தவறும்",
+ "Damage you dealt, damage you took, your biggest hit in one round.": "நீங்கள் செய்த சேதம், பெற்ற சேதம், ஒரு சுற்றில் உங்கள் பெரிய அடி.",
+ "Road: your map of fights.": "பாதை: உங்கள் சண்டை வரைபடம்.",
+ "Trek: a monthly pass with steady rewards.": "பயணம்: தொடர்ந்து வெகுமதி தரும் மாதாந்திர பாஸ்.",
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "சண்டைக்கு ஆற்றல் செலவாகும் (5 நிமிடத்துக்கு 1). பாதை உங்கள் வரைபடம், பயணம் மாதாந்திர பாஸ்."
 }

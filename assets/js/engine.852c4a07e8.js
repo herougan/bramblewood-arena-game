@@ -27030,7 +27030,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=00ac5c8485", "es": "assets/lang/es.js?v=f60ba112f6", "fr": "assets/lang/fr.js?v=a6c8f75bcf", "id": "assets/lang/id.js?v=c3874bf065", "it": "assets/lang/it.js?v=a8705b873f", "ja": "assets/lang/ja.js?v=5af8d9271e", "ko": "assets/lang/ko.js?v=0ea625adf4", "pt": "assets/lang/pt.js?v=5431872e80", "ta": "assets/lang/ta.js?v=c950c685be", "tl": "assets/lang/tl.js?v=517ca57cd1", "zh-Hans": "assets/lang/zh-Hans.js?v=4dbbe5200a", "zh-Hant": "assets/lang/zh-Hant.js?v=298b88e5c0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7b9b2f5741", "es": "assets/lang/es.js?v=e4da1865e5", "fr": "assets/lang/fr.js?v=e851297c86", "id": "assets/lang/id.js?v=3aba48c7d2", "it": "assets/lang/it.js?v=fc79313ba8", "ja": "assets/lang/ja.js?v=31ad1f0877", "ko": "assets/lang/ko.js?v=8db21d23fa", "pt": "assets/lang/pt.js?v=b8840fc3f8", "ta": "assets/lang/ta.js?v=97a3943a0a", "tl": "assets/lang/tl.js?v=a00463fa65", "zh-Hans": "assets/lang/zh-Hans.js?v=950b20de29", "zh-Hant": "assets/lang/zh-Hant.js?v=fb4d008b73"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31335,7 +31335,11 @@ const TEXT =  {
   "ui.engprev-random": "A random pick: {list}",
   "ui.engprev-dodge": "{name} may dodge (Flying)",
   "ui.engprev-miss": "a miss",
-  "ui.engprev-sure-miss": "This swing always misses {name}"
+  "ui.engprev-sure-miss": "This swing always misses {name}",
+  "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
+  "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
+  "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
+  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
