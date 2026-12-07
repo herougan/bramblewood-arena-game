@@ -1,0 +1,151 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "tournament",
+ "status": "partial",
+ "started": "2026-12-07T19:14:30.450Z",
+ "finished": "2026-12-07T19:22:33.104Z",
+ "durationSec": 482.7,
+ "args": [
+  "--games",
+  "24",
+  "--maps",
+  "0-20",
+  "--tag",
+  "rel1208"
+ ],
+ "head": "a9df0f818",
+ "inputs": {
+  "games": 24,
+  "maps": "0-20",
+  "tag": "rel1208",
+  "band": 0.25,
+  "dir": "tests/out/pipeline-tournament/rel1208",
+  "refs": [
+   "map",
+   "prog-1",
+   "prog-2",
+   "prog-3",
+   "prog-4",
+   "prog-5"
+  ],
+  "means": {
+   "map": 0.7047,
+   "prog-1": 0.7376999999999999,
+   "prog-2": 0.6801999999999999,
+   "prog-3": 0.7515999999999999,
+   "prog-4": 0.7243999999999999,
+   "prog-5": 0.7286
+  }
+ },
+ "counts": {
+  "fights": 129,
+  "rows played now": 774,
+  "rows on file": 774
+ },
+ "changed": [],
+ "flagged": [
+  {
+   "id": "m1:0-4",
+   "why": "prog mean 0.18 against the road target 0.45 (Map reference 0.167)"
+  },
+  {
+   "id": "mq:1-A-4",
+   "why": "prog mean 0.93 against the road target 0.6 (Map reference 0.958)"
+  },
+  {
+   "id": "mp:2-A-5",
+   "why": "prog mean 0.97 against the road target 0.66 (Map reference 0.708)"
+  },
+  {
+   "id": "mw:5-6",
+   "why": "prog mean 0.95 against the road target 0.6 (Map reference 0.875)"
+  },
+  {
+   "id": "mu:7-4",
+   "why": "prog mean 0.97 against the road target 0.675 (Map reference 0.542)"
+  },
+  {
+   "id": "mu:7-5",
+   "why": "prog mean 0.97 against the road target 0.6 (Map reference 0.5)"
+  },
+  {
+   "id": "mh:12-4",
+   "why": "prog mean 1 against the road target 0.72 (Map reference 0.917)"
+  },
+  {
+   "id": "mh:12-6",
+   "why": "prog mean 0.89 against the road target 0.6 (Map reference 0.708)"
+  },
+  {
+   "id": "mh:12-7",
+   "why": "prog mean 0.92 against the road target 0.4 (Map reference 0.667)"
+  },
+  {
+   "id": "mk:9-6",
+   "why": "prog mean 0.88 against the road target 0.6 (Map reference 0.583)"
+  },
+  {
+   "id": "mk:9-7",
+   "why": "prog mean 0.14 against the road target 0.4 (Map reference 0.375)"
+  },
+  {
+   "id": "m2:4-2",
+   "why": "prog mean 0.56 against the road target 0.825 (Map reference 0.958)"
+  },
+  {
+   "id": "m2:4-3",
+   "why": "prog mean 0.48 against the road target 0.75 (Map reference 0.833)"
+  },
+  {
+   "id": "m2:4-4",
+   "why": "prog mean 0.42 against the road target 0.675 (Map reference 0.583)"
+  },
+  {
+   "id": "m2:4-5",
+   "why": "prog mean 0.12 against the road target 0.4 (Map reference 0.417)"
+  },
+  {
+   "id": "m7:10-5",
+   "why": "prog mean 0.01 against the road target 0.729 (Map reference 0.125)"
+  },
+  {
+   "id": "m7:10-8",
+   "why": "prog mean 0.08 against the road target 0.6 (Map reference 0.125)"
+  },
+  {
+   "id": "mj:10-A-2",
+   "why": "prog mean 0.49 against the road target 0.8 (Map reference 0.708)"
+  },
+  {
+   "id": "mj:10-A-4",
+   "why": "prog mean 0.31 against the road target 0.6 (Map reference 0.542)"
+  },
+  {
+   "id": "ml:15-3",
+   "why": "prog mean 0.51 against the road target 0.78 (Map reference 0.833)"
+  },
+  {
+   "id": "m5:14-8",
+   "why": "prog mean 0.12 against the road target 0.4 (Map reference 0.375)"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 774
+ },
+ "notes": [
+  "map mean win 0.7047",
+  "prog-1 mean win 0.7376999999999999",
+  "prog-2 mean win 0.6801999999999999",
+  "prog-3 mean win 0.7515999999999999",
+  "prog-4 mean win 0.7243999999999999",
+  "prog-5 mean win 0.7286",
+  "time budget reached: run again to go on"
+ ],
+ "files": [
+  "tests/out/pipeline-tournament/rel1208/ref5-road.jsonl"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/tournament-2026-12-08-0314.json"
+}
