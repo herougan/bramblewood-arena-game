@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '56171f8947be', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'f4ae919173a3', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3848,7 +3848,7 @@ const SoundKit = (()=>{
   try{ const v = localStorage.getItem('bw_musicVolume'); if(v!=null) musicVolume = Math.max(0, Math.min(1, parseFloat(v))); }catch(e){}
   let curPan = 0, curHQ = false;
   function outNode(c){
-    const d = busOf(c).fx;
+    const d = cue && cue.amb ? busOf(c).amb : busOf(c).fx;
     if(!curPan || !c.createStereoPanner) return d;
     const p = c.createStereoPanner(); p.pan.value = curPan; p.connect(d); return p;
   }
@@ -4044,6 +4044,7 @@ const SoundKit = (()=>{
     return true;
   }
   const SX_MARK_DELAY = 0.075;
+  let hookAt = -1e9;
   const K = {
     isMuted(){ return sfxVolume<=0; },
     setMuted(v){ this.setSfxVolume(v?0:1); },
@@ -4077,6 +4078,7 @@ const SoundKit = (()=>{
     },
     dest(group, c){ if(c && c !== ctx) return null; c = c || acRaw(); if(!c) return null; const b = busOf(c); return b[group] || b.fx; },
     duck: duckBus,
+    hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; f(); hookAt = perfNow(); return true; },
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -4151,7 +4153,7 @@ const SoundKit = (()=>{
       tone(boss ? 98 : 196, 0.9, 'triangle', 0.04, 0.12); if(boss) tone(147, 0.7, 'sine', 0.025, 0.3); },
     unlockChime(){ [659, 880, 1319].forEach((f, i)=> tone(f, 0.22, 'triangle', 0.05, i*0.07)); tone(1760, 0.4, 'sine', 0.03, 0.22); },
     lockBreak(){ tone(320, 0.06, 'square', 0.05); tone(1900, 0.08, 'triangle', 0.04, 0.02); tone(2600, 0.12, 'sine', 0.03, 0.05); },
-    trigger(){ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
+    trigger(){ if(perfNow() - hookAt < 250){ hookAt = -1e9; return; }   tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
     pixelShatter(){
       [2600, 2100, 2900, 1700, 2400, 1500].forEach((f, i)=> tone(f, 0.04, 'square', 0.035, i*0.025));
       fnoise(0.12, 0.05, {type:'highpass', freq:4000, attack:0.002, crackle:0.03});
@@ -4505,29 +4507,37 @@ const SoundKit = (()=>{
       fnoise(0.32, 0.11, {type:'lowpass', freq:2400, freqEnd:500, q:0.8, attack:0.02});
       sweep(180, 80, 0.16, 'sine', 0.06);
       for(let i = 0; i < 4; i++) sweep(900 + Math.floor(Math.random()*4)*233, 1600 + Math.floor(Math.random()*4)*300, 0.05, 'sine', 0.04, 0.08 + i*0.05); },
+    fieldWind(){ fnoise(1.0, 0.07, {type:'bandpass', freq:300, freqEnd:900, q:0.7, attack:0.45}); fnoise(0.8, 0.016, {type:'bandpass', freq:2200, freqEnd:1600, q:6, attack:0.4, delay:0.15}); },
+    fieldWater(){ fnoise(0.9, 0.05, {type:'lowpass', freq:1200, freqEnd:400, attack:0.3}); sweep(900, 1500, 0.06, 'sine', 0.02, 0.5); sweep(1100, 1800, 0.05, 'sine', 0.015, 0.75); },
+    fieldHeat(){ fnoise(1.0, 0.04, {type:'bandpass', freq:500, freqEnd:1400, q:0.8, attack:0.4}); fnoise(0.8, 0.012, {type:'highpass', freq:3000, crackle:0.06, attack:0.2, delay:0.2}); swell(110, 1.0, 'sine', 0.01, 0, 0.4); },
+    fieldCold(){ fnoise(1.0, 0.05, {type:'bandpass', freq:1800, freqEnd:3200, q:3, attack:0.4}); [0.35, 0.6, 0.85].forEach((d, i)=> tone([2637, 3136, 2794][i], 0.25, 'sine', 0.014, d)); },
+    fieldSpores(){ [0, 0.25, 0.5].forEach(d=> fnoise(0.18, 0.035, {type:'bandpass', freq:900, freqEnd:500, q:1.4, attack:0.05, delay:d})); swell(147, 1.0, 'triangle', 0.02, 0, 0.35); },
+    fieldStone(){ fnoise(0.9, 0.16, {type:'lowpass', freq:320, freqEnd:120, attack:0.3}); [0.4, 0.55, 0.72].forEach(d=> fnoise(0.04, 0.045, {type:'bandpass', freq:2000, q:2, crackle:0.05, delay:d})); },
   };
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
   const DUCK = {castleCollapse:[0.35, 1100], bossSting:[0.35, 1200], earthquakeTone:[0.45, 700], overwhelmTone:[0.5, 500], boom:[0.55, 350], victory:[0.3, 2600],
     defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
+  const AMB = new Set(['fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone']), GAP = {swarmBuzz: 260};
   const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0};
   const perfNow = ()=> typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
   function cueGate(name, fn){
     return function(...a){
       if(cue) return fn.apply(this, a);
+      if(reducedSound && AMB.has(name)) return;
       const now = perfNow(), h = lastAt[name] || (lastAt[name] = []);
       while(h.length && now - h[0] > REPEAT_WIN) h.shift();
-      if(h.length && (now - h[h.length - 1] < REPEAT_MS || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
+      if(h.length && (now - h[h.length - 1] < (GAP[name] || REPEAT_MS) || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
       h.push(now);
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, nodes: [], end: 0};
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
         if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }

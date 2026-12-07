@@ -5754,7 +5754,7 @@ const SoundKit = (()=>{
   // action is on screen (−1 left … +1 right), so a hit on the far column sounds over there.
   let curPan = 0, curHQ = false;
   function outNode(c){
-    const d = busOf(c).fx;
+    const d = cue && cue.amb ? busOf(c).amb : busOf(c).fx; // 2026-12-07 (package SFX2): a field one-shot (AMB) rides the ambience group
     if(!curPan || !c.createStereoPanner) return d;
     const p = c.createStereoPanner(); p.pan.value = curPan; p.connect(d); return p;
   }
@@ -6012,6 +6012,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
+  let hookAt = -1e9; // 2026-12-07 (package SFX2): when a trigger last played its own cue (hookCue)
   const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
     // talks to get/setSfxVolume directly), kept only in case an external caller still does.
@@ -6051,6 +6052,8 @@ const SoundKit = (()=>{
     },
     dest(group, c){ if(c && c !== ctx) return null; c = c || acRaw(); if(!c) return null; const b = busOf(c); return b[group] || b.fx; }, // another context (an offline render) plays direct
     duck: duckBus,
+    // 2026-12-07 (package SFX2): a trigger's own cue (FX.V: On Emerge / Perish / Strike / Struck); the generic chime the game plays right after it stands aside
+    hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; f(); hookAt = perfNow(); return true; }, // stamped after its first-play bake
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -6148,7 +6151,7 @@ const SoundKit = (()=>{
     unlockChime(){ [659, 880, 1319].forEach((f, i)=> tone(f, 0.22, 'triangle', 0.05, i*0.07)); tone(1760, 0.4, 'sine', 0.03, 0.22); },
     lockBreak(){ tone(320, 0.06, 'square', 0.05); tone(1900, 0.08, 'triangle', 0.04, 0.02); tone(2600, 0.12, 'sine', 0.03, 0.05); },
     // Trigger chime (2026-10-08): soft and neutral, under every triggered ability.
-    trigger(){ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
+    trigger(){ if(perfNow() - hookAt < 250){ hookAt = -1e9; return; } /* 2026-12-07 (package SFX2): the trigger just played its own cue (hookCue); once */ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
     // Knocked out (2026-10-06): a soft thump as the card falls back, then a dry rustle of leaves.
     // Pixel shatter (2026-10-06): a token breaks into bits — a glassy, chiptune cascade of tiny blips.
     pixelShatter(){
@@ -6722,6 +6725,13 @@ const SoundKit = (()=>{
       fnoise(0.32, 0.11, {type:'lowpass', freq:2400, freqEnd:500, q:0.8, attack:0.02}); // 2026-11-18 (FXAUD2): +4 dB
       sweep(180, 80, 0.16, 'sine', 0.06); // 2026-12-07 (SFX1207): the water's weight under the splash
       for(let i = 0; i < 4; i++) sweep(900 + Math.floor(Math.random()*4)*233, 1600 + Math.floor(Math.random()*4)*300, 0.05, 'sine', 0.04, 0.08 + i*0.05); },
+    // 2026-12-07 (package SFX2): a fight's field, once as it first shows, by family (FX.V picks the family from VFX1207's looks); soft, under 1.2 s, on the ambience group (AMB)
+    fieldWind(){ fnoise(1.0, 0.07, {type:'bandpass', freq:300, freqEnd:900, q:0.7, attack:0.45}); fnoise(0.8, 0.016, {type:'bandpass', freq:2200, freqEnd:1600, q:6, attack:0.4, delay:0.15}); },
+    fieldWater(){ fnoise(0.9, 0.05, {type:'lowpass', freq:1200, freqEnd:400, attack:0.3}); sweep(900, 1500, 0.06, 'sine', 0.02, 0.5); sweep(1100, 1800, 0.05, 'sine', 0.015, 0.75); },
+    fieldHeat(){ fnoise(1.0, 0.04, {type:'bandpass', freq:500, freqEnd:1400, q:0.8, attack:0.4}); fnoise(0.8, 0.012, {type:'highpass', freq:3000, crackle:0.06, attack:0.2, delay:0.2}); swell(110, 1.0, 'sine', 0.01, 0, 0.4); },
+    fieldCold(){ fnoise(1.0, 0.05, {type:'bandpass', freq:1800, freqEnd:3200, q:3, attack:0.4}); [0.35, 0.6, 0.85].forEach((d, i)=> tone([2637, 3136, 2794][i], 0.25, 'sine', 0.014, d)); },
+    fieldSpores(){ [0, 0.25, 0.5].forEach(d=> fnoise(0.18, 0.035, {type:'bandpass', freq:900, freqEnd:500, q:1.4, attack:0.05, delay:d})); swell(147, 1.0, 'triangle', 0.02, 0, 0.35); },
+    fieldStone(){ fnoise(0.9, 0.16, {type:'lowpass', freq:320, freqEnd:120, attack:0.3}); [0.4, 0.55, 0.72].forEach(d=> fnoise(0.04, 0.045, {type:'bandpass', freq:2000, q:2, crackle:0.05, delay:d})); },
   };
   // 2026-12-07 (package SFX1207): every cue goes through cueGate. A repeat of the same cue inside REPEAT_MS is dropped (at most REPEAT_MAX in
   // REPEAT_WIN); at most CUE_CAP cues ring at once (the oldest is cut for the newest); each cue gets one small pitch and timing offset (the
@@ -6729,25 +6739,28 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
   const DUCK = {castleCollapse:[0.35, 1100], bossSting:[0.35, 1200], earthquakeTone:[0.45, 700], overwhelmTone:[0.5, 500], boom:[0.55, 350], victory:[0.3, 2600],
     defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
+  // 2026-12-07 (package SFX2): the field one-shots ride the ambience group, so Reduced sound (no ambience) drops them; Swarm's buzz plays at most once in GAP ms
+  const AMB = new Set(['fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone']), GAP = {swarmBuzz: 260};
   const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0};
   const perfNow = ()=> typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
   function cueGate(name, fn){
     return function(...a){
       if(cue) return fn.apply(this, a); // a cue inside a cue is part of it
+      if(reducedSound && AMB.has(name)) return;
       const now = perfNow(), h = lastAt[name] || (lastAt[name] = []);
       while(h.length && now - h[0] > REPEAT_WIN) h.shift();
-      if(h.length && (now - h[h.length - 1] < REPEAT_MS || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
+      if(h.length && (now - h[h.length - 1] < (GAP[name] || REPEAT_MS) || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
       h.push(now);
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, nodes: [], end: 0};
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
         if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }

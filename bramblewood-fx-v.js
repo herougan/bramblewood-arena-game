@@ -291,9 +291,11 @@ Object.assign(CUES, {
   howlRing(P){ P.sweep(320, 620, 0.35, 'sine', 0.05); P.sweep(620, 520, 0.3, 'sine', 0.04, 0.35); P.sweep(480, 920, 0.3, 'triangle', 0.015, 0.05); },
   hammerTink(P){ [0, 0.2].forEach(d=>{ P.tone(1800, 0.05, 'square', 0.03, d); P.tone(2700, 0.08, 'sine', 0.025, d + 0.005); P.fnoise(0.04, 0.05, {type:'highpass', freq:4000, attack:0.001, delay:d}); }); },
   trigRise(P){ P.sweep(520, 1560, 0.16, 'triangle', 0.035); P.tone(1560, 0.06, 'sine', 0.02, 0.15); },
-  trigWisp(P){ P.sweep(700, 300, 0.3, 'sine', 0.03); P.fnoise(0.3, 0.025, {type:'bandpass', freq:900, freqEnd:400, q:2, attack:0.05}); },
+  trigWisp(P){ P.sweep(700, 300, 0.2, 'sine', 0.03); P.fnoise(0.2, 0.025, {type:'bandpass', freq:900, freqEnd:400, q:2, attack:0.04}); }, // 2026-12-07 (package SFX2): under 250 ms, as the other trigger cues
   trigClash(P){ P.fnoise(0.06, 0.07, {type:'highpass', freq:3800, attack:0.001}); P.tone(2100, 0.07, 'square', 0.02, 0.01); P.tone(1400, 0.1, 'triangle', 0.025, 0.03); },
   trigCheck(P){ P.tone(880, 0.06, 'sine', 0.035); P.tone(1320, 0.12, 'sine', 0.035, 0.07); },
+  // 2026-12-07 (package SFX2): 🛡️ On Struck: a padded knock, then the unit answers with two quick notes (it had the generic chime)
+  trigStruck(P){ P.fnoise(0.05, 0.06, {type:'lowpass', freq:900, freqEnd:300, attack:0.002}); P.tone(262, 0.07, 'triangle', 0.035); P.tone(587, 0.06, 'triangle', 0.028, 0.06); P.tone(880, 0.1, 'sine', 0.022, 0.11); },
   wetZap(P){ P.fnoise(0.08, 0.07, {type:'highpass', freq:3000, attack:0.001, crackle:0.06}); [0.07, 0.14, 0.21].forEach(d=> P.fnoise(0.05, 0.05, {type:'bandpass', freq:2400, q:2, attack:0.001, delay:d})); P.tone(140, 0.2, 'sawtooth', 0.02); },
   warnPulse(P){ [0, 0.12].forEach(d=> P.tone(1240, 0.08, 'square', 0.03, d)); P.sweep(900, 600, 0.2, 'triangle', 0.02, 0.24); },
   rendBurst(P){ P.fnoise(0.18, 0.09, {type:'bandpass', freq:1600, freqEnd:500, q:1, attack:0.002}); P.sweep(600, 200, 0.22, 'sawtooth', 0.025, 0.02); },
@@ -765,6 +767,10 @@ M.repairSparks = function(el, o){ o = o || {}; const c = begin(el); if(!c) retur
 // ⬆️ On Play: arrows burst up off the card · 💀 On Death: a skull wisp rises · ⚔️ On Attack: two swords cross · ✅ On Ready: a check stamps in (≤ 320 ms)
 const TRIG = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onReady:'trigCheck'};
 M.TRIG_HOOKS = Object.keys(TRIG);
+// 2026-12-07 (package SFX2): each trigger's cue, played now through SoundKit.hookCue (the game's generic chime that follows stands aside): On Struck
+// (no look of its own) from Effects Low up, and all of them under reduced motion
+const TRIG_SND = Object.assign({onAttacked:'trigStruck'}, TRIG);
+const hookNow = name=>{ const S = soundKit(); if(S && S.hookCue) S.hookCue(name); };
 M.trigLook = function(el, hook, o){ o = o || {}; const c = begin(el); if(!c || !TRIG[hook]) return NONE(); const px = pxFor(c.w) + 1, sp = speedOf(o), ps = [], lo = lowOf(o);
   if(hook === 'onSpawn'){ (lo ? [0] : [-.25, 0, .25]).forEach((f, i)=> ps.push(fly('uparrow', c.x + f*c.w, c.y + c.h*.3, px, [{transform:'translateY(0)', opacity:0}, {transform:`translateY(${-c.h*.3}px)`, opacity:1, offset:.35},
       {transform:`translateY(${-c.h*.75}px)`, opacity:0}], 280/sp, {ease:steps(6), delay:(f ? 40 : 0)/sp})));
@@ -1362,6 +1368,7 @@ function vfx2Event(ev, env, o){
     else if(sideHas(ev.side, 'herbalist', env) && env.once('fxv-herb' + ev.targetUid)) now('leafSwirl', ()=> M.herbLeaves(t, o));
     return; }
   if(T === 'rebuild' && ev.repair && (ev.amount || 0) > 0){ const c = hq(ev.side); if(c) now('hammerTink', ()=> M.repairSparks(c, o)); return; }
+  if(T === 'triggerFired' && ev.hook === 'onAttacked'){ hookNow(TRIG_SND.onAttacked); return; } // 2026-12-07 (package SFX2): the badge glow stays, its own cue
   if(T === 'triggerFired' && TRIG[ev.hook]){ const t = el(ev.uid); if(!t) return;
     // 💀 Rend {around}: the skull wisp first, then the burst from where it fell; its rend events then mark each unit hit
     if(ev.hook === 'onDeath' && ev.action === 'rend' && env.fxOf(ev.defId).rendAround){ const c0 = centre(tileOf(t)); if(c0.w){ memo(env.match).rend.set(String(ev.uid), c0); env.at(240, ()=>{ snd('rendBurst'); M.rendAround(c0, o); }); } }
@@ -1698,11 +1705,77 @@ function fx1205Event(ev, env, o, rm){
     if(seen.has(k)) return; seen.add(k); show('moon', ()=> el(ev.attUid), 260, t=> M.condBloom(t, 'moon', o)); return; } // after the moon's own rise (moonHowlVfx)
   if(K === 'sequester' && ev.targetUid != null) show('seq', ()=> el(ev.attUid) || el(ev.targetUid), 0, ()=> M.seqSnatch(el(ev.attUid), el(ev.targetUid), Object.assign({n:(ev.skills || []).length}, o)));
 }
+// =====================================================================================================================
+// 14. SFX2 (2026-12-07, owner 08:26 "beefup the sfx"): sounds for the battle events that had none (docs/design/sfx2-2026-12-07.md). No look:
+//     sfx2Event runs from M.onEvent and, under reduced motion, M.rmEvent. Bad statuses darker (low, falling), good ones brighter; each under 400 ms.
+// =====================================================================================================================
+Object.assign(CUES, {
+  witherTone(P){ P.sweep(330, 140, 0.26, 'sawtooth', 0.032); P.fnoise(0.24, 0.045, {type:'bandpass', freq:1400, freqEnd:500, q:1.2, crackle:0.08, attack:0.03}); P.tone(110, 0.2, 'sine', 0.05, 0.05); },
+  witherTickTone(P){ P.sweep(220, 130, 0.16, 'triangle', 0.055); P.fnoise(0.14, 0.04, {type:'bandpass', freq:900, freqEnd:400, q:1.2, crackle:0.06, attack:0.02}); },
+  frightTone(P){ [0, 0.05, 0.1].forEach((d, i)=> P.tone(494 - i*30, 0.05, 'triangle', 0.045, d)); P.sweep(300, 180, 0.18, 'sine', 0.05, 0.12); },
+  chokeTone(P){ P.fnoise(0.06, 0.1, {type:'lowpass', freq:1200, freqEnd:400, attack:0.003}); P.fnoise(0.07, 0.08, {type:'lowpass', freq:1000, freqEnd:350, attack:0.003, delay:0.12}); P.sweep(180, 120, 0.12, 'sawtooth', 0.035, 0.02); },
+  wakeTone(P){ P.sweep(660, 1320, 0.08, 'sine', 0.05); P.tone(1760, 0.1, 'sine', 0.045, 0.08); },
+  douseTone(P){ P.fnoise(0.22, 0.055, {type:'highpass', freq:3000, freqEnd:1500, attack:0.01}); P.sweep(1200, 1800, 0.06, 'sine', 0.045, 0.12); },
+  rollTone(P){ [0, 0.09].forEach(d=> P.fnoise(0.05, 0.08, {type:'lowpass', freq:600, attack:0.003, delay:d})); P.tone(1320, 0.08, 'triangle', 0.045, 0.18); },
+  resistTone(P){ P.tone(1568, 0.12, 'sine', 0.045); P.tone(2349, 0.1, 'sine', 0.03, 0.04); P.fnoise(0.06, 0.04, {type:'highpass', freq:4500, attack:0.002}); },
+  // Swarm: a light insect flutter (band-passed wing grains over a faint hum); SoundKit plays it at most once in 260 ms (GAP), however many units
+  // keywords: a Flyer's swing swoops in; the wind turns (k: 'tail' at your back and rising, 'head' at you and falling, 'cross' two puffs); Bulldoze ploughs on to the
+  // centre (a rolling rumble into a thud); Barrage's volley (four quick strings)
+  flySwoop(P){ P.fnoise(0.22, 0.06, {type:'bandpass', freq:2600, freqEnd:700, q:1.2, attack:0.07}); P.sweep(900, 420, 0.18, 'sine', 0.025, 0.02); P.fnoise(0.06, 0.04, {type:'bandpass', freq:1500, q:2, attack:0.01, delay:0.17}); },
+  windGust(P, k){ if(k === 'cross'){ [0, 0.16].forEach(d=> P.fnoise(0.18, 0.06, {type:'bandpass', freq:700, freqEnd:1300, q:0.9, attack:0.06, delay:d})); return; } const up = k === 'tail';
+    P.fnoise(0.34, 0.07, {type:'bandpass', freq:up ? 400 : 1600, freqEnd:up ? 1600 : 450, q:0.8, attack:0.12}); P.sweep(up ? 900 : 1400, up ? 1400 : 800, 0.28, 'sine', 0.008, 0.04); },
+  bulldozeRumble(P){ P.fnoise(0.3, 0.1, {type:'lowpass', freq:260, freqEnd:120, attack:0.04}); P.sweep(72, 46, 0.3, 'sine', 0.09);
+    [0.05, 0.13, 0.21].forEach(d=> P.fnoise(0.04, 0.05, {type:'bandpass', freq:900, q:1.5, crackle:0.08, attack:0.003, delay:d})); P.fnoise(0.06, 0.08, {type:'lowpass', freq:500, attack:0.003, delay:0.28}); },
+  volley(P){ [0, 0.06, 0.12, 0.18].forEach((d, i)=>{ P.sweep(360 - i*15, 170, 0.08, 'triangle', 0.05, d); P.fnoise(0.1, 0.04, {type:'bandpass', freq:2600, freqEnd:900, q:1.3, attack:0.01, delay:d + 0.01}); }); },
+  swarmBuzz(P){ for(let i = 0; i < 8; i++) P.fnoise(0.03, 0.13, {type:'bandpass', freq:i % 2 ? 2900 : 2300, q:5, attack:0.004, delay:i*0.026}); P.tone(520, 0.2, 'triangle', 0.025); P.tone(560, 0.16, 'triangle', 0.018, 0.05); },
+});
+M.CUES = Object.keys(CUES);
+// a cue one tick later (as snd), panned to where it happens when that element is on the board
+const sndAt = (where, name, ...a)=> later(()=>{ const S = soundKit(); if(!S || typeof S[name] !== 'function') return; if(where && where.isConnected && S.at) S.at(where, ()=> S[name](...a)); else S[name](...a); }, 0);
+// VFX1207's field looks (arena_app.js VFX7_LOOKS: BIOME3's fields, Tunnel Wind, the map atmospheres) by family; SoundKit's field<Family> one-shot plays once a fight
+const SFX2_FIELD = {Wind:['tunnelWind', 'prairieGrass', 'lianas', 'stranglerFig', 'fernThicket', 'owlCalls', 'map2', 'map11', 'map17', 'map26', 'map35'],
+  Water:['stillWater', 'seaSurge', 'cypressKnees', 'mangroveRoots', 'eyesInWater', 'frogChorus', 'oceanSwell', 'waterfallSpray', 'floodedForest', 'monsoon', 'coveTide', 'risingWater', 'reflections', 'blackWater', 'map5', 'map34'],
+  Heat:['geyser', 'jungleDusk', 'map20', 'map28', 'map30'], Cold:['driftingFloes', 'thinIce', 'wolfHowl', 'map21', 'map23', 'map24'], Spores:['glowingFungi', 'puffballs', 'map36'], Stone:['tremors', 'echoes', 'caveIn', 'burrowDust']};
+const SFX2_FAM = {}; Object.keys(SFX2_FIELD).forEach(f=> SFX2_FIELD[f].forEach(id=> SFX2_FAM[id] = f));
+M.SFX2_FAM = SFX2_FAM;
+const SFX2_STATUS = {wither:'witherTone', frightened:'frightTone', choking:'chokeTone', wakeful:'wakeTone', en20Douse:'douseTone', en20Roll:'rollTone'};
+function sfx2Event(ev, env, rm){
+  const T = ev.type, K = ev.kind, el = env.el, fx = env.fxOf;
+  if(T === 'statusFx'){ const u = ev.targetUid != null ? ev.targetUid : ev.attUid;
+    const c = SFX2_STATUS[K] || (K === 'eng36Resist' && (rm || !(ev.immune && fx(ev.targetDefId).immunity)) ? 'resistTone' : null); // VFX6's shimmer has its own cue
+    if(K === 'barrage'){ if(env.once('sfx2-volley' + ev.attUid)) sndAt(el(ev.attUid), 'volley'); return; }
+    if(c && env.once('sfx2-' + K + ':' + u)) sndAt(el(u), c);
+    return; }
+  // the fight's first round: its field families (the map's atmosphere first), one soft one-shot each, at most two
+  if(T === 'roundStart'){ const m = env.match, s = memo(m); if(!m || m.over || s.sfx2Field) return; s.sfx2Field = true; let ids = [];
+    try{ ids = typeof vfx7LooksFor === 'function' ? vfx7LooksFor(m) : []; }catch(e){}
+    [...new Set(ids.map(i=> SFX2_FAM[i]).filter(Boolean))].slice(0, 2).forEach((f, i)=> env.at(300 + i*700, ()=> sndAt(null, 'field' + f))); return; }
+  if(T === 'witherTick'){ if(env.once('sfx2-wither')) sndAt(el(ev.uid), 'witherTickTone'); return; } // one a round, however many units wither
+  // the wind starts or turns (the game draws its layer and pill, silent): one gust, which way it blows for you
+  if(T === 'wind'){ const s = memo(env.match), k = !ev.windy ? null : (ev.kind === 'cross' || ev.kind === 'heavyCross') ? 'cross' : isMine(ev.from) ? 'tail' : 'head', was = s.sfx2Wind;
+    s.sfx2Wind = k; if(k && k !== was) sndAt(null, 'windGust', k); return; }
+  if(T !== 'hit' && T !== 'evaded') return;
+  const af = fx(ev.attDefId);
+  // a Flyer's swing swoops in (the shadow look had no cue), once a round a unit
+  if(af.flying && !ev.ranged && !ev.source && ev.attUid != null && env.once('sfx2-fly' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 170), ()=> sndAt(el(ev.attUid), 'flySwoop'));
+  if(T !== 'hit') return;
+  // Bulldoze ploughs on from the unit it hit to the centre: one rumble a swing (the game's swipe cue and float stay)
+  if(ev.prong === 'bulldoze' && ev.attUid != null && env.once('sfx2-bull' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 80), ()=> sndAt(el(ev.targetUid), 'bulldozeRumble'));
+  // Swarm attacks with its bonus up (the game's bug crawl has no cue), once a round a unit
+  if(af.swarm && (ev.dmg || 0) > 0 && !ev.source && ev.attUid != null && swarmOf(ev.attUid) > 0 && env.once('sfx2-swarm' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 120), ()=> sndAt(el(ev.attUid), 'swarmBuzz'));
+}
+const swarmOf = (uid, defId)=>{ try{ return typeof liveSwarmBonus === 'function' ? liveSwarmBonus(defId ? {uid, defId} : {uid}) || 0 : 0; }catch(e){ return 0; } };
+// Swarm grows (no event: its bonus is read off each Swarm unit as the board draws, like Lone Wolf's): one buzz when a bonus rises, per fight and unit
+function swarmSync(root, env){ const m = env.match; if(!m || !root || !root.querySelectorAll) return; const seen = memo(m).swarm || (memo(m).swarm = new Map()); let up = null;
+  (root.matches && root.matches('.board-card[data-uid]') ? [root] : [...root.querySelectorAll('.board-card[data-uid]')]).forEach(card=>{ const id = card.getAttribute('data-defid'); if(!env.fxOf(id).swarm) return;
+    const uid = card.getAttribute('data-uid'), v = swarmOf(Number(uid), id), was = seen.get(uid); seen.set(uid, v); if(was != null && v > was && !up) up = card; });
+  if(up) sndAt(up, 'swarmBuzz'); }
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ try{ sfx2Event(ev, env, true); }catch(e){} fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
+  try{ sfx2Event(ev, env, false); }catch(e){} // 2026-12-07 (package SFX2): sound first, so a look that throws never silences it
   vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
@@ -1727,7 +1800,7 @@ M.onEvent = function(ev, env){
 M.hooks.matchUI = (m, env)=> fieldSync(m, env);
 const CAGED = new WeakSet();
 M.hooks.boardRendered = (m, env)=>{
-  fieldSync(m, env); tokenSync(document.getElementById('battlefieldEl'), env); loneSync(document.getElementById('battlefieldEl'), env); // + VFX2's token ticks, VFX3's Lone Wolf
+  fieldSync(m, env); tokenSync(document.getElementById('battlefieldEl'), env); loneSync(document.getElementById('battlefieldEl'), env); swarmSync(document.getElementById('battlefieldEl'), env); // + VFX2's token ticks, VFX3's Lone Wolf, SFX2's Swarm
   // the Caged Fight: the cage is placed before the fight (no replayed event), so its slam plays the first time it is on screen
   if(m && m.caged && !CAGED.has(m) && !document.querySelector('.vs-screen')){
     const cages = [...document.querySelectorAll('#battlefieldEl .board-card .cage-bars')].map(b=> b.closest('.board-card')).filter(Boolean);
@@ -1743,7 +1816,7 @@ function tokenSync(root, env){ const m = env.match; if(!m || !root || !root.quer
     TOKS.forEach(f=>{ const b = card.querySelector('.abadge.' + f), key = uid + ':' + f; if(!b){ seen.delete(key); return; }
       const v = parseInt(String(b.textContent).replace(/\D+/g, ''), 10) || 0, was = seen.get(key); seen.set(key, v); if(was > v) ticks.push(b); }); });
   if(ticks.length) later(()=>{ snd('tokenTock'); ticks.slice(0, 6).forEach(b=>{ if(b.isConnected) M.tokenTick(b, {level:env.level}); }); }, 0); }
-M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); };
+M.hooks.cardStatusShown = (el, c, env)=>{ tokenSync(el, env); loneSync(el, env); swarmSync(el, env); };
 // bossEntrance (arena_app.js) as a boss's versus opener closes; the raid's opener (startRaidFullBattle) for a raid part
 // 2026-11-29 (VFX4): the family by fight key (bossFamily), after the crown has landed (bossArrive below)
 M.hooks.bossEntrance = (node, lair, env)=>{ const k = M.bossFamily(node); if(k) later(()=> M.bossLook(k, {level:env.level}), 750); };
