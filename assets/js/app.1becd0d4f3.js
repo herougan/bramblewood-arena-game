@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9d73dbea6e6e', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'deb89ab4837f', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -5014,7 +5014,7 @@ function songbookPlace(){
 const Songbook = (()=>{
   const C = ()=> (typeof SoundKit !== 'undefined' && SoundKit.audioContext) ? SoundKit.audioContext() : null;
   const LEVEL = 0.5, CACHE_MAX = 30e6, FADE_OUT = 1.6, FADE_IN = 2.2, FREE_AFTER_MS = 60000;
-  const NEXT = {menu:['road'], road:['battle', 'camp'], camp:['road'], battle:['victory', 'defeat', 'boss'], boss:['victory', 'defeat']};
+  const NEXT = {menu:['road'], road:['battle', 'camp'], camp:['road'], battle:['victory', 'defeat'], boss:['victory', 'defeat']};
   const cache = new Map(); let cur = null, master = null, lp = null, dl = null, preview = null, busy = null, failed = {}, quietSince = 0, pl2WasResults = false;
   const level = key=> (SONGBOOK[key] || {}).slider === 'battle' ? battleMusicVolume() : menuMusicVolume();
   const idOf = key=>{ let lite = false; try{ lite = SoundKit.getReducedSound(); }catch(e){} return key + (lite ? '|lite' : ''); };
