@@ -9989,7 +9989,7 @@ const MAP_BATTLEFIELD_CLASS = {
   mpd:'map-mpd', // The Pale Desert (2026-10-18, package PD) -- bleached bone-white sand under a white sun
   my:'map-my',
   // 2026-10-15 ("Are there any submaps with no background? fill them in."): the side maps that had no fight floor.
-  mtut:'map-mtut', mo:'map-mo', mi:'map-mi', mn:'map-mn', ms:'map-ms', mv:'map-mv', mx:'map-mx', mm:'map-mm',
+  mdg:'map-mdg', /* 2026-12-07 (ART26): the Drill Grounds' battle floor */ mtut:'map-mtut', mo:'map-mo', mi:'map-mi', mn:'map-mn', ms:'map-ms', mv:'map-mv', mx:'map-mx', mm:'map-mm',
   // 2026-10-17: the Arena's tourney ground and the raids' deep sea (tools/make_map_backgrounds.py marena / mabyss); no Conquest map uses them.
   marena:'map-marena', mabyss:'map-mabyss',
 };
@@ -10070,14 +10070,14 @@ function saveBattlefieldBgOverride(v){ try{ localStorage.setItem(BATTLEFIELD_BG_
 // 2026-11-27 (SCENES1): ART16 scene per map id (backdrop + floor from art/scenes via assemble_arena.py; .scene-<slug> in the template):
 // cave Caves & Alcoves, kelp Kelp Mangroves, reef Coral Current (+ its Sunken Ferry), swamp Gatorback / Sable, tundra Wolfsbane + Ice Hollow,
 // desert Glass Dunes + Pale Desert, volcano the Ashen Peak (19), Sundered Peak (20) + Eye of the Volcano, canopy backdrop on The Canopy.
-const SCENE_OF_MAP = {m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy'};
+const SCENE_OF_MAP = {m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy', /* 2026-12-07 (ART26): meadow m1 ml, river mf mp, seacliff mc ms, mushroom mu mz, savanna m5, springs m22 (Rimefire), taiga mt */ m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
 // 2026-12-01 (package UIFX1): ART19 battle floors (art/battlefields/<id>.png for Maps 0-40; ART19_BF_ALT: maps with a second shot <id>-2.png, one picked
 // per fight) replace the scene for that map; board frames by material (docs/design/art19-2026-11-30.md section 5, one per map; Rimefire's ash is not
 // drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
 const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
-const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4']);
+const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mabyss','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the 13 maps that had no battle floor */]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){

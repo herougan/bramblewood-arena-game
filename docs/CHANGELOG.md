@@ -1,5 +1,8 @@
 # Changelog
 
+## ART26 (2026-12-07): battle floors, scenes, board frame candidates
+- 13 new battle floors (marena, mabyss, mg, mz, ms, mx, mm, m23, m24, mtut, tw, muc, mdg; mdg gets a MAP_BATTLEFIELD_CLASS entry), 7 new scenes (meadow, river, seacliff, mushroom, savanna, springs, taiga) mapped in SCENE_OF_MAP, 6 board frame candidates in art/boardframes/ (not switched on). Prompts: docs/art/art26-briefs.md.
+
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
 ## 2026-12-07 Package SFX3 - sound outside the fight: packs by rarity, the Forge, progress, the map, a soft "nope"
