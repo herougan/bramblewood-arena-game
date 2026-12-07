@@ -4,6 +4,19 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**SKCOUNT1-1. How many skills a card may carry** · Decide · Cards · asked 2026-12-08
+- Two rules disagree: BAL34-2 (a) says about 2.5 on average; your 11-10 call says "2-3 skills, strictly". Six cards carry 4 today (Owl Fletcher, Owl Sentinel, Great Horned Owl, Eagle Diver, Cave Flitter, Echo Screecher: Flying + a day / night key + two more).
+  - a) 2-3 strictly: trim those six
+  - b) 2.5 on average: they may stay
+  - c) Day / night keys don't count
+- **Default:** c
+
+**DAUNT2-1. When Daunt first appears** · Decide · Skills · asked 2026-12-08
+- You said 11-25 "daunt can stay, at eyrie heights" (Map 25). BIOME2-C gave Pistol Shrimp and Flashlight Fish Daunt 2 at Level 2 on The Sea Grotto (Map 13). Your design pass sheet has "Daunt, Invisible ride free as kinds" on Map 12.
+  - a) Follow the sheet: Daunt as a kind from Map 12
+  - b) Keep the 11-25 rule: no Daunt before Map 25
+- **Default:** a
+
 **DESP1-1. What Desperado does at 25% Health or less** · Decide · Skills · asked 2026-12-07
 - Rage (Map 45): below half Health, 2x Attack and takes half. Your Desperado idea: at 25% or less, Twin Strike and takes half. Twin Strike is close to 2x Attack, so (a) is Rage with a lower trigger. (b) keeps the last-gasp feel but makes it the reckless one: Twin Strike, and its hits ignore Armor and Shield, with no damage cut.
   - a) Twin Strike + takes half (your idea)
