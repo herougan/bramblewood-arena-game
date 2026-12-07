@@ -5342,5 +5342,8 @@
  "Story": "故事",
  "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.": "水獺：堅固的盾牆。蜂鳥：先手出擊的快速飛行者。",
  "Take my deck": "收下我的牌組",
- "XP raises your Level. You earn it in fights.": "經驗值會提升你的等級，戰鬥中即可獲得。"
+ "XP raises your Level. You earn it in fights.": "經驗值會提升你的等級，戰鬥中即可獲得。",
+ "A random pick: {list}": "隨機選擇：{list}",
+ "{name} may dodge (Flying)": "{name}可能閃避（飛行）",
+ "a miss": "落空"
 }

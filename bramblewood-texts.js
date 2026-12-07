@@ -4196,7 +4196,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uxf-story": "Story",
   "ui.uxf-side-hint": "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.",
   "ui.uxf-take-deck": "Take my deck",
-  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights."
+  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights.",
+  "ui.engprev-random": "A random pick: {list}",
+  "ui.engprev-dodge": "{name} may dodge (Flying)",
+  "ui.engprev-miss": "a miss"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

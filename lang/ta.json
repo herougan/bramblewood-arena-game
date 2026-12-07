@@ -5344,5 +5344,8 @@
  "Story": "கதை",
  "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.": "நீர்நாய்கள்: உறுதியான கேடயச் சுவர்கள். ஹம்மிங்பறவைகள்: முதலில் தாக்கும் வேகப் பறப்பவை.",
  "Take my deck": "என் டெக்கை எடு",
- "XP raises your Level. You earn it in fights.": "XP உங்கள் நிலையை உயர்த்தும். சண்டைகளில் பெறுவீர்கள்."
+ "XP raises your Level. You earn it in fights.": "XP உங்கள் நிலையை உயர்த்தும். சண்டைகளில் பெறுவீர்கள்.",
+ "A random pick: {list}": "சீரற்ற தேர்வு: {list}",
+ "{name} may dodge (Flying)": "{name} தப்பக்கூடும் (பறக்கும்)",
+ "a miss": "தவறிய அடி"
 }

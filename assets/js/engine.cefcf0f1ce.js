@@ -7851,6 +7851,127 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
     return false;
   }
+  function swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, peek){
+    const rowSwing = a.reserve || 0;
+    let rowAim = 0; if(rowSwing){ const rt0 = rowTargetAt(players[a.enemyId], a.slot, a.att); rowAim = rt0 ? rt0.row : 0; }
+    let liveEnemyCols = ritualOut(rowAim ? rowColsOf(players[a.enemyId], rowAim) : combatColumnsOf(players[a.enemyId]));
+    const unblock = !!(attDef.effects && (attDef.effects.stealth || (attDef.effects.rainrunner && field && field.id === 'rain')));
+    let target = unblock ? {kind:'hq'} : rowSwing ? rowSwingTarget(players[a.enemyId], a.slot, a.att) : resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col);
+    let why = unblock ? 'stealth' : null;
+    const octoAtk = !!(attDef.effects && attDef.effects.octolash && !attDef.effects.stealth);
+    let backstabBonus = 0;
+    if(attDef.effects && Number(attDef.effects.backstab) > 0 && !attDef.effects.stealth){
+      let near = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, liveEnemyCols, liveSelf.col);
+      if(!near && RESERVE_ACTS && slotMode) for(let r = 0; r <= RESERVE_ROWS && !near; r++){ if(r === rowAim) continue; const cols = ritualOut(rowColsOf(players[a.enemyId], r))  ;
+        const nr = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, cols, liveSelf.col); if(nr){ near = nr; liveEnemyCols = cols; rowAim = r; } }
+      target = near ? near.entry : null; why = 'backstab';
+      const bt = near && near.entry && near.entry.card; if(bt && backstabEdge(a.att, a.attId, bt, a.enemyId)) backstabBonus = Number(attDef.effects.backstab);
+    }
+    if(attDef.effects && attDef.effects.crabClaws && !attDef.effects.stealth && !(Number(attDef.effects.backstab) > 0)){
+      const lanesC = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
+      const has = col=>{ const en = col != null ? liveEnemyCols[col] : null; return !!(en && en.kind==='card' && en.card && en.card.hp > 0); };
+      const sides = ['left','right'].filter(sd=> has(lanesC[sd]));
+      const flip = sides.length ? (rnd() < 0.5 ? 'left' : 'right') : null;
+      const pick = flip ? (has(lanesC[flip]) ? flip : (flip === 'left' ? 'right' : 'left')) : null;
+      why = 'claws'; if(pick){ const col = lanesC[pick], en = liveEnemyCols[col]; en.col = col; target = en;
+        if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:pick, targetUid:en.card.uid}); }
+      else { target = {kind:'hq'}; if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:'castle'}); }
+    }
+    if(target && target.kind === 'hq' && !rowSwing && !octoAtk && attDef.effects && attDef.effects.reach && !attDef.effects.stealth && !attDef.effects.crabClaws && !(Number(attDef.effects.backstab) > 0) && !(attDef.effects.rainrunner && field && field.id === 'rain')){
+      const behind = RESERVE_ACTS ? rowTargetAt(players[a.enemyId], liveSelf.col, a.att) : null;
+      const rp = (behind && behind.row > 0) ? null : eng37ReachPick(liveOwnCols, liveEnemyCols, liveSelf.col, a.att);
+      if(rp){ target = rp; why = 'reach'; if(recordEvents && events) events.push({type:'statusFx', kind:'reachAim', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid:rp.card.uid, targetDefId:rp.card.defId}); }
+    }
+    if(target && target.kind === 'card' && !octoAtk && wcShy(a.att, target.card)){ const L = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
+      const alt = Object.keys(liveEnemyCols).map(Number).filter(c=>{ const en = liveEnemyCols[c]; return en && en.kind === 'card' && en.card && en.card.hp > 0 && en.card !== target.card && !wcShy(a.att, en.card) && !isInvisible(en.card) && L.dist(c) <= 1.5; });
+      if(alt.length){ const col = alt[Math.floor(rnd() * alt.length)], en = liveEnemyCols[col]; en.col = col; wcAvoidEv(events, sideOf, a.attId, a.att, target.card, en.card); target = en; why = 'warned'; } }
+    let tauntDrew = null;
+    if(target && !(attDef.effects && attDef.effects.stealth) && !octoAtk){
+      const tt = tauntTargetOf(liveOwnCols, liveEnemyCols, liveSelf.col);
+      if(tt && !(target.kind === 'card' && target.card && target.card.uid === tt.card.uid)){ target = tt; tauntDrew = tt; why = 'taunt';
+        if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); }
+    }
+    let diveBonus = 0;
+    if(a.att.diveAloft != null && a.att.diveAloft < combatNo && !rowSwing){
+      const mode = a.att.diveMode || 'fly'; if(!peek){ a.att.diveAloft = null; a.att.diveExposed = combatNo; } diveBonus = eng32DiveBonus(a.att); why = 'dive';
+      const dv = (target && !octoAtk) ? resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col) : null;
+      if(dv && dv.kind === 'card'){ target = dv; tauntDrew = null; } else if(target && !octoAtk){ target = {kind:'hq'}; tauntDrew = null; }
+      if(recordEvents && events) events.push({type:'dive', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid: dv && dv.card ? dv.card.uid : null, targetDefId: dv && dv.card ? dv.card.defId : null, bonus:diveBonus, col: dv && dv.card ? dv.col : null, mode, strike:true, bramble: !(dv && dv.card) || undefined  }); }
+    const prongSpec = (target && !(attDef.effects && attDef.effects.crabClaws) && !(Number((attDef.effects||{}).backstab) > 0)) ? prongSpecOf(attDef) : null;
+    let prongCols = [], forkPlan = null;
+    if(prongSpec){
+      const lanesP = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
+      const liveAt = c=>{ const en = c != null ? liveEnemyCols[c] : null; return !!(en && en.kind === 'card' && en.card && en.card.hp > 0); };
+      const anchor = (!lanesP.integer && target.kind === 'card' && target.col != null) ? target.col : null;
+      const lineCol = o=> lanesP.integer ? lanesP.at(o) : (anchor == null ? null : lanesP.shift(anchor, o));
+      const lines = []; let aim = null, visProng = null;
+      if(prongSpec.kind === 'fork'){
+        const Lc = lanesP.integer ? lineCol(-1) : lanesP.left, Rc = lanesP.integer ? lineCol(1) : lanesP.right, Cc = lanesP.integer ? lineCol(0) : null;
+        const lL = liveAt(Lc), lC = liveAt(Cc), lR = liveAt(Rc), coin = ()=> rnd() < 0.5;
+        const tc = tauntDrew ? tauntDrew.col : null;
+        let pick;
+        if(tc != null && tc === Lc) pick = lC ? [[0, Cc], [-1, Lc]] : [[-1, Lc]];
+        else if(tc != null && tc === Rc) pick = lC ? [[0, Cc], [1, Rc]] : [[1, Rc]];
+        else if(lC) pick = (lL && lR) ? (coin() ? [[0, Cc], [-1, Lc]] : [[0, Cc], [1, Rc]]) : lL ? [[0, Cc], [-1, Lc]] : lR ? [[0, Cc], [1, Rc]] : [[0, Cc]];
+        else if(lL || lR) pick = (lL && lR) ? (!lanesP.integer ? [[-1, Lc], [1, Rc]]   : coin() ? [[-1, Lc]] : [[1, Rc]]) : lL ? [[-1, Lc]] : [[1, Rc]];
+        else pick = [[0, Cc]];
+        pick.forEach(([o, c])=> lines.push({off:o, col:c, half:false}));
+        if(pick.length === 1 && pick[0][0] === 0){ const lE = !lL, rE = !lR; visProng = (lE && !rE) ? 'right' : (rE && !lE) ? 'left' : (rnd() < 0.5 ? 'left' : 'right'); }
+      } else {
+        const offs = prongSpec.kind === 'trident' ? [-1, 0, 1] : ((aim = rnd() < 0.5 ? 'left' : 'right') === 'left' ? [-2, -1, 0, 1] : [-1, 0, 1, 2]);
+        offs.forEach(o=> lines.push({off:o, col:lineCol(o), half: prongSpec.kind === 'pitchfork' || o !== 0}));
+      }
+      let mainLine = prongSpec.kind === 'fork' ? lines[0] : lines.find(l=> l.off === 0);
+      if(!liveAt(mainLine.col) && prongSpec.kind !== 'fork'){ const alt = eng38Best(lines.filter(l=> liveAt(l.col)), (x, y)=> Math.abs(x.off) - Math.abs(y.off)); if(alt) mainLine = alt; }
+      if(liveAt(mainLine.col)){ if(!(target.kind === 'card' && target.col === mainLine.col)){ const en = liveEnemyCols[mainLine.col]; en.col = mainLine.col; target = en; } }
+      else target = {kind:'hq'};
+      prongCols = lines.filter(l=> l !== mainLine && liveAt(l.col));
+      forkPlan = {kind:prongSpec.kind, aim, lines, main:mainLine, id: peek ? 0 : ++forkSwingSeq}; why = prongSpec.kind;
+      if(recordEvents && events) events.push({type:'forkSwing', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, kind:prongSpec.kind, swing:forkPlan.id, aim, prong:visProng,
+        lines: lines.map(l=> ({off:l.off, targetUid: liveAt(l.col) ? liveEnemyCols[l.col].card.uid : null, castle: l === mainLine && !liveAt(l.col), half:l.half, main: l === mainLine}))});
+    }
+    let tipsyMiss = false;
+    if(target && a.att.tipsy>0 && !prongSpec && !(attDef.effects && attDef.effects.stealth)){
+      const d = [-1, 0, 1][Math.floor(rnd()*3)]; why = 'tipsy';
+      if(d){ const baseCol = (target.kind==='card' && target.col!=null) ? target.col : liveSelf.col, col = baseCol + d, e = liveEnemyCols[col];
+        if(e && e.kind==='card' && e.card.hp>0){ e.col = col; target = e; } else tipsyMiss = true;
+        if(recordEvents && events) events.push({type:'tipsySwing', side:sideOf(a.attId), attDefId:a.att.defId, attUid:a.att.uid, drift:d, miss:tipsyMiss}); }
+    }
+    let resTarget = !!(target && target.reserveRow);
+    if(RESERVE_ACTS && target && target.kind === 'hq' && !tipsyMiss && !(attDef.effects && (attDef.effects.stealth || attDef.effects.crabClaws || (attDef.effects.rainrunner && field && field.id === 'rain')))){
+      const rt = rowTargetAt(players[a.enemyId], liveSelf.col, a.att);
+      if(rt && rt.row > 0){ target = {kind:'card', card:rt.card, col:liveSelf.col, reserveRow:rt.row}; resTarget = true; why = 'row';
+        if(!octoAtk && !tauntDrew){ const tc = ritualOut(rowColsOf(players[a.enemyId], rt.row))  , tt = tauntTargetOf(liveOwnCols, tc, liveSelf.col);
+          if(tt && tt.card.uid !== rt.card.uid){ target = {kind:'card', card:tt.card, col:tt.col, reserveRow:rt.row}; tauntDrew = tt; why = 'taunt';
+            if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); } } }
+    }
+    if(!why) why = !target ? 'none' : target.kind === 'hq' ? 'castle' : 'across';
+    return {target, why, liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget};
+  }
+  const AIM_GRID = [0.125, 0.375, 0.625, 0.875];
+  function swingTargets(players, pid, slot, defId){
+    const pl = players && players[pid], foe = players && players[otherId(pid)]; if(!slotMode || !pl || !foe) return null;
+    const d = defId ? CARD_DEFS[defId] : null; if(defId && (!d || !Number.isInteger(slot) || allBoardCards(pl).some(c=> unitSlots(c).includes(slot)))) return null;
+    const att = d ? {uid:'swingTargets', defId, slot, hp:d.health, maxHp:d.health, atk:d.attack, baseAtk:d.attack, wait:0} : allBoardCards(pl).find(c=> c.slot === slot && c.hp > 0 && !c.gap);
+    if(!att) return null;
+    const row0 = pl.row, rnd0 = rnd, cur0 = curPlayers, outs = new Map(), ad = effectsOf(att);
+    const dodgeOf = c=>{ const dd = effectsOf(c); if(!(dd.flying || dd.mach) || c.webbed > 0 || heldFast(c) || c.bound > 0 || c.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow()) return undefined;
+      return dd.mach ? (ad.antiAirOnly ? undefined : 'mach') : (!attFlyLevelOf(ad) && !rangedSwingOf(ad) && !ad.trueStrike) ? 'flying' : undefined; };
+    const cardT = (c, half)=> ({kind:'card', uid:c.uid, defId:c.defId, slot:c.slot, row:reserveRowOf(foe, c), half: half || undefined, dodge: dodgeOf(c)});
+    if(d){ pl.row = Object.assign({}, row0, {left: row0.left.slice(), center: row0.center.slice(), right: row0.right.slice()}); pl.row[slot < 0 ? 'left' : slot > 0 ? 'right' : 'center'].push(att); }
+    try{ curPlayers = players;
+      const self = liveColOf(pl, att.uid), a = {att, attId:pid, enemyId:otherId(pid)}, attDef = sk1Unhide(att, CARD_DEFS[att.defId]), sideOf = p=> p === 1 ? 'A' : 'B', stack = [[]];
+      for(let runs = 0; self && stack.length && runs < 256; runs++){ const pre = stack.pop(); let i = 0;
+        rnd = ()=>{ if(i >= pre.length){ for(let k = 1; k < AIM_GRID.length; k++) stack.push(pre.slice(0, i).concat(k)); pre.push(0); } return AIM_GRID[pre[i++]]; };
+        const m = swingAim(players, sideOf, a, attDef, self, combatColumnsOf(pl), null, true), t = m.target;
+        const ts = m.tipsyMiss ? [{kind:'miss'}] : !t ? [] : [t.kind === 'hq' ? {kind:'hq'} : cardT(t.card, m.forkPlan && m.forkPlan.main.half)].concat(m.prongCols.map(l=> cardT(m.liveEnemyCols[l.col].card, l.half)));
+        const key = m.why + ':' + ts.map(x=> x.uid != null ? x.uid : x.kind).join(',');
+        if(!outs.has(key)) outs.set(key, {reason:m.why, targets:ts}); }
+    } finally { rnd = rnd0; curPlayers = cur0; pl.row = row0; }
+    const options = [...outs.values()], seen = new Set(), targets = []; if(!options.length) return null;
+    options.forEach(o=> o.targets.forEach(x=>{ const k = x.uid != null ? x.uid : x.kind; if(!seen.has(k)){ seen.add(k); targets.push(x); } }));
+    return {reason: options.every(o=> o.reason === options[0].reason) ? options[0].reason : 'random', random: options.length > 1, targets, options};
+  }
   function resolveCombat(players, sideOf, stats, events, firstAttackerSide, pass){
     try{ syncPhaseStats(players, sideOf, events); }catch(e){}
     curPlayers = players;
@@ -8074,100 +8195,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const liveSelf = rowSwing ? {col:a.slot, dir:0} : liveColOf(players[a.attId], a.att.uid);
       if(!liveSelf){ pending = pickNextAttacker(); continue; }
       const liveOwnCols = rowSwing ? rowColsOf(players[a.attId], rowSwing) : combatColumnsOf(players[a.attId]);
-      let rowAim = 0; if(rowSwing){ const rt0 = rowTargetAt(players[a.enemyId], a.slot, a.att); rowAim = rt0 ? rt0.row : 0; }
-      let liveEnemyCols = ritualOut(rowAim ? rowColsOf(players[a.enemyId], rowAim) : combatColumnsOf(players[a.enemyId]));
-      let target = (attDef.effects && (attDef.effects.stealth || (attDef.effects.rainrunner && field && field.id === 'rain'))) ? {kind:'hq'} : rowSwing ? rowSwingTarget(players[a.enemyId], a.slot, a.att) : resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col);
-      const octoAtk = !!(attDef.effects && attDef.effects.octolash && !attDef.effects.stealth);
-      let backstabBonus = 0;
-      if(attDef.effects && Number(attDef.effects.backstab) > 0 && !attDef.effects.stealth){
-        let near = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, liveEnemyCols, liveSelf.col);
-        if(!near && RESERVE_ACTS && slotMode) for(let r = 0; r <= RESERVE_ROWS && !near; r++){ if(r === rowAim) continue; const cols = ritualOut(rowColsOf(players[a.enemyId], r))  ;
-          const nr = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, cols, liveSelf.col); if(nr){ near = nr; liveEnemyCols = cols; rowAim = r; } }
-        target = near ? near.entry : null;
-        const bt = near && near.entry && near.entry.card; if(bt && backstabEdge(a.att, a.attId, bt, a.enemyId)) backstabBonus = Number(attDef.effects.backstab);
-      }
+      const aim = swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, false);
+      const target = aim.target, {liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget} = aim;
       const tallGrassStab = !!(rules.tallGrass && backstabBonus > 0) && !quietOn();
-      if(attDef.effects && attDef.effects.crabClaws && !attDef.effects.stealth && !(Number(attDef.effects.backstab) > 0)){
-        const lanesC = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
-        const has = col=>{ const en = col != null ? liveEnemyCols[col] : null; return !!(en && en.kind==='card' && en.card && en.card.hp > 0); };
-        const sides = ['left','right'].filter(sd=> has(lanesC[sd]));
-        const flip = sides.length ? (rnd() < 0.5 ? 'left' : 'right') : null;
-        const pick = flip ? (has(lanesC[flip]) ? flip : (flip === 'left' ? 'right' : 'left')) : null;
-        if(pick){ const col = lanesC[pick], en = liveEnemyCols[col]; en.col = col; target = en;
-          if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:pick, targetUid:en.card.uid}); }
-        else { target = {kind:'hq'}; if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:'castle'}); }
-      }
-      if(target && target.kind === 'hq' && !rowSwing && !octoAtk && attDef.effects && attDef.effects.reach && !attDef.effects.stealth && !attDef.effects.crabClaws && !(Number(attDef.effects.backstab) > 0) && !(attDef.effects.rainrunner && field && field.id === 'rain')){
-        const behind = RESERVE_ACTS ? rowTargetAt(players[a.enemyId], liveSelf.col, a.att) : null;
-        const rp = (behind && behind.row > 0) ? null : eng37ReachPick(liveOwnCols, liveEnemyCols, liveSelf.col, a.att);
-        if(rp){ target = rp; if(recordEvents && events) events.push({type:'statusFx', kind:'reachAim', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid:rp.card.uid, targetDefId:rp.card.defId}); }
-      }
-      if(target && target.kind === 'card' && !octoAtk && wcShy(a.att, target.card)){ const L = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
-        const alt = Object.keys(liveEnemyCols).map(Number).filter(c=>{ const en = liveEnemyCols[c]; return en && en.kind === 'card' && en.card && en.card.hp > 0 && en.card !== target.card && !wcShy(a.att, en.card) && !isInvisible(en.card) && L.dist(c) <= 1.5; });
-        if(alt.length){ const col = alt[Math.floor(rnd() * alt.length)], en = liveEnemyCols[col]; en.col = col; wcAvoidEv(events, sideOf, a.attId, a.att, target.card, en.card); target = en; } }
-      let tauntDrew = null;
-      if(target && !(attDef.effects && attDef.effects.stealth) && !octoAtk){
-        const tt = tauntTargetOf(liveOwnCols, liveEnemyCols, liveSelf.col);
-        if(tt && !(target.kind === 'card' && target.card && target.card.uid === tt.card.uid)){ target = tt; tauntDrew = tt;
-          if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); }
-      }
-      let diveBonus = 0;
-      if(a.att.diveAloft != null && a.att.diveAloft < combatNo && !rowSwing){
-        const mode = a.att.diveMode || 'fly'; a.att.diveAloft = null; a.att.diveExposed = combatNo; diveBonus = eng32DiveBonus(a.att);
-        const dv = (target && !octoAtk) ? resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col) : null;
-        if(dv && dv.kind === 'card'){ target = dv; tauntDrew = null; } else if(target && !octoAtk){ target = {kind:'hq'}; tauntDrew = null; }
-        if(recordEvents && events) events.push({type:'dive', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid: dv && dv.card ? dv.card.uid : null, targetDefId: dv && dv.card ? dv.card.defId : null, bonus:diveBonus, col: dv && dv.card ? dv.col : null, mode, strike:true, bramble: !(dv && dv.card) || undefined  }); }
-      const prongSpec = (target && !(attDef.effects && attDef.effects.crabClaws) && !(Number((attDef.effects||{}).backstab) > 0)) ? prongSpecOf(attDef) : null;
-      let prongCols = [], forkPlan = null;
       const halfAtk = n=> n > 0 ? n / 2 : 0;
-      if(prongSpec){
-        const lanesP = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
-        const liveAt = c=>{ const en = c != null ? liveEnemyCols[c] : null; return !!(en && en.kind === 'card' && en.card && en.card.hp > 0); };
-        const anchor = (!lanesP.integer && target.kind === 'card' && target.col != null) ? target.col : null;
-        const lineCol = o=> lanesP.integer ? lanesP.at(o) : (anchor == null ? null : lanesP.shift(anchor, o));
-        const lines = []; let aim = null, visProng = null;
-        if(prongSpec.kind === 'fork'){
-          const Lc = lanesP.integer ? lineCol(-1) : lanesP.left, Rc = lanesP.integer ? lineCol(1) : lanesP.right, Cc = lanesP.integer ? lineCol(0) : null;
-          const lL = liveAt(Lc), lC = liveAt(Cc), lR = liveAt(Rc), coin = ()=> rnd() < 0.5;
-          const tc = tauntDrew ? tauntDrew.col : null;
-          let pick;
-          if(tc != null && tc === Lc) pick = lC ? [[0, Cc], [-1, Lc]] : [[-1, Lc]];
-          else if(tc != null && tc === Rc) pick = lC ? [[0, Cc], [1, Rc]] : [[1, Rc]];
-          else if(lC) pick = (lL && lR) ? (coin() ? [[0, Cc], [-1, Lc]] : [[0, Cc], [1, Rc]]) : lL ? [[0, Cc], [-1, Lc]] : lR ? [[0, Cc], [1, Rc]] : [[0, Cc]];
-          else if(lL || lR) pick = (lL && lR) ? (!lanesP.integer ? [[-1, Lc], [1, Rc]]   : coin() ? [[-1, Lc]] : [[1, Rc]]) : lL ? [[-1, Lc]] : [[1, Rc]];
-          else pick = [[0, Cc]];
-          pick.forEach(([o, c])=> lines.push({off:o, col:c, half:false}));
-          if(pick.length === 1 && pick[0][0] === 0){ const lE = !lL, rE = !lR; visProng = (lE && !rE) ? 'right' : (rE && !lE) ? 'left' : (rnd() < 0.5 ? 'left' : 'right'); }
-        } else {
-          const offs = prongSpec.kind === 'trident' ? [-1, 0, 1] : ((aim = rnd() < 0.5 ? 'left' : 'right') === 'left' ? [-2, -1, 0, 1] : [-1, 0, 1, 2]);
-          offs.forEach(o=> lines.push({off:o, col:lineCol(o), half: prongSpec.kind === 'pitchfork' || o !== 0}));
-        }
-        let mainLine = prongSpec.kind === 'fork' ? lines[0] : lines.find(l=> l.off === 0);
-        if(!liveAt(mainLine.col) && prongSpec.kind !== 'fork'){ const alt = eng38Best(lines.filter(l=> liveAt(l.col)), (x, y)=> Math.abs(x.off) - Math.abs(y.off)); if(alt) mainLine = alt; }
-        if(liveAt(mainLine.col)){ if(!(target.kind === 'card' && target.col === mainLine.col)){ const en = liveEnemyCols[mainLine.col]; en.col = mainLine.col; target = en; } }
-        else target = {kind:'hq'};
-        prongCols = lines.filter(l=> l !== mainLine && liveAt(l.col));
-        forkPlan = {kind:prongSpec.kind, aim, lines, main:mainLine, id: ++forkSwingSeq};
-        if(recordEvents && events) events.push({type:'forkSwing', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, kind:prongSpec.kind, swing:forkPlan.id, aim, prong:visProng,
-          lines: lines.map(l=> ({off:l.off, targetUid: liveAt(l.col) ? liveEnemyCols[l.col].card.uid : null, castle: l === mainLine && !liveAt(l.col), half:l.half, main: l === mainLine}))});
-      }
       const mainHalf = !!(forkPlan && forkPlan.main.half);
       const fkTag = o=> forkPlan ? Object.assign(o, {fork:true, prong:forkPlan.kind, forkSwing:forkPlan.id, forkLine:forkPlan.main.off, half: mainHalf || undefined}) : o;
-      let tipsyMiss = false;
-      if(target && a.att.tipsy>0 && !prongSpec && !(attDef.effects && attDef.effects.stealth)){
-        const d = [-1, 0, 1][Math.floor(rnd()*3)];
-        if(d){ const baseCol = (target.kind==='card' && target.col!=null) ? target.col : liveSelf.col, col = baseCol + d, e = liveEnemyCols[col];
-          if(e && e.kind==='card' && e.card.hp>0){ e.col = col; target = e; } else tipsyMiss = true;
-          if(recordEvents && events) events.push({type:'tipsySwing', side:sideOf(a.attId), attDefId:a.att.defId, attUid:a.att.uid, drift:d, miss:tipsyMiss}); }
-      }
-      let resTarget = !!(target && target.reserveRow);
-      if(RESERVE_ACTS && target && target.kind === 'hq' && !tipsyMiss && !(attDef.effects && (attDef.effects.stealth || attDef.effects.crabClaws || (attDef.effects.rainrunner && field && field.id === 'rain')))){
-        const rt = rowTargetAt(players[a.enemyId], liveSelf.col, a.att);
-        if(rt && rt.row > 0){ target = {kind:'card', card:rt.card, col:liveSelf.col, reserveRow:rt.row}; resTarget = true;
-          if(!octoAtk && !tauntDrew){ const tc = ritualOut(rowColsOf(players[a.enemyId], rt.row))  , tt = tauntTargetOf(liveOwnCols, tc, liveSelf.col);
-            if(tt && tt.card.uid !== rt.card.uid){ target = {kind:'card', card:tt.card, col:tt.col, reserveRow:rt.row}; tauntDrew = tt;
-              if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); } } }
-      }
       if(!target || tipsyMiss){ runOnAttackPost(players, sideOf, a, attDef, stats, events);   pending = pickNextAttacker(); continue; }
       if(a.att.invisible > 0){ a.att.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(a.attId), uid:a.att.uid, defId:a.att.defId, attacked:true}); }
       const dmgType = (a.att.chilli > 0 && attackDmgType(attDef) !== 'magic') ? 'heat' : attackDmgType(attDef);
@@ -8554,7 +8587,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
-  return { ...EQ_API  , c18HabitatBonus  , endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ  , isMagicDmg, blockerReady, reviveFromGrave, spendOnReady  , fortifyParts, buildSizeOf, deliveryResOf, shotRedirect  , boonState: players=> boonStateOf(players && players[boonPid()])  , redirectToGuardian  , adjacentOf, spellwardFor  , aiFogFor  , hitModsFor: dnModsFor  , tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES  ,
+  return { ...EQ_API  , swingTargets  , c18HabitatBonus  , endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ  , isMagicDmg, blockerReady, reviveFromGrave, spendOnReady  , fortifyParts, buildSizeOf, deliveryResOf, shotRedirect  , boonState: players=> boonStateOf(players && players[boonPid()])  , redirectToGuardian  , adjacentOf, spellwardFor  , aiFogFor  , hitModsFor: dnModsFor  , tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES  ,
     darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } },   setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; }  , illusionDefOf, laneBonusOf, aiSwingOdds  , firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS  , transformOn, transformConds, TRANSFORM_PRESETS  , debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells  , fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies  , boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot  , previewPlayStats  , getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase  , scorchingOn  , getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond  , derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage  , removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs  , SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, [])  , bxIsArcher, diveEligible, isSprinterDef  , en7DiveUses, en7DiveMode  , eng32DiveBonus  , isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase  , isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown  , en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN  , EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun  , en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts  , EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE})  , mirageOwnerKey, bolaPinnable  , aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian  , EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan  , crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble  , relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg  , eng30Ground, ENG30_KEYS  , ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID  , ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf  , HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH  , eng38Pick, eng38Best, eng38TopN   };
 }
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){
@@ -26994,7 +27027,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=4e1a803a56", "es": "assets/lang/es.js?v=ca4854efb9", "fr": "assets/lang/fr.js?v=cacb26d2cc", "id": "assets/lang/id.js?v=767c83594e", "it": "assets/lang/it.js?v=1b19e452fe", "ja": "assets/lang/ja.js?v=161fe1d10a", "ko": "assets/lang/ko.js?v=8cfd0a3b9c", "pt": "assets/lang/pt.js?v=970eb39a1b", "ta": "assets/lang/ta.js?v=458c7d599e", "tl": "assets/lang/tl.js?v=d5e18b23cc", "zh-Hans": "assets/lang/zh-Hans.js?v=ebadb5123e", "zh-Hant": "assets/lang/zh-Hant.js?v=17d91d8d52"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=baf93baea6", "es": "assets/lang/es.js?v=4202f609ae", "fr": "assets/lang/fr.js?v=9ae04f040c", "id": "assets/lang/id.js?v=97dffb5084", "it": "assets/lang/it.js?v=06f4795c8b", "ja": "assets/lang/ja.js?v=0e19546028", "ko": "assets/lang/ko.js?v=39ef1791fa", "pt": "assets/lang/pt.js?v=dace35548b", "ta": "assets/lang/ta.js?v=f66d07947d", "tl": "assets/lang/tl.js?v=ba8552c1b8", "zh-Hans": "assets/lang/zh-Hans.js?v=99bd9840e8", "zh-Hant": "assets/lang/zh-Hant.js?v=1b6a6eafe0"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31295,7 +31328,10 @@ const TEXT =  {
   "ui.uxf-story": "Story",
   "ui.uxf-side-hint": "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.",
   "ui.uxf-take-deck": "Take my deck",
-  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights."
+  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights.",
+  "ui.engprev-random": "A random pick: {list}",
+  "ui.engprev-dodge": "{name} may dodge (Flying)",
+  "ui.engprev-miss": "a miss"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

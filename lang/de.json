@@ -5341,5 +5341,8 @@
  "Story": "Geschichte",
  "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.": "Otter: zähe Schildwälle. Kolibris: schnelle Flieger, die zuerst zuschlagen.",
  "Take my deck": "Mein Deck nehmen",
- "XP raises your Level. You earn it in fights.": "XP erhöht dein Level. Du verdienst sie in Kämpfen."
+ "XP raises your Level. You earn it in fights.": "XP erhöht dein Level. Du verdienst sie in Kämpfen.",
+ "A random pick: {list}": "Zufällige Wahl: {list}",
+ "{name} may dodge (Flying)": "{name} kann ausweichen (Fliegend)",
+ "a miss": "ein Fehlschlag"
 }

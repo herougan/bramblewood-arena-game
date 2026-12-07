@@ -11417,6 +11417,208 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
     return false;
   }
+  // ENGPREV1 (2026-12-07): the swing's aim, one function for the combat loop (resolveCombatInner) and the page's landing preview (swingTargets),
+  // so the two can't disagree. Moved here unchanged from the loop, in the same order with the same rolls; only the reason (why) is new, and
+  // peek (the preview) leaves the diver and the Fork numbering alone. Its events go out only with events (the loop's).
+  function swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, peek){
+    const rowSwing = a.reserve || 0;
+    let rowAim = 0; if(rowSwing){ const rt0 = rowTargetAt(players[a.enemyId], a.slot, a.att); rowAim = rt0 ? rt0.row : 0; }
+    let liveEnemyCols = ritualOut(rowAim ? rowColsOf(players[a.enemyId], rowAim) : combatColumnsOf(players[a.enemyId])); // ENG-RC1 (2026-11-12): a unit in its Ritual is an empty slot to every swing shape
+    // Stealth: ignores normal targeting entirely and always hits the enemy HQ directly.
+    const unblock = !!(attDef.effects && (attDef.effects.stealth || (attDef.effects.rainrunner && field && field.id === 'rain')));
+    let target = unblock ? {kind:'hq'} : rowSwing ? rowSwingTarget(players[a.enemyId], a.slot, a.att) : resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col); // Rainrunner: unblockable in the rain (2026-10-12)
+    let why = unblock ? 'stealth' : null; // ENGPREV1: the reason swingTargets reports, set where a branch below changes the aim
+    // Trident / Pitchfork / Octolash (2026-10-12, user: "Maybe Pitchfork is Trident + Pierce. Trident is Sweep ... When a unit
+    // with these skills attack Left or Right, but it's the castle - it should hit the castle instead ... Add a new skill
+    // Octolash - hit 8 nearest opposing units in front of this unit"). Trident strikes the unit in front and both columns
+    // beside it with its full Attack; an empty side column takes that prong to the castle. Pitchfork is a Trident whose
+    // prongs ignore Armour. Octolash lashes the 8 enemy units nearest it (front first), full Attack each, never the castle.
+    const octoAtk = !!(attDef.effects && attDef.effects.octolash && !attDef.effects.stealth); // + a middle / back-row swing, on its row (2026-10-19, RR)
+    // Backstab N (D21, 2026-10-10, user: "Backstab - when it hits an enemy not directly in front of it. It also always
+    // attacks the nearest enemy, never the castle."): picks the nearest living enemy unit (the one in front if there is
+    // one), never the castle (no enemy units: it holds its swing), and hits for N more when that unit isn't the one
+    // directly in front of it.
+    let backstabBonus = 0;
+    if(attDef.effects && Number(attDef.effects.backstab) > 0 && !attDef.effects.stealth){ // + a middle / back-row swing (2026-10-19, RR)
+      let near = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, liveEnemyCols, liveSelf.col);
+      // In a raid (RESERVE_ACTS) a row with no unit at all is passed over for the closest row that has one (2026-10-19, RR: "never
+      // the castle" held a raid Backstab's swing whenever the enemy front row was empty, whatever stood behind it).
+      if(!near && RESERVE_ACTS && slotMode) for(let r = 0; r <= RESERVE_ROWS && !near; r++){ if(r === rowAim) continue; const cols = ritualOut(rowColsOf(players[a.enemyId], r)) /* ENG-RC1 */;
+        const nr = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, cols, liveSelf.col); if(nr){ near = nr; liveEnemyCols = cols; rowAim = r; } }
+      target = near ? near.entry : null; why = 'backstab';
+      // 2026-10-23 (package EN, owner D21: "if the enemy has a status that makes them less effective at combat or YOU have a skill that
+      // makes you MORE effective at combat (blind vs evade e.g.)"): the +N lands when the unit it strikes is worse at combat right now
+      // (backstabEdge), no longer for a unit off to the side. It still strikes the nearest enemy unit and never the bramble.
+      const bt = near && near.entry && near.entry.card; if(bt && backstabEdge(a.att, a.attId, bt, a.enemyId)) backstabBonus = Number(attDef.effects.backstab);
+    }
+    // Crab claws (2026-10-15 rework, user: "Crab claws can be, attack a random unit L or R. Very awkward for the crab, but very
+    // fitting."): each swing pinches one random enemy unit in the column to its left or right (a coin flip when both have one).
+    // Neither side has a unit: it attacks straight ahead as normal (the unit in front, or the castle). (Was: alternating
+    // left/right, and a wasted pinch with a unit in front.)
+    if(attDef.effects && attDef.effects.crabClaws && !attDef.effects.stealth && !(Number(attDef.effects.backstab) > 0)){ // + a middle / back-row swing, its row's L / R (2026-10-19, RR)
+      const lanesC = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
+      const has = col=>{ const en = col != null ? liveEnemyCols[col] : null; return !!(en && en.kind==='card' && en.card && en.card.hp > 0); };
+      // 2026-10-17 (user: "Crab claws effect is: normal attacks always attack L or R, 50%, random."): a coin flip picks the side; if that side
+      // has no unit the claws take the other side, and with no unit on either side, the castle (the same odds as before, said plainly).
+      const sides = ['left','right'].filter(sd=> has(lanesC[sd]));
+      const flip = sides.length ? (rnd() < 0.5 ? 'left' : 'right') : null;
+      const pick = flip ? (has(lanesC[flip]) ? flip : (flip === 'left' ? 'right' : 'left')) : null;
+      why = 'claws'; if(pick){ const col = lanesC[pick], en = liveEnemyCols[col]; en.col = col; target = en;
+        if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:pick, targetUid:en.card.uid}); }
+      // 2026-10-17 (user: "Claws 🦀. Can only attack Left and Right. If both, hit randomly"): it never attacks straight ahead. With no
+      // unit to either side, its claws reach past them into the castle (was: it attacked the unit in front as normal).
+      else { target = {kind:'hq'}; if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:'castle'}); }
+    }
+    // Reach (ENG37, 2026-11-08, owner 09:27): with nothing opposite it, a front-row swing strikes an enemy unit in the lane beside its own
+    // (eng37ReachPick) instead of the bramble. Not for an unblockable swing (Stealth, Rainrunner in the rain), Crab claws, Backstab or
+    // Octolash (their own aim), nor a middle / back-row swing; in a raid a unit behind in its own column comes first (the raid's rule below).
+    if(target && target.kind === 'hq' && !rowSwing && !octoAtk && attDef.effects && attDef.effects.reach && !attDef.effects.stealth && !attDef.effects.crabClaws && !(Number(attDef.effects.backstab) > 0) && !(attDef.effects.rainrunner && field && field.id === 'rain')){
+      const behind = RESERVE_ACTS ? rowTargetAt(players[a.enemyId], liveSelf.col, a.att) : null;
+      const rp = (behind && behind.row > 0) ? null : eng37ReachPick(liveOwnCols, liveEnemyCols, liveSelf.col, a.att);
+      if(rp){ target = rp; why = 'reach'; if(recordEvents && events) events.push({type:'statusFx', kind:'reachAim', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid:rp.card.uid, targetDefId:rp.card.defId}); }
+    }
+    // Warning Colours (SKILLS3-B, 2026-11-27): a warned swing passes over a Warning Colours unit to an enemy unit one column beside, at random (Taunt still draws it)
+    if(target && target.kind === 'card' && !octoAtk && wcShy(a.att, target.card)){ const L = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
+      const alt = Object.keys(liveEnemyCols).map(Number).filter(c=>{ const en = liveEnemyCols[c]; return en && en.kind === 'card' && en.card && en.card.hp > 0 && en.card !== target.card && !wcShy(a.att, en.card) && !isInvisible(en.card) && L.dist(c) <= 1.5; });
+      if(alt.length){ const col = alt[Math.floor(rnd() * alt.length)], en = liveEnemyCols[col]; en.col = col; wcAvoidEv(events, sideOf, a.attId, a.att, target.card, en.card); target = en; why = 'warned'; } }
+    // Taunt (2026-10-16, user: "Add a sheep card (basic) - it has taunt."): an enemy Taunt unit facing it or one column beside it
+    // draws the swing, even one that was going to the castle. Stealth slips past it; Octolash lashes its usual 8.
+    let tauntDrew = null; // the Taunt unit that drew this swing (Fork keeps it among its lines, 2026-10-17)
+    if(target && !(attDef.effects && attDef.effects.stealth) && !octoAtk){ // + a middle / back-row swing: a Taunt unit in the row it aims at (2026-10-19, RR)
+      const tt = tauntTargetOf(liveOwnCols, liveEnemyCols, liveSelf.col);
+      if(tt && !(target.kind === 'card' && target.card && target.card.uid === tt.card.uid)){ target = tt; tauntDrew = tt; why = 'taunt';
+        if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); }
+    }
+    // Dive's strike (EN7, 2026-10-24; was EQ2's one-swing dive): the swing after it rose dives on the weakest enemy unit of the row it
+    // faces (eq2DivePick; past Taunt, a Guardian beside it can still step in) for Attack + N; it is Exposed for the rest of the round (no
+    // Flying dodge in combatHitLands, no Tide evade in tideEvades). See the EN7 block beside eq2DivePick.
+    let diveBonus = 0;
+    if(a.att.diveAloft != null && a.att.diveAloft < combatNo && !rowSwing){
+      const mode = a.att.diveMode || 'fly'; if(!peek){ a.att.diveAloft = null; a.att.diveExposed = combatNo; } diveBonus = eng32DiveBonus(a.att); why = 'dive'; // ENG32 (2026-11-07): plain Dive + 0, Dive N + N
+      // ENG32 (2026-11-07, owner 09:47 #11): it strikes the unit opposite it (its normal target, past Taunt), or the bramble when nothing is there (was: eq2DivePick, the weakest of its row)
+      const dv = (target && !octoAtk) ? resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col) : null;
+      if(dv && dv.kind === 'card'){ target = dv; tauntDrew = null; } else if(target && !octoAtk){ target = {kind:'hq'}; tauntDrew = null; }
+      if(recordEvents && events) events.push({type:'dive', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid: dv && dv.card ? dv.card.uid : null, targetDefId: dv && dv.card ? dv.card.defId : null, bonus:diveBonus, col: dv && dv.card ? dv.col : null, mode, strike:true, bramble: !(dv && dv.card) || undefined /* ENG32 */}); }
+    // Fork / Trident / Pitchfork (2026-10-15, user: "Decision, we can make the first 3 more similar - attack the nearest 2/3/4
+    // enemies within 1/1/2 range."): one rule for all three (PRONG_SPECS). It hits the N nearest enemy units no more than R
+    // columns away (measured from where it stands, as prongLanes does; ties at random), full Attack each. The first is its
+    // normal swing (the unit in front when there is one, with Evade, Guardian, Pierce and every on-hit effect); the rest are
+    // prongs (forkStrike: every on-hit effect, no Evade roll, never the castle), each rolling its own Blind/dark miss. With no
+    // enemy unit in range it just attacks straight ahead as normal (the castle when nothing is in front). (Was, for Fork:
+    // the two columns either side of the one in front, an empty side hitting the castle.)
+    // 2026-10-17 (user: "What I think of Fork, Trident and Pitchfork. It's too overpowered at the moment. Fork cannot hit C and L at the
+    // same time. It's either L/R or just C. ... Trident's L and R hits for 1/2 damage. Pitch fork's all 4 prongs hit for 1/2. Trident always
+    // aims forward. As Pitchfork is even, it either aims left or right. If left, it hits LL/L/C/R, L/C/R/RR otherwise. ... It's a single
+    // attack. 2, 3, or 4 attack lines."): one swing along 2 / 3 / 4 lines (C = the column straight ahead, L / R beside it, LL / RR two out):
+    //   Fork (2 prongs): L and R when both hold a unit; otherwise only C (one prong takes it: the spare prong goes into the empty side, a
+    //     coin flip when both sides are empty); otherwise the one side that holds a unit; otherwise the castle. Full damage on each line.
+    //     A Taunt unit that drew the swing is always one of its lines (alone, when the pattern above would have missed it).
+    //   Trident (3): always aims forward: C at full damage (the castle when C is empty), L and R at half.
+    //   Pitchfork (4): aims left or right at random each swing: LL / L / C / R or L / C / R / RR, every prong at half (C, or the castle).
+    // Half = half the swing's Attack, rounded down, at least 1. It is ONE attack: the onAttack triggers, Recoil, Inspiring and the like
+    // happen once; each line that strikes a unit rolls its own Blind / dark miss and dodge and carries the on-hit effects to that unit.
+    // The line through C (Fork: its first line) is the swing proper (Evade, Guardian, Puncture, Thorns, the castle); the other lines are
+    // prongs (forkStrike), never the castle. Interlocked ranks (Collapse mode): Fork's L / R are the two enemies it stands between;
+    // Trident / Pitchfork count their lines from the unit its swing picks. (Was 2026-10-15: the 2 / 3 / 4 nearest units within 1 / 1 / 2
+    // columns, every one at full damage.) An empty line is a thrust at thin air. The forkSwing event lists every line for the picture.
+    const prongSpec = (target && !(attDef.effects && attDef.effects.crabClaws) && !(Number((attDef.effects||{}).backstab) > 0)) ? prongSpecOf(attDef) : null;
+    let prongCols = [], forkPlan = null;
+    if(prongSpec){
+      const lanesP = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
+      const liveAt = c=>{ const en = c != null ? liveEnemyCols[c] : null; return !!(en && en.kind === 'card' && en.card && en.card.hp > 0); };
+      const anchor = (!lanesP.integer && target.kind === 'card' && target.col != null) ? target.col : null;
+      const lineCol = o=> lanesP.integer ? lanesP.at(o) : (anchor == null ? null : lanesP.shift(anchor, o));
+      const lines = []; let aim = null, visProng = null;
+      if(prongSpec.kind === 'fork'){
+        const Lc = lanesP.integer ? lineCol(-1) : lanesP.left, Rc = lanesP.integer ? lineCol(1) : lanesP.right, Cc = lanesP.integer ? lineCol(0) : null;
+        // ENG9 (2026-10-26, owner G2: "Attacks 2 adjacent enemies at once. Only if there is no enemy in front (L/C/R) does it hit the castle
+        // ... It cannot attack L/-/R."): two ADJACENT lines among L / C / R: L + C or C + R, never L + R. C holds a unit: C and the side that
+        // holds one (a coin flip when both do; C alone when neither). C empty: the one side that holds a unit (a coin flip when both do).
+        // None of the three: the castle (C). A Taunt unit that drew the swing is always one of its lines. (Was 2026-10-17: L + R when both,
+        // else C, else a side, else the castle.) Text: "Strikes up to 2 adjacent enemies in front of this unit".
+        const lL = liveAt(Lc), lC = liveAt(Cc), lR = liveAt(Rc), coin = ()=> rnd() < 0.5;
+        const tc = tauntDrew ? tauntDrew.col : null;
+        let pick;
+        if(tc != null && tc === Lc) pick = lC ? [[0, Cc], [-1, Lc]] : [[-1, Lc]];
+        else if(tc != null && tc === Rc) pick = lC ? [[0, Cc], [1, Rc]] : [[1, Rc]];
+        else if(lC) pick = (lL && lR) ? (coin() ? [[0, Cc], [-1, Lc]] : [[0, Cc], [1, Rc]]) : lL ? [[0, Cc], [-1, Lc]] : lR ? [[0, Cc], [1, Rc]] : [[0, Cc]];
+        else if(lL || lR) pick = (lL && lR) ? (!lanesP.integer ? [[-1, Lc], [1, Rc]] /* interlocked: the two it stands between are adjacent */ : coin() ? [[-1, Lc]] : [[1, Rc]]) : lL ? [[-1, Lc]] : [[1, Rc]];
+        else pick = [[0, Cc]];
+        pick.forEach(([o, c])=> lines.push({off:o, col:c, half:false}));
+        if(pick.length === 1 && pick[0][0] === 0){ const lE = !lL, rE = !lR; visProng = (lE && !rE) ? 'right' : (rE && !lE) ? 'left' : (rnd() < 0.5 ? 'left' : 'right'); }
+      } else {
+        const offs = prongSpec.kind === 'trident' ? [-1, 0, 1] : ((aim = rnd() < 0.5 ? 'left' : 'right') === 'left' ? [-2, -1, 0, 1] : [-1, 0, 1, 2]);
+        offs.forEach(o=> lines.push({off:o, col:lineCol(o), half: prongSpec.kind === 'pitchfork' || o !== 0}));
+      }
+      // ENG9 (2026-10-26, G2 "check Pitchfork and Trident the same way"): the castle only when none of its lines holds a unit. With the
+      // middle line empty and a side line holding one, that side line is the swing proper (Evade, Guardian, Thorns) at its own share.
+      let mainLine = prongSpec.kind === 'fork' ? lines[0] : lines.find(l=> l.off === 0);
+      if(!liveAt(mainLine.col) && prongSpec.kind !== 'fork'){ const alt = eng38Best(lines.filter(l=> liveAt(l.col)), (x, y)=> Math.abs(x.off) - Math.abs(y.off)); if(alt) mainLine = alt; } // ENG38 (2026-11-09): of two side lines as near, one at random (was: the left one)
+      if(liveAt(mainLine.col)){ if(!(target.kind === 'card' && target.col === mainLine.col)){ const en = liveEnemyCols[mainLine.col]; en.col = mainLine.col; target = en; } }
+      else target = {kind:'hq'};
+      prongCols = lines.filter(l=> l !== mainLine && liveAt(l.col));
+      forkPlan = {kind:prongSpec.kind, aim, lines, main:mainLine, id: peek ? 0 : ++forkSwingSeq}; why = prongSpec.kind;
+      if(recordEvents && events) events.push({type:'forkSwing', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, kind:prongSpec.kind, swing:forkPlan.id, aim, prong:visProng,
+        lines: lines.map(l=> ({off:l.off, targetUid: liveAt(l.col) ? liveEnemyCols[l.col].card.uid : null, castle: l === mainLine && !liveAt(l.col), half:l.half, main: l === mainLine}))});
+    }
+    // Tipsy (2026-10-11, user: "Tipsy means attacks L, Centre or R, randomly"): the swing drifts one column left, stays,
+    // or drifts right at random. A drift onto an empty column misses (the castle is never hit by a stumble).
+    let tipsyMiss = false;
+    if(target && a.att.tipsy>0 && !prongSpec && !(attDef.effects && attDef.effects.stealth)){ // + a middle / back-row swing, drifting along its row (2026-10-19, RR) // Fork / Trident / Pitchfork prongs don't stumble (2026-10-12; all three 2026-10-15)
+      const d = [-1, 0, 1][Math.floor(rnd()*3)]; why = 'tipsy';
+      if(d){ const baseCol = (target.kind==='card' && target.col!=null) ? target.col : liveSelf.col, col = baseCol + d, e = liveEnemyCols[col];
+        if(e && e.kind==='card' && e.card.hp>0){ e.col = col; target = e; } else tipsyMiss = true;
+        if(recordEvents && events) events.push({type:'tipsySwing', side:sideOf(a.attId), attDefId:a.att.defId, attUid:a.att.uid, drift:d, miss:tipsyMiss}); }
+    }
+    // 2026-10-19 (package RX, owner 20:45: "the 3 rows all attack what they can of the opposing 3 rows, targeting the closest row
+    // first. Only if nothing, does it hit the opposing bramble."): in a raid (RESERVE_ACTS), a front-row swing with nothing to hit in
+    // the enemy's front row in its column goes on to the middle row's unit there, then the back row's (rowTargetAt), and reaches the
+    // bramble only when no row holds one. Stealth / Rainrunner (unblockable) and Crab claws (never straight ahead) keep their castle.
+    // (A Sweep's side hits go along the struck unit's row (sweepCols); a Wave pushes it along that row (washPush, 2026-10-19 RR).)
+    let resTarget = !!(target && target.reserveRow); // a row swing's target in the middle / back row (2026-10-19, TS)
+    if(RESERVE_ACTS && target && target.kind === 'hq' && !tipsyMiss && !(attDef.effects && (attDef.effects.stealth || attDef.effects.crabClaws || (attDef.effects.rainrunner && field && field.id === 'rain')))){
+      const rt = rowTargetAt(players[a.enemyId], liveSelf.col, a.att);
+      if(rt && rt.row > 0){ target = {kind:'card', card:rt.card, col:liveSelf.col, reserveRow:rt.row}; resTarget = true; why = 'row';
+        // 2026-10-19 (package RR): "Taunt: units in any row with Taunt draw attacks aimed at their row": the swing now goes at that row,
+        // so a Taunt unit there, within a column of it, draws it (as a front-row Taunt unit draws a swing at the front row).
+        if(!octoAtk && !tauntDrew){ const tc = ritualOut(rowColsOf(players[a.enemyId], rt.row)) /* ENG-RC1 */, tt = tauntTargetOf(liveOwnCols, tc, liveSelf.col);
+          if(tt && tt.card.uid !== rt.card.uid){ target = {kind:'card', card:tt.card, col:tt.col, reserveRow:rt.row}; tauntDrew = tt; why = 'taunt';
+            if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); } } }
+    }
+    if(!why) why = !target ? 'none' : target.kind === 'hq' ? 'castle' : 'across';
+    return {target, why, liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget};
+  }
+  // ENGPREV1 (2026-12-07, UXF: the landing preview named the unit across, wrong for Taunt, Backstab, Stealth, Trident, Reach ...): who the
+  // unit in a slot, or a defId card about to land in that empty slot, would swing at, read-only (open / slot boards). It runs swingAim, the
+  // loop's own aim, with the fight's rnd swapped for a replay over AIM_GRID, so every roll's outcomes are tried and none is drawn from the
+  // fight; a landing card stands in a copy of the row. {reason, random, targets, options}: reason is swingAim's (across, castle, stealth,
+  // backstab, claws, reach, warned, taunt, dive, fork, trident, pitchfork, tipsy, row, none; 'random' when the options differ in it); targets
+  // is every option's targets: {kind:'card', uid, defId, slot, row, half, dodge} | {kind:'hq'} | {kind:'miss'}; dodge 'flying' / 'mach' when
+  // that unit's flying dodge may roll on the hit (combatHitLands' flying meter: a roll on the hit, not an aim). null: no unit / a taken slot.
+  const AIM_GRID = [0.125, 0.375, 0.625, 0.875]; // one try per quarter: every pick among up to 4 comes up
+  function swingTargets(players, pid, slot, defId){
+    const pl = players && players[pid], foe = players && players[otherId(pid)]; if(!slotMode || !pl || !foe) return null;
+    const d = defId ? CARD_DEFS[defId] : null; if(defId && (!d || !Number.isInteger(slot) || allBoardCards(pl).some(c=> unitSlots(c).includes(slot)))) return null;
+    const att = d ? {uid:'swingTargets', defId, slot, hp:d.health, maxHp:d.health, atk:d.attack, baseAtk:d.attack, wait:0} : allBoardCards(pl).find(c=> c.slot === slot && c.hp > 0 && !c.gap);
+    if(!att) return null;
+    const row0 = pl.row, rnd0 = rnd, cur0 = curPlayers, outs = new Map(), ad = effectsOf(att);
+    const dodgeOf = c=>{ const dd = effectsOf(c); if(!(dd.flying || dd.mach) || c.webbed > 0 || heldFast(c) || c.bound > 0 || c.diveExposed === combatNo || canopyMode() === 'canopy' || ashyNow()) return undefined;
+      return dd.mach ? (ad.antiAirOnly ? undefined : 'mach') : (!attFlyLevelOf(ad) && !rangedSwingOf(ad) && !ad.trueStrike) ? 'flying' : undefined; };
+    const cardT = (c, half)=> ({kind:'card', uid:c.uid, defId:c.defId, slot:c.slot, row:reserveRowOf(foe, c), half: half || undefined, dodge: dodgeOf(c)});
+    if(d){ pl.row = Object.assign({}, row0, {left: row0.left.slice(), center: row0.center.slice(), right: row0.right.slice()}); pl.row[slot < 0 ? 'left' : slot > 0 ? 'right' : 'center'].push(att); }
+    try{ curPlayers = players;
+      const self = liveColOf(pl, att.uid), a = {att, attId:pid, enemyId:otherId(pid)}, attDef = sk1Unhide(att, CARD_DEFS[att.defId]), sideOf = p=> p === 1 ? 'A' : 'B', stack = [[]];
+      for(let runs = 0; self && stack.length && runs < 256; runs++){ const pre = stack.pop(); let i = 0;
+        rnd = ()=>{ if(i >= pre.length){ for(let k = 1; k < AIM_GRID.length; k++) stack.push(pre.slice(0, i).concat(k)); pre.push(0); } return AIM_GRID[pre[i++]]; };
+        const m = swingAim(players, sideOf, a, attDef, self, combatColumnsOf(pl), null, true), t = m.target;
+        const ts = m.tipsyMiss ? [{kind:'miss'}] : !t ? [] : [t.kind === 'hq' ? {kind:'hq'} : cardT(t.card, m.forkPlan && m.forkPlan.main.half)].concat(m.prongCols.map(l=> cardT(m.liveEnemyCols[l.col].card, l.half)));
+        const key = m.why + ':' + ts.map(x=> x.uid != null ? x.uid : x.kind).join(',');
+        if(!outs.has(key)) outs.set(key, {reason:m.why, targets:ts}); }
+    } finally { rnd = rnd0; curPlayers = cur0; pl.row = row0; }
+    const options = [...outs.values()], seen = new Set(), targets = []; if(!options.length) return null;
+    options.forEach(o=> o.targets.forEach(x=>{ const k = x.uid != null ? x.uid : x.kind; if(!seen.has(k)){ seen.add(k); targets.push(x); } }));
+    return {reason: options.every(o=> o.reason === options[0].reason) ? options[0].reason : 'random', random: options.length > 1, targets, options};
+  }
   function resolveCombat(players, sideOf, stats, events, firstAttackerSide, pass){
     try{ syncPhaseStats(players, sideOf, events); }catch(e){}
     curPlayers = players;
@@ -11848,173 +12050,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // enemy front row: Fork / Trident / Pitchfork lines (its column ±1 / ±2 in that row), Crab claws (L / R in that row), Tipsy's
       // drift, Octolash's 8 nearest (in that row), Rook / Bishop lane bonuses, Taunt (a Taunt unit in that row, within a column, draws
       // it), Backstab (the nearest unit in that row; none there: the closest other row's nearest). (Was TS: all of these off.)
-      let rowAim = 0; if(rowSwing){ const rt0 = rowTargetAt(players[a.enemyId], a.slot, a.att); rowAim = rt0 ? rt0.row : 0; }
-      let liveEnemyCols = ritualOut(rowAim ? rowColsOf(players[a.enemyId], rowAim) : combatColumnsOf(players[a.enemyId])); // ENG-RC1 (2026-11-12): a unit in its Ritual is an empty slot to every swing shape
-      // Stealth: ignores normal targeting entirely and always hits the enemy HQ directly.
-      let target = (attDef.effects && (attDef.effects.stealth || (attDef.effects.rainrunner && field && field.id === 'rain'))) ? {kind:'hq'} : rowSwing ? rowSwingTarget(players[a.enemyId], a.slot, a.att) : resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col); // Rainrunner: unblockable in the rain (2026-10-12)
-      // Trident / Pitchfork / Octolash (2026-10-12, user: "Maybe Pitchfork is Trident + Pierce. Trident is Sweep ... When a unit
-      // with these skills attack Left or Right, but it's the castle - it should hit the castle instead ... Add a new skill
-      // Octolash - hit 8 nearest opposing units in front of this unit"). Trident strikes the unit in front and both columns
-      // beside it with its full Attack; an empty side column takes that prong to the castle. Pitchfork is a Trident whose
-      // prongs ignore Armour. Octolash lashes the 8 enemy units nearest it (front first), full Attack each, never the castle.
-      const octoAtk = !!(attDef.effects && attDef.effects.octolash && !attDef.effects.stealth); // + a middle / back-row swing, on its row (2026-10-19, RR)
-      // Backstab N (D21, 2026-10-10, user: "Backstab - when it hits an enemy not directly in front of it. It also always
-      // attacks the nearest enemy, never the castle."): picks the nearest living enemy unit (the one in front if there is
-      // one), never the castle (no enemy units: it holds its swing), and hits for N more when that unit isn't the one
-      // directly in front of it.
-      let backstabBonus = 0;
-      if(attDef.effects && Number(attDef.effects.backstab) > 0 && !attDef.effects.stealth){ // + a middle / back-row swing (2026-10-19, RR)
-        let near = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, liveEnemyCols, liveSelf.col);
-        // In a raid (RESERVE_ACTS) a row with no unit at all is passed over for the closest row that has one (2026-10-19, RR: "never
-        // the castle" held a raid Backstab's swing whenever the enemy front row was empty, whatever stood behind it).
-        if(!near && RESERVE_ACTS && slotMode) for(let r = 0; r <= RESERVE_ROWS && !near; r++){ if(r === rowAim) continue; const cols = ritualOut(rowColsOf(players[a.enemyId], r)) /* ENG-RC1 */;
-          const nr = nearestEnemyCard(players, a.attId, a.att, liveOwnCols, cols, liveSelf.col); if(nr){ near = nr; liveEnemyCols = cols; rowAim = r; } }
-        target = near ? near.entry : null;
-        // 2026-10-23 (package EN, owner D21: "if the enemy has a status that makes them less effective at combat or YOU have a skill that
-        // makes you MORE effective at combat (blind vs evade e.g.)"): the +N lands when the unit it strikes is worse at combat right now
-        // (backstabEdge), no longer for a unit off to the side. It still strikes the nearest enemy unit and never the bramble.
-        const bt = near && near.entry && near.entry.card; if(bt && backstabEdge(a.att, a.attId, bt, a.enemyId)) backstabBonus = Number(attDef.effects.backstab);
-      }
+      // ENGPREV1 (2026-12-07): the target choice is swingAim's (above resolveCombat), the one the landing preview reads (swingTargets)
+      const aim = swingAim(players, sideOf, a, attDef, liveSelf, liveOwnCols, events, false);
+      const target = aim.target, {liveEnemyCols, octoAtk, backstabBonus, diveBonus, prongSpec, prongCols, forkPlan, tipsyMiss, resTarget} = aim;
       // Tall Grass (2026-10-16, user: "Backstab and pounce does 2x damage"): a Backstab (a hit on a unit not directly in front) lands double.
       const tallGrassStab = !!(rules.tallGrass && backstabBonus > 0) && !quietOn(); // no ×2 under Quiet Contemplation (2026-10-19)
-      // Crab claws (2026-10-15 rework, user: "Crab claws can be, attack a random unit L or R. Very awkward for the crab, but very
-      // fitting."): each swing pinches one random enemy unit in the column to its left or right (a coin flip when both have one).
-      // Neither side has a unit: it attacks straight ahead as normal (the unit in front, or the castle). (Was: alternating
-      // left/right, and a wasted pinch with a unit in front.)
-      if(attDef.effects && attDef.effects.crabClaws && !attDef.effects.stealth && !(Number(attDef.effects.backstab) > 0)){ // + a middle / back-row swing, its row's L / R (2026-10-19, RR)
-        const lanesC = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
-        const has = col=>{ const en = col != null ? liveEnemyCols[col] : null; return !!(en && en.kind==='card' && en.card && en.card.hp > 0); };
-        // 2026-10-17 (user: "Crab claws effect is: normal attacks always attack L or R, 50%, random."): a coin flip picks the side; if that side
-        // has no unit the claws take the other side, and with no unit on either side, the castle (the same odds as before, said plainly).
-        const sides = ['left','right'].filter(sd=> has(lanesC[sd]));
-        const flip = sides.length ? (rnd() < 0.5 ? 'left' : 'right') : null;
-        const pick = flip ? (has(lanesC[flip]) ? flip : (flip === 'left' ? 'right' : 'left')) : null;
-        if(pick){ const col = lanesC[pick], en = liveEnemyCols[col]; en.col = col; target = en;
-          if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:pick, targetUid:en.card.uid}); }
-        // 2026-10-17 (user: "Claws 🦀. Can only attack Left and Right. If both, hit randomly"): it never attacks straight ahead. With no
-        // unit to either side, its claws reach past them into the castle (was: it attacked the unit in front as normal).
-        else { target = {kind:'hq'}; if(recordEvents && events) events.push({type:'crabClaw', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, dir:'castle'}); }
-      }
-      // Reach (ENG37, 2026-11-08, owner 09:27): with nothing opposite it, a front-row swing strikes an enemy unit in the lane beside its own
-      // (eng37ReachPick) instead of the bramble. Not for an unblockable swing (Stealth, Rainrunner in the rain), Crab claws, Backstab or
-      // Octolash (their own aim), nor a middle / back-row swing; in a raid a unit behind in its own column comes first (the raid's rule below).
-      if(target && target.kind === 'hq' && !rowSwing && !octoAtk && attDef.effects && attDef.effects.reach && !attDef.effects.stealth && !attDef.effects.crabClaws && !(Number(attDef.effects.backstab) > 0) && !(attDef.effects.rainrunner && field && field.id === 'rain')){
-        const behind = RESERVE_ACTS ? rowTargetAt(players[a.enemyId], liveSelf.col, a.att) : null;
-        const rp = (behind && behind.row > 0) ? null : eng37ReachPick(liveOwnCols, liveEnemyCols, liveSelf.col, a.att);
-        if(rp){ target = rp; if(recordEvents && events) events.push({type:'statusFx', kind:'reachAim', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid:rp.card.uid, targetDefId:rp.card.defId}); }
-      }
-      // Warning Colours (SKILLS3-B, 2026-11-27): a warned swing passes over a Warning Colours unit to an enemy unit one column beside, at random (Taunt still draws it)
-      if(target && target.kind === 'card' && !octoAtk && wcShy(a.att, target.card)){ const L = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
-        const alt = Object.keys(liveEnemyCols).map(Number).filter(c=>{ const en = liveEnemyCols[c]; return en && en.kind === 'card' && en.card && en.card.hp > 0 && en.card !== target.card && !wcShy(a.att, en.card) && !isInvisible(en.card) && L.dist(c) <= 1.5; });
-        if(alt.length){ const col = alt[Math.floor(rnd() * alt.length)], en = liveEnemyCols[col]; en.col = col; wcAvoidEv(events, sideOf, a.attId, a.att, target.card, en.card); target = en; } }
-      // Taunt (2026-10-16, user: "Add a sheep card (basic) - it has taunt."): an enemy Taunt unit facing it or one column beside it
-      // draws the swing, even one that was going to the castle. Stealth slips past it; Octolash lashes its usual 8.
-      let tauntDrew = null; // the Taunt unit that drew this swing (Fork keeps it among its lines, 2026-10-17)
-      if(target && !(attDef.effects && attDef.effects.stealth) && !octoAtk){ // + a middle / back-row swing: a Taunt unit in the row it aims at (2026-10-19, RR)
-        const tt = tauntTargetOf(liveOwnCols, liveEnemyCols, liveSelf.col);
-        if(tt && !(target.kind === 'card' && target.card && target.card.uid === tt.card.uid)){ target = tt; tauntDrew = tt;
-          if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); }
-      }
-      // Dive's strike (EN7, 2026-10-24; was EQ2's one-swing dive): the swing after it rose dives on the weakest enemy unit of the row it
-      // faces (eq2DivePick; past Taunt, a Guardian beside it can still step in) for Attack + N; it is Exposed for the rest of the round (no
-      // Flying dodge in combatHitLands, no Tide evade in tideEvades). See the EN7 block beside eq2DivePick.
-      let diveBonus = 0;
-      if(a.att.diveAloft != null && a.att.diveAloft < combatNo && !rowSwing){
-        const mode = a.att.diveMode || 'fly'; a.att.diveAloft = null; a.att.diveExposed = combatNo; diveBonus = eng32DiveBonus(a.att); // ENG32 (2026-11-07): plain Dive + 0, Dive N + N
-        // ENG32 (2026-11-07, owner 09:47 #11): it strikes the unit opposite it (its normal target, past Taunt), or the bramble when nothing is there (was: eq2DivePick, the weakest of its row)
-        const dv = (target && !octoAtk) ? resolveLiveTarget(liveOwnCols, liveEnemyCols, liveSelf.col) : null;
-        if(dv && dv.kind === 'card'){ target = dv; tauntDrew = null; } else if(target && !octoAtk){ target = {kind:'hq'}; tauntDrew = null; }
-        if(recordEvents && events) events.push({type:'dive', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, targetSide:sideOf(a.enemyId), targetUid: dv && dv.card ? dv.card.uid : null, targetDefId: dv && dv.card ? dv.card.defId : null, bonus:diveBonus, col: dv && dv.card ? dv.col : null, mode, strike:true, bramble: !(dv && dv.card) || undefined /* ENG32 */}); }
-      // Fork / Trident / Pitchfork (2026-10-15, user: "Decision, we can make the first 3 more similar - attack the nearest 2/3/4
-      // enemies within 1/1/2 range."): one rule for all three (PRONG_SPECS). It hits the N nearest enemy units no more than R
-      // columns away (measured from where it stands, as prongLanes does; ties at random), full Attack each. The first is its
-      // normal swing (the unit in front when there is one, with Evade, Guardian, Pierce and every on-hit effect); the rest are
-      // prongs (forkStrike: every on-hit effect, no Evade roll, never the castle), each rolling its own Blind/dark miss. With no
-      // enemy unit in range it just attacks straight ahead as normal (the castle when nothing is in front). (Was, for Fork:
-      // the two columns either side of the one in front, an empty side hitting the castle.)
-      // 2026-10-17 (user: "What I think of Fork, Trident and Pitchfork. It's too overpowered at the moment. Fork cannot hit C and L at the
-      // same time. It's either L/R or just C. ... Trident's L and R hits for 1/2 damage. Pitch fork's all 4 prongs hit for 1/2. Trident always
-      // aims forward. As Pitchfork is even, it either aims left or right. If left, it hits LL/L/C/R, L/C/R/RR otherwise. ... It's a single
-      // attack. 2, 3, or 4 attack lines."): one swing along 2 / 3 / 4 lines (C = the column straight ahead, L / R beside it, LL / RR two out):
-      //   Fork (2 prongs): L and R when both hold a unit; otherwise only C (one prong takes it: the spare prong goes into the empty side, a
-      //     coin flip when both sides are empty); otherwise the one side that holds a unit; otherwise the castle. Full damage on each line.
-      //     A Taunt unit that drew the swing is always one of its lines (alone, when the pattern above would have missed it).
-      //   Trident (3): always aims forward: C at full damage (the castle when C is empty), L and R at half.
-      //   Pitchfork (4): aims left or right at random each swing: LL / L / C / R or L / C / R / RR, every prong at half (C, or the castle).
-      // Half = half the swing's Attack, rounded down, at least 1. It is ONE attack: the onAttack triggers, Recoil, Inspiring and the like
-      // happen once; each line that strikes a unit rolls its own Blind / dark miss and dodge and carries the on-hit effects to that unit.
-      // The line through C (Fork: its first line) is the swing proper (Evade, Guardian, Puncture, Thorns, the castle); the other lines are
-      // prongs (forkStrike), never the castle. Interlocked ranks (Collapse mode): Fork's L / R are the two enemies it stands between;
-      // Trident / Pitchfork count their lines from the unit its swing picks. (Was 2026-10-15: the 2 / 3 / 4 nearest units within 1 / 1 / 2
-      // columns, every one at full damage.) An empty line is a thrust at thin air. The forkSwing event lists every line for the picture.
-      const prongSpec = (target && !(attDef.effects && attDef.effects.crabClaws) && !(Number((attDef.effects||{}).backstab) > 0)) ? prongSpecOf(attDef) : null;
-      let prongCols = [], forkPlan = null;
       const halfAtk = n=> n > 0 ? n / 2 : 0; // exact (2026-10-22, package FX2; was half rounded down, at least 1: a rounding patch, since a 1's half, 0.5, now lands as 1)
-      if(prongSpec){
-        const lanesP = prongLanes(liveOwnCols, liveEnemyCols, liveSelf.col);
-        const liveAt = c=>{ const en = c != null ? liveEnemyCols[c] : null; return !!(en && en.kind === 'card' && en.card && en.card.hp > 0); };
-        const anchor = (!lanesP.integer && target.kind === 'card' && target.col != null) ? target.col : null;
-        const lineCol = o=> lanesP.integer ? lanesP.at(o) : (anchor == null ? null : lanesP.shift(anchor, o));
-        const lines = []; let aim = null, visProng = null;
-        if(prongSpec.kind === 'fork'){
-          const Lc = lanesP.integer ? lineCol(-1) : lanesP.left, Rc = lanesP.integer ? lineCol(1) : lanesP.right, Cc = lanesP.integer ? lineCol(0) : null;
-          // ENG9 (2026-10-26, owner G2: "Attacks 2 adjacent enemies at once. Only if there is no enemy in front (L/C/R) does it hit the castle
-          // ... It cannot attack L/-/R."): two ADJACENT lines among L / C / R: L + C or C + R, never L + R. C holds a unit: C and the side that
-          // holds one (a coin flip when both do; C alone when neither). C empty: the one side that holds a unit (a coin flip when both do).
-          // None of the three: the castle (C). A Taunt unit that drew the swing is always one of its lines. (Was 2026-10-17: L + R when both,
-          // else C, else a side, else the castle.) Text: "Strikes up to 2 adjacent enemies in front of this unit".
-          const lL = liveAt(Lc), lC = liveAt(Cc), lR = liveAt(Rc), coin = ()=> rnd() < 0.5;
-          const tc = tauntDrew ? tauntDrew.col : null;
-          let pick;
-          if(tc != null && tc === Lc) pick = lC ? [[0, Cc], [-1, Lc]] : [[-1, Lc]];
-          else if(tc != null && tc === Rc) pick = lC ? [[0, Cc], [1, Rc]] : [[1, Rc]];
-          else if(lC) pick = (lL && lR) ? (coin() ? [[0, Cc], [-1, Lc]] : [[0, Cc], [1, Rc]]) : lL ? [[0, Cc], [-1, Lc]] : lR ? [[0, Cc], [1, Rc]] : [[0, Cc]];
-          else if(lL || lR) pick = (lL && lR) ? (!lanesP.integer ? [[-1, Lc], [1, Rc]] /* interlocked: the two it stands between are adjacent */ : coin() ? [[-1, Lc]] : [[1, Rc]]) : lL ? [[-1, Lc]] : [[1, Rc]];
-          else pick = [[0, Cc]];
-          pick.forEach(([o, c])=> lines.push({off:o, col:c, half:false}));
-          if(pick.length === 1 && pick[0][0] === 0){ const lE = !lL, rE = !lR; visProng = (lE && !rE) ? 'right' : (rE && !lE) ? 'left' : (rnd() < 0.5 ? 'left' : 'right'); }
-        } else {
-          const offs = prongSpec.kind === 'trident' ? [-1, 0, 1] : ((aim = rnd() < 0.5 ? 'left' : 'right') === 'left' ? [-2, -1, 0, 1] : [-1, 0, 1, 2]);
-          offs.forEach(o=> lines.push({off:o, col:lineCol(o), half: prongSpec.kind === 'pitchfork' || o !== 0}));
-        }
-        // ENG9 (2026-10-26, G2 "check Pitchfork and Trident the same way"): the castle only when none of its lines holds a unit. With the
-        // middle line empty and a side line holding one, that side line is the swing proper (Evade, Guardian, Thorns) at its own share.
-        let mainLine = prongSpec.kind === 'fork' ? lines[0] : lines.find(l=> l.off === 0);
-        if(!liveAt(mainLine.col) && prongSpec.kind !== 'fork'){ const alt = eng38Best(lines.filter(l=> liveAt(l.col)), (x, y)=> Math.abs(x.off) - Math.abs(y.off)); if(alt) mainLine = alt; } // ENG38 (2026-11-09): of two side lines as near, one at random (was: the left one)
-        if(liveAt(mainLine.col)){ if(!(target.kind === 'card' && target.col === mainLine.col)){ const en = liveEnemyCols[mainLine.col]; en.col = mainLine.col; target = en; } }
-        else target = {kind:'hq'};
-        prongCols = lines.filter(l=> l !== mainLine && liveAt(l.col));
-        forkPlan = {kind:prongSpec.kind, aim, lines, main:mainLine, id: ++forkSwingSeq};
-        if(recordEvents && events) events.push({type:'forkSwing', side:sideOf(a.attId), attUid:a.att.uid, attDefId:a.att.defId, kind:prongSpec.kind, swing:forkPlan.id, aim, prong:visProng,
-          lines: lines.map(l=> ({off:l.off, targetUid: liveAt(l.col) ? liveEnemyCols[l.col].card.uid : null, castle: l === mainLine && !liveAt(l.col), half:l.half, main: l === mainLine}))});
-      }
       // The swing proper's share (2026-10-17): half on a Trident's side line or any Pitchfork line; the tags its events carry.
       const mainHalf = !!(forkPlan && forkPlan.main.half);
       const fkTag = o=> forkPlan ? Object.assign(o, {fork:true, prong:forkPlan.kind, forkSwing:forkPlan.id, forkLine:forkPlan.main.off, half: mainHalf || undefined}) : o;
-      // Tipsy (2026-10-11, user: "Tipsy means attacks L, Centre or R, randomly"): the swing drifts one column left, stays,
-      // or drifts right at random. A drift onto an empty column misses (the castle is never hit by a stumble).
-      let tipsyMiss = false;
-      if(target && a.att.tipsy>0 && !prongSpec && !(attDef.effects && attDef.effects.stealth)){ // + a middle / back-row swing, drifting along its row (2026-10-19, RR) // Fork / Trident / Pitchfork prongs don't stumble (2026-10-12; all three 2026-10-15)
-        const d = [-1, 0, 1][Math.floor(rnd()*3)];
-        if(d){ const baseCol = (target.kind==='card' && target.col!=null) ? target.col : liveSelf.col, col = baseCol + d, e = liveEnemyCols[col];
-          if(e && e.kind==='card' && e.card.hp>0){ e.col = col; target = e; } else tipsyMiss = true;
-          if(recordEvents && events) events.push({type:'tipsySwing', side:sideOf(a.attId), attDefId:a.att.defId, attUid:a.att.uid, drift:d, miss:tipsyMiss}); }
-      }
-      // 2026-10-19 (package RX, owner 20:45: "the 3 rows all attack what they can of the opposing 3 rows, targeting the closest row
-      // first. Only if nothing, does it hit the opposing bramble."): in a raid (RESERVE_ACTS), a front-row swing with nothing to hit in
-      // the enemy's front row in its column goes on to the middle row's unit there, then the back row's (rowTargetAt), and reaches the
-      // bramble only when no row holds one. Stealth / Rainrunner (unblockable) and Crab claws (never straight ahead) keep their castle.
-      // (A Sweep's side hits go along the struck unit's row (sweepCols); a Wave pushes it along that row (washPush, 2026-10-19 RR).)
-      let resTarget = !!(target && target.reserveRow); // a row swing's target in the middle / back row (2026-10-19, TS)
-      if(RESERVE_ACTS && target && target.kind === 'hq' && !tipsyMiss && !(attDef.effects && (attDef.effects.stealth || attDef.effects.crabClaws || (attDef.effects.rainrunner && field && field.id === 'rain')))){
-        const rt = rowTargetAt(players[a.enemyId], liveSelf.col, a.att);
-        if(rt && rt.row > 0){ target = {kind:'card', card:rt.card, col:liveSelf.col, reserveRow:rt.row}; resTarget = true;
-          // 2026-10-19 (package RR): "Taunt: units in any row with Taunt draw attacks aimed at their row": the swing now goes at that row,
-          // so a Taunt unit there, within a column of it, draws it (as a front-row Taunt unit draws a swing at the front row).
-          if(!octoAtk && !tauntDrew){ const tc = ritualOut(rowColsOf(players[a.enemyId], rt.row)) /* ENG-RC1 */, tt = tauntTargetOf(liveOwnCols, tc, liveSelf.col);
-            if(tt && tt.card.uid !== rt.card.uid){ target = {kind:'card', card:tt.card, col:tt.col, reserveRow:rt.row}; tauntDrew = tt;
-              if(recordEvents && events) events.push({type:'statusFx', kind:'taunted', side:sideOf(a.enemyId), attDefId:tt.card.defId, attUid:tt.card.uid, targetSide:sideOf(a.attId), targetDefId:a.att.defId, targetUid:a.att.uid}); } } }
-      }
       if(!target || tipsyMiss){ runOnAttackPost(players, sideOf, a, attDef, stats, events); /* ENG19 (#12): its swing found nothing or went wide: On Attack still goes off, as before */ pending = pickNextAttacker(); continue; }
       if(a.att.invisible > 0){ a.att.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(a.attId), uid:a.att.uid, defId:a.att.defId, attacked:true}); } // Invisible (2026-10-16): attacking gives it away
       const dmgType = (a.att.chilli > 0 && attackDmgType(attDef) !== 'magic') ? 'heat' : attackDmgType(attDef); // Magic (2026-10-14): effects.magic swings magic damage; Chilli (2026-10-15): fire
@@ -12629,7 +12673,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // For the app's live attack display: finds the board instance by uid (the app often renders copies of cards).
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
-  return { ...EQ_API /* 2026-10-19 (package EQ) */, c18HabitatBonus /* CONTENT18 (2026-11-08): the app's wave summons and its test */, endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ /* 2026-11-06 (package ENG27): for its test */, isMagicDmg, blockerReady, reviveFromGrave, spendOnReady /* 2026-10-26 (package ENG9): for its test */, fortifyParts, buildSizeOf, deliveryResOf, shotRedirect /* 2026-11-03 (package ENG22): for the app and its test */, boonState: players=> boonStateOf(players && players[boonPid()]) /* 2026-10-24 (package DF3): the selfish boon's count */, redirectToGuardian /* 2026-10-22 (package GD): for its test */, adjacentOf, spellwardFor /* 2026-10-22 (package GD2): for its test; Spellward since 2026-10-23 (EN) */, aiFogFor /* 2026-10-23 (package EN, FOG1): for its test */, hitModsFor: dnModsFor /* 2026-10-22 (package DN2): the last damage marks on a unit, display only (the raid smacks) */, tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES /* 2026-10-18 (owner 23:05): the Legendary dodge hook */,
+  return { ...EQ_API /* 2026-10-19 (package EQ) */, swingTargets /* ENGPREV1 (2026-12-07): the landing preview */, c18HabitatBonus /* CONTENT18 (2026-11-08): the app's wave summons and its test */, endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ /* 2026-11-06 (package ENG27): for its test */, isMagicDmg, blockerReady, reviveFromGrave, spendOnReady /* 2026-10-26 (package ENG9): for its test */, fortifyParts, buildSizeOf, deliveryResOf, shotRedirect /* 2026-11-03 (package ENG22): for the app and its test */, boonState: players=> boonStateOf(players && players[boonPid()]) /* 2026-10-24 (package DF3): the selfish boon's count */, redirectToGuardian /* 2026-10-22 (package GD): for its test */, adjacentOf, spellwardFor /* 2026-10-22 (package GD2): for its test; Spellward since 2026-10-23 (EN) */, aiFogFor /* 2026-10-23 (package EN, FOG1): for its test */, hitModsFor: dnModsFor /* 2026-10-22 (package DN2): the last damage marks on a unit, display only (the raid smacks) */, tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES /* 2026-10-18 (owner 23:05): the Legendary dodge hook */,
     darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */ };
 }
 
