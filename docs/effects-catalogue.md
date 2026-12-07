@@ -2450,3 +2450,16 @@ Owner 08:26 ("beefup the sfx"). Audit `docs/design/sfx3-2026-12-07.md`. Sound on
 | `deny` (changed) | every refusal (about 20 calls: a deck not ready, no keys, not enough gold ...) | a soft low "nope": two muffled low triangle notes (was two square-wave buzzes) |
 Entering a sub-map plays `mapUnroll` (it called `play('whoosh')`, the card-slap cue). The progress chimes (`packReveal`, `newCard`, `achievement`,
 `mapOpen`, `forgeUpgrade`, `nodeUnlock`) send a little to the bus reverb (none at Reduced sound). All are under a light hit's peak and RMS.
+
+## 2026-12-07 additions (package VFXE): the card close-up's holographic foil shader
+Owner 14:13 ("one additional vfx/card vfx/shader"). A real WebGL layer, the third kind in `bramblewood-shaders.js` (`foil`, beside `scene` and `map`), on the art box (`.ico`) of the card close-up (`openCardDetail`: the Codex and the deck editor). Lab `fun-vfxe-foil`.
+| Part | What shows |
+|---|---|
+| Band | a diagonal rainbow stripe that slides and turns with the mouse or the finger (`fingerClient`: never the tilt sensor, so no permission prompt); it drifts slowly by itself when nothing moves; four brightness steps, six hue steps, brighter over light art |
+| Sparkles | about 2% of the art's bright cells (luma over 0.55) blink as one-cell plus shapes |
+| Pixel steps | everything is worked out per art cell: the picture's own pixels, in whole multiples so a big picture steps in chunks of about 96 across; the canvas is drawn `image-rendering: pixelated` |
+| Tilt | the close-up's own hover tilt (CS-C, `mountDetailCard`); no second tilt is stacked on it |
+
+**Strength** (`foilStrength(tier, shiny)`): Common, Uncommon, Starter and Quest none; Rare, Very Rare and Super Rare light (half: a fainter band, fewer sparkles); Epic and up full; a foil or Shiny copy (the Wardrobe finish, an owned foil, an owned Shiny copy) always full.
+**When**: Effects Medium or High with shaders on (`shadersEnabled()`, which is off under reduced motion and at a picked Low / None). Effects Low: the CSS foil only; None or reduced motion: nothing moves; no WebGL or a picture it cannot read: the CSS foil.
+**Cost**: one layer (one GL context) for the page: a reopen moves it onto the new card and swaps the texture, the close frees the context (`foilOff`), and a host that leaves the page frees it too (the shared loop). About 15 fps, half resolution, paused off screen and in a hidden tab. Changing the finish or skin in the close-up redraws the card face and ends the foil until the next open.
