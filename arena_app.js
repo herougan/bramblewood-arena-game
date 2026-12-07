@@ -6053,7 +6053,7 @@ const SoundKit = (()=>{
     dest(group, c){ if(c && c !== ctx) return null; c = c || acRaw(); if(!c) return null; const b = busOf(c); return b[group] || b.fx; }, // another context (an offline render) plays direct
     duck: duckBus,
     // 2026-12-07 (package SFX2): a trigger's own cue (FX.V: On Emerge / Perish / Strike / Struck); the generic chime the game plays right after it stands aside
-    hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; hookAt = perfNow(); f(); return true; },
+    hookCue(name){ const f = K[name]; if(typeof f !== 'function') return false; f(); hookAt = perfNow(); return true; }, // stamped after its first-play bake
     stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
@@ -6151,7 +6151,7 @@ const SoundKit = (()=>{
     unlockChime(){ [659, 880, 1319].forEach((f, i)=> tone(f, 0.22, 'triangle', 0.05, i*0.07)); tone(1760, 0.4, 'sine', 0.03, 0.22); },
     lockBreak(){ tone(320, 0.06, 'square', 0.05); tone(1900, 0.08, 'triangle', 0.04, 0.02); tone(2600, 0.12, 'sine', 0.03, 0.05); },
     // Trigger chime (2026-10-08): soft and neutral, under every triggered ability.
-    trigger(){ if(perfNow() - hookAt < 80) return; /* 2026-12-07 (package SFX2): a trigger that just played its own cue (hookCue) */ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
+    trigger(){ if(perfNow() - hookAt < 250){ hookAt = -1e9; return; } /* 2026-12-07 (package SFX2): the trigger just played its own cue (hookCue); once */ tone(784, 0.14, 'sine', 0.035); tone(1175, 0.2, 'sine', 0.025, 0.06); tone(1568, 0.16, 'triangle', 0.01, 0.1); },
     // Knocked out (2026-10-06): a soft thump as the card falls back, then a dry rustle of leaves.
     // Pixel shatter (2026-10-06): a token breaks into bits — a glassy, chiptune cascade of tiny blips.
     pixelShatter(){

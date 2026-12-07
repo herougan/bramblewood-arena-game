@@ -1771,11 +1771,12 @@ function swarmSync(root, env){ const m = env.match; if(!m || !root || !root.quer
     const uid = card.getAttribute('data-uid'), v = swarmOf(Number(uid), id), was = seen.get(uid); seen.set(uid, v); if(was != null && v > was && !up) up = card; });
   if(up) sndAt(up, 'swarmBuzz'); }
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ fx1205Event(ev, env, {level:'low'}, true); sfx2Event(ev, env, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ try{ sfx2Event(ev, env, true); }catch(e){} fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
-  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false); sfx2Event(ev, env, false);
+  try{ sfx2Event(ev, env, false); }catch(e){} // 2026-12-07 (package SFX2): sound first, so a look that throws never silences it
+  vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }

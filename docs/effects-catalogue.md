@@ -2361,3 +2361,20 @@ Proposals `docs/design/vfx-proposals-2026-12-06.json` (prop-01 to prop-14 are no
 | `lose` | Defeat: drifting ash | ash falls over the board |
 | `castleDust` | Castle destroyed: rubble dust | dust and rubble at the fallen castle |
 **Core loop (Medium and High).** Hits: 4-7 damage one ring on the target, 8+ (or any castle blow) a bigger ring and, at High, one ray burst, a crit a gold double ring and two ray bursts; light hits unchanged; at most six hit looks in 400 ms. Card landing: a flat dust ring (bigger for a card over 15 Health), two chips at High. Death: a ground ring and rising motes (three at High) beside the death look. Feeble (prop-19): the attacker's tile sags (its own `translate` / `scale`) and a feather drifts down, at Low too. End beat: gold glints on a win, ash on a defeat, rubble dust at a fallen castle. Timing: drawn from the same event the number uses (`flashDmg`, the hitHQ number, `playLandingImpact`, `deathVfx`, `showEndSign`), so it lands with the sound cues.
+
+## 2026-12-07 (package SFX2): the sound gaps after SFX1207
+Owner 08:26 ("beefup the sfx"). Audit: `docs/design/sfx2-2026-12-07.md`. Cues are synthesized from SoundKit's primitives (FX.V cue table, `bramblewood-fx-v.js` section 14, sound only; the field one-shots in SoundKit), go through the cue gate (cap, 45 ms / 300 ms repeats, Master 0, Effects 0) and play from Effects Low up and under reduced motion. Sampler: `docs/audio/sfx2-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx2`).
+
+| Event | Cue | Sound |
+|---|---|---|
+| ⬆️ On Emerge / 💀 On Perish / ⚔️ On Strike (`triggerFired` onSpawn / onDeath / onAttack) | `trigRise` / `trigWisp` / `trigClash` (VFX2's, On Perish now 200 ms) | a rising triangle; a falling sigh; a bright clash. Under reduced motion through `SoundKit.hookCue` (was the generic chime) |
+| 🛡️ On Struck (`triggerFired` onAttacked) | `trigStruck` | a padded knock, then two answering notes (was the generic chime); the badge glow stays |
+| Wither lands / ticks (`statusFx wither`, `witherTick` once a round) | `witherTone` / `witherTickTone` | a dry falling sigh with dead-leaf crackle |
+| Frightened, Choking (Sulphur Fumes) | `frightTone`, `chokeTone` | a shiver of three falling notes; a muffled cough |
+| Wakeful shakes off Sleep, Burn doused / rolled off (`en20Douse`, `en20Roll`), a status Resisted (`eng36Resist`, not Immunity's shimmer) | `wakeTone`, `douseTone`, `rollTone`, `resistTone` | a bright blink up; a water fizz and a drop; two tumbles and a tick; a glassy deflect |
+| Swarm attacks with its bonus up / its bonus rises (board hooks) | `swarmBuzz` | band-passed wing grains over a faint hum; at most once in 260 ms (cue gate `GAP`) |
+| A Flyer's melee swing (once a round a unit) | `flySwoop` | a falling wing whoosh and a beat |
+| The wind starts or turns (`wind`) | `windGust` ('tail' / 'head' / 'cross') | rising at your back, falling at you, two puffs across |
+| Bulldoze ploughs to the centre (`hit` prong bulldoze, once a swing) | `bulldozeRumble` | a rolling low rumble with grit, ending in a thud |
+| Barrage (`statusFx barrage`) | `volley` | four quick bowstrings |
+| A fight's field, on its first round (at most two families, the map's first) | `fieldWind` / `fieldWater` / `fieldHeat` / `fieldCold` / `fieldSpores` / `fieldStone` | soft one-shots under 1.1 s on the ambience group (ducked by big hits; dropped at Reduced sound). Families: FX.V `SFX2_FIELD` over all 45 VFX1207 looks |

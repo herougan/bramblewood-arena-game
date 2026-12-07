@@ -2,6 +2,12 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package SFX2 - sound for the battle moments that had none
+- Owner 08:26 ("beefup the sfx"), after SFX1207. Audit of every engine event and status (`docs/design/sfx2-2026-12-07.md`): 182 event types, 145 status kinds. **On Struck** has its own cue (was the generic chime); under reduced motion On Emerge / Perish / Strike / Struck play their own cues too (`SoundKit.hookCue`); On Perish's is 200 ms.
+- New cues (soft, under 400 ms, no louder than a light hit): Wither lands / ticks, Frightened, Choking (darker); Wakeful, Burn doused / rolled off, a status Resisted (brighter); **Swarm** buzzes when it attacks with its bonus or the bonus rises (once in 260 ms at most); a Flyer's swing **swoops**; the **wind** gusts as it starts or turns; **Bulldoze** rumbles once a swing; **Barrage** volleys.
+- **Field one-shots**: a fight's field (all 45 VFX1207 field and map looks, six families: wind, water, heat, cold, spores, stone) plays one soft one-shot on its first round, on the ambience group (ducked by big hits, dropped at Reduced sound).
+- FX.V section 14 (sound only) and SoundKit; Effects None keeps the game's own calls. Sampler `docs/audio/sfx2-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx2`). Test `tests/sfx2-2026-12-07.js`.
+
 ## 2026-12-07 TESTFIX34 - two unused texts out
 - `ui.eng35-one-value` / `ui.eng35-none` left the text table (MAPSKILL removed their last uses; game-texts flagged them). `tests/eng35-2026-11-07.js` re-pointed: 12 keys, and it reads the hashed `assets/js` scripts for the params helper (the asset split had made that check fail).
 
