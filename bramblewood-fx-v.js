@@ -1732,6 +1732,12 @@ Object.assign(CUES, {
 M.CUES = Object.keys(CUES);
 // a cue one tick later (as snd), panned to where it happens when that element is on the board
 const sndAt = (where, name, ...a)=> later(()=>{ const S = soundKit(); if(!S || typeof S[name] !== 'function') return; if(where && where.isConnected && S.at) S.at(where, ()=> S[name](...a)); else S[name](...a); }, 0);
+// VFX1207's field looks (arena_app.js VFX7_LOOKS: BIOME3's fields, Tunnel Wind, the map atmospheres) by family; SoundKit's field<Family> one-shot plays once a fight
+const SFX2_FIELD = {Wind:['tunnelWind', 'prairieGrass', 'lianas', 'stranglerFig', 'fernThicket', 'owlCalls', 'map2', 'map11', 'map17', 'map26', 'map35'],
+  Water:['stillWater', 'seaSurge', 'cypressKnees', 'mangroveRoots', 'eyesInWater', 'frogChorus', 'oceanSwell', 'waterfallSpray', 'floodedForest', 'monsoon', 'coveTide', 'risingWater', 'reflections', 'blackWater', 'map5', 'map34'],
+  Heat:['geyser', 'jungleDusk', 'map20', 'map28', 'map30'], Cold:['driftingFloes', 'thinIce', 'wolfHowl', 'map21', 'map23', 'map24'], Spores:['glowingFungi', 'puffballs', 'map36'], Stone:['tremors', 'echoes', 'caveIn', 'burrowDust']};
+const SFX2_FAM = {}; Object.keys(SFX2_FIELD).forEach(f=> SFX2_FIELD[f].forEach(id=> SFX2_FAM[id] = f));
+M.SFX2_FAM = SFX2_FAM;
 const SFX2_STATUS = {wither:'witherTone', frightened:'frightTone', choking:'chokeTone', wakeful:'wakeTone', en20Douse:'douseTone', en20Roll:'rollTone'};
 function sfx2Event(ev, env, rm){
   const T = ev.type, K = ev.kind, el = env.el, fx = env.fxOf;
@@ -1740,6 +1746,10 @@ function sfx2Event(ev, env, rm){
     if(K === 'barrage'){ if(env.once('sfx2-volley' + ev.attUid)) sndAt(el(ev.attUid), 'volley'); return; }
     if(c && env.once('sfx2-' + K + ':' + u)) sndAt(el(u), c);
     return; }
+  // the fight's first round: its field families (the map's atmosphere first), one soft one-shot each, at most two
+  if(T === 'roundStart'){ const m = env.match, s = memo(m); if(!m || m.over || s.sfx2Field) return; s.sfx2Field = true; let ids = [];
+    try{ ids = typeof vfx7LooksFor === 'function' ? vfx7LooksFor(m) : []; }catch(e){}
+    [...new Set(ids.map(i=> SFX2_FAM[i]).filter(Boolean))].slice(0, 2).forEach((f, i)=> env.at(300 + i*700, ()=> sndAt(null, 'field' + f))); return; }
   if(T === 'witherTick'){ if(env.once('sfx2-wither')) sndAt(el(ev.uid), 'witherTickTone'); return; } // one a round, however many units wither
   // the wind starts or turns (the game draws its layer and pill, silent): one gust, which way it blows for you
   if(T === 'wind'){ const s = memo(env.match), k = !ev.windy ? null : (ev.kind === 'cross' || ev.kind === 'heavyCross') ? 'cross' : isMine(ev.from) ? 'tail' : 'head', was = s.sfx2Wind;

@@ -5754,7 +5754,7 @@ const SoundKit = (()=>{
   // action is on screen (−1 left … +1 right), so a hit on the far column sounds over there.
   let curPan = 0, curHQ = false;
   function outNode(c){
-    const d = busOf(c).fx;
+    const d = cue && cue.amb ? busOf(c).amb : busOf(c).fx; // 2026-12-07 (package SFX2): a field one-shot (AMB) rides the ambience group
     if(!curPan || !c.createStereoPanner) return d;
     const p = c.createStereoPanner(); p.pan.value = curPan; p.connect(d); return p;
   }
@@ -6725,6 +6725,13 @@ const SoundKit = (()=>{
       fnoise(0.32, 0.11, {type:'lowpass', freq:2400, freqEnd:500, q:0.8, attack:0.02}); // 2026-11-18 (FXAUD2): +4 dB
       sweep(180, 80, 0.16, 'sine', 0.06); // 2026-12-07 (SFX1207): the water's weight under the splash
       for(let i = 0; i < 4; i++) sweep(900 + Math.floor(Math.random()*4)*233, 1600 + Math.floor(Math.random()*4)*300, 0.05, 'sine', 0.04, 0.08 + i*0.05); },
+    // 2026-12-07 (package SFX2): a fight's field, once as it first shows, by family (FX.V picks the family from VFX1207's looks); soft, under 1.2 s, on the ambience group (AMB)
+    fieldWind(){ fnoise(1.0, 0.07, {type:'bandpass', freq:300, freqEnd:900, q:0.7, attack:0.45}); fnoise(0.8, 0.016, {type:'bandpass', freq:2200, freqEnd:1600, q:6, attack:0.4, delay:0.15}); },
+    fieldWater(){ fnoise(0.9, 0.05, {type:'lowpass', freq:1200, freqEnd:400, attack:0.3}); sweep(900, 1500, 0.06, 'sine', 0.02, 0.5); sweep(1100, 1800, 0.05, 'sine', 0.015, 0.75); },
+    fieldHeat(){ fnoise(1.0, 0.04, {type:'bandpass', freq:500, freqEnd:1400, q:0.8, attack:0.4}); fnoise(0.8, 0.012, {type:'highpass', freq:3000, crackle:0.06, attack:0.2, delay:0.2}); swell(110, 1.0, 'sine', 0.01, 0, 0.4); },
+    fieldCold(){ fnoise(1.0, 0.05, {type:'bandpass', freq:1800, freqEnd:3200, q:3, attack:0.4}); [0.35, 0.6, 0.85].forEach((d, i)=> tone([2637, 3136, 2794][i], 0.25, 'sine', 0.014, d)); },
+    fieldSpores(){ [0, 0.25, 0.5].forEach(d=> fnoise(0.18, 0.035, {type:'bandpass', freq:900, freqEnd:500, q:1.4, attack:0.05, delay:d})); swell(147, 1.0, 'triangle', 0.02, 0, 0.35); },
+    fieldStone(){ fnoise(0.9, 0.16, {type:'lowpass', freq:320, freqEnd:120, attack:0.3}); [0.4, 0.55, 0.72].forEach(d=> fnoise(0.04, 0.045, {type:'bandpass', freq:2000, q:2, crackle:0.05, delay:d})); },
   };
   // 2026-12-07 (package SFX1207): every cue goes through cueGate. A repeat of the same cue inside REPEAT_MS is dropped (at most REPEAT_MAX in
   // REPEAT_WIN); at most CUE_CAP cues ring at once (the oldest is cut for the newest); each cue gets one small pitch and timing offset (the
@@ -6738,12 +6745,14 @@ const SoundKit = (()=>{
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
   const DUCK = {castleCollapse:[0.35, 1100], bossSting:[0.35, 1200], earthquakeTone:[0.45, 700], overwhelmTone:[0.5, 500], boom:[0.55, 350], victory:[0.3, 2600],
     defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
-  const GAP = {swarmBuzz: 260}; // 2026-12-07 (package SFX2): Swarm's buzz plays at most once in GAP ms, however many units
+  // 2026-12-07 (package SFX2): the field one-shots ride the ambience group, so Reduced sound (no ambience) drops them; Swarm's buzz plays at most once in GAP ms
+  const AMB = new Set(['fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone']), GAP = {swarmBuzz: 260};
   const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0};
   const perfNow = ()=> typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
   function cueGate(name, fn){
     return function(...a){
       if(cue) return fn.apply(this, a); // a cue inside a cue is part of it
+      if(reducedSound && AMB.has(name)) return;
       const now = perfNow(), h = lastAt[name] || (lastAt[name] = []);
       while(h.length && now - h[0] > REPEAT_WIN) h.shift();
       if(h.length && (now - h[h.length - 1] < (GAP[name] || REPEAT_MS) || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
@@ -6751,7 +6760,7 @@ const SoundKit = (()=>{
       const c = ctx;
       if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
         while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
-      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, nodes: [], end: 0};
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, amb: AMB.has(name), nodes: [], end: 0};
       try{ return fn.apply(this, a); }
       finally{ cue = null;
         if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
