@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "寄生は届く範囲の敵ユニットにしか付けられない。",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "松脂を染み込ませた枝で、完全には消えない。持つ者は見え、そして見られる。",
  "A quest card: given by a quest, never in packs.": "クエストカード：クエストで手に入り、パックには入らない。",
- "A quiet tune in the rival's style that builds as the fight heats up.": "ライバルの雰囲気に合わせた静かな曲。戦いが白熱するほど盛り上がります。",
  "a raid": "レイド",
  "A Raid Ticket: one more Raid attempt.": "レイドチケット：レイドにもう1回挑戦できます。",
  "a random deck built from this map's card list.": "このマップのカードリストから組まれたランダムなデッキ。",
@@ -3777,7 +3776,6 @@
  "Show the map's story": "マップの物語を見る",
  "Hide the map's story": "マップの物語を隠す",
  "The sound of each place: birds, wind, water, drips.": "場所ごとの音：鳥、風、水、しずく。",
- "A slow, quiet piano on the map and in menus.": "マップとメニューで流れる、ゆっくり静かなピアノ。",
  "Still listed": "まだリストにある",
  "This cut is not in the game yet: the card is still on this list.": "このカットはまだゲームに入っていません：カードはまだこのリストにあります。",
  "Kept for its fight": "戦闘のために残す",
@@ -5333,5 +5331,7 @@
  "On Emerge": "登場時",
  "Master": "マスター",
  "Reduced sound": "サウンド軽減",
- "No ambience or echo, fewer sounds at once.": "環境音と残響なし、同時に鳴る音を減らします。"
+ "No ambience or echo, fewer sounds at once.": "環境音と残響なし、同時に鳴る音を減らします。",
+ "Mozart in fights; Grieg for bosses and close finishes.": "戦闘はモーツァルト、ボス戦と接戦はグリーグ。",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "メニューはグリーグ、マップはグリーンスリーブス、キャンプ場はサティ。"
 }

@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "Un Parassita si aggancia a un’unità nemica a tua portata.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "Un ramo intriso di pece che non si spegne mai del tutto. Chi lo regge vede, ed è visto.",
  "A quest card: given by a quest, never in packs.": "Una carta missione: data da una missione, mai nei pacchetti.",
- "A quiet tune in the rival's style that builds as the fight heats up.": "Un motivo leggero nello stile del rivale, che cresce quando lo scontro si scalda.",
  "a raid": "un raid",
  "A Raid Ticket: one more Raid attempt.": "Un biglietto raid: un tentativo di raid in più.",
  "a random deck built from this map's card list.": "un mazzo casuale costruito dalla lista di carte di questa mappa.",
@@ -3779,7 +3778,6 @@
  "Show the map's story": "Mostra la storia della mappa",
  "Hide the map's story": "Nascondi la storia della mappa",
  "The sound of each place: birds, wind, water, drips.": "Il suono di ogni luogo: uccelli, vento, acqua, gocce.",
- "A slow, quiet piano on the map and in menus.": "Un pianoforte lento e quieto sulla mappa e nei menu.",
  "Still listed": "Ancora in lista",
  "This cut is not in the game yet: the card is still on this list.": "Questo taglio non è ancora nel gioco: la carta è ancora in questa lista.",
  "Kept for its fight": "Tenuta per il suo scontro",
@@ -5334,5 +5332,7 @@
  "On Emerge": "All’emersione",
  "Master": "Generale",
  "Reduced sound": "Suono ridotto",
- "No ambience or echo, fewer sounds at once.": "Niente ambiente né eco, meno suoni insieme."
+ "No ambience or echo, fewer sounds at once.": "Niente ambiente né eco, meno suoni insieme.",
+ "Mozart in fights; Grieg for bosses and close finishes.": "Mozart in battaglia; Grieg per i boss e i finali tirati.",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "Grieg nei menu, Greensleeves sulla mappa, Satie all'Accampamento."
 }

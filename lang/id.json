@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "Parasit menempel pada unit musuh dalam jangkauanmu.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "Dahan yang direndam ter, yang tak pernah benar-benar padam. Siapa pun yang memegangnya melihat, dan terlihat.",
  "A quest card: given by a quest, never in packs.": "Kartu misi: diberikan oleh misi, tidak pernah ada di paket.",
- "A quiet tune in the rival's style that builds as the fight heats up.": "Lagu pelan bergaya lawan yang makin ramai saat pertarungan memanas.",
  "a raid": "sebuah raid",
  "A Raid Ticket: one more Raid attempt.": "Tiket Raid: satu kesempatan Raid lagi.",
  "a random deck built from this map's card list.": "dek acak yang dibuat dari daftar kartu peta ini.",
@@ -3779,7 +3778,6 @@
  "Show the map's story": "Tampilkan kisah peta",
  "Hide the map's story": "Sembunyikan kisah peta",
  "The sound of each place: birds, wind, water, drips.": "Suara setiap tempat: burung, angin, air, tetesan.",
- "A slow, quiet piano on the map and in menus.": "Piano pelan dan tenang di peta dan menu.",
  "Still listed": "Masih terdaftar",
  "This cut is not in the game yet: the card is still on this list.": "Potongan ini belum masuk ke permainan: kartunya masih ada di daftar ini.",
  "Kept for its fight": "Disimpan untuk pertarungannya",
@@ -5334,5 +5332,7 @@
  "On Emerge": "Saat Muncul",
  "Master": "Utama",
  "Reduced sound": "Suara dikurangi",
- "No ambience or echo, fewer sounds at once.": "Tanpa suasana atau gema, lebih sedikit suara sekaligus."
+ "No ambience or echo, fewer sounds at once.": "Tanpa suasana atau gema, lebih sedikit suara sekaligus.",
+ "Mozart in fights; Grieg for bosses and close finishes.": "Mozart saat bertarung; Grieg untuk bos dan akhir yang ketat.",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "Grieg di menu, Greensleeves di peta, Satie di Area Kemah."
 }

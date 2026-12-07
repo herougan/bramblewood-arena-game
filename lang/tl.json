@@ -101,7 +101,6 @@
  "A Parasite hooks onto an enemy unit in your reach.": "Kumakabit ang Parasito sa kalabang yunit na abot mo.",
  "A pitch-soaked branch that never quite goes out. Whoever holds it sees, and is seen.": "Isang sangang binabad sa alkitran na hindi kailanman tuluyang namamatay. Ang may hawak nito ay nakakakita, at nakikita.",
  "A quest card: given by a quest, never in packs.": "Kard ng quest: bigay ng isang quest, hindi kailanman nasa pack.",
- "A quiet tune in the rival's style that builds as the fight heats up.": "Isang mahinang himig sa istilo ng karibal na lumalakas habang umiinit ang laban.",
  "a raid": "isang raid",
  "A Raid Ticket: one more Raid attempt.": "Isang Raid Ticket: isa pang subok sa Raid.",
  "a random deck built from this map's card list.": "isang random na deck na binuo mula sa listahan ng mga card ng mapang ito.",
@@ -3778,7 +3777,6 @@
  "Show the map's story": "Ipakita ang kuwento ng mapa",
  "Hide the map's story": "Itago ang kuwento ng mapa",
  "The sound of each place: birds, wind, water, drips.": "Ang tunog ng bawat lugar: ibon, hangin, tubig, patak.",
- "A slow, quiet piano on the map and in menus.": "Mabagal at tahimik na piano sa mapa at sa mga menu.",
  "Still listed": "Nakalista pa",
  "This cut is not in the game yet: the card is still on this list.": "Wala pa sa laro ang tanggal na ito: nasa listahang ito pa ang baraha.",
  "Kept for its fight": "Itinago para sa laban nito",
@@ -5333,5 +5331,7 @@
  "On Emerge": "Kapag lumitaw",
  "Master": "Pangunahin",
  "Reduced sound": "Pinababang tunog",
- "No ambience or echo, fewer sounds at once.": "Walang ambience o echo, mas kaunting tunog nang sabay."
+ "No ambience or echo, fewer sounds at once.": "Walang ambience o echo, mas kaunting tunog nang sabay.",
+ "Mozart in fights; Grieg for bosses and close finishes.": "Mozart sa laban; Grieg sa mga boss at dikit na pagtatapos.",
+ "Grieg on menus, Greensleeves on the map, Satie in Camp Grounds.": "Grieg sa mga menu, Greensleeves sa mapa, Satie sa Kampo."
 }

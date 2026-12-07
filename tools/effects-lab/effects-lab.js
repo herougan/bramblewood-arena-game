@@ -146,22 +146,16 @@
   const bg = $('#babbleGrid');
   PEOPLE.forEach(([k, label, line])=>{ const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.innerHTML = label + '<br><small style="opacity:.7">“' + line + '”</small>'; b.onclick = ()=>{ try{ SoundKit.babble(k, line); }catch(e){} }; bg.appendChild(b); });
 
-  // ---- music (2026-10-10): Songbook themes and battle bands, previewed on demand
+  // ---- music (2026-12-07, package MUSIC2): the Songbook's pieces, each rendered once then looped; stings play once
   (function(){
-    const sg = $('#songGrid'), bg = $('#bandGrid'), lv = $('#bandLvl'); if(!sg) return;
-    const clear = ()=> $$('#songGrid .btn, #bandGrid .btn').forEach(x=> x.classList.remove('primary'));
+    const sg = $('#songGrid'); if(!sg) return;
+    const clear = ()=> $$('#songGrid .btn').forEach(x=> x.classList.remove('primary'));
     const resume = ()=>{ try{ const c = SoundKit.audioContext(); if(c && c.state === 'suspended') c.resume(); }catch(e){} };
     const themes = (typeof Songbook !== 'undefined' && Songbook.themes) || {};
     Object.keys(themes).forEach(k=>{ const t = themes[k]; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small';
-      b.innerHTML = `${t.sting ? '🎺' : '🎼'} ${t.name}<br><small style="opacity:.7">${t.place}${t.sting ? ' · one-shot' : ` · ${t.beats}/4 · ${t.bpm} bpm`}</small>`;
-      b.onclick = ()=>{ resume(); if(t.sting){ Songbook.sting(k); return; } try{ BattleMusic.preview(null); }catch(e){} clear(); b.classList.add('primary'); Songbook.preview(k); }; sg.appendChild(b); });
-    let lvl = 0;
-    [['Calm', 0], ['Drums', 1], ['Full', 2]].forEach(([label, n])=>{ const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small' + (n === 0 ? ' primary' : ''); b.textContent = label;
-      b.onclick = ()=>{ lvl = n; $$('#bandLvl .btn').forEach(x=> x.classList.toggle('primary', x === b)); const on = $('#bandGrid .btn.primary'); if(on) on.click(); }; lv.appendChild(b); });
-    [['legion', '🛡️ Rivergate Legion'], ['tribes', '🪶 Sunfeather Tribes'], ['beast', '🐾 Wild beasts'], ['folk', '🧺 Village folk'], ['road', '🧳 Road-folk'], ['hive', '🐝 The Hive'], ['deep', '🦇 The Deep']].forEach(([k, label])=>{
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = '🥁 ' + label;
-      b.onclick = ()=>{ resume(); try{ Songbook.preview(null); }catch(e){} clear(); b.classList.add('primary'); try{ BattleMusic.preview(k, lvl); }catch(e){} }; bg.appendChild(b); });
-    const st = $('#musicStop'); if(st) st.onclick = ()=>{ clear(); try{ Songbook.preview(null); BattleMusic.preview(null); }catch(e){} };
+      b.innerHTML = `${t.sting ? '🎺' : '🎼'} ${t.name}<br><small style="opacity:.7">${t.by} · ${t.place}${t.sting ? ' · one-shot' : ` · ${t.bpm} bpm`}</small>`;
+      b.onclick = ()=>{ resume(); if(t.sting){ Songbook.sting(k); return; } clear(); b.classList.add('primary'); Songbook.preview(k); }; sg.appendChild(b); });
+    const st = $('#musicStop'); if(st) st.onclick = ()=>{ clear(); try{ Songbook.preview(null); Songbook.stop(); }catch(e){} };
   })();
   // ---- ambience
   const PLACES = [['home', 'Home'], ['tent', 'Armoury Tent'], ['cart', "Traveller's Cart"], ['nest', 'Old Nest'], ['forge', 'Forge'], [0, 'Outskirts'], [1, 'Sunken Hollow'], [2, 'Ashen Spurn'], [3, 'Caves'], [4, 'Savanna'], [5, 'Tundra'], [6, 'Coral Current'], [7, 'Swamp'], [8, 'Foundry'], [9, 'Eyrie'], [10, 'Sundered Peak'], [11, 'Rain'], [12, 'Pebble Beach']];

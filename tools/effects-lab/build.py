@@ -749,11 +749,8 @@ if(typeof bwArtFail!=='function'){{ window.bwArtFail=function(img){{ img.style.d
 </section>
 
 <section id="music"><h2>Music <span class="st live" style="vertical-align:middle">Live</span></h2><p class="sec-sub">Every note is composed or generated here and played by small synthesised instruments, so the whole library is ours: no samples, no licences, nothing to download. Use headphones.</p>
-<h3 style="margin:14px 0 6px;font:800 16px 'Baloo 2',system-ui,sans-serif">Songbook: place themes</h3><p class="sec-sub">Written melodies that loop with small variations; each plays in its own place and crossfades when you move.</p>
+<h3 style="margin:14px 0 6px;font:800 16px 'Baloo 2',system-ui,sans-serif">Songbook: public-domain pieces</h3><p class="sec-sub">Soft arrangements in parts (melody, counter line, strings, harp, bass, hand percussion), each rendered once and looped; moving place crossfades. A sting needs a fight to have rendered it first.</p>
 <div class="snd-grid" id="songGrid"></div>
-<h3 style="margin:18px 0 6px;font:800 16px 'Baloo 2',system-ui,sans-serif">Battle music: one band per people</h3><p class="sec-sub">Improvised live, at three intensities: calm, drums join (round 5+ or a castle under 60%), full (sudden death or a castle under 30%).</p>
-<div class="btns" id="bandLvl"></div><div class="snd-grid" id="bandGrid"></div>
-<h3 style="margin:18px 0 6px;font:800 16px 'Baloo 2',system-ui,sans-serif">Home</h3><p class="sec-sub">Home keeps the endless calm piano: a new short piece in a new key every minute or so.</p>
 <div class="btns"><button type="button" class="btn small ghost" id="musicStop">⏹ Stop all music</button></div>
 </section>
 
