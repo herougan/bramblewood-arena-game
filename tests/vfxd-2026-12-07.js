@@ -20,7 +20,7 @@ ok(!/filter\s*:|mix-blend-mode|infinite|iterations|backdrop-filter|getComputedSt
 { const fn = name=>{ const i = code.indexOf('function ' + name + '('); return i < 0 ? '' : code.slice(i, code.indexOf('\n}', i)); };
   ok(['vfxdKind', 'vfxdIdle', 'vfxdStill', 'vfxdTick'].every(f=> fn(f) && !/getBoundingClientRect|clientWidth|clientHeight|scrollTop/.test(fn(f))), 'app: the idles read no layout (vfxdKind, vfxdIdle, vfxdStill, vfxdTick)');
   ok(/querySelector\('\.ico'\)/.test(fn('vfxdIdle')) && /ico\.appendChild\(h\)/.test(fn('vfxdIdle')), 'app: an idle draws inside the card\'s art box (.ico)');
-  ok(/fxAtLeast\('high'\) \? 3 : 2/.test(fn('vfxdTick')) && /vfxdStill\(m\)/.test(fn('vfxdTick')) && /!m\.resolving/.test(fn('vfxdStill')) && /vfx7Draws\(\)/.test(fn('vfxdStill')), 'app: the timer caps 3 live (2 at Medium) and waits for a still board at Medium+ (vfx7Draws)');
+  ok(/fxAtLeast\('high'\) \? 2 : 1/.test(fn('vfxdTick')) && /vfxdStill\(m\)/.test(fn('vfxdTick')) && /!m\.resolving/.test(fn('vfxdStill')) && /vfx7Draws\(\)/.test(fn('vfxdStill')), 'app: the timer caps 3 live (2 at Medium) and waits for a still board at Medium+ (vfx7Draws)');
   ok(/setTimeout\(vfxdTick, 1400 \+ Math\.random\(\)\*1800\)/.test(fn('vfxdTick')), 'app: one timer, a tick every 1.4-3.2 s'); }
 const css = T.slice(T.indexOf('/* VFXD:BEGIN */'), T.indexOf('/* VFXD:END */'));
 ok(css.length > 400 && /\.dmg-float\.df-word\{[^\n]*\}\n\/\* VFXD:BEGIN \*\//.test(T), 'CSS: one VFXD block, directly after the VFXC block');
@@ -83,7 +83,7 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
       ok(hi.ms > 0 && hi.n > 0 && hi.inside && hi.under && hi.left === 0 && me.n > 0 && me.n <= hi.n && me.left === 0, `page: the ${kind} idle draws inside the art box, under the stat numbers, and leaves nothing (High ${hi.n}, Medium ${me.n} pieces, ${Math.round(hi.ms)} ms)`); }
     ok(await pg.evaluate(()=> vfxdIdle('sea', document.querySelector('.board-card[data-defid="clownfish-scout"]')) > 0 && vfxdIdle('sea', document.querySelector('.board-card[data-defid="clownfish-scout"]')) === 0), 'page: one idle at a time on a card');
     await clear(pg);
-    // the timer: first sight staggers (random waits, nothing plays), then at most 3 live at High, 2 at Medium
+    // the timer: first sight staggers (random waits, nothing plays), then at most 2 live at High, 1 at Medium (coordinator 2026-12-07: was 3 / 2)
     await level(pg, 'high');
     { const r = await pg.evaluate(()=>{ clearTimeout(vfxdT.t); vfxdT.t = 0; matchState._vfxd = null; vfxdTick(); clearTimeout(vfxdT.t); vfxdT.t = 0; const nx = matchState._vfxd.next, now = performance.now(), w = [...nx.values()].map(t=> Math.round(t - now));
         return {hosts: document.querySelectorAll('.vfxd-host').length, n: nx.size, spread: new Set(w).size, ok: w.every(v=> v >= -5 && v <= 17000)}; });
@@ -92,7 +92,7 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
     const flood = ()=> pg.evaluate(()=>{ const st = matchState._vfxd || (matchState._vfxd = {next:new Map(), ore:new Map()}); document.querySelectorAll('#rowMine .board-card[data-uid], #rowEnemy .board-card[data-uid]').forEach(e=> st.next.set(e.getAttribute('data-uid'), 0));
       for(let i = 0; i < 8; i++){ vfxdTick(); clearTimeout(vfxdT.t); vfxdT.t = 0; } return document.querySelectorAll('.vfxd-host').length; });
     { const hi = await flood(); await clear(pg); await level(pg, 'med'); const me = await flood(); await clear(pg); await level(pg, 'high');
-      ok(hi === 3 && me === 2, `page: at most 3 idles live at High (${hi}), 2 at Medium (${me})`); }
+      ok(hi === 2 && me === 1, `page: at most 2 idles live at High (${hi}), 1 at Medium (${me})`); }
     const none = async(what, setup, undo)=>{ await pg.evaluate(setup); const v = await flood(); await pg.evaluate(undo); await clear(pg); ok(v === 0, `page: no idle ${what} (${v})`); };
     await none('at Effects Low', ()=>{ localStorage.setItem('bramblewood_fx_level', 'low'); applyFxLevel(); }, ()=>{ localStorage.setItem('bramblewood_fx_level', 'high'); applyFxLevel(); });
     await none('at Effects None', ()=>{ localStorage.setItem('bramblewood_fx_level', 'none'); applyFxLevel(); }, ()=>{ localStorage.setItem('bramblewood_fx_level', 'high'); applyFxLevel(); });

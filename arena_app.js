@@ -58364,7 +58364,7 @@ function vfxdStill(m){ return !!(m && !m.over && !m.resolving && !m.ending && !m
 function vfxdTick(){
   vfxdT.t = 0; const m = matchState; if(!m || m.over) return; // stops with the fight; the next fight's first event starts it (vfxdVfx)
   vfxdT.t = setTimeout(vfxdTick, 1400 + Math.random()*1800);
-  if(!vfxdStill(m) || document.querySelectorAll('.vfxd-host').length >= (fxAtLeast('high') ? 3 : 2)) return;
+  if(!vfxdStill(m) || document.querySelectorAll('.vfxd-host').length >= (fxAtLeast('high') ? 2 : 1)) return; // 2026-12-07 (coordinator): 2 live at High, 1 at Medium (was 3 / 2: at 4x CPU, 3 held live cost 1.0 s of long tasks in 4.5 s)
   const now = performance.now(), nx = (m._vfxd || (m._vfxd = {next:new Map(), ore:new Map()})).next, ready = [];
   document.querySelectorAll('#rowMine .board-card[data-uid], #rowEnemy .board-card[data-uid]').forEach(e=>{ const k = vfxdKind(e.getAttribute('data-defid')), u = e.getAttribute('data-uid'); if(!k) return;
     if(!nx.has(u)) nx.set(u, now + Math.random()*VFXD_WAIT[k][1]); else if(nx.get(u) <= now) ready.push([e, k, u]); }); // a card first seen waits a random part of its wait, so the idles stagger
