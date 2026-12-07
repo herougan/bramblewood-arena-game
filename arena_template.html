@@ -16332,6 +16332,7 @@ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match
 .nav4-tier1{display:flex; align-items:center; gap:6px; flex:1 1 0; min-width:72px; order:2; overflow-x:auto; scrollbar-width:none; padding:2px 0;}
 .nav4-tier1::-webkit-scrollbar{display:none;} .nav4-tier1 > *{flex:0 0 auto; order:0 !important;}
 .nav4-tier1 .home-nav-btn.is-here{background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-strong);}
+.nav4-tier1 > #homeNavBtn{position:sticky; left:0; z-index:1;} /* 2026-12-07 (TESTFIX33): on a phone the row scrolled the 🏠 off screen (Map at 360 px, Arena / Raid at 390); it stays pinned at the row's start */
 .nav4-tier1 .nav4-t1[hidden]{display:none !important;}
 @media (max-width:560px){ html[data-layout="B"] .topbar .pb-title{display:none !important;} .nav4-tier1{gap:4px;} } /* the current page's name rides on its button (aria-label); the row scrolls */
 html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:none !important;} /* layouts A and C carry Tier 1 in their own frame */

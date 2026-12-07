@@ -41,6 +41,7 @@ async function browser(){
       const tiles = [...box.querySelectorAll('.ui19-sk')], key = t=> t.dataset.ui19Skill || t.dataset.ui24Rec || t.dataset.ui34Counter || '';
       out.keys = tiles.map(key); out.red = tiles.filter(t=> t.classList.contains('is-focus')).map(key); // 2026-11-20 (UIQ2): is-focus is the outline now, not red
       out.cls = tiles.map(t=> t.classList.contains('is-focus-add') ? 'add' : t.classList.contains('is-focus') ? 'red' : t.classList.contains('is-counter') ? 'counter' : t.classList.contains('is-rec') || t.classList.contains('is-sugg') || t.classList.contains('ui30-sugg-tile') ? 'sugg' : t.classList.contains('is-other') ? 'other' : 'normal');
+      out.cats = tiles.map(li=>{ const c = li.className; return /is-dni/.test(c) ? 4 : /is-(lord|sig)/.test(c) ? 7 : /is-sug-new/.test(c) ? 1 : /is-focus-remove/.test(c) ? 3 : /is-focus-add/.test(c) ? 2 : /is-new/.test(c) ? 0 : /is-(grey|carried|other)/.test(c) ? 5 : 6; }); // 2026-12-07 (TESTFIX33): MAPSKILL's categories (tests/mapskill-2026-12-06.js)
       out.newN = box.querySelector('[data-ui35-new]').dataset.ui35New; out.newCount = tiles.filter(t=> t.classList.contains('is-new')).length; out.swift = key(tiles.find(t=> t.classList.contains('is-focus-add') && key(t) === 'swift') || tiles[0]);
       out.pounceOther = tiles.filter(t=> t.classList.contains('is-other') && key(t) === 'pounce').length;
       // minor NEW!: a main skill new on the map but not focus wears the small tag, no red
@@ -52,7 +53,9 @@ async function browser(){
       const sub = (typeof mpSubsOf === 'function' ? mpSubsOf(mapId) : [])[0]; out.subRed = sub ? mapFocusSet(sub.id).size : 0;
       return out; })()`);
     ok(JSON.stringify([...r.red].sort()) === JSON.stringify(F[5].slice(0, 3).sort()), /* 2026-12-02 (BIOAUDIT1): Map 5's focus is the table's (SKILLDIST1 runs: Arrow, Dogfighter, Pierce); was REDESIGN3 v2's Pounce / Swift / Arrow */ `only the three focus skills are red (${r.red})`);
-    ok(r.cls.indexOf('red') < r.cls.indexOf('add') && (r.cls.indexOf('counter') < 0 || r.cls.lastIndexOf('add') < r.cls.indexOf('counter')) && r.cls.indexOf('sugg') > r.cls.lastIndexOf('add') && (r.cls.indexOf('other') < 0 || r.cls.lastIndexOf('sugg') < r.cls.indexOf('other')), /* 2026-11-24 (MAPUI2): one list, red then to-add then blue then grey (carried, then the other skills) */ `red, to-add, blue, grey order (${r.cls.join(',')})`);
+    // 2026-12-07 (TESTFIX33): MAPSKILL (owner 12-06 21:44) set one category order: New (red), Suggest New, To add, To remove, Don't include, carried, Suggested (carried),
+    // Lord / Signature; re-pointed from MAPUI2's red, to-add, blue, grey (Suggest New tiles now sit before To add, the carried skills before the Suggested ones)
+    ok(r.cls.indexOf('red') < r.cls.indexOf('add') && r.cats.every((c, k)=> k === 0 || c >= r.cats[k - 1]), `red, Suggest New, to-add, carried, Suggested order (${r.cls.join(',')} / ${r.cats.join(',')})`);
     ok(r.newN === String(r.newCount) && r.newCount >= 3, /* 2026-11-22 (NOC7): the picked Arrow card can bring another skill that is New! here (Owl Fletcher's Nocturnal, now first on Map 7), so count the red tiles, not a fixed 3 */ `N new counts the red chips (${r.newN} of ${r.newCount})`);
     ok(r.bleedMinor && r.pounceOther === (F[5].slice(0, 3).includes('pounce') ? 0 : 1), /* 2026-12-02 (BIOAUDIT1): Pounce is no longer Map 5's focus, so it stays in the muted group */ `a new non-focus skill keeps a muted tag; a focus skill leaves the muted group (${r.bleedMinor} ${r.pounceOther})`);
     ok(r.cfgRed.join() === 'bleed', `a map-focus row overrides (${r.cfgRed})`);
