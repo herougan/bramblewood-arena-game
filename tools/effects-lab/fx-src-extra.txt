@@ -263,3 +263,8 @@ vfx7Feeble
 vfx7End
 vfx7LooksFor
 vfx1207Round
+seededRng
+hashStr
+vfx7Q
+vfx7Later
+vfx7HitAt
