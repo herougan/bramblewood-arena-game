@@ -97,7 +97,6 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] NAV4: nav tiers (Tier 1: Main Menu, Settings, Profile, Map, Codex, Camp Grounds, City?, Shoppes, Arena, Dungeons; Tier 2 sub-nav; Tier 3 in-page); never more than 2 nav bars; one consistent top bar; Camp Grounds = Camp, Forge, Nest, Stomping Grounds, Chest; the Forge page header (owner 13:32)
 - [ ] HUB6 also (owner 12:27-12:28): fuse the Art tab into Biomes; the art flags list hides re-arted cards and shows each card's own thumb
 - [ ] HUB6 also: a Field premieres sub-tab beside the skill premieres (map | premieres | existing) and a table of what each field does (owner 11:51)
-- [ ] MUSIC2: music, arrangements of public-domain pieces, soft and richly layered, not plain MIDI (MUSIC1-1 a, owner 11:44)
 - [ ] UI1205: small cards without the name, pips tight; bee sprites (keep the high-quality ones, drop the small old ones, smaller)
 - [ ] HUB6: every hub tab keeps its 1-2 main views (skill premieres: By Band goes); VFX tab becomes one tagged page (status, type, date) with 20+ new proposals
 - [ ] OWNER 2026-12-03 19:52 (verbatim): "The UI on mobile is reaaallllu squeezed. Lets think about how we can rethink the top and bottom nav bars. Quick action bar feels like - bottom. I think wel really go inti depth w ai after design" → NAV3 mockups (top strip + bottom tab bar; the fight's quick-action bar moved to the bottom) on a Design canvas for his pick (NAV3-1); AI (CPU) deep dive queued after the design phase.
@@ -184,9 +183,14 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 ## 12-07 08:14-08:26 Owner: continue; 8 hours on UI / UX, sound and effects
 Verbatim (08:14): "continue"
 Verbatim (08:26): "you got the next 8 hours to improve the uiux of the game and beefup the sfx, vfx"
-- [ ] SFX-1207: master bus and mixer, richer layered cues per skill family, ambience per field, busy-moment control
-- [ ] VFX-1207: the cheap proposals, looks for the BIOME3 unique fields, text VFX, juice on the core loop
-- [ ] UX-1207: a UI / UX audit of every screen, then fixes from the top
+- [x] SFX1207 (shipped d95aa800c): master bus and mixer, richer layered cues, field ambience, busy-moment control
+- [x] SFX2 (shipped c50d8c0c6): the sound gaps: On Emerge / Perish / Strike / Struck cues, Wither / Fright / Choke / Wake / Douse / Resist, Swarm buzz, Flying swoop, wind gust, Bulldoze rumble, Barrage volley, field one-shots
+- [x] MUSIC2 (shipped c50d8c0c6): soft public-domain arrangements (Mozart in fights, Grieg for bosses, Greensleeves on the map, Satie in Camp Grounds)
+- [x] VFX1207 (shipped d95aa800c) and VFXC (shipped c50d8c0c6): field and map accents, core-loop juice, 13 looks for the word-only Maps 0-40 skills, text VFX (status pills, number lanes, chain counter, round tag, title frost / reeds)
+- [x] UX1207 / UXB (shipped d95aa800c), UXC and UXD (shipped c50d8c0c6): tap targets and readable text; one chip; fight screen on a phone (results first, next-to-act marker, landing preview, dimmed unplayable cards); Shop leads with packs, Forge bubble docked, Camp gap gone, one level on Profile, tab bars snap
+- [x] TESTFIX34 / 35: unused eng35 texts out; the Effects Lab plays again (232 → 0 failing plays)
+- [ ] VFXD: creature idles (sea bubbles, cliff birds, desert lizards, swamp reptiles), Mountain Climber, Skyfall, Heavy Metal
+- [ ] UXE: compact Home at 390, one Arena status row, coach tip off the board, trigger cues at Effects None, fresh-profile default deck
 - [x] TRIG2 merged (On Perish / On Strike / On Struck / On Emerge; "On Spawn" also reads On Emerge)
 
 ## 12-07 00:40 Owner: long maps
