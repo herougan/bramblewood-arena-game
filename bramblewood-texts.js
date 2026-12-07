@@ -4191,7 +4191,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sfx1207-master": "Master",
   "ui.sfx1207-reduced": "Reduced sound",
   "ui.uxd-shop-short": "Pick a pack to open.",
-  "ui.uxd-more": "More info"
+  "ui.uxd-more": "More info",
+  "ui.uxf-press-pass": "⏭ Done? Press Pass to end your turn.",
+  "ui.uxf-story": "Story",
+  "ui.uxf-side-hint": "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.",
+  "ui.uxf-take-deck": "Take my deck",
+  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

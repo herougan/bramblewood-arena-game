@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e9fae75ca393', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'c4040b4320a7', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -24475,11 +24475,12 @@ function showFactionScreen(){
   if(rb){ rb.hidden = true; factionCountdownTimer = setTimeout(()=>{ rb.hidden = false; rb.classList.add('fs-appear'); factionCountdownTimer = null; }, 15000); }
   if(rb) rb.onclick = ()=>{ const pick = Math.random() < 0.5 ? 'otters' : 'hummingbirds'; try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){} showToast(pick === 'otters' ? TX('toast.the-river-chose-the-otters') : TX('toast.the-river-chose-the-hummingbirds'), 'ok'); setTimeout(()=> resolveFactionChoice(pick), 350); };
   const lore = document.getElementById('factionLore');
-  const setLore = key=>{ if(!lore) return; const L = FACTION_LORE[key]; lore.innerHTML = L ? `<b>${escapeHtml(L.name)}</b>${escapeHtml(L.lore)} ${escapeHtml(L.play)}` : 'Hover a side to hear its story.'; };
+  const setLore = key=>{ if(!lore) return; const L = FACTION_LORE[key]; lore.innerHTML = L ? `<b>${escapeHtml(L.name)}</b>${escapeHtml(L.play)}<details class="faction-story"><summary>${escapeHtml(TX('ui.uxf-story'))}</summary>${escapeHtml(L.lore)}</details>` : escapeHtml(TX('ui.uxf-side-hint')); };
   [['factionOtterBtn','otters'],['factionHummingbirdBtn','hummingbirds'],['factionRandomBtn','random']].forEach(([id, key])=>{ const b0 = document.getElementById(id); if(!b0) return;
     b0.addEventListener('mouseenter', ()=> setLore(key)); b0.addEventListener('focus', ()=> setLore(key)); });
   const otterBtn = document.getElementById('factionOtterBtn'); if(otterBtn) otterBtn.onclick = ()=> resolveFactionChoice('otters');
   const hbBtn = document.getElementById('factionHummingbirdBtn'); if(hbBtn) hbBtn.onclick = ()=> resolveFactionChoice('hummingbirds');
+  setLore(null);
   wireFactionShowcase(el);
 }
 const FACTION_LORE = {
@@ -25032,7 +25033,7 @@ function tutRewardCardHTML(d, i, extra){
 const rel3Moment = {xp: 0, lvl: 0};
 function rel3PaintMoment(){
   const el = document.querySelector('.is-first-deck .tr-moment'); if(!el || !rel3Moment.xp) return;
-  el.innerHTML = `<span class="trm is-xp">✨ ${escapeHtml(TX('ui.rel3-xp', {n: rel3Moment.xp}))}</span>` + (rel3Moment.lvl ? `<span class="trm is-lvl">⭐ ${escapeHtml(TX('ui.rel3-level', {n: rel3Moment.lvl}))}</span>` : '');
+  el.innerHTML = `<span class="trm is-xp">✨ ${escapeHtml(TX('ui.rel3-xp', {n: rel3Moment.xp}))}</span>` + (rel3Moment.lvl ? `<span class="trm is-lvl">⭐ ${escapeHtml(TX('ui.rel3-level', {n: rel3Moment.lvl}))}</span>` : '') + `<small class="trm-note">${escapeHtml(TX('ui.uxf-xp-note'))}</small>`;
   if(rel3Moment.lvl) el.dataset.up = '1';
   try{ document.dispatchEvent(new CustomEvent('bw-moment', {detail: {kind: 'tutorial-xp', xp: rel3Moment.xp, level: rel3Moment.lvl, up: !!rel3Moment.lvl}})); }catch(e){}
 }
@@ -25051,7 +25052,7 @@ function openStarterDeckStep(pick, onDone){
     <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
     <div class="tr-moment" data-moment="tutorial-xp" aria-live="polite"></div>
     <div class="ss-foot"><div class="ss-deckbox" aria-hidden="true">🌰<small>Deck</small><b class="ss-count"></b></div>
-      <button type="button" class="btn primary big" id="ssAdd">➕ Add to deck</button></div>
+      <button type="button" class="btn primary big" id="ssAdd">🌰 ${escapeHtml(TX('ui.uxf-take-deck'))}</button></div>
   </div>`;
   document.body.appendChild(ov);
   rel3PaintMoment();
@@ -36976,6 +36977,7 @@ const GUIDED_STEPS = [
   {id:'g-hand', stage:1, block:true, noDim:true  , text:TX('coach.these-are-your-cards'), anchor:()=> document.getElementById('handStrip')},
   {id:'g-play', stage:1, action:true, text:TX('coach.drag-a-card-onto-the-field'), anchor:()=>{ const h = coachHighlightTile(); return (h && h.classList.contains('playable')) ? h : document.querySelector('#handStrip .card-tile.playable'); }  , done:m=> [1].some(p=> ['left','center','right'].some(s=> m.players[p].row[s].length))},
   {id:'g-castle', stage:1, block:true, text:TX('coach.the-enemy-castle-break-it-to'), anchor:()=> hqTileEl('B')},
+  {id:'g-pass', stage:1, fadeMs:7000, when:m=> Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('ui.uxf-press-pass'), anchor:()=> document.getElementById('skipZone')},
   {id:'g-combat', stage:1, block:true, when:m=> tutLessonBoard(m) || m.round>=5, text:TX('coach.cards-hit-the-card-in-front'), anchor:()=> document.getElementById('battlefieldEl')},
   {id:'g-deck', stage:1, fadeMs:5000, when:m=> m.round>=3   && Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('coach.your-deck-you-draw-1-card'), anchor:()=> document.getElementById('deckWidgetBottom')},
   {id:'g-leader-summon', stage:2, action:true, noDim:true, allow:['.coach-tip', '#handStrip', '#leaderWidgetWrap', '#leaderWidget', '#rowMine', '#battlefieldEl', '#quitMatchBtn'],
@@ -37268,7 +37270,7 @@ function showCoachTip(tip, anchorEl){
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
-    if(tip.id === 'g-combat' && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), br = bf && bf.getBoundingClientRect(); if(br && br.height > 0){ y = br.bottom - b.offsetHeight - 8; below = false; } }
+    if(tip.id === 'g-combat' && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), br = bf && bf.getBoundingClientRect(); if(br && br.height > 0){ b.classList.add('uxf-low'); y = br.bottom - b.offsetHeight - 6; below = false; } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} }
     b.classList.toggle('below', below);
@@ -51104,6 +51106,7 @@ function renderEntranceAuth(){
       }
     }
     if(form) form.addEventListener('submit', handleLoginSubmit);
+    { const ni = document.getElementById('loginNameInput'); if(ni && !ni.value){ const nm = ['Fernwick','Mossy Pip','Acorn Ranger','Thistle','Wren Hollow','Burrow Pip','Clover Scout','Bramble Wren']; ni.value = nm[Math.floor(Math.random() * nm.length)]; ni.addEventListener('focus', ()=> ni.select()); try{ ni.select(); }catch(e){} } }
     { const ni = document.getElementById('loginNameInput'); if(ni) ni.addEventListener('input', ()=> showNameLenMsg(ni, document.getElementById('loginNameMsg'), false)); }
     const submitBtn = document.getElementById('loginSubmitBtn');
     if(submitBtn) submitBtn.addEventListener('click', e=>{

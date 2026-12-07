@@ -26939,7 +26939,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8bd4f965bd", "es": "assets/lang/es.js?v=69bd7dc827", "fr": "assets/lang/fr.js?v=ff189645c4", "id": "assets/lang/id.js?v=b8b6f90f5d", "it": "assets/lang/it.js?v=a5bf1d19c9", "ja": "assets/lang/ja.js?v=2237f204e3", "ko": "assets/lang/ko.js?v=dcd161bb67", "pt": "assets/lang/pt.js?v=1939197b5d", "ta": "assets/lang/ta.js?v=8949ac2039", "tl": "assets/lang/tl.js?v=ca30980815", "zh-Hans": "assets/lang/zh-Hans.js?v=62a3a1733a", "zh-Hant": "assets/lang/zh-Hant.js?v=7dd3f759d9"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=4e1a803a56", "es": "assets/lang/es.js?v=ca4854efb9", "fr": "assets/lang/fr.js?v=cacb26d2cc", "id": "assets/lang/id.js?v=767c83594e", "it": "assets/lang/it.js?v=1b19e452fe", "ja": "assets/lang/ja.js?v=161fe1d10a", "ko": "assets/lang/ko.js?v=8cfd0a3b9c", "pt": "assets/lang/pt.js?v=970eb39a1b", "ta": "assets/lang/ta.js?v=458c7d599e", "tl": "assets/lang/tl.js?v=d5e18b23cc", "zh-Hans": "assets/lang/zh-Hans.js?v=ebadb5123e", "zh-Hant": "assets/lang/zh-Hant.js?v=17d91d8d52"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31235,7 +31235,12 @@ const TEXT =  {
   "ui.sfx1207-master": "Master",
   "ui.sfx1207-reduced": "Reduced sound",
   "ui.uxd-shop-short": "Pick a pack to open.",
-  "ui.uxd-more": "More info"
+  "ui.uxd-more": "More info",
+  "ui.uxf-press-pass": "⏭ Done? Press Pass to end your turn.",
+  "ui.uxf-story": "Story",
+  "ui.uxf-side-hint": "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.",
+  "ui.uxf-take-deck": "Take my deck",
+  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
