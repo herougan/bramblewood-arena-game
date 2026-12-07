@@ -349,7 +349,7 @@ def _scene_webp(fp):
     from PIL import Image
     import io as _io
     b = _io.BytesIO(); Image.open(fp).convert("RGB").save(b, "WEBP", lossless=True, method=6); return b.getvalue()
-for _sl in ("cave", "kelp", "reef", "swamp", "tundra", "desert", "volcano", "canopy"):
+for _sl in ("cave", "kelp", "reef", "swamp", "tundra", "desert", "volcano", "canopy", "meadow", "river", "seacliff", "mushroom", "savanna", "springs", "taiga"):
     _vars = ""
     for _k, _v in (("bg", "--scene-bg"), ("floor", "--scene-floor")):
         _fp = SCRATCH + "art/scenes/%s-%s.png" % (_sl, _k)
