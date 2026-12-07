@@ -11,6 +11,8 @@ const code = app.replace(/\/\/.*$/gm, '');
 // 1. limits: bare setInterval sites in arena_app.js (a new recurring check goes through bwLoop, which stops when the tab is hidden)
 const bare = (code.match(/(^|[^a-zA-Z.])setInterval\(/gm) || []).length;
 ok(bare <= 21, `1. at most 21 bare setInterval( sites in arena_app.js (now ${bare}; was 33 before POLL1); use bwLoop`);
+ok(!/setInterval\(/.test(((app.match(/UX1207:BEGIN[\s\S]*?UX1207:END/) || [''])[0]).replace(/\/\/.*$/gm, '')), '1. the sub-nav fade block has no setInterval (UXH: scroll / click / resize drive it)');
+ok(bare <= 20, `1. no new bare setInterval since UXH removed one (now ${bare}, max 20)`);
 const loops = (code.match(/\bbwLoop\(/g) || []).length;
 ok(loops >= 15, `1. the always-on checks run through bwLoop (${loops} sites)`);
 

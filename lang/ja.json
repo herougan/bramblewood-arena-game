@@ -5350,5 +5350,7 @@
  "Damage you dealt, damage you took, your biggest hit in one round.": "与えたダメージ、受けたダメージ、1ラウンドでの最大の一撃。",
  "Road: your map of fights.": "ロード: 戦いのマップ。",
  "Trek: a monthly pass with steady rewards.": "トレック: 安定した報酬がもらえる月間パス。",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "戦うとエナジーを消費（5分ごとに1回復）。ロードはマップ、トレックは月間パスです。"
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "戦うとエナジーを消費（5分ごとに1回復）。ロードはマップ、トレックは月間パスです。",
+ "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "フィールド効果は戦いの進み方を変えます。戦いで出会うと詳細が解放されます。",
+ "Drop chance per win:": "勝利ごとのドロップ率："
 }

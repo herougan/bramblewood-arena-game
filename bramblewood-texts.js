@@ -2202,7 +2202,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.dr-over-pill": "Over the {rank} limit: {n}/{cap}",
   "toast.dr-deck-over-cap": "Your deck is over the {rank} limit ({n}/{cap}). Take {out} out to play.",
   "ui.rw-needs-rank": "Needs rank {rank} or better",
-  "ui.rw-drops": "Possible drops:",
+  "ui.rw-drops": "Drop chance per win:",
   "ui.rw-drop-egg": "Egg drop chance: {p}",
   "ui.rw-drop-card": "Card drop chance: {p}",
   "ui.gd-drop-own": "{name} drop chance: {p}",
@@ -4204,7 +4204,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
   "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
   "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
-  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass."
+  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.",
+  "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

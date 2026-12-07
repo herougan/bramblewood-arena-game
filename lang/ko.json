@@ -5352,5 +5352,7 @@
  "Damage you dealt, damage you took, your biggest hit in one round.": "가한 피해, 받은 피해, 한 라운드의 최대 일격.",
  "Road: your map of fights.": "로드: 전투 지도.",
  "Trek: a monthly pass with steady rewards.": "트렉: 꾸준히 보상을 주는 월간 패스.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "전투는 에너지를 소모해요(5분마다 1 회복). 로드는 지도, 트렉은 월간 패스예요."
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "전투는 에너지를 소모해요(5분마다 1 회복). 로드는 지도, 트렉은 월간 패스예요.",
+ "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "필드 효과는 전투의 진행 방식을 바꿉니다. 전투에서 만나면 자세한 내용이 열립니다.",
+ "Drop chance per win:": "승리당 드롭 확률:"
 }

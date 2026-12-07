@@ -27030,7 +27030,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7b9b2f5741", "es": "assets/lang/es.js?v=e4da1865e5", "fr": "assets/lang/fr.js?v=e851297c86", "id": "assets/lang/id.js?v=3aba48c7d2", "it": "assets/lang/it.js?v=fc79313ba8", "ja": "assets/lang/ja.js?v=31ad1f0877", "ko": "assets/lang/ko.js?v=8db21d23fa", "pt": "assets/lang/pt.js?v=b8840fc3f8", "ta": "assets/lang/ta.js?v=97a3943a0a", "tl": "assets/lang/tl.js?v=a00463fa65", "zh-Hans": "assets/lang/zh-Hans.js?v=950b20de29", "zh-Hant": "assets/lang/zh-Hant.js?v=fb4d008b73"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5cbf6e6376", "es": "assets/lang/es.js?v=57e076498c", "fr": "assets/lang/fr.js?v=d74adcd2a5", "id": "assets/lang/id.js?v=64670300d7", "it": "assets/lang/it.js?v=f3c041cf1d", "ja": "assets/lang/ja.js?v=f41d6b804a", "ko": "assets/lang/ko.js?v=c1d32ba5dd", "pt": "assets/lang/pt.js?v=0e766dc95b", "ta": "assets/lang/ta.js?v=cf71b01713", "tl": "assets/lang/tl.js?v=c392c28206", "zh-Hans": "assets/lang/zh-Hans.js?v=44c4090a75", "zh-Hant": "assets/lang/zh-Hant.js?v=3fbdb6228b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29337,7 +29337,7 @@ const TEXT =  {
   "ui.dr-over-pill": "Over the {rank} limit: {n}/{cap}",
   "toast.dr-deck-over-cap": "Your deck is over the {rank} limit ({n}/{cap}). Take {out} out to play.",
   "ui.rw-needs-rank": "Needs rank {rank} or better",
-  "ui.rw-drops": "Possible drops:",
+  "ui.rw-drops": "Drop chance per win:",
   "ui.rw-drop-egg": "Egg drop chance: {p}",
   "ui.rw-drop-card": "Card drop chance: {p}",
   "ui.gd-drop-own": "{name} drop chance: {p}",
@@ -31339,7 +31339,8 @@ const TEXT =  {
   "ui.uxg-stats-legend": "Damage you dealt, damage you took, your biggest hit in one round.",
   "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
   "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
-  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass."
+  "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.",
+  "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
