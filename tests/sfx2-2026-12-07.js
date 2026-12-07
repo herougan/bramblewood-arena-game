@@ -198,7 +198,8 @@ function fxvWorld(){
   // ---- 5. files
   const ra = rd('tests/run-all.sh'), cl = rd('docs/CHANGELOG.md'), cat = rd('docs/effects-catalogue.md'), smp = rd('tools/audio/sfx_sampler.js');
   ok(/run node tests\/sfx2-2026-12-07\.js/.test(ra), '5. run-all.sh runs this test');
-  ok(cl.slice(0, 3000).includes('Package SFX2 '), '5. a CHANGELOG entry at the top');
+  // 2026-12-07 (coordinator): later packages of the same day go above it, so look for its own heading rather than the first 3000 characters
+  ok(/^## 2026-12-07 Package SFX2 /m.test(cl), '5. a CHANGELOG entry (## 2026-12-07 Package SFX2)');
   ok(/package SFX2\b/.test(cat.slice(-12000)), '5. a section at the end of the effects catalogue');
   const seq2 = smp.slice(smp.indexOf('const SEQ2'), smp.indexOf('];', smp.indexOf('const SEQ2')));
   ['trigRise', 'trigWisp', 'trigClash', 'trigStruck', 'witherTone', 'witherTickTone', 'frightTone', 'chokeTone', 'wakeTone', 'douseTone', 'rollTone', 'resistTone', 'swarmBuzz', 'flySwoop', 'windGust', 'bulldozeRumble', 'volley',

@@ -2,6 +2,9 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 TESTFIX36 - merge fixes for UXE and VFXD
+- The empty default deck (UXE 5) is reverted: 54 tests and the shot tool start fights on a fresh profile with the old fallback deck (11 of 17 sampled failed with no match). The creature idles keep at most 2 live at High and 1 at Medium (at 4x CPU, 3 live added 1.0 s of long tasks in 4.5 s; with 2, on and off measure the same). `tests/sfx2-2026-12-07.js` finds its CHANGELOG entry by heading, not in the first 3000 characters.
+
 ## 2026-12-07 Package UXE - compact Home, one Arena status row, a coach tip that leaves the board clear
 - Owner 08:26 ("improve the uiux", "beefup the sfx"), pass 5 (`docs/design/uxe-2026-12-07.md`). Phone Home: Arena / Raid / Camp / Shops / Codex are 56 px tiles, Codex shows on the first screen. Arena: tickets, rank and Standard deck sit in the one status row, the PvP tiles right under it. The first-fight coach tip docks above your hand (clear of units, slots and Pass). Trigger cues at Effects None: On Emerge / Perish / Strike / Struck play their own cue instead of the generic chime. (The empty default deck for a fresh profile was reverted at merge: 54 tests start fights on a fresh profile with the old deck.)
 - Test `tests/uxe-2026-12-07.js`; `tests/sfx2-2026-12-07.js` extended (its Effects None check now expects the own cue; the harness gives itself a deck).
