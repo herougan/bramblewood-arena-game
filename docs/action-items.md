@@ -180,6 +180,14 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-07 23:15-23:17 Owner: speed names, x2 / half names, Desperado, design pass (WIP)
+Verbatim (23:15): "what are our skill names for Speed >2? Blitz? Here are the doubler/halvers and corresponding (not exact) linear-ers: Brittle, Sturdy, Feeble, Mighty Tokens / Embrittle, ?, Enfeeble, Empower / Exploit, Shield, Weaken, Inspire / Exploit, Shield, Weak, Inspiration Tokens. Are these names right?"
+Verbatim (23:16): "Desperado: Similar to Rage, but activates at 25% hp and lower. What does it do? Idk. I think it causes the creature to do double strike and take half damage."
+Verbatim (23:17): "Current design pass. (WIP) Once oyu are done reading these comments, you can \"continue\" throughout the night. Note the cave and illuminate row should be contained within 0-20."
+- Answered: Blitz is the only named Speed above 2 (10); Haste +2 / +1 beside; Speed +N; Quick 2. Names: Fragile (not Brittle), Harden, Embolden (not Empower), Inspiring / Inspiration; no Weak token (Weaken is permanent); Rend's Vulnerable duplicates Fragile (offered to fold)
+- [ ] DESP1-1 filed (Desperado)
+- [ ] The design pass is saved at docs/design/owner-design-pass-2026-12-07.tsv (WIP: read, not built). Note: the cave + Illuminate row belongs in Maps 0-20 (Illuminate premieres on 11 The Old Bramble)
+
 ## 12-07 21:28 Owner: continue
 Verbatim (21:28): "continue"
 - [ ] ART26 retry (the owner's computer is linked again): battlefield backgrounds, battle scenes, board frame candidates

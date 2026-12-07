@@ -1,0 +1,89 @@
+Theme	Map	New Skills	My Pick	Carried Focus
+Starter	0 Bramblewood Outskirts	Swarm; Regenerate; Evasive; Foraging; Draw · light: Flying, Tide, Diurnal, Hatchling	Swarm, Forage	
+	1 Thistlewood	Thorns; Guardian; Inspiring; Nursing; Venomous · light: Nocturnal, Slow (drawback)	Thorns, Diurnal	
+	2 Clovermead	Plunder; Swift; Draw (On Emerge) · [Stampede → 9]	Guardian, Swift	
+	3 Pebble Beach	Pierce; Armor; Shield · [Delivery's forms wait past Map 20; plain Delivery premieres on 4]	Tide, Armor, Crab-Claw, Bolt	
+	4 Lilypad Reach	Reach; Delivery (plain: the beavers' lumber) · [Bloom → 8; Pounce → 5; Rampart → past 40]	Delivery, Water Bolt	
+	5 Gannet Cliffs	Arrow; Pounce (the plunge-dive; from 4) · [Bleed → 6; Dogfighter → 12a Frigate Rock]	Arrow, Flying	
+	6 Gatorback Swamp	Bleed (the crocodilians' bite; from 5); Intimidate (the alligator's bellow) · [Strangle → 7; Cure → 15; Venomous (On Emerge) → after 20]	Bleed, Ambush, Constrict	
+	7 Sable Swampmire	Strangle (the Burmese Python's squeeze; from 6); Parasite (lamprey, mosquito) · [Leech → 33; Venomous (On Perish), Delivery (On Emerge) → after 20]	Leech, Parasite, Venomous, Cure	
+	8 The Morel Hollow	Powders (Poison Powder; Sleep Powder rides as its kind); Bloom (the Puffball; from 4) · [Carrion, Taunt → 10; Web → 18; Empower → 16; Spawn (On Perish) → 13; Poison Barbs rides as a Thorns kind]	Poison Powder, Sleep Powder, Bloom	
+	9 The Briar Glade	Stealth; Stampede (the bison who never learned to turn; from 2) · [Bulldoze → 23 with Delay; Empower (On Kill) → 21-30]	Plunder, Paralysis Powder, Stealth	
+	10 The Redwood Deep	Carrion (the Banana Slug; from 8); Taunt (the bugling Roosevelt Elk; from 8) · [Twin Strike → 28; Delivery (On Kill) → after 20]	Twin Strike, Pounce	
+	11 The Old Bramble	Illuminate (the glow-worms); Deal damage (On Emerge) · [Exploit → 17; Shield (On Emerge) → after 20]	Pierce, Harbinger	
+	12 Mangrove Shallows	Electricity (Electric Ray); Bolt (the Arrow's bolt form, its own skill under ARROW1, after Arrow on 5: the Archerfish spits) · Daunt, Invisible ride free as kinds	Electric Bolt	
+	13 The Sea Grotto	Spawn (On Perish) (the Giant Pacific Octopus mother dies as her eggs hatch; from 8); Fork (a Cleave kind: octopi only, CARDS1)	Spawn	
+	14 Coral Current	Wave; ★ Nursing (On Ready) (your variant)	Wave, Weaken	
+	15 The Open Blue	Cure (the Cleaner Wrasse; from 6)	Stun	
+	16 The Long Grass	Cleave (the plain family; Fork on 13 is its kind); Empower (from 8)	Evasive, Poison Arrow	Pounce
+	17 Savanna Reaches	Siege; Exploit (each later hit on the target +1; from 11); Mighty (2x damage dealt; Giraffe, African Elephant) · Carnage rides as an Empower kind · [Snipe, Expose → 20]	Mighty, Sleep Dart	
+	18 The Canopy	Pack; Sturdy (½ damage taken; Ironback Gorilla); Web (golden orb-weavers; from 8) · [Ghost → past 40; Empower (On Struck) → 21-30]	Bulldoze	
+	19 The Singing Dunes	Trap (antlions); Corrode · light: Dry	Intimidate	
+	20 The Pale Desert	Expose (strips hiding; from 17); Snipe (from 17)	Fire Bolt	
+War	21 The Pinewood Taiga	Prepare (On Emerge); Ambush	Serrated Arrow	"Reach
+Regenerate
+Dogfighter
+Taunt
+Carrion
+Recoil
+Pack"
+	22 Wolfsbane Tundra	Momentum (Empower On Kill); Rend (2x damage taken: Vulnerable; Walrus); Harden (gives an ally Sturdy: ½ damage taken; Ringed Seal) · light: Frostbite · Rend and Harden ride as x2 tokens kinds under SKILLSURVEY1-2 a	Rage	"Eviscerate
+Lascerate"
+	23 The Ice Hollow	Spawn (On Emerge) (Offspring: the Lemming Swarm); Delay (On Emerge) (Bulldoze joins as its kind; from 9); Enfeeble (½ damage dealt: Feeble; Arc Bat)		
+	24 Rimefire Springs (from 28; Frostfen folds in)	Wound (Wolfsbane Harrier); Embrittle (2x damage taken: Fragile; Glacier Wolf Pack) · light: Heat, Fragile (2x damage taken, a drawback) · ★ Venomous (On Perish) (your form)		
+	25 Eyrie Heights	Backstab (Nightshade Moth) · Paralysis Powder rides as a Powders kind · light: Mountain Climber	Blitz	
+	26 Edelweiss Meadow	Crack (Stonedrop Vulture, Snow Leopard)		
+	27 The Quiet Summit	Anchor; Deal damage (On Perish) (Landslide: the Mountain Goat, from 28)	Smoke Bomb	
+	28 Bamboo Forest (from 35)	Twin Strike (Frenzy as its kind; the boars); Excavate (Bamboo Rat: fossils start here; BIOME4 open: or the rat learns it later) · Puncture rides as a Siege kind	Fire Arrow, Triple Strike	
+	29 The Caravan Market (NEW city)	★ Delivery forms (On Emerge, On Kill, On Struck, On Strike: your design); Pitchfork (optional; civilised equipment)	Shield	
+Fossils	30 The River Fort (NEW war)	Helmet (optional; civilised equipment)		
+	31 Caves & Alcoves (from 33)	Stem (Evomax: the Cave Olm keeps its larval form for life); Draw (On Perish) (Cave Cricket) · light: Keen Sense, Purblind	Illuminate	
+	32 Waterfall Gorge (from 34)	Deal damage (On Action) (the Fruit Bat); Bleed (On Emerge) (Gash: the Whip Spider) · Shell rides as an Armor kind (Box Turtle)		
+	33 Jungle River (from 36)	On Pitch gain (the Cave Swiftlet); Leech (the bats; from 7) · Spawner rides as a Spawn (On Emerge) kind (the tapir plants seeds)		
+	34 Deep Jungle: Dusk (NEW, night)	Poisonous (On Perish) (Poison Dart Frog); Alpha (Evomax)		
+Evomax (35)	35 Deep Jungle: The Strangler Fig (NEW, night)	Evolute (Canopy Sloth Guardian); Relict + Revive (On Emerge) (the Velvet Worm, a living fossil)		
+	36 Deep Jungle: Storm Night (NEW, night)	Chrysalis (the Cocoon); Warning Colours (On Perish) (Hooded Pitohui)		
+	37 Ashen Spurn (from 29)	Rend (On Emerge) (2x damage taken; Grindstone Boar); Detonate (On Perish) (the Bombardier Beetle) · Arrow (Flaming) rides (Quillback Elder)		
+	38 The Basalt Steps (from 30)	Immunity (Honey Badger); Omega (Evomax; a natural carrier such as the Land Iguana, unconfirmed) · Fire Bolt rides as a Bolt kind (Firefly Swarm, Pumice Beetle, Marine Iguana)		
+	39 Eye of the Volcano (from 31)	heal (On Perish) (Nursing On Perish: the Carrion Beetle); Pulverise (Cave Bear; from 38)		
+World 1 - Volcano Tyrant	40 The Sundered Peak: the Volcano (act finale)	Huge (a Special: the Gaur fits the summit); Stun (On Emerge) (Ash Cloud Condor)		
+	41 The Grey Fields	Hunter (+N against weak foes: the Barn Owl); Lone Wolf (the Farm Dog waiting alone by a gate)		
+	42 The Silent Lake	Molting (the toad sheds its skin; from 22); Last Stand (+1/+1 while your bramble is low)		
+	43 The Standing Dead	Wither (the dead trees; from the old Deep Jungle plan); grow (On Strike) (the woodpecker)		
+	44 The Bone Beds	Rend (On Perish) (2x damage taken; the x2 tokens' third rung); Bounty		
+	44a The Fossil Marches (planned side map of 44)	open (Relict, Revive and Excavate carriers)		
+	45 First Green	Rage (below half Health: 2x Attack, ½ damage taken; a doe guarding her fawn); Loyal (+1/+0 while one of your leaders is on the field: the Wizard)		
+	46 The Goldfeather Siege (from 41)	Dynamite (Mouse Sapper, Dynamite Packrat); Bulwark (the walls) · Rampart rides with the walls		
+	47 Goldfeather Keep (from 42)	Armourer (each ally you play comes in +0/+N); Hoard (if not on 29) · light: Heavy Metal		
+	48 City I (NEW; BIOME4-D stub)	Encore; Pitchfork, Helmet (if not on 29-30)		
+	49 City II (NEW; BIOME4-D stub)	First Blood + a Quick card (First Blood needs one; skdist2)		
+	50 The Babel Spire	none (the Tower draws on everything learnt)		
+	0a Tutorial (side of 0)	none counted (abilities read ?)		
+	9a The Mycelium Deep (side of 8, opens after 9)	none counted (its Spawn and Venomous On Perish forms wait until after 20)		
+	9b Murgle Mayhem (side of 7, endless)	none (endless)		
+	8a Smugglers' Grotto (side of 3, opens after 8)	none counted (Poison Barbs rides as a Thorns kind)		
+	12a Frigate Rock (NEW side map of 5 Gannet Cliffs, opens after 12)	Dogfighter (its hits and shots +N to Flying; a Cull / Arrow kind, rides free; from 5)		
+	14a The Sunken Grove (side of 6, opens after 14)	none counted		
+	22a The Ice Floes (side of 22)	none counted (Molting → past 40)		
+	31a The Glimmer Depths (side of 31)	none counted (Poison Bolt: the Spitting Spider rides as a Bolt kind)		
+	31b The Deep Dark (side of 31; raid gate, opens after 21)	none counted		
+	31c The Long Burrow (side of 31, endless)	none (endless)		
+	40a The Lava Tubes (submap inside the volcano; was Volcano Lair)	none counted		
+	42a The Great Nesting Grounds (planned side map)	none counted (Evomax eggs and hatchlings)		
+	45a The Scrap Yard (side of 45, opens on clearing 45)	Scrapper line: the Stone pitch rule; Enable, Flux, Overclock (named, not built)		
+				
+				
+Baby	10		Grows into random creature of the same type	
+Burglars	20		Thieve's guild	
+Fossils	30		Living fossils, literal fossils, then growing them into 'lost' creatures	
+Evomax	35		Evolve on top of creatures with powerful cards! Creature can have abilities that benefit the evolved form.	
+Scrap	45		Builds things, scraps for resources	
+Hero	50		Hero cards that have experience	
+Magic	55		Cards that use mana	
+Evil	66		Sacrifices self & allies, curses, rituals	
+Good	77		Prayer, healing circles, consecrated ground	
+Triad	88			
+	99			
+Dragonoids	101			
+Ancients	120			
+				
