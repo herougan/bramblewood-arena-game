@@ -42,7 +42,7 @@ async function once(b, url, rate, rounds){
     const info = await pg.evaluate(js);
     await new Promise(async res=>{ cdp.once('Tracing.tracingComplete', res); await cdp.send('Tracing.end'); }); cdp.off('Tracing.dataCollected', on);
     const P = await pg.evaluate("(()=>{ const f = window.__perf.frames.slice(); window.__perf.frames.length = 0; window.__perf.lt.length = 0; return f; })()");
-    return Object.assign({frames: P.length, fOver33: P.filter(x=> x > 33.5).length, fMax: Math.round(Math.max(0, ...P))}, info, work(evs)); };
+    return Object.assign({frames: P.length, fOver33: P.filter(x=> x > 33.5).length, fP95: Math.round(P.slice().sort((a, b)=> a - b)[Math.floor(P.length*.95)] || 0), /* 2026-12-07 (VFX1207): frame p95 */ fMax: Math.round(Math.max(0, ...P))}, info, work(evs)); };
   if(args.includes('--prof')){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 500}); await cdp.send('Profiler.start'); }
   const idle = await trace(`(async()=>{ window.__perf.on = true; await new Promise(r=> setTimeout(r, 3000)); window.__perf.on = false; return {}; })()`);
   const play = [], resolve = [];
@@ -78,7 +78,7 @@ async function once(b, url, rate, rounds){
   for(let k = 0; k < runs; k++) for(const rate of rates){ const res = await once(b, url, rate, rounds); all.push(res);
     console.log(`  ${path.basename(page)} ${rate}x idle 3 s: cpu ${res.idle.cpu} ms (style ${res.idle.style}/${res.idle.styleN} passes/${res.idle.els} els, layout ${res.idle.layout}, paint ${res.idle.paint}) frames ${res.idle.frames}`);
     for(const ph of ['play', 'resolve']){ const a = res[ph], m = f=> med(a.map(x=> x[f]));
-      console.log(`  ${path.basename(page)} ${rate}x ${ph.padEnd(7)} n=${a.length} median/round: cpu ${m('cpu')} ms (style ${m('style')}/${m('styleN')} passes/${m('els')} els, layout ${m('layout')}, paint ${m('paint')})  longest task ${m('maxTask')}  tasks>50ms ${a.reduce((x, y)=> x + y.over50, 0)}  frames ${m('frames')} >33ms ${a.reduce((x, y)=> x + y.fOver33, 0)} worst ${Math.max(...a.map(x=> x.fMax))}${ph === 'resolve' ? '  wall ' + m('wall') : ''}`); }
+      console.log(`  ${path.basename(page)} ${rate}x ${ph.padEnd(7)} n=${a.length} median/round: cpu ${m('cpu')} ms (style ${m('style')}/${m('styleN')} passes/${m('els')} els, layout ${m('layout')}, paint ${m('paint')})  longest task ${m('maxTask')}  tasks>50ms ${a.reduce((x, y)=> x + y.over50, 0)}  frames ${m('frames')} >33ms ${a.reduce((x, y)=> x + y.fOver33, 0)} p95 ${m('fP95')} worst ${Math.max(...a.map(x=> x.fMax))}${ph === 'resolve' ? '  wall ' + m('wall') : ''}`); }
     if(res.errs.length) console.log('  page errors', res.errs.slice(0, 2)); }
   if(args.includes('--events')){ const t = {}; EVT.forEach(n=> Object.entries(n).forEach(([k, v])=> t[k] = (t[k] || 0) + v)); console.log('trace events on the main thread (inclusive ms, all phases):'); Object.entries(t).sort((x, y)=> y[1] - x[1]).slice(0, 25).forEach(([k, v])=> console.log('  ' + String(Math.round(v)).padStart(7), k)); }
   if(args.includes('--stacks')){ console.log('style (U) / layout (L) passes by the JS that caused them (ms, count):'); Object.entries(STK).sort((a, c)=> c[1].ms - a[1].ms).slice(0, 25).forEach(([k, v])=> console.log('  ' + String(Math.round(v.ms)).padStart(6), String(v.n).padStart(5), k)); }

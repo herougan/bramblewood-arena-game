@@ -2306,3 +2306,58 @@ Plan `docs/design/fx45-2026-12-04.md`, F6 (Heavy Metal) and F7. Two cosmetic eng
 | Heavy Metal (F6) | on each Heavy Metal unit of that side: its 🤘 pip pops (steel ring), a +1 🪨 (or 🔩) drops onto it with a thunk (dust ring, chips) and floats off (heavyClank: a power chord on an anvil) | stone / metal {bonus} |
 | Mountain Climber (F7) | a climber scrambles up three footholds on the card, a dust puff at each step, the 🧗 pip pops at the top (climbScuff: three boot scuffs going up); once a unit a round | climb {uid, hazard} |
 Effects Low: the pip and the +1 / one dust puff and the pip; reduced motion: the pip's 250 ms flash and the cue; Effects None: nothing. The hub's list of Maps 0-40 skills without a look: 2 -> 0. FX.F's once-a-match "+1 ore" badge on a Heavy Metal unit (`resourcePassive`, `PASSIVE_ON`) steps aside for the tick.
+
+## 2026-12-07 additions (package VFX1207): field and map accents, the core loop's juice
+Proposals `docs/design/vfx-proposals-2026-12-06.json` (prop-01 to prop-14 are now `existing`). Code: the `VFX1207` block in `arena_app.js` (`VFX7_LOOKS`, `vfx7Burst`, `vfx1207Round`, `vfx7Hit`, `vfx7Land`, `vfx7Death`, `vfx7End`), CSS `.vfx7-*` in `arena_template.html`, Lab `tools/effects-lab/manifest/vfx1207.js` (ids `fun-vfx1207-<look>`; keys V7 High, V7M Medium, V7L Low). Cosmetic only: no engine change, no new event names; the sound cues are the other agent's.
+**Accents.** One short pass at each round start (never a loop), at most ~12 sprites in one fixed layer over the board (`.vfx7-layer`, CSS-shaped spans moved by WAAPI transform / opacity; no filter, blend mode or canvas): the main map's atmosphere plus up to two of the fight's unique fields, rotating. Effects Medium draws about 60% of the sprites, High all; Low, None, reduced motion and a hidden tab draw none. Every BIOME3 renamed field (`FIELD_AS`) and Tunnel Wind has a look; 14 maps have an atmosphere.
+| Look id | Field / map | What shows |
+|---|---|---|
+| `stillWater` | Still Water (Lilypad Reach) | pale ripples spread on the water |
+| `seaSurge` | Sea Surge (Sea Grotto) | foam bands and spray surge up the board |
+| `cypressKnees` | Cypress Knees (Gatorback Swamp) | low green mist creeps along the floor |
+| `mangroveRoots` | Mangrove Roots (Mangrove Shallows) | drips fall from the roots |
+| `lianas` | Lianas (Canopy) | leaves spiral down from the vines |
+| `stranglerFig` | Strangler Fig (Deep Jungle) | dark leaves drift down |
+| `eyesInWater` | Eyes in the Water (Sable Swampmire) | two pairs of amber eyes blink in the water |
+| `owlCalls` | Owl Calls (Old Bramble) | an owl's eyes blink at the top edge, a feather drifts down |
+| `wolfHowl` | Wolf Howl (Pinewood Taiga) | cold breath and moon glints |
+| `tremors` | Tremors (Eye of the Volcano) | dust shakes loose from above |
+| `echoes` | Echoes (Caves & Alcoves) | rings echo out from the centre |
+| `frogChorus` | Frog Chorus (Murgle Mayhem) | green frogs hop, rings widen on the water |
+| `fernThicket` | Fern Thicket (Redwood Deep) | fronds and spores drift |
+| `prairieGrass` | Prairie Grass (Long Grass) | gold seed streaks blow across |
+| `oceanSwell` | Ocean Swell (Open Blue) | a wide soft swell rolls up the board |
+| `driftingFloes` | Drifting Floes (The Ice Floes) | ice chips slide across |
+| `thinIce` | Thin Ice (Frostfen) | glints crack across the ice |
+| `geyser` | Geyser (Rimefire Springs) | steam columns and hopping droplets |
+| `caveIn` | Cave-in (Caves & Alcoves) | pebbles fall, dust hangs |
+| `waterfallSpray` | Waterfall Spray (Waterfall Gorge) | spray beads rise |
+| `burrowDust` | Burrow Dust (The Long Burrow) | brown dust motes drift |
+| `floodedForest` | Flooded Forest (Jungle River) | teal ripples spread |
+| `jungleDusk` | Jungle Dusk (Deep Jungle) | amber fireflies wander |
+| `glowingFungi` | Glowing Fungi (Deep Jungle) | cyan spores rise |
+| `puffballs` | Puffballs (The Mycelium Deep) | tan spore puffs rise |
+| `monsoon` | Monsoon (Deep Jungle) | slanting rain streaks |
+| `coveTide` | Cove Tide (Smugglers' Grotto) | a foam line runs up, shell glints |
+| `risingWater` | Rising Water (The Sunken Grove) | drops and rings rise |
+| `reflections` | Reflections (The Glimmer Depths) | gold glints flicker |
+| `blackWater` | Black Water (The Deep Dark) | dark bubbles rise |
+| `tunnelWind` | Tunnel Wind (Ice Hollow) | wind streaks blow down toward your side |
+| `map2` | Clovermead: drifting seed fluff (prop-01) | white fluff drifts on the breeze |
+| `map5` | Gannet Cliffs: foam at the cliff foot (prop-11) | foam lines at the floor |
+| `map11` | Old Bramble: moth flutter (prop-02) | three pale moths flutter |
+| `map17` | Savanna Reaches: long grass bends (prop-12) | grass streaks sweep across |
+| `map20` | Pale Desert: heat shimmer (prop-10) | faint bands wobble over the salt |
+| `map21` | Pinewood Taiga: snow slips off the branches (prop-14) | clumps fall from the top |
+| `map23` | Ice Hollow: breath mist and drip glints (prop-03) | a cold mist and a glint down an icicle |
+| `map24` | Frostfen: slow falling snow (prop-04) | large flakes fall |
+| `map26` | Edelweiss Meadow: pollen shimmer (prop-05) | pollen specks twinkle |
+| `map28` | Rimefire Springs: rising steam (prop-06) | steam wisps rise |
+| `map30` | Basalt Steps: cooling glow (prop-13) | embers glow low |
+| `map34` | Waterfall Gorge: spray haze (prop-07) | a faint haze at the rim |
+| `map35` | Bamboo Forest: falling leaves (prop-08) | single leaves spiral down |
+| `map36` | Jungle River: night beetles and low mist (prop-09) | beetle glows blink over mist |
+| `win` | Victory: gold glints | glints sparkle over the board with the sign |
+| `lose` | Defeat: drifting ash | ash falls over the board |
+| `castleDust` | Castle destroyed: rubble dust | dust and rubble at the fallen castle |
+**Core loop (Medium and High).** Hits: 4-7 damage one ring on the target, 8+ (or any castle blow) a bigger ring and, at High, one ray burst, a crit a gold double ring and two ray bursts; light hits unchanged; at most six hit looks in 400 ms. Card landing: a flat dust ring (bigger for a card over 15 Health), two chips at High. Death: a ground ring and rising motes (three at High) beside the death look. Feeble (prop-19): the attacker's tile sags (its own `translate` / `scale`) and a feather drifts down, at Low too. End beat: gold glints on a win, ash on a defeat, rubble dust at a fallen castle. Timing: drawn from the same event the number uses (`flashDmg`, the hitHQ number, `playLandingImpact`, `deathVfx`, `showEndSign`), so it lands with the sound cues.

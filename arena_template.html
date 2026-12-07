@@ -11373,6 +11373,22 @@
 .fx1206-tick{font:900 17px/1 system-ui, sans-serif; color:#e6eef7; white-space:nowrap; text-shadow:0 1px 0 #2b3644, 0 -1px 0 #2b3644, -1px 0 0 #2b3644, 1px 0 0 #2b3644, 0 0 6px #6f8db0;}
 .fx1206-hold{width:18px; height:7px; border-radius:4px 4px 2px 2px; background:linear-gradient(#c9b48a, #8a7350); box-shadow:0 1px 0 #4e3e26, 0 0 0 1px rgba(40,28,14,.45);}
 .fx1206-climber{font:25px/1 system-ui, sans-serif; text-shadow:0 1px 2px rgba(0,0,0,.45);}
+/* 2026-12-07 (package VFX1207): field and map accents: one fixed layer over the board, sprites shaped by CSS and moved by WAAPI transform / opacity (no filter, no blend, no loop) */
+.vfx7-layer{position:fixed; z-index:30; pointer-events:none; overflow:hidden; contain:layout paint;}
+.vfx7-s{position:absolute; display:block; opacity:0; pointer-events:none;} /* no will-change: the animation promotes a sprite for as long as it runs */
+.vfx7-dot{border-radius:50%; background:radial-gradient(circle, var(--c) 0 38%, transparent 72%);}
+.vfx7-ring{border-radius:50%; border:1.5px solid var(--c); box-sizing:border-box;}
+.vfx7-wisp{border-radius:50%; background:radial-gradient(ellipse, var(--c) 0, transparent 68%);}
+.vfx7-leaf{border-radius:0 100% 0 100%; background:var(--c); box-shadow:0 0 0 1px rgba(0,0,0,.18);}
+.vfx7-glint{background:linear-gradient(90deg, transparent 42%, var(--c) 50%, transparent 58%) center / 100% 2px no-repeat, linear-gradient(0deg, transparent 42%, var(--c) 50%, transparent 58%) center / 2px 100% no-repeat; border-radius:50%;}
+.vfx7-streak{border-radius:2px; background:linear-gradient(var(--c), transparent);}
+.vfx7-band{border-radius:50%; background:linear-gradient(90deg, transparent, var(--c) 30%, var(--c) 70%, transparent);}
+.vfx7-chip{border-radius:30% 55% 35% 50%; background:linear-gradient(135deg, #fff, var(--c)); box-shadow:0 0 0 1px rgba(60,90,120,.25);}
+.vfx7-eye{border-radius:50%; background:var(--c); box-shadow:0 0 6px var(--c), 12px 0 0 0 var(--c), 12px 0 6px var(--c);}
+.vfx7-rays{width:44px; height:44px; border-radius:50%; background:repeating-conic-gradient(var(--c) 0 5deg, transparent 5deg 30deg); -webkit-mask-image:radial-gradient(circle, transparent 28%, #000 38%, transparent 70%); mask-image:radial-gradient(circle, transparent 28%, #000 38%, transparent 70%);}
+.vfx7-dust{width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #e6d6b4 0 35%, rgba(230,214,180,0) 72%);}
+.vfx7-mote{width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #fff 0 25%, rgba(235,240,255,.9) 45%, rgba(200,210,255,0) 75%);}
+.vfx7-feather{width:7px; height:16px; border-radius:50% 50% 50% 50% / 80% 80% 20% 20%; background:linear-gradient(90deg, #f4efe4, #d7cdb8); box-shadow:0 0 0 1px rgba(90,80,60,.35);}
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}
