@@ -180,6 +180,12 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-07 21:28 Owner: continue
+Verbatim (21:28): "continue"
+- [ ] ART26 retry (the owner's computer is linked again): battlefield backgrounds, battle scenes, board frame candidates
+- [ ] ENGPREV1: the engine's swing-target function shared by the combat loop and the landing preview
+- Background: the full test suite on the released build 222cebd2b
+
 ## 12-07 14:13 Owner: one more effect / shader, more background art, end at 16:00
 Verbatim (14:12): "Nice!"
 Verbatim (14:13): "Do one additional vfx/card vfx/shader and more art generation for backgrounds, boundary, battlefield backgrounds, aiming to end at 1600"
