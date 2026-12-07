@@ -5714,6 +5714,8 @@ async function fetchTxns(){
    small VFX helpers shared by the Play view.
    ============================================================ */
 const SFX_THROTTLE = {}; // last-played times for the throttled cues (2026-10-14)
+// 2026-12-07 (package SFX1207): the master bus's glue compressor and its limiter (SoundKit busOf)
+const SFX_DYN = {comp: {threshold: -14, knee: 10, ratio: 2.5, attack: 0.005, release: 0.2}, lim: {threshold: -3, knee: 0, ratio: 20, attack: 0.001, release: 0.06}};
 // 2026-11-07 (package UI27 #15, owner 08:54: "No effects or sounds while the tab is out of focus (they pile up and play at once on return)"): the page
 // is "away" while the tab is hidden, and for UI27_BACK_MS after it shows again. While hidden the browser draws no frames, so GSAP's timelines (and
 // the timer-driven cues of a fight) wait, then all catch up in the first frames back: the sounds and effects asked for meanwhile played at once.
@@ -5750,17 +5752,48 @@ const SoundKit = (()=>{
   try{ const v = localStorage.getItem('bw_musicVolume'); if(v!=null) musicVolume = Math.max(0, Math.min(1, parseFloat(v))); }catch(e){}
   // Stereo position (2026-10-05): cues fired inside SoundKit.at(pan, fn) are panned to where the
   // action is on screen (−1 left … +1 right), so a hit on the far column sounds over there.
-  let curPan = 0;
+  let curPan = 0, curHQ = false;
   function outNode(c){
-    if(!curPan || !c.createStereoPanner) return c.destination;
-    const p = c.createStereoPanner(); p.pan.value = curPan; p.connect(c.destination); return p;
+    const d = busOf(c).fx;
+    if(!curPan || !c.createStereoPanner) return d;
+    const p = c.createStereoPanner(); p.pan.value = curPan; p.connect(d); return p;
   }
+  // 2026-12-07 (package SFX1207): the mixer's Master level and Reduced sound (no ambience, no reverb, fewer cues at once), saved with the other levels.
+  let masterVolume = 1, reducedSound = false;
+  try{ const v = parseFloat(localStorage.getItem('bw_masterVolume')); if(isFinite(v)) masterVolume = Math.max(0, Math.min(1, v)); reducedSound = localStorage.getItem('bw_soundReduced') === '1'; }catch(e){}
+  // 2026-12-07 (package SFX1207): one bus for every sound: groups fx / music / amb -> master -> soft compressor -> limiter -> speakers, and a
+  // small reverb (a synthesized 1.2 s impulse, built when the page is idle) that only the cues in VERB send to.
+  let BUS = null;
+  function dynMakeup(d){ return Math.pow(Math.pow(10, -(d.threshold - d.threshold / d.ratio) / 20), 0.6); } // Blink's (1 / curve(0 dB))^0.6, knee left out: about
+  function busOf(c){
+    if(BUS && BUS.c === c) return BUS;
+    const master = c.createGain(), comp = c.createDynamicsCompressor(), lim = c.createDynamicsCompressor(), trim = c.createGain(), trim2 = c.createGain();
+    master.gain.value = masterVolume;
+    const D = SFX_DYN; Object.keys(D.comp).forEach(k=> comp[k].value = D.comp[k]); Object.keys(D.lim).forEach(k=> lim[k].value = D.lim[k]);
+    trim.gain.value = 1 / dynMakeup(D.comp); trim2.gain.value = 1 / dynMakeup(D.lim); // the browsers' compressor adds its own makeup gain; taken back
+    master.connect(comp); comp.connect(trim); trim.connect(lim); lim.connect(trim2); trim2.connect(c.destination);
+    const grp = ()=>{ const g = c.createGain(); g.connect(master); return g; };
+    const b = BUS = {c, master, comp, lim, fx: grp(), music: grp(), amb: grp(), verb: null};
+    const mk = ()=>{ try{ if(BUS !== b) return;
+      const n = Math.floor(c.sampleRate * 1.2), buf = c.createBuffer(2, n, c.sampleRate);
+      for(let ch = 0; ch < 2; ch++){ const d = buf.getChannelData(ch); let lp = 0; for(let i = 0; i < n; i++){ lp = lp * 0.7 + (Math.random() * 2 - 1) * 0.3; const e = 1 - i / n; d[i] = lp * e * e * e * Math.min(1, i / 64); } }
+      const v = c.createConvolver(); v.buffer = buf; const wet = c.createGain(); wet.gain.value = 0.5; v.connect(wet); wet.connect(master); b.verb = v; }catch(e){}
+      warmNext(); };
+    // the long cues' buffers are baked ahead, one an idle moment, so the fight's end never waits on them
+    const idle = f=> typeof requestIdleCallback === 'function' ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 800);
+    const warmNext = ()=>{ const fn = WARM.shift(); if(!fn || BUS !== b) return; idle(()=>{ warming = true; try{ fn(); }catch(e){} finally{ warming = false; } warmNext(); }); };
+    idle(mk);
+    return b;
+  }
+  // the big moments dip the ambience to `keep` (the music less) for holdMs, then ease back
+  function duckBus(keep, holdMs){ const b = BUS; if(!b) return; const t = b.c.currentTime, hold = (holdMs || 300) / 1000;
+    [[b.amb, keep], [b.music, Math.min(1, keep + 0.3)]].forEach(([g, k])=>{ try{ g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(k, t, 0.03); g.gain.setTargetAtTime(1, t + hold, 0.3); }catch(e){} }); }
   function acRaw(){ if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } } return ctx; }
   // 2026-11-07 (package UI27 #15, owner 08:54: "No effects or sounds while the tab is out of focus (they pile up and play at once on return)"): every
   // cue gets its context here, so a cue asked for while the page is hidden (or in the first moments back, when GSAP's paused timelines catch up and
   // fire their callbacks all at once) is skipped, not queued. The music and the ambience use audioContext() (ungated); the music already fades out
   // while hidden.
-  function ac(){ return ui27Away() ? null : acRaw(); }
+  function ac(){ return ui27Away() || masterVolume <= 0 ? null : acRaw(); } // 2026-12-07 (SFX1207): nothing is built at Master 0
   // 2026-11-18 (package FXAUD2): the music and ambience schedulers kept running with the tab hidden (only their master gain faded to 0): suspend the whole
   // context while hidden (the OS audio thread sleeps too) and resume it on return, only if we suspended it.
   try{ if(typeof document !== 'undefined'){ let hiddenSuspend = false;
@@ -5795,7 +5828,13 @@ const SoundKit = (()=>{
     if(activeNodes.size >= MAX_VOICES){ const old = activeNodes.values().next().value; try{ old.stop(); }catch(e){} activeNodes.delete(old); }
     activeNodes.add(node);
     node.addEventListener('ended', ()=> activeNodes.delete(node));
+    if(cue){ cue.nodes.push(node); cue.end = Math.max(cue.end, end || 0); } // 2026-12-07 (SFX1207): the cue it belongs to (cueGate)
   }
+  // 2026-12-07 (package SFX1207): the cue being played (cueGate sets it): its pitch / timing offset, reverb send and nodes. A cue built
+  // outside SoundKit (FX.H, FX.V from SoundKit.prim) gets one pitch offset per burst of calls instead.
+  let cue = null, burstAt = -1e9, burstJ = 1;
+  const JITTER = 0.025;
+  function burstJitter(){ const now = Date.now(); if(now - burstAt > 4) burstJ = 1 + (Math.random() * 2 - 1) * JITTER; burstAt = now; return burstJ; }
   const ENV_FLOOR = 0.0001;
   // the old automation's shape: 0.0001 -> peak (exponential) over `att`, then -> 0.0001 (exponential) at `dur`, silent after
   function envAt(t, att, dur, peak){
@@ -5821,11 +5860,15 @@ const SoundKit = (()=>{
     BAKED.set(key, b); if(BAKED.size > BAKED_MAX) BAKED.delete(BAKED.keys().next().value);
     return b;
   }
+  let warming = false, WARM = []; // 2026-12-07 (SFX1207): while warming a cue only bakes its buffers (busOf)
   function playBuf(c, buf, gain, delay){ // one cue's buffer, played through a static gain (fire and forget)
+    if(warming) return;
     const src = c.createBufferSource(); src.buffer = buf;
     const g = c.createGain(); g.gain.value = gain;
     src.connect(g); g.connect(outNode(c));
-    const t0 = c.currentTime + (delay || 0); src.start(t0); track(src, t0 + buf.length / c.sampleRate);
+    const j = cue ? cue.j : burstJitter(); if(j !== 1) src.playbackRate.value = j; // 2026-12-07 (SFX1207): repeats never sound identical
+    if(cue && cue.verb && !reducedSound && BUS && BUS.verb){ const s = c.createGain(); s.gain.value = cue.verb; g.connect(s); s.connect(BUS.verb); }
+    const t0 = c.currentTime + (delay || 0) + (cue ? cue.dt : 0); src.start(t0); track(src, t0 + buf.length / c.sampleRate / j);
   }
   function osc2buf(c, f0, f1, dur, type, att){
     const sr = c.sampleRate, len = Math.max(1, Math.floor(sr * (dur + 0.02))), d = new Float32Array(len);
@@ -5842,6 +5885,12 @@ const SoundKit = (()=>{
     if(vol<=0) return;
     const c = ac(); if(!c) return;
     playBuf(c, bakedBuf(c, 't' + freq + '|' + dur + '|' + (type || 'sine'), ()=> osc2buf(c, freq, freq, dur, type || 'sine', 0.01)), (gainPeak||0.15)*vol, delay||0);
+  }
+  // 2026-12-07 (package SFX1207): a tone with a slow attack (att s), for swells, strings and pads under the richer cues
+  function swell(freq, dur, type, gainPeak, delay, att){
+    if(sfxVolume<=0) return;
+    const c = ac(); if(!c) return;
+    playBuf(c, bakedBuf(c, 'w' + freq + '|' + dur + '|' + (type || 'sine') + '|' + att, ()=> osc2buf(c, freq, freq, dur, type || 'sine', att || 0.08)), (gainPeak||0.1)*sfxVolume, delay||0);
   }
   function noise(dur, gainPeak){
     if(sfxVolume<=0) return;
@@ -5963,7 +6012,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
-  return {
+  const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
     // talks to get/setSfxVolume directly), kept only in case an external caller still does.
     isMuted(){ return sfxVolume<=0; },
@@ -5985,6 +6034,24 @@ const SoundKit = (()=>{
     // from instead of silently defaulting to full blast the day it ships.
     getMusicVolume(){ return musicVolume; },
     audioContext(){ return acRaw(); }, // UI27 #15: ungated (music, ambience); the cues above use ac()
+    // 2026-12-07 (package SFX1207): the mixer. dest(group) is where the music ('music') and the ambience ('amb') connect, so they share the master bus.
+    getMasterVolume(){ return masterVolume; },
+    setMasterVolume(v){
+      masterVolume = Math.max(0, Math.min(1, Number(v) || 0));
+      try{ localStorage.setItem('bw_masterVolume', String(masterVolume)); }catch(e){}
+      if(BUS) try{ BUS.master.gain.setTargetAtTime(masterVolume, BUS.c.currentTime, 0.05); }catch(e){}
+      if(masterVolume <= 0) this.stopAll();
+      try{ if(typeof Ambience !== 'undefined') Ambience.refresh(); }catch(e){}
+    },
+    getReducedSound(){ return reducedSound; },
+    setReducedSound(on){
+      reducedSound = !!on;
+      try{ localStorage.setItem('bw_soundReduced', reducedSound ? '1' : '0'); }catch(e){}
+      try{ if(typeof Ambience !== 'undefined') Ambience.refresh(); }catch(e){}
+    },
+    dest(group, c){ if(c && c !== ctx) return null; c = c || acRaw(); if(!c) return null; const b = busOf(c); return b[group] || b.fx; }, // another context (an offline render) plays direct
+    duck: duckBus,
+    stats(){ return Object.assign({live: live.length, nodes: activeNodes.size, cap: reducedSound ? CUE_CAP_REDUCED : CUE_CAP}, stats); },
     setMusicVolume(v){
       musicVolume = Math.max(0, Math.min(1, v));
       try{ localStorage.setItem('bw_musicVolume', String(musicVolume)); }catch(e){}
@@ -6002,6 +6069,15 @@ const SoundKit = (()=>{
       activeNodes.forEach(node=>{ if(lim != null && node.__end && node.__end <= lim) return; try{ node.stop(); }catch(e){} activeNodes.delete(node); });
     },
     hit(){ tone(180,0.12,'square',0.1); },
+    // 2026-12-07 (package SFX1207): the UI's own sounds (cues 1-3: a soft wooden tick, a faint leaf brush, a paper slide; wired below SoundKit),
+    // and the fight's end under the Songbook's sting (a warm swelling major chord with a chime / a low falling sigh), heard even with the music off.
+    uiClick(){ fnoise(0.025, 0.045, {type:'bandpass', freq:2400, q:1.5, attack:0.001}); sweep(900, 600, 0.03, 'triangle', 0.03); },
+    uiHover(){ fnoise(0.05, 0.02, {type:'bandpass', freq:3600, freqEnd:5200, q:1.2, attack:0.015}); },
+    uiBack(){ fnoise(0.12, 0.035, {type:'bandpass', freq:2600, freqEnd:1200, q:0.9, attack:0.02}); sweep(500, 380, 0.06, 'triangle', 0.02, 0.05); },
+    victory(){ [[262, 0], [330, 0.08], [392, 0.16], [523, 0.26]].forEach(([f, d])=> swell(f, 1.2, 'triangle', 0.05, d, 0.12));
+      [1047, 1319, 1568, 2093].forEach((f, i)=> tone(f, 0.6, 'sine', 0.022, 0.45 + i*0.07)); fnoise(1.2, 0.022, {type:'bandpass', freq:800, freqEnd:2600, q:0.7, attack:0.5}); },
+    defeat(){ sweep(196, 174.6, 1.4, 'triangle', 0.05); sweep(147, 131, 1.6, 'sine', 0.05, 0.1); swell(98, 1.8, 'sine', 0.05, 0.2, 0.4);
+      fnoise(1.2, 0.022, {type:'lowpass', freq:600, freqEnd:200, attack:0.4}); },
     // Richer hits (2026-10-05): a felt-and-wood thwack with a little random pitch so a long
     // exchange doesn't sound like one sample on repeat; heavy blows add a low boom and a crack.
     // 2026-10-16 (user: "The normal attack sounds - i dont hear the sound. Only big hits."): the normal hit was all below ~1.4 kHz (a
@@ -6018,6 +6094,11 @@ const SoundKit = (()=>{
         sweep(95*j, 42, 0.26, 'sine', 0.16, 0.01);
         fnoise(0.05, 0.10, {type:'highpass', freq:2600, attack:0.001, crackle:0.08, delay:0.005});
       }
+      // 2026-12-07 (package SFX1207): a castle hit is a stone thud, a dust burst and a few settling stones; heavy blows dip the ambience
+      if(curHQ){ fnoise(0.34, 0.12, {type:'lowpass', freq:520, freqEnd:80, attack:0.003}); sweep(78, 34, 0.38, 'sine', 0.13, 0.01);
+        fnoise(0.45, 0.04, {type:'bandpass', freq:1700, freqEnd:600, q:0.8, crackle:0.06, attack:0.03, delay:0.05});
+        [0.16, 0.27].forEach((d, i)=> fnoise(0.05, 0.05 - i*0.015, {type:'lowpass', freq:900, attack:0.002, delay:d})); }
+      if(heavy || curHQ) duckBus(0.5, 350);
     },
     // Hero (2026-10-05): a crystal forming (glassy shimmer + a ringing ping), and a level-up
     // flourish (rising bell arpeggio over a soft swell).
@@ -6075,7 +6156,8 @@ const SoundKit = (()=>{
       fnoise(0.12, 0.05, {type:'highpass', freq:4000, attack:0.002, crackle:0.03});
     },
     // Deck riffle (2026-10-06): the two halves of a deck riffled together — a quick run of papery ticks.
-    riffle(){ for(let i = 0; i < 14; i++) fnoise(0.025, 0.04, {type:'bandpass', freq:2600 + Math.random()*900, q:1.2, attack:0.002, delay:i*0.032 + (i>6 ? 0.18 : 0)}); fnoise(0.09, 0.05, {type:'lowpass', freq:900, attack:0.004, delay:0.72}); },
+    // 2026-12-07 (package SFX1207): random pitches here, in iceShatter, geiger and splash come in a few steps, so their baked buffers are reused (BAKED)
+    riffle(){ for(let i = 0; i < 14; i++) fnoise(0.025, 0.04, {type:'bandpass', freq:2600 + Math.floor(Math.random()*4)*300, q:1.2, attack:0.002, delay:i*0.032 + (i>6 ? 0.18 : 0)}); fnoise(0.09, 0.05, {type:'lowpass', freq:900, attack:0.004, delay:0.72}); },
     // Leader fanfare (2026-10-06): a short rising brass-like triad when the leader takes the field.
     // Day / night calls (2026-10-10, user: "When day turns to night, a wolf sound plays ... When it turns day, a rooster
     // crows"): synthesised like the rest. A howl is a sine gliding up and falling away with a slow vibrato, two wolves
@@ -6211,11 +6293,14 @@ const SoundKit = (()=>{
     at(where, fn){
       let pan = typeof where === 'number' ? where : 0;
       if(where && where.getBoundingClientRect){ const r = where.getBoundingClientRect(); pan = ((r.left + r.width/2)/Math.max(1, innerWidth))*2 - 1; }
-      const prev = curPan; curPan = Math.max(-1, Math.min(1, pan*0.7));
-      try{ fn(); } finally { curPan = prev; }
+      const prev = curPan, prevHQ = curHQ; curPan = Math.max(-1, Math.min(1, pan*0.7));
+      curHQ = !!(where && where.closest && where.closest('[data-hq]')); // 2026-12-07 (SFX1207): a hit on a castle adds its stone layer (hitAt)
+      try{ fn(); } finally { curPan = prev; curHQ = prevHQ; }
     },
-    death(){ tone(90,0.3,'sawtooth',0.12); },
-    gold(){ /* 2026-10-08: sparkly — a quick rising glitter of bell tones */ tone(1568,0.07,'triangle',0.09); tone(2093,0.08,'sine',0.08,0.035); tone(2637,0.09,'sine',0.07,0.07); tone(3136,0.12,'sine',0.055,0.105); tone(4186,0.18,'sine',0.035,0.14); tone(3520,0.16,'sine',0.03,0.2); },
+    // 2026-12-07 (package SFX1207): a unit perishes: a soft falling thump, a puff of leaves and a sigh (was one 90 Hz saw)
+    death(){ const v = Math.floor(Math.random()*3); sweep(150 - v*12, 58, 0.26, 'sine', 0.11); fnoise(0.09, 0.07, {type:'lowpass', freq:620, freqEnd:160, attack:0.004});
+      fnoise(0.32, 0.05, {type:'bandpass', freq:3200, freqEnd:1500, q:0.9, crackle:0.05, attack:0.05, delay:0.08}); sweep(520, 250, 0.24, 'triangle', 0.022, 0.05); }, // the variant only picks the short sweeps' pitch (cheap to bake)
+    gold(){ /* 2026-10-08: sparkly — a quick rising glitter of bell tones; 2026-12-07 (SFX1207): over a coin clink and a leaf rustle */ tone(2960,0.16,'sine',0.03); tone(4380,0.1,'sine',0.014,0.004); fnoise(0.14, 0.022, {type:'bandpass', freq:3400, q:0.8, attack:0.01, crackle:0.03}); tone(1568,0.07,'triangle',0.09); tone(2093,0.08,'sine',0.08,0.035); tone(2637,0.09,'sine',0.07,0.07); tone(3136,0.12,'sine',0.055,0.105); tone(4186,0.18,'sine',0.035,0.14); tone(3520,0.16,'sine',0.03,0.2); },
     // Card unlocking (2026-09-22, style-guide enforcement pass): a brand-new card is a bigger,
     // rarer reward moment than the routine "level up a card you already own" pack outcome, but
     // both were calling the exact same shared starFallVfx.celebrate() -> SoundKit.gold() "cha-
@@ -6232,10 +6317,18 @@ const SoundKit = (()=>{
     // noise tail than unlock's, since this is meant to read as "ongoing shine," not a hard ding.
     prestigeTone(){ tone(1200,0.06,'sine',0.08); tone(900,0.07,'sine',0.07,0.06); tone(1500,0.09,'sine',0.075,0.13); tone(1900,0.13,'sine',0.06,0.21); noise(0.22,0.04); },
     grace(){ tone(660,0.16,'sine',0.1); tone(990,0.18,'sine',0.08,0.06); },
-    draw(){ tone(520,0.07,'sine',0.06); },
-    buzz(){ for(let i=0;i<3;i++) tone(220+i*30,0.09,'sawtooth',0.05,i*0.05); },
+    // 2026-12-07 (package SFX1207): a card slides off the stack (a papery swish and a soft tick); a unit emerges (an earthy pop, a rising
+    // shimmer and a little wing buzz, as most spawns are broods and swarms)
+    draw(){ fnoise(0.13, 0.05, {type:'bandpass', freq:1500, freqEnd:3400, q:1.1, attack:0.04}); tone(520, 0.05, 'sine', 0.03, 0.1); },
+    buzz(){ fnoise(0.1, 0.06, {type:'lowpass', freq:500, freqEnd:1400, attack:0.01}); sweep(220, 440, 0.12, 'triangle', 0.05);
+      [0, 0.05, 0.1].forEach((d, i)=> tone(880 + i*220, 0.08, 'sine', 0.022, 0.08 + d)); for(let i = 0; i < 5; i++) tone(i % 2 ? 250 : 230, 0.03, 'sawtooth', 0.012, 0.04 + i*0.034); },
     drip(){ tone(700,0.05,'sine',0.09); tone(500,0.08,'sine',0.06,0.09); },
-    clang(){ tone(1400,0.06,'square',0.1); noise(0.05,0.06); },
+    // 2026-12-07 (package SFX1207): a struck plate: four inharmonic partials ringing out over a knock and a grit tick (was a square blip)
+    clang(){ [[620, 0.3, 0.07], [1612, 0.2, 0.04], [2666, 0.14, 0.025], [3990, 0.09, 0.012]].forEach(([f, d, g])=> tone(f, d, 'sine', g)); tone(310, 0.07, 'triangle', 0.06);
+      fnoise(0.05, 0.07, {type:'highpass', freq:3000, attack:0.001, crackle:0.05}); },
+    // Thorns: a bramble scratch with a prick, then the attacker's flinch
+    thornsTone(){ fnoise(0.09, 0.08, {type:'highpass', freq:3200, freqEnd:1600, q:1.2, crackle:0.12, attack:0.003}); sweep(1800, 900, 0.04, 'triangle', 0.04, 0.01);
+      tone(110, 0.1, 'triangle', 0.08, 0.03); fnoise(0.05, 0.04, {type:'lowpass', freq:600, attack:0.002, delay:0.03}); },
     // 2026-10-16 (user: "There is a konk sound, to represent the attacker hit 'metal'."): Armor took some of a hit: a hollow metal
     // "konk", a low knock with inharmonic overtones (x2.6, x4.3, like a struck plate) and a tiny tick of grit, quickly damped.
     konk(){ tone(410,0.16,'triangle',0.12); tone(1066,0.11,'sine',0.055,0.004); tone(1763,0.07,'sine',0.03,0.006); tone(205,0.09,'sine',0.05); noise(0.025,0.035); },
@@ -6291,13 +6384,14 @@ const SoundKit = (()=>{
     fireBreath(ms){ const d = Math.max(0.35, (ms||520)/1000); fnoise(d, 0.11, {type:'lowpass', freq:380, freqEnd:1600, q:0.8, attack:0.06}); fnoise(d*0.9, 0.05, {type:'bandpass', freq:2200, freqEnd:900, q:0.6, crackle:0.12, attack:0.05, delay:0.05}); sweep(110, 60, d, 'sawtooth', 0.03); },
     roar(){ fnoise(0.6, 0.09, {type:'lowpass', freq:600, freqEnd:200, q:1.2, attack:0.05}); sweep(160, 70, 0.55, 'sawtooth', 0.05); },
     growl(){ tone(80,0.35,'sawtooth',0.09); },
-    play(){ tone(440,0.09,'triangle',0.08); },
+    play(){ /* 2026-12-07 (SFX1207): a card slapped on felt over a wood thump */ fnoise(0.05, 0.09, {type:'bandpass', freq:2200, freqEnd:900, q:0.9, attack:0.002});
+      fnoise(0.09, 0.08, {type:'lowpass', freq:700, freqEnd:180, attack:0.003, delay:0.01}); sweep(190, 110, 0.09, 'sine', 0.08, 0.01); tone(440, 0.07, 'triangle', 0.025, 0.02); },
     exile(){ tone(300,0.2,'sine',0.07); tone(200,0.22,'sine',0.05,0.08); },
     launch(){ tone(950,0.05,'sine',0.06); tone(1300,0.05,'sine',0.045,0.03); },
     // ---- 2026-10-05 SFX pass (sfx-cue-sheet.md; "mixed" direction: organic body, a touch of chip) ----
     // Bow loosed: a plucked string (fast-decaying triangle dropping an octave) and an air whoosh.
     arrowLoose(fire){
-      sweep(330, 150, 0.16, 'triangle', 0.12);
+      sweep(330, 150, 0.16, 'triangle', 0.12); sweep(990, 450, 0.1, 'sine', 0.035); // 2026-12-07 (SFX1207): the string's bright harmonic, the twang
       fnoise(0.22, 0.10, {type:'bandpass', freq:2600, freqEnd:700, q:1.4, attack:0.02, delay:0.02});
       if(fire) fnoise(0.32, 0.07, {type:'highpass', freq:1800, crackle:0.04, attack:0.03, delay:0.03});
     },
@@ -6347,6 +6441,7 @@ const SoundKit = (()=>{
     // Castle falls: a long rumble with stones settling.
     castleCollapse(){
       fnoise(1.4, 0.16, {type:'lowpass', freq:220, freqEnd:70, q:0.8, attack:0.05});
+      fnoise(1.1, 0.045, {type:'bandpass', freq:1400, freqEnd:500, q:0.7, crackle:0.08, attack:0.1, delay:0.2}); // 2026-12-07 (SFX1207): rubble and dust
       [0.12, 0.35, 0.55, 0.8].forEach((d,i)=> fnoise(0.12, 0.12 - i*0.02, {type:'lowpass', freq:700, freqEnd:180, attack:0.004, delay:d}));
       sweep(110, 45, 0.9, 'sine', 0.12, 0.05);
     },
@@ -6355,11 +6450,14 @@ const SoundKit = (()=>{
       fnoise(0.05, 0.10, {type:'bandpass', freq:1500, q:3, attack:0.002});
       tone(880, 0.16, 'triangle', 0.08, 0.04); tone(1320, 0.22, 'triangle', 0.07, 0.11);
     },
-    dodge(){ tone(1100,0.05,'triangle',0.05); tone(700,0.05,'triangle',0.04,0.04); },
-    shield(){ tone(500,0.08,'square',0.08); tone(760,0.09,'square',0.06,0.04); },
+    // 2026-12-07 (package SFX1207): a dodge is a wing whoosh past the blow; a Shield is a soft barrier "fwump" with a ring (were two blips each)
+    dodge(){ fnoise(0.2, 0.07, {type:'bandpass', freq:900, freqEnd:3200, q:1.6, attack:0.06}); fnoise(0.12, 0.03, {type:'bandpass', freq:2600, freqEnd:1200, q:2, attack:0.02, delay:0.12});
+      tone(1100, 0.05, 'triangle', 0.03, 0.04); tone(700, 0.05, 'triangle', 0.025, 0.08); },
+    shield(){ fnoise(0.18, 0.05, {type:'bandpass', freq:600, freqEnd:2400, q:2, attack:0.05}); tone(130, 0.12, 'sine', 0.07); tone(392, 0.25, 'triangle', 0.05, 0.03); tone(588, 0.3, 'sine', 0.035, 0.06); },
     pickup(){ tone(320,0.045,'sine',0.05); tone(460,0.05,'sine',0.045,0.03); },
     // A quick swooshy up-then-settle pair for the 3D card-flip reveal (Task list item 4).
-    cardFlip(){ tone(500,0.09,'sine',0.06); tone(760,0.07,'sine',0.05,0.09); },
+    cardFlip(){ /* 2026-12-07 (SFX1207): two crisp paper flicks over the old two notes */ fnoise(0.05, 0.07, {type:'bandpass', freq:3000, freqEnd:5200, q:1.3, attack:0.003});
+      fnoise(0.07, 0.05, {type:'bandpass', freq:2400, freqEnd:1400, q:1.1, attack:0.004, delay:0.06}); tone(500, 0.07, 'sine', 0.035, 0.02); tone(760, 0.07, 'sine', 0.03, 0.09); },
     // Deck code copy/import (2026-09-21): two short, UI-flavored cues distinct from any in-match
     // sound — a bright, tidy "snip" for copying (something short and complete was captured), and
     // a rounder two-note "arrival" chime for a successful import (something new just appeared),
@@ -6396,22 +6494,27 @@ const SoundKit = (()=>{
     shedTone(){ fnoise(0.22,0.05,{type:'bandpass', freq:3200, freqEnd:1800, q:0.9, crackle:0.35, attack:0.01}); },
     thawTone(){ tone(1400,0.04,'sine',0.05); tone(1000,0.05,'sine',0.045,0.08); tone(760,0.07,'sine',0.04,0.17); },
     prayerTone(){ tone(784,0.2,'triangle',0.05); tone(1175,0.26,'sine',0.035,0.06); },
-    recoilTone(){ tone(110,0.1,'triangle',0.09); noise(0.04,0.04); },
-    shieldTone(){ tone(440,0.07,'triangle',0.06); tone(660,0.12,'sine',0.05,0.05); },
+    recoilTone(){ tone(110,0.1,'triangle',0.09); fnoise(0.06, 0.05, {type:'lowpass', freq:800, freqEnd:200, attack:0.002}); },
+    shieldTone(){ fnoise(0.12, 0.035, {type:'bandpass', freq:1200, freqEnd:3200, q:3, attack:0.03}); tone(440, 0.12, 'triangle', 0.055); tone(660, 0.22, 'sine', 0.045, 0.05); tone(1320, 0.18, 'sine', 0.012, 0.07); }, // 2026-12-07 (SFX1207): + a glassy shimmer
     stunPlayerTone(){ tone(196,0.35,'sine',0.08); tone(392,0.3,'sine',0.04,0.02); tone(147,0.4,'sine',0.06,0.3); }, // a bell toll: the enemy player skips a turn
     curseTickTone(){ tone(150,0.12,'sawtooth',0.05); fnoise(0.15,0.03,{type:'lowpass', freq:900, freqEnd:300}); },
     strangleTone(){ sweep(260,180,0.16,'sawtooth',0.045); fnoise(0.12,0.025,{type:'bandpass', freq:500, q:2, delay:0.04}); },
     stunTone(){ tone(150,0.22,'square',0.08); },
     curse(){ tone(360,0.1,'sawtooth',0.06); tone(260,0.13,'sawtooth',0.05,0.05); },
-    poisonApply(){ tone(520,0.08,'sine',0.06); tone(360,0.1,'sine',0.05,0.05); },
+    // 2026-12-07 (package SFX1207): Poison lands as a wet glop with two rising bubbles and a fizz; its tick bubbles (three plops, one of three pitches)
+    poisonApply(){ fnoise(0.16, 0.07, {type:'lowpass', freq:700, freqEnd:240, q:3, attack:0.01}); sweep(260, 520, 0.07, 'sine', 0.07, 0.02); sweep(340, 700, 0.06, 'sine', 0.05, 0.1);
+      fnoise(0.22, 0.02, {type:'highpass', freq:3800, crackle:0.06, attack:0.05, delay:0.06}); },
     boom(){ tone(70,0.28,'sawtooth',0.16); noise(0.22,0.14); },
     buffUp(){ tone(500,0.08,'triangle',0.08); tone(700,0.09,'triangle',0.07,0.05); },
     // Poison tick (item #1, 2026-09-16): a little cluster of quick rising "bloop" tones,
     // meant to read as bubbling rather than the old flat two-note drip — replaces drip()
     // as the poisonTick cue (drip() itself is kept, unused, rather than deleted, in case a
     // future effect wants the old plain sound back).
-    bubble(){ tone(360,0.05,'sine',0.055); tone(460,0.05,'sine',0.05,0.045); tone(600,0.06,'sine',0.045,0.09); },
-    bleedTick(){ tone(230,0.07,'sawtooth',0.07); tone(150,0.08,'sawtooth',0.05,0.05); },
+    bubble(){ const v = Math.floor(Math.random()*3); [0, 0.06, 0.13].forEach((d, i)=> sweep(240 + v*40 + i*70, 520 + v*60 + i*120, 0.055, 'sine', 0.055 - i*0.008, d));
+      fnoise(0.18, 0.04, {type:'lowpass', freq:500, freqEnd:180, q:4, attack:0.02}); },
+    // 2026-12-07 (package SFX1207): Bleed's tick is a wet pulse and a drip or two (was two saw blips)
+    bleedTick(){ const v = Math.floor(Math.random()*3); fnoise(0.12, 0.07, {type:'lowpass', freq:650, freqEnd:150, q:5, attack:0.008}); sweep(160, 90, 0.1, 'sine', 0.06);
+      sweep(1000 + v*120, 600 + v*60, 0.06, 'sine', 0.045, 0.12); if(v) sweep(900 + v*100, 560, 0.06, 'sine', 0.025, 0.3); },
     // Bleed APPLY (2026-09-21, Skills/VFX/SFX audit): the "Bleed opposite" custom-trigger
     // action pushes a statusFx{kind:'bleed'} event the moment a fresh bleed stack lands —
     // this was completely silent (no sound, no float) before this fix, the same class of gap
@@ -6419,7 +6522,8 @@ const SoundKit = (()=>{
     // poisonApply()'s own apply-vs-tick split (poisonApply on stack application, bubble() on
     // the round tick) so Bleed gets that same two-moment distinction — a quick downward slash-
     // crack here, distinct from bleedTick's steadier sawtooth throb.
-    bleedApply(){ tone(950,0.035,'sawtooth',0.08); tone(320,0.07,'sawtooth',0.06,0.03); },
+    bleedApply(){ /* 2026-12-07 (SFX1207): a wet slice, a squelch and a drip */ fnoise(0.06, 0.09, {type:'bandpass', freq:4200, freqEnd:1800, q:1.6, attack:0.002});
+      fnoise(0.14, 0.07, {type:'lowpass', freq:900, freqEnd:200, q:5, attack:0.01, delay:0.03}); sweep(1100, 640, 0.06, 'sine', 0.05, 0.16); },
     // A light, quick "shift" chime for a card falling into the vacated center slot
     // (item #4, 2026-09-16) — distinct from pickup()/play() so a collapse-in reads as its
     // own small event in the log/soundscape, not a card being played.
@@ -6449,7 +6553,9 @@ const SoundKit = (()=>{
     // same "every mechanic gets its own identity" convention as the rest of this kit.
     pierceTone(){ tone(1600,0.03,'square',0.07); tone(120,0.1,'sawtooth',0.09,0.02); }, // a sharp stab, then a low thud as it punches through to the castle
     gashTone(){ tone(1100,0.04,'sawtooth',0.07); tone(700,0.05,'sawtooth',0.06,0.03); tone(400,0.06,'sawtooth',0.05,0.06); }, // a falling three-note slice
-    overwhelmTone(){ tone(200,0.1,'sawtooth',0.08); tone(340,0.12,'sawtooth',0.09,0.05); tone(500,0.16,'sawtooth',0.1,0.1); }, // a rising crash, biggest note last
+    // 2026-12-07 (package SFX1207): Stampede carries on into the bramble: galloping hooves under a rising rumble, the old crash on top
+    overwhelmTone(){ [0, 0.07, 0.14, 0.21].forEach((d, i)=> fnoise(0.06, 0.08 + i*0.01, {type:'lowpass', freq:420, attack:0.003, delay:d})); fnoise(0.4, 0.08, {type:'lowpass', freq:160, freqEnd:420, attack:0.15});
+      tone(200,0.1,'sawtooth',0.05,0.1); tone(340,0.12,'sawtooth',0.055,0.15); tone(500,0.16,'sawtooth',0.06,0.2); },
     berserkTone(){ tone(140,0.14,'sawtooth',0.11); tone(180,0.1,'sawtooth',0.09,0.06); }, // a low, aggressive double-growl
     bulwarkTone(){ tone(220,0.1,'square',0.09); tone(160,0.14,'square',0.08,0.05); noise(0.05,0.04); }, // a solid, muffled clunk (distinct from shield()'s brighter parry ring)
     // 2026-11-12 (FX6, owner: "Construction sounds"): Bulwark's Log Walls going up: three hammer knocks on wood (a low square thud with a band of
@@ -6505,14 +6611,18 @@ const SoundKit = (()=>{
       playBuf(c, bakedBuf(c, 'rallyHorn', ()=> hornBuf(c)), 0.06 * sfxVolume, 0); // 2026-11-18 (package FXAUD2): was 0.11 (RMS -27.5, 10 dB over the median cue)
       return true;
     },
-    earthquakeTone(){ tone(55,0.5,'sawtooth',0.14); tone(48,0.4,'sawtooth',0.1,0.12); noise(0.42,0.13); },
+    // 2026-12-07 (package SFX1207): the ground heaves: a lowpassed rumble over a sinking sine, five settling thumps and a grit of stones
+    earthquakeTone(){ fnoise(0.9, 0.14, {type:'lowpass', freq:220, freqEnd:60, attack:0.08}); sweep(58, 40, 0.7, 'sine', 0.14);
+      [0, 0.14, 0.26, 0.36, 0.45].forEach((d, i)=> fnoise(0.07, 0.07 - i*0.008, {type:'lowpass', freq:300, attack:0.003, delay:d}));
+      fnoise(0.4, 0.04, {type:'bandpass', freq:1200, freqEnd:500, q:0.8, crackle:0.05, attack:0.05, delay:0.1}); },
     // King Slayer (2026-09-22): a bright, ringing double-chime (C6→G6, triangle) plus a light
     // metallic-clash noise tail — reads as "a decisive strike against something important,"
     // genuinely distinct from every other cue here: not a sustained low rumble (earthquakeTone),
     // not a rousing horn-call (rallyTone), not a slow escalation (momentumTone).
     kingSlayerTone(){ tone(1046,0.08,'triangle',0.09); tone(1568,0.09,'triangle',0.08,0.06); noise(0.1,0.07); },
     blindTone(){ tone(2400,0.05,'sine',0.09); tone(2400,0.02,'sine',0.05,0.06); }, // a bright, brief whiteout flash-ring
-    shockTone(){ tone(1900,0.02,'square',0.08); tone(300,0.02,'square',0.07,0.02); tone(1900,0.02,'square',0.08,0.04); tone(300,0.02,'square',0.06,0.06); }, // rapid jagged crackle, distinct from paralyzeBuzz's steadier triple
+    shockTone(){ tone(1900,0.02,'square',0.08); tone(300,0.02,'square',0.07,0.02); tone(1900,0.02,'square',0.08,0.04); tone(300,0.02,'square',0.06,0.06); // rapid jagged crackle, distinct from paralyzeBuzz's steadier triple
+      sweep(2200, 700, 0.12, 'sawtooth', 0.03); fnoise(0.14, 0.06, {type:'highpass', freq:2800, crackle:0.3, attack:0.001}); }, // 2026-12-07 (SFX1207): + the arc's falling buzz and crackle
     corrodeTone(){ tone(500,0.08,'sawtooth',0.095); tone(340,0.1,'sawtooth',0.08,0.06); tone(200,0.14,'sawtooth',0.07,0.14); }, // a slow, descending sizzle-decay
     // Stagger (2026-09-24, task #109 — physical's elemental status, Shock's damage-dealt mirror):
     // one heavy low thud (the physical impact) immediately followed by a wavering, detuned
@@ -6558,7 +6668,7 @@ const SoundKit = (()=>{
     // A card dissolving in flame (element deaths).
     burnAway2(){ fnoise(0.7, 0.06, {type:'lowpass', freq:1800, freqEnd:500, crackle:0.12, attack:0.08}); sweep(300, 120, 0.6, 'sawtooth', 0.025, 0.05); },
     // Ice cracking and falling apart (frost deaths).
-    iceShatter(){ for(let i = 0; i < 6; i++) tone(2400 + Math.random()*2400, 0.12, 'sine', 0.028, i*0.04); fnoise(0.18, 0.04, {type:'highpass', freq:4000, crackle:0.3, attack:0.003}); },
+    iceShatter(){ for(let i = 0; i < 6; i++) tone(2400 + Math.floor(Math.random()*6)*480, 0.12, 'sine', 0.028, i*0.04); fnoise(0.18, 0.04, {type:'highpass', freq:4000, crackle:0.3, attack:0.003}); },
     // Night falls: a low swell and a single owl-like hoot.
     nightSwell(){ sweep(110, 82, 1.2, 'sine', 0.06); tone(392, 0.25, 'sine', 0.03, 0.7); tone(330, 0.4, 'sine', 0.03, 0.98); },
     // 2026-09-21 Skills/VFX/SFX coverage audit — five more cues for mechanics that were landing
@@ -6606,13 +6716,57 @@ const SoundKit = (()=>{
       fnoise(0.22 + 0.06*k, 0.05, {type:'highpass', freq:5200, freqEnd:2600, q:0.9, attack:0.01, crackle:0.12});
       fnoise(0.16, 0.03, {type:'bandpass', freq:1800, freqEnd:900, q:2, attack:0.02, crackle:0.05, delay:0.04}); },
     geiger(n){ const now = Date.now(); if(now - (SFX_THROTTLE.geiger||0) < 420) return; SFX_THROTTLE.geiger = now; const clicks = 5 + Math.min(10, (n|0) * 2);
-      let t = 0; for(let i = 0; i < clicks; i++){ t += 0.012 + Math.random()*Math.random()*0.09; fnoise(0.008, 0.11, {type:'highpass', freq:3200 + Math.random()*1800, q:0.7, attack:0.0008, delay:t}); } },
+      let t = 0; for(let i = 0; i < clicks; i++){ t += 0.012 + Math.random()*Math.random()*0.09; fnoise(0.008, 0.11, {type:'highpass', freq:3200 + Math.floor(Math.random()*4)*600, q:0.7, attack:0.0008, delay:t}); } },
     // Wave and the Tide-spout (2026-10-14): a quick splash, a whoosh of water with a few droplets.
     splash(){ const now = Date.now(); if(now - (SFX_THROTTLE.splash||0) < 180) return; SFX_THROTTLE.splash = now;
       fnoise(0.32, 0.11, {type:'lowpass', freq:2400, freqEnd:500, q:0.8, attack:0.02}); // 2026-11-18 (FXAUD2): +4 dB
-      for(let i = 0; i < 4; i++) sweep(900 + Math.random()*700, 1600 + Math.random()*900, 0.05, 'sine', 0.04, 0.08 + i*0.05); },
+      sweep(180, 80, 0.16, 'sine', 0.06); // 2026-12-07 (SFX1207): the water's weight under the splash
+      for(let i = 0; i < 4; i++) sweep(900 + Math.floor(Math.random()*4)*233, 1600 + Math.floor(Math.random()*4)*300, 0.05, 'sine', 0.04, 0.08 + i*0.05); },
   };
+  // 2026-12-07 (package SFX1207): every cue goes through cueGate. A repeat of the same cue inside REPEAT_MS is dropped (at most REPEAT_MAX in
+  // REPEAT_WIN); at most CUE_CAP cues ring at once (the oldest is cut for the newest); each cue gets one small pitch and timing offset (the
+  // voices keep their own), its reverb send (VERB), and the big ones dip the ambience and music (DUCK). Cues added later (FX.H, FX.V) too.
+  const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
+  const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
+    'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
+    'voiceTone', 'barkBabble', 'babble']);
+  const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
+    leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
+    gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25};
+  const DUCK = {castleCollapse:[0.35, 1100], bossSting:[0.35, 1200], earthquakeTone:[0.45, 700], overwhelmTone:[0.5, 500], boom:[0.55, 350], victory:[0.3, 2600],
+    defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
+  const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0};
+  const perfNow = ()=> typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+  function cueGate(name, fn){
+    return function(...a){
+      if(cue) return fn.apply(this, a); // a cue inside a cue is part of it
+      const now = perfNow(), h = lastAt[name] || (lastAt[name] = []);
+      while(h.length && now - h[0] > REPEAT_WIN) h.shift();
+      if(h.length && (now - h[h.length - 1] < REPEAT_MS || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
+      h.push(now);
+      const c = ctx;
+      if(c){ const t = c.currentTime; for(let i = live.length - 1; i >= 0; i--) if(live[i].end <= t) live.splice(i, 1);
+        while(live.length >= (reducedSound ? CUE_CAP_REDUCED : CUE_CAP)){ const old = live.shift(); old.nodes.forEach(n=>{ try{ n.stop(); }catch(e){} activeNodes.delete(n); }); stats.stolen++; } }
+      const k = cue = {name, j: 1 + (Math.random() * 2 - 1) * JITTER, dt: Math.random() * 0.008, verb: VERB[name] || 0, nodes: [], end: 0};
+      try{ return fn.apply(this, a); }
+      finally{ cue = null;
+        if(k.nodes.length){ if(!k.end && c) k.end = c.currentTime + 1; live.push(k); stats.cues++; stats.peakLive = Math.max(stats.peakLive, live.length); if(DUCK[name]) duckBus(DUCK[name][0], DUCK[name][1]); } }
+    };
+  }
+  WARM = [K.victory, K.defeat, K.castleCollapse, K.healTone, K.death];
+  Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
+  return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
+// 2026-12-07 (package SFX1207): the UI sounds: any button ticks (a close / back button slides), and the mouse moving onto a big tile brushes.
+const UI_SFX_BACK = '.modal-close, .close-btn, .btn-close, .back-btn, [data-close], [aria-label="Close"], [aria-label="Back"]';
+const UI_SFX_TILES = '.home-tile, .hs-tile, .map-node, .conquest-node, .shop-item, .pack-tile, .codex-tile, .place-tile';
+try{ if(typeof document !== 'undefined'){
+  document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('button, .btn, [role="button"]'); if(!b || b.disabled) return;
+    try{ b.matches(UI_SFX_BACK) ? SoundKit.uiBack() : SoundKit.uiClick(); }catch(_){} }, {capture: true, passive: true});
+  let hovTile = null, hovAt = 0;
+  document.addEventListener('pointerover', e=>{ if(e.pointerType !== 'mouse') return; const t = e.target && e.target.closest && e.target.closest(UI_SFX_TILES); if(t === hovTile) return; hovTile = t;
+    const now = Date.now(); if(!t || now - hovAt < 120) return; hovAt = now; try{ SoundKit.uiHover(); }catch(_){} }, {passive: true});
+} }catch(e){}
 // ---- The Pale Desert's sand gusts (2026-10-19, package CX, owner 14:07: "Pale Desert - the sand sfx plays here and there, but not
 // permanently on") ----
 // Before: the Pale Desert borrowed the open-plains soundscape (MAP_KIND 4), a looping noise bed with a 4.6 kHz shimmer that never
@@ -6654,14 +6808,16 @@ const Ambience = (()=>{
   const LEVEL = 0.55;
   function out(){
     const c = C(); if(!c) return null;
-    if(!master){ master = c.createGain(); master.gain.value = vol*LEVEL; master.connect(c.destination); }
+    if(!master){ master = c.createGain(); master.gain.value = vol*LEVEL; master.connect((SoundKit.dest && SoundKit.dest('amb', c)) || c.destination); } // 2026-12-07 (SFX1207): the master bus
     return master;
   }
   let noiseBuf = null;
   function noiseBuffer(c){
     if(noiseBuf) return noiseBuf;
-    const len = c.sampleRate*3, b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
-    let last = 0; for(let i=0;i<len;i++){ const w = Math.random()*2-1; last = (last + 0.04*w)/1.04; d[i] = w*0.55 + last*3.2; } // pinkish
+    // 2026-12-07 (package SFX1207): the loop is seamless: the 0.25 s past its end is faded (equal power) into its start, so the beds never click
+    const len = c.sampleRate*3, F = Math.floor(c.sampleRate*0.25), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0), x = new Float32Array(len + F);
+    let last = 0; for(let i=0;i<len+F;i++){ const w = Math.random()*2-1; last = (last + 0.04*w)/1.04; x[i] = w*0.55 + last*3.2; } // pinkish
+    for(let i=0;i<len;i++) d[i] = i < F ? x[i]*Math.sqrt(i/F) + x[len+i]*Math.sqrt(1 - i/F) : x[i];
     return (noiseBuf = b);
   }
   // A continuous bed: looping noise -> filter -> gain, with optional slow movement on loudness and pitch.
@@ -6849,6 +7005,12 @@ const Ambience = (()=>{
       on:(sc, yes)=> ease(sc.lp.frequency, yes ? 1200 : 18000)},
     rain: {dest:'out', start:ls=>{ RECIPES[11].beds.forEach(b=> bed(ls, b)); RECIPES[11].events.forEach(([fn, lo, hi])=> runEvent(ls, fn, lo, hi)); },
       on:(sc, yes)=> ease(sc.bedBus.gain, yes ? 0.6 : 1)}, // the map's own beds go down 40% under the rain's
+    // 2026-12-07 (package SFX1207): the fight's field adds its bed: an icy wind (Frozen, Freezing, Icefall), embers (Heatwave, Wildfire, Scorched,
+    // Immolation), the marsh's insects and frogs (Swamp Fever), surf (a high tide)
+    wind: {dest:'bus', start:ls=>{ bed(ls, {type:'bandpass', freq:700, q:2.5, gain:0.035, sweep:0.06, sweepDepth:320}); runEvent(ls, gust, 6, 12); }},
+    embers: {dest:'bus', start:ls=>{ bed(ls, {freq:150, gain:0.04, lfo:0.08, depth:0.5}); runEvent(ls, crackle, 0.5, 1.6); }},
+    insects: {dest:'bus', start:ls=>{ bed(ls, CRICKET); runEvent(ls, frog, 3, 8); }},
+    surf: {dest:'bus', start:ls=>{ runEvent(ls, sc=> puff(sc, 2.8, 0.05, 'lowpass', 650, 0.7, 0, 260), 4, 8); }},
   };
   function killLayer(ls){
     ls.alive = false; ls.timers.forEach(clearTimeout); const c = C(); if(!c) return;
@@ -6857,7 +7019,7 @@ const Ambience = (()=>{
   }
   function syncFx(sc, fx){
     const c = C(); if(!sc || !sc.alive || !c) return; fx = fx || {};
-    const want = {sand: !!fx.sand && !fx.rain, rumble: !!fx.rumble, fog: !!fx.fog, rain: !!fx.rain};
+    const want = {sand: !!fx.sand && !fx.rain, rumble: !!fx.rumble, fog: !!fx.fog, rain: !!fx.rain, wind: !!fx.wind, embers: !!fx.embers, insects: !!fx.insects, surf: !!fx.surf};
     Object.keys(LAYERS).forEach(n=>{ const L = LAYERS[n], has = sc.layers[n];
       if(want[n] && !has){ const lg = c.createGain(); lg.gain.setValueAtTime(0.0001, c.currentTime); lg.gain.linearRampToValueAtTime(1, c.currentTime + 2); lg.connect(L.dest === 'out' ? sc.out : sc.bus);
         const ls = sc.layers[n] = {bus:lg, nodes:[], timers:[], alive:true, kind:sc.kind, flavor:sc.flavor}; L.start(ls); if(L.on) L.on(sc, true); }
@@ -6876,8 +7038,10 @@ const Ambience = (()=>{
     if(!unlocked) return;
     if(cur && cur.kind === wanted && (cur.flavor||null) === (wantedFlavor||null)){ syncFx(cur, wantedFx); return; } // 2026-12-03 (AMB2): fog, rain and the rest come and go on the live scene
     retire(cur); cur = null;
-    if(wanted != null && vol > 0){ cur = build(wanted, wantedFlavor); addTimeLayer(cur); syncFx(cur, wantedFx); }
+    if(wanted != null && vol > 0 && allowed()){ cur = build(wanted, wantedFlavor); addTimeLayer(cur); syncFx(cur, wantedFx); }
   }
+  // 2026-12-07 (package SFX1207): no ambience at Master 0 or with Reduced sound
+  function allowed(){ try{ return SoundKit.getMasterVolume() > 0 && !SoundKit.getReducedSound(); }catch(e){ return true; } }
   function unlock(){
     if(unlocked) return; const c = C(); if(!c) return;
     try{ if(c.state === 'suspended') c.resume(); }catch(e){}
@@ -6907,6 +7071,7 @@ const Ambience = (()=>{
     roundStart(round){ const L = cur && cur.alive && cur.layers.rumble; if(L && vol > 0 && !document.hidden && round % 3 === 1){ try{ earthRumble(L); }catch(e){} } },
     thunder(delay){ if(cur && cur.alive && vol > 0 && !document.hidden){ try{ thunder(cur, delay); }catch(e){} } },
     stop(){ wanted = null; retire(cur); cur = null; },
+    refresh(){ if(!allowed()){ retire(cur); cur = null; } else apply(); }, // 2026-12-07 (SFX1207): the mixer changed
     info(){ return cur ? {kind: cur.kind, flavor: cur.flavor, layers: Object.keys(cur.layers)} : null; }, // 2026-12-03 (AMB2): for the test
     current(){ return cur ? cur.kind : null; },
     setVolume(v){ vol = v; const c = C(); if(master && c) master.gain.setTargetAtTime(vol*LEVEL, c.currentTime, 0.1); if(vol <= 0){ retire(cur); cur = null; } else apply(); },
@@ -6954,7 +7119,7 @@ const BattleMusic = (()=>{
   let st = null, master = null, noiseBuf = null;
   const r = (a,b)=> a + Math.random()*(b-a);
   const pick = a=> a[Math.floor(Math.random()*a.length)];
-  function out(c){ if(!master){ master = c.createGain(); master.gain.value = 0; master.connect(c.destination); } return master; }
+  function out(c){ if(!master){ master = c.createGain(); master.gain.value = 0; master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); } return master; } // 2026-12-07 (SFX1207): the master bus
   function noise(c){ if(noiseBuf) return noiseBuf; const n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for(let i=0;i<n;i++) d[i] = Math.random()*2-1; return (noiseBuf = b); }
   const freqOf = (band, deg, oct)=>{ const m = band.mode, n = m.length; const o = Math.floor(deg/n) + (oct||0); return band.root * Math.pow(2, (m[((deg % n)+n)%n] + 12*o)/12); };
   function env(c, g, t, a, peak, d){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
@@ -7071,7 +7236,7 @@ const CalmMusic = (()=>{
   const r = (a,b)=> a + Math.random()*(b-a), pick = a=> a[Math.floor(Math.random()*a.length)];
   function out(c){
     if(master) return master;
-    master = c.createGain(); master.gain.value = 0; master.connect(c.destination);
+    master = c.createGain(); master.gain.value = 0; master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); // 2026-12-07 (SFX1207): the master bus
     // A soft hall: 3.2s of decaying, darkened noise as the impulse.
     try{
       const n = Math.floor(c.sampleRate*3.2), b = c.createBuffer(2, n, c.sampleRate);
@@ -7291,7 +7456,7 @@ const Songbook = (()=>{
   let st = null, master = null, verb = null, noiseBuf = null, preview = null;
   function out(c){
     if(master) return master;
-    master = c.createGain(); master.gain.value = 0; master.connect(c.destination);
+    master = c.createGain(); master.gain.value = 0; master.connect((SoundKit.dest && SoundKit.dest('music', c)) || c.destination); // 2026-12-07 (SFX1207): the master bus
     // 2026-11-21 (package UIQ2, owner 22:03 #1 "opening the conquest map lags"): the reverb (a 2.2 s impulse; setting a convolver's buffer is
     // synchronous work on the page) is built when the page is idle, not in the tick that starts the music, which is the click on Play
     const mk = ()=>{ try{
@@ -7424,6 +7589,7 @@ const Songbook = (()=>{
     // One pass of a sting (Victory, Defeat) over whatever is playing.
     sting(key){
       if(ui27Away()) return; // 2026-11-07 (package UI27 #15): not while the tab is hidden (or just back)
+      try{ if(key === 'victory' || key === 'defeat') SoundKit[key](); }catch(e){} // 2026-12-07 (SFX1207): its sound effect, even with the music off
       const th = SONGBOOK[key], c = C(); if(!th || !c || vol() <= 0) return;
       try{ if(c.state === 'suspended') c.resume(); }catch(e){}
       const keep = st; out(c); master.gain.setTargetAtTime(vol()*LEVEL, c.currentTime, 0.1);
@@ -7475,8 +7641,11 @@ function ambienceFx(mapId, o){
 }
 function ambienceFxForMatch(m){
   const fr = (m && matchFieldRules(m)) || {}, fe = (m && fieldEffectOf(m)) || null; let rain = false;
-  try{ rain = (typeof loadAtmosphere==='function' && loadAtmosphere()==='rain') || matchIsRainy(m); }catch(e){}
-  return ambienceFx(m && m.conquestNode && m.conquestNode.mapId, {rain, sandstorm: !!fr.sandstorm || !!fr.glassStorm || fe === 'sandstorm', glass: !!fr.glassStorm, fog: !!(fr.misty || fr.fog) || fe === 'fog'});
+  try{ rain = (typeof loadAtmosphere==='function' && loadAtmosphere()==='rain') || matchIsRainy(m) || fe === 'rain' || fe === 'thunderstorm'; }catch(e){}
+  const fx = ambienceFx(m && m.conquestNode && m.conquestNode.mapId, {rain, sandstorm: !!fr.sandstorm || !!fr.glassStorm || fe === 'sandstorm', glass: !!fr.glassStorm, fog: !!(fr.misty || fr.fog) || fe === 'fog'});
+  // 2026-12-07 (package SFX1207): the fight's field adds its bed (Ambience LAYERS wind / embers / insects / surf)
+  fx.wind = ['frozen', 'freezing', 'icefall'].includes(fe); fx.embers = ['heatwave', 'wildfire', 'scorched', 'immolation'].includes(fe); fx.insects = fe === 'swampFever'; fx.surf = !!(fr.highTide || fr.permaTide || fr.tide);
+  return fx;
 }
 // Called with each fight render: the layers follow the fight's fields, and a new round gets its rumble.
 function syncMatchAmbience(m){
@@ -14938,7 +15107,7 @@ async function cloudSignOut(){
 }
 // Switching accounts (2026-10-13): a signed-in account's progress lives in the cloud, so signing out leaves this device
 // fresh for the next person: the game's saves are cleared (sound, music and effects settings stay) and the entrance comes back.
-const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice)Volume|bramblewood_fx_level|bramblewood_deck_stackfx)$/;
+const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice|master)Volume|bw_soundReduced|bramblewood_fx_level|bramblewood_deck_stackfx)$/; // 2026-12-07 (SFX1207): + Master, Reduced sound
 async function signOutAndSwitch(){
   const real = isSignedIn();
   await cloudSignOut();
@@ -40978,6 +41147,7 @@ function hudSettingsWidgetHTML(){
     <div class="settings-panel" id="settingsPanelHud" hidden>
       <div class="settings-panel-title">Settings</div>
       ${(matchState && matchState.drawOffered && !matchState.over) ? `<div class="settings-row"><button type="button" class="btn small primary" id="acceptDrawHudBtn" style="width:100%">🤝 Accept the draw offer</button></div>` : ''}
+      <div class="settings-row"><div class="settings-row-label"><span>🔈 ${escapeHtml(TX('ui.sfx1207-master'))}</span><span class="settings-row-val" id="masterVolumeValHud">100%</span></div><input type="range" id="masterVolumeSliderHud" min="0" max="100" step="1" aria-label="${escapeAttr(TX('ui.sfx1207-master'))}"></div>${'' /* 2026-12-07 (package SFX1207): the mixer's Master */}
       <div class="settings-row">
         <div class="settings-row-label"><span>🌿 Ambience</span><span class="settings-row-val" id="musicVolumeValHud">60%</span></div>
         <input type="range" id="musicVolumeSliderHud" min="0" max="100" step="1" aria-label="Music volume">
@@ -40992,6 +41162,7 @@ function hudSettingsWidgetHTML(){
         <div class="settings-row-label"><span>💬 Voice</span><span class="settings-row-val" id="voiceVolumeValHud">80%</span></div>
         <input type="range" id="voiceVolumeSliderHud" min="0" max="100" step="1" aria-label="Voice volume">
       </div>
+      <div class="settings-row"><div class="settings-row-label"><span>🔉 ${escapeHtml(TX('ui.sfx1207-reduced'))}</span></div><select id="soundReducedSelectHud" aria-label="${escapeAttr(TX('ui.sfx1207-reduced'))}"></select></div>
       <div class="settings-row"><div class="settings-row-label"><span>🎆 ${escapeHtml(TX('ui.ui23-effects'))}</span></div><select id="fxSelectHud" aria-label="${escapeAttr(TX('ui.ui23-effects'))}"></select></div>${'' /* 2026-11-06 (package UI23 #17): the Effects level in a fight too (it scales particles, shakes and the extra effects) */}
       <div class="settings-row"><div class="settings-row-label"><span>🗨️ Voice lines</span></div><select id="voiceLinesSelectHud" aria-label="Voice lines"></select></div>
       <div class="settings-row"><div class="settings-row-label"><span>💬 NPC dialogue speed</span></div><select id="dialogueSpeedSelectHud" aria-label="NPC dialogue speed"></select></div>
@@ -58630,7 +58801,7 @@ function renderVfxForEvent(ev){
     statChangeVfx(ev.targetUid, ev.amount||0, ev.amount2||0);
   }
   if(ev.type==='thorns'){
-    SoundKit.clang(); flashDmg(ev.targetUid, ev.dmg, false);
+    SoundKit.thornsTone(); flashDmg(ev.targetUid, ev.dmg, false); // 2026-12-07 (SFX1207): its own cue (was the armour clang)
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];
     if(rc) rc.hp = Math.max(0, rc.hp - ev.dmg);
     updateCardHpDisplay(ev.targetUid);
@@ -68586,6 +68757,7 @@ function wireSettingsButton(idSuffix){
   if(panel.dataset.ui30Wired === '1'){ if(SETTINGS_OPEN.has(idSuffix) && panel.hidden){ panel.hidden = false; btn.classList.add('is-open'); btn.setAttribute('aria-expanded','true'); } return; }
   panel.dataset.ui30Wired = '1';
   const sliders = {
+    master: {el: document.getElementById('masterVolumeSlider'+idSuffix), val: document.getElementById('masterVolumeVal'+idSuffix), get: ()=>SoundKit.getMasterVolume(), set: v=>SoundKit.setMasterVolume(v)}, // 2026-12-07 (SFX1207)
     music: {el: document.getElementById('musicVolumeSlider'+idSuffix), val: document.getElementById('musicVolumeVal'+idSuffix), get: ()=>SoundKit.getMusicVolume(), set: v=>SoundKit.setMusicVolume(v)},
     sfx:   {el: document.getElementById('sfxVolumeSlider'+idSuffix),   val: document.getElementById('sfxVolumeVal'+idSuffix),   get: ()=>SoundKit.getSfxVolume(),   set: v=>SoundKit.setSfxVolume(v)},
     voice: {el: document.getElementById('voiceVolumeSlider'+idSuffix), val: document.getElementById('voiceVolumeVal'+idSuffix), get: ()=>SoundKit.getVoiceVolume(), set: v=>SoundKit.setVoiceVolume(v)},
@@ -68637,6 +68809,8 @@ function wireSettingsButton(idSuffix){
     shSel.addEventListener('change', ()=> setShadersEnabled(shSel.value === 'on'));
   }
   // 🎼 / 🎹 music: sliders now (see `sliders` above).
+  const srSel = document.getElementById('soundReducedSelect'+idSuffix); // 2026-12-07 (package SFX1207): Reduced sound
+  if(srSel){ srSel.innerHTML = `<option value="off">Off</option><option value="on">On</option>`; srSel.value = SoundKit.getReducedSound() ? 'on' : 'off'; srSel.addEventListener('change', ()=> SoundKit.setReducedSound(srSel.value === 'on')); }
   const fxSel = document.getElementById('fxSelect'+idSuffix);
   if(fxSel){
     fxSel.innerHTML = [['high','High — everything'],['med','Medium'],['low','Low — fastest with effects'],['none','None']].map(([v, l])=> `<option value="${v}">${l}</option>`).join('');

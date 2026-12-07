@@ -2,6 +2,13 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package SFX1207 - fuller sound: master bus, mixer, richer cues, field ambience
+- Owner 08:26 ("beefup the sfx"). Every sound now goes through one bus: a gentle compressor, a limiter and a small generated reverb (heals, chimes, the castle falling, victory / defeat). Settings: **Master** slider and **Reduced sound** (no ambience or echo, at most 7 cues at once), both saved with the other levels; Master 0 builds nothing.
+- Richer cues (layered noise and tone, a small pitch / timing change on every play): card draw / play / flip, coin, unit death, Poison, Bleed, armour clank, Shield, Thorns (its own cue now), dodge, arrow twang, zap, splash, emerge buzz, Stampede, earth rumble, castle hit (stone and dust) and fall; new UI click / hover / back, victory and defeat cues (heard with the music off).
+- Ambience: the fight's field adds a bed (icy wind on Frozen / Freezing / Icefall, embers on Heatwave / Wildfire / Scorched / Immolation, insects on Swamp Fever, surf on a high tide); the noise loop has no seam; big hits dip ambience and music.
+- Busy moments: at most 14 cues ring at once (the oldest is cut), the same cue within 45 ms or a 5th within 300 ms is dropped; random pitches come in steps so baked buffers are reused (median 13 µs a cue after its first play).
+- Sampler `docs/audio/sfx1207-sampler.wav` (`node tools/audio/sfx_sampler.js`). Test `tests/sfx1207-2026-12-07.js`. Texts in 12 packs (`tools/i18n_2026-12-07_sfx1207.json`).
+
 ## 2026-12-06 Package TRIG2 - trigger names: On Perish, On Strike, On Struck, On Emerge
 - Owner 21:44 item 8. Players now read On Perish (was On Death), On Strike (was On Attack), On Struck (was On Attacked) and On Emerge (was On Play, and the card label On Spawn: the same trigger; On Ally / Enemy / Column Spawn keep their names). Skill and keyword texts, the Codex, the trigger labels, card lines, the hub and `docs/effects-catalogue.md` / `docs/project-state.md` follow; engine keys (`onDeath`, `onAttack`, `onAttacked`, `onSpawn`) stay.
 - All 12 packs: the four names translated (Tagalog, Tamil, Japanese, Korean still need a native read), the sentences that used the old names re-keyed. Test `tests/trig2-2026-12-06.js`.

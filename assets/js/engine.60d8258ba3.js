@@ -26216,16 +26216,16 @@ const ACTIVE = new Map();
 const SND = (()=>{
   let nb = null;
   const A = ()=>{ try{ const k = W.SoundKit; if(!k || !k.audioContext) return null; const v = k.getSfxVolume ? k.getSfxVolume() : 1; if(v <= 0) return null;
-    const c = k.audioContext(); if(!c) return null; if(c.state === 'suspended' && c.resume) c.resume(); return {c, v}; }catch(e){ return null; } };
+    const c = k.audioContext(); if(!c) return null; if(c.state === 'suspended' && c.resume) c.resume(); return {c, v, out: (k.dest && k.dest('fx')) || c.destination}; }catch(e){ return null; } };
   const env = (a, g, t, att, dur, peak)=>{ g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.0002, peak * a.v), t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
   const osc = (a, f0, f1, dur, type, peak, delay, att)=>{ const t = a.c.currentTime + (delay || 0), o = a.c.createOscillator(), g = a.c.createGain();
     o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t + dur); env(a, g, t, att || .01, dur, peak);
-    o.connect(g); g.connect(a.c.destination); o.start(t); o.stop(t + dur + .05); return o; };
+    o.connect(g); g.connect(a.out); o.start(t); o.stop(t + dur + .05); return o; };
   const nz = (a, dur, peak, f0, f1, type, delay, att, q)=>{ const c = a.c, t = c.currentTime + (delay || 0);
     if(!nb || nb.sampleRate !== c.sampleRate){ nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = nb.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = nb; s.loop = true; f.type = type || 'lowpass'; f.Q.value = q || .8;
     f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); env(a, g, t, att || .01, dur, peak);
-    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t + dur + .05); };
+    s.connect(f); f.connect(g); g.connect(a.out); s.start(t); s.stop(t + dur + .05); };
   const wrap = fn=> (...args)=>{ try{ const a = A(); if(a) fn(a, ...args); }catch(e){} };
   return {
     rumble: wrap((a, d = 2, g = .22)=>{ nz(a, d, g, 140, 70, 'lowpass', 0, d * .45); osc(a, 46, 34, d, 'sine', g * .8, 0, d * .4); }),
@@ -26884,7 +26884,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8a1fd7b2dc", "es": "assets/lang/es.js?v=feb1280220", "fr": "assets/lang/fr.js?v=c8270b1ed5", "id": "assets/lang/id.js?v=cc35d70207", "it": "assets/lang/it.js?v=b2fc7cd7f5", "ja": "assets/lang/ja.js?v=e37584ab72", "ko": "assets/lang/ko.js?v=0e2c300cf0", "pt": "assets/lang/pt.js?v=1c13b53d73", "ta": "assets/lang/ta.js?v=19f23b8def", "tl": "assets/lang/tl.js?v=faca1411d0", "zh-Hans": "assets/lang/zh-Hans.js?v=e6af5bc70f", "zh-Hant": "assets/lang/zh-Hant.js?v=fbeb7e9f95"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=45d6f3356b", "es": "assets/lang/es.js?v=1124ef76fc", "fr": "assets/lang/fr.js?v=e3dd75de85", "id": "assets/lang/id.js?v=bbb72635f6", "it": "assets/lang/it.js?v=a22cb075b1", "ja": "assets/lang/ja.js?v=472636b35c", "ko": "assets/lang/ko.js?v=b81526bb26", "pt": "assets/lang/pt.js?v=9af99fd42e", "ta": "assets/lang/ta.js?v=6d84cf9321", "tl": "assets/lang/tl.js?v=c71d1b2a52", "zh-Hans": "assets/lang/zh-Hans.js?v=196e2bcc6a", "zh-Hant": "assets/lang/zh-Hant.js?v=bb40605c3f"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31178,7 +31178,9 @@ const TEXT =  {
   "ui.b3-tunnel-wind-text": "Wind blows from their end every round: their Flyers are Quick (Tailwind); yours fly into a Headwind (no effect).",
   "ui.b3-tunnel-wind-short": "Their Flyers always Quick",
   "ui.sk-bulldoze": "Its swing ploughs on to the centre: every enemy on the way takes the full hit.",
-  "ui.sk-bulldoze-codex": "A unit that strikes the centre hits only the centre. Each enemy on the way rolls its own miss and dodge, and takes the hit's effects."
+  "ui.sk-bulldoze-codex": "A unit that strikes the centre hits only the centre. Each enemy on the way rolls its own miss and dodge, and takes the hit's effects.",
+  "ui.sfx1207-master": "Master",
+  "ui.sfx1207-reduced": "Reduced sound"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

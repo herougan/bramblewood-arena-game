@@ -16518,6 +16518,11 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
       <button class="settings-btn" id="settingsBtn" type="button" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙️</button>
       <div class="settings-panel" id="settingsPanel" hidden>
         <div class="settings-panel-title">Settings</div>
+        <!-- 2026-12-07 (package SFX1207): the mixer's Master level and Reduced sound (SoundKit.setMasterVolume / setReducedSound) -->
+        <div class="settings-row">
+          <div class="settings-row-label"><span>🔈 Master</span><span class="settings-row-val" id="masterVolumeVal">100%</span></div>
+          <input type="range" id="masterVolumeSlider" min="0" max="100" step="1" aria-label="Master">
+        </div>
         <div class="settings-row">
           <div class="settings-row-label"><span>🌿 Ambience</span><span class="settings-row-val" id="musicVolumeVal">60%</span></div>
           <input type="range" id="musicVolumeSlider" min="0" max="100" step="1" aria-label="Music volume">
@@ -16540,6 +16545,11 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
         <div class="settings-row">
           <div class="settings-row-label"><span>💬 Voice</span><span class="settings-row-val" id="voiceVolumeVal">80%</span></div>
           <input type="range" id="voiceVolumeSlider" min="0" max="100" step="1" aria-label="Voice volume">
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-label"><span>🔉 Reduced sound</span></div>
+          <select id="soundReducedSelect" aria-label="Reduced sound"></select>
+          <div class="settings-row-note">No ambience or echo, fewer sounds at once.</div>
         </div>
         <div class="settings-row">
           <div class="settings-row-label"><span>🖼️ Battlefield</span></div>

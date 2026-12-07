@@ -185,3 +185,11 @@ In `bramblewood-fx-v.js` (`CUES`, from `SoundKit.prim`); `candleCatch` and `rite
 | `ambRumble` (Ambience layer) | volcano, lava and ash maps (kinds 2, 8, 10) and the ice volcano m22, map and fights; also at the start of rounds 1, 4, 7 of a fight | a very low 40-90 Hz swell, felt more than heard, every 25-50 s | 1.5-3 s |
 | `ambFog` (Ambience layer) | misty maps (Maps 0 and the Old Bramble) and any fight with the Fog or Mist field | a muffled breeze bed, the scene's other sounds through a 1.2 kHz lowpass, a lone far drip or bird now and then; eases in and out over 2 s | bed |
 | `ambRain` (Ambience layer) | a rainy fight or map view (or the Rain atmosphere) | the rain beds and drips over the map's own scene, whose beds drop 40%; thunder still comes from lightningStrike() | bed |
+
+## SFX1207 (2026-12-07): the bus, the mixer and the richer cues
+- **Bus:** every cue, music and ambience goes fx / music / amb → Master → compressor (−14 dB, 2.5:1) → limiter (−3 dB, 20:1) → speakers (`SoundKit` `busOf`, `SFX_DYN`), with a 1.2 s generated reverb that only the cues in `VERB` send to. Settings: Master and Reduced sound (no ambience, no reverb, 7 cues at once).
+- **Cue gate** (`cueGate`): each play gets one pitch offset (±2.5%) and up to 8 ms of timing; at most 14 cues at once (the oldest is cut); a repeat within 45 ms or a 5th within 300 ms is dropped; `DUCK` cues dip the ambience and music.
+- **Cues 1-3** are live: `uiClick`, `uiHover` (mouse only, big tiles), `uiBack` (close / back buttons), wired once on the document. **17 / 18:** `victory` / `defeat` play under the Songbook stings. **Thorns:** `thornsTone`.
+- **Rewritten (direction A, layered):** `draw`, `play`, `cardFlip`, `gold`, `death`, `poisonApply`, `bubble`, `bleedApply`, `bleedTick`, `clang`, `shield`, `shieldTone`, `dodge`, `buzz` (emerge), `overwhelmTone` (Stampede), `earthquakeTone`, castle layer in `hitAt`; additions to `arrowLoose`, `shockTone`, `splash`, `castleCollapse`.
+- **Field beds** (Ambience `LAYERS`): `wind` (Frozen, Freezing, Icefall), `embers` (Heatwave, Wildfire, Scorched, Immolation), `insects` (Swamp Fever), `surf` (high tide).
+- Listen: `docs/audio/sfx1207-sampler.wav` (`node tools/audio/sfx_sampler.js`).
