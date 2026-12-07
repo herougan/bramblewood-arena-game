@@ -5350,5 +5350,7 @@
  "Damage you dealt, damage you took, your biggest hit in one round.": "Dégâts infligés, dégâts subis, votre plus gros coup en un tour.",
  "Road: your map of fights.": "Route : votre carte des combats.",
  "Trek: a monthly pass with steady rewards.": "Périple : un pass mensuel aux récompenses régulières.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Les combats coûtent de l'Énergie (1 toutes les 5 min). Route : votre carte ; Périple : un pass mensuel."
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Les combats coûtent de l'Énergie (1 toutes les 5 min). Route : votre carte ; Périple : un pass mensuel.",
+ "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Un effet de terrain change le déroulement du combat. Ses détails se débloquent dès que vous le rencontrez en combat.",
+ "Drop chance per win:": "Chance de butin par victoire :"
 }

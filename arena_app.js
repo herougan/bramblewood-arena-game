@@ -22312,7 +22312,7 @@ function skirmishFieldHTML(mapId, node){
   // consistent the margining, pill or no pill, and where the text line starts"): one row of pills under the BR in the panel's head, no
   // "Field" heading; each pill is the condition's icon and name, its text in the tooltip (and for screen readers); one not seen yet keeps its ?.
   return `<ul class="cnp-field cnp-field-pills" role="note" aria-label="Field">${chal}${rows.map(row=>{ const hid = fieldRowHidden(row.key), st = hid ? 'unknown' : fieldRowState(row.key);
-    const tip = hid ? fieldRowQTip(row) : (row.tip ? row.tip + ' ' : '') + (row.text || '');
+    const tip = hid ? TX('ui.uxh-field-q') /* 2026-12-08 (UXH): says what a hidden field effect is, not "learn more soon" */ : (row.tip ? row.tip + ' ' : '') + (row.text || '');
     // 2026-10-26 (package RES3, G5, owner: "field pills in the preview have no tooltip; animate a 'New!' over a new field effect"): the pill's words
     // show in the board pills' cream tooltip (BfPillTip: hover, focus, or a tap pins it); the first time a field effect is ever shown, a "New!"
     // pops over it and fades (res3FieldNewHTML).
@@ -27555,7 +27555,7 @@ function cnpDropsLineHTML(mapId, node, done){
   } else
   if(card > 0){ let need = null; try{ need = cardRewardRankFor(mapId, node, null); }catch(e){}
     parts.push(`<span class="cnp-drop" role="img" aria-label="${escapeAttr(TX('ui.rw-drop-card', {p: fmtDropPct(card)}))}"><span aria-hidden="true"><i class="cnp-drop-back bw-back bk-unit"></i> ${fmtDropPct(card)}</span></span>${rankEmblemHTML(need, 'rw-mini')}`); }
-  return `<div class="cnp-drops"><span class="cnp-drops-l">${escapeHtml(TX('ui.rw-drops'))}</span> ${parts.join('<span class="cnp-drops-sep" aria-hidden="true"> · </span>')}</div>`; // a div (2026-10-22, GD: was a <p>, which a card tile's divs would break open)
+  return `<div class="cnp-drops"><span class="cnp-drops-l">${escapeHtml(TX('ui.rw-drops')) /* 2026-12-08 (UXH): the text now says per win */}</span> ${parts.join('<span class="cnp-drops-sep" aria-hidden="true"> · </span>')}</div>`; // a div (2026-10-22, GD: was a <p>, which a card tile's divs would break open)
 }
 // FACTION2 (2026-12-01): the track view on a main map's last fight: your side's next track card (a Common x2) and the map whose first clear gives it.
 function faction2TrackLineHTML(mapId, node){
@@ -50922,7 +50922,7 @@ function showCoachTip(tip, anchorEl){
     b.classList.remove('uxe-dock');
     if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
       const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
-      if(br && hr && hr.height > 0 && y < br.bottom && y + bh > br.top){
+      if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2 /* 2026-12-08 (UXH): a tip over your hand or Pass (the Wait tip) docks too */)){
         b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
@@ -63628,7 +63628,7 @@ function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ re
 function ux1207TabFades(){ document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs').forEach(e=> e.classList.toggle('has-more', e.scrollWidth - e.clientWidth - e.scrollLeft > 6)); }
 { let tm = 0; const go = ()=>{ clearTimeout(tm); tm = setTimeout(ux1207TabFades, 120); };
   document.addEventListener('scroll', e=>{ if(e.target.classList && e.target.matches && e.target.matches('.pb-shortcuts, .codex-sub-tabs, .play-subtabs')) ux1207TabFades(); }, true);
-  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades
+  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(go).observe(aw, {childList:true, subtree:true}); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades
 // UX1207:END
 // UXB:BEGIN 2026-12-07 (package UXB): a short fade / rise between Tier 1 pages and Tier 2 tabs (docs/design/uxb-2026-12-07.md); opacity and transform only, nothing moves layout; off with reduced motion or effects at None
 function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ el.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }

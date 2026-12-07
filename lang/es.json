@@ -5349,5 +5349,7 @@
  "Damage you dealt, damage you took, your biggest hit in one round.": "Daño que hiciste, daño que recibiste, tu golpe más fuerte en una ronda.",
  "Road: your map of fights.": "Camino: tu mapa de combates.",
  "Trek: a monthly pass with steady rewards.": "Travesía: un pase mensual con recompensas constantes.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Los combates cuestan Energía (1 cada 5 min). Camino es tu mapa; Travesía, un pase mensual."
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Los combates cuestan Energía (1 cada 5 min). Camino es tu mapa; Travesía, un pase mensual.",
+ "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Un efecto de campo cambia cómo se juega el combate. Sus detalles se desbloquean cuando lo encuentras en un combate.",
+ "Drop chance per win:": "Probabilidad de botín por victoria:"
 }

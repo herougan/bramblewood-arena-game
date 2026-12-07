@@ -5352,5 +5352,7 @@
  "Damage you dealt, damage you took, your biggest hit in one round.": "நீங்கள் செய்த சேதம், பெற்ற சேதம், ஒரு சுற்றில் உங்கள் பெரிய அடி.",
  "Road: your map of fights.": "பாதை: உங்கள் சண்டை வரைபடம்.",
  "Trek: a monthly pass with steady rewards.": "பயணம்: தொடர்ந்து வெகுமதி தரும் மாதாந்திர பாஸ்.",
- "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "சண்டைக்கு ஆற்றல் செலவாகும் (5 நிமிடத்துக்கு 1). பாதை உங்கள் வரைபடம், பயணம் மாதாந்திர பாஸ்."
+ "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "சண்டைக்கு ஆற்றல் செலவாகும் (5 நிமிடத்துக்கு 1). பாதை உங்கள் வரைபடம், பயணம் மாதாந்திர பாஸ்.",
+ "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "களவிளைவு போரின் போக்கை மாற்றும். போரில் அதைச் சந்தித்த பின் அதன் விவரங்கள் திறக்கும்.",
+ "Drop chance per win:": "ஒவ்வொரு வெற்றிக்கும் பரிசு வாய்ப்பு:"
 }

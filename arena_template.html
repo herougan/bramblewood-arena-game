@@ -16423,6 +16423,10 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 .wls-compact > span{cursor:pointer;} #uxgMapBtn{min-height:40px;}
 @media (max-width:560px){ .winloss-card .rw-cur .cur-label{display:inline;} }
 /* UXG:END */
+/* UXH:BEGIN 2026-12-08 (package UXH): with a node panel open the Marshal / Traveller bubbles sit under the top bar (they covered the node row and Fight); the panel's reward strip is slimmer on a phone so the squad row shows on the first screen */
+@media (max-width:899px){ body.conquest-full.cq-node-focus:not(.pg-in-match) .dialogue-dock{top:124px;} }
+@media (max-width:560px){ .conquest-node-panel .cnp-rw{padding:4px 8px; gap:6px; flex-wrap:nowrap;} .conquest-node-panel .cnp-rw-curs{flex-direction:row;} .conquest-node-panel .cnp-rw-card{width:52px;} .conquest-node-panel .cnp-drops{margin-top:2px;} }
+/* UXH:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */

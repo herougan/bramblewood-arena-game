@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 Package UXH - bubbles off the node panel, the Wait tip off your hand, a clearer node panel
+- UXG 4: with a node panel open (Map 0 node 0-1) the Marshal and Traveller bubbles dock under the top bar, so they no longer cover the node row or the Fight button (a first Fight tap was lost to the "I'm ready." button). UXG 5: on a phone a coach tip that would sit over your hand or Pass (the Wait tip) docks in the strip above the hand, as UXE does over the board. UXG 6: "Possible drops" now reads "Drop chance per win:", a not-yet-seen field effect (Mist ?) explains itself on a tap, and a slimmer reward strip brings the squad row onto the first 390x844 screen. Texts `ui.uxh-*` in 12 packs (Tagalog, Tamil, Japanese, Korean still need a native read).
+- POLL: the sub-nav fade ran on an always-on 700 ms setInterval (UX1207); scroll, click and resize drive it now. poll1 gains two checks (no setInterval in that block, at most 20 bare sites). Test `tests/uxh-2026-12-08.js`.
+
 ## 2026-12-08 TESTFIX38 - the 21 tests the 12-07 / 12-08 batch broke
 - Four game fixes: the deck editor's switcher row (deck chips, New, Manage decks, Delete) shows again (UXD's empty-row rule hid it); the raid board keeps its card-sized status chips and bramble Health (UXC's phone sizes made a chip a third of a raid card and ran the Health into the 🔷 Shield); beside a Wait clock a phone card shows a chip and "+N" (three 16 px chips covered the clock); a map render that AUDIT2's data gate runs late on a replaced view no longer throws. 🔈 🔉 joined the emoji sets and atlases.
 - 12 tests re-pointed to the batch's intended changes (UXB, UXC, VFXC, VFXD, VFX1207, SFX1207, MUSIC2, TRIG2, AUDIT2); fx11, vfxd, lookahead and fin2's time are load (alone on head they pass; fin2 40 s, lookahead about 210 s, both no slower than base). Verdicts per test: `docs/test-triage-2026-12-08.md`.

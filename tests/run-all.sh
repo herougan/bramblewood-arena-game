@@ -591,5 +591,6 @@ run node tests/uxe-2026-12-07.js   # 2026-12-07 (package UXE): compact Home tile
 run node tests/sfx3-2026-12-07.js   # 2026-12-07 (package SFX3): the cues outside the fight (pack reveals by rarity, new card, Forge, XP fill, achievement, map, merchant, rewards, Energy, deck saved, the soft nope) render short and soft; Master 0 / Effects 0 / Reduced sound / repeats / cap; each moment's call; the built page buys and reveals a pack
 run node tests/uxf-2026-12-07.js   # 2026-12-07 (package UXF): first-session fixes (short Traveller / first-deck lines, results contrast, combat tip clear of the Bramble)
 run node tests/uxg-2026-12-08.js   # 2026-12-08 (package UXG): first-skirmish labels, legend, Back to the map on the results
+run node tests/uxh-2026-12-08.js   # 2026-12-08 (package UXH): node-panel bubbles dock, coach tip over the hand, panel labels, no sub-nav poll
 run node tests/vfxe-2026-12-07.js   # 2026-12-07 (package VFXE, owner 14:13): the close-up's foil shader (strength by rarity / Shiny, one GL context reused and freed on close, none at Low / reduced motion, Lab entry)
 run node tests/engprev1-2026-12-07.js   # 2026-12-07 (package ENGPREV1): swingTargets (the loop's own aim, read-only): each reason, no RNG drawn, the loop's swing always among its targets; the landing preview shows it
