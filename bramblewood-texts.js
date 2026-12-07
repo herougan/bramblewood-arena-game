@@ -781,7 +781,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "coach.tap-t-2-then-press-fight": "🎓 Tap T-2, then press ⚔️ Fight.",
   "coach.press-fight": "⚔️ Press Fight.",
   "tutorial.your-leader": "Your leader",
-  "tutorial.you-look-like-you-need-help": "You look like you need help. I watched that first fight from the hedge: good instincts, thin ranks, and the next bramble is sturdier. A road's safer walked by two, and I owe this valley a favour or two. I'm with you now: call me onto the field when you need me.",
+  "tutorial.you-look-like-you-need-help": "Good first fight. The road ahead is tougher, and safer walked by two. Call me onto the field when you need me.",
   "tutorial.okay": "Okay",
   "coach.your-leader-goes-here-you-always": "👑 Your leader goes here. You always start with them: drag them onto the field once a match, when you need them.",
   "toast.tutorial-test-finished-nothing-was-granted": "🎓 Tutorial test finished — nothing was granted.",
@@ -1128,7 +1128,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "toast.effectsStyle": "Effects style:",
   "results.you-lost-this-one-nothing-is": "You lost this one{v1}. Nothing is lost: try again, and watch which of their cards hits hardest.",
   "results.nicely-done": "Nicely done.",
-  "results.your-first-deck-is-waiting-part": "Your first deck is waiting. Part 2 (your leader) is on the map, on the 🎓 marker, whenever you are ready.",
+  "results.your-first-deck-is-waiting-part": "Your first deck is ready. Part 2 is on the map, on the 🎓 marker.",
   "results.nicely-done-that-was-a-replay": "Nicely done — that was a replay, so no rewards this time.",
   "results.that-s-everything-the-training-wheels": "That's everything. The training wheels are off now: from here, fights don't stop to explain.",
   "toast.twilight-day-and-night-creatures-are": "🌆 Twilight: day and night creatures are both awake.",
@@ -4191,7 +4191,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sfx1207-master": "Master",
   "ui.sfx1207-reduced": "Reduced sound",
   "ui.uxd-shop-short": "Pick a pack to open.",
-  "ui.uxd-more": "More info"
+  "ui.uxd-more": "More info",
+  "ui.uxf-press-pass": "⏭ Done? Press Pass to end your turn.",
+  "ui.uxf-story": "Story",
+  "ui.uxf-side-hint": "Otters: tough shield walls. Hummingbirds: fast flyers that strike first.",
+  "ui.uxf-take-deck": "Take my deck",
+  "ui.uxf-xp-note": "XP raises your Level. You earn it in fights."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

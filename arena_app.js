@@ -33336,11 +33336,12 @@ function showFactionScreen(){
   if(rb){ rb.hidden = true; factionCountdownTimer = setTimeout(()=>{ rb.hidden = false; rb.classList.add('fs-appear'); factionCountdownTimer = null; }, 15000); }
   if(rb) rb.onclick = ()=>{ const pick = Math.random() < 0.5 ? 'otters' : 'hummingbirds'; try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){} showToast(pick === 'otters' ? TX('toast.the-river-chose-the-otters') : TX('toast.the-river-chose-the-hummingbirds'), 'ok'); setTimeout(()=> resolveFactionChoice(pick), 350); };
   const lore = document.getElementById('factionLore');
-  const setLore = key=>{ if(!lore) return; const L = FACTION_LORE[key]; lore.innerHTML = L ? `<b>${escapeHtml(L.name)}</b>${escapeHtml(L.lore)} ${escapeHtml(L.play)}` : 'Hover a side to hear its story.'; };
+  const setLore = key=>{ if(!lore) return; const L = FACTION_LORE[key]; lore.innerHTML = L ? `<b>${escapeHtml(L.name)}</b>${escapeHtml(L.play)}<details class="faction-story"><summary>${escapeHtml(TX('ui.uxf-story'))}</summary>${escapeHtml(L.lore)}</details>` : escapeHtml(TX('ui.uxf-side-hint')); }; // 2026-12-07 (package UXF): one line of what the side plays like; the lore sits behind a toggle
   [['factionOtterBtn','otters'],['factionHummingbirdBtn','hummingbirds'],['factionRandomBtn','random']].forEach(([id, key])=>{ const b0 = document.getElementById(id); if(!b0) return;
     b0.addEventListener('mouseenter', ()=> setLore(key)); b0.addEventListener('focus', ()=> setLore(key)); });
   const otterBtn = document.getElementById('factionOtterBtn'); if(otterBtn) otterBtn.onclick = ()=> resolveFactionChoice('otters');
   const hbBtn = document.getElementById('factionHummingbirdBtn'); if(hbBtn) hbBtn.onclick = ()=> resolveFactionChoice('hummingbirds');
+  setLore(null); // 2026-12-07 (package UXF): the translated hint, also on a phone where nothing is hovered
   wireFactionShowcase(el);
 }
 // Faction showcase (2026-10-03, explicit: "hovering over a side shows cool characters in that
@@ -34064,7 +34065,7 @@ function tutRewardCardHTML(d, i, extra){
 const rel3Moment = {xp: 0, lvl: 0};
 function rel3PaintMoment(){
   const el = document.querySelector('.is-first-deck .tr-moment'); if(!el || !rel3Moment.xp) return;
-  el.innerHTML = `<span class="trm is-xp">✨ ${escapeHtml(TX('ui.rel3-xp', {n: rel3Moment.xp}))}</span>` + (rel3Moment.lvl ? `<span class="trm is-lvl">⭐ ${escapeHtml(TX('ui.rel3-level', {n: rel3Moment.lvl}))}</span>` : '');
+  el.innerHTML = `<span class="trm is-xp">✨ ${escapeHtml(TX('ui.rel3-xp', {n: rel3Moment.xp}))}</span>` + (rel3Moment.lvl ? `<span class="trm is-lvl">⭐ ${escapeHtml(TX('ui.rel3-level', {n: rel3Moment.lvl}))}</span>` : '') + `<small class="trm-note">${escapeHtml(TX('ui.uxf-xp-note'))}</small>`; // 2026-12-07 (package UXF): what XP and Level are
   if(rel3Moment.lvl) el.dataset.up = '1';
   try{ document.dispatchEvent(new CustomEvent('bw-moment', {detail: {kind: 'tutorial-xp', xp: rel3Moment.xp, level: rel3Moment.lvl, up: !!rel3Moment.lvl}})); }catch(e){}
 }
@@ -34086,7 +34087,7 @@ function openStarterDeckStep(pick, onDone){
     <div class="ss-grid">${ids.map((id, i)=> `<div class="ss-card is-dealt${rewards.includes(id) ? ' is-reward' : ''}" style="--i:${i}">${cardTileHTML(defs[id], {inPlay:true})}${counts[id]>1?`<b class="dm-x">×${counts[id]}</b>`:''}${rewards.includes(id) ? '<span class="ss-gift" title="Tutorial reward">🎁</span>' : ''}</div>`).join('')}</div>
     <div class="tr-moment" data-moment="tutorial-xp" aria-live="polite"></div>
     <div class="ss-foot"><div class="ss-deckbox" aria-hidden="true">🌰<small>Deck</small><b class="ss-count"></b></div>
-      <button type="button" class="btn primary big" id="ssAdd">➕ Add to deck</button></div>
+      <button type="button" class="btn primary big" id="ssAdd">🌰 ${escapeHtml(TX('ui.uxf-take-deck'))}</button></div>
   </div>`;
   document.body.appendChild(ov);
   rel3PaintMoment(); // 2026-11-19 (package REL3): the XP already earned shows now, later ones as they land
@@ -50512,6 +50513,8 @@ const GUIDED_STEPS = [
   {id:'g-hand', stage:1, block:true, noDim:true /* 2026-11-28 (package ONBOARD3, fix 8): the hand isn't shadowed */, text:TX('coach.these-are-your-cards'), anchor:()=> document.getElementById('handStrip')},
   {id:'g-play', stage:1, action:true, text:TX('coach.drag-a-card-onto-the-field'), anchor:()=>{ const h = coachHighlightTile(); return (h && h.classList.contains('playable')) ? h : document.querySelector('#handStrip .card-tile.playable'); } /* 2026-10-18: the hint points at the highlighted card when it can be played */, done:m=> [1].some(p=> ['left','center','right'].some(s=> m.players[p].row[s].length))},
   {id:'g-castle', stage:1, block:true, text:TX('coach.the-enemy-castle-break-it-to'), anchor:()=> hqTileEl('B')},
+  // 2026-12-07 (package UXF): after your first card nothing said how a turn ends: a timed tip points at Pass (no lock, no button)
+  {id:'g-pass', stage:1, fadeMs:7000, when:m=> Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('ui.uxf-press-pass'), anchor:()=> document.getElementById('skipZone')},
   // g-mycastle removed 2026-10-12 (user: "In the tutorial, you talked about my castle health - skip that one").
   // 2026-10-18 (package T, owner: "by then, the player would have played their 2nd card. The CPU MUST play a card in the opposite
   // direction. So the tutorial would show these 2 creatures their 'attacking preview line'"): the step waits for the board that shows
@@ -50904,6 +50907,8 @@ function showCoachTip(tip, anchorEl){
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
+    // 2026-12-07 (package UXF): on a phone the "cards hit the Bramble" step sits in the board's empty bottom strip, over neither unit row nor the enemy Bramble it talks about
+    if(tip.id === 'g-combat' && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), br = bf && bf.getBoundingClientRect(); if(br && br.height > 0){ b.classList.add('uxf-low'); y = br.bottom - b.offsetHeight - 6; below = false; } }
     b.style.left = x+'px'; b.style.top = y+'px';
     if(tip.also){ try{ const ex = tip.also(); if(ex && ex !== anchorEl) ex.classList.add('coach-anchor', 'coach-also'); }catch(e){} } // 2026-11-19 (package REL3): a second ring
     b.classList.toggle('below', below);
@@ -68213,6 +68218,8 @@ function renderEntranceAuth(){
       }
     }
     if(form) form.addEventListener('submit', handleLoginSubmit);
+    // 2026-12-07 (package UXF): the name box starts with a woodland name (selected, so typing replaces it): a new player can just press Enter the Grove
+    { const ni = document.getElementById('loginNameInput'); if(ni && !ni.value){ const nm = ['Fernwick','Mossy Pip','Acorn Ranger','Thistle','Wren Hollow','Burrow Pip','Clover Scout','Bramble Wren']; ni.value = nm[Math.floor(Math.random() * nm.length)]; ni.addEventListener('focus', ()=> ni.select()); try{ ni.select(); }catch(e){} } }
     { const ni = document.getElementById('loginNameInput'); if(ni) ni.addEventListener('input', ()=> showNameLenMsg(ni, document.getElementById('loginNameMsg'), false)); } // 2026-10-16: the line clears as you type
     // Belt-and-suspenders: a plain click listener on the button itself, in addition to the
     // form's submit event. type="submit" inside a <form> should always fire 'submit' on click,

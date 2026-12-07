@@ -16408,6 +16408,12 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (max-width:560px){ .ar3-chips{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; padding-bottom:2px; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent);} .ar3-tent .ar3-chips > .ar3-deckchip{order:5; flex:0 0 auto;} .ar3-chips::-webkit-scrollbar{display:none;} .ar3-chips > *{flex:0 0 auto; white-space:nowrap; scroll-snap-align:start;} .ar3-chips .ar3-chip-btn{min-height:40px; min-width:40px; justify-content:center;} .ar3-tent{gap:8px;} .ar3-pvp-btn{min-height:96px;} .ar3-pvp-ico{font-size:28px;} }
 .coach-tip.uxe-dock{max-width:var(--dock-w); width:var(--dock-w); box-sizing:border-box; padding:8px 10px; gap:6px; font-size:13px; line-height:1.3; flex-direction:row; align-items:center; flex-wrap:wrap;} .coach-tip.uxe-dock::after{display:none;} .coach-tip.uxe-dock .coach-text{flex:1 1 140px; min-width:0;} .coach-tip.uxe-dock .coach-ok{min-height:40px; min-width:64px; margin-left:auto;}
 /* UXE:END */
+/* UXF:BEGIN 2026-12-07 (package UXF): first-session clarity */
+.winloss-card.is-tutorial .splash-sub{opacity:1; color:#f3eaff; font-size:14px; line-height:1.4; margin:10px 0 0; text-shadow:0 1px 2px rgba(0,0,0,.5);}
+.faction-lore{min-height:0;} .faction-lore .faction-story{margin-top:4px; font-size:13px; opacity:.9;} .faction-lore summary{cursor:pointer; font-size:12px; letter-spacing:.04em; opacity:.8;}
+.coach-tip.uxf-low{flex-direction:row; align-items:center; gap:8px; padding:8px 12px; font-size:13px; line-height:1.3;} .coach-tip.uxf-low .coach-text{flex:1 1 auto; min-width:0;} .coach-tip.uxf-low::after{display:none;} .coach-tip.uxf-low button{white-space:nowrap; flex:none;}
+.tr-moment .trm-note{flex-basis:100%; text-align:center; font-size:12px; opacity:.85;}
+/* UXF:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
@@ -16586,7 +16592,7 @@ body.settings-open .dialogue-dock{display:none;}
         <span class="faction-sub">Let the river decide</span>
       </button>
     </div>
-    <p class="faction-lore" id="factionLore" aria-live="polite">Hover a side to hear its story.</p>
+    <div class="faction-lore" id="factionLore" aria-live="polite">Otters: tough shield walls. Hummingbirds: fast flyers that strike first.</div>
   </div>
 </div>
 <!-- Tutorial series, skirmish 3's "Build Your Bench" deck-arranging step (2026-09-23, batch #31,
