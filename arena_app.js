@@ -30959,6 +30959,7 @@ function renderConquestSubTab(body){
     if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
+  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait && !map.sub) setTimeout(()=> vfxcTitle(mapNumberOf(map.id) | 0, 0), 300); }catch(e){} // 2026-12-07 (package VFXC, prop-24 / prop-25): frost on Map 22's title, reeds swaying on Map 4's
   // 2026-10-16 (user: "Ah the Murgle sidemap intro title should follow the same format! But since its a daily dungeon - make the background a
   // little darker and castle-dungeony. with dripping swamp shit"): Murgle Mayhem's theme is now FX.G's 'dungeon' (the ribbon banner in its
   // slime-and-stone 'dungeon' variant), and a daily dungeon's subtitle says so.
@@ -54432,6 +54433,7 @@ function floatText(el, text, cls, opts){
   pictoRe.lastIndex = 0;
   const heavyHit = !!o.heavy || (/^-\d+$/.test(String(text)) && Math.abs(parseInt(text, 10)) >= 8 && !cls);
   f.className = 'dmg-float'+(cls?(' '+cls):'')+(heavyHit?' heavy':'');
+  { const wc = /\d/.test(raw) ? null : vfxcWordColour(raw); if(wc){ f.classList.add('df-word'); f.style.setProperty('--vp', wc); } } // 2026-12-07 (package VFXC): a status word sits on a pill in its status colour
   // 2026-10-06: the icon is its own element beside the number, so the number's gradient fill can't wash out the emoji.
   const icon = (raw.match(pictoRe) || []).join('').replace(/️/g, '');
   const num = raw.replace(pictoRe, '').trim() || raw;
@@ -54461,11 +54463,13 @@ function floatText(el, text, cls, opts){
   const spread = mineRow ? 13.8 : 12;
   // 2026-10-19 (package BU): a castle number on its HP bar stays on the bar's centre (hqRibbonFloatAnchor), no sideways drift
   const onBar = !!(el.classList && el.classList.contains('hq-float-anchor'));
-  const dx = onBar ? 0 : Math.random()*spread*2 - spread;
-  const dy0 = Math.random()*10-5;
+  const lane = vfxcLane(el); // 2026-12-07 (package VFXC): a second number on the same card within 450 ms starts lower and a step to the side, so the two never sit on each other
+  const dx = onBar ? 0 : Math.random()*spread*2 - spread + (lane ? (lane % 2 ? 1 : -1)*Math.ceil(lane/2)*10 : 0);
+  const dy0 = Math.random()*10-5 + lane*20;
   const top0 = o.top0 != null ? o.top0 : enemyRow ? 12 : 40; // 2026-11-28 (UIPOLISH1 #7): a resource gain starts higher up the card (floatResourceGain)
   const travel = 0.9 + Math.random()*0.2;
   let big = calm ? 1.1 : classes.includes('crit') ? 1.75 : heavyHit ? 1.6 : 1.45;
+  { const amt = /^[-+]?\d+$/.test(String(text).trim()) ? Math.abs(parseInt(text, 10)) : 0; if(!calm && amt >= 14) big = Math.max(big, 1.9); else if(!calm && amt > 0 && amt <= 2 && !classes.includes('crit')) big = 1.3; } // 2026-12-07 (package VFXC): the number's size follows its amount (14+ biggest, 1-2 smallest)
   el.appendChild(f);
   // 2026-11-13 (package PERF5, owner 23:47 #12 "damage number ... small frame drop"): a fitted number is measured together with the other numbers
   // of the same task, at its end (dnFitBatch: every read, one layout, then every start; still before the frame is drawn). Read right after its own
@@ -58371,6 +58375,151 @@ function vfx7End(kind, battlefield, tiles){
   return n;
 }
 // VFX1207:END
+// VFXC:BEGIN
+// 2026-12-07 (package VFXC, owner 08:26 "beef up the sfx, vfx"): short looks for the Maps 0-40 skills that were word-only (Stampede, Ambush, Momentum, Recoil, Bulwark, Siege, Landslide,
+// Sun-shy, Purblind, Molting, Fencing, Pack, Pack Leader), each keyed to the skill's own event, drawn like VFX1207's nodes (fixed `.fx1206` spans, WAAPI transform / opacity, no filter /
+// blend / loop). Decorative: Effects Medium (about 60% of the pieces) and High; Low / None / reduced motion / a hidden tab draw nothing (the floating words and sounds stay).
+// A look is `fn(r, r2, sp, K)`: r the anchor card's box, r2 a second box (the castle, a target), sp the fight speed, K(n) the piece count for this Effects level. At most 6 looks in 400 ms, 28 live pieces.
+const vfxcLive = {a:[]}, vfxcAt = {a:[]};
+const vfxcK = n=> fxAtLeast('high') ? n : Math.max(1, Math.round(n*.6));
+// one piece: pts are [x, y, scale, opacity, rotateDeg] (evenly spaced), o {c colour, w / h size, text}
+function vfxcN(cls, x, y, pts, ms, delay, o){
+  vfxcLive.a = vfxcLive.a.filter(e=> e.isConnected); if(vfxcLive.a.length >= 28) return null;
+  const n = pts.length, kf = pts.map((p, i)=>({transform:`translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${p[4] || 0}deg) scale(${p[2] == null ? 1 : p[2]})`, opacity:p[3] == null ? 1 : p[3], offset:i/(n - 1)}));
+  const e = fx1206Node(cls, x, y, kf, ms, delay, o && o.text, 'ease-out'); if(o){ if(o.c) e.style.setProperty('--c', o.c); if(o.w) e.style.width = o.w + 'px'; if(o.h) e.style.height = o.h + 'px'; }
+  vfxcLive.a.push(e); return e;
+}
+// a card's definition (the live edit, else the built one)
+const vfxcDef = id=> (typeof liveCards !== 'undefined' && liveCards[id]) || CARD_DEFS_BASELINE[id] || null;
+const vfxcMid = r=> [r.left + r.width/2, r.top + r.height/2];
+const vfxcRing = (x, y, c, big, ms, delay, flat)=>{ const e = vfxcN('fx1206-ring', x, y, [[0, 0, .4, 0], [0, 0, 1, 1], [0, 0, big, 0]], ms, delay, {c}); if(e && flat) e.style.scale = '1 .32'; return e; }; // flat: laid on the ground
+const VFXC_LOOKS = {
+  // Stampede (overwhelm): dust puffs along the charge to the castle, a gold ring where the spill lands
+  stampede(r, r2, sp, K){ const [x, y] = vfxcMid(r), [tx, ty] = r2 ? vfxcMid(r2) : [x, y - 120];
+    for(let i = 0; i < K(4); i++){ const t = (i + 1)/5; vfxcN('vfx7-dust', x + (tx - x)*t, y + (ty - y)*t, [[0, 0, .6, 0], [0, -4, 1.6, .95], [0, -12, 2.4, 0]], 430/sp, i*80/sp); }
+    vfxcRing(tx, ty, '#ffcf6a', 3, 400/sp, 330/sp); },
+  // Ambush: two dark slashes cross the target
+  ambush(r, r2, sp, K){ const [x, y] = vfxcMid(r), w = Math.max(30, r.width*.95);
+    [[-28, '#5b3a99'], [-34, '#efe3ff']].slice(0, K(2) > 1 ? 2 : 1).forEach(([a, c], i)=> vfxcN('vfxc-bar', x, y, [[-w*.45, -w*.2, .6, 0, a], [0, 0, 1, 1, a], [w*.45, w*.2, 1, 0, a]], 300/sp, i*50/sp, {c, w, h:i ? 3 : 7})); },
+  // Momentum: three gold chevrons climb off the card
+  momentum(r, r2, sp, K){ const [x, y] = vfxcMid(r);
+    for(let i = 0; i < K(3); i++) vfxcN('vfxc-chev', x + (i - 1)*r.width*.22, y + r.height*.25, [[0, 0, .6, 0], [0, -r.height*.25, 1, 1], [0, -r.height*.55, 1, 0]], 620/sp, i*110/sp, {c:'#ffd24a'});
+    vfxcRing(x, y, '#ffb23a', 2.2, 380/sp, 0); },
+  // Recoil: the unit is knocked back, chips fly off behind it
+  recoil(r, r2, sp, K){ const [x, y] = vfxcMid(r);
+    for(let i = 0; i < K(5); i++){ const a = (i - 2)*.35; vfxcN('vfxc-chip', x, y + r.height*.2, [[0, 0, .6, 0], [Math.sin(a)*r.width*.4, r.height*.25, 1, 1], [Math.sin(a)*r.width*.7, r.height*.5, .7, 0]], 460/sp, i*25/sp, {c:'#c9b79a'}); }
+    vfxcRing(x, y + r.height*.3, '#bfae92', 2.4, 360/sp, 0); },
+  // Bulwark: grey stone blocks rise into a wall at the card's foot
+  bulwark(r, r2, sp, K){ const [x] = vfxcMid(r), by = r.bottom - r.height*.08;
+    for(let i = 0; i < K(4); i++) vfxcN('vfxc-chip', x + (i - 1.5)*r.width*.22, by, [[0, 8, .5, 0], [0, -r.height*.14, 1.7, 1], [0, -r.height*.1, 1.5, 0]], 640/sp, i*60/sp, {c:'#9aa7b8'});
+    vfxcRing(x, by, '#aab6c6', 2.8, 380/sp, 0, true); },
+  // Siege: a crack opens on the castle and rubble arcs up
+  siege(r, r2, sp, K){ const [x, y] = vfxcMid(r), w = r.width*.8;
+    vfxcN('vfxc-bar', x, y, [[0, -8, .5, 0, 70], [0, 0, 1, 1, 70], [0, 4, 1, 0, 70]], 420/sp, 0, {c:'#3a2c20', w, h:3});
+    for(let i = 0; i < K(5); i++){ const dx = (i - 2)*r.width*.18; vfxcN('vfxc-chip', x, y, [[0, 0, .6, 0], [dx*.6, -r.height*.35 - i*3, 1, 1], [dx, r.height*.2, .8, 0]], 560/sp, i*30/sp, {c:'#8d7d6a'}); } },
+  // Landslide: rocks drop onto each victim and burst on the ground
+  landslide(r, r2, sp, K){ const [x] = vfxcMid(r);
+    for(let i = 0; i < K(3); i++) vfxcN('vfxc-chip', x + (i - 1)*r.width*.25, r.top, [[0, -r.height*.8, 1.3, 0], [0, -r.height*.2, 1.5, 1], [0, r.height*.6, 1.2, 0]], 420/sp, i*70/sp, {c:'#8a7a66'});
+    vfxcRing(x, r.bottom - r.height*.06, '#cbb89a', 2.8, 400/sp, 280/sp, true); },
+  // Sun-shy: sun rays flare at the card's top and a shade drops over it (the unit squints, the swing goes wide)
+  sunshy(r, r2, sp, K){ const [x] = vfxcMid(r);
+    vfxcN('vfx7-rays', x, r.top + r.height*.1, [[0, 0, .5, 0, 0], [0, 0, 1.2, 1, 12], [0, 0, 1.8, 0, 28]], 520/sp, 0, {c:'#ffe27a'});
+    vfxcN('vfxc-shade', x, r.top + r.height*.2, [[0, -4, 1, 0], [0, 6, 1, 1], [0, 16, 1, 0]], 560/sp, 80/sp, {w:r.width*.9, h:r.height*.4}); },
+  // Purblind: question marks wheel over the unit's head
+  purblind(r, r2, sp, K){ const [x] = vfxcMid(r), y = r.top + r.height*.12;
+    for(let i = 0; i < K(3); i++){ const a = i*2.1; vfxcN('vfxc-q', x, y, [[Math.cos(a)*14, Math.sin(a)*5, .5, 0], [Math.cos(a + 1.6)*16, Math.sin(a + 1.6)*6 - 6, 1, 1], [Math.cos(a + 3.2)*14, Math.sin(a + 3.2)*5 - 12, .8, 0]], 760/sp, i*110/sp, {c:'#ffd9a0', text:'?'}); } },
+  // Molting: pale shell flakes drift off the unit
+  molting(r, r2, sp, K){ const [x, y] = vfxcMid(r);
+    for(let i = 0; i < K(6); i++){ const dx = (i - 2.5)*r.width*.16; vfxcN('vfxc-flake', x + dx*.3, y - r.height*.2, [[0, 0, .6, 0, 0], [dx*.5, r.height*.2, 1, 1, 80], [dx, r.height*.55, .8, 0, 200]], 780/sp, i*60/sp, {c:'#e8d9b4'}); }
+    vfxcRing(x, y, '#f0e4c4', 2.4, 400/sp, 0); },
+  // Fencing: a precise cross of two thin blades through the target (it cannot be dodged)
+  fencing(r, r2, sp, K){ const [x, y] = vfxcMid(r), w = Math.max(28, r.width*.8);
+    for(let i = 0; i < K(2); i++){ const a = i ? 38 : -38; vfxcN('vfxc-bar', x, y, [[-Math.cos(a*.0175)*w*.4, -Math.sin(a*.0175)*w*.4, .5, 0, a], [0, 0, 1, 1, a], [Math.cos(a*.0175)*w*.4, Math.sin(a*.0175)*w*.4, 1, 0, a]], 240/sp, i*70/sp, {c:'#dff3ff', w, h:3.5}); } },
+  // Pack: a dashed link joins the new unit to its packmates
+  pack(r, r2, sp, K){ const [x, y] = vfxcMid(r), [tx, ty] = r2 ? vfxcMid(r2) : [x + r.width*.8, y]; const d = Math.hypot(tx - x, ty - y), a = Math.atan2(ty - y, tx - x)*57.3, mx = (x + tx)/2, my = (y + ty)/2;
+    vfxcN('vfxc-link', mx, my, [[0, 0, .7, 0, a], [0, 0, 1, 1, a], [0, 0, 1, 0, a]], 640/sp, 0, {c:'#e9b86a', w:Math.max(24, d*.9), h:4}); vfxcRing(x, y, '#e9b86a', 2.2, 380/sp, 0); },
+  // Pack Leader: a gold ring and links to up to three of its pack (the second box is the first of them; the caller adds the rest)
+  packLeader(r, r2, sp, K){ const [x, y] = vfxcMid(r); vfxcRing(x, y, '#ffd24a', 3, 460/sp, 0); vfxcRing(x, y, '#ffe9a0', 2, 360/sp, 90/sp);
+    VFXC_LOOKS.pack(r, r2, sp, K); }
+};
+// the looks' ids, in the Lab's order
+const VFXC_IDS = Object.keys(VFXC_LOOKS);
+function vfxcLook(id, el, el2){
+  const L = VFXC_LOOKS[id]; if(!L || !el || !vfx7Draws()) return 0;
+  const now = performance.now(), q = vfxcAt.a; while(q.length && now - q[0] > 400) q.shift(); if(q.length >= 6) return 0; q.push(now);
+  vfx7Later(el, r=>{ const t = el2 && ((el2.querySelector && el2.querySelector('.card-tile')) || el2), r2 = t && t.getBoundingClientRect(); L(r, r2 && r2.width ? r2 : null, vfx7Speed(), vfxcK); });
+  return 1;
+}
+// the packmates of a unit that just came down (same side, other Pack / Pack Leader units on the board)
+function vfxcPackmates(uid, side){
+  const m = matchState, pl = m && m.players && m.players[side === 'A' ? 1 : 2]; if(!pl || !pl.row) return [];
+  return [].concat(pl.row.left || [], pl.row.center || [], pl.row.right || []).filter(c=>{ const e = c && c.uid !== uid && c.hp > 0 && (vfxcDef(c.defId) || {}).effects; return e && (e.pack || e.packLeader); }).map(c=> boardCardEl(c.uid)).filter(Boolean);
+}
+// the event wiring. Non-hit skills here (renderVfxForEvent); a blow's own looks are called from the hit branch at impact time (vfxcImpact)
+function vfxcSkillVfx(ev){
+  if(!ev || !vfx7Draws()) return; const fx = id=> (vfxcDef(id) || {}).effects || {}, T = ev.type;
+  if(T === 'overwhelmHQ') vfxcLook('stampede', boardCardEl(ev.attUid), hqTileEl(ev.targetSide));
+  else if(T === 'statusFx'){ if(ev.kind === 'momentum' || ev.kind === 'recoil' || ev.kind === 'bulwark') vfxcLook(ev.kind, boardCardEl(ev.attUid)); else if(ev.kind === 'shed' && ev.molt) vfxcLook('molting', boardCardEl(ev.attUid)); }
+  else if(T === 'fieldTick' && ev.field === 'landslide') (ev.uids || []).slice(0, 3).forEach(u=> vfxcLook('landslide', boardCardEl(u)));
+  else if(T === 'blindMiss'){ const e = fx(ev.attDefId); if(e.sunshy) vfxcLook('sunshy', boardCardEl(ev.attUid)); else if(e.purblind) vfxcLook('purblind', boardCardEl(ev.attUid)); }
+  else if(T === 'play'){ const e = fx(ev.defId); if(e.pack || e.packLeader){ const mates = vfxcPackmates(ev.uid, ev.side), me = boardCardEl(ev.uid); if(me){ fx1206Later(()=>{ const m2 = mates.slice(0, e.packLeader ? 3 : 1); if(!m2.length) vfxcLook(e.packLeader ? 'packLeader' : 'pack', boardCardEl(ev.uid)); m2.forEach(o=> vfxcLook(e.packLeader ? 'packLeader' : 'pack', boardCardEl(ev.uid), o)); }, 450/vfx7Speed()); } } }
+}
+// a blow's looks at its impact: Ambush's slashes, Fencing's cross (a fencer's hit), the castle's Siege crack and Bulwark wall
+function vfxcImpact(ev){
+  if(!ev || !vfx7Draws()) return; const fx = id=> (vfxcDef(id) || {}).effects || {};
+  if(ev.type === 'hitHQ'){ const t = hqTileEl(ev.targetSide); if(ev.siege) vfxcLook('siege', t); if(ev.bulwark > 0) vfxcLook('bulwark', t); return; }
+  if(ev.type !== 'hit') return; const t = boardCardEl(ev.targetUid);
+  if(ev.ambush) vfxcLook('ambush', t); else if(fx(ev.attDefId).fencing) vfxcLook('fencing', t);
+}
+// ---- text VFX (2026-12-07): the status word's colour, a lane for a second number, a chain counter, the cave crit echo, the round tag's time-of-day wash, the map title's frost and reed sway
+const VFXC_WORDS = [[/poison|envenom/i, '#7bd35a'], [/bleed/i, '#e0554f'], [/stun/i, '#e3a42a'], [/shield|bulwark|armou?r/i, '#6fb4ff'], [/burn|scorch|ablaze/i, '#ff8a3d'], [/freez|frozen|frost|chill/i, '#8fdcff'],
+  [/evaded|dodge|\bmiss/i, '#d8dde6'], [/block/i, '#9aa7b8'], [/weaken|feeble|exposed|wither|curse/i, '#b98cff'], [/confus|tipsy|blind|dizz/i, '#e6a0e0']];
+// the colour of a status word's pill (words only: any text with a digit is a number and stays as it was)
+function vfxcWordColour(raw){ const t = String(raw || ''); if(t.length > 24 || !/[A-Za-z]{3}/.test(t)) return null; for(const [re, c] of VFXC_WORDS) if(re.test(t)) return c; return null; }
+const vfxcLanes = new WeakMap();
+// which lane a new number takes on its card: 0 alone, then 1, 2, 3 (and round again) when others floated there within the last 450 ms
+function vfxcLane(el){ const now = performance.now(); let a = (vfxcLanes.get(el) || []).filter(t=> now - t < 450); const n = a.length % 4; a.push(now); vfxcLanes.set(el, a); return n; }
+// a small pill that rises off a card and fades: text, colour, ms. Shown at Low and up; in reduced motion it only fades in place.
+function vfxcTag(el, text, c, ms){
+  if(!el || !fxAtLeast('low') || document.hidden || !document.body.animate) return null; const t = (el.querySelector && el.querySelector('.card-tile')) || el, r = t.getBoundingClientRect(); if(!r.width) return null;
+  const sp = vfx7Speed(), up = reducedMotion() ? 0 : Math.max(18, r.height*.3), lane = vfxcLane(el);
+  return vfxcN('vfxc-tag', r.left + r.width/2 + (lane % 2 ? 1 : -1)*lane*8, r.top + r.height*.18 + lane*18, [[0, 0, .6, 0], [0, -up*.35, 1.08, 1], [0, -up*.6, 1, 1], [0, -up, 1, 0]], (ms || 1100)/sp, 0, {c, text});
+}
+// a chain of lightning that jumped: "Chain xN" over the unit it started on (the engine reports the jumped units)
+function vfxcChain(ev){
+  if(!ev || ev.type !== 'chainLightning' || !Array.isArray(ev.uids) || !ev.uids.length) return 0;
+  return vfxcTag(boardCardEl(ev.targetUid), 'Chain ×' + (ev.uids.length + 1), '#d9a400', 1100) ? 1 : 0;
+}
+// a map's number for the fight in play (0 when unknown)
+function vfxcMapNo(){ try{ const m = matchState, mid = m && m.conquestNode && m.conquestNode.mapId; return mid ? (mapNumberOf(mid) | 0) : 0; }catch(e){ return 0; } }
+// prop-26: in a cave (Map 33, or a fight with Echoes / Cave-in) a crit's number lands with one slow echo ring on the unit
+function vfxcCaveEcho(el, crit){
+  if(!crit || !el || !vfx7Draws()) return 0; const m = matchState, ids = (m && (m._vfx7 || (m._vfx7 = vfx7LooksFor(m)))) || [];
+  if(!(vfxcMapNo() === 33 || ids.includes('echoes') || ids.includes('caveIn'))) return 0;
+  vfx7Later(el, r=>{ const [x, y] = vfxcMid(r); vfxcN('fx1206-ring', x, y, [[0, 0, .6, 0], [0, 0, 1.4, .8], [0, 0, 5, 0]], 760/vfx7Speed(), 140/vfx7Speed(), {c:'#c9d4ff'}); }); return 1;
+}
+// prop-27: the round's tag at the top of the field, washed warm to cool by the time of day (dawn peach to sky, day pale to blue, dusk amber to violet, night indigo to teal)
+const VFXC_WASH = {dawn:['#f4a37a', '#7fb4e6'], day:['#f1d37a', '#6fb1e8'], dusk:['#e98a4f', '#7b5fc4'], night:['#3c4b9c', '#2f8f9a']};
+function vfxcRoundTag(ev){
+  const m = matchState; if(!ev || ev.type !== 'roundStart' || !m || m.testKit || m.over || !vfx7Draws()) return null;
+  const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(!r || !r.width) return null;
+  const w = VFXC_WASH[currentTimeOfDay()] || VFXC_WASH.day, sp = vfx7Speed();
+  const e = vfxcN('vfxc-tag', r.left + r.width/2, r.top + 20, [[0, -8, .7, 0], [0, 0, 1.05, 1], [0, 0, 1, 1], [0, 4, 1, 0]], 1300/sp, 120/sp, {c:w[0], text:'Round ' + (ev.round | 0)});
+  if(e){ e.style.background = `linear-gradient(90deg, ${w[0]}, ${w[1]})`; e.dataset.tod = currentTimeOfDay(); } return e;
+}
+// prop-24 / prop-25: the map's title card (FX.G's .fxg-tc-name): Map 22 grows a rime along its letters, Map 4 lets the letters sway like reeds, once, after the title has come in.
+// (the title only plays at Effects Medium and up and never in reduced motion: FX.G.hooks.mapTitle)
+function vfxcTitle(mapNo, tries){
+  if(!fxAtLeast('med') || reducedMotion() || document.hidden || !document.body.animate || (mapNo !== 22 && mapNo !== 4)) return 0;
+  const n = document.querySelector('.fxg-title-stage .fxg-tc-name'); if(!n){ if((tries | 0) < 16) setTimeout(()=> vfxcTitle(mapNo, (tries | 0) + 1), 200); return 0; }
+  if(n.dataset.vfxc) return 0; n.dataset.vfxc = '1';
+  if(mapNo === 22){ n.animate([{textShadow:'0 0 0 rgba(235,250,255,0)'}, {textShadow:'0 -1px 0 #f4fcff, 0 1px 0 #cfeeff, 0 0 4px rgba(207,238,255,.9)', offset:.6}, {textShadow:'0 -1px 0 #f4fcff, 0 1px 0 #cfeeff, 0 0 6px rgba(207,238,255,.9)'}], {duration:1700, delay:900, fill:'both'}); return 1; }
+  const txt = n.textContent; if(!txt || txt.length > 40 || n.children.length) return 0; n.textContent = '';
+  [...txt].forEach((ch, i)=>{ const s = document.createElement('span'); s.textContent = ch; s.style.display = 'inline-block'; if(ch === ' ') s.style.whiteSpace = 'pre'; n.appendChild(s);
+    try{ s.animate([{translate:'0 0'}, {translate:'0 -6px', offset:.35}, {translate:'0 1px', offset:.7}, {translate:'0 0'}], {duration:900, delay:1000 + i*70, easing:'ease-in-out'}); }catch(e){} });
+  return 2;
+}
+// VFXC:END
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return; // 2026-10-19 (package HN): nothing healed, nothing shown
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; } // one Fork / Trident / Pitchfork swing (2026-10-17)
@@ -58413,6 +58562,8 @@ function renderVfxForEvent(ev){
   try{ fxBatchVfx(ev); }catch(e){} // the six effect batches, FX.A … FX.F (2026-10-15, docs/effects-lab-contract.md)
   try{ fx10Vfx(ev); }catch(e){} // 2026-11-13 (package FX10): ten skill looks
   try{ vfx1207Round(ev); }catch(e){} // 2026-12-07 (package VFX1207): a round's field and map accents
+  try{ vfxcSkillVfx(ev); }catch(e){} // 2026-12-07 (package VFXC): the looks of Stampede, Momentum, Recoil, Bulwark, Landslide, Sun-shy, Purblind, Molting, Pack
+  try{ vfxcChain(ev); vfxcRoundTag(ev); }catch(e){} // 2026-12-07 (package VFXC): the chain counter, the round tag
   // 2026-10-10: attack changes during the replay keep the snapshot (and the number on the card) in step.
   if(ev && ev.type==='statusFx' && ['esprit','berserk','grit','momentum','chilli','bloodlust'].includes(ev.kind)){ // + Chilli, Bloodlust (2026-10-15)
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.attUid];
@@ -58632,6 +58783,7 @@ function renderVfxForEvent(ev){
         // player's focus is in the centre."): the number rises from the middle of that side's HP ribbon on the field.
         dnFloat(hqRibbonFloatAnchor(ev.targetSide) || targetEl, ev.dmg, {type: ev.dmgType, crit: ev.crit, mods: ev.bulwark > 0 ? ['armor'] : null, blocked: ev.bulwark > 0, addCls:'hq-big', fit:false}); // 2026-10-17: + the element's emoji; DN2 (2026-10-22): <type><number><mark>, Bulwark is the ⛨
         try{ vfx7Hit(targetEl, ev.dmg, {crit: ev.crit, blocked: ev.bulwark > 0 && !(ev.dmg > 0), type: ev.dmgType, hq: true}); }catch(e){} // 2026-12-07 (package VFX1207): a castle blow's ring and sparks
+        try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Siege's crack, Bulwark's wall
         const mm = matchState;
         displayHqDamage(mm, ev.targetSide, ev.dmg);
         // Task #228 (Castle speech bubble presets): same intermittent-chatter treatment a
@@ -58645,6 +58797,8 @@ function renderVfxForEvent(ev){
           else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2)
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){} // 2026-12-07 (package VFX1207): Feeble's sag
           if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){} // 2026-12-07 (package VFX1207): the blow's size on the target
+          if(vn <= 0) try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Ambush's slashes, Fencing's cross
+          if(vn <= 0 && ev.crit && !ev.ambush) try{ vfxcCaveEcho(boardCardEl(ev.targetUid), true); }catch(e){} // 2026-12-07 (package VFXC, prop-26): a crit's echo ring in a cave
           if(bon) ui14BonusHitVfx(ev.targetUid, bon); }
         armorBadgeGlow(targetEl, ev); // 2026-10-15
         // Mirror the engine's own per-hit mutations into the replay snapshot (items #8/#9):

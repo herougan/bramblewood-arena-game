@@ -443,11 +443,11 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Fire Arrow (`fireArrow`) | 5 | `SkillFX.bowShot` (fire) | arrow + hit |  |
 | Shell (`shell`) | 5 | `.shell-sweep` | statusFx shellUp |  |
 | Supreme (`supreme`) | 5 | none (a rule or stat with no moment of its own) |  |  |
-| Ambush (`ambush`) | 4 | floating text / sound only |  | — |
+| Ambush (`ambush`) | 4 | `vfxcLook('ambush')` (VFXC) | hit with ambush | 🆕 |
 | Demolisher (`demolisher`) | 4 | none (a rule or stat with no moment of its own) |  |  |
 | Electricity (`electricity`) | 4 | `SkillFX.lightning` | electricity |  |
 | Gash (`gash`) | 4 | `SkillFX.bleedDrip` (reused) | gash | 🆕 |
-| Stampede (`overwhelm`) | 4 | floating text / sound only |  | — |
+| Stampede (`overwhelm`) | 4 | `vfxcLook('stampede')` (VFXC) | overwhelmHQ | 🆕 |
 | Remember (`remember`) | 4 | floating text / sound only |  | — |
 | Revivificated (`revive`) | 4 | `SkillFX.reviveRise` | revive | 🆕 |
 | Scare (`scare`) | 4 | attacker flinches (scared lunge) | hit on a Scare unit |  |
@@ -466,16 +466,16 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | True Sight, was Keen Eye (`keenEye`) | 4 | none (a rule or stat with no moment of its own) |  |  |
 | Keen Sense (`keenSense`) | 3 | none (a rule or stat with no moment of its own) |  |  |
 | Lantern (`lantern`) | 3 | `SkillFX.lanternGlow` | play |  |
-| Molting (`molting`) | 3 | floating text / sound only |  | — |
+| Molting (`molting`) | 3 | `vfxcLook('molting')` (VFXC) | statusFx shed (molt) | 🆕 |
 | Reload (`reload`) | 3 | floating text / sound only |  | — |
 | Render (`render`) | 3 | `SkillFX.curseDrain` | render | 🆕 |
 | Shock (`shock`) | 3 | glitch flicker | statusFx shock |  |
-| Siege (`siege`) | 3 | floating text / sound only |  | — |
+| Siege (`siege`) | 3 | `vfxcLook('siege')` (VFXC) | hitHQ siege | 🆕 |
 | Stun (`stunOnHit`) | 3 | `SkillFX.stunStars` | statusFx stunOnHit | 🆕 |
 | Bloom, the old heal (`bloom`, retired 2026-10-23) | 1 | `SkillFX.bloomPollen` | heal from a Bloom unit |  |
 | Bloom – {conditions} (`bloomCopy`) | 4 | `bloomCopyVfx`: petals / spores / a green film drift into the free slot, the copy opens out of a ring of light; "🌸 +N/+N" on the copy (ENG26: the Nth bloom of the side) | bloom, then spawn (kind bloom) | 🆕 |
 | Boomerang (`boomerang`) | 2 | `SkillFX.boomerang*` | hit / hitHQ by a boomerang unit |  |
-| Bulwark (`bulwark`) | 2 | floating text / sound only |  | — |
+| Bulwark (`bulwark`) | 2 | `vfxcLook('bulwark')` (VFXC) | statusFx bulwark; hitHQ bulwark | 🆕 |
 | Coffee (`coffee`) | 2 | `SkillFX.clockTick` fast, "☕ ×2" (ENG11: acts twice every N turns) | statusFx coffee / coffeeCrash | 🆕 |
 | Crit (`crit`) | 2 | gold starburst number | hit with ev.crit |  |
 | Fester (`fester`) | 2 | floating text / sound only |  | — |
@@ -487,7 +487,7 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Kinship (`kinship`) | 2 | none (a rule or stat with no moment of its own) |  |  |
 | Natural Leader (`leader`) | 2 | none (a rule or stat with no moment of its own) |  |  |
 | Lightning (`lightning`) | 2 | floating text / sound only |  | — |
-| Momentum (`momentum`) | 2 | floating text / sound only |  | — |
+| Momentum (`momentum`) | 2 | `vfxcLook('momentum')` (VFXC) | statusFx momentum | 🆕 |
 | Moonborn (`moonborn`) | 2 | phase aura | statusFx phaseGrow |  |
 | Paralyze (`paralyze`) | 2 | `SkillFX.paralyzeSpark` | statusFx paralyze | 🆕 |
 | Puncture (`puncture`) | 2 | `SkillFX.pierceThrough` | hit with ev.rend | 🆕 |
@@ -514,14 +514,14 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Dictator (`dictator`) | 1 | none (a rule or stat with no moment of its own) |  |  |
 | Durian (`durian`) | 1 | `SkillFX.munch` | durian |  |
 | Dynamite (`dynamite`) | 1 | `.dyn-blast` + board shake | dynamite |  |
-| Fencing (`fencing`) | 1 | floating text / sound only |  | — |
+| Fencing (`fencing`) | 1 | `vfxcLook('fencing')` (VFXC) | hit by a Fencing attacker | 🆕 |
 | Friction (`friction`) | 1 | floating text / sound only |  | — |
 | Growth (`growth`) | 1 | floating text / sound only |  | — |
 | Heavy Metal (`heavyMetal`) | 1 | none (a rule or stat with no moment of its own) |  |  |
 | Helmet (`helmet`) | 1 | `SkillFX.helmetDeflect` | deflect |  |
 | Inherent Darkness (`inherentDarkness`) | 1 | none (a rule or stat with no moment of its own) |  |  |
 | Iron-will (`ironWill`) | 1 | none (a rule or stat with no moment of its own) |  |  |
-| Landslide (`landslide`) | 1 | floating text / sound only |  | — |
+| Landslide (`landslide`) | 1 | `vfxcLook('landslide')` (VFXC) | fieldTick landslide | 🆕 |
 | Lone Wolf (`loneWolf`) | 1 | none (a rule or stat with no moment of its own) |  |  |
 | Loyal (`loyal`) | 1 | none (a rule or stat with no moment of its own) |  |  |
 | Lumberjack (`lumberjack`) | 1 | floating text / sound only |  | — |
@@ -572,13 +572,13 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Night-blind (`nightblind`) | 0 | floating text / sound only |  | — |
 | Nullify (`nullify`) | 0 | `.nullify-flash` | statusFx nullify |  |
 | Octolash (`octolash`) | 0 | `SkillFX.forkProngs` (ink) | prong octolash | 🆕 |
-| Pack (`pack`) | 0 | floating text / sound only |  | — |
-| Pack Leader (`packLeader`) | 0 | floating text / sound only |  | — |
+| Pack (`pack`) | 0 | `vfxcLook('pack')` (VFXC) | play beside a packmate | 🆕 |
+| Pack Leader (`packLeader`) | 0 | `vfxcLook('packLeader')` (VFXC) | play of a Pack Leader | 🆕 |
 | Perforate (`perforate`) | 0 | `SkillFX.armorBlock` shatter | statusFx armorShred | 🆕 |
 | Primed (`primed`) | 0 | none (a rule or stat with no moment of its own) |  |  |
 | Psychic (`psychic`) | 0 | `SkillFX.mindWave` | psychic |  |
-| Purblind (`purblind`) | 0 | floating text / sound only |  | — |
-| Recoil (`recoil`) | 0 | floating text / sound only |  | — |
+| Purblind (`purblind`) | 0 | `vfxcLook('purblind')` (VFXC) | blindMiss by a Purblind attacker | 🆕 |
+| Recoil (`recoil`) | 0 | `vfxcLook('recoil')` (VFXC) | statusFx recoil | 🆕 |
 | Restless (`restless`) | 0 | floating text / sound only |  | — |
 | Scatterbrained (`scatterbrained`) | 0 | floating text / sound only |  | — |
 | Shade (`shade`) | 0 | none (a rule or stat with no moment of its own) |  |  |
@@ -587,7 +587,7 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Speed (`speed`) | 0 | none (a rule or stat with no moment of its own) |  |  |
 | Sprout (`sprout`) | 0 | none (a rule or stat with no moment of its own) |  |  |
 | Sturdy (`sturdy`) | 0 | none (a rule or stat with no moment of its own) |  |  |
-| Sun-shy (`sunshy`) | 0 | floating text / sound only |  | — |
+| Sun-shy (`sunshy`) | 0 | `vfxcLook('sunshy')` (VFXC) | blindMiss by a Sun-shy attacker | 🆕 |
 | Swimmer: on Flow (`swimmerGrant`) | 0 | `SkillFX.splash` | statusFx swimmer | 🆕 |
 | Swipe (`swipe`) | 0 | 🪵 projectile castle → swiper | swipeLumber |  |
 | Make Tipsy (`tipsy`) | 0 | `SkillFX.stunStars` 🫧 | statusFx tipsy | 🆕 |
@@ -2361,3 +2361,33 @@ Proposals `docs/design/vfx-proposals-2026-12-06.json` (prop-01 to prop-14 are no
 | `lose` | Defeat: drifting ash | ash falls over the board |
 | `castleDust` | Castle destroyed: rubble dust | dust and rubble at the fallen castle |
 **Core loop (Medium and High).** Hits: 4-7 damage one ring on the target, 8+ (or any castle blow) a bigger ring and, at High, one ray burst, a crit a gold double ring and two ray bursts; light hits unchanged; at most six hit looks in 400 ms. Card landing: a flat dust ring (bigger for a card over 15 Health), two chips at High. Death: a ground ring and rising motes (three at High) beside the death look. Feeble (prop-19): the attacker's tile sags (its own `translate` / `scale`) and a feather drifts down, at Low too. End beat: gold glints on a win, ash on a defeat, rubble dust at a fallen castle. Timing: drawn from the same event the number uses (`flashDmg`, the hitHQ number, `playLandingImpact`, `deathVfx`, `showEndSign`), so it lands with the sound cues.
+
+## 2026-12-07 additions (package VFXC): skill looks for Maps 0-40, and text VFX
+Code: the `VFXC` block in `arena_app.js` (`VFXC_LOOKS`, `vfxcLook`, `vfxcSkillVfx`, `vfxcImpact`, `vfxcWordColour`, `vfxcLane`, `vfxcTag`, `vfxcChain`, `vfxcCaveEcho`, `vfxcRoundTag`, `vfxcTitle`), CSS `.vfxc-*` and `.df-word` in `arena_template.html`, Lab `tools/effects-lab/manifest/vfxc.js` (ids `fun-vfxc-<look>`, `fun-vfxc-text-<name>`; keys VC High, VCM Medium, VCL Low). Cosmetic only: no engine change, no new event names. Budget as VFX1207: finite passes, at most 28 live pieces and 6 looks in 400 ms, transform / opacity only, Medium about 60% of the pieces, Low / None / reduced motion / hidden tab nothing (the floating words and sounds stay).
+**Skill looks** (the 13 Maps 0-40 skills that were word-only; each keyed to the skill's own event):
+| Look id | Skill | Event | What shows |
+|---|---|---|---|
+| `stampede` | Stampede (Overwhelm) | `overwhelmHQ` | dust puffs trail from the unit to the castle, a gold ring lands there |
+| `ambush` | Ambush | `hit` with `ambush` | two dark slashes cross the target |
+| `momentum` | Momentum | `statusFx` momentum | three gold chevrons climb off the unit |
+| `recoil` | Recoil | `statusFx` recoil | chips fly back off the unit, a dust ring |
+| `bulwark` | Bulwark | `statusFx` bulwark; `hitHQ` with bulwark | grey stone blocks rise into a wall at the foot |
+| `siege` | Siege | `hitHQ` with siege | a crack opens on the castle tile, rubble arcs up |
+| `landslide` | Landslide | `fieldTick` landslide | rocks drop onto each unit hit and burst on the ground |
+| `sunshy` | Sun-shy (prop-15) | `blindMiss` by a Sun-shy attacker | sun rays flare at the card's top, a shade drops over it |
+| `purblind` | Purblind | `blindMiss` by a Purblind attacker | question marks wheel over its head |
+| `molting` | Molting | `statusFx` shed (molt) | pale shell flakes drift off the unit |
+| `fencing` | Fencing | `hit` by a Fencing attacker | two thin blades cross the target |
+| `pack` | Pack | `play` beside a packmate | a dashed link joins the two units |
+| `packLeader` | Pack Leader | `play` of a Pack Leader | two gold rings and links to up to three of its pack |
+**Text VFX.**
+| Effect | Event | What shows |
+|---|---|---|
+| `fun-vfxc-text-word` status words on a pill | `floatText` of a status word (Poisoned, Bleeding, Stunned, Shielded, Burning, Frozen, Evaded / Miss, Blocked, Weakened, Confused) | a dark pill with an edge in the status colour (`vfxcWordColour`); numbers are unchanged; every Effects level |
+| `fun-vfxc-text-lane` numbers never pile up | two or more numbers on one card within 450 ms | each starts 20 px lower and a step to the side (`vfxcLane`, four lanes) |
+| `fun-vfxc-text-size` numbers follow their amount | a damage / heal number | 1-2 a little smaller, 14+ the biggest (heavy 8+ and crit as before) |
+| `fun-vfxc-text-chain` chain counter | `chainLightning` (the jumped units are in `ev.uids`) | a gold "Chain x3" pill rises over the first unit (`vfxcChain`) |
+| `fun-vfxc-text-cave` cave crit echo (prop-26) | a crit in a cave (Map 33, Echoes, Cave-in) | one slow pale ring after the crit (`vfxcCaveEcho`) |
+| `fun-vfxc-text-round` round tag (prop-27) | `roundStart` | a "Round N" pill at the field's top washed warm to cool by the hour (`vfxcRoundTag`) |
+| `fun-vfxc-text-title-frost` (prop-24) | Map 22's title card | rime grows along the letters (`vfxcTitle`) |
+| `fun-vfxc-text-title-reeds` (prop-25) | Map 4's title card | the letters rise and settle in a wave (`vfxcTitle`) |

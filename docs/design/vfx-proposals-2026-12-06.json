@@ -162,8 +162,9 @@
    "map": 18,
    "note": "By day the card dims a little and a small shade line crosses it; clears at night.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXC: the sunshy look (vfxcLook), Lab fun-vfxc-sunshy"
   },
   {
    "id": "prop-16",
@@ -253,8 +254,9 @@
    "map": 22,
    "note": "The title appears with a thin rime growing along the letters, then fades.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXC: vfxcTitle, Lab fun-vfxc-text-title-frost"
   },
   {
    "id": "prop-25",
@@ -263,8 +265,9 @@
    "map": 4,
    "note": "Each letter rises and settles in a slow wave on the Lilypad Reach title.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXC: vfxcTitle, Lab fun-vfxc-text-title-reeds"
   },
   {
    "id": "prop-26",
@@ -273,8 +276,9 @@
    "map": 33,
    "note": "On cave maps a crit number lands with a short echo ring; one extra element.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXC: vfxcCaveEcho, Lab fun-vfxc-text-cave"
   },
   {
    "id": "prop-27",
@@ -283,8 +287,9 @@
    "map": 26,
    "note": "The round banner takes a warm-to-cool colour wash that follows the time of day.",
    "cost": "cheap CSS",
-   "status": "proposed",
-   "date": "2026-12-06"
+   "status": "existing",
+   "date": "2026-12-07",
+   "built": "VFXC: vfxcRoundTag, Lab fun-vfxc-text-round"
   },
   {
    "id": "prop-28",
