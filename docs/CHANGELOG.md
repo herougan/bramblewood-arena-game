@@ -2,6 +2,11 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-07 Package SFX3 - sound outside the fight: packs by rarity, the Forge, progress, the map, a soft "nope"
+- Owner 08:26 ("beefup the sfx"), after SFX2. Audit of the moments outside the fight (`docs/design/sfx3-2026-12-07.md`). **Pack reveals** now sound their rarity: Common a plain pluck, Rare a brighter two-note, Epic a short shimmer, Legendary a shimmer and swell (about 1 s). A **new card** has its own chime (pack and rewards). **Forge**: levelling the Forge rings the anvil with embers; Melt / bulk melt hiss and sparkle down (was a fight cue). **Progress**: the XP bar's fill has a rising run; claiming an achievement, a quest or a reward rush has its own chime and coins. **Map**: a map's first look unrolls paper with a chime swell; a hidden node found flicks paper; entering a sub-map no longer plays the card-slap; the wandering merchant rings a shop bell. Daily / capsule Energy fills up; a saved deck clacks softly.
+- **Every refusal** (deny, about 20 places) is a soft low "nope" instead of two square-wave buzzes.
+- 12 new SoundKit cues, all under 600 ms but the Legendary reveal and the map opening, no louder than a light hit; cap, repeats, Reduced sound, Master 0 and the sliders as every cue. Sampler `docs/audio/sfx3-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx3`). Test `tests/sfx3-2026-12-07.js`. Left: the results screen's "new achievement" chip stays silent (fight screen, another package).
+
 ## 2026-12-07 TESTFIX36 - merge fixes for UXE and VFXD
 - The empty default deck (UXE 5) is reverted: 54 tests and the shot tool start fights on a fresh profile with the old fallback deck (11 of 17 sampled failed with no match). The creature idles keep at most 2 live at High and 1 at Medium (at 4x CPU, 3 live added 1.0 s of long tasks in 4.5 s; with 2, on and off measure the same). `tests/sfx2-2026-12-07.js` finds its CHANGELOG entry by heading, not in the first 3000 characters.
 

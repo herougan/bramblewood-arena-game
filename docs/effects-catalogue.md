@@ -2428,3 +2428,25 @@ Code: the `VFXD` block in `arena_app.js` (`vfxdKind`, `vfxdIdle`, `vfxdTick`, `v
 | `vfxdGlints` (prop-18) | Heavy Metal (`heavyMetal`) | `stone` / `metal` with `bonus` (Heavy Metal's part) | each gain lights one more glint up the carrier's right edge (counted per card, up to five; clear of the Health number), the newest the brightest |
 
 **Text pops** (coordinator, after `docs/screens/vfxc/390-text-pops.png`): numbers, status words and the "Chain xN" pill share one table a card (keyed by its uid). A new pop starts one step below the lowest pop still rising there (where it is now, from floatText's rise path: no layout read), so an older pop is always above and ahead of it; the step clears the tallest pop (48 px on a phone, 72 px wider). Every pop rises the same 54 px (the random travel is gone); the chain pill starts from floatText's spot and rises on its path. Lab `fun-vfxd-text-lanes`.
+
+## 2026-12-07 Sound outside the fight (package SFX3)
+Owner 08:26 ("beefup the sfx"). Audit `docs/design/sfx3-2026-12-07.md`. Sound only (SoundKit cues; no look, no text), built from `tone()` / `swell()` /
+`fnoise()` / `sweep()`, through `cueGate` (cap, repeats, Reduced sound, Master 0, the Effects slider). Sampler `docs/audio/sfx3-sampler.wav`
+(`node tools/audio/sfx_sampler.js --sfx3`).
+| Cue | Moment (call site) | Sound |
+|---|---|---|
+| `packReveal(tier)` | a pack card turns face up (`openPackAnimation`), with `cardFlip` | by `RARITY_TIER_BANDS` index: Common a plain pluck (140 ms), Rare (4+) a brighter two-note, Epic (7+) a short high shimmer and three notes, Legendary (11+) shimmer, a slow two-note swell and a top note (about 1 s) |
+| `newCard` | "New card!" in a pack, "Card unlocked!" on the rewards (`rewardCardsReveal`) | a paper flick and a rising four-note chime (was the shared `unlockChime`) |
+| `forgeUpgrade` | the Forge levels up (`forgeUpgradeBtn`) | an anvil ring, embers, a rising three-note chime |
+| `disenchant` | Melt and the bulk melt (`forgeMeltBtn`, `openForgeBulk`; fuse keeps `materiaForm`) | an ember hiss sweeping down and four falling sparkle notes (was the fight's `burnAway`) |
+| `xpFill` | the XP bar fills on the map after a fight (`pl1XpOnMapShow`, not when calm) | a soft rising six-note run over a breath of noise; `pitchChime` / `heroLevel` stay |
+| `achievement` | an achievement claimed (`wireAchievementsPanel`) | a bright three-note chime over a soft low bell (was the fight's `buffUp`) |
+| `nodeUnlock` | a hidden skirmish found on the map (`renderConquestSubTab`) | a paper flick and two soft chimes |
+| `mapOpen` | a map's first look this session (`showMapVeil`), the world map revealed | the paper unroll, a footstep and a chime swell (about 1.1 s) |
+| `merchantBell` | the wandering merchant found (`visitWanderer`) | a two-ring shop bell and a coin jingle |
+| `rewardClaim` | quest, errand and reward-rush claims (`questRewardFlight`, `rewardRush`) | coins pour into a wooden box, a two-note chime |
+| `energyRefill` | the free daily Energy and a capsule (`openEnergyPanel`) | a rising fill and a bright ping (was `gold`) |
+| `deckSave` | a deck saved (`commitDeckDraft`) | a soft wooden clack and a paper settle (was `codeImport`) |
+| `deny` (changed) | every refusal (about 20 calls: a deck not ready, no keys, not enough gold ...) | a soft low "nope": two muffled low triangle notes (was two square-wave buzzes) |
+Entering a sub-map plays `mapUnroll` (it called `play('whoosh')`, the card-slap cue). The progress chimes (`packReveal`, `newCard`, `achievement`,
+`mapOpen`, `forgeUpgrade`, `nodeUnlock`) send a little to the bus reverb (none at Reduced sound). All are under a light hit's peak and RMS.

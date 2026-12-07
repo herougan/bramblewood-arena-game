@@ -588,3 +588,4 @@ run node tests/uxd-2026-12-07.js   # 2026-12-07 (package UXD): non-fight screens
 run node tests/uxb-2026-12-07.js   # 2026-12-07 (package UXB): one .chip class, sign-in banner on the first screen only, no clipping in German / Tamil, page fades off with reduced motion
 run node tests/uxc-2026-12-07.js   # 2026-12-07 (package UXC): fight HUD 40 px, stat numbers >= 11 px, playable cards ringed
 run node tests/uxe-2026-12-07.js   # 2026-12-07 (package UXE): compact Home tiles, one Arena status row, coach tip docked clear of the board, empty default deck
+run node tests/sfx3-2026-12-07.js   # 2026-12-07 (package SFX3): the cues outside the fight (pack reveals by rarity, new card, Forge, XP fill, achievement, map, merchant, rewards, Energy, deck saved, the soft nope) render short and soft; Master 0 / Effects 0 / Reduced sound / repeats / cap; each moment's call; the built page buys and reveals a pack
