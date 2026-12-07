@@ -195,7 +195,10 @@ Verbatim (21:28): "continue"
 - Background: the full test suite on the released build 222cebd2b
 - [x] Card-matrix golden accepted (823 diffs from the 12-06 / 12-07 card data changes)
 - [x] UXG (merged): Back to the map on the results, stat legend, reward names on phones, Road / Trek tips, a one-time map toast
-- [ ] TESTFIX38: 21 tests that passed before the 12-07 push fail now (triage: docs/test-triage-2026-12-08.md)
+- [x] TESTFIX38 (shipped 20c54464e): the 21 tests that broke during the 12-07 push all pass. 5 real regressions fixed (Camp deck switcher hidden by UXD; UXC phone sizes on the raid board; status chips over the Wait clock; a late render throwing on a replaced view); 12 re-pointed to intended changes; 4 were load. Triage: docs/test-triage-2026-12-08.md
+- [x] Road check Maps 0-20 (seed 618000): 74 / 86 / 21 of 151; pipeline tournament: 21 of 129 fights flagged
+- [ ] UXH: nothing covers the node panel's Fight button (a tap was lost); the Wait tip off the hand and Pass; Mist / drops explained; UX1207's 700 ms poll moved off setInterval
+- [ ] ENGPREV2: Cleave / Octolash / Bulldoze extra targets in the engine report and the landing preview
 
 ## 12-07 14:13 Owner: one more effect / shader, more background art, end at 16:00
 Verbatim (14:12): "Nice!"
