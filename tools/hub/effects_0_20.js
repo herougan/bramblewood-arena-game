@@ -2,7 +2,7 @@
 // 2026-11-26 (owner 21:32: "Lets make sure there is a series of fun effects. Whats in map0-20, wffects wise. Show every single one"):
 // every effect a card carries on Maps 0-20, read inside the built game (index.html) so names, texts and lists are the game's own.
 // Lists: each main map's list, its side maps (submaps) and its Special; a card's Level skills count too (marked Ln). Grants and shot
-// parameters fold into their skill. Grouped by what the effect does; trigger effects (On Play / On Death / On Attack ...) last.
+// parameters fold into their skill. Grouped by what the effect does; trigger effects (On Emerge / On Perish / On Strike ...) last.
 // Writes docs/effects-0-20.md (generated; the hub's Design tab shows it).
 //   node tools/hub/effects_0_20.js
 'use strict';

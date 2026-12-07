@@ -2,6 +2,10 @@
 
 Headline changes only, newest first. The detail lives in git history, `MASTER.md` and the design addenda.
 
+## 2026-12-06 Package TRIG2 - trigger names: On Perish, On Strike, On Struck, On Emerge
+- Owner 21:44 item 8. Players now read On Perish (was On Death), On Strike (was On Attack), On Struck (was On Attacked) and On Emerge (was On Play, and the card label On Spawn: the same trigger; On Ally / Enemy / Column Spawn keep their names). Skill and keyword texts, the Codex, the trigger labels, card lines, the hub and `docs/effects-catalogue.md` / `docs/project-state.md` follow; engine keys (`onDeath`, `onAttack`, `onAttacked`, `onSpawn`) stay.
+- All 12 packs: the four names translated (Tagalog, Tamil, Japanese, Korean still need a native read), the sentences that used the old names re-keyed. Test `tests/trig2-2026-12-06.js`.
+
 ## 2026-12-06 Packages CIV2 + SKSPREAD1 - the Briar Glade's civilised units; premieres spread over a map's first fights
 - Owner 21:44 items 6 and 7. The Briar Glade (Map 9) lists Terrier Pup and Land Tiller (Border Collie is 15-2's reward) and fields them in 12-3 and 12-4. Premieres spread by deck swaps on Maps 6 (5-1), 8 (7-1) and 18 (14-A-1). New `tools/skspread1_2026_12_06.js` (list per map), `tests/skspread1-2026-12-06.js` (no map shows all 3+ premieres in one fight). Maps 1, 2, 8 and 17 still show 3 in one fight (kept showcase and first-clear cards).
 

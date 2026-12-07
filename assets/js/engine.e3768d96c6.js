@@ -26884,7 +26884,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6b1a65f8a0", "es": "assets/lang/es.js?v=91128ae92f", "fr": "assets/lang/fr.js?v=d51ea55ed6", "id": "assets/lang/id.js?v=ea4dcec471", "it": "assets/lang/it.js?v=8bfe941a83", "ja": "assets/lang/ja.js?v=68daac78c4", "ko": "assets/lang/ko.js?v=aff2c6febe", "pt": "assets/lang/pt.js?v=ec36c3f095", "ta": "assets/lang/ta.js?v=c07e9453ae", "tl": "assets/lang/tl.js?v=dea7a688b5", "zh-Hans": "assets/lang/zh-Hans.js?v=3d3fedc09d", "zh-Hant": "assets/lang/zh-Hant.js?v=d4da9f5f3b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=8a1fd7b2dc", "es": "assets/lang/es.js?v=feb1280220", "fr": "assets/lang/fr.js?v=c8270b1ed5", "id": "assets/lang/id.js?v=cc35d70207", "it": "assets/lang/it.js?v=b2fc7cd7f5", "ja": "assets/lang/ja.js?v=e37584ab72", "ko": "assets/lang/ko.js?v=0e2c300cf0", "pt": "assets/lang/pt.js?v=1c13b53d73", "ta": "assets/lang/ta.js?v=19f23b8def", "tl": "assets/lang/tl.js?v=faca1411d0", "zh-Hans": "assets/lang/zh-Hans.js?v=e6af5bc70f", "zh-Hant": "assets/lang/zh-Hant.js?v=fbeb7e9f95"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28183,7 +28183,7 @@ const TEXT =  {
   "ui.dark-miss-share": "🌘 Darkness: it misses {share} the time.",
   "ui.dark-miss-all": "🌘 Darkness: it misses every attack.",
   "ui.blind-pill": "Blind {n}: misses 1/2 the time.",
-  "ui.sk-cast-darkness": "On Play: Darkness falls on the field while it lives.",
+  "ui.sk-cast-darkness": "On Emerge: Darkness falls on the field while it lives.",
   "ui.sk-cast-darkness-codex": "Dark-blind units miss 1/4 the time. When it dies the dark lifts, unless the map was dark already.",
   "ui.sk-true-strike": "Its attacks never miss.",
   "ui.sk-true-strike-codex": "No Darkness, Blind or plain dodge stops it (Evasive, Flying, Smoke, Illusory…); only a Legendary dodge can. It still can't hit what is Invisible.",
@@ -28414,11 +28414,11 @@ const TEXT =  {
   "ui.sk2-quarry": "Each turn while Ready, pay {l} Lumber to gain {n} Stone. Can't pay: nothing happens.",
   "ui.sk2-smelter-1": "Each turn while Ready, turns {l} Lumber and {s} Stone into {m} Metal, if you have them.",
   "ui.sk2-smelter": "Each turn while Ready, turns {l} Lumber and {s} Stone into {m} Metal, up to {n} times.",
-  "ui.sk2-disarm": "On play, takes the enemy's nearest lying weapon; its hits take a unit's weapon. Not if it has one.",
+  "ui.sk2-disarm": "On Emerge, takes the enemy's nearest lying weapon; its hits take a unit's weapon. Not if it has one.",
   "ui.sk2-sabotage": "Its hits destroy {n} of the opponent's resources, lowest rank first.",
   "ui.sk2-arson": "Its hits burn {n} of the opponent's Lumber.",
-  "ui.sk2-fortification": "On play, builds a {a}/{h} Palisade, a Structure, in an empty slot beside it.",
-  "ui.sk2-harvest-codex": "The coin is the fight's seeded roll. A harvest is its action: no swing, no On Attack. Lumberjack adds to it.",
+  "ui.sk2-fortification": "On Emerge, builds a {a}/{h} Palisade, a Structure, in an empty slot beside it.",
+  "ui.sk2-harvest-codex": "The coin is the fight's seeded roll. A harvest is its action: no swing, no On Strike. Lumberjack adds to it.",
   "ui.sk2-scavenge-codex": "Surrounding: the slots beside it, the three across from it, and a raid's next row. Either side's deaths count, not its own.",
   "ui.sk2-salvage-codex": "Like Scavenge, but only Structures count, on either side, and the points become Stone. Heavy Metal adds to it.",
   "ui.sk2-repair-codex": "Within 1 column; never itself. The bramble takes half, rounded down, at least 1. Waiting, Stunned, Frozen or Asleep: no repair.",
@@ -30324,7 +30324,7 @@ const TEXT =  {
   "ui.eng27-fp-minus-health": "-{n} Health",
   "ui.eng27-unfortify-name": "Unfortify",
   "ui.eng27-unfortify-head": "Unfortify ({x})",
-  "ui.eng27-unfortify": "A drawback: on play, your own bramble gets {x} for the fight.",
+  "ui.eng27-unfortify": "A drawback: On Emerge, your own bramble gets {x} for the fight.",
   "ui.eng27-blitz-name": "Blitz",
   "ui.eng27-blitz": "Its swing and its shots act at Speed 10.",
   "ui.eng27-mach-name": "Mach",
@@ -30338,9 +30338,9 @@ const TEXT =  {
   "ui.eng27-encore": "Once a round, if {x} holds after its swing, it swings again.",
   "ui.eng27-grant-name": "Grant",
   "ui.eng27-grant-head": "Grant ({x}) {n}",
-  "ui.eng27-grant": "On play, the {n} nearest allies gain {x} for the fight.",
+  "ui.eng27-grant": "On Emerge, the {n} nearest allies gain {x} for the fight.",
   "ui.eng27-hype-name": "Hype",
-  "ui.eng27-hype": "On play, {n} ready allies with the most Attack act again right away.",
+  "ui.eng27-hype": "On Emerge, {n} ready allies with the most Attack act again right away.",
   "ui.eng27-rage-at-name": "Rage (N%)",
   "ui.eng27-rage-at": "Rages below {n}% Health instead of below half.",
   "ui.eng27-unit-atk-desc": "Every unit played: +{n} ⚔",
@@ -30453,7 +30453,7 @@ const TEXT =  {
   "ui.eng33-venomous": "Every melee hit it lands adds {n} Poison.",
   "ui.eng33-thanatosis-name": "Thanatosis",
   "ui.eng33-thanatosis": "First time at 0 Health it plays dead: grey for a round, then floats up at 1 Health.",
-  "ui.eng33-thanatosis-codex": "Once a fight. No death happens: no On Death, no kill for the attacker. While it plays dead it can't act, swings pass through it to its bramble and aimed skills can't find it; a random shot or a skill that hits every unit still can, and at 0 again it dies. At its next round's start it floats up with 1 Health, keeping its max Health, Attack and skills; Thanatosis is then spent.",
+  "ui.eng33-thanatosis-codex": "Once a fight. No death happens: no On Perish, no kill for the attacker. While it plays dead it can't act, swings pass through it to its bramble and aimed skills can't find it; a random shot or a skill that hits every unit still can, and at 0 again it dies. At its next round's start it floats up with 1 Health, keeping its max Health, Attack and skills; Thanatosis is then spent.",
   "ui.eng33-thanatosis-chip": "Thanatosis: plays dead once",
   "ui.eng33-thanatosis-used": "Thanatosis: used, it already played dead",
   "ui.eng33-playing-dead": "Playing dead: swings pass through to the bramble. It floats up with 1 Health at the start of the next round.",

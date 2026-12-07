@@ -950,7 +950,7 @@ const PASSIVE_DEFS = [
     get:e=> e.meiosis ? (e.meiosis === true ? 1 : e.meiosis) : undefined},
   // Nullify (user: "an Evergreen effect like Shield Burn in Duel Masters. when this card hits the enemy, ignore all triggers and
   // effects that would result from that hit from that unit ... And when it dies, it goes straight to Exile zone.").
-  {key:'nullify', category:'evergreen', label:'Nullify', kind:'boolean', desc:()=>`The unit its hit lands on gets no reaction from that hit: no Thorns, Reflect, Spiteful, Counterattack, Ichor, Shell, Cower or On Attacked triggers. If the hit kills it, none of its own death effects happen (On Death, Revive, Meiosis, Landslide…) and it goes straight to the ${EXILE_ZONE_NAME}.`},
+  {key:'nullify', category:'evergreen', label:'Nullify', kind:'boolean', desc:()=>`The unit its hit lands on gets no reaction from that hit: no Thorns, Reflect, Spiteful, Counterattack, Ichor, Shell, Cower or On Struck triggers. If the hit kills it, none of its own death effects happen (On Perish, Revive, Meiosis, Landslide…) and it goes straight to the ${EXILE_ZONE_NAME}.`},
   // Restless (user: "Some cards have abilities that make them keep moving — I didn't like this, but good to have this option.").
   {key:'restless', category:'passive', label:'Restless', kind:'boolean', desc:()=>`Keeps moving: at the start of every round it steps one column toward the nearest enemy unit, swapping with an ally in the way, until an enemy faces it.`},
   // Charge N - {} (user: "When the timer reaches 0, the thing in {} happens").
@@ -1137,7 +1137,7 @@ const PASSIVE_DEFS = [
   // stacking status effect, lives right after these; Blind/Shock, the other two new statuses,
   // are chance+duration pairs and live down in SKILL_DEFS alongside Freeze/Sleep/Paralyze).
   {key:'puncture', category:'passive', label:'Puncture', kind:'number', min:0, desc:v=>`Every landed melee hit also deals ${v} damage to the enemy bramble, whatever it did to its target.`},
-  {key:'gash', category:'evergreen', label:'Gash', kind:'number', min:0, desc:v=>`On Spawn: immediately gashes the opposing creature for ${v} bleed stacks, once.`},
+  {key:'gash', category:'evergreen', label:'Gash', kind:'number', min:0, desc:v=>`On Emerge: immediately gashes the opposing creature for ${v} bleed stacks, once.`},
   // 2026-10-10 (user: "a 'Trample' skill where extra damage hits the Castle. But rename it"): this was it already, as
   // Overwhelm (Runeterra's word for trample). Now called Stampede; the data key stays `overwhelm`.
   {key:'overwhelm', category:'passive', label:'Stampede', kind:'boolean', desc:()=>`When it kills a unit, the damage left over carries on into the enemy bramble.`},
@@ -1206,7 +1206,7 @@ const PASSIVE_DEFS = [
   // as Gash (bleed instead of damage, single target instead of AOE) — see fireEarthquake in the
   // engine, hooked into applyOnSpawnEffects so it always fires immediately on spawn, independent
   // of Wait/Ready state entirely (it never goes through gatherAttackers at all).
-  {key:'earthquake', category:'evergreen', label:'Earthquake', kind:'number', min:0, desc:v=>`On Spawn: deals ${v} damage to every other unit on the field, yours included. It doesn't hit Flying units.`},
+  {key:'earthquake', category:'evergreen', label:'Earthquake', kind:'number', min:0, desc:v=>`On Emerge: deals ${v} damage to every other unit on the field, yours included. It doesn't hit Flying units.`},
   // Skyfall (2026-09-30, replaces Rally in the evergreen list, per explicit request "Add Skyfall
   // to evergreen abilities"): the single-target ranged sibling of Earthquake's AOE — same
   // "one-shot on-spawn skill" shape as Gash/Earthquake, but reuses the engine's existing
@@ -1221,10 +1221,10 @@ const PASSIVE_DEFS = [
   // Stored as a number, or 'attack' / 'health'.
   {key:'pounce', category:'evergreen', label:'Pounce', kind:'selectNumber', numberWhen:['n'], numberTitle:'How much damage',
     selectOptions:()=> [{value:'n', label:'N damage'}, {value:'attack', label:'its Attack'}, {value:'health', label:'its Health'}],
-    desc:v=>`On Play: pounces on the enemy unit facing it (else one beside it, left or right) for ${pounceWords(v)} damage (the enemy bramble, if none of those three is there). Fires the moment it lands, Waiting or not.`, // ENG15 (2026-10-31, Z5): left, centre, right only
+    desc:v=>`On Emerge: pounces on the enemy unit facing it (else one beside it, left or right) for ${pounceWords(v)} damage (the enemy bramble, if none of those three is there). Fires the moment it lands, Waiting or not.`, // ENG15 (2026-10-31, Z5): left, centre, right only
     get:e=> e.pounce ? (e.pounce === 'attack' || e.pounce === 'health' ? [e.pounce, 1] : ['n', numOr(e.pounce, 1)]) : undefined,
     apply:(e, vals)=>{ const m = Array.isArray(vals) ? vals[0] : 'n'; if(m === 'attack' || m === 'health'){ e.pounce = m; return; } const n = Number(Array.isArray(vals) ? vals[1] : vals) || 0; if(n > 0) e.pounce = n; }},
-  {key:'skyfall', category:'evergreen', label:'Skyfall', kind:'number', min:0, desc:v=>`On Spawn: crashes down for ${v} damage on a random live enemy creature (the enemy bramble, if none are left) — fires immediately, once.`},
+  {key:'skyfall', category:'evergreen', label:'Skyfall', kind:'number', min:0, desc:v=>`On Emerge: crashes down for ${v} damage on a random live enemy creature (the enemy bramble, if none are left) — fires immediately, once.`},
   // King Slayer (2026-09-22, per explicit request: "New type: King. New card: King Maker -
   // Passive: King Slayer N - does N extra damage to Kings on hit."). Category 'passive', not
   // 'evergreen' — this isn't a bundled trigger+action shorthand like Gash/Earthquake, it's a
@@ -1507,7 +1507,7 @@ const ACTIVE_PRESETS = [
   {key:'thanatosis', category:'passive', label:TX('ui.eng33-thanatosis-name'), kind:'none', build:()=>({thanatosis:true}), desc:()=> TX('ui.eng33-thanatosis'), codexNote:TX('ui.eng33-thanatosis-codex')}, // ENG33 (2026-11-07, owner 11-07 10:25 #12): plays dead once (no death); the ordinary animals that had Undead // 2026-10-19 (package RV, owner 00:19): a true death, then it comes back; ENG9 (2026-10-26, owner #20): it is Undead now (back once, as a token), and Revive N is the graveyard action
 ];
 const TRIGGER_DEFS = [
-  {key:'onSpawn', label:'On Spawn', desc:'the moment this card is played'},
+  {key:'onSpawn', label:'On Emerge', desc:'the moment this card is played'},
   // 2026-09-20 correction (found while building Dark Points' "generates N every turn" ability):
   // this description previously claimed "recurring, not just once," but the engine only ever
   // calls runCustomTriggers(...,'onReady',...) the one round a card's Wait counter first ticks
@@ -1516,9 +1516,9 @@ const TRIGGER_DEFS = [
   // actually re-fires every such round; this fixed text says so, so no future card design gets
   // fooled the way this feature nearly did.
   {key:'onReady', label:'On Ready', desc:'the moment this card\'s Wait first reaches 0 — fires ONCE, not every round. For an effect that repeats every round this card is Ready, use "Every Turn" instead.'},
-  {key:'onDeath', label:'On Death', desc:'the moment this card dies'},
-  {key:'onAttacked', label:'On Attacked', desc:'every time this card is hit (melee or ranged/skill) and survives'},
-  {key:'onAttack', label:'On Attack', desc:'every time this card commits to attacking this round (before its target resolves)'},
+  {key:'onDeath', label:'On Perish', desc:'the moment this card dies'},
+  {key:'onAttacked', label:'On Struck', desc:'every time this card is hit (melee or ranged/skill) and survives'},
+  {key:'onAttack', label:'On Strike', desc:'every time this card commits to attacking this round (before its target resolves)'},
   {key:'onKill', label:'On Kill', desc:'every time this card lands a killing blow in melee combat'},
   {key:'onRoundStart', label:'On Round Start', desc:'the very start of every round, for as long as this card is on the board'},
   {key:'onExile', label:'On Exile', desc:'the moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)'},
@@ -1527,7 +1527,7 @@ const TRIGGER_DEFS = [
   // fire when another card's ABILITY put a card on the board (the Spawn action, On Death:
   // Spawn). onAllyPlayed/onEnemyPlayed just below cover the "played from hand" case that used
   // to live here. See fireSpawnFamilyTriggers in the engine for the full split.
-  {key:'onAllySpawn', label:'On Ally Spawn', desc:"every time ANY OTHER card this player controls is put into play by a card's ABILITY (the Spawn action, On Death: Spawn) — not a hand play. For a hand play, use \"On Ally Played\" instead"},
+  {key:'onAllySpawn', label:'On Ally Spawn', desc:"every time ANY OTHER card this player controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Ally Played\" instead"},
   // On Ally/Enemy Played (2026-09-27, per explicit request: "For cards played, add On Ally
   // Played and On Enemy Played") — the "played from hand" half of the split described above.
   // Also fires for a leader summon and Sandbox's debug-spawn, same as a real hand play does.
@@ -1550,9 +1550,9 @@ const TRIGGER_DEFS = [
   // round, the old behaviour), yours or the opponent's. Both sides plan and then resolve together, so "your turn" is
   // the round where you strike first (initiative alternates every round).
   {key:'perTurn', label:'Every Turn', desc:"the start of a turn while this card is Ready (Wait 0, not Stunned/Frozen/Asleep/Paralyzed). Pick whose turn: both (every round), yours (the rounds you strike first) or the opponent's (the rounds they strike first)"},
-  {key:'onEnemySpawn', label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Death: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
+  {key:'onEnemySpawn', label:'On Enemy Spawn', desc:"every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use \"On Enemy Played\" instead"},
   {key:'onColumnSpawn', label:'On Column Spawn', desc:'every time ANY card (either side) is spawned into this card\'s own lane/column'},
-  {key:'onAllyDie', label:'On Ally Die', desc:"every time a DIFFERENT card this player controls dies — the flip side of On Death, which only fires for this card's own death"},
+  {key:'onAllyDie', label:'On Ally Die', desc:"every time a DIFFERENT card this player controls dies — the flip side of On Perish, which only fires for this card's own death"},
   {key:'onHeal', label:'On Nurse' /* SKFIN (2026-11-19, owner 11-18 23:55: "On Healed / On Heal -> On Nursed / On Nurse"): key unchanged */, desc:'every time this card heals something (including itself, e.g. via Regeneration)'},
   {key:'onHealed', label:'On Nursed' /* SKFIN */, desc:'every time this card is healed, by any source'},
   {key:'onAllyHealed', label:'On Ally Nursed' /* SKFIN: the same rename, so the three read alike */, desc:'every time a DIFFERENT card this player controls is healed'},
@@ -1684,7 +1684,7 @@ const ACTION_DEFS = [
   // instant-removal effect — the target is unconditionally sent to its owner's Removal Zone right
   // now (Evasion still applies, same as every other harmful skill effect here; Armor/Resist do
   // NOT, since this isn't damage, it's direct removal).
-  {key:'exile', label:'Exile', fields:['who','sub','targets'], whoOptions:['self','ally','enemy','kin','any'], desc:'Send a target to the Removal Zone instead of the graveyard. "Self" only works paired with On Death (redirects where this card\'s own death sends it); Ally/Enemy instantly removes a live target from the board right now.'},
+  {key:'exile', label:'Exile', fields:['who','sub','targets'], whoOptions:['self','ally','enemy','kin','any'], desc:'Send a target to the Removal Zone instead of the graveyard. "Self" only works paired with On Perish (redirects where this card\'s own death sends it); Ally/Enemy instantly removes a live target from the board right now.'},
   {key:'swapPositions', label:'Swap', fields:[], desc:'Swaps the board positions of two random live enemy creatures. No-op with fewer than 2. (The Scurry passive uses this same action under the hood.)'},
   {key:'heal', label:'Heal', fields:['amount','who','sub','targets'], desc:"Restore the chosen target's current HP (Self, an Ally, an Opponent, a Kin unit or Any; this card itself by default) (capped at its existing max — unlike Buff, this never raises the cap itself). Bleed counters are removed first (1 per heal), then any heal left over restores HP. Poison isn't touched (only Cure removes it). Fires On Nurse/On Nursed/On Ally Nursed."}, // 2026-10-18: no longer Poison first
   {key:'mindControl', label:'Mind Control', fields:['sub'], subOptions:['random','adjacent','furthest'], desc:"Takes a unit from the opposing field and puts it on this side, if there's a free slot."},
@@ -1697,7 +1697,7 @@ const ACTION_DEFS = [
   {key:'grantShield', get label(){ return TX('ui.eng19-act-grant-shield'); }, fields:['amount', 'gsAdjacent', 'gsSurrounding', 'gsAllies'], get desc(){ return TX('ui.eng19-act-grant-shield-desc'); }},
   // Fire on hit (2026-10-16, user: "New action: On Attack, Burn 1 Lumber, Deal N extra fire damage on hit. (Meant for Map 20)").
   // The Burn 1 Lumber step is the trigger's "Pay" field (t.cost = 'burnLumber'), open to every action ("Burn 1 Lumber, Heal ally N").
-  {key:'fireHit', label:'Fire on hit', fields:['amount'], desc:"Pair with On Attack: this attack's hit also deals N fire damage to what it hits (a unit, or the bramble)."},
+  {key:'fireHit', label:'Fire on hit', fields:['amount'], desc:"Pair with On Strike: this attack's hit also deals N fire damage to what it hits (a unit, or the bramble)."},
   // Rebuild castle (2026-10-17, the Rebuild skill's action form: "As an action, then on the trigger, it regenerates the castle for N").
   {key:'rebuild', label:'Rebuild bramble', fields:['amount'], desc:"Restore N Health to this card's own bramble (or its Attack or Health with the amount picker), never above the bramble's max. Any trigger."},
   {key:'addWait', label:'Increase Wait', fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:'Delay a chosen target — self, an ally, your Kin or an enemy — by adding to its Wait counter — pushes back its next action without Stunning it outright.'},
@@ -2661,10 +2661,10 @@ const ELEMENTAL_STATUS_MAP = [
 // textbox, see the Battlefield Speech section in renderEditor) and the runtime firing logic (see
 // maybeSpeak's card-speech branch) so the two can never drift on trigger names or slot count.
 const CUSTOM_SPEECH_TRIGGERS = [
-  {key:'onSpawn', label:'On Spawn'},
+  {key:'onSpawn', label:'On Emerge'},
   {key:'onHit', label:'On Hit'},
-  {key:'onAttack', label:'On Attack'},
-  {key:'onDeath', label:'On Death'},
+  {key:'onAttack', label:'On Strike'},
+  {key:'onDeath', label:'On Perish'},
   {key:'onSkill', label:'On Skill'},
   {key:'idle', label:'Idle'},
 ];
@@ -3984,13 +3984,13 @@ function describeEffects(def, liveCard, opt){
     if(k === 'thanatosis' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.thanatosisUsed){ lines.push(`<span class="sk-used" title="${escapeAttr(TX('ui.eng33-thanatosis-used'))}">${ic(k)}${sd.label} — ${SKILL_TEXT[k](v)}</span> <b class="sk-used-tag">used</b>`); return; } } // ENG33 (2026-11-07)
     if(k === 'undead' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.revivedOnce){ lines.push(`<span class="sk-used" title="Already used: it came back once">${ic(k)}${sd.label} — ${SKILL_TEXT[k](v)}</span> <b class="sk-used-tag">used</b>`); return; } }
     lines.push(`${ic(k)}${sd.label} — ${SKILL_TEXT[k](v)}`); });
-  if(e.onSpawnGold) lines.push(`On Spawn: gain ${e.onSpawnGold} lumber.`); // 2026-09-22: pays Lumber now, not Gold
-  if(e.onSpawnGrace) lines.push(`On Spawn: gain ${e.onSpawnGrace} grace.`);
+  if(e.onSpawnGold) lines.push(`On Emerge: gain ${e.onSpawnGold} lumber.`); // 2026-09-22: pays Lumber now, not Gold
+  if(e.onSpawnGrace) lines.push(`On Emerge: gain ${e.onSpawnGrace} grace.`);
   if(e.onReadyGold) lines.push(`On Ready (every round awake): gain ${e.onReadyGold} lumber.`); // 2026-09-22: pays Lumber now, not Gold
   if(e.onReadyGrace) lines.push(`On Ready (every round awake): gain ${e.onReadyGrace} grace.`);
   // Dark Points (2026-09-20) -- same On Spawn/On Ready income pattern as Gold/Grace above, just
   // for Devilry. "Dark Point" is this game's flavor name for a point of Devilry.
-  if(e.onSpawnDevilry) lines.push(`On Spawn: gain ${e.onSpawnDevilry} Dark Point${e.onSpawnDevilry===1?'':'s'} (★ Devilry).`);
+  if(e.onSpawnDevilry) lines.push(`On Emerge: gain ${e.onSpawnDevilry} Dark Point${e.onSpawnDevilry===1?'':'s'} (★ Devilry).`);
   if(e.onReadyDevilry) lines.push(`On Ready (every round awake): generate ${e.onReadyDevilry} Dark Point${e.onReadyDevilry===1?'':'s'} (★ Devilry).`);
   if(e.onDeathSpawn) lines.push(`${ic('onDeathSpawn')}Progeny — ${SKILL_TEXT.onDeathSpawn([e.onDeathSpawn.defId, e.onDeathSpawn.count||1])}`); // 2026-10-16 skill audit: named like every other skill
   // On Attacked: Spawn (legacy field only, 2026-09-21 consolidation): the editor can no longer
@@ -3998,12 +3998,12 @@ function describeEffects(def, liveCard, opt){
   // effects.triggers entry (on:'onAttacked', do:'spawnCard') instead, which already gets its own
   // description line from the generic triggers loop below. This stays only so any old,
   // not-yet-migrated data still describes itself correctly.
-  if(e.onAttackedSpawn) lines.push(`On Attacked (and survives): spawns ${e.onAttackedSpawn.count||1}× ${cardName(e.onAttackedSpawn.defId)}.`);
+  if(e.onAttackedSpawn) lines.push(`On Struck (and survives): spawns ${e.onAttackedSpawn.count||1}× ${cardName(e.onAttackedSpawn.defId)}.`);
   if(e.onReadyDamage) lines.push(`On Ready: deals ${e.onReadyDamage.amount} ${e.onReadyDamage.dmgType||'physical'} damage to a random enemy.`);
   if(e.missile){
     const liveVal = e.missile.amount==='attack' ? liveAmountValue('attack', liveCard) : null;
     const amt = liveVal!=null ? `<span class="live-stat-val">${liveVal}</span>` : (e.missile.amount==='attack' ? "its own Attack stat" : e.missile.amount);
-    lines.push(`${e.missile.trigger==='onReady'?'On Ready':'On Spawn'}: hits a random enemy for ${amt} damage.`);
+    lines.push(`${e.missile.trigger==='onReady'?'On Ready':'On Emerge'}: hits a random enemy for ${amt} damage.`);
   }
   if(e.render) lines.push(e.render.trigger==='onReady' ? `On Ready: lowers the opposing creature's Attack by ${e.render.amount}.` : `${ic('render')}Render${valSuffix(e.render.amount)} — ${SKILL_TEXT.render(e.render.amount)}`); // 2026-10-16 skill audit
   if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
@@ -11315,7 +11315,7 @@ function referenceHTML(){
   <div class="panel"><h3 class="ref-heading">Actions — the "Do" half of a custom trigger</h3><div class="ref-grid">${ACTION_DEFS.filter(a=> !a.retired).map(a=>`<div class="ref-card"><span class="kind">Action</span><b>${a.label}</b><p>${a.desc}</p></div>`).join('')}</div></div>
   <div class="panel"><h3 class="ref-heading">New zones &amp; resources</h3><div class="ref-grid">
     <div class="ref-card"><span class="kind">Zone</span><b>🌫 Removal Zone</b><p>Cards here can't be drawn again. Each card sent here gives its owner 1 Echo 🕯️; a Remember card here returns to the board once you have enough Echoes.</p></div>
-    <div class="ref-card"><span class="kind">Resource</span><b>🕊️ Grace</b><p>A second currency. On Spawn/Ready → Gain Grace generates it; Grace Cost spends it.</p></div>
+    <div class="ref-card"><span class="kind">Resource</span><b>🕊️ Grace</b><p>A second currency. On Emerge/Ready → Gain Grace generates it; Grace Cost spends it.</p></div>
     <div class="ref-card mech-devilry-swatch"><span class="kind">Resource</span><b>😈 Devilry — ★ Dark Points</b><p>A third currency, mirroring Grace exactly. Its abilities show in a dark, blood-red box. 😈 marks the Devilry archetype itself; ★ is the resource symbol — you'll see it on any card with a "Gain Dark Points" ability, and in the HUD. Discarding a Devilry-line card (imps, demons, and other Devilry units) grants a bonus +1 Dark Point on top of its normal discard yield.</p></div>
     <div class="ref-card"><span class="kind">Resource</span><b>🪨 Stone</b><p>Dormant for now — discarding a card no longer grants it (see Lumber). Only a card's own "Gain stone" custom trigger can produce any; the HUD pill only appears while one is in play.</p></div>
     <div class="ref-card"><span class="kind">Resource</span><b>🪵 Lumber</b><p>Earned by pitching ANY card from hand (Structure or not) — the basic discard resource. Also the fuel the Refine action consumes.</p></div>
@@ -37991,7 +37991,7 @@ function testKitTourGo(d){
 function testKitTriggersHTML(){
   const list = testKit.triggers || [];
   return `<div class="tk-skill-head"><span>Custom triggers <small>(${list.length})</small></span>${list.length ? '<button type="button" class="tk-link" id="tkClearTrigs">clear all</button>' : ''}</div>
-    <div class="tk-trigs" id="tkTrigs">${list.map((t,i)=> `<div class="tk-trig" data-tki="${i}">${triggerRowHTML(t,i)}</div>`).join('') || '<p class="tk-hint">None yet. A trigger is "On (something), Do (something)", e.g. On Attacked, Do Heal 2.</p>'}</div>
+    <div class="tk-trigs" id="tkTrigs">${list.map((t,i)=> `<div class="tk-trig" data-tki="${i}">${triggerRowHTML(t,i)}</div>`).join('') || '<p class="tk-hint">None yet. A trigger is "On (something), Do (something)", e.g. On Struck, Do Heal 2.</p>'}</div>
     <button type="button" class="btn small" id="tkAddTrig">＋ Add trigger</button>`;
 }
 // Manual combat: the auto loop pauses and each button runs one real engine step, replayed with full VFX.
@@ -38477,7 +38477,7 @@ const FXL_ACTION_SETUPS = {
   addWait: {t:{amount:2, who:'enemy', sub:'adjacent'}},
   shield: {t:{amount:4, who:'ally', sub:'all'}, steps:[{spawn:'subject'}, 'round'], note:'Every ally gets Shield 4, then a round of blows eats into it.'}, // 2026-10-14
   rebuild: {t:{amount:4}, hqHurt:12, note:'Your bramble starts 12 Health down: the Specimen arrives and mends 4 of it.'}, // 2026-10-17
-  fireHit: {on:'onAttack', t:{amount:3, cost:'burnLumber'}, lumber:2, steps:['round', 'round', 'round'], note:'On Attack, Burn 1 Lumber: its hit deals 3 extra fire damage. You hold 2 Lumber, so the third round has nothing to burn.'}, // 2026-10-16
+  fireHit: {on:'onAttack', t:{amount:3, cost:'burnLumber'}, lumber:2, steps:['round', 'round', 'round'], note:'On Strike, Burn 1 Lumber: its hit deals 3 extra fire damage. You hold 2 Lumber, so the third round has nothing to burn.'}, // 2026-10-16
 };
 const FXL_CHANCE_TWO = new Set(['freeze', 'sleep', 'paralyze', 'blind', 'tipsy', 'confuse', 'shock', 'stagger']);
 function fxlEntries(){
@@ -38485,7 +38485,7 @@ function fxlEntries(){
   const out = [];
   Registry.skills().filter(sd=> !sd.retired).forEach(sd=> out.push({id:'skill:' + sd.key, group: sd.category === 'evergreen' ? 'evergreen' : 'passive', icon: SKILL_ICON[sd.key] || '✨', iconHTML: SKILL_ICON_HTML[sd.key] || '', name: sd.label || sd.key, key: sd.key, sd}));
   TRIGGER_DEFS.forEach(t=> out.push({id:'on:' + t.key, group:'on', icon:'🎬', name:t.label, key:t.key, desc:t.desc}));
-  out.push({id:'on:onDeathKiller', group:'on', icon:'🎬', name:'On Death → the killer', key:'onDeathKiller', desc:'An On Death action aimed at the unit whose hit killed it (Who: Killer). Nothing happens if it died some other way.'}); // 2026-10-14
+  out.push({id:'on:onDeathKiller', group:'on', icon:'🎬', name:'On Perish → the killer', key:'onDeathKiller', desc:'An On Perish action aimed at the unit whose hit killed it (Who: Killer). Nothing happens if it died some other way.'}); // 2026-10-14
   ACTION_DEFS.filter(a=> !a.retired).forEach(a=> out.push({id:'do:' + a.key, group:'do', icon:'⚙️', name:a.label, key:a.key, desc:a.desc}));
   FXL_FIELDS.forEach(f=> out.push({id:'field:' + f.key, group:'field', icon:f.icon, name:f.name, key:f.key, field:f}));
   if(fxLib) fxLib.entries = out;
@@ -46354,7 +46354,7 @@ const RESOURCE_LABEL = {stone:'Stone', lumber:'Lumber', grace:'Grace', devilry:'
 const RESOURCE_TOOLTIP = {
   stone: 'Stone — dormant for now. Only a card\'s own "Gain stone" ability can produce any.',
   lumber: 'Lumber — earned by discarding a card from your hand. Some abilities (like Refine) consume it too.',
-  grace: 'Grace — Ecclesia\'s currency. Earned by On Spawn/On Ready effects, spent on cards with a Grace Cost.',
+  grace: 'Grace — Ecclesia\'s currency. Earned by On Emerge/On Ready effects, spent on cards with a Grace Cost.',
   prayer: TX('ui.prayer-hud-tip'), // 2026-10-19 (package E): Prayer tokens
   devilry: 'Darkness ★: gained when your units perish, spent on Devilry cards. ⛧: your Dark Summon this turn.',
   elementalenergy: 'Elemental Energy — the advanced resource. Only produced by a card\'s Refine ability, which consumes Lumber.',
@@ -69351,9 +69351,9 @@ var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;
 function voiceLinesMode(){ let v = null; try{ v = localStorage.getItem(VOICE_LINES_KEY); }catch(e){} return (v === 'on' || v === 'leaders' || v === 'off') ? v : 'leaders'; }
 function setVoiceLinesMode(v){ try{ localStorage.setItem(VOICE_LINES_KEY, v); }catch(e){} }
 const BARK_KINDS = [
-  {key:'play', label:'On play', hint:'About 1 in 3 plays (a leader or boss always speaks on arrival).'},
+  {key:'play', label:'On Emerge', hint:'About 1 in 3 plays (a leader or boss always speaks on arrival).'},
   {key:'kill', label:'On a kill', hint:'The killer, about 1 in 2 (a leader or boss always on its first kill).'},
-  {key:'death', label:'On death', hint:'About 1 in 3 (a leader or boss always).'},
+  {key:'death', label:'On Perish', hint:'About 1 in 3 (a leader or boss always).'},
   {key:'trigger', label:'On a skill', hint:'Leaders and bosses only, about 1 in 2.'},
   {key:'idle', label:'Idle', hint:'In the Codex or deck pool when the card is hovered.'},
 ];

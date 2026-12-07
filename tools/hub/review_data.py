@@ -25,7 +25,7 @@ RARITY = ['starter', 'common', 'uncommon', 'quest', 'rare', 'veryrare', 'superra
 TRIG_LINE = re.compile(r'^(⬆️|💀|⏱️|🃏)|\bOn [A-Z]')
 TRIG_KEYS = {'triggers', 'onDeathSpawn', 'harbinger', 'warcry', 'kinRally', 'rendPlay', 'detonate', 'poisonous', 'revive', 'excavate', 'armourer', 'forgedBlade'}
 LIGHT = {'flying', 'tide', 'diurnal', 'nocturnal', 'crepuscular', 'swimmer', 'resist', 'resistances'}
-ON = {'onSpawn': '⬆️ On Play', 'onDeath': '💀 On Death', 'onReady': '⏱️ On Ready', 'perTurn': '⏱️ each turn', 'onRoundStart': '⏱️ round start'}
+ON = {'onSpawn': '⬆️ On Emerge', 'onDeath': '💀 On Perish', 'onReady': '⏱️ On Ready', 'perTurn': '⏱️ each turn', 'onRoundStart': '⏱️ round start'}
 
 
 def _load(root, *p):

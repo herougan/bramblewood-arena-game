@@ -115,7 +115,7 @@ const TAGS = { glass: { icon: '🥂', label: 'Glass cannon' }, wall: { icon: '�
   // 2. every full combo used
   const combos = {}; data.cards.forEach(c => { const k = unitsOf(c).join('+'); (combos[k] = combos[k] || []).push(c); });
   const cl = Object.entries(combos).sort((a, b) => b[1].length - a[1].length || b[0].split('+').length - a[0].split('+').length), maxK = Math.max(...cl.map(([k]) => k ? k.split('+').length : 0));
-  L.push(`## 2. Every combo used (${cl.length} distinct; each card's whole kit)`, '', 'Grouped as a tree in skill-id order: skill 1 spans its rows, each next skill sits on a sub row. A kit appears once. A trigger form sits under its skill as the trigger icon (Arrow, then 💀: an On Death arrow).', '');
+  L.push(`## 2. Every combo used (${cl.length} distinct; each card's whole kit)`, '', 'Grouped as a tree in skill-id order: skill 1 spans its rows, each next skill sits on a sub row. A kit appears once. A trigger form sits under its skill as the trigger icon (Arrow, then 💀: an On Perish arrow).', '');
   L.push(treeTable(cl.filter(([k]) => k).map(([k, cs]) => ({ path: k.split('+'), n: cs.length, which: cs.map(c => c.name).sort().join(', ') })), Array.from({ length: maxK }, (_, i) => 'Skill ' + (i + 1)).concat(['Cards', 'Which']), true));
   if (combos['']) L.push('', `_No effect at all: ${combos[''].length} cards (${combos[''].map(c => c.name).sort().join(', ')})._`);
   L.push('');

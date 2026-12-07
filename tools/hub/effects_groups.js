@@ -14,7 +14,7 @@ const GROUPS = [
   ['Resources and cards', 'delivery forestry draw'],
 ];
 // Trigger icons, shared by both views (⏱️ is the round start).
-const TRIG = { onSpawn: ['⬆️', 'On Play'], onDeath: ['💀', 'On Death'], onAttack: ['⚔️', 'On Attack'], onAttacked: ['🛡', 'On Attacked'], onReady: ['✅', 'On Ready'],
+const TRIG = { onSpawn: ['⬆️', 'On Emerge'], onDeath: ['💀', 'On Perish'], onAttack: ['⚔️', 'On Strike'], onAttacked: ['🛡', 'On Struck'], onReady: ['✅', 'On Ready'],
   onKill: ['🎯', 'On Kill'], onHealed: ['💚', 'On Nursed'], onHeal: ['🍼', 'On Nurse'], onAction: ['🔁', 'On Action'], perTurn: ['🔁', 'Every Turn'], onPitch: ['🃏', 'On Pitch'],
   onDiscard: ['🗑', 'On Discard'], onRoundStart: ['⏱️', 'On Round Start'], onAllyPlayed: ['🤝', 'On Ally Played'], onCharge: ['⚡', 'Charge'], onHit: ['👊', 'On Hit'] };
 // An action whose family is not its own key or label in the game. null: no family, even though a skill shares its label.

@@ -393,7 +393,7 @@ cards carry each skill (effects keys in `canonical/cards.json`): own effect 437 
 | 🤝 Esprit aura | `espritAura(target)` | Golden chevrons rise up through the card in a gold ring | `statusFx` `esprit`, `grit`, `inspired`; `namedBuff` (Buff action) |
 | 😡 Berserk | `rageFlare(target)` | Red steam vents, an anger mark pops, the card shudders | `statusFx` `berserk` (Berserk, Hive Mind); `frenzy` (Frenzy, Twin Strike) |
 | ✨ Revive | `reviveRise(target)` | A pillar of light falls; the card lifts out of grey with sparkles | `revive` |
-| 🥚 Summon | `summonPortal(target)` | A green rune circle spins open under the new card and it pops in | `spawn` (Brood, Twin, Progeny/On Death spawns, Meiosis, Spawn action), not Shield Call |
+| 🥚 Summon | `summonPortal(target)` | A green rune circle spins open under the new card and it pops in | `spawn` (Brood, Twin, Progeny/On Perish spawns, Meiosis, Spawn action), not Shield Call |
 | 🪵 Lumber gain | `lootArc(from, to, {glyph, n})` | Logs hop from the card to your Lumber pill (or the enemy castle) | `lumber` with a source card (On Ready/Spawn Lumber, Worthy) |
 | 🕊️ Prayer | `prayerLight(target)` | A beam of light falls on the card and a dove rises | `play` of a Prayer card; `grace` from a card |
 
@@ -990,7 +990,7 @@ The rules as built (engine: `bleedFadeAtEnd`, `redirectToGuardian`, `rampartShar
   Pierce, an Overwhelm spill, a boomerang) is split: one Rampart unit takes ceil(half) (5: 3 and 2; 1: 1 and 0), the bramble the rest.
   The field's own bramble damage (Ley Lines, Ash Rain) doesn't come through `damageHQ` and isn't split. Which unit: the live one (any row)
   nearest the attacker's column; a tie or no attacker, the first listed. Its share is plain damage (`applyDamage`: its Shield and Shell
-  soak first; no Armor, Thorns or On Attacked). Supreme crushes it. Event `rampart {uid, dmg, share, bramble}`, pushed inside `damageHQ`,
+  soak first; no Armor, Thorns or On Struck). Supreme crushes it. Event `rampart {uid, dmg, share, bramble}`, pushed inside `damageHQ`,
   so before the hit's own `hitHQ` (which keeps the bramble's part).
 - **Fortify 🌿🛡️** (was Bramble Armor; renamed 2026-10-26, FIN2-a, owner: "Bramble Armor: Fortify instead."; key `effects.brambleArmor` kept, #3; price 1.1): the bramble's part of each such hit is 1 less, after Rampart; two or
   more still 1 (call EN3-5). Supreme crushes it. Event `brambleArmor {uid, blocked: 1}`.
@@ -1068,7 +1068,7 @@ Venom Pulse (now Poison Pulse in the text, Pulse on the card), now **Pulse** (be
   `retired: true`): the engine reads it as Pulse, and `en4MigrateCard` moves a saved card off it (an On Hit one aimed at the unit hit becomes
   Pulse N, any other the Pulse action, same N). Events: `poisonTick {pulse: true}` and `bleedTick {pulse: true, cause: 'pulse'}`. Price: the
   Pulse action 1.3 a tick, so Pulse 1 = On Hit 2.1 x 1.3 = 2.7 (Venom Pulse was 2.1). No card carries it.
-- **Shore Up 🛡️↔️** (`effects.shoreUp`, true; option B of call EN3-7; price 1.5): when it is hit and lives (any hit that fires On Attacked: a
+- **Shore Up 🛡️↔️** (`effects.shoreUp`, true; option B of call EN3-7; price 1.5): when it is hit and lives (any hit that fires On Struck: a
   swing, a shot, a damage or status skill), each live ally beside it in its row (left and right, not in front or behind) gets Shield 1
   (`grantShield`). One hit, one brace. A passive: it braces while Waiting; not from a cage. Event `shoreUp {uid, targets}`, then each
   Shield's `statusFx` `unitShield`.
@@ -1235,7 +1235,7 @@ The rules as built (engine: the EN8 block after `trigsOf`, `aiUsefulNow` / `aiLe
 | ⛏️ Stonecutter N | `stonecutter` | every 2nd Ready turn: +N Stone (On Turn Start x Gain with `t.every 2`) | 1.8 / N |
 | 🪙 Prospector N | `prospector` | On Kill: +N Metal | 1.2 / N |
 | 🪓 Felling N | `felling` | On Kill: +N Lumber | 0.8 / N |
-| ⚪ Pearl N | `pearl` | On Ready, once (a Wait 0 card: On Play): +N Pearl (ENG19; Pearl Bed's rule before) | 0.9 / N |
+| ⚪ Pearl N | `pearl` | On Ready, once (a Wait 0 card: On Emerge): +N Pearl (ENG19; Pearl Bed's rule before) | 0.9 / N |
 | 🦪 Pearl Bed N | `pearlBed` | every turn while Ready (On Turn Start): +N Pearl (ENG19; On Ready once before) | 0.9 / N (re-price: ENG19-3) |
 | 🌳 Coppice N | `coppice` | a round it took no damage: +N Lumber at the next round's start (from its 2nd round) | 1.1 / N |
 | 🪵 Driftwood N | `driftwood` | at an Ebb round's start on a beach map (`rules.beachMap`): +N Lumber | 0.75 / N |
@@ -1249,7 +1249,7 @@ The rules as built (engine: the EN8 block after `trigsOf`, `aiUsefulNow` / `aiLe
 - **Render N → Daunt counters** (owner 00:02 #2, 2026-10-25; `fireRender`, `en8DauntUse`): Render N now puts N Daunt counters on the enemy
   facing it (`card.dauntN`; was: it lost N Attack for good). Each counter is -1 Attack (`dauntOf`, with Daunt N's on-hit marks) and -1 on
   each of its skill hits (`damageCardFlat`). One falls off at each round's end, one each time it swings (its action) and one each time it
-  uses a skill (a trigger that ran an action; its On Action / On Attack hooks are the swing's). Cleanse takes them, one a point. Price 0.8 a point (was half-scale 2). Event `render {daunt: true, amount, total}`, `statusFx dauntFade {left, why}`; the 😨N
+  uses a skill (a trigger that ran an action; its On Action / On Strike hooks are the swing's). Cleanse takes them, one a point. Price 0.8 a point (was half-scale 2). Event `render {daunt: true, amount, total}`, `statusFx dauntFade {left, why}`; the 😨N
   badge, "😨 N" float and log line.
 - **"?" skills** (21:20 #7): a card's `mysterySkills` read "❓ ?" on its face and in its detail (the Cocoon's Chrysalis until the Evomax maps).
 
@@ -1264,7 +1264,7 @@ The rules as built (engine: the EN8 block after `trigsOf`, `aiUsefulNow` / `aiLe
 
 The rules as built (engine: `isMagicDmg` in `computeHitDamage` / `damageCardFlat`, `reviveFromGrave`, the Undead branch of `removeDeadCardsPass`, `en7StatusOnly`, `blockerReady`, `tangleUnit`, `bloomFail`, `spendOnReady`, `chargeTick`, the Fork block of `resolveCombatInner`; budget: `chainedMult`; owner 10-25 17:53 / 22:36, OWN-Q1):
 - **Undead** (`effects.undead`, the old self-Revive): a true death, then back once at 1 Health as a token (`card.undeadToken`); its next death leaves no card in the graveyard or the Removal Zone. Event `revive {undead, token}`.
-- **Revive N** (`effects.revive` N = On Play: Revive N; the trigger action `revive {count}`): N random creature cards from the owner's graveyard come back beside the source as real cards. Events `spawn {kind:'revive'}`, `reviveGrave`.
+- **Revive N** (`effects.revive` N = On Emerge: Revive N; the trigger action `revive {count}`): N random creature cards from the owner's graveyard come back beside the source as real cards. Events `spawn {kind:'revive'}`, `reviveGrave`.
 - **Poison Barbs N** (`effects.poisonBarbs`): every swing it takes gives the attacker N Poison (no damage); never redirected, and a Guardian doesn't step in for it. Event `statusFx poison {via:'barbs'}`.
 - **Status-only shots:** a "– poison / – bleed" Arrow, Fire Arrow, Ember Spit, Missile or Deal damage (one unit) deals 0 damage at a unit and gives its N as counters (both when it says both); at a bramble it deals its N.
 - **Armor** stops every hit but magic (magic, dark, holy) and true damage, on swings as before; **Magic Armor** stops magic only, on swings and shots. The five elemental spits are named Ember / Acid / Poison / Frost / Spark Spit (keys `fireBolt` ... unchanged).
@@ -1320,7 +1320,7 @@ The rules as built (engine: `damageCardFlat`'s `fo.armor` and `fireDamageAction`
 - **Charge N – {…}** recharges again: at 0 the effect goes off and the clock winds back to N (ENG9's one-shot is undone).
 - **On Ready at Wait 0:** a unit that lands Ready (played, a leader summoned, a debug spawn; not frozen, front row) gets its On Ready at once (`readyOnArrival`); a unit with Wait still gets it at the upkeep its Wait runs out. Once a unit (`readyDone`).
 - **Grasping Briars** (`rules.graspingBriars`): from round 2, one random unit a side (not a Flyer or a Structure) is Tangled for the round. Event `fieldTick graspingBriars`, then `statusFx tangled {field}`. On 12-4 Thornvine Arch and 12-7 the Briar Queen.
-- **Hardy N** (`equip.hardy`, default 1): a break takes one life; the durability reaching 0 takes a life and refills it; at 0 lives the piece is destroyed. A dropped, picked-up or stolen piece keeps its lives. **Sunder** (On Hit, swings and shots): 50% to take a life. **Dismantle** (On Play): one 50% roll at the facing enemy's piece, else the nearest loose enemy piece. **Pulverise** takes one life for sure. Events `equipCrack {lives, livesMax, why}` (a life lost), `equipBreak` (the last), `statusFx sunder`, `statusFx dismantle {ok}`. Dragonscale Mail has Hardy 2.
+- **Hardy N** (`equip.hardy`, default 1): a break takes one life; the durability reaching 0 takes a life and refills it; at 0 lives the piece is destroyed. A dropped, picked-up or stolen piece keeps its lives. **Sunder** (On Hit, swings and shots): 50% to take a life. **Dismantle** (On Emerge): one 50% roll at the facing enemy's piece, else the nearest loose enemy piece. **Pulverise** takes one life for sure. Events `equipCrack {lives, livesMax, why}` (a life lost), `equipBreak` (the last), `statusFx sunder`, `statusFx dismantle {ok}`. Dragonscale Mail has Hardy 2.
 - **Gorge** (the `fester` key; was "Fester: extra damage equal to its own Poison"): a hooked Parasite done waiting feeds a second time as the round ends, at ceil(Attack / 2), healing as much. Event `parasiteDrain {gorge:true}`. The Gangrenous Leech is a Parasite with Gorge.
 - **Threshold skills**, Name N – {…}, plain {+2/+2}: **Requiem** (N units died this fight, both sides; default 5), **Dirge** (yours died; 3), **Carnage** (enemies died; 3), **Muster** (your units, itself included; 6), **Beset** (the enemy's units; 6), **Throng** (units on the field; 10). On and off at every stat sync (a play, a death sweep, a round's start); the state chip and its float are EN5's (`statusFx stateSkill`).
 
@@ -1414,12 +1414,12 @@ tick; `draw`'s `openingExtra`; `AI_PLAN_*`, `aiSavePlan`, `aiLosingBadly`, `aiFr
   otherHomes)`: the other players' row centres are never a cell). An ally or a CPU ally can't play there, the "+" targets don't show it, and
   every other free cell follows W10's rule. Raids are unchanged (each player plays into their own row).
 
-## 2026-11-02 additions (package ENG19): Pearl and Pearl Bed, Swarm counts Structures, On Attack after the swing, Majesty, Grant Shield, the live 💠 number, Bloom's tooltip
+## 2026-11-02 additions (package ENG19): Pearl and Pearl Bed, Swarm counts Structures, On Strike after the swing, Majesty, Grant Shield, the live 💠 number, Bloom's tooltip
 
 - **Pearl N / Pearl Bed N** (owner 22:15 #5): `pearl` is On Ready, once (+N Pearl; a Wait 0 card: as it is played), the rule Pearl Bed had.
   `pearlBed` now pays +N Pearl at the start of every turn the unit is Ready (`perTurn` trigger, `en8Trigs`). Spent chip: Pearl (`spendOnReady`).
 - **Swarm** (#6): an allied Structure that shares a Type counts (the `isStructureCard` filter in `swarmBonus` is gone). Power change: ENG19-4.
-- **On Attack** (#12): the triggers go off right after the swing (and its answers: Thorns, a counter, Sweep / Fork prongs), not as the unit
+- **On Strike** (#12): the triggers go off right after the swing (and its answers: Thorns, a counter, Sweep / Fork prongs), not as the unit
   commits to it (`onAttackPhase`, `runOnAttackPost`). Fire on hit stays before the blow (it loads that swing). A swing that finds nothing
   still fires them. A unit that died in its own swing still draws / gains / hits, but gives itself nothing (heal, buff, shield, cleanse).
   A draw lands in the hand at once: the page holds the round's drawn cards out of the hand strip until their `draw {uid}` event plays.
@@ -1428,7 +1428,7 @@ tick; `draw`'s `openingExtra`; `AI_PLAN_*`, `aiSavePlan`, `aiLosingBadly`, `aiFr
 - **Grant Shield** (action `grantShield`, #15; on no card, candidates in ENG19-2): `amount` N to itself, `adjacent` N to each adjacent ally
   (front, behind, left, right: `adjacentOf`), `surrounding` N to each ally around it, corners too (`surroundingOwnOf`), `allies` N to every
   ally, itself included. Any together; a unit gets the biggest one. Prices: 0.4 / 0.56 / 0.64 / 1.2 a point (skill-costs `grantShield*`).
-  On Play, +3 to every ally: 3.78 S.
+  On Emerge, +3 to every ally: 3.78 S.
 - **The 💠 number** (#14): Shield + Shell's and Bolster's temporary Health (`vis3ShieldAmount`). It now steps down as Shell's temporary
   Health soaks a blow (engine `tempSoak {pool:'shell'}`), and as Bolster's does; before, only a Shield soak moved it mid-round. Shell's
   crystals over the Health are its +Armor (flat, they don't break).
@@ -1631,7 +1631,7 @@ The rules as built (engine: the ENG32 block beside `en7DiveRise` and `broodDefOf
 The rules as built (engine: `poisonOn`, `eng33PlayDead` / `eng33Wake`, `eng33PoisonousDeath`, `eng33Envenom` in `devour`, `bulwarkRaise`; the engine decides, this describes):
 - **Venomous N** (key `poison`): the skill once called Poison N; its counters are **Poison** (☠, the same chip; POISON2 2026-11-18, OWN-1118-1: one counter named Poison, "Venom" is gone), the damage type reads **Poison** (key `poison`). The old Venomous (`venomous`, through Armor) is retired; an old `venomous` reads as Venomous N. Poison Bolt's label is **Poison Spit**.
 - **Poisonous N** (`poisonous`, plain 2): when an enemy unit's blow kills it, or a Devour unit eats it from the hand, that unit gets N Poison. Event `statusFx` kind `poisonous`; the board floats "🤢 +N☠". On no card.
-- **Thanatosis** (`thanatosis`, 😵): its first fall to 0 Health is no death (no death event, kill credit, On Death, Bounty, graveyard). It plays dead at 1 Health, statuses cleared: no acting (`dozing`), single-target swings, shots and skills miss it (reason `playingDead`), area skills still hit it. It gets up at the next round start. Once a fight. Board: the card tips over greyed (`.is-playing-dead`) with a 😵 chip; events `statusFx` kinds `thanatosis` / `thanatosisWake`; skip reason `playingDead`.
+- **Thanatosis** (`thanatosis`, 😵): its first fall to 0 Health is no death (no death event, kill credit, On Perish, Bounty, graveyard). It plays dead at 1 Health, statuses cleared: no acting (`dozing`), single-target swings, shots and skills miss it (reason `playingDead`), area skills still hit it. It gets up at the next round start. Once a fight. Board: the card tips over greyed (`.is-playing-dead`) with a 😵 chip; events `statusFx` kinds `thanatosis` / `thanatosisWake`; skip reason `playingDead`.
 - **Undead** (`undead`): unchanged comeback (once, as a token) and now also the undead status (heals hurt, cures Bleed) for any unit with the skill.
 - **Bulwark N**: N Log Walls (`bulwark-wall`, 🪵, 0/4 Structure with Guardian (owner 11-07 22:13; was 0/8)) in the free front-row slots nearest it; was two 0/4N shields. Art prompt: `docs/art-style-prompts.md` (Log Wall).
 - **Timbered 🪵🪵 / Bedrock 🪨🪨 / Forged 🔩🔩 / Last Stand 🏳️**: the editor's "Gives" field picks a Stat bonus (Attack / Health; Bedrock: Armor N) or Skills (the braces). Both are stored in `<k>Grant`.
@@ -1675,7 +1675,7 @@ Names: Exploit's tokens are shown as **Vulnerable** (`ui.skn-exploit`, the statu
 
 The engine decides; this describes.
 - **Status Resist / Weakness / Immune** (`'status:<key>'` in `effects.resist` / `weakness` / `immune`; the list is `ENG36_STATUS`, 30 statuses). Damage over time (Venom, Toxin, Bleed, Burn, Decay, Strangle's squeeze, Wither): Resist halves each tick (rounded down), Weakness doubles, Immune: no tick, counters cleared. Other statuses: Resist -50 points on the landing chance, Weakness +50, Immune never. Held off: `statusFx` kind `eng36Resist` {status, immune}, a 🛡️ float. Decision ENG36-2.
-- **Summons at the summoner's level**: `eng36SummonDefId` makes `<token>~lv<L>` on the Forge curve for Log Walls, Spawn actions, Spawner tokens, On Death / On Attacked spawns. A Log Wall is 0/4 at Level 1, 0/8 at Level 10. Decision ENG36-3. ENG40: half the growth, 0/6 at Level 10 (below).
+- **Summons at the summoner's level**: `eng36SummonDefId` makes `<token>~lv<L>` on the Forge curve for Log Walls, Spawn actions, Spawner tokens, On Perish / On Struck spawns. A Log Wall is 0/4 at Level 1, 0/8 at Level 10. Decision ENG36-3. ENG40: half the growth, 0/6 at Level 10 (below).
 - **Thanatosis** (rework): while it plays dead, swings pass through to its bramble (`resolveLiveTarget`), aimed skills miss it, a random pick can hit it (`eng36RandUid`). It floats up at the next round start (`.eng36-floatup`, not under reduced motion). The 😵 chip greys as used.
 - **Constrict N** (`constrict`, 🐍): its melee hits Bind and squeeze (N) for a round, and the held unit skips its turn and loses its skills and triggers (Silence through `sk3Apply`). Status `constricted`, skip reason `constricted`, `statusFx` kind `constrict`. Actions `strangle` / `constrict` (amount = squeeze, who / sub / targets).
 - **Hoard N**: +N/+N for each Lumber held, floor(Lumber x N), N may be a fraction (in `condStatsOf`, like Timber). Decision ENG36-1. ENG40: every 3 Lumber (below).
@@ -2090,9 +2090,9 @@ Already in the game under these or other names (skipped):
 | Emergence (Emerge) | `emergence` | - | GOD | No rule on the sheet: needs the owner's design (later worlds). |
 | Awakening: "As things happen, awakening counters decrease, until it becomes ready. Becoming ready also triggers Awaken – {}. ... Awakening counters replace Wait. Can go up to >10." | `awakening` | none / On Awaken | (blank) | Counters in place of Wait, ticked by damage dealt to it, damage to any bramble and round start (applyDamage, damageHQ, roundStart); at 0 Ready plus a new On Awaken hook. |
 | Ingress: "Unit gains {+0/1} upon any creature played." | `ingress` | none / On Ally Played + On Enemy Played | (blank) | A keyword trigger pair (as Kin Rally): Buff self +0/+N on either side's play. |
-| Adversity: "Unit gains {+0/1} whenever an allied creature is attacked." | `adversity` | none / a new On Ally Attacked hook | (blank) | Fire On Ally Attacked on its side's units where On Attacked fires; Buff self +0/+N. |
-| Backlash: "Counterattack: {}" | `backlash` | by the action / On Attacked | (blank) | A name for On Attacked – {…} (the trigger exists); a keyword form like Sacrifice – {…}. |
-| Vengence: "Unit comes back to life and gains {Skills} when it dies, but vengence is permanently deactivated." | `vengeance` | none / On Death | GOD/MAGIC | Revive once (ENG9's Revive) plus Grant {skills} to the risen unit; once a fight. |
+| Adversity: "Unit gains {+0/1} whenever an allied creature is attacked." | `adversity` | none / a new On Ally Attacked hook | (blank) | Fire On Ally Attacked on its side's units where On Struck fires; Buff self +0/+N. |
+| Backlash: "Counterattack: {}" | `backlash` | by the action / On Struck | (blank) | A name for On Struck – {…} (the trigger exists); a keyword form like Sacrifice – {…}. |
+| Vengence: "Unit comes back to life and gains {Skills} when it dies, but vengence is permanently deactivated." | `vengeance` | none / On Perish | GOD/MAGIC | Revive once (ENG9's Revive) plus Grant {skills} to the risen unit; once a fight. |
 
 ## 2026-11-24 additions (package DAUNT2)
 - **Intimidate N** (`intimidate`, 👺): the enemy unit in its own column swings at −N while it stands, Ready or not (`majestyCut` at reach 0, inside `chokeOf`); the biggest of Majesty and Intimidate on one foe counts. No event of its own: the facing line trembles and the foe's swing shakes, as at a Scare unit. Booming Bittern: Intimidate 2 (3 at Level 7). Price 2.27 × N^0.79, measured (Intimidate 1 2.27 [1.76, 2.64], 2 3.93 [3.10, 4.95]); the Majesty-derived 2.18 × N^0.80 sat inside both.

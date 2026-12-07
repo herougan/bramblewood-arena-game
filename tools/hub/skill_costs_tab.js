@@ -13,7 +13,7 @@
   const esc = s=> String(s==null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
   const hub = window.hub, SC = window.SkillCosts;
   if(!hub || !SC || typeof SC_SEED === 'undefined') return;
-  const KINDS = [['trigger', 'triggers', 'Triggers', 'How often it fires (On Death = 1)'], ['action', 'actions', 'Actions', 'How strong one firing is (per point where it takes a number)'],
+  const KINDS = [['trigger', 'triggers', 'Triggers', 'How often it fires (On Perish = 1)'], ['action', 'actions', 'Actions', 'How strong one firing is (per point where it takes a number)'],
     ['skill', 'skills', 'Skills', 'Keyword skills: a flat cost, × N, or × (1 + N/2)'], ['modifier', 'modifiers', 'Modifiers', 'Adjust a trigger or action']];
   const LIST = {}; KINDS.forEach(([k, f])=> LIST[k] = SC_SEED[f] || []);
   const SEED = {}; KINDS.forEach(([k])=> LIST[k].forEach(e=> SEED[k + ':' + e.id] = e.value));
@@ -59,7 +59,7 @@
   function build(){
     if(build.done) return; build.done = true;
     const host = $('scHost'); if(!host) return;
-    host.innerHTML = `<div class="dec-head"><h2>Skill costs</h2><p>Every number behind S, the skill part of the stat budget. A trigger costs <b>how often × how strong</b>: its weight here × its action's value (On Death = 1, so an On Death "deal 2 damage" costs 2; On Any Played = 5 with a value-2 action costs 10). Keyword skills keep the costs they had. Change a number and every card's S, N and both rules (2A+H+S ≤ N, A·H+S·|S| ≤ (N/3)²) update below.</p><p class="sc-formula">${(()=>{ const f = window.BramblewoodBudget && BramblewoodBudget.formulaParts((SC_SEED && SC_SEED.budget) || {}); return f ? `${f.n}; ${f.zero}. ${f.base}. Both scores ×1.5 per half-miss skill (Evasive, Swift, Flying, Shadow, Blind).` : ''; })()}</p></div>
+    host.innerHTML = `<div class="dec-head"><h2>Skill costs</h2><p>Every number behind S, the skill part of the stat budget. A trigger costs <b>how often × how strong</b>: its weight here × its action's value (On Perish = 1, so an On Perish "deal 2 damage" costs 2; On Any Played = 5 with a value-2 action costs 10). Keyword skills keep the costs they had. Change a number and every card's S, N and both rules (2A+H+S ≤ N, A·H+S·|S| ≤ (N/3)²) update below.</p><p class="sc-formula">${(()=>{ const f = window.BramblewoodBudget && BramblewoodBudget.formulaParts((SC_SEED && SC_SEED.budget) || {}); return f ? `${f.n}; ${f.zero}. ${f.base}. Both scores ×1.5 per half-miss skill (Evasive, Swift, Flying, Shadow, Blind).` : ''; })()}</p></div>
       <div class="sc-status" id="scStatus" role="status"></div>
       <div class="sc-grid"><section class="sc-ed" aria-label="Cost table">
         <div class="dec-seg sc-kinds" role="group" aria-label="Kind" id="scKinds">${KINDS.map(([k, , l])=> `<button type="button" data-k="${k}" aria-pressed="${k === st.kind}">${l} <b>${LIST[k].length}</b></button>`).join('')}${COMBOS ? `<button type="button" data-k="combo" aria-pressed="false">Combos <b>${COMBOS.pairs}</b></button>` : ''}</div>
