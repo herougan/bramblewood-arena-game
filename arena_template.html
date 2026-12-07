@@ -16364,7 +16364,7 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs).has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);}
 @media (max-width:640px){
   .btn.small, #appWrap:not(.in-match) :not(.codex-sub-tabs) > .btn.small, .pg-tab.pg-corner, .modal-close-btn, .dlg-hide, .topbar .dungeon-key-btn{min-height:40px;}
-  .modal-close-btn, .dlg-hide, .pg-tab.pg-corner, #appWrap:not(.in-match) .ux-lv{min-width:40px;} #signInBannerGoogle, #signInBannerLater, #appWrap #conquestFsBtn, #appWrap .cx-score-achv{min-height:40px;} #conquestFsBtn{width:40px; height:40px;} .dlg-hide{width:40px; height:40px; line-height:40px;} .modal-close-btn{width:40px; height:40px;} .topbar .dungeon-key-btn{min-width:40px;}
+  .modal-close-btn, .dlg-hide, .pg-tab.pg-corner, #appWrap:not(.in-match) .ux-lv{min-width:40px;} #signInBannerGoogle, #signInBannerLater, #appWrap #conquestFsBtn, #appWrap .cx-score-achv{min-height:40px;} #conquestFsBtn{width:40px; height:40px;} #appWrap #conquestAdminBtn{width:40px; height:40px;} /* 2026-12-07 (UXB): 🚨 as wide as ⛶ so it sits exactly under it (was 38 vs 40) */ .dlg-hide{width:40px; height:40px; line-height:40px;} .modal-close-btn{width:40px; height:40px;} .topbar .dungeon-key-btn{min-width:40px;}
   #appWrap:not(.in-match) :is(.forge-chip, .forge-mode, .ux-kind, .ux-lv, .achv-f, .facility-tab, .cx-sk-chip, .ar3-chip-btn){min-height:40px;}
   #appWrap:not(.in-match) :is(#cxSearch, .forge-search, .forge-sort, .forge-toolbar > .btn){min-height:40px; height:40px;}
   .forge-toolbar .forge-chip{height:40px;}
@@ -16373,6 +16373,22 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
 @media (max-width:560px){ body:not(.pg-in-match) .dialogue-dock{top:132px;} } /* below the top bar and its sub-nav row, not over them */
 .ar3-chip .deck-size-warn-pill{color:#f3c27a;} .ar3-chip .deck-size-ok-pill{color:#a8e6a1;} .ar3-chip b{color:inherit !important;} /* these chips are dark in both themes */
 /* UX1207:END */
+/* UXB:BEGIN 2026-12-07 (package UXB): one chip class (.chip) on every screen's filters, tags and tabs: one size, spacing, font and selected state; the old family classes stay as hooks and for their own extras (dashed, counts) */
+.chip{box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:36px; padding:4px 12px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(255,255,255,.06)); color:var(--ink); font:700 13px/1.1 'Baloo 2',system-ui,sans-serif; white-space:nowrap; cursor:pointer;}
+.facility-tabs .chip, .forge-modes .chip{background:transparent; border-color:transparent; color:inherit;} .forge-modes .chip{color:#f3e2c2;}
+.chip:is(.on, .is-on, [aria-pressed="true"]){background:var(--accent); border-color:var(--accent-strong); color:var(--accent-ink) !important; box-shadow:none; text-shadow:none !important;}
+.chip:is(.on, .is-on, [aria-pressed="true"]):not([role="tab"])::before{content:'\2713'; font-weight:900; margin-right:1px;}
+.chip:focus-visible{outline:2px solid var(--accent-strong, #c77a1c); outline-offset:2px;}
+@media (max-width:560px){
+  .card-detail-card{--card-detail-w:min(64vw, (100dvh - 190px) * .62);} .card-detail-card .cd-dc .ci-hint{display:none;} .card-detail-card .cd-grid{gap:8px;} .card-detail-card .cd-chips{gap:4px;} /* 2026-12-07 (UXB): the close-up's art is smaller (about 280 px), so the chips and the first skill show at 390 without scrolling */
+  .pg-info{margin:0 0 6px;} .pg-info .pg-of{padding:4px 10px;} /* Codex: a slimmer page-count pill */
+}
+/* 2026-12-07 (UXB): the Settings sheet had no close button on a phone (only a tap outside) */
+.settings-panel-title{display:flex; align-items:center; justify-content:space-between;} .settings-close{display:none; width:40px; height:40px; margin:-8px -8px -8px 0; border-radius:50%; border:1px solid var(--surface-border); background:var(--surface-2); color:var(--ink); font-size:16px; cursor:pointer;}
+@media (max-width:640px){ .settings-close{display:inline-flex; align-items:center; justify-content:center;} .settings-panel-title{position:sticky; top:-16px; z-index:2; background:inherit; padding:8px 0; margin-top:-8px;} }
+body.settings-open .dialogue-dock{display:none;}
+/* UXB:END */
+
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
@@ -16553,7 +16569,7 @@ html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout
     <div class="settings-wrap">
       <button class="settings-btn" id="settingsBtn" type="button" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙️</button>
       <div class="settings-panel" id="settingsPanel" hidden>
-        <div class="settings-panel-title">Settings</div>
+        <div class="settings-panel-title"><span>Settings</span><button type="button" class="settings-close" aria-label="Close" title="Close">✕</button></div>
         <!-- 2026-12-07 (package SFX1207): the mixer's Master level and Reduced sound (SoundKit.setMasterVolume / setReducedSound) -->
         <div class="settings-row">
           <div class="settings-row-label"><span>🔈 Master</span><span class="settings-row-val" id="masterVolumeVal">100%</span></div>

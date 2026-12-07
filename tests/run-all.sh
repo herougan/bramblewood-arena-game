@@ -580,3 +580,4 @@ run node tests/biome3-2026-12-06.js   # 2026-12-06 (package BIOME3, owner BIOMES
 run node tests/trig2-2026-12-06.js   # 2026-12-06 (package TRIG2): the trigger names players see are On Perish / On Strike / On Struck / On Emerge (TEXT table, arena_app.js labels, the 12 packs); engine keys stay
 run node tests/sfx1207-2026-12-07.js   # 2026-12-07 (package SFX1207): the master bus (compressor, limiter, reverb), the mixer (Master, Reduced sound) saved and applied, the richer cues render audible / under length / unclipped, field ambience beds start and stop, the cue cap, repeat drops and ducking
 run node tests/ux1207-2026-12-07.js   # 2026-12-07 (package UX1207): phone rules on the main screens: 40 px targets, no overflow, 11 px text, 4.5:1, one primary action
+run node tests/uxb-2026-12-07.js   # 2026-12-07 (package UXB): one .chip class, sign-in banner on the first screen only, no clipping in German / Tamil, page fades off with reduced motion
