@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 Package ENGSK1208 - Desperado, Hasten, Miasma, Carrion {action}
+- Owner 23:16. **Desperado** (DESP1-1): at 25% of its Health or less it strikes twice (Twin Strike's second swing) and takes 2x damage (Fragile's multiplier; beside Fragile or Vulnerable still 2x). Provisional price 0.87 (one 200-fight measure). On no card.
+- **Hasten** (the key stays `haste`): it and the allies beside it are Quick (swing at the higher of 2 and their Speed); Haste's Speed +2 / +1 is gone, and a saved `haste` no longer turns into Swift. Re-measured 2.57 -> 2.78. On no card.
+- **Miasma N**: from round 2, each round start, every enemy unit holding status tokens (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble) gets +N on each; no new status, caps kept; enemies only, as Proliferate. Provisional 2.5 a point (4-round rule). On no card.
+- **Carrion takes over Harbinger's role**: Carrion N heals itself N on any other unit's death (default 1, was 2: on no card); Carrion {action} (`"carrion": {"do": {...}}`) runs that action On Any Death instead. Harbinger and Berserk read as Carrion {Empower self +N/+N, 3 a round}; Test: Berserk moved to it; the `harbinger` key still plays. The 11 Carrion cards keep their numbers: no behaviour change.
+- Readings: `docs/decisions.json` ENGSK1208-1..4 (DONE). Card matrix: 0 failures, 0 golden diffs (no fieldable card's behaviour changed). The old Haste keyword check now tests Hasten's Quick. Gaps: the budget prices Carrion {action} as plain Carrion (tools/skill_costs.js does not read the braces yet; only the test card has it); the board's Quick boots show only for printed Quick.
+
 ## 2026-12-08 TESTFIX42 - the evening unit run
 - 50 tests fail on the batch head; 46 already failed before the 12-07 push (the DATA / OWNER list in docs/test-triage-2026-12-08b.md). The 4 new ones: hubdec1 (the new DAUNT2-1 decision reused an id: renamed DAUNT3-1), cs-b (UXH's 52 px reward card width now comes from the Compact token), vfxf (finds its CHANGELOG entry by heading), adminreq1 (passes alone: load).
 
