@@ -180,6 +180,12 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 07:55 Owner: continue
+Verbatim (07:55): "continue"
+- [ ] VFXF: Swarm tribe flourishes (ants march, bees sting, birds V, fish school, rodents scurry, canines ring, reptiles hop) with matching buzz variants
+- [ ] TX1208: a quality pass on the 30 texts added 12-07 / 12-08 in all 12 packs (tl / ta / ja / ko flagged)
+- Then: a perf pass on the fight screen at 4x CPU after the 12-07 / 12-08 effects and UX
+
 ## 12-07 23:15-23:17 Owner: speed names, x2 / half names, Desperado, design pass (WIP)
 Verbatim (23:15): "what are our skill names for Speed >2? Blitz? Here are the doubler/halvers and corresponding (not exact) linear-ers: Brittle, Sturdy, Feeble, Mighty Tokens / Embrittle, ?, Enfeeble, Empower / Exploit, Shield, Weaken, Inspire / Exploit, Shield, Weak, Inspiration Tokens. Are these names right?"
 Verbatim (23:16): "Desperado: Similar to Rage, but activates at 25% hp and lower. What does it do? Idk. I think it causes the creature to do double strike and take half damage."
