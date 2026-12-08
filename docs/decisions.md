@@ -157,6 +157,30 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 
 ## Decided
 
+**ENGSK1208-1. Desperado: how it reads 25% and its 2x** · Decide · Skills · asked 2026-12-08 · decided 2026-12-08
+- Built: on at 25% of max Health or less (the exact share, as Rage reads 'below half'; 3/12 on, 4/15 off). It swings twice (Twin Strike's second swing) and takes 2x through Fragile's multiplier: beside Fragile or Vulnerable tokens it stays 2x, never 4x. Correct me if a Fragile Desperado should take 4x.
+  - a) as built
+  - b) stack with Fragile (4x)
+- **Default:** a
+
+**ENGSK1208-2. Hasten: who gets Quick** · Decide · Skills · asked 2026-12-08 · decided 2026-12-08
+- Built: the Hasten unit and the allies directly beside it are Quick (swing at the higher of 2 and their Speed) while it lives. Haste's Speed +2 / +1 is gone. The key stays haste, so old cards and saves load; a saved haste no longer turns into Swift (SKAUD1 had retired it). No card in cards.json holds it today.
+  - a) as built
+  - b) Quick for itself only
+- **Default:** a
+
+**ENGSK1208-3. Miasma N: whose tokens, and when** · Decide · Skills · asked 2026-12-08 · decided 2026-12-08
+- Built: enemies only (as Proliferate, the engine's status-spreading skill). From round 2, at each round start while it is on the board (Waiting too), every enemy holding Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable or Feeble gets +N on each; no new status; Vulnerable / Feeble keep their cap of 3. Provisional price 2.5 a point (4-round rule). On no card.
+  - a) as built
+  - b) both sides (a field-like gas)
+  - c) once on play
+- **Default:** a
+
+**ENGSK1208-4. Carrion {action}; Harbinger retired** · Decide · Skills · asked 2026-12-08 · decided 2026-12-08
+- Built: Carrion N heals itself N when any other unit dies, either side (default 1, was 2; the 11 Carrion cards keep their numbers, no change). Carrion {action} ('carrion': {'do': {...}}) runs that action On Any Death instead of the heal. Harbinger N reads as Carrion {Empower self +N/+N, 3 a round}; its one card (Test: Berserk) moved; the key still plays.
+  - a) as built
+- **Default:** a
+
 **DESP1-1. What Desperado does at 25% Health or less** · Decide · Skills · asked 2026-12-07 · decided 2026-12-08
 - Rage (Map 45): below half Health, 2x Attack and takes half. Your Desperado idea: at 25% or less, Twin Strike and takes half. Twin Strike is close to 2x Attack, so (a) is Rage with a lower trigger. (b) keeps the last-gasp feel but makes it the reckless one: Twin Strike, and its hits ignore Armor and Shield, with no damage cut.
   - a) Twin Strike + takes half (your idea)
