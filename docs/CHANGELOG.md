@@ -1,3 +1,6 @@
+## 2026-12-09 Package PERFCODEX2 - the Codex opens with less script and no mid-open layout read
+- Owner 12-08 23:16 ("Opening the Codex lags"), second pass on a 4x CPU phone. `skillBookSeen` (run by the first tile's late-skill flags) tried a getter for each of about 150 skills on each of about 900 cards; the default getter is now one shared function per key that is tested by the card's own keys, real getters only run for skills not yet met (same set, checked against the old scan). The album's sleeve-proportion read (`getBoundingClientRect`, a forced layout in the middle of the open, about 200 ms at 4x) now runs after the frame unless an empty slot needs it; the kind row reads no layout when its first chip is chosen. Probe: `--pre <js>` and packs cleared (`--keep-packs`), numbers and causes in `docs/perf-codex-2026-12-08.md`. Look, page turn, sorting, filters, search, counts, the Planned chapter and keyboard behaviour unchanged. Test: `tests/perfcodex2-2026-12-09.js`.
+
 ## 2026-12-09 TESTFIX43 - Carrion's new default in the old skill test; texts spreadsheet
 - `tests/skills-2026-10-17.js` pinned Carrion's old default (heal 2); the owner's rule (12-08 23:16) makes it heal 1 (ENGSK1208). Re-pointed. `docs/game-texts.xlsx` regenerated (CODEXSK1 added 21 texts with --no-export).
 

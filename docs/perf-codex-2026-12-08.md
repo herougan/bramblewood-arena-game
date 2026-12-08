@@ -21,3 +21,20 @@ Owner 12-08 23:16: "Opening the Codex lags." Probe: `node tools/perf/perfcodex.j
 | 1366, 1x cold: main-thread CPU (2 pairs) | 960, 956 ms | 707, 719 ms |
 | 1366, 1x warm: main-thread CPU | 445, 490 | 339, 359 |
 The 4x rows were taken under heavier load and moved little; script time at 4x did not drop in the 390 pair, so re-measure on a quiet box. Quiet-box 390 1x medians of 5 (before the art fix only): cold 783 ms first frame, warm 397.
+
+## PERFCODEX2 (2026-12-09): the cold open on a 4x phone
+Profile (390, 4x, cold, quiet box) before: script ~820 ms, of which `skillBookSeen` ~300 (ui18LateSkillFlags per tile), a forced layout in `albumDraw` (sleeve aspect, ~200-280), the story dialogue's `gsap.from` (`_parseTransform` reads the computed style: it is where the dirty style of the whole new view is paid, not an extra cost; not a page-swap animation), `wireCodexKindRow` offsetLeft (~45), `albumLayout` clientWidth (~55, left), card defs rebuilt by a toast / sign-in reminder.
+Tried and dropped: lazy options for the type / animal selects (-300 nodes: no measurable change in style or layout, A/B x2); style selector cost is about 7% of style (SelectorStats; the worst are `:is(#myDeckList, ... #codexGrid ...)` and the input `:where(...:not())` chain, about 10 ms each at 4x), so the cost is per element, not selectors.
+Changed: `skillBookSeen` (shared default getter, key test), the sleeve-AR read after the frame unless a slot waits, kind row skips the layout read for the first chip. The probe clears the packs `OWN` grants (their reveal opened over the Codex about 1.5 s in, ~280 ms at 4x): `--keep-packs` restores it; `--pre <js>` runs a script before the open.
+Numbers, medians of 5, main-thread CPU (ThreadTime) with script / style / layout; the box ran at load 5-6 from other jobs, so wall time (first frame) is not comparable (2-3x off):
+| | before | after |
+|---|---|---|
+| 390, 1x cold | 530 (434 / 454 / 182) | 474 (431 / 501 / 182) |
+| 390, 1x warm | 362 | 323 |
+| 390, 4x cold | 2221 (script 1961 / 1809 / 1041) | 2159 (1478 / 1847 / 747) |
+| 390, 4x warm | 1074 | 878 |
+| 1366, 1x cold | 553 | 485 |
+| 1366, 1x warm | 289 | 229 |
+| 1366, 4x cold | 2657 (1906 / 3672 / 1597) | 3006 (2509 / 3954 / 1584): noise, load 5-6; not an improvement here |
+| 1366, 4x warm | 1341 | 1187 |
+Next suspect: style of the 1000 nodes (about 1/3 of the cold CPU) and paint; a sleeve's mask / frame layers.
