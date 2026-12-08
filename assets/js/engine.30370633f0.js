@@ -27144,7 +27144,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c11c63c6de", "es": "assets/lang/es.js?v=9ac373cf46", "fr": "assets/lang/fr.js?v=74027d0f4a", "id": "assets/lang/id.js?v=6f801c188c", "it": "assets/lang/it.js?v=64a4d23a6d", "ja": "assets/lang/ja.js?v=4a39cb062e", "ko": "assets/lang/ko.js?v=5da3c8011f", "pt": "assets/lang/pt.js?v=8a3baaed1e", "ta": "assets/lang/ta.js?v=0886275a69", "tl": "assets/lang/tl.js?v=74ce79395e", "zh-Hans": "assets/lang/zh-Hans.js?v=c54ae06e1a", "zh-Hant": "assets/lang/zh-Hant.js?v=7e6f893d41"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=50789995ba", "es": "assets/lang/es.js?v=69b91b9226", "fr": "assets/lang/fr.js?v=f8fd7dfab2", "id": "assets/lang/id.js?v=aeb64b02c0", "it": "assets/lang/it.js?v=646444dd87", "ja": "assets/lang/ja.js?v=acfe4bd417", "ko": "assets/lang/ko.js?v=3cc6c4eb56", "pt": "assets/lang/pt.js?v=1b132f0f50", "ta": "assets/lang/ta.js?v=74a1b0c4ea", "tl": "assets/lang/tl.js?v=6173a707bc", "zh-Hans": "assets/lang/zh-Hans.js?v=9a6cba04bd", "zh-Hant": "assets/lang/zh-Hant.js?v=02adf4e94f"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31467,7 +31467,28 @@ const TEXT =  {
   "ui.sk-carrion": "When any other unit dies: heals {n}.",
   "ui.sk-carrion-do": "When any other unit dies: {action}.",
   "ui.sk-carrion-codex": "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.",
-  "ui.engsk1208-log-miasma": "{att}'s Miasma: {name}'s statuses grow by {n}."
+  "ui.engsk1208-log-miasma": "{att}'s Miasma: {name}'s statuses grow by {n}.",
+  "ui.codexsk1-title": "Planned",
+  "ui.codexsk1-sub": "On no card yet. Details may change.",
+  "ui.codexsk1-count": "{n} planned",
+  "ui.codexsk1-tag": "Planned",
+  "ui.codexsk1-fav": "Owner favourite",
+  "ui.codexsk1-tbc": "Effect: to be confirmed.",
+  "ui.codexsk1-n-fester": "Today Lingering (Bleed and Venom stacks don't wear down) holds this meaning.",
+  "ui.codexsk1-n-overwhelm": "Today a kill rider: its extra damage spills on.",
+  "ui.codexsk1-n-infest": "New skill: nothing like it exists yet.",
+  "ui.codexsk1-ink": "When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.",
+  "ui.codexsk1-echolocation": "Hits hidden units and ignores Evasive and darkness misses. Bats, dolphins, shrews, oilbirds. Map 11 (or 32).",
+  "ui.codexsk1-symbiosis": "Beside an ally of that Type, both gain: the big one shields the small one; the small one cleans the big one with Cure. Clownfish and anemone, oxpecker and rhino, cleaner shrimp. Maps 14, 17.",
+  "ui.codexsk1-sentinel": "Allies in its row can't be ambushed, backstabbed or skipped by Stealth; reveals Stealth units across. Meerkats, prairie dogs, geese. Maps 17-20.",
+  "ui.codexsk1-autotomy": "The first lethal hit takes its tail instead: it lives at 1 Health; the tail stays a round as a decoy that draws hits. Lizards, geckos, skinks. Maps 19-20.",
+  "ui.codexsk1-brood": "On Emerge, hides an Egg in the opponent's deck; when drawn, it hatches on your side. Cuckoo, cowbird. Maps 16-18.",
+  "ui.codexsk1-migration": "Every few rounds it moves to the next empty lane; at the end it returns to your hand +1/+1. Geese, wildebeest, salmon, monarchs. Maps 21-23.",
+  "ui.codexsk1-mobbing": "+1 damage for each ally that already hit the same target this round. Crows, jackdaws, songbirds. Maps 5-10.",
+  "ui.codexsk1-imprint": "On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.",
+  "ui.codexsk1-laststing": "Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.",
+  "ui.codexsk1-deathroll": "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.",
+  "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
