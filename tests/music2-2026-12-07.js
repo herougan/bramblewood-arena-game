@@ -78,16 +78,18 @@ function player(o = {}){
     await w.rel(0); const s0 = w.srcs()[0];
     ok(s0 && s0.loop === true && s0.loopStart === 0 && Math.abs(s0.loopEnd - 30) < 1e-6, '3. the rendered loop plays, looping on its own length (the folded tail never plays)');
     const v0 = w.ac.nodes.find(x=> x.kind === 'gain' && s0.outs[0] === x); ok(v0 && Math.abs(v0.gain.value - 0.6) < 1e-9, `3. it rides the Menu music slider (default 60%: ${v0 && v0.gain.value})`);
-    const g0 = v0 && v0.outs[0]; ok(g0 && g0.gain.calls.some(c=> c[0] === 'exponentialRampToValueAtTime' && c[1] === 2 && c[2] > 1.5), '3. and fades in to its loudness over ~2 s');
+    // 2026-12-08 (MUSIC3, owner 23:32): the fades are equal-power glides of linear segments (were exponential ramps); the same checks on any ramp
+    const ramps = (g, f)=> g.gain.calls.some(c=> /RampToValueAtTime$/.test(c[0]) && f(c)), silent = c=> c[1] <= 1e-3;
+    const g0 = v0 && v0.outs[0]; ok(g0 && ramps(g0, c=> c[1] === 2 && c[2] > 1.5), '3. and fades in to its loudness over ~2 s');
     const chain = []; let x = g0; while(x && x.outs[0]){ x = x.outs[0]; chain.push(x.kind); if(x === w.ac.musicBus) break; }
     ok(chain.join(',') === 'biquad,delay,gain,gain' && x === w.ac.musicBus, `3. through the warp filter and delay and the music master to the bus's music group (${chain})`);
     // a slider moves
     w.store.bramblewood_calm_music = '0.25'; w.sb.Songbook.setVolume(); ok(v0.gain.calls.some(c=> c[0] === 'setTargetAtTime' && c[1] === 0.25), '3. moving Menu music applies at once (setVolume)');
     // the next place: the old loop plays on until the new one is rendered, then crossfades
     w.tick(); const pre = w.renders.map(r=> r.key).join(','); ok(pre === 'menu,road', `3. while idle it renders the next likely place (${pre})`);
-    w.sb.currentTab = 'play'; w.tick(); ok(!g0.gain.calls.some(c=> c[0] === 'exponentialRampToValueAtTime' && c[1] === 0.0001), '3. the map asked: Home plays on while the map\'s loop renders');
+    w.sb.currentTab = 'play'; w.tick(); ok(!ramps(g0, silent), '3. the map asked: Home plays on while the map\'s loop renders');
     await w.rel(); w.tick(); const s1 = w.srcs()[1];
-    ok(s1 && g0.gain.calls.some(c=> c[0] === 'exponentialRampToValueAtTime' && c[1] === 0.0001) && s0.stopAt > 0, '3. once rendered, the map crossfades in and Home fades out and stops');
+    ok(s1 && ramps(g0, silent) && s0.stopAt > 0, '3. once rendered, the map crossfades in and Home fades out and stops');
     // a fight: Battle music slider; Battle music 0 stops it and renders nothing
     w.sb.matchState = {over: false, mode: 'conquest', conquestNode: {kind: 'normal'}, players: {1: {hq: {hp: 30, maxHp: 30}}, 2: {hq: {hp: 30, maxHp: 30}}}};
     ok(w.sb.songbookPlace() === 'battle', '3. a fight plays the calm fight piece');
