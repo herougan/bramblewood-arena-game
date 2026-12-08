@@ -10,6 +10,9 @@
 - Idle fight (390 / 1366 px, 1x / 4x, Map 0-2 and 19-3, base 3d033b9fa vs the 12-07 batch): no long task in any; the 12-07 push added about nothing; VFXF's 6.1 s came from its own busy harness. Numbers and causes: `docs/perf-2026-12-08.md`; probe `tools/perf/perf1208.js`.
 - Rain field drops animated `top` (a layout every frame): now `translate` over `--rh`. Map 0-2 at 390 px: task 1007 -> 531 ms (1x), 2974 -> 2179 (4x) per 6 s; layout 60 -> 0. Look unchanged.
 
+## 2026-12-08 UXJ - dragged and tapped card turns hide the side facing away
+- Owner 08:52 (same bug as OWNER1208b, in the other turns): the card close-up / deck card turn (`.dc`, also the inspect stage and the reward reveal), the Forge raid viewer (`.fg-rv`), the entrance fan, faction showcase, Forge before/after flip and the page leaf now hide the far face (`visibility`) as the turn passes edge-on. Dragged turns set `data-facing` only when the side changes; timed turns switch after a short delay matched to each easing. "Still" mode already hid the far face. `tests/owner1208-2026-12-08.js` has the checks.
+
 ## 2026-12-08 OWNER1208b - pack cards keep their text hidden until they face you
 - Owner 08:52: "On mobile (not sure about PC) when opening cards, they still show the name and stats flipped when the card is on its back. The text should only appear once the card just begins to face the player". iOS draws a card's text layers through `backface-visibility`, so the pack reveal (`.po2-*`, and the older `.po-*`) also hides each face by time: the front appears and the back disappears as the flip passes edge-on (.12 s into the .65 s turn). `tests/owner1208-2026-12-08.js` checks both owner fixes.
 
