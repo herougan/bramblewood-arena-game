@@ -186,7 +186,7 @@ Verbatim (23:45): "Improved chest experience - only for skirmishes that have che
 - [ ] Hyraxes (suggestion, for the owner): Rock Hyrax (Common; colonies post a lookout that whistles: a natural Sentinel carrier) on 25 Eyrie Heights' crags or 19-20's desert edge; Tree Hyrax (nocturnal, a famous night scream: Intimidate at night) on 18 The Canopy. Flavour: the elephant's tiny cousin (its closest living relative)
 - [x] HASTENUI (shipped 5d20fb909): Hastened allies show the Quick boots (engine helper quickNowOf shared with swing speed; card-matrix 0 diffs); Carrion {action} priced from its action (Carrion {Empower +1/+1} 4.62, same as Harbinger 1)
 - [x] The table saved: docs/design/owner-design-pass-2026-12-08.tsv (spells at rows 78-84: Fireball, Ice Spike, Chain Lightning, Healing Song, Meteor, Magic Bolt, Wish)
-- [x] BAND1 proposal: docs/design/band-20-50-2026-12-09.md (Maps 20-40: one home map per skill family, war / fossils / Evomax hooks, weak premieres and missing fields; Maps 40-50: alchemy from nature on 41-44, tech from the fled army on 45-48, both on 49-50, paid in Stone / Metal or fizzle)
+- [x] BAND1 proposal (calls BAND1-1..4): docs/design/band-20-50-2026-12-09.md (Maps 20-40: one home map per skill family, war / fossils / Evomax hooks, weak premieres and missing fields; Maps 40-50: alchemy from nature on 41-44, tech from the fled army on 45-48, both on 49-50, paid in Stone / Metal or fizzle)
 
 ## 12-08 23:27-23:32 Owner: planned skills into the Codex, TBC skills, music tracks and crossfades
 Verbatim (23:27): "I think you can put all these skills in the codex for now. Echolocation, Symbiosis <type>, Ink are my favourites and maybe to sentinel."
@@ -209,7 +209,7 @@ Verbatim (23:16): "1. Desperado - take twice more damage when active, instead of
 - [x] MUSIC3 (shipped 62a1ebb3d): strings, pad, oboe, clarinet, horn and lute softened (no saws or squares; lowpass, soft attacks); flute, harp, pizzicato, celesta, bass and drums untouched; equal-power crossfades (2.6 s, 0.8 s into a fight); fight harshness (A-weighted energy above 2 kHz) 8.6% → 1.0%
 - [x] PERFCODEX (shipped 2b37afa89): lazy async sleeve art, the skill book keys built once, seen-skill checks skip met skills, card defs kept while the Codex is open. Quiet-box, 390 px, first frame: 1x 511 → 293 ms (cold) / 710 → 503 ms (warm); 4x 2920 → 2217 ms. Left: at 4x the cold open still costs about 3.7 s of CPU (style, the album's forced layout, the page-swap animation, about 1000 nodes): PERFCODEX2
 - [x] PERFCODEX2 (shipped e03fde8e1): skillBookSeen looked up by key, sleeve art aspect ratio set ahead. Quiet box, n=5, 4x cold first frame: 1366 px 2181 → 1671 ms (CPU 2944 → 2229), 390 px 1770 → 1348 ms; warm 883 → 814 / 796 → 665 ms. Left: style recalc is still the biggest slice at 4x (about 600 ms cold)
-- [ ] Spells (5): names for greater spells (proposals sent); an internal "greater than" map; the owner's sheet rows D78+ are not here yet (ask for the sheet)
+- [ ] Spells (5): names for greater spells (SPELL1-1); an internal "greater than" map once named (sheet rows 78-84 saved)
 
 ## 12-08 19:58 Owner: continue
 Verbatim (19:58): "continuie"
