@@ -180,6 +180,14 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 23:27-23:32 Owner: planned skills into the Codex, TBC skills, music tracks and crossfades
+Verbatim (23:27): "I think you can put all these skills in the codex for now. Echolocation, Symbiosis <type>, Ink are my favourites and maybe to sentinel."
+Verbatim (23:30): "fester, infest, overwhelm etc, save as skills with TBC effects for now."
+Verbatim (23:31): "I like there's several music that can play. Only some of them sound relaly jarring. (chiptune sawtooth)"
+Verbatim (23:32): "The songs should slowly transition into each other, lowering in volume and the incoming starting and increasing in volume"
+- [ ] CODEXSK1: the 12 animal skills (favourites marked: Echolocation, Symbiosis {Type}, Ink!, Sentinel) and Fester / Infest / Overwhelm (effects TBC) as planned skills in the Codex (not on cards). Note: Festering (bleed / poison stacks don't wear down) and Overwhelm (a kill rider's spill) already exist in the engine; the TBC entries keep those as their current meaning until the owner sets them. Runs after PERFCODEX (same code)
+- [ ] MUSIC3 (running): keep every track; soften only the sawtooth / hard-square voices; crossfade songs (out fades while in fades up)
+
 ## 12-08 23:20 Owner: critical animal skills for Maps 0-50
 Verbatim (23:20): "Any thoughts of really critical skills we should introduce, related to the animal kingdom like "Ink!" from Map 0-50+? It gets more fantasy after that"
 - Answered (12, most important first): Ink! (13), Autotomy (19-20), Brood Parasite (16-18), Sentinel (17-20), Migration (21-23), Symbiosis {Type} (14, 17), Mobbing (5-10), Imprint (4), Last Sting (1-2), Death Roll (6), Bait Ball (14), Echolocation (11). Already in the game: Mimic, Hibernate, Burrow, Broodmother, Thanatosis, Warning Colours, Molting, Chrysalis; Ink only as a boss field (the Grotto Keeper)
