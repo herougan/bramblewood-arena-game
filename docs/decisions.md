@@ -1,8 +1,50 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-06). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-09). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**BAND1-1. Maps 40-50: alchemy, then tech, then both** · Decide · Biomes · asked 2026-12-09
+- Your 23:45 note: 40-50 is tech & alchemy before magic. Proposal: alchemy from nature on 41-44 (brews, rot and toxins in the ash), tech from the army that fled on 45-48 (scrap, siege, gear), both in the cities on 49-50. Both strands pay Stone or Metal, or fizzle, the habit mana takes over at 51.
+  - a) as proposed
+  - b) mix both strands on every map
+  - c) I'll redraw it
+- **Default:** a
+
+**BAND1-2. Effects for Enable, Flux, Overclock, Fester, Infest** · Decide · Skills · asked 2026-12-09
+- Enable {X}: on Emerge pay 1 Stone, an ally beside it gets gear {X}. Flux N: Masonry / Refining cost N less Lumber. Overclock: once, Structures beside it act twice this round, then it is Stunned. Fester: its hits stop the target's statuses wearing down. Infest: when a status ticks on its target, each unit beside gets 1 of it.
+  - a) take all five
+  - b) take some (tell me which)
+  - c) I'll write them
+- **Default:** a
+
+**BAND1-3. Brew as the spells' rehearsal; Mana as a 4th tier** · Decide · Skills · asked 2026-12-09
+- Brew {X} (Map 42): on Ready pay 1 Stone, an ally beside it gets {X} (Cure 2, Regenerate 1, Sturdy a round, Quick); fizzles free. Greater Brew (49) pays 2 for double. It teaches 'pay or fizzle' before spells cost mana at 51. Separately: is Mana a fourth resource tier above Stone / Metal?
+  - a) Brew yes, Mana a 4th tier
+  - b) Brew yes, Mana its own track
+  - c) no Brew
+- **Default:** a
+
+**BAND1-4. Maps 20-40: five moves** · Decide · Biomes · asked 2026-12-09
+- Fixes for the same lead three maps running and theme labels with no skill under them: War's core (Formation + Helmet) on 30; Excavate 28 → 31 (Fossils in the karst caves); Alpha 34 → 35 (beside Evolute); Echolocation premieres on 32 (the Oilbird); Keen Sense a light on 25.
+  - a) all five
+  - b) some (tell me which)
+  - c) wait for my 20-40 pass
+- **Default:** c
+
+**SPELL1-1. How greater spells are named** · Decide · Skills · asked 2026-12-09
+- You asked for something funnier than Fire I, II, III. Three styles: a critter scale (Mouse Fire, Badger Fire, Bear Fire), kitchen measures (a Pinch, a Pot, a Cauldron of Fire) or manners (a Polite, Rude, Outrageous Fireball). The critter scale fits an animal world and stays short on a card. Internally each spell keeps a 'greater than' link either way.
+  - a) critter scale
+  - b) kitchen measures
+  - c) manners
+  - d) plain I / II / III
+- **Default:** a
+
+**FRAG1-1. Fold Vulnerable into Fragile?** · Decide · Skills · asked 2026-12-09
+- Rend gives Vulnerable tokens: x2 damage taken, one wears off each upkeep. Embrittle gives Fragile tokens, which do the same. Two names for one status. Folding: Rend gives Fragile, Vulnerable goes away (Shock stays the 50% one). Engine-only, no card stats change.
+  - a) fold into Fragile
+  - b) keep both
+- **Default:** a
 
 **SKCOUNT1-1. How many skills a card may carry** · Decide · Cards · asked 2026-12-08
 - Two rules disagree: BAL34-2 (a) says about 2.5 on average; your 11-10 call says "2-3 skills, strictly". Six cards carry 4 today (Owl Fletcher, Owl Sentinel, Great Horned Owl, Eagle Diver, Cave Flitter, Echo Screecher: Flying + a day / night key + two more).
