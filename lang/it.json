@@ -1828,7 +1828,6 @@
  "On Kill: a kill of its own. Heavy Metal adds to it.": "All’uccisione: un’uccisione sua. Metallo pesante si somma.",
  "On Kill: a kill of its own. Lumberjack adds to it.": "All’uccisione: un’uccisione sua. Taglialegna si somma.",
  "On Emerge, builds a {a}/{h} Palisade, a Structure, in an empty slot beside it.": "All’emersione, costruisce una Palizzata {a}/{h}, una Struttura, in uno spazio vuoto accanto.",
- "On Emerge, takes the enemy's nearest lying weapon; its hits take a unit's weapon. Not if it has one.": "All’emersione, prende l'arma nemica a terra più vicina; i suoi colpi tolgono l'arma a un'unità. Non se ne ha una.",
  "On Emerge: Darkness falls on the field while it lives.": "All’emersione: l’Oscurità cala sul campo finché vive.",
  "On the anvil": "Sull’incudine",
  "On the slant: half a step or one column to the side, as with interlocked ranks, Fork prongs, Backstab and Crab Claws.": "In diagonale: mezzo passo o una colonna di lato, come con file sfalsate, rebbi di Forca, Pugnalata e Chele di granchio.",
@@ -2632,7 +2631,6 @@
  "The chosen target's Venom ticks N times now, its whole stack each; the stack doesn't wear down.": "Il Veleno del bersaglio scelto agisce subito N volte, l’intera pila ogni volta; la pila non cala.",
  "The climb is over": "La scalata è finita",
  "The climb starts again from floor 1 (you fell on floor {floor}; best: floor {best}).": "La scalata ricomincia dal piano 1 (sei caduto al piano {floor}; record: piano {best}).",
- "The coin is the fight's seeded roll. A harvest is its action: no swing, no On Strike. Lumberjack adds to it.": "La moneta è il tiro del combattimento. Raccogliere è la sua azione: niente colpo, niente Al colpo. Taglialegna si somma.",
  "The colour of a card's ring tells its rung. Your {name} wears {v2}: it is {rar}.": "Il colore dell’anello di una carta ne indica il gradino. Il tuo {name} porta il {v2}: è {rar}.",
  "The Crown fades away: +{n} Gold.": "La Corona svanisce: +{n} Oro.",
  "The Crown falls from {name}.": "La Corona cade da {name}.",
@@ -5353,5 +5351,8 @@
  "Trek: a monthly pass with steady rewards.": "Viaggio: un pass mensile con premi costanti.",
  "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Gli scontri costano Energia (1 ogni 5 min). Strada è la tua mappa, Viaggio un pass mensile.",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Un effetto del campo cambia come si svolge lo scontro. I dettagli si sbloccano quando lo incontri in uno scontro.",
- "Drop chance per win:": "Probabilità di bottino per vittoria:"
+ "Drop chance per win:": "Probabilità di bottino per vittoria:",
+ "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Una moneta decide ogni azione. Se raccoglie: niente colpo e niente Al colpo. Taglialegna si somma.",
+ "Pass": "Passa",
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "All’emersione, prende l’arma nemica caduta più vicina; i suoi colpi rubano l’arma a un’unità. Non se ne ha già una."
 }

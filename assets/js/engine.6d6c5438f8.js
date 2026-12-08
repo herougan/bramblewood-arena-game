@@ -27043,7 +27043,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5cbf6e6376", "es": "assets/lang/es.js?v=57e076498c", "fr": "assets/lang/fr.js?v=d74adcd2a5", "id": "assets/lang/id.js?v=64670300d7", "it": "assets/lang/it.js?v=f3c041cf1d", "ja": "assets/lang/ja.js?v=f41d6b804a", "ko": "assets/lang/ko.js?v=c1d32ba5dd", "pt": "assets/lang/pt.js?v=0e766dc95b", "ta": "assets/lang/ta.js?v=cf71b01713", "tl": "assets/lang/tl.js?v=c392c28206", "zh-Hans": "assets/lang/zh-Hans.js?v=44c4090a75", "zh-Hant": "assets/lang/zh-Hant.js?v=3fbdb6228b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=65f32564c5", "es": "assets/lang/es.js?v=9ac5bd8dc8", "fr": "assets/lang/fr.js?v=544e8238d2", "id": "assets/lang/id.js?v=8d0d30ef81", "it": "assets/lang/it.js?v=5b9ab38573", "ja": "assets/lang/ja.js?v=fe4a60b8a2", "ko": "assets/lang/ko.js?v=fe988a0e1e", "pt": "assets/lang/pt.js?v=af4f121706", "ta": "assets/lang/ta.js?v=f98919aeb0", "tl": "assets/lang/tl.js?v=f322c23f28", "zh-Hans": "assets/lang/zh-Hans.js?v=2b8b2bc096", "zh-Hant": "assets/lang/zh-Hant.js?v=5d2af5ac66"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28573,11 +28573,11 @@ const TEXT =  {
   "ui.sk2-quarry": "Each turn while Ready, pay {l} Lumber to gain {n} Stone. Can't pay: nothing happens.",
   "ui.sk2-smelter-1": "Each turn while Ready, turns {l} Lumber and {s} Stone into {m} Metal, if you have them.",
   "ui.sk2-smelter": "Each turn while Ready, turns {l} Lumber and {s} Stone into {m} Metal, up to {n} times.",
-  "ui.sk2-disarm": "On Emerge, takes the enemy's nearest lying weapon; its hits take a unit's weapon. Not if it has one.",
+  "ui.sk2-disarm": "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.",
   "ui.sk2-sabotage": "Its hits destroy {n} of the opponent's resources, lowest rank first.",
   "ui.sk2-arson": "Its hits burn {n} of the opponent's Lumber.",
   "ui.sk2-fortification": "On Emerge, builds a {a}/{h} Palisade, a Structure, in an empty slot beside it.",
-  "ui.sk2-harvest-codex": "The coin is the fight's seeded roll. A harvest is its action: no swing, no On Strike. Lumberjack adds to it.",
+  "ui.sk2-harvest-codex": "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.",
   "ui.sk2-scavenge-codex": "Surrounding: the slots beside it, the three across from it, and a raid's next row. Either side's deaths count, not its own.",
   "ui.sk2-salvage-codex": "Like Scavenge, but only Structures count, on either side, and the points become Stone. Heavy Metal adds to it.",
   "ui.sk2-repair-codex": "Within 1 column; never itself. The bramble takes half, rounded down, at least 1. Waiting, Stunned, Frozen or Asleep: no repair.",

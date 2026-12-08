@@ -1827,7 +1827,6 @@
  "On Kill: a kill of its own. Heavy Metal adds to it.": "Bei Tötung: eine eigene Tötung. Schwermetall kommt dazu.",
  "On Kill: a kill of its own. Lumberjack adds to it.": "Bei Tötung: eine eigene Tötung. Holzfäller kommt dazu.",
  "On Emerge, builds a {a}/{h} Palisade, a Structure, in an empty slot beside it.": "Beim Auftauchen baut es eine {a}/{h}-Palisade, ein Bauwerk, auf einem freien Platz daneben.",
- "On Emerge, takes the enemy's nearest lying weapon; its hits take a unit's weapon. Not if it has one.": "Beim Auftauchen nimmt es die nächste liegende Waffe des Gegners; seine Treffer nehmen einer Einheit die Waffe. Nicht, wenn es eine hat.",
  "On Emerge: Darkness falls on the field while it lives.": "Beim Auftauchen: Dunkelheit legt sich über das Feld, solange sie lebt.",
  "On the anvil": "Auf dem Amboss",
  "On the slant: half a step or one column to the side, as with interlocked ranks, Fork prongs, Backstab and Crab Claws.": "Schräg: einen halben Schritt oder eine Spalte zur Seite, wie bei verzahnten Reihen, Gabelzinken, Meucheln und Krebsscheren.",
@@ -2629,7 +2628,6 @@
  "The chosen target's Venom ticks N times now, its whole stack each; the stack doesn't wear down.": "Das Gift des gewählten Ziels wirkt sofort N-mal, jedes Mal der ganze Stapel; der Stapel nimmt nicht ab.",
  "The climb is over": "Der Aufstieg ist vorbei",
  "The climb starts again from floor 1 (you fell on floor {floor}; best: floor {best}).": "Der Aufstieg beginnt wieder bei Ebene 1 (du bist auf Ebene {floor} gefallen; Bestwert: Ebene {best}).",
- "The coin is the fight's seeded roll. A harvest is its action: no swing, no On Strike. Lumberjack adds to it.": "Der Münzwurf ist der Zufall des Kampfes. Eine Ernte ist seine Aktion: kein Schlag, kein Beim Zuschlagen. Holzfäller zählt dazu.",
  "The colour of a card's ring tells its rung. Your {name} wears {v2}: it is {rar}.": "Die Farbe des Rings einer Karte verrät ihre Stufe. Dein {name} trägt {v2}: Sie ist {rar}.",
  "The Crown fades away: +{n} Gold.": "Die Krone vergeht: +{n} Gold.",
  "The Crown falls from {name}.": "Die Krone fällt von {name}.",
@@ -3973,7 +3971,7 @@
  "-{n} Health": "-{n} Leben",
  "Unfortify": "Entfestigen",
  "Unfortify ({x})": "Entfestigen ({x})",
- "A drawback: On Emerge, your own bramble gets {x} for the fight.": "Ein Nachteil: Beim Auftauchen erhält deine eigene Ranke {x} für den Kampf.",
+ "A drawback: On Emerge, your own bramble gets {x} for the fight.": "Ein Nachteil: Beim Auftauchen erhält deine eigene Dornenhecke {x} für den Kampf.",
  "Blitz": "Blitz",
  "Its swing and its shots act at Speed 10.": "Sein Hieb und seine Schüsse handeln mit Tempo 10.",
  "Mach": "Mach",
@@ -4201,7 +4199,7 @@
  "is Constricted and can't act. 🐍": "ist umschlungen und kann nicht handeln. 🐍",
  "Constricted: it can't attack or use skills this round.": "Umschlungen: Es kann diese Runde weder angreifen noch Fähigkeiten nutzen.",
  "+{n}/+{n} for each Lumber you hold (rounded down).": "+{n}/+{n} für jedes Holz, das du hast (abgerundet).",
- "Once a fight. No death happens: no On Perish, no kill for the attacker. While it plays dead it can't act, swings pass through it to its bramble and aimed skills can't find it; a random shot or a skill that hits every unit still can, and at 0 again it dies. At its next round's start it floats up with 1 Health, keeping its max Health, Attack and skills; Thanatosis is then spent.": "Einmal pro Kampf. Es gibt keinen Tod: kein Beim Vergehen, kein Kill für den Angreifer. Solange es sich tot stellt, kann es nicht handeln, Schläge gehen durch es hindurch auf seine Dornenburg und gezielte Fähigkeiten finden es nicht; ein zufälliger Schuss oder eine Fähigkeit gegen alle Einheiten trifft es noch, und bei erneut 0 stirbt es. Zu Beginn seiner nächsten Runde schwebt es mit 1 Gesundheit hoch und behält maximale Gesundheit, Angriff und Fähigkeiten; Thanatose ist dann verbraucht.",
+ "Once a fight. No death happens: no On Perish, no kill for the attacker. While it plays dead it can't act, swings pass through it to its bramble and aimed skills can't find it; a random shot or a skill that hits every unit still can, and at 0 again it dies. At its next round's start it floats up with 1 Health, keeping its max Health, Attack and skills; Thanatosis is then spent.": "Einmal pro Kampf. Es gibt keinen Tod: kein Beim Vergehen, kein Kill für den Angreifer. Solange es sich tot stellt, kann es nicht handeln, Schläge gehen durch es hindurch auf seine Dornenhecke und gezielte Fähigkeiten finden es nicht; ein zufälliger Schuss oder eine Fähigkeit gegen alle Einheiten trifft es noch, und bei erneut 0 stirbt es. Zu Beginn seiner nächsten Runde schwebt es mit 1 Leben hoch und behält maximales Leben, Angriff und Fähigkeiten; Thanatose ist dann verbraucht.",
  "Playing dead: swings pass through to the bramble. It floats up with 1 Health at the start of the next round.": "Stellt sich tot: Schläge gehen auf die Dornenburg durch. Zu Beginn der nächsten Runde schwebt es mit 1 Gesundheit hoch.",
  "Its hits Constrict the target for a round: it does nothing and is squeezed for {n}.": "Seine Treffer umschlingen das Ziel für eine Runde: Es tut nichts und wird um {n} gewürgt.",
  "First time at 0 Health it plays dead: grey for a round, then floats up at 1 Health.": "Beim ersten Mal auf 0 Gesundheit stellt es sich tot: eine Runde grau, dann schwebt es mit 1 Gesundheit hoch.",
@@ -5351,5 +5349,8 @@
  "Trek: a monthly pass with steady rewards.": "Tour: ein Monatspass mit stetigen Belohnungen.",
  "Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.": "Kämpfe kosten Energie (1 zurück alle 5 Min.). Weg ist deine Karte, Tour ein Monatspass.",
  "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.": "Ein Feldeffekt verändert den Kampf. Seine Details werden frei, sobald du ihm in einem Kampf begegnest.",
- "Drop chance per win:": "Beutechance pro Sieg:"
+ "Drop chance per win:": "Beutechance pro Sieg:",
+ "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Ein Münzwurf bestimmt jede Aktion. Bei einer Ernte gibt es keinen Schlag und kein Beim Zuschlagen. Holzfäller zählt dazu.",
+ "Pass": "Passen",
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "Beim Auftauchen nimmt es die nächste abgelegte Feindwaffe; seine Treffer stehlen einer Einheit die Waffe. Nicht, wenn es schon eine hat."
 }
