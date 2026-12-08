@@ -47,11 +47,13 @@ const firstSwing = ev=> ev.find(x=> x.type==='hit' || x.type==='hitHQ');
   const ev = []; e.resolveCombat(P, so, {}, ev, 1); const sw = ev.filter(x=> x.type==='hit' || x.type==='hitHQ').map(x=> x.attDefId);
   ok(sw[0] === 'k4-fast' && sw.length === 3, `the fast unit goes before every Speed 0 unit (${sw})`); }
 // ---- Haste: itself +2, its row neighbours +1, while it lives
+// ENGSK1208 (2026-12-08, owner 23:16: "Haste - Becomes Hasten, gives people 'Quick'"): the rule changed: itself and its neighbours are Quick
+// (c._hasteQuick), no Speed bonus; the far one is neither; with the Hasten unit gone nobody is Quick (tests/engsk1208-2026-12-08.js has the rest)
 { const {e, P} = mk(); e.debugSpawnCard(P, so, 1, 'k4-haste', 'left', {}, []); e.debugSpawnCard(P, so, 1, 'k4-wall', 'left', {}, []); e.debugSpawnCard(P, so, 1, 'k4-wall', 'right', {}, []); e.debugSpawnCard(P, so, 1, 'k4-mid', 'left', {}, []);
   const Hs = byDef(P[1], 'k4-haste'), W = all(P[1]).filter(c=> c.defId==='k4-wall'), M = byDef(P[1], 'k4-mid');
-  ok(Hs.speed === 2 && W.every(c=> c.speed === 1) && !(M.speed > 0), `Haste 2, neighbours 1, the far one 0 (${Hs.speed}, ${W.map(c=> c.speed)}, ${M.speed||0})`);
+  ok(Hs._hasteQuick && W.every(c=> c._hasteQuick) && !M._hasteQuick && all(P[1]).every(c=> !(c.speed > 0)), `Hasten: itself and its neighbours Quick, the far one not, no Speed bonus (${[Hs, ...W, M].map(c=> (c._hasteQuick ? 'Q' : '-') + (c.speed||0))})`);
   Hs.hp = 0; e.removeDeadCards(P, so, {}, {}, []); e.resolveCombat(P, so, {}, [], 1);
-  ok(all(P[1]).every(c=> !(c.speed > 0)), `with the Haste unit gone, nobody is fast (${all(P[1]).map(c=> c.speed||0)})`); }
+  ok(all(P[1]).every(c=> !(c.speed > 0) && !c._hasteQuick), `with the Hasten unit gone, nobody is Quick (${all(P[1]).map(c=> c._hasteQuick ? 'Q' : '-')})`); }
 // ---- Rabid: its hits add Poison 2; Swimmers and water hit it for double
 { const {e, P} = mk(); e.debugSpawnCard(P, so, 1, 'k4-rabid', 'left', {}, []); e.debugSpawnCard(P, so, 2, 'k4-wall', 'left', {}, []);
   e.debugAttack(P, so, byDef(P[1], 'k4-rabid').uid, {}, []); ok(byDef(P[2], 'k4-wall').poison === 2, `a Rabid hit adds Poison 2 (${byDef(P[2], 'k4-wall').poison})`); }

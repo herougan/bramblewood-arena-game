@@ -5353,5 +5353,18 @@
  "Drop chance per win:": "勝利ごとのドロップ率：",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "コイン投げで毎回の行動が決まる。収穫のときは攻撃せず、打撃時も起きない。木こりが上乗せされる。",
  "Pass": "パス",
- "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "登場時、最も近くに落ちている敵の武器を拾う。命中するとユニットの武器を盗む。すでに持っていれば拾わない。"
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "登場時、最も近くに落ちている敵の武器を拾う。命中するとユニットの武器を盗む。すでに持っていれば拾わない。",
+ "Desperado": "デスペラード",
+ "At a quarter of its Health or less: strikes twice and takes double damage.": "体力が4分の1以下：2回攻撃し、受けるダメージが2倍になる。",
+ "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).": "激怒の向こう見ずな親戚：体力4分の1以下から2回攻撃し（双撃と同じ）、受ける攻撃はすべて2倍（もろいと同じ、それ以上にはならない）。",
+ "Hasten": "急かし",
+ "It and the allies beside it are Quick (they swing at Speed {n}).": "自身と隣の味方が素早いになる（スピード{n}で攻撃）。",
+ "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.": "急かしは加速のスピードボーナスに代わるもの。すでにスピード{n}より速いユニットは自分のスピードのまま。",
+ "Miasma": "瘴気",
+ "Each round: every enemy with status tokens gets {n} more of each.": "毎ラウンド：状態トークンを持つ敵全員の、各トークンが{n}増える。",
+ "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.": "2ラウンド目から、各ラウンドの開始時、場にいる間（待機中も）。敵がすでに持つ状態だけが増える（毒、出血、炎上、腐敗、腐食、凍結、弱点、脆弱、衰弱）。脆弱と衰弱は上限のまま。",
+ "When any other unit dies: heals {n}.": "他のユニットが倒れるたび：自身を{n}回復。",
+ "When any other unit dies: {action}.": "他のユニットが倒れるたび：{action}。",
+ "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.": "敵味方どちらの死も数える。腐肉食いは凶兆の役目を引き継いだ：アクション付きの腐肉食いは回復の代わりにそれを行う。凶兆は自身強化付きの腐肉食い（1ラウンド最大3回）として読む。",
+ "{att}'s Miasma: {name}'s statuses grow by {n}.": "{att}の瘴気：{name}の状態が{n}増える。"
 }

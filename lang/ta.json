@@ -5355,5 +5355,18 @@
  "Drop chance per win:": "ஒவ்வொரு வெற்றிக்கும் பரிசு வாய்ப்பு:",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "ஒவ்வொரு செயலையும் ஒரு நாணயம் தீர்மானிக்கும். அறுவடை செய்தால்: தாக்குதல் இல்லை, அடிக்கும்போது இல்லை. மரவெட்டி சேரும்.",
  "Pass": "தவிர்",
- "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "தோன்றும்போது, எதிரியின் அருகில் விழுந்த ஆயுதத்தை எடுக்கும்; அதன் தாக்குதல்கள் ஓர் அலகின் ஆயுதத்தைத் திருடும். ஏற்கனவே இருந்தால் இல்லை."
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "தோன்றும்போது, எதிரியின் அருகில் விழுந்த ஆயுதத்தை எடுக்கும்; அதன் தாக்குதல்கள் ஓர் அலகின் ஆயுதத்தைத் திருடும். ஏற்கனவே இருந்தால் இல்லை.",
+ "Desperado": "துணிச்சலன்",
+ "At a quarter of its Health or less: strikes twice and takes double damage.": "கால் பங்கு உயிர் அல்லது குறைவில்: இருமுறை தாக்கும், இருமடங்கு சேதம் பெறும்.",
+ "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).": "ஆவேசத்தின் துணிச்சல் உறவு: கால் பங்கு உயிரிலிருந்து இருமுறை தாக்கும் (இரட்டைத் தாக்குதல் போல), ஒவ்வொரு அடியும் இருமடங்கு (உடையக்கூடியது போல, அதற்கு மேல் இல்லை).",
+ "Hasten": "விரைவூட்டு",
+ "It and the allies beside it are Quick (they swing at Speed {n}).": "இதுவும் அருகிலுள்ள கூட்டாளிகளும் விரைவு (வேகம் {n}இல் தாக்கும்).",
+ "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.": "விரைவூட்டு, அவசரத்தின் வேகப் போனஸை மாற்றியது. ஏற்கனவே வேகம் {n}ஐ விட வேகமான அலகு தன் வேகத்தை வைத்திருக்கும்.",
+ "Miasma": "நச்சுப் புகை",
+ "Each round: every enemy with status tokens gets {n} more of each.": "ஒவ்வொரு சுற்றிலும்: நிலை டோக்கன்கள் உள்ள ஒவ்வொரு எதிரிக்கும் ஒவ்வொன்றிலும் {n} கூடுதல்.",
+ "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.": "இரண்டாம் சுற்றிலிருந்து, ஒவ்வொரு சுற்றின் தொடக்கத்திலும், அது களத்தில் இருக்கும் வரை (காத்திருந்தாலும்). எதிரிக்கு ஏற்கனவே உள்ள நிலைகள் மட்டுமே வளரும் (நஞ்சு, இரத்தப்போக்கு, எரிவு, அழுகல், அரிப்பு, உறைவு, சுரண்டல், பாதிப்பு, பலவீனம்); பாதிப்பும் பலவீனமும் தம் உச்சவரம்பை வைத்திருக்கும்.",
+ "When any other unit dies: heals {n}.": "வேறு எந்த அலகு இறந்தாலும்: {n} குணமாகும்.",
+ "When any other unit dies: {action}.": "வேறு எந்த அலகு இறந்தாலும்: {action}.",
+ "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.": "இரு பக்க மரணங்களும் கணக்கில். பிணந்தின்னி முன்னறிவிப்பானின் பங்கை ஏற்றது: செயல் கொண்ட பிணந்தின்னி குணமாவதற்குப் பதில் அதைச் செய்யும்; முன்னறிவிப்பான் என்பது தன்னை வலுப்படுத்தும் பிணந்தின்னி, சுற்றுக்கு அதிகபட்சம் மூன்று முறை.",
+ "{att}'s Miasma: {name}'s statuses grow by {n}.": "{att} இன் நச்சுப் புகை: {name} இன் நிலைகள் {n} கூடுகின்றன."
 }

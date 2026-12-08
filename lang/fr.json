@@ -5353,5 +5353,18 @@
  "Drop chance per win:": "Chance de butin par victoire :",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Une pièce décide de chaque action. Quand elle récolte : pas de coup, pas d’effet À la frappe. Bûcheronne s’y ajoute.",
  "Pass": "Passer",
- "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "À l’émergence, prend l’arme ennemie lâchée la plus proche ; ses coups volent l’arme d’une unité. Pas si elle en a déjà une."
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "À l’émergence, prend l’arme ennemie lâchée la plus proche ; ses coups volent l’arme d’une unité. Pas si elle en a déjà une.",
+ "Desperado": "Desperado",
+ "At a quarter of its Health or less: strikes twice and takes double damage.": "À un quart de sa Santé ou moins : frappe deux fois et subit le double de dégâts.",
+ "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).": "Le cousin téméraire de Rage : dès un quart de sa Santé, il frappe deux fois (comme Double frappe) et chaque coup reçu compte double (comme Fragile, jamais plus).",
+ "Hasten": "Hâter",
+ "It and the allies beside it are Quick (they swing at Speed {n}).": "Lui et les alliés à côté sont Vifs (ils frappent à Vitesse {n}).",
+ "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.": "Hâter remplace le bonus de Vitesse de Hâte. Une unité déjà plus rapide que Vitesse {n} garde sa Vitesse.",
+ "Miasma": "Miasme",
+ "Each round: every enemy with status tokens gets {n} more of each.": "À chaque manche : chaque ennemi avec des jetons de statut en gagne {n} de plus de chaque.",
+ "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.": "Dès la deuxième manche, au début de chaque manche, tant qu'il est sur le plateau (même en Attente). Seuls les statuts qu'un ennemi a déjà augmentent (Poison, Saignement, Brûlure, Pourriture, Corrosion, Gel, Exploit, Vulnérable, Faible) ; Vulnérable et Faible gardent leur plafond.",
+ "When any other unit dies: heals {n}.": "Quand une autre unité meurt : se soigne de {n}.",
+ "When any other unit dies: {action}.": "Quand une autre unité meurt : {action}.",
+ "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.": "Les morts des deux camps comptent. Charognarde reprend le rôle de Présage : une Charognarde avec une action l'exécute au lieu du soin ; Présage se lit Charognarde avec Renforcer soi-même, trois fois par manche au plus.",
+ "{att}'s Miasma: {name}'s statuses grow by {n}.": "Miasme de {att} : les statuts de {name} augmentent de {n}."
 }

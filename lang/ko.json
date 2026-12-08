@@ -5355,5 +5355,18 @@
  "Drop chance per win:": "승리당 드롭 확률:",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "동전 던지기로 매번 행동이 정해집니다. 수확할 때는 공격도 타격 시도 없습니다. 나무꾼이 더해집니다.",
  "Pass": "넘기기",
- "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "등장 시 가장 가까운 떨어진 적의 무기를 줍습니다. 적중 시 유닛의 무기를 훔칩니다. 이미 있으면 줍지 않습니다."
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "등장 시 가장 가까운 떨어진 적의 무기를 줍습니다. 적중 시 유닛의 무기를 훔칩니다. 이미 있으면 줍지 않습니다.",
+ "Desperado": "무법자",
+ "At a quarter of its Health or less: strikes twice and takes double damage.": "체력이 4분의 1 이하일 때: 두 번 공격하고 피해를 두 배로 받아요.",
+ "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).": "분노의 무모한 사촌: 체력 4분의 1부터 두 번 공격하고(쌍타처럼) 받는 모든 공격이 두 배가 돼요(깨지기 쉬움처럼, 그 이상은 아님).",
+ "Hasten": "재촉",
+ "It and the allies beside it are Quick (they swing at Speed {n}).": "자신과 옆의 아군이 신속해져요(속도 {n}로 공격).",
+ "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.": "재촉은 가속의 속도 보너스를 대신해요. 이미 속도 {n}보다 빠른 유닛은 자신의 속도를 유지해요.",
+ "Miasma": "독기",
+ "Each round: every enemy with status tokens gets {n} more of each.": "매 라운드: 상태 토큰이 있는 모든 적의 각 토큰이 {n}씩 늘어나요.",
+ "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.": "두 번째 라운드부터, 매 라운드 시작 때, 필드에 있는 동안(대기 중에도). 적이 이미 가진 상태만 늘어나요(독, 출혈, 화상, 부패, 부식, 빙결, 약점, 취약, 쇠약). 취약과 쇠약은 상한이 그대로예요.",
+ "When any other unit dies: heals {n}.": "다른 유닛이 죽을 때마다: 자신을 {n} 회복해요.",
+ "When any other unit dies: {action}.": "다른 유닛이 죽을 때마다: {action}.",
+ "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.": "양쪽의 죽음이 모두 계산돼요. 시체 청소부가 흉조의 역할을 이어받았어요: 행동이 있는 시체 청소부는 회복 대신 그 행동을 해요. 흉조는 자신 강화가 있는 시체 청소부로 읽으며, 라운드마다 최대 세 번이에요.",
+ "{att}'s Miasma: {name}'s statuses grow by {n}.": "{att}의 독기: {name}의 상태가 {n} 늘어나요."
 }
