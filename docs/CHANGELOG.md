@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 TX1208 - quality pass on the 30 player texts of 12-07 / 12-08
+- Fixed 51 translation rows and added 12 (the Pass button had no row in any pack): bramble, Health, Trek, Road, Tagalog Darkness / Level, Lumberjack and Thanatosis now follow each pack's own words; Portuguese and Tagalog Unfortify said "ao jogar" / "paglaro" instead of On Emerge; Ready in the Hype text matches the pack in zh / ja / ko.
+- English: `ui.sk2-disarm` and `ui.sk2-harvest-codex` reworded (no "lying weapon", no "seeded roll"), retranslated in all 12. Script: `tools/i18n_2026_12_08_tx1208.py`.
+
 ## 2026-12-08 UXI - one phone breakpoint again
 - The six `@media (max-width:640px)` blocks of UXB / UXC / UXD (40 px touch targets, Settings close button, fight HUD, results panel, forge toolbar) are now `max-width:560px`; 390 px phones are unchanged, 1366 unchanged. On 561-640 px screens the 40 px targets and phone-only tweaks no longer apply (forge filter chips and toolbar are slightly shorter; layout the same). Shots: `docs/screens/uxi/`.
 
