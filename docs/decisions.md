@@ -11,7 +11,7 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
   - c) Day / night keys don't count
 - **Default:** c
 
-**DAUNT2-1. When Daunt first appears** · Decide · Skills · asked 2026-12-08
+**DAUNT3-1. When Daunt first appears** · Decide · Skills · asked 2026-12-08
 - You said 11-25 "daunt can stay, at eyrie heights" (Map 25). BIOME2-C gave Pistol Shrimp and Flashlight Fish Daunt 2 at Level 2 on The Sea Grotto (Map 13). Your design pass sheet has "Daunt, Invisible ride free as kinds" on Map 12.
   - a) Follow the sheet: Daunt as a kind from Map 12
   - b) Keep the 11-25 rule: no Daunt before Map 25
