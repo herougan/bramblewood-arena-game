@@ -108,7 +108,7 @@ ok((body('openEnergyPanel').match(/SoundKit\.energyRefill\(\)/g) || []).length =
   const ra = rd('tests/run-all.sh'), cl = rd('docs/CHANGELOG.md'), cat = rd('docs/effects-catalogue.md'), smp = rd('tools/audio/sfx_sampler.js');
   ok(/run node tests\/sfx3-2026-12-07\.js/.test(ra), '5. run-all.sh runs this test');
   ok(/^## 2026-12-07 Package SFX3 /m.test(cl), '5. a CHANGELOG entry (## 2026-12-07 Package SFX3)');
-  ok(/package SFX3\b/.test(cat.slice(-8000)), '5. a section at the end of the effects catalogue');
+  ok(/^## 2026-12-07 Sound outside the fight \(package SFX3\)/m.test(cat), '5. a section in the effects catalogue'); // 2026-12-08 (coordinator): by heading; later sections append below it
   const seq3 = smp.slice(smp.indexOf('const SEQ3'), smp.indexOf('];', smp.indexOf('const SEQ3')));
   NAMES.concat(['deny']).forEach(k=> ok(seq3.includes('k.' + k + '('), `5. the sampler's SFX3 set plays ${k}`));
   { const p = path.join(ROOT, 'docs/audio/sfx3-sampler.wav'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 200000 && fs.readFileSync(p).slice(0, 4).toString() === 'RIFF', '5. docs/audio/sfx3-sampler.wav is rendered'); }

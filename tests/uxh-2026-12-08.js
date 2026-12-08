@@ -13,5 +13,5 @@ for(const k of ['field-q']) ok(tx.includes('"ui.uxh-' + k + '"'), 'text ui.uxh-'
 ok(tx.includes('"ui.rw-drops": "Drop chance per win:"'), 'drops label says per win');
 const fades = (app.match(/function ux1207TabFades[\s\S]*?UX1207:END/) || [''])[0].replace(/\/\/.*$/gm, '');
 ok(fades && !/setInterval\(/.test(fades), 'ux1207TabFades has no setInterval');
-ok(/UXH/.test(log.slice(0, 4000)), 'CHANGELOG entry');
+ok(/^## 2026-12-08 Package UXH/m.test(log), 'CHANGELOG entry'); // 2026-12-08 (coordinator): by heading; later entries push it past the first 4000 characters
 console.log(fail ? fail + ' failed' : 'uxh: all ok'); process.exit(fail ? 1 : 0);

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 TESTFIX41 - four package tests find their entries by heading
+- vfxe, uxh, uxg and sfx3 (12-07 / 12-08) looked for their CHANGELOG entry in the first 4000 characters or their catalogue section at the very end; later packages push them away. Each now matches its own heading.
+
 ## 2026-12-08 PERF1208 - the idle fight measured; Rain's drops fall by translate
 - Idle fight (390 / 1366 px, 1x / 4x, Map 0-2 and 19-3, base 3d033b9fa vs the 12-07 batch): no long task in any; the 12-07 push added about nothing; VFXF's 6.1 s came from its own busy harness. Numbers and causes: `docs/perf-2026-12-08.md`; probe `tools/perf/perf1208.js`.
 - Rain field drops animated `top` (a layout every frame): now `translate` over `--rh`. Map 0-2 at 390 px: task 1007 -> 531 ms (1x), 2974 -> 2179 (4x) per 6 s; layout 60 -> 0. Look unchanged.

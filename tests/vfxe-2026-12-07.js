@@ -24,7 +24,8 @@ ok(/const api = \{[^}]*\bfoil, foilOff, foilStrength\b/.test(S), 'shader: foil, 
 const css = T.slice(T.indexOf('/* VFXE:BEGIN */'), T.indexOf('/* VFXE:END */'));
 ok(/\/\* VFXD:END \*\/\n\/\* VFXE:BEGIN \*\//.test(T) && (T.match(/VFXE:BEGIN/g) || []).length === 1 && /\.vfxe-foil\{[^}]*image-rendering:pixelated/.test(css) && !/filter\s*:|mix-blend-mode|animation\s*:|:has\(/.test(css), 'CSS: one VFXE block right after VFXD\'s, pixelated, no filter / blend / animation');
 ok((()=>{ try{ new Function(man); return true; }catch(e){ console.log('   ', e.message); return false; } })() && /id:'fun-vfxe-foil'/.test(man) && ['VE', 'VER', 'VES', 'VEC', 'VEL'].every(k=> man.includes(`key:'${k}'`)), 'Lab: fun-vfxe-foil parses, 5 variants');
-ok(cat.lastIndexOf('package VFXE') > cat.lastIndexOf('package VFXD') && /foilStrength/.test(cat.slice(cat.lastIndexOf('## '))), 'catalogue: the VFXE section, at the end');
+// 2026-12-08 (coordinator): later packages append sections below it; check its own section instead of the last one
+const vfxeSec = cat.slice(cat.indexOf('## 2026-12-07 additions (package VFXE)')); ok(cat.includes('## 2026-12-07 additions (package VFXE)') && /foilStrength/.test(vfxeSec.slice(0, vfxeSec.indexOf('\n## ', 4) > 0 ? vfxeSec.indexOf('\n## ', 4) : undefined)), 'catalogue: the VFXE section');
 ok(/Package VFXE/.test(rd('docs/CHANGELOG.md')) && /tests\/vfxe-2026-12-07\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG, run-all.sh');
 
 // ---- 2. the built page

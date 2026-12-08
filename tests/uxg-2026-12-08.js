@@ -11,5 +11,5 @@ ok(/get tip\(\)\{ return TX\('ui\.uxg-road-tip'\)/.test(app) && /get tip\(\)\{ r
 ok(/uxgMapHint\(\)/.test(app) && /uxgSeen\('map'\)/.test(app), 'the map says once what Energy, Road and Trek are');
 for(const k of ['stats-legend', 'road-tip', 'trek-tip', 'map-hint']){ ok(tx.includes('"ui.uxg-' + k + '"'), 'text ui.uxg-' + k); }
 const fr = JSON.parse(R('lang/fr.json')); ok(fr['Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.'], 'fr row for the map hint');
-ok(/UXG/.test(log.slice(0, 4000)), 'CHANGELOG entry');
+ok(/^## 2026-12-08 Package UXG/m.test(log), 'CHANGELOG entry'); // 2026-12-08 (coordinator): by heading; later entries push it past the first 4000 characters
 console.log(fail ? fail + ' failed' : 'uxg: all ok'); process.exit(fail ? 1 : 0);
