@@ -180,6 +180,15 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 23:16 Owner: Desperado, Hasten, Miasma, Carrion, spells, softer music, Codex lag, economy skills
+Verbatim (23:16): "1. Desperado - take twice more damage when active, instead of half. 2. Haste - Becomes Hasten, gives people "Quick" 3. Miasma - Increase the number of affected creatures' status tokens by 1. 4. Carrion - takes over Harbinger's role. Default: Carrion - On any death, {Heal self 1}. Non-default: Carrion - On any death, {action}. 5. I included spells D78/79 downwards. Spells are creature skills that cost mana. It will fizzle otherwise. The difference now is that, spells usually do the same thing all the time, and only scales if e.g. you cast a greater spell. And, unlike skill's N parameter, skills are more unlikely to grow with level. Though, the fact they can, we should internally, note which skills are the 'greater' than which. I suggest something humorous instead of just Fire I, II, III. Not sure how to name at the moment, without it getting too clunky and forced. 6. Music OST: Our Chiptune is too shard to the ear. Can you use a gentler wave? It sounds like sawtooth sawing my ears. 7. Opening the Codex lags. 8. Before you continue with a great leg to 5AM tomorrow, can you give me the list of economy related skills. Im almost done with my tentative skill list (biome)"
+- [x] 8: the economy skills list sent (in-fight resources: make / convert / scale / steal / cards)
+- [x] DESP1-1 decided: Desperado (25% Health or less) = Twin Strike + takes 2x damage
+- [ ] ENGSK1208: build Desperado; Haste becomes Hasten (itself and the allies beside it are Quick); Miasma (+1 to every status token count on affected creatures); Carrion takes over Harbinger (default On any death: heal self 1; other actions as parameters), Harbinger retired
+- [ ] MUSIC3: gentler waves for the music (no sawtooth / hard square; triangle / sine with soft filters and attacks)
+- [ ] PERFCODEX: opening the Codex lags
+- [ ] Spells (5): names for greater spells (proposals sent); an internal "greater than" map; the owner's sheet rows D78+ are not here yet (ask for the sheet)
+
 ## 12-08 19:58 Owner: continue
 Verbatim (19:58): "continuie"
 - [x] UXJ (shipped 411838be1): every card turn hides the side facing away once it passes edge-on (close-up / deck / inspect drag, raid viewer, reward reveal, entrance fan, faction showcase, Forge flip, page leaf)
