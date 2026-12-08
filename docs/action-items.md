@@ -146,6 +146,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 
 ## 🛠️ Tech: performance, tests, builds
 - [ ] TESTFIX33: 5 CI failures new since the batch (bal22, feel1, guild-skills, mobile-nav, nv)
+- [ ] TESTFIX44 (running): the full run after e03fde8e1 gave 499 passed, 50 failed, 18 cached; 44 are the known DATA / OWNER list (TESTFIX39), uxe passed alone (flake), 5 new from tonight: ui34 (desperado / miasma not in skill-counters.json), legendary (Codex star before the Legendary tag), eng33 (Fester's Codex text says Venom), ui18 (mystery cards after PERFCODEX2), vfx2 (Harbinger effect after Carrion {Empower})
 - [ ] AUDIT1: cut load time and size further; a repeatable code audit (unused code, loops, maintainability, readability for people and AI) (owner 21:44 item 10)
 - [ ] ARTCACHE1: game art under art/ loads by plain path with a 7-day cache, so a replaced picture can show stale for a week; give art URLs a content hash in assemble_arena.py (UIFX1 12-01).
 - [ ] XPLAT1: update the cross-platform builds once ready, then release.
