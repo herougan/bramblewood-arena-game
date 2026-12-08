@@ -180,6 +180,11 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 19:58 Owner: continue
+Verbatim (19:58): "continuie"
+- [ ] UXJ: the same flip text fix for the card close-up / inspect turns and the other flips (iOS)
+- [ ] SFX4: own cues for the ~25 most-carried Maps 0-40 skills that share generic sounds today
+
 ## 12-08 08:51-09:35 Owner: the ▶ arrow, the pack card flip, continue
 Verbatim (08:51): "What is the arrow (brown background) above each card. Remove that"
 Verbatim (08:52): "On mobile (not sure about PC) when opening cards, they still show the name and stats flipped when the card is on its back. The text should only appear once the card just begins to face the player"
