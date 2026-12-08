@@ -146,7 +146,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 
 ## 🛠️ Tech: performance, tests, builds
 - [ ] TESTFIX33: 5 CI failures new since the batch (bal22, feel1, guild-skills, mobile-nav, nv)
-- [ ] TESTFIX44 (running): the full run after e03fde8e1 gave 499 passed, 50 failed, 18 cached; 44 are the known DATA / OWNER list (TESTFIX39), uxe passed alone (flake), 5 new from tonight: ui34 (desperado / miasma not in skill-counters.json), legendary (Codex star before the Legendary tag), eng33 (Fester's Codex text says Venom), ui18 (mystery cards after PERFCODEX2), vfx2 (Harbinger effect after Carrion {Empower})
+- [x] TESTFIX44 (shipped 333bd9ed2): the full run after e03fde8e1 gave 499 passed, 50 failed, 18 cached; 44 known (TESTFIX39 list), uxe a flake; 5 new fixed: ui34 (Desperado / Miasma in noCounter), legendary (the Legendary tag back right after the skill name in the Codex), eng33 (Fester's Codex text says Poison, 12 packs), ui18 (stale stub after PERFCODEX; the game was right), vfx2 (Carrion {Empower} plays the Harbinger feathers again, bramblewood-fx-v.js). Left: Lingering's own description (arena_app.js:846) still says Venom (POISON2)
 - [ ] AUDIT1: cut load time and size further; a repeatable code audit (unused code, loops, maintainability, readability for people and AI) (owner 21:44 item 10)
 - [ ] ARTCACHE1: game art under art/ loads by plain path with a 7-day cache, so a replaced picture can show stale for a week; give art URLs a content hash in assemble_arena.py (UIFX1 12-01).
 - [ ] XPLAT1: update the cross-platform builds once ready, then release.
