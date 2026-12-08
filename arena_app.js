@@ -45218,7 +45218,7 @@ function boardCardHTML(c, defs, opts){
     c.petrified ? 'is-petrified' : '', // Petrification (2026-10-14): grey stone for the round
     c.crowned ? 'is-crowned' : '', (c.transformed && trTfName(d)) ? ('tf-on tf-' + trTfName(d)) : '', // Package TR (2026-10-21): the Crown's holder; a named Transform's look
     vis3ShieldAmount(c) > 0 ? 'has-shield' : '', // 2026-11-06 (package UI23 #1/#18): any Shield left (with Shell's / Bolster's temporary Health, as the 💠 pip counts); 2026-10-21 (package UI3, owner: "Shield on the card. The health becomes blue to represent the shield"): its Health number is blue while it holds a Shield
-    (c.wait <= 0 && !(c.frozen > 0) && !c.allyOf && !c.cageOf && matchState && !matchState.over && !matchState.resolving) ? 'acts-now' : '', // 2026-12-07 (package UXC): read-only from state: no Wait or freeze left, so it acts this round
+    // 2026-12-08 (owner 08:51): the acts-now mark (UXC) is removed
     isLowHp(c) ? 'is-low-hp' : '', // Stagger (2026-09-24, task #109) — physical's elemental status, mirrors Shock's tint
     opts.dance ? 'is-dancing' : '', // victory dance (2026-09-16), see rowHTML above
     opts.scatter ? 'is-scattering' : '', // unit scatter on loss/draw (2026-09-17), see rowHTML above

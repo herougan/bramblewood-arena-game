@@ -43,7 +43,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       document.querySelectorAll('.board-card .status-chips > .abadge').forEach(e=>{ if(e.getBoundingClientRect().width > 2) o.chips.push(parseFloat(getComputedStyle(e).fontSize)); });
       document.querySelectorAll('.card-tile.is-castle .stats .hp').forEach(e=>{ if(e.getBoundingClientRect().width > 2) o.hp.push(parseFloat(getComputedStyle(e).fontSize)); });
       const c = document.querySelector('#handStrip .card-tile.playable:not(.armed)'); if(c) c.click(); return o; });
-    ok(r2.acts > 0 && r2.waitActs === 0, 'units with no Wait left carry the acts-now mark, units on a clock do not (' + r2.acts + ' marked, ' + r2.waitActs + ' with a clock)');
+    // 2026-12-08 (owner 08:51 "What is the arrow (brown background) above each card. Remove that"): the acts-now mark is gone and stays gone
+    ok(r2.acts === 0, 'no acts-now ▶ mark on board cards (' + r2.acts + ')');
     ok(r2.badge.length > 0 && r2.badge.every(x=> +x.split('/')[0] >= 11 && +x.split('/')[1] >= 18), 'hand cost / Wait marks are >= 11 px text and >= 18 px tall (' + r2.badge.join(' ') + ')');
     ok(r2.chips.every(f=> f >= 11), 'status chips are >= 11 px (' + r2.chips.join(',') + ')');
     ok(r2.hp.length > 0 && r2.hp.every(f=> f >= 14), 'bramble health numbers are >= 14 px (' + r2.hp.join(',') + ')');

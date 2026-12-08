@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 OWNER1208a - no ▶ mark over board cards
+- Owner 08:51: "What is the arrow (brown background) above each card. Remove that". UXC's "acts this round" ▶ mark (`.board-card.acts-now`) is removed; `tests/uxc-2026-12-07.js` now checks it stays gone.
+
 ## 2026-12-08 TESTFIX40 - the 12-07 sound test finds its catalogue section by heading
 - `tests/sfx2-2026-12-07.js` wanted its section in the last 12000 characters of docs/effects-catalogue.md; later packages append below it. It now matches the section's heading.
 

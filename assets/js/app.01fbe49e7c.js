@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '419ef8a201cf', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = '310e2df78872', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -33298,7 +33298,6 @@ function boardCardHTML(c, defs, opts){
     c.petrified ? 'is-petrified' : '',
     c.crowned ? 'is-crowned' : '', (c.transformed && trTfName(d)) ? ('tf-on tf-' + trTfName(d)) : '',
     vis3ShieldAmount(c) > 0 ? 'has-shield' : '',
-    (c.wait <= 0 && !(c.frozen > 0) && !c.allyOf && !c.cageOf && matchState && !matchState.over && !matchState.resolving) ? 'acts-now' : '',
     isLowHp(c) ? 'is-low-hp' : '',
     opts.dance ? 'is-dancing' : '',
     opts.scatter ? 'is-scattering' : '',
