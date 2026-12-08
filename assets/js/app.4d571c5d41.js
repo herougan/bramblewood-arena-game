@@ -2826,7 +2826,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'fe49bded1c54', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
+const BUILD_ID = 'b914b8aba85f', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7615,6 +7615,16 @@ function skillBookKeys(){
   list.forEach(p=>{ const f = first.get(p.label); if(!f){ const o = {key:p.key}; first.set(p.label, o); kept.push(o); return; } if(/Grant$/.test(f.key) && !/Grant$/.test(p.key)) f.key = p.key; });
   const keys = kept.map(o=> o.key); skillKeysMemo = {sig, keys}; return keys;
 }
+const PLANNED_SKILLS = [
+  {id:'ink', name:'Ink', fav:1}, {id:'echolocation', name:'Echolocation', fav:1}, {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1},
+  {id:'autotomy', name:'Autotomy'}, {id:'brood', name:'Brood Parasite'}, {id:'migration', name:'Migration'}, {id:'mobbing', name:'Mobbing'}, {id:'imprint', name:'Imprint'},
+  {id:'laststing', name:'Last Sting'}, {id:'deathroll', name:'Death Roll'}, {id:'baitball', name:'Bait Ball'},
+  {id:'fester', name:'Fester', tbc:'n-fester'}, {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'}
+];
+function plannedSkillEntries(){
+  return PLANNED_SKILLS.slice().sort((a, b)=> a.name.localeCompare(b.name)).map(p=>{ const txt = p.tbc ? TX('ui.codexsk1-tbc') + ' ' + TX('ui.codexsk1-' + p.tbc) : TX('ui.codexsk1-' + p.id);
+    return {ch:'pl', key:'planned-' + p.id, planned:true, fav:!!p.fav, icon:'🧭', name:p.name, html:escapeHtml(txt), ans:'', find:(p.name + ' ' + TX('ui.codexsk1-tag') + ' ' + txt).toLowerCase()}; });
+}
 function skillBookEntries(){
   const sig = skillBookSig();
   if(skillBookMemo && skillBookMemo.sig === sig) return skillBookMemo.list;
@@ -7656,6 +7666,7 @@ function skillBookEntriesNow(){
   CONQUEST_MAPS.filter(m=> !m.reserved && !m.endless && (adminModeEnabled || isMapUnlocked(m, pr))).forEach(m=> m.nodes.forEach(n=>{ if(n.kind === 'tutorial') return;
     let r = null; try{ r = fightRules(m.id, n); }catch(e){} fieldConditionRows(r).forEach(row=>{ if(!rows.has(row.key) && (adminModeEnabled || fieldRowState(row.key) !== 'unknown')) rows.set(row.key, row); }); }));
   [...rows.values()].sort((a, b)=> a.name.localeCompare(b.name)).forEach(row=> out.push({ch:'fx', key:row.key, icon:row.icon, name:row.name, html:keywordizeHTML(escapeHtml(row.text + (row.codex ? ' ' + row.codex : '')))  , ans:'', find:(row.name + ' ' + row.text).toLowerCase()}));
+  plannedSkillEntries().forEach(e=> out.push(e));
   return out;
 }
 function bookPaginate(heights, cap, gap, brk){
@@ -7739,9 +7750,9 @@ function bookFirstMapHTML(e){
 }
 function bookEntryHTML(e){
   const show = e.ch === 'sk' && !e.hint ? `<button type="button" class="bk-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : '';
-  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}"><div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${bookFirstMapHTML(e)}</h4><p>${e.html}</p>${e.ans ? `<p class="bk-ans">${_t('Answered by')}: ${e.ans}</p>` : ''}${show}</div></article>`;
+  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}"><div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${e.fav ? ` <span class="bk-fav" role="img" title="${escapeAttr(TX('ui.codexsk1-fav'))}" aria-label="${escapeAttr(TX('ui.codexsk1-fav'))}">★</span>` : ''}${e.planned ? ` <b class="kw bk-planned">${escapeHtml(TX('ui.codexsk1-tag'))}</b>` : ''}${legendaryTagHTML(e)  }${bookFirstMapHTML(e)}</h4><p>${e.html}</p>${e.ans ? `<p class="bk-ans">${_t('Answered by')}: ${e.ans}</p>` : ''}${show}</div></article>`;
 }
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses'), sub:()=> TX('ui.codex-statuses-sub')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}];
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses'), sub:()=> TX('ui.codex-statuses-sub')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
@@ -7761,12 +7772,12 @@ function bookBuild(keepPage){
   const S = codexBookState, book = document.getElementById('bkBook'); if(!S || !book) return;
   const words = skillCodexQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
   S.entries = words.length ? S.all.filter(e=> e.find && words.every(w=> e.find.includes(w))) : S.all;
-  const cnt = document.getElementById('skFilterCount'); if(cnt) cnt.textContent = words.length ? TX('ui.book-matches', {n: S.entries.filter(e=> !e.hint).length, total: S.all.filter(e=> !e.hint).length}) : '';
+  const cnt = document.getElementById('skFilterCount'); if(cnt) cnt.textContent = words.length ? TX('ui.book-matches', {n: S.entries.filter(e=> !e.hint && !e.planned).length, total: S.all.filter(e=> !e.hint && !e.planned).length}) : '';
   S.L = bookLayout(); S.vw = window.innerWidth || 0; S.vh = window.innerHeight || 0;
   const items = [], brk = [];
   BOOK_CHAPTERS.forEach(c=>{ const list = S.entries.filter(e=> e.ch === c.ch); if(!list.length) return;
     const seen = list.filter(e=> !e.hint).length;
-    items.push({ch:c.ch, head:true, html:`<div class="bk-chw"><h3 class="bk-ch"><span>${c.icon} ${escapeHtml(c.title())}</span><small>${escapeHtml(TX('ui.book-chapter-seen', {n: seen}))}</small></h3>${c.sub ? `<p class="bk-ch-sub">${escapeHtml(c.sub())}</p>` : ''}</div>`}); brk.push(true);
+    items.push({ch:c.ch, head:true, html:`<div class="bk-chw"><h3 class="bk-ch"><span>${c.icon} ${escapeHtml(c.title())}</span><small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n: list.length}) : TX('ui.book-chapter-seen', {n: seen}))}</small></h3>${c.sub ? `<p class="bk-ch-sub">${escapeHtml(c.sub())}</p>` : ''}</div>`}); brk.push(true);
     list.forEach(e=>{ items.push({ch:c.ch, e, html:bookEntryHTML(e)}); brk.push(false); }); });
   S.items = items;
   book.innerHTML = bookSpreadHTML(S.L.pages === 2 ? [{blank:true}, {blank:true}] : [{blank:true}], 0, S.L.pages);
@@ -7791,7 +7802,7 @@ function bookBuild(keepPage){
 }
 function bookTocHTML(S){
   const chapters = BOOK_CHAPTERS.filter(c=> S.chStart[c.ch] != null).map(c=>{ const n = S.entries.filter(e=> e.ch === c.ch && !e.hint).length;
-    return `<li><button type="button" class="bk-toc-row" data-bkgo="${S.chStart[c.ch]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.chStart[c.ch] + 1}))}"><span>${c.icon} ${escapeHtml(c.title())} <small>${escapeHtml(TX('ui.book-chapter-seen', {n}))}</small></span><i aria-hidden="true"></i><b>${S.chStart[c.ch] + 1}</b></button></li>`; }).join('');
+    return `<li><button type="button" class="bk-toc-row" data-bkgo="${S.chStart[c.ch]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.chStart[c.ch] + 1}))}"><span>${c.icon} ${escapeHtml(c.title())} <small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n}) : TX('ui.book-chapter-seen', {n}))}</small></span><i aria-hidden="true"></i><b>${S.chStart[c.ch] + 1}</b></button></li>`; }).join('');
   const letters = Object.keys(S.az).sort();
   const words = skillCodexQuery.trim();
   return `<h3 class="bk-title">${escapeHtml(TX('ui.book-contents'))}</h3>

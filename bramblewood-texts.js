@@ -4218,7 +4218,28 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-carrion": "When any other unit dies: heals {n}.",
   "ui.sk-carrion-do": "When any other unit dies: {action}.",
   "ui.sk-carrion-codex": "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.",
-  "ui.engsk1208-log-miasma": "{att}'s Miasma: {name}'s statuses grow by {n}."
+  "ui.engsk1208-log-miasma": "{att}'s Miasma: {name}'s statuses grow by {n}.",
+  "ui.codexsk1-title": "Planned",
+  "ui.codexsk1-sub": "On no card yet. Details may change.",
+  "ui.codexsk1-count": "{n} planned",
+  "ui.codexsk1-tag": "Planned",
+  "ui.codexsk1-fav": "Owner favourite",
+  "ui.codexsk1-tbc": "Effect: to be confirmed.",
+  "ui.codexsk1-n-fester": "Today Lingering (Bleed and Venom stacks don't wear down) holds this meaning.",
+  "ui.codexsk1-n-overwhelm": "Today a kill rider: its extra damage spills on.",
+  "ui.codexsk1-n-infest": "New skill: nothing like it exists yet.",
+  "ui.codexsk1-ink": "When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.",
+  "ui.codexsk1-echolocation": "Hits hidden units and ignores Evasive and darkness misses. Bats, dolphins, shrews, oilbirds. Map 11 (or 32).",
+  "ui.codexsk1-symbiosis": "Beside an ally of that Type, both gain: the big one shields the small one; the small one cleans the big one with Cure. Clownfish and anemone, oxpecker and rhino, cleaner shrimp. Maps 14, 17.",
+  "ui.codexsk1-sentinel": "Allies in its row can't be ambushed, backstabbed or skipped by Stealth; reveals Stealth units across. Meerkats, prairie dogs, geese. Maps 17-20.",
+  "ui.codexsk1-autotomy": "The first lethal hit takes its tail instead: it lives at 1 Health; the tail stays a round as a decoy that draws hits. Lizards, geckos, skinks. Maps 19-20.",
+  "ui.codexsk1-brood": "On Emerge, hides an Egg in the opponent's deck; when drawn, it hatches on your side. Cuckoo, cowbird. Maps 16-18.",
+  "ui.codexsk1-migration": "Every few rounds it moves to the next empty lane; at the end it returns to your hand +1/+1. Geese, wildebeest, salmon, monarchs. Maps 21-23.",
+  "ui.codexsk1-mobbing": "+1 damage for each ally that already hit the same target this round. Crows, jackdaws, songbirds. Maps 5-10.",
+  "ui.codexsk1-imprint": "On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.",
+  "ui.codexsk1-laststing": "Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.",
+  "ui.codexsk1-deathroll": "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.",
+  "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
