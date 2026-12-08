@@ -2466,3 +2466,26 @@ Owner 14:13 ("one additional vfx/card vfx/shader"). A real WebGL layer, the thir
 
 ## 2026-12-08 additions (package VFXF): Swarm's tribe flourishes
 Owner 11-28. A Swarm hit with its bonus up (`labSkillFx`, once a round a unit) plays its family's look, attacker to target (`vfxfSwarm` -> `vfxfLook`); no family: FX6's `bugCrawlVfx`. Family: the picked Swarm Types, else every Type the card is (`BramblewoodTaxonomy`), first match in `VFXF_FAMILIES`. **bees** (bee, wasp, hornet, fly, gnat): a cloud, gold stinger streaks. **ants** (ant, insect, arachnid, myriapod): a marching line that piles on. **birds**: a V swoops, pecks twice. **reptiles** (reptile, amphibian): three hops, a splash ring. **canines** (canid, hyaenid): a howl ripple, a ring of slashes. **rodents** (rodent, lagomorph): a low zigzag scurry. **fish** (fish, ocean, crustacean, cephalopod, cnidaria): a school wheels round the target, a bubble. `swarmBuzz(fam)`: brighter, chirps, bubbles, patter, howl, hop and splash; ants keep the flutter (one in 260 ms). 4 + 2 a Swarm point pieces (16 at most, about 60% at Medium) land with the blow, gone by 900 ms; transform / opacity, VFXC's 28-live cap; none at Low / None, reduced motion or hidden. Lab `fun-vfxf-<family>`.
+
+## 2026-12-08 (package SFX4): the skills' own cues
+Owner 12-07 08:26 ("beefup the sfx"). Audit: `docs/design/sfx4-2026-12-08.md` (17 Maps 0-40 skills whose moment played only a shared cue). Cues are synthesized from SoundKit's primitives in the SoundKit block (`arena_app.js`), wired in `bramblewood-fx-v.js` section 15 (sound only; Effects Low and up, and under reduced motion), each under 400 ms and no louder than a heavy hit, through the cue gate (cap 14 / 7, 45 ms repeat, Reduced sound, Master 0, the sliders). `SoundKit.skillCue(name)` plays one and the shared cue the game plays for the same moment stands aside once (`SFX4_ASIDE`). Effects None keeps the game's own calls (On Kill's snap plays at every level). Sampler `docs/audio/sfx4-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx4`).
+
+| Skill (event) | Cue | Sound | Stands in for |
+|---|---|---|---|
+| Snipe (`arrow` with `snipe`) | `snipeShot` | two lock-on ticks, a sharp crack, a whistle down | Arrow's bow draw and loose (the impact stays) |
+| Electricity (`electricity`) | `arcZap` | a crackle and a buzzing arc down | `shockTone` (only when no arc follows) |
+| Wave (`wave`, a unit's push) | `waveSurge` | a swell and a spray | `splash` |
+| Delivery (its On Ready resource) | `deliveryDrop` | a parcel bump, a plip, a ping | the resource coin (`gold`); the On Ready check stays |
+| Nursing (`heal` cause nursing) | `nurseMend` | two warm notes and a bubble | the heal chord |
+| Frostbite (`statusFx frostbite`) | `frostNip` | an icy tick and a small chime | `freezeChime` |
+| Landslide (`earthquake` with landslide) | `landslideRumble` | rolling gravel over a low slide | `earthquakeTone` |
+| Excavate (`spawn` revive, fossil) | `excavateDig` | two scrapes, a low knock, a clink | the spawn `buzz` |
+| Pounce (`pounce`) | `pounceLeap` | a crouch rustle and an upward whoosh | (layered; the hit's impact stays) |
+| On Kill (`triggerFired` onKill) | `killSnap` | a jaw snap and a low thud | the generic trigger chime (SoundKit `HOOK_CUE`) |
+| Pack (`statusFx pack`, 420 ms in) | `packYip` | two quick yips | `momentumTone` |
+| Intimidate (a swing into it) | `intimidateGlare` | a low glare with a trembling note | (layered on that hit, once a round) |
+| Daunt (`statusFx daunt`) | `dauntShiver` | a falling shiver | `curse` |
+| Regenerate (its own `heal`) | `regenPulse` | a soft heartbeat and a rising swell | the heal chord |
+| Cure (`statusFx cure`) | `cureRinse` | a rinse and a clean ping | `cleanseTone` |
+| Guardian (`hit` with `guardianRedirect`) | `guardianBlock` | a wooden thunk and a steady note | (layered on the hit, once a round) |
+| Poison Barbs (`thorns` from a barbs unit) | `barbsSting` | a prick and a venom drip | `thornsTone` |

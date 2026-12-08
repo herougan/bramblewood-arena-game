@@ -26283,11 +26283,36 @@ function swarmSync(root, env){ const m = env.match; if(!m || !root || !root.quer
   (root.matches && root.matches('.board-card[data-uid]') ? [root] : [...root.querySelectorAll('.board-card[data-uid]')]).forEach(card=>{ const id = card.getAttribute('data-defid'); if(!env.fxOf(id).swarm) return;
     const uid = card.getAttribute('data-uid'), v = swarmOf(Number(uid), id), was = seen.get(uid); seen.set(uid, v); if(was != null && v > was && !up) up = card; });
   if(up) sndAt(up, 'swarmBuzz', swarmFam(up.getAttribute('data-defid'))); }
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]);   try{ sfx2Event(ev, env, true); }catch(e){} fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+const SFX4_STATUS = {daunt:'dauntShiver', cure:'cureRinse', frostbite:'frostNip'};
+const SFX4_RES = new Set(['lumber', 'stone', 'metal', 'pearl', 'uranium', 'gold']);
+function sfx4Event(ev, env){
+  const S = soundKit(); if(!S || !S.skillCue) return;
+  const T = ev.type, el = env.el, fx = env.fxOf, play = (where, name)=>{ if(where && where.isConnected && S.at) S.at(where, ()=> S.skillCue(name)); else S.skillCue(name); };
+  if(T === 'statusFx'){ const c = SFX4_STATUS[ev.kind]; if(c && env.once('sfx4-' + ev.kind + ':' + ev.targetUid)) play(el(ev.targetUid), c);
+    else if(ev.kind === 'pack' && env.once('sfx4-pack' + ev.attUid)) env.at(420, ()=> play(el(ev.attUid), 'packYip'));
+    return; }
+  if(T === 'pounce'){ if(env.once('sfx4-pounce' + ev.uid)) play(el(ev.uid), 'pounceLeap'); return; }
+  if(T === 'arrow' && ev.snipe){ play(el(ev.uid), 'snipeShot'); return; }
+  if(T === 'electricity'){ if(env.once('sfx4-arc' + ev.attUid)){ if(ev.arcUid == null) play(el(ev.targetUid), 'arcZap'); else sndAt(el(ev.targetUid), 'arcZap'); } return; }
+  if(T === 'wave' && !ev.awash && ev.attUid != null){ if(env.once('sfx4-wave' + ev.attUid)) play(el(ev.targetUid), 'waveSurge'); return; }
+  if(T === 'heal' && (ev.amount || 0) > 0 && ev.targetUid != null){
+    if(ev.cause === 'nursing' || ev.cause === 'nurse'){ if(env.once('sfx4-nurse' + ev.attUid)) play(el(ev.targetUid), 'nurseMend'); }
+    else if(!ev.cause && ev.attUid != null && String(ev.attUid) === String(ev.targetUid) && fx(ev.attDefId).regen && env.once('sfx4-regen' + ev.targetUid)) play(el(ev.targetUid), 'regenPulse');
+    return; }
+  if(T === 'earthquake' && ev.landslide){ play(el(ev.uid), 'landslideRumble'); return; }
+  if(T === 'spawn' && ev.kind === 'revive' && ev.fossil){ play(el((ev.uids || [])[0]), 'excavateDig'); return; }
+  if(T === 'thorns' && fx(ev.fromDefId).poisonBarbs && !fx(ev.fromDefId).thorns){ play(el(ev.fromUid), 'barbsSting'); return; }
+  if(SFX4_RES.has(T) && ev.defId && fx(ev.defId).delivery && !ev.cause && (!ev.why || ev.why === 'delivery')){ play(el(ev.uid), 'deliveryDrop'); return; }
+  if(T !== 'hit' || ev.targetUid == null) return;
+  if(ev.guardianRedirect && env.once('sfx4-guard' + ev.targetUid)){ const t = el(ev.targetUid); env.at(Math.max(0, env.hitAtMs(ev) - 40), ()=> sndAt(t, 'guardianBlock')); return; }
+  if(!ev.ranged && !ev.source && fx(ev.targetDefId).intimidate && env.once('sfx4-intim' + ev.targetUid)){ const t = el(ev.targetUid); env.at(Math.max(0, env.hitAtMs(ev) - 160), ()=> sndAt(t, 'intimidateGlare')); }
+}
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]);   try{ sfx2Event(ev, env, true); }catch(e){} try{ sfx4Event(ev, env); }catch(e){}   fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
   try{ sfx2Event(ev, env, false); }catch(e){}
+  try{ sfx4Event(ev, env); }catch(e){}
   vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);

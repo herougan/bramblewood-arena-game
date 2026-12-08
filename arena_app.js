@@ -6012,7 +6012,7 @@ const SoundKit = (()=>{
   }
   // 2026-10-23 (package SX): how long a damage-mark cue (markArmor ... markImmune) waits after the hit, so the source's cue reads first.
   const SX_MARK_DELAY = 0.075;
-  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck'}; // 2026-12-07 (package UXE): the same table as FX.V's TRIG_SND, for Effects None (On Ready has no cue of its own)
+  const HOOK_CUE = {onSpawn:'trigRise', onDeath:'trigWisp', onAttack:'trigClash', onAttacked:'trigStruck', onKill:'killSnap', onKillCreature:'killSnap'}; // 2026-12-07 (package UXE): the same table as FX.V's TRIG_SND, for Effects None (On Ready has no cue of its own); 2026-12-08 (package SFX4): On Kill's snap at every level (it had the generic chime)
   let hookAt = -1e9; // 2026-12-07 (package SFX2): when a trigger last played its own cue (hookCue)
   const K = {
     // Back-compat shims — nothing in this codebase calls these anymore (the settings panel
@@ -6759,6 +6759,34 @@ const SoundKit = (()=>{
       tone(180, 0.08, 'sine', 0.06, 0.22); fnoise(0.04, 0.04, {type:'lowpass', freq:700, attack:0.003, delay:0.22}); [784, 1175].forEach((f, i)=> tone(f, 0.2, 'sine', 0.035, 0.26 + i*0.06)); },
     energyRefill(){ sweep(300, 900, 0.3, 'triangle', 0.035); fnoise(0.3, 0.02, {type:'bandpass', freq:800, freqEnd:3000, q:1, attack:0.2}); tone(1568, 0.25, 'sine', 0.04, 0.28); tone(2349, 0.2, 'sine', 0.015, 0.3); },
     deckSave(){ fnoise(0.06, 0.04, {type:'bandpass', freq:2800, freqEnd:1400, q:1, attack:0.003}); tone(300, 0.06, 'sine', 0.06, 0.05); tone(200, 0.08, 'sine', 0.04, 0.08); tone(1319, 0.18, 'triangle', 0.025, 0.12); },
+    // 2026-12-08 (package SFX4, owner 12-07 08:26 "beefup the sfx"): the Maps 0-40 skills whose moment had only a shared cue (docs/design/sfx4-2026-12-08.md), by family, each under 400 ms.
+    // Projectiles: bright, quick, airy. Snipe: two lock-on ticks, a sharp crack, a whistle down; Electricity: a crackle and a buzzing arc down
+    snipeShot(){ tone(2200, 0.025, 'square', 0.018); tone(2200, 0.025, 'square', 0.018, 0.06); fnoise(0.05, 0.08, {type:'highpass', freq:3500, attack:0.001, delay:0.12}); sweep(3200, 1400, 0.09, 'sine', 0.03, 0.12); },
+    arcZap(){ fnoise(0.12, 0.06, {type:'highpass', freq:3000, attack:0.001, crackle:0.15}); sweep(1800, 600, 0.12, 'sawtooth', 0.022); tone(2400, 0.03, 'square', 0.014, 0.08); },
+    // Water: rounded, sine bubbles and low swishes. Wave a swell and spray; Delivery a parcel bump, a plip, a ping; Nursing two warm notes and a bubble; Frostbite an icy tick and chime
+    waveSurge(){ fnoise(0.32, 0.07, {type:'lowpass', freq:500, freqEnd:1800, attack:0.12}); sweep(180, 320, 0.28, 'sine', 0.05); fnoise(0.12, 0.04, {type:'highpass', freq:2500, freqEnd:1500, attack:0.02, delay:0.2}); },
+    deliveryDrop(){ fnoise(0.05, 0.06, {type:'lowpass', freq:700, attack:0.003}); sweep(420, 900, 0.06, 'sine', 0.04, 0.06); tone(1319, 0.14, 'triangle', 0.035, 0.12); },
+    nurseMend(){ tone(523, 0.22, 'sine', 0.04); tone(784, 0.22, 'sine', 0.035, 0.08); sweep(600, 1100, 0.06, 'sine', 0.025, 0.16); },
+    frostNip(){ fnoise(0.05, 0.06, {type:'highpass', freq:4000, attack:0.001}); tone(2637, 0.12, 'sine', 0.025, 0.03); sweep(1500, 900, 0.1, 'triangle', 0.02, 0.05); },
+    // Earth: low, gritty, thudding. Landslide a rolling gravel slide; Excavate two scrapes, a low knock and a clink of something found
+    landslideRumble(){ fnoise(0.34, 0.09, {type:'lowpass', freq:420, freqEnd:160, attack:0.05, crackle:0.06}); sweep(90, 50, 0.32, 'sine', 0.08);
+      [0.08, 0.17, 0.25].forEach(d=> fnoise(0.04, 0.05, {type:'bandpass', freq:1200, q:1.5, crackle:0.1, attack:0.002, delay:d})); },
+    excavateDig(){ [0, 0.11].forEach(d=> fnoise(0.07, 0.07, {type:'bandpass', freq:900, freqEnd:500, q:1.4, crackle:0.08, attack:0.004, delay:d})); tone(98, 0.1, 'sine', 0.05, 0.2); tone(1568, 0.1, 'triangle', 0.03, 0.22); },
+    // Predators: snappy, mid noise and quick pitch moves. Pounce a crouch and an upward whoosh; On Kill a jaw snap and a low thud; Pack two quick yips
+    pounceLeap(){ fnoise(0.05, 0.05, {type:'lowpass', freq:800, attack:0.003}); fnoise(0.16, 0.06, {type:'bandpass', freq:900, freqEnd:2600, q:1.1, attack:0.04, delay:0.05}); sweep(300, 520, 0.12, 'triangle', 0.03, 0.06); },
+    killSnap(){ fnoise(0.03, 0.09, {type:'highpass', freq:3000, attack:0.001}); tone(1200, 0.03, 'square', 0.02); sweep(200, 90, 0.1, 'triangle', 0.05, 0.04); tone(660, 0.08, 'sine', 0.025, 0.12); },
+    packYip(){ sweep(700, 1050, 0.06, 'triangle', 0.035); sweep(780, 1170, 0.06, 'triangle', 0.03, 0.09); fnoise(0.04, 0.03, {type:'highpass', freq:2500, attack:0.002, delay:0.02}); },
+    // Light / mind: glassy sines and wobbles. Intimidate a low glare with a trembling note; Daunt a falling shiver
+    intimidateGlare(){ sweep(180, 140, 0.26, 'sawtooth', 0.022); [0, 0.06, 0.12, 0.18].forEach((d, i)=> tone(330 - i*8, 0.05, 'sine', 0.025, d)); },
+    dauntShiver(){ [0, 0.04, 0.08, 0.12, 0.16].forEach((d, i)=> tone(880 - i*60, 0.04, 'sine', 0.03, d)); fnoise(0.18, 0.025, {type:'bandpass', freq:1800, freqEnd:900, q:2, attack:0.03}); },
+    // Body: warm and organic. Regenerate a soft heartbeat and a rising swell; Cure a rinse and a clean ping; Guardian a wooden thunk and a steady note; Poison Barbs a prick and a drip
+    regenPulse(){ tone(110, 0.08, 'sine', 0.06); tone(110, 0.08, 'sine', 0.045, 0.14); sweep(440, 660, 0.2, 'sine', 0.03, 0.06); tone(880, 0.14, 'sine', 0.02, 0.2); },
+    cureRinse(){ fnoise(0.16, 0.04, {type:'bandpass', freq:1200, freqEnd:3000, q:1, attack:0.03}); tone(1175, 0.14, 'sine', 0.035, 0.1); tone(1760, 0.12, 'sine', 0.02, 0.16); },
+    guardianBlock(){ fnoise(0.05, 0.08, {type:'lowpass', freq:900, attack:0.002}); tone(196, 0.12, 'triangle', 0.05); tone(392, 0.16, 'sine', 0.03, 0.03); },
+    barbsSting(){ tone(2400, 0.025, 'square', 0.018); fnoise(0.04, 0.05, {type:'highpass', freq:3500, attack:0.001}); sweep(400, 200, 0.12, 'sine', 0.04, 0.05); sweep(600, 300, 0.05, 'sine', 0.02, 0.18); },
+    // 2026-12-08 (package SFX4): a skill's own cue (FX.V); when it starts sound, the shared cue the game plays for the same moment stands aside once (SFX4_ASIDE), as hookCue does for triggers
+    skillCue(name, ...a){ const f = K[name]; if(typeof f !== 'function') return false; const c0 = stats.cues; f(...a); if(stats.cues === c0) return false;
+      const now = perfNow(); (SFX4_ASIDE[name] || []).forEach(([g, ms])=> asideUntil[g] = now + ms); return true; },
   };
   // 2026-12-07 (package SFX1207): every cue goes through cueGate. A repeat of the same cue inside REPEAT_MS is dropped (at most REPEAT_MAX in
   // REPEAT_WIN); at most CUE_CAP cues ring at once (the oldest is cut for the newest); each cue gets one small pitch and timing offset (the
@@ -6766,7 +6794,7 @@ const SoundKit = (()=>{
   const CUE_CAP = 14, CUE_CAP_REDUCED = 7, REPEAT_MS = 45, REPEAT_WIN = 300, REPEAT_MAX = 4;
   const NOT_CUES = new Set(['isMuted', 'setMuted', 'getSfxVolume', 'setSfxVolume', 'getVoiceVolume', 'setVoiceVolume', 'getMusicVolume', 'setMusicVolume',
     'getMasterVolume', 'setMasterVolume', 'getReducedSound', 'setReducedSound', 'audioContext', 'dest', 'duck', 'stats', 'stopAll', 'at', 'prim',
-    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback']);
+    'voiceTone', 'barkBabble', 'babble', 'hookCue', 'hookFallback', 'skillCue']);
   const VERB = {healTone:0.35, heroLevel:0.3, materiaForm:0.3, unlockChime:0.25, prestigeTone:0.25, rareRise:0.3, trigger:0.2, readyChime:0.15, growthSwell:0.25,
     leaderFanfare:0.2, storyLetterbox:0.3, bossSting:0.3, castleCollapse:0.3, earthquakeTone:0.2, bossRumble:0.2, crystalTing:0.3, freezeChime:0.25, death:0.15,
     gold:0.15, coinRegister:0.15, pitchChime:0.12, victory:0.35, defeat:0.4, mendChime:0.3, hymnBell:0.35, pearlChime:0.25,
@@ -6775,13 +6803,20 @@ const SoundKit = (()=>{
     defeat:[0.35, 2400], suddenDeathSting:[0.4, 1200], leaderSlam:[0.5, 600]};
   // 2026-12-07 (package SFX2): the field one-shots ride the ambience group, so Reduced sound (no ambience) drops them; Swarm's buzz plays at most once in GAP ms
   const AMB = new Set(['fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone']), GAP = {swarmBuzz: 260};
-  const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0};
+  const live = [], lastAt = {}, stats = {cues: 0, dropped: 0, stolen: 0, peakLive: 0, aside: 0};
   const perfNow = ()=> typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+  // 2026-12-08 (package SFX4): skill cue -> the shared cues the game plays for that moment, and how long after it each stands aside (once): the
+  // game's call comes in the same event (about 0 ms), a Snipe's bow draw / loose with the shot's hit (up to about 1 s at 1x)
+  const SFX4_ASIDE = {snipeShot:[['bowDraw', 1200], ['arrowLoose', 1400]], arcZap:[['shockTone', 400]], waveSurge:[['splash', 300]], deliveryDrop:[['gold', 300]],
+    nurseMend:[['healTone', 300]], frostNip:[['freezeChime', 300]], landslideRumble:[['earthquakeTone', 300]], excavateDig:[['buzz', 300]], packYip:[['momentumTone', 300]],
+    dauntShiver:[['curse', 300]], regenPulse:[['healTone', 300]], cureRinse:[['cleanseTone', 400]], barbsSting:[['thornsTone', 300]]};
+  const asideUntil = {};
   function cueGate(name, fn){
     return function(...a){
       if(cue) return fn.apply(this, a); // a cue inside a cue is part of it
       if(reducedSound && AMB.has(name)) return;
       const now = perfNow(), h = lastAt[name] || (lastAt[name] = []);
+      if(asideUntil[name] > now){ delete asideUntil[name]; stats.aside++; return; } // 2026-12-08 (package SFX4): a skill cue just played for this moment
       while(h.length && now - h[0] > REPEAT_WIN) h.shift();
       if(h.length && (now - h[h.length - 1] < (GAP[name] || REPEAT_MS) || h.length >= REPEAT_MAX)){ stats.dropped++; return; }
       h.push(now);

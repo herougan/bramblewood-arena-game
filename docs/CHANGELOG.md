@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 Package SFX4 - the skills' own sounds: Pounce, Guardian, Regenerate, Delivery and 13 more
+- Owner 12-07 08:26 ("beefup the sfx"), after SFX2 / SFX3. Audit of every skill on a Maps 0-40 card (461 cards, 122 keys and the trigger forms; `docs/design/sfx4-2026-12-08.md`): 17 played only a shared cue. Each now has its own short cue, by family: **projectiles** Snipe, Electricity; **water** Wave, Delivery, Nursing, Frostbite; **earth** Landslide, Excavate; **predators** Pounce, On Kill, Pack; **light / mind** Intimidate, Daunt; **body** Regenerate, Cure, Guardian, Poison Barbs.
+- The shared cue the game played for that moment (the heal chord, `curse`, the spawn buzz, the coin, the generic trigger chime ...) stands aside once (`SoundKit.skillCue`, `SFX4_ASIDE`); Pounce, Guardian and Intimidate layer over the hit. Most of the brief's other names already had a cue (Arrow, Barrage, the powders, Siege, Ambush, Strangle, Thorns ...: listed in the audit). Left: Illuminate (no moment of its own).
+- 17 SoundKit cues, each under 400 ms, no louder than a heavy hit; cap, repeats, Reduced sound, Master 0 and the sliders as every cue. FX.V section 15 (sound only; Effects Low+ and reduced motion; None keeps the game's own calls, On Kill's snap plays at every level). Sampler `docs/audio/sfx4-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx4`). Test `tests/sfx4-2026-12-08.js`. No player text.
+
 ## 2026-12-08 PERF1208b - one rain at Medium
 - PERF1208 found rain maps run two rain looks at once (the field's 36 drops and FX.V's 32), about 68 style recalcs a second. At Effects Medium (the default on low-power devices) only the field's own rain falls now; High keeps both.
 
