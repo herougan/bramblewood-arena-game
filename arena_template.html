@@ -16446,6 +16446,16 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (max-width:899px){ body.conquest-full.cq-node-focus:not(.pg-in-match) .dialogue-dock{top:124px;} }
 @media (max-width:560px){ .conquest-node-panel .cnp-rw{padding:4px 8px; gap:6px; flex-wrap:nowrap;} .conquest-node-panel .cnp-rw-curs{flex-direction:row;} .conquest-node-panel .cnp-rw-card{width:52px;} .conquest-node-panel .cnp-drops{margin-top:2px;} }
 /* UXH:END */
+/* UXJ:BEGIN 2026-12-08 (package UXJ, owner 08:52): a turning card shows no text on the side facing away (iOS draws text through backface-visibility): that side is hidden the moment the turn passes edge-on */
+.dc-spin{--uxj-d:.07s;} .dc-spin.is-live{--uxj-d:.04s;} .dc-spin.is-long{--uxj-d:.21s;} .dc-spin.ef-flip, .faction-showcase .pl1-fsf .dc-spin{--uxj-d:.22s;} .flip3d-inner{--uxj-d:.2s;}
+.dc:not(.is-still) .dc-face:not(.po2-front):not(.po2-back){transition:visibility 0s linear var(--uxj-d,.07s);}
+.dc:not(.is-still)[data-facing="back"] .dc-front:not(.po2-front), .dc:not(.is-still):not([data-facing])[data-face="back"] .dc-front:not(.po2-front),
+.dc:not(.is-still)[data-facing="front"] .dc-back:not(.po2-back), .dc:not(.is-still):not([data-facing])[data-face="front"] .dc-back:not(.po2-back){visibility:hidden;}
+.fg-rv-face{transition:visibility 0s linear .07s;} .fg-rv-card.is-live .fg-rv-face, .fg-rv-card.is-drag .fg-rv-face{transition-delay:.03s;}
+.fg-rv-card[data-facing="back"] .fg-rv-front, .fg-rv-card:not([data-facing="back"]) .fg-rv-back{visibility:hidden;}
+.pg-leaf-two .pg-face-front{animation:uxjFaceOut 0s linear calc(var(--pg-turn-ms) / 2) forwards;} .pg-leaf-two .pg-face-back{animation:uxjFaceIn 0s linear calc(var(--pg-turn-ms) / 2) both;}
+@keyframes uxjFaceOut{to{visibility:hidden;}} @keyframes uxjFaceIn{from{visibility:hidden;} to{visibility:visible;}}
+/* UXJ:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
