@@ -192,7 +192,7 @@ Verbatim (23:27): "I think you can put all these skills in the codex for now. Ec
 Verbatim (23:30): "fester, infest, overwhelm etc, save as skills with TBC effects for now."
 Verbatim (23:31): "I like there's several music that can play. Only some of them sound relaly jarring. (chiptune sawtooth)"
 Verbatim (23:32): "The songs should slowly transition into each other, lowering in volume and the incoming starting and increasing in volume"
-- [ ] CODEXSK1: the 12 animal skills (favourites marked: Echolocation, Symbiosis {Type}, Ink!, Sentinel) and Fester / Infest / Overwhelm (effects TBC) as planned skills in the Codex (not on cards). Note: Festering (bleed / poison stacks don't wear down) and Overwhelm (a kill rider's spill) already exist in the engine; the TBC entries keep those as their current meaning until the owner sets them. Runs after PERFCODEX (same code)
+- [x] CODEXSK1 (shipped 6c18683b6): a Planned chapter (🧭) in the Codex skill book with the 12 animal skills (stars on Ink!, Echolocation, Symbiosis {Type}, Sentinel) and Fester (today's name: Lingering) / Infest / Overwhelm marked 'to be confirmed'; one PLANNED_SKILLS table; not counted as seen, not in deck building or the editor
 - [x] MUSIC3: done (above)
 
 ## 12-08 23:20 Owner: critical animal skills for Maps 0-50
@@ -243,6 +243,7 @@ Verbatim (21:28): "continue"
 - [x] ART26 (shipped 023129291): 12 new battle floors (marena, mg, mz, ms, mx, mm, m23, m24, mtut, tw, muc, mdg; mabyss's kept as a spare), 7 new scenes (meadow, river, seacliff, mushroom, savanna, springs, taiga), 6 frame candidates (ART26-1). Made with PixelLab (about 40 generations, no purchase), in the owner's Chrome because the built-in pane could not save downloads
 - [x] ENGPREV1 (shipped 023129291): one swing-aim function for the fight and the preview (158 seeded road fights identical); the preview shows Taunt / Backstab / Stealth / Trident / Reach targets, 💨 may dodge, 🚫 always misses. Left: Cleave / Octolash / Bulldoze extras are chosen after the hit (an engine report would be needed)
 - Background: the full test suite on the released build 222cebd2b
+- [x] Road check Maps 0-20 (12-09 01:50, seed 621000): 78 / 90 / 24 of 151; worst Mycelium Deep +22, Old Bramble +20, Briar Glade +17, Coral Current -16
 - [x] Card-matrix golden accepted (823 diffs from the 12-06 / 12-07 card data changes)
 - [x] UXG (merged): Back to the map on the results, stat legend, reward names on phones, Road / Trek tips, a one-time map toast
 - [x] TESTFIX38 (shipped 20c54464e): the 21 tests that broke during the 12-07 push all pass. 5 real regressions fixed (Camp deck switcher hidden by UXD; UXC phone sizes on the raid board; status chips over the Wait clock; a late render throwing on a replaced view); 12 re-pointed to intended changes; 4 were load. Triage: docs/test-triage-2026-12-08.md
