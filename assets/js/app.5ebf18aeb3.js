@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b95e063208d3', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'c24a3873293a', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -2986,7 +2986,7 @@ function getCardDefs0(){
   if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
   const res = buildCardDefs();
   _cardDefsCache = res; _cardDefsSig = sig;
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){}     setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){}       setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 function _cardDefsExpire(){
@@ -6421,7 +6421,11 @@ function codexFilterBadge(){
   SKILL_TEXT.shell = (v, n, e)=> (e && e.shellWhen === 'afterAttack') ? TX('ui.sk-shell-after', {n: v}) : slT(v, n, e);
   SKILL_TEXT.reach = ()=> TX('ui.sk-reach'); }
 const UI18_MYSTERY = 'mystery', UI18_NOT_SKILL = new Set(['hatchling', 'fodder']);
-function ui18SeenSkillKeys(){ try{ return new Set(skillBookEntries().filter(e=> e.ch === 'sk' && !e.hint).map(e=> e.key)); }catch(e){ return new Set(); } }
+let ui18SeenMemo = null;
+function ui18SeenSkillKeys(){ try{
+  const now = Date.now(), q = (adminModeEnabled ? 'A' : '-') + seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length;
+  if(ui18SeenMemo && ui18SeenMemo.q === q && now - ui18SeenMemo.at < 400) return ui18SeenMemo.set;
+  const set = new Set(skillBookKeys()); ui18SeenMemo = {q, at: now, set}; return set; }catch(e){ return new Set(); } }
 function ui18CardSkillKeys(d){
   const out = [], seen = new Set(), add = (k0, lvl)=>{ const k = typeof eng35FusedKey === 'function' ? eng35FusedKey(k0) : k0; if(UI18_NOT_SKILL.has(k) || seen.has(k)) return; const p = skillDefOf(k); if(!p || !p.label || p.retired) return; seen.add(k); out.push({key:k, lvl}); };
   const e = (d && d.effects) || {}; Object.keys(e).forEach(k=>{ if(skillValOn(e[k])) add(k, 0); });
@@ -6494,8 +6498,10 @@ function txTypeGroups(defs){
     TAXO.parentNodes().forEach(n=>{ if(!groups.has(TAXO.key(n))) names.add(n); });
     list.forEach(d=> (d.species||[]).forEach(s=> names.add(TAXO.name(s)))); }
   const out = {habitats:[], animals:[], other:[]};
+  const pre = TAXO ? list.map(d=> ({chg: TAXO.isChangeling(d), shape: TAXO.isShapeshifter(d), set: TAXO.typeSet(d)})) : null;
+  const tc = n=> pre ? (()=>{ const kk = TAXO.key(n), st = kk === 'structure'; let c = 0; for(let i = 0; i < pre.length; i++){ const q = pre[i]; if(q.chg || (q.shape && st) || q.set.has(kk)) c++; } return c; })() : list.filter(d=> taxIsA(d, n)).length;
   [...names].filter(n=> n && n !== 'Misc').sort((a, b)=> a.localeCompare(b)).forEach(n=>{
-    const k = list.filter(d=> taxIsA(d, n)).length; if(!k) return;
+    const k = tc(n); if(!k) return;
     const isNode = TAXO && (TAXO.PARENTS[TAXO.key(n)] || TAXO.parentNodes().includes(n));
     (TAXO && TAXO.isHabitat(n) ? out.habitats : isNode ? out.animals : out.other).push({name:n, n:k}); });
   return out;
@@ -7197,7 +7203,7 @@ function cardTileHTML(d, opts){
       : `${costParts.length?`<div class="costbadge" title="Cost to play">${costParts.join('')  }</div>`:''}
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}${archMarkHTML(d, d.wait>0, false)}
     ${d.darkSummon && !cardFrameArch(d, cardBackingKind(d))  ?`<div class="darkbadge" title="Dark Summon — uses your Dark Summon for the turn (1 a turn), not your normal play">⛧</div>`:''}`}
-    <div class="ico">${cardIcoHTML(d)}</div>
+    <div class="ico">${cardIcoHTML(d, !!opts.lazyArt)  }</div>
     ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
     ${nmHTML(d.name||'', costParts, d.wait)  }
     ${hasLiveHp?'<div class="castle-cracks" aria-hidden="true"></div>':''}${hpBarHTML}
@@ -7570,14 +7576,27 @@ function skillIntroMaps(keys){
 function skillBookSeen(){
   const defs = getCardDefs(), met = new Set();
   Object.keys(defs).forEach(id=>{ const d = defs[id]; if(!d || d.test || d.token) return; if(!adminModeEnabled && (isCardHiddenForPlayer(d) || !codexRevealedForPlayer(id, d))) return;
-    SKILL_DEFS.forEach(p=>{ try{ if(p.get ? p.get(d.effects||{}) !== undefined : (d.effects||{})[p.key] != null) met.add(p.key); }catch(e){} }); });
+    SKILL_DEFS.forEach(p=>{ if(met.has(p.key)) return;   try{ if(p.get ? p.get(d.effects||{}) !== undefined : (d.effects||{})[p.key] != null) met.add(p.key); }catch(e){} }); });
   try{ coachSeen.forEach(k=>{ if(typeof k === 'string' && k.startsWith('skill-')) met.add(k.slice(6)); }); }catch(e){}
   return met;
 }
-let skillBookMemo = null;
+let skillBookMemo = null, skillKeysMemo = null;
+function skillBookSig(){
+  try{ return [adminModeEnabled ? 'A' : '-', seenCardIds().size, Object.keys(myCardCopies || {}).length, coachSeen.size, (loadConquestProgress().completed || []).length,
+    localStorage.getItem(FIELD_ROWS_KEY) || '', [...hiddenSkillSet()].join(','), (window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en', Object.keys(liveCards || {}).length].join('|'); }catch(e){ return String(Math.random()); }
+}
+function skillBookKeys(){
+  const sig = skillBookSig();
+  if(skillBookMemo && skillBookMemo.sig === sig) return skillBookMemo.list.filter(e=> e.ch === 'sk' && !e.hint).map(e=> e.key);
+  if(skillKeysMemo && skillKeysMemo.sig === sig) return skillKeysMemo.keys;
+  const met = skillBookSeen(), shown = p=> p.label && !p.retired && !p.eng35Rider && !skillHiddenNow(p.key) && (adminModeEnabled || met.has(p.key));
+  const list = PASSIVE_DEFS.filter(shown).concat(SKILL_DEFS.filter(s=> shown(s) && !PASSIVE_DEFS.some(p=> p.key === s.key))).sort((a, b)=> a.label.localeCompare(b.label));
+  const first = new Map(), kept = [];
+  list.forEach(p=>{ const f = first.get(p.label); if(!f){ const o = {key:p.key}; first.set(p.label, o); kept.push(o); return; } if(/Grant$/.test(f.key) && !/Grant$/.test(p.key)) f.key = p.key; });
+  const keys = kept.map(o=> o.key); skillKeysMemo = {sig, keys}; return keys;
+}
 function skillBookEntries(){
-  let sig = ''; try{ sig = [adminModeEnabled ? 'A' : '-', seenCardIds().size, Object.keys(myCardCopies || {}).length, coachSeen.size, (loadConquestProgress().completed || []).length,
-    localStorage.getItem(FIELD_ROWS_KEY) || '', [...hiddenSkillSet()].join(','), (window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en', Object.keys(liveCards || {}).length].join('|'); }catch(e){ sig = String(Math.random()); }
+  const sig = skillBookSig();
   if(skillBookMemo && skillBookMemo.sig === sig) return skillBookMemo.list;
   const list = skillBookEntriesNow(); skillBookMemo = {sig, list}; return list;
 }

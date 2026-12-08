@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 Package PERFCODEX - opening the Codex is lighter
+- Owner 12-08 23:16 ("Opening the Codex lags"). Measured with `tools/perf/perfcodex.js` (cold and warm opens, 390 / 1366 px, 1x / 4x; numbers and causes in `docs/perf-codex-2026-12-08.md`). Four cuts, no change to the Codex's look, sorting, filters, search, counts or keyboard / screen-reader behaviour: the card face dropped `lazyArt`, so every sleeve decoded its painting inline (now lazy + async, as the Codex and Nest meant); the seen-skill keys no longer build the whole skill book's text on the first open (`skillBookKeys`, kept 400 ms) and `skillBookSeen` skips a skill already met; the type filter's counts read each card's type set once; the Codex keeps the card defs 1.5 s instead of rebuilding them (8 times) on open.
+
 ## 2026-12-08 TESTFIX42 - the evening unit run
 - 50 tests fail on the batch head; 46 already failed before the 12-07 push (the DATA / OWNER list in docs/test-triage-2026-12-08b.md). The 4 new ones: hubdec1 (the new DAUNT2-1 decision reused an id: renamed DAUNT3-1), cs-b (UXH's 52 px reward card width now comes from the Compact token), vfxf (finds its CHANGELOG entry by heading), adminreq1 (passes alone: load).
 

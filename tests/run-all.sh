@@ -599,3 +599,4 @@ run node tests/vfxf-2026-12-08.js   # 2026-12-08 (package VFXF, owner 11-28): Sw
 run node tests/engprev1-2026-12-07.js   # 2026-12-07 (package ENGPREV1): swingTargets (the loop's own aim, read-only): each reason, no RNG drawn, the loop's swing always among its targets; the landing preview shows it
 run node tests/engprev2-2026-12-08.js   # 2026-12-08 (package ENGPREV2): swingTargets' extras (swingExtras, the loop's own pick): Cleave / Octolash / Bulldoze, no RNG drawn, the loop's extra strikes always among them over 24 seeds; the landing slot joins them with " + "
 run node tests/owner1208-2026-12-08.js   # 2026-12-08 (owner 08:51 / 08:52): no ▶ mark over board cards; pack card text only once the card faces the player
+run node tests/perfcodex-2026-12-08.js   # 2026-12-08 (package PERFCODEX): the Codex still lists every card; lazy async art, defs kept, type counts and seen-skill keys unchanged
