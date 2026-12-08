@@ -151,6 +151,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] XPLAT1: update the cross-platform builds once ready, then release.
 - [ ] PERF: the Tidelock Vault travel (DUNGEON2 #2) raised the mean frame over its banner in headless Chromium 20 -> 28 ms (390 px) and 25 -> 37 ms (1366 px); check on a phone, trim if it stutters.
 - [ ] ENG16 (item 16): Corrode and Daunt seem to stack
+- [ ] ENGHASTE1: Hasten's Quick (and Speed) is worked out at round start and after arrivals (computeSpeeds via syncPhaseStats), not after a death, so if the Hasten unit dies in the play phase its neighbours stay Quick for that round's combat. Fix: recompute after removeDeadCards; check the card matrix (Haste cards may move). Waits for the card hold to lift
 - [ ] TESTFIX9: n221, lvl10, bal13/21/24, ref5 (NOC7 fallout), reward-screens B4 (elite gold card), the e2e group by cause
 - [ ] Test fixes: ref5, bal13, bal21 (card lists out of date after today's pool moves), road-rarity (9, older), the e2e group by cause
 - [ ] CI: remaining environment-only failures on GitHub (check after the first full run)
