@@ -129,6 +129,13 @@
       const lm = BB.lumberHomeMult && card && card.id ? BB.lumberHomeMult(LH[String(card.id).split('@')[0]]) : 1;
       Object.entries(effects || {}).forEach(([k, v])=>{
         if(k === 'triggers'){ (Array.isArray(v) ? v : []).forEach(t=>{ if(!t) return; const c = triggerCost(t, card); missing.push(...c.missing); const lg = BB.lumberGainS ? BB.lumberGainS(skillCost('onReadyGold', 1), t) : null /* BAL12 (2026-11-02): priced from On Ready +1 Lumber */, c0 = lg != null ? lg : c.cost; const x = lm !== 1 && BB.isLumberTrigger && BB.isLumberTrigger(t) ? r2(c0 * lm) : c0; S += x; parts.push(['trigger', t.on + ' → ' + t.do, x, (lg != null ? 'onReadyGold x ' + (Math.max(1, +t.amount || 1)) + '^' + BB.LUMBER_GAIN_POW : c.weight + ' × ' + c.value) + (x !== c0 ? ' x' + lm + ' at home (BAL12)' : '')]); }); return; }
+        // HASTENUI (2026-12-09): Carrion {action} (carrionDo, ENGSK1208) runs its action On Any Death instead of the heal: On Any Death's weight x the
+        // action's value (triggerCost) x its measured pair factor, else a measured shorthand's on the same trigger and action (Harbinger's for Empower,
+        // so Carrion {Empower self +N/+N} = Harbinger N, the same play); the plain carrion flag beside the braces costs nothing.
+        if(k === 'carrion' && effects.carrionDo && typeof effects.carrionDo === 'object'){ parts.push(['skill', k, 0, 'its braces carry the cost']); return; }
+        if(k === 'carrionDo' && v && typeof v === 'object'){ const t = Object.assign({}, v, {on: 'onAnyDeath'}), act = ALIAS[t.do] || t.do, w = triggerWeight(t), a = actionValue(t, card);
+          const sh = PAIRS['onAnyDeath>' + act] ? null : Object.values(SH).find(s=> s.trigger === 'onAnyDeath' && s.action === act && typeof s.mult === 'number'), m = sh ? sh.mult : pairMult(t), c = r2(w.w * a.value * m);
+          if(w.missing) missing.push(w.missing); if(a.missing) missing.push(a.missing); S += c; parts.push(['trigger', k, c, 'On Any Death ' + w.w + ' × ' + r2(a.value) + (m !== 1 ? ' × ' + m : '')]); return; }
         // Context skills (2026-10-21, package CX2): CONTEXT_MULT (0.4) x the S of the skills in their braces, across all their phases
         // (bramblewood-budget.js contextS); the plain flag beside the braces (tide next to tideGrant ...) costs nothing then.
         // ENG10 (2026-10-26, PROP1-4): the threshold skills, braces x the measured share at their N (bramblewood-budget.js thrS)

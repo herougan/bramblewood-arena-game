@@ -583,6 +583,7 @@ const BOSS_GIMMICKS = Object.freeze({
   crackingBark: {icon:'🌳', every:3, frac:1/2, node:'0-B-4'},
 });
 function otherId(id){ return id===1?2:1; }
+function quickNowOf(c, e, combatNo){ return !!((((e && e.quick) || (c && c._hasteQuick)) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0)); }
 function mulberry32(seed){
   return function(){
     seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -2096,7 +2097,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   const SHOT_SPEED = 2;
   const BLITZ_SPEED = 10;
-  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = ((e.quick || (c && c._hasteQuick)  ) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
+  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = quickNowOf(c, e, combatNo);   const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
   const POWDER_SPEED = -1;
   function shotSpeedOf(c, fam){ const e = effectsOf(c); return e.blitz ? BLITZ_SPEED : fam === 'powder' ? POWDER_SPEED : (fam === 'bolt' || (fam !== 'arrow' && BOLT_SHOT_KEYS.some(k=> e[k]))) ? SHOT_SPEED : 0; }
   const NOT_A_HIT = new Set(['poison', 'bleed', 'decay', 'curse', 'recoil']);
@@ -8708,6 +8709,7 @@ if(typeof module !== 'undefined' && module.exports){
   module.exports = { TRIGGER_LAYER_CAP  , makeSimEngine, simulateOneMatch, mulberry32, AI_LEVEL_MAX, TRIGGER_KEYS, ACTION_KEYS, ALWAYS_ON_HOOKS, SUDDEN_DEATH_ROUND, SUDDEN_DEATH_CASTLE_ROUND, DRAW_ROUND_CAP, STALL_ROUNDS_FOR_DRAW, STALL_DRAW_FROM_ROUND, boardSignature, noActionsLeft };
 }
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {fogOfWarView, fogPeekRoll, FOG_REVEAL_KEYS});
+if(typeof module !== 'undefined' && module.exports) module.exports.quickNowOf = quickNowOf;
 if(typeof module !== 'undefined' && module.exports) module.exports.SK2_DEFAULTS = SK2_DEFAULTS;
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SELFISH_BOONS, selfishBoonCount, selfishBoonThemeOf, selfishBoonWho, BOSS_GIMMICKS  });
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SKILL_DELIVERY, skillDeliveryOf, skillRidesOn, rangedSwingOf});
@@ -33200,6 +33202,10 @@ if(typeof module !== 'undefined' && module.exports) module.exports = root.Brambl
       const lm = BB.lumberHomeMult && card && card.id ? BB.lumberHomeMult(LH[String(card.id).split('@')[0]]) : 1;
       Object.entries(effects || {}).forEach(([k, v])=>{
         if(k === 'triggers'){ (Array.isArray(v) ? v : []).forEach(t=>{ if(!t) return; const c = triggerCost(t, card); missing.push(...c.missing); const lg = BB.lumberGainS ? BB.lumberGainS(skillCost('onReadyGold', 1), t) : null  , c0 = lg != null ? lg : c.cost; const x = lm !== 1 && BB.isLumberTrigger && BB.isLumberTrigger(t) ? r2(c0 * lm) : c0; S += x; parts.push(['trigger', t.on + ' → ' + t.do, x, (lg != null ? 'onReadyGold x ' + (Math.max(1, +t.amount || 1)) + '^' + BB.LUMBER_GAIN_POW : c.weight + ' × ' + c.value) + (x !== c0 ? ' x' + lm + ' at home (BAL12)' : '')]); }); return; }
+        if(k === 'carrion' && effects.carrionDo && typeof effects.carrionDo === 'object'){ parts.push(['skill', k, 0, 'its braces carry the cost']); return; }
+        if(k === 'carrionDo' && v && typeof v === 'object'){ const t = Object.assign({}, v, {on: 'onAnyDeath'}), act = ALIAS[t.do] || t.do, w = triggerWeight(t), a = actionValue(t, card);
+          const sh = PAIRS['onAnyDeath>' + act] ? null : Object.values(SH).find(s=> s.trigger === 'onAnyDeath' && s.action === act && typeof s.mult === 'number'), m = sh ? sh.mult : pairMult(t), c = r2(w.w * a.value * m);
+          if(w.missing) missing.push(w.missing); if(a.missing) missing.push(a.missing); S += c; parts.push(['trigger', k, c, 'On Any Death ' + w.w + ' × ' + r2(a.value) + (m !== 1 ? ' × ' + m : '')]); return; }
         { const ml = BB.meldS ? BB.meldS(k, v, inner=>{ const r = cardS(inner, card); missing.push(...r.missing); return r.S; }) : null;
           if(ml){ S += ml.S; parts.push(['context', k, ml.S, ml.mult + ' × ' + ml.inner]); return; } }
         { const th = BB.thrS ? BB.thrS(k, v, effects, inner=>{ const r = cardS(inner, card); missing.push(...r.missing); return r.S; }) : null;

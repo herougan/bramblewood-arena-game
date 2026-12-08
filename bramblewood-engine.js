@@ -259,6 +259,8 @@ const BOSS_GIMMICKS = Object.freeze({
   crackingBark: {icon:'🌳', every:3, frac:1/2, node:'0-B-4'},
 });
 function otherId(id){ return id===1?2:1; }
+// HASTENUI (2026-12-09): the one "is Quick now" rule, for the swing order (swingSpeedOf) and the board's boots badge: printed Quick or Hasten's (c._hasteQuick), not while aloft / under (Dive), or a Tailwind turn this combat (c._windQuick). Pure.
+function quickNowOf(c, e, combatNo){ return !!((((e && e.quick) || (c && c._hasteQuick)) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0)); }
 function mulberry32(seed){
   return function(){
     seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -2689,7 +2691,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const BLITZ_SPEED = 10;
   // BIOME3 (2026-12-06, owner 21:44: "if a unit gains quick (speed = 2) while it has speed >2, it stacks like ... Max(N, 2)"): Quick swings at
   // the higher of its Speed and 2, never lower (was Speed + 2). Blitz still adds its 10.
-  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = ((e.quick || (c && c._hasteQuick) /* Hasten (ENGSK1208) */) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
+  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = quickNowOf(c, e, combatNo); /* HASTENUI (2026-12-09): the shared rule (Hasten, ENGSK1208) */ const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
   // POWDER1 (2026-11-17, owner 11-17 17:32, OWN-1117-1: "Powders would be Speed -1 actions"): a powder puff (POWDERS) goes at -1, after the arrows.
   const POWDER_SPEED = -1;
   function shotSpeedOf(c, fam){ const e = effectsOf(c); return e.blitz ? BLITZ_SPEED : fam === 'powder' ? POWDER_SPEED : (fam === 'bolt' || (fam !== 'arrow' && BOLT_SHOT_KEYS.some(k=> e[k]))) ? SHOT_SPEED : 0; }
@@ -12813,6 +12815,7 @@ if(typeof module !== 'undefined' && module.exports){
   module.exports = { TRIGGER_LAYER_CAP /* 2026-10-19 */, makeSimEngine, simulateOneMatch, mulberry32, AI_LEVEL_MAX, TRIGGER_KEYS, ACTION_KEYS, ALWAYS_ON_HOOKS, SUDDEN_DEATH_ROUND, SUDDEN_DEATH_CASTLE_ROUND, DRAW_ROUND_CAP, STALL_ROUNDS_FOR_DRAW, STALL_DRAW_FROM_ROUND, boardSignature, noActionsLeft };
 }
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {fogOfWarView, fogPeekRoll, FOG_REVEAL_KEYS}); // Package FOG (2026-10-21): the fog of war's pure helpers
+if(typeof module !== 'undefined' && module.exports) module.exports.quickNowOf = quickNowOf; // HASTENUI (2026-12-09): the "is Quick now" rule, for its test
 if(typeof module !== 'undefined' && module.exports) module.exports.SK2_DEFAULTS = SK2_DEFAULTS;
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SELFISH_BOONS, selfishBoonCount, selfishBoonThemeOf, selfishBoonWho, BOSS_GIMMICKS /* CONTENT11 (2026-11-05) */}); // Package DF3 (2026-10-24): the selfish boons // Package SK2 (2026-10-19): the economy / structure skill numbers, for tools and tests
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SKILL_DELIVERY, skillDeliveryOf, skillRidesOn, rangedSwingOf}); // ENG34 (2026-11-07): skill delivery (canonical/skill-delivery.json)

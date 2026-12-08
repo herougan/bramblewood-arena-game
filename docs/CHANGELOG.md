@@ -1,3 +1,7 @@
+## 2026-12-09 Package HASTENUI - Hasten's boots on the board; Carrion {action} priced
+- **Board**: a unit made Quick by Hasten now shows the 👢 boots (its own Quick or Tailwind did before), and loses them when the Hasten unit dies or it moves away. The badge reads the engine's one "is Quick now" rule, `quickNowOf` in `bramblewood-engine.js` (printed Quick or Hasten's, none while aloft / under, a Tailwind turn in its own combat), which `swingSpeedOf` now calls too. Card matrix: 0 failures, 0 golden diffs. One visible side effect: a printed-Quick unit aloft (Dive) shows no boots, as the engine gives it no Quick then. The replay snapshot carries Hasten's mark, so the boots don't blink on a mid-round redraw.
+- **Budget**: `tools/skill_costs.js` prices Carrion {action} (`carrionDo`) as On Any Death's weight x the braced action's value x a measured factor (a pair's, else Harbinger's 0.71 for Empower); the plain flag beside the braces costs nothing. Carrion {Empower self +1/+1, 3 a round} costs 4.62, the same as Harbinger 1 (the same play); it was priced 1.34 as plain Carrion 1. Plain Carrion N is unchanged. Only test-skill-berserk carries it; no table row moved. Test: `tests/engsk1208-2026-12-08.js` section 6.
+
 ## 2026-12-09 TESTFIX43 - Carrion's new default in the old skill test; texts spreadsheet
 - `tests/skills-2026-10-17.js` pinned Carrion's old default (heal 2); the owner's rule (12-08 23:16) makes it heal 1 (ENGSK1208). Re-pointed. `docs/game-texts.xlsx` regenerated (CODEXSK1 added 21 texts with --no-export).
 

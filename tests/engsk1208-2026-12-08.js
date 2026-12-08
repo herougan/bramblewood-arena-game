@@ -6,6 +6,7 @@
 //   3. Miasma N: from round 2, each round start, every enemy unit with status tokens gets +N on each count it holds (no new status);
 //   4. Carrion: plain Carrion N heals N on any death (default 1); Carrion {action} runs the action On Any Death instead; Harbinger (key
 //      still plays) retires into Carrion {Empower self +N/+N, 3 a round}; Berserk the same.
+// 2026-12-09 (package HASTENUI): 6. the board's Quick boot reads the engine's quickNowOf (a Hastened ally shows it); the budget prices Carrion {action}.
 'use strict';
 const fs = require('fs'), path = require('path');
 const H = require('./lib/harness.js');
@@ -119,6 +120,44 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
   ok(row('desperado') && row('desperado').theoretical && row('miasma') && row('miasma').theoretical, '5. Desperado and Miasma have provisional (theoretical) prices');
   ok(dl.delivery.desperado === 'none' && dl.delivery.miasma === 'none', '5. delivery: none for both');
   ok(/engsk1208-2026-12-08\.js/.test(rd('tests/run-all.sh')), '5. this test is in run-all.sh'); }
+
+// ================= 6. HASTENUI (2026-12-09): the board's Quick boot reads the engine's rule; Carrion {action} has its price =================
+{ const q = E.quickNowOf; ok(typeof q === 'function', '6. the engine exports quickNowOf (the one "is Quick now" rule)');
+  ok(q({}, {quick:true}) && q({_hasteQuick:true}, {}) && !q({}, {}) && !q(null, {}), '6. quickNowOf: printed Quick or Hasten\'s Quick, else not');
+  ok(!q({_hasteQuick:true, diveAloft:1}, {}) && !q({diveAloft:0}, {quick:true}), '6. no Quick while aloft / under (Dive)');
+  ok(q({_windQuick:3}, {}, 3) && !q({_windQuick:3}, {}, 4) && !q({_windQuick:0}, {}, 0), '6. a Tailwind turn is Quick in its own combat only');
+  const eng = rd('bramblewood-engine.js'), i = eng.indexOf('function swingSpeedOf('), sw = eng.slice(i, eng.indexOf('\n', i));
+  ok(/const quickNow = quickNowOf\(c, e, combatNo\);/.test(sw) && !/_hasteQuick|diveAloft|_windQuick/.test(sw), '6. swingSpeedOf reads quickNowOf (no second copy of the rule)'); }
+const appSrc = rd('arena_app.js');
+const fnSrc = name=>{ const i = appSrc.indexOf('\nfunction ' + name + '('); if(i < 0) return null; let d = 0;
+  for(let k = appSrc.indexOf('{', i); k < appSrc.length; k++){ const ch = appSrc[k]; if(ch === '{') d++; else if(ch === '}'){ d--; if(!d) return appSrc.slice(i + 1, k + 1); } } return null; };
+const vctx = {TX: k=> k, escapeAttr: s=> s, iconHTML: (k, em)=> em, quickNowOf: E.quickNowOf}; require('vm').createContext(vctx);
+require('vm').runInContext(fnSrc('quickLiveFx') + '\n' + fnSrc('flyerWindPips'), vctx);
+const pips = (fxE, card, lw)=> vctx.flyerWindPips(vctx.quickLiveFx(fxE, card), lw || null), boots = (fxE, card, lw)=> /class="ab-quick"/.test(pips(fxE, card, lw).join(''));
+{ const {e, P} = mk(); const hs = spawn(e, P, 1, 'k-haste', 0), r = spawn(e, P, 1, 'k-hit1', 1), far = spawn(e, P, 1, 'k-hit1', 2); e.roundStart(P, 1, so, {}, []);
+  const fxOf = c=> defs[c.defId].effects;
+  ok(boots(fxOf(r), r) && boots(fxOf(hs), hs) && !boots(fxOf(far), far), '6. board: the Hasten unit and its ally show the boots, the unit two slots off does not');
+  ok(!boots(fxOf(r), {wait:0}) && !boots(fxOf(r), null) && boots({quick:true}, null) && boots({quick:true}, {wait:0}), '6. off the board (hand, Codex) only a printed Quick shows them, as before');
+  ok(!boots({quick:true}, {diveAloft:1}), '6. a printed Quick unit aloft (Dive) shows none: the engine gives it no Quick then');
+  const R = P[1].row.right, a = R[0], b = R[1]; [a.slot, b.slot] = [b.slot, a.slot]; R[0] = b; R[1] = a; e.syncPhaseStats(P, so, []);
+  ok(!boots(fxOf(r), r) && boots(fxOf(far), far), '6. the ally moves away (slots swapped, the board re-synced): its boots go, the unit now beside Hasten gets them');
+  hs.hp = 0; e.removeDeadCards(P, so, {}, {}, []); e.roundStart(P, 2, so, {}, []);
+  ok(!boots(fxOf(far), far) && !far._hasteQuick, '6. the Hasten unit dies (next round start): no boots on its old neighbour'); }
+{ const calm = pips({flying:true}, {_hasteQuick:true}), tail = pips({flying:true}, {_hasteQuick:true}, {k:'tail'});
+  ok(calm.length === 2 && /class="ab-quick"/.test(calm[1]) && tail.length === 1 && /wind-tail/.test(tail[0]), `6. a Hastened Flyer: wing + boot; under a Tailwind the one wind pair (no second boot): ${calm.length} / ${tail.length}`); }
+ok(/const e = quickLiveFx\(d\.effects\|\|\{\}, bopts && bopts\.live\);/.test(fnSrc('abilityBadges')) && /quickLiveFx\(e0, currentCardByUidSafe\(/.test(fnSrc('syncWindBadges')), '6. the card strip and the wind\'s mid-replay redraw both read quickLiveFx');
+ok(/_hasteQuick: !!c\._hasteQuick, diveAloft: c\.diveAloft != null \? c\.diveAloft : null/.test(fnSrc('boardCardHTML')) && /_hasteQuick: live\._hasteQuick, diveAloft: live\.diveAloft/.test(fnSrc('cardTileHTML')), '6. the board tile hands the live card\'s Hasten / Dive state to the strip');
+ok(/_hasteQuick:!!c\._hasteQuick/.test(appSrc) && /_hasteQuick:!!rc\._hasteQuick/.test(appSrc) && /\$\{c\._hasteQuick \? 1 : 0\}/.test(appSrc), '6. the replay snapshot carries it (no blink on a mid-round redraw) and the row signature redraws on a change');
+{ const built = require('./lib/built-page.js').readBuilt(); ok(/function quickNowOf\(/.test(built) && /function quickLiveFx\(/.test(built), '6. the built page carries quickNowOf and quickLiveFx'); }
+{ const SC = require('../tools/skill_costs.js'), tab = J('canonical/skill-costs.json'), T = SC.make(tab), card = {id:'k-carrion-do', attack:1, health:20};
+  const empDo = {do:'buff', who:'self', amount:1, amount2:1, capPerRound:3}, plain = T.cardS({carrion:1}, card).S, emp = T.cardS({carrion:{do:empDo}}, card), harb = T.cardS({harbinger:1}, card).S;
+  const w = T.triggerWeight({on:'onAnyDeath'}).w, av = T.actionValue(empDo, card).value, mult = tab.shorthands.harbinger.mult;
+  ok(emp.S === Math.round(w * av * mult * 100) / 100 && !emp.missing.length, `6. Carrion {Empower self +1/+1}: On Any Death ${w} x the action ${av} x the measured factor ${mult} = ${emp.S}`);
+  ok(emp.S === harb && emp.S > 2 * plain, `6. it costs what Harbinger 1 did (the same play: ${harb}), well above plain Carrion 1 (${plain})`);
+  ok(emp.parts.some(p=> p[1] === 'carrion' && p[2] === 0) && emp.parts.some(p=> p[1] === 'carrionDo' && p[2] === emp.S), '6. the braces carry the price, the plain flag beside them nothing');
+  const emp2 = T.cardS({carrion:{do:Object.assign({}, empDo, {amount:2, amount2:2})}}, card).S; ok(emp2 > emp.S && emp2 === T.cardS({harbinger:2}, card).S, `6. it follows the action: +2/+2 ${emp2} = Harbinger 2`);
+  ok(T.cardS({carrion:2}, card).S === T.skillCost('carrion', 2) && T.cardS({carrion:true}, card).S === T.skillCost('carrion', true), '6. plain Carrion N keeps its measured price');
+  const tb = J('canonical/cards.json').find(c=> c.id === 'test-skill-berserk'); ok(T.budget(tb).S === emp.S, `6. the test card is priced so (${T.budget(tb).S})`); }
 
 console.log(`engsk1208: ${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);
