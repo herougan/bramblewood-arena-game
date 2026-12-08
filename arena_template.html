@@ -16456,6 +16456,15 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 .pg-leaf-two .pg-face-front{animation:uxjFaceOut 0s linear calc(var(--pg-turn-ms) / 2) forwards;} .pg-leaf-two .pg-face-back{animation:uxjFaceIn 0s linear calc(var(--pg-turn-ms) / 2) both;}
 @keyframes uxjFaceOut{to{visibility:hidden;}} @keyframes uxjFaceIn{from{visibility:hidden;} to{visibility:visible;}}
 /* UXJ:END */
+/* A11Y1208:BEGIN 2026-12-08 (package A11Y1208): contrast and focus fixes found by the 12-08 audit (docs/design/a11y-2026-12-08.md); looks stay the same except where a mark failed AA */
+:root{--tile-ink:#ffffff; --tile-lift:0%; --tile-sheen:.05;} @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--tile-ink:#2a1c08; --tile-lift:14%; --tile-sheen:.14;} } :root[data-theme="dark"]{--tile-ink:#2a1c08; --tile-lift:14%; --tile-sheen:.14;} /* 2026-12-08 (A11Y1208): in light the Home tile label was #fff6e4 on a brown that a 14% white lift and a .14 sheen lightened to 3.8-4.5:1; white on the unlifted brown with a .05 sheen is 5:1+; the dark theme keeps its values */
+.btn.primary.home-menu-btn.home-tile{color:var(--tile-ink); background-image:radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,var(--tile-sheen)), transparent 58%), linear-gradient(155deg, color-mix(in srgb, var(--accent) 100%, white var(--tile-lift)), var(--accent-strong));}
+.ux-kind .ux-kind-n{background:rgba(0,0,0,.12);} /* 2026-12-08 (A11Y1208): the count on the Codex kind chips was 3.4:1 on its dark .25 wash */
+.board-card.slot-target .slot-faces{background:rgba(20,12,6,.72); border-radius:4px; padding:0 2px;} /* 2026-12-08 (A11Y1208): the landing preview text had 1.1-3:1 against bright floors; a dark wash behind it reads 7:1 on any floor */
+.vfxc-tag{isolation:isolate;} .vfxc-tag::before{content:''; position:absolute; inset:0; border-radius:inherit; background:rgba(16,10,24,.5); z-index:-1;} /* 2026-12-08 (A11Y1208): white on the pale status / round-tag colours (Chain gold, dawn, day) was 1.5-2.4:1; a 50% dark wash under the text gives 5:1 or more on every colour */
+@media (prefers-reduced-motion: reduce){ #appWrap.in-match .board-card.is-flying :is(.fly-body, .fly-shadow){animation:none;} } html[data-fx="none"] #appWrap.in-match .board-card.is-flying :is(.fly-body, .fly-shadow){animation:none;} /* 2026-12-08 (A11Y1208): the flyers' endless 3.4 s soar and shadow ran under reduced motion and at Effects None (the creature idles' neighbour) */
+summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} /* 2026-12-08 (A11Y1208): the Shop info toggle and the Story toggle are <summary>: the browser's 1 px dark ring vanished on the dark theme */
+/* A11Y1208:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
@@ -16800,7 +16809,7 @@ body.settings-open .dialogue-dock{display:none;}
          elementalEnergy (Devilry/Ecclesia) stub — see loadEnergy()/tickEnergyHud() in
          arena_app.js. Lives in the topbar (not a per-tab HUD) since it's an account-level
          resource visible everywhere, same as the Home nav button. -->
-    <div class="energy-pill" id="energyPill" title="Energy: spent to start fights, refills 1 every 5 minutes.">
+    <div class="energy-pill" id="energyPill" role="button" tabindex="0" aria-haspopup="dialog" title="Energy: spent to start fights, refills 1 every 5 minutes.">
       <span id="energyPillText">—</span>
     </div>
     <button type="button" class="account-chip" id="accountChip" hidden><span class="account-chip-ico">👤</span><span id="accountChipText">Guest · Sign in</span></button>
