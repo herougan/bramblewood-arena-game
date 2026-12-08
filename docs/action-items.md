@@ -186,7 +186,8 @@ Verbatim (08:52): "On mobile (not sure about PC) when opening cards, they still 
 Verbatim (09:35): "continue. (confirmed regarding the card flip issue)"
 - [x] OWNER1208a (shipped 974bf19af): the ▶ acts-now mark over board cards removed
 - [x] OWNER1208b (shipped fcef44b80): pack reveal faces hidden by time as well as backface (iOS); the owner confirmed 09:35
-- [ ] PERF1208: the idle fight screen at 4x CPU (about 6.1 s of long tasks per window after the 12-07 / 12-08 packages)
+- [x] PERF1208 (shipped cce1bc10a): the idle fight has no long tasks on base or head (the 6.1 s came from VFXF's own measuring loop); rain drops now fall by translate (Map 0-2: task time per 6 s window 1007 → 531 ms at 1x, 2974 → 2179 ms at 4x; layout 60 → 0 ms); one rain look at Effects Medium
+- [x] Design-pass gap report for the owner's sheet: docs/design/design-pass-gap-2026-12-08.md (166 skills: 156 built and priced, 10 not built, 12 built on no card)
 
 ## 12-08 07:55 Owner: continue
 Verbatim (07:55): "continue"
