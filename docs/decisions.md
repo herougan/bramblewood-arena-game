@@ -17,13 +17,6 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
   - b) Keep the 11-25 rule: no Daunt before Map 25
 - **Default:** a
 
-**DESP1-1. What Desperado does at 25% Health or less** · Decide · Skills · asked 2026-12-07
-- Rage (Map 45): below half Health, 2x Attack and takes half. Your Desperado idea: at 25% or less, Twin Strike and takes half. Twin Strike is close to 2x Attack, so (a) is Rage with a lower trigger. (b) keeps the last-gasp feel but makes it the reckless one: Twin Strike, and its hits ignore Armor and Shield, with no damage cut.
-  - a) Twin Strike + takes half (your idea)
-  - b) Twin Strike + its hits ignore Armor and Shield (no damage cut)
-  - c) Twin Strike only
-- **Default:** b
-
 **ART26-1. Which new board frames to switch on** · Pick · Art · asked 2026-12-07
 - Six new frame candidates in the Morel Hollow style: lily pond, autumn leaf, cloud stone, honeycomb, driftwood, bramble. Only Morel Hollow's frame is on today (your 12-06 call). Pick any to switch on, and say which map each goes to if not the suggested one (lily pond: a pond map, honeycomb: a bee map, driftwood: a beach map, cloud stone: a sky map, autumn leaf: a forest map, bramble: Old Bramble).
   - a) None: keep only Morel Hollow's
@@ -163,6 +156,13 @@ _Generated from `decisions.json` (2026-12-06). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**DESP1-1. What Desperado does at 25% Health or less** · Decide · Skills · asked 2026-12-07 · decided 2026-12-08
+- Rage (Map 45): below half Health, 2x Attack and takes half. Your Desperado idea: at 25% or less, Twin Strike and takes half. Twin Strike is close to 2x Attack, so (a) is Rage with a lower trigger. (b) keeps the last-gasp feel but makes it the reckless one: Twin Strike, and its hits ignore Armor and Shield, with no damage cut.
+  - a) Twin Strike + takes half (your idea)
+  - b) Twin Strike + its hits ignore Armor and Shield (no damage cut)
+  - c) Twin Strike only
+- **Default:** b
 
 **RARPOW1-1. Card power targets: rarity, map, over-level, starters** · Rule · Balance · asked 2026-12-06 · decided 2026-12-06
 - Power score 0-100, 50 = average. Super Rare 45-55; each rarity step up or down moves the band 2.5 (Legendary 55-65, Common 35-45). Map offset: Map 0 -10 to Map 100 +10 (0.2 a map; owner edit 12:26, against power creep). Over-level 1 (Level 11): Maps 0-20 catch up to Maps 21-40, and each over-level thins the gap. Starter cards -5 more, the gap 10% smaller each over-level. A target, not a gate.

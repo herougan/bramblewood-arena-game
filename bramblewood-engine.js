@@ -1066,7 +1066,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function defenderDamageFactor(defId, card){
     const def = CARD_DEFS[defId], e = (def && def.effects) || {};
     let f = 1;
-    if(e.fragile || (card && card.brittle > 0)) f *= 2;
+    if(fragileNow(e, card)) f *= 2; // + Desperado at 25% or less (ENGSK1208)
     if(e.sturdy || (card && card.hardened > 0)) f *= 0.5;
     return f;
   }
@@ -1745,7 +1745,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     { const stV = statusSnap(players); volcanoTick(players, round, sideOf, stats, events, fPause); pushStatusEnds(stV, players, sideOf, events); } // 2026-10-15: petrification wearing off (2026-10-19: no hazards while the field is broken)
     if(rules.swampFever && round > 1 && !fPause) swampFeverTick(players, sideOf, events); // Swamp Fever (2026-10-15)
     if(rules.bossGimmick && round > 1) bossGimmickTick(players, round, sideOf, stats, events); // CONTENT11 (2026-11-05, IDEA-EARLY-2): the boss's own act, not the field's (a broken field doesn't stop it)
-    if(round > 1){ proliferateTick(players, sideOf, events); } // Proliferate N (2026-10-19, package GI): a unit's skill, not the field's
+    if(round > 1){ proliferateTick(players, sideOf, events); miasmaTick(players, sideOf, events); } // Proliferate N (2026-10-19, package GI): a unit's skill, not the field's; + Miasma N (ENGSK1208)
     if(round > 1 && !fPause) fieldEffects2Tick(players, round, sideOf, stats, events); // Field effects 2 (2026-10-16)
     if(!field) return;
     const f = field.id;
@@ -2557,6 +2557,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const def = CARD_DEFS[card.defId];
     return !!(def.effects && def.effects.rage) && card.maxHp>0 && ((card.hp / card.maxHp) < (card.boon === 'wildRage' ? Math.max(0.75, rageAtOf(def.effects)) : rageAtOf(def.effects)) || !!card._rageOn); // 3/4: Wild Rage, a selfish boon (2026-10-24, DF3) // + Rage – {…}'s flag (EN, 2026-10-23)
   }
+  // Desperado (ENGSK1208, 2026-12-08, owner 23:16, DESP1-1): at 25% of its Health or less (the exact share, as Rage reads its half) it
+  // strikes twice (Twin Strike's second swing) and takes 2x damage (Fragile's multiplier, fragileNow; never 4x beside Fragile).
+  function desperadoOn(card){ return !!(card && card.hp > 0 && card.maxHp > 0 && effectsOf(card).desperado && card.hp / card.maxHp <= 0.25); }
+  function fragileNow(e, card){ return !!(e.fragile || (card && (card.brittle > 0 || desperadoOn(card)))); }
   // Backstab's edge (2026-10-23, package EN, owner D21): true when the unit t it strikes is worse at combat right now: Blind, Stunned,
   // Frozen, Asleep, Confused, Tipsy, Staggered, Paralyzed, Bound, Webbed or turned to stone (BACKSTAB_STATUSES), or the attacker has an edge
   // on it: t would swing blind in the dark (Dark-blind, Sun-shy, Night-blind: sightMiss) while the attacker sees.
@@ -2651,18 +2655,20 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // Tailwind turns still come before the main order. Haste (user: "Speed +2, adjacent allies Speed +1"): +2 for itself and +1
   // for the units beside it in its row, while it lives. Worked out afresh with the round's other situational stats (see
   // syncPhaseStats, which runs at every round start and after every arrival). c.speed is the live value (for the board's badge).
+  // Hasten (ENGSK1208, 2026-12-08, owner 23:16: "Haste - Becomes Hasten, gives people 'Quick'"; the key stays haste): while it lives, it and
+  // its adjacent allies are Quick (c._hasteQuick; swingSpeedOf: the higher of 2 and their Speed). Was Haste's Speed +2 self / +1 adjacent.
   function computeSpeeds(players){
     [1,2].forEach(pid=>{ const pl = players && players[pid]; if(!pl || !pl.row) return;
-      const cards = upkeepUnitsOf(pl), add = new Map(); /* + a raid's middle / back rows (2026-10-19, RR) */
+      const cards = upkeepUnitsOf(pl), quick = new Set(); /* + a raid's middle / back rows (2026-10-19, RR) */
       if(cards.some(c=> c && !c.gap && c.hp > 0 && !c.cageOf && effectsOf(c).haste)){
-        // 2026-10-22 (package GD2, GD-1): Haste's +1 goes to its adjacent allies (adjacentOf: + in front / behind, and a middle / back-row
-        // Haste unit's own row, in a raid). Off the raid board this is the front row's left / right, as before.
-        cards.forEach(c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || !effectsOf(c).haste) return;
-          adjacentOf(pl, c).forEach(n=>{ if(n && !n.gap && n.hp > 0) add.set(n, (add.get(n)||0) + 1); }); });
+        // 2026-10-22 (package GD2, GD-1): adjacentOf: + in front / behind, and a middle / back-row unit's own row, in a raid.
+        cards.forEach(c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || !effectsOf(c).haste) return; quick.add(c);
+          adjacentOf(pl, c).forEach(n=>{ if(n && !n.gap && n.hp > 0) quick.add(n); }); });
       }
       cards.forEach(c=>{ if(!c || c.gap) return; const e = effectsOf(c);
-        const v = (Number(e.speed)||0) + (e.haste ? 2 : 0) + (add.get(c)||0);
-        if(v || c.speed) c.speed = v; });
+        const v = Number(e.speed)||0;
+        if(v || c.speed) c.speed = v;
+        if(quick.has(c)) c._hasteQuick = true; else if(c._hasteQuick) c._hasteQuick = false; });
     });
   }
   // 2026-10-17: one rule for the whole main order. A unit's swing goes at its Speed (c.speed above: its own Speed, Haste, a Haste ally
@@ -2683,7 +2689,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const BLITZ_SPEED = 10;
   // BIOME3 (2026-12-06, owner 21:44: "if a unit gains quick (speed = 2) while it has speed >2, it stacks like ... Max(N, 2)"): Quick swings at
   // the higher of its Speed and 2, never lower (was Speed + 2). Blitz still adds its 10.
-  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = (e.quick && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
+  function swingSpeedOf(c){ const e = effectsOf(c); const quickNow = ((e.quick || (c && c._hasteQuick) /* Hasten (ENGSK1208) */) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0); const sp = Number(c && c.speed)||0; return e.blitz ? sp + BLITZ_SPEED : quickNow ? Math.max(sp, 2) : sp; }
   // POWDER1 (2026-11-17, owner 11-17 17:32, OWN-1117-1: "Powders would be Speed -1 actions"): a powder puff (POWDERS) goes at -1, after the arrows.
   const POWDER_SPEED = -1;
   function shotSpeedOf(c, fam){ const e = effectsOf(c); return e.blitz ? BLITZ_SPEED : fam === 'powder' ? POWDER_SPEED : (fam === 'bolt' || (fam !== 'arrow' && BOLT_SHOT_KEYS.some(k=> e[k]))) ? SHOT_SPEED : 0; }
@@ -3665,7 +3671,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const e = (CARD_DEFS[defId] && CARD_DEFS[defId].effects) || {};
     if(rf === 0) mods.push('immune'); else if(rf < 1) mods.push('resist');
     if(wf > 1) mods.push('weak');
-    if(e.fragile || (card && card.brittle > 0) /* DEC20-SKILLS: Embrittle's Fragile */) mods.push('fragile');
+    if(fragileNow(e, card) /* DEC20-SKILLS: Embrittle's Fragile; ENGSK1208: Desperado's */) mods.push('fragile');
     if(e.sturdy || (card && card.hardened > 0) /* FOCUS2: Harden's Sturdy */) mods.push('sturdy');
   }
   let lastHitMods = null;
@@ -6543,7 +6549,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // passive (Fragile, Feeble, Mighty, Sturdy) stays x2 / x0.5. Vulnerable and Feeble are physical (Cleanse removes them).
   const TOKEN_CAP = 3;
   function addTokens(c, fld, n){ c[fld] = Math.min(TOKEN_CAP, (c[fld] || 0) + Math.max(0, Number(n) || 0)); c['_' + fld + 'JustSet'] = true; return c[fld]; }
-  function eng50VulnUse(card){ if(!card || !(card.vulnerable > 0)) return 1; const e = (CARD_DEFS[card.defId] || {}).effects || {}; return (e.fragile || card.brittle > 0) ? 1 : 2; }
+  function eng50VulnUse(card){ if(!card || !(card.vulnerable > 0)) return 1; const e = (CARD_DEFS[card.defId] || {}).effects || {}; return fragileNow(e, card) ? 1 : 2; } // + Desperado (ENGSK1208)
   // The keyword shorthands (trigsOf appends them to a card's own triggers; memoised per effects object, like Kin Rally's).
   // ENG50 (2026-11-17): + Rend N = On Hit: Rend N (Vulnerable N on the target), Enfeeble N = On Hit: Enfeeble N (Feeble on it); 1 by default.
   // 2026-11-27 (SKILLS3-B, SKILLS3-10): the ⬆️ / 💀 forms (kinds "when" in canonical/skill-params.json): a foe's status on the enemy facing it
@@ -6660,7 +6666,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // ==== end of Package SK1 ===========================================================================================================
   // ==== 2026-10-17 skills (user's notes, 20:19): Reflect, Vanguard, Web, Bloodlust (rework), Carrion, Hoard, Venom Master, Fletcher,
   // Herbalist, Shatter. Every number has a default (S17_DEF), used when the card stores `true`.
-  const S17_DEF = {vanguard:1, web:1, carrion:2, hoard:2, venomMaster:1, fletcher:1, herbalist:1, shatter:2};
+  const S17_DEF = {vanguard:1, web:1, carrion:1 /* ENGSK1208 (2026-12-08, owner 23:16: "Default: Carrion - On any death, {Heal self 1}"; was 2, on no card) */, hoard:2, venomMaster:1, fletcher:1, herbalist:1, shatter:2};
   const s17N = (src, k)=> numN((src && src.effects ? src.effects : effectsOf(src))[k], S17_DEF[k]);
   // Reflect (2026-10-17, user: "Add a new skill Reflect: that reflects ranged skills back at a random enemy unit."): a shot aimed at
   // a Reflect unit bounces off it and flies at a random unit on the shooter's side instead (their castle if they have none), as the
@@ -6728,9 +6734,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function bloodlustHalves(att, target){ return !!(att && effectsOf(att).bloodlust && (!target || isStructureCard(target))); } // target null = the castle
   // Carrion N (2026-10-17, user: "Heal when anything dies = no name; for Carcasse eater"): whenever another unit dies (either side),
   // it heals N. Called from removeDeadCardsPass for each death.
+  // ENGSK1208 (2026-12-08, owner 23:16: "Carrion - takes over Harbinger's role. Default: Carrion - On any death, {Heal self 1}. Non-default:
+  // Carrion - On any death, {action}."): Carrion {action} ("carrion": {"do": {...}}, flat carrionDo) runs its action as an On Any Death trigger
+  // instead (sk3Trigs); the plain Carrion N keeps this heal. Harbinger N is Carrion {Empower self +N/+N, 3 a round} (its key still plays).
+  function carrionAct(e){ const a = e && e.carrion && e.carrionDo; return a && typeof a === 'object' && a.do ? a : null; }
   function carrionFeed(players, sideOf, dead, events){
     for(const pid of [1,2]){ const pl = players[pid]; if(!pl) continue;
-      for(const c of upkeepUnitsOf(pl)){ if(!c || c.gap || c === dead || !(c.hp > 0) || c.cageOf || !effectsOf(c).carrion) continue; /* + a raid's middle / back rows (2026-10-19, RR) */
+      for(const c of upkeepUnitsOf(pl)){ if(!c || c.gap || c === dead || !(c.hp > 0) || c.cageOf || !effectsOf(c).carrion || carrionAct(effectsOf(c))) continue; /* + a raid's middle / back rows (2026-10-19, RR) */
         const healed = applyHeal(c, s17N(c, 'carrion'), sideOf(pid), events);
         if(healed > 0 && recordEvents && events) events.push({type:'statusFx', kind:'carrion', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetSide:sideOf(pid), targetDefId:c.defId, targetUid:c.uid, amount:healed, fromUid:dead.uid}); } }
     sk2ScavengeFeed(players, sideOf, dead, events); // Package SK2 (2026-10-19): Scavenge counts the same deaths
@@ -6835,6 +6845,17 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const nb = adjacentOf(foe, carrier).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf && !poisonProof(c));
           if(!nb.length) continue; const t = nb.length > 1 ? nb[Math.floor(rnd()*nb.length)] : nb[0]; addPoison(t, 1);
           if(recordEvents && events) events.push({type:'statusFx', kind:'proliferate', side:sideOf(pid), attDefId:src.defId, attUid:src.uid, fromUid:carrier.uid, fromDefId:carrier.defId, targetSide:sideOf(otherId(pid)), targetDefId:t.defId, targetUid:t.uid, amount:1, total:t.poison}); } }); });
+  }
+  // Miasma N (ENGSK1208, 2026-12-08, owner 23:16: "Increase the number of affected creatures' status tokens by 1"): from round 2, at each round
+  // start while it is on the board (Waiting too), every enemy unit holding status tokens gets +N on each count it holds (MIASMA_KEYS; no new
+  // status; Vulnerable / Feeble keep their cap of 3). Enemies only, as Proliferate (the engine's status-spreading skill). One event a unit.
+  const MIASMA_KEYS = ['poison', 'bleed', 'burn', 'decay', 'corrode', 'frozen', 'exploit', 'vulnerable', 'feeble'];
+  function miasmaTick(players, sideOf, events){
+    [1,2].forEach(pid=>{ const me = players[pid], foe = players[otherId(pid)]; if(!me || !foe) return;
+      liveRowsOf(me).filter(c=> !c.cageOf && effectsOf(c).miasma).forEach(src=>{ const n = numN(effectsOf(src).miasma, 1);
+        liveUnits(foe).forEach(t=>{ const keys = MIASMA_KEYS.filter(k=> (Number(t[k]) || 0) > 0); if(!keys.length) return; const totals = {};
+          keys.forEach(k=>{ t[k] = (k === 'vulnerable' || k === 'feeble') ? Math.min(TOKEN_CAP, t[k] + n) : t[k] + n; totals[k] = t[k]; });
+          if(recordEvents && events) events.push({type:'statusFx', kind:'miasma', side:sideOf(pid), attDefId:src.defId, attUid:src.uid, targetSide:sideOf(otherId(pid)), targetDefId:t.defId, targetUid:t.uid, amount:n, totals}); }); }); });
   }
   // Field Breaker N: when it arrives, the field's round-start effects (fieldEffects2Tick, Swamp Fever, the Tide-spout and the volcano's
   // hazards) stop for the next N rounds, for both sides. Day and night, the Tide, Darkness, wind and a played field card go on.
@@ -7035,13 +7056,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     'nursing', 'cure', 'kingSlayer', 'demolisher', 'predator', 'brittle', 'web', 'prayerWard', 'shieldwall', 'banner', 'herald', 'harbinger', 'corpsefeeder', 'stench',
     'proliferate', 'carrion', 'venomMaster', 'fletcher', 'herbalist', 'spiteful', 'retribution'];
   const SK3_ACTIONS = ['duplicate', 'devourGrave', 'buffAll', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'vulnerable', 'barrage', 'smokeScreen', 'magnet', 'graveCall'];
-  const SK3_KW = ['spawner', 'harbinger', 'corpsefeeder', 'warcry', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'prepare' /* PREPARE1 (2026-12-02) */];
+  const SK3_KW = ['spawner', 'harbinger', 'corpsefeeder', 'warcry', 'stench', 'silence', 'stymie', 'exhaust', 'petrify', 'prepare' /* PREPARE1 (2026-12-02) */, 'carrionDo' /* ENGSK1208 */];
   const sk3N = (e, k)=> numN(e && e[k], SK3_DEF[k]);
   function sk3Sig(e){ let s = ''; for(const k of SK3_KW) if(e[k]) s += k + ':' + JSON.stringify(e[k]) + ';'; return s; }
   // The keywords' triggers (appended to the card's own by trigsOf).
   function sk3Trigs(e, list){
     if(e.spawner){ const sp = typeof e.spawner === 'string' ? {defId: e.spawner} : e.spawner; if(sp && sp.defId) list.push({on:'perTurn', do:'spawnCard', defId: sp.defId, count: Math.max(1, Number(sp.count)||1), near:true, keyword:'spawner'}); }
     if(e.harbinger){ const n = sk3N(e, 'harbinger'); list.push({on:'onAnyDeath', do:'buff', who:'self', amount:n, amount2:n, capPerRound: SK3_DEF.harbingerCap, keyword:'harbinger'}); }
+    { const ca = carrionAct(e); if(ca) list.push(Object.assign({}, ca, {on:'onAnyDeath', keyword:'carrion'})); } // Carrion {action} (ENGSK1208, 2026-12-08)
     if(e.corpsefeeder){ const n = sk3N(e, 'corpsefeeder'); list.push({on:'perTurn', do:'devourGrave', amount:n, amount2:n, keyword:'corpsefeeder'}); }
     if(e.warcry){ const n = sk3N(e, 'warcry'); list.push({on:'onSpawn', do:'buffAll', who:'ally', amount:n, amount2:n, keyword:'warcry'}); }
     if(e.stench) list.push({on:'onSpawn', do:'stench', who:'enemy', sub:'area', amount: sk3N(e, 'stench'), keyword:'stench'});
@@ -12581,7 +12603,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // Double Time (ENG27, 2026-11-06, owner item 20: "performs its actions twice"): its swing twice, as Twin Strike's (and its shots twice,
       // fireShotsOf). Each swing runs its own On Attack triggers (owner: "Multi-attackers ... trigger on-attack triggers multiple times"; the
       // second swing re-enters this loop, so they always did).
-      if(attDef.effects && (frenzyNow || attDef.effects.twinStrike || attDef.effects.doubleTime) && a.att.hp>0 && !a.att._frenziedThisRound && !quietStills(a.att, mySide, events, frenzyNow ? 'frenzy' : attDef.effects.doubleTime && !attDef.effects.twinStrike ? 'doubleTime' : 'twinStrike')){
+      const desperadoNow = desperadoOn(a.att); // Desperado at 25% or less: Twin Strike's second swing (ENGSK1208, 2026-12-08, DESP1-1)
+      if(attDef.effects && (frenzyNow || attDef.effects.twinStrike || attDef.effects.doubleTime || desperadoNow) && a.att.hp>0 && !a.att._frenziedThisRound && !quietStills(a.att, mySide, events, frenzyNow ? 'frenzy' : attDef.effects.doubleTime && !attDef.effects.twinStrike ? 'doubleTime' : 'twinStrike')){
         a.att._frenziedThisRound = true;
         // VFX/SFX coverage audit (2026-09-21): Frenzy's bonus swing used to be a pure engine-
         // internal decision with no event at all — it replayed as an indistinguishable ordinary
@@ -12589,7 +12612,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Frenzy" as opposed to just being a second attacker further down the queue. A dedicated
         // 'frenzy' event gives the front end something to flourish right before that second swing
         // animates.
-        if(recordEvents && events) events.push({type:'frenzy', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, twin:!frenzyNow});
+        if(recordEvents && events) events.push({type:'frenzy', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, twin:!frenzyNow, desperado: (desperadoNow && !frenzyNow && !attDef.effects.twinStrike && !attDef.effects.doubleTime) || undefined});
         frenziedAgain = true;
       }
       // Encore {conditions} (ENG27, 2026-11-06, owner item 20: "under the conditions, does the action again"): once a round, after its last

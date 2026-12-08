@@ -2489,3 +2489,16 @@ Owner 12-07 08:26 ("beefup the sfx"). Audit: `docs/design/sfx4-2026-12-08.md` (1
 | Cure (`statusFx cure`) | `cureRinse` | a rinse and a clean ping | `cleanseTone` |
 | Guardian (`hit` with `guardianRedirect`) | `guardianBlock` | a wooden thunk and a steady note | (layered on the hit, once a round) |
 | Poison Barbs (`thorns` from a barbs unit) | `barbsSting` | a prick and a venom drip | `thornsTone` |
+
+## 2026-12-08 (package ENGSK1208): Desperado, Hasten, Miasma, Carrion {action}
+Owner 23:16. Every look and sound is an existing one; no new cue.
+
+| Skill (event) | Look | Sound |
+|---|---|---|
+| Desperado, second swing (`frenzy`, `twin`, `desperado: true`) | Twin Strike's: the "⚔⚔ Twin Strike!" float, `FX.V.twinSlash` blades, `rageFlare` | `twinShing` |
+| Desperado, 2x taken (the `hit`'s `mods` carry `fragile`) | Fragile's damage-number mark 🦴 | `markFragile` |
+| Desperado / Miasma chips | the generic skill pip (`eng28GenericPips`): 🤠 / 🤮 with the registry line as its tip | none |
+| Hasten (swing order only, no event) | its 🏃 chip, the registry line as its tip (was "Speed +2, adjacent allies Speed +1"); the Speed badge no longer adds 2 | none |
+| Miasma (`statusFx miasma`, `totals` per status) | the replayed unit's status counts set to `totals`, a "🤮 +N" float (poison colour), a log line (`ui.engsk1208-log-miasma`) | Proliferate's `poisonApply` |
+| Carrion N (`statusFx carrion`) | unchanged: "🦴 +N" heal float, its log line | unchanged |
+| Carrion {action} (`triggerFired` onAnyDeath, keyword `carrion`) | the action's own look (an Empower's buff float ...) | the action's own cue |

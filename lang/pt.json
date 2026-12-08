@@ -5354,5 +5354,18 @@
  "Drop chance per win:": "Chance de espólio por vitória:",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "Uma moeda decide cada ação. Se colhe: sem golpe e sem Ao golpear. Lenhador soma.",
  "Pass": "Passar",
- "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "Ao emergir, pega a arma inimiga caída mais próxima; os seus golpes roubam a arma de uma unidade. Não se já tiver uma."
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "Ao emergir, pega a arma inimiga caída mais próxima; os seus golpes roubam a arma de uma unidade. Não se já tiver uma.",
+ "Desperado": "Desesperado",
+ "At a quarter of its Health or less: strikes twice and takes double damage.": "Com um quarto da Vida ou menos: ataca duas vezes e sofre dano em dobro.",
+ "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).": "O primo imprudente de Fúria: a partir de um quarto da Vida ataca duas vezes (como Golpe duplo) e cada golpe recebido conta em dobro (como Frágil, nunca mais).",
+ "Hasten": "Apressar",
+ "It and the allies beside it are Quick (they swing at Speed {n}).": "Ele e os aliados ao lado são Rápidos (atacam com Velocidade {n}).",
+ "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.": "Apressar substitui o bônus de Velocidade de Pressa. Uma unidade já mais rápida que Velocidade {n} mantém a sua.",
+ "Miasma": "Miasma",
+ "Each round: every enemy with status tokens gets {n} more of each.": "A cada ronda: cada inimigo com marcadores de estado ganha {n} a mais de cada.",
+ "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.": "A partir da segunda ronda, no início de cada ronda, enquanto estiver no tabuleiro (em Espera também). Só crescem os estados que o inimigo já tem (Veneno, Sangramento, Queimadura, Decomposição, Corrosão, Congelamento, Explorar, Vulnerável, Fraco); Vulnerável e Fraco mantêm o seu limite.",
+ "When any other unit dies: heals {n}.": "Quando outra unidade morre: cura {n} em si.",
+ "When any other unit dies: {action}.": "Quando outra unidade morre: {action}.",
+ "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.": "Contam as mortes dos dois lados. Carniça assume o papel de Presságio: uma Carniça com uma ação executa-a em vez da cura; Presságio lê-se como Carniça com Fortalecer a si, no máximo três vezes por ronda.",
+ "{att}'s Miasma: {name}'s statuses grow by {n}.": "Miasma de {att}: os estados de {name} aumentam em {n}."
 }

@@ -3657,6 +3657,19 @@ syncLateSkillDefs();
 // the Test Kit (retired). A card that still holds one (a live cloud edit, a hero) reads as its survivor (BramblewoodSkillParams.retire in buildCardDefs).
 { const r = ((typeof BramblewoodSkillParams !== 'undefined' && BramblewoodSkillParams) || {}).RETIRED, gone = new Set(Array.isArray(r) ? r : []); [PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(p=>{ if(p && gone.has(p.key)) p.retired = true; })); }
 Object.assign(SKILL_ICON, {weaponMaster:'🛡️⚔️', pry:'🪝'}); // (🔧 is SK2's Repair)
+// 2026-12-08 (ENGSK1208, owner 23:16; rules in bramblewood-engine.js desperadoOn / computeSpeeds / miasmaTick / carrionAct, prices in
+// canonical/skill-costs.json): Desperado, Hasten (key haste, live again), Miasma N, Carrion {action} (Harbinger retired into it: RETIRE).
+PASSIVE_DEFS.push(
+  {key:'desperado', category:'passive', label:TX('ui.skn-desperado'), kind:'boolean', desc:()=> TX('ui.sk-desperado'), codexNote:TX('ui.sk-desperado-codex')},
+  {key:'miasma', category:'passive', label:TX('ui.skn-miasma'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-miasma', {n: numOr(v, 1)}), codexNote:TX('ui.sk-miasma-codex'), get:e=> e.miasma ? numOr(e.miasma, 1) : undefined});
+syncLateSkillDefs();
+function engsk1208CarrionText(v, e){ const a = e && e.carrionDo && typeof e.carrionDo === 'object' && e.carrionDo.do ? e.carrionDo : null;
+  return a ? TX('ui.sk-carrion-do', {action: (triggerDetailText(Object.assign({}, a, {on:'onAnyDeath'})) || a.do).replace(/\.$/, '')}) : TX('ui.sk-carrion', {n: numOr(v, 1)}); }
+[PASSIVE_DEFS, SKILL_DEFS].forEach(list=>{
+  sk1Patch(list, 'haste', {label:TX('ui.skn-hasten'), desc:()=> TX('ui.sk-hasten', {n: 2}), codexNote:TX('ui.sk-hasten-codex', {n: 2}), retired:false});
+  sk1Patch(list, 'carrion', {defaultValue:1, desc:(v, n, e)=> engsk1208CarrionText(v, e), codexNote:TX('ui.sk-carrion-codex'), get:e=> e.carrion ? numOr(e.carrion, 1) : undefined}); });
+Object.assign(SKILL_TEXT, {haste: ()=> TX('ui.sk-hasten', {n: 2}), carrion: (v, n, e)=> engsk1208CarrionText(v, e)});
+Object.assign(SKILL_ICON, {desperado:'🤠', miasma:'🤮'});
 Object.assign(SKILL_TEXT, {mimic: ()=> TX('ui.sk-mimic')}); // Package MT (2026-10-21): Mimic's card line
 // Package EV (2026-10-21): the Evolute, Stem and Chrysalis card lines
 Object.assign(SKILL_TEXT, {evolute: ()=> TX('ui.sk-evolute'), evoluteAlpha: ()=> TX('ui.sk-evolute-alpha'), evoluteOmega: ()=> TX('ui.sk-evolute-omega'), stem: ()=> TX('ui.sk-stem'),
@@ -7630,6 +7643,7 @@ function sk1LogText(ev, nm){
   if(ev && ev.type === 'statusFx' && ev.kind === 'skitter') return {cls:'', text:TX('ui.eng23-log-skitter', {name: nm(ev.attDefId)})};
   if(ev && ev.type === 'statusFx' && ev.kind === 'grantFastForward') return {cls:'', text:TX('ui.eng23-log-ff', {name: nm(ev.targetDefId), n: ev.amount||1})};
   if(ev && ev.type === 'statusFx' && ev.kind === 'prepare') return {cls:'', text:TX('ui.eng1202-log-prepare', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})}; // PREPARE1 (2026-12-02)
+  if(ev && ev.type === 'statusFx' && ev.kind === 'miasma') return {cls:'poison', text:TX('ui.engsk1208-log-miasma', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})}; // ENGSK1208 (2026-12-08)
   if(!ev || ev.type !== 'statusFx') return null;
   const s = n=> n === 1 ? '' : 's';
   if(ev.kind === 'spellward' || ev.kind === 'spellshield') return {cls:'', text:TX('ui.log-spellward', {att: nm(ev.attDefId), name: nm(ev.targetDefId)})}; // GD2 (2026-10-22); Spellward (EN, 2026-10-23)
@@ -7666,6 +7680,8 @@ function sk1Vfx(ev){
   if(ev.kind === 'grantFastForward'){ if(rc) rc.ffCounters = (rc.ffCounters||0) + (ev.amount||1); fl(el, `⏩ +${ev.amount||1}`, 'quick'); refresh(ev.targetUid); return; }
   // PREPARE1 (2026-12-02): the ally's Wait ring ticks down as a waitTick does, with a float of the Wait taken
   if(ev.kind === 'prepare'){ if(rc) rc.wait = ev.wait; fl(el, `⏳ -${ev.amount||1}`, 'quick'); snd('waitTickTone'); try{ updateCardWaitDisplay(ev.targetUid, ev.wait); }catch(e){} return; }
+  // ENGSK1208 (2026-12-08): Miasma's growth: each status count it raised (ev.totals) on the replayed unit, a float and Proliferate's poisonApply sound
+  if(ev.kind === 'miasma'){ if(rc && ev.totals) Object.keys(ev.totals).forEach(k=>{ rc[k] = ev.totals[k]; }); fl(el, `🤮 +${ev.amount||1}`, 'poison'); snd('poisonApply'); refresh(ev.targetUid); return; }
   if(ev.kind === 'skitter'){ fl(el, `🐾 ${TX('ui.eng23-skitter-name')}`, 'quick'); return; }
   if(ev.kind === 'aimedBolt'){ const from = hqTileEl(ev.side), to = ev.castle ? hqTileEl(ev.targetSide) : el; if(from && to) try{ spawnProjectile(from, to, '🏹'); }catch(e){} return; }
   if(ev.kind === 'exploit'){ if(rc) rc.exploit = (rc.exploit||0) + (ev.amount||1); fl(el, TX('ui.float-exploit'), 'debuff'); snd('exposeTone'); refresh(ev.targetUid); return; }
@@ -10667,9 +10683,9 @@ function abilityBadges(d, bopts){
   if(e.loyal || e.loyalGrant) put('loyal', `<span class="ab-sk${zeitLitNow('loyal', bopts) ? ' zeit-live' : ''}" data-sk="loyal">${iconHTML('loyal', '🎖️')}</span>`); if(e.usurper || e.usurperGrant) put('usurper', `<span class="ab-pair${zeitLitNow('usurper', bopts) ? ' ab-sk zeit-live' : ''}" data-sk="usurper">${iconHTML('usurper', '👑')}<i>🗡️</i></span>`); // ENG25 (2026-11-05, #7): lit while on
   if(e.shell) put('shell', `<span title="Shell">${iconHTML('shell', '🐢')}${n1(e.shell)}</span>`); if(e.pitchfork) put('pitchfork', `<span title="Pitchfork: one swing, 4 prongs, half Attack each">${iconHTML('pitchfork', '🍴')}</span>`); if(e.trident) put('trident', `<span title="Trident: one swing, full Attack in front, half beside it">${iconHTML('trident', '🔱')}</span>`); if(e.octolash) put('octolash', `<span title="Octolash: the 8 nearest enemy units">${iconHTML('octolash', '🐙')}</span>`);
   // 2026-10-14 skills. Speed shows the live value on the board (c.speed: its own Speed, Haste, and a Haste ally beside it).
-  { const lv = bopts && bopts.live && bopts.live.speed != null ? Number(bopts.live.speed)||0 : (Number(e.speed)||0) + (e.haste ? 2 : 0);
+  { const lv = bopts && bopts.live && bopts.live.speed != null ? Number(bopts.live.speed)||0 : (Number(e.speed)||0); /* ENGSK1208 (2026-12-08): Hasten gives Quick, no Speed */
     if(lv) put('speed', `<span class="ab-speed" title="Speed ${lv}: the fastest units swing first">🐇${lv}</span>`); }
-  if(e.haste) put('haste', `<span title="Haste: Speed +2, adjacent allies Speed +1">${iconHTML('haste', '🏃')}</span>`);
+  if(e.haste){ const t = eng28PipTip('haste', e.haste, e, ''); put('haste', `<span title="${escapeAttr(t)}">${iconHTML('haste', '🏃')}</span>`); } // ENGSK1208 (2026-12-08): Hasten's registry line (was Haste's Speed +2 / +1)
   if(e.rabid) put('rabid', `<span title="Rabid ${numOr(e.rabid, 2)}: hits add ${numOr(e.rabid, 2)} Poison; Swimmers and water hit it for double">${iconHTML('rabid', '🤬')}${numOr(e.rabid, 2) === 2 ? '' : numOr(e.rabid, 2)}</span>`); // Rabid N (2026-10-16 skill audit)
   if(e.cower) put('cower', eng15CowerChip(e, !!(bopts && bopts.live && bopts.live.cowering))); // ENG15 (2026-10-31, FF6): lit, with its Armor, only while it cowers
   if(e.ghost) put('ghost', `<span title="Ghost: normal attacks pass through it">${iconHTML('ghost', '👻')}</span>`);

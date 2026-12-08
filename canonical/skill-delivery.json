@@ -439,7 +439,9 @@
   "crack": "none",
   "excavate": "none",
   "prepare": "none",
-  "huge": "none"
+  "huge": "none",
+  "desperado": "none",
+  "miasma": "none"
  },
  "swing": [
   "boomerang",
@@ -625,6 +627,8 @@
   "crack": "MAPORDER1-E (2026-12-01): rides every hit and shot (SKILLDIST1: a drop shot carries it); strips Shield before the damage",
   "excavate": "MAPORDER1-E (2026-12-01): On Play, Revive's Fossil kind: no hit of its own",
   "prepare": "PREPARE1 (2026-12-02): On Play, a waiting ally loses Wait: no hit of its own",
-  "huge": "HUGE1 (2026-12-02): a body two slots wide: no hit of its own (its swing is the plain lane attack)"
+  "huge": "HUGE1 (2026-12-02): a body two slots wide: no hit of its own (its swing is the plain lane attack)",
+  "desperado": "ENGSK1208 (2026-12-08, DESP1-1): a state (Twin Strike's second swing and Fragile's 2x at a quarter Health or less): no hit of its own",
+  "miasma": "ENGSK1208 (2026-12-08): a round-start aura on the enemies' status counts: no hit of its own"
  }
 }

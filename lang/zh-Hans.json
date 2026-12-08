@@ -5353,5 +5353,18 @@
  "Drop chance per win:": "每场胜利的掉落几率：",
  "A coin flip picks each action. When it harvests, there is no swing and no On Strike. Lumberjack adds to it.": "每次行动由抛硬币决定。收获时：不攻击，不触发打击时。伐木工会加成。",
  "Pass": "跳过",
- "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "登场时，拿走最近的掉落敌方武器；它的命中会偷走单位的武器。已有武器时不会。"
+ "On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.": "登场时，拿走最近的掉落敌方武器；它的命中会偷走单位的武器。已有武器时不会。",
+ "Desperado": "亡命徒",
+ "At a quarter of its Health or less: strikes twice and takes double damage.": "生命不高于四分之一时：攻击两次，受到双倍伤害。",
+ "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).": "狂怒的鲁莽表亲：生命降至四分之一起，攻击两次（同双重打击），受到的每次攻击伤害翻倍（同脆弱，不再叠加）。",
+ "Hasten": "催促",
+ "It and the allies beside it are Quick (they swing at Speed {n}).": "自身及相邻友军获得敏捷（以速度{n}攻击）。",
+ "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.": "催促取代了急速的速度加成。速度已高于{n}的单位保持自身速度。",
+ "Miasma": "瘴气",
+ "Each round: every enemy with status tokens gets {n} more of each.": "每回合：每个带有状态标记的敌人，每种标记各加{n}。",
+ "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.": "从第二回合起，每回合开始时，只要它在场上（等待中也算）。只有敌人已有的状态会增加（中毒、流血、灼烧、腐朽、腐蚀、冰冻、破绽、易伤、虚弱）；易伤和虚弱仍有上限。",
+ "When any other unit dies: heals {n}.": "任何其他单位死亡时：自身治疗{n}。",
+ "When any other unit dies: {action}.": "任何其他单位死亡时：{action}。",
+ "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.": "双方的死亡都算。食腐者接替了凶兆的角色：带有动作的食腐者改为执行该动作而非治疗；凶兆即带有强化自身的食腐者，每回合最多三次。",
+ "{att}'s Miasma: {name}'s statuses grow by {n}.": "{att}的瘴气：{name}的状态各加{n}。"
 }

@@ -16431,7 +16431,15 @@
     "attack": 3,
     "health": 8,
     "effects": {
-      "harbinger": 1
+      "carrion": {
+        "do": {
+          "do": "buff",
+          "who": "self",
+          "amount": 1,
+          "amount2": 1,
+          "capPerRound": 3
+        }
+      }
     },
     "flavor": "Carries only Berserk -- gains permanent Attack whenever any ally dies -- and nothing else, for testing this one mechanic in isolation. Not for balance.",
     "locked": true,

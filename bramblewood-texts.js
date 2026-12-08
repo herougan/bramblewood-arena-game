@@ -4205,7 +4205,20 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uxg-road-tip": "🗺️ Road: your map of fights.",
   "ui.uxg-trek-tip": "🚐 Trek: a monthly pass with steady rewards.",
   "ui.uxg-map-hint": "⚡ Fights cost Energy (1 back every 5 min). Road is your map, Trek a monthly rewards pass.",
-  "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight."
+  "ui.uxh-field-q": "A field effect changes how the fight plays. Its details unlock once you meet it in a fight.",
+  "ui.skn-desperado": "Desperado",
+  "ui.sk-desperado": "At a quarter of its Health or less: strikes twice and takes double damage.",
+  "ui.sk-desperado-codex": "Rage's reckless cousin: from a quarter of its Health down it swings twice (as Twin Strike) and every hit on it does double (as Fragile, never more).",
+  "ui.skn-hasten": "Hasten",
+  "ui.sk-hasten": "It and the allies beside it are Quick (they swing at Speed {n}).",
+  "ui.sk-hasten-codex": "Hasten replaced Haste's Speed bonus. A unit already faster than Speed {n} keeps its own Speed.",
+  "ui.skn-miasma": "Miasma",
+  "ui.sk-miasma": "Each round: every enemy with status tokens gets {n} more of each.",
+  "ui.sk-miasma-codex": "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Vulnerable, Feeble); Vulnerable and Feeble keep their cap.",
+  "ui.sk-carrion": "When any other unit dies: heals {n}.",
+  "ui.sk-carrion-do": "When any other unit dies: {action}.",
+  "ui.sk-carrion-codex": "Deaths on either side count. Carrion took over Harbinger's role: a Carrion with an action does it instead of the heal; Harbinger reads as Carrion with Empower self, at most three a round.",
+  "ui.engsk1208-log-miasma": "{att}'s Miasma: {name}'s statuses grow by {n}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

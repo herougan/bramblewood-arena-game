@@ -31,7 +31,8 @@
   "type": "the shot's damage type: fire, ice, acid, poison, shock (default: a plain arrow, physical)",
   "form": "bolt = a bolt (Speed 1, before the rest swing); default an arrow (Speed 0, after the swings)",
   "every": "round = it delivers every round it is Ready (Delivery every round); default once",
-  "el": "the element it attunes: heat (fire, the default), cold (ice), acid, water, shock (lightning) (Attunement, SKILLS3-B)"
+  "el": "the element it attunes: heat (fire, the default), cold (ice), acid, water, shock (lightning) (Attunement, SKILLS3-B)",
+  "do": "the action in braces (Carrion {action}): a trigger action {do, who, amount ...}, run On Any Death instead of the heal (ENGSK1208)"
  },
  "families": {
   "diurnal": {
@@ -1167,6 +1168,24 @@
    "ability": null,
    "about": "Vulnerable N (shown as Vulnerable since ENG39; key exploit). lasts lasting = Scar (+N for good). (ENG39, decision DES2-3)"
   },
+  "carrion": {
+   "params": {
+    "do": "carrionDo"
+   },
+   "default": "On any death (another unit, either side): heal self 1",
+   "number": 1,
+   "stat": null,
+   "ability": {
+    "do": {
+     "do": "buff",
+     "who": "self",
+     "amount": 1,
+     "amount2": 1,
+     "capPerRound": 3
+    }
+   },
+   "about": "Carrion N = On Any Death: heal self N (default 1). do = Carrion {action}: that action On Any Death instead (any trigger action: {do, who, sub, amount ...}); Harbinger N is Carrion {Empower self +N/+N, 3 a round}. (ENGSK1208, 2026-12-08, owner 23:16)"
+  },
   "harbinger": {
    "params": {},
    "kinds": {
@@ -1178,7 +1197,7 @@
    "number": 1,
    "stat": null,
    "ability": null,
-   "about": "Harbinger N. who ally = Berserk (+N/+0 when an ally dies). (ENG39, decision DES2-3)"
+   "about": "Harbinger N. who ally = Berserk (+N/+0 when an ally dies). (ENG39, decision DES2-3) Retired into Carrion {Empower self +N/+N, 3 a round} (ENGSK1208, 2026-12-08, owner 23:16: \"Carrion - takes over Harbinger's role\"); the key still plays."
   },
   "twinStrike": {
    "params": {},
