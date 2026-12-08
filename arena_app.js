@@ -49617,7 +49617,8 @@ function fieldEffectOf(m){
 function fieldOverlayHTML(id){
   if(!id || id==='frozen' || !fxAtLeast('low')) return '';
   const n = fxAtLeast('high') ? 36 : 18;
-  if(id==='rain') return `<div class="field-fx field-rain" aria-hidden="true">${Array.from({length:n}, (_, k)=> `<i style="left:${(k*29)%100}%; animation-delay:-${((k*0.37)%1.2).toFixed(2)}s; animation-duration:${(0.7 + (k*0.13)%0.5).toFixed(2)}s"></i>`).join('')}</div>`;
+  // 2026-12-08 (PERF1208): rain drops fall by translate over --rh (the board's height; was top, a layout every frame)
+  if(id==='rain') return `<div class="field-fx field-rain" aria-hidden="true" style="--rh:${(document.getElementById('battlefieldEl') || {}).clientHeight || 520}px">${Array.from({length:n}, (_, k)=> `<i style="left:${(k*29)%100}%; animation-delay:-${((k*0.37)%1.2).toFixed(2)}s; animation-duration:${(0.7 + (k*0.13)%0.5).toFixed(2)}s"></i>`).join('')}</div>`;
   if(id==='fog') return `<div class="field-fx field-fog" aria-hidden="true"><span></span><span></span><span></span></div>`;
   if(id==='heatwave') return `<div class="field-fx field-heat" aria-hidden="true">${Array.from({length: Math.round(n/2)}, (_, k)=> `<i style="left:${(k*41)%100}%; animation-delay:-${((k*0.9)%5).toFixed(2)}s"></i>`).join('')}</div>`;
   if(id==='moon') return `<div class="field-fx field-moon" aria-hidden="true"><span class="fm-moon">🌕</span></div>`;
