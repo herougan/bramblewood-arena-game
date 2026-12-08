@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b95e063208d3', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'b60ee1abb6f0', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4982,28 +4982,32 @@ const Music2 = (()=>{
     return {L, ev, sting: !!P.sting};
   }
   let R = Math.random;
-  function osc(c, type, f, t, stop, det){ const o = c.createOscillator(); o.type = type; o.frequency.value = f; if(det) o.detune.value = det; o.start(t); o.stop(stop); return o; }
+  const ATK = 0.018;
+  const WAVES = {soft: [1, .45, .2, .09, .04, .018], reed: [1, .55, .3, .16, .07, .03], hollow: [1, 0, .28, 0, .08, 0, .025]}, waveOf = new WeakMap();
+  function wave(c, name){ let m = waveOf.get(c); if(!m) waveOf.set(c, m = {}); if(!m[name]){ const h = WAVES[name], im = new Float32Array(h.length + 1); h.forEach((x, i)=> im[i + 1] = x); m[name] = c.createPeriodicWave(new Float32Array(h.length + 1), im); } return m[name]; }
+  function osc(c, type, f, t, stop, det){ const o = c.createOscillator(); if(WAVES[type]) o.setPeriodicWave(wave(c, type)); else o.type = type; o.frequency.value = f; if(det) o.detune.value = det; o.start(t); o.stop(stop); return o; }
   function env(c, t, a, peak, end, rel){ const g = c.createGain(), p = g.gain, e = Math.max(t + a, end); p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + a); p.setValueAtTime(peak, e); p.setTargetAtTime(0, e, rel/3); return g; }
-  function decay(c, t, peak, tau){ const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 0.003); g.gain.setTargetAtTime(0, t + 0.003, tau); return g; }
+  const envStop = (t, a, end, rel)=> Math.max(t + a, end) + rel*1.7;
+  function decay(c, t, peak, tau, atk){ atk = atk || 0.003; const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + atk); g.gain.setTargetAtTime(0, t + atk, tau); return g; }
   function vib(c, t, stop, f, depth, delay, rate){ const l = osc(c, 'sine', rate, t, stop), g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(f*depth, t + delay); l.connect(g); return g; }
   function lowpass(c, f, q){ const b = c.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = f; b.Q.value = q || 0.5; return b; }
   function noise(c, nz, t, stop, type, f, q){ const n = c.createBufferSource(); n.buffer = nz; n.loop = true; const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; n.connect(b); n.start(t, R()*0.5); n.stop(stop); return b; }
-  function bowed(c, o, t, f, d, v, a, r, peak){ const end = t + d, stop = end + r*1.6, lp = lowpass(c, Math.min(5200, 500 + f*3)*(0.7 + 0.5*v), 0.4), g = env(c, t, a, peak*v, end, r), vb = vib(c, t, stop, f, 0.0035, a + 0.25, 4.6 + R()*0.8);
-    [-7, 7].forEach(det=>{ const s = osc(c, 'sawtooth', f, t, stop, det); vb.connect(s.frequency); s.connect(lp); }); lp.connect(g); g.connect(o); return stop; }
-  function pluck(c, o, t, f, v, type, tau, bright, peak){ const s = osc(c, type, f, t, t + tau*4), lp = lowpass(c, 1, 0.8), g = decay(c, t, peak*v, tau);
-    lp.frequency.setValueAtTime(Math.min(9000, f*bright)*(0.6 + 0.6*v), t); lp.frequency.setTargetAtTime(Math.max(200, f*1.5), t, tau*0.35); s.connect(lp); lp.connect(g); g.connect(o); return t + tau*4; }
+  function bowed(c, o, t, f, d, v, a, r, peak, det){ const end = t + d, stop = envStop(t, a, end, r), lp = lowpass(c, Math.min(2600, 400 + f*2.2)*(0.75 + 0.3*v), 0.5), g = env(c, t, a, peak*v, end, r), vb = vib(c, t, stop, f, 0.0035, a + 0.25, 4.6 + R()*0.8);
+    [-det, det].forEach(dt=>{ const s = osc(c, 'soft', f, t, stop, dt); vb.connect(s.frequency); s.connect(lp); }); lp.connect(g); g.connect(o); return stop; }
+  function pluck(c, o, t, f, v, type, tau, bright, peak, soft){ const stop = soft ? t + ATK + tau*4.8 : t + tau*4, s = osc(c, type, f, t, stop), lp = lowpass(c, 1, soft ? 0.7 : 0.8), g = decay(c, t, peak*v, tau, soft ? ATK : 0);
+    lp.frequency.setValueAtTime(soft ? Math.min(3000, f*bright*(0.6 + 0.4*v)) : Math.min(9000, f*bright)*(0.6 + 0.6*v), t); lp.frequency.setTargetAtTime(Math.max(200, f*1.5), soft ? t + ATK : t, tau*0.35); s.connect(lp); lp.connect(g); g.connect(o); return stop; }
   const INST = {
-    strings: (c, o, t, f, d, v)=> bowed(c, o, t, f, d, v, 0.09, 0.3, 0.085),
-    pad: (c, o, t, f, d, v)=> bowed(c, o, t, f, d, v, 0.7, 1.0, 0.045),
+    strings: (c, o, t, f, d, v)=> bowed(c, o, t, f, d, v, 0.09, 0.3, 0.085, 7),
+    pad: (c, o, t, f, d, v)=> bowed(c, o, t, f, d, v, 0.7, 1.0, 0.045, 11),
     flute(c, o, t, f, d, v, nz){ const end = t + d, stop = end + 0.25, g = env(c, t, 0.07, 0.11*v, end, 0.15), vb = vib(c, t, stop, f, 0.005, 0.45, 5.1), s = osc(c, 'sine', f, t, stop), tr = osc(c, 'triangle', f, t, stop), tg = c.createGain(), ng = c.createGain();
       tg.gain.value = 0.22; ng.gain.value = 0.12; vb.connect(s.frequency); vb.connect(tr.frequency); s.connect(g); tr.connect(tg); tg.connect(g); noise(c, nz, t, stop, 'bandpass', Math.min(9000, f*2), 1.2).connect(ng); ng.connect(g); g.connect(o); return stop; },
-    oboe(c, o, t, f, d, v){ const end = t + d, stop = end + 0.2, g = env(c, t, 0.05, 0.075*v, end, 0.12), vb = vib(c, t, stop, f, 0.004, 0.35, 5.4), s = osc(c, 'sawtooth', f, t, stop), pk = c.createBiquadFilter(), lp = lowpass(c, Math.min(3200, f*4.5)*(0.75 + 0.35*v));
-      pk.type = 'peaking'; pk.frequency.value = 1150; pk.Q.value = 1.4; pk.gain.value = 7; vb.connect(s.frequency); s.connect(pk); pk.connect(lp); lp.connect(g); g.connect(o); return stop; },
-    clarinet(c, o, t, f, d, v){ const end = t + d, g = env(c, t, 0.05, 0.07*v, end, 0.1), s = osc(c, 'square', f, t, end + 0.16), lp = lowpass(c, Math.min(2200, f*3)*(0.7 + 0.4*v)); s.connect(lp); lp.connect(g); g.connect(o); return end + 0.16; },
-    horn(c, o, t, f, d, v){ const end = t + d, stop = end + 0.3, g = env(c, t, 0.08, 0.09*v, end, 0.18), s = osc(c, 'triangle', f, t, stop), w = osc(c, 'sawtooth', f, t, stop, 4), wg = c.createGain(), lp = lowpass(c, 1, 0.6), top = Math.min(1600, f*4)*(0.6 + 0.5*v);
-      wg.gain.value = 0.3; lp.frequency.setValueAtTime(top*0.4, t); lp.frequency.linearRampToValueAtTime(top, t + 0.09); lp.frequency.setTargetAtTime(top*0.7, t + 0.09, 0.3); s.connect(lp); w.connect(wg); wg.connect(lp); lp.connect(g); g.connect(o); return stop; },
+    oboe(c, o, t, f, d, v){ const end = t + d, rel = 0.18, stop = envStop(t, 0.05, end, rel), g = env(c, t, 0.05, 0.075*v, end, rel), vb = vib(c, t, stop, f, 0.004, 0.35, 5.4), s = osc(c, 'reed', f, t, stop), pk = c.createBiquadFilter(), lp = lowpass(c, Math.min(2400, f*3.2)*(0.8 + 0.25*v), 0.6);
+      pk.type = 'peaking'; pk.frequency.value = 1150; pk.Q.value = 1; pk.gain.value = 4; vb.connect(s.frequency); s.connect(pk); pk.connect(lp); lp.connect(g); g.connect(o); return stop; },
+    clarinet(c, o, t, f, d, v){ const end = t + d, rel = 0.16, stop = envStop(t, 0.05, end, rel), g = env(c, t, 0.05, 0.07*v, end, rel), s = osc(c, 'hollow', f, t, stop), lp = lowpass(c, Math.min(2000, f*2.6)*(0.75 + 0.3*v), 0.5); s.connect(lp); lp.connect(g); g.connect(o); return stop; },
+    horn(c, o, t, f, d, v){ const end = t + d, rel = 0.22, stop = envStop(t, 0.08, end, rel), g = env(c, t, 0.08, 0.09*v, end, rel), s = osc(c, 'triangle', f, t, stop), w = osc(c, 'soft', f, t, stop, 4), wg = c.createGain(), lp = lowpass(c, 1, 0.6), top = Math.min(1600, f*4)*(0.6 + 0.5*v);
+      wg.gain.value = 0.35; lp.frequency.setValueAtTime(top*0.4, t); lp.frequency.linearRampToValueAtTime(top, t + 0.09); lp.frequency.setTargetAtTime(top*0.7, t + 0.09, 0.3); s.connect(lp); w.connect(wg); wg.connect(lp); lp.connect(g); g.connect(o); return stop; },
     harp(c, o, t, f, d, v){ const tau = 0.35 + 0.5*Math.sqrt(220/f), h = osc(c, 'sine', f*2, t, t + tau*2), hg = decay(c, t, 0.025*v, tau*0.4); h.connect(hg); hg.connect(o); return pluck(c, o, t, f, v, 'triangle', tau, 10, 0.12); },
-    lute: (c, o, t, f, d, v)=> pluck(c, o, t, f, v, 'sawtooth', 0.28 + 0.2*Math.sqrt(220/f), 6, 0.07),
+    lute: (c, o, t, f, d, v)=> pluck(c, o, t, f, v, 'soft', 0.28 + 0.2*Math.sqrt(220/f), 4, 0.075, true),
     pizz: (c, o, t, f, d, v)=> pluck(c, o, t, f, v, 'triangle', 0.13, 5, 0.1),
     celesta(c, o, t, f, d, v){ [[1, 0.07, 1.1], [2, 0.022, 0.45], [4.02, 0.008, 0.18]].forEach(([k, a, tau])=>{ const s = osc(c, 'sine', f*k, t, t + tau*4), g = decay(c, t, a*v, tau); s.connect(g); g.connect(o); }); return t + 4.4; },
     bass(c, o, t, f, d, v){ const end = Math.max(t + d, t + 0.03), stop = end + 0.25, g = c.createGain(), p = g.gain, pk = 0.2*v, s = osc(c, 'sine', f, t, stop), tr = osc(c, 'triangle', f, t, stop), tg = c.createGain(), lp = lowpass(c, 520);
@@ -5041,7 +5045,7 @@ const Music2 = (()=>{
         res({buf, N, loop: !plan.sting, L: plan.L, gain: Math.min(TARGET_RMS/rms, 0.9/Math.max(pk, 1e-9)), rms, peak: pk, events: ev.length, buildMs: built, ms: Date.now() - t0}); }, rej);
     }catch(err){ rej(err); } }));
   }
-  return {render, arrange, chordsOf, tokens, midiOf};
+  return {render, arrange, chordsOf, tokens, midiOf, voices: INST};
 })();
 const MAP_MUSIC = {
   mwg:'map_water', mbb:'map_sky', mjr:'map_swamp', mif:'map_snow',
@@ -5072,9 +5076,9 @@ function songbookPlace(){
 }
 const Songbook = (()=>{
   const C = ()=> (typeof SoundKit !== 'undefined' && SoundKit.audioContext) ? SoundKit.audioContext() : null;
-  const LEVEL = 0.5, CACHE_MAX = 30e6, FADE_OUT = 1.6, FADE_IN = 2.2, FREE_AFTER_MS = 60000;
+  const LEVEL = 0.5, CACHE_MAX = 30e6, FADE_OUT = 1.6, FADE_IN = 2.6, FIGHT_IN = 0.8, STEPS = 16, FREE_AFTER_MS = 60000;
   const NEXT = {menu:['road'], road:['battle', 'camp'], camp:['road'], battle:['victory', 'defeat'], boss:['victory', 'defeat']};
-  const cache = new Map(); let cur = null, master = null, lp = null, dl = null, preview = null, busy = null, failed = {}, quietSince = 0, pl2WasResults = false;
+  const cache = new Map(), live = new Set(); let cur = null, master = null, lp = null, dl = null, preview = null, busy = null, failed = {}, quietSince = 0, pl2WasResults = false;
   const level = key=> (SONGBOOK[key] || {}).slider === 'battle' ? battleMusicVolume() : menuMusicVolume();
   const idOf = key=>{ let lite = false; try{ lite = SoundKit.getReducedSound(); }catch(e){} return key + (lite ? '|lite' : ''); };
   function out(c){ if(master) return master; master = c.createGain(); master.gain.value = LEVEL; lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000; dl = c.createDelay(0.05); dl.delayTime.value = 0.008;
@@ -5083,20 +5087,23 @@ const Songbook = (()=>{
   function keep(id, r){ cache.delete(id); cache.set(id, r); for(const k of Array.from(cache.keys())){ if(bytes() <= CACHE_MAX) break; if(k !== id && !(cur && cur.id === k)) cache.delete(k); } }
   function fetch(id){ if(cache.has(id) || busy || failed[id]) return false; const [key, lite] = id.split('|'); busy = id;
     Music2.render(key, {lite: !!lite}).then(r=>{ busy = null; if(r) keep(id, r); else failed[id] = true; tick(); }, ()=>{ busy = null; failed[id] = true; }); return true; }
-  function voice(c, r, gain, fadeIn, dest, loop){ const src = c.createBufferSource(), v = c.createGain(), g = c.createGain(); src.buffer = r.buf;
+  function glide(p, to, secs, t){ const g = p.g.gain, a = Math.max(0, g.value || 0); g.cancelScheduledValues(t); g.setValueAtTime(a, t);
+    for(let k = 1; k <= STEPS; k++){ const s = Math.sin(k/STEPS*Math.PI/2); g.linearRampToValueAtTime(k === STEPS ? to : Math.sqrt(a*a + (to*to - a*a)*s*s), t + secs*k/STEPS); } }
+  function voice(c, r, gain, fadeIn, dest, loop){ const src = c.createBufferSource(), v = c.createGain(), g = c.createGain(), p = {src, v, g, norm: r.gain}; src.buffer = r.buf;
     if(loop){ src.loop = true; src.loopStart = 0; src.loopEnd = r.N / r.buf.sampleRate; }
-    v.gain.value = gain; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(r.gain, c.currentTime + fadeIn); src.connect(v); v.connect(g); g.connect(dest); src.start(c.currentTime + 0.02);
-    src.onended = ()=>{ try{ g.disconnect(); }catch(e){} }; return {src, v, g, norm: r.gain}; }
-  function fade(p, secs){ const c = C(); if(!p || !c) return; try{ const t = c.currentTime; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(Math.max(0.0001, p.g.gain.value), t); p.g.gain.exponentialRampToValueAtTime(0.0001, t + secs); p.src.stop(t + secs + 0.05); }catch(e){} }
+    v.gain.value = gain; g.gain.value = 0; glide(p, r.gain, fadeIn, c.currentTime); src.connect(v); v.connect(g); g.connect(dest); src.start(c.currentTime + 0.02); live.add(p);
+    src.onended = ()=>{ live.delete(p); try{ src.disconnect(); v.disconnect(); g.disconnect(); }catch(e){} }; return p; }
+  function fade(p, secs){ const c = C(); if(!p || !c) return; try{ const t = c.currentTime; glide(p, 0, secs, t); p.src.stop(t + secs + 0.05); }catch(e){} }
   function wanted(){ try{ if(SoundKit.getMasterVolume() <= 0) return null; }catch(e){} const key = preview || songbookPlace(); return key && level(key) > 0 ? key : null; }
   function tick(){
     const c = C(); if(!c || c.state !== 'running') return;
     const key = wanted(), id = key && idOf(key), res = !preview && pl2ResultsPhase();
     if(!id){ if(cur){ fade(cur, FADE_OUT); cur = null; } if(!quietSince) quietSince = Date.now(); if(!busy && Date.now() - quietSince > FREE_AFTER_MS) cache.clear(); }
     else { quietSince = 0;
-      if(!cur || cur.id !== id){ if(cache.has(id)){ fade(cur, FADE_OUT); keep(id, cache.get(id)); cur = Object.assign(voice(c, cache.get(id), level(key), pl2WasResults ? PL2_MAP_FADE_IN : FADE_IN, (out(c), lp), true), {id, key}); } else fetch(id); }
+      if(!cur || cur.id !== id){ if(cache.has(id)){ const fight = SONGBOOK[key].slider === 'battle' && !(cur && SONGBOOK[cur.key].slider === 'battle'), secs = fight ? FIGHT_IN : pl2WasResults ? PL2_MAP_FADE_IN : FADE_IN;
+        fade(cur, secs); keep(id, cache.get(id)); cur = Object.assign(voice(c, cache.get(id), level(key), secs, (out(c), lp), true), {id, key}); } else fetch(id); }
       if(cur){ const v = level(cur.key); if(Math.abs(cur.v.gain.value - v) > 1e-3) cur.v.gain.setTargetAtTime(v, c.currentTime, 0.1); }
-      if(cur && cur.id === id && res !== !!cur.ducked){ cur.ducked = res; try{ cur.g.gain.cancelScheduledValues(c.currentTime); cur.g.gain.setTargetAtTime(cur.norm*(res ? PL2_RESULTS_DUCK : 1), c.currentTime, res ? 0.25 : 1.2); }catch(e){} }
+      if(cur && cur.id === id && res !== !!cur.ducked){ cur.ducked = res; try{ glide(cur, cur.norm*(res ? PL2_RESULTS_DUCK : 1), res ? 0.8 : 3, c.currentTime); }catch(e){} }
       if(!busy && cur && cur.id === id) (NEXT[cur.key] || []).some(k=> fetch(idOf(k))); }
     pl2WasResults = res || (pl2WasResults && !!cur && !!cur.ducked);
   }
@@ -5122,7 +5129,7 @@ const Songbook = (()=>{
       if(!r){ fetch(id); return; } keep(id, r); voice(c, r, level(key), 0.02, out(c), false);
     },
     duck(keep, holdMs){ const c = C(); if(!master || !c || !cur) return; const t = c.currentTime, g = master.gain; try{ g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }catch(e){} g.setTargetAtTime(LEVEL*(keep == null ? 0.5 : keep), t, 0.02); g.setTargetAtTime(LEVEL, t + (holdMs || 300)/1000, 0.25); },
-    info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes()}; },
+    info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; },
   };
 })();
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);

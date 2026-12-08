@@ -12,6 +12,6 @@ Every piece is an arrangement of a public-domain composition (composer dead over
 | `victory` | Ode to Joy, Symphony No. 9 (1824), its closing phrase | Ludwig van Beethoven (1770-1827) | Victory sting | Battle music |
 | `defeat` | Funeral March, Piano Sonata No. 2 (1839), its first two bars | Frederic Chopin (1810-1849) | Defeat sting | Battle music |
 
-Instruments (all synthesised): a string pad and a string section (two detuned saws, soft lowpass, vibrato easing in), flute (sine and triangle with breath noise), oboe (a reed formant), clarinet, a soft horn, harp, lute and pizzicato plucks (filter sweeps), celesta (three decaying partials), a warm bass, and hand percussion (frame drum, timpani, shaker, a wooden tick), through a generated 2 s hall.
+Instruments (all synthesised): a string pad and a string section (a detuned pair of soft waves, lowpass under 2.7 kHz, vibrato easing in; MUSIC3, 2026-12-08: were saws), flute (sine and triangle with breath noise), oboe (a reed formant), clarinet, a soft horn, harp, lute and pizzicato plucks (filter sweeps), celesta (three decaying partials), a warm bass, and hand percussion (frame drum, timpani, shaker, a wooden tick), through a generated 2 s hall.
 
 Sampler: `docs/audio/music2-sampler.wav` (`node tools/audio/music2_sampler.js`).

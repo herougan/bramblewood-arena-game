@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 Package MUSIC3 - gentler music voices, songs crossfade
+- Owner 23:16 ("sounds like sawtooth sawing my ears"), 23:31 ("Only some of them sound really jarring (chiptune sawtooth)"): every piece and arrangement stays; only the voices that were saws or squares changed. Strings and pad: a detuned pair of soft waves (a few low harmonics, rolled off) through a lowpass at 2.7 kHz or under (was saws, up to 6 kHz); the pad's pair spread wider (a soft chorus). Oboe: a reed wave, milder formant, lowpass under 2.6 kHz. Clarinet: a hollow wave (was a square), lowpass under 2.1 kHz. Horn: its edge a soft wave (was a saw). Lute: a soft wave, 18 ms pluck (was a saw, 3 ms). Each fades out before it stops. Flute, harp, pizzicato, celesta, bass and the percussion are as they were.
+- Brightness, whole loops, before -> after: energy above 4 kHz fight 0.08% -> 0.02%, boss 0.08% -> 0.02%, map 0.02% -> 0.01%, camp 0.02% -> 0.00%; A-weighted energy above 2 kHz (the band the ear finds harsh) fight 8.6% -> 1.0%, boss 10.0% -> 1.5%, map 2.5% -> 0.6%, camp 2.8% -> 0.4%. Sampler `docs/audio/music3-sampler.wav` (fight, boss, map, camp: 20 s before, then the same 20 s after; `node tools/audio/music3_sampler.js`, `--parts` per part).
+- Owner 23:32 ("The songs should slowly transition into each other"): a change of place crossfades: the outgoing song glides out on a cosine while the incoming glides in on a sine, together, over 2.6 s (0.8 s as a fight starts, PL2's 4 s after a fight's results); a change mid-fade goes on from where the gain is; faded songs stop and unplug. Was exponential (1.6 s out, 2.2 s in, a hole mid-fade).
+- Test `tests/music3-2026-12-08.js`; `music2` re-pointed to the glides (its fade-in / fade-out checks named exponential ramps).
+
 ## 2026-12-08 TESTFIX42 - the evening unit run
 - 50 tests fail on the batch head; 46 already failed before the 12-07 push (the DATA / OWNER list in docs/test-triage-2026-12-08b.md). The 4 new ones: hubdec1 (the new DAUNT2-1 decision reused an id: renamed DAUNT3-1), cs-b (UXH's 52 px reward card width now comes from the Compact token), vfxf (finds its CHANGELOG entry by heading), adminreq1 (passes alone: load).
 
