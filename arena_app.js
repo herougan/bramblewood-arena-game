@@ -2439,9 +2439,11 @@ function eng36StatusLabel(k){ const s = ENG36_STATUS_LIST[k] || {}; return (s.ic
 // to write a chosen value back into a fresh `effects` object on save.
 // 2026-11-05 (package EDIT1): the PASSIVE_DEFS -> SKILL_DEFS mapping is a function now, so the skills added to PASSIVE_DEFS after this list is built
 // (Weapon Master, Pry, Bola, Anadromous, Lasso: they were missing from the card editor) can be copied in by syncLateSkillDefs().
+// 2026-12-09 (package PERFCODEX2): one shared default getter per key (reads e[key]), recognised by skillBookSeen so it can test the key without a call
+const skillDefaultGets = {}; function skillDefaultGet(k){ return skillDefaultGets[k] || (skillDefaultGets[k] = e=> e[k]); }
 const passiveToSkillDef = p=>({
     key:p.key, category:p.category, label:p.label, kind:p.kind, desc:p.desc, longDesc:p.longDesc, mechLineGate:p.mechLineGate, hidden:p.hidden, retired:p.retired, reserved:p.reserved, oneOff:p.oneOff, legendary:p.legendary, /* 2026-10-18 (owner 23:05): the Legendary ability tier */
-    get: p.get || (e=> e[p.key]), placeholders:p.placeholders, selectOptions:p.selectOptions, numberKey:p.numberKey, placeholder:p.placeholder, grantPlaceholders:p.grantPlaceholders, defaultValue:p.defaultValue, codexNote:p.codexNote, whoPicker:p.whoPicker, // (2026-10-18: + whoPicker, Esprit's Kin / Any; 2026-10-15: + the grant pickers' hints, defaultValue; 2026-10-17: + codexNote, a Codex-only sentence)
+    get: p.get || skillDefaultGet(p.key), placeholders:p.placeholders, selectOptions:p.selectOptions, numberKey:p.numberKey, placeholder:p.placeholder, grantPlaceholders:p.grantPlaceholders, defaultValue:p.defaultValue, codexNote:p.codexNote, whoPicker:p.whoPicker, // (2026-10-18: + whoPicker, Esprit's Kin / Any; 2026-10-15: + the grant pickers' hints, defaultValue; 2026-10-17: + codexNote, a Codex-only sentence)
     apply: p.apply || ((e,v)=>{ if(p.kind==='boolean'){ e[p.key]=true; } else { const n=Number(v)||0; if(n>0) e[p.key]=n; } }),
     numberWhen:p.numberWhen, numberTitle:p.numberTitle, // a passive selectNumber's N field (Wave N, 2026-10-18)
     step:p.step, // ENG36 (2026-11-08): Hoard N may be a fraction
@@ -8979,7 +8981,7 @@ function codexKindRowUpdate(counts, all){
 }
 function wireCodexKindRow(){
   const row = document.getElementById('cxKindRow'); if(!row) return;
-  { const chips = row.querySelector('.ux-kind-chips'), on = row.querySelector('.ux-kind.on'); if(chips && on && on.offsetLeft + on.offsetWidth > chips.clientWidth) chips.scrollLeft = on.offsetLeft - 8; } // a phone's row starts at the chosen type
+  { const chips = row.querySelector('.ux-kind-chips'), on = row.querySelector('.ux-kind.on'); if(chips && on && on !== chips.firstElementChild /* 2026-12-09 (package PERFCODEX2): the first chip is already in view; no layout read */ && on.offsetLeft + on.offsetWidth > chips.clientWidth) chips.scrollLeft = on.offsetLeft - 8; } // a phone's row starts at the chosen type
   row.querySelectorAll('[data-cxkind]').forEach(b=> b.addEventListener('click', ()=>{
     const k = b.dataset.cxkind;
     if(k === 'bramble'){ codexSubTab = 'brambles'; renderCodex(); try{ codexPageTurn('fwd'); }catch(e){} return; } // their own page
@@ -9630,7 +9632,11 @@ function albumDraw(){
   // count and "Go to section" sit above the album; ‹ « and › » are tabs on its outer edges (no bar below).
   gridEl.innerHTML = codexPagerNavHTML('album', codexPage, L.pages, pages.length, sections)
     + `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}</div>`;
+  // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them
+  const measureAR = ()=>{
   try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
+  };
+  if(gridEl.querySelector('.al-slot')) measureAR(); else (window.requestAnimationFrame || (f=> setTimeout(f, 16)))(()=>{ if(codexAlbumState === S && gridEl.isConnected) measureAR(); });
   gridEl.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> albumTurn(b.dataset.turn)));
   { const j = gridEl.querySelector('[data-pgjump]'); if(j) j.addEventListener('change', ()=>{ if(j.value !== '') albumGo(+j.value); }); }
   wireCodexGrid(S.groupIds);
@@ -10983,8 +10989,10 @@ function skillIntroMaps(keys){
 // Which skills the player has seen: on a card they have seen, or met in a fight (its coach tip showed).
 function skillBookSeen(){
   const defs = getCardDefs(), met = new Set();
+  const dg = typeof skillDefaultGets === 'object' ? skillDefaultGets : {}, sp = skillBookSeen._sp && skillBookSeen._sp.n === SKILL_DEFS.length ? skillBookSeen._sp : (skillBookSeen._sp = {n: SKILL_DEFS.length, plain: new Set(SKILL_DEFS.filter(p=> !p.get).map(p=> p.key)), plainU: new Set(SKILL_DEFS.filter(p=> p.get && p.get === dg[p.key]).map(p=> p.key)), getters: SKILL_DEFS.filter(p=> p.get && p.get !== dg[p.key])}); // 2026-12-09 (package PERFCODEX2): SKILL_DEFS split once into plain keys and getters
   Object.keys(defs).forEach(id=>{ const d = defs[id]; if(!d || d.test || d.token) return; if(!adminModeEnabled && (isCardHiddenForPlayer(d) || !codexRevealedForPlayer(id, d))) return;
-    SKILL_DEFS.forEach(p=>{ if(met.has(p.key)) return; /* 2026-12-08 (package PERFCODEX): a skill already met needs no second look (150 skills x every card) */ try{ if(p.get ? p.get(d.effects||{}) !== undefined : (d.effects||{})[p.key] != null) met.add(p.key); }catch(e){} }); }); // 2026-10-16 skill audit: SKILL_DEFS, so Freeze, Explode, Revive … count too
+    const fx = d.effects || {}; Object.keys(fx).forEach(k=>{ if((fx[k] != null && sp.plain.has(k)) || (fx[k] !== undefined && sp.plainU.has(k))) met.add(k); }); // 2026-12-09 (package PERFCODEX2): a plain skill is met by a key on the card (its few keys, not 150 skills x every card)
+    sp.getters.forEach(p=>{ if(met.has(p.key)) return; /* 2026-12-08 (package PERFCODEX): a skill already met needs no second look */ try{ if(p.get(fx) !== undefined) met.add(p.key); }catch(e){} }); }); // 2026-10-16 skill audit: SKILL_DEFS, so Freeze, Explode, Revive … count too
   try{ coachSeen.forEach(k=>{ if(typeof k === 'string' && k.startsWith('skill-')) met.add(k.slice(6)); }); }catch(e){}
   return met;
 }
