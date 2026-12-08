@@ -11418,6 +11418,20 @@
 /* 2026-12-07 (package VFXE): the close-up's holographic foil canvas sits over the art (under the frame and numbers, like VFXD's idles); its own pixels stay square */
 .card-tile .ico > .vfxe-foil{z-index:1; image-rendering:pixelated;}
 /* VFXE:END */
+/* VFXF:BEGIN */
+/* 2026-12-08 (package VFXF): Swarm's tribe flourishes: small fixed .fx1206 pieces (ants, bees, birds, fish, bubbles, mice, hoppers, drops) moved by WAAPI transform / opacity;
+   shapes from border-radius, gradients, box-shadow and clip-path only (no filter, blend mode or CSS loop). A piece's head points right (+x): the look turns it to its heading */
+.vfxf-ant{width:7px; height:5px; border-radius:50%; background:var(--c); box-shadow:5px 0 0 -.5px var(--c), -6px 0 0 .5px var(--c), 5px 0 0 .7px #f6e3bf, -6px 0 0 1.7px #f6e3bf, 0 0 0 1.2px #f6e3bf;} /* each segment over a cream rim, so a dark ant reads on a dark board */
+.vfxf-bee{width:10px; height:7px; border-radius:50%; background:repeating-linear-gradient(90deg, #ffd23a 0 2.5px, #3a2610 2.5px 4px); box-shadow:0 -3px 0 -1px rgba(236,250,255,.9), 0 0 0 1px rgba(60,40,10,.55);}
+.vfxf-bird{width:18px; height:10px; background:linear-gradient(#ffffff, var(--c)); clip-path:polygon(0 18%, 26% 0, 50% 44%, 74% 0, 100% 18%, 53% 100%, 47% 100%);}
+.vfxf-fish{width:13px; height:7px; border-radius:60% 50% 50% 60% / 50%; background:linear-gradient(#e2f5ff, var(--c) 55%, #3f78a2); box-shadow:0 0 0 1px rgba(20,50,80,.4);}
+.vfxf-fish::before{content:''; position:absolute; left:-4px; top:.5px; border-style:solid; border-width:3px 0 3px 5px; border-color:transparent transparent transparent var(--c);}
+.vfxf-bub{width:7px; height:7px; border-radius:50%; box-sizing:border-box; border:1.5px solid rgba(225,246,255,.95); background:radial-gradient(circle at 35% 35%, #fff 0 18%, transparent 32%);}
+.vfxf-mouse{width:11px; height:7px; border-radius:45% 60% 60% 45% / 55% 60% 40% 45%; background:var(--c); box-shadow:0 0 0 1px rgba(40,28,18,.5);}
+.vfxf-mouse::before{content:''; position:absolute; left:-6px; top:4px; width:7px; height:1.2px; border-radius:1px; background:var(--c);}
+.vfxf-hop{width:10px; height:8px; border-radius:50% 50% 42% 42%; background:radial-gradient(circle at 32% 30%, #c4f59a 0 18%, var(--c) 46%); box-shadow:0 0 0 1px rgba(20,52,20,.55);}
+.vfxf-drop{width:4px; height:6px; border-radius:50% 50% 50% 50% / 65% 65% 35% 35%; background:#c4ebff; box-shadow:0 0 0 1px rgba(30,80,120,.4);}
+/* VFXF:END */
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}

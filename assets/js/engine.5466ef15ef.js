@@ -26239,7 +26239,14 @@ Object.assign(CUES, {
   bulldozeRumble(P){ P.fnoise(0.3, 0.1, {type:'lowpass', freq:260, freqEnd:120, attack:0.04}); P.sweep(72, 46, 0.3, 'sine', 0.09);
     [0.05, 0.13, 0.21].forEach(d=> P.fnoise(0.04, 0.05, {type:'bandpass', freq:900, q:1.5, crackle:0.08, attack:0.003, delay:d})); P.fnoise(0.06, 0.08, {type:'lowpass', freq:500, attack:0.003, delay:0.28}); },
   volley(P){ [0, 0.06, 0.12, 0.18].forEach((d, i)=>{ P.sweep(360 - i*15, 170, 0.08, 'triangle', 0.05, d); P.fnoise(0.1, 0.04, {type:'bandpass', freq:2600, freqEnd:900, q:1.3, attack:0.01, delay:d + 0.01}); }); },
-  swarmBuzz(P){ for(let i = 0; i < 8; i++) P.fnoise(0.03, 0.13, {type:'bandpass', freq:i % 2 ? 2900 : 2300, q:5, attack:0.004, delay:i*0.026}); P.tone(520, 0.2, 'triangle', 0.025); P.tone(560, 0.16, 'triangle', 0.018, 0.05); },
+  swarmBuzz(P, fam){
+    if(fam === 'bees'){ for(let i = 0; i < 9; i++) P.fnoise(0.03, 0.12, {type:'bandpass', freq:i % 2 ? 3500 : 2800, q:6, attack:0.003, delay:i*0.022}); P.tone(640, 0.18, 'sawtooth', 0.01); P.tone(690, 0.14, 'triangle', 0.016, 0.05); return; }
+    if(fam === 'birds'){ [0, 0.07, 0.14].forEach((d, i)=> P.sweep(3200 + i*300, 4600 + i*300, 0.045, 'sine', 0.035, d)); return; }
+    if(fam === 'fish'){ [0, 0.06, 0.12, 0.18].forEach((d, i)=> P.sweep(320 + i*90, 900 + i*150, 0.045, 'sine', 0.04, d)); P.fnoise(0.3, 0.04, {type:'bandpass', freq:500, freqEnd:1400, q:2, attack:0.08}); return; }
+    if(fam === 'rodents'){ for(let i = 0; i < 7; i++) P.fnoise(0.025, 0.1, {type:'lowpass', freq:900, attack:0.002, delay:i*0.035}); P.tone(1900, 0.05, 'sine', 0.02, 0.26); return; }
+    if(fam === 'canines'){ P.sweep(380, 620, 0.16, 'triangle', 0.03); P.sweep(620, 470, 0.16, 'triangle', 0.025, 0.16); P.fnoise(0.05, 0.06, {type:'highpass', freq:3000, freqEnd:1500, attack:0.003, delay:0.02}); return; }
+    if(fam === 'reptiles'){ [0, 0.1].forEach(d=> P.fnoise(0.05, 0.1, {type:'lowpass', freq:420, attack:0.003, delay:d})); P.sweep(520, 220, 0.06, 'sine', 0.04, 0.2); P.fnoise(0.14, 0.06, {type:'highpass', freq:2600, freqEnd:1800, attack:0.005, delay:0.22}); return; }
+    for(let i = 0; i < 8; i++) P.fnoise(0.03, 0.13, {type:'bandpass', freq:i % 2 ? 2900 : 2300, q:5, attack:0.004, delay:i*0.026}); P.tone(520, 0.2, 'triangle', 0.025); P.tone(560, 0.16, 'triangle', 0.018, 0.05); },
 });
 M.CUES = Object.keys(CUES);
 const sndAt = (where, name, ...a)=> later(()=>{ const S = soundKit(); if(!S || typeof S[name] !== 'function') return; if(where && where.isConnected && S.at) S.at(where, ()=> S[name](...a)); else S[name](...a); }, 0);
@@ -26267,13 +26274,14 @@ function sfx2Event(ev, env, rm){
   if(af.flying && !ev.ranged && !ev.source && ev.attUid != null && env.once('sfx2-fly' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 170), ()=> sndAt(el(ev.attUid), 'flySwoop'));
   if(T !== 'hit') return;
   if(ev.prong === 'bulldoze' && ev.attUid != null && env.once('sfx2-bull' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 80), ()=> sndAt(el(ev.targetUid), 'bulldozeRumble'));
-  if(af.swarm && (ev.dmg || 0) > 0 && !ev.source && ev.attUid != null && swarmOf(ev.attUid) > 0 && env.once('sfx2-swarm' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 120), ()=> sndAt(el(ev.attUid), 'swarmBuzz'));
+  if(af.swarm && (ev.dmg || 0) > 0 && !ev.source && ev.attUid != null && swarmOf(ev.attUid) > 0 && env.once('sfx2-swarm' + ev.attUid)) env.at(Math.max(0, env.hitAtMs(ev) - 120), ()=> sndAt(el(ev.attUid), 'swarmBuzz', swarmFam(ev.attDefId)));
 }
+const swarmFam = defId=>{ try{ return typeof vfxfFamily === 'function' ? vfxfFamily(defId) : null; }catch(e){ return null; } };
 const swarmOf = (uid, defId)=>{ try{ return typeof liveSwarmBonus === 'function' ? liveSwarmBonus(defId ? {uid, defId} : {uid}) || 0 : 0; }catch(e){ return 0; } };
 function swarmSync(root, env){ const m = env.match; if(!m || !root || !root.querySelectorAll) return; const seen = memo(m).swarm || (memo(m).swarm = new Map()); let up = null;
   (root.matches && root.matches('.board-card[data-uid]') ? [root] : [...root.querySelectorAll('.board-card[data-uid]')]).forEach(card=>{ const id = card.getAttribute('data-defid'); if(!env.fxOf(id).swarm) return;
     const uid = card.getAttribute('data-uid'), v = swarmOf(Number(uid), id), was = seen.get(uid); seen.set(uid, v); if(was != null && v > was && !up) up = card; });
-  if(up) sndAt(up, 'swarmBuzz'); }
+  if(up) sndAt(up, 'swarmBuzz', swarmFam(up.getAttribute('data-defid'))); }
 M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]);   try{ sfx2Event(ev, env, true); }catch(e){} fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
