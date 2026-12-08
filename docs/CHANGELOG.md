@@ -1,3 +1,6 @@
+## 2026-12-09 TESTFIX43 - Carrion's new default in the old skill test; texts spreadsheet
+- `tests/skills-2026-10-17.js` pinned Carrion's old default (heal 2); the owner's rule (12-08 23:16) makes it heal 1 (ENGSK1208). Re-pointed. `docs/game-texts.xlsx` regenerated (CODEXSK1 added 21 texts with --no-export).
+
 ## 2026-12-09 Package CODEXSK1 - planned skills in the Codex (owner 23:27 / 23:30)
 - The Skills book gets a last chapter "Planned" (🧭): Ink, Echolocation, Symbiosis {Type}, Sentinel (starred favourites), Autotomy, Brood Parasite, Migration, Mobbing, Imprint, Last Sting, Death Roll, Bait Ball, and Fester, Infest, Overwhelm ("Effect: to be confirmed" + a note). Each has a Planned tag, animals and maps in one line.
 - Codex-only: not in the seen totals, the contents "seen" counts, `skillBookKeys`, deck building, the card editor or the engine. One table, `PLANNED_SKILLS` in `arena_app.js` (+ one `ui.codexsk1-<id>` text each). Texts in all 12 packs. Test `tests/codexsk1-2026-12-09.js`.

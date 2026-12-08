@@ -169,9 +169,9 @@ ok(byId['piranha-shoal'].effects.bloodlust === true, 'cards: Piranha Shoal is Bl
 { const {e, P} = mk(); const F = put(e, P, 2, 's7-wall', 0); const C = put(e, P, 1, 's7-crab', 0); const hq = P[2].hq.hp; e.debugAttack(P, so, C.uid, {}, []);
   ok(F.hp === 500 && hq - P[2].hq.hp === 3, `Crab Claws with only a unit in front: the castle (${F.hp}, ${hq - P[2].hq.hp})`); }
 
-// ---- Carrion N (default 2)
+// ---- Carrion N (default 1: owner 2026-12-08 23:16 "Default: Carrion - On any death, {Heal self 1}"; was 2, ENGSK1208)
 { const {e, P} = mk(); const C = put(e, P, 1, 's7-carrion', 0); C.hp = 10; const K = put(e, P, 1, 's7-killer', 1); put(e, P, 2, 's7-frail', 1); const ev = [];
-  e.debugAttack(P, so, K.uid, {}, ev); ok(C.hp === 12 && ev.some(x=> x.type === 'statusFx' && x.kind === 'carrion' && x.amount === 2), `Carrion: a unit dies, it heals 2 (${C.hp})`); }
+  e.debugAttack(P, so, K.uid, {}, ev); ok(C.hp === 11 && ev.some(x=> x.type === 'statusFx' && x.kind === 'carrion' && x.amount === 1), `Carrion: a unit dies, it heals 1 (${C.hp})`); }
 
 // ---- Hoard N (default 2), Shatter N (default 2)
 { const {e, P} = mk(); const Hd = put(e, P, 1, 's7-hoard', 0); const W = put(e, P, 2, 's7-wall', 0); P[1].lumber = 7; e.syncPhaseStats(P, so, []); e.debugAttack(P, so, Hd.uid, {}, []);
