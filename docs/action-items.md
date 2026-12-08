@@ -182,8 +182,8 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## 12-08 19:58 Owner: continue
 Verbatim (19:58): "continuie"
-- [ ] UXJ: the same flip text fix for the card close-up / inspect turns and the other flips (iOS)
-- [ ] SFX4: own cues for the ~25 most-carried Maps 0-40 skills that share generic sounds today
+- [x] UXJ (shipped 411838be1): every card turn hides the side facing away once it passes edge-on (close-up / deck / inspect drag, raid viewer, reward reveal, entrance fan, faction showcase, Forge flip, page leaf)
+- [x] SFX4 (shipped 411838be1): own sounds for the 17 Maps 0-40 skills that only had a shared one (Pounce 44 cards, Guardian 43, Snipe, Electricity, Wave, Delivery, Nursing, Frostbite, Landslide, Excavate, On Kill, Pack, Intimidate, Daunt, Regenerate, Cure, Poison Barbs). Left: at Effects None 16 of them keep the shared sound; Illuminate has no event to hang a sound on
 
 ## 12-08 08:51-09:35 Owner: the ▶ arrow, the pack card flip, continue
 Verbatim (08:51): "What is the arrow (brown background) above each card. Remove that"
