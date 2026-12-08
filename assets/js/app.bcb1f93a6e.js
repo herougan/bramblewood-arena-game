@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b60ee1abb6f0', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = 'd0c2055e0382', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18877,7 +18877,7 @@ const CONQUEST_MAPS = [
       { key:"11-8", kind:"elite", name:"Summit Approach", icon:"🏔️", rules:{thunderstorm:true},   leaders:["caldera-snow-leopard"], showcase:"caldera-snow-leopard", deck:{"caldera-snow-leopard":2,"golden-eagle-diver":1,"nightshade-moth":4,"apollo-butterfly":3,"gannet-nestweaver":1,"pika-hoarder":1,"yeti":2}                                        , shieldOverride:9  , flavor:"All three trails end at the same wall of snow.", requires:["11-5", "11-6", "11-7"] },
       { key:"11-9", kind:"elite", name:"The Condor Sovereign", icon:"👑", rules:{thunderstorm:true},   shieldOverride:0, showcase:"peak-condor", deck:{"peak-condor":4,"chamois-leaper":4,"eagle-owl-quartermaster":3,"golden-eagle-diver":3,"nightshade-moth":4,"gannet-nestweaver":1}                                , leaders:["peak-condor"]  , flavor:"Every eyrie on the Heights answers to one set of wings.", requires:["11-8"] },
       { key:"11-10", kind:"boss", name:"The Avalanche Colossus", icon:"🗻", rules:{thunderstorm:true},   shieldOverride:73, leaders:["yeti"], showcase:"yeti", deck:{"yeti":2,"great-horned-owl":3,"ibex-rockcaller":2,"red-billed-chough":3,"golden-eagle-diver":3,"caldera-snow-leopard":2,"anvil-thrush":1}                                , flavor:"The mountain itself decided it had had enough visitors.", requires:["11-9"] },
-      { key:"11-R", kind:"raidboss", name:"Wound Reaver's Domain", icon:"💀", deck:{"wound-reaver":2,"gangrenous-leech":4,"swamp-alligator":4}  , hqHp:230, flavor:"The Swampmire does not heal. It just remembers where you bled.", requires:["11-10"] }
+      { key:"11-R", chest:true  , kind:"raidboss", name:"Wound Reaver's Domain", icon:"💀", deck:{"wound-reaver":2,"gangrenous-leech":4,"swamp-alligator":4}  , hqHp:230, flavor:"The Swampmire does not heal. It just remembers where you bled.", requires:["11-10"] }
     ]},
   { id:"mv", unlockAfter:"m10", mapField:{thunderstorm:true}  , name:"Edelweiss Meadow", icon:"🪺", blurb:"An alpine meadow in high summer — marmots whistling, flowers everywhere and owls on the stones.", sequential:true,
     nodes: [
@@ -18934,7 +18934,7 @@ const CONQUEST_MAPS = [
       { key:"20-A-1", rating:400, kind:"skirmish"  , name:"The Ash Ossuary", icon:"🦴", shieldOverride:61, showcase:"nene-goose"  , leaders:["ossuary-lammergeier"], deck:{"thunder-lizard":1,"berserker-boar":4,"nene-goose":4,"honey-badger-fury":1,"magma-titan":3,"basalt-boar":1}                                      , flavor:"Bones stacked like firewood. Some of them are still deciding."  , requires:[] },
       { key:"20-A-2", rating:420, kind:"elite", name:"The Wraith Vents", icon:"👻", showcase:"carrion-beetle", shieldOverride:59, deck:{"carrion-beetle":4,"deep-cave-troll":2,"berserker-boar":4,"basalt-boar":1,"obsidian-scorpion":1}                                    , leaders:["pall-wraith"]  , rules:{sulphurFumes:true}    , flavor:"Every vent breathes out something that used to breathe in."  , requires:["20-A-1"] },
       { key:"20-A-3", rating:435, kind:"elite", name:"The Lich's Kiln", icon:"🧙", showcase:"magma-titan"  , shieldOverride:88, leaders:["obsidian-lich"], deck:{"magma-titan":3,"berserker-boar":3,"deep-cave-troll":3,"obsidian-scorpion":1,"honey-badger-fury":1,"stalactite-golem":1}                                        , hqHp:157, flavor:"It fires its servants like pottery. They come out harder every time."  , requires:["20-A-2"] },
-      { key:"20-A-4", rating:450, kind:"dungeon", name:"Heart of the Mountain", icon:"🗝️", showcase:"giant-tube-worm"  , leaders:["giant-tube-worm"], deck:{"magma-titan":4,"giant-tube-worm":3,"obsidian-scorpion":1,"berserker-boar":1,"basalt-boar":1}                                          , shieldOverride:92  , flavor:"Four doors down to where the fire began. The Contradiction is waiting at the bottom, and it is not dead.",
+      { key:"20-A-4", chest:true  , rating:450, kind:"dungeon", name:"Heart of the Mountain", icon:"🗝️", showcase:"giant-tube-worm"  , leaders:["giant-tube-worm"], deck:{"magma-titan":4,"giant-tube-worm":3,"obsidian-scorpion":1,"berserker-boar":1,"basalt-boar":1}                                          , shieldOverride:92  , flavor:"Four doors down to where the fire began. The Contradiction is waiting at the bottom, and it is not dead.",
         dungeon:{rounds:4, tier:'boss', waveDecks:[null, {"magma-wraith":4,"obsidian-lich":2,"cinder-skeleton":4}, {"obsidian-lich":3,"ember-revenant":2,"magma-wraith":3,"ashbone-ghoul":2}, {"ember-revenant":3,"obsidian-lich":3,"magma-titan":1,"pyroclast-wyrm":2,"the-contradiction":1}]},
           requires:["20-A-3"] },
       { key:"20-A-5", rating:410, kind:"elite", name:"Scorched Boars", icon:"🐗", chance:0.35, shieldOverride:60, showcase:"berserker-boar"  , leaders:["berserker-boar"], deck:{"berserker-boar":4,"deep-cave-troll":4,"nene-goose":4,"magma-titan":2,"stalactite-golem":1,"obsidian-scorpion":1}                                        , flavor:"They root for beetles in ground that would cook an egg."  , requires:["20-A-1"] },
@@ -18952,8 +18952,8 @@ const CONQUEST_MAPS = [
       { key:"20-7", kind:"elite", name:"The Mountain Ram"  , icon:"😇", shieldOverride:7, showcase:"rockslide-ram"  , leaders:["rockslide-ram"], deck:{"ash-cloud-condor":3,"barrow-leech-bat":1,"deep-cave-troll":2,"fumarole-ibex":2,"rockslide-ram":3,"vampire-roost":2}                                    , rules:{"field":"heatwave","heatLevel":3}, flavor:"It answers every prayer at once, including the ones nobody meant to make.", requires:["20-6","20-5"]   },
       { key:"20-8", kind:"elite", name:"The Iron Cataphract", icon:"🛡️", showcase:"cataphract-destrier"  , leaders:["cataphract-destrier"], shieldOverride:79, deck:{"cataphract-destrier":4,"vampire-roost":1,"obsidian-scorpion":1,"stalactite-golem":1,"quillback-elder":1,"pack-mule":4,"basalt-boar":4}                                , rules:{"wildfire":true}  , flavor:"Fully armored, front to back — there is no soft angle to try.", requires:["20-7"] },
       { key:"20-9", kind:"boss", name:"The Ancient Sloth Titan", icon:"🦥", leaders:["ancient-sloth-titan"], shieldOverride:15, deck:{"ancient-sloth-titan":3,"crocodile-ambusher":1,"fumarole-ibex":2,"mountain-hare":4,"nightshade-moth":1,"pack-mule":4,"rockslide-ram":4}                                , showcase:"ancient-sloth-titan"  , rules:{"field":"heatwave","heatLevel":3}, flavor:"It has not hurried in centuries. It has never needed to.", requires:["20-8","20-7"]   },
-      { key:"20-10", kind:"finalboss", rating:400, name:"The Cave Warlord", icon:"👑", leaders:["cave-warlord"], shieldOverride:61, deck:{"ancient-sloth-titan":3,"barrow-leech-bat":1,"basalt-boar":2,"cave-warlord":2,"fumarole-ibex":1,"mountain-hare":4,"sand-widow":1}                                              , showcase:"cave-warlord"  , rules:{"field":"heatwave","heatLevel":3}, flavor:"Everything on the Sundered Peak, in the end, answers to him.", revealDeck:"win", requires:["20-9","20-8"]   },
-      { key:"20-R", kind:"raidboss", name:"The Deep Troll King", icon:"👹", deck:{"deep-cave-troll":4,"stalactite-golem":2,"vampire-roost":1}, showcase:"deep-cave-troll"  , hqHp:150, flavor:"Every tunnel in the dark eventually leads back to him.", requires:["20-10"] },
+      { key:"20-10", chest:true  , kind:"finalboss", rating:400, name:"The Cave Warlord", icon:"👑", leaders:["cave-warlord"], shieldOverride:61, deck:{"ancient-sloth-titan":3,"barrow-leech-bat":1,"basalt-boar":2,"cave-warlord":2,"fumarole-ibex":1,"mountain-hare":4,"sand-widow":1}                                              , showcase:"cave-warlord"  , rules:{"field":"heatwave","heatLevel":3}, flavor:"Everything on the Sundered Peak, in the end, answers to him.", revealDeck:"win", requires:["20-9","20-8"]   },
+      { key:"20-R", chest:true  , kind:"raidboss", name:"The Deep Troll King", icon:"👹", deck:{"deep-cave-troll":4,"stalactite-golem":2,"vampire-roost":1}, showcase:"deep-cave-troll"  , hqHp:150, flavor:"Every tunnel in the dark eventually leads back to him.", requires:["20-10"] },
     ]},
   { id:"m4", mapField:{landslide:true}  , unlockAfter:"m11", name:"Caves & Alcoves", icon:"🦇", blurb:"A limestone cave with an underground river — flowstone, glow-worm sparks and sound that carries further than light.", sequential:true,
     nodes: [
@@ -19074,7 +19074,7 @@ const CONQUEST_MAPS = [
       { key:"20-B-1", rating:350, kind:"skirmish", challenge:true, name:"Cinder Slopes", icon:"🔥", showcase:"fire-salamander"  , shieldOverride:0, leaders:["granite-ox-golem"], deck:{"ash-moth":5,"barrow-leech-bat":1,"basalt-boar":4,"cinder-hornet":2,"fire-salamander":4,"komodo-warlord":1}                              , rules:{"boon":"emberBorn"}, flavor:"The rocks are warm underfoot, then hot, then glowing."  , requires:[] },
       { key:"20-B-2", rating:375, kind:"skirmish", name:"Obsidian Run", icon:"🪨", showcase:"komodo-warlord"  , leaders:["obsidian-scorpion"], deck:{"ash-moth":3,"barrow-leech-bat":2,"basalt-boar":4,"cataphract-destrier":1,"granite-ox-golem":3,"komodo-warlord":3}                          , flavor:"Black glass in long, sharp ribbons. Watch where you step."  , requires:["20-B-1"], fixedPos:{x:36, y:62}   },
       { key:"20-B-3", rating:400, kind:"skirmish", name:"The Wyrm's Antechamber", icon:"🌋", showcase:"obsidian-scorpion"  , leaders:["magma-salamander"], deck:{"obsidian-scorpion":3,"vampire-roost":4,"komodo-warlord":3,"cinder-hornet":2,"magma-titan":2}                                    , flavor:"The heat comes in waves now, like breathing."  , requires:["20-B-2"], fixedPos:{x:64, y:30}   },
-      { key:"20-B-4", rating:500, kind:"worldboss", name:"The Caldera Wyrm", icon:"🐉", shieldOverride:0, showcase:"caldera-wyrm", deck:{"barrow-leech-bat":2,"caldera-wyrm":1,"cataphract-destrier":2,"fire-drake-hatchling":1,"granite-ox-golem":3,"magma-titan":2,"obsidian-scorpion":3}                                      ,   leaders:["caldera-wyrm"], leaderGrant:{"immolation":2}, hqHp:269  , flavor:"The mountain has a heartbeat. Get close enough and you can feel it in your teeth.", characterId:"collapsed-mine"  , requires:["20-B-3"] }
+      { key:"20-B-4", chest:true  , rating:500, kind:"worldboss", name:"The Caldera Wyrm", icon:"🐉", shieldOverride:0, showcase:"caldera-wyrm", deck:{"barrow-leech-bat":2,"caldera-wyrm":1,"cataphract-destrier":2,"fire-drake-hatchling":1,"granite-ox-golem":3,"magma-titan":2,"obsidian-scorpion":3}                                      ,   leaders:["caldera-wyrm"], leaderGrant:{"immolation":2}, hqHp:269  , flavor:"The mountain has a heartbeat. Get close enough and you can feel it in your teeth.", characterId:"collapsed-mine"  , requires:["20-B-3"] }
     ]},
   { id:"ms", mapField:{tide:true, tideAs:"risingWater"}    , sub:true, parent:"mw", shieldMap:14  , entry:{x:70, y:76, after:"5-7", afterMapCleared:"m7", label:"The Sunken Grove"}, name:"The Sunken Grove", icon:"🌳", blurb:"Where the swamp swallowed an old forest. The trees still stand, up to their necks.", sequential:true,
     nodes: [
@@ -20081,6 +20081,7 @@ function cnpRewardStripHTML(mapId, node, done, rank){
   if(pay.gold > 0) cur.push(`<span class="cnp-rw-cur ${done?'is-got':''}" tabindex="0" aria-label="${pay.gold} Maple Leaves" data-zoom-tip="${escapeAttr(TX('ui.rw4-tip-leaves-t') + '|' + TX('ui.rw4-tip-leaves', {n: pay.gold}))}"><span class="res3-gv">${mapleLeafIconHTML()} ${pay.gold}</span>${done ? res3GotMark() : ''}</span>`);
   if(pay.dust > 0) cur.push(`<span class="cnp-rw-cur ${done?'is-got':''}" tabindex="0" aria-label="${pay.dust} Magic Dust" data-zoom-tip="${escapeAttr(TX('ui.rw4-tip-dust-t') + '|' + TX('ui.rw4-tip-dust', {n: pay.dust}))}"><span class="res3-gv">✨ ${pay.dust}</span>${done ? res3GotMark() : ''}</span>`);
   if(tier && tier.dungeonPay && tier.repeat.blossoms > 0){ const bl = TX('ui.econ1-dungeon-every', {n: tier.repeat.blossoms}); cur.push(`<span class="cnp-rw-cur cnp-rw-blossoms" tabindex="0" aria-label="${escapeAttr(bl)}" data-zoom-tip="${escapeAttr(TX('ui.econ1-blossoms') + '|' + bl)}"><span class="res3-gv">${CURRENCY_META.blossoms.glyph} ${tier.repeat.blossoms}</span></span>`); }
+  if(node.chest) cur.push(`<span class="cnp-rw-cur" tabindex="0" role="img" aria-label="${escapeAttr(TX('ui.ar3-chest'))}">🧰</span>`);
   { const gl = dungeonGoldLeavesPreview(mapId, node); if(gl) cur.push(`<span class="cnp-rw-cur cnp-rw-gems" aria-label="${escapeAttr(gl.label)}" data-zoom-tip="${escapeAttr('Gold Leaves|' + gl.label)}" tabindex="0">🍂 ${gl.n}</span>`); }
   const rankHTML = rank ? `<span class="rank-hex rank-${rank}" aria-label="Best rank ${rank}"><i aria-hidden="true"></i><b>${rank}</b></span>` : '';
   const packChips = nodeFirstClearPacks(mapId, node).map(rewardPackInfo).filter(Boolean).map(pi=> `<span class="cnp-rw-card cnp-rw-pack is-bare ${done?'is-got':''}" role="img" tabindex="0" data-zoom-tip="${escapeAttr(pi.name + '|' + (pi.kind === 'faction' ? 'Faction rewards!' : pi.cards + ' cards'))}" aria-label="${escapeAttr(pi.name + (pi.kind === 'faction' ? ': Faction rewards!' : '') + (done ? ', already won' : ''))}">${rewardPackBoosterHTML(pi)}${done ? res3GotMark() : ''}</span>`).join('');
@@ -21727,7 +21728,7 @@ function gdRewardsClose(){ document.querySelectorAll('.gd-rw-overlay').forEach(e
 function gdRewardsShow(){
   const fe = GD.floorEnd, S = GD.s; if(!fe || !S) return; gdRewardsClose();
   const p = fe.pay || {}, won = fe.result === 'won', total = gdPartCount(GD.typeId), nextIdx = (fe.idx | 0) + 1, more = won && nextIdx < total;
-  if(!fe.chest1){ fe.chest1 = true; const loot = chest1Items({gold: p.gold, dust: p.dust, cards: p.card ? [p.card] : [], egg: p.egg});
+  if(!fe.chest1){ fe.chest1 = true; const loot = chest1Items({gold: p.gold, dust: p.dust, cards: p.card ? [p.card] : [], egg: p.egg}); loot.slots = true;
     if(loot.length){ chest1Play(loot).then(()=>{ if(GD.floorEnd === fe && GD.s) gdRewardsShow(); }); return; } }
   const title = won ? TX('ui.dungeon1-run-cleared', {name: gdThemedName(GD.typeId)}) : fe.reason === 'time' ? TX('ui.ar3-floor-time') : TX('ui.ar3-floor-lost');
   const rank = p.rank ? `<span class="rank-hex rw-mini gd-rank dg2-award rank-${escapeAttr(p.rank)}" aria-label="${escapeAttr(TX('ui.coop2-rank-aria', {rank: p.rank}))}"><i></i><b>${escapeHtml(p.rank)}</b></span>` : '';
@@ -38855,17 +38856,20 @@ function chest1Items(r){
   return out;
 }
 function chest1Play(items){
-  items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
+  const slots = !!(items && items.slots); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
   if(!items.length || !V || typeof V.chestOpen !== 'function' || fxLevel() === 'none') return Promise.resolve(false);
   const level = reducedMotion() ? 'reduced' : fxAtLeast('high') ? 'high' : fxAtLeast('med') ? 'med' : 'low';
   let unInert = null;
-  return V.chestOpen(items, {level, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect')}, onMount: root=>{ unInert = bwInertOthers(root); }})
+  const play = slots && items.length >= 2 && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen;
+  return play(items, {level, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect')}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
 function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }
-function chest1ForMatch(m){ return !!(m && m.mode === 'conquest' && m.dungeonOutcome && m.dungeonOutcome.won); }
+function chest1ForMatch(m){ if(!(m && m.mode === 'conquest')) return false; if(m.dungeonOutcome && m.dungeonOutcome.won) return true;
+  const n = m.conquestNode && ((findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId) || {}).node || m.conquestNode);
+  return !!(n && n.chest && !m.dungeonOutcome && !m.adminTest && chest1ItemsOfMatch(m).length >= 2); }
 function chest1ItemsOfMatch(m){ const r = m.conquestRewardEarned || {};
-  return chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], egg: m.conquestEggDrop}); }
+  const out = chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], egg: m.conquestEggDrop}); out.slots = true; return out; }
 function creativityTip(n){ return TX('ui.creativity-tip', {n}); }
 function prayerTokenTip(n){ return TX('ui.prayer-token-tip', {n}); }
 function exposedTip(n){ return TX('ui.exposed-tip', {n, s: n === 1 ? '' : 's'}); }

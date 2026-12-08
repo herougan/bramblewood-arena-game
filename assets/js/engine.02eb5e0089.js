@@ -25912,6 +25912,57 @@ M.chestOpen = function(items, o){
   chestCur = api;
   return done;
 };
+const CHEST2_BAND = [0, 4, 7, 11], CHEST2_ROLL = [110, 450, 750, 1000], CHEST2_HOLD = [0, 120, 180, 250], CHEST2_GAP = [30, 250, 300, 400], CHEST2_ICONS = ['🍃', '💎', '🃏', '🥚', '🍂', '✨', '🍄', '🪙'];
+M.chestSlots = function(items, o){
+  o = o || {}; const red = o.level === 'reduced' || (o.level !== 'none' && RM());
+  items = (items || []).filter(it=> it && it.html != null).slice(0, 12);
+  if(o.level === 'none' || !items.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
+  if(chestCur) chestCur.close(true);
+  items = items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
+  const L = o.labels || {}, n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0))), ts = innerWidth >= 600 ? 76 : 56;
+  const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
+  let cur = red ? 0 : 280; const plan = tiers.map((t, i)=>{ if(red) return {t, roll:0, flip:150 + i*60}; const p = {t, roll:cur, flip:cur + CHEST2_ROLL[t] + CHEST2_HOLD[t]}; cur = p.flip + CHEST2_GAP[t]; return p; });
+  const settle = red ? 150 + n*60 + 200 : cur + 200, total = settle + 300;
+  const root = document.createElement('div'); root.className = 'fxv-chest fxv-chest2 is-' + (red ? 'reduced' : 'high'); root.tabIndex = -1;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(L.aria) root.setAttribute('aria-label', L.aria); root.style.setProperty('--ts', ts + 'px');
+  root.dataset.level = red ? 'reduced' : 'high'; root.dataset.tiers = tiers.join('');
+  const slots = items.map((it, i)=> `<li class="fxv-chest-tok c2-slot" data-tier="${tiers[i]}" aria-label="${esc(it.label)}" style="--c:${esc(it.color || '#ffd04a')}"><i class="c2-glow" aria-hidden="true"></i><span class="c2-back" aria-hidden="true"><span class="c2-reel"></span></span><span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${it.n ? `<b class="fxv-chest-n">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : ''}</span></li>`).join('');
+  root.innerHTML = `<div class="fxv-chest-col"><ul class="c2-grid" role="list">${slots}</ul><p class="c2-sr" role="status"></p><div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div></div>`;
+  const tokEls = [...root.querySelectorAll('.c2-slot')], hint = root.querySelector('.fxv-chest-hint'), go = root.querySelector('.fxv-chest-go'), sr = root.querySelector('.c2-sr');
+  document.body.appendChild(root); try{ o.onMount && o.onMount(root); }catch(e){}
+  const A = [], T = (el, prop, pts)=>{ const a = chestTrack(el, prop, pts, total); if(a) A.push(a); return a; };
+  T(root, 'opacity', [[0, 0], [red ? 120 : 200, 1]]);
+  tokEls.forEach((t, i)=>{ const p = plan[i], f = p.flip, q = t.querySelector.bind(t), fade = red ? 120 : 90;
+    T(q('.c2-back'), 'opacity', [[f, 1], [f + fade, 0]]); T(q('.c2-front'), 'opacity', [[f, 0], [f + fade, 1]]);
+    if(red) return;
+    T(q('.c2-reel'), 'opacity', [[p.roll, 0], [p.roll + 20, 1], [f, 1], [f + 40, 0]]);
+    T(t, 'scale', [[f, '1', 'ease-out'], [f + 110, p.t ? '1.24' : '1.1'], [f + 280, '1']]);
+    if(p.t) T(q('.c2-glow'), 'opacity', [[f - CHEST2_HOLD[p.t] - 150, 0], [f, 1], [f + 150 + p.t*100, p.t > 1 ? .8 : .55], [total, p.t > 1 ? .8 : .55]]); });
+  T(hint, 'opacity', [[0, 1], [Math.max(0, settle - 150), 1], [settle, 0]]); T(go, 'opacity', [[settle, 0], [settle + 200, 1]]);
+  const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
+  plan.forEach(p=> timer(p.flip, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K.packReveal === 'function') K.packReveal(CHEST2_BAND[p.t]); }catch(e){} }));
+  const t0 = performance.now(); let tick = null; if(!red) tick = setInterval(()=>{ const now = performance.now() - t0;
+    tokEls.forEach((t, i)=>{ if(now >= plan[i].roll && now < plan[i].flip) t.querySelector('.c2-reel').textContent = CHEST2_ICONS[(Math.random()*CHEST2_ICONS.length) | 0]; }); }, 70);
+  let settled = false, closing = false, skipped = false, settledAt = 0, resolve = null; const done = new Promise(r=> resolve = r);
+  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled'); clearInterval(tick);
+    sr.textContent = items.map(it=> it.label).filter(Boolean).join(', '); try{ go.focus({preventScroll:true}); }catch(e){}
+    const dwell = o.dwell != null ? o.dwell : 6000; if(dwell > 0) timer(dwell, ()=> close()); };
+  const skip = ()=>{ if(settled || closing) return; skipped = !(A.length && A[0].currentTime != null && A[0].currentTime >= settle); timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); A.forEach(a=>{ try{ a.finish(); }catch(e){} });
+    tokEls.forEach(t=> t.querySelector('.c2-reel').textContent = ''); if(skipped) snd('lootPop', 3); onSettle(); };
+  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); document.removeEventListener('keydown', onKey, true); A.forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
+  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); root.style.pointerEvents = 'none';
+    if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
+    let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); }; if(f) f.onfinish = fin; setTimeout(fin, 420); };
+  const onKey = e=>{ if(closing) return; const k = e.key;
+    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(settled) close(); else skip(); }
+    else if(k === 'Tab'){ e.preventDefault(); try{ (settled ? go : root).focus({preventScroll:true}); }catch(err){} } };
+  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go')) return; if(!settled) skip(); else if(performance.now() - settledAt > 250) close(); });
+  go.addEventListener('click', e=>{ e.stopPropagation(); close(); }); document.addEventListener('keydown', onKey, true);
+  timer(settle, onSettle); try{ root.focus({preventScroll:true}); }catch(e){}
+  const api = {root, plan: {level: red ? 'reduced' : 'high', tier: Math.max(...tiers), items: n, tiers, flips: plan.map(p=> p.flip), settle, total}, close, skip, timers, anims: A}; chestCur = api;
+  if(document.hidden) skip();
+  return done;
+};
 M.chestStop = function(){ if(chestCur) chestCur.close(true); };
 M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.plan, timers:c.timers.size, anims:c.anims} : {open:false, plan:null, timers:0, anims:[]}; };
 const lvOK = ()=>{ try{ return typeof fxAtLeast !== 'function' || fxAtLeast('low'); }catch(e){ return true; } };

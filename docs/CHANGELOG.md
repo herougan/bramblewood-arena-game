@@ -1,3 +1,7 @@
+## 2026-12-09 Package CHEST2 (loot chest as rolling slots; owner 23:45 "chest only for skirmishes that have chests as explicit rewards ... each slot rolls, revealing quickly, then slowly for rare slots")
+- **When:** a chest opens only where a chest is the reward: a daily dungeon floor won, the group dungeon's run, and a fight node that lists one (`chest:true`, flagged on 11-R, 20-10, 20-R, 20-A-4, 20-B-4; the node panel shows a chest chip). Every other fight keeps the normal end screen. No reward changed, only how it shows.
+- **Reveal:** every slot is face-down in a row (two rows on a phone), tinted by its rarity tier, so 5 plain, 2 blue and 1 orange show before anything flips. Each rolls (icon flicker) and flips in tier order: plain ones about 140 ms apart, rarer ones with a longer roll, a pause and a glow in their colour, the rarest last (about 1.4 s). Sounds: SFX3 `packReveal(tier)` per slot. Tap, Enter, Space or Esc skips to all revealed; once more closes. Effects None: no chest; reduced motion: a quick fade per slot; hidden tab: all at once. The result is a labelled list plus a status line for screen readers. No new texts. Test `tests/chest2-2026-12-09.js`.
+
 # Changelog
 
 ## 2026-12-08 Package MUSIC3 - gentler music voices, songs crossfade

@@ -16465,6 +16465,15 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 @media (prefers-reduced-motion: reduce){ #appWrap.in-match .board-card.is-flying :is(.fly-body, .fly-shadow){animation:none;} } html[data-fx="none"] #appWrap.in-match .board-card.is-flying :is(.fly-body, .fly-shadow){animation:none;} /* 2026-12-08 (A11Y1208): the flyers' endless 3.4 s soar and shadow ran under reduced motion and at Effects None (the creature idles' neighbour) */
 summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} /* 2026-12-08 (A11Y1208): the Shop info toggle and the Story toggle are <summary>: the browser's 1 px dark ring vanished on the dark theme */
 /* A11Y1208:END */
+/* CHEST2:BEGIN 2026-12-09 (package CHEST2): the loot slots of a chest (FX.V.chestSlots): face-down, tinted by tier, roll, flip */
+.fxv-chest2 .c2-grid{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:20px 12px; max-width:min(92vw, 560px);}
+.c2-slot{--bg:color-mix(in srgb, var(--c) 42%, #1b1410);} .c2-slot[data-tier="0"]{--bg:color-mix(in srgb, var(--c) 22%, #1b1410);}
+.c2-back,.c2-front{position:absolute; inset:0; border-radius:inherit; display:grid; place-items:center;} .c2-back{background:radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--bg) 70%, #fff), var(--bg) 78%); font-size:calc(var(--ts)*.46); line-height:1;} .c2-front{opacity:0;}
+.c2-reel{display:block;} .c2-glow{position:absolute; inset:-8px; border-radius:12px; opacity:0; pointer-events:none; box-shadow:0 0 14px 4px var(--c);}
+.c2-slot[data-tier="1"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 8px 2px var(--c);} .c2-slot[data-tier="2"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 14px 4px var(--c);} .c2-slot[data-tier="3"]{box-shadow:0 0 0 3px var(--c), 0 0 0 5px #2b1709, 0 0 20px 6px var(--c);}
+.c2-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0;}
+@media (max-width:560px){ .fxv-chest2 .c2-grid{gap:18px 10px; max-width:94vw;} }
+/* CHEST2:END */
 /* UX1207:BEGIN 2026-12-07 (package UX1207): one chip / button size system on phones (40 px targets), readable small text, selected chips readable in dark mode, a fade where a sub-nav row scrolls on, the Cobble bubble below the sub-nav (docs/design/ux1207-2026-12-07.md) */
 .kw{color:color-mix(in srgb, var(--kw) 68%, var(--ink));} /* 2026-12-07 (UX1207): keyword words (poison green, spark yellow) were 2.3:1 on parchment; mixed toward the ink they pass 4.5 in both themes */
 .forge-chip.on, .achv-f.is-on{color:var(--accent-ink);} /* 2026-12-07 (UX1207): white on the dark theme's light accent was 1.8:1 */
