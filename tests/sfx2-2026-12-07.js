@@ -200,7 +200,8 @@ function fxvWorld(){
   ok(/run node tests\/sfx2-2026-12-07\.js/.test(ra), '5. run-all.sh runs this test');
   // 2026-12-07 (coordinator): later packages of the same day go above it, so look for its own heading rather than the first 3000 characters
   ok(/^## 2026-12-07 Package SFX2 /m.test(cl), '5. a CHANGELOG entry (## 2026-12-07 Package SFX2)');
-  ok(/package SFX2\b/.test(cat.slice(-12000)), '5. a section at the end of the effects catalogue');
+  // 2026-12-08 (coordinator): later packages append below it, so look for its own heading, not the last 12000 characters
+  ok(/^## 2026-12-07 \(package SFX2\)/m.test(cat), '5. a section in the effects catalogue (## 2026-12-07 (package SFX2))');
   const seq2 = smp.slice(smp.indexOf('const SEQ2'), smp.indexOf('];', smp.indexOf('const SEQ2')));
   ['trigRise', 'trigWisp', 'trigClash', 'trigStruck', 'witherTone', 'witherTickTone', 'frightTone', 'chokeTone', 'wakeTone', 'douseTone', 'rollTone', 'resistTone', 'swarmBuzz', 'flySwoop', 'windGust', 'bulldozeRumble', 'volley',
     'fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone'].forEach(k=> ok(seq2.includes('k.' + k + '('), `5. the sampler's SFX2 set plays ${k}`));

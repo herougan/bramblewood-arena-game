@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 TESTFIX40 - the 12-07 sound test finds its catalogue section by heading
+- `tests/sfx2-2026-12-07.js` wanted its section in the last 12000 characters of docs/effects-catalogue.md; later packages append below it. It now matches the section's heading.
+
 ## 2026-12-08 TX1208 - quality pass on the 30 player texts of 12-07 / 12-08
 - Fixed 51 translation rows and added 12 (the Pass button had no row in any pack): bramble, Health, Trek, Road, Tagalog Darkness / Level, Lumberjack and Thanatosis now follow each pack's own words; Portuguese and Tagalog Unfortify said "ao jogar" / "paglaro" instead of On Emerge; Ready in the Hype text matches the pack in zh / ja / ko.
 - English: `ui.sk2-disarm` and `ui.sk2-harvest-codex` reworded (no "lying weapon", no "seeded roll"), retranslated in all 12. Script: `tools/i18n_2026_12_08_tx1208.py`.
