@@ -180,10 +180,18 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 08:51-09:35 Owner: the ▶ arrow, the pack card flip, continue
+Verbatim (08:51): "What is the arrow (brown background) above each card. Remove that"
+Verbatim (08:52): "On mobile (not sure about PC) when opening cards, they still show the name and stats flipped when the card is on its back. The text should only appear once the card just begins to face the player"
+Verbatim (09:35): "continue. (confirmed regarding the card flip issue)"
+- [x] OWNER1208a (shipped 974bf19af): the ▶ acts-now mark over board cards removed
+- [x] OWNER1208b (shipped fcef44b80): pack reveal faces hidden by time as well as backface (iOS); the owner confirmed 09:35
+- [ ] PERF1208: the idle fight screen at 4x CPU (about 6.1 s of long tasks per window after the 12-07 / 12-08 packages)
+
 ## 12-08 07:55 Owner: continue
 Verbatim (07:55): "continue"
-- [ ] VFXF: Swarm tribe flourishes (ants march, bees sting, birds V, fish school, rodents scurry, canines ring, reptiles hop) with matching buzz variants
-- [ ] TX1208: a quality pass on the 30 texts added 12-07 / 12-08 in all 12 packs (tl / ta / ja / ko flagged)
+- [x] VFXF (shipped 7beac03d4): Swarm tribe flourishes (ants march, bees sting, birds V, fish school, rodents scurry, canines ring, reptiles hop) with matching buzz variants
+- [x] TX1208 (shipped 7beac03d4): 15 of the 30 new texts fixed across the packs (pack terms for Bramble / Trek / Road / Ready, On Emerge wording); the Pass button had no translation in any pack (added); ko's Thanatosis term 의사 also means doctor (a card-skill name: left)
 - Then: a perf pass on the fight screen at 4x CPU after the 12-07 / 12-08 effects and UX
 
 ## 12-07 23:15-23:17 Owner: speed names, x2 / half names, Desperado, design pass (WIP)
