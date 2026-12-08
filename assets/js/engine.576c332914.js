@@ -26033,7 +26033,7 @@ function vfx2Event(ev, env, o){
   if(T === 'triggerFired' && TRIG[ev.hook]){ const t = el(ev.uid); if(!t) return;
     if(ev.hook === 'onDeath' && ev.action === 'rend' && env.fxOf(ev.defId).rendAround){ const c0 = centre(tileOf(t)); if(c0.w){ memo(env.match).rend.set(String(ev.uid), c0); env.at(240, ()=>{ snd('rendBurst'); M.rendAround(c0, o); }); } }
     now(TRIG[ev.hook], ()=> M.trigLook(t, ev.hook, o)); return; }
-  if(T === 'triggerFired' && ev.hook === 'onAnyDeath' && env.fxOf(ev.defId).harbinger){ const t = el(ev.uid); if(t && env.once('fxv-harb' + ev.uid)) now('crowCaw', ()=> M.harbingerFeathers(t, o)); return; }
+  if(T === 'triggerFired' && ev.hook === 'onAnyDeath' && (f => f.harbinger || (f.carrion && f.carrionDo && f.carrionDo.do === 'buff'))(env.fxOf(ev.defId))){ const t = el(ev.uid); if(t && env.once('fxv-harb' + ev.uid)) now('crowCaw', ()=> M.harbingerFeathers(t, o)); return; }
   if(T !== 'statusFx') return;
   const t = el(ev.targetUid);
   if(K === 'pulverise' && t) now('plateShatter', ()=> M.pulveriseShatter(t, o));
@@ -27146,7 +27146,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=50789995ba", "es": "assets/lang/es.js?v=69b91b9226", "fr": "assets/lang/fr.js?v=f8fd7dfab2", "id": "assets/lang/id.js?v=aeb64b02c0", "it": "assets/lang/it.js?v=646444dd87", "ja": "assets/lang/ja.js?v=acfe4bd417", "ko": "assets/lang/ko.js?v=3cc6c4eb56", "pt": "assets/lang/pt.js?v=1b132f0f50", "ta": "assets/lang/ta.js?v=74a1b0c4ea", "tl": "assets/lang/tl.js?v=6173a707bc", "zh-Hans": "assets/lang/zh-Hans.js?v=9a6cba04bd", "zh-Hant": "assets/lang/zh-Hant.js?v=02adf4e94f"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=03d3dcc001", "es": "assets/lang/es.js?v=c362885029", "fr": "assets/lang/fr.js?v=f108521cdb", "id": "assets/lang/id.js?v=443fb25e97", "it": "assets/lang/it.js?v=3fef30274d", "ja": "assets/lang/ja.js?v=98c5fdf5e5", "ko": "assets/lang/ko.js?v=e152adf947", "pt": "assets/lang/pt.js?v=0337c6b55e", "ta": "assets/lang/ta.js?v=8091e079e9", "tl": "assets/lang/tl.js?v=0b20bd04a1", "zh-Hans": "assets/lang/zh-Hans.js?v=80e9021c34", "zh-Hant": "assets/lang/zh-Hant.js?v=223cb48750"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31476,7 +31476,7 @@ const TEXT =  {
   "ui.codexsk1-tag": "Planned",
   "ui.codexsk1-fav": "Owner favourite",
   "ui.codexsk1-tbc": "Effect: to be confirmed.",
-  "ui.codexsk1-n-fester": "Today Lingering (Bleed and Venom stacks don't wear down) holds this meaning.",
+  "ui.codexsk1-n-fester": "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.",
   "ui.codexsk1-n-overwhelm": "Today a kill rider: its extra damage spills on.",
   "ui.codexsk1-n-infest": "New skill: nothing like it exists yet.",
   "ui.codexsk1-ink": "When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.",

@@ -4225,7 +4225,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.codexsk1-tag": "Planned",
   "ui.codexsk1-fav": "Owner favourite",
   "ui.codexsk1-tbc": "Effect: to be confirmed.",
-  "ui.codexsk1-n-fester": "Today Lingering (Bleed and Venom stacks don't wear down) holds this meaning.",
+  "ui.codexsk1-n-fester": "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.",
   "ui.codexsk1-n-overwhelm": "Today a kill rider: its extra damage spills on.",
   "ui.codexsk1-n-infest": "New skill: nothing like it exists yet.",
   "ui.codexsk1-ink": "When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.",
