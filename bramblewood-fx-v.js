@@ -1432,7 +1432,8 @@ function vfx2Event(ev, env, o){
     // 💀 Rend {around}: the skull wisp first, then the burst from where it fell; its rend events then mark each unit hit
     if(ev.hook === 'onDeath' && ev.action === 'rend' && env.fxOf(ev.defId).rendAround){ const c0 = centre(tileOf(t)); if(c0.w){ memo(env.match).rend.set(String(ev.uid), c0); env.at(240, ()=>{ snd('rendBurst'); M.rendAround(c0, o); }); } }
     now(TRIG[ev.hook], ()=> M.trigLook(t, ev.hook, o)); return; }
-  if(T === 'triggerFired' && ev.hook === 'onAnyDeath' && env.fxOf(ev.defId).harbinger){ const t = el(ev.uid); if(t && env.once('fxv-harb' + ev.uid)) now('crowCaw', ()=> M.harbingerFeathers(t, o)); return; }
+  // 2026-12-09 (TESTFIX44): ENGSK1208 made Harbinger read as Carrion {Empower} (carrionDo, do 'buff'); its carriers keep the feathers
+  if(T === 'triggerFired' && ev.hook === 'onAnyDeath' && (f => f.harbinger || (f.carrion && f.carrionDo && f.carrionDo.do === 'buff'))(env.fxOf(ev.defId))){ const t = el(ev.uid); if(t && env.once('fxv-harb' + ev.uid)) now('crowCaw', ()=> M.harbingerFeathers(t, o)); return; }
   if(T !== 'statusFx') return;
   const t = el(ev.targetUid);
   if(K === 'pulverise' && t) now('plateShatter', ()=> M.pulveriseShatter(t, o));

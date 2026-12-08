@@ -2827,7 +2827,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'ce64390a1119', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
+const BUILD_ID = 'c53d634eee0a', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7756,7 +7756,7 @@ function bookFirstMapHTML(e){
 }
 function bookEntryHTML(e){
   const show = e.ch === 'sk' && !e.hint ? `<button type="button" class="bk-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : '';
-  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}"><div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${e.fav ? ` <span class="bk-fav" role="img" title="${escapeAttr(TX('ui.codexsk1-fav'))}" aria-label="${escapeAttr(TX('ui.codexsk1-fav'))}">★</span>` : ''}${e.planned ? ` <b class="kw bk-planned">${escapeHtml(TX('ui.codexsk1-tag'))}</b>` : ''}${legendaryTagHTML(e)  }${bookFirstMapHTML(e)}</h4><p>${e.html}</p>${e.ans ? `<p class="bk-ans">${_t('Answered by')}: ${e.ans}</p>` : ''}${show}</div></article>`;
+  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}"><div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${e.fav ? ` <span class="bk-fav" role="img" title="${escapeAttr(TX('ui.codexsk1-fav'))}" aria-label="${escapeAttr(TX('ui.codexsk1-fav'))}">★</span>` : ''}${e.planned ? ` <b class="kw bk-planned">${escapeHtml(TX('ui.codexsk1-tag'))}</b>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p>${e.ans ? `<p class="bk-ans">${_t('Answered by')}: ${e.ans}</p>` : ''}${show}</div></article>`;
 }
 const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses'), sub:()=> TX('ui.codex-statuses-sub')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){

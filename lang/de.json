@@ -5371,7 +5371,6 @@
  "{n} planned": "{n} geplant",
  "Owner favourite": "Liebling des Besitzers",
  "Effect: to be confirmed.": "Wirkung: noch offen.",
- "Today Lingering (Bleed and Venom stacks don't wear down) holds this meaning.": "Heute hat Lingering (Blutung und Gift klingen nicht ab) diese Bedeutung.",
  "Today a kill rider: its extra damage spills on.": "Heute ein Kill-Zusatz: der Mehrschaden geht weiter.",
  "New skill: nothing like it exists yet.": "Neue Fähigkeit: es gibt noch nichts Vergleichbares.",
  "When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.": "Wer es körperlich trifft, wird Betintet: verfehlt zu 50 %, außer mit Scharfsinn. Krake, Tintenfisch, Sepia. Karte 13-14.",
@@ -5385,5 +5384,6 @@
  "On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.": "Beim Erscheinen prägt es sich auf den Nachbarn: folgt ihm und fängt jede Runde den ersten Treffer für ihn ab. Entenküken, Gänseküken. Karte 4.",
  "Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.": "Einmal trifft es mit 3x Angriff, dann stirbt es. Honigbiene. Karten 1-2.",
  "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.": "Sein Treffer fixiert das Ziel (kein Schlag nächste Runde) und verursacht Blutung 1. Krokodile. Karte 6.",
- "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "Schaden an einem seines Schwarms wird auf alle Schwarm-Mitglieder auf dem Feld verteilt. Sardinen, Stare. Karte 14."
+ "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "Schaden an einem seines Schwarms wird auf alle Schwarm-Mitglieder auf dem Feld verteilt. Sardinen, Stare. Karte 14.",
+ "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "Heute hat Lingering (Blutung und Gift klingen nicht ab) diese Bedeutung."
 }

@@ -24,6 +24,9 @@ const ctx = {adminModeEnabled: false, skillBookEntries: ()=> [...seen].map(k=> (
   getCardDefs: ()=> ({bee, grub, late}), easterEggMasked: ()=> false, maskHiddenSkills: d=> d, cardMatchesSkillPick: (d, k)=> !!(d.effects && d.effects[k]), skillHiddenNow: ()=> false,
   copyBaseDef: id=> ({bee, 'bee-knight': bee, late})[id] || null, codexLevelMode: ()=> 'base', cardRevealAfter: ()=> null, revealAfterMet: ()=> true, SKILL_ICON: {swarm:'S', flying:'F'},
   TX: (k, v)=> k === 'ui.codex-skill-lvl' ? `[Lvl ${v.n}]` : `lvl ${v.n}`, escapeAttr: s=> String(s), escapeHtml: s=> String(s)};
+// 2026-12-09 (TESTFIX44): PERFCODEX's ui18SeenSkillKeys reads skillBookKeys() (the book's skill keys, its own rule) behind a memo keyed on
+// the seen cards, coach tips, copies and live cards; the stub's seen cards grow with the seen skills, as a player's do
+Object.assign(ctx, {skillBookKeys: ()=> ctx.skillBookEntries().filter(e=> e.ch === 'sk' && !e.hint).map(e=> e.key), seenCardIds: ()=> seen, coachSeen: new Set(), myCardCopies: {}, liveCards: {}});
 vm.createContext(ctx); vm.runInContext(block + '\nthis.api = {ui18SeenSkillKeys, ui18CardSkillKeys, ui18CardHasMystery, ui18MysteryCount, ui18CardMatchesPick, ui18LateSkillFlags};', ctx);
 const A = ctx.api;
 ok(A.ui18SeenSkillKeys().has('swarm') && !A.ui18SeenSkillKeys().has('venom'), 'the seen set is the skill book entries');

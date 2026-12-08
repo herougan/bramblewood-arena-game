@@ -5371,7 +5371,6 @@
  "{n} planned": "{n} planeadas",
  "Owner favourite": "Favorita del creador",
  "Effect: to be confirmed.": "Efecto: por confirmar.",
- "Today Lingering (Bleed and Venom stacks don't wear down) holds this meaning.": "Hoy Lingering (Sangrado y Veneno no se desgastan) tiene este sentido.",
  "Today a kill rider: its extra damage spills on.": "Hoy un extra al matar: el daño sobrante pasa.",
  "New skill: nothing like it exists yet.": "Habilidad nueva: aún no existe nada igual.",
  "When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.": "Quien lo golpea físicamente queda Entintado: falla el 50 % salvo con Sentido agudo. Pulpo, calamar, sepia. Mapa 13-14.",
@@ -5385,5 +5384,6 @@
  "On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.": "Al Emerger, se fija en el aliado de al lado: lo sigue y recibe el primer golpe dirigido a él cada ronda. Patitos, ansarones. Mapa 4.",
  "Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.": "Una vez, golpea con 3x Ataque y muere. Abeja. Mapas 1-2.",
  "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.": "Su golpe inmoviliza al objetivo (sin ataque la próxima ronda) y causa Sangrado 1. Cocodrilos. Mapa 6.",
- "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "El daño a uno de su Enjambre se reparte entre todos los miembros del Enjambre en el tablero. Sardinas, estorninos. Mapa 14."
+ "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "El daño a uno de su Enjambre se reparte entre todos los miembros del Enjambre en el tablero. Sardinas, estorninos. Mapa 14.",
+ "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "Hoy Lingering (Sangrado y Veneno no se desgastan) tiene este sentido."
 }
