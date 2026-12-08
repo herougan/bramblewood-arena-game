@@ -180,6 +180,11 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 23:20 Owner: critical animal skills for Maps 0-50
+Verbatim (23:20): "Any thoughts of really critical skills we should introduce, related to the animal kingdom like "Ink!" from Map 0-50+? It gets more fantasy after that"
+- Answered (12, most important first): Ink! (13), Autotomy (19-20), Brood Parasite (16-18), Sentinel (17-20), Migration (21-23), Symbiosis {Type} (14, 17), Mobbing (5-10), Imprint (4), Last Sting (1-2), Death Roll (6), Bait Ball (14), Echolocation (11). Already in the game: Mimic, Hibernate, Burrow, Broodmother, Thanatosis, Warning Colours, Molting, Chrysalis; Ink only as a boss field (the Grotto Keeper)
+- Spell names proposed: critter scale (Mouse / Badger / Bear Fire; recommended), kitchen measures, manners
+
 ## 12-08 23:16 Owner: Desperado, Hasten, Miasma, Carrion, spells, softer music, Codex lag, economy skills
 Verbatim (23:16): "1. Desperado - take twice more damage when active, instead of half. 2. Haste - Becomes Hasten, gives people "Quick" 3. Miasma - Increase the number of affected creatures' status tokens by 1. 4. Carrion - takes over Harbinger's role. Default: Carrion - On any death, {Heal self 1}. Non-default: Carrion - On any death, {action}. 5. I included spells D78/79 downwards. Spells are creature skills that cost mana. It will fizzle otherwise. The difference now is that, spells usually do the same thing all the time, and only scales if e.g. you cast a greater spell. And, unlike skill's N parameter, skills are more unlikely to grow with level. Though, the fact they can, we should internally, note which skills are the 'greater' than which. I suggest something humorous instead of just Fire I, II, III. Not sure how to name at the moment, without it getting too clunky and forced. 6. Music OST: Our Chiptune is too shard to the ear. Can you use a gentler wave? It sounds like sawtooth sawing my ears. 7. Opening the Codex lags. 8. Before you continue with a great leg to 5AM tomorrow, can you give me the list of economy related skills. Im almost done with my tentative skill list (biome)"
 - [x] 8: the economy skills list sent (in-fight resources: make / convert / scale / steal / cards)
