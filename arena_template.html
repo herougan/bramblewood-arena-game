@@ -7464,7 +7464,7 @@
   /* Field looks (2026-10-09) */
   .field-fx{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; border-radius:inherit;}
   .field-rain i{position:absolute; top:-20px; width:1.5px; height:18px; background:linear-gradient(180deg, transparent, rgba(190,225,255,.85)); border-radius:1px; animation:fieldRain linear infinite; rotate:12deg;}
-  @keyframes fieldRain{to{top:105%; translate:-28px 0;}}
+  @keyframes fieldRain{to{translate:-28px calc(var(--rh, 520px) + 20px);}} /* 2026-12-08 (PERF1208): was top:105%, which laid out all 36 drops every frame; translate runs on the compositor (--rh = the overlay height in px, set by fieldOverlayHTML) */
   .field-rain{background:linear-gradient(180deg, rgba(60,90,130,.18), rgba(60,90,130,.06));}
   .field-fog span{position:absolute; inset:-20% -40%; background:radial-gradient(ellipse at 30% 50%, rgba(235,240,245,.3), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(225,232,240,.24), transparent 55%); animation:fieldFog 22s ease-in-out infinite alternate; filter:blur(6px);}
   .field-fog span:nth-child(2){animation-duration:31s; animation-delay:-9s; opacity:.8; top:10%;}
