@@ -25236,6 +25236,7 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 @keyframes fxvFlash{0%, 91%{opacity:0;} 92%{opacity:.14;} 93%{opacity:0;} 94%{opacity:.1;} 95%, 100%{opacity:0;}}
 .fxv-field.is-paused *{animation-play-state:paused;}
 html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
+html[data-fx="med"] .fxv-f-rain .fxv-c{display:none;} /* 2026-12-08 (PERF1208 follow-up): at Medium the field's own rain (fieldRain) falls alone; the two rain looks together cost about 68 style recalcs a second */
 @media (prefers-reduced-motion: reduce){ .fxv-field{display:none;} }`);
 const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
   spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35], funky:[18, 'c', 6, 10, .34]};

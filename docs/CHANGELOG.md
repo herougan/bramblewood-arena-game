@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 PERF1208b - one rain at Medium
+- PERF1208 found rain maps run two rain looks at once (the field's 36 drops and FX.V's 32), about 68 style recalcs a second. At Effects Medium (the default on low-power devices) only the field's own rain falls now; High keeps both.
+
 ## 2026-12-08 TESTFIX41 - four package tests find their entries by heading
 - vfxe, uxh, uxg and sfx3 (12-07 / 12-08) looked for their CHANGELOG entry in the first 4000 characters or their catalogue section at the very end; later packages push them away. Each now matches its own heading.
 
