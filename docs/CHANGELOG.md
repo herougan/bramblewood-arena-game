@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 OWNER1208b - pack cards keep their text hidden until they face you
+- Owner 08:52: "On mobile (not sure about PC) when opening cards, they still show the name and stats flipped when the card is on its back. The text should only appear once the card just begins to face the player". iOS draws a card's text layers through `backface-visibility`, so the pack reveal (`.po2-*`, and the older `.po-*`) also hides each face by time: the front appears and the back disappears as the flip passes edge-on (.12 s into the .65 s turn). `tests/owner1208-2026-12-08.js` checks both owner fixes.
+
 ## 2026-12-08 OWNER1208a - no ▶ mark over board cards
 - Owner 08:51: "What is the arrow (brown background) above each card. Remove that". UXC's "acts this round" ▶ mark (`.board-card.acts-now`) is removed; `tests/uxc-2026-12-07.js` now checks it stays gone.
 

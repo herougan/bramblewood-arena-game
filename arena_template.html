@@ -6445,6 +6445,7 @@
   .po-back, .po-front{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:12px;}
   .po-back{display:flex; align-items:center; justify-content:center; font-size:40px; background:repeating-linear-gradient(45deg, #2f5b3a 0 10px, #376a44 10px 20px); border:2px solid #d7b46a; box-shadow:0 8px 18px rgba(0,0,0,.5);}
   .po-front{transform:rotateY(180deg);}
+  .po-front{visibility:hidden;} .po-card.is-flipped .po-front{visibility:visible; transition:visibility 0s linear .1s;} .po-card.is-flipped .po-back{visibility:hidden; transition:visibility 0s linear .1s;} /* 2026-12-08 (owner 08:52): the face's text only once the card turns to the player (iOS draws text layers through backface-visibility) */
   .po-front .card-tile{width:100%; height:100%; box-sizing:border-box;}
   .po-card.is-flipped .po-front{box-shadow:0 0 0 2px var(--rarity-a), 0 0 22px var(--rarity-b);}
   .po-card.is-new.is-flipped .po-front{box-shadow:0 0 0 3px #ffd75e, 0 0 30px 6px rgba(255,215,94,.7); animation:poGlow 1.6s ease-in-out infinite alternate;}
@@ -8427,6 +8428,10 @@
     border:4px solid #d7b46a; box-shadow:inset 0 0 0 7px #2f5b3a, inset 0 0 0 9px rgba(215,180,106,.7), 0 14px 26px rgba(0,0,0,.5);}
   .po2-back-crest{font-size:calc(var(--cw) * .3); filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));}
   .po2-front{transform:rotateY(180deg);}
+  /* 2026-12-08 (owner 08:52 "when opening cards, they still show the name and stats flipped when the card is on its back. The text should only appear once the card just begins to face the player"):
+     iOS draws the card's text layers through backface-visibility, so each face is also hidden by time: the flip (.65s, its easing) passes edge-on at about .12s */
+  .po2-front{visibility:hidden;} .po2-card.is-revealed .po2-front{visibility:visible; transition:visibility 0s linear .12s;}
+  .po2-card.is-revealed .po2-back{visibility:hidden; transition:visibility 0s linear .12s;}
   .po2-front .card-tile{width:100% !important; height:100% !important; margin:0 !important; transform:none !important; animation:none !important; box-sizing:border-box;}
   .po2-card.is-revealed .po2-front{box-shadow:0 0 0 2px var(--rarity-a), 0 0 30px var(--rarity-b), 0 16px 28px rgba(0,0,0,.5);}
   /* rarity tease on the face-down current card */
