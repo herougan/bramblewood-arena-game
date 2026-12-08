@@ -180,6 +180,13 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-08 23:45 Owner: chests, hyraxes, the new table, Maps 20-50 direction
+Verbatim (23:45): "Improved chest experience - only for skirmishes that have chests as explicit rewards. Otherwise, normal end screen. Some big dungeons drop that. Each slot rolls, revealing quickly, then slowly for 'rare' slots. E.g. player can visually see 5 plain coloured, and 2 blue, and 1 orange. Hyraxes Attached current rendition of the skill x biome table. I think maps 20-40 can be improved. But im thinking on how. 40-50 is our last pre-magic era, so we must be careful on what we do in this area also. I suggest more 'tech & alchemy' focused, before magic (50+) comes."
+- [ ] CHEST2 (running): a chest only where the reward is a chest (and big dungeon drops); slots tinted by rarity face-down, then roll; commons fast, rares slow, rarest last; tap to skip
+- [ ] Hyraxes: suggest a home map (a cliff or desert-edge map) and carriers
+- [x] The table saved: docs/design/owner-design-pass-2026-12-08.tsv (spells at rows 78-84: Fireball, Ice Spike, Chain Lightning, Healing Song, Meteor, Magic Bolt, Wish)
+- [x] BAND1 proposal: docs/design/band-20-50-2026-12-09.md (Maps 20-40: one home map per skill family, war / fossils / Evomax hooks, weak premieres and missing fields; Maps 40-50: alchemy from nature on 41-44, tech from the fled army on 45-48, both on 49-50, paid in Stone / Metal or fizzle)
+
 ## 12-08 23:27-23:32 Owner: planned skills into the Codex, TBC skills, music tracks and crossfades
 Verbatim (23:27): "I think you can put all these skills in the codex for now. Echolocation, Symbiosis <type>, Ink are my favourites and maybe to sentinel."
 Verbatim (23:30): "fester, infest, overwhelm etc, save as skills with TBC effects for now."
