@@ -16444,7 +16444,7 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 /* UXG:END */
 /* UXH:BEGIN 2026-12-08 (package UXH): with a node panel open the Marshal / Traveller bubbles sit under the top bar (they covered the node row and Fight); the panel's reward strip is slimmer on a phone so the squad row shows on the first screen */
 @media (max-width:899px){ body.conquest-full.cq-node-focus:not(.pg-in-match) .dialogue-dock{top:124px;} }
-@media (max-width:560px){ .conquest-node-panel .cnp-rw{padding:4px 8px; gap:6px; flex-wrap:nowrap;} .conquest-node-panel .cnp-rw-curs{flex-direction:row;} .conquest-node-panel .cnp-rw-card{width:52px;} .conquest-node-panel .cnp-drops{margin-top:2px;} }
+@media (max-width:560px){ .conquest-node-panel .cnp-rw{padding:4px 8px; gap:6px; flex-wrap:nowrap;} .conquest-node-panel .cnp-rw-curs{flex-direction:row;} .conquest-node-panel .cnp-rw-card{width:calc(var(--card-compact-w) * .8125) /* 2026-12-08 (TESTFIX42): 52 px from the Compact token (CS-B: no hard-coded card widths) */;} .conquest-node-panel .cnp-drops{margin-top:2px;} }
 /* UXH:END */
 /* UXJ:BEGIN 2026-12-08 (package UXJ, owner 08:52): a turning card shows no text on the side facing away (iOS draws text through backface-visibility): that side is hidden the moment the turn passes edge-on */
 .dc-spin{--uxj-d:.07s;} .dc-spin.is-live{--uxj-d:.04s;} .dc-spin.is-long{--uxj-d:.21s;} .dc-spin.ef-flip, .faction-showcase .pl1-fsf .dc-spin{--uxj-d:.22s;} .flip3d-inner{--uxj-d:.2s;}

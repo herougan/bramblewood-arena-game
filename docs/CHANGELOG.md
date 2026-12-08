@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 TESTFIX42 - the evening unit run
+- 50 tests fail on the batch head; 46 already failed before the 12-07 push (the DATA / OWNER list in docs/test-triage-2026-12-08b.md). The 4 new ones: hubdec1 (the new DAUNT2-1 decision reused an id: renamed DAUNT3-1), cs-b (UXH's 52 px reward card width now comes from the Compact token), vfxf (finds its CHANGELOG entry by heading), adminreq1 (passes alone: load).
+
 ## 2026-12-08 Package A11Y1208 - accessibility audit of the 12-07 / 12-08 UI
 - Audited UXB-UXJ, ENGPREV, VFXC, VFXE and SFX1207 at 390 / 1366, light and dark (`docs/design/a11y-2026-12-08.md`). Contrast: the Chain and round-tag pills sit on a dark wash, the landing preview on a dark bar, the Codex kind count lighter, the light Home tile label white on an unlifted brown. Keyboard: the Energy pill, the fight stats and the landing slots answer Tab / Enter / Space, map chips pass their tip as a description, details toggles get the focus ring, Escape closes the Energy panel and a passive coach tip. Motion: the flyers' endless soar stops under reduced motion and at Effects None. No look changes beyond those marks. Test `tests/a11y1208-2026-12-08.js`.
 

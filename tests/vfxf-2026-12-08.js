@@ -34,7 +34,7 @@ ok(['ant', 'bee', 'bird', 'fish', 'bub', 'mouse', 'hop', 'drop'].every(k=> css.i
   ok((()=>{ try{ new Function(man); return true; }catch(e){ console.log('   ', e.message); return false; } })(), 'the Lab manifest parses'); }
 ok(['VFXF_FAMILIES', 'vfxfFams', 'vfxfFamily', 'vfxfEdge', 'vfxfP', 'VFXF_LOOKS', 'VFXF_IDS', 'vfxfLook', 'vfxfSwarm'].every(f=> new RegExp('^' + f + '$', 'm').test(rd('tools/effects-lab/fx-src-extra.txt'))), 'Lab: the functions are copied in (fx-src-extra.txt)');
 ok(/package VFXF/.test(cat) && cat.lastIndexOf('package VFXF') > cat.lastIndexOf('package VFXE') && FAMS.every(f=> cat.slice(cat.lastIndexOf('package VFXF')).includes(f)), 'catalogue: the VFXF section, at the end');
-ok(/Package VFXF/.test(rd('docs/CHANGELOG.md').slice(0, 4000)) && /run node tests\/vfxf-2026-12-08\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG (top), run-all.sh');
+ok(/^## 2026-12-08 Package VFXF/m.test(rd('docs/CHANGELOG.md')) && /run node tests\/vfxf-2026-12-08\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG entry, run-all.sh'); // 2026-12-08 (coordinator): by heading; later entries push it past the first 4000 characters
 
 // ---- 2. the families from the card data (the block's table and vfxfFamily, run on canonical/cards.json with the taxonomy)
 { const cards = JSON.parse(rd('canonical/cards.json')), byId = {}; cards.forEach(c=> byId[c.id] = c);
