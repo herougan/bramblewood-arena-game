@@ -184,6 +184,7 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 Verbatim (19:58): "continuie"
 - [x] UXJ (shipped 411838be1): every card turn hides the side facing away once it passes edge-on (close-up / deck / inspect drag, raid viewer, reward reveal, entrance fan, faction showcase, Forge flip, page leaf)
 - [x] SFX4 (shipped 411838be1): own sounds for the 17 Maps 0-40 skills that only had a shared one (Pounce 44 cards, Guardian 43, Snipe, Electricity, Wave, Delivery, Nursing, Frostbite, Landslide, Excavate, On Kill, Pack, Intimidate, Daunt, Regenerate, Cure, Poison Barbs). Left: at Effects None 16 of them keep the shared sound; Illuminate has no event to hang a sound on
+- [x] A11Y1208 (shipped with this batch): the 12-07 / 12-08 UI audited (docs/design/a11y-2026-12-08.md): chain / round-tag pills, landing preview text and the light Home tile label brought to AA; the Energy pill, fight stats and landing slots keyboard-reachable with names; Escape closes the Energy panel and passive coach tips; flyers' soar stops under reduced motion. Left as is (coordinator): the night tint lowers labels to about 4.0:1 at night (the mood is the design)
 
 ## 12-08 08:51-09:35 Owner: the ▶ arrow, the pack card flip, continue
 Verbatim (08:51): "What is the arrow (brown background) above each card. Remove that"
