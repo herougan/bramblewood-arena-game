@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 Package VFXF - Swarm's tribe flourishes
+- Owner 11-28 "tribe flourishes (a Swarm of Ants makes this, a Swarm of birds makes that)". A Swarm hit with its bonus up now plays its family's look from the attacker to the target: **ants** march in a line and pile on, **bees / wasps / flies** mob in a buzzing cloud with gold stinger streaks, **birds** swoop in a V and peck, **fish / sea life** wheel round the target with a bubble, **rodents** zigzag low and nibble, **canines** howl (two rings) and slash in a ring, **reptiles / amphibians** hop three times and splash. Cave Bat Swarm and Ice Worm (no family) keep FX6's bug crawl.
+- The family comes from the card's Swarm Types (picked Types first, then archetypes / species / animal with their wider Types): one table, `VFXF_FAMILIES` (arena_app.js VFXF block). Pieces follow the live Swarm bonus (4 + 2 a point, 16 at most, about 60% at Medium), land with the blow, gone by 900 ms; transform / opacity only, VFXC's 28-live cap; none at Effects Low / None, reduced motion or in a hidden tab.
+- The Swarm buzz (`swarmBuzz(fam)`, bramblewood-fx-v.js) follows the family: brighter for bees, chirps for birds, a bubbly swirl for fish, a low patter for rodents, a short howl for canines, hops and a splash for reptiles; ants keep the flutter; still one in 260 ms.
+- Cost at 4x CPU (390 px, six Swarm units hitting every 750 ms with bonus 6, medians of 5): long tasks 5959 ms with the flourishes vs 6172 ms with FX6's crawl (6113 ms with no hits at all), p95 frame 283 vs 450 ms, layout 18 vs 220 ms, at most 28 live pieces vs 120.
+- Lab `fun-vfxf-<family>` (7) and `fun-vfxf-none`; catalogue section; test `tests/vfxf-2026-12-08.js`. Shots: `docs/screens/vfxf/`.
+
 ## 2026-12-08 UXI - one phone breakpoint again
 - The six `@media (max-width:640px)` blocks of UXB / UXC / UXD (40 px touch targets, Settings close button, fight HUD, results panel, forge toolbar) are now `max-width:560px`; 390 px phones are unchanged, 1366 unchanged. On 561-640 px screens the 40 px targets and phone-only tweaks no longer apply (forge filter chips and toolbar are slightly shorter; layout the same). Shots: `docs/screens/uxi/`.
 

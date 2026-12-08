@@ -315,3 +315,13 @@ vfxdStreak
 vfxdOre
 vfxdGlints
 vfxdVfx
+# VFXF (2026-12-08): Swarm tribe flourishes (manifest/vfxf.js)
+VFXF_FAMILIES
+vfxfFams
+vfxfFamily
+vfxfEdge
+vfxfP
+VFXF_LOOKS
+VFXF_IDS
+vfxfLook
+vfxfSwarm

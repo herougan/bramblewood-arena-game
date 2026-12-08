@@ -2815,7 +2815,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e941900a22e0', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
+const BUILD_ID = '093d7936ab7a', BUILD_CARD_HASH = '8c61036a06f74213996c0bf933ea617ad29f0d23250c6bd71b7b8c6c73edacf9';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -41031,7 +41031,7 @@ function labSkillFx(ev){
       if(F.evasiveDodgeHit && !ev.sweep && !ev.swipe && !ev.fork && !ev.quake && !ev.ambush && !ev.boomerang){ const tf = fxOf(ev.targetDefId);
         if(tf.evasive && !fx.fencing){ const fromLeft = a.getBoundingClientRect().left < t.getBoundingClientRect().left;
           setTimeout(()=>{ const t2 = el(ev.targetUid); if(t2) F.evasiveDodgeHit(t2, {fromLeft}); }, Math.max(0, evadeImpactMs(ev) - 100)); } }
-      if(fx.swarm && F.swarm && liveSwarmBonus({uid: ev.attUid}) > 0 && skillFxOnce('swarm' + ev.attUid)) bugCrawlVfx(a, {n:10});
+      if(fx.swarm && F.swarm && liveSwarmBonus({uid: ev.attUid}) > 0 && skillFxOnce('swarm' + ev.attUid)) vfxfSwarm(ev, a, t) || bugCrawlVfx(a, {n:10});
       else if(ev.sweep && !ev._cleave && F.cleave && skillFxOnce('cleave' + ev.attUid)) F.cleave(a, [t]);
       else if(fx.quick && F.quickStrike && quickImpactMs(ev) != null) F.quickStrike(a, t);
       if(ev.attDefId === 'puffball-bombardier' && skillFxOnce('puff' + ev.attUid + ':' + ev.targetUid)) setTimeout(()=> sporePuffVfx(el(ev.targetUid)), 120);
@@ -43300,6 +43300,74 @@ function vfxdVfx(ev){
   if((T === 'hit' || T === 'hitHQ' || T === 'evaded') && ev.ranged && FX1206_SEEN.has(ev)) vfxdStreak(T === 'hitHQ' ? hqTileEl(ev.targetSide) : boardCardEl(ev.targetUid), eighthHitAtMs(ev));
   else if((T === 'stone' || T === 'metal') && ev.bonus > 0) vfxdOre(ev);
 }
+const VFXF_FAMILIES = [['bees', ['bee', 'wasp', 'hornet', 'fly', 'gnat']], ['ants', ['ant', 'insect', 'arachnid', 'myriapod']], ['birds', ['bird']], ['reptiles', ['reptile', 'amphibian']],
+  ['canines', ['canid', 'hyaenid']], ['rodents', ['rodent', 'lagomorph']], ['fish', ['fish', 'ocean', 'crustacean', 'cephalopod', 'cnidaria']]];
+const vfxfFams = new Map();
+function vfxfFamily(defId){
+  if(vfxfFams.has(defId)) return vfxfFams.get(defId);
+  const d = vfxcDef(defId) || {}, sw = (d.effects || {}).swarm, X = typeof BramblewoodTaxonomy !== 'undefined' ? BramblewoodTaxonomy : null, picked = new Set();
+  (Array.isArray(sw) ? sw : (sw && sw.v) || []).forEach(t=> X ? X.ancestors(t).forEach(k=> picked.add(k)) : picked.add(String(t).toLowerCase()));
+  const of = s=> (VFXF_FAMILIES.find(f=> f[1].some(k=> s.has(k))) || [])[0] || null, f = of(picked) || (X ? of(X.typeSet(d)) : null);
+  vfxfFams.set(defId, f); return f;
+}
+const vfxfEdge = (r, x, y, k)=>{ const [cx, cy] = vfxcMid(r), a = Math.atan2(y - cy, x - cx); return [cx + Math.cos(a)*r.width*.5*k, cy + Math.sin(a)*r.height*.5*k]; };
+function vfxfP(cls, x, y, kf, ms, delay, c){
+  vfxcLive.a = vfxcLive.a.filter(e=> e.isConnected); if(vfxcLive.a.length >= 28) return null;
+  const e = fx1206Node(cls, x, y, kf.map(([o, dx, dy, s, op, r])=> ({offset:o, transform:`translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${Math.round(r)}deg) scale(${s.toFixed(2)})`, opacity:op})), ms, delay, '', 'linear');
+  if(c) e.style.setProperty('--c', c); vfxcLive.a.push(e); return e;
+}
+const VFXF_LOOKS = {
+  ants(ra, rb, n, T, sp, z){ const [bx, by] = vfxcMid(rb), [x0, y0] = vfxfEdge(ra, bx, by, .8), [x1, y1] = vfxfEdge(rb, x0, y0, .9), dx = x1 - x0, dy = y1 - y0, h = Math.atan2(dy, dx)*57.3, ms = T + 220/sp, t = T/ms;
+    for(let i = 0; i < n; i++){ const w = i % 2 ? 1 : -1, hx = bx - x0 + (i % 4 - 1.5)*rb.width*.13, hy = by - y0 + rb.height*.18 - (i >> 2)*6*z;
+      vfxfP('vfxf-ant', x0, y0, [[0, 0, 0, z, 0, h], [t*.15, dx*.15, dy*.15, z, 1, h + 14*w], [t*.45, dx*.45, dy*.45, z, 1, h - 14*w], [t*.75, dx*.75, dy*.75, z, 1, h + 14*w], [t, dx, dy, z, 1, h],
+        [t + (1 - t)*.55, hx, hy, z, 1, -90 + 25*w], [1, hx, hy - 8*z, z*.8, 0, -90 + 40*w]], ms, i*130/sp/n, '#3b2414'); } },
+  bees(ra, rb, n, T, sp, z){ const [ax, ay] = vfxcMid(ra), [bx, by] = vfxcMid(rb), st = Math.min(3, n >> 2), ms = T + 240/sp, t = T/ms, R = (a, b)=> a + (b - a)*Math.random();
+    for(let i = 0; i < n - st; i++){ const x0 = R(-.4, .4)*ra.width, y0 = R(-.3, .3)*ra.height, ex = bx - ax + R(-.4, .4)*rb.width, ey = by - ay + R(-.35, .35)*rb.height, mx = (x0 + ex)/2 + R(-50, 50), my = (y0 + ey)/2 + R(-40, 40);
+      vfxfP('vfxf-bee', ax, ay, [[0, x0, y0, z*.6, 0, 0], [t*.5, mx, my, z, 1, R(-30, 30)], [t, ex, ey, z, 1, R(-20, 20)], [t + (1 - t)*.35, ex + R(-8, 8), ey + R(-8, 8), z, 1, R(-30, 30)],
+        [t + (1 - t)*.7, ex + R(-8, 8), ey + R(-8, 8), z, 1, R(-30, 30)], [1, ex + R(-40, 40), ey - R(20, 50), z*.5, 0, 0]], ms, i*120/sp/n); }
+    for(let i = 0; i < st; i++){ const a = 30 + i*60 + R(-10, 10), c = Math.cos(a*.0175), s = Math.sin(a*.0175), L = 34*z;
+      vfxcN('vfxc-bar', bx + R(-.2, .2)*rb.width, by + R(-.2, .2)*rb.height, [[-c*L, -s*L, 1, 0, a], [-c*L*.2, -s*L*.2, 1, 1, a], [c*6, s*6, .5, 0, a]], 200/sp, T - 110/sp + i*45/sp, {c:'#ffc93a', w:28*z, h:3.5}); } },
+  birds(ra, rb, n, T, sp, z){ const [ax, ay] = vfxcMid(ra), [bx, by] = vfxcMid(rb), k = Math.min(n, 9), dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, ux = dx/d, uy = dy/d, px = -uy, py = ux;
+    const lift = Math.min(110, d*.45), ms = T + 250/sp, t = T/ms, pt = s=>{ const b = 4*s*(1 - s)*lift; return [dx*s + px*b, dy*s + py*b]; };
+    for(let i = 0; i < k; i++){ const rank = (i + 1) >> 1, side = i % 2 ? 1 : -1, ox = (-ux*11 + px*side*10)*rank*z, oy = (-uy*11 + py*side*10)*rank*z, kf = [];
+      [0, .25, .5, .75, 1].forEach(s=>{ const [x, y] = pt(s); kf.push([t*s, x + ox*(1 - s*.7), y + oy*(1 - s*.7), z*(s ? 1 : .6), s ? 1 : 0, (s - .5)*30*side]); });
+      const [ex, ey] = pt(1), fx = ex + ox*.3, fy = ey + oy*.3;
+      kf.push([t + (1 - t)*.25, fx + ux*5, fy + uy*5, z, 1, 0], [t + (1 - t)*.5, fx, fy, z, 1, 0], [t + (1 - t)*.72, fx + ux*5, fy + uy*5, z, 1, 0], [1, fx - ux*20 + px*side*14, fy - uy*20 - 18, z*.8, 0, 0]);
+      vfxfP('vfxf-bird', ax, ay, kf, ms, rank*15/sp, '#b7c3d1'); } },
+  fish(ra, rb, n, T, sp, z){ const [ax, ay] = vfxcMid(ra), [bx, by] = vfxcMid(rb), nb = n > 5 ? 2 : 1, ms = T + 280/sp, t = T/ms, dir = ax < bx ? -1 : 1, f0 = Math.atan2(ay - by, ax - bx), D = 57.3;
+    for(let i = 0; i < n - nb; i++){ const k = .85 + .3*((i*7) % 5)/4, rx = rb.width*.6*k, ry = rb.height*.42*k, g = f0 - dir*i*.22, at = f=> [bx + Math.cos(f)*rx - ax, by + Math.sin(f)*ry - ay];
+      const x0 = (i % 3 - 1)*ra.width*.2, y0 = ((i >> 1) % 3 - 1)*ra.height*.15, [cx, cy] = at(g), r0 = g*D + dir*90, h = Math.atan2(cy - y0, cx - x0)*D, h0 = r0 + ((h - r0 + 540) % 360) - 180;
+      const kf = [[0, x0, y0, z*.7, 0, h0], [t*.5, (x0 + cx)/2, (y0 + cy)/2, z, 1, h0], [t, cx, cy, z, 1, r0]];
+      for(let j = 1; j <= 6; j++){ const [x, y] = at(g + dir*j*.785); kf.push([t + (1 - t)*j*.14, x, y, z, 1, r0 + dir*j*45]); }
+      const fe = g + dir*4.71, [x3, y3] = at(fe); kf.push([1, x3 + Math.cos(fe + dir*1.57)*30, y3 + Math.sin(fe + dir*1.57)*30, z*.8, 0, r0 + dir*300]);
+      vfxfP('vfxf-fish', ax, ay, kf, ms, i*70/sp/n, '#7fc4f0'); }
+    for(let i = 0; i < nb; i++) vfxfP('vfxf-bub', bx + (i ? .2 : -.15)*rb.width, by + rb.height*.15, [[0, 0, 0, z*.5, 0, 0], [.3, 3, -10, z, 1, 0], [1, -3, -rb.height*.45, z*1.2, 0, 0]], 340/sp, T - 60/sp + i*80/sp); },
+  rodents(ra, rb, n, T, sp, z){ const [bx, by] = vfxcMid(rb), [x0, y0] = vfxfEdge(ra, bx, by, .7), [x1, y1] = vfxfEdge(rb, x0, y0, .7), dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1, px = -dy/d, py = dx/d;
+    const ms = T + 220/sp, t = T/ms, D = 57.3;
+    for(let i = 0; i < n; i++){ const lane = (i % 3 - 1)*9*z, zig = 12*z*(i % 2 ? 1 : -1), P = [0, .25, .5, .75, 1].map((s, j)=>{ const o = lane + (j && j < 4 ? (j % 2 ? zig : -zig) : 0); return [dx*s + px*o, dy*s + py*o]; });
+      const hd = P.map((p, j)=>{ const q = P[Math.min(j + 1, 4)], b = j < 4 ? p : P[3]; return Math.atan2(q[1] - b[1], q[0] - b[0])*D; }), [ex, ey] = P[4], a = (i*2.4) % 6.28;
+      vfxfP('vfxf-mouse', x0, y0, P.map((p, j)=> [t*j/4, p[0], p[1], z, j ? 1 : 0, hd[j]]).concat([[t + (1 - t)*.3, ex, ey - 4*z, z, 1, hd[4]], [t + (1 - t)*.55, ex, ey, z, 1, hd[4]],
+        [1, ex + Math.cos(a)*30*z, ey + Math.sin(a)*30*z, z*.8, 0, a*D]]), ms, i*110/sp/n, '#9a8370'); } },
+  canines(ra, rb, n, T, sp, z){ const [ax, ay] = vfxcMid(ra), [bx, by] = vfxcMid(rb), k = Math.max(0, Math.min(8, n - (n > 3 ? 2 : 1))), L = Math.max(24, rb.width*.5);
+    vfxcRing(ax, ay, '#d6defc', 2.6*z, 360/sp, 0); if(n > 3) vfxcRing(ax, ay, '#aab8f0', 3.4*z, 420/sp, 110/sp);
+    for(let i = 0; i < k; i++){ const a = i*360/k + 20, x = bx + Math.cos(a*.0175)*rb.width*.5, y = by + Math.sin(a*.0175)*rb.height*.4, r = a + 90 + (i % 2 ? 25 : -25), c = Math.cos(r*.0175)*L*.4, s = Math.sin(r*.0175)*L*.4;
+      vfxcN('vfxc-bar', x, y, [[-c, -s, .6, 0, r], [0, 0, 1, 1, r], [c, s, 1, 0, r]], 200/sp, T - 120/sp + i*40/sp, {c:'#8fa6ff', w:L, h:4.5}); } },
+  reptiles(ra, rb, n, T, sp, z){ const [ax, ay] = vfxcMid(ra), [bx, by] = vfxcMid(rb), nd = n > 6 ? 3 : n > 3 ? 2 : 0, ms = T + 160/sp, t = T/ms, gy = rb.height*.2;
+    for(let i = 0, nb = Math.max(1, n - nd - 1); i < nb; i++){ const x0 = (i % 3 - 1)*ra.width*.22, y0 = ((i >> 1) % 2)*ra.height*.12, ex = bx - ax + (i % 3 - 1)*rb.width*.22, ey = by - ay + gy - ((i >> 1) % 2)*rb.height*.12;
+      const hop = Math.min(40, Math.hypot(ex - x0, ey - y0)*.22), kf = [[0, x0, y0, z*.7, 0, 0]];
+      for(let j = 1; j <= 3; j++){ const sm = (j - .5)/3, s1 = j/3; kf.push([t*sm, x0 + (ex - x0)*sm, y0 + (ey - y0)*sm - hop, z*1.1, 1, 0], [t*s1, x0 + (ex - x0)*s1, y0 + (ey - y0)*s1, z*(j < 3 ? .9 : 1.15), 1, 0]); }
+      kf.push([1, ex, ey + 2, z*.6, 0, 0]); vfxfP('vfxf-hop', ax, ay, kf, ms, i*90/sp/nb, '#5fae3e'); }
+    vfxcRing(bx, by + gy, '#9fdcff', 3.2*z, 360/sp, T, true);
+    for(let i = 0; i < nd; i++){ const s = i - (nd - 1)/2; vfxfP('vfxf-drop', bx + s*10*z, by + gy, [[0, 0, 0, z*.6, 0, s*20], [.4, s*14*z, -22*z, z, 1, s*30], [1, s*24*z, 4, z*.8, 0, s*50]], 340/sp, T + 20/sp); } }
+};
+const VFXF_IDS = Object.keys(VFXF_LOOKS);
+function vfxfLook(fam, a, t, bonus, hit){
+  const L = VFXF_LOOKS[fam]; if(!L || !a || !t || !vfx7Draws()) return 0;
+  const n = vfxcK(Math.min(16, 4 + 2*Math.max(0, bonus || 0))), sp = vfx7Speed(), T = Math.min(520, Math.max(120, hit || 420)); let ra = null;
+  vfx7Later(a, r=>{ ra = r; }); vfx7Later(t, rb=>{ if(ra) L(ra, rb, n, T, sp, Math.min(1.5, Math.max(1, rb.width/80))); });
+  return n;
+}
+function vfxfSwarm(ev, a, t){ const f = ev && vfxfFamily(ev.attDefId); return f ? vfxfLook(f, a, t, liveSwarmBonus({uid: ev.attUid}), eighthHitAtMs(ev)) : 0; }
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return;
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; }
