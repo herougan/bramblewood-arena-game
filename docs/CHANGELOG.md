@@ -6,6 +6,23 @@
 - **Card saves** (`cloudPushCardLevels`): 100 rows per write, one after another; a refusal (P0001, the server's 300-a-day card budget) stops that save, and the unsent rows go on the next save (NET1), so a big backlog goes up day by day.
 - 2 texts x 12 packs (`tools/i18n_2026-12-09_secdb1c.json`; tl / ta / ja / ko are drafts). The results' live line is `liveResultHTML(m)` (`.live-result`, redrawn when the answer comes).
 - Test `tests/secdb1c-2026-12-09.js` (static + vm against a fake server); `tests/net1-2026-11-12.js` now expects the first save in 3 writes of 100.
+## 2026-12-09 Package TRACK1 (design) - first-party player analytics: events, consent, a dashboard, simple models, offer guardrails (paper only; SQL not applied)
+- Owner 12-09 17:46 ("Where can a human view this ... we will do targeted advertising (internal products)"). No game code changed; nothing applied live. Decisions TRACK1-1 (apply the SQL), TRACK1-2 (consent default), TRACK1-3 (offer guardrails as firm rules).
+- **Design** `docs/design/track1-2026-12-09.md`:
+  - 13 events, each with its props, when it fires and why.
+  - Consent off until the player says yes (recommended everywhere), plus the privacy note's draft.
+  - The dashboard: a private Data dashboard reading 7 tile views.
+  - Segments (new / competitor / collector / explorer / casual), and the churn and purchase-propensity plan with data thresholds.
+  - Offer guardrails as hard checks, and the client hooks for a later package.
+- **Proposal** `supabase/proposed/track1-2026-12-09.sql`:
+  - A schema `analytics` the API can't reach: raw events and daily totals, RLS on, no player grants.
+  - `track_events_v1`: the allow-list, props cleaned on the server, limits per device / account / all guests, a 200 MB brake.
+  - The nightly rollup into the tile views; `analytics_dashboard_v1` (admins only).
+  - The 90-day purge and `analytics_forget_v1` ("Delete my stats").
+  - pg_cron jobs (available live, not installed); a rollback, and a check block that ends in an exception.
+  - Proven on a throwaway local Postgres 16 with the SECDB1 mock of the live schema: applies twice, every check as expected, and the rollback leaves nothing.
+- **Live facts it rests on** (read-only): anonymous sign-in is off, so guests send without a token and the RPC is granted to anon. New tables in public still default to anon / authenticated, so everything lives in `analytics`. New functions are closed since SECDB1 #20, so each RPC is granted.
+- **Correction to the plan:** `navigator.sendBeacon` can't send the `apikey` header Supabase needs, so the flush on page hide uses `fetch(..., {keepalive: true})`, the same survive-unload beacon with headers.
 ## 2026-12-09 Package BUGS1 - client bug fixes from the code-health scan (#5 #8 #10 #11 #15)
 - **Guild Join** (#5): an error (full guild, offline) shows a toast and gives the button back; it called another function's `showMsg`, threw, and stayed on "Joining…".
 - **Round playback** (#8): rallied units keep their rallied Attack; `replayCardLike` set `rallyBonus` twice and the later `rallyBonus:0` won.
