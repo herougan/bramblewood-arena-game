@@ -7,3 +7,10 @@
 -- backup tables are only partly in the repo's dumps), #16 (owner-run VACUUM at a quiet hour).
 -- Checked after applying (read-only): decrement_raid_boss_hp not executable by authenticated; profiles table-level INSERT false,
 -- rating INSERT false, display_name INSERT true; create_listing / buy_listing bodies call the _v2 functions.
+-- 2026-12-09 17:4x (owner "Continue" after the timed-out confirm; his 12:36 "apply it" covered these): applied
+--   secdb1_3_raid_attempt_guard, secdb1_4_card_unlock_guard, secdb1_9_ranked_both_report  (SQL as in the proposal, unchanged)
+-- Checks run (each in a block that always raises, so nothing committed; leftovers 0):
+--   #2 rating insert refused, plain insert passes grants and RLS; #3 10,000 clamped to 2,000, server time, 2nd row in 10 s refused,
+--   41st row refused; #4 first sync of 400 ok, same-level upsert ok, +301 levels refused, 301 new cards refused, 5 ok, level 1->3 ok,
+--   card move refused (tested on a non-admin profile: both accounts with cards are admins); #9 waiting / disputed / agreed 1512-1488
+--   (old host call's 9999 ignored) / abandoned / left-after-report / stale.
