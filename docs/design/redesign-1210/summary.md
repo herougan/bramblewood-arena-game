@@ -13,7 +13,7 @@ Owner 00:23: "can you redesign, rebalance, reassign ALL the cards (and biomes if
 | RD2 | Maps 11-20: 21 redesigns. Carriers: Keen Sense 12, Spawn 13, Stun 15, Empower 16, Rage 20. New **Grass Tick** (16), **Burrowing Owl** (16), **Sand Cat** (19). Expose / Intimidate / Daunt moved off-band. | rd2-report.md |
 | RD34 | Maps 21-40: 26 redesigns, 9 carriers, 3 list additions. Maps that don't exist yet (29, 30, 34-36) are noted, not built. | rd34-report.md |
 | RD5 | Balance: card power of the 71 changed / new cards in band 24 → **34** (weak 37 → 32, strong 10 → 5); 13 stat retunes; no price moved (Stealth and Foraging measure at their prices on the road). | rd5-report.md |
-| RD6 | The worst road fights' enemy decks (proposal). | rd6-report.md |
+| RD6 | The worst road fights' enemy decks: 15 decks changed, 10 fights now in band or within 10 (e.g. 14-5 18 → 67 of 73, 14-8 24 → 60, 6-4 47 → 69.5). Still off: 2-4 Harvest Mice stays at 100% with any deck; 3-A-4 is walled by the Grotto bramble. | rd6-report.md |
 
 Every card touched is inside the budget caps at Levels 1-10. Owner cards keep their skills (one stat cut: Red-backed Salamander).
 
@@ -23,8 +23,9 @@ Every card touched is inside the budget caps at Levels 1-10. Owner cards keep th
 | Live tonight (rel1209) | 78 | 90 | 24 |
 | After RD1 + RD2 (rdafter) | 76 | 91 | 20 |
 | After RD5 (rd5) | 77 | 90 | 19 |
+| **After RD6 (rd6)** | **83** | **98** | **5** |
 
-The redesign holds the road and trims the extremes. The worst fights were off before it started, and their decks hold few redesigned cards (RD6).
+The redesign holds the road. RD6's deck swaps take it from 19 fights more than 20 points off to 5.
 
 ## Owner calls this raises
 - **RD0-1:** Daunt has no SKDIST3 home.
