@@ -4,6 +4,43 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**MUSIC4-1. Warm music: live sampler, pre-rendered tracks, or both** · Decide · Audio · asked 2026-12-09
+- A: real CC0 orchestra samples played live by a small sampler (1.4 MB once, adapts to the fight). B: the same music pre-rendered and mastered (about 750 kB per minute per track, fixed). Both: B for menu and camp, A for fights. Listen on the page first.
+  - a) A live
+  - b) B pre-rendered
+  - c) both
+  - d) neither: keep tuning today's
+- **Default:** a
+
+**UILAYOUT1-1. Which whole-game UI direction** · Decide · UI · asked 2026-12-09
+- Six directions on the canvas: Thumb Dock (one bottom dock, nothing on top), Trail Ring (map is home, a ring of places), Field Journal (every screen a journal page), Rail + Sheet (side rail on iPad / PC, bottom sheet on phone), Camp Hub (home is the camp scene), Card Table (navigation as a fan of cards). Mixes are fine (say which parts).
+  - a) Thumb Dock
+  - b) Trail Ring
+  - c) Field Journal
+  - d) Rail + Sheet
+  - e) Camp Hub
+  - f) Card Table
+- **Default:** d
+
+**AIPIPE1-1. Bug tracker for the code agents** · Decide · Tech · asked 2026-12-09
+- You mentioned Jira. GitHub Issues is free and already holds the repo; an agent triages each issue into a package. Jira's free plan needs an account you would create.
+  - a) GitHub Issues
+  - b) Jira (you create it)
+- **Default:** a
+
+**AIPIPE1-2. OmniRoute for bulk side jobs** · Decide · Tech · asked 2026-12-09
+- OmniRoute (free, open source) runs on your machine and routes to free model tiers. Use it for captions, translation drafts, persona panels, prompt drafts. Rules: official free tiers on your own keys only; no private code or player data through it (free tiers may log prompts). You install it and add keys; I can't create accounts.
+  - a) yes, with those rules
+  - b) not now
+- **Default:** a
+
+**AIPIPE1-3. How to estimate feature NPS before players** · Decide · Design · asked 2026-12-09
+- Phase 1 (now): similarity to praised / complained aspects in Steam reviews of close games, a persona panel rating each feature, and fun metrics from our road simulations. Phase 2 (playtest): an in-game NPS question and per-feature thumbs (a Supabase table: your 'apply it').
+  - a) both phases
+  - b) phase 1 only for now
+  - c) wait for real players
+- **Default:** a
+
 **BAND1-1. Maps 40-50: alchemy, then tech, then both** · Decide · Biomes · asked 2026-12-09
 - Your 23:45 note: 40-50 is tech & alchemy before magic. Proposal: alchemy from nature on 41-44 (brews, rot and toxins in the ash), tech from the army that fled on 45-48 (scrap, siege, gear), both in the cities on 49-50. Both strands pay Stone or Metal, or fizzle, the habit mana takes over at 51.
   - a) as proposed
