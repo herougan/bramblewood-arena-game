@@ -68,6 +68,9 @@
    2026-12-05 (package FX1205): section 13, the Maps 0-20 skills that still had none (docs/design/fx45-2026-12-04.md, steps 1-4): leaderArrive / leaderCrown
    [crownTaDa], pipPulse (Feeble [featherHalf], Sun-shy [sunBlink]; Weakness keeps the DN mark), condBloom (Storm [stormHum], Full Moon [moonChime], Meld
    [meldPlink]), seqSnatch [seqSnatch]; reduced motion: pipFlash through M.rmEvent. Lab: manifest/fx1205.js.
+   2026-12-09 (package VFXG): section 16 (at the end of the module), the ENGSK1208 skills: lastStand (Desperado's second swing) [lastStand], its lasting mark is CSS
+   (arena_template.html VFXG), hasteGust from hasteSync (Hasten's Quick set grows) [hasteGust], miasmaHaze (Miasma's tick) [miasmaWaft]; reduced motion: vfxgFlash.
+   Lab: manifest/vfxg.js.
    ============================================================ */
 (function(root){
 'use strict';
@@ -1871,13 +1874,14 @@ function sfx4Event(ev, env){
   if(!ev.ranged && !ev.source && fx(ev.targetDefId).intimidate && env.once('sfx4-intim' + ev.targetUid)){ const t = el(ev.targetUid); env.at(Math.max(0, env.hitAtMs(ev) - 160), ()=> sndAt(t, 'intimidateGlare')); }
 }
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ try{ sfx2Event(ev, env, true); }catch(e){} try{ sfx4Event(ev, env); }catch(e){} /* 2026-12-08 (package SFX4) */ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ try{ sfx2Event(ev, env, true); }catch(e){} try{ sfx4Event(ev, env); }catch(e){} /* 2026-12-08 (package SFX4) */ try{ vfxgEvent(ev, env, {level:'low'}, true); }catch(e){} /* 2026-12-09 (package VFXG) */ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
   try{ sfx2Event(ev, env, false); }catch(e){} // 2026-12-07 (package SFX2): sound first, so a look that throws never silences it
   try{ sfx4Event(ev, env); }catch(e){} // 2026-12-08 (package SFX4): the skills' own cues, before the game's shared one
   vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
+  if(vfxgEvent(ev, env, o, false)) return; // 2026-12-09 (package VFXG): Desperado's last stand in place of Twin Strike's blades; Miasma's haze
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
@@ -1977,4 +1981,114 @@ function p3Burst(spec, el, o){ o = o || {}; if(!spec) return NONE(); const c = e
 M.cardArrival = (el, kind, o)=> p3Burst(P3_ARRIVE[kind], el, o);
 M.cardFarewell = (el, kind, o)=> p3Burst(P3_FAREWELL[kind], el, o);
 M.ARRIVALS = Object.keys(P3_ARRIVE); M.FAREWELLS = Object.keys(P3_FAREWELL);
+
+// 2026-12-09 (package VFXG): section 16 sits at the end (it runs only on events and renders, after the module has loaded), so the SFX2 / SFX4 sections end where their tests read them to
+// =====================================================================================================================
+// 16. VFXG (2026-12-09): the three ENGSK1208 skills (owner 12-08 23:16) had no look of their own. One short look each, the rules of sections 12-13 (pixel
+//     sprites, transform / opacity only, one rect read a card, no filter, blend mode or loop; at most ~14 nodes, 380-560 ms). High: the whole look; Medium:
+//     fewer bits; Low: the minimal one; reduced motion: nothing moves, the pip (else the badge strip, else the card) holds a flat colour for 250 ms
+//     (M.vfxgFlash) and the cue plays; Effects None: nothing. Every node carries fxv-g (tests count them). Lab: manifest/vfxg.js.
+//     lastStand(el) Desperado's second swing: a red heartbeat rings out twice, the hat pops over the card and tips its brim, dust at its feet [lastStand:
+//       the game's frenzy branch plays it in place of twinShing]. While it is at 25% or less the lasting mark is CSS on the tile (arena_template.html
+//       VFXG: .board-card.is-desperado, a ×2 tag on the Health plate, its 🤠 pip lit, a dashed ember frame at Medium and up; no loop) ·
+//     hasteGust(src, targets) Hasten: a gust runs from the Hasten unit to each neighbour it makes Quick, their 👢 pip pops [hasteGust], from M.hasteSync
+//       (arena_app.js, after each board render): when a Hasten unit arrives or the set it makes Quick gains a unit (per fight; the boots' own rule) ·
+//     miasmaHaze(targets, {dir}) Miasma's tick: a haze rolls over the enemies holding tokens from the Miasma unit's side, their token pips swell
+//       [miasmaWaft], once a round a Miasma unit (its first statusFx miasma; the game keeps its 🤮 +N float on each).
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  hat:  {pal:{k:'#2e1808', b:'#c98a4a', l:'#ecc086', r:'#c8102e'}, rows:['....kkkk....', '...kllbbk...', '...klbbbk...', '..krrrrrrk..', 'kkbbbbbbbbkk', '.kkkkkkkkkk.']},
+  gust: {pal:{w:'#ffffff', c:'#bfefff', b:'#7fc8e8'}, rows:['......bcw', '...bccw..', 'bccw.....', '.........', '....bccw.', '.bccw....']},
+  boot: {pal:{b:'#a0622d', l:'#dc9a5e', k:'#3a200c', w:'#ffffff'}, rows:['.w.kk..', 'w..lb..', '.w.lb..', '...lbbk', '..lbbbb', '..kkkkk']},
+  haze: {pal:{g:'#c2e69a', G:'#86bd5a', p:'#a07ad6'}, rows:['..gggg..', '.gGGGGg.', 'gGGppGGg', 'gGpppGGg', '.gGGGGg.', '..gg.g..']},
+});
+SPRITES.ringC = {pal:{w:'#ffffff', y:'#7fd0f0'}, rows:SPRITES.ring.rows};   // Hasten's swirl (Desperado's heartbeat reuses VFX2's red ringR)
+Object.assign(CUES, {
+  // Desperado: a heartbeat (two low thumps), then a lone rising twang
+  lastStand(P){ P.sweep(82, 48, 0.1, 'sine', 0.14); P.sweep(82, 48, 0.1, 'sine', 0.11, 0.15); P.sweep(523, 784, 0.18, 'triangle', 0.03, 0.27); P.tone(784, 0.12, 'triangle', 0.022, 0.42); P.fnoise(0.05, 0.03, {type:'highpass', freq:3800, attack:0.002, delay:0.27}); },
+  // Hasten: two quick airy puffs, the second higher, and a light tick as the boots land
+  hasteGust(P){ [0, 0.08].forEach((d, i)=> P.fnoise(0.12, 0.05, {type:'bandpass', freq:1200 + i*600, freqEnd:3600 + i*800, q:1.1, attack:0.02, delay:d})); P.tone(1980, 0.05, 'sine', 0.025, 0.22); },
+  // Miasma: a low sour breath swelling, a queasy two-voice wobble
+  miasmaWaft(P){ P.fnoise(0.4, 0.05, {type:'lowpass', freq:700, freqEnd:280, attack:0.14}); P.sweep(196, 165, 0.34, 'sine', 0.03, 0.04); P.sweep(208, 175, 0.34, 'sine', 0.02, 0.06); },
+});
+M.CUES = Object.keys(CUES);
+css('vfxg', `.fxv-g-flash{box-shadow:0 0 0 2px var(--vgc), 0 0 10px 3px var(--vgc) !important; background-color:var(--vgc) !important;}`);
+const tierOf = o=> !o || !o.level || o.level === 'high' ? 3 : o.level === 'med' ? 2 : 1;   // 3 High, 2 Medium, 1 Low
+const flyG = (name, x, y, px, kf, ms, o)=>{ const e = pix(name, x, y, px, o && o.extra); e.classList.add('fxv-g'); return play(e, kf, ms, o); };
+const ringG = (name, x, y, px, sp, s1, ms, delay)=> flyG(name, x, y, px, [{transform:'scale(.4)', opacity:0}, {transform:`scale(${(s1*.45).toFixed(2)})`, opacity:1, offset:.25}, {transform:`scale(${s1})`, opacity:0}], ms/sp, {ease:steps(6), delay:(delay || 0)/sp});
+const liveOf = el=>{ const u = el && el.getAttribute && el.getAttribute('data-uid'); if(u == null) return null; try{ return typeof currentCardByUidSafe === 'function' ? currentCardByUidSafe(/^\d+$/.test(u) ? +u : u) : null; }catch(e){ return null; } };
+const VG_TOKENS = ['poison', 'bleed', 'burn', 'decay', 'corrode', 'frozen', 'exploit', 'vulnerable', 'feeble'];   // the engine's MIASMA_KEYS
+const tokenPips = el=> [...el.querySelectorAll(VG_TOKENS.map(k=> '.abadge.' + k).join(', '))].slice(0, 3);
+const bootPip = el=>{ const p = el && el.querySelector && el.querySelector('.ab-quick'); return p ? (p.closest('.abadge') || p) : null; };
+const despPip = el=>{ const p = el && el.querySelector && el.querySelector('[data-sk="desperado"]'); return p ? (p.closest('.abadge') || p) : null; };
+// reduced motion: each element holds a flat colour for 250 ms; nothing moves
+M.vfxgFlash = function(els, colour){ (els || []).filter(t=> t && t.classList).slice(0, 6).forEach(t=>{ t.style.setProperty('--vgc', colour); t.classList.add('fxv-g-flash');
+  later(()=>{ t.classList.remove('fxv-g-flash'); t.style.removeProperty('--vgc'); }, 250); }); };
+// Desperado's last stand, on the unit before its second swing (480 ms)
+M.lastStand = function(el, o){ o = o || {}; const c = begin(el); if(!c) return NONE(); const px = pxFor(c.w), sp = speedOf(o), t = tierOf(o), ps = [];
+  [0, 150].slice(0, t > 1 ? 2 : 1).forEach((d, i)=> ps.push(ringG('ringR', c.x, c.y, px, sp, i ? 2.1 : 1.7, 300, d)));
+  const hy = c.y - c.h*.5 - px*2, T = (y, s, r)=> `translateY(${y}px) scale(${s}) rotate(${r}deg)`;
+  ps.push(flyG('hat', c.x, hy, px + (t > 1 ? 1 : 0), [{transform:T(8, .4, 0), opacity:0}, {transform:T(0, 1.15, -4), opacity:1, offset:.22}, {transform:T(-2, 1, -16), opacity:1, offset:.48},
+    {transform:T(-2, 1, 6), opacity:1, offset:.72}, {transform:T(-9, .95, 0), opacity:0}], 520/sp, {ease:steps(9), delay:40/sp}));
+  if(t > 1) [-1, 1].forEach((k, i)=> ps.push(flyG('dust', c.x + k*c.w*.28, c.y + c.h*.46, px, [{transform:'translate(0px,0px) scale(.5)', opacity:0}, {transform:`translate(${k*4}px,-3px) scale(1)`, opacity:.95, offset:.25},
+    {transform:`translate(${(k*c.w*.22).toFixed(0)}px,-10px) scale(1.4)`, opacity:0}], 380/sp, {ease:steps(5), delay:(40 + i*20)/sp})));
+  if(t > 2) [-1, 1].forEach(k=> ps.push(flyG('glintG', c.x + k*px*7, hy - px, px, POP(.3, -4), 260/sp, {ease:steps(5), delay:250/sp})));
+  return all(ps); };
+// Hasten's gust, from the Hasten unit to the neighbours it makes Quick (none: the swirl alone); their boot pips pop as it lands (≤ 560 ms)
+M.hasteGust = function(src, targets, o){ o = o || {}; const a = begin(src); if(!a) return NONE(); const px = pxFor(a.w), sp = speedOf(o), t = tierOf(o);
+  const ps = [flyG('ringC', a.x, a.y + a.h*.5, px, [{transform:'scale(.5, .13)', opacity:0}, {transform:'scale(1.3, .34)', opacity:1, offset:.25}, {transform:'scale(2.4, .62)', opacity:0}], 420/sp, {ease:steps(7)})], n = t > 2 ? 3 : t > 1 ? 2 : 1; // the swirl lies flat on its slot
+  (targets || []).filter(x=> x && x.isConnected).slice(0, 4).forEach((el, j)=>{ const b = centre(tileOf(el)); if(!b.w) return;
+    const dx = b.x - a.x, dy = b.y - a.y, f = dx < 0 ? ' scaleX(-1)' : '', P = (k, s)=> `translate(${(dx*k).toFixed(0)}px, ${(dy*k - (k > 0 && k < 1 ? 6 : 0)).toFixed(0)}px)${f} scale(${s})`;
+    for(let i = 0; i < n; i++) ps.push(flyG('gust', a.x, a.y + (i - (n - 1)/2)*a.h*.2, px, [{transform:P(0, .6), opacity:0}, {transform:P(.25, 1), opacity:1, offset:.25}, {transform:P(.8, 1), opacity:1, offset:.75}, {transform:P(1, .7), opacity:0}],
+      380/sp, {ease:steps(8), delay:(j*60 + i*45)/sp}));
+    later(()=>{ if(el.isConnected) squash(bootPip(el), sp); }, (300 + j*60)/sp);
+    if(t > 1) ps.push(flyG('boot', b.x, b.y - b.h*.36, px, POP(.3, -6), 360/sp, {ease:steps(6), delay:(280 + j*60)/sp})); });
+  return all(ps); };
+// Miasma's haze, rolling over each enemy holding tokens in turn from the Miasma unit's side (o.dir 1: left to right); their token pips swell (≤ 560 ms + 90 a unit)
+M.miasmaHaze = function(targets, o){ o = o || {}; if(RM()) return NONE(); const sp = speedOf(o), t = tierOf(o), dir = o.dir < 0 ? -1 : 1, ps = [], n = t > 2 ? 3 : t > 1 ? 2 : 1;
+  (targets || []).filter(x=> x && x.isConnected).slice(0, 6).map(el=> [el, centre(tileOf(el))]).filter(([, c])=> c.w).sort((p, q)=> dir*(p[1].x - q[1].x)).forEach(([el, c], j)=>{
+    const px = pxFor(c.w), run = dir*c.w*1.1, d0 = j*90;
+    for(let i = 0; i < n; i++){ const bob = (i % 2 ? 1 : -1)*4, T = (k, y, s)=> `translate(${(run*k).toFixed(0)}px, ${y}px) scale(${s})`;
+      ps.push(flyG('haze', c.x - dir*c.w*.55, c.y + (i - (n - 1)/2)*c.h*.24, px + (i === 1 ? 1 : 0), [{transform:T(0, 0, .6), opacity:0}, {transform:T(.3, bob, 1.1), opacity:.8, offset:.3}, {transform:T(.7, -bob, 1.25), opacity:.7, offset:.65}, {transform:T(1, 0, 1.4), opacity:0}],
+        480/sp, {ease:steps(8), delay:(d0 + i*50)/sp})); }
+    later(()=>{ if(el.isConnected) tokenPips(el).forEach(p=> squash(p, sp)); }, (d0 + 220)/sp); });
+  return all(ps); };
+// Hasten: run after each board render (arena_app.js, beside fxHook('boardRendered'); also under reduced motion, not at Effects None). Reads the boots' own
+// rule off each unit (the live / replayed card's _hasteQuick, not printed Quick, not aloft), so it shows what the 👢 pips show. Per fight: a Hasten unit's
+// first render gusts to every neighbour it makes Quick (none: its swirl); a unit newly made Quick gets a gust from the nearest Hasten unit on its side; one
+// that loses its Quick is forgotten, so a later regain gusts again. Nothing on a render that changes nothing.
+M.hasteSync = function(env){ const m = env && env.match; if(!m || m.over || !env.fxOf) return 0;
+  const cards = boardCards().filter(c=> !c.classList.contains('ghost-preview') && !c.classList.contains('is-fogged')), src = cards.filter(c=> env.fxOf(c.getAttribute('data-defid')).haste);
+  if(!src.length) return 0;
+  const made = cards.filter(c=>{ const e = env.fxOf(c.getAttribute('data-defid')); if(e.haste || e.quick) return false; const lc = liveOf(c); return !!(lc && lc._hasteQuick && lc.hp > 0 && lc.diveAloft == null); });
+  const s = memo(m), seen = s.haste || (s.haste = new Set()), K = c=> c.getAttribute('data-uid'), mk = new Set(made.map(K));
+  [...seen].forEach(k=>{ if(k[0] !== 'h' && !mk.has(k)) seen.delete(k); });
+  const newSrc = src.filter(c=> !seen.has('h' + K(c))), newMade = made.filter(c=> !seen.has(K(c)));
+  newSrc.forEach(c=> seen.add('h' + K(c))); newMade.forEach(c=> seen.add(K(c)));
+  if(!newSrc.length && !newMade.length) return 0;
+  const rm = RM(), o = {level:env.level, speed:Math.max(1, m.speedMult || 1)}, ids = l=> l.map(K);
+  const srcU = ids(src), madeU = ids(made), newSrcU = ids(newSrc), newMadeU = ids(newMade);
+  // one tick later (after the frame's layout): the cards are found again by uid (a second render in the same task replaces them), a unit no longer Quick is left out
+  tick(()=>{ const E = u=> document.querySelector(`#battlefieldEl .board-card[data-uid="${u}"]`), still = u=>{ const c = E(u), lc = c && liveOf(c); return lc && lc._hasteQuick && lc.hp > 0 ? c : null; };
+    const S = srcU.map(E).filter(Boolean), Mq = madeU.map(still).filter(Boolean), nS = newSrcU.map(E).filter(Boolean), nM = newMadeU.map(still).filter(Boolean);
+    const pid = c=> c.closest('#rowMine, [data-respid="1"]') ? 1 : 2, X = new Map(), x = c=>{ if(!X.has(c)) X.set(c, centre(tileOf(c)).x); return X.get(c); };
+    const near = u=>{ let best = null, d0 = Infinity; S.forEach(c=>{ if(pid(c) === pid(u)){ const d = Math.abs(x(c) - x(u)); if(d < d0){ d0 = d; best = c; } } }); return best; };
+    const plan = new Map(); nS.forEach(c=> plan.set(c, Mq.filter(u=> near(u) === c)));
+    nM.forEach(u=>{ const c = near(u); if(!c) return; if(!plan.has(c)) plan.set(c, []); if(!plan.get(c).includes(u)) plan.get(c).push(u); });
+    if(!plan.size) return; snd('hasteGust');
+    [...plan].slice(0, 3).forEach(([c, ts], i)=> later(()=>{ if(!c.isConnected) return; if(rm) M.vfxgFlash(ts.length ? ts.map(u=> bootPip(u) || stripOf(u) || tileOf(u)) : [stripOf(c) || tileOf(c)], '#bfefff'); else M.hasteGust(c, ts, o); }, i*120)); });
+  return newSrc.length + newMade.length; };
+// the events (rm: the reduced-motion pass). True when it drew Desperado's look (onEvent then skips Twin Strike's blades).
+function vfxgEvent(ev, env, o, rm){
+  const T = ev.type, el = env.el;
+  if(T === 'frenzy' && ev.desperado && ev.attUid != null){ const a = el(ev.attUid); if(a){ if(rm) M.vfxgFlash([despPip(a) || stripOf(a) || tileOf(a)], '#ff7a4a'); else tick(()=> M.lastStand(a, o)); } return true; } // its cue: the game's frenzy branch
+  if(T === 'statusFx' && ev.kind === 'miasma' && ev.attUid != null && env.once('fxv-miasma' + ev.attUid)){
+    // the enemies it raises: every unit on that side still holding a token (the engine's own filter; the first one's counts are already raised)
+    const hit = String(ev.targetUid), ts = sideCards(ev.targetSide).filter(c=>{ const lc = liveOf(c); return c.getAttribute('data-uid') === hit || (lc ? VG_TOKENS.some(k=> (Number(lc[k]) || 0) > 0) : tokenPips(c).length > 0); });
+    if(!ts.length) return false; snd('miasmaWaft');
+    if(rm) M.vfxgFlash(ts.map(c=> tokenPips(c)[0] || stripOf(c) || tileOf(c)), '#b6e08a');
+    else tick(()=>{ const a = el(ev.attUid), ax = a && a.isConnected ? centre(tileOf(a)).x : null, mid = ts.reduce((t, c)=> t + centre(tileOf(c)).x, 0)/ts.length;
+      M.miasmaHaze(ts, Object.assign({dir: ax == null || mid >= ax ? 1 : -1}, o)); }); }
+  return false;
+}
 })(typeof window !== 'undefined' ? window : globalThis);
