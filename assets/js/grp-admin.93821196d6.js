@@ -764,6 +764,7 @@ function deriveSkillRows(c){
   if(!c._skillRows){
     const rows = [];
     SKILL_DEFS.forEach(s=>{
+      if(s.key === 'bounty') return;
       const v = s.get(c.effects||{});
       if(v!==undefined && v!==false) rows.push({key:s.key, value:v, n: s.numberKey ? (Number((c.effects||{})[s.numberKey]) || (s.key==='swarm' && typeof (c.effects||{}).swarm==='number' ? c.effects.swarm : 1)) : undefined});
     });

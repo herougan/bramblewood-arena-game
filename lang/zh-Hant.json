@@ -5401,5 +5401,7 @@
  "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "準備就緒期間,你打出的每個盟友入場時獲得 +N 生命(守護)或 +N 攻擊(獠牙)。狼、大象、虎鯨。現在的鑄甲師將變為導師 – 守護。",
  "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "本回合敵人打出的下一張牌失去其登場效果。貓頭鷹、猞猁、雪豹。地圖 12-20。",
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "它擊殺的單位不會觸發其亡語。隼、鷹、大型貓科動物。地圖待定。",
- "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "它存活期間,正對它的敵人不提供首領、旗幟或導師加成。吼猴、蟬、牛蛙。地圖待定。"
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "它存活期間,正對它的敵人不提供首領、旗幟或導師加成。吼猴、蟬、牛蛙。地圖待定。",
+ "Bounty": "賞金",
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "打出時你獲得 {n} 木材。它死亡時，對手獲得 {n} 木材。"
 }

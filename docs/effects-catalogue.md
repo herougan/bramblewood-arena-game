@@ -456,7 +456,7 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Backstab (`backstab`) | 3 | `SkillFX.backstab` | hit with ev.backstab |  |
 | Brood (`brood`) | 3 | `SkillFX.summonPortal` | spawn | 🆕 |
 | Changeling (`changeling`) | 3 | none (a rule or stat with no moment of its own) |  |  |
-| Corrode (`corrode`) | 3 | `SkillFX.acidCorrode` | statusFx corrode | 🆕 |
+| Corrode (`corrode`, retired 2026-12-09, CORRODE1: its cards have Weaken; Acid still applies the status) | 0 | `SkillFX.acidCorrode` | statusFx corrode | 🆕 |
 | Daunt (`daunt`) | 3 | `SkillFX.fearShiver` | statusFx daunt | 🆕 |
 | Earthquake (`earthquake`) | 3 | `SkillFX.earthquake`, quake jolts | earthquake |  |
 | Explode (`explode`) | 3 | floating text / sound only |  | — |

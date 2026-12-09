@@ -1,0 +1,34 @@
+{
+ "tx": {
+  "ui.skn-bounty": {
+   "en": "Bounty",
+   "fr": "Prime",
+   "de": "Kopfgeld",
+   "es": "Recompensa",
+   "it": "Taglia",
+   "pt": "Recompensa",
+   "tl": "Pabuya",
+   "ta": "வெகுமதித் தொகை",
+   "id": "Hadiah Buruan",
+   "zh-Hans": "赏金",
+   "zh-Hant": "賞金",
+   "ja": "賞金",
+   "ko": "현상금"
+  },
+  "ui.sk-bounty": {
+   "en": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.",
+   "fr": "Quand elle est jouée, gagnez {n} Bois. Quand elle meurt, l’adversaire gagne {n} Bois.",
+   "de": "Beim Ausspielen bekommst du {n} Holz. Wenn sie stirbt, bekommt der Gegner {n} Holz.",
+   "es": "Al jugarse, ganas {n} de Madera. Al morir, el rival gana {n} de Madera.",
+   "it": "Quando viene giocata, guadagni {n} Legname. Quando muore, l’avversario guadagna {n} Legname.",
+   "pt": "Ao ser jogada, ganhas {n} de Madeira. Quando morre, o adversário ganha {n} de Madeira.",
+   "tl": "Kapag nilaro, makakakuha ka ng {n} Kahoy. Kapag namatay, makakakuha ang kalaban ng {n} Kahoy.",
+   "ta": "ஆடப்படும்போது, {n} மரக்கட்டை பெறு. அது இறக்கும்போது, எதிராளி {n} மரக்கட்டை பெறுகிறார்.",
+   "id": "Saat dimainkan, dapatkan {n} Kayu. Saat mati, lawan mendapat {n} Kayu.",
+   "zh-Hans": "打出时你获得 {n} 木材。它死亡时，对手获得 {n} 木材。",
+   "zh-Hant": "打出時你獲得 {n} 木材。它死亡時，對手獲得 {n} 木材。",
+   "ja": "プレイ時、木材を{n}得る。倒れると相手が木材を{n}得る。",
+   "ko": "낼 때 목재 {n}를 얻어요. 죽으면 상대가 목재 {n}를 얻어요."
+  }
+ }
+}
