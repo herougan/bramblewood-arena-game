@@ -13,7 +13,7 @@
   "file": "docs/balance/bal25/card-power.json",
   "generated": "2026-12-04",
   "games": 400,
-  "medianWinRate": 53.8,
+  "medianWinRate": 53.349999999999994,
   "scope": {
    "maxMap": 20,
    "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
@@ -588,7 +588,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -19,
     "forBudget": 24.9,
     "played": 400,
@@ -720,9 +720,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -32,
-    "forBudget": 11.2,
+    "forBudget": 12,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -856,7 +856,7 @@
    "power": {
     "n": -25,
     "adv": -44,
-    "forBudget": -16.7,
+    "forBudget": -16.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -990,7 +990,7 @@
    "power": {
     "n": -8,
     "adv": -39,
-    "forBudget": -18.7,
+    "forBudget": -17.6,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -1127,9 +1127,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -2,
+    "n": -1,
     "adv": -34,
-    "forBudget": -9.8,
+    "forBudget": -8.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -1259,7 +1259,7 @@
    "power": {
     "n": 24,
     "adv": -23,
-    "forBudget": 5.8,
+    "forBudget": 6.9,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -1397,7 +1397,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -24,
+    "n": -23,
     "adv": -42,
     "forBudget": -7.7,
     "played": 400,
@@ -1533,7 +1533,7 @@
    "power": {
     "n": 10,
     "adv": -34,
-    "forBudget": 8.9,
+    "forBudget": 9.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -1665,7 +1665,7 @@
    "power": {
     "n": 31,
     "adv": -22,
-    "forBudget": 17.8,
+    "forBudget": 18.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -2327,9 +2327,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -14,
+    "n": -13,
     "adv": -42,
-    "forBudget": -32.7,
+    "forBudget": -31.2,
     "played": 357,
     "games": 400,
     "lowSample": false
@@ -2463,7 +2463,7 @@
    "power": {
     "n": -1,
     "adv": -33,
-    "forBudget": -1.1,
+    "forBudget": -0.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -2591,9 +2591,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 4,
+    "n": 5,
     "adv": -33,
-    "forBudget": -4.7,
+    "forBudget": -3.8,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -2728,7 +2728,7 @@
    "power": {
     "n": -24,
     "adv": -44,
-    "forBudget": -18.3,
+    "forBudget": -17.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -2994,7 +2994,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -14,
+    "n": -13,
     "adv": -40,
     "forBudget": -4.7,
     "played": 400,
@@ -3264,7 +3264,7 @@
    "power": {
     "n": 31,
     "adv": 9,
-    "forBudget": 41.3,
+    "forBudget": 41.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -3398,7 +3398,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -24,
+    "n": -23,
     "adv": -37,
     "forBudget": -4.8,
     "played": 400,
@@ -3535,7 +3535,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -16,
+    "n": -15,
     "adv": -41,
     "forBudget": -6.5,
     "played": 400,
@@ -3673,7 +3673,7 @@
    "power": {
     "n": -43,
     "adv": -49,
-    "forBudget": -27.2,
+    "forBudget": -26.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -3830,7 +3830,7 @@
     "Map 8"
    ],
    "baseLevel": 1,
-   "attack": 3,
+   "attack": 2,
    "health": 11,
    "wait": 2,
    "lumber": 1,
@@ -3935,17 +3935,110 @@
      "B": 29.57,
      "fill": 91.9,
      "ok": true
+    },
+    {
+     "L": 1,
+     "A": 2,
+     "H": 11,
+     "N": 24.25,
+     "B": 23.57,
+     "fill": 97.2,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 2,
+     "H": 11,
+     "N": 25.11,
+     "B": 23.57,
+     "fill": 93.9,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 11,
+     "N": 25.98,
+     "B": 23.57,
+     "fill": 90.7,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 12,
+     "N": 26.85,
+     "B": 24.57,
+     "fill": 91.5,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 2,
+     "H": 12,
+     "N": 27.73,
+     "B": 24.57,
+     "fill": 88.6,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 2,
+     "H": 12,
+     "N": 28.61,
+     "B": 24.57,
+     "fill": 85.9,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 2,
+     "H": 13,
+     "N": 29.5,
+     "B": 25.57,
+     "fill": 86.7,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 2,
+     "H": 13,
+     "N": 30.39,
+     "B": 25.57,
+     "fill": 84.1,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 2,
+     "H": 13,
+     "N": 31.29,
+     "B": 25.57,
+     "fill": 81.7,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 2,
+     "H": 14,
+     "N": 32.19,
+     "B": 26.57,
+     "fill": 82.5,
+     "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [],
+   "stalls": [
+    "L9 81.7% (15.5 under its L1 fill)"
+   ],
    "flags": [
-    "B1 over 109.6%"
+    "B1 over 109.6%",
+    "B2 stall: L9 81.7% (15.5 under its L1 fill)"
    ],
    "owner": true,
    "power": {
-    "n": -13,
-    "adv": -38,
+    "n": -23,
+    "adv": -48,
     "forBudget": -14.4,
     "played": 400,
     "games": 400,
@@ -4074,7 +4167,7 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": -7,
+    "n": -6,
     "adv": -39,
     "forBudget": -44.4,
     "played": 319,
@@ -4210,7 +4303,7 @@
    "power": {
     "n": -21,
     "adv": -42,
-    "forBudget": -13.7,
+    "forBudget": -13.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -4612,7 +4705,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -26,
+    "n": -25,
     "adv": -44,
     "forBudget": -15.2,
     "played": 400,
@@ -5013,7 +5106,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 37,
+    "n": 38,
     "adv": -13,
     "forBudget": 31.2,
     "played": 400,
@@ -5150,7 +5243,7 @@
    "power": {
     "n": -21,
     "adv": -44,
-    "forBudget": -15,
+    "forBudget": -14.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -5547,7 +5640,7 @@
    "power": {
     "n": 9,
     "adv": -31,
-    "forBudget": -1.6,
+    "forBudget": -0.7,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -5677,9 +5770,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -31,
+    "n": -30,
     "adv": -46,
-    "forBudget": -20.5,
+    "forBudget": -19.9,
     "played": 399,
     "games": 400,
     "lowSample": false
@@ -5809,7 +5902,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -2,
+    "n": -1,
     "adv": -41,
     "forBudget": 0.6,
     "played": 400,
@@ -6086,7 +6179,7 @@
    "power": {
     "n": 9,
     "adv": -31,
-    "forBudget": 6.3,
+    "forBudget": 6.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -6243,126 +6336,128 @@
     "Map 2"
    ],
    "baseLevel": 1,
-   "attack": 4,
-   "health": 15,
+   "attack": 3,
+   "health": 13,
    "wait": 2,
    "lumber": 2,
-   "skills": "Stampede",
+   "skills": "Swift",
    "levelSkills": "",
-   "fillL1": 98.1,
-   "fillL5": 89,
-   "fillL10": 95.8,
+   "fillL1": 78.9,
+   "fillL5": 72.3,
+   "fillL10": 78.7,
    "N1": 27.87,
-   "B1": 27.33,
-   "S1": 0.33,
+   "B1": 22,
+   "S1": 0,
    "cap2L1": true,
-   "verdict": "in band",
-   "gainedL1to10": "1/5",
+   "verdict": "under",
+   "gainedL1to10": "1/4",
    "curve": [
     {
      "L": 1,
-     "A": 4,
-     "H": 15,
+     "A": 3,
+     "H": 13,
      "N": 27.87,
-     "B": 27.33,
-     "fill": 98.1,
+     "B": 22,
+     "fill": 78.9,
      "ok": true
     },
     {
      "L": 2,
-     "A": 4,
-     "H": 15,
+     "A": 3,
+     "H": 13,
      "N": 28.85,
-     "B": 27.33,
-     "fill": 94.7,
+     "B": 22,
+     "fill": 76.3,
      "ok": true
     },
     {
      "L": 3,
-     "A": 4,
-     "H": 15,
+     "A": 3,
+     "H": 13,
      "N": 29.83,
-     "B": 27.33,
-     "fill": 91.6,
+     "B": 22,
+     "fill": 73.8,
      "ok": true
     },
     {
      "L": 4,
-     "A": 4,
-     "H": 16,
+     "A": 3,
+     "H": 14,
      "N": 30.82,
-     "B": 28.33,
-     "fill": 91.9,
+     "B": 23,
+     "fill": 74.6,
      "ok": true
     },
     {
      "L": 5,
-     "A": 4,
-     "H": 16,
+     "A": 3,
+     "H": 14,
      "N": 31.82,
-     "B": 28.33,
-     "fill": 89,
+     "B": 23,
+     "fill": 72.3,
      "ok": true
     },
     {
      "L": 6,
-     "A": 4,
-     "H": 16,
+     "A": 3,
+     "H": 14,
      "N": 32.82,
-     "B": 28.33,
-     "fill": 86.3,
+     "B": 23,
+     "fill": 70.1,
      "ok": true
     },
     {
      "L": 7,
-     "A": 5,
-     "H": 17,
+     "A": 4,
+     "H": 15,
      "N": 33.82,
-     "B": 32.33,
-     "fill": 95.6,
+     "B": 27,
+     "fill": 79.8,
      "ok": true
     },
     {
      "L": 8,
-     "A": 5,
-     "H": 17,
+     "A": 4,
+     "H": 15,
      "N": 34.83,
-     "B": 32.33,
-     "fill": 92.8,
+     "B": 27,
+     "fill": 77.5,
      "ok": true
     },
     {
      "L": 9,
-     "A": 5,
-     "H": 17,
+     "A": 4,
+     "H": 15,
      "N": 35.84,
-     "B": 32.33,
-     "fill": 90.2,
+     "B": 27,
+     "fill": 75.3,
      "ok": true
     },
     {
      "L": 10,
-     "A": 5,
-     "H": 20,
+     "A": 4,
+     "H": 17,
      "N": 36.86,
-     "B": 35.33,
-     "fill": 95.8,
+     "B": 29,
+     "fill": 78.7,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [],
-   "flags": [],
+   "flags": [
+    "B1 under 78.9%"
+   ],
    "owner": false,
    "power": {
-    "n": -9,
-    "adv": -38,
-    "forBudget": -14.2,
-    "played": 400,
+    "n": -23,
+    "adv": -49,
+    "forBudget": -25.9,
+    "played": 375,
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "3/13 -> 4/13 (89.7% at L1)"
   },
   {
    "id": "bucketknee-wolf",
@@ -6487,7 +6582,7 @@
    "power": {
     "n": 34,
     "adv": 10,
-    "forBudget": 31.2,
+    "forBudget": 32.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -6617,9 +6712,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -27,
+    "n": -26,
     "adv": -44,
-    "forBudget": -13.6,
+    "forBudget": -13.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -7149,9 +7244,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -41,
-    "forBudget": -13.8,
+    "forBudget": -12.8,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -7283,7 +7378,7 @@
    "power": {
     "n": -11,
     "adv": -43,
-    "forBudget": -17.3,
+    "forBudget": -16.4,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -7570,7 +7665,7 @@
     "The Undercroft"
    ],
    "baseLevel": 0,
-   "attack": 2,
+   "attack": 1,
    "health": 5,
    "wait": 0,
    "lumber": 0,
@@ -7686,8 +7781,8 @@
    ],
    "owner": false,
    "power": {
-    "n": -27,
-    "adv": -44,
+    "n": -30,
+    "adv": -49,
     "forBudget": -13.9,
     "played": 400,
     "games": 400,
@@ -7957,7 +8052,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -20,
+    "n": -19,
     "adv": -45,
     "forBudget": -10.1,
     "played": 400,
@@ -8089,7 +8184,7 @@
    "power": {
     "n": -9,
     "adv": -43,
-    "forBudget": -8.6,
+    "forBudget": -8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -8217,7 +8312,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 10,
+    "n": 11,
     "adv": -35,
     "forBudget": 2.8,
     "played": 400,
@@ -8496,7 +8591,7 @@
    "power": {
     "n": -26,
     "adv": -43,
-    "forBudget": -15.2,
+    "forBudget": -14.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -8765,7 +8860,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -2,
+    "n": -1,
     "adv": -42,
     "forBudget": 0.3,
     "played": 400,
@@ -8900,9 +8995,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 18,
+    "n": 19,
     "adv": -36,
-    "forBudget": 6.2,
+    "forBudget": 6.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -9036,7 +9131,7 @@
    "power": {
     "n": -38,
     "adv": -45,
-    "forBudget": -16.3,
+    "forBudget": -16.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -9430,9 +9525,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 18,
+    "n": 19,
     "adv": -27,
-    "forBudget": 12.3,
+    "forBudget": 12.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -9564,7 +9659,7 @@
    "power": {
     "n": 3,
     "adv": -37,
-    "forBudget": -22.1,
+    "forBudget": -20.6,
     "played": 319,
     "games": 400,
     "lowSample": false
@@ -9694,9 +9789,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -27,
+    "n": -26,
     "adv": -44,
-    "forBudget": -13.6,
+    "forBudget": -13.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -10099,7 +10194,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 4,
+    "n": 5,
     "adv": -28,
     "forBudget": 6.8,
     "played": 400,
@@ -10647,7 +10742,7 @@
    "power": {
     "n": -38,
     "adv": -45,
-    "forBudget": -16.3,
+    "forBudget": -16.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -11180,9 +11275,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -39,
+    "n": -38,
     "adv": -47,
-    "forBudget": -31.6,
+    "forBudget": -30.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -11310,9 +11405,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -10,
+    "n": -9,
     "adv": -41,
-    "forBudget": -9.4,
+    "forBudget": -8.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -11710,7 +11805,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -12,
+    "n": -11,
     "adv": -38,
     "forBudget": -2.9,
     "played": 400,
@@ -11840,9 +11935,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -37,
-    "forBudget": 0.9,
+    "forBudget": 1.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -11979,9 +12074,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -27,
+    "n": -26,
     "adv": -44,
-    "forBudget": -13.6,
+    "forBudget": -13.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -12118,7 +12213,7 @@
    "power": {
     "n": -38,
     "adv": -45,
-    "forBudget": -16.3,
+    "forBudget": -16.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -12255,7 +12350,7 @@
    "power": {
     "n": 3,
     "adv": -25,
-    "forBudget": 9.8,
+    "forBudget": 10.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -12547,122 +12642,124 @@
    "health": 42,
    "wait": 5,
    "lumber": 3,
-   "skills": "Guardian",
+   "skills": "",
    "levelSkills": "",
-   "fillL1": 86.4,
-   "fillL5": 83.3,
-   "fillL10": 81.7,
-   "N1": 48.59,
+   "fillL1": 82.3,
+   "fillL5": 79.3,
+   "fillL10": 77.9,
+   "N1": 51.02,
    "B1": 42,
    "S1": 0,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "0/10",
    "curve": [
     {
      "L": 1,
      "A": 0,
      "H": 42,
-     "N": 48.59,
+     "N": 51.02,
      "B": 42,
-     "fill": 86.4,
+     "fill": 82.3,
      "ok": true
     },
     {
      "L": 2,
      "A": 0,
      "H": 42,
-     "N": 50.24,
+     "N": 52.75,
      "B": 42,
-     "fill": 83.6,
+     "fill": 79.6,
      "ok": true
     },
     {
      "L": 3,
      "A": 0,
      "H": 42,
-     "N": 51.9,
+     "N": 54.5,
      "B": 42,
-     "fill": 80.9,
+     "fill": 77.1,
      "ok": true
     },
     {
      "L": 4,
      "A": 0,
      "H": 46,
-     "N": 53.55,
+     "N": 56.23,
      "B": 46,
-     "fill": 85.9,
+     "fill": 81.8,
      "ok": true
     },
     {
      "L": 5,
      "A": 0,
      "H": 46,
-     "N": 55.22,
+     "N": 57.98,
      "B": 46,
-     "fill": 83.3,
+     "fill": 79.3,
      "ok": true
     },
     {
      "L": 6,
      "A": 0,
      "H": 46,
-     "N": 56.88,
+     "N": 59.72,
      "B": 46,
-     "fill": 80.9,
+     "fill": 77,
      "ok": true
     },
     {
      "L": 7,
      "A": 0,
      "H": 48,
-     "N": 58.56,
+     "N": 61.49,
      "B": 48,
-     "fill": 82,
+     "fill": 78.1,
      "ok": true
     },
     {
      "L": 8,
      "A": 0,
      "H": 48,
-     "N": 60.24,
+     "N": 63.25,
      "B": 48,
-     "fill": 79.7,
+     "fill": 75.9,
      "ok": true
     },
     {
      "L": 9,
      "A": 0,
      "H": 51,
-     "N": 61.92,
+     "N": 65.02,
      "B": 51,
-     "fill": 82.4,
+     "fill": 78.4,
      "ok": true
     },
     {
      "L": 10,
      "A": 0,
      "H": 52,
-     "N": 63.61,
+     "N": 66.79,
      "B": 52,
-     "fill": 81.7,
+     "fill": 77.9,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [],
-   "flags": [],
+   "flags": [
+    "B1 under 82.3%"
+   ],
    "owner": false,
    "power": {
-    "n": -29,
-    "adv": -44,
+    "n": -43,
+    "adv": -50,
     "forBudget": -44.8,
-    "played": 363,
+    "played": 177,
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "0/42 -> 0/44 (86.2% at L1)"
   },
   {
    "id": "elephant",
@@ -12789,7 +12886,7 @@
    "power": {
     "n": 45,
     "adv": 23,
-    "forBudget": 49,
+    "forBudget": 49.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -13057,9 +13154,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -27,
+    "n": -26,
     "adv": -46,
-    "forBudget": -16.2,
+    "forBudget": -15.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -13189,7 +13286,7 @@
    "power": {
     "n": -10,
     "adv": -37,
-    "forBudget": -5.9,
+    "forBudget": -5.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -13460,7 +13557,7 @@
    "power": {
     "n": -8,
     "adv": -31,
-    "forBudget": -0.2,
+    "forBudget": 0.3,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -13588,7 +13685,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 3,
+    "n": 4,
     "adv": -37,
     "forBudget": -10,
     "played": 395,
@@ -13726,7 +13823,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -5,
+    "n": -4,
     "adv": -39,
     "forBudget": -0.2,
     "played": 400,
@@ -14279,120 +14376,124 @@
     "Murgle Mayhem"
    ],
    "baseLevel": 1,
-   "attack": 3,
+   "attack": 2,
    "health": 9,
    "wait": 1,
    "lumber": 1,
-   "skills": "Nocturnal 1, Smoke Bomb",
+   "skills": "Nocturnal 1, Evasive",
    "levelSkills": "",
-   "fillL1": 97,
-   "fillL5": 88.8,
-   "fillL10": 94.2,
+   "fillL1": 91.8,
+   "fillL5": 85,
+   "fillL10": 89.9,
    "N1": 21.04,
-   "B1": 20.41,
-   "S1": 2.41,
+   "B1": 19.31,
+   "S1": 1.61,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "1/3",
+   "gainedL1to10": "1/2",
    "curve": [
     {
      "L": 1,
-     "A": 3,
+     "A": 2,
      "H": 9,
      "N": 21.04,
-     "B": 20.41,
-     "fill": 97,
-     "ok": true
-    },
-    {
-     "L": 2,
-     "A": 3,
-     "H": 9,
-     "N": 21.8,
-     "B": 20.41,
-     "fill": 93.6,
-     "ok": true
-    },
-    {
-     "L": 3,
-     "A": 3,
-     "H": 9,
-     "N": 22.56,
-     "B": 20.41,
-     "fill": 90.5,
-     "ok": true
-    },
-    {
-     "L": 4,
-     "A": 3,
-     "H": 10,
-     "N": 23.33,
-     "B": 21.41,
+     "B": 19.31,
      "fill": 91.8,
      "ok": true
     },
     {
+     "L": 2,
+     "A": 2,
+     "H": 9,
+     "N": 21.8,
+     "B": 19.31,
+     "fill": 88.6,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 9,
+     "N": 22.56,
+     "B": 19.31,
+     "fill": 85.6,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 10,
+     "N": 23.33,
+     "B": 20.49,
+     "fill": 87.8,
+     "ok": true
+    },
+    {
      "L": 5,
-     "A": 3,
+     "A": 2,
      "H": 10,
      "N": 24.1,
-     "B": 21.41,
-     "fill": 88.8,
+     "B": 20.49,
+     "fill": 85,
      "ok": true
     },
     {
      "L": 6,
-     "A": 3,
+     "A": 2,
      "H": 10,
      "N": 24.88,
-     "B": 21.41,
-     "fill": 86.1,
+     "B": 20.49,
+     "fill": 82.4,
      "ok": true
     },
     {
      "L": 7,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 11,
      "N": 25.67,
-     "B": 23.41,
-     "fill": 91.2,
+     "B": 21.67,
+     "fill": 84.4,
      "ok": true
     },
     {
      "L": 8,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 11,
      "N": 26.46,
-     "B": 23.41,
-     "fill": 88.5,
+     "B": 21.67,
+     "fill": 81.9,
      "ok": true
     },
     {
      "L": 9,
-     "A": 3,
-     "H": 12,
+     "A": 2,
+     "H": 11,
      "N": 27.25,
-     "B": 23.41,
-     "fill": 85.9,
+     "B": 21.67,
+     "fill": 79.5,
      "ok": true
     },
     {
      "L": 10,
-     "A": 4,
-     "H": 12,
+     "A": 3,
+     "H": 11,
      "N": 28.05,
-     "B": 26.41,
-     "fill": 94.2,
+     "B": 25.21,
+     "fill": 89.9,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [],
-   "flags": [],
+   "stalls": [
+    "L9 79.5% (12.3 under its L1 fill)"
+   ],
+   "flags": [
+    "B2 stall: L9 79.5% (12.3 under its L1 fill)"
+   ],
    "owner": false,
    "power": {
-    "n": -22,
-    "adv": -39,
+    "n": 2,
+    "adv": -47,
     "forBudget": -15.6,
     "played": 400,
     "games": 400,
@@ -14521,7 +14622,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 10,
+    "n": 11,
     "adv": -35,
     "forBudget": 2.7,
     "played": 400,
@@ -14656,9 +14757,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -19,
-    "forBudget": 27.2,
+    "forBudget": 27.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -15062,7 +15163,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 37,
+    "n": 38,
     "adv": -11,
     "forBudget": 25.7,
     "played": 400,
@@ -15606,7 +15707,7 @@
    "power": {
     "n": -50,
     "adv": -50,
-    "forBudget": -29.7,
+    "forBudget": -29.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -16148,7 +16249,7 @@
    ],
    "owner": true,
    "power": {
-    "n": 2,
+    "n": 3,
     "adv": -35,
     "forBudget": -1.2,
     "played": 400,
@@ -16549,7 +16650,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -28,
     "forBudget": 8.9,
     "played": 400,
@@ -16815,7 +16916,7 @@
    "power": {
     "n": 38,
     "adv": -6,
-    "forBudget": 26.8,
+    "forBudget": 27.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -17083,7 +17184,7 @@
    "power": {
     "n": 9,
     "adv": -37,
-    "forBudget": -2.4,
+    "forBudget": -1.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -17473,7 +17574,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -13,
+    "n": -12,
     "adv": -43,
     "forBudget": -12.6,
     "played": 400,
@@ -17607,7 +17708,7 @@
    "power": {
     "n": -11,
     "adv": -48,
-    "forBudget": -17,
+    "forBudget": -16.2,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -17737,7 +17838,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 46,
+    "n": 47,
     "adv": -50,
     "forBudget": 47,
     "played": 1,
@@ -18010,7 +18111,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 22,
     "forBudget": 46.8,
     "played": 400,
@@ -18276,7 +18377,7 @@
    "power": {
     "n": 6,
     "adv": -44,
-    "forBudget": -22.1,
+    "forBudget": -20.7,
     "played": 357,
     "games": 400,
     "lowSample": false
@@ -18544,9 +18645,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -26,
-    "forBudget": 12,
+    "forBudget": 12.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -18676,7 +18777,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -13,
+    "n": -12,
     "adv": -44,
     "forBudget": -11.9,
     "played": 395,
@@ -18811,7 +18912,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -10,
+    "n": -9,
     "adv": -43,
     "forBudget": -47.2,
     "played": 319,
@@ -18951,9 +19052,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -9,
+    "n": -8,
     "adv": -38,
-    "forBudget": -18,
+    "forBudget": -16.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -19083,9 +19184,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -40,
-    "forBudget": -2.3,
+    "forBudget": -1.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -19219,7 +19320,7 @@
    "power": {
     "n": -18,
     "adv": -40,
-    "forBudget": -4.1,
+    "forBudget": -3.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -19885,7 +19986,7 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": -40,
+    "n": -39,
     "adv": -48,
     "forBudget": -20.9,
     "played": 400,
@@ -20414,7 +20515,7 @@
    "power": {
     "n": -36,
     "adv": -46,
-    "forBudget": -21.9,
+    "forBudget": -21.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -20542,7 +20643,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -3,
+    "n": -2,
     "adv": -41,
     "forBudget": -14.4,
     "played": 395,
@@ -20677,7 +20778,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -28,
+    "n": -27,
     "adv": -45,
     "forBudget": -17.1,
     "played": 400,
@@ -20813,9 +20914,9 @@
    ],
    "owner": true,
    "power": {
-    "n": -15,
+    "n": -14,
     "adv": -40,
-    "forBudget": -10.3,
+    "forBudget": -9.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -21363,7 +21464,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -25,
+    "n": -24,
     "adv": -44,
     "forBudget": -12.5,
     "played": 400,
@@ -21497,9 +21598,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -14,
+    "n": -13,
     "adv": -43,
-    "forBudget": -13.1,
+    "forBudget": -12.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -21636,7 +21737,7 @@
    "power": {
     "n": -40,
     "adv": -48,
-    "forBudget": -19,
+    "forBudget": -18.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -21767,9 +21868,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -32,
+    "n": -31,
     "adv": -43,
-    "forBudget": -26.2,
+    "forBudget": -25.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -22307,7 +22408,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 40,
+    "n": 41,
     "adv": 2,
     "forBudget": 36.2,
     "played": 400,
@@ -22577,7 +22678,7 @@
    "power": {
     "n": -43,
     "adv": -49,
-    "forBudget": -27.2,
+    "forBudget": -26.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -22841,7 +22942,7 @@
    "power": {
     "n": 44,
     "adv": 22,
-    "forBudget": 45.5,
+    "forBudget": 46.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -23661,9 +23762,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -13,
+    "n": -12,
     "adv": -41,
-    "forBudget": -9,
+    "forBudget": -8.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -24062,7 +24163,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 12,
+    "n": 13,
     "adv": -31,
     "forBudget": -12.5,
     "played": 357,
@@ -24196,7 +24297,7 @@
    "power": {
     "n": 33,
     "adv": -8,
-    "forBudget": 31.6,
+    "forBudget": 32.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -24602,7 +24703,7 @@
    "power": {
     "n": 11,
     "adv": -25,
-    "forBudget": 5.7,
+    "forBudget": 6.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -24871,7 +24972,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -23,
+    "n": -22,
     "adv": -48,
     "forBudget": -15.7,
     "played": 400,
@@ -25001,7 +25102,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 32,
+    "n": 33,
     "adv": -18,
     "forBudget": 22.4,
     "played": 400,
@@ -25406,7 +25507,7 @@
    "power": {
     "n": -2,
     "adv": -41,
-    "forBudget": -5.2,
+    "forBudget": -4.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -26744,7 +26845,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 32,
+    "n": 33,
     "adv": 2,
     "forBudget": 35.9,
     "played": 400,
@@ -26880,9 +26981,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -15,
+    "n": -14,
     "adv": -43,
-    "forBudget": -12.5,
+    "forBudget": -11.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -27148,9 +27249,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 5,
-    "forBudget": 39.5,
+    "forBudget": 40.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -27282,9 +27383,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 4,
+    "n": 5,
     "adv": -37,
-    "forBudget": -7.7,
+    "forBudget": -6.7,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -27546,7 +27647,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 30,
+    "n": 31,
     "adv": -16,
     "forBudget": 22.3,
     "played": 400,
@@ -28611,7 +28712,7 @@
    "power": {
     "n": 16,
     "adv": -26,
-    "forBudget": 3.2,
+    "forBudget": 4.2,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -28761,9 +28862,11 @@
    "name": "Myxozoan",
    "kind": "creature",
    "rarity": "common",
-   "map": 0,
-   "obtainable": false,
-   "lists": [],
+   "map": 7,
+   "obtainable": true,
+   "lists": [
+    "Map 7"
+   ],
    "baseLevel": 1,
    "attack": 2,
    "health": 6,
@@ -28771,123 +28874,121 @@
    "lumber": 0,
    "skills": "Parasite, Swarm",
    "levelSkills": "",
-   "fillL1": 96.5,
-   "fillL5": 96.9,
-   "fillL10": 105.1,
-   "N1": 12.92,
+   "fillL1": 85.6,
+   "fillL5": 86.2,
+   "fillL10": 78.6,
+   "N1": 14.56,
    "B1": 12.47,
    "S1": 0.47,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "1/3",
+   "gainedL1to10": "0/3",
    "curve": [
     {
      "L": 1,
      "A": 2,
      "H": 6,
-     "N": 12.92,
+     "N": 14.56,
      "B": 12.47,
-     "fill": 96.5,
+     "fill": 85.6,
      "ok": true
     },
     {
      "L": 2,
      "A": 2,
      "H": 6,
-     "N": 13.42,
+     "N": 15.11,
      "B": 12.47,
-     "fill": 92.9,
+     "fill": 82.5,
      "ok": true
     },
     {
      "L": 3,
      "A": 2,
      "H": 7,
-     "N": 13.92,
+     "N": 15.66,
      "B": 13.47,
-     "fill": 96.8,
+     "fill": 86,
      "ok": true
     },
     {
      "L": 4,
      "A": 2,
      "H": 7,
-     "N": 14.43,
+     "N": 16.22,
      "B": 13.47,
-     "fill": 93.3,
+     "fill": 83,
      "ok": true
     },
     {
      "L": 5,
      "A": 2,
      "H": 8,
-     "N": 14.94,
+     "N": 16.79,
      "B": 14.47,
-     "fill": 96.9,
+     "fill": 86.2,
      "ok": true
     },
     {
      "L": 6,
      "A": 2,
      "H": 8,
-     "N": 15.46,
+     "N": 17.36,
      "B": 14.47,
-     "fill": 93.6,
+     "fill": 83.4,
      "ok": true
     },
     {
      "L": 7,
-     "A": 3,
+     "A": 2,
      "H": 8,
-     "N": 15.98,
-     "B": 17.47,
-     "fill": 109.3,
-     "ok": false
+     "N": 17.93,
+     "B": 14.47,
+     "fill": 80.7,
+     "ok": true
     },
     {
      "L": 8,
-     "A": 3,
+     "A": 2,
      "H": 8,
-     "N": 16.51,
-     "B": 17.47,
-     "fill": 105.8,
-     "ok": false
+     "N": 18.51,
+     "B": 14.47,
+     "fill": 78.2,
+     "ok": true
     },
     {
      "L": 9,
-     "A": 3,
+     "A": 2,
      "H": 9,
-     "N": 17.04,
-     "B": 18.47,
-     "fill": 108.4,
-     "ok": false
+     "N": 19.1,
+     "B": 15.47,
+     "fill": 81,
+     "ok": true
     },
     {
      "L": 10,
-     "A": 3,
+     "A": 2,
      "H": 9,
-     "N": 17.58,
-     "B": 18.47,
-     "fill": 105.1,
-     "ok": false
+     "N": 19.69,
+     "B": 15.47,
+     "fill": 78.6,
+     "ok": true
     }
    ],
-   "jumps": [
-    "L6->L7 +15.7",
-    "L7 109.3% (12.8 over its L1 fill)",
-    "L7 over budget (109.3%)"
+   "jumps": [],
+   "stalls": [
+    "no gain at any major level (4, 7, 10)"
    ],
-   "stalls": [],
    "flags": [
-    "B2 jump: L6->L7 +15.7; L7 109.3% (12.8 over its L1 fill); L7 over budget (109.3%)"
+    "B2 stall: no gain at any major level (4, 7, 10)"
    ],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 19,
     "adv": -32,
     "forBudget": 14.5,
-    "played": 100,
-    "games": 100,
+    "played": 400,
+    "games": 400,
     "lowSample": false
    },
    "proposal": ""
@@ -29019,7 +29120,7 @@
    "power": {
     "n": -18,
     "adv": -40,
-    "forBudget": -23.9,
+    "forBudget": -22.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -29151,7 +29252,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 5,
+    "n": 6,
     "adv": -35,
     "forBudget": 7.1,
     "played": 400,
@@ -29551,7 +29652,7 @@
    "power": {
     "n": 42,
     "adv": 12,
-    "forBudget": 38.8,
+    "forBudget": 39.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -29723,7 +29824,7 @@
    "S1": 7.18,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "1/3",
+   "gainedL1to10": "0/2",
    "curve": [
     {
      "L": 1,
@@ -29814,21 +29915,86 @@
      "B": 37.18,
      "fill": 85.9,
      "ok": true
+    },
+    {
+     "L": 4,
+     "A": 4,
+     "H": 13,
+     "N": 36.26,
+     "B": 32.18,
+     "fill": 88.7,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 4,
+     "H": 13,
+     "N": 37.42,
+     "B": 32.18,
+     "fill": 86,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 4,
+     "H": 13,
+     "N": 38.58,
+     "B": 32.18,
+     "fill": 83.4,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 4,
+     "H": 13,
+     "N": 39.74,
+     "B": 32.18,
+     "fill": 81,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 4,
+     "H": 13,
+     "N": 40.91,
+     "B": 32.18,
+     "fill": 78.7,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 4,
+     "H": 13,
+     "N": 42.09,
+     "B": 32.18,
+     "fill": 76.5,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 4,
+     "H": 14,
+     "N": 43.27,
+     "B": 33.18,
+     "fill": 76.7,
+     "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 78.8% (16.2 under its L1 fill)"
+    "L9 78.8% (16.2 under its L1 fill)",
+    "L9 76.5% (18.5 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 78.8% (16.2 under its L1 fill)"
+    "B2 stall: L9 78.8% (16.2 under its L1 fill)",
+    "B2 stall: L9 76.5% (18.5 under its L1 fill)"
    ],
    "owner": false,
    "power": {
     "n": -18,
-    "adv": -40,
+    "adv": -49,
     "forBudget": -25,
-    "played": 400,
+    "played": 375,
     "games": 400,
     "lowSample": false
    },
@@ -30234,7 +30400,7 @@
    "power": {
     "n": -11,
     "adv": -13,
-    "forBudget": 1.3,
+    "forBudget": 2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -30366,7 +30532,7 @@
    "power": {
     "n": -5,
     "adv": -42,
-    "forBudget": -11.3,
+    "forBudget": -10.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -30498,7 +30664,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 34,
+    "n": 35,
     "adv": 3,
     "forBudget": 29.3,
     "played": 400,
@@ -30762,7 +30928,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 6,
+    "n": 7,
     "adv": -31,
     "forBudget": 2.7,
     "played": 400,
@@ -31159,9 +31325,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -27,
+    "n": -26,
     "adv": -40,
-    "forBudget": -17.2,
+    "forBudget": -16.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -31291,9 +31457,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -9,
+    "n": -8,
     "adv": -39,
-    "forBudget": -7.5,
+    "forBudget": -6.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -31427,7 +31593,7 @@
    "power": {
     "n": 1,
     "adv": -35,
-    "forBudget": -7.6,
+    "forBudget": -6.7,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -31564,7 +31730,7 @@
    "power": {
     "n": -6,
     "adv": -36,
-    "forBudget": -11.7,
+    "forBudget": -10.8,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -31830,7 +31996,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -26,
+    "n": -25,
     "adv": -46,
     "forBudget": -13.9,
     "played": 400,
@@ -32232,9 +32398,9 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -35,
-    "forBudget": -3.1,
+    "forBudget": -2.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -32763,7 +32929,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -23,
+    "n": -22,
     "adv": -45,
     "forBudget": -42.3,
     "played": 272,
@@ -33032,7 +33198,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 13,
+    "n": 14,
     "adv": -37,
     "forBudget": 10,
     "played": 400,
@@ -33166,7 +33332,7 @@
    "power": {
     "n": 4,
     "adv": -39,
-    "forBudget": 3.4,
+    "forBudget": 3.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -33298,7 +33464,7 @@
    "power": {
     "n": 12,
     "adv": -28,
-    "forBudget": -1.6,
+    "forBudget": -0.6,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -33558,7 +33724,7 @@
    "power": {
     "n": -27,
     "adv": -43,
-    "forBudget": -19,
+    "forBudget": -18.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -33697,7 +33863,7 @@
    "power": {
     "n": -30,
     "adv": -47,
-    "forBudget": -19.1,
+    "forBudget": -18.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -33970,7 +34136,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -41,
+    "n": -40,
     "adv": -48,
     "forBudget": -25.5,
     "played": 400,
@@ -34373,7 +34539,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -45,
+    "n": -44,
     "adv": -49,
     "forBudget": -24.6,
     "played": 400,
@@ -34393,134 +34559,128 @@
     "Murgle Mayhem"
    ],
    "baseLevel": 1,
-   "attack": 1,
+   "attack": 2,
    "health": 4,
    "wait": 0,
    "lumber": 0,
-   "skills": "Tide, Intimidate 1, Pierce 3",
+   "skills": "Tide, Pierce 3",
    "levelSkills": "",
-   "fillL1": 78.3,
-   "fillL5": 67.7,
-   "fillL10": 85.9,
+   "fillL1": 83.9,
+   "fillL5": 79.3,
+   "fillL10": 78.7,
    "N1": 12.92,
-   "B1": 10.11,
-   "S1": 3.11,
+   "B1": 10.84,
+   "S1": 0.84,
    "cap2L1": true,
    "verdict": "under",
-   "gainedL1to10": "1/2",
+   "gainedL1to10": "0/3",
    "curve": [
     {
      "L": 1,
-     "A": 1,
+     "A": 2,
      "H": 4,
      "N": 12.92,
-     "B": 10.11,
-     "fill": 78.3,
+     "B": 10.84,
+     "fill": 83.9,
      "ok": true
     },
     {
      "L": 2,
-     "A": 1,
+     "A": 2,
      "H": 4,
      "N": 13.42,
-     "B": 10.11,
-     "fill": 75.3,
+     "B": 10.84,
+     "fill": 80.8,
      "ok": true
     },
     {
      "L": 3,
-     "A": 1,
-     "H": 4,
+     "A": 2,
+     "H": 5,
      "N": 13.92,
-     "B": 10.11,
-     "fill": 72.6,
+     "B": 11.84,
+     "fill": 85.1,
      "ok": true
     },
     {
      "L": 4,
-     "A": 1,
-     "H": 4,
+     "A": 2,
+     "H": 5,
      "N": 14.43,
-     "B": 10.11,
-     "fill": 70.1,
+     "B": 11.84,
+     "fill": 82.1,
      "ok": true
     },
     {
      "L": 5,
-     "A": 1,
-     "H": 4,
+     "A": 2,
+     "H": 5,
      "N": 14.94,
-     "B": 10.11,
-     "fill": 67.7,
+     "B": 11.84,
+     "fill": 79.3,
      "ok": true
     },
     {
      "L": 6,
-     "A": 1,
-     "H": 4,
+     "A": 2,
+     "H": 5,
      "N": 15.46,
-     "B": 10.11,
-     "fill": 65.4,
+     "B": 11.84,
+     "fill": 76.6,
      "ok": true
     },
     {
      "L": 7,
      "A": 2,
-     "H": 5,
+     "H": 6,
      "N": 15.98,
-     "B": 14.11,
-     "fill": 88.3,
+     "B": 12.84,
+     "fill": 80.4,
      "ok": true
     },
     {
      "L": 8,
      "A": 2,
-     "H": 5,
+     "H": 6,
      "N": 16.51,
-     "B": 14.11,
-     "fill": 85.5,
+     "B": 12.84,
+     "fill": 77.8,
      "ok": true
     },
     {
      "L": 9,
      "A": 2,
-     "H": 5,
+     "H": 6,
      "N": 17.04,
-     "B": 14.11,
-     "fill": 82.8,
+     "B": 12.84,
+     "fill": 75.4,
      "ok": true
     },
     {
      "L": 10,
      "A": 2,
-     "H": 6,
+     "H": 7,
      "N": 17.58,
-     "B": 15.11,
-     "fill": 85.9,
+     "B": 13.84,
+     "fill": 78.7,
      "ok": true
     }
    ],
-   "jumps": [
-    "L6->L7 +22.9"
-   ],
-   "stalls": [
-    "L6 65.4% (12.9 under its L1 fill)"
-   ],
+   "jumps": [],
+   "stalls": [],
    "flags": [
-    "B1 under 78.3%",
-    "B2 jump: L6->L7 +22.9",
-    "B2 stall: L6 65.4% (12.9 under its L1 fill)"
+    "B1 under 83.9%"
    ],
    "owner": false,
    "power": {
-    "n": 2,
-    "adv": -41,
+    "n": -33,
+    "adv": -49,
     "forBudget": 2.5,
     "played": 400,
     "games": 400,
     "lowSample": false
    },
-   "proposal": "1/4 -> 1/5 (86% at L1)"
+   "proposal": "2/4 -> 2/5 (91.6% at L1)"
   },
   {
    "id": "pufferfish-bulwark",
@@ -34643,7 +34803,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -14,
+    "n": -13,
     "adv": -44,
     "forBudget": -16.3,
     "played": 400,
@@ -34775,7 +34935,7 @@
    "power": {
     "n": 40,
     "adv": 31,
-    "forBudget": 52.4,
+    "forBudget": 53,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -34788,8 +34948,10 @@
    "kind": "creature",
    "rarity": "common",
    "map": 0,
-   "obtainable": false,
-   "lists": [],
+   "obtainable": true,
+   "lists": [
+    "Map 3"
+   ],
    "baseLevel": 1,
    "attack": 2,
    "health": 5,
@@ -34907,11 +35069,11 @@
    ],
    "owner": false,
    "power": {
-    "n": -12,
+    "n": -13,
     "adv": -48,
     "forBudget": -11.2,
-    "played": 100,
-    "games": 100,
+    "played": 400,
+    "games": 400,
     "lowSample": false
    },
    "proposal": ""
@@ -35043,7 +35205,7 @@
    "power": {
     "n": 17,
     "adv": -34,
-    "forBudget": 9.4,
+    "forBudget": 10,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -35435,7 +35597,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 0,
+    "n": 1,
     "adv": -39,
     "forBudget": -1.8,
     "played": 400,
@@ -35567,7 +35729,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 39,
+    "n": 40,
     "adv": -14,
     "forBudget": 27.8,
     "played": 400,
@@ -35701,7 +35863,7 @@
    "power": {
     "n": 4,
     "adv": -39,
-    "forBudget": -4.4,
+    "forBudget": -3.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -35838,7 +36000,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -10,
+    "n": -9,
     "adv": -37,
     "forBudget": -1.3,
     "played": 400,
@@ -35977,7 +36139,7 @@
    "power": {
     "n": -19,
     "adv": -43,
-    "forBudget": -10.3,
+    "forBudget": -9.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -36105,9 +36267,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 11,
+    "n": 12,
     "adv": -34,
-    "forBudget": -5.9,
+    "forBudget": -4.8,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -36241,7 +36403,7 @@
    "power": {
     "n": -17,
     "adv": -38,
-    "forBudget": -11.4,
+    "forBudget": -10.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -36775,7 +36937,7 @@
    ],
    "owner": true,
    "power": {
-    "n": 6,
+    "n": 7,
     "adv": -37,
     "forBudget": -36.2,
     "played": 319,
@@ -37046,7 +37208,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -22,
+    "n": -21,
     "adv": -43,
     "forBudget": -13.7,
     "played": 400,
@@ -37178,7 +37340,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -29,
+    "n": -28,
     "adv": -44,
     "forBudget": -21.1,
     "played": 400,
@@ -37574,7 +37736,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -16,
+    "n": -15,
     "adv": -44,
     "forBudget": -33.1,
     "played": 357,
@@ -37838,7 +38000,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 7,
+    "n": 8,
     "adv": -33,
     "forBudget": 5.1,
     "played": 400,
@@ -37970,7 +38132,7 @@
    "power": {
     "n": -38,
     "adv": -45,
-    "forBudget": -20.4,
+    "forBudget": -20,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -38238,7 +38400,7 @@
    "power": {
     "n": -45,
     "adv": -48,
-    "forBudget": -26.4,
+    "forBudget": -26,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -38370,7 +38532,7 @@
    "power": {
     "n": 8,
     "adv": -37,
-    "forBudget": 1.6,
+    "forBudget": 2.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -38500,7 +38662,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": 25,
     "forBudget": 36.5,
     "played": 400,
@@ -38905,7 +39067,7 @@
    "power": {
     "n": 31,
     "adv": -22,
-    "forBudget": 20.8,
+    "forBudget": 21.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -39303,7 +39465,7 @@
    "power": {
     "n": 8,
     "adv": -27,
-    "forBudget": 6.5,
+    "forBudget": 7.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -39695,7 +39857,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 30,
+    "n": 31,
     "adv": -11,
     "forBudget": 20,
     "played": 400,
@@ -39825,7 +39987,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -23,
+    "n": -22,
     "adv": -43,
     "forBudget": -11,
     "played": 400,
@@ -39955,7 +40117,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -40,
+    "n": -39,
     "adv": -48,
     "forBudget": -20.9,
     "played": 400,
@@ -40225,7 +40387,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -1,
+    "n": 0,
     "adv": -30,
     "forBudget": 3.4,
     "played": 400,
@@ -40357,7 +40519,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -27,
     "forBudget": 3.7,
     "played": 395,
@@ -40493,7 +40655,7 @@
    "power": {
     "n": 25,
     "adv": -26,
-    "forBudget": 9,
+    "forBudget": 9.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -40888,9 +41050,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -15,
+    "n": -14,
     "adv": -44,
-    "forBudget": -13,
+    "forBudget": -12.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -41018,9 +41180,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -2,
+    "n": -1,
     "adv": -40,
-    "forBudget": -4.7,
+    "forBudget": -4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -41822,7 +41984,7 @@
    "power": {
     "n": 17,
     "adv": -31,
-    "forBudget": 4,
+    "forBudget": 4.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -41954,7 +42116,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -30,
+    "n": -29,
     "adv": -46,
     "forBudget": -22.7,
     "played": 400,
@@ -42088,7 +42250,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -20,
+    "n": -19,
     "adv": -46,
     "forBudget": -10.8,
     "played": 400,
@@ -42220,7 +42382,7 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": -1,
+    "n": 0,
     "adv": -37,
     "forBudget": -0.9,
     "played": 400,
@@ -42494,7 +42656,7 @@
    "power": {
     "n": 6,
     "adv": -36,
-    "forBudget": 1.2,
+    "forBudget": 1.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -42759,9 +42921,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -28,
+    "n": -27,
     "adv": -45,
-    "forBudget": -15.9,
+    "forBudget": -15.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -42893,9 +43055,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 18,
+    "n": 19,
     "adv": -33,
-    "forBudget": 11.8,
+    "forBudget": 12.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -43166,7 +43328,7 @@
    "power": {
     "n": 43,
     "adv": 0,
-    "forBudget": 34.6,
+    "forBudget": 35.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -43294,9 +43456,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -33,
-    "forBudget": -3.6,
+    "forBudget": -2.6,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -43424,9 +43586,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 5,
+    "n": 6,
     "adv": -30,
-    "forBudget": -27,
+    "forBudget": -25.1,
     "played": 319,
     "games": 400,
     "lowSample": false
@@ -43556,7 +43718,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 10,
+    "n": 11,
     "adv": -36,
     "forBudget": 2.5,
     "played": 400,
@@ -43690,7 +43852,7 @@
    "power": {
     "n": -5,
     "adv": -37,
-    "forBudget": -5.1,
+    "forBudget": -4.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -44755,7 +44917,7 @@
    "power": {
     "n": 7,
     "adv": -33,
-    "forBudget": 5.5,
+    "forBudget": 6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -45024,7 +45186,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -9,
+    "n": -8,
     "adv": -45,
     "forBudget": -4.8,
     "played": 400,
@@ -45163,7 +45325,7 @@
    "power": {
     "n": -4,
     "adv": -39,
-    "forBudget": -2.3,
+    "forBudget": -1.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -45298,7 +45460,7 @@
    "power": {
     "n": -46,
     "adv": -49,
-    "forBudget": -30.1,
+    "forBudget": -29.5,
     "played": 301,
     "games": 400,
     "lowSample": false
@@ -45695,7 +45857,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -10,
+    "n": -9,
     "adv": -43,
     "forBudget": -4.3,
     "played": 400,
@@ -45827,9 +45989,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -24,
+    "n": -23,
     "adv": -44,
-    "forBudget": -17.8,
+    "forBudget": -17.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -45964,7 +46126,7 @@
    "power": {
     "n": -4,
     "adv": -35,
-    "forBudget": -11.2,
+    "forBudget": -10.2,
     "played": 380,
     "games": 400,
     "lowSample": false
@@ -46095,7 +46257,7 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": -15,
+    "n": -14,
     "adv": -38,
     "forBudget": -4.2,
     "played": 400,
@@ -46227,9 +46389,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 29,
+    "n": 30,
     "adv": -7,
-    "forBudget": 13.9,
+    "forBudget": 15.1,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -46359,7 +46521,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 35,
+    "n": 36,
     "adv": -24,
     "forBudget": 10.4,
     "played": 400,
@@ -46491,7 +46653,7 @@
    "power": {
     "n": 6,
     "adv": -38,
-    "forBudget": -7.7,
+    "forBudget": -6.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -46626,7 +46788,7 @@
    "power": {
     "n": -21,
     "adv": -46,
-    "forBudget": -13,
+    "forBudget": -12.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -46642,130 +46804,131 @@
    "obtainable": true,
    "lists": [],
    "baseLevel": 1,
-   "attack": 2,
+   "attack": 3,
    "health": 4,
    "wait": 1,
    "lumber": 1,
-   "skills": "Flying, Pounce 4",
-   "levelSkills": "5",
-   "fillL1": 86.4,
-   "fillL5": 92.2,
-   "fillL10": 79.2,
-   "N1": 19.87,
-   "B1": 17.17,
-   "S1": 5.27,
+   "skills": "Flying",
+   "levelSkills": "3",
+   "fillL1": 76.3,
+   "fillL5": 80.5,
+   "fillL10": 87,
+   "N1": 20.27,
+   "B1": 15.47,
+   "S1": 0,
    "cap2L1": true,
-   "verdict": "in band",
-   "gainedL1to10": "0/0",
+   "verdict": "under",
+   "gainedL1to10": "1/2",
    "curve": [
     {
      "L": 1,
-     "A": 2,
+     "A": 3,
      "H": 4,
-     "N": 19.87,
-     "B": 17.17,
-     "fill": 86.4,
+     "N": 20.27,
+     "B": 15.47,
+     "fill": 76.3,
      "ok": true
     },
     {
      "L": 2,
-     "A": 2,
+     "A": 3,
      "H": 4,
-     "N": 20.59,
-     "B": 17.17,
-     "fill": 83.4,
+     "N": 21,
+     "B": 15.47,
+     "fill": 73.7,
      "ok": true
     },
     {
      "L": 3,
-     "A": 2,
+     "A": 3,
      "H": 4,
      "N": 21.32,
-     "B": 17.17,
-     "fill": 80.5,
+     "B": 17.15,
+     "fill": 80.4,
      "ok": true
     },
     {
      "L": 4,
-     "A": 2,
+     "A": 3,
      "H": 4,
      "N": 22.05,
-     "B": 17.17,
-     "fill": 77.9,
+     "B": 17.15,
+     "fill": 77.8,
      "ok": true
     },
     {
      "L": 5,
-     "A": 2,
-     "H": 4,
+     "A": 3,
+     "H": 5,
      "N": 22.79,
-     "B": 21.01,
-     "fill": 92.2,
+     "B": 18.34,
+     "fill": 80.5,
      "ok": true
     },
     {
      "L": 6,
-     "A": 2,
-     "H": 4,
+     "A": 3,
+     "H": 5,
      "N": 23.53,
-     "B": 21.01,
-     "fill": 89.3,
+     "B": 18.34,
+     "fill": 77.9,
      "ok": true
     },
     {
      "L": 7,
-     "A": 2,
-     "H": 4,
+     "A": 3,
+     "H": 6,
      "N": 24.27,
-     "B": 21.01,
-     "fill": 86.6,
+     "B": 19.53,
+     "fill": 80.5,
      "ok": true
     },
     {
      "L": 8,
-     "A": 2,
-     "H": 4,
+     "A": 3,
+     "H": 6,
      "N": 25.02,
-     "B": 21.01,
-     "fill": 84,
+     "B": 19.53,
+     "fill": 78.1,
      "ok": true
     },
     {
      "L": 9,
-     "A": 2,
-     "H": 4,
+     "A": 3,
+     "H": 6,
      "N": 25.78,
-     "B": 21.01,
-     "fill": 81.5,
+     "B": 19.53,
+     "fill": 75.8,
      "ok": true
     },
     {
      "L": 10,
-     "A": 2,
-     "H": 4,
+     "A": 4,
+     "H": 6,
      "N": 26.54,
-     "B": 21.01,
-     "fill": 79.2,
+     "B": 23.1,
+     "fill": 87,
      "ok": true
     }
    ],
-   "jumps": [],
-   "stalls": [
-    "no gain at any major level (4, 7, 10)"
+   "jumps": [
+    "L10 87% (10.7 over its L1 fill)"
    ],
+   "stalls": [],
    "flags": [
-    "B2 stall: no gain at any major level (4, 7, 10)"
+    "B1 under 76.3%",
+    "B2 jump: L10 87% (10.7 over its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": -16,
-    "adv": -41,
-    "forBudget": -12.4,
+    "n": -30,
+    "adv": -49,
+    "forBudget": -23.2,
     "played": 400,
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "3/4 -> 3/6 (88.1% at L1)"
   },
   {
    "id": "thorny-devil",
@@ -47158,7 +47321,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 18,
     "forBudget": 45.6,
     "played": 400,
@@ -47422,7 +47585,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -27,
+    "n": -26,
     "adv": -45,
     "forBudget": -18.9,
     "played": 400,
@@ -47556,7 +47719,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 32,
+    "n": 33,
     "adv": -19,
     "forBudget": 10,
     "played": 395,
@@ -47690,7 +47853,7 @@
    "power": {
     "n": 15,
     "adv": -38,
-    "forBudget": 8.1,
+    "forBudget": 8.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -48092,7 +48255,7 @@
    "power": {
     "n": 37,
     "adv": -7,
-    "forBudget": 25.3,
+    "forBudget": 26.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -48222,7 +48385,7 @@
    "power": {
     "n": -6,
     "adv": -41,
-    "forBudget": -18.2,
+    "forBudget": -17.1,
     "played": 395,
     "games": 400,
     "lowSample": false
@@ -48480,7 +48643,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 22,
+    "n": 23,
     "adv": -33,
     "forBudget": 9.1,
     "played": 400,
@@ -48875,7 +49038,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -22,
     "forBudget": 10,
     "played": 400,
@@ -49142,7 +49305,7 @@
    "power": {
     "n": -18,
     "adv": -40,
-    "forBudget": -4.1,
+    "forBudget": -3.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -49668,7 +49831,7 @@
    "power": {
     "n": 31,
     "adv": -19,
-    "forBudget": 19.1,
+    "forBudget": 19.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -49932,7 +50095,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 0,
+    "n": 1,
     "adv": -38,
     "forBudget": -5.9,
     "played": 395,
@@ -50064,7 +50227,7 @@
    "power": {
     "n": 4,
     "adv": -37,
-    "forBudget": -0.5,
+    "forBudget": 0.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -50187,22 +50350,52 @@
      "B": 15.89,
      "fill": 90.4,
      "ok": true
+    },
+    {
+     "L": 3,
+     "A": 1,
+     "H": 5,
+     "N": 13.92,
+     "B": 11.27,
+     "fill": 81,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 1,
+     "H": 5,
+     "N": 14.43,
+     "B": 11.27,
+     "fill": 78.1,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 1,
+     "H": 5,
+     "N": 14.94,
+     "B": 11.27,
+     "fill": 75.4,
+     "ok": true
     }
    ],
    "jumps": [
     "L2->L3 +23",
     "L3 107% (34.1 over its L1 fill)",
-    "L3 over budget (107%)"
+    "L3 over budget (107%)",
+    "L5->L6 +20.9",
+    "L7 99.4% (26.5 over its L1 fill)"
    ],
    "stalls": [],
    "flags": [
     "B1 under 72.9%",
-    "B2 jump: L2->L3 +23; L3 107% (34.1 over its L1 fill); L3 over budget (107%)"
+    "B2 jump: L2->L3 +23; L3 107% (34.1 over its L1 fill); L3 over budget (107%)",
+    "B2 jump: L5->L6 +20.9; L7 99.4% (26.5 over its L1 fill)"
    ],
    "owner": true,
    "power": {
-    "n": -30,
-    "adv": -47,
+    "n": -34,
+    "adv": -49,
     "forBudget": -16.6,
     "played": 400,
     "games": 400,
@@ -50472,7 +50665,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 5,
+    "n": 6,
     "adv": -37,
     "forBudget": 6.4,
     "played": 400,
@@ -50734,7 +50927,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -32,
     "forBudget": -3.9,
     "played": 395,
@@ -50871,7 +51064,7 @@
    "power": {
     "n": 22,
     "adv": -6,
-    "forBudget": 21.8,
+    "forBudget": 22.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -51007,7 +51200,7 @@
    ],
    "owner": true,
    "power": {
-    "n": -50,
+    "n": -49,
     "adv": -49,
     "forBudget": -27.5,
     "played": 400,
@@ -51274,7 +51467,7 @@
    "power": {
     "n": -13,
     "adv": -44,
-    "forBudget": -51.3,
+    "forBudget": -49,
     "played": 319,
     "games": 400,
     "lowSample": false
@@ -51949,7 +52142,7 @@
    "power": {
     "n": 43,
     "adv": 27,
-    "forBudget": 40.4,
+    "forBudget": 41.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -52079,7 +52272,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": -2,
     "forBudget": 34.7,
     "played": 400,
@@ -52354,7 +52547,7 @@
    "power": {
     "n": -27,
     "adv": -50,
-    "forBudget": -20.9,
+    "forBudget": -20.3,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -52486,7 +52679,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 8,
+    "n": 9,
     "adv": -33,
     "forBudget": 5.9,
     "played": 400,
@@ -52756,7 +52949,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -17,
+    "n": -16,
     "adv": -39,
     "forBudget": -6,
     "played": 400,
@@ -53299,7 +53492,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -34,
+    "n": -33,
     "adv": -45,
     "forBudget": -17.4,
     "played": 400,
@@ -53321,16 +53514,16 @@
    "health": 6,
    "wait": 0,
    "lumber": 1,
-   "skills": "Swift",
+   "skills": "Evasive",
    "levelSkills": "",
-   "fillL1": 73.6,
-   "fillL5": 69.3,
-   "fillL10": 77.4,
+   "fillL1": 86.8,
+   "fillL5": 81.8,
+   "fillL10": 91.4,
    "N1": 16.31,
-   "B1": 12,
+   "B1": 14.16,
    "S1": 0,
    "cap2L1": true,
-   "verdict": "under",
+   "verdict": "in band",
    "gainedL1to10": "1/2",
    "curve": [
     {
@@ -53338,8 +53531,8 @@
      "A": 2,
      "H": 6,
      "N": 16.31,
-     "B": 12,
-     "fill": 73.6,
+     "B": 14.16,
+     "fill": 86.8,
      "ok": true
     },
     {
@@ -53347,8 +53540,8 @@
      "A": 2,
      "H": 6,
      "N": 16.91,
-     "B": 12,
-     "fill": 71,
+     "B": 14.16,
+     "fill": 83.7,
      "ok": true
     },
     {
@@ -53356,8 +53549,8 @@
      "A": 2,
      "H": 7,
      "N": 17.53,
-     "B": 13,
-     "fill": 74.2,
+     "B": 15.34,
+     "fill": 87.5,
      "ok": true
     },
     {
@@ -53365,8 +53558,8 @@
      "A": 2,
      "H": 7,
      "N": 18.14,
-     "B": 13,
-     "fill": 71.7,
+     "B": 15.34,
+     "fill": 84.6,
      "ok": true
     },
     {
@@ -53374,8 +53567,8 @@
      "A": 2,
      "H": 7,
      "N": 18.76,
-     "B": 13,
-     "fill": 69.3,
+     "B": 15.34,
+     "fill": 81.8,
      "ok": true
     },
     {
@@ -53383,8 +53576,8 @@
      "A": 2,
      "H": 7,
      "N": 19.39,
-     "B": 13,
-     "fill": 67,
+     "B": 15.34,
+     "fill": 79.1,
      "ok": true
     },
     {
@@ -53392,8 +53585,8 @@
      "A": 2,
      "H": 7,
      "N": 20.02,
-     "B": 13,
-     "fill": 64.9,
+     "B": 15.34,
+     "fill": 76.6,
      "ok": true
     },
     {
@@ -53401,8 +53594,8 @@
      "A": 2,
      "H": 7,
      "N": 20.66,
-     "B": 13,
-     "fill": 62.9,
+     "B": 15.34,
+     "fill": 74.2,
      "ok": true
     },
     {
@@ -53410,8 +53603,8 @@
      "A": 2,
      "H": 7,
      "N": 21.3,
-     "B": 13,
-     "fill": 61,
+     "B": 15.34,
+     "fill": 72,
      "ok": true
     },
     {
@@ -53419,32 +53612,31 @@
      "A": 3,
      "H": 8,
      "N": 21.95,
-     "B": 17,
-     "fill": 77.4,
+     "B": 20.06,
+     "fill": 91.4,
      "ok": true
     }
    ],
    "jumps": [
-    "L9->L10 +16.4"
+    "L9->L10 +19.4"
    ],
    "stalls": [
-    "L9 61% (12.6 under its L1 fill)"
+    "L9 72% (14.8 under its L1 fill)"
    ],
    "flags": [
-    "B1 under 73.6%",
-    "B2 jump: L9->L10 +16.4",
-    "B2 stall: L9 61% (12.6 under its L1 fill)"
+    "B2 jump: L9->L10 +19.4",
+    "B2 stall: L9 72% (14.8 under its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": -14,
-    "adv": -41,
-    "forBudget": -8.2,
+    "n": -22,
+    "adv": -49,
+    "forBudget": -16.2,
     "played": 400,
     "games": 400,
     "lowSample": false
    },
-   "proposal": "2/6 -> 2/8 (85.8% at L1)"
+   "proposal": ""
   },
   {
    "id": "otter-shieldback",
@@ -53567,7 +53759,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 13,
+    "n": 14,
     "adv": -30,
     "forBudget": 1.8,
     "played": 400,
@@ -53840,7 +54032,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 23,
+    "n": 24,
     "adv": -24,
     "forBudget": 13.4,
     "played": 400,
@@ -54113,7 +54305,7 @@
    "power": {
     "n": -11,
     "adv": -32,
-    "forBudget": -0.8,
+    "forBudget": -0.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -54244,7 +54436,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -5,
+    "n": -4,
     "adv": -35,
     "forBudget": -4.5,
     "played": 400,
@@ -54376,9 +54568,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -3,
+    "n": -2,
     "adv": -39,
-    "forBudget": 0,
+    "forBudget": 0.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -54516,7 +54708,7 @@
    "power": {
     "n": 37,
     "adv": -7,
-    "forBudget": 21.8,
+    "forBudget": 22.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -54779,7 +54971,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -31,
     "forBudget": 7,
     "played": 400,
@@ -55053,7 +55245,7 @@
    "power": {
     "n": 1,
     "adv": -36,
-    "forBudget": 0.7,
+    "forBudget": 1.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -55188,9 +55380,9 @@
    ],
    "owner": true,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -22,
-    "forBudget": 16.2,
+    "forBudget": 16.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -55456,7 +55648,7 @@
    "power": {
     "n": -4,
     "adv": -40,
-    "forBudget": -14.2,
+    "forBudget": -13.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -55594,7 +55786,7 @@
    "power": {
     "n": -2,
     "adv": -34,
-    "forBudget": -0.4,
+    "forBudget": 0.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -56002,7 +56194,7 @@
    "power": {
     "n": -20,
     "adv": -39,
-    "forBudget": -8.2,
+    "forBudget": -7.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -56136,7 +56328,7 @@
    "power": {
     "n": -23,
     "adv": -43,
-    "forBudget": -14.9,
+    "forBudget": -14.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -56270,7 +56462,7 @@
    "power": {
     "n": 39,
     "adv": -4,
-    "forBudget": 24,
+    "forBudget": 25,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -56676,7 +56868,7 @@
    "power": {
     "n": -9,
     "adv": -39,
-    "forBudget": -2.7,
+    "forBudget": -2.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -56810,7 +57002,7 @@
    "power": {
     "n": 3,
     "adv": -35,
-    "forBudget": 5.1,
+    "forBudget": 5.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -56942,7 +57134,7 @@
    "power": {
     "n": -16,
     "adv": -42,
-    "forBudget": -34.9,
+    "forBudget": -33.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -57210,7 +57402,7 @@
    "power": {
     "n": 12,
     "adv": -25,
-    "forBudget": 2.8,
+    "forBudget": 3.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -57345,7 +57537,7 @@
    "power": {
     "n": -22,
     "adv": -43,
-    "forBudget": -11.6,
+    "forBudget": -11.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -58012,7 +58204,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -20,
     "forBudget": 13,
     "played": 400,
@@ -58147,7 +58339,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -51,
+    "n": -50,
     "adv": -50,
     "forBudget": null,
     "played": 400,
@@ -58279,7 +58471,7 @@
    "power": {
     "n": 11,
     "adv": -26,
-    "forBudget": 1.9,
+    "forBudget": 2.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -58409,7 +58601,7 @@
    "power": {
     "n": 26,
     "adv": -15,
-    "forBudget": 23.2,
+    "forBudget": 23.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -58680,7 +58872,7 @@
    "power": {
     "n": 23,
     "adv": -21,
-    "forBudget": 19.9,
+    "forBudget": 20.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -58820,7 +59012,7 @@
    "power": {
     "n": -2,
     "adv": -32,
-    "forBudget": -5.2,
+    "forBudget": -4.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -59088,7 +59280,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -48,
+    "n": -47,
     "adv": -48,
     "forBudget": null,
     "played": 400,
@@ -59359,7 +59551,7 @@
    "power": {
     "n": -4,
     "adv": -38,
-    "forBudget": -2.4,
+    "forBudget": -1.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -59762,9 +59954,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 18,
+    "n": 19,
     "adv": -27,
-    "forBudget": 12.1,
+    "forBudget": 12.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -59898,7 +60090,7 @@
    "power": {
     "n": 31,
     "adv": 15,
-    "forBudget": 43,
+    "forBudget": 43.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -59917,129 +60109,127 @@
    ],
    "baseLevel": 1,
    "attack": 2,
-   "health": 7,
+   "health": 8,
    "wait": 0,
    "lumber": 0,
-   "skills": "Leech 1",
+   "skills": "Parasite",
    "levelSkills": "",
-   "fillL1": 91.3,
-   "fillL5": 84.9,
-   "fillL10": 86.9,
+   "fillL1": 73.2,
+   "fillL5": 69.2,
+   "fillL10": 78.2,
    "N1": 15.49,
-   "B1": 14.15,
-   "S1": 1.15,
+   "B1": 11.34,
+   "S1": -2.66,
    "cap2L1": true,
-   "verdict": "in band",
-   "gainedL1to10": "1/1",
+   "verdict": "under",
+   "gainedL1to10": "1/2",
    "curve": [
     {
      "L": 1,
      "A": 2,
-     "H": 7,
+     "H": 8,
      "N": 15.49,
-     "B": 14.15,
-     "fill": 91.3,
+     "B": 11.34,
+     "fill": 73.2,
      "ok": true
     },
     {
      "L": 2,
      "A": 2,
-     "H": 7,
+     "H": 8,
      "N": 16.07,
-     "B": 14.15,
-     "fill": 88.1,
+     "B": 11.34,
+     "fill": 70.6,
      "ok": true
     },
     {
      "L": 3,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 16.66,
-     "B": 15.15,
-     "fill": 90.9,
+     "B": 12.34,
+     "fill": 74.1,
      "ok": true
     },
     {
      "L": 4,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 17.25,
-     "B": 15.15,
-     "fill": 87.8,
+     "B": 12.34,
+     "fill": 71.5,
      "ok": true
     },
     {
      "L": 5,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 17.84,
-     "B": 15.15,
-     "fill": 84.9,
+     "B": 12.34,
+     "fill": 69.2,
      "ok": true
     },
     {
      "L": 6,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 18.44,
-     "B": 15.15,
-     "fill": 82.2,
+     "B": 12.34,
+     "fill": 66.9,
      "ok": true
     },
     {
      "L": 7,
      "A": 2,
-     "H": 8,
+     "H": 10,
      "N": 19.05,
-     "B": 15.15,
-     "fill": 79.5,
+     "B": 13.34,
+     "fill": 70,
      "ok": true
     },
     {
      "L": 8,
      "A": 2,
-     "H": 8,
+     "H": 10,
      "N": 19.66,
-     "B": 15.15,
-     "fill": 77.1,
+     "B": 13.34,
+     "fill": 67.9,
      "ok": true
     },
     {
      "L": 9,
      "A": 2,
-     "H": 8,
+     "H": 10,
      "N": 20.27,
-     "B": 15.15,
-     "fill": 74.7,
+     "B": 13.34,
+     "fill": 65.8,
      "ok": true
     },
     {
      "L": 10,
      "A": 3,
-     "H": 8,
+     "H": 10,
      "N": 20.89,
-     "B": 18.15,
-     "fill": 86.9,
+     "B": 16.34,
+     "fill": 78.2,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [
-    "L9 74.7% (16.6 under its L1 fill)"
-   ],
+   "stalls": [],
    "flags": [
-    "B2 stall: L9 74.7% (16.6 under its L1 fill)"
+    "B1 under 73.2%"
    ],
    "owner": false,
    "power": {
-    "n": 8,
-    "adv": -33,
-    "forBudget": 6.9,
+    "n": 14,
+    "adv": -35,
+    "forBudget": 9.7,
     "played": 400,
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "2/8 -> 3/8 (92.6% at L1)"
   },
   {
    "id": "mudflat-godwit",
@@ -60162,7 +60352,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -7,
+    "n": -6,
     "adv": -31,
     "forBudget": -4.8,
     "played": 400,
@@ -60297,7 +60487,7 @@
    "power": {
     "n": 11,
     "adv": -31,
-    "forBudget": 7.4,
+    "forBudget": 8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -60561,7 +60751,7 @@
    "power": {
     "n": 6,
     "adv": -26,
-    "forBudget": 6.5,
+    "forBudget": 7.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -60698,7 +60888,7 @@
    "power": {
     "n": 14,
     "adv": -18,
-    "forBudget": 6.8,
+    "forBudget": 7.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -60723,16 +60913,16 @@
    "wait": 1,
    "lumber": 1,
    "skills": "Pounce 1, Stampede",
-   "levelSkills": "5",
+   "levelSkills": "",
    "fillL1": 92.6,
-   "fillL5": 97.2,
-   "fillL10": 83.6,
+   "fillL5": 88.6,
+   "fillL10": 79.5,
    "N1": 22.67,
    "B1": 20.99,
    "S1": 1.99,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "0/2",
+   "gainedL1to10": "0/3",
    "curve": [
     {
      "L": 1,
@@ -60775,8 +60965,8 @@
      "A": 3,
      "H": 12,
      "N": 25.95,
-     "B": 25.22,
-     "fill": 97.2,
+     "B": 22.99,
+     "fill": 88.6,
      "ok": true
     },
     {
@@ -60784,8 +60974,8 @@
      "A": 3,
      "H": 12,
      "N": 26.78,
-     "B": 25.22,
-     "fill": 94.2,
+     "B": 22.99,
+     "fill": 85.8,
      "ok": true
     },
     {
@@ -60793,45 +60983,49 @@
      "A": 3,
      "H": 12,
      "N": 27.62,
-     "B": 25.22,
-     "fill": 91.3,
+     "B": 22.99,
+     "fill": 83.2,
      "ok": true
     },
     {
      "L": 8,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 28.46,
-     "B": 25.22,
-     "fill": 88.6,
+     "B": 23.99,
+     "fill": 84.3,
      "ok": true
     },
     {
      "L": 9,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 29.31,
-     "B": 25.22,
-     "fill": 86,
+     "B": 23.99,
+     "fill": 81.8,
      "ok": true
     },
     {
      "L": 10,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 30.16,
-     "B": 25.22,
-     "fill": 83.6,
+     "B": 23.99,
+     "fill": 79.5,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [],
-   "flags": [],
+   "stalls": [
+    "L10 79.5% (13.1 under its L1 fill)"
+   ],
+   "flags": [
+    "B2 stall: L10 79.5% (13.1 under its L1 fill)"
+   ],
    "owner": false,
    "power": {
-    "n": 5,
-    "adv": -35,
+    "n": -16,
+    "adv": -47,
     "forBudget": -1.1,
     "played": 400,
     "games": 400,
@@ -60968,7 +61162,7 @@
    ],
    "owner": true,
    "power": {
-    "n": 6,
+    "n": 7,
     "adv": -34,
     "forBudget": 0.2,
     "played": 400,
@@ -60992,14 +61186,14 @@
    "health": 7,
    "wait": 1,
    "lumber": 0,
-   "skills": "Slow, Carrion 1",
+   "skills": "Slow, Taunt",
    "levelSkills": "2",
-   "fillL1": 77.1,
-   "fillL5": 85.9,
-   "fillL10": 93.9,
+   "fillL1": 72.7,
+   "fillL5": 82.1,
+   "fillL10": 90.7,
    "N1": 18.35,
-   "B1": 14.14,
-   "S1": 1.14,
+   "B1": 13.34,
+   "S1": 0.34,
    "cap2L1": true,
    "verdict": "under",
    "gainedL1to10": "1/4",
@@ -61009,8 +61203,8 @@
      "A": 2,
      "H": 7,
      "N": 18.35,
-     "B": 14.14,
-     "fill": 77.1,
+     "B": 13.34,
+     "fill": 72.7,
      "ok": true
     },
     {
@@ -61018,8 +61212,8 @@
      "A": 2,
      "H": 7,
      "N": 19.02,
-     "B": 16.09,
-     "fill": 84.6,
+     "B": 15.3,
+     "fill": 80.4,
      "ok": true
     },
     {
@@ -61027,8 +61221,8 @@
      "A": 2,
      "H": 8,
      "N": 19.7,
-     "B": 17.09,
-     "fill": 86.8,
+     "B": 16.3,
+     "fill": 82.7,
      "ok": true
     },
     {
@@ -61036,8 +61230,8 @@
      "A": 2,
      "H": 8,
      "N": 20.38,
-     "B": 17.09,
-     "fill": 83.9,
+     "B": 16.3,
+     "fill": 80,
      "ok": true
     },
     {
@@ -61045,8 +61239,8 @@
      "A": 2,
      "H": 9,
      "N": 21.07,
-     "B": 18.09,
-     "fill": 85.9,
+     "B": 17.3,
+     "fill": 82.1,
      "ok": true
     },
     {
@@ -61054,8 +61248,8 @@
      "A": 2,
      "H": 9,
      "N": 21.76,
-     "B": 18.09,
-     "fill": 83.1,
+     "B": 17.3,
+     "fill": 79.5,
      "ok": true
     },
     {
@@ -61063,8 +61257,8 @@
      "A": 2,
      "H": 10,
      "N": 22.46,
-     "B": 19.09,
-     "fill": 85,
+     "B": 18.3,
+     "fill": 81.5,
      "ok": true
     },
     {
@@ -61072,8 +61266,8 @@
      "A": 2,
      "H": 10,
      "N": 23.16,
-     "B": 19.09,
-     "fill": 82.4,
+     "B": 18.3,
+     "fill": 79,
      "ok": true
     },
     {
@@ -61081,8 +61275,8 @@
      "A": 2,
      "H": 10,
      "N": 23.87,
-     "B": 19.09,
-     "fill": 80,
+     "B": 18.3,
+     "fill": 76.7,
      "ok": true
     },
     {
@@ -61090,29 +61284,29 @@
      "A": 3,
      "H": 11,
      "N": 24.58,
-     "B": 23.09,
-     "fill": 93.9,
+     "B": 22.3,
+     "fill": 90.7,
      "ok": true
     }
    ],
    "jumps": [
-    "L10 93.9% (16.8 over its L1 fill)"
+    "L10 90.7% (18 over its L1 fill)"
    ],
    "stalls": [],
    "flags": [
-    "B1 under 77.1%",
-    "B2 jump: L10 93.9% (16.8 over its L1 fill)"
+    "B1 under 72.7%",
+    "B2 jump: L10 90.7% (18 over its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": -14,
-    "adv": -47,
-    "forBudget": -13.1,
-    "played": 100,
-    "games": 100,
+    "n": -26,
+    "adv": -48,
+    "forBudget": -18.7,
+    "played": 400,
+    "games": 400,
     "lowSample": false
    },
-   "proposal": "2/7 -> 3/8 (98.9% at L1)"
+   "proposal": "2/7 -> 3/8 (94.5% at L1)"
   },
   {
    "id": "barkplate-beetle",
@@ -61243,7 +61437,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -15,
+    "n": -14,
     "adv": -39,
     "forBudget": -19.5,
     "played": 400,
@@ -61377,7 +61571,7 @@
    "power": {
     "n": -21,
     "adv": -43,
-    "forBudget": -14.6,
+    "forBudget": -14,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -61511,9 +61705,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 14,
+    "n": 15,
     "adv": -15,
-    "forBudget": 17.3,
+    "forBudget": 17.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -61638,6 +61832,96 @@
      "B": 37.07,
      "fill": 83.8,
      "ok": true
+    },
+    {
+     "L": 1,
+     "A": 3,
+     "H": 11,
+     "N": 33.59,
+     "B": 23.13,
+     "fill": 68.9,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 3,
+     "H": 12,
+     "N": 34.75,
+     "B": 24.13,
+     "fill": 69.4,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 3,
+     "H": 12,
+     "N": 35.92,
+     "B": 27.04,
+     "fill": 75.3,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 3,
+     "H": 12,
+     "N": 37.1,
+     "B": 27.04,
+     "fill": 72.9,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 3,
+     "H": 13,
+     "N": 38.28,
+     "B": 28.04,
+     "fill": 73.2,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 3,
+     "H": 13,
+     "N": 39.46,
+     "B": 28.04,
+     "fill": 71.1,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 3,
+     "H": 13,
+     "N": 40.65,
+     "B": 28.04,
+     "fill": 69,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 3,
+     "H": 13,
+     "N": 41.84,
+     "B": 28.04,
+     "fill": 67,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 3,
+     "H": 13,
+     "N": 43.04,
+     "B": 28.04,
+     "fill": 65.1,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 4,
+     "H": 14,
+     "N": 44.25,
+     "B": 32.04,
+     "fill": 72.4,
+     "ok": true
     }
    ],
    "jumps": [
@@ -61646,14 +61930,15 @@
    "stalls": [],
    "flags": [
     "B1 under 83.4%",
-    "B2 jump: L3 94.8% (11.4 over its L1 fill)"
+    "B2 jump: L3 94.8% (11.4 over its L1 fill)",
+    "B1 under 68.9%"
    ],
    "owner": false,
    "power": {
-    "n": -22,
-    "adv": -39,
+    "n": -35,
+    "adv": -50,
     "forBudget": -26.2,
-    "played": 363,
+    "played": 161,
     "games": 400,
     "lowSample": false
    },
@@ -61670,110 +61955,110 @@
     "Map 8"
    ],
    "baseLevel": 1,
-   "attack": 5,
-   "health": 22,
+   "attack": 6,
+   "health": 24,
    "wait": 4,
    "lumber": 3,
-   "skills": "Guardian, Taunt, On Ready: buff",
+   "skills": "Guardian, Tide 2",
    "levelSkills": "",
-   "fillL1": 92,
-   "fillL5": 88.9,
-   "fillL10": 94.4,
+   "fillL1": 97.3,
+   "fillL5": 93.6,
+   "fillL10": 98.5,
    "N1": 44.1,
-   "B1": 40.55,
-   "S1": 3.55,
+   "B1": 42.93,
+   "S1": 0.93,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "2/8",
    "curve": [
     {
      "L": 1,
-     "A": 5,
-     "H": 22,
+     "A": 6,
+     "H": 24,
      "N": 44.1,
-     "B": 40.55,
-     "fill": 92,
+     "B": 42.93,
+     "fill": 97.3,
      "ok": true
     },
     {
      "L": 2,
-     "A": 5,
-     "H": 23,
+     "A": 6,
+     "H": 25,
      "N": 45.6,
-     "B": 41.55,
-     "fill": 91.1,
+     "B": 43.93,
+     "fill": 96.3,
      "ok": true
     },
     {
      "L": 3,
-     "A": 5,
-     "H": 23,
+     "A": 6,
+     "H": 25,
      "N": 47.11,
-     "B": 41.55,
-     "fill": 88.2,
+     "B": 43.93,
+     "fill": 93.2,
      "ok": true
     },
     {
      "L": 4,
-     "A": 6,
-     "H": 23,
+     "A": 7,
+     "H": 25,
      "N": 48.62,
-     "B": 44.55,
-     "fill": 91.6,
+     "B": 46.93,
+     "fill": 96.5,
      "ok": true
     },
     {
      "L": 5,
-     "A": 6,
-     "H": 23,
+     "A": 7,
+     "H": 25,
      "N": 50.14,
-     "B": 44.55,
-     "fill": 88.9,
+     "B": 46.93,
+     "fill": 93.6,
      "ok": true
     },
     {
      "L": 6,
-     "A": 6,
-     "H": 26,
+     "A": 7,
+     "H": 28,
      "N": 51.66,
-     "B": 47.55,
-     "fill": 92,
+     "B": 49.93,
+     "fill": 96.7,
      "ok": true
     },
     {
      "L": 7,
-     "A": 6,
-     "H": 27,
+     "A": 7,
+     "H": 29,
      "N": 53.19,
-     "B": 48.55,
-     "fill": 91.3,
+     "B": 50.93,
+     "fill": 95.8,
      "ok": true
     },
     {
      "L": 8,
-     "A": 6,
-     "H": 27,
+     "A": 7,
+     "H": 29,
      "N": 54.72,
-     "B": 48.55,
-     "fill": 88.7,
+     "B": 50.93,
+     "fill": 93.1,
      "ok": true
     },
     {
      "L": 9,
-     "A": 7,
-     "H": 27,
+     "A": 8,
+     "H": 29,
      "N": 56.26,
-     "B": 51.55,
-     "fill": 91.6,
+     "B": 53.93,
+     "fill": 95.9,
      "ok": true
     },
     {
      "L": 10,
-     "A": 7,
-     "H": 30,
+     "A": 8,
+     "H": 32,
      "N": 57.81,
-     "B": 54.55,
-     "fill": 94.4,
+     "B": 56.93,
+     "fill": 98.5,
      "ok": true
     }
    ],
@@ -61782,10 +62067,10 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -15,
-    "adv": -40,
+    "n": -28,
+    "adv": -48,
     "forBudget": -31.6,
-    "played": 363,
+    "played": 177,
     "games": 400,
     "lowSample": false
    },
@@ -61914,7 +62199,7 @@
    "power": {
     "n": -7,
     "adv": -39,
-    "forBudget": -6.9,
+    "forBudget": -6.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -62074,14 +62359,14 @@
    "health": 8,
    "wait": 1,
    "lumber": 1,
-   "skills": "Taunt, Thorns 1",
+   "skills": "Guardian, Thorns 1",
    "levelSkills": "",
-   "fillL1": 95.9,
-   "fillL5": 87.8,
-   "fillL10": 82.4,
+   "fillL1": 94,
+   "fillL5": 86.2,
+   "fillL10": 81,
    "N1": 21.5,
-   "B1": 20.62,
-   "S1": 3.62,
+   "B1": 20.22,
+   "S1": 3.22,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "0/3",
@@ -62091,8 +62376,8 @@
      "A": 3,
      "H": 8,
      "N": 21.5,
-     "B": 20.62,
-     "fill": 95.9,
+     "B": 20.22,
+     "fill": 94,
      "ok": true
     },
     {
@@ -62100,8 +62385,8 @@
      "A": 3,
      "H": 8,
      "N": 22.28,
-     "B": 20.62,
-     "fill": 92.5,
+     "B": 20.22,
+     "fill": 90.8,
      "ok": true
     },
     {
@@ -62109,8 +62394,8 @@
      "A": 3,
      "H": 8,
      "N": 23.06,
-     "B": 20.62,
-     "fill": 89.4,
+     "B": 20.22,
+     "fill": 87.7,
      "ok": true
     },
     {
@@ -62118,8 +62403,8 @@
      "A": 3,
      "H": 9,
      "N": 23.84,
-     "B": 21.62,
-     "fill": 90.7,
+     "B": 21.22,
+     "fill": 89,
      "ok": true
     },
     {
@@ -62127,8 +62412,8 @@
      "A": 3,
      "H": 9,
      "N": 24.63,
-     "B": 21.62,
-     "fill": 87.8,
+     "B": 21.22,
+     "fill": 86.2,
      "ok": true
     },
     {
@@ -62136,8 +62421,8 @@
      "A": 3,
      "H": 9,
      "N": 25.42,
-     "B": 21.62,
-     "fill": 85.1,
+     "B": 21.22,
+     "fill": 83.5,
      "ok": true
     },
     {
@@ -62145,8 +62430,8 @@
      "A": 3,
      "H": 10,
      "N": 26.22,
-     "B": 22.62,
-     "fill": 86.3,
+     "B": 22.22,
+     "fill": 84.7,
      "ok": true
     },
     {
@@ -62154,8 +62439,8 @@
      "A": 3,
      "H": 10,
      "N": 27.03,
-     "B": 22.62,
-     "fill": 83.7,
+     "B": 22.22,
+     "fill": 82.2,
      "ok": true
     },
     {
@@ -62163,8 +62448,8 @@
      "A": 3,
      "H": 10,
      "N": 27.84,
-     "B": 22.62,
-     "fill": 81.3,
+     "B": 22.22,
+     "fill": 79.8,
      "ok": true
     },
     {
@@ -62172,22 +62457,22 @@
      "A": 3,
      "H": 11,
      "N": 28.65,
-     "B": 23.62,
-     "fill": 82.4,
+     "B": 23.22,
+     "fill": 81,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 81.3% (14.6 under its L1 fill)"
+    "L9 79.8% (14.2 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 81.3% (14.6 under its L1 fill)"
+    "B2 stall: L9 79.8% (14.2 under its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": -6,
-    "adv": -37,
+    "n": -20,
+    "adv": -48,
     "forBudget": -6.6,
     "played": 400,
     "games": 400,
@@ -62321,7 +62606,7 @@
    "power": {
     "n": -16,
     "adv": -39,
-    "forBudget": -19.3,
+    "forBudget": -18.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -62454,9 +62739,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 15,
+    "n": 16,
     "adv": -29,
-    "forBudget": 2.2,
+    "forBudget": 3.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -62474,130 +62759,131 @@
     "Map 8"
    ],
    "baseLevel": 1,
-   "attack": 2,
-   "health": 8,
+   "attack": 1,
+   "health": 7,
    "wait": 1,
    "lumber": 0,
-   "skills": "Thorns 1, On Ready: buff",
-   "levelSkills": "",
-   "fillL1": 96.3,
-   "fillL5": 83.9,
-   "fillL10": 84.1,
+   "skills": "Inspiring 1",
+   "levelSkills": "3",
+   "fillL1": 76.1,
+   "fillL5": 86.3,
+   "fillL10": 86.2,
    "N1": 18.35,
-   "B1": 17.67,
-   "S1": 3.67,
+   "B1": 13.96,
+   "S1": 3.96,
    "cap2L1": true,
-   "verdict": "in band",
-   "gainedL1to10": "1/0",
+   "verdict": "under",
+   "gainedL1to10": "1/1",
    "curve": [
     {
      "L": 1,
-     "A": 2,
-     "H": 8,
+     "A": 1,
+     "H": 7,
      "N": 18.35,
-     "B": 17.67,
-     "fill": 96.3,
+     "B": 13.96,
+     "fill": 76.1,
      "ok": true
     },
     {
      "L": 2,
-     "A": 2,
-     "H": 8,
+     "A": 1,
+     "H": 7,
      "N": 19.02,
-     "B": 17.67,
-     "fill": 92.9,
+     "B": 13.96,
+     "fill": 73.4,
      "ok": true
     },
     {
      "L": 3,
-     "A": 2,
-     "H": 8,
+     "A": 1,
+     "H": 7,
      "N": 19.7,
-     "B": 17.67,
-     "fill": 89.7,
+     "B": 17.18,
+     "fill": 87.2,
      "ok": true
     },
     {
      "L": 4,
-     "A": 2,
-     "H": 8,
+     "A": 1,
+     "H": 7,
      "N": 20.38,
-     "B": 17.67,
-     "fill": 86.7,
+     "B": 17.18,
+     "fill": 84.3,
      "ok": true
     },
     {
      "L": 5,
-     "A": 2,
+     "A": 1,
      "H": 8,
      "N": 21.07,
-     "B": 17.67,
-     "fill": 83.9,
+     "B": 18.18,
+     "fill": 86.3,
      "ok": true
     },
     {
      "L": 6,
-     "A": 2,
+     "A": 1,
      "H": 8,
      "N": 21.76,
-     "B": 17.67,
-     "fill": 81.2,
+     "B": 18.18,
+     "fill": 83.5,
      "ok": true
     },
     {
      "L": 7,
-     "A": 2,
+     "A": 1,
      "H": 8,
      "N": 22.46,
-     "B": 17.67,
-     "fill": 78.7,
+     "B": 18.18,
+     "fill": 80.9,
      "ok": true
     },
     {
      "L": 8,
-     "A": 2,
+     "A": 1,
      "H": 8,
      "N": 23.16,
-     "B": 17.67,
-     "fill": 76.3,
+     "B": 18.18,
+     "fill": 78.5,
      "ok": true
     },
     {
      "L": 9,
-     "A": 2,
+     "A": 1,
      "H": 8,
      "N": 23.87,
-     "B": 17.67,
-     "fill": 74,
+     "B": 18.18,
+     "fill": 76.2,
      "ok": true
     },
     {
      "L": 10,
-     "A": 3,
+     "A": 2,
      "H": 8,
      "N": 24.58,
-     "B": 20.67,
-     "fill": 84.1,
+     "B": 21.18,
+     "fill": 86.2,
      "ok": true
     }
    ],
-   "jumps": [],
-   "stalls": [
-    "L9 74% (22.3 under its L1 fill)"
+   "jumps": [
+    "L3 87.2% (11.1 over its L1 fill)"
    ],
+   "stalls": [],
    "flags": [
-    "B2 stall: L9 74% (22.3 under its L1 fill)"
+    "B1 under 76.1%",
+    "B2 jump: L3 87.2% (11.1 over its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": 19,
-    "adv": -28,
-    "forBudget": 12.9,
+    "n": -16,
+    "adv": -47,
+    "forBudget": -13.6,
     "played": 400,
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "1/7 -> 2/7 (92.4% at L1)"
   },
   {
    "id": "carrion-fly-swarm",
@@ -62993,7 +63279,7 @@
    "power": {
     "n": 0,
     "adv": -31,
-    "forBudget": 5,
+    "forBudget": 5.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -63270,7 +63556,7 @@
    "power": {
     "n": 38,
     "adv": 14,
-    "forBudget": 38.8,
+    "forBudget": 39.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -63401,9 +63687,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 21,
+    "n": 22,
     "adv": -11,
-    "forBudget": 17.7,
+    "forBudget": 18.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -63675,7 +63961,7 @@
    "power": {
     "n": 30,
     "adv": -19,
-    "forBudget": 21.7,
+    "forBudget": 22.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -63808,7 +64094,7 @@
    "power": {
     "n": 21,
     "adv": -27,
-    "forBudget": -2.4,
+    "forBudget": -1.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -63830,16 +64116,16 @@
    "health": 7,
    "wait": 1,
    "lumber": 1,
-   "skills": "Arrow (Flaming), Regenerate 2",
+   "skills": "Poison Barbs 1, Regenerate 2",
    "levelSkills": "",
-   "fillL1": 99.1,
-   "fillL5": 86.6,
-   "fillL10": 84.4,
+   "fillL1": 82.9,
+   "fillL5": 72.4,
+   "fillL10": 72.3,
    "N1": 22.67,
-   "B1": 22.46,
-   "S1": 9.46,
+   "B1": 18.8,
+   "S1": 5.8,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "under",
    "gainedL1to10": "0/3",
    "curve": [
     {
@@ -63847,8 +64133,8 @@
      "A": 2,
      "H": 7,
      "N": 22.67,
-     "B": 22.46,
-     "fill": 99.1,
+     "B": 18.8,
+     "fill": 82.9,
      "ok": true
     },
     {
@@ -63856,8 +64142,8 @@
      "A": 2,
      "H": 7,
      "N": 23.48,
-     "B": 22.46,
-     "fill": 95.7,
+     "B": 18.8,
+     "fill": 80.1,
      "ok": true
     },
     {
@@ -63865,8 +64151,8 @@
      "A": 2,
      "H": 7,
      "N": 24.3,
-     "B": 22.46,
-     "fill": 92.4,
+     "B": 18.8,
+     "fill": 77.4,
      "ok": true
     },
     {
@@ -63874,8 +64160,8 @@
      "A": 2,
      "H": 7,
      "N": 25.12,
-     "B": 22.46,
-     "fill": 89.4,
+     "B": 18.8,
+     "fill": 74.8,
      "ok": true
     },
     {
@@ -63883,8 +64169,8 @@
      "A": 2,
      "H": 7,
      "N": 25.95,
-     "B": 22.46,
-     "fill": 86.6,
+     "B": 18.8,
+     "fill": 72.4,
      "ok": true
     },
     {
@@ -63892,8 +64178,8 @@
      "A": 2,
      "H": 7,
      "N": 26.78,
-     "B": 22.46,
-     "fill": 83.9,
+     "B": 18.8,
+     "fill": 70.2,
      "ok": true
     },
     {
@@ -63901,8 +64187,8 @@
      "A": 2,
      "H": 9,
      "N": 27.62,
-     "B": 24.46,
-     "fill": 88.6,
+     "B": 20.8,
+     "fill": 75.3,
      "ok": true
     },
     {
@@ -63910,8 +64196,8 @@
      "A": 2,
      "H": 9,
      "N": 28.46,
-     "B": 24.46,
-     "fill": 85.9,
+     "B": 20.8,
+     "fill": 73.1,
      "ok": true
     },
     {
@@ -63919,8 +64205,8 @@
      "A": 2,
      "H": 9,
      "N": 29.31,
-     "B": 24.46,
-     "fill": 83.5,
+     "B": 20.8,
+     "fill": 71,
      "ok": true
     },
     {
@@ -63928,28 +64214,29 @@
      "A": 2,
      "H": 10,
      "N": 30.16,
-     "B": 25.46,
-     "fill": 84.4,
+     "B": 21.8,
+     "fill": 72.3,
      "ok": true
     }
    ],
    "jumps": [],
    "stalls": [
-    "L9 83.5% (15.6 under its L1 fill)"
+    "L6 70.2% (12.7 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 83.5% (15.6 under its L1 fill)"
+    "B1 under 82.9%",
+    "B2 stall: L6 70.2% (12.7 under its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": 42,
-    "adv": 8,
+    "n": 6,
+    "adv": -46,
     "forBudget": 33.8,
     "played": 400,
     "games": 400,
     "lowSample": false
    },
-   "proposal": ""
+   "proposal": "2/7 -> 2/8 (87.3% at L1)"
   },
   {
    "id": "firetail-trickster",
@@ -64213,7 +64500,7 @@
    "power": {
     "n": 21,
     "adv": -22,
-    "forBudget": 10.9,
+    "forBudget": 11.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -64347,7 +64634,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -5,
+    "n": -4,
     "adv": -39,
     "forBudget": -1.7,
     "played": 400,
@@ -64373,16 +64660,16 @@
    "wait": 3,
    "lumber": 2,
    "skills": "Bloom, Guardian",
-   "levelSkills": "5",
+   "levelSkills": "",
    "fillL1": 94.7,
-   "fillL5": 95.6,
-   "fillL10": 85.7,
+   "fillL5": 86.5,
+   "fillL10": 77.8,
    "N1": 35.63,
    "B1": 33.73,
    "S1": 2.22,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "0/1",
+   "gainedL1to10": "0/2",
    "curve": [
     {
      "L": 1,
@@ -64423,67 +64710,71 @@
     {
      "L": 5,
      "A": 3,
-     "H": 14,
+     "H": 15,
      "N": 40.58,
-     "B": 38.8,
-     "fill": 95.6,
+     "B": 35.1,
+     "fill": 86.5,
      "ok": true
     },
     {
      "L": 6,
      "A": 3,
-     "H": 14,
+     "H": 15,
      "N": 41.83,
-     "B": 38.8,
-     "fill": 92.8,
+     "B": 35.1,
+     "fill": 83.9,
      "ok": true
     },
     {
      "L": 7,
      "A": 3,
-     "H": 15,
+     "H": 16,
      "N": 43.09,
-     "B": 40.17,
-     "fill": 93.2,
+     "B": 36.47,
+     "fill": 84.6,
      "ok": true
     },
     {
      "L": 8,
      "A": 3,
-     "H": 15,
+     "H": 16,
      "N": 44.35,
-     "B": 40.17,
-     "fill": 90.6,
+     "B": 36.47,
+     "fill": 82.2,
      "ok": true
     },
     {
      "L": 9,
      "A": 3,
-     "H": 15,
+     "H": 16,
      "N": 45.61,
-     "B": 40.17,
-     "fill": 88.1,
+     "B": 36.47,
+     "fill": 80,
      "ok": true
     },
     {
      "L": 10,
      "A": 3,
-     "H": 15,
+     "H": 16,
      "N": 46.88,
-     "B": 40.17,
-     "fill": 85.7,
+     "B": 36.47,
+     "fill": 77.8,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [],
-   "flags": [],
+   "stalls": [
+    "L10 77.8% (16.9 under its L1 fill)"
+   ],
+   "flags": [
+    "B2 stall: L10 77.8% (16.9 under its L1 fill)"
+   ],
    "owner": false,
    "power": {
-    "n": -28,
-    "adv": -44,
+    "n": -34,
+    "adv": -49,
     "forBudget": -33,
-    "played": 400,
+    "played": 375,
     "games": 400,
     "lowSample": false
    },
@@ -64620,7 +64911,7 @@
    "power": {
     "n": 3,
     "adv": -22,
-    "forBudget": 10.9,
+    "forBudget": 11.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -64748,9 +65039,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -6,
+    "n": -5,
     "adv": -37,
-    "forBudget": -20.9,
+    "forBudget": -19.6,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -64887,7 +65178,7 @@
    "power": {
     "n": -21,
     "adv": -41,
-    "forBudget": -10.5,
+    "forBudget": -10.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -65028,7 +65319,7 @@
    "power": {
     "n": 8,
     "adv": -30,
-    "forBudget": 6.1,
+    "forBudget": 6.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -65169,7 +65460,7 @@
    "power": {
     "n": -25,
     "adv": -35,
-    "forBudget": -12.7,
+    "forBudget": -12.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -65304,7 +65595,7 @@
    "power": {
     "n": 29,
     "adv": -17,
-    "forBudget": 14.9,
+    "forBudget": 15.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -65575,7 +65866,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 5,
+    "n": 6,
     "adv": -32,
     "forBudget": 1.5,
     "played": 400,
@@ -65714,7 +66005,7 @@
    "power": {
     "n": 25,
     "adv": -16,
-    "forBudget": 17.2,
+    "forBudget": 17.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -66118,9 +66409,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -5,
+    "n": -4,
     "adv": -39,
-    "forBudget": -1.4,
+    "forBudget": -1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -66251,7 +66542,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 18,
+    "n": 19,
     "adv": -15,
     "forBudget": 19.3,
     "played": 400,
@@ -66387,7 +66678,7 @@
    "power": {
     "n": 31,
     "adv": -13,
-    "forBudget": 17.5,
+    "forBudget": 18.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -66407,17 +66698,17 @@
    ],
    "baseLevel": 1,
    "attack": 2,
-   "health": 8,
+   "health": 9,
    "wait": 1,
    "lumber": 0,
-   "skills": "Nocturnal 1, Carrion 2",
-   "levelSkills": "",
-   "fillL1": 99.7,
+   "skills": "Nocturnal 1",
+   "levelSkills": "2",
+   "fillL1": 88.7,
    "fillL5": 86.8,
    "fillL10": 86.6,
-   "N1": 18.35,
-   "B1": 18.29,
-   "S1": 4.29,
+   "N1": 18.72,
+   "B1": 16.61,
+   "S1": 1.61,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/0",
@@ -66425,16 +66716,16 @@
     {
      "L": 1,
      "A": 2,
-     "H": 8,
-     "N": 18.35,
-     "B": 18.29,
-     "fill": 99.7,
+     "H": 9,
+     "N": 18.72,
+     "B": 16.61,
+     "fill": 88.7,
      "ok": true
     },
     {
      "L": 2,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 19.02,
      "B": 18.29,
      "fill": 96.2,
@@ -66443,7 +66734,7 @@
     {
      "L": 3,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 19.7,
      "B": 18.29,
      "fill": 92.8,
@@ -66452,7 +66743,7 @@
     {
      "L": 4,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 20.38,
      "B": 18.29,
      "fill": 89.7,
@@ -66461,7 +66752,7 @@
     {
      "L": 5,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 21.07,
      "B": 18.29,
      "fill": 86.8,
@@ -66470,7 +66761,7 @@
     {
      "L": 6,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 21.76,
      "B": 18.29,
      "fill": 84.1,
@@ -66479,7 +66770,7 @@
     {
      "L": 7,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 22.46,
      "B": 18.29,
      "fill": 81.4,
@@ -66488,7 +66779,7 @@
     {
      "L": 8,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 23.16,
      "B": 18.29,
      "fill": 79,
@@ -66497,7 +66788,7 @@
     {
      "L": 9,
      "A": 2,
-     "H": 8,
+     "H": 9,
      "N": 23.87,
      "B": 18.29,
      "fill": 76.6,
@@ -66506,7 +66797,7 @@
     {
      "L": 10,
      "A": 3,
-     "H": 8,
+     "H": 9,
      "N": 24.58,
      "B": 21.29,
      "fill": 86.6,
@@ -66515,16 +66806,16 @@
    ],
    "jumps": [],
    "stalls": [
-    "L9 76.6% (23.1 under its L1 fill)"
+    "L9 76.6% (12.1 under its L1 fill)"
    ],
    "flags": [
-    "B2 stall: L9 76.6% (23.1 under its L1 fill)"
+    "B2 stall: L9 76.6% (12.1 under its L1 fill)"
    ],
    "owner": false,
    "power": {
-    "n": 31,
-    "adv": -17,
-    "forBudget": 24.2,
+    "n": 14,
+    "adv": -41,
+    "forBudget": 3.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -66655,7 +66946,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 30,
+    "n": 31,
     "adv": -15,
     "forBudget": 11.5,
     "played": 400,
@@ -66791,7 +67082,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 13,
+    "n": 14,
     "adv": -27,
     "forBudget": 3.5,
     "played": 400,
@@ -66921,9 +67212,9 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": 24,
+    "n": 25,
     "adv": -15,
-    "forBudget": 20.6,
+    "forBudget": 21.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -67063,7 +67354,7 @@
    "power": {
     "n": 6,
     "adv": -35,
-    "forBudget": 6,
+    "forBudget": 6.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -67199,7 +67490,7 @@
    "power": {
     "n": 6,
     "adv": -41,
-    "forBudget": 2.8,
+    "forBudget": 3.2,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -67220,124 +67511,120 @@
     "The Glimmer Depths"
    ],
    "baseLevel": 1,
-   "attack": 3,
+   "attack": 2,
    "health": 10,
    "wait": 1,
    "lumber": 1,
-   "skills": "Web 1, On Kill: buff",
-   "levelSkills": "",
-   "fillL1": 91.2,
-   "fillL5": 87.4,
-   "fillL10": 88.4,
+   "skills": "Strangle 1",
+   "levelSkills": "2",
+   "fillL1": 89.1,
+   "fillL5": 89.4,
+   "fillL10": 90.2,
    "N1": 22.67,
-   "B1": 20.67,
-   "S1": 1.67,
+   "B1": 20.21,
+   "S1": 4.21,
    "cap2L1": true,
    "verdict": "in band",
    "gainedL1to10": "1/3",
    "curve": [
     {
      "L": 1,
-     "A": 3,
+     "A": 2,
      "H": 10,
      "N": 22.67,
-     "B": 20.67,
-     "fill": 91.2,
+     "B": 20.21,
+     "fill": 89.1,
      "ok": true
     },
     {
      "L": 2,
-     "A": 3,
+     "A": 2,
      "H": 10,
      "N": 23.48,
-     "B": 20.67,
-     "fill": 88,
+     "B": 21.21,
+     "fill": 90.3,
      "ok": true
     },
     {
      "L": 3,
-     "A": 3,
+     "A": 2,
      "H": 10,
      "N": 24.3,
-     "B": 20.67,
-     "fill": 85.1,
+     "B": 21.21,
+     "fill": 87.3,
      "ok": true
     },
     {
      "L": 4,
-     "A": 3,
+     "A": 2,
      "H": 12,
      "N": 25.12,
-     "B": 22.67,
-     "fill": 90.2,
+     "B": 23.21,
+     "fill": 92.4,
      "ok": true
     },
     {
      "L": 5,
-     "A": 3,
+     "A": 2,
      "H": 12,
      "N": 25.95,
-     "B": 22.67,
-     "fill": 87.4,
+     "B": 23.21,
+     "fill": 89.4,
      "ok": true
     },
     {
      "L": 6,
-     "A": 3,
+     "A": 2,
      "H": 12,
      "N": 26.78,
-     "B": 22.67,
-     "fill": 84.7,
+     "B": 23.21,
+     "fill": 86.7,
      "ok": true
     },
     {
      "L": 7,
-     "A": 3,
+     "A": 2,
      "H": 12,
      "N": 27.62,
-     "B": 22.67,
-     "fill": 82.1,
+     "B": 23.21,
+     "fill": 84,
      "ok": true
     },
     {
      "L": 8,
-     "A": 3,
+     "A": 2,
      "H": 12,
      "N": 28.46,
-     "B": 22.67,
-     "fill": 79.7,
+     "B": 23.21,
+     "fill": 81.6,
      "ok": true
     },
     {
      "L": 9,
-     "A": 3,
+     "A": 2,
      "H": 12,
      "N": 29.31,
-     "B": 22.67,
-     "fill": 77.3,
+     "B": 23.21,
+     "fill": 79.2,
      "ok": true
     },
     {
      "L": 10,
-     "A": 4,
+     "A": 3,
      "H": 13,
      "N": 30.16,
-     "B": 26.67,
-     "fill": 88.4,
+     "B": 27.21,
+     "fill": 90.2,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [
-    "L9 77.3% (13.9 under its L1 fill)"
-   ],
-   "flags": [
-    "B2 stall: L9 77.3% (13.9 under its L1 fill)"
-   ],
+   "stalls": [],
+   "flags": [],
    "owner": false,
    "power": {
-    "n": -1,
-    "adv": -34,
+    "n": -16,
+    "adv": -48,
     "forBudget": -3.7,
     "played": 400,
     "games": 400,
@@ -67474,7 +67761,7 @@
    "power": {
     "n": -2,
     "adv": -32,
-    "forBudget": 0.7,
+    "forBudget": 1.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -67614,7 +67901,7 @@
    "power": {
     "n": -13,
     "adv": -34,
-    "forBudget": -6.3,
+    "forBudget": -5.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -67750,7 +68037,7 @@
    "power": {
     "n": 3,
     "adv": -32,
-    "forBudget": -1.4,
+    "forBudget": -0.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -68024,7 +68311,7 @@
    "power": {
     "n": -21,
     "adv": -28,
-    "forBudget": -7.8,
+    "forBudget": -7.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -68182,25 +68469,25 @@
    "health": 11,
    "wait": 1,
    "lumber": 2,
-   "skills": "Bulldoze 1, Stampede",
-   "levelSkills": "",
-   "fillL1": 97.2,
-   "fillL5": 91.7,
-   "fillL10": 93.5,
+   "skills": "Stampede",
+   "levelSkills": "3",
+   "fillL1": 88.7,
+   "fillL5": 94.2,
+   "fillL10": 92.7,
    "N1": 26.29,
-   "B1": 25.56,
-   "S1": 2.56,
+   "B1": 23.33,
+   "S1": 0.33,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "1/4",
+   "gainedL1to10": "1/2",
    "curve": [
     {
      "L": 1,
      "A": 4,
      "H": 11,
      "N": 26.29,
-     "B": 25.56,
-     "fill": 97.2,
+     "B": 23.33,
+     "fill": 88.7,
      "ok": true
     },
     {
@@ -68208,97 +68495,93 @@
      "A": 4,
      "H": 11,
      "N": 27.22,
-     "B": 25.56,
-     "fill": 93.9,
+     "B": 23.33,
+     "fill": 85.7,
      "ok": true
     },
     {
      "L": 3,
      "A": 4,
-     "H": 12,
+     "H": 11,
      "N": 28.15,
-     "B": 26.56,
-     "fill": 94.4,
+     "B": 27.29,
+     "fill": 96.9,
      "ok": true
     },
     {
      "L": 4,
      "A": 4,
-     "H": 12,
+     "H": 11,
      "N": 29.09,
-     "B": 26.56,
-     "fill": 91.3,
+     "B": 27.29,
+     "fill": 93.8,
      "ok": true
     },
     {
      "L": 5,
      "A": 4,
-     "H": 13,
+     "H": 12,
      "N": 30.04,
-     "B": 27.56,
-     "fill": 91.7,
+     "B": 28.29,
+     "fill": 94.2,
      "ok": true
     },
     {
      "L": 6,
      "A": 4,
-     "H": 13,
+     "H": 12,
      "N": 30.98,
-     "B": 27.56,
-     "fill": 89,
+     "B": 28.29,
+     "fill": 91.3,
      "ok": true
     },
     {
      "L": 7,
      "A": 4,
-     "H": 14,
+     "H": 12,
      "N": 31.94,
-     "B": 28.56,
-     "fill": 89.4,
+     "B": 28.29,
+     "fill": 88.6,
      "ok": true
     },
     {
      "L": 8,
      "A": 4,
-     "H": 14,
+     "H": 13,
      "N": 32.9,
-     "B": 28.56,
-     "fill": 86.8,
+     "B": 29.29,
+     "fill": 89,
      "ok": true
     },
     {
      "L": 9,
      "A": 4,
-     "H": 14,
+     "H": 13,
      "N": 33.86,
-     "B": 28.56,
-     "fill": 84.3,
+     "B": 29.29,
+     "fill": 86.5,
      "ok": true
     },
     {
      "L": 10,
      "A": 5,
-     "H": 15,
+     "H": 13,
      "N": 34.83,
-     "B": 32.56,
-     "fill": 93.5,
+     "B": 32.29,
+     "fill": 92.7,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [
-    "L9 84.3% (12.9 under its L1 fill)"
-   ],
-   "flags": [
-    "B2 stall: L9 84.3% (12.9 under its L1 fill)"
-   ],
+   "stalls": [],
+   "flags": [],
    "owner": false,
    "power": {
-    "n": -24,
-    "adv": -46,
-    "forBudget": -24.3,
-    "played": 95,
-    "games": 100,
+    "n": -27,
+    "adv": -48,
+    "forBudget": -26.4,
+    "played": 375,
+    "games": 400,
     "lowSample": false
    },
    "proposal": ""
@@ -68426,7 +68709,7 @@
    "power": {
     "n": 15,
     "adv": -19,
-    "forBudget": 7.3,
+    "forBudget": 8.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -68560,7 +68843,7 @@
    "power": {
     "n": 21,
     "adv": -31,
-    "forBudget": 4.3,
+    "forBudget": 5.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -68699,9 +68982,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 15,
+    "n": 16,
     "adv": -22,
-    "forBudget": 9.5,
+    "forBudget": 10.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -68835,7 +69118,7 @@
    "power": {
     "n": 31,
     "adv": 4,
-    "forBudget": 30.2,
+    "forBudget": 30.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -68972,7 +69255,7 @@
    "power": {
     "n": 16,
     "adv": -30,
-    "forBudget": 1.8,
+    "forBudget": 2.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -69239,7 +69522,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -13,
     "forBudget": 18.7,
     "played": 400,
@@ -69504,7 +69787,7 @@
    "power": {
     "n": 20,
     "adv": -21,
-    "forBudget": 12.3,
+    "forBudget": 13,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -69776,9 +70059,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 3,
+    "n": 4,
     "adv": -21,
-    "forBudget": -3.1,
+    "forBudget": -2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -69910,7 +70193,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -28,
     "forBudget": 7,
     "played": 400,
@@ -70067,25 +70350,25 @@
    "health": 12,
    "wait": 2,
    "lumber": 1,
-   "skills": "Progeny",
-   "levelSkills": "4",
-   "fillL1": 95.6,
-   "fillL5": 91.1,
-   "fillL10": 89.7,
+   "skills": "Armor 1",
+   "levelSkills": "3",
+   "fillL1": 85.5,
+   "fillL5": 86.1,
+   "fillL10": 85.4,
    "N1": 27.28,
-   "B1": 26.07,
-   "S1": 5.07,
+   "B1": 23.33,
+   "S1": 2.33,
    "cap2L1": true,
    "verdict": "in band",
-   "gainedL1to10": "1/1",
+   "gainedL1to10": "1/2",
    "curve": [
     {
      "L": 1,
      "A": 3,
      "H": 12,
      "N": 27.28,
-     "B": 26.07,
-     "fill": 95.6,
+     "B": 23.33,
+     "fill": 85.5,
      "ok": true
     },
     {
@@ -70093,8 +70376,8 @@
      "A": 3,
      "H": 12,
      "N": 28.24,
-     "B": 26.07,
-     "fill": 92.3,
+     "B": 23.33,
+     "fill": 82.6,
      "ok": true
     },
     {
@@ -70102,71 +70385,71 @@
      "A": 3,
      "H": 12,
      "N": 29.21,
-     "B": 26.07,
-     "fill": 89.3,
+     "B": 25.83,
+     "fill": 88.4,
      "ok": true
     },
     {
      "L": 4,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 30.18,
-     "B": 28.4,
-     "fill": 94.1,
+     "B": 26.83,
+     "fill": 88.9,
      "ok": true
     },
     {
      "L": 5,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 31.16,
-     "B": 28.4,
-     "fill": 91.1,
+     "B": 26.83,
+     "fill": 86.1,
      "ok": true
     },
     {
      "L": 6,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 32.14,
-     "B": 28.4,
-     "fill": 88.4,
+     "B": 26.83,
+     "fill": 83.5,
      "ok": true
     },
     {
      "L": 7,
      "A": 3,
-     "H": 12,
+     "H": 13,
      "N": 33.12,
-     "B": 28.4,
-     "fill": 85.7,
+     "B": 26.83,
+     "fill": 81,
      "ok": true
     },
     {
      "L": 8,
      "A": 4,
-     "H": 12,
+     "H": 13,
      "N": 34.11,
-     "B": 31.4,
-     "fill": 92.1,
+     "B": 29.83,
+     "fill": 87.5,
      "ok": true
     },
     {
      "L": 9,
      "A": 4,
-     "H": 12,
+     "H": 13,
      "N": 35.11,
-     "B": 31.4,
-     "fill": 89.4,
+     "B": 29.83,
+     "fill": 85,
      "ok": true
     },
     {
      "L": 10,
      "A": 4,
-     "H": 13,
+     "H": 14,
      "N": 36.11,
-     "B": 32.4,
-     "fill": 89.7,
+     "B": 30.83,
+     "fill": 85.4,
      "ok": true
     }
    ],
@@ -70175,9 +70458,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 33,
-    "adv": -14,
-    "forBudget": 18.9,
+    "n": -13,
+    "adv": -48,
+    "forBudget": -19.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -70444,9 +70727,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 3,
+    "n": 4,
     "adv": -32,
-    "forBudget": 3,
+    "forBudget": 3.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -70479,7 +70762,7 @@
    "B1": 23.31,
    "S1": 9.31,
    "cap2L1": true,
-   "verdict": "in band",
+   "verdict": "over",
    "gainedL1to10": "1/4",
    "curve": [
     {
@@ -70571,16 +70854,108 @@
      "B": 30.31,
      "fill": 94.8,
      "ok": true
+    },
+    {
+     "L": 1,
+     "A": 3,
+     "H": 10,
+     "N": 24.07,
+     "B": 28.31,
+     "fill": 117.6,
+     "ok": false
+    },
+    {
+     "L": 2,
+     "A": 3,
+     "H": 11,
+     "N": 24.93,
+     "B": 29.31,
+     "fill": 117.6,
+     "ok": false
+    },
+    {
+     "L": 3,
+     "A": 3,
+     "H": 11,
+     "N": 25.79,
+     "B": 29.31,
+     "fill": 113.6,
+     "ok": false
+    },
+    {
+     "L": 4,
+     "A": 3,
+     "H": 12,
+     "N": 26.66,
+     "B": 30.31,
+     "fill": 113.7,
+     "ok": false
+    },
+    {
+     "L": 5,
+     "A": 3,
+     "H": 12,
+     "N": 27.53,
+     "B": 30.31,
+     "fill": 110.1,
+     "ok": false
+    },
+    {
+     "L": 6,
+     "A": 3,
+     "H": 12,
+     "N": 28.41,
+     "B": 30.31,
+     "fill": 106.7,
+     "ok": false
+    },
+    {
+     "L": 7,
+     "A": 4,
+     "H": 12,
+     "N": 29.29,
+     "B": 33.31,
+     "fill": 113.7,
+     "ok": false
+    },
+    {
+     "L": 8,
+     "A": 4,
+     "H": 12,
+     "N": 30.18,
+     "B": 33.31,
+     "fill": 110.4,
+     "ok": false
+    },
+    {
+     "L": 9,
+     "A": 4,
+     "H": 12,
+     "N": 31.07,
+     "B": 33.31,
+     "fill": 107.2,
+     "ok": false
+    },
+    {
+     "L": 10,
+     "A": 4,
+     "H": 14,
+     "N": 31.97,
+     "B": 35.31,
+     "fill": 110.4,
+     "ok": false
     }
    ],
    "jumps": [],
    "stalls": [],
-   "flags": [],
+   "flags": [
+    "B1 over 117.6%"
+   ],
    "owner": true,
    "power": {
     "n": 7,
     "adv": -27,
-    "forBudget": 2.3,
+    "forBudget": 3.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -70714,7 +71089,7 @@
    "power": {
     "n": 12,
     "adv": -20,
-    "forBudget": 15.4,
+    "forBudget": 15.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -70842,7 +71217,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -34,
     "forBudget": 0.9,
     "played": 400,
@@ -70870,10 +71245,10 @@
    "wait": 2,
    "lumber": 1,
    "skills": "Thorns 1, Guardian",
-   "levelSkills": "5",
+   "levelSkills": "",
    "fillL1": 94.9,
-   "fillL5": 99.1,
-   "fillL10": 90.8,
+   "fillL5": 92.3,
+   "fillL10": 85,
    "N1": 28.69,
    "B1": 27.22,
    "S1": 3.22,
@@ -70922,8 +71297,8 @@
      "A": 4,
      "H": 15,
      "N": 32.74,
-     "B": 32.45,
-     "fill": 99.1,
+     "B": 30.22,
+     "fill": 92.3,
      "ok": true
     },
     {
@@ -70931,8 +71306,8 @@
      "A": 4,
      "H": 15,
      "N": 33.76,
-     "B": 32.45,
-     "fill": 96.1,
+     "B": 30.22,
+     "fill": 89.5,
      "ok": true
     },
     {
@@ -70940,8 +71315,8 @@
      "A": 4,
      "H": 16,
      "N": 34.8,
-     "B": 33.45,
-     "fill": 96.1,
+     "B": 31.22,
+     "fill": 89.7,
      "ok": true
     },
     {
@@ -70949,8 +71324,8 @@
      "A": 4,
      "H": 16,
      "N": 35.83,
-     "B": 33.45,
-     "fill": 93.4,
+     "B": 31.22,
+     "fill": 87.1,
      "ok": true
     },
     {
@@ -70958,8 +71333,8 @@
      "A": 4,
      "H": 16,
      "N": 36.87,
-     "B": 33.45,
-     "fill": 90.7,
+     "B": 31.22,
+     "fill": 84.7,
      "ok": true
     },
     {
@@ -70967,19 +71342,23 @@
      "A": 4,
      "H": 17,
      "N": 37.92,
-     "B": 34.45,
-     "fill": 90.8,
+     "B": 32.22,
+     "fill": 85,
      "ok": true
     }
    ],
    "jumps": [],
-   "stalls": [],
-   "flags": [],
+   "stalls": [
+    "L9 84.7% (10.2 under its L1 fill)"
+   ],
+   "flags": [
+    "B2 stall: L9 84.7% (10.2 under its L1 fill)"
+   ],
    "owner": false,
    "power": {
-    "n": 21,
-    "adv": -23,
-    "forBudget": 7.7,
+    "n": 6,
+    "adv": -46,
+    "forBudget": -10.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -71526,7 +71905,7 @@
    "power": {
     "n": 5,
     "adv": -28,
-    "forBudget": 0.5,
+    "forBudget": 1.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -72065,9 +72444,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 29,
+    "n": 30,
     "adv": -16,
-    "forBudget": 18,
+    "forBudget": 18.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -72201,7 +72580,7 @@
    "power": {
     "n": 30,
     "adv": 10,
-    "forBudget": 35.1,
+    "forBudget": 35.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -72468,7 +72847,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -50,
+    "n": -49,
     "adv": -48,
     "forBudget": -29.7,
     "played": 399,
@@ -72602,7 +72981,7 @@
    "power": {
     "n": 31,
     "adv": -10,
-    "forBudget": 22.2,
+    "forBudget": 23,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -72737,7 +73116,7 @@
    "power": {
     "n": -30,
     "adv": -46,
-    "forBudget": -32.9,
+    "forBudget": -31.8,
     "played": 397,
     "games": 400,
     "lowSample": false
@@ -73135,7 +73514,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -31,
+    "n": -30,
     "adv": -45,
     "forBudget": -22.2,
     "played": 400,
@@ -73537,7 +73916,7 @@
    "power": {
     "n": -28,
     "adv": -44,
-    "forBudget": -24.8,
+    "forBudget": -24,
     "played": 380,
     "games": 400,
     "lowSample": false
@@ -73673,7 +74052,7 @@
    "power": {
     "n": 3,
     "adv": -17,
-    "forBudget": 1.1,
+    "forBudget": 2.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -73808,7 +74187,7 @@
    "power": {
     "n": -30,
     "adv": -42,
-    "forBudget": -21.9,
+    "forBudget": -21.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -73940,7 +74319,7 @@
    "power": {
     "n": 34,
     "adv": -4,
-    "forBudget": 26,
+    "forBudget": 26.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -74071,9 +74450,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 26,
+    "n": 27,
     "adv": -14,
-    "forBudget": 19,
+    "forBudget": 19.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -74201,9 +74580,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -28,
-    "forBudget": -0.6,
+    "forBudget": 0.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -74467,9 +74846,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -32,
-    "forBudget": 1.3,
+    "forBudget": 2.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -74599,9 +74978,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -17,
+    "n": -16,
     "adv": -43,
-    "forBudget": -17,
+    "forBudget": -16.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -74738,7 +75117,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 27,
+    "n": 28,
     "adv": -11,
     "forBudget": 11.2,
     "played": 400,
@@ -75003,7 +75382,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -25,
     "forBudget": 1,
     "played": 400,
@@ -75664,7 +76043,7 @@
    "power": {
     "n": 2,
     "adv": -35,
-    "forBudget": -3.9,
+    "forBudget": -3.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -75802,7 +76181,7 @@
    "power": {
     "n": 16,
     "adv": -32,
-    "forBudget": 11.3,
+    "forBudget": 11.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -76068,7 +76447,7 @@
    "power": {
     "n": 0,
     "adv": -24,
-    "forBudget": 0.7,
+    "forBudget": 1.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -76205,7 +76584,7 @@
    "power": {
     "n": 35,
     "adv": -12,
-    "forBudget": 24,
+    "forBudget": 24.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -76337,9 +76716,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 27,
+    "n": 28,
     "adv": -19,
-    "forBudget": 18.9,
+    "forBudget": 19.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -76602,9 +76981,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 16,
+    "n": 17,
     "adv": -23,
-    "forBudget": 9.2,
+    "forBudget": 10,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -76874,7 +77253,7 @@
    "power": {
     "n": 3,
     "adv": -37,
-    "forBudget": -13.1,
+    "forBudget": -12,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -77007,7 +77386,7 @@
    "power": {
     "n": -11,
     "adv": -40,
-    "forBudget": -16.8,
+    "forBudget": -15.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -77271,7 +77650,7 @@
    "power": {
     "n": 23,
     "adv": 2,
-    "forBudget": 23.9,
+    "forBudget": 24.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -77543,7 +77922,7 @@
    "power": {
     "n": -17,
     "adv": -42,
-    "forBudget": -32.4,
+    "forBudget": -31,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -77677,7 +78056,7 @@
    "power": {
     "n": -3,
     "adv": -39,
-    "forBudget": -0.4,
+    "forBudget": 0,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -77811,7 +78190,7 @@
    "power": {
     "n": -7,
     "adv": -48,
-    "forBudget": -19.6,
+    "forBudget": -18.6,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -77939,7 +78318,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 9,
+    "n": 10,
     "adv": -24,
     "forBudget": -24.4,
     "played": 315,
@@ -78076,9 +78455,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -41,
-    "forBudget": -9.5,
+    "forBudget": -8.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -78216,7 +78595,7 @@
    "power": {
     "n": -36,
     "adv": -48,
-    "forBudget": -22.6,
+    "forBudget": -22.1,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -78346,7 +78725,7 @@
    "power": {
     "n": 22,
     "adv": -21,
-    "forBudget": 8.7,
+    "forBudget": 9.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -78614,7 +78993,7 @@
    "power": {
     "n": -7,
     "adv": -41,
-    "forBudget": -14.9,
+    "forBudget": -14,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -78751,9 +79130,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 40,
+    "n": 41,
     "adv": -3,
-    "forBudget": 28.4,
+    "forBudget": 29.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -78885,7 +79264,7 @@
    "power": {
     "n": -12,
     "adv": -37,
-    "forBudget": -21.2,
+    "forBudget": -20,
     "played": 359,
     "games": 400,
     "lowSample": false
@@ -79147,7 +79526,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 23,
+    "n": 24,
     "adv": -21,
     "forBudget": 11.7,
     "played": 400,
@@ -79279,7 +79658,7 @@
    "power": {
     "n": -25,
     "adv": -37,
-    "forBudget": -23.4,
+    "forBudget": -22.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -79411,7 +79790,7 @@
    "power": {
     "n": 35,
     "adv": -16,
-    "forBudget": 21,
+    "forBudget": 21.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -79539,9 +79918,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 24,
+    "n": 25,
     "adv": 7,
-    "forBudget": 23.5,
+    "forBudget": 24.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -80476,7 +80855,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 34,
+    "n": 35,
     "adv": -6,
     "forBudget": 28.5,
     "played": 400,
@@ -80611,7 +80990,7 @@
    "power": {
     "n": 7,
     "adv": -26,
-    "forBudget": 3,
+    "forBudget": 3.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -80745,7 +81124,7 @@
    "power": {
     "n": 26,
     "adv": -17,
-    "forBudget": 16.2,
+    "forBudget": 17,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -81143,7 +81522,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -18,
+    "n": -17,
     "adv": -35,
     "forBudget": -21.7,
     "played": 400,
@@ -81277,7 +81656,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 8,
+    "n": 9,
     "adv": -32,
     "forBudget": 6.8,
     "played": 400,
@@ -81545,7 +81924,7 @@
    "power": {
     "n": -3,
     "adv": -39,
-    "forBudget": -8.2,
+    "forBudget": -7.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -81673,9 +82052,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -51,
+    "n": -50,
     "adv": -49,
-    "forBudget": -41.7,
+    "forBudget": -40.7,
     "played": 200,
     "games": 400,
     "lowSample": false,
@@ -81812,9 +82191,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 36,
+    "n": 37,
     "adv": 12,
-    "forBudget": 33,
+    "forBudget": 33.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -81950,7 +82329,7 @@
    "power": {
     "n": 7,
     "adv": -27,
-    "forBudget": 2.5,
+    "forBudget": 3.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -82085,7 +82464,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 14,
+    "n": 15,
     "adv": -34,
     "forBudget": 6.4,
     "played": 400,
@@ -82482,7 +82861,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 0,
+    "n": 1,
     "adv": -33,
     "forBudget": -11.5,
     "played": 400,
@@ -82614,7 +82993,7 @@
    "power": {
     "n": 35,
     "adv": -9,
-    "forBudget": 24.3,
+    "forBudget": 25.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -82882,9 +83261,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -42,
+    "n": -41,
     "adv": -49,
-    "forBudget": -35.4,
+    "forBudget": -34.5,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -83150,7 +83529,7 @@
    "power": {
     "n": 34,
     "adv": -1,
-    "forBudget": 24.5,
+    "forBudget": 25.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -83419,7 +83798,7 @@
    "power": {
     "n": 11,
     "adv": -42,
-    "forBudget": -7.6,
+    "forBudget": -6.6,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -83556,7 +83935,7 @@
    "power": {
     "n": -33,
     "adv": -44,
-    "forBudget": -18.1,
+    "forBudget": -17.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -83693,7 +84072,7 @@
    "power": {
     "n": -13,
     "adv": -49,
-    "forBudget": -18.4,
+    "forBudget": -17.6,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -83826,7 +84205,7 @@
    "power": {
     "n": 35,
     "adv": -12,
-    "forBudget": 32.1,
+    "forBudget": 32.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -83959,9 +84338,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -11,
+    "n": -10,
     "adv": -40,
-    "forBudget": -5.9,
+    "forBudget": -5.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -84098,7 +84477,7 @@
    "power": {
     "n": -30,
     "adv": -49,
-    "forBudget": -28.8,
+    "forBudget": -27.9,
     "played": 95,
     "games": 100,
     "lowSample": false
@@ -84361,9 +84740,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 8,
+    "n": 9,
     "adv": -35,
-    "forBudget": -9.3,
+    "forBudget": -8.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -84502,7 +84881,7 @@
    "power": {
     "n": 23,
     "adv": -22,
-    "forBudget": 12.8,
+    "forBudget": 13.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -85034,6 +85413,60 @@
      "B": 32.58,
      "fill": 86.6,
      "ok": true
+    },
+    {
+     "L": 5,
+     "A": 4,
+     "H": 12,
+     "N": 32.47,
+     "B": 31.37,
+     "fill": 96.6,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 4,
+     "H": 12,
+     "N": 33.49,
+     "B": 31.37,
+     "fill": 93.7,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 4,
+     "H": 13,
+     "N": 34.52,
+     "B": 32.37,
+     "fill": 93.8,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 4,
+     "H": 13,
+     "N": 35.54,
+     "B": 32.37,
+     "fill": 91.1,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 4,
+     "H": 13,
+     "N": 36.58,
+     "B": 32.37,
+     "fill": 88.5,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 4,
+     "H": 15,
+     "N": 37.62,
+     "B": 34.37,
+     "fill": 91.4,
+     "ok": true
     }
    ],
    "jumps": [],
@@ -85047,7 +85480,7 @@
    "power": {
     "n": 12,
     "adv": -28,
-    "forBudget": 1.1,
+    "forBudget": 2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -85185,7 +85618,7 @@
    "power": {
     "n": 28,
     "adv": -14,
-    "forBudget": 15.7,
+    "forBudget": 16.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -85313,7 +85746,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -40,
+    "n": -39,
     "adv": -47,
     "forBudget": -31.9,
     "played": 400,
@@ -85717,9 +86150,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 29,
+    "n": 30,
     "adv": -12,
-    "forBudget": 16.8,
+    "forBudget": 17.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -85983,7 +86416,7 @@
    "power": {
     "n": 22,
     "adv": -27,
-    "forBudget": 6.1,
+    "forBudget": 7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -86113,9 +86546,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 30,
+    "n": 31,
     "adv": -1,
-    "forBudget": 22.8,
+    "forBudget": 23.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -86386,7 +86819,7 @@
    "power": {
     "n": 14,
     "adv": -23,
-    "forBudget": 16.1,
+    "forBudget": 16.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -86516,7 +86949,7 @@
    "power": {
     "n": 23,
     "adv": -16,
-    "forBudget": 15,
+    "forBudget": 15.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -87047,7 +87480,7 @@
    "power": {
     "n": -10,
     "adv": -40,
-    "forBudget": -16,
+    "forBudget": -15.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -87439,9 +87872,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 35,
+    "n": 36,
     "adv": -6,
-    "forBudget": 26.4,
+    "forBudget": 27.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -87572,7 +88005,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -29,
+    "n": -28,
     "adv": -44,
     "forBudget": -21.4,
     "played": 400,
@@ -87702,9 +88135,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 25,
+    "n": 26,
     "adv": -10,
-    "forBudget": 18.9,
+    "forBudget": 19.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -87837,7 +88270,7 @@
    "power": {
     "n": 20,
     "adv": -23,
-    "forBudget": 17.4,
+    "forBudget": 17.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -87967,7 +88400,7 @@
    "power": {
     "n": 24,
     "adv": -14,
-    "forBudget": 16.2,
+    "forBudget": 17,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -88095,7 +88528,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 33,
+    "n": 34,
     "adv": -4,
     "forBudget": 21.3,
     "played": 400,
@@ -88357,7 +88790,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 26,
+    "n": 27,
     "adv": 2,
     "forBudget": 21.6,
     "played": 400,
@@ -88497,7 +88930,7 @@
    "power": {
     "n": 27,
     "adv": -23,
-    "forBudget": 12.9,
+    "forBudget": 13.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -88631,7 +89064,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -1,
+    "n": 0,
     "adv": -34,
     "forBudget": -2.9,
     "played": 400,
@@ -88771,7 +89204,7 @@
    "power": {
     "n": -18,
     "adv": -39,
-    "forBudget": -7.2,
+    "forBudget": -6.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -88909,7 +89342,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -9,
+    "n": -8,
     "adv": -36,
     "forBudget": -6.6,
     "played": 400,
@@ -89171,7 +89604,7 @@
    "power": {
     "n": 34,
     "adv": -1,
-    "forBudget": 27.5,
+    "forBudget": 28.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -89305,7 +89738,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 33,
+    "n": 34,
     "adv": -1,
     "forBudget": 29.6,
     "played": 400,
@@ -89846,7 +90279,7 @@
    "power": {
     "n": 15,
     "adv": -28,
-    "forBudget": 8.7,
+    "forBudget": 9.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -89974,7 +90407,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 21,
+    "n": 22,
     "adv": -15,
     "forBudget": 10.4,
     "played": 400,
@@ -90108,7 +90541,7 @@
    "power": {
     "n": -35,
     "adv": -43,
-    "forBudget": -28.6,
+    "forBudget": -27.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -90240,7 +90673,7 @@
    "power": {
     "n": 27,
     "adv": -1,
-    "forBudget": 24.3,
+    "forBudget": 25.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -90772,7 +91205,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 0,
+    "n": 1,
     "adv": -33,
     "forBudget": -9,
     "played": 400,
@@ -91040,9 +91473,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 23,
+    "n": 24,
     "adv": -19,
-    "forBudget": 18,
+    "forBudget": 18.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -91172,7 +91605,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -7,
     "forBudget": 23.1,
     "played": 400,
@@ -91438,7 +91871,7 @@
    "power": {
     "n": 23,
     "adv": -16,
-    "forBudget": 14.4,
+    "forBudget": 15.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -92237,7 +92670,7 @@
    "power": {
     "n": 33,
     "adv": -11,
-    "forBudget": 22.7,
+    "forBudget": 23.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -92372,7 +92805,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 40,
+    "n": 41,
     "adv": 19,
     "forBudget": 44.5,
     "played": 400,
@@ -92513,7 +92946,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": 34,
     "forBudget": 51.6,
     "played": 400,
@@ -92649,7 +93082,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 23,
+    "n": 24,
     "adv": 4,
     "forBudget": 20.2,
     "played": 400,
@@ -92917,7 +93350,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 35,
+    "n": 36,
     "adv": -12,
     "forBudget": 25,
     "played": 400,
@@ -93318,7 +93751,7 @@
    "power": {
     "n": 38,
     "adv": 8,
-    "forBudget": 33.8,
+    "forBudget": 34.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -93450,7 +93883,7 @@
    "power": {
     "n": 7,
     "adv": -42,
-    "forBudget": -6.5,
+    "forBudget": -5.6,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -93582,7 +94015,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 23,
+    "n": 24,
     "adv": -6,
     "forBudget": 15.3,
     "played": 400,
@@ -93983,7 +94416,7 @@
    "power": {
     "n": -18,
     "adv": -50,
-    "forBudget": -40.3,
+    "forBudget": -38.7,
     "played": 45,
     "games": 100,
     "lowSample": false
@@ -94115,7 +94548,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 32,
+    "n": 33,
     "adv": -12,
     "forBudget": 24.7,
     "played": 400,
@@ -94384,7 +94817,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -10,
+    "n": -9,
     "adv": -35,
     "forBudget": -20.3,
     "played": 363,
@@ -94517,7 +94950,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -31,
     "forBudget": -15.3,
     "played": 363,
@@ -95191,7 +95624,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 21,
+    "n": 22,
     "adv": -22,
     "forBudget": 0.7,
     "played": 400,
@@ -95330,7 +95763,7 @@
    "power": {
     "n": 38,
     "adv": -5,
-    "forBudget": 27.3,
+    "forBudget": 28.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -95742,7 +96175,7 @@
    "power": {
     "n": 29,
     "adv": -9,
-    "forBudget": 20.7,
+    "forBudget": 21.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -95876,7 +96309,7 @@
    "power": {
     "n": 26,
     "adv": -26,
-    "forBudget": 14.5,
+    "forBudget": 15.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -96277,7 +96710,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 29,
+    "n": 30,
     "adv": -8,
     "forBudget": 20.8,
     "played": 400,
@@ -96413,7 +96846,7 @@
    "power": {
     "n": 17,
     "adv": 0,
-    "forBudget": 19.7,
+    "forBudget": 20.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -96826,7 +97259,7 @@
    "power": {
     "n": 32,
     "adv": -11,
-    "forBudget": 21.8,
+    "forBudget": 22.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -96962,7 +97395,7 @@
    "power": {
     "n": 26,
     "adv": -25,
-    "forBudget": 12.8,
+    "forBudget": 13.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -97500,7 +97933,7 @@
    "power": {
     "n": 18,
     "adv": -29,
-    "forBudget": 9.7,
+    "forBudget": 10.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -97630,7 +98063,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 38,
+    "n": 39,
     "adv": -31,
     "forBudget": 18.4,
     "played": 100,
@@ -98031,9 +98464,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -9,
+    "n": -8,
     "adv": -33,
-    "forBudget": -23.9,
+    "forBudget": -22.5,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -98170,7 +98603,7 @@
    "power": {
     "n": 27,
     "adv": -19,
-    "forBudget": 15.3,
+    "forBudget": 16.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -98572,7 +99005,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 27,
+    "n": 28,
     "adv": -4,
     "forBudget": 21.6,
     "played": 400,
@@ -98706,7 +99139,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -42,
     "forBudget": 2.4,
     "played": 100,
@@ -98840,7 +99273,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 20,
+    "n": 21,
     "adv": -18,
     "forBudget": 8.7,
     "played": 400,
@@ -98976,7 +99409,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 36,
+    "n": 37,
     "adv": -11,
     "forBudget": 29.7,
     "played": 400,
@@ -99108,7 +99541,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -12,
+    "n": -11,
     "adv": -43,
     "forBudget": -14.3,
     "played": 395,
@@ -99240,9 +99673,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 35,
+    "n": 36,
     "adv": -14,
-    "forBudget": 21.6,
+    "forBudget": 22.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -99654,9 +100087,9 @@
    ],
    "owner": true,
    "power": {
-    "n": 27,
+    "n": 28,
     "adv": -8,
-    "forBudget": 18.2,
+    "forBudget": 19.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -99927,7 +100360,7 @@
    "power": {
     "n": 8,
     "adv": -32,
-    "forBudget": -0.8,
+    "forBudget": 0.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -100465,9 +100898,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -30,
-    "forBudget": 5.9,
+    "forBudget": 6.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -100731,9 +101164,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 4,
+    "n": 5,
     "adv": -23,
-    "forBudget": 1.9,
+    "forBudget": 2.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -101141,9 +101574,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 15,
-    "forBudget": 39.6,
+    "forBudget": 40.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -101280,7 +101713,7 @@
    "power": {
     "n": -27,
     "adv": -49,
-    "forBudget": -26,
+    "forBudget": -25.2,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -101549,7 +101982,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 36,
+    "n": 37,
     "adv": 14,
     "forBudget": 33.5,
     "played": 400,
@@ -101685,7 +102118,7 @@
    "power": {
     "n": 26,
     "adv": -18,
-    "forBudget": 15.7,
+    "forBudget": 16.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -102087,7 +102520,7 @@
    "power": {
     "n": 42,
     "adv": 21,
-    "forBudget": 34.2,
+    "forBudget": 35.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -102491,7 +102924,7 @@
    "power": {
     "n": 24,
     "adv": -15,
-    "forBudget": 16.2,
+    "forBudget": 17,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -102624,9 +103057,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -5,
+    "n": -4,
     "adv": -37,
-    "forBudget": -32.9,
+    "forBudget": -31.1,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -102890,7 +103323,7 @@
    "power": {
     "n": 33,
     "adv": -17,
-    "forBudget": 19.2,
+    "forBudget": 20.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -103026,7 +103459,7 @@
    "power": {
     "n": 14,
     "adv": -27,
-    "forBudget": 4.4,
+    "forBudget": 5.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -103157,9 +103590,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -4,
+    "n": -3,
     "adv": -33,
-    "forBudget": -12.8,
+    "forBudget": -11.7,
     "played": 359,
     "games": 400,
     "lowSample": false
@@ -103549,7 +103982,7 @@
    "power": {
     "n": 46,
     "adv": 40,
-    "forBudget": 41.6,
+    "forBudget": 43,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -103679,7 +104112,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -2,
     "forBudget": 19.8,
     "played": 400,
@@ -103814,7 +104247,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -9,
     "forBudget": 16.5,
     "played": 400,
@@ -104080,9 +104513,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 45,
+    "n": 46,
     "adv": 16,
-    "forBudget": 31.3,
+    "forBudget": 32.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -104345,7 +104778,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 21,
+    "n": 22,
     "adv": -5,
     "forBudget": 13.4,
     "played": 400,
@@ -104484,7 +104917,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -19,
     "forBudget": 10.3,
     "played": 400,
@@ -104620,7 +105053,7 @@
    "power": {
     "n": 29,
     "adv": -14,
-    "forBudget": 18,
+    "forBudget": 18.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -104752,7 +105185,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 27,
+    "n": 28,
     "adv": -16,
     "forBudget": 20.1,
     "played": 400,
@@ -105150,7 +105583,7 @@
    "power": {
     "n": 44,
     "adv": 8,
-    "forBudget": 41.4,
+    "forBudget": 42.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -105280,7 +105713,7 @@
    "power": {
     "n": 45,
     "adv": 26,
-    "forBudget": 47.2,
+    "forBudget": 48,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -105949,9 +106382,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 18,
+    "n": 19,
     "adv": -22,
-    "forBudget": -1.5,
+    "forBudget": -0.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -106090,7 +106523,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -40,
+    "n": -39,
     "adv": -48,
     "forBudget": -25.8,
     "played": 400,
@@ -106224,7 +106657,7 @@
    "power": {
     "n": 46,
     "adv": 29,
-    "forBudget": 43,
+    "forBudget": 44.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -106493,9 +106926,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 24,
-    "forBudget": 46.3,
+    "forBudget": 47,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -106625,7 +107058,7 @@
    "power": {
     "n": 45,
     "adv": 26,
-    "forBudget": 47.3,
+    "forBudget": 48.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -106753,7 +107186,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 37,
+    "n": 38,
     "adv": 5,
     "forBudget": 31.1,
     "played": 400,
@@ -107024,7 +107457,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -31,
     "forBudget": 1.1,
     "played": 400,
@@ -107162,7 +107595,7 @@
    "power": {
     "n": 44,
     "adv": 36,
-    "forBudget": 51.6,
+    "forBudget": 52.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -107290,9 +107723,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 44,
+    "n": 45,
     "adv": 28,
-    "forBudget": 48,
+    "forBudget": 48.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -107689,7 +108122,7 @@
    "power": {
     "n": 40,
     "adv": 16,
-    "forBudget": 40.1,
+    "forBudget": 40.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -107821,7 +108254,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 40,
+    "n": 41,
     "adv": -10,
     "forBudget": 23.1,
     "played": 400,
@@ -108083,7 +108516,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": 8,
     "forBudget": 33.1,
     "played": 400,
@@ -108351,7 +108784,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 38,
+    "n": 39,
     "adv": 23,
     "forBudget": 42.3,
     "played": 400,
@@ -108490,7 +108923,7 @@
    "power": {
     "n": -8,
     "adv": -36,
-    "forBudget": -15.9,
+    "forBudget": -14.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -108620,7 +109053,7 @@
    "power": {
     "n": 45,
     "adv": 28,
-    "forBudget": 47.5,
+    "forBudget": 48.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -108754,7 +109187,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -8,
+    "n": -7,
     "adv": -41,
     "forBudget": -13.6,
     "played": 400,
@@ -108890,7 +109323,7 @@
    "power": {
     "n": 45,
     "adv": 22,
-    "forBudget": 39.6,
+    "forBudget": 40.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -109152,7 +109585,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 2,
+    "n": 3,
     "adv": -37,
     "forBudget": -15.9,
     "played": 400,
@@ -109420,7 +109853,7 @@
    "power": {
     "n": 43,
     "adv": 22,
-    "forBudget": 38.4,
+    "forBudget": 39.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -109550,7 +109983,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 35,
+    "n": 36,
     "adv": -9,
     "forBudget": 22.3,
     "played": 400,
@@ -109682,7 +110115,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 30,
+    "n": 31,
     "adv": -34,
     "forBudget": 7.1,
     "played": 100,
@@ -109814,7 +110247,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -1,
+    "n": 0,
     "adv": -30,
     "forBudget": -24.2,
     "played": 363,
@@ -109944,7 +110377,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 6,
+    "n": 7,
     "adv": -34,
     "forBudget": -16.4,
     "played": 400,
@@ -110078,7 +110511,7 @@
    "power": {
     "n": 9,
     "adv": -33,
-    "forBudget": 0.6,
+    "forBudget": 1.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -110208,7 +110641,7 @@
    "power": {
     "n": -6,
     "adv": -36,
-    "forBudget": -41.2,
+    "forBudget": -39.1,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -110339,7 +110772,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 23,
     "forBudget": 41.1,
     "played": 400,
@@ -110608,7 +111041,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 28,
+    "n": 29,
     "adv": -9,
     "forBudget": 25.4,
     "played": 400,
@@ -110744,7 +111177,7 @@
    "power": {
     "n": 44,
     "adv": 15,
-    "forBudget": 41.7,
+    "forBudget": 42.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -110876,7 +111309,7 @@
    "power": {
     "n": -19,
     "adv": -42,
-    "forBudget": -27.4,
+    "forBudget": -26.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -111004,7 +111437,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 19,
+    "n": 20,
     "adv": -19,
     "forBudget": 9.1,
     "played": 400,
@@ -111941,7 +112374,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 4,
     "forBudget": 38.7,
     "played": 400,
@@ -112203,7 +112636,7 @@
    "power": {
     "n": 46,
     "adv": 44,
-    "forBudget": 59,
+    "forBudget": 59.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -112473,7 +112906,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 38,
+    "n": 39,
     "adv": 0,
     "forBudget": 34.9,
     "played": 400,
@@ -112611,7 +113044,7 @@
    "power": {
     "n": 46,
     "adv": 36,
-    "forBudget": 55.4,
+    "forBudget": 56.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -112745,7 +113178,7 @@
    "power": {
     "n": 46,
     "adv": 45,
-    "forBudget": 58.1,
+    "forBudget": 58.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -112879,9 +113312,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 38,
+    "n": 39,
     "adv": 9,
-    "forBudget": 36,
+    "forBudget": 36.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -113009,7 +113442,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -13,
+    "n": -12,
     "adv": -38,
     "forBudget": -43.3,
     "played": 315,
@@ -113663,7 +114096,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 24,
+    "n": 25,
     "adv": -26,
     "forBudget": 7.1,
     "played": 100,
@@ -113797,7 +114230,7 @@
    "power": {
     "n": 42,
     "adv": 2,
-    "forBudget": 34.6,
+    "forBudget": 35.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -113927,7 +114360,7 @@
    "power": {
     "n": 19,
     "adv": -16,
-    "forBudget": -0.5,
+    "forBudget": 0.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -114197,7 +114630,7 @@
    "power": {
     "n": 45,
     "adv": 21,
-    "forBudget": 45.1,
+    "forBudget": 45.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -114333,7 +114766,7 @@
    "power": {
     "n": 32,
     "adv": -10,
-    "forBudget": 20,
+    "forBudget": 20.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -114467,9 +114900,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": -28,
-    "forBudget": 19.5,
+    "forBudget": 20.3,
     "played": 100,
     "games": 100,
     "lowSample": false
@@ -114731,9 +115164,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 44,
+    "n": 45,
     "adv": 28,
-    "forBudget": 47.7,
+    "forBudget": 48.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -114868,7 +115301,7 @@
    "power": {
     "n": -25,
     "adv": -48,
-    "forBudget": -21.9,
+    "forBudget": -21.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -115002,9 +115435,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -9,
+    "n": -8,
     "adv": -33,
-    "forBudget": -30.1,
+    "forBudget": -28.4,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -115136,7 +115569,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -1,
+    "n": 0,
     "adv": -36,
     "forBudget": -19,
     "played": 400,
@@ -115543,7 +115976,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 29,
+    "n": 30,
     "adv": -14,
     "forBudget": 12.8,
     "played": 400,
@@ -115675,7 +116108,7 @@
    "power": {
     "n": 22,
     "adv": -17,
-    "forBudget": 0.7,
+    "forBudget": 2.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -116202,7 +116635,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 9,
     "forBudget": 41.4,
     "played": 400,
@@ -116468,7 +116901,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 16,
     "forBudget": 38.1,
     "played": 400,
@@ -116868,7 +117301,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 33,
+    "n": 34,
     "adv": -15,
     "forBudget": 24.9,
     "played": 400,
@@ -117000,9 +117433,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 46,
+    "n": 47,
     "adv": -50,
-    "forBudget": 62.9,
+    "forBudget": 63.6,
     "played": 1,
     "games": 400,
     "lowSample": true,
@@ -117410,7 +117843,7 @@
    "power": {
     "n": 46,
     "adv": 30,
-    "forBudget": 46.7,
+    "forBudget": 47.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -117542,7 +117975,7 @@
    "power": {
     "n": 39,
     "adv": -13,
-    "forBudget": 25.4,
+    "forBudget": 26.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -117946,7 +118379,7 @@
    ],
    "owner": false,
    "power": {
-    "n": -21,
+    "n": -20,
     "adv": -43,
     "forBudget": -20.6,
     "played": 400,
@@ -118612,7 +119045,7 @@
    "power": {
     "n": 19,
     "adv": -30,
-    "forBudget": 10.6,
+    "forBudget": 11.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -119011,7 +119444,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 37,
+    "n": 38,
     "adv": -6,
     "forBudget": 29.3,
     "played": 400,
@@ -119687,7 +120120,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 23,
     "forBudget": 41.6,
     "played": 400,
@@ -120085,7 +120518,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 36,
+    "n": 37,
     "adv": 1,
     "forBudget": 31.8,
     "played": 400,
@@ -120217,7 +120650,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -23,
+    "n": -22,
     "adv": -46,
     "forBudget": -34.3,
     "played": 95,
@@ -120354,7 +120787,7 @@
    "power": {
     "n": -5,
     "adv": -35,
-    "forBudget": -17.9,
+    "forBudget": -16.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -120486,7 +120919,7 @@
    "power": {
     "n": 33,
     "adv": 9,
-    "forBudget": 31.6,
+    "forBudget": 32.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -120885,7 +121318,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -20,
+    "n": -19,
     "adv": -41,
     "forBudget": -21.6,
     "played": 400,
@@ -121154,9 +121587,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 40,
-    "forBudget": 53.7,
+    "forBudget": 54.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -121423,9 +121856,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 7,
+    "n": 8,
     "adv": -33,
-    "forBudget": -1.4,
+    "forBudget": -0.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -121562,7 +121995,7 @@
    "power": {
     "n": 46,
     "adv": 28,
-    "forBudget": 52,
+    "forBudget": 52.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -121699,7 +122132,7 @@
    "power": {
     "n": 42,
     "adv": 21,
-    "forBudget": 42.9,
+    "forBudget": 43.7,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -121827,9 +122260,9 @@
    "flags": [],
    "owner": true,
    "power": {
-    "n": 27,
+    "n": 28,
     "adv": -8,
-    "forBudget": 13.9,
+    "forBudget": 15,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -121965,7 +122398,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": 13,
     "forBudget": 34.9,
     "played": 400,
@@ -122097,7 +122530,7 @@
    "power": {
     "n": 44,
     "adv": 10,
-    "forBudget": 33.8,
+    "forBudget": 34.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -122365,7 +122798,7 @@
    "power": {
     "n": 38,
     "adv": 13,
-    "forBudget": 29.5,
+    "forBudget": 30.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -122764,7 +123197,7 @@
    "power": {
     "n": -13,
     "adv": -27,
-    "forBudget": -4.7,
+    "forBudget": -4.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -122894,9 +123327,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": 15,
-    "forBudget": 40.1,
+    "forBudget": 40.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -123031,7 +123464,7 @@
    "power": {
     "n": 6,
     "adv": -30,
-    "forBudget": -3.3,
+    "forBudget": -2.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -123293,9 +123726,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 17,
+    "n": 18,
     "adv": -27,
-    "forBudget": 4.4,
+    "forBudget": 5.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -123566,7 +123999,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 10,
+    "n": 11,
     "adv": -28,
     "forBudget": 2.8,
     "played": 400,
@@ -123704,7 +124137,7 @@
    "power": {
     "n": 44,
     "adv": 14,
-    "forBudget": 46.9,
+    "forBudget": 47.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -123834,7 +124267,7 @@
    "power": {
     "n": 10,
     "adv": -25,
-    "forBudget": -15.5,
+    "forBudget": -13.9,
     "played": 363,
     "games": 400,
     "lowSample": false
@@ -124099,7 +124532,7 @@
    ],
    "owner": true,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 16,
     "forBudget": 42.7,
     "played": 400,
@@ -124232,7 +124665,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 5,
+    "n": 6,
     "adv": -34,
     "forBudget": -13,
     "played": 400,
@@ -124770,7 +125203,7 @@
    "power": {
     "n": 42,
     "adv": 26,
-    "forBudget": 41.1,
+    "forBudget": 42.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -125036,7 +125469,7 @@
    "power": {
     "n": 42,
     "adv": 5,
-    "forBudget": 34.3,
+    "forBudget": 35.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -125167,7 +125600,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 29,
+    "n": 30,
     "adv": -7,
     "forBudget": 10.6,
     "played": 400,
@@ -125306,7 +125739,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 31,
+    "n": 32,
     "adv": -6,
     "forBudget": 20.8,
     "played": 400,
@@ -125442,7 +125875,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 25,
+    "n": 26,
     "adv": 2,
     "forBudget": 22,
     "played": 400,
@@ -125577,9 +126010,9 @@
    ],
    "owner": false,
    "power": {
-    "n": -18,
+    "n": -17,
     "adv": -44,
-    "forBudget": -14.8,
+    "forBudget": -14.2,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -125709,7 +126142,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 35,
+    "n": 36,
     "adv": 2,
     "forBudget": 27,
     "played": 400,
@@ -125844,9 +126277,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 34,
+    "n": 35,
     "adv": -16,
-    "forBudget": 20.1,
+    "forBudget": 21,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -125981,7 +126414,7 @@
    "power": {
     "n": 10,
     "adv": -39,
-    "forBudget": 4.9,
+    "forBudget": 5.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -126112,9 +126545,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 45,
+    "n": 46,
     "adv": 18,
-    "forBudget": 37.9,
+    "forBudget": 38.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -126246,7 +126679,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 41,
+    "n": 42,
     "adv": -14,
     "forBudget": 22.7,
     "played": 400,
@@ -126382,9 +126815,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 18,
-    "forBudget": 36.9,
+    "forBudget": 37.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -126648,7 +127081,7 @@
    "power": {
     "n": 10,
     "adv": -34,
-    "forBudget": 3.7,
+    "forBudget": 4.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -126778,7 +127211,7 @@
    "power": {
     "n": 46,
     "adv": 28,
-    "forBudget": 47.6,
+    "forBudget": 48.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -126916,7 +127349,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 22,
+    "n": 23,
     "adv": -25,
     "forBudget": 13.9,
     "played": 400,
@@ -127048,9 +127481,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 32,
+    "n": 33,
     "adv": -7,
-    "forBudget": 19.6,
+    "forBudget": 20.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -127314,7 +127747,7 @@
    "power": {
     "n": 45,
     "adv": 33,
-    "forBudget": 49.6,
+    "forBudget": 50.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -127450,7 +127883,7 @@
    "power": {
     "n": 44,
     "adv": 21,
-    "forBudget": 38.4,
+    "forBudget": 39.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -127589,7 +128022,7 @@
    "power": {
     "n": 46,
     "adv": 31,
-    "forBudget": 52.3,
+    "forBudget": 53,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -127719,7 +128152,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": -14,
+    "n": -13,
     "adv": -42,
     "forBudget": -37.9,
     "played": 363,
@@ -127853,9 +128286,9 @@
    ],
    "owner": false,
    "power": {
-    "n": 13,
+    "n": 14,
     "adv": -31,
-    "forBudget": 10.4,
+    "forBudget": 10.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -127989,7 +128422,7 @@
    "power": {
     "n": -12,
     "adv": -36,
-    "forBudget": -15.2,
+    "forBudget": -14.3,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -128119,7 +128552,7 @@
    "power": {
     "n": 43,
     "adv": 16,
-    "forBudget": 35.4,
+    "forBudget": 36.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -128253,7 +128686,7 @@
    ],
    "owner": false,
    "power": {
-    "n": 45,
+    "n": 46,
     "adv": 45,
     "forBudget": 58,
     "played": 400,
@@ -128387,7 +128820,7 @@
    "power": {
     "n": 44,
     "adv": 21,
-    "forBudget": 45.8,
+    "forBudget": 46.5,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -128790,7 +129223,7 @@
    "power": {
     "n": 40,
     "adv": 10,
-    "forBudget": 31,
+    "forBudget": 32.1,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -128922,7 +129355,7 @@
    "power": {
     "n": -39,
     "adv": -46,
-    "forBudget": -47.4,
+    "forBudget": -45.9,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -129182,7 +129615,7 @@
    "power": {
     "n": -2,
     "adv": -33,
-    "forBudget": -37.7,
+    "forBudget": -35.6,
     "played": 315,
     "games": 400,
     "lowSample": false
@@ -129576,7 +130009,7 @@
    "power": {
     "n": 29,
     "adv": -4,
-    "forBudget": 18.8,
+    "forBudget": 19.8,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -129966,7 +130399,7 @@
    "power": {
     "n": 43,
     "adv": 22,
-    "forBudget": 37.9,
+    "forBudget": 39,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -130094,9 +130527,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 42,
+    "n": 43,
     "adv": 16,
-    "forBudget": 34.5,
+    "forBudget": 35.6,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -130488,7 +130921,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 25,
     "forBudget": 38.2,
     "played": 400,
@@ -130878,7 +131311,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 44,
+    "n": 45,
     "adv": 31,
     "forBudget": 40.1,
     "played": 400,
@@ -131008,9 +131441,9 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 43,
+    "n": 44,
     "adv": 29,
-    "forBudget": 21.5,
+    "forBudget": 23.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -131138,7 +131571,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 28,
+    "n": 29,
     "adv": -7,
     "forBudget": 8.3,
     "played": 400,
@@ -131535,7 +131968,7 @@
    "power": {
     "n": 26,
     "adv": -13,
-    "forBudget": -1.2,
+    "forBudget": 0.4,
     "played": 400,
     "games": 400,
     "lowSample": false
@@ -131663,7 +132096,7 @@
    "flags": [],
    "owner": false,
    "power": {
-    "n": 32,
+    "n": 33,
     "adv": -4,
     "forBudget": 4.8,
     "played": 400,
@@ -131796,6 +132229,272 @@
     "n": 25,
     "adv": -14,
     "forBudget": -3.5,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": ""
+  },
+  {
+   "id": "skylark",
+   "name": "Skylark",
+   "kind": "creature",
+   "rarity": "common",
+   "map": 0,
+   "obtainable": true,
+   "lists": [
+    "Map 2"
+   ],
+   "baseLevel": 1,
+   "attack": 2,
+   "health": 5,
+   "wait": 1,
+   "lumber": 0,
+   "skills": "Flying",
+   "levelSkills": "2",
+   "fillL1": 76.8,
+   "fillL5": 74.3,
+   "fillL10": 74.1,
+   "N1": 17.05,
+   "B1": 13.09,
+   "S1": 0,
+   "cap2L1": true,
+   "verdict": "under",
+   "gainedL1to10": "0/3",
+   "curve": [
+    {
+     "L": 1,
+     "A": 2,
+     "H": 5,
+     "N": 17.05,
+     "B": 13.09,
+     "fill": 76.8,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 2,
+     "H": 5,
+     "N": 17.34,
+     "B": 13.09,
+     "fill": 75.5,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 5,
+     "N": 17.96,
+     "B": 13.09,
+     "fill": 72.9,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 6,
+     "N": 18.59,
+     "B": 14.28,
+     "fill": 76.8,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 2,
+     "H": 6,
+     "N": 19.23,
+     "B": 14.28,
+     "fill": 74.3,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 2,
+     "H": 6,
+     "N": 19.87,
+     "B": 14.28,
+     "fill": 71.9,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 2,
+     "H": 7,
+     "N": 20.51,
+     "B": 15.47,
+     "fill": 75.4,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 2,
+     "H": 7,
+     "N": 21.16,
+     "B": 15.47,
+     "fill": 73.1,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 2,
+     "H": 7,
+     "N": 21.81,
+     "B": 15.47,
+     "fill": 70.9,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 2,
+     "H": 8,
+     "N": 22.47,
+     "B": 16.66,
+     "fill": 74.1,
+     "ok": true
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [
+    "B1 under 76.8%"
+   ],
+   "owner": false,
+   "power": {
+    "n": -12,
+    "adv": -46,
+    "forBudget": -9.9,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "2/5 -> 2/7 (90.7% at L1)"
+  },
+  {
+   "id": "roe-deer",
+   "name": "Roe Deer",
+   "kind": "creature",
+   "rarity": "uncommon",
+   "map": 7,
+   "obtainable": true,
+   "lists": [
+    "Map 9"
+   ],
+   "baseLevel": 1,
+   "attack": 2,
+   "health": 7,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Stealth",
+   "levelSkills": "2",
+   "fillL1": 87.7,
+   "fillL5": 90.2,
+   "fillL10": 93.2,
+   "N1": 22.67,
+   "B1": 19.88,
+   "S1": 6.88,
+   "cap2L1": true,
+   "verdict": "in band",
+   "gainedL1to10": "1/2",
+   "curve": [
+    {
+     "L": 1,
+     "A": 2,
+     "H": 7,
+     "N": 22.67,
+     "B": 19.88,
+     "fill": 87.7,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 2,
+     "H": 7,
+     "N": 23.48,
+     "B": 22.22,
+     "fill": 94.6,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 7,
+     "N": 24.3,
+     "B": 22.22,
+     "fill": 91.4,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 8,
+     "N": 25.12,
+     "B": 23.4,
+     "fill": 93.2,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 2,
+     "H": 8,
+     "N": 25.95,
+     "B": 23.4,
+     "fill": 90.2,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 2,
+     "H": 8,
+     "N": 26.78,
+     "B": 23.4,
+     "fill": 87.4,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 2,
+     "H": 9,
+     "N": 27.62,
+     "B": 24.58,
+     "fill": 89,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 2,
+     "H": 9,
+     "N": 28.46,
+     "B": 24.58,
+     "fill": 86.4,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 2,
+     "H": 9,
+     "N": 29.31,
+     "B": 24.58,
+     "fill": 83.9,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 3,
+     "H": 9,
+     "N": 30.16,
+     "B": 28.12,
+     "fill": 93.2,
+     "ok": true
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [],
+   "owner": false,
+   "power": {
+    "n": -42,
+    "adv": -49,
+    "forBudget": -31.2,
     "played": 400,
     "games": 400,
     "lowSample": false

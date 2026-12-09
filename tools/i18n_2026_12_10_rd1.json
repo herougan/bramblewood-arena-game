@@ -1,0 +1,36 @@
+{
+ "cards": {
+  "Skylark": ["Alouette des champs", "Feldlerche", "Alondra", "Allodola", "Cotovia", "Skylark", "வானம்பாடி", "Branjangan", "云雀", "雲雀", "ヒバリ", "종다리"],
+  "Roe Deer": ["Chevreuil", "Reh", "Corzo", "Capriolo", "Corço", "Usang Roe", "ரோ மான்", "Rusa Roe", "狍子", "麅子", "ノロジカ", "노루"]
+ },
+ "flavor": {
+  "It sings all the way up, until it is a dot over the clover.": {
+   "fr": "Elle chante tout du long en montant, jusqu'à n'être qu'un point au-dessus du trèfle.",
+   "de": "Sie singt den ganzen Weg hinauf, bis sie ein Punkt über dem Klee ist.",
+   "es": "Canta durante todo el ascenso, hasta ser un punto sobre el trébol.",
+   "it": "Canta per tutta la salita, finché non è un puntino sopra il trifoglio.",
+   "pt": "Canta a subida inteira, até ser um ponto sobre o trevo.",
+   "tl": "Umaawit ito habang paakyat, hanggang maging tuldok na lang sa ibabaw ng klober.",
+   "ta": "மேலே ஏறும் வழியெல்லாம் பாடுகிறது, க்ளோவர் மேல் ஒரு புள்ளியாகும் வரை.",
+   "id": "Ia bernyanyi sepanjang naik, sampai jadi titik di atas semanggi.",
+   "zh-Hans": "它一路唱着往上飞，直到成为三叶草上空的一个小点。",
+   "zh-Hant": "牠一路唱著往上飛，直到成為三葉草上空的一個小點。",
+   "ja": "歌いながら空へ昇り、クローバーの上の点になるまでやめない。",
+   "ko": "끝까지 노래하며 올라가, 클로버 위의 작은 점이 된다."
+  },
+  "A bark in the hazel, a flash of white, and the glade is empty again.": {
+   "fr": "Un aboiement dans les noisetiers, un éclair blanc, et la clairière est de nouveau vide.",
+   "de": "Ein Bellen in der Hasel, ein weißes Aufblitzen, und die Lichtung ist wieder leer.",
+   "es": "Un ladrido entre los avellanos, un destello blanco, y el claro vuelve a quedar vacío.",
+   "it": "Un latrato tra i noccioli, un lampo bianco, e la radura è di nuovo vuota.",
+   "pt": "Um latido nas aveleiras, um clarão branco, e a clareira fica vazia outra vez.",
+   "tl": "Isang tahol sa hazel, isang kislap ng puti, at walang laman muli ang parang.",
+   "ta": "ஹேசலில் ஒரு குரைப்பு, ஒரு வெண்மின்னல், மீண்டும் வெறுமையான புல்வெளி.",
+   "id": "Gonggongan di semak hazel, kilatan putih, dan padang itu kosong lagi.",
+   "zh-Hans": "榛树丛里一声吠叫，一抹白影闪过，林间空地又空无一物。",
+   "zh-Hant": "榛樹叢裡一聲吠叫，一抹白影閃過，林間空地又空無一物。",
+   "ja": "ハシバミの茂みでひと声吠え、白いものがひらめき、空き地はまた空っぽになる。",
+   "ko": "개암나무 덤불에서 짖는 소리, 하얀 번뜩임, 그리고 빈터는 다시 텅 빈다."
+  }
+ }
+}
