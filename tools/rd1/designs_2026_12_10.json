@@ -1,0 +1,1026 @@
+{
+ "_about": "2026-12-10 (package RD1): the Maps 0-10 redesign, one entry per card: the fields set (patch), the history note, budget use before -> after (tools/budget3/lib_2026_12_03.js). Applied by tools/rd1/apply_2026_12_10.py.",
+ "cards": {
+  "elder-willow": {
+   "patch": {
+    "attack": 0,
+    "health": 38,
+    "effects": {
+     "regen": 1
+    },
+    "levelSkills": null,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "regen": 2
+      }
+     },
+     "9": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Guardian (premieres on Map 1) -> Regenerate: a willow regrows from any snapped branch; 0/42 -> 0/38, Regenerate 1, 2 at Level 7",
+   "readings": {
+    "before": {
+     "L1": 86,
+     "L3": 81,
+     "L10": 82,
+     "ok": true
+    },
+    "after": {
+     "L1": 83,
+     "L3": 78,
+     "L10": 77,
+     "ok": true
+    }
+   }
+  },
+  "thorn-shrike": {
+   "patch": {
+    "attack": 3,
+    "health": 4,
+    "effects": {
+     "flying": true
+    },
+    "levelSkills": {
+     "3": {
+      "foraging": 1
+     }
+    },
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "Pounce (Map 5) and Bleed (Map 6) off a Map 0 card -> Flying, Foraging 1 from Level 3: the butcher bird's larder of beetles hung on the thorns; 2/4 -> 3/4",
+   "readings": {
+    "before": {
+     "L1": 86,
+     "L3": 81,
+     "L10": 89,
+     "ok": true
+    },
+    "after": {
+     "L1": 76,
+     "L3": 80,
+     "L10": 87,
+     "ok": true
+    }
+   }
+  },
+  "jackrabbit-sprinter": {
+   "patch": {
+    "effects": {
+     "evasive": true
+    }
+   },
+   "note": "Swift (premieres on Map 2) -> Evasive: the jackrabbit's zigzag escape; stats kept",
+   "readings": {
+    "before": {
+     "L1": 91,
+     "L3": 91,
+     "L10": 95,
+     "ok": true
+    },
+    "after": {
+     "L1": 87,
+     "L3": 88,
+     "L10": 91,
+     "ok": true
+    }
+   }
+  },
+  "buck-brawler": {
+   "patch": {
+    "attack": 3,
+    "health": 13,
+    "effects": {
+     "speed": {
+      "kind": "swift"
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "note": "Stampede (Map 9) -> Swift, Map 2's premiere (SKDIST3): it kicks first; 4/15 -> 3/13 (Swift costs more than Stampede)",
+   "readings": {
+    "before": {
+     "L1": 98,
+     "L3": 92,
+     "L10": 96,
+     "ok": true
+    },
+    "after": {
+     "L1": 97,
+     "L3": 91,
+     "L10": 97,
+     "ok": true
+    }
+   }
+  },
+  "rot-swollen-carcass": {
+   "patch": {
+    "attack": 3,
+    "health": 11,
+    "effects": {
+     "swarm": true
+    },
+    "levelSkills": {
+     "3": {
+      "nursing": 1
+     }
+    },
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "nursing": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "note": "Spawner (Map 33) and On Perish spawn (Map 13) -> Swarm, Nursing 1 from Level 3 (2 at Level 7): a thousand maggots feeding in step, and they clean wounds (maggot therapy); 2/10 -> 3/11",
+   "readings": {
+    "before": {
+     "L1": 83,
+     "L3": 95,
+     "L10": 98,
+     "ok": true
+    },
+    "after": {
+     "L1": 69,
+     "L3": 75,
+     "L10": 76,
+     "ok": true
+    }
+   }
+  },
+  "baby-horned-capybara": {
+   "patch": {
+    "attack": 1,
+    "health": 7,
+    "effects": {
+     "inspiring": 1
+    },
+    "levelSkills": {
+     "3": {
+      "thorns": 1
+     }
+    },
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "thorns": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "On Ready self-buff (Map 16) -> Inspiring 1, Thorns 1 (its horns) from Level 3, 2 at Level 7: the calm rodent every animal sits beside; 2/8 -> 1/7",
+   "readings": {
+    "before": {
+     "L1": 96,
+     "L3": 90,
+     "L10": 98,
+     "ok": true
+    },
+    "after": {
+     "L1": 76,
+     "L3": 87,
+     "L10": 94,
+     "ok": true
+    }
+   }
+  },
+  "bog-behemoth": {
+   "patch": {
+    "attack": 6,
+    "health": 24,
+    "effects": {
+     "guardian": true,
+     "tide": 2
+    },
+    "levelSkills": null,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "9": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "note": "On Ready self-buff (Map 16) and Taunt (Map 10) -> Guardian, Tide 2 (3 at Level 7): it holds the deepest mud; 5/22 -> 6/24",
+   "readings": {
+    "before": {
+     "L1": 92,
+     "L3": 88,
+     "L10": 94,
+     "ok": true
+    },
+    "after": {
+     "L1": 97,
+     "L3": 93,
+     "L10": 99,
+     "ok": true
+    }
+   }
+  },
+  "fire-salamander": {
+   "patch": {
+    "effects": {
+     "poisonBarbs": 1,
+     "regen": 2
+    },
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "regen": 3
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "poisonBarbs": 2
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "regen": 4
+      }
+     }
+    }
+   },
+   "note": "Arrow (Flaming) (fire starts on Map 20) -> Thorns {poison} (Poison Barbs) 1, 2 at Level 7, Regenerate 2 -> 3 -> 4: a real fire salamander's skin is toxic and it regrows lost limbs; stats kept",
+   "readings": {
+    "before": {
+     "L1": 99,
+     "L3": 92,
+     "L10": 95,
+     "ok": true
+    },
+    "after": {
+     "L1": 83,
+     "L3": 77,
+     "L10": 85,
+     "ok": true
+    }
+   }
+  },
+  "leopard-slug": {
+   "patch": {
+    "health": 9,
+    "effects": {
+     "nocturnal": 1
+    },
+    "levelSkills": {
+     "2": {
+      "foraging": 1
+     }
+    },
+    "levelBonus": {
+     "5": {
+      "skills": {
+       "nocturnal": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 3
+      }
+     }
+    }
+   },
+   "note": "Carrion (Map 11) -> Foraging 1 from Level 2: it grazes the hollow's mushrooms by night; Nocturnal kept; 2/8 -> 2/9",
+   "readings": {
+    "before": {
+     "L1": 100,
+     "L3": 93,
+     "L10": 100,
+     "ok": true
+    },
+    "after": {
+     "L1": 89,
+     "L3": 93,
+     "L10": 100,
+     "ok": true
+    }
+   }
+  },
+  "millipede-hauler": {
+   "patch": {
+    "effects": {
+     "armor": 1
+    },
+    "levelSkills": {
+     "3": {
+      "delivery": 1
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "armor": 2
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "On Perish spawn (Map 13) -> Armor 1 (2 at Level 7) from Level 1, Delivery 1 from Level 3: the armoured cart that hauls for the ants; stats kept",
+   "readings": {
+    "before": {
+     "L1": 96,
+     "L3": 89,
+     "L10": 94,
+     "ok": true
+    },
+    "after": {
+     "L1": 86,
+     "L3": 88,
+     "L10": 89,
+     "ok": true
+    }
+   }
+  },
+  "bison-bulldozer": {
+   "patch": {
+    "levelSkills": null,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "pounce": 2
+      }
+     },
+     "8": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Cleave {Bulldoze} (Map 18) dropped: Pounce 1 (2 at Level 7) and Stampede carry the charge; health step moved to Level 8",
+   "readings": {
+    "before": {
+     "L1": 93,
+     "L3": 86,
+     "L10": 89,
+     "ok": true
+    },
+    "after": {
+     "L1": 93,
+     "L3": 86,
+     "L10": 84,
+     "ok": true
+    }
+   }
+  },
+  "bog-leech": {
+   "patch": {
+    "attack": 3,
+    "health": 7,
+    "effects": {
+     "parasite": true
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "Sap (Leech premieres on Map 16) -> Parasite (Map 7): it rides its host and drains it, healing as it feeds; 2/7 -> 3/7",
+   "readings": {
+    "before": {
+     "L1": 91,
+     "L3": 91,
+     "L10": 92,
+     "ok": true
+    },
+    "after": {
+     "L1": 86,
+     "L3": 86,
+     "L10": 88,
+     "ok": true
+    }
+   }
+  },
+  "briarback-hedgehog": {
+   "patch": {
+    "effects": {
+     "guardian": true,
+     "thorns": 1
+    }
+   },
+   "note": "Taunt (premieres on Map 10) -> Guardian: it curls in the roots in front of its friends; Thorns kept; stats kept",
+   "readings": {
+    "before": {
+     "L1": 96,
+     "L3": 89,
+     "L10": 94,
+     "ok": true
+    },
+    "after": {
+     "L1": 94,
+     "L3": 88,
+     "L10": 93,
+     "ok": true
+    }
+   }
+  },
+  "fungal-colossus": {
+   "patch": {
+    "levelSkills": null,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     }
+    }
+   },
+   "note": "On Perish spawn (Map 13) at Level 5 dropped: Bloom and Guardian stay; a health step at Level 5",
+   "readings": {
+    "before": {
+     "L1": 95,
+     "L3": 89,
+     "L10": 90,
+     "ok": true
+    },
+    "after": {
+     "L1": 95,
+     "L3": 89,
+     "L10": 78,
+     "ok": true
+    }
+   }
+  },
+  "gallery-orb-weaver": {
+   "patch": {
+    "attack": 2,
+    "health": 10,
+    "effects": {
+     "strangle": 1
+    },
+    "levelSkills": {
+     "2": {
+      "reach": true
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "strangle": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "note": "Web (Map 18) and On Kill buff (Map 16) -> Constrict (strangle) 1, 2 at Level 7, Reach from Level 2: it wraps what its web catches, flyers too; 3/10 -> 2/10",
+   "readings": {
+    "before": {
+     "L1": 91,
+     "L3": 85,
+     "L10": 92,
+     "ok": true
+    },
+    "after": {
+     "L1": 89,
+     "L3": 87,
+     "L10": 95,
+     "ok": true
+    }
+   }
+  },
+  "puddle-hopper": {
+   "patch": {
+    "attack": 1,
+    "health": 5,
+    "effects": {
+     "tide": true,
+     "pierce": 3
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     }
+    }
+   },
+   "note": "Intimidate (Map 19) dropped: Tide and Pierce 3 (4 at Level 7) stay; 1/4 -> 1/5",
+   "readings": {
+    "before": {
+     "L1": 78,
+     "L3": 73,
+     "L10": 98,
+     "ok": true
+    },
+    "after": {
+     "L1": 68,
+     "L3": 71,
+     "L10": 81,
+     "ok": true
+    }
+   }
+  },
+  "quillguard": {
+   "patch": {
+    "levelSkills": null,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "thorns": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "Cleave {Bulldoze} (Map 18) at Level 5 dropped: Thorns 1 (2 at Level 7) and Guardian stay",
+   "readings": {
+    "before": {
+     "L1": 95,
+     "L3": 89,
+     "L10": 97,
+     "ok": true
+    },
+    "after": {
+     "L1": 95,
+     "L3": 89,
+     "L10": 90,
+     "ok": true
+    }
+   }
+  },
+  "willow-o-wisp": {
+   "patch": {
+    "attack": 2,
+    "health": 9,
+    "effects": {
+     "nocturnal": 1,
+     "evasive": true
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "nocturnal": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "Smoke Bomb (Map 27) -> Evasive: the light you never catch; Nocturnal kept; 3/9 -> 2/9",
+   "readings": {
+    "before": {
+     "L1": 97,
+     "L3": 91,
+     "L10": 100,
+     "ok": true
+    },
+    "after": {
+     "L1": 92,
+     "L3": 86,
+     "L10": 96,
+     "ok": true
+    }
+   }
+  },
+  "banana-slug": {
+   "patch": {
+    "effects": {
+     "slow": true,
+     "taunt": true
+    },
+    "levelSkills": {
+     "2": {
+      "regen": 1
+     }
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "regen": 2
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "note": "Carrion (Map 11) -> Taunt, Map 10's premiere (SKDIST3): the bright yellow slug everything goes for first and drops; Slow and Regenerate (Level 2) kept",
+   "readings": {
+    "before": {
+     "L1": 77,
+     "L3": 87,
+     "L10": 99,
+     "ok": true
+    },
+    "after": {
+     "L1": 73,
+     "L3": 83,
+     "L10": 93,
+     "ok": true
+    }
+   }
+  },
+  "roosevelt-elk": {
+   "patch": {
+    "effects": {
+     "overwhelm": true
+    },
+    "levelSkills": {
+     "3": {
+      "inspiring": 1
+     }
+    },
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "inspiring": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "Cleave {Bulldoze} (Map 18) -> Inspiring 1 from Level 3, 2 at Level 7: the bugle that calls the herd; Stampede kept; health steps to Levels 5 and 8",
+   "readings": {
+    "before": {
+     "L1": 97,
+     "L3": 94,
+     "L10": 95,
+     "ok": true
+    },
+    "after": {
+     "L1": 89,
+     "L3": 97,
+     "L10": 98,
+     "ok": true
+    }
+   }
+  },
+  "myxozoan": {
+   "patch": {
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "note": "listed on Map 7 (your 12-08 sheet); over its band at Level 7-10: the Level 7 Attack step -> a Level 9 Health step",
+   "readings": {
+    "before": {
+     "L1": 97,
+     "L3": 97,
+     "L10": 105,
+     "ok": false
+    },
+    "after": {
+     "L1": 97,
+     "L3": 97,
+     "L10": 88,
+     "ok": true
+    }
+   }
+  },
+  "skylark": {
+   "patch": {
+    "name": "Skylark",
+    "rarity": "common",
+    "cost": 0,
+    "wait": 1,
+    "attack": 2,
+    "health": 5,
+    "effects": {
+     "flying": true
+    },
+    "levelSkills": {
+     "2": {
+      "speed": {
+       "kind": "swift"
+      }
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "note": "",
+   "readings": {
+    "before": null,
+    "after": {
+     "L1": 77,
+     "L3": 90,
+     "L10": 91,
+     "ok": true
+    }
+   }
+  },
+  "roe-deer": {
+   "patch": {
+    "name": "Roe Deer",
+    "rarity": "uncommon",
+    "cost": 1,
+    "wait": 1,
+    "attack": 2,
+    "health": 6,
+    "effects": {
+     "stealth": true
+    },
+    "levelSkills": {
+     "2": {
+      "evasive": true
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "",
+   "readings": {
+    "before": null,
+    "after": {
+     "L1": 83,
+     "L3": 87,
+     "L10": 89,
+     "ok": true
+    }
+   }
+  },
+  "water-shrew": {
+   "patch": {
+    "levelSkills": {
+     "2": {
+      "pounce": 1
+     },
+     "6": {
+      "poison": 1
+     }
+    }
+   },
+   "note": "owner card, skills kept: Venomous learnt at Level 6 (was 3; Level 3-4 were over the cap); Level 1 and Level 10 unchanged",
+   "readings": {
+    "before": {
+     "L1": 73,
+     "L3": 107,
+     "L10": 99,
+     "ok": false
+    },
+    "after": {
+     "L1": 73,
+     "L3": 81,
+     "L10": 99,
+     "ok": true
+    }
+   }
+  },
+  "cypress-root-lurker": {
+   "patch": {
+    "attack": 2,
+    "health": 11
+   },
+   "note": "owner card, skills kept: 3/11 -> 2/11 (over at Levels 1-2; Strangle's price is flat, so Attack carries the fit); Level 10 2/14",
+   "readings": {
+    "before": {
+     "L1": 110,
+     "L3": 102,
+     "L10": 94,
+     "ok": false
+    },
+    "after": {
+     "L1": 97,
+     "L3": 91,
+     "L10": 85,
+     "ok": true
+    }
+   }
+  },
+  "crocodile-ambusher": {
+   "patch": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "6": {
+      "skills": {
+       "strangle": 2
+      }
+     },
+     "8": {
+      "skills": {
+       "bleed": 2
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "strangle": 3
+      }
+     }
+    }
+   },
+   "note": "owner card, skills kept: Constrict learnt at Level 6 (was 5), Bleed 2 at Level 8, Level 10 strangle 3 and 4/14 (was 5, 5/15: Levels 5-10 were over the cap, 111% at Level 10)",
+   "readings": {
+    "before": {
+     "L1": 95,
+     "L3": 92,
+     "L10": 111,
+     "ok": false
+    },
+    "after": {
+     "L1": 95,
+     "L3": 92,
+     "L10": 98,
+     "ok": true
+    }
+   }
+  },
+  "compost-grub": {
+   "patch": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "1": {
+      "attack": 1
+     },
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "note": "owner card, skills kept: Level 0 2/5 -> 1/5 with +1 Attack at Level 1, so the Level 1 card is still 2/5 (Level 0 was 112%)",
+   "readings": {
+    "before": {
+     "L0": 112,
+     "L1": 98,
+     "L3": 98,
+     "L10": 95,
+     "ok": false
+    },
+    "after": {
+     "L0": 86,
+     "L1": 98,
+     "L3": 98,
+     "L10": 95,
+     "ok": true
+    }
+   }
+  },
+  "purple-sea-urchin": {
+   "patch": {},
+   "note": "listed on Map 3, Pebble Beach (your 12-08 sheet); Tide (a Map 0 light) is featured on Map 3 in SKDIST3; numbers kept",
+   "readings": {
+    "before": {
+     "L1": 88,
+     "L3": 97,
+     "L10": 95,
+     "ok": true
+    },
+    "after": {
+     "L1": 88,
+     "L3": 97,
+     "L10": 95,
+     "ok": true
+    }
+   }
+  }
+ }
+}

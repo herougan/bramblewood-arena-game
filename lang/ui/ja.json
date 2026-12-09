@@ -4950,5 +4950,7 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1}が{v2}を持ち上げたが、挟まれていてその場で揺れるだけ。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1}が{v2}を{v3}へ隣のユニットに叩きつけた！",
  "＋ Add": "＋ 追加",
- "＋ Befriend": "＋ 友だちになる"
+ "＋ Befriend": "＋ 友だちになる",
+ "It sings all the way up, until it is a dot over the clover.": "歌いながら空へ昇り、クローバーの上の点になるまでやめない。",
+ "A bark in the hazel, a flash of white, and the glade is empty again.": "ハシバミの茂みでひと声吠え、白いものがひらめき、空き地はまた空っぽになる。"
 }

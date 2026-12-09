@@ -153,7 +153,11 @@
   "2026-12-06 (BIOME2-C): roosevelt-elk and banana-slug join mr, snowcock and himalayan-jumping-spider join m21 (new cards; the lists were thin after the moves).",
   "2026-12-06 CIV2 mh (Map 9) cards: + terrier-pup, + land-tiller (the Briar Glade is the one civilised map of 0-20: a farm terrier and a mouse at the plough; owner 12-06 21:44 item 6)",
   "2026-12-10 RD0 m22 cards: + bramblewood-macaque (your sheet's Rimefire Springs: Bramblewood Macaque, the snow monkey (was on its special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
-  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")"
+  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD1 mb cards: + purple-sea-urchin (your sheet's Pebble Beach (Map 3); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD1 m8 cards: + myxozoan (your sheet's Sable Swampmire (Map 7); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD1 mq cards: + skylark (new card, your sheet's \"+ Skylark\" (Map 2); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD1 mh cards: + roe-deer (new card, your sheet's \"+ Roe Deer\" (Map 9); owner 12-10 00:23 \"reassign ALL the cards\")"
  ],
  "maps": {
   "m1": {
@@ -250,7 +254,8 @@
     "cottontail",
     "robin-redbreast",
     "dormouse",
-    "jay-pilferer"
+    "jay-pilferer",
+    "skylark"
    ],
    "submaps": {},
    "special": [
@@ -292,7 +297,8 @@
     "duck-paddler",
     "hedgerow-shrew",
     "robin-redbreast",
-    "collector-urchin"
+    "collector-urchin",
+    "purple-sea-urchin"
    ],
    "submaps": {
     "mg": [
@@ -406,7 +412,8 @@
     "pond-algae",
     "constrictor-coil",
     "crocodile-ambusher",
-    "swamp-alligator"
+    "swamp-alligator",
+    "myxozoan"
    ],
    "submaps": {
     "mm": [
@@ -480,7 +487,8 @@
     "barrow-leech-bat",
     "hedgerow-shrew",
     "terrier-pup",
-    "land-tiller"
+    "land-tiller",
+    "roe-deer"
    ],
    "submaps": {},
    "special": []
