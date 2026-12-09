@@ -38,7 +38,7 @@ async function browser() {
     await ctx.route('**/*', r => /^(file|data|blob):/.test(r.request().url()) ? r.continue() : r.abort());
     const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 200)));
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
-    await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+    await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500); await pg.evaluate("Promise.all([ensureGroup('admin'), ensureGroup('pack')])"); // 2026-12-09 (package LOAD2): these calls read a result at once, so the deferred screen groups load first
 
     // emoji and the picker
     const E = await pg.evaluate(() => ({ c: SKILL_ICON.constrict, s: SKILL_ICON.swift, p: SKILL_ICON.onDeathSpawn, pick: /value="swift"/.test(skillRowHTML({ key: 'daunt' }, 0, 'passive', null)) }));

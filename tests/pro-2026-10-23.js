@@ -195,7 +195,7 @@ async function browser(){
     await pg.addInitScript(INIT + "window.__proSetup = true;");
     // the deck: the tutorial's otters (a legal deck) before the deep link fires (load + 1.5 s)
     await pg.addInitScript("window.addEventListener('load', ()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); claimTutorialWin('otters'); window.deckSizeOkOrWarn = ()=> true; saveEnergyState({current: 40, lastRegenAt: Date.now()}); }catch(e){ window.__setupErr = String(e); } });");
-    await pg.goto(URL + (hash || ''), {waitUntil: 'domcontentloaded', timeout: 90000}); await pg.waitForTimeout(3500); return [ctx, pg]; };
+    await pg.goto(URL + (hash || ''), {waitUntil: 'domcontentloaded', timeout: 90000}); await pg.waitForTimeout(3500); await pg.evaluate("Promise.all([ensureGroup('admin'), ensureGroup('pack')])"); /* 2026-12-09 (package LOAD2): these calls read a result at once, so the deferred screen groups load first */ return [ctx, pg]; };
   try{
     // ---- the deep link
     { const [ctx, pg] = await open('#pro=3-PRO-1');

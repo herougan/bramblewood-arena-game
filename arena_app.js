@@ -22844,6 +22844,18 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
+// 2026-12-09 (package LOAD2): whole screens the first minute never opens (card / skirmish / raid editors, Admin, the pack opening, card text, raid claim) are built as
+// assets/js/grp-<name>.<hash>.js (tools/build/split_groups.js, groups in tools/build/load_groups.json). In the shipped page each entry function is a stub that awaits
+// ensureGroup(name) and then calls the real one the group script declares (a later script's function declaration replaces the stub). A source / inline build has no URLs: nothing moves.
+const BW_GROUP_URLS = /*BW-GROUP-URLS*/{}/*BW-GROUP-URLS-END*/, BW_GROUP_PENDING = {};
+function ensureGroup(name, retry){
+  if(!BW_GROUP_URLS[name]) return Promise.resolve();
+  return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
+    const s = document.createElement('script'); s.src = BW_GROUP_URLS[name];
+    s.onload = ()=> res();
+    s.onerror = ()=>{ delete BW_GROUP_PENDING[name]; s.remove(); if(retry === 0) rej(new Error('script group did not load: ' + name)); else setTimeout(()=> ensureGroup(name, 0).then(res, rej), 700); }; // one retry: a pack opening waits on this
+    document.head.appendChild(s); }));
+}
 openCardEditor = bwGate(['skill-costs'], openCardEditor); renderEditor = bwGate(['skill-costs'], renderEditor); renderStatBudget = bwGate(['skill-costs'], renderStatBudget);
 renderAdmin = bwGate(['ref-decks'], renderAdmin); startProFight = bwGate(['ref-decks'], startProFight); pl2ProPreview = bwGate(['ref-decks'], pl2ProPreview);
 checkSkirmishCurve = bwGate(['ref-decks'], checkSkirmishCurve); runSkirmishCurveCheck = bwGate(['ref-decks'], runSkirmishCurveCheck);
