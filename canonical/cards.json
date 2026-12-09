@@ -10284,7 +10284,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 4,
     "archetypes": [
       "Frost"
     ],
@@ -10312,23 +10312,20 @@
       "tier": 4,
       "map": "mt"
     },
-    "creatorNote": "2026-10-19 retune (v5 L/10): was 2/3 (well under: 2A+H+S 41.8% -> 65.7% of N 25.11). 2026-10-19 halve (BF5): was 3/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/3. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/4 -> 2/5. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/5 (cap-1 use 0.94 of N under 2A + H, 1.02 under 3A + H, now 0.93). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Evasive, Frostbite 1 (was {\"evasive\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/4 -> 2/4 (Level 10 3/8 -> 3/7); frostbite 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 93% L3 86% L10 109%!. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): retune: under band at Map 25's term (its Undercroft list is out of play; read there); 2/4 evasive, frostbite 1 -> 2/6 evasive, frostbite 1.",
+    "creatorNote": "2026-10-19 retune (v5 L/10): was 2/3 (well under: 2A+H+S 41.8% -> 65.7% of N 25.11). 2026-10-19 halve (BF5): was 3/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/3. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/4 -> 2/5. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/5 (cap-1 use 0.94 of N under 2A + H, 1.02 under 3A + H, now 0.93). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Evasive, Frostbite 1 (was {\"evasive\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/4 -> 2/4 (Level 10 3/8 -> 3/7); frostbite 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 93% L3 86% L10 109%!.",
     "unattainable": true,
     "levelBonus": {
-      "3": {
-        "health": 1
-      },
-      "6": {
-        "attack": 1,
+      "4": {
         "health": 1
       },
       "7": {
+        "health": 2,
         "skills": {
           "frostbite": 2
         }
       },
-      "9": {
-        "health": 1
+      "10": {
+        "attack": 1
       }
     }
   },
