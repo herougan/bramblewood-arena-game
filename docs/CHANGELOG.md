@@ -1,3 +1,8 @@
+## 2026-12-09 Package SKDIST3 (design) - duplicates merged as kinds, the owner's Codex picks over Maps 0-40, one extra per element (docs only)
+- `docs/design/skdist3-2026-12-09.md`: 26 duplicate groups across all skills (keep / merge as kinds / retire, one line each); the owner's 119 picks (Magpie out) are 79 distinct skills, 80 rows with Bounty back; the spread puts 56 premieres on Maps 0-20 and 24 on 21-40, at most two new skills a map wherever one was placed (kinds ride free; the owner's Maps 0, 1, 3, 17, 18 keep theirs); the cave row inside 0-20 (Keen Sense 12, Leech 16); Corrode retired.
+- Elements, what the engine does today and one extra each: fire Burn, water Wet (+1 from frost too), shock arcs (Electricity's rule), frost Freeze, acid eats protection (1 Armor a hit for the fight, double to Structures), poison stacks, decay stops healing.
+- `docs/design/skdist3-2026-12-09.tsv`: one row per distinct pick (marker, family, merged from, proposed and current premiere, band, note). Decisions SKDIST3-1, SKDIST3-2, ELEM1-1; `docs/decisions.md` regenerated. No card, engine or price changed.
+
 ## 2026-12-09 Package SKILLLIST2 - the Codex's Planned chapter gains the owner's 12 SKILLGAP1 picks (data and text only)
 - `PLANNED_SKILLS` (`arena_app.js`): Fight or Flight, Sniff Out N, Shoo, Burrow Back, Burrs N, Trailblaze N, Magpie, Gorge, Mentor N, Hush, Clean Kill, Muffle (no favourite star, no TBC). Codex-only: not on any card, not in the engine, the editor or the seen counts. Shoo carries a code note that the owner checks it doesn't feel like Exile.
 - 12 TX keys `ui.codexsk1-<id>` with all 12 packs (`tools/i18n_2026-12-09_skilllist2.json`; tl / ta / ja / ko are drafts until a native reads them). Maps for Gorge, Clean Kill and Muffle read "to be set".

@@ -1,0 +1,81 @@
+Marker	Skill	Key	Family (if merged)	Merged from	Proposed premiere map	Band (0-20 / 21-40)	Current premiere	Note
+1	Diurnal / Nocturnal	diurnal	Time of day: kinds day, night, both	Nocturnal, Crepuscular	0	0-20	0	Diurnal light on 0, Nocturnal light on 1, Crepuscular rides on 1 (Twilight)
+1	Evasive	evasive			0	0-20	0	your pick 16 = featured there
+1	Flying	flying			0	0-20	0	light
+1	Foraging	foraging			0	0-20	0	
+1	Regenerate / Nursing	regen	Heal: who self (Regenerate), an ally (Nursing)	Nursing, Regenerate	0	0-20	0	Nursing rides on 1
+1	Swarm	swarm			0	0-20	0	
+1	Tide	tideGrant			0	0-20	0	light
+1	Inspiring	inspiring			1	0-20	1	
+1	Slow	slow			1	0-20	1	drawback light
+1	Thorns	thorns	Thorns: kinds poison (Poison Barbs), grows (Durian)	Poison Barbs, Durian	1	0-20	1	Poison Barbs rides from 8
+1	Venomous	poison			1	0-20	1	your pick 7 = featured
+1	Swift	swift	Speed: kinds swift, around (Hasten)	Hasten	2	0-20	2	Hasten = Speed {around}, rides 30 (your pick)
+1	Armor	armor			3	0-20	3	
+1	Pierce	pierce			3	0-20	3	your pick 13 = featured
+1	Shield	shield			3	0-20	3	
+1	Delivery	delivery	Delivery: kinds every round + res	Forestry, Quarrying, Prospecting	4	0-20	3	every-round kinds ride: Lumber past 40 (your 12-05), Stone and Gold off 0-20 (ECONSK1)
+1	Arrow	arrow	Arrow: kinds type (fire, ice), aim open, pin	Arrow (Flaming), Arrow (Ice), Snipe, Bola	5	0-20	5	Flaming rides from 8, Snipe 17, Ice 22; Snipe = Arrow {aim: open}, Bola = Arrow {pin}; your bolt picks ride as bolt kinds
+1	Pounce	pounce	Pounce {shock, random} = Lightning	Lightning	5	0-20	4	Lightning rides from 12 (Electricity)
+1	Ambush	ambush			6	0-20	6	your pick 6 (sheet had 21)
+1	Bleed	bleed			6	0-20	5	your pick 6 (sheet 6)
+1	Constrict	constrict	Strangle {hold: full}		7	0-20	6	sheet 7; your pick 6 (6 holds Bleed + Ambush)
+1	Parasite	parasite			7	0-20	7	
+1	Bloom	bloomCopy			8	0-20	4	sheet 8 (the Puffball)
+1	Powders	poisonPowder	Powders	Poison Powder, Paralysis Powder	8	0-20	8	Paralysis Powder rides from 9 (your pick)
+1	Recoil	recoil			9	0-20	9	drawback, a light (as Slow)
+1	Stampede	overwhelm			9	0-20	2	sheet 9 (bison)
+1	Taunt	taunt			10	0-20	8	sheet 10; your pick 34 = featured
+1	Twin Strike	twinStrike	Twin Strike {every 2, then Stunned} = Coffee	Coffee	10	0-20	10	your pick 10 (sheet had 28); Frenzy rides 28
+1	Carrion	carrion	Carrion {action}	Harbinger	11	0-20	8	your Harbinger pick 11; Harbinger = Carrion {Empower} (built ENGSK1208); 10 holds Taunt + Twin Strike
+1	Illuminate	illuminate			11	0-20	11	
+1	Crab Claws	crabClaws			12	0-20	12	Special (Fiddler Crab), not counted; your pick 3: Map 3 already has 3
+1	Keen Sense	keenSense	Keen Sense {sees: dark}	Darksight	12	0-20	31 (game 33)	cave row inside 0-20 (your 12-07); before Ink on 14, which it answers
+1	Cleave	sweep	Cleave: kinds Fork, Trident, Octolash, Bulldoze	Bulldoze, Fork, Trident, Octolash	13	0-20	8a (Octolash, Special); Bulldoze 9; Cleave 16	Fork opens the family on 13 (sheet); Cleave 16, Bulldoze 18 (your pick), Octolash stays a Special
+1	Spawn	spawnCard	Spawn: kinds half copy (Offspring), Log Wall (Bulwark)	Bulwark, Offspring	13	0-20	7	On Perish opens it on 13 (sheet); Offspring rides 23, Bulwark 30
+1	Wave	wave			14	0-20	14	
+1	Cure	cure			15	0-20	6	sheet 15 (Cleaner Wrasse); your pick 7 (7 holds Parasite + Constrict)
+1	Stun	stunOnHit	Stun: kinds On Hit (Paralyze), stone (Petrify)	Paralyze, Petrify	15	0-20	none (Stun On Emerge: sheet 40)	"your pick ""Stun"" on 15; paralysis = stun (REDESIGN3-1)"
+1	Leech	sap			16	0-20	7	cave row inside 0-20 (your 12-07); sheet had 33; 7 is full
+1	Carnage	carnage	Empower threshold kind (your sheet)		17	0-20	17	rides as an Empower kind (sheet 17)
+1	Exploit	exploit			17	0-20	11	sheet 17
+1	Mighty	mighty	Mighty token: Embolden gives it, Mighty has it	⬆️ Embolden, 💀 Embolden	17	0-20	17	Embolden rides from 22
+1	Siege	siege	Siege {every hit} = Puncture	Puncture	17	0-20	17	Puncture rides from 28 (your sheet)
+1	Pack	pack			18	0-20	18	your pick 22 = featured
+1	Sturdy	sturdy	Sturdy token: Harden gives it, Sturdy has it	⬆️ Harden, 💀 Harden	18	0-20	18	Harden rides 22
+1	Web	web			18	0-20	8	sheet 18 (orb-weavers)
+1	Intimidate	intimidate			19	0-20	6	your pick 19; 6 holds Bleed + Ambush; 19 lost Corrode
+1	Rage	rage	Rage: kinds at 25% (Desperado), of bramble (Last Stand)	Desperado, Last Stand	20	0-20	none (sheet 45)	Desperado opens it on 20 (your pick); plain Rage rides 36 (your pick)
+1	Freeze	freeze			21	21-40	none	frost's own hold (ELEM1-1); the first ice map
+1	Embrittle	brittle	Fragile token: Embrittle gives it, Fragile has it	Fragile	22	21-40	24 (game 28)	Rend (Walrus, 22) becomes Embrittle; the x2-taken token is Fragile
+1	Enfeeble	enfeeble	Feeble token: Enfeeble gives it, Feeble has it	Feeble, ⬆️ Enfeeble, 💀 Enfeeble	23	21-40	7	x0.5 stays off 0-20 (ENG50); sheet 23 (Arc Bat); Stagger folds in
+1	Immolation	immolation	Immolation {fuse} = Dynamite	Dynamite	24	21-40	none (Dynamite 46, game 41)	Rimeheart Mammoth; Dynamite rides to the sappers
+1	Wither	wither	Wither {1 round} = Wound		24	21-40	none (sheet 43)	Wound (24) folds in as its short kind; decay's extra (ELEM1-1)
+1	Fletcher	fletcher	Attunement {arrows}		26	21-40	26	Special (Owl Fletcher)
+1	Anchor	anchor			27	21-40	27	kept; your pick shows 15: say if it should premiere there
+1	Devour	devour			28	21-40	none	Pit Glutton; 0-20 has no free slot
+1	Masonry	masonry			32	21-40	none	Stone stays off 0-20 (ECONSK1)
+1	Immunity	immunity			38	21-40	38 (game 30)	
+2	Esprit	esprit			1	0-20	none	faction kin skill, not counted (your sheet)
+2	Plunder	plunder	Plunder {gear} = Pickpocket	Pickpocket	2	0-20	2	Pickpocket is Disarm's rule today
+2	Reach	reach			4	0-20	4	
+2	Broodmother	broodkeeper			11	0-20	11	Special (Wolf Spider)
+2	Dogfighter	dogfighter	Cull: kinds flying (Dogfighter), leaders (King Slayer)	King Slayer	12	0-20	5	rides free on 12a (sheet); King Slayer rides
+2	Ink	ink	On Struck x Blind		14	0-20	planned	your pick 14; Inked = Blind; Keen Sense can't be Blinded (built)
+2	Gorge	gorge			26	21-40	planned	marmots fatten for winter; the key gorge today is the Parasite's second feed (BAND1: call that Fester)
+2	Smoke Bomb	smokeBomb			27	21-40	none	your pick 27
+2	Boomerang	boomerang			33	21-40	none (sheet past 50)	Howler Monkey
+2	Fortify	fortify	Fortify {Armor N}	Fortify: +1 Armor	40	21-40	none	the finale braces the bramble
+2	Loyal	loyal			40	21-40	46 (game 41)	with Natural Leader
+3	Herbalist	herbalist			14	0-20	14	Special (Eastern Newt, 14a)
+3	Dry	dry			19	0-20	19	light
+3	Momentum	momentum			22	21-40	22	
+3	Mimic	mimic			33	21-40	none	jungle mimics, before Warning Colours (36)
+3	Chilli	chilli			37	21-40	none (sheet past 50)	ash and fire
+3	Earthquake	earthquake			39	21-40	none	Tremors
+3	Natural Leader	leader			40	21-40	none	a flag, a light beside Loyal
+4	Rampart	rampart	Guardian {guards: bramble}		4	0-20	4	rides free as a Guardian kind (Riverworks Bastion); sheet had past 40
+4	Hibernate	hibernate	Weather state {cold}		25	21-40	none	rides as the weather states' cold kind
+4	Rainmaker	rainmaker			28	21-40	none	monsoon bamboo
+4	Lone Wolf	loneWolf	Formation {empty slots}		30	21-40	46 (game 41)	rides with Formation (BAND1, 30)
+added	Bounty	bounty	Delivery ⬆️ kind (proposal)		29	21-40	46 (game 41)	added back (owner 23:13 #1; sheet 44): ⬆️ Delivery the enemy collects when it dies; with your Delivery forms

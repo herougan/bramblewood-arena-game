@@ -4,6 +4,27 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
+- Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
+  - a) Apply all
+  - b) Only the merges inside my picks
+  - c) All but the ones I strike
+- **Default:** a
+
+**SKDIST3-2. Spread your picks over Maps 0-40** · Decide · Skills · asked 2026-12-09
+- 79 distinct picks + Bounty: 56 premiere on Maps 0-20, 24 on 21-40. At most two new a map where I placed one; kinds ride free; your Maps 0, 1, 3, 17, 18 keep theirs. Moves: Ambush 6, Twin Strike 10, Carrion 11, Keen Sense 12, Ink 14, Stun 15, Leech 16, Intimidate 19, Rage 20, Freeze 21, Embrittle 22, Wither and Immolation 24, Bounty 29, Fortify and Loyal 40.
+  - a) Take the spread
+  - b) Take it, but Intimidate stays on 6 and Ambush goes to 21
+  - c) I'll edit the TSV
+- **Default:** a
+
+**ELEM1-1. One extra per element** · Decide · Skills · asked 2026-12-09
+- Fire: Burn (built), and fire thaws Frozen. Water: Wet (built), now +1 from frost as well as shock. Shock: each hit arcs 1 to a unit beside its target, chaining through Wet units; Shocked folds into Fragile. Frost: Freeze (built). Acid: each hit takes 1 Armor for the fight (in place of Corrode) and deals double to Structures. Poison: stacks (built). Decay: a Decaying unit can't heal; its Attack loss goes.
+  - a) All seven
+  - b) All but water's frost bonus
+  - c) Acid and decay now, the rest later
+- **Default:** a
+
 **ARMOURER2-1. Armourer: one name, a defence and an attack kind** · Decide · Skills · asked 2026-12-09
 - One family keeps the pool lean. Mentor N – Guard: each ally you play comes in with +0/+N (today's Armourer). Mentor N – Fang: +N/+0. Same rule as now: only while it is Ready; summons don't count.
   - a) Mentor – Guard / Fang
