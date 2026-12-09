@@ -2072,10 +2072,8 @@
     "cost": 3,
     "wait": 5,
     "attack": 0,
-    "health": 38,
-    "effects": {
-      "regen": 1
-    },
+    "health": 42,
+    "effects": {},
     "flavor": "Roots older than the castle it now leans protectively over, and just as slow to give anything up.",
     "locked": true,
     "archetypes": [
@@ -2096,19 +2094,16 @@
       "id": "m1",
       "node": "0-1"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 0-B-4 The Old Bramble (boss, The Old Bramble) (it fights there; 1 fight(s) field it). 2026-10-19 halve (BF5): was 9/48. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/23. 2026-10-21 (owner 18:52: \"Structures have no attack.\"): was 5/29, Attack 0. Health not re-fitted yet (action item N21-12). 2026-10-21 TR (re-fit by formula): was 0/29. 2026-10-21 human pass I (owner's hub skill costs): 0/39 -> 0/30. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 0/30 -> 0/36. 2026-10-26 (package ENG10): type Flora/Structure -> Tree/Structure (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-11-03 (package ENG22, owner DESIGN1-6: \"Maybe call it Delivery {}, like Stockpile {}\"): onReadyGold 1 (every Ready turn) -> Delivery {Lumber x1}, every turn (deliveryEvery), same amount and timing. 2026-11-09 ENG40 (owner 23:07: \"Flora are not elementals! We haven't designed a nature elemental yet.\"): species Elemental -> Plant (Flora phylum). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m1:0-1 (was chipmunk-skirmisher: first listed on mc (Map 3), not m1); a new card of that map, picked at random (seeded) inside the fight's common cap 2026-11-18 (DATAFIX): source pack mo tier 4 -> map m1 0-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 0/36 -> 0/42 (Level 10 0/43 -> 0/52); use L1 80% L3 75% L10 77% -> L1 93% L3 87% L10 91%. 2026-12-05 (SKDIST3): Forestry leaves; Guardian: the old willow shelters whatever stands beside it (Regenerate read as nothing in the scenarios test). 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): Guardian (premieres on Map 1) -> Regenerate: a willow regrows from any snapped branch; 0/42 -> 0/38, Regenerate 1, 2 at Level 7; use L1 86% L3 81% L10 82% -> L1 83% L3 78% L10 77%.",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 0-B-4 The Old Bramble (boss, The Old Bramble) (it fights there; 1 fight(s) field it). 2026-10-19 halve (BF5): was 9/48. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/23. 2026-10-21 (owner 18:52: \"Structures have no attack.\"): was 5/29, Attack 0. Health not re-fitted yet (action item N21-12). 2026-10-21 TR (re-fit by formula): was 0/29. 2026-10-21 human pass I (owner's hub skill costs): 0/39 -> 0/30. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 0/30 -> 0/36. 2026-10-26 (package ENG10): type Flora/Structure -> Tree/Structure (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-11-03 (package ENG22, owner DESIGN1-6: \"Maybe call it Delivery {}, like Stockpile {}\"): onReadyGold 1 (every Ready turn) -> Delivery {Lumber x1}, every turn (deliveryEvery), same amount and timing. 2026-11-09 ENG40 (owner 23:07: \"Flora are not elementals! We haven't designed a nature elemental yet.\"): species Elemental -> Plant (Flora phylum). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m1:0-1 (was chipmunk-skirmisher: first listed on mc (Map 3), not m1); a new card of that map, picked at random (seeded) inside the fight's common cap 2026-11-18 (DATAFIX): source pack mo tier 4 -> map m1 0-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 0/36 -> 0/42 (Level 10 0/43 -> 0/52); use L1 80% L3 75% L10 77% -> L1 93% L3 87% L10 91%. 2026-12-05 (SKDIST3): Forestry leaves; Guardian: the old willow shelters whatever stands beside it (Regenerate read as nothing in the scenarios test). 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): Guardian (premieres on Map 1) dropped: a vanilla 0/42 Structure that holds its lane on Map 0 (Regenerate was tried: the engine never heals a Structure, tests/scenarios); stats and level table kept; use L1 86% L3 81% L10 82% -> L1 82% L3 77% L10 78%.",
     "levelBonus": {
       "4": {
-        "health": 3
+        "health": 4
       },
       "7": {
-        "health": 2,
-        "skills": {
-          "regen": 2
-        }
+        "health": 2
       },
       "9": {
-        "health": 2
+        "health": 3
       },
       "10": {
         "health": 1
@@ -5231,8 +5226,8 @@
     "icon": "\ud83d\udc38",
     "cost": 0,
     "wait": 0,
-    "attack": 1,
-    "health": 5,
+    "attack": 2,
+    "health": 4,
     "flavor": "Croaks once before every fight. Nobody's figured out if it's a warning or a taunt.",
     "locked": true,
     "archetypes": [
@@ -5255,13 +5250,13 @@
       "tier": 2,
       "map": "ms"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 1-A-3 Puddle Hop (skirmish, Clovermead) (it fights there (its namesake fight); 9 fight(s) field it). 2026-10-19 retune (v5 L/10): was 2/6 (well under: 2A+H+S 58.1% -> 76.3% of N 22.01). 2026-10-19 halve (BF5): was 3/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 human pass I (owner's hub skill costs): 1/7 -> 1/8. 2026-10-24 EN6 (owner 03:17 / 12:02): Rain: a frog that comes out in the rain (Rainmaker cards and Spring Rain bring it). 2026-10-24 EN6 re-fit (the new skill priced by the 4-round rule x uptime): 1/8 -> 1/9. 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 1/9 -> 1/7, inside its budget with the survivor skill. 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 0/0 1/7 {\"tide\":true,\"rainrunner\":1}; now 0/0 1/7 {\"tide\":true,\"intimidate\":1}. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Tide, Intimidate 1, Pierce 1 (was {\"tide\":true,\"intimidate\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/7 -> 1/4 (Level 10 1/9 -> 2/6); pierce 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 77% L3 72% L10 98%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 1/4 (Level 10 2/6 -> 2/6); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 77% L3 72% L10 98% -> L1 78% L3 73% L10 98%. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): Intimidate (Map 19) dropped: Tide and Pierce 3 (4 at Level 7) stay; 1/4 -> 1/5; use L1 78% L3 73% L10 98% -> L1 68% L3 71% L10 81%.",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 1-A-3 Puddle Hop (skirmish, Clovermead) (it fights there (its namesake fight); 9 fight(s) field it). 2026-10-19 retune (v5 L/10): was 2/6 (well under: 2A+H+S 58.1% -> 76.3% of N 22.01). 2026-10-19 halve (BF5): was 3/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 human pass I (owner's hub skill costs): 1/7 -> 1/8. 2026-10-24 EN6 (owner 03:17 / 12:02): Rain: a frog that comes out in the rain (Rainmaker cards and Spring Rain bring it). 2026-10-24 EN6 re-fit (the new skill priced by the 4-round rule x uptime): 1/8 -> 1/9. 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 1/9 -> 1/7, inside its budget with the survivor skill. 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 0/0 1/7 {\"tide\":true,\"rainrunner\":1}; now 0/0 1/7 {\"tide\":true,\"intimidate\":1}. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Tide, Intimidate 1, Pierce 1 (was {\"tide\":true,\"intimidate\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/7 -> 1/4 (Level 10 1/9 -> 2/6); pierce 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 77% L3 72% L10 98%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 1/4 (Level 10 2/6 -> 2/6); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 77% L3 72% L10 98% -> L1 78% L3 73% L10 98%. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): Intimidate (Map 19) dropped: Tide and Pierce 3 (4 at Level 7) stay; 1/4 -> 2/4 (1/5 tested 15%, common band 35-60); use L1 78% L3 73% L10 98% -> L1 84% L3 85% L10 81%.",
     "levelBonus": {
       "3": {
         "health": 1
       },
       "7": {
-        "attack": 1,
+        "health": 1,
         "skills": {
           "pierce": 4
         }
@@ -7928,8 +7923,8 @@
     "icon": "\ud83e\ude78",
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 7,
+    "attack": 2,
+    "health": 8,
     "archetypes": [
       "Swamp"
     ],
@@ -7951,7 +7946,7 @@
       "id": "mw",
       "node": "5-7"
     },
-    "creatorNote": "2026-10-16: rarity rare -> uncommon (placement and rarity). 2026-10-19 retune (v5 L/10): was 2/5 (well under: 2A+H+S 49% -> 65.8% of N 23.87). 2026-10-19 halve (BF5): was 3/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3. 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 0/0 1/8 {\"bleed\":1}; now 0/0 1/10 {\"sap\":1}. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from mw 5-7 (was {\"kind\":\"pack\",\"tier\":2,\"map\":\"ms\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/10 -> 2/7 (Level 10 1/14 -> 3/8); use L1 90% L3 84% L10 91%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/7 (Level 10 3/8 -> 3/8); use L1 90% L3 84% L10 91% -> L1 90% L3 90% L10 91%. 2026-12-06 (NAME1): first sighting of leech; was Bog Leech. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): Sap (Leech premieres on Map 16) -> Parasite (Map 7): it rides its host and drains it, healing as it feeds; 2/7 -> 3/7; use L1 91% L3 91% L10 92% -> L1 86% L3 86% L10 88%.",
+    "creatorNote": "2026-10-16: rarity rare -> uncommon (placement and rarity). 2026-10-19 retune (v5 L/10): was 2/5 (well under: 2A+H+S 49% -> 65.8% of N 23.87). 2026-10-19 halve (BF5): was 3/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3. 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 0/0 1/8 {\"bleed\":1}; now 0/0 1/10 {\"sap\":1}. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from mw 5-7 (was {\"kind\":\"pack\",\"tier\":2,\"map\":\"ms\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/10 -> 2/7 (Level 10 1/14 -> 3/8); use L1 90% L3 84% L10 91%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/7 (Level 10 3/8 -> 3/8); use L1 90% L3 84% L10 91% -> L1 90% L3 90% L10 91%. 2026-12-06 (NAME1): first sighting of leech; was Bog Leech. 2026-12-10 (RD1, owner 12-10 00:23: \"redesign, rebalance, reassign ALL the cards\"; SKDIST3 premieres): Sap (Leech premieres on Map 16) -> Parasite (Map 7): it rides its host and drains it, healing as it feeds; 2/7 -> 2/8 (3/7 tested 92%, uncommon band 45-68); use L1 91% L3 91% L10 92% -> L1 73% L3 74% L10 78%.",
     "levelBonus": {
       "3": {
         "health": 1

@@ -3,31 +3,9 @@
  "cards": {
   "elder-willow": {
    "patch": {
-    "attack": 0,
-    "health": 38,
-    "effects": {
-     "regen": 1
-    },
-    "levelSkills": null,
-    "levelBonus": {
-     "4": {
-      "health": 3
-     },
-     "7": {
-      "health": 2,
-      "skills": {
-       "regen": 2
-      }
-     },
-     "9": {
-      "health": 2
-     },
-     "10": {
-      "health": 1
-     }
-    }
+    "effects": {}
    },
-   "note": "Guardian (premieres on Map 1) -> Regenerate: a willow regrows from any snapped branch; 0/42 -> 0/38, Regenerate 1, 2 at Level 7",
+   "note": "Guardian (premieres on Map 1) dropped: a vanilla 0/42 Structure that holds its lane on Map 0 (Regenerate was tried: the engine never heals a Structure, tests/scenarios); stats and level table kept",
    "readings": {
     "before": {
      "L1": 86,
@@ -36,9 +14,9 @@
      "ok": true
     },
     "after": {
-     "L1": 83,
-     "L3": 78,
-     "L10": 77,
+     "L1": 82,
+     "L3": 77,
+     "L10": 78,
      "ok": true
     }
    }
@@ -441,8 +419,8 @@
   },
   "bog-leech": {
    "patch": {
-    "attack": 3,
-    "health": 7,
+    "attack": 2,
+    "health": 8,
     "effects": {
      "parasite": true
     },
@@ -467,9 +445,9 @@
      "ok": true
     },
     "after": {
-     "L1": 86,
-     "L3": 86,
-     "L10": 88,
+     "L1": 73,
+     "L3": 74,
+     "L10": 78,
      "ok": true
     }
    }
@@ -570,8 +548,8 @@
   },
   "puddle-hopper": {
    "patch": {
-    "attack": 1,
-    "health": 5,
+    "attack": 2,
+    "health": 4,
     "effects": {
      "tide": true,
      "pierce": 3
@@ -581,7 +559,7 @@
       "health": 1
      },
      "7": {
-      "attack": 1,
+      "health": 1,
       "skills": {
        "pierce": 4
       }
@@ -603,8 +581,8 @@
      "ok": true
     },
     "after": {
-     "L1": 68,
-     "L3": 71,
+     "L1": 84,
+     "L3": 85,
      "L10": 81,
      "ok": true
     }
