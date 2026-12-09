@@ -296,6 +296,11 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Decided
 
+**CORRODE1-1. Retire Corrode, Bounty back in the skill list** · Decide · Skills · asked 2026-12-09
+- Owner: "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later." Corrode is off every card and list; Acid still applies it as a status. Its three cards (Black Dragon, Glass Octopus, Scorpion) take Weaken at the same levels and numbers. Bounty is a Codex skill again; it plays as before.
+  - done
+- **Default:** done
+
 **SKILLRULE1. New skills don't dilute the pool** · Rule · Skills · asked 2026-12-09
 - Owner: "Future skills will aim not to dilute the pool. Each skill will be significantly strong, even at the outset." A new skill is clearly strong at Level 1 and fills a role no existing skill or kind fills; variants are kinds of one family (ENG35).
   - settled
