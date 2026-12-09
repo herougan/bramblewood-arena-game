@@ -5402,5 +5402,7 @@
  "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "Enquanto está Pronto, cada aliado que você joga entra com +N de Vida (Guarda) ou +N de Ataque (Presa). Lobos, elefantes, orcas. O Armeiro de hoje vira Mentor – Guarda.",
  "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "A próxima carta que o inimigo jogar nesta rodada perde o efeito Ao Surgir. Corujas, linces, leopardos-das-neves. Mapas 12-20.",
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "As unidades que ele mata não ativam o efeito Ao Morrer. Falcões, gaviões, grandes felinos. Mapas a definir.",
- "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Enquanto vive, o inimigo à frente não dá bônus de Líder, Estandarte ou Mentor. Bugios, cigarras, rãs-touro. Mapas a definir."
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Enquanto vive, o inimigo à frente não dá bônus de Líder, Estandarte ou Mentor. Bugios, cigarras, rãs-touro. Mapas a definir.",
+ "Bounty": "Recompensa",
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Ao ser jogada, ganhas {n} de Madeira. Quando morre, o adversário ganha {n} de Madeira."
 }

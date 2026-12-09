@@ -5403,5 +5403,7 @@
  "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "தயாராக இருக்கும் வரை, நீங்கள் விளையாடும் ஒவ்வொரு கூட்டாளியும் +N ஆரோக்கியம் (காவல்) அல்லது +N தாக்குதல் (கோரை) உடன் வரும். ஓநாய்கள், யானைகள், ஓர்காக்கள். இன்றைய கவசர் மென்டர் – காவல் ஆகும்.",
  "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "இந்தச் சுற்றில் எதிரி விளையாடும் அடுத்த அட்டை அதன் தோன்றும்போது விளைவை இழக்கும். ஆந்தைகள், லின்க்ஸ், பனிச்சிறுத்தைகள். வரைபடங்கள் 12-20.",
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "இது கொல்லும் அலகுகள் தங்கள் இறக்கும்போது விளைவைத் தூண்டாது. பருந்துகள், வல்லூறுகள், பெரும் பூனைகள். வரைபடங்கள்: முடிவாகவில்லை.",
- "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "இது உயிருடன் இருக்கும் வரை, எதிரே உள்ள எதிரி தலைவர், கொடி அல்லது மென்டர் போனஸ் தராது. ஊளைக் குரங்குகள், சிள்வண்டுகள், காளைத் தவளைகள். வரைபடங்கள்: முடிவாகவில்லை."
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "இது உயிருடன் இருக்கும் வரை, எதிரே உள்ள எதிரி தலைவர், கொடி அல்லது மென்டர் போனஸ் தராது. ஊளைக் குரங்குகள், சிள்வண்டுகள், காளைத் தவளைகள். வரைபடங்கள்: முடிவாகவில்லை.",
+ "Bounty": "வெகுமதித் தொகை",
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "ஆடப்படும்போது, {n} மரக்கட்டை பெறு. அது இறக்கும்போது, எதிராளி {n} மரக்கட்டை பெறுகிறார்."
 }
