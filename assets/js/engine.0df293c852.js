@@ -27228,7 +27228,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=03d3dcc001", "es": "assets/lang/es.js?v=c362885029", "fr": "assets/lang/fr.js?v=f108521cdb", "id": "assets/lang/id.js?v=443fb25e97", "it": "assets/lang/it.js?v=3fef30274d", "ja": "assets/lang/ja.js?v=98c5fdf5e5", "ko": "assets/lang/ko.js?v=e152adf947", "pt": "assets/lang/pt.js?v=0337c6b55e", "ta": "assets/lang/ta.js?v=8091e079e9", "tl": "assets/lang/tl.js?v=0b20bd04a1", "zh-Hans": "assets/lang/zh-Hans.js?v=80e9021c34", "zh-Hant": "assets/lang/zh-Hant.js?v=223cb48750"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=598a227b13", "es": "assets/lang/es.js?v=ca7e648c7d", "fr": "assets/lang/fr.js?v=e47ff782b7", "id": "assets/lang/id.js?v=5f4921cc5b", "it": "assets/lang/it.js?v=28d6e16544", "ja": "assets/lang/ja.js?v=48fdc72f46", "ko": "assets/lang/ko.js?v=18bed8d68b", "pt": "assets/lang/pt.js?v=e6493888b9", "ta": "assets/lang/ta.js?v=2cea571077", "tl": "assets/lang/tl.js?v=f4a2d5f161", "zh-Hans": "assets/lang/zh-Hans.js?v=f680899e88", "zh-Hant": "assets/lang/zh-Hant.js?v=a45c92ceb6"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31572,7 +31572,9 @@ const TEXT =  {
   "ui.codexsk1-imprint": "On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.",
   "ui.codexsk1-laststing": "Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.",
   "ui.codexsk1-deathroll": "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.",
-  "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14."
+  "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.",
+  "results.secdb1-waiting": "Waiting for your opponent's result",
+  "results.secdb1-disputed": "Result disputed: no rating change"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

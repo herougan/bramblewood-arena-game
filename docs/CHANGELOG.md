@@ -1,3 +1,11 @@
+## 2026-12-09 Package SECDB1-CLIENT - both players report ranked results; card saves in chunks (client side of SECDB1 #9 and #4)
+- **Ranked Live results**: the host (`resolveRoundCore`) and the peer (`applyLiveStateSnapshot`, the first snapshot that says over) both call `report_live_match_result_v2`. The results show the rating from the server's answer (`liveTakeRating`); the host's own Elo guess (`updateRatingForRaid`) and its refused `cloudPushRating` are gone from this path.
+  - `waiting`: "Waiting for your opponent's result", one retry after 125 s (dropped by a new match or `pagehide`). Settled by the other player first (`already`): the player's own rating is read from `profiles`.
+  - `disputed`: "Result disputed: no rating change". A draw sends no winner and moves nothing.
+  - Old server (`rpcMissing`): the host reports through v1 as before, without client ratings. Friendly matches unchanged (host, v1).
+- **Card saves** (`cloudPushCardLevels`): 100 rows per write, one after another; a refusal (P0001, the server's 300-a-day card budget) stops that save, and the unsent rows go on the next save (NET1), so a big backlog goes up day by day.
+- 2 texts x 12 packs (`tools/i18n_2026-12-09_secdb1c.json`; tl / ta / ja / ko are drafts). The results' live line is `liveResultHTML(m)` (`.live-result`, redrawn when the answer comes).
+- Test `tests/secdb1c-2026-12-09.js` (static + vm against a fake server); `tests/net1-2026-11-12.js` now expects the first save in 3 writes of 100.
 ## 2026-12-09 Package BUGS1 - client bug fixes from the code-health scan (#5 #8 #10 #11 #15)
 - **Guild Join** (#5): an error (full guild, offline) shows a toast and gives the button back; it called another function's `showMsg`, threw, and stayed on "Joining…".
 - **Round playback** (#8): rallied units keep their rallied Attack; `replayCardLike` set `rallyBonus` twice and the later `rallyBonus:0` won.

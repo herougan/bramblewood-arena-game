@@ -150,13 +150,13 @@ function fakeDb(tables, opts){
   };
   { const {ctx, db} = mk();
     await ctx.push(); const ups = ()=> db.log.filter(e=> e.op === 'upsert');
-    ok(ups().length === 1 && ups()[0].rows.length === 300, '3. the first save sends the collection (nothing known yet)');
+    ok(ups().length === 3 && ups().every(u=> u.rows.length === 100), '3. the first save sends the collection (nothing known yet), 100 rows a write (SECDB1-CLIENT 2026-12-09)');
     ctx.myCardLevels.c7 = 3; await ctx.push();
-    ok(ups().length === 2 && ups()[1].rows.length === 1 && ups()[1].rows[0].card_id === 'c7' && ups()[1].rows[0].level === 3, '3. a level-up sends that one row (was the whole collection)');
-    await ctx.push(); ok(ups().length === 2, '3. nothing changed: nothing sent');
+    ok(ups().length === 4 && ups()[3].rows.length === 1 && ups()[3].rows[0].card_id === 'c7' && ups()[3].rows[0].level === 3, '3. a level-up sends that one row (was the whole collection)');
+    await ctx.push(); ok(ups().length === 4, '3. nothing changed: nothing sent');
     ctx.myCardLevels.c1 = 2; ctx.myUnlockedCardIds.add('c-new');
     await Promise.all([ctx.push(), ctx.push(), ctx.push(), ctx.push()]);
-    ok(ups().length === 3 && ups()[2].rows.map(r=> r.card_id).sort().join() === 'c-new,c1', '3. a burst of four saves: one write with both changes'); }
+    ok(ups().length === 5 && ups()[4].rows.map(r=> r.card_id).sort().join() === 'c-new,c1', '3. a burst of four saves: one write with both changes'); }
   { const {ctx, db} = mk(1);
     ctx.seed(Array.from({length: 300}, (_, i)=> ({card_id: 'c' + i, level: 0, copies: [{u: 'c' + i + '-1', l: 0}]})));
     ctx.myCardLevels.c3 = 2; await ctx.push(); ctx.myCardLevels.c4 = 2; await ctx.push();
@@ -166,7 +166,7 @@ function fakeDb(tables, opts){
     ctx.sbClient = {from: t=>{ const q = orig(t); const up = q.upsert; q.upsert = rows=>{ if(first && rows[0] && 'copies' in rows[0]){ first = false; return {then: r=> Promise.resolve({error: {message: 'column copies does not exist'}}).then(r)}; } return up(rows); }; return q; }};
     await ctx.push();
     const ups = db.log.filter(e=> e.op === 'upsert');
-    ok(ctx.col() === false && ups.length === 1 && ups[0].rows.length === 300 && !('copies' in ups[0].rows[0]), '3. no copies column yet: the rows go again without it (NF fallback kept, no deadlock)'); }
+    ok(ctx.col() === false && ups.length === 3 && ups.every(u=> u.rows.length === 100 && !('copies' in u.rows[0])), '3. no copies column yet: the rows go again without it (NF fallback kept, no deadlock)'); }
   const push = fnSrc('cloudPushCardLevels'), pull = fnSrc('cloudPullState');
   ok(/typeof net1Serial === 'function'/.test(push) && /typeof net1CardSent === 'function'/.test(push), '3. the push still runs alone (tests that load it without NET1 get the old full write)');
   ok(/net1CardSeed\(unlocks\)/.test(pull), '3. the sign-in read seeds what the server holds');
