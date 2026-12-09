@@ -30,6 +30,8 @@ Owner 12-10 00:23: "can you redesign, rebalance, reassign ALL the cards". Branch
 - **Nile Crocodile** (6): Constrict L5 -> L6, Bleed 2 L7 -> L8, Level 10 5/15 strangle 5 -> 4/14 strangle 3; 95/92/111 -> 95/92/98; **34.9%** weak
 - **Chafer Grub** (8, baby): Level 0 2/5 -> 1/5, +1 Attack at L1 (Level 1 still 2/5); 112/98/98/95 -> 86/98/98/95; **23%** weak
 
+- **Mid-level cap fixes** (steps moved later, Level 1 / 10 and skills kept; lvl10 check 2): Red-backed Salamander, Anhinga, Cottonmouth Matriarch, Planarian, American Alligator, Mosquito
+
 ## Moves and new cards
 - **Purple Sea Urchin** -> Map 3 list (basic pack, tier 1); kit kept (Tide is featured on 3 in SKDIST3); 88/97/95; **40.5%** ok
 - **Myxozoan** -> Map 7 list (basic pack, tier 2); L7 Attack step -> L9 Health; 97/97/105 -> 86/86/79; **72.1%** strong

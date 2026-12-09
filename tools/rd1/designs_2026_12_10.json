@@ -1000,5 +1000,154 @@
     }
    }
   }
+ },
+ "capfix": {
+  "red-backed-salamander": {
+   "levelBonus": {
+    "6": {
+     "skills": {
+      "regen": 2
+     }
+    },
+    "7": {
+     "skills": {
+      "regen": 3
+     }
+    },
+    "10": {
+     "health": 1,
+     "skills": {
+      "regen": 4
+     }
+    }
+   },
+   "note": "Regenerate 2 learnt at Level 6 (was 5, 101%); the Level 7 Nursing 2 (no rise) dropped"
+  },
+  "anhinga-spearbird": {
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "4": {
+     "health": 1,
+     "skills": {
+      "tide": 2
+     }
+    },
+    "7": {
+     "skills": {
+      "tide": 3
+     }
+    },
+    "9": {
+     "attack": 1
+    },
+    "10": {
+     "health": 1,
+     "skills": {
+      "tide": 4
+     }
+    }
+   },
+   "note": "the Level 7 Attack step moved to Level 9 (Levels 7-8 were 103% / 100%)"
+  },
+  "cottonmouth-matriarch": {
+   "levelBonus": {
+    "4": {
+     "health": 2
+    },
+    "8": {
+     "skills": {
+      "poison": 2
+     }
+    },
+    "10": {
+     "health": 2
+    }
+   },
+   "note": "Venomous 2 at Level 8 (was 7, 100%)"
+  },
+  "planarian-splitter": {
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "4": {
+     "health": 1,
+     "skills": {
+      "regen": 3
+     }
+    },
+    "9": {
+     "attack": 1
+    },
+    "10": {
+     "health": 1,
+     "skills": {
+      "regen": 4
+     }
+    }
+   },
+   "note": "the Level 7 Attack step moved to Level 9 (Level 7 was 101%)"
+  },
+  "swamp-alligator": {
+   "levelBonus": {
+    "2": {
+     "health": 1
+    },
+    "4": {
+     "health": 1,
+     "skills": {
+      "armor": 3
+     }
+    },
+    "7": {
+     "skills": {
+      "intimidate": 2,
+      "armor": 4
+     }
+    },
+    "8": {
+     "skills": {
+      "bleed": 2
+     }
+    },
+    "10": {
+     "skills": {
+      "armor": 5
+     }
+    }
+   },
+   "note": "Bleed 2 at Level 8 (was 7 with Intimidate 2 and Armor 4: 102%)"
+  },
+  "mosquito-cloud": {
+   "levelBonus": {
+    "7": {
+     "skills": {
+      "bleed": 2
+     }
+    },
+    "10": {
+     "attack": 1
+    }
+   },
+   "note": "the Level 8 Attack step moved to Level 10 (Levels 8-9 were 103% / 100%)"
+  },
+  "limpet-clinger": {
+   "levelBonus": {
+    "4": {
+     "health": 1
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "skills": {
+      "armor": 3
+     }
+    }
+   },
+   "note": "Level 6 Armor 2 (no rise) dropped"
+  }
  }
 }
