@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**SECDB1-1. Apply the database security fixes ("apply it")** · Approve · Supabase · asked 2026-12-09
+- supabase/proposed/secdb1-2026-12-09.sql closes the scan's holes: a new account setting its own rating; one script ending the weekly raid; any player giving themselves any card; the ranked host naming the winner (both players now agree); an old raid RPC; new functions open by default. It drops 7 old backup tables after exporting them. Players see nothing; ranked needs a client update before launch. Apply CHEAT2 A first.
+  - a) Apply it all (vacuum #16 at a quiet hour).
+  - b) Apply the small ones only: 12, 2, 20, 19.
+  - c) Not yet.
+- **Default:** a
+
 **MUSIC4-1. Warm music: live sampler, pre-rendered tracks, or both** · Decide · Audio · asked 2026-12-09
 - A: real CC0 orchestra samples played live by a small sampler (1.4 MB once, adapts to the fight). B: the same music pre-rendered and mastered (about 750 kB per minute per track, fixed). Both: B for menu and camp, A for fights. Listen on the page first.
   - a) A live

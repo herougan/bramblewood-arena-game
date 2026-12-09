@@ -181,6 +181,10 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-09 19:27 Owner: skill variety vs MTG / Hearthstone / Tyrant / Slay the Spire (Maps 0-40)
+Verbatim (19:27): "Skill variety: look at magic, hearthstone, war metal tyrant: and slay the spire's card abilities. Any major ones we've missed? For 0-40. With the context that these are supposed to be the baseline skills for 0-40. It's ok if you produce adcanced concepts like in mtg, but im looking for core concepts we've missed"
+- [x] SKILLGAP1: docs/design/skillgap1-2026-12-09.md (combat keywords covered; 8 card-layer gaps: Fight or Flight, Sniff Out, Shoo / Burrow Back, Lethal, Burrs, Startle, Trailblaze, Magpie); calls SKILLGAP1-1, SKILLGAP1-2
+
 ## 12-09 17:46 Owner: user tracking and behavioural models
 Verbatim (17:46): "User tracking: we talked about this before. Where are we tracking our capability for this? Where can a human view this. Do we have behavioural models setup so we can estimate behaviour eg how much they want to buy. We wont be so scummy to change gameplay like other games but we will do targeted advertising (internal products)"
 - Status (checked 12-09): no event tracking exists (the game sends only player feedback notes to `feedback`); no dashboard; no behavioural or purchase models; no payments live yet. Plans touching it: ads notes (10-18), NPS1 phase 2 (in-game NPS, retention), CODEAI1 OBS1 (error / timing beacon)
