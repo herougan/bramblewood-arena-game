@@ -1,0 +1,9 @@
+-- 2026-12-09 12:4x (owner "apply it" 12:36): applied live through the Supabase MCP as migrations
+--   cheat2_a_market_v1_runs_v2  (CHEAT2 block A: create_listing / buy_listing run the _v2 rules)
+--   secdb1_12_2_20_privileges   (SECDB1 #12 legacy raid RPC revoked; #2 profiles insert limited to id, display_name, updated_at, last_seen_at;
+--                                #20 new functions closed by default)
+-- The exact SQL is in supabase/proposed/cheat2-2026-11-16.sql (block A) and supabase/proposed/secdb1-2026-12-09.sql (#12, #2, #20).
+-- Not yet applied: SECDB1 #3, #4, #9 (the database tool's confirmation prompt timed out; waiting for the owner), #19 (held: 5 of the 7
+-- backup tables are only partly in the repo's dumps), #16 (owner-run VACUUM at a quiet hour).
+-- Checked after applying (read-only): decrement_raid_boss_hp not executable by authenticated; profiles table-level INSERT false,
+-- rating INSERT false, display_name INSERT true; create_listing / buy_listing bodies call the _v2 functions.
