@@ -153,7 +153,11 @@
   "2026-12-06 (BIOME2-C): roosevelt-elk and banana-slug join mr, snowcock and himalayan-jumping-spider join m21 (new cards; the lists were thin after the moves).",
   "2026-12-06 CIV2 mh (Map 9) cards: + terrier-pup, + land-tiller (the Briar Glade is the one civilised map of 0-20: a farm terrier and a mouse at the plough; owner 12-06 21:44 item 6)",
   "2026-12-10 RD0 m22 cards: + bramblewood-macaque (your sheet's Rimefire Springs: Bramblewood Macaque, the snow monkey (was on its special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
-  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")"
+  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD2 mj cards: + salp (your sheet's The Open Blue: Salp (on no list before; over band with no source, RD0); a basic-pack card of the map; owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD2 ml cards: + grass-tick (new card, Map 16's Leech carrier (worklist NEW-16-sap); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD2 ml cards: + burrowing-owl (new card, your sheet's \"+ Burrowing Owl\"; owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD2 md cards: + sand-cat (new card, your sheet's \"+ Sand Cat\"; owner 12-10 00:23 \"reassign ALL the cards\")"
  ],
  "maps": {
   "m1": {
@@ -271,7 +275,9 @@
     "plains-zebra",
     "mallard-marauder",
     "feral-tomcat",
-    "field-vole"
+    "field-vole",
+    "grass-tick",
+    "burrowing-owl"
    ],
    "submaps": {},
    "special": []
@@ -624,7 +630,8 @@
     "krill-swarm",
     "giant-clam",
     "shoal-shark",
-    "reef-manta-glider"
+    "reef-manta-glider",
+    "salp"
    ],
    "submaps": {},
    "special": [
@@ -694,7 +701,8 @@
     "chipmunk-forager",
     "worker-ant",
     "ant-scout",
-    "savanna-cheetah"
+    "savanna-cheetah",
+    "sand-cat"
    ],
    "submaps": {},
    "special": [

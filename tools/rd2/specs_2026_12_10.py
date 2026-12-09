@@ -62,3 +62,10 @@ spec('roadrunner-courier', {'attack': 2, 'health': 7, 'effects': {'speed': SWIFT
 # --- Map 20 The Pale Desert
 spec('pale-oryx', {'attack': 2, 'health': 10, 'effects': {'dry': T, 'pierce': 3, 'desperado': T}}, {'attack': 3, 'health': 14, 'effects': {'dry': T, 'pierce': 5, 'desperado': T}},
      'Cornered, it lowers its rapier horns: carries Map 20\'s premiere Rage (Desperado, at 25%); Pounce dropped for it.')
+# --- new cards (2026-12-10, RD2): Level 1 / Level 10 forms, the card entries are appended to canonical/cards.json
+spec('grass-tick', {'attack': 3, 'health': 8, 'effects': {'sap': 1}}, {'attack': 3, 'health': 11, 'effects': {'sap': 2, 'evasive': T}},
+     'New card: Leech is the core, Evasive learnt.')
+spec('burrowing-owl', {'attack': 3, 'health': 9, 'effects': {'flying': T, 'ambush': 1}}, {'attack': 4, 'health': 11, 'effects': {'flying': T, 'ambush': 2, 'diurnal': 1}},
+     'New card: Flying and Ambush, Diurnal learnt.')
+spec('sand-cat', {'attack': 4, 'health': 10, 'effects': {'trap': 2}}, {'attack': 5, 'health': 13, 'effects': {'trap': 3, 'nocturnal': 1}},
+     'New card: Trap is the core, Nocturnal learnt.')
