@@ -1,4 +1,5 @@
 Status	Name	Key	Type	Effect	Cards	First map	Notes
+In game (on cards)	Bounty	bounty	card field	Lumber its owner gains when the card is played, and the opponent gains when it dies (Stone / Metal forms too).	4		owner 12-09 23:13: still a skill, to be rethought; Worthy merged into it
 In game (on cards)	Ambush	ambush	passive	When an enemy unit enters the slot facing it (played, spawned or moved in), deal 3 damage to it.	22	0	cost 0.59 × N 1.268
 In game (on cards)	Amore	amore	passive	Arriving with another of your Amore units of its Type, both fall in love: +0/+3 and Regenerate 3.	1	0	cost 0
 In game (on cards)	Amplifier	amplifier	passive	Its adjacent allies have +1 on each skill number, up to +2.	1	0	cost 0.26 × N
@@ -25,7 +26,7 @@ In game (on cards)	Confuse	confuse	passive	Its hits can Confuse the target.	3	0	
 In game (on cards)	Constrict	strangle	passive	Its hits Bind the target for a round and squeeze it for 2.	7	0	cost 4.21 × N 0.405
 In game (on cards)	Coppice	coppice	passive	Each round it takes no damage, you gain 1 Lumber at the start of the next.	2	0	cost 1.1 × N
 In game (on cards)	Core Evil	coreEvil	passive	When pitched, gain 1 Darkness.	1	0	cost 2
-In game (on cards)	Corrode	corrode	passive	Its hits leave Corrode N: N less Attack, fading 1 a round after the last hit.	3	0	cost 1.64 × N 0.8
+Retiring (owner 12-09 23:13)	Corrode	corrode	passive	Its hits leave Corrode N: N less Attack, fading 1 a round after the last hit.	3	0	cost 1.64 × N 0.8; owner: too similar to Weaken; retired for now, reconfigured later
 In game (on cards)	Counterattack	counterattack	passive	When hit, strikes the enemy facing it. Attacks on its own only if no enemy faces it.	1	0	cost 0.0
 In game (on cards)	Crab Claws	crabClaws	passive	Pinches a random enemy to its left or right, never the one in front; with none, the bramble.	7	0	cost 0.1
 In game (on cards)	Crepuscular	crepuscular	passive	By day: +0/+0. At night: +0/+0. Twilight brings both.	1	0	cost 0.99
@@ -469,7 +470,7 @@ In game (on no card yet)	Wakeful	wakeful	passive	It never falls Asleep: no Sleep
 In game (on no card yet)	Warcry	warcry	evergreen	When played, your other units get +1/+1 for the fight.			
 In game (on no card yet)	Weapon Master	weaponMaster	passive	Your side's arrows deal 1 more; your equipped units get +1/+1.			cost 0.37 × N
 In game (on no card yet)	Well Fed	satiety	passive	At full Health, gains +N max Health every upkeep.			cost 2
-In game (on no card yet)	worthy	worthy	passive	(no text)			cost 0.1
+In game (on no card yet)	worthy	worthy	passive	Merged into Bounty.			cost 0.1
 In game (on no card yet)	⬆️ Embolden	emboldenPlay	passive	When played, the allies beside it are Mighty (deals double) for 1 rounds.			cost 2.2 × N 0.9
 In game (on no card yet)	⬆️ Enfeeble	enfeeblePlay	passive	When played, the enemy facing it is Feeble (deals half) for 1 rounds.			cost 0.8 × N 0.9
 In game (on no card yet)	⬆️ Harden	hardenPlay	passive	When played, the allies beside it are Sturdy (takes half) for 1 rounds.			cost 1.2 × N 0.9
