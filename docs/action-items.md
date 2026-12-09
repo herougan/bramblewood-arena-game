@@ -181,6 +181,17 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-10 00:23 Owner: redesign, rebalance, reassign ALL cards (and biomes); work till 6 AM
+Verbatim (00:23): "Continue. In the meantime, can you redesign, rebalance, reassign ALL the cards (and biomes if they need moving)? Cheers." and "Assign work till 6AM."
+- Plan: on branch `redesign-1210` (a Vercel preview link, live game untouched until the owner reviews), basis = SKDIST3 (his picks, the spread, the bolts) while SKDIST3-1/2 and ELEM1-1 are open
+  - [ ] RD0: the map-by-map card plan (each card's map, role and target skills; biome moves) + map pools
+  - [ ] RD1: Maps 0-10 cards redesigned (skills, stats, Level tables; budget band)
+  - [ ] RD2: Maps 11-20
+  - [ ] RD3: Maps 21-30
+  - [ ] RD4: Maps 31-40 (41+: merges / renames only)
+  - [ ] Measure: road Maps 0-20 and card power before / after; retune the worst fights
+  - [ ] Morning report with the preview link
+
 ## 12-09 23:13 Owner: Bounty back, retire Corrode, Acid and elements, his Codex skill picks
 Verbatim (23:13, with G6 - Bramblewood (1).xlsx, Codex tab): "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later. 3. Acid - corrodes, does extra damage to structures. Let's think on what this does. We also haven't full discussed what fire, water, electric element attacks do? Nothing extra? 4. Attached my skill choices in the Codex tab. Except magpie, i like these skills. Help me remove duplicates in general, and in the selection. How would you suggest we distribute teh skills from 0-40? (mostly in 0-20, 1/2 as much in 21-40)"
 - His picks saved: docs/design/owner-codex-picks-2026-12-09.tsv (120 marked 1-4; Magpie marked "2 (Caching?)")
