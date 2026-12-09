@@ -1,0 +1,169 @@
+{
+ "_about": "2026-12-10 (package RD5): card-power retunes of redesigned non-owner cards (Maps 0-20, in play), stats first, inside both caps at every level. Power = tools/card_balance.js --v3 basic win rate, 400 games, against the rarity band (common 35-60, uncommon 45-68, rare 52-75). Applied by tools/rd5/apply_2026_12_10.js. \"tried\": moves that did not move the power, put back (not applied).",
+ "cards": {
+  "myxozoan": {
+   "patch": {
+    "health": 5
+   },
+   "why": "power 72.1% strong (common band 35-60): Health -1"
+  },
+  "roadrunner-courier": {
+   "patch": {
+    "health": 6
+   },
+   "why": "power 67.8% strong (common band 35-60): Health -1"
+  },
+  "flashlight-fish": {
+   "patch": {
+    "health": 7
+   },
+   "why": "power 66.5% strong (common band 35-60): Health -1"
+  },
+  "rot-swollen-carcass": {
+   "patch": {
+    "attack": 5,
+    "health": 13
+   },
+   "why": "power 18.6% weak (common band 35-60), budget room (use 69-76%): +2 Attack, +2 Health"
+  },
+  "puddle-hopper": {
+   "patch": {
+    "health": 6
+   },
+   "why": "power 20.8% weak (common band 35-60), budget room (use 76-85%): +2 Health"
+  },
+  "millipede-hauler": {
+   "patch": {
+    "health": 14
+   },
+   "why": "power 40.3% weak (uncommon band 45-68), budget room: +2 Health"
+  },
+  "jackrabbit-sprinter": {
+   "patch": {
+    "health": 7
+   },
+   "why": "power 30.9% weak (common band 35-60), budget room: +1 Health"
+  },
+  "gallery-orb-weaver": {
+   "patch": {
+    "health": 11
+   },
+   "why": "power 37.5% weak (uncommon band 45-68), budget room: +1 Health"
+  },
+  "border-collie": {
+   "patch": {
+    "health": 14
+   },
+   "why": "power 33.5% weak (uncommon band 45-68), budget room: +1 Health"
+  },
+  "bison-bulldozer": {
+   "patch": {
+    "health": 11
+   },
+   "why": "power 37.5% weak (uncommon band 45-68), budget room: +1 Health"
+  },
+  "thorn-shrike": {
+   "patch": {
+    "health": 6
+   },
+   "why": "power 23% weak (common band 35-60), budget room (use 76-87%): +2 Health"
+  },
+  "leopard-slug": {
+   "patch": {
+    "health": 8
+   },
+   "why": "power 67% strong (common band 35-60): Health -1"
+  }
+ },
+ "round2": {
+  "myxozoan": {
+   "patch": {
+    "health": 4
+   },
+   "why": "power 66.8% at 2/5, still strong (common band 35-60): Health -1 more"
+  },
+  "thorn-shrike": {
+   "patch": {
+    "health": 7,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "why": "power 31.8% at 3/6, still weak (common band 35-60): +1 Health; its Level 10 Attack step becomes Health (3/7 broke cap 1 at Level 10)"
+  },
+  "red-backed-salamander": {
+   "patch": {
+    "health": 5
+   },
+   "owner": "your skill and number kept (Nursing 2, your live edit of 11-23); the stats are SHAPE1's, not yours",
+   "why": "power 66.9% strong (common band 35-60), your Nursing 2 kept: Health -1"
+  }
+ },
+ "tried": {
+  "pale-oryx": {
+   "round1": {
+    "patch": {
+     "health": 11
+    },
+    "why": "power 24.5% weak (uncommon band 45-68), budget room: +1 Health (3/10 breaks cap 1)"
+   },
+   "round2": {
+    "patch": {
+     "health": 9
+    },
+    "why": "power 14% at 2/11 (24.5% at 2/10): Health works against its Desperado; 2/9 tried"
+   },
+   "readings": "2/10 24.5%, 2/11 14%, 2/9 22% (400 games each): Health does not help (Desperado); kept 2/10"
+  },
+  "banana-slug": {
+   "round1": {
+    "patch": {
+     "health": 8
+    },
+    "why": "power 27.8% weak (common band 35-60), budget room at Level 1 (73%): +1 Health (3/7 breaks cap 1 at Level 10)"
+   },
+   "round2": {
+    "patch": {
+     "attack": 3,
+     "health": 7,
+     "levelBonus": {
+      "3": {
+       "health": 1
+      },
+      "5": {
+       "health": 1
+      },
+      "7": {
+       "health": 1,
+       "skills": {
+        "regen": 2
+       }
+      },
+      "10": {
+       "health": 2
+      }
+     }
+    },
+    "why": "power 29.5% at 2/8, still weak (common band 35-60): the Level 10 Attack step moves to Level 1 (3/7), Level 10 3/12 as before"
+   },
+   "readings": "2/7 27.8%, 2/8 29.5%, 3/7 30% (400 games each): Slow + Taunt reads weak whatever its stats; kept 2/7"
+  },
+  "fungal-colossus": {
+   "round1": {
+    "patch": {
+     "health": 15
+    },
+    "why": "power 19.2% weak (uncommon band 45-68): +1 Health, the last point inside cap 1"
+   },
+   "readings": "3/14 19.2%, 3/15 20.5% (400 games each), no more room under cap 1; kept 3/14"
+  }
+ }
+}

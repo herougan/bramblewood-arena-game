@@ -1,0 +1,64 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-09T18:51:53.494Z",
+ "finished": "2026-12-09T19:03:56.007Z",
+ "durationSec": 722.5,
+ "args": [
+  "--skills",
+  "stealth,foraging=1"
+ ],
+ "head": "ed3256816",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "5d1fd5bc31cb",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "stealth",
+   "foraging=1"
+  ]
+ },
+ "counts": {
+  "items": 2,
+  "measured": 2,
+  "reused": 0,
+  "stopped early": 2,
+  "fights saved": 1100,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "stealth",
+   "field": "worth",
+   "old": "10.1529",
+   "new": "7.2729 [5.76, 8.8229] at 200 fights, price on carriers 6.88"
+  },
+  {
+   "id": "foraging=1",
+   "field": "worth",
+   "old": "2.78",
+   "new": "1.9665 [1.4447, 2.5458] at 700 fights, price on carriers 1.68"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 2
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-10-0251.json"
+}
