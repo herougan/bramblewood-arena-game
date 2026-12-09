@@ -274,7 +274,7 @@ const SKILL_ICON = {shedding:'🐍', molting:'🦀', dynamite:'🧨', helmet:'�
   kingSlayer:'👑⚔️', dictator:'📜', immolation:'🔥', pounce:'🐾', antiAir:'🪃', boomerang:'🪃', festering:'🦠', shieldCall:'🛡️', backstab:'🗡️', lantern:'🏮', illuminate:'🏮', nursing:'🍼', demolisher:'⛏️', changeling:'🎭', keenEye:'👁️', primed:'🔋', drunk:'🍺', purblind:'🕶️', scatterbrained:'🌀', tipsy:'🍺', confuse:'❓', leader:'👑', poison:'☠', bleed:'🩸', nocturnal:'🌙', diurnal:'☀️', esprit:'🤝', swarm:'🐜', hiveMind:'🧠', reach:'🏹', regen:'💚',
   rally:'🚩', bulwark:'🧱', reflect:'🪞', momentum:'⌰' /* 2026-10-16 (user: "Momentum emoji: ⌰.") */, bloom:'🌸', frenzy:'⚡', freeze:'❄', stun:'💫', scar:'🩹', expose:'🎯', lifesteal:'🩸', sap:'🧛',
   tide:'🌊', wash:'💦', overwhelm:'🐘', grit:'🪨', berserk:'😡', worship:'🙏', retribution:'⚖️', midas:'🪙', lightning:'⚡', healing:'💚', satiety:'🍯',
-  evasive:'🍃', revive:'↺', swimmer:'🏊', rainmaker:'🌧️', rainrunner:'🌦️', moonborn:'🌕', frostbite:'🥶', inspiring:'📯', friction:'⚙️', /* worthy: retired slot, no icon (2026-10-16) */ lumberjack:'🪓', heavyMetal:'🤘', timber:'🌲', rockSolid:'🪨', ironWill:'🔩', loyal:'🎖️', usurper:'🗡️👑', shell:'🐢', pitchfork:'🍴', trident:'🔱', octolash:'🐙', scare:'👻', remember:'🕯️', curse:'🕸️', render:'📉',
+  evasive:'🍃', revive:'↺', swimmer:'🏊', rainmaker:'🌧️', rainrunner:'🌦️', moonborn:'🌕', frostbite:'🥶', inspiring:'📯', friction:'⚙️', /* worthy: retired slot, no icon (2026-10-16) */ bounty:'🏆' /* CORRODE1 (2026-12-09): the card face's reward glyph */,lumberjack:'🪓', heavyMetal:'🤘', timber:'🌲', rockSolid:'🪨', ironWill:'🔩', loyal:'🎖️', usurper:'🗡️👑', shell:'🐢', pitchfork:'🍴', trident:'🔱', octolash:'🐙', scare:'👻', remember:'🕯️', curse:'🕸️', render:'📉',
   // 2026-10-14 (the skills for the maps after Map 20). Speed is 🐇 (Swift has 💨); Ghost shares Scare's 👻.
   speed:'🐇', haste:'🏃', rabid:'🤬', cower:'🫣', ghost:'👻', magic:'🪄', ichor:'🧪', irradiated:'☢️',
   // 2026-10-14 (second pass): Moonpull, Twin, Sprout, Growth, Shade, Shadow and Supreme. Shadow is 👤 because Night-blind has 🌑.
@@ -1005,6 +1005,10 @@ const PASSIVE_DEFS = [
   // `reserved` keeps it off the card text, the card face, the keyword list and every Codex / editor / library list. Define the
   // future Worthy here (drop `hidden`, `retired` and `reserved`, give it a label, desc and engine rule).
   {key:'worthy', category:'passive', hidden:true, retired:true, reserved:true, label:'', kind:'number', min:0, desc:()=> ''},
+  // 2026-12-09 (package CORRODE1, owner 23:13: "Bounty is still a skill. Just that we might have to rethink it. Add it back."): Bounty is in the skill list
+  // again (the Codex's Skills chapter, the deck builder's groups, the hub). The editor's Reward box still sets it (hidden: not in "+ Add Skill", no skill
+  // row); its card line is describeEffects' 🏆 one. The engine's rule is unchanged (bountyOf).
+  {key:'bounty', category:'passive', hidden:true, label:TX('ui.skn-bounty'), kind:'number', min:0, desc:v=> TX('ui.sk-bounty', {n: numOr(v, 1)})},
   // Nursing N (2026-10-15, user: "Nursing skill has +5 ... On the battlefield: Nursing = Heal weakest ally every upkeep."): in the
   // Nest it adds +5 to a Nurse master's mastery (nurseMasteryOf).
   {key:'nursing', category:'passive', label:'Nursing', kind:'number', min:1, defaultValue:2, desc:v=>`Every upkeep it heals your weakest wounded unit (the lowest Health, not itself) for ${v||2}. As your Nest's Nurse master it adds +5 Nursing mastery.`},
@@ -1156,7 +1160,9 @@ const PASSIVE_DEFS = [
   {key:'siege', category:'passive', label:'Siege', kind:'number', min:0, desc:v=>`Deals ${v} bonus flat damage whenever its attack lands directly on the enemy bramble.`},
   // Corrode (2026-09-17): the third of the three new status effects — a stacking debuff like
   // Poison/Bleed, but saps effective Attack instead of dealing damage, and decays 1 stack/round.
-  {key:'corrode', category:'passive', label:'Corrode', kind:'number', min:0, desc:v=> TX('ui.cards1-corrode', {n: v}), codexNote:TX('ui.daunt2-corrode-codex')}, // DAUNT2 (2026-11-24, owner 23:25: "What does corrode do"): ENG16's refresh rule, and what it does
+  // 2026-12-09 (package CORRODE1, owner 23:13: "Corrode: too similar to weak. Retire for now"): retired (off the editor, the Codex and the lists); its cards
+  // carry Weaken now. The engine's Corrode stays: Acid (acidBolt) still applies the status, and an old save or live edit with the skill still runs.
+  {key:'corrode', category:'passive', hidden:true, retired:true, label:'Corrode', kind:'number', min:0, desc:v=> TX('ui.cards1-corrode', {n: v}), codexNote:TX('ui.daunt2-corrode-codex')}, // DAUNT2 (2026-11-24, owner 23:25: "What does corrode do"): ENG16's refresh rule, and what it does
   // 2026-10-12 (09:11): two new passives. The first had no name ("____ N"): Daunt is a working name.
   {key:'daunt', category:'passive', label:'Daunt', kind:'number', min:0, desc:v=> TX('ui.ui31-daunt', {n: v})}, // UI31 (2026-11-07, owner 10:25 #1): says when it triggers (every hit it lands, as the engine does)
   {key:'recoil', category:'passive', label:'Recoil', kind:'number', min:0, desc:v=>`Every attack also deals ${v} damage to itself.`},
@@ -3912,7 +3918,7 @@ function describeEffects(def, liveCard, opt){
   // Ritual: its line comes from its PASSIVE_DEFS row now, with the conditions drawn as a shape (CX2, 2026-10-21)
   if(e.beware) lines.push(`Beware ${e.beware} — while it's in your Removal Zone and you have ${e.beware}+ Darkness ★, you can cast it from there.`);
   if(def.wait && !terse) lines.push(`⏳ Wait ${def.wait} — Can't attack for ${def.wait} round${def.wait===1?'':'s'} after it's played.`);
-  { const bn = bountyN(e); if(bn) lines.push(`🏆 Bounty ${bn} — When played, gain ${bn} Lumber. When it dies, the opponent gains ${bn} Lumber.`); } // 2026-10-15
+  { const bn = bountyN(e); if(bn) lines.push(`🏆 ${TX('ui.skn-bounty')} ${bn} — ${TX('ui.sk-bounty', {n: bn})}`); } // 2026-10-15; CORRODE1 (2026-12-09): the skill row's texts (same English)
   // 2026-10-16 skill audit (user: "so the skills are as simply named and described as possible"): no "(Timer, Damage)" in the
   // name; the short line says it.
   if(e.explode) lines.push(`💣 Explode ${e.explode.time} — ${SKILL_TEXT.explode([e.explode.time, e.explode.damage])}`);
@@ -3928,6 +3934,7 @@ function describeEffects(def, liveCard, opt){
     if(skillNameOnlyNow(p.key)){ lines.push(`${ic(p.key)}${p.label} — ? <small>${escapeHtml(TX('ui.eng9-mystery-effect'))}</small>`); return; } // ENG9 (2026-10-26, EN8-4): the name, "?" for the effect
     if(en8Mystery(def, p.key)){ lines.push(`❓ ? — ${escapeHtml(TX('ui.en8-mystery'))}`); return; } // EN8 (2026-10-24): a skill still hidden (owner 21:20 #7)
     if(p.key==='swimmerGrant' && e.swimmer) return; // Swimmer's own line already lists what the Flow brings
+    if(p.key==='bounty') return; // CORRODE1 (2026-12-09): the 🏆 line above
     if((p.key==='loyalGrant' && e.loyal) || (p.key==='usurperGrant' && e.usurper)) return; // CX2: the stat line already says "and {skills}"
     if(p.key==='stemGrant' && e.chrysalis) return; // EV (2026-10-21): the Chrysalis line already says what its braces hand over
     if(p.key==='rageGrant' && e.rage) return; // EN (2026-10-23): the Rage line already says "and {skills}"
@@ -13498,6 +13505,7 @@ function deriveSkillRows(c){
   if(!c._skillRows){
     const rows = [];
     SKILL_DEFS.forEach(s=>{
+      if(s.key === 'bounty') return; // CORRODE1 (2026-12-09): a skill-list row now, but the main form's Reward box edits it
       const v = s.get(c.effects||{});
       if(v!==undefined && v!==false) rows.push({key:s.key, value:v, n: s.numberKey ? (Number((c.effects||{})[s.numberKey]) || (s.key==='swarm' && typeof (c.effects||{}).swarm==='number' ? c.effects.swarm : 1)) : undefined});
     });
@@ -18501,7 +18509,7 @@ const HERO_PEOPLES = {
   tribes: {label:'Sunfeather Warrior', blurb:'Fast and bright. Wings, speed and first strikes.', icon:'🐦', art:'crimson-wing-recruit', archetypes:['Hummingbird'], base:{attack:3, health:6},
     skills:['flying','evasive','swift','quick','crit','frenzy','puncture','ambush','momentum']},
   road:   {label:'Road-folk Wanderer', blurb:'Sly and slippery. Poison, bleeding, tricks and a bow.', icon:'🐭', art:'wandering-traveller', archetypes:['Mouse','Traveller'], base:{attack:2, health:7},
-    skills:['stealth','poison','bleed','expose','gash','render','arrow','corrode','fester']},
+    skills:['stealth','poison','bleed','expose','gash','render','arrow','weaken' /* CORRODE1 (2026-12-09): was corrode (retired); a hero who picked it keeps it */,'fester']},
 };
 function loadHero(){ try{ const h = JSON.parse(localStorage.getItem(HERO_KEY)||'null'); if(h && HERO_PEOPLES[h.people]) return heroXpMigrate(Object.assign({xp:0, alloc:{atk:0,hp:0,speed:0}, picks:{}, materia:{}, battles:0, wins:0}, h)); }catch(e){} return null; }
 let myHero = loadHero();

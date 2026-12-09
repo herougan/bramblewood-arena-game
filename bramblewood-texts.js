@@ -4254,7 +4254,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.codexsk1-mentor": "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.",
   "ui.codexsk1-hush": "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.",
   "ui.codexsk1-cleankill": "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.",
-  "ui.codexsk1-muffle": "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set."
+  "ui.codexsk1-muffle": "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.",
+  "ui.skn-bounty": "Bounty",
+  "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
