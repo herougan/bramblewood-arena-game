@@ -11437,6 +11437,14 @@
 .vfxf-hop{width:10px; height:8px; border-radius:50% 50% 42% 42%; background:radial-gradient(circle at 32% 30%, #c4f59a 0 18%, var(--c) 46%); box-shadow:0 0 0 1px rgba(20,52,20,.55);}
 .vfxf-drop{width:4px; height:6px; border-radius:50% 50% 50% 50% / 65% 65% 35% 35%; background:#c4ebff; box-shadow:0 0 0 1px rgba(30,80,120,.4);}
 /* VFXF:END */
+/* VFXG:BEGIN */
+/* 2026-12-09 (package VFXG): Desperado at 25% of its Health or less takes 2x (ENGSK1208): a light lasting mark while it is on (arena_app.js vfxgDesperado, kept in
+   step by boardCardHTML and updateCardHpDisplay). Static: no loop, no filter. Every level and reduced motion: a ×2 tag on its Health plate and its 🤠 pip lit (it is
+   information); Medium and up add a dashed ember frame round the tile. A fogged unit shows none (fogScrubCard). */
+.board-card.is-desperado .stats .hp::before{content:'×2'; position:absolute; top:-.55em; left:-.78em; font:800 .5em/1 'Baloo 2', sans-serif; letter-spacing:0; color:#fff; text-shadow:none; background:#c8102e; padding:.14em .3em .06em; border-radius:.55em; box-shadow:0 0 0 1.5px #3a0a06, 0 0 6px rgba(255,90,40,.75); pointer-events:none;}
+.board-card.is-desperado [data-sk="desperado"]{box-shadow:0 0 0 1.5px #ff8a3a, 0 0 6px 1px rgba(255,110,40,.75); border-radius:999px;}
+html:not([data-fx="low"]):not([data-fx="none"]) .board-card.is-desperado > .card-tile, html:not([data-fx="low"]):not([data-fx="none"]) .board-card.is-desperado > .fly-body > .card-tile{outline:2px dashed rgba(255,150,70,.9); outline-offset:2px;}
+/* VFXG:END */
 /* 2026-11-13 (package FX9, owner 23:47 #6): effects drawn inside their card (fx9CardHost) or the board frame (.fx9-sky, .fx9-run), so a camera pan or a
    board zoom carries them; spans animated by WAAPI (transform / opacity), removed with their host. */
 .board-card > .fx9-host{position:absolute; inset:0; pointer-events:none; z-index:30;}

@@ -43919,6 +43919,7 @@ function renderBoard(opts){
   const hadNewEntrants = newBoardEls.length>0;
   fitBattlefieldZoom();
   try{ fxHook('boardRendered', matchState); }catch(e){} // FX batch B (2026-10-15): who can't see in the dark, the forecast pill
+  try{ if(window.FX && FX.V && FX.V.hasteSync && fxLevel() !== 'none') FX.V.hasteSync(fxEnv()); }catch(e){} // 2026-12-09 (package VFXG): Hasten's gust when its Quick set grows (reduced motion too: the boots' still flash)
   try{ ui14EyeFade(); setTimeout(ui14EyeFade, 120); setTimeout(ui14EyeFade, 900); }catch(e){} // 2026-11-02 (package UI14, JJ26): the sight eyes fade out
   try{ syncTideScene(matchState); }catch(e){} // the standing Tide: the wet look on new cards (2026-10-18)
   try{ syncUnitLightPools(); }catch(e){} // unit light in the dark (2026-10-15)
@@ -45132,7 +45133,7 @@ function fogPopHTML(boardEl){
 }
 // A live status patch must not light up a fogged card: take the status classes off again.
 function fogScrubCard(el){
-  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp)|has-shield)$/.test(k)) el.classList.remove(k); });
+  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield)$/.test(k)) el.classList.remove(k); }); // + VFXG's Desperado mark (2026-12-09)
 }
 // The drifting layer: one for the enemy side, a bank per out-of-reach column (positions read from the row's own cells).
 let fogVisHooked = false;
@@ -45338,6 +45339,7 @@ function boardCardHTML(c, defs, opts){
     vis3ShieldAmount(c) > 0 ? 'has-shield' : '', // 2026-11-06 (package UI23 #1/#18): any Shield left (with Shell's / Bolster's temporary Health, as the 💠 pip counts); 2026-10-21 (package UI3, owner: "Shield on the card. The health becomes blue to represent the shield"): its Health number is blue while it holds a Shield
     // 2026-12-08 (owner 08:51): the acts-now mark (UXC) is removed
     isLowHp(c) ? 'is-low-hp' : '', // Stagger (2026-09-24, task #109) — physical's elemental status, mirrors Shock's tint
+    vfxgDesperado(c, d) ? 'is-desperado' : '', // 2026-12-09 (package VFXG): Desperado at 25% or less takes 2x: the lasting mark (arena_template.html VFXG)
     opts.dance ? 'is-dancing' : '', // victory dance (2026-09-16), see rowHTML above
     opts.scatter ? 'is-scattering' : '', // unit scatter on loss/draw (2026-09-17), see rowHTML above
     boardIsLeader(c) ? 'is-leader' : '', // 2026-12-02 (LEADER1): every leader on the board (the CPU's and a raid ally's too), not only yours
@@ -47238,6 +47240,8 @@ function renderHUD(){
 function crackStage(hp, maxHp){ const f = maxHp>0 ? hp/maxHp : 1; return f<=0.15 ? 3 : f<=0.33 ? 2 : f<=0.66 ? 1 : 0; }
 // Low-HP tremble (2026-10-06): a unit at a quarter of its health or less shivers now and then.
 function isLowHp(c){ return !!(c && c.maxHp>0 && c.hp/c.maxHp<=0.25); } // 2026-10-08: 0 HP keeps the critical colour
+// 2026-12-09 (package VFXG): Desperado is on (the engine's desperadoOn: alive, at 25% of its Health or less, the same share isLowHp reads)
+function vfxgDesperado(c, d){ if(!c || c.cageOf || !(c.hp > 0)) return false; d = d || (getCardDefs()[c.defId] || {}); return !!((d.effects || {}).desperado && isLowHp(c)); }
 // Procedural cracks (2026-10-14, user: "drunken miner to show structural damage"): ProcFX's random-walk miners chisel real
 // cracks into the castle (they grow when a stage is reached and redraw on a fresh tile), replacing the three fixed SVG cracks.
 function pfxCastleCracks(tile, hp, maxHp, grow){
@@ -47801,6 +47805,7 @@ function updateCardHpDisplay(uid){
   const smackHeld = (matchState && matchState._smackHeld && matchState._smackHeld[String(uid)]) || 0; // RAIDFX1 (2026-10-30): a raid smack still on its way (raidSmackStage)
   if(hpSpan) pl2SetStat(hpSpan, '<i class="sg">❤</i>'+ui23HeartOf(c, smackHeld)); // PL2 (2026-10-25, owner 22:28 #5): a rise bounces, a fall (damage) does not
   el.classList.toggle('is-low-hp', isLowHp(c));
+  el.classList.toggle('is-desperado', vfxgDesperado(c) && !el.classList.contains('is-fogged')); // 2026-12-09 (package VFXG): the mark follows its Health on every hit and heal
   el.classList.toggle('has-shield', vis3ShieldAmount(c) > 0); // 2026-10-21 (package UI3); UI23: any Shield left
 }
 // Chronos wait-countdown, ordinary tick (2026-09-17): redraws the ring to the new remaining
@@ -56290,7 +56295,7 @@ function eighthPassVfx(ev){
   if(ev.type === 'revive'){ const t = el(ev.uid); if(t) F.reviveRise(t); }
   if(ev.type === 'render'){ const t = el(ev.targetUid); if(t) at(animMs().windup, ()=> F.curseDrain(t)); }
   if(ev.type === 'curseTick' && skillFxOnce('curse' + ev.uid)){ const t = el(ev.uid); if(t) F.curseDrain(t); }
-  if(ev.type === 'frenzy' && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
+  if(ev.type === 'frenzy' && !(ev.desperado && window.FX && FX.V && FX.V.lastStand) /* 2026-12-09 (package VFXG): Desperado's last stand replaces Frenzy's 💢 (and its tile filter) */ && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
   if(ev.type === 'gash' && F.bleedDrip && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))){ const t = el(ev.targetUid); if(t) F.bleedDrip(t); }           // reused: Gash's opening cut; 2026-11-27 (VFX2): FX.V.gashBleed instead
   if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom' /* BL: its own bloom */ && ev.kind !== 'bulwark' /* FX6: it rises, no portal */ && ev.kind !== 'brood' /* FX10: silk (SkillFX.broodDrop) */ && !(ev.fossil && fx1206Draws()) /* FX1206: a Fossil is dug up, no portal */ && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)) /* 2026-11-27 (VFX2): Progeny / Offspring burst from a brood pod (FX.V.broodBurst) */){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
     // 2026-10-25 (package FIX3, F5, owner #17: "cards played disappear then appear again at the end of the round - no it's just tokens"): the
@@ -59097,8 +59102,9 @@ function renderVfxForEvent(ev){
   // it requeues, so this flourish plays right before that bonus swing's own 'hit'/'hitHQ' event.
   if(ev.type==='frenzy'){
     const el = boardCardEl(ev.attUid);
-    if(ev.twin && SoundKit.twinShing) SoundKit.twinShing(); else SoundKit.frenzyTone(); /* 2026-11-27 (VFX1): Twin Strike's own cue; its blades are FX.V.twinSlash */
-    if(el) floatText(el, ev.twin ? '⚔⚔ Twin Strike!' : '🔥 Frenzy!', 'quick');
+    if(ev.desperado && SoundKit.lastStand) SoundKit.lastStand(); /* 2026-12-09 (package VFXG): Desperado's last stand, its own cue; its look is FX.V.lastStand */
+    else if(ev.twin && SoundKit.twinShing) SoundKit.twinShing(); else SoundKit.frenzyTone(); /* 2026-11-27 (VFX1): Twin Strike's own cue; its blades are FX.V.twinSlash */
+    if(el) floatText(el, ev.desperado ? `🤠 ${TX('ui.skn-desperado')}!` : ev.twin ? '⚔⚔ Twin Strike!' : '🔥 Frenzy!', 'quick'); // VFXG: the skill's own name (its TX label), not Twin Strike's
   }
   // Sweep at an empty side (2026-10-12, user: "When the swipe hits an empty slot, it still looks like it hits forward. It
   // should look like it attacks that empty slot"): the attacker leans toward the empty slot beside its target and a slash

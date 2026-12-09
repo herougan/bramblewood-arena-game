@@ -2827,7 +2827,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'c53d634eee0a', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
+const BUILD_ID = '14f70a163e3f', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -32425,6 +32425,7 @@ function renderBoard(opts){
   const hadNewEntrants = newBoardEls.length>0;
   fitBattlefieldZoom();
   try{ fxHook('boardRendered', matchState); }catch(e){}
+  try{ if(window.FX && FX.V && FX.V.hasteSync && fxLevel() !== 'none') FX.V.hasteSync(fxEnv()); }catch(e){}
   try{ ui14EyeFade(); setTimeout(ui14EyeFade, 120); setTimeout(ui14EyeFade, 900); }catch(e){}
   try{ syncTideScene(matchState); }catch(e){}
   try{ syncUnitLightPools(); }catch(e){}
@@ -33223,7 +33224,7 @@ function fogPopHTML(boardEl){
     <div class="flavor">${escapeHtml(peek ? TX('ui.fog-glimpse') : TX('ui.fog-hidden-tip'))}</div>`;
 }
 function fogScrubCard(el){
-  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp)|has-shield)$/.test(k)) el.classList.remove(k); });
+  [...el.classList].forEach(k=>{ if(/^(is-(poisoned|bled|stunned|chained|frozen|asleep|paralyzed|blind|tipsy|confused|shocked|corroded|staggered|bound|invisible|invincible|toxic|petrified|low-hp|desperado)|has-shield)$/.test(k)) el.classList.remove(k); });
 }
 let fogVisHooked = false;
 function fogSyncLayer(m){
@@ -33382,6 +33383,7 @@ function boardCardHTML(c, defs, opts){
     c.crowned ? 'is-crowned' : '', (c.transformed && trTfName(d)) ? ('tf-on tf-' + trTfName(d)) : '',
     vis3ShieldAmount(c) > 0 ? 'has-shield' : '',
     isLowHp(c) ? 'is-low-hp' : '',
+    vfxgDesperado(c, d) ? 'is-desperado' : '',
     opts.dance ? 'is-dancing' : '',
     opts.scatter ? 'is-scattering' : '',
     boardIsLeader(c) ? 'is-leader' : '',
@@ -34753,6 +34755,7 @@ function renderHUD(){
 }
 function crackStage(hp, maxHp){ const f = maxHp>0 ? hp/maxHp : 1; return f<=0.15 ? 3 : f<=0.33 ? 2 : f<=0.66 ? 1 : 0; }
 function isLowHp(c){ return !!(c && c.maxHp>0 && c.hp/c.maxHp<=0.25); }
+function vfxgDesperado(c, d){ if(!c || c.cageOf || !(c.hp > 0)) return false; d = d || (getCardDefs()[c.defId] || {}); return !!((d.effects || {}).desperado && isLowHp(c)); }
 function pfxCastleCracks(tile, hp, maxHp, grow){
   try{ const F = window.ProcFX; if(!F || !tile || !(maxHp > 0)) return false;
     const m = matchState, side = tile.closest('[data-hq]') ? tile.closest('[data-hq]').dataset.hq : (tile.closest('#hqA, .hq-a') ? 'A' : 'B');
@@ -35149,6 +35152,7 @@ function updateCardHpDisplay(uid){
   const smackHeld = (matchState && matchState._smackHeld && matchState._smackHeld[String(uid)]) || 0;
   if(hpSpan) pl2SetStat(hpSpan, '<i class="sg">❤</i>'+ui23HeartOf(c, smackHeld));
   el.classList.toggle('is-low-hp', isLowHp(c));
+  el.classList.toggle('is-desperado', vfxgDesperado(c) && !el.classList.contains('is-fogged'));
   el.classList.toggle('has-shield', vis3ShieldAmount(c) > 0);
 }
 function updateCardWaitDisplay(uid, waitRemaining){
@@ -41429,7 +41433,7 @@ function eighthPassVfx(ev){
   if(ev.type === 'revive'){ const t = el(ev.uid); if(t) F.reviveRise(t); }
   if(ev.type === 'render'){ const t = el(ev.targetUid); if(t) at(animMs().windup, ()=> F.curseDrain(t)); }
   if(ev.type === 'curseTick' && skillFxOnce('curse' + ev.uid)){ const t = el(ev.uid); if(t) F.curseDrain(t); }
-  if(ev.type === 'frenzy' && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
+  if(ev.type === 'frenzy' && !(ev.desperado && window.FX && FX.V && FX.V.lastStand)   && skillFxOnce('frenzy' + ev.attUid)){ const t = el(ev.attUid); if(t) F.rageFlare(t); }
   if(ev.type === 'gash' && F.bleedDrip && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))){ const t = el(ev.targetUid); if(t) F.bleedDrip(t); }
   if(ev.type === 'spawn' && ev.cause !== 'shieldCall' && ev.kind !== 'bloom'   && ev.kind !== 'bulwark'   && ev.kind !== 'brood'   && !(ev.fossil && fx1206Draws())   && !(window.FX && FX.C && FX.C.ownsSpawn && FX.C.ownsSpawn(ev)) && !(window.FX && FX.V && FX.V.owns && FX.V.owns(ev))  ){ const uids = (ev.uids || (ev.placements||[]).map(p=> p.uid) || []).slice(0, 4);
     const m5 = matchState, popped = m5 ? (m5._fix3Popped || (m5._fix3Popped = new Set())) : new Set(), fresh = uids.filter(u=> !popped.has(u));
@@ -43702,8 +43706,9 @@ function renderVfxForEvent(ev){
   }
   if(ev.type==='frenzy'){
     const el = boardCardEl(ev.attUid);
-    if(ev.twin && SoundKit.twinShing) SoundKit.twinShing(); else SoundKit.frenzyTone();
-    if(el) floatText(el, ev.twin ? '⚔⚔ Twin Strike!' : '🔥 Frenzy!', 'quick');
+    if(ev.desperado && SoundKit.lastStand) SoundKit.lastStand();
+    else if(ev.twin && SoundKit.twinShing) SoundKit.twinShing(); else SoundKit.frenzyTone();
+    if(el) floatText(el, ev.desperado ? `🤠 ${TX('ui.skn-desperado')}!` : ev.twin ? '⚔⚔ Twin Strike!' : '🔥 Frenzy!', 'quick');
   }
   if(ev.type==='sweepWhiff' && ev._cleave){
     if(ev._cleave === 'L') cleaveSwingStart(ev, ev.side==='A');
