@@ -32,6 +32,13 @@ families from Google Fonts instead.
 
 The desktop app icon (`electron/build/`) is drawn in code by `electron/build/make_icon.py`; no third-party art.
 
+## Music samples (tools only; not in the game yet)
+
+The MUSIC4 listening sampler (`tools/music/`, 2026-12-09) plays notes from **VS Chamber Orchestra: Community Edition** (Versilian Studios;
+recorded by Sam Gossner and Simon Dalzell, the upright piano by Simon Dalzell of Ivy Audio), [github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE),
+CC0 1.0, [`licenses/vsco-2-ce-CC0-1.0.txt`](licenses/vsco-2-ce-CC0-1.0.txt). No credit is required; it is given as the set asks. 115 notes are
+trimmed, made mono and encoded as Opus by `tools/music/build_samples.js` (record: `tools/music/manifest.json`); the audio is not in the repository.
+
 ## Code
 
 - **GSAP** 3.13.0 and its Flip plugin, © GreenSock, under the terms at https://gsap.com/standard-license (`gsap.min.js`, `Flip.min.js`).
