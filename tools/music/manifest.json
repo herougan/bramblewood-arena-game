@@ -1,0 +1,960 @@
+{
+ "source": "VS Chamber Orchestra: Community Edition (github.com/sgossner/VSCO-2-CE), CC0 1.0; trimmed, mono, Opus",
+ "sr": 48000,
+ "inst": {
+  "piano": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "piano/Player_dyn1_rr1_010.ogg",
+     "root": 41,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 16880
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_010.ogg",
+     "root": 41,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 19083
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_012.ogg",
+     "root": 44.91,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14846
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_012.ogg",
+     "root": 44.94,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 18203
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_014.ogg",
+     "root": 48.98,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15843
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_014.ogg",
+     "root": 48.98,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 18153
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_016.ogg",
+     "root": 52.99,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15685
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_016.ogg",
+     "root": 53,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 17996
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_018.ogg",
+     "root": 57.06,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15345
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_018.ogg",
+     "root": 57.02,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 18406
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_020.ogg",
+     "root": 61.04,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 17451
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_020.ogg",
+     "root": 61.02,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 19484
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_022.ogg",
+     "root": 65.02,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15761
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_022.ogg",
+     "root": 65.01,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 18111
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_024.ogg",
+     "root": 69.02,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14800
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_024.ogg",
+     "root": 69.01,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 19266
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_026.ogg",
+     "root": 73.04,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15675
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_026.ogg",
+     "root": 73.04,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 17360
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_028.ogg",
+     "root": 77.04,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15791
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_028.ogg",
+     "root": 77.04,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 17016
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_030.ogg",
+     "root": 81.04,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15654
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_030.ogg",
+     "root": 81.05,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 15878
+    },
+    {
+     "file": "piano/Player_dyn1_rr1_032.ogg",
+     "root": 85.11,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14369
+    },
+    {
+     "file": "piano/Player_dyn2_rr1_032.ogg",
+     "root": 85.1,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 15401
+    }
+   ]
+  },
+  "harp": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "harp/KSHarp_D2_mf.ogg",
+     "root": 37.97,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 12300
+    },
+    {
+     "file": "harp/KSHarp_F2_mf.ogg",
+     "root": 40.93,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13136
+    },
+    {
+     "file": "harp/KSHarp_A2_mf.ogg",
+     "root": 44.97,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 12113
+    },
+    {
+     "file": "harp/KSHarp_C3_mf.ogg",
+     "root": 47.98,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 11982
+    },
+    {
+     "file": "harp/KSHarp_E3_mf.ogg",
+     "root": 51.96,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 12466
+    },
+    {
+     "file": "harp/KSHarp_G3_mf.ogg",
+     "root": 54.93,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13039
+    },
+    {
+     "file": "harp/KSHarp_B3_mf.ogg",
+     "root": 58.9,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 12723
+    },
+    {
+     "file": "harp/KSHarp_D4_mf.ogg",
+     "root": 61.88,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13674
+    },
+    {
+     "file": "harp/KSHarp_F4_mf.ogg",
+     "root": 64.99,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14438
+    },
+    {
+     "file": "harp/KSHarp_A4_mf.ogg",
+     "root": 68.9,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13333
+    },
+    {
+     "file": "harp/KSHarp_C5_mf.ogg",
+     "root": 71.89,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13090
+    },
+    {
+     "file": "harp/KSHarp_E5_mf.ogg",
+     "root": 75.89,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13770
+    },
+    {
+     "file": "harp/KSHarp_G5_mf.ogg",
+     "root": 78.94,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13686
+    },
+    {
+     "file": "harp/KSHarp_B5_mf.ogg",
+     "root": 82.92,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14407
+    },
+    {
+     "file": "harp/KSHarp_D6_mf.ogg",
+     "root": 85.92,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13186
+    },
+    {
+     "file": "harp/KSHarp_F6_mf.ogg",
+     "root": 88.94,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 11027
+    },
+    {
+     "file": "harp/KSHarp_A6_mf.ogg",
+     "root": 92.8,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 11190
+    }
+   ]
+  },
+  "glock": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "glock/glock_medium_G4.ogg",
+     "root": 79.08,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14846
+    },
+    {
+     "file": "glock/glock_medium_C5.ogg",
+     "root": 84.12,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 16441
+    },
+    {
+     "file": "glock/glock_medium_G5.ogg",
+     "root": 91.12,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 15898
+    },
+    {
+     "file": "glock/glock_medium_C6.ogg",
+     "root": 96.15,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 13737
+    },
+    {
+     "file": "glock/glock_medium_G6.ogg",
+     "root": 103.16,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 14623
+    },
+    {
+     "file": "glock/glock_medium_C7.ogg",
+     "root": 108.24,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 12137
+    }
+   ]
+  },
+  "flute": {
+   "kind": "loop",
+   "zones": [
+    {
+     "file": "flute/LDFlute_susNV_C3_v1_1.ogg",
+     "root": 60.03,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.9515,
+     "bytes": 11017
+    },
+    {
+     "file": "flute/LDFlute_susNV_E3_v1_1.ogg",
+     "root": 63.99,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.95054,
+     "bytes": 10705
+    },
+    {
+     "file": "flute/LDFlute_susNV_A3_v1_1.ogg",
+     "root": 68.99,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.94798,
+     "bytes": 12070
+    },
+    {
+     "file": "flute/LDFlute_susNV_C4_v1_1.ogg",
+     "root": 72.01,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.94837,
+     "bytes": 12906
+    },
+    {
+     "file": "flute/LDFlute_susNV_E4_v1_1.ogg",
+     "root": 76.01,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.94871,
+     "bytes": 12384
+    },
+    {
+     "file": "flute/LDFlute_susNV_A4_v1_1.ogg",
+     "root": 81,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.94998,
+     "bytes": 12275
+    },
+    {
+     "file": "flute/LDFlute_susNV_C5_v1_1.ogg",
+     "root": 84,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.95023,
+     "bytes": 14800
+    },
+    {
+     "file": "flute/LDFlute_susNV_E5_v1_1.ogg",
+     "root": 88.01,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.45,
+     "loopEnd": 1.94942,
+     "bytes": 15002
+    }
+   ]
+  },
+  "violins": {
+   "kind": "loop",
+   "zones": [
+    {
+     "file": "violins/VlnEns_susVib_G2_v1.ogg",
+     "root": 55.01,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15415,
+     "bytes": 14936
+    },
+    {
+     "file": "violins/VlnEns_susVib_B2_v1.ogg",
+     "root": 58.91,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15192,
+     "bytes": 13752
+    },
+    {
+     "file": "violins/VlnEns_susVib_D3_v1.ogg",
+     "root": 61.99,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14825,
+     "bytes": 14240
+    },
+    {
+     "file": "violins/VlnEns_susVib_Fs3_v1.ogg",
+     "root": 66.05,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15112,
+     "bytes": 14986
+    },
+    {
+     "file": "violins/VlnEns_susVib_A3_v1.ogg",
+     "root": 69.1,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14783,
+     "bytes": 14548
+    },
+    {
+     "file": "violins/VlnEns_susVib_C4_v1.ogg",
+     "root": 72,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.1494,
+     "bytes": 14547
+    },
+    {
+     "file": "violins/VlnEns_susVib_E4_v1.ogg",
+     "root": 76.04,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14879,
+     "bytes": 15279
+    },
+    {
+     "file": "violins/VlnEns_susVib_G4_v1.ogg",
+     "root": 78.92,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14994,
+     "bytes": 16235
+    },
+    {
+     "file": "violins/VlnEns_susVib_A3_v2.ogg",
+     "root": 69.05,
+     "layer": 1,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15031,
+     "bytes": 15163
+    },
+    {
+     "file": "violins/VlnEns_susVib_C4_v2.ogg",
+     "root": 72.03,
+     "layer": 1,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14898,
+     "bytes": 15086
+    },
+    {
+     "file": "violins/VlnEns_susVib_E4_v2.ogg",
+     "root": 75.97,
+     "layer": 1,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.1511,
+     "bytes": 15845
+    },
+    {
+     "file": "violins/VlnEns_susVib_G4_v2.ogg",
+     "root": 79.03,
+     "layer": 1,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15056,
+     "bytes": 16127
+    },
+    {
+     "file": "violins/VlnEns_susVib_B4_v2.ogg",
+     "root": 83.08,
+     "layer": 1,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.1499,
+     "bytes": 16345
+    }
+   ]
+  },
+  "violas": {
+   "kind": "loop",
+   "zones": [
+    {
+     "file": "violas/ViolaEns_susvib_D2_v1_1.ogg",
+     "root": 50.1,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14908,
+     "bytes": 13199
+    },
+    {
+     "file": "violas/ViolaEns_susvib_G2_v1_1.ogg",
+     "root": 54.98,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.1546,
+     "bytes": 12973
+    },
+    {
+     "file": "violas/ViolaEns_susvib_B2_v1_1.ogg",
+     "root": 59.03,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15123,
+     "bytes": 13829
+    },
+    {
+     "file": "violas/ViolaEns_susvib_D3_v1_1.ogg",
+     "root": 61.93,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15321,
+     "bytes": 13125
+    },
+    {
+     "file": "violas/ViolaEns_susvib_F3_v1_1.ogg",
+     "root": 64.97,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14754,
+     "bytes": 14715
+    },
+    {
+     "file": "violas/ViolaEns_susvib_A3_v1_1.ogg",
+     "root": 69,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14869,
+     "bytes": 15033
+    }
+   ]
+  },
+  "cellos": {
+   "kind": "loop",
+   "zones": [
+    {
+     "file": "cellos/susvib_E1_v1_1.ogg",
+     "root": 40.04,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15608,
+     "bytes": 12254
+    },
+    {
+     "file": "cellos/susvib_G1_v1_1.ogg",
+     "root": 43,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14477,
+     "bytes": 11707
+    },
+    {
+     "file": "cellos/susvib_B1_v1_1.ogg",
+     "root": 47.08,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15235,
+     "bytes": 12267
+    },
+    {
+     "file": "cellos/susvib_D2_v1_1.ogg",
+     "root": 50.07,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15342,
+     "bytes": 12017
+    },
+    {
+     "file": "cellos/susvib_F2_v1_1.ogg",
+     "root": 52.96,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.14815,
+     "bytes": 13389
+    },
+    {
+     "file": "cellos/susvib_A2_v1_1.ogg",
+     "root": 57.01,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.55,
+     "loopEnd": 2.15408,
+     "bytes": 13420
+    }
+   ]
+  },
+  "horn": {
+   "kind": "loop",
+   "zones": [
+    {
+     "file": "horn/MOHorn_sus_G1_v2_1.ogg",
+     "root": 42.74,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.5,
+     "loopEnd": 2.00919,
+     "bytes": 11543
+    },
+    {
+     "file": "horn/MOHorn_sus_As1_v2_1.ogg",
+     "root": 45.8,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.5,
+     "loopEnd": 2.00283,
+     "bytes": 10313
+    },
+    {
+     "file": "horn/MOHorn_sus_D2_v2_1.ogg",
+     "root": 49.9,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.5,
+     "loopEnd": 1.99448,
+     "bytes": 11070
+    },
+    {
+     "file": "horn/MOHorn_sus_F2_v2_1.ogg",
+     "root": 52.84,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.5,
+     "loopEnd": 2.00206,
+     "bytes": 10375
+    },
+    {
+     "file": "horn/MOHorn_sus_A2_v2_1.ogg",
+     "root": 56.95,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.5,
+     "loopEnd": 2.0045,
+     "bytes": 11884
+    },
+    {
+     "file": "horn/MOHorn_sus_C3_v2_1.ogg",
+     "root": 59.93,
+     "layer": 0,
+     "rr": 0,
+     "loopStart": 0.5,
+     "loopEnd": 2.00369,
+     "bytes": 11741
+    }
+   ]
+  },
+  "vlaspic": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "vlaspic/Violas_spic_G2_v1_rr1.ogg",
+     "root": 55.05,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 2812
+    },
+    {
+     "file": "vlaspic/Violas_spic_B2_v1_rr1.ogg",
+     "root": 59.02,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 2754
+    },
+    {
+     "file": "vlaspic/Violas_spic_D3_v1_rr1.ogg",
+     "root": 62.03,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 3050
+    },
+    {
+     "file": "vlaspic/Violas_spic_F3_v1_rr1.ogg",
+     "root": 65,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 3007
+    },
+    {
+     "file": "vlaspic/Violas_spic_G2_v2_rr1.ogg",
+     "root": 55.02,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 2764
+    },
+    {
+     "file": "vlaspic/Violas_spic_B2_v2_rr1.ogg",
+     "root": 58.98,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 2853
+    },
+    {
+     "file": "vlaspic/Violas_spic_D3_v2_rr1.ogg",
+     "root": 62.01,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 2714
+    },
+    {
+     "file": "vlaspic/Violas_spic_F3_v2_rr1.ogg",
+     "root": 65.05,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 2643
+    },
+    {
+     "file": "vlaspic/Violas_spic_G2_v2_rr2.ogg",
+     "root": 55.01,
+     "layer": 1,
+     "rr": 1,
+     "bytes": 2744
+    },
+    {
+     "file": "vlaspic/Violas_spic_B2_v2_rr2.ogg",
+     "root": 58.93,
+     "layer": 1,
+     "rr": 1,
+     "bytes": 2721
+    },
+    {
+     "file": "vlaspic/Violas_spic_D3_v2_rr2.ogg",
+     "root": 61.98,
+     "layer": 1,
+     "rr": 1,
+     "bytes": 2656
+    },
+    {
+     "file": "vlaspic/Violas_spic_F3_v2_rr2.ogg",
+     "root": 65.02,
+     "layer": 1,
+     "rr": 1,
+     "bytes": 3118
+    }
+   ]
+  },
+  "vcspic": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "vcspic/spic_G1_v2_RR1.ogg",
+     "root": 42.99,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 4327
+    },
+    {
+     "file": "vcspic/spic_B1_v2_RR1.ogg",
+     "root": 47.1,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 3386
+    },
+    {
+     "file": "vcspic/spic_D2_v2_RR1.ogg",
+     "root": 50.02,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 3563
+    },
+    {
+     "file": "vcspic/spic_F2_v2_RR1.ogg",
+     "root": 53.03,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 3295
+    },
+    {
+     "file": "vcspic/spic_G1_v2_RR2.ogg",
+     "root": 43,
+     "layer": 0,
+     "rr": 1,
+     "bytes": 3568
+    },
+    {
+     "file": "vcspic/spic_B1_v2_RR2.ogg",
+     "root": 47.06,
+     "layer": 0,
+     "rr": 1,
+     "bytes": 3691
+    },
+    {
+     "file": "vcspic/spic_D2_v2_RR2.ogg",
+     "root": 50.02,
+     "layer": 0,
+     "rr": 1,
+     "bytes": 3637
+    },
+    {
+     "file": "vcspic/spic_F2_v2_RR2.ogg",
+     "root": 53.01,
+     "layer": 0,
+     "rr": 1,
+     "bytes": 3467
+    }
+   ]
+  },
+  "bass": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "bass/BKCtbss_Pizz_G0_v1_rr1.ogg",
+     "root": 30.87,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 4378
+    },
+    {
+     "file": "bass/BKCtbss_Pizz_As0_v1_rr1.ogg",
+     "root": 34.03,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 6924
+    },
+    {
+     "file": "bass/BKCtbss_Pizz_C1_v1_rr1.ogg",
+     "root": 35.91,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 6413
+    },
+    {
+     "file": "bass/BKCtbss_Pizz_D1_v1_rr1.ogg",
+     "root": 37.95,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 7772
+    }
+   ]
+  },
+  "timp": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "timp/Timpani2_Hit_v1_rr1_Sum.ogg",
+     "root": 46.61,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 11222
+    },
+    {
+     "file": "timp/Timpani2_Hit_v3_rr1_Sum.ogg",
+     "root": 46.61,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 11613
+    }
+   ]
+  },
+  "bdrum": {
+   "kind": "one",
+   "zones": [
+    {
+     "file": "bdrum/bdrum_p_1.ogg",
+     "root": 60,
+     "layer": 0,
+     "rr": 0,
+     "bytes": 10366
+    },
+    {
+     "file": "bdrum/bdrum_mp_1.ogg",
+     "root": 60,
+     "layer": 1,
+     "rr": 0,
+     "bytes": 10404
+    }
+   ]
+  },
+  "cymbal": {
+   "kind": "swell",
+   "zones": [
+    {
+     "file": "cymbal/susp_hit_softmall_roll2_cresc.ogg",
+     "root": 60,
+     "layer": 0,
+     "rr": 0,
+     "peak": 3.2,
+     "bytes": 24451
+    }
+   ]
+  }
+ }
+}
