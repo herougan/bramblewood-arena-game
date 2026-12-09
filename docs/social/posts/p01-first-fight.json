@@ -1,0 +1,171 @@
+{
+ "id": "p01-first-fight",
+ "kind": "tutorial",
+ "scene": "tutorial",
+ "capture": {
+  "seed": 7,
+  "maxSec": 45
+ },
+ "facts": [
+  "T-1 coach tips, arena_app.js GUIDED_STEPS: 'These are your cards', 'Drag a card onto the field', 'The enemy Bramble. Break it to win.', 'Done? Press Pass to end your turn.', 'Cards hit the card in front of them. No card in front? They hit the Bramble.'",
+  "The tutorial fight is the fixed TUTORIAL_SEED run; it ends with VICTORY! and the Tutorial Complete! card that unlocks Tutorial Part 2",
+  "No payment code in the game: 'free in your browser' holds"
+ ],
+ "cuts": [
+  {
+   "from": "coach-g-hand-0.1",
+   "to": "play"
+  },
+  {
+   "from": "play",
+   "to": "drop+0.3",
+   "flex": true
+  },
+  {
+   "from": "drop+0.3",
+   "to": "coach-g-castle+1.3"
+  },
+  {
+   "from": "coach-g-castle+1.3",
+   "to": "play2-0.4",
+   "speed": 1.6,
+   "flex": true
+  },
+  {
+   "from": "play2-0.4",
+   "to": "drop2+0.2",
+   "flex": true
+  },
+  {
+   "from": "drop2+0.2",
+   "to": "play3-0.3",
+   "speed": 1.15,
+   "flex": true
+  },
+  {
+   "from": "play3-0.3",
+   "to": "coach-g-combat+1.4"
+  },
+  {
+   "from": "coach-g-combat+1.4",
+   "to": "victory-0.6",
+   "speed": 1.5,
+   "flex": true
+  },
+  {
+   "from": "victory-0.6",
+   "to": "victory+1.9"
+  },
+  {
+   "from": "result-0.1",
+   "to": "result+1.6"
+  }
+ ],
+ "zooms": [
+  {
+   "at": "play-0.1",
+   "dur": 1.3,
+   "scale": 1.2,
+   "cx": 0.55,
+   "cy": 0.6
+  },
+  {
+   "at": "coach-g-combat-0.2",
+   "dur": 2.6,
+   "scale": 1.3,
+   "cx": 0.5,
+   "cy": 0.6
+  },
+  {
+   "at": "victory-0.2",
+   "dur": 1.6,
+   "scale": 1.22,
+   "cx": 0.5,
+   "cy": 0.55
+  }
+ ],
+ "hook": {
+  "text": "First win?\n*3 rules.*",
+  "secs": 1.5
+ },
+ "captions": [
+  {
+   "at": "play-1.0",
+   "dur": 2.3,
+   "text": "1. Drag a card onto\n*your side*",
+   "pos": "top"
+  },
+  {
+   "at": "coach-g-castle+0.1",
+   "dur": 2.4,
+   "text": "2. Break the enemy\n*Bramble* to win"
+  },
+  {
+   "at": "drop2+0.6",
+   "dur": 2.2,
+   "text": "Then the cards *fight*",
+   "pos": "top"
+  },
+  {
+   "at": "coach-g-combat-0.2",
+   "dur": 1.5,
+   "text": "3. Cards hit the card\n*in front*",
+   "pos": "top"
+  },
+  {
+   "at": "coach-g-combat+1.4",
+   "dur": 1.6,
+   "text": "Nothing in front?\nThey hit the *Bramble*",
+   "pos": "top"
+  },
+  {
+   "at": "victory-0.5",
+   "dur": 2.4,
+   "text": "First fight: *won*",
+   "pos": "top"
+  }
+ ],
+ "end": {
+  "secs": 1.6,
+  "cta": "Play free\nin your browser",
+  "small": "Follow for more secrets",
+  "bgAt": "victory+1.0"
+ },
+ "music": {
+  "piece": "battle",
+  "from": 0,
+  "gainDb": 0
+ },
+ "cover": {
+  "frame": "victory+0.4",
+  "kicker": "Tutorial 01",
+  "title": "Win your\n*first* fight",
+  "sub": "3 rules. That's it.",
+  "card": "/assets/cards/pond-duck.png",
+  "cardX": 640,
+  "cardY": 900
+ },
+ "copy": {
+  "tiktok": {
+   "caption": "3 rules and your first fight in Bramblewood Arena is won 🦆 Drag a card onto your side, break the enemy Bramble, and remember: cards hit whatever is in front of them. Free in your browser. Which card would you play first?",
+   "hashtags": [
+    "#indiegame",
+    "#cardgame",
+    "#browsergame",
+    "#pixelart",
+    "#gamedev"
+   ],
+   "notes": "If the account can't show a bio link yet, pin a comment: 'Search Bramblewood Arena, free in your browser'."
+  },
+  "instagram": {
+   "caption": "Your first fight in Bramblewood Arena, start to finish 🦆\n\n1. Drag a card onto your side\n2. Break the enemy Bramble to win\n3. Cards hit the card in front. Nothing in front? They hit the Bramble\n\nFree in your browser: link in bio.",
+   "hashtags": [
+    "#indiegame",
+    "#cardgame",
+    "#browsergame",
+    "#pixelart",
+    "#indiedev"
+   ]
+  }
+ }
+}
