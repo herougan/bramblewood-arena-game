@@ -5391,5 +5391,17 @@
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "현재는 Lingering(출혈·독 중첩이 줄지 않음)이 이 뜻입니다.",
  "Waiting for your opponent's result": "상대의 결과를 기다리는 중이에요",
  "Result disputed: no rating change": "결과 불일치: 점수 변동 없음",
- "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "이것이 필드에 있는 동안 양쪽 모든 유닛의 출혈과 독 중첩이 줄어들지 않는다."
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "이것이 필드에 있는 동안 양쪽 모든 유닛의 출혈과 독 중첩이 줄어들지 않는다.",
+ "When it emerges, you pick one: {A} or {B} (for example +2 Attack or Evasive). Hares, deer, gazelles. Maps 3-8.": "등장할 때 {A} 또는 {B} 중 하나를 고릅니다(예: 공격 +2 또는 회피). 산토끼, 사슴, 가젤. 맵 3-8.",
+ "When it emerges, look at your top N cards: take one into your hand; the rest go to the bottom. Pigs, dogs, moles. Maps 2-6.": "등장할 때 덱 위 N장을 보고 한 장을 손으로 가져오며, 나머지는 맨 아래로 갑니다. 돼지, 개, 두더지. 맵 2-6.",
+ "When it emerges, the enemy facing it goes back to its owner's hand: it must be paid for and wait again. Geese, swans. Maps 8-15.": "등장할 때 맞은편 적이 주인의 손으로 돌아갑니다. 다시 비용을 내고 대기해야 합니다. 거위, 백조. 맵 8-15.",
+ "Once, when it would die, it goes back to your hand instead. Moles, voles, sand lizards. Maps 8-15.": "한 번, 죽을 때 대신 손으로 돌아옵니다. 두더지, 들쥐, 모래도마뱀. 맵 8-15.",
+ "When it emerges, N Burr cards are shuffled into the enemy deck: they can't be played and pitch for no Lumber. Boars, sheep, burdock-loving grazers. Maps 21-35.": "등장할 때 적 덱에 가시(Burr) 카드 N장이 섞입니다. 낼 수 없고 버려도 목재를 얻지 못합니다. 멧돼지, 양, 우엉을 좋아하는 초식동물. 맵 21-35.",
+ "The next ally you play this round costs N less Lumber. Elephants, bison, caribou. Maps 6-12.": "이번 라운드에 내는 다음 아군은 목재 비용이 N 줄어듭니다. 코끼리, 들소, 순록. 맵 6-12.",
+ "When it emerges, it copies a random card from the enemy hand into yours. Magpies, bowerbirds, crows. Maps 15-25.": "등장할 때 적 손에서 무작위 카드 한 장을 복사해 내 손에 넣습니다. 까치, 바우어새, 까마귀. 맵 15-25.",
+ "Costs no Lumber to play, but you can't play a card next round. Pythons, hyenas, bears. Maps to be set.": "목재 비용 없이 낼 수 있지만 다음 라운드에는 카드를 낼 수 없습니다. 비단뱀, 하이에나, 곰. 맵 미정.",
+ "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "준비 상태인 동안 내는 아군마다 체력 +N(수호) 또는 공격 +N(송곳니)으로 등장합니다. 늑대, 코끼리, 범고래. 현재의 갑옷장이는 멘토 – 수호가 됩니다.",
+ "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "이번 라운드에 적이 내는 다음 카드는 등장 효과를 잃습니다. 올빼미, 스라소니, 눈표범. 맵 12-20.",
+ "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "이 유닛이 처치한 유닛은 소멸 효과가 발동하지 않습니다. 매, 새매, 대형 고양잇과. 맵 미정.",
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "살아 있는 동안 맞은편 적은 리더, 깃발, 멘토 보너스를 주지 못합니다. 짖는원숭이, 매미, 황소개구리. 맵 미정."
 }

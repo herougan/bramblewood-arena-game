@@ -5390,5 +5390,17 @@
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "Hoje Lingering (Sangramento e Veneno não diminuem) tem este sentido.",
  "Waiting for your opponent's result": "À espera do resultado do teu adversário",
  "Result disputed: no rating change": "Resultado contestado: pontuação sem alteração",
- "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "Enquanto estiver em campo, as marcas de Sangramento e Veneno de todas as unidades (dos dois lados) não diminuem."
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "Enquanto estiver em campo, as marcas de Sangramento e Veneno de todas as unidades (dos dois lados) não diminuem.",
+ "When it emerges, you pick one: {A} or {B} (for example +2 Attack or Evasive). Hares, deer, gazelles. Maps 3-8.": "Ao surgir, você escolhe: {A} ou {B} (por exemplo +2 de Ataque ou Evasivo). Lebres, cervos, gazelas. Mapas 3-8.",
+ "When it emerges, look at your top N cards: take one into your hand; the rest go to the bottom. Pigs, dogs, moles. Maps 2-6.": "Ao surgir, olhe suas N cartas do topo: pegue uma para a mão; o resto vai para o fundo. Porcos, cães, toupeiras. Mapas 2-6.",
+ "When it emerges, the enemy facing it goes back to its owner's hand: it must be paid for and wait again. Geese, swans. Maps 8-15.": "Ao surgir, o inimigo à frente volta para a mão do dono: precisa ser pago e esperar de novo. Gansos, cisnes. Mapas 8-15.",
+ "Once, when it would die, it goes back to your hand instead. Moles, voles, sand lizards. Maps 8-15.": "Uma vez, quando morreria, volta para a sua mão. Toupeiras, ratos-do-campo, lagartos-da-areia. Mapas 8-15.",
+ "When it emerges, N Burr cards are shuffled into the enemy deck: they can't be played and pitch for no Lumber. Boars, sheep, burdock-loving grazers. Maps 21-35.": "Ao surgir, N cartas Carrapicho são embaralhadas no baralho inimigo: não podem ser jogadas e, descartadas, não dão Madeira. Javalis, ovelhas, herbívoros da bardana. Mapas 21-35.",
+ "The next ally you play this round costs N less Lumber. Elephants, bison, caribou. Maps 6-12.": "O próximo aliado que você jogar nesta rodada custa N de Madeira a menos. Elefantes, bisões, caribus. Mapas 6-12.",
+ "When it emerges, it copies a random card from the enemy hand into yours. Magpies, bowerbirds, crows. Maps 15-25.": "Ao surgir, copia uma carta aleatória da mão inimiga para a sua. Pegas, jardineiros, corvos. Mapas 15-25.",
+ "Costs no Lumber to play, but you can't play a card next round. Pythons, hyenas, bears. Maps to be set.": "Não custa Madeira, mas você não pode jogar carta na próxima rodada. Pítons, hienas, ursos. Mapas a definir.",
+ "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "Enquanto está Pronto, cada aliado que você joga entra com +N de Vida (Guarda) ou +N de Ataque (Presa). Lobos, elefantes, orcas. O Armeiro de hoje vira Mentor – Guarda.",
+ "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "A próxima carta que o inimigo jogar nesta rodada perde o efeito Ao Surgir. Corujas, linces, leopardos-das-neves. Mapas 12-20.",
+ "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "As unidades que ele mata não ativam o efeito Ao Morrer. Falcões, gaviões, grandes felinos. Mapas a definir.",
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Enquanto vive, o inimigo à frente não dá bônus de Líder, Estandarte ou Mentor. Bugios, cigarras, rãs-touro. Mapas a definir."
 }

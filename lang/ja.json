@@ -5389,5 +5389,17 @@
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "現在は Lingering(出血と毒の層が減らない)がこの意味です。",
  "Waiting for your opponent's result": "対戦相手の結果を待っています",
  "Result disputed: no rating change": "結果が食い違いました：レート変動なし",
- "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "これが場にいる間、両陣営すべてのユニットの出血と毒のスタックは減らない。"
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "これが場にいる間、両陣営すべてのユニットの出血と毒のスタックは減らない。",
+ "When it emerges, you pick one: {A} or {B} (for example +2 Attack or Evasive). Hares, deer, gazelles. Maps 3-8.": "登場時に {A} か {B} のどちらかを選ぶ(例: 攻撃+2 か回避)。ノウサギ、シカ、ガゼル。マップ3-8。",
+ "When it emerges, look at your top N cards: take one into your hand; the rest go to the bottom. Pigs, dogs, moles. Maps 2-6.": "登場時、山札の上N枚を見て1枚を手札に加え、残りは下へ。ブタ、イヌ、モグラ。マップ2-6。",
+ "When it emerges, the enemy facing it goes back to its owner's hand: it must be paid for and wait again. Geese, swans. Maps 8-15.": "登場時、正面の敵は持ち主の手札に戻る。再びコストを払い、待機が必要。ガチョウ、ハクチョウ。マップ8-15。",
+ "Once, when it would die, it goes back to your hand instead. Moles, voles, sand lizards. Maps 8-15.": "1回のみ、死亡する時に代わりに手札へ戻る。モグラ、ハタネズミ、スナトカゲ。マップ8-15。",
+ "When it emerges, N Burr cards are shuffled into the enemy deck: they can't be played and pitch for no Lumber. Boars, sheep, burdock-loving grazers. Maps 21-35.": "登場時、敵の山札にイガ(Burr)カードがN枚混ざる。プレイできず、捨てても木材は得られない。イノシシ、ヒツジ、ゴボウ好きの草食獣。マップ21-35。",
+ "The next ally you play this round costs N less Lumber. Elephants, bison, caribou. Maps 6-12.": "このラウンドで次に出す味方のコストが木材N減る。ゾウ、バイソン、カリブー。マップ6-12。",
+ "When it emerges, it copies a random card from the enemy hand into yours. Magpies, bowerbirds, crows. Maps 15-25.": "登場時、敵の手札からランダムな1枚をコピーして自分の手札に加える。カササギ、ニワシドリ、カラス。マップ15-25。",
+ "Costs no Lumber to play, but you can't play a card next round. Pythons, hyenas, bears. Maps to be set.": "木材コストなしで出せるが、次のラウンドはカードを出せない。ニシキヘビ、ハイエナ、クマ。マップは未定。",
+ "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "待機完了の間、出す味方は体力+N(ガード)か攻撃+N(牙)で登場する。オオカミ、ゾウ、シャチ。現在のアーマラーはメンター – ガードになる。",
+ "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "このラウンドで敵が次に出すカードは登場時効果を失う。フクロウ、オオヤマネコ、ユキヒョウ。マップ12-20。",
+ "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "倒した相手は死亡時効果を発動しない。ハヤブサ、タカ、大型ネコ科。マップは未定。",
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "生存中、正面の敵はリーダー・旗・メンターのボーナスを与えない。ホエザル、セミ、ウシガエル。マップは未定。"
 }

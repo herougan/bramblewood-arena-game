@@ -11013,12 +11013,16 @@ function skillBookKeys(){
   list.forEach(p=>{ const f = first.get(p.label); if(!f){ const o = {key:p.key}; first.set(p.label, o); kept.push(o); return; } if(/Grant$/.test(f.key) && !/Grant$/.test(p.key)) f.key = p.key; });
   const keys = kept.map(o=> o.key); skillKeysMemo = {sig, keys}; return keys;
 }
-// 2026-12-09 (package CODEXSK1, owner 23:27/23:30): skills planned but on no card; Codex-only (never seen counts, deck building, the editor or the engine). Add a name here + one TX line `ui.codexsk1-<id>`. fav = owner favourite, tbc = effect still open (+ its note key).
+// 2026-12-09 (package SKILLLIST2, owner 21:30): the SKILLGAP1 picks. 2026-12-09 (package CODEXSK1, owner 23:27/23:30): skills planned but on no card; Codex-only (never seen counts, deck building, the editor or the engine). Add a name here + one TX line `ui.codexsk1-<id>`. fav = owner favourite, tbc = effect still open (+ its note key).
 const PLANNED_SKILLS = [
   {id:'ink', name:'Ink', fav:1}, {id:'echolocation', name:'Echolocation', fav:1}, {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1},
   {id:'autotomy', name:'Autotomy'}, {id:'brood', name:'Brood Parasite'}, {id:'migration', name:'Migration'}, {id:'mobbing', name:'Mobbing'}, {id:'imprint', name:'Imprint'},
   {id:'laststing', name:'Last Sting'}, {id:'deathroll', name:'Death Roll'}, {id:'baitball', name:'Bait Ball'},
-  {id:'fester', name:'Fester', tbc:'n-fester'}, {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'}
+  {id:'fester', name:'Fester', tbc:'n-fester'}, {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'},
+  {id:'fightorflight', name:'Fight or Flight – {A} or {B}'}, {id:'sniffout', name:'Sniff Out N'},
+  {id:'shoo', name:'Shoo'}, // bounce: the owner checks it doesn't feel like Exile (SKILLGAP1 picks 12-09)
+  {id:'burrowback', name:'Burrow Back'}, {id:'burrs', name:'Burrs N'}, {id:'trailblaze', name:'Trailblaze N'}, {id:'magpie', name:'Magpie'}, {id:'gorge', name:'Gorge'},
+  {id:'mentor', name:'Mentor N – Guard / Fang'}, {id:'hush', name:'Hush'}, {id:'cleankill', name:'Clean Kill'}, {id:'muffle', name:'Muffle'}
 ];
 function plannedSkillEntries(){
   return PLANNED_SKILLS.slice().sort((a, b)=> a.name.localeCompare(b.name)).map(p=>{ const txt = p.tbc ? TX('ui.codexsk1-tbc') + ' ' + TX('ui.codexsk1-' + p.tbc) : TX('ui.codexsk1-' + p.id);

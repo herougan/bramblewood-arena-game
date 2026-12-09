@@ -5390,5 +5390,17 @@
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "Saat ini Lingering (tumpukan Pendarahan dan Racun tak berkurang) memegang arti ini.",
  "Waiting for your opponent's result": "Menunggu hasil lawanmu",
  "Result disputed: no rating change": "Hasil diperselisihkan: rating tidak berubah",
- "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "Selama ada di medan, tumpukan Pendarahan dan Racun semua unit (kedua pihak) tidak berkurang."
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "Selama ada di medan, tumpukan Pendarahan dan Racun semua unit (kedua pihak) tidak berkurang.",
+ "When it emerges, you pick one: {A} or {B} (for example +2 Attack or Evasive). Hares, deer, gazelles. Maps 3-8.": "Saat muncul, kamu memilih: {A} atau {B} (misalnya +2 Serangan atau Mengelak). Kelinci hutan, rusa, gazel. Peta 3-8.",
+ "When it emerges, look at your top N cards: take one into your hand; the rest go to the bottom. Pigs, dogs, moles. Maps 2-6.": "Saat muncul, lihat N kartu teratas: ambil satu ke tangan; sisanya ke dasar. Babi, anjing, tikus tanah. Peta 2-6.",
+ "When it emerges, the enemy facing it goes back to its owner's hand: it must be paid for and wait again. Geese, swans. Maps 8-15.": "Saat muncul, musuh di depannya kembali ke tangan pemiliknya: harus dibayar dan menunggu lagi. Angsa, undan. Peta 8-15.",
+ "Once, when it would die, it goes back to your hand instead. Moles, voles, sand lizards. Maps 8-15.": "Sekali, saat akan mati, ia kembali ke tanganmu. Tikus tanah, vole, kadal pasir. Peta 8-15.",
+ "When it emerges, N Burr cards are shuffled into the enemy deck: they can't be played and pitch for no Lumber. Boars, sheep, burdock-loving grazers. Maps 21-35.": "Saat muncul, N kartu Burr diacak ke dek musuh: tidak bisa dimainkan dan tidak memberi Kayu saat dibuang. Babi hutan, domba, pemakan burdock. Peta 21-35.",
+ "The next ally you play this round costs N less Lumber. Elephants, bison, caribou. Maps 6-12.": "Sekutu berikutnya yang kamu mainkan ronde ini lebih murah N Kayu. Gajah, bison, karibu. Peta 6-12.",
+ "When it emerges, it copies a random card from the enemy hand into yours. Magpies, bowerbirds, crows. Maps 15-25.": "Saat muncul, ia menyalin satu kartu acak dari tangan musuh ke tanganmu. Murai, burung bower, gagak. Peta 15-25.",
+ "Costs no Lumber to play, but you can't play a card next round. Pythons, hyenas, bears. Maps to be set.": "Tanpa biaya Kayu, tetapi kamu tidak bisa memainkan kartu di ronde berikutnya. Sanca, hyena, beruang. Peta: belum ditentukan.",
+ "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.": "Selama Siap, setiap sekutu yang kamu mainkan masuk dengan +N Nyawa (Jaga) atau +N Serangan (Taring). Serigala, gajah, orca. Armourer saat ini menjadi Mentor – Jaga.",
+ "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.": "Kartu berikutnya yang dimainkan musuh ronde ini kehilangan efek Saat Muncul. Burung hantu, lynx, macan tutul salju. Peta 12-20.",
+ "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "Unit yang dibunuhnya tidak memicu efek Saat Mati. Elang peregrine, elang, kucing besar. Peta: belum ditentukan.",
+ "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Selama hidup, musuh di depannya tidak memberi bonus Pemimpin, Panji, atau Mentor. Monyet howler, tonggeret, katak banteng. Peta: belum ditentukan."
 }

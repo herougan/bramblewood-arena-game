@@ -2810,7 +2810,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '5e14bf8e10ac', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
+const BUILD_ID = '156ba81c3259', BUILD_CARD_HASH = 'f71a99bb7ba55c814b2a683359abc44b4c96889c66b58a207804687469e190cb';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7593,7 +7593,11 @@ const PLANNED_SKILLS = [
   {id:'ink', name:'Ink', fav:1}, {id:'echolocation', name:'Echolocation', fav:1}, {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1},
   {id:'autotomy', name:'Autotomy'}, {id:'brood', name:'Brood Parasite'}, {id:'migration', name:'Migration'}, {id:'mobbing', name:'Mobbing'}, {id:'imprint', name:'Imprint'},
   {id:'laststing', name:'Last Sting'}, {id:'deathroll', name:'Death Roll'}, {id:'baitball', name:'Bait Ball'},
-  {id:'fester', name:'Fester', tbc:'n-fester'}, {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'}
+  {id:'fester', name:'Fester', tbc:'n-fester'}, {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'},
+  {id:'fightorflight', name:'Fight or Flight – {A} or {B}'}, {id:'sniffout', name:'Sniff Out N'},
+  {id:'shoo', name:'Shoo'},
+  {id:'burrowback', name:'Burrow Back'}, {id:'burrs', name:'Burrs N'}, {id:'trailblaze', name:'Trailblaze N'}, {id:'magpie', name:'Magpie'}, {id:'gorge', name:'Gorge'},
+  {id:'mentor', name:'Mentor N – Guard / Fang'}, {id:'hush', name:'Hush'}, {id:'cleankill', name:'Clean Kill'}, {id:'muffle', name:'Muffle'}
 ];
 function plannedSkillEntries(){
   return PLANNED_SKILLS.slice().sort((a, b)=> a.name.localeCompare(b.name)).map(p=>{ const txt = p.tbc ? TX('ui.codexsk1-tbc') + ' ' + TX('ui.codexsk1-' + p.tbc) : TX('ui.codexsk1-' + p.id);

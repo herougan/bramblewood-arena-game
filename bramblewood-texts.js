@@ -4242,7 +4242,19 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.",
   "results.secdb1-waiting": "Waiting for your opponent's result",
   "results.secdb1-disputed": "Result disputed: no rating change",
-  "ui.polish1-lingering": "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down."
+  "ui.polish1-lingering": "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.",
+  "ui.codexsk1-fightorflight": "When it emerges, you pick one: {A} or {B} (for example +2 Attack or Evasive). Hares, deer, gazelles. Maps 3-8.",
+  "ui.codexsk1-sniffout": "When it emerges, look at your top N cards: take one into your hand; the rest go to the bottom. Pigs, dogs, moles. Maps 2-6.",
+  "ui.codexsk1-shoo": "When it emerges, the enemy facing it goes back to its owner's hand: it must be paid for and wait again. Geese, swans. Maps 8-15.",
+  "ui.codexsk1-burrowback": "Once, when it would die, it goes back to your hand instead. Moles, voles, sand lizards. Maps 8-15.",
+  "ui.codexsk1-burrs": "When it emerges, N Burr cards are shuffled into the enemy deck: they can't be played and pitch for no Lumber. Boars, sheep, burdock-loving grazers. Maps 21-35.",
+  "ui.codexsk1-trailblaze": "The next ally you play this round costs N less Lumber. Elephants, bison, caribou. Maps 6-12.",
+  "ui.codexsk1-magpie": "When it emerges, it copies a random card from the enemy hand into yours. Magpies, bowerbirds, crows. Maps 15-25.",
+  "ui.codexsk1-gorge": "Costs no Lumber to play, but you can't play a card next round. Pythons, hyenas, bears. Maps to be set.",
+  "ui.codexsk1-mentor": "While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.",
+  "ui.codexsk1-hush": "The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.",
+  "ui.codexsk1-cleankill": "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.",
+  "ui.codexsk1-muffle": "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

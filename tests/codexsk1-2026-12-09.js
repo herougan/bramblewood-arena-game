@@ -5,7 +5,8 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), log = fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8');
-const NAMES = ['Ink', 'Echolocation', 'Symbiosis {Type}', 'Sentinel', 'Autotomy', 'Brood Parasite', 'Migration', 'Mobbing', 'Imprint', 'Last Sting', 'Death Roll', 'Bait Ball', 'Fester', 'Infest', 'Overwhelm'];
+const NAMES = ['Ink', 'Echolocation', 'Symbiosis {Type}', 'Sentinel', 'Autotomy', 'Brood Parasite', 'Migration', 'Mobbing', 'Imprint', 'Last Sting', 'Death Roll', 'Bait Ball', 'Fester', 'Infest', 'Overwhelm',
+  'Fight or Flight – {A} or {B}', 'Sniff Out N', 'Shoo', 'Burrow Back', 'Burrs N', 'Trailblaze N', 'Magpie', 'Gorge', 'Mentor N – Guard / Fang', 'Hush', 'Clean Kill', 'Muffle']; // 2026-12-09 (package SKILLLIST2): +12
 const FAV = ['Ink', 'Echolocation', 'Symbiosis {Type}', 'Sentinel'];
 ok(/## [^\n]*Package CODEXSK1/.test(log), 'changelog entry');
 const texts = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');

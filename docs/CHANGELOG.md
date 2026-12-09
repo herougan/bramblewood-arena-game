@@ -1,3 +1,8 @@
+## 2026-12-09 Package SKILLLIST2 - the Codex's Planned chapter gains the owner's 12 SKILLGAP1 picks (data and text only)
+- `PLANNED_SKILLS` (`arena_app.js`): Fight or Flight, Sniff Out N, Shoo, Burrow Back, Burrs N, Trailblaze N, Magpie, Gorge, Mentor N, Hush, Clean Kill, Muffle (no favourite star, no TBC). Codex-only: not on any card, not in the engine, the editor or the seen counts. Shoo carries a code note that the owner checks it doesn't feel like Exile.
+- 12 TX keys `ui.codexsk1-<id>` with all 12 packs (`tools/i18n_2026-12-09_skilllist2.json`; tl / ta / ja / ko are drafts until a native reads them). Maps for Gorge, Clean Kill and Muffle read "to be set".
+- `tests/skilllist2-2026-12-09.js` (static + Playwright); `codexsk1` now expects 27 planned names.
+
 ## 2026-12-09 Package LOAD2 - the card / skirmish / raid editors, Admin and the pack opening load on first use
 - Two deferred scripts, `assets/js/grp-admin.<hash>.js` (171 functions, 351 KB: card editor, skirmish / raid / tutorial / map-cards editors, Admin, stat budget) and `grp-pack.<hash>.js` (41 KB: `openPackAnimation`). `tools/build/split_groups.js` cuts them out of the app script at build time; each entry function stays as a stub that awaits `ensureGroup(name)` and calls the real one. Groups in `tools/build/load_groups.json`. Source and `BW_INLINE=1` builds are unchanged.
 - First visit (390x844, 1x, 5 runs): transfer 4263 -> 4174 KB, script time 1236 -> 1000 ms, DOMContentLoaded 1861 -> 1584 ms; app script 8.02 -> 7.64 MB raw. 4x CPU rows are within box noise. Left in place with reasons: `describeEffects` (returns HTML synchronously), co-op (`CoopM` const read by the Play tab), raid claim (10 KB). Details: `docs/perf-load2-2026-12-09.md`.
