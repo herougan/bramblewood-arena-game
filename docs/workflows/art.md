@@ -2,6 +2,21 @@
 
 For card art, map and raid backgrounds, frames, briefs and art review.
 
+## Start with the skill for the art type (ARTSKILL1, 2026-12-09)
+Each skill gives the exact size and crop the game uses, the look rules, the generator route, a prompt template with the banned words built in, the import, the QA gate and the owner's sheet:
+| Art type | Skill | Files |
+|---|---|---|
+| Card portraits; castle, raid and NPC portraits | `.claude/skills/art-card/` | `art/cards`, `canonical/cards.json` art, `canonical/characters.json`, `art/raids`, `art/npc` |
+| Environment / weather card scenes | `.claude/skills/art-field/` | `art/fields` |
+| Battle floors and top-down grounds | `.claude/skills/art-battlefield/` | `art/battlefields`, `art/grounds` |
+| ART16 scene pairs (backdrop + floor) | `.claude/skills/art-scene/` | `art/scenes` |
+| Board frames (9-slice); card frames and backings | `.claude/skills/art-boardframe/` | `art/boardframes`, `art/frames`, `art/backings` |
+| Map backdrops (256x144) | `.claude/skills/art-map/` | `art/maps` |
+| Area sprites (48 px); emoji and status chips | `.claude/skills/art-icon/` | `art/areas`, `tools/emoji` |
+
+**QA gate, every new picture:** `python3 tools/art/qa.py --type <type> <files> --sheet <sheet.png>` (pass / warn / fail per check, a score, and a contact sheet: game size, 2x, three golden references). Lint a prompt first: `python3 tools/art/qa.py --type <type> --prompt "<prompt>"`. Thresholds come from the golden sets in `tools/art/qa_golden.json` (proposed, the owner confirms). The owner sees the sheet and picks; only what passes his bar is imported. Whole-library report: `python3 tools/art/qa.py --all-types --md docs/art/qa-<date>.md --sheets docs/art/qa-sheets/` (about 2 minutes).
+- qa.py cannot count legs or judge a story beat: the body-plan check and the look stay by eye. Its text detector is weak (it warns, never fails).
+
 ## Files you need
 - Direction: `docs/style-guideline.md`. Prompt patterns: `docs/art-style-prompts.md`. Briefs: `docs/art/*-briefs.md`.
 - Card art:
@@ -23,4 +38,4 @@ For card art, map and raid backgrounds, frames, briefs and art review.
 - For many images, build one contact sheet (a grid PNG) and view that once instead of each image.
 
 ## Done when
-The art is in place in all three spots, the brief is updated, the shot is viewed, and rejected cards are cleared or re-queued.
+The picture passed `tools/art/qa.py` (any warn explained), the owner picked it from the sheet, the art is in place in all three spots, the brief is updated, the shot is viewed, and rejected cards are cleared or re-queued.

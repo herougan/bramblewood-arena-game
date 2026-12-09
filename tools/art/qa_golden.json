@@ -1,0 +1,134 @@
+{
+ "_note": "2026-12-09 (package ARTSKILL1): golden sets, proposed from the cleanest on-style art, the owner confirms. qa.py takes every threshold from these. ground and backing have only 4 pictures each, so all 4 stand in.",
+ "card": {
+  "golden": [
+   "acorn-pelter-squirrel",
+   "dormouse",
+   "drongo-mocker",
+   "secretary-bird-stomper",
+   "opossum-faker",
+   "banana-slug",
+   "magma-titan",
+   "ent"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "portrait": {
+  "golden": [
+   "art/raids/the-glacial-ape-king.png",
+   "art/raids/the-drowned-colossus.png",
+   "art/raids/the-deep-troll-king.png",
+   "castle:bog-stilt-house",
+   "castle:herb-refinery",
+   "castle:spore-tower",
+   "castle:willow-hut",
+   "castle:mossy-stump"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "field": {
+  "golden": [
+   "art/fields/canopy.png",
+   "art/fields/haunted.png",
+   "art/fields/landslide.png",
+   "art/fields/lavaspout.png",
+   "art/fields/undergrowth.png",
+   "art/fields/hail.png",
+   "art/fields/sulphurfumes.png",
+   "art/fields/consternation.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "battlefield": {
+  "golden": [
+   "art/battlefields/md.png",
+   "art/battlefields/ml-2.png",
+   "art/battlefields/ms.png",
+   "art/battlefields/mtut.png",
+   "art/battlefields/mx.png",
+   "art/battlefields/muc.png",
+   "art/battlefields/m24.png",
+   "art/battlefields/tw.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "ground": {
+  "golden": [
+   "art/grounds/m1.png",
+   "art/grounds/mb.png",
+   "art/grounds/md.png",
+   "art/grounds/mu.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "scene": {
+  "golden": [
+   "art/scenes/desert-bg.png",
+   "art/scenes/meadow-bg.png",
+   "art/scenes/savanna-bg.png",
+   "art/scenes/taiga-bg.png",
+   "art/scenes/reef-bg.png",
+   "art/scenes/desert-floor.png",
+   "art/scenes/swamp-floor.png",
+   "art/scenes/volcano-floor.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "boardframe": {
+  "golden": [
+   "art/boardframes/mushroom.png",
+   "art/boardframes/lily-pond.png",
+   "art/boardframes/honeycomb.png",
+   "art/boardframes/autumn-leaf.png",
+   "art/boardframes/gold.png",
+   "art/boardframes/crystal.png",
+   "art/boardframes/lava-rock.png",
+   "art/boardframes/ice.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "cardframe": {
+  "golden": [
+   "art/frames/unit.png",
+   "art/frames/castle.png",
+   "art/frames/field.png",
+   "art/frames/structure.png",
+   "art/frames/a-grace.png",
+   "art/frames/a-outer.png",
+   "art/frames/a-ancient.png",
+   "art/frames/s-ancient.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "backing": {
+  "golden": [
+   "art/backings/castle.png",
+   "art/backings/field.png",
+   "art/backings/structure.png",
+   "art/backings/unit.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "map": {
+  "golden": [
+   "art/maps/mj1.png",
+   "art/maps/mj2.png",
+   "art/maps/mj3.png",
+   "art/maps/mj4.png",
+   "art/maps/mfr.png"
+  ],
+  "status": "proposed, the owner confirms"
+ },
+ "icon": {
+  "golden": [
+   "art/areas/arena.png",
+   "art/areas/daily.png",
+   "art/areas/gate.png",
+   "art/areas/market.png",
+   "art/areas/nest.png",
+   "art/areas/raid.png",
+   "art/areas/smith.png"
+  ],
+  "status": "proposed, the owner confirms"
+ }
+}
