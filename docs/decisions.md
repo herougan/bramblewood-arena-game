@@ -4,11 +4,17 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**SECDB1-1. Apply the database security fixes ("apply it")** · Approve · Supabase · asked 2026-12-09
-- supabase/proposed/secdb1-2026-12-09.sql closes the scan's holes: a new account setting its own rating; one script ending the weekly raid; any player giving themselves any card; the ranked host naming the winner (both players now agree); an old raid RPC; new functions open by default. It drops 7 old backup tables after exporting them. Players see nothing; ranked needs a client update before launch. Apply CHEAT2 A first.
-  - a) Apply it all (vacuum #16 at a quiet hour).
-  - b) Apply the small ones only: 12, 2, 20, 19.
-  - c) Not yet.
+**SKILLGAP1-1. Core skills missing for Maps 0-40: which to plan** · Decide · Skills · asked 2026-12-09
+- Combat keywords are covered; the card layer is thin. 1 Fight or Flight (choose one on play), 2 Sniff Out N (look at top N, take 1), 3 Shoo / Burrow Back (back to hand), 4 Lethal (any hit kills a creature), 5 Burrs N (junk cards in the enemy deck), 6 Startle (cancel the next enemy On Emerge), 7 Trailblaze N (next ally costs N less), 8 Magpie (copy a card from the enemy hand).
+  - a) all 8 into the Codex as Planned
+  - b) 1-4 only
+  - c) pick (say which)
+- **Default:** a
+
+**SKILLGAP1-2. New skills on Maps 21-40: your table or the old rule?** · Decide · Skills · asked 2026-12-09
+- The settled rule (10-21 RP) says Maps 21-40 only reuse skills learnt on 0-20. Your skill x biome table and BAND1 premiere skills on 25-35. Pick one so placements stop conflicting.
+  - a) your table wins: premieres allowed on 21-40
+  - b) old rule: new skills only on 0-20 and 41+
 - **Default:** a
 
 **MUSIC4-1. Warm music: live sampler, pre-rendered tracks, or both** · Decide · Audio · asked 2026-12-09
@@ -242,6 +248,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**SECDB1-1. Apply the database security fixes ("apply it")** · Approve · Supabase · asked 2026-12-09
+- supabase/proposed/secdb1-2026-12-09.sql closes the scan's holes: a new account setting its own rating; one script ending the weekly raid; any player giving themselves any card; the ranked host naming the winner (both players now agree); an old raid RPC; new functions open by default. It drops 7 old backup tables after exporting them. Players see nothing; ranked needs a client update before launch. Apply CHEAT2 A first.
+  - a) Apply it all (vacuum #16 at a quiet hour).
+  - b) Apply the small ones only: 12, 2, 20, 19.
+  - c) Not yet.
+- **Default:** a
 
 **ENGSK1208-1. Desperado: how it reads 25% and its 2x** · Decide · Skills · asked 2026-12-08 · decided 2026-12-08
 - Built: on at 25% of max Health or less (the exact share, as Rage reads 'below half'; 3/12 on, 4/15 off). It swings twice (Twin Strike's second swing) and takes 2x through Fragile's multiplier: beside Fragile or Vulnerable tokens it stays 2x, never 4x. Correct me if a Fragile Desperado should take 4x.
