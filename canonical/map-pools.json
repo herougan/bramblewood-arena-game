@@ -161,7 +161,10 @@
   "2026-12-10 RD1 mb cards: + purple-sea-urchin (your sheet's Pebble Beach (Map 3); owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-10 RD1 m8 cards: + myxozoan (your sheet's Sable Swampmire (Map 7); owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-10 RD1 mq cards: + skylark (new card, your sheet's \"+ Skylark\" (Map 2); owner 12-10 00:23 \"reassign ALL the cards\")",
-  "2026-12-10 RD1 mh cards: + roe-deer (new card, your sheet's \"+ Roe Deer\" (Map 9); owner 12-10 00:23 \"reassign ALL the cards\")"
+  "2026-12-10 RD1 mh cards: + roe-deer (new card, your sheet's \"+ Roe Deer\" (Map 9); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD34 m21 cards: + scree-goat (your sheet's Quiet Summit: Mountain Goat, Map 27's Smoke Bomb carrier; stays on m22 and its decks until RD3's deck swap; owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD34 mbb cards: + rainmaker-frog (Map 28's Rainmaker carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD34 m3 cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")"
  ],
  "maps": {
   "m1": {
@@ -1004,7 +1007,8 @@
     "stonedrop-vulture",
     "clownfish-scout",
     "snowcock",
-    "himalayan-jumping-spider"
+    "himalayan-jumping-spider",
+    "scree-goat"
    ],
    "submaps": {},
    "special": []
@@ -1058,7 +1062,8 @@
     "polar-bear",
     "dune-jackal",
     "pinecone-sapper",
-    "elderhorn-monarch"
+    "elderhorn-monarch",
+    "chilli-parrot"
    ],
    "submaps": {},
    "special": []
@@ -1252,7 +1257,8 @@
     "bamboo-rat",
     "golden-pheasant",
     "bamboo-pit-viper",
-    "takin"
+    "takin",
+    "rainmaker-frog"
    ],
    "submaps": {},
    "special": []
