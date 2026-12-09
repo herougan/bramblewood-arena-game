@@ -188,9 +188,10 @@ Verbatim (00:23): "Continue. In the meantime, can you redesign, rebalance, reass
   - [x] RD1: Maps 0-10 (20 redesigns, 4 owner-card retunes, 2 moves, new Skylark and Roe Deer; Fire Salamander -> Poison Barbs + Regenerate)
   - [x] RD2: Maps 11-20 (21 redesigns; carriers Keen Sense 12, Spawn 13, Stun 15, Empower 16, Rage 20; new Grass Tick, Burrowing Owl, Sand Cat)
   - [x] RD3+RD4 as RD34: Maps 21-40 (26 redesigns, 9 carriers, 3 list additions; Gorge, Echolocation, Sentinel, Omega, Masonry, Detonate carriers wait on the owner)
-  - [ ] RD5: balance pass (card power to band, measured prices, road re-measure)
+  - [x] RD5: card power of the 71 changed / new cards in band 24 -> 34; 13 stat retunes; no price moved
+  - [x] RD6: 15 worst-fight decks swapped; road Maps 0-20 83/151 in band, 98 within 10, 5 beyond 20 (live 78/90/24)
   - [x] Road Maps 0-20 after RD1+RD2 (rdafter): 76/151 in band (was 78), 91 within 10 (was 90), 20 beyond 20 (was 24); preview https://bramblewood-arena-dfygby2fb-jay-z2.vercel.app (branch redesign-1210)
-  - [ ] Morning report with the preview link
+  - [ ] Morning report with the preview link (https://bramblewood-arena-fxh7jlxph-jay-z2.vercel.app); ship call REDESIGN1210-1
 
 ## 12-09 23:13 Owner: Bounty back, retire Corrode, Acid and elements, his Codex skill picks
 Verbatim (23:13, with G6 - Bramblewood (1).xlsx, Codex tab): "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later. 3. Acid - corrodes, does extra damage to structures. Let's think on what this does. We also haven't full discussed what fire, water, electric element attacks do? Nothing extra? 4. Attached my skill choices in the Codex tab. Except magpie, i like these skills. Help me remove duplicates in general, and in the selection. How would you suggest we distribute teh skills from 0-40? (mostly in 0-20, 1/2 as much in 21-40)"
