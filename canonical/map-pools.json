@@ -153,7 +153,10 @@
   "2026-12-06 (BIOME2-C): roosevelt-elk and banana-slug join mr, snowcock and himalayan-jumping-spider join m21 (new cards; the lists were thin after the moves).",
   "2026-12-06 CIV2 mh (Map 9) cards: + terrier-pup, + land-tiller (the Briar Glade is the one civilised map of 0-20: a farm terrier and a mouse at the plough; owner 12-06 21:44 item 6)",
   "2026-12-10 RD0 m22 cards: + bramblewood-macaque (your sheet's Rimefire Springs: Bramblewood Macaque, the snow monkey (was on its special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
-  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")"
+  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD34 m21 cards: + scree-goat (your sheet's Quiet Summit: Mountain Goat, Map 27's Smoke Bomb carrier; stays on m22 and its decks until RD3's deck swap; owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD34 mbb cards: + rainmaker-frog (Map 28's Rainmaker carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD34 m3 cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")"
  ],
  "maps": {
   "m1": {
@@ -988,7 +991,8 @@
     "stonedrop-vulture",
     "clownfish-scout",
     "snowcock",
-    "himalayan-jumping-spider"
+    "himalayan-jumping-spider",
+    "scree-goat"
    ],
    "submaps": {},
    "special": []
@@ -1042,7 +1046,8 @@
     "polar-bear",
     "dune-jackal",
     "pinecone-sapper",
-    "elderhorn-monarch"
+    "elderhorn-monarch",
+    "chilli-parrot"
    ],
    "submaps": {},
    "special": []
@@ -1236,7 +1241,8 @@
     "bamboo-rat",
     "golden-pheasant",
     "bamboo-pit-viper",
-    "takin"
+    "takin",
+    "rainmaker-frog"
    ],
    "submaps": {},
    "special": []
