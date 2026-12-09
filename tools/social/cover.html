@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- 2026-12-09 (package SOCIAL1): the social designer's template: a 1080x1920 cover (a game frame under the post's title) and the 1-2 s end card
+     (the CTA). Rendered to PNG by tools/social/cover.js; the brand rules are docs/social/brand.md (the game's fonts and colours, docs/style-guideline.md 1).
+     Safe area: nothing that must be read in the top 180 px, the right 120 px or the bottom 320 px (TikTok's buttons and caption); the cover's title also
+     sits inside Instagram's 3:4 grid crop (y 240-1680). spec.guides draws those zones for review only. -->
+<html><head><meta charset="utf-8">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{ --wood:#2f2013; --wood-2:#4a3520; --ink:#f5ecd6; --cream:#fff6e4; --gold:#e8c15c; --accent:#985a1a; --banner:#3f5c3a; --mint:#8fbf9f; --attack:#e17564; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html, body{ width:1080px; height:1920px; overflow:hidden; background:var(--wood); }
+  .frame{ position:relative; width:1080px; height:1920px; overflow:hidden; font-family:'Baloo 2', sans-serif; color:var(--ink); }
+  .bg{ position:absolute; inset:0; background-size:cover; background-position:center; }
+  .scrim{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(47,32,19,.92) 0%, rgba(47,32,19,.78) 30%, rgba(47,32,19,.10) 52%, rgba(47,32,19,0) 64%, rgba(47,32,19,.55) 84%, rgba(47,32,19,.88) 100%); }
+  /* content column: x 60..960 (the right 120 px stay clear) */
+  .col{ position:absolute; left:60px; width:900px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .kicker{ font-weight:800; font-size:46px; letter-spacing:.06em; text-transform:uppercase; padding:6px 30px 2px; border-radius:999px; background:var(--gold); color:var(--wood); box-shadow:0 6px 0 rgba(0,0,0,.35); }
+  .kicker.secret{ background:var(--mint); }
+  .title{ margin-top:34px; font-weight:800; font-size:128px; line-height:.98; color:var(--ink); -webkit-text-stroke:14px var(--wood); paint-order:stroke fill; text-shadow:0 10px 0 rgba(0,0,0,.45); }
+  .title em{ font-style:normal; color:var(--gold); }
+  .sub{ margin-top:26px; font-family:'Nunito', sans-serif; font-weight:800; font-size:48px; line-height:1.15; color:var(--cream); -webkit-text-stroke:8px var(--wood); paint-order:stroke fill; }
+  .card{ position:absolute; width:300px; aspect-ratio:3/4; border-radius:26px; border:10px solid var(--gold); background:var(--wood-2) center/cover no-repeat; box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 6px var(--wood); transform:rotate(-6deg); image-rendering:pixelated; }
+  .mark{ position:absolute; left:60px; width:900px; bottom:350px; display:flex; align-items:center; justify-content:center; gap:22px; }
+  .mark img{ width:118px; height:118px; filter:drop-shadow(0 6px 0 rgba(0,0,0,.4)); }
+  .mark span{ font-family:'MedievalSharp', serif; font-size:68px; color:var(--ink); -webkit-text-stroke:10px var(--wood); paint-order:stroke fill; }
+  /* end card */
+  .end{ background:radial-gradient(120% 80% at 50% 38%, var(--wood-2) 0%, var(--wood) 70%); }
+  .end .bg{ opacity:.22; filter:blur(10px) saturate(.8); transform:scale(1.08); }
+  .end .col{ top:300px; }
+  .end .logo{ width:330px; height:330px; filter:drop-shadow(0 14px 0 rgba(0,0,0,.45)); }
+  .end .word{ margin-top:30px; font-family:'MedievalSharp', serif; font-size:104px; line-height:1; color:var(--ink); -webkit-text-stroke:12px var(--wood); paint-order:stroke fill; }
+  .end .cta{ margin-top:70px; font-weight:800; font-size:88px; line-height:1.02; color:var(--gold); -webkit-text-stroke:12px var(--wood); paint-order:stroke fill; text-shadow:0 8px 0 rgba(0,0,0,.4); }
+  .end .url{ margin-top:46px; font-family:'Nunito', sans-serif; font-weight:800; font-size:50px; padding:14px 40px; border-radius:999px; background:var(--ink); color:var(--wood); box-shadow:0 8px 0 rgba(0,0,0,.4); }
+  .end .small{ margin-top:34px; font-family:'Nunito', sans-serif; font-weight:700; font-size:42px; color:var(--mint); }
+  /* review guides: TikTok's covered zones and Instagram's 3:4 grid crop */
+  .guide{ position:absolute; background:rgba(255,0,80,.28); outline:3px dashed #ff2d55; }
+  .grid34{ position:absolute; left:0; right:0; top:240px; height:1440px; outline:4px dashed #00e5ff; }
+</style></head>
+<body><div id="root"></div>
+<script>
+  // window.render(spec): spec = {kind: 'cover'|'end', bg: data URL, kicker, secret: bool, title (*word* = gold), sub, top, card: '/assets/cards/x.png', cardX, cardY, cardW, cta, url, small, guides}
+  const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  const gold = s=> esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+  window.render = spec=>{
+    const g = spec.guides ? '<div class="guide" style="left:0;right:0;top:0;height:180px"></div><div class="guide" style="right:0;top:0;bottom:0;width:120px"></div><div class="guide" style="left:0;right:0;bottom:0;height:320px"></div><div class="grid34"></div>' : '';
+    const bg = spec.bg ? `<div class="bg" style="background-image:url('${spec.bg}')"></div>` : '';
+    let h;
+    if(spec.kind === 'end') h = `<div class="frame end">${bg}<div class="col">
+        <img class="logo" src="/electron/build/icons/512x512.png" alt=""><div class="word">Bramblewood Arena</div>
+        <div class="cta">${gold(spec.cta || 'Play free in your browser')}</div><div class="url">${esc(spec.url || 'bramblewood-arena.vercel.app')}</div>
+        ${spec.small ? `<div class="small">${esc(spec.small)}</div>` : ''}</div>${g}</div>`;
+    else h = `<div class="frame">${bg}<div class="scrim"></div>
+        <div class="col" style="top:${spec.top || 290}px">${spec.kicker ? `<div class="kicker${spec.secret ? ' secret' : ''}">${esc(spec.kicker)}</div>` : ''}
+          <div class="title">${gold(spec.title)}</div>${spec.sub ? `<div class="sub">${gold(spec.sub)}</div>` : ''}</div>
+        ${spec.card ? `<div class="card" style="background-image:url('${spec.card}'); left:${spec.cardX || 610}px; top:${spec.cardY || 1060}px; width:${spec.cardW || 300}px"></div>` : ''}
+        <div class="mark"><img src="/electron/build/icons/512x512.png" alt=""><span>Bramblewood Arena</span></div>${g}</div>`;
+    document.getElementById('root').innerHTML = h;
+    return Promise.all([document.fonts.ready, ...[...document.images].map(i=> i.complete ? 0 : new Promise(r=> i.onload = i.onerror = r))]);
+  };
+</script></body></html>
