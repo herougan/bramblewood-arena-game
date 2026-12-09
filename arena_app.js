@@ -15147,9 +15147,15 @@ function cloudPushCardLevels(now){
   // and from each write that landed; a failed write is sent again next time.
   const sent = typeof net1CardSent === 'function' ? net1CardSent() : null, send = sent ? rows.filter(r=> sent.get(r.card_id) !== net1CardRowKey(r)) : rows;
   if(!send.length) return Promise.resolve();
-  return sbClient.from('player_card_unlocks').upsert(send).then(r=>{ const error = r && r.error;
-    if(!error && sent) send.forEach(x=> sent.set(x.card_id, net1CardRowKey(x)));
-    if(error && withCopies && cloudCopiesColumnMissing(error)){ cloudCopiesColumn = false; return cloudPushCardLevels(true); } }, ()=>{});
+  // 2026-12-09 (package SECDB1-CLIENT): 100 rows a write, one after another. Since SECDB1 #4 the server takes 300 new cards and 300 level steps
+  // a day after the first sync and refuses a whole write over that (P0001): a refusal (or any error) stops this save, and the rows not yet
+  // sent stay unsent, so NET1 sends them on the next save and a big backlog goes up day by day.
+  const CHUNK = 100;
+  const part = i=>{ const rows = send.slice(i, i + CHUNK); if(!rows.length) return;
+    return sbClient.from('player_card_unlocks').upsert(rows).then(r=>{ const error = r && r.error;
+      if(!error){ if(sent) rows.forEach(x=> sent.set(x.card_id, net1CardRowKey(x))); return part(i + CHUNK); }
+      if(withCopies && cloudCopiesColumnMissing(error)){ cloudCopiesColumn = false; return cloudPushCardLevels(true); } }, ()=>{}); };
+  return part(0);
 }
 // NET1_CARDS:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1): what the server holds of this account's card rows, as card_id -> row key, for this page and account only
@@ -19680,6 +19686,7 @@ function startLiveRankedMatch(cfg){
     liveOpponentRating: cfg.oppRating, liveOpponentName: cfg.oppName, liveReplaying: false,
     liveFriendly: !!cfg.friendly, battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
   };
+  liveReportCancel(); // 2026-12-09 (package SECDB1-CLIENT): a new match drops the last one's pending result retry
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
   liveMatchSub = liveMatchChannel(cfg.matchId);
@@ -19743,10 +19750,12 @@ function broadcastLiveState(){
 function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
+  const wasOver = m.over;
   m.players = snapshot.players; m.stats = snapshot.stats || {}; m.log = snapshot.log || [];
   m.round = snapshot.round || m.round; m.active = snapshot.active || m.active;
   m.turnDone = snapshot.turnDone || m.turnDone; m.over = !!snapshot.over; m.winner = snapshot.winner || 0;
   m.deckTotals = snapshot.deckTotals || m.deckTotals;
+  if(m.over && !wasOver && !m.liveFriendly) liveReportResult(m); // 2026-12-09 (package SECDB1-CLIENT): the peer reports the ranked result too
   lastBoardSig = {1:null, 2:null}; // force a full re-render rather than a diffed one
   renderPlay();
 }
@@ -19770,6 +19779,46 @@ function leaveLiveMatch(){
 function cleanupLiveMatch(){
   if(liveMatchSub){ try{ sbClient.removeChannel(liveMatchSub); }catch(e){} liveMatchSub = null; }
 }
+// SECDB1C_LIVE:BEGIN (tests/secdb1c-2026-12-09.js evaluates this block)
+// 2026-12-09 (package SECDB1-CLIENT): both players report a ranked result (report_live_match_result_v2, live since SECDB1 #9) and the server
+// settles it ('agreed' / 'disputed' / 'single') with its own Elo; the local rating follows the server's answer only. A 'waiting' answer is
+// asked again once after 125 s (the server settles on a lone report after 120 s), unless the page closed or another match started.
+const LIVE_REPORT_RETRY_MS = 125000;
+let liveReportTimer = null;
+function liveReportCancel(){ if(liveReportTimer){ clearTimeout(liveReportTimer); liveReportTimer = null; } }
+try{ window.addEventListener('pagehide', liveReportCancel); }catch(e){}
+function liveReportResult(m, again){
+  if(!sbClient || !m || !m.liveMatchId || (m.liveReported && !again)) return Promise.resolve();
+  m.liveReported = true; if(!again) m.liveResultNote = 'waiting';
+  const winner = m.winner===0 ? null : (m.winner===m.liveMySeat ? cloudUserId : m.liveOpponentId);
+  return sbClient.rpc('report_live_match_result_v2', {p_match_id: m.liveMatchId, p_winner_id: winner}).then(({data, error})=>{
+    if(!error) return liveReportAnswer(m, data || {}, again);
+    m.liveResultNote = null; liveResultRefresh(m);
+    // a server without v2: the host reports through v1 as before (since SECDB1 the server ignores client ratings, so none are sent)
+    if(rpcMissing(error) && m.liveRole==='host') return sbClient.rpc('report_live_match_result', {p_match_id: m.liveMatchId, p_winner_id: winner, p_player1_new_rating: null, p_player2_new_rating: null}).then(()=>{}, ()=>{});
+    console.warn('report_live_match_result_v2 failed', error);
+  }, ()=>{});
+}
+function liveReportAnswer(m, d, again){
+  if(d.status === 'waiting'){
+    m.liveResultNote = again ? null : 'waiting';
+    if(!again){ liveReportCancel(); liveReportTimer = setTimeout(()=>{ liveReportTimer = null; if(!matchState || matchState === m) liveReportResult(m, true); }, LIVE_REPORT_RETRY_MS); }
+  } else {
+    m.liveResultNote = d.note || null;
+    const mine = m.liveMySeat===1 ? d.player1_rating : d.player2_rating;
+    if(mine != null && isFinite(Number(mine))) liveTakeRating(m, Number(mine));
+    // settled by the other player's report first ('already'): the answer carries no ratings, so read this player's own from the server
+    else if(d.already && d.winner_id && sbClient && cloudUserId) return sbClient.from('profiles').select('rating').eq('id', cloudUserId).maybeSingle()
+      .then(({data})=>{ if(data && data.rating != null && isFinite(Number(data.rating))) liveTakeRating(m, Number(data.rating)); liveResultRefresh(m); }, ()=>{});
+  }
+  liveResultRefresh(m);
+}
+function liveTakeRating(m, r){
+  if(m.liveRankAfter) return;
+  m.liveRatingDelta = Math.round(r - myRating); myRating = r; saveRatingLocal(); m.liveRankAfter = rankForRating(myRating);
+}
+function liveResultRefresh(m){ try{ const el = matchState === m && document.querySelector('.winloss-card .live-result'); if(el) el.outerHTML = liveResultHTML(m); }catch(e){} }
+// SECDB1C_LIVE:END
 
 // ---- Async Arena runs vs ghost decks (2026-10-03) — see bramblewood-ghosts.js for the model:
 // a run is up to 7 wins (ends at 3 losses); at each win stage you fight a ghost of a deck that
@@ -49486,32 +49535,10 @@ async function resolveRoundCore(opts){
       // Friendly match (private invite): no rating change — just close the match out.
       if(sbClient && m.liveMatchId) sbClient.rpc('report_live_match_result', {p_match_id: m.liveMatchId, p_winner_id: m.winner===0 ? null : (m.winner===m.liveMySeat ? cloudUserId : m.liveOpponentId), p_player1_new_rating: null, p_player2_new_rating: null}).then(()=>{}, ()=>{});
     } else if(m.mode==='liveRanked' && m.liveRole==='host'){
-      // Ranked 1v1 Live (#277) — host is the only client that ever reaches here (see
-      // afterPlayerAction's own comment), so it's also the only one that reports the result:
-      // rating math reuses the exact same curve Online Raid's ladder already runs on
-      // (updateRatingForRaid — an opponent "strength" stand-in derived from their rating puts a
-      // real PvP opponent through the identical formula rather than inventing a second one), then
-      // persists both players' new ratings via the report_live_match_result RPC (SECURITY
-      // DEFINER — ordinary RLS only lets a profile update its own rating row, not an opponent's).
-      const iWon = m.winner === m.liveMySeat;
-      const oppSeat = m.liveMySeat===1 ? 2 : 1;
-      const oppStrengthBand = Math.max(1, Math.min(13, Math.round(((m.liveOpponentRating||1500)-1000)/60)));
-      const { newRating: myNewRating, delta: myDelta } = updateRatingForRaid(myRating, oppStrengthBand, iWon);
-      const oppStrengthBandForThem = Math.max(1, Math.min(13, Math.round((myRating-1000)/60)));
-      const { newRating: oppNewRating } = updateRatingForRaid(m.liveOpponentRating||1500, oppStrengthBandForThem, !iWon);
-      myRating = myNewRating; saveRatingLocal(); cloudPushRating();
-      m.liveRatingDelta = myDelta;
-      m.liveRankAfter = rankForRating(myRating);
-      const player1NewRating = m.liveMySeat===1 ? myNewRating : oppNewRating;
-      const player2NewRating = m.liveMySeat===2 ? myNewRating : oppNewRating;
-      if(sbClient && m.liveMatchId){
-        sbClient.rpc('report_live_match_result', {
-          p_match_id: m.liveMatchId,
-          p_winner_id: iWon ? cloudUserId : m.liveOpponentId,
-          p_player1_new_rating: player1NewRating,
-          p_player2_new_rating: player2NewRating,
-        }).then(({error})=>{ if(error) console.warn('report_live_match_result failed', error); });
-      }
+      // Ranked 1v1 Live (#277): the host's engine reaches here (afterPlayerAction's comment); the peer reports from applyLiveStateSnapshot.
+      // 2026-12-09 (package SECDB1-CLIENT): both report through report_live_match_result_v2 and the server computes both ratings (SECDB1 #9);
+      // the host's own Elo guess (updateRatingForRaid) and its refused cloudPushRating are gone. liveReportResult shows the server's answer.
+      liveReportResult(m);
     }
     m.rewardRecorded = true; // 2026-10-21 (package ED): the result's rewards are in (the results' buttons and Quit wait for this)
   } else if(!(opts && opts.manual)){
@@ -52709,6 +52736,19 @@ function raidersTookHTML(m){
   const coins = n > 0 ? Array.from({length:9}, (_, k)=>{ const a = (k / 9) * Math.PI * 2 + 0.4, d = 46 + (k % 3) * 14; return `<i style="--dx:${(Math.cos(a)*d).toFixed(0)}px; --dy:${(Math.sin(a)*d*0.6 - 10).toFixed(0)}px; --d:${(k*0.04).toFixed(2)}s">${glyph}</i>`; }).join('') : '';
   return `<p class="wl-raiders">${n > 0 ? `🏃 The raiders ran off with <b>${n}</b> ${glyph} Maple Leaves.` : '🏃 The raiders found your purse empty and ran off.'}${coins ? `<span class="wl-raid-coins" aria-hidden="true">${coins}</span>` : ''}</p>`;
 }
+// Ranked 1v1 Live (#277): the results' rating line. 2026-12-09 (package SECDB1-CLIENT): from the server's answer to either player's report
+// (liveReportAnswer sets the fields and redraws .live-result when the answer comes); while it waits, or when disputed, a short line says so.
+function liveResultHTML(m){
+  if(m.mode!=='liveRanked') return '';
+  const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
+  return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
+      <span class="conquest-rank-badge" title="${escapeAttr(TX('results.your-ranked-tier-after-this-match'))}">${m.liveRankAfter.label}</span>
+      <span class="hud-pill ${m.liveRatingDelta>=0?'raid-rating-up':'raid-rating-down'}" title="${escapeAttr(TX('results.rating-change-from-this-match'))}">${TX('results.rating-3', {v1: m.liveRatingDelta>=0?'▲':'▼', liveRatingDelta: Math.abs(m.liveRatingDelta)})}</span>
+      ${m.liveOpponentName ? `<span class="hud-pill" title="${escapeAttr(TX('results.who-you-played'))}">${TX('results.vs-2', {liveOpponentName: escapeAttr(m.liveOpponentName)})}</span>` : ''}` : note ? `
+      <span class="hud-pill" role="status">${TX(note)}</span>` : `
+      <span class="hud-pill" title="${escapeAttr(TX('results.your-rating-was-updated-server-side'))}">${TX('results.rating-updated-check-ranking-for-your')}</span>`}
+    </div>`;
+}
 function matchStatsHTML(m){
   const totals = computeMatchStats(m);
   // 'dealt'/'biggestHit': higher is better (gold-highlighted). 'taken': LOWER is better, since
@@ -52789,20 +52829,7 @@ function matchStatsHTML(m){
       ${gReward && gReward.dust>0 ? `<span class="hud-pill forge-cur-dust" title="${escapeAttr(TX('results.gauntlet-win-payout'))}">${TX('results.dust', {v1: rewardCountSpan(gReward.dust)})}</span>` : ''}
       ${gReward && gReward.metal>0 ? `<span class="hud-pill forge-cur-metal" title="${escapeAttr(TX('results.run-complete-bonus'))}">${TX('results.metal', {v1: rewardCountSpan(gReward.metal)})}</span>` : ''}
     </div>` : '';
-  // Ranked 1v1 Live (#277) — m.liveRankAfter/liveRatingDelta are only ever set on the HOST
-  // (resolveRound's liveRanked branch, which — per the module header comment above it — only
-  // ever actually runs on the host client). The peer's own rating DOES still get updated
-  // server-side by that same RPC call, just not reflected in ITS post-match card the instant
-  // the match ends — a known small gap (would need the host to compute and broadcast the
-  // peer's own delta back specifically), so the peer gets an honest "check Ranking" note
-  // instead of a silently-missing/wrong number.
-  const liveHTML = (m.mode!=='liveRanked') ? '' : (m.liveRankAfter ? `<div class="winloss-conquest-rewards">
-      <span class="conquest-rank-badge" title="${escapeAttr(TX('results.your-ranked-tier-after-this-match'))}">${m.liveRankAfter.label}</span>
-      <span class="hud-pill ${m.liveRatingDelta>=0?'raid-rating-up':'raid-rating-down'}" title="${escapeAttr(TX('results.rating-change-from-this-match'))}">${TX('results.rating-3', {v1: m.liveRatingDelta>=0?'▲':'▼', liveRatingDelta: Math.abs(m.liveRatingDelta)})}</span>
-      ${m.liveOpponentName ? `<span class="hud-pill" title="${escapeAttr(TX('results.who-you-played'))}">${TX('results.vs-2', {liveOpponentName: escapeAttr(m.liveOpponentName)})}</span>` : ''}
-    </div>` : `<div class="winloss-conquest-rewards">
-      <span class="hud-pill" title="${escapeAttr(TX('results.your-rating-was-updated-server-side'))}">${TX('results.rating-updated-check-ranking-for-your')}</span>
-    </div>`);
+  const liveHTML = liveResultHTML(m);
   // Dungeon (2026-09-26) — parallel to the Gauntlet block above, keyed on mode==='dungeon' (the
   // three outcome fields set by resolveRound()'s dungeon branch are mutually exclusive: exactly
   // one of dungeonRunComplete/dungeonRunFailed/dungeonStageAfter is truthy for any given fight).

@@ -1,0 +1,14 @@
+{
+ "tx": {
+  "results.secdb1-waiting": {"en": "Waiting for your opponent's result",
+   "fr": "En attente du résultat de votre adversaire", "de": "Warte auf das Ergebnis deines Gegners", "es": "Esperando el resultado de tu rival",
+   "it": "In attesa del risultato del tuo avversario", "pt": "À espera do resultado do teu adversário", "tl": "Hinihintay ang resulta ng kalaban mo",
+   "ta": "உங்கள் எதிராளியின் முடிவுக்காகக் காத்திருக்கிறது", "id": "Menunggu hasil lawanmu", "zh-Hans": "正在等待对手的结果",
+   "zh-Hant": "正在等待對手的結果", "ja": "対戦相手の結果を待っています", "ko": "상대의 결과를 기다리는 중이에요"},
+  "results.secdb1-disputed": {"en": "Result disputed: no rating change",
+   "fr": "Résultat contesté : cote inchangée", "de": "Ergebnis umstritten: Wertung unverändert", "es": "Resultado en disputa: sin cambio de puntuación",
+   "it": "Risultato contestato: punteggio invariato", "pt": "Resultado contestado: pontuação sem alteração", "tl": "Pinagtatalunan ang resulta: walang pagbabago sa rating",
+   "ta": "முடிவு சர்ச்சையில்: மதிப்பீட்டில் மாற்றமில்லை", "id": "Hasil diperselisihkan: rating tidak berubah", "zh-Hans": "结果有争议：分数不变",
+   "zh-Hant": "結果有爭議：分數不變", "ja": "結果が食い違いました：レート変動なし", "ko": "결과 불일치: 점수 변동 없음"}
+ }
+}

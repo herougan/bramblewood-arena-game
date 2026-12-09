@@ -4239,7 +4239,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.codexsk1-imprint": "On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.",
   "ui.codexsk1-laststing": "Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.",
   "ui.codexsk1-deathroll": "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.",
-  "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14."
+  "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.",
+  "results.secdb1-waiting": "Waiting for your opponent's result",
+  "results.secdb1-disputed": "Result disputed: no rating change"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
