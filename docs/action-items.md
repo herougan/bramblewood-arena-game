@@ -181,6 +181,10 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-09 22:38 Owner: Corrode and Acid
+Verbatim (22:38): "What would corrode and acid do?"
+- Answered: Corrode N = N less Attack, fades 1 a round after the last hit, refreshed not stacked (ENG16); Acid (acidBolt) = while Ready, each upkeep 2 acid damage + 1 Corrode to the facing foe; acid damage counts as physical (Armor applies) and wears equipment faster. Offered: make Acid the armour eater (strip Armor / Shield, fold Crack in) for Maps 40-50 if he wants a decision
+
 ## 12-09 22:20 Owner: full skill list
 Verbatim (22:20): "Could you generate the full list of skills, both in game and proposed so far, + their effects. Put it in a copy pasteable format"
 - [x] docs/design/skill-list-2026-12-09.tsv (575 rows: 252 on cards, 227 on no card, 24 triggers, 26 actions, 27 planned, 8 proposed, 7 spells, 3 owner picks, 1 dropped); sent
