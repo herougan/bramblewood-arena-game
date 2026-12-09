@@ -181,6 +181,12 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-09 23:13 Owner: Bounty back, retire Corrode, Acid and elements, his Codex skill picks
+Verbatim (23:13, with G6 - Bramblewood (1).xlsx, Codex tab): "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later. 3. Acid - corrodes, does extra damage to structures. Let's think on what this does. We also haven't full discussed what fire, water, electric element attacks do? Nothing extra? 4. Attached my skill choices in the Codex tab. Except magpie, i like these skills. Help me remove duplicates in general, and in the selection. How would you suggest we distribute teh skills from 0-40? (mostly in 0-20, 1/2 as much in 21-40)"
+- His picks saved: docs/design/owner-codex-picks-2026-12-09.tsv (120 marked 1-4; Magpie marked "2 (Caching?)")
+- [ ] SKDIST3 (design): duplicates in general and in his picks; the picks spread over Maps 0-40 (about 2/3 on 0-20); element identities (fire, water, shock, frost, acid, poison, decay) with Acid = corrodes + extra damage to structures
+- [ ] CORRODE-RETIRE + BOUNTY: retire Corrode (Black Dragon, Glass Octopus Level 6 swap to a non-Corrode skill); Bounty (a card field on 4 cards, not in the skill table) back into the skill list and the Codex
+
 ## 12-09 22:38 Owner: Corrode and Acid
 Verbatim (22:38): "What would corrode and acid do?"
 - Answered: Corrode N = N less Attack, fades 1 a round after the last hit, refreshed not stacked (ENG16); Acid (acidBolt) = while Ready, each upkeep 2 acid damage + 1 Corrode to the facing foe; acid damage counts as physical (Armor applies) and wears equipment faster. Offered: make Acid the armour eater (strip Armor / Shield, fold Crack in) for Maps 40-50 if he wants a decision
