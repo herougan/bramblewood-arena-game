@@ -181,6 +181,12 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 
 ## History: the owner's messages and finished items, newest first
 
+## 12-09 21:30 Owner: roadmap PNG in every report; skill picks after SKILLGAP1
+Verbatim (21:30): "Request: Everytime you summarise TOP OF MIND, help me also make a png - in-line, with our progress on a mini roadmap. 1) Notice I didn't do any Lethal (deathtouch), or Destroy/Exile or Cheat-Spawn card effects as I don't like them. But I guess the idea is for, super glass cannons in (a), highly focused damagers (once) in (b), and cost reducers in (c) 2) Also thinking about our armourer skill. Is there a better name, and without diluting the skill pool? One for defence, one for attack. 3) Future skills will aim not to dilute the pool. Each skill will be significantly strong, even at the outset. 4) like Gorge. Maybe taking up our summon for the next turn. Taking up lumber you don't have doesn't seem very exciting. 5) Scenario based like Underdog and the many various we have. We have to see.... 6) Hex is reallllly strong eh, something that feels like (1). I'll think on this. 7) Nullifying skills like your startle. Though idk if startle is a good name. There should be a few different categories of nullifying. Add the best, and what we've chosen into the list of skills."
+- [x] Roadmap PNG: tools/report/roadmap_png.py; CLAUDE.md report layout updated
+- [x] SKILLGAP1 picks recorded (docs/design/skillgap1-2026-12-09.md "Owner's picks"); Lethal dropped; Armourer split as one family (ARMOURER2-1); nullify categories (NULLIFY1-1); design rule "no dilution, strong from the outset" (SKILLRULE1)
+- [ ] SKILLLIST2: add the chosen skills to the Codex Planned chapter (after LOAD2 merges)
+
 ## 12-09 19:27 Owner: skill variety vs MTG / Hearthstone / Tyrant / Slay the Spire (Maps 0-40)
 Verbatim (19:27): "Skill variety: look at magic, hearthstone, war metal tyrant: and slay the spire's card abilities. Any major ones we've missed? For 0-40. With the context that these are supposed to be the baseline skills for 0-40. It's ok if you produce adcanced concepts like in mtg, but im looking for core concepts we've missed"
 - [x] SKILLGAP1: docs/design/skillgap1-2026-12-09.md (combat keywords covered; 8 card-layer gaps: Fight or Flight, Sniff Out, Shoo / Burrow Back, Lethal, Burrs, Startle, Trailblaze, Magpie); calls SKILLGAP1-1, SKILLGAP1-2
