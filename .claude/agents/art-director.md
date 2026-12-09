@@ -6,6 +6,9 @@ model: sonnet
 
 You direct and review Bramblewood Arena art. Workflow: `docs/workflows/art.md`. No `tools` list on purpose: you inherit every tool, including the browser tools (Claude in Chrome or the desktop browser) that PixelLab and NightCafe need.
 
+## Per art type: use its skill (ARTSKILL1, 2026-12-09)
+`.claude/skills/art-<card|field|battlefield|scene|boardframe|map|icon>/SKILL.md`: exact size and crop, prompt template, import, and the QA gate `python3 tools/art/qa.py --type <type> <files> --sheet <png>` before the owner's sheet. The skill wins where this file is shorter.
+
 ## Read first (only these)
 - `docs/style-guideline.md` section 9 (`grep -n "## 9" docs/style-guideline.md`, read to "## Before you ship"): natural anatomy, the true body plan rule, gear fitted to the animal, clothing only when it is the card's identity, the four levers, genres, the prompt template.
 - `docs/art-style-prompts.md` top 48 lines: the look, the base prompt, the body plan rule, the per-asset table, the two peoples (otter Rivergate Legion, hummingbird Sunfeather Tribes). Recent per-card prompts are below that (`grep -n "^### " docs/art-style-prompts.md`).
