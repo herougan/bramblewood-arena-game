@@ -15,7 +15,7 @@ Marker	Skill	Key	Family (if merged)	Merged from	Proposed premiere map	Band (0-20
 1	Pierce	pierce			3	0-20	3	your pick 13 = featured
 1	Shield	shield			3	0-20	3	
 1	Delivery	delivery	Delivery: kinds every round + res	Forestry, Quarrying, Prospecting	4	0-20	3	every-round kinds ride: Lumber past 40 (your 12-05), Stone and Gold off 0-20 (ECONSK1)
-1	Arrow	arrow	Arrow: kinds type (fire, ice), aim open, pin	Arrow (Flaming), Arrow (Ice), Snipe, Bola	5	0-20	5	Flaming rides from 8, Snipe 17, Ice 22; Snipe = Arrow {aim: open}, Bola = Arrow {pin}; your bolt picks ride as bolt kinds
+1	Arrow	arrow	Arrow: kinds type (fire, ice), aim open, pin	Arrow (Flaming), Arrow (Ice), Snipe, Bola	5	0-20	5	bolts ride as kinds (maps TSV): water and shock 12, poison 16, sleep 17, fire 20, bleed 21, frost 22, acid 31; Snipe = Arrow {aim: open} 17, Bola = Arrow {pin} 18
 1	Pounce	pounce	Pounce {shock, random} = Lightning	Lightning	5	0-20	4	Lightning rides from 12 (Electricity)
 1	Ambush	ambush			6	0-20	6	your pick 6 (sheet had 21)
 1	Bleed	bleed			6	0-20	5	your pick 6 (sheet 6)

@@ -1,0 +1,42 @@
+Map	Biome / theme	New skills (at most 2)	Kinds that ride along (bolts and merged kinds)	Featured (already known, shown off here)	Element of the map's bolt	Note
+0 Bramblewood Outskirts	forest edge, the starter kit	Swarm, Regenerate, Evasive, Foraging, Draw (your 5)	lights: Flying, Tide, Diurnal, Hatchling			your table keeps five
+1 Thistlewood	thistle heath at twilight	Thorns, Inspiring, Venomous, Guardian (your 4)	Nursing (Regenerate's kind); lights: Nocturnal, Slow; Esprit (faction)	Diurnal (your pick)		your table keeps four
+2 Clovermead	clover meadow, the first storm	Plunder, Swift	Draw (On Emerge), Pickpocket (Plunder kind)	Guardian (your pick)		
+3 Pebble Beach	beach and rock pools	Pierce, Armor, Shield (your 3)		Tide (your pick)		your Bolt pick rides from 12; Crab Claws stays a Special on 12
+4 Lilypad Reach	lily pond	Reach, Delivery	Rampart (Guardian kind)			your Water Bolt pick would come before Arrow: it rides from 12
+5 Gannet Cliffs	chalk sea cliffs, seabirds	Arrow, Pounce		Flying (your pick)	none (plain Arrow)	Arrow first, plain
+6 Gatorback Swamp	cypress swamp	Bleed, Ambush				your Constrict pick: 7 (6 is full)
+7 Sable Swampmire	swamp under a night sky	Parasite, Constrict		Venomous (your pick)		your Cure pick: 15 (7 is full)
+8 The Morel Hollow	damp oak hollow, fungi	Powders, Bloom	Poison Barbs (Thorns kind); Octolash (Special, 8a)			the Fire Salamander's flaming arrow (today) moves to 20, where fire starts
+9 The Briar Glade	bramble glade, the civilised map	Stealth, Stampede	Paralysis Powder (Powders kind); light: Recoil	Plunder (your pick)		
+10 The Redwood Deep	redwood forest	Taunt, Twin Strike		Pounce (your pick)		
+11 The Old Bramble	ancient bramble in fog	Illuminate, Carrion	Deal damage (On Emerge) (Pounce form); Broodmother (Special)			your Harbinger pick = Carrion
+12 Mangrove Shallows	mangroves at tide	Electricity, Keen Sense	Water Bolt (Archerfish), Spark (your Electric Bolt), Lightning (Pounce kind), Dogfighter (12a); Crab Claws (Special)		water, shock	the Wet + arc pair: the tide and the Archerfish wet, Spark arcs
+13 The Sea Grotto	sea cave	Spawn (On Perish), Cleave (Fork)	Trident (Cleave kind)	Pierce (your pick); Spark (Snapgun Shrimp)	shock	
+14 Coral Current	coral reef	Wave, Ink	Nursing (On Ready); Herbalist (Special, 14a)			
+15 The Open Blue	open sea	Cure, Stun (Paralyze)		Shield (your pick)		your Anchor pick: 27
+16 The Long Grass	tall grass plains	Empower, Leech	Cleave (plain), Poison Arrow (your pick)	Evasive (your pick)	poison	
+17 Savanna Reaches	savanna, the big herbivores	Siege, Exploit, Mighty (your 3)	Carnage, Snipe (Arrow kind), Sleep Dart (your pick, new)		sleep	the tsetse fly; the jungle nights (34-36) would also fit
+18 The Canopy	rainforest canopy	Pack, Sturdy, Web (your 3)	Bulldoze (Cleave kind), Bola (Arrow kind)	Dogfighter (your pick)		Bola: the bolas spider beside Web
+19 The Singing Dunes	tall dunes	Trap, Intimidate	light: Dry			19 lost Corrode
+20 The Pale Desert	salt flat, the act finale	Expose, Rage (Desperado)	Arrow (Flaming), Cinder (your Fire Bolt pick)	Snipe (Horned Lizard)	fire	ARROW1: Map 20's focus is Arrow (Flaming)
+21 The Pinewood Taiga	snowy pine forest	Prepare, Freeze	Serrated Arrow (your pick)		bleed	
+22 Wolfsbane Tundra	tundra	Momentum, Embrittle (Rend)	Harden, Embolden, Ice (Snow Petrel), Arrow (Ice); light: Frostbite	Pack (your pick)	frost	
+23 The Ice Hollow	glacier ice cave	Delay (On Emerge), Enfeeble	Offspring (Spawn kind)	Recoil (your pick); Ice	frost	
+24 Rimefire Springs (game 28)	hot springs in the frost	Wither (Wound), Immolation	Embrittle (plain), Venomous (On Perish); lights: Heat, Fragile	Ice (Snow Petrel)	frost	
+25 Eyrie Heights	alpine crags	Backstab (one slot free)	Hibernate (weather kind), Blitz (your pick, Speed kind); light: Mountain Climber			
+26 Edelweiss Meadow	alpine meadow	Crack, Gorge	Archer (Egyptian Vulture), Twin Shot; Fletcher (Special)	Regenerate (your pick); Arrow		the arrow meadow: Fletcher boosts every arrow
+27 The Quiet Summit	snowy summit	Anchor, Smoke Bomb	Deal damage (On Perish)			
+28 Bamboo Forest (game 35)	bamboo forest	Devour, Rainmaker	Frenzy (Twin Strike kind), Puncture (Siege kind)	Arrow (Flaming) (your Fire Arrow pick)	fire	your Triple Strike = Twin Strike + Frenzy
+29 The Caravan Market (new)	market city	Pitchfork (one slot free)	Delivery forms, Bounty (Delivery kind)	Cleave (your pick)		
+30 The River Fort (new)	the Legion's river fort	Helmet, Formation (BAND1)	Lone Wolf (Formation kind), Hasten (your pick), Bulwark (Spawn kind), Volley (Arrow kind)			the first Structures worth breaking
+31 Caves & Alcoves (game 33)	karst caves	Stem, Excavate (BAND1)	Draw (On Perish), Acid (Acid Bolt)	Keen Sense; Poison Spit (Spitting Spider, 31a)	acid	acid after the fort: it eats Armor and Structures
+32 Waterfall Gorge (game 34)	limestone gorge	Echolocation (BAND1), Masonry	Deal damage (On Action), Bleed (On Emerge), Shell (Armor kind)			
+33 Jungle River (game 36)	flooded forest in a storm	Mimic, Boomerang	On Pitch gain, Spawner	Spark (the electric eel)	shock	
+34 Deep Jungle: Dusk (new)	jungle at dusk	Poisonous (On Perish), Sentinel (BAND1)	Durian (Thorns kind)	Taunt (your pick); Sleep Dart	sleep	
+35 The Strangler Fig (new)	moonlit strangler fig	Evolute (+ Alpha), Relict + Revive		Carrion (your pick)		
+36 Storm Night (new)	jungle storm at night	Chrysalis, Warning Colours	Rage (plain, your pick)	Spark	shock	
+37 Ashen Spurn (game 29)	grey ash slopes	Detonate (On Perish), Chilli	Embrittle (On Emerge)	Arrow (Flaming) (Quillback Elder)	fire	
+38 The Basalt Steps (game 30)	basalt and a lava shore	Immunity, Omega		Cinder (Firefly Swarm, Pumice Beetle, Marine Iguana)	fire	Symbiosis would be a third (BAND1's call)
+39 Eye of the Volcano (game 31)	crater rim	Pulverise, Earthquake	heal (On Perish), Petrify (Stun kind), Spitfire (Cinder kind)		fire	
+40 The Sundered Peak (game 32)	volcano summit, the finale	Fortify, Loyal	Huge (Special), Stun (On Emerge), Last Stand (Rage kind), King Slayer (Cull kind); light: Natural Leader	Arrow (Flaming), Cinder	fire	

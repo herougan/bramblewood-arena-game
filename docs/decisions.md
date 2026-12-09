@@ -12,10 +12,10 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 
 **SKDIST3-2. Spread your picks over Maps 0-40** · Decide · Skills · asked 2026-12-09
-- 79 distinct picks + Bounty: 56 premiere on Maps 0-20, 24 on 21-40. At most two new a map where I placed one; kinds ride free; your Maps 0, 1, 3, 17, 18 keep theirs. Moves: Ambush 6, Twin Strike 10, Carrion 11, Keen Sense 12, Ink 14, Stun 15, Leech 16, Intimidate 19, Rage 20, Freeze 21, Embrittle 22, Wither and Immolation 24, Bounty 29, Fortify and Loyal 40.
-  - a) Take the spread
-  - b) Take it, but Intimidate stays on 6 and Ambush goes to 21
-  - c) I'll edit the TSV
+- 79 distinct picks + Bounty: 56 premiere on Maps 0-20, 24 on 21-40, at most two new a map (your 0, 1, 3, 17, 18 keep theirs). Moves: Ambush 6, Twin Strike 10, Carrion 11, Keen Sense 12, Ink 14, Stun 15, Leech 16, Intimidate 19, Rage 20, Freeze 21, Embrittle 22, Wither, Immolation 24, Bounty 29, Fortify, Loyal 40. Bolts ride free as Arrow kinds: water and shock 12, poison 16, sleep 17, fire 20, bleed 21, frost 22, acid 31.
+  - a) Take it
+  - b) Intimidate stays on 6, Ambush to 21
+  - c) I'll edit the map table
 - **Default:** a
 
 **ELEM1-1. One extra per element** · Decide · Skills · asked 2026-12-09
