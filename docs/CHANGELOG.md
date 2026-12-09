@@ -1,3 +1,21 @@
+## 2026-12-09 Package SECDB1 - SQL proposals for the code-health scan's database risks (not applied; waits for "apply it")
+- Code-health scan findings #2 #3 #4 #9 #12 #16 #19 #20 (`docs/codehealth-2026-12-09.md`), each confirmed on the live database with read-only SQL. Nothing applied; no game code changed. Decision SECDB1-1.
+- **Proposal** `supabase/proposed/secdb1-2026-12-09.sql`: one section per finding (backup where rows change, the change, rollback, checks); record `supabase/proposed/secdb1-2026-12-09.md` (evidence, client line numbers); summary `docs/design/secdb1-2026-12-09.md`.
+  - #12: revoke the old raid RPC.
+  - #2: no rating on profile insert.
+  - #20: new functions closed by default, including the global PUBLIC grant.
+  - #3: raid row guard (2,000 a row, 1 per 10 s, 40 a week).
+  - #4: card row guard (one first sync, then 300 new cards and 300 levels a day).
+  - #9: both players report a ranked result; server Elo; draws move nothing; stale matches close.
+  - #19: export, then drop the 7 override backups.
+  - #16: vacuum, owner-run.
+- **Scan corrections:**
+  - #2's column revoke alone would do nothing.
+  - #20's per-schema revoke can't remove PUBLIC.
+  - `player_progress_backup` must stay: the progress shrink guard writes to it.
+  - CHEAT2 block A (the v1 market mint) is still open live: apply it first. CHEAT2 F must not follow #9.
+- **Local proof** `bash tools/secdb1/check_local.sh`: a throwaway Postgres 16 built from the live definitions (`tools/secdb1/mock_live_schema.sql`). It runs the file's own checks before applying (holes open) and after applying twice (closed), normal play (`tools/secdb1/normal_play.sql`), then the rollbacks.
+- **Client follow-up** (later package, after "apply it"): #9 needs both players to call `report_live_match_result_v2` (`resolveRoundCore`, `applyLiveStateSnapshot`). The other sections work with today's client.
 ## 2026-12-09 Package NPS1 - estimated feature NPS before players: review similarity, a persona panel and fun metrics from the road (tools and docs only)
 - Owner 12-09 08:18: "Find marketing algorithms or similarity algorithms to estimate the NPS of our features and find a away to improve either systematically or analytically, our game." Plan `docs/design/aipipe1-2026-12-09.md` ("Feature NPS"). No card, deck, rule or price changed (balance on hold); recommendations only, to be replaced by the closed playtest.
 - **Result** `docs/design/nps1-2026-12-09.md`: 24 features ranked by estimated NPS with the review verdict, fun-metric evidence and top fix; the 5 highest-value improvements, each with its playtest measure; the method and its limits. Top: Pixel-art real animals (+35), the Codex, the road. Bottom: Energy (-90), PvP (-75), card levels / Forge (-70).
