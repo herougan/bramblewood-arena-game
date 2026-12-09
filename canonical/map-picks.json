@@ -42,6 +42,7 @@
   "mwg": {"yes": ["platypus-spur", "river-mink", "signal-crayfish", "box-turtle", "snapstick-turtle", "muskrat-lodgekeeper", "pearl-mussel-anchorer", "fruit-bat", "whip-spider", "oilbird"], "no": []},
   "mbb": {"yes": ["badger-sapper", "muntjac-barker", "boar-rampager", "porcupine-roller", "tusked-vanguard", "woodland-brawler", "red-panda", "bamboo-rat", "golden-pheasant", "bamboo-pit-viper", "takin"], "no": []},
   "mjr": {"yes": ["hoatzin", "piranha-shoal", "anaconda-coil", "tapir", "voltaic-eel", "cave-swiftlet", "vampire-bat-nurse", "glass-frog", "giant-otter", "river-dolphin"], "no": []},
-  "mif": {"yes": ["walrus-icebreaker", "polar-bear", "ringed-seal", "beluga", "arctic-tern", "ice-petrel", "harp-seal-pup", "narwhal-lancer", "harbor-seal", "snow-owl-sentinel", "orca-vanguard", "bearded-seal", "common-eider", "bowhead-whale", "arctic-cod"], "no": []}
+  "mif": {"yes": ["walrus-icebreaker", "polar-bear", "ringed-seal", "beluga", "arctic-tern", "ice-petrel", "harp-seal-pup", "narwhal-lancer", "harbor-seal", "snow-owl-sentinel", "orca-vanguard", "bearded-seal", "common-eider", "bowhead-whale", "arctic-cod"], "no": []},
+  "m22": {"yes": ["bramblewood-macaque", "wolfsbane-harrier"], "no": []}
  }
 }

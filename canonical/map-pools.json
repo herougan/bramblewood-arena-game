@@ -151,7 +151,9 @@
   "2026-12-05 BIOME2-B mn (Map 8) cards: whip-spider -> glow-worm (the Whip Spider moved to Waterfall Gorge; the Glow Worm is already on the list)",
   "2026-12-06 (BIOME2-C): BIOME2-C card moves and placements (docs/design/biome2c-2026-12-06.md): 74 list edits; the 14 needed cards join their maps.",
   "2026-12-06 (BIOME2-C): roosevelt-elk and banana-slug join mr, snowcock and himalayan-jumping-spider join m21 (new cards; the lists were thin after the moves).",
-  "2026-12-06 CIV2 mh (Map 9) cards: + terrier-pup, + land-tiller (the Briar Glade is the one civilised map of 0-20: a farm terrier and a mouse at the plough; owner 12-06 21:44 item 6)"
+  "2026-12-06 CIV2 mh (Map 9) cards: + terrier-pup, + land-tiller (the Briar Glade is the one civilised map of 0-20: a farm terrier and a mouse at the plough; owner 12-06 21:44 item 6)",
+  "2026-12-10 RD0 m22 cards: + bramblewood-macaque (your sheet's Rimefire Springs: Bramblewood Macaque, the snow monkey (was on its special tier only); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD0 m22 cards: + wolfsbane-harrier (your sheet's Rimefire Springs: Wolfsbane Harrier (was Map 22's special tier only); owner 12-10 00:23 \"reassign ALL the cards\")"
  ],
  "maps": {
   "m1": {
@@ -1011,7 +1013,9 @@
     "slow-worm",
     "rot-swollen-carcass",
     "dust-hyena",
-    "walrus-icebreaker"
+    "walrus-icebreaker",
+    "bramblewood-macaque",
+    "wolfsbane-harrier"
    ],
    "submaps": {},
    "special": [
