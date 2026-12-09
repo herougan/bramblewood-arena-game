@@ -4460,8 +4460,7 @@ function _cardDefsSignature(){
   return [Object.keys(liveCards).length, Object.keys(liveDeletes).length, myUnlockedCardIds ? myUnlockedCardIds.size : 0, lv, pr,
     (typeof testKitDefsOverlay!=='undefined' && testKitDefsOverlay) ? Object.keys(testKitDefsOverlay).length : -1,
     (typeof matchDefsOverlay!=='undefined' && matchDefsOverlay) ? Object.keys(matchDefsOverlay).join(',') : '',
-    (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero).length + ':' + (myHero.xp||0) + ':' + (myHero.level||0) : 'nohero',
-    (typeof mySightedCardIds!=='undefined' && mySightedCardIds && mySightedCardIds.size) || 0].join('|');
+    (typeof myHero!=='undefined' && myHero) ? JSON.stringify(myHero).length + ':' + (myHero.xp||0) + ':' + (myHero.level||0) : 'nohero'].join('|');
 }
 function invalidateCardDefs(){ _cardDefsCache = null; }
 // Standard PvP (2026-10-13, user: "all cards at level 1, just build your deck - all cards available ... no shinies or foils.
@@ -14658,7 +14657,7 @@ function achievementsPanelHTML(){
   </div>`;
 }
 function wireAchievementsPanel(){
-  const redraw = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); try{ if(window.renderTopbar) renderTopbar(); }catch(e){} wireAchievementsPanel(); };
+  const redraw = ()=>{ const panel = document.querySelector('.achievements-panel'); if(panel) panel.outerHTML = achievementsPanelHTML(); wireAchievementsPanel(); };
   document.querySelectorAll('[data-achv-filter]').forEach(b=> b.onclick = ()=>{ achvFilter = b.dataset.achvFilter; redraw(); });
   { const all = document.getElementById('achvClaimAll'); if(all) all.onclick = ()=>{ let n = 0; const sum = {}; ACHIEVEMENT_DEFS.forEach(d=>{ if(claimAchievement(d.id)){ n++; Object.entries(d.reward||{}).forEach(([k, v])=> sum[k] = (sum[k]||0) + v); } }); if(!n) return; rewardRush(all.getBoundingClientRect(), sum, {big:true}); showToast(TX('toast.claimed-achievements', {n}), 'ok'); redraw(); ui27RevealAchvCards(); /* UI27 #12 */ }; }
   document.querySelectorAll('.achv-claim-btn').forEach(btn=>{
@@ -14672,7 +14671,6 @@ function wireAchievementsPanel(){
       { const def = ACHIEVEMENT_DEFS.find(a=> a.id===id); rewardRush(btn.getBoundingClientRect(), def ? def.reward : {}); }
       const panel = document.querySelector('.achievements-panel');
       if(panel) panel.outerHTML = achievementsPanelHTML();
-      try{ if(window.renderTopbar) renderTopbar(); }catch(e){}
       wireAchievementsPanel();
       ui27RevealAchvCards(); // 2026-11-07 (package UI27 #12): its cards, then "N cards added"
     });
@@ -21373,7 +21371,6 @@ const WANDERERS = [
 ];
 const WANDERER_KEY = 'bramblewood_wanderer_v1';
 const WANDERER_DISCOUNT = 0.25;
-function localDayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 function msToLocalMidnight(){ const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0); return m - n; }
 function fmtCountdown(ms){ const m = Math.max(0, Math.round(ms/60000)), h = Math.floor(m/60); return h ? `${h}h ${m%60}m` : `${m}m`; }
 function wandererState(){ const day = localDayKey(); try{ const w = JSON.parse(localStorage.getItem(WANDERER_KEY)||'{}'); return w && w.day === day ? w : {day}; }catch(e){ return {day}; } }
@@ -24664,7 +24661,7 @@ function questRewardFlight(fromRect, res){
   const live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('role', 'status'); live.textContent = `${res.title} ${items.map(i=> i.text + ' ' + i.label).join(', ')}`; document.body.appendChild(live); setTimeout(()=> live.remove(), 4000);
   try{ SoundKit.rewardClaim(); }catch(e){}
   const cx = fromRect.left + fromRect.width/2, cy = fromRect.top + fromRect.height/2;
-  try{ if(window.confettiBurst) confettiBurst(cx, cy); else if(window.starFallVfx){ const o = document.createElement('div'); o.style.cssText = `position:fixed; left:${fromRect.left}px; top:${fromRect.top}px; width:${fromRect.width}px; height:${fromRect.height}px; pointer-events:none`; document.body.appendChild(o); starFallVfx.celebrate(o, 5); setTimeout(()=> o.remove(), 2500); } }catch(e){}
+  try{ if(window.starFallVfx){ const o = document.createElement('div'); o.style.cssText = `position:fixed; left:${fromRect.left}px; top:${fromRect.top}px; width:${fromRect.width}px; height:${fromRect.height}px; pointer-events:none`; document.body.appendChild(o); starFallVfx.celebrate(o, 5); setTimeout(()=> o.remove(), 2500); } }catch(e){}
   const rib = document.createElement('div'); rib.className = 'qf-ribbon'; rib.textContent = '🏆 ' + res.title; rib.style.left = cx + 'px'; rib.style.top = (cy - 30) + 'px'; document.body.appendChild(rib);
   setTimeout(()=> rib.remove(), 1900);
   rewardRush(fromRect, res.reward || {}, {xp: res.xp});
@@ -25283,6 +25280,7 @@ function renderAbResult(body, run){
 const PVP_TICKETS_PER_DAY = 10;
 const PVP_TICKETS_KEY = 'bramblewood_pvp_tickets_v1';
 const PVP_DECKS_KEY = 'bramblewood_pvp_decks_v1';
+// 2026-12-09 (package BUGS1): the only day key (YYYY-MM-DD, padded); saved daily claims and streaks compare against it (tests/bugs1-2026-12-09.js).
 function localDayKey(d){ d = d || new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 // PvP tickets regenerate (2026-10-12, user: "PVP Tickets regenerate at 1/hour"): up to 10 held, +1 every hour. An old
 // {day, used} save becomes what was left of today.
@@ -34067,8 +34065,7 @@ function tutorialLeaderJoin(m){
     if(matchState !== m || m.over) return;
     m.leaderDefId = id; m.pendingLeaderId = null;
     const wrap = document.getElementById('leaderWidgetWrap');
-    if(wrap){ wrap.innerHTML = leaderWidgetHTML(m); try{ wireLeaderWidget(); }catch(e){} wrap.classList.remove('is-new-slot'); void wrap.offsetWidth; wrap.classList.add('is-new-slot'); setTimeout(()=> wrap.classList.remove('is-new-slot'), 2400);
-      try{ const r = wrap.getBoundingClientRect(); if(window.confettiBurst) confettiBurst(r.left + r.width/2, r.top + r.height/2); }catch(e){} }
+    if(wrap){ wrap.innerHTML = leaderWidgetHTML(m); try{ wireLeaderWidget(); }catch(e){} wrap.classList.remove('is-new-slot'); void wrap.offsetWidth; wrap.classList.add('is-new-slot'); setTimeout(()=> wrap.classList.remove('is-new-slot'), 2400); }
     try{ SoundKit.leaderFanfare && SoundKit.leaderFanfare(); }catch(e){}
     setTimeout(()=>{ if(matchState !== m) return; const w = document.getElementById('leaderWidget'); if(!w) return;
       try{ markCoachSeen('leader'); }catch(e){}
@@ -34406,7 +34403,7 @@ async function showNextEggChoice(){
   try{ k = await eggChoiceDialog(item.id, item.uid); }catch(e){}
   const d = getCardDefs()[item.id] || {};
   if(k === 'hatch'){ const into = hatchEggCopy(item.id, item.uid);
-    if(into){ try{ showToast(TX('ui.egg-choice-hatched', {name: d.name || item.id, adult: into.name}), 'ok'); SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} try{ if(typeof renderCollection === 'function') renderCollection(); }catch(e){} } }
+    if(into){ try{ showToast(TX('ui.egg-choice-hatched', {name: d.name || item.id, adult: into.name}), 'ok'); SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} try{ if(currentTab === 'codex') renderCodex(); else if(currentTab === 'deck') renderDeckSection(); }catch(e){} /* 2026-12-09 (BUGS1): was renderCollection, which never existed */ } }
   else { try{ showToast(TX('ui.egg-choice-stayed', {name: d.name || item.id}), 'info'); }catch(e){} }
   eggChoiceOpen = false; if(eggChoiceQueue().length) scheduleEggChoice(600);
 }
@@ -42877,10 +42874,9 @@ function renderBoard(opts){
     // — and since these five fields were hardcoded away, that rebuild silently erased a status
     // badge that had correctly appeared moments earlier. Reading them straight off rc (like
     // poison/bleed/scar/corrode already correctly did) makes every status effect survive any
-    // number of later reflows within the same round, exactly like the hit that applied it. rally
-    // Bonus remains untracked (a display-only recompute, not an event-driven status), so it still
-    // defaults away for the transient mid-round view.
-    return {uid, slot:rc.slot, gladiatorLeader:!!rc.gladiatorLeader, isLeader:!!rc.isLeader /* LEADER1 */, defId:rc.defId, hp:rc.hp, maxHp:rc.maxHp, atk: rc.atk!=null ? rc.atk : (d.attack||0), rallyBonus:rc.rallyBonus||0, worshipBonus:rc.worshipBonus||0, phaseAtk:rc.phaseAtk||0, ...pl1AuraSnap(rc) /* PL1 (2026-10-24, P24-12) */, shellUntil:rc.shellUntil, shellArmor:rc.shellArmor||0, tempHp:rc.tempHp||0, shield:rc.shield||0, thornsBonus:rc.thornsBonus||0, inspired:rc.inspired||0, dauntN:rc.dauntN||0 /* EN8 */, /* 2026-10-10: was the printed base (Sunspire Envoy's attack flickered back to base mid-round) */ poison:rc.poison||0, bleed:rc.bleed||0, scar:rc.scar||0, stunned:!!rc.stunned, wait:rc.wait||0, chained:!!rc.chained, chains:rc.chains||0 /* ENG-RC1 */, frozen:rc.frozen||0, asleep:rc.asleep||0, paralyzed:rc.paralyzed||0, blind:rc.blind||0, smoke:rc.smoke||0, tipsy:rc.tipsy||0, confused:rc.confused||0, shocked:rc.shocked||0, corrode:rc.corrode||0, exposed:rc.exposed||0, exploit:rc.exploit||0, sk1Atk:rc.sk1Atk||0, vulnerable:rc.vulnerable||0, feeble:rc.feeble||0 /* ENG50 */, ffCounters:rc.ffCounters||0 /* ENG23 */, inspTokens:rc.inspTokens||0, pounceSpent:!!rc.pounceSpent, helmetGone:!!rc.helmetGone /* ENG27 */ /* ENG21 */ /* SK1 */, _hasteQuick:!!rc._hasteQuick /* HASTENUI (2026-12-09) */, creativity:rc.creativity||0, prayerTokens:rc.prayerTokens||0, staggered:rc.staggered||0, bound:rc.bound||0, webbed:rc.webbed||0, pinDown:rc.pinDown||0 /* ENG14 */, lassoed:rc.lassoed||0, cowering:!!rc.cowering /* ENG15 */, brittle:rc.brittle||0 /* 2026-10-19 (GI) */, hardened:rc.hardened||0, emboldened:rc.emboldened||0 /* FOCUS2 */, ...sk3Snap(rc) /* 2026-10-19 (SK3) */, toxin:rc.toxin||0, gpoison:rc.gpoison||0 /* EN4 */, en5On:rc.en5On||'' /* EN5 */, ctxOn:rc.ctxOn||'' /* ENG25 */, hibernating:!!rc.hibernating /* EN6 */, invisible:rc.invisible||0, invincible:rc.invincible||0, daunts: rc.daunts ? rc.daunts.slice() : [], rallyBonus:0, inBloom:!!rc.inBloom, bloomed:!!rc.bloomed, bloomCopy:!!rc.bloomCopy /* BL */, packChain:rc.packChain||0, packChainBonus:rc.packChainBonus||0, revivedOnce:!!rc.revivedOnce, rememberSpent:!!rc.rememberSpent, water:rc.water||0, burn:rc.burn||0 /* ENG20 */, ...eq2Snap(rc) /* EQ2 (2026-10-24): the piece, its durability, the temporary Health, the Parasite */}; // + revivedOnce (2026-10-17: the Revive mark and its used line)
+    // number of later reflows within the same round, exactly like the hit that applied it.
+    // 2026-12-09 (package BUGS1): rallyBonus comes from the pre-round snapshot, so a rallied unit keeps its Attack during playback.
+    return {uid, slot:rc.slot, gladiatorLeader:!!rc.gladiatorLeader, isLeader:!!rc.isLeader /* LEADER1 */, defId:rc.defId, hp:rc.hp, maxHp:rc.maxHp, atk: rc.atk!=null ? rc.atk : (d.attack||0), rallyBonus:rc.rallyBonus||0, worshipBonus:rc.worshipBonus||0, phaseAtk:rc.phaseAtk||0, ...pl1AuraSnap(rc) /* PL1 (2026-10-24, P24-12) */, shellUntil:rc.shellUntil, shellArmor:rc.shellArmor||0, tempHp:rc.tempHp||0, shield:rc.shield||0, thornsBonus:rc.thornsBonus||0, inspired:rc.inspired||0, dauntN:rc.dauntN||0 /* EN8 */, /* 2026-10-10: was the printed base (Sunspire Envoy's attack flickered back to base mid-round) */ poison:rc.poison||0, bleed:rc.bleed||0, scar:rc.scar||0, stunned:!!rc.stunned, wait:rc.wait||0, chained:!!rc.chained, chains:rc.chains||0 /* ENG-RC1 */, frozen:rc.frozen||0, asleep:rc.asleep||0, paralyzed:rc.paralyzed||0, blind:rc.blind||0, smoke:rc.smoke||0, tipsy:rc.tipsy||0, confused:rc.confused||0, shocked:rc.shocked||0, corrode:rc.corrode||0, exposed:rc.exposed||0, exploit:rc.exploit||0, sk1Atk:rc.sk1Atk||0, vulnerable:rc.vulnerable||0, feeble:rc.feeble||0 /* ENG50 */, ffCounters:rc.ffCounters||0 /* ENG23 */, inspTokens:rc.inspTokens||0, pounceSpent:!!rc.pounceSpent, helmetGone:!!rc.helmetGone /* ENG27 */ /* ENG21 */ /* SK1 */, _hasteQuick:!!rc._hasteQuick /* HASTENUI (2026-12-09) */, creativity:rc.creativity||0, prayerTokens:rc.prayerTokens||0, staggered:rc.staggered||0, bound:rc.bound||0, webbed:rc.webbed||0, pinDown:rc.pinDown||0 /* ENG14 */, lassoed:rc.lassoed||0, cowering:!!rc.cowering /* ENG15 */, brittle:rc.brittle||0 /* 2026-10-19 (GI) */, hardened:rc.hardened||0, emboldened:rc.emboldened||0 /* FOCUS2 */, ...sk3Snap(rc) /* 2026-10-19 (SK3) */, toxin:rc.toxin||0, gpoison:rc.gpoison||0 /* EN4 */, en5On:rc.en5On||'' /* EN5 */, ctxOn:rc.ctxOn||'' /* ENG25 */, hibernating:!!rc.hibernating /* EN6 */, invisible:rc.invisible||0, invincible:rc.invincible||0, daunts: rc.daunts ? rc.daunts.slice() : [], inBloom:!!rc.inBloom, bloomed:!!rc.bloomed, bloomCopy:!!rc.bloomCopy /* BL */, packChain:rc.packChain||0, packChainBonus:rc.packChainBonus||0, revivedOnce:!!rc.revivedOnce, rememberSpent:!!rc.rememberSpent, water:rc.water||0, burn:rc.burn||0 /* ENG20 */, ...eq2Snap(rc) /* EQ2 (2026-10-24): the piece, its durability, the temporary Health, the Parasite */}; // + revivedOnce (2026-10-17: the Revive mark and its used line)
   }
   function rowsFor(pl){
     const rr = m.replayRows && m.replayRows[pl.id];
@@ -56538,7 +56534,7 @@ function vis5HzSprung(ev, tries){
   if((el.classList.contains('is-entering') || document.querySelector('.hand-flight-proxy')) && tries < 40){ setTimeout(()=> vis5HzSprung(ev, tries + 1), 100); return; }
   vis5HzDisarm(ev, el);
   try{ dnFloat(el, ev.dmg, {type: ev.dmgType || (ev.kind === 'trap' ? 'physical' : 'heat'), mods: ev.mods}); }catch(e){} // DN2: through dnFloat
-  try{ snd(ev.kind === 'trap' ? 'bite' : 'burnAway'); }catch(e){}
+  try{ SoundKit[ev.kind === 'trap' ? 'bite' : 'burnAway'](); }catch(e){} // 2026-12-09 (BUGS1): snd is local to other functions; here it threw and the cue never played
   vis5HzJolt(el, ev.kind);
 }
 function vis5HzJolt(el, kind){
@@ -62830,7 +62826,7 @@ function renderWildpaths(){
     <div class="wp-trees">${WILDPATH_TREES.map(t=> `<section class="wp-tree" aria-label="${escapeAttr(t.name)}"><h3><span>${t.icon}</span> ${escapeHtml(t.name)}</h3><p>${escapeHtml(t.blurb)}</p>${wildpathTreeSVG(t)}</section>`).join('')}</div>
     <div class="wp-detail" aria-live="polite">${sel ? `<b>${sel.icon} ${escapeHtml(sel.name)}</b>${sel.capstone ? ' <small>capstone</small>' : ''}${sel.ranks ? ` <small>${sel.ranks} ranks</small>` : ''}<span>${escapeHtml(sel.desc)}</span>${WILDPATH_LIVE.has(sel.id) ? '' : '<small class="wp-req">Preview: not in fights yet.</small>'}${sel.card && getCardDefs()[sel.card] ? `<div class="c18-sp-card" data-c18-card="${escapeAttr(sel.card)}">${cardTileHTML(getCardDefs()[sel.card], {editable:false, inPlay:true})}<small>${escapeHtml(TX('ui.c18-sp-only'))}</small></div>` : '' /* CONTENT18 (2026-11-08): the card this mark gives */}${(sel.req||[]).length ? `<small class="wp-req">Comes after: ${sel.req.map(r=> escapeHtml((all.find(n=> n.id===r)||{}).name || r)).join(' or ')}</small>` : `<small class="wp-req">Starting mark.</small>`}${(()=>{ const st = wildpathCanLearn(sel), c = wildpathCost(sel); return `<div class="wp-learn"><b>✦ ${c} a rank</b>${st === 'max' ? '<small>Learned.</small>' : `<button type="button" class="btn small primary" id="wpLearn" ${st === 'ok' ? '' : 'disabled'}>Learn</button><small>${st === 'locked' ? 'Learn the one before.' : st === 'points' ? `You have ✦ ${wildpathAvailable()}.` : ''}</small>`}</div>`; })()}` : '<span>Pick a mark to read it.</span>'}</div>
   </div>`;
-  { const sb = null; if(sb) sb.onclick = ()=>{ const r = buyEnergyUpgrade(); if(r === 'ok'){ showToast(TX('toast.max-energy-is-now', {energyMax: energyMax()}), 'ok'); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} try{ updateEnergyHud && updateEnergyHud(); }catch(e){} renderWildpaths(); } else if(r === 'cost') showToast(TX('toast.not-enough-maple-leaves-yet'), 'warn'); }; }
+  { const sb = null; if(sb) sb.onclick = ()=>{ const r = buyEnergyUpgrade(); if(r === 'ok'){ showToast(TX('toast.max-energy-is-now', {energyMax: energyMax()}), 'ok'); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} try{ refreshEnergyHud(); }catch(e){} renderWildpaths(); } else if(r === 'cost') showToast(TX('toast.not-enough-maple-leaves-yet'), 'warn'); }; }
   { const lb = root.querySelector('#wpLearn'); if(lb) lb.onclick = ()=>{ const cardMark = !!(WILDPATH_TREES.flatMap(t=> t.nodes).find(x=> x.id === wildpathSel) || {}).card; if(wildpathLearn(wildpathSel)){ if(!cardMark) /* CONTENT18: a card mark shows its card instead */ showToast(WILDPATH_LIVE.has(wildpathSel) ? TX('toast.learned-works-from-your-next-fight') : TX('toast.learned-still-a-preview-not-in'), 'ok'); renderWildpaths(); } }; }
   root.querySelectorAll('[data-wp]').forEach(g=>{ const pick = ()=>{ wildpathSel = g.dataset.wp; renderWildpaths(); const ng = root.querySelector(`[data-wp="${wildpathSel}"]`); if(ng) ng.focus({preventScroll:true}); };
     g.addEventListener('click', pick); g.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); } }); });
@@ -63174,7 +63170,7 @@ function renderHeroHall(body){
   document.getElementById('heroDeckBtn').addEventListener('click', ()=>{
     if(inDeck){ delete myDeckCounts[HERO_ID]; }
     else { myDeckCounts[HERO_ID] = 1; if(deckTotal(myDeckCounts) > DECK_SIZE){ deckHeroView = false; showToast(TX('toast.your-hero-takes-a-deck-slot', {DECK_SIZE})); } }
-    try{ saveMyDeck(); }catch(e){ try{ syncActiveDeckFromCounts && syncActiveDeckFromCounts(); }catch(_){} }
+    try{ saveMyDeck(); }catch(e){}
     heroHallRerender();
   });
   document.getElementById('heroCraftBtn').addEventListener('click', ()=>{ if(craftMateria()) heroHallRerender(); });
@@ -66627,8 +66623,9 @@ function renderGuild(){
     if(guildBrowseList===null) loadGuildBrowseList();
     root.querySelectorAll('[data-joinguild]').forEach(b=> b.addEventListener('click', async ()=>{
       b.disabled = true; b.textContent = 'Joining…';
-      const res = await joinGuild(b.getAttribute('data-joinguild'));
-      if(res.error){ showMsg(res.error, true); b.disabled=false; b.textContent='Join'; return; }
+      let res; // 2026-12-09 (package BUGS1): the Create path's toast; showMsg is another function's local and threw, leaving the button stuck
+      try{ res = await joinGuild(b.getAttribute('data-joinguild')); }catch(err){ res = {error: netErrText(err)}; }
+      if(res.error){ showToast(res.error, 'error'); b.disabled=false; b.textContent='Join'; return; }
       myGuild=null; myGuildMembers=null;
       loadMyGuild();
     }));
@@ -68332,7 +68329,7 @@ var Feedback = (function(){
     try{ if(c.tab === 'codex') c.codex = codexSubTab; }catch(e){}
     try{ if(matchState){ c.fight = {mode: matchState.mode, round: matchState.round, over: !!matchState.over, node: matchState.conquestNode ? matchState.conquestNode.mapId + ':' + matchState.conquestNode.nodeId : null}; } }catch(e){}
     try{ const ov = [...document.querySelectorAll('.modal-overlay:not([hidden]) [role=dialog]')].map(d=> d.getAttribute('aria-label') || (d.querySelector('h2') || {}).textContent || '').filter(Boolean); if(ov.length) c.dialog = ov.slice(0, 3); }catch(e){}
-    try{ c.level = typeof playerLevel === 'function' ? playerLevel() : undefined; }catch(e){}
+    try{ c.level = playerLevelInfo().level; }catch(e){} // 2026-12-09 (BUGS1): was playerLevel, which never existed
     return c; };
   // Sends what's waiting, oldest first; stops at the first failure (no table yet, offline) and keeps the rest.
   const flush = async ()=>{
