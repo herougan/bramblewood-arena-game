@@ -27,4 +27,5 @@ Owner 12-10 00:23: "redesign, rebalance, reassign ALL the cards". Branch `rd5` (
 - The redesign's own moves: Map 9 harder (Quillback Hold 79 -> 35, Rodent Court 74 -> 48, Briar Queen 68 -> 42: enemy Briarback (Taunt -> Guardian), Porcupine, Bison; the reference's Wolf Spider x3 went 3/10 -> 2/8 in RD2); Map 6 easier by 19-22 points (Black Caiman and Nile Crocodile cut in RD1).
 
 ## Checks
-- Smoke 7 passed. Package (`card-pass|card-pool|budget|lvl|cardpow|skill-cost`): 4 passed, 1 cached, 2 failed as on `redesign-1210` (cardpow1 budget fill: the same 6 cards; lvl10 checks 1 and 5). Card matrix: 0 failures, 68,426 golden diffs (the golden predates the redesign; not updated).
+- Smoke 7 passed. Package (`card-pass|card-pool|budget|lvl|cardpow|skill-cost`): 3 passed, 3 cached, 1 failed as on `redesign-1210` (lvl10 checks 1 and 5: Adder, Common Eider, Level 1 re-fits). cardpow1's budget-fill check (6 cards, failing on `redesign-1210` too) passes after its report was regenerated (`tools/cardpow1/cardpow1_2026_11_16.js`). Card matrix: 0 failures, 68,426 golden diffs (the golden predates the redesign; not updated).
+- The 71 cards' ratings (both passes) are folded into `docs/balance/bal25/card-power.json` (`--scope=all --only`), and the build carries them.
