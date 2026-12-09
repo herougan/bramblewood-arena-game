@@ -5,8 +5,8 @@
   {"id": "atk-flying-swoop", "skills": ["flying"]},
   {"id": "sk-forage-berry", "skills": ["foraging"]},
   {"id": "sk-hatchling-pop", "skills": ["hatchling", "stem"]},
-  {"id": "sk-heal-generic", "name": "Heal", "skills": ["nursing"]},
-  {"id": "st-poison-apply", "name": "Poison", "skills": ["poison", "poisonBarbs"]},
+  {"id": "sk-healing-mend", "name": "Healing / Nursing mend", "skills": ["nursing"]},
+  {"id": "st-poison-apply", "name": "Poison", "skills": ["poison"]},
   {"id": "sk-regen", "skills": ["regen"]},
   {"id": "atk-swarm", "skills": ["swarm"]},
   {"id": "sk-tide-crest", "skills": ["tide"]},
@@ -33,7 +33,7 @@
   {"id": "sk-constrict", "name": "Constrict", "skills": ["strangle"]},
   {"id": "sk-web", "skills": ["web"]},
   {"id": "sk-sap", "name": "Sap drain", "skills": ["sap"]},
-  {"id": "sk-buff-action", "name": "Buff", "skills": ["buff", "broodkeeper"]},
+  {"id": "sk-buff-action", "name": "Buff", "skills": ["buff"]},
   {"id": "fun-fx10-carrion", "skills": ["carrion"]},
   {"id": "fun-vfxg-desperado", "skills": ["desperado"]},
   {"id": "fun-vfxg-hasten", "skills": ["haste"]},
@@ -149,5 +149,10 @@
   {"id": "fun-fx1206-skyfall", "name": "Skyfall: the rock from the sky", "skills": ["skyfall"]},
   {"id": "fun-fx1206-excavate", "name": "Excavate: a Fossil dug up", "skills": ["excavate"]},
   {"id": "fun-fx1207-heavymetal", "name": "Heavy Metal: the bonus ore", "skills": ["heavyMetal"]},
-  {"id": "fun-fx1207-climb", "name": "Mountain Climber: the climb", "skills": ["mountainClimber"]}
+  {"id": "fun-fx1207-climb", "name": "Mountain Climber: the climb", "skills": ["mountainClimber"]},
+  {"id": "fun-vfxh-barbs", "name": "Poison Barbs prick", "skills": ["poisonBarbs"]},
+  {"id": "fun-vfxh-pickpocket", "name": "Pickpocket snatch", "skills": ["pickpocket", "disarm"]},
+  {"id": "fun-vfxh-coffee", "name": "Coffee jolt", "skills": ["coffee"]},
+  {"id": "fun-vfxh-fieldbreaker", "name": "Field Breaker sweep", "skills": ["fieldBreaker"]},
+  {"id": "fun-vfxh-broodkeeper", "name": "Broodmother silk", "skills": ["broodkeeper"]}
 ]}
