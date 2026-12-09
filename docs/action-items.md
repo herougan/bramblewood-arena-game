@@ -185,11 +185,11 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 Verbatim (00:23): "Continue. In the meantime, can you redesign, rebalance, reassign ALL the cards (and biomes if they need moving)? Cheers." and "Assign work till 6AM."
 - Plan: on branch `redesign-1210` (a Vercel preview link, live game untouched until the owner reviews), basis = SKDIST3 (his picks, the spread, the bolts) while SKDIST3-1/2 and ELEM1-1 are open
   - [x] RD0 (redesign-1210 059f01837): worklist 477 cards + 24 new-needed (keep 339, retune 12, owner-flag 18, redesign 71, move 28, move+redesign 9); no biome moves; calls RD0-1 Daunt's home, RD0-2 owner cards with later-premiere skills, RD0-3 the map order
-  - [ ] RD1: Maps 0-10 cards redesigned (skills, stats, Level tables; budget band)
-  - [ ] RD2: Maps 11-20
-  - [ ] RD3: Maps 21-30
-  - [ ] RD4: Maps 31-40 (41+: merges / renames only)
-  - [ ] Measure: road Maps 0-20 and card power before / after; retune the worst fights
+  - [x] RD1: Maps 0-10 (20 redesigns, 4 owner-card retunes, 2 moves, new Skylark and Roe Deer; Fire Salamander -> Poison Barbs + Regenerate)
+  - [x] RD2: Maps 11-20 (21 redesigns; carriers Keen Sense 12, Spawn 13, Stun 15, Empower 16, Rage 20; new Grass Tick, Burrowing Owl, Sand Cat)
+  - [x] RD3+RD4 as RD34: Maps 21-40 (26 redesigns, 9 carriers, 3 list additions; Gorge, Echolocation, Sentinel, Omega, Masonry, Detonate carriers wait on the owner)
+  - [ ] RD5: balance pass (card power to band, measured prices, road re-measure)
+  - [x] Road Maps 0-20 after RD1+RD2 (rdafter): 76/151 in band (was 78), 91 within 10 (was 90), 20 beyond 20 (was 24); preview https://bramblewood-arena-dfygby2fb-jay-z2.vercel.app (branch redesign-1210)
   - [ ] Morning report with the preview link
 
 ## 12-09 23:13 Owner: Bounty back, retire Corrode, Acid and elements, his Codex skill picks
