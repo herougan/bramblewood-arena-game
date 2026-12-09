@@ -795,9 +795,9 @@
      "ok": false
     },
     "after": {
-     "L1": 97,
-     "L3": 97,
-     "L10": 88,
+     "L1": 86,
+     "L3": 86,
+     "L10": 79,
      "ok": true
     }
    }
@@ -850,7 +850,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 7,
     "effects": {
      "stealth": true
     },
@@ -875,9 +875,9 @@
    "readings": {
     "before": null,
     "after": {
-     "L1": 83,
-     "L3": 87,
-     "L10": 89,
+     "L1": 88,
+     "L3": 91,
+     "L10": 93,
      "ok": true
     }
    }

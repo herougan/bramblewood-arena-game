@@ -18,6 +18,7 @@ NEW = {
               'flavor': 'A bark in the hazel, a flash of white, and the glade is empty again.',
               'why': 'new card (your 12-08 sheet: "+ Roe Deer" on the Briar Glade, Map 9): *Capreolus capreolus*, Stealth (Map 9\'s premiere), Evasive from Level 2'},
 }
+SOURCE = {'purple-sea-urchin': {'kind': 'pack', 'tier': 1, 'map': 'mb'}, 'myxozoan': {'kind': 'pack', 'tier': 2, 'map': 'm8'}}  # a basic pack of its map, as its list neighbours
 LISTS = [['mb', 'purple-sea-urchin', 'your sheet\'s Pebble Beach (Map 3)'], ['m8', 'myxozoan', 'your sheet\'s Sable Swampmire (Map 7)'],
          ['mq', 'skylark', 'new card, your sheet\'s "+ Skylark" (Map 2)'], ['mh', 'roe-deer', 'new card, your sheet\'s "+ Roe Deer" (Map 9)']]
 cf = os.path.join(ROOT, 'canonical', 'cards.json'); cards = json.load(open(cf)); by = {c['id']: c for c in cards}
@@ -51,6 +52,7 @@ for mid, cid, why in LISTS:
     if cid not in pk['yes']: pk['yes'].append(cid)
     if cid in pk.get('no', []): pk['no'].remove(cid)
     c = by[cid]; c.pop('unattainable', None); c.pop('awaitingSource', None)  # placed by the owner's sheet, now given out
+    if not c.get('source') and cid in SOURCE: c['source'] = SOURCE[cid]
 open(cf, 'w').write(json.dumps(cards, indent=2) + '\n')
 open(pf, 'w').write(json.dumps(pools, indent=1, ensure_ascii=False) + '\n')
 ids = lambda a: '[' + ', '.join(json.dumps(x, ensure_ascii=False) for x in a) + ']'
