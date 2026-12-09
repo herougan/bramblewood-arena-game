@@ -57488,7 +57488,7 @@
     "icon": "\ud83d\udd77\ufe0f",
     "cost": 0,
     "wait": 1,
-    "attack": 3,
+    "attack": 2,
     "health": 8,
     "rarity": "common",
     "species": [
@@ -57511,8 +57511,11 @@
     "numericId": 9461,
     "uuid": "4ec16387-d4da-56a0-bbf1-f9f7b5879780",
     "levelBonus": {
-      "3": {
+      "4": {
         "health": 1
+      },
+      "6": {
+        "attack": 1
       },
       "7": {
         "skills": {
@@ -57521,9 +57524,6 @@
       },
       "8": {
         "health": 1
-      },
-      "10": {
-        "health": 1
       }
     },
     "source": {
@@ -57531,9 +57531,9 @@
       "tier": 3,
       "map": "ml"
     },
-    "creatorNote": "2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"): new card, Map 16's Leech carrier (worklist NEW-16-sap; no animal on The Long Grass list drinks blood): it climbs a stem, latches on and feeds. Leech is the core, Evasive learnt. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): New card: Leech is the core, Evasive learnt. Printed 3/8 sap 1 (Level 10 3/11 sap 2, evasive); use L1 92% L3 90% L10 98%.",
+    "creatorNote": "2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"): new card, Map 16's Leech carrier (worklist NEW-16-sap; no animal on The Long Grass list drinks blood): it climbs a stem, latches on and feeds. Leech is the core, Evasive learnt. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): New card: Leech is the core, Evasive learnt; 3/8 rated strong (73.8% against 35-60%), printed 2/8. Printed 2/8 sap 1 (Level 10 3/10 sap 2, evasive); use L1 77% L3 83% L10 94%.",
     "levelSkills": {
-      "5": {
+      "2": {
         "evasive": true
       }
     }

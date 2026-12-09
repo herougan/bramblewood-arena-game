@@ -560,8 +560,8 @@
    },
    "N": 30.9,
    "power": 33,
-   "expected": 45,
-   "forBudget": -12
+   "expected": 44.9,
+   "forBudget": -11.9
   },
   {
    "id": "acorn-chipmunk",
@@ -635,8 +635,8 @@
    },
    "N": 9.49,
    "power": 10.4,
-   "expected": 27,
-   "forBudget": -16.6
+   "expected": 26.9,
+   "forBudget": -16.5
   },
   {
    "id": "acorn-pelter-squirrel",
@@ -713,8 +713,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 35.9,
-   "expected": 33.1,
-   "forBudget": 2.8,
+   "expected": 33,
+   "forBudget": 2.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -792,8 +792,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 57.9,
-   "expected": 33.1,
-   "forBudget": 24.8,
+   "expected": 33,
+   "forBudget": 24.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -951,8 +951,8 @@
    "N": 23.66,
    "scope": "extra",
    "power": 81.5,
-   "expected": 38.9,
-   "forBudget": 42.6
+   "expected": 38.8,
+   "forBudget": 42.7
   },
   {
    "id": "alligator-gar",
@@ -1266,8 +1266,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 80.5,
-   "expected": 37.2,
-   "forBudget": 43.3
+   "expected": 37.1,
+   "forBudget": 43.4
   },
   {
    "id": "alpine-salamander",
@@ -1425,8 +1425,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 81.6,
-   "expected": 37.2,
-   "forBudget": 44.4
+   "expected": 37.1,
+   "forBudget": 44.5
   },
   {
    "id": "amber-cicada",
@@ -1659,8 +1659,8 @@
    "scope": "extra",
    "suggestRarity": "starter",
    "power": 5.6,
-   "expected": 29.9,
-   "forBudget": -24.3,
+   "expected": 29.8,
+   "forBudget": -24.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -1898,8 +1898,8 @@
    },
    "N": 22.67,
    "power": 47.7,
-   "expected": 38.1,
-   "forBudget": 9.6
+   "expected": 38,
+   "forBudget": 9.7
   },
   {
    "id": "ant-hill",
@@ -2054,8 +2054,8 @@
    },
    "N": 9.04,
    "power": 18.8,
-   "expected": 26.6,
-   "forBudget": -7.8
+   "expected": 26.5,
+   "forBudget": -7.7
   },
   {
    "id": "ant-warrior",
@@ -2365,8 +2365,8 @@
    },
    "N": 16.72,
    "power": 42,
-   "expected": 33.1,
-   "forBudget": 8.9
+   "expected": 33,
+   "forBudget": 9
   },
   {
    "id": "anvilwhisker-otter",
@@ -2522,8 +2522,8 @@
    "N": 22.79,
    "scope": "extra",
    "power": 89.7,
-   "expected": 38.2,
-   "forBudget": 51.5
+   "expected": 38.1,
+   "forBudget": 51.6
   },
   {
    "id": "arc-bat",
@@ -2603,8 +2603,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 65.6,
-   "expected": 45.5,
-   "forBudget": 20.1
+   "expected": 45.4,
+   "forBudget": 20.2
   },
   {
    "id": "archerfish",
@@ -2761,8 +2761,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 53.3,
-   "expected": 34,
-   "forBudget": 19.3
+   "expected": 33.9,
+   "forBudget": 19.4
   },
   {
    "id": "arctic-fox-raider",
@@ -2841,8 +2841,8 @@
    "N": 23.31,
    "scope": "extra",
    "power": 63.5,
-   "expected": 38.6,
-   "forBudget": 24.9
+   "expected": 38.5,
+   "forBudget": 25
   },
   {
    "id": "arctic-tern",
@@ -2920,8 +2920,8 @@
    "N": 23.25,
    "scope": "extra",
    "power": 70.8,
-   "expected": 38.6,
-   "forBudget": 32.2
+   "expected": 38.5,
+   "forBudget": 32.3
   },
   {
    "id": "armadillo-guard",
@@ -2997,8 +2997,8 @@
    },
    "N": 19.11,
    "power": 27.2,
-   "expected": 35.1,
-   "forBudget": -7.9
+   "expected": 35,
+   "forBudget": -7.8
   },
   {
    "id": "armored-mastiff",
@@ -3073,8 +3073,8 @@
    "N": 34.47,
    "scope": "extra",
    "power": 43.4,
-   "expected": 48,
-   "forBudget": -4.6,
+   "expected": 47.9,
+   "forBudget": -4.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -3152,8 +3152,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 10.5,
-   "expected": 37.7,
-   "forBudget": -27.2,
+   "expected": 37.6,
+   "forBudget": -27.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -3232,8 +3232,8 @@
    "N": 29.68,
    "scope": "extra",
    "power": 85,
-   "expected": 44,
-   "forBudget": 41
+   "expected": 43.9,
+   "forBudget": 41.1
   },
   {
    "id": "ash-imp",
@@ -3311,8 +3311,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 44.1,
-   "expected": 29.9,
-   "forBudget": 14.2,
+   "expected": 29.8,
+   "forBudget": 14.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -3393,8 +3393,8 @@
    "N": 23.55,
    "scope": "extra",
    "power": 79.9,
-   "expected": 38.8,
-   "forBudget": 41.1
+   "expected": 38.7,
+   "forBudget": 41.2
   },
   {
    "id": "ashbone-ghoul",
@@ -3472,8 +3472,8 @@
    "N": 21.85,
    "scope": "extra",
    "power": 23.7,
-   "expected": 37.4,
-   "forBudget": -13.7,
+   "expected": 37.3,
+   "forBudget": -13.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -3634,8 +3634,8 @@
    "N": 23.31,
    "scope": "extra",
    "power": 70.1,
-   "expected": 38.6,
-   "forBudget": 31.5
+   "expected": 38.5,
+   "forBudget": 31.6
   },
   {
    "id": "aye-aye-prowler",
@@ -3714,8 +3714,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 61.5,
-   "expected": 36.2,
-   "forBudget": 25.3
+   "expected": 36.1,
+   "forBudget": 25.4
   },
   {
    "id": "baby-bat",
@@ -3951,8 +3951,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 67.9,
-   "expected": 41.8,
-   "forBudget": 26.1
+   "expected": 41.7,
+   "forBudget": 26.2
   },
   {
    "id": "badger-lumberjack",
@@ -4029,8 +4029,8 @@
    },
    "N": 22.67,
    "power": 38.2,
-   "expected": 38.1,
-   "forBudget": 0.1
+   "expected": 38,
+   "forBudget": 0.2
   },
   {
    "id": "badger-sapper",
@@ -4186,8 +4186,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 52,
-   "expected": 43,
-   "forBudget": 9
+   "expected": 42.9,
+   "forBudget": 9.1
   },
   {
    "id": "badger-trench-digger",
@@ -4265,8 +4265,8 @@
    "N": 37.44,
    "scope": "extra",
    "power": 37.4,
-   "expected": 50.5,
-   "forBudget": -13.1
+   "expected": 50.4,
+   "forBudget": -13
   },
   {
    "id": "balloon-archer",
@@ -4421,8 +4421,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 31.3,
-   "expected": 43,
-   "forBudget": -11.7
+   "expected": 42.9,
+   "forBudget": -11.6
   },
   {
    "id": "bamboo-rat",
@@ -4499,8 +4499,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 42.3,
-   "expected": 43,
-   "forBudget": -0.7
+   "expected": 42.9,
+   "forBudget": -0.6
   },
   {
    "id": "banana-slug",
@@ -4810,8 +4810,8 @@
    },
    "N": 16.26,
    "power": 2.9,
-   "expected": 32.7,
-   "forBudget": -29.8
+   "expected": 32.6,
+   "forBudget": -29.7
   },
   {
    "id": "barkplate-beetle",
@@ -4889,8 +4889,8 @@
    },
    "N": 30.67,
    "power": 25.2,
-   "expected": 44.8,
-   "forBudget": -19.6
+   "expected": 44.7,
+   "forBudget": -19.5
   },
   {
    "id": "barnacle-bulwark",
@@ -4967,8 +4967,8 @@
    },
    "N": 33.24,
    "power": 47.9,
-   "expected": 47,
-   "forBudget": 0.9
+   "expected": 46.9,
+   "forBudget": 1
   },
   {
    "id": "barnacle-fortress",
@@ -5124,8 +5124,8 @@
    },
    "N": 31.25,
    "power": 67,
-   "expected": 45.3,
-   "forBudget": 21.7
+   "expected": 45.2,
+   "forBudget": 21.8
   },
   {
    "id": "barrow-leech-bat",
@@ -5202,8 +5202,8 @@
    },
    "N": 20.04,
    "power": 54.9,
-   "expected": 35.9,
-   "forBudget": 19
+   "expected": 35.8,
+   "forBudget": 19.1
   },
   {
    "id": "basalt-boar",
@@ -5361,8 +5361,8 @@
    "scope": "extra",
    "suggestRarity": "starter",
    "power": 7.8,
-   "expected": 30.1,
-   "forBudget": -22.3,
+   "expected": 30,
+   "forBudget": -22.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -5518,8 +5518,8 @@
    },
    "N": 12.92,
    "power": 30.6,
-   "expected": 29.9,
-   "forBudget": 0.7
+   "expected": 29.8,
+   "forBudget": 0.8
   },
   {
    "id": "bear-cub",
@@ -5593,8 +5593,8 @@
    },
    "N": 17.49,
    "power": 30.9,
-   "expected": 33.7,
-   "forBudget": -2.8
+   "expected": 33.6,
+   "forBudget": -2.7
   },
   {
    "id": "bearded-seal",
@@ -5750,8 +5750,8 @@
    },
    "N": 12.92,
    "power": 25.1,
-   "expected": 29.9,
-   "forBudget": -4.8
+   "expected": 29.8,
+   "forBudget": -4.7
   },
   {
    "id": "beaver-feller",
@@ -5906,8 +5906,8 @@
    },
    "N": 16.72,
    "power": 20.1,
-   "expected": 33.1,
-   "forBudget": -13
+   "expected": 33,
+   "forBudget": -12.9
   },
   {
    "id": "bee-drone",
@@ -6062,8 +6062,8 @@
    },
    "N": 9.04,
    "power": 21.7,
-   "expected": 26.6,
-   "forBudget": -4.9
+   "expected": 26.5,
+   "forBudget": -4.8
   },
   {
    "id": "bee-knight",
@@ -6138,8 +6138,8 @@
    },
    "N": 12.92,
    "power": 2.3,
-   "expected": 29.9,
-   "forBudget": -27.6
+   "expected": 29.8,
+   "forBudget": -27.5
   },
   {
    "id": "bee-sentry",
@@ -6215,8 +6215,8 @@
    },
    "N": 12.96,
    "power": 23.3,
-   "expected": 29.9,
-   "forBudget": -6.6
+   "expected": 29.8,
+   "forBudget": -6.5
   },
   {
    "id": "bee-swarmling",
@@ -6374,8 +6374,8 @@
    "scope": "extra",
    "suggestRarity": "starter",
    "power": 20.5,
-   "expected": 30.1,
-   "forBudget": -9.6,
+   "expected": 30,
+   "forBudget": -9.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -6454,8 +6454,8 @@
    "N": 37.33,
    "scope": "extra",
    "power": 58.2,
-   "expected": 50.4,
-   "forBudget": 7.8
+   "expected": 50.3,
+   "forBudget": 7.9
   },
   {
    "id": "beetle-grunt",
@@ -6611,8 +6611,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 60.7,
-   "expected": 45.5,
-   "forBudget": 15.2
+   "expected": 45.4,
+   "forBudget": 15.3
   },
   {
    "id": "berserker-boar",
@@ -6690,8 +6690,8 @@
    "N": 28.39,
    "scope": "extra",
    "power": 23.3,
-   "expected": 42.9,
-   "forBudget": -19.6
+   "expected": 42.8,
+   "forBudget": -19.5
   },
   {
    "id": "birdlime-dauber",
@@ -6768,8 +6768,8 @@
    "N": 26.88,
    "scope": "extra",
    "power": 66.2,
-   "expected": 41.6,
-   "forBudget": 24.6
+   "expected": 41.5,
+   "forBudget": 24.7
   },
   {
    "id": "bison-bulldozer",
@@ -6846,8 +6846,8 @@
    },
    "N": 22.67,
    "power": 36.9,
-   "expected": 38.1,
-   "forBudget": -1.2
+   "expected": 38,
+   "forBudget": -1.1
   },
   {
    "id": "black-dragon",
@@ -6927,8 +6927,8 @@
    "N": 64.82,
    "scope": "extra",
    "power": 29.1,
-   "expected": 73.6,
-   "forBudget": -44.5,
+   "expected": 73.5,
+   "forBudget": -44.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -7245,8 +7245,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 21.8,
-   "expected": 33.1,
-   "forBudget": -11.3,
+   "expected": 33,
+   "forBudget": -11.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -7322,8 +7322,8 @@
    "N": 16.02,
    "scope": "extra",
    "power": 17.2,
-   "expected": 32.5,
-   "forBudget": -15.3,
+   "expected": 32.4,
+   "forBudget": -15.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -7479,8 +7479,8 @@
    },
    "N": 32.07,
    "power": 32.6,
-   "expected": 46,
-   "forBudget": -13.4
+   "expected": 45.9,
+   "forBudget": -13.3
   },
   {
    "id": "bloodworm",
@@ -7558,8 +7558,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 30.9,
-   "expected": 33.1,
-   "forBudget": -2.2,
+   "expected": 33,
+   "forBudget": -2.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -7640,8 +7640,8 @@
    "N": 62.49,
    "scope": "extra",
    "power": 35.3,
-   "expected": 71.6,
-   "forBudget": -36.3,
+   "expected": 71.5,
+   "forBudget": -36.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -7719,8 +7719,8 @@
    },
    "N": 30.32,
    "power": 66,
-   "expected": 44.5,
-   "forBudget": 21.5
+   "expected": 44.4,
+   "forBudget": 21.6
   },
   {
    "id": "boar-rampager",
@@ -7876,8 +7876,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 71.9,
-   "expected": 46.7,
-   "forBudget": 25.2
+   "expected": 46.6,
+   "forBudget": 25.3
   },
   {
    "id": "bog-behemoth",
@@ -7955,8 +7955,8 @@
    },
    "N": 44.1,
    "power": 24.4,
-   "expected": 56.1,
-   "forBudget": -31.7
+   "expected": 56,
+   "forBudget": -31.6
   },
   {
    "id": "bog-leech",
@@ -8111,8 +8111,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 64.2,
-   "expected": 33.1,
-   "forBudget": 31.1,
+   "expected": 33,
+   "forBudget": 31.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -8191,8 +8191,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 52.8,
-   "expected": 37.7,
-   "forBudget": 15.1,
+   "expected": 37.6,
+   "forBudget": 15.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -8347,8 +8347,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 34.4,
-   "expected": 29.9,
-   "forBudget": 4.5,
+   "expected": 29.8,
+   "forBudget": 4.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -8504,8 +8504,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 74.1,
-   "expected": 43,
-   "forBudget": 31.1
+   "expected": 42.9,
+   "forBudget": 31.2
   },
   {
    "id": "bombardier-beetle",
@@ -8582,8 +8582,8 @@
    },
    "N": 27.05,
    "power": 65,
-   "expected": 41.8,
-   "forBudget": 23.2
+   "expected": 41.7,
+   "forBudget": 23.3
   },
   {
    "id": "bone-diviner",
@@ -8743,8 +8743,8 @@
    },
    "N": 22.91,
    "power": 57.5,
-   "expected": 38.3,
-   "forBudget": 19.2
+   "expected": 38.2,
+   "forBudget": 19.3
   },
   {
    "id": "border-collie",
@@ -8820,8 +8820,8 @@
    },
    "N": 21.74,
    "power": 34.3,
-   "expected": 37.3,
-   "forBudget": -3
+   "expected": 37.2,
+   "forBudget": -2.9
   },
   {
    "id": "boreal-elk",
@@ -8899,8 +8899,8 @@
    "N": 28.39,
    "scope": "extra",
    "power": 37.5,
-   "expected": 42.9,
-   "forBudget": -5.4
+   "expected": 42.8,
+   "forBudget": -5.3
   },
   {
    "id": "bowhead-whale",
@@ -9056,8 +9056,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 45.4,
-   "expected": 29.9,
-   "forBudget": 15.5,
+   "expected": 29.8,
+   "forBudget": 15.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -9212,8 +9212,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 30.4,
-   "expected": 29.9,
-   "forBudget": 0.5,
+   "expected": 29.8,
+   "forBudget": 0.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -9290,8 +9290,8 @@
    },
    "N": 12.92,
    "power": 11.5,
-   "expected": 29.9,
-   "forBudget": -18.4
+   "expected": 29.8,
+   "forBudget": -18.3
   },
   {
    "id": "bramblewood-bonebreaker",
@@ -9526,8 +9526,8 @@
    },
    "N": 22.09,
    "power": 62.2,
-   "expected": 37.6,
-   "forBudget": 24.6
+   "expected": 37.5,
+   "forBudget": 24.7
   },
   {
    "id": "briarback-hedgehog",
@@ -9604,8 +9604,8 @@
    },
    "N": 21.5,
    "power": 30.4,
-   "expected": 37.1,
-   "forBudget": -6.7
+   "expected": 37,
+   "forBudget": -6.6
   },
   {
    "id": "brimstone-hound",
@@ -9918,8 +9918,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 74.8,
-   "expected": 36.2,
-   "forBudget": 38.6
+   "expected": 36.1,
+   "forBudget": 38.7
   },
   {
    "id": "bumblebee-queen",
@@ -9997,8 +9997,8 @@
    "N": 38.61,
    "scope": "extra",
    "power": 42.5,
-   "expected": 51.5,
-   "forBudget": -9
+   "expected": 51.4,
+   "forBudget": -8.9
   },
   {
    "id": "burrow-rabbit",
@@ -10076,6 +10076,84 @@
    "forBudget": -13.6
   },
   {
+   "id": "burrowing-owl",
+   "name": "Burrowing Owl",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "flying",
+    "ambush"
+   ],
+   "winRate": 65,
+   "advRate": 6.3,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 260,
+   "winRateAll": 65,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 25,
+    "rateAll": 6.3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 0.59,
+    "x1": 22.01,
+    "x2": 32.22,
+    "N2": 101.07,
+    "ok": true
+   },
+   "map": 13,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     151.5
+    ],
+    "day": [
+     94,
+     49.5
+    ],
+    "night": [
+     90,
+     59
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     12
+    ],
+    "day": [
+     94,
+     7
+    ],
+    "night": [
+     90,
+     6
+    ]
+   },
+   "N": 24.07,
+   "power": 35.7,
+   "expected": 39.2,
+   "forBudget": -3.5
+  },
+  {
    "id": "buzzed-chipmunk",
    "name": "Buzzed Chipmunk",
    "rarity": "common",
@@ -10150,8 +10228,8 @@
    "N": 24.25,
    "scope": "extra",
    "power": 42.2,
-   "expected": 39.4,
-   "forBudget": 2.8,
+   "expected": 39.3,
+   "forBudget": 2.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -10306,8 +10384,8 @@
    },
    "N": 12.92,
    "power": 22.3,
-   "expected": 29.9,
-   "forBudget": -7.6
+   "expected": 29.8,
+   "forBudget": -7.5
   },
   {
    "id": "caldera-snow-leopard",
@@ -10385,8 +10463,8 @@
    "N": 28.28,
    "scope": "extra",
    "power": 58.4,
-   "expected": 42.8,
-   "forBudget": 15.6
+   "expected": 42.7,
+   "forBudget": 15.7
   },
   {
    "id": "caldera-wyrm",
@@ -10465,8 +10543,8 @@
    "N": 41.12,
    "scope": "extra",
    "power": 44,
-   "expected": 53.6,
-   "forBudget": -9.6
+   "expected": 53.5,
+   "forBudget": -9.5
   },
   {
    "id": "camouflage-frog",
@@ -10544,8 +10622,8 @@
    },
    "N": 22.91,
    "power": 57.6,
-   "expected": 38.3,
-   "forBudget": 19.3
+   "expected": 38.2,
+   "forBudget": 19.4
   },
   {
    "id": "candle-moth",
@@ -10623,8 +10701,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 21.4,
-   "expected": 29.9,
-   "forBudget": -8.5,
+   "expected": 29.8,
+   "forBudget": -8.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -10862,8 +10940,8 @@
    "N": 39.78,
    "scope": "extra",
    "power": 58,
-   "expected": 52.5,
-   "forBudget": 5.5
+   "expected": 52.4,
+   "forBudget": 5.6
   },
   {
    "id": "carrion-beetle",
@@ -10941,8 +11019,8 @@
    "N": 28.28,
    "scope": "extra",
    "power": 65,
-   "expected": 42.8,
-   "forBudget": 22.2
+   "expected": 42.7,
+   "forBudget": 22.3
   },
   {
    "id": "carrion-crow",
@@ -11020,8 +11098,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 27,
-   "expected": 33.1,
-   "forBudget": -6.1,
+   "expected": 33,
+   "forBudget": -6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -11100,8 +11178,8 @@
    },
    "N": 20.69,
    "power": 78.6,
-   "expected": 36.4,
-   "forBudget": 42.2
+   "expected": 36.3,
+   "forBudget": 42.3
   },
   {
    "id": "cataphract-destrier",
@@ -11178,8 +11256,8 @@
    },
    "N": 47.02,
    "power": 28,
-   "expected": 58.6,
-   "forBudget": -30.6
+   "expected": 58.5,
+   "forBudget": -30.5
   },
   {
    "id": "cathedral-eagle",
@@ -11579,8 +11657,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 71,
-   "expected": 36.2,
-   "forBudget": 34.8
+   "expected": 36.1,
+   "forBudget": 34.9
   },
   {
    "id": "cave-flitter",
@@ -11819,8 +11897,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 95.9,
-   "expected": 36.2,
-   "forBudget": 59.7
+   "expected": 36.1,
+   "forBudget": 59.8
   },
   {
    "id": "cave-swiftlet",
@@ -11978,8 +12056,8 @@
    "N": 60.62,
    "scope": "extra",
    "power": 26.6,
-   "expected": 70,
-   "forBudget": -43.4
+   "expected": 69.9,
+   "forBudget": -43.3
   },
   {
    "id": "chained-binturong",
@@ -12056,8 +12134,8 @@
    "N": 22.93,
    "scope": "extra",
    "power": 37.1,
-   "expected": 38.3,
-   "forBudget": -1.2,
+   "expected": 38.2,
+   "forBudget": -1.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -12136,8 +12214,8 @@
    "N": 26.88,
    "scope": "extra",
    "power": 50.4,
-   "expected": 41.6,
-   "forBudget": 8.8
+   "expected": 41.5,
+   "forBudget": 8.9
   },
   {
    "id": "chapel-sparrow",
@@ -12215,8 +12293,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 19.7,
-   "expected": 29.9,
-   "forBudget": -10.2,
+   "expected": 29.8,
+   "forBudget": -10.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -12374,8 +12452,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 39.4,
-   "expected": 36.7,
-   "forBudget": 2.7,
+   "expected": 36.6,
+   "forBudget": 2.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -12527,8 +12605,8 @@
    },
    "N": 9.04,
    "power": 10.4,
-   "expected": 26.6,
-   "forBudget": -16.2
+   "expected": 26.5,
+   "forBudget": -16.1
   },
   {
    "id": "chipmunk-hoarder",
@@ -12606,8 +12684,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 22.2,
-   "expected": 37.2,
-   "forBudget": -15
+   "expected": 37.1,
+   "forBudget": -14.9
   },
   {
    "id": "chipmunk-skirmisher",
@@ -12683,8 +12761,8 @@
    },
    "N": 12.92,
    "power": 31.6,
-   "expected": 29.9,
-   "forBudget": 1.7,
+   "expected": 29.8,
+   "forBudget": 1.8,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -12763,8 +12841,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 16.9,
-   "expected": 29.9,
-   "forBudget": -13,
+   "expected": 29.8,
+   "forBudget": -12.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -12843,8 +12921,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 77.2,
-   "expected": 34,
-   "forBudget": 43.2
+   "expected": 33.9,
+   "forBudget": 43.3
   },
   {
    "id": "cinder-hornet",
@@ -12923,8 +13001,8 @@
    "N": 24.6,
    "scope": "extra",
    "power": 38,
-   "expected": 39.7,
-   "forBudget": -1.7
+   "expected": 39.6,
+   "forBudget": -1.6
   },
   {
    "id": "cinder-imp",
@@ -13001,8 +13079,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 30.1,
-   "expected": 29.9,
-   "forBudget": 0.2,
+   "expected": 29.8,
+   "forBudget": 0.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -13159,8 +13237,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 56.1,
-   "expected": 34,
-   "forBudget": 22.1
+   "expected": 33.9,
+   "forBudget": 22.2
   },
   {
    "id": "clap-net-trapper",
@@ -13237,8 +13315,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 61.5,
-   "expected": 37.2,
-   "forBudget": 24.3
+   "expected": 37.1,
+   "forBudget": 24.4
   },
   {
    "id": "cleaner-wrasse",
@@ -13393,8 +13471,8 @@
    },
    "N": 22.67,
    "power": 34.2,
-   "expected": 38.1,
-   "forBudget": -3.9
+   "expected": 38,
+   "forBudget": -3.8
   },
   {
    "id": "clover-butterfly",
@@ -13782,8 +13860,8 @@
    },
    "N": 19.75,
    "power": 42.5,
-   "expected": 35.6,
-   "forBudget": 6.9
+   "expected": 35.5,
+   "forBudget": 7
   },
   {
    "id": "cobalt-talon-skirmisher",
@@ -13860,8 +13938,8 @@
    },
    "N": 12.96,
    "power": 34.1,
-   "expected": 29.9,
-   "forBudget": 4.2
+   "expected": 29.8,
+   "forBudget": 4.3
   },
   {
    "id": "coelacanth",
@@ -13939,8 +14017,8 @@
    "N": 42.76,
    "scope": "extra",
    "power": 42.4,
-   "expected": 55,
-   "forBudget": -12.6,
+   "expected": 54.9,
+   "forBudget": -12.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -14019,8 +14097,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 18.8,
-   "expected": 36.7,
-   "forBudget": -17.9,
+   "expected": 36.6,
+   "forBudget": -17.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -14337,8 +14415,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 50.8,
-   "expected": 37.2,
-   "forBudget": 13.6
+   "expected": 37.1,
+   "forBudget": 13.7
   },
   {
    "id": "compost-grub",
@@ -14412,8 +14490,8 @@
    },
    "N": 13.57,
    "power": 16.4,
-   "expected": 30.4,
-   "forBudget": -14
+   "expected": 30.3,
+   "forBudget": -13.9
   },
   {
    "id": "conch-crawler",
@@ -14491,8 +14569,8 @@
    },
    "N": 16.72,
    "power": 35,
-   "expected": 33.1,
-   "forBudget": 1.9
+   "expected": 33,
+   "forBudget": 2
   },
   {
    "id": "conch-herald",
@@ -14569,8 +14647,8 @@
    },
    "N": 21.97,
    "power": 38.4,
-   "expected": 37.5,
-   "forBudget": 0.9
+   "expected": 37.4,
+   "forBudget": 1
   },
   {
    "id": "cone-cutter-squirrel",
@@ -14647,8 +14725,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 42.3,
-   "expected": 37.2,
-   "forBudget": 5.1
+   "expected": 37.1,
+   "forBudget": 5.2
   },
   {
    "id": "cone-snail",
@@ -15039,8 +15117,8 @@
    },
    "N": 21.39,
    "power": 15.5,
-   "expected": 37,
-   "forBudget": -21.5
+   "expected": 36.9,
+   "forBudget": -21.4
   },
   {
    "id": "coral-reef-shark",
@@ -15118,8 +15196,8 @@
    },
    "N": 27.69,
    "power": 32.2,
-   "expected": 42.3,
-   "forBudget": -10.1
+   "expected": 42.2,
+   "forBudget": -10
   },
   {
    "id": "cormorant",
@@ -15197,8 +15275,8 @@
    },
    "N": 16.72,
    "power": 39.8,
-   "expected": 33.1,
-   "forBudget": 6.7
+   "expected": 33,
+   "forBudget": 6.8
   },
   {
    "id": "corpse-flower-beetle",
@@ -15427,8 +15505,8 @@
    },
    "N": 9.49,
    "power": 10.4,
-   "expected": 27,
-   "forBudget": -16.6
+   "expected": 26.9,
+   "forBudget": -16.5
   },
   {
    "id": "courier-pigeon",
@@ -15505,8 +15583,8 @@
    },
    "N": 12.92,
    "power": 14,
-   "expected": 29.9,
-   "forBudget": -15.9
+   "expected": 29.8,
+   "forBudget": -15.8
   },
   {
    "id": "creeper",
@@ -15584,8 +15662,8 @@
    "N": 23.37,
    "scope": "extra",
    "power": 34.9,
-   "expected": 38.7,
-   "forBudget": -3.8,
+   "expected": 38.6,
+   "forBudget": -3.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -15662,8 +15740,8 @@
    },
    "N": 13.16,
    "power": 24,
-   "expected": 30.1,
-   "forBudget": -6.1
+   "expected": 30,
+   "forBudget": -6
   },
   {
    "id": "crimson-wing-drumcaller",
@@ -15819,8 +15897,8 @@
    },
    "N": 12.96,
    "power": 34.1,
-   "expected": 29.9,
-   "forBudget": 4.2
+   "expected": 29.8,
+   "forBudget": 4.3
   },
   {
    "id": "crimson-wing-duelmaster",
@@ -15899,8 +15977,8 @@
    "N": 37.56,
    "scope": "extra",
    "power": 94.2,
-   "expected": 50.6,
-   "forBudget": 43.6
+   "expected": 50.5,
+   "forBudget": 43.7
   },
   {
    "id": "crimson-wing-recruit",
@@ -16052,8 +16130,8 @@
    },
    "N": 34.47,
    "power": 22.9,
-   "expected": 48,
-   "forBudget": -25.1
+   "expected": 47.9,
+   "forBudget": -25
   },
   {
    "id": "crossed-eyes",
@@ -16128,8 +16206,8 @@
    },
    "N": 12.34,
    "power": 10.4,
-   "expected": 29.4,
-   "forBudget": -19
+   "expected": 29.3,
+   "forBudget": -18.9
   },
   {
    "id": "crowbar",
@@ -16204,8 +16282,8 @@
    "N": 19.33,
    "scope": "extra",
    "power": 6.9,
-   "expected": 35.3,
-   "forBudget": -28.4,
+   "expected": 35.2,
+   "forBudget": -28.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -16362,8 +16440,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 47.6,
-   "expected": 36.7,
-   "forBudget": 10.9,
+   "expected": 36.6,
+   "forBudget": 11,
    "ratedOn": "2026-11-30"
   },
   {
@@ -16441,8 +16519,8 @@
    },
    "N": 23.37,
    "power": 8.1,
-   "expected": 38.7,
-   "forBudget": -30.6
+   "expected": 38.6,
+   "forBudget": -30.5
   },
   {
    "id": "cuttlefish-illusionist",
@@ -16520,8 +16598,8 @@
    },
    "N": 22.91,
    "power": 62.2,
-   "expected": 38.3,
-   "forBudget": 23.9
+   "expected": 38.2,
+   "forBudget": 24
   },
   {
    "id": "cypress-root-lurker",
@@ -16598,8 +16676,8 @@
    },
    "N": 25.88,
    "power": 26.3,
-   "expected": 40.8,
-   "forBudget": -14.5
+   "expected": 40.7,
+   "forBudget": -14.4
   },
   {
    "id": "daily-post",
@@ -16910,8 +16988,8 @@
    },
    "N": 17.83,
    "power": 39.8,
-   "expected": 34,
-   "forBudget": 5.8
+   "expected": 33.9,
+   "forBudget": 5.9
   },
   {
    "id": "deep-cave-troll",
@@ -16989,8 +17067,8 @@
    "N": 36.86,
    "scope": "extra",
    "power": 34.6,
-   "expected": 50,
-   "forBudget": -15.4
+   "expected": 49.9,
+   "forBudget": -15.3
   },
   {
    "id": "demo-panda",
@@ -17147,8 +17225,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 20.3,
-   "expected": 36.7,
-   "forBudget": -16.4
+   "expected": 36.6,
+   "forBudget": -16.3
   },
   {
    "id": "dhole-matriarch",
@@ -17302,8 +17380,8 @@
    },
    "N": 22.91,
    "power": 47.8,
-   "expected": 38.3,
-   "forBudget": 9.5
+   "expected": 38.2,
+   "forBudget": 9.6
   },
   {
    "id": "diving-bell-spider",
@@ -17380,8 +17458,8 @@
    },
    "N": 21.27,
    "power": 33.8,
-   "expected": 36.9,
-   "forBudget": -3.1
+   "expected": 36.8,
+   "forBudget": -3
   },
   {
    "id": "dolphin-knight",
@@ -17459,8 +17537,8 @@
    },
    "N": 22.09,
    "power": 66,
-   "expected": 37.6,
-   "forBudget": 28.4
+   "expected": 37.5,
+   "forBudget": 28.5
   },
   {
    "id": "dominion-nestguard",
@@ -17616,8 +17694,8 @@
    },
    "N": 13.18,
    "power": 27.1,
-   "expected": 30.1,
-   "forBudget": -3
+   "expected": 30,
+   "forBudget": -2.9
   },
   {
    "id": "dragon-scale",
@@ -17926,8 +18004,8 @@
    },
    "N": 20.8,
    "power": 24.2,
-   "expected": 36.5,
-   "forBudget": -12.3
+   "expected": 36.4,
+   "forBudget": -12.2
   },
   {
    "id": "dromedary",
@@ -18469,8 +18547,8 @@
    },
    "N": 19.11,
    "power": 30.6,
-   "expected": 35.1,
-   "forBudget": -4.5
+   "expected": 35,
+   "forBudget": -4.4
   },
   {
    "id": "dune-jackal-scout",
@@ -18548,8 +18626,8 @@
    },
    "N": 19.11,
    "power": 36.7,
-   "expected": 35.1,
-   "forBudget": 1.6
+   "expected": 35,
+   "forBudget": 1.7
   },
   {
    "id": "dune-packrat",
@@ -18784,8 +18862,8 @@
    },
    "N": 32.19,
    "power": 71.4,
-   "expected": 46.1,
-   "forBudget": 25.3
+   "expected": 46,
+   "forBudget": 25.4
   },
   {
    "id": "dust-hyena",
@@ -18862,8 +18940,8 @@
    },
    "N": 17.13,
    "power": 39.7,
-   "expected": 33.4,
-   "forBudget": 6.3
+   "expected": 33.3,
+   "forBudget": 6.4
   },
   {
    "id": "dynamite-packrat",
@@ -19026,8 +19104,8 @@
    },
    "N": 23.37,
    "power": 38.3,
-   "expected": 38.7,
-   "forBudget": -0.4
+   "expected": 38.6,
+   "forBudget": -0.3
   },
   {
    "id": "eagle-owl-quartermaster",
@@ -19106,8 +19184,8 @@
    "N": 28.04,
    "scope": "extra",
    "power": 78.4,
-   "expected": 42.6,
-   "forBudget": 35.8
+   "expected": 42.5,
+   "forBudget": 35.9
   },
   {
    "id": "eagle-sharpshooter",
@@ -19260,8 +19338,8 @@
    },
    "N": 11.75,
    "power": 3.8,
-   "expected": 28.9,
-   "forBudget": -25.1
+   "expected": 28.8,
+   "forBudget": -25
   },
   {
    "id": "echidna-quillshot",
@@ -19337,8 +19415,8 @@
    },
    "N": 33.59,
    "power": 69.3,
-   "expected": 47.3,
-   "forBudget": 22
+   "expected": 47.2,
+   "forBudget": 22.1
   },
   {
    "id": "echo-keeper",
@@ -19415,8 +19493,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 49.1,
-   "expected": 29.9,
-   "forBudget": 19.2,
+   "expected": 29.8,
+   "forBudget": 19.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -19578,8 +19656,8 @@
    "N": 29.91,
    "scope": "extra",
    "power": 79,
-   "expected": 44.2,
-   "forBudget": 34.8
+   "expected": 44.1,
+   "forBudget": 34.9
   },
   {
    "id": "egg-beast",
@@ -20268,8 +20346,8 @@
    "N": 27.58,
    "scope": "extra",
    "power": 29.4,
-   "expected": 42.2,
-   "forBudget": -12.8,
+   "expected": 42.1,
+   "forBudget": -12.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -20346,8 +20424,8 @@
    },
    "N": 48.59,
    "power": 15,
-   "expected": 59.9,
-   "forBudget": -44.9
+   "expected": 59.8,
+   "forBudget": -44.8
   },
   {
    "id": "elderhorn-monarch",
@@ -20738,8 +20816,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 48.1,
-   "expected": 36.7,
-   "forBudget": 11.4,
+   "expected": 36.6,
+   "forBudget": 11.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -20818,8 +20896,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 70.2,
-   "expected": 37.2,
-   "forBudget": 33
+   "expected": 37.1,
+   "forBudget": 33.1
   },
   {
    "id": "ember-core",
@@ -20974,8 +21052,8 @@
    "N": 24.95,
    "scope": "extra",
    "power": 79.4,
-   "expected": 40,
-   "forBudget": 39.4
+   "expected": 39.9,
+   "forBudget": 39.5
   },
   {
    "id": "ember-revenant",
@@ -21053,8 +21131,8 @@
    "N": 34.47,
    "scope": "extra",
    "power": 47.2,
-   "expected": 48,
-   "forBudget": -0.8
+   "expected": 47.9,
+   "forBudget": -0.7
   },
   {
    "id": "ember-tetra",
@@ -21367,8 +21445,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 17.8,
-   "expected": 36.7,
-   "forBudget": -18.9
+   "expected": 36.6,
+   "forBudget": -18.8
   },
   {
    "id": "exo-podas",
@@ -21445,8 +21523,8 @@
    "N": 31.37,
    "scope": "extra",
    "power": 35.3,
-   "expected": 45.4,
-   "forBudget": -10.1,
+   "expected": 45.3,
+   "forBudget": -10,
    "ratedOn": "2026-11-30"
   },
   {
@@ -21526,8 +21604,8 @@
    "N": 41.82,
    "scope": "extra",
    "power": 34.9,
-   "expected": 54.2,
-   "forBudget": -19.3
+   "expected": 54.1,
+   "forBudget": -19.2
   },
   {
    "id": "farm-dog",
@@ -21601,8 +21679,8 @@
    },
    "N": 13.57,
    "power": 30.1,
-   "expected": 30.4,
-   "forBudget": -0.3
+   "expected": 30.3,
+   "forBudget": -0.2
   },
   {
    "id": "fathom-leviathan",
@@ -21679,8 +21757,8 @@
    },
    "N": 59.4,
    "power": 44.5,
-   "expected": 69,
-   "forBudget": -24.5
+   "expected": 68.9,
+   "forBudget": -24.4
   },
   {
    "id": "fawn-scout",
@@ -21756,8 +21834,8 @@
    },
    "N": 16.89,
    "power": 4.4,
-   "expected": 33.2,
-   "forBudget": -28.8
+   "expected": 33.1,
+   "forBudget": -28.7
   },
   {
    "id": "fen-mink",
@@ -22069,8 +22147,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 54.7,
-   "expected": 37.7,
-   "forBudget": 17,
+   "expected": 37.6,
+   "forBudget": 17.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -22147,8 +22225,8 @@
    },
    "N": 12.92,
    "power": 20.3,
-   "expected": 29.9,
-   "forBudget": -9.6
+   "expected": 29.8,
+   "forBudget": -9.5
   },
   {
    "id": "fiddler-crab-swarm",
@@ -22226,8 +22304,8 @@
    },
    "N": 12.92,
    "power": 32.2,
-   "expected": 29.9,
-   "forBudget": 2.3,
+   "expected": 29.8,
+   "forBudget": 2.4,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -22306,8 +22384,8 @@
    },
    "N": 12.92,
    "power": 49.8,
-   "expected": 29.9,
-   "forBudget": 19.9
+   "expected": 29.8,
+   "forBudget": 20
   },
   {
    "id": "field-mouse",
@@ -22383,8 +22461,8 @@
    },
    "N": 12.92,
    "power": 40.8,
-   "expected": 29.9,
-   "forBudget": 10.9
+   "expected": 29.8,
+   "forBudget": 11
   },
   {
    "id": "field-vole",
@@ -22540,8 +22618,8 @@
    },
    "N": 22.67,
    "power": 27.1,
-   "expected": 38.1,
-   "forBudget": -11
+   "expected": 38,
+   "forBudget": -10.9
   },
   {
    "id": "fire-chaser-beetle",
@@ -22620,8 +22698,8 @@
    "N": 28.28,
    "scope": "extra",
    "power": 49.8,
-   "expected": 42.8,
-   "forBudget": 7
+   "expected": 42.7,
+   "forBudget": 7.1
   },
   {
    "id": "fire-drake-hatchling",
@@ -22698,8 +22776,8 @@
    "N": 40.01,
    "scope": "extra",
    "power": 33.6,
-   "expected": 52.7,
-   "forBudget": -19.1
+   "expected": 52.6,
+   "forBudget": -19
   },
   {
    "id": "fire-hawk",
@@ -22854,8 +22932,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 76.7,
-   "expected": 43,
-   "forBudget": 33.7
+   "expected": 42.9,
+   "forBudget": 33.8
   },
   {
    "id": "firefly-swarm",
@@ -23010,8 +23088,8 @@
    },
    "N": 20.04,
    "power": 49.4,
-   "expected": 35.9,
-   "forBudget": 13.5
+   "expected": 35.8,
+   "forBudget": 13.6
   },
   {
    "id": "fishing-cat",
@@ -23166,8 +23244,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 39.3,
-   "expected": 36.7,
-   "forBudget": 2.6,
+   "expected": 36.6,
+   "forBudget": 2.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -23245,8 +23323,8 @@
    },
    "N": 19.75,
    "power": 30.3,
-   "expected": 35.6,
-   "forBudget": -5.3
+   "expected": 35.5,
+   "forBudget": -5.2
   },
   {
    "id": "fleetfootd",
@@ -23403,8 +23481,8 @@
    "scope": "extra",
    "suggestRarity": "starter",
    "power": 7.8,
-   "expected": 30.1,
-   "forBudget": -22.3,
+   "expected": 30,
+   "forBudget": -22.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -23482,8 +23560,8 @@
    },
    "N": 12.92,
    "power": 8.5,
-   "expected": 29.9,
-   "forBudget": -21.4
+   "expected": 29.8,
+   "forBudget": -21.3
   },
   {
    "id": "ford-black-stork",
@@ -23720,8 +23798,8 @@
    "N": 30.03,
    "scope": "extra",
    "power": 97.2,
-   "expected": 44.3,
-   "forBudget": 52.9
+   "expected": 44.2,
+   "forBudget": 53
   },
   {
    "id": "ford-crayfish",
@@ -23955,8 +24033,8 @@
    "N": 39.43,
    "scope": "extra",
    "power": 91.4,
-   "expected": 52.2,
-   "forBudget": 39.2
+   "expected": 52.1,
+   "forBudget": 39.3
   },
   {
    "id": "ford-kingfisher",
@@ -24114,8 +24192,8 @@
    "N": 22.09,
    "scope": "extra",
    "power": 57.6,
-   "expected": 37.6,
-   "forBudget": 20
+   "expected": 37.5,
+   "forBudget": 20.1
   },
   {
    "id": "ford-pond-turtle",
@@ -24193,8 +24271,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 72.8,
-   "expected": 41.8,
-   "forBudget": 31
+   "expected": 41.7,
+   "forBudget": 31.1
   },
   {
    "id": "ford-wels-catfish",
@@ -24351,8 +24429,8 @@
    "N": 29.68,
    "scope": "extra",
    "power": 59,
-   "expected": 44,
-   "forBudget": 15
+   "expected": 43.9,
+   "forBudget": 15.1
   },
   {
    "id": "fox-kit",
@@ -24426,8 +24504,8 @@
    },
    "N": 15.29,
    "power": 30.1,
-   "expected": 31.9,
-   "forBudget": -1.8
+   "expected": 31.8,
+   "forBudget": -1.7
   },
   {
    "id": "fox-sharpshot",
@@ -24504,8 +24582,8 @@
    "N": 24.25,
    "scope": "extra",
    "power": 65,
-   "expected": 39.4,
-   "forBudget": 25.6,
+   "expected": 39.3,
+   "forBudget": 25.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -24743,8 +24821,8 @@
    },
    "N": 30.26,
    "power": 35.4,
-   "expected": 44.5,
-   "forBudget": -9.1
+   "expected": 44.4,
+   "forBudget": -9
   },
   {
    "id": "frog-imp",
@@ -24820,8 +24898,8 @@
    "scope": "extra",
    "suggestRarity": "starter",
    "power": 5,
-   "expected": 30.4,
-   "forBudget": -25.4,
+   "expected": 30.3,
+   "forBudget": -25.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -24899,8 +24977,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 45,
-   "expected": 29.9,
-   "forBudget": 15.1,
+   "expected": 29.8,
+   "forBudget": 15.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -25056,8 +25134,8 @@
    "N": 28.39,
    "scope": "extra",
    "power": 25,
-   "expected": 42.9,
-   "forBudget": -17.9
+   "expected": 42.8,
+   "forBudget": -17.8
   },
   {
    "id": "frostbitten-wolverine",
@@ -25135,8 +25213,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 54.6,
-   "expected": 41.8,
-   "forBudget": 12.8
+   "expected": 41.7,
+   "forBudget": 12.9
   },
   {
    "id": "frostmoon-howler",
@@ -25214,8 +25292,8 @@
    "N": 23.96,
    "scope": "extra",
    "power": 41.8,
-   "expected": 39.2,
-   "forBudget": 2.6
+   "expected": 39.1,
+   "forBudget": 2.7
   },
   {
    "id": "fruit-bat",
@@ -25370,8 +25448,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 36.5,
-   "expected": 36.7,
-   "forBudget": -0.2,
+   "expected": 36.6,
+   "forBudget": -0.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -25447,8 +25525,8 @@
    "N": 16.02,
    "scope": "extra",
    "power": 14.4,
-   "expected": 32.5,
-   "forBudget": -18.1,
+   "expected": 32.4,
+   "forBudget": -18,
    "ratedOn": "2026-11-30"
   },
   {
@@ -25527,8 +25605,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 35.4,
-   "expected": 36.7,
-   "forBudget": -1.3,
+   "expected": 36.6,
+   "forBudget": -1.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -25607,8 +25685,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 62.5,
-   "expected": 41.8,
-   "forBudget": 20.7
+   "expected": 41.7,
+   "forBudget": 20.8
   },
   {
    "id": "fungal-colossus",
@@ -25685,8 +25763,8 @@
    },
    "N": 35.63,
    "power": 15.9,
-   "expected": 49,
-   "forBudget": -33.1
+   "expected": 48.9,
+   "forBudget": -33
   },
   {
    "id": "fungus-gnat-cloud",
@@ -25843,8 +25921,8 @@
    "N": 33.71,
    "scope": "extra",
    "power": 40.8,
-   "expected": 47.4,
-   "forBudget": -6.6,
+   "expected": 47.3,
+   "forBudget": -6.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -26083,8 +26161,8 @@
    },
    "N": 22.67,
    "power": 34.3,
-   "expected": 38.1,
-   "forBudget": -3.8
+   "expected": 38,
+   "forBudget": -3.7
   },
   {
    "id": "gangrenous-leech",
@@ -26240,8 +26318,8 @@
    },
    "N": 16.72,
    "power": 24,
-   "expected": 33.1,
-   "forBudget": -9.1
+   "expected": 33,
+   "forBudget": -9
   },
   {
    "id": "garden-snail",
@@ -26318,8 +26396,8 @@
    },
    "N": 11.75,
    "power": 3.3,
-   "expected": 28.9,
-   "forBudget": -25.6
+   "expected": 28.8,
+   "forBudget": -25.5
   },
   {
    "id": "garden-tiger-moth",
@@ -26476,8 +26554,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 46.5,
-   "expected": 37.7,
-   "forBudget": 8.8,
+   "expected": 37.6,
+   "forBudget": 8.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -26555,8 +26633,8 @@
    "N": 34.06,
    "scope": "extra",
    "power": 68.8,
-   "expected": 47.7,
-   "forBudget": 21.1
+   "expected": 47.6,
+   "forBudget": 21.2
   },
   {
    "id": "ghost-crayfish",
@@ -26634,8 +26712,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 86.6,
-   "expected": 46.7,
-   "forBudget": 39.9
+   "expected": 46.6,
+   "forBudget": 40
   },
   {
    "id": "giant-cave-huntsman",
@@ -26871,8 +26949,8 @@
    "N": 29.68,
    "scope": "extra",
    "power": 51,
-   "expected": 44,
-   "forBudget": 7
+   "expected": 43.9,
+   "forBudget": 7.1
   },
   {
    "id": "giant-tube-worm",
@@ -26949,8 +27027,8 @@
    "N": 42.41,
    "scope": "extra",
    "power": 38.2,
-   "expected": 54.7,
-   "forBudget": -16.5
+   "expected": 54.6,
+   "forBudget": -16.4
   },
   {
    "id": "giant-water-bug",
@@ -27028,8 +27106,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 16.4,
-   "expected": 36.7,
-   "forBudget": -20.3,
+   "expected": 36.6,
+   "forBudget": -20.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -27107,8 +27185,8 @@
    "N": 38.73,
    "scope": "extra",
    "power": 82.3,
-   "expected": 51.6,
-   "forBudget": 30.7
+   "expected": 51.5,
+   "forBudget": 30.8
   },
   {
    "id": "glacial-ape-king",
@@ -27186,8 +27264,8 @@
    "N": 59.86,
    "scope": "extra",
    "power": 30,
-   "expected": 69.4,
-   "forBudget": -39.4,
+   "expected": 69.3,
+   "forBudget": -39.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -27266,8 +27344,8 @@
    "N": 28.39,
    "scope": "extra",
    "power": 38,
-   "expected": 42.9,
-   "forBudget": -4.9
+   "expected": 42.8,
+   "forBudget": -4.8
   },
   {
    "id": "glacier-yak",
@@ -27578,8 +27656,8 @@
    },
    "N": 26.5,
    "power": 52.9,
-   "expected": 41.3,
-   "forBudget": 11.6
+   "expected": 41.2,
+   "forBudget": 11.7
   },
   {
    "id": "glass-octopus",
@@ -27810,8 +27888,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 66.9,
-   "expected": 29.9,
-   "forBudget": 37,
+   "expected": 29.8,
+   "forBudget": 37.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -27890,8 +27968,8 @@
    "N": 28.98,
    "scope": "extra",
    "power": 63,
-   "expected": 43.4,
-   "forBudget": 19.6
+   "expected": 43.3,
+   "forBudget": 19.7
   },
   {
    "id": "glintsnatch-magpie",
@@ -27969,8 +28047,8 @@
    },
    "N": 17.48,
    "power": 67.1,
-   "expected": 33.7,
-   "forBudget": 33.4
+   "expected": 33.6,
+   "forBudget": 33.5
   },
   {
    "id": "gloom-gibbon",
@@ -28047,8 +28125,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 56.1,
-   "expected": 37.7,
-   "forBudget": 18.4,
+   "expected": 37.6,
+   "forBudget": 18.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -28283,8 +28361,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 24,
-   "expected": 36.7,
-   "forBudget": -12.7,
+   "expected": 36.6,
+   "forBudget": -12.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -28519,8 +28597,8 @@
    "N": 42.64,
    "scope": "extra",
    "power": 45.9,
-   "expected": 54.9,
-   "forBudget": -9
+   "expected": 54.8,
+   "forBudget": -8.9
   },
   {
    "id": "gold-throat-elder",
@@ -28678,8 +28756,8 @@
    "N": 32.07,
    "scope": "extra",
    "power": 97.3,
-   "expected": 46,
-   "forBudget": 51.3
+   "expected": 45.9,
+   "forBudget": 51.4
   },
   {
    "id": "golden-eagle-diver",
@@ -28920,8 +28998,8 @@
    "N": 29.68,
    "scope": "extra",
    "power": 47.3,
-   "expected": 44,
-   "forBudget": 3.3
+   "expected": 43.9,
+   "forBudget": 3.4
   },
   {
    "id": "goliath-birdeater",
@@ -28999,8 +29077,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 84.4,
-   "expected": 37.7,
-   "forBudget": 46.7,
+   "expected": 37.6,
+   "forBudget": 46.8,
    "ratedOn": "2026-12-01"
   },
   {
@@ -29077,8 +29155,8 @@
    },
    "N": 49.29,
    "power": 37.7,
-   "expected": 60.5,
-   "forBudget": -22.8
+   "expected": 60.4,
+   "forBudget": -22.7
   },
   {
    "id": "goliath-tentacle",
@@ -29155,8 +29233,8 @@
    },
    "N": 41.71,
    "power": 42.3,
-   "expected": 54.1,
-   "forBudget": -11.8
+   "expected": 54,
+   "forBudget": -11.7
   },
   {
    "id": "goose-sentry",
@@ -29234,8 +29312,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 40.2,
-   "expected": 37.7,
-   "forBudget": 2.5,
+   "expected": 37.6,
+   "forBudget": 2.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -29394,8 +29472,8 @@
    "N": 48.19,
    "scope": "extra",
    "power": 32.2,
-   "expected": 59.6,
-   "forBudget": -27.4
+   "expected": 59.5,
+   "forBudget": -27.3
   },
   {
    "id": "grass-snake",
@@ -29472,8 +29550,85 @@
    },
    "N": 22.44,
    "power": 36.9,
-   "expected": 37.9,
-   "forBudget": -1
+   "expected": 37.8,
+   "forBudget": -0.9
+  },
+  {
+   "id": "grass-tick",
+   "name": "Grass Tick",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "sap"
+   ],
+   "winRate": 50.2,
+   "advRate": 4.6,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 201,
+   "winRateAll": 50.2,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 18.5,
+    "rateAll": 4.6
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.75,
+    "S": 1.15,
+    "x1": 15.15,
+    "x2": 16.33,
+    "N2": 68.04,
+    "ok": true
+   },
+   "map": 13,
+   "rarityClass": "common",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     108.5
+    ],
+    "day": [
+     94,
+     45.5
+    ],
+    "night": [
+     90,
+     47
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     9.5
+    ],
+    "day": [
+     94,
+     3
+    ],
+    "night": [
+     90,
+     6
+    ]
+   },
+   "N": 19.75,
+   "power": 27.4,
+   "expected": 35.5,
+   "forBudget": -8.1
   },
   {
    "id": "grass-viper",
@@ -30021,8 +30176,8 @@
    "N": 19.69,
    "scope": "extra",
    "power": 23.6,
-   "expected": 35.6,
-   "forBudget": -12,
+   "expected": 35.5,
+   "forBudget": -11.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -30181,8 +30336,8 @@
    },
    "N": 21.04,
    "power": 39.8,
-   "expected": 36.7,
-   "forBudget": 3.1
+   "expected": 36.6,
+   "forBudget": 3.2
   },
   {
    "id": "greater-siren",
@@ -30419,8 +30574,8 @@
    "N": 63.66,
    "scope": "extra",
    "power": 25.3,
-   "expected": 72.6,
-   "forBudget": -47.3,
+   "expected": 72.5,
+   "forBudget": -47.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -30500,8 +30655,8 @@
    "N": 36.92,
    "scope": "extra",
    "power": 79.9,
-   "expected": 50.1,
-   "forBudget": 29.8
+   "expected": 50,
+   "forBudget": 29.9
   },
   {
    "id": "grey-seal-bull",
@@ -30579,8 +30734,8 @@
    },
    "N": 25.65,
    "power": 14.3,
-   "expected": 40.6,
-   "forBudget": -26.3
+   "expected": 40.5,
+   "forBudget": -26.2
   },
   {
    "id": "greyplume-fledgling",
@@ -30735,8 +30890,8 @@
    "N": 52.97,
    "scope": "extra",
    "power": 47.6,
-   "expected": 63.6,
-   "forBudget": -16,
+   "expected": 63.5,
+   "forBudget": -15.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -30816,8 +30971,8 @@
    "N": 26.64,
    "scope": "extra",
    "power": 27.7,
-   "expected": 41.4,
-   "forBudget": -13.7
+   "expected": 41.3,
+   "forBudget": -13.6
   },
   {
    "id": "grizzly-vanguard",
@@ -30894,8 +31049,8 @@
    },
    "N": 34.47,
    "power": 25.6,
-   "expected": 48,
-   "forBudget": -22.4
+   "expected": 47.9,
+   "forBudget": -22.3
   },
   {
    "id": "grotto-lobster",
@@ -31054,8 +31209,8 @@
    "N": 62.49,
    "scope": "extra",
    "power": 34.7,
-   "expected": 71.6,
-   "forBudget": -36.9,
+   "expected": 71.5,
+   "forBudget": -36.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -31133,8 +31288,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 5,
-   "expected": 33.1,
-   "forBudget": -28.1,
+   "expected": 33,
+   "forBudget": -28,
    "ratedOn": "2026-11-30"
   },
   {
@@ -31291,8 +31446,8 @@
    },
    "N": 12.92,
    "power": 17.3,
-   "expected": 29.9,
-   "forBudget": -12.6
+   "expected": 29.8,
+   "forBudget": -12.5
   },
   {
    "id": "guppy",
@@ -31367,8 +31522,8 @@
    },
    "N": 11.75,
    "power": 7.9,
-   "expected": 28.9,
-   "forBudget": -21
+   "expected": 28.8,
+   "forBudget": -20.9
   },
   {
    "id": "hagfish-silencer",
@@ -31445,8 +31600,8 @@
    "N": 29.68,
    "scope": "extra",
    "power": 65.1,
-   "expected": 44,
-   "forBudget": 21.1
+   "expected": 43.9,
+   "forBudget": 21.2
   },
   {
    "id": "hammerhead-shark",
@@ -31524,8 +31679,8 @@
    },
    "N": 30.9,
    "power": 28.7,
-   "expected": 45,
-   "forBudget": -16.3
+   "expected": 44.9,
+   "forBudget": -16.2
   },
   {
    "id": "hanging-loafer",
@@ -31684,8 +31839,8 @@
    },
    "N": 23.14,
    "power": 57.8,
-   "expected": 38.5,
-   "forBudget": 19.3,
+   "expected": 38.4,
+   "forBudget": 19.4,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -31764,8 +31919,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 17.5,
-   "expected": 29.9,
-   "forBudget": -12.4,
+   "expected": 29.8,
+   "forBudget": -12.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -31841,8 +31996,8 @@
    },
    "N": 12.34,
    "power": 10.4,
-   "expected": 29.4,
-   "forBudget": -19
+   "expected": 29.3,
+   "forBudget": -18.9
   },
   {
    "id": "hawk-arrowkeeper",
@@ -31921,8 +32076,8 @@
    },
    "N": 21.04,
    "power": 37.7,
-   "expected": 36.7,
-   "forBudget": 1
+   "expected": 36.6,
+   "forBudget": 1.1
   },
   {
    "id": "hawthorn-shieldbug",
@@ -31999,8 +32154,8 @@
    },
    "N": 21.5,
    "power": 38.5,
-   "expected": 37.1,
-   "forBudget": 1.4
+   "expected": 37,
+   "forBudget": 1.5
   },
   {
    "id": "hazel-coppice",
@@ -32156,8 +32311,8 @@
    "N": 30.2,
    "scope": "extra",
    "power": 29.9,
-   "expected": 44.4,
-   "forBudget": -14.5,
+   "expected": 44.3,
+   "forBudget": -14.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -32233,8 +32388,8 @@
    "N": 16.02,
    "scope": "extra",
    "power": 15.3,
-   "expected": 32.5,
-   "forBudget": -17.2,
+   "expected": 32.4,
+   "forBudget": -17.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -32547,8 +32702,8 @@
    },
    "N": 13.16,
    "power": 12.6,
-   "expected": 30.1,
-   "forBudget": -17.5
+   "expected": 30,
+   "forBudget": -17.4
   },
   {
    "id": "hedgerow-shrew",
@@ -32624,8 +32779,8 @@
    },
    "N": 12.92,
    "power": 26,
-   "expected": 29.9,
-   "forBudget": -3.9
+   "expected": 29.8,
+   "forBudget": -3.8
   },
   {
    "id": "hellbender",
@@ -32702,8 +32857,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 20.9,
-   "expected": 29.9,
-   "forBudget": -9,
+   "expected": 29.8,
+   "forBudget": -8.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -32860,8 +33015,8 @@
    },
    "N": 30.79,
    "power": 55.2,
-   "expected": 44.9,
-   "forBudget": 10.3
+   "expected": 44.8,
+   "forBudget": 10.4
   },
   {
    "id": "heron-hag",
@@ -33018,8 +33173,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 29.3,
-   "expected": 37.2,
-   "forBudget": -7.9
+   "expected": 37.1,
+   "forBudget": -7.8
   },
   {
    "id": "hoatzin",
@@ -33641,8 +33796,8 @@
    },
    "N": 16.89,
    "power": 39.4,
-   "expected": 33.2,
-   "forBudget": 6.2
+   "expected": 33.1,
+   "forBudget": 6.3
   },
   {
    "id": "horned-lizard",
@@ -33796,8 +33951,8 @@
    },
    "N": 22.91,
    "power": 53.6,
-   "expected": 38.3,
-   "forBudget": 15.3
+   "expected": 38.2,
+   "forBudget": 15.4
   },
   {
    "id": "house-cat",
@@ -33871,8 +34026,8 @@
    },
    "N": 13.57,
    "power": 19.5,
-   "expected": 30.4,
-   "forBudget": -10.9
+   "expected": 30.3,
+   "forBudget": -10.8
   },
   {
    "id": "howdah-archers",
@@ -34187,8 +34342,8 @@
    },
    "N": 39.95,
    "power": 27.4,
-   "expected": 52.6,
-   "forBudget": -25.2
+   "expected": 52.5,
+   "forBudget": -25.1
   },
   {
    "id": "hush-wing-spy",
@@ -34267,8 +34422,8 @@
    "N": 21.85,
    "scope": "extra",
    "power": 7.7,
-   "expected": 37.4,
-   "forBudget": -29.7
+   "expected": 37.3,
+   "forBudget": -29.6
   },
   {
    "id": "hymn-wren",
@@ -34345,8 +34500,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 23.9,
-   "expected": 29.9,
-   "forBudget": -6,
+   "expected": 29.8,
+   "forBudget": -5.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -34425,8 +34580,8 @@
    "N": 33.59,
    "scope": "extra",
    "power": 79.5,
-   "expected": 47.3,
-   "forBudget": 32.2
+   "expected": 47.2,
+   "forBudget": 32.3
   },
   {
    "id": "ice-crawler",
@@ -34503,8 +34658,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 55.5,
-   "expected": 37.2,
-   "forBudget": 18.3
+   "expected": 37.1,
+   "forBudget": 18.4
   },
   {
    "id": "ice-crevasse-wolf",
@@ -34582,8 +34737,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 51.2,
-   "expected": 41.8,
-   "forBudget": 9.4
+   "expected": 41.7,
+   "forBudget": 9.5
   },
   {
    "id": "ice-fish",
@@ -34817,8 +34972,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 42.8,
-   "expected": 34,
-   "forBudget": 8.8
+   "expected": 33.9,
+   "forBudget": 8.9
   },
   {
    "id": "icefletch-fox",
@@ -34896,8 +35051,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 72.8,
-   "expected": 36.7,
-   "forBudget": 36.1,
+   "expected": 36.6,
+   "forBudget": 36.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -34977,8 +35132,8 @@
    "N": 50.05,
    "scope": "extra",
    "power": 65.8,
-   "expected": 61.1,
-   "forBudget": 4.7
+   "expected": 61,
+   "forBudget": 4.8
   },
   {
    "id": "inkcloud-squid",
@@ -35055,8 +35210,8 @@
    },
    "N": 19.75,
    "power": 78.8,
-   "expected": 35.6,
-   "forBudget": 43.2
+   "expected": 35.5,
+   "forBudget": 43.3
   },
   {
    "id": "inkcoat-jaguar",
@@ -35134,8 +35289,8 @@
    "N": 23.37,
    "scope": "extra",
    "power": 86.1,
-   "expected": 38.7,
-   "forBudget": 47.4,
+   "expected": 38.6,
+   "forBudget": 47.5,
    "ratedOn": "2026-12-01"
   },
   {
@@ -35213,8 +35368,8 @@
    },
    "N": 33.24,
    "power": 25.2,
-   "expected": 47,
-   "forBudget": -21.8
+   "expected": 46.9,
+   "forBudget": -21.7
   },
   {
    "id": "insect-swarmling",
@@ -35370,8 +35525,8 @@
    },
    "N": 17.13,
    "power": 40.1,
-   "expected": 33.4,
-   "forBudget": 6.7
+   "expected": 33.3,
+   "forBudget": 6.8
   },
   {
    "id": "iron-shard",
@@ -35604,8 +35759,8 @@
    },
    "N": 40.13,
    "power": 81.4,
-   "expected": 52.8,
-   "forBudget": 28.6
+   "expected": 52.7,
+   "forBudget": 28.7
   },
   {
    "id": "ironclaw-fiddler",
@@ -36314,8 +36469,8 @@
    "N": 34.06,
    "scope": "extra",
    "power": 61.6,
-   "expected": 47.7,
-   "forBudget": 13.9
+   "expected": 47.6,
+   "forBudget": 14
   },
   {
    "id": "kamchatka-bear",
@@ -36393,8 +36548,8 @@
    "N": 34,
    "scope": "extra",
    "power": 41.3,
-   "expected": 47.6,
-   "forBudget": -6.3
+   "expected": 47.5,
+   "forBudget": -6.2
   },
   {
    "id": "kelpborn-otter",
@@ -36471,8 +36626,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 29.3,
-   "expected": 29.9,
-   "forBudget": -0.6,
+   "expected": 29.8,
+   "forBudget": -0.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -36549,8 +36704,8 @@
    },
    "N": 23.37,
    "power": 51.6,
-   "expected": 38.7,
-   "forBudget": 12.9
+   "expected": 38.6,
+   "forBudget": 13
   },
   {
    "id": "kinkajou-lurker",
@@ -36705,8 +36860,8 @@
    },
    "N": 12.92,
    "power": 29.7,
-   "expected": 29.9,
-   "forBudget": -0.2
+   "expected": 29.8,
+   "forBudget": -0.1
   },
   {
    "id": "komodo-warlord",
@@ -37020,8 +37175,8 @@
    "scope": "extra",
    "suggestRarity": "unique",
    "power": 52.7,
-   "expected": 29.9,
-   "forBudget": 22.8,
+   "expected": 29.8,
+   "forBudget": 22.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -37176,8 +37331,8 @@
    },
    "N": 17.94,
    "power": 53.3,
-   "expected": 34.1,
-   "forBudget": 19.2
+   "expected": 34,
+   "forBudget": 19.3
   },
   {
    "id": "land-iguana",
@@ -37255,8 +37410,8 @@
    "N": 37.21,
    "scope": "extra",
    "power": 34.3,
-   "expected": 50.3,
-   "forBudget": -16
+   "expected": 50.2,
+   "forBudget": -15.9
   },
   {
    "id": "land-tiller",
@@ -37332,8 +37487,8 @@
    },
    "N": 12.92,
    "power": 8.7,
-   "expected": 29.9,
-   "forBudget": -21.2
+   "expected": 29.8,
+   "forBudget": -21.1
   },
   {
    "id": "lantern-bearer",
@@ -37410,8 +37565,8 @@
    },
    "N": 20.45,
    "power": 64.9,
-   "expected": 36.2,
-   "forBudget": 28.7
+   "expected": 36.1,
+   "forBudget": 28.8
   },
   {
    "id": "lantern-spark-fly",
@@ -37488,8 +37643,8 @@
    },
    "N": 21.62,
    "power": 49,
-   "expected": 37.2,
-   "forBudget": 11.8,
+   "expected": 37.1,
+   "forBudget": 11.9,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -37644,8 +37799,8 @@
    },
    "N": 20.8,
    "power": 5,
-   "expected": 36.5,
-   "forBudget": -31.5
+   "expected": 36.4,
+   "forBudget": -31.4
   },
   {
    "id": "leaf-chameleon",
@@ -37723,8 +37878,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 40.6,
-   "expected": 43,
-   "forBudget": -2.4
+   "expected": 42.9,
+   "forBudget": -2.3
   },
   {
    "id": "leafcutter-gardener",
@@ -37802,8 +37957,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 13.7,
-   "expected": 36.2,
-   "forBudget": -22.5
+   "expected": 36.1,
+   "forBudget": -22.4
   },
   {
    "id": "leafy-sea-dragon",
@@ -38036,8 +38191,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 79.3,
-   "expected": 34,
-   "forBudget": 45.3
+   "expected": 33.9,
+   "forBudget": 45.4
   },
   {
    "id": "leopard-seal",
@@ -38114,8 +38269,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 65.1,
-   "expected": 45.5,
-   "forBudget": 19.6
+   "expected": 45.4,
+   "forBudget": 19.7
   },
   {
    "id": "leopard-slug",
@@ -38270,8 +38425,8 @@
    "N": 26.58,
    "scope": "extra",
    "power": 84.5,
-   "expected": 41.4,
-   "forBudget": 43.1,
+   "expected": 41.3,
+   "forBudget": 43.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -38349,8 +38504,8 @@
    },
    "N": 12.92,
    "power": 7.6,
-   "expected": 29.9,
-   "forBudget": -22.3
+   "expected": 29.8,
+   "forBudget": -22.2
   },
   {
    "id": "lionfish",
@@ -38583,8 +38738,8 @@
    },
    "N": 30.44,
    "power": 29.9,
-   "expected": 44.6,
-   "forBudget": -14.7
+   "expected": 44.5,
+   "forBudget": -14.6
   },
   {
    "id": "lone-grey-wolf",
@@ -38661,8 +38816,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 66.4,
-   "expected": 46.7,
-   "forBudget": 19.7
+   "expected": 46.6,
+   "forBudget": 19.8
   },
   {
    "id": "long-billed-starthroat",
@@ -38740,8 +38895,8 @@
    "N": 29.09,
    "scope": "extra",
    "power": 92.8,
-   "expected": 43.5,
-   "forBudget": 49.3
+   "expected": 43.4,
+   "forBudget": 49.4
   },
   {
    "id": "lotus-frog",
@@ -38818,8 +38973,8 @@
    },
    "N": 21.27,
    "power": 40.8,
-   "expected": 36.9,
-   "forBudget": 3.9
+   "expected": 36.8,
+   "forBudget": 4
   },
   {
    "id": "lovebird",
@@ -38975,8 +39130,8 @@
    },
    "N": 17.71,
    "power": 40.8,
-   "expected": 33.9,
-   "forBudget": 6.9
+   "expected": 33.8,
+   "forBudget": 7
   },
   {
    "id": "lunar-howler",
@@ -39053,8 +39208,8 @@
    "N": 26.58,
    "scope": "extra",
    "power": 12.7,
-   "expected": 41.4,
-   "forBudget": -28.7,
+   "expected": 41.3,
+   "forBudget": -28.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39133,8 +39288,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 29.2,
-   "expected": 37.7,
-   "forBudget": -8.5,
+   "expected": 37.6,
+   "forBudget": -8.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39212,8 +39367,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 50.5,
-   "expected": 36.7,
-   "forBudget": 13.8,
+   "expected": 36.6,
+   "forBudget": 13.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39290,8 +39445,8 @@
    "scope": "extra",
    "suggestRarity": "starter",
    "power": 5,
-   "expected": 30.4,
-   "forBudget": -25.4,
+   "expected": 30.3,
+   "forBudget": -25.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39370,8 +39525,8 @@
    "N": 30.85,
    "scope": "extra",
    "power": 71.1,
-   "expected": 45,
-   "forBudget": 26.1
+   "expected": 44.9,
+   "forBudget": 26.2
   },
   {
    "id": "magma-titan",
@@ -39448,8 +39603,8 @@
    "N": 36.86,
    "scope": "extra",
    "power": 29.6,
-   "expected": 50,
-   "forBudget": -20.4
+   "expected": 49.9,
+   "forBudget": -20.3
   },
   {
    "id": "magma-vent",
@@ -39524,8 +39679,8 @@
    "N": 16.02,
    "scope": "extra",
    "power": 16.7,
-   "expected": 32.5,
-   "forBudget": -15.8,
+   "expected": 32.4,
+   "forBudget": -15.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39603,8 +39758,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 59,
-   "expected": 36.7,
-   "forBudget": 22.3,
+   "expected": 36.6,
+   "forBudget": 22.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39841,8 +39996,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 30.4,
-   "expected": 36.7,
-   "forBudget": -6.3,
+   "expected": 36.6,
+   "forBudget": -6.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -39926,8 +40081,8 @@
    "N": 40.54,
    "scope": "extra",
    "power": 100,
-   "expected": 53.1,
-   "forBudget": 46.9,
+   "expected": 53,
+   "forBudget": 47,
    "ratedOn": "2026-11-30"
   },
   {
@@ -40006,8 +40161,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 63.3,
-   "expected": 41.8,
-   "forBudget": 21.5
+   "expected": 41.7,
+   "forBudget": 21.6
   },
   {
    "id": "mallard-marauder",
@@ -40085,8 +40240,8 @@
    },
    "N": 19.58,
    "power": 41.8,
-   "expected": 35.5,
-   "forBudget": 6.3
+   "expected": 35.4,
+   "forBudget": 6.4
   },
   {
    "id": "man-o-war",
@@ -40242,8 +40397,8 @@
    },
    "N": 20.04,
    "power": 34.1,
-   "expected": 35.9,
-   "forBudget": -1.8
+   "expected": 35.8,
+   "forBudget": -1.7
   },
   {
    "id": "mangrove-manatee",
@@ -40321,8 +40476,8 @@
    },
    "N": 34.58,
    "power": 59.5,
-   "expected": 48.1,
-   "forBudget": 11.4
+   "expected": 48,
+   "forBudget": 11.5
   },
   {
    "id": "mangrove-monitor",
@@ -40399,8 +40554,8 @@
    },
    "N": 22.91,
    "power": 52.1,
-   "expected": 38.3,
-   "forBudget": 13.8
+   "expected": 38.2,
+   "forBudget": 13.9
   },
   {
    "id": "mangrove-mudskipper",
@@ -40556,8 +40711,8 @@
    },
    "N": 28.86,
    "power": 36.7,
-   "expected": 43.3,
-   "forBudget": -6.6
+   "expected": 43.2,
+   "forBudget": -6.5
   },
   {
    "id": "marching-elephant",
@@ -40633,8 +40788,8 @@
    },
    "N": 34.58,
    "power": 79.5,
-   "expected": 48.1,
-   "forBudget": 31.4
+   "expected": 48,
+   "forBudget": 31.5
   },
   {
    "id": "margay",
@@ -40710,8 +40865,8 @@
    },
    "N": 33.24,
    "power": 35.4,
-   "expected": 47,
-   "forBudget": -11.6
+   "expected": 46.9,
+   "forBudget": -11.5
   },
   {
    "id": "marmot-stonecutter",
@@ -40788,8 +40943,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 39.5,
-   "expected": 37.2,
-   "forBudget": 2.3
+   "expected": 37.1,
+   "forBudget": 2.4
   },
   {
    "id": "marsh-gas-toad",
@@ -40946,8 +41101,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 35.4,
-   "expected": 36.7,
-   "forBudget": -1.3,
+   "expected": 36.6,
+   "forBudget": -1.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -41103,8 +41258,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 51.6,
-   "expected": 33.1,
-   "forBudget": 18.5,
+   "expected": 33,
+   "forBudget": 18.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -41260,8 +41415,8 @@
    "N": 52.86,
    "scope": "extra",
    "power": 24.5,
-   "expected": 63.5,
-   "forBudget": -39,
+   "expected": 63.4,
+   "forBudget": -38.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -41339,8 +41494,8 @@
    },
    "N": 32.07,
    "power": 47.9,
-   "expected": 46,
-   "forBudget": 1.9
+   "expected": 45.9,
+   "forBudget": 2
   },
   {
    "id": "marula-monkey",
@@ -41417,8 +41572,8 @@
    },
    "N": 19.11,
    "power": 40.2,
-   "expected": 35.1,
-   "forBudget": 5.1
+   "expected": 35,
+   "forBudget": 5.2
   },
   {
    "id": "matamata",
@@ -41495,8 +41650,8 @@
    },
    "N": 27.05,
    "power": 45.2,
-   "expected": 41.8,
-   "forBudget": 3.4
+   "expected": 41.7,
+   "forBudget": 3.5
   },
   {
    "id": "mayfly-dancer",
@@ -41574,8 +41729,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 26.8,
-   "expected": 29.9,
-   "forBudget": -3.1,
+   "expected": 29.8,
+   "forBudget": -3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -41653,8 +41808,8 @@
    },
    "N": 12.92,
    "power": 14.1,
-   "expected": 29.9,
-   "forBudget": -15.8
+   "expected": 29.8,
+   "forBudget": -15.7
   },
   {
    "id": "meadow-rabbit",
@@ -41728,8 +41883,8 @@
    },
    "N": 9.49,
    "power": 7.7,
-   "expected": 27,
-   "forBudget": -19.3
+   "expected": 26.9,
+   "forBudget": -19.2
   },
   {
    "id": "meerkat-burrower",
@@ -41806,8 +41961,8 @@
    "N": 29.44,
    "scope": "extra",
    "power": 64.5,
-   "expected": 43.8,
-   "forBudget": 20.7
+   "expected": 43.7,
+   "forBudget": 20.8
   },
   {
    "id": "meerkat-sentry",
@@ -41885,8 +42040,8 @@
    "N": 29.44,
    "scope": "extra",
    "power": 65.7,
-   "expected": 43.8,
-   "forBudget": 21.9
+   "expected": 43.7,
+   "forBudget": 22
   },
   {
    "id": "meerkat-wayfarer",
@@ -41964,8 +42119,8 @@
    },
    "N": 16.72,
    "power": 23.4,
-   "expected": 33.1,
-   "forBudget": -9.7
+   "expected": 33,
+   "forBudget": -9.6
   },
   {
    "id": "miasma",
@@ -42040,8 +42195,8 @@
    "N": 16.02,
    "scope": "extra",
    "power": 8.3,
-   "expected": 32.5,
-   "forBudget": -24.2,
+   "expected": 32.4,
+   "forBudget": -24.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -42275,8 +42430,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 25.9,
-   "expected": 29.9,
-   "forBudget": -4,
+   "expected": 29.8,
+   "forBudget": -3.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -42354,8 +42509,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 68.9,
-   "expected": 33.1,
-   "forBudget": 35.8,
+   "expected": 33,
+   "forBudget": 35.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -42591,8 +42746,8 @@
    "N": 23.43,
    "scope": "extra",
    "power": 43.9,
-   "expected": 38.7,
-   "forBudget": 5.2,
+   "expected": 38.6,
+   "forBudget": 5.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -42906,8 +43061,8 @@
    "N": 27.34,
    "scope": "extra",
    "power": 24.5,
-   "expected": 42,
-   "forBudget": -17.5,
+   "expected": 41.9,
+   "forBudget": -17.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -43064,8 +43219,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 58.9,
-   "expected": 36.7,
-   "forBudget": 22.2,
+   "expected": 36.6,
+   "forBudget": 22.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -43143,8 +43298,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 58.9,
-   "expected": 40.4,
-   "forBudget": 18.5,
+   "expected": 40.3,
+   "forBudget": 18.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -43222,8 +43377,8 @@
    },
    "N": 19.75,
    "power": 58.6,
-   "expected": 35.6,
-   "forBudget": 23
+   "expected": 35.5,
+   "forBudget": 23.1
   },
   {
    "id": "moon-jerboa",
@@ -43300,8 +43455,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 26.6,
-   "expected": 36.7,
-   "forBudget": -10.1,
+   "expected": 36.6,
+   "forBudget": -10,
    "ratedOn": "2026-11-30"
   },
   {
@@ -43379,8 +43534,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 79.1,
-   "expected": 37.7,
-   "forBudget": 41.4,
+   "expected": 37.6,
+   "forBudget": 41.5,
    "ratedOn": "2026-12-01"
   },
   {
@@ -43535,8 +43690,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 29.7,
-   "expected": 33.1,
-   "forBudget": -3.4,
+   "expected": 33,
+   "forBudget": -3.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -43771,8 +43926,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 34.8,
-   "expected": 33.1,
-   "forBudget": 1.7,
+   "expected": 33,
+   "forBudget": 1.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -43847,8 +44002,8 @@
    },
    "N": 9.04,
    "power": 4.5,
-   "expected": 26.6,
-   "forBudget": -22.1
+   "expected": 26.5,
+   "forBudget": -22
   },
   {
    "id": "mother-carrier",
@@ -43926,8 +44081,8 @@
    "N": 57,
    "scope": "extra",
    "power": 57.3,
-   "expected": 67,
-   "forBudget": -9.7
+   "expected": 66.9,
+   "forBudget": -9.6
   },
   {
    "id": "mountain-goat-climber",
@@ -44006,8 +44161,8 @@
    "N": 18.99,
    "scope": "extra",
    "power": 64.6,
-   "expected": 35,
-   "forBudget": 29.6
+   "expected": 34.9,
+   "forBudget": 29.7
   },
   {
    "id": "mountain-hare",
@@ -44085,8 +44240,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 86.8,
-   "expected": 36.2,
-   "forBudget": 50.6
+   "expected": 36.1,
+   "forBudget": 50.7
   },
   {
    "id": "mouse-sapper",
@@ -44163,8 +44318,8 @@
    "N": 29.44,
    "scope": "extra",
    "power": 70.7,
-   "expected": 43.8,
-   "forBudget": 26.9
+   "expected": 43.7,
+   "forBudget": 27
   },
   {
    "id": "mudflat-godwit",
@@ -44240,8 +44395,8 @@
    },
    "N": 22.67,
    "power": 33.2,
-   "expected": 38.1,
-   "forBudget": -4.9
+   "expected": 38,
+   "forBudget": -4.8
   },
   {
    "id": "mudpuppy",
@@ -44397,8 +44552,8 @@
    },
    "N": 21.27,
    "power": 28.9,
-   "expected": 36.9,
-   "forBudget": -8
+   "expected": 36.8,
+   "forBudget": -7.9
   },
   {
    "id": "musk-ox-calf",
@@ -44476,8 +44631,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 55.8,
-   "expected": 36.7,
-   "forBudget": 19.1,
+   "expected": 36.6,
+   "forBudget": 19.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -44713,8 +44868,8 @@
    },
    "N": 16.72,
    "power": 13.5,
-   "expected": 33.1,
-   "forBudget": -19.6
+   "expected": 33,
+   "forBudget": -19.5
   },
   {
    "id": "myxozoan",
@@ -44792,8 +44947,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 44.3,
-   "expected": 29.9,
-   "forBudget": 14.4
+   "expected": 29.8,
+   "forBudget": 14.5
   },
   {
    "id": "naked-mole-rat-digger",
@@ -44870,8 +45025,8 @@
    "N": 30.38,
    "scope": "extra",
    "power": 80.4,
-   "expected": 44.6,
-   "forBudget": 35.8
+   "expected": 44.5,
+   "forBudget": 35.9
   },
   {
    "id": "narwhal-lancer",
@@ -44949,8 +45104,8 @@
    "N": 23.49,
    "scope": "extra",
    "power": 24.4,
-   "expected": 38.8,
-   "forBudget": -14.4,
+   "expected": 38.7,
+   "forBudget": -14.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -45185,8 +45340,8 @@
    },
    "N": 13.18,
    "power": 37.1,
-   "expected": 30.1,
-   "forBudget": 7
+   "expected": 30,
+   "forBudget": 7.1
   },
   {
    "id": "nectar-vintner",
@@ -45263,8 +45418,8 @@
    },
    "N": 13.39,
    "power": 26,
-   "expected": 30.3,
-   "forBudget": -4.3
+   "expected": 30.2,
+   "forBudget": -4.2
   },
   {
    "id": "nene-goose",
@@ -45420,8 +45575,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 9.1,
-   "expected": 29.9,
-   "forBudget": -20.8,
+   "expected": 29.8,
+   "forBudget": -20.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -45499,8 +45654,8 @@
    "N": 13.18,
    "scope": "extra",
    "power": 7.8,
-   "expected": 30.1,
-   "forBudget": -22.3,
+   "expected": 30,
+   "forBudget": -22.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -45577,8 +45732,8 @@
    },
    "N": 23.14,
    "power": 39.3,
-   "expected": 38.5,
-   "forBudget": 0.8
+   "expected": 38.4,
+   "forBudget": 0.9
   },
   {
    "id": "netmender-harpoon",
@@ -45652,8 +45807,8 @@
    },
    "N": 20.8,
    "power": 14.2,
-   "expected": 36.5,
-   "forBudget": -22.3
+   "expected": 36.4,
+   "forBudget": -22.2
   },
   {
    "id": "newt-doctor",
@@ -45729,8 +45884,8 @@
    },
    "N": 20.92,
    "power": 71.8,
-   "expected": 36.6,
-   "forBudget": 35.2
+   "expected": 36.5,
+   "forBudget": 35.3
   },
   {
    "id": "night-algae",
@@ -45807,8 +45962,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 13.5,
-   "expected": 33.1,
-   "forBudget": -19.6,
+   "expected": 33,
+   "forBudget": -19.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -45888,8 +46043,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 77.5,
-   "expected": 36.2,
-   "forBudget": 41.3
+   "expected": 36.1,
+   "forBudget": 41.4
   },
   {
    "id": "night-watchman",
@@ -45967,8 +46122,8 @@
    "N": 13.18,
    "scope": "extra",
    "power": 35.7,
-   "expected": 30.1,
-   "forBudget": 5.6,
+   "expected": 30,
+   "forBudget": 5.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -46047,8 +46202,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 67.4,
-   "expected": 46.7,
-   "forBudget": 20.7
+   "expected": 46.6,
+   "forBudget": 20.8
   },
   {
    "id": "nightjar-drifter",
@@ -46207,8 +46362,8 @@
    "N": 24.6,
    "scope": "extra",
    "power": 65.5,
-   "expected": 39.7,
-   "forBudget": 25.8
+   "expected": 39.6,
+   "forBudget": 25.9
   },
   {
    "id": "nudibranch",
@@ -46286,8 +46441,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 54.3,
-   "expected": 36.7,
-   "forBudget": 17.6,
+   "expected": 36.6,
+   "forBudget": 17.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -46601,8 +46756,8 @@
    "N": 42.64,
    "scope": "extra",
    "power": 40.8,
-   "expected": 54.9,
-   "forBudget": -14.1
+   "expected": 54.8,
+   "forBudget": -14
   },
   {
    "id": "oathsworn-legionary",
@@ -46678,8 +46833,8 @@
    },
    "N": 22.91,
    "power": 33.3,
-   "expected": 38.3,
-   "forBudget": -5
+   "expected": 38.2,
+   "forBudget": -4.9
   },
   {
    "id": "obsidian-lich",
@@ -46757,8 +46912,8 @@
    "N": 26.58,
    "scope": "extra",
    "power": 70.6,
-   "expected": 41.4,
-   "forBudget": 29.2,
+   "expected": 41.3,
+   "forBudget": 29.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -46837,8 +46992,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 79.8,
-   "expected": 41.8,
-   "forBudget": 38
+   "expected": 41.7,
+   "forBudget": 38.1
   },
   {
    "id": "octopus-tactician",
@@ -46915,8 +47070,8 @@
    },
    "N": 31.14,
    "power": 52.6,
-   "expected": 45.2,
-   "forBudget": 7.4
+   "expected": 45.1,
+   "forBudget": 7.5
   },
   {
    "id": "oilbird",
@@ -46995,8 +47150,8 @@
    "N": 29.21,
    "scope": "extra",
    "power": 81.6,
-   "expected": 43.6,
-   "forBudget": 38
+   "expected": 43.5,
+   "forBudget": 38.1
   },
   {
    "id": "okapi",
@@ -47074,8 +47229,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 62.4,
-   "expected": 46.7,
-   "forBudget": 15.7
+   "expected": 46.6,
+   "forBudget": 15.8
   },
   {
    "id": "old-growth-tortoise",
@@ -47154,8 +47309,8 @@
    "N": 31.72,
    "scope": "extra",
    "power": 20.5,
-   "expected": 45.7,
-   "forBudget": -25.2
+   "expected": 45.6,
+   "forBudget": -25.1
   },
   {
    "id": "old-shell",
@@ -47312,8 +47467,8 @@
    },
    "N": 36.8,
    "power": 34.6,
-   "expected": 50,
-   "forBudget": -15.4
+   "expected": 49.9,
+   "forBudget": -15.3
   },
   {
    "id": "old-sturgeon",
@@ -47548,8 +47703,8 @@
    "N": 37.68,
    "scope": "extra",
    "power": 43.2,
-   "expected": 50.7,
-   "forBudget": -7.5
+   "expected": 50.6,
+   "forBudget": -7.4
   },
   {
    "id": "open-ocean-hermit-crab",
@@ -47627,8 +47782,8 @@
    },
    "N": 12.92,
    "power": 15.9,
-   "expected": 29.9,
-   "forBudget": -14
+   "expected": 29.8,
+   "forBudget": -13.9
   },
   {
    "id": "opossum-faker",
@@ -47704,8 +47859,8 @@
    },
    "N": 21.27,
    "power": 41,
-   "expected": 36.9,
-   "forBudget": 4.1
+   "expected": 36.8,
+   "forBudget": 4.2
   },
   {
    "id": "optio-of-the-ford",
@@ -47782,8 +47937,8 @@
    },
    "N": 28.04,
    "power": 83.4,
-   "expected": 42.6,
-   "forBudget": 40.8
+   "expected": 42.5,
+   "forBudget": 40.9
   },
   {
    "id": "orca-vanguard",
@@ -47862,8 +48017,8 @@
    "N": 44.39,
    "scope": "extra",
    "power": 28,
-   "expected": 56.4,
-   "forBudget": -28.4
+   "expected": 56.3,
+   "forBudget": -28.3
   },
   {
    "id": "ore-smelter-mole",
@@ -47941,8 +48096,8 @@
    "N": 29.21,
    "scope": "extra",
    "power": 58.6,
-   "expected": 43.6,
-   "forBudget": 15
+   "expected": 43.5,
+   "forBudget": 15.1
   },
   {
    "id": "osprey-plunger",
@@ -48258,8 +48413,8 @@
    "N": 29.09,
    "scope": "extra",
    "power": 97.1,
-   "expected": 43.5,
-   "forBudget": 53.6
+   "expected": 43.4,
+   "forBudget": 53.7
   },
   {
    "id": "otter-ferryman",
@@ -48335,8 +48490,8 @@
    },
    "N": 16.72,
    "power": 40.7,
-   "expected": 33.1,
-   "forBudget": 7.6
+   "expected": 33,
+   "forBudget": 7.7
   },
   {
    "id": "otter-flag-bearer",
@@ -48489,8 +48644,8 @@
    },
    "N": 21.04,
    "power": 39.3,
-   "expected": 36.7,
-   "forBudget": 2.6
+   "expected": 36.6,
+   "forBudget": 2.7
   },
   {
    "id": "otter-kit",
@@ -48564,8 +48719,8 @@
    },
    "N": 9.49,
    "power": 10.4,
-   "expected": 27,
-   "forBudget": -16.6
+   "expected": 26.9,
+   "forBudget": -16.5
   },
   {
    "id": "otter-lantern-bearer",
@@ -48641,8 +48796,8 @@
    },
    "N": 20.45,
    "power": 51.7,
-   "expected": 36.2,
-   "forBudget": 15.5
+   "expected": 36.1,
+   "forBudget": 15.6
   },
   {
    "id": "otter-netmender",
@@ -48793,8 +48948,8 @@
    },
    "N": 9.49,
    "power": 10.4,
-   "expected": 27,
-   "forBudget": -16.6
+   "expected": 26.9,
+   "forBudget": -16.5
   },
   {
    "id": "otter-riverguard",
@@ -48871,8 +49026,8 @@
    },
    "N": 23.49,
    "power": 28.3,
-   "expected": 38.8,
-   "forBudget": -10.5
+   "expected": 38.7,
+   "forBudget": -10.4
   },
   {
    "id": "otter-royal-guard",
@@ -49104,8 +49259,8 @@
    },
    "N": 26.93,
    "power": 43.4,
-   "expected": 41.7,
-   "forBudget": 1.7
+   "expected": 41.6,
+   "forBudget": 1.8
   },
   {
    "id": "owl-fletcher",
@@ -49264,8 +49419,8 @@
    },
    "N": 22.44,
    "power": 9.6,
-   "expected": 37.9,
-   "forBudget": -28.3
+   "expected": 37.8,
+   "forBudget": -28.2
   },
   {
    "id": "owl-sentinel",
@@ -49582,8 +49737,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 61,
-   "expected": 36.2,
-   "forBudget": 24.8
+   "expected": 36.1,
+   "forBudget": 24.9
   },
   {
    "id": "pack-rat-looter",
@@ -49898,8 +50053,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 47.4,
-   "expected": 37.7,
-   "forBudget": 9.7,
+   "expected": 37.6,
+   "forBudget": 9.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50055,8 +50210,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 15.9,
-   "expected": 29.9,
-   "forBudget": -14,
+   "expected": 29.8,
+   "forBudget": -13.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50134,8 +50289,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 63.6,
-   "expected": 36.7,
-   "forBudget": 26.9,
+   "expected": 36.6,
+   "forBudget": 27,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50214,8 +50369,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 44.3,
-   "expected": 33.1,
-   "forBudget": 11.2,
+   "expected": 33,
+   "forBudget": 11.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50372,8 +50527,8 @@
    "N": 31.72,
    "scope": "extra",
    "power": 58.6,
-   "expected": 45.7,
-   "forBudget": 12.9
+   "expected": 45.6,
+   "forBudget": 13
   },
   {
    "id": "peat-cutter-vole",
@@ -50529,8 +50684,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 32,
-   "expected": 36.7,
-   "forBudget": -4.7,
+   "expected": 36.6,
+   "forBudget": -4.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50609,8 +50764,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 44.9,
-   "expected": 36.7,
-   "forBudget": 8.2,
+   "expected": 36.6,
+   "forBudget": 8.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50689,8 +50844,8 @@
    },
    "N": 18.41,
    "power": 41.3,
-   "expected": 34.5,
-   "forBudget": 6.8
+   "expected": 34.4,
+   "forBudget": 6.9
   },
   {
    "id": "permafrost-mammoth",
@@ -50769,8 +50924,8 @@
    "N": 36.92,
    "scope": "extra",
    "power": 25.8,
-   "expected": 50.1,
-   "forBudget": -24.3,
+   "expected": 50,
+   "forBudget": -24.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -50926,8 +51081,8 @@
    "N": 48.83,
    "scope": "extra",
    "power": 17.7,
-   "expected": 60.1,
-   "forBudget": -42.4,
+   "expected": 60,
+   "forBudget": -42.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -51007,8 +51162,8 @@
    "N": 28.63,
    "scope": "extra",
    "power": 34.2,
-   "expected": 43.1,
-   "forBudget": -8.9,
+   "expected": 43,
+   "forBudget": -8.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -51164,8 +51319,8 @@
    "N": 13.18,
    "scope": "extra",
    "power": 40,
-   "expected": 30.1,
-   "forBudget": 9.9,
+   "expected": 30,
+   "forBudget": 10,
    "ratedOn": "2026-11-30"
   },
   {
@@ -51636,8 +51791,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 68.9,
-   "expected": 37.2,
-   "forBudget": 31.7
+   "expected": 37.1,
+   "forBudget": 31.8
   },
   {
    "id": "pinecone-sapper",
@@ -51715,8 +51870,8 @@
    "N": 21.62,
    "scope": "extra",
    "power": 24.5,
-   "expected": 37.2,
-   "forBudget": -12.7
+   "expected": 37.1,
+   "forBudget": -12.6
   },
   {
    "id": "pink-maus",
@@ -51872,8 +52027,8 @@
    "N": 17.24,
    "scope": "extra",
    "power": 52.8,
-   "expected": 33.5,
-   "forBudget": 19.3,
+   "expected": 33.4,
+   "forBudget": 19.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -52028,8 +52183,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 78.6,
-   "expected": 37.7,
-   "forBudget": 40.9,
+   "expected": 37.6,
+   "forBudget": 41,
    "ratedOn": "2026-11-30"
   },
   {
@@ -52261,8 +52416,8 @@
    },
    "N": 22.67,
    "power": 51.4,
-   "expected": 38.1,
-   "forBudget": 13.3
+   "expected": 38,
+   "forBudget": 13.4
   },
   {
    "id": "platypus-spur",
@@ -52336,8 +52491,8 @@
    },
    "N": 23.07,
    "power": 25.6,
-   "expected": 38.4,
-   "forBudget": -12.8,
+   "expected": 38.3,
+   "forBudget": -12.7,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -52576,8 +52731,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 63.1,
-   "expected": 46.7,
-   "forBudget": 16.4
+   "expected": 46.6,
+   "forBudget": 16.5
   },
   {
    "id": "polypodium-hydriforme",
@@ -52655,8 +52810,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 17.8,
-   "expected": 36.7,
-   "forBudget": -18.9
+   "expected": 36.6,
+   "forBudget": -18.8
   },
   {
    "id": "pond-algae",
@@ -52732,8 +52887,8 @@
    },
    "N": 16.72,
    "power": 7.5,
-   "expected": 33.1,
-   "forBudget": -25.6
+   "expected": 33,
+   "forBudget": -25.5
   },
   {
    "id": "pond-duck",
@@ -52807,8 +52962,8 @@
    },
    "N": 9.49,
    "power": 10.4,
-   "expected": 27,
-   "forBudget": -16.6
+   "expected": 26.9,
+   "forBudget": -16.5
   },
   {
    "id": "pond-paddler",
@@ -52961,8 +53116,8 @@
    },
    "N": 9.49,
    "power": 10.4,
-   "expected": 27,
-   "forBudget": -16.6
+   "expected": 26.9,
+   "forBudget": -16.5
   },
   {
    "id": "porcupine-roller",
@@ -53039,8 +53194,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 32,
-   "expected": 29.9,
-   "forBudget": 2.1,
+   "expected": 29.8,
+   "forBudget": 2.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -53118,8 +53273,8 @@
    "N": 27.34,
    "scope": "extra",
    "power": 77.3,
-   "expected": 42,
-   "forBudget": 35.3,
+   "expected": 41.9,
+   "forBudget": 35.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -53198,8 +53353,8 @@
    "N": 36.22,
    "scope": "extra",
    "power": 91.8,
-   "expected": 49.5,
-   "forBudget": 42.3
+   "expected": 49.4,
+   "forBudget": 42.4
   },
   {
    "id": "pride-queen",
@@ -53277,8 +53432,8 @@
    },
    "N": 27.34,
    "power": 78.4,
-   "expected": 42,
-   "forBudget": 36.4
+   "expected": 41.9,
+   "forBudget": 36.5
   },
   {
    "id": "proboscis-monkey",
@@ -53355,8 +53510,8 @@
    },
    "N": 22.67,
    "power": 30.2,
-   "expected": 38.1,
-   "forBudget": -7.9
+   "expected": 38,
+   "forBudget": -7.8
   },
   {
    "id": "pronghorn-racer",
@@ -53590,8 +53745,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 5.2,
-   "expected": 29.9,
-   "forBudget": -24.7,
+   "expected": 29.8,
+   "forBudget": -24.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -53670,8 +53825,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 32.3,
-   "expected": 29.9,
-   "forBudget": 2.4,
+   "expected": 29.8,
+   "forBudget": 2.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -53904,8 +54059,8 @@
    "N": 24.25,
    "scope": "extra",
    "power": 23,
-   "expected": 39.4,
-   "forBudget": -16.4,
+   "expected": 39.3,
+   "forBudget": -16.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -54219,8 +54374,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 21.8,
-   "expected": 33.1,
-   "forBudget": -11.3
+   "expected": 33,
+   "forBudget": -11.2
   },
   {
    "id": "pyrenean-desman",
@@ -54378,8 +54533,8 @@
    "N": 31.96,
    "scope": "extra",
    "power": 35.9,
-   "expected": 45.9,
-   "forBudget": -10,
+   "expected": 45.8,
+   "forBudget": -9.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -54456,8 +54611,8 @@
    },
    "N": 20.57,
    "power": 29.6,
-   "expected": 36.3,
-   "forBudget": -6.7
+   "expected": 36.2,
+   "forBudget": -6.6
   },
   {
    "id": "quarry-troll",
@@ -54535,8 +54690,8 @@
    "N": 26.58,
    "scope": "extra",
    "power": 37.9,
-   "expected": 41.4,
-   "forBudget": -3.5,
+   "expected": 41.3,
+   "forBudget": -3.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -54614,8 +54769,8 @@
    },
    "N": 32.42,
    "power": 62.3,
-   "expected": 46.3,
-   "forBudget": 16
+   "expected": 46.2,
+   "forBudget": 16.1
   },
   {
    "id": "quill-flinger-porcupine",
@@ -54693,8 +54848,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 64.4,
-   "expected": 36.7,
-   "forBudget": 27.7,
+   "expected": 36.6,
+   "forBudget": 27.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -54769,8 +54924,8 @@
    },
    "N": 20.8,
    "power": 11.7,
-   "expected": 36.5,
-   "forBudget": -24.8
+   "expected": 36.4,
+   "forBudget": -24.7
   },
   {
    "id": "quill-thorn-boar",
@@ -54927,8 +55082,8 @@
    "N": 18.41,
    "scope": "extra",
    "power": 32.6,
-   "expected": 34.5,
-   "forBudget": -1.9,
+   "expected": 34.4,
+   "forBudget": -1.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -55007,8 +55162,8 @@
    "N": 32.77,
    "scope": "extra",
    "power": 33.2,
-   "expected": 46.6,
-   "forBudget": -13.4
+   "expected": 46.5,
+   "forBudget": -13.3
   },
   {
    "id": "quillguard",
@@ -55162,8 +55317,8 @@
    },
    "N": 12.92,
    "power": 28.5,
-   "expected": 29.9,
-   "forBudget": -1.4
+   "expected": 29.8,
+   "forBudget": -1.3
   },
   {
    "id": "rabid-jackal",
@@ -55321,8 +55476,8 @@
    "N": 28.63,
    "scope": "extra",
    "power": 65.7,
-   "expected": 43.1,
-   "forBudget": 22.6
+   "expected": 43,
+   "forBudget": 22.7
   },
   {
    "id": "raccoon-nightcrew",
@@ -55399,8 +55554,8 @@
    },
    "N": 21.5,
    "power": 48.1,
-   "expected": 37.1,
-   "forBudget": 11
+   "expected": 37,
+   "forBudget": 11.1
   },
   {
    "id": "raccoon-warlord",
@@ -55557,8 +55712,8 @@
    "N": 25.88,
    "scope": "extra",
    "power": 20.1,
-   "expected": 40.8,
-   "forBudget": -20.7
+   "expected": 40.7,
+   "forBudget": -20.6
   },
   {
    "id": "raft-spider",
@@ -55714,8 +55869,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 45.9,
-   "expected": 36.7,
-   "forBudget": 9.2,
+   "expected": 36.6,
+   "forBudget": 9.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -55961,8 +56116,8 @@
    },
    "N": 17.83,
    "power": 66.6,
-   "expected": 34,
-   "forBudget": 32.6
+   "expected": 33.9,
+   "forBudget": 32.7
   },
   {
    "id": "ravenous-wolverine",
@@ -56039,8 +56194,8 @@
    "N": 24.95,
    "scope": "extra",
    "power": 82.2,
-   "expected": 40,
-   "forBudget": 42.2
+   "expected": 39.9,
+   "forBudget": 42.3
   },
   {
    "id": "razorbill",
@@ -56117,8 +56272,8 @@
    },
    "N": 21.27,
    "power": 41.8,
-   "expected": 36.9,
-   "forBudget": 4.9
+   "expected": 36.8,
+   "forBudget": 5
   },
   {
    "id": "red-backed-salamander",
@@ -56194,8 +56349,8 @@
    },
    "N": 16.72,
    "power": 19.3,
-   "expected": 33.1,
-   "forBudget": -13.8
+   "expected": 33,
+   "forBudget": -13.7
   },
   {
    "id": "red-billed-chough",
@@ -56274,8 +56429,8 @@
    "N": 22.56,
    "scope": "extra",
    "power": 86.8,
-   "expected": 38,
-   "forBudget": 48.8
+   "expected": 37.9,
+   "forBudget": 48.9
   },
   {
    "id": "red-dragon",
@@ -56354,8 +56509,8 @@
    "N": 63.66,
    "scope": "extra",
    "power": 36.3,
-   "expected": 72.6,
-   "forBudget": -36.3,
+   "expected": 72.5,
+   "forBudget": -36.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -56433,8 +56588,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 23,
-   "expected": 46.7,
-   "forBudget": -23.7
+   "expected": 46.6,
+   "forBudget": -23.6
   },
   {
    "id": "redwood-woodpecker",
@@ -56510,8 +56665,8 @@
    },
    "N": 23.61,
    "power": 37.8,
-   "expected": 38.9,
-   "forBudget": -1.1
+   "expected": 38.8,
+   "forBudget": -1
   },
   {
    "id": "reed-dart-bittern",
@@ -56589,8 +56744,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 15.5,
-   "expected": 36.7,
-   "forBudget": -21.2,
+   "expected": 36.6,
+   "forBudget": -21.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -56669,8 +56824,8 @@
    },
    "N": 31.25,
    "power": 66.5,
-   "expected": 45.3,
-   "forBudget": 21.2
+   "expected": 45.2,
+   "forBudget": 21.3
   },
   {
    "id": "reef-manta-glider",
@@ -56827,8 +56982,8 @@
    },
    "N": 35.87,
    "power": 32.4,
-   "expected": 49.2,
-   "forBudget": -16.8
+   "expected": 49.1,
+   "forBudget": -16.7
   },
   {
    "id": "reefback-turtle",
@@ -56984,8 +57139,8 @@
    "N": 27.34,
    "scope": "extra",
    "power": 75.2,
-   "expected": 42,
-   "forBudget": 33.2,
+   "expected": 41.9,
+   "forBudget": 33.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -57065,8 +57220,8 @@
    "N": 42.76,
    "scope": "extra",
    "power": 21.8,
-   "expected": 55,
-   "forBudget": -33.2,
+   "expected": 54.9,
+   "forBudget": -33.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -57456,8 +57611,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 64.3,
-   "expected": 46.7,
-   "forBudget": 17.6
+   "expected": 46.6,
+   "forBudget": 17.7
   },
   {
    "id": "river-mink",
@@ -57691,8 +57846,8 @@
    },
    "N": 29.56,
    "power": 40,
-   "expected": 43.9,
-   "forBudget": -3.9
+   "expected": 43.8,
+   "forBudget": -3.8
   },
   {
    "id": "riverbed-diver",
@@ -57770,8 +57925,8 @@
    "N": 30.85,
    "scope": "extra",
    "power": 85.7,
-   "expected": 45,
-   "forBudget": 40.7
+   "expected": 44.9,
+   "forBudget": 40.8
   },
   {
    "id": "rivergate-admiral",
@@ -57850,8 +58005,8 @@
    "N": 41.71,
    "scope": "extra",
    "power": 62.3,
-   "expected": 54.1,
-   "forBudget": 8.2
+   "expected": 54,
+   "forBudget": 8.3
   },
   {
    "id": "rivergate-bulwark",
@@ -57929,8 +58084,8 @@
    "N": 29.91,
    "scope": "extra",
    "power": 67.2,
-   "expected": 44.2,
-   "forBudget": 23
+   "expected": 44.1,
+   "forBudget": 23.1
   },
   {
    "id": "rivergate-consul",
@@ -58086,8 +58241,8 @@
    "N": 23.26,
    "scope": "extra",
    "power": 81.4,
-   "expected": 38.6,
-   "forBudget": 42.8
+   "expected": 38.5,
+   "forBudget": 42.9
   },
   {
    "id": "rivergate-quartermaster",
@@ -58164,8 +58319,8 @@
    "N": 34.58,
    "scope": "extra",
    "power": 74.6,
-   "expected": 48.1,
-   "forBudget": 26.5
+   "expected": 48,
+   "forBudget": 26.6
   },
   {
    "id": "rivergate-recruit",
@@ -58239,8 +58394,8 @@
    },
    "N": 17.56,
    "power": 38.8,
-   "expected": 33.8,
-   "forBudget": 5
+   "expected": 33.7,
+   "forBudget": 5.1
   },
   {
    "id": "rivergate-sapper",
@@ -58397,8 +58552,8 @@
    "N": 28.16,
    "scope": "extra",
    "power": 97.4,
-   "expected": 42.7,
-   "forBudget": 54.7
+   "expected": 42.6,
+   "forBudget": 54.8
   },
   {
    "id": "rivergate-tribune",
@@ -58552,8 +58707,8 @@
    },
    "N": 13.39,
    "power": 19,
-   "expected": 30.3,
-   "forBudget": -11.3
+   "expected": 30.2,
+   "forBudget": -11.2
   },
   {
    "id": "riverstone-slinger",
@@ -58630,8 +58785,8 @@
    },
    "N": 23.26,
    "power": 86.7,
-   "expected": 38.6,
-   "forBudget": 48.1
+   "expected": 38.5,
+   "forBudget": 48.2
   },
   {
    "id": "riverwing-envoy",
@@ -58862,8 +59017,8 @@
    },
    "N": 19.11,
    "power": 28.4,
-   "expected": 35.1,
-   "forBudget": -6.7
+   "expected": 35,
+   "forBudget": -6.6
   },
   {
    "id": "robin-redbreast",
@@ -59175,8 +59330,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 80.5,
-   "expected": 43,
-   "forBudget": 37.5
+   "expected": 42.9,
+   "forBudget": 37.6
   },
   {
    "id": "rodent-king",
@@ -59409,8 +59564,8 @@
    },
    "N": 22.21,
    "power": 36.2,
-   "expected": 37.7,
-   "forBudget": -1.5
+   "expected": 37.6,
+   "forBudget": -1.4
   },
   {
    "id": "roseate-spoonbill",
@@ -59567,8 +59722,8 @@
    },
    "N": 33.59,
    "power": 21,
-   "expected": 47.3,
-   "forBudget": -26.3
+   "expected": 47.2,
+   "forBudget": -26.2
   },
   {
    "id": "royal-flush-sea-slug",
@@ -59645,8 +59800,8 @@
    },
    "N": 22.09,
    "power": 12.8,
-   "expected": 37.6,
-   "forBudget": -24.8
+   "expected": 37.5,
+   "forBudget": -24.7
   },
   {
    "id": "ruby-throat-duelist",
@@ -59724,8 +59879,8 @@
    },
    "N": 23.26,
    "power": 80.9,
-   "expected": 38.6,
-   "forBudget": 42.3
+   "expected": 38.5,
+   "forBudget": 42.4
   },
   {
    "id": "saiga",
@@ -59881,8 +60036,8 @@
    "N": 35.05,
    "scope": "extra",
    "power": 84.9,
-   "expected": 48.5,
-   "forBudget": 36.4,
+   "expected": 48.4,
+   "forBudget": 36.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -59961,8 +60116,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 36.3,
-   "expected": 33.1,
-   "forBudget": 3.2
+   "expected": 33,
+   "forBudget": 3.3
   },
   {
    "id": "salvager-hermit-crab",
@@ -60043,6 +60198,83 @@
    "forBudget": -14.9
   },
   {
+   "id": "sand-cat",
+   "name": "Sand Cat",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 10,
+   "skills": [
+    "trap"
+   ],
+   "winRate": 50.2,
+   "advRate": 6.3,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 201,
+   "winRateAll": 50.2,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 25,
+    "rateAll": 6.3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 0.95,
+    "x1": 22.95,
+    "x2": 40.23,
+    "N2": 101.07,
+    "ok": true
+   },
+   "map": 13,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     121.5
+    ],
+    "day": [
+     94,
+     38.5
+    ],
+    "night": [
+     90,
+     41
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     13
+    ],
+    "day": [
+     94,
+     6
+    ],
+    "night": [
+     90,
+     6
+    ]
+   },
+   "N": 24.07,
+   "power": 28.3,
+   "expected": 39.2,
+   "forBudget": -10.9
+  },
+  {
    "id": "sand-flinger-antlion",
    "name": "Sand-flinger Antlion",
    "rarity": "common",
@@ -60117,8 +60349,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 56,
-   "expected": 33.1,
-   "forBudget": 22.9,
+   "expected": 33,
+   "forBudget": 23,
    "ratedOn": "2026-11-30"
   },
   {
@@ -60196,8 +60428,8 @@
    },
    "N": 30.9,
    "power": 22.5,
-   "expected": 45,
-   "forBudget": -22.5
+   "expected": 44.9,
+   "forBudget": -22.4
   },
   {
    "id": "sanderling",
@@ -60275,8 +60507,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 36.2,
-   "expected": 29.9,
-   "forBudget": 6.3,
+   "expected": 29.8,
+   "forBudget": 6.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -60433,8 +60665,8 @@
    },
    "N": 32.31,
    "power": 32.9,
-   "expected": 46.2,
-   "forBudget": -13.3
+   "expected": 46.1,
+   "forBudget": -13.2
   },
   {
    "id": "savanna-cheetah",
@@ -60511,8 +60743,8 @@
    },
    "N": 23.55,
    "power": 68.3,
-   "expected": 38.8,
-   "forBudget": 29.5
+   "expected": 38.7,
+   "forBudget": 29.6
   },
   {
    "id": "sawfish",
@@ -60589,8 +60821,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 18.6,
-   "expected": 36.7,
-   "forBudget": -18.1,
+   "expected": 36.6,
+   "forBudget": -18,
    "ratedOn": "2026-11-30"
   },
   {
@@ -60668,8 +60900,8 @@
    "N": 38.38,
    "scope": "extra",
    "power": 31.6,
-   "expected": 51.3,
-   "forBudget": -19.7,
+   "expected": 51.2,
+   "forBudget": -19.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -60747,8 +60979,8 @@
    "N": 30.32,
    "scope": "extra",
    "power": 53.1,
-   "expected": 44.5,
-   "forBudget": 8.6
+   "expected": 44.4,
+   "forBudget": 8.7
   },
   {
    "id": "sea-bass",
@@ -60907,8 +61139,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 44.7,
-   "expected": 36.7,
-   "forBudget": 8,
+   "expected": 36.6,
+   "forBudget": 8.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -60986,8 +61218,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 54.3,
-   "expected": 33.1,
-   "forBudget": 21.2,
+   "expected": 33,
+   "forBudget": 21.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -61144,8 +61376,8 @@
    "N": 35.4,
    "scope": "extra",
    "power": 50.8,
-   "expected": 48.8,
-   "forBudget": 2
+   "expected": 48.7,
+   "forBudget": 2.1
   },
   {
    "id": "seed-cache-squirrel",
@@ -61303,8 +61535,8 @@
    "N": 26.58,
    "scope": "extra",
    "power": 61.3,
-   "expected": 41.4,
-   "forBudget": 19.9,
+   "expected": 41.3,
+   "forBudget": 20,
    "ratedOn": "2026-11-30"
   },
   {
@@ -61460,8 +61692,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 18.8,
-   "expected": 29.9,
-   "forBudget": -11.1,
+   "expected": 29.8,
+   "forBudget": -11,
    "ratedOn": "2026-11-30"
   },
   {
@@ -61537,8 +61769,8 @@
    },
    "N": 11.75,
    "power": 7.9,
-   "expected": 28.9,
-   "forBudget": -21
+   "expected": 28.8,
+   "forBudget": -20.9
   },
   {
    "id": "shell-cracker",
@@ -61612,8 +61844,8 @@
    },
    "N": 13.57,
    "power": 19.5,
-   "expected": 30.4,
-   "forBudget": -10.9
+   "expected": 30.3,
+   "forBudget": -10.8
   },
   {
    "id": "shell-drop-gull",
@@ -61690,8 +61922,8 @@
    },
    "N": 16.72,
    "power": 36.4,
-   "expected": 33.1,
-   "forBudget": 3.3
+   "expected": 33,
+   "forBudget": 3.4
   },
   {
    "id": "shellwright-apprentice",
@@ -61768,8 +62000,8 @@
    "N": 21.85,
    "scope": "extra",
    "power": 94.6,
-   "expected": 37.4,
-   "forBudget": 57.2
+   "expected": 37.3,
+   "forBudget": 57.3
   },
   {
    "id": "shepherds-bark",
@@ -61925,8 +62157,8 @@
    "N": 30.2,
    "scope": "extra",
    "power": 48,
-   "expected": 44.4,
-   "forBudget": 3.6,
+   "expected": 44.3,
+   "forBudget": 3.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -62084,8 +62316,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 7.6,
-   "expected": 36.7,
-   "forBudget": -29.1
+   "expected": 36.6,
+   "forBudget": -29
   },
   {
    "id": "shoal-shark",
@@ -62318,8 +62550,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 37,
-   "expected": 33.1,
-   "forBudget": 3.9,
+   "expected": 33,
+   "forBudget": 4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -62632,8 +62864,8 @@
    },
    "N": 35.75,
    "power": 60.2,
-   "expected": 49.1,
-   "forBudget": 11.1
+   "expected": 49,
+   "forBudget": 11.2
   },
   {
    "id": "signal-crayfish",
@@ -62787,8 +63019,8 @@
    },
    "N": 9.04,
    "power": 10.4,
-   "expected": 26.6,
-   "forBudget": -16.2
+   "expected": 26.5,
+   "forBudget": -16.1
   },
   {
    "id": "silverback-brawler",
@@ -62865,8 +63097,8 @@
    },
    "N": 35.87,
    "power": 24.2,
-   "expected": 49.2,
-   "forBudget": -25
+   "expected": 49.1,
+   "forBudget": -24.9
   },
   {
    "id": "skull-vulture",
@@ -62945,8 +63177,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 31.8,
-   "expected": 36.7,
-   "forBudget": -4.9,
+   "expected": 36.6,
+   "forBudget": -4.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -63024,8 +63256,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 73.2,
-   "expected": 36.7,
-   "forBudget": 36.5,
+   "expected": 36.6,
+   "forBudget": 36.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -63182,8 +63414,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 53.4,
-   "expected": 36.2,
-   "forBudget": 17.2
+   "expected": 36.1,
+   "forBudget": 17.3
   },
   {
    "id": "slow-worm",
@@ -63259,8 +63491,8 @@
    },
    "N": 16.72,
    "power": 26.1,
-   "expected": 33.1,
-   "forBudget": -7
+   "expected": 33,
+   "forBudget": -6.9
   },
   {
    "id": "slowpoke-sentinel",
@@ -63338,8 +63570,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 29.4,
-   "expected": 33.1,
-   "forBudget": -3.7,
+   "expected": 33,
+   "forBudget": -3.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -63577,8 +63809,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 13.9,
-   "expected": 36.7,
-   "forBudget": -22.8,
+   "expected": 36.6,
+   "forBudget": -22.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -63655,8 +63887,8 @@
    },
    "N": 25.3,
    "power": 8.3,
-   "expected": 40.3,
-   "forBudget": -32
+   "expected": 40.2,
+   "forBudget": -31.9
   },
   {
    "id": "snapgun-shrimp",
@@ -63732,8 +63964,8 @@
    },
    "N": 19.75,
    "power": 30.8,
-   "expected": 35.6,
-   "forBudget": -4.8
+   "expected": 35.5,
+   "forBudget": -4.7
   },
   {
    "id": "snapper-hatchling",
@@ -63810,8 +64042,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 19,
-   "expected": 29.9,
-   "forBudget": -10.9,
+   "expected": 29.8,
+   "forBudget": -10.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -63890,8 +64122,8 @@
    },
    "N": 22.91,
    "power": 67.5,
-   "expected": 38.3,
-   "forBudget": 29.2
+   "expected": 38.2,
+   "forBudget": 29.3
   },
   {
    "id": "snow-bunting-archer",
@@ -64049,8 +64281,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 57.1,
-   "expected": 34,
-   "forBudget": 23.1
+   "expected": 33.9,
+   "forBudget": 23.2
   },
   {
    "id": "snow-leopard",
@@ -64129,8 +64361,8 @@
    "N": 29.44,
    "scope": "extra",
    "power": 44.8,
-   "expected": 43.8,
-   "forBudget": 1
+   "expected": 43.7,
+   "forBudget": 1.1
   },
   {
    "id": "snow-owl-sentinel",
@@ -64209,8 +64441,8 @@
    "N": 29.44,
    "scope": "extra",
    "power": 77.2,
-   "expected": 43.8,
-   "forBudget": 33.4
+   "expected": 43.7,
+   "forBudget": 33.5
   },
   {
    "id": "snowcock",
@@ -64366,8 +64598,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 67.1,
-   "expected": 34,
-   "forBudget": 33.1
+   "expected": 33.9,
+   "forBudget": 33.2
   },
   {
    "id": "soft-shell-crab-newmoult",
@@ -64520,8 +64752,8 @@
    },
    "N": 17.56,
    "power": 32.8,
-   "expected": 33.8,
-   "forBudget": -1
+   "expected": 33.7,
+   "forBudget": -0.9
   },
   {
    "id": "sparrow-chick",
@@ -64597,8 +64829,8 @@
    "N": 17.59,
    "scope": "extra",
    "power": 7.9,
-   "expected": 33.8,
-   "forBudget": -25.9
+   "expected": 33.7,
+   "forBudget": -25.8
   },
   {
    "id": "spectral-tarsier",
@@ -64678,8 +64910,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 77.2,
-   "expected": 36.2,
-   "forBudget": 41
+   "expected": 36.1,
+   "forBudget": 41.1
   },
   {
    "id": "sperm-whale-elder",
@@ -64757,8 +64989,8 @@
    "N": 42.52,
    "scope": "extra",
    "power": 92.2,
-   "expected": 54.8,
-   "forBudget": 37.4
+   "expected": 54.7,
+   "forBudget": 37.5
   },
   {
    "id": "sphagnum-vole",
@@ -64915,8 +65147,8 @@
    "N": 52.97,
    "scope": "extra",
    "power": 39.7,
-   "expected": 63.6,
-   "forBudget": -23.9,
+   "expected": 63.5,
+   "forBudget": -23.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -64993,8 +65225,8 @@
    },
    "N": 21.27,
    "power": 32.3,
-   "expected": 36.9,
-   "forBudget": -4.6
+   "expected": 36.8,
+   "forBudget": -4.5
   },
   {
    "id": "spitting-cobra",
@@ -65071,8 +65303,8 @@
    },
    "N": 30.55,
    "power": 54.1,
-   "expected": 44.7,
-   "forBudget": 9.4
+   "expected": 44.6,
+   "forBudget": 9.5
   },
   {
    "id": "spitting-spider",
@@ -65150,8 +65382,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 78.2,
-   "expected": 43,
-   "forBudget": 35.2
+   "expected": 42.9,
+   "forBudget": 35.3
   },
   {
    "id": "spring-rain",
@@ -65383,8 +65615,8 @@
    },
    "N": 12.92,
    "power": 28.5,
-   "expected": 29.9,
-   "forBudget": -1.4
+   "expected": 29.8,
+   "forBudget": -1.3
   },
   {
    "id": "squires-mount",
@@ -65771,8 +66003,8 @@
    "N": 37.74,
    "scope": "extra",
    "power": 51.4,
-   "expected": 50.8,
-   "forBudget": 0.6
+   "expected": 50.7,
+   "forBudget": 0.7
   },
   {
    "id": "star-nosed-mole",
@@ -65851,8 +66083,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 78.4,
-   "expected": 36.2,
-   "forBudget": 42.2
+   "expected": 36.1,
+   "forBudget": 42.3
   },
   {
    "id": "starfall-owl",
@@ -66011,8 +66243,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 84.5,
-   "expected": 43,
-   "forBudget": 41.5
+   "expected": 42.9,
+   "forBudget": 41.6
   },
   {
    "id": "static-fennec",
@@ -66090,8 +66322,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 39.1,
-   "expected": 36.7,
-   "forBudget": 2.4,
+   "expected": 36.6,
+   "forBudget": 2.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -66328,8 +66560,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 78.3,
-   "expected": 36.7,
-   "forBudget": 41.6,
+   "expected": 36.6,
+   "forBudget": 41.7,
    "ratedOn": "2026-11-30"
   },
   {
@@ -66485,8 +66717,8 @@
    "N": 34.47,
    "scope": "extra",
    "power": 32.7,
-   "expected": 48,
-   "forBudget": -15.3,
+   "expected": 47.9,
+   "forBudget": -15.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -66808,8 +67040,8 @@
    "N": 31.72,
    "scope": "extra",
    "power": 62.5,
-   "expected": 45.7,
-   "forBudget": 16.8
+   "expected": 45.6,
+   "forBudget": 16.9
   },
   {
    "id": "strangler-vine",
@@ -66965,8 +67197,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 26.2,
-   "expected": 43,
-   "forBudget": -16.8
+   "expected": 42.9,
+   "forBudget": -16.7
   },
   {
    "id": "sulfur-cinder-moth",
@@ -67044,8 +67276,8 @@
    "N": 23.55,
    "scope": "extra",
    "power": 70.5,
-   "expected": 38.8,
-   "forBudget": 31.7
+   "expected": 38.7,
+   "forBudget": 31.8
   },
   {
    "id": "sulfur-vent-crab",
@@ -67123,8 +67355,8 @@
    },
    "N": 22.56,
    "power": 36.2,
-   "expected": 38,
-   "forBudget": -1.8,
+   "expected": 37.9,
+   "forBudget": -1.7,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -67203,8 +67435,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 9.2,
-   "expected": 29.9,
-   "forBudget": -20.7,
+   "expected": 29.8,
+   "forBudget": -20.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -67281,8 +67513,8 @@
    },
    "N": 25.98,
    "power": 63.9,
-   "expected": 40.9,
-   "forBudget": 23
+   "expected": 40.8,
+   "forBudget": 23.1
   },
   {
    "id": "sunfeather-gatewarden",
@@ -67441,8 +67673,8 @@
    "N": 50.05,
    "scope": "extra",
    "power": 57.5,
-   "expected": 61.1,
-   "forBudget": -3.6
+   "expected": 61,
+   "forBudget": -3.5
   },
   {
    "id": "sunfeather-nectar-steward",
@@ -67520,8 +67752,8 @@
    "N": 28.16,
    "scope": "extra",
    "power": 89.2,
-   "expected": 42.7,
-   "forBudget": 46.5
+   "expected": 42.6,
+   "forBudget": 46.6
   },
   {
    "id": "sunfeather-plume",
@@ -67673,8 +67905,8 @@
    },
    "N": 16.72,
    "power": 28.7,
-   "expected": 33.1,
-   "forBudget": -4.4
+   "expected": 33,
+   "forBudget": -4.3
   },
   {
    "id": "sunfeather-viceroy",
@@ -67753,8 +67985,8 @@
    "N": 36.22,
    "scope": "extra",
    "power": 89.5,
-   "expected": 49.5,
-   "forBudget": 40
+   "expected": 49.4,
+   "forBudget": 40.1
   },
   {
    "id": "sunfish",
@@ -67832,8 +68064,8 @@
    "N": 30.38,
    "scope": "extra",
    "power": 43.1,
-   "expected": 44.6,
-   "forBudget": -1.5,
+   "expected": 44.5,
+   "forBudget": -1.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -67912,8 +68144,8 @@
    },
    "N": 32.42,
    "power": 83.6,
-   "expected": 46.3,
-   "forBudget": 37.3
+   "expected": 46.2,
+   "forBudget": 37.4
   },
   {
    "id": "sunspire-chorister",
@@ -67991,8 +68223,8 @@
    "N": 34.58,
    "scope": "extra",
    "power": 86.2,
-   "expected": 48.1,
-   "forBudget": 38.1
+   "expected": 48,
+   "forBudget": 38.2
   },
   {
    "id": "sunspire-envoy",
@@ -68148,8 +68380,8 @@
    "N": 41.71,
    "scope": "extra",
    "power": 61.8,
-   "expected": 54.1,
-   "forBudget": 7.7
+   "expected": 54,
+   "forBudget": 7.8
   },
   {
    "id": "sunspire-sky-sovereign",
@@ -68227,8 +68459,8 @@
    "N": 36.22,
    "scope": "extra",
    "power": 91.9,
-   "expected": 49.5,
-   "forBudget": 42.4
+   "expected": 49.4,
+   "forBudget": 42.5
   },
   {
    "id": "sunspire-skyguide",
@@ -68306,8 +68538,8 @@
    "N": 29.91,
    "scope": "extra",
    "power": 85.1,
-   "expected": 44.2,
-   "forBudget": 40.9
+   "expected": 44.1,
+   "forBudget": 41
   },
   {
    "id": "sunthroat-courier",
@@ -68462,8 +68694,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 70.7,
-   "expected": 37.7,
-   "forBudget": 33,
+   "expected": 37.6,
+   "forBudget": 33.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -68621,8 +68853,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 25,
-   "expected": 29.9,
-   "forBudget": -4.9,
+   "expected": 29.8,
+   "forBudget": -4.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -69095,8 +69327,8 @@
    "N": 23.31,
    "scope": "extra",
    "power": 63.2,
-   "expected": 38.6,
-   "forBudget": 24.6
+   "expected": 38.5,
+   "forBudget": 24.7
   },
   {
    "id": "tailwind",
@@ -69251,8 +69483,8 @@
    "N": 38.84,
    "scope": "extra",
    "power": 17.3,
-   "expected": 51.7,
-   "forBudget": -34.4
+   "expected": 51.6,
+   "forBudget": -34.3
   },
   {
    "id": "tallgrass-serval",
@@ -69488,8 +69720,8 @@
    "N": 17.83,
    "scope": "extra",
    "power": 15.2,
-   "expected": 34,
-   "forBudget": -18.8
+   "expected": 33.9,
+   "forBudget": -18.7
   },
   {
    "id": "tapir",
@@ -69567,8 +69799,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 59.4,
-   "expected": 46.7,
-   "forBudget": 12.7
+   "expected": 46.6,
+   "forBudget": 12.8
   },
   {
    "id": "tarantula-hawk",
@@ -69645,8 +69877,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 65.8,
-   "expected": 36.7,
-   "forBudget": 29.1,
+   "expected": 36.6,
+   "forBudget": 29.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -69724,8 +69956,8 @@
    "N": 28.74,
    "scope": "extra",
    "power": 76.2,
-   "expected": 43.2,
-   "forBudget": 33
+   "expected": 43.1,
+   "forBudget": 33.1
   },
   {
    "id": "tasmanian-devil",
@@ -69802,8 +70034,8 @@
    },
    "N": 22.67,
    "power": 59.3,
-   "expected": 38.1,
-   "forBudget": 21.2
+   "expected": 38,
+   "forBudget": 21.3
   },
   {
    "id": "tax-collector-teal",
@@ -69881,8 +70113,8 @@
    "N": 23.9,
    "scope": "extra",
    "power": 97,
-   "expected": 39.1,
-   "forBudget": 57.9
+   "expected": 39,
+   "forBudget": 58
   },
   {
    "id": "teatime-toad",
@@ -69958,8 +70190,8 @@
    },
    "N": 20.92,
    "power": 76.4,
-   "expected": 36.6,
-   "forBudget": 39.8
+   "expected": 36.5,
+   "forBudget": 39.9
   },
   {
    "id": "tempering-stone",
@@ -70114,8 +70346,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 25.5,
-   "expected": 29.9,
-   "forBudget": -4.4,
+   "expected": 29.8,
+   "forBudget": -4.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -70348,8 +70580,8 @@
    },
    "N": 12.92,
    "power": 25.6,
-   "expected": 29.9,
-   "forBudget": -4.3
+   "expected": 29.8,
+   "forBudget": -4.2
   },
   {
    "id": "testudo-tortoise",
@@ -70427,8 +70659,8 @@
    "N": 39.78,
    "scope": "extra",
    "power": 63,
-   "expected": 52.5,
-   "forBudget": 10.5
+   "expected": 52.4,
+   "forBudget": 10.6
   },
   {
    "id": "the-bushmaster",
@@ -70584,8 +70816,8 @@
    },
    "N": 33.59,
    "power": 57.6,
-   "expected": 47.3,
-   "forBudget": 10.3,
+   "expected": 47.2,
+   "forBudget": 10.4,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -70824,8 +71056,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 46.7,
-   "expected": 37.7,
-   "forBudget": 9,
+   "expected": 37.6,
+   "forBudget": 9.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -71215,8 +71447,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 31.7,
-   "expected": 37.7,
-   "forBudget": -6,
+   "expected": 37.6,
+   "forBudget": -5.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -71295,8 +71527,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 80.4,
-   "expected": 40.4,
-   "forBudget": 40,
+   "expected": 40.3,
+   "forBudget": 40.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -71375,8 +71607,8 @@
    "N": 50,
    "scope": "extra",
    "power": 36.8,
-   "expected": 61.1,
-   "forBudget": -24.3
+   "expected": 61,
+   "forBudget": -24.2
   },
   {
    "id": "tide-pool-crab",
@@ -71454,8 +71686,8 @@
    },
    "N": 12.92,
    "power": 22.1,
-   "expected": 29.9,
-   "forBudget": -7.8
+   "expected": 29.8,
+   "forBudget": -7.7
   },
   {
    "id": "tide-spirit",
@@ -71532,8 +71764,8 @@
    },
    "N": 21.15,
    "power": 82.3,
-   "expected": 36.8,
-   "forBudget": 45.5,
+   "expected": 36.7,
+   "forBudget": 45.6,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -71692,8 +71924,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 26.2,
-   "expected": 29.9,
-   "forBudget": -3.7,
+   "expected": 29.8,
+   "forBudget": -3.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -71849,8 +72081,8 @@
    },
    "N": 17.36,
    "power": 49.7,
-   "expected": 33.6,
-   "forBudget": 16.1
+   "expected": 33.5,
+   "forBudget": 16.2
   },
   {
    "id": "tithe-collector",
@@ -71925,8 +72157,8 @@
    "N": 18.77,
    "scope": "extra",
    "power": 15.8,
-   "expected": 34.8,
-   "forBudget": -19,
+   "expected": 34.7,
+   "forBudget": -18.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -72004,8 +72236,8 @@
    "N": 22.21,
    "scope": "extra",
    "power": 91.1,
-   "expected": 37.7,
-   "forBudget": 53.4,
+   "expected": 37.6,
+   "forBudget": 53.5,
    "ratedOn": "2026-11-30"
   },
   {
@@ -72163,8 +72395,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 48.7,
-   "expected": 36.2,
-   "forBudget": 12.5
+   "expected": 36.1,
+   "forBudget": 12.6
   },
   {
    "id": "trapdoor-spider",
@@ -72241,8 +72473,8 @@
    },
    "N": 22.56,
    "power": 72.7,
-   "expected": 38,
-   "forBudget": 34.7
+   "expected": 37.9,
+   "forBudget": 34.8
   },
   {
    "id": "trash-panda-trickster",
@@ -72320,8 +72552,8 @@
    "N": 20.4,
    "scope": "extra",
    "power": 19.3,
-   "expected": 36.2,
-   "forBudget": -16.9
+   "expected": 36.1,
+   "forBudget": -16.8
   },
   {
    "id": "trebuchet-crew",
@@ -72399,8 +72631,8 @@
    "N": 35.17,
    "scope": "extra",
    "power": 58.5,
-   "expected": 48.6,
-   "forBudget": 9.9,
+   "expected": 48.5,
+   "forBudget": 10,
    "ratedOn": "2026-11-30"
   },
   {
@@ -72557,8 +72789,8 @@
    },
    "N": 27.05,
    "power": 39.2,
-   "expected": 41.8,
-   "forBudget": -2.6
+   "expected": 41.7,
+   "forBudget": -2.5
   },
   {
    "id": "triumvirate",
@@ -72637,8 +72869,8 @@
    "N": 42.99,
    "scope": "extra",
    "power": 46,
-   "expected": 55.2,
-   "forBudget": -9.2
+   "expected": 55.1,
+   "forBudget": -9.1
   },
   {
    "id": "trojan-raider",
@@ -72715,8 +72947,8 @@
    "N": 12.92,
    "scope": "extra",
    "power": 23.8,
-   "expected": 29.9,
-   "forBudget": -6.1,
+   "expected": 29.8,
+   "forBudget": -6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -72794,8 +73026,8 @@
    },
    "N": 29.85,
    "power": 59.7,
-   "expected": 44.1,
-   "forBudget": 15.6
+   "expected": 44,
+   "forBudget": 15.7
   },
   {
    "id": "truce-swan",
@@ -72950,8 +73182,8 @@
    },
    "N": 21.27,
    "power": 31.2,
-   "expected": 36.9,
-   "forBudget": -5.7
+   "expected": 36.8,
+   "forBudget": -5.6
   },
   {
    "id": "tsetse-drainer",
@@ -73109,8 +73341,8 @@
    "N": 32.77,
    "scope": "extra",
    "power": 32.2,
-   "expected": 46.6,
-   "forBudget": -14.4
+   "expected": 46.5,
+   "forBudget": -14.3
   },
   {
    "id": "tunnel-ant",
@@ -73187,8 +73419,8 @@
    },
    "N": 22.21,
    "power": 45.8,
-   "expected": 37.7,
-   "forBudget": 8.1
+   "expected": 37.6,
+   "forBudget": 8.2
   },
   {
    "id": "tunnel-wyrm",
@@ -73419,8 +73651,8 @@
    "N": 16.02,
    "scope": "extra",
    "power": 63.5,
-   "expected": 32.5,
-   "forBudget": 31,
+   "expected": 32.4,
+   "forBudget": 31.1,
    "ratedOn": "2026-11-30"
   },
   {
@@ -73576,8 +73808,8 @@
    "N": 52.97,
    "scope": "extra",
    "power": 50.3,
-   "expected": 63.6,
-   "forBudget": -13.3,
+   "expected": 63.5,
+   "forBudget": -13.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -73656,8 +73888,8 @@
    },
    "N": 17.13,
    "power": 64.9,
-   "expected": 33.4,
-   "forBudget": 31.5
+   "expected": 33.3,
+   "forBudget": 31.6
   },
   {
    "id": "ur-elk",
@@ -73814,8 +74046,8 @@
    },
    "N": 20.69,
    "power": 55,
-   "expected": 36.4,
-   "forBudget": 18.6
+   "expected": 36.3,
+   "forBudget": 18.7
   },
   {
    "id": "vampire-bat-nurse",
@@ -73893,8 +74125,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 21.3,
-   "expected": 43,
-   "forBudget": -21.7
+   "expected": 42.9,
+   "forBudget": -21.6
   },
   {
    "id": "vampire-finch",
@@ -73971,8 +74203,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 32.2,
-   "expected": 36.7,
-   "forBudget": -4.5,
+   "expected": 36.6,
+   "forBudget": -4.4,
    "ratedOn": "2026-11-30"
   },
   {
@@ -74051,8 +74283,8 @@
    "N": 40.3,
    "scope": "extra",
    "power": 22.3,
-   "expected": 52.9,
-   "forBudget": -30.6
+   "expected": 52.8,
+   "forBudget": -30.5
   },
   {
    "id": "vampire-squid",
@@ -74128,8 +74360,8 @@
    },
    "N": 33.24,
    "power": 34,
-   "expected": 47,
-   "forBudget": -13
+   "expected": 46.9,
+   "forBudget": -12.9
   },
   {
    "id": "velvet-worm",
@@ -74206,8 +74438,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 36.6,
-   "expected": 36.7,
-   "forBudget": -0.1,
+   "expected": 36.6,
+   "forBudget": 0,
    "ratedOn": "2026-11-30"
   },
   {
@@ -74363,8 +74595,8 @@
    "N": 25.42,
    "scope": "extra",
    "power": 50.3,
-   "expected": 40.4,
-   "forBudget": 9.9,
+   "expected": 40.3,
+   "forBudget": 10,
    "ratedOn": "2026-11-30"
   },
   {
@@ -74761,8 +74993,8 @@
    },
    "N": 25.07,
    "power": 42.8,
-   "expected": 40.1,
-   "forBudget": 2.7
+   "expected": 40,
+   "forBudget": 2.8
   },
   {
    "id": "voltwing-bat",
@@ -74921,8 +75153,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 19.7,
-   "expected": 33.1,
-   "forBudget": -13.4,
+   "expected": 33,
+   "forBudget": -13.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -75000,8 +75232,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 61.6,
-   "expected": 46.7,
-   "forBudget": 14.9
+   "expected": 46.6,
+   "forBudget": 15
   },
   {
    "id": "wandering-mage",
@@ -75079,8 +75311,8 @@
    "N": 28.39,
    "scope": "extra",
    "power": 82.4,
-   "expected": 42.9,
-   "forBudget": 39.5,
+   "expected": 42.8,
+   "forBudget": 39.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -75158,8 +75390,8 @@
    },
    "N": 23.43,
    "power": 17.2,
-   "expected": 38.7,
-   "forBudget": -21.5
+   "expected": 38.6,
+   "forBudget": -21.4
   },
   {
    "id": "war-drum-mandrill",
@@ -75236,8 +75468,8 @@
    "N": 23.49,
    "scope": "extra",
    "power": 32.8,
-   "expected": 38.8,
-   "forBudget": -6,
+   "expected": 38.7,
+   "forBudget": -5.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -75315,8 +75547,8 @@
    "N": 51.16,
    "scope": "extra",
    "power": 24.1,
-   "expected": 62.1,
-   "forBudget": -38
+   "expected": 62,
+   "forBudget": -37.9
   },
   {
    "id": "war-hound",
@@ -75468,8 +75700,8 @@
    "N": 34.47,
    "scope": "extra",
    "power": 38.6,
-   "expected": 48,
-   "forBudget": -9.4,
+   "expected": 47.9,
+   "forBudget": -9.3,
    "ratedOn": "2026-11-30"
   },
   {
@@ -75780,8 +76012,8 @@
    },
    "N": 12.92,
    "power": 13.2,
-   "expected": 29.9,
-   "forBudget": -16.7
+   "expected": 29.8,
+   "forBudget": -16.6
   },
   {
    "id": "water-vole",
@@ -75858,8 +76090,8 @@
    },
    "N": 12.92,
    "power": 11.8,
-   "expected": 29.9,
-   "forBudget": -18.1
+   "expected": 29.8,
+   "forBudget": -18
   },
   {
    "id": "weathervane-swift",
@@ -76090,8 +76322,8 @@
    "N": 34.47,
    "scope": "extra",
    "power": 17,
-   "expected": 48,
-   "forBudget": -31,
+   "expected": 47.9,
+   "forBudget": -30.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -76169,8 +76401,8 @@
    "N": 30.2,
    "scope": "extra",
    "power": 40.4,
-   "expected": 44.4,
-   "forBudget": -4,
+   "expected": 44.3,
+   "forBudget": -3.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -76328,8 +76560,8 @@
    },
    "N": 34.58,
    "power": 75.9,
-   "expected": 48.1,
-   "forBudget": 27.8
+   "expected": 48,
+   "forBudget": 27.9
   },
   {
    "id": "whip-spider",
@@ -76407,8 +76639,8 @@
    "N": 28.51,
    "scope": "extra",
    "power": 71.2,
-   "expected": 43,
-   "forBudget": 28.2
+   "expected": 42.9,
+   "forBudget": 28.3
   },
   {
    "id": "white-dragon",
@@ -76569,8 +76801,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 21,
-   "expected": 36.7,
-   "forBudget": -15.7,
+   "expected": 36.6,
+   "forBudget": -15.6,
    "ratedOn": "2026-11-30"
   },
   {
@@ -76649,8 +76881,8 @@
    "N": 27.11,
    "scope": "extra",
    "power": 60.8,
-   "expected": 41.8,
-   "forBudget": 19
+   "expected": 41.7,
+   "forBudget": 19.1
   },
   {
    "id": "wolf-spider-mother",
@@ -76807,8 +77039,8 @@
    "N": 32.89,
    "scope": "extra",
    "power": 60,
-   "expected": 46.7,
-   "forBudget": 13.3
+   "expected": 46.6,
+   "forBudget": 13.4
   },
   {
    "id": "wolfsbane-harrier",
@@ -76885,8 +77117,8 @@
    "N": 27.34,
    "scope": "extra",
    "power": 52.2,
-   "expected": 42,
-   "forBudget": 10.2
+   "expected": 41.9,
+   "forBudget": 10.3
   },
   {
    "id": "woodcock-lookout",
@@ -76964,8 +77196,8 @@
    "N": 16.72,
    "scope": "extra",
    "power": 48.2,
-   "expected": 33.1,
-   "forBudget": 15.1,
+   "expected": 33,
+   "forBudget": 15.2,
    "ratedOn": "2026-11-30"
   },
   {
@@ -77280,8 +77512,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 18.8,
-   "expected": 36.7,
-   "forBudget": -17.9,
+   "expected": 36.6,
+   "forBudget": -17.8,
    "ratedOn": "2026-11-30"
   },
   {
@@ -77358,8 +77590,8 @@
    },
    "N": 9.04,
    "power": 8.9,
-   "expected": 26.6,
-   "forBudget": -17.7
+   "expected": 26.5,
+   "forBudget": -17.6
   },
   {
    "id": "wound-reaver",
@@ -77514,8 +77746,8 @@
    },
    "N": 17.13,
    "power": 45.8,
-   "expected": 33.4,
-   "forBudget": 12.4
+   "expected": 33.3,
+   "forBudget": 12.5
   },
   {
    "id": "yellow-bellied-sea-snake",
@@ -77831,8 +78063,8 @@
    "N": 31.49,
    "scope": "extra",
    "power": 66.2,
-   "expected": 45.5,
-   "forBudget": 20.7
+   "expected": 45.4,
+   "forBudget": 20.8
   },
   {
    "id": "yeti-tracker",
@@ -77910,8 +78142,8 @@
    "N": 21.04,
    "scope": "extra",
    "power": 71.3,
-   "expected": 36.7,
-   "forBudget": 34.6,
+   "expected": 36.6,
+   "forBudget": 34.7,
    "ratedOn": "2026-11-30"
   }
  ],
@@ -77919,8 +78151,8 @@
  "scope": {
   "maxMap": 20,
   "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
-  "cards": 988,
-  "maps0to20": 410,
+  "cards": 991,
+  "maps0to20": 413,
   "extraFrom": "CARDPOW3 2026-12-04: Maps 0-20 scope re-rated (fresh pool and fit), then every card a player can own past Map 20 (--scope=all --only); 312 rows no player can own kept from the report before (marked ratedOn)"
  },
  "env": {
@@ -78258,15 +78490,31 @@
     "purple-sea-urchin",
     "salp"
    ]
+  },
+  {
+   "date": "2026-12-09",
+   "games": 400,
+   "cards": [
+    "burrowing-owl",
+    "grass-tick",
+    "sand-cat"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "games": 400,
+   "cards": [
+    "grass-tick"
+   ]
   }
  ],
  "fit": {
   "formula": "expected = a + b × N",
-  "a": 18.978,
+  "a": 18.93,
   "b": 0.842,
-  "n": 395,
-  "r2": 0.121,
-  "rmse": 17.7,
+  "n": 398,
+  "r2": 0.12,
+  "rmse": 17.6,
   "leftOut": [
    "egg-beast",
    "egg-bird",

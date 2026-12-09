@@ -1,13 +1,3 @@
-{"settings":{"games":100,"mode":"open","seed":2211,"only":"dendrogaster,entoniscid-isopod,myxozoan,polypodium-hydriforme,purple-sea-urchin,salp","filler":"warren-scout,fawn-scout,bee-sentry,mouse-sapper,poison-dart-croaker,termite-forager,land-tiller","v":3,"top":0.4,"advMix":20,"scopeMaxMap":20,"phases":"cycle:0.5,day:0.25,night:0.25","fields":true,"scope":"all"}}
-{"phase":"basic","id":"entoniscid-isopod","m":{"games":100,"played":100,"wins":30.5,"rate":0.305,"rateAll":0.305,"byPhase":{"cycle":[60,24],"day":[29,4.5],"night":[11,2]}}}
-{"phase":"basic","id":"dendrogaster","m":{"games":100,"played":100,"wins":36.5,"rate":0.365,"rateAll":0.365,"byPhase":{"cycle":[60,25],"day":[29,7.5],"night":[11,4]}}}
-{"phase":"basic","id":"myxozoan","m":{"games":100,"played":100,"wins":70.5,"rate":0.705,"rateAll":0.705,"byPhase":{"cycle":[60,43],"day":[29,18.5],"night":[11,9]}}}
-{"phase":"basic","id":"polypodium-hydriforme","m":{"games":100,"played":100,"wins":31.5,"rate":0.315,"rateAll":0.315,"byPhase":{"cycle":[60,24],"day":[29,4.5],"night":[11,3]}}}
-{"phase":"basic","id":"purple-sea-urchin","m":{"games":100,"played":100,"wins":41.5,"rate":0.415,"rateAll":0.415,"byPhase":{"cycle":[60,26],"day":[29,10.5],"night":[11,5]}}}
-{"phase":"basic","id":"salp","m":{"games":100,"played":100,"wins":61.5,"rate":0.615,"rateAll":0.615,"byPhase":{"cycle":[60,36],"day":[29,15.5],"night":[11,10]}}}
-{"phase":"adv","id":"dendrogaster","m":{"games":100,"played":100,"wins":4,"rate":0.04,"rateAll":0.04,"byPhase":{"cycle":[60,2],"day":[29,2],"night":[11,0]}}}
-{"phase":"adv","id":"entoniscid-isopod","m":{"games":100,"played":100,"wins":5,"rate":0.05,"rateAll":0.05,"byPhase":{"cycle":[60,2],"day":[29,3],"night":[11,0]}}}
-{"phase":"adv","id":"myxozoan","m":{"games":100,"played":100,"wins":18,"rate":0.18,"rateAll":0.18,"byPhase":{"cycle":[60,8],"day":[29,9],"night":[11,1]}}}
-{"phase":"adv","id":"polypodium-hydriforme","m":{"games":100,"played":100,"wins":4,"rate":0.04,"rateAll":0.04,"byPhase":{"cycle":[60,1],"day":[29,3],"night":[11,0]}}}
-{"phase":"adv","id":"salp","m":{"games":100,"played":100,"wins":11,"rate":0.11,"rateAll":0.11,"byPhase":{"cycle":[60,4],"day":[29,5],"night":[11,2]}}}
-{"phase":"adv","id":"purple-sea-urchin","m":{"games":100,"played":100,"wins":2,"rate":0.02,"rateAll":0.02,"byPhase":{"cycle":[60,2],"day":[29,0],"night":[11,0]}}}
+{"settings":{"games":400,"mode":"open","seed":2211,"only":"grass-tick","filler":"warren-scout,fawn-scout,bee-sentry,mouse-sapper,poison-dart-croaker,termite-forager,land-tiller","v":3,"top":0.4,"advMix":20,"scopeMaxMap":20,"phases":"cycle:0.5,day:0.25,night:0.25","fields":true,"scope":"all"}}
+{"phase":"basic","id":"grass-tick","m":{"games":400,"played":400,"wins":201,"rate":0.5025,"rateAll":0.5025,"byPhase":{"cycle":[216,108.5],"day":[94,45.5],"night":[90,47]}}}
+{"phase":"adv","id":"grass-tick","m":{"games":400,"played":400,"wins":18.5,"rate":0.04625,"rateAll":0.04625,"byPhase":{"cycle":[216,9.5],"day":[94,3],"night":[90,6]}}}
