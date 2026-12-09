@@ -843,7 +843,7 @@ const PASSIVE_DEFS = [
   // Tide (2026-10-09; a keyword family, not an archetype): the water flows and ebbs every round from round 2; see getTide in bramblewood-engine.js.
   // Reach (2026-10-09): a ground unit's attacks ignore the Flying dodge. The counter to all-flying decks (see decision B6).
   {key:'reach', category:'passive', label:'Reach', kind:'boolean', desc:()=>`Its attacks ignore Flying's dodge.`},
-  {key:'festering', category:'passive', label:'Lingering', /* 2026-10-16: renamed from Festering, which read too close to Fester */ kind:'boolean', desc:()=>`While this is on the field, Bleed and Venom stacks on every unit (both sides) don't wear down.`},
+  {key:'festering', category:'passive', label:'Lingering', /* 2026-10-16: renamed from Festering, which read too close to Fester */ kind:'boolean', desc:()=> TX('ui.polish1-lingering') /* 2026-12-09 (POLISH1): the counters read Poison */},
   {key:'leader', category:'passive', label:'Natural Leader', kind:'boolean', desc:()=>`Can be your leader even though it isn't Heroic.`},
   // Dictator (2026-10-12, user: "A new skill: Dictator - this card can only be a leader"): it never goes in a deck.
   {key:'dictator', category:'passive', label:'Dictator', kind:'boolean', desc:()=>`Can only be a leader: it never goes in a deck.`},
@@ -30946,6 +30946,16 @@ function renderConquestSubTab(body){
   mainEl.querySelectorAll('[data-courier]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; const pack = getShopPacks().find(p=> p.id === b.dataset.courier) || {};
     showSpeechBubble(b, `🐭 Delivery! One ${pack.name || 'pack'}, with the compliments of the road.`); setTimeout(()=>{ if(openFreePack(b.dataset.courier)) b.remove(); }, 900); }));
   mainEl.querySelectorAll('[data-curio]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(b)) return; visitCuriosity(b.dataset.curio, b); }));
+  // 2026-12-09 (POLISH1): a stop's name that runs past the screen edge or into its neighbour's name wraps (two lines) and slides inward; the rest stay on one line
+  { const fit = ()=>{ const cv = mainEl.querySelector('#conquestCanvas'); if(!cv || !cv.offsetWidth) return; const r = cv.getBoundingClientRect(), k = r.width / cv.offsetWidth || 1, lo = (4 - r.left) / k, hi = (innerWidth - 4 - r.left) / k;
+      const L = [...cv.querySelectorAll('.map-spot, .map-subcave')].map(b=>({n: b.querySelector('.map-spot-name, .msc-name'), c: b.offsetLeft, y: b.offsetTop})).filter(o=> o.n); L.forEach(o=>{ o.n.style.translate = ''; o.n.classList.remove('map-spot-name-wrap'); });
+      const span = o=> [o.c - o.n.offsetWidth / 2, o.c + o.n.offsetWidth / 2];
+      L.forEach(o=>{ const [a, b] = span(o); if(a < lo || b > hi || L.some(q=> q !== o && Math.abs(q.y - o.y) < 22 && span(q)[0] < b && span(q)[1] > a)) o.n.classList.add('map-spot-name-wrap'); });
+      const rows = {}; L.forEach(o=>{ (rows[Math.round(o.y / 22)] = rows[Math.round(o.y / 22)] || []).push(o); });
+      Object.values(rows).forEach(R=>{ R.sort((p, q)=> p.c - q.c); let x = lo; R.forEach(o=>{ o.x = Math.max(span(o)[0], x); x = o.x + o.n.offsetWidth + 3; }); x = hi; // left to right: push apart, then back from the right edge
+        for(let i = R.length - 1; i >= 0; i--){ R[i].x = Math.min(R[i].x, x - R[i].n.offsetWidth); x = R[i].x - 3; }
+        R.forEach(o=>{ o.n.style.translate = (o.x - span(o)[0]) + 'px 0'; }); }); };
+    requestAnimationFrame(fit); setTimeout(fit, 900); }
   { const c = mainEl.querySelector('#mapCave'); if(c) c.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return; if(mapTileBlocked(c)) return; visitSmallCave(c); }); }
   { const x = mainEl.querySelector('#mapSubExit'); if(x) x.addEventListener('click', e=>{ e.stopPropagation(); if(conquestLayoutEdit || conquestLinkEdit) return;
       if(map.id === 'mtut'){ healTutorial2Flag(); if(!loadTutorialDone()) saveTutorialDone(); if(!loadTutorial2Done()) saveTutorial2Done(); } // 2026-10-23 (TU2): the full map's flags come with the exit (they ride the next progress push; a forced push here re-drew the Tutorial map over the walk out)
@@ -59063,6 +59073,7 @@ function renderVfxForEvent(ev){
   if(ev.type==='rally'){
     const el = boardCardEl(ev.uid);
     SoundKit.rallyTone();
+    (ev.uids || []).forEach(u=>{ const rc = matchState && matchState.replayCards && matchState.replayCards[u]; if(rc){ rc.rallyBonus = (rc.rallyBonus || 0) + (ev.amount || 0); try{ updateCardAtkDisplay(u); }catch(e){} } }); // 2026-12-09 (POLISH1): a Rally played mid-round lifts each unit's drawn Attack now, not at the next render (the snapshot kept the old bonus)
     if(el){
       floatText(el, `🚩 Rally! +${ev.amount}/+0`, 'gold');
       el.classList.add('rally-pulse');

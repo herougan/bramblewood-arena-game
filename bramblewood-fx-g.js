@@ -493,7 +493,7 @@ const TITLES = {
       .from(q('.fxg-tb-medal'), {y:-L.H*.25, rotation:-200, opacity:0, duration:.8, ease:'bounce.out'}, 0)
       .fromTo(q('.fxg-tb-rib'), {clipPath:'inset(0% 50% 0% 50%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:.6, ease:'power3.out'}, .15)
       .from(q('.fxg-tb-tails'), {scaleX:.2, opacity:0, duration:.5, ease:'back.out(1.6)'}, .45)
-      .from(box.querySelectorAll('.fxg-tb-name .fxg-ch'), {y:fs*.5, opacity:0, rotationX:-90, duration:.45, stagger:.035, ease:'back.out(2.4)'}, .4)
+      .from(box.querySelectorAll('.fxg-tb-name .fxg-ch'), {y:fs*.5, opacity:0, rotationX:-90, duration:.45, stagger:.035, ease:'back.out(2.4)'}, .15 /* 2026-12-09 (POLISH1): the name starts with the ribbon's wipe (was .4): no blank dark-blue ribbon first */)
       .fromTo(q('.fxg-tb-shine i'), {xPercent:0}, {xPercent:620, duration:.9, ease:'power2.inOut'}, 1.05);
     if(q('.fxg-sub')) tl.from(q('.fxg-sub'), {opacity:0, y:8, letterSpacing:'.8em', duration:.7, ease:'power2.out'}, .9);
     tl.to(q('.fxg-tt'), {y:-16, opacity:0, duration:.6, ease:'power2.in'}, (o.hold || 2.2) + 1.1).to(q('.fxg-scrim'), {opacity:0, duration:.6}, '<');

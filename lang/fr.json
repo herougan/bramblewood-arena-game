@@ -5388,5 +5388,6 @@
  "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "Les dégâts subis par un de son Essaim sont répartis entre tous les membres de l'Essaim en jeu. Sardines, étourneaux. Carte 14.",
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "Aujourd'hui Persistance (Saignement et Poison ne s'usent pas) a ce sens.",
  "Waiting for your opponent's result": "En attente du résultat de votre adversaire",
- "Result disputed: no rating change": "Résultat contesté : cote inchangée"
+ "Result disputed: no rating change": "Résultat contesté : cote inchangée",
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "Tant qu'il est en jeu, les marques de Saignement et de Poison de toutes les unités (des deux camps) ne diminuent pas."
 }

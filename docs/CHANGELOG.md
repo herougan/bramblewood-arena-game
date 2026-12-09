@@ -1,3 +1,10 @@
+## 2026-12-09 Package POLISH1 - Lingering says Poison, map stop names stay on screen, no blank title ribbon, Rally redraws Attack
+- **Lingering** (`PASSIVE_DEFS` festering): the line said "Venom stacks"; now `TX('ui.polish1-lingering')` and reads Poison (12 packs, `tools/i18n_2026-12-09_polish1.json`; tl / ta / ja / ko are drafts).
+- **Stop names** (Sea Grotto "Gilded Caravan" / "Wanderer's Camp", Caves & Alcoves "The Glimmer Depths"): a name that runs past the screen edge or into its neighbour wraps to two lines and slides inward (`fit` in the conquest render, `.map-spot-name-wrap`); other names untouched. Checked at 360 / 390 / 1366.
+- **Blank dark-blue box over the cave**: it was the map-title ribbon (`.fxg-tb-rib`): the ribbon wiped open 0.25 s before its letters began. The name now starts with the wipe (`bramblewood-fx-g.js` banner, .4 to .15).
+- **Rally mid-round**: real. The replay snapshot kept the old `rallyBonus`; the `rally` event now adds its amount to each rallied unit's snapshot and refreshes the tile's Attack (`updateCardAtkDisplay`). Not exercised against a live Rally playback (static check only).
+- Test `tests/polish1-2026-12-09.js` (static + Playwright on The Sea Grotto and Caves & Alcoves).
+
 ## 2026-12-09 Package SECDB1-CLIENT - both players report ranked results; card saves in chunks (client side of SECDB1 #9 and #4)
 - **Ranked Live results**: the host (`resolveRoundCore`) and the peer (`applyLiveStateSnapshot`, the first snapshot that says over) both call `report_live_match_result_v2`. The results show the rating from the server's answer (`liveTakeRating`); the host's own Elo guess (`updateRatingForRaid`) and its refused `cloudPushRating` are gone from this path.
   - `waiting`: "Waiting for your opponent's result", one retry after 125 s (dropped by a new match or `pagehide`). Settled by the other player first (`already`): the player's own rating is read from `profiles`.

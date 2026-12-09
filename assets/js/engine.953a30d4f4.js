@@ -23692,7 +23692,7 @@ const TITLES = {
       .from(q('.fxg-tb-medal'), {y:-L.H*.25, rotation:-200, opacity:0, duration:.8, ease:'bounce.out'}, 0)
       .fromTo(q('.fxg-tb-rib'), {clipPath:'inset(0% 50% 0% 50%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:.6, ease:'power3.out'}, .15)
       .from(q('.fxg-tb-tails'), {scaleX:.2, opacity:0, duration:.5, ease:'back.out(1.6)'}, .45)
-      .from(box.querySelectorAll('.fxg-tb-name .fxg-ch'), {y:fs*.5, opacity:0, rotationX:-90, duration:.45, stagger:.035, ease:'back.out(2.4)'}, .4)
+      .from(box.querySelectorAll('.fxg-tb-name .fxg-ch'), {y:fs*.5, opacity:0, rotationX:-90, duration:.45, stagger:.035, ease:'back.out(2.4)'}, .15  )
       .fromTo(q('.fxg-tb-shine i'), {xPercent:0}, {xPercent:620, duration:.9, ease:'power2.inOut'}, 1.05);
     if(q('.fxg-sub')) tl.from(q('.fxg-sub'), {opacity:0, y:8, letterSpacing:'.8em', duration:.7, ease:'power2.out'}, .9);
     tl.to(q('.fxg-tt'), {y:-16, opacity:0, duration:.6, ease:'power2.in'}, (o.hold || 2.2) + 1.1).to(q('.fxg-scrim'), {opacity:0, duration:.6}, '<');
@@ -27228,7 +27228,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=598a227b13", "es": "assets/lang/es.js?v=ca7e648c7d", "fr": "assets/lang/fr.js?v=e47ff782b7", "id": "assets/lang/id.js?v=5f4921cc5b", "it": "assets/lang/it.js?v=28d6e16544", "ja": "assets/lang/ja.js?v=48fdc72f46", "ko": "assets/lang/ko.js?v=18bed8d68b", "pt": "assets/lang/pt.js?v=e6493888b9", "ta": "assets/lang/ta.js?v=2cea571077", "tl": "assets/lang/tl.js?v=f4a2d5f161", "zh-Hans": "assets/lang/zh-Hans.js?v=f680899e88", "zh-Hant": "assets/lang/zh-Hant.js?v=a45c92ceb6"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9b95d99d2b", "es": "assets/lang/es.js?v=18cf65e049", "fr": "assets/lang/fr.js?v=0d6900fd9d", "id": "assets/lang/id.js?v=bf3e98b118", "it": "assets/lang/it.js?v=75e01d9761", "ja": "assets/lang/ja.js?v=cb10dbbcdf", "ko": "assets/lang/ko.js?v=18a4ad790d", "pt": "assets/lang/pt.js?v=da8e6ab2b7", "ta": "assets/lang/ta.js?v=6764cc3257", "tl": "assets/lang/tl.js?v=7a600d9132", "zh-Hans": "assets/lang/zh-Hans.js?v=92755e2ba4", "zh-Hant": "assets/lang/zh-Hant.js?v=38d961bd04"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31574,7 +31574,8 @@ const TEXT =  {
   "ui.codexsk1-deathroll": "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.",
   "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.",
   "results.secdb1-waiting": "Waiting for your opponent's result",
-  "results.secdb1-disputed": "Result disputed: no rating change"
+  "results.secdb1-disputed": "Result disputed: no rating change",
+  "ui.polish1-lingering": "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

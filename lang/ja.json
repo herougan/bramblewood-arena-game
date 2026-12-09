@@ -5388,5 +5388,6 @@
  "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "群れの1体へのダメージは、場の群れ全員で分け合う。イワシ、ムクドリ。マップ14。",
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "現在は Lingering(出血と毒の層が減らない)がこの意味です。",
  "Waiting for your opponent's result": "対戦相手の結果を待っています",
- "Result disputed: no rating change": "結果が食い違いました：レート変動なし"
+ "Result disputed: no rating change": "結果が食い違いました：レート変動なし",
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "これが場にいる間、両陣営すべてのユニットの出血と毒のスタックは減らない。"
 }

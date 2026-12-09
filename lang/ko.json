@@ -5390,5 +5390,6 @@
  "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "무리 한 마리가 받은 피해는 필드의 모든 무리에게 나뉨. 정어리, 찌르레기. 맵 14.",
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "현재는 Lingering(출혈·독 중첩이 줄지 않음)이 이 뜻입니다.",
  "Waiting for your opponent's result": "상대의 결과를 기다리는 중이에요",
- "Result disputed: no rating change": "결과 불일치: 점수 변동 없음"
+ "Result disputed: no rating change": "결과 불일치: 점수 변동 없음",
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "이것이 필드에 있는 동안 양쪽 모든 유닛의 출혈과 독 중첩이 줄어들지 않는다."
 }

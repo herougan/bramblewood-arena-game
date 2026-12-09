@@ -5387,5 +5387,6 @@
  "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "Schaden an einem seines Schwarms wird auf alle Schwarm-Mitglieder auf dem Feld verteilt. Sardinen, Stare. Karte 14.",
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "Heute hat Lingering (Blutung und Gift klingen nicht ab) diese Bedeutung.",
  "Waiting for your opponent's result": "Warte auf das Ergebnis deines Gegners",
- "Result disputed: no rating change": "Ergebnis umstritten: Wertung unverändert"
+ "Result disputed: no rating change": "Ergebnis umstritten: Wertung unverändert",
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "Solange es im Spiel ist, nehmen Blutungs- und Gift-Marken aller Einheiten (beider Seiten) nicht ab."
 }

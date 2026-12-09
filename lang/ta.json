@@ -5390,5 +5390,6 @@
  "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "அதன் திரளில் ஒன்றுக்கு ஏற்படும் சேதம் களத்திலுள்ள அனைத்து திரள் உறுப்பினர்களிடமும் பகிரப்படும். மத்தி, ஸ்டார்லிங். வரைபடம் 14.",
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "இப்போது Lingering (இரத்தப்போக்கு, நஞ்சு குறையாது) இந்த பொருளில் உள்ளது.",
  "Waiting for your opponent's result": "உங்கள் எதிராளியின் முடிவுக்காகக் காத்திருக்கிறது",
- "Result disputed: no rating change": "முடிவு சர்ச்சையில்: மதிப்பீட்டில் மாற்றமில்லை"
+ "Result disputed: no rating change": "முடிவு சர்ச்சையில்: மதிப்பீட்டில் மாற்றமில்லை",
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "இது களத்தில் இருக்கும் வரை, இரு பக்கங்களின் அனைத்து அலகுகளின் இரத்தப்போக்கு மற்றும் நஞ்சு குறியீடுகள் குறையாது."
 }

@@ -5388,5 +5388,6 @@
  "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.": "其蟲群中一員受到的傷害,由場上所有蟲群成員均攤。沙丁魚、椋鳥。地圖 14。",
  "Today Lingering (Bleed and Poison stacks don't wear down) holds this meaning.": "目前由 Lingering(流血與中毒層數不衰減)承擔此含義。",
  "Waiting for your opponent's result": "正在等待對手的結果",
- "Result disputed: no rating change": "結果有爭議：分數不變"
+ "Result disputed: no rating change": "結果有爭議：分數不變",
+ "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down.": "它在場上時,雙方所有單位的流血和中毒層數不會減少。"
 }

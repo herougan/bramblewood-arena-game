@@ -4241,7 +4241,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.codexsk1-deathroll": "Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.",
   "ui.codexsk1-baitball": "Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.",
   "results.secdb1-waiting": "Waiting for your opponent's result",
-  "results.secdb1-disputed": "Result disputed: no rating change"
+  "results.secdb1-disputed": "Result disputed: no rating change",
+  "ui.polish1-lingering": "While this is on the field, Bleed and Poison stacks on every unit (both sides) don't wear down."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
