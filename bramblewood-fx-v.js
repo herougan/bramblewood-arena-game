@@ -71,6 +71,9 @@
    2026-12-09 (package VFXG): section 16 (at the end of the module), the ENGSK1208 skills: lastStand (Desperado's second swing) [lastStand], its lasting mark is CSS
    (arena_template.html VFXG), hasteGust from hasteSync (Hasten's Quick set grows) [hasteGust], miasmaHaze (Miasma's tick) [miasmaWaft]; reduced motion: vfxgFlash.
    Lab: manifest/vfxg.js.
+   2026-12-09 (package VFXH): section 17 (after 16), the Maps 0-20 skills that still had no look of their own: barbsPrick (Poison Barbs) [SFX4's barbsSting], pocketSnatch
+   (Pickpocket / Disarm) [pocketSnatch], coffeeJolt (Coffee's double action) [coffeeTone], fieldSnap (Field Breaker) [fieldSnap], broodTend (Broodmother) [broodTend];
+   reduced motion: vfxgFlash. Lab: manifest/vfxh.js.
    ============================================================ */
 (function(root){
 'use strict';
@@ -1874,7 +1877,7 @@ function sfx4Event(ev, env){
   if(!ev.ranged && !ev.source && fx(ev.targetDefId).intimidate && env.once('sfx4-intim' + ev.targetUid)){ const t = el(ev.targetUid); env.at(Math.max(0, env.hitAtMs(ev) - 160), ()=> sndAt(t, 'intimidateGlare')); }
 }
 // fxBatchVfx's reduced-motion pass (the other batches never see an event under reduced motion): the flash and the cue
-M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ try{ sfx2Event(ev, env, true); }catch(e){} try{ sfx4Event(ev, env); }catch(e){} /* 2026-12-08 (package SFX4) */ try{ vfxgEvent(ev, env, {level:'low'}, true); }catch(e){} /* 2026-12-09 (package VFXG) */ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
+M.rmEvent = function(ev, env){ if(!ev || !env || !RM()) return; try{ if(ev.type === 'triggerFired' && TRIG_SND[ev.hook]) hookNow(TRIG_SND[ev.hook]); /* 2026-12-07 (package SFX2) */ try{ sfx2Event(ev, env, true); }catch(e){} try{ sfx4Event(ev, env); }catch(e){} /* 2026-12-08 (package SFX4) */ try{ vfxgEvent(ev, env, {level:'low'}, true); }catch(e){} /* 2026-12-09 (package VFXG) */ try{ vfxhEvent(ev, env, {level:'low'}, true); }catch(e){} /* 2026-12-09 (package VFXH) */ fx1205Event(ev, env, {level:'low'}, true); }catch(e){ if(root.__fxDebug) console.warn('FX.V.rmEvent', e); } };
 M.onEvent = function(ev, env){
   if(!ev || !env || !env.fxAtLeast('low')) return;
   const T = ev.type, el = env.el, o = {level:env.level, speed:Math.max(1, (env.match && env.match.speedMult) || 1)};
@@ -1882,6 +1885,7 @@ M.onEvent = function(ev, env){
   try{ sfx4Event(ev, env); }catch(e){} // 2026-12-08 (package SFX4): the skills' own cues, before the game's shared one
   vfx2Event(ev, env, o); vfx3Event(ev, env, o); vfx4Event(ev, env, o); vfx5Event(ev, env, o); field3Event(ev, env, o); vfx6Event(ev, env, o); fx1205Event(ev, env, o, false);
   if(vfxgEvent(ev, env, o, false)) return; // 2026-12-09 (package VFXG): Desperado's last stand in place of Twin Strike's blades; Miasma's haze
+  if(vfxhEvent(ev, env, o, false)) return; // 2026-12-09 (package VFXH): Poison Barbs, Pickpocket, Coffee (its frenzy skips Twin Strike's blades), Field Breaker, Broodmother
   if(T === 'hit' || T === 'evaded'){
     const af = env.fxOf(ev.attDefId);
     if(af.swift && !ev.ranged && ev.attUid != null && env.once('fxv-swift' + ev.attUid)){ const a = el(ev.attUid), up = isMine(ev.side); if(a) tick(()=> M.swiftDash(a, Object.assign({up}, o))); }
@@ -2089,6 +2093,125 @@ function vfxgEvent(ev, env, o, rm){
     if(rm) M.vfxgFlash(ts.map(c=> tokenPips(c)[0] || stripOf(c) || tileOf(c)), '#b6e08a');
     else tick(()=>{ const a = el(ev.attUid), ax = a && a.isConnected ? centre(tileOf(a)).x : null, mid = ts.reduce((t, c)=> t + centre(tileOf(c)).x, 0)/ts.length;
       M.miasmaHaze(ts, Object.assign({dir: ax == null || mid >= ax ? 1 : -1}, o)); }); }
+  return false;
+}
+
+// =====================================================================================================================
+// 17. VFXH (2026-12-09): the Maps 0-20 skills that still played no look of their own (catalogue "none" rows crossed with the Maps 0-20 cards; ranked by
+//     carriers): Poison Barbs (10 cards: Poison's apply look only), Pickpocket (a float), Coffee (a float, then Twin Strike's blades), Field Breaker (a
+//     float), Broodmother (`broodkeeper`: the shared buff aura). Section 16's rules: pixel sprites, transform / opacity only, one rect read a card, no
+//     filter, blend mode or loop; at most ~10 nodes, 420-720 ms. High: the whole look; Medium: fewer bits; Low: the minimal one; reduced motion: the pip
+//     (else the badge strip, else the card) holds a flat colour for 250 ms (M.vfxgFlash) and the cue plays (the game's own branch); Effects None: nothing.
+//     Every node carries fxv-h (tests count them). Lab: manifest/vfxh.js. All from events the engine already sends; no engine change.
+//     barbsPrick(src, attacker) Poison Barbs: barbs shoot from the struck unit into the unit that swung at it, a green ring and drops [the game plays SFX4's
+//       barbsSting in place of poisonApply] · pocketSnatch(thief, from) Pickpocket / Disarm: a paw dips over the victim (or the floor slot), the weapon arcs
+//       to the thief, a purse pops with two coins [pocketSnatch] · coffeeJolt(el) Coffee's double action: a cup pops over it and jitters, steam curls up,
+//       jitter marks at its sides [the game's coffeeTone; once a round a unit, its frenzy's Twin Strike blades step aside] · fieldSnap(el, envs) Field
+//       Breaker: a broom sweeps over it, a pause mark pops on each Environment card [fieldSnap] · broodTend(keeper, newborn) Broodmother: a silk thread runs
+//       to the unit an ability made, a web blooms under it [broodTend; the shared buff aura steps aside].
+// =====================================================================================================================
+Object.assign(SPRITES, {
+  barb:  {pal:{k:'#3a2a14', w:'#efe2c4', g:'#7be35a', G:'#2f8a2a'}, rows:['kk......', '.wwwwwgG', 'kk......']},
+  cup:   {pal:{k:'#3a2416', c:'#fff4e0', b:'#7a4a24'}, rows:['kkkkkk..', 'kbbbbk..', 'kcccckkk', 'kcccck.k', 'kcccckkk', '.kcck...', 'kkkkkkk.']},
+  zig:   {pal:{y:'#ffe066', w:'#ffffff'}, rows:['y..', '.y.', '..w', '.y.', 'y..', '.y.', '..y']},
+  purse: {pal:{g:'#ffcf4a', p:'#c060b0', P:'#e48ad6', d:'#6a2a60'}, rows:['..gggg..', '.g....g.', 'pppppppp', 'pPPppppp', 'pPpppppp', 'pppppppd', '.dddddd.']},
+  broom: {pal:{k:'#8a5a2a', y:'#e8c060', Y:'#b08a30', t:'#c0402a'}, rows:['.......k', '......k.', '.....k..', '....k...', '...tt...', '..yyy...', '.yyYy...', 'yyYy....']},
+  pause: {pal:{k:'#24324a', w:'#ffffff'}, rows:['kkk.kkk', 'kwk.kwk', 'kwk.kwk', 'kwk.kwk', 'kwk.kwk', 'kkk.kkk']},
+});
+SPRITES.steam = {pal:{v:'rgba(255,255,255,.85)'}, rows:SPRITES.wisp.rows};
+Object.assign(CUES, {
+  // Pickpocket: a quick cloth swish, then two coin clinks
+  pocketSnatch(P){ P.fnoise(0.09, 0.05, {type:'bandpass', freq:1400, freqEnd:3200, q:1.2, attack:0.01}); P.tone(2093, 0.06, 'triangle', 0.03, 0.12); P.tone(2637, 0.08, 'triangle', 0.025, 0.18); },
+  // Field Breaker: two brisk broom brushes, then a glassy stop
+  fieldSnap(P){ [0, 0.07].forEach(d=> P.fnoise(0.08, 0.05, {type:'highpass', freq:2200, freqEnd:1200, attack:0.01, delay:d})); P.tone(1760, 0.05, 'triangle', 0.02, 0.16); P.sweep(1200, 400, 0.12, 'triangle', 0.03, 0.17); },
+  // Broodmother: a soft silk zip and a warm two-note plink
+  broodTend(P){ P.sweep(600, 1400, 0.12, 'sine', 0.025); P.tone(1047, 0.14, 'sine', 0.03, 0.1); P.tone(1319, 0.12, 'sine', 0.02, 0.16); },
+});
+M.CUES = Object.keys(CUES);
+css('vfxh', `.fxv-h-silk{background:linear-gradient(90deg, rgba(242,242,255,0), #f2f2ff 20%, #ffffff 50%, #f2f2ff 80%, rgba(242,242,255,0)); box-shadow:0 0 5px rgba(255,255,255,.8);}`);
+const flyH = (name, x, y, px, kf, ms, o)=>{ const e = pix(name, x, y, px, o && o.extra); e.classList.add('fxv-h'); return play(e, kf, ms, o); };
+// the skill's pip on a card ([data-sk] chips; Nursing-style plain chips by their icon's data-ik), its badge slot when it has one
+const pipH = (el, ...keys)=>{ if(!el || !el.querySelector) return null; for(const k of keys){ const p = el.querySelector(`[data-sk="${k}"]`) || el.querySelector(`[data-ik="${k.toLowerCase()}"]`); if(p) return p.closest('.abadge') || p; } return null; };
+const stillH = (el, ...keys)=> pipH(el, ...keys) || stripOf(el) || tileOf(el);
+// Poison Barbs: three barbs (Medium two, Low one) shoot from the struck unit into the unit that swung at it; a green ring and two drops on it (≤ 580 ms)
+M.barbsPrick = function(src, target, o){ o = o || {}; const b = begin(target); if(!b) return NONE(); const px = pxFor(b.w), sp = speedOf(o), t = tierOf(o), ps = [];
+  const a = src && src.isConnected ? centre(tileOf(src)) : {x:b.x, y:b.y - b.h*1.1}, dx0 = b.x - a.x, dy0 = b.y - a.y, d = Math.hypot(dx0, dy0) || 1, ux = dx0/d, uy = dy0/d;
+  const sx = a.x + ux*a.h*.38, sy = a.y + uy*a.h*.38, ex = b.x - ux*b.h*.2, ey = b.y - uy*b.h*.2, ang = Math.atan2(uy, ux)*180/Math.PI, n = t > 2 ? 3 : t > 1 ? 2 : 1;
+  squash(pipH(src, 'poisonBarbs'), sp);
+  for(let i = 0; i < n; i++){ const k = (i - (n - 1)/2), ox = -uy*k*9, oy = ux*k*9, r = (ang + k*10).toFixed(0), X = ex - sx + ox*.4, Y = ey - sy + oy*.4;
+    ps.push(flyH('barb', sx + ox, sy + oy, px, [{transform:`translate(0px, 0px) rotate(${r}deg) scale(.6)`, opacity:0}, {transform:`translate(${(X*.2).toFixed(0)}px, ${(Y*.2).toFixed(0)}px) rotate(${r}deg) scale(1)`, opacity:1, offset:.2},
+      {transform:`translate(${X.toFixed(0)}px, ${Y.toFixed(0)}px) rotate(${r}deg) scale(1)`, opacity:1, offset:.85}, {transform:`translate(${X.toFixed(0)}px, ${Y.toFixed(0)}px) rotate(${r}deg) scale(.7)`, opacity:0}], 240/sp, {ease:steps(6), delay:i*30/sp})); }
+  if(t > 1) ps.push(flyH('ringG', ex, ey, Math.max(2, px - 1), [{transform:'scale(.3)', opacity:0}, {transform:'scale(.8)', opacity:1, offset:.3}, {transform:'scale(1.4)', opacity:0}], 260/sp, {ease:steps(6), delay:200/sp}));
+  if(t > 2) [-1, 1].forEach((s, i)=> ps.push(flyH('dropG', b.x + s*b.w*.18, b.y - b.h*.05, px, [{transform:'translateY(0px) scale(.6)', opacity:0}, {transform:'translateY(4px) scale(1)', opacity:1, offset:.25},
+    {transform:`translateY(${(b.h*.3).toFixed(0)}px) scale(.8)`, opacity:0}], 300/sp, {ease:steps(6), delay:(230 + i*50)/sp})));
+  return all(ps); };
+// Pickpocket / Disarm: a paw dips over the victim (or the floor slot it lay on), the weapon arcs to the thief, a purse pops on the thief with two coins (≤ 720 ms)
+M.pocketSnatch = function(thief, from, o){ o = o || {}; const c = begin(thief); if(!c) return NONE(); const px = pxFor(c.w), sp = speedOf(o), t = tierOf(o), ps = [];
+  const f = from && from.nodeType ? (from.isConnected ? centre(tileOf(from)) : null) : from; const fx = f && f.x != null ? f.x : c.x, fy = f && f.y != null ? f.y : c.y - c.h*1.1;
+  if(t > 1) ps.push(flyH('paw', fx, fy - 4, px + 2, [{transform:'translateY(-10px) scale(.6)', opacity:0}, {transform:'translateY(0px) scale(1.1)', opacity:1, offset:.3}, {transform:'translateY(3px) scale(.9)', opacity:1, offset:.55}, {transform:'translateY(-8px) scale(.7)', opacity:0}], 320/sp, {ease:steps(7)}));
+  const dx = c.x - fx, dy = c.y - c.h*.3 - fy, lift = Math.min(70, 26 + Math.abs(dx)*.25), P = (k, r, s)=> `translate(${(dx*k).toFixed(0)}px, ${(dy*k - lift*Math.sin(Math.PI*k)).toFixed(0)}px) rotate(${r}deg) scale(${s})`;
+  ps.push(flyH('sword', fx, fy, px + 1, [{transform:P(0, 0, .6), opacity:0}, {transform:P(.1, -20, 1), opacity:1, offset:.12}, {transform:P(.5, 60, 1), opacity:1, offset:.5}, {transform:P(.9, 160, 1), opacity:1, offset:.88}, {transform:P(1, 180, .7), opacity:0}],
+    380/sp, {ease:steps(10), delay:100/sp}));
+  const py = c.y - c.h*.5 - px*3;
+  if(t > 1) ps.push(flyH('purse', c.x, py, px + 1, POP(.3, -6), 300/sp, {ease:steps(6), delay:420/sp}));
+  if(t > 2) [-1, 1].forEach((s, i)=> ps.push(flyH('dot', c.x + s*px*7, py - px*2, px, POP(.3, -10), 280/sp, {ease:steps(5), delay:(460 + i*40)/sp})));
+  later(()=>{ if(thief.isConnected) squash(pipH(thief, 'pickpocket', 'disarm'), sp); }, 440/sp);
+  return all(ps); };
+// Coffee's double action: a cup pops over the card and jitters, steam curls up off it, jitter marks flicker at its sides (≤ 600 ms)
+M.coffeeJolt = function(el, o){ o = o || {}; const c = begin(el); if(!c) return NONE(); const px = pxFor(c.w), sp = speedOf(o), t = tierOf(o), ps = [];
+  const cy = c.y - c.h*.5 - px*3, T = (y, s, r)=> `translateY(${y}px) scale(${s}) rotate(${r}deg)`;
+  squash(pipH(el, 'coffee'), sp);
+  ps.push(flyH('cup', c.x, cy, px + (t > 1 ? 1 : 0), [{transform:T(6, .4, 0), opacity:0}, {transform:T(0, 1.15, -8), opacity:1, offset:.2}, {transform:T(0, 1, 8), opacity:1, offset:.35}, {transform:T(0, 1, -8), opacity:1, offset:.5},
+    {transform:T(0, 1, 6), opacity:1, offset:.65}, {transform:T(-4, 1, 0), opacity:1, offset:.8}, {transform:T(-10, .9, 0), opacity:0}], 560/sp, {ease:steps(10)}));
+  for(let i = 0; i < (t > 2 ? 2 : t > 1 ? 1 : 0); i++) ps.push(flyH('steam', c.x + (i ? 1 : -1)*px*2, cy - px*4, px, [{transform:'translateY(0px) scale(.6)', opacity:0}, {transform:`translateY(${(-c.h*.1).toFixed(0)}px) scale(1)`, opacity:.9, offset:.35},
+    {transform:`translateY(${(-c.h*.28).toFixed(0)}px) scale(1.2)`, opacity:0}], 460/sp, {ease:steps(7), delay:(140 + i*90)/sp}));
+  if(t > 1) [-1, 1].forEach(s=> ps.push(flyH('zig', c.x + s*c.w*.56, c.y, px + 1, [{transform:`scaleX(${s}) scale(.6)`, opacity:0}, {transform:`scaleX(${s}) scale(1)`, opacity:1, offset:.2}, {transform:`translateX(${s*3}px) scaleX(${s})`, opacity:.35, offset:.45},
+    {transform:`translateX(0px) scaleX(${s})`, opacity:1, offset:.7}, {transform:`scaleX(${s}) scale(.8)`, opacity:0}], 420/sp, {ease:steps(6), delay:80/sp})));
+  return all(ps); };
+// Field Breaker: a broom sweeps across the card, dust kicks off it, a pause mark pops on each Environment card (High three and a crack each, Medium two, Low
+// none); with no Environment card on screen the mark pops over the unit (≤ 640 ms)
+M.fieldSnap = function(el, envs, o){ o = o || {}; const c = begin(el); if(!c) return NONE(); const px = pxFor(c.w), sp = speedOf(o), t = tierOf(o), ps = [];
+  squash(pipH(el, 'fieldBreaker'), sp);
+  const S = (k, r)=> `translate(${(c.w*.3*k).toFixed(0)}px, ${(-Math.abs(k)*4).toFixed(0)}px) rotate(${r}deg)`;
+  ps.push(flyH('broom', c.x, c.y - c.h*.1, px + 2, [{transform:S(-1, -50), opacity:0}, {transform:S(-.8, -40), opacity:1, offset:.15}, {transform:S(.8, 35), opacity:1, offset:.8}, {transform:S(1, 45), opacity:0}], 380/sp, {ease:steps(8)}));
+  for(let i = 0; i < (t > 2 ? 2 : t > 1 ? 1 : 0); i++) ps.push(flyH('dust', c.x + c.w*.3, c.y + c.h*(.05 + i*.18), px, [{transform:'translate(0px, 0px) scale(.5)', opacity:0}, {transform:'translate(5px, -2px) scale(1)', opacity:.95, offset:.3},
+    {transform:`translate(${(c.w*.3).toFixed(0)}px, -8px) scale(1.4)`, opacity:0}], 360/sp, {ease:steps(6), delay:(220 + i*40)/sp}));
+  if(t < 2) return all(ps);
+  const marks = (envs || []).filter(e=> e && e.isConnected).slice(0, t > 2 ? 3 : 2).map(e=> centre(e)).filter(b=> b.w);
+  if(!marks.length) marks.push({x:c.x, y:c.y - c.h*.5 - px*4, w:0, unit:true});
+  marks.forEach((b, i)=>{ ps.push(flyH('pause', b.x, b.y, px + 1, POP(.3, -6), 440/sp, {ease:steps(7), delay:(200 + i*80)/sp}));
+    if(t > 2 && !b.unit) ps.push(flyH('crack', b.x, b.y, px, [{transform:'scale(.6)', opacity:0}, {transform:'scale(1.1)', opacity:.9, offset:.3}, {transform:'scale(1)', opacity:0}], 360/sp, {ease:steps(5), delay:(240 + i*80)/sp})); });
+  return all(ps); };
+// Broodmother: a silk thread runs from the keeper to the unit an ability made, a web blooms under it, two glints (High; Medium the thread and web, Low the web)
+M.broodTend = function(keeper, newborn, o){ o = o || {}; const b = begin(newborn); if(!b) return NONE(); const px = pxFor(b.w), sp = speedOf(o), t = tierOf(o), ps = [];
+  const a = keeper && keeper.isConnected && keeper !== newborn ? centre(tileOf(keeper)) : null; let d0 = 0;
+  squash(pipH(keeper, 'broodkeeper'), sp);
+  if(t > 1 && a && a.w){ const dx = b.x - a.x, dy = b.y - a.y, ang = (Math.atan2(dy, dx)*180/Math.PI).toFixed(1), e = layer('fxv-box fxv-f12-thread fxv-h-silk fxv-h'); d0 = 200;
+    e.style.setProperty('left', a.x + 'px'); e.style.setProperty('top', (a.y - 1) + 'px'); e.style.setProperty('width', Math.hypot(dx, dy).toFixed(0) + 'px');
+    ps.push(play(e, [{transform:`rotate(${ang}deg) scaleX(0)`, opacity:1}, {transform:`rotate(${ang}deg) scaleX(1)`, opacity:1, offset:.45}, {transform:`rotate(${ang}deg) scaleX(1)`, opacity:0}], 460/sp, {ease:'ease-out'})); }
+  ps.push(flyH('web', b.x, b.y + b.h*.1, px, [{transform:'scale(.3) rotate(-20deg)', opacity:0}, {transform:'scale(1.15) rotate(0deg)', opacity:.95, offset:.35}, {transform:'scale(1) rotate(5deg)', opacity:.85, offset:.7}, {transform:'scale(1.3) rotate(8deg)', opacity:0}], 480/sp, {ease:steps(8), delay:d0/sp}));
+  if(t > 2) [-1, 1].forEach((s, i)=> ps.push(flyH('glintG', b.x + s*b.w*.28, b.y - b.h*.15, px, POP(.3, -6), 280/sp, {ease:steps(5), delay:(d0 + 160 + i*50)/sp})));
+  return all(ps); };
+// the events (rm: the reduced-motion pass). True for a Coffee frenzy (onEvent then skips Twin Strike's blades). Each look once an event object.
+const H_SEEN = new WeakSet();
+function vfxhEvent(ev, env, o, rm){
+  if(!ev || H_SEEN.has(ev)) return false; const T = ev.type, el = env.el;
+  if(T === 'statusFx' && ev.kind === 'poison' && ev.via === 'barbs' && ev.targetUid != null){ H_SEEN.add(ev); const s = el(ev.attUid), t = el(ev.targetUid); if(!t) return false; // its cue: the game's poison branch
+    if(rm) M.vfxgFlash([s ? stillH(s, 'poisonBarbs') : tileOf(t)], '#7be35a'); else tick(()=> M.barbsPrick(s, t, o)); return false; }
+  if(T === 'sk2' && ev.kind === 'disarm' && ev.uid != null){ H_SEEN.add(ev); const th = el(ev.uid); if(!th) return false; // its cue: the game's sk2 branch
+    if(rm){ M.vfxgFlash([stillH(th, 'pickpocket', 'disarm')], '#ffcf4a'); return false; }
+    let from = ev.targetUid != null ? el(ev.targetUid) : null;
+    if(!from && ev.slot != null){ const pid = isMine(ev.targetSide) ? 1 : 2; from = document.querySelector(`#battlefieldEl [data-w2cell="${pid}:s${ev.slot}"]`); }
+    tick(()=> M.pocketSnatch(th, from, o)); return false; }
+  if((T === 'statusFx' && ev.kind === 'coffee' && ev.twice) || (T === 'frenzy' && ev.coffee)){ H_SEEN.add(ev); const u = ev.attUid, a = u != null ? el(u) : null; // its cue: the game's coffeeTone
+    if(a && env.once('fxv-coffee' + u)){ if(rm) M.vfxgFlash([stillH(a, 'coffee')], '#c8925a'); else tick(()=> M.coffeeJolt(a, o)); }
+    return T === 'frenzy'; }
+  if(T === 'fieldBreak' && ev.uid != null){ H_SEEN.add(ev); // after the card lands; its cue: the game's fieldBreak branch
+    env.at(rm ? 0 : 340, ()=>{ const u = el(ev.uid); if(!u || !u.isConnected) return; if(rm){ M.vfxgFlash([stillH(u, 'fieldBreaker')], '#bfe0ff'); return; }
+      M.fieldSnap(u, [...document.querySelectorAll('#fieldCondCard .env-card, .field-weather.env-card')], o); }); return false; }
+  if(T === 'namedBuff' && ev.broodkeeper && ev.targetUid != null){ H_SEEN.add(ev); // after the new unit lands; its cue: the game's namedBuff branch
+    env.at(rm ? 0 : 320, ()=>{ const t = el(ev.targetUid); if(!t || !t.isConnected) return; const k = el(ev.attUid);
+      if(rm) M.vfxgFlash([k ? stillH(k, 'broodkeeper') : tileOf(t)], '#f2f2ff'); else M.broodTend(k, t, o); }); return false; }
   return false;
 }
 })(typeof window !== 'undefined' ? window : globalThis);
