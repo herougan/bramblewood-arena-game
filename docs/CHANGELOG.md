@@ -1,3 +1,9 @@
+## 2026-12-10 Package RD5 (redesign balance pass) - 13 redesigned cards retuned from card power, skill prices confirmed, road re-measured
+- **Owner 12-10 00:23:** "redesign, rebalance, reassign ALL the cards". Branch `rd5` (preview, not main). Report: `docs/design/redesign-1210/rd5-report.md`.
+- **Card power** (v3, 400 games, against the rarity band) of the 71 changed Maps 0-20 / unlisted cards: 24 in band / 37 weak / 10 strong -> 34 / 32 / 5 (`docs/balance/rd5/card-power-rd5-2026-12-10.json`).
+- **Retunes, stats only, inside both caps at every level:** Myxozoan 2/4, Roadrunner 2/6, Flashlight Fish 3/7, Leopard Slug 2/8, Red-backed Salamander 2/5 (owner card, Nursing 2 kept) cut; Puddle Hopper 2/6, Thorn Shrike 3/7, Millipede 3/14, Orb-weaver 2/11, Jackrabbit 2/7, Blowfly Maggots 5/13, Border Collie 3/14, Bison 3/11 lifted (`tools/rd5/retunes_2026_12_10.json`).
+- **Prices unchanged:** Stealth 7.27 [5.76, 8.82] and Foraging 1 1.97 [1.44, 2.55] measured at bramble 15 against 6.88 / 1.68. Stealth cards read weak in card power because it plays 30-Health brambles.
+- **Road Maps 0-20** (tag `rd5`, 100 games): 77 / 151 in band, 90 within 10, 19 beyond 20 (rdafter 76 / 91 / 20, rel1209 78 / 90 / 24).
 ## 2026-12-10 Package RD34 (Maps 21-40 redesign) - 35 cards redesigned or given their map's premiere, 3 list moves
 - **Owner 12-10 00:23:** "redesign, rebalance, reassign ALL the cards". Branch `rd34` (preview, not main). Report: `docs/design/redesign-1210/rd34-report.md`.
 - **Premiere carriers** (SKDIST3, sheet numbers): Freeze 21 Red Crossbill, Immolation 24 Cinder Stoker, Smoke Bomb 27 Mountain Goat, Devour / Rainmaker 28 Tusked Vanguard / Rainmaker Frog, Helmet + Formation 30 Armored Mastiff, Excavate / Stem 31 Prospector Mole / Cave Olm, Mimic / Boomerang 33 Piranha / Hoatzin, Relict 35 Aye-aye, Chilli 37 Chilli Parrot, Earthquake 39 Thunder Lizard, Fortify / Loyal 40 Bighorn Sheep / Fumarole Ibex.
