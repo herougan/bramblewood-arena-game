@@ -1,0 +1,576 @@
+Status	Name	Key	Type	Effect	Cards	First map	Notes
+In game (on cards)	Ambush	ambush	passive	When an enemy unit enters the slot facing it (played, spawned or moved in), deal 3 damage to it.	22	0	cost 0.59 × N 1.268
+In game (on cards)	Amore	amore	passive	Arriving with another of your Amore units of its Type, both fall in love: +0/+3 and Regenerate 3.	1	0	cost 0
+In game (on cards)	Amplifier	amplifier	passive	Its adjacent allies have +1 on each skill number, up to +2.	1	0	cost 0.26 × N
+In game (on cards)	Anchor	anchor	passive	Nothing can move it: no push, pull, swap, Wave, Tornado or Restless step.	6	0	cost 0.5
+In game (on cards)	Armor	armor	passive	Takes N less damage from every swing, arrow and spit but magic (never below 0). Magic goes past it.	75	0	cost 2.33 × N 0.668
+In game (on cards)	Arrow	arrow	passive	While Ready, shoot the enemy facing it (or the nearest) for N damage every upkeep.	22	0	cost 4.26 × N 0.556
+In game (on cards)	Arrow (Flaming)	fireArrow	passive	While Ready, shoot the enemy facing it (or the nearest) for N fire damage every upkeep.	6	0	cost 6.56 × N 0.294
+In game (on cards)	Assault	assault	passive	+2 Attack on its own attacks, not on counterattacks.	1	0	cost 3.39 × N
+In game (on cards)	Backstab	backstab	passive	Attacks the nearest enemy unit, never the bramble. +2 damage when that unit is worse at combat.	6	0	cost 0.0273 × N 3.578
+In game (on cards)	Bleed	bleed	passive	Every melee hit it lands adds N Bleed.	29	0	cost 2.89 × N 0.753
+In game (on cards)	Blood Tithe	bloodTithe	passive	When played, deal 2 damage to a random ally (your bramble if there is none).	1	0	cost -1.2 × N
+In game (on cards)	Bloom	bloomCopy	passive	Each Ready round its conditions hold: a copy with +1/+1 grows in an adjacent slot.	5	0	cost 0
+In game (on cards)	Bola	bola	passive	Each Ready round: a 1-damage bola; the unit hit is Pinned next turn (no swing, move or dodge).	4	0	cost 2
+In game (on cards)	Bulldoze	bulldoze	passive	Its swing ploughs on to the centre: every enemy on the way takes the full hit.	6	0	cost 2.23 × N 0.243
+In game (on cards)	Carnage	carnage	passive	While it has seen 3 or more enemy units die (since it came onto the field): +2/+2.	3	0	cost 1.68
+In game (on cards)	Carrion	carrion	passive	When any other unit dies: heals 1.	11	0	cost 1.34
+In game (on cards)	Cast Darkness	castDarkness	passive	On Emerge: Darkness falls on the field while it lives.	1	0	cost 0.54
+In game (on cards)	Chained	chained	passive	1 chains, 1 Armor each. It can't act until all break; each point of a hit breaks one.	1	0	cost 0
+In game (on cards)	Changeling	changeling	passive	Shares a type with every unit. The enemy sees it in disguise.	4	0	cost 0.96
+In game (on cards)	Chilli	chilli	passive	When first Ready: +2 Attack and fire attacks, but it takes 1 damage every upkeep.	1	0	cost 2
+In game (on cards)	Cleave	sweep	passive	Also deals 1 damage to the units beside its target.	14	0	cost 3.59 × N 0.501
+In game (on cards)	Coffee	coffee	passive	Every 2 turns: acts twice, then Stunned for a round.	2	0	cost 2.29 × N -1
+In game (on cards)	Confuse	confuse	passive	Its hits can Confuse the target.	3	0	cost 1.69
+In game (on cards)	Constrict	strangle	passive	Its hits Bind the target for a round and squeeze it for 2.	7	0	cost 4.21 × N 0.405
+In game (on cards)	Coppice	coppice	passive	Each round it takes no damage, you gain 1 Lumber at the start of the next.	2	0	cost 1.1 × N
+In game (on cards)	Core Evil	coreEvil	passive	When pitched, gain 1 Darkness.	1	0	cost 2
+In game (on cards)	Corrode	corrode	passive	Its hits leave Corrode N: N less Attack, fading 1 a round after the last hit.	3	0	cost 1.64 × N 0.8
+In game (on cards)	Counterattack	counterattack	passive	When hit, strikes the enemy facing it. Attacks on its own only if no enemy faces it.	1	0	cost 0.0
+In game (on cards)	Crab Claws	crabClaws	passive	Pinches a random enemy to its left or right, never the one in front; with none, the bramble.	7	0	cost 0.1
+In game (on cards)	Crepuscular	crepuscular	passive	By day: +0/+0. At night: +0/+0. Twilight brings both.	1	0	cost 0.99
+In game (on cards)	Cull	hunter	passive	Its hits and shots deal 1 more to weak units (Attack 2 or less, Health 4 or less).	5	0	cost 0.51 × N -2.505
+In game (on cards)	Cure	cure	passive	Every upkeep, cure up to 1 Poison from your most poisoned unit. Poison only.	8	0	cost 0.5
+In game (on cards)	Darksight	darksight	passive	It can see in darkness.	12	0	cost 0.18
+In game (on cards)	Daunt	daunt	passive	When it attacks, the unit it hits loses N Attack until the end of next round. Stacks.	13	0	cost 1.72 × N 0.572
+In game (on cards)	Deadly Poison	greaterPoison	passive	Its hits turn the target's Poison into Deadly Poison and add 1 Deadly Poison.	2	0	cost 4.37 × N 0.378
+In game (on cards)	Decay	decay	passive	Its hits add N Decay.	1	0	cost 5.77 × N 0.254
+In game (on cards)	Defiance	defiance	passive	+1 Attack for every enemy unit that is of its chosen type.	1	0	cost 0
+In game (on cards)	Delivery	delivery	passive	When it becomes Ready: gain 1 Lumber, once.	20	0	cost 2.5 × N 0.26
+In game (on cards)	Delivery resource	deliveryRes	passive	Lumber	7	0	cost -1.56
+In game (on cards)	Desecrate	desecrate	passive	Its hits curse the ground: whoever stands there takes N damage every upkeep. Stacks.	1	0	cost 6.15 × N 0.305
+In game (on cards)	Devour	devour	passive	Once, using your play: drag a hand card onto it to eat it for +0/+0.	1	0	cost 2
+In game (on cards)	Diurnal	diurnal	passive	By day: +0/+0.	21	0	cost 0.55
+In game (on cards)	Dry	dry	passive	Takes half fire damage, and Scorching days can't touch it.	10	0	cost 4
+In game (on cards)	Durian	durian	passive	Every round, last: 1 in 2 it eats a durian for Thorns +1 (stacks).	1	0	cost 1.5
+In game (on cards)	Dynamite	dynamite	passive	A 3-upkeep fuse; at 0 it blows: 5 fire damage to every surrounding unit.	3	0	cost 2.34
+In game (on cards)	Earthquake	earthquake	evergreen	When played, deal N damage to every other unit without Flying, yours included.	2	0	cost 0.0815 × N 2.372
+In game (on cards)	Embrittle	brittle	passive	Its hits make the target Fragile for a round.	2	0	cost 2.74 × N 0.2
+In game (on cards)	Esprit	esprit	passive	+0/+0 whenever another of your Kin enters play.	8	0	cost 2.27 × N 0.572
+In game (on cards)	Evasive	evasive	passive	Dodges half of all single-target attacks and skills.	51	0	cost 0
+In game (on cards)	Evolute	evolute	passive	Play it onto your unit of a shared type: it adds that unit's stats and keeps its statuses.	3	0	cost -3.63
+In game (on cards)	Evolute Alpha	evoluteAlpha	passive	Play it onto your Evolute unit, or a Chrysalis, of a shared type. It adds that unit's stats.	3	0	cost 3 owner
+In game (on cards)	Evolute Omega	evoluteOmega	passive	Play it onto your Evolute Alpha unit of a shared type. It adds that unit's stats.	1	0	cost 3 owner
+In game (on cards)	Fast Forward	fastForward	passive	Takes N extra turns when it arrives.	1	0	cost 4.24 × N 0.802
+In game (on cards)	Fireball	fireball	passive	When Ready: a fireball hits a random enemy unit and the units beside it for 15 fire damage each.	1	0	cost 1.24
+In game (on cards)	Fletcher	fletcher	passive	Your units' arrows deal 1 more damage.	4	0	cost 3.19 × N
+In game (on cards)	Flying	flying	passive	Dodges half of all attacks from units without Flying.	165	0	cost 0
+In game (on cards)	Foraging	foraging	passive	+1 Berry each turn. 3 Berries heal your most hurt other ally 3.	25	0	cost 1.68 × N
+In game (on cards)	Forestry	forestry	passive	Every turn while Ready: gain 1 Lumber.	2	0	cost 3
+In game (on cards)	Fork	fork	passive	Strikes up to 2 adjacent enemies in front of this unit	3	0	cost 4.95
+In game (on cards)	Fragile	fragile	passive	Takes double damage.	1	0	cost 0
+In game (on cards)	Freeze	freeze	passive	Its hits can Freeze the target.	2	0	cost 2.88
+In game (on cards)	Frostbite	frostbite	passive	Each time frost chills it, it gains +N/+N for good.	9	0	cost 0.19 × N 0.796
+In game (on cards)	Full Moon	fullMoon	passive	The first full moon over it: +3/+3 for the rest of the fight.	2	0	cost 4
+In game (on cards)	Gash	gash	passive	When played, add N Bleed to the enemy facing it.	4	0	cost 0.46 × N 1.622
+In game (on cards)	Guardian	guardian	passive	Takes the plain attacks aimed at its adjacent allies (not the bramble).	61	0	cost 0.0
+In game (on cards)	Hatchling	hatchling	passive	An evolute played onto it gains +1/+2. From Level 1.	20	0	cost 0
+In game (on cards)	Hoard	hoard	passive	+1/+1 for every 3 Lumber you hold.	5	0	cost 1 × N
+In game (on cards)	Ice Arrow	iceArrow	passive	While Ready, every upkeep: shoots 2 cold damage at the foe facing it (or nearest), and it Freezes.	3	0	cost 5.25 × N 0.631
+In game (on cards)	Illuminate	illuminate	passive	Lights up the dark: your units don't miss in darkness, and nor does the enemy unit facing it.	12	0	cost 0.81
+In game (on cards)	Immolation	immolation	passive	Every upkeep: N fire damage to adjacent units and the enemy facing it.	3	0	cost 0.0
+In game (on cards)	Immunity	immunity	passive	It can't be Poisoned or catch Decay, Toxin or other sickness.	3	0	cost 0.3
+In game (on cards)	Inherent Darkness	inherentDarkness	passive	While Ready, gain N Darkness every upkeep.	1	0	cost 2
+In game (on cards)	Inspiring	inspiring	passive	Attacking gives adjacent allies N Inspiration: +1 Attack each on every hit of their next turn.	19	0	cost 3.96 × N 0.576
+In game (on cards)	Intimidate	intimidate	passive	The enemy facing it attacks for 2 less.	15	0	cost 2.27 × N 0.793
+In game (on cards)	Invisible	invisible	passive	Can't be found for its first 2 rounds, or until it attacks.	5	0	cost 1.05 × N 0.645
+In game (on cards)	Irradiated	irradiated	passive	Every upkeep: gives N Irradiation to adjacent units and the enemy facing it, and 1 to itself.	2	0	cost -2
+In game (on cards)	Kinship	kinship	passive	All your units of its chosen type get +X/+Y (itself too). Stacks.	6	0	cost 3
+In game (on cards)	Leech	sap	passive	Heals for the damage its hits deal.	10	0	cost 2.3
+In game (on cards)	Lightning	lightning	passive	When played, deal N lightning damage to a random enemy unit, +1 for every 4 Prayer (none to a bramble: it can't be shocked).	2	0	cost 2
+In game (on cards)	Lone Wolf	loneWolf	passive	+0/+0 for each empty slot within 2 of it, and +0/+0 more when all 4 are empty.	7	0	cost 3.68
+In game (on cards)	Magic	magic	passive	Its attacks deal magic damage.	1	0	cost 0
+In game (on cards)	Magic Armor	magicArmor	passive	Each magic hit on it deals 1 less. Other hits ignore it.	1	0	cost 0.1 × N
+In game (on cards)	Meteor	meteor	passive	When Ready: a meteor hits a random enemy column for 20 (5 beside it); the crater burns 2 rounds.	1	0	cost 2
+In game (on cards)	Mighty	mighty	passive	Deals double damage.	6	0	cost 4.79
+In game (on cards)	Mimic	mimic	passive	When it enters play, it copies a random ally: its skills, and the higher of each stat.	1	0	cost 5 owner
+In game (on cards)	Molting	molting	passive	Every 2 rounds: +1/+1 for good, but +1 Wait.	1	0	cost 3
+In game (on cards)	Momentum	momentum	passive	+N Attack every time it kills a unit.	7	0	cost 1.5
+In game (on cards)	Mountain Climber	mountainClimber	passive	Field and terrain hazards pass it by.	7	0	cost 4
+In game (on cards)	Natural Leader	leader	passive	Can be your Leader.	16	0	cost 0.1
+In game (on cards)	Nocturnal	nocturnal	passive	At night: +0/+0.	48	0	cost 0.53
+In game (on cards)	Nova	nova	evergreen	When it dies, every enemy unit takes 3 magic damage.	1	0	cost 1.25 × N 1.017
+In game (on cards)	Nursing	nursing	passive	Every upkeep, heal a random hurt ally for 2.	13	0	cost 2.91 × N 0.65
+In game (on cards)	Offspring	offspring	passive	On arrival, pays 1 Lumber for 1 copies at half Attack and Health, Wait 1. No Lumber, no copies.	4	0	cost 0
+In game (on cards)	Pack	pack	passive	Pack units of its type side by side each get +1/+1 per Pack point in the chain.	13	0	cost 4.36 × N 0.576
+In game (on cards)	Parasite	parasite	passive	Can be played onto an enemy unit in reach. It feeds on it each round: its Attack in damage.	8	0	cost -2.66
+In game (on cards)	Penance	penance	passive	When played, deal 3 damage to your own bramble.	1	0	cost -0.25 × N
+In game (on cards)	Pickpocket	pickpocket	passive	On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.	1	0	cost 0.02
+In game (on cards)	Pierce	pierce	passive	Its melee hits ignore N Armor.	40	0	cost 0.23 × N 0.362
+In game (on cards)	Plenty	plenty	passive	While you hold 4 or more cards: +1/+1.	2	0	cost 0.45
+In game (on cards)	Plunder	plunder	passive	When its swing lands: steal up to 1 Gold.	8	0	cost 1 × N
+In game (on cards)	Poison Barbs	poisonBarbs	passive	Each unit that swings at it gets 1 Poison. Like Thorns, it can't be redirected.	11	0	cost 2.9 × N 1.078
+In game (on cards)	Poison Gas	poisonGas	evergreen	When played, every enemy unit gets 2 Poison.	1	0	cost 3.1
+In game (on cards)	Poison Spit	poisonBolt	passive	While Ready, spit poison at the enemy facing it (or the nearest): 2 Poison every upkeep.	3	0	cost 3.53
+In game (on cards)	Poisonous	poisonous	passive	When an enemy unit kills it, or a unit devours it, that unit gets 2 Poison.	2	0	cost 0.8 × N
+In game (on cards)	Pounce	pounce	passive	When played: 1 damage to the foe facing it, else one beside it, else the bramble.	57	0	cost 1.66 × N 0.833
+In game (on cards)	Prayer	prayer	passive	Gains 1 📿 Prayer a turn as tokens; they go if it leaves the field.	7	0	cost 0.9
+In game (on cards)	Prayer Ward	prayerWard	passive	Armor 1 while it holds Prayer tokens.	1	0	cost 1.3 × N
+In game (on cards)	Primed	primed	passive	Its triggers work even while Waiting, Stunned, Frozen or Asleep.	1	0	cost 0
+In game (on cards)	Psychic	psychic	passive	Its hits also deal 1 psychic damage, through Armor, Shield, Shell and Ghost. Elementals and Plants are immune.	1	0	cost 2.59 × N 0.776
+In game (on cards)	Puncture	puncture	passive	Each melee hit also deals N damage to the enemy bramble.	3	0	cost 4.6 × N 0.626
+In game (on cards)	Rage	rage	passive	Below half Health: double Attack and takes half damage.	3	0	cost 3.01
+In game (on cards)	Rainmaker	rainmaker	evergreen	When played, Spring Rain falls for 3 rounds (every unit heals 2 a round).	1	0	cost 0
+In game (on cards)	Rampart	rampart	passive	Takes half (rounded up) of each hit on your bramble from its column or beside it.	2	0	cost 0.49
+In game (on cards)	Reach	reach	passive	Flying can't dodge it. With no foe opposite, it strikes a foe in the lane beside it instead of the bramble.	18	0	cost 1
+In game (on cards)	Recoil	recoil	passive	Each attack also deals N damage to itself.	6	0	cost -1.78 × N 0.738
+In game (on cards)	Regenerate	regen	passive	Heals N every upkeep.	27	0	cost 2.3 × N 0.333
+In game (on cards)	Relic	relic	passive	When it dies, leaves a 1/1 Relic in its slot with its plain keywords.	5	0	cost 1.52
+In game (on cards)	Relict	relict	passive	Field effects and field-wide skills pass it by, good and bad.	1	0	cost 1.24
+In game (on cards)	Remember	remember	passive	In your Removal Zone: at upkeep, spend N Echoes to return with +N/+N.	4	0	cost 4.63 × N -1.033
+In game (on cards)	Render	render	passive	When played, the enemy facing it loses 1 Attack.	2	0	cost 1.1 × N
+In game (on cards)	Revive	revive	passive	When played: Revive 1: that many random creature cards return from your graveyard beside it, as real cards.	1	0	cost 6.3 × N
+In game (on cards)	Ritual	ritual	passive	Can't act or be attacked until 0 units perish, you draw 0 cards and deal 0 bramble damage.	1	0	cost -9
+In game (on cards)	Sacrifice	sacrifice	passive	A Dark Summon played onto it costs N less, and this unit perishes.	2	0	cost 0.0
+In game (on cards)	Scavenge	scavenge	passive	When a surrounding unit dies, +1 scavenge points. Every 3 points: 1 Lumber.	1	0	cost 2.99 × N 0.227
+In game (on cards)	Sequestration	sequestration	passive	Its hit steals the target's status skills until the end of next round.	2	0	cost 0.43
+In game (on cards)	Shade	shade	passive	At night or in darkness: half damage from non-magic attacks.	2	0	cost 0
+In game (on cards)	Shield	shield	passive	Arrives with 1 Shield: temporary Health that soaks damage first.	5	0	cost 0
+In game (on cards)	Shore Up	shoreUp	passive	When it is hit and survives, the allies beside it gain Shield 1.	2	0	cost 2.2
+In game (on cards)	Siege	siege	passive	Deals 2 more damage to Structures and to the enemy bramble.	10	0	cost 1.07
+In game (on cards)	Sleeping Powder	sleepPowder	passive	Each turn, after the arrows: Sleep 1 on the enemy in front or nearest, if awake. No damage.	2	0	cost 4.42 × N 0.42
+In game (on cards)	Slow	slow	passive	Acts last among units of the same Speed. Two Slow units take turns as usual.	7	0	cost 0.85
+In game (on cards)	Smoke Bomb	smokeBomb	passive	Each round, 1 in 2: smoke-bombs a random unit. Allies hide in Smoke; enemies are Blinded.	3	0	cost 0.8
+In game (on cards)	Snipe	snipe	passive	While Ready, if nothing faces it, shoot a random enemy unit for 1 every upkeep.	6	0	cost 1 × N
+In game (on cards)	Stagger	stagger	passive	Its hits can Stagger the target.	1	0	cost 1.29
+In game (on cards)	Stampede	overwhelm	passive	Damage left over from a kill carries on into the enemy bramble.	23	0	cost 0.33
+In game (on cards)	Stealth	stealth	passive	Always attacks the enemy bramble.	10	0	cost 6.88
+In game (on cards)	Stem	stem	passive	An evolute played onto it gains +1/+2.	2	0	cost 2
+In game (on cards)	Stem	stemGrant	passive	An evolute played onto it gains n.	1	0	cost 0.5
+In game (on cards)	Storm	storm	passive	In a storm: +2/+0.	2	0	cost 0.51
+In game (on cards)	Storm	stormGrant	passive	In a storm: n.	1	0	
+In game (on cards)	Sturdy	sturdy	passive	Takes half damage.	16	0	cost 2.81
+In game (on cards)	Supreme	supreme	passive	Its attacks are magic and crush Armor, shields and Ward. Takes half from non-magic damage.	6	0	cost 5 owner
+In game (on cards)	Supreme Tide	supremeTide	passive	A Tide unit: +2 Attack and +2 Armor every round, Flood or Ebb. Tide effects can't take them away.	1	0	cost 4 owner
+In game (on cards)	Swarm	swarm	passive	+1 Attack for every ally that shares a type with it.	20	0	cost 3.13
+In game (on cards)	Swift	swift	passive	Always attacks first, and dodges half the attacks from units without Swift.	22	0	cost 0
+In game (on cards)	Taunt	taunt	passive	Enemies facing it or beside that column must attack it.	11	0	cost 0.4
+In game (on cards)	Thanatosis	thanatosis	passive	First time at 0 Health it plays dead: grey for a round, then floats up at 1 Health.	5	0	cost 2.0
+In game (on cards)	Thorns	thorns	passive	Melee attackers take N damage.	32	0	cost 3.22 × N 0.658 owner
+In game (on cards)	Tide	tideGrant	passive	On Flood and on Ebb it has the skills in its braces; at High Tide, both.	2	0	cost 1
+In game (on cards)	Tide	tide	passive	Flood: +1 Attack. Ebb: +1 Armor.	125	0	cost 0.5 × N 0.9
+In game (on cards)	Timbered	timbered	passive	While you hold 3 or more Lumber: .	2	0	cost 0.5
+In game (on cards)	Transform	transform	passive	The first time Night holds, it gains n for the rest of the fight.	1	0	
+In game (on cards)	Trap	trap	passive	When played, trap the empty enemy slot facing it: the next card played there takes 5 damage.	7	0	cost 0.4 × N 1.247
+In game (on cards)	True Sight	keenEye	passive	Sees and hits Invisible units; reveals fog.	2	0	cost 0.34
+In game (on cards)	True Strike	trueStrike	passive	Its attacks never miss.	1	0	cost 1.5
+In game (on cards)	Twin Strike	twinStrike	passive	Attacks twice.	8	0	cost 7.75
+In game (on cards)	Undead	undead	passive	When it first dies, it returns as a token with 1 Health, no statuses. A token leaves no card.	1	0	cost 2.27
+In game (on cards)	Usurper	usurper	passive	While the enemy leader is on the field: +0/+0. If it kills the crowned King, it steals the Crown.	1	0	cost 0
+In game (on cards)	Venomous	poison	passive	Every melee hit it lands adds N Poison.	40	0	cost 2.72 × N 0.805
+In game (on cards)	Volley	volley	evergreen	While Ready, every other upkeep, shoot every enemy unit for 1 damage.	2	0	cost 5.77 × N 0.638
+In game (on cards)	War Banner	banner	passive	Your other units have +1 Attack while it lives.	1	0	cost 5 × N
+In game (on cards)	Wave	wave	passive	Hits push the target 1 column either way; crashing into a unit deals 1 to both.	9	0	cost 2.15
+In game (on cards)	Web	web	passive	Its hits Web the target for 1 round.	6	0	cost 0.97
+In game (on cards)	Wilting	wilting	passive	Each time it is hit, it loses 1 Attack for good.	1	0	cost 1
+In game (on cards)	Wither	wither	passive	Its hits wither: -N max Health a round for 3 rounds, and no healing meanwhile.	1	0	cost 3.57 × N 0.578
+In game (on cards)	Worship	worship	passive	+1 Attack for every 3 Prayer you have.	2	0	cost 0
+In game (on cards)	Wound	wound	passive	Its hits stop healing for 1 round.	3	0	cost 0.5 × N
+In game (on cards)	Chrysalis	chrysalis	passive	A Stem an Evolute Alpha can be played straight onto. The evolute gains +1/+2.	1	5	cost 0
+In game (on cards)	Dogfighter	dogfighter	passive	Its hits and shots deal 1 more to Flying and Mach units.	4	5	cost 0.35 × N
+In game (on cards)	King Slayer	kingSlayer	passive	Deals 1 bonus damage on every hit against Royalty, a King or the crowned unit.	1	5	cost 0
+In game (on cards)	Detonate	detonate	passive	Its hits make the target's Poison tick 1 times at once, each tick taking a counter off.	2	7	cost 0.18 × N
+In game (on cards)	Electricity	electricity	passive	Its hits arc to a unit adjacent to the target for 1 lightning damage.	8	7	cost 2.89 × N 0.696
+In game (on cards)	Enfeeble	enfeeble	passive	Its hits make the target Feeble (deals half) for a round.	3	7	cost 2.1 × N 0.2
+In game (on cards)	Exploit	exploit	passive	Its hits put 2 Exploit tokens on the target: each later hit on it deals 1 more.	5	7	
+In game (on cards)	Field Breaker	fieldBreaker	evergreen	When played, the field's round effects stop for 2 rounds.	1	7	cost 0
+In game (on cards)	Nocturnal	nocturnalGrant	passive	At night it has n instead of a plain bonus.	2	7	cost 2
+In game (on cards)	Poison Powder	poisonPowder	passive	Each turn, after the arrows: 2 Poison on the enemy in front or nearest. No damage.	4	7	cost 4.22 × N 0.852
+In game (on cards)	Progeny	onDeathSpawn	passive	When it dies, new units take its place.	5	7	cost 5.07
+In game (on cards)	Proliferate	proliferate	passive	Each round, an Poisoned enemy passes 1 Poison to a unit adjacent to it.	1	7	cost 6.1 × N
+In game (on cards)	Spark	shockBolt	passive	While Ready, every upkeep: 2 lightning damage to the foe facing it (or nearest), and Shocks it.	2	7	cost 3
+In game (on cards)	Spawner	spawner	passive	While Ready, it spawns N into the free slot nearest it every turn.	1	7	
+In game (on cards)	Stun	stunOnHit	passive	Its hits have a 1 in 3 chance to Stun the target for 1 round.	1	7	cost 2.22
+In game (on cards)	Weaken	weaken	passive	Its hits take 1 Attack from the target for good.	4	7	cost 2.64 × N 0.318
+In game (on cards)	Brood	brood	passive	When it arrives, a 1/1 copy of it (Wait 1, every skill but Brood) hatches beside it.	1	8	cost 3.2 × N 0.949
+In game (on cards)	Broodmother	broodkeeper	passive	Your units made by abilities arrive with +1/+1.	1	8	cost 0.12 × N
+In game (on cards)	Loyal	loyal	passive	While an ally leader is on the field: +0/+0.	5	8	cost 0
+In game (on cards)	Loyal	loyalGrant	passive	While an ally leader is on the battlefield, it has n.	3	8	cost 0
+In game (on cards)	Octolash	octolash	passive	Hits the 8 nearest enemy units with full Attack.	2	8	cost 7.14
+In game (on cards)	Water Bolt	waterBolt	passive	While Ready, every upkeep: 1 water damage to the foe facing it (or nearest), and makes it Wet.	1	12	cost 0.5
+In game (on cards)	Anadromous	anadromous	passive	Tide map: salt water +1/+1 and Tide; fresh water leaves a Tide Fry at death. No Tide: +0/+1.	1	13	cost 1.4
+In game (on cards)	Expose	expose	passive	Its hits strip the target's hiding for 2 rounds: Invisible, Evasive, Smoke and Shadow stop working.	14	13	cost 0.09
+In game (on cards)	Ghost	ghost	passive	Normal attacks pass through it; other elements deal half, magic full. It can't Bleed.	1	13	cost 1
+In game (on cards)	Hemorrhage	hemorrhage	passive	Its hits double the Bleed the target already has.	1	13	cost 0.0
+In game (on cards)	Herbalist	herbalist	passive	Every heal on your units heals 1 more.	3	13	cost 1 × N 0.431
+In game (on cards)	Pack Leader	packLeader	passive	Links all your Pack units of its type into one chain, side by side or not, and adds +2/+2.	2	13	cost 0
+In game (on cards)	Reflect	reflect	passive	Shots aimed at it (arrows, bolts, missiles, fireballs) bounce off and hit a random enemy unit.	1	13	cost 0.59
+In game (on cards)	Shadow	shadow	passive	At night or in darkness: attacks at it miss 1 in 2 (not magic).	1	13	cost 0
+In game (on cards)	Shell	shell	passive	Each round, when first hit: +N Armor until the round ends.	2	13	cost 0.37 × N 0.62
+In game (on cards)	Shock	shock	passive	Its hits can Shock the target.	1	13	cost 0.93
+In game (on cards)	Slash & Burn	slashBurn	passive	When it kills a unit, the next enemy card played there takes 3 fire damage.	1	13	cost 0.45
+In game (on cards)	Trident	trident	passive	One three-pronged swing straight ahead: full Attack in front, half to the units on its left and right.	1	13	cost 2.28
+In game (on cards)	Tsunami	tsunami	evergreen	When it arrives, every enemy unit gets +1 Wait; non-swimmers take N water damage. Starts the Tide.	2	13	cost 4.17
+In game (on cards)	Diurnal	diurnalGrant	passive	By day it has n instead of a plain bonus.	2	19	cost 0.5
+In game (on cards)	Tangleweed	tangle	passive	Its hits Bind the target: it can't attack for 1 round.	3	20	cost 2.48
+In game (on cards)	Archer	archer	passive	Never attacks; each turn, after the swings, shoots a 2-damage arrow at the enemy in front or nearest.	1	21	
+In game (on cards)	Archer look	archerStyle	passive	Bow: it shoots an arrow	1	21	cost 6.45
+In game (on cards)	Cinder	fireBolt	passive	While Ready, spit fire at the enemy facing it (or the nearest) for 2 fire damage every upkeep.	3	21	cost 6.68 × N 0.344
+In game (on cards)	Crack	crack	passive	Its hits and shots strip up to 1 Shield first.	4	21	cost 0.3 × N
+In game (on cards)	Harden	harden	passive	Its hits make an ally beside it Sturdy (takes half) for a round.	3	21	cost 2.0 × N 0.2
+In game (on cards)	Heat	heat	passive	While the field is hot: +1/+0.	4	21	cost 1.2
+In game (on cards)	Ice	iceBolt	passive	While Ready, every upkeep: 2 cold damage to the foe facing it (or nearest), and it Freezes.	1	21	cost 4.7
+In game (on cards)	Kin Rally	kinRally	passive	When you play one of its Kin, that unit gets +1/+1.	2	21	
+In game (on cards)	Landslide	landslide	passive	When it dies, deal 1 damage to the enemy facing it and the enemies beside that one (not Flying).	1	21	cost 2
+In game (on cards)	Pack Howl	packHowl	passive	When you play a Wolf, the enemy facing it Bleeds 1.	1	21	
+In game (on cards)	Paralysis Powder	paralysisPowder	passive	Each turn, after the arrows: Stun 1 on the enemy in front or nearest, if not stunned. No damage.	2	21	cost 4.72 × N 0.24
+In game (on cards)	Pulverise	pulverise	passive	Ignores Armor, double damage to Structures. A landed swing breaks the target's Armor, Magic Armor and equipment.	2	21	cost 0.26
+In game (on cards)	⬆️ Prepare	prepare	passive	When played, a random waiting ally loses 1 Wait.	5	21	cost 2.0 × N
+In game (on cards)	⬆️ Rend	rendPlay	passive	When played, the enemy facing it is Vulnerable (takes double) for 1 rounds.	2	21	cost 1.0 × N 0.9
+In game (on cards)	Absolute Zero	absoluteZero	evergreen	When played, every enemy unit is Frozen for the round.	1	22	cost 1
+In game (on cards)	Fortify	fortify	passive	Your bramble gets it for the fight, even after this unit dies.	1	22	cost 9.06
+In game (on cards)	Rend	rend	passive	Its hits make the target Vulnerable (takes double) for 1 rounds.	2	22	cost 4.3 × N 0.3
+In game (on cards)	Hype	hype	passive	On Emerge, 1 ready allies with the most Attack act again right away.	1	23	cost 2.25 × N
+In game (on cards)	Fencing	fencing	passive	Its attacks can't be dodged by Evasive or Swift units.	1	24	cost 0
+In game (on cards)	Keen Sense	keenSense	passive	Darkness, Blind and Evasive (camouflage) don't make it miss grounded units; it can't be Blinded.	11	24	cost 0.27
+In game (on cards)	Frenzy	frenzy	passive	While it has any status, it attacks twice and each hit adds 1 Bleed.	2	26	cost 0.75
+In game (on cards)	Bulwark	bulwark	passive	As it arrives it builds 1 × Log Wall (0/5 each) in the free front-row slots nearest it.	2	28	cost 4.67 × N 0.62 owner
+In game (on cards)	Throng	throng	passive	While the field holds 10 or more units (both sides): +2/+2.	2	28	cost 5.12
+In game (on cards)	Bloodlust	bloodlust	passive	After killing the foe facing it, it leaps to the nearest enemy. Half damage to Structures and brambles.	1	32	cost 0
+In game (on cards)	Boomerang	boomerang	passive	Its throw comes back next round and hits the same target again. Catch it!	3	32	cost 2.25
+In game (on cards)	Crystallise	crystallise	passive	When it dies, it becomes a 0/5 crystal in its slot.	1	32	cost 0.4
+In game (on cards)	Feeble	feeble	passive	Deals half damage.	1	32	cost -4
+In game (on cards)	Huge	huge	passive	Takes 2 slots. One unit: one Health, one turn.	1	32	cost -1 owner
+In game (on cards)	Masonry	masonry	passive	Every turn while Ready: turn 2 Lumber into 1 Stone, up to 1 times.	1	32	cost 1.2 × N
+In game (on cards)	Meld	meld	passive	Your other Meld units have n while it lives.	1	32	cost 1.64
+In game (on cards)	Nullify	nullify	passive	Its hits trigger no reactions. Units it kills skip their death effects and go to the Removal Zone.	1	32	cost 0.26
+In game (on cards)	Purblind	purblind	passive	Always Blind.	1	32	cost 0
+In game (on cards)	Quick	quick	passive	Swings at Speed 2, with the Bolts: before Arrows and units without Quick.	1	32	cost 2.23
+In game (on cards)	Sun-shy	sunshy	passive	Blind by day.	2	32	cost 0
+In game (on cards)	⬆️ Excavate	excavate	passive	When played, 1 graveyard creatures return as Fossils.	2	32	cost 2.5 × N
+In game (on cards)	💀 Warning Colours	warningColours	passive	Its killer gets 1 Poison. Enemies that saw it die avoid your other Warning Colours units next round.	1	32	cost 0.9 × N
+In game (on cards)	Heavy Metal	heavyMetal	passive	Whenever you gain Stone or Metal, gain 1 more.	1	33	cost 0
+In game (on cards)	Dictator	dictator	passive	Can only be your Leader. It never goes in your deck.	1	41	cost 0
+In game (on cards)	Embolden	embolden	passive	Its hits make an ally beside it Mighty (deals double) for a round.	1	41	cost 3.2 × N 0.2
+In game (on cards)	Encore	encore	passive	Once a round, if Kill holds after its swing, it swings again.	1	41	cost 1.13
+In game (on cards)	Helmet	helmet	passive	Half the shots aimed at it glance off, once; then the helmet is gone.	1	41	cost 0.28
+In game (on cards)	Last Stand	lastStand	passive	While your bramble is at a third of its Health or less: .	1	41	cost 0.45
+In game (on cards)	Pitchfork	pitchfork	passive	One four-pronged swing, aimed left or right at random: half Attack on each of 4 neighbouring columns.	1	41	cost 1.18
+In game (on cards)	Armourer	armourer	passive	While Ready, each ally you play comes in with +0/+1.	1	42	
+In game (on cards)	Arrow – bramble	arrowBramble	passive	Its Arrow aims at the enemy bramble instead of a unit.	1	42	cost 0
+In game (on cards)	King	king	passive	The first King in play takes the Crown. While it holds it: 🪙 Tribute, 🛡 Armor 2.	4	42	cost 2.7
+In game (on cards)	Tribute	tribute	passive	Gains 1 Gold each turn while Ready.	3	44	cost 0.5 × N
+In game (on cards)	Liege	liege	passive	While a King is on your side: ⚔️ Assault 2.	2	50	cost 2.03 owner
+In game (on no card yet)	Acid	acidBolt	passive	While Ready, every upkeep: 2 acid damage and 1 Corrode to the foe facing it (or nearest).			cost 6.89
+In game (on no card yet)	Against All Odds	foePlenty	passive	While your opponent holds 4 or more cards: +0/+2.			cost 0.1
+In game (on no card yet)	Against All Odds	foePlentyGrant	passive	While your opponent holds 4 or more cards: n.			
+In game (on no card yet)	Almanac	almanac	passive	While you have drawn 4 or more cards this fight (after your opening hand): +2/+2.			cost 7.95 × N -0.203
+In game (on no card yet)	Almanac	almanacGrant	passive	While you have drawn 4 or more cards this fight (after your opening hand): n.			cost 0
+In game (on no card yet)	Anti-air	antiAirOnly	passive	Its swings hit only Flying or Mach units and the bramble, never ground units.			cost -5.02
+In game (on no card yet)	Armoured Shield	shieldArmor	passive	+1 Armor while any of its Shield remains; gone when the Shield breaks.			cost 0
+In game (on no card yet)	Arrow Count	arrowCount	passive	Its Arrow fires N times a round, each arrow aimed on its own.			cost 6
+In game (on no card yet)	Arrow – bleed	arrowBleed	passive	Its Arrow also gives its Bleed where it lands (at least 1).			cost 0
+In game (on no card yet)	Arrow – poison	arrowPoison	passive	Its Arrow also gives its Poison where it lands (at least 1).			cost 0
+In game (on no card yet)	Arson	arson	passive	Its hits burn 1 of the opponent's Lumber.			cost 3.22
+In game (on no card yet)	Atheist	atheist	passive	Half damage from magic, Devilry and Ecclesia. Immune to the Leylines.			cost 0
+In game (on no card yet)	Attunement	attunement	passive	While it is on the field, your units' fire attacks deal 1 more.			cost 3.2 × N
+In game (on no card yet)	Avalanche	avalanche	evergreen	When it arrives, every enemy unit without Flying takes N cold damage and +1 Wait.			cost 9.25 × N 0.091
+In game (on no card yet)	Banana	banana	passive	Each round, last: eats its banana (+3 Health, if hurt) or throws it at a random enemy (3 damage).			cost 5
+In game (on no card yet)	Bananarang	bananarang	passive	A Boomerang that may be eaten when it comes home (+3 Health, 1 in 2, only if hurt).			cost 1.9
+In game (on no card yet)	Barter	barter	passive	Pay what you lack with Gold: Lumber 1, Stone 2, Metal 4.			cost 1
+In game (on no card yet)	Bedrock	bedrock	passive	While you hold 2 or more Stone: 🛡 Armor.			cost 0.3
+In game (on no card yet)	Bedrock	bedrockGrant	passive	While you hold 2 or more Stone: n.			
+In game (on no card yet)	Berserk	berserk	passive	+N Attack whenever one of your units dies.			cost 2.34 × N 0.655
+In game (on no card yet)	Beset	beset	passive	While the enemy has 6 or more units: +2/+2.			cost 2.4
+In game (on no card yet)	Beset	besetGrant	passive	While the enemy has 6 or more units: n.			
+In game (on no card yet)	Blinding	blind	passive	Its hits can Blind the target.			cost 1.49 owner
+In game (on no card yet)	Blitz	blitz	passive	Its swing and its shots act at Speed 10.			cost 1.44
+In game (on no card yet)	Bloom	bloom	passive	Heal a random wounded ally for N every upkeep.			cost 4
+In game (on no card yet)	Bloom When	bloomWhen	passive	In bloom 🌸 while its conditions hold: it has the bonus.			cost 0
+In game (on no card yet)	Bludgeon	bludgeon	passive	Its hits take 1 Attack and knock out one of the target's skills.			cost 3.95
+In game (on no card yet)	Bolster	bolster	passive	Each round's fight begins with 2 temporary Health for it, used up first and gone next round.			cost 2.5 × N
+In game (on no card yet)	Breach	breach	passive	Every melee hit it lands also deals 1 damage to the enemy bramble.			cost 4.6 × N 0.626
+In game (on no card yet)	Build	fortification	passive	On Emerge, builds a 0/6 Palisade, a Structure, in an empty slot beside it.			
+In game (on no card yet)	Canopy Cover	canopyCover	passive	Under the trees, this ground unit dodges half the shots, skills and Flying attacks aimed at it.			cost 0.07
+In game (on no card yet)	Carnage	carnageGrant	passive	While it has seen 3 or more enemy units die (since it came onto the field): n.			
+In game (on no card yet)	Chain Lightning	chainLightning	passive	Its hits chain lightning on through 2 more enemy units adjacent to the target, 2 lightning damage each.			cost 4
+In game (on no card yet)	Charge	charge	passive	Once Ready, a clock counts down each upkeep; at 0 its effect happens and the clock restarts.			cost 4.85
+In game (on no card yet)	Consecration	consecration	passive	Exalted ground: your units heal 1 at every round start.			cost 3.5 × N
+In game (on no card yet)	Constrict	constrict	passive	Its hits Constrict the target for a round: it does nothing and is squeezed for 2.			cost 5.89 × N 0.219
+In game (on no card yet)	Converge	converge	evergreen	When it becomes Ready, the enemy's units close their gaps toward the centre.			cost 0
+In game (on no card yet)	Corpsefeeder	corpsefeeder	passive	Each turn while Ready, it exiles your oldest graveyard card and gains +1/+1.			
+In game (on no card yet)	Cower	cower	passive	Hit last turn: it hides in its shell this turn (no attack, attacks can't hurt it).			cost -0.84
+In game (on no card yet)	Creative	creative	passive	While Ready, give 1 Creativity to a random ally every upkeep.			cost 0
+In game (on no card yet)	Crepuscular {Day} → {Night}	crepuscularGrant	passive	By day it has nothing; at night, nothing; in Twilight, both.			
+In game (on no card yet)	Crit	crit	passive	Each round, a 1-in-2 chance to deal double damage.			cost 4
+In game (on no card yet)	Delivery, every turn	deliveryEvery	passive	Every turn while it is Ready: gain 1 Lumber.			cost 6.65
+In game (on no card yet)	Desecration	desecration	passive	Cursed ground: enemy units take 1 damage at every round start.			cost 5.9 × N
+In game (on no card yet)	Desperado	desperado	passive	At a quarter of its Health or less: strikes twice and takes double damage.			cost 0.87
+In game (on no card yet)	Dirge	dirge	passive	While 3 or more of your units have died this fight: +2/+2.			cost 3.68
+In game (on no card yet)	Dirge	dirgeGrant	passive	While 3 or more of your units have died this fight: n.			
+In game (on no card yet)	Disarm	disarm	passive	On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.			cost 0.02
+In game (on no card yet)	Dismantle	dismantle	passive	When played: 50% to break the facing enemy's equipment, or a loose enemy piece (one Hardy life).			cost 0.5
+In game (on no card yet)	Dive	dive	passive	Once a fight: a turn out of reach, then strikes the unit opposite (none: the bramble) for 1 more.			cost -2.41
+In game (on no card yet)	Double Time	doubleTime	passive	It performs its actions twice: two swings, and its shots twice.			cost 6.38
+In game (on no card yet)	Dragon Lightning	dragonLightning	passive	Its hits call red lightning: N damage to the target and a unit adjacent to it, ignoring Armor.			cost 7.5
+In game (on no card yet)	Driftwood	driftwood	passive	At the start of each Ebb round on a beach, you gain 1 Lumber.			cost 0.75 × N
+In game (on no card yet)	Drought	drought	passive	After 3 rounds in a row without rain: +1/+0.			cost 1.0
+In game (on no card yet)	Drought	droughtGrant	passive	After 3 rounds in a row without rain: n.			
+In game (on no card yet)	Drunk	drunk	passive	Always Tipsy.			cost -3.7
+In game (on no card yet)	Echolocation	sonar	passive	Never misses from Darkness, Blind, Smoke or Fog, and can't be Blinded.			cost 0.66
+In game (on no card yet)	Executioner	executioner	passive	Its hits and shots deal 1 more to units below a quarter of their Health.			cost 0.1
+In game (on no card yet)	Exhaust	exhaust	passive	Its attacks give the target 2 Exhaust tokens.			
+In game (on no card yet)	Explode	explode	passive	After its timer runs down it explodes once, hitting the enemy facing it (or the bramble).			cost 5.75
+In game (on no card yet)	Felling	felling	passive	When it kills a unit, you gain 1 Lumber.			cost 0.73 × N
+In game (on no card yet)	Foe's Full Hand	foeFullHand	passive	+1 Attack for each card in your opponent's hand.			cost 2.4 × N
+In game (on no card yet)	Foe's Lean	foeLean	passive	+1 Attack for each empty slot in your opponent's hand (a hand holds 5).			cost 7.5 × N
+In game (on no card yet)	Foe's Scarcity	foeScarcity	passive	While your opponent holds 1 card or none: +1/+0.			cost 3.39
+In game (on no card yet)	Foe's Scarcity	foeScarcityGrant	passive	While your opponent holds 1 card or none: n.			
+In game (on no card yet)	Forged	forged	passive	While you hold 1 or more Metal: .			cost 1.0
+In game (on no card yet)	Forged	forgedGrant	passive	While you hold 1 or more Metal: n.			
+In game (on no card yet)	Formation	formation	passive	+1/+1 for each adjacent ally, up to 2.			cost 2.5 × N
+In game (on no card yet)	Fortify: +1 Armor	brambleArmor	passive	Your bramble takes 1 less damage from each hit.			cost 1.1
+In game (on no card yet)	Friction	friction	passive	When it attacks, deal N damage to adjacent allies.			cost -1
+In game (on no card yet)	Frost	frost	passive	While the field is cold: +0/+2.			cost 1.12
+In game (on no card yet)	Frost	frostGrant	passive	While the field is cold: n.			
+In game (on no card yet)	Full Hand	fullHand	passive	+1 Attack for each card in your hand.			cost 3.0 × N
+In game (on no card yet)	Full Moon	fullMoonGrant	passive	The first full moon over it: n for the rest of the fight.			cost 1
+In game (on no card yet)	Glean	glean	passive	Each turn while Ready, it takes every Berry on the board, both sides, and gains +1 Shield for each.			cost 0.3
+In game (on no card yet)	Gorge	fester	passive	As a Parasite, it feeds again as the round ends, at half its Attack, healing as much.			cost 2.8
+In game (on no card yet)	Grant	grantSkill	passive	On Emerge, the 2 nearest allies gain n for the fight.			cost 3.35
+In game (on no card yet)	Growth	growth	passive	Counts toward every ally's Swarm.			cost 0
+In game (on no card yet)	Harbinger	harbinger	passive	Whenever another unit dies, on either side, it gains +1/+1 (up to 3 a round).			
+In game (on no card yet)	Harvest	harvest	passive	Half its swings harvest 1 Lumber instead. With nothing opposite, it always harvests.			cost 1
+In game (on no card yet)	Hasten	haste	passive	It and the allies beside it are Quick (they swing at Speed 2).			cost 2.78
+In game (on no card yet)	Heat	heatGrant	passive	While the field is hot: n.			
+In game (on no card yet)	Herald	herald	passive	Your Leader has +2/+2 while it lives.			cost 0 × N
+In game (on no card yet)	Hibernate	hibernate	passive	Sleeps in the cold or on cold nights: can't attack, no Taunt or Guardian, heals 2 a round.			cost 0.95 × N
+In game (on no card yet)	Hive Mind	hiveMind	passive	When it dies, your newest Swarm ally gets +1/+1.			cost 0
+In game (on no card yet)	Hydra	hydra	passive	When it dies, two half-size token copies with Hydra appear beside it.			cost 5.22
+In game (on no card yet)	Ichor	ichor	passive	Whoever hits it takes N acid damage, loses 1 Armor and Bleeds 1.			cost 1
+In game (on no card yet)	Immortal	immortal	passive	When it dies, a token copy with Immortal takes its place, Waiting 1 round.			cost 3.94
+In game (on no card yet)	Injured	injured	passive	Comes into play with 1 damage already on it (at least 1 Health left). It can be healed.			cost -1 × N owner
+In game (on no card yet)	Invincible	invincible	passive	Takes no damage for its first 1 round.			cost 1.23
+In game (on no card yet)	Iron-will	ironWill	passive	+3/+3 for each Metal you hold.			cost 0.02
+In game (on no card yet)	Isolation	isolation	passive	A drawback: −4/−4 with no ally within 2 columns, 1 less for each ally nearby.			cost -3
+In game (on no card yet)	King	kinglyGrant	passive	The first King in play takes the Crown. While it holds it: n.			
+In game (on no card yet)	Lantern	lantern	passive	Lights up the dark: your units don't miss in darkness.			cost 0
+In game (on no card yet)	Lasso	lasso	passive	Once when Ready: a 1-damage lasso; it and its target are tied (no swing or move) until one dies.			cost 3.7 × N 0.3
+In game (on no card yet)	Last Stand	lastStandGrant	passive	While your bramble is at a third of its Health or less: n.			
+In game (on no card yet)	Lean	lean	passive	+1 Attack for each empty slot in your hand (a hand holds 5).			cost 7.5 × N
+In game (on no card yet)	Liege	liegeGrant	passive	While a King is on your side: n.			
+In game (on no card yet)	Lingering	festering	passive	While it's on the field, Bleed and Poison don't wear off.			cost 0
+In game (on no card yet)	Lumber Feast	lumberFeast	passive	As it arrives it eats up to 3 of your Lumber: +1/+1 for each one.			cost 0.7 × N
+In game (on no card yet)	Lumberjack	lumberjack	passive	Whenever you gain Lumber, gain 1 more.			cost 4.85
+In game (on no card yet)	Mach	mach	passive	Flying. Ground swings always miss it; flying and ranged attacks miss half the time.			cost 5.74
+In game (on no card yet)	Majesty	majesty	passive	While Ready, enemy units facing it (its column and the next ones) attack with 1 less Attack.			cost 3.88 × N 0.804
+In game (on no card yet)	Make Tipsy	tipsy	passive	Its hits can make the target Tipsy.			cost 0.68
+In game (on no card yet)	Meiosis	meiosis	passive	When it dies, it splits into 2 halves: half the stats and skill numbers, no Meiosis.			cost 4.55
+In game (on no card yet)	Metallurgy	metallurgy	passive	Unknown — Metal tier only.			cost 0
+In game (on no card yet)	Miasma	miasma	passive	Each round: every enemy with status tokens gets 1 more of each.			cost 2.5 × N
+In game (on no card yet)	Midas Touch	midas	passive	When it kills a unit, gain N Lumber.			cost 0.73 × N 0.753
+In game (on no card yet)	Milling	milling	passive	Each turn while Ready, 1 of your Lumber becomes 2. It still attacks.			
+In game (on no card yet)	Mining	mining	passive	Every turn while Ready: gain 1 Metal.			cost 5.4 × N
+In game (on no card yet)	Mistwalker	fog	passive	In fog: 🍃 Evasive.			cost 0.06
+In game (on no card yet)	Mistwalker	fogGrant	passive	In fog: n.			
+In game (on no card yet)	Moonborn	moonborn	passive	At night: up to +N/+N, depending on the moon's phase.			cost 1.23
+In game (on no card yet)	Moonpull	moonpull	evergreen	When it arrives, the Tide comes in.			cost 5.53
+In game (on no card yet)	Mulligan	mulligan	passive	In your opening hand, it shuffles back into your deck and you draw a card.			cost -0.1 owner
+In game (on no card yet)	Muster	muster	passive	While your side has 6 or more units (this one included): +2/+2.			cost 3.92
+In game (on no card yet)	Muster	musterGrant	passive	While your side has 6 or more units (this one included): n.			
+In game (on no card yet)	Nature's Force	natureForce	passive	Your Elementals get +1/+1.			cost 0
+In game (on no card yet)	Night-blind	nightblind	passive	Blind at night, unless an Illuminate unit lights your side (or faces it).			cost -2.12
+In game (on no card yet)	Nursing	healing	passive	Every upkeep, heal a random hurt ally for 1.			cost 3.48
+In game (on no card yet)	Old Venomous	venomous	passive	Every melee hit it lands adds 2 Poison.			cost 2.72 × N 0.805
+In game (on no card yet)	Onslaught	onslaught	passive	While Ready: +1/+0 each time another ally attacks.			cost 6.8 × N
+In game (on no card yet)	Paralyze	paralyze	passive	Its hits can Paralyze the target.			cost 1.23
+In game (on no card yet)	Pearl	pearl	passive	When it becomes Ready, you gain 1 Pearl. A Pearl pays for 1 Lumber or 1 Stone.			cost 2.76 × N
+In game (on no card yet)	Pearl Bed	pearlBed	passive	Every turn while it is Ready, you gain 1 Pearl. A Pearl pays for 1 Lumber or 1 Stone.			cost 3.85 × N
+In game (on no card yet)	Perforate	perforate	passive	Its melee hits ignore and strip N Armor, add N Bleed and deal N damage to the enemy bramble.			cost 6.33 × N 0.455
+In game (on no card yet)	Petrify	petrify	passive	Its attacks turn the target to stone for a round.			
+In game (on no card yet)	Plenty	plentyGrant	passive	While you hold 4 or more cards: n.			
+In game (on no card yet)	Predator	predator	passive	Deals 1 more damage to units with less Attack.			cost 1.12
+In game (on no card yet)	Prey	prey	passive	Evasive while an enemy Predator is on the field.			cost 0.03
+In game (on no card yet)	Prospecting	prospecting	passive	Every turn while Ready: gain 1 Gold.			cost 0.5 × N
+In game (on no card yet)	Prospector	prospector	passive	When it kills a unit, you gain 1 Metal.			cost 1.2 × N
+In game (on no card yet)	Pry	pry	passive	Its hits strip 1 Armor for good.			cost 1.0 × N
+In game (on no card yet)	Pulse	venomPulse	passive	Its hits make the target's Poison and Bleed tick once more, at once.			
+In game (on no card yet)	Punish	punish	passive	At the end of the round, each enemy that hit it this round takes 2.			cost 2 × N
+In game (on no card yet)	Quarry	quarry	passive	Each turn while Ready, pay 1 Lumber to gain 1 Stone. Can't pay: nothing happens.			cost 2.5 × N
+In game (on no card yet)	Quarrying	quarrying	passive	Every turn while Ready: gain 1 Stone.			cost 3.6 × N
+In game (on no card yet)	Rabid	rabid	passive	Its hits add 2 Poison. Swimmers and water damage hit it for double.			cost 5.1
+In game (on no card yet)	Rage	rageGrant	passive	Below half Health: double Attack, takes half damage, and n.			
+In game (on no card yet)	Rage (N%)	rageAt	passive	Rages below 75% Health instead of below half.			cost 1.5
+In game (on no card yet)	Rain	rain	passive	While it rains: +1/+1.			cost 0.15
+In game (on no card yet)	Rain	rainGrant	passive	While it rains: n.			
+In game (on no card yet)	Rainrunner	rainrunner	passive	In rain: +N/+N, and it can't be blocked.			cost 2
+In game (on no card yet)	Rainrunner	rainrunnerGrant	passive	While it rains it has n, and it can't be blocked.			
+In game (on no card yet)	Rally	rally	passive	When it enters play, your units on the field gain +1 Attack until the end of the next round.			cost 4
+In game (on no card yet)	Rebuild	rebuild	passive	While Ready, restore 2 Health to your bramble every upkeep.			cost 0.55 × N
+In game (on no card yet)	Refining	smelter	passive	Each turn while Ready, turns 2 Lumber and 2 Stone into 1 Metal, if you have them.			cost 1.5 × N
+In game (on no card yet)	Refining	refining	passive	Each turn while Ready, turns 2 Lumber and 2 Stone into 1 Metal, if you have them.			cost 1.5 × N
+In game (on no card yet)	Reload	reload	passive	After attacking, sits out N rounds.			cost -4.2
+In game (on no card yet)	Repair	repair	passive	Each turn, repairs the most damaged nearby structure for 2; with none, your bramble for 1.			cost 2.93 × N 0.02
+In game (on no card yet)	Requiem	requiem	passive	While 5 or more units have died this fight: +2/+2.			cost 4.24
+In game (on no card yet)	Requiem	requiemGrant	passive	While 5 or more units have died this fight: n.			
+In game (on no card yet)	Restless	restless	passive	Every upkeep it steps one column toward the nearest enemy.			cost 0.2
+In game (on no card yet)	Retribution	retribution	passive	When one of your units dies, deal N damage to a random enemy unit.			cost 3
+In game (on no card yet)	Riled	riled	passive	While it took 3 or more damage last round: +2/+2.			cost 5.87 × N -0.943
+In game (on no card yet)	Riled	riledGrant	passive	While it took 3 or more damage last round: n.			cost 0
+In game (on no card yet)	Rock-solid	rockSolid	passive	+2/+2 for each Stone you hold.			cost 0
+In game (on no card yet)	Rocket	rocket	passive	Once, when Ready: 1 fire damage to the strongest enemy and 1 to its neighbours (or the bramble).			cost 2.56
+In game (on no card yet)	Rupture	rupture	passive	Deals extra damage equal to its own Bleed.			cost 0.66
+In game (on no card yet)	Sabotage	sabotage	passive	Its hits destroy 1 of the opponent's resources, lowest rank first.			cost 3.22
+In game (on no card yet)	Salt	salt	passive	On a salt-water shore while the tide is out: 🛡 Armor.			cost 0.38
+In game (on no card yet)	Salt	saltGrant	passive	On a salt-water shore while the tide is out: n.			
+In game (on no card yet)	Salvage	salvage	passive	When a surrounding structure dies, +1 salvage points. Every 3 points: 1 Stone.			cost 0.75 × N
+In game (on no card yet)	Scarcity	scarcity	passive	While you hold 1 card or none: +1/+0.			cost 1.58
+In game (on no card yet)	Scarcity	scarcityGrant	passive	While you hold 1 card or none: n.			
+In game (on no card yet)	Scare	scare	passive	A unit that hits it is Scared: it attacks for 1 less.			cost 3.02 × N 0.577
+In game (on no card yet)	Scatterbrained	scatterbrained	passive	Always Confused.			cost -4.82
+In game (on no card yet)	Season	season	passive	In Winter: +1/+1.			cost 0.75
+In game (on no card yet)	Season	seasonGrant	passive	In Winter: n.			
+In game (on no card yet)	Sentry	sentry	passive	When an enemy enters one of the 3 slots facing it, deal 2 damage to it.			cost 3.27
+In game (on no card yet)	Shapeshifter	shapeshifter	passive	Counts as every kind of Structure: it shares a type with every Structure.			cost 0.1
+In game (on no card yet)	Shatter	shatter	passive	Its hits and shots deal 2 more to Frozen, Petrified or heavily armored units.			cost 0.02
+In game (on no card yet)	Shedding	shedding	passive	Every 3 rounds: +1/+1 for good, and it sheds its Poison, Bleed, Corrode, Scar and Exposed.			cost 3
+In game (on no card yet)	Shell: when	shellWhen	passive	When first hit (default)			cost 0
+In game (on no card yet)	Shield Call	shieldCall	passive	Once a battle, the first enemy skill aimed at one of your units hits a 0/10 Guardian shield instead.			cost 0
+In game (on no card yet)	Shieldwall	shieldwall	passive	Its adjacent allies have +1 Armor while it lives.			cost 5 × N
+In game (on no card yet)	Siege	demolisher	passive	Deals 2 more damage to Structures and to the enemy bramble.			cost 0
+In game (on no card yet)	Silence	silence	passive	Its attacks Silence the target for 2 rounds.			
+In game (on no card yet)	Skitter	skitter	passive	After one of its hits lands, it has Haste and Evasive for its next turn.			cost 3.5
+In game (on no card yet)	Skyfall	skyfall	passive	When played, deal N damage to a random enemy unit, or the bramble if there are no targets.			cost 1
+In game (on no card yet)	Sleep	sleep	passive	Its hits can put the target to Sleep.			cost 2.77
+In game (on no card yet)	Sociable	sociable	passive	+0/+0 for each ally within 2 slots of it, and +0/+0 more when all 4 are filled.			cost 3
+In game (on no card yet)	Socket	socket	passive	Each copy has 1 more gem socket(s).			cost 0 × N
+In game (on no card yet)	Speed	speed	passive	Speed N: faster units swing first.			cost 2.33 × N 0.068
+In game (on no card yet)	Spellward	spellward	passive	Single-target skills aimed at an adjacent ally hit this unit instead.			cost 0.8
+In game (on no card yet)	Spiteful	spiteful	passive	Deal N damage back to any enemy that damages it.			cost 2.5
+In game (on no card yet)	Spitfire	spitfire	passive	Every upkeep while Ready: 2 fire damage to a random enemy; half the time, 1 to an adjacent unit.			cost 7.72
+In game (on no card yet)	Spoils	spoils	passive	When it kills an enemy creature, it gains +0/+2.			
+In game (on no card yet)	Spotter	spotter	passive	While it lives, your units' attacks, shots and skills can't miss or be dodged.			cost 0.72
+In game (on no card yet)	Sprout	sprout	passive	When it arrives, a 1/3 Growth Sprout sprouts beside it.			cost 3
+In game (on no card yet)	Stench	stench	passive	When played, 1 Stench on the enemy facing it and the units adjacent to that one.			
+In game (on no card yet)	Stockpile	stockpile	passive	When it becomes Ready: gain 1 Lumber, once.			cost 2.65 × N 0.733
+In game (on no card yet)	Stonecutter	stonecutter	passive	Every second turn while Ready, you gain 1 Stone.			cost 1.8 × N
+In game (on no card yet)	Stop, Drop and Roll	dropRoll	passive	When it would catch fire it rolls instead: no Burn, but Wait +1.			cost 0.2
+In game (on no card yet)	Stymie	stymie	passive	Its attacks Stymie the target for 2 rounds.			
+In game (on no card yet)	Sunder	sunder	passive	On Hit: 50% to break the target's equipment (one Hardy life).			cost 1.0
+In game (on no card yet)	Swimmer	swimmer	passive	On Tide, +1 Attack, +1 Attack. On Ebb, +1 Armor.			cost 3
+In game (on no card yet)	Swimmer Skills	swimmerGrant	passive	On a Flood round it gains n.			cost 0
+In game (on no card yet)	Swipe	swipe	passive	Each hit steals N Lumber.			cost 3.66
+In game (on no card yet)	Tally	tally	passive	While 3 or more enemy units have died this fight: +2/+2.			cost 4.8 × N -1.118
+In game (on no card yet)	Tally	tallyGrant	passive	While 3 or more enemy units have died this fight: n.			cost 0
+In game (on no card yet)	Throng	throngGrant	passive	While the field holds 10 or more units (both sides): n.			
+In game (on no card yet)	Timber	timber	passive	+1/+1 for each Lumber you hold.			cost 3
+In game (on no card yet)	Timbered	timberedGrant	passive	While you hold 3 or more Lumber: n.			
+In game (on no card yet)	Tornado	tornado	evergreen	When it arrives, a random enemy unit is flung to another column for 1 damage (2 for flyers).			cost 1.17 × N 0.589
+In game (on no card yet)	Toxin	toxin	passive	Its hits add 1 Toxin: a poison that never wears off and can't be cured.			cost 4.74 × N 0.359
+In game (on no card yet)	Tribe Delivery	tribeDelivery	passive	When you play an ally N, you gain 1 Lumber.			
+In game (on no card yet)	Tribe Delivery resource	tribeDeliveryRes	passive	Lumber			cost 0
+In game (on no card yet)	Twin	twin	passive	When it arrives, a twin token of it appears beside it.			cost 10 owner
+In game (on no card yet)	Twin Shot	twinShot	passive	While Ready, shoot two random enemy units for 2 damage each every upkeep.			cost 6.63 × N 0.348
+In game (on no card yet)	Unfortify	unfortify	passive	A drawback: On Emerge, your own bramble gets Vulnerable 1 for the fight.			cost -2.83
+In game (on no card yet)	Usurper	usurperGrant	passive	While the opposing leader is on the battlefield, it has n.			
+In game (on no card yet)	Vanguard	vanguard	passive	Starts in your opening hand (a random card is discarded for it). As your first card this game: +1/+1.			cost 2.26
+In game (on no card yet)	Venom Master	venomMaster	passive	Your units' Poison and Bleed hits add 1 more.			cost 0.14
+In game (on no card yet)	Wakeful	wakeful	passive	It never falls Asleep: no Sleep hit and no Spore Cloud puts it to sleep.			cost 0.5
+In game (on no card yet)	Warcry	warcry	evergreen	When played, your other units get +1/+1 for the fight.			
+In game (on no card yet)	Weapon Master	weaponMaster	passive	Your side's arrows deal 1 more; your equipped units get +1/+1.			cost 0.37 × N
+In game (on no card yet)	Well Fed	satiety	passive	At full Health, gains +N max Health every upkeep.			cost 2
+In game (on no card yet)	worthy	worthy	passive	(no text)			cost 0.1
+In game (on no card yet)	⬆️ Embolden	emboldenPlay	passive	When played, the allies beside it are Mighty (deals double) for 1 rounds.			cost 2.2 × N 0.9
+In game (on no card yet)	⬆️ Enfeeble	enfeeblePlay	passive	When played, the enemy facing it is Feeble (deals half) for 1 rounds.			cost 0.8 × N 0.9
+In game (on no card yet)	⬆️ Harden	hardenPlay	passive	When played, the allies beside it are Sturdy (takes half) for 1 rounds.			cost 1.2 × N 0.9
+In game (on no card yet)	💀 Embolden	emboldenDeath	passive	When it dies, the allies beside it are Mighty (deals double) for 1 rounds.			cost 1.7 × N 0.9
+In game (on no card yet)	💀 Enfeeble	enfeebleDeath	passive	When it dies, its killer is Feeble (deals half) for 1 rounds.			cost 0.5 × N 0.9
+In game (on no card yet)	💀 Harden	hardenDeath	passive	When it dies, the allies beside it are Sturdy (takes half) for 1 rounds.			cost 0.9 × N 0.9
+In game (on no card yet)	💀 Rend	rendDeath	passive	When it dies, its killer is Vulnerable (takes double) for 1 rounds.			cost 0.5 × N 0.9
+In game (on no card yet)	💀 Rend	rendAround	passive	When it dies, every unit beside or facing it, yours too, is Vulnerable (takes double) for 1 rounds.			cost -0.3 × N 0.9
+Trigger (building block)	On Emerge	onSpawn	trigger	The moment this card is played			
+Trigger (building block)	On Ready	onReady	trigger	The moment this card's Wait first reaches 0 — fires ONCE, not every round. For an effect that repeats every round this card is Ready, use "Every Turn" instead.			
+Trigger (building block)	On Perish	onDeath	trigger	The moment this card dies			
+Trigger (building block)	On Struck	onAttacked	trigger	Every time this card is hit (melee or ranged/skill) and survives			
+Trigger (building block)	On Strike	onAttack	trigger	Every time this card commits to attacking this round (before its target resolves)			
+Trigger (building block)	On Kill	onKill	trigger	Every time this card lands a killing blow in melee combat			
+Trigger (building block)	On Round Start	onRoundStart	trigger	The very start of every round, for as long as this card is on the board			
+Trigger (building block)	On Exile	onExile	trigger	The moment this card is moved to the Removal Zone (only lumber/grace/draw actions apply here — the card has no board presence to buff)			
+Trigger (building block)	On Ally Spawn	onAllySpawn	trigger	Every time ANY OTHER card this player controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use "On Ally Played" instead			
+Trigger (building block)	On Ally Played	onAllyPlayed	trigger	Every time ANY OTHER card this player controls (including their Bramble) is PLAYED FROM HAND (or leader-summoned) — doesn't fire for this card's own entry, and doesn't fire for a card another ability spawned onto the board (see On Ally Spawn)			
+Trigger (building block)	On Enemy Played	onEnemyPlayed	trigger	Every time the OPPONENT plays a card from hand (or leader-summons one) — the cross-side mirror of On Ally Played			
+Trigger (building block)	On Ally Ready	onAllyReady	trigger	Every time ANY OTHER card this player controls has its Wait first reach 0 — doesn't fire for this card's own Ready (see On Ready)			
+Trigger (building block)	On Enemy Ready	onEnemyReady	trigger	Every time a card the OPPONENT controls has its Wait first reach 0 — the cross-side mirror of On Ally Ready			
+Trigger (building block)	On Move	onMove	trigger	The moment this card's own board position is changed by another card's ability (e.g. the Swap action) — not ordinary reflow after a death			
+Trigger (building block)	Every Turn	perTurn	trigger	The start of a turn while this card is Ready (Wait 0, not Stunned/Frozen/Asleep/Paralyzed). Pick whose turn: both (every round), yours (the rounds you strike first) or the opponent's (the rounds they strike first)			
+Trigger (building block)	On Enemy Spawn	onEnemySpawn	trigger	Every time a card the OPPONENT controls is put into play by a card's ABILITY (the Spawn action, On Perish: Spawn) — not a hand play. For a hand play, use "On Enemy Played" instead			
+Trigger (building block)	On Column Spawn	onColumnSpawn	trigger	Every time ANY card (either side) is spawned into this card's own lane/column			
+Trigger (building block)	On Ally Die	onAllyDie	trigger	Every time a DIFFERENT card this player controls dies — the flip side of On Perish, which only fires for this card's own death			
+Trigger (building block)	On Nurse	onHeal	trigger	Every time this card heals something (including itself, e.g. via Regeneration)			
+Trigger (building block)	On Nursed	onHealed	trigger	Every time this card is healed, by any source			
+Trigger (building block)	On Ally Nursed	onAllyHealed	trigger	Every time a DIFFERENT card this player controls is healed			
+Trigger (building block)	On Discard	onDiscard	trigger	The moment this card is discarded/pitched for its resource, instead of played (only Gain Lumber/Grace/Stone/Dark Points actions apply here — the card has no board presence)			
+Trigger (building block)	On Pitch	onPitch	trigger	Every time you pitch a card (discard it from your hand for its resource) while this unit is on the field. Its card text reads "Scavenge - <effect>"			
+Trigger (building block)	On Sacrifice	onSacrifice	trigger	The moment this card is sacrificed: the fodder of a Sacrifice (Dark Summon), the card a Devour unit eats, or a card given up as an Offering or prayer offering. From the hand it has no unit on the board, so effects on "itself" do nothing. Its card text reads "Sacrifice - <effect>"			
+Action (building block)	Deal damage	damage	action	Deal damage to a chosen target — self, an ally, your Kin or an enemy — picked by Adjacent/Random/Furthest (or every card on that side, with "all").			
+Action (building block)	Deliver	gain	action	This card's owner gains the chosen resource — Lumber, Grace, Stone, or Dark Points.			
+Action (building block)	Refine	refine	action	Pair with Every Turn. Consumes 1 Lumber from this card's owner (no-op if they have none) and produces Amount Elemental Energy — the advanced resource.			
+Action (building block)	Draw	drawCard	action	This card's owner draws that many cards.			
+Action (building block)	Exile from graveyard	exileGrave	action	Move that many random cards from the owner's graveyard to the Removal Zone. Each one gives 1 Echo.			
+Action (building block)	Spawn	spawnCard	action	Spawn copies of another card onto this row.			
+Action (building block)	Empower	buff	action	Give +Attack/+Health to a target: yourself, an ally, your Kin or an enemy. Effects last for good unless they say "until end of turn".			
+Action (building block)	Debuff	debuff	action	Take away Attack/Health from a target: yourself, an ally, your Kin or an enemy (Health floored at 1 — this weakens, it never kills outright).			
+Action (building block)	Poison	poison	action	Apply poison stacks to a chosen target — self, an ally, your Kin or an enemy.			
+Action (building block)	Bleed	bleed	action	Apply bleed stacks to a chosen target — self, an ally, your Kin or an enemy.			
+Action (building block)	Expose	expose	action	Put N Expose counters on a chosen target (self, an ally, your Kin or an enemy): each later hit on it is a crit and removes 1, and attacks at it can't miss.			
+Action (building block)	Stun	stun	action	Stun a chosen target — self, an ally, your Kin or an enemy — no Wait tick, can't attack.			
+Action (building block)	Reduce Wait	reduceWaitOfSpawned	action	Pair with On Ally Spawn — lowers the Wait of the ally just played.			
+Action (building block)	Missile	missile	action	Deal that much damage to a random live enemy unit (the enemy bramble, if none are left).			
+Action (building block)	Position Beam	positionBeam	action	fire a N beam, aimed by its column			
+Action (building block)	Exile	exile	action	Send a target to the Removal Zone instead of the graveyard. "Self" only works paired with On Perish (redirects where this card's own death sends it); Ally/Enemy instantly removes a live target from the board right now.			
+Action (building block)	Swap	swapPositions	action	Swaps the board positions of two random live enemy creatures. No-op with fewer than 2. (The Scurry passive uses this same action under the hood.)			
+Action (building block)	Heal	heal	action	Restore the chosen target's current HP (Self, an Ally, an Opponent, a Kin unit or Any; this card itself by default) (capped at its existing max — unlike Buff, this never raises the cap itself). Bleed counters are removed first (1 per heal), then any heal left over restores HP. Poison isn't touched (only Cure removes it). Fires On Nurse/On Nursed/On Ally Nursed.			
+Action (building block)	Mind Control	mindControl	action	Takes a unit from the opposing field and puts it on this side, if there's a free slot.			
+Action (building block)	Player Stun	stunPlayer	action	The enemy player skips their turn: they can't play cards until the next round.			
+Action (building block)	Cleanse	cleanse	action	Cleanse N: remove up to N harmful counters from the chosen target (this card by default): a curse on its cell first, then Poison, Bleed, Decay, Corrosion, Scar, Expose and the skip-a-turn statuses. Leave the amount empty to remove everything.			
+Action (building block)	Shield	shield	action	Give Shield N: temporary Health that soaks damage before Health does and never comes back once spent (not Armor). This card by default; Ally + All shields every ally, Kin + All every one of your Kin.			
+Action (building block)	Grant Shield	grantShield	action	Give Shield (temporary Health that soaks damage first and never comes back): N to itself, N to each adjacent ally (in front, behind, left, right), N to each ally around it (corners too), or N to every ally. Fill in any of the four.			
+Action (building block)	Fire on hit	fireHit	action	Pair with On Strike: this attack's hit also deals N fire damage to what it hits (a unit, or the bramble).			
+Action (building block)	Rebuild bramble	rebuild	action	Restore N Health to this card's own bramble (or its Attack or Health with the amount picker), never above the bramble's max. Any trigger.			
+Action (building block)	Increase Wait	addWait	action	Delay a chosen target — self, an ally, your Kin or an enemy — by adding to its Wait counter — pushes back its next action without Stunning it outright.			
+Planned (in the Codex)	Autotomy	autotomy	planned	The first lethal hit takes its tail instead: it lives at 1 Health; the tail stays a round as a decoy that draws hits. Lizards, geckos, skinks. Maps 19-20.			
+Planned (in the Codex)	Bait Ball	baitball	planned	Damage to one of its Swarm is split across every Swarm member on the board. Sardines, starlings. Map 14.			
+Planned (in the Codex)	Brood Parasite	brood	planned	On Emerge, hides an Egg in the opponent's deck; when drawn, it hatches on your side. Cuckoo, cowbird. Maps 16-18.			
+Planned (in the Codex)	Burrow Back	burrowback	planned	Once, when it would die, it goes back to your hand instead. Moles, voles, sand lizards. Maps 8-15.			
+Planned (in the Codex)	Burrs N	burrs	planned	When it emerges, N Burr cards are shuffled into the enemy deck: they can't be played and pitch for no Lumber. Boars, sheep, burdock-loving grazers. Maps 21-35.			
+Planned (in the Codex)	Clean Kill	cleankill	planned	Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.			waits on NULLIFY1-1
+Planned (in the Codex)	Death Roll	deathroll	planned	Its landed hit pins the target (no swing next round) and Bleeds 1. Crocodilians. Map 6.			
+Planned (in the Codex)	Echolocation	echolocation	planned	Hits hidden units and ignores Evasive and darkness misses. Bats, dolphins, shrews, oilbirds. Map 11 (or 32).			owner favourite
+Planned (in the Codex)	Fester	fester	planned	Its hits stop the target's statuses wearing down. (BAND1-2 proposal)			
+Planned (in the Codex)	Fight or Flight – {A} or {B}	fightorflight	planned	When it emerges, you pick one: {A} or {B} (for example +2 Attack or Evasive). Hares, deer, gazelles. Maps 3-8.			
+Planned (in the Codex)	Gorge	gorge	planned	Costs no Lumber to play, but you can't play a card next round. Pythons, hyenas, bears. Maps to be set.			
+Planned (in the Codex)	Hush	hush	planned	The next card the enemy plays this round loses its On Emerge effect. Owls, lynx, snow leopards. Maps 12-20.			waits on NULLIFY1-1
+Planned (in the Codex)	Imprint	imprint	planned	On Emerge, imprints on the ally beside it: follows it and takes the first hit meant for it each round. Ducklings, goslings. Map 4.			
+Planned (in the Codex)	Infest	infest	planned	When a status ticks on its target, each unit beside it gets 1 of it. (BAND1-2 proposal)			
+Planned (in the Codex)	Ink	ink	planned	When physically hit, the attacker is Inked. Inked enemies miss 50% of the time unless they have Keen Sense. Octopus, squid, cuttlefish. Map 13-14.			owner favourite
+Planned (in the Codex)	Last Sting	laststing	planned	Once, it strikes for 3x Attack, then dies. Honeybee. Maps 1-2.			
+Planned (in the Codex)	Magpie	magpie	planned	When it emerges, it copies a random card from the enemy hand into yours. Magpies, bowerbirds, crows. Maps 15-25.			
+Planned (in the Codex)	Mentor N – Guard / Fang	mentor	planned	While it is Ready, each ally you play comes in with +N Health (Guard) or +N Attack (Fang). Wolves, elephants, orcas. Today's Armourer becomes Mentor – Guard.			name waits on ARMOURER2-1
+Planned (in the Codex)	Migration	migration	planned	Every few rounds it moves to the next empty lane; at the end it returns to your hand +1/+1. Geese, wildebeest, salmon, monarchs. Maps 21-23.			
+Planned (in the Codex)	Mobbing	mobbing	planned	+1 damage for each ally that already hit the same target this round. Crows, jackdaws, songbirds. Maps 5-10.			
+Planned (in the Codex)	Muffle	muffle	planned	While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.			waits on NULLIFY1-1
+Planned (in the Codex)	Overwhelm	overwhelm	planned	Effect: to be confirmed. Today a kill rider: its extra damage spills on.			
+Planned (in the Codex)	Sentinel	sentinel	planned	Allies in its row can't be ambushed, backstabbed or skipped by Stealth; reveals Stealth units across. Meerkats, prairie dogs, geese. Maps 17-20.			owner favourite
+Planned (in the Codex)	Shoo	shoo	planned	When it emerges, the enemy facing it goes back to its owner's hand: it must be paid for and wait again. Geese, swans. Maps 8-15.			bounce: owner to check it is not too close to Exile
+Planned (in the Codex)	Sniff Out N	sniffout	planned	When it emerges, look at your top N cards: take one into your hand; the rest go to the bottom. Pigs, dogs, moles. Maps 2-6.			
+Planned (in the Codex)	Symbiosis {Type}	symbiosis	planned	Beside an ally of that Type, both gain: the big one shields the small one; the small one cleans the big one with Cure. Clownfish and anemone, oxpecker and rhino, cleaner shrimp. Maps 14, 17.			owner favourite
+Planned (in the Codex)	Trailblaze N	trailblaze	planned	The next ally you play this round costs N less Lumber. Elephants, bison, caribou. Maps 6-12.			
+Proposed (owner call waiting)	Enable {X}	enable	proposed	On Emerge pay 1 Stone: an ally beside it gets gear {X}.		Maps 45-48 (tech)	BAND1-2
+Proposed (owner call waiting)	Flux N	flux	proposed	Masonry and Refining cost N less Lumber.		Maps 41-50	BAND1-2
+Proposed (owner call waiting)	Overclock	overclock	proposed	Once: Structures beside it act twice this round, then it is Stunned.		Maps 45-48 (tech)	BAND1-2
+Proposed (owner call waiting)	Brew {X}	brew	proposed	On Ready pay 1 Stone: an ally beside it gets {X} (Cure 2, Regenerate 1, Sturdy a round, or Quick); fizzles free if you can't pay.		Map 42 (alchemy)	BAND1-3
+Proposed (owner call waiting)	Greater Brew {X}	greaterBrew	proposed	As Brew, pays 2 Stone for double.		Map 49	BAND1-3
+Proposed (owner call waiting)	Underdog N	underdog	proposed	+N Attack while the enemy has more units than you.		undecided	SKILLGAP1 second tier; check Defiance first; owner: 'we have to see'
+Proposed (owner call waiting)	Den-born	denborn	proposed	Always in your opening hand.		undecided	SKILLGAP1 second tier
+Proposed (owner call waiting)	Hex	hex	proposed	Turns an enemy unit into a 1/1 critter.		Map 50+ (magic)	owner thinking: 'really strong'
+Spell (owner's sheet)	Fireball	fireball	spell	5 mana: deal 5 fire damage, splash 1 to adjacent enemies.		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Spell (owner's sheet)	Ice Spike	iceSpike	spell	4 mana: deal 6 ice damage to the target.		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Spell (owner's sheet)	Chain Lightning	chainLightning	spell	6 mana: deal 6 damage to a random target, chaining to random nearby enemies (each struck once, 1 less each hit, at least 1).		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Spell (owner's sheet)	Healing Song	healingSong	spell	3 mana: heal the target for 8.		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Spell (owner's sheet)	Meteor	meteor	spell	6 mana: deal 5 damage to the opposing board.		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Spell (owner's sheet)	Magic Bolt	magicBolt	spell	2 mana: deal 3 damage to a random target.		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Spell (owner's sheet)	Wish	wish	spell	4 mana: cure a random ally fully and heal it for 5.		Map 50+	greater versions' names wait on SPELL1-1; fizzles without mana
+Owner's pick (not built)	Myriad	myriad	owner pick	Effect not written yet.		19	from the owner's skill x biome sheet (12-08)
+Owner's pick (not built)	Sleep Dart	sleepDart	owner pick	Effect not written yet (likely a shot that puts its target Asleep).		17	from the owner's skill x biome sheet (12-08)
+Owner's pick (not built)	Triple Strike	tripleStrike	owner pick	Effect not written yet (likely three swings: Twin Strike's next rung).		28	from the owner's skill x biome sheet (12-08)
+Dropped	Lethal	lethal	dropped	Any hit it lands on a creature kills it.			owner 12-09 21:30: no Lethal, Destroy / Exile or cheat-spawn
