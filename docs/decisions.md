@@ -4,6 +4,24 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**TRACK1-1. Apply the player analytics tables ("apply it")** · Approve · Supabase · asked 2026-12-09
+- supabase/proposed/track1-2026-12-09.sql adds a private analytics area. Players can only add events, through one rate-limited function, and can never read them. It also adds daily totals for your dashboard, a 90-day purge and a "Delete my stats" function, and turns on pg_cron for the two nightly jobs. I tested it on a local copy. No existing data changes. Players see nothing until the client package, which starts with the consent switch.
+  - a) Apply it.
+  - b) Not yet.
+- **Default:** a
+
+**TRACK1-2. Game stats consent: ask everyone, or only the EU / UK?** · Decide · Privacy · asked 2026-12-09
+- EU / UK law needs a yes before any stats. I recommend asking everyone the same way, off until they say yes. That is one code path with no location guessing; it is the plain route under Singapore's PDPA and the store rules, and it fits "not scummy". The cost is fewer players in the numbers. Under 16: no stats anywhere. Offers get their own 18+ switch later.
+  - a) Ask everyone; off until yes.
+  - b) Ask in the EU / EEA / UK / Switzerland; elsewhere on, with a first-run notice and the Settings switch.
+- **Default:** a
+
+**TRACK1-3. Offer guardrails as firm rules** · Decide · Finance · asked 2026-12-09
+- Internal offers only pick which product to show. Firm rules: 1) no offers unless the player confirms 18+; 2) none within 10 minutes of a loss, never in a fight or on a result screen; 3) at most 1 a day and 8 a month; 4) none after S$50 spent in 30 days, and spending never makes offers more frequent; 5) the same price for everyone; 6) a 20% holdout on every offer; 7) no fake timers, and pack odds shown; 8) opting out stops it all.
+  - a) Firm as listed.
+  - b) Firm, with other numbers (say which).
+- **Default:** a
+
 **SKILLGAP1-1. Core skills missing for Maps 0-40: which to plan** · Decide · Skills · asked 2026-12-09
 - Combat keywords are covered; the card layer is thin. 1 Fight or Flight (choose one on play), 2 Sniff Out N (look at top N, take 1), 3 Shoo / Burrow Back (back to hand), 4 Lethal (any hit kills a creature), 5 Burrs N (junk cards in the enemy deck), 6 Startle (cancel the next enemy On Emerge), 7 Trailblaze N (next ally costs N less), 8 Magpie (copy a card from the enemy hand).
   - a) all 8 into the Codex as Planned
