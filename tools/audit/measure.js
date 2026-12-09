@@ -2,11 +2,12 @@
 // 2026-12-06 (package AUDIT1): load size and boot time of the built page in headless Chromium, cold (empty cache) and warm (reload, same context).
 // Transfer = encodedBodySize over a local server that brotlis text (the live host does too); parse / first render from navigation timing, paint timing and CDP metrics.
 const L = require('./lib');
+const VIEW = (m=> m ? {width: +m[1], height: +m[2]} : {width: 390, height: 780})(/^(\d+)x(\d+)$/.exec(process.env.BW_VIEW || '')); // 2026-12-09 (package LOAD2): BW_VIEW=1366x768 measures the desktop size too
 const ownerOf = u=>{ const m = u.match(/\/(assets\/[a-z0-9_-]+|fonts|art|lang)\//i); const p = u.replace(/^https?:\/\/[^/]+/, '').split('?')[0];
   if(p === '/' || p === '/index.html') return 'index.html'; if(/^\/assets\/js\//.test(p)) return 'script ' + p.split('/').pop().replace(/\.[0-9a-f]{10}\./, '.*.');
   if(/^\/assets\/emoji\//.test(p)) return 'emoji'; if(/^\/fonts\//.test(p)) return 'fonts'; if(/^\/(assets\/lang|lang)\//.test(p)) return 'lang packs'; if(/^\/(art|assets\/(cards|fields|maps|castles|tex|backings|frames|scenes|npc|raids|forge))\//.test(p)) return 'art'; return 'other'; };
 async function once(b, port, warmCtx, cpu){
-  const ctx = warmCtx || await b.newContext({viewport: {width: 390, height: 780}}), pg = await ctx.newPage();
+  const ctx = warmCtx || await b.newContext({viewport: VIEW}), pg = await ctx.newPage();
   await pg.addInitScript(L.INIT);
   const cdp = await ctx.newCDPSession(pg); await cdp.send('Performance.enable');
   if(cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', {rate: cpu}); // 2026-12-09 (package CODEAI1): Lighthouse's mid-phone setting is 4x

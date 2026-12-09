@@ -1,12 +1,14 @@
 {
- "note": "2026-12-06 (package AUDIT1): bytes of the built page and scripts today; tests/audit1-2026-12-06.js fails when one grows past this plus tolerance_pct. To accept growth on purpose, raise the number here in the same package and say why in the CHANGELOG. 2026-12-07 (package AUDIT2): app lowered to its size without the two lazy tables (skill-costs, ref-decks are their own files now); tolerance_pct 5 sits on top.",
+ "note": "2026-12-06 (package AUDIT1): bytes of the built page and scripts today; tests/audit1-2026-12-06.js fails when one grows past this plus tolerance_pct. To accept growth on purpose, raise the number here in the same package and say why in the CHANGELOG. 2026-12-07 (package AUDIT2): app lowered to its size without the two lazy tables (skill-costs, ref-decks are their own files now); tolerance_pct 5 sits on top. 2026-12-09 (package LOAD2): app lowered by the two screen groups (grp-admin, grp-pack), which are deferred files now.",
  "tolerance_pct": 5,
  "bytes": {
   "index.html": 2050463,
-  "assets/js/app": 7939091,
+  "assets/js/app": 7637781,
   "assets/js/engine-text": 885116,
   "assets/js/engine": 3286673,
   "assets/js/skill-costs": 435991,
-  "assets/js/ref-decks": 354215
+  "assets/js/ref-decks": 354215,
+  "assets/js/grp-admin": 351303,
+  "assets/js/grp-pack": 41202
  }
 }

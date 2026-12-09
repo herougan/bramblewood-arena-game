@@ -712,7 +712,21 @@ if not INLINE:
     out = out.replace("__ENGINE_TEXT_URL__", _txt_url, 1)
     _AB = '<script id="bwAppBlock">\n'
     _a = out.index(_AB); _b = out.index("\n</script>\n</body>", _a)
-    out = out[:_a] + '<script id="bwAppBlock" src="%s"></script>' % _js_asset("app", _minify(out[_a + len(_AB):_b], "js")) + out[_b + len("\n</script>"):]
+    # 2026-12-09 (package LOAD2): whole screens players rarely open leave the app script for assets/js/grp-<name>.<hash>.js, loaded on first use (ensureGroup); see tools/build/split_groups.js
+    import subprocess as _spg, tempfile as _tf
+    _app_text = out[_a + len(_AB):_b]
+    with _tf.TemporaryDirectory() as _td:
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:])
+        _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
+        _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
+        if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
+    _sp = json.loads(_r.stdout.decode("utf-8"))
+    _group_urls = {g: _js_asset("grp-" + g, _minify(t, "js")) for g, t in _sp["groups"].items()}
+    for _g, _rep in _sp["report"].items(): print("group %s: %d functions, %d KB moved, entries %s, kept back %s" % (_g, _rep["functions"], _rep["bytes"] // 1024, _rep["entries"], _rep["droppedFromGroup"]))
+    _G0, _G1 = "/*BW-GROUP-URLS*/", "/*BW-GROUP-URLS-END*/"
+    _app_text = _sp["app"]; _ga = _app_text.index(_G0) + len(_G0); _gb = _app_text.index(_G1, _ga)
+    _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
+    out = out[:_a] + '<script id="bwAppBlock" src="%s"></script>' % _js_asset("app", _minify(_app_text, "js")) + out[_b + len("\n</script>"):]
     # the stylesheets (all ahead of the first script): same stripping
     _h = out.index('<script id="bwEngineBlock"')
     out = _re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _minify(m.group(2), "css").strip() + m.group(3), out[:_h], flags=_re.S) + out[_h:]
