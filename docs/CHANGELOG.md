@@ -1,3 +1,9 @@
+## 2026-12-10 Package RD6 (redesign: worst fights' decks) - 15 road decks retuned by swaps, road Maps 0-20 at 83 in band / 98 within 10 / 5 beyond 20
+- Branch `rd6` (from `redesign-1210`, preview, not main). Report: `docs/design/redesign-1210/rd6-report.md`.
+- **Enemy decks (`arena_app.js`, a dated note on each):** swaps from each map's list; leader, first-clear cards, size, Shield and Health kept; tests/skir1 rules kept. Win % at 200 games (target): 14-5 Current Split 18 -> 67 (73), 14-8 Sea Turtle Elder's Court 24 -> 60 (60), 6-4 Snapping Reeds 47 -> 69.5 (72), 9-3 Warren Run 90 -> 76 (68), 10-5 Badger Setts 92 -> 73 (70), 18-2 Strangler Arch 58 -> 78.5 (80), 20-3 Dust Devils 93 -> 82 (71), 16-6 The Kennels 81 -> 51 (60), 15-4 The Undertow 34 -> 51 (60), 7-8 The Alligator King 7 -> 29 (40), 9-5 Quillback Hold 35 -> 50 (66), 19-4 Sandstorm 84 -> 79 (62), 0-4 Shrike's Vanguard 22 -> 29 (45), 3-A-2 62 -> 65.5, 3-A-3 50 -> 55.
+- **No deck fix:** 2-4 Harvest Mice (100%, even with The Old Hare's deck), 3-A-4 The Grotto Keeper (19%, the Grotto bramble), 6-6 Behemoth Bog and 20-7 Oryx Crossing (89%).
+- **Road (100 games):** rd5 77 / 90 / 19 -> rd6 83 / 98 / 5 (`docs/balance/skirmish-pass-rd6.jsonl`); the other 136 fights did not move.
+
 ## 2026-12-10 Package RD5 (redesign balance pass) - 13 redesigned cards retuned from card power, skill prices confirmed, road re-measured
 - **Owner 12-10 00:23:** "redesign, rebalance, reassign ALL the cards". Branch `rd5` (preview, not main). Report: `docs/design/redesign-1210/rd5-report.md`.
 - **Card power** (v3, 400 games, against the rarity band) of the 71 changed Maps 0-20 / unlisted cards: 24 in band / 37 weak / 10 strong -> 34 / 32 / 5 (`docs/balance/rd5/card-power-rd5-2026-12-10.json`).
