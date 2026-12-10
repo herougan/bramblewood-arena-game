@@ -15,7 +15,7 @@ const text = fs.readFileSync(FILE, 'utf8'), T = JSON.parse(text), changed = {};
 for (const [id, d] of Object.entries(SET)) {
   const e0 = T.skills.find(e => e.id === id); if (!e0) throw new Error('no entry ' + id);
   const was = {}; ['scale', 'value', 'pow', 'appliedAt', 'measuredS', 'measuredConf', 'measuredSE', 'measuredHow'].forEach(k => { if (e0[k] != null) was[k] = e0[k]; });
-  const e = Object.assign(JSON.parse(JSON.stringify(e0)), { value: d.value, measuredS: d.value, measuredConf: d.conf, measuredSE: d.se, rd10Was: was,
+  const e = Object.assign(JSON.parse(JSON.stringify(e0)), { value: d.value, measuredS: d.value, measuredConf: d.conf, measuredSE: d.se, rd10Was: e0.rd10Was || was /* a re-run keeps the entry as it was before RD10 */,
     appliedAt: '2026-12-11 (package RD10, owner 2026-12-06 11:43: measured skill prices apply without asking)', measuredHow: d.how });
   if (d.scale) e.scale = d.scale; if (d.pow === null) delete e.pow; else if (d.pow != null) e.pow = d.pow;
   changed[id] = e; console.log(`${id}: ${e0.value}${e0.pow != null ? '^' + e0.pow : ''} (${e0.scale}) -> ${e.value}${e.pow != null ? '^' + e.pow : ''} (${e.scale})`);

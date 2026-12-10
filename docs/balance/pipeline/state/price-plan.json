@@ -4034,10 +4034,9 @@
   },
   {
    "id": "mountainClimber",
-   "kind": "kept",
-   "old": 4,
+   "kind": "same",
+   "old": 0.26,
    "fit": 0.26,
-   "note": "mountain terrain only: a low reading is not applied",
    "pts": [
     {
      "key": "mountainClimber",
@@ -4877,10 +4876,10 @@
   {
    "id": "pounce",
    "kind": "set",
-   "old": 1.66,
-   "oldPow": 0.833,
-   "value": 1.56,
-   "pow": 0.92,
+   "old": 1.56,
+   "oldPow": 0.92,
+   "value": 1.55,
+   "pow": 0.929,
    "scale": "n",
    "conf": "canon",
    "pts": [
@@ -4930,15 +4929,15 @@
      "key": "pounce=1",
      "n": 1,
      "w": 11,
-     "W": 1.6656,
+     "W": 1.6465,
      "ci": {
-      "m": 1.6656,
-      "lo": 1.0181,
-      "hi": 2.2906
+      "m": 1.6465,
+      "lo": 1.0539,
+      "hi": 2.15
      },
-     "price": 1.66,
-     "fights": 1000,
-     "conf": "medium"
+     "price": 1.56,
+     "fights": 2000,
+     "conf": "high"
     },
     {
      "key": "pounce=4",
@@ -4955,7 +4954,7 @@
      "conf": "high"
     }
    ],
-   "why": "2026-10-31 (SKILL2): the canon point pounce 2 = 2.96 kept (2.95); the curve v x N^pow refitted through it from pounce=3 4.87 [4.04, 6.22]; pounce=5 8.17 [6.62, 9.87]; pounce=6 7.84 [7.35, 8.9]; pounce=1 1.67 [1.02, 2.29]; pounce=4 6.53 [5.32, 8.04] (was n pow 0.833, which gave 4.15 / 6.34 / 7.38 / 1.66 / 5.27)"
+   "why": "2026-10-31 (SKILL2): the canon point pounce 2 = 2.95 kept (2.95); the curve v x N^pow refitted through it from pounce=3 4.87 [4.04, 6.22]; pounce=5 8.17 [6.62, 9.87]; pounce=6 7.84 [7.35, 8.9]; pounce=1 1.65 [1.05, 2.15]; pounce=4 6.53 [5.32, 8.04] (was n pow 0.92, which gave 4.29 / 6.86 / 8.11 / 1.56 / 5.58)"
   },
   {
    "id": "prayer",
@@ -8138,7 +8137,6 @@
   "heat: reads 1.02 < 1.2 (hot maps only); kept",
   "keenEye: reads 0 < 0.34 (against Changelings and in Mist); kept",
   "kinship: reads 0.97 < 3 (needs its type beside it); kept",
-  "mountainClimber: reads 0.26 < 4 (mountain terrain only); kept",
   "prayer: reads 0.03 < 0.9 (needs Prayer partners); kept",
   "prospector: reads 0 < 1.2 (pays in Metal); kept",
   "quarry: reads -2.64 < 2.5 (pays in Stone); kept",
