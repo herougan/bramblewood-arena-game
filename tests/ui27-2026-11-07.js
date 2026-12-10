@@ -35,7 +35,8 @@ ok(/\.fxb\.fxb-dk:has\(> \.fxb-spill\)\{z-index:190 !important; opacity:var\(--u
 ok(['dark', 'pitch', 'absolute', 'night', 'dusk', 'sun', 'frost', 'grey'].every(k=> tpl.includes(`html[data-ui27-flash="${k}"]{`)), '#4 a tint per context');
 ok(/function ui27FlashContext\(m, kind\)/.test(app) && /try\{ ui27FlashContext\(m, kind\); \}catch\(e\)\{\}/.test(app), '#4 the end sign names the context');
 // 5
-{ const v = JSON.parse(read('version.json')), html = read('index.html'), m = /const BUILD_ID = '([0-9a-f]+)'/.exec(html);
+// 2026-12-10 (TESTFIX45): since PERF1205d (12-05) esbuild writes BUILD_ID into the assets/js/app.<hash>.js that index.html names; an inline build keeps it in index.html
+{ const v = JSON.parse(read('version.json')), html = read('index.html'), js = (/assets\/js\/app\.[0-9a-f]+\.js/.exec(html) || [])[0], m = /const BUILD_ID *= *['"]([0-9a-f]+)['"]/.exec(html) || (js && /const BUILD_ID *= *['"]([0-9a-f]+)['"]/.exec(read(js)));
   ok(m && v.build === m[1], `#5 version.json's build (${v.build}) is index.html's (${m && m[1]}): a mismatched pair makes every page ask to update forever`); }
 ok(/if\(ui27UpdateSettled\(v\.build\)\) return 'stale-stamp';/.test(app) && /versionBanner\('update', [^\n]*ui27GoUpdate\(v\.build\)\)/.test(app), '#5 the banner goes through the update guards');
 ok(/u\.searchParams\.set\('v', serverBuild\)/.test(app) && /cache: 'reload'/.test(app) && /u\.searchParams\.delete\('v'\)/.test(app), '#5 Update loads a cache-busted URL and drops the parameter on load');
