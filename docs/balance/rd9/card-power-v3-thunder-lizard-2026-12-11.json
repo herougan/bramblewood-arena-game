@@ -1,0 +1,158 @@
+{
+ "generated": "2026-12-10",
+ "games": 400,
+ "mode": "open",
+ "filler": [
+  "warren-scout",
+  "fawn-scout",
+  "bee-sentry",
+  "mouse-sapper",
+  "poison-dart-croaker",
+  "termite-forager",
+  "land-tiller"
+ ],
+ "bands": {
+  "starter": [
+   0.2,
+   0.48
+  ],
+  "common": [
+   0.35,
+   0.6
+  ],
+  "uncommon": [
+   0.45,
+   0.68
+  ],
+  "quest": [
+   0.45,
+   0.68
+  ],
+  "rare": [
+   0.52,
+   0.75
+  ],
+  "veryrare": [
+   0.56,
+   0.8
+  ],
+  "superrare": [
+   0.6,
+   0.84
+  ],
+  "epic": [
+   0.62,
+   0.87
+  ],
+  "heroic": [
+   0.64,
+   0.89
+  ],
+  "unique": [
+   0.66,
+   0.92
+  ],
+  "questunique": [
+   0.66,
+   0.92
+  ],
+  "legendary": [
+   0.7,
+   0.97
+  ],
+  "mythic": [
+   0.72,
+   1
+  ],
+  "ancient": [
+   0.75,
+   1
+  ]
+ },
+ "method": {
+  "basic": "k copies of the card + filler (with 2 Lumber cards) vs 20 filler, a random day/night and field per game; seeds 7700 + 131g",
+  "advanced": "same test deck vs 20 cards from the top 40% pool (min(4, rarity copy limit) copies, top-rank caps), drawn per game",
+  "count": "a game counts only if the test side played the card at least once (winRate / advRate over played games; winRateAll over all games)",
+  "lowSampleUnder": 20,
+  "workers": 1,
+  "seconds": {
+   "basic": 25,
+   "total": 25
+  }
+ },
+ "advanced": null,
+ "rows": [
+  {
+   "id": "thunder-lizard",
+   "name": "Thunder Lizard",
+   "rarity": "epic",
+   "cost": 3,
+   "wait": 3,
+   "attack": 7,
+   "health": 20,
+   "skills": [
+    "electricity",
+    "earthquake"
+   ],
+   "winRate": 44.4,
+   "advRate": null,
+   "played": 177,
+   "games": 400,
+   "playedShare": 0.443,
+   "wins": 78.5,
+   "winRateAll": 34.5,
+   "band": [
+    62,
+    87
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 50,
+    "S": 5.1,
+    "x1": 46.1,
+    "x2": 146.5,
+    "N2": 436.11,
+    "ok": true
+   },
+   "map": 31,
+   "rarityClass": "epic",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     128,
+     56.5
+    ],
+    "day": [
+     22,
+     11
+    ],
+    "night": [
+     27,
+     11
+    ]
+   },
+   "N": 50,
+   "scope": "extra",
+   "power": 44.4
+  }
+ ],
+ "v": 3,
+ "scope": {
+  "maxMap": 20,
+  "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out",
+  "cards": 1,
+  "maps0to20": 0
+ },
+ "env": {
+  "phases": {
+   "cycle": 0.5,
+   "day": 0.25,
+   "night": 0.25
+  },
+  "fields": "tools/skill_test_robust.js FIELDS / FIELD_CONFIG (Day/Night replaced by the phase roll)"
+ },
+ "fit": null
+}

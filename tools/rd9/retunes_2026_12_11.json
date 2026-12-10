@@ -1,0 +1,249 @@
+{
+ "_about": "2026-12-11 (package RD9, the redesign's out-of-band cards back toward their card power band by numbers only): power = tools/card_balance.js --only, 100 games, basic win rate against the rarity band (common 35-60, uncommon 45-68, rare 52-75, very rare 56-80), seeds 7700 + 131g (docs/balance/card-balance.json for before, docs/balance/rd9/card-balance-rd9-final-2026-12-11.json for after). Skills kept. A stat cut where it stays inside the budget band (60-100% of N) at Levels 1-10, else Cost +1 with the card's stats (the duel test and the budget then agree). Level 10 moves with Level 1 (the levelBonus steps are deltas). Applied by tools/rd9/apply_2026_12_11.js. 'over': raised past cap 1 because testing supports it (owner 2026-12-06 11:30, FOLD9-1), recorded on the pipeline's owner-card list. 'tried': other variants, same seeds.",
+ "cards": {
+  "hoatzin": {
+   "patch": {
+    "cost": 1
+   },
+   "why": "power 100% strong (uncommon band 45-68) -> 59% in band; 3/8 c0 w1 -> 3/8 c1 w1",
+   "tried": "2/6 79, 2/4 70, 2/3 53, 1/6 50, 1/9 75, 2/6 Wait 2 63 (stat cuts that land in band fall under 60% of N)"
+  },
+  "spectral-tarsier": {
+   "patch": {
+    "cost": 1,
+    "health": 8
+   },
+   "why": "power 99% strong (common band 35-60) -> 49% in band; 3/10 c0 w0 -> 3/8 c1 w0",
+   "tried": "2/7 69, 2/5 52, 2/6 52 (59% of N at Level 5), 3/10 Cost 1 63"
+  },
+  "prospector-mole": {
+   "patch": {
+    "cost": 1
+   },
+   "why": "power 99% strong (common band 35-60) -> 57% in band; 3/10 c0 w1 -> 3/10 c1 w1",
+   "tried": "2/7 75, 2/5 63, 2/4 30, 1/8 53 (59% of N at Levels 2 and 4)"
+  },
+  "aye-aye-prowler": {
+   "patch": {
+    "cost": 1,
+    "health": 6
+   },
+   "why": "power 99% strong (common band 35-60) -> 49% in band; 3/8 c0 w0 -> 3/6 c1 w0",
+   "tried": "2/6 88, 1/6 66, 2/4 61, 1/4 39 (under 60% of N), 2/6 Wait 2 46 (under), 3/8 Cost 1 61, 3/7 Cost 1 60"
+  },
+  "cave-olm": {
+   "patch": {
+    "attack": 2,
+    "health": 6
+   },
+   "why": "power 98% strong (common band 35-60) -> 51% in band; 3/8 c0 w1 -> 2/6 c0 w1",
+   "tried": "2/8 77, 2/7 78, 3/6 71"
+  },
+  "tusked-vanguard": {
+   "patch": {
+    "attack": 2
+   },
+   "why": "power 95% strong (rare band 52-75) -> 59% in band; 4/8 c0 w0 -> 2/8 c0 w0",
+   "tried": "3/7 85, 3/5 75, 2/6 39, 2/9 75, 2/10 74"
+  },
+  "rockslide-ram": {
+   "patch": {
+    "cost": 2
+   },
+   "why": "power 91% strong (uncommon band 45-68) -> 51.1% in band; 3/8 c1 w1 -> 3/8 c2 w1",
+   "tried": "2/8 84.5, 2/6 77.5, 2/4 78, 1/8 79.5, 1/10 84, Wait 2 82-86"
+  },
+  "ember-jackal": {
+   "patch": {
+    "attack": 2
+   },
+   "why": "power 91% strong (rare band 52-75) -> 70% in band; 3/8 c1 w0 -> 2/8 c1 w0",
+   "tried": "2/7 66"
+  },
+  "bullet-ant-sentry": {
+   "patch": {
+    "cost": 1
+   },
+   "why": "power 91% strong (common band 35-60) -> 44% in band; 2/10 c0 w0 -> 2/10 c1 w0",
+   "tried": "2/7 86, 1/8 71, 1/7 67, 1/6 48 (54-69% of N), 2/8 Cost 1 34"
+  },
+  "pinecone-crossbill": {
+   "patch": {
+    "cost": 1
+   },
+   "why": "power 88% strong (common band 35-60) -> 43% in band; 2/4 c0 w1 -> 2/4 c1 w1",
+   "tried": "1/4 80, 2/4 Arrow 1 80, 1/4 Arrow 1 67, Freeze 25% 74-77, Wait 2 69, 1/4 Wait 2 56"
+  },
+  "wolf-spider-mother": {
+   "patch": {
+    "attack": 1
+   },
+   "why": "power 78% strong (rare band 52-75) -> 66% in band; 2/8 c1 w1 -> 1/8 c1 w1",
+   "owner": "owner card (pipeline list): numbers only, his Brood 2 and Swarm kept; Attack cut, not Brood (2/8 Brood 1 read 50%, weak)",
+   "tried": "2/7 78, 2/8 Brood 1 50"
+  },
+  "frostbitten-wolverine": {
+   "patch": {
+    "attack": 2
+   },
+   "why": "power 78% strong (uncommon band 45-68) -> 53% in band; 3/10 c1 w1 -> 2/10 c1 w1",
+   "tried": "3/8 66, 3/7 66, 2/11 61"
+  },
+  "red-backed-salamander": {
+   "patch": {
+    "health": 4
+   },
+   "why": "power 76% strong (common band 35-60) -> 58% in band; 2/5 c0 w1 -> 2/4 c0 w1",
+   "owner": "owner card (his live edit, Nursing 2): numbers only, Nursing kept"
+  },
+  "bog-leech": {
+   "patch": {
+    "attack": 1,
+    "health": 11
+   },
+   "why": "power 75% strong (uncommon band 45-68) -> 55% in band; 2/8 c0 w0 -> 1/11 c0 w0",
+   "tried": "2/6 74, 2/4 70, 1/7 46 and 1/9 53 (under 60% of N), 1/12 56"
+  },
+  "myxozoan": {
+   "patch": {
+    "attack": 1,
+    "health": 6
+   },
+   "why": "power 74% strong (common band 35-60) -> 47% in band; 2/4 c0 w0 -> 1/6 c0 w0",
+   "tried": "2/3 76, 2/2 71, 1/4 38 (51% of N)"
+  },
+  "roadrunner-courier": {
+   "patch": {
+    "health": 4
+   },
+   "why": "power 73% strong (common band 35-60) -> 57% in band; 2/6 c1 w0 -> 2/4 c1 w0",
+   "tried": "2/5 69, 1/6 53"
+  },
+  "cinder-stoker": {
+   "patch": {
+    "attack": 2,
+    "health": 7
+   },
+   "why": "power 72% strong (common band 35-60) -> 50% in band; 3/6 c0 w0 -> 2/7 c0 w0",
+   "tried": "2/6 43"
+  },
+  "glow-worm": {
+   "patch": {
+    "health": 6
+   },
+   "why": "power 65% strong (common band 35-60) -> 46% in band; 3/7 c0 w1 -> 3/6 c0 w1",
+   "tried": "2/7 35, 3/5 45"
+  },
+  "swift-fox": {
+   "patch": {
+    "attack": 2
+   },
+   "why": "power 61% strong (common band 35-60) -> 47% in band; 3/6 c1 w0 -> 2/6 c1 w0 (RD34's Attack step back)",
+   "over": "over cap 1 before RD9 too (101-133%, Swift's multiplier on the stats); 2/6 is the in-band line nearest the budget (95-114%, over at Levels 1, 3 and 7-10)",
+   "tried": "3/5 56 (108-126% of N), 2/7 46, 3/3 45"
+  },
+  "mangrove-mudskipper": {
+   "patch": {
+    "health": 6
+   },
+   "why": "power 61% strong (common band 35-60) -> 54% in band; 2/7 c0 w0 -> 2/6 c0 w0"
+  },
+  "pale-oryx": {
+   "patch": {
+    "attack": 3,
+    "health": 9
+   },
+   "why": "power 32% weak (uncommon band 45-68) -> 46% in band; 2/10 c1 w1 -> 3/9 c1 w1",
+   "tried": "3/10 49 (over cap 1)"
+  },
+  "roosevelt-elk": {
+   "patch": {
+    "attack": 5,
+    "health": 12
+   },
+   "why": "power 36.2% weak (uncommon band 45-68) -> 46.8% in band; 4/11 c2 w1 -> 5/12 c2 w1",
+   "over": "over cap 1 at every level (100-111%): Overwhelm reads weaker in the duel test than its price",
+   "tried": "4/13 40.4, 4/15 40.4, 5/13 53.2, 6/11 48.9"
+  },
+  "mantis-shrimp": {
+   "patch": {
+    "attack": 5,
+    "health": 13
+   },
+   "why": "power 38.3% weak (rare band 52-75) -> 53.2% in band; 4/12 c2 w1 -> 5/13 c2 w1",
+   "over": "over cap 1 at every level (104-110%): Stun on Hit + Pierce read weaker in the duel test than their price",
+   "tried": "5/12 48.9, 4/15 and 4/16 46.8, 5/14 53.2"
+  },
+  "electric-ray": {
+   "patch": {
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "8": {
+      "skills": {
+       "electricity": 3
+      }
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "why": "power 42% weak (uncommon band 45-68) -> 46% in band; 2/7 c1 w1 -> 2/8 c1 w1; Electricity 3 moves from Level 7 to 8 and the Level 8 Health step to 9 so Levels 7-8 stay inside cap 1 (Level 10 3/9 -> 3/10)",
+   "tried": "2/9 49"
+  },
+  "scree-goat": {
+   "patch": {
+    "health": 13
+   },
+   "why": "power 43% weak (uncommon band 45-68) -> 51% in band; 4/12 c1 w2 -> 4/13 c1 w2"
+  },
+  "willow-o-wisp": {
+   "patch": {
+    "health": 10
+   },
+   "why": "power 43% weak (uncommon band 45-68) -> 47% in band; 2/9 c1 w1 -> 2/10 c1 w1",
+   "tried": "2/11 53"
+  },
+  "conger-eel": {
+   "patch": {
+    "health": 7
+   },
+   "why": "power 44% weak (uncommon band 45-68) -> 53% in band; 2/6 c1 w1 -> 2/7 c1 w1",
+   "over": "over cap 1 at Level 7 only (102%, the Fry it spawns grows there)"
+  },
+  "fumarole-ibex": {
+   "patch": {
+    "health": 13
+   },
+   "why": "power 44% weak (rare band 52-75) -> 65% in band; 3/10 c1 w1 -> 3/13 c1 w1",
+   "over": "over cap 1 at Levels 1-10 (101-108%): Pounce / Mountain Climber / Loyal read weaker in the duel test than their price",
+   "tried": "3/12 49, 3/14 57, 4/10 58, 4/11 58"
+  },
+  "kamchatka-bear": {
+   "patch": {
+    "attack": 5
+   },
+   "why": "power 44.7% weak (veryrare band 56-80) -> 61.7% in band; 4/16 c2 w1 -> 5/16 c2 w1",
+   "over": "over cap 1 at Levels 1 and 4-10 (100-106%): Pounce / Siege read weaker in the duel test than their price",
+   "tried": "4/18 48.9"
+  },
+  "lone-grey-wolf": {
+   "patch": {
+    "health": 13
+   },
+   "why": "power 55% weak (veryrare band 56-80) -> 63% in band; 5/12 c1 w2 -> 5/13 c1 w2"
+  }
+ },
+ "left": {
+  "thunder-lizard": "0% is a test artefact: the v2 filler has no Lumber, so the cost-3 card was played in 2 of 100 games. The v3 test (Lumber filler, 400 games) plays it in 177 and reads 44.4% (epic band 62-87), in line with the other cost-3+ cards there (median about 50, nearly all under their bands): not changed (docs/balance/rd9/card-power-v3-thunder-lizard-2026-12-11.json).",
+  "compost-grub": "owner card (baby, starts at Level 0): the test plays its printed Level 0 card (1/5, 33%); its Level 1 form (2/5 + Hatchling) reads 62% (common band 35-60). Not changed.",
+  "stealth": "cuttlefish-illusionist, leaf-chameleon, leafy-sea-dragon, roe-deer, glasswing-butterfly: Stealth reads weak on the 30-Health test board but is priced on the road (RD5); not changed.",
+  "guardian": "border-collie, cypress-root-lurker, musk-ox-matriarch, coral-polyp-colony: Guardian walls read weak on the test board; not changed."
+ }
+}
