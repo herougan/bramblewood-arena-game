@@ -37,13 +37,14 @@ const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries
 // 2026-12-02 (SKILLVAR1): Quarry Mole → Owl Sentinel (Keen Sense; the mole has Foraging now, and the Meerkat's Keen Sense is the dark-only form) in the board and the Keen Sense checks; the burrower-rise checks keep the mole
 // mine: Quarry Mole (Keen Sense), Badger Sapper (Siege), Peat-cutter Vole (Bulwark); theirs: Plains Zebra (Evasive), Dam Wall (a Structure),
 // Lone Grey Wolf (Lone Wolf)
+// 2026-12-10 (RDTEST): the redesign made the Lone Grey Wolf Ambush 2 (no Lone Wolf): the Oarfish (plain Lone Wolf, as the wolf was) takes its slot
 const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   const m = matchState, e = m.engine; m.resolving = true; const uids = {};
   [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
     const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-  put(1, [['night-monkey-lookout', -1], ['badger-sapper', 0], ['peat-cutter-vole', 1]]); put(2, [['plains-zebra', -1], ['dam-wall', 0], ['lone-grey-wolf', 1]]);
+  put(1, [['night-monkey-lookout', -1], ['badger-sapper', 0], ['peat-cutter-vole', 1]]); put(2, [['plains-zebra', -1], ['dam-wall', 0], ['oarfish', 1]]);
   m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
   window.__u = uids; window.__cnt = 0; new MutationObserver(ms=> ms.forEach(x=> x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fxv')) window.__cnt++; }))).observe(document.body, {childList: true});
   return uids; })()`;
@@ -55,8 +56,8 @@ const SETTLE = async want=>{ const t0 = performance.now(), nap = ()=> new Promis
   let last = window.__cnt, since = performance.now(); while(performance.now() - since < 400){ await nap(); if(window.__cnt !== last){ last = window.__cnt; since = performance.now(); } }
   return last; };
 const hit = (a, ad, t, td, more)=> `{type:'hit', side:'${a[0] === '1' ? 'A' : 'B'}', attUid:${U(a)}, attDefId:'${ad}', targetSide:'${t[0] === '1' ? 'A' : 'B'}', targetUid:${U(t)}, targetDefId:'${td}', dmg:3, dmgType:'physical'${more || ''}}`;
-const state = (name, on)=> `{type:'statusFx', kind:'stateSkill', name:'${name}', on:${on}, side:'B', attUid:${U('2:1')}, attDefId:'lone-grey-wolf', targetUid:${U('2:1')}, targetDefId:'lone-grey-wolf'}`;
-// the Lone Grey Wolf's bonus (the engine's packBonus) rises from 0 to 3 between two board draws
+const state = (name, on)=> `{type:'statusFx', kind:'stateSkill', name:'${name}', on:${on}, side:'B', attUid:${U('2:1')}, attDefId:'oarfish', targetUid:${U('2:1')}, targetDefId:'oarfish'}`;
+// the Lone Wolf unit's bonus (the engine's packBonus; the Oarfish since RDTEST) rises from 0 to 3 between two board draws
 const LONE = `(()=>{ const c = matchState.players[2].row.right[0]; c.packBonus = 0; lastBoardSig = {1:null, 2:null}; renderBoard(); c.packBonus = 3; lastBoardSig = {1:null, 2:null}; renderBoard(); })()`;
 // an undead card rising as it is played: the board's riseUpFx on a card that reads as Cinder Skeleton
 const RISE = (id)=> `(()=>{ const el = boardCardEl(${U('2:-1')}), t = el.dataset.defid ? el : el.querySelector('[data-defid]'), was = t.dataset.defid; t.dataset.defid = '${id}'; riseUpFx(el); setTimeout(()=>{ t.dataset.defid = was; }, 400); })()`;
@@ -103,7 +104,7 @@ const EVENTS = [
       const at = l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); return ev.map(e=> +FX.V.owns(e)).join(''); };
       const r = {high: at('high'), low: at('low'), none: at('none')}; at('high'); return r; }, await pg.evaluate(()=> window.__u['2:-1']));
     ok(own.high === '111100' && own.low === '111100' && own.none === '000000', `FX.V.owns: Siege, Keen Sense, the count at High and Low, not at None (${JSON.stringify(own)})`);
-    const ico = await pg.evaluate(u=>{ const n = ()=> document.querySelectorAll('.en5-state-ico').length, ev = name=> ({type:'statusFx', kind:'stateSkill', name, on:true, side:'B', attUid:u, targetUid:u, targetDefId:'lone-grey-wolf'});
+    const ico = await pg.evaluate(u=>{ const n = ()=> document.querySelectorAll('.en5-state-ico').length, ev = name=> ({type:'statusFx', kind:'stateSkill', name, on:true, side:'B', attUid:u, targetUid:u, targetDefId:'oarfish'});
       document.querySelectorAll('.en5-state-ico').forEach(e=> e.remove()); en5StateVfx(ev('throng')); const a = n(); en5StateVfx(ev('carnage')); return [a, n() - a]; }, await pg.evaluate(()=> window.__u['2:1']));
     ok(ico[0] === 0 && ico[1] === 1, `en5StateVfx: no icon for Throng (the count instead), Carnage keeps it (${ico})`);
     await pg.close();
