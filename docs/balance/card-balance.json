@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-10",
  "games": 100,
  "mode": "open",
  "filler": [
@@ -74,8 +74,8 @@
   "lowSampleUnder": 20,
   "workers": 1,
   "seconds": {
-   "basic": 6048,
-   "total": 11965
+   "basic": 0,
+   "total": 2227
   }
  },
  "advanced": {
@@ -3707,7 +3707,7 @@
    "health": 19,
    "skills": [
     "flying",
-    "corrode",
+    "daunt",
     "keenSense",
     "supreme"
    ],
@@ -3737,9 +3737,9 @@
    "startsAt0": false,
    "budget": {
     "N": 64.82,
-    "S": 9.13,
-    "x1": 56.73,
-    "x2": 179.11,
+    "S": 8.92,
+    "x1": 56.52,
+    "x2": 178.16,
     "N2": 732.95,
     "ok": true
    }
