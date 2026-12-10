@@ -106,7 +106,8 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
   ok(!harb.length, `4. no card holds Harbinger any more (${harb.map(c=> c.id)})`);
   const tb = cards.find(c=> c.id === 'test-skill-berserk'); ok(tb && tb.effects.carrion && tb.effects.carrion.do && tb.effects.carrion.do.do === 'buff' && tb.effects.carrion.do.amount === 1 && tb.effects.carrion.do.capPerRound === 3, '4. its one card (test-skill-berserk) moved to Carrion {Empower self +1/+1, 3 a round}');
   const car = cards.filter(c=> c.effects && c.effects.carrion && c.id !== 'test-skill-berserk');
-  ok(car.length === 11 && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 11 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
+  // 2026-12-10 (RDTEST): the redesign (RD1) moved the Leopard Slug and the Banana Slug to Regenerate (Carrion premieres on Map 11, after their maps); RD2 gave the Dune Jackal Carrion 1 for its Expose: 10 cards
+  ok(car.length === 10 && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 10 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
 
 // ================= 5. Registry, texts, prices =================
 { const app = rd('arena_app.js'), tx = rd('bramblewood-texts.js'), costs = J('canonical/skill-costs.json'), dl = J('canonical/skill-delivery.json');

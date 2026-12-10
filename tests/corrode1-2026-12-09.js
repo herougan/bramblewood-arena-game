@@ -22,7 +22,9 @@ ok(cards.some(c=> c.id === 'test-skill-corrode' && c.test && c.effects.corrode =
 const SP = require('../bramblewood-skillparams.js'), by = id=> SP.expandDef(cards.find(c=> c.id === id)); // Weaken is stored as its fused kind (daunt {v, lasts: 'lasting'}, ENG39)
 { const d = by('black-dragon'); ok(d.effects.weaken === 3 && !d.levelBonus['10'].skills && d.levelBonus['10'].health === 3, 'Black Dragon: Weaken 3, Level 10 +1 Health for the Corrode 4'); }
 { const d = by('glass-octopus'); ok(d.levelSkills['6'].weaken === 2 && d.levelBonus['7'].skills.weaken === 3, 'Glass Octopus: Weaken 2 from Level 6, 3 at Level 7'); }
-{ const d = by('caustic-scorpion'); ok(d.levelSkills['5'].weaken === 2 && d.levelBonus['7'].skills.weaken === 3, 'Scorpion: Weaken 2 from Level 5, 3 at Level 7'); }
+// 2026-12-10 (RDTEST): the redesign (RD2, not an owner card) re-did the Scorpion around Venomous and dropped "the retired Corrode / Daunt line", the Weaken
+// with it: Poison 1 (2 at Level 7), Pounce 2 from Level 7 (3 at Level 10); Corrode stays off it (the carriers check above and here)
+{ const d = by('caustic-scorpion'); ok(!keysIn(d).has('corrode') && d.effects.poison === 1 && d.levelSkills['7'].pounce === 2 && d.levelBonus['7'].skills.poison === 2 && d.levelBonus['10'].skills.pounce === 3 && /2026-12-10 \(RD2, /.test(d.creatorNote), 'Scorpion (RD2): no Corrode; Poison 1 (2 at Level 7), Pounce 2 from Level 7 (3 at Level 10)'); }
 ['black-dragon', 'glass-octopus', 'caustic-scorpion'].forEach(id=> ok(/2026-12-09 \(CORRODE1, owner 23:13/.test(by(id).creatorNote), id + ' history note'));
 { const r = require('child_process').spawnSync('python3', ['tools/fold_skill_params_2026_11_07.py', '--check'], {cwd: ROOT, encoding: 'utf8'}); ok(!/caustic-scorpion|black-dragon|glass-octopus/.test(r.stdout || ''), 'the three cards carry the fused form (the fold tool has nothing to fold)'); }
 ok(/\{key:'corrode', category:'passive', hidden:true, retired:true,/.test(app), 'the Corrode row is hidden and retired');
