@@ -4783,13 +4783,13 @@
    "animalGroup": "boar",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 35,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 4,
+    "attack": 2,
     "health": 8,
     "dmg": "physical",
     "resist": []
@@ -9603,7 +9603,7 @@
    "stage": 1,
    "firstMap": 1,
    "body": {
-    "cost": 1,
+    "cost": 2,
     "wait": 1,
     "attack": 3,
     "health": 8,
@@ -11114,7 +11114,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -13480,7 +13480,7 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 3,
+    "attack": 2,
     "health": 8,
     "dmg": "heat",
     "resist": [
@@ -21993,7 +21993,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 9,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -22045,8 +22045,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 6,
+    "attack": 2,
+    "health": 7,
     "dmg": "heat",
     "resist": []
    },
@@ -23197,13 +23197,13 @@
    "animalGroup": "weasel",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 26,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
+    "attack": 2,
     "health": 10,
     "dmg": "physical",
     "resist": []
@@ -25501,7 +25501,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 5,
-    "health": 12,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -25603,7 +25603,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 12,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -27030,8 +27030,8 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -28713,10 +28713,10 @@
    "stage": 1,
    "firstMap": 5,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
     "attack": 3,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -29516,7 +29516,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -30132,7 +30132,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -30158,7 +30158,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 15,
+     "mk": 13,
      "muc": 9
     }
    },
@@ -30294,7 +30294,7 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 3,
+    "attack": 2,
     "health": 6,
     "dmg": "physical",
     "resist": []
@@ -30661,8 +30661,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 4,
-    "health": 12,
+    "attack": 5,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -33459,7 +33459,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -35070,8 +35070,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 10,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -37824,7 +37824,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -38464,7 +38464,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 22,
+     "mk": 23,
      "mjd": 1,
      "muc": 9
     }
@@ -42655,7 +42655,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -42813,7 +42813,7 @@
    "stage": 1,
    "firstMap": 5,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 1,
     "attack": 3,
     "health": 10,
@@ -45274,7 +45274,7 @@
    "stage": 4,
    "firstMap": 36,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 1,
     "attack": 3,
     "health": 8,
@@ -45653,7 +45653,7 @@
    "stage": 4,
    "firstMap": 21,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 1,
     "attack": 2,
     "health": 4,
@@ -46199,7 +46199,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -47410,7 +47410,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 19,
+     "mk": 20,
      "m7": 2,
      "muc": 9
     }
@@ -48013,7 +48013,7 @@
    "stage": 1,
    "firstMap": 5,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
     "attack": 2,
     "health": 10,
@@ -48114,14 +48114,14 @@
    "animalGroup": "tarsier",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 1,
    "firstMap": 5,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
     "attack": 3,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -50406,7 +50406,7 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 4,
+    "attack": 5,
     "health": 16,
     "dmg": "physical",
     "resist": []
@@ -51560,8 +51560,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 4,
+    "attack": 1,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -51774,8 +51774,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 4,
-    "health": 11,
+    "attack": 5,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -52620,7 +52620,7 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1.33,
-     "health": 1.43
+     "health": 1.67
     },
     "N": 27.91,
     "N2": 135.89,
@@ -57043,8 +57043,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.25,
-     "health": 1.18
+     "attack": 1,
+     "health": 1.08
     },
     "N": 36,
     "N2": 226.08,
@@ -58245,10 +58245,10 @@
    "stage": 4,
    "firstMap": 27,
    "body": {
-    "cost": 2,
+    "cost": 3,
     "wait": 1,
-    "attack": 3,
-    "health": 12,
+    "attack": 4,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -58274,13 +58274,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.5
+     "attack": 1.33,
+     "health": 1.63
     },
-    "N": 27.11,
-    "N2": 128.21,
-    "x1": 21,
-    "x2": 36,
+    "N": 31.41,
+    "N2": 172.1,
+    "x1": 25,
+    "x2": 52,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -58288,7 +58288,7 @@
       "attack": 1.4,
       "health": 1.5
      },
-     "cost": 2,
+     "cost": 3,
      "wait": 1,
      "attack": 4,
      "health": 12
@@ -61127,8 +61127,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
-    "health": 8,
+    "attack": 1,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -61156,12 +61156,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 2
+     "health": 1.83
     },
     "N": 18.1,
     "N2": 57.15,
     "x1": 14,
-    "x2": 16,
+    "x2": 11,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -61171,8 +61171,8 @@
      },
      "cost": 1,
      "wait": 0,
-     "attack": 3,
-     "health": 6
+     "attack": 1,
+     "health": 9
     },
     "baseSkills": [
      [
@@ -64422,8 +64422,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 12,
     "dmg": "heat",
     "resist": []
    },
@@ -64450,12 +64450,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1,
-     "health": 1.5
+     "health": 1.71
     },
     "N": 23.32,
     "N2": 94.87,
     "x1": 18,
-    "x2": 27,
+    "x2": 24,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -64466,7 +64466,7 @@
      "cost": 1,
      "wait": 1,
      "attack": 4,
-     "health": 9
+     "health": 10
     },
     "baseSkills": [
      [
