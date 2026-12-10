@@ -1615,6 +1615,16 @@
    "status": "renamed"
   },
   {
+   "map": 18,
+   "list": "my/main",
+   "creature": "bolas spider",
+   "id": "bolas-spider",
+   "old": "Bolas Spider",
+   "new": "Bolas Spider",
+   "status": "kept-real",
+   "why": "2026-12-10 (RD8): on The Canopy's list as Map 18's Web carrier (was a Pack 5 extra on no list); its real name"
+  },
+  {
    "map": 19,
    "list": "md/main",
    "creature": "armadillo",

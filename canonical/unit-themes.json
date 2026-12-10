@@ -3985,7 +3985,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 2,
+     "md": 1,
      "mx": 7
     }
    },
@@ -4259,7 +4259,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 13,
+     "mw": 17,
      "m8": 10,
      "m5": 3,
      "m11": 2,
@@ -7884,8 +7884,8 @@
      "mc"
     ],
     "fights": {
-     "mc": 4,
-     "muc": 4
+     "mc": 1,
+     "muc": 1
     }
    },
    "source": "map",
@@ -9330,7 +9330,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 3,
+     "mb": 4,
      "m7": 21,
      "mj": 2,
      "mjd": 1
@@ -9741,7 +9741,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 13,
+     "mw": 9,
      "ms": 5,
      "mm": 150
     }
@@ -10917,7 +10917,7 @@
      "mb": 7,
      "mc": 2,
      "mtut": 2,
-     "mg": 11,
+     "mg": 10,
      "muc": 4
     }
    },
@@ -11848,8 +11848,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 8,
-     "mg": 16
+     "mb": 5,
+     "mg": 15
     }
    },
    "source": "pack",
@@ -26700,7 +26700,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 3
+     "mw": 4
     }
    },
    "source": "map",
@@ -28304,7 +28304,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 3
+     "mu": 5
     }
    },
    "source": "pack",
@@ -35974,7 +35974,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 9
+     "mb": 11
     }
    },
    "source": "pack",
@@ -36047,7 +36047,8 @@
    "rarity": "uncommon",
    "biomes": [
     "coast",
-    "reef-ocean"
+    "reef-ocean",
+    "cliffs"
    ],
    "family": "mammal",
    "sub": "Pinniped",
@@ -36057,7 +36058,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 5,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -36087,11 +36088,14 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mc": 4,
+     "muc": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; type Ocean",
+    "biome": "type Coastal; type Ocean; fights mostly on cliffs",
     "family": "species Pinniped",
     "faction": "default"
    }
@@ -37514,7 +37518,7 @@
     "home": [],
     "fights": {
      "mp": 10,
-     "mw": 6,
+     "mw": 5,
      "mt": 2
     }
    },
@@ -37566,7 +37570,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 9,
+     "mu": 7,
      "mz": 15,
      "muc": 4
     }
@@ -43981,8 +43985,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -46005,8 +46009,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 10,
-     "muc": 4
+     "mc": 9,
+     "muc": 3
     }
    },
    "source": "pack",
@@ -52100,7 +52104,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 9
+     "md": 10
     }
    },
    "source": "pack",
@@ -53575,6 +53579,7 @@
    "biomes": [
     "coast",
     "reef-ocean",
+    "cliffs",
     "mangrove"
    ],
    "family": "mammal",
