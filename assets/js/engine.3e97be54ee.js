@@ -154,7 +154,7 @@ const LUMBER_GAIN_POW = 0.71, LUMBER_GAIN_MULT = 0.39, LUMBER_GAIN_ON = ['onRead
 function lumberGainS(onReadyGoldPrice, t){ if(!isLumberTrigger(t) || !LUMBER_GAIN_ON.includes(t.on)) return null; const n = Math.max(1, +t.amount || 1); return r2((+onReadyGoldPrice || 0) * LUMBER_GAIN_MULT * Math.pow(n, LUMBER_GAIN_POW)); }
 function missMultFor(k, cfg){ const t = (cfg && cfg.missMultBy) || MISS_MULT_BY; return t[k] != null ? +t[k] : num(cfg, 'missMult'); }
 const CANOPY_UPTIME = 0.4;
-const CANOPY_SHARE = 0.21;
+const CANOPY_SHARE = 0.20;
 function canopyMultOf(e, cfg){ if(!e || !e.canopyCover || e.evasive || e.flying) return 1; const sh = cfg && cfg.canopyShare != null ? +cfg.canopyShare : CANOPY_SHARE; return 1 + (missMultFor('evasive', cfg) - 1) * CANOPY_UPTIME * sh; }
 const SLOW_S_MULT = 0.85;
 function slowSMultOf(effects, entry){ if(!effects || !effects.slow) return 1; return entry && entry.scale === 'mult' && typeof entry.value === 'number' ? entry.value : SLOW_S_MULT; }
