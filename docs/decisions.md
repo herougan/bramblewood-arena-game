@@ -5,7 +5,7 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 ## Waiting on you
 
 **REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
-- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, 13 retunes; 52 enemy decks retuned (RD6, Pale Desert, RD7). Road Maps 0-20: 78 / 90 / 24 (live) -> 111 / 128 / 4 (in band / within 10 / beyond 20). Your cards keep their skills. The redesign's 27 new test failures are fixed. Play the preview first.
+- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, 13 retunes, Web on Map 18 (Bolas Spider); 58 enemy decks retuned. Road Maps 0-20: 78 / 90 / 24 (live) -> 114 / 132 / 3 (in band / within 10 / beyond 20). Your cards keep their skills. The redesign's 27 new test failures are fixed. Play the preview first.
   - a) ship it
   - b) ship after changes (say which)
   - c) not yet
