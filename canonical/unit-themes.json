@@ -30295,7 +30295,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -30661,7 +30661,7 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 5,
+    "attack": 4,
     "health": 13,
     "dmg": "physical",
     "resist": []
@@ -50407,7 +50407,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 5,
-    "health": 16,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -51774,8 +51774,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 5,
-    "health": 12,
+    "attack": 4,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -57043,8 +57043,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1,
-     "health": 1.08
+     "attack": 1.25,
+     "health": 1.18
     },
     "N": 36,
     "N2": 226.08,
