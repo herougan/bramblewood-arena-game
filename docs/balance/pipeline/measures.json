@@ -237108,6 +237108,282 @@
    "statBase": 13.5,
    "measuredAt": "2026-12-10T18:41:27.257Z",
    "seconds": 182
+  },
+  "map25|mountainClimber": {
+   "key": "mountainClimber",
+   "ctx": "map25",
+   "bramble": 15,
+   "id": "mountainClimber",
+   "class": "keyword",
+   "kind": "measure",
+   "n": true,
+   "nCards": 6,
+   "cards": [
+    "snow-leopard",
+    "fumarole-ibex",
+    "chamois-leaper",
+    "takin",
+    "snowcock",
+    "himalayan-jumping-spider"
+   ],
+   "fights": 700,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 1.0505,
+     "lo": 0.3496,
+     "hi": 2.2843
+    },
+    {
+     "fights": 400,
+     "m": 0.4447,
+     "lo": 0.2533,
+     "hi": 1.8565
+    },
+    {
+     "fights": 700,
+     "m": 0.3505,
+     "lo": 0.2098,
+     "hi": 0.8666
+    }
+   ],
+   "fingerprint": "77bd6260bcb8",
+   "canonRate": {
+    "m": 0.0286,
+    "lo": 0.0254,
+    "hi": 0.0317
+   },
+   "statRate": {
+    "m": 0.0128,
+    "lo": 0.0094,
+    "hi": 0.016
+   },
+   "kappa": {
+    "m": 0.4467,
+    "lo": 0.3347,
+    "hi": 0.5665
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0252,
+    "worthStat": {
+     "m": -1.9767,
+     "lo": -3.3657,
+     "hi": -1.1559
+    }
+   },
+   "test": {
+    "effects": {
+     "mountainClimber": true
+    },
+    "gain": 0.0207,
+    "worth": {
+     "m": 0.7248,
+     "lo": 0.4358,
+     "hi": 1.0293
+    },
+    "worthRuler": {
+     "m": 0.3505,
+     "lo": 0.2098,
+     "hi": 0.8666
+    },
+    "worthStat": {
+     "m": 1.6224,
+     "lo": 0.8382,
+     "hi": 2.9174
+    },
+    "price": 0,
+    "net": 0.3505,
+    "verdict": "under-priced",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 20,
+   "measuredAt": "2026-12-10T22:07:43.236Z",
+   "seconds": 1170
+  },
+  "map26|mountainClimber": {
+   "key": "mountainClimber",
+   "ctx": "map26",
+   "bramble": 15,
+   "id": "mountainClimber",
+   "class": "keyword",
+   "kind": "measure",
+   "n": true,
+   "nCards": 6,
+   "cards": [
+    "snow-leopard",
+    "fumarole-ibex",
+    "chamois-leaper",
+    "takin",
+    "snowcock",
+    "himalayan-jumping-spider"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 1.0883,
+     "lo": 0.4733,
+     "hi": 2.2384
+    },
+    {
+     "fights": 400,
+     "m": 0.891,
+     "lo": 0.5329,
+     "hi": 1.3052
+    }
+   ],
+   "fingerprint": "77bd6260bcb8",
+   "canonRate": {
+    "m": 0.0329,
+    "lo": 0.0287,
+    "hi": 0.0367
+   },
+   "statRate": {
+    "m": 0.0194,
+    "lo": 0.0146,
+    "hi": 0.026
+   },
+   "kappa": {
+    "m": 0.5892,
+    "lo": 0.4355,
+    "hi": 0.7893
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0242,
+    "worthStat": {
+     "m": -1.2473,
+     "lo": -2.2895,
+     "hi": -0.5802
+    }
+   },
+   "test": {
+    "effects": {
+     "mountainClimber": true
+    },
+    "gain": 0.0242,
+    "worth": {
+     "m": 0.7349,
+     "lo": 0.424,
+     "hi": 1.0704
+    },
+    "worthRuler": {
+     "m": 0.891,
+     "lo": 0.5329,
+     "hi": 1.3052
+    },
+    "worthStat": {
+     "m": 1.2473,
+     "lo": 0.5802,
+     "hi": 2.2895
+    },
+    "price": 0,
+    "net": 0.891,
+    "verdict": "under-priced",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 20,
+   "measuredAt": "2026-12-10T22:17:46.817Z",
+   "seconds": 601
+  },
+  "map32|mountainClimber": {
+   "key": "mountainClimber",
+   "ctx": "map32",
+   "bramble": 15,
+   "id": "mountainClimber",
+   "class": "keyword",
+   "kind": "measure",
+   "n": true,
+   "nCards": 6,
+   "cards": [
+    "snow-leopard",
+    "fumarole-ibex",
+    "chamois-leaper",
+    "takin",
+    "snowcock",
+    "himalayan-jumping-spider"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 0.1376,
+     "lo": -0.2347,
+     "hi": 0.67
+    }
+   ],
+   "fingerprint": "77bd6260bcb8",
+   "canonRate": {
+    "m": 0.0293,
+    "lo": 0.023,
+    "hi": 0.0345
+   },
+   "statRate": {
+    "m": 0.0212,
+    "lo": 0.0146,
+    "hi": 0.0283
+   },
+   "kappa": {
+    "m": 0.7258,
+    "lo": 0.5246,
+    "hi": 0.9461
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0058,
+    "worthStat": {
+     "m": -0.2745,
+     "lo": -1.0385,
+     "hi": 0.2975
+    }
+   },
+   "test": {
+    "effects": {
+     "mountainClimber": true
+    },
+    "gain": 0.0058,
+    "worth": {
+     "m": 0.1992,
+     "lo": -0.239,
+     "hi": 0.6542
+    },
+    "worthRuler": {
+     "m": 0.1376,
+     "lo": -0.2347,
+     "hi": 0.67
+    },
+    "worthStat": {
+     "m": 0.2745,
+     "lo": -0.2975,
+     "hi": 1.0385
+    },
+    "price": 0,
+    "net": 0.1376,
+    "verdict": "within its interval",
+    "between": [
+     "-",
+     "shell 2 (0.57)"
+    ]
+   },
+   "statBase": 20,
+   "measuredAt": "2026-12-10T22:20:59.548Z",
+   "seconds": 191
   }
  }
 }

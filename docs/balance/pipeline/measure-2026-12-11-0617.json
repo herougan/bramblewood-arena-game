@@ -1,0 +1,61 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-10T22:17:46.966Z",
+ "finished": "2026-12-10T22:20:59.577Z",
+ "durationSec": 192.6,
+ "args": [
+  "--only",
+  "mountainClimber",
+  "--map",
+  "32",
+  "--carriers",
+  "snow-leopard,fumarole-ibex,chamois-leaper,takin,snowcock,himalayan-jumping-spider"
+ ],
+ "head": "013459926",
+ "inputs": {
+  "context": "map32",
+  "bramble": 15,
+  "fingerprint": "77bd6260bcb8",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "mountainClimber"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 1,
+  "fights saved": 800,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "mountainClimber",
+   "field": "worth",
+   "old": "-",
+   "new": "0.1376 [-0.2347, 0.67] at 200 fights, price on carriers 0"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-11-0617.json"
+}
