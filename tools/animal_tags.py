@@ -248,6 +248,10 @@ MANUAL = {
   'icefletch-fox': ('arctic fox', None, 'name', 'kept as set in cards.json'),
   'yeti-snarer': ('snow leopard', None, 'name', 'kept as set in cards.json'),
   'sand-flinger-antlion': ('antlion', None, 'name', 'kept as set in cards.json'),
+  # 2026-12-10 (RDTEST): the redesign's new cards keep the animal they came with (a tick is not a spider; NAME1 counts each as its own creature)
+  'grass-tick': ('tick', None, 'name', 'kept as set in cards.json'),
+  'burrowing-owl': ('burrowing owl', None, 'name', 'kept as set in cards.json'),
+  'sand-cat': ('sand cat', None, 'name', 'kept as set in cards.json'),
   'cormorant': ('cormorant', None, 'name', 'kept as set in cards.json'),
   'fruit-bat': ('fruit bat', None, 'name', 'kept as set in cards.json'),
   'glow-worm': ('glow-worm', None, 'name', 'kept as set in cards.json'),

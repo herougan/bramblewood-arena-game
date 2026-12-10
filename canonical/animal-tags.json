@@ -65,11 +65,11 @@
   }
  ],
  "counts": {
-  "cards": 1047,
-  "creatures": 948,
-  "tagged": 950,
-  "animals": 416,
-  "groups": 159,
+  "cards": 1052,
+  "creatures": 953,
+  "tagged": 955,
+  "animals": 419,
+  "groups": 160,
   "withSubtype": 100,
   "proposed": 20,
   "subtype": {
@@ -93,10 +93,10 @@
    "art": 53,
    "ee": 8,
    "flavor": 14,
-   "icon": 59,
-   "name": 694,
+   "icon": 60,
+   "name": 697,
    "proposed": 20,
-   "type": 100
+   "type": 101
   },
   "topGroups": {
    "hummingbird": 44,
@@ -107,27 +107,27 @@
    "turtle": 19,
    "fox": 19,
    "duck": 19,
+   "cat": 18,
    "frog": 18,
-   "cat": 17,
    "bat": 17,
    "salamander": 17,
    "wolf": 16,
    "snake": 16,
    "rabbit": 16,
    "heron": 14,
+   "owl": 13,
    "spider": 13,
    "crow": 13,
    "songbird": 13,
-   "owl": 12,
    "ant": 12,
    "bear": 12,
    "squirrel": 12,
+   "deer": 12,
    "mouse": 12,
    "crab": 12,
    "rat": 12,
    "worm": 11,
    "badger": 11,
-   "deer": 11,
    "bee": 10
   }
  },
@@ -11049,6 +11049,59 @@
    "group": "spider",
    "subtype": null,
    "how": "name"
+  },
+  {
+   "id": "grass-tick",
+   "name": "Grass Tick",
+   "icon": "🕷️",
+   "creature": true,
+   "animal": "tick",
+   "group": "tick",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json"
+  },
+  {
+   "id": "burrowing-owl",
+   "name": "Burrowing Owl",
+   "icon": "🦉",
+   "creature": true,
+   "animal": "burrowing owl",
+   "group": "owl",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json"
+  },
+  {
+   "id": "sand-cat",
+   "name": "Sand Cat",
+   "icon": "🐈",
+   "creature": true,
+   "animal": "sand cat",
+   "group": "cat",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json"
+  },
+  {
+   "id": "skylark",
+   "name": "Skylark",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "bird",
+   "group": "bird",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "roe-deer",
+   "name": "Roe Deer",
+   "icon": "🦌",
+   "creature": true,
+   "animal": "deer",
+   "group": "deer",
+   "subtype": null,
+   "how": "type"
   }
  ]
 }
