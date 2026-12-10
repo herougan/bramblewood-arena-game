@@ -43,7 +43,7 @@ const U = (id, effects, o)=> Object.assign({id, name:id, attack:1, health:40, wa
 const defs = Object.assign({}, H.loadCardDefs(), {'x7-wall': U('x7-wall', {}, {attack:0, health:500}), 'x7-climb': U('x7-climb', {mountainClimber:true}), 'x7-relict': U('x7-relict', {relict:true}),
   'x7-hot': U('x7-hot', {mountainClimber:true, resist:['heat', 'fire']}, {resist:['heat', 'fire']}), 'x7-fly': U('x7-fly', {mountainClimber:true, flying:true}),
   'x7-quake': U('x7-quake', {earthquake:2}), 'x7-ava': U('x7-ava', {avalanche:2}), 'x7-slide': U('x7-slide', {landslide:2}, {health:1, attack:0}),
-  'x7-hm': U('x7-hm', {heavyMetal:true}), 'x7-ore': U('x7-ore', {triggers:[{on:'perTurn', do:'gain', resource:'stone', amount:1}, {on:'perTurn', do:'gain', resource:'metal', amount:1}]})});
+  'x7-hm': U('x7-hm', {heavyMetal:true}), 'x7-smelter': U('x7-smelter', {heavyMetal:true, delivery:1, deliveryRes:'metal'}, {attack:4, health:14}) /* 2026-12-10 (RDTEST): the Ore-Smelter Mole's old kit (RD34 took Heavy Metal off it) */, 'x7-ore': U('x7-ore', {triggers:[{on:'perTurn', do:'gain', resource:'stone', amount:1}, {on:'perTurn', do:'gain', resource:'metal', amount:1}]})});
 const so = id=> id === 1 ? 'A' : 'B', all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];
 function put(e, P, pid, id, slot, evs){ const pl = P[pid]; e.debugSpawnCard(P, so, pid, id, 'left', {}, evs);
   const c = all(pl).reduce((a, x)=> (!a || x.uid > a.uid) ? x : a, null); c.slot = slot;
@@ -89,7 +89,8 @@ HAZ.forEach(([name, o, hz])=>{ const f = fight(o), cl = f.ev.filter(x=> x.type =
   const off = fight({rounds:3, 1:[W, 'x7-ore', 'x7-hm'], 2:[W, 'x7-ore', W]}, false); ok(JSON.stringify(off.board) === JSON.stringify(f.board) && off.draws === f.draws, 'engine: Heavy Metal: events on or off, the same board and draws'); }
 // the real cards: a Map 16 climber under its own map's Scorching, the Heavy Metal carrier's Delivery {Metal}
 { const f = fight({field:'heatwave', rules:{heatLevel:3}, combat:false, 1:[W, 'fumarole-ibex', W], 2:[W, W, W]}); ok(f.ev.some(x=> x.type === 'climb' && x.defId === 'fumarole-ibex'), 'engine: Fumarole Ibex climbs under Scorching');
-  const g = fight({rounds:4, 1:[W, 'ore-smelter-mole', W], 2:[W, W, W]}); ok(g.ev.some(x=> x.type === 'metal' && x.bonus === 1 && x.defId === 'ore-smelter-mole'), 'engine: Ore Smelter Mole\'s own Delivery {Metal} says bonus 1'); }
+  // 2026-12-10 (RDTEST): no real card carries Heavy Metal since the redesign; a Heavy Metal carrier's own Delivery {Metal} is read on x7-smelter (the mole's old kit)
+  const g = fight({rounds:4, 1:[W, 'x7-smelter', W], 2:[W, W, W]}); ok(g.ev.some(x=> x.type === 'metal' && x.bonus === 1 && x.defId === 'x7-smelter'), 'engine: a Heavy Metal carrier\'s own Delivery {Metal} says bonus 1 (x7-smelter, the Ore-Smelter Mole\'s old kit)'); }
 
 // ---- 3. the built page
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }
@@ -100,7 +101,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
 const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
 // FX1206's board: window.__board(mine, theirs) lays our units out (new uids each time) and renders
-const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
+// 2026-12-10 (RDTEST): no card carries Heavy Metal since the redesign (RD34: no SKDIST3 home on Maps 0-40; the Ore-Smelter Mole is Armor + Delivery now): the scene's moles
+// get it back page-side as a live edit (the mole's old kit), before the match builds its defs; the look is the skill's, not the card's
+const OPEN = `(async()=>{ adminModeEnabled = true; liveCards['ore-smelter-mole'] = Object.assign({}, CARD_DEFS_BASELINE['ore-smelter-mole'], {effects: Object.assign({}, CARD_DEFS_BASELINE['ore-smelter-mole'].effects, {heavyMetal: true})}); invalidateCardDefs(); switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   window.__board = async(mine, theirs)=>{ const m = matchState, e = m.engine; m.resolving = true; const uids = {};
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
