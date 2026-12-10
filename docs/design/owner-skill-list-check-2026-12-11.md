@@ -102,3 +102,35 @@ Draw, Bulwark, Forestry, Quarrying, Mining, Prospecting, Pearl, Masonry, Refinem
 | Boomerang | 1 | 36 |  |
 | Freeze | 1 | 21 |  |
 | Wound | 1 | 28 | Wither family (SKDIST3-1) |
+
+## Your list as sent (12-11 01:32, tab-separated)
+
+"current proposal for full list of skills for 0-40 (idk if i missed anything.)"
+
+```
+Swarm	Forage	Thorns	Quick	Draw
+Armor	Pierce	Taunt	Bulwark
+Crab Claw	Fork	Twin Strike	Cleave
+Delivery	Forestry	Quarrying	Mining	Prospecting	Pearl
+Masonry	Refinement	Barter
+Scavenge	Salvage	Plunder	Pickpocket
+Diurnal	Nocturnal	Flying	Tide	Keen Sense	Echolocation
+Dynamite	Bounty
+Embrittle	Harden	Enfeeble	Embolden	Hasten	Intimidate
+Exploit	Shield	Weaken	Inspire	Stun
+Arrow	(Fire)	(Serrated)	(Ice)	(Poison)	Twin Shot
+Bolt	(Fire)	(Water)	(Ice)	(Poison)	(Electric)
+Powder	(Poison)	(Paralysis)	(Sleep)
+Parasite	Leech	Injured
+Constrict	Ambush	Pounce
+Stun	Petrify	Bleed	Venomous
+Nursing	Cure
+Spawn	Bulldoze	Dogfighter	Endurance
+Rage	Desparado	Carnage
+Harbinger	Devour	Carrion
+Pulverise	Puncture
+
+Mimic	Temper
+Lethal	Sharpen
+Gorge	Fortify
+```
