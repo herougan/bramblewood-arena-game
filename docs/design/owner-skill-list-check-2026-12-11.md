@@ -10,14 +10,10 @@ Checked against: the redesign branch's Maps 0-40 cards (first map ≤ 40, all le
 | Crab Claw | Crab Claws | same |
 | Refinement | Refining | on no card yet |
 | Inspire | Inspiring | same |
-| Leech | Sap (shown as Leech?) | heals for damage dealt |
-| Venomous | Poison (melee) | Poison Spit is the Bolt kind |
-| Constrict | Strangle (on 10 cards); Constrict (on none) | pick one name |
 | Desparado | Desperado | spelling |
-| Embrittle | Brittle | same |
-| Hasten | Haste | on no card yet |
-| Echolocation | Sonar (engine) / Echolocation (Codex) | same idea, one name |
-| Gorge | Gorge (Codex, reworked) / Fester (the engine's old Gorge) | your 12-09 rework: no Lumber now, no play next round |
+| Constrict | two skills share the name: Strangle (on 10 cards) and Constrict (on none) | keep one |
+| Echolocation | two: Sonar (engine) and Echolocation (Codex) | same idea, one rule |
+| Gorge | two: Fester (the engine's old Gorge) and Gorge (Codex, your 12-09 rework: no Lumber now, no play next round) | the rework needs building |
 | Spawn | Progeny, Offspring, Brood | one family (SKDIST3-1) |
 | Stun | Stun on hit / Stun | **listed twice** (rows 10 and 16) |
 
