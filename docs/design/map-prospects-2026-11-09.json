@@ -8587,15 +8587,6 @@
      "role": "Digs in and waits out the heat."
     },
     {
-     "id": "concept-burrowing-owl",
-     "name": "Burrowing Owl",
-     "animal": "burrowing owl",
-     "family": "owl",
-     "element": "physical",
-     "rarity": "common",
-     "role": "Lives in a hole in the ground; bobs and stares."
-    },
-    {
      "id": "concept-desert-hedgehog",
      "name": "Desert Hedgehog",
      "animal": "hedgehog",
@@ -8633,10 +8624,10 @@
     }
    ],
    "static": {
-    "new": 38,
+    "new": 37,
     "newListed": 14,
     "newExisting": 13,
-    "newConcepts": 11,
+    "newConcepts": 10,
     "carried": 0,
     "carriedListed": 0,
     "familiesOverCapOnList": [
