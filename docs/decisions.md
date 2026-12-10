@@ -5,11 +5,18 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 ## Waiting on you
 
 **REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
-- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, 13 retunes, Web on Map 18 (Bolas Spider); 58 enemy decks retuned. Road Maps 0-20: 78 / 90 / 24 (live) -> 114 / 132 / 3 (in band / within 10 / beyond 20). Your cards keep their skills. The redesign's 27 new test failures are fixed. Play the preview first.
+- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, Web on Map 18 (Bolas Spider), 58 enemy decks retuned, 28 cards retuned by card testing, 6 skills repriced. Road Maps 0-20: 78 / 90 / 24 (live) -> 115 / 132 / 3 (in band / within 10 / beyond 20). Your cards keep their skills. Play the preview first.
   - a) ship it
   - b) ship after changes (say which)
   - c) not yet
 - **Default:** a
+
+**PRICEMC1-1. Mountain Climber's price: 4 -> 0.26?** · Approve · Balance · asked 2026-12-11
+- Measured as SKILL2-4 asks, on its home Map 21 (Frigid): -0.26 [-1.22, 0.44]; globally 0.26. The price tool never lowers a terrain skill by itself, so this is your call. Lowering it lets Fumarole Ibex (3/13) fit its budget. Maps 25, 26 and 32 not measured yet.
+  - a) 0.26 (measured)
+  - b) keep 4: Fumarole Ibex goes back under cap
+  - c) measure Maps 25, 26, 32 first
+- **Default:** c
 
 **SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
 - Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
