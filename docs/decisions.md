@@ -12,11 +12,11 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 
 **PRICEMC1-1. Mountain Climber's price: 4 -> 0.26?** · Approve · Balance · asked 2026-12-11
-- Measured as SKILL2-4 asks, on its home Map 21 (Frigid): -0.26 [-1.22, 0.44]; globally 0.26. The price tool never lowers a terrain skill by itself, so this is your call. Lowering it lets Fumarole Ibex (3/13) fit its budget. Maps 25, 26 and 32 not measured yet.
-  - a) 0.26 (measured)
-  - b) keep 4: Fumarole Ibex goes back under cap
-  - c) measure Maps 25, 26, 32 first
-- **Default:** c
+- Measured on its home maps as SKILL2-4 asks: Map 21 -0.26, Map 25 0.35, Map 26 0.89, Map 32 0.14 (globally 0.26). All far below its price of 4. The price tool never lowers a terrain skill by itself, so this is your call. The redesign branch uses 0.26, which lets Fumarole Ibex (3/13) fit.
+  - a) 0.26 (global, as on the branch)
+  - b) 0.9 (its best home map, Map 26)
+  - c) keep 4: Fumarole Ibex goes back under cap
+- **Default:** b
 
 **SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
 - Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
