@@ -143,18 +143,60 @@
   "roosevelt-elk": {
    "patch": {
     "attack": 5,
-    "health": 12
+    "health": 12,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "9": {
+      "skills": {
+       "inspiring": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
    },
-   "why": "power 36.2% weak (uncommon band 45-68) -> 46.8% in band; 4/11 c2 w1 -> 5/12 c2 w1",
+   "why": "power 36.2% weak (uncommon band 45-68) -> 46.8% in band; 4/11 c2 w1 -> 5/12 c2 w1; Inspiring 2 moves from Level 7 to 9 and the Level 10 Attack step becomes Health (Level 1 took the Attack), so no later level reads past Level 1 on cap 1; Level 10 5/13 -> 5/14",
    "over": "over cap 1 at every level (100-111%): Overwhelm reads weaker in the duel test than its price",
    "tried": "4/13 40.4, 4/15 40.4, 5/13 53.2, 6/11 48.9"
   },
   "mantis-shrimp": {
    "patch": {
     "attack": 5,
-    "health": 13
+    "health": 13,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pounce": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "pierce": 5
+      }
+     }
+    }
    },
-   "why": "power 38.3% weak (rare band 52-75) -> 53.2% in band; 4/12 c2 w1 -> 5/13 c2 w1",
+   "why": "power 38.3% weak (rare band 52-75) -> 53.2% in band; 4/12 c2 w1 -> 5/13 c2 w1; the Level 6 Attack step dropped (Level 1 took it), so no later level reads past Level 1 on cap 1; Level 10 5/16 -> 5/17",
    "over": "over cap 1 at every level (104-110%): Stun on Hit + Pierce read weaker in the duel test than their price",
    "tried": "5/12 48.9, 4/15 and 4/16 46.8, 5/14 53.2"
   },
@@ -203,17 +245,60 @@
   },
   "fumarole-ibex": {
    "patch": {
-    "health": 13
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "5": {
+      "skills": {
+       "pounce": 4
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 5
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "pounce": 6
+      }
+     }
+    }
    },
-   "why": "power 44% weak (rare band 52-75) -> 65% in band; 3/10 c1 w1 -> 3/13 c1 w1",
+   "why": "power 44% weak (rare band 52-75) -> 65% in band; 3/10 c1 w1 -> 3/13 c1 w1; Pounce 4 moves from Level 4 to 5, so no later level reads past Level 1 on cap 1; Level 10 3/14 -> 3/17; Pounce 4 moves from Level 4 to 5, Level 7 takes +1 Health (was +2) and Level 10 +2 (was +1), so no later level reads past Level 1 on cap 1; Level 10 3/14 -> 3/17",
    "over": "over cap 1 at Levels 1-10 (101-108%): Pounce / Mountain Climber / Loyal read weaker in the duel test than their price",
    "tried": "3/12 49, 3/14 57, 4/10 58, 4/11 58"
   },
   "kamchatka-bear": {
    "patch": {
-    "attack": 5
+    "attack": 5,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 3,
+       "siege": 2
+      }
+     },
+     "9": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
    },
-   "why": "power 44.7% weak (veryrare band 56-80) -> 61.7% in band; 4/16 c2 w1 -> 5/16 c2 w1",
+   "why": "power 44.7% weak (veryrare band 56-80) -> 61.7% in band; 4/16 c2 w1 -> 5/16 c2 w1; the Level 4 Attack step dropped (Level 1 took it), so no later level reads past Level 1 on cap 1; Level 10 stays 6/20",
    "over": "over cap 1 at Levels 1 and 4-10 (100-106%): Pounce / Siege read weaker in the duel test than their price",
    "tried": "4/18 48.9"
   },
