@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
+- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, 13 retunes, 15 enemy decks changed. Road Maps 0-20: 78 / 90 / 24 (live) -> 83 / 98 / 5 (in band / within 10 / beyond 20). Your cards keep their skills. Play the preview first.
+  - a) ship it
+  - b) ship after changes (say which)
+  - c) not yet
+- **Default:** a
+
 **SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
 - Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
   - a) Apply all
@@ -295,6 +302,11 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**CORRODE1-1. Retire Corrode, Bounty back in the skill list** · Decide · Skills · asked 2026-12-09
+- Owner: "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later." Corrode is off every card and list; Acid still applies it as a status. Its three cards (Black Dragon, Glass Octopus, Scorpion) take Weaken at the same levels and numbers. Bounty is a Codex skill again; it plays as before.
+  - done
+- **Default:** done
 
 **SKILLRULE1. New skills don't dilute the pool** · Rule · Skills · asked 2026-12-09
 - Owner: "Future skills will aim not to dilute the pool. Each skill will be significantly strong, even at the outset." A new skill is clearly strong at Level 1 and fills a role no existing skill or kind fills; variants are kinds of one family (ENG35).

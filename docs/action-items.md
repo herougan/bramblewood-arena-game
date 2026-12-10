@@ -185,12 +185,14 @@ Nothing open yet (the Steam launch plan and ads notes are in the Project docs).
 Verbatim (00:23): "Continue. In the meantime, can you redesign, rebalance, reassign ALL the cards (and biomes if they need moving)? Cheers." and "Assign work till 6AM."
 - Plan: on branch `redesign-1210` (a Vercel preview link, live game untouched until the owner reviews), basis = SKDIST3 (his picks, the spread, the bolts) while SKDIST3-1/2 and ELEM1-1 are open
   - [x] RD0 (redesign-1210 059f01837): worklist 477 cards + 24 new-needed (keep 339, retune 12, owner-flag 18, redesign 71, move 28, move+redesign 9); no biome moves; calls RD0-1 Daunt's home, RD0-2 owner cards with later-premiere skills, RD0-3 the map order
-  - [ ] RD1: Maps 0-10 cards redesigned (skills, stats, Level tables; budget band)
-  - [ ] RD2: Maps 11-20
-  - [ ] RD3: Maps 21-30
-  - [ ] RD4: Maps 31-40 (41+: merges / renames only)
-  - [ ] Measure: road Maps 0-20 and card power before / after; retune the worst fights
-  - [ ] Morning report with the preview link
+  - [x] RD1: Maps 0-10 (20 redesigns, 4 owner-card retunes, 2 moves, new Skylark and Roe Deer; Fire Salamander -> Poison Barbs + Regenerate)
+  - [x] RD2: Maps 11-20 (21 redesigns; carriers Keen Sense 12, Spawn 13, Stun 15, Empower 16, Rage 20; new Grass Tick, Burrowing Owl, Sand Cat)
+  - [x] RD3+RD4 as RD34: Maps 21-40 (26 redesigns, 9 carriers, 3 list additions; Gorge, Echolocation, Sentinel, Omega, Masonry, Detonate carriers wait on the owner)
+  - [x] RD5: card power of the 71 changed / new cards in band 24 -> 34; 13 stat retunes; no price moved
+  - [x] RD6: 15 worst-fight decks swapped; road Maps 0-20 83/151 in band, 98 within 10, 5 beyond 20 (live 78/90/24)
+  - [x] Road Maps 0-20 after RD1+RD2 (rdafter): 76/151 in band (was 78), 91 within 10 (was 90), 20 beyond 20 (was 24); preview https://bramblewood-arena-dfygby2fb-jay-z2.vercel.app (branch redesign-1210)
+  - [x] Morning report with the preview link (https://bramblewood-arena-fxh7jlxph-jay-z2.vercel.app); ship call REDESIGN1210-1
+  - [ ] RDTEST: full run on redesign-1210 (05:53): 491 passed, 74 failed, 14 cached; 27 fail there but not on the live list: animal-tags, biome3, content8, corrode1, en2, eng10, eng35, engsk1208, fx1205, fx1207, keywords-14f, keywords-15r, list1, name1, pale-desert, skir1, skspread1, st, tut2 (tutorial: check first), ui27 (also check on live: LOAD2 shipped after the last live full run), ui34, ui38, unit-themes, vfx1, vfx3, vfxc, vfxd. Triage before shipping: re-point tests pinned to old card data, fix real breaks
 
 ## 12-09 23:13 Owner: Bounty back, retire Corrode, Acid and elements, his Codex skill picks
 Verbatim (23:13, with G6 - Bramblewood (1).xlsx, Codex tab): "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later. 3. Acid - corrodes, does extra damage to structures. Let's think on what this does. We also haven't full discussed what fire, water, electric element attacks do? Nothing extra? 4. Attached my skill choices in the Codex tab. Except magpie, i like these skills. Help me remove duplicates in general, and in the selection. How would you suggest we distribute teh skills from 0-40? (mostly in 0-20, 1/2 as much in 21-40)"

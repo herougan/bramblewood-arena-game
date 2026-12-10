@@ -27,6 +27,10 @@
 - **Premiere carriers**: Keen Sense 12 (Mudskipper), Spawn On Perish 13 (Conger Eel: a Fry), Stun On Hit 15 (Mantis Shrimp, Crab Claws dropped), Empower 16 (Border Collie), Rage 20 (Arabian Oryx: Desperado).
 - **New cards**: Grass Tick (Leech, Map 16), Burrowing Owl (16) and Sand Cat (19) from the owner's 12-08 sheet; emoji icons, names and flavours in 12 packs. **Salp** joins The Open Blue's list; **Wolf Spider** (owner card) 3/10 -> 2/8, skills kept.
 - Report: `docs/design/redesign-1210/rd2-report.md`. Card matrix golden not updated (the coordinator's, after both bands merge).
+## 2026-12-10 Package TESTFIX45 - two stale tests on the live game (build id, Bounty's counter row)
+- **ui27 #5** read the build id from `index.html`, which since PERF1205d (12-05) names `assets/js/app.<hash>.js`, where esbuild writes `BUILD_ID`: the check now follows that script (an inline build still reads `index.html`). The pair itself was fine (`check_build_pair.sh` ok); nothing player-visible.
+- **ui34**: Bounty (back in the Codex since CORRODE1) had no row in `canonical/skill-counters.json`; it is `noCounter` (Lumber on play, Lumber to the foe on death: no skill answers it), like Hoard and Plunder.
+- Tests: ui27 347/347, ui34 256/256.
 
 ## 2026-12-09 Package CORRODE1 - Corrode retired (its cards take Weaken), Bounty back in the skill list
 - **Corrode retired** (owner 23:13: "Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later."): the `PASSIVE_DEFS` row is `hidden` + `retired`, so the Codex's Skills chapter and filter, the card editor's "+ Add Skill", the deck builder's skill lists and the Test Kit no longer offer it; the road hero's pick list has Weaken in its place (a hero who already picked Corrode keeps it). The engine is unchanged: Acid (`acidBolt`) still lands 1 Corrode, Shedding and Miasma still read it, Corrode is still a status in the Codex, and `test-skill-corrode` keeps Corrode 3.
