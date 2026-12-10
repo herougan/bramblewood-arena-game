@@ -1,0 +1,93 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-10T18:16:34.547Z",
+ "finished": "2026-12-10T18:17:32.213Z",
+ "durationSec": 57.7,
+ "args": [
+  "--only-file",
+  "tools/rd10/measure-keys.json",
+  "--minutes",
+  "7"
+ ],
+ "head": "fd943903b",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "109730ff44b0",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "overwhelm",
+   "stunOnHit=1",
+   "siege=1",
+   "onDeathSpawn={\"defId\":\"anadromous-fry\",\"count\":1}",
+   "pierce=3",
+   "pounce=1",
+   "mountainClimber",
+   "loyal=[1,2]",
+   "siege=2",
+   "tide",
+   "speed={\"kind\":\"swift\"}",
+   "pounce=3",
+   "pounce=4",
+   "pounce=5"
+  ]
+ },
+ "counts": {
+  "items": 14,
+  "measured": 3,
+  "reused": 11,
+  "stopped early": 3,
+  "fights saved": 2400,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "pounce=3",
+   "field": "worth",
+   "old": "4.92",
+   "new": "4.87 [4.0427, 6.2228] at 200 fights, price on carriers 4.15"
+  },
+  {
+   "id": "pounce=4",
+   "field": "worth",
+   "old": "-",
+   "new": "6.5333 [5.3189, 8.0367] at 200 fights, price on carriers 5.27"
+  },
+  {
+   "id": "pounce=5",
+   "field": "worth",
+   "old": "6.995",
+   "new": "8.1676 [6.6234, 9.8691] at 200 fights, price on carriers 6.34"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "pounce=4",
+   "why": "under-priced: worth 6.5333 against 5.27 on the carriers"
+  },
+  {
+   "id": "pounce=5",
+   "why": "under-priced: worth 8.1676 against 6.34 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 11,
+  "played": 3
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-11-0216.json"
+}
