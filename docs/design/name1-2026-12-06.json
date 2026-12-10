@@ -326,6 +326,16 @@
    "status": "renamed"
   },
   {
+   "map": 2,
+   "list": "mq/main",
+   "creature": "bird",
+   "id": "skylark",
+   "old": "Skylark",
+   "new": "Skylark",
+   "status": "kept-real",
+   "why": "2026-12-10 (RDTEST): the redesign's new Map 2 card is now the first bird (was snowcock, Map 27)"
+  },
+  {
    "map": 3,
    "list": "mb/main",
    "creature": "thrush",
@@ -768,6 +778,16 @@
    "old": "Marsh Firefly",
    "new": "Firefly",
    "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "m8/main",
+   "creature": "fish",
+   "id": "myxozoan",
+   "old": "Myxozoan",
+   "new": "Myxozoan",
+   "status": "kept-real",
+   "why": "2026-12-10 (RDTEST): the redesign moved it onto Map 7, now the first card tagged fish (was flashlight-fish, Map 13); its animal tag is fish (a parasite of fish)"
   },
   {
    "map": 8,
@@ -1285,15 +1305,6 @@
    "status": "kept-real"
   },
   {
-   "map": 13,
-   "list": "m2/main",
-   "creature": "fish",
-   "id": "flashlight-fish",
-   "old": "Flashlight Fish",
-   "new": "Flashlight Fish",
-   "status": "kept-real"
-  },
-  {
    "map": 14,
    "list": "m7/main",
    "creature": "giant clam",
@@ -1412,6 +1423,16 @@
    "status": "renamed"
   },
   {
+   "map": 15,
+   "list": "mj/main",
+   "creature": "salp",
+   "id": "salp",
+   "old": "Salp",
+   "new": "Salp",
+   "status": "kept-real",
+   "why": "2026-12-10 (RDTEST): the redesign placed it on Map 15"
+  },
+  {
    "map": 16,
    "list": "ml/main",
    "creature": "swift",
@@ -1464,6 +1485,26 @@
    "old": "Mallard Marauder",
    "new": "Mallard",
    "status": "renamed"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "tick",
+   "id": "grass-tick",
+   "old": "Grass Tick",
+   "new": "Grass Tick",
+   "status": "kept-real",
+   "why": "2026-12-10 (RDTEST): the redesign's new Map 16 card (grass tick: a common name for ticks questing in grass)"
+  },
+  {
+   "map": 16,
+   "list": "ml/main",
+   "creature": "burrowing owl",
+   "id": "burrowing-owl",
+   "old": "Burrowing Owl",
+   "new": "Burrowing Owl",
+   "status": "kept-real",
+   "why": "2026-12-10 (RDTEST): the redesign's new Map 16 card"
   },
   {
    "map": 17,
@@ -1635,6 +1676,16 @@
    "old": "Dust-devil Kestrel",
    "new": "Common Kestrel",
    "status": "renamed"
+  },
+  {
+   "map": 19,
+   "list": "md/main",
+   "creature": "sand cat",
+   "id": "sand-cat",
+   "old": "Sand Cat",
+   "new": "Sand Cat",
+   "status": "kept-real",
+   "why": "2026-12-10 (RDTEST): the redesign's new Map 19 card"
   },
   {
    "map": 20,
@@ -2181,15 +2232,6 @@
   {
    "map": 27,
    "list": "m21/main",
-   "creature": "bird",
-   "id": "snowcock",
-   "old": "Snowcock",
-   "new": "Snowcock",
-   "status": "kept-real"
-  },
-  {
-   "map": 27,
-   "list": "m21/main",
    "creature": "spider",
    "id": "himalayan-jumping-spider",
    "old": "Himalayan Jumping Spider",
@@ -2224,6 +2266,16 @@
    "status": "kept-real"
   },
   {
+   "map": 28,
+   "list": "m22/main",
+   "creature": "macaque",
+   "id": "bramblewood-macaque",
+   "old": "Bramblewood Macaque",
+   "new": "Bramblewood Macaque",
+   "status": "kept-pending",
+   "why": "2026-12-10 (RDTEST): the redesign moved it onto a list, the first macaque; an invented name kept until the owner reviews the redesign (the plain name would be Macaque)"
+  },
+  {
    "map": 29,
    "list": "m3/main",
    "creature": "boar",
@@ -2240,6 +2292,16 @@
    "old": "Cinder Hornet",
    "new": "European Hornet",
    "status": "renamed"
+  },
+  {
+   "map": 29,
+   "list": "m3/main",
+   "creature": "parrot",
+   "id": "chilli-parrot",
+   "old": "Chilli Parrot",
+   "new": "Chilli Parrot",
+   "status": "kept-pending",
+   "why": "2026-12-10 (RDTEST): now the first parrot on the lists; an invented name kept until the owner reviews the redesign (the plain name would be Parrot)"
   },
   {
    "map": 30,
