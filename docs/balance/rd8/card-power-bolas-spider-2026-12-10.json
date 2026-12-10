@@ -1,0 +1,112 @@
+{
+ "_about": "2026-12-10 (package RD8): card power v3 of the Bolas Spider (node tools/card_balance.js 400 --v3 --only=bolas-spider --basic-only --workers=2; basic win rate at Level 1, 400 games, against the uncommon band 45-68%). before: 3/9 Bola 2, a Pack 5 extra (obtain map 32); after: on The Canopy (Map 18) list, obtain map 13, 2/8 Bola 2 (Web 1 from Level 2). Both measured in this session.",
+ "before": {
+  "id": "bolas-spider",
+  "name": "Bolas Spider",
+  "rarity": "uncommon",
+  "cost": 1,
+  "wait": 1,
+  "attack": 3,
+  "health": 9,
+  "skills": [
+   "bola"
+  ],
+  "winRate": 89.3,
+  "advRate": null,
+  "played": 400,
+  "games": 400,
+  "playedShare": 1,
+  "wins": 357,
+  "winRateAll": 89.3,
+  "band": [
+   45,
+   68
+  ],
+  "verdict": "strong",
+  "locked": true,
+  "source": "pack",
+  "startsAt0": false,
+  "budget": {
+   "N": 28.51,
+   "S": 8.26,
+   "x1": 26.26,
+   "x2": 44.06,
+   "N2": 141.79,
+   "ok": true
+  },
+  "map": 32,
+  "rarityClass": "uncommon",
+  "measuredAt": 1,
+  "byPhase": {
+   "cycle": [
+    216,
+    193.5
+   ],
+   "day": [
+    94,
+    83.5
+   ],
+   "night": [
+    90,
+    80
+   ]
+  },
+  "N": 28.51,
+  "scope": "extra",
+  "power": 89.3
+ },
+ "after": {
+  "id": "bolas-spider",
+  "name": "Bolas Spider",
+  "rarity": "uncommon",
+  "cost": 1,
+  "wait": 1,
+  "attack": 2,
+  "health": 8,
+  "skills": [
+   "bola"
+  ],
+  "winRate": 61.8,
+  "advRate": null,
+  "played": 400,
+  "games": 400,
+  "playedShare": 1,
+  "wins": 247,
+  "winRateAll": 61.8,
+  "band": [
+   45,
+   68
+  ],
+  "verdict": "ok",
+  "locked": true,
+  "source": "pack",
+  "startsAt0": false,
+  "budget": {
+   "N": 24.07,
+   "S": 8.26,
+   "x1": 22.26,
+   "x2": 33.06,
+   "N2": 101.07,
+   "ok": true
+  },
+  "map": 13,
+  "rarityClass": "uncommon",
+  "measuredAt": 1,
+  "byPhase": {
+   "cycle": [
+    216,
+    131.5
+   ],
+   "day": [
+    94,
+    59.5
+   ],
+   "night": [
+    90,
+    56
+   ]
+  },
+  "N": 24.07,
+  "power": 61.8
+ }
+}

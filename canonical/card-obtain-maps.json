@@ -1,5 +1,4 @@
-{
- "_about": "The map where each card becomes obtainable (arena_app.js cardObtainMap; node tools/forge_curve_2026_10_19.js maps). Budget Base + perMap x this (bramblewood-budget.js). Cards not listed are 0 (Base, tutorial, quest, Easter eggs, unsorted).",
+{"_about": "The map where each card becomes obtainable (arena_app.js cardObtainMap; node tools/forge_curve_2026_10_19.js maps). Budget Base + perMap x this (bramblewood-budget.js). Cards not listed are 0 (Base, tutorial, quest, Easter eggs, unsorted).",
  "maps": {
   "otter-centurion": 43,
   "ent": 11,
@@ -482,7 +481,7 @@
   "peat-cutter-vole": 7,
   "mother-carrier": 56,
   "granite-ox-golem": 32,
-  "bolas-spider": 32,
+  "bolas-spider": 13,
   "torch": 33,
   "bobbit-worm": 32,
   "man-o-war": 5,
@@ -591,6 +590,7 @@
   "bowhead-whale": 21,
   "arctic-cod": 21,
   "salp": 13,
+  "myxozoan": 7,
   "roosevelt-elk": 7,
   "banana-slug": 7,
   "snowcock": 21,
@@ -598,7 +598,6 @@
   "grass-tick": 13,
   "burrowing-owl": 13,
   "sand-cat": 13,
-  "myxozoan": 7,
   "roe-deer": 7
  }
 }

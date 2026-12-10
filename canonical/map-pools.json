@@ -164,6 +164,7 @@
   "2026-12-10 RD1 mh (Map 9) cards: + roe-deer (new card, your sheet's \"+ Roe Deer\" (Map 9); owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-10 RD34 m21 (Map 27) cards: + scree-goat (your sheet's Quiet Summit: Mountain Goat, Map 27's Smoke Bomb carrier; stays on m22 and its decks until RD3's deck swap; owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-10 RD34 mbb (Map 35) cards: + rainmaker-frog (Map 28's Rainmaker carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-10 RD8 my (Map 18) cards: + bolas-spider (Map 18's Web carrier, SKDIST3 row 18 Pack, Sturdy, Web and its Bola special; was a Pack 5 extra on no list (RD2 open item: \"Needs an orb-weaver or the Bolas Spider on 18\"))",
   "2026-12-10 RD34 m3 (Map 29) cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")"
  ],
  "maps": {
@@ -687,7 +688,8 @@
     "proboscis-monkey",
     "fishing-cat",
     "amber-cicada",
-    "mosquito-cloud"
+    "mosquito-cloud",
+    "bolas-spider"
    ],
    "submaps": {},
    "special": [
