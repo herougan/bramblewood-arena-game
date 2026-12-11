@@ -5505,5 +5505,10 @@
  "Fester": "Bernanah",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "Hanya saat menumpang inang dan selesai menunggu. Dimainkan sebagai unit biasa, Bernanah tak berbuat apa-apa.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "Korosi mengambil Zirah (Melemahkan mengambil Serangan): Zirah tercetak dulu, lalu Ditempa.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Kartu Raksasa atau Melahap mengambil main giliran berikutnya. Kartu Mungil dan kartu medan tetap bisa dimainkan."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Kartu Raksasa atau Melahap mengambil main giliran berikutnya. Kartu Mungil dan kartu medan tetap bisa dimainkan.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, es ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, api ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, air ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, {n} Racun mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, petir ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya."
 }

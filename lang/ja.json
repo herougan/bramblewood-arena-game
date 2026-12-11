@@ -5504,5 +5504,10 @@
  "Fester": "化膿",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "宿主に寄生し、待機が終わっている間だけ。普通のユニットとして出すと化膿は何もしない。",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "腐食はアーマーを奪う（弱体化は攻撃を奪う）：まず印刷のアーマー、次に焼き入れ。",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "巨体か暴食のカードは次のターンの手番を使う。小型カードとフィールドカードは出せる。"
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "巨体か暴食のカードは次のターンの手番を使う。小型カードとフィールドカードは出せる。",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに氷（{n}）が向かい（または最寄り）の敵とその両隣に当たる。",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに炎（{n}）が向かい（または最寄り）の敵とその両隣に当たる。",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに水（{n}）が向かい（または最寄り）の敵とその両隣に当たる。",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに毒{n}が向かい（または最寄り）の敵とその両隣に当たる。",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに雷（{n}）が向かい（または最寄り）の敵とその両隣に当たる。"
 }

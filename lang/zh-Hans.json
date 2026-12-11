@@ -5504,5 +5504,10 @@
  "Fester": "溃烂",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "仅在寄生于宿主且等待结束时生效。作为普通单位打出时，溃烂无效。",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "腐蚀削减护甲（削弱削减攻击）：先削印刷护甲，再削淬炼。",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "巨型或饕餮牌会占用下一回合的出牌。微型牌和场地牌仍可打出。"
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "巨型或饕餮牌会占用下一回合的出牌。微型牌和场地牌仍可打出。",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，冰（{n}）命中对面（或最近）的敌人及其两侧单位。",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，火（{n}）命中对面（或最近）的敌人及其两侧单位。",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，水（{n}）命中对面（或最近）的敌人及其两侧单位。",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，{n}层中毒命中对面（或最近）的敌人及其两侧单位。",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，闪电（{n}）命中对面（或最近）的敌人及其两侧单位。"
 }

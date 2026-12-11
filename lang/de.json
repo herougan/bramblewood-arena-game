@@ -5503,5 +5503,10 @@
  "Fester": "Eitern",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "Nur solange es auf einem Wirt sitzt und fertig gewartet hat. Als normale Einheit gespielt, tut Eitern nichts.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "Korrosion nimmt Rüstung (Schwächen nimmt Angriff): erst die gedruckte Rüstung, dann Gehärtet.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Eine Riesig- oder Schlingen-Karte nimmt den Zug der Runde danach. Winzige und Feldkarten gehen noch."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Eine Riesig- oder Schlingen-Karte nimmt den Zug der Runde danach. Winzige und Feldkarten gehen noch.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft Eis ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft Feuer ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft Wasser ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft {n} Gift den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft ein Blitz ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben."
 }

@@ -5506,5 +5506,10 @@
  "Fester": "சீழ்பிடி",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "ஒரு விருந்தோம்பியின் மேல் இருந்து காத்திருப்பு முடிந்தால் மட்டும். சாதாரண அலகாக விளையாடினால் சீழ்பிடி எதுவும் செய்யாது.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "அரிப்பு கவசத்தை எடுக்கும் (பலவீனப்படுத்து தாக்குதலை எடுக்கும்): முதலில் அச்சிட்ட கவசம், பின் வெப்பமேற்றியது.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "பிரம்மாண்டம் அல்லது பெருந்தீனி அட்டை அடுத்த சுற்றின் ஆட்டத்தை எடுக்கும். சிறிய மற்றும் கள அட்டைகள் இன்னும் விளையாடலாம்."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "பிரம்மாண்டம் அல்லது பெருந்தீனி அட்டை அடுத்த சுற்றின் ஆட்டத்தை எடுக்கும். சிறிய மற்றும் கள அட்டைகள் இன்னும் விளையாடலாம்.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், பனி ({n}) எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், தீ ({n}) எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், நீர் ({n}) எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், {n} நஞ்சு எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், மின்னல் ({n}) எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்."
 }

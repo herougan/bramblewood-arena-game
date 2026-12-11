@@ -5504,5 +5504,10 @@
  "Fester": "Suppuration",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "Seulement quand elle chevauche un hôte et a fini d’attendre. Jouée comme unité ordinaire, Suppuration ne fait rien.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "Corrosion prend l’Armure (Affaiblir prend l’Attaque) : l’Armure imprimée d’abord, puis Trempé.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Une carte Énorme ou Gloutonnerie prend le jeu du tour suivant. Les cartes Minuscules et de terrain se jouent encore."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Une carte Énorme ou Gloutonnerie prend le jeu du tour suivant. Les cartes Minuscules et de terrain se jouent encore.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, de la glace ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, du feu ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, de l’eau ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, {n} Poison frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, la foudre ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté."
 }

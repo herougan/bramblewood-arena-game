@@ -5505,5 +5505,10 @@
  "Fester": "Suppurare",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "Solo mentre è su un ospite e ha finito di attendere. Giocata come unità normale, Suppurare non fa nulla.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "Corrosione toglie Armatura (Indebolire toglie Attacco): prima l’Armatura stampata, poi Temprato.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Una carta Enorme o Abbuffata prende la giocata del turno dopo. Le carte Minuscole e di campo si giocano ancora."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Una carta Enorme o Abbuffata prende la giocata del turno dopo. Le carte Minuscole e di campo si giocano ancora.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Ogni 2 turni se Pronto, il ghiaccio ({n}) colpisce il nemico di fronte (o il più vicino) e le due unità accanto.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Ogni 2 turni se Pronto, il fuoco ({n}) colpisce il nemico di fronte (o il più vicino) e le due unità accanto.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Ogni 2 turni se Pronto, l’acqua ({n}) colpisce il nemico di fronte (o il più vicino) e le due unità accanto.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Ogni 2 turni se Pronto, {n} Veleno colpisce il nemico di fronte (o il più vicino) e le due unità accanto.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Ogni 2 turni se Pronto, un fulmine ({n}) colpisce il nemico di fronte (o il più vicino) e le due unità accanto."
 }

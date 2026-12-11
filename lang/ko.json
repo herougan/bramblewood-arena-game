@@ -5506,5 +5506,10 @@
  "Fester": "곪음",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "숙주에 붙어 있고 대기가 끝났을 때만. 일반 유닛으로 내면 곪음은 아무것도 안 해요.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "부식은 방어구를 빼앗아요(약화는 공격): 먼저 인쇄된 방어구, 그다음 담금질.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "거대 또는 폭식 카드는 다음 턴의 플레이를 가져가요. 소형 카드와 필드 카드는 낼 수 있어요."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "거대 또는 폭식 카드는 다음 턴의 플레이를 가져가요. 소형 카드와 필드 카드는 낼 수 있어요.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 얼음({n})이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 불({n})이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 물({n})이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 독 {n}이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 번개({n})가 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요."
 }

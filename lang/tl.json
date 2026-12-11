@@ -5504,5 +5504,10 @@
  "Fester": "Pagnanana",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "Habang nakasakay lang ito sa host at tapos nang maghintay. Kapag nilaro bilang karaniwang unit, walang ginagawa ang Pagnanana.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "Baluti ang kinukuha ng Kalawang (Atake ang sa Panghina): una ang nakalimbag na Baluti, saka ang Pinatigas.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Kinukuha ng Higante o Lamon na kard ang laro ng susunod na turno. Nalalaro pa ang Maliit at field na kard."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Kinukuha ng Higante o Lamon na kard ang laro ng susunod na turno. Nalalaro pa ang Maliit at field na kard.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng yelo ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng apoy ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng tubig ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng {n} Lason ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng kidlat ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito."
 }

@@ -5505,5 +5505,10 @@
  "Fester": "Supurar",
  "Only while it rides a host and is done waiting. Played as a plain unit, Fester does nothing.": "Só enquanto está num hospedeiro e já não espera. Jogada como unidade comum, Supurar não faz nada.",
  "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.": "Corrosão tira Armadura (Enfraquecer tira Ataque): primeiro a Armadura impressa, depois Temperado.",
- "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Uma carta Enorme ou Empanturrar toma a jogada do turno seguinte. Cartas Minúsculas e de campo ainda jogam."
+ "A Huge or Gorge card takes the play of the turn after it. Tiny and field cards still play.": "Uma carta Enorme ou Empanturrar toma a jogada do turno seguinte. Cartas Minúsculas e de campo ainda jogam.",
+ "Every 2nd Ready turn, ice ({n}) hits the enemy facing it (or the nearest) and both beside it.": "A cada 2 turnos quando Pronto, gelo ({n}) atinge o inimigo à frente (ou o mais próximo) e as duas unidades ao lado.",
+ "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "A cada 2 turnos quando Pronto, fogo ({n}) atinge o inimigo à frente (ou o mais próximo) e as duas unidades ao lado.",
+ "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "A cada 2 turnos quando Pronto, água ({n}) atinge o inimigo à frente (ou o mais próximo) e as duas unidades ao lado.",
+ "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "A cada 2 turnos quando Pronto, {n} de Veneno atinge o inimigo à frente (ou o mais próximo) e as duas unidades ao lado.",
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "A cada 2 turnos quando Pronto, um raio ({n}) atinge o inimigo à frente (ou o mais próximo) e as duas unidades ao lado."
 }

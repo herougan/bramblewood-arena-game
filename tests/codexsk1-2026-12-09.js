@@ -5,8 +5,8 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), log = fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8');
-const NAMES = ['Ink', 'Echolocation', 'Symbiosis {Type}', 'Sentinel', 'Autotomy', 'Brood Parasite', 'Migration', 'Mobbing', 'Imprint', 'Last Sting', 'Death Roll', 'Bait Ball', 'Fester', 'Infest', 'Overwhelm',
-  'Fight or Flight – {A} or {B}', 'Sniff Out N', 'Shoo', 'Burrow Back', 'Burrs N', 'Trailblaze N', 'Magpie', 'Gorge', 'Mentor N – Guard / Fang', 'Hush', 'Clean Kill', 'Muffle']; // 2026-12-09 (package SKILLLIST2): +12
+const NAMES = ['Ink', 'Echolocation', 'Symbiosis {Type}', 'Sentinel', 'Autotomy', 'Brood Parasite', 'Migration', 'Mobbing', 'Imprint', 'Last Sting', 'Death Roll', 'Bait Ball', 'Infest', 'Overwhelm', /* 2026-12-12 (SKNEW1): Fester and Gorge are built (Fester: the Parasite's second feed, key fester; Gorge: the owner's 12-09 rule), so they left Planned */
+  'Fight or Flight – {A} or {B}', 'Sniff Out N', 'Shoo', 'Burrow Back', 'Burrs N', 'Trailblaze N', 'Magpie', 'Mentor N – Guard / Fang', 'Hush', 'Clean Kill', 'Muffle']; // 2026-12-09 (package SKILLLIST2): +12
 const FAV = ['Ink', 'Echolocation', 'Symbiosis {Type}', 'Sentinel'];
 ok(/## [^\n]*Package CODEXSK1/.test(log), 'changelog entry');
 const texts = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');
@@ -27,14 +27,14 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     const html = pl.map(bookEntryHTML), allDefs = SKILL_DEFS.concat(PASSIVE_DEFS).map(p=> p.key + '|' + p.label);
     return {names: pl.map(e=> e.name), tags: html.filter(h=> h.includes('bk-planned')).length, stars: pl.filter((e, i)=> html[i].includes('bk-fav')).map(e=> e.name),
       inKeys: pl.filter(e=> keys.has(e.key) || seen.has(e.key)).length, inSk: sk.filter(e=> e.planned).length, inEd: ed.filter(x=> /planned-/.test(x)).length, inDefs: allDefs.filter(x=> /planned-/.test(x)).length,
-      tbc: pl.filter(e=> /^(Fester|Infest|Overwhelm)$/.test(e.name)).map(e=> e.html), noMiss: pl.every(e=> !/^ui\.codexsk1/.test(e.html)), dups: new Set(pl.map(e=> e.key)).size === pl.length};
+      tbc: pl.filter(e=> /^(Infest|Overwhelm)$/.test(e.name)).map(e=> e.html), noMiss: pl.every(e=> !/^ui\.codexsk1/.test(e.html)), dups: new Set(pl.map(e=> e.key)).size === pl.length};
   });
   ok(JSON.stringify(r.names.slice().sort()) === JSON.stringify(NAMES.slice().sort()), 'every planned name is an entry: ' + r.names.join(','));
   ok(r.tags === NAMES.length, 'each is tagged Planned');
   ok(JSON.stringify(r.stars.sort()) === JSON.stringify(FAV.slice().sort()), 'only the favourites are starred: ' + r.stars.join(','));
   ok(r.inKeys === 0 && r.inSk === 0, 'not in seen keys / the skills chapter');
   ok(r.inEd === 0 && r.inDefs === 0, 'not in the editor choices or the skill defs');
-  ok(r.tbc.length === 3 && r.tbc.every(h=> /to be confirmed/i.test(h)), 'the three TBC skills read "Effect: to be confirmed"');
+  ok(r.tbc.length === 2 && r.tbc.every(h=> /to be confirmed/i.test(h)), 'the two TBC skills read "Effect: to be confirmed" (Fester built, SKNEW1)');
   ok(r.noMiss && r.dups, 'texts resolve, keys unique');
   ok(!errs.length, 'no page errors ' + errs.join(';'));
   await b.close(); srv.close(); console.log(`codexsk1: ${n - fail}/${n}`); process.exit(fail ? 1 : 0);
