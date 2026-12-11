@@ -62,7 +62,8 @@ const JOBS = Math.max(1, parseInt(opt('-j', '2'), 10) || 2);
 const LIST = flag('--list');
 const TEST_TIMEOUT = +process.env.BW_TEST_TIMEOUT || 600;
 // 2026-11-28 (TESTFIX14): tests known to take longer than the cap get their own (seconds); flows.py walks every page, about 10-11 min
-const TEST_CAPS = { 'tests/e2e/flows.py': 1500 };
+// 2026-12-11 (TESTDEBT1): lookahead plays 200 mirror fights with the look-ahead pilot (about 3 s a fight): 404-512 s alone, killed at 600 s in the 05:34 full run beside another test (-j 2)
+const TEST_CAPS = { 'tests/e2e/flows.py': 1500, 'tests/lookahead-2026-11-22.js': 1200 };
 
 // ---- the list, read from run-all.sh ----
 const runAll = fs.readFileSync(path.join(ROOT, 'tests', 'run-all.sh'), 'utf8');

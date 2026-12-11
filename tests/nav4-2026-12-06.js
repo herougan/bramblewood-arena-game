@@ -40,6 +40,8 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       const pg = await open('B', w), tag = `[${w}] `;
       for(const [k, title, js] of PAGES){
         await go(pg, js);
+        // 2026-12-11 (TESTDEBT1): under a full run's load the page (a deferred screen group, LOAD2) can paint its title after the fixed 700 ms ("[1366] arena: ... (got )" at 05:34, passes alone): wait up to 10 s for it, the check below is unchanged
+        await pg.waitForFunction(t=> { const e = document.getElementById('pbTitle'); return !!e && e.textContent === t; }, title, {timeout: 10000}).catch(()=>{});
         ok(await pg.evaluate(`nav4Of(currentTab)`) === k, tag + k + ': the page belongs to its Tier 1 page');
         const t = await pg.evaluate(()=> { const e = document.getElementById('pbTitle'); return e ? e.textContent : null; });
         ok(t === title, tag + k + ': the title reads ' + title + ' (got ' + t + ')');
