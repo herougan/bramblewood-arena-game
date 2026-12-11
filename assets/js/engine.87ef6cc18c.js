@@ -31,7 +31,8 @@ const CONTEXT = {
   timberedGrant: v=> [obj(v)], bedrockGrant: v=> [obj(v)], forgedGrant: v=> [obj(v)], lastStandGrant: v=> [obj(v)],
   plentyGrant: v=> [obj(v)], scarcityGrant: v=> [obj(v)], foePlentyGrant: v=> [obj(v)], foeScarcityGrant: v=> [obj(v)], heatGrant: v=> [obj(v)], frostGrant: v=> [obj(v)], rainGrant: v=> [obj(v)], stormGrant: v=> [obj(v)], fogGrant: v=> [obj(v)], saltGrant: v=> [obj(v)], droughtGrant: v=> [obj(v)], seasonGrant: v=> [obj(v)]
 };
-const BLOOM_ODDS = {day: 0.85, sunny: 0.8, night: 0.8, twilight: 0.4, dark: 0.85, tide: 0.35, ebb: 0.3, wet: 0.4, rain: 0.15, wind: 0.25, heat: 0.1, frost: 0.1, fullmoon: 0.15, kill: 0.5, poisonkill: 0.5  };
+const BLOOM_ODDS = {day: 0.85, sunny: 0.8, night: 0.8, twilight: 0.4, dark: 0.85, tide: 0.35, ebb: 0.3, wet: 0.4, rain: 0.15, wind: 0.25, heat: 0.1, frost: 0.1, fullmoon: 0.15, kill: 0.5, poisonkill: 0.5  ,
+  death: 0.85  };
 const BLOOM_ODDS_OTHER = 0.3, BLOOM_LIVE = 0.85, BLOOM_LUMBER = 0.85;
 function bloomOdds(v){ if(!obj(v)) return 0; const w = (Array.isArray(v.when) ? v.when : [v.when]).filter(Boolean).map(x=> String(x).toLowerCase().replace(/\s+/g, ''));
   if(!w.length) return 0; const o = w.map(k=> BLOOM_ODDS[k] != null ? BLOOM_ODDS[k] : BLOOM_ODDS_OTHER);
@@ -2493,15 +2494,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
     return false;
   }
-  const BLOOM_UNIT_CONDS = ['kill', 'poisonkill'];
+  const BLOOM_UNIT_CONDS = ['kill', 'poisonkill', 'death'];
   function notePoisonDeath(card){ const pid = curPlayers && [1, 2].find(p=> curPlayers[p] && rowsUnitsOf(curPlayers[p]).includes(card)); if(!pid) return;
     rowsUnitsOf(curPlayers[otherId(pid)]).forEach(c=>{ if(c && c.hp > 0) c.bloomPoisonKill = true; }); }
+  function bloomSeeDeath(players, dead){ [1, 2].forEach(pid=> players[pid] && upkeepUnitsOf(players[pid]).forEach(c=>{ if(c && c !== dead && !c.gap && c.hp > 0 && !c.cageOf) c.bloomDeath = true; })); }
   function eng27EncoreOn(v, c){ const w = (v && typeof v === 'object') ? bloomCopyConds(v) : []; const conds = w.length ? w : ['kill'];
     const one = k=> k === 'kill' ? c._eng27Kill === combatNo : bloomCond(k); return (v && v.mode === 'or') ? conds.some(one) : conds.every(one); }
   function bloomCopyConds(bc){ const w = bc && bc.when; return (Array.isArray(w) ? w : [w]).filter(Boolean).map(x=> String(x).toLowerCase().replace(/\s+/g, '')); }
   function bloomCopyLumber(bc){ return Math.max(0, Math.round(Number(bc && bc.lumber) || 0)); }
   function bloomCopyOn(bc, c, pl){ if(!bc || typeof bc !== 'object' || !c) return false; const w = bloomCopyConds(bc);
-    const one = k=> k === 'kill' ? !!c.bloomKill : k === 'poisonkill' ? !!c.bloomPoisonKill : bloomCond(k);
+    const one = k=> k === 'kill' ? !!c.bloomKill : k === 'poisonkill' ? !!c.bloomPoisonKill : k === 'death' ? !!c.bloomDeath   : bloomCond(k);
     if(!w.length || !(bc.mode === 'or' ? w.some(one) : w.every(one))) return false;
     return !pl || (pl.lumber||0) >= bloomCopyLumber(bc); }
   function bloomSlotOf(pl, c){
@@ -2535,6 +2537,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl);
         nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
         nc.bloomCopy = true; nc.token = true; nc.bloomOf = c.uid; nc.wait = bloomParentWait(c); applyArrivalPerks(pl, nc);
+        c.bloomDeath = false;
         let lane = null;
         if(where.row){ rowPut(pl, where.row, where.slot, nc, c); }
         else if(where.lane){ lane = where.lane; pl.row[lane].push(nc); }
@@ -2566,6 +2569,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const dmg = Math.max(0, c.maxHp - c.hp), permHp = Math.max(1, c.maxHp - (c.phaseHp||0)), nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl);
     nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
     nc.bloomCopy = true; nc.token = true; nc.wait = bloomParentWait(c); nc.bloomOf = c.uid; nc.parasiteOf = to.uid; nc.parasitePid = pid; nc.slot = to.slot; to.parasite = nc;
+    c.bloomDeath = false;
     { const st = ensureStat(stats || {}, sideOf(pid), c.defId); st.spawnedTokens = (st.spawnedTokens||0) + 1; }
     if(recordEvents && events){
       events.push({type:'bloom', side:sideOf(pid), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:B, copyHp:B, step:B, lumber:L, parasite:true, targetUid:to.uid, targetDefId:to.defId, targetSide:sideOf(otherId(pid))});
@@ -6497,7 +6501,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiBloomOdds(bc, pl){
     if(!bc || typeof bc !== 'object') return 0; const w = bloomCopyConds(bc); if(!w.length) return 0;
     const cyc = phaseActive(), tidal = getTide() !== null;
-    const p = k=> k === 'kill' || k === 'poisonkill'   ? 0.4 : bloomCond(k) ? 1 : (cyc && ['night', 'day', 'twilight', 'sunny', 'dark'].includes(k)) || (tidal && ['tide', 'ebb', 'wet'].includes(k)) ? 0.45 : 0.05;
+    const p = k=> k === 'kill' || k === 'poisonkill'   || k === 'death'   ? 0.4 : bloomCond(k) ? 1 : (cyc && ['night', 'day', 'twilight', 'sunny', 'dark'].includes(k)) || (tidal && ['tide', 'ebb', 'wet'].includes(k)) ? 0.45 : 0.05;
     const ps = w.map(p); let o = bc.mode === 'or' ? 1 - ps.reduce((t, x)=> t * (1 - x), 1) : ps.reduce((t, x)=> t * x, 1);
     if(pl && (pl.lumber||0) < bloomCopyLumber(bc)) o *= 0.6;
     return o;
@@ -7573,7 +7577,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       ensureStat(stats, mySide, card.defId).deaths += 1;
       if(effectsOf(card).meld) trDirty = true;
       if(card.isLeader || card.gladiatorLeader || (cdef.effects && cdef.effects.leader)) trDirty = true;
-      if(!isStructureCard(card)){ pl.diedThisFight = (pl.diedThisFight || 0) + 1; if(thrInPlay){ trDirty = true; thrSeeDeath(players, pl); } }
+      if(!isStructureCard(card)){ pl.diedThisFight = (pl.diedThisFight || 0) + 1; if(thrInPlay){ trDirty = true; thrSeeDeath(players, pl); } bloomSeeDeath(players, card); }
       if(!cdef.relicOf){ perishedTotal += 1; if((pl.devilry||0) < 10) pl.devilry = (pl.devilry||0) + 1; }
       let credit = killCredit[card.uid];
       if(!credit){ credit = killerCreditOf(players, sideOf, pl, card); if(credit) killCredit[card.uid] = credit; }
@@ -27342,7 +27346,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=74e422641d", "es": "assets/lang/es.js?v=50e024c3a3", "fr": "assets/lang/fr.js?v=b1a24e336a", "id": "assets/lang/id.js?v=cbc0a4e85e", "it": "assets/lang/it.js?v=4182937031", "ja": "assets/lang/ja.js?v=570316acfb", "ko": "assets/lang/ko.js?v=4c581be25c", "pt": "assets/lang/pt.js?v=6a3c3c0347", "ta": "assets/lang/ta.js?v=f57a124793", "tl": "assets/lang/tl.js?v=340442e0e6", "zh-Hans": "assets/lang/zh-Hans.js?v=600c55d30a", "zh-Hant": "assets/lang/zh-Hant.js?v=7057ba19ab"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1f697fe35c", "es": "assets/lang/es.js?v=a7b9a31f4e", "fr": "assets/lang/fr.js?v=739c3ad869", "id": "assets/lang/id.js?v=414a0d8d73", "it": "assets/lang/it.js?v=1cac232ad0", "ja": "assets/lang/ja.js?v=93665a4686", "ko": "assets/lang/ko.js?v=1c7b935387", "pt": "assets/lang/pt.js?v=bd6b12a903", "ta": "assets/lang/ta.js?v=49e7177fbe", "tl": "assets/lang/tl.js?v=767db1b228", "zh-Hans": "assets/lang/zh-Hans.js?v=c5590c6fc5", "zh-Hant": "assets/lang/zh-Hant.js?v=0a28a50298"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31703,7 +31707,9 @@ const TEXT =  {
   "ui.codexsk1-cleankill": "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.",
   "ui.codexsk1-muffle": "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.",
   "ui.skn-bounty": "Bounty",
-  "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber."
+  "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.",
+  "ui.cardnew3-bl-cond-death": "Another dies",
+  "ui.eng19-bc-death": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
