@@ -260,7 +260,8 @@ const BOSS_GIMMICKS = Object.freeze({
 });
 function otherId(id){ return id===1?2:1; }
 // HASTENUI (2026-12-09): the one "is Quick now" rule, for the swing order (swingSpeedOf) and the board's boots badge: printed Quick or Hasten's (c._hasteQuick), not while aloft / under (Dive), or a Tailwind turn this combat (c._windQuick). Pure.
-function quickNowOf(c, e, combatNo){ return !!((((e && e.quick) || (c && c._hasteQuick)) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0)); }
+// SKNEW1 (2026-12-12, TOKSK1): + Haste tokens (c.hastened > 0, Hasten's every-turn form).
+function quickNowOf(c, e, combatNo){ return !!((((e && e.quick) || (c && (c._hasteQuick || c.hastened > 0))) && !(c && c.diveAloft != null)) || (c && c._windQuick === combatNo && combatNo > 0)); }
 function mulberry32(seed){
   return function(){
     seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -386,6 +387,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   rnd = rnd || Math.random;
   opts = opts || {};
   const recordEvents = !!opts.recordEvents;
+  // SKNEW1 (2026-12-12): the new skills' fixed numbers (rules in the "Package SKNEW1" block). Dart N defaults per kind (SKILLRULE1: clearly strong
+  // at Level 1): Sleep 2 (the owner's), Poison 3, Ice 1 (Freeze rounds), Fire 3 (Burn), Serrated 3 (Bleed). Blast: every 2nd Ready upkeep.
+  const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 1, fireDart: 3, serratedDart: 3}};
   // ENG38 (2026-11-09, owner 21:36 on ENG37-1: "Never have prioritised targeting, alwayes default to randomign"): when a hit, shot or skill
   // has several units to choose from, it picks one at random (the fight's seeded RNG). A skill whose own text names its rule (the most hurt,
   // the most Attack, the nearest ...) keeps that rule, and only its ties are random now (were: left first, first listed, the newest). Each
@@ -765,7 +769,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return c;
   }
 
-  function costOfCard(defId){ return CARD_DEFS[defId].cost || 0; }
+  function costOfCard(defId){ return isGorgeDef(CARD_DEFS[defId]) ? 0 /* SKNEW1 (2026-12-12): Gorge costs no Lumber */ : (CARD_DEFS[defId].cost || 0); }
   function graceCostOfCard(defId){ return CARD_DEFS[defId].graceCost || 0; }
   // Devilry (2026-09-14): a third resource, structurally a mirror of Grace — its own
   // pool, its own cost, its own onSpawn/onReady generators, its own gainDevilry trigger
@@ -973,6 +977,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Every way into play makes its unit here, so a played, spawned or revived copy is injured alike; later arrival bonuses add to both.
     { const inj = def.effects && def.effects.injured, n = inj === true ? 1 : Math.max(0, Math.floor(Number(inj) || 0));
       if(n > 0){ board.hp = Math.max(1, board.maxHp - n); board.injured = n; } }
+    if(def.effects && def.effects.hibernate) board.hibernateLeft = SKNEW1.hibernateRounds; // SKNEW1 (2026-12-12): Hibernate, asleep its first rounds (en6HibernateSync)
     selfInflict(board);
     return board;
   }
@@ -1848,7 +1853,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // `rules` for what each flag means. Order: the Leylines' resources, then the hazards (each one logs one header event and one event per
   // unit it hurt), the dead are cleared, then the Mirage's clone and the Haunting.
   function illusionDefOf(defId){ const base = CARD_DEFS[defId], root = base.derivedFrom || base.id, id = root + '~illusion';
-    if(!CARD_DEFS[id]){ const pe = base.effects || {}, eff = {}; ['flying', 'tide', 'swimmer', 'haste', 'speed'].forEach(k=>{ if(pe[k]) eff[k] = pe[k]; });
+    if(!CARD_DEFS[id]){ const pe = base.effects || {}, eff = {}; ['flying', 'tide', 'swimmer', 'haste', 'hasteAura' /* SKNEW1 */, 'speed'].forEach(k=>{ if(pe[k]) eff[k] = pe[k]; });
       const src = CARD_DEFS[root] || base;
       CARD_DEFS[id] = derivedDefs[id] = Object.assign({}, src, {id, name: (src.name || root) + ' Illusion', attack:1, health:1, wait:1, cost:0, stoneCost:0, metalCost:0, uraniumCost:0, graceCost:0, devilryCost:0,
         derivedFrom: root, token:true, illusionOf: root, effects: eff}); }
@@ -2676,12 +2681,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // syncPhaseStats, which runs at every round start and after every arrival; and after a death, removeDeadCards: ENGHASTE1, 2026-12-11). c.speed is the live value (for the board's badge).
   // Hasten (ENGSK1208, 2026-12-08, owner 23:16: "Haste - Becomes Hasten, gives people 'Quick'"; the key stays haste): while it lives, it and
   // its adjacent allies are Quick (c._hasteQuick; swingSpeedOf: the higher of 2 and their Speed). Was Haste's Speed +2 self / +1 adjacent.
+  // SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24): this always-on form is Hasten {when: aura} now (key hasteAura); a plain Hasten gives Haste
+  // tokens every turn (sknew1Trigs, quickNowOf). Skitter's grant names hasteAura.
   function computeSpeeds(players){
     [1,2].forEach(pid=>{ const pl = players && players[pid]; if(!pl || !pl.row) return;
       const cards = upkeepUnitsOf(pl), quick = new Set(); /* + a raid's middle / back rows (2026-10-19, RR) */
-      if(cards.some(c=> c && !c.gap && c.hp > 0 && !c.cageOf && effectsOf(c).haste)){
+      if(cards.some(c=> c && !c.gap && c.hp > 0 && !c.cageOf && effectsOf(c).hasteAura)){
         // 2026-10-22 (package GD2, GD-1): adjacentOf: + in front / behind, and a middle / back-row unit's own row, in a raid.
-        cards.forEach(c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || !effectsOf(c).haste) return; quick.add(c);
+        cards.forEach(c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || !effectsOf(c).hasteAura) return; quick.add(c);
           adjacentOf(pl, c).forEach(n=>{ if(n && !n.gap && n.hp > 0) quick.add(n); }); });
       }
       cards.forEach(c=>{ if(!c || c.gap) return; const e = effectsOf(c);
@@ -2878,7 +2885,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const bl = bN + en5HemoN(ad) + (Number(e.perforate) || 0) + (isFrenzied(att) ? 1 : 0) + (bN > 0 && (perksOfSide(side) || {}).thornbite ? 1 : 0);
       if(bl > 0){ const n = bl + venomBoost(attPid); t.bleed = (t.bleed || 0) + n; fx('bleed', n); } if(hw) en4HemorrhageEv(att, t, hw, side, tSide, events); }
     if(ok('decay') && e.decay && alive() && !immunityOf(t)) t.decay = (t.decay || 0) + (Number(e.decay) || 0);
-    if(ok('corrode') && e.corrode && alive() && eng36Lands(t, 'corrode') /* ENG36 */){ fx('corrode', e.corrode, {total: corrodeOn(t, e.corrode)}) /* ENG16: refreshed, not added */; if(t.equipment) eq2Wear(t, EQ2_DEF.corrodeWear, 'corrode'); }
+    if(ok('corrode') && e.corrode && alive()) sknew1Corrode(att, numN(e.corrode, 1), t, side, tSide, events); // SKNEW1 (2026-12-12): Corrode strips Armor for good (was ENG16's Attack sap)
     if(ok('daunt') && Number(e.daunt) > 0 && alive() && eng36Lands(t, 'daunt') /* ENG36 */){ (t.daunts = t.daunts || []).push({n: Number(e.daunt), until: combatNo + 1}); fx('daunt', Number(e.daunt)); }
     if(ok('scar') && e.scar && alive() && eng36Lands(t, 'scar') /* ENG36 */){ t.scar = (t.scar || 0) + e.scar; fx('scar', e.scar); }
     if(ok('perforate') && Number(e.perforate) > 0){ const pN = Number(e.perforate);
@@ -2892,7 +2899,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(ok('bludgeon') && e.bludgeon && alive()) bludgeonHit(att, t, side, tSide, events);
     if(ok('toxin')) w2OnHit(att, ad, t, dmg, side, tSide, events, aStat); // Toxin, Weaken, Bulldoze, Tangleweed, Strangle
     if(ok('web') && e.web && alive()) webUnit(att, t, numN(e.web, S17_DEF.web), side, tSide, events);
-    if(ok('brittle') && e.brittle && alive()) brittleUnit(att, t, numN(e.brittle, 1), side, tSide, events);
+    if(ok('brittle') && e.brittleHit && alive()) brittleUnit(att, t, numN(e.brittleHit, 1), side, tSide, events); // SKNEW1 (2026-12-12, TOKSK1): Embrittle {when: hit}
     if(ok('wither') && e.wither && alive()) applyWither(attPid, att, t, numN(e.wither, 1), sideOf, events);
     if(ok('wound') && e.wound && alive()) applyWound(attPid, att, t, numN(e.wound, 1), sideOf, events);
     ['freeze', 'sleep', 'paralyze', 'stunOnHit', 'blind', 'tipsy', 'confuse', 'shock', 'stagger'].forEach(k=>{ if(ok(k) && e[k] && alive()) rollStatusOnHit(k === 'confuse' ? 'confuse' : k, e[k], t, side, att, sideOf, tPid, events); });
@@ -3112,20 +3119,24 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function en6HandAtk(e, pl, foe){ if(!e) return 0; const n = k=> Math.max(0, Number(e[k] === true ? 1 : e[k]) || 0); let a = 0;
     if(e.fullHand) a += n('fullHand') * handN(pl); if(e.lean && pl) a += n('lean') * Math.max(0, MAX_HAND - handN(pl));
     if(e.foeFullHand) a += n('foeFullHand') * handN(foe); if(e.foeLean && foe) a += n('foeLean') * Math.max(0, MAX_HAND - handN(foe)); return a; }
-  function en6HibernateN(e){ const v = e && e.hibernate; return v === true ? 2 : Math.max(0, Number(v) || 0); }
-  // Hibernate: called per unit at each stat sync (syncPhaseStats); it falls asleep or wakes as the condition turns
-  function en6HibernateSync(c, e, side, events){ if(!c || !e || !e.hibernate || !(c.hp > 0)) { if(c && c.hibernating){ c.hibernating = false; c.asleep = 0; } return; }
-    const on = en6HibernateCond();
-    if(on){ if(!c.hibernating){ c.hibernating = true; if(recordEvents && events) events.push({type:'statusFx', kind:'hibernate', on:true, side, attUid:c.uid, attDefId:c.defId, targetSide:side, targetUid:c.uid, targetDefId:c.defId}); }
+  // SKNEW1 (2026-12-12, decision SKMAP1-1 a): Hibernate is the new rule, the key re-used (EN6's cold-weather Hibernate N was retired on no card):
+  // asleep its first SKNEW1.hibernateRounds rounds (c.hibernateLeft, set by makeBoardCard): no swing, shot or trigger, a hit does not wake it
+  // (applyDamage), it can be hit; its Wait still counts down. At the upkeep that ends its last sleeping round (sknew1HibernateTick, in
+  // endOfRoundUpkeep, so every flow has it) it wakes, heals in full and gets +1/+1 for good: played in round R, it sleeps R and R+1, acts from R+2.
+  function en6HibernateN(e){ return e && e.hibernate ? SKNEW1.hibernateRounds : 0; }
+  // Hibernate: called per unit at each stat sync (syncPhaseStats): asleep while c.hibernateLeft > 0
+  function en6HibernateSync(c, e, side, events){ if(!c || !(c.hp > 0)) return;
+    if(c.hibernateLeft > 0){ if(!c.hibernating){ c.hibernating = true; if(recordEvents && events) events.push({type:'statusFx', kind:'hibernate', on:true, side, attUid:c.uid, attDefId:c.defId, targetSide:side, targetUid:c.uid, targetDefId:c.defId}); }
       c.asleep = Math.max(c.asleep || 0, 1); c._asleepJustSet = false; }
-    else if(c.hibernating){ c.hibernating = false; c.asleep = 0; if(recordEvents && events) events.push({type:'statusFx', kind:'hibernate', on:false, side, attUid:c.uid, attDefId:c.defId, targetSide:side, targetUid:c.uid, targetDefId:c.defId}); } }
-  // At a round's start (roundStart, after the day / night turn and the stat sync): the dry spell's count, the season turning, Hibernate's heal
+    else if(c.hibernating){ c.hibernating = false; c.asleep = 0; } }
+  function sknew1HibernateTick(c, pid, sideOf, events){
+    if(!c || c.gap || !(c.hibernateLeft > 0) || !(c.hp > 0)) return; c.hibernateLeft -= 1; if(c.hibernateLeft > 0) return;
+    const g = SKNEW1.hibernateGain; c.hibernating = false; c.asleep = 0; c._wokeRound = null; c.atk += g; c.baseAtk = (c.baseAtk || 0) + g; c.maxHp += g; const h = Math.max(0, c.maxHp - c.hp); c.hp = c.maxHp;
+    if(recordEvents && events) events.push({type:'statusFx', kind:'hibernateWake', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, amount:g, healed:h, hp:c.hp, atk:c.atk, maxHp:c.maxHp}); }
+  // At a round's start (roundStart, after the day / night turn and the stat sync): the dry spell's count, the season turning
   function en6RoundStart(players, sideOf, events){
     const wet = en6Rain(), prev = en6RainWas === null ? wet : en6RainWas; /* round 1's weather: as it stands now */ if(prev) en6DryRun = 0; else en6DryRun += 1; en6RainWas = wet; if(wet){ en6RainSeen = true; en6DryRun = 0; }
     const s = en6Season(); if(s && s !== en6SeasonWas){ if(en6SeasonWas !== null && recordEvents && events) events.push({type:'season', season:s, round: turnNo + 1}); en6SeasonWas = s; }
-    [1, 2].forEach(pid=>{ const pl = players && players[pid]; if(!pl || !pl.row) return; [...pl.row.left, ...pl.row.center, ...pl.row.right].forEach(c=>{
-      if(!c || c.gap || !c.hibernating || !(c.hp > 0)) return; const e = effectsOf(c), n = en6HibernateN(e), h = Math.min(n, Math.max(0, c.maxHp - c.hp)); if(!(h > 0)) return;
-      c.hp += h; if(recordEvents && events) events.push({type:'heal', cause:'hibernate', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:h}); /* a plain heal (the replay's Health and green motes), its own log line */ }); });
   }
   // Toxin (planned, 2026-10-14, user: "Toxin: More dangerous poison - not yet defined."): not built; no behaviour yet.
   // Psychic N (2026-10-14, user: "Psychic Damage: it's a skill rather than a type like Normal and Magic."): each landed hit also
@@ -3308,7 +3319,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const all = on.concat(on6); c._en5On = all.length ? all.join(',') : ''; }
     // Skitter (ENG23, 2026-11-04, owner 11-03 23:12: "After hit, it gains haste & evade for the next turn."): the round after one of its
     // hits landed, it has Haste and Evasive (eng23SkitterOn).
-    if(e.skitter && eng23SkitterOn(c)) grant = Object.assign(grant || {}, {haste: true, evasive: true});
+    if(e.skitter && eng23SkitterOn(c)) grant = Object.assign(grant || {}, {hasteAura: true, evasive: true}); // SKNEW1 (2026-12-12): Hasten's aura form
     if(c.eng27Granted) addGrant(c.eng27Granted); // ENG27 (2026-11-06): Grant {skill} N gave it these, for the fight
     // Meld {X} (ENG24, 2026-11-04, RELICT-2, owner: "Meld - {Quick} -> All other units with Meld gain Quick" (like slivers)): every OTHER live
     // Meld unit of its side gives this one its braces; the unit's own braces go to the others, not to itself.
@@ -4727,7 +4738,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // and Blind events, addPoison (Venom Immune). Self-inflicted states (Drunk, Purblind, Hibernate) are the card's own and are not gated.
   // (ENG36_STATUS, the list of statuses and their kind, is top-level beside ACTION_KEYS: the app's editor reads it too)
   const ENG36_PREFIX = 'status:';
-  const ENG36_ACT_KEY = {stun:'stun', rend:'vulnerable', enfeeble:'feeble' /* ENG50 (2026-11-17) */}; // applyTargetedStatus's sure statuses (Poison / Bleed land; their ticks are what Resist halves)
+  const ENG36_ACT_KEY = {stun:'stun', rend:'vulnerable', enfeeble:'feeble' /* ENG50 (2026-11-17) */, brittle:'brittle' /* SKNEW1 */}; // applyTargetedStatus's sure statuses (Poison / Bleed land; their ticks are what Resist halves)
   const ENG36_SK3_KEY = {silence:'silence', stymie:'stymie', exhaust:'exhaust', petrify:'petrify', vulnerable:'shock', stench:'stench'};
   const ENG36_HIT_KEY = {freeze:'freeze', sleep:'sleep', paralyze:'paralyze', stunOnHit:'stun', blind:'blind', tipsy:'tipsy', confuse:'confuse', shock:'shock', stagger:'stagger'};
   function eng36Rel(c, key){
@@ -5221,7 +5232,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Field cards (2026-10-09) are a free extra action: they don't use the turn's play, but only one a turn.
     const isField = CARD_DEFS[defId] && CARD_DEFS[defId].field;
     const isDark = CARD_DEFS[defId] && CARD_DEFS[defId].darkSummon;
-    if(isDark ? (pl.darkUsed||0) >= darkPerTurn(pl) : isField ? pl.fieldTurn === turnNo : isTinyDef(CARD_DEFS[defId]) ? false /* BLOOM2 (2026-12-12): Tiny uses no play */ : pl.playedThisTurn) return false;
+    if(isDark ? (pl.darkUsed||0) >= darkPerTurn(pl) : isField ? pl.fieldTurn === turnNo : noPlayDef(CARD_DEFS[defId]) ? false /* BLOOM2 (2026-12-12): Tiny uses no play; SKNEW1: Gorge neither */ : pl.playedThisTurn) return false;
     // 2026-09-22: card cost is paid in Lumber, not Gold. Stone, Metal, Uranium (2026-10-12). EN8 (2026-10-24): Pearls fill in for Lumber or Stone.
     { const od = CARD_DEFS[defId] || {}; if(!canAfford(pl, cost, od.stoneCost||0, od.metalCost||0) || (od.uraniumCost||0) > (pl.uranium||0)) return false; } // + Gold with Barter (ECONSK1)
     if(pCost > pl.grace) return false;
@@ -5363,6 +5374,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     payExileCost(players, sideOf, playerId, exileCostOfCard(hc.defId), uid, stats, events);
     if(fdef && fdef.darkSummon) pl.darkUsed = (pl.darkUsed||0) + 1;
     else if(isTinyDef(fdef)) pl.tinyPlays = (pl.tinyPlays||0) + 1; // BLOOM2 (2026-12-12): Tiny uses no play
+    else if(isGorgeDef(fdef)){ pl.tinyPlays = (pl.tinyPlays||0) + 1; pl.hugeOwed = (pl.hugeOwed||0) + 1; pl.hugeOwedDefId = hc.defId; pl.gorgeOwed = true; } // SKNEW1 (2026-12-12): Gorge uses no play now and owes the next turn's
     else { markPlayed(pl); if(isHugePlayDef(fdef)){ pl.hugeOwed = (pl.hugeOwed||0) + 1; pl.hugeOwedDefId = hc.defId; } } // BLOOM2: Huge owes the next turn's play
     pl.cardsPlayedEver = (pl.cardsPlayedEver||0) + 1;
     const boardCard = arrivalBoardCard(players, sideOf, playerId, hc, fdef, firstCardEver, events); // 2026-10-23 (package UI4): shared with previewPlayStats
@@ -6622,8 +6634,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const SK3B_KEYS = Object.keys(SK3B_FORMS);
   const sk1TrigMemo = new WeakMap();
   function sk1Trigs(e, list){
-    if(!e || !(e.sentry || e.expose || e.exploit || e.venomPulse || e.spoils || e.rend || e.enfeeble || e.harden || e.embolden || SK3B_KEYS.some(k=> e[k]))) return list;
-    const m = sk1TrigMemo.get(e), key = [e.sentry, e.expose, e.exploit, e.venomPulse, e.spoils, e.rend, e.enfeeble, e.harden, e.embolden].concat(SK3B_KEYS.map(k=> e[k])).join('|');
+    if(!e || !(e.sentry || e.expose || e.exploit || e.venomPulse || e.spoils || e.rend || e.enfeeble || e.harden || e.embolden || SK3B_KEYS.some(k=> e[k]) || SKNEW1_TRIG_KEYS.some(k=> e[k]))) return list; // + SKNEW1 (2026-12-12)
+    const m = sk1TrigMemo.get(e), key = [e.sentry, e.expose, e.exploit, e.venomPulse, e.spoils, e.rend, e.enfeeble, e.harden, e.embolden].concat(SK3B_KEYS.map(k=> e[k]), SKNEW1_TRIG_KEYS.map(k=> JSON.stringify(e[k]))).join('|');
     if(m && m.src === list && m.key === key) return m.out;
     const out = list.slice(), N = k=> numN(e[k], SK1_DEF[k]);
     if(e.sentry) out.push({on:'onEnemyEnter', do:'damage', who:'enemy', sub:'subject', amount:N('sentry'), keyword:'sentry'});
@@ -6632,12 +6644,87 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.venomPulse) out.push({on:'onHit', do:'pulse', who:'enemy', sub:'subject', amount:N('venomPulse'), keyword:'venomPulse'}); // Pulse N (EN4, 2026-10-23: was Venom Pulse = Poison Tick)
     if(e.spoils) out.push({on:'onKillCreature', do:'buff', who:'self', amount2:N('spoils'), keyword:'spoils'});
     if(e.rend) out.push({on:'onHit', do:'rend', who:'enemy', sub:'subject', amount:numN(e.rend, 1), keyword:'rend'}); // ENG50 (2026-11-17)
-    if(e.enfeeble) out.push({on:'onHit', do:'enfeeble', who:'enemy', sub:'subject', amount:numN(e.enfeeble, 1), keyword:'enfeeble'}); // ENG50; FOCUS2: Feeble N rounds
+    if(e.enfeebleHit) out.push({on:'onHit', do:'enfeeble', who:'enemy', sub:'subject', amount:numN(e.enfeebleHit, 1), keyword:'enfeebleHit'}); // ENG50; FOCUS2: Feeble N rounds; SKNEW1 (2026-12-12): Enfeeble {when: hit}
     // Harden N / Embolden N (FOCUS2 2026-11-20; SKILLS3-10, 2026-11-27: the plain form, no round-start aura) = On Hit: an ally beside it gets N Sturdy / Mighty tokens.
-    ['harden', 'embolden'].forEach(k=>{ if(e[k]) out.push({on:'onHit', do:k, who:'ally', sub:'adjacent', amount:numN(e[k], 1), keyword:k}); });
+    // SKNEW1 (2026-12-12, TOKSK1): that On Hit form is the kind {when: hit} now (hardenHit / emboldenHit); the plain key is every turn (sknew1TokTrig).
+    ['harden', 'embolden'].forEach(k=>{ if(e[k + 'Hit']) out.push({on:'onHit', do:k, who:'ally', sub:'adjacent', amount:numN(e[k + 'Hit'], 1), keyword:k + 'Hit'}); });
+    SKNEW1_TOK_KEYS.forEach(k=>{ if(e[k]) out.push(sknew1TokTrig(k, e)); }); // TOKSK1 (owner 12-12 01:24): N tokens on its target every turn
+    ['temper', 'sharpen'].forEach(k=>{ if(e[k]) out.push({on:'onReady', do:k, who:'ally', sub:'adjacent', amount:numN(e[k], 1), keyword:k}); }); // Temper / Sharpen: On Ready, an ally beside it
+    SKNEW1_DART_KEYS.forEach(k=>{ if(e[k]) out.push({on:'onSpawn', do:'dart', kind:k, amount:numN(e[k], SKNEW1.dartN[k]), keyword:k}); }); // Dart: when played, one shot
     SK3B_KEYS.forEach(k=>{ if(!e[k]) return; const f = SK3B_FORMS[k], t = {on:f[0], do:f[1], who:f[2], amount:numN(e[k], 1), keyword:k}; if(f[3]) t.sub = f[3]; out.push(t); });
     sk1TrigMemo.set(e, {src:list, key, out}); return out;
   }
+  // ==== Package SKNEW1 (2026-12-12, decision SKMAP1-1 a, plan docs/design/skmap-2026-12-12.md; TOKSK1, owner 12-12 01:24: "Embrittle Harden
+  // Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>") ====
+  // TOKSK1: the five token skills are one form, "N tokens to <who>, <when>":
+  //   when  the plain key = every turn (perTurn: each round start while Ready); kind {when: hit} = the old On Hit rule (hardenHit, emboldenHit,
+  //         enfeebleHit, brittleHit); {when: play / death} = SKILLS3-10's kinds; Hasten {when: aura} = its old always-on rule (hasteAura, computeSpeeds)
+  //   who   the plain form's target (flat key <k>Who): ally (one ally beside it; the buffs' default), beside (every ally beside it), self, allies
+  //         (every ally), foe (the enemy facing it; the debuffs' default, so they never land on your own side), foes (every enemy unit), random
+  //   tokens Sturdy (hardened), Mighty (emboldened), Feeble (feeble), Fragile (brittle), Haste (hastened: Quick while any remain, quickNowOf); add up
+  //         to 3, one off at each upkeep (SKILLS3-9)
+  const SKNEW1_TOK_KEYS = ['harden', 'embolden', 'haste', 'enfeeble', 'brittle'], SKNEW1_TOK_BUFF = new Set(['harden', 'embolden', 'haste']);
+  const SKNEW1_WHO = {ally:['ally', 'adjacent'], beside:['ally', 'beside'], self:['self'], allies:['ally', 'all'], foe:['enemy', 'adjacent'], foes:['enemy', 'all']};
+  function sknew1TokTrig(k, e){ const buff = SKNEW1_TOK_BUFF.has(k), w = String(e[k + 'Who'] || (buff ? 'ally' : 'foe'));
+    const m = w === 'random' ? [buff ? 'ally' : 'enemy', 'random'] : (SKNEW1_WHO[w] || SKNEW1_WHO[buff ? 'ally' : 'foe']);
+    const t = {on:'perTurn', do:k, who:m[0], amount:numN(e[k], 1), keyword:k}; if(m[1]) t.sub = m[1]; return t; }
+  // Dart (a new family; kinds by type, the plain key is Sleep Dart): when played (On Emerge, Waiting too) one shot at the enemy facing it, else the
+  // nearest (Taunt and Guardian pull it, as an arrow), no damage: it leaves N tokens of its kind. Sleep: N Sleep (Sleeping Powder's rule); Poison: N
+  // Poison (+ Venom Master); Ice: Frozen N rounds (not on a Frozen or cold-proof unit); Fire: N Burn (a Wet unit dries instead; not on a fire-proof
+  // one); Serrated: N Bleed (not on a Ghost). A shot: Evasive, Mach, the dark, a Helmet and Reflect apply. No enemy unit: no shot.
+  const SKNEW1_DART = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_KEYS = Object.keys(SKNEW1_DART);
+  const SKNEW1_TRIG_KEYS = ['hardenHit', 'emboldenHit', 'enfeebleHit', 'temper', 'sharpen'].concat(SKNEW1_TOK_KEYS, SKNEW1_TOK_KEYS.map(k=> k + 'Who'), SKNEW1_DART_KEYS);
+  function sknew1Dart(players, sideOf, pid, c, key, n, stats, events){
+    const enemy = players[otherId(pid)], side = sideOf(pid), tSide = sideOf(otherId(pid)), el = SKNEW1_DART[key]; if(!enemy || !c || !(c.hp > 0) || !el || !(n > 0)) return;
+    const opp = opposingCardOf(players, pid, c), near0 = (opp && opp.card && opp.card.hp > 0) ? opp.card : arrowTargetOf(players, pid, c); if(!near0) return;
+    const near = shotRedirect(players, sideOf, pid, c, near0, events), pulled = lastShotPull; lastShotPull = null; const t0 = shieldCall(enemy, near) || near, target = {kind:'card', card:t0};
+    if(recordEvents && events) events.push({type:'arrow', dart:el, key, side, defId:c.defId, uid:c.uid, targetSide:tSide, targetUid:t0.uid, targetDefId:t0.defId, amount:n, guardianRedirect: pulled === 'guardian' || undefined, taunted: pulled === 'taunt' || undefined});
+    if(eng28DarkShotMiss(c, pid, target)){ if(recordEvents && events) events.push({type:'blindMiss', side, attDefId:c.defId, attUid:c.uid, targetKind:'card', targetUid:t0.uid, night:true, ranged:true, eng28:true}); return; }
+    if(helmetDeflects(target, tSide, events)) return;
+    let hit = null, hs = tSide; const rf = reflectShotOf(players, sideOf, pid, t0, events);
+    if(rf){ if(rf.target.kind === 'card' && dodgeCheck(rf.target.card, rf.src.defId)){ hit = rf.target.card; hs = side; } }
+    else if(!dodgeCheck(t0, c.defId)){ if(recordEvents && events) events.push({type:'evaded', reason:lastMissReason, side, attDefId:c.defId, attUid:c.uid, targetSide:tSide, targetDefId:t0.defId, targetUid:t0.uid, ranged:true}); }
+    else hit = t0;
+    if(!hit || !(hit.hp > 0)) return;
+    const fx = (kind, amount, extra)=>{ if(recordEvents && events) events.push(Object.assign({type:'statusFx', kind, side, attDefId:c.defId, attUid:c.uid, targetSide:hs, targetDefId:hit.defId, targetUid:hit.uid, amount, dart:el}, extra || {})); };
+    if(el === 'sleep') applyShotStatus('sleep', n, hit, c, side, hs, events);
+    else if(el === 'poison') applyShotStatus('poison', n + venomBoost(pid), hit, c, side, hs, events, ensureStat(stats || {}, side, c.defId));
+    else if(el === 'serrated'){ if(!isGhost(hit)){ hit.bleed = (hit.bleed || 0) + n; fx('bleed', n, {total: hit.bleed}); } }
+    else if(el === 'ice'){ if(!(hit.frozen > 0) && resistFactor(hit.defId, 'cold') >= 1 && !relictOf(hit) && eng36Lands(hit, 'freeze')){ hit.frozen = n; fx('freeze', n); } }
+    else if(el === 'fire'){ if(hit.water > 0){ hit.water = 0; fx('en20Dry', 1, {total: 0}); } else if(resistFactor(hit.defId, 'heat') >= 1 && eng36Lands(hit, 'burn')){ hit.burn = (hit.burn || 0) + n; fx('en20Ignite', n, {total: hit.burn}); } }
+  }
+  // Temper N / Sharpen N: On Ready, an ally beside it is Tempered N (+N Armor) / Sharp N (+N Attack) for the fight. A new token keeps the higher
+  // value (the owner's Fortified rule, "now = max(previous, new)"): Tempered 2 then Tempered 1 stays 2; then Tempered 3 is 3, not 5.
+  function sknew1Temper(players, sideOf, playerId, boardCard, t, events){
+    const pl = players[playerId], n = numN(t.amount, 1), fld = t.do === 'temper' ? 'tempered' : 'sharp', mySide = sideOf(playerId), got = [];
+    const give = c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || got.some(g=> g[0] === c)) return; const was = c[fld] || 0, up = Math.max(0, n - was);
+      if(up > 0){ c[fld] = n; if(fld === 'sharp'){ c.atk += up; c.baseAtk = (c.baseAtk || 0) + up; } } got.push([c, up]); };
+    if(t.who === 'self') give(boardCard);
+    else if(t.sub === 'all') rowsUnitsOf(pl).forEach(c=>{ if(c && c !== boardCard && kinOk(boardCard, c)) give(c); });
+    else if(t.sub === 'beside') adjacentOf(pl, boardCard).forEach(give);
+    else { const tg = resolveGeneralTarget(players, playerId, boardCard, 'ally', t.sub || 'adjacent'); if(tg) give(tg.card); }
+    if(recordEvents && events) got.forEach(g=> events.push({type:'statusFx', kind:t.do, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:g[0].defId, targetUid:g[0].uid, amount:g[1], total:g[0][fld]}));
+  }
+  // Endurance: once a fight, a blow that would kill it leaves it at 1 Health (it stays on the board and acts; Thanatosis, which plays dead, comes
+  // after it). Not a Nullify kill, a caged unit or a Structure. Checked at each death sweep, before Thanatosis. Event statusFx 'endurance'.
+  function sknew1Endure(players, sideOf, killCredit, events){
+    [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{
+      if(!c || c.gap || !(c.hp <= 0) || c.enduranceUsed || c.nullified || c.cageOf || isStructureCard(c) || !effectsOf(c).endurance) return;
+      c.enduranceUsed = true; c.hp = 1; if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
+      if(recordEvents && events) events.push({type:'statusFx', kind:'endurance', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, hp:1}); })); }
+  // Corrode N (SKNEW1, back from CORRODE1's retirement with its own rule, apart from Weaken's Attack): its landed hits strip N Armor for good, its
+  // printed Armor first, then a Tempered token (Pry's bookkeeping, armorLoss). Event statusFx 'armorShred' {corrode}. Pry reads as Corrode now.
+  function sknew1Corrode(att, n, t, side, tSide, events){
+    if(!t || !(t.hp > 0) || !(n > 0) || !eng36Lands(t, 'corrode')) return 0;
+    const d0 = CARD_DEFS[t.defId], base = (d0 && d0.effects && Number(d0.effects.armor)) || 0, was = t.armorLoss || 0, a = Math.min(n, Math.max(0, base - was));
+    if(a > 0) t.armorLoss = was + a; const b = Math.min(n - a, t.tempered || 0); if(b > 0) t.tempered -= b;
+    if(a + b > 0 && recordEvents && events) events.push({type:'statusFx', kind:'armorShred', corrode:true, side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:a + b});
+    if(t.equipment) eq2Wear(t, EQ2_DEF.corrodeWear, 'corrode'); return a + b; }
+  // Gorge (the owner's 12-09 rework: "Maybe taking up our summon for the next turn"): a Gorge card costs no Lumber and uses no play this turn;
+  // the next turn's play is lost (Huge's lock, BLOOM2: pl.hugeOwed). noPlayDef: Tiny or Gorge (canPlay, placeCard, the CPU).
+  function isGorgeDef(d){ return !!(d && d.effects && d.effects.gorge && !d.cardType && !d.field); }
+  function noPlayDef(d){ return isTinyDef(d) || isGorgeDef(d); }
+  // ==== end of Package SKNEW1 helpers ====
   const sk1HasHook = (c, hook)=> !!(c && trigsOf(CARD_DEFS[c.defId]).some(t=> t.on === hook));
   // On Hit: a landed melee hit, after its own Poison (the old Expose passive's place). While these run, the hit has already landed:
   // the status skips its own dodge roll, the caster's skill Bleed tick and the target's On Attacked (the hit gave those already).
@@ -7196,7 +7283,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // a unit that left an aura's reach above keeps nothing: the dead are skipped, and the next sync of a live one evens it out
     });
   }
-  function sk3ArmorOf(c){ if(!c || c.kind === 'hq' || !curPlayers) return 0; const pid = pidOfLive(c); if(!pid) return 0; let n = 0;
+  function sk3ArmorOf(c){ return sk3ArmorOf0(c) + ((c && c.kind !== 'hq' && c.tempered) || 0); } // + Tempered N (SKNEW1, 2026-12-12: Temper's token)
+  function sk3ArmorOf0(c){ if(!c || c.kind === 'hq' || !curPlayers) return 0; const pid = pidOfLive(c); if(!pid) return 0; let n = 0;
     sk3Beside(curPlayers[pid], c).forEach(x=>{ const e = effectsOf(x); if(e.shieldwall) n += sk3N(e, 'shieldwall'); }); return n; }
   // Spotter: c's side has a live Spotter (pid given, or c's own side).
   function sk3SideSpots(pid){ const pl = curPlayers && curPlayers[pid]; return !!(pl && allBoardCards(pl).some(x=> sk3Live(x) && effectsOf(x).spotter)); }
@@ -8330,7 +8418,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   //   Water Bolt N   N water damage, so up to N water counters (Soaked: Wet; Burn put out); ENG51 (2026-11-18)
   const BOLT_ELEMENTS = {
     fireBolt:   {element:'fire',   dmgType:'heat'},
-    acidBolt:   {element:'acid',   dmgType:'acid',     status:'corrode'},
+    acidBolt:   {element:'acid',   dmgType:'acid',     pierce:true, structMult:2}, // SKNEW1 (2026-12-12): Acid ignores Armor and deals double to Structures (was + 1 Corrode)
     poisonBolt: {element:'poison', dmgType:'poison',   status:'poison', noDamage:true},
     iceBolt:    {element:'ice',    dmgType:'cold',     status:'freezeCounter'},
     shockBolt:  {element:'shock',  dmgType:'shock',    status:'shock'}, // 2026-10-17: lightning (shock) damage, was physical (the Wet rule reads it)
@@ -8354,6 +8442,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     paralysisPowder: {element:'paralysis', status:'stun'}, // ENG50 (2026-11-17)
   };
   const POWDER_KEYS = Object.keys(POWDERS);
+  // Blast (SKNEW1, 2026-12-12, decision SKMAP1-1 a: "Bolt's area form"): every 2nd round it is Ready (its own clock, c.blastClock), at the Bolts' Speed,
+  // its bolt hits the target (the enemy facing it, else the nearest; Taunt / Guardian pull it as a bolt) and both units beside that target (no pull),
+  // each with its kind's Bolt rule (BOLT_ELEMENTS). The plain key is Ice Blast; kinds Fire, Water, Poison, Electric (shock). No enemy unit: the bramble.
+  const SKNEW1_BLAST = {blast:'iceBolt', fireBlast:'fireBolt', waterBlast:'waterBolt', poisonBlast:'poisonBolt', shockBlast:'shockBolt'}, SKNEW1_BLAST_KEYS = Object.keys(SKNEW1_BLAST);
   // What a landed Ice Arrow or Bolt leaves on the unit it hit (2026-10-15).
   function applyShotStatus(kind, n, c, src, side, tSide, events, aStat){
     if(!c || !(c.hp > 0)) return;
@@ -8364,6 +8456,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       c.asleep = n; c._asleepJustSet = true; if(recordEvents && events) events.push({type:'statusFx', kind:'sleep', side, attDefId:src.defId, attUid:src.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, amount:n, left:c.asleep, powder:true}); }
     else if(kind === 'stun'){ if(c.stunned) return; if(!eng36Lands(c, 'stun')) return; // Paralysis Powder N (ENG50, 2026-11-17): N Stun counters, not on a stunned unit
       c.stunned = n; c._stunnedJustSet = true; if(recordEvents && events) events.push({type:'statusFx', kind:'stunOnHit', side, attDefId:src.defId, attUid:src.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, amount:n, powder:true}); }
+    else if(kind === 'bleed'){ if(isGhost(c)) return; c.bleed = (c.bleed||0) + n; fx('bleed', n, c.bleed); } // SKNEW1 (2026-12-12): the Serrated Arrow's Bleed
     else if(kind === 'poison'){ if(poisonProof(c)) return; c.poison = (c.poison||0) + n; /* Structures too (2026-10-15) */ if(aStat) aStat.poisonApplied = (aStat.poisonApplied||0) + n; fx('poison', n); }
     else if(kind === 'freezeCounter'){ if(c.frozen > 0 || resistFactor(c.defId, 'cold') === 0 || rnd() >= 0.5 || !eng36Lands(c, 'freeze') /* ENG36 */) return; c.frozen = 1; fx('freeze', 1); } // melts at this round's end, like the frost's chill
     else if(kind === 'shock'){ if(!eng36Lands(c, 'shock')) return; /* ENG36 */ c.shocked = Math.max(c.shocked||0, 1); c._shockedJustSet = true; fx('shock', 1); }
@@ -8396,8 +8489,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // longer all go off in one volley before anyone swings. Each shooter's shots are one action at Speed 1 in the round's main
   // order (see pickNextAttacker): after every Speed 2+ swing (Quick, Haste), before the Speed 0 swings. hasShotSkill says who
   // gets that action; fireShotsOf fires one shooter's shots (it re-checks that the shooter can still act at that moment).
-  const SHOT_KEYS = ['arrow', 'fireArrow', 'iceArrow', 'twinShot', 'volley', 'spitfire', 'snipe', 'bola' /* ENG14 (2026-10-30, X26) */, 'lasso' /* ENG15 (2026-10-31) */].concat(Object.keys(BOLT_ELEMENTS), POWDER_KEYS /* POWDER1 */);
-  const BOLT_SHOT_KEYS = Object.keys(BOLT_ELEMENTS).concat('spitfire'); // ARROW1 (2026-11-16): the bolt family; every other shot key is an arrow
+  const SHOT_KEYS = ['arrow', 'fireArrow', 'iceArrow', 'twinShot', 'volley', 'spitfire', 'snipe', 'bola' /* ENG14 (2026-10-30, X26) */, 'lasso' /* ENG15 (2026-10-31) */, 'serratedArrow', 'poisonArrow' /* SKNEW1 */].concat(Object.keys(BOLT_ELEMENTS), POWDER_KEYS /* POWDER1 */, SKNEW1_BLAST_KEYS /* SKNEW1 */);
+  const BOLT_SHOT_KEYS = Object.keys(BOLT_ELEMENTS).concat('spitfire', SKNEW1_BLAST_KEYS); // ARROW1 (2026-11-16): the bolt family; every other shot key is an arrow; + the Blasts (SKNEW1)
   const shotKeysOf = fam=> fam === 'bolt' ? BOLT_SHOT_KEYS : fam === 'powder' ? POWDER_KEYS : fam === 'arrow' ? SHOT_KEYS.filter(k=> !BOLT_SHOT_KEYS.includes(k) && !POWDER_KEYS.includes(k)) : SHOT_KEYS; // + the powders (POWDER1)
   function hasShotSkill(c, fam){ const fx = effectsOf(c); return shotKeysOf(fam).some(k=> fx[k] && !(Number(fx[k]) < 0) && !(k === 'lasso' && c && c.lassoUsed)); } // a thrown Lasso is spent (ENG15)
   function fireArrowVolley(players, sideOf, stats, events){ // every shooter at once (kept for callers outside the round order)
@@ -8439,6 +8532,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // units (both at the one if there is only one). Volley: once every 2 rounds (its 1st, 3rd, 5th... Ready round), an arrow of
         // N at every enemy unit.
         if(wantA && Number(fx.iceArrow) > 0) shots.push({amount: Number(fx.iceArrow), dmgType: 'cold', ice: true, status: 'freezeCounter'});
+        // SKNEW1 (2026-12-12): the Arrow kinds Serrated (N physical; a landed hit also leaves 1 Bleed) and Poison (N poison: the elemental rule turns it
+        // into N Poison, no Health lost; Armor and Fletcher as for every arrow)
+        if(wantA && Number(fx.serratedArrow) > 0) shots.push({amount: Number(fx.serratedArrow), n: 1, dmgType: 'physical', serrated: true, status: 'bleed'});
+        if(wantA && Number(fx.poisonArrow) > 0) shots.push({amount: Number(fx.poisonArrow), dmgType: 'poison', poisonArrow: true});
         // Bola N (2026-10-30, package ENG14, owner X26: "Bola! Works like arrow, but pins targets down somehow... maybe they can't move and
         // attack? but can use skills?"): Arrow N's shot (the enemy facing it, else the nearest, else the bramble; Fletcher N adds), and a unit
         // it hits is Pinned (c.pinDown) for its next turn: it can't swing (its next swing is skipped) and can't move or be moved; its skills,
@@ -8459,7 +8556,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // (the nearest enemy unit if none is opposite; the castle if the board is empty). One shot per Bolt skill; what each
         // element does is in BOLT_ELEMENTS.
         Object.keys(BOLT_ELEMENTS).forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!wantB || !(n > 0)) return; const B = BOLT_ELEMENTS[k];
-          shots.push({amount: B.noDamage ? 0 : n, n, dmgType: B.dmgType, bolt: B.element, status: B.status, boltKey: k, at: (k === 'fireBolt' && fx.fireBoltBramble) ? 'hq' : undefined /* EN6: Fire Bolt – bramble */, tip: k === 'fireBolt' ? en7ShotTip(fx, 'fireBolt') : null /* EN7 */}); });
+          shots.push({amount: B.noDamage ? 0 : n, n, dmgType: B.dmgType, bolt: B.element, status: B.status, boltKey: k, pierce: B.pierce, structMult: B.structMult /* SKNEW1: Acid */, at: (k === 'fireBolt' && fx.fireBoltBramble) ? 'hq' : undefined /* EN6: Fire Bolt – bramble */, tip: k === 'fireBolt' ? en7ShotTip(fx, 'fireBolt') : null /* EN7 */}); });
+        // Blast (SKNEW1, 2026-12-12): every 2nd Ready round, its bolt at the target and the two units beside it (SKNEW1_BLAST)
+        if(wantB) SKNEW1_BLAST_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return; c.blastClock = c.blastClock || {};
+          c.blastClock[k] = (c.blastClock[k] || 0) + 1; if(c.blastClock[k] % SKNEW1.blastEvery !== 0) return; const B = BOLT_ELEMENTS[SKNEW1_BLAST[k]];
+          const base = {amount: B.noDamage ? 0 : n, n, dmgType: B.dmgType, bolt: B.element, status: B.status, boltKey: k, blast: true};
+          const opp = opposingCardOf(players, pid, c), aim = (opp && opp.card && opp.card.hp > 0) ? opp.card : arrowTargetOf(players, pid, c);
+          if(!aim){ shots.push(Object.assign({}, base, {at: 'hq'})); return; }
+          shots.push(Object.assign({}, base, {at: aim})); besideOf(enemy, aim).filter(x=> x && x.hp > 0 && !x.cageOf).forEach(x=> shots.push(Object.assign({}, base, {at: x, noPull: true}))); });
         // Spitfire N (2026-10-16, user: "Spitfire - ?"): a Fire Bolt that doesn't aim: every round while Ready it spits N fire at a
         // random enemy unit (the castle if there are none), and 1 in 2 the flames catch a unit beside it for 1.
         if(wantB && fx.spitfire){ const foes = liveFoesOf(enemy).filter(x=> !isInvisible(x, c)), n = w2N(def, 'spitfire');
@@ -8484,20 +8588,21 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(!(c.hp > 0)) return;
           let target;
           if(shot.at === 'hq') target = {kind:'hq'};
-          else if(shot.at){ if(!(shot.at.hp > 0)) return; const at = shot.volley ? shot.at : shotRedirect(players, sideOf, pid, c, shot.at, events); target = {kind:'card', card: shieldCall(enemy, at) || at}; } // ENG22: Taunt / Guardian take it (not Volley)
+          else if(shot.at){ if(!(shot.at.hp > 0)) return; const at = (shot.volley || shot.noPull) ? shot.at : shotRedirect(players, sideOf, pid, c, shot.at, events); target = {kind:'card', card: (shot.noPull ? null : shieldCall(enemy, at)) || at}; } // ENG22: Taunt / Guardian take it (not Volley; not a Blast's side hit, SKNEW1)
           else { const opp = opposingCardOf(players, pid, c);
             const near0 = (opp && opp.card && opp.card.hp>0) ? opp.card : arrowTargetOf(players, pid, c), near = near0 ? shotRedirect(players, sideOf, pid, c, near0, events) : near0; // ENG22
             target = near ? {kind:'card', card: shieldCall(enemy, near) || near} : {kind:'hq'}; }
           if(shot.powder && target.kind !== 'card') return; // POWDER1: a puff is for a unit, never the bramble
-          const pulled = shot.volley ? null : lastShotPull; lastShotPull = null;
+          const pulled = (shot.volley || shot.noPull) ? null : lastShotPull; lastShotPull = null;
           const tEv = {side: sideOf(pid), defId: c.defId, uid: c.uid, targetSide: sideOf(otherId(pid)), targetUid: target.kind==='card' ? target.card.uid : null, targetDefId: target.kind==='card' ? target.card.defId : null, amount: (shot.bolt || shot.powder) ? shot.n : shot.amount, guardianRedirect: pulled === 'guardian' || undefined, taunted: pulled === 'taunt' || undefined};
-          if(recordEvents && events) events.push(shot.powder ? Object.assign({type:'powder', element: shot.powder, key: shot.powderKey}, tEv) /* POWDER1 */ : shot.bolt ? Object.assign({type:'bolt', element: shot.bolt, key: shot.boltKey}, tEv)
-            : Object.assign({type:'arrow', fire: !!shot.fire, ice: shot.ice || undefined, twin: shot.twin || undefined, volley: shot.volley || undefined, bola: shot.bola || undefined /* ENG14 */, lasso: shot.lasso || undefined /* ENG15 */}, tEv));
+          if(recordEvents && events) events.push(shot.powder ? Object.assign({type:'powder', element: shot.powder, key: shot.powderKey}, tEv) /* POWDER1 */ : shot.bolt ? Object.assign({type:'bolt', element: shot.bolt, key: shot.boltKey, blast: shot.blast || undefined /* SKNEW1 */}, tEv)
+            : Object.assign({type:'arrow', fire: !!shot.fire, ice: shot.ice || undefined, twin: shot.twin || undefined, volley: shot.volley || undefined, bola: shot.bola || undefined /* ENG14 */, lasso: shot.lasso || undefined /* ENG15 */, serrated: shot.serrated || undefined, poison: shot.poisonArrow || undefined /* SKNEW1 */}, tEv));
           fired = true;
           if(eng28DarkShotMiss(c, pid, target)){ if(recordEvents && events) events.push({type:'blindMiss', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetKind:target.kind, targetUid: target.kind === 'card' && target.card ? target.card.uid : undefined, night:true, ranged:true, eng28:true}); return; } // ENG28: the dark
           if(helmetDeflects(target, sideOf(otherId(pid)), events)) return;
           let hitCard = null; shotBounced = false;
-          if(shot.amount > 0 || target.kind !== 'card'){ const fd = ()=> fireDamageAction(players, sideOf, pid, c.defId, shot.amount > 0 ? shot.amount : shot.n, shot.dmgType, target, stats, events, killCredit, c.uid, true, true); hitCard = eng40IsArrow(shot) ? eng40ArrowShot(fd) : fd(); } // true: a shot, Reflect bounces it (2026-10-17); ENG40: Fletcher on the arrows only
+          if(shot.amount > 0 || target.kind !== 'card'){ const a0 = shot.amount > 0 ? shot.amount : shot.n, amt = (shot.structMult && target.kind === 'card' && isStructureCard(target.card)) ? a0 * shot.structMult : a0; /* SKNEW1: Acid x2 to Structures */
+            const fd = ()=> fireDamageAction(players, sideOf, pid, c.defId, amt, shot.dmgType, target, stats, events, killCredit, c.uid, true, !shot.pierce /* SKNEW1: Acid ignores Armor */); hitCard = eng40IsArrow(shot) ? eng40ArrowShot(fd) : fd(); } // true: a shot, Reflect bounces it (2026-10-17); ENG40: Fletcher on the arrows only
           else { // a no-damage spit (Poison Bolt): it can still be dodged (no Guardian since GD2)
             const rf = reflectShotOf(players, sideOf, pid, target.card, events); // Reflect (2026-10-17): the spit bounces back at the spitter's side
             if(rf){ if(rf.target.kind === 'hq'){ if(shot.status !== 'sleep' && shot.status !== 'stun') /* POWDER1: a bounced Sleeping Powder puff on the bramble does nothing; ENG50: nor a Paralysis Powder puff */ fireDamageAction(players, sideOf, rf.pid, rf.src.defId, shot.n, shot.dmgType, rf.target, stats, events, killCredit, rf.src.uid); }
@@ -8953,8 +9058,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         }
         // Harden N / Embolden N (FOCUS2, 2026-11-20, owner 00:39): the target ally (itself with who 'self', every ally with sub 'all', every ally beside
         // it with sub 'beside') gets N Sturdy (takes half) / Mighty (deals double) tokens (SKILLS3-9: add up to 3), never past the skill's x0.5 / x2. Never dodged (as Grant).
-        case 'harden': case 'embolden': {
-          const fld = t.do === 'harden' ? 'hardened' : 'emboldened', n = numN(t.amount, 1), who = t.who || 'ally', got = [];
+        case 'harden': case 'embolden': case 'haste': { // + Haste tokens (SKNEW1, 2026-12-12, TOKSK1: Quick while any remain)
+          const fld = t.do === 'harden' ? 'hardened' : t.do === 'haste' ? 'hastened' : 'emboldened', n = numN(t.amount, 1), who = t.who || 'ally', got = [];
           const give = c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || isStructureCard(c) || got.includes(c)) return; addTokens(c, fld, n); got.push(c); };
           if(who === 'self') give(boardCard);
           else if(t.sub === 'all') rowsUnitsOf(pl).forEach(c=>{ if(c && c !== boardCard && kinOk(boardCard, c)) give(c); });
@@ -8963,6 +9068,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(recordEvents && events) got.forEach(c=> events.push({type:'statusFx', kind:t.do, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:c.defId, targetUid:c.uid, amount:n, total:c[fld]}));
           break;
         }
+        // SKNEW1 (2026-12-12, TOKSK1): Embrittle's tokens (Fragile, x2 taken, while any remain; add up to 3), aimed as Enfeeble's
+        case 'brittle': { const who = t.who || 'enemy', sub = t.sub || 'adjacent', bn = numN(t.amount, 1);
+          applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, bn, stats, events, mySide, 'brittle', c=>{ addTokens(c, 'brittle', bn); }); break; }
+        case 'temper': case 'sharpen': sknew1Temper(players, sideOf, playerId, boardCard, t, events); break; // SKNEW1 (2026-12-12)
+        case 'dart': sknew1Dart(players, sideOf, playerId, boardCard, t.kind || 'dart', numN(t.amount, SKNEW1.dartN[t.kind || 'dart'] || 1), stats, events); break; // SKNEW1 (2026-12-12)
         case 'weaken': {
           const who = t.who || 'enemy', sub = t.sub || (t.target==='all'?'all':t.target==='random'?'random':'adjacent'), wn = numN(t.amount, 1);
           applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, wn, stats, events, mySide, 'weaken', c=>{ const n = Math.min(wn, Math.max(0, c.atk||0)); c.atk -= n; c.baseAtk = Math.max(0, (c.baseAtk||0) - n); });
@@ -9730,7 +9840,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // next turn (its Lumber after this card, +1 for the turn's pitch): that card waits a turn, it is not lost. Nothing when there is none; a Tiny card, a
   // field card and a Dark Summon need no play.
   function aiHugeLoss(ai, id, cardValue){ const left = (ai.lumber || 0) - costOfCard(id) + 1; let skip = false, best = 0;
-    (ai.hand || []).forEach(hc=>{ if(!skip && hc.defId === id){ skip = true; return; } const d = CARD_DEFS[hc.defId] || {}; if(isTinyDef(d) || d.field || d.darkSummon) return;
+    (ai.hand || []).forEach(hc=>{ if(!skip && hc.defId === id){ skip = true; return; } const d = CARD_DEFS[hc.defId] || {}; if(noPlayDef(d) || d.field || d.darkSummon) return;
       if(costOfCard(hc.defId) <= left) best = Math.max(best, cardValue(hc.defId)); });
     return best * 0.5; }
   function aiTakeTurn(players, sideOf, aiId, stats, events){
@@ -9750,7 +9860,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // in hand does it run, so every other turn (and its dice) is as before.
     { const ai = players[aiId];
       for(let k = 0; k < MAX_HAND + 4; k++){ if((ai.skipTurns||0) > 0) break;
-        const tinyLeft = ai.hand.some(hc=> isTinyDef(CARD_DEFS[hc.defId]) && canPlay(ai, hc.defId, hc.uid));
+        const tinyLeft = ai.hand.some(hc=> noPlayDef(CARD_DEFS[hc.defId]) && canPlay(ai, hc.defId, hc.uid) && !(isGorgeDef(CARD_DEFS[hc.defId]) && ai.hugeOwed > 0)); // + Gorge (SKNEW1, 2026-12-12): one a turn, the next turn's play is all it can owe
         const playLeft = !ai.playedThisTurn && (Number(ai.tinyPlays) || 0) > t0 && ai.hand.some(hc=> canPlay(ai, hc.defId, hc.uid));
         if(!tinyLeft && !playLeft) break;
         const h0 = ai.hand.length, p0 = Number(ai.tinyPlays) || 0, d0 = ai.playedThisTurn; aiTakeTurnOnce(players, sideOf, aiId, stats, events);
@@ -9887,8 +9997,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // (unless it has something better to do)"): rules.aiGuardLethal (fightRules sets it on Conquest fights from Map 1). Every CPU level.
     if(!ai.playedThisTurn && aiAim && rules && rules.aiGuardLethal){ const g = aiLethalBlock(players, aiId, playable);
       if(g) placeCard(players, sideOf, aiId, g.hc.uid, g.slot, stats, events); }
-    if(ai.playedThisTurn) playable = playable.filter(hc=> isTinyDef(CARD_DEFS[hc.defId])); // BLOOM2 (2026-12-12): after the play only Tiny cards (no play needed)
-    const hadPlay = playable.length > 0 && (!ai.playedThisTurn || playable.every(hc=> isTinyDef(CARD_DEFS[hc.defId])));
+    if(ai.playedThisTurn) playable = playable.filter(hc=> noPlayDef(CARD_DEFS[hc.defId])); // BLOOM2 (2026-12-12): after the play only Tiny cards (no play needed); SKNEW1: and Gorge
+    const hadPlay = playable.length > 0 && (!ai.playedThisTurn || playable.every(hc=> noPlayDef(CARD_DEFS[hc.defId])));
     if(hadPlay){
       // 2026-10-10 (user: "they shouldn't just always play the cheapest card. If they have 1 1-lumber cost and 1 2-lumber
       // cost card, they pick which is better for the scenario"): every playable card is scored for the board in front of
@@ -9908,7 +10018,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(foeHq < 0.35) v += (d.attack||0)*1.2 + (e.quick ? 4 : 0) + ((e.puncture||0) + (e.perforate||0))*2 + (e.overwhelm ? 3 : 0); // closing out: damage now
         if(foeFliers) v += (e.flying ? 2 : 0) + (e.reach ? 3 : 0) + ((e.antiAir || e.boomerang || e.bananarang) ? 3 + 2*foeFliers : 0);
         if(d.wait) v -= d.wait * (foeHq < 0.35 || myHq < 0.4 ? 2.5 : 1); // slow cards are worth less when it's urgent
-        if(e.huge && !e.tiny) v -= aiHugeLoss(ai, id, cardValue); // BLOOM2 (2026-12-12): Huge takes next turn's play too
+        if((e.huge && !e.tiny) || e.gorge) v -= aiHugeLoss(ai, id, cardValue); // BLOOM2 (2026-12-12): Huge takes next turn's play too; SKNEW1: Gorge as well
         // The field's rules (2026-10-18, engine parity; the game's own fights only, aiAim): mild nudges, so the CPU leans toward cards
         // the battlefield helps. The tide in: Tide units (+Attack on Flood, Armor on Ebb). Wind: flyers get a Tailwind or Headwind.
         // Landslide: flyers are above it. The dark, day or night: a unit that will swing blind is worth less. Arrow Slits: the walls
@@ -10737,7 +10847,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c.pinDown>0){ if(c._pinDownJustSet) c._pinDownJustSet=false; else { c.pinDown = 0; c.pinFreed = turnNo; } } // Bola's Pin (ENG14, 2026-10-30): unspent, it runs out after the next round
       if(c.brittle>0){ if(c._brittleJustSet) c._brittleJustSet=false; else c.brittle -= 1; } // Embrittle's Fragile (2026-10-19, package GI; DEC20-SKILLS), same convention
       if(c.wound>0){ if(c._woundJustSet) c._woundJustSet=false; else c.wound -= 1; } // Wound N (MAPORDER1-E), same convention
-      ['vulnerable', 'feeble', 'hardened', 'emboldened'].forEach(k=>{ if(c[k] > 0){ const j = '_' + k + 'JustSet'; if(c[j]) c[j] = false; else c[k] -= 1; } }); // the status tokens (SKILLS3-9): one off each upkeep, same convention
+      sknew1HibernateTick(c, pl.id, sideOf, events); // SKNEW1 (2026-12-12): Hibernate's sleeping rounds; it wakes healed, +1/+1
+      ['vulnerable', 'feeble', 'hardened', 'emboldened', 'hastened' /* SKNEW1 (2026-12-12): Haste tokens */].forEach(k=>{ if(c[k] > 0){ const j = '_' + k + 'JustSet'; if(c[j]) c[j] = false; else c[k] -= 1; } }); // the status tokens (SKILLS3-9): one off each upkeep, same convention
       sk1UpkeepTick(c); // Exposed N rounds (2026-10-19, package SK1), same convention
       const sk3Hold = sk3UpkeepTick(c, pl, sideOf, events); // Package SK3 (2026-10-19): Silence, Magnet's Grounded, Stymie, Petrify N, the Tide washing Stench
       if(c.invincible>0) c.invincible -= 1; // Invincible N / Invisible N (2026-10-16): one of its first N rounds is over
@@ -10783,7 +10894,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(frostTick){
         if(recordEvents && events) events.push({type:'statusFx', kind:'thaw', side:sideOf(pl.id), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pl.id), targetUid:c.uid, targetDefId:c.defId, left:c.frozen});
         return; } // a freeze counter melts instead of the Wait ticking
-      if(c.asleep>0) return; // Asleep: also skip the wait decrement while active, same as Stun
+      if(c.asleep>0 && !c.hibernating) return; // Asleep: also skip the wait decrement while active, same as Stun; SKNEW1 (2026-12-12): Hibernate's sleep keeps the Wait counting
       if(resUnits.has(c)){ if(c._rowReadyNow){ c._rowReadyNow = false; if(c.wait === 0 && c.hp > 0) readyNow.push({pl, card:c}); } return; } // a middle / back-row unit's Wait counts down on its action (2026-10-19, TS); the one that ran out on it this round is Ready now (2026-10-19, RR)
       if(sk3Hold) return; // Stymie (2026-10-19, package SK3): its Wait doesn't count down this upkeep
       // Chronos wait-countdown (2026-09-17, per explicit request): every ordinary decrement
@@ -11002,6 +11113,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function removeDeadCardsPass(players, sideOf, killCredit, stats, events, kills){
     const [p1, p2] = coinFirst(players); // COIN1 (2026-12-02): deaths in one pass, the coin holder's side first (was player 1's)
     const deadEntries = [];
+    sknew1Endure(players, sideOf, killCredit, events); // SKNEW1 (2026-12-12): Endurance, once a fight it stays at 1 Health
     eng33PlayDead(players, sideOf, killCredit, events); // ENG33 (2026-11-07): Thanatosis: a first fall is no death; it plays dead at 1 Health
     [p1,p2].forEach(pl=>{
       ['left','center','right'].forEach(side=>{
@@ -12274,7 +12386,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
               if(attDef.effects.decay && c2.hp>0 && !immunityOf(c2) /* ENG24 */){ c2.decay = (c2.decay||0) + attDef.effects.decay; }
               { const hw = en4Hemorrhage(attDef, c2); /* EN4 (2026-10-23): Hemorrhage doubles the Bleed it already has first */ const bl = (Number(attDef.effects.bleed)||0) + en5HemoN(attDef) /* EN5: Hemorrhage N */ + (Number(attDef.effects.perforate)||0) + (isFrenzied(a.att) ? 1 : 0) + ((Number(attDef.effects.bleed)||0) > 0 && (perksOfSide(mySide)||{}).thornbite ? 1 : 0); if(bl > 0 && c2.hp>0 && !isGhost(c2)){ c2.bleed = (c2.bleed||0) + bl + venomBoost(a.attId); } en4HemorrhageEv(a.att, c2, hw, mySide, sideOf(a.enemyId), events); } // Ghosts don't bleed (2026-10-14); + Venom Master (2026-10-17)
               if(attDef.effects.web && c2.hp > 0) webUnit(a.att, c2, numN(attDef.effects.web, S17_DEF.web), mySide, sideOf(a.enemyId), events); // Web N (2026-10-17)
-              if(attDef.effects.brittle && c2.hp > 0) brittleUnit(a.att, c2, numN(attDef.effects.brittle, 1), mySide, sideOf(a.enemyId), events); // Embrittle N (2026-10-19, package GI; DEC20-SKILLS: gives Fragile)
+              if(attDef.effects.brittleHit && c2.hp > 0) brittleUnit(a.att, c2, numN(attDef.effects.brittleHit, 1), mySide, sideOf(a.enemyId), events); /* SKNEW1: {when: hit} */ // Embrittle N (2026-10-19, package GI; DEC20-SKILLS: gives Fragile)
               if(!nullF) ichorSplash(players, sideOf, a.enemyId, c2, a.att, stats, events, killCredit); // Ichor (2026-10-14)
               if(attDef.effects.scar && c2.hp>0 && eng36Lands(c2, 'scar') /* ENG36 */){ c2.scar = (c2.scar||0) + attDef.effects.scar; if(recordEvents && events) events.push({type:'statusFx', kind:'scar', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:c2.defId, targetUid:c2.uid, amount:attDef.effects.scar}); }
               rollStatusOnHit('freeze', attDef.effects.freeze, c2, mySide, a.att, sideOf, a.enemyId, events);
@@ -12433,11 +12545,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // Corrode pushes its own statusFx on application — same convention Scar (the other
         // permanent/stacking mark) already uses — since there's no periodic tick moment of its
         // own to visualize the debuff landing.
-        if(e40M && attDef.effects && attDef.effects.corrode && defCard.hp>0 && eng36Lands(defCard, 'corrode') /* ENG36 */){
-          const corTotal = corrodeOn(defCard, attDef.effects.corrode); // ENG16 (2026-11-24): refreshed to the larger, not added
-          if(recordEvents && events) events.push({type:'statusFx', kind:'corrode', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), targetDefId:defCard.defId, targetUid:defCard.uid, amount:attDef.effects.corrode, total:corTotal});
-          if(defCard.equipment) eq2Wear(defCard, EQ2_DEF.corrodeWear, 'corrode'); // EQ2 (2026-10-24): each Corrode applied takes 2 durability
-        }
+        if(e40M && attDef.effects && attDef.effects.corrode && defCard.hp>0) sknew1Corrode(a.att, numN(attDef.effects.corrode, 1), defCard, mySide, sideOf(a.enemyId), events); // SKNEW1 (2026-12-12): strips N Armor for good (was the Attack sap above)
         // Expose N (2026-10-15 rework, user: "It should give a debuff 'exposed'. This unit takes +1 damage and attacks on this unit
         // don't miss."): a landed attack leaves the target Exposed for its next N hits (+1 damage each, can't be missed).
         // 2026-10-16 (user: "put Expose counters on the enemy. Everytime it is hit again, that hit is guaranteed a crit, but the counters
@@ -12457,7 +12565,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(e40M && attDef.effects && attDef.effects.bludgeon && defCard.hp>0) bludgeonHit(a.att, defCard, mySide, sideOf(a.enemyId), events);
         if(e40M) w2OnHit(a.att, attDef, defCard, dmg, mySide, sideOf(a.enemyId), events, aStat); // Venomous, Toxin, Weaken, Bulldoze, Tangleweed, Strangle (2026-10-16)
         if(e40M && attDef.effects && attDef.effects.web && defCard.hp > 0) webUnit(a.att, defCard, numN(attDef.effects.web, S17_DEF.web), mySide, sideOf(a.enemyId), events); // Web N (2026-10-17)
-        if(e40M && attDef.effects && attDef.effects.brittle && defCard.hp > 0) brittleUnit(a.att, defCard, numN(attDef.effects.brittle, 1), mySide, sideOf(a.enemyId), events); // Embrittle N (2026-10-19, package GI; DEC20-SKILLS: gives Fragile)
+        if(e40M && attDef.effects && attDef.effects.brittleHit && defCard.hp > 0) brittleUnit(a.att, defCard, numN(attDef.effects.brittleHit, 1), mySide, sideOf(a.enemyId), events); /* SKNEW1: {when: hit} */ // Embrittle N (2026-10-19, package GI; DEC20-SKILLS: gives Fragile)
         if(!nullHit) wiltOnHit(defCard, sideOf(a.enemyId), events); // Wilting (2026-10-16): the unit that was hit
         if(attDef.effects && attDef.effects.wave && defCard.hp>0) waveHit(players, sideOf, otherId(a.enemyId), a.att, defCard, events, stats, killCredit); // Wave (2026-10-14): push it a column; 2026-10-18: its crash kills go in this swing's book, swept with the swing
         if(e40M && attDef.effects && attDef.effects.wither && defCard.hp>0) applyWither(otherId(a.enemyId), a.att, defCard, numN(attDef.effects.wither, 1), sideOf, events); // Wither N (2026-10-14)
@@ -12788,7 +12896,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
   return { ...EQ_API /* 2026-10-19 (package EQ) */, swingTargets /* ENGPREV1 (2026-12-07): the landing preview */, c18HabitatBonus /* CONTENT18 (2026-11-08): the app's wave summons and its test */, endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ /* 2026-11-06 (package ENG27): for its test */, isMagicDmg, blockerReady, reviveFromGrave, spendOnReady /* 2026-10-26 (package ENG9): for its test */, fortifyParts, buildSizeOf, deliveryResOf, shotRedirect /* 2026-11-03 (package ENG22): for the app and its test */, boonState: players=> boonStateOf(players && players[boonPid()]) /* 2026-10-24 (package DF3): the selfish boon's count */, redirectToGuardian /* 2026-10-22 (package GD): for its test */, adjacentOf, spellwardFor /* 2026-10-22 (package GD2): for its test; Spellward since 2026-10-23 (EN) */, aiFogFor /* 2026-10-23 (package EN, FOG1): for its test */, hitModsFor: dnModsFor /* 2026-10-22 (package DN2): the last damage marks on a unit, display only (the raid smacks) */, tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES /* 2026-10-18 (owner 23:05): the Legendary dodge hook */,
-    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, fieldActive, fireOnBoard, resourceInFight /* PIPS4 (2026-12-11): read-only, for the board pips */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */, isTinyDef, aiHugeLoss /* BLOOM2 (2026-12-12) */ };
+    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } }, /* 2026-10-18 (package D) */ setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; } /* COIN1 (2026-12-02): a resumed match's coin */, illusionDefOf, laneBonusOf, aiSwingOdds /* 2026-10-19 (package FZ): a Confused unit's swing counts 1 in 2 for the CPU */, firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS /* BL (2026-10-23) */, transformOn, transformConds, TRANSFORM_PRESETS /* CX2 */, debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells /* COOP3 */, fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies /* EN2 (2026-10-23): the replay's live Swarm */, boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot /* EN2: for its test */, previewPlayStats /* 2026-10-23 (package UI4) */, getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase /* ENG11 (K6) */, scorchingOn /* ENG11 (K10) */, getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond /* ENG-RC1 (2026-11-12) */, derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage /* 2026-10-22 (package FX2) */, removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs /* 2026-10-19 (package GI) */, SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, []) /* 2026-10-19 (package SK3) */, bxIsArcher, diveEligible, isSprinterDef /* 2026-10-21 (package BX) */, en7DiveUses, en7DiveMode /* EN7 (2026-10-24) */, eng32DiveBonus /* ENG32 (2026-11-07) */, isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase /* 2026-10-21 (package EV) */, isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown /* 2026-10-21 (package TR) */, en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN /* 2026-10-24 (package EN5) */, EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun /* 2026-10-24 (package EN6) */, fieldActive, fireOnBoard, resourceInFight /* PIPS4 (2026-12-11): read-only, for the board pips */, en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts /* EN7 (2026-10-24) */, EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE}) /* ENG14 (2026-10-30, X24) */, mirageOwnerKey, bolaPinnable /* ENG14 */, aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian /* EN8 (2026-10-24) */, EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan /* ENG20 (2026-11-02) */, crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble /* ENG23 (2026-11-04) */, relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg /* ENG24 (2026-11-04) */, eng30Ground, ENG30_KEYS /* ENG30 (2026-11-07) */, ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID /* ENG33 (2026-11-07) */, ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf /* ENG36 (2026-11-08) */, HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH /* ENG40 (2026-11-09) */, eng38Pick, eng38Best, eng38TopN /* ENG38 (2026-11-09): for its test */, isTinyDef, aiHugeLoss /* BLOOM2 (2026-12-12) */, isGorgeDef, noPlayDef, SKNEW1, sknew1TokTrig /* SKNEW1 (2026-12-12) */ };
 }
 
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){

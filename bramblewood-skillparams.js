@@ -129,11 +129,10 @@
   // carries the survivors already (tools/skaud1/apply.js); the engine still knows the old keys, so a test def written with one still runs.
   const sn = (v, d)=> v === true || v == null ? d : (typeof v === 'object' && !Array.isArray(v) ? sn(v.v, d) : (Number(v) || d));
   const trg = (on, act)=> ({triggers: [Object.assign({on}, act)]});
-  const harbingerAsCarrion = n=> ({carrion: true, carrionDo: {do: 'buff', who: 'self', amount: n, amount2: n, capPerRound: 3}}); // ENGSK1208: Harbinger's rule (engine SK3_DEF.harbingerCap 3)
-  const DROP = ('poisonous wither crit blind petrify silence stymie majesty scatterbrained drunk nightblind cower bolster shieldwall unfortify spellward mach ' +
-    'atheist antiAirOnly hydra immortal corpsefeeder retribution harvest glean lumberFeast creative arson sabotage mulligan satiety shedding spotter pry ' +
-    'skitter converge formation sociable isolation banana hibernate doubleTime spoils stench pearlBed onReadyGold drought frost salt season bedrock forged ' +
-    'almanac riled scarcity fullHand lean foeFullHand foeLean foeScarcity injured grantSkill venomous bloom bloomWhen swimmer swimmerGrant hiveMind ' +
+  const DROP = ('poisonous crit blind silence stymie majesty scatterbrained drunk nightblind cower bolster shieldwall unfortify spellward mach ' +
+    'atheist antiAirOnly hydra immortal corpsefeeder retribution harvest glean lumberFeast creative arson sabotage mulligan satiety shedding spotter ' +
+    'skitter converge formation sociable isolation banana doubleTime spoils stench pearlBed onReadyGold drought frost salt season bedrock forged ' +
+    'almanac riled scarcity fullHand lean foeFullHand foeLean foeScarcity grantSkill venomous bloom bloomWhen swimmer swimmerGrant hiveMind ' +
     'shieldCall lantern worthy fullMoonGrant arrowPoison fireArrowBleed fireArrowBramble fireArrowPoison fireBoltBleed fireBoltBramble fireBoltPoison ' +
     'blitz almanacGrant bedrockGrant droughtGrant foeScarcityGrant forgedGrant frostGrant riledGrant saltGrant scarcityGrant seasonGrant dirgeGrant').split(' ');
   const ECON_BY_RES = {lumber: 'forestry', stone: 'quarrying', metal: 'mining', gold: 'prospecting'};
@@ -160,8 +159,10 @@
     relict: ()=> ({mountainClimber: true}), shapeshifter: ()=> ({changeling: true}),
     natureForce: v=> ({kinship: {type: 'Elemental', atk: sn(v, 1), hp: sn(v, 1)}}), bananarang: ()=> ({boomerang: true}), dropRoll: ()=> ({dry: true}),
     fortification: ()=> ({bulwark: 1}), brambleArmor: ()=> ({fortify: {armor: 1}}), rally: v=> ({warcry: sn(v, 1)}), constrict: v=> ({strangle: sn(v, 2)}),
-    berserk: v=> harbingerAsCarrion(Math.ceil(sn(v, 1) / 2)), scar: v=> ({exploit: sn(v, 1)}), grit: v=> ({momentum: sn(v, 1)}),
-    harbinger: v=> harbingerAsCarrion(sn(v, 1)), // ENGSK1208 (2026-12-08, owner 23:16: "Carrion - takes over Harbinger's role"): Carrion {Empower self +N/+N, 3 a round}
+    berserk: v=> ({harbinger: Math.ceil(sn(v, 1) / 2)}), scar: v=> ({exploit: sn(v, 1)}), grit: v=> ({momentum: sn(v, 1)}),
+    // SKNEW1 (2026-12-12, decision SKMAP1-1 a): Harbinger is a listed skill again (Carrion {kind: empower}); Wither, Petrify, Injured and Hibernate (its new
+    // rule) are live again; Pry reads as Corrode (Corrode took Pry's rule: its hits strip Armor for good).
+    pry: v=> ({corrode: sn(v, 1)}),
     dirge: v=> ({carnage: sn(v, 3)}), tally: v=> ({carnage: sn(v, 3)}), requiem: v=> ({carnage: Math.max(1, sn(v, 5) - 2)}),
     tallyGrant: v=> ({carnageGrant: v}), requiemGrant: v=> ({carnageGrant: v}),
     muster: v=> ({throng: sn(v, 6) + 4}), beset: v=> ({throng: sn(v, 6) + 4}), musterGrant: v=> ({throngGrant: v}), besetGrant: v=> ({throngGrant: v}),

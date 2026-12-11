@@ -216,7 +216,9 @@ function zeroFree(k, v){ return ZERO_FREE.includes(k) && v === 0; }
 const EN6_UPTIME = {plentyGrant: 0.15, scarcityGrant: 0.79, foePlentyGrant: 0.05, foeScarcityGrant: 0.77, heatGrant: 0.6, frostGrant: 0.56, rainGrant: 0.05, stormGrant: 0.45, fogGrant: 0.52, saltGrant: 0.25, droughtGrant: 0.5, seasonGrant: 0.25};
 // Hibernate (EN6): asleep while the field is cold, or at night on a cold map: 0.08 of all fights' unit-rounds, 0.86 on its home maps; the
 // midpoint, 0.47, is the share of rounds its Attack does nothing (skill_costs.js budget: A x (1 - this)).
-const EN6_HIBERNATE_UPTIME = 0.47;
+// SKNEW1 (2026-12-12): Hibernate is the new rule (asleep its first 2 rounds, then healed and +1/+1); its whole worth, the sleep included, is the
+// measured price in skill-costs.json, so the Attack is no longer discounted here (0; was 0.47 for the cold-weather Hibernate).
+const EN6_HIBERNATE_UPTIME = 0;
 // – bramble (EN6, owner 03:17 #2: "Actions: Some actions like arrow - can have a subtoggle - bramble"): the same shot at the enemy bramble. By the
 // 4-round rule a point of bramble damage is worth about what a point at a unit is (Breach: 1.9 for about 3 landed hits, 0.63 a point; +1
 // Attack's 2 points buy about 3 damage at units, 0.67 a point); it never misses or meets a shield, but it leaves the blocker standing: x 0.9.
@@ -234,7 +236,7 @@ const EN6_BRAMBLE_SHOTS = {arrowBramble: 'arrow', fireArrowBramble: 'fireArrow',
 // 0.6 of the status's price on top (sweep is Cleave's engine key).
 const EN7_EXTRA_HIT = {pounce: 0.33, ambush: 0.3, sweep: 0.6 /* ENG9 */}, EN7_EXTRA_HIT_KEYS = ['poison', 'bleed', 'rabid', 'greaterPoison'];
 const EN7_TIP_SHOTS = {arrowPoison: ['arrow', 'poison'], arrowBleed: ['arrow', 'bleed'], fireArrowPoison: ['fireArrow', 'poison'], fireArrowBleed: ['fireArrow', 'bleed'], fireBoltPoison: ['fireBolt', 'poison'], fireBoltBleed: ['fireBolt', 'bleed']}, EN7_TIP_MULT = 0.9, EN7_TIP_ACTIONS = ['arrow', 'missile', 'damage'];
-const CONTEXT_MULT_BY = Object.assign({liegeGrant: 0.3, rageGrant: 0.4, bloomCopy: 1.5 /* BL (2026-10-23): the odds are already in its braces; ENG27 (2026-11-06, owner ENG26-3 a): x1.5 for the escalating copies, (1 + 2q + 3q²) / (1 + q + q²) at q 0.43 (tools/eng26_bloom_price_2026_11_06.js); was 1 */}, EN5_UPTIME, EN6_UPTIME);
+const CONTEXT_MULT_BY = Object.assign({liegeGrant: 0.3, rageGrant: 0.4, bloomCopy: 0 /* SKNEW1 (2026-12-12, BLOOM2-1 a, owner 12-06 11:43: measured prices apply): the copy is a clone with no bonus (BLOOM2), so the +1/+1 term goes; the second body (bloomBodyMult) stays. Measured Bloom {Day} 6.3 stat points vs 28.1 (docs/balance/skill-canon-bloom2-bloom-day-b15-2026-12-11.json). Was 1.5 (ENG27, ENG26-3 a: x1.5 for the escalating copies; BL: 1) */}, EN5_UPTIME, EN6_UPTIME);
 const CONTEXT_FLAG = {tide: 'tideGrant', diurnal: 'diurnalGrant', nocturnal: 'nocturnalGrant', crepuscular: 'crepuscularGrant', fullMoon: 'fullMoonGrant', stem: 'stemGrant', chrysalis: 'stemGrant' /* EV (2026-10-21): the braces carry a Stem's or Chrysalis's cost */, king: 'kinglyGrant' /* TR (2026-10-21) */, liege: 'liegeGrant' /* EN (2026-10-23): a plain Liege is Liege – {Assault 2}, priced in skill-costs.json */, timbered: 'timberedGrant', bedrock: 'bedrockGrant', forged: 'forgedGrant', lastStand: 'lastStandGrant' /* EN5 (2026-10-24): the plain ones are priced in skill-costs.json */, plenty: 'plentyGrant', scarcity: 'scarcityGrant', foePlenty: 'foePlentyGrant', foeScarcity: 'foeScarcityGrant', heat: 'heatGrant', frost: 'frostGrant', rain: 'rainGrant', storm: 'stormGrant', fog: 'fogGrant', salt: 'saltGrant', drought: 'droughtGrant', season: 'seasonGrant' /* EN6 (2026-10-24) */};
 // S of a context skill: {S, inner} (null when k is not one, or its braces are the plain form). costOf(effects) is the caller's S of a set of
 // skills (no stats in it); the stats in the braces are added here as 2A + H.
@@ -257,11 +259,13 @@ const TWO_SKILL_LIGHT = ['flying', 'tide', 'diurnal', 'nocturnal', 'crepuscular'
 function twoSkillLight(k, e){ return TWO_SKILL_LIGHT.includes(k) && !(e && e[k + 'Grant'] && typeof e[k + 'Grant'] === 'object'); }
 // 2026-11-16 (SKN1, owner workbook note 11-16): the skills of one damage type count once together (Electricity with Lightning counts 1).
 // 2026-11-16 (ARROW1, owner 11-16 23:10: "all the arrows ... count as 1, same for the bolts"): every arrow counts once, every bolt once.
-const ARROW_FAMILY = ['arrow', 'fireArrow', 'iceArrow', 'twinShot', 'volley', 'archer'];
+const ARROW_FAMILY = ['arrow', 'fireArrow', 'iceArrow', 'twinShot', 'volley', 'archer', 'serratedArrow', 'poisonArrow' /* SKNEW1 (2026-12-12): the Arrow kinds */];
 const BOLT_FAMILY = ['fireBolt', 'acidBolt', 'poisonBolt', 'iceBolt', 'shockBolt', 'spitfire', 'waterBolt' /* ENG51 (2026-11-18): the bolts count once */];
 // 2026-11-17 (POWDER1, owner 11-17 17:32, OWN-1117-1): every powder counts once too; Poison Powder sits with the poison skills, as Poison Bolt does.
 const POWDER_FAMILY = ['sleepPowder', 'poisonPowder', 'paralysisPowder' /* ENG50 (2026-11-17, REDESIGN3-1): the third powder */];
-const TWO_SKILL_TYPES = [['electricity', 'lightning', 'shockBolt', 'chainLightning', 'dragonLightning'], ['poison', 'poisonBolt', 'venomPulse', 'poisonPowder'], ARROW_FAMILY, BOLT_FAMILY, POWDER_FAMILY];
+// SKNEW1 (2026-12-12, SKMAP1: "Kinds (Bolt, Arrow, Dart, Blast, Powder) keep one family each"): a Dart's kinds count once, a Blast's kinds once
+const DART_FAMILY = ['dart', 'poisonDart', 'iceDart', 'fireDart', 'serratedDart'], BLAST_FAMILY = ['blast', 'fireBlast', 'waterBlast', 'poisonBlast', 'shockBlast'];
+const TWO_SKILL_TYPES = [['electricity', 'lightning', 'shockBolt', 'chainLightning', 'dragonLightning'], ['poison', 'poisonBolt', 'venomPulse', 'poisonPowder'], ARROW_FAMILY, BOLT_FAMILY, POWDER_FAMILY, DART_FAMILY, BLAST_FAMILY];
 // [{k, w}]: each ability and its weight (1, or 0.5 when light; 0 when a skill it shares a group with came first). Groups that share a
 // skill join (Electricity + Shock Bolt + Fire Bolt count 1), so the count never depends on key order.
 function skillCountParts(effects, params){ const e = XP(effects) || {}, parts = abilitiesOf(e, params).map(k=> ({k, w: twoSkillLight(k, e) ? 0.5 : 1}));

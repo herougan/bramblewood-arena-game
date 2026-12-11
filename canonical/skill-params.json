@@ -7,7 +7,7 @@
   "hp": "Health beside the Attack number",
   "day": "[Attack, Health] by day",
   "night": "[Attack, Health] at night",
-  "who": "which units count: kin / any (Esprit); ally (Harbinger); any / yours / foes (Carnage); yours / theirs (Throng)",
+  "who": "which units count: kin / any (Esprit); ally (Harbinger); any / yours / foes (Carnage); yours / theirs (Throng); the token skills (TOKSK1): ally / beside / self / allies / foe / foes / random",
   "n": "amount per counted unit",
   "species": "a brood token's Swarm parameter",
   "res": "the resource delivered or gained (Delivery: res; Felling: metal = Prospector); the resource Hoard counts (lumber default, stone, metal; ENG40)",
@@ -19,7 +19,7 @@
   "vs": "the status it hunts",
   "style": "a look, no rules effect",
   "armor": "Armor it has while its Shield lasts",
-  "when": "when it is raised (Shell: firstHit / afterAttack); when it goes off (Rend, Enfeeble, Harden, Embolden: play = ⬆️ On Play, death = 💀 On Death; SKILLS3-B)",
+  "when": "when it is raised (Shell: firstHit / afterAttack); when it goes off (Rend, Enfeeble, Harden, Embolden: play = ⬆️ On Play, death = 💀 On Death; SKILLS3-B); SKNEW1 (2026-12-12, TOKSK1): hit = On Hit, the five token skills' old rule (the plain key is every turn); aura = Hasten's always-on rule",
   "kind": "a named version of the skill: its own rule and price (the old skill it replaces)",
   "lasts": "how long it lasts: a round (default); lasting = for good; washed = until washed off",
   "swings": "never = it never swings, it only shoots (Archer)",
@@ -934,14 +934,16 @@
     "v": 2,
     "poison": true
    },
-   "about": "v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed; count = shots a round. ENG39: swings never = Archer (Arrow N that never swings; its style part as before). ENG39: swings never = Archer (Arrow N that never swings; its style part as before). type fire / ice = Fire Arrow / Ice Arrow; type + form bolt = Fire / Ice / Acid / Poison / Shock Bolt (Speed 1). The bramble / poison / bleed riders sit beside type (owner on ENG35-4: \"Bramble can be a parameter\").",
+   "about": "v = damage; bramble = aim at the enemy bramble; poison / bleed = the shot carries the unit's own Poison / Bleed; count = shots a round. ENG39: swings never = Archer (Arrow N that never swings; its style part as before). ENG39: swings never = Archer (Arrow N that never swings; its style part as before). type fire / ice = Fire Arrow / Ice Arrow; type + form bolt = Fire / Ice / Acid / Poison / Shock Bolt (Speed 1). The bramble / poison / bleed riders sit beside type (owner on ENG35-4: \"Bramble can be a parameter\"). SKNEW1 (2026-12-12): type serrated = Serrated Arrow (N physical, a landed hit also leaves 1 Bleed); type poison = Poison Arrow (N poison damage: N Poison).",
    "kinds": {
     "swings": {
      "never": "archer"
     },
     "type": {
      "fire": "fireArrow",
-     "ice": "iceArrow"
+     "ice": "iceArrow",
+     "serrated": "serratedArrow",
+     "poison": "poisonArrow"
     }
    },
    "kindSets": [
@@ -1184,7 +1186,12 @@
      "capPerRound": 3
     }
    },
-   "about": "Carrion N = On Any Death: heal self N (default 1). do = Carrion {action}: that action On Any Death instead (any trigger action: {do, who, sub, amount ...}); Harbinger N is Carrion {Empower self +N/+N, 3 a round}. (ENGSK1208, 2026-12-08, owner 23:16)"
+   "about": "Carrion N = On Any Death: heal self N (default 1). do = Carrion {action}: that action On Any Death instead (any trigger action: {do, who, sub, amount ...}); Harbinger N is Carrion {Empower self +N/+N, 3 a round}. (ENGSK1208, 2026-12-08, owner 23:16) SKNEW1 (2026-12-12): kind empower = Harbinger N (On Any Death: +N/+N on itself, 3 a round), a listed skill again.",
+   "kinds": {
+    "kind": {
+     "empower": "harbinger"
+    }
+   }
   },
   "harbinger": {
    "params": {},
@@ -1318,46 +1325,85 @@
    "about": "Rend N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Vulnerable (rendPlay); when death = 💀 its killer does (rendDeath); when death, who around = 💀 every unit beside or facing it, yours too (rendAround, owner 11-27 11:22)."
   },
   "enfeeble": {
-   "params": {},
+   "params": {
+    "who": "enfeebleWho"
+   },
    "kinds": {
     "when": {
+     "hit": "enfeebleHit",
      "play": "enfeeblePlay",
      "death": "enfeebleDeath"
     }
    },
-   "default": "Enfeeble 1: its hits give the target 1 Feeble (deals half)",
+   "default": "Enfeeble 1: every turn the enemy facing it gets 1 Feeble (deals half)",
    "number": 1,
    "stat": null,
    "ability": null,
-   "about": "Enfeeble N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Feeble (enfeeblePlay); when death = 💀 its killer does (enfeebleDeath)."
+   "about": "Enfeeble N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ the enemy facing it gets N Feeble (enfeeblePlay); when death = 💀 its killer does (enfeebleDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."
   },
   "harden": {
-   "params": {},
+   "params": {
+    "who": "hardenWho"
+   },
    "kinds": {
     "when": {
+     "hit": "hardenHit",
      "play": "hardenPlay",
      "death": "hardenDeath"
     }
    },
-   "default": "Harden 1: its hits give an ally beside it 1 Sturdy (takes half)",
+   "default": "Harden 1: every turn an ally beside it gets 1 Sturdy (takes half)",
    "number": 1,
    "stat": null,
    "ability": null,
-   "about": "Harden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Sturdy (hardenPlay); when death = 💀 the same as it dies (hardenDeath)."
+   "about": "Harden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Sturdy (hardenPlay); when death = 💀 the same as it dies (hardenDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."
   },
   "embolden": {
-   "params": {},
+   "params": {
+    "who": "emboldenWho"
+   },
    "kinds": {
     "when": {
+     "hit": "emboldenHit",
      "play": "emboldenPlay",
      "death": "emboldenDeath"
     }
    },
-   "default": "Embolden 1: its hits give an ally beside it 1 Mighty (deals double)",
+   "default": "Embolden 1: every turn an ally beside it gets 1 Mighty (deals double)",
    "number": 1,
    "stat": null,
    "ability": null,
-   "about": "Embolden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Mighty (emboldenPlay); when death = 💀 the same as it dies (emboldenDeath)."
+   "about": "Embolden N (On Hit). SKILLS3-10 (2026-11-27): when play = ⬆️ every ally beside it gets N Mighty (emboldenPlay); when death = 💀 the same as it dies (emboldenDeath). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly)."
+  },
+  "brittle": {
+   "params": {
+    "who": "brittleWho"
+   },
+   "kinds": {
+    "when": {
+     "hit": "brittleHit"
+    }
+   },
+   "default": "Embrittle 1: every turn the enemy facing it gets 1 Fragile (takes double)",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "Embrittle N (key brittle; DEC20-SKILLS). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly). Fragile tokens add up to 3, one off each upkeep."
+  },
+  "haste": {
+   "params": {
+    "who": "hasteWho"
+   },
+   "kinds": {
+    "when": {
+     "aura": "hasteAura"
+    }
+   },
+   "default": "Hasten 1: every turn an ally beside it gets 1 Haste (Quick while it lasts)",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "Hasten N (key haste; ENGSK1208). SKNEW1 (2026-12-12, TOKSK1, owner 12-12 01:24: \"Embrittle Harden Enfeeble Embolden Hasten: Default: Applies <1> token to <Ally> <Every Turn>\"): the plain key gives N tokens every turn (each round start while Ready) to who (ally = one ally beside it, beside, self, allies, foe = the enemy facing it, foes, random); when hit = the old On Hit rule (the cards that had it carry it explicitly). when aura = the ENGSK1208 rule (it and the allies beside it are Quick while it lives: hasteAura)."
   },
   "attunement": {
    "params": {
@@ -1371,6 +1417,51 @@
    },
    "ability": null,
    "about": "SKILLS3-11 (2026-11-27, package SKILLS3-B): v = N; el = the element (heat by default, cold, acid, water, shock). Your units’ swings, shots and skills of that element that land on a unit deal N more while it is on the field, Waiting too (Venom Master is poison’s)."
+  },
+  "stunOnHit": {
+   "params": {},
+   "kinds": {
+    "kind": {
+     "stone": "petrify"
+    }
+   },
+   "default": "Stun: a landed attack stuns 1 in 3",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "Stun on Hit. SKNEW1 (2026-12-12): kind stone = Petrify N (On Strike: the enemy facing it turns to stone for N rounds; SK3), a listed skill again."
+  },
+  "dart": {
+   "params": {},
+   "kinds": {
+    "type": {
+     "poison": "poisonDart",
+     "ice": "iceDart",
+     "fire": "fireDart",
+     "serrated": "serratedDart"
+    }
+   },
+   "default": "Sleep Dart 2: when played, one shot at the enemy facing it (else the nearest): Sleep 2",
+   "number": 2,
+   "stat": null,
+   "ability": null,
+   "about": "SKNEW1 (2026-12-12, decision SKMAP1-1 a): Dart N, Arrow's one-shot form. When played, one shot (no damage) that leaves N tokens of its kind: the plain key is Sleep Dart (Sleep N); type poison = N Poison, ice = Frozen N rounds, fire = N Burn, serrated = N Bleed. Defaults (engine SKNEW1.dartN): Sleep 2, Poison 3, Ice 1, Fire 3, Serrated 3."
+  },
+  "blast": {
+   "params": {},
+   "kinds": {
+    "type": {
+     "fire": "fireBlast",
+     "water": "waterBlast",
+     "poison": "poisonBlast",
+     "shock": "shockBlast"
+    }
+   },
+   "default": "Ice Blast 1: every 2nd round while Ready, an Ice Bolt at the target and both units beside it",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "SKNEW1 (2026-12-12, decision SKMAP1-1 a): Blast N, Bolt's area form. Every 2nd round it is Ready, its bolt hits the target (the enemy facing it, else the nearest) and both units beside it, each with its Bolt kind's rule: the plain key is Ice Blast; type fire / water / poison / shock = Fire / Water / Poison / Electric Blast."
   }
  },
  "_aboutKinds": "ENG39 (2026-11-09, owner decision DES2-3 a): a family may list kinds, its named versions: {\"<selector>\": {\"<value>\": \"<old key>\"}}. On a card the old skill is written as the family key with the selector, e.g. \"daunt\": {\"v\": 1, \"lasts\": \"lasting\"} (was \"weaken\": 1), \"carnage\": {\"v\": 5, \"who\": \"any\"} (was \"requiem\": 5); a kind that is itself a family keeps its parts (\"arrow\": {\"v\": 3, \"swings\": \"never\", \"style\": \"drop\"}). A kind named by two selectors at once is listed in \"kindSets\": [{\"match\": {\"type\": \"fire\", \"form\": \"bolt\"}, \"key\": \"fireBolt\"}]. Expanding gives back the old key, so its rule and its price are unchanged; old keys still read. A card that holds two versions of one family keeps the second as its old key."
