@@ -26,6 +26,12 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - d) not now
 - **Default:** a
 
+**TESTDEBT1-1. Two cards you cut on 11-01 are listed again** · Decide · Cards · asked 2026-12-11
+- BIOME2-C put Caiman Hatchling back on Gatorback Swamp (Map 6) and Archerfish on Mangrove Shallows (Map 12, the 9-2 skirmish reward). You cut both on 11-01.
+  - a) Keep them; we note why on the list
+  - b) Take them off; 9-2 gets another reward
+- **Default:** b
+
 **SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
 - Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
   - a) Apply all
@@ -173,7 +179,7 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** c
 
 **DAUNT3-1. When Daunt first appears** · Decide · Skills · asked 2026-12-08
-- You said 11-25 "daunt can stay, at eyrie heights" (Map 25). BIOME2-C gave Pistol Shrimp and Flashlight Fish Daunt 2 at Level 2 on The Sea Grotto (Map 13). Your design pass sheet has "Daunt, Invisible ride free as kinds" on Map 12.
+- You said 11-25 "daunt can stay, at eyrie heights" (Map 25). BIOME2-C gave Pistol Shrimp and Flashlight Fish Daunt 2 at Level 2 on The Sea Grotto (Map 13). Your design pass sheet has "Daunt, Invisible ride free as kinds" on Map 12. The overnight redesign (not shipped) took Daunt off both: its first carrier there is on Map 25, i.e. option b.
   - a) Follow the sheet: Daunt as a kind from Map 12
   - b) Keep the 11-25 rule: no Daunt before Map 25
 - **Default:** a
