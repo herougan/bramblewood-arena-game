@@ -26592,7 +26592,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 11
+     "m2": 10
     }
    },
    "source": "pack",
@@ -44332,7 +44332,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "reef-ocean"
+    "reef-ocean",
+    "river"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -44341,8 +44342,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 3,
+   "firstMap": 13,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -44364,11 +44365,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m2": 1
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coral Reef",
+    "biome": "type Coral Reef; fights mostly on river",
     "family": "species Crustacean",
     "faction": "default"
    }
@@ -58955,30 +58958,30 @@
    }
   },
   {
-   "id": "elder-pistol-shrimp",
-   "name": "Open Pistol Shrimp",
-   "internalName": "Elder Pistol Shrimp",
+   "id": "elder-snapgun-shrimp",
+   "name": "Open Snapgun Shrimp",
+   "internalName": "Elder Snapgun Shrimp",
    "nameProposal": true,
    "icon": "🦐",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "rare",
    "biomes": [
     "reef-ocean"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
-   "animal": "shrimp",
+   "animal": "pistol shrimp",
    "animalGroup": "shrimp",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 15,
    "body": {
-    "cost": 2,
+    "cost": 1,
     "wait": 2,
-    "attack": 4,
-    "health": 14,
+    "attack": 3,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -58997,7 +59000,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "pistol-shrimp",
+    "of": "snapgun-shrimp",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -59005,13 +59008,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.33,
-     "health": 1.56
+     "attack": 3,
+     "health": 3.25
     },
-    "N": 32.94,
-    "N2": 189.28,
-    "x1": 26,
-    "x2": 56,
+    "N": 27.91,
+    "N2": 135.89,
+    "x1": 22,
+    "x2": 39,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -59019,15 +59022,15 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 2,
+     "cost": 1,
      "wait": 2,
-     "attack": 5,
-     "health": 16
+     "attack": 2,
+     "health": 8
     },
     "baseSkills": [
      [
-      "thorns",
-      1
+      "arrow",
+      "v 1, type shock, form bolt"
      ]
     ],
     "map": "mj",
@@ -59035,9 +59038,9 @@
     "mapNo": 15
    },
    "why": {
-    "biome": "Pistol Shrimp's ground, later on The Open Blue (Map 15)",
-    "family": "from Pistol Shrimp",
-    "faction": "from Pistol Shrimp"
+    "biome": "Snapgun Shrimp's ground, later on The Open Blue (Map 15)",
+    "family": "from Snapgun Shrimp",
+    "faction": "from Snapgun Shrimp"
    }
   },
   {

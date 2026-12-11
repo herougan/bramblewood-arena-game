@@ -2812,7 +2812,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '710bcb86604d', BUILD_CARD_HASH = 'cff13edfcd9b17088c818aaed7ae404bae9fb8d1e860a8b93ec24dcfec4acab0';
+const BUILD_ID = '755227291147', BUILD_CARD_HASH = 'cff13edfcd9b17088c818aaed7ae404bae9fb8d1e860a8b93ec24dcfec4acab0';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17069,7 +17069,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"m2", unlockAfter:"mk", name:"The Sea Grotto", icon:"🌊", blurb:"A flooded sea cave lit blue from below — octopuses in the dens and eels in the cracks.", sequential:true,
     nodes: [
-      { key:"4-1", kind:"skirmish", name:"Reef Skirmishers", icon:"🐡", shieldOverride:0, hqHp:6, leaders:["lionfish"], showcase:"shoal-shark", deck:{"conger-eel":3,"kraken-spawnling":4,"lions-mane-jelly":4,"shoal-shark":2}                                          , flavor:"The shallows here are only shallow at low tide.", requires:[] },
+      { key:"4-1", kind:"skirmish", name:"Reef Skirmishers", icon:"🐡", shieldOverride:0, hqHp:6, leaders:["lionfish"], showcase:"shoal-shark", deck:{"conger-eel":3,"kraken-spawnling":4,"lions-mane-jelly":3,"pistol-shrimp":1,"shoal-shark":2}                                            , flavor:"The shallows here are only shallow at low tide.", requires:[] },
       { key:"4-2", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Tidal Ring", icon:"🦞", shieldOverride:0, leaders:["ironclaw-fiddler"], showcase:"kraken-spawnling", hqHp:8, deck:{"duck-paddler":1,"flashlight-fish":2,"kittiwake-flock":1,"kraken-spawnling":4,"nurse-shark":2,"pond-algae":4}                                            , flavor:"A ring of bell-shrines that never stopped ringing.", requires:["4-1"] },
       { key:"4-3", shieldOverride:0, kind:"elite", showcase:"dolphin-knight"  , name:"Cetacean Pod", icon:"🐋", hqHp:6, leaders:["dolphin-knight"], deck:{"dolphin-knight":1,"duck-paddler":1,"kittiwake-flock":1,"lionfish":4,"nurse-shark":3,"planarian-splitter":1,"pond-algae":4}                                                  , flavor:"They surface in formation. That is the last warning you get.", requires:["4-2"] },
       { key:"4-4", kind:"elite", name:"The Kraken's Maw", icon:"🐙", shieldOverride:0, leaders:["kraken-spawnling"], showcase:"kraken-spawnling", hqHp:8, deck:{"beaver-lumberjack":1,"dolphin-knight":1,"flashlight-fish":3,"kittiwake-flock":1,"kraken-spawnling":4,"planarian-splitter":1,"pond-algae":4}                                        , flavor:"The Hollow has a floor. Nobody has found it.", revealDeck:"B", requires:["4-3"] },
