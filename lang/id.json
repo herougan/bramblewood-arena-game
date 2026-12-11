@@ -5404,5 +5404,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "Unit yang dibunuhnya tidak memicu efek Saat Mati. Elang peregrine, elang, kucing besar. Peta: belum ditentukan.",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Selama hidup, musuh di depannya tidak memberi bonus Pemimpin, Panji, atau Mentor. Monyet howler, tonggeret, katak banteng. Peta: belum ditentukan.",
  "Bounty": "Hadiah Buruan",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Saat dimainkan, dapatkan {n} Kayu. Saat mati, lawan mendapat {n} Kayu."
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Saat dimainkan, dapatkan {n} Kayu. Saat mati, lawan mendapat {n} Kayu.",
+ "Another dies": "Unit lain mati",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "Unit lain mati: unit lain (pihak mana pun) mati saat unit ini ada di papan, sejak mekar terakhirnya"
 }

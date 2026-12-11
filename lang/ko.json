@@ -5405,5 +5405,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "이 유닛이 처치한 유닛은 소멸 효과가 발동하지 않습니다. 매, 새매, 대형 고양잇과. 맵 미정.",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "살아 있는 동안 맞은편 적은 리더, 깃발, 멘토 보너스를 주지 못합니다. 짖는원숭이, 매미, 황소개구리. 맵 미정.",
  "Bounty": "현상금",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "낼 때 목재 {n}를 얻어요. 죽으면 상대가 목재 {n}를 얻어요."
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "낼 때 목재 {n}를 얻어요. 죽으면 상대가 목재 {n}를 얻어요.",
+ "Another dies": "다른 유닛 쓰러짐",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "다른 유닛 쓰러짐: 이 유닛이 보드에 있는 동안, 마지막 개화 이후 다른 유닛(어느 편이든)이 쓰러짐"
 }

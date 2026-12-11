@@ -5403,5 +5403,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "倒した相手は死亡時効果を発動しない。ハヤブサ、タカ、大型ネコ科。マップは未定。",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "生存中、正面の敵はリーダー・旗・メンターのボーナスを与えない。ホエザル、セミ、ウシガエル。マップは未定。",
  "Bounty": "賞金",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "プレイ時、木材を{n}得る。倒れると相手が木材を{n}得る。"
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "プレイ時、木材を{n}得る。倒れると相手が木材を{n}得る。",
+ "Another dies": "他が倒れる",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "他が倒れる：このユニットが場にいる間、前回の開花以降に、他のユニット（どちらの陣営でも）が倒れた"
 }

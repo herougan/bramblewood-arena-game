@@ -5403,5 +5403,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "它擊殺的單位不會觸發其亡語。隼、鷹、大型貓科動物。地圖待定。",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "它存活期間,正對它的敵人不提供首領、旗幟或導師加成。吼猴、蟬、牛蛙。地圖待定。",
  "Bounty": "賞金",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "打出時你獲得 {n} 木材。它死亡時，對手獲得 {n} 木材。"
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "打出時你獲得 {n} 木材。它死亡時，對手獲得 {n} 木材。",
+ "Another dies": "他者陣亡",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "他者陣亡：此單位在場時，自上次花開以來，有其他單位（任一方）陣亡"
 }

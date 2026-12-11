@@ -4256,7 +4256,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.codexsk1-cleankill": "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.",
   "ui.codexsk1-muffle": "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.",
   "ui.skn-bounty": "Bounty",
-  "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber."
+  "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.",
+  "ui.cardnew3-bl-cond-death": "Another dies",
+  "ui.eng19-bc-death": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

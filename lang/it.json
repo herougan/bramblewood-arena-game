@@ -5404,5 +5404,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "Le unità che uccide non attivano l'effetto Alla morte. Falchi, astori, grandi felini. Mappe da stabilire.",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Finché vive, il nemico di fronte non dà bonus di Capo, Stendardo o Mentore. Scimmie urlatrici, cicale, rane toro. Mappe da stabilire.",
  "Bounty": "Taglia",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Quando viene giocata, guadagni {n} Legname. Quando muore, l’avversario guadagna {n} Legname."
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Quando viene giocata, guadagni {n} Legname. Quando muore, l’avversario guadagna {n} Legname.",
+ "Another dies": "Un’altra muore",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "Un’altra muore: un’altra unità (di qualsiasi lato) è morta mentre questa unità era sul campo, dalla sua ultima fioritura"
 }

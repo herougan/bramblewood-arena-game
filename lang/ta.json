@@ -5405,5 +5405,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "இது கொல்லும் அலகுகள் தங்கள் இறக்கும்போது விளைவைத் தூண்டாது. பருந்துகள், வல்லூறுகள், பெரும் பூனைகள். வரைபடங்கள்: முடிவாகவில்லை.",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "இது உயிருடன் இருக்கும் வரை, எதிரே உள்ள எதிரி தலைவர், கொடி அல்லது மென்டர் போனஸ் தராது. ஊளைக் குரங்குகள், சிள்வண்டுகள், காளைத் தவளைகள். வரைபடங்கள்: முடிவாகவில்லை.",
  "Bounty": "வெகுமதித் தொகை",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "ஆடப்படும்போது, {n} மரக்கட்டை பெறு. அது இறக்கும்போது, எதிராளி {n} மரக்கட்டை பெறுகிறார்."
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "ஆடப்படும்போது, {n} மரக்கட்டை பெறு. அது இறக்கும்போது, எதிராளி {n} மரக்கட்டை பெறுகிறார்.",
+ "Another dies": "வேறொன்று இறக்கிறது",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "வேறொன்று இறக்கிறது: இந்த அலகு பலகையில் இருந்தபோது, அதன் கடைசி மலர்ச்சிக்குப் பின், வேறொரு அலகு (எந்தப் பக்கமும்) இறந்தது"
 }

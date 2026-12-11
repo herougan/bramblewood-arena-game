@@ -5402,5 +5402,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "Einheiten, die er tötet, lösen ihren Beim-Sterben-Effekt nicht aus. Falken, Habichte, Großkatzen. Karten noch offen.",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Solange er lebt, gibt der Gegner gegenüber keinen Anführer-, Banner- oder Mentor-Bonus. Brüllaffen, Zikaden, Ochsenfrösche. Karten noch offen.",
  "Bounty": "Kopfgeld",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Beim Ausspielen bekommst du {n} Holz. Wenn sie stirbt, bekommt der Gegner {n} Holz."
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Beim Ausspielen bekommst du {n} Holz. Wenn sie stirbt, bekommt der Gegner {n} Holz.",
+ "Another dies": "Eine andere stirbt",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "Eine andere stirbt: eine andere Einheit (beliebige Seite) ist gestorben, während diese Einheit auf dem Feld war, seit ihrer letzten Blüte"
 }

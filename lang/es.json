@@ -5402,5 +5402,7 @@
  "Units it kills don't trigger their On Perish. Falcons, hawks, big cats. Maps to be set.": "Las unidades que mata no activan su efecto Al morir. Halcones, gavilanes, grandes felinos. Mapas por fijar.",
  "While it lives, the enemy facing it gives no Leader, Banner or Mentor bonus. Howler monkeys, cicadas, bullfrogs. Maps to be set.": "Mientras vive, el enemigo de enfrente no da bonus de Líder, Estandarte ni Mentor. Monos aulladores, cigarras, ranas toro. Mapas por fijar.",
  "Bounty": "Recompensa",
- "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Al jugarse, ganas {n} de Madera. Al morir, el rival gana {n} de Madera."
+ "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "Al jugarse, ganas {n} de Madera. Al morir, el rival gana {n} de Madera.",
+ "Another dies": "Otra muere",
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "Otra muere: otra unidad (de cualquier bando) murió mientras esta unidad estaba en el tablero, desde su última floración"
 }
