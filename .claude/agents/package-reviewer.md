@@ -29,7 +29,7 @@ Skip (generated or merged by tools): `index.html`, `version.json`, `assets/lang/
 11. **CHANGELOG**: a short entry at the top naming the package.
 
 ## Cheap checks you may run
-`node --check <changed .js>`, `python3 -c "import json,sys; json.load(open(sys.argv[1]))" <changed .json>`, `node tests/run.js --list --only '<pkg tests>'`. Do not run builds or test suites; say what was not run.
+`node --check <changed .js>`, `python3 -c "import json,sys; json.load(open(sys.argv[1]))" <changed .json>`, `node tests/run.js --list --only '<pkg tests>'`. Do not run builds or test suites; say what was not run. For a finding that needs proof (an engine rule, a number, "no behaviour change"), say so and point the coordinator to the `interrogate` skill (`.claude/skills/interrogate/SKILL.md`), which proves claims by running them.
 
 ## Verdict (under 15 lines)
 `SHIP`, `FIX FIRST` or `ASK OWNER`, then one line per finding: file, what is wrong, the smallest fix. Name anything you could not check.

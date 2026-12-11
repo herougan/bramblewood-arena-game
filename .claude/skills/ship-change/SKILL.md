@@ -41,6 +41,12 @@ Screens: home map codex deck nest shop profile admin forge fight. Pictures land 
 - After Flip in absolute mode, `clearProps: 'transform'`.
 - More guardrails (no per-card `filter`, no full-screen blend layers in fights): `add-effect`.
 
+## Bug fix: the failing test comes first
+Write the test or seeded scenario that fails on the bug, see it fail, then fix. Keep it in `tests/run-all.sh`. Method: "Debugging" in `docs/workflows/engine.md`.
+
+## Deslop (last step before commit)
+Read your own diff (`git diff`) as a reviewer would. Delete: dead code, leftover `console.log` / debug prints, comments that restate the code, `try / catch` around trusted code, helpers that duplicate one in `docs/code-map.md`, options nobody asked for, and words the owner bans in player text (`add-texts`, CLAUDE.md). Rerun the package tests; undo any cut that fails.
+
 ## Commit on your branch (no push)
 - Comments: `// <date> (package XX): <why>`, one line. Add a short entry at the top of `docs/CHANGELOG.md` (`head -30` to see the shape): numbers and names, a few bullets.
 - `git status --short` first: revert pictures that tests rewrote (`merge-and-test`, step 3). End the message with the session's attribution lines. `git add` named files.

@@ -1,3 +1,8 @@
+## 2026-12-11 Package STACKS2 - five practices from STACKS1, in our words (docs, skills and one tool; no game code)
+- New skills `interrogate` (prove a package's claims by running them; `package-reviewer` points to it) and `retro` (a repeated owner correction becomes a test, tool check or workflow line); "Debugging" section in `docs/workflows/engine.md`; `ship-change` gets a deslop step and "a bug fix starts with a failing test".
+- `tools/release/live_check.js`: after the push, opens the live site (Playwright via `tools/audit/lib.js`) and checks build id vs `version.json`, console errors (the tests' cloud noise ignored), the home screen and one fight; a step in the release skill and `docs/workflows/release.md`. Run on a local `http.server` of `index.html`: pass. Live URL not reachable from the build shell (proxy 403), so not yet run live.
+- `CREDITS.md`: gstack, pstack, mattpocock/skills (MIT), ideas adapted, no code copied.
+
 ## 2026-12-10 Package TESTFIX45 - two stale tests on the live game (build id, Bounty's counter row)
 - **ui27 #5** read the build id from `index.html`, which since PERF1205d (12-05) names `assets/js/app.<hash>.js`, where esbuild writes `BUILD_ID`: the check now follows that script (an inline build still reads `index.html`). The pair itself was fine (`check_build_pair.sh` ok); nothing player-visible.
 - **ui34**: Bounty (back in the Codex since CORRODE1) had no row in `canonical/skill-counters.json`; it is `noCounter` (Lumber on play, Lumber to the foe on death: no skill answers it), like Hoard and Plunder.

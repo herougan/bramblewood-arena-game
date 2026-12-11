@@ -16,7 +16,13 @@ Workflow: `docs/workflows/release.md` (hub details, build stamp). Owner 2026-11-
 ```bash
 git push origin main                                  # deploys https://bramblewood-arena.vercel.app
 ```
-Check the deploy finished: Vercel `list_deployments` / `get_deployment` (read-only).
+Check the deploy finished: Vercel `list_deployments` / `get_deployment` (read-only), or `bash tools/ci/deploy_status.sh` until it reads `success`.
+
+## Live check (once Vercel reports the deploy ready)
+```bash
+node tools/release/live_check.js --wait 120      # live URL; `--url <preview>` for a preview; exit 0 pass, 1 fail
+```
+It opens the live site and checks: the page's build id equals the site's `version.json`, no console errors (the tests' known Supabase / network noise ignored), the home screen draws, one fight starts. Put its 5 lines in the release report. On FAIL say so first; the owner decides about a revert. If the shell cannot reach the site, say so; do not call it passed. Idea adapted from gstack's `canary` (`CREDITS.md`).
 
 ## Hub (the Master Hub artifact, https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J)
 1. `python3 tools/hub/build.py`: builds `.hub/`, then checks the size (fails above 15.0 MB), the file count (under 495) and that every tab renders. Exit 0 is ok; `--check-only` re-checks an existing `.hub/`.
