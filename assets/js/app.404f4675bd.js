@@ -2812,7 +2812,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '256cdde0f3a0', BUILD_CARD_HASH = 'e096d78382e88a5c0c0c36b4cd9c3161a11f79d6abecf29f1c4ea690eb1467bc';
+const BUILD_ID = '0b1c56a6e587', BUILD_CARD_HASH = 'e096d78382e88a5c0c0c36b4cd9c3161a11f79d6abecf29f1c4ea690eb1467bc';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17054,7 +17054,7 @@ const CONQUEST_MAPS = [
   { id:"mo", unlockAfter:"mr", mapField:{tangledRoots:true}  , name:"The Old Bramble", icon:"🌿", blurb:"The old wood by moonlight — glow-worms in the thorns, owls on the arches, and a path older than the village.", sequential:true,
     nodes: [
       { key:"0-B-1", kind:"skirmish", name:"Thorn Path", icon:"🌿", shieldOverride:0, leaders:["hedgehog-herbalist"], showcase:"strangler-vine", deck:{"barkplate-beetle":1,"earthworm":1,"firetail-trickster":3,"hedgehog-herbalist":3,"stoat-cutthroat":1,"strangler-vine":3}                                            , rewards:{first:{gold:80, dust:10}}, requires:[] },
-      { key:"0-B-2", kind:"skirmish", name:"The Briar Ring", icon:"🌿", shieldOverride:0, leaders:["carrion-fly-swarm"], showcase:"hedgehog-herbalist"  , deck:{"barkplate-beetle":1,"farm-dog":1,"firetail-trickster":2,"garden-tiger-moth":4,"hedgehog-herbalist":3,"stoat-cutthroat":3}                                  , hqHp:53, rewards:{first:{gold:100, dust:13}}, requires:["0-B-1"] },
+      { key:"0-B-2", kind:"skirmish", name:"The Briar Ring", icon:"🌿", shieldOverride:0, leaders:["carrion-fly-swarm"], showcase:"hedgehog-herbalist"  , deck:{"beetle-grunt":4,"farm-dog":1,"firetail-trickster":3,"hedgehog-herbalist":3,"stoat-cutthroat":3}                                    , hqHp:53, rewards:{first:{gold:100, dust:13}}, requires:["0-B-1"] },
       { key:"0-B-3", kind:"skirmish", name:"Root Gate", icon:"🌿", shieldOverride:0, leaders:["strangler-vine"], showcase:"carrion-fly-swarm", hqHp:20, deck:{"beetle-grunt":4,"carrion-fly-swarm":3,"firetail-trickster":3,"garden-tiger-moth":4,"glow-worm":3,"strangler-vine":3}                                            , rewards:{"first":{"gold":120,"dust":16}}, requires:["0-B-2"] },
       { key:"0-B-4", kind:"boss", name:"The Old Bramble", icon:"👑", shieldOverride:0, showcase:"ent"  , leaders:["ent"], deck:{"ent":3,"stoat-cutthroat":2,"glow-worm":3,"hedgehog-herbalist":3,"beetle-grunt":4}                                                    , rewards:{"first":{"gold":200,"dust":30}}, rules:{"bossGimmick":"crackingBark"}  , requires:["0-B-3"] },
     ]},
