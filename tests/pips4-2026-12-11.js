@@ -39,6 +39,7 @@ const spawn = (w, pid, id, side)=>{ ok(w.e.debugSpawnCard(w.P, so, pid, id, side
   let r = w.e.resourceInFight(w.P, 1, 'gold'); ok(r.use && !r.have, 'Barter, no Gold anywhere: a use, nothing to spend ' + JSON.stringify(r));
   w.P[1].deck = ['pips4-prospector']; ok(w.e.resourceInFight(w.P, 1, 'gold').have, 'a Prospecting card in the deck: Gold to come');
   w.P[1].deck = []; w.P[1].gold = 2; ok(w.e.resourceInFight(w.P, 1, 'gold').have, 'Gold held: have'); }
+{ const w = mk({enemyOre: {stone: 1}}); w.P[1].deck = []; w.P[2].deck = []; ok(w.e.resourceInFight(w.P, 2, 'stone').have && !w.e.resourceInFight(w.P, 1, 'stone').have, 'the map\'s enemy ore: Stone for side 2 only'); }
 { const w = mk({}); w.P[1].deck = []; spawn(w, 1, 'gravel-mole'); ok(w.e.resourceInFight(w.P, 1, 'stone').have, 'Delivery {Stone} (gravel-mole) makes Stone (the engine\'s own trigger)'); }
 // 2. counts: Momentum's kills, one per momentum event
 { const res = H.runBoard({seed: 3, rounds: 8, hqHp: {A: 60, B: 60}, A: [{id: 'snow-ermine', side: 'left'}], B: [{id: 'pond-trout', side: 'left', hp: 1}, {id: 'pond-duck', side: 'left', hp: 1}, {id: 'cottontail', side: 'left', hp: 1}]});

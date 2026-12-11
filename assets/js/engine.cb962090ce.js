@@ -2281,7 +2281,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const PIPS4_READ = {stone: ['bedrock', 'bedrockGrant', 'rockSolid'], metal: ['forged', 'forgedGrant', 'ironWill'], gold: ['barter'], pearl: []};
   function resourceInFight(players, pid, res){
     const pl = players && players[pid], out = {have: false, use: res === 'pearl'}; if(!pl || !PIPS4_MAKE[res]) return out;
-    if((pl[res === 'pearl' ? 'pearls' : res] || 0) > 0 || (res === 'stone' && rules.leylines3)) out.have = true;
+    if((pl[res === 'pearl' ? 'pearls' : res] || 0) > 0 || (res === 'stone' && rules.leylines3) || (pid === 2 && rules.enemyOre && rules.enemyOre[res] > 0)) out.have = true;
     const ids = rowsUnitsOf(pl).filter(c=> c && !c.gap && c.hp > 0 && !c.cageOf).map(c=> c.defId).concat((pl.hand || []).map(h=> h && h.defId), pl.deck || []);
     ids.forEach(id=>{ const d = CARD_DEFS[id]; if(!d) return; const e = d.effects || {}, ts = trigsOf(d);
       if(PIPS4_MAKE[res].some(k=> e[k]) || (e.deliveryEvery && deliveryResOf(e) === res) || (e.plunder && (PLUNDER_RES.includes(e.plunderRes) ? e.plunderRes : 'gold') === res)
