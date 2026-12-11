@@ -5420,5 +5420,17 @@
  "Blooms when all hold, or when any one holds": "Mekar saat semua terpenuhi, atau saat salah satu terpenuhi",
  "All (&)": "Semua (&)",
  "Any (or)": "Salah satu (atau)",
- "Lumber it pays to bloom (0: none)": "Kayu yang dibayar untuk mekar (0: tidak ada)"
+ "Lumber it pays to bloom (0: none)": "Kayu yang dibayar untuk mekar (0: tidak ada)",
+ "Tiny": "Mungil",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "Memainkannya tidak memakai giliran mainmu: mainkan kartu Mungil sebanyak yang Kayu-mu mampu.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "Biayanya tetap dibayar. Mainkan sebelum atau sesudah giliran mainmu, atau di giliran yang diambil kartu Raksasa.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "Memakai 2 slot dan juga giliran mainmu berikutnya. Satu unit: satu Nyawa, satu giliran.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "Di papan ini ia memakai 1 slot. Ia juga memakai giliran mainmu berikutnya.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "Perlu slot kosong di sebelahnya (yang luar dulu). Musuh yang menghadap salah satu bagiannya menyerangnya; ia menyerang yang menghadap slotnya sendiri, jika tidak, bagian lainnya. Tidak bisa dipindah. Giliran setelah kamu memainkannya, kamu tidak bisa main (kartu Mungil dan kartu medan tetap bisa).",
+ "No play this turn": "Tak ada main giliran ini",
+ "No play next turn": "Tak ada main giliran depan",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Kartu Raksasa memakai giliran main berikutnya. Kartu Mungil dan kartu medan tetap bisa.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "Unit Raksasa-mu memakai giliran main ini. Kartu Mungil tetap bisa.",
+ "{name} is Huge: it takes this turn's play.": "{name} Raksasa: ia memakai giliran main ini.",
+ "Your Huge unit took this turn's play": "Unit Raksasa-mu memakai giliran main ini"
 }

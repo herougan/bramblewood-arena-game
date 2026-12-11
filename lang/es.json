@@ -5418,5 +5418,17 @@
  "Blooms when all hold, or when any one holds": "Florece si se cumplen todas o si se cumple una",
  "All (&)": "Todas (&)",
  "Any (or)": "Una (o)",
- "Lumber it pays to bloom (0: none)": "Madera que paga para florecer (0: nada)"
+ "Lumber it pays to bloom (0: none)": "Madera que paga para florecer (0: nada)",
+ "Tiny": "Diminuto",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "Jugarla no gasta tu jugada: juega tantas cartas Diminutas por turno como tu Madera permita.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "Igual pagas su coste. Juégala antes o después de tu jugada del turno, o en un turno que ocupó una carta Enorme.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "Ocupa 2 casillas y también tu jugada del turno siguiente. Una unidad: una Salud, un turno.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "En este tablero ocupa 1 casilla. También ocupa tu jugada del turno siguiente.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "Necesita una casilla libre al lado (primero la exterior). Un enemigo frente a cualquiera de sus mitades la golpea; ella golpea al que está frente a su casilla, si no, a la otra mitad. No se puede mover. El turno después de jugarla no tienes jugada (las cartas Diminutas y de campo sí se juegan).",
+ "No play this turn": "Sin jugada este turno",
+ "No play next turn": "Sin jugada el próximo turno",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Una carta Enorme ocupa la jugada del turno siguiente. Las cartas Diminutas y de campo sí se juegan.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "Tu unidad Enorme ocupó la jugada de este turno. Las cartas Diminutas sí se juegan.",
+ "{name} is Huge: it takes this turn's play.": "{name} es Enorme: ocupa la jugada de este turno.",
+ "Your Huge unit took this turn's play": "Tu unidad Enorme ocupó la jugada de este turno"
 }

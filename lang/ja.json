@@ -5419,5 +5419,17 @@
  "Blooms when all hold, or when any one holds": "すべて満たすとき、またはどれか1つを満たすときに開花",
  "All (&)": "すべて (&)",
  "Any (or)": "どれか (または)",
- "Lumber it pays to bloom (0: none)": "開花に払う木材（0：なし）"
+ "Lumber it pays to bloom (0: none)": "開花に払う木材（0：なし）",
+ "Tiny": "小型",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "出してもプレイ回数を使わない：木材が足りる限り、小型カードを何枚でも出せる。",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "コストは払う。そのターンのプレイの前後でも、巨体カードに取られたターンでも出せる。",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "2枠を占め、次のターンのプレイも使う。1体のユニット：体力1つ、行動1回。",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "この盤面では1枠だけ占める。次のターンのプレイも使う。",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "隣に空き枠が必要（外側が優先）。どちらの半分に向かう敵もこれを攻撃できる。こちらは自分の枠に向かう敵を、いなければもう半分の敵を攻撃する。移動はできない。出した次のターンはプレイできない（小型カードとフィールドカードは出せる）。",
+ "No play this turn": "このターンはプレイなし",
+ "No play next turn": "次のターンはプレイなし",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "巨体カードは次のターンのプレイも使う。小型カードとフィールドカードは出せる。",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "巨体ユニットがこのターンのプレイを使った。小型カードは出せる。",
+ "{name} is Huge: it takes this turn's play.": "{name}は巨体：このターンのプレイを使う。",
+ "Your Huge unit took this turn's play": "巨体ユニットがこのターンのプレイを使った"
 }

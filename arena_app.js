@@ -2272,6 +2272,18 @@ PASSIVE_DEFS.push(
   {key:'prepare', category:'passive', label:`⬆️ ${TX('ui.skn-prepare')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-prepare', {n: numOr(v, 1)}), codexNote:TX('ui.sk-prepare-codex')},
   {key:'huge', category:'passive', label:TX('ui.skn-huge'), kind:'boolean', desc:()=> TX(matchState && !matchState.over && !isSlotMatch(matchState) ? 'ui.sk-huge-one' : 'ui.sk-huge') /* a Gravity board: one slot */, codexNote:TX('ui.sk-huge-codex')});
 Object.assign(SKILL_ICON, {prepare:'🔔', huge:'🦣'});
+// BLOOM2 (2026-12-12, owner 01:05: "Tiny -> Doesn't take up a 'turn play'"; 00:15-00:30: "As many as Lumber allows"; rule in bramblewood-engine.js isTinyDef /
+// canPlay, price in canonical/skill-costs.json): Tiny, playing it uses no play. Huge (above) now also takes the next turn's play (hugeLockTurn).
+PASSIVE_DEFS.push({key:'tiny', category:'passive', label:TX('ui.skn-tiny'), kind:'boolean', desc:()=> TX('ui.sk-tiny'), codexNote:TX('ui.sk-tiny-codex')});
+SKILL_ICON.tiny = '🐁';
+function bloom2IsTiny(defId){ const d = getCardDefs()[defId]; return !!(d && d.effects && d.effects.tiny && !d.cardType && !d.field); }
+function bloom2TinyLeft(m, pl){ try{ return !!(m && pl && pl.hand && pl.hand.some(h=> bloom2IsTiny(h.defId) && m.engine.canPlay(pl, h.defId, h.uid))); }catch(e){ return false; } }
+// the HUD pill: your Huge unit took (or will take) this turn's play
+function bloom2HugePill(m, me){ if(!me || !(me.hugeLock || me.hugeOwed > 0)) return ''; const now = !!me.hugeLock && !(me.hugeOwed > 0);
+  return `<span class="hud-pill bloom2-huge-pill" title="${escapeAttr(TX('ui.bloom2-huge-pill-tip'))}">🦣 ${escapeHtml(TX(now ? 'ui.bloom2-huge-pill' : 'ui.bloom2-huge-next-pill'))}</span>`; }
+// statusFx 'hugeLock' (the round's start): a float on the Huge unit, and a toast when it is your side
+function bloom2HugeLockFx(ev, el){ try{ if(el) floatText(el, '🦣 ' + TX('ui.bloom2-huge-pill'), 'faded');
+  const m = matchState; if(m && ev.side === (viewerHandPid(m) === 2 ? 'B' : 'A')) battleToast(TX('ui.bloom2-toast-huge'), 'warn'); }catch(e){} }
 // SKIN3 (2026-11-20, owner sheet row 464; rule in bramblewood-engine.js onslaughtAfterAllyAttack): Onslaught N, +N/+0 for each ally swing while Ready. On no card.
 PASSIVE_DEFS.push({key:'onslaught', category:'passive', label:TX('ui.skn-onslaught'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-onslaught', {n: numOr(v, 1)}), codexNote:TX('ui.sk-onslaught-codex')});
 Object.assign(SKILL_ICON, {onslaught:'📈'});
@@ -10654,7 +10666,7 @@ function eng28GenericPips(e, out, bopts, n1){
 // was Ready, Devour once it ate. A condition skill is faded until its condition holds and lit while it does (Rage, Desperado, Chilli, Shell, Carnage), a
 // Ready-only skill is faded while the unit still waits, and a count sits on the pip's corner (Carnage kills, Swarm bonus). Display only: nothing here reads
 // or writes a rule. Outside a fight (hand, Codex, detail) the pips stay as they were.
-const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic']);
+const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny' /* BLOOM2 (2026-12-12): Tiny only matters as it is played */]);
 const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder']);
 // PIPS3 (2026-12-11, owner 12-11 13:15: "1. Pips become grey and fade out -> used 2. Pips fade out after play -> not relevant to map at the moment 3. Fade out is
 // cascading, one by one, not at once"): a board pip that is spent for the rest of the fight (PIPS3_SPENT) turns grey, holds, then fades and leaves; a pip whose skill
@@ -10709,6 +10721,7 @@ function pips2State(k, c, e, lv){
   if(PIPS3_SPENT[k]) return PIPS3_SPENT[k](c) || (lv && lv[k + 'Spent']) ? {gone: true} : null; // PIPS3 (2026-12-11): Pounce, Remember, Undead, Helmet leave the same way
   if(k === 'delivery' || k === 'tribeDelivery') return c.readyDone ? {gone: true} : {};
   if(k === 'devour') return c.devoured ? {gone: true} : {};
+  if(k === 'huge'){ const pl = matchState && matchState.players && matchState.players[(lv && lv.pid) || 1]; return {on: !!(pl && (pl.hugeLock || pl.hugeOwed > 0) && pl.hugeOwedUid === c.uid)}; } // BLOOM2 (2026-12-12): lit while it holds its side's next (or this) turn's play
   if(k === 'desperado') return {on: !!(c.hp > 0 && ratio <= 0.25)};
   if(k === 'rage') return {on: !!(eng && eng.isRaging && eng.isRaging(c))};
   if(k === 'chilli') return {on: !!(c.readyDone && !(c.wait > 0))};
@@ -41031,20 +41044,22 @@ const syncPageFlags = (()=>{
   if(typeof document !== 'undefined'){ if(document.body) watch(); else document.addEventListener('DOMContentLoaded', watch); }
   return sync;
 })();
-async function afterPlayerAction(actingPid){
+async function afterPlayerAction(actingPid, opts){ // + opts.pass (BLOOM2, 2026-12-12): Pass ends the turn even with a Tiny card left
   const m = matchState; if(!m) return;
   if(m._alliesOpening) try{ raidAlliesTurn(m, null, true); }catch(e){} // ENG51: a raid's allies open before your Turn 1 resolves
   // a commit already in flight is the one that will resolve this round; a stale one (well past any real wait) is overridden
   if(m._committing && performance.now() - (m._committingAt||0) < 20000) return;
   const tok = {}; m._committing = tok; m._committingAt = performance.now();
-  try{ await afterPlayerActionCore(m, actingPid); }
+  try{ await afterPlayerActionCore(m, actingPid, opts); }
   catch(e){ try{ console.error('[fight] afterPlayerAction failed', e); }catch(_){} }
   finally{ if(m._committing === tok) m._committing = null; }
 }
-async function afterPlayerActionCore(m, actingPid){
+async function afterPlayerActionCore(m, actingPid, opts){
   // Actions per turn (2026-10-11): with plays left this turn, the turn goes on; the round resolves once they're used
   // (or with End turn / Skip as usual).
-  { const pl = m.players[actingPid || 1]; if(pl && !pl.playedThisTurn && (pl.playsThisTurn||0) > 0 && m.engine.actionsPerTurn && m.engine.actionsPerTurn() > 1 && pl.hand.some(h=> m.engine.canPlay(pl, h.defId, h.uid))){
+  // BLOOM2 (2026-12-12): after the turn's play, a Tiny card you can still pay for keeps the turn going too (no play needed); Pass ends it
+  { const pl = m.players[actingPid || 1], tinyMore = !!(pl && pl.playedThisTurn && !(opts && opts.pass) && m.mode !== 'liveRanked' && m.mode !== 'pc' && actingPid === viewerHandPid(m) && bloom2TinyLeft(m, pl));
+    if(pl && (tinyMore || (!pl.playedThisTurn && (pl.playsThisTurn||0) > 0 && m.engine.actionsPerTurn && m.engine.actionsPerTurn() > 1 && pl.hand.some(h=> m.engine.canPlay(pl, h.defId, h.uid))))){
     m._needsCommit = false;
     fightSafe(renderBoard, 'renderBoard'); fightSafe(renderHand, 'renderHand'); fightSafe(updateControlsDisabled); fightSafe(renderHUD, 'renderHUD');
     if(m.playerArrivalEvents) waitForBoardEntrances(1400).then(()=>{ if(matchState===m) replayAiArrivalEvents(m); }); // a Pounce lands (2026-10-15)
@@ -41877,6 +41892,7 @@ function renderMatchUI(){
            bosses, spent in the Forge screen) with no live pill here to reorder yet — see the
            reply to this batch of feedback for why that one wasn't touched blind. -->
       ${itemsHudHTML(m)}
+    ${bloom2HugePill(m, me)}
     ${(()=>{ const n = m && m.engine && m.engine.actionsPerTurn ? m.engine.actionsPerTurn() : 1; if(n <= 1) return ''; const used = me.playedThisTurn ? n : (me.playsTurn === (m.round||1) - 1 ? (me.playsThisTurn||0) : 0); return `<span class="hud-pill plays-pill" title="Actions per turn: you may play ${n} cards a turn">▶ ${Math.max(0, n - used)}/${n} plays</span>`; })()}
   `;
   const tkKeep = testKitCaptureForRerender(m);
@@ -42789,7 +42805,7 @@ function showPlacementPreview(row, side){
 function syncTurnPlayedDim(m){
   try{ const el = document.querySelector('.bottom-play-row'); if(!el) return;
     const pid = m && m.players ? viewerHandPid(m) : null, me = pid != null && !m.over ? m.players[pid] : null;
-    const want = !!(me && (me.playedThisTurn || m.resolving || m._committing));
+    const want = !!(me && ((me.playedThisTurn && !bloom2TinyLeft(m, me)) /* BLOOM2: a Tiny card still to play */ || m.resolving || m._committing));
     if(el.classList.contains('is-turn-played') !== want){ void el.offsetWidth; el.classList.toggle('is-turn-played', want); } }catch(e){}
 }
 function updateControlsDisabled(){
@@ -42811,7 +42827,7 @@ function updateControlsDisabled(){
   // or the round is mid-resolve), just applied to whichever row is currently this player's own.
   const ownRowId = viewerHandPid(m)===1 ? 'rowMine' : 'rowEnemy';
   const ownRowEl = document.getElementById(ownRowId);
-  if(ownRowEl) ownRowEl.classList.toggle('row-play-disabled', me.playedThisTurn || m.resolving);
+  if(ownRowEl) ownRowEl.classList.toggle('row-play-disabled', (me.playedThisTurn && !bloom2TinyLeft(m, me)) || m.resolving); // + BLOOM2 (2026-12-12): a Tiny card still drops after the play
   // ffBtn is a persistent speed-multiplier control now (see wiring in renderMatchUI), not a
   // one-shot skip — it stays clickable regardless of m.resolving.
   const ffEl = document.getElementById('ffBtn'); if(ffEl){ ffEl.innerHTML = ffBtnLabel(m.speedMult); ffEl.title = ffBtnTitle(m.speedMult); }
@@ -45986,7 +46002,7 @@ function unplayableReason(pl, d){
   if(d.cardType==='materia') return 'Materia: for crafting only';
   if((pl.skipTurns||0) > 0) return '🔔 Stunned: you skip this turn';
   if(d.darkSummon) return (pl.darkUsed||0) >= 1 && (pl.devilry||0) >= (d.devilryCost||0) ? 'Dark Summon already used this turn' : `Need ${Math.max(0, (d.devilryCost||0) - (pl.devilry||0))} more ★ Darkness`;
-  if(pl.playedThisTurn) return 'Already played this turn';
+  if(pl.playedThisTurn) return pl.hugeLock ? TX('ui.bloom2-why-huge') /* BLOOM2 (2026-12-12) */ : 'Already played this turn';
   // 2026-10-12 (user: "When not enough lumber, say need [M-N] more lumber"): only the shortfall.
   const need = [], short = (want, have, glyph, word)=>{ if((want||0) > (have||0)) need.push(`${want - (have||0)} more ${word || glyph}`); };
   { const pr = Math.max(0, pl.pearls||0), gl = Math.max(0, (d.cost||0) - (pl.lumber||0)), gs = Math.max(0, (d.stoneCost||0) - (pl.stone||0)); // EN8 (2026-10-24): Pearls fill in for Lumber or Stone
@@ -46541,7 +46557,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
       // 2026-10-16 (user: "Sometimes the battle gets stuck"): a card already went in this turn but its round never started (see
       // afterPlayerAction): start it now instead of asking for a Pass that used to do nothing.
       if(pl.playedThisTurn && m._needsCommit && !m._committing && !m.resolving && m.mode!=='liveRanked' && m.mode!=='pc'){ afterPlayerAction(activePid); return; }
-      const why = pl.playedThisTurn ? 'One play per turn. Press Pass turn to fight.'
+      const why = pl.playedThisTurn ? (pl.hugeLock ? TX('ui.bloom2-why-huge') /* BLOOM2 (2026-12-12) */ : 'One play per turn. Press Pass turn to fight.')
         : (d && (d.cost||0) > (pl.lumber||0)) ? `${d.name}: need ${d.cost - (pl.lumber||0)} more 🪵 Lumber. Drop a card on the Graveyard for +1.` : null;
       if(why && Date.now() - (m._denyToastAt||0) > 2500){ m._denyToastAt = Date.now(); battleToast(why, 'warn'); }
     }catch(e){}
@@ -46587,6 +46603,9 @@ async function playCardByUid(uid, side, dropPoint, popts){
   }catch(e){ try{ console.error('[fight] play presentation failed', e); }catch(_){} }
   // A field card is a free extra action (2026-10-09): the turn goes on, so you can still play a unit.
   if(isFieldPlay){ fightSafe(renderBoard); fightSafe(renderHand); fightSafe(updateControlsDisabled); fightSafe(renderHUD); fightSafe(renderMatchUI); return; }
+  // BLOOM2 (2026-12-12): a Tiny card uses no play: the turn goes on while the turn's play is still free or another Tiny card can follow
+  { const pe = events.find(ev=> ev.type === 'play'), pl = m.players[activePid]; if(pe && bloom2IsTiny(pe.defId) && pl && (!pl.playedThisTurn || bloom2TinyLeft(m, pl)) && m.mode !== 'liveRanked'){
+    m._needsCommit = false; fightSafe(renderBoard); fightSafe(renderHand); fightSafe(updateControlsDisabled); fightSafe(renderHUD); fightSafe(renderMatchUI); return; } }
   await afterPlayerAction(activePid);
   if(playEv) fightSafe(()=> maybeEmote(playEv.uid, 'summon'));
   if(playEv) fightSafe(()=> maybeSpeak(playEv.uid, 'onSummon')); // item 8's speech framework — board has rendered by now, see afterPlayerAction above
@@ -47173,7 +47192,7 @@ async function autoplayStep(){
       try{ carryLooksAfterPlays(m, 1, handBefore, ev); }catch(e){} // 2026-10-17: an auto-played Shiny/skinned copy keeps its look (carryCardLook)
       fightSafe(()=> ui16AutoHandFx(m, handBefore, ev), 'ui16AutoHandFx'); // UI16 (2026-11-02, owner note 10): the pitch flies to your Graveyard, the play from your hand
       ev.forEach(e=>{ try{ pushLog(e); renderVfxForEvent(e); }catch(_){} }); renderBoard(); renderHand(); renderHUD(); await sleep(Math.round(500 / Math.max(1, m.speedMult||1))); }
-    if(matchState === m && m.autoplay && !m.over && !m.resolving) await afterPlayerAction(1);
+    if(matchState === m && m.autoplay && !m.over && !m.resolving) await afterPlayerAction(1, {pass: true}); // + BLOOM2 (2026-12-12): Auto-play's turn ends here (its Tiny cards are down)
   }catch(e){} finally{ m._autoBusy = false; }
 }
 bwLoop(()=>{ try{ autoplayStep(); }catch(e){} }, 900, ()=> !!matchState); // 2026-11-18 (package ENG51, after POLL1): only while a match exists, none while hidden. POLL1 found gating it changed tests/e5det's raid fights: Auto-play took your Turn 1 under the raid's VS screen, before the allies' opening play (now it waits for them: _alliesOpening)
@@ -47316,7 +47335,7 @@ async function skipTurn(){
     if(!m.liveReplaying && activePlayerId(m)!==m.liveMySeat) return; // host acting out of its own turn
   }
   const activePid = activePlayerId(m);
-  await afterPlayerAction(activePid);
+  await afterPlayerAction(activePid, {pass: true}); // BLOOM2 (2026-12-12): Pass ends the turn even with a Tiny card left
 }
 // 2026-10-12 (user: "I want to know how much resources the enemy owns as well... display it on the field itself"; then
 // "The enemy's lumber should appear on the top right instead"): yours sit on the field's bottom-left, the enemy's top-right. Your pills keep their ids so the gain floats still fly to them; the enemy's get an "Enemy" suffix.
@@ -47414,6 +47433,7 @@ function renderHUD(){
     <!-- 2026-09-30: zero-value pills hidden entirely now, mirrors renderMatchUI's own copy above
          — see that copy's comment for the full why. -->
     ${itemsHudHTML(m)}
+    ${bloom2HugePill(m, me)}
     ${(()=>{ const n = m && m.engine && m.engine.actionsPerTurn ? m.engine.actionsPerTurn() : 1; if(n <= 1) return ''; const used = me.playedThisTurn ? n : (me.playsTurn === (m.round||1) - 1 ? (me.playsThisTurn||0) : 0); return `<span class="hud-pill plays-pill" title="Actions per turn: you may play ${n} cards a turn">▶ ${Math.max(0, n - used)}/${n} plays</span>`; })()}
     ${eng23BrambleActsHTML(m) /* ENG23 (2026-11-04): Feed / Aimed Bolt */}
     `;
@@ -53419,6 +53439,7 @@ function logText(ev){
           herbBane: ()=> TX('ui.eng28-herb-log', {name: nm(ev.targetDefId), n: ev.amount}) /* ENG28 (2026-11-07): Poison stacks, no damage */, castleSpawn: ()=> `🏰 ${ev.amount > 1 ? ev.amount + '× ' : ''}${nm(ev.targetDefId)} ${ev.amount > 1 ? 'pour' : 'slips'} out of the bramble.`}[ev.kind];
         if(castleTxt) return {cls: ev.kind==='herbHeal' ? 'heal' : '', text: castleTxt()}; }
       if(ev.kind === 'ctxSkill') return null; // 2026-12-02 (LEADER1): the pip shows it
+      if(ev.kind === 'hugeLock') return {cls:'', text: TX('ui.bloom2-log-huge', {name: nm(ev.targetDefId)})}; // BLOOM2 (2026-12-12)
       if(ev.kind === 'exposedHit') return {cls:'', text:`🎯 ${nm(ev.targetDefId)} is Exposed: ${ev.crit === false ? 'the swing had crit already' : 'a crit'}, 1 counter used${ev.amount ? ` (${ev.amount} left)` : ' (none left)'}.`}; // 2026-10-15; a crit per counter (2026-10-16)
       if(ev.kind === 'creativity') return {cls:'', text:TX('ui.creativity-log', {who: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount||1})}; // Creative N (2026-10-18)
       if(ev.kind === 'prayer') return ev.offering ? {cls:'', text:TX('ui.prayer-offer-log', {name: nm(ev.targetDefId)})} : null; // Prayer tokens (2026-10-19): the badge shows the per-turn ones
@@ -59356,6 +59377,7 @@ function renderVfxForEvent(ev){
     const el = boardCardEl(ev.targetUid);
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];
     en20StatusFx(ev, el, rc); // ENG20 (2026-11-02): water, fire, Burn, the roll, Glean, Lumber Feast, the Crosswind
+    if(ev.kind==='hugeLock') bloom2HugeLockFx(ev, el); // BLOOM2 (2026-12-12): a Huge unit took this turn's play
     if(ev.kind==='poison'){ if(ev.via === 'barbs' && SoundKit.barbsSting) SoundKit.barbsSting(); else SoundKit.poisonApply(); /* 2026-12-09 (package VFXH): Poison Barbs' sting (SFX4's cue, which waited on a Thorns event barbs never send); its look is FX.V.barbsPrick */ if(el) floatText(el, TX('ui.en7-float-poison', {n: ev.amount}), 'poison') /* EN7 (2026-10-24, owner 13:12 #7): "🤢N", was "+N☠"; PL2 (2026-10-25, owner 00:02 #4): "☠N" */; if(rc) rc.poison = (rc.poison||0) + ev.amount; }
     // 2026-10-14 (fourth pass): a freeze counter melts (the snowflakes fade with the last one), Nullify, Sacrifice.
     if(ev.kind==='thaw'){ try{ SoundKit.thawTone(); }catch(e){} if(rc) rc.frozen = Math.max(0, ev.left|0); if(el && !ev.left) floatText(el, '❄ Thawed', 'heal'); updateCardStatusDisplay(ev.targetUid); }

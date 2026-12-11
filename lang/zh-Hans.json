@@ -5419,5 +5419,17 @@
  "Blooms when all hold, or when any one holds": "全部满足时花开，或任一满足时花开",
  "All (&)": "全部 (&)",
  "Any (or)": "任一 (或)",
- "Lumber it pays to bloom (0: none)": "花开需支付的木材（0：无）"
+ "Lumber it pays to bloom (0: none)": "花开需支付的木材（0：无）",
+ "Tiny": "微型",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "打出它不占用你的出牌：每回合可打出任意张微型卡，只要木材足够。",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "仍需支付费用。可在本回合出牌之前或之后打出，或在被巨型卡占用的回合打出。",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "占据2个格子，并占用你下回合的出牌。仍是一个单位：一份生命，一次行动。",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "在此棋盘上只占1个格子。它也占用你下回合的出牌。",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "需要旁边有一个空格（先选外侧）。面对任一半的敌人都会攻击它；它攻击面对自身格子的敌人，否则攻击另一半前方的敌人。它无法被移动。打出它后的下一回合你不能出牌（微型卡和场地卡仍可打出）。",
+ "No play this turn": "本回合无法出牌",
+ "No play next turn": "下回合无法出牌",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "巨型卡会占用下一回合的出牌。微型卡和场地卡仍可打出。",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "你的巨型单位占用了本回合的出牌。微型卡仍可打出。",
+ "{name} is Huge: it takes this turn's play.": "{name} 是巨型单位：它占用本回合的出牌。",
+ "Your Huge unit took this turn's play": "你的巨型单位占用了本回合的出牌"
 }

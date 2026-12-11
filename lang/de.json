@@ -5418,5 +5418,17 @@
  "Blooms when all hold, or when any one holds": "Blüht, wenn alle gelten oder wenn eine gilt",
  "All (&)": "Alle (&)",
  "Any (or)": "Eine (oder)",
- "Lumber it pays to bloom (0: none)": "Holz, das sie für die Blüte zahlt (0: keins)"
+ "Lumber it pays to bloom (0: none)": "Holz, das sie für die Blüte zahlt (0: keins)",
+ "Tiny": "Winzig",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "Sie zu spielen verbraucht keinen Zug: Spiele so viele Winzig-Karten pro Runde, wie dein Holz erlaubt.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "Ihre Kosten zahlst du trotzdem. Spiele sie vor oder nach deinem Zug der Runde oder in einer Runde, die eine Riesig-Karte belegt.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "Belegt 2 Felder und auch deinen Zug der nächsten Runde. Eine Einheit: ein Leben, ein Zug.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "Auf diesem Brett belegt sie 1 Feld. Sie belegt auch deinen Zug der nächsten Runde.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "Braucht ein freies Feld daneben (zuerst das äußere). Ein Gegner vor einer der Hälften trifft sie; sie schlägt den vor ihrem eigenen Feld, sonst vor der anderen Hälfte. Sie kann nicht bewegt werden. In der Runde nach dem Ausspielen hast du keinen Zug (Winzig- und Feldkarten gehen noch).",
+ "No play this turn": "Kein Zug diese Runde",
+ "No play next turn": "Kein Zug nächste Runde",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Eine Riesig-Karte belegt den Zug der nächsten Runde. Winzig- und Feldkarten gehen noch.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "Deine Riesig-Einheit hat den Zug dieser Runde belegt. Winzig-Karten gehen noch.",
+ "{name} is Huge: it takes this turn's play.": "{name} ist Riesig: Sie belegt den Zug dieser Runde.",
+ "Your Huge unit took this turn's play": "Deine Riesig-Einheit hat den Zug dieser Runde belegt"
 }

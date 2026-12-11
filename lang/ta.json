@@ -5421,5 +5421,17 @@
  "Blooms when all hold, or when any one holds": "அனைத்தும் பொருந்தும்போது, அல்லது ஏதேனும் ஒன்று பொருந்தும்போது மலரும்",
  "All (&)": "அனைத்தும் (&)",
  "Any (or)": "ஏதேனும் (அல்லது)",
- "Lumber it pays to bloom (0: none)": "மலர செலுத்தும் மரம் (0: இல்லை)"
+ "Lumber it pays to bloom (0: none)": "மலர செலுத்தும் மரம் (0: இல்லை)",
+ "Tiny": "சிறிய",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "இதை விளையாடுவது உங்கள் நகர்வைப் பயன்படுத்தாது: உங்கள் மரம் அனுமதிக்கும் அளவு சிறிய அட்டைகளை ஒரு முறையில் விளையாடலாம்.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "அதன் விலையை நீங்கள் செலுத்த வேண்டும். உங்கள் நகர்வுக்கு முன்னோ பின்னோ, அல்லது பிரம்மாண்ட அட்டை எடுத்த முறையிலோ விளையாடலாம்.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "2 இடங்களையும் உங்கள் அடுத்த முறையின் நகர்வையும் எடுக்கும். ஒரே அலகு: ஒரு உயிர், ஒரு முறை.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "இந்தப் பலகையில் இது 1 இடம் மட்டுமே எடுக்கும். உங்கள் அடுத்த முறையின் நகர்வையும் எடுக்கும்.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "அருகில் ஒரு காலி இடம் தேவை (வெளிப்புறம் முதலில்). எந்தப் பாதியை எதிர்கொள்ளும் எதிரியும் அதைத் தாக்கும்; அது தன் இடத்தை எதிர்கொள்பவரை, இல்லையெனில் மறுபாதியைத் தாக்கும். அதை நகர்த்த முடியாது. அதை விளையாடிய அடுத்த முறையில் உங்களுக்கு நகர்வு இல்லை (சிறிய மற்றும் கள அட்டைகள் செல்லும்).",
+ "No play this turn": "இந்த முறை நகர்வு இல்லை",
+ "No play next turn": "அடுத்த முறை நகர்வு இல்லை",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "பிரம்மாண்ட அட்டை அடுத்த முறையின் நகர்வை எடுக்கும். சிறிய மற்றும் கள அட்டைகள் செல்லும்.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "உங்கள் பிரம்மாண்ட அலகு இந்த முறையின் நகர்வை எடுத்தது. சிறிய அட்டைகள் செல்லும்.",
+ "{name} is Huge: it takes this turn's play.": "{name} பிரம்மாண்டம்: இந்த முறையின் நகர்வை எடுக்கும்.",
+ "Your Huge unit took this turn's play": "உங்கள் பிரம்மாண்ட அலகு இந்த முறையின் நகர்வை எடுத்தது"
 }

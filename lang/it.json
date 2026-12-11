@@ -5420,5 +5420,17 @@
  "Blooms when all hold, or when any one holds": "Fiorisce quando valgono tutte, o quando ne vale una",
  "All (&)": "Tutte (&)",
  "Any (or)": "Una (o)",
- "Lumber it pays to bloom (0: none)": "Legname che paga per fiorire (0: nessuno)"
+ "Lumber it pays to bloom (0: none)": "Legname che paga per fiorire (0: nessuno)",
+ "Tiny": "Minuscolo",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "Giocarla non usa la tua giocata: gioca quante carte Minuscole il tuo Legname consente.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "Ne paghi comunque il costo. Giocala prima o dopo la giocata del turno, o in un turno preso da una carta Enorme.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "Occupa 2 caselle e anche la tua giocata del turno dopo. Un’unità sola: una Salute, un turno.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "Su questo campo occupa 1 casella. Occupa anche la tua giocata del turno dopo.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "Serve una casella libera accanto (prima quella esterna). Un nemico di fronte a una delle due metà la colpisce; lei colpisce quello di fronte alla sua casella, altrimenti all’altra metà. Non può essere spostata. Il turno dopo averla giocata non hai giocate (le carte Minuscole e di campo restano giocabili).",
+ "No play this turn": "Nessuna giocata ora",
+ "No play next turn": "Nessuna giocata al prossimo",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Una carta Enorme prende la giocata del turno dopo. Le carte Minuscole e di campo restano giocabili.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "La tua unità Enorme ha preso la giocata di questo turno. Le carte Minuscole restano giocabili.",
+ "{name} is Huge: it takes this turn's play.": "{name} è Enorme: prende la giocata di questo turno.",
+ "Your Huge unit took this turn's play": "La tua unità Enorme ha preso la giocata di questo turno"
 }

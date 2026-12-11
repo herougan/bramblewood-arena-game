@@ -4101,11 +4101,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-prepare": "When played, a random waiting ally loses {n} Wait.",
   "ui.sk-prepare-codex": "Only an ally still Waiting is picked, never itself. Wait never drops below 0.",
   "ui.skn-huge": "Huge",
-  "ui.sk-huge": "Takes 2 slots. One unit: one Health, one turn.",
-  "ui.sk-huge-codex": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.",
+  "ui.sk-huge": "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.",
+  "ui.sk-huge-codex": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).",
   "ui.coin1-coin": "Coin: this side strikes first this round, and its skills go first on a tie.",
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
-  "ui.sk-huge-one": "On this board it takes 1 slot.",
+  "ui.sk-huge-one": "On this board it takes 1 slot. It takes your next turn's play too.",
   "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
   "ui.nav3-road": "Road",
   "ui.nav3-cards": "Cards",
@@ -4265,7 +4265,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.bloom2-mode": "Blooms when all hold, or when any one holds",
   "ui.bloom2-all": "All (&)",
   "ui.bloom2-any": "Any (or)",
-  "ui.bloom2-lumber-tip": "Lumber it pays to bloom (0: none)"
+  "ui.bloom2-lumber-tip": "Lumber it pays to bloom (0: none)",
+  "ui.skn-tiny": "Tiny",
+  "ui.sk-tiny": "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.",
+  "ui.sk-tiny-codex": "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.",
+  "ui.bloom2-huge-pill": "No play this turn",
+  "ui.bloom2-huge-next-pill": "No play next turn",
+  "ui.bloom2-huge-pill-tip": "A Huge card takes the play of the turn after it. Tiny and field cards still play.",
+  "ui.bloom2-toast-huge": "🦣 Your Huge unit took this turn's play. Tiny cards still play.",
+  "ui.bloom2-log-huge": "🦣 {name} is Huge: it takes this turn's play.",
+  "ui.bloom2-why-huge": "Your Huge unit took this turn's play"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

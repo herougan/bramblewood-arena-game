@@ -5419,5 +5419,17 @@
  "Blooms when all hold, or when any one holds": "Namumulaklak kapag tumutugon lahat, o kapag kahit isa",
  "All (&)": "Lahat (&)",
  "Any (or)": "Kahit isa (o)",
- "Lumber it pays to bloom (0: none)": "Kahoy na ibabayad para mamulaklak (0: wala)"
+ "Lumber it pays to bloom (0: none)": "Kahoy na ibabayad para mamulaklak (0: wala)",
+ "Tiny": "Maliit",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "Hindi nito ginagamit ang tira mo: maglaro ng kahit ilang Maliit na card bawat turno hangga't kaya ng Kahoy mo.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "Babayaran mo pa rin ang halaga nito. Laruin ito bago o pagkatapos ng tira mo, o sa turnong kinuha ng Higanteng card.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "Sumasakop ng 2 puwesto at pati ng tira mo sa susunod na turno. Isang unit: isang Buhay, isang turno.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "Sa board na ito, 1 puwesto lang ang sakop nito. Kinukuha rin nito ang tira mo sa susunod na turno.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "Kailangan ng bakanteng puwesto sa tabi (ang nasa labas muna). Tatamaan ito ng kalabang nakaharap sa alinmang kalahati; tinatamaan nito ang nasa harap ng sariling puwesto, kung wala ay ang sa kabilang kalahati. Hindi ito maililipat. Sa turno pagkatapos mo itong laruin, wala kang tira (puwede pa rin ang Maliit at field card).",
+ "No play this turn": "Walang tira ngayong turno",
+ "No play next turn": "Walang tira sa susunod",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Kinukuha ng Higanteng card ang tira sa susunod na turno. Puwede pa rin ang Maliit at field card.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "Kinuha ng Higanteng unit mo ang tira ngayong turno. Puwede pa rin ang Maliit na card.",
+ "{name} is Huge: it takes this turn's play.": "Higante ang {name}: kinukuha nito ang tira ngayong turno.",
+ "Your Huge unit took this turn's play": "Kinuha ng Higanteng unit mo ang tira ngayong turno"
 }

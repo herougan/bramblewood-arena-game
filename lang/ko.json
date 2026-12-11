@@ -5421,5 +5421,17 @@
  "Blooms when all hold, or when any one holds": "모두 맞을 때, 또는 하나라도 맞을 때 개화",
  "All (&)": "모두 (&)",
  "Any (or)": "하나 (또는)",
- "Lumber it pays to bloom (0: none)": "개화에 내는 목재 (0: 없음)"
+ "Lumber it pays to bloom (0: none)": "개화에 내는 목재 (0: 없음)",
+ "Tiny": "소형",
+ "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.": "내도 플레이를 쓰지 않아요: 목재가 허락하는 만큼 소형 카드를 한 턴에 몇 장이든 낼 수 있어요.",
+ "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.": "비용은 내야 해요. 그 턴의 플레이 전후, 또는 거대 카드가 가져간 턴에도 낼 수 있어요.",
+ "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.": "칸 2개와 다음 턴의 플레이까지 차지해요. 유닛은 하나: 체력 하나, 행동 한 번.",
+ "On this board it takes 1 slot. It takes your next turn's play too.": "이 판에서는 칸 1개만 차지해요. 다음 턴의 플레이도 차지해요.",
+ "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).": "옆에 빈칸이 하나 필요해요(바깥쪽 먼저). 어느 쪽 절반을 마주한 적이든 이 유닛을 공격해요. 자기 칸을 마주한 적을, 없으면 다른 절반의 적을 공격해요. 옮길 수 없어요. 낸 다음 턴에는 플레이할 수 없어요(소형 카드와 필드 카드는 낼 수 있어요).",
+ "No play this turn": "이번 턴 플레이 없음",
+ "No play next turn": "다음 턴 플레이 없음",
+ "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "거대 카드는 다음 턴의 플레이를 차지해요. 소형 카드와 필드 카드는 낼 수 있어요.",
+ "Your Huge unit took this turn's play. Tiny cards still play.": "거대 유닛이 이번 턴의 플레이를 차지했어요. 소형 카드는 낼 수 있어요.",
+ "{name} is Huge: it takes this turn's play.": "{name}은(는) 거대: 이번 턴의 플레이를 차지해요.",
+ "Your Huge unit took this turn's play": "거대 유닛이 이번 턴의 플레이를 차지했어요"
 }
