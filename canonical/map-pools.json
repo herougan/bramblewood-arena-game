@@ -165,7 +165,9 @@
   "2026-12-10 RD34 m21 (Map 27) cards: + scree-goat (your sheet's Quiet Summit: Mountain Goat, Map 27's Smoke Bomb carrier; stays on m22 and its decks until RD3's deck swap; owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-10 RD34 mbb (Map 35) cards: + rainmaker-frog (Map 28's Rainmaker carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-10 RD8 my (Map 18) cards: + bolas-spider (Map 18's Web carrier, SKDIST3 row 18 Pack, Sturdy, Web and its Bola special; was a Pack 5 extra on no list (RD2 open item: \"Needs an orb-weaver or the Bolas Spider on 18\"))",
-  "2026-12-10 RD34 m3 (Map 29) cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")"
+  "2026-12-10 RD34 m3 (Map 29) cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
+  "2026-12-11 CARDNEW2 mjr cards: + mad-hatterpillar (new card, Map 36 Jungle River; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
+  "2026-12-11 CARDNEW2 mh cards: + green-shield-bug (new card, Map 9 The Briar Glade; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")"
  ],
  "maps": {
   "m1": {
@@ -498,7 +500,8 @@
     "hedgerow-shrew",
     "terrier-pup",
     "land-tiller",
-    "roe-deer"
+    "roe-deer",
+    "green-shield-bug"
    ],
    "submaps": {},
    "special": []
@@ -1276,7 +1279,8 @@
     "vampire-bat-nurse",
     "glass-frog",
     "giant-otter",
-    "river-dolphin"
+    "river-dolphin",
+    "mad-hatterpillar"
    ],
    "submaps": {},
    "special": []
