@@ -2369,7 +2369,7 @@ Object.keys(SKNEW1_TOK).forEach(k=>{
   sk1Patch(PASSIVE_DEFS, k, patch); const p = PASSIVE_DEFS.find(x=> x.key === k), i = SKILL_DEFS.findIndex(x=> x.key === k); if(p && i >= 0) SKILL_DEFS[i] = passiveToSkillDef(p);
   SKILL_TEXT[k] = (v, n, e)=> sknew1TokText(k, v, e); if(SKILL_TEXT[k] && oldText && k !== 'haste' && k !== 'enfeeble' && k !== 'harden' && k !== 'embolden') SKILL_TEXT[hitKey] = oldText;
   SKILL_ICON[hitKey] = SKILL_ICON[k] || '✦'; });
-const SKNEW1_DARTS = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_N = {dart:2, poisonDart:3, iceDart:1, fireDart:3, serratedDart:3};
+const SKNEW1_DARTS = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_N = {dart:2, poisonDart:3, iceDart:2, fireDart:5, serratedDart:3};
 const SKNEW1_BLASTS = {blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock'};
 const SKNEW1_DART_TX = {dart:[()=> TX('ui.skn-sleep-dart'), n=> TX('ui.sk-dart-sleep', {n})], poisonDart:[()=> TX('ui.skn-poison-dart'), n=> TX('ui.sk-dart-poison', {n})], iceDart:[()=> TX('ui.skn-ice-dart'), n=> TX('ui.sk-dart-ice', {n})],
   fireDart:[()=> TX('ui.skn-fire-dart'), n=> TX('ui.sk-dart-fire', {n})], serratedDart:[()=> TX('ui.skn-serrated-dart'), n=> TX('ui.sk-dart-serrated', {n})]};
@@ -2881,7 +2881,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '79a622bd3bf9', BUILD_CARD_HASH = '9f8d0e5df8965fe8f9cf9f7c87360683b014d0913838032cf98d1339a7df2a55';
+const BUILD_ID = '208997da56d7', BUILD_CARD_HASH = '9f8d0e5df8965fe8f9cf9f7c87360683b014d0913838032cf98d1339a7df2a55';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -15320,7 +15320,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.2d68a40492.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.00768a83b9.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }

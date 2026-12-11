@@ -388,8 +388,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   opts = opts || {};
   const recordEvents = !!opts.recordEvents;
   // SKNEW1 (2026-12-12): the new skills' fixed numbers (rules in the "Package SKNEW1" block). Dart N defaults per kind (SKILLRULE1: clearly strong
-  // at Level 1): Sleep 2 (the owner's), Poison 3, Ice 1 (Freeze rounds), Fire 3 (Burn), Serrated 3 (Bleed). Blast: every 2nd Ready upkeep.
-  const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 1, fireDart: 3, serratedDart: 3}};
+  // at Level 1; measured worth in stat points): Sleep 2 (the owner's; 3.6), Poison 3 (6.4), Ice 2 (Frozen rounds; 4.2, Ice 1 read 2.8), Fire 5 (Burn; 2.6,
+  // Fire 3 read 1.7: Burn is 1 a round), Serrated 3 (Bleed; 4.3). Blast: every 2nd Ready upkeep.
+  const SKNEW1 = {hibernateRounds: 2, hibernateGain: 1, blastEvery: 2, dartN: {dart: 2, poisonDart: 3, iceDart: 2, fireDart: 5, serratedDart: 3}};
   // ENG38 (2026-11-09, owner 21:36 on ENG37-1: "Never have prioritised targeting, alwayes default to randomign"): when a hit, shot or skill
   // has several units to choose from, it picks one at random (the fight's seeded RNG). A skill whose own text names its rule (the most hurt,
   // the most Attack, the nearest ...) keeps that rule, and only its ties are random now (were: left first, first listed, the newest). Each

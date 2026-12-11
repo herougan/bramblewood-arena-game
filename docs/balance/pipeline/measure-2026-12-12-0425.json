@@ -1,0 +1,63 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-11T20:25:41.472Z",
+ "finished": "2026-12-11T20:26:12.460Z",
+ "durationSec": 31,
+ "args": [
+  "--skills",
+  "serratedDart=3",
+  "--fights",
+  "200,400",
+  "--force"
+ ],
+ "head": "e711f15a6",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "c4cec0de94c7",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "serratedDart=3"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 1,
+  "fights saved": 200,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "serratedDart=3",
+   "field": "worth",
+   "old": "-",
+   "new": "4.3316 [3.7853, 5.5173] at 200 fights, price on carriers 2.7"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "serratedDart=3",
+   "why": "under-priced: worth 4.3316 against 2.7 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-12-0425.json"
+}

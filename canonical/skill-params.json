@@ -1445,7 +1445,7 @@
    "number": 2,
    "stat": null,
    "ability": null,
-   "about": "SKNEW1 (2026-12-12, decision SKMAP1-1 a): Dart N, Arrow's one-shot form. When played, one shot (no damage) that leaves N tokens of its kind: the plain key is Sleep Dart (Sleep N); type poison = N Poison, ice = Frozen N rounds, fire = N Burn, serrated = N Bleed. Defaults (engine SKNEW1.dartN): Sleep 2, Poison 3, Ice 1, Fire 3, Serrated 3."
+   "about": "SKNEW1 (2026-12-12, decision SKMAP1-1 a): Dart N, Arrow's one-shot form. When played, one shot (no damage) that leaves N tokens of its kind: the plain key is Sleep Dart (Sleep N); type poison = N Poison, ice = Frozen N rounds, fire = N Burn, serrated = N Bleed. Defaults (engine SKNEW1.dartN): Sleep 2, Poison 3, Ice 2, Fire 5, Serrated 3."
   },
   "blast": {
    "params": {},

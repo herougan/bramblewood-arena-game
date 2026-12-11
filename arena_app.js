@@ -3732,7 +3732,7 @@ Object.keys(SKNEW1_TOK).forEach(k=>{
   sk1Patch(PASSIVE_DEFS, k, patch); const p = PASSIVE_DEFS.find(x=> x.key === k), i = SKILL_DEFS.findIndex(x=> x.key === k); if(p && i >= 0) SKILL_DEFS[i] = passiveToSkillDef(p);
   SKILL_TEXT[k] = (v, n, e)=> sknew1TokText(k, v, e); if(SKILL_TEXT[k] && oldText && k !== 'haste' && k !== 'enfeeble' && k !== 'harden' && k !== 'embolden') SKILL_TEXT[hitKey] = oldText;
   SKILL_ICON[hitKey] = SKILL_ICON[k] || '✦'; });
-const SKNEW1_DARTS = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_N = {dart:2, poisonDart:3, iceDart:1, fireDart:3, serratedDart:3}; // the engine's SKNEW1.dartN
+const SKNEW1_DARTS = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_N = {dart:2, poisonDart:3, iceDart:2, fireDart:5, serratedDart:3}; // the engine's SKNEW1.dartN
 const SKNEW1_BLASTS = {blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock'};
 // each kind's name and line (literal keys, so the text checks find them)
 const SKNEW1_DART_TX = {dart:[()=> TX('ui.skn-sleep-dart'), n=> TX('ui.sk-dart-sleep', {n})], poisonDart:[()=> TX('ui.skn-poison-dart'), n=> TX('ui.sk-dart-poison', {n})], iceDart:[()=> TX('ui.skn-ice-dart'), n=> TX('ui.sk-dart-ice', {n})],

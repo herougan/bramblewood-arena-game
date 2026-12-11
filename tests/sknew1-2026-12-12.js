@@ -39,7 +39,7 @@ const run = (A, B, nR, seed)=> H.runBoard({defs, seed: seed || 3, rounds: nR || 
 const fx = (ev, kind, att)=> ev.filter(x=> x.type === 'statusFx' && x.kind === kind && (!att || x.attDefId === att));
 
 // ================= 1. Dart =================
-{ const want = {'k-dart': t=> t.asleep === 2, 'k-pdart': t=> t.poison === 3, 'k-idart': t=> t.frozen === 1, 'k-fdart': t=> t.burn === 3, 'k-sdart': t=> t.bleed === 3};
+{ const want = {'k-dart': t=> t.asleep === 2, 'k-pdart': t=> t.poison === 3, 'k-idart': t=> t.frozen === 2, 'k-fdart': t=> t.burn === 5, 'k-sdart': t=> t.bleed === 3};
   Object.keys(want).forEach(k=>{ const {e, P} = mk(5); const ev = []; play(e, P, 2, 'k-tgt', 'left', ev); play(e, P, 1, k, 'left', ev); const t = one(P[2], 'k-tgt');
     ok(ev.some(x=> x.type === 'arrow' && x.dart && x.uid === one(P[1], k).uid) && want[k](t) && t.hp === 30, `1. ${k}: one dart as it is played, its token with the default N, no damage`); });
   { const {e, P} = mk(5); const ev = []; play(e, P, 1, 'k-dart', 'left', ev); ok(!ev.some(x=> x.type === 'arrow'), '1. no enemy unit: no dart'); }
