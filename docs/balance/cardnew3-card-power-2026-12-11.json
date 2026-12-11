@@ -1,0 +1,92 @@
+{
+ "note": "2026-12-11 (package CARDNEW3): node tools/card_balance.js 100 --only=carrion-fly-swarm, before (2/5 Flying, Swarm, Carrion 2) and after (1/1 Flying, Swarm, Bloom (Another dies)); rare band 52-75 on the basic win rate",
+ "games": 100,
+ "before": {
+  "id": "carrion-fly-swarm",
+  "name": "Carrion Fly",
+  "rarity": "rare",
+  "cost": 0,
+  "wait": 1,
+  "attack": 2,
+  "health": 5,
+  "skills": [
+   "flying",
+   "swarm",
+   "carrion"
+  ],
+  "winRate": 94,
+  "advRate": 26,
+  "played": 100,
+  "games": 100,
+  "playedShare": 1,
+  "wins": 94,
+  "winRateAll": 94,
+  "adv": {
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 26,
+   "rateAll": 26
+  },
+  "band": [
+   52,
+   75
+  ],
+  "verdict": "strong",
+  "locked": true,
+  "source": "pack",
+  "startsAt0": false,
+  "budget": {
+   "N": 20.69,
+   "S": 5.81,
+   "x1": 18.9,
+   "x2": 20.34,
+   "N2": 63.47,
+   "ok": true
+  }
+ },
+ "after": {
+  "id": "carrion-fly-swarm",
+  "name": "Carrion Fly",
+  "rarity": "rare",
+  "cost": 0,
+  "wait": 1,
+  "attack": 1,
+  "health": 1,
+  "skills": [
+   "flying",
+   "swarm",
+   "bloomCopy"
+  ],
+  "winRate": 71,
+  "advRate": 9,
+  "played": 100,
+  "games": 100,
+  "playedShare": 1,
+  "wins": 71,
+  "winRateAll": 71,
+  "adv": {
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 9,
+   "rateAll": 9
+  },
+  "band": [
+   52,
+   75
+  ],
+  "verdict": "ok",
+  "locked": true,
+  "source": "pack",
+  "startsAt0": false,
+  "budget": {
+   "N": 20.69,
+   "S": 10.09,
+   "x1": 20.37,
+   "x2": 26.64,
+   "N2": 63.47,
+   "ok": true
+  }
+ }
+}
