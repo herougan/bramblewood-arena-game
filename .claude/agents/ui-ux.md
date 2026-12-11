@@ -57,3 +57,5 @@ Both widths viewed (light, and dark if colours changed), texts translated in all
 
 ## Report (under 15 lines)
 Player-visible change; files touched; shots viewed (names); the runner's line (passed / failed / cached); anything not checked; owner calls for `docs/decisions.json`.
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

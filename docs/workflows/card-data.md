@@ -31,6 +31,7 @@ Designing or redesigning a card's stats, skills and Level 0-10 table: follow the
 ## Checks (cheapest first)
 1. `python3 -c "import json;json.load(open('canonical/cards.json'))"` and the build.
 2. `node tests/run.js --only 'card-pass|card-pool|i18n-cards|easter|integrity'`.
+2b. `bash tools/tests_for_cards.sh <changed card ids>`: the tests that name those cards; run the `--only` line it prints (RETRO1, 2026-12-11: tests pinned to old card data otherwise surface only in the full run).
 3. `node tests/card-matrix.js`: new cards show up as "new" diffs. Accept them with `--update` once per release batch, not per package.
 
 ## Done when

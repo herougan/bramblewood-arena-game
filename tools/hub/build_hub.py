@@ -108,6 +108,9 @@ import hub5x_data as HX
 # 4) Decisions (2026-10-08): docs/decisions.json is the source; decisions.md is regenerated from it. The hub carries the open (YET) ones only (owner 11-10).
 _dec_path = os.path.join(ROOT, 'docs', 'decisions.json')
 DECISIONS = json.load(open(_dec_path, encoding='utf-8')) if os.path.exists(_dec_path) else {'items': []}
+# 2026-12-11 (RETRO1): an unknown decision group was committed twice ("tech" 12-09, "art" 12-11) because tests/hubdec1 runs after the commit; stop here, before it
+_bad = [(i.get('id'), i.get('group')) for i in DECISIONS.get('items', []) if i.get('group') not in ('game', 'architecture', 'finance')]
+if _bad: sys.exit('decisions.json: group must be game / architecture / finance: ' + ', '.join(f'{a} has "{b}"' for a, b in _bad))
 def _dec_md(d):
     out = ['# Bramblewood Arena — Decisions', '', '_Generated from `decisions.json` (' + d.get('updated','') + '). The hub has a searchable, filterable version: YET (waiting on you) and DONE._', '']
     for st, title in (('YET', 'Waiting on you'), ('DONE', 'Decided')):

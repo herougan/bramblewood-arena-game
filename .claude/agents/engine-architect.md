@@ -48,3 +48,5 @@ Rules: `bramblewood-engine.js`. Player wording: `bramblewood-texts.js`. Prices: 
 
 ## Report (under 15 lines)
 The rule as a player sees it (one line per skill or keyword); files; tests added; the runner's line (passed / failed / cached); golden diffs and why; whether the CPU or the road moves; owner calls filed.
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

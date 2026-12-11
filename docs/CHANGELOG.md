@@ -1,3 +1,9 @@
+## 2026-12-11 Package RETRO1 - the retro's four checks
+- `tools/hub/build_hub.py` stops on a decision group other than game / architecture / finance (a bad group was committed twice: "tech" 12-09, "art" 12-11).
+- `docs/workflows/balance.md`: never bend a rule to get green (owner-card list only for the owner's cards, no test exemptions, a price-tool refusal becomes a decision).
+- `tools/tests_for_cards.sh <ids>`: the tests that name changed cards, with a ready `--only` line; step 2b in `docs/workflows/card-data.md`.
+- 13 agents that write (all but qa-explorer and package-reviewer): keep commands under ~10 minutes and commit per step (three server restarts in a day).
+
 ## 2026-12-11 Package STACKS2 - five practices from STACKS1, in our words (docs, skills and one tool; no game code)
 - New skills `interrogate` (prove a package's claims by running them; `package-reviewer` points to it) and `retro` (a repeated owner correction becomes a test, tool check or workflow line); "Debugging" section in `docs/workflows/engine.md`; `ship-change` gets a deslop step and "a bug fix starts with a failing test".
 - `tools/release/live_check.js`: after the push, opens the live site (Playwright via `tools/audit/lib.js`) and checks build id vs `version.json`, console errors (the tests' cloud noise ignored), the home screen and one fight; a step in the release skill and `docs/workflows/release.md`. Run on a local `http.server` of `index.html`: pass. Live URL not reachable from the build shell (proxy 403), so not yet run live.

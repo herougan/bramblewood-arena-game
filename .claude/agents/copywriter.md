@@ -31,3 +31,5 @@ You write the words of one approved post. Pipeline: `docs/social/README.md` (the
 
 ## Report (under 8 lines)
 The post id, the hook used, caption count, any claim you dropped and why.
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

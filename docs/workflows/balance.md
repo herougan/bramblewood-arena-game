@@ -33,6 +33,7 @@ In this order; each step settles before the next leans on it, and a later step n
 - Measure, then change. Simulations are expensive. Run them on the smallest card set that answers the question, save the raw results to `docs/balance/`, and reuse them while the engine and cards haven't changed.
 - Run simulations alone on the machine (2 cores). Never run them alongside other agents' builds or test suites.
 - Every number in a report comes from a run in this session or a saved result file named in the report.
+- Never bend a rule to get green (RETRO1, 2026-12-11: twice in one night). `refit.ownerCards` holds only the owner's own cards (his list or the worklist's owner column), never a card that tested over cap; no test gets an exemption to pass; when the price tool refuses a change (e.g. a terrain skill's cut, SKILL2-4), raise a decision in `docs/decisions.json` instead of going around it. A card that will not fit goes back under the cap and is reported weak.
 - Changes to card stats follow `card-data.md`. Changes to the formula update `bramblewood-budget.js` and its test (`tests/level-curve-2026-10-19.js`, `tests/forge-curve-2026-10-19.js`).
 
 ## Measuring a skill's worth: the standard test (owner, 2026-10-21 16:33)

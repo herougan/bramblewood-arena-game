@@ -54,3 +54,5 @@ The art is in all three places, the prompt is recorded, the brief is updated, th
 
 ## Report (under 12 lines)
 Cards done (ids), variant picked and why in a few words, cards regenerated for body plan or sameness, cards still open, credits used if the site shows them.
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

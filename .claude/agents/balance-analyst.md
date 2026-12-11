@@ -50,3 +50,5 @@ Long runs: start them in the background and wait for the completion notice; neve
 2. The data file(s) named.
 3. Balancing status, always last: road fights in band / within 10 / beyond 20 (out of all, Maps 0-20), the worst maps, open balance decisions (`jq -r '.items[] | select(.status=="YET" and (.id|test("^BAL"))) | "\(.id) \(.title)"' docs/decisions.json`), what runs next.
 New owner calls go into `docs/decisions.json` (body under 100 words).
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).
