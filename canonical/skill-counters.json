@@ -1871,6 +1871,19 @@
    ],
    "source": "Huge text; hugeTailOf, combatColumnsOf (bramblewood-engine.js)"
   },
+  "tiny": {
+   "counters": [
+    {
+     "skill": "sweep",
+     "why": "Tiny cards come down several at once, side by side: one sweep hits the row."
+    },
+    {
+     "skill": "arrow",
+     "why": "Small bodies fall to a shot before they swing."
+    }
+   ],
+   "source": "Tiny text; isTinyDef, canPlay (bramblewood-engine.js)"
+  },
   "crack": {
    "counters": [
     {

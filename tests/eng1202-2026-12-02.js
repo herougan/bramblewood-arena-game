@@ -117,10 +117,10 @@ for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spaw
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json'), SC = J('canonical/skill-costs.json'), sk = {}; SC.skills.forEach(s=> sk[s.id] = s);
   ok(D.delivery.prepare === 'none' && D.delivery.huge === 'none', '4. delivery: Prepare and Huge have no hit of their own');
   ok(C.counters.prepare && C.counters.huge, '4. counters listed for both');
-  ok(sk.prepare && sk.prepare.theoretical && /estimate/.test(sk.prepare.measuredWhy || '') && sk.huge && sk.huge.value === -1 && sk.huge.scale === 'fixed', '4. prices: Prepare a flagged estimate, Huge -1 (fixed)');
+  ok(sk.prepare && sk.prepare.theoretical && /estimate/.test(sk.prepare.measuredWhy || '') && sk.huge && sk.huge.value === -2.59 && sk.huge.bloom2Was && sk.huge.bloom2Was.value === -1 && sk.huge.scale === 'fixed', '4. prices: Prepare a flagged estimate, Huge -2.59 (fixed; was -1)'); // 2026-12-12 (BLOOM2): Huge also takes the next turn's play, measured -2.59 (the owner's -1 kept as bloom2Was)
   const SCN = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(SC), S = fx=> SCN.budget(Object.assign({attack:4, health:20, cost:2, wait:2, rarity:'common'}, {effects: fx}), {level: 1});
   const base = S({}), hg = S({huge:true}), pr = S({prepare:1});
-  ok(!hg.missing.length && Math.abs((hg.S - base.S) + 1) < 1e-9, `4. Huge is -1 in the budget (S ${base.S} -> ${hg.S})`);
+  ok(!hg.missing.length && Math.abs((hg.S - base.S) + 2.59) < 1e-9, `4. Huge is -2.59 in the budget (S ${base.S} -> ${hg.S})`); // 2026-12-12 (BLOOM2): was -1
   ok(!pr.missing.length && pr.S > base.S, `4. the budget prices Prepare (S ${base.S} -> ${pr.S})`);
   ['prepare', 'huge'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'passive'`).test(app), `4. PASSIVE_DEFS has ${k}`));
   ok(/SKILL_ICON, \{prepare:/.test(app) && /ev\.kind === 'prepare'/.test(app), '4. icons and the Prepare look');
