@@ -7497,6 +7497,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     crownSweep(players, sideOf, events);
     if(!trDirty && rageGrantFlips(players)) trDirty = true;
     if(trDirty){ trDirty = false; try{ syncPhaseStats(players, sideOf, events); }catch(e){} }
+    else if([1,2].some(pid=> players[pid] && upkeepUnitsOf(players[pid]).some(c=> c && c._hasteQuick))) computeSpeeds(players);
     return kills;
   }
   function fireOnKillTriggers(players, sideOf, keys, stats, events){
