@@ -47,7 +47,8 @@ ok(!(PICKS.m10 || []).some(e => tut.includes(e.id)) && targets.filter(t => t.n >
 
 // ---- 2. the bake ----
 ok(/sub_once\(app_src, "__CARRY_PICKS__"/.test(rd('assemble_arena.py')) && (app.match(/__CARRY_PICKS__/g) || []).length === 1, '2. assemble_arena.py bakes the file in once');
-{ const html = rd('index.html'), m = html.match(/const CARRY1_PICKS = (\{.*?\}); /);
+// 2026-12-11 (RD11): PERF1205d strips the line's trailing comment from the shipped app, so the baked object ends "};" + a newline, not "}; " + the comment
+{ const html = rd('index.html'), m = html.match(/const CARRY1_PICKS = (\{.*?\});\s/);
   ok(!!m && same(Object.keys(JSON.parse(m[1])), Object.keys(PICKS)) && !html.includes('__CARRY_PICKS__') && !m[1].includes('"_yes"'), '2. index.html carries the picks (no notes)'); }
 ok(!/idx\.keys\(\)/.test(fn('ui38Fill')) && !/'earlier'\); \}\);/.test(fn('ui44Split')) && !/fit\(id\)/.test(fn('ui44Split')), '2. the accumulation fills are gone (ui38Fill, ui44Split)');
 
