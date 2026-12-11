@@ -2656,7 +2656,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // turn order, so a board where everyone is at 0 plays exactly as before. Fast Forward, boomerang returns and the Swimmer /
   // Tailwind turns still come before the main order. Haste (user: "Speed +2, adjacent allies Speed +1"): +2 for itself and +1
   // for the units beside it in its row, while it lives. Worked out afresh with the round's other situational stats (see
-  // syncPhaseStats, which runs at every round start and after every arrival). c.speed is the live value (for the board's badge).
+  // syncPhaseStats, which runs at every round start and after every arrival; and after a death, removeDeadCards: ENGHASTE1, 2026-12-11). c.speed is the live value (for the board's badge).
   // Hasten (ENGSK1208, 2026-12-08, owner 23:16: "Haste - Becomes Hasten, gives people 'Quick'"; the key stays haste): while it lives, it and
   // its adjacent allies are Quick (c._hasteQuick; swingSpeedOf: the higher of 2 and their Speed). Was Haste's Speed +2 self / +1 adjacent.
   function computeSpeeds(players){
@@ -10887,6 +10887,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     crownSweep(players, sideOf, events); // TR (2026-10-21): a holder gone without a death drops the Crown
     if(!trDirty && rageGrantFlips(players)) trDirty = true; // Rage – {…} (EN, 2026-10-23): a unit's Rage came on (or off) during the round: its braces follow at once
     if(trDirty){ trDirty = false; try{ syncPhaseStats(players, sideOf, events); }catch(e){} } // Kingly moved, or a duel was won (Championed)
+    // ENGHASTE1 (2026-12-11): Hasten's Quick lasts only while the Hasten unit lives: a death (it, or a neighbour closing the row up) recomputes
+    // who is Quick at once, so a Hasten unit killed in the play phase or mid-round no longer leaves its neighbours Quick (was: until the next sync)
+    else if([1,2].some(pid=> players[pid] && upkeepUnitsOf(players[pid]).some(c=> c && c._hasteQuick))) computeSpeeds(players);
     return kills;
   }
   // On Kill: every live card whose side|defId is among the keys just credited (the old reflowAfterKills loop, unchanged).
