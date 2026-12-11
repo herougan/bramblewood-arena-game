@@ -10637,9 +10637,44 @@ function eng28GenericPips(e, out, bopts, n1){
 // or writes a rule. Outside a fight (hand, Codex, detail) the pips stay as they were.
 const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic']);
 const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder']);
+// PIPS3 (2026-12-11, owner 12-11 13:15: "1. Pips become grey and fade out -> used 2. Pips fade out after play -> not relevant to map at the moment 3. Fade out is
+// cascading, one by one, not at once"): a board pip that is spent for the rest of the fight (PIPS3_SPENT) turns grey, holds, then fades and leaves; a pip whose skill
+// cannot matter in this fight right now (PIPS3_REL: one small table, skill -> relevant(match)) fades out after the card lands and fades back in when it matters again.
+// The fade is a CSS animation (opacity + grayscale on the pip only) started with a negative delay from a per-pip clock, so a re-render of the strip carries on where
+// it was, with no timer. Pips leaving together start PIPS3_STEP ms apart (a counter that resets after a quiet moment). Game speed scales every time down (4x / 5x keep
+// the cascade, shorter); reduced motion skips the animation (the end state at once). Hand, Codex and detail pips are untouched (board only). Display only.
+const PIPS3 = {m: null, rec: new Map(), batchAt: -1e9, idx: 0, STEP: 150, DUR: 1250, now: ()=> performance.now()};
+function pips3Scale(){ let s = 1; try{ s = Math.max(1, Math.min(5, Number(matchState && matchState.speedMult) || 1)); }catch(e){} return s; }
+// skill -> is it relevant to this fight now? (false = fade it). Unsure skills are left out on purpose: Dry, Heat / Rain / Storm grants, resource skills, Moonborn.
+const PIPS3_REL = {
+  tide: m=> !!matchHasTide(m), swimmer: m=> !!matchHasTide(m), // the same test UI5 uses for a map that can never have Tide
+  nocturnal: m=> pips3Zeit(m), nocturnalHp: m=> pips3Zeit(m), diurnal: m=> pips3Zeit(m), diurnalHp: m=> pips3Zeit(m), crepuscular: m=> pips3Zeit(m), crepuscularHp: m=> pips3Zeit(m),
+  darksight: m=> eng28FightDark(), // sees in the dark: only matters while the fight is dark
+  mountainClimber: m=> pips3Hazard(m),
+};
+function pips3Zeit(m){ try{ return !(m.engine && m.engine.zeitPhase) || !!m.engine.zeitPhase(); }catch(e){ return true; } } // no day / night cycle at all: its bonus never applies
+function pips3Hazard(m){ try{ const r = matchFieldRules(m) || {}, f = String(r.field || ''), eng = m.engine, hz = ['hail', 'freezing', 'wildfire', 'lavaSpout', 'eruption', 'volcano', 'landslide', 'icefall', 'ashRain', 'quicksand', 'terrain', 'frostbite', 'hotMap', 'coldMap'];
+  if(f === 'frozen' || f === 'heatwave' || hz.some(k=> r[k])) return true; if(eng && eng.getField){ const g = eng.getField(); if(g && (g.id === 'frozen' || g.id === 'heatwave')) return true; }
+  return matchHasDefWhere(m, '_hasHazard', e=> e.landslide || e.earthquake || e.avalanche || e.scorchedGround); }catch(e){ return true; } }
+const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone};
+// a spent pip is still drawn (then pips2Post greys and removes it) while a live card is found, motion is allowed and its fade is not over
+function pips3Ghost(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null || reducedMotion()) return false; return !!currentCardByUidSafe(lv.uid); }catch(e){ return false; } }
+// kind 'spent' | 'away' | 'back'. Returns null (draw it plain), {gone:true} (leave the strip) or {cls, style} (the animation, resumed at its own clock)
+function pips3Anim(uid, k, kind){
+  const m = matchState; if(PIPS3.m !== m){ PIPS3.m = m; PIPS3.rec.clear(); }
+  const key = uid + '|' + k, sc = pips3Scale(), dur = PIPS3.DUR / sc, now = PIPS3.now(); let r = PIPS3.rec.get(key);
+  if(reducedMotion()) return kind === 'back' ? null : {gone: true};
+  if(!r || (kind !== 'spent' && r.kind !== kind)){ // first sight, or the state flipped: it starts after the pips already leaving
+    if(!r && kind === 'back') return null;
+    if(now - PIPS3.batchAt > 400) PIPS3.idx = 0; PIPS3.batchAt = now;
+    r = {kind, t0: now + Math.min(PIPS3.idx++, 10) * PIPS3.STEP / sc}; PIPS3.rec.set(key, r); }
+  const el = now - r.t0; if(el >= dur){ if(kind === 'back'){ PIPS3.rec.delete(key); return null; } return {gone: true}; }
+  return {cls: 'p3-' + kind, style: `--p3-d:${Math.round(dur)}ms;--p3-dl:${Math.round(-el)}ms`};
+}
 function pips2State(k, c, e, lv){
   const eng = (typeof matchState !== 'undefined' && matchState && matchState.engine) || null, ratio = c && c.maxHp > 0 ? c.hp / c.maxHp : 1;
   if(PIPS2_ARRIVAL.has(k)) return {gone: true};
+  if(PIPS3_SPENT[k]) return PIPS3_SPENT[k](c) || (lv && lv[k + 'Spent']) ? {gone: true} : null; // PIPS3 (2026-12-11): Pounce, Remember, Undead, Helmet leave the same way
   if(k === 'delivery' || k === 'tribeDelivery') return c.readyDone ? {gone: true} : {};
   if(k === 'devour') return c.devoured ? {gone: true} : {};
   if(k === 'desperado') return {on: !!(c.hp > 0 && ratio <= 0.25)};
@@ -10654,13 +10689,22 @@ function pips2State(k, c, e, lv){
 function pips2Post(out, kOf, bopts){
   const lv = bopts && bopts.live; if(!lv || lv.uid == null) return;
   let c = null; try{ c = currentCardByUidSafe(lv.uid); }catch(err){} if(!c) return;
+  const m = (typeof matchState !== 'undefined' && matchState && !matchState.over) ? matchState : null, todo = [];
   for(let i = out.length - 1; i >= 0; i--){ const h = out[i]; if(typeof h !== 'string') continue;
     const k = kOf.get(h) || (/data-sk="(\w+)"/.exec(h) || [])[1]; if(!k) continue;
-    let st = null; try{ st = pips2State(k, c, null, lv); }catch(err){ st = null; } if(!st) continue;
-    if(st.gone){ out.splice(i, 1); continue; }
-    if(st.on === undefined && st.n == null) continue;
-    const cls = 'p2-pip ' + (st.on ? 'p2-on' : st.on === false ? 'p2-off' : ''), nh = `<span class="${cls}" data-p2="${k}"${st.n != null ? ` data-p2n="${st.n}"` : ''}>${h}</span>`;
-    out[i] = nh; kOf.set(nh, k); }
+    let st = null; try{ st = pips2State(k, c, null, lv); }catch(err){ st = null; }
+    let rel = true; if(m && PIPS3_REL[k]){ try{ rel = !!PIPS3_REL[k](m); }catch(err){ rel = true; } } // PIPS3: not relevant to this fight now
+    todo.unshift({i, h, k, st, rel}); }
+  const del = [];
+  todo.forEach(t=>{ const {i, h, k, st, rel} = t; let an = null; // forward order: the cascade runs left to right
+    if(st && st.gone) an = pips3Anim(lv.uid, k, 'spent'); else if(!rel) an = pips3Anim(lv.uid, k, 'away'); else if(m && PIPS3_REL[k]) an = pips3Anim(lv.uid, k, 'back');
+    if(an && an.gone){ del.push(i); return; }
+    if(st && st.gone && !an) return;
+    if(!st && !an) return; const s2 = st || {};
+    if(s2.on === undefined && s2.n == null && !an) return;
+    const cls = ('p2-pip ' + (s2.on ? 'p2-on' : s2.on === false ? 'p2-off' : '') + (an ? ' ' + an.cls : '')).trim(), nh = `<span class="${cls}" data-p2="${k}"${s2.n != null ? ` data-p2n="${s2.n}"` : ''}${an ? ` style="${an.style}"` : ''}>${h}</span>`;
+    out[i] = nh; kOf.set(nh, k); });
+  del.sort((a, b)=> b - a).forEach(i=> out.splice(i, 1));
 }
 function abilityBadges(d, bopts){
   d = maskHiddenSkills(d); // 2026-10-15: a skill not met yet shows as one "?" chip (SKILL_REVEAL)
@@ -10691,7 +10735,8 @@ function abilityBadges(d, bopts){
   // struck through in red once it has been used (the unit came back).
   if(e.thanatosis){ const lv = bopts && bopts.live, used = !!(lv && lv.uid != null && (()=>{ try{ const lc = currentCardByUidSafe(lv.uid); return lc && lc.thanatosisUsed; }catch(err){ return false; } })()); // ENG33 (2026-11-07): Thanatosis
     put('thanatosis', `<span class="ab-sk${used ? ' is-used' : ''}" data-sk="thanatosis" title="${escapeAttr(TX(used ? 'ui.eng33-thanatosis-used' : 'ui.eng33-thanatosis-chip'))}">${iconHTML('thanatosis', '😵')}</span>`); }
-  if(e.undead){ const lv = bopts && bopts.live, used = !!(lv && lv.uid != null && (()=>{ try{ const lc = currentCardByUidSafe(lv.uid); return lc && lc.revivedOnce; }catch(err){ return false; } })()); // ENG9 (2026-10-26): Undead, the old Revive chip
+  if(e.undead){ const lv = bopts && bopts.live; let used = !!(lv && lv.uid != null && (()=>{ try{ const lc = currentCardByUidSafe(lv.uid); return lc && lc.revivedOnce; }catch(err){ return false; } })()); // ENG9 (2026-10-26): Undead, the old Revive chip
+    if(lv && used && pips3Ghost(bopts)) used = false; // PIPS3 (2026-12-11): drawn unspent while it greys and fades (pips2Post)
     if(lv && used) { /* 2026-10-31 (UI11, FF1): a spent one-shot changes nothing: the used Undead chip is gone, not struck through */ } else
     put('undead', lv ? `<span class="ab-revive ab-revive-label${used ? ' is-used' : ''}" title="${escapeAttr(TX(used ? 'ui.eng9-undead-used' : 'ui.eng9-undead-chip'))}">${iconHTML('revive', '↺')}<b>${escapeHtml(TX('ui.eng9-undead-name'))}</b></span>` : `<span class="ab-revive" title="${escapeAttr(TX('ui.eng9-undead-chip'))}">${iconHTML('revive', '↺')}</span>`); }
   // 2026-10-30 (package UI5, W5; owner 21:35: "Don't show tide if its irrelevant to the map. When you draw a card into your hand but the battlefield doesn't currently
@@ -10700,12 +10745,13 @@ function abilityBadges(d, bopts){
   // ui5TideHandFx() (renderHand) plays the red fade-out / green fade-in when that changes. Outside a fight (Codex, detail) the chips show as before.
   { const ui5Fight = !!(bopts && (bopts.live || bopts.hand)) && (()=>{ try{ return !!(matchState && !matchState.over); }catch(err){ return false; } })();
     const ui5Map = !ui5Fight || (()=>{ try{ return !!matchHasTide(matchState); }catch(err){ return true; } })();
+    const p3Live = !!(ui5Fight && bopts.live), ui5Show = ui5Map || p3Live; // PIPS3 (2026-12-11): a board Tide pip on a map without water is drawn, then pips2Post fades it out (and back in with the tide)
     const isHandChip = !!(ui5Fight && bopts.hand && !bopts.live);
     const lt = (e.tide || e.swimmer) && bopts && (bopts.live || bopts.hand) && ui5Map ? liveTideState(e) : null; // live: blue, and its title says what the tide gives now (2026-10-14)
     const hcls = isHandChip ? ' tide-hand' + (lt ? '' : ' tide-hand-off') : '', hdat = isHandChip ? ` data-tide-on="${lt ? 1 : 0}"` : '';
     const tideN = typeof eng25TideN === 'function' ? eng25TideN(e) : 1;
-    if(e.tide && ui5Map) put('tide', `<span class="ab-tide${lt ? ' tide-live tide-' + lt.k : ''}${hcls}"${hdat} title="${lt ? escapeAttr((tideN > 1 ? 'Tide ' + tideN + ': ' : '') + lt.name + ' – ' + lt.bonus) : 'Tide'}">${lt && lt.k === 'ebb' ? iconHTML('tide-ebb', '🐚') : iconHTML('tide', '🌊')}${tideN > 1 ? tideN : ''}</span>`); /* ENG25 (2026-11-05): Tide N's number (typeof: a tool that lifts abilityBadges alone) */ // 2026-10-18 (owner: "So on flood, it's wave. On ebb, it's shell.")
-    if(e.swimmer && ui5Map) put('swimmer', lt ? `<span class="ab-tide tide-live tide-${lt.k}${hcls}"${hdat} title="${escapeAttr('Swimmer – ' + (lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide') + ', ' + lt.bonus)}">${iconHTML('swimmer', '🏊')}</span>` : `<span${isHandChip ? ` class="${hcls.trim()}"${hdat}` : ''} title="${escapeAttr(swimmerLine(e))}">${iconHTML('swimmer', '🏊')}</span>`); } // 2026-10-15: titled Swimmer, not Tide
+    if(e.tide && ui5Show) put('tide', `<span class="ab-tide${lt ? ' tide-live tide-' + lt.k : ''}${hcls}"${hdat} title="${lt ? escapeAttr((tideN > 1 ? 'Tide ' + tideN + ': ' : '') + lt.name + ' – ' + lt.bonus) : 'Tide'}">${lt && lt.k === 'ebb' ? iconHTML('tide-ebb', '🐚') : iconHTML('tide', '🌊')}${tideN > 1 ? tideN : ''}</span>`); /* ENG25 (2026-11-05): Tide N's number (typeof: a tool that lifts abilityBadges alone) */ // 2026-10-18 (owner: "So on flood, it's wave. On ebb, it's shell.")
+    if(e.swimmer && ui5Show) put('swimmer', lt ? `<span class="ab-tide tide-live tide-${lt.k}${hcls}"${hdat} title="${escapeAttr('Swimmer – ' + (lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide') + ', ' + lt.bonus)}">${iconHTML('swimmer', '🏊')}</span>` : `<span${isHandChip ? ` class="${hcls.trim()}"${hdat}` : ''} title="${escapeAttr(swimmerLine(e))}">${iconHTML('swimmer', '🏊')}</span>`); } // 2026-10-15: titled Swimmer, not Tide
   if(e.rainmaker) put('rainmaker', `${iconHTML('rainmaker', '🌧️')}`); if(e.rainrunner) put('rainrunner', `${iconHTML('rainrunner', '🌦️')}${n1(e.rainrunner)}`); if(e.moonborn) put('moonborn', `${iconHTML('moonborn', '🌕')}${n1(e.moonborn)}`); if(e.frostbite) put('frostbite', `${iconHTML('frostbite', '🥶')}${n1(e.frostbite)}`);
   // 2026-10-12 (23:12, user: "The espirit and rally symbols should be shown on the bottom of the card too").
   if(e.esprit) put('esprit', `<span title="Esprit">${iconHTML('esprit', '🤝')}${n1(e.esprit)}</span>`); if(e.rally) put('rally', `<span title="Rally">${iconHTML('rally', '🚩')}${n1(e.rally)}</span>`);
@@ -10718,7 +10764,7 @@ function abilityBadges(d, bopts){
   if(e.shedding) put('shedding', `<span title="Shedding">${iconHTML('shedding', '🐍')}${e.shedding===3||e.shedding===true?'':e.shedding}</span>`);
   if(e.molting) put('molting', `<span title="Molting">${iconHTML('molting', '🦀')}${e.molting}</span>`);
   if(e.dynamite) put('dynamite', `<span class="ab-dyn" title="Dynamite: explodes ${e.dynamite} rounds after it lands, for ${Number(e.dynamiteDmg)||5} fire damage">${iconHTML('dynamite', '🧨')}${e.dynamite}</span>`);
-  if(e.helmet && !eng27HelmetGone(bopts)) put('helmet', `<span title="Helmet: half the shots aimed at it glance off"><svg class="ab-helm" viewBox="0 0 24 20" width="1em" height="0.85em" aria-hidden="true"><path d="M3 14 C3 6 8 2 12 2 C16 2 21 6 21 14 Z" fill="#8fa3b8" stroke="#3b4652" stroke-width="1.4"/><path d="M1 14 H23 V16.5 Q12 19 1 16.5 Z" fill="#6e8296" stroke="#3b4652" stroke-width="1.2"/><circle cx="8" cy="9" r="1" fill="#e9f1f8"/><circle cx="12" cy="6" r="1" fill="#e9f1f8"/><circle cx="16" cy="9" r="1" fill="#e9f1f8"/><path d="M6 8 Q8 5 11 4.5" stroke="#d8e6f2" stroke-width="1" fill="none" opacity=".7"/></svg></span>`); // a drawn helmet: the emoji set has none that's cute (2026-10-13)
+  if(e.helmet && (!eng27HelmetGone(bopts) || pips3Ghost(bopts))) put('helmet', `<span title="Helmet: half the shots aimed at it glance off"><svg class="ab-helm" viewBox="0 0 24 20" width="1em" height="0.85em" aria-hidden="true"><path d="M3 14 C3 6 8 2 12 2 C16 2 21 6 21 14 Z" fill="#8fa3b8" stroke="#3b4652" stroke-width="1.4"/><path d="M1 14 H23 V16.5 Q12 19 1 16.5 Z" fill="#6e8296" stroke="#3b4652" stroke-width="1.2"/><circle cx="8" cy="9" r="1" fill="#e9f1f8"/><circle cx="12" cy="6" r="1" fill="#e9f1f8"/><circle cx="16" cy="9" r="1" fill="#e9f1f8"/><path d="M6 8 Q8 5 11 4.5" stroke="#d8e6f2" stroke-width="1" fill="none" opacity=".7"/></svg></span>`); // a drawn helmet: the emoji set has none that's cute (2026-10-13)
   if(e.bludgeon) put('bludgeon', `<span title="Bludgeon">${iconHTML('bludgeon', '🔨')}</span>`); if(e.snipe) put('snipe', `<span title="Snipe">${iconHTML('snipe', '🎯')}${n1(e.snipe)}</span>`);
   if(e.kinship) put('kinship', `<span title="Kinship ${escapeAttr(e.kinship.type||'')}: +${e.kinship.atk||0}/+${e.kinship.hp||0}">${iconHTML('kinship', '🫶')}</span>`); if(e.rocket) put('rocket', `<span title="Rocket">${iconHTML('rocket', '🚀')}${n1(e.rocket)}</span>`);
   if(e.loneWolf) put('loneWolf', `<span title="Lone Wolf">${iconHTML('lone-wolf', '🐺')}</span>`); if(e.sociable) put('sociable', `<span title="Sociable">${iconHTML('sociable', '🫂')}</span>`);
@@ -10894,7 +10940,7 @@ function abilityBadges(d, bopts){
   if(e.earthquake) put('earthquake', `<span class="ab-pair">${iconHTML('earthquake', '🌎')}<i>💥</i></span>${n1(e.earthquake)}`);
   if(e.amore){ const st = bopts && bopts.live ? amoreLiveState(bopts.live) : 'single'; // Amore (2026-10-16)
     put('amore', `<span class="ab-amore is-${st}" title="${escapeAttr(st === 'love' ? 'Amore: in love — +0/+3 and Regenerate 3 while its partner lives' : st === 'broken' ? 'Amore: heartbroken — its partner died; it kept +0/+3, lost Regenerate 3' : 'Amore: pairs with your next Amore unit of the same Type')}">${st === 'love' ? '❤️' : st === 'broken' ? '🤎' : '💕'}</span>`); }
-  if(e.pounce && !eng21PounceSpent(bopts)){ const pm = pounceMode(e.pounce), pl = bopts && bopts.live && bopts.live.pounceN != null ? bopts.live.pounceN : null; // Pounce (2026-10-12); <Att>/<Hp> (2026-10-16); ENG21 (2026-11-03): gone once it has fired
+  if(e.pounce && (!eng21PounceSpent(bopts) || pips3Ghost(bopts))){ const pm = pounceMode(e.pounce), pl = bopts && bopts.live && bopts.live.pounceN != null ? bopts.live.pounceN : null; // Pounce (2026-10-12); <Att>/<Hp> (2026-10-16); ENG21 (2026-11-03): gone once it has fired
     put('pounce', `<span title="Pounce ${pm ? (pm === 'attack' ? '(its Attack)' : '(its Health)') : numOr(e.pounce, 1)}">${iconHTML('pounce', '🐾')}${pm ? (pl != null ? `<b class="atk-bonus">${pl}</b>` : (pm === 'attack' ? '⚔' : '❤')) : n1(e.pounce)}</span>`); }
   if(e.bloodlust) put('bloodlust', `<span title="Bloodlust: when it kills the unit facing it, it leaps to the next creature">${iconHTML('bloodlust', '🩸⚔️')}</span>`); // Bloodlust (2026-10-15; no number since the 2026-10-17 rework)
   // King Slayer (2026-09-22): crown + crossed-swords reads as "hunts royalty" without reusing
@@ -10912,7 +10958,7 @@ function abilityBadges(d, bopts){
   // (Nocturnal, Bleed, Regen, Guardian, Stealth, Arrow, Crit…), so the card looked as if it had no skill. Each now gets its icon,
   // plus its number when it is more than 1. Skills that carry two numbers (Freeze, Sleep…) show the icon alone.
   CHIP_FALLBACK_SKILLS.forEach(k=>{ const v = e[k]; if(!v) return;
-    if(k === 'remember' && en20RememberSpent(bopts)) return; // ENG20-1 (2026-11-02): a used Remember's pip is gone
+    if(k === 'remember' && en20RememberSpent(bopts) && !pips3Ghost(bopts)) return; // ENG20-1 (2026-11-02): a used Remember's pip is gone
     if(k === 'magic') return; // 2026-10-21 (package BX, owner: "For magic units, dont have to have the magic context label since it's obvious from their attack label")
     const ui7NoNum = !!(bopts && bopts.live) && k === 'regen'; // 2026-10-31 (package UI7, owner Y1): Regeneration on a board card is the icon alone (the value is in the tooltip)
     const num = !ui7NoNum && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num)); // DAUNT2 (2026-11-24, owner 23:25: Corrode's tooltip): every chip says what it does, as the ENG28 pips

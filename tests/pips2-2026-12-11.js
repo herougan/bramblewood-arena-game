@@ -65,9 +65,10 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     matchState = {engine: E, players: {}}; const card = (over)=> Object.assign({uid: 1, defId: 'x', hp: 10, maxHp: 10, wait: 0}, over);
     let cur = card(); const real = currentCardByUidSafe; window.currentCardByUidSafe = ()=> cur; // eslint-disable-line
     const html = (eff, c, o)=>{ cur = card(c); const t = document.createElement('div'); t.innerHTML = abilityBadges({id: 'x', name: 'X', attack: 1, health: 5, wait: 0, cost: 1, effects: eff}, Object.assign({live: {uid: 1, pid: 1, wait: cur.wait}}, o || {})); return t.innerHTML; };
-    o.gashLive = html({gash: 2}, {}).includes('abadge'); o.gashHand = html({gash: 2}, {}, {live: null, hand: true}).includes('abadge');
-    o.deliveryArmed = html({delivery: 1}, {}).includes('abadge'); o.deliverySpent = html({delivery: 1}, {readyDone: true}).includes('abadge');
-    o.devourArmed = html({devour: {attack: 1, health: 1}}, {}).includes('abadge'); o.devourSpent = html({devour: {attack: 1, health: 1}}, {devoured: true}).includes('abadge');
+    const live = t=> t.includes('abadge') && !t.includes('p3-spent'); // PIPS3: a spent pip is drawn greying for a moment, then leaves
+    o.gashLive = live(html({gash: 2}, {})); o.gashHand = html({gash: 2}, {}, {live: null, hand: true}).includes('abadge');
+    o.deliveryArmed = html({delivery: 1}, {}).includes('abadge'); o.deliverySpent = live(html({delivery: 1}, {readyDone: true}));
+    o.devourArmed = html({devour: {attack: 1, health: 1}}, {}).includes('abadge'); o.devourSpent = live(html({devour: {attack: 1, health: 1}}, {devoured: true}));
     o.rageOn = /p2-on/.test(html({rage: true}, {hp: 2})); o.rageOff = /p2-off/.test(html({rage: true}, {hp: 9}));
     o.despOn = /p2-on/.test(html({desperado: true}, {hp: 2})); o.despOff = /p2-off/.test(html({desperado: true}, {hp: 6}));
     o.shellOff = /p2-off/.test(html({shell: 3}, {})); o.shellOn = /p2-on/.test(html({shell: 3}, {shellUntil: 4, shellArmor: 3}));

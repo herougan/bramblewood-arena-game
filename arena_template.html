@@ -1812,6 +1812,13 @@
   .p2-pip.p2-off{opacity:.42;}
   .p2-pip.p2-on{background:rgba(240,190,70,.30); box-shadow:0 0 0 1.5px rgba(250,205,90,.95), 0 0 8px rgba(240,190,70,.65);}
   .p2-pip[data-p2n]::after{content:attr(data-p2n); position:absolute; right:-.35em; top:-.55em; min-width:1.1em; padding:0 .2em; border-radius:999px; background:var(--accent-strong); color:var(--accent-ink); font:700 .62em/1.35 inherit; text-align:center; pointer-events:none;}
+  /* PIPS3 (2026-12-11, owner 13:15): a spent pip turns grey, holds, fades out; a pip the fight cannot use fades out after the card lands and back in when it matters. The pip only (opacity + grayscale), one CSS animation, cascade by animation-delay (--p3-dl); reduced motion never gets the class (the pip is just gone) */
+  .p2-pip.p3-spent, .p2-pip.p3-away, .p2-pip.p3-back{animation-duration:var(--p3-d,1250ms); animation-delay:var(--p3-dl,0ms); animation-fill-mode:both; animation-timing-function:ease-in-out; pointer-events:none;}
+  .p2-pip.p3-spent{animation-name:p3-spent;} .p2-pip.p3-away{animation-name:p3-away;} .p2-pip.p3-back{animation-name:p3-back;}
+  @keyframes p3-spent{0%{opacity:1; filter:grayscale(0);} 28%{opacity:.6; filter:grayscale(1);} 64%{opacity:.6; filter:grayscale(1);} 100%{opacity:0; filter:grayscale(1);}}
+  @keyframes p3-away{from{opacity:1;} to{opacity:0;}}
+  @keyframes p3-back{from{opacity:0;} to{opacity:1;}}
+  @media (prefers-reduced-motion: reduce){ .p2-pip.p3-spent, .p2-pip.p3-away, .p2-pip.p3-back{animation:none;} .p2-pip.p3-spent, .p2-pip.p3-away{opacity:0;} }
   .ab-sk.zeit-live{border-radius:999px; padding:0 2px;}
   .ab-sk.zeit-live[data-sk="diurnal"]{background:rgba(255,200,60,.30); box-shadow:0 0 0 1.5px rgba(255,210,90,.95), 0 0 8px rgba(255,200,60,.65);}
   .ab-sk.zeit-live[data-sk="nocturnal"]{background:rgba(90,110,220,.32); box-shadow:0 0 0 1.5px rgba(140,160,255,.9), 0 0 8px rgba(120,140,255,.6);}
