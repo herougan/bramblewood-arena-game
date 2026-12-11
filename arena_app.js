@@ -10660,6 +10660,8 @@ const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, u
 // a spent pip is still drawn (then pips2Post greys and removes it) while a live card is found, motion is allowed and its fade is not over
 function pips3Ghost(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null || reducedMotion()) return false; return !!currentCardByUidSafe(lv.uid); }catch(e){ return false; } }
 // kind 'spent' | 'away' | 'back'. Returns null (draw it plain), {gone:true} (leave the strip) or {cls, style} (the animation, resumed at its own clock)
+// 2026-12-11 (PIPS3 review): a pip that has finished leaving collapses at once, so the strip closes up without waiting for the next re-render (one delegated listener, no timers)
+if(typeof document !== 'undefined') document.addEventListener('animationend', e=>{ const n = e.animationName; if((n === 'p3-spent' || n === 'p3-away') && e.target && e.target.classList && e.target.classList.contains('p2-pip')) e.target.style.display = 'none'; });
 function pips3Anim(uid, k, kind){
   const m = matchState; if(PIPS3.m !== m){ PIPS3.m = m; PIPS3.rec.clear(); }
   const key = uid + '|' + k, sc = pips3Scale(), dur = PIPS3.DUR / sc, now = PIPS3.now(); let r = PIPS3.rec.get(key);

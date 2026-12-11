@@ -2812,7 +2812,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '90d9ee568592', BUILD_CARD_HASH = 'c2faf454e440b8efd128d5dfde05e7fb51bb8e18cfabd99c2dc19ca89e871160';
+const BUILD_ID = '3cc244350f7f', BUILD_CARD_HASH = 'c2faf454e440b8efd128d5dfde05e7fb51bb8e18cfabd99c2dc19ca89e871160';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7368,6 +7368,7 @@ function pips3Hazard(m){ try{ const r = matchFieldRules(m) || {}, f = String(r.f
   return matchHasDefWhere(m, '_hasHazard', e=> e.landslide || e.earthquake || e.avalanche || e.scorchedGround); }catch(e){ return true; } }
 const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone};
 function pips3Ghost(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null || reducedMotion()) return false; return !!currentCardByUidSafe(lv.uid); }catch(e){ return false; } }
+if(typeof document !== 'undefined') document.addEventListener('animationend', e=>{ const n = e.animationName; if((n === 'p3-spent' || n === 'p3-away') && e.target && e.target.classList && e.target.classList.contains('p2-pip')) e.target.style.display = 'none'; });
 function pips3Anim(uid, k, kind){
   const m = matchState; if(PIPS3.m !== m){ PIPS3.m = m; PIPS3.rec.clear(); }
   const key = uid + '|' + k, sc = pips3Scale(), dur = PIPS3.DUR / sc, now = PIPS3.now(); let r = PIPS3.rec.get(key);
