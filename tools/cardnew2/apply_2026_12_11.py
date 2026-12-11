@@ -38,7 +38,7 @@ for cid, n in NEW.items():
     mid = n['map']; e = pools['maps'][mid]
     if cid not in e['cards']:
         e['cards'].append(cid)
-        pools['_changes'].append('2026-12-11 CARDNEW2 %s cards: + %s (new card, %s; owner 12-11 22:31 "Add madhatter pillar, shield bug.")' % (mid, cid, NUM[mid]))
+        pools['_changes'].append('2026-12-11 CARDNEW2 %s (%s) cards: + %s (new card, %s; owner 12-11 22:31 "Add madhatter pillar, shield bug.")' % (mid, NUM[mid].split(' ')[0] + ' ' + NUM[mid].split(' ')[1], cid, NUM[mid]))
     pk = picks['maps'].setdefault(mid, {'yes': [], 'no': []})
     if cid not in pk['yes']: pk['yes'].append(cid)
 open(pf, 'w').write(json.dumps(pools, indent=1, ensure_ascii=False) + '\n')

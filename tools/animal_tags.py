@@ -338,7 +338,7 @@ NAME_ANIMAL = [
   ('sand widow', 'widow spider'), ('tarantula', 'tarantula'), ('pseudoscorpion', 'pseudoscorpion'), ('scorpion', 'scorpion'), ('spider', 'spider'),
   ('centipede', 'centipede'), ('millipede', 'millipede'),
   ('stag beetle', 'stag beetle'), ('dung beetle', 'dung beetle'), ('hercules beetle', 'hercules beetle'), ('bombardier beetle', 'bombardier beetle'),
-  ('blister beetle', 'blister beetle'), ('carrion beetle', 'carrion beetle'), ('guano beetle', 'beetle'), ('ladybird', 'ladybird'), ('shieldbug', 'shieldbug'),
+  ('blister beetle', 'blister beetle'), ('carrion beetle', 'carrion beetle'), ('guano beetle', 'beetle'), ('ladybird', 'ladybird'), ('shieldbug', 'shieldbug'), ('shield bug', 'shieldbug'),
   ('beetle', 'beetle'), ('cicada', 'cicada'), ('cave cricket', 'cave cricket'), ('cricket', 'cricket'), ('mayfly', 'mayfly'), ('firefly', 'firefly'),
   ('glowworm', 'glowworm'), ('mosquito', 'mosquito'), ('gnat', 'gnat'), ('fungus gnat', 'fungus gnat'), ('butterfly', 'butterfly'), ('monarch', 'monarch butterfly'),
   ('tiger moth', 'moth'), ('moth', 'moth'), ('paper wasp', 'paper wasp'), ('hornet', 'hornet'), ('wasp', 'wasp'), ('termite', 'termite'),

@@ -65,9 +65,9 @@
   }
  ],
  "counts": {
-  "cards": 1052,
-  "creatures": 953,
-  "tagged": 955,
+  "cards": 1054,
+  "creatures": 955,
+  "tagged": 957,
   "animals": 421,
   "groups": 163,
   "withSubtype": 100,
@@ -93,8 +93,8 @@
    "art": 53,
    "ee": 8,
    "flavor": 14,
-   "icon": 60,
-   "name": 699,
+   "icon": 61,
+   "name": 700,
    "proposed": 20,
    "type": 99
   },
@@ -11104,6 +11104,26 @@
    "group": "deer",
    "subtype": null,
    "how": "type"
+  },
+  {
+   "id": "mad-hatterpillar",
+   "name": "Mad Hatterpillar",
+   "icon": "🐛",
+   "creature": true,
+   "animal": "caterpillar",
+   "group": "caterpillar",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "green-shield-bug",
+   "name": "Green Shield Bug",
+   "icon": "🪲",
+   "creature": true,
+   "animal": "shieldbug",
+   "group": "shieldbug",
+   "subtype": null,
+   "how": "name"
   }
  ]
 }

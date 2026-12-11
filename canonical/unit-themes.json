@@ -1157,14 +1157,14 @@
   }
  ],
  "counts": {
-  "units": 953,
-  "live": 949,
+  "units": 955,
+  "live": 951,
   "pool": 4,
   "proposed": 143,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 626,
+   "type": 628,
    "home map": 140,
    "fights": 45,
    "fallback": 88,
@@ -1174,7 +1174,7 @@
   },
   "biome": {
    "river": 106,
-   "meadow-forest": 173,
+   "meadow-forest": 175,
    "reef-ocean": 71,
    "desert-glass": 31,
    "mountain-sky": 54,
@@ -1198,7 +1198,7 @@
   "family": {
    "mammal": 367,
    "bird": 180,
-   "insect": 89,
+   "insect": 91,
    "arachnid": 19,
    "worm": 15,
    "plant": 14,
@@ -1220,7 +1220,7 @@
   "faction": {
    "otters": 43,
    "beasts": 158,
-   "wild": 481,
+   "wild": 483,
    "hives": 22,
    "dogs-cats": 14,
    "spirits": 19,
@@ -1332,7 +1332,7 @@
    "seabird": 8,
    "jellyfish": 4,
    "seal": 8,
-   "caterpillar": 3,
+   "caterpillar": 4,
    "rodent": 3,
    "nightjar": 2,
    "primate": 2,
@@ -1376,7 +1376,7 @@
    "horseshoe crab": 1,
    "manatee": 1,
    "clam": 1,
-   "shieldbug": 1,
+   "shieldbug": 2,
    "tern": 1,
    "insect": 1,
    "panda": 1,
@@ -52220,6 +52220,102 @@
    "why": {
     "biome": "type Forest; fights mostly on caves",
     "family": "species Cervid",
+    "faction": "default"
+   }
+  },
+  {
+   "id": "mad-hatterpillar",
+   "name": "Mad Hatterpillar",
+   "icon": "🐛",
+   "status": "live",
+   "rarity": "common",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "insect",
+   "sub": "Insect",
+   "animal": "caterpillar",
+   "animalGroup": "caterpillar",
+   "subtype": null,
+   "faction": "wild",
+   "size": "medium",
+   "stage": 1,
+   "firstMap": 5,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 11,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "helmet",
+     null
+    ]
+   ],
+   "types": [
+    "Insect",
+    "Forest",
+    "Insect"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": "pack",
+   "why": {
+    "biome": "type Forest",
+    "family": "species Insect",
+    "faction": "default"
+   }
+  },
+  {
+   "id": "green-shield-bug",
+   "name": "Green Shield Bug",
+   "icon": "🪲",
+   "status": "live",
+   "rarity": "common",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "insect",
+   "sub": "Insect",
+   "animal": "shieldbug",
+   "animalGroup": "shieldbug",
+   "subtype": null,
+   "faction": "wild",
+   "size": "small",
+   "stage": 1,
+   "firstMap": 2,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 7,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "shield",
+     2
+    ]
+   ],
+   "types": [
+    "Insect",
+    "Field",
+    "Insect"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": "pack",
+   "why": {
+    "biome": "type Field",
+    "family": "species Insect",
     "faction": "default"
    }
   },
