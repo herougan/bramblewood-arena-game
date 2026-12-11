@@ -862,7 +862,7 @@ const PASSIVE_DEFS = [
   // Reach (2026-10-09): a ground unit's attacks ignore the Flying dodge. The counter to all-flying decks (see decision B6).
   {key:'reach', category:'passive', label:'Reach', kind:'boolean', desc:()=>`Its attacks ignore Flying's dodge.`},
   {key:'festering', category:'passive', label:'Lingering', /* 2026-10-16: renamed from Festering, which read too close to Fester */ kind:'boolean', desc:()=> TX('ui.polish1-lingering') /* 2026-12-09 (POLISH1): the counters read Poison */},
-  {key:'leader', category:'passive', label:'Natural Leader', kind:'boolean', desc:()=>`Can be your leader even though it isn't Heroic.`},
+  {key:'leader', category:'passive', label:TX('ui.skn-natural-leader'), kind:'boolean', desc:()=> TX('ui.sk-natural-leader')}, // SKNEW1 (2026-12-12, SKMAP1-1 a): Natural Leader, Loyal counts it (the engine's leaderOnBoard)
   // Dictator (2026-10-12, user: "A new skill: Dictator - this card can only be a leader"): it never goes in a deck.
   {key:'dictator', category:'passive', label:'Dictator', kind:'boolean', desc:()=>`Can only be a leader: it never goes in a deck.`},
   {key:'changeling', category:'passive', label:'Changeling', kind:'boolean', desc:()=>`A kind little mimic: it shares a type with every unit, so it counts for Swarm and for every type-based skill or trigger. On the enemy's side it looks like an ordinary critter until it strikes or is struck, or a True Sight unit spots it.`},
@@ -1181,7 +1181,7 @@ const PASSIVE_DEFS = [
   // Poison/Bleed, but saps effective Attack instead of dealing damage, and decays 1 stack/round.
   // 2026-12-09 (package CORRODE1, owner 23:13: "Corrode: too similar to weak. Retire for now"): retired (off the editor, the Codex and the lists); its cards
   // carry Weaken now. The engine's Corrode stays: Acid (acidBolt) still applies the status, and an old save or live edit with the skill still runs.
-  {key:'corrode', category:'passive', hidden:true, retired:true, label:'Corrode', kind:'number', min:0, desc:v=> TX('ui.cards1-corrode', {n: v}), codexNote:TX('ui.daunt2-corrode-codex')}, // DAUNT2 (2026-11-24, owner 23:25: "What does corrode do"): ENG16's refresh rule, and what it does
+  {key:'corrode', category:'passive', label:'Corrode', kind:'number', min:0, desc:v=> TX('ui.cards1-corrode', {n: v}), codexNote:TX('ui.daunt2-corrode-codex')}, // SKNEW1 (2026-12-12): listed again, its hits strip Armor for good (was CORRODE1's retired Attack sap) // DAUNT2 (2026-11-24, owner 23:25: "What does corrode do"): ENG16's refresh rule, and what it does
   // 2026-10-12 (09:11): two new passives. The first had no name ("____ N"): Daunt is a working name.
   {key:'daunt', category:'passive', label:'Daunt', kind:'number', min:0, desc:v=> TX('ui.ui31-daunt', {n: v})}, // UI31 (2026-11-07, owner 10:25 #1): says when it triggers (every hit it lands, as the engine does)
   {key:'recoil', category:'passive', label:'Recoil', kind:'number', min:0, desc:v=>`Every attack also deals ${v} damage to itself.`},
@@ -1277,7 +1277,7 @@ const PASSIVE_DEFS = [
   // element table (BOLT_ELEMENTS in bramblewood-engine.js). Each spits every round while Ready, before melee, at the enemy opposite
   // (the nearest enemy unit if none is opposite; the castle if the board is empty). ARROW1 (2026-11-16): at Speed 2, one skill as a family.
   {key:'fireBolt', category:'evergreen', label:'Fire Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a glob of fire at the enemy opposite (the nearest one if none is) for ${v||2} fire damage.`},
-  {key:'acidBolt', category:'evergreen', label:'Acid Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits acid at the enemy opposite (the nearest one if none is) for ${v||2} acid damage, and 1 Corrode.`},
+  {key:'acidBolt', category:'evergreen', label:'Acid Bolt', kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-acid-bolt', {n: v||2}) /* SKNEW1 (2026-12-12): past Armor, double to Structures (was + 1 Corrode) */},
   {key:'poisonBolt', category:'evergreen', label:'Poison Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits venom at the enemy opposite (the nearest one if none is): no damage, but ${v||2} Poison.`},
   {key:'iceBolt', category:'evergreen', label:'Ice Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a shard of ice at the enemy opposite (the nearest one if none is) for ${v||2} Cold damage. A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter).`},
   {key:'shockBolt', category:'evergreen', label:'Shock Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a crackling spark at the enemy opposite (the nearest one if none is) for ${v||2} lightning damage, and Shocks it for a round (it takes 50% more damage).`, codexNote:TX('ui.eng20-water-tip')}, // 2026-10-17: lightning damage (was physical); the Wet note in the Codex
@@ -1904,7 +1904,7 @@ PASSIVE_DEFS.push({key:'fullHand', category:'passive', label:TX('ui.skn-full-han
   {key:'lean', category:'passive', label:TX('ui.skn-lean'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-lean', {n: numOr(v, 1)}), codexNote:TX('ui.sk-lean-codex')},
   {key:'foeFullHand', category:'passive', label:TX('ui.skn-foe-full-hand'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-foe-full-hand', {n: numOr(v, 1)}), codexNote:TX('ui.sk-foe-hand-codex')},
   {key:'foeLean', category:'passive', label:TX('ui.skn-foe-lean'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-foe-lean', {n: numOr(v, 1)}), codexNote:TX('ui.sk-foe-hand-codex')},
-  {key:'hibernate', category:'passive', label:TX('ui.skn-hibernate'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-hibernate', {n: numOr(v, 2)}), codexNote:TX('ui.sk-hibernate-codex')});
+  {key:'hibernate', category:'passive', label:TX('ui.skn-hibernate'), kind:'boolean', desc:()=> TX('ui.sk-hibernate'), codexNote:TX('ui.sk-hibernate-codex')}); // SKNEW1 (2026-12-12): the new Hibernate (asleep 2 rounds, then healed and +1/+1)
 // – bramble on the skill shots: a toggle row beside the shot (its own line folds into the shot's: "Arrow 2 – bramble")
 const EN6_BRAMBLE_APP = {arrowBramble:{base:'arrow', tx:'arrow-bramble'}}; // SKN1 (2026-11-16, owner workbook note 11-16 "Explicit remove"): no Fire Arrow / Fire Bolt – bramble
 const EN6_BRAMBLE_ACTS = ['arrow', 'missile', 'damage'];
@@ -2231,7 +2231,7 @@ const focus2Line = (k, v)=> numOr(v, 1) === 1 ? TX('ui.sk-' + k + '-1') : TX('ui
 PASSIVE_DEFS.push(
   {key:'harden', category:'evergreen', label:TX('ui.skn-harden'), kind:'number', min:1, defaultValue:1, desc:v=> focus2Line('harden', v), codexNote:TX('ui.sk-harden-codex')},
   {key:'embolden', category:'evergreen', label:TX('ui.skn-embolden'), kind:'number', min:1, defaultValue:1, desc:v=> focus2Line('embolden', v), codexNote:TX('ui.sk-embolden-codex')});
-sk1Patch(PASSIVE_DEFS, 'enfeeble', {desc:v=> focus2Line('enfeeble', v)});
+// (SKNEW1, 2026-12-12: Enfeeble's On Hit line is its {when: hit} kind's now, enfeebleHit, in the SKNEW1 block)
 ACTION_DEFS.push(
   {key:'harden', label:TX('ui.act-harden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-harden-desc')},
   {key:'embolden', label:TX('ui.act-embolden'), fields:['amount','who','sub'], whoOptions:['ally','self'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-embolden-desc')});
@@ -2282,8 +2282,8 @@ function bloom2TinyLeft(m, pl){ try{ return !!(m && pl && pl.hand && pl.hand.som
 function bloom2HugePill(m, me){ if(!me || !(me.hugeLock || me.hugeOwed > 0)) return ''; const now = !!me.hugeLock && !(me.hugeOwed > 0);
   return `<span class="hud-pill bloom2-huge-pill" title="${escapeAttr(TX('ui.bloom2-huge-pill-tip'))}">🦣 ${escapeHtml(TX(now ? 'ui.bloom2-huge-pill' : 'ui.bloom2-huge-next-pill'))}</span>`; }
 // statusFx 'hugeLock' (the round's start): a float on the Huge unit, and a toast when it is your side
-function bloom2HugeLockFx(ev, el){ try{ if(el) floatText(el, '🦣 ' + TX('ui.bloom2-huge-pill'), 'faded');
-  const m = matchState; if(m && ev.side === (viewerHandPid(m) === 2 ? 'B' : 'A')) battleToast(TX('ui.bloom2-toast-huge'), 'warn'); }catch(e){} }
+function bloom2HugeLockFx(ev, el){ try{ if(el) floatText(el, (ev.gorge ? '🍗 ' : '🦣 ') + TX('ui.bloom2-huge-pill'), 'faded'); // + Gorge's lock (SKNEW1, 2026-12-12: ev.gorge)
+  const m = matchState; if(m && ev.side === (viewerHandPid(m) === 2 ? 'B' : 'A')) battleToast(TX(ev.gorge ? 'ui.sknew1-toast-gorge' : 'ui.bloom2-toast-huge'), 'warn'); }catch(e){} }
 // SKIN3 (2026-11-20, owner sheet row 464; rule in bramblewood-engine.js onslaughtAfterAllyAttack): Onslaught N, +N/+0 for each ally swing while Ready. On no card.
 PASSIVE_DEFS.push({key:'onslaught', category:'passive', label:TX('ui.skn-onslaught'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-onslaught', {n: numOr(v, 1)}), codexNote:TX('ui.sk-onslaught-codex')});
 Object.assign(SKILL_ICON, {onslaught:'📈'});
@@ -2333,7 +2333,7 @@ function eng23MigrateDelivery(d){ const e = d && d.effects; if(!e || !(e.stockpi
   if(fx.pearl){ fx.delivery = fx.pearl === true ? 1 : fx.pearl; fx.deliveryRes = 'pearl'; delete fx.pearl; }
   else if(fx.pearlBed){ fx.deliveryEvery = fx.pearlBed === true ? 1 : fx.pearlBed; fx.deliveryRes = 'pearl'; delete fx.pearlBed; }
   return Object.assign({}, d, {effects: fx}); }
-sk1Patch(PASSIVE_DEFS, 'pearl', {hidden:true, retired:true}); sk1Patch(PASSIVE_DEFS, 'pearlBed', {hidden:true, retired:true}); // ENG27 (ENG25-6): Delivery {Pearl} replaces them in "+ Add Skill"
+sk1Patch(PASSIVE_DEFS, 'pearlBed', {hidden:true, retired:true}); // ENG27 (ENG25-6): Delivery {Pearl} replaces them in "+ Add Skill"; SKNEW1 (2026-12-12): Pearl is listed again, as Delivery's kind {kind: pearl} (its Version field)
 // Hardy N on an equipment card (PROP1-1): its lives, equip.hardy (default 1, shown only from 2)
 function eqHardyOf(d){ const e = (d && d.equip) || {}, v = e.hardy != null ? e.hardy : e.lives; return v != null && Number(v) > 0 ? Math.max(1, Math.min(9, Math.round(Number(v)))) : 1; }
 // FIX3-4 (owner 10-26 11:19: "Yes level pvp strangers deck"): a Collection PvP stranger's deck fights at the level that brings its battle rating
@@ -2442,7 +2442,7 @@ sk1Patch(PASSIVE_DEFS, 'tide', {kind:'number', min:1, defaultValue:1, desc:(v, n
 sk1Patch(PASSIVE_DEFS, 'moonpull', {desc:()=> TX('ui.eng25-moonpull'), codexNote:TX('ui.eng25-moonpull-codex')});
 sk1Patch(PASSIVE_DEFS, 'regen', {codexNote:TX('ui.eng25-regen-codex')});
 sk1Patch(PASSIVE_DEFS, 'midas', {hidden:true, retired:true}); // ENG25 (#2): Midas Touch was Felling twice over; its cards carry Felling
-sk1Patch(PASSIVE_DEFS, 'puncture', {hidden:true, retired:true}); // ENG25 (#2): Puncture was Breach twice over; its cards carry Breach
+// ENG25 (#2): Puncture was Breach twice over. SKNEW1 (2026-12-12, SKMAP1-1 a): Puncture is the listed family again (Breach its kind); 5 cards carry it
 sk1Patch(PASSIVE_DEFS, 'stockpile', {hidden:true, retired:true}); // ENG25 (#2): Stockpile was Delivery {Lumber} (hidden since ENG22)
 function eng25TribeOf(v){ return typeof v === 'string' && v.trim() ? v.trim() : 'Bee'; }
 PASSIVE_DEFS.push(
@@ -3705,10 +3705,71 @@ syncLateSkillDefs();
 function engsk1208CarrionText(v, e){ const a = e && e.carrionDo && typeof e.carrionDo === 'object' && e.carrionDo.do ? e.carrionDo : null;
   return a ? TX('ui.sk-carrion-do', {action: (triggerDetailText(Object.assign({}, a, {on:'onAnyDeath'})) || a.do).replace(/\.$/, '')}) : TX('ui.sk-carrion', {n: numOr(v, 1)}); }
 [PASSIVE_DEFS, SKILL_DEFS].forEach(list=>{
-  sk1Patch(list, 'haste', {label:TX('ui.skn-hasten'), desc:()=> TX('ui.sk-hasten', {n: 2}), codexNote:TX('ui.sk-hasten-codex', {n: 2}), retired:false});
+  // (SKNEW1, 2026-12-12: Hasten's always-on line is its {when: aura} kind's now, hasteAura; the plain row is TOKSK1's, in the SKNEW1 block)
   sk1Patch(list, 'carrion', {defaultValue:1, desc:(v, n, e)=> engsk1208CarrionText(v, e), codexNote:TX('ui.sk-carrion-codex'), get:e=> e.carrion ? numOr(e.carrion, 1) : undefined}); });
-Object.assign(SKILL_TEXT, {haste: ()=> TX('ui.sk-hasten', {n: 2}), carrion: (v, n, e)=> engsk1208CarrionText(v, e)});
+Object.assign(SKILL_TEXT, {carrion: (v, n, e)=> engsk1208CarrionText(v, e)});
 Object.assign(SKILL_ICON, {desperado:'🤠', miasma:'🤮'});
+// ==== SKNEW1 (2026-12-12, decision SKMAP1-1 a, plan docs/design/skmap-2026-12-12.md; TOKSK1, owner 12-12 01:24: "Embrittle Harden Enfeeble Embolden
+// Hasten: Default: Applies <1> token to <Ally> <Every Turn>"). Rules in bramblewood-engine.js (Package SKNEW1), kinds in canonical/skill-params.json, prices
+// in canonical/skill-costs.json. TOKSK1: the five plain rows are "N tokens to <who>, every turn" (a select + N, saved as {v, who}); their old rules are kinds
+// picked in the Version field: On Hit (hardenHit ...), Hasten's always-on aura (hasteAura). New: Dart and Blast (kinds by type), Serrated / Poison Arrow
+// (Arrow's kinds), Endurance, Temper, Sharpen, Gorge; Hibernate's new rule; Wither, Corrode, Acid, Harbinger, Injured, Petrify, Puncture, Pearl listed again.
+const SKNEW1_TOK = {harden:{buff:true, row:'harden'}, embolden:{buff:true, row:'embolden'}, haste:{buff:true, row:'haste'}, enfeeble:{buff:false}, brittle:{buff:false}};
+const SKNEW1_WHO_BUFF = ['ally', 'beside', 'self', 'allies', 'random'], SKNEW1_WHO_FOE = ['foe', 'foes', 'random'];
+function sknew1Who(k, e, v){ const buff = SKNEW1_TOK[k].buff, list = buff ? SKNEW1_WHO_BUFF : SKNEW1_WHO_FOE, w = e && e[k] ? e[k + 'Who'] : (Array.isArray(v) ? v[0] : null);
+  return list.includes(w) ? w : list[0]; }
+function sknew1WhoText(k, w){ return TX('ui.sknew1-who-' + (w === 'random' ? (SKNEW1_TOK[k].buff ? 'random-ally' : 'random-foe') : w)); }
+function sknew1TokText(k, v, e){ const n = e && e[k] ? numOr(e[k], 1) : (Array.isArray(v) ? numOr(v[1], 1) : numOr(v, 1)); return TX('ui.sknew1-tok-' + k, {who: sknew1WhoText(k, sknew1Who(k, e, v)), n}); }
+Object.keys(SKNEW1_TOK).forEach(k=>{
+  const base = PASSIVE_DEFS.find(p=> p.key === k), hitKey = k === 'haste' ? 'hasteAura' : k + 'Hit', oldText = SKILL_TEXT[k] || (base && base.desc);
+  if(base) PASSIVE_DEFS.push({key: hitKey, category: base.category, label: k === 'haste' ? TX('ui.skn-hasten-aura') : `⚡ ${base.label}`, kind: k === 'haste' ? 'boolean' : 'number', min:1, defaultValue:1,
+    desc: k === 'haste' ? ()=> TX('ui.sk-hasten', {n: 2}) : k === 'enfeeble' || k === 'harden' || k === 'embolden' ? v=> focus2Line(k, v) : oldText, codexNote: k === 'haste' ? TX('ui.sk-hasten-codex', {n: 2}) : base.codexNote});
+  const opts = SKNEW1_TOK[k].buff ? SKNEW1_WHO_BUFF : SKNEW1_WHO_FOE;
+  const patch = {label: k === 'haste' ? TX('ui.skn-hasten') : base.label, kind:'selectNumber', numberWhen: opts, numberTitle:'N tokens every turn', retired:false,
+    selectOptions:()=> opts.map(w=> ({value:w, label:sknew1WhoText(k, w)})), desc:(v, n, e)=> sknew1TokText(k, v, e), codexNote:TX('ui.sknew1-tok-codex'),
+    get:e=> e[k] ? [sknew1Who(k, e, null), numOr(e[k], 1)] : undefined,
+    apply:(e, vals)=>{ const w = Array.isArray(vals) ? vals[0] : opts[0], n = Number(Array.isArray(vals) ? vals[1] : vals) || 0; if(n > 0){ e[k] = n; if(w && w !== opts[0]) e[k + 'Who'] = w; } }};
+  sk1Patch(PASSIVE_DEFS, k, patch); const p = PASSIVE_DEFS.find(x=> x.key === k), i = SKILL_DEFS.findIndex(x=> x.key === k); if(p && i >= 0) SKILL_DEFS[i] = passiveToSkillDef(p);
+  SKILL_TEXT[k] = (v, n, e)=> sknew1TokText(k, v, e); if(SKILL_TEXT[k] && oldText && k !== 'haste' && k !== 'enfeeble' && k !== 'harden' && k !== 'embolden') SKILL_TEXT[hitKey] = oldText;
+  SKILL_ICON[hitKey] = SKILL_ICON[k] || '✦'; });
+const SKNEW1_DARTS = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_N = {dart:2, poisonDart:3, iceDart:1, fireDart:3, serratedDart:3}; // the engine's SKNEW1.dartN
+const SKNEW1_BLASTS = {blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock'};
+Object.keys(SKNEW1_DARTS).forEach(k=> PASSIVE_DEFS.push({key:k, category:'evergreen', label:TX('ui.skn-' + SKNEW1_DARTS[k] + '-dart'), kind:'number', min:1, defaultValue:SKNEW1_DART_N[k],
+  desc:v=> TX('ui.sk-dart-' + SKNEW1_DARTS[k], {n: numOr(v, SKNEW1_DART_N[k])}), codexNote:TX('ui.sk-dart-codex'), get:e=> e[k] ? numOr(e[k], SKNEW1_DART_N[k]) : undefined}));
+Object.keys(SKNEW1_BLASTS).forEach(k=> PASSIVE_DEFS.push({key:k, category:'evergreen', label:TX('ui.skn-' + SKNEW1_BLASTS[k] + '-blast'), kind:'number', min:1, defaultValue:1,
+  desc:v=> TX('ui.sk-blast-' + SKNEW1_BLASTS[k], {n: numOr(v, 1)}), codexNote:TX('ui.sk-blast-codex'), get:e=> e[k] ? numOr(e[k], 1) : undefined}));
+PASSIVE_DEFS.push(
+  {key:'serratedArrow', category:'evergreen', label:TX('ui.skn-serrated-arrow'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-serrated-arrow', {n: numOr(v, 2)}), get:e=> e.serratedArrow ? numOr(e.serratedArrow, 2) : undefined},
+  {key:'poisonArrow', category:'evergreen', label:TX('ui.skn-poison-arrow'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-poison-arrow', {n: numOr(v, 2)}), get:e=> e.poisonArrow ? numOr(e.poisonArrow, 2) : undefined},
+  {key:'endurance', category:'passive', label:TX('ui.skn-endurance'), kind:'boolean', desc:()=> TX('ui.sk-endurance'), codexNote:TX('ui.sk-endurance-codex')},
+  {key:'temper', category:'passive', label:TX('ui.skn-temper'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-temper', {n: numOr(v, 2)}), codexNote:TX('ui.sk-temper-codex'), get:e=> e.temper ? numOr(e.temper, 2) : undefined},
+  {key:'sharpen', category:'passive', label:TX('ui.skn-sharpen'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-sharpen', {n: numOr(v, 2)}), codexNote:TX('ui.sk-temper-codex'), get:e=> e.sharpen ? numOr(e.sharpen, 2) : undefined},
+  {key:'gorge', category:'passive', label:TX('ui.skn-gorge'), kind:'boolean', desc:()=> TX('ui.sk-gorge'), codexNote:TX('ui.sk-gorge-codex')});
+syncLateSkillDefs();
+Object.assign(SKILL_ICON, {dart:'🎯💤', poisonDart:'🎯☠', iceDart:'🎯❄️', fireDart:'🎯🔥', serratedDart:'🎯🩸', blast:'💥❄️', fireBlast:'💥🔥', waterBlast:'💥💧', poisonBlast:'💥☠', shockBlast:'💥⚡',
+  serratedArrow:'🏹🩸', poisonArrow:'🏹☠', endurance:'❤️‍🩹', temper:'🔥🛡️', sharpen:'⚔️✨', gorge:'🍗'});
+// the board: the new statuses' log lines and looks (Haste tokens, Tempered, Sharp, Endurance, Hibernate's waking; a Dart's flight before its token lands)
+function sknew1LogText(ev, nm){
+  if(!ev || ev.type !== 'statusFx') return null;
+  if(ev.kind === 'haste') return {cls:'', text:TX('ui.sknew1-log-haste', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})};
+  if(ev.kind === 'temper' || ev.kind === 'sharpen') return {cls:'', text:TX('ui.sknew1-log-' + ev.kind, {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.total||ev.amount||1})};
+  if(ev.kind === 'endurance') return {cls:'heal', text:TX('ui.sknew1-log-endurance', {name: nm(ev.targetDefId)})};
+  if(ev.kind === 'hibernateWake') return {cls:'heal', text:TX('ui.sknew1-log-hib-wake', {name: nm(ev.targetDefId)})};
+  return null; }
+function sknew1Vfx(ev){
+  if(!ev || !matchState || ev.type !== 'statusFx') return; const m = matchState, rc = m.replayCards && ev.targetUid != null ? m.replayCards[ev.targetUid] : null, el = boardCardEl(ev.targetUid);
+  const fl = (txt, cls)=>{ if(el) try{ floatText(el, txt, cls); }catch(e){} }, snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} }, refresh = ()=>{ try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} };
+  if(ev.dart){ const from = boardCardEl(ev.attUid); if(from && el) try{ spawnProjectile(from, el, '🎯'); }catch(e){} } // the dart flies, then its token's own look plays (sleep, poison ...)
+  if(ev.kind === 'haste'){ if(rc) rc.hastened = ev.total != null ? ev.total : Math.min(3, (rc.hastened||0) + (ev.amount||1)); fl(`🥾 +${ev.amount||1}`, 'quick'); snd('rallyTone'); refresh(); return; }
+  if(ev.kind === 'temper'){ if(rc) rc.tempered = ev.total||0; if(ev.amount > 0) fl(`🛡️ +${ev.amount}`, 'buff'); snd('shieldTone'); refresh(); return; }
+  if(ev.kind === 'sharpen'){ if(rc){ rc.sharp = ev.total||0; rc.atk = (rc.atk||0) + (ev.amount||0); } if(ev.amount > 0) fl(`⚔️ +${ev.amount}`, 'buff'); snd('rallyTone'); refresh(); return; }
+  if(ev.kind === 'endurance'){ if(rc) rc.hp = 1; fl('❤️‍🩹 1', 'heal'); snd('healTone'); refresh(); return; }
+  if(ev.kind === 'hibernateWake'){ if(rc){ rc.hibernating = false; rc.asleep = 0; if(ev.atk != null) rc.atk = ev.atk; if(ev.maxHp != null) rc.maxHp = ev.maxHp; if(ev.hp != null) rc.hp = ev.hp; } if(el) el.classList.remove('en6-hib-pulse'); fl(`🛌 +${ev.amount||1}/+${ev.amount||1}`, 'heal'); snd('healTone'); refresh(); return; }
+}
+function sknew1StatusBadges(c, badges){
+  if(c.hastened > 0) badges.push(`<span class="abadge hastened" title="${escapeAttr(TX('ui.sknew1-hastened-tip', {n: c.hastened}))}">🥾${c.hastened}</span>`);
+  if(c.tempered > 0) badges.push(`<span class="abadge tempered" title="${escapeAttr(TX('ui.sknew1-tempered-tip', {n: c.tempered}))}">🛡️${c.tempered}</span>`);
+  if(c.sharp > 0) badges.push(`<span class="abadge sharp" title="${escapeAttr(TX('ui.sknew1-sharp-tip', {n: c.sharp}))}">⚔️${c.sharp}</span>`); }
 Object.assign(SKILL_TEXT, {mimic: ()=> TX('ui.sk-mimic')}); // Package MT (2026-10-21): Mimic's card line
 // Package EV (2026-10-21): the Evolute, Stem and Chrysalis card lines
 Object.assign(SKILL_TEXT, {evolute: ()=> TX('ui.sk-evolute'), evoluteAlpha: ()=> TX('ui.sk-evolute-alpha'), evoluteOmega: ()=> TX('ui.sk-evolute-omega'), stem: ()=> TX('ui.sk-stem'),
@@ -7713,7 +7774,7 @@ function sk1Vfx(ev){
   // ENG23 (2026-11-04): Feed's +Attack on each unit, the fast-forward tokens as they are granted and spent, Skitter, the Aimed Bolt
   if(ev.type === 'feed'){ (ev.uids || []).forEach(u=>{ const r = rcOf(u); if(r) r.atk = (r.atk||0) + (ev.attack||0); fl(boardCardEl(u), `🍖 +${ev.attack||0}⚔`, 'buff'); refresh(u); }); try{ const h = hqTileEl(ev.side); if(h) floatText(h, `🍖 +${ev.repair||0}❤`, 'heal'); }catch(e){} snd('healTone'); return; }
   if(ev.type === 'fastForward'){ const r = rcOf(ev.uid); if(r) r.ffCounters = 0; refresh(ev.uid); return; }
-  if(ev.type === 'statusEnd' && ['vulnerable' /* SKILLS3-9 */, 'feeble', 'hardened', 'emboldened', 'scared' /* SKIN3 */].includes(ev.status)){ const r = rcOf(ev.uid); if(r) r[ev.status] = 0; refresh(ev.uid); return; } // FOCUS2 (2026-11-20)
+  if(ev.type === 'statusEnd' && ['vulnerable' /* SKILLS3-9 */, 'feeble', 'hardened', 'emboldened', 'scared' /* SKIN3 */, 'hastened' /* SKNEW1 */].includes(ev.status)){ const r = rcOf(ev.uid); if(r) r[ev.status] = 0; refresh(ev.uid); return; } // FOCUS2 (2026-11-20)
   if(ev.type !== 'statusFx') return;
   const rc = rcOf(ev.targetUid), el = boardCardEl(ev.targetUid);
   if(ev.kind === 'grantFastForward'){ if(rc) rc.ffCounters = (rc.ffCounters||0) + (ev.amount||1); fl(el, `⏩ +${ev.amount||1}`, 'quick'); refresh(ev.targetUid); return; }
@@ -10666,8 +10727,10 @@ function eng28GenericPips(e, out, bopts, n1){
 // was Ready, Devour once it ate. A condition skill is faded until its condition holds and lit while it does (Rage, Desperado, Chilli, Shell, Carnage), a
 // Ready-only skill is faded while the unit still waits, and a count sits on the pip's corner (Carnage kills, Swarm bonus). Display only: nothing here reads
 // or writes a rule. Outside a fight (hand, Codex, detail) the pips stay as they were.
-const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny' /* BLOOM2 (2026-12-12): Tiny only matters as it is played */]);
-const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder']);
+const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny' /* BLOOM2 (2026-12-12): Tiny only matters as it is played */,
+  'dart', 'poisonDart', 'iceDart', 'fireDart', 'serratedDart', 'injured' /* SKNEW1 (2026-12-12): one shot / its cost as it is played */]);
+const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder',
+  'blast', 'fireBlast', 'waterBlast', 'poisonBlast', 'shockBlast', 'serratedArrow', 'poisonArrow', 'harden', 'embolden', 'enfeeble', 'brittle', 'haste' /* SKNEW1 (2026-12-12): while Ready (the TOKSK1 forms every turn) */]);
 // PIPS3 (2026-12-11, owner 12-11 13:15: "1. Pips become grey and fade out -> used 2. Pips fade out after play -> not relevant to map at the moment 3. Fade out is
 // cascading, one by one, not at once"): a board pip that is spent for the rest of the fight (PIPS3_SPENT) turns grey, holds, then fades and leaves; a pip whose skill
 // cannot matter in this fight right now (PIPS3_REL: one small table, skill -> relevant(match)) fades out after the card lands and fades back in when it matters again.
@@ -10698,7 +10761,7 @@ function pips3Zeit(m){ try{ return !(m.engine && m.engine.zeitPhase) || !!m.engi
 function pips3Hazard(m){ try{ const r = matchFieldRules(m) || {}, f = String(r.field || ''), eng = m.engine, hz = ['hail', 'freezing', 'wildfire', 'lavaSpout', 'eruption', 'volcano', 'landslide', 'icefall', 'ashRain', 'quicksand', 'terrain', 'frostbite', 'hotMap', 'coldMap'];
   if(f === 'frozen' || f === 'heatwave' || hz.some(k=> r[k])) return true; if(eng && eng.getField){ const g = eng.getField(); if(g && (g.id === 'frozen' || g.id === 'heatwave')) return true; }
   return matchHasDefWhere(m, '_hasHazard', e=> e.landslide || e.earthquake || e.avalanche || e.scorchedGround); }catch(e){ return true; } }
-const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone};
+const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone, endurance: c=> c.enduranceUsed /* SKNEW1 (2026-12-12): once a fight */};
 // a spent pip is still drawn (then pips2Post greys and removes it) while a live card is found, motion is allowed and its fade is not over
 function pips3Ghost(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null || reducedMotion()) return false; return !!currentCardByUidSafe(lv.uid); }catch(e){ return false; } }
 // kind 'spent' | 'away' | 'back'. Returns null (draw it plain), {gone:true} (leave the strip) or {cls, style} (the animation, resumed at its own clock)
@@ -10721,7 +10784,9 @@ function pips2State(k, c, e, lv){
   if(PIPS3_SPENT[k]) return PIPS3_SPENT[k](c) || (lv && lv[k + 'Spent']) ? {gone: true} : null; // PIPS3 (2026-12-11): Pounce, Remember, Undead, Helmet leave the same way
   if(k === 'delivery' || k === 'tribeDelivery') return c.readyDone ? {gone: true} : {};
   if(k === 'devour') return c.devoured ? {gone: true} : {};
-  if(k === 'huge'){ const pl = matchState && matchState.players && matchState.players[(lv && lv.pid) || 1]; return {on: !!(pl && (pl.hugeLock || pl.hugeOwed > 0) && pl.hugeOwedUid === c.uid)}; } // BLOOM2 (2026-12-12): lit while it holds its side's next (or this) turn's play
+  if(k === 'temper' || k === 'sharpen') return c.readyDone ? {gone: true} : {}; // SKNEW1 (2026-12-12): On Ready, once
+  if(k === 'hibernate') return c.hibernating ? {on: true} : (c.hibernateLeft === 0 ? {gone: true} : null); // SKNEW1: lit while it sleeps, gone once awake
+  if(k === 'huge' || k === 'gorge'){ const pl = matchState && matchState.players && matchState.players[(lv && lv.pid) || 1]; return {on: !!(pl && (pl.hugeLock || pl.hugeOwed > 0) && pl.hugeOwedUid === c.uid)}; } // + Gorge (SKNEW1) // BLOOM2 (2026-12-12): lit while it holds its side's next (or this) turn's play
   if(k === 'desperado') return {on: !!(c.hp > 0 && ratio <= 0.25)};
   if(k === 'rage') return {on: !!(eng && eng.isRaging && eng.isRaging(c))};
   if(k === 'chilli') return {on: !!(c.readyDone && !(c.wait > 0))};
@@ -11151,10 +11216,10 @@ const PLANNED_SKILLS = [
   {id:'ink', name:'Ink', fav:1}, {id:'echolocation', name:'Echolocation', fav:1}, {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1},
   {id:'autotomy', name:'Autotomy'}, {id:'brood', name:'Brood Parasite'}, {id:'migration', name:'Migration'}, {id:'mobbing', name:'Mobbing'}, {id:'imprint', name:'Imprint'},
   {id:'laststing', name:'Last Sting'}, {id:'deathroll', name:'Death Roll'}, {id:'baitball', name:'Bait Ball'},
-  {id:'fester', name:'Fester', tbc:'n-fester'}, {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'},
+  {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'}, // SKNEW1 (2026-12-12): Fester is built (the Parasite's second feed, key fester; it read Gorge)
   {id:'fightorflight', name:'Fight or Flight – {A} or {B}'}, {id:'sniffout', name:'Sniff Out N'},
   {id:'shoo', name:'Shoo'}, // bounce: the owner checks it doesn't feel like Exile (SKILLGAP1 picks 12-09)
-  {id:'burrowback', name:'Burrow Back'}, {id:'burrs', name:'Burrs N'}, {id:'trailblaze', name:'Trailblaze N'}, {id:'magpie', name:'Magpie'}, {id:'gorge', name:'Gorge'},
+  {id:'burrowback', name:'Burrow Back'}, {id:'burrs', name:'Burrs N'}, {id:'trailblaze', name:'Trailblaze N'}, {id:'magpie', name:'Magpie'}, /* SKNEW1 (2026-12-12): Gorge is built (key gorge) */
   {id:'mentor', name:'Mentor N – Guard / Fang'}, {id:'hush', name:'Hush'}, {id:'cleankill', name:'Clean Kill'}, {id:'muffle', name:'Muffle'}
 ];
 function plannedSkillEntries(){
@@ -53303,6 +53368,7 @@ function logText(ev){
   { const f3 = field3LogText(ev, nm); if(f3) return f3; } // FIELD3 (2026-12-01): Funky Spores, Icefall
   { const g = giLogText(ev, nm); if(g) return g; } // package GI skills and fields (2026-10-19)
   { const k = sk1LogText(ev, nm); if(k) return k; }
+  { const k = sknew1LogText(ev, nm); if(k) return k; } // SKNEW1 (2026-12-12)
   { const k27 = eng27LogText(ev, nm); if(k27) return k27; } // ENG27 (2026-11-06)
   if(ev.type === 'mimic') return {cls:'', text:TX('ui.log-mimic', {name: nm(ev.fromDefId || ev.defId), ally: nm(ev.allyDefId), atk: ev.atk, hp: ev.maxHp})}; // Package MT (2026-10-21)
   if(ev.type === 'evolve') return {cls:'gold', text:TX('ui.log-evolve', {name: nm(ev.defId), base: nm(ev.fromDefId), atk: ev.atk, hp: ev.hp})}; // Package EV (2026-10-21) // package SK1 skills (2026-10-19)
@@ -53439,7 +53505,7 @@ function logText(ev){
           herbBane: ()=> TX('ui.eng28-herb-log', {name: nm(ev.targetDefId), n: ev.amount}) /* ENG28 (2026-11-07): Poison stacks, no damage */, castleSpawn: ()=> `🏰 ${ev.amount > 1 ? ev.amount + '× ' : ''}${nm(ev.targetDefId)} ${ev.amount > 1 ? 'pour' : 'slips'} out of the bramble.`}[ev.kind];
         if(castleTxt) return {cls: ev.kind==='herbHeal' ? 'heal' : '', text: castleTxt()}; }
       if(ev.kind === 'ctxSkill') return null; // 2026-12-02 (LEADER1): the pip shows it
-      if(ev.kind === 'hugeLock') return {cls:'', text: TX('ui.bloom2-log-huge', {name: nm(ev.targetDefId)})}; // BLOOM2 (2026-12-12)
+      if(ev.kind === 'hugeLock') return {cls:'', text: TX(ev.gorge ? 'ui.sknew1-log-gorge' : 'ui.bloom2-log-huge', {name: nm(ev.targetDefId)})}; // BLOOM2 (2026-12-12); + Gorge's (SKNEW1)
       if(ev.kind === 'exposedHit') return {cls:'', text:`🎯 ${nm(ev.targetDefId)} is Exposed: ${ev.crit === false ? 'the swing had crit already' : 'a crit'}, 1 counter used${ev.amount ? ` (${ev.amount} left)` : ' (none left)'}.`}; // 2026-10-15; a crit per counter (2026-10-16)
       if(ev.kind === 'creativity') return {cls:'', text:TX('ui.creativity-log', {who: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount||1})}; // Creative N (2026-10-18)
       if(ev.kind === 'prayer') return ev.offering ? {cls:'', text:TX('ui.prayer-offer-log', {name: nm(ev.targetDefId)})} : null; // Prayer tokens (2026-10-19): the badge shows the per-turn ones
@@ -56579,6 +56645,7 @@ function w2StatusBadges(c, badges){
   try{ sk3StatusBadges(c, badges); }catch(e){} // Silenced, Stymied, Exhausted, Petrified N, Grounded, Stench (2026-10-19, package SK3)
   try{ giStatusBadges(c, badges); }catch(e){} // Brittle, Prayer Ward (2026-10-19, package GI)
   try{ sk1StatusBadges(c, badges); }catch(e){} // Exploit tokens, Formation / Isolation (2026-10-19, package SK1)
+  try{ sknew1StatusBadges(c, badges); }catch(e){} // SKNEW1 (2026-12-12): Haste tokens, Tempered, Sharp
   try{ sk2StatusBadges(c, badges); }catch(e){} // Berries, scavenge and salvage points (2026-10-19, package SK2)
   if(c.constricted>0){ const t36 = escapeAttr(TX('ui.eng36-constricted-pip')); badges.push(`<span class="abadge constricted" title="${t36}" aria-label="${t36}">🐍</span>`); } // ENG36 (2026-11-08): Constrict
   if(c.bound>0) badges.push(`<span class="abadge bound" title="Bound: can't attack for ${c.bound} more round${c.bound === 1 ? '' : 's'}">🪢${c.bound}</span>`);
@@ -58935,6 +59002,7 @@ function renderVfxForEvent(ev){
   try{ giVfx(ev); }catch(e){} // package GI skills and fields (2026-10-19)
   try{ field3Vfx(ev); }catch(e){} // FIELD3 (2026-12-01): Funky Spores' warp and poison, Icefall
   try{ sk1Vfx(ev); }catch(e){} // package SK1 skills (2026-10-19)
+  try{ sknew1Vfx(ev); }catch(e){} // SKNEW1 (2026-12-12): Haste, Temper, Sharpen, Endurance, Hibernate's waking, a Dart's flight
   try{ eng27Vfx(ev); }catch(e){} // ENG27 (2026-11-06)
   try{ eqVfx(ev); }catch(e){} // package EQ (2026-10-19)
   try{ eq2Vfx(ev); }catch(e){} // package EQ2 (2026-10-24)

@@ -1896,6 +1896,293 @@
     }
    ],
    "source": "Crack text; crackShield (bramblewood-engine.js)"
+  },
+  "blast": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "Reflect, Helmet, Canopy Cover, Armor, Guardian, Taunt texts; dodgeCheck (evasive, mach, invisible)"
+  },
+  "fireBlast": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "Reflect, Helmet, Canopy Cover, Armor, Guardian, Taunt texts; dodgeCheck (evasive, mach, invisible)"
+  },
+  "waterBlast": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "bramblewood-engine.js BOLT_ELEMENTS waterBolt (ENG51, 2026-11-18): a shot, as Fire Bolt"
+  },
+  "poisonBlast": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "Reflect, Helmet, Canopy Cover, Armor, Guardian, Taunt texts; dodgeCheck (evasive, mach, invisible)"
+  },
+  "shockBlast": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "Reflect, Helmet, Canopy Cover, Armor, Guardian, Taunt texts; dodgeCheck (evasive, mach, invisible)"
+  },
+  "serratedArrow": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "Reflect, Helmet, Canopy Cover, Armor, Guardian, Taunt texts; dodgeCheck (evasive, mach, invisible)"
+  },
+  "poisonArrow": {
+   "counters": [
+    {
+     "skill": "reflect",
+     "why": "Reflect bounces a shot back at a random enemy unit."
+    },
+    {
+     "skill": "helmet",
+     "why": "A Helmet glances off half of the arrows, missiles and single bolts."
+    },
+    {
+     "skill": "canopyCover",
+     "why": "Canopy Cover: a ground unit dodges half the shots under the trees."
+    },
+    {
+     "skill": "evasive",
+     "why": "Evasive dodges single-target shots 1 in 2."
+    },
+    {
+     "skill": "armor",
+     "why": "Armor takes damage off every arrow and spit."
+    },
+    {
+     "skill": "guardian",
+     "why": "A Guardian steps in and takes the arrows aimed at an ally."
+    },
+    {
+     "skill": "taunt",
+     "why": "Taunt pulls arrows and shots onto the Taunt unit."
+    },
+    {
+     "skill": "mach",
+     "why": "Ranged attacks miss a Mach unit 1 in 2."
+    },
+    {
+     "skill": "invisible",
+     "why": "Skills and shots can't find an Invisible unit."
+    }
+   ],
+   "source": "Reflect, Helmet, Canopy Cover, Armor, Guardian, Taunt texts; dodgeCheck (evasive, mach, invisible)"
   }
  },
  "applies": {
@@ -1946,7 +2233,13 @@
   "venomPulse": "venom",
   "venomous": "venom",
   "web": "web",
-  "wither": "wither"
+  "wither": "wither",
+  "dart": "sleep",
+  "poisonDart": "venom",
+  "iceDart": "freeze",
+  "serratedDart": "bleed",
+  "enfeebleHit": "feeble",
+  "brittleHit": "brittle"
  },
  "statuses": {
   "bleed": {
@@ -2459,6 +2752,14 @@
   "attunement",
   "warningColours",
   "excavate",
-  "bounty"
+  "bounty",
+  "fireDart",
+  "endurance",
+  "temper",
+  "sharpen",
+  "gorge",
+  "hardenHit",
+  "emboldenHit",
+  "hasteAura"
  ]
 }
