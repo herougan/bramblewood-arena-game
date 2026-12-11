@@ -1,0 +1,54 @@
+Map	Name	Biome	Your picks (kept)	Added by Claude	Rides along / placeholders	Why
+0	Bramblewood Outskirts	forest edge, the starter kit	Swarm, Foraging			
+1	Thistlewood	thistle heath at twilight	Thorns, Inspire, Diurnal			
+2	Clovermead	clover meadow, the first storm	Guardian, Swift, Nursing		Quick = Swift (one skill; the name is still your call)	
+3	Pebble Beach	beach and rock pools	Tide, Armor, Crab Claw			
+4	Lilypad Reach	lily pond	Delivery, Water Bolt		Bolt opens (Water)	
+5	Gannet Cliffs	chalk sea cliffs, seabirds	Arrow, Flying	Dogfighter (moved from 17)	Arrow opens (plain)	Move: the falcon that hunts the seabirds; Flying and its answer arrive together
+6	Gatorback Swamp	cypress swamp	Venomous, Ambush, Constrict, Cure			
+7	Sable Swampmire	swamp under a night sky	Parasite, Bleed	Nocturnal		the night map
+8	The Morel Hollow	damp oak hollow, fungi	Poison Powder, Sleep Powder, Bloom		Powder opens	
+9	Caves & Alcoves	karst caves	Illuminate, Leech, Echolocation			
+10	Briar Garden	bramble garden, the civilised map	Plunder, Paralysis Powder, Stealth			
+11	Tranquil Glade	a quiet forest clearing (your new map)	Twin Strike, Pounce	Offspring		rabbits and deer raising young
+12	Redwood Deeps	redwood forest		Taunt, Shield, Keen Sense		was blank: the wall map (elk, bark, owls in the dim)
+13	Mangrove Shallows	mangroves at tide	Electric Bolt, Pierce	Cleave		sawfish nurseries: the saw sweeps
+14	The Sea Grotto	sea cave	Wave, Ink	Stun	Pearl (a Delivery kind); the dark skirmish with a Flashlight Fish	torpedo ray
+15	Coral Current	coral reef	Evasive, Poison Arrow	Spawn		coral spawning
+16	The Long Grass	tall grass plains	Mighty, Sleep Dart	Fork	Dart opens (Sleep)	oryx horns
+17	Savanna Reaches	savanna, the big herbivores	Bulldoze	Carnage		Dogfighter moved to 5
+18	The Canopy	rainforest canopy	Intimidate	Tangle, Pickpocket		vines; monkeys that steal
+19	The Singing Dunes	tall dunes	Fire Bolt, Desparado	Exploit		antlion pits
+20	The Pale Desert	salt flat, the act finale		Rage, Fire Arrow, Poison Bolt		was not in your shot: Rage beside Desparado; spitting cobra
+21	The Pinewood Taiga	snowy pine forest		Forestry, Serrated Arrow, Scavenger		beavers fell pines; ravens follow the wolves
+22	Wolfsbane Tundra	tundra		Pack*, Embolden, Ice Arrow		the wolf pack rallies
+23	The Ice Hollow	glacier ice cave		Embrittle, Ice Bolt, Ice Dart		cold makes things brittle; icicles
+24	Rimefire Springs	hot springs in the frost		Regenerate*, Injured, Fire Dart		the hurt come to heal; geysers spit
+25	Eyrie Heights	alpine crags		Mountain Climber*, Carrion, Enfeeble		vultures; thin air
+26	Edelweiss Meadow	alpine meadow		Twin Shot, Quarrying		the archers' meadow; marmots dig stone
+27	The Quiet Summit	snowy summit		Ice Blast, Endurance, Hibernate (new)	Blast opens (Ice)	marmots sleep the winter through
+28	Bamboo Forest	bamboo forest		Gorge, Serrated Dart		pandas; bamboo darts
+29	The Caravan Market	market city		Barter, Prospecting, Bounty		Gold starts here
+30	The River Fort	the Legion's river fort		Bulwark, Fortify, Hasten, Puncture	FOSSIL (placeholder): fossils start here	walls, war drums, siege
+31	The Old Bramble	ancient bramble in fog		Wither, Harbinger, Smoke Bomb		decay and omens in the fog
+32	Waterfall Gorge	limestone gorge		Acid, Masonry, Water Blast		acid carves limestone
+33	Jungle River	flooded forest in a storm		Devour, Weaken		piranhas, leeches
+34	Deep Jungle: Dusk	jungle at dusk		Mimic, Poison Dart, Web*		mimic insects, dart frogs, spiders
+35	The Strangler Fig	moonlit strangler fig		Tiny	EVOMAX (placeholders): Hatchling, Baby, Evolution	fig wasps
+36	Storm Night	jungle storm at night		Electric Blast, Momentum		
+37	Ashen Spurn	grey ash slopes		Dynamite, Corrode, Poison Blast, Salvager		toxic vents; ruins under the ash
+38	The Basalt Steps	basalt and a lava shore		Harden, Temper, Sharpen, Mining		the lava forge
+39	Eye of the Volcano	crater rim		Pulverise, Petrify, Fire Blast, Refinement		
+40	The Sundered Peak	volcano summit, the finale		Huge, Loyal, Natural Leader	REGENERABLE (placeholder): from Map 40 on	the leaders' finale
+
+New skill	One line (proposal)
+Dart	Arrow's one-shot form: when played, shoots once and leaves its token (Sleep Dart: Sleep 2; Poison, Ice, Fire, Serrated kinds).
+Blast	Bolt's area form: every 2nd upkeep while Ready, its Bolt also hits the units beside the target.
+Endurance	The first hit that would kill it leaves it at 1 Health (once a fight).
+Temper / Sharpen	On Ready, an ally beside it gets Tempered N (+N Armor) / Sharp N (+N Attack) for the fight; a new token keeps the higher value.
+Natural Leader	It may lead a deck, and Loyal counts it as a leader.
+Hibernate (new, my addition)	Sleeps its first 2 rounds; when it wakes it heals in full and gets +1/+1.
+Tiny	Needs no play: as many a turn as Lumber allows (your 00:15 answer; built by BLOOM2).
+Fossil / Evolution / Regenerable	Placeholders only: Fossil cards from Map 30, Evomax (Hatchling, Baby, Evolution) at 35, Regenerable from 40.
+
+* = in the game today but not on your list: my thematic additions for 21-40 (your 01:57 go-ahead).
