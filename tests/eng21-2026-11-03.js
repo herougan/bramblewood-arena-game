@@ -82,7 +82,8 @@ ok(/inspiring: v=> TX\('ui\.eng21-sk-inspiring'/.test(app) && /desc:v=> TX\('ui\
 { const {e, P} = mk(); spawn(e, P, 2, 'x-wall', 'left'); const h = {uid: 91001, defId:'x-pounce'}; P[1].hand.push(h);
   const ev = []; e.placeCard(P, so, 1, h.uid, 'left', {}, ev); const pc = all(P[1]).find(c=> c.defId === 'x-pounce');
   ok(ev.some(x=> x.type === 'pounce') && pc && pc.pounceSpent === true, 'a Pounce that fires marks the unit (pounceSpent)'); }
-ok(/if\(e\.pounce && !eng21PounceSpent\(bopts\)\)/.test(app) && /function eng21PounceSpent\(bopts\)/.test(app), 'the board drops the Pounce pip once it fired');
+// 2026-12-11 (PIPS3 review): a fired Pounce's pip now greys and fades first (owner 12-11 13:15: used pips grey, then fade), then drops: the spent test stays, PIPS3's ghost may only delay it
+ok(/if\(e\.pounce && (!eng21PounceSpent\(bopts\)|\(!eng21PounceSpent\(bopts\) \|\| pips3Ghost\(bopts\)\))\)/.test(app) && /function eng21PounceSpent\(bopts\)/.test(app), 'the board drops the Pounce pip once it fired');
 ok(/if\(p\.key==='pounce' && liveCard\)\{ const lc = currentCardByUidSafe\(liveCard\.uid\) \|\| liveCard; if\(lc && lc\.pounceSpent\)/.test(app), 'its line reads used, as Remember');
 
 console.log(`eng21-2026-11-03: ${n} checks, ${fail} failure(s)`);
