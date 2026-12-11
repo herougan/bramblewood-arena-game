@@ -3371,9 +3371,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // and Bloom (conditions), effects.bloomWhen, are retired names: the engine still runs them for an old custom card.)
   // 'poisonkill' (DAUNT2, 2026-11-24, owner 23:25: "requires an enemy killed by poison, not just killed"): an enemy unit died of poison (a Poison,
   // Greater Poison, Toxin or Pulse tick) while this unit stood on the board (c.bloomPoisonKill, set by notePoisonDeath).
-  const BLOOM_UNIT_CONDS = ['kill', 'poisonkill'];
+  // 'death' (CARDNEW3, 2026-12-11, owner 22:48: "a carrion fly w/ bloom (when things die, that are not themselves*"): a unit other than this one
+  // died (either side; not a Structure or a cage, as the threshold skills count deaths) while this unit stood on the board, since its last bloom
+  // (c.bloomDeath, set by bloomSeeDeath in the death sweep, cleared when it blooms: one copy a round at most, and only after a fresh death).
+  const BLOOM_UNIT_CONDS = ['kill', 'poisonkill', 'death'];
   function notePoisonDeath(card){ const pid = curPlayers && [1, 2].find(p=> curPlayers[p] && rowsUnitsOf(curPlayers[p]).includes(card)); if(!pid) return;
     rowsUnitsOf(curPlayers[otherId(pid)]).forEach(c=>{ if(c && c.hp > 0) c.bloomPoisonKill = true; }); }
+  function bloomSeeDeath(players, dead){ [1, 2].forEach(pid=> players[pid] && upkeepUnitsOf(players[pid]).forEach(c=>{ if(c && c !== dead && !c.gap && c.hp > 0 && !c.cageOf) c.bloomDeath = true; })); }
   // Encore {conditions} (ENG27, 2026-11-06): effects.encore = {when:[...], mode:'and'|'or'} (true / no conditions: Kill). The conditions are
   // Bloom's field ones (BLOOM_CONDS) and 'kill' (its swing this round killed a unit). The braced-facet form, as Bloom – {conditions}.
   function eng27EncoreOn(v, c){ const w = (v && typeof v === 'object') ? bloomCopyConds(v) : []; const conds = w.length ? w : ['kill'];
@@ -3381,7 +3385,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function bloomCopyConds(bc){ const w = bc && bc.when; return (Array.isArray(w) ? w : [w]).filter(Boolean).map(x=> String(x).toLowerCase().replace(/\s+/g, '')); }
   function bloomCopyLumber(bc){ return Math.max(0, Math.round(Number(bc && bc.lumber) || 0)); }
   function bloomCopyOn(bc, c, pl){ if(!bc || typeof bc !== 'object' || !c) return false; const w = bloomCopyConds(bc);
-    const one = k=> k === 'kill' ? !!c.bloomKill : k === 'poisonkill' ? !!c.bloomPoisonKill : bloomCond(k);
+    const one = k=> k === 'kill' ? !!c.bloomKill : k === 'poisonkill' ? !!c.bloomPoisonKill : k === 'death' ? !!c.bloomDeath /* CARDNEW3 */ : bloomCond(k);
     if(!w.length || !(bc.mode === 'or' ? w.some(one) : w.every(one))) return false;
     return !pl || (pl.lumber||0) >= bloomCopyLumber(bc); }
   // The slot the copy grows into: a free one right beside it (a coin flip on the fight's rnd when both are), on a packed row its flank,
@@ -3433,6 +3437,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         const nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl); // ENG26: the Nth bloom of this side gets +N/+N
         nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
         nc.bloomCopy = true; nc.token = true; nc.bloomOf = c.uid; nc.wait = bloomParentWait(c); applyArrivalPerks(pl, nc); // ENG15: a token with the parent's Wait
+        c.bloomDeath = false; // CARDNEW3 (2026-12-11): the deaths it saw are used up; the next bloom needs a fresh one
         let lane = null;
         if(where.row){ rowPut(pl, where.row, where.slot, nc, c); }
         else if(where.lane){ lane = where.lane; pl.row[lane].push(nc); }
@@ -3472,6 +3477,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const dmg = Math.max(0, c.maxHp - c.hp), permHp = Math.max(1, c.maxHp - (c.phaseHp||0)), nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl); // ENG26: +N/+N
     nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
     nc.bloomCopy = true; nc.token = true; nc.wait = bloomParentWait(c); nc.bloomOf = c.uid; nc.parasiteOf = to.uid; nc.parasitePid = pid; nc.slot = to.slot; to.parasite = nc;
+    c.bloomDeath = false; // CARDNEW3 (2026-12-11): a fresh death for the next bloom
     { const st = ensureStat(stats || {}, sideOf(pid), c.defId); st.spawnedTokens = (st.spawnedTokens||0) + 1; }
     if(recordEvents && events){
       events.push({type:'bloom', side:sideOf(pid), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:B, copyHp:B, step:B, lumber:L, parasite:true, targetUid:to.uid, targetDefId:to.defId, targetSide:sideOf(otherId(pid))});
@@ -9418,7 +9424,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiBloomOdds(bc, pl){
     if(!bc || typeof bc !== 'object') return 0; const w = bloomCopyConds(bc); if(!w.length) return 0;
     const cyc = phaseActive(), tidal = getTide() !== null;
-    const p = k=> k === 'kill' || k === 'poisonkill' /* DAUNT2 */ ? 0.4 : bloomCond(k) ? 1 : (cyc && ['night', 'day', 'twilight', 'sunny', 'dark'].includes(k)) || (tidal && ['tide', 'ebb', 'wet'].includes(k)) ? 0.45 : 0.05;
+    const p = k=> k === 'kill' || k === 'poisonkill' /* DAUNT2 */ || k === 'death' /* CARDNEW3 (2026-12-11): as Kill (not measured); was 0.05 */ ? 0.4 : bloomCond(k) ? 1 : (cyc && ['night', 'day', 'twilight', 'sunny', 'dark'].includes(k)) || (tidal && ['tide', 'ebb', 'wet'].includes(k)) ? 0.45 : 0.05;
     const ps = w.map(p); let o = bc.mode === 'or' ? 1 - ps.reduce((t, x)=> t * (1 - x), 1) : ps.reduce((t, x)=> t * x, 1);
     if(pl && (pl.lumber||0) < bloomCopyLumber(bc)) o *= 0.6;
     return o;
@@ -11009,7 +11015,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       ensureStat(stats, mySide, card.defId).deaths += 1;
       if(effectsOf(card).meld) trDirty = true; // ENG24: Meld's braces leave with it
       if(card.isLeader || card.gladiatorLeader || (cdef.effects && cdef.effects.leader)) trDirty = true; // 2026-12-02 (LEADER1, owner 12-01 22:43): Loyal / Usurper end when the leader dies, not at the next upkeep
-      if(!isStructureCard(card)){ pl.diedThisFight = (pl.diedThisFight || 0) + 1; if(thrInPlay){ trDirty = true; thrSeeDeath(players, pl); } } // + Carnage sees it (ENG22) // ENG10 (2026-10-26, PROP1-4): the threshold skills' deaths
+      if(!isStructureCard(card)){ pl.diedThisFight = (pl.diedThisFight || 0) + 1; if(thrInPlay){ trDirty = true; thrSeeDeath(players, pl); } bloomSeeDeath(players, card); } // + Carnage sees it (ENG22) // ENG10 (2026-10-26, PROP1-4): the threshold skills' deaths // + Bloom's 'death' (CARDNEW3, 2026-12-11)
       // Devilry (2026-10-10): every unit that perishes counts toward Rituals, and gives its owner 1 Darkness.
       // D20 (2026-10-12): Darkness from your own losses stops at 10, so a deck can't farm it with cheap chaff (cards that
       // make Darkness on purpose still go past it).
