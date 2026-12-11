@@ -118,7 +118,7 @@ const tx = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT, app = rd('aren
   let caught = 0, flyer = 0; for(let r = 2; r < 12; r++){ const ev = []; e.roundStart(P, r, so, {}, ev); if(ev.some(x=> x.type === 'statusFx' && x.kind === 'tangled' && x.field === 'graspingBriars' && x.targetUid === a.uid)) caught++; if(ev.some(x=> x.kind === 'tangled' && x.targetUid === f.uid)) flyer++; }
   ok(caught >= 9 && a.tangled >= 1, `ENG9-10 Grasping Briars Tangles a unit on each side every round (${caught}/10)`);
   ok(flyer === 0, 'ENG9-10 ... never a Flyer');
-  ok((app.match(/rules:\{graspingBriars:true\}/g) || []).length === 2 && /graspingBriars: \{icon:'🌹'/.test(app), 'ENG9-10 on 12-4 and 12-7, listed with the field effects'); }
+  ok((app.match(/rules:\{graspingBriars:true[,}]/g) || []).length === 2 /* 2026-12-11 (ENG1211, BUGFIX-12-4): 12-4's one rules key also names bishopPath */ && /graspingBriars: \{icon:'🌹'/.test(app), 'ENG9-10 on 12-4 and 12-7, listed with the field effects'); }
 
 // ---- PROP1-1 Hardy, Sunder, Dismantle, Pulverise --------------------------------------------------------------------------------------
 const arm = (c)=>{ c.equipment = 'x-mail'; c.equipOn = true; c.equipDur = 3; c.equipLives = 2; };
