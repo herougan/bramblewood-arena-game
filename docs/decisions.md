@@ -18,6 +18,14 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - c) keep 4: Fumarole Ibex goes back under cap
 - **Default:** b
 
+**3D1-1. Which 3D trial first?** · Choose · Art · asked 2026-12-11
+- No GPU here (2 CPUs, 8 GB); Blender's Python module downloads fine, nothing bought. Options are trials, each a few hours to a day.
+  - a) a Blender-rendered marketing clip for the social pipeline (~2 h)
+  - b) one pre-rendered pixel sprite, the Golden Eagle (~1 agent-day)
+  - c) both, a first
+  - d) not now
+- **Default:** a
+
 **SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
 - Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
   - a) Apply all
