@@ -2276,7 +2276,7 @@ Object.assign(SKILL_ICON, {prepare:'🔔', huge:'🦣'});
 // canPlay, price in canonical/skill-costs.json): Tiny, playing it uses no play. Huge (above) now also takes the next turn's play (hugeLockTurn).
 PASSIVE_DEFS.push({key:'tiny', category:'passive', label:TX('ui.skn-tiny'), kind:'boolean', desc:()=> TX('ui.sk-tiny'), codexNote:TX('ui.sk-tiny-codex')});
 SKILL_ICON.tiny = '🐁';
-function bloom2IsTiny(defId){ const d = getCardDefs()[defId]; return !!(d && d.effects && d.effects.tiny && !d.cardType && !d.field); }
+function bloom2IsTiny(defId){ const d = getCardDefs()[defId]; return !!(d && d.effects && (d.effects.tiny || d.effects.gorge /* SKNEW1 (2026-12-12): Gorge uses no play either (the engine's noPlayDef) */) && !d.cardType && !d.field); }
 function bloom2TinyLeft(m, pl){ try{ return !!(m && pl && pl.hand && pl.hand.some(h=> bloom2IsTiny(h.defId) && m.engine.canPlay(pl, h.defId, h.uid))); }catch(e){ return false; } }
 // the HUD pill: your Huge unit took (or will take) this turn's play
 function bloom2HugePill(m, me){ if(!me || !(me.hugeLock || me.hugeOwed > 0)) return ''; const now = !!me.hugeLock && !(me.hugeOwed > 0);

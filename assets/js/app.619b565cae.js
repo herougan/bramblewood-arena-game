@@ -1414,7 +1414,7 @@ PASSIVE_DEFS.push(
 Object.assign(SKILL_ICON, {prepare:'🔔', huge:'🦣'});
 PASSIVE_DEFS.push({key:'tiny', category:'passive', label:TX('ui.skn-tiny'), kind:'boolean', desc:()=> TX('ui.sk-tiny'), codexNote:TX('ui.sk-tiny-codex')});
 SKILL_ICON.tiny = '🐁';
-function bloom2IsTiny(defId){ const d = getCardDefs()[defId]; return !!(d && d.effects && d.effects.tiny && !d.cardType && !d.field); }
+function bloom2IsTiny(defId){ const d = getCardDefs()[defId]; return !!(d && d.effects && (d.effects.tiny || d.effects.gorge  ) && !d.cardType && !d.field); }
 function bloom2TinyLeft(m, pl){ try{ return !!(m && pl && pl.hand && pl.hand.some(h=> bloom2IsTiny(h.defId) && m.engine.canPlay(pl, h.defId, h.uid))); }catch(e){ return false; } }
 function bloom2HugePill(m, me){ if(!me || !(me.hugeLock || me.hugeOwed > 0)) return ''; const now = !!me.hugeLock && !(me.hugeOwed > 0);
   return `<span class="hud-pill bloom2-huge-pill" title="${escapeAttr(TX('ui.bloom2-huge-pill-tip'))}">🦣 ${escapeHtml(TX(now ? 'ui.bloom2-huge-pill' : 'ui.bloom2-huge-next-pill'))}</span>`; }
@@ -2881,7 +2881,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '208997da56d7', BUILD_CARD_HASH = '9f8d0e5df8965fe8f9cf9f7c87360683b014d0913838032cf98d1339a7df2a55';
+const BUILD_ID = '9ec3cc65b52c', BUILD_CARD_HASH = '9f8d0e5df8965fe8f9cf9f7c87360683b014d0913838032cf98d1339a7df2a55';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;

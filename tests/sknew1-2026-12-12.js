@@ -134,6 +134,7 @@ const fx = (ev, kind, att)=> ev.filter(x=> x.type === 'statusFx' && x.kind === k
   NEW.concat(['harden', 'embolden', 'enfeeble', 'brittle', 'haste', 'hibernate']).forEach(k=> ok(SK[k] && typeof SK[k].value === 'number', `11. skill-costs.json prices ${k}`));
   NEW.forEach(k=> ok(D.delivery[k] && (C.counters[k] || C.applies[k] || C.noCounter.includes(k)), `11. ${k}: a delivery and a counters row`));
   ok(/const SKNEW1_DARTS = /.test(app) && /function sknew1Vfx\(ev\)/.test(app) && /try\{ sknew1Vfx\(ev\); \}catch\(e\)\{\}/.test(app) && /const k = sknew1LogText\(ev, nm\)/.test(app), '11. registry rows, the board looks and log lines are wired');
+  ok(/d\.effects\.tiny \|\| d\.effects\.gorge/.test(app), '11. the app\'s turn flow treats Gorge as using no play (bloom2IsTiny: the turn stays open)');
   ok(!/\{id:'gorge', name:'Gorge'\}/.test(app) && !/\{id:'fester', name:'Fester'/.test(app), '11. Gorge and Fester left the Codex\'s Planned chapter (built)');
   ok(/'dart', 'poisonDart', 'iceDart', 'fireDart', 'serratedDart', 'injured'/.test(app) && /endurance: c=> c\.enduranceUsed/.test(app) && /if\(k === 'hibernate'\) return c\.hibernating/.test(app), '11. pips: the darts leave as they land, Endurance once used, Hibernate lit while it sleeps');
   const LANGS = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'], packs = {}; LANGS.forEach(l=> packs[l] = JSON.parse(rd('lang/' + l + '.json')));
