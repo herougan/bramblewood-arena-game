@@ -5413,5 +5413,13 @@
  "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "조건이 맞는 가능 라운드마다 인접한 칸에 현재 능력치의 복제본이 자라요.",
  "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "조건이 맞는 가능 라운드마다 목재 {n}을 내고 인접한 칸에 현재 능력치의 복제본이 자라요.",
  "{name} blooms: a clone of it grows beside it.": "{name} 개화: 옆에 복제본이 자라요.",
- "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} 목재 {n}으로 개화: 옆에 복제본이 자라요."
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} 목재 {n}으로 개화: 옆에 복제본이 자라요.",
+ "+ Add condition": "+ 조건 추가",
+ "Remove this condition": "이 조건 제거",
+ "&": "&",
+ "or": "또는",
+ "Blooms when all hold, or when any one holds": "모두 맞을 때, 또는 하나라도 맞을 때 개화",
+ "All (&)": "모두 (&)",
+ "Any (or)": "하나 (또는)",
+ "Lumber it pays to bloom (0: none)": "개화에 내는 목재 (0: 없음)"
 }

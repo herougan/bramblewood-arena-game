@@ -87,5 +87,44 @@ const stat = c=> c ? `${c.atk}/${c.hp}/${c.maxHp}` : '-';
   ok(!/\+1\/\+1/.test(T['ui.bl-short']) && !/\+1\/\+1/.test(T['ui.bl-log']), '1. the short line and the log: no +1/+1');
 }
 
+// ================= 2. the card editor: the condition list =================
+{ const app = rd('arena_app.js');
+  const a = app.indexOf('const BLOOM_COND_NAMES = '), b = app.indexOf('// 2026-10-21 (package CX2): Bloom (…) – {…}', a);
+  ok(a > 0 && b > a, '2. the Bloom helpers are found');
+  const esc = x=> String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const F = new Function('TX', 'escapeHtml', 'escapeAttr', app.slice(a, b) + '\n return {BLOOM2_CONDS, bloom2Value, bloom2Out, bloom2AddCond, bloom2RemoveCond, bloom2RowsHTML, bloom2ReadRow, parseBloomCopyText};')(k=> k, esc, esc);
+  ok(F.BLOOM2_CONDS.length === 16 && ['wet', 'sunny', 'fullmoon', 'kill', 'poisonkill', 'death'].every(k=> F.BLOOM2_CONDS.includes(k)), `2. 16 conditions: the 13 field ones and Kill, Poison kill, Another dies (${F.BLOOM2_CONDS.length})`);
+  // round trip: every Bloom carrier's object comes back the same
+  const cards = JSON.parse(rd('canonical/cards.json')), list = Array.isArray(cards) ? cards : (cards.cards || Object.values(cards));
+  const norm = o=>{ const r = {when: o.when, mode: o.mode === 'or' ? 'or' : 'and'}; if(Number(o.lumber) > 0) r.lumber = Number(o.lumber); return JSON.stringify(r); };
+  const carriers = list.filter(c=> c.effects && c.effects.bloomCopy);
+  ok(carriers.length >= 6 && carriers.every(c=> JSON.stringify(F.bloom2Out(F.bloom2Value(c.effects.bloomCopy))) === norm(c.effects.bloomCopy)), `2. every Bloom carrier's conditions round-trip through the editor (${carriers.length}: ${carriers.map(c=> c.id).join(', ')})`);
+  ok(JSON.stringify(F.bloom2Value('Wet & Sunny + 1 Lumber')) === '{"when":["wet","sunny"],"mode":"and","lumber":1}' && JSON.stringify(F.bloom2Out('Wet or Another dies')) === '{"when":["wet","death"],"mode":"or"}', '2. an old text value is still read');
+  ok(F.bloom2Out({when:[], mode:'and'}) === null && F.bloom2Out({when:['wet', 'wet', 'nope']}).when.join() === 'wet', '2. no condition: nothing written; doubles and unknown keys dropped');
+  // add and remove lines
+  const add = F.bloom2AddCond({when:['wet'], mode:'or', lumber:2});
+  ok(add.when.length === 2 && add.when[0] === 'wet' && add.when[1] !== 'wet' && add.mode === 'or' && add.lumber === 2, `2. + Add condition: a second line (a condition not used yet), the rest kept (${add.when})`);
+  const rm = F.bloom2RemoveCond({when:['wet', 'sunny', 'kill'], lumber:1}, 1);
+  ok(rm.when.join() === 'wet,kill' && rm.lumber === 1, `2. − removes that line (${rm.when})`);
+  ok(F.bloom2RemoveCond({when:['wet']}, 0).when.join() === 'wet', '2. the last line stays (the row\'s own ✕ removes the skill)');
+  // the row's HTML
+  const h = F.bloom2RowsHTML(3, {when:['wet', 'death'], mode:'or', lumber:2});
+  ok((h.match(/data-sk="bl2c"/g) || []).length === 2 && (h.match(/data-bl2rm="3"/g) || []).length === 2 && (h.match(/data-bl2add="3"/g) || []).length === 1, '2. two condition lines, a − on each, one + Add condition');
+  ok(/<option value="death" selected>/.test(h) && /<option value="or" selected>/.test(h) && /data-sk="bl2lum"[^>]*value="2"/.test(h), '2. the picks, Any (or) and Lumber 2 are shown');
+  ok((F.bloom2RowsHTML(0, {when:['wet']}).match(/data-bl2rm=/g) || []).length === 0, '2. one line: no − button');
+  ok((h.match(/<option value=/g) || []).length === 2 * 16 + 2, '2. each line offers the 16 conditions');
+  // reading the row (a stand-in for the DOM)
+  const el = (k, v)=> ({getAttribute: x=> x === 'data-sk' ? k : null, value: v});
+  const fake = {querySelectorAll: q=> /bl2c/.test(q) ? [el('bl2c', 'night'), el('bl2c', 'kill')] : [], querySelector: q=> /bl2mode/.test(q) ? el('bl2mode', 'and') : /bl2lum/.test(q) ? el('bl2lum', '1') : null};
+  ok(JSON.stringify(F.bloom2Out(F.bloom2ReadRow(fake))) === '{"when":["night","kill"],"mode":"and","lumber":1}', '2. the form read gives the card object back');
+  // the registry and the editor wiring
+  ok(/\{key:'bloomCopy', category:'passive', label:'Bloom', kind:'bloomConds'/.test(app) && /get:e=> e\.bloomCopy \? bloom2Value\(e\.bloomCopy\) : undefined, apply:\(e, v\)=>\{ const b = bloom2Out\(v\); if\(b\) e\.bloomCopy = b; \}/.test(app), '2. PASSIVE_DEFS: Bloom is the condition list, the object in and out');
+  ok(/else if\(s\.kind==='bloomConds'\) valueHtml = bloom2RowsHTML\(i, row\.value\);/.test(app) && /else if\(sdef\.kind==='bloomConds'\)\{ sdef\.apply\(fx, bloom2ReadRow\(row\)\);/.test(app), '2. the row draws the list and Save reads it');
+  ok(/#skillRows \[data-bl2add\]/.test(app) && /#skillRows \[data-bl2rm\]/.test(app) && /bloom2AddCond\(bloom2ReadRow\(rowEl\)\)/.test(app), '2. + Add condition and − are wired');
+  ok(/\.bl2-box\{/.test(rd('arena_template.html')), '2. its styles');
+  const T = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
+  ['ui.bloom2-add', 'ui.bloom2-rm', 'ui.bloom2-cond', 'ui.bloom2-and', 'ui.bloom2-or', 'ui.bloom2-mode', 'ui.bloom2-all', 'ui.bloom2-any', 'ui.bloom2-lumber-tip'].forEach(k=> ok(!!T[k], '2. TX ' + k));
+}
+
 console.log(`\nbloom2: ${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);

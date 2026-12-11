@@ -5412,5 +5412,13 @@
  "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "Setiap ronde Siap saat syaratnya terpenuhi: klon dengan status saat ini tumbuh di petak sebelah.",
  "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "Setiap ronde Siap saat syaratnya terpenuhi, ia membayar {n} Kayu: klon dengan status saat ini tumbuh di petak sebelah.",
  "{name} blooms: a clone of it grows beside it.": "{name} mekar: klonnya tumbuh di sampingnya.",
- "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} mekar seharga {n} Kayu: klonnya tumbuh di sampingnya."
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} mekar seharga {n} Kayu: klonnya tumbuh di sampingnya.",
+ "+ Add condition": "+ Tambah syarat",
+ "Remove this condition": "Hapus syarat ini",
+ "&": "&",
+ "or": "atau",
+ "Blooms when all hold, or when any one holds": "Mekar saat semua terpenuhi, atau saat salah satu terpenuhi",
+ "All (&)": "Semua (&)",
+ "Any (or)": "Salah satu (atau)",
+ "Lumber it pays to bloom (0: none)": "Kayu yang dibayar untuk mekar (0: tidak ada)"
 }

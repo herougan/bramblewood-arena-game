@@ -5412,5 +5412,13 @@
  "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "Em cada ronda Pronta em que as condições se cumprem: cresce um clone com os atributos atuais numa casa adjacente.",
  "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "Em cada ronda Pronta em que as condições se cumprem, paga {n} de Madeira: cresce um clone com os atributos atuais numa casa adjacente.",
  "{name} blooms: a clone of it grows beside it.": "{name} floresce: cresce um clone ao lado.",
- "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} floresce por {n} de Madeira: cresce um clone ao lado."
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} floresce por {n} de Madeira: cresce um clone ao lado.",
+ "+ Add condition": "+ Adicionar condição",
+ "Remove this condition": "Remover esta condição",
+ "&": "&",
+ "or": "ou",
+ "Blooms when all hold, or when any one holds": "Floresce quando todas se cumprem, ou quando uma se cumpre",
+ "All (&)": "Todas (&)",
+ "Any (or)": "Uma (ou)",
+ "Lumber it pays to bloom (0: none)": "Madeira que paga para florescer (0: nenhuma)"
 }

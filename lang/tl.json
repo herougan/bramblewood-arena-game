@@ -5411,5 +5411,13 @@
  "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "Bawat round na Handa na tumutugon ang kondisyon nito: tumutubo sa katabing puwesto ang clone na may kasalukuyang stats nito.",
  "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "Bawat round na Handa na tumutugon ang kondisyon nito, nagbabayad ito ng {n} Kahoy: tumutubo sa katabing puwesto ang clone na may kasalukuyang stats nito.",
  "{name} blooms: a clone of it grows beside it.": "Namumulaklak ang {name}: tumutubo ang clone nito sa tabi.",
- "{name} blooms for {n} Lumber: a clone of it grows beside it.": "Namumulaklak ang {name} sa {n} Kahoy: tumutubo ang clone nito sa tabi."
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "Namumulaklak ang {name} sa {n} Kahoy: tumutubo ang clone nito sa tabi.",
+ "+ Add condition": "+ Magdagdag ng kondisyon",
+ "Remove this condition": "Alisin ang kondisyong ito",
+ "&": "&",
+ "or": "o",
+ "Blooms when all hold, or when any one holds": "Namumulaklak kapag tumutugon lahat, o kapag kahit isa",
+ "All (&)": "Lahat (&)",
+ "Any (or)": "Kahit isa (o)",
+ "Lumber it pays to bloom (0: none)": "Kahoy na ibabayad para mamulaklak (0: wala)"
 }

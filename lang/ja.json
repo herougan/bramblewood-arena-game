@@ -5411,5 +5411,13 @@
  "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "条件を満たす準備OKのラウンドごとに、隣接するマスに現在のステータスのクローンが育つ。",
  "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "条件を満たす準備OKのラウンドごとに木材を{n}払い、隣接するマスに現在のステータスのクローンが育つ。",
  "{name} blooms: a clone of it grows beside it.": "{name}が開花：隣にクローンが育つ。",
- "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name}が木材{n}で開花：隣にクローンが育つ。"
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name}が木材{n}で開花：隣にクローンが育つ。",
+ "+ Add condition": "+ 条件を追加",
+ "Remove this condition": "この条件を外す",
+ "&": "&",
+ "or": "または",
+ "Blooms when all hold, or when any one holds": "すべて満たすとき、またはどれか1つを満たすときに開花",
+ "All (&)": "すべて (&)",
+ "Any (or)": "どれか (または)",
+ "Lumber it pays to bloom (0: none)": "開花に払う木材（0：なし）"
 }

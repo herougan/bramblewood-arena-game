@@ -5411,5 +5411,13 @@
  "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "每個條件滿足的可進行回合：相鄰格位長出一個帶有其當前屬性的克隆體。",
  "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "每個條件滿足的可進行回合，它支付 {n} 木材：相鄰格位長出一個帶有其當前屬性的克隆體。",
  "{name} blooms: a clone of it grows beside it.": "{name} 開花：旁邊長出一個克隆體。",
- "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} 花費 {n} 木材開花：旁邊長出一個克隆體。"
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} 花費 {n} 木材開花：旁邊長出一個克隆體。",
+ "+ Add condition": "+ 新增條件",
+ "Remove this condition": "移除此條件",
+ "&": "&",
+ "or": "或",
+ "Blooms when all hold, or when any one holds": "全部滿足時開花，或任一滿足時開花",
+ "All (&)": "全部 (&)",
+ "Any (or)": "任一 (或)",
+ "Lumber it pays to bloom (0: none)": "開花需支付的木材（0：無）"
 }

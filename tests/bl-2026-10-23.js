@@ -137,7 +137,7 @@ ok((w(lf) === JSON.stringify({when:['tide','night'], mode:'and'}) || (redesigned
 
 // ---- 11. the app: the Bloom row, the retired rows, the default values
 const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
-ok(/\{key:'bloomCopy', category:'passive', label:'Bloom', kind:'text'/.test(src), '11. PASSIVE_DEFS: Bloom (bloomCopy)');
+ok(/\{key:'bloomCopy', category:'passive', label:'Bloom', kind:'bloomConds'/.test(src) /* 2026-12-12 (BLOOM2): the condition list (was kind 'text') */, '11. PASSIVE_DEFS: Bloom (bloomCopy)');
 ok(/\{key:'bloomWhen', category:'passive', hidden:true, retired:true/.test(src) && /\{key:'bloom', category:'evergreen', hidden:true, retired:true/.test(src), '11. the old Bloom heal and Bloom When are retired (hidden)');
 ok(/grant:\{nursing:1\},\s*sig:'Nursing 1'/.test(src) && /desc:'Nursing heals 1 more\.'/.test(src) /* 2026-11-08 (FIX10): UI35 (owner 11-08 10:52 #20) shows Healing as Heal; 2026-11-18 (ENG52, owner 21:06 "Remove Heal as a skill. Just leave Nursing"): both are on Nursing now */, '11. the Open Meadow and Pollen Drift are on Nursing (Heal is gone)');
 // 2026-11-04 (ENG23, owner 11-03 23:01: "+0/1 at night instead"): Crepuscular's default is +0/+1 at night now (four numbers; tests/eng23-2026-11-04.js)

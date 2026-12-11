@@ -4256,7 +4256,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-bounty": "Bounty",
   "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.",
   "ui.cardnew3-bl-cond-death": "Another dies",
-  "ui.eng19-bc-death": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom"
+  "ui.eng19-bc-death": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom",
+  "ui.bloom2-add": "+ Add condition",
+  "ui.bloom2-rm": "Remove this condition",
+  "ui.bloom2-cond": "Condition",
+  "ui.bloom2-and": "&",
+  "ui.bloom2-or": "or",
+  "ui.bloom2-mode": "Blooms when all hold, or when any one holds",
+  "ui.bloom2-all": "All (&)",
+  "ui.bloom2-any": "Any (or)",
+  "ui.bloom2-lumber-tip": "Lumber it pays to bloom (0: none)"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
