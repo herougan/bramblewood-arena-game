@@ -3103,14 +3103,14 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 2,
-    "health": 5,
+    "attack": 1,
+    "health": 1,
     "dmg": "physical",
     "resist": []
    },
@@ -3124,8 +3124,8 @@
      null
     ],
     [
-     "carrion",
-     2
+     "bloomCopy",
+     "when [\"death\"]"
     ]
    ],
    "types": [
@@ -5667,7 +5667,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mo": 8
+     "mo": 9
     }
    },
    "source": "pack",
@@ -17565,7 +17565,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mo": 8
+     "mo": 12
     }
    },
    "source": "pack",
@@ -39661,7 +39661,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mo": 8
+     "mo": 4
     }
    },
    "source": "pack",
@@ -41327,7 +41327,7 @@
     "home": [],
     "fights": {
      "mh": 4,
-     "mo": 2,
+     "mo": 1,
      "md": 1
     }
    },
