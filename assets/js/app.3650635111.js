@@ -2041,7 +2041,7 @@ const SKILL_TEXT = {
   sweep: v=> `Also deals ${numOr(v, 1)} damage to the units beside its target.`,
   rage: (v, n, e)=> e && e.rageGrant && typeof e.rageGrant === 'object' ? TX('ui.sk-rage-grant', {skills: grantText(e.rageGrant) || TX('ui.cx-nothing')}) : `Below half Health: double Attack and takes half damage.`,
   immolation: v=> `Every upkeep: ${v} fire damage to adjacent units and the enemy facing it.`,
-  speed: v=> `Speed ${v}: faster units swing first.`, haste: ()=> `Speed +2, and +1 to adjacent allies.`,
+  speed: v=> v && typeof v === 'object' && v.kind === 'swift' ? SKILL_TEXT.swift() : `Speed ${v}: faster units swing first.`,   haste: ()=> `Speed +2, and +1 to adjacent allies.`,
   rabid: v=> `Its hits add ${numOr(v, 2)} Poison. Swimmers and water damage hit it for double.`,
   cower: v=> typeof v === 'number' ? TX('ui.eng15-cower-short', {n: v}) : v === 'flee' ? `Hit last turn: it backs off this turn (no attack, heals 2).` : `Hit last turn: it hides in its shell this turn (no attack, attacks can't hurt it).`,
   ghost: ()=> `Normal attacks pass through it; other elements deal half, magic full. It can't Bleed.`, magic: ()=> `Its attacks deal magic damage.`,
@@ -2812,7 +2812,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '882f8a83fc1e', BUILD_CARD_HASH = 'c2faf454e440b8efd128d5dfde05e7fb51bb8e18cfabd99c2dc19ca89e871160';
+const BUILD_ID = 'bfb54ae16eb3', BUILD_CARD_HASH = 'c2faf454e440b8efd128d5dfde05e7fb51bb8e18cfabd99c2dc19ca89e871160';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;

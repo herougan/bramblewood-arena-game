@@ -3344,7 +3344,7 @@ const SKILL_TEXT = {
   sweep: v=> `Also deals ${numOr(v, 1)} damage to the units beside its target.`, // Cleave N: default 1 (2026-10-16)
   rage: (v, n, e)=> e && e.rageGrant && typeof e.rageGrant === 'object' ? TX('ui.sk-rage-grant', {skills: grantText(e.rageGrant) || TX('ui.cx-nothing')}) : `Below half Health: double Attack and takes half damage.`, // + Rage – {…} (EN, 2026-10-23)
   immolation: v=> `Every upkeep: ${v} fire damage to adjacent units and the enemy facing it.`, // 2026-11-03 (TEXT1): + the facing enemy, as the engine's upkeep burns it
-  speed: v=> `Speed ${v}: faster units swing first.`, haste: ()=> `Speed +2, and +1 to adjacent allies.`,
+  speed: v=> v && typeof v === 'object' && v.kind === 'swift' ? SKILL_TEXT.swift() : `Speed ${v}: faster units swing first.`, /* 2026-12-11 (PIPS2 review): the {kind:'swift'} form (27 cards; the loader shows it as Swift) read "Speed [object Object]" in the text registry */ haste: ()=> `Speed +2, and +1 to adjacent allies.`,
   rabid: v=> `Its hits add ${numOr(v, 2)} Poison. Swimmers and water damage hit it for double.`, // 2026-10-16 skill audit: Rabid N
   cower: v=> typeof v === 'number' ? TX('ui.eng15-cower-short', {n: v}) : v === 'flee' ? `Hit last turn: it backs off this turn (no attack, heals 2).` : `Hit last turn: it hides in its shell this turn (no attack, attacks can't hurt it).`, // + Cower N (ENG15, 2026-10-31)
   ghost: ()=> `Normal attacks pass through it; other elements deal half, magic full. It can't Bleed.`, magic: ()=> `Its attacks deal magic damage.`,
