@@ -1,8 +1,14 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-09). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-11). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**TESTDEBT1-1. Two cards you cut on 11-01 are listed again** · Decide · Cards · asked 2026-12-11
+- BIOME2-C put Caiman Hatchling back on Gatorback Swamp (Map 6) and Archerfish on Mangrove Shallows (Map 12, the 9-2 skirmish reward). You cut both on 11-01.
+  - a) Keep them; we note why on the list
+  - b) Take them off; 9-2 gets another reward
+- **Default:** b
 
 **REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
 - About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, 13 retunes, 15 enemy decks changed. Road Maps 0-20: 78 / 90 / 24 (live) -> 83 / 98 / 5 (in band / within 10 / beyond 20). Your cards keep their skills. Play the preview first.
