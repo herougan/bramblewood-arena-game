@@ -70,6 +70,8 @@ GROUP_PARENT = {
   'algae': None, 'mushroom': None, 'hamster': 'Rodent', 'oyster': 'Mollusc',
   'cactus': None, # 2026-11-13 (package FIX11): the Barrel Cactus (a plant, top-level like the algae)
   'fig': None, # 2026-11-18 (package DATAFIX): the Strangler Fig Sapling (a plant, top-level like the cactus)
+  # 2026-12-11 (TESTDEBT1): the groups the redesign and BIOME2-C added (the tool stopped on 'tick'): the Grass Tick, the Salp (a tunicate, at sea), the Myxozoan and Polypodium (cnidarian parasites)
+  'tick': 'Arachnid', 'tunicate': 'Aquatic', 'myxozoan': 'Cnidaria', 'polypodium': 'Cnidaria',
 }
 # The classes above the groups (and the game species, which are nodes too).
 CLASS_PARENT = {

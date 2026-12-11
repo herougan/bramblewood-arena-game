@@ -243,10 +243,10 @@
    "why": "a river creature, the beaver family of the map's lists · common"
   },
   {
-   "id": "polypodium-hydriforme",
+   "id": "dam-wall",
    "map": "m2",
    "mapNo": 13,
-   "why": "a river creature, the fish family of the map's lists · uncommon"
+   "why": "a river creature, the beaver family of the map's lists · common"
   },
   {
    "id": "pond-paddler",
@@ -574,10 +574,6 @@
     "why": "fish fits the otters · reef ocean · common · cost 0"
    },
    {
-    "id": "myxozoan",
-    "why": "fish fits the otters · river · common · cost 0"
-   },
-   {
     "id": "swamp-rabbit",
     "why": "rabbit fits the otters · swamp · common · cost 0"
    },
@@ -595,6 +591,10 @@
    },
    {
     "id": "oathsworn-legionary",
+    "why": "otter fits the otters · river · uncommon · cost 1"
+   },
+   {
+    "id": "otter-shieldback",
     "why": "otter fits the otters · river · uncommon · cost 1"
    }
   ],

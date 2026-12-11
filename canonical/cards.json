@@ -57187,7 +57187,7 @@
     "species": [
       "Cnidaria"
     ],
-    "animal": "fish",
+    "animal": "myxozoan",
     "archetypes": [
       "Fish",
       "River"
@@ -57236,7 +57236,7 @@
     "species": [
       "Cnidaria"
     ],
-    "animal": "fish",
+    "animal": "polypodium",
     "archetypes": [
       "Fish",
       "River"
@@ -57741,7 +57741,7 @@
     "health": 10,
     "rarity": "uncommon",
     "species": [
-      "Feline"
+      "Felid"
     ],
     "animal": "sand cat",
     "archetypes": [
@@ -57783,7 +57783,7 @@
       "tier": 3,
       "map": "md"
     },
-    "creatorNote": "2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"): new card, your 12-08 sheet's \"+ Sand Cat\" on The Singing Dunes (worklist NEW-19-sand-cat): the night hunter waits at burrows. Trap is the core, Nocturnal learnt. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): New card: Trap is the core, Nocturnal learnt. Printed 4/10 trap 2 (Level 10 5/13 trap 3, nocturnal 1); use L1 95% L3 99% L10 98%.",
+    "creatorNote": "2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"): new card, your 12-08 sheet's \"+ Sand Cat\" on The Singing Dunes (worklist NEW-19-sand-cat): the night hunter waits at burrows. Trap is the core, Nocturnal learnt. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): New card: Trap is the core, Nocturnal learnt. Printed 4/10 trap 2 (Level 10 5/13 trap 3, nocturnal 1); use L1 95% L3 99% L10 98%. 2026-12-11 (TESTDEBT1): species Feline -> Felid (the TX name every other cat carries; Feline is no taxonomy class, tests/tx 2).",
     "levelSkills": {
       "2": {
         "nocturnal": 1

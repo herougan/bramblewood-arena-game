@@ -252,6 +252,9 @@ MANUAL = {
   'grass-tick': ('tick', None, 'name', 'kept as set in cards.json'),
   'burrowing-owl': ('burrowing owl', None, 'name', 'kept as set in cards.json'),
   'sand-cat': ('sand cat', None, 'name', 'kept as set in cards.json'),
+  # 2026-12-11 (TESTDEBT1): BIOME2-C's two fish parasites are cnidarians (species Cnidaria), not fish: the archetype read made them 'fish' (tests/tx 2)
+  'myxozoan': ('myxozoan', None, 'name', 'a cnidarian parasite of fish (species Cnidaria)'),
+  'polypodium-hydriforme': ('polypodium', None, 'name', 'a cnidarian parasite of sturgeon eggs (species Cnidaria)'),
   'cormorant': ('cormorant', None, 'name', 'kept as set in cards.json'),
   'fruit-bat': ('fruit bat', None, 'name', 'kept as set in cards.json'),
   'glow-worm': ('glow-worm', None, 'name', 'kept as set in cards.json'),
@@ -387,6 +390,7 @@ TYPE_ANIMAL = {'Otter': 'otter', 'Hummingbird': 'hummingbird', 'Bee': 'bee', 'An
   'Worm': 'worm', 'Fish': 'fish', 'Sheep': 'sheep', 'Vulture': 'vulture', 'Ape': 'ape', 'Cephalopod': 'octopus', 'Cetacean': 'whale'}
 
 # the head word for grouping (most groups are the last word; these are not)
+# 2026-12-11 (TESTDEBT1): the Salp (BIOME2-C, species Tunicate) is a tunicate, not a jellyfish (tests/tx 2: a jellyfish-group card is Cnidaria)
 GROUP = {'oarfish': 'fish', 'opah': 'fish', 'ocean sunfish': 'fish', 'blobfish': 'fish', 'coelacanth': 'fish', 'leafy sea dragon': 'seahorse', 'okapi': 'giraffe',  # 2026-11-27 (TESTFIX12): NEWCARDS1
   'saiga': 'antelope', 'kakapo': 'parrot', 'red panda': 'red panda',
   'gila monster': 'lizard', 'marine iguana': 'lizard', 'gaur': 'ox', 'cassowary': 'bird', 'glyptodon': 'armadillo',  # 2026-11-25 (TESTFIX11): CARDVET1's real animals
@@ -415,7 +419,7 @@ GROUP = {'oarfish': 'fish', 'opah': 'fish', 'ocean sunfish': 'fish', 'blobfish':
   'panther': 'big cat', 'jaguar': 'big cat', 'cheetah': 'big cat', 'leopard': 'big cat', 'lion': 'big cat', 'dhole': 'wolf', 'elk': 'deer', 'caribou': 'deer',
   'muntjac': 'deer', 'pronghorn': 'antelope', 'springbok': 'antelope', 'oryx': 'antelope', 'yak': 'ox', 'bison': 'ox', 'cow': 'ox', 'ram': 'sheep', 'mule': 'horse',
   'donkey': 'horse', 'zebra': 'horse', 'mammoth': 'elephant', 'pig': 'boar', 'vampire bat': 'bat', 'mallard': 'duck', 'teal': 'duck', 'grebe': 'duck', 'goose': 'duck',
-  'swan': 'duck', 'jellyfish': 'jellyfish', 'salp': 'jellyfish', 'pill bug': 'woodlouse', 'isopod': 'woodlouse', 'water scorpion': 'water bug', 'pond skater': 'water bug',
+  'swan': 'duck', 'jellyfish': 'jellyfish', 'salp': 'tunicate', 'pill bug': 'woodlouse', 'isopod': 'woodlouse', 'water scorpion': 'water bug', 'pond skater': 'water bug',
   'chough': 'crow', 'jay': 'crow', 'magpie': 'crow', 'raven': 'crow', 'pigeon': 'pigeon', 'dove': 'pigeon', 'kite': 'hawk', 'harrier': 'hawk',
   'gannet': 'seabird', 'puffin': 'seabird', 'razorbill': 'seabird', 'kittiwake': 'gull', 'fulmar': 'seabird', 'petrel': 'seabird', 'oystercatcher': 'wader',
   'sanderling': 'wader', 'godwit': 'wader', 'woodcock': 'wader', 'sunbittern': 'heron', 'bittern': 'heron', 'spoonbill': 'heron', 'anhinga': 'heron',

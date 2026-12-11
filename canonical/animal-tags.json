@@ -68,8 +68,8 @@
   "cards": 1052,
   "creatures": 953,
   "tagged": 955,
-  "animals": 419,
-  "groups": 160,
+  "animals": 421,
+  "groups": 163,
   "withSubtype": 100,
   "proposed": 20,
   "subtype": {
@@ -94,14 +94,14 @@
    "ee": 8,
    "flavor": 14,
    "icon": 60,
-   "name": 697,
+   "name": 699,
    "proposed": 20,
-   "type": 101
+   "type": 99
   },
   "topGroups": {
    "hummingbird": 44,
    "otter": 43,
-   "fish": 37,
+   "fish": 35,
    "beetle": 22,
    "lizard": 20,
    "turtle": 19,
@@ -10966,7 +10966,7 @@
    "icon": "🫧",
    "creature": true,
    "animal": "salp",
-   "group": "jellyfish",
+   "group": "tunicate",
    "subtype": null,
    "how": "name"
   },
@@ -10975,20 +10975,22 @@
    "name": "Myxozoan",
    "icon": "🦠",
    "creature": true,
-   "animal": "fish",
-   "group": "fish",
+   "animal": "myxozoan",
+   "group": "myxozoan",
    "subtype": null,
-   "how": "type"
+   "how": "name",
+   "note": "a cnidarian parasite of fish (species Cnidaria)"
   },
   {
    "id": "polypodium-hydriforme",
    "name": "Polypodium",
    "icon": "🪼",
    "creature": true,
-   "animal": "fish",
-   "group": "fish",
+   "animal": "polypodium",
+   "group": "polypodium",
    "subtype": null,
-   "how": "type"
+   "how": "name",
+   "note": "a cnidarian parasite of sturgeon eggs (species Cnidaria)"
   },
   {
    "id": "purple-sea-urchin",
