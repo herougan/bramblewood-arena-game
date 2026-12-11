@@ -5430,5 +5430,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Una carta Enorme ocupa la jugada del turno siguiente. Las cartas Diminutas y de campo sí se juegan.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "Tu unidad Enorme ocupó la jugada de este turno. Las cartas Diminutas sí se juegan.",
  "{name} is Huge: it takes this turn's play.": "{name} es Enorme: ocupa la jugada de este turno.",
- "Your Huge unit took this turn's play": "Tu unidad Enorme ocupó la jugada de este turno"
+ "Your Huge unit took this turn's play": "Tu unidad Enorme ocupó la jugada de este turno",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "Cada ronda Lista en que se cumplen sus condiciones: crece a su lado un clon con sus estadísticas actuales.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "Cada ronda Lista en que se cumplen sus condiciones, paga {n} de Madera: crece a su lado un clon con sus estadísticas actuales."
 }

@@ -440,6 +440,11 @@ function parseBloomCopyText(v){ if(v && typeof v === 'object' && !Array.isArray(
   const lm = t.match(/(\d+)\s*lumber/); t = t.replace(lm ? lm[0] : '', ' ');
   const when = Object.keys(BLOOM_COPY_COND_NAMES).filter(k=> new RegExp('\\b' + k + '\\b').test(t)); if(!when.length) return null;
   const out = {when, mode: /\bor\b/.test(t) ? 'or' : 'and'}; if(lm && Number(lm[1]) > 0) out.lumber = Number(lm[1]); return out; }
+const BLOOM2_CONDS = Object.keys(BLOOM_COND_NAMES).concat(['kill', 'poisonkill', 'death']);
+function bloom2Value(v){ const b = parseBloomCopyText(v) || {}, w = (Array.isArray(b.when) ? b.when : [b.when]).filter(Boolean).map(x=> String(x).toLowerCase().replace(/\s+/g, ''));
+  return {when: w, mode: b.mode === 'or' ? 'or' : 'and', lumber: Math.max(0, Math.round(Number(b.lumber) || 0))}; }
+function bloom2Out(v){ const b = bloom2Value(v), w = [...new Set(b.when.filter(k=> BLOOM2_CONDS.includes(k)))]; if(!w.length) return null;
+  const o = {when: w, mode: b.mode}; if(b.lumber > 0) o.lumber = b.lumber; return o; }
 function bloomLabel(bw){ bw = bw || {}; const w = (Array.isArray(bw.when) ? bw.when : [bw.when]).filter(Boolean).map(k=> BLOOM_COND_NAMES[k] || k), gr = bw.grant && typeof bw.grant === 'object' && Object.keys(bw.grant).length ? bw.grant : null;
   const a = bw.atk != null ? Number(bw.atk)||0 : (gr ? 0 : 2), h = bw.hp != null ? Number(bw.hp)||0 : (gr ? 0 : 2);
   return `Bloom (${w.join(bw.mode === 'or' ? ' or ' : ' & ') || '?'})${a || h || !gr ? `: +${a}/+${h}` : ''}${gr ? ' ' + grantBraceText(gr) : ''}`;
@@ -624,10 +629,10 @@ const PASSIVE_DEFS = [
   {key:'bloomWhen', category:'passive', hidden:true, retired:true, label:'Bloom When', kind:'text', placeholder:'Tide & Night +2/+2  ·  Wind or Wet',
     desc:(v, n, e)=>{ const bw = (e && e.bloomWhen) || (typeof v === 'string' ? parseBloomText(v) : null) || {when:['tide','night']}; return `${bloomLabel(bw)}. While ${(bw.when||[]).map(k=> BLOOM_COND_NAMES[k] || k).join(bw.mode === 'or' ? ' or ' : ' and ')} hold${bw.mode === 'or' ? 's' : ''}, it is in bloom 🌸 and has the bonus. Conditions: Tide (in), Ebb, Night, Day, Twilight, Wind, Wet (rain, the Tide in, or a beach, river or sea map), Dark, Heat, Frost.`; },
     get:e=> e.bloomWhen ? bloomToText(e.bloomWhen) : undefined, apply:(e, v)=>{ const b = parseBloomText(v); if(b) e.bloomWhen = b; }},
-  {key:'bloomCopy', category:'passive', label:'Bloom', kind:'text', placeholder:'Wet & Sunny  ·  Wet & Kill  ·  Wet & Sunny + 1 Lumber',
+  {key:'bloomCopy', category:'passive', label:'Bloom', kind:'bloomConds', defaultValue:{when:['wet', 'sunny'], mode:'and'},
     desc:(v, n, e)=>{ const bc = (e && e.bloomCopy) || parseBloomCopyText(v) || {when:['wet','sunny']}; return TX(Math.round(Number(bc.lumber)||0) ? 'ui.bl-desc-lumber' : 'ui.bl-desc', {when: bloomCopyWhenText(Object.assign({}, bc, {lumber: 0})), n: Math.round(Number(bc.lumber)||0)}) + ' ' + eng19BloomFillText(bc); },
     codexNote: TX('ui.bl-codex'),
-    get:e=> e.bloomCopy ? bloomCopyToText(e.bloomCopy) : undefined, apply:(e, v)=>{ const b = parseBloomCopyText(v); if(b) e.bloomCopy = b; }},
+    get:e=> e.bloomCopy ? bloom2Value(e.bloomCopy) : undefined, apply:(e, v)=>{ const b = bloom2Out(v); if(b) e.bloomCopy = b; }},
   {key:'wave', category:'passive', label:'Wave', kind:'selectNumber', numberWhen:['left', 'right', 'alternate', 'room'], numberTitle:'Wave N: how many columns it pushes (and the crash damage)',
     desc:(v, n, e)=>{ const w = waveParts(v, e), cols = w.n === 1 ? 'one column' : `${w.n} columns`;
       return (w.way === 'either' ? `When its attack lands on a unit, it pushes that unit ${cols}, either way (leaning slightly toward the middle; the board's edge turns it back).`
@@ -1408,6 +1413,14 @@ PASSIVE_DEFS.push(
   {key:'prepare', category:'passive', label:`⬆️ ${TX('ui.skn-prepare')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-prepare', {n: numOr(v, 1)}), codexNote:TX('ui.sk-prepare-codex')},
   {key:'huge', category:'passive', label:TX('ui.skn-huge'), kind:'boolean', desc:()=> TX(matchState && !matchState.over && !isSlotMatch(matchState) ? 'ui.sk-huge-one' : 'ui.sk-huge')  , codexNote:TX('ui.sk-huge-codex')});
 Object.assign(SKILL_ICON, {prepare:'🔔', huge:'🦣'});
+PASSIVE_DEFS.push({key:'tiny', category:'passive', label:TX('ui.skn-tiny'), kind:'boolean', desc:()=> TX('ui.sk-tiny'), codexNote:TX('ui.sk-tiny-codex')});
+SKILL_ICON.tiny = '🐁';
+function bloom2IsTiny(defId){ const d = getCardDefs()[defId]; return !!(d && d.effects && d.effects.tiny && !d.cardType && !d.field); }
+function bloom2TinyLeft(m, pl){ try{ return !!(m && pl && pl.hand && pl.hand.some(h=> bloom2IsTiny(h.defId) && m.engine.canPlay(pl, h.defId, h.uid))); }catch(e){ return false; } }
+function bloom2HugePill(m, me){ if(!me || !(me.hugeLock || me.hugeOwed > 0)) return ''; const now = !!me.hugeLock && !(me.hugeOwed > 0);
+  return `<span class="hud-pill bloom2-huge-pill" title="${escapeAttr(TX('ui.bloom2-huge-pill-tip'))}">🦣 ${escapeHtml(TX(now ? 'ui.bloom2-huge-pill' : 'ui.bloom2-huge-next-pill'))}</span>`; }
+function bloom2HugeLockFx(ev, el){ try{ if(el) floatText(el, '🦣 ' + TX('ui.bloom2-huge-pill'), 'faded');
+  const m = matchState; if(m && ev.side === (viewerHandPid(m) === 2 ? 'B' : 'A')) battleToast(TX('ui.bloom2-toast-huge'), 'warn'); }catch(e){} }
 PASSIVE_DEFS.push({key:'onslaught', category:'passive', label:TX('ui.skn-onslaught'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-onslaught', {n: numOr(v, 1)}), codexNote:TX('ui.sk-onslaught-codex')});
 Object.assign(SKILL_ICON, {onslaught:'📈'});
 PASSIVE_DEFS.push({key:'waterBolt', category:'evergreen', label:TX('ui.skn-water-bolt'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-water-bolt', {n: numOr(v, 1)}), codexNote:TX('ui.sk-water-bolt-codex')});
@@ -2812,7 +2825,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0b1c56a6e587', BUILD_CARD_HASH = 'e096d78382e88a5c0c0c36b4cd9c3161a11f79d6abecf29f1c4ea690eb1467bc';
+const BUILD_ID = '244e86b0e61e', BUILD_CARD_HASH = 'e096d78382e88a5c0c0c36b4cd9c3161a11f79d6abecf29f1c4ea690eb1467bc';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7352,7 +7365,7 @@ function eng28GenericPips(e, out, bopts, n1){
       out.push(`<span class="ab-sk eng28-pip" data-sk="${k}" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`); });
   }catch(err){}
 }
-const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic']);
+const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny'  ]);
 const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder']);
 const PIPS3 = {m: null, rec: new Map(), batchAt: -1e9, idx: 0, STEP: 150, DUR: 1250, now: ()=> performance.now()};
 function pips3Scale(){ let s = 1; try{ s = Math.max(1, Math.min(5, Number(matchState && matchState.speedMult) || 1)); }catch(e){} return s; }
@@ -7395,6 +7408,7 @@ function pips2State(k, c, e, lv){
   if(PIPS3_SPENT[k]) return PIPS3_SPENT[k](c) || (lv && lv[k + 'Spent']) ? {gone: true} : null;
   if(k === 'delivery' || k === 'tribeDelivery') return c.readyDone ? {gone: true} : {};
   if(k === 'devour') return c.devoured ? {gone: true} : {};
+  if(k === 'huge'){ const pl = matchState && matchState.players && matchState.players[(lv && lv.pid) || 1]; return {on: !!(pl && (pl.hugeLock || pl.hugeOwed > 0) && pl.hugeOwedUid === c.uid)}; }
   if(k === 'desperado') return {on: !!(c.hp > 0 && ratio <= 0.25)};
   if(k === 'rage') return {on: !!(eng && eng.isRaging && eng.isRaging(c))};
   if(k === 'chilli') return {on: !!(c.readyDone && !(c.wait > 0))};
@@ -15246,7 +15260,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.587d8b08c3.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.71084382eb.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
@@ -15263,7 +15277,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.93821196d6.js", "pack": "assets/js/grp-pack.526f51c82d.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.c4337255bf.js", "pack": "assets/js/grp-pack.526f51c82d.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -27746,17 +27760,18 @@ const syncPageFlags = (()=>{
   if(typeof document !== 'undefined'){ if(document.body) watch(); else document.addEventListener('DOMContentLoaded', watch); }
   return sync;
 })();
-async function afterPlayerAction(actingPid){
+async function afterPlayerAction(actingPid, opts){
   const m = matchState; if(!m) return;
   if(m._alliesOpening) try{ raidAlliesTurn(m, null, true); }catch(e){}
   if(m._committing && performance.now() - (m._committingAt||0) < 20000) return;
   const tok = {}; m._committing = tok; m._committingAt = performance.now();
-  try{ await afterPlayerActionCore(m, actingPid); }
+  try{ await afterPlayerActionCore(m, actingPid, opts); }
   catch(e){ try{ console.error('[fight] afterPlayerAction failed', e); }catch(_){} }
   finally{ if(m._committing === tok) m._committing = null; }
 }
-async function afterPlayerActionCore(m, actingPid){
-  { const pl = m.players[actingPid || 1]; if(pl && !pl.playedThisTurn && (pl.playsThisTurn||0) > 0 && m.engine.actionsPerTurn && m.engine.actionsPerTurn() > 1 && pl.hand.some(h=> m.engine.canPlay(pl, h.defId, h.uid))){
+async function afterPlayerActionCore(m, actingPid, opts){
+  { const pl = m.players[actingPid || 1], tinyMore = !!(pl && pl.playedThisTurn && !(opts && opts.pass) && m.mode !== 'liveRanked' && m.mode !== 'pc' && actingPid === viewerHandPid(m) && bloom2TinyLeft(m, pl));
+    if(pl && (tinyMore || (!pl.playedThisTurn && (pl.playsThisTurn||0) > 0 && m.engine.actionsPerTurn && m.engine.actionsPerTurn() > 1 && pl.hand.some(h=> m.engine.canPlay(pl, h.defId, h.uid))))){
     m._needsCommit = false;
     fightSafe(renderBoard, 'renderBoard'); fightSafe(renderHand, 'renderHand'); fightSafe(updateControlsDisabled); fightSafe(renderHUD, 'renderHUD');
     if(m.playerArrivalEvents) waitForBoardEntrances(1400).then(()=>{ if(matchState===m) replayAiArrivalEvents(m); });
@@ -28289,6 +28304,7 @@ function renderMatchUI(){
            bosses, spent in the Forge screen) with no live pill here to reorder yet — see the
            reply to this batch of feedback for why that one wasn't touched blind. -->
       ${itemsHudHTML(m)}
+    ${bloom2HugePill(m, me)}
     ${(()=>{ const n = m && m.engine && m.engine.actionsPerTurn ? m.engine.actionsPerTurn() : 1; if(n <= 1) return ''; const used = me.playedThisTurn ? n : (me.playsTurn === (m.round||1) - 1 ? (me.playsThisTurn||0) : 0); return `<span class="hud-pill plays-pill" title="Actions per turn: you may play ${n} cards a turn">▶ ${Math.max(0, n - used)}/${n} plays</span>`; })()}
   `;
   const tkKeep = testKitCaptureForRerender(m);
@@ -28917,7 +28933,7 @@ function showPlacementPreview(row, side){
 function syncTurnPlayedDim(m){
   try{ const el = document.querySelector('.bottom-play-row'); if(!el) return;
     const pid = m && m.players ? viewerHandPid(m) : null, me = pid != null && !m.over ? m.players[pid] : null;
-    const want = !!(me && (me.playedThisTurn || m.resolving || m._committing));
+    const want = !!(me && ((me.playedThisTurn && !bloom2TinyLeft(m, me))   || m.resolving || m._committing));
     if(el.classList.contains('is-turn-played') !== want){ void el.offsetWidth; el.classList.toggle('is-turn-played', want); } }catch(e){}
 }
 function updateControlsDisabled(){
@@ -28932,7 +28948,7 @@ function updateControlsDisabled(){
   const skipEl = document.getElementById('skipZone'); if(skipEl) skipEl.classList.toggle('disabled', m.resolving || !!(m.coop && gdMyDone(m)));
   const ownRowId = viewerHandPid(m)===1 ? 'rowMine' : 'rowEnemy';
   const ownRowEl = document.getElementById(ownRowId);
-  if(ownRowEl) ownRowEl.classList.toggle('row-play-disabled', me.playedThisTurn || m.resolving);
+  if(ownRowEl) ownRowEl.classList.toggle('row-play-disabled', (me.playedThisTurn && !bloom2TinyLeft(m, me)) || m.resolving);
   const ffEl = document.getElementById('ffBtn'); if(ffEl){ ffEl.innerHTML = ffBtnLabel(m.speedMult); ffEl.title = ffBtnTitle(m.speedMult); }
 }
 const SPEED_KEEP_KEY = 'bramblewood_speed_keep_v1';
@@ -30829,7 +30845,7 @@ function unplayableReason(pl, d){
   if(d.cardType==='materia') return 'Materia: for crafting only';
   if((pl.skipTurns||0) > 0) return '🔔 Stunned: you skip this turn';
   if(d.darkSummon) return (pl.darkUsed||0) >= 1 && (pl.devilry||0) >= (d.devilryCost||0) ? 'Dark Summon already used this turn' : `Need ${Math.max(0, (d.devilryCost||0) - (pl.devilry||0))} more ★ Darkness`;
-  if(pl.playedThisTurn) return 'Already played this turn';
+  if(pl.playedThisTurn) return pl.hugeLock ? TX('ui.bloom2-why-huge')   : 'Already played this turn';
   const need = [], short = (want, have, glyph, word)=>{ if((want||0) > (have||0)) need.push(`${want - (have||0)} more ${word || glyph}`); };
   { const pr = Math.max(0, pl.pearls||0), gl = Math.max(0, (d.cost||0) - (pl.lumber||0)), gs = Math.max(0, (d.stoneCost||0) - (pl.stone||0));
     if(pr > 0 && gl + gs > 0){ if(gl + gs > pr) need.push(TX('ui.en8-need-pearls', {n: gl + gs - pr})); }
@@ -31243,7 +31259,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
     try{
       const pl = m.players[activePid], hc = (pl.hand||[]).find(c=> c.uid===uid), d = hc && getCardDefs()[hc.defId];
       if(pl.playedThisTurn && m._needsCommit && !m._committing && !m.resolving && m.mode!=='liveRanked' && m.mode!=='pc'){ afterPlayerAction(activePid); return; }
-      const why = pl.playedThisTurn ? 'One play per turn. Press Pass turn to fight.'
+      const why = pl.playedThisTurn ? (pl.hugeLock ? TX('ui.bloom2-why-huge')   : 'One play per turn. Press Pass turn to fight.')
         : (d && (d.cost||0) > (pl.lumber||0)) ? `${d.name}: need ${d.cost - (pl.lumber||0)} more 🪵 Lumber. Drop a card on the Graveyard for +1.` : null;
       if(why && Date.now() - (m._denyToastAt||0) > 2500){ m._denyToastAt = Date.now(); battleToast(why, 'warn'); }
     }catch(e){}
@@ -31272,6 +31288,8 @@ async function playCardByUid(uid, side, dropPoint, popts){
   events.forEach(ev=> fightSafe(()=>{ pushLog(ev); renderVfxForEvent(ev); }, 'play event ' + ev.type));
   }catch(e){ try{ console.error('[fight] play presentation failed', e); }catch(_){} }
   if(isFieldPlay){ fightSafe(renderBoard); fightSafe(renderHand); fightSafe(updateControlsDisabled); fightSafe(renderHUD); fightSafe(renderMatchUI); return; }
+  { const pe = events.find(ev=> ev.type === 'play'), pl = m.players[activePid]; if(pe && bloom2IsTiny(pe.defId) && pl && (!pl.playedThisTurn || bloom2TinyLeft(m, pl)) && m.mode !== 'liveRanked'){
+    m._needsCommit = false; fightSafe(renderBoard); fightSafe(renderHand); fightSafe(updateControlsDisabled); fightSafe(renderHUD); fightSafe(renderMatchUI); return; } }
   await afterPlayerAction(activePid);
   if(playEv) fightSafe(()=> maybeEmote(playEv.uid, 'summon'));
   if(playEv) fightSafe(()=> maybeSpeak(playEv.uid, 'onSummon'));
@@ -31671,7 +31689,7 @@ async function autoplayStep(){
       try{ carryLooksAfterPlays(m, 1, handBefore, ev); }catch(e){}
       fightSafe(()=> ui16AutoHandFx(m, handBefore, ev), 'ui16AutoHandFx');
       ev.forEach(e=>{ try{ pushLog(e); renderVfxForEvent(e); }catch(_){} }); renderBoard(); renderHand(); renderHUD(); await sleep(Math.round(500 / Math.max(1, m.speedMult||1))); }
-    if(matchState === m && m.autoplay && !m.over && !m.resolving) await afterPlayerAction(1);
+    if(matchState === m && m.autoplay && !m.over && !m.resolving) await afterPlayerAction(1, {pass: true});
   }catch(e){} finally{ m._autoBusy = false; }
 }
 bwLoop(()=>{ try{ autoplayStep(); }catch(e){} }, 900, ()=> !!matchState);
@@ -31783,7 +31801,7 @@ async function skipTurn(){
     if(!m.liveReplaying && activePlayerId(m)!==m.liveMySeat) return;
   }
   const activePid = activePlayerId(m);
-  await afterPlayerAction(activePid);
+  await afterPlayerAction(activePid, {pass: true});
 }
 function sideResourcePillsHTML(m, p, mine){
   if(!m || !p) return '';
@@ -31865,6 +31883,7 @@ function renderHUD(){
     <!-- 2026-09-30: zero-value pills hidden entirely now, mirrors renderMatchUI's own copy above
          — see that copy's comment for the full why. -->
     ${itemsHudHTML(m)}
+    ${bloom2HugePill(m, me)}
     ${(()=>{ const n = m && m.engine && m.engine.actionsPerTurn ? m.engine.actionsPerTurn() : 1; if(n <= 1) return ''; const used = me.playedThisTurn ? n : (me.playsTurn === (m.round||1) - 1 ? (me.playsThisTurn||0) : 0); return `<span class="hud-pill plays-pill" title="Actions per turn: you may play ${n} cards a turn">▶ ${Math.max(0, n - used)}/${n} plays</span>`; })()}
     ${eng23BrambleActsHTML(m)  }
     `;
@@ -36229,6 +36248,7 @@ function logText(ev){
           herbBane: ()=> TX('ui.eng28-herb-log', {name: nm(ev.targetDefId), n: ev.amount})  , castleSpawn: ()=> `🏰 ${ev.amount > 1 ? ev.amount + '× ' : ''}${nm(ev.targetDefId)} ${ev.amount > 1 ? 'pour' : 'slips'} out of the bramble.`}[ev.kind];
         if(castleTxt) return {cls: ev.kind==='herbHeal' ? 'heal' : '', text: castleTxt()}; }
       if(ev.kind === 'ctxSkill') return null;
+      if(ev.kind === 'hugeLock') return {cls:'', text: TX('ui.bloom2-log-huge', {name: nm(ev.targetDefId)})};
       if(ev.kind === 'exposedHit') return {cls:'', text:`🎯 ${nm(ev.targetDefId)} is Exposed: ${ev.crit === false ? 'the swing had crit already' : 'a crit'}, 1 counter used${ev.amount ? ` (${ev.amount} left)` : ' (none left)'}.`};
       if(ev.kind === 'creativity') return {cls:'', text:TX('ui.creativity-log', {who: nm(ev.attDefId), target: nm(ev.targetDefId), n: ev.amount||1})};
       if(ev.kind === 'prayer') return ev.offering ? {cls:'', text:TX('ui.prayer-offer-log', {name: nm(ev.targetDefId)})} : null;
@@ -39142,7 +39162,6 @@ function field2LogText(ev, nm){
   if(ev.type === 'undeadHeal') return {cls:'dmg', text: TX('ui.eng26-log-undead-heal', {name: nm(ev.defId), n: dnLogNum(ev.dmg, ev)})};
   if(ev.type === 'undeadCure') return {cls:'', text: TX('ui.eng26-log-undead-cure', {name: nm(ev.defId), n: ev.bleed})};
   if(ev.type === 'statusFx' && ev.kind === 'leaderBoon') return {cls:'gold', text: TX('ui.eng26-log-leader-boon', {name: nm(ev.targetDefId), a: ev.atk, h: ev.hp})};
-  if(ev.type === 'bloom' && !ev.parasite && !ev.failed && ev.step != null) return {cls:'', text: TX(ev.lumber ? 'ui.eng26-bloom-log-lumber' : 'ui.eng26-bloom-log', {name: nm(ev.defId), n: ev.lumber||0, a: ev.step})};
   if(ev.type === 'bloom' && ev.parasite) return {cls:'poison', text: TX('ui.en7-log-para-bloom', {unit: nm(ev.defId), target: nm(ev.targetDefId)})};
   if(ev.type === 'bloom' && ev.failed) return {cls:'', text: TX('ui.eng9-bloom-fail-log', {name: nm(ev.defId)})};
   if(ev.type === 'bloom') return {cls:'', text: TX(ev.lumber ? 'ui.bl-log-lumber' : 'ui.bl-log', {name: nm(ev.defId), n: ev.lumber||0})};
@@ -40872,6 +40891,7 @@ function renderVfxForEvent(ev){
     const el = boardCardEl(ev.targetUid);
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.targetUid];
     en20StatusFx(ev, el, rc);
+    if(ev.kind==='hugeLock') bloom2HugeLockFx(ev, el);
     if(ev.kind==='poison'){ if(ev.via === 'barbs' && SoundKit.barbsSting) SoundKit.barbsSting(); else SoundKit.poisonApply();   if(el) floatText(el, TX('ui.en7-float-poison', {n: ev.amount}), 'poison')  ; if(rc) rc.poison = (rc.poison||0) + ev.amount; }
     if(ev.kind==='thaw'){ try{ SoundKit.thawTone(); }catch(e){} if(rc) rc.frozen = Math.max(0, ev.left|0); if(el && !ev.left) floatText(el, '❄ Thawed', 'heal'); updateCardStatusDisplay(ev.targetUid); }
     if(ev.kind==='nullify'){ try{ SoundKit.stunTone(); }catch(e){} if(el){ floatText(el, '🚫 Nullified', 'debuff'); el.classList.remove('nullify-flash'); void el.offsetWidth; el.classList.add('nullify-flash'); setTimeout(()=> el.classList.remove('nullify-flash'), 700); } }
@@ -41132,7 +41152,7 @@ function renderVfxForEvent(ev){
     const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid];
     if(rc){ rc.atk = (rc.atk||0) + (ev.atk||0); rc.maxHp = (rc.maxHp||0) + (ev.hp||0); rc.hp = (rc.hp||0) + (ev.hp||0); }
     try{ SoundKit.bloomTone(); }catch(e){}
-    setTimeout(()=> afterSettle(boardCardEl(ev.copyUid) ? ev.copyUid : ev.uid, (el, r, row0)=>{ try{ floatText(el || fxHostAt(row0, 1900, r), `🌸 +${ev.copyAtk != null ? ev.copyAtk : 1}/+${ev.copyHp != null ? ev.copyHp : 1}`, 'buff'); }catch(e){} }), 90);
+    setTimeout(()=> afterSettle(boardCardEl(ev.copyUid) ? ev.copyUid : ev.uid, (el, r, row0)=>{ try{ floatText(el || fxHostAt(row0, 1900, r), ev.clone ? '🌸' : `🌸 +${ev.copyAtk != null ? ev.copyAtk : 1}/+${ev.copyHp != null ? ev.copyHp : 1}`, 'buff');   }catch(e){} }), 90);
     try{ updateCardHpDisplay(ev.uid); updateCardAtkDisplay(ev.uid); }catch(e){}
   }
   if(ev.type==='decayTick'){

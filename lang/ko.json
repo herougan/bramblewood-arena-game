@@ -5433,5 +5433,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "거대 카드는 다음 턴의 플레이를 차지해요. 소형 카드와 필드 카드는 낼 수 있어요.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "거대 유닛이 이번 턴의 플레이를 차지했어요. 소형 카드는 낼 수 있어요.",
  "{name} is Huge: it takes this turn's play.": "{name}은(는) 거대: 이번 턴의 플레이를 차지해요.",
- "Your Huge unit took this turn's play": "거대 유닛이 이번 턴의 플레이를 차지했어요"
+ "Your Huge unit took this turn's play": "거대 유닛이 이번 턴의 플레이를 차지했어요",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "조건이 맞는 가능 라운드마다 옆에 현재 능력치의 복제본이 자라요.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "조건이 맞는 가능 라운드마다 목재 {n}을 내고 옆에 현재 능력치의 복제본이 자라요."
 }

@@ -5431,5 +5431,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "巨型卡會佔用下一回合的出牌。微型卡和場地卡仍可打出。",
  "Your Huge unit took this turn's play. Tiny cards still play.": "你的巨型單位佔用了本回合的出牌。微型卡仍可打出。",
  "{name} is Huge: it takes this turn's play.": "{name} 是巨型單位：它佔用本回合的出牌。",
- "Your Huge unit took this turn's play": "你的巨型單位佔用了本回合的出牌"
+ "Your Huge unit took this turn's play": "你的巨型單位佔用了本回合的出牌",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "每個條件滿足的可進行回合：旁邊長出一個帶有其當前屬性的克隆體。",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "每個條件滿足的可進行回合，它支付 {n} 木材：旁邊長出一個帶有其當前屬性的克隆體。"
 }

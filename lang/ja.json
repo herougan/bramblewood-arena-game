@@ -5431,5 +5431,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "巨体カードは次のターンのプレイも使う。小型カードとフィールドカードは出せる。",
  "Your Huge unit took this turn's play. Tiny cards still play.": "巨体ユニットがこのターンのプレイを使った。小型カードは出せる。",
  "{name} is Huge: it takes this turn's play.": "{name}は巨体：このターンのプレイを使う。",
- "Your Huge unit took this turn's play": "巨体ユニットがこのターンのプレイを使った"
+ "Your Huge unit took this turn's play": "巨体ユニットがこのターンのプレイを使った",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "条件を満たす準備OKのラウンドごとに、隣に現在のステータスのクローンが育つ。",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "条件を満たす準備OKのラウンドごとに木材を{n}払い、隣に現在のステータスのクローンが育つ。"
 }

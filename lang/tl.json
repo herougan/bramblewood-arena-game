@@ -5431,5 +5431,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Kinukuha ng Higanteng card ang tira sa susunod na turno. Puwede pa rin ang Maliit at field card.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "Kinuha ng Higanteng unit mo ang tira ngayong turno. Puwede pa rin ang Maliit na card.",
  "{name} is Huge: it takes this turn's play.": "Higante ang {name}: kinukuha nito ang tira ngayong turno.",
- "Your Huge unit took this turn's play": "Kinuha ng Higanteng unit mo ang tira ngayong turno"
+ "Your Huge unit took this turn's play": "Kinuha ng Higanteng unit mo ang tira ngayong turno",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "Bawat round na Handa na tumutugon ang kondisyon nito: tumutubo sa tabi ang clone na may kasalukuyang stats nito.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "Bawat round na Handa na tumutugon ang kondisyon nito, nagbabayad ito ng {n} Kahoy: tumutubo sa tabi ang clone na may kasalukuyang stats nito."
 }

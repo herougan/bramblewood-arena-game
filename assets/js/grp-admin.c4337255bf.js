@@ -1,3 +1,12 @@
+function bloom2AddCond(v){ const b = bloom2Value(v); b.when.push(BLOOM2_CONDS.find(k=> !b.when.includes(k)) || 'wet'); return b; }
+function bloom2RemoveCond(v, j){ const b = bloom2Value(v); if(b.when.length > 1) b.when.splice(j, 1); return b; }
+function bloom2ReadRow(rowEl){ const q = k=> rowEl && rowEl.querySelector(`[data-sk="${k}"]`);
+  return {when: [...(rowEl ? rowEl.querySelectorAll('[data-sk="bl2c"]') : [])].map(x=> x.value), mode: (q('bl2mode') || {}).value === 'or' ? 'or' : 'and', lumber: Math.max(0, Math.round(Number((q('bl2lum') || {}).value) || 0))}; }
+function bloom2RowsHTML(i, v){ const b = bloom2Value(v), w = b.when.length ? b.when : ['wet'], name = k=> BLOOM_COPY_COND_NAMES[k] || k;
+  const line = (k, j)=> `<span class="bl2-line">${j ? `<span class="bl2-join">${escapeHtml(b.mode === 'or' ? TX('ui.bloom2-or') : TX('ui.bloom2-and'))}</span>` : ''}<select data-sk="bl2c" data-i="${i}" data-j="${j}" aria-label="${escapeAttr(TX('ui.bloom2-cond'))}">${BLOOM2_CONDS.concat(BLOOM2_CONDS.includes(k) ? [] : [k]).map(c=> `<option value="${escapeAttr(c)}" ${c === k ? 'selected' : ''}>${escapeHtml(name(c))}</option>`).join('')}</select>${w.length > 1 ? `<button type="button" class="btn small ghost bl2-rm" data-bl2rm="${i}" data-j="${j}" aria-label="${escapeAttr(TX('ui.bloom2-rm'))}" title="${escapeAttr(TX('ui.bloom2-rm'))}">−</button>` : ''}</span>`;
+  return `<span class="bl2-box">${w.map(line).join('')}<button type="button" class="btn small ghost bl2-add" data-bl2add="${i}">${escapeHtml(TX('ui.bloom2-add'))}</button>`
+    + `<select data-sk="bl2mode" data-i="${i}" aria-label="${escapeAttr(TX('ui.bloom2-mode'))}" title="${escapeAttr(TX('ui.bloom2-mode'))}"><option value="and" ${b.mode !== 'or' ? 'selected' : ''}>${escapeHtml(TX('ui.bloom2-all'))}</option><option value="or" ${b.mode === 'or' ? 'selected' : ''}>${escapeHtml(TX('ui.bloom2-any'))}</option></select>`
+    + `<label class="bl2-lum" title="${escapeAttr(TX('ui.bloom2-lumber-tip'))}">🪵<input type="number" min="0" max="9" class="w-52" data-sk="bl2lum" data-i="${i}" value="${b.lumber}" aria-label="${escapeAttr(TX('ui.bloom2-lumber-tip'))}"></label></span>`; }
 function oneOffTagHTML(p){ return p && p.oneOff ? `<span class="sk-oneoff" title="A one-off: specific to this animal, not to a map">one-off</span>` : ''; }
 function eng36StatusKeys(){ return Object.keys(ENG36_STATUS_LIST).map(k=> 'status:' + k).sort((a, b)=> resistOptionLabel(a).localeCompare(resistOptionLabel(b))); }
 function blankSpeeches(){
@@ -678,6 +687,10 @@ function renderEditorInner(){
     c._skillRows[i] = edit1NewRow(c, sel.value, c._skillRows[i]);
     renderEditor();
   }));
+  { const bl2Row = el=>{ const i = Number(el.getAttribute('data-bl2add') != null ? el.getAttribute('data-bl2add') : el.getAttribute('data-bl2rm') != null ? el.getAttribute('data-bl2rm') : el.getAttribute('data-i')); return {i, r: c._skillRows && c._skillRows[i], rowEl: el.closest('.skill-row')}; };
+    overlay.querySelectorAll('#skillRows [data-sk="bl2c"], #skillRows [data-sk="bl2mode"], #skillRows [data-sk="bl2lum"]').forEach(el=> el.addEventListener('change', ()=>{ const {r, rowEl} = bl2Row(el); if(!r) return; r.value = bloom2ReadRow(rowEl); if(el.getAttribute('data-sk') === 'bl2mode') renderEditor(); }));
+    overlay.querySelectorAll('#skillRows [data-bl2add]').forEach(b=> b.addEventListener('click', ()=>{ const {r, rowEl} = bl2Row(b); if(!r) return; r.value = bloom2AddCond(bloom2ReadRow(rowEl)); renderEditor(); }));
+    overlay.querySelectorAll('#skillRows [data-bl2rm]').forEach(b=> b.addEventListener('click', ()=>{ const {r, rowEl} = bl2Row(b); if(!r) return; r.value = bloom2RemoveCond(bloom2ReadRow(rowEl), Number(b.getAttribute('data-j'))); renderEditor(); })); }
   overlay.querySelectorAll('#skillRows [data-sk="eng39bramble"], #evergreenRows [data-sk="eng39bramble"]').forEach(b=> b.addEventListener('change', ()=>{ const r = c._skillRows[Number(b.getAttribute('data-i'))]; if(r) r.bramble = b.checked; }));
   overlay.querySelectorAll('#skillRows select[data-sk="val"], #evergreenRows select[data-sk="val"]').forEach(sel=> sel.addEventListener('change', ()=>{
     const rowEl = sel.closest('.skill-row');
@@ -794,6 +807,7 @@ function defaultSkillValue(key){
   if(s.kind==='number') return s.defaultValue != null ? s.defaultValue : 1;
   if(s.kind==='twoNumber') return Array.isArray(s.defaultValue) ? s.defaultValue.slice()   : s.key==='dynamite' ? [3, 5] : FXL_CHANCE_TWO.has(s.key) ? [50, 1] : [1,1];
   if(s.kind==='text' || s.kind==='grant') return '';
+  if(s.kind==='bloomConds') return bloom2Value(s.defaultValue);
   if(s.kind==='grant2') return ['', ''];
   if(s.kind==='transform') return ['', 'night', ''];
   if(s.kind==='ritual') return [3, 3, 3];
@@ -829,6 +843,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
   if(s.kind==='number' && s.blankOk) valueHtml = `<input type="number" min="1" class="w-70" data-sk="val" data-i="${i}" placeholder="${escapeAttr(s.placeholder || '')}" title="${escapeAttr(s.placeholder || '')}" aria-label="${escapeAttr(s.placeholder || '')}" value="${typeof row.value === 'number' && row.value > 0 ? row.value : ''}">`;
   else if(s.kind==='number') valueHtml = `<input type="number" min="0"${s.step ? ` step="${s.step}"` : ''} class="w-70" data-sk="val" data-i="${i}" value="${(row.value === true || row.value == null || row.value === '') ? (s.defaultValue != null ? s.defaultValue : 1) : row.value}">`;
   else if(s.kind==='text') valueHtml = `<input type="text" class="w-160" data-sk="val" data-i="${i}" placeholder="${escapeAttr(s.placeholder||'')}" value="${escapeAttr(typeof row.value === 'string' ? row.value : '')}">`;
+  else if(s.kind==='bloomConds') valueHtml = bloom2RowsHTML(i, row.value);
   else if(s.kind==='grant') valueHtml = grantPickerHTML(i, 'val', typeof row.value === 'string' ? row.value : '', s.placeholder);
   else if(s.kind==='grant2'){ const vals = Array.isArray(row.value) ? row.value : ['', ''], ph = s.placeholders || ['Flood', 'Ebb'], gp = s.grantPlaceholders || ['', ''];
     valueHtml = `<span class="grant-facet"><b>${escapeHtml(ph[0])}</b>${grantPickerHTML(i, 'val0', vals[0] || '', gp[0])}</span><span class="grant-facet"><b>${escapeHtml(ph[1])}</b>${grantPickerHTML(i, 'val1', vals[1] || '', gp[1])}</span>`; }
@@ -872,7 +887,7 @@ function skillRowHTML(row,i,categoryFilter,mechLine){
       `<input type="number" min="1" class="w-52" data-sk="val1" data-i="${i}" value="${vals[1]||1}" title="How many copies">`;
   }
   const liveReadout = s.kind==='select' && !s.selectOptions ? `<span class="skill-live-readout">${escapeHtml(s.label)} ${escapeHtml(resistOptionLabel(row.value))}</span>` : '';
-  const descArg = s.kind==='number' ? (row.value||1) : s.kind==='types' ? row.value : s.kind==='select' ? (row.value||'') : s.kind==='cardCount' ? (Array.isArray(row.value)?row.value:defaultSkillValue(row.key)) : 'N';
+  const descArg = s.kind==='number' ? (row.value||1) : s.kind==='types' || s.kind==='bloomConds'   ? row.value : s.kind==='select' ? (row.value||'') : s.kind==='cardCount' ? (Array.isArray(row.value)?row.value:defaultSkillValue(row.key)) : 'N';
   return `<div class="skill-row" title="${escapeAttr(s.desc(descArg, row.n))}">
     <select data-sk="key" data-i="${i}">${[...keyPickerPool].sort((a,b)=>a.label.localeCompare(b.label)).map(x=>`<option value="${x.key}" ${row.key===x.key?'selected':''}>${escapeHtml(SKILL_ICON[x.key] || EDIT1_OPTION_ICON[x.key] || '•')} ${x.label}</option>`).join('')}</select>
     ${twinOf ? (()=>{ const plain = ZEIT_TWIN[row.key] ? row.key : twinOf, adv = ZEIT_TWIN[plain];
@@ -954,6 +969,7 @@ function readEditorFormIntoCard(){
       sdef.apply(fx, v3El && v2El ? [v0, v1, v2El.value, v3El.value]   : v2El ? [v0, v1, v2El.value] : [v0,v1]);
     } else if(sdef.kind==='number' || sdef.kind==='select' || sdef.kind==='text' || sdef.kind==='grant'){
       sdef.apply(fx, row.querySelector('[data-sk="val"]').value);
+    } else if(sdef.kind==='bloomConds'){ sdef.apply(fx, bloom2ReadRow(row));
     } else if(sdef.kind==='types'){
       const el = row.querySelector('[data-sk="vals"]'), nEl = row.querySelector('[data-sk="valN"]');
       const picked = !el ? [] : el.multiple ? [...el.selectedOptions].map(o=> o.value) : el.value ? (el.value === el.getAttribute('data-first') ? [el.value].concat(JSON.parse(el.getAttribute('data-extra') || '[]')) : [el.value]) : [];

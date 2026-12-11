@@ -5433,5 +5433,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "பிரம்மாண்ட அட்டை அடுத்த முறையின் நகர்வை எடுக்கும். சிறிய மற்றும் கள அட்டைகள் செல்லும்.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "உங்கள் பிரம்மாண்ட அலகு இந்த முறையின் நகர்வை எடுத்தது. சிறிய அட்டைகள் செல்லும்.",
  "{name} is Huge: it takes this turn's play.": "{name} பிரம்மாண்டம்: இந்த முறையின் நகர்வை எடுக்கும்.",
- "Your Huge unit took this turn's play": "உங்கள் பிரம்மாண்ட அலகு இந்த முறையின் நகர்வை எடுத்தது"
+ "Your Huge unit took this turn's play": "உங்கள் பிரம்மாண்ட அலகு இந்த முறையின் நகர்வை எடுத்தது",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "நிபந்தனைகள் பொருந்தும் ஒவ்வொரு தயார் சுற்றிலும்: அதன் தற்போதைய புள்ளிகளுடன் ஒரு நகல் அருகில் வளரும்.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "நிபந்தனைகள் பொருந்தும் ஒவ்வொரு தயார் சுற்றிலும் அது {n} மரம் செலுத்தும்: அதன் தற்போதைய புள்ளிகளுடன் ஒரு நகல் அருகில் வளரும்."
 }

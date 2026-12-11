@@ -1418,6 +1418,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;
+    hugeLockTurn(players, sideOf, events);
     thrRoundMark(players);
     rollWind(players, sideOf, events);
     en20CrossSync(players, sideOf, events);
@@ -1904,6 +1905,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     pl.playsThisTurn += 1;
     pl.playedThisTurn = pl.playsThisTurn >= ACTIONS;
   }
+  function isTinyDef(d){ return !!(d && d.effects && d.effects.tiny && !d.cardType && !d.field); }
+  function isHugePlayDef(d){ return !!(d && d.effects && d.effects.huge && !isTinyDef(d)); }
+  function hugeLockTurn(players, sideOf, events){
+    [1, 2].forEach(pid=>{ const pl = players[pid]; if(!pl) return; pl.hugeLock = false;
+      const k = Math.max(0, Math.round(Number(pl.hugeOwed) || 0)); if(!k) return;
+      pl.hugeOwed = 0; pl.playsTurn = turnNo; pl.playsThisTurn = Math.min(ACTIONS, k); pl.playedThisTurn = pl.playsThisTurn >= ACTIONS; pl.hugeLock = true;
+      const h = pl.hugeOwedUid != null ? allBoardCards(pl).find(c=> c && c.uid === pl.hugeOwedUid) : null, did = h ? h.defId : (pl.hugeOwedDefId || null);
+      if(recordEvents && events) events.push({type:'statusFx', kind:'hugeLock', side:sideOf(pid), attUid: h ? h.uid : null, attDefId: did, targetSide:sideOf(pid), targetUid: h ? h.uid : null, targetDefId: did, amount: pl.playsThisTurn, left: Math.max(0, ACTIONS - pl.playsThisTurn)}); }); }
   const SECOND_PLAYER_SHIELD = 1;
   function secondPlayerBonus(n){ return {cards:0, life:0, lumber:0, shield:SECOND_PLAYER_SHIELD}; }
   function applySecondPlayerBonus(pl, side, stats, events){
@@ -2521,7 +2530,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     c.bloomed = true; c.atk = (c.atk||0) + 1; if(c.baseAtk != null) c.baseAtk += 1; c.maxHp = (c.maxHp||0) + 1; c.hp += 1;
     if(recordEvents && events) events.push({type:'bloom', side:sideOf(pl.id), uid:c.uid, defId:c.defId, failed:true, atk:1, hp:1, copyAtk:0, copyHp:0, lumber:0, slot:c.slot});
   }
-  function eng26BloomStep(pl){ pl.eng26Blooms = (Number(pl.eng26Blooms) || 0) + 1; return pl.eng26Blooms; }
+  const BLOOM2_AURA_HP = ['phaseHp', 'natureHp', 'kinHp', 'packHp', 'sk1Hp', '_sk3Hp', '_windHp'];
+  function bloomCloneStats(c, nc){ const aura = BLOOM2_AURA_HP.reduce((t, k)=> t + (Number(c[k]) || 0), 0), mx = Math.max(1, (c.maxHp || 0) - aura);
+    nc.atk = c.atk || 0; nc.baseAtk = c.baseAtk != null ? c.baseAtk : nc.atk; nc.maxHp = mx; nc.hp = Math.max(1, Math.min(mx, (c.hp || 0) - aura)); return nc; }
   function bloomParentWait(c){ const d = CARD_DEFS[c._condBase || c.defId] || CARD_DEFS[c.defId] || {}; return Math.max(0, Number(d.wait) || 0); }
   function bloomCopyPass(players, sideOf, stats, events){
     let any = false;
@@ -2533,9 +2544,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(isParasiteDef(CARD_DEFS[c.defId])){ if(en7ParasiteBloom(players, sideOf, pl, c, bc, stats, events)) any = true; return; }
         const where = bloomSlotOf(pl, c); if(!where) return;
         const L = bloomCopyLumber(bc); if(L) pl.lumber = Math.max(0, (pl.lumber||0) - L);
-        const dmg = Math.max(0, c.maxHp - c.hp), permHp = Math.max(1, c.maxHp - (c.phaseHp||0));
-        const nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl);
-        nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
+        const nc = bloomCloneStats(c, makeBoardCard(c._condBase || c.defId));
         nc.bloomCopy = true; nc.token = true; nc.bloomOf = c.uid; nc.wait = bloomParentWait(c); applyArrivalPerks(pl, nc);
         c.bloomDeath = false;
         let lane = null;
@@ -2544,7 +2553,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         else lane = putInSlot(pl, nc, where.slot);
         { const st = ensureStat(stats, sideOf(pl.id), c.defId); st.spawnedTokens = (st.spawnedTokens||0) + 1; }
         if(recordEvents && events){
-          events.push({type:'bloom', side:sideOf(pl.id), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:B, copyHp:B, step:B, lumber:L, slot: nc.slot, row: where.row || 0});
+          events.push({type:'bloom', side:sideOf(pl.id), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:0, copyHp:0, clone:true  , lumber:L, slot: nc.slot, row: where.row || 0});
           events.push(Object.assign({type:'spawn', side:sideOf(pl.id), defId:nc.defId, count:1, cause:'triggerSpawn', kind:'bloom', uids:[nc.uid], lane, nearUid:c.uid}, where.row ? {row: where.row, slot: nc.slot} : {})); }
         fireSpawnFamilyTriggers(players, sideOf, pl.id, nc, stats, events, 'spawned');
         any = true;
@@ -2566,13 +2575,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!slotMode) return false; const pid = pl.id, opts = en7ParasiteBloomHosts(players, pid, c, host); if(!opts.length) return false;
     const to = opts.length === 1 ? opts[0] : opts[Math.floor(rnd() * opts.length) % opts.length];
     const L = bloomCopyLumber(bc); if(L) pl.lumber = Math.max(0, (pl.lumber||0) - L);
-    const dmg = Math.max(0, c.maxHp - c.hp), permHp = Math.max(1, c.maxHp - (c.phaseHp||0)), nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl);
-    nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
+    const nc = bloomCloneStats(c, makeBoardCard(c._condBase || c.defId));
     nc.bloomCopy = true; nc.token = true; nc.wait = bloomParentWait(c); nc.bloomOf = c.uid; nc.parasiteOf = to.uid; nc.parasitePid = pid; nc.slot = to.slot; to.parasite = nc;
     c.bloomDeath = false;
     { const st = ensureStat(stats || {}, sideOf(pid), c.defId); st.spawnedTokens = (st.spawnedTokens||0) + 1; }
     if(recordEvents && events){
-      events.push({type:'bloom', side:sideOf(pid), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:B, copyHp:B, step:B, lumber:L, parasite:true, targetUid:to.uid, targetDefId:to.defId, targetSide:sideOf(otherId(pid))});
+      events.push({type:'bloom', side:sideOf(pid), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:0, copyHp:0, clone:true  , lumber:L, parasite:true, targetUid:to.uid, targetDefId:to.defId, targetSide:sideOf(otherId(pid))});
       events.push({type:'parasiteAttach', side:sideOf(pid), uid:nc.uid, defId:nc.defId, atk:nc.atk, hp:nc.hp, maxHp:nc.maxHp, wait:nc.wait || 0, targetSide:sideOf(otherId(pid)), targetUid:to.uid, targetDefId:to.defId, slot:to.slot, bloom:true, fromUid: host ? host.uid : c.uid}); }
     return true;
   }
@@ -3591,7 +3599,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if((pl.skipTurns||0) > 0) return false;
     const isField = CARD_DEFS[defId] && CARD_DEFS[defId].field;
     const isDark = CARD_DEFS[defId] && CARD_DEFS[defId].darkSummon;
-    if(isDark ? (pl.darkUsed||0) >= darkPerTurn(pl) : isField ? pl.fieldTurn === turnNo : pl.playedThisTurn) return false;
+    if(isDark ? (pl.darkUsed||0) >= darkPerTurn(pl) : isField ? pl.fieldTurn === turnNo : isTinyDef(CARD_DEFS[defId]) ? false   : pl.playedThisTurn) return false;
     { const od = CARD_DEFS[defId] || {}; if(!canAfford(pl, cost, od.stoneCost||0, od.metalCost||0) || (od.uraniumCost||0) > (pl.uranium||0)) return false; }
     if(pCost > pl.grace) return false;
     if(dCost > pl.devilry) return false;
@@ -3706,10 +3714,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     pl.grace -= graceCostOfCard(hc.defId);
     payOreCosts(pl, hc.defId);
     payExileCost(players, sideOf, playerId, exileCostOfCard(hc.defId), uid, stats, events);
-    if(fdef && fdef.darkSummon) pl.darkUsed = (pl.darkUsed||0) + 1; else markPlayed(pl);
+    if(fdef && fdef.darkSummon) pl.darkUsed = (pl.darkUsed||0) + 1;
+    else if(isTinyDef(fdef)) pl.tinyPlays = (pl.tinyPlays||0) + 1;
+    else { markPlayed(pl); if(isHugePlayDef(fdef)){ pl.hugeOwed = (pl.hugeOwed||0) + 1; pl.hugeOwedDefId = hc.defId; } }
     pl.cardsPlayedEver = (pl.cardsPlayedEver||0) + 1;
     const boardCard = arrivalBoardCard(players, sideOf, playerId, hc, fdef, firstCardEver, events);
     pl.lastPlayedUid = boardCard.uid;
+    if(pl.hugeOwed && pl.hugeOwedDefId === hc.defId) pl.hugeOwedUid = boardCard.uid;
     if(evoBase) return evoluteMerge(players, sideOf, playerId, boardCard, evoBase, stats, events);
     if(paraHost) return eq2Attach(players, sideOf, playerId, boardCard, paraHost, stats, events);
     if(resRow){
@@ -6509,7 +6520,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiBloomSlotTerm(players, aiId, defId, sl){
     const ai = players[aiId], d = CARD_DEFS[defId] || {}, occ = occupiedSlots(ai);
     const free = n=> inSlotCols(n) && !occ.has(n) && n !== sl && !eqRubbleBlocks(ai, n);
-    const copyOf = (a, h)=> (a + 1) + (h + 1) * 0.45 + 1.5;
+    const copyOf = (a, h)=> a + h * 0.45 + 1.5;
     let v = 0; const bc = (d.effects || {}).bloomCopy;
     if(bc && !isParasiteDef(d)){ const o = aiBloomOdds(bc, ai); if(o > 0) v += o * AI_BLOOM_W * (free(sl - 1) || free(sl + 1) ? copyOf(Number(d.attack)||0, Number(d.health)||0) : 0); }
     allLive(ai).forEach(c=>{ if(!Number.isInteger(c.slot) || c.bloomCopy || c.cageOf || Math.abs(c.slot - sl) !== 1) return;
@@ -6706,17 +6717,29 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiSees(c){ return !!c && !(aiFog && aiFog.has(c.uid)); }
   function aiFront(pl, slot){ const f = frontCardAt(pl, slot); return aiSees(f) && !inRitual(f)   ? f : null; }
   function aiFoes(list){ list = list.filter(c=> !inRitual(c));   return aiFog ? list.filter(aiSees) : list; }
+  function aiHugeLoss(ai, id, cardValue){ const left = (ai.lumber || 0) - costOfCard(id) + 1; let skip = false, best = 0;
+    (ai.hand || []).forEach(hc=>{ if(!skip && hc.defId === id){ skip = true; return; } const d = CARD_DEFS[hc.defId] || {}; if(isTinyDef(d) || d.field || d.darkSummon) return;
+      if(costOfCard(hc.defId) <= left) best = Math.max(best, cardValue(hc.defId)); });
+    return best * 0.5; }
   function aiTakeTurn(players, sideOf, aiId, stats, events){
     aiFog = aiFogFor(players, aiId);
     try{ aiTakeTurnInner(players, sideOf, aiId, stats, events); } finally { aiFog = null; }
   }
   function aiTakeTurnInner(players, sideOf, aiId, stats, events){
+    const t0 = Number(players[aiId].tinyPlays) || 0;
     aiTakeTurnOnce(players, sideOf, aiId, stats, events);
     for(let k = 1; k < ACTIONS; k++){
       const ai = players[aiId]; if(ai.playedThisTurn || (ai.skipTurns||0) > 0) break;
       const before = ai.playsThisTurn || 0; aiTakeTurnOnce(players, sideOf, aiId, stats, events);
       if((ai.playsThisTurn || 0) === before) break;
     }
+    { const ai = players[aiId];
+      for(let k = 0; k < MAX_HAND + 4; k++){ if((ai.skipTurns||0) > 0) break;
+        const tinyLeft = ai.hand.some(hc=> isTinyDef(CARD_DEFS[hc.defId]) && canPlay(ai, hc.defId, hc.uid));
+        const playLeft = !ai.playedThisTurn && (Number(ai.tinyPlays) || 0) > t0 && ai.hand.some(hc=> canPlay(ai, hc.defId, hc.uid));
+        if(!tinyLeft && !playLeft) break;
+        const h0 = ai.hand.length, p0 = Number(ai.tinyPlays) || 0, d0 = ai.playedThisTurn; aiTakeTurnOnce(players, sideOf, aiId, stats, events);
+        if(ai.hand.length >= h0 && (Number(ai.tinyPlays) || 0) === p0 && ai.playedThisTurn === d0) break; } }
     { const ai = players[aiId]; if(ai && (ai.feed || ai.aimedBolt > 0)) try{ eng23AiBramble(players, sideOf, aiId, stats, events); }catch(e){} }
   }
   function aiTakeTurnOnce(players, sideOf, aiId, stats, events){
@@ -6789,7 +6812,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           placeCard(players, sideOf, aiId, darkPick.uid, side, stats, events); } } }
     if(!ai.playedThisTurn && aiAim && rules && rules.aiGuardLethal){ const g = aiLethalBlock(players, aiId, playable);
       if(g) placeCard(players, sideOf, aiId, g.hc.uid, g.slot, stats, events); }
-    const hadPlay = playable.length && !ai.playedThisTurn;
+    if(ai.playedThisTurn) playable = playable.filter(hc=> isTinyDef(CARD_DEFS[hc.defId]));
+    const hadPlay = playable.length > 0 && (!ai.playedThisTurn || playable.every(hc=> isTinyDef(CARD_DEFS[hc.defId])));
     if(hadPlay){
       const foe = players[otherId(aiId)], foes = aiFoes(allLive(foe))  , mine = allLive(ai);
       const foeAtk = foes.reduce((t, c)=> t + (c.atk||0), 0), foeFliers = foes.filter(c=> CARD_DEFS[c.defId] && CARD_DEFS[c.defId].effects && CARD_DEFS[c.defId].effects.flying).length;
@@ -6803,6 +6827,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(foeHq < 0.35) v += (d.attack||0)*1.2 + (e.quick ? 4 : 0) + ((e.puncture||0) + (e.perforate||0))*2 + (e.overwhelm ? 3 : 0);
         if(foeFliers) v += (e.flying ? 2 : 0) + (e.reach ? 3 : 0) + ((e.antiAir || e.boomerang || e.bananarang) ? 3 + 2*foeFliers : 0);
         if(d.wait) v -= d.wait * (foeHq < 0.35 || myHq < 0.4 ? 2.5 : 1);
+        if(e.huge && !e.tiny) v -= aiHugeLoss(ai, id, cardValue);
         if(aiSmart() && !d.cardType){ if(getTide() !== null && isTideDef(d)) v += 1.5;
           if(e.flying && (windMode() || rules.landslide)) v += 1;
           v -= aiSightMissAt(id, aiId, null) * 3;
@@ -8645,7 +8670,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function swarmBonusOf(players, card){ if(!card) return 0; let real = null; for(const pid of [1,2]){ const pl = players && players[pid]; if(!pl) continue; real = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x.uid===card.uid); if(real) break; }
     if(!real) return 0; const prev = curPlayers; curPlayers = players; try{ return swarmBonus(real); } finally { curPlayers = prev; } }
   return { ...EQ_API  , swingTargets  , c18HabitatBonus  , endOfRoundUpkeep, applyDecayTicks, swingSpeedOf, shotSpeedOf, flyLevelOf, isRaging, damageHQ  , isMagicDmg, blockerReady, reviveFromGrave, spendOnReady  , fortifyParts, buildSizeOf, deliveryResOf, shotRedirect  , boonState: players=> boonStateOf(players && players[boonPid()])  , redirectToGuardian  , adjacentOf, spellwardFor  , aiFogFor  , hitModsFor: dnModsFor  , tideEvadeOn, wetCountOf, darkCastNow: players=> !rules.dark && darkCasterLive(players), darkRule, trueStrikes, aiDarkCastWorth, legendaryDodge, LEGENDARY_DODGES  ,
-    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } },   setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; }  , illusionDefOf, laneBonusOf, aiSwingOdds  , firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS  , transformOn, transformConds, TRANSFORM_PRESETS  , debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells  , fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies  , boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot  , previewPlayStats  , getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase  , scorchingOn  , getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond  , derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage  , removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs  , SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, [])  , bxIsArcher, diveEligible, isSprinterDef  , en7DiveUses, en7DiveMode  , eng32DiveBonus  , isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase  , isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown  , en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN  , EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun  , fieldActive, fireOnBoard, resourceInFight  , en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts  , EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE})  , mirageOwnerKey, bolaPinnable  , aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian  , EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan  , crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble  , relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg  , eng30Ground, ENG30_KEYS  , ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID  , ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf  , HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH  , eng38Pick, eng38Best, eng38TopN   };
+    darkMissOf: (card, ownerId, players)=>{ const prev = curPlayers; if(players) curPlayers = players; try{ return sightMiss(card, ownerId, true); }catch(e){ return 0; } finally{ curPlayers = prev; } },   setAiLevel: n=>{ aiLevel = Math.max(0, Math.min(AI_LEVEL_MAX, Math.round(Number(n)) || 0)); }, getAiLevel: ()=> aiLevel, turnNo: ()=> turnNo, coinHolder: ()=> curInitiative, setCoin: pid=>{ curInitiative = pid === 1 ? 1 : 2; }  , illusionDefOf, laneBonusOf, aiSwingOdds  , firePitchTriggers, pitchCard, pitchYieldOfDef, amoreStateOf, isFullMoon, eggPoolFor, meiosisDefOf, chargeOf, fireOnSacrifice, restlessMoves, startTide: ()=>{ if(tideStart === null) tideStart = turnNo; }, packChainsOf, packPlacementFor, waveHit, bloomStateOf, BLOOM_CONDS, bloomCopyOn, bloomCopyConds, bloomSlotOf, bloomCopyPass, BLOOM_UNIT_CONDS  , transformOn, transformConds, TRANSFORM_PRESETS  , debugIrradiatePoint, irrAbilities, effectsOf, isTide, spawnBeside, isWindy, windSideOf, nightDim, sightMiss, reserveRows: RESERVE_ROWS, legalReserveSlots, ownedCells  , fillReserve, advanceReserves, reserveVolley, moonPhase, moonFullness, addLumber, addOre, syncPhaseStats, secondPlayerBonus, applySecondPlayerBonus, actionsPerTurn: ()=> ACTIONS, swarmBonusOf, swarmBonusFromAllies  , boomCastleLaneUnit, aiLaneWeight, aiLaneTie, aiChooseSlot  , previewPlayStats  , getPhaseLen: ()=> Math.max(1, Number(rules.phaseLen)||3), phaseStepInfo, isAshy: ashyNow, chokeOf, getPhaseMode: ()=> zeitStart !== null ? 'cycle' : phaseMode, forecast, getCometRounds: ()=> cometRounds, getZeitStart: ()=> zeitStart, prayerOf, prayerReqOf, prayerOfferReady, prayerTokensOf, prayerNOf, prayerRateOf, removePrayerTokens, relicDefOf, RELIC_KEEPS, volcanoChances, isEcclesiaDef, canOfferPrayer, canEquip, equip, debugAttack, debugDamage, debugHeal, debugFireTrigger, roundStart, getField, setField, getPhase, zeitPhase  , scorchingOn  , getTide, getCurses, FIELDS, devour, sacrificeSummon, placeCage, cageHpForLevel, canCastFromExile, castFromExile, ritualProgress, inRitual, chainArmorOf, chainsOfCond  , derivedDefs, darkPerTurn, damageCard, damageCardFlat, roundDmg, applyDamage  , removeDeadCards, allBoardCards, setSuddenDeath, isSuddenDeath, battleMode, legalSlots, placeGladiatorLeader, syncSlots, newPlayer, draw, placeCard, debugSpawnCard, summonLeader, aiTakeTurn, resolveCombat, canPlay, costOfCard, graceCostOfCard, devilryCostOfCard, exileCostOfCard, makeBoardCard, setCastle, getHazards, fieldPaused, getFieldBreakUntil: ()=> fieldBreakUntil, hunterVsOf, trigsOf, prayerWardOf, aiGiWorth, aiBonusVs  , SK3_DEF, sk3Sync, sk3Apply, sk3RunAction, sk3ArmorOf, sk3Spotted, sk3StenchOf, sk3Weak, sk3ExecLow, sk3SnapOf, sk3DupDefOf, sk3Trigs: e=> sk3Trigs(e, [])  , bxIsArcher, diveEligible, isSprinterDef  , en7DiveUses, en7DiveMode  , eng32DiveBonus  , isEvoluteDef, evoStageOf, isStemDef, evoShares, evoLegalBase, evoBasesFor, aiEvoluteBase  , isKingDef, crownHolderOf, crownGoneOf, kinglyOf, resourceWorthOf, addGold, transformGainOf, isMaturedTf, TRANSFORM_GAIN, TRANSFORM_UNIT_CONDS, canStealCrown  , en5Woods, en5CanopyCover, EN5_STATES, en5StatesOn, en5HemoN  , EN6_STATES, EN6_SEASONS, EN6_BRAMBLE_SHOTS, en6StatesOn, en6Season, en6Hot, en6Cold, en6ColdField, en6Rain, en6Storm, en6Fog, en6Salt, en6Drought, en6WeatherMap, en6HibernateCond, en6HandAtk, en6DryRun: ()=> en6DryRun  , fieldActive, fireOnBoard, resourceInFight  , en7HitStatuses, EN7_TIP_SHOTS, en7ParasiteBloomHosts  , EN8_DEF, pearlSettle, pearlGap, aiUsefulNow, aiResourceGap, aiLethalBlock, aiLosingBadly, aiFreeCard, AI_PLAN: ()=> ({reach: AI_PLAN_REACH, turns: AI_PLAN_TURNS, value: AI_PLAN_VALUE})  , mirageOwnerKey, bolaPinnable  , aiIncomingOnBramble, hasThornsNow, magicArmorOf, redirectToGuardian  , EN20, en20HpAfter, en20IsLeader, getWindKind: ()=> windNow ? windKind : null, isCrosswind, isHeavyWind, aiDevourPlan  , crepuscularParts, eng23SkitterOn, eng23GrantFF, feedBramble, aimedBolt, eng23CanFeed, eng23CanAim, eng23FeedCfg, ENG23_FEED_DEF, eng23AiBramble  , relictOf, immunityOf, eng24MeldFrom, eng24Sequester, eng24SeqExpire, eng24SeqKeysOf, ENG24_SEQ_KEYS, eng24HerbCfg  , eng30Ground, ENG30_KEYS  , ENG33_DEF, eng33PoisonousN, eng33CanPlayDead, BULWARK_WALL_ID  , ENG36_STATUS, ENG36_PREFIX, eng36Rel, eng36Dot, eng36Chance, eng36SummonDefId, eng36StatsAt, eng36BaseLevel, constrictUnit, hoardN, hoardStatsOf  , HOARD_PER, hoardResOf, eng40MeleeSwing, eng40ArrowShot, ENG40_SUMMON_GROWTH  , eng38Pick, eng38Best, eng38TopN  , isTinyDef, aiHugeLoss   };
 }
 function simulateOneMatch(CARD_DEFS, deckCountsA, deckCountsB, opts){
   opts = opts || {};
@@ -27346,7 +27371,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1f697fe35c", "es": "assets/lang/es.js?v=a7b9a31f4e", "fr": "assets/lang/fr.js?v=739c3ad869", "id": "assets/lang/id.js?v=414a0d8d73", "it": "assets/lang/it.js?v=1cac232ad0", "ja": "assets/lang/ja.js?v=93665a4686", "ko": "assets/lang/ko.js?v=1c7b935387", "pt": "assets/lang/pt.js?v=bd6b12a903", "ta": "assets/lang/ta.js?v=49e7177fbe", "tl": "assets/lang/tl.js?v=767db1b228", "zh-Hans": "assets/lang/zh-Hans.js?v=c5590c6fc5", "zh-Hant": "assets/lang/zh-Hant.js?v=0a28a50298"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=fe4ce37e4f", "es": "assets/lang/es.js?v=38993a1eb1", "fr": "assets/lang/fr.js?v=1ef17016a1", "id": "assets/lang/id.js?v=bfe9179454", "it": "assets/lang/it.js?v=5a3df07db5", "ja": "assets/lang/ja.js?v=f043a6cfd8", "ko": "assets/lang/ko.js?v=0eba9b9748", "pt": "assets/lang/pt.js?v=43e22d9d4e", "ta": "assets/lang/ta.js?v=ff396f65b0", "tl": "assets/lang/tl.js?v=b55dc30499", "zh-Hans": "assets/lang/zh-Hans.js?v=6e85f910e1", "zh-Hant": "assets/lang/zh-Hant.js?v=76ef65b55a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29531,15 +29556,15 @@ const TEXT =  {
   "ui.bl-head": "Bloom ({when})",
   "ui.bl-lumber": "{n} Lumber",
   "ui.bl-cond-kill": "Killed an enemy",
-  "ui.bl-short": "Each Ready round its conditions hold: a copy with +1/+1 grows in an adjacent slot.",
-  "ui.bl-short-lumber": "Each Ready round its conditions hold, it pays {n} Lumber: a copy with +1/+1 grows in an adjacent slot.",
-  "ui.bl-desc": "At the start of each round it is Ready and its conditions hold ({when}): a copy of it grows in a free slot beside it, with +1/+1 (+2/+2 for your next bloom this fight, and so on), its damage and its stat changes but none of its counters. The unit itself is unchanged and tries again every Ready round. The copy is a token with its Wait and no Bloom.",
-  "ui.bl-desc-lumber": "At the start of each round it is Ready, its conditions hold ({when}) and you have {n} Lumber: it pays the Lumber and a copy of it grows in a free slot beside it, with +1/+1 (+2/+2 for your next bloom this fight, and so on), its damage and its stat changes but none of its counters. The unit itself is unchanged and tries again every Ready round. The copy is a token with its Wait and no Bloom.",
+  "ui.bl-short": "Each Ready round its conditions hold: a clone with its current stats grows beside it.",
+  "ui.bl-short-lumber": "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.",
+  "ui.bl-desc": "At the start of each round it is Ready and its conditions hold ({when}): a clone of it grows in a free slot beside it, with its current Attack, Health and max Health but none of its counters (day, night and pack bonuses it gains on its own). The unit itself is unchanged and tries again every Ready round. The clone is a token with its Wait and no Bloom.",
+  "ui.bl-desc-lumber": "At the start of each round it is Ready, its conditions hold ({when}) and you have {n} Lumber: it pays the Lumber and a clone of it grows in a free slot beside it, with its current Attack, Health and max Health but none of its counters (day, night and pack bonuses it gains on its own). The unit itself is unchanged and tries again every Ready round. The clone is a token with its Wait and no Bloom.",
   "ui.bl-codex": "Conditions: Wet (rain, the Tide in, or a beach, river or sea map), Sunny (day or Twilight, with no Rain, Fog or darkness), Killed an enemy (this unit has killed an enemy unit), and Tide, Ebb, Night, Day, Twilight, Wind, Dark, Heat, Frost, Full Moon, Rain. Beside it means left or right, or in front or behind on a board with more rows (a raid, Multiplayer). With no free slot beside it, it waits and tries again next round. The copy is a token: it arrives with the unit's printed Wait, has no Bloom and leaves no card behind when it dies.",
   "ui.bl-is-copy": "copy",
   "ui.bl-bloomed": "bloomed",
-  "ui.bl-log": "🌸 {name} blooms: a copy of it grows beside it, with +1/+1.",
-  "ui.bl-log-lumber": "🌸 {name} blooms for {n} Lumber: a copy of it grows beside it, with +1/+1.",
+  "ui.bl-log": "🌸 {name} blooms: a clone of it grows beside it.",
+  "ui.bl-log-lumber": "🌸 {name} blooms for {n} Lumber: a clone of it grows beside it.",
   "ui.sk-crepuscular-grant": "By day it has {day}; at night, {night}; in Twilight, both.",
   "ui.cx-day": "Day",
   "ui.cx-night": "Night",
@@ -30771,8 +30796,6 @@ const TEXT =  {
   "ui.eng25-act-forage": "Forage",
   "ui.eng25-act-forage-desc": "The unit gathers N Berries. 3 Berries heal your most hurt other ally 3.",
   "ui.eng25-foraging": "+{n} Berry each turn. {b} Berries heal your most hurt other ally {h}.",
-  "ui.eng26-bloom-log": "🌸 {name} blooms: a copy of it grows beside it, with +{a}/+{a}.",
-  "ui.eng26-bloom-log-lumber": "🌸 {name} blooms for {n} Lumber: a copy of it grows beside it, with +{a}/+{a}.",
   "ui.eng26-log-undead-heal": "🧟 {name} is Undead: the heal hurts it for {n}.",
   "ui.eng26-log-undead-cure": "🧟 {name} is Undead: the cure makes it Bleed {n}.",
   "ui.eng26-float-undead-heal": "🧟 Heal hurts",
@@ -31554,11 +31577,11 @@ const TEXT =  {
   "ui.sk-prepare": "When played, a random waiting ally loses {n} Wait.",
   "ui.sk-prepare-codex": "Only an ally still Waiting is picked, never itself. Wait never drops below 0.",
   "ui.skn-huge": "Huge",
-  "ui.sk-huge": "Takes 2 slots. One unit: one Health, one turn.",
-  "ui.sk-huge-codex": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved.",
+  "ui.sk-huge": "Takes 2 slots and your next turn's play too. One unit: one Health, one turn.",
+  "ui.sk-huge-codex": "Needs a free slot beside it (the outer one first). An enemy facing either half hits it; it swings at the one facing its own slot, else the other half. It can't be moved. The turn after you play it you have no play (Tiny and field cards still go).",
   "ui.coin1-coin": "Coin: this side strikes first this round, and its skills go first on a tie.",
   "ui.eng1202-log-prepare": "{att} prepares {name}: Wait -{n}.",
-  "ui.sk-huge-one": "On this board it takes 1 slot.",
+  "ui.sk-huge-one": "On this board it takes 1 slot. It takes your next turn's play too.",
   "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
   "ui.nav3-road": "Road",
   "ui.nav3-cards": "Cards",
@@ -31709,7 +31732,25 @@ const TEXT =  {
   "ui.skn-bounty": "Bounty",
   "ui.sk-bounty": "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.",
   "ui.cardnew3-bl-cond-death": "Another dies",
-  "ui.eng19-bc-death": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom"
+  "ui.eng19-bc-death": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom",
+  "ui.bloom2-add": "+ Add condition",
+  "ui.bloom2-rm": "Remove this condition",
+  "ui.bloom2-cond": "Condition",
+  "ui.bloom2-and": "&",
+  "ui.bloom2-or": "or",
+  "ui.bloom2-mode": "Blooms when all hold, or when any one holds",
+  "ui.bloom2-all": "All (&)",
+  "ui.bloom2-any": "Any (or)",
+  "ui.bloom2-lumber-tip": "Lumber it pays to bloom (0: none)",
+  "ui.skn-tiny": "Tiny",
+  "ui.sk-tiny": "Playing it uses no play: play as many Tiny cards a turn as your Lumber allows.",
+  "ui.sk-tiny-codex": "You still pay its cost. Play it before or after your turn's play, or on a turn a Huge card took.",
+  "ui.bloom2-huge-pill": "No play this turn",
+  "ui.bloom2-huge-next-pill": "No play next turn",
+  "ui.bloom2-huge-pill-tip": "A Huge card takes the play of the turn after it. Tiny and field cards still play.",
+  "ui.bloom2-toast-huge": "🦣 Your Huge unit took this turn's play. Tiny cards still play.",
+  "ui.bloom2-log-huge": "🦣 {name} is Huge: it takes this turn's play.",
+  "ui.bloom2-why-huge": "Your Huge unit took this turn's play"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

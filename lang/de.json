@@ -5430,5 +5430,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Eine Riesig-Karte belegt den Zug der nächsten Runde. Winzig- und Feldkarten gehen noch.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "Deine Riesig-Einheit hat den Zug dieser Runde belegt. Winzig-Karten gehen noch.",
  "{name} is Huge: it takes this turn's play.": "{name} ist Riesig: Sie belegt den Zug dieser Runde.",
- "Your Huge unit took this turn's play": "Deine Riesig-Einheit hat den Zug dieser Runde belegt"
+ "Your Huge unit took this turn's play": "Deine Riesig-Einheit hat den Zug dieser Runde belegt",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "In jeder Bereit-Runde, in der ihre Bedingungen gelten: Neben ihr wächst ein Klon mit ihren aktuellen Werten.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "In jeder Bereit-Runde, in der ihre Bedingungen gelten, zahlt sie {n} Holz: Neben ihr wächst ein Klon mit ihren aktuellen Werten."
 }

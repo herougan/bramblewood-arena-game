@@ -5432,5 +5432,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Una carta Enorme prende la giocata del turno dopo. Le carte Minuscole e di campo restano giocabili.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "La tua unità Enorme ha preso la giocata di questo turno. Le carte Minuscole restano giocabili.",
  "{name} is Huge: it takes this turn's play.": "{name} è Enorme: prende la giocata di questo turno.",
- "Your Huge unit took this turn's play": "La tua unità Enorme ha preso la giocata di questo turno"
+ "Your Huge unit took this turn's play": "La tua unità Enorme ha preso la giocata di questo turno",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "A ogni turno Pronta in cui le sue condizioni valgono: accanto cresce un clone con le sue statistiche attuali.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "A ogni turno Pronta in cui le sue condizioni valgono, paga {n} Legname: accanto cresce un clone con le sue statistiche attuali."
 }

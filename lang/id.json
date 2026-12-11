@@ -5432,5 +5432,7 @@
  "A Huge card takes the play of the turn after it. Tiny and field cards still play.": "Kartu Raksasa memakai giliran main berikutnya. Kartu Mungil dan kartu medan tetap bisa.",
  "Your Huge unit took this turn's play. Tiny cards still play.": "Unit Raksasa-mu memakai giliran main ini. Kartu Mungil tetap bisa.",
  "{name} is Huge: it takes this turn's play.": "{name} Raksasa: ia memakai giliran main ini.",
- "Your Huge unit took this turn's play": "Unit Raksasa-mu memakai giliran main ini"
+ "Your Huge unit took this turn's play": "Unit Raksasa-mu memakai giliran main ini",
+ "Each Ready round its conditions hold: a clone with its current stats grows beside it.": "Setiap ronde Siap saat syaratnya terpenuhi: klon dengan status saat ini tumbuh di sampingnya.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows beside it.": "Setiap ronde Siap saat syaratnya terpenuhi, ia membayar {n} Kayu: klon dengan status saat ini tumbuh di sampingnya."
 }
