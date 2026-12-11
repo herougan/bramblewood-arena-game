@@ -77,7 +77,8 @@ ok(!byId['nightjar-drifter'].effects.crepuscular && (byId['nightjar-drifter'].ef
   e.roundStart(P, 1, so, {}, []); const before = !!(fx().haste || fx().evasive); const ev = []; e.resolveCombat(P, so, {}, ev, 1);
   ok(ev.some(x=> x.type === 'statusFx' && x.kind === 'skitter'), '2: its hit lands: a skitter event');
   e.roundStart(P, 2, so, {}, []); const on = fx(); ok(!before && on.haste && on.evasive && e.eng23SkitterOn(s), `2: the next round it has Haste and Evasive (${JSON.stringify(on)})`);
-  ok((s.speed || 0) >= 2, `2: Haste's Speed +2 (speed ${s.speed})`);
+  // 2026-12-11 (TESTDEBT1): ENGSK1208 (owner 12-08 23:16: "Haste - Becomes Hasten, gives people 'Quick'") replaced Haste's Speed +2 with Quick (_hasteQuick; swingSpeedOf: at least 2)
+  ok(s._hasteQuick && e.swingSpeedOf(s) >= 2, `2: Hasten makes it Quick (swing speed ${e.swingSpeedOf(s)}, was Haste's Speed +2)`);
   P[2].row.center = []; e.syncSlots(P[2]); e.resolveCombat(P, so, {}, [], 1); // round 2: nothing to hit (it swings at the bramble)
   e.roundStart(P, 3, so, {}, []); const off = fx(); ok(off.haste && off.evasive, `2: a round that hit only the bramble renews it (owner ENG23-2 b, built ENG27 2026-11-06; was: gone) (${JSON.stringify(off)})`); }
 { const {e, P} = mk(4); const s = put(e, P, 1, 'x-skit', 0); put(e, P, 2, 'x-weak', 0); s.atk = 9; const ev = []; e.roundStart(P, 1, so, {}, []); e.resolveCombat(P, so, {}, ev, 1);

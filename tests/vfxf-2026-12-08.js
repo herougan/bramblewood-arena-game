@@ -43,7 +43,8 @@ ok(/^## 2026-12-08 Package VFXF/m.test(rd('docs/CHANGELOG.md')) && /run node tes
   vm.runInNewContext(grab('const VFXF_FAMILIES = [') + '\nconst vfxfFams = new Map();\n' + grab('function vfxfFamily(') + '\nthis.f = vfxfFamily;', ctx);
   const want = {'tunnel-ant':'ants', 'ant-scout':'ants', 'soldier-ant':'ants', 'fire-ant-raft':'ants', 'beetle-grunt':'ants', 'springtail-hopper':'ants', 'wolf-spider-mother':'ants', 'bee-knight':'bees', 'swarm-matriarch':'bees',
     'cinder-hornet':'bees', 'carrion-fly-swarm':'bees', 'rot-swollen-carcass':'bees', 'kittiwake-flock':'birds', 'snow-bunting-archer':'birds', 'sea-bass':'fish', 'arctic-cod':'fish', 'krill-swarm':'fish',
-    'salp':'fish', 'myxozoan':'fish', 'lemming-swarm':'rodents', 'hedge-changeling':'rodents', 'cave-bat-swarm':null, 'ice-worm':null};
+    'salp':'fish', 'myxozoan':'fish', 'lemming-swarm':'rodents', 'hedge-changeling':'rodents', 'cave-bat-swarm':null, 'ice-worm':null,
+    'pride-queen':null, 'giant-tube-worm':null}; // 2026-12-11 (TESTDEBT1): RD2 (Pride Queen: Pack -> Swarm) and RD34 (Giant Tube Worm: Throng -> Swarm), owner 12-10 00:23 redesign; a lioness and a tube worm take no family's flourish (the generic one, as the Ice Worm)
   const bad = Object.keys(want).filter(id=> ctx.f(id) !== want[id]).map(id=> id + ':' + ctx.f(id));
   ok(!bad.length, 'families: every Swarm card\'s family (' + (bad.join(' ') || Object.keys(want).length + ' cards') + ')');
   const sw = cards.filter(c=> JSON.stringify(c).includes('"swarm')).map(c=> c.id); ok(sw.every(id=> id in want), 'families: the list covers every card with Swarm (' + sw.filter(id=> !(id in want)).join(' ') + ')');
