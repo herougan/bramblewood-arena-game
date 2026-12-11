@@ -227,6 +227,10 @@ if (LIST) {
 const started = Date.now();
 const results = [];
 const queue = plan.filter(t => !t.cached).sort((a, b) => (timings[b.name] || 0) - (timings[a.name] || 0)); // slowest first
+// 2026-12-11 (TESTDEBT1): tests that time the page in a browser (uisweep3's curtain: swap at about 400 ms) fail beside another browser test
+// (1088 ms at 05:34, beside nav4 again today) and pass alone (53-55 s): they run after the pool, one at a time, with nothing beside them
+const SOLO = new Set(['tests/uisweep3-2026-11-27.js']), solo = queue.filter(t => SOLO.has(t.file));
+solo.forEach(t => queue.splice(queue.indexOf(t), 1));
 function runOne(t) {
   return new Promise(resolve => {
     const t0 = Date.now();
@@ -250,7 +254,7 @@ function runOne(t) {
   });
 }
 async function worker() { while (queue.length) await runOne(queue.shift()); }
-Promise.all(Array.from({ length: Math.min(JOBS, queue.length || 1) }, worker)).then(() => {
+Promise.all(Array.from({ length: Math.min(JOBS, queue.length || 1) }, worker)).then(async () => { for (const t of solo) await runOne(t); }).then(() => {
   fs.writeFileSync(TIMINGS_FILE, JSON.stringify(Object.fromEntries(Object.entries(timings).sort((a, b) => b[1] - a[1])), null, 1));
   const failed = results.filter(r => r.code !== 0);
   for (const r of failed) {
