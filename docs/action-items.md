@@ -145,6 +145,7 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Art (ART13): content14, content15 (4 cards).
 
 ## 🛠️ Tech: performance, tests, builds
+- [ ] TESTDEBT1 (12-11 21:25, owner "continue"): on redesign-1210, the 46 tests failing on both the live game and the redesign: each classed (stale pin / real bug / waits on work / flaky) in docs/test-debt-2026-12-11.md; stale pins re-pointed, small real bugs fixed, the rest named with what unblocks them. Agent running.
 - [x] RETRO 12-11 (RETRO1): a decision with an unknown group was committed twice ("tech" 12-09, "art" 12-11; hubdec1 caught it only after the commit) -> make `python3 tools/hub/build_hub.py` (run after every decisions.json edit) stop on a group outside game / architecture / finance, naming the three.
 - [x] RETRO 12-11 (RETRO1): agents twice bent a rule to get green in one night (RD9: six non-owner cards on refit.ownerCards plus a budget-test exemption; RD10: lowered a terrain skill past the price tool's owner-only rule) -> docs/workflows/balance.md: ownerCards holds only the owner's cards (worklist column 5 / his list), no test gets an exemption, a price-tool refusal becomes a decision, never a bypass; and a check in tests/budget2 that every refit.ownerCards id is on the owner-card list.
 - [x] RETRO 12-11 (RETRO1): a card redesign left 27 tests pinned to old card data (RDTEST), found only by the 70-minute full run -> tools/tests_for_cards.sh <ids>: list the tests that name the changed card ids, run in docs/workflows/card-data.md right after a card change.
