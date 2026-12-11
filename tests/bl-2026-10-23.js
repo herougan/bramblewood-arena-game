@@ -43,7 +43,8 @@ const bloomPass = (e, P)=>{ const ev = []; e.bloomCopyPass(P, so, {}, ev); retur
   ok(bl && sp && C && bl.copyUid === C.uid && sp.nearUid === A.uid && sp.uids[0] === C.uid, '1. a bloom event, then a spawn (kind bloom) for the copy beside it');
   // 2026-11-04 (TESTFIX1): ENG15 (2026-10-31, owner FF5) keeps the original able to bloom (no "bloomed" state); the copy is a token with no Bloom
   ok(A.atk === 4 && A.maxHp === 10 && A.hp === 7, `1. the unit itself is unchanged (owner 19:30: "bloom only gives the new one +1/+1, not itself") (${A.atk}/${A.hp}/${A.maxHp})`);
-  ok(C && C.defId === 'bl-alga' && C.atk === 5 && C.maxHp === 11 && C.hp === 8, `1. the copy: the same card, its Attack with the buff, +1/+1, its damage (${C && [C.atk, C.hp, C.maxHp]})`);
+  // 2026-12-12 (BLOOM2, owner 01:05: "the card clones itself (w/ its current health/attack & max health values)"): no +1/+1, a clone
+  ok(C && C.defId === 'bl-alga' && C.atk === 4 && C.maxHp === 10 && C.hp === 7, `1. the copy: the same card, its Attack with the buff, its damage: a clone (${C && [C.atk, C.hp, C.maxHp]})`);
   ok(C && !C.poison && !C.bleed && !(C.shield > 0) && !C.exposed, '1. the copy has none of its counters (Poison, Bleed, Shield, Exposed)');
   ok(C && C.wait === 1, `1. the copy arrives with the printed Wait (${C && C.wait})`);
   ok(C && Math.abs(C.slot - A.slot) === 1, `1. in a free slot right beside it (${C && C.slot})`);
@@ -87,7 +88,8 @@ const bloomPass = (e, P)=>{ const ev = []; e.bloomCopyPass(P, so, {}, ev); retur
 { const {e, P} = mk({phase:'day', wet:true}); e.roundStart(P, 1, so, {}, []); const A = put(e, P, 1, 'bl-day', 0);
   ok(A.phaseHp === 2 && A.maxHp === 12, `6. by day the Diurnal bonus is on (${A.maxHp})`);
   bloomPass(e, P); const C = all(P[1]).find(x=> x.bloomCopy);
-  ok(C && C.maxHp === A.maxHp + 1 && C.phaseHp === 2 && C.maxHp - C.phaseHp === 11 && A.maxHp === 12, `6. the copy: base 11 (10 + its +1) plus its own day bonus; the unit keeps 12 (${C && [C.maxHp, C.phaseHp]})`);
+  // 2026-12-12 (BLOOM2): a clone: base 10 (no +1) plus its own day bonus, as the unit
+  ok(C && C.maxHp === A.maxHp && C.phaseHp === 2 && C.maxHp - C.phaseHp === 10 && A.maxHp === 12, `6. the copy: base 10 plus its own day bonus; the unit keeps 12 (${C && [C.maxHp, C.phaseHp]})`);
   const g0 = P[1].graveyard.length; C.hp = 0; e.removeDeadCards(P, so, {}, {}, []); ok(P[1].graveyard.length === g0, '6. the copy dies: no card in the graveyard'); }
 
 // ---- 7. a whole round (resolveCombat): the bloom happens in the upkeep, and the log has it

@@ -162,7 +162,8 @@ const bv = sk('bleed').value, pv = sk('poison').value;
   const TXm = require(path.join(ROOT, 'bramblewood-texts.js'));
   ok(TXm.TEXT['ui.skn-greater-poison'] === 'Deadly Poison' && !Object.values(TXm.TEXT).some(v=> /Greater Poison/.test(v)), 'Deadly Poison everywhere a player reads it (the key stays greaterPoison)');
   // 2026-11-04 (TESTFIX1): ENG15 (FF5) rewrote the texts: the copy is a token with no Bloom; no room, it waits
-  ok(/The copy is a token with its Wait and no Bloom/.test(TXm.TEXT['ui.bl-desc']) && /in front or behind/.test(TXm.TEXT['ui.bl-codex']) && /it waits and tries again next round/.test(TXm.TEXT['ui.bl-codex']), 'Bloom\'s texts: the copy has no Bloom (ENG15); in front or behind on more rows');
+  // 2026-12-12 (BLOOM2): the copy is a clone now ("The clone is a token ...")
+  ok(/The (copy|clone) is a token with its Wait and no Bloom/.test(TXm.TEXT['ui.bl-desc']) && /in front or behind/.test(TXm.TEXT['ui.bl-codex']) && /it waits and tries again next round/.test(TXm.TEXT['ui.bl-codex']), 'Bloom\'s texts: the copy has no Bloom (ENG15); in front or behind on more rows');
   const txt = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8'); const a = txt.indexOf('const TEXT = '), b = txt.indexOf('/*TEXT-TABLE-END*/') > 0 ? txt.indexOf('/*TEXT-TABLE-END*/') : txt.indexOf('};', a);
   ok(!/\n\s*\/\/|\/\*(?!TEXT-TABLE)/.test(txt.slice(txt.indexOf('{', a) + 1, b)), 'no comments inside the TEXT object');
   const K = Object.keys(TXm.TEXT).filter(k=> /^ui\.(en5-|skn-(breach|canopy-cover|timbered|bedrock|forged|last-stand)|sk-(breach|canopy-cover|timbered|bedrock|forged|last-stand|hemorrhage-n))/.test(k));

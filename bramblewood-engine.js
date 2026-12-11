@@ -3362,6 +3362,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // effects.bloomCopy = {when:[conditions], mode:'and'|'or', lumber:N}. The conditions are Bloom's (BLOOM_CONDS, Sunny among them) plus
   // 'kill': it has killed an enemy unit this fight (c.bloomKill, set as its On Kill would fire). lumber N: it also needs N Lumber, paid
   // when it blooms. Checked at each round's start (bloomCopyPass, after the upkeep heals and On Round Start). The first time they all hold,
+  // (BLOOM2, 2026-12-12: the copy is now a clone of the unit as it stands, no +1/+1: bloomCloneStats. The rest of this note is the BL history.)
   // once per unit: a copy of it grows in a free slot beside it (bloomSlotOf) and the COPY gains +1/+1 (owner 19:30: "I think bloom only gives
   // the new one +1/+1, not itself."; the unit itself stays as it is): the same card with its Attack and its Health without the day / night /
   // pack bonus (so every stat change made without counters comes along), plus 1/+1, minus
@@ -3420,7 +3421,18 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // escalates. Counting rule (decision ENG26-1): every bloom that lands for a side in this fight (a copy grows beside its parent, or a
   // Parasite's copy hooks onto an enemy) adds one to that side's count, pl.eng26Blooms; the Nth gets +N/+N. All the side's Bloom units
   // share the count (so two Algae split +1, +2, then +3, +4). A bloom that waits for room does not count. The count starts at 0 each fight.
-  function eng26BloomStep(pl){ pl.eng26Blooms = (Number(pl.eng26Blooms) || 0) + 1; return pl.eng26Blooms; }
+  // (Retired by BLOOM2, 2026-12-12: the copy is a clone, with no bonus; see bloomCloneStats.)
+  // BLOOM2 (2026-12-12, owner 01:05: "Bloom -> Use the old definition, where under certain conditions stipulated in the parameters, the card
+  // clones itself (w/ its current health/attack & max health values)"): the copy is a CLONE of the unit as it stands, with no bonus on top (the
+  // ENG26 +N/+N above is retired, and with it the side's count, pl.eng26Blooms). Current means what the unit has for good: its Attack (c.atk: every
+  // change made for good, Remember, Momentum, Frostbite, Decay, a Devour ...) and its max Health, and its Health with the same damage taken. What it
+  // has only while something holds is left out, since the clone's own skills and place give it again as the board settles (syncPhaseStats /
+  // computeRallyBonuses): the day / night, Zeitgeber, state and Pack-chain bonuses (phaseHp, phaseAtk), Nature's Force, Kinship, Pack, the SK1 /
+  // SK3 auras and the Crosswind (their Health parts below; their Attack parts never sat in c.atk, nor did Rally's grants). Counters and statuses
+  // (Poison, Bleed, Shield, Exposed ...) stay behind, as before. A clone that gains the same auras reads exactly as its parent.
+  const BLOOM2_AURA_HP = ['phaseHp', 'natureHp', 'kinHp', 'packHp', 'sk1Hp', '_sk3Hp', '_windHp'];
+  function bloomCloneStats(c, nc){ const aura = BLOOM2_AURA_HP.reduce((t, k)=> t + (Number(c[k]) || 0), 0), mx = Math.max(1, (c.maxHp || 0) - aura);
+    nc.atk = c.atk || 0; nc.baseAtk = c.baseAtk != null ? c.baseAtk : nc.atk; nc.maxHp = mx; nc.hp = Math.max(1, Math.min(mx, (c.hp || 0) - aura)); return nc; }
   function bloomParentWait(c){ const d = CARD_DEFS[c._condBase || c.defId] || CARD_DEFS[c.defId] || {}; return Math.max(0, Number(d.wait) || 0); }
   function bloomCopyPass(players, sideOf, stats, events){
     let any = false;
@@ -3432,10 +3444,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(isParasiteDef(CARD_DEFS[c.defId])){ if(en7ParasiteBloom(players, sideOf, pl, c, bc, stats, events)) any = true; return; } // EN7 (2026-10-24, owner 13:12 #2): a Parasite's copy hooks onto an enemy; ENG15: no host, it tries again next round
         const where = bloomSlotOf(pl, c); if(!where) return; // ENG15 (2026-10-31, FF5): no room beside it: it tries again next round (was ENG9: +1/+1 and spent)
         const L = bloomCopyLumber(bc); if(L) pl.lumber = Math.max(0, (pl.lumber||0) - L);
-        // the unit itself gains nothing (owner 19:30) and stays able to bloom (ENG15); its copy gets the +1/+1
-        const dmg = Math.max(0, c.maxHp - c.hp), permHp = Math.max(1, c.maxHp - (c.phaseHp||0));
-        const nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl); // ENG26: the Nth bloom of this side gets +N/+N
-        nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
+        // the unit itself gains nothing (owner 19:30) and stays able to bloom (ENG15); BLOOM2 (2026-12-12): its copy is its clone (bloomCloneStats)
+        const nc = bloomCloneStats(c, makeBoardCard(c._condBase || c.defId));
         nc.bloomCopy = true; nc.token = true; nc.bloomOf = c.uid; nc.wait = bloomParentWait(c); applyArrivalPerks(pl, nc); // ENG15: a token with the parent's Wait
         c.bloomDeath = false; // CARDNEW3 (2026-12-11): the deaths it saw are used up; the next bloom needs a fresh one
         let lane = null;
@@ -3444,7 +3454,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         else lane = putInSlot(pl, nc, where.slot);
         { const st = ensureStat(stats, sideOf(pl.id), c.defId); st.spawnedTokens = (st.spawnedTokens||0) + 1; }
         if(recordEvents && events){
-          events.push({type:'bloom', side:sideOf(pl.id), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:B, copyHp:B, step:B, lumber:L, slot: nc.slot, row: where.row || 0});
+          events.push({type:'bloom', side:sideOf(pl.id), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:0, copyHp:0, clone:true /* BLOOM2 */, lumber:L, slot: nc.slot, row: where.row || 0});
           events.push(Object.assign({type:'spawn', side:sideOf(pl.id), defId:nc.defId, count:1, cause:'triggerSpawn', kind:'bloom', uids:[nc.uid], lane, nearUid:c.uid}, where.row ? {row: where.row, slot: nc.slot} : {})); }
         fireSpawnFamilyTriggers(players, sideOf, pl.id, nc, stats, events, 'spawned');
         any = true;
@@ -3474,13 +3484,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const to = opts.length === 1 ? opts[0] : opts[Math.floor(rnd() * opts.length) % opts.length];
     const L = bloomCopyLumber(bc); if(L) pl.lumber = Math.max(0, (pl.lumber||0) - L);
     // ENG15 (2026-10-31, FF5): the original is not spent; the copy is a token with no Bloom and the parent's Wait
-    const dmg = Math.max(0, c.maxHp - c.hp), permHp = Math.max(1, c.maxHp - (c.phaseHp||0)), nc = makeBoardCard(c._condBase || c.defId), B = eng26BloomStep(pl); // ENG26: +N/+N
-    nc.atk = (c.atk||0) + B; nc.baseAtk = (c.baseAtk != null ? c.baseAtk : (c.atk||0)) + B; nc.maxHp = permHp + B; nc.hp = Math.max(1, permHp + B - dmg);
+    const nc = bloomCloneStats(c, makeBoardCard(c._condBase || c.defId)); // BLOOM2 (2026-12-12): a clone of it (was ENG26's +N/+N)
     nc.bloomCopy = true; nc.token = true; nc.wait = bloomParentWait(c); nc.bloomOf = c.uid; nc.parasiteOf = to.uid; nc.parasitePid = pid; nc.slot = to.slot; to.parasite = nc;
     c.bloomDeath = false; // CARDNEW3 (2026-12-11): a fresh death for the next bloom
     { const st = ensureStat(stats || {}, sideOf(pid), c.defId); st.spawnedTokens = (st.spawnedTokens||0) + 1; }
     if(recordEvents && events){
-      events.push({type:'bloom', side:sideOf(pid), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:B, copyHp:B, step:B, lumber:L, parasite:true, targetUid:to.uid, targetDefId:to.defId, targetSide:sideOf(otherId(pid))});
+      events.push({type:'bloom', side:sideOf(pid), uid:c.uid, defId:c.defId, copyUid:nc.uid, atk:0, hp:0, copyAtk:0, copyHp:0, clone:true /* BLOOM2 */, lumber:L, parasite:true, targetUid:to.uid, targetDefId:to.defId, targetSide:sideOf(otherId(pid))});
       events.push({type:'parasiteAttach', side:sideOf(pid), uid:nc.uid, defId:nc.defId, atk:nc.atk, hp:nc.hp, maxHp:nc.maxHp, wait:nc.wait || 0, targetSide:sideOf(otherId(pid)), targetUid:to.uid, targetDefId:to.defId, slot:to.slot, bloom:true, fromUid: host ? host.uid : c.uid}); }
     return true;
   }
@@ -9435,7 +9444,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function aiBloomSlotTerm(players, aiId, defId, sl){
     const ai = players[aiId], d = CARD_DEFS[defId] || {}, occ = occupiedSlots(ai);
     const free = n=> inSlotCols(n) && !occ.has(n) && n !== sl && !eqRubbleBlocks(ai, n);
-    const copyOf = (a, h)=> (a + 1) + (h + 1) * 0.45 + 1.5;
+    const copyOf = (a, h)=> a + h * 0.45 + 1.5; // BLOOM2 (2026-12-12): the copy is a clone, no +1/+1 (was (a + 1) + (h + 1) x 0.45 + 1.5)
     let v = 0; const bc = (d.effects || {}).bloomCopy;
     // ENG15 (2026-10-31, FF5): a Bloom with no room gets nothing now (it waits; was +1/+1 = 1.45), and a copy has no Bloom
     if(bc && !isParasiteDef(d)){ const o = aiBloomOdds(bc, ai); if(o > 0) v += o * AI_BLOOM_W * (free(sl - 1) || free(sl + 1) ? copyOf(Number(d.attack)||0, Number(d.health)||0) : 0); }

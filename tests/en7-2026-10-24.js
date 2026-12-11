@@ -110,7 +110,8 @@ const hitsOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid
 { const {e, P} = mk(1, {rules:{phase:'day'}}); put(e, P, 1, 'x-hit', 0); const host = put(e, P, 2, 'x-foe', 0), L = put(e, P, 2, 'x-foe', -1), far = put(e, P, 2, 'x-foe', 3);
   ok(e.placeCard(P, so, 1, give(P, 1, 'x-par-bl'), 0, {}, [], {parasiteOn: host.uid}) && host.parasite, 'a Parasite with Bloom hooks onto its host');
   const ev = []; e.bloomCopyPass(P, so, {}, ev); const b = ev.find(x=> x.type === 'bloom' && x.parasite), at = ev.find(x=> x.type === 'parasiteAttach' && x.bloom);
-  ok(b && at && L.parasite && L.parasite.bloomCopy && L.parasite.atk === 2 && L.parasite.maxHp === 7 && !far.parasite, `its bloom copy (+1/+1) hooks onto the enemy beside the host (${L.parasite && L.parasite.atk}/${L.parasite && L.parasite.maxHp}), not one 3 columns off`);
+  // 2026-12-12 (BLOOM2): the copy is a clone (no +1/+1): 1/6 as the Parasite
+  ok(b && at && L.parasite && L.parasite.bloomCopy && L.parasite.atk === 1 && L.parasite.maxHp === 6 && !far.parasite, `its bloom copy (a clone) hooks onto the enemy beside the host (${L.parasite && L.parasite.atk}/${L.parasite && L.parasite.maxHp}), not one 3 columns off`);
   ok(!all(P[1]).some(c=> c.bloomCopy), 'no copy grows on your own side'); }
 { const {e, P} = mk(1, {rules:{phase:'day'}}); put(e, P, 1, 'x-hit', 0); const host = put(e, P, 2, 'x-foe', 0), L = put(e, P, 2, 'x-foe', -1), R = put(e, P, 2, 'x-struct', 1);
   e.placeCard(P, so, 1, give(P, 1, 'x-par'), -1, {}, [], {parasiteOn: L.uid}); e.placeCard(P, so, 1, give(P, 1, 'x-par-bl'), 0, {}, [], {parasiteOn: host.uid});

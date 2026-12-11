@@ -5407,5 +5407,11 @@
  "Bounty": "현상금",
  "When played, gain {n} Lumber. When it dies, the opponent gains {n} Lumber.": "낼 때 목재 {n}를 얻어요. 죽으면 상대가 목재 {n}를 얻어요.",
  "Another dies": "다른 유닛 쓰러짐",
- "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "다른 유닛 쓰러짐: 이 유닛이 보드에 있는 동안, 마지막 개화 이후 다른 유닛(어느 편이든)이 쓰러짐"
+ "Another dies: another unit (either side) died while this unit was on the board, since its last bloom": "다른 유닛 쓰러짐: 이 유닛이 보드에 있는 동안, 마지막 개화 이후 다른 유닛(어느 편이든)이 쓰러짐",
+ "At the start of each round it is Ready and its conditions hold ({when}): a clone of it grows in a free slot beside it, with its current Attack, Health and max Health but none of its counters (day, night and pack bonuses it gains on its own). The unit itself is unchanged and tries again every Ready round. The clone is a token with its Wait and no Bloom.": "각 라운드 시작 시 가능 상태이고 조건이 맞으면 ({when}): 옆의 빈칸에 현재 공격, 체력, 최대 체력은 이어받고 카운터는 이어받지 않는 복제본이 자랍니다(낮, 밤, 무리 보너스는 복제본이 스스로 얻어요). 본체는 그대로이며 가능 상태인 라운드마다 다시 시도해요. 복제본은 대기를 가진 토큰이며 개화가 없어요.",
+ "At the start of each round it is Ready, its conditions hold ({when}) and you have {n} Lumber: it pays the Lumber and a clone of it grows in a free slot beside it, with its current Attack, Health and max Health but none of its counters (day, night and pack bonuses it gains on its own). The unit itself is unchanged and tries again every Ready round. The clone is a token with its Wait and no Bloom.": "각 라운드 시작 시 가능 상태이고 조건이 맞으며 ({when}) 목재가 {n} 있으면: 목재를 내고 옆의 빈칸에 현재 공격, 체력, 최대 체력은 이어받고 카운터는 이어받지 않는 복제본이 자랍니다(낮, 밤, 무리 보너스는 복제본이 스스로 얻어요). 본체는 그대로이며 가능 상태인 라운드마다 다시 시도해요. 복제본은 대기를 가진 토큰이며 개화가 없어요.",
+ "Each Ready round its conditions hold: a clone with its current stats grows in an adjacent slot.": "조건이 맞는 가능 라운드마다 인접한 칸에 현재 능력치의 복제본이 자라요.",
+ "Each Ready round its conditions hold, it pays {n} Lumber: a clone with its current stats grows in an adjacent slot.": "조건이 맞는 가능 라운드마다 목재 {n}을 내고 인접한 칸에 현재 능력치의 복제본이 자라요.",
+ "{name} blooms: a clone of it grows beside it.": "{name} 개화: 옆에 복제본이 자라요.",
+ "{name} blooms for {n} Lumber: a clone of it grows beside it.": "{name} 목재 {n}으로 개화: 옆에 복제본이 자라요."
 }
