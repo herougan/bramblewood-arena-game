@@ -237554,6 +237554,164 @@
    "statBase": 18.25,
    "measuredAt": "2026-12-11T17:52:06.417Z",
    "seconds": 11
+  },
+  "global|dart=2": {
+   "key": "dart=2",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "dart",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 2,
+   "nCards": 0,
+   "cards": [],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 3.63,
+     "lo": 2.6595,
+     "hi": 4.2894
+    }
+   ],
+   "fingerprint": "1a226ab8a2eb",
+   "canonRate": {
+    "m": 0.0258,
+    "lo": 0.0205,
+    "hi": 0.0311
+   },
+   "statRate": {
+    "m": 0.0284,
+    "lo": 0.0194,
+    "hi": 0.0378
+   },
+   "kappa": {
+    "m": 1.1043,
+    "lo": 0.7858,
+    "hi": 1.5138
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": 0.01,
+    "worthStat": {
+     "m": 0.3516,
+     "lo": -0.35,
+     "hi": 0.9412
+    }
+   },
+   "test": {
+    "effects": {
+     "dart": 2
+    },
+    "gain": 0.0875,
+    "worth": {
+     "m": 3.3979,
+     "lo": 2.5224,
+     "hi": 4.5026
+    },
+    "worthRuler": {
+     "m": 3.63,
+     "lo": 2.6595,
+     "hi": 4.2894
+    },
+    "worthStat": {
+     "m": 3.0769,
+     "lo": 2.0194,
+     "hi": 4.7647
+    },
+    "price": 3.6,
+    "net": 0.03,
+    "verdict": "within its interval",
+    "between": [
+     "rage (3.01)",
+     "armor 2 (3.7)"
+    ]
+   },
+   "statBase": 18.25,
+   "measuredAt": "2026-12-11T19:54:51.530Z",
+   "seconds": 187
+  },
+  "global|poisonDart=3": {
+   "key": "poisonDart=3",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "poisonDart",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 3,
+   "nCards": 0,
+   "cards": [],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 6.3575,
+     "lo": 5.178,
+     "hi": 7.6904
+    }
+   ],
+   "fingerprint": "cf95489cea08",
+   "canonRate": {
+    "m": 0.0258,
+    "lo": 0.0208,
+    "hi": 0.03
+   },
+   "statRate": {
+    "m": 0.0284,
+    "lo": 0.0188,
+    "hi": 0.0369
+   },
+   "kappa": {
+    "m": 1.1043,
+    "lo": 0.7385,
+    "hi": 1.53
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": 0.01,
+    "worthStat": {
+     "m": 0.3516,
+     "lo": -0.3019,
+     "hi": 0.8333
+    }
+   },
+   "test": {
+    "effects": {
+     "poisonDart": 3
+    },
+    "gain": 0.1644,
+    "worth": {
+     "m": 6.3832,
+     "lo": 5.491,
+     "hi": 7.5789
+    },
+    "worthRuler": {
+     "m": 6.3575,
+     "lo": 5.178,
+     "hi": 7.6904
+    },
+    "worthStat": {
+     "m": 5.7802,
+     "lo": 4.375,
+     "hi": 8.6984
+    },
+    "price": 2.4,
+    "net": 3.9575,
+    "verdict": "under-priced",
+    "between": [
+     "sweep 2 (5.08)",
+     "onReadyGold 1 (6.65)"
+    ]
+   },
+   "statBase": 18.25,
+   "measuredAt": "2026-12-11T19:58:06.594Z",
+   "seconds": 193
   }
  }
 }

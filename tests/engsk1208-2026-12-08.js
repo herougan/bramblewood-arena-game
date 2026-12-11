@@ -21,7 +21,7 @@ const U = (id, effects, o)=> Object.assign({id, name:id, attack:0, health:50, wa
 const defs = Object.assign({}, H.loadCardDefs(), {
   'k-dummy': U('k-dummy'), 'k-hit1': U('k-hit1', {}, {attack:1}), 'k-hit4': U('k-hit4', {}, {attack:4}),
   'k-desp': U('k-desp', {desperado:true}, {attack:1, health:12}), 'k-despfrag': U('k-despfrag', {desperado:true, fragile:true}, {attack:0, health:12}),
-  'k-haste': U('k-haste', {haste:true}, {attack:1}), 'k-fast3': U('k-fast3', {speed:3}, {attack:1}), 'k-wait': U('k-wait', {}, {wait:3}),
+  'k-haste': U('k-haste', {hasteAura:true}, {attack:1}) /* 2026-12-12 (SKNEW1, TOKSK1): this always-on rule is Hasten {when: aura} (hasteAura); a plain Hasten gives Haste tokens every turn */, 'k-fast3': U('k-fast3', {speed:3}, {attack:1}), 'k-wait': U('k-wait', {}, {wait:3}),
   'k-miasma': U('k-miasma', {miasma:true}), 'k-miasma2': U('k-miasma2', {miasma:2}), 'k-miasmaw': U('k-miasmaw', {miasma:1}, {wait:5}),
   'k-carrion': U('k-carrion', {carrion:true}, {health:20}), 'k-carrion3': U('k-carrion3', {carrion:3}, {health:20}),
   'k-carrion-do': U('k-carrion-do', {carrion:{do:{do:'buff', who:'self', amount:1, amount2:1, capPerRound:3}}}, {attack:1, health:20}),
@@ -97,9 +97,11 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
   ok(!fx(ev, 'carrion').length && c.hp === 13, `4. its action replaces the heal (Health ${c.hp}: 10 + 3 from the buffs)`); }
 { const run = id=>{ const {e, P} = mk(); const c = spawn(e, P, 1, id, 0); for(const s of [0, 1, 2, -1]) spawn(e, P, 2, 'k-dummy', s); for(let i = 0; i < 4; i++) killOne(e, P, 2); return [c.atk, c.hp, c.maxHp].join('/'); };
   ok(run('k-harb') === run('k-carrion-do'), `4. Harbinger 1 (its key still plays) = Carrion {Empower self +1/+1, 3 a round} (${run('k-harb')} vs ${run('k-carrion-do')})`); }
-{ const r = SP.retire({harbinger:2}), b = SP.retire({berserk:3}); const want = {carrion:true, carrionDo:{do:'buff', who:'self', amount:2, amount2:2, capPerRound:3}};
-  ok(JSON.stringify(r) === JSON.stringify(want) && JSON.stringify(b) === JSON.stringify(want), `4. a saved Harbinger 2 / Berserk 3 reads as Carrion {Empower self +2/+2, 3 a round} (${JSON.stringify(r)} / ${JSON.stringify(b)})`);
-  ok(SP.RETIRED.includes('harbinger'), '4. Harbinger is retired (leaves + Add Skill and the Codex)');
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a: "Harbinger (Carrion kind {Empower})"): Harbinger is a listed skill again, Carrion's kind {kind: empower} (the same
+// rule as Carrion {Empower self +N/+N, 3 a round}, the line above); a saved Harbinger keeps its key, Berserk reads as Harbinger ceil(N / 2)
+{ const r = SP.retire({harbinger:2}), b = SP.retire({berserk:3}); const want = {harbinger:2};
+  ok(JSON.stringify(r) === JSON.stringify(want) && JSON.stringify(b) === JSON.stringify(want), `4. a saved Harbinger 2 / Berserk 3 reads as Harbinger 2 (SKNEW1) (${JSON.stringify(r)} / ${JSON.stringify(b)})`);
+  ok(!SP.RETIRED.includes('harbinger') && JSON.stringify(SP.expand({carrion:{v:2, kind:'empower'}})) === '{"harbinger":2}', '4. Harbinger is listed again, Carrion {kind: empower} (SKNEW1)');
   const x = SP.expand({carrion:{do:{do:'buff', who:'self', amount:1}}}); ok(x.carrion === true && x.carrionDo && x.carrionDo.do === 'buff', '4. "carrion": {"do": {...}} expands to carrion + carrionDo');
   ok(JSON.stringify(SP.fuse({carrion:2})) === '{"carrion":2}', '4. a plain Carrion N stays as it is'); }
 { const cards = J('canonical/cards.json'); const harb = cards.filter(c=> JSON.stringify(c.effects || {}).includes('"harbinger"') || JSON.stringify(c.levelSkills || {}).includes('"harbinger"'));
@@ -112,7 +114,7 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
 // ================= 5. Registry, texts, prices =================
 { const app = rd('arena_app.js'), tx = rd('bramblewood-texts.js'), costs = J('canonical/skill-costs.json'), dl = J('canonical/skill-delivery.json');
   ok(/key:'desperado', category:'passive', label:TX\('ui\.skn-desperado'\)/.test(app) && /key:'miasma', category:'passive', label:TX\('ui\.skn-miasma'\)/.test(app), '5. Desperado and Miasma are in PASSIVE_DEFS');
-  ok(/sk1Patch\(list, 'haste', \{label:TX\('ui\.skn-hasten'\)/.test(app) && /sk1Patch\(list, 'carrion', /.test(app), '5. Haste reads Hasten, Carrion its new line (sk1Patch)');
+  ok(/label: k === 'haste' \? TX\('ui\.skn-hasten'\)/.test(app) && /sk1Patch\(list, 'carrion', /.test(app), '5. Haste reads Hasten (SKNEW1\'s TOKSK1 rows since 2026-12-12), Carrion its new line (sk1Patch)');
   ok(/ev\.kind === 'miasma'\) return \{cls:'poison', text:TX\('ui\.engsk1208-log-miasma'/.test(app) && /if\(ev\.kind === 'miasma'\)\{ if\(rc && ev\.totals\)/.test(app), '5. the miasma event has a log line and a look (sk1LogText / sk1Vfx)');
   ['ui.skn-desperado', 'ui.sk-desperado', 'ui.sk-desperado-codex', 'ui.skn-hasten', 'ui.sk-hasten', 'ui.sk-hasten-codex', 'ui.skn-miasma', 'ui.sk-miasma', 'ui.sk-miasma-codex', 'ui.sk-carrion', 'ui.sk-carrion-do', 'ui.sk-carrion-codex', 'ui.engsk1208-log-miasma']
     .forEach(k=> ok(tx.includes(`"${k}":`), `5. text ${k} exists`));

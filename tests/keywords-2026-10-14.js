@@ -13,7 +13,7 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'k4-wall':   {id:'k4-wall', name:'Wall', attack:0, health:500, wait:0, cost:0, effects:{}},
   'k4-mid':    {id:'k4-mid', name:'Mid', attack:3, health:20, wait:0, cost:0, effects:{}},
   'k4-fast':   {id:'k4-fast', name:'Fast', attack:1, health:50, wait:0, cost:0, effects:{speed:2}},
-  'k4-haste':  {id:'k4-haste', name:'Haste', attack:1, health:50, wait:0, cost:0, effects:{haste:true}},
+  'k4-haste':  {id:'k4-haste', name:'Haste', attack:1, health:50, wait:0, cost:0, effects:{hasteAura:true}}, // 2026-12-12 (SKNEW1, TOKSK1): the always-on Hasten is the {when: aura} kind; a plain Hasten gives Haste tokens every turn
   'k4-rabid':  {id:'k4-rabid', name:'Rabid', attack:2, health:30, wait:0, cost:0, effects:{rabid:true}},
   'k4-swim':   {id:'k4-swim', name:'Swim', attack:3, health:50, wait:0, cost:0, effects:{swimmer:'extraAttack'}},
   'k4-water':  {id:'k4-water', name:'Water', attack:3, health:50, wait:0, cost:0, dmgType:'water', effects:{}},

@@ -32,7 +32,7 @@ const U = (id, effects, o)=> Object.assign({id, name:id, attack:0, health:500, w
 const defs = Object.assign({}, H.loadCardDefs(), {
   's3-dummy': U('s3-dummy'), 's3-hit1': U('s3-hit1', {}, {attack:1}), 's3-hit2': U('s3-hit2', {}, {attack:2}), 's3-hit4': U('s3-hit4', {}, {attack:4}), 's3-big': U('s3-big', {}, {attack:50}),
   's3-arrow1': U('s3-arrow1', {arrow:1}), 's3-fragile': U('s3-fragile', {fragile:true}), 's3-sturdy': U('s3-sturdy', {sturdy:true}),
-  's3-rend1': U('s3-rend1', {rend:1}, {attack:2}), 's3-enf1': U('s3-enf1', {enfeeble:1}, {attack:1}), 's3-hard1': U('s3-hard1', {harden:1}, {attack:1}), 's3-emb1': U('s3-emb1', {embolden:1}, {attack:1}),
+  's3-rend1': U('s3-rend1', {rend:1}, {attack:2}), 's3-enf1': U('s3-enf1', {enfeebleHit:1}, {attack:1}), 's3-hard1': U('s3-hard1', {hardenHit:1}, {attack:1}), 's3-emb1': U('s3-emb1', {emboldenHit:1}, /* 2026-12-12 (SKNEW1, TOKSK1): the On Hit rule is the {when: hit} kind; the plain key gives tokens every turn */ {attack:1}),
   's3-rendPlay': U('s3-rendPlay', {rend:{v:2, when:'play'}}), 's3-enfPlay': U('s3-enfPlay', {enfeeble:{v:1, when:'play'}}),
   's3-hardPlay': U('s3-hardPlay', {harden:{v:2, when:'play'}}), 's3-embPlay': U('s3-embPlay', {embolden:{v:1, when:'play'}}),
   's3-rendDeath': U('s3-rendDeath', {rend:{v:2, when:'death'}}, {health:3}), 's3-enfDeath': U('s3-enfDeath', {enfeeble:{v:1, when:'death'}}, {health:3}),
@@ -94,7 +94,8 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
     `2. 💀 Rend (around), owner 11-27 11:22: its own neighbours and the enemy facing it get 1 Vulnerable (${l.vulnerable}, ${r.vulnerable}, ${k.vulnerable}, ${side.vulnerable || 0})`); }
 // prices, the family's kinds, registry and texts
 { const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1});
-  const want = {rend:4.3, enfeeble:2.1, harden:2, embolden:3.2, rendPlay:1, rendDeath:0.5, rendAround:-0.3, enfeeblePlay:0.8, enfeebleDeath:0.5, hardenPlay:1.2, hardenDeath:0.9, emboldenPlay:2.2, emboldenDeath:1.7};
+  // 2026-12-12 (SKNEW1, TOKSK1): the On Hit prices moved with their rule to the {when: hit} kinds (enfeebleHit, hardenHit, emboldenHit), unchanged
+  const want = {rend:4.3, enfeebleHit:2.1, hardenHit:2, emboldenHit:3.2, rendPlay:1, rendDeath:0.5, rendAround:-0.3, enfeeblePlay:0.8, enfeebleDeath:0.5, hardenPlay:1.2, hardenDeath:0.9, emboldenPlay:2.2, emboldenDeath:1.7};
   const bad = Object.keys(want).filter(k=> { const r = S({[k]: 1}); return r.missing.length || Math.abs(r.S - want[k]) > 0.005; });
   ok(!bad.length, '2. prices at N 1 (canonical/skill-costs.json): ' + Object.keys(want).map(k=> k + ' ' + S({[k]: 1}).S).join(', '));
   ok(S({rend:{v:2, when:'play'}}).S === S({rendPlay:2}).S && S({harden:{v:1, when:'death'}}).S === S({hardenDeath:1}).S, '2. the fused kind reads the same price');
@@ -105,10 +106,10 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
 { const TX = require('../bramblewood-texts.js').TEXT, pk = J('lang/de.json');
   const keys = ['ui.sk-rend-play', 'ui.sk-rend-death', 'ui.sk-rend-around', 'ui.sk-rend-around-codex', 'ui.sk-enfeeble-play', 'ui.sk-enfeeble-death', 'ui.sk-harden-play', 'ui.sk-harden-death', 'ui.sk-embolden-play', 'ui.sk-embolden-death'];
   ok(keys.every(k=> TX[k] && pk[TX[k]]), '2. the forms\' texts, translated (de)');
-  ok(!/each round/.test(TX['ui.sk-harden']) && /hits/.test(TX['ui.sk-harden']) && /hits/.test(TX['ui.sk-embolden']) && /up to 3/.test(TX['ui.sk-rend-codex']), '2. Harden / Embolden read On Hit; the token rule in the Codex note');
+  ok(!/each round/.test(TX['ui.sk-harden']) && /hits/.test(TX['ui.sk-harden']) && /hits/.test(TX['ui.sk-embolden']) && /up to 3/.test(TX['ui.sk-rend-codex']), '2. Harden / Embolden read On Hit (their {when: hit} kinds\' lines since SKNEW1); the token rule in the Codex note');
   ok(/const S3B_FORMS = \{rendPlay:\['rend', '⬆️'\]/.test(app) && /case 'rend': return '💔'/.test(app) && /'vulnerable' \/\* SKILLS3-9 \*\/, 'feeble'/.test(app), '2. the app: form entries, the trigger chip icon, the badge clears when the tokens run out');
   const cards = J('canonical/cards.json'), pools = J('canonical/map-pools.json'), FORM_KEYS = ['rendPlay', 'rendDeath', 'rendAround', 'enfeeblePlay', 'enfeebleDeath', 'hardenPlay', 'hardenDeath', 'emboldenPlay', 'emboldenDeath'];
-  const has = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> Object.keys(o).some(k=> FORM_KEYS.includes(k) || (['rend', 'enfeeble', 'harden', 'embolden'].includes(k) && o[k] && o[k].when)));
+  const has = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> Object.keys(o).some(k=> FORM_KEYS.includes(k) || (['rend', 'enfeeble', 'harden', 'embolden'].includes(k) && o[k] && o[k].when && o[k].when !== 'hit' /* SKNEW1 (2026-12-12, TOKSK1): {when: hit} is the old plain rule the On Hit cards write out */)));
   // 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a (Maps 21-40 forms) puts the first form on Fumarole Ibex (Map 27); no other card carries one
   // 2026-12-05 (TESTFIX29): SKDIST2-1's Maps 21-40 plan (plan21to40, applied by SKDIST3) moves ⬆️ Rend off Fumarole Ibex (Pounce + Mountain Climber) onto
   // Grindstone Boar (⬆️ Rend + Crack) and Obsidian Scorpion (Venomous + ⬆️ Rend); no other card carries a form; was Fumarole Ibex alone

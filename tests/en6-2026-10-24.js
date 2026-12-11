@@ -86,18 +86,16 @@ function stateOn(rules, id, k, rounds){ const {e, P} = mk(rules); const c = put(
   const m3 = mk({seasons:2, seasonStart:'winter'}); ok(m3.e.en6Season() === 'winter' && m3.e.en6Cold() && m3.e.en6HibernateCond(), 'a fight can start in Winter (rules.seasonStart): cold, and Hibernate sleeps');
   ok(mk({}).e.en6Season() === null && !stateOn({}, 'x-winter', 'season').on, 'no cycle (the default): no season, Season skills off'); }
 // ---- Hibernate -----------------------------------------------------------------------------------------------------------------------
-{ const {e, P} = mk({field:'frozen'}); const c = put(e, P, 1, 'x-hib'); put(e, P, 2, 'x-wall');
-  ok(c.hibernating === true && c.asleep >= 1, 'Hibernate: asleep in the cold field');
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a): Hibernate is the new rule (the key re-used; EN6's cold-weather Hibernate N was retired, on no card): asleep its
+// first 2 rounds whatever the weather (a hit does not wake it), then it wakes healed in full with +1/+1 (tests/sknew1-2026-12-12.js has the full rule)
+{ const {e, P} = mk({}); const c = put(e, P, 1, 'x-hib'); put(e, P, 2, 'x-wall');
+  ok(c.hibernating === true && c.asleep >= 1, 'Hibernate: asleep as it arrives (no cold needed)');
   const h0 = P[2].hq.hp, w0 = all(P[2])[0].hp; const ev = []; e.resolveCombat(P, so, {}, ev, 1);
-  ok(all(P[2])[0].hp === w0 && P[2].hq.hp === h0 && ev.some(x=> x.type === 'skipTurn'), 'it does not attack');
-  c.hp = 10; const ev2 = []; e.roundStart(P, 2, so, {}, ev2); const hl = ev2.find(x=> x.type === 'heal' && x.cause === 'hibernate');
-  ok(c.hp === 12 && hl && hl.amount === 2, `plain Hibernate heals 2 at the round's start (${c.hp}; ${hl && hl.amount})`);
+  ok(all(P[2])[0].hp === w0 && P[2].hq.hp === h0, 'it does not attack');
   e.applyDamage(c, 3, {wake:true}); ok(c.hibernating && c.asleep >= 1, 'a hit does not wake it');
-  e.setField(null); const ev3 = sync(e, P); ok(!c.hibernating && !(c.asleep > 0) && ev3.some(x=> x.kind === 'hibernate' && x.on === false), 'it wakes when the cold ends'); }
-{ const {e, P} = mk({coldMap:true, phase:'night'}); const c = put(e, P, 1, 'x-hib'); ok(c.hibernating, 'at night on a cold map it hibernates');
-  const d = mk({coldMap:true, phase:'day'}); const c2 = put(d.e, d.P, 1, 'x-hib'); ok(!c2.hibernating, 'by day on a cold map it is awake');
-  const h = mk({hotMap:true}); ok(!put(h.e, h.P, 1, 'x-hib').hibernating, 'no cold, no sleep'); }
-{ const {e, P} = mk({field:'frozen'}); put(e, P, 1, 'x-hibtaunt', 1); put(e, P, 1, 'x-wall', 0); const att = put(e, P, 2, 'x-hit', 0); const ev = [];
+  const ev2 = []; e.resolveCombat(P, so, {}, ev2, 2); ok(!c.hibernating && c.hp === c.maxHp && c.maxHp === 21 && c.atk === 4 && ev2.some(x=> x.kind === 'hibernateWake'), `it wakes after its second round, healed in full, +1/+1 (${c.hp}/${c.maxHp}, ${c.atk})`); }
+{ const {e, P} = mk({hotMap:true}); ok(put(e, P, 1, 'x-hib').hibernating, 'the weather does not matter (a hot map too)'); }
+{ const {e, P} = mk({}); put(e, P, 1, 'x-hibtaunt', 1); put(e, P, 1, 'x-wall', 0); const att = put(e, P, 2, 'x-hit', 0); const ev = [];
   e.resolveCombat(P, so, {}, ev, 2); const hit = ev.find(x=> (x.type === 'hit' || x.type === 'attack') && x.side === 'B' && x.targetDefId);
   ok(!hit || hit.targetDefId !== 'x-hibtaunt', `a sleeping Taunt unit draws no swing (${hit && hit.targetDefId})`); void att; }
 // ---- – bramble ------------------------------------------------------------------------------------------------------------------------
@@ -119,11 +117,12 @@ const costs = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-cos
   Object.entries(exp).forEach(([k, [v, u]])=> ok(sk(k) && (Math.abs(sk(k).value - v) < 0.011 || (/SKILL2/.test(sk(k).appliedAt || '') && sk(k).skill2Was && Math.abs(sk(k).skill2Was.value - v) < 0.011) || (sk(k).skmpriceWas && Math.abs(sk(k).skmpriceWas.value - v) < 0.011) /* 2026-11-25 (TESTFIX11): SKMPRICE (SKM4-1 b) re-measured Storm 0.51 and Fog 0.06; EN6's number is skmpriceWas */) && BB.CONTEXT_MULT_BY[k + 'Grant'] === u && BB.CONTEXT_FLAG[k] === k + 'Grant' && BB.PARAMS.includes(k + 'Grant'), `${k}: plain ${sk(k) && sk(k).value}, braces x${u}`));
   ok(Math.abs(T.cardS({heat:true, heatGrant:{thorns:2}}).S - 0.6 * T.cardS({thorns:2}).S) < 0.01, `Heat – {Thorns 2} = 0.6 x Thorns 2 (${T.cardS({heat:true, heatGrant:{thorns:2}}).S})`);
   ok(T.skillCost('fullHand', 2) === 6 && T.skillCost('lean', 1) === 7.5 && T.skillCost('foeFullHand', 1) === 2.4 && T.skillCost('foeLean', 1) === 7.5, 'Full Hand 3.0, Lean 7.5, Foe\'s Full Hand 2.4, Foe\'s Lean 7.5 a point');
-  ok(T.skillCost('hibernate', true) === 1.9 && Math.abs(T.skillCost('hibernate', 3) - 2.85) < 1e-9, `Hibernate 0.95 a point, plain = 2 (${T.skillCost('hibernate', true)})`);
+  // 2026-12-12 (SKNEW1): the new Hibernate is one price (fixed, the pipeline's measure, the sleep included), so its Attack is no longer discounted
+  const hibS = T.skillCost('hibernate', true); ok(hibS === T.skillCost('hibernate', 3) && typeof hibS === 'number' && BB.EN6_HIBERNATE_UPTIME === 0, `Hibernate: one fixed price (${hibS}), the Attack counted in full`);
   const bear = {id:'t', rarity:'common', attack:4, health:10, effects:{hibernate:true}}, plain = {id:'t', rarity:'common', attack:4, health:10, effects:{}};
   // 2026-10-31 (package BUDGET2): cap 1 is 3A + H (BB.DEFAULTS.attackWeight)
   const aw = BB.DEFAULTS.attackWeight || 2;
-  ok(Math.abs(T.budget(bear, {level:1}).x1 - (aw * 4 * (1 - BB.EN6_HIBERNATE_UPTIME) + 10 + 1.9)) < 0.05 && T.budget(plain, {level:1}).x1 === aw * 4 + 10, `a Hibernate unit's Attack counts x${1 - BB.EN6_HIBERNATE_UPTIME} (x1 ${T.budget(bear, {level:1}).x1})`);
+  ok(Math.abs(T.budget(bear, {level:1}).x1 - (aw * 4 * (1 - BB.EN6_HIBERNATE_UPTIME) + 10 + hibS)) < 0.05 && T.budget(plain, {level:1}).x1 === aw * 4 + 10, `a Hibernate unit's Attack counts x${1 - BB.EN6_HIBERNATE_UPTIME} (x1 ${T.budget(bear, {level:1}).x1})`);
   // 2026-11-25 (TESTFIX11): SKMPRICE (SKM4-1 b) measured the bramble modifier at 1.31 (Arrow 2 - bramble 8.22 vs Arrow 2 6.26); EN6's 0.9 is skmpriceWas
   const BM = (costs.modifiers || []).find(m=> m.id === 'bramble').value;
   ok(T.cardS({arrow:2, arrowBramble:true}).S === Math.round(BM * T.cardS({arrow:2}).S * 100) / 100 /* TESTFIX1: was 5.4 = 0.9 x 6; Arrow re-measured by SKILL2 (BUDGET2-1) */ && T.cardS({arrowBramble:true}).S === 0 && T.cardS({fireBolt:2, fireBoltBramble:true}).S === Math.round(BM * T.cardS({fireBolt:2}).S * 100) / 100, `Arrow 2 – bramble = ${BM} x Arrow 2 (${T.cardS({arrow:2, arrowBramble:true}).S}); the toggle alone costs nothing`);

@@ -3734,10 +3734,15 @@ Object.keys(SKNEW1_TOK).forEach(k=>{
   SKILL_ICON[hitKey] = SKILL_ICON[k] || '✦'; });
 const SKNEW1_DARTS = {dart:'sleep', poisonDart:'poison', iceDart:'ice', fireDart:'fire', serratedDart:'serrated'}, SKNEW1_DART_N = {dart:2, poisonDart:3, iceDart:1, fireDart:3, serratedDart:3}; // the engine's SKNEW1.dartN
 const SKNEW1_BLASTS = {blast:'ice', fireBlast:'fire', waterBlast:'water', poisonBlast:'poison', shockBlast:'shock'};
-Object.keys(SKNEW1_DARTS).forEach(k=> PASSIVE_DEFS.push({key:k, category:'evergreen', label:TX('ui.skn-' + SKNEW1_DARTS[k] + '-dart'), kind:'number', min:1, defaultValue:SKNEW1_DART_N[k],
-  desc:v=> TX('ui.sk-dart-' + SKNEW1_DARTS[k], {n: numOr(v, SKNEW1_DART_N[k])}), codexNote:TX('ui.sk-dart-codex'), get:e=> e[k] ? numOr(e[k], SKNEW1_DART_N[k]) : undefined}));
-Object.keys(SKNEW1_BLASTS).forEach(k=> PASSIVE_DEFS.push({key:k, category:'evergreen', label:TX('ui.skn-' + SKNEW1_BLASTS[k] + '-blast'), kind:'number', min:1, defaultValue:1,
-  desc:v=> TX('ui.sk-blast-' + SKNEW1_BLASTS[k], {n: numOr(v, 1)}), codexNote:TX('ui.sk-blast-codex'), get:e=> e[k] ? numOr(e[k], 1) : undefined}));
+// each kind's name and line (literal keys, so the text checks find them)
+const SKNEW1_DART_TX = {dart:[()=> TX('ui.skn-sleep-dart'), n=> TX('ui.sk-dart-sleep', {n})], poisonDart:[()=> TX('ui.skn-poison-dart'), n=> TX('ui.sk-dart-poison', {n})], iceDart:[()=> TX('ui.skn-ice-dart'), n=> TX('ui.sk-dart-ice', {n})],
+  fireDart:[()=> TX('ui.skn-fire-dart'), n=> TX('ui.sk-dart-fire', {n})], serratedDart:[()=> TX('ui.skn-serrated-dart'), n=> TX('ui.sk-dart-serrated', {n})]};
+const SKNEW1_BLAST_TX = {blast:[()=> TX('ui.skn-ice-blast'), n=> TX('ui.sk-blast-ice', {n})], fireBlast:[()=> TX('ui.skn-fire-blast'), n=> TX('ui.sk-blast-fire', {n})], waterBlast:[()=> TX('ui.skn-water-blast'), n=> TX('ui.sk-blast-water', {n})],
+  poisonBlast:[()=> TX('ui.skn-poison-blast'), n=> TX('ui.sk-blast-poison', {n})], shockBlast:[()=> TX('ui.skn-shock-blast'), n=> TX('ui.sk-blast-shock', {n})]};
+Object.keys(SKNEW1_DARTS).forEach(k=> PASSIVE_DEFS.push({key:k, category:'evergreen', label:SKNEW1_DART_TX[k][0](), kind:'number', min:1, defaultValue:SKNEW1_DART_N[k],
+  desc:v=> SKNEW1_DART_TX[k][1](numOr(v, SKNEW1_DART_N[k])), codexNote:TX('ui.sk-dart-codex'), get:e=> e[k] ? numOr(e[k], SKNEW1_DART_N[k]) : undefined}));
+Object.keys(SKNEW1_BLASTS).forEach(k=> PASSIVE_DEFS.push({key:k, category:'evergreen', label:SKNEW1_BLAST_TX[k][0](), kind:'number', min:1, defaultValue:1,
+  desc:v=> SKNEW1_BLAST_TX[k][1](numOr(v, 1)), codexNote:TX('ui.sk-blast-codex'), get:e=> e[k] ? numOr(e[k], 1) : undefined}));
 PASSIVE_DEFS.push(
   {key:'serratedArrow', category:'evergreen', label:TX('ui.skn-serrated-arrow'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-serrated-arrow', {n: numOr(v, 2)}), get:e=> e.serratedArrow ? numOr(e.serratedArrow, 2) : undefined},
   {key:'poisonArrow', category:'evergreen', label:TX('ui.skn-poison-arrow'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-poison-arrow', {n: numOr(v, 2)}), get:e=> e.poisonArrow ? numOr(e.poisonArrow, 2) : undefined},

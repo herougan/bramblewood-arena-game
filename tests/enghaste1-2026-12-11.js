@@ -9,7 +9,7 @@ const H = require('./lib/harness.js');
 const E = H.Engine, defs = Object.assign({}, H.loadCardDefs());
 // no card carries Hasten (effects.haste) today: two test units (an Acorn Chipmunk's body)
 const base = defs['acorn-chipmunk'];
-defs['test-hasten'] = Object.assign({}, base, {id: 'test-hasten', effects: {haste: true}});
+defs['test-hasten'] = Object.assign({}, base, {id: 'test-hasten', effects: {hasteAura: true}}); // 2026-12-12 (SKNEW1, TOKSK1): the always-on Hasten is the {when: aura} kind
 defs['test-quick'] = Object.assign({}, base, {id: 'test-quick', effects: {quick: true}}); // the control's Quick foe
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 

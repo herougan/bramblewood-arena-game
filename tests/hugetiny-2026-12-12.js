@@ -97,7 +97,7 @@ const playable = (e, pl, id)=> e.canPlay(pl, id, null);
   B.hand = [{uid:1, defId:'ht-huge'}, {uid:2, defId:'ht-plain'}]; const L = e.aiHugeLoss(B, 'ht-huge', cv);
   ok(Math.abs(L - cv('ht-plain') / 2) < 1e-9, `3. aiHugeLoss: a plain card it could pay next turn: half its worth (${L})`);
   B.hand = [{uid:1, defId:'ht-huge'}, {uid:2, defId:'ht-tiny'}]; ok(e.aiHugeLoss(B, 'ht-huge', cv) === 0, '3. aiHugeLoss: a Tiny card needs no play: no loss');
-  ok(/if\(e\.huge && !e\.tiny\) v -= aiHugeLoss\(ai, id, cardValue\)/.test(rd('bramblewood-engine.js')), '3. the turn\'s scoring takes it off a Huge card');
+  ok(/if\(\(e\.huge && !e\.tiny\)( \|\| e\.gorge)?\) v -= aiHugeLoss\(ai, id, cardValue\)/.test(rd('bramblewood-engine.js')), '3. the turn\'s scoring takes it off a Huge card (and, since SKNEW1, a Gorge card)');
 }
 
 // ================= 4. the app =================
@@ -107,8 +107,8 @@ const playable = (e, pl, id)=> e.canPlay(pl, id, null);
   ok(/next turn's play/.test(T['ui.sk-huge']) && /next turn's play/.test(T['ui.sk-huge-one']) && /no play/.test(T['ui.sk-huge-codex']), '4. Huge\'s texts say it uses the next turn\'s play');
   ok(/Lumber/.test(T['ui.sk-tiny']) && /play/.test(T['ui.sk-tiny']), '4. Tiny\'s text: no play, as Lumber allows');
   ok(/function bloom2HugePill\(m, me\)/.test(app) && (app.match(/\$\{bloom2HugePill\(m, me\)\}/g) || []).length === 2, '4. the HUD pill, on both HUDs');
-  ok(/if\(ev\.kind==='hugeLock'\) bloom2HugeLockFx\(ev, el\)/.test(app) && /if\(ev\.kind === 'hugeLock'\) return \{cls:'', text: TX\('ui\.bloom2-log-huge'/.test(app), '4. the lock has its board effect (toast, float) and its log line');
-  ok(/if\(k === 'huge'\)/.test(app) && /PIPS2_ARRIVAL = new Set\(\[[^\]]*'tiny'/.test(app), '4. pips: Huge lit while its side has no play; Tiny leaves the board strip once it lands');
+  ok(/if\(ev\.kind==='hugeLock'\) bloom2HugeLockFx\(ev, el\)/.test(app) && /if\(ev\.kind === 'hugeLock'\) return \{cls:'', text: TX\((ev\.gorge \? 'ui\.sknew1-log-gorge' : )?'ui\.bloom2-log-huge'/.test(app) /* SKNEW1 (2026-12-12): Gorge's lock has its own line */, '4. the lock has its board effect (toast, float) and its log line');
+  ok(/if\(k === 'huge'( \|\| k === 'gorge')?\)/.test(app) /* SKNEW1 (2026-12-12): + Gorge */ && /PIPS2_ARRIVAL = new Set\(\[[^\]]*'tiny'/.test(app), '4. pips: Huge lit while its side has no play; Tiny leaves the board strip once it lands');
   ok(/row-play-disabled', \(me\.playedThisTurn && !bloom2TinyLeft\(m, me\)\) \|\| m\.resolving/.test(app), '4. the drop row stays open for a Tiny card after the play');
   ok(/bloom2IsTiny\(/.test(app) && /tinyMore/.test(app) && /afterPlayerAction\(activePid, \{pass: true\}\)/.test(app), '4. a Tiny play keeps the turn going; Pass ends it');
   ok(/\.bloom2-huge-pill\{/.test(tpl), '4. the pill\'s style');
