@@ -22,7 +22,7 @@ Check the deploy finished: Vercel `list_deployments` / `get_deployment` (read-on
 ```bash
 node tools/release/live_check.js --wait 120      # live URL; `--url <preview>` for a preview; exit 0 pass, 1 fail
 ```
-It opens the live site and checks: the page's build id equals the site's `version.json`, no console errors (the tests' known Supabase / network noise ignored), the home screen draws, one fight starts. Put its 5 lines in the release report. On FAIL say so first; the owner decides about a revert. If the shell cannot reach the site, say so; do not call it passed. Idea adapted from gstack's `canary` (`CREDITS.md`).
+It opens the live site and checks: the page's build id equals the site's `version.json`, no console errors (the tests' known Supabase / network noise ignored), the home screen draws, one fight starts. Put its 5 lines in the release report. On FAIL say so first; the owner decides about a revert. If the shell cannot reach the site (the cloud shell's proxy refuses vercel.app, 2026-12-11), say so; do not call it passed. Then at least read the live `version.json` and `/` through the Vercel connector (`web_fetch_vercel_url`) and compare the build id with the pushed `version.json`, and report that as "build id checked via Vercel; the browser part of the live check not run". Idea adapted from gstack's `canary` (`CREDITS.md`).
 
 ## Hub (the Master Hub artifact, https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J)
 1. `python3 tools/hub/build.py`: builds `.hub/`, then checks the size (fails above 15.0 MB), the file count (under 495) and that every tab renders. Exit 0 is ok; `--check-only` re-checks an existing `.hub/`.
