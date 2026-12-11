@@ -2812,7 +2812,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f3a026d76e0b', BUILD_CARD_HASH = 'c2faf454e440b8efd128d5dfde05e7fb51bb8e18cfabd99c2dc19ca89e871160';
+const BUILD_ID = '90d9ee568592', BUILD_CARD_HASH = 'c2faf454e440b8efd128d5dfde05e7fb51bb8e18cfabd99c2dc19ca89e871160';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7434,7 +7434,7 @@ function abilityBadges(d, bopts){
     put('undead', lv ? `<span class="ab-revive ab-revive-label${used ? ' is-used' : ''}" title="${escapeAttr(TX(used ? 'ui.eng9-undead-used' : 'ui.eng9-undead-chip'))}">${iconHTML('revive', '↺')}<b>${escapeHtml(TX('ui.eng9-undead-name'))}</b></span>` : `<span class="ab-revive" title="${escapeAttr(TX('ui.eng9-undead-chip'))}">${iconHTML('revive', '↺')}</span>`); }
   { const ui5Fight = !!(bopts && (bopts.live || bopts.hand)) && (()=>{ try{ return !!(matchState && !matchState.over); }catch(err){ return false; } })();
     const ui5Map = !ui5Fight || (()=>{ try{ return !!matchHasTide(matchState); }catch(err){ return true; } })();
-    const p3Live = !!(ui5Fight && bopts.live), ui5Show = ui5Map || p3Live;
+    const p3Live = !!(ui5Fight && bopts.live && bopts.live.uid != null), ui5Show = ui5Map || p3Live;
     const isHandChip = !!(ui5Fight && bopts.hand && !bopts.live);
     const lt = (e.tide || e.swimmer) && bopts && (bopts.live || bopts.hand) && ui5Map ? liveTideState(e) : null;
     const hcls = isHandChip ? ' tide-hand' + (lt ? '' : ' tide-hand-off') : '', hdat = isHandChip ? ` data-tide-on="${lt ? 1 : 0}"` : '';

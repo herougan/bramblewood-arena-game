@@ -10745,7 +10745,7 @@ function abilityBadges(d, bopts){
   // ui5TideHandFx() (renderHand) plays the red fade-out / green fade-in when that changes. Outside a fight (Codex, detail) the chips show as before.
   { const ui5Fight = !!(bopts && (bopts.live || bopts.hand)) && (()=>{ try{ return !!(matchState && !matchState.over); }catch(err){ return false; } })();
     const ui5Map = !ui5Fight || (()=>{ try{ return !!matchHasTide(matchState); }catch(err){ return true; } })();
-    const p3Live = !!(ui5Fight && bopts.live), ui5Show = ui5Map || p3Live; // PIPS3 (2026-12-11): a board Tide pip on a map without water is drawn, then pips2Post fades it out (and back in with the tide)
+    const p3Live = !!(ui5Fight && bopts.live && bopts.live.uid != null), ui5Show = ui5Map || p3Live; // PIPS3 (2026-12-11): a board Tide pip on a map without water is drawn, then pips2Post fades it out (and back in with the tide)
     const isHandChip = !!(ui5Fight && bopts.hand && !bopts.live);
     const lt = (e.tide || e.swimmer) && bopts && (bopts.live || bopts.hand) && ui5Map ? liveTideState(e) : null; // live: blue, and its title says what the tide gives now (2026-10-14)
     const hcls = isHandChip ? ' tide-hand' + (lt ? '' : ' tide-hand-off') : '', hdat = isHandChip ? ` data-tide-on="${lt ? 1 : 0}"` : '';

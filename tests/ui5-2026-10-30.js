@@ -18,7 +18,7 @@ function fnSrc(name){
 
 // ---- W5: abilityBadges builds the Tide chips by map and place
 { const ab = fnSrc('abilityBadges');
-  ok(/ui5Fight/.test(ab) && /matchHasTide\(matchState\)/.test(ab) && /e\.tide && ui5Map/.test(ab) && /e\.swimmer && ui5Map/.test(ab), 'W5 Tide and Swimmer chips are only built when the fight can have Tide (or outside a fight)');
+  ok(/ui5Fight/.test(ab) && /matchHasTide\(matchState\)/.test(ab) && /e\.tide && ui5Show/.test(ab) && /e\.swimmer && ui5Show/.test(ab) && /ui5Map \|\| p3Live/.test(ab), 'W5 Tide and Swimmer chips are only built when the fight can have Tide (or outside a fight)');
   ok(/bopts && \(bopts\.live \|\| bopts\.hand\)/.test(ab), 'W5 board and hand cards count as "in a fight"; the Codex and detail (no live / hand) show the chips as before');
   ok(/tide-hand-off/.test(ab) && /data-tide-on/.test(ab), 'W5 a hand chip carries tide-hand, tide-hand-off while the Tide is out, and data-tide-on');
   ok(/hand: !!hand/.test(app), 'W5 the card face tells abilityBadges it is a hand card'); }
