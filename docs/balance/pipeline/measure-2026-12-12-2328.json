@@ -1,0 +1,67 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-12T15:28:40.071Z",
+ "finished": "2026-12-12T15:44:27.987Z",
+ "durationSec": 947.9,
+ "args": [
+  "--map",
+  "9",
+  "--skills",
+  "sonar=1",
+  "--carriers",
+  "soldier-ant,glass-golem,blessed-avatar,stable-colt,rivergate-recruit,lucky-hopper",
+  "--fights",
+  "200,400",
+  "--force"
+ ],
+ "head": "a40ff1a68",
+ "inputs": {
+  "context": "map9",
+  "bramble": 15,
+  "fingerprint": "85df5b4d76f7",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "sonar=1"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "sonar=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.5588 [0.2898, 2.2987] at 400 fights, price on carriers 0.66"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "sonar=1",
+   "why": "interval still wide at 400 fights (se 0.51); measure again with --fights 400,800"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-12-2328.json"
+}

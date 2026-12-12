@@ -239541,6 +239541,91 @@
    "statBase": 18.75,
    "measuredAt": "2026-12-12T15:27:43.617Z",
    "seconds": 188
+  },
+  "map9|sonar=1": {
+   "key": "sonar=1",
+   "ctx": "map9",
+   "bramble": 15,
+   "id": "sonar",
+   "class": "keyword",
+   "kind": "measure",
+   "n": 1,
+   "nCards": 0,
+   "cards": [],
+   "fights": 400,
+   "converged": false,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 0.5472,
+     "lo": 0.114,
+     "hi": 2.4029
+    },
+    {
+     "fights": 400,
+     "m": 0.5588,
+     "lo": 0.2898,
+     "hi": 2.2987
+    }
+   ],
+   "fingerprint": "85df5b4d76f7",
+   "canonRate": {
+    "m": 0.0277,
+    "lo": 0.0231,
+    "hi": 0.0302
+   },
+   "statRate": {
+    "m": 0.0234,
+    "lo": 0.0177,
+    "hi": 0.0286
+   },
+   "kappa": {
+    "m": 0.8456,
+    "lo": 0.6742,
+    "hi": 1.0907
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0012,
+    "worthStat": {
+     "m": -0.0533,
+     "lo": -0.7831,
+     "hi": 0.636
+    }
+   },
+   "test": {
+    "effects": {
+     "sonar": 1
+    },
+    "gain": 0.0208,
+    "worth": {
+     "m": 0.7516,
+     "lo": 0.3217,
+     "hi": 1.2774
+    },
+    "worthRuler": {
+     "m": 0.5588,
+     "lo": 0.2898,
+     "hi": 2.2987
+    },
+    "worthStat": {
+     "m": 0.8889,
+     "lo": 0.3419,
+     "hi": 1.557
+    },
+    "price": 0.66,
+    "net": -0.1012,
+    "verdict": "within its interval",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 17.17,
+   "measuredAt": "2026-12-12T15:44:27.948Z",
+   "seconds": 946
   }
  }
 }
