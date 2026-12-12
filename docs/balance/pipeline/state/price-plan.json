@@ -6,7 +6,8 @@
    "kind": "set",
    "old": 7.23,
    "value": 6.89,
-   "scale": "half",
+   "pow": 0.268,
+   "scale": "n",
    "conf": "high",
    "pts": [
     {
@@ -22,9 +23,23 @@
      "price": 5.36,
      "fights": 200,
      "conf": "high"
+    },
+    {
+     "key": "acidBolt=2",
+     "n": 2,
+     "w": 1,
+     "W": 8.3004,
+     "ci": {
+      "m": 8.3004,
+      "lo": 6.9932,
+      "hi": 9.5925
+     },
+     "price": 13.78,
+     "fights": 200,
+     "conf": "high"
     }
    ],
-   "why": ""
+   "why": "a power curve fits its 2 N better than its 'half' scale (squared error 0 vs 6.01): scale n, v x N^pow"
   },
   {
    "id": "ambush",
@@ -446,6 +461,31 @@
    "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 0.38): scale n, v x N^pow"
   },
   {
+   "id": "barter",
+   "kind": "set",
+   "old": 1,
+   "value": 0.47,
+   "scale": "fixed",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "barter",
+     "n": true,
+     "w": 2,
+     "W": 0.4664,
+     "ci": {
+      "m": 0.4664,
+      "lo": 0.2094,
+      "hi": 1.0735
+     },
+     "price": 1,
+     "fights": 200,
+     "conf": "high"
+    }
+   ],
+   "why": ""
+  },
+  {
    "id": "bedrock",
    "kind": "kept",
    "old": 0.3,
@@ -492,6 +532,28 @@
     }
    ],
    "why": ""
+  },
+  {
+   "id": "blast",
+   "kind": "same",
+   "old": 10,
+   "fit": 10,
+   "pts": [
+    {
+     "key": "blast=1",
+     "n": 1,
+     "w": 1,
+     "W": 9.9994,
+     "ci": {
+      "m": 9.9994,
+      "lo": 8.472,
+      "hi": 11.55
+     },
+     "price": 4,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
   },
   {
    "id": "bleed",
@@ -599,10 +661,9 @@
   {
    "id": "brittle",
    "kind": "set",
-   "old": 2.74,
-   "oldPow": 0.2,
-   "value": 2.74,
-   "pow": 0.116,
+   "old": 6.33,
+   "value": 6.33,
+   "pow": -1.088,
    "scale": "n",
    "conf": "high",
    "pts": [
@@ -610,14 +671,14 @@
      "key": "brittle=1",
      "n": 1,
      "w": 1,
-     "W": 2.7446,
+     "W": 6.325,
      "ci": {
-      "m": 2.7446,
-      "lo": 2.5481,
-      "hi": 2.8977
+      "m": 6.325,
+      "lo": 5.2711,
+      "hi": 7.5
      },
-     "price": 4,
-     "fights": 1000,
+     "price": 3.5,
+     "fights": 200,
      "conf": "high"
     },
     {
@@ -635,7 +696,7 @@
      "conf": "high"
     }
    ],
-   "why": "v x N^pow fitted in log space"
+   "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 18.72): scale n, v x N^pow"
   },
   {
    "id": "brood",
@@ -986,8 +1047,8 @@
    "id": "corrode",
    "kind": "set",
    "old": 0,
-   "value": 2.92,
-   "pow": 0.249,
+   "value": 0.0407,
+   "pow": 6.412,
    "scale": "n",
    "conf": "high",
    "pts": [
@@ -1008,19 +1069,19 @@
     {
      "key": "corrode=1",
      "n": 1,
-     "w": 2,
-     "W": 2.9155,
+     "w": 1,
+     "W": 0.0407,
      "ci": {
-      "m": 2.9155,
-      "lo": 2.6533,
-      "hi": 3.605
+      "m": 0.0407,
+      "lo": -0.095,
+      "hi": 0.285
      },
-     "price": 2.41,
+     "price": 1.64,
      "fights": 200,
      "conf": "high"
     }
    ],
-   "why": "a power curve fits its 2 N better than its 'half' scale (squared error 0 vs 1.87): scale n, v x N^pow"
+   "why": "a power curve fits its 2 N better than its 'half' scale (squared error 0 vs 2.29): scale n, v x N^pow"
   },
   {
    "id": "counterattack",
@@ -1184,6 +1245,31 @@
       "hi": 0.9731
      },
      "price": 3,
+     "fights": 200,
+     "conf": "high"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "dart",
+   "kind": "set",
+   "old": 1.81,
+   "value": 1.82,
+   "scale": "n",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "dart=2",
+     "n": 2,
+     "w": 1,
+     "W": 3.63,
+     "ci": {
+      "m": 3.63,
+      "lo": 2.6595,
+      "hi": 4.2894
+     },
+     "price": 3.6,
      "fights": 200,
      "conf": "high"
     }
@@ -1793,10 +1879,9 @@
   {
    "id": "embolden",
    "kind": "set",
-   "old": 3.2,
-   "oldPow": 0.2,
-   "value": 4.54,
-   "pow": -0.566,
+   "old": 4.7,
+   "value": 4.7,
+   "pow": -0.617,
    "scale": "n",
    "conf": "high",
    "pts": [
@@ -1804,14 +1889,14 @@
      "key": "embolden=1",
      "n": 1,
      "w": 1,
-     "W": 4.5354,
+     "W": 4.7,
      "ci": {
-      "m": 4.5354,
-      "lo": 4.351,
-      "hi": 4.9351
+      "m": 4.7,
+      "lo": 4.0463,
+      "hi": 6.0313
      },
-     "price": 3.59,
-     "fights": 1000,
+     "price": 4.5,
+     "fights": 200,
      "conf": "high"
     },
     {
@@ -1829,7 +1914,7 @@
      "conf": "high"
     }
    ],
-   "why": "v x N^pow fitted in log space"
+   "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 8.03): scale n, v x N^pow"
   },
   {
    "id": "encore",
@@ -1857,27 +1942,48 @@
    "why": ""
   },
   {
+   "id": "endurance",
+   "kind": "same",
+   "old": 2.79,
+   "fit": 2.79,
+   "pts": [
+    {
+     "key": "endurance=1",
+     "n": 1,
+     "w": 1,
+     "W": 2.7901,
+     "ci": {
+      "m": 2.7901,
+      "lo": 2.2349,
+      "hi": 3.3238
+     },
+     "price": 2.5,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "enfeeble",
    "kind": "set",
-   "old": 2.1,
-   "oldPow": 0.2,
-   "value": 1.81,
-   "pow": 0.477,
+   "old": 3.46,
+   "value": 3.46,
+   "pow": -0.455,
    "scale": "n",
    "conf": "high",
    "pts": [
     {
      "key": "enfeeble=1",
      "n": 1,
-     "w": 2,
-     "W": 1.8114,
+     "w": 1,
+     "W": 3.455,
      "ci": {
-      "m": 1.8114,
-      "lo": 1.5298,
-      "hi": 2.2054
+      "m": 3.455,
+      "lo": 2.8059,
+      "hi": 4.0386
      },
-     "price": 2.5,
-     "fights": 1000,
+     "price": 2.8,
+     "fights": 200,
      "conf": "high"
     },
     {
@@ -1895,7 +2001,7 @@
      "conf": "high"
     }
    ],
-   "why": "v x N^pow fitted in log space"
+   "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 4.28): scale n, v x N^pow"
   },
   {
    "id": "esprit",
@@ -2262,6 +2368,81 @@
     }
    ],
    "why": "a power curve fits its 2 N better than its 'half' scale (squared error 0 vs 10.3): scale n, v x N^pow"
+  },
+  {
+   "id": "fireBlast",
+   "kind": "same",
+   "old": 4.42,
+   "fit": 4.42,
+   "pts": [
+    {
+     "key": "fireBlast=1",
+     "n": 1,
+     "w": 1,
+     "W": 4.4183,
+     "ci": {
+      "m": 4.4183,
+      "lo": 3.9571,
+      "hi": 5.73
+     },
+     "price": 4.5,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
+   "id": "fireDart",
+   "kind": "set",
+   "old": 0.52,
+   "value": 0.56,
+   "scale": "n",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "fireDart=3",
+     "n": 3,
+     "w": 1,
+     "W": 1.7486,
+     "ci": {
+      "m": 1.7486,
+      "lo": 0.8815,
+      "hi": 2.5556
+     },
+     "price": 2.1,
+     "fights": 400,
+     "conf": "medium"
+    },
+    {
+     "key": "fireDart=5",
+     "n": 5,
+     "w": 1,
+     "W": 2.594,
+     "ci": {
+      "m": 2.594,
+      "lo": 1.9096,
+      "hi": 3.0503
+     },
+     "price": 3.5,
+     "fights": 400,
+     "conf": "high"
+    },
+    {
+     "key": "fireDart=4",
+     "n": 4,
+     "w": 1,
+     "W": 2.4361,
+     "ci": {
+      "m": 2.4361,
+      "lo": 1.7018,
+      "hi": 2.95
+     },
+     "price": 2.8,
+     "fights": 400,
+     "conf": "high"
+    }
+   ],
+   "why": "least squares over 3 N"
   },
   {
    "id": "fireball",
@@ -2708,6 +2889,28 @@
    ]
   },
   {
+   "id": "gorge",
+   "kind": "same",
+   "old": 3.99,
+   "fit": 3.99,
+   "pts": [
+    {
+     "key": "gorge=1",
+     "n": 1,
+     "w": 1,
+     "W": 3.9883,
+     "ci": {
+      "m": 3.9883,
+      "lo": 2.8566,
+      "hi": 5.0474
+     },
+     "price": 1,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "greaterPoison",
    "kind": "set",
    "old": 0.39,
@@ -2758,10 +2961,9 @@
   {
    "id": "harden",
    "kind": "set",
-   "old": 2,
-   "oldPow": 0.2,
-   "value": 1.31,
-   "pow": 0.223,
+   "old": 3.02,
+   "value": 3.02,
+   "pow": -0.978,
    "scale": "n",
    "conf": "high",
    "pts": [
@@ -2769,15 +2971,15 @@
      "key": "harden=1",
      "n": 1,
      "w": 1,
-     "W": 1.3115,
+     "W": 3.0165,
      "ci": {
-      "m": 1.3115,
-      "lo": 0.6408,
-      "hi": 1.8449
+      "m": 3.0165,
+      "lo": 2.3131,
+      "hi": 3.9771
      },
-     "price": 2,
-     "fights": 1000,
-     "conf": "medium"
+     "price": 3,
+     "fights": 200,
+     "conf": "high"
     },
     {
      "key": "harden=2",
@@ -2794,14 +2996,14 @@
      "conf": "high"
     }
    ],
-   "why": "v x N^pow fitted in log space"
+   "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 4.5): scale n, v x N^pow"
   },
   {
    "id": "haste",
    "kind": "set",
-   "old": 3,
-   "value": 2.57,
-   "scale": "half",
+   "old": 2.08,
+   "value": 2.32,
+   "scale": "n",
    "conf": "high",
    "pts": [
     {
@@ -2817,9 +3019,23 @@
      "price": 2.55,
      "fights": 200,
      "conf": "high"
+    },
+    {
+     "key": "haste=1",
+     "n": 1,
+     "w": 1,
+     "W": 2.076,
+     "ci": {
+      "m": 2.076,
+      "lo": 1.2336,
+      "hi": 2.8687
+     },
+     "price": 1.5,
+     "fights": 400,
+     "conf": "medium"
     }
    ],
-   "why": ""
+   "why": "least squares over 2 N"
   },
   {
    "id": "healing",
@@ -2964,9 +3180,9 @@
   {
    "id": "hibernate",
    "kind": "kept",
-   "old": 0.95,
-   "fit": -0.36,
-   "note": "reads nothing on the vanilla carriers (-0.36 <= 0.3): kept",
+   "old": 0.9,
+   "fit": 0.09,
+   "note": "reads nothing on the vanilla carriers (0.09 <= 0.3): kept",
    "pts": [
     {
      "key": "hibernate",
@@ -2981,6 +3197,20 @@
      "price": -1.86,
      "fights": 200,
      "conf": "high"
+    },
+    {
+     "key": "hibernate=1",
+     "n": 1,
+     "w": 1,
+     "W": 0.8974,
+     "ci": {
+      "m": 0.8974,
+      "lo": 0.2111,
+      "hi": 1.8186
+     },
+     "price": 0.5,
+     "fights": 400,
+     "conf": "medium"
     }
    ]
   },
@@ -3043,8 +3273,8 @@
   {
    "id": "huge",
    "kind": "set",
-   "old": -1,
-   "value": 0,
+   "old": -2.59,
+   "value": -1.29,
    "scale": "fixed",
    "conf": "high",
    "pts": [
@@ -3061,9 +3291,23 @@
      "price": -1,
      "fights": 700,
      "conf": "high"
+    },
+    {
+     "key": "huge=1",
+     "n": 1,
+     "w": 1,
+     "W": -2.5855,
+     "ci": {
+      "m": -2.5855,
+      "lo": -3.622,
+      "hi": -1.997
+     },
+     "price": -1,
+     "fights": 1400,
+     "conf": "medium"
     }
    ],
-   "why": ""
+   "why": "least squares over 2 N"
   },
   {
    "id": "hunter",
@@ -3196,6 +3440,46 @@
    "why": ""
   },
   {
+   "id": "iceDart",
+   "kind": "set",
+   "old": 2.11,
+   "value": 2.76,
+   "pow": 0.612,
+   "scale": "n",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "iceDart=1",
+     "n": 1,
+     "w": 1,
+     "W": 2.7626,
+     "ci": {
+      "m": 2.7626,
+      "lo": 2.15,
+      "hi": 3.4986
+     },
+     "price": 3,
+     "fights": 400,
+     "conf": "high"
+    },
+    {
+     "key": "iceDart=2",
+     "n": 2,
+     "w": 1,
+     "W": 4.2231,
+     "ci": {
+      "m": 4.2231,
+      "lo": 3.5879,
+      "hi": 5.2544
+     },
+     "price": 6,
+     "fights": 200,
+     "conf": "high"
+    }
+   ],
+   "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 0.34): scale n, v x N^pow"
+  },
+  {
    "id": "illuminate",
    "kind": "set",
    "old": 0.2,
@@ -3262,6 +3546,28 @@
      },
      "price": 0.3,
      "fights": 1000,
+     "conf": "high"
+    }
+   ]
+  },
+  {
+   "id": "ink",
+   "kind": "same",
+   "old": 0.2,
+   "fit": 0.2,
+   "pts": [
+    {
+     "key": "ink=1",
+     "n": 1,
+     "w": 1,
+     "W": 0.1983,
+     "ci": {
+      "m": 0.1983,
+      "lo": -0.1018,
+      "hi": 0.6807
+     },
+     "price": 1,
+     "fights": 200,
      "conf": "high"
     }
    ]
@@ -3580,9 +3886,9 @@
   {
    "id": "leader",
    "kind": "kept",
-   "old": 0.1,
-   "fit": -0.1,
-   "note": "reads nothing on the vanilla carriers (-0.1 <= 0.3): kept",
+   "old": 0.16,
+   "fit": -0.09,
+   "note": "reads nothing on the vanilla carriers (-0.09 <= 0.3): kept",
    "pts": [
     {
      "key": "leader",
@@ -3593,6 +3899,20 @@
       "m": -0.1036,
       "lo": -0.4694,
       "hi": 0
+     },
+     "price": 0.1,
+     "fights": 200,
+     "conf": "high"
+    },
+    {
+     "key": "leader=1",
+     "n": 1,
+     "w": 1,
+     "W": 0.1629,
+     "ci": {
+      "m": 0.1629,
+      "lo": 0.0335,
+      "hi": 0.5067
      },
      "price": 0.1,
      "fights": 200,
@@ -4194,23 +4514,23 @@
    "id": "offspring",
    "kind": "set",
    "old": 0,
-   "value": 0.8,
+   "value": 0.54,
    "scale": "fixed",
-   "conf": "high",
+   "conf": "medium",
    "pts": [
     {
      "key": "offspring=1",
      "n": 1,
      "w": 5,
-     "W": 0.8004,
+     "W": 0.5444,
      "ci": {
-      "m": 0.8004,
-      "lo": 0.429,
-      "hi": 1.204
+      "m": 0.5444,
+      "lo": -0.2074,
+      "hi": 1.3248
      },
-     "price": 0.365,
-     "fights": 1000,
-     "conf": "high"
+     "price": 0.38,
+     "fights": 200,
+     "conf": "medium"
     }
    ],
    "why": ""
@@ -4767,6 +5087,28 @@
    "note": "poison=3: measured 6.26 [5.92, 7.61], the canon curve gives 6.59 (kept: two canon points fix the curve)"
   },
   {
+   "id": "poisonArrow",
+   "kind": "same",
+   "old": 3.37,
+   "fit": 3.37,
+   "pts": [
+    {
+     "key": "poisonArrow=2",
+     "n": 2,
+     "w": 1,
+     "W": 6.7471,
+     "ci": {
+      "m": 6.7471,
+      "lo": 5.5381,
+      "hi": 7.9828
+     },
+     "price": 6.09,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "poisonBarbs",
    "kind": "set",
    "old": 2.9,
@@ -4808,6 +5150,28 @@
    "why": "v x N^pow fitted in log space"
   },
   {
+   "id": "poisonBlast",
+   "kind": "same",
+   "old": 2.97,
+   "fit": 2.97,
+   "pts": [
+    {
+     "key": "poisonBlast=1",
+     "n": 1,
+     "w": 1,
+     "W": 2.9712,
+     "ci": {
+      "m": 2.9712,
+      "lo": 2.4318,
+      "hi": 3.8066
+     },
+     "price": 3,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "poisonBolt",
    "kind": "set",
    "old": 3.1,
@@ -4831,6 +5195,28 @@
     }
    ],
    "why": ""
+  },
+  {
+   "id": "poisonDart",
+   "kind": "same",
+   "old": 2.12,
+   "fit": 2.12,
+   "pts": [
+    {
+     "key": "poisonDart=3",
+     "n": 3,
+     "w": 1,
+     "W": 6.3575,
+     "ci": {
+      "m": 6.3575,
+      "lo": 5.178,
+      "hi": 7.6904
+     },
+     "price": 2.4,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
   },
   {
    "id": "poisonPowder",
@@ -4876,8 +5262,8 @@
   {
    "id": "pounce",
    "kind": "set",
-   "old": 1.56,
-   "oldPow": 0.92,
+   "old": 1.55,
+   "oldPow": 0.93,
    "value": 1.55,
    "pow": 0.929,
    "scale": "n",
@@ -4954,7 +5340,7 @@
      "conf": "high"
     }
    ],
-   "why": "2026-10-31 (SKILL2): the canon point pounce 2 = 2.95 kept (2.95); the curve v x N^pow refitted through it from pounce=3 4.87 [4.04, 6.22]; pounce=5 8.17 [6.62, 9.87]; pounce=6 7.84 [7.35, 8.9]; pounce=1 1.65 [1.05, 2.15]; pounce=4 6.53 [5.32, 8.04] (was n pow 0.92, which gave 4.29 / 6.86 / 8.11 / 1.56 / 5.58)"
+   "why": "2026-10-31 (SKILL2): the canon point pounce 2 = 2.95 kept (2.95); the curve v x N^pow refitted through it from pounce=3 4.87 [4.04, 6.22]; pounce=5 8.17 [6.62, 9.87]; pounce=6 7.84 [7.35, 8.9]; pounce=1 1.65 [1.05, 2.15]; pounce=4 6.53 [5.32, 8.04] (was n pow 0.93, which gave 4.31 / 6.92 / 8.2 / 1.55 / 5.63)"
   },
   {
    "id": "prayer",
@@ -5914,6 +6300,72 @@
    ]
   },
   {
+   "id": "serratedArrow",
+   "kind": "same",
+   "old": 3.81,
+   "fit": 3.81,
+   "pts": [
+    {
+     "key": "serratedArrow=2",
+     "n": 2,
+     "w": 1,
+     "W": 7.6208,
+     "ci": {
+      "m": 7.6208,
+      "lo": 6.5239,
+      "hi": 8.8479
+     },
+     "price": 7.35,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
+   "id": "serratedDart",
+   "kind": "same",
+   "old": 1.44,
+   "fit": 1.44,
+   "pts": [
+    {
+     "key": "serratedDart=3",
+     "n": 3,
+     "w": 1,
+     "W": 4.3316,
+     "ci": {
+      "m": 4.3316,
+      "lo": 3.7853,
+      "hi": 5.5173
+     },
+     "price": 2.7,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
+   "id": "sharpen",
+   "kind": "same",
+   "old": 1.49,
+   "fit": 1.49,
+   "pts": [
+    {
+     "key": "sharpen=2",
+     "n": 2,
+     "w": 1,
+     "W": 2.9712,
+     "ci": {
+      "m": 2.9712,
+      "lo": 2.3219,
+      "hi": 3.9674
+     },
+     "price": 4,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "shatter",
    "kind": "set",
    "old": 0,
@@ -6017,6 +6469,28 @@
     }
    ],
    "why": "least squares over 2 N"
+  },
+  {
+   "id": "shockBlast",
+   "kind": "same",
+   "old": 7.82,
+   "fit": 7.82,
+   "pts": [
+    {
+     "key": "shockBlast=1",
+     "n": 1,
+     "w": 1,
+     "W": 7.815,
+     "ci": {
+      "m": 7.815,
+      "lo": 6.5082,
+      "hi": 9.1181
+     },
+     "price": 4.5,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
   },
   {
    "id": "siege",
@@ -6163,7 +6637,7 @@
    "id": "sonar",
    "kind": "set",
    "old": 2,
-   "value": 0.66,
+   "value": 0.57,
    "scale": "half",
    "conf": "high",
    "pts": [
@@ -6180,9 +6654,23 @@
      "price": 0.58,
      "fights": 200,
      "conf": "high"
+    },
+    {
+     "key": "sonar=1",
+     "n": 1,
+     "w": 1,
+     "W": 0.3965,
+     "ci": {
+      "m": 0.3965,
+      "lo": 0.0777,
+      "hi": 1.1381
+     },
+     "price": 0.66,
+     "fights": 200,
+     "conf": "high"
     }
    ],
-   "why": ""
+   "why": "least squares over 2 N"
   },
   {
    "id": "speed",
@@ -6669,6 +7157,28 @@
    ]
   },
   {
+   "id": "temper",
+   "kind": "same",
+   "old": 1.36,
+   "fit": 1.36,
+   "pts": [
+    {
+     "key": "temper=2",
+     "n": 2,
+     "w": 1,
+     "W": 2.7252,
+     "ci": {
+      "m": 2.7252,
+      "lo": 2.0438,
+      "hi": 3.3478
+     },
+     "price": 3,
+     "fights": 400,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "thanatosis",
    "kind": "set",
    "old": 2,
@@ -6872,6 +7382,45 @@
      "conf": "high"
     }
    ]
+  },
+  {
+   "id": "tiny",
+   "kind": "set",
+   "old": 2.44,
+   "value": 1.82,
+   "scale": "fixed",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "tiny=1",
+     "n": 1,
+     "w": 1,
+     "W": 2.4361,
+     "ci": {
+      "m": 2.4361,
+      "lo": 1.6885,
+      "hi": 3.0988
+     },
+     "price": 1,
+     "fights": 400,
+     "conf": "high"
+    },
+    {
+     "key": "tiny",
+     "n": true,
+     "w": 2,
+     "W": 1.5144,
+     "ci": {
+      "m": 1.5144,
+      "lo": 0.1689,
+      "hi": 2.7435
+     },
+     "price": 2.44,
+     "fights": 200,
+     "conf": "low"
+    }
+   ],
+   "why": "least squares over 2 N"
   },
   {
    "id": "tornado",
@@ -7299,6 +7848,28 @@
    "why": ""
   },
   {
+   "id": "waterBlast",
+   "kind": "same",
+   "old": 3.89,
+   "fit": 3.89,
+   "pts": [
+    {
+     "key": "waterBlast=1",
+     "n": 1,
+     "w": 1,
+     "W": 3.8925,
+     "ci": {
+      "m": 3.8925,
+      "lo": 2.9085,
+      "hi": 4.2669
+     },
+     "price": 3,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "wave",
    "kind": "set",
    "old": 2,
@@ -7638,6 +8209,31 @@
       "hi": 2.7127
      },
      "price": 2.79,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
+   "id": "spawner",
+   "kind": "set",
+   "old": 1,
+   "mult": 1.03,
+   "pts": [
+    {
+     "key": "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
+     "n": {
+      "defId": "anadromous-fry",
+      "count": 1
+     },
+     "w": 2,
+     "W": 12.326,
+     "ci": {
+      "m": 12.326,
+      "lo": 9.7003,
+      "hi": 14.8833
+     },
+     "price": 12,
      "fights": 200,
      "conf": "high"
     }

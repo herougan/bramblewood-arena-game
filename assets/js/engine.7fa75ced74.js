@@ -41,7 +41,7 @@ function bloomOdds(v){ if(!obj(v)) return 0; const w = (Array.isArray(v.when) ? 
 const BLOOM_CHAIN_Q = 0.43;
 function bloomChainOdds(v){ const p = bloomOdds(v), q = BLOOM_CHAIN_Q; return r2(p * (1 + q + q * q)); }
 function bloomBodyMult(effects){ const e = XP(effects) || {}; return r2((e.bloomCopy ? 1 + bloomChainOdds(e.bloomCopy) : 1) * offspringBodyMult(e)); }
-const OFFSPRING_COPY = 0.02;
+const OFFSPRING_COPY = 0.03;
 function offspringBodyMult(effects){ const v = effects && effects.offspring; if(!v) return 1; const n = v === true ? 1 : Math.min(6, Math.max(0, Number(v) || 0)); return r2(1 + OFFSPRING_COPY * n); }
 const ENG30_GROUND = (()=>{ const REGEN = 2.3, UNITS = 3, r1 = x=> Math.round(x * 10) / 10;
   return Object.freeze({regen: REGEN, units: UNITS, consecration: Object.freeze({share: 0.5, value: r1(REGEN * UNITS * 0.5)}), desecration: Object.freeze({share: 0.85, value: r1(REGEN * UNITS * 0.85)})}); })();
@@ -141,7 +141,7 @@ function nV3(base, L){ return r2(base + 2 * Math.max(0, Number(L) || 0)); }
 const CAP2_S_SCALE = 0.5;
 function cap2SOf(S, cfg){ const k = cfg && cfg.cap2SScale != null ? +cfg.cap2SScale : CAP2_S_SCALE, v = (+S || 0) * k; return v * Math.abs(v); }
 function productScore(A, H, S, cfg){ A = +A || 0; H = +H || 0; return A * H + cap2SOf(S, cfg); }
-const MISS_MULT_BY = {flying: 1.19, evasive: 1.18, shadow: 1.1, swift: 1.23  };
+const MISS_MULT_BY = {flying: 1.38  , evasive: 1.18, shadow: 1.1, swift: 1.23  };
 function cap2Limit(N, cfg){ const k = cfg && cfg.cap2Mult != null ? +cfg.cap2Mult : DEFAULTS.cap2Mult; return (N / 3) * (N / 3) * k; }
 const TEMPO_CAP2_MULT = 0.85, TEMPO_CAP2_RANK = 'rare', TEMPO_CAP2_MAX_WAIT = 1;
 function tempoCap2Mult(d, cfg){ if(!d) return 1; const k = cfg && cfg.tempoCap2Mult != null ? +cfg.tempoCap2Mult : TEMPO_CAP2_MULT;

@@ -1,0 +1,846 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-12T18:32:49.113Z",
+ "finished": "2026-12-12T18:32:51.245Z",
+ "durationSec": 2.1,
+ "args": [
+  "--dry"
+ ],
+ "head": "696995c38",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "c899bf0e39",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 765,
+  "pushed out": 86,
+  "rule-clean": 45,
+  "flagged": 41,
+  "out of play (not touched)": 6,
+  "outside before (left)": 96,
+  "applied": 0
+ },
+ "changed": [
+  {
+   "id": "mayfly-dancer",
+   "field": "attack/health (dry)",
+   "old": "1/6",
+   "new": "1/7",
+   "kind": "lift"
+  },
+  {
+   "id": "gloomcanopy-harpy",
+   "field": "attack/health (dry)",
+   "old": "5/15",
+   "new": "4/14",
+   "kind": "trim"
+  },
+  {
+   "id": "crimson-wing-duelmaster",
+   "field": "attack/health (dry)",
+   "old": "4/12",
+   "new": "3/12",
+   "kind": "trim"
+  },
+  {
+   "id": "ford-crane",
+   "field": "attack/health (dry)",
+   "old": "4/11",
+   "new": "3/11",
+   "kind": "trim"
+  },
+  {
+   "id": "tsetse-drainer",
+   "field": "attack/health (dry)",
+   "old": "3/9",
+   "new": "2/9",
+   "kind": "trim"
+  },
+  {
+   "id": "ash-cloud-condor",
+   "field": "attack/health (dry)",
+   "old": "4/10",
+   "new": "4/8",
+   "kind": "trim"
+  },
+  {
+   "id": "cobalt-talon-captain",
+   "field": "attack/health (dry)",
+   "old": "3/11",
+   "new": "3/9",
+   "kind": "trim"
+  },
+  {
+   "id": "ford-black-stork",
+   "field": "attack/health (dry)",
+   "old": "3/10",
+   "new": "3/8",
+   "kind": "trim"
+  },
+  {
+   "id": "great-skua",
+   "field": "attack/health (dry)",
+   "old": "3/7",
+   "new": "3/5",
+   "kind": "trim"
+  },
+  {
+   "id": "hooded-pitohui",
+   "field": "attack/health (dry)",
+   "old": "3/10",
+   "new": "3/8",
+   "kind": "trim"
+  },
+  {
+   "id": "lantern-bearer",
+   "field": "attack/health (dry)",
+   "old": "3/7",
+   "new": "3/5",
+   "kind": "trim"
+  },
+  {
+   "id": "long-billed-starthroat",
+   "field": "attack/health (dry)",
+   "old": "3/12",
+   "new": "3/10",
+   "kind": "trim"
+  },
+  {
+   "id": "mangrove-kingfisher",
+   "field": "attack/health (dry)",
+   "old": "2/9",
+   "new": "2/7",
+   "kind": "trim"
+  },
+  {
+   "id": "nectar-sipper",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "pond-paddler",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "snow-owl-sentinel",
+   "field": "attack/health (dry)",
+   "old": "4/10",
+   "new": "4/8",
+   "kind": "trim"
+  },
+  {
+   "id": "sunfeather-nectar-steward",
+   "field": "attack/health (dry)",
+   "old": "3/12",
+   "new": "3/10",
+   "kind": "trim"
+  },
+  {
+   "id": "sunfeather-scout",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "thorn-shrike",
+   "field": "attack/health (dry)",
+   "old": "3/7",
+   "new": "3/5",
+   "kind": "trim"
+  },
+  {
+   "id": "truce-swan",
+   "field": "attack/health (dry)",
+   "old": "3/12",
+   "new": "3/10",
+   "kind": "trim"
+  },
+  {
+   "id": "anhinga-spearbird",
+   "field": "attack/health (dry)",
+   "old": "2/9",
+   "new": "2/8",
+   "kind": "trim"
+  },
+  {
+   "id": "burrowing-owl",
+   "field": "attack/health (dry)",
+   "old": "3/9",
+   "new": "3/8",
+   "kind": "trim"
+  },
+  {
+   "id": "cave-flitter",
+   "field": "attack/health (dry)",
+   "old": "2/3",
+   "new": "2/2",
+   "kind": "trim"
+  },
+  {
+   "id": "cobalt-talon-honour-guard",
+   "field": "attack/health (dry)",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim"
+  },
+  {
+   "id": "cobalt-talon-skirmisher",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/4",
+   "kind": "trim"
+  },
+  {
+   "id": "cormorant",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/4",
+   "kind": "trim"
+  },
+  {
+   "id": "crimson-wing-duelist-cadet",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/4",
+   "kind": "trim"
+  },
+  {
+   "id": "dawn-bellringer",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/4",
+   "kind": "trim"
+  },
+  {
+   "id": "eagle-diver",
+   "field": "attack/health (dry)",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim"
+  },
+  {
+   "id": "echo-screecher",
+   "field": "attack/health (dry)",
+   "old": "3/7",
+   "new": "3/6",
+   "kind": "trim"
+  },
+  {
+   "id": "field-crow",
+   "field": "attack/health (dry)",
+   "old": "2/4",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "glintsnatch-magpie",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/4",
+   "kind": "trim"
+  },
+  {
+   "id": "golden-eagle-diver",
+   "field": "attack/health (dry)",
+   "old": "2/7",
+   "new": "2/6",
+   "kind": "trim"
+  },
+  {
+   "id": "great-horned-owl",
+   "field": "attack/health (dry)",
+   "old": "4/13",
+   "new": "4/12",
+   "kind": "trim"
+  },
+  {
+   "id": "honeyjoe-brewer",
+   "field": "attack/health (dry)",
+   "old": "2/4",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "hummingbird-needler",
+   "field": "attack/health (dry)",
+   "old": "2/4",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "mallard-marauder",
+   "field": "attack/health (dry)",
+   "old": "2/7",
+   "new": "2/6",
+   "kind": "trim"
+  },
+  {
+   "id": "nene-goose",
+   "field": "attack/health (dry)",
+   "old": "3/12",
+   "new": "3/11",
+   "kind": "trim"
+  },
+  {
+   "id": "oystercatcher",
+   "field": "attack/health (dry)",
+   "old": "2/9",
+   "new": "2/8",
+   "kind": "trim"
+  },
+  {
+   "id": "petal-fletcher",
+   "field": "attack/health (dry)",
+   "old": "1/4",
+   "new": "1/3",
+   "kind": "trim"
+  },
+  {
+   "id": "shell-drop-gull",
+   "field": "attack/health (dry)",
+   "old": "2/4",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "static-bat",
+   "field": "attack/health (dry)",
+   "old": "2/7",
+   "new": "2/6",
+   "kind": "trim"
+  },
+  {
+   "id": "stonedrop-vulture",
+   "field": "attack/health (dry)",
+   "old": "8/12",
+   "new": "8/11",
+   "kind": "trim"
+  },
+  {
+   "id": "talon-archer",
+   "field": "attack/health (dry)",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim"
+  },
+  {
+   "id": "upside-down-bat",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/4",
+   "kind": "trim"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "paper-wasp",
+   "why": "2/5 -> 2/7 proposed (lift): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/5",
+    "to": "2/7",
+    "kind": "lift",
+    "useBefore": 0.62,
+    "useNow": 0.53,
+    "useAfter": 0.62
+   }
+  },
+  {
+   "id": "greyplume-fledgling",
+   "why": "2/4 -> 1/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/4",
+    "to": "1/5",
+    "kind": "trim",
+    "useBefore": 0.99,
+    "useNow": 1.15,
+    "useAfter": 0.92
+   }
+  },
+  {
+   "id": "violet-vane-fletcher",
+   "why": "2/4 -> 1/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/4",
+    "to": "1/5",
+    "kind": "trim",
+    "useBefore": 0.99,
+    "useNow": 1.15,
+    "useAfter": 0.92
+   }
+  },
+  {
+   "id": "gold-throated-acolyte",
+   "why": "3/12 -> 3/9 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "3/12",
+    "to": "3/9",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.11,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "green-backed-firecrown",
+   "why": "4/13 -> 4/10 proposed (trim): 3 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/13",
+    "to": "4/10",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.11,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "ossuary-lammergeier",
+   "why": "4/10 -> 3/10 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/10",
+    "to": "3/10",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.1,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "owl-sentinel",
+   "why": "3/11 -> 3/8 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js); 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "3/11",
+    "to": "3/8",
+    "kind": "trim",
+    "useBefore": 1,
+    "useNow": 1.13,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "sunfeather-gatewarden",
+   "why": "3/12 -> 3/9 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "3/12",
+    "to": "3/9",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.12,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "sunfeather-matriarch",
+   "why": "5/18 -> 5/15 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "5/18",
+    "to": "5/15",
+    "kind": "trim",
+    "useBefore": 0.95,
+    "useNow": 1.08,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "sunspire-high-cantor",
+   "why": "5/16 -> 5/13 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "5/16",
+    "to": "5/13",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.1,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "sunspire-sky-sovereign",
+   "why": "4/14 -> 4/11 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "4/14",
+    "to": "4/11",
+    "kind": "trim",
+    "useBefore": 0.95,
+    "useNow": 1.08,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "truce-heron",
+   "why": "3/15 -> 3/12 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "3/15",
+    "to": "3/12",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.11,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "barrow-leech-bat",
+   "why": "3/9 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/9",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.11,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "cave-swiftlet",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.11,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "crimson-wing-drumcaller",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.06,
+    "useAfter": 0.95
+   }
+  },
+  {
+   "id": "dominion-nestguard",
+   "why": "3/9 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/9",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.08,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "duckling-squadron",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.98,
+    "useNow": 1.12,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "gold-throat-elder",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.93,
+    "useNow": 1.06,
+    "useAfter": 0.95
+   }
+  },
+  {
+   "id": "mirror-moth",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.95,
+    "useNow": 1.1,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "sunfeather-viceroy",
+   "why": "4/12 -> 4/10 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/12",
+    "to": "4/10",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.06,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "sunspire-choirmother",
+   "why": "3/9 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/9",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.07,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "sunspire-chorister",
+   "why": "4/11 -> 4/9 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/11",
+    "to": "4/9",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.05,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "sunspire-envoy",
+   "why": "3/9 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/9",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.09,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "sunspire-skyguide",
+   "why": "4/11 -> 4/9 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/11",
+    "to": "4/9",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.06,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "swarm-matriarch",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.11,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "swordbill-challenger",
+   "why": "3/9 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/9",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.93,
+    "useNow": 1.07,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "tax-collector-teal",
+   "why": "3/9 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/9",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.08,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "voidfeather-scout",
+   "why": "3/8 -> 3/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/6",
+    "kind": "trim",
+    "useBefore": 0.95,
+    "useNow": 1.09,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "andean-hillstar",
+   "why": "2/6 -> 2/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.93,
+    "useNow": 1.02,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "arctic-tern",
+   "why": "3/8 -> 3/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/8",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.06,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "bee-forager",
+   "why": "0/7 -> 0/6 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js)",
+   "proposal": {
+    "from": "0/7",
+    "to": "0/6",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.07,
+    "useAfter": 0.95
+   }
+  },
+  {
+   "id": "eagle-owl-quartermaster",
+   "why": "2/8 -> 2/7 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js)",
+   "proposal": {
+    "from": "2/8",
+    "to": "2/7",
+    "kind": "trim",
+    "useBefore": 0.93,
+    "useNow": 1.03,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "ford-kingfisher",
+   "why": "2/6 -> 2/5 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.95,
+    "useNow": 1.05,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "gannet-nestweaver",
+   "why": "2/6 -> 2/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.91,
+    "useNow": 1.05,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "gull-thief",
+   "why": "1/5 -> 1/4 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js)",
+   "proposal": {
+    "from": "1/5",
+    "to": "1/4",
+    "kind": "trim",
+    "useBefore": 0.89,
+    "useNow": 1.01,
+    "useAfter": 0.9
+   }
+  },
+  {
+   "id": "hawk-arrowkeeper",
+   "why": "2/4 -> 2/3 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js)",
+   "proposal": {
+    "from": "2/4",
+    "to": "2/3",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.06,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "monarch-wingblade",
+   "why": "2/6 -> 2/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.02,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "red-billed-chough",
+   "why": "2/7 -> 2/6 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js)",
+   "proposal": {
+    "from": "2/7",
+    "to": "2/6",
+    "kind": "trim",
+    "useBefore": 0.89,
+    "useNow": 1,
+    "useAfter": 0.94
+   }
+  },
+  {
+   "id": "sunthroat-courier",
+   "why": "2/6 -> 2/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.9,
+    "useNow": 1.04,
+    "useAfter": 0.95
+   }
+  },
+  {
+   "id": "vampire-bat",
+   "why": "2/6 -> 2/5 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.9,
+    "useNow": 1.01,
+    "useAfter": 0.95
+   }
+  },
+  {
+   "id": "bee-drone",
+   "why": "held: RECOST1-5 (owner: hold them) (1/4, use 1.07)",
+   "proposal": null
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-13-0232.json"
+}
