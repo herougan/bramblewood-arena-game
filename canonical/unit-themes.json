@@ -2386,7 +2386,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 4,
-    "health": 13,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -3220,7 +3220,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": [
      "poison"
@@ -4625,7 +4625,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -6239,7 +6239,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 3,
+    "health": 2,
     "dmg": "physical",
     "resist": []
    },
@@ -6297,7 +6297,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -7258,14 +7258,14 @@
    "animalGroup": "duck",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -7320,7 +7320,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -8922,7 +8922,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -9288,7 +9288,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "reef-ocean"
+    "reef-ocean",
+    "river"
    ],
    "family": "fish",
    "sub": "Fish",
@@ -9297,8 +9298,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 3,
+   "firstMap": 14,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -9327,11 +9328,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m2": 3
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coral Reef",
+    "biome": "type Coral Reef; fights mostly on river",
     "family": "species Fish",
     "faction": "hunter type / name",
     "manual": "cards.json species says Cnidarian; a moray is an eel"
@@ -9544,7 +9547,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -10375,7 +10378,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 10,
+    "health": 8,
     "dmg": "heat",
     "resist": []
    },
@@ -11320,7 +11323,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 9,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -11538,8 +11541,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -12949,8 +12952,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -13797,8 +13800,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -15736,8 +15739,7 @@
      "m1": 8,
      "mb": 1,
      "mp": 2,
-     "m2": 3,
-     "muc": 3
+     "m2": 2
     }
    },
    "source": null,
@@ -15992,14 +15994,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 0,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 4,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -16035,14 +16037,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 0,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 4,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -16085,7 +16087,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 0,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -16121,14 +16123,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 2,
     "attack": 3,
-    "health": 12,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -16177,14 +16179,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 0,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 4,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -16232,7 +16234,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -16283,8 +16285,8 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -16340,7 +16342,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -16392,7 +16394,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -16443,8 +16445,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -16550,8 +16552,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -17473,7 +17475,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -18428,7 +18430,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -19699,7 +19701,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -19951,7 +19953,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -20050,8 +20052,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -20280,7 +20282,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -21252,7 +21254,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -21296,14 +21298,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -21343,14 +21345,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -21401,7 +21403,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -21507,7 +21509,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -21561,8 +21563,8 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -21768,7 +21770,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 3,
-    "health": 15,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -24025,14 +24027,14 @@
    "animalGroup": "vulture",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 26,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 8,
-    "health": 12,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -24688,14 +24690,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -25723,7 +25725,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 14,
     "dmg": "physical",
     "resist": []
@@ -26246,8 +26248,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 0,
-    "health": 7,
+    "attack": 1,
+    "health": 2,
     "dmg": "physical",
     "resist": []
    },
@@ -27136,14 +27138,14 @@
    "animalGroup": "crow",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -27394,7 +27396,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -27666,14 +27668,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -27784,7 +27786,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -30037,7 +30039,7 @@
     "fights": {
      "mw": 6,
      "mu": 8,
-     "m2": 3,
+     "m2": 4,
      "mz": 4,
      "muc": 13
     }
@@ -30443,7 +30445,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 6,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -32029,8 +32031,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 5,
+    "attack": 3,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -34110,8 +34112,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -34547,7 +34549,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 10,
     "dmg": "physical",
     "resist": []
@@ -35936,7 +35938,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -36215,7 +36217,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -37063,7 +37065,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -37961,8 +37963,8 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -39043,7 +39045,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -39323,7 +39325,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -39814,7 +39816,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -40712,7 +40714,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -40760,14 +40762,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 0,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 4,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -40814,8 +40816,8 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -41301,7 +41303,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -41828,7 +41830,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -42643,9 +42645,7 @@
     "home": [
      "m2"
     ],
-    "fights": {
-     "m2": 3
-    }
+    "fights": {}
    },
    "source": "map",
    "why": {
@@ -43506,14 +43506,14 @@
    "animalGroup": "swift",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 3,
    "firstMap": 16,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -44291,8 +44291,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "reef-ocean",
-    "river"
+    "reef-ocean"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -44301,8 +44300,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 3,
-   "firstMap": 14,
+   "stage": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -44324,13 +44323,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "m2": 1
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Coral Reef; fights mostly on river",
+    "biome": "type Coral Reef",
     "family": "species Crustacean",
     "faction": "default"
    }
@@ -44622,8 +44619,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -44725,8 +44722,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -44829,7 +44826,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -45295,14 +45292,14 @@
    "animalGroup": "gull",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 5,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -45452,7 +45449,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "reef-ocean"
+    "reef-ocean",
+    "caves"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -45461,8 +45459,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 3,
+   "firstMap": 14,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -45484,11 +45482,14 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m2": 1,
+     "muc": 3
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coral Reef",
+    "biome": "type Coral Reef; fights mostly on caves",
     "family": "species Crustacean",
     "faction": "default"
    }
@@ -45940,7 +45941,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -46480,7 +46481,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
+    "attack": 2,
     "health": 9,
     "dmg": "physical",
     "resist": []
@@ -47928,14 +47929,14 @@
    "animalGroup": "pitohui",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 34,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -48318,8 +48319,8 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 5,
-    "health": 15,
+    "attack": 4,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -49054,7 +49055,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
@@ -49108,8 +49109,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 11,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -49153,14 +49154,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -49214,7 +49215,7 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
+    "attack": 3,
     "health": 12,
     "dmg": "physical",
     "resist": []
@@ -49263,14 +49264,14 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -49321,7 +49322,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -49372,7 +49373,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -49422,7 +49423,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 13,
     "dmg": "physical",
     "resist": []
@@ -49477,8 +49478,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 11,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -49528,8 +49529,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 12,
+    "attack": 3,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -49583,7 +49584,7 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 5,
+    "attack": 4,
     "health": 16,
     "dmg": "physical",
     "resist": []
@@ -49628,13 +49629,13 @@
    "animalGroup": "hummingbird",
    "subtype": null,
    "faction": "hummingbirds",
-   "size": "large",
+   "size": "medium",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 5,
+    "attack": 4,
     "health": 18,
     "dmg": "physical",
     "resist": []
@@ -49895,14 +49896,14 @@
    "animalGroup": "stork",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -50010,7 +50011,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -50114,7 +50115,7 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 11,
     "dmg": "physical",
     "resist": []
@@ -50452,7 +50453,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -52020,7 +52021,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -53038,8 +53039,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 3,
-    "health": 14,
+    "attack": 2,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
@@ -53067,12 +53068,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1,
-     "health": 1.56
+     "health": 1.7
     },
     "N": 29.57,
     "N2": 152.53,
     "x1": 23,
-    "x2": 42,
+    "x2": 34,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -53082,8 +53083,8 @@
      },
      "cost": 2,
      "wait": 1,
-     "attack": 5,
-     "health": 13
+     "attack": 4,
+     "health": 15
     },
     "baseSkills": [
      [
@@ -53220,8 +53221,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 11,
+    "attack": 3,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -53247,13 +53248,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.83
+     "attack": 1.5,
+     "health": 1.6
     },
     "N": 22.09,
     "N2": 85.12,
     "x1": 17,
-    "x2": 22,
+    "x2": 24,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -53264,7 +53265,7 @@
      "cost": 1,
      "wait": 1,
      "attack": 3,
-     "health": 9
+     "health": 8
     },
     "baseSkills": [
      [
@@ -53488,7 +53489,7 @@
    "animalGroup": "gull",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 13,
    "body": {
@@ -53523,7 +53524,7 @@
     "rarityStep": 2,
     "eff": {
      "attack": 2,
-     "health": 2.5
+     "health": 3.33
     },
     "N": 27.91,
     "N2": 135.89,
@@ -53539,7 +53540,7 @@
      "cost": 1,
      "wait": 2,
      "attack": 4,
-     "health": 8
+     "health": 6
     },
     "baseSkills": [
      [
@@ -55840,8 +55841,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 0,
-    "health": 14,
+    "attack": 2,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -55867,13 +55868,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": null,
-     "health": 2
+     "attack": 2,
+     "health": 4
     },
     "N": 18.1,
     "N2": 57.15,
     "x1": 14,
-    "x2": 0,
+    "x2": 16,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -55884,7 +55885,7 @@
      "cost": 1,
      "wait": 0,
      "attack": 1,
-     "health": 11
+     "health": 3
     },
     "baseSkills": [
      [
@@ -57691,8 +57692,8 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 3,
-    "health": 18,
+    "attack": 4,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -57718,13 +57719,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 2.25
+     "attack": 2,
+     "health": 2.14
     },
     "N": 34.17,
     "N2": 203.68,
     "x1": 27,
-    "x2": 54,
+    "x2": 60,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -57735,7 +57736,7 @@
      "cost": 2,
      "wait": 2,
      "attack": 4,
-     "health": 16
+     "health": 14
     },
     "baseSkills": [
      [
@@ -58381,19 +58382,19 @@
    }
   },
   {
-   "id": "elder-snapgun-shrimp",
-   "name": "Open Snapgun Shrimp",
-   "internalName": "Elder Snapgun Shrimp",
+   "id": "elder-pistol-shrimp",
+   "name": "Open Pistol Shrimp",
+   "internalName": "Elder Pistol Shrimp",
    "nameProposal": true,
    "icon": "🦐",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "veryrare",
    "biomes": [
     "reef-ocean"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
-   "animal": "pistol shrimp",
+   "animal": "shrimp",
    "animalGroup": "shrimp",
    "subtype": null,
    "faction": "wild",
@@ -58401,10 +58402,10 @@
    "stage": 4,
    "firstMap": 43,
    "body": {
-    "cost": 1,
+    "cost": 2,
     "wait": 2,
-    "attack": 3,
-    "health": 13,
+    "attack": 4,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -58423,7 +58424,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "snapgun-shrimp",
+    "of": "pistol-shrimp",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -58431,13 +58432,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 2.17
+     "attack": 1.33,
+     "health": 1.56
     },
-    "N": 27.91,
-    "N2": 135.89,
-    "x1": 22,
-    "x2": 39,
+    "N": 32.94,
+    "N2": 189.28,
+    "x1": 26,
+    "x2": 56,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -58445,10 +58446,10 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 1,
+     "cost": 2,
      "wait": 2,
-     "attack": 4,
-     "health": 12
+     "attack": 5,
+     "health": 16
     },
     "baseSkills": [
      [
@@ -58461,9 +58462,9 @@
     "mapNo": 43
    },
    "why": {
-    "biome": "Snapgun Shrimp's ground, later on The Open Blue (Map 43)",
-    "family": "from Snapgun Shrimp",
-    "faction": "from Snapgun Shrimp"
+    "biome": "Pistol Shrimp's ground, later on The Open Blue (Map 43)",
+    "family": "from Pistol Shrimp",
+    "faction": "from Pistol Shrimp"
    }
   },
   {
@@ -59682,7 +59683,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.07
+     "health": 1.33
     },
     "N": 31.71,
     "N2": 175.41,
@@ -59744,8 +59745,8 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
-    "health": 12,
+    "attack": 3,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -59773,12 +59774,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1,
-     "health": 1.09
+     "health": 1.36
     },
     "N": 30.37,
     "N2": 160.9,
     "x1": 24,
-    "x2": 48,
+    "x2": 45,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -59789,7 +59790,7 @@
      "cost": 1,
      "wait": 2,
      "attack": 5,
-     "health": 13
+     "health": 14
     },
     "baseSkills": [
      [
@@ -61450,8 +61451,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 2,
-    "health": 15,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -61478,13 +61479,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.67
+     "attack": 1.5,
+     "health": 1.5
     },
     "N": 27.11,
     "N2": 128.21,
     "x1": 21,
-    "x2": 30,
+    "x2": 36,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -61495,7 +61496,7 @@
      "cost": 2,
      "wait": 1,
      "attack": 3,
-     "health": 14
+     "health": 12
     },
     "baseSkills": [
      [
@@ -62090,8 +62091,8 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 3,
-    "health": 13,
+    "attack": 4,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -62118,13 +62119,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 2.17
+     "attack": 2,
+     "health": 2
     },
     "N": 27.91,
     "N2": 135.89,
     "x1": 22,
-    "x2": 39,
+    "x2": 40,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -62135,7 +62136,7 @@
      "cost": 1,
      "wait": 2,
      "attack": 4,
-     "health": 12
+     "health": 10
     },
     "baseSkills": [
      [

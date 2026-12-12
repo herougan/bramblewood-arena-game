@@ -90,7 +90,10 @@ const dealt = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.attU
   // 2026-12-01 (MAPORDER1-D): the table follows its maps to their MAPORDER2 numbers: Gatorback Swamp (old 5) is Map 7, Sable Swampmire (old 6) Map 8
   // 2026-12-02 (BIOAUDIT1): the table is re-derived from SKILLDIST1's runs (Run C brings Venomous, Bleed, Parasite; Leech moved to Run J): the River run's swamps show Bleed first, then Parasite
   // 2026-12-05 (MAPORDER3): Gatorback Swamp is Map 6 and Sable Swampmire Map 7 (were 7 and 8)
-  ok(cfg && cfg[6].includes('bleed') && !cfg[6].includes('sap'), `5. Map 6 (Gatorback Swamp): Bleed, no Leech (${cfg && cfg[6]})`);
+  // 2026-12-13 (PRICE1): the table is re-derived from canonical/map-skills.json (the owner's 12-12 Maps 0-40 picks): Gatorback Swamp (Map 6) features Venomous,
+  // Ambush, Constrict, Cure; Bleed moved to Sable Swampmire (Map 7) and Leech to Caves & Alcoves (Map 9). Still one row each, as the plan says.
+  const rowsOf = k=> Object.keys(cfg || {}).filter(n=> cfg[n].includes(k));
+  ok(cfg && !cfg[6].includes('bleed') && !cfg[6].includes('sap') && rowsOf('bleed').join() === '7' && rowsOf('sap').join() === '9', `5. Bleed on Map 7, Leech on Map 9, neither on Map 6 (the 12-12 plan; Map 6: ${cfg && cfg[6]})`);
   ok(cfg && cfg[7].includes('parasite'), `5. Map 7 (Sable Swampmire): Parasite (${cfg && cfg[7]})`); // 2026-11-24 (DAUNT2): + Intimidate after them
   const fk = J('docs/design/redesign3-2026-11-17.json').focus, f5 = fk.find(f=> f.map === 5), f6 = fk.find(f=> f.map === 6);
   ok(f5.skills.some(s=> s.key === 'sap') && !f5.skills.some(s=> s.key === 'bleed') && f6.skills.some(s=> s.key === 'bleed') && !f6.skills.some(s=> s.key === 'sap'), '5. the REDESIGN3 design file follows'); }

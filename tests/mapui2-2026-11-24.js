@@ -65,7 +65,7 @@ async function browser() {
       const d1 = html(m1, ['zA', 'zB', 'zC'], 1), d3lo = html(m1, ['zD'], 1), d3hi = html(m1, ['zD'], 3);
       const cls = (d, k) => { const t = tile(d, k); return t ? t.className : ''; };
       const d4 = html(m4, ['zB', 'zC'], 1);
-      return { thorns: cls(d1, 'thorns'), venom: cls(d1, 'poison'), flying: cls(d1, 'flying'), guardian: cls(d1, 'guardian'), venomPills: tile(d1, 'poison') ? tile(d1, 'poison').querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro, .ui35-pill.is-main').length : -1,
+      return { thorns: cls(d1, 'thorns'), venom: cls(d1, 'poison'), flying: cls(d1, 'flying'), guardian: cls(d1, 'inspiring') /* 2026-12-13 (PRICE1): the Map 1 row is the 12-12 plan's (Thorns, Inspire, Diurnal; Guardian moved to Clovermead): Inspiring is the row's skill on no fixture card */, venomPills: tile(d1, 'poison') ? tile(d1, 'poison').querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro, .ui35-pill.is-main').length : -1,
         thornsPills: tile(d1, 'thorns') ? tile(d1, 'thorns').querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro, .ui35-pill.is-main').length : -1,
         regenLo: !!tile(d3lo, 'armor'), regenHi: !!tile(d3hi, 'armor'), m4venom: cls(d4, 'poison'), m4venomPills: ['poison', 'decay'].map(k => tile(d4, k) ? tile(d4, k).querySelectorAll('.ui28-sug, .ui30-sugg, .ui35-pill.is-intro').length : -1).join(), m4decay: cls(d4, 'decay'), heads: d1.querySelectorAll('.ui32-sk-head').length,
         legend: [...d1.querySelectorAll('.uiq2-legend span')].map(x => x.className).join() }; });
@@ -73,7 +73,7 @@ async function browser() {
     ok(/is-new/.test(C.venom) && /is-focus-remove/.test(C.venom), '2. Venomous (poison; new, in no row) is To remove: ' + C.venom);
     // 2026-12-05 (SKDIST3, owner 01:43: the Map 0 bee has "no flying at lvl 0", the other two bees are on Map 1): no Map 0 card carries Flying on its card any more (Honey Bee learns it at Level 1), so on Map 1 it is the new tile
     ok(/is-new/.test(C.flying), '2. Flying (the Map 1 bees carry it; the Map 0 Honey Bee learns it at Level 1) is a New! tile: ' + C.flying);
-    ok(/is-focus-add/.test(C.guardian), '2. Guardian (in the row, on no card) is To add: ' + C.guardian);
+    ok(/is-focus-add/.test(C.guardian), '2. Inspiring (in the row, on no card; was Guardian before the 12-12 plan) is To add: ' + C.guardian);
     ok(C.venomPills === 0 && C.thornsPills === 0, '2. a New! or To remove tile wears no Suggested / Sugg. Intro / Intro / Main pill');
     ok(!C.regenLo && C.regenHi, '2. a skill a card learns at level 3 is in the list at 3 and not at 1');
     ok(C.m4venomPills === '0,0', '2. Map 4 Venomous carried by a card wears no Suggested: ' + C.m4venomPills);

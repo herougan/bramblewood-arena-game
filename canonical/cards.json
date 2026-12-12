@@ -48622,7 +48622,7 @@
     "uuid": "c15a7e02-8e2f-4a91-b3c4-2026110704dd",
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 6,
     "flavor": "When the Elder sings, the Cobalt Talon strike before the song is done.",
     "rarity": "uncommon",
     "effects": {
@@ -48682,7 +48682,7 @@
       ]
     },
     "numericId": 9199,
-    "creatorNote": "2026-11-07 (package CONTENT15, owner 08:54: \"Create a card for both factions that get stronger when the leader is present (like the stoat).\"): the Sunfeather Tribes' Loyal card, after the Sworn Shieldbearer (the stoat). Uncommon, 0 Lumber, Wait 1, 3/4, Flying + Loyal - {+2/+1, Quick} while any leader of its side is on the field (the deck's Leader, a Gladiator leader or a Natural Leader such as the Gold-throat Elder): 5/5 Flying Quick then (lore bible: speed, glass-cannon attackers, an elder leads by voice). 91% of N at Map 0, 86% at Map 5 (its obtain map, like the other faction cards; tools/content12_budget_2026_11_06.js). Faction pool (pack 11, Hummingbird side). Art to draw (docs/art-style-prompts.md). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/4 -> 2/7 (Level 10 3/9 -> 3/9); use L1 83% L3 77% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/8 (Level 10 3/9 -> 3/11); use L1 83% L3 77% L10 85% -> L1 89% L3 100% L10 94%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/8 -> 2/7 by the refit rule (cap-1 use 0.89 before, 1.02 with the new prices, now within the band).",
+    "creatorNote": "2026-11-07 (package CONTENT15, owner 08:54: \"Create a card for both factions that get stronger when the leader is present (like the stoat).\"): the Sunfeather Tribes' Loyal card, after the Sworn Shieldbearer (the stoat). Uncommon, 0 Lumber, Wait 1, 3/4, Flying + Loyal - {+2/+1, Quick} while any leader of its side is on the field (the deck's Leader, a Gladiator leader or a Natural Leader such as the Gold-throat Elder): 5/5 Flying Quick then (lore bible: speed, glass-cannon attackers, an elder leads by voice). 91% of N at Map 0, 86% at Map 5 (its obtain map, like the other faction cards; tools/content12_budget_2026_11_06.js). Faction pool (pack 11, Hummingbird side). Art to draw (docs/art-style-prompts.md). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/4 -> 2/7 (Level 10 3/9 -> 3/9); use L1 83% L3 77% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/8 (Level 10 3/9 -> 3/11); use L1 83% L3 77% L10 85% -> L1 89% L3 100% L10 94%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/8 -> 2/6 by the refit rule, one more Health to fit at Map 0 too (tests/content15) (cap-1 use 0.89 before, 1.02 with the new prices, now within the band).",
     "levelBonus": {
       "3": {
         "attack": 1
