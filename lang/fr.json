@@ -5525,10 +5525,10 @@
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "Un figuier au clair de lune qui a avalé son hôte tout entier — et tout ce qui vit dans ses creux.",
  "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "Une tempête de jungle de nuit — une pluie assez bruyante pour tout cacher, et des éclairs qui en montrent trop.",
  "Echolocation": "Écholocation",
- "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Chasse au son : Ténèbres, Cécité, Fumée et Brouillard ne le font jamais rater. Un ennemi en Furtivité face à lui ne passe pas.",
  "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "Cibles en Vol et Ombre comprises, et il ne peut pas être aveuglé. Insaisissable l'esquive encore : c'est le Sens aiguisé qui le trouve.",
  "Ink": "Encre",
- "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "La première fois qu'il est touché dans un combat, lui et ses alliés voisins se cachent dans la Fumée jusqu'au tour suivant.",
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Dans la Fumée, les coups ennemis contre eux ratent 1 fois sur 2. Écholocation et Coup sûr voient au travers.",
- "{name} is hidden in ink.": "{name} se cache dans l'encre."
+ "{name} is hidden in ink.": "{name} se cache dans l'encre.",
+ "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Ténèbres, Cécité, Fumée et Brouillard ne le font jamais rater. Un ennemi en Furtivité face à lui ne passe pas.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Au premier coup reçu dans un combat, lui et ses alliés voisins se cachent dans la Fumée jusqu'au tour suivant."
 }

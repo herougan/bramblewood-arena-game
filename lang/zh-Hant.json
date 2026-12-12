@@ -5525,10 +5525,10 @@
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "一棵沐浴在月光下的絞殺榕,把宿主整個吞沒——連同棲身於樹洞裡的一切。",
  "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "夜裡的叢林風暴——雨聲大得足以掩蓋一切,閃電又照出太多東西。",
  "Echolocation": "回聲定位",
- "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "靠聲音狩獵：黑暗、致盲、煙霧和霧氣都不會讓它落空。面對它的潛行敵人無法溜過。",
  "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "飛行和暗影目標也一樣，且不會被致盲。閃避仍能躲開它：找出閃避單位靠敏銳感知。",
  "Ink": "噴墨",
- "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "每場戰鬥第一次被擊中時，它和身旁的友軍躲進煙霧，直到下一回合。",
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "在煙霧中，敵人對它們的攻擊有 1/2 落空。回聲定位和必中能看穿。",
- "{name} is hidden in ink.": "{name}躲進墨汁裡。"
+ "{name} is hidden in ink.": "{name}躲進墨汁裡。",
+ "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "黑暗、致盲、煙霧和霧氣都不會讓它落空。面對它的潛行敵人無法溜過。",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "每場戰鬥第一次被擊中時，它和身旁的友軍躲進煙霧，直到下一回合。"
 }

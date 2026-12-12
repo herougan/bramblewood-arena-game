@@ -5524,10 +5524,10 @@
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "Eine mondbeschienene Feige, die ihren Wirtsbaum ganz verschlungen hat — samt allem, was in ihren Höhlungen lebt.",
  "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "Ein Dschungelsturm bei Nacht — Regen, laut genug, um alles zu verbergen, und Blitze, die zu viel zeigen.",
  "Echolocation": "Echoortung",
- "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Jagt nach Gehör: Dunkelheit, Blindheit, Rauch und Nebel lassen es nie verfehlen. Ein Tarnung-Feind gegenüber kommt nicht vorbei.",
  "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "Auch fliegende und Schatten-Ziele, und es wird nie geblendet. Ausweichend weicht ihm noch aus: das findet Scharfer Sinn.",
  "Ink": "Tinte",
- "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum nächsten Zug im Rauch.",
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Im Rauch verfehlen feindliche Hiebe sie 1 zu 2. Echoortung und Sicherer Treffer durchschauen ihn.",
- "{name} is hidden in ink.": "{name} verschwindet in Tinte."
+ "{name} is hidden in ink.": "{name} verschwindet in Tinte.",
+ "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Dunkelheit, Blindheit, Rauch und Nebel lassen es nie verfehlen. Ein Tarnung-Feind gegenüber kommt nicht vorbei.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum nächsten Zug im Rauch."
 }

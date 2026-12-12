@@ -5527,10 +5527,10 @@
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "தன் ஆதாரத்தையே முழுவதும் விழுங்கிவிட்ட நிலவொளி அத்தி — அதன் பொந்துகளில் வாழும் அனைத்துடனும்.",
  "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "இரவில் காட்டில் புயல் — எதையும் மறைக்கும் அளவு இரைச்சலான மழை, அதிகம் காட்டிவிடும் மின்னல்.",
  "Echolocation": "எதிரொலி இடமறிதல்",
- "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "ஒலியால் வேட்டையாடும்: இருள், குருடு, புகை, மூடுபனி இதைத் தவறச் செய்யாது. எதிரே உள்ள மறைவு எதிரி கடக்க முடியாது.",
  "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "பறக்கும், நிழல் இலக்குகளும் கூட; இதைக் குருடாக்க முடியாது. தப்பிக்கும் அலகு இன்னும் தவிர்க்கும்: அதைக் கூர் உணர்வு காணும்.",
  "Ink": "மை",
- "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த முறை வரை புகையில் மறையும்.",
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "புகையில், அவற்றின் மீதான எதிரி அடிகள் 2-இல் 1 தவறும். எதிரொலி இடமறிதலும் உறுதித் தாக்கும் ஊடுருவிப் பார்க்கும்.",
- "{name} is hidden in ink.": "{name} மையில் மறைந்தது."
+ "{name} is hidden in ink.": "{name} மையில் மறைந்தது.",
+ "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "இருள், குருடு, புகை, மூடுபனி இதைத் தவறச் செய்யாது. எதிரே உள்ள மறைவு எதிரி கடக்க முடியாது.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த முறை வரை புகையில் மறையும்."
 }

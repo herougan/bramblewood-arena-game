@@ -27455,7 +27455,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3a0624facb", "es": "assets/lang/es.js?v=431e1afa29", "fr": "assets/lang/fr.js?v=17da2d8d73", "id": "assets/lang/id.js?v=211d614863", "it": "assets/lang/it.js?v=ad95ec37c0", "ja": "assets/lang/ja.js?v=77a770833d", "ko": "assets/lang/ko.js?v=864b5974f8", "pt": "assets/lang/pt.js?v=410bc7d73c", "ta": "assets/lang/ta.js?v=54118b2ea7", "tl": "assets/lang/tl.js?v=623fa1d75c", "zh-Hans": "assets/lang/zh-Hans.js?v=7c8dee304b", "zh-Hant": "assets/lang/zh-Hant.js?v=9bd68971b0"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=55fb51d32b", "es": "assets/lang/es.js?v=9493122f80", "fr": "assets/lang/fr.js?v=9e4b05647c", "id": "assets/lang/id.js?v=44ee009d1a", "it": "assets/lang/it.js?v=0578bce4d0", "ja": "assets/lang/ja.js?v=7ecbe5e2e4", "ko": "assets/lang/ko.js?v=a1355b1424", "pt": "assets/lang/pt.js?v=6decb7de4c", "ta": "assets/lang/ta.js?v=9ab9566421", "tl": "assets/lang/tl.js?v=96e0587893", "zh-Hans": "assets/lang/zh-Hans.js?v=bc58b9779e", "zh-Hant": "assets/lang/zh-Hant.js?v=51e580fe4b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31900,10 +31900,10 @@ const TEXT =  {
   "ui.sknew1-tempered-tip": "Tempered {n}: +{n} Armor for the fight",
   "ui.sknew1-sharp-tip": "Sharp {n}: +{n} Attack for the fight",
   "ui.skn-echolocation": "Echolocation",
-  "ui.sk-echolocation": "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.",
+  "ui.sk-echolocation": "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.",
   "ui.sk-echolocation-codex": "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.",
   "ui.skn-ink": "Ink",
-  "ui.sk-ink": "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.",
+  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.",
   "ui.sk-ink-codex": "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.",
   "ui.echo1-log-ink": "🦑 {name} is hidden in ink."
 } ;

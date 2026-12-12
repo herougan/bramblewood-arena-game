@@ -5524,10 +5524,10 @@
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "Una higuera bajo la luna que se ha tragado entero a su huésped, y a todo lo que vive en sus huecos.",
  "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "Una tormenta de selva de noche: lluvia lo bastante ruidosa para ocultarlo todo y relámpagos que enseñan demasiado.",
  "Echolocation": "Ecolocalización",
- "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Caza por el sonido: Oscuridad, Ceguera, Humo y Niebla nunca le hacen fallar. Un enemigo con Sigilo frente a él no se cuela.",
  "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "También objetivos con Vuelo y Sombra, y no puede ser cegado. Evasiva aún lo esquiva: encontrarla es cosa de Sentido agudo.",
  "Ink": "Tinta",
- "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "La primera vez que recibe un golpe en un combate, él y los aliados a su lado se ocultan en Humo hasta el siguiente turno.",
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "En Humo, los golpes enemigos contra ellos fallan 1 de cada 2. Ecolocalización y Golpe certero ven a través.",
- "{name} is hidden in ink.": "{name} se oculta en tinta."
+ "{name} is hidden in ink.": "{name} se oculta en tinta.",
+ "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Oscuridad, Ceguera, Humo y Niebla nunca le hacen fallar. Un enemigo con Sigilo frente a él no se cuela.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Al recibir el primer golpe del combate, él y los aliados a su lado se ocultan en Humo hasta el siguiente turno."
 }
