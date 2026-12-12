@@ -3775,6 +3775,13 @@ function sknew1StatusBadges(c, badges){
   if(c.hastened > 0) badges.push(`<span class="abadge hastened" title="${escapeAttr(TX('ui.sknew1-hastened-tip', {n: c.hastened}))}">🥾${c.hastened}</span>`);
   if(c.tempered > 0) badges.push(`<span class="abadge tempered" title="${escapeAttr(TX('ui.sknew1-tempered-tip', {n: c.tempered}))}">🛡️${c.tempered}</span>`);
   if(c.sharp > 0) badges.push(`<span class="abadge sharp" title="${escapeAttr(TX('ui.sknew1-sharp-tip', {n: c.sharp}))}">⚔️${c.sharp}</span>`); }
+// ==== ECHO1 (2026-12-12, the owner's Maps 0-40 plan, canonical/map-skills.json): Echolocation (key sonar, live again; Map 9, Caves & Alcoves) and Ink (Map 14,
+// The Sea Grotto). Rules in bramblewood-engine.js (ECHO1); Ink's squirt is a statusFx smokeScreen {ink} (sk3Vfx, sk3LogText); prices in canonical/skill-costs.json.
+[PASSIVE_DEFS, SKILL_DEFS].forEach(list=> sk1Patch(list, 'sonar', {label:TX('ui.skn-echolocation'), desc:()=> TX('ui.sk-echolocation'), codexNote:TX('ui.sk-echolocation-codex')}));
+PASSIVE_DEFS.push({key:'ink', category:'passive', label:TX('ui.skn-ink'), kind:'boolean', desc:()=> TX('ui.sk-ink'), codexNote:TX('ui.sk-ink-codex')});
+syncLateSkillDefs();
+Object.assign(SKILL_TEXT, {sonar: ()=> TX('ui.sk-echolocation'), ink: ()=> TX('ui.sk-ink')});
+Object.assign(SKILL_ICON, {ink:'🦑'});
 Object.assign(SKILL_TEXT, {mimic: ()=> TX('ui.sk-mimic')}); // Package MT (2026-10-21): Mimic's card line
 // Package EV (2026-10-21): the Evolute, Stem and Chrysalis card lines
 Object.assign(SKILL_TEXT, {evolute: ()=> TX('ui.sk-evolute'), evoluteAlpha: ()=> TX('ui.sk-evolute-alpha'), evoluteOmega: ()=> TX('ui.sk-evolute-omega'), stem: ()=> TX('ui.sk-stem'),
@@ -10711,6 +10718,9 @@ function ui11IconOnly(html){ try{ return String(html).replace(/<[^>]*>/g, '').re
 // Sense's pips show only while the fight is dark (its own Darkness / Pitch Black / Absolute, or a Cast Darkness unit standing). Outside a fight: shown.
 function eng28FightDark(){ try{ const m = matchState; if(!m) return false; if(matchDarkLevel(m)) return true;
   return [1, 2].some(pid=> m.players && m.players[pid] && ['left', 'center', 'right'].some(sd=> (m.players[pid].row[sd] || []).some(c=> c && c.hp > 0 && ((getCardDefs()[c.defId] || {}).effects || {}).castDarkness))); }catch(e){ return false; } }
+// ECHO1 (2026-12-12): Echolocation's pip in a fight: the dark (ENG28), a fog field, a unit in Smoke or Blind, or a Stealth unit on the board (what it hears through)
+function echo1PipOff(bopts){ if(!eng28DarkPipOff(bopts)) return false; try{ const m = matchState, f = m.engine && m.engine.getField ? m.engine.getField() : null; if(f && f.id === 'fog') return false;
+  return ![1, 2].some(pid=> m.players && m.players[pid] && ['left', 'center', 'right'].some(sd=> (m.players[pid].row[sd] || []).some(c=> c && c.hp > 0 && (c.smoke > 0 || c.blind > 0 || ((getCardDefs()[c.defId] || {}).effects || {}).stealth)))); }catch(e){ return false; } }
 function eng28DarkPipOff(bopts){ try{ return !!(bopts && (bopts.live || bopts.hand) && matchState && !matchState.over) && !eng28FightDark(); }catch(e){ return false; } }
 // ENG28 (2026-11-07, owner 11-06 23:35 #9: "Poison Barbs gets a context pip (2 poison counters, no damage). Default: every skill shows a context pip
 // unless the owner said no"): a skill on the card that abilityBadges / triggerBadges never mention (no pip of its own, Poison Barbs among them) gets
@@ -10778,7 +10788,7 @@ function pips3Zeit(m){ try{ return !(m.engine && m.engine.zeitPhase) || !!m.engi
 function pips3Hazard(m){ try{ const r = matchFieldRules(m) || {}, f = String(r.field || ''), eng = m.engine, hz = ['hail', 'freezing', 'wildfire', 'lavaSpout', 'eruption', 'volcano', 'landslide', 'icefall', 'ashRain', 'quicksand', 'terrain', 'frostbite', 'hotMap', 'coldMap'];
   if(f === 'frozen' || f === 'heatwave' || hz.some(k=> r[k])) return true; if(eng && eng.getField){ const g = eng.getField(); if(g && (g.id === 'frozen' || g.id === 'heatwave')) return true; }
   return matchHasDefWhere(m, '_hasHazard', e=> e.landslide || e.earthquake || e.avalanche || e.scorchedGround); }catch(e){ return true; } }
-const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone, endurance: c=> c.enduranceUsed /* SKNEW1 (2026-12-12): once a fight */};
+const PIPS3_SPENT = {pounce: c=> c.pounceSpent, remember: c=> c.rememberSpent, undead: c=> c.revivedOnce, helmet: c=> c.helmetGone, endurance: c=> c.enduranceUsed /* SKNEW1 (2026-12-12): once a fight */, ink: c=> c.inkUsed /* ECHO1 (2026-12-12): once a fight */};
 // a spent pip is still drawn (then pips2Post greys and removes it) while a live card is found, motion is allowed and its fade is not over
 function pips3Ghost(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null || reducedMotion()) return false; return !!currentCardByUidSafe(lv.uid); }catch(e){ return false; } }
 // kind 'spent' | 'away' | 'back'. Returns null (draw it plain), {gone:true} (leave the strip) or {cls, style} (the animation, resumed at its own clock)
@@ -10976,7 +10986,7 @@ function abilityBadges(d, bopts){
     ['slashBurn', 'Slash & Burn', 3], ['trap', 'Trap', 5], ['predator', 'Predator', 1], ['prey', 'Prey', 0], ['nova', 'Nova', 3], ['crystallise', 'Crystallise', 5], ['cure', 'Cure', 1],
     ['mountainClimber', 'Mountain Climber', 0], ['taunt', 'Taunt', 0], ['penance', 'Penance', 3], ['bloodTithe', 'Blood Tithe', 2], ['atheist', 'Atheist', 0]].forEach(([k, nm, dv])=>{ // + the Devilry payments (2026-10-16)
     if(k === 'trap' && bopts && bopts.live && matchState && matchState.ui9Laid && matchState.ui9Laid[bopts.live.uid]) return; // UI9 (BB2): laid, the chip is spent
-    if(k === 'sonar' && eng28DarkPipOff(bopts)) return; // ENG28 (2026-11-07, owner 23:35 #11): only in the dark
+    if(k === 'sonar' && echo1PipOff(bopts)) return; // ENG28 (2026-11-07, owner 23:35 #11): only in the dark; ECHO1 (2026-12-12): or where Smoke, Blind, Fog or Stealth is in play
     if(e[k]) put(k, `<span class="ab-w2 ab-${k.toLowerCase()}" title="${escapeAttr(nm + (dv ? ' ' + numOr(e[k], dv) : '') + ': ' + ((SKILL_TEXT[k] && SKILL_TEXT[k](e[k])) || ''))}">${iconHTML(k, SKILL_ICON[k])}${dv ? n1(numOr(e[k], dv)) : ''}</span>`); });
   if(e.smokeBomb) put('smokeBomb', `<span class="ab-smokebomb" title="Smoke Bomb: 1 in 2 each round, a smoke bomb at a random unit: Smoke for an ally, Blind for an enemy">${iconHTML('smoke-bomb', '💣')}</span>`);
   // Ore costs (2026-10-12, user: "What is +1 Stone Cost btw?"): it read "🪨1cost"; now just 🪨1 with a plain tip.
@@ -11230,7 +11240,7 @@ function skillBookKeys(){
 }
 // 2026-12-09 (package SKILLLIST2, owner 21:30): the SKILLGAP1 picks. 2026-12-09 (package CODEXSK1, owner 23:27/23:30): skills planned but on no card; Codex-only (never seen counts, deck building, the editor or the engine). Add a name here + one TX line `ui.codexsk1-<id>`. fav = owner favourite, tbc = effect still open (+ its note key).
 const PLANNED_SKILLS = [
-  {id:'ink', name:'Ink', fav:1}, {id:'echolocation', name:'Echolocation', fav:1}, {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1},
+  {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1}, /* ECHO1 (2026-12-12): Ink and Echolocation are built (keys ink, sonar) */
   {id:'autotomy', name:'Autotomy'}, {id:'brood', name:'Brood Parasite'}, {id:'migration', name:'Migration'}, {id:'mobbing', name:'Mobbing'}, {id:'imprint', name:'Imprint'},
   {id:'laststing', name:'Last Sting'}, {id:'deathroll', name:'Death Roll'}, {id:'baitball', name:'Bait Ball'},
   {id:'infest', name:'Infest', tbc:'n-infest'}, {id:'overwhelm', name:'Overwhelm', tbc:'n-overwhelm'}, // SKNEW1 (2026-12-12): Fester is built (the Parasite's second feed, key fester; it read Gorge)
@@ -53387,7 +53397,7 @@ function sk3LogText(ev, nm){
     case 'petrify': return {cls:'', text:TX('ui.log3-petrify', {name: t(), n})};
     case 'vulnerable': return {cls:'', text:TX('ui.log3-vulnerable', {name: t(), n})};
     case 'barrage': return {cls:'', text:TX('ui.log3-barrage', {name: nm(ev.attDefId)})};
-    case 'smokeScreen': return {cls:'', text:TX('ui.log3-smoke', {name: t()})};
+    case 'smokeScreen': return {cls:'', text: ev.ink ? TX('ui.echo1-log-ink', {name: t()}) : TX('ui.log3-smoke', {name: t()})}; // ECHO1 (2026-12-12): Ink's squirt
     case 'magnet': return {cls:'', text:TX('ui.log3-magnet', {name: t()})};
     case 'stench': return {cls:'', text:TX('ui.log3-stench', {name: t(), n: ev.total || n})};
     case 'stenchWash': return {cls:'', text:TX('ui.log3-stench-wash', {name: t(), n})};
@@ -53401,7 +53411,7 @@ function sk3Vfx(ev){
   const fl = (txt, cls)=>{ if(el) try{ floatText(el, txt, cls); }catch(e){} };
   const refresh = ()=>{ try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} };
   const f = SK3_STATUS_FIELD[ev.kind];
-  if(f){ if(rc) rc[f] = ev.total != null ? ev.total : Math.max(rc[f]||0, ev.amount||1); fl(({silence:'🚫', stymie:'⏸️', exhaust:'😫', petrify:'🪨', magnet:'🧲', stench:'🦨', smokeScreen:'🌫️', vulnerable:'⚡'})[ev.kind] + ' ' + (ev.amount||''), 'debuff'); refresh(); return; }
+  if(f){ if(rc) rc[f] = ev.total != null ? ev.total : Math.max(rc[f]||0, ev.amount||1); fl(ev.ink ? '🦑🌫️' /* ECHO1 (2026-12-12): Ink's squirt */ : ({silence:'🚫', stymie:'⏸️', exhaust:'😫', petrify:'🪨', magnet:'🧲', stench:'🦨', smokeScreen:'🌫️', vulnerable:'⚡'})[ev.kind] + ' ' + (ev.amount||''), 'debuff'); refresh(); return; }
   if(ev.kind === 'exhaustSpent' || ev.kind === 'stenchWash'){ if(rc) rc[ev.kind === 'exhaustSpent' ? 'exhaust' : 'stench'] = ev.total || 0; fl(ev.kind === 'exhaustSpent' ? '😫 ✗' : '💧 −' + (ev.amount||1), 'quick'); refresh(); return; }
   if(ev.kind === 'corpsefeed' || ev.kind === 'graveCall'){ fl(`+${ev.amount||0}/+${ev.amount2||0}`, 'heal'); return; }
   if(ev.kind === 'duplicate'){ fl('👥', 'quick'); return; }

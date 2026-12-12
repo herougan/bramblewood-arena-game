@@ -4338,7 +4338,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sknew1-log-hib-wake": "🛌 {name} wakes: healed, +1/+1.",
   "ui.sknew1-hastened-tip": "Haste {n}: Quick while it lasts",
   "ui.sknew1-tempered-tip": "Tempered {n}: +{n} Armor for the fight",
-  "ui.sknew1-sharp-tip": "Sharp {n}: +{n} Attack for the fight"
+  "ui.sknew1-sharp-tip": "Sharp {n}: +{n} Attack for the fight",
+  "ui.skn-echolocation": "Echolocation",
+  "ui.sk-echolocation": "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.",
+  "ui.sk-echolocation-codex": "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.",
+  "ui.skn-ink": "Ink",
+  "ui.sk-ink": "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.",
+  "ui.sk-ink-codex": "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.",
+  "ui.echo1-log-ink": "🦑 {name} is hidden in ink."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

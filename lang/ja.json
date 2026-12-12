@@ -5523,5 +5523,12 @@
  "Where the Legion holds the ford — palisades, war drums and a long wall of arrow slits.": "軍団が浅瀬を守る場所――柵、軍太鼓、そして矢狭間の長い壁。",
  "The light goes amber under the canopy as the day shift hands over to the night one.": "昼の番から夜の番へ引き継がれるころ、林冠の下の光は琥珀色に染まる。",
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "月明かりの下、宿主をまるごと呑み込んだイチジクの木――その洞に棲むものすべてとともに。",
- "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "夜のジャングルを襲う嵐――雨音はすべてを隠し、稲妻は見せすぎる。"
+ "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "夜のジャングルを襲う嵐――雨音はすべてを隠し、稲妻は見せすぎる。",
+ "Echolocation": "エコーロケーション",
+ "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "音で狩る：闇・暗闇・煙・霧で外れない。正面の隠密の敵はすり抜けられない。",
+ "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "飛行・シャドウの標的にも有効で、暗闇にならない。回避はまだかわせる：見破るのは鋭い感覚。",
+ "Ink": "墨",
+ "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "各戦闘で初めて攻撃を受けると、自身と隣の味方が次のターンまで煙に隠れる。",
+ "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "煙の中では、敵の攻撃が2分の1で外れる。エコーロケーションと必中は見通す。",
+ "{name} is hidden in ink.": "{name}は墨に隠れた。"
 }

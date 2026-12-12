@@ -124,7 +124,7 @@ ok(/newEffects\.devour\.grant = c\.effects\.devour\.grant/.test(app) && /if\(p\.
 
 // ---- 23:35 #11 Sonar / Keen Sense ----------------------------------------------------------------------------------------------
 ok(/sonar:       \{from:8, darkMap:true\}/.test(app) && /keenSense:   \{from:8, darkMap:true\}/.test(app) && /SKILL_REVEAL_MAP\[k\]\.darkMap/.test(app), 'Sonar and Keen Sense read "?" until Map 8 or a dark map');
-ok(/if\(e\.keenSense && !eng28DarkPipOff\(bopts\)\)/.test(app) && /if\(k === 'sonar' && eng28DarkPipOff\(bopts\)\) return;/.test(app), 'their pips show in a fight only while it is dark');
+ok(/if\(e\.keenSense && !eng28DarkPipOff\(bopts\)\)/.test(app) && /if\(k === 'sonar' && echo1PipOff\(bopts\)\) return;/.test(app) && /function echo1PipOff\(bopts\)\{ if\(!eng28DarkPipOff\(bopts\)\) return false;/.test(app) /* 2026-12-12 (ECHO1): Echolocation also shows where Smoke, Blind, Fog or Stealth is in play */, 'their pips show in a fight only while it is dark');
 
 // ---- 23:35 #13 Offspring -------------------------------------------------------------------------------------------------------
 { const {e, P} = mk(); P[1].hand.push({uid:99281, defId:'x-off'}); P[1].lumber = 10; e.placeCard(P, so, 1, 99281, 'center', {}, []);

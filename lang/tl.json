@@ -5523,5 +5523,12 @@
  "Where the Legion holds the ford — palisades, war drums and a long wall of arrow slits.": "Kung saan hawak ng Legion ang tawiran — mga bakod na tulos, tambol ng digmaan, at mahabang pader ng mga butas-pana.",
  "The light goes amber under the canopy as the day shift hands over to the night one.": "Nagiging kulay-amber ang liwanag sa ilalim ng mga sanga habang ipinapasa ng pang-araw na bantay ang tungkulin sa panggabi.",
  "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "Isang igos sa liwanag ng buwan na lumamon nang buo sa kanyang punong-ugat — at sa lahat ng naninirahan sa mga guwang nito.",
- "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "Isang bagyo sa gubat sa gabi — ulang sapat ang lakas para itago ang lahat, at kidlat na masyadong maraming ipinapakita."
+ "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "Isang bagyo sa gubat sa gabi — ulang sapat ang lakas para itago ang lahat, at kidlat na masyadong maraming ipinapakita.",
+ "Echolocation": "Ekolokasyon",
+ "Hunts by sound: Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Nangangaso sa tunog: hindi ito sumasablay sa Kadiliman, Pagkabulag, Usok o Ulap. Hindi makalulusot ang kaaway na Palihim sa harap nito.",
+ "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.": "Pati Lumilipad at Anino, at hindi ito mabubulag. Umiiwas pa rin ang Mailap: Matalas na Pandama ang nakahahanap dito.",
+ "Ink": "Tinta",
+ "The first time it's hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Sa unang tama rito bawat laban, nagtatago ito at ang mga kakampi sa tabi sa Usok hanggang sa susunod na turno.",
+ "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Sa Usok, sumasablay ang hampas ng kaaway sa kanila 1 sa 2. Nakakakita rito ang Ekolokasyon at Tiyak na Tama.",
+ "{name} is hidden in ink.": "Nagtago si {name} sa tinta."
 }
