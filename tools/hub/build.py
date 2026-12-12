@@ -23,10 +23,10 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'biomes', 'skillprem', 'fields', 'monsters', 'art', 'battlefields', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
+TABS = ['actions', 'cards', 'skills', 'biomes', 'skillprem', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
 SKP_JS = "(()=>{ const P = document.getElementById('p-VIEW'), sk = CARDS.skills || {}; const names = [...P.querySelectorAll('.bm-chip, .sl-p b')].map(x=> x.childNodes[0].textContent.trim()); const bad = names.filter(t=> sk[t] && sk[t][0] !== t); return {rows: P.querySelectorAll('tbody tr').length, chips: names.length, bad: bad.length}; })()"
 FRAMES = ['lab', 'playground']                                                         # views that are a framed page
-SIX = ['actions', 'cards', 'biomes', 'vfx', 'docs']   # 2026-12-06 (HUB6b): five tabs; the Art views are inside Biomes (the name SIX is kept for the tab list)
+SIX = ['actions', 'cards', 'biomes', 'gallery', 'vfx', 'docs']   # 2026-12-06 (HUB6b): five tabs; the Art views are inside Biomes (the name SIX is kept for the tab list)
 
 # 2026-11-29 (HUB8, owner 17:31: "on the "every combo used" section - can we make it dynamic - reacting to our updates?"): the two generated effects docs
 # (the 🧩 Effects tab) are remade from the built game whenever index.html is newer than a doc or a doc's stamp "(build <id>)" is not version.json's build id.
@@ -89,7 +89,7 @@ def check(shots=True):
     lab = os.path.join(OUT, 'effects.html'); labtxt = open(lab, encoding='utf-8').read() if os.path.exists(lab) else ''
     if 'id="ideas2"' not in labtxt or 'IdeasFX2' not in labtxt:  # 2026-11-11 (LAB3): the Lab tab has the "Ideas 11-11" candidates
         print('FAIL: effects.html has no "Ideas 11-11" tab (IdeasFX2): python3 tools/effects-lab/build.py, then build the hub again'); ok = False
-    for f in ('playground.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json', 'lazy/vfx.json'):
+    for f in ('playground.html', 'cards-thumbs.webp', 'search-index.json', 'lazy/cards-detail.json', 'lazy/vfx.json', 'lazy/artgal.json'):
         if not os.path.exists(os.path.join(OUT, f)): print('FAIL: .hub/' + f + ' is missing'); ok = False
     if shots:
         from playwright.sync_api import sync_playwright
@@ -148,6 +148,18 @@ def check(shots=True):
                     sp.append(pg.evaluate(SKP_JS.replace('VIEW', view)))
                 if w == 1366: print(f'  skill premieres: {sp[0]["rows"]} map rows, {sp[0]["chips"]} skill names; data keys shown instead of the label: {sp[0]["bad"] + sp[1]["bad"]}')
                 if sp[0]['rows'] < 40 or sp[0]['chips'] < 50 or sp[0]['bad'] or sp[1]['bad']: print(f'FAIL: @{w}px Skill premieres ({sp})'); ok = False
+                # 2026-12-12 (HUBART1): the 🎨 Art tab: every sub-tab lists its pictures, its atlas file exists and loads, a click opens the larger view, the search narrows
+                pg.evaluate("location.hash = 'gallery'"); pg.wait_for_timeout(600)
+                ag = []
+                for tid in pg.evaluate("[...document.querySelectorAll('#agTabs button')].map(b=> b.dataset.ag)"):
+                    pg.click(f'#agTabs [data-ag="{tid}"]'); pg.wait_for_timeout(120)
+                    ag.append((tid, pg.evaluate("document.querySelectorAll('#agList .ag-i').length"), pg.evaluate("(async()=>{ const t = document.querySelector('#agList .ag-t'); if(!t) return -1; const u = t.style.backgroundImage.slice(5, -2); const i = new Image(); i.src = u; try{ await i.decode(); }catch(e){ return 0; } return i.naturalWidth; })()")))
+                bad = [a for a in ag if a[1] <= 0 or a[2] <= 0]
+                pg.click('#agTabs [data-ag="cards"]'); pg.wait_for_timeout(150); pg.fill('#agQ', 'otter'); pg.wait_for_timeout(150)
+                nq = pg.evaluate("document.querySelectorAll('#agList .ag-i').length"); pg.click('#agList .ag-i'); pg.wait_for_timeout(200)
+                lb = pg.evaluate("!document.getElementById('agBox').hidden && document.querySelector('#agBox .ag-t').offsetWidth > 100"); pg.keyboard.press('Escape')
+                if w == 1366: print('  art tab: ' + ', '.join(f'{a[0]} {a[1]}' for a in ag) + f'; card search "otter": {nq}; larger view opens: {lb}')
+                if bad or len(ag) < 13 or nq <= 0 or not lb: print(f'FAIL: @{w}px the Art tab ({bad}, {len(ag)} sub-tabs, search {nq}, larger view {lb})'); ok = False
                 pg.evaluate("location.hash = 'cards'"); pg.wait_for_timeout(300)
                 pg.fill('#hubQ', 'otter'); pg.wait_for_timeout(400)
                 hits = pg.evaluate("document.querySelectorAll('#hubRes .hs-i').length")

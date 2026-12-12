@@ -321,7 +321,13 @@ FIELDS_HTML = HX.field_premieres(CD)  # 2026-12-06 (HUB6): the Biomes tab's Fiel
 # 10) 🎨 Art: the queue, the Battlefields gallery (BF_DATA, picks in the db collection battlefieldPicks: unchanged since HUBBF1) and the Visual Library.
 ART_HTML, _art_search = HX.art_queue(ROOT, CD, FLAGS, md_html, CANON, thumb_html); SEARCH.extend(_art_search)
 import battlefields_data as BFD
-BF_INLINE = f'const BF_DATA = {_js(BFD.build(ROOT, OUT, [dict(m, sub=m["side"]) for m in _maps_list]))};\n' + _hubdir('battlefields_tab.js')
+_BF = BFD.build(ROOT, OUT, [dict(m, sub=m["side"]) for m in _maps_list])
+BF_INLINE = f'const BF_DATA = {_js(_BF)};\n' + _hubdir('battlefields_tab.js')
+# 2026-12-12 (HUBART1): the new top-level 🎨 Art tab (every kind of art in art/), its data is lazy/artgal.json, its pictures are atlases loaded per sub-tab
+import artgal_data as AGD
+_ag = AGD.build(ROOT, OUT, [{'id': c['id'], 'n': c['n'], 'om': c['om']} for c in CD['cards']], _maps_list, _BF)
+open(os.path.join(OUT, 'lazy', 'artgal.json'), 'w', encoding='utf-8').write(json.dumps(_ag, ensure_ascii=False, separators=(',', ':')))
+print('art gallery:', ', '.join(f"{t['id']} {len(t['items'])}" for t in _ag['tabs']))
 
 # 11) ✨ VFX (2026-12-06, HUB6): one page, one list of every effect with three tags (status, type, date added); the rows are lazy/vfx.json (tools/hub/vfx_data.py).
 # The Effects Lab and the VFX Playground stay as framed pages opened from the page's buttons.
@@ -344,18 +350,18 @@ DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hi
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
 HUB_CSS = _hubdir('hub_app.css'); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('vfx_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
-HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
+AG_CSS = _hubdir('artgal_tab.css'); HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
 SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Costs and budget')]))
-HUB_JS = _hubdir('hub_app.js')
+HUB_JS = _hubdir('hub_app.js'); AG_JS = _hubdir('artgal_tab.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
 FONT_LINK = '<link rel="stylesheet" href="fonts/fonts.css">' if _fonts else '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">'
-TABS6 = [('actions', '🎯', 'Actions'), ('cards', '🎴', 'Cards'), ('biomes', '🗺️', 'Biomes'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
+TABS6 = [('actions', '🎯', 'Actions'), ('cards', '🎴', 'Cards'), ('biomes', '🗺️', 'Biomes'), ('gallery', '🎨', 'Art'), ('vfx', '✨', 'VFX'), ('docs', '📖', 'Docs')]
 _tabbar = ''.join(f'<button role="tab" id="g-{g}" data-grp="{g}" aria-controls="p-{g}"><span class="tb-i" aria-hidden="true">{i}</span><span class="tb-l">{l}</span></button>' for g, i, l in TABS6)
 index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bramblewood Master Hub</title>
 {FONT_LINK}
 <script>/* 2026-10-15: theme choice (auto/light/dark) applied before paint */ try{{ const t = localStorage.getItem('hub.theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme = t; }}catch(e){{}}</script>
-<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style><style>{HB_CSS}</style></head><body>
+<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style><style>{HB_CSS}</style><style>{AG_CSS}</style></head><body>
 <header><h1>🌿 <span class="h1-l">Bramblewood</span></h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, maps, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
@@ -378,6 +384,7 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <section class="panel" id="p-monsters" role="tabpanel" aria-labelledby="g-biomes" hidden><div data-nofold><div class="bal hb" id="hbMonHost"><p class="dec-empty">Loading the special monsters…</p></div></div></section>
 <section class="panel" id="p-art" role="tabpanel" aria-labelledby="g-biomes" hidden>{lazy(ART_HTML)}</section>
 <section class="panel" id="p-battlefields" role="tabpanel" aria-labelledby="g-biomes" hidden><div class="bf" id="bfHost"><p class="dec-empty">Loading the battlefields…</p></div></section>
+<section class="panel" id="p-gallery" role="tabpanel" aria-labelledby="g-gallery" hidden><div class="ag" id="agHost" data-nofold><p class="dec-empty">Loading the art…</p></div></section>
 <section class="panel" id="p-vfx" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_HTML}</section>
 <section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="Effects Lab" data-src="effects.html"></iframe></section>
 <section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="VFX Playground" data-src="playground.html"></iframe></section>
@@ -419,6 +426,7 @@ const DEC = {decisions_json};
 <script>const CARDS = {CARDS_JSON};
 {HUB_JS}
 {BF_INLINE}
+{AG_JS}
 {VFX_INLINE}
 </script>
 <script>/* 2026-12-06 (HUB5Xb): the editors (seeds, budget helper, cost model, the cost editor and the budget / card / monster editor) */
