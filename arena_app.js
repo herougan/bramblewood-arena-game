@@ -7505,6 +7505,7 @@ const Music2 = (()=>{
 // 2026-12-07 (package MUSIC2): each place's piece (songbookPlace); a fight turns to the intense piece once a castle is under 30% or sudden death comes,
 // and stays there. MAP_MUSIC below names each map's music family; the high tide rule reads it (water maps).
 const MAP_MUSIC = {
+  mtg:'conquest', mcm:'map_sand', mrf:'conquest', mdd:'map_swamp', msf:'map_sky', msn:'map_swamp', // 2026-12-12 (MAPS2)
   mwg:'map_water', mbb:'map_sky', mjr:'map_swamp', mif:'map_snow', // 2026-12-05 (BIOME2-B)
   m1:'conquest', mq:'conquest', mf:'conquest', ml:'conquest', mh:'conquest', mo:'conquest', ms:'map_swamp', mn:'map_cave', mv:'map_sky', mi:'map_snow',
   m2:'map_water', mj:'map_water', mjd:'map_water' /* RAIDGATE */, mp:'map_water', mb:'map_water', mc:'map_water', m7:'map_water', mk:'map_water',
@@ -10161,6 +10162,7 @@ const MAP_BATTLEFIELD_CLASS = {
   m6:'map-m6',   // Wolfsbane Tundra -- icy blue-white
   m7:'map-m7',   // Coral Current -- vivid turquoise
   mj:'map-m7',   // The Sunken Ferry (Coral Current's side map)
+  mtg:'map-mtg', mcm:'map-mcm', mrf:'map-mrf', mdd:'map-mdd', msf:'map-msf', msn:'map-msn', // 2026-12-12 (MAPS2): the six new maps' own ART27a art (ART27 hook: replace art/maps/<id>.png, art/battlefields/<id>.png)
   mwg:'map-mp', mbb:'map-my', mjr:'map-mk', mif:'map-m6', // 2026-12-05 (BIOME2-B): borrowed battlefields until the art step
   mjd:'map-mabyss', // 2026-11-19 (RAIDGATE): The Deep Dark stands on the raid's abyss ground (MAP_ART_ALIAS)
   m8:'map-m8',   // Sable Swampmire -- murky green-brown
@@ -10271,14 +10273,14 @@ function saveBattlefieldBgOverride(v){ try{ localStorage.setItem(BATTLEFIELD_BG_
 // 2026-11-27 (SCENES1): ART16 scene per map id (backdrop + floor from art/scenes via assemble_arena.py; .scene-<slug> in the template):
 // cave Caves & Alcoves, kelp Kelp Mangroves, reef Coral Current (+ its Sunken Ferry), swamp Gatorback / Sable, tundra Wolfsbane + Ice Hollow,
 // desert Glass Dunes + Pale Desert, volcano the Ashen Peak (19), Sundered Peak (20) + Eye of the Volcano, canopy backdrop on The Canopy.
-const SCENE_OF_MAP = {m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy', /* 2026-12-07 (ART26): meadow m1 ml, river mf mp, seacliff mc ms, mushroom mu mz, savanna m5, springs m22 (Rimefire), taiga mt */ m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};
+const SCENE_OF_MAP = {mtg:'meadow', mdd:'canopy', msf:'canopy', msn:'canopy' /* 2026-12-12 (MAPS2): the three Deep Jungle maps reuse the Canopy's scene (jungle); the glade the meadow's; the market and the fort have none yet */, m4:'cave', mk:'kelp', m7:'reef', mj:'reef', mw:'swamp', m8:'swamp', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert', m3:'volcano', m11:'volcano', me:'volcano', my:'canopy', /* 2026-12-07 (ART26): meadow m1 ml, river mf mp, seacliff mc ms, mushroom mu mz, savanna m5, springs m22 (Rimefire), taiga mt */ m1:'meadow', ml:'meadow', mf:'river', mp:'river', mc:'seacliff', ms:'seacliff', mu:'mushroom', mz:'mushroom', m5:'savanna', m22:'springs', mt:'taiga'};
 const sceneCls = id => SCENE_OF_MAP[id] ? ' scene-' + SCENE_OF_MAP[id] : '';
 // 2026-12-01 (package UIFX1): ART19 battle floors (art/battlefields/<id>.png for Maps 0-40; ART19_BF_ALT: maps with a second shot <id>-2.png, one picked
 // per fight) replace the scene for that map; board frames by material (docs/design/art19-2026-11-30.md section 5, one per map; Rimefire's ash is not
 // drawn, so it keeps the plain edge). The URLs live in one injected <style>, so a picture loads only when a battlefield wears its class.
 const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time content hashes of art/{areas,battlefields,boardframes}/*.png
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
-const ART19_BF = new Set(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the maps that had no battle floor; mabyss's picture (a bright shallow reef) is kept as a spare, not wired: the Abyss is the dark deep with its own murk and marine snow */]);
+const ART19_BF = new Set(['mtg','mcm','mrf','mdd','msf','msn' /* 2026-12-12 (MAPS2): ART27a battle floors art/battlefields/<id>.png */,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the maps that had no battle floor; mabyss's picture (a bright shallow reef) is kept as a spare, not wired: the Abyss is the dark deep with its own murk and marine snow */]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
@@ -21186,7 +21188,7 @@ function fix8AutoCamp(tries){
 // Sunken Grove, Aerie Vault and Volcano Lair had art baked in but weren't listed here, so it never drew; Murgle Mayhem had none.
 // They now borrow a recoloured map (MAP_ART_DERIVED in assemble_arena.py), and the build fails if this list falls behind.
 // 2026-10-18: + the Babel Spire ("tw") and the Long Burrow ("mlb"), which drew only a gradient.
-const MAP_ART_IDS = new Set(["marena","mabyss","mf","mb","mg","mu","mp","mc","mw","mk","mh","mr","ml","mt","md","my","mq","mz","me","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m21","m22","m23","m24","mtut","mj","mo","mi","mn","ms","mv","mx","mm","mlb","tw","mpd","muc","mdg"]); // + "mdg", the Drill Grounds (2026-11-07, package CONTENT13: assemble_arena.py MAP_ART_DERIVED) // + "mpd", the Pale Desert (2026-10-18, package PD: tools/make_map_backgrounds.py mpd)
+const MAP_ART_IDS = new Set(["marena","mtg","mcm","mrf","mdd","msf","msn","mabyss","mf","mb","mg","mu","mp","mc","mw","mk","mh","mr","ml","mt","md","my","mq","mz","me","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m21","m22","m23","m24","mtut","mj","mo","mi","mn","ms","mv","mx","mm","mlb","tw","mpd","muc","mdg"]); // + "mdg", the Drill Grounds (2026-11-07, package CONTENT13: assemble_arena.py MAP_ART_DERIVED) // + "mpd", the Pale Desert (2026-10-18, package PD: tools/make_map_backgrounds.py mpd)
 // Draggable map tiles (2026-10-09, user: "Let me drag and drop the secondary map tiles like armoury, nest, and
 // cave"): feature spots, the well, the chat cave and sub-map entrances keep their position in the same layout
 // override as the fight nodes, under keys starting with "~" (so publishing the layout carries them too).
@@ -27406,7 +27408,7 @@ const MAP_BIOMES = {
   castle:  {trees:['🏰','🗼','🏰'], small:['🪨','🛡️','⚔️','🪙','🌿','🚩'], mover:{emoji:'🕊️', kind:'bird', n:2}},
 };
 // 2026-10-15: m1 is 'meadow' and mf 'forest' now, following their swapped art ("I think the wetter one makes sense for the next map").
-const MAP_BIOME_OF = {mwg:'water', mbb:'forest', mjr:'swamp', mif:'tundra' /* BIOME2-B */, mm:'swamp', mj:'reef', mjd:'reef' /* RAIDGATE */, mx:'ash', me:'ash', ms:'swamp', mn:'cave', mv:'alpine', mi:'tundra', mo:'forest', mq:'meadow', mf:'forest', mb:'beach', mg:'cave', mu:'forest', mp:'water', mc:'alpine', mw:'swamp', mk:'reef', mh:'meadow', mr:'forest', ml:'meadow', mt:'tundra', md:'desert' /* 2026-11-30 (MAPORDER1-B) */, my:'forest', m1:'meadow', m2:'water', m3:'ash', m4:'cave', m5:'savanna', m6:'tundra', m7:'reef', m8:'swamp', m9:'forge', m10:'alpine', m11:'ash', m21:'alpine', m22:'frostfire', m23:'warfield', m24:'castle', mpd:'paledesert' /* 2026-10-18, package PD */, mtut:'meadow', m12:'forest', m13:'savanna', m14:'ash'};
+const MAP_BIOME_OF = {mtg:'meadow', mcm:'savanna', mrf:'warfield', mdd:'forest', msf:'forest', msn:'forest' /* 2026-12-12 (MAPS2) */, mwg:'water', mbb:'forest', mjr:'swamp', mif:'tundra' /* BIOME2-B */, mm:'swamp', mj:'reef', mjd:'reef' /* RAIDGATE */, mx:'ash', me:'ash', ms:'swamp', mn:'cave', mv:'alpine', mi:'tundra', mo:'forest', mq:'meadow', mf:'forest', mb:'beach', mg:'cave', mu:'forest', mp:'water', mc:'alpine', mw:'swamp', mk:'reef', mh:'meadow', mr:'forest', ml:'meadow', mt:'tundra', md:'desert' /* 2026-11-30 (MAPORDER1-B) */, my:'forest', m1:'meadow', m2:'water', m3:'ash', m4:'cave', m5:'savanna', m6:'tundra', m7:'reef', m8:'swamp', m9:'forge', m10:'alpine', m11:'ash', m21:'alpine', m22:'frostfire', m23:'warfield', m24:'castle', mpd:'paledesert' /* 2026-10-18, package PD */, mtut:'meadow', m12:'forest', m13:'savanna', m14:'ash'};
 function distToSeg(px,py, ax,ay, bx,by){ const dx=bx-ax, dy=by-ay; const L=dx*dx+dy*dy||1; let t=((px-ax)*dx+(py-ay)*dy)/L; t=Math.max(0,Math.min(1,t)); const x=ax+t*dx, y=ay+t*dy; return Math.hypot(px-x, py-y); }
 function generatedMapDecor(map, positions){
   const biome = MAP_BIOMES[MAP_BIOME_OF[map.id]] || MAP_BIOMES.forest;

@@ -65,6 +65,7 @@ const MAP_BIOME = {m1:'meadow-forest', mtut:'meadow-forest', mo:'meadow-forest',
   m10:'mountain-sky', mv:'mountain-sky', mh:'maze-briar', mr:'redwood', m5:'savanna', my:'jungle', ml:'long-grass', mt:'taiga', m6:'tundra-ice', mi:'tundra-ice',
   md:'desert-glass', mpd:'pale-desert', m3:'volcanic-ash', m9:'volcanic-ash', m11:'volcanic-ash', me:'volcanic-ash', mx:'volcanic-ash', m21:'mountain-sky',
   m22:'volcanic-ash', mlb:'caves', m23:'village-keep', m24:'village-keep',
+  mtg:'meadow-forest', mcm:'village-keep', mrf:'village-keep', mdd:'jungle', msf:'jungle', msn:'jungle' /* 2026-12-12 (MAPS2) */,
   mwg:'river', mbb:'jungle', mjr:'jungle', mif:'tundra-ice' /* 2026-12-06 (BIOME2-C): the three river maps and the Ice Floes (BIOME2-B) had none */,
   mjd:'reef-ocean', tw:'cliffs', muc:'caves' /* 2026-12-03 (FIXC1): the Deep Dark, the Babel Spire, the Undercroft had none */};
 // Archetypes that say where a creature lives.

@@ -5512,5 +5512,18 @@
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், நீர் ({n}) எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், {n} நஞ்சு எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
  "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "தயாராக இருக்கும்போது ஒவ்வொரு 2வது சுற்றும், மின்னல் ({n}) எதிரே உள்ள (அல்லது அருகிலுள்ள) எதிரியையும் அதன் இருபுறமும் உள்ளவற்றையும் தாக்கும்.",
- "strips Armor for good: the printed Armor first, then Tempered.": "கவசத்தை நிரந்தரமாக அகற்றும்: முதலில் அச்சிட்ட கவசம், பின் வெப்பமேற்றியது."
+ "strips Armor for good: the printed Armor first, then Tempered.": "கவசத்தை நிரந்தரமாக அகற்றும்: முதலில் அச்சிட்ட கவசம், பின் வெப்பமேற்றியது.",
+ "Tranquil Glade": "அமைதியான வெட்டவெளி",
+ "The Caravan Market": "கேரவன் சந்தை",
+ "The River Fort": "ஆற்றுக் கோட்டை",
+ "Deep Jungle: Dusk": "ஆழ்ந்த காடு: அந்தி",
+ "The Strangler Fig": "நெரிக்கும் அத்தி",
+ "Storm Night": "புயல் இரவு",
+ "Briar Garden": "முள் தோட்டம்",
+ "A sunlit glade where rabbits and deer raise their young — and the hawks have learned to wait.": "முயல்களும் மான்களும் குட்டிகளை வளர்க்கும் வெயில் படர்ந்த வெட்டவெளி — பருந்துகள் காத்திருக்கக் கற்றுக்கொண்டுவிட்டன.",
+ "A walled market city where every caravan meets — haggling, pickpockets and guards who look the other way.": "அனைத்து வணிகக் குழுக்களும் சந்திக்கும் மதில் சூழ்ந்த சந்தை நகரம் — பேரம், பைத்திருடர்கள், பார்க்காதது போல இருக்கும் காவலர்கள்.",
+ "Where the Legion holds the ford — palisades, war drums and a long wall of arrow slits.": "படை வீரர்கள் ஆற்றுத் துறையைக் காக்கும் இடம் — மரக்கோட்டை, போர் முரசுகள், அம்பு துளைகள் நிறைந்த நீண்ட சுவர்.",
+ "The light goes amber under the canopy as the day shift hands over to the night one.": "பகல் பணியாளர்கள் இரவுப் பணியாளர்களிடம் ஒப்படைக்கும்போது, மரக்கூரையின் கீழ் ஒளி அம்பர் நிறமாகிறது.",
+ "A moonlit fig that has swallowed its host whole — and everything that lives in its hollows.": "தன் ஆதாரத்தையே முழுவதும் விழுங்கிவிட்ட நிலவொளி அத்தி — அதன் பொந்துகளில் வாழும் அனைத்துடனும்.",
+ "A jungle storm at night — rain loud enough to hide anything, and lightning that shows too much.": "இரவில் காட்டில் புயல் — எதையும் மறைக்கும் அளவு இரைச்சலான மழை, அதிகம் காட்டிவிடும் மின்னல்."
 }

@@ -167,7 +167,8 @@
   "2026-12-10 RD8 my (Map 18) cards: + bolas-spider (Map 18's Web carrier, SKDIST3 row 18 Pack, Sturdy, Web and its Bola special; was a Pack 5 extra on no list (RD2 open item: \"Needs an orb-weaver or the Bolas Spider on 18\"))",
   "2026-12-10 RD34 m3 (Map 29) cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-11 CARDNEW2 mjr (Map 36) cards: + mad-hatterpillar (new card, Map 36 Jungle River; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
-  "2026-12-11 CARDNEW2 mh (Map 9) cards: + green-shield-bug (new card, Map 9 The Briar Glade; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")"
+  "2026-12-11 CARDNEW2 mh (Map 9) cards: + green-shield-bug (new card, Map 9 The Briar Glade; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
+  "2026-12-12 MAPS2: six new maps with empty lists (mtg Map 11 Tranquil Glade, mcm 29, mrf 30, mdd 34, msf 35, msn 36); the Maps 0-40 order, lists travel with their maps"
  ],
  "maps": {
   "m1": {
@@ -1354,6 +1355,36 @@
     "magnate-duck",
     "caddisfly-casemaker"
    ]
+  },
+  "mtg": {
+   "cards": [],
+   "submaps": {},
+   "special": []
+  },
+  "mcm": {
+   "cards": [],
+   "submaps": {},
+   "special": []
+  },
+  "mrf": {
+   "cards": [],
+   "submaps": {},
+   "special": []
+  },
+  "mdd": {
+   "cards": [],
+   "submaps": {},
+   "special": []
+  },
+  "msf": {
+   "cards": [],
+   "submaps": {},
+   "special": []
+  },
+  "msn": {
+   "cards": [],
+   "submaps": {},
+   "special": []
   }
  }
 }
