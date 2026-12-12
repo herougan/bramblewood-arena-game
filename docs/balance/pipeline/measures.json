@@ -239946,65 +239946,71 @@
     "alpine-salamander",
     "lemming-swarm"
    ],
-   "fights": 200,
-   "converged": false,
+   "fights": 400,
+   "converged": true,
    "stages": [
     {
      "fights": 200,
      "m": 0.5444,
      "lo": -0.2074,
      "hi": 1.3248
+    },
+    {
+     "fights": 400,
+     "m": 0.646,
+     "lo": 0.1416,
+     "hi": 1.3097
     }
    ],
    "fingerprint": "50c3121a0a9c",
    "canonRate": {
-    "m": 0.0224,
-    "lo": 0.0184,
-    "hi": 0.0279
+    "m": 0.023,
+    "lo": 0.0197,
+    "hi": 0.0263
    },
    "statRate": {
-    "m": 0.0327,
-    "lo": 0.024,
-    "hi": 0.0402
+    "m": 0.0302,
+    "lo": 0.0247,
+    "hi": 0.0359
    },
    "kappa": {
-    "m": 1.4625,
-    "lo": 1.0624,
-    "hi": 1.8169
+    "m": 1.3147,
+    "lo": 1.0781,
+    "hi": 1.5918
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0108,
+    "gain": 0.0083,
     "worthStat": {
-     "m": 0.3312,
-     "lo": -0.4286,
-     "hi": 0.8723
+     "m": 0.2759,
+     "lo": -0.2744,
+     "hi": 0.7284
     }
    },
    "test": {
     "effects": {
      "offspring": 1
     },
-    "gain": 0.0108,
+    "gain": 0.0121,
     "worth": {
-     "m": 0.4844,
-     "lo": -0.1635,
-     "hi": 1.0317
+     "m": 0.5259,
+     "lo": 0.1224,
+     "hi": 0.947
     },
     "worthRuler": {
-     "m": 0.5444,
-     "lo": -0.2074,
-     "hi": 1.3248
+     "m": 0.646,
+     "lo": 0.1416,
+     "hi": 1.3097
     },
     "worthStat": {
-     "m": 0.3312,
-     "lo": -0.1096,
-     "hi": 0.7586
+     "m": 0.4,
+     "lo": 0.084,
+     "hi": 0.7471
     },
     "price": 0.38,
-    "net": 0.1644,
+    "net": 0.266,
     "verdict": "within its interval",
     "between": [
      "-",
@@ -240012,8 +240018,8 @@
     ]
    },
    "statBase": 19,
-   "measuredAt": "2026-12-12T17:34:10.643Z",
-   "seconds": 243
+   "measuredAt": "2026-12-12T17:50:44.379Z",
+   "seconds": 235
   },
   "map15|spawner={\"defId\":\"anadromous-fry\",\"count\":1}": {
    "key": "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
@@ -240198,7 +240204,7 @@
     "mayfly-dancer",
     "paper-wasp"
    ],
-   "fights": 200,
+   "fights": 700,
    "converged": false,
    "stages": [
     {
@@ -240206,66 +240212,296 @@
      "m": 1.5144,
      "lo": 0.1689,
      "hi": 2.7435
+    },
+    {
+     "fights": 400,
+     "m": 1.7181,
+     "lo": 0.3817,
+     "hi": 2.9287
+    },
+    {
+     "fights": 700,
+     "m": 1.1893,
+     "lo": 0.235,
+     "hi": 2.1598
     }
    ],
    "fingerprint": "50c3121a0a9c",
    "canonRate": {
-    "m": 0.0181,
-    "lo": 0.0141,
-    "hi": 0.0227
+    "m": 0.0168,
+    "lo": 0.015,
+    "hi": 0.0195
    },
    "statRate": {
-    "m": 0.0073,
-    "lo": 0.0017,
-    "hi": 0.0131
+    "m": 0.0038,
+    "lo": 0.0007,
+    "hi": 0.0072
    },
    "kappa": {
-    "m": 0.4033,
-    "lo": 0.107,
-    "hi": 0.699
+    "m": 0.2269,
+    "lo": 0.0429,
+    "hi": 0.4147
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0183,
+    "gain": -0.0212,
     "worthStat": {
-     "m": -2.5143,
-     "lo": -12.4,
-     "hi": -0.4324
+     "m": -5.5625,
+     "lo": -28.2667,
+     "hi": -2.0171
     }
    },
    "test": {
     "effects": {
      "tiny": true
     },
-    "gain": 0.0242,
+    "gain": 0.0183,
     "worth": {
-     "m": 1.3367,
-     "lo": 0.2891,
-     "hi": 2.1835
+     "m": 1.0918,
+     "lo": 0.5086,
+     "hi": 1.7538
     },
     "worthRuler": {
-     "m": 1.5144,
-     "lo": 0.1689,
-     "hi": 2.7435
+     "m": 1.1893,
+     "lo": 0.235,
+     "hi": 2.1598
     },
     "worthStat": {
-     "m": 3.3143,
-     "lo": 0.5,
-     "hi": 12.25
+     "m": 4.8125,
+     "lo": 1.7273,
+     "hi": 17.7391
     },
     "price": 2.44,
-    "net": -0.9256,
-    "verdict": "within its interval",
+    "net": -1.2507,
+    "verdict": "over-priced",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
    "statBase": 19,
-   "measuredAt": "2026-12-12T17:45:49.160Z",
-   "seconds": 226
+   "measuredAt": "2026-12-12T17:59:21.690Z",
+   "seconds": 313
+  },
+  "global@price1|flying": {
+   "key": "flying",
+   "ctx": "global@price1",
+   "bramble": 15,
+   "id": "flying",
+   "class": "keyword",
+   "kind": "report",
+   "n": true,
+   "nCards": 138,
+   "cards": [
+    "ent",
+    "bee-drone",
+    "owl-fletcher",
+    "owl-sentinel",
+    "great-horned-owl",
+    "carrion-fly-swarm",
+    "monarch-wingblade",
+    "raven-scout",
+    "eagle-diver",
+    "eyrie-warden",
+    "cave-flitter",
+    "echo-screecher",
+    "pond-paddler",
+    "mallard-marauder",
+    "eagle-sharpshooter",
+    "hawk-arrowkeeper",
+    "snow-owl-sentinel",
+    "golden-eagle-diver",
+    "peak-condor",
+    "cave-bat-swarm",
+    "ash-cloud-condor",
+    "gull-thief",
+    "mangrove-kingfisher",
+    "swarm-matriarch",
+    "duckling-squadron",
+    "migration-leader",
+    "owl-nightwatch",
+    "barrow-leech-bat",
+    "sulfur-cinder-moth",
+    "nightshade-moth",
+    "cinder-hornet",
+    "bee-forager",
+    "bee-sentry",
+    "gold-throated-acolyte",
+    "violet-vane-fletcher",
+    "sunthroat-courier",
+    "voidfeather-scout",
+    "crimson-wing-duelist-cadet",
+    "cobalt-talon-skirmisher",
+    "dominion-nestguard",
+    "sunspire-envoy",
+    "courier-pigeon",
+    "night-watchman",
+    "nectar-vintner",
+    "dawn-bellringer",
+    "upside-down-bat",
+    "mirror-moth",
+    "talon-archer",
+    "echo-matriarch",
+    "daily-post",
+    "petal-fletcher",
+    "nectar-sipper",
+    "sunfeather-scout",
+    "lantern-bearer",
+    "hush-wing-spy",
+    "ruby-throat-duelist",
+    "sunspire-choirmother",
+    "ford-kingfisher",
+    "truce-heron",
+    "skull-vulture",
+    "stonedrop-vulture",
+    "hummingbird-needler",
+    "sunspire-sky-sovereign",
+    "balloon-archer",
+    "clover-butterfly",
+    "the-gannet-queen",
+    "ash-moth",
+    "field-crow",
+    "vampire-bat",
+    "honeyjoe-brewer",
+    "voltwing-bat",
+    "static-bat",
+    "arc-bat",
+    "baby-bat",
+    "mayfly-dancer",
+    "dust-devil-kestrel",
+    "ashwing-ptarmigan",
+    "tax-collector-teal",
+    "eagle-owl-quartermaster",
+    "ossuary-lammergeier",
+    "robin-redbreast",
+    "oystercatcher",
+    "razorbill",
+    "kittiwake-flock",
+    "peregrine-stooper",
+    "red-billed-chough",
+    "mosquito-cloud",
+    "anhinga-spearbird",
+    "fungus-gnat-cloud",
+    "cave-swiftlet",
+    "alpine-swift",
+    "apollo-butterfly",
+    "thorn-shrike",
+    "anvil-thrush",
+    "garden-tiger-moth",
+    "arctic-tern",
+    "glintsnatch-magpie",
+    "greyplume-fledgling",
+    "swordbill-challenger",
+    "great-skua",
+    "gannet-nestweaver",
+    "carrion-crow",
+    "gale-swift",
+    "magpie-collector",
+    "crimson-wing-drumcaller",
+    "gold-throat-elder",
+    "cobalt-talon-honour-guard",
+    "hoatzin",
+    "shell-drop-gull",
+    "pinecone-crossbill",
+    "cormorant",
+    "osprey-plunger",
+    "tsetse-drainer",
+    "bar-headed-goose-leader",
+    "hooded-pitohui",
+    "gloomcanopy-harpy",
+    "andean-hillstar",
+    "sunspire-skyguide",
+    "cobalt-talon-captain",
+    "crimson-wing-duelmaster",
+    "sunfeather-gatewarden",
+    "long-billed-starthroat",
+    "sunfeather-nectar-steward",
+    "green-backed-firecrown",
+    "sunspire-chorister",
+    "sunfeather-viceroy",
+    "sunspire-high-cantor",
+    "sunfeather-matriarch",
+    "ford-dragonfly",
+    "ford-black-stork",
+    "truce-swan",
+    "ford-crane",
+    "woodpecker-finch",
+    "nene-goose",
+    "fire-chaser-beetle",
+    "common-eider",
+    "burrowing-owl",
+    "skylark"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 4.78,
+     "lo": 3.556,
+     "hi": 6.336
+    }
+   ],
+   "fingerprint": "50c3121a0a9c",
+   "canonRate": {
+    "m": 0.0258,
+    "lo": 0.0205,
+    "hi": 0.0303
+   },
+   "statRate": {
+    "m": 0.0246,
+    "lo": 0.0183,
+    "hi": 0.0321
+   },
+   "kappa": {
+    "m": 0.9532,
+    "lo": 0.7679,
+    "hi": 1.2055
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": 0.0108,
+    "worthStat": {
+     "m": 0.4407,
+     "lo": -0.1481,
+     "hi": 0.9565
+    }
+   },
+   "test": {
+    "effects": {
+     "flying": true
+    },
+    "gain": 0.1233,
+    "worth": {
+     "m": 4.7823,
+     "lo": 3.9345,
+     "hi": 5.9938
+    },
+    "worthRuler": {
+     "m": 4.78,
+     "lo": 3.556,
+     "hi": 6.336
+    },
+    "worthStat": {
+     "m": 5.0169,
+     "lo": 3.811,
+     "hi": 6.963
+    },
+    "price": 3.61,
+    "net": 1.17,
+    "verdict": "within its interval",
+    "between": [
+     "poison 2 (4.75)",
+     "bleed 2 (4.87)"
+    ]
+   },
+   "statBase": 19,
+   "measuredAt": "2026-12-12T18:04:27.198Z",
+   "seconds": 304
   }
  }
 }
