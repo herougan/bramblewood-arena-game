@@ -33,7 +33,7 @@ const cards = J('canonical/cards.json').map(c=> c && require('../bramblewood-ski
 
 // ---- 2. budget
 { const B = require(path.join(ROOT, 'bramblewood-budget.js'));
-  ok(B.MISS_MULT_BY.flying === 1.19 && B.MISS_MULT_BY.evasive === 1.18 && B.MISS_MULT_BY.shadow === 1.1, 'BAL14-2 a: Flying x1.19, Evasive x1.18 (Shadow x1.1 kept)');
+  ok(B.MISS_MULT_BY.flying === 1.38 /* 2026-12-13 (PRICE1, SKMAP1-3 c): BAL14-2's 1.19 re-measured on Flying's home map */ && B.MISS_MULT_BY.evasive === 1.18 && B.MISS_MULT_BY.shadow === 1.1, 'BAL14-2 a: Flying x1.19 (x1.38 since PRICE1, 2026-12-13), Evasive x1.18 (Shadow x1.1 kept)');
   const g = a => B.lumberGainS(6.65, { on: 'onReady', do: 'gain', resource: 'lumber', amount: a });
   ok(B.LUMBER_GAIN_MULT === 0.39 && B.LUMBER_GAIN_POW === 0.71 && g(1) === 2.59 && g(2) === 4.24 && g(3) === 5.66, `BAL14-3: On Ready gain 1 / 2 / 3 Lumber at onReadyGold 6.65: ${g(1)} / ${g(2)} / ${g(3)} (measured 2.65 / 4.40 / 5.53; was 6.65 / 7.51 / 8.06)`);
   ok(B.lumberGainS(6.65, { on: 'onSpawn', do: 'gain', resource: 'lumber', amount: 1 }) === 2.59 && B.lumberGainS(6.65, { on: 'onKill', do: 'gain', resource: 'lumber', amount: 1 }) === null, 'BAL14-3: On Spawn priced the same; an On Kill gain keeps its pair price');
