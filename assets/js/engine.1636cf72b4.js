@@ -26641,9 +26641,9 @@ M.miasmaHaze = function(targets, o){ o = o || {}; if(RM()) return NONE(); const 
     later(()=>{ if(el.isConnected) tokenPips(el).forEach(p=> squash(p, sp)); }, (d0 + 220)/sp); });
   return all(ps); };
 M.hasteSync = function(env){ const m = env && env.match; if(!m || m.over || !env.fxOf) return 0;
-  const cards = boardCards().filter(c=> !c.classList.contains('ghost-preview') && !c.classList.contains('is-fogged')), src = cards.filter(c=> env.fxOf(c.getAttribute('data-defid')).haste);
+  const cards = boardCards().filter(c=> !c.classList.contains('ghost-preview') && !c.classList.contains('is-fogged')), src = cards.filter(c=> env.fxOf(c.getAttribute('data-defid')).hasteAura);
   if(!src.length) return 0;
-  const made = cards.filter(c=>{ const e = env.fxOf(c.getAttribute('data-defid')); if(e.haste || e.quick) return false; const lc = liveOf(c); return !!(lc && lc._hasteQuick && lc.hp > 0 && lc.diveAloft == null); });
+  const made = cards.filter(c=>{ const e = env.fxOf(c.getAttribute('data-defid')); if(e.hasteAura || e.quick) return false; const lc = liveOf(c); return !!(lc && lc._hasteQuick && lc.hp > 0 && lc.diveAloft == null); });
   const s = memo(m), seen = s.haste || (s.haste = new Set()), K = c=> c.getAttribute('data-uid'), mk = new Set(made.map(K));
   [...seen].forEach(k=>{ if(k[0] !== 'h' && !mk.has(k)) seen.delete(k); });
   const newSrc = src.filter(c=> !seen.has('h' + K(c))), newMade = made.filter(c=> !seen.has(K(c)));

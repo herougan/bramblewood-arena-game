@@ -2881,7 +2881,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9ec3cc65b52c', BUILD_CARD_HASH = '9f8d0e5df8965fe8f9cf9f7c87360683b014d0913838032cf98d1339a7df2a55';
+const BUILD_ID = 'ede1304391f1', BUILD_CARD_HASH = '9f8d0e5df8965fe8f9cf9f7c87360683b014d0913838032cf98d1339a7df2a55';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
