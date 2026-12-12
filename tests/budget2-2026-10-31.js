@@ -54,8 +54,10 @@ ok(['bee-drone', 'worker-ant'].every(id=> !plan.changes.some(r=> r.id === id)), 
   // 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: "Skill budget is only a guide, not a real gate"): a FOLD9b card (tools/fold9b_2026_12_06.js)
   // that card tests put outside its band is on the owner-card list (tools/pipeline/config.json refit.ownerCards) and may sit there; other cards still fail
   const OWNC = new Set(js('tools/pipeline/config.json').refit.ownerCards), FOLD9B = new Set(['camouflage-frog', 'dormouse', 'mountain-hare', 'lamprey', 'grass-viper', 'cypress-root-lurker', 'rot-swollen-carcass', 'water-shrew', 'booming-bittern'].filter(id=> OWNC.has(id)));
+  // 2026-12-13 (package PRICE1, SKMAP1-3 c): owner cards Flying's home-map price (x1.19 -> 1.38) put over; owner cards are never re-fit, held for his call (decision PRICE1-1)
+  const PRICE1 = new Set(['owl-sentinel', 'bee-forager', 'eagle-owl-quartermaster', 'ford-kingfisher', 'gull-thief', 'hawk-arrowkeeper', 'red-billed-chough', 'bee-knight'].filter(id=> OWNC.has(id)));
   const out = cards.filter(c=> LB.CARD_DEFS_BASELINE[c.id] && !c.pool && !c.token && !c.test && !c.easterEgg && SC.measured(c) && c.health != null && !lmp.isOutOfPlay(G, LB.CARD_DEFS_BASELINE[c.id]))
-    .filter(c=>{ const b = T.budget(c), b1 = T.budget(c, {level: 1}); return !(b.ok && b1.ok && b.x1 > 0.6 * b.N); }).filter(c=> !before.has(c.id) && !held.has(c.id) && !KO.isKnown(c.id) && !SK2.has(c.id) && !BAL12H.has(c.id) && !FOLD9B.has(c.id)).map(c=> c.id); // 2026-10-31 SKILL2: its own held / named cards; 2026-11-02 BAL12: the cards its re-fit held (BAL12-1)
+    .filter(c=>{ const b = T.budget(c), b1 = T.budget(c, {level: 1}); return !(b.ok && b1.ok && b.x1 > 0.6 * b.N); }).filter(c=> !before.has(c.id) && !held.has(c.id) && !KO.isKnown(c.id) && !SK2.has(c.id) && !BAL12H.has(c.id) && !FOLD9B.has(c.id) && !PRICE1.has(c.id)).map(c=> c.id); // 2026-10-31 SKILL2: its own held / named cards; 2026-11-02 BAL12: the cards its re-fit held (BAL12-1)
   ok(!out.length, `2. no in-play card outside its band but those outside before BUDGET2 or held: ${out.slice(0, 6).join(', ') || 'none'}`); }
 ok(js('docs/balance/listfix1-pending-budget-2026-10-29.json').count === 0, '2. LISTFIX1\'s pending list is empty (War Elephant fits)');
 
