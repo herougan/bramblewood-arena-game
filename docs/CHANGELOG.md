@@ -4,7 +4,7 @@
 - **Ink**: the first hit it takes each fight (a swing, shot or skill that lands, and it lives) hides it and the allies beside it in Smoke 1 until the next turn (the existing Smoke: enemy swings at them miss 1 in 2; Echolocation, True Strike and Exposed see through). Look and log: the Smoke Screen look with a 🦑 float, "{name} is hidden in ink.".
 - **Behaviour change:** none for existing cards (no card carried `sonar`); the golden diffs (192 against a pre-ECHO1 baseline, 0 failures) are all duels, squads and matches of the four carriers below.
 - **CPU:** values Echolocation against Smoke / Shadow / Stealth enemies and fog, puts it facing a Stealth enemy; values Ink by the enemies that can swing. The road may move (Map 9 and Map 14 fights): balance-analyst's road check.
-- **Prices (pipeline, global context, 200 fights):** Echolocation 0.40 (was 0.66 for the old Sonar), Ink 0.20. Map 9 context: Echolocation 0.56 (wide).
+- **Prices (pipeline, global context, 200 fights):** Echolocation 0.40 (was 0.66 for the old Sonar), Ink 0.20. In their own maps' contexts (400 fights, wide): Echolocation 0.56 on Map 9, Ink 1.06 on Map 14.
 - **Carriers:** Echo Screecher (Darksight -> Echolocation), Cave Flitter (+ Echolocation, 2/4 -> 2/3) on Map 9 (fights 8-1, 8-4, 8-6, 8-8); Giant Pacific Octopus (Guardian -> Ink) and the Drowned Matriarch (Fork -> Ink, 3/12 -> 4/15) on Map 14 (fights 4-1, 4-2, 4-4, 4-5, m2-c1). Card power (100 games): 49 / 58 / 50 / 55, all in their rarity bands (`docs/balance/echo1/`).
 - Tests: `tests/echo1-2026-12-12.js`, `tests/scenarios/echo1-skills.json`; codexsk1 / eng28 re-pointed (Planned list, the pip rule). Texts: 7 keys in 12 packs (`tools/i18n_2026_12_12_echo1.json`; tl / ta / ja / ko drafts). Owner call: ECHO1-1 (Ink's length).
 

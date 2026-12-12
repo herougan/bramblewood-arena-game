@@ -6232,14 +6232,14 @@
    "animalGroup": "bat",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 9,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -6250,6 +6250,10 @@
     ],
     [
      "sap",
+     null
+    ],
+    [
+     "sonar",
      null
     ]
    ],
@@ -6307,8 +6311,8 @@
      null
     ],
     [
-     "keenSense",
-     "sees dark"
+     "sonar",
+     null
     ]
    ],
    "types": [
@@ -12796,7 +12800,7 @@
      null
     ],
     [
-     "guardian",
+     "ink",
      null
     ]
    ],
@@ -20501,8 +20505,8 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 3,
-    "health": 12,
+    "attack": 4,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -20516,7 +20520,7 @@
      null
     ],
     [
-     "fork",
+     "ink",
      null
     ]
    ],
