@@ -1,0 +1,1460 @@
+{
+ "changed": [
+  "honey-bee",
+  "duck-paddler",
+  "opossum-faker",
+  "mole-cricket-megaphone",
+  "jay-pilferer",
+  "courier-pigeon",
+  "anvil-thrush",
+  "oystercatcher",
+  "conch-crawler",
+  "open-ocean-hermit-crab",
+  "beaver-builder",
+  "lodge-engineer",
+  "water-vole",
+  "lotus-frog",
+  "puffin-diver",
+  "grey-seal-bull",
+  "cottonmouth-matriarch",
+  "swamp-alligator",
+  "planarian-splitter",
+  "anhinga-spearbird",
+  "booming-bittern",
+  "trident-caiman",
+  "fungus-gnat-cloud",
+  "corpse-flower-beetle",
+  "fire-salamander",
+  "cave-olm",
+  "cave-flitter",
+  "ghost-crayfish",
+  "echo-screecher",
+  "cinder-gecko",
+  "blind-cave-fish",
+  "cave-cricket",
+  "guano-beetle",
+  "barkplate-beetle",
+  "bison-bulldozer",
+  "cunning-vixen",
+  "clover-butterfly",
+  "garden-tiger-moth",
+  "pond-algae",
+  "glowworm-cluster",
+  "cave-bat-swarm",
+  "rabbit-kit",
+  "stable-colt",
+  "raccoon-nightcrew",
+  "jackrabbit-sprinter",
+  "fox-kit",
+  "swamp-rabbit",
+  "antler-skirmisher",
+  "stag-knight",
+  "seed-cache-squirrel",
+  "beaver-feller",
+  "redwood-woodpecker",
+  "pine-marten",
+  "roosevelt-elk",
+  "grizzly-vanguard",
+  "horseshoe-crab",
+  "banded-sea-krait",
+  "mangrove-manatee",
+  "mangrove-kingfisher",
+  "electric-ray",
+  "electric-catfish",
+  "sawfish",
+  "mangrove-monitor",
+  "lions-mane-jelly",
+  "pistol-shrimp",
+  "nurse-shark",
+  "conger-eel",
+  "coral-polyp-colony",
+  "royal-flush-sea-slug",
+  "clownfish-scout",
+  "riptide-eel",
+  "cone-snail",
+  "tidefolk-harpooner",
+  "fox-warchief",
+  "pronghorn-racer",
+  "warhorse-charger",
+  "elderhorn-monarch",
+  "grass-tick",
+  "tsetse-drainer",
+  "acacia-giraffe",
+  "marula-elephant",
+  "siege-rhino",
+  "savanna-cheetah",
+  "skull-vulture",
+  "spitting-cobra",
+  "dhole-runner",
+  "silverback-brawler",
+  "howler-monkey",
+  "bolas-spider",
+  "velvet-worm",
+  "kinkajou-lurker",
+  "gloom-gibbon",
+  "dune-jackal",
+  "sand-widow",
+  "antlion-pit",
+  "sand-cat",
+  "frillneck-duelist",
+  "bombardier-beetle",
+  "dust-devil-kestrel",
+  "dune-jackal-scout",
+  "fennec-fox",
+  "dromedary",
+  "caustic-scorpion",
+  "fire-hawk",
+  "horned-lizard",
+  "man-o-war",
+  "snapgun-shrimp",
+  "cone-cutter-squirrel",
+  "dam-keeper-beaver",
+  "pinecone-crossbill",
+  "acorn-pelter-squirrel",
+  "raven-scout",
+  "mallard-halberdier",
+  "woodland-caribou",
+  "wolfsbane-harrier",
+  "ur-elk",
+  "bearded-seal",
+  "snow-ermine",
+  "polar-bear",
+  "pinecone-sapper",
+  "narwhal-lancer",
+  "snow-owl-sentinel",
+  "bowhead-whale",
+  "ringed-seal",
+  "beluga",
+  "greenland-shark",
+  "ice-crawler",
+  "arc-bat",
+  "arctic-fox-raider",
+  "ice-worm",
+  "scree-goat",
+  "tardigrade",
+  "cinder-stoker",
+  "bramblewood-macaque",
+  "ashwing-ptarmigan",
+  "yeti",
+  "ibex-rockcaller",
+  "flagellant-vulture",
+  "nightshade-moth",
+  "glasswing-moth",
+  "owl-fletcher",
+  "quill-flinger-porcupine",
+  "marmot-stonecutter",
+  "badger-stonemason",
+  "stonedrop-vulture",
+  "snow-leopard",
+  "alpine-marmot",
+  "cave-warlord",
+  "permafrost-mammoth",
+  "alpine-avalanche",
+  "mountain-goat-climber",
+  "bar-headed-goose-leader",
+  "badger-sapper",
+  "boar-rampager",
+  "red-panda",
+  "tusked-vanguard",
+  "woodland-brawler",
+  "golden-pheasant",
+  "porcupine-roller",
+  "quill-volley",
+  "tithe-collector",
+  "magpie-collector",
+  "prospector-mole",
+  "gravel-mole",
+  "moat-snapper",
+  "turtle-bastion",
+  "great-gate",
+  "shieldbearer-hound",
+  "goose-sentry",
+  "squires-mount",
+  "trebuchet-crew",
+  "woodpecker-sapper",
+  "war-hound",
+  "armored-mastiff",
+  "raccoon-bandit",
+  "walrus-icebreaker",
+  "ravenous-wolverine",
+  "ember-jackal",
+  "spitting-spider",
+  "orca-vanguard",
+  "frostmoon-howler",
+  "hoopoe-herald",
+  "strangler-vine",
+  "ent",
+  "night-watchman",
+  "skunk-gasser",
+  "whip-spider",
+  "leafcutter-gardener",
+  "pearl-mussel-anchorer",
+  "selkie-wavebinder",
+  "river-mink",
+  "piranha-shoal",
+  "anaconda-coil",
+  "clinging-leech",
+  "hoatzin",
+  "glass-frog",
+  "river-dolphin",
+  "leaf-chameleon",
+  "poison-dart-frog",
+  "goliath-birdeater",
+  "trapdoor-spider",
+  "webspire-sentinel",
+  "paper-wasp",
+  "mayfly-dancer",
+  "aye-aye-prowler",
+  "voltwing-bat",
+  "static-fennec",
+  "gloomcanopy-harpy",
+  "fossa-ambusher",
+  "basalt-boar",
+  "grindstone-boar",
+  "obsidian-scorpion",
+  "quillback-elder",
+  "bogfire-newt",
+  "woodpecker-finch",
+  "anvilwhisker-otter",
+  "land-iguana",
+  "pumice-beetle",
+  "lava-lizard",
+  "magma-salamander",
+  "kamchatka-bear",
+  "ember-centipede",
+  "honey-badger-fury",
+  "quarry-troll",
+  "berserker-boar",
+  "magma-titan",
+  "geode-scorpion",
+  "malachite-golem",
+  "fire-chaser-beetle",
+  "salamander-pyromancer",
+  "carrion-beetle",
+  "mountain-hare",
+  "pack-mule",
+  "glacial-ape-king",
+  "rimeheart-colossus",
+  "yeti-chieftain",
+  "alpha-howler",
+  "chilli-parrot",
+  "signal-crayfish",
+  "moonlit-assassin-bug",
+  "smoke-raccoon",
+  "marsh-gas-toad",
+  "baby-bat",
+  "granite-ox-golem"
+ ],
+ "after": {
+  "honey-bee": {
+   "verdict": "ok",
+   "win": 36,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "duck-paddler": {
+   "verdict": "ok",
+   "win": 42,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "opossum-faker": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "mole-cricket-megaphone": {
+   "verdict": "ok",
+   "win": 36,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "jay-pilferer": {
+   "verdict": "weak",
+   "win": 34,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "courier-pigeon": {
+   "verdict": "ok",
+   "win": 64,
+   "file": "cardpow-b0-10-final2.json"
+  },
+  "anvil-thrush": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "oystercatcher": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "conch-crawler": {
+   "verdict": "ok",
+   "win": 43,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "open-ocean-hermit-crab": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "beaver-builder": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "lodge-engineer": {
+   "verdict": "ok",
+   "win": 42.6,
+   "file": "cardpow-b0-10-final2.json"
+  },
+  "water-vole": {
+   "verdict": "ok",
+   "win": 37,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "lotus-frog": {
+   "verdict": "ok",
+   "win": 45,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "puffin-diver": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "grey-seal-bull": {
+   "verdict": "weak",
+   "win": 32,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "cottonmouth-matriarch": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "swamp-alligator": {
+   "verdict": "ok",
+   "win": 42.6,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "planarian-splitter": {
+   "verdict": "ok",
+   "win": 47,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "anhinga-spearbird": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "booming-bittern": {
+   "verdict": "ok",
+   "win": 35,
+   "file": "cardpow-b0-10-final2.json"
+  },
+  "trident-caiman": {
+   "verdict": "ok",
+   "win": 41,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "fungus-gnat-cloud": {
+   "verdict": "strong",
+   "win": 73,
+   "file": "cardpow-b0-10-final2.json"
+  },
+  "corpse-flower-beetle": {
+   "verdict": "ok",
+   "win": 52,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "fire-salamander": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "cave-olm": {
+   "verdict": "ok",
+   "win": 41,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "cave-flitter": {
+   "verdict": "strong",
+   "win": 61,
+   "file": "cardpow-b0-10-final2.json"
+  },
+  "ghost-crayfish": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "echo-screecher": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "cinder-gecko": {
+   "verdict": "ok",
+   "win": 39,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "blind-cave-fish": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "cave-cricket": {
+   "verdict": "ok",
+   "win": 60,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "guano-beetle": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "barkplate-beetle": {
+   "verdict": "ok",
+   "win": 42.6,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "bison-bulldozer": {
+   "verdict": "weak",
+   "win": 33,
+   "file": "cardpow-b0-10-final2.json"
+  },
+  "cunning-vixen": {
+   "verdict": "weak",
+   "win": 30,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "clover-butterfly": {
+   "verdict": "ok",
+   "win": 52,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "garden-tiger-moth": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "pond-algae": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "glowworm-cluster": {
+   "verdict": "ok",
+   "win": 47,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "cave-bat-swarm": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "rabbit-kit": {
+   "verdict": "ok",
+   "win": 43,
+   "file": "cardpow-b0-10-final.json"
+  },
+  "stable-colt": {
+   "verdict": "strong",
+   "win": 95,
+   "file": "cardpow-b0-10-f.json"
+  },
+  "raccoon-nightcrew": {
+   "verdict": "ok",
+   "win": 37,
+   "file": "cardpow-b0-10-f.json"
+  },
+  "jackrabbit-sprinter": {
+   "verdict": "ok",
+   "win": 39,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "fox-kit": {
+   "verdict": "ok",
+   "win": 38,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "swamp-rabbit": {
+   "verdict": "ok",
+   "win": 55,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "antler-skirmisher": {
+   "verdict": "ok",
+   "win": 55,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "stag-knight": {
+   "verdict": "ok",
+   "win": 38.3,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "seed-cache-squirrel": {
+   "verdict": "ok",
+   "win": 35,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "beaver-feller": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "redwood-woodpecker": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "pine-marten": {
+   "verdict": "ok",
+   "win": 57,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "roosevelt-elk": {
+   "verdict": "ok",
+   "win": 46.8,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "grizzly-vanguard": {
+   "verdict": "ok",
+   "win": 44.7,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "horseshoe-crab": {
+   "verdict": "ok",
+   "win": 52,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "banded-sea-krait": {
+   "verdict": "ok",
+   "win": 45,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "mangrove-manatee": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "mangrove-kingfisher": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "electric-ray": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "electric-catfish": {
+   "verdict": "ok",
+   "win": 70,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "sawfish": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "mangrove-monitor": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "lions-mane-jelly": {
+   "verdict": "ok",
+   "win": 64,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "pistol-shrimp": {
+   "verdict": "ok",
+   "win": 48,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "nurse-shark": {
+   "verdict": "ok",
+   "win": 41.5,
+   "file": "cardpow-b11-20-r3.json"
+  },
+  "conger-eel": {
+   "verdict": "ok",
+   "win": 57,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "coral-polyp-colony": {
+   "verdict": "ok",
+   "win": 46.5,
+   "file": "cardpow-b11-20-r3.json"
+  },
+  "royal-flush-sea-slug": {
+   "verdict": "ok",
+   "win": 58,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "clownfish-scout": {
+   "verdict": "ok",
+   "win": 65,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "riptide-eel": {
+   "verdict": "ok",
+   "win": 63,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "cone-snail": {
+   "verdict": "ok",
+   "win": 65,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "tidefolk-harpooner": {
+   "verdict": "ok",
+   "win": 46,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "fox-warchief": {
+   "verdict": "ok",
+   "win": 42.6,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "pronghorn-racer": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "warhorse-charger": {
+   "verdict": "ok",
+   "win": 44.7,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "elderhorn-monarch": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "grass-tick": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "tsetse-drainer": {
+   "verdict": "ok",
+   "win": 71,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "acacia-giraffe": {
+   "verdict": "ok",
+   "win": 48.9,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "marula-elephant": {
+   "verdict": "ok",
+   "win": 53.2,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "siege-rhino": {
+   "verdict": "ok",
+   "win": 73,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "savanna-cheetah": {
+   "verdict": "ok",
+   "win": 65,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "skull-vulture": {
+   "verdict": "ok",
+   "win": 55,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "spitting-cobra": {
+   "verdict": "ok",
+   "win": 52,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "dhole-runner": {
+   "verdict": "ok",
+   "win": 35,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "silverback-brawler": {
+   "verdict": "ok",
+   "win": 57.4,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "howler-monkey": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "bolas-spider": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "velvet-worm": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "kinkajou-lurker": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "gloom-gibbon": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "dune-jackal": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "sand-widow": {
+   "verdict": "weak",
+   "win": 33.7,
+   "file": "cardpow-b11-20-r3.json"
+  },
+  "antlion-pit": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "sand-cat": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "frillneck-duelist": {
+   "verdict": "ok",
+   "win": 48,
+   "file": "cardpow-b11-20-r3.json"
+  },
+  "bombardier-beetle": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "dust-devil-kestrel": {
+   "verdict": "ok",
+   "win": 78,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "dune-jackal-scout": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "fennec-fox": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "dromedary": {
+   "verdict": "ok",
+   "win": 64,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "caustic-scorpion": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b11-30-d.json"
+  },
+  "fire-hawk": {
+   "verdict": "ok",
+   "win": 65,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "horned-lizard": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "man-o-war": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b11-20-final.json"
+  },
+  "snapgun-shrimp": {
+   "verdict": "ok",
+   "win": 37,
+   "file": "cardpow-b11-20-a.json"
+  },
+  "cone-cutter-squirrel": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "dam-keeper-beaver": {
+   "verdict": "ok",
+   "win": 64,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "pinecone-crossbill": {
+   "verdict": "ok",
+   "win": 58,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "acorn-pelter-squirrel": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "raven-scout": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "mallard-halberdier": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "woodland-caribou": {
+   "verdict": "ok",
+   "win": 55,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "wolfsbane-harrier": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "ur-elk": {
+   "verdict": "ok",
+   "win": 65,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "bearded-seal": {
+   "verdict": "ok",
+   "win": 60,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "snow-ermine": {
+   "verdict": "ok",
+   "win": 64,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "polar-bear": {
+   "verdict": "ok",
+   "win": 68,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "pinecone-sapper": {
+   "verdict": "ok",
+   "win": 36,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "narwhal-lancer": {
+   "verdict": "ok",
+   "win": 38.3,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "snow-owl-sentinel": {
+   "verdict": "ok",
+   "win": 64,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "bowhead-whale": {
+   "verdict": "weak",
+   "win": 50,
+   "file": "cardpow-b21-30-final2.json"
+  },
+  "ringed-seal": {
+   "verdict": "ok",
+   "win": 43,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "beluga": {
+   "verdict": "ok",
+   "win": 57,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "greenland-shark": {
+   "verdict": "ok",
+   "win": 58,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "ice-crawler": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "arc-bat": {
+   "verdict": "ok",
+   "win": 60,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "arctic-fox-raider": {
+   "verdict": "weak",
+   "win": 50,
+   "file": "cardpow-b21-30-final2.json"
+  },
+  "ice-worm": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "scree-goat": {
+   "verdict": "ok",
+   "win": 55,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "tardigrade": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "cinder-stoker": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "bramblewood-macaque": {
+   "verdict": "ok",
+   "win": 73,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "ashwing-ptarmigan": {
+   "verdict": "ok",
+   "win": 71,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "yeti": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "ibex-rockcaller": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "flagellant-vulture": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "nightshade-moth": {
+   "verdict": "ok",
+   "win": 38.3,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "glasswing-moth": {
+   "verdict": "ok",
+   "win": 40,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "owl-fletcher": {
+   "verdict": "ok",
+   "win": 66,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "quill-flinger-porcupine": {
+   "verdict": "ok",
+   "win": 47,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "marmot-stonecutter": {
+   "verdict": "ok",
+   "win": 43,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "badger-stonemason": {
+   "verdict": "ok",
+   "win": 54,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "stonedrop-vulture": {
+   "verdict": "strong",
+   "win": 74,
+   "file": "cardpow-b21-30-final2.json"
+  },
+  "snow-leopard": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "alpine-marmot": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "cave-warlord": {
+   "verdict": "ok",
+   "win": 59.6,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "permafrost-mammoth": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "alpine-avalanche": {
+   "verdict": "ok",
+   "win": 51.1,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "mountain-goat-climber": {
+   "verdict": "strong",
+   "win": 80,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "bar-headed-goose-leader": {
+   "verdict": "ok",
+   "win": 65,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "badger-sapper": {
+   "verdict": "ok",
+   "win": 36.2,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "boar-rampager": {
+   "verdict": "ok",
+   "win": 60,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "red-panda": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "tusked-vanguard": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "woodland-brawler": {
+   "verdict": "ok",
+   "win": 58,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "golden-pheasant": {
+   "verdict": "ok",
+   "win": 56,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "porcupine-roller": {
+   "verdict": "strong",
+   "win": 74,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "quill-volley": {
+   "verdict": "ok",
+   "win": 66,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "tithe-collector": {
+   "verdict": "weak",
+   "win": 18,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "magpie-collector": {
+   "verdict": "ok",
+   "win": 47,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "prospector-mole": {
+   "verdict": "ok",
+   "win": 38,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "gravel-mole": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "moat-snapper": {
+   "verdict": "ok",
+   "win": 57.4,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "turtle-bastion": {
+   "verdict": "ok",
+   "win": 46.8,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "great-gate": {
+   "verdict": "ok",
+   "win": 48.9,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "shieldbearer-hound": {
+   "verdict": "ok",
+   "win": 63.8,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "goose-sentry": {
+   "verdict": "weak",
+   "win": 28,
+   "file": "cardpow-b21-30-final2.json"
+  },
+  "squires-mount": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "trebuchet-crew": {
+   "verdict": "weak",
+   "win": 27.7,
+   "file": "cardpow-b21-30-final2.json"
+  },
+  "woodpecker-sapper": {
+   "verdict": "weak",
+   "win": 29,
+   "file": "cardpow-b21-30-final2.json"
+  },
+  "war-hound": {
+   "verdict": "ok",
+   "win": 45,
+   "file": "cardpow-b21-30-final3.json"
+  },
+  "armored-mastiff": {
+   "verdict": "ok",
+   "win": 42.6,
+   "file": "cardpow-b21-30-final.json"
+  },
+  "raccoon-bandit": {
+   "verdict": "ok",
+   "win": 61,
+   "file": "cardpow-b21-30-final3.json"
+  },
+  "walrus-icebreaker": {
+   "verdict": "ok",
+   "win": 58,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "ravenous-wolverine": {
+   "verdict": "ok",
+   "win": 70,
+   "file": "cardpow-b11-30-d.json"
+  },
+  "ember-jackal": {
+   "verdict": "ok",
+   "win": 75,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "spitting-spider": {
+   "verdict": "ok",
+   "win": 68,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "orca-vanguard": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "frostmoon-howler": {
+   "verdict": "ok",
+   "win": 74,
+   "file": "cardpow-b11-30-c.json"
+  },
+  "hoopoe-herald": {
+   "verdict": "strong",
+   "win": 72.5,
+   "file": "cardpow-b11-30-d.json"
+  },
+  "strangler-vine": {
+   "verdict": "ok",
+   "win": 63,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "ent": {
+   "verdict": "ok",
+   "win": 72,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "night-watchman": {
+   "verdict": "strong",
+   "win": 98,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "skunk-gasser": {
+   "verdict": "ok",
+   "win": 46,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "whip-spider": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "leafcutter-gardener": {
+   "verdict": "strong",
+   "win": 83,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "pearl-mussel-anchorer": {
+   "verdict": "ok",
+   "win": 56,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "selkie-wavebinder": {
+   "verdict": "ok",
+   "win": 66,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "river-mink": {
+   "verdict": "ok",
+   "win": 61,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "piranha-shoal": {
+   "verdict": "ok",
+   "win": 48,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "anaconda-coil": {
+   "verdict": "ok",
+   "win": 63,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "clinging-leech": {
+   "verdict": "ok",
+   "win": 47,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "hoatzin": {
+   "verdict": "ok",
+   "win": 53,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "glass-frog": {
+   "verdict": "ok",
+   "win": 47,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "river-dolphin": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "leaf-chameleon": {
+   "verdict": "weak",
+   "win": 31,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "poison-dart-frog": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "goliath-birdeater": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "trapdoor-spider": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "webspire-sentinel": {
+   "verdict": "weak",
+   "win": 27.7,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "paper-wasp": {
+   "verdict": "strong",
+   "win": 83,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "mayfly-dancer": {
+   "verdict": "strong",
+   "win": 88,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "aye-aye-prowler": {
+   "verdict": "ok",
+   "win": 48,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "voltwing-bat": {
+   "verdict": "strong",
+   "win": 92,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "static-fennec": {
+   "verdict": "ok",
+   "win": 60,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "gloomcanopy-harpy": {
+   "verdict": "ok",
+   "win": 68.1,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "fossa-ambusher": {
+   "verdict": "ok",
+   "win": 59,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "basalt-boar": {
+   "verdict": "ok",
+   "win": 55,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "grindstone-boar": {
+   "verdict": "ok",
+   "win": 48,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "obsidian-scorpion": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "quillback-elder": {
+   "verdict": "ok",
+   "win": 42.6,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "bogfire-newt": {
+   "verdict": "strong",
+   "win": 91,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "woodpecker-finch": {
+   "verdict": "ok",
+   "win": 49,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "anvilwhisker-otter": {
+   "verdict": "weak",
+   "win": 44.7,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "land-iguana": {
+   "verdict": "weak",
+   "win": 42.6,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "pumice-beetle": {
+   "verdict": "strong",
+   "win": 75,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "lava-lizard": {
+   "verdict": "ok",
+   "win": 66,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "magma-salamander": {
+   "verdict": "ok",
+   "win": 74,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "kamchatka-bear": {
+   "verdict": "ok",
+   "win": 57.4,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "ember-centipede": {
+   "verdict": "strong",
+   "win": 74,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "honey-badger-fury": {
+   "verdict": "ok",
+   "win": 46,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "quarry-troll": {
+   "verdict": "ok",
+   "win": 46,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "berserker-boar": {
+   "verdict": "ok",
+   "win": 55.3,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "magma-titan": {
+   "verdict": "ok",
+   "win": 50,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "geode-scorpion": {
+   "verdict": "ok",
+   "win": 62,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "malachite-golem": {
+   "verdict": "unplayed",
+   "win": null,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "fire-chaser-beetle": {
+   "verdict": "ok",
+   "win": 61,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "salamander-pyromancer": {
+   "verdict": "ok",
+   "win": 69,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "carrion-beetle": {
+   "verdict": "ok",
+   "win": 45,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "mountain-hare": {
+   "verdict": "strong",
+   "win": 95,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "pack-mule": {
+   "verdict": "ok",
+   "win": 67,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "glacial-ape-king": {
+   "verdict": "unplayed",
+   "win": null,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "rimeheart-colossus": {
+   "verdict": "weak",
+   "win": 50,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "yeti-chieftain": {
+   "verdict": "ok",
+   "win": 70,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "alpha-howler": {
+   "verdict": "ok",
+   "win": 53.2,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "chilli-parrot": {
+   "verdict": "ok",
+   "win": 51,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "signal-crayfish": {
+   "verdict": "strong",
+   "win": 72,
+   "file": "cardpow-b31-40-crayfish.json"
+  },
+  "moonlit-assassin-bug": {
+   "verdict": "ok",
+   "win": 72,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "smoke-raccoon": {
+   "verdict": "ok",
+   "win": 58,
+   "file": "cardpow-b31-40-final.json"
+  },
+  "marsh-gas-toad": {
+   "verdict": "ok",
+   "win": 41,
+   "file": "cardpow-b31-40-final.json"
+  }
+ }
+}

@@ -41,7 +41,10 @@ function apply(engine, players, pid, act, stats, events){
     const placed1 = engine.placeCard(players, H.sideOf, pid, act.uid, act.side, stats, events);
     // Field cards (2026-10-09) are a free extra action, so only a second UNIT counts as cheating.
     // Dark Summon cards (2026-10-10) use their own allowance too.
-    const isField = id=> { const d = H.loadCardDefs()[id]; return !!(d && (d.field || d.darkSummon)); };
+    // 2026-12-12 (SKMAP1-CARDS): Tiny and Gorge units use no play (bramblewood-engine.js noPlayDef: BLOOM2 / SKNEW1), and cards carry them now (The Strangler Fig, Bamboo
+    // Forest): they are a free extra action as a field card is, so only a second play-using unit counts as cheating
+    const noPlay = d=> !!(d && d.effects && !d.cardType && !d.field && (d.effects.tiny || d.effects.gorge));
+    const isField = id=> { const d = H.loadCardDefs()[id]; return !!(d && (d.field || d.darkSummon || noPlay(d))); };
     // 2026-10-24: only when the first play landed (an Evolute with no legal base is refused, so the next card is the turn's first play, not a cheat)
     if(act.cheat && placed1 !== false && !isField(h.defId)){ const h2 = pl.hand.find(x=> !isField(x.defId) && engine.canPlay(pl, x.defId, x.uid)); if(h2){ const before = H.boardCards(pl).length; engine.placeCard(players, H.sideOf, pid, h2.uid, 'left', stats, events); if(H.boardCards(pl).length>before) failures.push('second play in one turn was accepted'); } }
     return {pid, type:'play', uid:act.uid, side:act.side};
