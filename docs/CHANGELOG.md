@@ -1,3 +1,7 @@
+## 2026-12-13 Package IMPORT1 (ART27 card art, MAPS2b map atmospheres)
+- Branch `redesign-1210`. 71 new card portraits (256x256, `tools/art/art27_import_2026_12_13.py`, prompts and picked variants in its PROMPTS table, files in `art/cards`, art set in `canonical/cards.json`); no skipped ids (all 71 existed, none had art).
+- MAPS2b: `VFX7_MAPS` (per-map atmospheres) was keyed by the pre-MAPS2 map number, so every moved map showed another map's look; now keyed by map id (Old Bramble keeps its moths at Map 31, and so on). `tests/vfx1207` checks the id table. The `~spot:` rows in `canonical/map-layouts.json` are already keyed by map id; they follow the spot's number by design, so nothing was moved (see the report).
+
 ## 2026-12-13 Package PRICE1 (Flying, Tiny, Spawner, Barter, Offspring priced on their home maps; SKMAP1-3 c)
 - Branch `redesign-1210`. Owner's standing rule (12-06 11:43: "SKILL repricing can always happen as we go"); decision SKMAP1-3 c. Log: `docs/design/price1-log-2026-12-13.md`.
 - **Prices (pipeline measure on each skill's home map, bramble 15, six vanilla carriers):** Flying x1.19 -> **x1.38** (Gannet Cliffs: 7.13 stat points; the global context reads x1.25), Tiny 2.44 -> **0.43** (The Strangler Fig, 2,000 fights, still a little wide), Barter 1 -> **0.47** (The Caravan Market), Spawner x1 -> **x1.03** (Coral Current), Offspring 0.02 -> **0.03** a copy (Tranquil Glade). `docs/balance/pipeline/measures.json` (map5 / map11 / map15 / map29 / map35 keys). `run.sh price --map-keys-file` prices named home-map readings only.
