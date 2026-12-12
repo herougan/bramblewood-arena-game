@@ -1,0 +1,93 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids seed-cache-squirrel,howler-monkey --tag skmap1-11-20g; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "howler-monkey",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 1,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "intimidate": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 2,
+      "skills": {
+       "intimidate": 4
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "intimidate": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "intimidate": 2
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "intimidate": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "intimidate": 5
+      }
+     }
+    }
+   },
+   "before": "L1 99% L3 92% L10 129%!",
+   "after": "L1 81% L3 75% L10 99%",
+   "note": "over L1 99% L3 92% L10 129%! -> L1 81% L3 75% L10 99%; 1/10 -> 1/7; levelBonus 4:0/0 7:1/2 10:0/2 -> 4:0/0 7:0/2 10:0/1 (skills and their levels kept).",
+   "why": "L10 129% of N 23 (cap 2 56%), S 9.74: intimidate 8.13, nocturnal 1.61",
+   "pkg": "skmap1-11-20g"
+  },
+  {
+   "id": "seed-cache-squirrel",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 8,
+    "levelBonus": {
+     "6": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 8,
+    "levelBonus": {
+     "6": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 87% L3 90% L10 107%!",
+   "after": "L1 87% L3 90% L10 94%",
+   "note": "over L1 87% L3 90% L10 107%! -> L1 87% L3 90% L10 94%; 1/8 -> 1/8; levelBonus 6:1/1 -> 6:0/1 (skills and their levels kept).",
+   "why": "L10 107% of N 23.76 (cap 2 44%), S 10.08: onSpawn → spawnCard 8.4, foraging 1.68",
+   "pkg": "skmap1-11-20g"
+  }
+ ],
+ "flags": []
+}

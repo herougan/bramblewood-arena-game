@@ -1,0 +1,6 @@
+{"_about": "SKMAP1-CARDS band 11-20, second step (budget flags).",
+ "cards": {
+  "lions-mane-jelly": {"del": ["stunOnHit"], "why": "its Stun left the owner's 3/11 (11-07 edit) over budget: Reach only removed; Stun goes to the Snapgun Shrimp"},
+  "snapgun-shrimp": {"del": ["arrow"], "set": {"stunOnHit": 1}, "why": "Stun carrier of The Sea Grotto (a pistol shrimp's snap stuns prey; Electric Bolt is Mangrove Shallows' own)"},
+  "coral-polyp-colony": {"del": ["thorns"], "lvlDel": ["thorns"], "why": "Spawn leaves no room for Thorns in its budget"}
+ }}

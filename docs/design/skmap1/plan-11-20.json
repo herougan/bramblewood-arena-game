@@ -1,0 +1,833 @@
+{
+ "_about": "SKMAP1-CARDS (2026-12-12) band Maps 11-20: carriers, skill clean-up, Tranquil Glade's list and fights. Fork (Map 16, 'oryx horns' in the plan) is left without a Long Grass carrier: the owner's 11-23 rule 'Fork is for octopi only' (its octopi stay on the sea maps; open question). Ink (14) and Echolocation (9) are not built.",
+ "cards": {
+  "jackrabbit-sprinter": {
+   "del": [
+    "evasive"
+   ],
+   "set": {
+    "pounce": 2
+   },
+   "why": "Pounce carrier of Tranquil Glade (Map 11, a hare's leap); Evasive premieres on Map 15"
+  },
+  "fox-kit": {
+   "set": {
+    "pounce": 2
+   },
+   "why": "Pounce carrier of Tranquil Glade (a fox's mousing pounce)"
+  },
+  "swamp-rabbit": {
+   "del": [
+    "evasive"
+   ],
+   "set": {
+    "offspring": 1
+   },
+   "why": "Offspring carrier of Tranquil Glade (rabbits raise litter after litter); Evasive premieres on Map 15"
+  },
+  "antler-skirmisher": {
+   "set": {
+    "twinStrike": true
+   },
+   "why": "Twin Strike carrier of Tranquil Glade (two antler tines)"
+  },
+  "stag-knight": {
+   "set": {
+    "twinStrike": true
+   },
+   "why": "Twin Strike carrier of Tranquil Glade (a stag's antlers)"
+  },
+  "seed-cache-squirrel": {
+   "set": {
+    "offspring": 1
+   },
+   "why": "Offspring carrier of Tranquil Glade (a squirrel's spring litter)"
+  },
+  "beaver-feller": {
+   "del": [
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce"
+   ],
+   "set": {
+    "delivery": 1
+   },
+   "why": "Pierce premieres on Map 13: Delivery instead (felled timber)"
+  },
+  "redwood-woodpecker": {
+   "del": [
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce"
+   ],
+   "set": {
+    "keenSense": true
+   },
+   "why": "Keen Sense carrier of Redwood Deeps (it hears grubs in the bark); Pierce premieres on Map 13"
+  },
+  "pine-marten": {
+   "del": [
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce"
+   ],
+   "set": {
+    "keenSense": true
+   },
+   "why": "Keen Sense carrier of Redwood Deeps (a marten hunts by scent in the dim); Pierce premieres on Map 13"
+  },
+  "roosevelt-elk": {
+   "del": [
+    "overwhelm"
+   ],
+   "set": {
+    "taunt": true
+   },
+   "why": "Taunt carrier of Redwood Deeps (a bull elk's bugle draws every eye); Stampede is on no list"
+  },
+  "grizzly-vanguard": {
+   "del": [
+    "guardian"
+   ],
+   "set": {
+    "shield": 2
+   },
+   "why": "Shield carrier of Redwood Deeps (a grizzly's fat and fur)"
+  },
+  "green-shield-bug": {
+   "del": [
+    "armor"
+   ],
+   "set": {
+    "shield": 2
+   },
+   "why": "Shield carrier of Redwood Deeps (its shield back; moved from Briar Garden, Map 10, where Shield had not opened)"
+  },
+  "banana-slug": {
+   "lvlDel": [
+    "regen"
+   ],
+   "why": "Regenerate is on no list before Map 24: not learnt"
+  },
+  "horseshoe-crab": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "pierce": 3
+   },
+   "why": "Pierce carrier of Mangrove Shallows (its spiked tail); Regenerate is on no list before Map 24"
+  },
+  "banded-sea-krait": {
+   "del": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15"
+  },
+  "mangrove-manatee": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "why": "Regenerate is on no list before Map 24"
+  },
+  "mangrove-kingfisher": {
+   "del": [
+    "evasive"
+   ],
+   "set": {
+    "pierce": 3
+   },
+   "why": "Pierce carrier of Mangrove Shallows (a dagger beak); Evasive premieres on Map 15"
+  },
+  "electric-ray": {
+   "del": [
+    "electricity",
+    "thorns"
+   ],
+   "lvlDel": [
+    "electricity"
+   ],
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "shock",
+     "form": "bolt"
+    }
+   },
+   "why": "Electric Bolt carrier of Mangrove Shallows (a ray's discharge)"
+  },
+  "electric-catfish": {
+   "del": [
+    "overwhelm"
+   ],
+   "why": "Electric Bolt carrier of Mangrove Shallows (placed from no list); Stampede is on no list"
+  },
+  "sawfish": {
+   "del": [
+    "puncture"
+   ],
+   "set": {
+    "sweep": 2
+   },
+   "why": "Cleave carrier of Mangrove Shallows (the saw sweeps; sawfish nurseries); Puncture premieres on Map 30"
+  },
+  "mangrove-monitor": {
+   "set": {
+    "sweep": 1
+   },
+   "why": "Cleave carrier of Mangrove Shallows (a monitor's tail lash)"
+  },
+  "leafy-sea-dragon": {
+   "lvlDel": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15: not learnt on a Map 13 card"
+  },
+  "mangrove-mudskipper": {
+   "lvlDel": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15: not learnt on a Map 13 card"
+  },
+  "lions-mane-jelly": {
+   "del": [
+    "reach"
+   ],
+   "set": {
+    "stunOnHit": 1
+   },
+   "why": "Stun carrier of The Sea Grotto (its sting stuns); Reach is on no list (the owner's Poison Barbs kept)"
+  },
+  "pistol-shrimp": {
+   "del": [
+    "thorns"
+   ],
+   "lvlDel": [
+    "thorns"
+   ],
+   "set": {
+    "stunOnHit": 1
+   },
+   "why": "Stun carrier of The Sea Grotto (its snap stuns prey)"
+  },
+  "nurse-shark": {
+   "del": [
+    "reach"
+   ],
+   "set": {
+    "wave": true
+   },
+   "why": "Wave carrier of The Sea Grotto (a shark's surge); Reach is on no list"
+  },
+  "conger-eel": {
+   "del": [
+    "onDeathSpawn"
+   ],
+   "set": {
+    "wave": true
+   },
+   "why": "Wave carrier of The Sea Grotto (an eel's surge from its hole)"
+  },
+  "flashlight-fish": {
+   "lvlDel": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15: not learnt on a Map 14 card"
+  },
+  "coral-polyp-colony": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "spawner": {
+     "defId": "anadromous-fry",
+     "count": 1
+    }
+   },
+   "why": "Spawn carrier of Coral Current (fry shelter and hatch in the coral); Regenerate is on no list before Map 24"
+  },
+  "royal-flush-sea-slug": {
+   "del": [
+    "triggers"
+   ],
+   "set": {
+    "spawner": {
+     "defId": "anadromous-fry",
+     "count": 1
+    }
+   },
+   "why": "Spawn carrier of Coral Current (coral spawning night)"
+  },
+  "clownfish-scout": {
+   "del": [
+    "poisonBarbs"
+   ],
+   "lvlDel": [
+    "poisonBarbs"
+   ],
+   "set": {
+    "evasive": true
+   },
+   "why": "Evasive carrier of Coral Current (it slips into its anemone)"
+  },
+  "riptide-eel": {
+   "set": {
+    "evasive": true
+   },
+   "why": "Evasive carrier of Coral Current (an eel slips away)"
+  },
+  "cone-snail": {
+   "del": [
+    "poison"
+   ],
+   "set": {
+    "poisonArrow": 2
+   },
+   "why": "Poison Arrow carrier of Coral Current (its venom harpoon)"
+  },
+  "tidefolk-harpooner": {
+   "del": [
+    "reach"
+   ],
+   "why": "Reach is on no list"
+  },
+  "fox-warchief": {
+   "del": [
+    "overwhelm"
+   ],
+   "why": "Stampede is on no list"
+  },
+  "pronghorn-racer": {
+   "del": [
+    "overwhelm"
+   ],
+   "why": "Stampede is on no list"
+  },
+  "warhorse-charger": {
+   "set": {
+    "mighty": true
+   },
+   "lvlDel": [
+    "overwhelm"
+   ],
+   "why": "Mighty carrier of The Long Grass (a warhorse's charge); Stampede not learnt"
+  },
+  "elderhorn-monarch": {
+   "del": [
+    "guardian"
+   ],
+   "set": {
+    "mighty": true
+   },
+   "why": "Mighty carrier of The Long Grass (the old stag's weight)"
+  },
+  "grass-tick": {
+   "del": [
+    "sap"
+   ],
+   "set": {
+    "dart": 2
+   },
+   "why": "Sleep Dart carrier of The Long Grass (its numbing bite)"
+  },
+  "tsetse-drainer": {
+   "del": [
+    "enfeeble"
+   ],
+   "set": {
+    "dart": 2
+   },
+   "why": "Sleep Dart carrier of The Long Grass (sleeping sickness); Enfeeble premieres on Map 25"
+  },
+  "acacia-giraffe": {
+   "del": [
+    "reach"
+   ],
+   "set": {
+    "mighty": true
+   },
+   "why": "Reach is on no list: Mighty instead (a giraffe's neck swing)"
+  },
+  "marula-elephant": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "bulldoze": 1
+   },
+   "why": "Bulldoze carrier of Savanna Reaches (an elephant pushes through)"
+  },
+  "siege-rhino": {
+   "del": [
+    "siege"
+   ],
+   "lvlDel": [
+    "siege"
+   ],
+   "set": {
+    "bulldoze": 2
+   },
+   "why": "Bulldoze carrier of Savanna Reaches (a rhino's charge)"
+  },
+  "savanna-cheetah": {
+   "del": [
+    "exploit"
+   ],
+   "lvlDel": [
+    "exploit"
+   ],
+   "why": "Exploit premieres on Map 19"
+  },
+  "skull-vulture": {
+   "del": [
+    "daunt"
+   ],
+   "lvlDel": [
+    "daunt"
+   ],
+   "set": {
+    "carnage": 2
+   },
+   "why": "Carnage carrier of Savanna Reaches (vultures gather at every kill); Daunt is on no list"
+  },
+  "spitting-cobra": {
+   "del": [
+    "snipe"
+   ],
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "poison",
+     "form": "bolt"
+    }
+   },
+   "why": "Poison Bolt carrier of The Pale Desert (it spits venom; moved from Savanna Reaches, Map 17)"
+  },
+  "dhole-runner": {
+   "del": [
+    "pack"
+   ],
+   "lvlDel": [
+    "pack"
+   ],
+   "set": {
+    "intimidate": 1
+   },
+   "why": "Intimidate carrier of The Canopy (a dhole pack's whistles); Pack is on no list before Map 22"
+  },
+  "silverback-brawler": {
+   "del": [
+    "guardian"
+   ],
+   "set": {
+    "intimidate": 1
+   },
+   "why": "Intimidate carrier of The Canopy (a chest-beat)"
+  },
+  "howler-monkey": {
+   "del": [
+    "boomerang"
+   ],
+   "why": "Intimidate carrier of The Canopy (its howl), placed from no list"
+  },
+  "ironback-gorilla": {
+   "lvlDel": [
+    "sturdy"
+   ],
+   "why": "Sturdy is on no list: not learnt"
+  },
+  "bolas-spider": {
+   "del": [
+    "bola"
+   ],
+   "lvlDel": [
+    "web"
+   ],
+   "set": {
+    "strangle": {
+     "v": 1,
+     "hold": "bind"
+    }
+   },
+   "why": "Tangle carrier of The Canopy (its sticky bolas); Web is on no list before Map 34"
+  },
+  "velvet-worm": {
+   "del": [
+    "web",
+    "thorns"
+   ],
+   "lvlDel": [
+    "thorns"
+   ],
+   "set": {
+    "strangle": {
+     "v": 1,
+     "hold": "bind"
+    }
+   },
+   "why": "Tangle carrier of The Canopy (it squirts slime nets), placed from no list"
+  },
+  "kinkajou-lurker": {
+   "set": {
+    "pickpocket": true
+   },
+   "why": "Pickpocket carrier of The Canopy (a kinkajou raids hives and packs)"
+  },
+  "gloom-gibbon": {
+   "del": [
+    "shade"
+   ],
+   "set": {
+    "pickpocket": true
+   },
+   "why": "Pickpocket carrier of The Canopy (monkeys that steal), placed from no list"
+  },
+  "dune-jackal": {
+   "del": [
+    "carrion"
+   ],
+   "lvlDel": [
+    "carrion"
+   ],
+   "why": "Carrion premieres on Map 25"
+  },
+  "sand-widow": {
+   "del": [
+    "trap"
+   ],
+   "set": {
+    "exploit": 2
+   },
+   "why": "Exploit carrier of The Singing Dunes (its web holds the weak); Trap is on no list"
+  },
+  "antlion-pit": {
+   "del": [
+    "trap"
+   ],
+   "lvlDel": [
+    "trap"
+   ],
+   "set": {
+    "exploit": 2
+   },
+   "why": "Exploit carrier of The Singing Dunes (antlion pits); Trap is on no list"
+  },
+  "sand-cat": {
+   "del": [
+    "trap"
+   ],
+   "lvlDel": [
+    "trap"
+   ],
+   "set": {
+    "desperado": true
+   },
+   "why": "Desperado carrier of The Singing Dunes (a lone desert cat); Trap is on no list"
+  },
+  "frillneck-duelist": {
+   "del": [
+    "intimidate"
+   ],
+   "set": {
+    "desperado": true
+   },
+   "why": "Desperado carrier of The Singing Dunes (a duelist's last stand)"
+  },
+  "bombardier-beetle": {
+   "del": [
+    "poisonBarbs"
+   ],
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "fire",
+     "form": "bolt"
+    }
+   },
+   "why": "Fire Bolt carrier of The Singing Dunes (its boiling spray)"
+  },
+  "dust-devil-kestrel": {
+   "del": [
+    "illuminate"
+   ],
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "fire",
+     "form": "bolt"
+    }
+   },
+   "why": "Fire Bolt carrier of The Singing Dunes (cinders from its dust devil)"
+  },
+  "dune-jackal-scout": {
+   "del": [
+    "expose"
+   ],
+   "why": "Expose is on no list"
+  },
+  "fennec-fox": {
+   "del": [
+    "expose",
+    "trap"
+   ],
+   "lvlDel": [
+    "trap"
+   ],
+   "why": "Expose and Trap are on no list"
+  },
+  "dromedary": {
+   "del": [
+    "guardian"
+   ],
+   "set": {
+    "rage": true
+   },
+   "why": "Rage carrier of The Pale Desert (a camel's temper)"
+  },
+  "caustic-scorpion": {
+   "set": {
+    "rage": true
+   },
+   "why": "Rage carrier of The Pale Desert (a cornered scorpion)"
+  },
+  "fire-hawk": {
+   "del": [
+    "slashBurn"
+   ],
+   "set": {
+    "arrow": {
+     "v": 2,
+     "type": "fire"
+    }
+   },
+   "why": "Fire Arrow carrier of The Pale Desert (fire hawks carry burning sticks), placed from no list"
+  },
+  "horned-lizard": {
+   "del": [
+    "thorns"
+   ],
+   "lvlDel": [
+    "thorns"
+   ],
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "poison",
+     "form": "bolt"
+    }
+   },
+   "why": "Poison Bolt carrier of The Pale Desert (it squirts foul blood)"
+  },
+  "man-o-war": {
+   "del": [
+    "poisonBarbs"
+   ],
+   "lvlDel": [
+    "poisonBarbs"
+   ],
+   "set": {
+    "poisonArrow": 2
+   },
+   "why": "Poison Arrow carrier of Coral Current (it fires stinging threads), placed from no list"
+  }
+ },
+ "lists": {
+  "mtg": {
+   "add": [
+    "jackrabbit-sprinter",
+    "fox-kit",
+    "swamp-rabbit",
+    "antler-skirmisher",
+    "stag-knight",
+    "seed-cache-squirrel",
+    "talon-archer",
+    "roe-deer",
+    "lucky-hopper",
+    "buck-brawler",
+    "fawn-scout",
+    "hedgerow-shrew",
+    "cottontail"
+   ]
+  },
+  "mh": {
+   "del": [
+    "green-shield-bug"
+   ]
+  },
+  "mr": {
+   "add": [
+    "green-shield-bug"
+   ]
+  },
+  "mk": {
+   "add": [
+    "electric-catfish",
+    "sawfish"
+   ]
+  },
+  "m7": {
+   "add": [
+    "cone-snail",
+    "man-o-war"
+   ]
+  },
+  "ml": {
+   "add": [
+    "tsetse-drainer"
+   ]
+  },
+  "m5": {
+   "del": [
+    "spitting-cobra"
+   ],
+   "add": [
+    "skull-vulture"
+   ]
+  },
+  "my": {
+   "add": [
+    "howler-monkey",
+    "velvet-worm",
+    "gloom-gibbon"
+   ]
+  },
+  "md": {
+   "add": [
+    "bombardier-beetle"
+   ]
+  },
+  "mpd": {
+   "add": [
+    "spitting-cobra",
+    "fire-hawk",
+    "pyroclast-wyrm"
+   ]
+  }
+ },
+ "decksSet": {
+  "25-1": {
+   "leaders": [
+    "lucky-hopper"
+   ],
+   "showcase": "swamp-rabbit",
+   "deck": {
+    "swamp-rabbit": 4,
+    "seed-cache-squirrel": 4,
+    "lucky-hopper": 2,
+    "cottontail": 3,
+    "hedgerow-shrew": 4
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (Offspring)"
+  },
+  "25-2": {
+   "leaders": [
+    "swamp-rabbit"
+   ],
+   "showcase": "jackrabbit-sprinter",
+   "deck": {
+    "swamp-rabbit": 4,
+    "buck-brawler": 3,
+    "jackrabbit-sprinter": 4,
+    "hedgerow-shrew": 3,
+    "seed-cache-squirrel": 4
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (Offspring, Pounce)"
+  },
+  "25-3": {
+   "leaders": [
+    "roe-deer"
+   ],
+   "showcase": "stag-knight",
+   "deck": {
+    "fawn-scout": 4,
+    "roe-deer": 4,
+    "stag-knight": 3,
+    "jackrabbit-sprinter": 3,
+    "seed-cache-squirrel": 3
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (Twin Strike)"
+  },
+  "25-4": {
+   "leaders": [
+    "fox-kit"
+   ],
+   "showcase": "fox-kit",
+   "deck": {
+    "fox-kit": 4,
+    "jackrabbit-sprinter": 4,
+    "swamp-rabbit": 3,
+    "lucky-hopper": 3,
+    "stag-knight": 3
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (Pounce)"
+  },
+  "25-5": {
+   "leaders": [
+    "talon-archer"
+   ],
+   "showcase": "talon-archer",
+   "deck": {
+    "talon-archer": 1,
+    "fox-kit": 4,
+    "antler-skirmisher": 3,
+    "buck-brawler": 4,
+    "roe-deer": 3,
+    "seed-cache-squirrel": 4
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (the hawk that waits)"
+  },
+  "25-6": {
+   "leaders": [
+    "antler-skirmisher"
+   ],
+   "showcase": "antler-skirmisher",
+   "deck": {
+    "antler-skirmisher": 3,
+    "stag-knight": 4,
+    "roe-deer": 4,
+    "lucky-hopper": 4,
+    "fawn-scout": 3,
+    "seed-cache-squirrel": 2
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (Twin Strike)"
+  },
+  "25-7": {
+   "leaders": [
+    "roe-deer"
+   ],
+   "showcase": "roe-deer",
+   "deck": {
+    "roe-deer": 3,
+    "fawn-scout": 4,
+    "stag-knight": 3,
+    "antler-skirmisher": 3,
+    "swamp-rabbit": 3,
+    "talon-archer": 1,
+    "jackrabbit-sprinter": 3
+   },
+   "note": "2026-12-12 (SKMAP1-CARDS): Tranquil Glade's own list (the Doe Mother)"
+  }
+ },
+ "powSkip": [
+  "banana-slug",
+  "leafy-sea-dragon",
+  "mangrove-mudskipper",
+  "flashlight-fish",
+  "ironback-gorilla"
+ ]
+}

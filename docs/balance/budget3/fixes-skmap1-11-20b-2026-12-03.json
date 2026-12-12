@@ -1,0 +1,43 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids coral-polyp-colony,snapgun-shrimp,lions-mane-jelly --tag skmap1-11-20b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "coral-polyp-colony",
+   "status": "over",
+   "map": 15,
+   "from": {
+    "attack": 0,
+    "health": 14
+   },
+   "to": {
+    "attack": 0,
+    "health": 8
+   },
+   "before": "L1 124%! L3 120%! L10 114%!",
+   "after": "L1 96% L3 94% L10 92%",
+   "note": "over L1 124%! L3 120%! L10 114%! -> L1 96% L3 94% L10 92%; 0/14 -> 0/8 (skills and their levels kept).",
+   "why": "L1 124% of N 21.39 (cap 2 49%), S 12.5: spawner 12, tide 0.5",
+   "pkg": "skmap1-11-20b"
+  },
+  {
+   "id": "snapgun-shrimp",
+   "status": "under",
+   "map": 13,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 48% L3 45% L10 59%",
+   "after": "L1 74% L3 69% L10 78%",
+   "note": "under L1 48% L3 45% L10 59% -> L1 74% L3 69% L10 78%; 1/4 -> 2/6 (skills and their levels kept).",
+   "why": "L1 48% of N 19.75 (cap 2 8%), S 2.51: stunOnHit 2.51",
+   "pkg": "skmap1-11-20b"
+  }
+ ],
+ "flags": []
+}

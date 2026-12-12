@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids roosevelt-elk --tag skmap1-11-20c; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "roosevelt-elk",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 93% L3 102%! L10 103%!",
+   "after": "L1 81% L3 91% L10 94%",
+   "note": "over L1 93% L3 102%! L10 103%! -> L1 81% L3 91% L10 94%; 4/11 -> 3/11 (skills and their levels kept).",
+   "why": "L3 102% of N 26.91 (cap 2 39%), S 4.36: inspiring 3.96, taunt 0.4",
+   "pkg": "skmap1-11-20c"
+  }
+ ],
+ "flags": []
+}

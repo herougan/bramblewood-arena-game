@@ -1,0 +1,43 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids frillneck-duelist,nurse-shark --tag skmap1-11-20e; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "frillneck-duelist",
+   "status": "over",
+   "map": 19,
+   "from": {
+    "attack": 3,
+    "health": 14
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 100%! L3 101%! L10 92%",
+   "after": "L1 96% L3 98% L10 89%",
+   "note": "over L1 100%! L3 101%! L10 92% -> L1 96% L3 98% L10 89%; 3/14 -> 3/13 (skills and their levels kept).",
+   "why": "L1 100% of N 29.09 (cap 2 35%), S 0.87: desperado 0.87",
+   "pkg": "skmap1-11-20e"
+  },
+  {
+   "id": "nurse-shark",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 87% L3 102%! L10 98%",
+   "after": "L1 83% L3 98% L10 95%",
+   "note": "over L1 87% L3 102%! L10 98% -> L1 83% L3 98% L10 95%; 3/12 -> 3/11 (skills and their levels kept).",
+   "why": "L3 102% of N 29.21 (cap 2 36%), S 7.73: thorns 5.08, wave 2.15, tide 0.5",
+   "pkg": "skmap1-11-20e"
+  }
+ ],
+ "flags": []
+}

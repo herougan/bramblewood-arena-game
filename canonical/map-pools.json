@@ -174,7 +174,12 @@
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10c.json: ",
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10d.json: ",
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10e.json: ",
-  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10f.json: "
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10f.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-11-20.json: mtg +jackrabbit-sprinter,fox-kit,swamp-rabbit,antler-skirmisher,stag-knight,seed-cache-squirrel,talon-archer,roe-deer,lucky-hopper,buck-brawler,fawn-scout,hedgerow-shrew,cottontail -; mh + -green-shield-bug; mr +green-shield-bug -; mk +electric-catfish,sawfish -; m7 +cone-snail,man-o-war -; ml +tsetse-drainer -; m5 +skull-vulture -spitting-cobra; my +howler-monkey,velvet-worm,gloom-gibbon -; md +bombardier-beetle -; mpd +spitting-cobra,fire-hawk,pyroclast-wyrm -",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-11-20b.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at1-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at2-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at3-rank.json: "
  ],
  "maps": {
   "m1": {
@@ -296,7 +301,8 @@
     "feral-tomcat",
     "field-vole",
     "grass-tick",
-    "burrowing-owl"
+    "burrowing-owl",
+    "tsetse-drainer"
    ],
    "submaps": {},
    "special": []
@@ -510,7 +516,6 @@
     "terrier-pup",
     "land-tiller",
     "roe-deer",
-    "green-shield-bug",
     "field-crow",
     "garden-tiger-moth"
    ],
@@ -529,7 +534,8 @@
     "grass-snake",
     "amber-cicada",
     "roosevelt-elk",
-    "banana-slug"
+    "banana-slug",
+    "green-shield-bug"
    ],
    "submaps": {},
    "special": [
@@ -580,7 +586,9 @@
     "proboscis-monkey",
     "archerfish",
     "mangrove-mudskipper",
-    "mangrove-kingfisher"
+    "mangrove-kingfisher",
+    "electric-catfish",
+    "sawfish"
    ],
    "submaps": {},
    "special": []
@@ -629,7 +637,9 @@
     "conch-crawler",
     "leafy-sea-dragon",
     "clownfish-scout",
-    "royal-flush-sea-slug"
+    "royal-flush-sea-slug",
+    "cone-snail",
+    "man-o-war"
    ],
    "submaps": {},
    "special": [
@@ -671,7 +681,6 @@
     "marula-elephant",
     "marula-monkey",
     "howdah-archers",
-    "spitting-cobra",
     "savanna-cheetah",
     "siege-rhino",
     "plains-zebra",
@@ -680,7 +689,8 @@
     "badger-lumberjack",
     "cunning-vixen",
     "bramble-sprout",
-    "crocodile-ambusher"
+    "crocodile-ambusher",
+    "skull-vulture"
    ],
    "submaps": {},
    "special": [
@@ -703,7 +713,10 @@
     "fishing-cat",
     "amber-cicada",
     "mosquito-cloud",
-    "bolas-spider"
+    "bolas-spider",
+    "howler-monkey",
+    "velvet-worm",
+    "gloom-gibbon"
    ],
    "submaps": {},
    "special": [
@@ -729,7 +742,8 @@
     "worker-ant",
     "ant-scout",
     "savanna-cheetah",
-    "sand-cat"
+    "sand-cat",
+    "bombardier-beetle"
    ],
    "submaps": {},
    "special": [
@@ -753,7 +767,10 @@
     "antlion-pit",
     "dune-jackal",
     "roadrunner-courier",
-    "caustic-scorpion"
+    "caustic-scorpion",
+    "spitting-cobra",
+    "fire-hawk",
+    "pyroclast-wyrm"
    ],
    "submaps": {},
    "special": [
@@ -1369,7 +1386,21 @@
    ]
   },
   "mtg": {
-   "cards": [],
+   "cards": [
+    "jackrabbit-sprinter",
+    "fox-kit",
+    "swamp-rabbit",
+    "antler-skirmisher",
+    "stag-knight",
+    "seed-cache-squirrel",
+    "talon-archer",
+    "roe-deer",
+    "lucky-hopper",
+    "buck-brawler",
+    "fawn-scout",
+    "hedgerow-shrew",
+    "cottontail"
+   ],
    "submaps": {},
    "special": []
   },

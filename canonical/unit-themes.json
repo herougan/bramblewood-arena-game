@@ -1220,15 +1220,15 @@
   "biomeFrom": {
    "type": 628,
    "home map": 140,
-   "fights": 44,
-   "fallback": 89,
+   "fights": 46,
+   "fallback": 87,
    "name": 23,
    "manual": 22,
    "other": 9
   },
   "biome": {
    "river": 106,
-   "meadow-forest": 174,
+   "meadow-forest": 175,
    "reef-ocean": 71,
    "desert-glass": 31,
    "mountain-sky": 54,
@@ -1236,7 +1236,7 @@
    "village-keep": 44,
    "jungle": 37,
    "redwood": 13,
-   "maze-briar": 16,
+   "maze-briar": 15,
    "fungal": 8,
    "volcanic-ash": 73,
    "coast": 39,
@@ -1762,7 +1762,7 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
+    "attack": 3,
     "health": 12,
     "dmg": "physical",
     "resist": []
@@ -1771,6 +1771,10 @@
     [
      "poison",
      1
+    ],
+    [
+     "rage",
+     null
     ]
    ],
    "types": [
@@ -2467,8 +2471,7 @@
     "home": [],
     "fights": {
      "mf": 10,
-     "mh": 1,
-     "mtg": 1
+     "mh": 1
     }
    },
    "source": "pack",
@@ -2814,8 +2817,8 @@
      2
     ],
     [
-     "guardian",
-     null
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -3991,7 +3994,6 @@
     ],
     "fights": {
      "mh": 8,
-     "mtg": 8,
      "muc": 6
     }
    },
@@ -5352,8 +5354,8 @@
      null
     ],
     [
-     "guardian",
-     null
+     "shield",
+     2
     ]
    ],
    "types": [
@@ -5443,7 +5445,7 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "maze-briar"
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Cervid",
@@ -5476,12 +5478,12 @@
     "home": [],
     "fights": {
      "mh": 3,
-     "mtg": 3
+     "mtg": 11
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on maze-briar",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Cervid",
     "faction": "default"
    }
@@ -5501,30 +5503,36 @@
    "animalGroup": "deer",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
-   "stage": 1,
-   "firstMap": 2,
+   "size": "small",
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 12,
+    "attack": 2,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "twinStrike",
+     null
+    ]
+   ],
    "types": [
     "Deer",
     "Cervid"
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 9
+    }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
-    "biome": "",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Cervid",
     "faction": "default",
     "manual": "FIXC1: no map or habitat type reads it; the animal's usual ground"
@@ -5549,29 +5557,35 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 5,
-    "health": 13,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "twinStrike",
+     null
+    ]
+   ],
    "types": [
     "Deer",
     "Cervid"
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 13
+    }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
-    "biome": "",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Cervid",
     "faction": "default",
     "manual": "FIXC1: no map or habitat type reads it; the animal's usual ground"
@@ -5602,7 +5616,7 @@
     "cost": 3,
     "wait": 4,
     "attack": 5,
-    "health": 21,
+    "health": 20,
     "dmg": "physical",
     "resist": []
    },
@@ -5612,7 +5626,7 @@
      2
     ],
     [
-     "guardian",
+     "mighty",
      null
     ]
    ],
@@ -5654,29 +5668,36 @@
    "animalGroup": "fox",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "size": "tiny",
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 7,
+    "attack": 1,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
-   "skills": [],
+   "skills": [
+    [
+     "pounce",
+     2
+    ]
+   ],
    "types": [
     "Fox",
     "Canid"
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 8
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Canid",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Canid",
     "faction": "hunter type / name"
    },
@@ -5762,7 +5783,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 3,
-    "health": 12,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -5770,10 +5791,6 @@
     [
      "sweep",
      3
-    ],
-    [
-     "overwhelm",
-     null
     ]
    ],
    "types": [
@@ -6586,8 +6603,7 @@
     ],
     "fights": {
      "mq": 2,
-     "mh": 1,
-     "mtg": 1
+     "mh": 1
     }
    },
    "source": "map",
@@ -6718,7 +6734,7 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 4,
+    "attack": 3,
     "health": 13,
     "dmg": "physical",
     "resist": []
@@ -6727,6 +6743,10 @@
     [
      "pounce",
      2
+    ],
+    [
+     "mighty",
+     null
     ]
    ],
    "types": [
@@ -7060,7 +7080,8 @@
      "mq"
     ],
     "fights": {
-     "mq": 3
+     "mq": 3,
+     "mtg": 9
     }
    },
    "source": "map",
@@ -7109,7 +7130,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 11
+     "mq": 11,
+     "mtg": 7
     }
    },
    "source": "pack",
@@ -7427,7 +7449,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 4,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -7437,8 +7459,8 @@
      2
     ],
     [
-     "trap",
-     3
+     "exploit",
+     2
     ]
    ],
    "types": [
@@ -8359,24 +8381,20 @@
    "animalGroup": "monkey",
    "subtype": null,
    "faction": "wild",
-   "size": "tiny",
+   "size": "small",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 4,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "nocturnal",
-     null
-    ],
-    [
-     "boomerang",
      null
     ],
     [
@@ -8393,7 +8411,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Rainforest",
     "family": "species Primate",
@@ -8646,18 +8663,18 @@
     "cost": 2,
     "wait": 2,
     "attack": 4,
-    "health": 11,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "reach",
-     null
-    ],
-    [
      "pounce",
      3
+    ],
+    [
+     "mighty",
+     null
     ]
    ],
    "types": [
@@ -8709,10 +8726,6 @@
     [
      "speed",
      "kind swift"
-    ],
-    [
-     "exploit",
-     2
     ]
    ],
    "types": [
@@ -9179,7 +9192,7 @@
    "name": "Clownfish",
    "icon": "🐠",
    "status": "live",
-   "rarity": "common",
+   "rarity": "uncommon",
    "biomes": [
     "reef-ocean"
    ],
@@ -9189,14 +9202,14 @@
    "animalGroup": "fish",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 3,
    "firstMap": 15,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -9206,8 +9219,8 @@
      null
     ],
     [
-     "poisonBarbs",
-     1
+     "evasive",
+     null
     ]
    ],
    "types": [
@@ -9430,14 +9443,14 @@
    "animalGroup": "coral",
    "subtype": "structure",
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 3,
    "firstMap": 15,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 0,
-    "health": 14,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -9447,12 +9460,8 @@
      null
     ],
     [
-     "thorns",
-     1
-    ],
-    [
-     "regen",
-     1
+     "spawner",
+     "defId anadromous-fry, count 1"
     ]
    ],
    "types": [
@@ -10997,14 +11006,14 @@
    "animalGroup": "eel",
    "subtype": null,
    "faction": "tidefolk",
-   "size": "medium",
+   "size": "small",
    "stage": 3,
    "firstMap": 15,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 11,
+    "attack": 2,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -11015,6 +11024,10 @@
     ],
     [
      "wave",
+     null
+    ],
+    [
+     "evasive",
      null
     ]
    ],
@@ -11221,7 +11234,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -11229,6 +11242,10 @@
     [
      "armor",
      2
+    ],
+    [
+     "sweep",
+     1
     ]
    ],
    "types": [
@@ -11330,7 +11347,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -11340,12 +11357,12 @@
      null
     ],
     [
-     "evasive",
-     null
-    ],
-    [
      "pounce",
      2
+    ],
+    [
+     "pierce",
+     3
     ]
    ],
    "types": [
@@ -12122,10 +12139,6 @@
     [
      "speed",
      "kind swift"
-    ],
-    [
-     "carrion",
-     1
     ]
    ],
    "types": [
@@ -13436,8 +13449,8 @@
    },
    "skills": [
     [
-     "evasive",
-     null
+     "pounce",
+     2
     ]
    ],
    "types": [
@@ -13451,7 +13464,7 @@
     "fights": {
      "mf": 4,
      "mh": 5,
-     "mtg": 5
+     "mtg": 14
     }
    },
    "source": "map",
@@ -13790,7 +13803,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Volcanic",
     "family": "Dragon",
@@ -14005,10 +14017,6 @@
     [
      "armor",
      2
-    ],
-    [
-     "expose",
-     1
     ]
    ],
    "types": [
@@ -15861,10 +15869,11 @@
     "fights": {
      "m1": 4,
      "mf": 1,
-     "mq": 1
+     "mq": 1,
+     "mtg": 3
     }
    },
-   "source": null,
+   "source": "pack",
    "base": true,
    "why": {
     "biome": "type Rabbit",
@@ -19439,7 +19448,6 @@
     "fights": {
      "mq": 7,
      "mh": 2,
-     "mtg": 2,
      "m24": 1,
      "muc": 3
     }
@@ -20302,8 +20310,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -20336,11 +20344,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 2
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Bird",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -23322,7 +23332,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -23332,12 +23342,12 @@
      null
     ],
     [
-     "daunt",
-     1
-    ],
-    [
      "nocturnal",
      null
+    ],
+    [
+     "carnage",
+     2
     ]
    ],
    "types": [
@@ -23349,7 +23359,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Swamp",
     "family": "species Bird",
@@ -24002,17 +24011,17 @@
     "cost": 1,
     "wait": 3,
     "attack": 5,
-    "health": 16,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "siege",
-     1
+     "pounce",
+     2
     ],
     [
-     "pounce",
+     "bulldoze",
      2
     ]
    ],
@@ -25446,14 +25455,14 @@
    "animalGroup": "fox",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "medium",
    "stage": 4,
    "firstMap": 20,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 9,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -25461,14 +25470,6 @@
     [
      "dry",
      null
-    ],
-    [
-     "expose",
-     1
-    ],
-    [
-     "trap",
-     2
     ]
    ],
    "types": [
@@ -25812,25 +25813,25 @@
    "animalGroup": "beetle",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 10,
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 3,
-    "health": 10,
+    "attack": 2,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "poisonBarbs",
-     1
-    ],
-    [
      "armor",
      2
+    ],
+    [
+     "arrow",
+     "v 1, type fire, form bolt"
     ]
    ],
    "types": [
@@ -25857,7 +25858,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "maze-briar"
+    "maze-briar",
+    "caves"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -25896,13 +25898,12 @@
     ],
     "fights": {
      "mh": 9,
-     "mtg": 9,
      "muc": 12
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mh",
+    "biome": "home map mh; fights mostly on caves",
     "family": "species Canid",
     "faction": "fox / mouse / raccoon of the Briar Maze or Redwood"
    }
@@ -26015,7 +26016,7 @@
    "name": "Frilled Lizard",
    "icon": "🦎",
    "status": "live",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "desert-glass"
    ],
@@ -26032,7 +26033,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -26042,8 +26043,8 @@
      "kind swift"
     ],
     [
-     "intimidate",
-     2
+     "desperado",
+     null
     ]
    ],
    "types": [
@@ -26312,8 +26313,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 12,
-     "mtg": 12
+     "mh": 12
     }
    },
    "source": "pack",
@@ -26637,10 +26637,6 @@
     [
      "poisonBarbs",
      2
-    ],
-    [
-     "reach",
-     null
     ]
    ],
    "types": [
@@ -28602,8 +28598,8 @@
    },
    "skills": [
     [
-     "pack",
-     2
+     "intimidate",
+     1
     ]
    ],
    "types": [
@@ -28933,7 +28929,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 10,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -28941,6 +28937,10 @@
     [
      "nocturnal",
      "gives {\"evasive\":true,\"regen\":2}"
+    ],
+    [
+     "pickpocket",
+     null
     ]
    ],
    "types": [
@@ -29194,7 +29194,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 4,
-    "health": 15,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
@@ -29204,8 +29204,8 @@
      null
     ],
     [
-     "regen",
-     4
+     "bulldoze",
+     1
     ]
    ],
    "types": [
@@ -29523,10 +29523,6 @@
     [
      "speed",
      "kind swift"
-    ],
-    [
-     "overwhelm",
-     null
     ]
    ],
    "types": [
@@ -29720,25 +29716,21 @@
    "animalGroup": "worm",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "size": "medium",
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "web",
-     2
-    ],
-    [
-     "thorns",
-     1
+     "strangle",
+     "v 1, hold bind"
     ]
    ],
    "types": [
@@ -29750,8 +29742,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "pack",
    "why": {
     "biome": "type Rainforest",
     "family": "species Annelid",
@@ -29823,19 +29814,19 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": null,
-   "firstMap": null,
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "shade",
+     "pickpocket",
      null
     ]
    ],
@@ -29848,8 +29839,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "pack",
    "why": {
     "biome": "usual ground of Ape",
     "family": "species Primate",
@@ -29920,13 +29910,13 @@
    "subtype": null,
    "faction": "supporting-folk",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
-    "health": 7,
+    "attack": 1,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -29934,6 +29924,10 @@
     [
      "trigger",
      "onSpawn→spawnCard growth-sprout"
+    ],
+    [
+     "offspring",
+     1
     ]
    ],
    "types": [
@@ -29943,10 +29937,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 17
+    }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Forest",
     "family": "species Rodent",
@@ -30186,7 +30181,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -30196,12 +30191,8 @@
      null
     ],
     [
-     "electricity",
-     2
-    ],
-    [
-     "thorns",
-     1
+     "arrow",
+     "v 1, type shock, form bolt"
     ]
    ],
    "types": [
@@ -30617,13 +30608,13 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "puncture",
+     "sweep",
      2
     ]
    ],
@@ -30637,7 +30628,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Ocean",
     "family": "species Fish",
@@ -30975,18 +30965,18 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 13,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "snipe",
-     2
-    ],
-    [
      "poison",
      1
+    ],
+    [
+     "arrow",
+     "v 1, type poison, form bolt"
     ]
    ],
    "types": [
@@ -31305,10 +31295,6 @@
     [
      "arrow",
      "v 2, type shock, form bolt"
-    ],
-    [
-     "overwhelm",
-     null
     ]
    ],
    "types": [
@@ -31342,14 +31328,14 @@
    "animalGroup": "falcon",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 19,
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
-    "health": 11,
+    "attack": 3,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -31363,8 +31349,8 @@
      2
     ],
     [
-     "illuminate",
-     null
+     "arrow",
+     "v 1, type fire, form bolt"
     ]
    ],
    "types": [
@@ -32009,12 +31995,12 @@
    },
    "skills": [
     [
-     "poison",
-     2
-    ],
-    [
      "pierce",
      3
+    ],
+    [
+     "poisonArrow",
+     2
     ]
    ],
    "types": [
@@ -32142,7 +32128,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "maze-briar"
    ],
    "family": "mammal",
    "sub": "Bovine",
@@ -32180,14 +32167,13 @@
     "home": [],
     "fights": {
      "mh": 16,
-     "mtg": 16,
      "md": 2,
      "m23": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field",
+    "biome": "type Field; fights mostly on maze-briar",
     "family": "species Bovine",
     "faction": "default"
    }
@@ -32632,15 +32618,15 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
-    "health": 16,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "slashBurn",
-     1
+     "arrow",
+     "v 2, type fire"
     ]
    ],
    "types": [
@@ -32785,8 +32771,8 @@
    },
    "skills": [
     [
-     "trap",
-     3
+     "exploit",
+     2
     ]
    ],
    "types": [
@@ -33196,8 +33182,8 @@
    },
    "skills": [
     [
-     "thorns",
-     2
+     "arrow",
+     "v 1, type poison, form bolt"
     ]
    ],
    "types": [
@@ -33242,7 +33228,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 3,
-    "health": 12,
+    "health": 11,
     "dmg": "physical",
     "resist": [
      "heat"
@@ -33254,12 +33240,12 @@
      null
     ],
     [
-     "guardian",
-     null
-    ],
-    [
      "trigger",
      "onReady→buff"
+    ],
+    [
+     "rage",
+     null
     ]
    ],
    "types": [
@@ -34417,7 +34403,6 @@
     "fights": {
      "m4": 29,
      "mh": 15,
-     "mtg": 15,
      "md": 3,
      "mn": 5,
      "mz": 2,
@@ -35427,7 +35412,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -35437,8 +35422,8 @@
      3
     ],
     [
-     "pierce",
-     3
+     "keenSense",
+     null
     ]
    ],
    "types": [
@@ -35613,8 +35598,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 15,
-     "mtg": 15
+     "mh": 15
     }
    },
    "source": "pack",
@@ -35665,7 +35649,7 @@
     "fights": {
      "mf": 14,
      "mh": 3,
-     "mtg": 3,
+     "mtg": 7,
      "muc": 3
     }
    },
@@ -36973,14 +36957,14 @@
    "animalGroup": "rabbit",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "tiny",
-   "stage": 1,
-   "firstMap": 2,
+   "size": "small",
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 1,
-    "health": 4,
+    "attack": 2,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -36990,8 +36974,8 @@
      null
     ],
     [
-     "evasive",
-     null
+     "offspring",
+     1
     ]
    ],
    "types": [
@@ -37001,10 +36985,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 14
+    }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Swamp; type Rabbit",
     "family": "species Lagomorph",
@@ -38329,7 +38314,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -38341,10 +38326,6 @@
     [
      "poison",
      2
-    ],
-    [
-     "evasive",
-     null
     ]
    ],
    "types": [
@@ -38512,8 +38493,8 @@
      2
     ],
     [
-     "regen",
-     2
+     "pierce",
+     3
     ]
    ],
    "types": [
@@ -38607,22 +38588,18 @@
    "animalGroup": "manatee",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 3,
    "firstMap": 13,
    "body": {
     "cost": 1,
     "wait": 3,
     "attack": 5,
-    "health": 13,
+    "health": 19,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
-    [
-     "regen",
-     2
-    ],
     [
      "guardian",
      null
@@ -39658,7 +39635,6 @@
     "home": [],
     "fights": {
      "mh": 3,
-     "mtg": 3,
      "m10": 3,
      "mv": 3,
      "muc": 4
@@ -41321,7 +41297,6 @@
     "home": [],
     "fights": {
      "mh": 16,
-     "mtg": 16,
      "m6": 1,
      "muc": 9
     }
@@ -41340,7 +41315,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "maze-briar"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -41378,14 +41354,13 @@
     "home": [],
     "fights": {
      "mh": 4,
-     "mtg": 4,
      "md": 1,
      "mo": 1
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest",
+    "biome": "type Forest; fights mostly on maze-briar",
     "family": "species Insect",
     "faction": "default"
    }
@@ -42048,14 +42023,14 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "pierce",
-     3
+     "keenSense",
+     null
     ]
    ],
    "types": [
@@ -42727,8 +42702,8 @@
      2
     ],
     [
-     "onDeathSpawn",
-     "defId anadromous-fry, count 1"
+     "wave",
+     null
     ]
    ],
    "types": [
@@ -42928,7 +42903,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -42938,8 +42913,8 @@
      "onKill→gain 2"
     ],
     [
-     "pierce",
-     3
+     "delivery",
+     1
     ]
    ],
    "types": [
@@ -44037,21 +44012,21 @@
    "animalGroup": "spider",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "medium",
    "stage": 1,
    "firstMap": 5,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "bola",
-     2
+     "strangle",
+     "v 1, hold bind"
     ]
    ],
    "types": [
@@ -44290,12 +44265,12 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 10,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -44305,8 +44280,8 @@
      null
     ],
     [
-     "poisonBarbs",
-     1
+     "poisonArrow",
+     2
     ]
    ],
    "types": [
@@ -44406,7 +44381,7 @@
    },
    "skills": [
     [
-     "thorns",
+     "stunOnHit",
      1
     ]
    ],
@@ -45490,7 +45465,7 @@
    "name": "Tidefolk Harpooner",
    "icon": "🦭",
    "status": "live",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "reef-ocean",
     "mangrove"
@@ -45515,10 +45490,6 @@
    "skills": [
     [
      "tide",
-     null
-    ],
-    [
-     "reach",
      null
     ],
     [
@@ -45560,21 +45531,21 @@
    "animalGroup": "shrimp",
    "subtype": null,
    "faction": "wild",
-   "size": "tiny",
+   "size": "small",
    "stage": 1,
    "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 1,
-    "health": 4,
+    "attack": 2,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "arrow",
-     "v 1, type shock, form bolt"
+     "stunOnHit",
+     1
     ]
    ],
    "types": [
@@ -46571,14 +46542,14 @@
    "animalGroup": "fly",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 1,
    "firstMap": 5,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 12,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -46588,8 +46559,8 @@
      null
     ],
     [
-     "enfeeble",
-     "v 2, when hit"
+     "dart",
+     2
     ]
    ],
    "types": [
@@ -50745,14 +50716,14 @@
    "animalGroup": "slug",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -50762,8 +50733,8 @@
      null
     ],
     [
-     "trigger",
-     "onSpawn→drawCard"
+     "spawner",
+     "defId anadromous-fry, count 1"
     ]
    ],
    "types": [
@@ -50787,7 +50758,7 @@
    "name": "Nurse Shark",
    "icon": "🦈",
    "status": "live",
-   "rarity": "rare",
+   "rarity": "common",
    "biomes": [
     "reef-ocean",
     "caves"
@@ -50804,8 +50775,8 @@
    "body": {
     "cost": 1,
     "wait": 2,
-    "attack": 4,
-    "health": 12,
+    "attack": 3,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -50815,7 +50786,7 @@
      null
     ],
     [
-     "reach",
+     "wave",
      null
     ]
    ],
@@ -51822,7 +51793,7 @@
    "name": "Roosevelt Elk",
    "icon": "🦌",
    "status": "live",
-   "rarity": "uncommon",
+   "rarity": "common",
    "biomes": [
     "meadow-forest",
     "redwood"
@@ -51839,14 +51810,14 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 4,
-    "health": 11,
+    "attack": 3,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "overwhelm",
+     "taunt",
      null
     ]
    ],
@@ -52044,21 +52015,21 @@
    "animalGroup": "tick",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "sap",
-     1
+     "dart",
+     2
     ]
    ],
    "types": [
@@ -52157,8 +52128,8 @@
    },
    "skills": [
     [
-     "trap",
-     2
+     "desperado",
+     null
     ]
    ],
    "types": [
@@ -52236,8 +52207,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "meadow-forest",
-    "caves"
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Cervid",
@@ -52271,13 +52241,13 @@
     "home": [],
     "fights": {
      "mh": 4,
-     "mtg": 4,
+     "mtg": 14,
      "muc": 12
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest; fights mostly on caves",
+    "biome": "type Forest",
     "family": "species Cervid",
     "faction": "default"
    }
@@ -52358,8 +52328,8 @@
    },
    "skills": [
     [
-     "armor",
-     1
+     "shield",
+     2
     ]
    ],
    "types": [
@@ -54409,8 +54379,8 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 4,
-    "health": 13,
+    "attack": 3,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
@@ -54438,12 +54408,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.08
+     "health": 1.33
     },
     "N": 31.71,
     "N2": 175.41,
     "x1": 25,
-    "x2": 52,
+    "x2": 48,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54453,13 +54423,17 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 5,
-     "health": 14
+     "attack": 4,
+     "health": 17
     },
     "baseSkills": [
      [
       "poison",
       1
+     ],
+     [
+      "rage",
+      null
      ]
     ],
     "map": "mpd",
@@ -55378,21 +55352,21 @@
    }
   },
   {
-   "id": "elder-night-monkey-lookout",
-   "name": "Sundered Night Monkey Lookout",
-   "internalName": "Elder Night Monkey Lookout",
+   "id": "elder-gloom-gibbon",
+   "name": "Sundered Gloom Gibbon",
+   "internalName": "Elder Gloom Gibbon",
    "nameProposal": true,
    "icon": "🐒",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "superrare",
    "biomes": [
     "jungle",
     "volcanic-ash"
    ],
    "family": "mammal",
    "sub": "Primate",
-   "animal": "night monkey",
-   "animalGroup": "monkey",
+   "animal": "gibbon",
+   "animalGroup": "ape",
    "subtype": null,
    "faction": "wild",
    "size": "huge",
@@ -55400,16 +55374,16 @@
    "firstMap": 40,
    "body": {
     "cost": 2,
-    "wait": 1,
+    "wait": 2,
     "attack": 3,
-    "health": 12,
+    "health": 18,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
     "Ape",
-    "Rainforest",
+    "Shadow",
     "Primate"
    ],
    "maps": {
@@ -55421,21 +55395,21 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "night-monkey-lookout",
+    "of": "gloom-gibbon",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 2,
+    "lumber": 1,
     "wait": 1,
     "rarityStep": 2,
     "eff": {
      "attack": 1,
      "health": 1.2
     },
-    "N": 27.11,
-    "N2": 128.21,
-    "x1": 21,
-    "x2": 36,
+    "N": 34.17,
+    "N2": 203.68,
+    "x1": 27,
+    "x2": 54,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -55443,23 +55417,15 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 1,
-     "wait": 1,
-     "attack": 3,
-     "health": 11
+     "cost": 2,
+     "wait": 2,
+     "attack": 5,
+     "health": 17
     },
     "baseSkills": [
      [
-      "nocturnal",
-      "1/0"
-     ],
-     [
-      "keenSense",
+      "pickpocket",
       null
-     ],
-     [
-      "expose",
-      1
      ]
     ],
     "map": "m11",
@@ -55467,9 +55433,9 @@
     "mapNo": 40
    },
    "why": {
-    "biome": "Night Monkey Lookout's ground, later on The Sundered Peak (Map 40)",
-    "family": "from Night Monkey Lookout",
-    "faction": "from Night Monkey Lookout"
+    "biome": "Gloom Gibbon's ground, later on The Sundered Peak (Map 40)",
+    "family": "from Gloom Gibbon",
+    "faction": "from Gloom Gibbon"
    }
   },
   {
@@ -55647,6 +55613,93 @@
     "biome": "Leaf Chameleon's ground, later on The Sundered Peak (Map 40)",
     "family": "from Leaf Chameleon",
     "faction": "from Leaf Chameleon"
+   }
+  },
+  {
+   "id": "dire-velvet-worm",
+   "name": "Sundered Velvet Worm",
+   "internalName": "Dire Velvet Worm",
+   "nameProposal": true,
+   "icon": "🪱",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "jungle",
+    "volcanic-ash"
+   ],
+   "family": "worm",
+   "sub": "Annelid",
+   "animal": "velvet worm",
+   "animalGroup": "worm",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 40,
+   "body": {
+    "cost": 2,
+    "wait": 1,
+    "attack": 2,
+    "health": 15,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Worm",
+    "Rainforest",
+    "Annelid"
+   ],
+   "maps": {
+    "home": [
+     "m11"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "velvet-worm",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1.15
+    },
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 30,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 3,
+     "health": 15
+    },
+    "baseSkills": [
+     [
+      "strangle",
+      "v 1, hold bind"
+     ]
+    ],
+    "map": "m11",
+    "mapName": "The Sundered Peak",
+    "mapNo": 40
+   },
+   "why": {
+    "biome": "Velvet Worm's ground, later on The Sundered Peak (Map 40)",
+    "family": "from Velvet Worm",
+    "faction": "from Velvet Worm"
    }
   },
   {
@@ -56089,95 +56142,9 @@
    }
   },
   {
-   "id": "dire-fawn-scout",
-   "name": "Redwood White-tailed Deer",
-   "internalName": "Dire White-tailed Deer",
-   "nameProposal": true,
-   "icon": "🦌",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "maze-briar",
-    "redwood"
-   ],
-   "family": "mammal",
-   "sub": "Cervid",
-   "animal": "deer",
-   "animalGroup": "deer",
-   "subtype": null,
-   "faction": "wild",
-   "size": "small",
-   "stage": 3,
-   "firstMap": 12,
-   "body": {
-    "cost": 1,
-    "wait": 0,
-    "attack": 1,
-    "health": 12,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Deer",
-    "Cervid"
-   ],
-   "maps": {
-    "home": [
-     "mr"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "fawn-scout",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 2.4
-    },
-    "N": 19.33,
-    "N2": 65.18,
-    "x1": 15,
-    "x2": 12,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 0,
-     "attack": 1,
-     "health": 8
-    },
-    "baseSkills": [
-     [
-      "stealth",
-      null
-     ]
-    ],
-    "map": "mr",
-    "mapName": "The Redwood Deep",
-    "mapNo": 12
-   },
-   "why": {
-    "biome": "White-tailed Deer's ground, later on The Redwood Deep (Map 12)",
-    "family": "from White-tailed Deer",
-    "faction": "from White-tailed Deer"
-   }
-  },
-  {
-   "id": "elder-quill-thorn-boar",
+   "id": "dire-quill-thorn-boar",
    "name": "Redwood Quill-Thorn Boar",
-   "internalName": "Elder Quill-Thorn Boar",
+   "internalName": "Dire Quill-Thorn Boar",
    "nameProposal": true,
    "icon": "🐗",
    "status": "proposed",
@@ -56192,14 +56159,14 @@
    "animalGroup": "boar",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 12,
    "body": {
     "cost": 2,
-    "wait": 2,
-    "attack": 4,
-    "health": 13,
+    "wait": 1,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -56216,33 +56183,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "quill-thorn-boar",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
-     "attack": 1.33,
-     "health": 1.44
+     "attack": 1,
+     "health": 1.33
     },
-    "N": 31.71,
-    "N2": 175.41,
-    "x1": 25,
-    "x2": 52,
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 36,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 2,
-     "wait": 2,
-     "attack": 5,
-     "health": 15
+     "wait": 1,
+     "attack": 4,
+     "health": 13
     },
     "baseSkills": [
      [
@@ -56454,14 +56421,14 @@
    "animalGroup": "tick",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 31,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 11,
+    "attack": 3,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -56488,13 +56455,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.38
+     "attack": 1.5,
+     "health": 2.67
     },
     "N": 22.09,
     "N2": 85.12,
     "x1": 17,
-    "x2": 22,
+    "x2": 24,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -56505,12 +56472,12 @@
      "cost": 1,
      "wait": 1,
      "attack": 3,
-     "health": 11
+     "health": 5
     },
     "baseSkills": [
      [
-      "sap",
-      1
+      "dart",
+      2
      ]
     ],
     "map": "mo",
@@ -56798,38 +56765,38 @@
    }
   },
   {
-   "id": "elder-ladybird-guard",
-   "name": "Old Ladybird",
-   "internalName": "Elder Ladybird",
+   "id": "elder-fungus-gnat-cloud",
+   "name": "Old Fungus Gnat",
+   "internalName": "Elder Fungus Gnat",
    "nameProposal": true,
-   "icon": "🐞",
+   "icon": "🦟",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "veryrare",
    "biomes": [
     "meadow-forest",
-    "maze-briar"
+    "fungal"
    ],
    "family": "insect",
    "sub": "Insect",
-   "animal": "ladybird",
-   "animalGroup": "beetle",
+   "animal": "fungus gnat",
+   "animalGroup": "gnat",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 31,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
-    "dmg": "physical",
+    "attack": 0,
+    "health": 19,
+    "dmg": "poison",
     "resist": []
    },
    "skills": [],
    "types": [
     "Insect",
-    "Field",
+    "Forest",
     "Insect"
    ],
    "maps": {
@@ -56841,7 +56808,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "ladybird-guard",
+    "of": "fungus-gnat-cloud",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -56849,13 +56816,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 1.8
+     "attack": null,
+     "health": 3.8
     },
-    "N": 23.32,
-    "N2": 94.87,
-    "x1": 18,
-    "x2": 27,
+    "N": 24.54,
+    "N2": 105.05,
+    "x1": 19,
+    "x2": 0,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -56865,12 +56832,16 @@
      },
      "cost": 1,
      "wait": 1,
-     "attack": 4,
+     "attack": 1,
      "health": 10
     },
     "baseSkills": [
      [
-      "poisonBarbs",
+      "flying",
+      null
+     ],
+     [
+      "poisonPowder",
       1
      ]
     ],
@@ -56879,44 +56850,44 @@
     "mapNo": 31
    },
    "why": {
-    "biome": "Ladybird's ground, later on The Old Bramble (Map 31)",
-    "family": "from Ladybird",
-    "faction": "from Ladybird"
+    "biome": "Fungus Gnat's ground, later on The Old Bramble (Map 31)",
+    "family": "from Fungus Gnat",
+    "faction": "from Fungus Gnat"
    }
   },
   {
-   "id": "dire-bison-bulldozer",
-   "name": "Old American Bison",
-   "internalName": "Dire American Bison",
+   "id": "dire-roe-deer",
+   "name": "Old Roe Deer",
+   "internalName": "Dire Roe Deer",
    "nameProposal": true,
-   "icon": "🦬",
+   "icon": "🦌",
    "status": "proposed",
-   "rarity": "uncommon",
+   "rarity": "rare",
    "biomes": [
     "meadow-forest"
    ],
    "family": "mammal",
-   "sub": "Bovine",
-   "animal": "bison",
-   "animalGroup": "ox",
+   "sub": "Cervid",
+   "animal": "deer",
+   "animalGroup": "deer",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 31,
    "body": {
     "cost": 2,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Field",
-    "Mammal",
-    "Bovine"
+    "Deer",
+    "Forest",
+    "Cervid"
    ],
    "maps": {
     "home": [
@@ -56927,7 +56898,7 @@
    "source": null,
    "variant": {
     "tier": "dire",
-    "of": "bison-bulldozer",
+    "of": "roe-deer",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -56935,13 +56906,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.1
+     "attack": 1.5,
+     "health": 1.71
     },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 33,
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 36,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -56951,16 +56922,12 @@
      },
      "cost": 2,
      "wait": 1,
-     "attack": 4,
-     "health": 12
+     "attack": 3,
+     "health": 11
     },
     "baseSkills": [
      [
-      "pounce",
-      1
-     ],
-     [
-      "guardian",
+      "stealth",
       null
      ]
     ],
@@ -56969,9 +56936,9 @@
     "mapNo": 31
    },
    "why": {
-    "biome": "American Bison's ground, later on The Old Bramble (Map 31)",
-    "family": "from American Bison",
-    "faction": "from American Bison"
+    "biome": "Roe Deer's ground, later on The Old Bramble (Map 31)",
+    "family": "from Roe Deer",
+    "faction": "from Roe Deer"
    }
   },
   {
@@ -58755,7 +58722,7 @@
    "animalGroup": "shrimp",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 4,
    "firstMap": 43,
    "body": {
@@ -58789,8 +58756,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 3,
-     "health": 3.25
+     "attack": 1.5,
+     "health": 2.17
     },
     "N": 27.91,
     "N2": 135.89,
@@ -58805,13 +58772,13 @@
      },
      "cost": 1,
      "wait": 2,
-     "attack": 2,
-     "health": 8
+     "attack": 4,
+     "health": 12
     },
     "baseSkills": [
      [
-      "arrow",
-      "v 1, type shock, form bolt"
+      "stunOnHit",
+      1
      ]
     ],
     "map": "mj",
@@ -59565,8 +59532,8 @@
    "body": {
     "cost": 2,
     "wait": 3,
-    "attack": 5,
-    "health": 16,
+    "attack": 6,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -59593,13 +59560,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.25,
-     "health": 1.6
+     "attack": 1.5,
+     "health": 1.44
     },
     "N": 39.38,
     "N2": 270.53,
     "x1": 31,
-    "x2": 80,
+    "x2": 78,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -59618,8 +59585,8 @@
       null
      ],
      [
-      "poisonBarbs",
-      1
+      "poisonArrow",
+      2
      ]
     ],
     "map": "mj",
@@ -61072,31 +61039,31 @@
    }
   },
   {
-   "id": "dire-fire-hawk",
-   "name": "Canopy Fire Hawk",
-   "internalName": "Dire Fire Hawk",
+   "id": "dire-drongo-mocker",
+   "name": "Canopy Drongo Mocker",
+   "internalName": "Dire Drongo Mocker",
    "nameProposal": true,
-   "icon": "🦅",
+   "icon": "🐦",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "rare",
    "biomes": [
     "savanna",
     "jungle"
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "kite",
-   "animalGroup": "hawk",
+   "animal": "bird",
+   "animalGroup": "bird",
    "subtype": null,
-   "faction": "beasts",
+   "faction": "wild",
    "size": "large",
    "stage": 4,
    "firstMap": 18,
    "body": {
     "cost": 3,
-    "wait": 2,
+    "wait": 1,
     "attack": 4,
-    "health": 17,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -61115,7 +61082,7 @@
    "source": null,
    "variant": {
     "tier": "dire",
-    "of": "fire-hawk",
+    "of": "drongo-mocker",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -61124,12 +61091,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.06
+     "health": 1.08
     },
-    "N": 37.23,
-    "N2": 241.79,
-    "x1": 29,
-    "x2": 68,
+    "N": 31.41,
+    "N2": 172.1,
+    "x1": 25,
+    "x2": 52,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -61137,15 +61104,15 @@
       "attack": 1.4,
       "health": 1.5
      },
-     "cost": 2,
-     "wait": 2,
-     "attack": 4,
-     "health": 18
+     "cost": 3,
+     "wait": 1,
+     "attack": 5,
+     "health": 14
     },
     "baseSkills": [
      [
-      "slashBurn",
-      1
+      "trigger",
+      "onAllyPlayed→weaken 1"
      ]
     ],
     "map": "my",
@@ -61153,17 +61120,17 @@
     "mapNo": 18
    },
    "why": {
-    "biome": "Fire Hawk's ground, later on The Canopy (Map 18)",
-    "family": "from Fire Hawk",
-    "faction": "from Fire Hawk"
+    "biome": "Drongo Mocker's ground, later on The Canopy (Map 18)",
+    "family": "from Drongo Mocker",
+    "faction": "from Drongo Mocker"
    }
   },
   {
-   "id": "elder-drongo-mocker",
-   "name": "Canopy Drongo Mocker",
-   "internalName": "Elder Drongo Mocker",
+   "id": "elder-fire-hawk",
+   "name": "Canopy Fire Hawk",
+   "internalName": "Elder Fire Hawk",
    "nameProposal": true,
-   "icon": "🐦",
+   "icon": "🦅",
    "status": "proposed",
    "rarity": "veryrare",
    "biomes": [
@@ -61172,18 +61139,18 @@
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "bird",
-   "animalGroup": "bird",
+   "animal": "kite",
+   "animalGroup": "hawk",
    "subtype": null,
-   "faction": "wild",
+   "faction": "beasts",
    "size": "huge",
    "stage": 4,
    "firstMap": 18,
    "body": {
     "cost": 2,
-    "wait": 2,
+    "wait": 3,
     "attack": 4,
-    "health": 14,
+    "health": 18,
     "dmg": "physical",
     "resist": []
    },
@@ -61202,7 +61169,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "drongo-mocker",
+    "of": "fire-hawk",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -61210,13 +61177,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1,
-     "health": 1.17
+     "attack": 1.33,
+     "health": 1.5
     },
-    "N": 32.94,
-    "N2": 189.28,
-    "x1": 26,
-    "x2": 56,
+    "N": 38.15,
+    "N2": 253.89,
+    "x1": 30,
+    "x2": 72,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -61225,14 +61192,14 @@
       "health": 2
      },
      "cost": 2,
-     "wait": 2,
-     "attack": 6,
-     "health": 14
+     "wait": 3,
+     "attack": 5,
+     "health": 20
     },
     "baseSkills": [
      [
-      "trigger",
-      "onAllyPlayed→weaken 1"
+      "arrow",
+      "v 2, type fire"
      ]
     ],
     "map": "my",
@@ -61240,9 +61207,9 @@
     "mapNo": 18
    },
    "why": {
-    "biome": "Drongo Mocker's ground, later on The Canopy (Map 18)",
-    "family": "from Drongo Mocker",
-    "faction": "from Drongo Mocker"
+    "biome": "Fire Hawk's ground, later on The Canopy (Map 18)",
+    "family": "from Fire Hawk",
+    "faction": "from Fire Hawk"
    }
   },
   {
@@ -62981,14 +62948,14 @@
    "animalGroup": "deer",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 22,
    "body": {
-    "cost": 3,
+    "cost": 2,
     "wait": 1,
-    "attack": 4,
-    "health": 14,
+    "attack": 2,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
@@ -63010,17 +62977,17 @@
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 2,
+    "lumber": 1,
     "wait": 0,
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.17
+     "health": 1.6
     },
-    "N": 32.63,
-    "N2": 185.73,
-    "x1": 26,
-    "x2": 56,
+    "N": 28.34,
+    "N2": 140.11,
+    "x1": 22,
+    "x2": 32,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -63030,10 +62997,15 @@
      },
      "cost": 2,
      "wait": 1,
-     "attack": 4,
-     "health": 14
+     "attack": 3,
+     "health": 15
     },
-    "baseSkills": [],
+    "baseSkills": [
+     [
+      "twinStrike",
+      null
+     ]
+    ],
     "map": "m6",
     "mapName": "Wolfsbane Tundra",
     "mapNo": 22

@@ -1,0 +1,404 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids antler-skirmisher,beaver-feller,bombardier-beetle,caustic-scorpion,coral-polyp-colony,dromedary,dust-devil-kestrel,elderhorn-monarch,fire-hawk,fox-kit,howler-monkey,lions-mane-jelly,man-o-war,mangrove-monitor,nurse-shark,riptide-eel,royal-flush-sea-slug,seed-cache-squirrel,siege-rhino,spitting-cobra,stag-knight,swamp-rabbit,tsetse-drainer,warhorse-charger --tag skmap1-11-20; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "caustic-scorpion",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 105%! L3 98% L10 105%!",
+   "after": "L1 94% L3 88% L10 97%",
+   "note": "over L1 105%! L3 98% L10 105%! -> L1 94% L3 88% L10 97%; 4/12 -> 3/12 (skills and their levels kept).",
+   "why": "L1 105% of N 28.45 (cap 2 40%), S 5.73: rage 3.01, poison 2.72",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "antler-skirmisher",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 133%! L3 124%! L10 122%!",
+   "after": "L1 100% L3 93% L10 97%",
+   "note": "over L1 133%! L3 124%! L10 122%! -> L1 100% L3 93% L10 97%; 4/12 -> 2/10 (skills and their levels kept).",
+   "why": "L1 133% of N 23.84 (cap 2 64%), S 7.75: twinStrike 7.75",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "stag-knight",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 5,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 121%! L3 116%! L10 115%!",
+   "after": "L1 98% L3 94% L10 97%",
+   "note": "over L1 121%! L3 116%! L10 115%! -> L1 98% L3 94% L10 97%; 5/13 -> 3/12 (skills and their levels kept).",
+   "why": "L1 121% of N 29.5 (cap 2 53%), S 7.75: twinStrike 7.75",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "elderhorn-monarch",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 5,
+    "health": 21
+   },
+   "to": {
+    "attack": 5,
+    "health": 20
+   },
+   "before": "L1 101%! L3 96% L10 99%",
+   "after": "L1 99% L3 94% L10 97%",
+   "note": "over L1 101%! L3 96% L10 99% -> L1 99% L3 94% L10 97%; 5/21 -> 5/20 (skills and their levels kept).",
+   "why": "L1 101% of N 45.5 (cap 2 36%), S 9.87: sweep 5.08, mighty 4.79",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "fox-kit",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L0 124%! L1 110%! L3 102%! L10 96%",
+   "after": "L0 85% L1 75% L3 70% L10 71%",
+   "note": "over L0 124%! L1 110%! L3 102%! L10 96% -> L0 85% L1 75% L3 70% L10 71%; 2/7 -> 1/5 (skills and their levels kept).",
+   "why": "L0 124% of N 12.88 (cap 2 56%), S 2.95: pounce 2.95",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "warhorse-charger",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 106%! L3 105%! L10 103%!",
+   "after": "L1 96% L3 96% L10 96%",
+   "note": "over L1 106%! L3 105%! L10 103%! -> L1 96% L3 96% L10 96%; 4/13 -> 3/13 (skills and their levels kept).",
+   "why": "L1 106% of N 30.9 (cap 2 40%), S 7.74: mighty 4.79, pounce 2.95",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "riptide-eel",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 11
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 109%! L3 102%! L10 100%",
+   "after": "L1 89% L3 84% L10 85%",
+   "note": "over L1 109%! L3 102%! L10 100% -> L1 89% L3 84% L10 85%; 3/11 -> 2/10 (skills and their levels kept).",
+   "why": "L1 109% of N 24.07 (cap 2 40%), S 2.65: wave 2.15, tide 0.5",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "mangrove-monitor",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 7
+   },
+   "to": {
+    "attack": 3,
+    "health": 3
+   },
+   "before": "L1 102%! L3 113%! L10 104%!",
+   "after": "L1 84% L3 96% L10 91%",
+   "note": "over L1 102%! L3 113%! L10 104%! -> L1 84% L3 96% L10 91%; 3/7 -> 3/3 (skills and their levels kept).",
+   "why": "L1 102% of N 22.91 (cap 2 38%), S 7.29: armor 3.7, sweep 3.59",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "siege-rhino",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 5,
+    "health": 16
+   },
+   "to": {
+    "attack": 5,
+    "health": 15
+   },
+   "before": "L1 102%! L3 96% L10 98%",
+   "after": "L1 100% L3 93% L10 96%",
+   "note": "over L1 102%! L3 96% L10 98% -> L1 100% L3 93% L10 96%; 5/16 -> 5/15 (skills and their levels kept).",
+   "why": "L1 102% of N 35.75 (cap 2 39%), S 5.59: pounce 2.95, bulldoze 2.64",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "bombardier-beetle",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 109%! L3 101%! L10 94%",
+   "after": "L1 94% L3 88% L10 82%",
+   "note": "over L1 109%! L3 101%! L10 94% -> L1 94% L3 88% L10 82%; 3/10 -> 2/9 (skills and their levels kept).",
+   "why": "L1 109% of N 27.05 (cap 2 45%), S 10.38: fireBolt 6.68, armor 3.7",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "seed-cache-squirrel",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L1 99% L3 101%! L10 115%!",
+   "after": "L1 70% L3 74% L10 94%",
+   "note": "over L1 99% L3 101%! L10 115%! -> L1 70% L3 74% L10 94%; 2/7 -> 1/5 (skills and their levels kept).",
+   "why": "L3 101% of N 19.02 (cap 2 36%), S 5.88: onSpawn → spawnCard 4.2, foraging 1.68",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "spitting-cobra",
+   "status": "over",
+   "map": 17,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 4,
+    "health": 12
+   },
+   "before": "L1 102%! L3 99% L10 92%",
+   "after": "L1 99% L3 96% L10 90%",
+   "note": "over L1 102%! L3 99% L10 92% -> L1 99% L3 96% L10 90%; 4/13 -> 4/12 (skills and their levels kept).",
+   "why": "L1 102% of N 30.55 (cap 2 38%), S 6.25: poisonBolt 3.53, poison 2.72",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "dust-devil-kestrel",
+   "status": "over",
+   "map": 19,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 9
+   },
+   "before": "L1 115%! L3 111%! L10 113%!",
+   "after": "L1 97% L3 94% L10 99%",
+   "note": "over L1 115%! L3 111%! L10 113%! -> L1 97% L3 94% L10 99%; 4/11 -> 3/9 (skills and their levels kept).",
+   "why": "L1 115% of N 32.19 (cap 2 42%), S 9.63: fireBolt 6.68, pounce 2.95",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "fire-hawk",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 16
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 122%! L3 114%! L10 115%!",
+   "after": "L1 98% L3 92% L10 97%",
+   "note": "over L1 122%! L3 114%! L10 115%! -> L1 98% L3 92% L10 97%; 4/16 -> 3/12 (skills and their levels kept).",
+   "why": "L1 122% of N 29.62 (cap 2 52%), S 8.04: fireArrow 8.04",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "dromedary",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 100%! L3 97% L10 97%",
+   "after": "L1 97% L3 94% L10 94%",
+   "note": "over L1 100%! L3 97% L10 97% -> L1 97% L3 94% L10 94%; 3/12 -> 3/11 (skills and their levels kept).",
+   "why": "L1 100% of N 28.45 (cap 2 35%), S 7.46: dry 4, rage 3.01, onReady → buff 0.45",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "swamp-rabbit",
+   "status": "under",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 53% L3 49% L10 67%",
+   "after": "L1 88% L3 81% L10 93%",
+   "note": "under L1 53% L3 49% L10 67% -> L1 88% L3 81% L10 93%; 1/4 -> 2/6 (skills and their levels kept).",
+   "why": "L1 53% of N 14.56 (cap 2 11%), S 0.5: tide 0.5",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "beaver-feller",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 103%! L3 96% L10 105%!",
+   "after": "L1 92% L3 86% L10 97%",
+   "note": "over L1 103%! L3 96% L10 105%! -> L1 92% L3 86% L10 97%; 2/8 -> 2/6 (skills and their levels kept).",
+   "why": "L1 103% of N 18.35 (cap 2 38%), S 4.91: delivery 2.5, onKill → gain 2.41",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "man-o-war",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 10
+   },
+   "to": {
+    "attack": 4,
+    "health": 8
+   },
+   "before": "L1 99% L3 101%! L10 92%",
+   "after": "L1 92% L3 95% L10 87%",
+   "note": "over L1 99% L3 101%! L10 92% -> L1 92% L3 95% L10 87%; 4/10 -> 4/8 (skills and their levels kept).",
+   "why": "L3 101% of N 31.7 (cap 2 37%), S 9.96: poisonArrow 6.74, poison 2.72, tide 0.5",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "tsetse-drainer",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 9
+   },
+   "before": "L1 127%! L3 119%! L10 118%!",
+   "after": "L1 99% L3 93% L10 96%",
+   "note": "over L1 127%! L3 119%! L10 118%! -> L1 99% L3 93% L10 96%; 4/12 -> 3/9 (skills and their levels kept).",
+   "why": "L1 127% of N 25.24 (cap 2 54%), S 3.62: dart 3.62",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "royal-flush-sea-slug",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "health": 5
+   },
+   "to": {
+    "attack": 2,
+    "health": 1
+   },
+   "before": "L1 106%! L3 108%! L10 107%!",
+   "after": "L1 88% L3 88% L10 91%",
+   "note": "over L1 106%! L3 108%! L10 107%! -> L1 88% L3 88% L10 91%; 2/5 -> 2/1 (skills and their levels kept).",
+   "why": "L1 106% of N 22.09 (cap 2 68%), S 12.5: spawner 12, tide 0.5",
+   "pkg": "skmap1-11-20"
+  },
+  {
+   "id": "nurse-shark",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 90% L3 103%! L10 98%",
+   "after": "L1 80% L3 94% L10 90%",
+   "note": "over L1 90% L3 103%! L10 98% -> L1 80% L3 94% L10 90%; 4/12 -> 3/12 (skills and their levels kept).",
+   "why": "L3 103% of N 31.7 (cap 2 38%), S 7.73: thorns 5.08, wave 2.15, tide 0.5",
+   "pkg": "skmap1-11-20"
+  }
+ ],
+ "flags": [
+  {
+   "id": "howler-monkey",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L3 59% of N 18.4 (cap 2 13%), S 3.88: intimidate 2.27, nocturnal 1.61"
+  },
+  {
+   "id": "coral-polyp-colony",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L1 139% of N 21.39 (cap 2 77%), S 15.72: spawner 12, thorns 3.22, tide 0.5"
+  },
+  {
+   "id": "lions-mane-jelly",
+   "status": "over",
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":3,\"health\":11}): L1 101% of N 28.45 (cap 2 37%), S 8.63: poisonBarbs 6.12, stunOnHit 2.51"
+  }
+ ]
+}
