@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids stable-colt --tag skmap1-0-10f; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "stable-colt",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L1 112%! L3 104%! L10 114%!",
+   "after": "L1 69% L3 64% L10 83%",
+   "note": "over L1 112%! L3 104%! L10 114%! -> L1 69% L3 64% L10 83%; 2/7 -> 1/5 (skills and their levels kept).",
+   "why": "L1 112% of N 14.32 (cap 2 48%), S 0: no skill",
+   "pkg": "skmap1-0-10f"
+  }
+ ],
+ "flags": []
+}

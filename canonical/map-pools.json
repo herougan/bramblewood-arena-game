@@ -169,7 +169,12 @@
   "2026-12-11 CARDNEW2 mjr (Map 36) cards: + mad-hatterpillar (new card, Map 36 Jungle River; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
   "2026-12-11 CARDNEW2 mh (Map 9) cards: + green-shield-bug (new card, Map 9 The Briar Glade; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
   "2026-12-12 MAPS2: six new maps with empty lists (mtg Map 11 Tranquil Glade, mcm 29, mrf 30, mdd 34, msf 35, msn 36); the Maps 0-40 order, lists travel with their maps",
-  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10.json: mf +mole-cricket-megaphone -; mq + -field-crow; mb +fiddler-crab-swarm -anvil-thrush; mp + -pond-algae; mc +hawk-arrowkeeper -; mw +constrictor-coil -; m8 + -pond-algae; mu +pond-algae -; m4 +glowworm-cluster,cave-bat-swarm -; mh +field-crow,garden-tiger-moth -"
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10.json: mf +mole-cricket-megaphone -; mq + -field-crow; mb +fiddler-crab-swarm -anvil-thrush; mp + -pond-algae; mc +hawk-arrowkeeper -; mw +constrictor-coil -; m8 + -pond-algae; mu +pond-algae -; m4 +glowworm-cluster,cave-bat-swarm -; mh +field-crow,garden-tiger-moth -",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10b.json: mf +honey-bee -",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10c.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10d.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10e.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10f.json: "
  ],
  "maps": {
   "m1": {
@@ -241,7 +246,8 @@
     "bee-forager",
     "bee-sentry",
     "soldier-ant",
-    "mole-cricket-megaphone"
+    "mole-cricket-megaphone",
+    "honey-bee"
    ],
    "submaps": {},
    "special": [

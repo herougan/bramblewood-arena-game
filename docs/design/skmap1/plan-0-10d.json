@@ -1,0 +1,11 @@
+{
+ "_about": "SKMAP1-CARDS band 0-10, fourth step: re-ranks where the card power test and the budget band disagree (weak at a budget line: Common; strong at the budget floor: Uncommon).",
+ "cards": {
+  "bison-bulldozer": {"rarity": "common", "why": "card power 35 (Uncommon band 45-68) at its budget line 3/12: re-ranked Common"},
+  "booming-bittern": {"rarity": "common", "why": "card power 35 (Uncommon band 45-68) at the owner's 2/10: re-ranked Common"},
+  "cave-flitter": {"rarity": "common", "why": "card power 34 (Uncommon band 45-68) at its budget line 2/2: re-ranked Common"},
+  "lodge-engineer": {"rarity": "common", "why": "card power 42.6 (Uncommon band 45-68) at its budget line 3/12: re-ranked Common"},
+  "courier-pigeon": {"rarity": "uncommon", "why": "card power 64 (Common band 35-60) at the budget floor: re-ranked Uncommon"},
+  "fungus-gnat-cloud": {"rarity": "uncommon", "why": "card power 73 (Common band 35-60) at the budget floor: re-ranked Uncommon"}
+ }
+}

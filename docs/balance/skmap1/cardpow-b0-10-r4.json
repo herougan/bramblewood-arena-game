@@ -1,0 +1,230 @@
+{
+ "generated": "2026-12-12",
+ "games": 300,
+ "mode": "open",
+ "filler": [
+  "warren-scout",
+  "fawn-scout",
+  "bee-sentry",
+  "mouse-sapper",
+  "poison-dart-croaker"
+ ],
+ "bands": {
+  "starter": [
+   0.2,
+   0.48
+  ],
+  "common": [
+   0.35,
+   0.6
+  ],
+  "uncommon": [
+   0.45,
+   0.68
+  ],
+  "quest": [
+   0.45,
+   0.68
+  ],
+  "rare": [
+   0.52,
+   0.75
+  ],
+  "veryrare": [
+   0.56,
+   0.8
+  ],
+  "superrare": [
+   0.6,
+   0.84
+  ],
+  "epic": [
+   0.62,
+   0.87
+  ],
+  "heroic": [
+   0.64,
+   0.89
+  ],
+  "unique": [
+   0.66,
+   0.92
+  ],
+  "questunique": [
+   0.66,
+   0.92
+  ],
+  "legendary": [
+   0.7,
+   0.97
+  ],
+  "mythic": [
+   0.72,
+   1
+  ],
+  "ancient": [
+   0.75,
+   1
+  ]
+ },
+ "method": {
+  "basic": "k copies of the card + filler vs 20 filler; seeds 7700 + 131g",
+  "advanced": "same test deck vs a 20-card deck drawn per game from the top pool (min(4, rarity copy limit) copies, top-rank caps)",
+  "count": "a game counts only if the test side played the card at least once (winRate / advRate over played games; winRateAll over all games)",
+  "lowSampleUnder": 20,
+  "workers": 2,
+  "seconds": {
+   "basic": 35,
+   "total": 35
+  }
+ },
+ "advanced": null,
+ "rows": [
+  {
+   "id": "cave-flitter",
+   "name": "Cave Flitter",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 6,
+   "skills": [
+    "flying",
+    "nocturnal",
+    "sap"
+   ],
+   "winRate": 41.3,
+   "advRate": null,
+   "played": 300,
+   "games": 300,
+   "playedShare": 1,
+   "wins": 124,
+   "winRateAll": 41.3,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 15.72,
+    "S": 5.5,
+    "x1": 16.21,
+    "x2": 14.7,
+    "N2": 43.11,
+    "ok": false
+   }
+  },
+  {
+   "id": "clover-butterfly",
+   "name": "Clouded Yellow",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 0,
+   "health": 5,
+   "skills": [
+    "flying",
+    "paralysisPowder"
+   ],
+   "winRate": 27,
+   "advRate": null,
+   "played": 300,
+   "games": 300,
+   "playedShare": 1,
+   "wins": 81,
+   "winRateAll": 27,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 14.56,
+    "S": 4.72,
+    "x1": 10.67,
+    "x2": 5.57,
+    "N2": 36.98,
+    "ok": true
+   }
+  },
+  {
+   "id": "courier-pigeon",
+   "name": "Courier Pigeon",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 0,
+   "health": 3,
+   "skills": [
+    "flying",
+    "nursing",
+    "triggers"
+   ],
+   "winRate": 50.3,
+   "advRate": null,
+   "played": 300,
+   "games": 300,
+   "playedShare": 1,
+   "wins": 151,
+   "winRateAll": 50.3,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": false,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 5.49,
+    "x1": 9.06,
+    "x2": 7.54,
+    "N2": 29.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "cunning-vixen",
+   "name": "Red Fox",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 13,
+   "skills": [
+    "stealth",
+    "plunder"
+   ],
+   "winRate": 45.7,
+   "advRate": null,
+   "played": 300,
+   "games": 300,
+   "playedShare": 1,
+   "wins": 137,
+   "winRateAll": 45.7,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 23.37,
+    "S": 7.88,
+    "x1": 29.88,
+    "x2": 54.52,
+    "N2": 95.27,
+    "ok": false
+   }
+  }
+ ]
+}

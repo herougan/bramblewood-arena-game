@@ -3,11 +3,11 @@
  "generated": "2026-12-12",
  "totals": {
   "add": 18,
-  "addCards": 15,
-  "addConcept": 3,
-  "rm": 49,
-  "rmMove": 28,
-  "rmKeep": 4,
+  "addCards": 12,
+  "addConcept": 6,
+  "rm": 61,
+  "rmMove": 39,
+  "rmKeep": 5,
   "rmDrop": 17,
   "rmStuck": 0
  },
@@ -21,70 +21,45 @@
    "list": 14,
    "newHere": 14,
    "target": 10,
-   "add": [
+   "add": [],
+   "remove": [
     {
-     "key": "swarm",
-     "skill": "Swarm",
-     "have": 1,
-     "cards": [
-      {
-       "id": "springtail-hopper",
-       "name": "Springtail",
-       "rarity": "common",
-       "why": "a meadow forest creature · common · moves from Map 2 (carried there)"
-      }
-     ],
+     "key": "foraging",
+     "skill": "Foraging",
+     "card": "duck-paddler",
+     "cardName": "Duck Paddler",
+     "kind": "move",
+     "to": 31,
+     "also": null,
+     "text": "move Duck Paddler from Map 0 to Map 31 (a later map, outside the table, that fits Duck Paddler)",
+     "why": "Duck Paddler carries Foraging; Map 31's table row has it, so it shows there as intended",
      "yes": [
       [
-       "m1",
-       "springtail-hopper"
+       "mo",
+       "duck-paddler"
       ]
      ],
-     "why": "Swarm is in Map 0's table row and no card on the list carries it"
+     "no": [
+      [
+       "m1",
+       "duck-paddler"
+      ]
+     ],
+     "keys": [
+      "foraging"
+     ]
     }
-   ],
-   "remove": []
+   ]
   },
   {
    "n": 1,
    "id": "mf",
    "name": "Thistlewood",
    "cap": "uncommon",
-   "list": 14,
-   "newHere": 14,
+   "list": 16,
+   "newHere": 15,
    "target": 11,
-   "add": [
-    {
-     "key": "nocturnal",
-     "skill": "Nocturnal",
-     "have": 1,
-     "cards": [
-      {
-       "id": "leopard-slug",
-       "name": "Leopard Slug",
-       "rarity": "common",
-       "why": "a meadow forest creature · common · moves from Map 8 (carried there)"
-      },
-      {
-       "id": "water-shrew",
-       "name": "Water Shrew",
-       "rarity": "common",
-       "why": "the shrew family of the map's list · common · moves from Map 4 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "mf",
-       "leopard-slug"
-      ],
-      [
-       "mf",
-       "water-shrew"
-      ]
-     ],
-     "why": "Nocturnal is in Map 1's table row and no card on the list carries it"
-    }
-   ],
+   "add": [],
    "remove": [
     {
      "key": "flying",
@@ -167,53 +142,6 @@
      ]
     },
     {
-     "key": "foraging",
-     "skill": "Foraging",
-     "card": "dormouse",
-     "cardName": "Dormouse",
-     "kind": "drop",
-     "to": null,
-     "also": 23,
-     "text": "drop Dormouse from Map 1 (also on Map 23)",
-     "why": "Dormouse is already on Map 23's list, so it is not lost; Foraging is not meant to be New! on Map 1",
-     "yes": [],
-     "no": [
-      [
-       "mf",
-       "dormouse"
-      ]
-     ],
-     "keys": [
-      "foraging"
-     ]
-    },
-    {
-     "key": "foraging",
-     "skill": "Foraging",
-     "card": "hedgerow-shrew",
-     "cardName": "Common Shrew",
-     "kind": "move",
-     "to": 31,
-     "also": null,
-     "text": "move Common Shrew from Map 1 to Map 31 (a later map, outside the table, that fits Common Shrew)",
-     "why": "Common Shrew carries Foraging; Map 31's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mo",
-       "hedgerow-shrew"
-      ]
-     ],
-     "no": [
-      [
-       "mf",
-       "hedgerow-shrew"
-      ]
-     ],
-     "keys": [
-      "foraging"
-     ]
-    },
-    {
      "key": "slow",
      "skill": "Slow",
      "card": "slow-worm",
@@ -233,64 +161,39 @@
      "keys": [
       "slow"
      ]
-    },
-    {
-     "key": "thanatosis",
-     "skill": "Thanatosis",
-     "card": "opossum-faker",
-     "cardName": "Virginia Opossum",
-     "kind": "drop",
-     "to": null,
-     "also": 24,
-     "text": "drop Virginia Opossum from Map 1 (also on Map 24)",
-     "why": "Virginia Opossum is already on Map 24's list, so it is not lost; Thanatosis is not meant to be New! on Map 1",
-     "yes": [],
-     "no": [
-      [
-       "mf",
-       "opossum-faker"
-      ]
-     ],
-     "keys": [
-      "thanatosis"
-     ]
     }
-   ],
-   "replace": {
-    "for": [
-     "robin-redbreast",
-     "bee-forager",
-     "bee-sentry",
-     "dormouse",
-     "hedgerow-shrew",
-     "slow-worm",
-     "opossum-faker"
-    ],
-    "cards": [
-     {
-      "id": "forager-ant",
-      "name": "Forager Ant",
-      "why": "a meadow forest creature, the ant family of the map's list · common · on no list"
-     }
-    ],
-    "yes": [
-     [
-      "mf",
-      "forager-ant"
-     ]
-    ],
-    "why": "Map 1's New! cards would fall below its target of 11 after the removals; same theme, no new unlisted skill"
-   }
+   ]
   },
   {
    "n": 2,
    "id": "mq",
    "name": "Clovermead",
    "cap": "uncommon",
-   "list": 16,
-   "newHere": 12,
+   "list": 15,
+   "newHere": 11,
    "target": 10,
-   "add": [],
+   "add": [
+    {
+     "key": "plunder",
+     "skill": "Plunder",
+     "have": 1,
+     "cards": [
+      {
+       "id": "field-crow",
+       "name": "Hooded Crow",
+       "rarity": "common",
+       "why": "the crow family of the map's list · common · moves from Map 10 (carried there)"
+      }
+     ],
+     "yes": [
+      [
+       "mq",
+       "field-crow"
+      ]
+     ],
+     "why": "Plunder is in Map 2's table row and no card on the list carries it"
+    }
+   ],
    "remove": []
   },
   {
@@ -301,7 +204,16 @@
    "list": 16,
    "newHere": 13,
    "target": 11,
-   "add": [],
+   "add": [
+    {
+     "key": "pierce",
+     "skill": "Pierce",
+     "cards": [],
+     "open": true,
+     "concept": null,
+     "why": "no existing card carries Pierce and fits Map 3's theme and rarity cap"
+    }
+   ],
    "remove": [
     {
      "key": "tide",
@@ -352,7 +264,7 @@
     },
     {
      "key": "tide",
-     "skill": "Tide",
+     "skill": "Tide, Crab Claws",
      "card": "open-ocean-hermit-crab",
      "cardName": "Hermit Crab",
      "kind": "move",
@@ -370,6 +282,33 @@
       [
        "mb",
        "open-ocean-hermit-crab"
+      ]
+     ],
+     "keys": [
+      "tide",
+      "crabClaws"
+     ]
+    },
+    {
+     "key": "tide",
+     "skill": "Tide",
+     "card": "oystercatcher",
+     "cardName": "Oystercatcher",
+     "kind": "move",
+     "to": 43,
+     "also": null,
+     "text": "move Oystercatcher from Map 3 to Map 43 (a later map, outside the table, that fits Oystercatcher)",
+     "why": "Oystercatcher carries Tide; Map 43's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mj",
+       "oystercatcher"
+      ]
+     ],
+     "no": [
+      [
+       "mb",
+       "oystercatcher"
       ]
      ],
      "keys": [
@@ -522,6 +461,33 @@
      "keys": [
       "tide"
      ]
+    },
+    {
+     "key": "tide",
+     "skill": "Tide, Crab Claws",
+     "card": "fiddler-crab-swarm",
+     "cardName": "Fiddler Crab Swarm",
+     "kind": "move",
+     "to": 32,
+     "also": null,
+     "text": "move Fiddler Crab Swarm from Map 3 to Map 32 (a later map, outside the table, that fits Fiddler Crab Swarm)",
+     "why": "Fiddler Crab Swarm carries Tide; Map 32's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mwg",
+       "fiddler-crab-swarm"
+      ]
+     ],
+     "no": [
+      [
+       "mb",
+       "fiddler-crab-swarm"
+      ]
+     ],
+     "keys": [
+      "tide",
+      "crabClaws"
+     ]
     }
    ]
   },
@@ -530,47 +496,89 @@
    "id": "mp",
    "name": "Lilypad Reach",
    "cap": "uncommon",
-   "list": 13,
-   "newHere": 12,
+   "list": 12,
+   "newHere": 11,
    "target": 10,
    "add": [],
    "remove": [
     {
-     "key": "evasive",
-     "skill": "Evasive",
-     "card": "water-vole",
-     "cardName": "Water Vole",
+     "key": "waterBolt",
+     "skill": "Water Bolt",
+     "card": "beaver-builder",
+     "cardName": "Beaver",
      "kind": "move",
      "to": 32,
      "also": null,
-     "text": "move Water Vole from Map 4 to Map 32 (a later map, outside the table, that fits Water Vole)",
-     "why": "Water Vole carries Evasive; Map 32's table row has it, so it shows there as intended",
+     "text": "move Beaver from Map 4 to Map 32 (a later map, outside the table, that fits Beaver)",
+     "why": "Beaver carries Water Bolt; Map 32's table row has it, so it shows there as intended",
      "yes": [
       [
        "mwg",
-       "water-vole"
+       "beaver-builder"
       ]
      ],
      "no": [
       [
        "mp",
-       "water-vole"
+       "beaver-builder"
       ]
      ],
      "keys": [
-      "evasive"
+      "waterBolt"
      ]
     },
     {
-     "key": "evasive",
-     "skill": "Evasive, Reach",
+     "key": "waterBolt",
+     "skill": "Water Bolt",
+     "card": "lodge-engineer",
+     "cardName": "Lodge Engineer",
+     "kind": "drop",
+     "to": null,
+     "also": 42,
+     "text": "drop Lodge Engineer from Map 4 (also on Map 42)",
+     "why": "Lodge Engineer is already on Map 42's list, so it is not lost; Water Bolt is not meant to be New! on Map 4",
+     "yes": [],
+     "no": [
+      [
+       "mp",
+       "lodge-engineer"
+      ]
+     ],
+     "keys": [
+      "waterBolt"
+     ]
+    },
+    {
+     "key": "pierce",
+     "skill": "Pierce",
+     "card": "beaver-lumberjack",
+     "cardName": "Beaver Lumberjack",
+     "kind": "drop",
+     "to": null,
+     "also": 14,
+     "text": "drop Beaver Lumberjack from Map 4 (also on Map 14)",
+     "why": "Beaver Lumberjack is already on Map 14's list, so it is not lost; Pierce is not meant to be New! on Map 4",
+     "yes": [],
+     "no": [
+      [
+       "mp",
+       "beaver-lumberjack"
+      ]
+     ],
+     "keys": [
+      "pierce"
+     ]
+    },
+    {
+     "key": "pounce",
+     "skill": "Pounce",
      "card": "lotus-frog",
      "cardName": "Green Frog",
      "kind": "move",
      "to": 32,
      "also": null,
      "text": "move Green Frog from Map 4 to Map 32 (a later map, outside the table, that fits Green Frog)",
-     "why": "Green Frog carries Evasive; Map 32's table row has it, so it shows there as intended",
+     "why": "Green Frog carries Pounce; Map 32's table row has it, so it shows there as intended",
      "yes": [
       [
        "mwg",
@@ -584,34 +592,7 @@
       ]
      ],
      "keys": [
-      "evasive",
-      "reach"
-     ]
-    },
-    {
-     "key": "bloomCopy",
-     "skill": "Bloom",
-     "card": "pond-algae",
-     "cardName": "Pond Algae",
-     "kind": "move",
-     "to": 31,
-     "also": null,
-     "text": "move Pond Algae from Map 4 to Map 31 (a later map, outside the table, that fits Pond Algae)",
-     "why": "Pond Algae carries Bloom; Map 31's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mo",
-       "pond-algae"
-      ]
-     ],
-     "no": [
-      [
-       "mp",
-       "pond-algae"
-      ]
-     ],
-     "keys": [
-      "bloomCopy"
+      "pounce"
      ]
     },
     {
@@ -639,14 +620,37 @@
      "keys": [
       "overwhelm"
      ]
+    },
+    {
+     "key": "thanatosis",
+     "skill": "Thanatosis",
+     "card": "grass-snake",
+     "cardName": "Grass Snake",
+     "kind": "drop",
+     "to": null,
+     "also": 31,
+     "text": "drop Grass Snake from Map 4 (also on Map 31)",
+     "why": "Grass Snake is already on Map 31's list, so it is not lost; Thanatosis is not meant to be New! on Map 4",
+     "yes": [],
+     "no": [
+      [
+       "mp",
+       "grass-snake"
+      ]
+     ],
+     "keys": [
+      "thanatosis"
+     ]
     }
    ],
    "replace": {
     "for": [
-     "water-vole",
+     "beaver-builder",
+     "lodge-engineer",
+     "beaver-lumberjack",
      "lotus-frog",
-     "pond-algae",
-     "old-sturgeon"
+     "old-sturgeon",
+     "grass-snake"
     ],
     "cards": [
      {
@@ -655,9 +659,9 @@
       "why": "a river creature, the spider family of the map's list · uncommon · on no list"
      },
      {
-      "id": "great-crested-grebe",
-      "name": "Great Crested Grebe",
-      "why": "a river creature, the duck family of the map's list · common · on no list"
+      "id": "fleetfootd",
+      "name": "Fleetfoot'd",
+      "why": "a river creature · uncommon · on no list"
      }
     ],
     "yes": [
@@ -667,7 +671,7 @@
      ],
      [
       "mp",
-      "great-crested-grebe"
+      "fleetfootd"
      ]
     ],
     "why": "Map 4's New! cards would fall below its target of 10 after the removals; same theme, no new unlisted skill"
@@ -678,14 +682,14 @@
    "id": "mc",
    "name": "Gannet Cliffs",
    "cap": "rare",
-   "list": 16,
-   "newHere": 12,
+   "list": 17,
+   "newHere": 13,
    "target": 11,
    "add": [
     {
      "key": "pierce",
      "skill": "Pierce",
-     "have": 1,
+     "have": 0,
      "cards": [
       {
        "id": "eagle-diver",
@@ -703,123 +707,21 @@
      "why": "Pierce is in Map 5's table row and no card on the list carries it"
     }
    ],
-   "remove": [
-    {
-     "key": "pounce",
-     "skill": "Pounce",
-     "card": "peak-condor",
-     "cardName": "Peak Condor",
-     "kind": "drop",
-     "to": null,
-     "also": 25,
-     "text": "drop Peak Condor from Map 5 (also on Map 25)",
-     "why": "Peak Condor is already on Map 25's list, so it is not lost; Pounce is not meant to be New! on Map 5",
-     "yes": [],
-     "no": [
-      [
-       "mc",
-       "peak-condor"
-      ]
-     ],
-     "keys": [
-      "pounce"
-     ]
-    },
-    {
-     "key": "pounce",
-     "skill": "Pounce",
-     "card": "peregrine-stooper",
-     "cardName": "Peregrine Falcon",
-     "kind": "drop",
-     "to": null,
-     "also": 25,
-     "text": "drop Peregrine Falcon from Map 5 (also on Map 25)",
-     "why": "Peregrine Falcon is already on Map 25's list, so it is not lost; Pounce is not meant to be New! on Map 5",
-     "yes": [],
-     "no": [
-      [
-       "mc",
-       "peregrine-stooper"
-      ]
-     ],
-     "keys": [
-      "pounce"
-     ]
-    }
-   ],
-   "replace": {
-    "for": [
-     "peak-condor",
-     "peregrine-stooper"
-    ],
-    "cards": [
-     {
-      "id": "riverwing-envoy",
-      "name": "Riverwing Envoy",
-      "why": "a cliffs creature · uncommon · on no list"
-     },
-     {
-      "id": "eagle-diver",
-      "name": "Eagle Diver",
-      "why": "near cliffs, the eagle family of the map's list · rare · on no list"
-     }
-    ],
-    "yes": [
-     [
-      "mc",
-      "riverwing-envoy"
-     ],
-     [
-      "mc",
-      "eagle-diver"
-     ]
-    ],
-    "why": "Map 5's New! cards would fall below its target of 11 after the removals; same theme, no new unlisted skill"
-   }
+   "remove": []
   },
   {
    "n": 6,
    "id": "mw",
    "name": "Gatorback Swamp",
    "cap": "rare",
-   "list": 13,
-   "newHere": 11,
+   "list": 14,
+   "newHere": 12,
    "target": 10,
    "add": [
     {
-     "key": "strangle",
-     "skill": "Constrict",
-     "have": 1,
-     "cards": [
-      {
-       "id": "constrictor-coil",
-       "name": "Burmese Python",
-       "rarity": "common",
-       "why": "a swamp creature, the snake family of the map's list · common · moves from Map 7 (carried there)"
-      },
-      {
-       "id": "gallery-orb-weaver",
-       "name": "Orb-weaver Spider",
-       "rarity": "uncommon",
-       "why": "the spider family of the map's list · uncommon · moves from Map 9 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "mw",
-       "constrictor-coil"
-      ],
-      [
-       "mw",
-       "gallery-orb-weaver"
-      ]
-     ],
-     "why": "Constrict is in Map 6's table row and no card on the list carries it"
-    },
-    {
      "key": "intimidate",
      "skill": "Intimidate",
-     "have": 1,
+     "have": 0,
      "cards": [
       {
        "id": "greater-siren",
@@ -838,6 +740,79 @@
     }
    ],
    "remove": [
+    {
+     "key": "ambush",
+     "skill": "Ambush",
+     "card": "crocodile-ambusher",
+     "cardName": "Nile Crocodile",
+     "kind": "drop",
+     "to": null,
+     "also": 40,
+     "text": "drop Nile Crocodile from Map 6 (also on Map 40)",
+     "why": "Nile Crocodile is already on Map 40's list, so it is not lost; Ambush is not meant to be New! on Map 6",
+     "yes": [],
+     "no": [
+      [
+       "mw",
+       "crocodile-ambusher"
+      ]
+     ],
+     "keys": [
+      "ambush"
+     ]
+    },
+    {
+     "key": "ambush",
+     "skill": "Ambush",
+     "card": "cottonmouth-matriarch",
+     "cardName": "Cottonmouth",
+     "kind": "move",
+     "to": 28,
+     "also": null,
+     "text": "move Cottonmouth from Map 6 to Map 28 (a later map, outside the table, that fits Cottonmouth)",
+     "why": "Cottonmouth carries Ambush; Map 28's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mbb",
+       "cottonmouth-matriarch"
+      ]
+     ],
+     "no": [
+      [
+       "mw",
+       "cottonmouth-matriarch"
+      ]
+     ],
+     "keys": [
+      "ambush"
+     ]
+    },
+    {
+     "key": "ambush",
+     "skill": "Ambush",
+     "card": "anhinga-spearbird",
+     "cardName": "Anhinga",
+     "kind": "move",
+     "to": 38,
+     "also": null,
+     "text": "move Anhinga from Map 6 to Map 38 (a later map, outside the table, that fits Anhinga)",
+     "why": "Anhinga carries Ambush; Map 38's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "m9",
+       "anhinga-spearbird"
+      ]
+     ],
+     "no": [
+      [
+       "mw",
+       "anhinga-spearbird"
+      ]
+     ],
+     "keys": [
+      "ambush"
+     ]
+    },
     {
      "key": "cure",
      "skill": "Cure",
@@ -884,34 +859,15 @@
      "keys": [
       "cure"
      ]
-    },
-    {
-     "key": "ambush",
-     "skill": "Ambush",
-     "card": "crocodile-ambusher",
-     "cardName": "Nile Crocodile",
-     "kind": "drop",
-     "to": null,
-     "also": 40,
-     "text": "drop Nile Crocodile from Map 6 (also on Map 40)",
-     "why": "Nile Crocodile is already on Map 40's list, so it is not lost; Ambush is not meant to be New! on Map 6",
-     "yes": [],
-     "no": [
-      [
-       "mw",
-       "crocodile-ambusher"
-      ]
-     ],
-     "keys": [
-      "ambush"
-     ]
     }
    ],
    "replace": {
     "for": [
+     "crocodile-ambusher",
+     "cottonmouth-matriarch",
+     "anhinga-spearbird",
      "marsh-mallow-hare",
-     "mudpuppy",
-     "crocodile-ambusher"
+     "mudpuppy"
     ],
     "cards": [
      {
@@ -943,27 +899,20 @@
    "id": "m8",
    "name": "Sable Swampmire",
    "cap": "rare",
-   "list": 15,
-   "newHere": 11,
+   "list": 14,
+   "newHere": 10,
    "target": 9,
-   "add": [],
-   "remove": [
+   "add": [
     {
-     "key": "enfeebleHit",
-     "skill": "⚡ Enfeeble",
-     "card": "booming-bittern",
-     "cardName": "Eurasian Bittern",
-     "kind": "keep",
-     "to": null,
-     "also": 38,
-     "text": "keep Eurasian Bittern on Map 7",
-     "why": "Eurasian Bittern: Map 6's only Intimidate carrier (the DAUNT2 row skill); its Enfeeble tile stays To remove until a second Intimidate card exists",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "enfeebleHit"
-     ]
-    },
+     "key": "reach",
+     "skill": "Reach",
+     "cards": [],
+     "open": true,
+     "concept": null,
+     "why": "no existing card carries Reach and fits Map 7's theme and rarity cap"
+    }
+   ],
+   "remove": [
     {
      "key": "sap",
      "skill": "Leech",
@@ -987,29 +936,17 @@
    "id": "mu",
    "name": "The Morel Hollow",
    "cap": "rare",
-   "list": 16,
-   "newHere": 12,
+   "list": 17,
+   "newHere": 13,
    "target": 9,
    "add": [
     {
      "key": "carrion",
      "skill": "Carrion",
-     "have": 1,
-     "cards": [
-      {
-       "id": "guano-beetle",
-       "name": "Guano Beetle",
-       "rarity": "common",
-       "why": "near fungal, the beetle family of the map's list · common · moves from Map 9 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "mu",
-       "guano-beetle"
-      ]
-     ],
-     "why": "Carrion is in Map 8's table row and no card on the list carries it"
+     "cards": [],
+     "open": true,
+     "concept": null,
+     "why": "no existing card carries Carrion and fits Map 8's theme and rarity cap"
     },
     {
      "key": "taunt",
@@ -1033,7 +970,7 @@
     {
      "key": "web",
      "skill": "Web",
-     "have": 1,
+     "have": 0,
      "cards": [
       {
        "id": "velvet-worm",
@@ -1052,6 +989,80 @@
     }
    ],
    "remove": [
+    {
+     "key": "bloomCopy",
+     "skill": "Bloom",
+     "card": "puffball-bombardier",
+     "cardName": "Puffball",
+     "kind": "move",
+     "to": 28,
+     "also": null,
+     "text": "move Puffball from Map 8 to Map 28 (a later map, outside the table, that fits Puffball)",
+     "why": "Puffball carries Bloom; Map 28's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mbb",
+       "puffball-bombardier"
+      ]
+     ],
+     "no": [
+      [
+       "mu",
+       "puffball-bombardier"
+      ]
+     ],
+     "keys": [
+      "bloomCopy"
+     ]
+    },
+    {
+     "key": "bloomCopy",
+     "skill": "Bloom, Sleeping Powder",
+     "card": "phoenix-mushrooms",
+     "cardName": "Honey Fungus",
+     "kind": "drop",
+     "to": null,
+     "also": 31,
+     "text": "drop Honey Fungus from Map 8 (also on Map 31)",
+     "why": "Honey Fungus is already on Map 31's list, so it is not lost; Bloom is not meant to be New! on Map 8",
+     "yes": [],
+     "no": [
+      [
+       "mu",
+       "phoenix-mushrooms"
+      ]
+     ],
+     "keys": [
+      "bloomCopy",
+      "sleepPowder"
+     ]
+    },
+    {
+     "key": "bloomCopy",
+     "skill": "Bloom",
+     "card": "pond-algae",
+     "cardName": "Pond Algae",
+     "kind": "move",
+     "to": 31,
+     "also": null,
+     "text": "move Pond Algae from Map 8 to Map 31 (a later map, outside the table, that fits Pond Algae)",
+     "why": "Pond Algae carries Bloom; Map 31's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mo",
+       "pond-algae"
+      ]
+     ],
+     "no": [
+      [
+       "mu",
+       "pond-algae"
+      ]
+     ],
+     "keys": [
+      "bloomCopy"
+     ]
+    },
     {
      "key": "sleepPowder",
      "skill": "Sleeping Powder",
@@ -1072,27 +1083,6 @@
       [
        "mu",
        "amber-cicada"
-      ]
-     ],
-     "keys": [
-      "sleepPowder"
-     ]
-    },
-    {
-     "key": "sleepPowder",
-     "skill": "Sleeping Powder",
-     "card": "phoenix-mushrooms",
-     "cardName": "Honey Fungus",
-     "kind": "drop",
-     "to": null,
-     "also": 31,
-     "text": "drop Honey Fungus from Map 8 (also on Map 31)",
-     "why": "Honey Fungus is already on Map 31's list, so it is not lost; Sleeping Powder is not meant to be New! on Map 8",
-     "yes": [],
-     "no": [
-      [
-       "mu",
-       "phoenix-mushrooms"
       ]
      ],
      "keys": [
@@ -1125,15 +1115,47 @@
       "poisonBarbs"
      ]
     }
-   ]
+   ],
+   "replace": {
+    "for": [
+     "puffball-bombardier",
+     "phoenix-mushrooms",
+     "pond-algae",
+     "amber-cicada",
+     "fire-salamander"
+    ],
+    "cards": [
+     {
+      "id": "mossmother-newt",
+      "name": "Mossmother Newt",
+      "why": "near fungal, the salamander family of the map's list · common · on no list"
+     },
+     {
+      "id": "peat-smoke-shaman",
+      "name": "Peat-smoke Shaman",
+      "why": "near fungal, the frog family of the map's list · uncommon · on no list"
+     }
+    ],
+    "yes": [
+     [
+      "mu",
+      "mossmother-newt"
+     ],
+     [
+      "mu",
+      "peat-smoke-shaman"
+     ]
+    ],
+    "why": "Map 8's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
+   }
   },
   {
    "n": 9,
    "id": "m4",
    "name": "Caves & Alcoves",
    "cap": "rare",
-   "list": 20,
-   "newHere": 17,
+   "list": 22,
+   "newHere": 19,
    "target": 9,
    "add": [
     {
@@ -1277,6 +1299,32 @@
      "keys": [
       "illuminate"
      ]
+    },
+    {
+     "key": "illuminate",
+     "skill": "Illuminate",
+     "card": "glowworm-cluster",
+     "cardName": "Glowworm Cluster",
+     "kind": "move",
+     "to": 38,
+     "also": null,
+     "text": "move Glowworm Cluster from Map 9 to Map 38 (a later map, outside the table, that fits Glowworm Cluster)",
+     "why": "Glowworm Cluster carries Illuminate; Map 38's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "m9",
+       "glowworm-cluster"
+      ]
+     ],
+     "no": [
+      [
+       "m4",
+       "glowworm-cluster"
+      ]
+     ],
+     "keys": [
+      "illuminate"
+     ]
     }
    ]
   },
@@ -1285,8 +1333,8 @@
    "id": "mh",
    "name": "Briar Garden",
    "cap": "veryrare",
-   "list": 17,
-   "newHere": 10,
+   "list": 19,
+   "newHere": 13,
    "target": 9,
    "add": [
     {
@@ -1299,22 +1347,12 @@
        "name": "Bombardier Beetle",
        "rarity": "uncommon",
        "why": "the beetle family of the map's list · uncommon · moves from Map 40 (carried there)"
-      },
-      {
-       "id": "garden-tiger-moth",
-       "name": "Garden Tiger Moth",
-       "rarity": "common",
-       "why": "near maze briar · common · moves from Map 31 (carried there)"
       }
      ],
      "yes": [
       [
        "mh",
        "bombardier-beetle"
-      ],
-      [
-       "mh",
-       "garden-tiger-moth"
       ]
      ],
      "why": "Poison Barbs is in Map 10's table row and no card on the list carries it"
@@ -1342,24 +1380,50 @@
    ],
    "remove": [
     {
-     "key": "recoil",
-     "skill": "Recoil",
-     "card": "barkplate-beetle",
-     "cardName": "Bark Beetle",
+     "key": "paralysisPowder",
+     "skill": "Paralysis Powder",
+     "card": "clover-butterfly",
+     "cardName": "Clouded Yellow",
+     "kind": "move",
+     "to": 25,
+     "also": null,
+     "text": "move Clouded Yellow from Map 10 to Map 25 (a later map, outside the table, that fits Clouded Yellow)",
+     "why": "Clouded Yellow carries Paralysis Powder; Map 25's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "m10",
+       "clover-butterfly"
+      ]
+     ],
+     "no": [
+      [
+       "mh",
+       "clover-butterfly"
+      ]
+     ],
+     "keys": [
+      "paralysisPowder"
+     ]
+    },
+    {
+     "key": "paralysisPowder",
+     "skill": "Paralysis Powder",
+     "card": "garden-tiger-moth",
+     "cardName": "Garden Tiger Moth",
      "kind": "drop",
      "to": null,
      "also": 31,
-     "text": "drop Bark Beetle from Map 10 (also on Map 31)",
-     "why": "Bark Beetle is already on Map 31's list, so it is not lost; Recoil is not meant to be New! on Map 10",
+     "text": "drop Garden Tiger Moth from Map 10 (also on Map 31)",
+     "why": "Garden Tiger Moth is already on Map 31's list, so it is not lost; Paralysis Powder is not meant to be New! on Map 10",
      "yes": [],
      "no": [
       [
        "mh",
-       "barkplate-beetle"
+       "garden-tiger-moth"
       ]
      ],
      "keys": [
-      "recoil"
+      "paralysisPowder"
      ]
     }
    ]
@@ -1475,6 +1539,58 @@
    ],
    "remove": [
     {
+     "key": "evasive",
+     "skill": "Evasive",
+     "card": "banded-sea-krait",
+     "cardName": "Banded Sea Krait",
+     "kind": "move",
+     "to": 43,
+     "also": null,
+     "text": "move Banded Sea Krait from Map 13 to Map 43 (a later map, outside the table, that fits Banded Sea Krait)",
+     "why": "Banded Sea Krait carries Evasive; Map 43's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mj",
+       "banded-sea-krait"
+      ]
+     ],
+     "no": [
+      [
+       "mk",
+       "banded-sea-krait"
+      ]
+     ],
+     "keys": [
+      "evasive"
+     ]
+    },
+    {
+     "key": "evasive",
+     "skill": "Evasive",
+     "card": "mangrove-kingfisher",
+     "cardName": "Kingfisher",
+     "kind": "move",
+     "to": 32,
+     "also": null,
+     "text": "move Kingfisher from Map 13 to Map 32 (a later map, outside the table, that fits Kingfisher)",
+     "why": "Kingfisher carries Evasive; Map 32's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mwg",
+       "mangrove-kingfisher"
+      ]
+     ],
+     "no": [
+      [
+       "mk",
+       "mangrove-kingfisher"
+      ]
+     ],
+     "keys": [
+      "evasive"
+     ]
+    },
+    {
      "key": "keenSense",
      "skill": "Keen Sense",
      "card": "mangrove-mudskipper",
@@ -1489,32 +1605,6 @@
      "keys": [
       "keenSense"
      ]
-    },
-    {
-     "key": "waterBolt",
-     "skill": "Water Bolt",
-     "card": "archerfish",
-     "cardName": "Archerfish",
-     "kind": "move",
-     "to": 27,
-     "also": null,
-     "text": "move Archerfish from Map 13 to Map 27 (a later map, outside the table, that fits Archerfish)",
-     "why": "Archerfish carries Water Bolt; Map 27's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "m21",
-       "archerfish"
-      ]
-     ],
-     "no": [
-      [
-       "mk",
-       "archerfish"
-      ]
-     ],
-     "keys": [
-      "waterBolt"
-     ]
     }
    ]
   },
@@ -1528,6 +1618,58 @@
    "target": 9,
    "add": [],
    "remove": [
+    {
+     "key": "reach",
+     "skill": "Reach",
+     "card": "lions-mane-jelly",
+     "cardName": "Lion's Mane Jelly",
+     "kind": "move",
+     "to": 43,
+     "also": null,
+     "text": "move Lion's Mane Jelly from Map 14 to Map 43 (a later map, outside the table, that fits Lion's Mane Jelly)",
+     "why": "Lion's Mane Jelly carries Reach; Map 43's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mj",
+       "lions-mane-jelly"
+      ]
+     ],
+     "no": [
+      [
+       "m2",
+       "lions-mane-jelly"
+      ]
+     ],
+     "keys": [
+      "reach"
+     ]
+    },
+    {
+     "key": "reach",
+     "skill": "Reach",
+     "card": "nurse-shark",
+     "cardName": "Nurse Shark",
+     "kind": "move",
+     "to": 43,
+     "also": null,
+     "text": "move Nurse Shark from Map 14 to Map 43 (a later map, outside the table, that fits Nurse Shark)",
+     "why": "Nurse Shark carries Reach; Map 43's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mj",
+       "nurse-shark"
+      ]
+     ],
+     "no": [
+      [
+       "m2",
+       "nurse-shark"
+      ]
+     ],
+     "keys": [
+      "reach"
+     ]
+    },
     {
      "key": "onDeathSpawn",
      "skill": "Progeny",
@@ -1580,7 +1722,38 @@
       "shockBolt"
      ]
     }
-   ]
+   ],
+   "replace": {
+    "for": [
+     "lions-mane-jelly",
+     "nurse-shark",
+     "conger-eel",
+     "snapgun-shrimp"
+    ],
+    "cards": [
+     {
+      "id": "great-crested-grebe",
+      "name": "Great Crested Grebe",
+      "why": "a river creature, the duck family of the map's list · common · on no list"
+     },
+     {
+      "id": "migration-leader",
+      "name": "Migration Leader",
+      "why": "a river creature, the duck family of the map's list · veryrare · on no list"
+     }
+    ],
+    "yes": [
+     [
+      "m2",
+      "great-crested-grebe"
+     ],
+     [
+      "m2",
+      "migration-leader"
+     ]
+    ],
+    "why": "Map 14's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
+   }
   },
   {
    "n": 15,
@@ -1778,24 +1951,36 @@
    ],
    "remove": [
     {
-     "key": "dry",
-     "skill": "Dry",
+     "key": "carrion",
+     "skill": "Carrion, Dry",
      "card": "dune-jackal",
      "cardName": "Golden Jackal",
-     "kind": "drop",
-     "to": null,
-     "also": 37,
-     "text": "drop Golden Jackal from Map 19 (also on Map 37)",
-     "why": "Golden Jackal is already on Map 37's list, so it is not lost; Dry is not meant to be New! on Map 19",
+     "kind": "keep",
+     "to": 12,
+     "also": null,
+     "text": "keep Golden Jackal on Map 19 (Map 12 adds Carrion first)",
+     "why": "Carrion is New! here only because no card on Map 12 (whose row has it) carries it yet; the Map 12 add of Carrion shows it first, so Golden Jackal stays",
      "yes": [],
-     "no": [
-      [
-       "md",
-       "dune-jackal"
-      ]
-     ],
+     "no": [],
      "keys": [
+      "carrion",
       "dry"
+     ]
+    },
+    {
+     "key": "intimidate",
+     "skill": "Intimidate",
+     "card": "frillneck-duelist",
+     "cardName": "Frilled Lizard",
+     "kind": "keep",
+     "to": 6,
+     "also": null,
+     "text": "keep Frilled Lizard on Map 19 (Map 6 adds Intimidate first)",
+     "why": "Intimidate is New! here only because no card on Map 6 (whose row has it) carries it yet; the Map 6 add of Intimidate shows it first, so Frilled Lizard stays",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "intimidate"
      ]
     }
    ]

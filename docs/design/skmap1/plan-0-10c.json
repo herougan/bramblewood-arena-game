@@ -1,0 +1,11 @@
+{
+ "_about": "SKMAP1-CARDS band 0-10, third step: cards that the card power test reads weak at a stat line inside the budget band are re-ranked Common (the Common band 35-60), then re-fit by the budget (owner 10-22 08:31: 'We support changing rarities').",
+ "cards": {
+  "opossum-faker": {"rarity": "common", "why": "card power 38 (Uncommon band 45-68) at its budget line 3/10: re-ranked Common"},
+  "mole-cricket-megaphone": {"rarity": "common", "why": "card power 36 (Uncommon band 45-68) at its budget line 2/6: re-ranked Common"},
+  "cunning-vixen": {"rarity": "common", "why": "card power 30 (Uncommon band 45-68) at its budget line 2/8: re-ranked Common"},
+  "barkplate-beetle": {"rarity": "common", "why": "card power 44.7 (Uncommon band 45-68) at its budget line 4/13: re-ranked Common"},
+  "grey-seal-bull": {"rarity": "common", "why": "card power 39 (Uncommon band 45-68) at its budget line 3/12: re-ranked Common"},
+  "trident-caiman": {"rarity": "common", "why": "card power 38-46 (Uncommon band 45-68) at its budget line 4/13: re-ranked Common"}
+ }
+}

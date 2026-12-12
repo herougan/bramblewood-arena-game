@@ -1,74 +1,543 @@
 {
  "_about": "SKMAP1-CARDS (2026-12-12) band Maps 0-10: card skill edits and list moves (tools/skmap1/apply_2026_12_12.py). Featured skills: canonical/map-skills.json. Owner cards (refit.ownerCards) and cards whose latest owner live edit set their skills keep them.",
  "cards": {
-  "honey-bee": {"set": {"swarm": true}, "why": "Swarm carrier of Map 0 (a honey bee works in a swarm)"},
-  "chipmunk-forager": {"set": {"foraging": 1}, "why": "Foraging carrier of Map 0 (its name)"},
-  "duck-paddler": {"set": {"foraging": 1}, "why": "Foraging carrier of Map 0 (a dabbling duck)"},
-  "rabbit-kit": {"lvlDel": ["evasive"], "why": "Evasive premieres on Map 15: not learnt on a Map 0 card"},
-  "opossum-faker": {"del": ["thanatosis"], "set": {"nocturnal": true}, "why": "Thanatosis is on no map list: Nocturnal instead (an opossum hunts by night; a light before Map 7)"},
-  "slow-worm": {"del": ["slow"], "set": {"diurnal": true}, "lvlDel": ["thanatosis"], "why": "Diurnal carrier of Map 1 (a slow-worm basks by day); Thanatosis (no list) not learnt"},
-  "mole-cricket-megaphone": {"del": ["amplifier"], "ren": {"amplifier": "inspiring"}, "set": {"inspiring": 2}, "rarity": "uncommon", "why": "Inspire carrier of Map 1 (its burrow throws its song); placed from no list, Uncommon (Rares open on Map 5)"},
-  "jay-pilferer": {"del": ["plunder"], "lvlDel": ["plunder"], "set": {"foraging": 1}, "why": "Plunder premieres on Map 10: Foraging instead (a jay caches acorns)"},
-  "courier-pigeon": {"set": {"nursing": 1}, "why": "Nursing carrier of Map 2 (pigeons feed their young crop milk)"},
-  "red-backed-salamander": {"lvlDel": ["regen"], "why": "Regenerate is on no list before Map 24: not learnt"},
-  "anvil-thrush": {"del": ["pierce"], "set": {"foraging": 1}, "why": "Pierce premieres on Map 13: Foraging (a thrush hunts snails); off Map 3's list (Flying lights: at most 2 before Map 5)"},
-  "oystercatcher": {"del": ["pierce"], "set": {"tide": true}, "why": "Pierce premieres on Map 13: Tide instead (it feeds at the tide line)"},
-  "conch-crawler": {"del": ["shield"], "why": "Shield premieres on Map 12 (the owner's 11-18 edit had Tide + Armor only)"},
-  "open-ocean-hermit-crab": {"del": ["shield"], "set": {"crabClaws": true}, "why": "Crab Claw carrier of Map 3; Shield premieres on Map 12"},
-  "beaver-builder": {"del": ["pierce"], "lvlDel": ["pierce"], "set": {"arrow": {"v": 1, "type": "water", "form": "bolt"}}, "why": "Water Bolt carrier of Map 4 (its tail slap throws the pond); Pierce premieres on Map 13"},
-  "lodge-engineer": {"set": {"arrow": {"v": 1, "type": "water", "form": "bolt"}}, "why": "Water Bolt carrier of Map 4 (a beaver's tail slap)"},
-  "water-vole": {"del": ["evasive"], "set": {"foraging": 1}, "why": "Evasive premieres on Map 15: Foraging instead (a vole gathers bank plants)"},
-  "lotus-frog": {"del": ["reach", "evasive"], "set": {"pounce": 2, "tide": true}, "why": "Reach is on no list, Evasive premieres on Map 15: a leaping pond frog (Pounce, a light before Map 11; Tide)"},
-  "raft-spider": {"lvlDel": ["reach"], "why": "Reach is on no list: not learnt"},
-  "puffin-diver": {"del": ["pierce"], "lvlDel": ["pierce"], "why": "Pierce premieres on Map 13 (the owner's 11-18 edit: Tide 2 only)"},
-  "grey-seal-bull": {"del": ["regen"], "ren": {"regen": "armor"}, "set": {"armor": 1}, "why": "Regenerate is on no list before Map 24: Armor instead (blubber)"},
-  "cormorant": {"lvlDel": ["pierce"], "why": "Pierce premieres on Map 13: not learnt"},
-  "cottonmouth-matriarch": {"set": {"ambush": 3}, "why": "Ambush carrier of Map 6 (a cottonmouth waits coiled)"},
-  "swamp-alligator": {"del": ["intimidate"], "lvlDel": ["intimidate"], "why": "Intimidate premieres on Map 18 (Bleed kept: the owner's Hemorrhage)"},
-  "planarian-splitter": {"del": ["regen"], "lvlDel": ["regen"], "set": {"foraging": 1}, "why": "Regenerate is on no list before Map 24: Foraging instead (a planarian scavenges)"},
-  "anhinga-spearbird": {"del": ["reach", "pierce"], "set": {"ambush": 2, "flying": true}, "why": "Reach is on no list, Pierce premieres on Map 13: an anhinga stalks fish under water (Ambush) and flies"},
-  "booming-bittern": {"del": ["intimidate", "enfeeble"], "lvlDel": ["intimidate"], "set": {"ambush": 2}, "why": "Intimidate (Map 18) and Enfeeble (Map 25) are later: Ambush instead (a bittern freezes in the reeds)"},
-  "trident-caiman": {"del": ["reach", "pierce"], "lvlDel": ["pierce"], "set": {"nocturnal": true}, "why": "Nocturnal carrier of Map 7 (a caiman hunts at night); Reach on no list, Pierce premieres on Map 13"},
-  "mosquito-cloud": {"lvlDel": ["sap"], "why": "Leech premieres on Map 9: not learnt on a Map 7 card"},
-  "fungus-gnat-cloud": {"del": ["web"], "why": "Web is on no list before Map 34"},
-  "corpse-flower-beetle": {"del": ["carrion"], "lvlDel": ["carrion"], "set": {"foraging": 1}, "why": "Carrion premieres on Map 25: Foraging instead (a carrion beetle)"},
-  "fire-salamander": {"del": ["regen"], "lvlDel": ["regen"], "set": {"nocturnal": true}, "why": "Regenerate is on no list before Map 24: Nocturnal instead (it comes out on wet nights)"},
-  "cave-olm": {"del": ["regen"], "lvlDel": ["regen"], "why": "Regenerate is on no list before Map 24"},
-  "cave-flitter": {"del": ["evasive"], "why": "Evasive premieres on Map 15"},
-  "ghost-crayfish": {"del": ["regen"], "lvlDel": ["regen"], "set": {"crabClaws": true}, "why": "Regenerate is on no list before Map 24: Crab Claws instead (a crayfish's claws)"},
-  "echo-screecher": {"del": ["intimidate"], "lvlDel": ["intimidate"], "why": "Intimidate premieres on Map 18 (Echolocation, Map 9, is not built yet)"},
-  "cinder-gecko": {"del": ["evasive", "regen"], "lvlDel": ["regen"], "set": {"speed": {"kind": "swift"}}, "why": "Evasive (Map 15) and Regenerate (Map 24) are later: Swift instead (a darting gecko)"},
-  "blind-cave-fish": {"del": ["evasive"], "why": "Evasive premieres on Map 15"},
-  "cave-cricket": {"del": ["evasive"], "set": {"foraging": 1}, "why": "Evasive premieres on Map 15: Foraging instead (a cave cricket scavenges)"},
-  "guano-beetle": {"del": ["carrion"], "why": "Carrion premieres on Map 25"},
-  "gallery-orb-weaver": {"lvlDel": ["reach"], "why": "Reach is on no list: not learnt"},
-  "giant-cave-huntsman": {"lvlDel": ["keenSense"], "why": "Keen Sense premieres on Map 12: not learnt on a Map 9 card"},
-  "barkplate-beetle": {"del": ["recoil"], "why": "Recoil is on no list"},
-  "bison-bulldozer": {"del": ["overwhelm"], "set": {"guardian": true}, "why": "Stampede is on no list: Guardian instead (a bison herd rings its calves)"},
-  "cunning-vixen": {"del": ["pierce"], "lvlDel": ["pierce", "evasive"], "set": {"plunder": {"v": 1, "res": "lumber"}}, "why": "Plunder carrier of Map 10 (a fox raids the garden); Pierce (Map 13) and Evasive (Map 15) are later"},
-  "green-shield-bug": {"del": ["shield"], "lvlDel": ["shield"], "set": {"armor": 1}, "why": "Shield premieres on Map 12: Armor instead (its shield-shaped back)"},
-  "roe-deer": {"lvlDel": ["evasive"], "why": "Evasive premieres on Map 15: not learnt on a Map 10 card"},
-  "clover-butterfly": {"del": ["nursing"], "ren": {"nursing": "paralysisPowder"}, "set": {"paralysisPowder": 1}, "why": "Paralysis Powder carrier of Map 10 (the dust of its wing scales)"},
-  "garden-tiger-moth": {"del": ["poisonBarbs"], "ren": {"poisonBarbs": "paralysisPowder"}, "set": {"paralysisPowder": 1}, "why": "Paralysis Powder carrier of Map 10 (a garden moth, its toxic scales)"}
+  "honey-bee": {
+   "set": {
+    "swarm": true
+   },
+   "why": "Swarm carrier of Map 0 (a honey bee works in a swarm)"
+  },
+  "chipmunk-forager": {
+   "set": {
+    "foraging": 1
+   },
+   "why": "Foraging carrier of Map 0 (its name)"
+  },
+  "duck-paddler": {
+   "set": {
+    "foraging": 1
+   },
+   "why": "Foraging carrier of Map 0 (a dabbling duck)"
+  },
+  "rabbit-kit": {
+   "lvlDel": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15: not learnt on a Map 0 card"
+  },
+  "opossum-faker": {
+   "del": [
+    "thanatosis"
+   ],
+   "set": {
+    "nocturnal": true
+   },
+   "why": "Thanatosis is on no map list: Nocturnal instead (an opossum hunts by night; a light before Map 7)"
+  },
+  "slow-worm": {
+   "del": [
+    "slow"
+   ],
+   "set": {
+    "diurnal": true
+   },
+   "lvlDel": [
+    "thanatosis"
+   ],
+   "why": "Diurnal carrier of Map 1 (a slow-worm basks by day); Thanatosis (no list) not learnt"
+  },
+  "mole-cricket-megaphone": {
+   "del": [
+    "amplifier"
+   ],
+   "ren": {
+    "amplifier": "inspiring"
+   },
+   "set": {
+    "inspiring": 2
+   },
+   "rarity": "uncommon",
+   "why": "Inspire carrier of Map 1 (its burrow throws its song); placed from no list, Uncommon (Rares open on Map 5)"
+  },
+  "jay-pilferer": {
+   "del": [
+    "plunder"
+   ],
+   "lvlDel": [
+    "plunder"
+   ],
+   "set": {
+    "foraging": 1
+   },
+   "why": "Plunder premieres on Map 10: Foraging instead (a jay caches acorns)"
+  },
+  "courier-pigeon": {
+   "set": {
+    "nursing": 1
+   },
+   "why": "Nursing carrier of Map 2 (pigeons feed their young crop milk)"
+  },
+  "red-backed-salamander": {
+   "lvlDel": [
+    "regen"
+   ],
+   "why": "Regenerate is on no list before Map 24: not learnt"
+  },
+  "anvil-thrush": {
+   "del": [
+    "pierce"
+   ],
+   "set": {
+    "foraging": 1
+   },
+   "why": "Pierce premieres on Map 13: Foraging (a thrush hunts snails); off Map 3's list (Flying lights: at most 2 before Map 5)"
+  },
+  "oystercatcher": {
+   "del": [
+    "pierce"
+   ],
+   "set": {
+    "tide": true
+   },
+   "why": "Pierce premieres on Map 13: Tide instead (it feeds at the tide line)"
+  },
+  "conch-crawler": {
+   "del": [
+    "shield"
+   ],
+   "why": "Shield premieres on Map 12 (the owner's 11-18 edit had Tide + Armor only)"
+  },
+  "open-ocean-hermit-crab": {
+   "del": [
+    "shield"
+   ],
+   "set": {
+    "crabClaws": true
+   },
+   "why": "Crab Claw carrier of Map 3; Shield premieres on Map 12"
+  },
+  "beaver-builder": {
+   "del": [
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce"
+   ],
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "water",
+     "form": "bolt"
+    }
+   },
+   "why": "Water Bolt carrier of Map 4 (its tail slap throws the pond); Pierce premieres on Map 13"
+  },
+  "lodge-engineer": {
+   "set": {
+    "arrow": {
+     "v": 1,
+     "type": "water",
+     "form": "bolt"
+    }
+   },
+   "why": "Water Bolt carrier of Map 4 (a beaver's tail slap)"
+  },
+  "water-vole": {
+   "del": [
+    "evasive"
+   ],
+   "set": {
+    "foraging": 1
+   },
+   "why": "Evasive premieres on Map 15: Foraging instead (a vole gathers bank plants)"
+  },
+  "lotus-frog": {
+   "del": [
+    "reach",
+    "evasive"
+   ],
+   "set": {
+    "pounce": 2,
+    "tide": true
+   },
+   "why": "Reach is on no list, Evasive premieres on Map 15: a leaping pond frog (Pounce, a light before Map 11; Tide)"
+  },
+  "raft-spider": {
+   "lvlDel": [
+    "reach"
+   ],
+   "why": "Reach is on no list: not learnt"
+  },
+  "puffin-diver": {
+   "del": [
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce"
+   ],
+   "why": "Pierce premieres on Map 13 (the owner's 11-18 edit: Tide 2 only)"
+  },
+  "grey-seal-bull": {
+   "del": [
+    "regen"
+   ],
+   "ren": {
+    "regen": "armor"
+   },
+   "set": {
+    "armor": 1
+   },
+   "why": "Regenerate is on no list before Map 24: Armor instead (blubber)"
+  },
+  "cormorant": {
+   "lvlDel": [
+    "pierce"
+   ],
+   "why": "Pierce premieres on Map 13: not learnt"
+  },
+  "cottonmouth-matriarch": {
+   "set": {
+    "ambush": 3
+   },
+   "why": "Ambush carrier of Map 6 (a cottonmouth waits coiled)"
+  },
+  "swamp-alligator": {
+   "del": [
+    "intimidate"
+   ],
+   "lvlDel": [
+    "intimidate"
+   ],
+   "why": "Intimidate premieres on Map 18 (Bleed kept: the owner's Hemorrhage)"
+  },
+  "planarian-splitter": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "foraging": 1
+   },
+   "why": "Regenerate is on no list before Map 24: Foraging instead (a planarian scavenges)"
+  },
+  "anhinga-spearbird": {
+   "del": [
+    "reach",
+    "pierce"
+   ],
+   "set": {
+    "ambush": 2,
+    "flying": true
+   },
+   "why": "Reach is on no list, Pierce premieres on Map 13: an anhinga stalks fish under water (Ambush) and flies"
+  },
+  "booming-bittern": {
+   "del": [
+    "intimidate",
+    "enfeeble"
+   ],
+   "lvlDel": [
+    "intimidate"
+   ],
+   "set": {
+    "ambush": 2
+   },
+   "why": "Intimidate (Map 18) and Enfeeble (Map 25) are later: Ambush instead (a bittern freezes in the reeds)"
+  },
+  "trident-caiman": {
+   "del": [
+    "reach",
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce"
+   ],
+   "set": {
+    "nocturnal": true
+   },
+   "why": "Nocturnal carrier of Map 7 (a caiman hunts at night); Reach on no list, Pierce premieres on Map 13"
+  },
+  "mosquito-cloud": {
+   "lvlDel": [
+    "sap"
+   ],
+   "why": "Leech premieres on Map 9: not learnt on a Map 7 card"
+  },
+  "fungus-gnat-cloud": {
+   "del": [
+    "web"
+   ],
+   "why": "Web is on no list before Map 34"
+  },
+  "corpse-flower-beetle": {
+   "del": [
+    "carrion"
+   ],
+   "lvlDel": [
+    "carrion"
+   ],
+   "set": {
+    "foraging": 1
+   },
+   "why": "Carrion premieres on Map 25: Foraging instead (a carrion beetle)"
+  },
+  "fire-salamander": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "nocturnal": true
+   },
+   "why": "Regenerate is on no list before Map 24: Nocturnal instead (it comes out on wet nights)"
+  },
+  "cave-olm": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "why": "Regenerate is on no list before Map 24"
+  },
+  "cave-flitter": {
+   "del": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15"
+  },
+  "ghost-crayfish": {
+   "del": [
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "crabClaws": true
+   },
+   "why": "Regenerate is on no list before Map 24: Crab Claws instead (a crayfish's claws)"
+  },
+  "echo-screecher": {
+   "del": [
+    "intimidate"
+   ],
+   "lvlDel": [
+    "intimidate"
+   ],
+   "why": "Intimidate premieres on Map 18 (Echolocation, Map 9, is not built yet)"
+  },
+  "cinder-gecko": {
+   "del": [
+    "evasive",
+    "regen"
+   ],
+   "lvlDel": [
+    "regen"
+   ],
+   "set": {
+    "speed": {
+     "kind": "swift"
+    }
+   },
+   "why": "Evasive (Map 15) and Regenerate (Map 24) are later: Swift instead (a darting gecko)"
+  },
+  "blind-cave-fish": {
+   "del": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15"
+  },
+  "cave-cricket": {
+   "del": [
+    "evasive"
+   ],
+   "set": {
+    "foraging": 1
+   },
+   "why": "Evasive premieres on Map 15: Foraging instead (a cave cricket scavenges)"
+  },
+  "guano-beetle": {
+   "del": [
+    "carrion"
+   ],
+   "why": "Carrion premieres on Map 25"
+  },
+  "gallery-orb-weaver": {
+   "lvlDel": [
+    "reach"
+   ],
+   "why": "Reach is on no list: not learnt"
+  },
+  "giant-cave-huntsman": {
+   "lvlDel": [
+    "keenSense"
+   ],
+   "why": "Keen Sense premieres on Map 12: not learnt on a Map 9 card"
+  },
+  "barkplate-beetle": {
+   "del": [
+    "recoil"
+   ],
+   "why": "Recoil is on no list"
+  },
+  "bison-bulldozer": {
+   "del": [
+    "overwhelm"
+   ],
+   "set": {
+    "guardian": true
+   },
+   "why": "Stampede is on no list: Guardian instead (a bison herd rings its calves)"
+  },
+  "cunning-vixen": {
+   "del": [
+    "pierce"
+   ],
+   "lvlDel": [
+    "pierce",
+    "evasive"
+   ],
+   "set": {
+    "plunder": {
+     "v": 1,
+     "res": "lumber"
+    }
+   },
+   "why": "Plunder carrier of Map 10 (a fox raids the garden); Pierce (Map 13) and Evasive (Map 15) are later"
+  },
+  "green-shield-bug": {
+   "del": [
+    "shield"
+   ],
+   "lvlDel": [
+    "shield"
+   ],
+   "set": {
+    "armor": 1
+   },
+   "why": "Shield premieres on Map 12: Armor instead (its shield-shaped back)"
+  },
+  "roe-deer": {
+   "lvlDel": [
+    "evasive"
+   ],
+   "why": "Evasive premieres on Map 15: not learnt on a Map 10 card"
+  },
+  "clover-butterfly": {
+   "del": [
+    "nursing"
+   ],
+   "ren": {
+    "nursing": "paralysisPowder"
+   },
+   "set": {
+    "paralysisPowder": 1
+   },
+   "why": "Paralysis Powder carrier of Map 10 (the dust of its wing scales)"
+  },
+  "garden-tiger-moth": {
+   "del": [
+    "poisonBarbs"
+   ],
+   "ren": {
+    "poisonBarbs": "paralysisPowder"
+   },
+   "set": {
+    "paralysisPowder": 1
+   },
+   "why": "Paralysis Powder carrier of Map 10 (a garden moth, its toxic scales)"
+  }
  },
  "lists": {
-  "mf": {"add": ["mole-cricket-megaphone"]},
-  "mq": {"del": ["field-crow"]},
-  "mb": {"del": ["anvil-thrush"], "add": ["fiddler-crab-swarm"]},
-  "mp": {"del": ["pond-algae"]},
-  "mc": {"add": ["hawk-arrowkeeper"]},
-  "mw": {"add": ["constrictor-coil"]},
-  "m8": {"del": ["pond-algae"]},
-  "mu": {"add": ["pond-algae"]},
-  "m4": {"add": ["glowworm-cluster", "cave-bat-swarm"]},
-  "mh": {"add": ["field-crow", "garden-tiger-moth"]}
+  "mf": {
+   "add": [
+    "mole-cricket-megaphone"
+   ]
+  },
+  "mq": {
+   "del": [
+    "field-crow"
+   ]
+  },
+  "mb": {
+   "del": [
+    "anvil-thrush"
+   ],
+   "add": [
+    "fiddler-crab-swarm"
+   ]
+  },
+  "mp": {
+   "del": [
+    "pond-algae"
+   ]
+  },
+  "mc": {
+   "add": [
+    "hawk-arrowkeeper"
+   ]
+  },
+  "mw": {
+   "add": [
+    "constrictor-coil"
+   ]
+  },
+  "m8": {
+   "del": [
+    "pond-algae"
+   ]
+  },
+  "mu": {
+   "add": [
+    "pond-algae"
+   ]
+  },
+  "m4": {
+   "add": [
+    "glowworm-cluster",
+    "cave-bat-swarm"
+   ]
+  },
+  "mh": {
+   "add": [
+    "field-crow",
+    "garden-tiger-moth"
+   ]
+  }
  },
  "decks": {
-  "1-A-2": {"field-crow": "skylark"},
-  "1-A-5": {"field-crow": "jay-pilferer"},
-  "2-4": {"anvil-thrush": "fiddler-crab-swarm"},
-  "2-A-1": {"pond-algae": "water-vole"},
-  "2-A-4": {"pond-algae": "water-vole"},
-  "6-1": {"pond-algae": "mosquito-cloud"}
- }
+  "1-A-2": {
+   "field-crow": "skylark"
+  },
+  "1-A-5": {
+   "field-crow": "jay-pilferer"
+  },
+  "2-4": {
+   "anvil-thrush": "fiddler-crab-swarm"
+  },
+  "2-A-1": {
+   "pond-algae": "water-vole"
+  },
+  "2-A-4": {
+   "pond-algae": "water-vole"
+  },
+  "6-1": {
+   "pond-algae": "mosquito-cloud"
+  }
+ },
+ "powSkip": [
+  "red-backed-salamander",
+  "raft-spider",
+  "cormorant",
+  "mosquito-cloud",
+  "gallery-orb-weaver",
+  "giant-cave-huntsman",
+  "roe-deer",
+  "field-crow"
+ ]
 }

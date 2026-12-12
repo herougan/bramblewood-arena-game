@@ -10,3 +10,8 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
 - 14:20 band 0-10 plan applied (49 cards, 10 lists, 6 decks); budget fit fixes-skmap1-0-10 applied (13 cards). Next: card power on the band's changed cards.
 - 14:24 card power b0-10-a (docs/balance/skmap1/cardpow-b0-10-a.json): 56 cards, 22 ok, 15 strong, 19 weak. A --suggest run was cut by a server restart (~14:30).
 - (after restart) committed the band 0-10 data as "SKMAP1-CARDS band 0-10 step 1". Next: tune the out-of-band changed cards (card power), then rebuild, commit, push.
+- 15:40 band 0-10 tuned. Rule used (budget vs card power): stats inside the budget band (tests/budget2) AND the card power band where both fit; where they cannot, re-rank (weak -> Common, strong at the floor -> Uncommon) and re-fit; remaining conflicts reported. Owner live edits respected: Slow-worm's Slow, Chipmunk Forager's L1 Foraging, Bittern 2/10, Pond Algae Health 8.
+  Card power b0-10 final: docs/balance/skmap1/cardpow-b0-10-final.json + final2 (re-ranks) + r4/r5 (300-game checks). Conflicts left: fungus-gnat-cloud (73, Uncommon floor), cave-flitter 61 / bison 33 (edge).
+  bl test floor back to 0.85 (Pond Algae 2/8 at Map 8, 110% <= the test's 1.12 tolerance). Carrion Fly re-fit 1/1 -> 1/2 (budget 67%, power 57, rare band): no owner-card entry needed. Night Algae: budget 75% (in band), power 6.7 (its Bloom {night} never fires in the day-only test; out of play, left).
+  Pre-existing budget2 failures fixed by the BUDGET3 fit: reef-manta-glider 2/9, glimmer-spider 2/10, salp 2/7 (power: glimmer 42 weak, salp 73 strong; reported).
+  Echolocation (Map 9) has no carrier: the skill is retired into Keen Sense / planned (PLANNED_SKILLS), not built.
