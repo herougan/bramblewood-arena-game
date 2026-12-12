@@ -75,10 +75,10 @@ ok(/title="A sea cave — Clear The Morel Hollow \(Map 8\) to open"/.test(btn) &
 progress = JSON.parse(JSON.stringify(before)); clearMap(progress, mw);
 const open = (entrances(mb, progress).match(/<button[^>]*data-lkey="~sub:mg"[\s\S]*?<\/button>/) || [''])[0];
 ok(/data-submap="mg"/.test(open) && !/is-locked/.test(open) && /Smugglers' Grotto — 0\/\d+ cleared/.test(open), 'cleared Map 8: the entrance opens with its name and count');
-// another map's entrance names its own gate: the Sunken Grove on Gatorback Swamp waits on Map 14, Coral Current
+// another map's entrance names its own gate: the Sunken Grove on Gatorback Swamp waits on Map 15, Coral Current (2026-12-12, MAPS2: was Map 14)
 progress = {completed: [], clearedAt: {}};
 const grove = (entrances(byId('mw'), progress).match(/<button[^>]*data-lkey="~sub:ms"[\s\S]*?<\/button>/) || [''])[0];
-ok(/Clear Coral Current \(Map 14\) to open/.test(grove), 'the Sunken Grove reads "Clear Coral Current (Map 14) to open"');
+ok(/Clear Coral Current \(Map 15\) to open/.test(grove), 'the Sunken Grove reads "Clear Coral Current (Map 15) to open" (MAPS2)');
 
 // --- 3. the darkness
 const D = new Function([fn('setCaveMask'), fn('caveScreenHole')].join('\n') + '\nreturn {setCaveMask, caveScreenHole};')();
