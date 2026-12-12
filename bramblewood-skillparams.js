@@ -138,7 +138,8 @@
   const ECON_BY_RES = {lumber: 'forestry', stone: 'quarrying', metal: 'mining', gold: 'prospecting'};
   const RETIRE = {
     quick: ()=> ({swift: true}), speed: ()=> ({swift: true}), // haste is live again as Hasten (ENGSK1208, 2026-12-08, owner 23:16; was -> swift)
-    healing: v=> ({nursing: sn(v, 1)}), heal: v=> ({nursing: sn(v, 1)}) /* ENG52 (2026-11-18): Heal is gone, Nursing stays */, sonar: ()=> ({keenSense: true}),
+    healing: v=> ({nursing: sn(v, 1)}), heal: v=> ({nursing: sn(v, 1)}) /* ENG52 (2026-11-18): Heal is gone, Nursing stays */,
+    // ECHO1 (2026-12-12, owner's Maps 0-40 plan: Echolocation on Map 9): sonar is live again as Echolocation (was -> keenSense since SKAUD1)
     spiteful: v=> ({thorns: sn(v, 1)}), ichor: v=> ({thorns: sn(v, 1)}), punish: v=> ({thorns: sn(v, 1)}),
     prey: ()=> ({evasive: true}), canopyCover: ()=> ({evasive: true}),
     predator: v=> ({hunter: sn(v, 1), hunterVs: 'weaker'}), executioner: v=> ({hunter: sn(v, 1), hunterVs: 'wounded'}), shatter: v=> ({hunter: sn(v, 2), hunterVs: 'frozen'}),

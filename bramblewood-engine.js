@@ -2798,6 +2798,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const col = columnOfCard(pl, c.uid); if(col == null) return false; const fc = combatColumnsOf(foe);
     for(let d = -1; d <= 1; d++){ const f = fc[col + d]; if(f && f.kind === 'card' && f.card && f.card.hp > 0 && illuminates(CARD_DEFS[f.card.defId])) return true; }
     return false; }
+  // ECHO1 (2026-12-12, owner's Maps 0-40 plan: Echolocation, Map 9): an enemy Echolocation unit (alive, front row) in unit c's own column hears it,
+  // so a Stealth c facing it can't slip past: its swing is blocked as anyone's (sk1Unhide). Illuminate's reveal, for the one column it faces.
+  function echoHears(c){
+    const pid = pidOfLive(c); if(!pid) return false; const pl = curPlayers[pid], foe = curPlayers[otherId(pid)]; if(!pl || !foe) return false;
+    const col = columnOfCard(pl, c.uid); if(col == null) return false; const f = combatColumnsOf(foe)[col];
+    return !!(f && f.kind === 'card' && f.card && f.card.hp > 0 && effectsOf(f.card).sonar); }
   // Bounty N (2026-10-15, Worthy folded into Bounty): the card's Bounty (true = 1).
   // 2026-10-16 (user: "All Worthy cards become Bounty. Worthy will seem something else in the future."): `worthy` is no longer read
   // as Bounty. Every card carries Bounty now, and the app migrates an old Worthy N on a saved or published card to Bounty N as it
@@ -4409,12 +4415,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(L('tide') && attDefId != null && !(CARD_DEFS[card.defId] && CARD_DEFS[card.defId].effects && CARD_DEFS[card.defId].effects.evasive) && tideEvades(card, CARD_DEFS[attDefId])) return rnd() >= 0.5;
     // Canopy Cover (EN5, 2026-10-24): under the trees a ground unit dodges a shot or a skill like Evasive (one roll; not on top of Evasive)
     if(!dfx.evasive && dfx.canopyCover && L('canopyCover') && en5CanopyCover(card)){ lastMissReason = 'canopyCover'; return rnd() >= 0.5; }
-    return L('evasive') && !heldFast(card) /* ENG15 (2026-10-31, Y3): Bola's Pin or a Lasso: no Evasive dodge */ && !(attDefId != null && keenNoseVs((CARD_DEFS[attDefId]||{}).effects, dfx)) /* DAUNT2 */ ? evasiveGate(card) : true;
+    return L('evasive') && !heldFast(card) /* ENG15 (2026-10-31, Y3): Bola's Pin or a Lasso: no Evasive dodge */ && !(attDefId != null && keenNoseVs((CARD_DEFS[attDefId]||{}).effects, dfx, true)) /* DAUNT2 */ ? evasiveGate(card) : true;
   }
   // Keen Sense (2026-10-14): it smells out a grounded target (Sonar: flyers too): Thick Fog, Shadow, ash and sand don't make it miss one. DAUNT2
   // (2026-11-24, owner 23:30: "Keen sense also lets you hit camouflaged things. (Camouflage is the kind of the same as evasive)"): nor does Evasive's dodge,
   // the camouflage kind of SK1_HIDING (no card has a Camouflage skill of its own).
-  function keenNoseVs(ad, dd){ return (!!(ad && ad.keenSense) && !(dd && dd.flying)) || !!(ad && ad.sonar); }
+  // ECHO1 (2026-12-12): Echolocation (sonar) keeps the sight misses (fog, ash, sand, Shadow; flyers too) but not Evasive's dodge, which stays Keen Sense's
+  // (evasive: true at the two Evasive rolls).
+  function keenNoseVs(ad, dd, evasive){ return (!!(ad && ad.keenSense) && !(dd && dd.flying)) || (!evasive && !!(ad && ad.sonar)); }
   // Combat dodges (2026-10-02), each an independent 1-in-2 roll, so they stack multiplicatively:
   //   Swift  — dodges combat attacks from non-Swift attackers
   //   Flying — dodges combat attacks from non-Flying attackers
@@ -4463,7 +4471,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     //   only when it comes from above or afar: a Flying attacker (en5FromAbove) or a thrown Boomerang / Bananarang. A ground unit's
     //   melee swing is no longer dodged. Shots and skills (dodgeCheck) are ranged, so they keep the 1-in-2 roll.
     const cc5 = !!dd.canopyCover && L('canopyCover') && en5CanopyCover(defCard) && en5FromAbove(ad);
-    if(singleTarget && !webbed && ((dd.evasive && L('evasive') && !held && !keenNoseVs(ad, dd) /* DAUNT2: Keen Sense finds an Evasive unit */) || (L('prey') && preyAlert(defCard)) || (L('tide') && tideEvades(defCard, CARD_DEFS[attCard.defId])) || (L('canopy') && canopySwift(dd)) || cc5) && !ad.fencing && rnd() < (dd.evasive && defCard.boon === 'snowVeil' ? 2/3 : 0.5)){ lastMissReason = dd.evasive ? 'evasive' : canopySwift(dd) ? 'canopy' : cc5 ? 'canopyCover' : 'evasive'; if(dd.evasive && defCard.boon === 'snowVeil') boonFire(defCard, 'dodge'); return false; } // 2 in 3: Snow Veil, a selfish boon (2026-10-24, DF3) // + Prey (2026-10-16)
+    if(singleTarget && !webbed && ((dd.evasive && L('evasive') && !held && !keenNoseVs(ad, dd, true) /* DAUNT2: Keen Sense finds an Evasive unit */) || (L('prey') && preyAlert(defCard)) || (L('tide') && tideEvades(defCard, CARD_DEFS[attCard.defId])) || (L('canopy') && canopySwift(dd)) || cc5) && !ad.fencing && rnd() < (dd.evasive && defCard.boon === 'snowVeil' ? 2/3 : 0.5)){ lastMissReason = dd.evasive ? 'evasive' : canopySwift(dd) ? 'canopy' : cc5 ? 'canopyCover' : 'evasive'; if(dd.evasive && defCard.boon === 'snowVeil') boonFire(defCard, 'dodge'); return false; } // 2 in 3: Snow Veil, a selfish boon (2026-10-24, DF3) // + Prey (2026-10-16)
     if(dd.swift && L('swift') && !webbed && !ad.swift && !ad.fencing && rnd() < 0.5){ lastMissReason = 'swift'; return false; }
     { const fd = flyDodgeOf(ad, dd, defCard, L); if(fd && (fd.sure || rnd() < 0.5)){ lastMissReason = fd.why; return false; } } // ENGPREV1 (2026-12-07): the flying meter, one rule with the landing preview
     // Slippery (2026-10-16, user: "all units have 1/2 to miss"): every swing at a unit can skid off (1 in 2 by default).
@@ -5977,6 +5985,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         bleedTick(sideOf, otherId(ownerId), c, stats, events, 'defend');
         runCustomTriggers(players, sideOf, otherId(ownerId), c, CARD_DEFS[c.defId], 'onAttacked', stats, events);
         wiltOnHit(c, sideOf(otherId(ownerId)), events); // Wilting (2026-10-16): skill hits count too
+        inkOnHit(c, sideOf(otherId(ownerId)), events); // ECHO1 (2026-12-12): Ink, the first hit
       }
       return c; // the card actually hit (after a Guardian redirect)
     } else {
@@ -6543,7 +6552,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
               ensureStat(stats, sideOf(foeId), a.defId).dealt += dmg; ensureStat(stats, sideOf(pid), x.defId).taken += dmg;
               if(recordEvents && events) events.push({type:'hit', side:sideOf(foeId), attDefId:a.defId, attUid:a.uid, targetSide:sideOf(pid), targetDefId:x.defId, targetUid:x.uid, mods:dnModsFor(x.uid), dmg, dmgType:'physical', ambush:true, ranged:false});
               eng34MeleeHit(players, sideOf, foeId, a, x, dmg, events, null, 'ambush', null, {stats}); // ENG34 (2026-11-07): a melee hit: every melee rider and the melee defences (was EN7: its Poison N / Bleed N, damage through only)
-              if(x.hp > 0){ bleedTick(sideOf, pid, x, stats, events, 'defend'); runCustomTriggers(players, sideOf, pid, x, CARD_DEFS[x.defId], 'onAttacked', stats, events); wiltOnHit(x, sideOf(pid), events); } } }
+              if(x.hp > 0){ bleedTick(sideOf, pid, x, stats, events, 'defend'); runCustomTriggers(players, sideOf, pid, x, CARD_DEFS[x.defId], 'onAttacked', stats, events); wiltOnHit(x, sideOf(pid), events); inkOnHit(x, sideOf(pid), events) /* ECHO1 */; } } }
           // Sentry N (2026-10-19, package SK1 rework; was once a round, its Attack, while Ready): N to each unit that comes into its watch.
           // + On Enemy Enters (Facing) (2026-10-19, package SK1): any trigger on it, Sentry N's keyword trigger too.
           if(x.hp > 0 && sentryWatches(players, foeId, a, x) && sk1EnemyEnters(players, sideOf, foeId, a, x, !fresh.has(x), stats, events)) anyHit = true;
@@ -6604,7 +6613,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const dec20UnstealthCache = new Map();
   function sk1Unhide(att, def){
     // DEC20-SKILLS (2026-11-19, SKN1-12 a): a Stealth attacker an enemy Illuminate reveals swings as anyone does (Stealth only; Exposed strips all hiding).
-    if(att && !(att.exposed > 0) && def && def.effects && def.effects.stealth && illumRevealed(att)){
+    if(att && !(att.exposed > 0) && def && def.effects && def.effects.stealth && (illumRevealed(att) || echoHears(att) /* ECHO1 (2026-12-12) */)){
       let d = dec20UnstealthCache.get(def); if(!d){ const e = Object.assign({}, def.effects); delete e.stealth; d = Object.assign({}, def, {effects:e}); dec20UnstealthCache.set(def, d); } return d; }
     if(!att || !(att.exposed > 0) || !def || !def.effects || ![...SK1_HIDING].some(k=> def.effects[k])) return def;
     let d = sk1UnhideCache.get(def); if(!d){ const e = Object.assign({}, def.effects); SK1_HIDING.forEach(k=>{ delete e[k]; }); d = Object.assign({}, def, {effects:e}); sk1UnhideCache.set(def, d); }
@@ -7647,6 +7656,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const e = effectsOf(c); if(!e.wilting || !c || !(c.hp > 0)) return; const n = w2N(c, 'wilting'); const lose = Math.min(n, Math.max(0, c.atk||0)); if(!lose) return;
     c.atk -= lose; c.baseAtk = Math.max(0, (c.baseAtk||0) - lose);
     if(recordEvents && events) events.push({type:'statusFx', kind:'wilting', side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:c.defId, targetUid:c.uid, amount:lose});
+  }
+  // ECHO1 (2026-12-12, owner's Maps 0-40 plan: Ink on Map 14, The Sea Grotto): the first hit it takes each fight (a swing, a shot or a skill that lands
+  // and it lives; the same hits as Wilting), it squirts ink: it and the allies beside it get Smoke 1 (Smoke's own rule: enemy swings at them miss 1 in 2;
+  // Echolocation, True Strike and Exposed see through) until its side's next turn (no _smokeJustSet: the next upkeep clears it). A longer Smoke stays.
+  // Events: statusFx smokeScreen {ink: true}, one a unit (the app's Smoke Screen look and log).
+  function inkOnHit(c, side, events){
+    if(!c || !(c.hp > 0) || c.inkUsed || !effectsOf(c).ink) return; c.inkUsed = true;
+    const pid = pidOfLive(c), pl = pid && curPlayers ? curPlayers[pid] : null;
+    [c].concat(pl ? besideOf(pl, c) : []).forEach(x=>{ x.smoke = Math.max(x.smoke||0, 1);
+      if(recordEvents && events) events.push({type:'statusFx', kind:'smokeScreen', ink:true, side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:x.defId, targetUid:x.uid, amount:1, total:x.smoke}); });
   }
   // The melee on-hit skills of this batch (called once per landed swing, after Bludgeon).
   function w2OnHit(att, attDef, t, dmg, side, tSide, events, aStat){
@@ -9514,6 +9533,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(rules.tangledRoots && e.flying) v += 0.5;
     if(rules.graspingBriars && e.flying) v += 0.5; // ENG10 (2026-10-26): the briars don't reach a Flyer
     if(rules.quicksand && e.flying) v += 0.5; // ENG16 (2026-11-02, JJ19): the sand doesn't reach a Flyer
+    // ECHO1 (2026-12-12): Echolocation is worth what it hears (an enemy in Smoke, a Shadow or Stealth one, a fog field; the dark is aiSightMissAt's);
+    // Ink about one dodged swing a Ready enemy, up to 3
+    if(e.sonar) v += foes.filter(c=>{ const fe = effectsOf(c); return c.smoke > 0 || fe.stealth || fe.shadow; }).length * 0.75 + (field && field.id === 'fog' && !e.flying ? 1 : 0);
+    if(e.ink) v += Math.min(3, foes.filter(ready).length) * 0.4;
     return v; }
   // Can this board unit swing at whatever faces it this round? (2026-10-18, the smartest CPU's look across the board.)
   function aiCanSwing(c){ return !!c && (c.atk || 0) > 0 && !(c.wait > 0) && !c.chained && !inRitual(c) /* ENG-RC1 */ && !c.stunned && !(c.frozen > 0) && !dozing(c) && !(c.paralyzed > 0) && !c.cageOf; }
@@ -9553,6 +9576,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(theyHit) s += Math.min(fAtk, 8) * blockW * odds; // the castle hit it stops (a Confused unit's swing half counts, 2026-10-19 FZ)
       if(dies) s += -(2.5 + prayerNOf({defId}) * 2) * odds + 0.5 * (1 - odds); else s += 0.5; // a Prayer unit's tokens die with it (2026-10-19, package E); a Confused killer only 1 in 2 (FZ)
       s += aiPowderVs(d, f); // POWDER1 (2026-11-17): its powder on the unit facing it
+      if((d.effects||{}).sonar && effectsOf(f).stealth) s += 1 + Math.min(Math.max(0, f.atk || 0), 8) * blockW; // ECHO1 (2026-12-12): it stops the Stealth swing facing it
       return s; };
     return score;
   }
@@ -12568,7 +12592,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(e40M) w2OnHit(a.att, attDef, defCard, dmg, mySide, sideOf(a.enemyId), events, aStat); // Venomous, Toxin, Weaken, Bulldoze, Tangleweed, Strangle (2026-10-16)
         if(e40M && attDef.effects && attDef.effects.web && defCard.hp > 0) webUnit(a.att, defCard, numN(attDef.effects.web, S17_DEF.web), mySide, sideOf(a.enemyId), events); // Web N (2026-10-17)
         if(e40M && attDef.effects && attDef.effects.brittleHit && defCard.hp > 0) brittleUnit(a.att, defCard, numN(attDef.effects.brittleHit, 1), mySide, sideOf(a.enemyId), events); /* SKNEW1: {when: hit} */ // Embrittle N (2026-10-19, package GI; DEC20-SKILLS: gives Fragile)
-        if(!nullHit) wiltOnHit(defCard, sideOf(a.enemyId), events); // Wilting (2026-10-16): the unit that was hit
+        if(!nullHit){ wiltOnHit(defCard, sideOf(a.enemyId), events); inkOnHit(defCard, sideOf(a.enemyId), events); } // Wilting (2026-10-16): the unit that was hit; + Ink (ECHO1, 2026-12-12)
         if(attDef.effects && attDef.effects.wave && defCard.hp>0) waveHit(players, sideOf, otherId(a.enemyId), a.att, defCard, events, stats, killCredit); // Wave (2026-10-14): push it a column; 2026-10-18: its crash kills go in this swing's book, swept with the swing
         if(e40M && attDef.effects && attDef.effects.wither && defCard.hp>0) applyWither(otherId(a.enemyId), a.att, defCard, numN(attDef.effects.wither, 1), sideOf, events); // Wither N (2026-10-14)
         if(e40M && attDef.effects && attDef.effects.wound && defCard.hp>0) applyWound(otherId(a.enemyId), a.att, defCard, numN(attDef.effects.wound, 1), sideOf, events); // Wound N (MAPORDER1-E)
