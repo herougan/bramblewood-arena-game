@@ -4,12 +4,11 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
-- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, Web on Map 18 (Bolas Spider), 59 enemy decks retuned, 28 cards retuned by card testing, 6 skills repriced. Road Maps 0-20: 78 / 90 / 24 (live) -> 115 / 132 / 3. Tests: it fails nothing the live game doesn't. Your cards keep their skills. Play the preview first.
-  - a) ship it
-  - b) ship after changes (say which)
-  - c) not yet
-- **Default:** a
+**SKMAP1-1. New skills: build them as proposed?** · Decide · Skills · asked 2026-12-12
+- Dart: when played, one shot with its token (Sleep Dart: Sleep 2). Blast: every 2nd upkeep its Bolt also hits both neighbours. Endurance: the first killing hit leaves it at 1 Health. Temper / Sharpen: on Ready an ally beside it gets +N Armor / +N Attack for the fight. Natural Leader: may lead a deck; Loyal counts it. Hibernate (my addition, 27): sleeps 2 rounds, wakes healed with +1/+1. Corrode: hits strip 1 Armor for good. Acid: a Bolt kind, ignores Armor, double to Structures.
+  - a) Build as proposed
+  - b) Change some (say which)
+- **Default:** a) Build as proposed
 
 **PRICEMC1-1. Mountain Climber's price: 4 -> 0.26?** · Approve · Balance · asked 2026-12-11
 - Measured on its home maps as SKILL2-4 asks: Map 21 -0.26, Map 25 0.35, Map 26 0.89, Map 32 0.14 (globally 0.26). All far below its price of 4. The price tool never lowers a terrain skill by itself, so this is your call. The redesign branch uses 0.26, which lets Fumarole Ibex (3/13) fit.
@@ -323,6 +322,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
+- About 85 cards redesigned on Maps 0-40 on your SKDIST3 picks, 5 new cards, Web on Map 18 (Bolas Spider), 59 enemy decks retuned, 28 cards retuned by card testing, 6 skills repriced. Road Maps 0-20: 78 / 90 / 24 (live) -> 115 / 132 / 3. Tests: it fails nothing the live game doesn't. Your cards keep their skills. Play the preview first.
+  - a) ship it
+  - b) ship after changes (say which)
+  - c) not yet
+- **Default:** a
 
 **CORRODE1-1. Retire Corrode, Bounty back in the skill list** · Decide · Skills · asked 2026-12-09
 - Owner: "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later." Corrode is off every card and list; Acid still applies it as a status. Its three cards (Black Dragon, Glass Octopus, Scorpion) take Weaken at the same levels and numbers. Bounty is a Codex skill again; it plays as before.
