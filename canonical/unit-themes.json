@@ -8930,7 +8930,7 @@
     ],
     [
      "harden",
-     1
+     "v 1, when hit"
     ],
     [
      "thorns",
@@ -12240,7 +12240,7 @@
     ],
     [
      "brittle",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -14768,7 +14768,7 @@
    "skills": [
     [
      "brittle",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -22864,7 +22864,7 @@
     ],
     [
      "harden",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -25466,7 +25466,7 @@
     ],
     [
      "embolden",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -27876,7 +27876,7 @@
     ],
     [
      "enfeeble",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -37214,7 +37214,7 @@
     ],
     [
      "enfeeble",
-     1
+     "v 1, when hit"
     ],
     [
      "nocturnal",
@@ -40103,7 +40103,7 @@
     ],
     [
      "harden",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -46538,7 +46538,7 @@
     ],
     [
      "enfeeble",
-     2
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -54303,7 +54303,7 @@
     "baseSkills": [
      [
       "brittle",
-      2
+      "v 2, when hit"
      ]
     ],
     "map": "mpd",
@@ -62272,7 +62272,7 @@
      ],
      [
       "enfeeble",
-      1
+      "v 1, when hit"
      ],
      [
       "nocturnal",

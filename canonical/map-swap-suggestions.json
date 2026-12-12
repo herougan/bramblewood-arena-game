@@ -1,10 +1,10 @@
 {
  "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "totals": {
-  "add": 19,
-  "addCards": 16,
-  "addConcept": 3,
+  "add": 20,
+  "addCards": 15,
+  "addConcept": 5,
   "rm": 46,
   "rmMove": 24,
   "rmKeep": 3,
@@ -950,8 +950,8 @@
    "add": [],
    "remove": [
     {
-     "key": "enfeeble",
-     "skill": "Enfeeble",
+     "key": "enfeebleHit",
+     "skill": "⚡ Enfeeble",
      "card": "booming-bittern",
      "cardName": "Eurasian Bittern",
      "kind": "keep",
@@ -962,7 +962,7 @@
      "yes": [],
      "no": [],
      "keys": [
-      "enfeeble"
+      "enfeebleHit"
      ]
     },
     {
@@ -1107,8 +1107,8 @@
    "id": "mh",
    "name": "The Briar Glade",
    "cap": "rare",
-   "list": 16,
-   "newHere": 11,
+   "list": 17,
+   "newHere": 12,
    "target": 9,
    "add": [
     {
@@ -1203,22 +1203,10 @@
     {
      "key": "carrion",
      "skill": "Carrion",
-     "have": 0,
-     "cards": [
-      {
-       "id": "carrion-fly-swarm",
-       "name": "Carrion Fly",
-       "rarity": "rare",
-       "why": "near redwood · rare · moves from Map 11 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "mr",
-       "carrion-fly-swarm"
-      ]
-     ],
-     "why": "Carrion is in Map 10's table row and no card on the list carries it"
+     "cards": [],
+     "open": true,
+     "concept": null,
+     "why": "no existing card carries Carrion and fits Map 10's theme and rarity cap"
     }
    ],
    "remove": [
@@ -1268,6 +1256,14 @@
       ]
      ],
      "why": "Bleed is in Map 11's table row and no card on the list carries it"
+    },
+    {
+     "key": "carrion",
+     "skill": "Carrion",
+     "cards": [],
+     "open": true,
+     "concept": null,
+     "why": "no existing card carries Carrion and fits Map 11's theme and rarity cap"
     },
     {
      "key": "evasive",

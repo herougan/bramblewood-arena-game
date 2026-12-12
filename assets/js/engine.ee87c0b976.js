@@ -27441,7 +27441,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=185fd52f65", "es": "assets/lang/es.js?v=4fe812daca", "fr": "assets/lang/fr.js?v=80cca51554", "id": "assets/lang/id.js?v=3d477ac192", "it": "assets/lang/it.js?v=b5a1b0bfc7", "ja": "assets/lang/ja.js?v=9594e71c51", "ko": "assets/lang/ko.js?v=45bd72c9a8", "pt": "assets/lang/pt.js?v=8e104b37c2", "ta": "assets/lang/ta.js?v=88a3211352", "tl": "assets/lang/tl.js?v=7d183c88c8", "zh-Hans": "assets/lang/zh-Hans.js?v=bca532fa50", "zh-Hant": "assets/lang/zh-Hant.js?v=e304035c3a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=603548f900", "es": "assets/lang/es.js?v=edb4708cd3", "fr": "assets/lang/fr.js?v=c87cb451f3", "id": "assets/lang/id.js?v=f25eb963e7", "it": "assets/lang/it.js?v=edf4cf4d37", "ja": "assets/lang/ja.js?v=12122450ae", "ko": "assets/lang/ko.js?v=0850d30aa1", "pt": "assets/lang/pt.js?v=13628d4609", "ta": "assets/lang/ta.js?v=205304be60", "tl": "assets/lang/tl.js?v=d05fd06f37", "zh-Hans": "assets/lang/zh-Hans.js?v=2aac0764c5", "zh-Hant": "assets/lang/zh-Hant.js?v=643da7f11f"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31478,7 +31478,7 @@ const TEXT =  {
   "ui.daunt2-keen-pip": "Keen Sense: Darkness, Blind and Evasive don't make it miss grounded units",
   "ui.daunt2-keen-codex": "It also finds grounded units through Thick Fog, Shadow, ash and sandstorms. A flying unit still dodges it.",
   "ui.daunt2-corrode-codex": "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.",
-  "ui.daunt2-corrode-st": "has that much less Attack; fades 1 a round after its last hit.",
+  "ui.daunt2-corrode-st": "strips Armor for good: the printed Armor first, then Tempered.",
   "ui.daunt2-corrode-ls": "has {n} less Attack; fades 1 a round after its last hit.",
   "ui.daunt2-bl-cond-poisonkill": "Poison kill",
   "ui.eng19-bc-poisonkill": "Poison kill: an enemy unit died of poison while this unit was on the board",
