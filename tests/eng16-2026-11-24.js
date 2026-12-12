@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 2026-11-24 (package ENG16, owner 11-23 23:39 #16: "Corrode and Daunt seem to be stacking"):
+//   (2026-12-12, SKNEW1: section 1 reads the new Corrode, Armor stripped for good; the status rule below stays for a hand-set count)
 //   1. Corrode N is refreshed to the larger value, not added: one source every round keeps N (was N, 2N, 3N ... for good, the round's guard
 //      re-armed by each hit so no stack ever wore off); two sources in one round = the larger; a weaker hit never lowers it; after the last
 //      hit it fades 1 a round (the round of the hit kept). All three ways in: the swing, a melee skill hit (Cleave) and Acid Bolt.
@@ -24,6 +25,7 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'e16-cleave': U('e16-cleave', {sweep:1, corrode:2}, {attack:1}),
   'e16-tgt': U('e16-tgt', {}, {attack:10, health:900}),
   'e16-wall': U('e16-wall', {}, {attack:0, health:900, wait:9}),
+  'e16-arm': U('e16-arm', {armor:3}, {attack:10, health:900}), // 2026-12-12 (SKNEW1): an armoured target for Corrode's Armor strip
 });
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];
 function mk(seed){ const e = E.makeSimEngine(defs, E.mulberry32(seed || 16), {recordEvents:true, battleMode:'open', rules:{}});
@@ -40,34 +42,22 @@ const tgtDmg = (ev, t)=> ev.filter(x=> x.type === 'hit' && x.attUid === t.uid).r
   + ev.filter(x=> x.type === 'hitHQ' && x.attUid === t.uid).reduce((s, x)=> s + (x.dmg || x.amount || 0), 0);
 const dauntSum = c=> (c.daunts || []).reduce((s, x)=> s + x.n, 0);
 
-// ---- 1. Corrode: refreshed to the larger, not added -------------------------------------------------------------------------------------------
-{ const {e, P} = mk(1); put(e, P, 1, 'e16-cor2', 0); const t = put(e, P, 2, 'e16-tgt', 0); const vals = [], dmg = [];
+// ---- 1. Corrode. 2026-12-12 (SKNEW1, decision SKMAP1-1 a): the Corrode skill strips N Armor for good (Pry's rule; apart from Weaken) and Acid lands no
+// Corrode, so no skill lays the Corrode status any more; ENG16's refresh-and-fade rule stays for the status itself (an old save, a hand-set count), checked here
+// on a count set by hand. The skill's new rule: tests/sknew1-2026-12-12.js ----------------------------------------------------------------------------
+{ const {e, P} = mk(1); put(e, P, 1, 'e16-cor2', 0); const t = put(e, P, 2, 'e16-arm', 0); const loss = [];
+  for(let r = 0; r < 3; r++){ round(e, P); loss.push(t.armorLoss || 0); }
+  ok(loss.join() === '2,3,3' && !(t.corrode > 0), `1a Corrode 2 every round on Armor 3: strips 2, then the last 1, for good; no Corrode status (${loss})`); }
+{ const {e, P} = mk(2); const t = put(e, P, 2, 'e16-tgt', 0); put(e, P, 1, 'e16-wall', 0); t.corrode = 3; const vals = [], dmg = [];
   for(let r = 0; r < 4; r++){ const ev = round(e, P); vals.push(t.corrode); dmg.push(tgtDmg(ev, t)); }
-  ok(vals.join() === '2,2,2,2', `1a one source, Corrode 2, every round: stays 2 (${vals}; was 2,4,6,8)`);
-  ok(dmg.join() === '8,8,8,8', `1a ... and the target swings for 10 - 2 every round (${dmg}; was 8,6,4,2)`); }
-{ const {e, P} = mk(2); const a = put(e, P, 1, 'e16-cor3', 0); const t = put(e, P, 2, 'e16-tgt', 0);
-  round(e, P); round(e, P); ok(t.corrode === 3, `1b Corrode 3 hit two rounds running: 3 (${t.corrode}; was 6)`);
-  drop(e, P, 1, a); const vals = [], dmg = [];
-  for(let r = 0; r < 4; r++){ const ev = round(e, P); vals.push(t.corrode); dmg.push(tgtDmg(ev, t)); }
-  ok(vals.join() === '2,1,0,0', `1b no more hits: it fades 1 a round (${vals})`);
-  ok(dmg.join() === '7,8,9,10', `1b ... and the target's swing comes back a point a round (${dmg})`); }
-{ const {e, P} = mk(3); const t = put(e, P, 2, 'e16-wall', 0); const a1 = put(e, P, 1, 'e16-cor1', 0);
-  const ev1 = swing(e, P, a1); drop(e, P, 1, a1); const a2 = put(e, P, 1, 'e16-cor2', 0); const ev2 = swing(e, P, a2);
-  ok(t.corrode === 2, `1c two sources in one round (Corrode 1, then 2): the larger, 2 (${t.corrode}; was 3)`);
-  const fx = [...ev1, ...ev2].filter(x=> x.type === 'statusFx' && x.kind === 'corrode');
-  ok(fx.length === 2 && fx.map(x=> x.amount).join() === '1,2' && fx.map(x=> x.total).join() === '1,2', `1c ... each statusFx says its N and the unit's total (${fx.map(x=> x.amount + '/' + x.total)})`);
-  drop(e, P, 1, a2); const a3 = put(e, P, 1, 'e16-cor1', 0); const ev3 = swing(e, P, a3);
-  ok(t.corrode === 2 && ev3.some(x=> x.type === 'statusFx' && x.kind === 'corrode' && x.amount === 1 && x.total === 2), `1c a weaker hit (Corrode 1) never lowers it (${t.corrode})`);
-  drop(e, P, 1, a3); round(e, P); ok(t.corrode === 2, `1c ... and refreshes it: the round of a hit keeps it (${t.corrode})`);
-  round(e, P); ok(t.corrode === 1, `1c ... then it fades (${t.corrode})`); }
-{ const {e, P} = mk(4); put(e, P, 1, 'e16-cleave', 0); const ws = [-1, 0, 1].map(s=> put(e, P, 2, 'e16-wall', s));
-  round(e, P); round(e, P); round(e, P);
-  ok(ws.every(w=> w.corrode === 2), `1d Cleave's side hits (the melee skill path) refresh too: 2 on all three after 3 rounds (${ws.map(w=> w.corrode)}; was 6)`); }
+  ok(vals.join() === '2,1,0,0', `1b a Corrode status (set by hand) fades 1 a round after the round it was laid (${vals})`);
+  ok(dmg.join() === '7,8,9,10', `1b ... and the unit's swing comes back a point a round (${dmg})`); }
+{ const {e, P} = mk(4); put(e, P, 1, 'e16-cleave', 0); const ws = [-1, 0, 1].map(s=> put(e, P, 2, 'e16-arm', s));
+  round(e, P); round(e, P);
+  ok(ws.every(w=> w.armorLoss === 3 && !(w.corrode > 0)), `1d Cleave's side hits (the melee skill path) strip Armor too: 3 on all three after 2 rounds (${ws.map(w=> w.armorLoss)})`); }
 { const {e, P} = mk(5); put(e, P, 1, 'e16-acid', 0); const t = put(e, P, 2, 'e16-wall', 0); const vals = [];
-  for(let r = 0; r < 3; r++){ round(e, P); vals.push(t.corrode); }
-  ok(vals.join() === '1,1,1', `1e Acid Bolt every round: Corrode 1, refreshed (${vals}; was 1,2,3)`); }
-{ const {e, P} = mk(6); const t = put(e, P, 2, 'e16-wall', 0); t.corrode = 3; const a = put(e, P, 1, 'e16-acid', 0); round(e, P);
-  ok(t.corrode === 3, `1e Acid Bolt's 1 on a unit at Corrode 3: still 3, the round of the hit kept (${t.corrode})`); void a; }
+  for(let r = 0; r < 3; r++){ round(e, P); vals.push(t.corrode || 0); }
+  ok(vals.join() === '0,0,0', `1e Acid Bolt every round: no Corrode (${vals})`); }
 
 // ---- 2. Daunt: marks add (the owner's 10-12 rule), each to the end of the next round ----------------------------------------------------------
 { const {e, P} = mk(7); put(e, P, 1, 'e16-dau2', 0); const t = put(e, P, 2, 'e16-tgt', 0); const dmg = [], left = [];
@@ -106,11 +96,10 @@ if(snapM && dLine && cLine && pipSrc){
     const ev = round(e, P); ev.filter(x=> x.type === 'statusFx' && x.targetUid === t.uid).forEach(x=>{ rc = replay(x, rc); });
     ok(pipN(pips(rc), '😨') === 10 - tgtDmg(ev, t) && pipN(pips(rc), '😨') === 4, `3a mid-round the 😨 pip shows the cut the engine applied: 😨${pipN(pips(rc), '😨')}, hit for ${tgtDmg(ev, t)} (was 😨2: the snapshot had no marks)`);
     ok(pipN(pips(t), '😨') === 2, `3a after the round the board (engine state) shows this round's mark: 😨${pipN(pips(t), '😨')}`); }
-  // a Corrode 2 unit, second round: the 🧪 pip follows the engine's total, never the sum of the events
-  { const {e, P} = mk(10); put(e, P, 1, 'e16-cor2', 0); const t = put(e, P, 2, 'e16-tgt', 0); round(e, P);
-    let rc = Object.assign({corrode: t.corrode || 0}, snap(t)); const ev = round(e, P);
-    ev.filter(x=> x.type === 'statusFx' && x.targetUid === t.uid).forEach(x=>{ rc = replay(x, rc); });
-    ok(pipN(pips(rc), '🧪') === 2 && t.corrode === 2, `3b the replay's 🧪 pip after a second Corrode 2: 🧪${pipN(pips(rc), '🧪')}, engine ${t.corrode} (was 4)`);
+  // a Corrode 2 status, second event: the 🧪 pip follows the event's total, never the sum of the events. 2026-12-12 (SKNEW1): no skill lays the Corrode
+  // status now (the Corrode skill strips Armor), so the two events are an old fight's, written here as the engine wrote them
+  { let rc = {corrode: 2}; rc = replay({type:'statusFx', kind:'corrode', amount:2, total:2}, rc);
+    ok(pipN(pips(rc), '🧪') === 2, `3b the replay's 🧪 pip after a second Corrode 2: 🧪${pipN(pips(rc), '🧪')} (was 4)`);
     ok(pipN(pips(rc), '🧪') === pipN(pips(replay({type:'statusFx', kind:'corrode', amount:2}, Object.assign({}, rc))), '🧪'), '3b an old event with no total takes the larger too'); }
   // a shallow replay copy (a raid reserve unit: Object.assign({}, live)) shares the engine's marks array; the replay must not add to it
   { const live = {daunts: [{n:2, until:3}]}, rc = Object.assign({}, live); replay({type:'statusFx', kind:'daunt', amount:2}, rc);
