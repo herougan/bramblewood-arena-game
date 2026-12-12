@@ -1,0 +1,79 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids bowhead-whale,goose-sentry,trebuchet-crew,war-hound --tag skmap1-21-30f; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "war-hound",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 18
+   },
+   "to": {
+    "attack": 2,
+    "health": 18
+   },
+   "before": "L1 104%! L3 97% L10 99%",
+   "after": "L1 93% L3 86% L10 90%",
+   "note": "over L1 104%! L3 97% L10 99% -> L1 93% L3 86% L10 90%; 3/18 -> 2/18 (skills and their levels kept).",
+   "why": "L1 104% of N 25.94 (cap 2 46%), S 0: no skill",
+   "pkg": "skmap1-21-30f"
+  },
+  {
+   "id": "trebuchet-crew",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 0,
+    "health": 32
+   },
+   "to": {
+    "attack": 0,
+    "health": 31
+   },
+   "before": "L1 100%! L3 94% L10 86%",
+   "after": "L1 98% L3 92% L10 84%",
+   "note": "over L1 100%! L3 94% L10 86% -> L1 98% L3 92% L10 84%; 0/32 -> 0/31 (skills and their levels kept).",
+   "why": "L1 100% of N 38.9 (cap 2 5%), S 7.1: puncture 7.1",
+   "pkg": "skmap1-21-30f"
+  },
+  {
+   "id": "goose-sentry",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 14
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 103%! L3 96% L10 96%",
+   "after": "L1 99% L3 92% L10 93%",
+   "note": "over L1 103%! L3 96% L10 96% -> L1 99% L3 92% L10 93%; 3/14 -> 3/13 (skills and their levels kept).",
+   "why": "L1 103% of N 24.77 (cap 2 41%), S 2.48: haste 2.08, taunt 0.4",
+   "pkg": "skmap1-21-30f"
+  },
+  {
+   "id": "bowhead-whale",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 6,
+    "health": 27
+   },
+   "to": {
+    "attack": 6,
+    "health": 25
+   },
+   "before": "L1 100%! L3 101%! L10 93%",
+   "after": "L1 96% L3 97% L10 90%",
+   "note": "over L1 100%! L3 101%! L10 93% -> L1 96% L3 97% L10 90%; 6/27 -> 6/25 (skills and their levels kept).",
+   "why": "L1 100% of N 45.32 (cap 2 45%), S 0.5: tide 0.5",
+   "pkg": "skmap1-21-30f"
+  }
+ ],
+ "flags": []
+}

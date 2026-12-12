@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids wolfsbane-harrier --tag skmap1-21-30c; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "wolfsbane-harrier",
+   "status": "over",
+   "map": 22,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 90% L3 101%! L10 93%",
+   "after": "L1 78% L3 91% L10 84%",
+   "note": "over L1 90% L3 101%! L10 93% -> L1 78% L3 91% L10 84%; 3/8 -> 2/8 (skills and their levels kept).",
+   "why": "L3 101% of N 28.03 (cap 2 41%), S 11.37: pack 6.5, bleed 4.87",
+   "pkg": "skmap1-21-30c"
+  }
+ ],
+ "flags": []
+}

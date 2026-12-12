@@ -1,0 +1,61 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids cave-warlord --tag skmap1-21-30e; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "cave-warlord",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 5,
+    "health": 18,
+    "levelBonus": {
+     "2": {
+      "health": 2
+     },
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 5
+     },
+     "9": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 5,
+    "health": 18,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 5
+     },
+     "9": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 90% L3 89% L10 101%!",
+   "after": "L1 90% L3 87% L10 99%",
+   "note": "over L1 90% L3 89% L10 101%! -> L1 90% L3 87% L10 99%; 5/18 -> 5/18; levelBonus 2:0/2 4:1/0 7:0/5 9:1/1 10:0/2 -> 2:0/1 4:1/0 7:0/5 9:1/1 10:0/2 (skills and their levels kept).",
+   "why": "L10 101% of N 49.59 (cap 2 46%), S 0.9: hibernate 0.9",
+   "pkg": "skmap1-21-30e"
+  }
+ ],
+ "flags": []
+}

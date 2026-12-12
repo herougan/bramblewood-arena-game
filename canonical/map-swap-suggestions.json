@@ -2,13 +2,13 @@
  "_about": "MAPSWAP1 (2026-11-22): Claude's suggestions to cover the To add tiles and resolve the To remove tiles of the Map cards window, Maps 0-20. Regenerate: node tools/mapswap1_suggest.js. yes / no = [mapId, cardId] pairs sent through ui37SetFlag when the owner clicks Yes.",
  "generated": "2026-12-12",
  "totals": {
-  "add": 26,
-  "addCards": 13,
+  "add": 25,
+  "addCards": 12,
   "addConcept": 13,
   "rm": 92,
-  "rmMove": 55,
+  "rmMove": 54,
   "rmKeep": 9,
-  "rmDrop": 28,
+  "rmDrop": 29,
   "rmStuck": 0
  },
  "stuck": [],
@@ -518,17 +518,12 @@
      "skill": "Water Bolt",
      "card": "beaver-builder",
      "cardName": "Beaver",
-     "kind": "move",
-     "to": 32,
-     "also": null,
-     "text": "move Beaver from Map 4 to Map 32 (a later map, outside the table, that fits Beaver)",
-     "why": "Beaver carries Water Bolt; Map 32's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mwg",
-       "beaver-builder"
-      ]
-     ],
+     "kind": "drop",
+     "to": null,
+     "also": 30,
+     "text": "drop Beaver from Map 4 (also on Map 30)",
+     "why": "Beaver is already on Map 30's list, so it is not lost; Water Bolt is not meant to be New! on Map 4",
+     "yes": [],
      "no": [
       [
        "mp",
@@ -2166,39 +2161,19 @@
      "have": 1,
      "cards": [
       {
-       "id": "bramblewood-macaque",
-       "name": "Bramblewood Macaque",
-       "rarity": "rare",
-       "why": "near savanna, the monkey family of the map's list · rare · moves from Map 24 (carried there)"
+       "id": "badger-sapper",
+       "name": "Badger Sapper",
+       "rarity": "common",
+       "why": "near savanna, the badger family of the map's list · common · moves from Map 28 (carried there)"
       }
      ],
      "yes": [
       [
        "m5",
-       "bramblewood-macaque"
+       "badger-sapper"
       ]
      ],
      "why": "Siege is in Map 17's table row and no card on the list carries it"
-    },
-    {
-     "key": "snipe",
-     "skill": "Snipe",
-     "have": 1,
-     "cards": [
-      {
-       "id": "bramblewood-macaque",
-       "name": "Bramblewood Macaque",
-       "rarity": "rare",
-       "why": "near savanna, the monkey family of the map's list · rare · moves from Map 24 (carried there)"
-      }
-     ],
-     "yes": [
-      [
-       "m5",
-       "bramblewood-macaque"
-      ]
-     ],
-     "why": "Snipe is in Map 17's table row and no card on the list carries it"
     },
     {
      "key": "exploit",
@@ -2235,13 +2210,13 @@
      "card": "marula-elephant",
      "cardName": "African Elephant",
      "kind": "move",
-     "to": 41,
+     "to": 29,
      "also": null,
-     "text": "move African Elephant from Map 17 to Map 41 (a later map, outside the table, that fits African Elephant)",
-     "why": "African Elephant carries Bulldoze; Map 41's table row has it, so it shows there as intended",
+     "text": "move African Elephant from Map 17 to Map 29 (a later map, outside the table, that fits African Elephant)",
+     "why": "African Elephant carries Bulldoze; Map 29's table row has it, so it shows there as intended",
      "yes": [
       [
-       "m23",
+       "mcm",
        "marula-elephant"
       ]
      ],
@@ -2323,29 +2298,7 @@
       "carnage"
      ]
     }
-   ],
-   "replace": {
-    "for": [
-     "marula-elephant",
-     "siege-rhino",
-     "dust-hyena",
-     "skull-vulture"
-    ],
-    "cards": [
-     {
-      "id": "marching-elephant",
-      "name": "Marching Elephant",
-      "why": "a savanna creature, the elephant family of the map's list · rare · on no list"
-     }
-    ],
-    "yes": [
-     [
-      "m5",
-      "marching-elephant"
-     ]
-    ],
-    "why": "Map 17's New! cards would fall below its target of 8 after the removals; same theme, no new unlisted skill"
-   }
+   ]
   },
   {
    "n": 18,
@@ -2370,16 +2323,16 @@
      "have": 0,
      "cards": [
       {
-       "id": "bramblewood-macaque",
-       "name": "Bramblewood Macaque",
-       "rarity": "rare",
-       "why": "a jungle creature, the monkey family of the map's list · rare · moves from Map 24 (carried there)"
+       "id": "badger-sapper",
+       "name": "Badger Sapper",
+       "rarity": "common",
+       "why": "a jungle creature · common · moves from Map 28 (carried there)"
       }
      ],
      "yes": [
       [
        "my",
-       "bramblewood-macaque"
+       "badger-sapper"
       ]
      ],
      "why": "Siege is in Map 18's table row and no card on the list carries it"
@@ -2668,13 +2621,13 @@
      "card": "sand-cat",
      "cardName": "Sand Cat",
      "kind": "move",
-     "to": 41,
+     "to": 29,
      "also": null,
-     "text": "move Sand Cat from Map 19 to Map 41 (a later map, outside the table, that fits Sand Cat)",
-     "why": "Sand Cat carries Desperado; Map 41's table row has it, so it shows there as intended",
+     "text": "move Sand Cat from Map 19 to Map 29 (a later map, outside the table, that fits Sand Cat)",
+     "why": "Sand Cat carries Desperado; Map 29's table row has it, so it shows there as intended",
      "yes": [
       [
-       "m23",
+       "mcm",
        "sand-cat"
       ]
      ],
@@ -2758,7 +2711,7 @@
      "cardName": "Scorpion",
      "kind": "keep",
      "to": null,
-     "also": 37,
+     "also": 29,
      "text": "keep Scorpion on Map 19",
      "why": "Scorpion: no table row has Acid and no other list fits it: kept, owner call (add Acid to a row or drop the card)",
      "yes": [],

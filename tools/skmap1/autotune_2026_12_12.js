@@ -16,12 +16,13 @@ pow.rows.filter(r=> r.verdict === 'strong' || r.verdict === 'weak').filter(r=> !
   const c = by[r.id]; if(!c) return; const dir = r.verdict === 'weak' ? 1 : -1, [lo, hi] = r.band, gap = dir > 0 ? lo + 4 - r.winRate : r.winRate - (hi - 4);
   const want = Math.max(1, Math.round(gap / 4)); // about 4 points of win rate per Health point, 3 Health per Attack (a rough slope)
   let best = null;
-  for(let da = -2; da <= 2; da++) for(let dh = -8; dh <= 8; dh++){ if(Math.sign(3 * da + dh) !== dir && (da || dh)) continue; const a = c.attack + da, h = c.health + dh; if(h < 1 || (c.attack >= 1 && a < 1) || (c.attack === 0 && a !== 0)) continue;
+  for(let da = -2; da <= 2; da++) for(let dh = -8; dh <= 8; dh++){ if(Math.sign(3 * da + dh) !== dir && (da || dh)) continue; const a = c.attack + da, h = c.health + dh; if(h < 1 || (c.attack >= 1 && a < 1) || (c.attack === 0 && a !== 0)) continue; if(dir < 0 && h < Math.max(3, Math.min(c.health, 2 * a))) continue; // no glass cannons: Health at least 3 and twice Attack (owner ATKHP1's 1 : 2.5-4 shape, loosely)
     const t = Object.assign({}, c, {attack: a, health: h}), k = okAt(t); if(!k.ok) continue; const step = Math.abs(3 * da + dh), sc = -Math.abs(step - want) - 0.1 * Math.abs(da);
     if(!best || sc > best.sc) best = {a, h, sc, step}; }
   if(best && best.step > 0){ stats[r.id] = [best.a, best.h]; console.log(r.id.padEnd(24), r.verdict, r.winRate, `${c.attack}/${c.health} -> ${best.a}/${best.h}`); return; }
   const i = RANKS.indexOf(c.rarity), j = i + (dir > 0 ? -1 : 1), map = ctx.G.cardObtainMap(ctx.LB.CARD_DEFS_BASELINE[c.id] || c);
-  if(i < 0 || j < 0 || j >= RANKS.length || ctx.G.rarityIntroMap(RANKS[j]) > Math.max(map, 0) && dir < 0){ console.log(r.id.padEnd(24), r.verdict, r.winRate, 'no room, no rank step: conflict'); return; }
+  // a strong card steps up only Common -> Uncommon (the decks' copy caps 5 -> 4 hold; Rare 3 and Very Rare 2 would break decks built on it)
+  if(i < 0 || j < 0 || j >= RANKS.length || (dir < 0 && (i > 0 || ctx.G.rarityIntroMap(RANKS[j]) > Math.max(map, 0)))){ console.log(r.id.padEnd(24), r.verdict, r.winRate, 'no room, no rank step: conflict'); return; }
   rar[r.id] = {rarity: RANKS[j], why: `card power ${r.winRate} (${c.rarity} band ${lo}-${hi}) with no room inside the budget band: re-ranked ${RANKS[j]}`};
   console.log(r.id.padEnd(24), r.verdict, r.winRate, `${c.rarity} -> ${RANKS[j]}`); });
 fs.writeFileSync(OUT + '-stats.json', JSON.stringify({why: 'into its rarity band (card power) inside the budget band', stats}, null, 1));

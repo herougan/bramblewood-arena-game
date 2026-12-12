@@ -179,7 +179,13 @@
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-11-20b.json: ",
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at1-rank.json: ",
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at2-rank.json: ",
-  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at3-rank.json: "
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at3-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-21-30.json: mt +dam-keeper-beaver,acorn-pelter-squirrel,carrion-crow,raven-scout -timber-wolf-pack; m6 +timber-wolf-pack,wolfsbane-harrier,icefletch-fox,snow-bunting-archer -snow-ermine,ice-petrel,beluga; mi +ice-petrel -; m10 +flagellant-vulture,glasswing-moth -; mv +quill-flinger-porcupine,badger-stonemason -alpine-marmot; m21 +cave-warlord,permafrost-mammoth,alpine-avalanche -; mbb +quill-volley -; mcm +tithe-collector,magpie-collector,prospector-mole,gravel-mole,raccoon-warlord,golden-magpie,elephant,oyster-bank,dromedary,dune-packrat,howdah-archers,cunning-vixen,caustic-scorpion -; mrf +moat-snapper,turtle-bastion,great-gate,shieldbearer-hound,goose-sentry,squires-mount,trebuchet-crew,woodpecker-sapper,marching-elephant,armored-mastiff,war-hound,muskrat-lodgekeeper,beaver-builder,otter-riverguard -",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-21-30b.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at4-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at5-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at6-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/wh.json: "
  ],
  "maps": {
   "m1": {
@@ -785,7 +791,6 @@
     "owl-sentinel",
     "pinecone-crossbill",
     "snowshoe-hare",
-    "timber-wolf-pack",
     "woodland-caribou",
     "mallard-halberdier",
     "siege-rhino",
@@ -793,7 +798,11 @@
     "puffin-diver",
     "farm-dog",
     "grizzly-vanguard",
-    "mallard-marauder"
+    "mallard-marauder",
+    "dam-keeper-beaver",
+    "acorn-pelter-squirrel",
+    "carrion-crow",
+    "raven-scout"
    ],
    "submaps": {},
    "special": [
@@ -803,10 +812,7 @@
   "m6": {
    "cards": [
     "ringed-seal",
-    "snow-ermine",
     "arctic-tern",
-    "ice-petrel",
-    "beluga",
     "polar-bear",
     "walrus-icebreaker",
     "woodland-caribou",
@@ -818,7 +824,11 @@
     "cataphract-destrier",
     "briarback-hedgehog",
     "pinecone-sapper",
-    "ur-elk"
+    "ur-elk",
+    "timber-wolf-pack",
+    "wolfsbane-harrier",
+    "icefletch-fox",
+    "snow-bunting-archer"
    ],
    "submaps": {
     "mif": [
@@ -865,7 +875,8 @@
     "snow-ermine",
     "ringed-seal",
     "ice-crawler",
-    "ice-worm"
+    "ice-worm",
+    "ice-petrel"
    ],
    "submaps": {},
    "special": []
@@ -887,7 +898,9 @@
     "beaver-lumberjack",
     "eagle-sharpshooter",
     "kittiwake-flock",
-    "ossuary-lammergeier"
+    "ossuary-lammergeier",
+    "flagellant-vulture",
+    "glasswing-moth"
    ],
    "submaps": {
     "muc": [
@@ -995,7 +1008,6 @@
   "mv": {
    "cards": [
     "sparrow-chick",
-    "alpine-marmot",
     "chipmunk-hoarder",
     "eyrie-warden",
     "owl-fletcher",
@@ -1012,7 +1024,9 @@
     "ibex-rockcaller",
     "pika-hoarder",
     "alpine-salamander",
-    "marmot-stonecutter"
+    "marmot-stonecutter",
+    "quill-flinger-porcupine",
+    "badger-stonemason"
    ],
    "submaps": {},
    "special": [
@@ -1041,7 +1055,10 @@
     "clownfish-scout",
     "snowcock",
     "himalayan-jumping-spider",
-    "scree-goat"
+    "scree-goat",
+    "cave-warlord",
+    "permafrost-mammoth",
+    "alpine-avalanche"
    ],
    "submaps": {},
    "special": []
@@ -1293,7 +1310,8 @@
     "golden-pheasant",
     "bamboo-pit-viper",
     "takin",
-    "rainmaker-frog"
+    "rainmaker-frog",
+    "quill-volley"
    ],
    "submaps": {},
    "special": []
@@ -1405,12 +1423,41 @@
    "special": []
   },
   "mcm": {
-   "cards": [],
+   "cards": [
+    "tithe-collector",
+    "magpie-collector",
+    "prospector-mole",
+    "gravel-mole",
+    "raccoon-warlord",
+    "raccoon-bandit",
+    "elephant",
+    "oyster-bank",
+    "dromedary",
+    "dune-packrat",
+    "howdah-archers",
+    "cunning-vixen",
+    "caustic-scorpion"
+   ],
    "submaps": {},
    "special": []
   },
   "mrf": {
-   "cards": [],
+   "cards": [
+    "moat-snapper",
+    "turtle-bastion",
+    "great-gate",
+    "shieldbearer-hound",
+    "goose-sentry",
+    "squires-mount",
+    "trebuchet-crew",
+    "woodpecker-sapper",
+    "marching-elephant",
+    "armored-mastiff",
+    "war-hound",
+    "muskrat-lodgekeeper",
+    "beaver-builder",
+    "otter-riverguard"
+   ],
    "submaps": {},
    "special": []
   },
