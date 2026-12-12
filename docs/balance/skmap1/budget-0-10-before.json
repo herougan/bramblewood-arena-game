@@ -1,0 +1,1486 @@
+{
+ "honey-bee": {
+  "status": "band",
+  "rows": [
+   {
+    "L": "start",
+    "u1": 0.749,
+    "u2": 0.251,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 1,
+    "u1": 0.932,
+    "u2": 0.264,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.864,
+    "u2": 0.227,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.783,
+    "u2": 0.185,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "chipmunk-forager": {
+  "status": "band",
+  "rows": [
+   {
+    "L": "start",
+    "u1": 0.936,
+    "u2": 0.402,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 1,
+    "u1": 0.994,
+    "u2": 0.362,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.921,
+    "u2": 0.311,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.956,
+    "u2": 0.329,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "duck-paddler": {
+  "status": "band",
+  "rows": [
+   {
+    "L": "start",
+    "u1": 0.964,
+    "u2": 0.434,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 1,
+    "u1": 0.857,
+    "u2": 0.344,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.867,
+    "u2": 0.329,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.978,
+    "u2": 0.431,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "rabbit-kit": {
+  "status": "band",
+  "rows": [
+   {
+    "L": "start",
+    "u1": 0.842,
+    "u2": 0.325,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 1,
+    "u1": 0.913,
+    "u2": 0.324,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.932,
+    "u2": 0.349,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.94,
+    "u2": 0.35,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "opossum-faker": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.987,
+    "u2": 0.393,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.921,
+    "u2": 0.342,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.988,
+    "u2": 0.407,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "slow-worm": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.957,
+    "u2": 0.431,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.891,
+    "u2": 0.373,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.921,
+    "u2": 0.349,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "mole-cricket-megaphone": {
+  "status": "over",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 1.092,
+    "u2": 0.558,
+    "ok": false,
+    "band": false
+   },
+   {
+    "L": 3,
+    "u1": 1.019,
+    "u2": 0.486,
+    "ok": false,
+    "band": false
+   },
+   {
+    "L": 10,
+    "u1": 0.965,
+    "u2": 0.42,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "jay-pilferer": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.933,
+    "u2": 0.361,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.868,
+    "u2": 0.312,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.924,
+    "u2": 0.342,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "courier-pigeon": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.844,
+    "u2": 0.22,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.784,
+    "u2": 0.19,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.959,
+    "u2": 0.296,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "red-backed-salamander": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.871,
+    "u2": 0.271,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.811,
+    "u2": 0.235,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.855,
+    "u2": 0.305,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "anvil-thrush": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.943,
+    "u2": 0.342,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.878,
+    "u2": 0.296,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.967,
+    "u2": 0.365,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "oystercatcher": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.913,
+    "u2": 0.311,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.907,
+    "u2": 0.3,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.908,
+    "u2": 0.32,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "conch-crawler": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.923,
+    "u2": 0.312,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.915,
+    "u2": 0.306,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.9,
+    "u2": 0.279,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "open-ocean-hermit-crab": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.9,
+    "u2": 0.268,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.835,
+    "u2": 0.231,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.976,
+    "u2": 0.348,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "beaver-builder": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.952,
+    "u2": 0.413,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.884,
+    "u2": 0.356,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.931,
+    "u2": 0.372,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "lodge-engineer": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.919,
+    "u2": 0.342,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.952,
+    "u2": 0.371,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.868,
+    "u2": 0.303,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "water-vole": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.678,
+    "u2": 0.164,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.629,
+    "u2": 0.141,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.858,
+    "u2": 0.267,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "lotus-frog": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.935,
+    "u2": 0.317,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.872,
+    "u2": 0.276,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.909,
+    "u2": 0.305,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "raft-spider": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.967,
+    "u2": 0.343,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.948,
+    "u2": 0.321,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.989,
+    "u2": 0.348,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "puffin-diver": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.968,
+    "u2": 0.398,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.902,
+    "u2": 0.345,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.984,
+    "u2": 0.375,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "grey-seal-bull": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.928,
+    "u2": 0.331,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.866,
+    "u2": 0.288,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.919,
+    "u2": 0.32,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cormorant": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.911,
+    "u2": 0.268,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.865,
+    "u2": 0.238,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.927,
+    "u2": 0.266,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cottonmouth-matriarch": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.971,
+    "u2": 0.373,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.907,
+    "u2": 0.326,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.972,
+    "u2": 0.335,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "swamp-alligator": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.964,
+    "u2": 0.344,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.934,
+    "u2": 0.32,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.967,
+    "u2": 0.397,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "planarian-splitter": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.983,
+    "u2": 0.369,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.96,
+    "u2": 0.354,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.975,
+    "u2": 0.366,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "anhinga-spearbird": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.988,
+    "u2": 0.393,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.965,
+    "u2": 0.375,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.996,
+    "u2": 0.39,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "booming-bittern": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.936,
+    "u2": 0.371,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.874,
+    "u2": 0.323,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.952,
+    "u2": 0.351,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "trident-caiman": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.898,
+    "u2": 0.348,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.908,
+    "u2": 0.358,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.904,
+    "u2": 0.36,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "mosquito-cloud": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.852,
+    "u2": 0.217,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.866,
+    "u2": 0.234,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.971,
+    "u2": 0.31,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "fungus-gnat-cloud": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.929,
+    "u2": 0.311,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.863,
+    "u2": 0.269,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.859,
+    "u2": 0.343,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "corpse-flower-beetle": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.978,
+    "u2": 0.364,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.983,
+    "u2": 0.359,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 1,
+    "u2": 0.374,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "fire-salamander": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.829,
+    "u2": 0.25,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.774,
+    "u2": 0.218,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.854,
+    "u2": 0.276,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cave-olm": {
+  "status": "over",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.931,
+    "u2": 0.314,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.867,
+    "u2": 0.273,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 1.01,
+    "u2": 0.365,
+    "ok": false,
+    "band": false
+   }
+  ]
+ },
+ "cave-flitter": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.975,
+    "u2": 0.306,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.907,
+    "u2": 0.265,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.94,
+    "u2": 0.33,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "ghost-crayfish": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.946,
+    "u2": 0.32,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.953,
+    "u2": 0.321,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.982,
+    "u2": 0.343,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "echo-screecher": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.914,
+    "u2": 0.264,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.948,
+    "u2": 0.275,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.94,
+    "u2": 0.292,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cinder-gecko": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.766,
+    "u2": 0.184,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.713,
+    "u2": 0.159,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.845,
+    "u2": 0.224,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "blind-cave-fish": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.832,
+    "u2": 0.257,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.775,
+    "u2": 0.223,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.87,
+    "u2": 0.246,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cave-cricket": {
+  "status": "over",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.955,
+    "u2": 0.264,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.888,
+    "u2": 0.228,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 1.006,
+    "u2": 0.319,
+    "ok": false,
+    "band": false
+   }
+  ]
+ },
+ "guano-beetle": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.918,
+    "u2": 0.301,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.906,
+    "u2": 0.291,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.868,
+    "u2": 0.272,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "gallery-orb-weaver": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.936,
+    "u2": 0.295,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.914,
+    "u2": 0.279,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.98,
+    "u2": 0.333,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "giant-cave-huntsman": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.917,
+    "u2": 0.272,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.866,
+    "u2": 0.24,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.902,
+    "u2": 0.241,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "barkplate-beetle": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.938,
+    "u2": 0.339,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.907,
+    "u2": 0.317,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.939,
+    "u2": 0.323,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "bison-bulldozer": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.969,
+    "u2": 0.379,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.904,
+    "u2": 0.33,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.874,
+    "u2": 0.282,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cunning-vixen": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.906,
+    "u2": 0.303,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.846,
+    "u2": 0.264,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.955,
+    "u2": 0.288,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "green-shield-bug": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.819,
+    "u2": 0.32,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.807,
+    "u2": 0.31,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.88,
+    "u2": 0.369,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "roe-deer": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.877,
+    "u2": 0.288,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.914,
+    "u2": 0.275,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.932,
+    "u2": 0.275,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "clover-butterfly": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.854,
+    "u2": 0.218,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.794,
+    "u2": 0.189,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.966,
+    "u2": 0.306,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "garden-tiger-moth": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.72,
+    "u2": 0.178,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.713,
+    "u2": 0.185,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.706,
+    "u2": 0.231,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "fiddler-crab-swarm": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.898,
+    "u2": 0.346,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.833,
+    "u2": 0.299,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.912,
+    "u2": 0.339,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "hawk-arrowkeeper": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.971,
+    "u2": 0.358,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.905,
+    "u2": 0.312,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.888,
+    "u2": 0.341,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "constrictor-coil": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.922,
+    "u2": 0.319,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.862,
+    "u2": 0.279,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.887,
+    "u2": 0.282,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "pond-algae": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.689,
+    "u2": 0.103,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.641,
+    "u2": 0.089,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.769,
+    "u2": 0.136,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "glowworm-cluster": {
+  "status": "over",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 1.137,
+    "u2": 0.457,
+    "ok": false,
+    "band": false
+   },
+   {
+    "L": 3,
+    "u1": 1.058,
+    "u2": 0.396,
+    "ok": false,
+    "band": false
+   },
+   {
+    "L": 10,
+    "u1": 0.98,
+    "u2": 0.344,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "cave-bat-swarm": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.919,
+    "u2": 0.314,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.907,
+    "u2": 0.3,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.928,
+    "u2": 0.318,
+    "ok": true,
+    "band": true
+   }
+  ]
+ },
+ "field-crow": {
+  "status": "band",
+  "rows": [
+   {
+    "L": 1,
+    "u1": 0.998,
+    "u2": 0.336,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 3,
+    "u1": 0.927,
+    "u2": 0.289,
+    "ok": true,
+    "band": true
+   },
+   {
+    "L": 10,
+    "u1": 0.926,
+    "u2": 0.283,
+    "ok": true,
+    "band": true
+   }
+  ]
+ }
+}

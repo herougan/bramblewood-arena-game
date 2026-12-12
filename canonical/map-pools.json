@@ -168,7 +168,8 @@
   "2026-12-10 RD34 m3 (Map 29) cards: + chilli-parrot (Map 37's Chilli carrier (was on no list); owner 12-10 00:23 \"reassign ALL the cards\")",
   "2026-12-11 CARDNEW2 mjr (Map 36) cards: + mad-hatterpillar (new card, Map 36 Jungle River; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
   "2026-12-11 CARDNEW2 mh (Map 9) cards: + green-shield-bug (new card, Map 9 The Briar Glade; owner 12-11 22:31 \"Add madhatter pillar, shield bug.\")",
-  "2026-12-12 MAPS2: six new maps with empty lists (mtg Map 11 Tranquil Glade, mcm 29, mrf 30, mdd 34, msf 35, msn 36); the Maps 0-40 order, lists travel with their maps"
+  "2026-12-12 MAPS2: six new maps with empty lists (mtg Map 11 Tranquil Glade, mcm 29, mrf 30, mdd 34, msf 35, msn 36); the Maps 0-40 order, lists travel with their maps",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-0-10.json: mf +mole-cricket-megaphone -; mq + -field-crow; mb +fiddler-crab-swarm -anvil-thrush; mp + -pond-algae; mc +hawk-arrowkeeper -; mw +constrictor-coil -; m8 + -pond-algae; mu +pond-algae -; m4 +glowworm-cluster,cave-bat-swarm -; mh +field-crow,garden-tiger-moth -"
  ],
  "maps": {
   "m1": {
@@ -239,7 +240,8 @@
     "spitfire-sawfly-grubs",
     "bee-forager",
     "bee-sentry",
-    "soldier-ant"
+    "soldier-ant",
+    "mole-cricket-megaphone"
    ],
    "submaps": {},
    "special": [
@@ -253,7 +255,6 @@
    "cards": [
     "buck-brawler",
     "courier-pigeon",
-    "field-crow",
     "field-mouse",
     "land-tiller",
     "red-backed-salamander",
@@ -296,7 +297,6 @@
   },
   "mb": {
    "cards": [
-    "anvil-thrush",
     "conch-crawler",
     "driftwood-crab",
     "gull-thief",
@@ -311,7 +311,8 @@
     "hedgerow-shrew",
     "robin-redbreast",
     "collector-urchin",
-    "purple-sea-urchin"
+    "purple-sea-urchin",
+    "fiddler-crab-swarm"
    ],
    "submaps": {
     "mg": [
@@ -347,7 +348,8 @@
     "limpet-clinger",
     "conch-herald",
     "gull-thief",
-    "grey-seal-bull"
+    "grey-seal-bull",
+    "hawk-arrowkeeper"
    ],
    "submaps": {},
    "special": [
@@ -358,7 +360,6 @@
    "cards": [
     "beaver-builder",
     "muskrat-reedgatherer",
-    "pond-algae",
     "raft-spider",
     "riverworks-bastion",
     "water-shrew",
@@ -387,7 +388,8 @@
     "muskrat-reedgatherer",
     "raft-spider",
     "anhinga-spearbird",
-    "caiman-hatchling"
+    "caiman-hatchling",
+    "constrictor-coil"
    ],
    "submaps": {
     "ms": [
@@ -422,7 +424,6 @@
     "alligator-gar",
     "barrow-leech-bat",
     "cypress-root-lurker",
-    "pond-algae",
     "constrictor-coil",
     "crocodile-ambusher",
     "swamp-alligator",
@@ -460,7 +461,8 @@
     "lamprey",
     "phoenix-mushrooms",
     "planarian-splitter",
-    "fire-salamander"
+    "fire-salamander",
+    "pond-algae"
    ],
    "submaps": {
     "mz": [
@@ -502,7 +504,9 @@
     "terrier-pup",
     "land-tiller",
     "roe-deer",
-    "green-shield-bug"
+    "green-shield-bug",
+    "field-crow",
+    "garden-tiger-moth"
    ],
    "submaps": {},
    "special": []
@@ -1183,7 +1187,9 @@
     "cave-cricket",
     "cave-centipede",
     "cave-pseudoscorpion",
-    "guano-beetle"
+    "guano-beetle",
+    "glowworm-cluster",
+    "cave-bat-swarm"
    ],
    "submaps": {
     "mn": [
