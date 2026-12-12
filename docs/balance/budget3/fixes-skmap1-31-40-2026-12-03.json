@@ -1,0 +1,311 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids goliath-birdeater,honey-badger-fury,inkcoat-jaguar,kamchatka-bear,leaf-chameleon,leafcutter-gardener,marsh-gas-toad,moonlit-assassin-bug,mountain-hare,night-watchman,river-mink,skunk-gasser,static-fennec,wallcreeper,whip-spider --tag skmap1-31-40; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "marsh-gas-toad",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 60% L3 56% L10 65%",
+   "after": "L1 67% L3 63% L10 70%",
+   "note": "under L1 60% L3 56% L10 65% -> L1 67% L3 63% L10 70%; 2/8 -> 2/10 (skills and their levels kept).",
+   "why": "L1 60% of N 27.34 (cap 2 13%), S 2.34: dynamite 2.34",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "honey-badger-fury",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 7
+   },
+   "to": {
+    "attack": 3,
+    "health": 5
+   },
+   "before": "L1 103%! L3 100%! L10 99%",
+   "after": "L1 95% L3 93% L10 92%",
+   "note": "over L1 103%! L3 100%! L10 99% -> L1 95% L3 93% L10 92%; 3/7 -> 3/5 (skills and their levels kept).",
+   "why": "L1 103% of N 23.55 (cap 2 40%), S 8.35: mining 5.4, pounce 2.95",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "night-watchman",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "5": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 66% L3 61% L10 54%",
+   "after": "L1 66% L3 61% L10 79%",
+   "note": "under L1 66% L3 61% L10 54% -> L1 66% L3 61% L10 79%; 1/3 -> 1/3; levelBonus 4:0/1 -> 4:0/3 5:1/0 (skills and their levels kept).",
+   "why": "L10 54% of N 23.91 (cap 2 10%), S 4.62: harbinger 4.62",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "leafcutter-gardener",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 69% L3 65% L10 56%",
+   "after": "L1 69% L3 65% L10 67%",
+   "note": "under L1 69% L3 65% L10 56% -> L1 69% L3 65% L10 67%; 2/4 -> 2/4; levelBonus 7:0/1 -> 4:1/0 7:0/1 (skills and their levels kept).",
+   "why": "L10 56% of N 27.22 (cap 2 11%), S 4.15: acidBolt 4.15",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "leaf-chameleon",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 101%! L3 98% L10 95%",
+   "after": "L1 91% L3 88% L10 87%",
+   "note": "over L1 101%! L3 98% L10 95% -> L1 91% L3 88% L10 87%; 3/8 -> 2/8 (skills and their levels kept).",
+   "why": "L1 101% of N 28.51 (cap 2 42%), S 11.88: stealth 6.88, mimic 5",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "skunk-gasser",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 57% L3 53% L10 66%",
+   "after": "L1 65% L3 61% L10 72%",
+   "note": "under L1 57% L3 53% L10 66% -> L1 65% L3 61% L10 72%; 2/8 -> 2/10 (skills and their levels kept).",
+   "why": "L1 57% of N 25.94 (cap 2 14%), S 0.8: smokeBomb 0.8",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "whip-spider",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 100%! L3 100%! L10 95%",
+   "after": "L1 90% L3 90% L10 87%",
+   "note": "over L1 100%! L3 100%! L10 95% -> L1 90% L3 90% L10 87%; 4/11 -> 3/11 (skills and their levels kept).",
+   "why": "L1 100% of N 28.51 (cap 2 37%), S 5.57: acidBolt 4.15, ambush 1.42",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "wallcreeper",
+   "status": "under",
+   "map": null,
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 55% L3 51% L10 63%",
+   "after": "L1 67% L3 63% L10 72%",
+   "note": "under L1 55% L3 51% L10 63% -> L1 67% L3 63% L10 72%; 2/6 -> 2/9 (skills and their levels kept).",
+   "why": "L1 55% of N 24.19 (cap 2 12%), S 1.2: masonry 1.2",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "mountain-hare",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "8": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 100% L3 93% L10 101%!",
+   "after": "L1 100% L3 93% L10 85%",
+   "note": "over L1 100% L3 93% L10 101%! -> L1 100% L3 93% L10 85%; 2/8 -> 2/8; levelBonus 4:0/1 6:1/0 8:0/1 -> 4:0/1 8:0/1 (skills and their levels kept).",
+   "why": "L10 101% of N 27.22 (cap 2 34%), S 0: no skill",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "static-fennec",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 105%! L3 98% L10 87%",
+   "after": "L1 87% L3 81% L10 74%",
+   "note": "over L1 105%! L3 98% L10 87% -> L1 87% L3 81% L10 74%; 3/9 -> 2/7 (skills and their levels kept).",
+   "why": "L1 105% of N 28.51 (cap 2 44%), S 11.82: shockBlast 7.82, dry 4",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 5,
+    "health": 15
+   },
+   "to": {
+    "attack": 5,
+    "health": 13
+   },
+   "before": "L1 103%! L3 100% L10 103%!",
+   "after": "L1 96% L3 94% L10 98%",
+   "note": "over L1 103%! L3 100% L10 103%! -> L1 96% L3 94% L10 98%; 5/15 -> 5/13 (skills and their levels kept).",
+   "why": "L1 103% of N 30.85 (cap 2 46%), S 1.66: invisible 1.64, nocturnal 0.02",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "goliath-birdeater",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 15
+   },
+   "to": {
+    "attack": 3,
+    "health": 14
+   },
+   "before": "L1 102%! L3 97% L10 91%",
+   "after": "L1 99% L3 94% L10 89%",
+   "note": "over L1 102%! L3 97% L10 91% -> L1 99% L3 94% L10 89%; 3/15 -> 3/14 (skills and their levels kept).",
+   "why": "L1 102% of N 29.68 (cap 2 36%), S 6.38: poisonDart 6.36, nocturnal 0.02",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 14
+   },
+   "to": {
+    "attack": 4,
+    "health": 11
+   },
+   "before": "L1 109%! L3 110%! L10 108%!",
+   "after": "L1 98% L3 100% L10 100%",
+   "note": "over L1 109%! L3 110%! L10 108%! -> L1 98% L3 100% L10 100%; 4/14 -> 4/11 (skills and their levels kept).",
+   "why": "L1 109% of N 27.11 (cap 2 46%), S 3.57: wither 3.57",
+   "pkg": "skmap1-31-40"
+  },
+  {
+   "id": "kamchatka-bear",
+   "status": "over",
+   "map": 38,
+   "from": {
+    "attack": 5,
+    "health": 15
+   },
+   "to": {
+    "attack": 5,
+    "health": 14
+   },
+   "before": "L1 100%! L3 96% L10 94%",
+   "after": "L1 97% L3 94% L10 92%",
+   "note": "over L1 100%! L3 96% L10 94% -> L1 97% L3 94% L10 92%; 5/15 -> 5/14 (skills and their levels kept).",
+   "why": "L1 100% of N 35.87 (cap 2 37%), S 5.93: sharpen 2.98, pounce 2.95",
+   "pkg": "skmap1-31-40"
+  }
+ ],
+ "flags": [
+  {
+   "id": "river-mink",
+   "status": "over",
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":4,\"health\":8}): L1 104% of N 28.51 (cap 2 39%), S 5.59: waterBlast 3.89, onKill → gain 1.2, tide 0.5"
+  }
+ ]
+}

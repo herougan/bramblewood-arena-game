@@ -5,10 +5,10 @@
   "add": 25,
   "addCards": 12,
   "addConcept": 13,
-  "rm": 92,
-  "rmMove": 54,
-  "rmKeep": 9,
-  "rmDrop": 29,
+  "rm": 93,
+  "rmMove": 52,
+  "rmKeep": 8,
+  "rmDrop": 33,
   "rmStuck": 0
  },
  "stuck": [],
@@ -990,13 +990,13 @@
      "card": "puffball-bombardier",
      "cardName": "Puffball",
      "kind": "move",
-     "to": 28,
+     "to": 37,
      "also": null,
-     "text": "move Puffball from Map 8 to Map 28 (a later map, outside the table, that fits Puffball)",
-     "why": "Puffball carries Bloom; Map 28's table row has it, so it shows there as intended",
+     "text": "move Puffball from Map 8 to Map 37 (a later map, outside the table, that fits Puffball)",
+     "why": "Puffball carries Bloom; Map 37's table row has it, so it shows there as intended",
      "yes": [
       [
-       "mbb",
+       "m3",
        "puffball-bombardier"
       ]
      ],
@@ -1555,12 +1555,22 @@
        "name": "European Lobster",
        "rarity": "rare",
        "why": "near mangrove · rare · moves from Map 14 (carried there)"
+      },
+      {
+       "id": "signal-crayfish",
+       "name": "Signal Crayfish",
+       "rarity": "common",
+       "why": "near mangrove · common · moves from Map 32 (carried there)"
       }
      ],
      "yes": [
       [
        "mk",
        "grotto-lobster"
+      ],
+      [
+       "mk",
+       "signal-crayfish"
       ]
      ],
      "why": "Crab Claws is in Map 13's table row and no card on the list carries it"
@@ -1670,17 +1680,12 @@
      "skill": "Spark",
      "card": "electric-catfish",
      "cardName": "Electric Catfish",
-     "kind": "move",
-     "to": 32,
-     "also": null,
-     "text": "move Electric Catfish from Map 13 to Map 32 (a later map, outside the table, that fits Electric Catfish)",
-     "why": "Electric Catfish carries Spark; Map 32's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mwg",
-       "electric-catfish"
-      ]
-     ],
+     "kind": "drop",
+     "to": null,
+     "also": 36,
+     "text": "drop Electric Catfish from Map 13 (also on Map 36)",
+     "why": "Electric Catfish is already on Map 36's list, so it is not lost; Spark is not meant to be New! on Map 13",
+     "yes": [],
      "no": [
       [
        "mk",
@@ -2008,9 +2013,9 @@
       "why": "a reef ocean creature, the crab family of the map's list · rare · on no list"
      },
      {
-      "id": "selkie-wavebinder",
-      "name": "Selkie Wavebinder",
-      "why": "a reef ocean creature, the seal family of the map's list · rare · on no list"
+      "id": "glass-octopus",
+      "name": "Glass Octopus",
+      "why": "a reef ocean creature · rare · on no list"
      }
     ],
     "yes": [
@@ -2020,7 +2025,7 @@
      ],
      [
       "m7",
-      "selkie-wavebinder"
+      "glass-octopus"
      ]
     ],
     "why": "Map 15's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
@@ -2392,17 +2397,12 @@
      "skill": "Pickpocket",
      "card": "kinkajou-lurker",
      "cardName": "Kinkajou",
-     "kind": "move",
-     "to": 28,
-     "also": null,
-     "text": "move Kinkajou from Map 18 to Map 28 (a later map, outside the table, that fits Kinkajou)",
-     "why": "Kinkajou carries Pickpocket; Map 28's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mbb",
-       "kinkajou-lurker"
-      ]
-     ],
+     "kind": "drop",
+     "to": null,
+     "also": 35,
+     "text": "drop Kinkajou from Map 18 (also on Map 35)",
+     "why": "Kinkajou is already on Map 35's list, so it is not lost; Pickpocket is not meant to be New! on Map 18",
+     "yes": [],
      "no": [
       [
        "my",
@@ -2418,17 +2418,12 @@
      "skill": "Pickpocket",
      "card": "gloom-gibbon",
      "cardName": "Gloom Gibbon",
-     "kind": "move",
-     "to": 28,
-     "also": null,
-     "text": "move Gloom Gibbon from Map 18 to Map 28 (a later map, outside the table, that fits Gloom Gibbon)",
-     "why": "Gloom Gibbon carries Pickpocket; Map 28's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mbb",
-       "gloom-gibbon"
-      ]
-     ],
+     "kind": "drop",
+     "to": null,
+     "also": 35,
+     "text": "drop Gloom Gibbon from Map 18 (also on Map 35)",
+     "why": "Gloom Gibbon is already on Map 35's list, so it is not lost; Pickpocket is not meant to be New! on Map 18",
+     "yes": [],
      "no": [
       [
        "my",
@@ -2445,13 +2440,13 @@
      "card": "bolas-spider",
      "cardName": "Bolas Spider",
      "kind": "move",
-     "to": 28,
+     "to": 34,
      "also": null,
-     "text": "move Bolas Spider from Map 18 to Map 28 (a later map, outside the table, that fits Bolas Spider)",
-     "why": "Bolas Spider carries Tangleweed; Map 28's table row has it, so it shows there as intended",
+     "text": "move Bolas Spider from Map 18 to Map 34 (a later map, outside the table, that fits Bolas Spider)",
+     "why": "Bolas Spider carries Tangleweed; Map 34's table row has it, so it shows there as intended",
      "yes": [
       [
-       "mbb",
+       "mdd",
        "bolas-spider"
       ]
      ],
@@ -2512,22 +2507,12 @@
        "name": "Sand-flinger Antlion",
        "rarity": "common",
        "why": "a desert glass creature, the antlion family of the map's list · common · new card awaiting placement"
-      },
-      {
-       "id": "trapdoor-spider",
-       "name": "Trapdoor Spider",
-       "rarity": "veryrare",
-       "why": "the spider family of the map's list · veryrare · on no list"
       }
      ],
      "yes": [
       [
        "md",
        "sand-flinger-antlion"
-      ],
-      [
-       "md",
-       "trapdoor-spider"
       ]
      ],
      "why": "Trap is in Map 19's table row and no card on the list carries it"
@@ -2703,22 +2688,6 @@
      "keys": [
       "dry"
      ]
-    },
-    {
-     "key": "rage",
-     "skill": "Rage",
-     "card": "caustic-scorpion",
-     "cardName": "Scorpion",
-     "kind": "keep",
-     "to": null,
-     "also": 29,
-     "text": "keep Scorpion on Map 19",
-     "why": "Scorpion: no table row has Acid and no other list fits it: kept, owner call (add Acid to a row or drop the card)",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "rage"
-     ]
     }
    ],
    "replace": {
@@ -2729,8 +2698,7 @@
      "sand-cat",
      "sand-widow",
      "antlion-pit",
-     "dune-jackal",
-     "caustic-scorpion"
+     "dune-jackal"
     ],
     "cards": [
      {
@@ -2894,6 +2862,53 @@
      "keys": [
       "poisonBolt"
      ]
+    },
+    {
+     "key": "rage",
+     "skill": "Rage",
+     "card": "dromedary",
+     "cardName": "Dromedary",
+     "kind": "drop",
+     "to": null,
+     "also": 29,
+     "text": "drop Dromedary from Map 20 (also on Map 29)",
+     "why": "Dromedary is already on Map 29's list, so it is not lost; Rage is not meant to be New! on Map 20",
+     "yes": [],
+     "no": [
+      [
+       "mpd",
+       "dromedary"
+      ]
+     ],
+     "keys": [
+      "rage"
+     ]
+    },
+    {
+     "key": "rage",
+     "skill": "Rage",
+     "card": "fennec-fox",
+     "cardName": "Fennec Fox",
+     "kind": "move",
+     "to": 22,
+     "also": null,
+     "text": "move Fennec Fox from Map 20 to Map 22 (a later map, outside the table, that fits Fennec Fox)",
+     "why": "Fennec Fox carries Rage; Map 22's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "m6",
+       "fennec-fox"
+      ]
+     ],
+     "no": [
+      [
+       "mpd",
+       "fennec-fox"
+      ]
+     ],
+     "keys": [
+      "rage"
+     ]
     }
    ],
    "replace": {
@@ -2901,7 +2916,9 @@
      "fire-hawk",
      "pyroclast-wyrm",
      "horned-lizard",
-     "spitting-cobra"
+     "spitting-cobra",
+     "dromedary",
+     "fennec-fox"
     ],
     "cards": [
      {

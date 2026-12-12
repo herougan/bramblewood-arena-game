@@ -187,7 +187,13 @@
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at6-rank.json: ",
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/wh.json: ",
   "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-21-30c.json: m22 +ravenous-wolverine -",
-  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at7-rank.json: "
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at7-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-31-40.json: mo +moonlit-assassin-bug,night-watchman,smoke-raccoon,skunk-gasser -; mwg +leafcutter-gardener,wallcreeper,selkie-wavebinder -; mjr +clinging-leech -; mdd +leaf-chameleon,mirrorhide-mutant,poison-dart-frog,goliath-birdeater,trapdoor-spider,webspire-sentinel,spectral-tarsier,night-monkey-lookout,nightgrazer-tapir,kakapo,hooded-pitohui,bullet-ant-sentry,inkcoat-jaguar,tapir -; msf +paper-wasp,mayfly-dancer,margay,slow-loris,chained-binturong,aye-aye-prowler,fruit-bat-familiar,strangler-fig-sapling,fruit-bat,kinkajou-lurker,gloom-gibbon,hooded-pitohui -; msn +voltwing-bat,static-fennec,gloomcanopy-harpy,fossa-ambusher,okapi,electric-catfish,voltaic-eel,inkcoat-jaguar,spectral-tarsier,kakapo,night-monkey-lookout,margay -; m3 +marsh-gas-toad,dynamite-packrat,bogfire-newt -; m9 +quarry-troll -; me +geode-scorpion,malachite-golem,salamander-pyromancer -; m11 +glacial-ape-king,rimeheart-colossus,yeti-chieftain,alpha-howler -",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-31-40b.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at8-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/at9-rank.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): docs/design/skmap1/plan-31-40c.json: ",
+  "2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): /tmp/sc.json: "
  ],
  "maps": {
   "m1": {
@@ -571,7 +577,11 @@
     "phoenix-mushrooms",
     "wolf-spider-mother",
     "barkplate-beetle",
-    "farm-dog"
+    "farm-dog",
+    "moonlit-assassin-bug",
+    "night-watchman",
+    "smoke-raccoon",
+    "skunk-gasser"
    ],
    "submaps": {},
    "special": []
@@ -1116,7 +1126,10 @@
     "dune-jackal",
     "pinecone-sapper",
     "elderhorn-monarch",
-    "chilli-parrot"
+    "chilli-parrot",
+    "marsh-gas-toad",
+    "dynamite-packrat",
+    "bogfire-newt"
    ],
    "submaps": {},
    "special": []
@@ -1138,7 +1151,8 @@
     "cinder-hornet",
     "cinder-gecko",
     "anvilwhisker-otter",
-    "magma-salamander"
+    "magma-salamander",
+    "quarry-troll"
    ],
    "submaps": {},
    "special": []
@@ -1155,7 +1169,10 @@
     "ur-elk",
     "obsidian-scorpion",
     "honey-badger-fury",
-    "fire-chaser-beetle"
+    "fire-chaser-beetle",
+    "geode-scorpion",
+    "malachite-golem",
+    "salamander-pyromancer"
    ],
    "submaps": {},
    "special": [
@@ -1184,7 +1201,11 @@
     "crocodile-ambusher",
     "barrow-leech-bat",
     "nightshade-moth",
-    "bombardier-beetle"
+    "bombardier-beetle",
+    "glacial-ape-king",
+    "rimeheart-colossus",
+    "yeti-chieftain",
+    "alpha-howler"
    ],
    "submaps": {
     "mx": [
@@ -1295,7 +1316,9 @@
     "pearl-mussel-anchorer",
     "fruit-bat",
     "whip-spider",
-    "oilbird"
+    "oilbird",
+    "leafcutter-gardener",
+    "selkie-wavebinder"
    ],
    "submaps": {},
    "special": []
@@ -1331,7 +1354,8 @@
     "glass-frog",
     "giant-otter",
     "river-dolphin",
-    "mad-hatterpillar"
+    "mad-hatterpillar",
+    "clinging-leech"
    ],
    "submaps": {},
    "special": []
@@ -1465,17 +1489,58 @@
    "special": []
   },
   "mdd": {
-   "cards": [],
+   "cards": [
+    "leaf-chameleon",
+    "mirrorhide-mutant",
+    "poison-dart-frog",
+    "goliath-birdeater",
+    "trapdoor-spider",
+    "webspire-sentinel",
+    "spectral-tarsier",
+    "night-monkey-lookout",
+    "nightgrazer-tapir",
+    "kakapo",
+    "hooded-pitohui",
+    "bullet-ant-sentry",
+    "inkcoat-jaguar",
+    "tapir"
+   ],
    "submaps": {},
    "special": []
   },
   "msf": {
-   "cards": [],
+   "cards": [
+    "paper-wasp",
+    "mayfly-dancer",
+    "margay",
+    "slow-loris",
+    "chained-binturong",
+    "aye-aye-prowler",
+    "fruit-bat-familiar",
+    "strangler-fig-sapling",
+    "fruit-bat",
+    "kinkajou-lurker",
+    "gloom-gibbon",
+    "hooded-pitohui"
+   ],
    "submaps": {},
    "special": []
   },
   "msn": {
-   "cards": [],
+   "cards": [
+    "voltwing-bat",
+    "static-fennec",
+    "gloomcanopy-harpy",
+    "fossa-ambusher",
+    "okapi",
+    "electric-catfish",
+    "voltaic-eel",
+    "inkcoat-jaguar",
+    "spectral-tarsier",
+    "kakapo",
+    "night-monkey-lookout",
+    "margay"
+   ],
    "submaps": {},
    "special": []
   }
