@@ -1,0 +1,811 @@
+{
+ "_about": "Skills featured per map on Maps 0-40 (2026-12-12, package MAPS2, from docs/design/skmap-2026-12-12.md, owner 12-12 01:56 list and picks): ownerPicks kept, added by Claude, featured = both. A featured skill has at least 2 carriers in that map's list and appears in at least one of its skirmish decks; before its map a keyword skill is a light (<= 2 cards a map), anything else not before it. Keyed by map id; 'number' is the position in the game's Maps 0-40 order at the date above. Tools and the next card package read this file; MAP_FOCUS_SKILLS in arena_app.js is the older in-game table and is NOT yet re-derived from it.",
+ "maps": {
+  "m1": {
+   "number": 0,
+   "name": "Bramblewood Outskirts",
+   "ownerPicks": [
+    "Swarm",
+    "Foraging"
+   ],
+   "added": [],
+   "featured": [
+    "Swarm",
+    "Foraging"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mf": {
+   "number": 1,
+   "name": "Thistlewood",
+   "ownerPicks": [
+    "Thorns",
+    "Inspire",
+    "Diurnal"
+   ],
+   "added": [],
+   "featured": [
+    "Thorns",
+    "Inspire",
+    "Diurnal"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mq": {
+   "number": 2,
+   "name": "Clovermead",
+   "ownerPicks": [
+    "Guardian",
+    "Swift",
+    "Nursing"
+   ],
+   "added": [],
+   "featured": [
+    "Guardian",
+    "Swift",
+    "Nursing"
+   ],
+   "ridesAlong": "Quick = Swift (one skill; the name is still your call)",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mb": {
+   "number": 3,
+   "name": "Pebble Beach",
+   "ownerPicks": [
+    "Tide",
+    "Armor",
+    "Crab Claw"
+   ],
+   "added": [],
+   "featured": [
+    "Tide",
+    "Armor",
+    "Crab Claw"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mp": {
+   "number": 4,
+   "name": "Lilypad Reach",
+   "ownerPicks": [
+    "Delivery",
+    "Water Bolt"
+   ],
+   "added": [],
+   "featured": [
+    "Delivery",
+    "Water Bolt"
+   ],
+   "ridesAlong": "Bolt opens (Water)",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mc": {
+   "number": 5,
+   "name": "Gannet Cliffs",
+   "ownerPicks": [
+    "Arrow",
+    "Flying"
+   ],
+   "added": [
+    "Dogfighter (moved from 17)"
+   ],
+   "featured": [
+    "Arrow",
+    "Flying",
+    "Dogfighter (moved from 17)"
+   ],
+   "ridesAlong": "Arrow opens (plain)",
+   "placeholders": [],
+   "why": "Move: the falcon that hunts the seabirds; Flying and its answer arrive together",
+   "thematicAdditions": []
+  },
+  "mw": {
+   "number": 6,
+   "name": "Gatorback Swamp",
+   "ownerPicks": [
+    "Venomous",
+    "Ambush",
+    "Constrict",
+    "Cure"
+   ],
+   "added": [],
+   "featured": [
+    "Venomous",
+    "Ambush",
+    "Constrict",
+    "Cure"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "m8": {
+   "number": 7,
+   "name": "Sable Swampmire",
+   "ownerPicks": [
+    "Parasite",
+    "Bleed"
+   ],
+   "added": [
+    "Nocturnal"
+   ],
+   "featured": [
+    "Parasite",
+    "Bleed",
+    "Nocturnal"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the night map",
+   "thematicAdditions": []
+  },
+  "mu": {
+   "number": 8,
+   "name": "The Morel Hollow",
+   "ownerPicks": [
+    "Poison Powder",
+    "Sleep Powder",
+    "Bloom"
+   ],
+   "added": [],
+   "featured": [
+    "Poison Powder",
+    "Sleep Powder",
+    "Bloom"
+   ],
+   "ridesAlong": "Powder opens",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "m4": {
+   "number": 9,
+   "name": "Caves & Alcoves",
+   "ownerPicks": [
+    "Illuminate",
+    "Leech",
+    "Echolocation"
+   ],
+   "added": [],
+   "featured": [
+    "Illuminate",
+    "Leech",
+    "Echolocation"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mh": {
+   "number": 10,
+   "name": "Briar Garden",
+   "ownerPicks": [
+    "Plunder",
+    "Paralysis Powder",
+    "Stealth"
+   ],
+   "added": [],
+   "featured": [
+    "Plunder",
+    "Paralysis Powder",
+    "Stealth"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "mtg": {
+   "number": 11,
+   "name": "Tranquil Glade",
+   "ownerPicks": [
+    "Twin Strike",
+    "Pounce"
+   ],
+   "added": [
+    "Offspring"
+   ],
+   "featured": [
+    "Twin Strike",
+    "Pounce",
+    "Offspring"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "rabbits and deer raising young",
+   "thematicAdditions": []
+  },
+  "mr": {
+   "number": 12,
+   "name": "Redwood Deeps",
+   "ownerPicks": [],
+   "added": [
+    "Taunt",
+    "Shield",
+    "Keen Sense"
+   ],
+   "featured": [
+    "Taunt",
+    "Shield",
+    "Keen Sense"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "was blank: the wall map (elk, bark, owls in the dim)",
+   "thematicAdditions": []
+  },
+  "mk": {
+   "number": 13,
+   "name": "Mangrove Shallows",
+   "ownerPicks": [
+    "Electric Bolt",
+    "Pierce"
+   ],
+   "added": [
+    "Cleave"
+   ],
+   "featured": [
+    "Electric Bolt",
+    "Pierce",
+    "Cleave"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "sawfish nurseries: the saw sweeps",
+   "thematicAdditions": []
+  },
+  "m2": {
+   "number": 14,
+   "name": "The Sea Grotto",
+   "ownerPicks": [
+    "Wave",
+    "Ink"
+   ],
+   "added": [
+    "Stun"
+   ],
+   "featured": [
+    "Wave",
+    "Ink",
+    "Stun"
+   ],
+   "ridesAlong": "Pearl (a Delivery kind); the dark skirmish with a Flashlight Fish",
+   "placeholders": [],
+   "why": "torpedo ray",
+   "thematicAdditions": []
+  },
+  "m7": {
+   "number": 15,
+   "name": "Coral Current",
+   "ownerPicks": [
+    "Evasive",
+    "Poison Arrow"
+   ],
+   "added": [
+    "Spawn"
+   ],
+   "featured": [
+    "Evasive",
+    "Poison Arrow",
+    "Spawn"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "coral spawning",
+   "thematicAdditions": []
+  },
+  "ml": {
+   "number": 16,
+   "name": "The Long Grass",
+   "ownerPicks": [
+    "Mighty",
+    "Sleep Dart"
+   ],
+   "added": [
+    "Fork"
+   ],
+   "featured": [
+    "Mighty",
+    "Sleep Dart",
+    "Fork"
+   ],
+   "ridesAlong": "Dart opens (Sleep)",
+   "placeholders": [],
+   "why": "oryx horns",
+   "thematicAdditions": []
+  },
+  "m5": {
+   "number": 17,
+   "name": "Savanna Reaches",
+   "ownerPicks": [
+    "Bulldoze"
+   ],
+   "added": [
+    "Carnage"
+   ],
+   "featured": [
+    "Bulldoze",
+    "Carnage"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "Dogfighter moved to 5",
+   "thematicAdditions": []
+  },
+  "my": {
+   "number": 18,
+   "name": "The Canopy",
+   "ownerPicks": [
+    "Intimidate"
+   ],
+   "added": [
+    "Tangle",
+    "Pickpocket"
+   ],
+   "featured": [
+    "Intimidate",
+    "Tangle",
+    "Pickpocket"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "vines; monkeys that steal",
+   "thematicAdditions": []
+  },
+  "md": {
+   "number": 19,
+   "name": "The Singing Dunes",
+   "ownerPicks": [
+    "Fire Bolt",
+    "Desparado"
+   ],
+   "added": [
+    "Exploit"
+   ],
+   "featured": [
+    "Fire Bolt",
+    "Desparado",
+    "Exploit"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "antlion pits",
+   "thematicAdditions": []
+  },
+  "mpd": {
+   "number": 20,
+   "name": "The Pale Desert",
+   "ownerPicks": [],
+   "added": [
+    "Rage",
+    "Fire Arrow",
+    "Poison Bolt"
+   ],
+   "featured": [
+    "Rage",
+    "Fire Arrow",
+    "Poison Bolt"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "was not in your shot: Rage beside Desparado; spitting cobra",
+   "thematicAdditions": []
+  },
+  "mt": {
+   "number": 21,
+   "name": "The Pinewood Taiga",
+   "ownerPicks": [],
+   "added": [
+    "Forestry",
+    "Serrated Arrow",
+    "Scavenger"
+   ],
+   "featured": [
+    "Forestry",
+    "Serrated Arrow",
+    "Scavenger"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "beavers fell pines; ravens follow the wolves",
+   "thematicAdditions": []
+  },
+  "m6": {
+   "number": 22,
+   "name": "Wolfsbane Tundra",
+   "ownerPicks": [],
+   "added": [
+    "Pack",
+    "Embolden",
+    "Ice Arrow"
+   ],
+   "featured": [
+    "Pack",
+    "Embolden",
+    "Ice Arrow"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the wolf pack rallies",
+   "thematicAdditions": [
+    "Pack"
+   ]
+  },
+  "mi": {
+   "number": 23,
+   "name": "The Ice Hollow",
+   "ownerPicks": [],
+   "added": [
+    "Embrittle",
+    "Ice Bolt",
+    "Ice Dart"
+   ],
+   "featured": [
+    "Embrittle",
+    "Ice Bolt",
+    "Ice Dart"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "cold makes things brittle; icicles",
+   "thematicAdditions": []
+  },
+  "m22": {
+   "number": 24,
+   "name": "Rimefire Springs",
+   "ownerPicks": [],
+   "added": [
+    "Regenerate",
+    "Injured",
+    "Fire Dart"
+   ],
+   "featured": [
+    "Regenerate",
+    "Injured",
+    "Fire Dart"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the hurt come to heal; geysers spit",
+   "thematicAdditions": [
+    "Regenerate"
+   ]
+  },
+  "m10": {
+   "number": 25,
+   "name": "Eyrie Heights",
+   "ownerPicks": [],
+   "added": [
+    "Mountain Climber",
+    "Carrion",
+    "Enfeeble"
+   ],
+   "featured": [
+    "Mountain Climber",
+    "Carrion",
+    "Enfeeble"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "vultures; thin air",
+   "thematicAdditions": [
+    "Mountain Climber"
+   ]
+  },
+  "mv": {
+   "number": 26,
+   "name": "Edelweiss Meadow",
+   "ownerPicks": [],
+   "added": [
+    "Twin Shot",
+    "Quarrying"
+   ],
+   "featured": [
+    "Twin Shot",
+    "Quarrying"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the archers' meadow; marmots dig stone",
+   "thematicAdditions": []
+  },
+  "m21": {
+   "number": 27,
+   "name": "The Quiet Summit",
+   "ownerPicks": [],
+   "added": [
+    "Ice Blast",
+    "Endurance",
+    "Hibernate"
+   ],
+   "featured": [
+    "Ice Blast",
+    "Endurance",
+    "Hibernate"
+   ],
+   "ridesAlong": "Blast opens (Ice)",
+   "placeholders": [],
+   "why": "marmots sleep the winter through",
+   "thematicAdditions": [
+    "Hibernate"
+   ]
+  },
+  "mbb": {
+   "number": 28,
+   "name": "Bamboo Forest",
+   "ownerPicks": [],
+   "added": [
+    "Gorge",
+    "Serrated Dart"
+   ],
+   "featured": [
+    "Gorge",
+    "Serrated Dart"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "pandas; bamboo darts",
+   "thematicAdditions": []
+  },
+  "mcm": {
+   "number": 29,
+   "name": "The Caravan Market",
+   "ownerPicks": [],
+   "added": [
+    "Barter",
+    "Prospecting",
+    "Bounty"
+   ],
+   "featured": [
+    "Barter",
+    "Prospecting",
+    "Bounty"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "Gold starts here",
+   "thematicAdditions": []
+  },
+  "mrf": {
+   "number": 30,
+   "name": "The River Fort",
+   "ownerPicks": [],
+   "added": [
+    "Bulwark",
+    "Fortify",
+    "Hasten",
+    "Puncture"
+   ],
+   "featured": [
+    "Bulwark",
+    "Fortify",
+    "Hasten",
+    "Puncture"
+   ],
+   "ridesAlong": "FOSSIL (placeholder): fossils start here",
+   "placeholders": [
+    {
+     "name": "Fossil",
+     "note": "fossils start here"
+    }
+   ],
+   "why": "walls, war drums, siege",
+   "thematicAdditions": []
+  },
+  "mo": {
+   "number": 31,
+   "name": "The Old Bramble",
+   "ownerPicks": [],
+   "added": [
+    "Wither",
+    "Harbinger",
+    "Smoke Bomb"
+   ],
+   "featured": [
+    "Wither",
+    "Harbinger",
+    "Smoke Bomb"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "decay and omens in the fog",
+   "thematicAdditions": []
+  },
+  "mwg": {
+   "number": 32,
+   "name": "Waterfall Gorge",
+   "ownerPicks": [],
+   "added": [
+    "Acid",
+    "Masonry",
+    "Water Blast"
+   ],
+   "featured": [
+    "Acid",
+    "Masonry",
+    "Water Blast"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "acid carves limestone",
+   "thematicAdditions": []
+  },
+  "mjr": {
+   "number": 33,
+   "name": "Jungle River",
+   "ownerPicks": [],
+   "added": [
+    "Devour",
+    "Weaken"
+   ],
+   "featured": [
+    "Devour",
+    "Weaken"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "piranhas, leeches",
+   "thematicAdditions": []
+  },
+  "mdd": {
+   "number": 34,
+   "name": "Deep Jungle: Dusk",
+   "ownerPicks": [],
+   "added": [
+    "Mimic",
+    "Poison Dart",
+    "Web"
+   ],
+   "featured": [
+    "Mimic",
+    "Poison Dart",
+    "Web"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "mimic insects, dart frogs, spiders",
+   "thematicAdditions": [
+    "Web"
+   ]
+  },
+  "msf": {
+   "number": 35,
+   "name": "The Strangler Fig",
+   "ownerPicks": [],
+   "added": [
+    "Tiny"
+   ],
+   "featured": [
+    "Tiny"
+   ],
+   "ridesAlong": "EVOMAX (placeholders): Hatchling, Baby, Evolution",
+   "placeholders": [
+    {
+     "name": "Evomax",
+     "note": "Hatchling, Baby, Evolution"
+    }
+   ],
+   "why": "fig wasps",
+   "thematicAdditions": []
+  },
+  "msn": {
+   "number": 36,
+   "name": "Storm Night",
+   "ownerPicks": [],
+   "added": [
+    "Electric Blast",
+    "Momentum"
+   ],
+   "featured": [
+    "Electric Blast",
+    "Momentum"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "m3": {
+   "number": 37,
+   "name": "Ashen Spurn",
+   "ownerPicks": [],
+   "added": [
+    "Dynamite",
+    "Corrode",
+    "Poison Blast",
+    "Salvager"
+   ],
+   "featured": [
+    "Dynamite",
+    "Corrode",
+    "Poison Blast",
+    "Salvager"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "toxic vents; ruins under the ash",
+   "thematicAdditions": []
+  },
+  "m9": {
+   "number": 38,
+   "name": "The Basalt Steps",
+   "ownerPicks": [],
+   "added": [
+    "Harden",
+    "Temper",
+    "Sharpen",
+    "Mining"
+   ],
+   "featured": [
+    "Harden",
+    "Temper",
+    "Sharpen",
+    "Mining"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the lava forge",
+   "thematicAdditions": []
+  },
+  "me": {
+   "number": 39,
+   "name": "Eye of the Volcano",
+   "ownerPicks": [],
+   "added": [
+    "Pulverise",
+    "Petrify",
+    "Fire Blast",
+    "Refinement"
+   ],
+   "featured": [
+    "Pulverise",
+    "Petrify",
+    "Fire Blast",
+    "Refinement"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "m11": {
+   "number": 40,
+   "name": "The Sundered Peak",
+   "ownerPicks": [],
+   "added": [
+    "Huge",
+    "Loyal",
+    "Natural Leader"
+   ],
+   "featured": [
+    "Huge",
+    "Loyal",
+    "Natural Leader"
+   ],
+   "ridesAlong": "REGENERABLE (placeholder): from Map 40 on",
+   "placeholders": [
+    {
+     "name": "Regenerable",
+     "note": "from Map 40 on"
+    }
+   ],
+   "why": "the leaders' finale",
+   "thematicAdditions": []
+  }
+ }
+}
