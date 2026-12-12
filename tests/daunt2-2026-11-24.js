@@ -71,7 +71,8 @@ const wdL10 = ((/2026-12-03 \(BUFF1b[^]*?daunt [^;]*?-> [^;]*?L10 (\d+)/.exec(by
 ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && (by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
 // 2026-12-08 (TESTFIX39): FOLD9b (owner 12-06 11:30, FOLD9-1 b: his redesigns gameplay-first) puts back his Enfeeble 1 (Intimidate 2, Enfeeble 1, Nocturnal 2), as focus2 reads it (TESTFIX33)
-{ const b = by('booming-bittern'); ok(b.effects.intimidate === 2 && (!b.effects.enfeeble || (b.effects.enfeeble === 1 && /\(FOLD9b, [^)]*\)[^.]*Enfeeble 1/.test(b.creatorNote || ''))) && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a; the owner\'s FOLD9b Enfeeble 1)');
+// 2026-12-12 (SKNEW1, TOKSK1): its Enfeeble keeps its On Hit rule through the explicit kind {v: 1, when: 'hit'} (the plain number is every turn now)
+{ const b = by('booming-bittern'), enf = b.effects.enfeeble && typeof b.effects.enfeeble === 'object' ? (b.effects.enfeeble.when === 'hit' ? b.effects.enfeeble.v : NaN) : b.effects.enfeeble; ok(b.effects.intimidate === 2 && (!b.effects.enfeeble || (enf === 1 && /\(FOLD9b, [^)]*\)[^.]*Enfeeble 1/.test(b.creatorNote || ''))) && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a; the owner\'s FOLD9b Enfeeble 1)');
   ok(b.levelBonus['7'].skills && b.levelBonus['7'].skills.intimidate === 3, '2. Booming Bittern: Intimidate 3 at Level 7 (was Scare 2)');
   { const it = cards.filter(c=> /"intimidate"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]))).map(c=> c.id).sort();
     // (and BIOAUDIT1's skill spread, owner 12-02 00:27 standing order: Swamp Alligator; NEWCARDS4's new Lava Lizard)
@@ -132,7 +133,8 @@ const TX = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
 const KEYS = ['ui.skn-intimidate', 'ui.sk-intimidate', 'ui.sk-intimidate-codex', 'ui.daunt2-keen-sense', 'ui.daunt2-keen-pip', 'ui.daunt2-keen-codex', 'ui.cards1-corrode',
   'ui.daunt2-corrode-codex', 'ui.daunt2-corrode-st', 'ui.daunt2-corrode-ls', 'ui.daunt2-bl-cond-poisonkill', 'ui.eng19-bc-poisonkill'];
 KEYS.forEach(k=> ok(typeof TX[k] === 'string' && TX[k].length, `8. text ${k}`));
-ok(/less Attack/.test(TX['ui.cards1-corrode']) && /less Attack/.test(TX['ui.daunt2-corrode-codex']), '6. Corrode says what it does (less Attack)');
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a): Corrode strips Armor for good now (was ENG16's Attack sap); its card line, Codex note and keyword note say so
+ok(/Armor/.test(TX['ui.cards1-corrode']) && /Armor/.test(TX['ui.daunt2-corrode-codex']) && /Armor/.test(TX['ui.daunt2-corrode-st']) && !/less Attack/.test(TX['ui.cards1-corrode'] + TX['ui.daunt2-corrode-codex'] + TX['ui.daunt2-corrode-st']), '6. Corrode says what it does (strips Armor; was: less Attack)');
 ok(/codexNote:TX\('ui\.daunt2-corrode-codex'\)/.test(app) && /TX\('ui\.daunt2-corrode-st'\)/.test(app) && /TX\('ui\.daunt2-corrode-ls', \{n\}\)/.test(app), '6. Corrode: Codex note, keyword note and live status line');
 ok(/codexNote:TX\('ui\.daunt2-keen-codex'\)/.test(app) && /TX\('ui\.daunt2-keen-pip'\)/.test(app) && /evasive: \[[^\]]*'keenSense'/.test(app), '7. Keen Sense texts; Evasive is answered by Keen Sense in the Codex');
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(l=>{ const pk = J(`lang/${l}.json`); ok(KEYS.every(k=> pk[TX[k]]), `8. translated (${l})`); });

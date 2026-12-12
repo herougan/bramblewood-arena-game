@@ -5511,5 +5511,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 불({n})이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 물({n})이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 독 {n}이 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 번개({n})가 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요."
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "가능할 때 2턴마다 번개({n})가 맞은편(또는 가장 가까운) 적과 그 양옆을 맞혀요.",
+ "strips Armor for good: the printed Armor first, then Tempered.": "방어구를 영구히 벗겨요: 먼저 인쇄된 방어구, 그다음 담금질."
 }

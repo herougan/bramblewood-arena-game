@@ -5508,5 +5508,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft Feuer ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft Wasser ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft {n} Gift den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft ein Blitz ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben."
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Jede 2. Runde, wenn Bereit, trifft ein Blitz ({n}) den Gegner gegenüber (oder den nächsten) und beide Einheiten daneben.",
+ "strips Armor for good: the printed Armor first, then Tempered.": "nimmt dauerhaft Rüstung: erst die gedruckte Rüstung, dann Gehärtet."
 }

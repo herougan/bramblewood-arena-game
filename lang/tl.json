@@ -5509,5 +5509,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng apoy ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng tubig ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng {n} Lason ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng kidlat ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito."
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Bawat ika-2 turno habang Handa, tinatamaan ng kidlat ({n}) ang kaaway sa harap (o ang pinakamalapit) at ang dalawang katabi nito.",
+ "strips Armor for good: the printed Armor first, then Tempered.": "inaalis ang Baluti nang tuluyan: una ang nakalimbag na Baluti, saka ang Pinatigas."
 }

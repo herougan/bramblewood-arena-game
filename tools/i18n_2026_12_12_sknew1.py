@@ -308,4 +308,11 @@ TABLE = {'tx': {
   "Kartu Raksasa atau Melahap mengambil main giliran berikutnya. Kartu Mungil dan kartu medan tetap bisa dimainkan.",
   "巨型或饕餮牌会占用下一回合的出牌。微型牌和场地牌仍可打出。", "巨型或饕餮牌會佔用下一回合的出牌。微型牌和場地牌仍可打出。",
   "巨体か暴食のカードは次のターンの手番を使う。小型カードとフィールドカードは出せる。", "거대 또는 폭식 카드는 다음 턴의 플레이를 가져가요. 소형 카드와 필드 카드는 낼 수 있어요."],
+ # SKNEW1 (2026-12-12, later): the keyword note on the word "Corrode" said "less Attack" (ENG16's rule); it strips Armor now
+ 'ui.daunt2-corrode-st': ["strips Armor for good: the printed Armor first, then Tempered.",
+  "retire l’Armure pour de bon : l’Armure imprimée d’abord, puis Trempé.", "nimmt dauerhaft Rüstung: erst die gedruckte Rüstung, dann Gehärtet.",
+  "quita Armadura para siempre: primero la Armadura impresa, luego Templado.", "toglie Armatura per sempre: prima l’Armatura stampata, poi Temprato.",
+  "tira Armadura para sempre: primeiro a Armadura impressa, depois Temperado.", "inaalis ang Baluti nang tuluyan: una ang nakalimbag na Baluti, saka ang Pinatigas.",
+  "கவசத்தை நிரந்தரமாக அகற்றும்: முதலில் அச்சிட்ட கவசம், பின் வெப்பமேற்றியது.", "mengikis Zirah selamanya: Zirah tercetak dulu, lalu Ditempa.",
+  "永久剥除护甲：先削印刷护甲，再削淬炼。", "永久剝除護甲：先削印刷護甲，再削淬鍊。", "アーマーを永久に剥ぐ：まず印刷のアーマー、次に焼き入れ。", "방어구를 영구히 벗겨요: 먼저 인쇄된 방어구, 그다음 담금질."],
 }}

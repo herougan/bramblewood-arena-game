@@ -5509,5 +5509,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, du feu ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, de l’eau ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, {n} Poison frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, la foudre ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté."
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Un tour sur deux quand elle est Prête, la foudre ({n}) frappe l’ennemi en face (ou le plus proche) et les deux unités à côté.",
+ "strips Armor for good: the printed Armor first, then Tempered.": "retire l’Armure pour de bon : l’Armure imprimée d’abord, puis Trempé."
 }

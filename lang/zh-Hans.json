@@ -5509,5 +5509,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，火（{n}）命中对面（或最近）的敌人及其两侧单位。",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，水（{n}）命中对面（或最近）的敌人及其两侧单位。",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，{n}层中毒命中对面（或最近）的敌人及其两侧单位。",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，闪电（{n}）命中对面（或最近）的敌人及其两侧单位。"
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "可进行时每2回合一次，闪电（{n}）命中对面（或最近）的敌人及其两侧单位。",
+ "strips Armor for good: the printed Armor first, then Tempered.": "永久剥除护甲：先削印刷护甲，再削淬炼。"
 }

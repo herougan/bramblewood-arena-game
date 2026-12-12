@@ -3932,7 +3932,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.daunt2-keen-pip": "Keen Sense: Darkness, Blind and Evasive don't make it miss grounded units",
   "ui.daunt2-keen-codex": "It also finds grounded units through Thick Fog, Shadow, ash and sandstorms. A flying unit still dodges it.",
   "ui.daunt2-corrode-codex": "Corrode takes Armor (Weaken takes Attack): the printed Armor first, then Tempered.",
-  "ui.daunt2-corrode-st": "has that much less Attack; fades 1 a round after its last hit.",
+  "ui.daunt2-corrode-st": "strips Armor for good: the printed Armor first, then Tempered.",
   "ui.daunt2-corrode-ls": "has {n} less Attack; fades 1 a round after its last hit.",
   "ui.daunt2-bl-cond-poisonkill": "Poison kill",
   "ui.eng19-bc-poisonkill": "Poison kill: an enemy unit died of poison while this unit was on the board",

@@ -5510,5 +5510,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, api ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, air ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, {n} Racun mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, petir ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya."
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "Tiap giliran ke-2 saat Siap, petir ({n}) mengenai musuh di depannya (atau yang terdekat) dan dua unit di sampingnya.",
+ "strips Armor for good: the printed Armor first, then Tempered.": "mengikis Zirah selamanya: Zirah tercetak dulu, lalu Ditempa."
 }

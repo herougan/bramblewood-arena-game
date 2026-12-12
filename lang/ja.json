@@ -5509,5 +5509,6 @@
  "Every 2nd Ready turn, fire ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに炎（{n}）が向かい（または最寄り）の敵とその両隣に当たる。",
  "Every 2nd Ready turn, water ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに水（{n}）が向かい（または最寄り）の敵とその両隣に当たる。",
  "Every 2nd Ready turn, {n} Poison hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに毒{n}が向かい（または最寄り）の敵とその両隣に当たる。",
- "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに雷（{n}）が向かい（または最寄り）の敵とその両隣に当たる。"
+ "Every 2nd Ready turn, lightning ({n}) hits the enemy facing it (or the nearest) and both beside it.": "準備OKの間、2ターンごとに雷（{n}）が向かい（または最寄り）の敵とその両隣に当たる。",
+ "strips Armor for good: the printed Armor first, then Tempered.": "アーマーを永久に剥ぐ：まず印刷のアーマー、次に焼き入れ。"
 }

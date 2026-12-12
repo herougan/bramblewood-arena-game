@@ -74,13 +74,14 @@ ok(!byId['nightjar-drifter'].effects.crepuscular && (byId['nightjar-drifter'].ef
 // ---- 2. Skitter ----------------------------------------------------------------------------------------------------------------
 { const {e, P} = mk(3); const s = put(e, P, 1, 'x-skit', 0); put(e, P, 2, 'x-dummy', 0);
   const fx = ()=> (e.derivedDefs[s.defId] || defs[s.defId] || {}).effects || {};
-  e.roundStart(P, 1, so, {}, []); const before = !!(fx().haste || fx().evasive); const ev = []; e.resolveCombat(P, so, {}, ev, 1);
+  // 2026-12-12 (SKNEW1, TOKSK1): Skitter's grant is the Hasten aura's kind key hasteAura (the plain haste key gives Haste tokens every turn now)
+  e.roundStart(P, 1, so, {}, []); const before = !!(fx().hasteAura || fx().evasive); const ev = []; e.resolveCombat(P, so, {}, ev, 1);
   ok(ev.some(x=> x.type === 'statusFx' && x.kind === 'skitter'), '2: its hit lands: a skitter event');
-  e.roundStart(P, 2, so, {}, []); const on = fx(); ok(!before && on.haste && on.evasive && e.eng23SkitterOn(s), `2: the next round it has Haste and Evasive (${JSON.stringify(on)})`);
+  e.roundStart(P, 2, so, {}, []); const on = fx(); ok(!before && on.hasteAura && on.evasive && e.eng23SkitterOn(s), `2: the next round it has Haste and Evasive (${JSON.stringify(on)})`);
   // 2026-12-11 (TESTDEBT1): ENGSK1208 (owner 12-08 23:16: "Haste - Becomes Hasten, gives people 'Quick'") replaced Haste's Speed +2 with Quick (_hasteQuick; swingSpeedOf: at least 2)
   ok(s._hasteQuick && e.swingSpeedOf(s) >= 2, `2: Hasten makes it Quick (swing speed ${e.swingSpeedOf(s)}, was Haste's Speed +2)`);
   P[2].row.center = []; e.syncSlots(P[2]); e.resolveCombat(P, so, {}, [], 1); // round 2: nothing to hit (it swings at the bramble)
-  e.roundStart(P, 3, so, {}, []); const off = fx(); ok(off.haste && off.evasive, `2: a round that hit only the bramble renews it (owner ENG23-2 b, built ENG27 2026-11-06; was: gone) (${JSON.stringify(off)})`); }
+  e.roundStart(P, 3, so, {}, []); const off = fx(); ok(off.hasteAura && off.evasive, `2: a round that hit only the bramble renews it (owner ENG23-2 b, built ENG27 2026-11-06; was: gone) (${JSON.stringify(off)})`); }
 { const {e, P} = mk(4); const s = put(e, P, 1, 'x-skit', 0); put(e, P, 2, 'x-weak', 0); s.atk = 9; const ev = []; e.roundStart(P, 1, so, {}, []); e.resolveCombat(P, so, {}, ev, 1);
   e.roundStart(P, 2, so, {}, []); ok(e.eng23SkitterOn(s), '2: a killing hit counts too'); }
 ok(SK.skitter && SK.skitter.value === 3.5 && SK.skitter.bal29Was && SK.skitter.bal29Was.value === 1.44 /* 2026-11-08 (FIX10): BAL30 prices Skitter at the BAL29 ladder (3.5), ENG23's 1.44 kept in bal29Was */ && SK.skitter.theoretical && BB.SKITTER_MISS_MULT === 1.1 && BB.missMultOf({skitter:true}) === 1.1 && BB.missMultOf({skitter:true, evasive:true}) === BB.missMultOf({evasive:true}), '2: priced: Haste 2.57 x 0.56 = 1.44 S (BAL30: 3.5), Evasive x1.1 on the stat terms (nothing extra beside its own Evasive)');
