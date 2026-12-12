@@ -1,0 +1,60 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-12T17:37:05.385Z",
+ "finished": "2026-12-12T17:42:01.912Z",
+ "durationSec": 296.5,
+ "args": [
+  "--map",
+  "29",
+  "--only-file",
+  "docs/balance/price1/items-barter.json",
+  "--carriers",
+  "soldier-ant,glass-golem,blessed-avatar,rivergate-recruit,riverwing-envoy,otter-shieldback",
+  "--fights",
+  "200"
+ ],
+ "head": "ef54ed6ce",
+ "inputs": {
+  "context": "map29",
+  "bramble": 15,
+  "fingerprint": "50c3121a0a9c",
+  "stages": [
+   200
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 200,
+  "items": [
+   "barter"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "barter",
+   "field": "worth",
+   "old": "-",
+   "new": "0.4664 [0.2094, 1.0735] at 200 fights, price on carriers 1"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-13-0137.json"
+}
