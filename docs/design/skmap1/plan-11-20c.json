@@ -1,0 +1,3 @@
+{"_about": "SKMAP1-CARDS band 11-20 follow-up: the Portuguese Man o' War is a CONTENT7 proposal awaiting the owner's placement (tests/content7): left unplaced; the Crown-of-thorns Starfish carries Poison Arrow instead.",
+ "cards": {"crown-of-thorns-star": {"del": ["thorns"], "lvlDel": ["thorns"], "set": {"poisonArrow": 2}, "why": "Poison Arrow carrier of Coral Current (its venomous spines)"}},
+ "lists": {"m7": {"del": []}}}

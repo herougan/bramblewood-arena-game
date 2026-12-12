@@ -63,6 +63,6 @@ for mid, ch in plan.get('lists', {}).items():
     pools.setdefault('_changes', [])
 if not DRY:
     open('canonical/cards.json', 'w').write(json.dumps(cards, indent=2, ensure_ascii=True) + '\n')
-    pools['_changes'].append(f"{STAMP}: {sys.argv[1]}: " + '; '.join(f"{k} +{','.join(v.get('add', []))} -{','.join(v.get('del', []))}" for k, v in plan.get('lists', {}).items()))
+    pools['_changes'].append(f"2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, {sys.argv[1]}: " + '; '.join(f"{k} +{','.join(v.get('add', []))} -{','.join(v.get('del', []))}" for k, v in plan.get('lists', {}).items()))
     open('canonical/map-pools.json', 'w', encoding='utf-8').write(json.dumps(pools, ensure_ascii=False, indent=1) + '\n')
 print(('dry: ' if DRY else '') + f"{len(log)} cards edited, lists {sorted(plan.get('lists', {}))}")

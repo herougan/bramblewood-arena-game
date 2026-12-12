@@ -632,18 +632,6 @@
     }
    },
    "why": "Poison Bolt carrier of The Pale Desert (it squirts foul blood)"
-  },
-  "man-o-war": {
-   "del": [
-    "poisonBarbs"
-   ],
-   "lvlDel": [
-    "poisonBarbs"
-   ],
-   "set": {
-    "poisonArrow": 2
-   },
-   "why": "Poison Arrow carrier of Coral Current (it fires stinging threads), placed from no list"
   }
  },
  "lists": {
@@ -682,8 +670,7 @@
   },
   "m7": {
    "add": [
-    "cone-snail",
-    "man-o-war"
+    "cone-snail"
    ]
   },
   "ml": {

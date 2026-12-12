@@ -17,7 +17,9 @@ const LANGS = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Ha
 ok(/## 2026-12-09 Package CORRODE1 - /.test(log), 'changelog entry');
 const keysIn = c=>{ const ks = new Set(); const walk = o=>{ if(o && typeof o === 'object') Object.keys(o).forEach(k=>{ ks.add(k); walk(o[k]); }); }; walk({e: c.effects, s: c.levelSkills, b: c.levelBonus}); return ks; };
 const carriers = cards.filter(c=> !c.test && keysIn(c).has('corrode')).map(c=> c.id);
-ok(!carriers.length, 'Corrode is on no card (effects, levelSkills, levelBonus): ' + carriers.join(','));
+// 2026-12-12 (SKMAP1-CARDS): SKNEW1 listed Corrode again with its own rule (its hits strip Armor for good, unlike Weaken; decision SKMAP1-1 a) and the owner's
+// 0-40 plan features it on Ashen Spurn (Map 37, canonical/map-skills.json): its carriers are exactly that map's two (was: on no card, CORRODE1's retirement)
+ok(carriers.slice().sort().join(',') === 'basalt-boar,grindstone-boar', 'Corrode is only on Ashen Spurn\'s two carriers (effects, levelSkills, levelBonus): ' + carriers.join(','));
 ok(cards.some(c=> c.id === 'test-skill-corrode' && c.test && c.effects.corrode === 3), 'the test card keeps Corrode 3 (the engine path)');
 const SP = require('../bramblewood-skillparams.js'), by = id=> SP.expandDef(cards.find(c=> c.id === id)); // Weaken is stored as its fused kind (daunt {v, lasts: 'lasting'}, ENG39)
 { const d = by('black-dragon'); ok(d.effects.weaken === 3 && !d.levelBonus['10'].skills && d.levelBonus['10'].health === 3, 'Black Dragon: Weaken 3, Level 10 +1 Health for the Corrode 4'); }

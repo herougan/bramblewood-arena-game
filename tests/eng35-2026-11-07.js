@@ -170,7 +170,8 @@ for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'z
   // 2026-11-25 (TESTFIX11): CARDVET1a's Bog Leech is the first numbered Leech (Leech 1; Leech 2 at Level 7)
   // 2026-12-10 (RDTEST): the redesign made the Bog Leech Parasite (RD1) and gave the numbered line to its new Grass Tick, Map 16's Leech carrier (RD2): Leech 1, 2 at Level 7
   const tick = cards.find(c=> c.id === 'grass-tick') || {};
-  ok(cards.filter(c=> (c.effects || {}).sap !== undefined).every(c=> c.effects.sap === true || (c.id === 'grass-tick' && c.effects.sap === 1)) && ((tick.levelBonus || {})['7'] || {skills: {}}).skills.sap === 2, 'existing Leech cards unchanged (plain), the Grass Tick Leech 1, 2 at Level 7 (RD2)'); }
+  // 2026-12-12 (SKMAP1-CARDS): the Grass Tick (Map 16) carries Sleep Dart now (its numbing bite; canonical/map-skills.json), so every Leech card is plain and no level teaches a numbered Leech
+  ok(cards.filter(c=> (c.effects || {}).sap !== undefined).every(c=> c.effects.sap === true) && tick.effects.dart != null && !JSON.stringify(tick.levelBonus || {}).includes('"sap"'), 'existing Leech cards unchanged (plain); the Grass Tick (was Leech 1, 2 at Level 7, RD2) is a Sleep Dart carrier (SKMAP1)'); }
 // workbook, docs
 const wb = rd('tools/export_workbook_2026_11_07.py');
 ok(/Parameters \(default, stat version, ability version\)/.test(wb) && /if s\['key'\] in alias: continue/.test(wb), 'the workbook\'s Skills tab: one row per fused skill, a Parameters column');

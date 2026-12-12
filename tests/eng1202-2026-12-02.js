@@ -132,7 +132,9 @@ for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spaw
   const cards = J('canonical/cards.json'), withK = k=> cards.filter(c=> !c.pool && c.effects && c.effects[k]).map(c=> c.id);
   // 2026-12-05 (TESTFIX29): ENG1202 put Prepare 1 on its first two carriers; SKDIST2-1's plan (owner-decided, applied by SKDIST3) adds Owl Sentinel and Woodland Caribou
   // (both first listed on Map 21, inside the owner's "between Map 18-28") and Beluga learning it at Level 5; was "2-3 cards" (ENG1202's own two)
-  ok(withK('prepare').sort().join() === 'bumblebee-queen,frostmoon-howler,owl-sentinel,woodland-caribou' && (((cards.find(c=> c.id === 'beluga') || {}).levelSkills || {})[5] || {}).prepare, `4. Prepare on ENG1202's two cards and SKDIST2-1's Owl Sentinel and Woodland Caribou, Beluga at Level 5 (${withK('prepare').join(', ')})`);
-  ok(withK('huge').length >= 1 && withK('huge').length <= 2, `4. Huge on 1-2 cards (${withK('huge').join(', ')})`); }
+  /* 2026-12-12 (SKMAP1-CARDS): Prepare is on no map list: the plan took it off the Frostmoon Howler, the Woodland Caribou and the Beluga's Level 5 (dated plan lines); the owner's Owl Sentinel and ENG1202's Bumblebee Queen keep it */ const RDp = require('./lib/redesign.js');
+  ok(withK('prepare').sort().join() === 'bumblebee-queen,owl-sentinel' && ['frostmoon-howler', 'woodland-caribou'].every(id=> RDp.skmap1Swapped(id, 'prepare')) && !JSON.stringify((cards.find(c=> c.id === 'beluga') || {}).levelSkills || {}).includes('prepare'), `4. Prepare on ENG1202's two cards and SKDIST2-1's Owl Sentinel and Woodland Caribou, Beluga at Level 5 (${withK('prepare').join(', ')})`);
+  /* 2026-12-12 (SKMAP1-CARDS): Huge is featured on The Sundered Peak (Map 40, canonical/map-skills.json): its two carriers beside the Sperm Whale Elder */
+  ok(withK('huge').sort().join() === 'glacial-ape-king,rimeheart-colossus,sperm-whale-elder', `4. Huge on the Sperm Whale Elder and the Sundered Peak's two carriers (${withK('huge').join(', ')})`); }
 
 console.log(`eng1202: ${n - fail}/${n} passed`); if(fail) process.exit(1);

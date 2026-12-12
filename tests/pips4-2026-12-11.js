@@ -11,6 +11,11 @@ const H = require('./lib/harness.js');
 const ROOT = H.ROOT, E = H.Engine;
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
 const defs = H.loadCardDefs(), so = H.sideOf;
+// 2026-12-12 (SKMAP1-CARDS): the 0-40 skill plan moved the Chilli Parrot (Poison Blast), the Snow Ermine (Ice Dart) and the Gravel Mole (Prospecting) off the
+// skills these checks read; their old forms are fixture cards here, so the rules stay checked on the same cards' numbers
+{ const SPx = require('../bramblewood-skillparams.js'), fx = (id, a, h, e)=> SPx.expandDef({id, name: id, attack: a, health: h, wait: 0, cost: 0, effects: e});
+  defs['p4-chilli'] = fx('p4-chilli', 3, 8, {chilli: 2}); defs['p4-ermine'] = fx('p4-ermine', 2, 6, {evasive: true, momentum: true, frostbite: 2});
+  defs['p4-gravel'] = fx('p4-gravel', 3, 9, {delivery: {v: 1, res: 'stone'}, armor: 2}); }
 const mk = (rules, extra)=>{ const d = Object.assign({}, defs, extra || {}); const e = E.makeSimEngine(d, H.seededRng(7), {recordEvents: true, rules: rules || {}});
   return {e, P: {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})}}; };
 const spawn = (w, pid, id, side)=>{ ok(w.e.debugSpawnCard(w.P, so, pid, id, side || 'left', {}, []), 'spawned ' + id); return H.boardCards(w.P[pid]).find(c=> c.defId === id); };
@@ -27,7 +32,7 @@ const spawn = (w, pid, id, side)=>{ ok(w.e.debugSpawnCard(w.P, so, pid, id, side
 // fireOnBoard: a Dry unit against plain units: no fire; a Chilli Parrot arrives: fire
 { const w = mk({}); spawn(w, 1, 'dune-jackal'); spawn(w, 2, 'pond-trout');
   ok(!w.e.fireOnBoard(w.P), 'no fire unit on the board');
-  spawn(w, 2, 'chilli-parrot', 'right'); ok(w.e.fireOnBoard(w.P), 'a Chilli Parrot on the board: fire'); }
+  spawn(w, 2, 'p4-chilli', 'right'); ok(w.e.fireOnBoard(w.P), 'a Chilli Parrot (its Chilli 2 form) on the board: fire'); }
 // resourceInFight: a Stone maker alone (no Stone use), then a Stone-cost card in hand
 { const w = mk({}); w.P[1].deck = []; spawn(w, 1, 'badger-stonemason');
   let r = w.e.resourceInFight(w.P, 1, 'stone'); ok(r.have && !r.use, 'Masonry alone: Stone made, no use for it ' + JSON.stringify(r));
@@ -40,13 +45,13 @@ const spawn = (w, pid, id, side)=>{ ok(w.e.debugSpawnCard(w.P, so, pid, id, side
   w.P[1].deck = ['pips4-prospector']; ok(w.e.resourceInFight(w.P, 1, 'gold').have, 'a Prospecting card in the deck: Gold to come');
   w.P[1].deck = []; w.P[1].gold = 2; ok(w.e.resourceInFight(w.P, 1, 'gold').have, 'Gold held: have'); }
 { const w = mk({enemyOre: {stone: 1}}); w.P[1].deck = []; w.P[2].deck = []; ok(w.e.resourceInFight(w.P, 2, 'stone').have && !w.e.resourceInFight(w.P, 1, 'stone').have, 'the map\'s enemy ore: Stone for side 2 only'); }
-{ const w = mk({}); w.P[1].deck = []; spawn(w, 1, 'gravel-mole'); ok(w.e.resourceInFight(w.P, 1, 'stone').have, 'Delivery {Stone} (gravel-mole) makes Stone (the engine\'s own trigger)'); }
+{ const w = mk({}); w.P[1].deck = []; spawn(w, 1, 'p4-gravel'); ok(w.e.resourceInFight(w.P, 1, 'stone').have, 'Delivery {Stone} (the Gravel Mole\'s form) makes Stone (the engine\'s own trigger)'); }
 // 2. counts: Momentum's kills, one per momentum event
-{ const res = H.runBoard({seed: 3, rounds: 8, hqHp: {A: 60, B: 60}, A: [{id: 'snow-ermine', side: 'left'}], B: [{id: 'pond-trout', side: 'left', hp: 1}, {id: 'pond-duck', side: 'left', hp: 1}, {id: 'cottontail', side: 'left', hp: 1}]});
-  const c = H.boardCards(res.players[1]).find(x=> x.defId === 'snow-ermine'), evs = res.events.filter(e=> e.type === 'statusFx' && e.kind === 'momentum' && c && e.attUid === c.uid);
+{ const res = H.runBoard({defs, seed: 3, rounds: 8, hqHp: {A: 60, B: 60}, A: [{id: 'p4-ermine', side: 'left'}], B: [{id: 'pond-trout', side: 'left', hp: 1}, {id: 'pond-duck', side: 'left', hp: 1}, {id: 'cottontail', side: 'left', hp: 1}]});
+  const c = H.boardCards(res.players[1]).find(x=> x.defId === 'p4-ermine'), evs = res.events.filter(e=> e.type === 'statusFx' && e.kind === 'momentum' && c && e.attUid === c.uid);
   ok(c && evs.length >= 2 && c.momentumKills === evs.length, `Momentum: kills count with the rule (${c && c.momentumKills} kills, ${evs.length} momentum events)`); }
 // Frostbite's chills on the Frigid field, one per frostbite event
-{ const w = mk({frostCount: 1}); w.e.setField('frozen'); const c = spawn(w, 1, 'snow-ermine'); spawn(w, 2, 'pond-trout'); const evs = [], st = {};
+{ const w = mk({frostCount: 1}); w.e.setField('frozen'); const c = spawn(w, 1, 'p4-ermine'); spawn(w, 2, 'pond-trout'); const evs = [], st = {};
   const a0 = c.atk; for(let r = 1; r <= 4; r++){ w.e.roundStart(w.P, r, so, st, evs); }
   const fb = evs.filter(e=> e.type === 'statusFx' && e.kind === 'frostbite' && e.targetUid === c.uid);
   ok(fb.length >= 2 && c.frostbiteChills === fb.length && c.atk - a0 === 2 * fb.length, `Frostbite: chills count with the rule (${c.frostbiteChills} chills, ${fb.length} events, +${c.atk - a0} Attack)`); }

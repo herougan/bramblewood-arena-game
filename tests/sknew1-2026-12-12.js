@@ -112,7 +112,10 @@ const fx = (ev, kind, att)=> ev.filter(x=> x.type === 'statusFx' && x.kind === k
   const r9 = run([{id:'k-enf'}], [{id:'k-wall'}], 2); ok(fx(r9.events, 'enfeeble', 'k-enf').length === 2, '9. Enfeeble every turn');
   const r10 = run([{id:'k-enfHit'}], [{id:'k-wall'}], 2); ok(!fx(r10.events, 'enfeeble').length, '9. Enfeeble {when: hit} with no hit: nothing');
   const SP = require('../bramblewood-skillparams.js'), cards = JSON.parse(rd('canonical/cards.json')), by = id=> SP.expandDef(cards.find(c=> c.id === id));
-  const was = {'tundra-musk-ox': 'hardenHit', 'sworn-shieldbearer': 'hardenHit', 'ringed-seal': 'hardenHit', 'meerkat-sentry': 'emboldenHit', 'arc-bat': 'enfeebleHit', 'booming-bittern': 'enfeebleHit', 'tsetse-drainer': 'enfeebleHit', 'glacier-wolf-pack': 'brittleHit', 'glasswing-moth': 'brittleHit'};
+  // 2026-12-12 (SKMAP1-CARDS): the map plan took the On Hit forms off the Ringed Seal (Harden premieres on Map 38), the Arc Bat (Enfeeble on 25), the Tsetse Drainer
+  // (now Sleep Dart, Map 16); the five that still hold an On Hit form keep it (the Bittern is the owner's FOLD9b design)
+  const was = {'tundra-musk-ox': 'hardenHit', 'sworn-shieldbearer': 'hardenHit', 'meerkat-sentry': 'emboldenHit', 'booming-bittern': 'enfeebleHit', 'glacier-wolf-pack': 'brittleHit', 'glasswing-moth': 'brittleHit'};
+  ok(['ringed-seal', 'arc-bat', 'tsetse-drainer'].every(id=> !Object.keys(by(id).effects).some(k=> /^(harden|enfeeble|brittle)Hit$/.test(k))), '9. the three SKMAP1 moved off their On Hit forms hold none');
   Object.keys(was).forEach(id=>{ const d = by(id), k = was[id], b = k.replace(/Hit$/, ''); ok(d.effects[k] > 0 && !d.effects[b] && /SKNEW1, TOKSK1/.test(d.creatorNote), `9. ${id} keeps its On Hit ${b} (${k} ${d.effects[k]})`);
     Object.keys(d.levelBonus || {}).forEach(L=>{ const s = SP.expand((d.levelBonus[L] || {}).skills || {}); if(s && (s[k] != null || s[b] != null)) ok(s[k] > 0 && s[b] == null, `9. ${id} Level ${L}: ${k}`); }); });
   ok(!cards.some(c=> ['harden', 'embolden', 'enfeeble', 'brittle', 'haste'].some(k=> c.effects && typeof c.effects[k] === 'number')), '9. no card holds a bare number for the five any more (each is written out)'); }

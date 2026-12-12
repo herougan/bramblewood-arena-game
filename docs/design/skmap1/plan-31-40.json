@@ -239,15 +239,6 @@
    },
    "why": "Electric Blast carrier of Storm Night"
   },
-  "static-fennec": {
-   "del": [
-    "storm"
-   ],
-   "set": {
-    "shockBlast": 1
-   },
-   "why": "Electric Blast carrier of Storm Night (static in its fur), placed from no list"
-  },
   "gloomcanopy-harpy": {
    "del": [
     "exploit"
@@ -312,15 +303,6 @@
   },
   "dynamite-packrat": {
    "why": "Dynamite carrier of Ashen Spurn (ruins under the ash)"
-  },
-  "bogfire-newt": {
-   "del": [
-    "detonate"
-   ],
-   "set": {
-    "poisonBlast": 1
-   },
-   "why": "Poison Blast carrier of Ashen Spurn (toxic vents)"
   },
   "woodpecker-finch": {
    "del": [

@@ -1,0 +1,43 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids anvilwhisker-otter,basalt-boar --tag skmap1-31-40e; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "basalt-boar",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 6
+   },
+   "to": {
+    "attack": 4,
+    "health": 6
+   },
+   "before": "L1 55% L3 51% L10 55%",
+   "after": "L1 66% L3 62% L10 64%",
+   "note": "under L1 55% L3 51% L10 55% -> L1 66% L3 62% L10 64%; 3/6 -> 4/6 (skills and their levels kept).",
+   "why": "L1 55% of N 27.34 (cap 2 14%), S 0.04: corrode 0.04",
+   "pkg": "skmap1-31-40e"
+  },
+  {
+   "id": "anvilwhisker-otter",
+   "status": "over",
+   "map": 37,
+   "from": {
+    "attack": 4,
+    "health": 19
+   },
+   "to": {
+    "attack": 4,
+    "health": 16
+   },
+   "before": "L1 108%! L3 104%! L10 96%",
+   "after": "L1 99% L3 95% L10 89%",
+   "note": "over L1 108%! L3 104%! L10 96% -> L1 99% L3 95% L10 89%; 4/19 -> 4/16 (skills and their levels kept).",
+   "why": "L1 108% of N 33.3 (cap 2 43%), S 4.95: perTurn → forgeWeapon 4.2, salvage 0.75",
+   "pkg": "skmap1-31-40e"
+  }
+ ],
+ "flags": []
+}

@@ -330,15 +330,6 @@
    },
    "why": "Enfeeble carrier of Eyrie Heights (nightshade weakens)"
   },
-  "glasswing-moth": {
-   "del": [
-    "brittle"
-   ],
-   "set": {
-    "enfeeble": 1
-   },
-   "why": "Enfeeble carrier of Eyrie Heights (thin air), placed from no list"
-  },
   "owl-fletcher": {
    "del": [
     "arrow",
@@ -712,7 +703,6 @@
     "raccoon-warlord",
     "raccoon-bandit",
     "elephant",
-    "oyster-bank",
     "dromedary",
     "dune-packrat",
     "howdah-archers",

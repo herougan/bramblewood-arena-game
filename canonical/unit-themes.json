@@ -1565,8 +1565,8 @@
      "onSpawn→damage 3"
     ],
     [
-     "harbinger",
-     1
+     "carrion",
+     "v 1, kind empower"
     ]
    ],
    "types": [
@@ -2506,7 +2506,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 14,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -2752,8 +2752,8 @@
    },
    "skills": [
     [
-     "fireDart",
-     3
+     "dart",
+     "v 3, type fire"
     ]
    ],
    "types": [
@@ -3989,7 +3989,8 @@
     ],
     "fights": {
      "mh": 8,
-     "muc": 6
+     "m3": 1,
+     "muc": 8
     }
    },
    "source": "map",
@@ -5620,9 +5621,8 @@
      "ml": 6,
      "m6": 5,
      "mif": 4,
-     "m3": 1,
      "m24": 14,
-     "muc": 7
+     "muc": 5
     }
    },
    "source": "pack",
@@ -6681,7 +6681,7 @@
    "skills": [
     [
      "haste",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -7557,8 +7557,8 @@
    },
    "skills": [
     [
-     "serratedDart",
-     3
+     "dart",
+     "v 3, type serrated"
     ]
    ],
    "types": [
@@ -8545,8 +8545,8 @@
      3
     ],
     [
-     "poisonDart",
-     3
+     "dart",
+     "v 3, type poison"
     ]
    ],
    "types": [
@@ -9037,7 +9037,7 @@
     ],
     [
      "brittle",
-     1
+     "v 1, who foe"
     ]
    ],
    "types": [
@@ -10433,8 +10433,8 @@
      2
     ],
     [
-     "corrode",
-     1
+     "rend",
+     "v 1, when play"
     ]
    ],
    "types": [
@@ -12318,8 +12318,8 @@
    },
    "skills": [
     [
-     "serratedDart",
-     3
+     "dart",
+     "v 3, type serrated"
     ]
    ],
    "types": [
@@ -13682,15 +13682,15 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
+    "attack": 4,
     "health": 6,
     "dmg": "heat",
     "resist": []
    },
    "skills": [
     [
-     "armor",
-     2
+     "corrode",
+     1
     ]
    ],
    "types": [
@@ -14150,7 +14150,7 @@
     ],
     [
      "enfeeble",
-     1
+     "v 1, who foe"
     ]
    ],
    "types": [
@@ -14271,8 +14271,8 @@
      "v 1, lasts lasting"
     ],
     [
-     "swarm",
-     null
+     "blast",
+     "v 1, type poison"
     ]
    ],
    "types": [
@@ -14684,8 +14684,8 @@
      1
     ],
     [
-     "poisonBlast",
-     1
+     "detonate",
+     null
     ]
    ],
    "types": [
@@ -14778,15 +14778,15 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 1,
-    "health": 6,
+    "attack": 2,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "enfeeble",
-     1
+     "brittle",
+     "v 2, when hit"
     ]
    ],
    "types": [
@@ -18438,7 +18438,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcm": 11
+     "mcm": 13
     }
    },
    "source": "pack",
@@ -19497,8 +19497,8 @@
      null
     ],
     [
-     "harbinger",
-     1
+     "carrion",
+     "v 1, kind empower"
     ]
    ],
    "types": [
@@ -22415,8 +22415,8 @@
      1
     ],
     [
-     "petrify",
-     1
+     "stunOnHit",
+     "v 1, kind stone"
     ]
    ],
    "types": [
@@ -24241,7 +24241,7 @@
    "skills": [
     [
      "embolden",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -26804,8 +26804,8 @@
      null
     ],
     [
-     "iceDart",
-     2
+     "dart",
+     "v 2, type ice"
     ]
    ],
    "types": [
@@ -27734,8 +27734,8 @@
      "kind swift"
     ],
     [
-     "shockBlast",
-     1
+     "blast",
+     "v 1, type shock"
     ]
    ],
    "types": [
@@ -29650,7 +29650,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 13,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -31444,12 +31444,12 @@
    },
    "skills": [
     [
-     "electricity",
+     "earthquake",
      2
     ],
     [
-     "earthquake",
-     2
+     "blast",
+     "v 1, type shock"
     ]
    ],
    "types": [
@@ -31561,8 +31561,8 @@
    },
    "skills": [
     [
-     "fireBlast",
-     1
+     "blast",
+     "v 1, type fire"
     ]
    ],
    "types": [
@@ -31814,8 +31814,8 @@
    },
    "skills": [
     [
-     "poisonBlast",
-     1
+     "blast",
+     "v 1, type poison"
     ]
    ],
    "types": [
@@ -31920,8 +31920,8 @@
      3
     ],
     [
-     "poisonArrow",
-     2
+     "arrow",
+     "v 2, type poison"
     ]
    ],
    "types": [
@@ -32900,8 +32900,8 @@
    },
    "skills": [
     [
-     "petrify",
-     1
+     "stunOnHit",
+     "v 1, kind stone"
     ]
    ],
    "types": [
@@ -33512,8 +33512,8 @@
      null
     ],
     [
-     "fireDart",
-     3
+     "dart",
+     "v 3, type fire"
     ]
    ],
    "types": [
@@ -34004,7 +34004,7 @@
     ],
     [
      "haste",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -34604,7 +34604,7 @@
    "skills": [
     [
      "embolden",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -35227,8 +35227,8 @@
      null
     ],
     [
-     "waterBlast",
-     1
+     "blast",
+     "v 1, type water"
     ]
    ],
    "types": [
@@ -37150,7 +37150,7 @@
    "name": "Eurasian Bittern",
    "icon": "🦤",
    "status": "live",
-   "rarity": "common",
+   "rarity": "uncommon",
    "biomes": [
     "swamp"
    ],
@@ -37167,17 +37167,21 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "nocturnal",
+     "intimidate",
      2
     ],
     [
-     "ambush",
+     "enfeeble",
+     "v 1, when hit"
+    ],
+    [
+     "nocturnal",
      2
     ]
    ],
@@ -38177,7 +38181,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -38619,7 +38623,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -38629,12 +38633,12 @@
      null
     ],
     [
-     "thorns",
-     2
-    ],
-    [
      "trigger",
      "onReady→heal 1"
+    ],
+    [
+     "arrow",
+     "v 2, type poison"
     ]
    ],
    "types": [
@@ -39202,8 +39206,8 @@
      null
     ],
     [
-     "paralysisPowder",
-     2
+     "enfeeble",
+     "v 1, who foe"
     ]
    ],
    "types": [
@@ -40639,7 +40643,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 19,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
@@ -40647,6 +40651,10 @@
     [
      "salvage",
      1
+    ],
+    [
+     "trigger",
+     "perTurn→forgeWeapon 1"
     ]
    ],
    "types": [
@@ -41476,8 +41484,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast",
-    "village-keep"
+    "coast"
    ],
    "family": "mollusc",
    "sub": "Mollusc",
@@ -41486,8 +41493,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 4,
-   "firstMap": 29,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -41512,13 +41519,12 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mcm": 5
-    }
+    "fights": {}
    },
    "source": "pack",
+   "enemyOnly": true,
    "why": {
-    "biome": "type Coastal; fights mostly on village-keep",
+    "biome": "type Coastal",
     "family": "species Mollusc",
     "faction": "default"
    }
@@ -42207,7 +42213,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcm": 8
+     "mcm": 9
     }
    },
    "source": "pack",
@@ -42301,7 +42307,7 @@
     ],
     [
      "harden",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -42669,8 +42675,8 @@
      null
     ],
     [
-     "waterBlast",
-     1
+     "blast",
+     "v 1, type water"
     ]
    ],
    "types": [
@@ -42779,7 +42785,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcm": 11
+     "mcm": 12
     }
    },
    "source": "pack",
@@ -43557,8 +43563,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 7,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -43568,8 +43574,8 @@
      null
     ],
     [
-     "shockBlast",
-     1
+     "storm",
+     null
     ]
    ],
    "types": [
@@ -43580,7 +43586,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msn": 12
+     "msn": 8
     }
    },
    "source": "pack",
@@ -44179,12 +44185,12 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 3,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 9,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -44194,8 +44200,8 @@
      null
     ],
     [
-     "poisonArrow",
-     2
+     "poisonBarbs",
+     1
     ]
    ],
    "types": [
@@ -45554,8 +45560,8 @@
    },
    "skills": [
     [
-     "serratedArrow",
-     2
+     "arrow",
+     "v 2, type serrated"
     ]
    ],
    "types": [
@@ -45608,8 +45614,8 @@
      null
     ],
     [
-     "serratedArrow",
-     2
+     "arrow",
+     "v 2, type serrated"
     ]
    ],
    "types": [
@@ -46049,7 +46055,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcm": 12
+     "mcm": 13
     }
    },
    "source": "pack",
@@ -47417,7 +47423,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msn": 17
+     "msn": 18
     }
    },
    "source": "pack",
@@ -48105,7 +48111,7 @@
     "home": [],
     "fights": {
      "mdd": 12,
-     "msn": 12
+     "msn": 13
     }
    },
    "source": "pack",
@@ -48256,8 +48262,8 @@
      "1/0"
     ],
     [
-     "poisonDart",
-     3
+     "dart",
+     "v 3, type poison"
     ]
    ],
    "types": [
@@ -50329,7 +50335,7 @@
     ],
     [
      "harden",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -50498,8 +50504,8 @@
      null
     ],
     [
-     "fireBlast",
-     1
+     "blast",
+     "v 1, type fire"
     ],
     [
      "refining",
@@ -50825,8 +50831,8 @@
    },
    "skills": [
     [
-     "iceDart",
-     2
+     "dart",
+     "v 2, type ice"
     ]
    ],
    "types": [
@@ -50878,7 +50884,7 @@
     ],
     [
      "brittle",
-     1
+     "v 1, who foe"
     ]
    ],
    "types": [
@@ -50974,7 +50980,7 @@
    "skills": [
     [
      "embolden",
-     1
+     "v 1, who ally"
     ]
    ],
    "types": [
@@ -54394,8 +54400,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 1,
-    "health": 11,
+    "attack": 2,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -54423,12 +54429,12 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.83
+     "health": 1
     },
     "N": 18.1,
     "N2": 57.15,
     "x1": 14,
-    "x2": 11,
+    "x2": 16,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54438,13 +54444,13 @@
      },
      "cost": 1,
      "wait": 0,
-     "attack": 1,
+     "attack": 2,
      "health": 9
     },
     "baseSkills": [
      [
-      "enfeeble",
-      1
+      "brittle",
+      "v 2, when hit"
      ]
     ],
     "map": "mpd",
@@ -55167,8 +55173,8 @@
     },
     "baseSkills": [
      [
-      "poisonBlast",
-      1
+      "blast",
+      "v 1, type poison"
      ]
     ],
     "map": "m11",
@@ -55253,8 +55259,8 @@
     },
     "baseSkills": [
      [
-      "fireDart",
-      3
+      "dart",
+      "v 3, type fire"
      ]
     ],
     "map": "m11",
@@ -55496,7 +55502,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.15
+     "health": 1.25
     },
     "N": 27.11,
     "N2": 128.21,
@@ -59185,8 +59191,8 @@
    "body": {
     "cost": 2,
     "wait": 3,
-    "attack": 6,
-    "health": 13,
+    "attack": 5,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
@@ -59213,13 +59219,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 1.44
+     "attack": 1.25,
+     "health": 1.6
     },
     "N": 39.38,
     "N2": 270.53,
     "x1": 31,
-    "x2": 78,
+    "x2": 80,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -59238,8 +59244,8 @@
       null
      ],
      [
-      "poisonArrow",
-      2
+      "poisonBarbs",
+      1
      ]
     ],
     "map": "mj",
@@ -61523,8 +61529,8 @@
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 3,
-    "health": 16,
+    "attack": 4,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -61551,13 +61557,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 1.6
+     "attack": 2,
+     "health": 2.17
     },
     "N": 31.71,
     "N2": 175.41,
     "x1": 25,
-    "x2": 48,
+    "x2": 52,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -61568,15 +61574,19 @@
      "cost": 2,
      "wait": 2,
      "attack": 4,
-     "health": 17
+     "health": 12
     },
     "baseSkills": [
      [
-      "nocturnal",
+      "intimidate",
       2
      ],
      [
-      "ambush",
+      "enfeeble",
+      "v 1, when hit"
+     ],
+     [
+      "nocturnal",
       2
      ]
     ],
@@ -62923,8 +62933,8 @@
     },
     "baseSkills": [
      [
-      "iceDart",
-      2
+      "dart",
+      "v 2, type ice"
      ]
     ],
     "map": "m22",
@@ -63196,7 +63206,7 @@
      ],
      [
       "brittle",
-      1
+      "v 1, who foe"
      ]
     ],
     "map": "m22",

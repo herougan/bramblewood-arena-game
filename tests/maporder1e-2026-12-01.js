@@ -88,11 +88,11 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
 
 // ================= 5. cards =================
 { const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
-  ok(by['wolfsbane-harrier'] && by['wolfsbane-harrier'].effects.wound === 2, '5. Wolfsbane Harrier (Wound 2)');
+  ok(by['wolfsbane-harrier'] && (by['wolfsbane-harrier'].effects.wound === 2 || require('./lib/redesign.js').skmap1Swapped('wolfsbane-harrier', 'wound')), '5. Wolfsbane Harrier (Wound 2; 2026-12-12 SKMAP1-CARDS: or Pack, its dated plan line)');
   // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25, "skills not left at 1") raised skill numbers off 1 (the Digger's Excavate 1 -> 2) and trimmed cards to 3 skills
   const sh1 = id=> /2026-12-03 \(SHAPE1 reshape/.test((by[id] || {}).creatorNote || '');
   ok(by['naked-mole-rat-digger'] && (by['naked-mole-rat-digger'].effects.excavate === 1 || (by['naked-mole-rat-digger'].effects.excavate > 1 && sh1('naked-mole-rat-digger'))), '5. Naked Mole-rat Digger (Excavate 1; more since SHAPE1)');
-  ok(by['stonedrop-vulture'].effects.crack === 2, "5. Stonedrop Vulture's drop carries Crack 2");
+  ok(by['stonedrop-vulture'].effects.crack === 2 || require('./lib/redesign.js').skmap1Swapped('stonedrop-vulture', 'crack'), "5. Stonedrop Vulture's drop carries Crack 2 (2026-12-12 SKMAP1-CARDS: Crack is on no list, its dated plan line)");
   const ids = cards.map(c=> c.numericId).filter(x=> x != null); ok(new Set(ids).size === ids.length, '5. numericIds unique');
   const P = J('docs/balance/maporder1d/pending-budget-2026-12-01.json'); ok(!P.cards.length, '5. no card waits in pending-budget-2026-12-01.json');
   ok(!/maporder1d', 'pending-budget/.test(rd('tools/lib_map_pools.js')), '5. its reader is gone');

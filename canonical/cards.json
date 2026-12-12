@@ -153,7 +153,10 @@
           "sub": "random"
         }
       ],
-      "harbinger": 1
+      "carrion": {
+        "v": 1,
+        "kind": "empower"
+      }
     },
     "levelBonus": {
       "4": {
@@ -1163,7 +1166,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 14,
+    "health": 13,
     "flavor": "Strapped into leather barding before it could properly walk. Hasn\u2019t stopped since.",
     "effects": {
       "guardian": true
@@ -1185,7 +1188,7 @@
       "Canid"
     ],
     "animal": "dog",
-    "creatorNote": "2026-10-19 (card pass, package CB): 4/12 -> 3/12 (above its rare band (52-75%); 91.3% -> 68.3% at 400 games, band 52-75%). 2026-10-19 retune (v5 L/10): was 3/12 (well under: 2A+H+S 51.1% -> 67.7% of N 36.17). 2026-10-19 halve (BF5): was 4/16. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/7. 2026-10-21 human pass I (owner's hub skill costs): 3/12 -> 3/10. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 3/10 -> 3/12. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/12 -> 3/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 3/14 -> 3/15. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Guardian, Overwhelm (was {}); Health 15 -> 14 (SKILLVAR1-2 a); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/14 -> 3/14 (Level 10 4/18 -> 4/18); wall (Guardian / Taunt): up to 1 : 5; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 105%! L3 98% L10 103%!. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Stampede is on no list (placed on The River Fort) (effects {\"guardian\": true, \"overwhelm\": true} -> {\"guardian\": true}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mrf list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 3/14 -> 3/17 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 3/17 -> 3/18 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): card power 50 (rare band 52-75) with no room inside the budget band: re-ranked uncommon (effects {\"guardian\": true} -> {\"guardian\": true}; rarity uncommon). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 104%! L3 97% L10 99% -> L1 93% L3 86% L10 90%; 3/18 -> 2/18 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 2/18 -> 3/16 (between the two measured lines (card power)). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): back to Rare (the card pass record of 10-19 reads it in the Rare band) (effects {\"guardian\": true} -> {\"guardian\": true}; rarity rare). 2026-12-12 (SKMAP1-CARDS, card power): 3/16 -> 4/16 (inside the Rare band (card power)). 2026-12-12 (SKMAP1-CARDS, card power): 4/16 -> 4/14 (inside the Rare band and the budget band).",
+    "creatorNote": "2026-10-19 (card pass, package CB): 4/12 -> 3/12 (above its rare band (52-75%); 91.3% -> 68.3% at 400 games, band 52-75%). 2026-10-19 retune (v5 L/10): was 3/12 (well under: 2A+H+S 51.1% -> 67.7% of N 36.17). 2026-10-19 halve (BF5): was 4/16. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/7. 2026-10-21 human pass I (owner's hub skill costs): 3/12 -> 3/10. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 3/10 -> 3/12. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/12 -> 3/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 3/14 -> 3/15. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Guardian, Overwhelm (was {}); Health 15 -> 14 (SKILLVAR1-2 a); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/14 -> 3/14 (Level 10 4/18 -> 4/18); wall (Guardian / Taunt): up to 1 : 5; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 105%! L3 98% L10 103%!. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Stampede is on no list (placed on The River Fort) (effects {\"guardian\": true, \"overwhelm\": true} -> {\"guardian\": true}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mrf list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 3/14 -> 3/17 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 3/17 -> 3/18 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): card power 50 (rare band 52-75) with no room inside the budget band: re-ranked uncommon (effects {\"guardian\": true} -> {\"guardian\": true}; rarity uncommon). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 104%! L3 97% L10 99% -> L1 93% L3 86% L10 90%; 3/18 -> 2/18 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 2/18 -> 3/16 (between the two measured lines (card power)). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): back to Rare (the card pass record of 10-19 reads it in the Rare band) (effects {\"guardian\": true} -> {\"guardian\": true}; rarity rare). 2026-12-12 (SKMAP1-CARDS, card power): 3/16 -> 4/16 (inside the Rare band (card power)). 2026-12-12 (SKMAP1-CARDS, card power): 4/16 -> 4/14 (inside the Rare band and the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 4/14 -> 4/13 (a line of its own (no twin of another card, tests/content12), inside its band).",
     "levelBonus": {
       "4": {
         "health": 1
@@ -1456,7 +1459,10 @@
     ],
     "animal": "macaque",
     "effects": {
-      "fireDart": 3
+      "dart": {
+        "v": 3,
+        "type": "fire"
+      }
     },
     "creatorNote": "2026-10-19 (card pass, package CB): 2/10 -> 2/4 (above its rare band (52-75%); the nearest budget-legal step, toward the band; the owner's open call (action items: \"only fix found is 2/10 -> 2/4\"); 2/4 measured 75.5% at 400 games (1/5 78.8%, 2/5 85.5%, 1/6 88.3%); 100% -> 75.5% at 400 games, band 52-75%). 2026-10-19 halve (BF5): was 2/4 (owner call: its skills don't fit the halved N; halved in proportion). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/2 -> 4/4. 2026-11-18 LVL10 (owner 21:22): snipe from Level 2; Level 1 re-fit 4/4 -> 4/5. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Siege 1, Snipe 1 (was {\"siege\":1} + {\"2\":{\"snipe\":1}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves m5 (Map 17) cards for Marula Monkey (BIOAUDIT1 biome fit: Macaques are Asian monkeys; the vervet is the savanna monkey). 2026-12-02 (BIOAUDIT1): takes Mole Cricket Megaphone's place on m22 (Map 28) and its reward m22 22-8 (biome fit, BIOAUDIT1 owner 12-02 00:27 standing order); source was {\"kind\":\"pack\",\"tier\":3,\"map\":\"my\"}. 2026-11-02 BAL9 rewards: reward slot m22:22-8 released (first listed on my (Map 18), not m22); now a basic-pack card 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/5 -> 3/8 (Level 10 4/9 -> 3/11); snipe 1, L10 2 -> 2, L7 3; use L1 78% L3 73% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/11 (Level 10 3/11 -> 4/14); use L1 78% L3 73% L10 74% -> L1 90% L3 95% L10 92%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 104%! L3 110%! L10 106%! -> L1 91% L3 97% L10 96%; 3/11 -> 3/8 (skills and their levels kept). 2026-12-06 (BIOME2-C): moved: Canopy leaves for Rimefire Springs (28), where it is already a Special: snow monkeys bathe in hot springs. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Fire Dart carrier of Rimefire Springs (hot-spring macaques hurl hot pebbles) (effects {\"siege\": 1, \"snipe\": 2} -> {\"fireDart\": 3}). 2026-12-12 (SKMAP1-CARDS, card power): 3/8 -> 2/7 (into its rarity band (card power) inside the budget band).",
     "levelBonus": {
@@ -5008,7 +5014,10 @@
     "attack": 4,
     "health": 13,
     "effects": {
-      "haste": 1
+      "haste": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "flavor": "Carried a squire into three skirmishes before the squire caught up to it in nerve.",
     "locked": true,
@@ -5840,7 +5849,10 @@
     "attack": 3,
     "health": 8,
     "effects": {
-      "serratedDart": 3
+      "dart": {
+        "v": 3,
+        "type": "serrated"
+      }
     },
     "flavor": "Doesn't wait to be grabbed. Fires first and rolls into a ball to think it over later.",
     "locked": true,
@@ -6728,7 +6740,10 @@
     ],
     "effects": {
       "poison": 3,
-      "poisonDart": 3
+      "dart": {
+        "v": 3,
+        "type": "poison"
+      }
     },
     "flavor": "Small, bright, and a genuinely terrible idea to lick.",
     "locked": true,
@@ -6846,7 +6861,7 @@
       "Megafauna"
     ],
     "animal": "giraffe",
-    "creatorNote": "2026-10-19 halve (BF5): was 4/20. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/12 -> 2/11. 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): 2/11 -> 4/11; budget fill 70% -> 89.2% at its level, power -17 (docs/balance/cardpow2-2026-11-18.md). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Reach, Pounce 3; by L5 Mighty (was {\"mighty\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/11 -> 4/11 (Level 10 4/14 -> 4/13); use L1 91% L3 88% L10 96%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 4/11 -> 4/11 (Level 10 4/13 -> 4/13); pounce 3, L4 4, L8 6, L10 7 -> 3, L4 4, L8 5, L10 6 (range 1-6); use L1 91% L3 88% L10 96% -> L1 91% L3 88% L10 94%. 2026-12-06 (NAME1): first sighting of giraffe; was Acacia Giraffe. 2026-12-11 (RD10, RD9's cards past cap 1 fitted under the measured skill prices, tools/rd10/prices_2026_12_11.json): Pounce 4 5.27 -> 5.63 put Level 5 (Mighty arrives) 0.13 past N(5): the Level 2 Health step moves to Level 6, the first level it fits (the LVL10 rule); Levels 1 and 6-10 unchanged; use L1 92% L3 89% L10 96% -> L1 92% L3 86% L10 96%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Reach is on no list: Mighty instead (a giraffe's neck swing) (effects {\"pounce\": 3, \"reach\": true} -> {\"mighty\": true, \"pounce\": 3}). 2026-12-12 (SKMAP1-CARDS, card power): 4/11 -> 4/9 (inside the budget tests (T.budget 104% at 4/11)).",
+    "creatorNote": "2026-10-19 halve (BF5): was 4/20. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/12 -> 2/11. 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): 2/11 -> 4/11; budget fill 70% -> 89.2% at its level, power -17 (docs/balance/cardpow2-2026-11-18.md). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Reach, Pounce 3; by L5 Mighty (was {\"mighty\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/11 -> 4/11 (Level 10 4/14 -> 4/13); use L1 91% L3 88% L10 96%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 4/11 -> 4/11 (Level 10 4/13 -> 4/13); pounce 3, L4 4, L8 6, L10 7 -> 3, L4 4, L8 5, L10 6 (range 1-6); use L1 91% L3 88% L10 96% -> L1 91% L3 88% L10 94%. 2026-12-06 (NAME1): first sighting of giraffe; was Acacia Giraffe. 2026-12-11 (RD10, RD9's cards past cap 1 fitted under the measured skill prices, tools/rd10/prices_2026_12_11.json): Pounce 4 5.27 -> 5.63 put Level 5 (Mighty arrives) 0.13 past N(5): the Level 2 Health step moves to Level 6, the first level it fits (the LVL10 rule); Levels 1 and 6-10 unchanged; use L1 92% L3 89% L10 96% -> L1 92% L3 86% L10 96%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Reach is on no list: Mighty instead (a giraffe's neck swing) (effects {\"pounce\": 3, \"reach\": true} -> {\"mighty\": true, \"pounce\": 3}). 2026-12-12 (SKMAP1-CARDS, card power): 4/11 -> 4/9 (inside the budget tests (T.budget 104% at 4/11)). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Mighty is printed now (Level 1): no second Mighty at Level 5 (effects {\"mighty\": true, \"pounce\": 3} -> {\"mighty\": true, \"pounce\": 3}).",
     "levelBonus": {
       "4": {
         "skills": {
@@ -6870,11 +6885,7 @@
         }
       }
     },
-    "levelSkills": {
-      "5": {
-        "mighty": true
-      }
-    }
+    "levelSkills": {}
   },
   {
     "id": "savanna-cheetah",
@@ -7187,7 +7198,10 @@
     "effects": {
       "evasive": true,
       "pounce": 2,
-      "brittle": 1
+      "brittle": {
+        "v": 1,
+        "who": "foe"
+      }
     },
     "flavor": "White on white on white, gone before you register the crunch of snow.",
     "locked": true,
@@ -8488,7 +8502,10 @@
     ],
     "effects": {
       "poison": 2,
-      "corrode": 1
+      "rend": {
+        "v": 1,
+        "when": "play"
+      }
     },
     "flavor": "Glass-edged and doubly unkind about it.",
     "locked": true,
@@ -8506,13 +8523,21 @@
       "map": "m3"
     },
     "art": "data:image/png;base64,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",
-    "creatorNote": "2026-10-19 halve (BF5): was 2/10. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 4/4. 2026-11-02 BAL9 rewards: reward slot md:18-5 released (first listed on m3 (Map 19), not md); now a basic-pack card 2026-11-18 LVL10 (owner 21:22): armor from Level 5; Level 1 re-fit 4/4 -> 5/4. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Venomous 1, Armor 1 (was {\"poison\":2} + {\"5\":{\"armor\":2}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): takes Fire Salamander's place on m3 (Map 29) (biome fit, BIOAUDIT1, owner 12-02 00:27 standing order); source record {\"kind\":\"pack\",\"tier\":3} -> {\"kind\":\"pack\",\"tier\":4,\"map\":\"m3\"}. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/4 -> 3/8 (Level 10 5/9 -> 4/10); poison 1, L4 2, L10 3 -> 2, L10 3; armor 1 -> 2, L7 3; use L1 88% L3 82% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/9 (Level 10 4/10 -> 4/12); use L1 88% L3 82% L10 87% -> L1 91% L3 92% L10 93%. 2026-12-05 (SKDIST3): Armor leaves; Venomous + \u2b06\ufe0f Rend (Map 29 premiere). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Corrode carrier of Ashen Spurn (an obsidian sting strips armor) (effects {\"poison\": 2, \"rend\": {\"v\": 1, \"when\": \"play\"}} -> {\"corrode\": 1, \"poison\": 2}).",
+    "creatorNote": "2026-10-19 halve (BF5): was 2/10. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 4/4. 2026-11-02 BAL9 rewards: reward slot md:18-5 released (first listed on m3 (Map 19), not md); now a basic-pack card 2026-11-18 LVL10 (owner 21:22): armor from Level 5; Level 1 re-fit 4/4 -> 5/4. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Venomous 1, Armor 1 (was {\"poison\":2} + {\"5\":{\"armor\":2}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): takes Fire Salamander's place on m3 (Map 29) (biome fit, BIOAUDIT1, owner 12-02 00:27 standing order); source record {\"kind\":\"pack\",\"tier\":3} -> {\"kind\":\"pack\",\"tier\":4,\"map\":\"m3\"}. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/4 -> 3/8 (Level 10 5/9 -> 4/10); poison 1, L4 2, L10 3 -> 2, L10 3; armor 1 -> 2, L7 3; use L1 88% L3 82% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/9 (Level 10 4/10 -> 4/12); use L1 88% L3 82% L10 87% -> L1 91% L3 92% L10 93%. 2026-12-05 (SKDIST3): Armor leaves; Venomous + \u2b06\ufe0f Rend (Map 29 premiere). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Corrode carrier of Ashen Spurn (an obsidian sting strips armor) (effects {\"poison\": 2, \"rend\": {\"v\": 1, \"when\": \"play\"}} -> {\"corrode\": 1, \"poison\": 2}). 2026-12-12 (SKMAP1-CARDS): its On Play Rend back (SKDIST2-1 form card), Corrode moved to the Basalt Boar.",
     "levelBonus": {
       "3": {
         "health": 2
       },
       "4": {
         "health": 1
+      },
+      "7": {
+        "skills": {
+          "rend": {
+            "v": 2,
+            "when": "play"
+          }
+        }
       },
       "10": {
         "attack": 1,
@@ -10234,7 +10259,10 @@
       "Porcupine"
     ],
     "effects": {
-      "serratedDart": 3
+      "dart": {
+        "v": 3,
+        "type": "serrated"
+      }
     },
     "flavor": "Curls into a ball. The ball has opinions about being kicked.",
     "dmgType": "physical",
@@ -11776,10 +11804,10 @@
     "icon": "\ud83d\udc17",
     "cost": 1,
     "wait": 1,
-    "attack": 3,
+    "attack": 4,
     "health": 6,
     "effects": {
-      "armor": 2
+      "corrode": 1
     },
     "archetypes": [
       "Volcanic",
@@ -11796,7 +11824,7 @@
     ],
     "animal": "boar",
     "art": "data:image/png;base64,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",
-    "creatorNote": "2026-10-18 (balance pass 2): 4/20 -> 2/20, Lumber 2 -> 1 (below its band (35-60%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 2/20 to land in its band; 25% -> 40% at 40 games). 2026-10-19 (card pass, package CB): source: 20-A-5 Scorched Boars (elite, Eye of the Volcano) (it fights there (its namesake fight); 6 fight(s) field it). 2026-10-19 halve (BF5): was 2/20. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Recoil 1, Armor 1, Overwhelm (was {\"armor\":1,\"recoil\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/15 -> 3/11 (Level 10 3/19 -> 4/15); armor 1, L7 2 -> 2, L7 3; use L1 84% L3 78% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 4/11 (Level 10 4/15 -> 4/16); use L1 84% L3 78% L10 86% -> L1 95% L3 89% L10 89%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 102%! L3 95% L10 96% -> L1 98% L3 91% L10 93%; 4/11 -> 4/10 (skills and their levels kept). 2026-12-06 (NAME1): first sighting of boar; was Basalt Boar. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Stampede and Recoil are on no list (effects {\"armor\": 2, \"overwhelm\": true, \"recoil\": 1} -> {\"armor\": 2}). 2026-12-12 (SKMAP1-CARDS, card power): 4/10 -> 3/6 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-18 (balance pass 2): 4/20 -> 2/20, Lumber 2 -> 1 (below its band (35-60%) at 2 Lumber whatever its stats; owner 2026-10-18: high Lumber shouldn't be normal; then 2/20 to land in its band; 25% -> 40% at 40 games). 2026-10-19 (card pass, package CB): source: 20-A-5 Scorched Boars (elite, Eye of the Volcano) (it fights there (its namesake fight); 6 fight(s) field it). 2026-10-19 halve (BF5): was 2/20. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/10. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Recoil 1, Armor 1, Overwhelm (was {\"armor\":1,\"recoil\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/15 -> 3/11 (Level 10 3/19 -> 4/15); armor 1, L7 2 -> 2, L7 3; use L1 84% L3 78% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 4/11 (Level 10 4/15 -> 4/16); use L1 84% L3 78% L10 86% -> L1 95% L3 89% L10 89%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 102%! L3 95% L10 96% -> L1 98% L3 91% L10 93%; 4/11 -> 4/10 (skills and their levels kept). 2026-12-06 (NAME1): first sighting of boar; was Basalt Boar. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Stampede and Recoil are on no list (effects {\"armor\": 2, \"overwhelm\": true, \"recoil\": 1} -> {\"armor\": 2}). 2026-12-12 (SKMAP1-CARDS, card power): 4/10 -> 3/6 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Corrode carrier of Ashen Spurn (basalt-sharp tusks strip armor) (effects {\"armor\": 2} -> {\"corrode\": 1}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 55% L3 51% L10 55% -> L1 66% L3 62% L10 64%; 3/6 -> 4/6 (skills and their levels kept).",
     "source": {
       "kind": "pack",
       "tier": 5,
@@ -11807,10 +11835,7 @@
         "health": 2
       },
       "7": {
-        "health": 1,
-        "skills": {
-          "armor": 3
-        }
+        "health": 1
       },
       "10": {
         "health": 2
@@ -12210,7 +12235,10 @@
       "flying": true,
       "nocturnal": true,
       "paralysisPowder": 2,
-      "enfeeble": 1
+      "enfeeble": {
+        "v": 1,
+        "who": "foe"
+      }
     },
     "dmgType": "poison",
     "archetypes": [
@@ -12313,7 +12341,10 @@
         "v": 1,
         "lasts": "lasting"
       },
-      "swarm": true
+      "blast": {
+        "v": 1,
+        "type": "poison"
+      }
     },
     "dmgType": "heat",
     "archetypes": [
@@ -12335,7 +12366,7 @@
       "tier": 4,
       "map": "m3"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 20-B-1 Cinder Slopes (skirmish, Volcano Lair) (it fights there (its namesake fight); 2 fight(s) field it). 2026-10-19 halve (BF5): was 4/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/2. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/5. 2026-10-21 human pass I (owner's hub skill costs): 3/4 -> 3/3. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Daunt 1, Swarm (was {\"flying\":true,\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves m22 (Map 28) cards for Ashwing Ptarmigan (BIOAUDIT1 biome fit: Hornets in a snow crater are weak). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/3 -> 2/6 (Level 10 4/7 -> 3/10); use L1 76% L3 71% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 3/8 (Level 10 3/10 -> 3/12); weaken 1, L4 2, L7 3, L10 4 -> 1, L7 2, L10 3 (range 1-3); use L1 76% L3 71% L10 85% -> L1 98% L3 92% L10 91%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 106%! L3 99% L10 98% -> L1 96% L3 90% L10 90%; 3/8 -> 3/6 (skills and their levels kept). 2026-12-06 (NAME1): first sighting of hornet; was Cinder Hornet.",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 20-B-1 Cinder Slopes (skirmish, Volcano Lair) (it fights there (its namesake fight); 2 fight(s) field it). 2026-10-19 halve (BF5): was 4/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/2. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/5. 2026-10-21 human pass I (owner's hub skill costs): 3/4 -> 3/3. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Daunt 1, Swarm (was {\"flying\":true,\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}}); levelBonus re-fit (LVL10 generator). 2026-12-02 (BIOAUDIT1): leaves m22 (Map 28) cards for Ashwing Ptarmigan (BIOAUDIT1 biome fit: Hornets in a snow crater are weak). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/3 -> 2/6 (Level 10 4/7 -> 3/10); use L1 76% L3 71% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 3/8 (Level 10 3/10 -> 3/12); weaken 1, L4 2, L7 3, L10 4 -> 1, L7 2, L10 3 (range 1-3); use L1 76% L3 71% L10 85% -> L1 98% L3 92% L10 91%. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 106%! L3 99% L10 98% -> L1 96% L3 90% L10 90%; 3/8 -> 3/6 (skills and their levels kept). 2026-12-06 (NAME1): first sighting of hornet; was Cinder Hornet. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Poison Blast carrier of Ashen Spurn (a toxic hornet; the Bogfire Newt keeps its Detonate) (effects {\"daunt\": {\"lasts\": \"lasting\", \"v\": 1}, \"flying\": true, \"swarm\": true} -> {\"daunt\": {\"lasts\": \"lasting\", \"v\": 1}, \"flying\": true, \"poisonBlast\": 1}).",
     "levelBonus": {
       "4": {
         "health": 1
@@ -12824,7 +12855,7 @@
     ],
     "effects": {
       "poison": 1,
-      "poisonBlast": 1
+      "detonate": true
     },
     "flavor": "Its skin glows where the venom pools. Touch it twice and the glow goes off.",
     "dmgType": "physical",
@@ -12834,7 +12865,7 @@
     "test": false,
     "numericId": 1275,
     "uuid": "0cc09502-0acd-5d97-8c3e-aa9c0c07504d",
-    "creatorNote": "2026-10-19 (package GI, owner 00:19: \"After running through the ideas, create what you want to create\"): POOL example for a new skill (docs/gameplay-ideas-built-2026-10-19.md), not live until placed from Admin's Pool cards filter. Poison 1 + Detonate: each hit cashes in the Poison already there, then adds 1. Sable Swampmire (6). Budget v3 at Level 1, uncommon, Wait 1, Lumber 0: N = 30.5; S = 2 (poison 1, detonate 1); 2A+H+S = 23 < 30.5 and A*H+S = 54 < (N/3)^2 = 103.36. Not measured in fights yet (the balance phase). 2026-10-19 (package TH): measured before placing it, 100% at 4/13 (over the uncommon band 45-68%); now 1/13: Measured 60.8% over 120 games (card_balance.js yardstick). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9504) as the 6-5 reward: GI: Detonate on the Venomlord's poison. 2026-10-19 retune (v5 L/10): was 1/13 (well under: 2A+H+S 58.9% -> 65.4% of N 30.79). 2026-10-19 halve (BF5): was 1/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-21 human pass I (owner's hub skill costs): 1/11 -> 1/12. 2026-10-24 EN5 re-fit (Bleed / Poison by the measured curve, Bloom's chain, new skills): 1/12 -> 1/11. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/10 -> 2/7 (Level 10 1/13 -> 3/8); use L1 82% L3 76% L10 84%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/8 (Level 10 3/8 -> 3/10); use L1 82% L3 76% L10 84% -> L1 87% L3 95% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Poison Blast carrier of Ashen Spurn (toxic vents) (effects {\"detonate\": true, \"poison\": 1} -> {\"poison\": 1, \"poisonBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/4 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 2/4 -> 2/8 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-19 (package GI, owner 00:19: \"After running through the ideas, create what you want to create\"): POOL example for a new skill (docs/gameplay-ideas-built-2026-10-19.md), not live until placed from Admin's Pool cards filter. Poison 1 + Detonate: each hit cashes in the Poison already there, then adds 1. Sable Swampmire (6). Budget v3 at Level 1, uncommon, Wait 1, Lumber 0: N = 30.5; S = 2 (poison 1, detonate 1); 2A+H+S = 23 < 30.5 and A*H+S = 54 < (N/3)^2 = 103.36. Not measured in fights yet (the balance phase). 2026-10-19 (package TH): measured before placing it, 100% at 4/13 (over the uncommon band 45-68%); now 1/13: Measured 60.8% over 120 games (card_balance.js yardstick). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9504) as the 6-5 reward: GI: Detonate on the Venomlord's poison. 2026-10-19 retune (v5 L/10): was 1/13 (well under: 2A+H+S 58.9% -> 65.4% of N 30.79). 2026-10-19 halve (BF5): was 1/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-21 human pass I (owner's hub skill costs): 1/11 -> 1/12. 2026-10-24 EN5 re-fit (Bleed / Poison by the measured curve, Bloom's chain, new skills): 1/12 -> 1/11. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/10 -> 2/7 (Level 10 1/13 -> 3/8); use L1 82% L3 76% L10 84%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 2/8 (Level 10 3/8 -> 3/10); use L1 82% L3 76% L10 84% -> L1 87% L3 95% L10 92%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Poison Blast carrier of Ashen Spurn (toxic vents) (effects {\"detonate\": true, \"poison\": 1} -> {\"poison\": 1, \"poisonBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/4 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 2/4 -> 2/8 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS): its own skills back (a thematic example card / the game's Storm card, pinned by the tests); it stays on its new list.",
     "art": "data:image/png;base64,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",
     "source": {
       "kind": "pack",
@@ -12903,8 +12934,8 @@
     "icon": "\ud83e\udd8b",
     "cost": 0,
     "wait": 0,
-    "attack": 1,
-    "health": 6,
+    "attack": 2,
+    "health": 8,
     "rarity": "common",
     "species": [
       "Insect"
@@ -12915,7 +12946,10 @@
       "Desert"
     ],
     "effects": {
-      "enfeeble": 1
+      "brittle": {
+        "v": 2,
+        "when": "hit"
+      }
     },
     "flavor": "Its wing dust settles like powdered glass. Whatever it touches starts to ring when struck.",
     "dmgType": "physical",
@@ -12925,7 +12959,7 @@
     "test": false,
     "numericId": 1317,
     "uuid": "fa87516a-72d7-5ee4-a319-c7c7577b2beb",
-    "creatorNote": "2026-10-19 (package GI, owner 00:19: \"After running through the ideas, create what you want to create\"): POOL example for a new skill (docs/gameplay-ideas-built-2026-10-19.md), not live until placed from Admin's Pool cards filter. Brittle 2: gives Shatter a desert job (the Glass Dunes, 18), next to the Glass-storm. Budget v3 at Level 1, common, Wait 0, Lumber 0: N = 23; S = 1 (brittle 1); 2A+H+S = 16 < 23 and A*H+S = 28 < (N/3)^2 = 58.78. Not measured in fights yet (the balance phase). 2026-10-19 (package TH): measured before placing it, 100% at 3/9 (over the common band 35-60%); now 2/6: Measured 50.8% over 120 games (card_balance.js yardstick). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9506) as the 18-5 reward: GI: Brittle beside the Obsidian Scorpions and the Glass-storm (Glass job for Shatter). 2026-10-19 retune (v5 L/10): was 2/6 (well under: 2A+H+S 48.1% -> 67.7% of N 25.52). 2026-10-19 halve (BF5): was 3/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/7 -> 2/8. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 2/11 -> 3/8); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 133%! L3 123%! L10 115%!. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Embrittle written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Embrittle gives its tokens every turn now. No change in play or price. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Enfeeble carrier of Eyrie Heights (thin air), placed from no list (effects {\"brittle\": {\"v\": 2, \"when\": \"hit\"}} -> {\"enfeeble\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the m10 list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 1/6 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-19 (package GI, owner 00:19: \"After running through the ideas, create what you want to create\"): POOL example for a new skill (docs/gameplay-ideas-built-2026-10-19.md), not live until placed from Admin's Pool cards filter. Brittle 2: gives Shatter a desert job (the Glass Dunes, 18), next to the Glass-storm. Budget v3 at Level 1, common, Wait 0, Lumber 0: N = 23; S = 1 (brittle 1); 2A+H+S = 16 < 23 and A*H+S = 28 < (N/3)^2 = 58.78. Not measured in fights yet (the balance phase). 2026-10-19 (package TH): measured before placing it, 100% at 3/9 (over the common band 35-60%); now 2/6: Measured 50.8% over 120 games (card_balance.js yardstick). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9506) as the 18-5 reward: GI: Brittle beside the Obsidian Scorpions and the Glass-storm (Glass job for Shatter). 2026-10-19 retune (v5 L/10): was 2/6 (well under: 2A+H+S 48.1% -> 67.7% of N 25.52). 2026-10-19 halve (BF5): was 3/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/7 -> 2/8. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 2/11 -> 3/8); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 133%! L3 123%! L10 115%!. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Embrittle written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Embrittle gives its tokens every turn now. No change in play or price. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Enfeeble carrier of Eyrie Heights (thin air), placed from no list (effects {\"brittle\": {\"v\": 2, \"when\": \"hit\"}} -> {\"enfeeble\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the m10 list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 1/6 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS): its own skills back (a thematic example card / the game's Storm card, pinned by the tests); it stays on its new list.",
     "art": "data:image/png;base64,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",
     "source": {
       "kind": "pack",
@@ -20343,7 +20377,10 @@
     "wait": 0,
     "effects": {
       "flying": true,
-      "harbinger": 1
+      "carrion": {
+        "v": 1,
+        "kind": "empower"
+      }
     },
     "dmgType": "physical",
     "resist": [],
@@ -23909,7 +23946,10 @@
     "flavor": "A car-sized shell on short legs. It does not run, and nothing it has met has needed it to.",
     "effects": {
       "armor": 1,
-      "petrify": 1
+      "stunOnHit": {
+        "v": 1,
+        "kind": "stone"
+      }
     },
     "wait": 3,
     "cost": 2,
@@ -25963,7 +26003,10 @@
     ],
     "animal": "elk",
     "effects": {
-      "embolden": 1
+      "embolden": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "flavor": "An elk from before the ice. Its antlers are wider than your fort and twice as old.",
     "numericId": 500,
@@ -28723,7 +28766,10 @@
     ],
     "effects": {
       "evasive": true,
-      "iceDart": 2
+      "dart": {
+        "v": 2,
+        "type": "ice"
+      }
     },
     "flavor": "White as the snow, except for the tail, which it cannot do anything about.",
     "dmgType": "physical",
@@ -29963,7 +30009,10 @@
       "speed": {
         "kind": "swift"
       },
-      "shockBlast": 1
+      "blast": {
+        "v": 1,
+        "type": "shock"
+      }
     },
     "dmgType": "physical",
     "resist": [],
@@ -32105,7 +32154,7 @@
     "wait": 1,
     "attack": 2,
     "flavor": "It sprays glue when it hunts, and something worse when it is hurt.",
-    "health": 13,
+    "health": 12,
     "locked": true,
     "rarity": "uncommon",
     "resist": [],
@@ -32129,7 +32178,7 @@
       "Worm",
       "Rainforest"
     ],
-    "creatorNote": "2026-10-16: one card for Ichor, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 14-A-1 Dart Frogs (The Canopy), its card reward (suggested: Map 17). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 43.3% -> 67.6% of N 36.99). 2026-10-19 halve (BF5): was 5/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 3/9 -> 3/6, inside its budget with the survivor skill. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Web 2, Thorns 1 (was {\"thorns\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/6 -> 2/8 (Level 10 4/10 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 91% L3 85% L10 115%!. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Tangle carrier of The Canopy (it squirts slime nets), placed from no list (effects {\"thorns\": 1, \"web\": 2} -> {\"strangle\": {\"hold\": \"bind\", \"v\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the my list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/13 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-16: one card for Ichor, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 14-A-1 Dart Frogs (The Canopy), its card reward (suggested: Map 17). 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 43.3% -> 67.6% of N 36.99). 2026-10-19 halve (BF5): was 5/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/6. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-11-18 (SKAUD1, OWN-1117-3: merged skills, docs/design/skaud1-2026-11-17.json): 3/9 -> 3/6, inside its budget with the survivor skill. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Web 2, Thorns 1 (was {\"thorns\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/6 -> 2/8 (Level 10 4/10 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 91% L3 85% L10 115%!. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Tangle carrier of The Canopy (it squirts slime nets), placed from no list (effects {\"thorns\": 1, \"web\": 2} -> {\"strangle\": {\"hold\": \"bind\", \"v\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the my list (a pack card of that map). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/13 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 2/13 -> 2/12 (a line of its own (no twin of another card, tests/content12), inside its band).",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -34203,8 +34252,11 @@
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "electricity": 2,
-      "earthquake": 2
+      "earthquake": 2,
+      "blast": {
+        "v": 1,
+        "type": "shock"
+      }
     },
     "species": [
       "Reptile"
@@ -34219,7 +34271,7 @@
       "Reptile",
       "Dragon"
     ],
-    "creatorNote": "2026-10-16: one card for Dragon Lightning, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; not placed on any map (suggested: Map 41). 2026-10-19 retune (v5 L/10): was 5/11 (well under: 2A+H+S 43% -> 67.1% of N 66.34). 2026-10-19 halve (BF5): was 9/19. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/7. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): me 20-A-1's skirmish-exclusive card (was {}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Electricity 1, Overwhelm (was {\"electricity\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/18 -> 5/16 (Level 10 8/27 -> 8/24); electricity 1, L7 2 -> 2, L4 3, L10 4; use L1 72% L3 69% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 5/16 -> 7/20 (Level 10 8/24 -> 8/28); use L1 72% L3 69% L10 86% -> L1 92% L3 90% L10 92%. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): carries Map 39's Earthquake premiere (over the Berserker Boar): the thunder lizard's steps shake the crater rim; Earthquake replaces Overwhelm; 7/20 electricity 2, overwhelm -> 7/20 electricity 2, earthquake 2.",
+    "creatorNote": "2026-10-16: one card for Dragon Lightning, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; not placed on any map (suggested: Map 41). 2026-10-19 retune (v5 L/10): was 5/11 (well under: 2A+H+S 43% -> 67.1% of N 66.34). 2026-10-19 halve (BF5): was 9/19. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/7. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): me 20-A-1's skirmish-exclusive card (was {}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Electricity 1, Overwhelm (was {\"electricity\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/18 -> 5/16 (Level 10 8/27 -> 8/24); electricity 1, L7 2 -> 2, L4 3, L10 4; use L1 72% L3 69% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 5/16 -> 7/20 (Level 10 8/24 -> 8/28); use L1 72% L3 69% L10 86% -> L1 92% L3 90% L10 92%. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): carries Map 39's Earthquake premiere (over the Berserker Boar): the thunder lizard's steps shake the crater rim; Earthquake replaces Overwhelm; 7/20 electricity 2, overwhelm -> 7/20 electricity 2, earthquake 2. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Electric Blast carrier of Storm Night (placed on its list; the Static Fennec keeps its Storm) (effects {\"earthquake\": 2, \"electricity\": 2} -> {\"earthquake\": 2, \"shockBlast\": 1}).",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -34247,10 +34299,7 @@
         "health": 2
       },
       "4": {
-        "health": 1,
-        "skills": {
-          "electricity": 3
-        }
+        "health": 1
       },
       "6": {
         "attack": 1
@@ -34260,11 +34309,6 @@
       },
       "9": {
         "health": 3
-      },
-      "10": {
-        "skills": {
-          "electricity": 4
-        }
       }
     },
     "source": {
@@ -34355,7 +34399,10 @@
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "fireBlast": 1
+      "blast": {
+        "v": 1,
+        "type": "fire"
+      }
     },
     "species": [
       "Amphibian"
@@ -34686,7 +34733,10 @@
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "poisonBlast": 1
+      "blast": {
+        "v": 1,
+        "type": "poison"
+      }
     },
     "species": [
       "Bird"
@@ -34799,7 +34849,10 @@
     "dmgType": "physical",
     "effects": {
       "pierce": 3,
-      "poisonArrow": 2
+      "arrow": {
+        "v": 2,
+        "type": "poison"
+      }
     },
     "species": [
       "Mollusc"
@@ -35895,7 +35948,10 @@
     "resist": [],
     "dmgType": "physical",
     "effects": {
-      "petrify": 1
+      "stunOnHit": {
+        "v": 1,
+        "kind": "stone"
+      }
     },
     "species": [
       "Arachnid"
@@ -36599,7 +36655,10 @@
     "effects": {
       "flying": true,
       "evasive": true,
-      "fireDart": 3
+      "dart": {
+        "v": 3,
+        "type": "fire"
+      }
     },
     "species": [
       "Bird"
@@ -37167,7 +37226,10 @@
     "dmgType": "physical",
     "effects": {
       "taunt": true,
-      "haste": 1
+      "haste": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "species": [
       "Bird"
@@ -37869,7 +37931,10 @@
     ],
     "dmgType": "physical",
     "effects": {
-      "embolden": 1
+      "embolden": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "species": [
       "Pinniped"
@@ -38701,7 +38766,10 @@
     ],
     "effects": {
       "tide": true,
-      "waterBlast": 1
+      "blast": {
+        "v": 1,
+        "type": "water"
+      }
     },
     "flavor": "Swims like an otter, bites like a stoat, and answers to neither.",
     "dmgType": "physical",
@@ -40518,8 +40586,8 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 10,
-    "rarity": "common",
+    "health": 6,
+    "rarity": "uncommon",
     "species": [
       "Bird"
     ],
@@ -40529,8 +40597,12 @@
       "Bird"
     ],
     "effects": {
-      "nocturnal": 2,
-      "ambush": 2
+      "intimidate": 2,
+      "enfeeble": {
+        "v": 1,
+        "when": "hit"
+      },
+      "nocturnal": 2
     },
     "flavor": "Freezes among the reeds by day. At night it booms like a drum underwater.",
     "dmgType": "physical",
@@ -40540,7 +40612,7 @@
     "test": false,
     "numericId": 1274,
     "uuid": "537c92f8-63ce-5a98-b8b0-71faab3be884",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m8 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Hides frozen in the reeds (Invisible 2) and booms (Daunt 1). Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 3 (invisible 2, daunt 1); 2A+H+S = 6 + 8 + 3 = 17 < 34.9 and A*H+S = 24 + 3 = 27 < (N/3)^2 = 135.33. Measured 65% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9037) as the 6-4 reward: the reed-hider of the Root Snare. 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 56% -> 67.3% of N 35.34). 2026-10-19 halve (BF5): was 4/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-23 (package RW3): a skirmish-exclusive first-clear card of 6-2 (owner GD2-3: \"Skirmish exclusives have priority. So move the pack cards.\"); was a pack card. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/11 -> 1/12. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (attack 2, health 10, effects {\"daunt\":2,\"invisible\":1}). 2026-11-24 (DAUNT2, owner 11-24 23:21: \"for bittern, use intimidate 2\"): Scare 1 -> Intimidate 2 (Level 7: Scare 2 -> Intimidate 3, the same +1 step). 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 1/1 2/10 {\"intimidate\":2,\"enfeeble\":1}; now 1/1 2/12 {\"intimidate\":2} (owner-edited card: changed for the vet pass reason only). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 3/15 -> 4/12); use L1 96% L3 89% L10 97%. 2026-12-06 (NAME1): first sighting of bittern; was Booming Bittern. 2026-12-06 (FOLD9b, FOLD9-1 b, owner 11:30: his redesigns are gameplay-first, the budget a guide): his 2/10 Scare 1, Enfeeble 1, Nocturnal 2; Level 7 Scare 2 (11-23); kept Intimidate 2 (DAUNT2 11-24 turned his Scare 1 into Intimidate 2, Level 7: 3), Enfeeble 1, Nocturnal 2; numbers from card tests (tools/card_balance.js, Level 1, 200 games): 3/9 -> 2/6: v2 87.5 -> 39.5 (peers 49), v3 90.5 -> 46.5 (peers 46.9); tried 2/7 61 / 69.5, 2/7 Nocturnal 1 61 / 63.5, 2/8 Intimidate 1 31 / 38.5. Level 1 2/6, Level 10 3/9; budget use L1 94% L3 87% L10 95%. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Enfeeble written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Enfeeble gives its tokens every turn now. No change in play or price. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Intimidate (Map 18) and Enfeeble (Map 25) are later: Ambush instead (a bittern freezes in the reeds) (effects {\"enfeeble\": {\"v\": 1, \"when\": \"hit\"}, \"intimidate\": 2, \"nocturnal\": 2} -> {\"ambush\": 2, \"nocturnal\": 2}). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 3/8 (into its rarity band, first guess from the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 3/8 -> 3/10 (into its rarity band, second step of the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 3/10 -> 2/10 (inside the budget band (the owner 11-07 edit holds the Bittern at 2/10)). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): card power 35 (Uncommon band 45-68) at the owner's 2/10: re-ranked Common (effects {\"ambush\": 2, \"nocturnal\": 2} -> {\"ambush\": 2, \"nocturnal\": 2}; rarity common).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m8 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Hides frozen in the reeds (Invisible 2) and booms (Daunt 1). Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 3 (invisible 2, daunt 1); 2A+H+S = 6 + 8 + 3 = 17 < 34.9 and A*H+S = 24 + 3 = 27 < (N/3)^2 = 135.33. Measured 65% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9037) as the 6-4 reward: the reed-hider of the Root Snare. 2026-10-19 retune (v5 L/10): was 3/8 (well under: 2A+H+S 56% -> 67.3% of N 35.34). 2026-10-19 halve (BF5): was 4/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/4. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-23 (package RW3): a skirmish-exclusive first-clear card of 6-2 (owner GD2-3: \"Skirmish exclusives have priority. So move the pack cards.\"); was a pack card. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/11 -> 1/12. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (attack 2, health 10, effects {\"daunt\":2,\"invisible\":1}). 2026-11-24 (DAUNT2, owner 11-24 23:21: \"for bittern, use intimidate 2\"): Scare 1 -> Intimidate 2 (Level 7: Scare 2 -> Intimidate 3, the same +1 step). 2026-11-25 (CARDVET1a, owner 00:22 vet pass): was 1/1 2/10 {\"intimidate\":2,\"enfeeble\":1}; now 1/1 2/12 {\"intimidate\":2} (owner-edited card: changed for the vet pass reason only). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 3/15 -> 4/12); use L1 96% L3 89% L10 97%. 2026-12-06 (NAME1): first sighting of bittern; was Booming Bittern. 2026-12-06 (FOLD9b, FOLD9-1 b, owner 11:30: his redesigns are gameplay-first, the budget a guide): his 2/10 Scare 1, Enfeeble 1, Nocturnal 2; Level 7 Scare 2 (11-23); kept Intimidate 2 (DAUNT2 11-24 turned his Scare 1 into Intimidate 2, Level 7: 3), Enfeeble 1, Nocturnal 2; numbers from card tests (tools/card_balance.js, Level 1, 200 games): 3/9 -> 2/6: v2 87.5 -> 39.5 (peers 49), v3 90.5 -> 46.5 (peers 46.9); tried 2/7 61 / 69.5, 2/7 Nocturnal 1 61 / 63.5, 2/8 Intimidate 1 31 / 38.5. Level 1 2/6, Level 10 3/9; budget use L1 94% L3 87% L10 95%. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Enfeeble written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Enfeeble gives its tokens every turn now. No change in play or price. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Intimidate (Map 18) and Enfeeble (Map 25) are later: Ambush instead (a bittern freezes in the reeds) (effects {\"enfeeble\": {\"v\": 1, \"when\": \"hit\"}, \"intimidate\": 2, \"nocturnal\": 2} -> {\"ambush\": 2, \"nocturnal\": 2}). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 3/8 (into its rarity band, first guess from the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 3/8 -> 3/10 (into its rarity band, second step of the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 3/10 -> 2/10 (inside the budget band (the owner 11-07 edit holds the Bittern at 2/10)). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): card power 35 (Uncommon band 45-68) at the owner's 2/10: re-ranked Common (effects {\"ambush\": 2, \"nocturnal\": 2} -> {\"ambush\": 2, \"nocturnal\": 2}; rarity common). 2026-12-12 (SKMAP1-CARDS): back to the owner's FOLD9b redesign (Intimidate, Enfeeble 1 On Hit, Nocturnal; 2/10, Uncommon): an owner design keeps its skills, early or not (this package had swapped them for Ambush and re-ranked it Common).",
     "art": "data:image/png;base64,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",
     "source": {
       "kind": "map",
@@ -40552,7 +40624,10 @@
         "health": 2
       },
       "7": {
-        "health": 1
+        "health": 1,
+        "skills": {
+          "intimidate": 3
+        }
       },
       "10": {
         "attack": 1
@@ -41435,7 +41510,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 6,
+    "health": 7,
     "rarity": "common",
     "species": [
       "Insect"
@@ -41457,7 +41532,7 @@
     "test": false,
     "numericId": 1291,
     "uuid": "0517830c-06a5-5d83-8552-6de7ee8a38e1",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m4 (a pack card), not live until placed from Admin's Pool cards filter. Lives on what falls from the roost: Darksight, Carrion 2. Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 3 (darksight 1, carrion 2); 2A+H+S = 2 + 9 + 3 = 14 < 29.5 and A*H+S = 9 + 3 = 12 < (N/3)^2 = 96.69. Measured 40% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9055) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 halve (BF5): was 1/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took darksight: Darksight goes first (BF5 order). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Carrion 1, Forestry 1 (was {\"carrion\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/10 -> 2/7 (Level 10 1/10 -> 2/7); use L1 72% L3 67% L10 63%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 3/9 (Level 10 2/7 -> 4/10); use L1 72% L3 67% L10 63% -> L1 92% L3 90% L10 91%. 2026-12-05 (SKDIST3): Forestry leaves; Delivery: it hauls guano to the cave floor. 2026-12-06 (BIOME2-C): placed on Caves & Alcoves (33) 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 3/9 -> 2/7. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Carrion premieres on Map 25 (effects {\"carrion\": 1, \"delivery\": 1} -> {\"delivery\": 1}). 2026-12-12 (SKMAP1-CARDS, card power): 2/7 -> 2/6 (into its rarity band, first guess from the 100-game test).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m4 (a pack card), not live until placed from Admin's Pool cards filter. Lives on what falls from the roost: Darksight, Carrion 2. Budget v3 at Level 1, Common, Wait 1, Lumber 0: N = 20 + 2 + 1 + 6 + 0.5 + 0 + 0 = 29.5; S = 3 (darksight 1, carrion 2); 2A+H+S = 2 + 9 + 3 = 14 < 29.5 and A*H+S = 9 + 3 = 12 < (N/3)^2 = 96.69. Measured 40% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9055) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 halve (BF5): was 1/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took darksight: Darksight goes first (BF5 order). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Carrion 1, Forestry 1 (was {\"carrion\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/10 -> 2/7 (Level 10 1/10 -> 2/7); use L1 72% L3 67% L10 63%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 3/9 (Level 10 2/7 -> 4/10); use L1 72% L3 67% L10 63% -> L1 92% L3 90% L10 91%. 2026-12-05 (SKDIST3): Forestry leaves; Delivery: it hauls guano to the cave floor. 2026-12-06 (BIOME2-C): placed on Caves & Alcoves (33) 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 3/9 -> 2/7. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Carrion premieres on Map 25 (effects {\"carrion\": 1, \"delivery\": 1} -> {\"delivery\": 1}). 2026-12-12 (SKMAP1-CARDS, card power): 2/7 -> 2/6 (into its rarity band, first guess from the 100-game test). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 2/7 (a line of its own (no twin of another card, tests/content12), inside its band).",
     "art": "data:image/png;base64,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",
     "source": {
       "kind": "pack",
@@ -41859,7 +41934,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 7,
     "rarity": "uncommon",
     "species": [
       "Echinoderm"
@@ -41870,7 +41945,6 @@
     ],
     "effects": {
       "tide": true,
-      "thorns": 2,
       "triggers": [
         {
           "on": "onReady",
@@ -41878,7 +41952,11 @@
           "amount": 1,
           "who": "self"
         }
-      ]
+      ],
+      "arrow": {
+        "v": 2,
+        "type": "poison"
+      }
     },
     "flavor": "It eats the reef from the top down, and every one of its spines is venomous.",
     "dmgType": "physical",
@@ -41888,7 +41966,7 @@
     "test": false,
     "numericId": 1298,
     "uuid": "3266bc23-7a1f-5c15-af18-f70d84d418fd",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m7 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. The venom-spined reef eater: Thorns 2, Poison 1, Tide. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 4 (thorns 2, poison 1, tide 1); 2A+H+S = 4 + 10 + 4 = 18 < 34.9 and A*H+S = 20 + 4 = 24 < (N/3)^2 = 135.33. Measured 60.8% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9063) as the 10-2 reward: a second reward for the Moray Ambush. 2026-10-21 (BF5, two skills at most): cut tide; keeps thorns + poison. 2026-10-19 halve (BF5): was 2/10. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 4/4. 2026-11-18 LVL10 (owner 21:22): daunt from Level 5; Level 1 re-fit 4/4 -> 4/6. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Tide, Thorns 1, \u23f1\ufe0f On Ready heal 1 self; by L5 Daunt 1 (was {\"thorns\":1,\"tide\":true} + {\"5\":{\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/6 -> 3/8 (Level 10 4/10 -> 4/12); thorns 1, L4 2, L10 3 -> 2, L10 3; trimmed daunt; use L1 95% L3 88% L10 98%.",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m7 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. The venom-spined reef eater: Thorns 2, Poison 1, Tide. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 4 (thorns 2, poison 1, tide 1); 2A+H+S = 4 + 10 + 4 = 18 < 34.9 and A*H+S = 20 + 4 = 24 < (N/3)^2 = 135.33. Measured 60.8% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9063) as the 10-2 reward: a second reward for the Moray Ambush. 2026-10-21 (BF5, two skills at most): cut tide; keeps thorns + poison. 2026-10-19 halve (BF5): was 2/10. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 4/4. 2026-11-18 LVL10 (owner 21:22): daunt from Level 5; Level 1 re-fit 4/4 -> 4/6. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Tide, Thorns 1, \u23f1\ufe0f On Ready heal 1 self; by L5 Daunt 1 (was {\"thorns\":1,\"tide\":true} + {\"5\":{\"daunt\":{\"v\":1,\"lasts\":\"lasting\"}}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/6 -> 3/8 (Level 10 4/10 -> 4/12); thorns 1, L4 2, L10 3 -> 2, L10 3; trimmed daunt; use L1 95% L3 88% L10 98%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Poison Arrow carrier of Coral Current (its venomous spines) (effects {\"thorns\": 2, \"tide\": true, \"triggers\": [{\"amount\": 1, \"do\": \"heal\", \"on\": \"onReady\", \"who\": \"self\"}]} -> {\"poisonArrow\": 2, \"tide\": true, \"triggers\": [{\"amount\": 1, \"do\": \"heal\", \"on\": \"onReady\", \"who\": \"self\"}]}). 2026-12-12 (SKMAP1-CARDS, card power): 3/8 -> 3/7 (inside the budget band).",
     "art": "data:image/png;base64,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",
     "source": {
       "kind": "pack",
@@ -41905,10 +41983,7 @@
         "health": 1
       },
       "10": {
-        "health": 1,
-        "skills": {
-          "thorns": 3
-        }
+        "health": 1
       }
     }
   },
@@ -42432,7 +42507,10 @@
     ],
     "effects": {
       "flying": true,
-      "paralysisPowder": 2
+      "enfeeble": {
+        "v": 1,
+        "who": "foe"
+      }
     },
     "flavor": "Red eyespots on white wings: a warning the thin mountain air carries a long way.",
     "dmgType": "physical",
@@ -42442,7 +42520,7 @@
     "test": false,
     "numericId": 1306,
     "uuid": "89ee6b84-6bd5-5b50-90e1-75447b01c076",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m10 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Warning eyespots, bad to eat: Flying, Thorns 1. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 0: N = 20 + 2 + 2 + 6 + 0.5 + 0 + 0 = 30.5; S = 1 (flying 0, thorns 1); 2A+H+S = 2 + 6 + 1 (x1.5 half-miss) = 13.5 < 30.5 and A*H+S = 6 + 1 (x1.5 half-miss) = 10.5 < (N/3)^2 = 103.36. Measured 50% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9073) as the 11-3 reward: the alpine butterfly over the herd. 2026-10-19 retune (v5 L/10): was 1/6 (well under: 2A+H+S 52.9% -> 67.1% of N 31.83). 2026-10-19 halve (BF5): was 1/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/6 -> 1/7. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/7 -> 1/8. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/8 -> 2/5 (Level 10 1/12 -> 2/8); paralysisPowder 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; use L1 79% L3 73% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 2/8 (Level 10 2/8 -> 3/10); use L1 79% L3 73% L10 74% -> L1 94% L3 88% L10 93%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 3/10 -> 3/10); use L1 98% L3 91% L10 96%.",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m10 (a skirmish-only reward), not live until placed from Admin's Pool cards filter. Warning eyespots, bad to eat: Flying, Thorns 1. Budget v3 at Level 1, Uncommon, Wait 1, Lumber 0: N = 20 + 2 + 2 + 6 + 0.5 + 0 + 0 = 30.5; S = 1 (flying 0, thorns 1); 2A+H+S = 2 + 6 + 1 (x1.5 half-miss) = 13.5 < 30.5 and A*H+S = 6 + 1 (x1.5 half-miss) = 10.5 < (N/3)^2 = 103.36. Measured 50% over 120 games (tools/card_balance.js yardstick; Uncommon band 45-68%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9073) as the 11-3 reward: the alpine butterfly over the herd. 2026-10-19 retune (v5 L/10): was 1/6 (well under: 2A+H+S 52.9% -> 67.1% of N 31.83). 2026-10-19 halve (BF5): was 1/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/6 -> 1/7. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/7 -> 1/8. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/8 -> 2/5 (Level 10 1/12 -> 2/8); paralysisPowder 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; use L1 79% L3 73% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 2/8 (Level 10 2/8 -> 3/10); use L1 79% L3 73% L10 74% -> L1 94% L3 88% L10 93%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 3/10 -> 3/10); use L1 98% L3 91% L10 96%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Enfeeble carrier of Eyrie Heights (thin air; the Glasswing Moth keeps its Embrittle) (effects {\"flying\": true, \"paralysisPowder\": 2} -> {\"enfeeble\": {\"v\": 1, \"who\": \"foe\"}, \"flying\": true}).",
     "art": "data:image/png;base64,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",
     "source": {
       "kind": "pack",
@@ -42450,17 +42528,9 @@
       "map": "m10"
     },
     "levelBonus": {
-      "7": {
-        "skills": {
-          "paralysisPowder": 3
-        }
-      },
       "10": {
         "attack": 1,
-        "health": 2,
-        "skills": {
-          "paralysisPowder": 4
-        }
+        "health": 2
       }
     }
   },
@@ -44197,7 +44267,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 19,
+    "health": 16,
     "rarity": "uncommon",
     "species": [
       "Mustelid"
@@ -44207,7 +44277,17 @@
       "Otter"
     ],
     "effects": {
-      "salvage": 1
+      "salvage": 1,
+      "triggers": [
+        {
+          "on": "perTurn",
+          "do": "forgeWeapon",
+          "amount": 1,
+          "pay": {
+            "stone": 1
+          }
+        }
+      ]
     },
     "flavor": "It hammers river stone into blades no longer than a reed, and leaves them lying about for whoever wanders by.",
     "dmgType": "physical",
@@ -44217,7 +44297,7 @@
     "test": false,
     "numericId": 9076,
     "uuid": "1dc4cc7c-d23f-5843-ad7c-0f10cad06d92",
-    "creatorNote": "2026-10-19 (package SK2b): the owner's \"Otter Smith\" (Oct 21: \"Turns stone into weapons. Lays weapons across the battlefield. (Generator of weapons)\"; cool names only, so Anvilwhisker Otter): On Turn Start (once Ready), pay 1 Stone: lay a +1/+0 Forged Blade in your free slot nearest it (package EQ's lone equipment: a unit played or moving there picks it up). It needs a Stone engine (Quarry, Petrified Tree). No source yet. Budget v5 at Level 1, Uncommon, Wait 1, Lumber 2: N = 39.47; S = 4.5; 2A+H+S = 20.5 < 39.47 (52%) and A*H+S = 18.5 < (N/3)^2 = 173.1. 2026-10-19 halve (BF5): was 1/14. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6. 2026-11-03 DEC1: BAL12-6 a (Claude's call, owner 11-03 09:39): the skirmish-exclusive reward of m3:19-6 (was Echidna Quillshot, over the fight's Very Rare cap); a new Basalt Foundry card (first listed on m9), picked at random (seeded 'dec1:ex:m3:19-6') from the map's new pack cards inside the cap, BAL9's reward rule (JJ12b). 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): armourer 1 -> 2, 1/14 -> 2/14; budget fill 77.2% -> 91.8% at its level, power -20 (docs/balance/cardpow2-2026-11-18.md). 2026-11-18 LVL10 (owner 21:22): armourer from Level 4; Level 1 re-fit 2/14 -> 2/16. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/16 -> 4/10 (Level 10 2/23 -> 4/16); armourer 2 -> 2, L7 3; use L1 83% L3 81% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 4/10 -> 4/13 (Level 10 4/16 -> 5/16); use L1 83% L3 81% L10 87% -> L1 93% L3 90% L10 94%. 2026-12-05 (SKDIST3): Armourer (past Map 40, Caddisfly Casemaker) leaves; the \u23f1\ufe0f Forged Blade stays alone. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Salvager carrier of Ashen Spurn (an otter's rock tools) (effects {\"triggers\": [{\"amount\": 1, \"do\": \"forgeWeapon\", \"on\": \"perTurn\", \"pay\": {\"stone\": 1}}]} -> {\"salvage\": 1}). 2026-12-12 (SKMAP1-CARDS, card power): 4/13 -> 4/16 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 4/16 -> 4/19 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-10-19 (package SK2b): the owner's \"Otter Smith\" (Oct 21: \"Turns stone into weapons. Lays weapons across the battlefield. (Generator of weapons)\"; cool names only, so Anvilwhisker Otter): On Turn Start (once Ready), pay 1 Stone: lay a +1/+0 Forged Blade in your free slot nearest it (package EQ's lone equipment: a unit played or moving there picks it up). It needs a Stone engine (Quarry, Petrified Tree). No source yet. Budget v5 at Level 1, Uncommon, Wait 1, Lumber 2: N = 39.47; S = 4.5; 2A+H+S = 20.5 < 39.47 (52%) and A*H+S = 18.5 < (N/3)^2 = 173.1. 2026-10-19 halve (BF5): was 1/14. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6. 2026-11-03 DEC1: BAL12-6 a (Claude's call, owner 11-03 09:39): the skirmish-exclusive reward of m3:19-6 (was Echidna Quillshot, over the fight's Very Rare cap); a new Basalt Foundry card (first listed on m9), picked at random (seeded 'dec1:ex:m3:19-6') from the map's new pack cards inside the cap, BAL9's reward rule (JJ12b). 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): armourer 1 -> 2, 1/14 -> 2/14; budget fill 77.2% -> 91.8% at its level, power -20 (docs/balance/cardpow2-2026-11-18.md). 2026-11-18 LVL10 (owner 21:22): armourer from Level 4; Level 1 re-fit 2/14 -> 2/16. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/16 -> 4/10 (Level 10 2/23 -> 4/16); armourer 2 -> 2, L7 3; use L1 83% L3 81% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 4/10 -> 4/13 (Level 10 4/16 -> 5/16); use L1 83% L3 81% L10 87% -> L1 93% L3 90% L10 94%. 2026-12-05 (SKDIST3): Armourer (past Map 40, Caddisfly Casemaker) leaves; the \u23f1\ufe0f Forged Blade stays alone. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Salvager carrier of Ashen Spurn (an otter's rock tools) (effects {\"triggers\": [{\"amount\": 1, \"do\": \"forgeWeapon\", \"on\": \"perTurn\", \"pay\": {\"stone\": 1}}]} -> {\"salvage\": 1}). 2026-12-12 (SKMAP1-CARDS, card power): 4/13 -> 4/16 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 4/16 -> 4/19 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS): its smith trigger back (the Forged Blade, the one card that forges; tests/skills-sk2b), Salvage beside it. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 108%! L3 104%! L10 96% -> L1 99% L3 95% L10 89%; 4/19 -> 4/16 (skills and their levels kept).",
     "levelBonus": {
       "2": {
         "health": 1
@@ -45066,6 +45146,7 @@
   },
   {
     "id": "oyster-bank",
+    "unattainable": true,
     "name": "Oyster Bank",
     "icon": "\ud83e\uddaa",
     "cost": 1,
@@ -45099,9 +45180,9 @@
     "source": {
       "kind": "pack",
       "tier": 1,
-      "map": "mcm"
+      "map": "mb"
     },
-    "creatorNote": "2026-10-23 (package EN4, owner 22:23 #7 / 19:27 #4 B: a card for the new skill): shoreUp. Priced with the budget (tools/skill_costs.js budget, Level 1, map term Map 2): S 2.2, N 17.27, 2A+H+S 17.2: 0/15. Placed (owner 22:23 #10, call EN4-4) in Pack 1, mb: Shore Up on a 0-Attack wall: Pebble Beach (Map 2). Art: placeholder (the emoji); NightCafe prompt in docs/art/new-cards-2026-10-23-en4.md. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 0/15 -> 0/14. 2026-10-24 (package EN8) a Shellfish (owner 22:28 #2): Pearl Bed 1 beside Shore Up. Fit (EN8): the formula line on its 0:13 shape, 0/13 -> 0/13 (94% of N 17.07, S 3.1). 2026-11-03 DEC1: ENG19-3 (Claude's call, owner 11-03 09:39): Pearl Bed 1 -> Pearl 1 (On Ready +1 Pearl, once: as it played before ENG19). Stats kept (in band, cap-1 use 0.90). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mcm list (a pack card of that map).",
+    "creatorNote": "2026-10-23 (package EN4, owner 22:23 #7 / 19:27 #4 B: a card for the new skill): shoreUp. Priced with the budget (tools/skill_costs.js budget, Level 1, map term Map 2): S 2.2, N 17.27, 2A+H+S 17.2: 0/15. Placed (owner 22:23 #10, call EN4-4) in Pack 1, mb: Shore Up on a 0-Attack wall: Pebble Beach (Map 2). Art: placeholder (the emoji); NightCafe prompt in docs/art/new-cards-2026-10-23-en4.md. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 0/15 -> 0/14. 2026-10-24 (package EN8) a Shellfish (owner 22:28 #2): Pearl Bed 1 beside Shore Up. Fit (EN8): the formula line on its 0:13 shape, 0/13 -> 0/13 (94% of N 17.07, S 3.1). 2026-11-03 DEC1: ENG19-3 (Claude's call, owner 11-03 09:39): Pearl Bed 1 -> Pearl 1 (On Ready +1 Pearl, once: as it played before ENG19). Stats kept (in band, cap-1 use 0.90).",
     "levelBonus": {
       "4": {
         "health": 1,
@@ -45899,7 +45980,10 @@
           "amount": 2
         }
       ],
-      "harden": 1
+      "harden": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "flavor": "It rolls the light grey stones down from the vents, one after another, as if it has somewhere to be.",
     "numericId": 9150,
@@ -46229,7 +46313,10 @@
     "animal": "grey seal",
     "effects": {
       "tide": true,
-      "waterBlast": 1
+      "blast": {
+        "v": 1,
+        "type": "water"
+      }
     },
     "flavor": "Half seal, half song. When the Tidefolk need the sea to move, she asks it, and it does.",
     "numericId": 9157,
@@ -47102,8 +47189,8 @@
     "icon": "\ud83e\udd8a",
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 7,
+    "attack": 3,
+    "health": 9,
     "rarity": "uncommon",
     "archetypes": [
       "Desert",
@@ -47115,7 +47202,7 @@
     "animal": "fennec fox",
     "effects": {
       "dry": true,
-      "shockBlast": 1
+      "storm": true
     },
     "flavor": "The sand in the wind charges its great ears. In a dust storm it crackles, and everything it touches jumps.",
     "numericId": 9174,
@@ -47126,7 +47213,7 @@
       "tier": 1,
       "map": "msn"
     },
-    "creatorNote": "2026-10-26 (package CONTENT3) placed in Pack 3, md: The Glass Dunes (Map 18), the Sandstorm map: Storm (electricity-empowered) and Dry (it sees through the blinding Sandstorm) (C4). Fit: the formula line on its 3:8 shape, 3/9 (99% of N 20.99, S 5.8). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/9 (Level 10 3/13 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 107%! L3 100% L10 91%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Electric Blast carrier of Storm Night (static in its fur), placed from no list (effects {\"dry\": true, \"storm\": true} -> {\"dry\": true, \"shockBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msn list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 105%! L3 98% L10 87% -> L1 87% L3 81% L10 74%; 3/9 -> 2/7 (skills and their levels kept).",
+    "creatorNote": "2026-10-26 (package CONTENT3) placed in Pack 3, md: The Glass Dunes (Map 18), the Sandstorm map: Storm (electricity-empowered) and Dry (it sees through the blinding Sandstorm) (C4). Fit: the formula line on its 3:8 shape, 3/9 (99% of N 20.99, S 5.8). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/9 (Level 10 3/13 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 107%! L3 100% L10 91%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Electric Blast carrier of Storm Night (static in its fur), placed from no list (effects {\"dry\": true, \"storm\": true} -> {\"dry\": true, \"shockBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msn list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 105%! L3 98% L10 87% -> L1 87% L3 81% L10 74%; 3/9 -> 2/7 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS): its own skills back (a thematic example card / the game's Storm card, pinned by the tests); it stays on its new list.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -47729,7 +47816,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 9,
+    "health": 10,
     "rarity": "rare",
     "locked": true,
     "test": false,
@@ -47746,12 +47833,12 @@
     "tags": [],
     "effects": {
       "tide": true,
-      "poisonArrow": 2
+      "poisonBarbs": 1
     },
     "flavor": "Not one animal but many, sailing on one blue bubble. Its streamers outrun the ship that sees it.",
     "numericId": 9187,
     "uuid": "8e898d98-3e37-543e-878d-354dd04d39fd",
-    "creatorNote": "2026-11-02 (package CONTENT7, owner 19:56 \"OK go do, + art\", IDEA-11-02): unlisted; proposed home the Kelp Mangroves (Map 9) (decision CONTENT7-1). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity rare, map term Map 9): S 5.85, N 28.1, 3A + H + S 27.85: 3/13. Skills from existing keywords only. Art: brief in docs/art/content7-2026-11-02-briefs.md. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 1 pack-only extra (was {}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Tide, Venomous 1, Poison Barbs 1 (was {\"poison\":2,\"tide\":true}); levelBonus re-fit (LVL10 generator). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): poison to Level 2; 3/13 -> 3/13, 101.3% -> 91.5%; levelBonus re-fit. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/13 -> 4/10 (Level 10 3/18 -> 4/12); poison 1 -> 1, L7 2; use L1 92% L3 95% L10 96%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Poison Arrow carrier of Coral Current (it fires stinging threads), placed from no list (effects {\"poisonBarbs\": 1, \"tide\": true} -> {\"poisonArrow\": 2, \"tide\": true}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the m7 list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 99% L3 101%! L10 92% -> L1 92% L3 95% L10 87%; 4/10 -> 4/8 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 4/8 -> 4/9 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-11-02 (package CONTENT7, owner 19:56 \"OK go do, + art\", IDEA-11-02): unlisted; proposed home the Kelp Mangroves (Map 9) (decision CONTENT7-1). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity rare, map term Map 9): S 5.85, N 28.1, 3A + H + S 27.85: 3/13. Skills from existing keywords only. Art: brief in docs/art/content7-2026-11-02-briefs.md. 2026-12-01 (MAPORDER1-D): PACKS2: a Pack 1 pack-only extra (was {}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Tide, Venomous 1, Poison Barbs 1 (was {\"poison\":2,\"tide\":true}); levelBonus re-fit (LVL10 generator). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): poison to Level 2; 3/13 -> 3/13, 101.3% -> 91.5%; levelBonus re-fit. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/13 -> 4/10 (Level 10 3/18 -> 4/12); poison 1 -> 1, L7 2; use L1 92% L3 95% L10 96%.",
     "art": "data:image/png;base64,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",
     "levelBonus": {
       "4": {
@@ -47762,14 +47849,18 @@
           "poison": 2
         }
       },
+      "8": {
+        "skills": {
+          "poisonBarbs": 2
+        }
+      },
       "10": {
         "health": 1
       }
     },
     "source": {
       "kind": "pack",
-      "tier": 3,
-      "map": "m7"
+      "tier": 1
     },
     "levelSkills": {
       "2": {
@@ -49280,7 +49371,10 @@
     "resist": [],
     "tags": [],
     "effects": {
-      "serratedArrow": 2
+      "arrow": {
+        "v": 2,
+        "type": "serrated"
+      }
     },
     "flavor": "It has a whole tree of ammunition and a very good memory for faces.",
     "numericId": 9213,
@@ -49325,7 +49419,10 @@
     "tags": [],
     "effects": {
       "flying": true,
-      "serratedArrow": 2
+      "arrow": {
+        "v": 2,
+        "type": "serrated"
+      }
     },
     "flavor": "Its crossed beak was made for prising open pinecones. Dropping them on wolves came later.",
     "numericId": 9214,
@@ -52074,7 +52171,10 @@
         1,
         0
       ],
-      "poisonDart": 3
+      "dart": {
+        "v": 3,
+        "type": "poison"
+      }
     },
     "levelSkills": {
       "3": {
@@ -55361,7 +55461,10 @@
     ],
     "effects": {
       "dry": true,
-      "harden": 1
+      "harden": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "levelSkills": {
       "2": {
@@ -55534,7 +55637,10 @@
     ],
     "effects": {
       "flying": true,
-      "fireBlast": 1,
+      "blast": {
+        "v": 1,
+        "type": "fire"
+      },
       "refining": 1
     },
     "levelBonus": {
@@ -55864,7 +55970,10 @@
       "Frost"
     ],
     "effects": {
-      "iceDart": 2
+      "dart": {
+        "v": 2,
+        "type": "ice"
+      }
     },
     "flavor": "A warm hand would kill it. It lives on the insects the wind leaves frozen on the glacier.",
     "dmgType": "physical",
@@ -55916,7 +56025,10 @@
     ],
     "effects": {
       "swarm": true,
-      "brittle": 1
+      "brittle": {
+        "v": 1,
+        "who": "foe"
+      }
     },
     "flavor": "It lives inside the glacier and comes up at dusk to graze. Sunshine sends it back down.",
     "dmgType": "physical",
@@ -56021,7 +56133,10 @@
       "Forest"
     ],
     "effects": {
-      "embolden": 1
+      "embolden": {
+        "v": 1,
+        "who": "ally"
+      }
     },
     "flavor": "He flicks his golden cape across his face, then runs rather than flies.",
     "dmgType": "physical",
@@ -57117,7 +57232,7 @@
       "tier": 3,
       "map": "ml"
     },
-    "creatorNote": "2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"): new card, Map 16's Leech carrier (worklist NEW-16-sap; no animal on The Long Grass list drinks blood): it climbs a stem, latches on and feeds. Leech is the core, Evasive learnt. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): New card: Leech is the core, Evasive learnt; 3/8 rated strong (73.8% against 35-60%), printed 2/8. Printed 2/8 sap 1 (Level 10 3/10 sap 2, evasive); use L1 77% L3 83% L10 94%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Sleep Dart carrier of The Long Grass (its numbing bite) (effects {\"sap\": 1} -> {\"dart\": 2}). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/3 (into its rarity band (card power) inside the budget band).",
+    "creatorNote": "2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"): new card, Map 16's Leech carrier (worklist NEW-16-sap; no animal on The Long Grass list drinks blood): it climbs a stem, latches on and feeds. Leech is the core, Evasive learnt. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): New card: Leech is the core, Evasive learnt; 3/8 rated strong (73.8% against 35-60%), printed 2/8. Printed 2/8 sap 1 (Level 10 3/10 sap 2, evasive); use L1 77% L3 83% L10 94%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Sleep Dart carrier of The Long Grass (its numbing bite) (effects {\"sap\": 1} -> {\"dart\": 2}). 2026-12-12 (SKMAP1-CARDS, card power): 2/8 -> 2/3 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): its Leech went to Sleep Dart (Map 16): no Leech learnt at Level 7 (effects {\"dart\": 2} -> {\"dart\": 2}).",
     "levelSkills": {
       "2": {
         "evasive": true

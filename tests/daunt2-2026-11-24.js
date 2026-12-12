@@ -59,7 +59,10 @@ ok(swing(fight([['d2-hit5', 'center']], [['d2-int3', 'center'], ['d2-maj1', 'rig
 const cards = J('canonical/cards.json'), by = id=> cards.find(c=> c.id === id);
 const scareIn = c=> /"scare"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]));
 ok(!cards.some(scareIn), '1. no card carries Scare (effects, levelSkills, levelBonus)');
-const WANT = {yeti: 2, 'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whale-shark': 1};
+// 2026-12-12 (SKMAP1-CARDS): Daunt is on no map list (docs/design/skmap-2026-12-12.md), so the Yeti (Eyrie Heights, Map 25) carries Mountain Climber instead; the
+// other four Scare folds stand, and the Yeti holds neither Scare nor Daunt at any level
+const WANT = {'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whale-shark': 1};
+ok(by('yeti').effects.mountainClimber && !/"(daunt|scare)"/.test(JSON.stringify([by('yeti').effects, by('yeti').levelSkills || {}, by('yeti').levelBonus || {}])), '1. yeti: Mountain Climber, no Daunt (was Daunt 2, from Scare 2)');
 // 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised the Whale Shark's Daunt 1 -> 2; the number its dated line names, on that card only
 const RD = require('./lib/redesign.js');
 Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')), `1. ${id}: Daunt ${v} (was Scare ${v})`));
@@ -68,7 +71,7 @@ const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by(id).creatorNote |
 ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}) || sv1('frillneck-duelist'), '1. Frillneck Duelist: Daunt 1 at Level 3 (or its SKILLVAR1 line)');
 // 2026-12-04 (TESTFIX26): BUFF1b (12-03) put the White Dragon's Daunt in its range 1-4 ("daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4"): its Level 10 step is the line's
 const wdL10 = ((/2026-12-03 \(BUFF1b[^]*?daunt [^;]*?-> [^;]*?L10 (\d+)/.exec(by('white-dragon').creatorNote || '')) || [])[1];
-ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && (by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
+ok((by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
 // 2026-12-08 (TESTFIX39): FOLD9b (owner 12-06 11:30, FOLD9-1 b: his redesigns gameplay-first) puts back his Enfeeble 1 (Intimidate 2, Enfeeble 1, Nocturnal 2), as focus2 reads it (TESTFIX33)
 // 2026-12-12 (SKNEW1, TOKSK1): its Enfeeble keeps its On Hit rule through the explicit kind {v: 1, when: 'hit'} (the plain number is every turn now)
@@ -76,7 +79,7 @@ ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].
   ok(b.levelBonus['7'].skills && b.levelBonus['7'].skills.intimidate === 3, '2. Booming Bittern: Intimidate 3 at Level 7 (was Scare 2)');
   { const it = cards.filter(c=> /"intimidate"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]))).map(c=> c.id).sort();
     // (and BIOAUDIT1's skill spread, owner 12-02 00:27 standing order: Swamp Alligator; NEWCARDS4's new Lava Lizard)
-    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '') || /2026-12-06 \(BIOME2-C\): [^.]*-> Intimidate \d/.test(by(id).creatorNote || '') || /^2026-12-06 \(BIOME2-C\): new card/.test(by(id).creatorNote || '') /* 2026-12-08 (TESTFIX39): BIOME2-C's skill swaps (Red Panda: Rage -> Intimidate 1 at Level 4) and its new cards (Giant Otter) */;
+    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '') || /2026-12-06 \(BIOME2-C\): [^.]*-> Intimidate \d/.test(by(id).creatorNote || '') || /^2026-12-06 \(BIOME2-C\): new card/.test(by(id).creatorNote || '') || /2026-12-12 \(SKMAP1-CARDS, owner 12-12 01:56\): Intimidate carrier of The Canopy/.test(by(id).creatorNote || '') /* 2026-12-12 (SKMAP1-CARDS): The Canopy's (Map 18) Intimidate carriers (Dhole, Silverback, Howler Monkey) */ /* 2026-12-08 (TESTFIX39): BIOME2-C's skill swaps (Red Panda: Rage -> Intimidate 1 at Level 4) and its new cards (Giant Otter) */;
     // 2026-12-11 (TESTDEBT1): RD1 / RD2 (owner 12-10 00:23 "redesign, rebalance, reassign ALL the cards") took Intimidate off the Puddle Hopper ("dropped") and the Ironclaw Fiddler ("becomes Armor"): those two leave the list only through such a line
     const rdOff = id=> !it.includes(id) && /2026-12-10 \(RD\d+, [^\n]*?Intimidate \([^)]*\) (dropped|becomes)/.test(by(id).creatorNote || ''), want = ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].filter(id=> !rdOff(id)).join();
     ok(it.filter(id=> !later(id) || ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].includes(id)).join() === want, '2. Intimidate: the Bittern, Puddle Hopper and the Ironclaw Fiddler (CARDVET1a/b), and SKILLVAR1 / BIOAUDIT1 / NEWCARDS4 lines only: ' + it.join()); } }
