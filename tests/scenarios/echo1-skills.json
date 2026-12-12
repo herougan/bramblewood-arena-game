@@ -1,0 +1,14 @@
+[
+  {"name":"Ink: the first hit hides the Giant Pacific Octopus and its neighbours in Smoke, once (ECHO1, 2026-12-12)", "rounds":3, "hqHp":{"A":300,"B":300},
+   "A":[{"id":"otter-centurion","wait":0,"hp":500}],
+   "B":[{"id":"kraken-spawnling","hp":500,"attack":0}, {"id":"ent","side":"left","hp":200,"attack":0}, {"id":"ent","side":"right","hp":200,"attack":0}],
+   "expect":[{"event":"statusFx","where":{"kind":"smokeScreen","ink":true},"eq":3}, {"event":"statusFx","where":{"kind":"smokeScreen","ink":true,"targetDefId":"kraken-spawnling"},"eq":1}]},
+
+  {"name":"Echolocation: a Stealth Moray Eel facing the Echo Screecher can't slip past to the bramble (ECHO1, 2026-12-12)", "rounds":2, "hqHp":{"A":300,"B":300},
+   "A":[{"id":"echo-screecher","wait":0,"hp":200,"attack":0}], "B":[{"id":"moray-ambusher","wait":0,"hp":200}],
+   "expect":[{"event":"hit","where":{"attDefId":"moray-ambusher","targetDefId":"echo-screecher"},"min":1}, {"event":"hitHQ","where":{"attDefId":"moray-ambusher"},"eq":0}, {"castle":"A","eq":300}]},
+
+  {"name":"Stealth slips past a unit without Echolocation (the Cave Olm) (ECHO1 control)", "rounds":2, "hqHp":{"A":300,"B":300},
+   "A":[{"id":"cave-olm","wait":0,"hp":200,"attack":0}], "B":[{"id":"moray-ambusher","wait":0,"hp":200}],
+   "expect":[{"event":"hitHQ","where":{"attDefId":"moray-ambusher"},"min":1}]}
+]
