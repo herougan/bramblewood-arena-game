@@ -2445,13 +2445,13 @@
      "card": "bolas-spider",
      "cardName": "Bolas Spider",
      "kind": "move",
-     "to": 40,
+     "to": 28,
      "also": null,
-     "text": "move Bolas Spider from Map 18 to Map 40 (a later map, outside the table, that fits Bolas Spider)",
-     "why": "Bolas Spider carries Tangleweed; Map 40's table row has it, so it shows there as intended",
+     "text": "move Bolas Spider from Map 18 to Map 28 (a later map, outside the table, that fits Bolas Spider)",
+     "why": "Bolas Spider carries Tangleweed; Map 28's table row has it, so it shows there as intended",
      "yes": [
       [
-       "m11",
+       "mbb",
        "bolas-spider"
       ]
      ],
@@ -2802,13 +2802,13 @@
      "card": "fire-hawk",
      "cardName": "Fire Hawk",
      "kind": "move",
-     "to": 28,
+     "to": 24,
      "also": null,
-     "text": "move Fire Hawk from Map 20 to Map 28 (a later map, outside the table, that fits Fire Hawk)",
-     "why": "Fire Hawk carries Arrow (Flaming); Map 28's table row has it, so it shows there as intended",
+     "text": "move Fire Hawk from Map 20 to Map 24 (a later map, outside the table, that fits Fire Hawk)",
+     "why": "Fire Hawk carries Arrow (Flaming); Map 24's table row has it, so it shows there as intended",
      "yes": [
       [
-       "mbb",
+       "m22",
        "fire-hawk"
       ]
      ],
