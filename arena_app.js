@@ -58627,7 +58627,8 @@ const VFX7_LOOKS = {
   lose:       [{s:'dot', c:'#8d8a96', n:8, z:[3, 6], y:[0, .1], dx:[-.05, .05], dy:[.5, .8], w:10, ms:[2400, 3200], o:.7, st:140}, {s:'wisp', c:'#6e6a78', n:2, z:[50, 80], y:[.85, .95], dx:[.05, .1], ms:[2400, 2800], o:.3, st:400}],
   castleDust: [{s:'wisp', c:'#cdbb9a', n:5, z:[24, 40], x:[.1, .9], y:[.7, .92], dy:[-.5, -.3], g:1.8, ms:[1000, 1500], o:.6, st:120}, {s:'dot', c:'#a8957a', n:6, z:[3, 6], x:[.1, .9], y:[.6, .9], hop:30, dx:[-.2, .2], ms:[600, 900], o:.9, st:60}],
 };
-const VFX7_MAPS = {2:'map2', 5:'map5', 11:'map11', 17:'map17', 20:'map20', 21:'map21', 23:'map23', 24:'map24', 26:'map26', 28:'map28', 30:'map30', 34:'map34', 35:'map35', 36:'map36'}; // map number -> its atmosphere
+// 2026-12-13 (IMPORT1, MAPS2b): keyed by map id (was the pre-MAPS2 map number, so Clovermead..Jungle River kept the wrong maps' looks); look names keep the number they were proposed under
+const VFX7_MAPS = {mq:'map2', mc:'map5', mo:'map11', m5:'map17', mpd:'map20', mt:'map21', mi:'map23', r18:'map24', mv:'map26', m22:'map28', m9:'map30', mwg:'map34', mbb:'map35', mjr:'map36'}; // map id -> its atmosphere (r18: Frostfen, reserved)
 function vfx7Draws(){ return fxAtLeast('med') && !reducedMotion() && !!document.body.animate && !document.hidden; }
 // one pass of a look over a box ({left, top, width, height}); o: {level, speed, host}. Returns the number of sprites started.
 function vfx7Burst(id, box, o){
@@ -58653,7 +58654,7 @@ function vfx7Burst(id, box, o){
 function vfx7LooksFor(m){
   const ids = [];
   try{ const rows = fieldConditionRows(matchFieldRules(m)); rows.forEach(r=>{ const id = r.as || (r.key === 'tunnelWind' ? 'tunnelWind' : null); if(id && VFX7_LOOKS[id] && !ids.includes(id)) ids.push(id); }); }catch(e){}
-  try{ const mid = m.conquestNode && m.conquestNode.mapId, cm = mid && (typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).find(x=> x.id === mid), a = cm && !cm.sub && VFX7_MAPS[mapNumberOf(mid)]; if(a) ids.unshift(a); }catch(e){}
+  try{ const mid = m.conquestNode && m.conquestNode.mapId, cm = mid && (typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).find(x=> x.id === mid), a = cm && !cm.sub && VFX7_MAPS[mid]; if(a) ids.unshift(a); }catch(e){}
   return ids;
 }
 // each round start: the map's atmosphere and up to two of the fight's fields (rotating, so a crowded field never piles on), a third of a second apart

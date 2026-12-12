@@ -20,9 +20,10 @@ const fa = A.slice(A.indexOf('const FIELD_AS = {'), A.indexOf('// the fight\'s r
 const fieldIds = [...fa.matchAll(/(\w+):\{icon:/g)].map(m=> m[1]);
 ok(fieldIds.length >= 30, 'FIELD_AS has its ' + fieldIds.length + ' renamed fields');
 fieldIds.concat(['tunnelWind']).forEach(id=> ok(lookKeys.includes(id), `look: ${id} (a BIOME3 unique field) has its own look`));
-const mapsLit = (blk.match(/const VFX7_MAPS = \{([^}]*)\}/) || [, ''])[1], mapVals = [...mapsLit.matchAll(/(\d+):'(\w+)'/g)];
+const mapsLit = (blk.match(/const VFX7_MAPS = \{([^}]*)\}/) || [, ''])[1], mapVals = [...mapsLit.matchAll(/(\w+):'(map\d+)'/g)]; // 2026-12-13 (IMPORT1, MAPS2b): keyed by map id
 ok(mapVals.length === 14, 'VFX7_MAPS has 14 maps (' + mapVals.length + ')');
-mapVals.forEach(([, num, id])=> ok(lookKeys.includes(id) && id === 'map' + num, `look: map ${num} has its atmosphere ${id}`));
+mapVals.forEach(([, mid, id])=> ok(lookKeys.includes(id), `look: map ${mid} has its atmosphere ${id}`));
+{ const want = {mq:'map2', mc:'map5', mo:'map11', m5:'map17', mpd:'map20', mt:'map21', mi:'map23', r18:'map24', mv:'map26', m22:'map28', m9:'map30', mwg:'map34', mbb:'map35', mjr:'map36'}; ok(mapVals.every(([, mid, id])=> want[mid] === id) && mapVals.length === 14, 'VFX7_MAPS: every atmosphere stays on its own map by id (Old Bramble keeps its moths at Map 31)'); }
 ['win', 'lose', 'castleDust'].forEach(id=> ok(lookKeys.includes(id), 'look: ' + id));
 { const props = JSON.parse(rd('docs/design/vfx-proposals-2026-12-06.json')).entries; for(const i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 19]){ const e = props.find(x=> x.id === 'prop-' + String(i).padStart(2, '0')); ok(e && e.status === 'existing' && e.date === '2026-12-07', `proposal prop-${i}: existing, 2026-12-07`); }
   ok(props.find(x=> x.id === 'prop-28').status === 'proposed', 'prop-28 (volumetric light shafts, cost avoid) stays proposed'); }
