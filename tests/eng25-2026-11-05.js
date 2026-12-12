@@ -119,7 +119,7 @@ const unit = (id, a, h, fx, more)=> Object.assign({id, name:id, attack:a, health
   const run = id=>{ const {e: en, P: PP} = X({'e25-pn': unit('e25-pn', 2, 50, {puncture:2}), 'e25-br': unit('e25-br', 2, 50, {breach:2}), 'e25-w': unit('e25-w', 0, 500)}, 7);
     en.debugSpawnCard(PP, so, 1, id, 'center', {}, []); en.debugSpawnCard(PP, so, 2, 'e25-w', 'center', {}, []); const h0 = PP[2].hq.hp; en.resolveCombat(PP, so, {}, [], 1); return h0 - PP[2].hq.hp; };
   ok(run('e25-pn') === run('e25-br') && run('e25-br') === 2, `an old Puncture 2 card hits the bramble as Breach 2 does (${run('e25-pn')} / ${run('e25-br')})`);
-  ok(/sk1Patch\(PASSIVE_DEFS, 'midas', \{hidden:true, retired:true\}\)/.test(src) && /sk1Patch\(PASSIVE_DEFS, 'puncture', \{hidden:true, retired:true\}\)/.test(src), 'Midas Touch and Puncture leave "+ Add Skill"');
+  ok(/sk1Patch\(PASSIVE_DEFS, 'midas', \{hidden:true, retired:true\}\)/.test(src) && !/sk1Patch\(PASSIVE_DEFS, 'puncture', \{hidden:true, retired:true\}\)/.test(src) /* 2026-12-12 (SKNEW1, SKMAP1-1 a: Puncture listed again; its engine rule above is unchanged) */, 'Midas Touch leaves "+ Add Skill"; Puncture is listed again (SKNEW1)');
   ok(/ZEIT_TWIN\[plain\] = d\.key; ZEIT_TWIN_BACK\[d\.key\] = plain;/.test(src), 'a skill and its braced form are one "+ Add Skill" entry');
 }
 // ---- 1. categories
