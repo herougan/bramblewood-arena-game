@@ -1220,8 +1220,8 @@
   "biomeFrom": {
    "type": 628,
    "home map": 141,
-   "fights": 57,
-   "fallback": 75,
+   "fights": 60,
+   "fallback": 72,
    "name": 23,
    "manual": 22,
    "other": 9
@@ -1232,13 +1232,13 @@
    "reef-ocean": 71,
    "desert-glass": 31,
    "mountain-sky": 54,
-   "taiga": 20,
+   "taiga": 19,
    "village-keep": 45,
-   "jungle": 40,
+   "jungle": 39,
    "redwood": 13,
    "maze-briar": 15,
    "fungal": 8,
-   "volcanic-ash": 73,
+   "volcanic-ash": 75,
    "coast": 39,
    "caves": 53,
    "swamp": 70,
@@ -4776,7 +4776,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "taiga"
+    "volcanic-ash"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -4785,8 +4785,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -4815,11 +4815,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 1
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Wolf",
+    "biome": "fights mostly on volcanic-ash",
     "family": "species Canid",
     "faction": "hunter type / name"
    },
@@ -7358,7 +7360,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "tundra-ice"
+    "tundra-ice",
+    "volcanic-ash"
    ],
    "family": "mammal",
    "sub": "Primate",
@@ -7367,8 +7370,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "huge",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 4,
     "wait": 6,
@@ -7397,11 +7400,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Frost",
+    "biome": "type Frost; fights mostly on volcanic-ash",
     "family": "species Primate",
     "faction": "default"
    },
@@ -9907,7 +9912,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "swamp"
+    "swamp",
+    "volcanic-ash"
    ],
    "family": "amphibian",
    "sub": "Amphibian",
@@ -9916,8 +9922,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 37,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -9938,11 +9944,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m3": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Swamp",
+    "biome": "type Swamp; fights mostly on volcanic-ash",
     "family": "species Amphibian",
     "faction": "default"
    }
@@ -10382,7 +10390,7 @@
     "home": [],
     "fights": {
      "me": 3,
-     "m11": 6,
+     "m11": 3,
      "mtut": 1
     }
    },
@@ -12371,7 +12379,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 14,
+     "m3": 10,
      "m11": 1,
      "muc": 10
     }
@@ -14275,7 +14283,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 19,
+     "m3": 15,
      "m9": 7,
      "mx": 4,
      "muc": 6
@@ -14650,7 +14658,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "swamp"
+    "swamp",
+    "volcanic-ash"
    ],
    "family": "amphibian",
    "sub": "Amphibian",
@@ -14659,8 +14668,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 4,
+   "firstMap": 37,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -14686,11 +14695,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m3": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Swamp",
+    "biome": "type Swamp; fights mostly on volcanic-ash",
     "family": "species Amphibian",
     "faction": "default"
    }
@@ -16619,8 +16630,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "mountain-sky",
-    "volcanic-ash"
+    "mountain-sky"
    ],
    "family": "mammal",
    "sub": "Ursid",
@@ -16629,8 +16639,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 4,
-   "firstMap": 40,
+   "stage": 1,
+   "firstMap": 5,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -16652,14 +16662,12 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "m11": 4
-    }
+    "fights": {}
    },
    "source": "pack",
    "enemyOnly": true,
    "why": {
-    "biome": "type Mountain; fights mostly on volcanic-ash",
+    "biome": "type Mountain",
     "family": "species Ursid",
     "faction": "hunter type / name"
    }
@@ -20535,7 +20543,7 @@
    "status": "live",
    "rarity": "veryrare",
    "biomes": [
-    "jungle"
+    "volcanic-ash"
    ],
    "family": "mammal",
    "sub": "Primate",
@@ -20544,8 +20552,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "large",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -20566,11 +20574,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 2
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Primate",
+    "biome": "fights mostly on volcanic-ash",
     "family": "species Primate",
     "faction": "default"
    }
@@ -22379,7 +22389,8 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "caves"
+    "caves",
+    "volcanic-ash"
    ],
    "family": "mammal",
    "sub": "Xenarthran",
@@ -22388,8 +22399,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "large",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 39,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -22414,11 +22425,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "me": 1
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Cave",
+    "biome": "type Cave; fights mostly on volcanic-ash",
     "family": "species Xenarthran",
     "faction": "default"
    }
@@ -27987,8 +28000,8 @@
    "subtype": null,
    "faction": "road-folk",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 4,
+   "firstMap": 31,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -28009,11 +28022,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mo": 3
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Raccoon",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Procyonid",
     "faction": "mouse / rat / raccoon"
    }
@@ -28207,10 +28222,6 @@
     ],
     [
      "sap",
-     null
-    ],
-    [
-     "thanatosis",
      null
     ]
    ],
@@ -32867,7 +32878,8 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "caves"
+    "caves",
+    "volcanic-ash"
    ],
    "family": "arachnid",
    "sub": "Arachnid",
@@ -32876,8 +32888,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 39,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -32899,11 +32911,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "me": 3
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Cave",
+    "biome": "type Cave; fights mostly on volcanic-ash",
     "family": "species Arachnid",
     "faction": "hunter type / name"
    }
@@ -34428,7 +34442,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mo": 9,
+     "mo": 6,
      "ms": 2
     }
    },
@@ -43872,10 +43886,6 @@
    },
    "skills": [
     [
-     "recoil",
-     2
-    ],
-    [
      "trigger",
      "onSpawn→stun"
     ]
@@ -50446,7 +50456,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "me": 16
+     "me": 8
     }
    },
    "source": "pack",
@@ -50505,7 +50515,9 @@
     "home": [
      "me"
     ],
-    "fights": {}
+    "fights": {
+     "me": 4
+    }
    },
    "source": "map",
    "why": {

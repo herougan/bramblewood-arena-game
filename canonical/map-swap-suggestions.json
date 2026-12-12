@@ -1555,22 +1555,12 @@
        "name": "European Lobster",
        "rarity": "rare",
        "why": "near mangrove · rare · moves from Map 14 (carried there)"
-      },
-      {
-       "id": "signal-crayfish",
-       "name": "Signal Crayfish",
-       "rarity": "common",
-       "why": "near mangrove · common · moves from Map 32 (carried there)"
       }
      ],
      "yes": [
       [
        "mk",
        "grotto-lobster"
-      ],
-      [
-       "mk",
-       "signal-crayfish"
       ]
      ],
      "why": "Crab Claws is in Map 13's table row and no card on the list carries it"
