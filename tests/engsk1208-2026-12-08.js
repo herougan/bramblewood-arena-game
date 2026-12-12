@@ -105,11 +105,15 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
   const x = SP.expand({carrion:{do:{do:'buff', who:'self', amount:1}}}); ok(x.carrion === true && x.carrionDo && x.carrionDo.do === 'buff', '4. "carrion": {"do": {...}} expands to carrion + carrionDo');
   ok(JSON.stringify(SP.fuse({carrion:2})) === '{"carrion":2}', '4. a plain Carrion N stays as it is'); }
 { const cards = J('canonical/cards.json'); const harb = cards.filter(c=> JSON.stringify(c.effects || {}).includes('"harbinger"') || JSON.stringify(c.levelSkills || {}).includes('"harbinger"'));
-  ok(!harb.length, `4. no card holds Harbinger any more (${harb.map(c=> c.id)})`);
+  // 2026-12-12 (SKMAP1-CARDS): Harbinger is a listed skill again (SKNEW1, decision SKMAP1-1 a) and the Old Bramble (Map 31) features it (canonical/map-skills.json):
+  // its carriers are exactly the Old Bramble's two (Ent, Night Watchman), each a plain number (was: no card holds it, while it was retired into Carrion)
+  ok(harb.map(c=> c.id).sort().join(',') === 'ent,night-watchman' && harb.every(c=> typeof c.effects.harbinger === 'number'), `4. Harbinger is held only by the Old Bramble's carriers, plain numbers (${harb.map(c=> c.id)})`);
   const tb = cards.find(c=> c.id === 'test-skill-berserk'); ok(tb && tb.effects.carrion && tb.effects.carrion.do && tb.effects.carrion.do.do === 'buff' && tb.effects.carrion.do.amount === 1 && tb.effects.carrion.do.capPerRound === 3, '4. its one card (test-skill-berserk) moved to Carrion {Empower self +1/+1, 3 a round}');
   const car = cards.filter(c=> c.effects && c.effects.carrion && c.id !== 'test-skill-berserk');
   // 2026-12-10 (RDTEST): the redesign (RD1) moved the Leopard Slug and the Banana Slug to Regenerate (Carrion premieres on Map 11, after their maps); RD2 gave the Dune Jackal Carrion 1 for its Expose: 10 cards
-  ok(car.length === 10 && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 10 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
+  // 2026-12-12 (SKMAP1-CARDS): Carrion premieres on Eyrie Heights (Map 25, canonical/map-skills.json): the earlier maps' Carrion cards left it (Dune Jackal, Corpse Flower
+  // and Guano Beetles, Greenland Shark, Ice Crawler, Fire-chaser and Carrion Beetles: the Carrion Fly had already moved to Bloom, owner 12-11), Eyrie's Flagellant Vulture came in: 3 cards, named
+  ok(car.map(c=> c.id).sort().join(',') === 'flagellant-vulture,ossuary-lammergeier,tasmanian-devil' && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 3 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
 
 // ================= 5. Registry, texts, prices =================
 { const app = rd('arena_app.js'), tx = rd('bramblewood-texts.js'), costs = J('canonical/skill-costs.json'), dl = J('canonical/skill-delivery.json');

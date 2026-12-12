@@ -780,14 +780,19 @@
    "status": "renamed"
   },
   {
-   "map": 7,
-   "list": "m8/main",
+   "map": 14,
+   "list": "main",
    "creature": "fish",
-   "id": "myxozoan",
-   "old": "Myxozoan",
-   "new": "Myxozoan",
+   "id": "flashlight-fish",
+   "old": "Flashlight Fish",
+   "new": "Flashlight Fish",
    "status": "kept-real",
-   "why": "2026-12-10 (RDTEST): the redesign moved it onto Map 7, now the first card tagged fish (was flashlight-fish, Map 13); its animal tag is fish (a parasite of fish)"
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from myxozoan (MAPS2's order, SKMAP1's lists); its name is the real animal's",
+   "was": {
+    "id": "myxozoan",
+    "new": "Myxozoan",
+    "status": "kept-real"
+   }
   },
   {
    "map": 8,
@@ -991,12 +996,18 @@
   },
   {
    "map": 9,
-   "list": "mh/main",
+   "list": "main",
    "creature": "mole",
-   "id": "quarry-mole",
-   "old": "Quarry Mole",
-   "new": "European Mole",
-   "status": "renamed"
+   "id": "star-nosed-mole",
+   "old": "Star-nosed Mole",
+   "new": "Star-nosed Mole",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from quarry-mole (MAPS2's order, SKMAP1's lists); its name is the real animal's",
+   "was": {
+    "id": "quarry-mole",
+    "new": "European Mole",
+    "status": "renamed"
+   }
   },
   {
    "map": 10,
@@ -1053,13 +1064,19 @@
    "status": "kept-real"
   },
   {
-   "map": 11,
-   "list": "mo/main",
+   "map": 9,
+   "list": "mn",
    "creature": "moth",
-   "id": "garden-tiger-moth",
-   "old": "Garden Tiger Moth",
-   "new": "Garden Tiger Moth",
-   "status": "kept-real"
+   "id": "sulfur-cinder-moth",
+   "old": "Sulfur Cinder Moth",
+   "new": "Sulfur Cinder Moth",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from garden-tiger-moth (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Moth)",
+   "was": {
+    "id": "garden-tiger-moth",
+    "new": "Garden Tiger Moth",
+    "status": "kept-real"
+   }
   },
   {
    "map": 11,
@@ -1071,13 +1088,19 @@
    "status": "kept-real"
   },
   {
-   "map": 11,
-   "list": "mo/main",
+   "map": 21,
+   "list": "main",
    "creature": "owl",
-   "id": "ent",
-   "old": "Barn Owl",
-   "new": "Barn Owl",
-   "status": "kept-real"
+   "id": "owl-sentinel",
+   "old": "Owl Sentinel",
+   "new": "Owl Sentinel",
+   "status": "kept-owner",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from ent (MAPS2's order, SKMAP1's lists); an owner card keeps its name",
+   "was": {
+    "id": "ent",
+    "new": "Barn Owl",
+    "status": "kept-real"
+   }
   },
   {
    "map": 11,
@@ -1098,13 +1121,19 @@
    "status": "renamed"
   },
   {
-   "map": 11,
-   "list": "mo/main",
+   "map": 27,
+   "list": "main",
    "creature": "strangler fig",
-   "id": "strangler-vine",
-   "old": "Strangler Fig",
-   "new": "Strangler Fig",
-   "status": "kept-real"
+   "id": "strangler-fig-sapling",
+   "old": "Strangler Fig Sapling",
+   "new": "Strangler Fig Sapling",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from strangler-vine (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Strangler Fig)",
+   "was": {
+    "id": "strangler-vine",
+    "new": "Strangler Fig",
+    "status": "kept-real"
+   }
   },
   {
    "map": 11,
@@ -1161,13 +1190,19 @@
    "status": "kept-real"
   },
   {
-   "map": 12,
-   "list": "mk/main",
+   "map": 3,
+   "list": "main",
    "creature": "fiddler crab",
-   "id": "ironclaw-fiddler",
-   "old": "Ironclaw Fiddler",
-   "new": "Fiddler Crab",
-   "status": "renamed"
+   "id": "fiddler-crab-swarm",
+   "old": "Fiddler Crab Swarm",
+   "new": "Fiddler Crab Swarm",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from ironclaw-fiddler (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Fiddler Crab)",
+   "was": {
+    "id": "ironclaw-fiddler",
+    "new": "Fiddler Crab",
+    "status": "renamed"
+   }
   },
   {
    "map": 12,
@@ -1242,13 +1277,19 @@
    "status": "kept-real"
   },
   {
-   "map": 13,
-   "list": "m2/main",
+   "map": 9,
+   "list": "mjd",
    "creature": "eel",
-   "id": "conger-eel",
-   "old": "Conger Eel",
-   "new": "Conger Eel",
-   "status": "kept-real"
+   "id": "riptide-eel",
+   "old": "Riptide Eel",
+   "new": "Riptide Eel",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from conger-eel (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Eel)",
+   "was": {
+    "id": "conger-eel",
+    "new": "Conger Eel",
+    "status": "kept-real"
+   }
   },
   {
    "map": 13,
@@ -1296,13 +1337,19 @@
    "status": "kept-real"
   },
   {
-   "map": 13,
-   "list": "m2/main",
+   "map": 9,
+   "list": "mjd",
    "creature": "shark",
-   "id": "nurse-shark",
-   "old": "Nurse Shark",
-   "new": "Nurse Shark",
-   "status": "kept-real"
+   "id": "reef-shark",
+   "old": "Reef Shark",
+   "new": "Reef Shark",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from nurse-shark (MAPS2's order, SKMAP1's lists); its name is the real animal's",
+   "was": {
+    "id": "nurse-shark",
+    "new": "Nurse Shark",
+    "status": "kept-real"
+   }
   },
   {
    "map": 14,
@@ -1923,13 +1970,19 @@
    "status": "renamed"
   },
   {
-   "map": 23,
-   "list": "mi/main",
+   "map": 22,
+   "list": "main",
    "creature": "arctic fox",
-   "id": "arctic-fox-raider",
-   "old": "Arctic Fox Raider",
-   "new": "Arctic Fox",
-   "status": "renamed"
+   "id": "icefletch-fox",
+   "old": "Icefletch Fox",
+   "new": "Icefletch Fox",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from arctic-fox-raider (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Arctic Fox)",
+   "was": {
+    "id": "arctic-fox-raider",
+    "new": "Arctic Fox",
+    "status": "renamed"
+   }
   },
   {
    "map": 23,
@@ -2159,13 +2212,19 @@
    "status": "renamed"
   },
   {
-   "map": 25,
-   "list": "m10/muc",
+   "map": 5,
+   "list": "main",
    "creature": "hawk",
-   "id": "talon-archer",
-   "old": "Talon Archer",
-   "new": "Red-tailed Hawk",
-   "status": "renamed"
+   "id": "hawk-arrowkeeper",
+   "old": "Hawk Arrowkeeper",
+   "new": "Hawk Arrowkeeper",
+   "status": "kept-owner",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from talon-archer (MAPS2's order, SKMAP1's lists); an owner card keeps its name",
+   "was": {
+    "id": "talon-archer",
+    "new": "Red-tailed Hawk",
+    "status": "renamed"
+   }
   },
   {
    "map": 25,
@@ -2205,21 +2264,33 @@
   },
   {
    "map": 26,
-   "list": "mv/main",
+   "list": "main",
    "creature": "marmot",
-   "id": "alpine-marmot",
-   "old": "Alpine Marmot",
-   "new": "Alpine Marmot",
-   "status": "kept-real"
+   "id": "marmot-stonecutter",
+   "old": "Marmot Stonecutter",
+   "new": "Marmot Stonecutter",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from alpine-marmot (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Marmot)",
+   "was": {
+    "id": "alpine-marmot",
+    "new": "Alpine Marmot",
+    "status": "kept-real"
+   }
   },
   {
-   "map": 26,
-   "list": "mv/main",
+   "map": 17,
+   "list": "main",
    "creature": "vulture",
-   "id": "stonedrop-vulture",
-   "old": "Stonedrop Vulture",
-   "new": "Egyptian Vulture",
-   "status": "renamed"
+   "id": "skull-vulture",
+   "old": "Skull Vulture",
+   "new": "Skull Vulture",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from stonedrop-vulture (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Vulture)",
+   "was": {
+    "id": "stonedrop-vulture",
+    "new": "Egyptian Vulture",
+    "status": "renamed"
+   }
   },
   {
    "map": 26,
@@ -2240,13 +2311,19 @@
    "status": "renamed"
   },
   {
-   "map": 27,
-   "list": "m21/main",
+   "map": 9,
+   "list": "mn",
    "creature": "spider",
-   "id": "himalayan-jumping-spider",
-   "old": "Himalayan Jumping Spider",
-   "new": "Himalayan Jumping Spider",
-   "status": "kept-real"
+   "id": "glimmer-spider",
+   "old": "Glimmer Spider",
+   "new": "Glimmer Spider",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from himalayan-jumping-spider (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Spider)",
+   "was": {
+    "id": "himalayan-jumping-spider",
+    "new": "Himalayan Jumping Spider",
+    "status": "kept-real"
+   }
   },
   {
    "map": 28,
@@ -2314,13 +2391,19 @@
    "why": "2026-12-10 (RDTEST): now the first parrot on the lists; an invented name kept until the owner reviews the redesign (the plain name would be Parrot)"
   },
   {
-   "map": 30,
-   "list": "m9/main",
+   "map": 9,
+   "list": "main",
    "creature": "centipede",
-   "id": "ember-centipede",
-   "old": "Ember Centipede",
-   "new": "Giant Centipede",
-   "status": "renamed"
+   "id": "cave-centipede",
+   "old": "Cave Centipede",
+   "new": "Cave Centipede",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from ember-centipede (MAPS2's order, SKMAP1's lists); its name is the real animal's",
+   "was": {
+    "id": "ember-centipede",
+    "new": "Giant Centipede",
+    "status": "renamed"
+   }
   },
   {
    "map": 30,
@@ -2467,13 +2550,19 @@
    "status": "kept-real"
   },
   {
-   "map": 34,
-   "list": "mwg/main",
+   "map": 30,
+   "list": "main",
    "creature": "snapping turtle",
-   "id": "snapstick-turtle",
-   "old": "Snapstick Turtle",
-   "new": "Snapping Turtle",
-   "status": "renamed"
+   "id": "moat-snapper",
+   "old": "Moat Snapper",
+   "new": "Moat Snapper",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from snapstick-turtle (MAPS2's order, SKMAP1's lists); an invented name kept until the owner reviews the redesign (the plain name would be Snapping Turtle)",
+   "was": {
+    "id": "snapstick-turtle",
+    "new": "Snapping Turtle",
+    "status": "renamed"
+   }
   },
   {
    "map": 34,
@@ -2654,6 +2743,396 @@
    "old": "Tax-Collector Teal",
    "new": "Coin Teal",
    "status": "renamed"
+  },
+  {
+   "map": 7,
+   "list": "main",
+   "creature": "myxozoan",
+   "id": "myxozoan",
+   "old": "Myxozoan",
+   "new": "Myxozoan",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 9,
+   "list": "main",
+   "creature": "glowworm",
+   "id": "glowworm-cluster",
+   "old": "Glowworm Cluster",
+   "new": "Glowworm Cluster",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Glowworm)"
+  },
+  {
+   "map": 13,
+   "list": "main",
+   "creature": "electric catfish",
+   "id": "electric-catfish",
+   "old": "Electric Catfish",
+   "new": "Electric Catfish",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 13,
+   "list": "main",
+   "creature": "sawfish",
+   "id": "sawfish",
+   "old": "Sawfish",
+   "new": "Sawfish",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 15,
+   "list": "main",
+   "creature": "cone snail",
+   "id": "cone-snail",
+   "old": "Cone Snail",
+   "new": "Cone Snail",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 18,
+   "list": "main",
+   "creature": "howler monkey",
+   "id": "howler-monkey",
+   "old": "Howler Monkey",
+   "new": "Howler Monkey",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 18,
+   "list": "main",
+   "creature": "velvet worm",
+   "id": "velvet-worm",
+   "old": "Velvet Worm",
+   "new": "Velvet Worm",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 18,
+   "list": "main",
+   "creature": "gibbon",
+   "id": "gloom-gibbon",
+   "old": "Gloom Gibbon",
+   "new": "Gloom Gibbon",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Gibbon)"
+  },
+  {
+   "map": 20,
+   "list": "main",
+   "creature": "kite",
+   "id": "fire-hawk",
+   "old": "Fire Hawk",
+   "new": "Fire Hawk",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 20,
+   "list": "main",
+   "creature": "dragon",
+   "id": "pyroclast-wyrm",
+   "old": "Pyroclast Wyrm",
+   "new": "Pyroclast Wyrm",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Dragon)"
+  },
+  {
+   "map": 21,
+   "list": "main",
+   "creature": "raven",
+   "id": "raven-scout",
+   "old": "Raven Scout",
+   "new": "Raven Scout",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Raven)"
+  },
+  {
+   "map": 22,
+   "list": "main",
+   "creature": "snow bunting",
+   "id": "snow-bunting-archer",
+   "old": "Snow Bunting Archer",
+   "new": "Snow Bunting Archer",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Snow Bunting)"
+  },
+  {
+   "map": 27,
+   "list": "main",
+   "creature": "mammoth",
+   "id": "permafrost-mammoth",
+   "old": "Permafrost Mammoth",
+   "new": "Permafrost Mammoth",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Woolly Mammoth)"
+  },
+  {
+   "map": 29,
+   "list": "main",
+   "creature": "magpie",
+   "id": "magpie-collector",
+   "old": "Magpie Collector",
+   "new": "Magpie Collector",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Magpie)"
+  },
+  {
+   "map": 29,
+   "list": "main",
+   "creature": "oyster",
+   "id": "oyster-bank",
+   "old": "Oyster Bank",
+   "new": "Oyster Bank",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Oyster)"
+  },
+  {
+   "map": 31,
+   "list": "main",
+   "creature": "assassin bug",
+   "id": "moonlit-assassin-bug",
+   "old": "Moonlit Assassin Bug",
+   "new": "Moonlit Assassin Bug",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Assassin Bug)"
+  },
+  {
+   "map": 31,
+   "list": "main",
+   "creature": "skunk",
+   "id": "skunk-gasser",
+   "old": "Skunk Gasser",
+   "new": "Skunk Gasser",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Skunk)"
+  },
+  {
+   "map": 32,
+   "list": "main",
+   "creature": "leafcutter ant",
+   "id": "leafcutter-gardener",
+   "old": "Leafcutter Gardener",
+   "new": "Leafcutter Gardener",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Leafcutter Ant)"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "chameleon",
+   "id": "leaf-chameleon",
+   "old": "Leaf Chameleon",
+   "new": "Leaf Chameleon",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "tarantula",
+   "id": "goliath-birdeater",
+   "old": "Goliath Birdeater",
+   "new": "Goliath Birdeater",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "trapdoor spider",
+   "id": "trapdoor-spider",
+   "old": "Trapdoor Spider",
+   "new": "Trapdoor Spider",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "tarsier",
+   "id": "spectral-tarsier",
+   "old": "Spectral Tarsier",
+   "new": "Spectral Tarsier",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "night monkey",
+   "id": "night-monkey-lookout",
+   "old": "Night Monkey Lookout",
+   "new": "Night Monkey Lookout",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Night Monkey)"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "kakapo",
+   "id": "kakapo",
+   "old": "Mossback Kakapo",
+   "new": "Mossback Kakapo",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Kakapo)"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "hooded pitohui",
+   "id": "hooded-pitohui",
+   "old": "Hooded Pitohui",
+   "new": "Hooded Pitohui",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 34,
+   "list": "main",
+   "creature": "bullet ant",
+   "id": "bullet-ant-sentry",
+   "old": "Bullet Ant Sentry",
+   "new": "Bullet Ant Sentry",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Bullet Ant)"
+  },
+  {
+   "map": 35,
+   "list": "main",
+   "creature": "paper wasp",
+   "id": "paper-wasp",
+   "old": "Paper Wasp",
+   "new": "Paper Wasp",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 35,
+   "list": "main",
+   "creature": "mayfly",
+   "id": "mayfly-dancer",
+   "old": "Mayfly Dancer",
+   "new": "Mayfly Dancer",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Mayfly)"
+  },
+  {
+   "map": 35,
+   "list": "main",
+   "creature": "margay",
+   "id": "margay",
+   "old": "Margay",
+   "new": "Margay",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 35,
+   "list": "main",
+   "creature": "slow loris",
+   "id": "slow-loris",
+   "old": "Slow Loris",
+   "new": "Slow Loris",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 35,
+   "list": "main",
+   "creature": "binturong",
+   "id": "chained-binturong",
+   "old": "Chained Binturong",
+   "new": "Chained Binturong",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Binturong)"
+  },
+  {
+   "map": 35,
+   "list": "main",
+   "creature": "aye-aye",
+   "id": "aye-aye-prowler",
+   "old": "Aye-aye Prowler",
+   "new": "Aye-aye Prowler",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Aye-aye)"
+  },
+  {
+   "map": 36,
+   "list": "main",
+   "creature": "harpy eagle",
+   "id": "gloomcanopy-harpy",
+   "old": "Gloomcanopy Harpy",
+   "new": "Gloomcanopy Harpy",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Harpy Eagle)"
+  },
+  {
+   "map": 36,
+   "list": "main",
+   "creature": "okapi",
+   "id": "okapi",
+   "old": "Stripeleg Okapi",
+   "new": "Stripeleg Okapi",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Okapi)"
+  },
+  {
+   "map": 37,
+   "list": "main",
+   "creature": "toad",
+   "id": "marsh-gas-toad",
+   "old": "Marsh Gas Toad",
+   "new": "Marsh Gas Toad",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Toad)"
+  },
+  {
+   "map": 38,
+   "list": "main",
+   "creature": "donkey",
+   "id": "quarry-troll",
+   "old": "Quarry Troll",
+   "new": "Quarry Troll",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Donkey)"
+  },
+  {
+   "map": 39,
+   "list": "main",
+   "creature": "glyptodon",
+   "id": "malachite-golem",
+   "old": "Glyptodon",
+   "new": "Glyptodon",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); its name is the real animal's"
+  },
+  {
+   "map": 40,
+   "list": "main",
+   "creature": "ape",
+   "id": "glacial-ape-king",
+   "old": "Glacial Ape-King",
+   "new": "Glacial Ape-King",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Ape)"
+  },
+  {
+   "map": 40,
+   "list": "main",
+   "creature": "yeti",
+   "id": "yeti-chieftain",
+   "old": "Yeti Chieftain",
+   "new": "Yeti Chieftain",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Yeti)"
   }
  ],
  "laterCards": [
