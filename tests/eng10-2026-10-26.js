@@ -144,7 +144,7 @@ const hook = (P, pid, p, host)=>{ const pl = P[pid]; ['left', 'center', 'right']
   const {e: e2, P: P2} = mk(132); const host2 = put(e2, P2, 2, 'x-wall', 0), l = put(e2, P2, 1, 'x-leech', 1); hook(P2, 1, l, host2); const ev2 = []; e2.endOfRoundUpkeep(P2, so, {}, ev2);
   ok(!ev2.some(x=> x.type === 'parasiteDrain'), 'PROP1-3 ... a plain Parasite does not');
   // 2026-11-25 (TESTFIX11): CARDVET1b took Gorge off the Gangrenous Leech (no Maps 0-20 row uses it); Gorge stays in the engine and the price table
-  ok(require('./lib/redesign.js').skillsAt10('gangrenous-leech').parasite && !require('./lib/redesign.js').skillsAt10('gangrenous-leech').fester && by.fester.value === 2.8 && by.fester.label === 'Gorge', 'PROP1-3 the Gangrenous Leech is a Parasite (Gorge 2.8 on no card since CARDVET1b)'); }
+  ok(require('./lib/redesign.js').skillsAt10('gangrenous-leech').parasite && !require('./lib/redesign.js').skillsAt10('gangrenous-leech').fester && by.fester.value === 2.8 && by.fester.label === 'Fester' /* 2026-12-12 (SKNEW1): the key fester reads Fester again (Gorge is the owner's new skill) */, 'PROP1-3 the Gangrenous Leech is a Parasite (Fester 2.8 on no card since CARDVET1b)'); }
 
 // ---- PROP1-4 the threshold skills -----------------------------------------------------------------------------------------------------------
 { const on = (c, k)=> String(c._en5On || '').split(',').includes(k);

@@ -71,7 +71,7 @@ const dmgs = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.targe
   ok(!TX['ui.sk-e10-onslaught'] && !TX['ui.skn-e10-onslaught'], '3. the old Onslaught texts are gone');
   ok(/an ally leader/.test(TX['ui.sk-loyal-grant']) && /While an ally leader is on the field: \+\$\{a\}/.test(app) && /While an ally leader is on the battlefield: \+\$\{a\}/.test(app) && !/one of your leaders/.test(app), '3. Loyal reads "an ally leader" (field / battlefield)');
   ok(/\{key:'onslaught', category:'passive', label:TX\('ui\.skn-onslaught'\)/.test(app) && /onslaught:'📈'/.test(app) && !/onslaught:\{n:3/.test(app), '3. Onslaught registry entry and icon; out of the threshold tables');
-  ok(/ev\.kind === 'scared'\) return/.test(app) && /ev\.kind === 'scared'\)\{ if\(rc\) rc\.scared/.test(app) && /c\.scared > 0\) badges/.test(app) && /'scared' \/\* SKIN3 \*\/\]\.includes\(ev\.status\)/.test(app), '3. Scared: log line, float, badge, statusEnd');
+  ok(/ev\.kind === 'scared'\) return/.test(app) && /ev\.kind === 'scared'\)\{ if\(rc\) rc\.scared/.test(app) && /c\.scared > 0\) badges/.test(app) && /'scared' \/\* SKIN3 \*\/(, '\w+' \/\* \w+ \*\/)*\]\.includes\(ev\.status\)/.test(app) /* 2026-12-12 (SKNEW1): Haste tokens' 'hastened' joined the list after it */, '3. Scared: log line, float, badge, statusEnd');
   ok(!/onslaughtGrant/.test(eng) && !/_siegeLast/.test(eng), '3. the engine has no old Onslaught left');
   const pk = J('lang/fr.json'); ok(['ui.sk-scare', 'ui.sk-onslaught', 'ui.sk-loyal-grant'].every(k=> pk[TX[k]]), '3. translated (fr pack)');
   ok(/## 2026-11-20 SKIN3/.test(rd('docs/CHANGELOG.md')), '3. CHANGELOG entry'); }
