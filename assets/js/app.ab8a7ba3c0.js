@@ -2890,7 +2890,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '203eec1bffb7', BUILD_CARD_HASH = '53e5b769fa8b5853dcf7e4e2a744ac0a9de2cb141388bd752ae69b87356bf643';
+const BUILD_ID = '6f3318990b2f', BUILD_CARD_HASH = '53e5b769fa8b5853dcf7e4e2a744ac0a9de2cb141388bd752ae69b87356bf643';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17982,12 +17982,12 @@ const CONQUEST_PROGRESS_KEY = 'bramblewood_conquest_progress_v1';
 const MO1_OLD_CHAIN = {"m1":[""],"mf":["m1"],"mb":["mf"],"mc":["mb"],"m2":["mc"],"mw":["m2"],"m8":["mw"],"mu":["m8"],"m4":["mu"],"mk":["m4"],"m7":["mk"],"m10":["m7"],"mh":["m10"],"mr":["mh"],"m5":["mr"],"ml":["m5"],"mt":["ml"],"m6":["mt"],"md":["m6"],"m3":["md"],"m11":["m3"],"m21":["m11"],"m22":["m21"],"m23":["m22"],"m24":["m23"],"mtut":["m1"],"mq":["mf","1-1","mh"],"mp":["mb","2-1","m8"],"m9":["m3","19-1","m23"],"mj":["m7","10-9","m10"],"mjd":["mj","","m21"],"mg":["mb","2-2","mu"],"mz":["mu","7-6","m4",2],"my":["m5","14-2","md"],"me":["m11","20-10"],"mx":["m11","20-10"],"ms":["mw","5-7","mr"],"mn":["m4","8-8","mt"],"mv":["m10","11-10","ml"],"mi":["m6","17-8","m21"],"mo":["m1","0-4","mi"],"mpd":["md","18-7","m3"],"mm":["m8","6-8","m7"],"mlb":["m22"],"muc":["m10"],"tw":["m11","20-10"]};
 const MO4_OLD_CHAIN = {"m1":[""],"mf":["m1"],"mq":["mf"],"mb":["mq"],"mp":["mb"],"mc":["mp"],"mw":["mc"],"m8":["mw"],"mu":["m8"],"mh":["mu"],"mr":["mh"],"mo":["mr"],"mk":["mo"],"m2":["mk"],"m7":["m2"],"mj":["m7"],"ml":["mj"],"m5":["ml"],"my":["m5"],"md":["my"],"mpd":["md"],"mt":["mpd"],"m6":["mt"],"mi":["m6"],"mif":["m6","17-1",""],"m10":["mi"],"mv":["m10"],"m21":["mv"],"m22":["m21"],"m3":["m22"],"m9":["m3"],"me":["m9"],"m11":["me"],"m4":["m11"],"mwg":["m4"],"mbb":["mwg"],"mjr":["mbb"],"mn":["m4","8-8","mt"],"mjd":["m4","8-8","mn"],"m23":["mjr"],"m24":["m23"],"tw":["m24"],"mtut":["m1","",""],"mg":["mb","2-2","mu"],"mz":["mu","7-6","mh",2],"mx":["m11","20-10",""],"ms":["mw","5-7","m7"],"mm":["m8","6-8","mh"],"mlb":["m4","",""],"muc":["m10","",""]};
 const MO3_OLD_CHAIN = {"m1":[""],"mf":["m1"],"mq":["mf"],"ml":["mq"],"mb":["ml"],"mc":["mb"],"mp":["mc"],"mw":["mp"],"m8":["mw"],"mu":["m8"],"mh":["mu"],"mr":["mh"],"mo":["mr"],"mk":["mo"],"m2":["mk"],"m7":["m2"],"mj":["m7"],"m5":["mj"],"my":["m5"],"md":["my"],"mpd":["md"],"mt":["mpd"],"m6":["mt"],"mi":["m6"],"m10":["mi"],"mv":["m10"],"m21":["mv"],"m22":["m21"],"m3":["m22"],"m9":["m3"],"me":["m9"],"m11":["me"],"m4":["m11"],"mn":["m4"],"mlb":["mn"],"mjd":["mn"],"m23":["mjd"],"m24":["m23"],"tw":["m24"],"mtut":["m1","",""],"mg":["mb","2-2","mu"],"mz":["mu","7-6","mh",2],"mx":["m11","20-10",""],"ms":["mw","5-7","m7"],"mm":["m8","6-8","mh"],"muc":["m10"]};
-function mo1OldOpen(p, chain, oldKeys){
+function mo1OldOpen(p, chain, oldKeys, base){
   chain = chain || MO1_OLD_CHAIN;
   const done = new Set(p.completed || []), at = p.clearedAt || {}, memo = {};
   const cleared = id=>{ const m = CONQUEST_MAPS.find(x=> x.id === id), f = m ? m.nodes.filter(n=> !(oldKeys && oldKeys[id]) || oldKeys[id].includes(n.key)).filter(n=> baseKind(n.kind || '') !== 'raidboss' && n.kind !== 'tutorial' && !(n.chance > 0) && !n.secret && !n.ambush) : [];
     return f.length > 0 && f.every(n=> done.has(conquestNodeId(id, n.key))); };
-  const open = id=>{ if(id in memo) return memo[id]; memo[id] = false; const c = chain[id], m = CONQUEST_MAPS.find(x=> x.id === id); if(!c || !m) return false;
+  const open = id=>{ if(base && base.includes(id)) return true; if(id in memo) return memo[id]; memo[id] = false; const c = chain[id], m = CONQUEST_MAPS.find(x=> x.id === id); if(!c || !m) return false;
     let ok = m.nodes.some(n=> done.has(conquestNodeId(id, n.key)));
     if(!ok && c.length === 1) ok = !c[0] || (open(c[0]) && cleared(c[0]));
     else if(!ok){ const [host, after, gate, days] = c; ok = open(host) && (!gate || cleared(gate)) && (!after || done.has(conquestNodeId(host, after)));
@@ -18000,7 +18000,7 @@ function loadConquestProgress(){
     if(!p.mo1130){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p)))]; p.mo1130 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'  ); }catch(e){} }catch(e){} }
     if(!p.mo1205){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p, MO3_OLD_CHAIN)))]; p.mo1205 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'); }catch(e){} }catch(e){} }
     if(!p.bio1205){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p, MO3_OLD_CHAIN, {mi: ['17-A-1', '17-A-2', '17-A-3', '17-A-4']})))]; p.bio1205 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'); }catch(e){} }catch(e){} }
-    if(!p.maps2){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p, MO4_OLD_CHAIN)))]; p.maps2 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'); }catch(e){} }catch(e){} }
+    if(!p.maps2){ try{ p.keepOpen = [...new Set((p.keepOpen || []).concat(mo1OldOpen(p, MO4_OLD_CHAIN, null, p.keepOpen || [])))]; p.maps2 = 1; localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); try{ localStorage.removeItem('bramblewood_last_map_v1'); }catch(e){} }catch(e){} }
     const old = conquestNodeId('m11', '11-wb'); if((p.completed||[]).includes(old) && !p.wb1012){ p.wb1012 = 1; ['20-B-1','20-B-2','20-B-3','20-B-4'].forEach(k=>{ const id = conquestNodeId('mx', k); if(!p.completed.includes(id)) p.completed.push(id); }); if(p.ranks[old]) p.ranks[conquestNodeId('mx','20-B-4')] = p.ranks[old]; try{ localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); }catch(e){} }
     return p; } }catch(e){}
   return {completed:[], raidUnlocked:[], ranks:{}, mo1130:1, mo1205:1, bio1205:1, maps2:1};
