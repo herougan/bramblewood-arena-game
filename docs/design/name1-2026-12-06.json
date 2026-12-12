@@ -2415,13 +2415,19 @@
    "status": "renamed"
   },
   {
-   "map": 30,
-   "list": "m9/main",
+   "map": 36,
+   "list": "main",
    "creature": "lizard",
-   "id": "lava-lizard",
-   "old": "Lava Lizard",
-   "new": "Lava Lizard",
-   "status": "kept-real"
+   "id": "thunder-lizard",
+   "old": "Thunder Lizard",
+   "new": "Thunder Lizard",
+   "status": "kept-real",
+   "why": "2026-12-12 (SKMAP1-CARDS): the first sighting moved from lava-lizard (MAPS2's order, SKMAP1's lists); its name is the real animal's",
+   "was": {
+    "id": "lava-lizard",
+    "new": "Lava Lizard",
+    "status": "kept-real"
+   }
   },
   {
    "map": 30,
@@ -2885,16 +2891,6 @@
    "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Magpie)"
   },
   {
-   "map": 29,
-   "list": "main",
-   "creature": "oyster",
-   "id": "oyster-bank",
-   "old": "Oyster Bank",
-   "new": "Oyster Bank",
-   "status": "kept-pending",
-   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Oyster)"
-  },
-  {
    "map": 31,
    "list": "main",
    "creature": "assassin bug",
@@ -2913,16 +2909,6 @@
    "new": "Skunk Gasser",
    "status": "kept-pending",
    "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Skunk)"
-  },
-  {
-   "map": 32,
-   "list": "main",
-   "creature": "leafcutter ant",
-   "id": "leafcutter-gardener",
-   "old": "Leafcutter Gardener",
-   "new": "Leafcutter Gardener",
-   "status": "kept-pending",
-   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Leafcutter Ant)"
   },
   {
    "map": 34,
@@ -3133,6 +3119,16 @@
    "new": "Yeti Chieftain",
    "status": "kept-pending",
    "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be Yeti)"
+  },
+  {
+   "map": 32,
+   "list": "main",
+   "creature": "termite",
+   "id": "termite-mound",
+   "old": "Termite Mound",
+   "new": "Termite Mound",
+   "status": "kept-pending",
+   "why": "2026-12-12 (SKMAP1-CARDS): a new first sighting (MAPS2 / SKMAP1 lists); an invented name kept until the owner reviews the redesign (the plain name would be termite)"
   }
  ],
  "laterCards": [

@@ -5,9 +5,9 @@
   "add": 25,
   "addCards": 12,
   "addConcept": 13,
-  "rm": 93,
+  "rm": 92,
   "rmMove": 52,
-  "rmKeep": 8,
+  "rmKeep": 7,
   "rmDrop": 33,
   "rmStuck": 0
  },
@@ -201,8 +201,8 @@
    "id": "mb",
    "name": "Pebble Beach",
    "cap": "uncommon",
-   "list": 16,
-   "newHere": 13,
+   "list": 17,
+   "newHere": 14,
    "target": 11,
    "add": [
     {
@@ -921,6 +921,23 @@
    ],
    "remove": [
     {
+     "key": "enfeebleHit",
+     "skill": "⚡ Enfeeble, Intimidate",
+     "card": "booming-bittern",
+     "cardName": "Eurasian Bittern",
+     "kind": "keep",
+     "to": null,
+     "also": 38,
+     "text": "keep Eurasian Bittern on Map 7",
+     "why": "Eurasian Bittern: Map 6's only Intimidate carrier (the DAUNT2 row skill); its Enfeeble tile stays To remove until a second Intimidate card exists",
+     "yes": [],
+     "no": [],
+     "keys": [
+      "enfeebleHit",
+      "intimidate"
+     ]
+    },
+    {
      "key": "sap",
      "skill": "Leech",
      "card": "lamprey",
@@ -1121,24 +1138,24 @@
     ],
     "cards": [
      {
+      "id": "greater-siren",
+      "name": "Greater Siren",
+      "why": "near fungal, the salamander family of the map's list · rare · on no list"
+     },
+     {
       "id": "mossmother-newt",
       "name": "Mossmother Newt",
       "why": "near fungal, the salamander family of the map's list · common · on no list"
-     },
-     {
-      "id": "peat-smoke-shaman",
-      "name": "Peat-smoke Shaman",
-      "why": "near fungal, the frog family of the map's list · uncommon · on no list"
      }
     ],
     "yes": [
      [
       "mu",
-      "mossmother-newt"
+      "greater-siren"
      ],
      [
       "mu",
-      "peat-smoke-shaman"
+      "mossmother-newt"
      ]
     ],
     "why": "Map 8's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
@@ -1329,7 +1346,7 @@
    "name": "Briar Garden",
    "cap": "veryrare",
    "list": 18,
-   "newHere": 12,
+   "newHere": 11,
    "target": 9,
    "add": [
     {
@@ -1840,8 +1857,8 @@
    "id": "m7",
    "name": "Coral Current",
    "cap": "veryrare",
-   "list": 18,
-   "newHere": 13,
+   "list": 17,
+   "newHere": 12,
    "target": 9,
    "add": [],
    "remove": [
@@ -1890,6 +1907,32 @@
     {
      "key": "poisonArrow",
      "skill": "Poison Arrow",
+     "card": "crown-of-thorns-star",
+     "cardName": "Crown-of-thorns Star",
+     "kind": "move",
+     "to": 43,
+     "also": null,
+     "text": "move Crown-of-thorns Star from Map 15 to Map 43 (a later map, outside the table, that fits Crown-of-thorns Star)",
+     "why": "Crown-of-thorns Star carries Poison Arrow; Map 43's table row has it, so it shows there as intended",
+     "yes": [
+      [
+       "mj",
+       "crown-of-thorns-star"
+      ]
+     ],
+     "no": [
+      [
+       "m7",
+       "crown-of-thorns-star"
+      ]
+     ],
+     "keys": [
+      "poisonArrow"
+     ]
+    },
+    {
+     "key": "poisonArrow",
+     "skill": "Poison Arrow",
      "card": "cone-snail",
      "cardName": "Cone Snail",
      "kind": "move",
@@ -1907,32 +1950,6 @@
       [
        "m7",
        "cone-snail"
-      ]
-     ],
-     "keys": [
-      "poisonArrow"
-     ]
-    },
-    {
-     "key": "poisonArrow",
-     "skill": "Poison Arrow",
-     "card": "man-o-war",
-     "cardName": "Man o' War",
-     "kind": "move",
-     "to": 43,
-     "also": null,
-     "text": "move Man o' War from Map 15 to Map 43 (a later map, outside the table, that fits Man o' War)",
-     "why": "Man o' War carries Poison Arrow; Map 43's table row has it, so it shows there as intended",
-     "yes": [
-      [
-       "mj",
-       "man-o-war"
-      ]
-     ],
-     "no": [
-      [
-       "m7",
-       "man-o-war"
       ]
      ],
      "keys": [
@@ -1991,8 +2008,8 @@
     "for": [
      "riptide-eel",
      "clownfish-scout",
+     "crown-of-thorns-star",
      "cone-snail",
-     "man-o-war",
      "coral-polyp-colony",
      "royal-flush-sea-slug"
     ],
@@ -2003,9 +2020,9 @@
       "why": "a reef ocean creature, the crab family of the map's list · rare · on no list"
      },
      {
-      "id": "glass-octopus",
-      "name": "Glass Octopus",
-      "why": "a reef ocean creature · rare · on no list"
+      "id": "man-o-war",
+      "name": "Man o' War",
+      "why": "a reef ocean creature, the jellyfish family of the map's list · rare · on no list"
      }
     ],
     "yes": [
@@ -2015,7 +2032,7 @@
      ],
      [
       "m7",
-      "glass-octopus"
+      "man-o-war"
      ]
     ],
     "why": "Map 15's New! cards would fall below its target of 9 after the removals; same theme, no new unlisted skill"
@@ -2334,54 +2351,6 @@
     }
    ],
    "remove": [
-    {
-     "key": "intimidate",
-     "skill": "Intimidate",
-     "card": "dhole-runner",
-     "cardName": "Dhole",
-     "kind": "keep",
-     "to": 6,
-     "also": null,
-     "text": "keep Dhole on Map 18 (Map 6 adds Intimidate first)",
-     "why": "Intimidate is New! here only because no card on Map 6 (whose row has it) carries it yet; the Map 6 add of Intimidate shows it first, so Dhole stays",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "intimidate"
-     ]
-    },
-    {
-     "key": "intimidate",
-     "skill": "Intimidate",
-     "card": "silverback-brawler",
-     "cardName": "Mountain Gorilla",
-     "kind": "keep",
-     "to": 6,
-     "also": null,
-     "text": "keep Mountain Gorilla on Map 18 (Map 6 adds Intimidate first)",
-     "why": "Intimidate is New! here only because no card on Map 6 (whose row has it) carries it yet; the Map 6 add of Intimidate shows it first, so Mountain Gorilla stays",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "intimidate"
-     ]
-    },
-    {
-     "key": "intimidate",
-     "skill": "Intimidate",
-     "card": "howler-monkey",
-     "cardName": "Howler Monkey",
-     "kind": "keep",
-     "to": 6,
-     "also": null,
-     "text": "keep Howler Monkey on Map 18 (Map 6 adds Intimidate first)",
-     "why": "Intimidate is New! here only because no card on Map 6 (whose row has it) carries it yet; the Map 6 add of Intimidate shows it first, so Howler Monkey stays",
-     "yes": [],
-     "no": [],
-     "keys": [
-      "intimidate"
-     ]
-    },
     {
      "key": "pickpocket",
      "skill": "Pickpocket",

@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '.
 const P = path.join(ROOT, 'docs/design/name1-2026-12-06.json'), T = JSON.parse(fs.readFileSync(P, 'utf8'));
 const owner = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/pipeline/config.json'), 'utf8')).refit.ownerCards);
 const REAL = new Set(['myxozoan', 'star-nosed-mole', 'cave-centipede', 'reef-shark', 'flashlight-fish', 'electric-catfish', 'sawfish', 'cone-snail', 'howler-monkey', 'velvet-worm',
-  'fire-hawk', 'trapdoor-spider', 'hooded-pitohui', 'paper-wasp', 'margay', 'slow-loris', 'malachite-golem', 'leaf-chameleon', 'goliath-birdeater', 'spectral-tarsier']);
+  'fire-hawk', 'thunder-lizard', 'trapdoor-spider', 'hooded-pitohui', 'paper-wasp', 'margay', 'slow-loris', 'malachite-golem', 'leaf-chameleon', 'goliath-birdeater', 'spectral-tarsier']);
 const PLAIN = {'fiddler-crab-swarm': 'Fiddler Crab', 'glowworm-cluster': 'Glowworm', 'sulfur-cinder-moth': 'Moth', 'glimmer-spider': 'Spider', 'riptide-eel': 'Eel', 'skull-vulture': 'Vulture',
   'gloom-gibbon': 'Gibbon', 'pyroclast-wyrm': 'Dragon', 'raven-scout': 'Raven', 'icefletch-fox': 'Arctic Fox', 'snow-bunting-archer': 'Snow Bunting', 'marmot-stonecutter': 'Marmot',
   'strangler-fig-sapling': 'Strangler Fig', 'permafrost-mammoth': 'Woolly Mammoth', 'magpie-collector': 'Magpie', 'oyster-bank': 'Oyster', 'moat-snapper': 'Snapping Turtle',
@@ -27,5 +27,8 @@ for(const f of now){
   if(w){ row.was = {id: w.id, new: w.new, status: w.status}; rows[i] = row; } else rows.push(row);
   n++; console.log(status.padEnd(12), f.animal, f.id, JSON.stringify(f.name));
 }
+// a row this package added for a first sighting that is gone again (a card it later took back off its list) leaves the table
+for(let i = rows.length - 1; i >= 0; i--){ const x = rows[i]; if(!now.some(f=> f.animal === x.creature) && /^2026-12-12 \(SKMAP1-CARDS\)/.test(x.why || '')){
+  if(x.was){ rows[i] = Object.assign({}, x, {id: x.was.id, new: x.was.new, status: x.was.status}); } else rows.splice(i, 1); n++; console.log('dropped', x.creature); } }
 if(!process.argv.includes('--dry')) fs.writeFileSync(P, JSON.stringify(T, null, 1) + '\n');
 console.log(n, 'rows');

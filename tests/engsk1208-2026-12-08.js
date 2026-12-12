@@ -107,9 +107,11 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
 { const cards = J('canonical/cards.json'); const harb = cards.filter(c=> JSON.stringify(c.effects || {}).includes('"harbinger"') || JSON.stringify(c.levelSkills || {}).includes('"harbinger"'));
   // 2026-12-12 (SKMAP1-CARDS): Harbinger is a listed skill again (SKNEW1, decision SKMAP1-1 a) and the Old Bramble (Map 31) features it (canonical/map-skills.json):
   // its carriers are exactly the Old Bramble's two (Ent, Night Watchman), each a plain number (was: no card holds it, while it was retired into Carrion)
-  ok(harb.map(c=> c.id).sort().join(',') === 'ent,night-watchman' && harb.every(c=> typeof c.effects.harbinger === 'number'), `4. Harbinger is held only by the Old Bramble's carriers, plain numbers (${harb.map(c=> c.id)})`);
+  // (the card file holds Harbinger as Carrion's kind {v, kind: empower}, the fused form tools/fold_skill_params writes)
+  const harbK = cards.filter(c=> c.effects && c.effects.carrion && typeof c.effects.carrion === 'object' && c.effects.carrion.kind === 'empower');
+  ok(!harb.length && harbK.map(c=> c.id).sort().join(',') === 'ent,night-watchman' && harbK.every(c=> typeof c.effects.carrion.v === 'number'), `4. Harbinger (Carrion {kind: empower}) is held only by the Old Bramble's carriers, plain numbers (${harbK.map(c=> c.id)})`);
   const tb = cards.find(c=> c.id === 'test-skill-berserk'); ok(tb && tb.effects.carrion && tb.effects.carrion.do && tb.effects.carrion.do.do === 'buff' && tb.effects.carrion.do.amount === 1 && tb.effects.carrion.do.capPerRound === 3, '4. its one card (test-skill-berserk) moved to Carrion {Empower self +1/+1, 3 a round}');
-  const car = cards.filter(c=> c.effects && c.effects.carrion && c.id !== 'test-skill-berserk');
+  const car = cards.filter(c=> c.effects && c.effects.carrion && c.id !== 'test-skill-berserk' && !(typeof c.effects.carrion === 'object' && c.effects.carrion.kind === 'empower')); // 2026-12-12 (SKMAP1-CARDS): Harbinger's kind counted above
   // 2026-12-10 (RDTEST): the redesign (RD1) moved the Leopard Slug and the Banana Slug to Regenerate (Carrion premieres on Map 11, after their maps); RD2 gave the Dune Jackal Carrion 1 for its Expose: 10 cards
   // 2026-12-12 (SKMAP1-CARDS): Carrion premieres on Eyrie Heights (Map 25, canonical/map-skills.json): the earlier maps' Carrion cards left it (Dune Jackal, Corpse Flower
   // and Guano Beetles, Greenland Shark, Ice Crawler, Fire-chaser and Carrion Beetles: the Carrion Fly had already moved to Bloom, owner 12-11), Eyrie's Flagellant Vulture came in: 3 cards, named

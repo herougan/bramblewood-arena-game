@@ -200,7 +200,9 @@
   "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, docs/design/skmap1/plan-31-40e.json: ",
   "2026-12-12 (SKMAP1-CARDS): anvil-thrush back on mb (the owner's MAPEXEC1 pick, 11-25); Gannet-era flying lights on Map 3 read 3 with it",
   "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, /tmp/gir.json: ",
-  "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, docs/design/skmap1/plan-21-40f.json: "
+  "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, docs/design/skmap1/plan-21-40f.json: ",
+  "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, docs/design/skmap1/plan-31-40g.json: mwg +termite-mound -",
+  "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, /tmp/at10-rank.json: "
  ],
  "maps": {
   "m1": {
@@ -1324,8 +1326,8 @@
     "fruit-bat",
     "whip-spider",
     "oilbird",
-    "leafcutter-gardener",
-    "selkie-wavebinder"
+    "selkie-wavebinder",
+    "termite-mound"
    ],
    "submaps": {},
    "special": []

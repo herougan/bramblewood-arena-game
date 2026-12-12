@@ -1,0 +1,3 @@
+{"_about": "SKMAP1-CARDS: the Leafcutter Gardener (CONTENT12's Meld {Quick} card, pinned by tests/content12) stays as it was, unplaced; a termite mound's soldiers spray for Waterfall Gorge's Acid.",
+ "cards": {"termite-mound": {"del": ["armor"], "set": {"armor": 1, "arrow": {"v": 1, "type": "acid", "form": "bolt"}}, "why": "Acid carrier of Waterfall Gorge (nasute termite soldiers spray), placed from no list"}},
+ "lists": {"mwg": {"add": ["termite-mound"]}}}

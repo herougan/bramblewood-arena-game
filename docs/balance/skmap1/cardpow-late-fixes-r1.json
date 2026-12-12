@@ -1,0 +1,407 @@
+{
+ "generated": "2026-12-12",
+ "games": 100,
+ "mode": "open",
+ "filler": [
+  "warren-scout",
+  "fawn-scout",
+  "bee-sentry",
+  "mouse-sapper",
+  "poison-dart-croaker"
+ ],
+ "bands": {
+  "starter": [
+   0.2,
+   0.48
+  ],
+  "common": [
+   0.35,
+   0.6
+  ],
+  "uncommon": [
+   0.45,
+   0.68
+  ],
+  "quest": [
+   0.45,
+   0.68
+  ],
+  "rare": [
+   0.52,
+   0.75
+  ],
+  "veryrare": [
+   0.56,
+   0.8
+  ],
+  "superrare": [
+   0.6,
+   0.84
+  ],
+  "epic": [
+   0.62,
+   0.87
+  ],
+  "heroic": [
+   0.64,
+   0.89
+  ],
+  "unique": [
+   0.66,
+   0.92
+  ],
+  "questunique": [
+   0.66,
+   0.92
+  ],
+  "legendary": [
+   0.7,
+   0.97
+  ],
+  "mythic": [
+   0.72,
+   1
+  ],
+  "ancient": [
+   0.75,
+   1
+  ]
+ },
+ "method": {
+  "basic": "k copies of the card + filler vs 20 filler; seeds 7700 + 131g",
+  "advanced": "same test deck vs a 20-card deck drawn per game from the top pool (min(4, rarity copy limit) copies, top-rank caps)",
+  "count": "a game counts only if the test side played the card at least once (winRate / advRate over played games; winRateAll over all games)",
+  "lowSampleUnder": 20,
+  "workers": 2,
+  "seconds": {
+   "basic": 27,
+   "total": 27
+  }
+ },
+ "advanced": null,
+ "rows": [
+  {
+   "id": "anvilwhisker-otter",
+   "name": "Anvilwhisker Otter",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 1,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "salvage",
+    "triggers"
+   ],
+   "winRate": 38.3,
+   "advRate": null,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 18,
+   "winRateAll": 49,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.13,
+    "S": 4.95,
+    "x1": 31.95,
+    "x2": 66.13,
+    "N2": 180.09,
+    "ok": true
+   }
+  },
+  {
+   "id": "apollo-butterfly",
+   "name": "Apollo Butterfly",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "flying",
+    "enfeeble"
+   ],
+   "winRate": 55,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.79,
+    "S": 3.46,
+    "x1": 15.36,
+    "x2": 12.51,
+    "N2": 90.6,
+    "ok": true
+   }
+  },
+  {
+   "id": "baby-bat",
+   "name": "Baby Bat",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "flying",
+    "nocturnal",
+    "sap"
+   ],
+   "winRate": 42,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 42,
+   "winRateAll": 42,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.19,
+    "S": 3.91,
+    "x1": 15.81,
+    "x2": 13.34,
+    "N2": 102.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "crown-of-thorns-star",
+   "name": "Crown-of-thorns Star",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "tide",
+    "arrow",
+    "triggers"
+   ],
+   "winRate": 55,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 7.42,
+    "x1": 21.42,
+    "x2": 29.76,
+    "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "granite-ox-golem",
+   "name": "Gaur",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 4,
+   "attack": 7,
+   "health": 26,
+   "skills": [
+    "triggers"
+   ],
+   "winRate": 40.4,
+   "advRate": null,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 19,
+   "winRateAll": 50,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 47.02,
+    "S": -0.78,
+    "x1": 46.22,
+    "x2": 181.85,
+    "N2": 385.68,
+    "ok": true
+   }
+  },
+  {
+   "id": "guano-beetle",
+   "name": "Guano Beetle",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "delivery"
+   ],
+   "winRate": 57,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 57,
+   "winRateAll": 57,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 18.35,
+    "S": 2.5,
+    "x1": 13.5,
+    "x2": 11.56,
+    "N2": 58.74,
+    "ok": true
+   }
+  },
+  {
+   "id": "thunder-lizard",
+   "name": "Thunder Lizard",
+   "rarity": "epic",
+   "cost": 3,
+   "wait": 3,
+   "attack": 7,
+   "health": 22,
+   "skills": [
+    "earthquake",
+    "blast"
+   ],
+   "winRate": 0,
+   "advRate": null,
+   "played": 2,
+   "games": 100,
+   "playedShare": 0.02,
+   "wins": 0,
+   "winRateAll": 45,
+   "lowSample": true,
+   "band": [
+    62,
+    87
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 51.86,
+    "S": 8.24,
+    "x1": 51.24,
+    "x2": 170.97,
+    "N2": 469.16,
+    "ok": true
+   }
+  },
+  {
+   "id": "velvet-worm",
+   "name": "Velvet Worm",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 14,
+   "skills": [
+    "strangle"
+   ],
+   "winRate": 47,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 47,
+   "winRateAll": 47,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 2.48,
+    "x1": 22.48,
+    "x2": 29.54,
+    "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "war-hound",
+   "name": "War Hound",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "guardian"
+   ],
+   "winRate": 53,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 53,
+   "winRateAll": 53,
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.11,
+    "S": 0,
+    "x1": 27,
+    "x2": 60,
+    "N2": 128.21,
+    "ok": true
+   }
+  }
+ ]
+}

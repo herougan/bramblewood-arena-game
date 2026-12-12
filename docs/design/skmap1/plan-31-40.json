@@ -53,20 +53,6 @@
    },
    "why": "Acid carrier of Waterfall Gorge (a whip scorpion sprays acid)"
   },
-  "leafcutter-gardener": {
-   "del": [
-    "delivery",
-    "meld"
-   ],
-   "set": {
-    "arrow": {
-     "v": 1,
-     "type": "acid",
-     "form": "bolt"
-    }
-   },
-   "why": "Acid carrier of Waterfall Gorge (ants spray formic acid), placed from no list"
-  },
   "pearl-mussel-anchorer": {
    "del": [
     "anchor"
@@ -537,7 +523,6 @@
   },
   "mwg": {
    "add": [
-    "leafcutter-gardener",
     "selkie-wavebinder"
    ]
   },
