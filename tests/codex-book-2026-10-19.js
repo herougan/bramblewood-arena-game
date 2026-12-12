@@ -81,7 +81,7 @@ const esc = s=> String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, 
   // the book: only skills on seen cards or met in a fight
   const SKILL_DEFS = [{key:'flying', label:'Flying'}, {key:'armor', label:'Armor'}, {key:'bleed', label:'Bleed'}, {key:'stealth', label:'Stealth'}];
   const defs = {a:{id:'a', effects:{flying:true}}, b:{id:'b', effects:{armor:2}}, c:{id:'c', effects:{stealth:true}, test:true}};
-  const ctx = {getCardDefs: ()=> defs, adminModeEnabled:false, isCardHiddenForPlayer: ()=> false, codexRevealedForPlayer: id=> id === 'a' || id === 'c', SKILL_DEFS, coachSeen: new Set(['skill-bleed', 'wait'])};
+  const ctx = {getCardDefs: ()=> defs, adminModeEnabled:false, isCardHiddenForPlayer: ()=> false, cardRevealAfter: ()=> null, revealAfterMet: ()=> true, codexRevealedForPlayer: id=> id === 'a' || id === 'c', SKILL_DEFS, coachSeen: new Set(['skill-bleed', 'wait'])};
   const R = run(['skillBookSeen'], ctx);
   const met = [...R.skillBookSeen()].sort().join(',');
   ok(met === 'bleed,flying', `3. the book's skills: on a seen card (Flying) or met in a fight (Bleed), not on an unseen card (Armor) or a test card: ${met}`);
