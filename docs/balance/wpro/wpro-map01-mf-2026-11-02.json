@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-11-02T07:31:45.737Z",
+ "generated": "2026-12-13T21:55:20.324Z",
  "map": {
   "id": "mf",
   "num": 1,
@@ -8,25 +8,22 @@
  },
  "level": 1,
  "pool": [
-  "ant-scout",
-  "badger-lumberjack",
   "bee-forager",
+  "bee-sentry",
   "bramble-sprout",
   "chipmunk-cavalry",
-  "chipmunk-skirmisher",
-  "cottontail",
   "cricket-drummer",
   "dormouse",
-  "field-mouse",
-  "field-vole",
+  "hedgehog-scout",
   "hedgerow-shrew",
-  "hollow-belly-rat",
   "honey-bee",
-  "meadow-rabbit",
-  "owl-sentinel",
+  "mole-cricket-megaphone",
+  "opossum-faker",
   "robin-redbreast",
   "slow-worm",
-  "woodcock-lookout"
+  "soldier-ant",
+  "spitfire-sawfly-grubs",
+  "terrier-pup"
  ],
  "rule": {
   "maxUnique": 6,
@@ -36,7 +33,7 @@
  },
  "settings": {
   "seed": "wpro|mf",
-  "budget": 1200,
+  "budget": 1600,
   "finalGames": 24,
   "apart": 6
  },
@@ -74,40 +71,40 @@
    "label": "vs expected player deck (expectedPlayerDeck) under 1-3's field"
   }
  ],
- "steps": 4,
- "moves": 1,
- "games": 1664,
- "seconds": 23,
+ "steps": 6,
+ "moves": 3,
+ "games": 2208,
+ "seconds": 30,
  "weak": [
   {
    "deck": {
-    "badger-lumberjack": 4,
-    "chipmunk-cavalry": 2,
-    "field-vole": 2,
-    "hollow-belly-rat": 4,
-    "meadow-rabbit": 4,
-    "owl-sentinel": 4
+    "bee-forager": 4,
+    "bramble-sprout": 4,
+    "chipmunk-cavalry": 4,
+    "hedgehog-scout": 4,
+    "robin-redbreast": 4
    },
-   "score": 0.0781,
+   "score": 0.1615,
    "ci": [
-    0.0418,
-    0.1144
+    0.1127,
+    0.2102
    ],
    "vsRef": 0.1667,
    "refWins": 0.8333,
    "labels": [
-    "big (14 copies at 1 Lumber, average 0.7)",
-    "economy (4 resource makers)"
+    "swarm (16 copies at 0 Lumber)",
+    "spite x8",
+    "flying x8"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:1-1",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-2",
-     "p": 0.0417,
+     "p": 0.4583,
      "n": 24
     },
     {
@@ -117,7 +114,7 @@
     },
     {
      "entry": "mirror|fight:1-4",
-     "p": 0,
+     "p": 0.2083,
      "n": 24
     },
     {
@@ -128,6 +125,68 @@
     {
      "entry": "mirror|ref:starter",
      "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road1",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.1667,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bramble-sprout": 4,
+    "chipmunk-cavalry": 4,
+    "hedgehog-scout": 4,
+    "honey-bee": 4,
+    "opossum-faker": 4
+   },
+   "score": 0.2604,
+   "ci": [
+    0.2005,
+    0.3204
+   ],
+   "vsRef": 0.2222,
+   "refWins": 0.7778,
+   "labels": [
+    "big (8 copies at 1 Lumber, average 0.4)",
+    "spite x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:1-1",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-2",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-3",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-4",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-5",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.3333,
      "n": 24
     },
     {
@@ -146,63 +205,61 @@
  "strong": {
   "id": "1-BPRO-1",
   "deck": {
+   "bramble-sprout": 4,
    "chipmunk-cavalry": 4,
-   "chipmunk-skirmisher": 4,
-   "cricket-drummer": 4,
-   "field-mouse": 4,
-   "hedgerow-shrew": 3,
-   "meadow-rabbit": 1
+   "dormouse": 4,
+   "duck-paddler": 4,
+   "puddle-skimmer": 4
   },
-  "score": 0.8125,
+  "score": 0.2969,
   "ci": [
-   0.7624,
-   0.8626
+   0.2418,
+   0.3519
   ],
-  "vsRef": 0.7639,
-  "refWins": 0.2361,
+  "vsRef": 0.25,
+  "refWins": 0.75,
   "labels": [
-   "swarm (16 copies at 0 Lumber)",
-   "strike-first x7"
+   "swarm (16 copies at 0 Lumber)"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:1-1",
-    "p": 0.9583,
-    "n": 24
-   },
-   {
-    "entry": "mirror|fight:1-2",
-    "p": 0.8333,
-    "n": 24
-   },
-   {
-    "entry": "mirror|fight:1-3",
-    "p": 0.7917,
-    "n": 24
-   },
-   {
-    "entry": "mirror|fight:1-4",
-    "p": 0.8333,
-    "n": 24
-   },
-   {
-    "entry": "mirror|fight:1-5",
-    "p": 0.7917,
-    "n": 24
-   },
-   {
-    "entry": "mirror|ref:starter",
-    "p": 1,
-    "n": 24
-   },
-   {
-    "entry": "mirror|ref:road1",
     "p": 0.4167,
     "n": 24
    },
    {
+    "entry": "mirror|fight:1-2",
+    "p": 0.3333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-3",
+    "p": 0.1667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-4",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-5",
+    "p": 0.0417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road1",
+    "p": 0,
+    "n": 24
+   },
+   {
     "entry": "mirror|ref:expected",
-    "p": 0.875,
+    "p": 0.125,
     "n": 24
    }
   ]

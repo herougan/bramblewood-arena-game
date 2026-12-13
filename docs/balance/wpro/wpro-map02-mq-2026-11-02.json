@@ -1,0 +1,266 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T21:55:54.597Z",
+ "map": {
+  "id": "mq",
+  "num": 2,
+  "name": "Clovermead"
+ },
+ "level": 1,
+ "pool": [
+  "buck-brawler",
+  "chipmunk-cavalry",
+  "cottontail",
+  "courier-pigeon",
+  "dormouse",
+  "field-mouse",
+  "jay-pilferer",
+  "land-tiller",
+  "lucky-hopper",
+  "puddle-skimmer",
+  "red-backed-salamander",
+  "robin-redbreast",
+  "rodent-king",
+  "skylark",
+  "springtail-hopper"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mq",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:1-A-1",
+   "label": "vs 1-A-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:1-A-2",
+   "label": "vs 1-A-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:1-A-3",
+   "label": "vs 1-A-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:1-A-4",
+   "label": "vs 1-A-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:1-A-5",
+   "label": "vs 1-A-5 elite's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 1-A-1's field"
+  },
+  {
+   "key": "mirror|ref:road2",
+   "label": "vs reference deck (Map 2) under 1-A-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field"
+  }
+ ],
+ "steps": 6,
+ "moves": 2,
+ "games": 2208,
+ "seconds": 33,
+ "weak": [
+  {
+   "deck": {
+    "buck-brawler": 4,
+    "courier-pigeon": 4,
+    "jay-pilferer": 4,
+    "land-tiller": 4,
+    "rodent-king": 4
+   },
+   "score": 0.0208,
+   "ci": [
+    0.0003,
+    0.0414
+   ],
+   "vsRef": 0.0139,
+   "refWins": 0.9861,
+   "labels": [
+    "big (12 copies at 1+ Lumber, average 1.0)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:1-A-1",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-2",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-5",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road2",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "buck-brawler": 2,
+    "chipmunk-cavalry": 4,
+    "jay-pilferer": 4,
+    "land-tiller": 4,
+    "red-backed-salamander": 2,
+    "rodent-king": 4
+   },
+   "score": 0.0521,
+   "ci": [
+    0.0213,
+    0.0828
+   ],
+   "vsRef": 0.0556,
+   "refWins": 0.9444,
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 1.0)",
+    "guard x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:1-A-1",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-2",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-5",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road2",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "2-BPRO-1",
+  "deck": {
+   "chipmunk-cavalry": 4,
+   "clover-butterfly": 4,
+   "ladybird-guard": 4,
+   "lucky-hopper": 4,
+   "puddle-skimmer": 4
+  },
+  "score": 0.599,
+  "ci": [
+   0.5412,
+   0.6567
+  ],
+  "vsRef": 0.4167,
+  "refWins": 0.5833,
+  "labels": [
+   "big (8 copies at 1+ Lumber, average 0.4)",
+   "guard x8"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:1-A-1",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-A-2",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-A-3",
+    "p": 0.25,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-A-4",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:1-A-5",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road2",
+    "p": 0.375,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.2083,
+    "n": 24
+   }
+  ]
+ }
+}
