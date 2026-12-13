@@ -1,8 +1,51 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-11). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-13). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**PRICE1-1. 8 of your fliers are over budget at Flying x1.38** · Decide · Balance · asked 2026-12-13
+- Flying's home-map measure raised its price (x1.19 -> 1.38); 87 cards were re-fit. Your cards were not touched: Owl Sentinel 113%, Bee Forager 107%, Hawk Arrowkeeper 106%, Ford Kingfisher 105%, Eagle-Owl Quartermaster 103%, Gull Thief 101%, Red-billed Chough 100%, Bee Knight 103%. The tests hold them for you.
+  - a) Keep them as they are (outside the budget on purpose)
+  - b) Trim them by the refit's proposal (1-3 Health each)
+- **Default:** a
+
+**ECHO1-1. Ink: Smoke until the next turn, or through the next round?** · Decide · Balance · asked 2026-12-12
+- Ink is built as briefed: the first hit each fight hides the unit and the allies beside it in Smoke until the next turn, so only the rest of that round's swings can miss (1 in 2). It measures 0.20 stat points, about one dodged swing a fight. Smoke Screen's usual Smoke lasts through the next round as well.
+  - a) Keep it until the next turn (built, priced 0.20)
+  - b) Through the end of the next round, as Smoke Screen (re-measure the price)
+- **Default:** a
+
+**SKMAP1-2. Fork on The Long Grass vs "Fork is for octopi only"** · Decide · Balance · asked 2026-12-12
+- The 0-40 plan put Fork on Map 16 (the Long Grass, oryx horns). Your 11-23 rule says Fork is for octopi only, so Map 16 has no Fork carrier. The two octopi with Fork (Kraken Spawnling, Drowned Matriarch) sit on Map 14.
+  - a) Keep Fork octopus-only: feature it on The Sea Grotto (14)
+  - b) Allow Fork on horned grazers: give it to an oryx / antelope on Map 16
+- **Default:** a
+
+**SKMAP1-5. Canopy Cover share 0.20 -> 0.21?** · Decide · Balance · asked 2026-12-12
+- The new map lists put more attackers under Canopy Cover: 221 of 1043 = 0.212, past the budget's 0.20 by more than the test's 0.01. CANOPY_SHARE is a budget constant, so it waits for you; tut2 fails until then.
+  - a) Set CANOPY_SHARE to 0.21 (re-derived, no re-measure, as on 10-30)
+  - b) Keep 0.20
+- **Default:** a
+
+**SKMAP1-4. First sightings with invented names (32 cards)** · Decide · Content · asked 2026-12-12
+- The new map order and lists made 32 cards the first of their animal (e.g. Skull Vulture, Gloom Gibbon, Glacial Ape-King). NAME1 gives a first sighting its plain name; these keep their names for now (kept-pending), with the plain name noted.
+  - a) Rename them to plain names in one naming batch (12 languages)
+  - b) Keep the invented names
+- **Default:** a
+
+**BLOOM2-2. Huge: two slots and the lost turn** · Decide · Rules · asked 2026-12-12
+- Huge now takes the next turn's play, as asked. Its older rule stays too: two slots on an open board (HUGE1). Together they measure -2.59 stat points (the two slots alone measured 0). Only the Sperm Whale Elder (Map 32) carries Huge.
+  - a) Keep both (as built)
+  - b) Drop the two slots: Huge is only the lost turn
+- **Default:** a
+
+**CARDNEW3-1. Map 11's Carrion lost its card** · Decide · Cards · asked 2026-12-12
+- The Carrion Fly traded Carrion 2 for Bloom (Another dies): two skills at most (Swarm + Bloom). It was the only Map 11 card carrying Carrion, a skill on Map 11's focus row (Bleed, Carrion, Evasive).
+  - a) Bloom takes Carrion's place on Map 11's row
+  - b) Keep Carrion on the row; give it to another Map 11 card
+  - c) The fly keeps Carrion and drops Swarm
+- **Default:** a
 
 **TESTDEBT1-1. Two cards you cut on 11-01 are listed again** · Decide · Cards · asked 2026-12-11
 - BIOME2-C put Caiman Hatchling back on Gatorback Swamp (Map 6) and Archerfish on Mangrove Shallows (Map 12, the 9-2 skirmish reward). You cut both on 11-01.
@@ -308,6 +351,20 @@ _Generated from `decisions.json` (2026-12-11). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**SKMAP1-3. Card power vs the skill budget: which wins when they disagree?** · Decide · Balance · asked 2026-12-12
+- Of the 244 cards this package changed, 33 cannot sit in both the card power band and the budget band (mostly fliers, Tiny and Spawner strong at the budget floor; Barter, Wither-style support weak at its ceiling). I kept the budget band (its tests gate) and re-ranked where that fitted.
+  - a) Budget band wins (as built), conflicts listed
+  - b) Card power wins: the budget tests read a measured list
+  - c) Re-price Flying, Tiny, Spawner and Barter from their measures, then re-fit
+- **Default:** c
+
+**BLOOM2-1. Bloom's price after the clone rule** · Decide · Balance · asked 2026-12-12
+- Bloom's copy is now a clone (no +N/+N). The budget formula still prices the old bonus (S = 3p x1.5, ENG26-3 a) plus a second body. Measured Bloom {Day}, clone rule: 6.3 stat points [4.9, 8.8] against 28.1 on its carriers (ENG26: 7.2 vs 25.7). The formula over-prices Bloom about 4x, so Bloom cards sit under-statted.
+  - a) Drop the bonus term (CONTEXT_MULT_BY.bloomCopy 1.5 -> 0); keep the second-body share
+  - b) Price Bloom by its measure only (S = the measured worth, odds by condition)
+  - c) Leave it for now
+- **Default:** a
 
 **CORRODE1-1. Retire Corrode, Bounty back in the skill list** · Decide · Skills · asked 2026-12-09
 - Owner: "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later." Corrode is off every card and list; Acid still applies it as a status. Its three cards (Black Dragon, Glass Octopus, Scorpion) take Weaken at the same levels and numbers. Bounty is a Codex skill again; it plays as before.
