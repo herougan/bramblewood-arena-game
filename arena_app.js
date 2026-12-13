@@ -56790,7 +56790,7 @@ function positionBeamVfx(ev){
 // own short SkillFX look in real fights (the Effects library plays them too, since it runs the same replay). Each layers over
 // the existing number, sound and tint; Medium effects and up, never with reduced motion, and the ones that can repeat play at
 // most once per unit per round (skillFxOnce). Fire-and-forget: nothing here holds up the replay.
-const STATUS_ORBIT = {stun:'★', stunOnHit:'★', stagger:'✦', tipsy:'🫧'}; // 2026-11-13 (package FX10): Confuse has its own look (SkillFX.confuseSpin)
+const STATUS_ORBIT = {stun:'★', stunOnHit:'★', stagger:'✦', tipsy:'🫧', bludgeon:'🔨'}; // 2026-12-13 (VFXFIX1): Bludgeon's blow wheels 🔨 round the target like Stagger's stars // 2026-11-13 (package FX10): Confuse has its own look (SkillFX.confuseSpin)
 // 2026-10-16 (user: "The chain lightning & electricity arced damage should come from that itself! And the damage should be lightning damage, not physical damage."): an Electricity hit is drawn as its own bolt: the arc runs attacker -> struck unit -> this unit, the wet zap attacker -> this
 // unit. SkillFX.lightning lands jump i at i*152 + 60 ms, so the number pops as the last jump lands.
 function electricChain(ev){
@@ -59737,7 +59737,7 @@ function renderVfxForEvent(ev){
     else if(ev.kind==='shellDown'){ if(rc){ rc.shellUntil = null; rc.shellArmor = 0; rc.tempHp = 0; } try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} /* ENG19 (#14) */ }
     else if(ev.kind==='swimmer'){ try{ SoundKit.splash ? SoundKit.splash() : SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, '🏊 Quick!', 'quick'); }
     else if(ev.kind==='tailwind'){ try{ SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, ev.heavy ? '🪁 ' + TX('ui.eng20-float-heavy-tail') : ev.quick ? '🪁 Tailwind: Quick!' : '🪁 Tailwind!', 'quick'); }
-    else if(ev.kind==='bludgeon'){ const t = boardCardEl(ev.targetUid); if(t) floatText(t, '🔨 ' + [ev.atkLost ? '−1⚔' : '', ev.broke ? w2BrokeName(ev.broke) + ' broken' : ''].filter(Boolean).join(' · '), 'debuff'); if(ev.atkLost && rc && rc.atk != null){ rc.atk = Math.max(0, rc.atk - ev.atkLost); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} } } // 2026-10-16: -1 Attack, and any skill
+    else if(ev.kind==='bludgeon'){ const t = boardCardEl(ev.targetUid); if(t) shakeEl(t); if(t) floatText(t, '🔨 ' + [ev.atkLost ? '−1⚔' : '', ev.broke ? w2BrokeName(ev.broke) + ' broken' : ''].filter(Boolean).join(' · '), 'debuff'); if(ev.atkLost && rc && rc.atk != null){ rc.atk = Math.max(0, rc.atk - ev.atkLost); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} } } // 2026-10-16: -1 Attack, and any skill
     else if(ev.kind==='shed'){ try{ SoundKit.shedTone(); }catch(e){} if(el) floatText(el, ev.molt ? `🦀 +${ev.amount||1}/+${ev.amount||1} · ⏪ +1 Wait` : '🐍 +1/+1', 'heal'); if(ev.molt && rc){ rc.wait = (rc.wait||0) + 1; try{ updateCardWaitDisplay(ev.targetUid, rc.wait); }catch(e){} } } // Molting (2026-10-16): +N/+N and +1 Wait
     else if(ev.kind==='rocket'){ if(el) floatText(el, '🚀 Rocket!', 'quick'); }
     else if(ev.kind==='coffee'){ try{ SoundKit.coffeeTone(); }catch(e){} if(el) floatText(el, ev.twice ? '☕ ×2' : `☕ −${ev.amount} ⏳`, 'quick'); } // ENG11 (K2): the new Coffee acts twice

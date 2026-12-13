@@ -505,7 +505,7 @@ resource passives like Timber, Rock-solid, Iron-will...).
 | Bananarang (`bananarang`) | 1 | `SkillFX.boomerang` / `munch` | banana, hit |  |
 | Berserk (`berserk`) | 1 | `SkillFX.rageFlare` | statusFx berserk | 🆕 |
 | Blind (`blind`) | 1 | `SkillFX.blindInk` | statusFx blind | 🆕 |
-| Bludgeon (`bludgeon`) | 1 | floating text / sound only |  | — |
+| Bludgeon (`bludgeon`) | 1 | `SkillFX.stunStars` 🔨 | statusFx bludgeon | 🆕 |
 | Chained (`chained`) | 1 | floating text / sound; grey Armor pips, one a chain (ENG-RC1) |  | — |
 | Core Evil (`coreEvil`) | 1 | none (a rule or stat with no moment of its own) |  |  |
 | Counterattack (`counterattack`) | 1 | `SkillFX.parry` | statusFx counter | 🆕 |
