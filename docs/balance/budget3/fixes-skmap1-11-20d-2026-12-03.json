@@ -1,0 +1,74 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids clownfish-scout,nurse-shark,tidefolk-harpooner --tag skmap1-11-20d; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "clownfish-scout",
+   "status": "under",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "health": 3,
+    "levelBonus": {
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 65% L3 60% L10 54%",
+   "after": "L1 65% L3 60% L10 69%",
+   "note": "under L1 65% L3 60% L10 54% -> L1 65% L3 60% L10 69%; 2/3 -> 2/3; levelBonus 10:0/1 -> 4:1/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 54% of N 23 (cap 2 10%), S 0.5: tide 0.5",
+   "pkg": "skmap1-11-20d"
+  },
+  {
+   "id": "tidefolk-harpooner",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 16
+   },
+   "to": {
+    "attack": 4,
+    "health": 15
+   },
+   "before": "L1 101%! L3 98% L10 100%!",
+   "after": "L1 98% L3 95% L10 98%",
+   "note": "over L1 101%! L3 98% L10 100%! -> L1 98% L3 95% L10 98%; 4/16 -> 4/15 (skills and their levels kept).",
+   "why": "L1 101% of N 28.45 (cap 2 45%), S 0.8: tide 0.5, pierce 0.3",
+   "pkg": "skmap1-11-20d"
+  },
+  {
+   "id": "nurse-shark",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 87% L3 101%! L10 96%",
+   "after": "L1 83% L3 98% L10 94%",
+   "note": "over L1 87% L3 101%! L10 96% -> L1 83% L3 98% L10 94%; 3/13 -> 3/12 (skills and their levels kept).",
+   "why": "L3 101% of N 30.45 (cap 2 35%), S 7.73: thorns 5.08, wave 2.15, tide 0.5",
+   "pkg": "skmap1-11-20d"
+  }
+ ],
+ "flags": []
+}

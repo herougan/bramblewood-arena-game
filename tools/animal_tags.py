@@ -218,6 +218,10 @@ MANUAL = {
   'hazel-coppice': ('dormouse', 'plant', 'proposed', 'a coppiced hazel; proposed: the hazel dormouse that lives in it, like the Ent\'s owl (was subtype structure: a tree, as the Elder Willow)'),
   'phoenix-mushrooms': ('mushroom', 'fungus', 'name', ''),
   'barrel-cactus': ('cactus', 'plant', 'name', '2026-11-13 FIX11: a plant card (CACTI1), as Pond Algae; kept as set in cards.json'),
+  # 2026-12-13 (SKMAP2-CARDS): three fossil cards (card tag Fossil) the name table does not know
+  'sabretooth-fossil': ('big cat', None, 'name', 'a sabre-toothed cat skull (a fossil card)'),
+  'raptor-fossil': ('lizard', None, 'name', 'a raptor skeleton (a fossil card; the taxonomy has no dinosaur group: filed with the lizards)'),
+  'megalodon-fossil': ('shark', None, 'name', 'a megalodon tooth (a fossil card)'),
   # 2026-11-18 (CONTENT13): two new cards the name table does not know
   'cape-buffalo-bulwark': ('cape buffalo', None, 'name', ''),
   'strangler-fig-sapling': ('strangler fig', 'plant', 'name', 'a plant card, as Barrel Cactus'),
@@ -248,6 +252,13 @@ MANUAL = {
   'icefletch-fox': ('arctic fox', None, 'name', 'kept as set in cards.json'),
   'yeti-snarer': ('snow leopard', None, 'name', 'kept as set in cards.json'),
   'sand-flinger-antlion': ('antlion', None, 'name', 'kept as set in cards.json'),
+  # 2026-12-10 (RDTEST): the redesign's new cards keep the animal they came with (a tick is not a spider; NAME1 counts each as its own creature)
+  'grass-tick': ('tick', None, 'name', 'kept as set in cards.json'),
+  'burrowing-owl': ('burrowing owl', None, 'name', 'kept as set in cards.json'),
+  'sand-cat': ('sand cat', None, 'name', 'kept as set in cards.json'),
+  # 2026-12-11 (TESTDEBT1): BIOME2-C's two fish parasites are cnidarians (species Cnidaria), not fish: the archetype read made them 'fish' (tests/tx 2)
+  'myxozoan': ('myxozoan', None, 'name', 'a cnidarian parasite of fish (species Cnidaria)'),
+  'polypodium-hydriforme': ('polypodium', None, 'name', 'a cnidarian parasite of sturgeon eggs (species Cnidaria)'),
   'cormorant': ('cormorant', None, 'name', 'kept as set in cards.json'),
   'fruit-bat': ('fruit bat', None, 'name', 'kept as set in cards.json'),
   'glow-worm': ('glow-worm', None, 'name', 'kept as set in cards.json'),
@@ -331,7 +342,7 @@ NAME_ANIMAL = [
   ('sand widow', 'widow spider'), ('tarantula', 'tarantula'), ('pseudoscorpion', 'pseudoscorpion'), ('scorpion', 'scorpion'), ('spider', 'spider'),
   ('centipede', 'centipede'), ('millipede', 'millipede'),
   ('stag beetle', 'stag beetle'), ('dung beetle', 'dung beetle'), ('hercules beetle', 'hercules beetle'), ('bombardier beetle', 'bombardier beetle'),
-  ('blister beetle', 'blister beetle'), ('carrion beetle', 'carrion beetle'), ('guano beetle', 'beetle'), ('ladybird', 'ladybird'), ('shieldbug', 'shieldbug'),
+  ('blister beetle', 'blister beetle'), ('carrion beetle', 'carrion beetle'), ('guano beetle', 'beetle'), ('ladybird', 'ladybird'), ('shieldbug', 'shieldbug'), ('shield bug', 'shieldbug'),
   ('beetle', 'beetle'), ('cicada', 'cicada'), ('cave cricket', 'cave cricket'), ('cricket', 'cricket'), ('mayfly', 'mayfly'), ('firefly', 'firefly'),
   ('glowworm', 'glowworm'), ('mosquito', 'mosquito'), ('gnat', 'gnat'), ('fungus gnat', 'fungus gnat'), ('butterfly', 'butterfly'), ('monarch', 'monarch butterfly'),
   ('tiger moth', 'moth'), ('moth', 'moth'), ('paper wasp', 'paper wasp'), ('hornet', 'hornet'), ('wasp', 'wasp'), ('termite', 'termite'),
@@ -383,6 +394,7 @@ TYPE_ANIMAL = {'Otter': 'otter', 'Hummingbird': 'hummingbird', 'Bee': 'bee', 'An
   'Worm': 'worm', 'Fish': 'fish', 'Sheep': 'sheep', 'Vulture': 'vulture', 'Ape': 'ape', 'Cephalopod': 'octopus', 'Cetacean': 'whale'}
 
 # the head word for grouping (most groups are the last word; these are not)
+# 2026-12-11 (TESTDEBT1): the Salp (BIOME2-C, species Tunicate) is a tunicate, not a jellyfish (tests/tx 2: a jellyfish-group card is Cnidaria)
 GROUP = {'oarfish': 'fish', 'opah': 'fish', 'ocean sunfish': 'fish', 'blobfish': 'fish', 'coelacanth': 'fish', 'leafy sea dragon': 'seahorse', 'okapi': 'giraffe',  # 2026-11-27 (TESTFIX12): NEWCARDS1
   'saiga': 'antelope', 'kakapo': 'parrot', 'red panda': 'red panda',
   'gila monster': 'lizard', 'marine iguana': 'lizard', 'gaur': 'ox', 'cassowary': 'bird', 'glyptodon': 'armadillo',  # 2026-11-25 (TESTFIX11): CARDVET1's real animals
@@ -411,7 +423,7 @@ GROUP = {'oarfish': 'fish', 'opah': 'fish', 'ocean sunfish': 'fish', 'blobfish':
   'panther': 'big cat', 'jaguar': 'big cat', 'cheetah': 'big cat', 'leopard': 'big cat', 'lion': 'big cat', 'dhole': 'wolf', 'elk': 'deer', 'caribou': 'deer',
   'muntjac': 'deer', 'pronghorn': 'antelope', 'springbok': 'antelope', 'oryx': 'antelope', 'yak': 'ox', 'bison': 'ox', 'cow': 'ox', 'ram': 'sheep', 'mule': 'horse',
   'donkey': 'horse', 'zebra': 'horse', 'mammoth': 'elephant', 'pig': 'boar', 'vampire bat': 'bat', 'mallard': 'duck', 'teal': 'duck', 'grebe': 'duck', 'goose': 'duck',
-  'swan': 'duck', 'jellyfish': 'jellyfish', 'salp': 'jellyfish', 'pill bug': 'woodlouse', 'isopod': 'woodlouse', 'water scorpion': 'water bug', 'pond skater': 'water bug',
+  'swan': 'duck', 'jellyfish': 'jellyfish', 'salp': 'tunicate', 'pill bug': 'woodlouse', 'isopod': 'woodlouse', 'water scorpion': 'water bug', 'pond skater': 'water bug',
   'chough': 'crow', 'jay': 'crow', 'magpie': 'crow', 'raven': 'crow', 'pigeon': 'pigeon', 'dove': 'pigeon', 'kite': 'hawk', 'harrier': 'hawk',
   'gannet': 'seabird', 'puffin': 'seabird', 'razorbill': 'seabird', 'kittiwake': 'gull', 'fulmar': 'seabird', 'petrel': 'seabird', 'oystercatcher': 'wader',
   'sanderling': 'wader', 'godwit': 'wader', 'woodcock': 'wader', 'sunbittern': 'heron', 'bittern': 'heron', 'spoonbill': 'heron', 'anhinga': 'heron',

@@ -22,7 +22,7 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'e50-rend': U('e50-rend', {rend:1}, {attack:2}), 'e50-rend3': U('e50-rend3', {rend:3}, {attack:2}),
   'e50-armor': U('e50-armor', {armor:2}), 'e50-oldrend': U('e50-oldrend', {rend:true}, {attack:5}), 'e50-pierceAll': U('e50-pierceAll', {pierce:true}, {attack:5}),
   'e50-noVuln': U('e50-noVuln', {immune:['status:vulnerable']}),
-  'e50-enf': U('e50-enf', {enfeeble:1}, {attack:1}),
+  'e50-enf': U('e50-enf', {enfeebleHit:1}, {attack:1}), // 2026-12-12 (SKNEW1, TOKSK1): Enfeeble's On Hit rule is its {when: hit} kind; the plain key gives Feeble every turn
   'e50-feeble': U('e50-feeble', {feeble:true}, {attack:4}), 'e50-fragile': U('e50-fragile', {fragile:true}), 'e50-vulnPassive': U('e50-vulnPassive', {vulnerable:true}),
   'e50-cleanser': U('e50-cleanser', {triggers:[{on:'onSpawn', do:'cleanse', who:'ally', sub:'all'}]}),
   'e50-weakenAct': U('e50-weakenAct', {triggers:[{on:'onSpawn', do:'weaken', who:'enemy', sub:'adjacent', amount:2}]}),

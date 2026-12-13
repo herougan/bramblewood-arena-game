@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids fennec-fox --tag skmap1-21-30h; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "fennec-fox",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 3,
+    "health": 8
+   },
+   "before": "L1 108%! L3 101%! L10 91%",
+   "after": "L1 100% L3 93% L10 85%",
+   "note": "over L1 108%! L3 101%! L10 91% -> L1 100% L3 93% L10 85%; 3/10 -> 3/8 (skills and their levels kept).",
+   "why": "L1 108% of N 24.07 (cap 2 42%), S 7.01: dry 4, rage 3.01",
+   "pkg": "skmap1-21-30h"
+  }
+ ],
+ "flags": []
+}

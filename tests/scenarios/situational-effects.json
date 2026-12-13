@@ -3,8 +3,8 @@
    "A":[{"id":"pyroclast-wyrm","wait":0,"hp":200}], "B":[{"id":"stone-turtle-warden","hp":200,"attack":0}],
    "expect":[{"event":"hit","where":{"attDefId":"pyroclast-wyrm","pierced":true},"min":1}]},
 
-  {"name":"Momentum grows on a kill (SKAUD1: Grit merged into Momentum)", "rounds":4, "hqHp":{"A":60,"B":60},
-   "A":[{"id":"snow-ermine","level":3,"wait":0,"hp":200}], "B":[{"id":"earthworm","wait":0,"hp":1}],
+  {"name":"Momentum grows on a kill (SKAUD1: Grit merged into Momentum; 2026-12-12 SKMAP1-CARDS: the Fossa, Storm Night's Momentum carrier, was the Snow Ermine)", "rounds":4, "hqHp":{"A":60,"B":60},
+   "A":[{"id":"fossa-ambusher","level":3,"wait":0,"hp":200}], "B":[{"id":"earthworm","wait":0,"hp":1}],
    "expect":[{"event":"statusFx","where":{"kind":"momentum"},"min":1}]},
 
   {"name":"On Kill: gain Lumber (Dust Hyena)", "rounds":6, "hqHp":{"A":60,"B":60},

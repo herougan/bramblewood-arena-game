@@ -132,7 +132,7 @@ for(const m of mainMaps){
   rows.push({map: n, id: m.id, name: m.name, fights: fights.length, threats: out});
 }
 const arg = process.argv.slice(2);
-if(arg.includes('--json')){ console.log(JSON.stringify(rows, null, 1)); process.exit(0); }
+if(arg.includes('--json')){ require('fs').writeSync(1, JSON.stringify(rows, null, 1) + '\n'); process.exit(0); } // 2026-12-13 (MAPS3): console.log + process.exit cut the piped JSON at 64 KB
 const gapsOnly = arg.includes('--gaps');
 const fmtAns = o=> Object.entries(o).map(([a, l])=> `${a} (${l.join(', ')})`).join('; ');
 const lines = [];

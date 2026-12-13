@@ -69,7 +69,8 @@ const hurt = ws=> ws.filter(c=> c.hp < c.maxHp);
 // ---- 4. The Bolts
 const boltRun = (id, seed)=>{ const {e, P} = mk(seed); const w = put(e, P, 2, 'kc-wall', 0); put(e, P, 1, id, 0); const ev = []; e.resolveCombat(P, so, {}, ev, 1); return {w, ev, P}; };
 { const {w, ev} = boltRun('kc-fb'); ok(w.hp === 498 && ev.some(x=> x.type === 'bolt' && x.element === 'fire') && ev.some(x=> x.type === 'hit' && x.dmgType === 'heat'), `Fire Bolt: 2 fire damage (${w.hp})`); }
-{ const {w, ev} = boltRun('kc-ab'); ok(w.hp === 498 && w.corrode === 1 && ev.some(x=> x.type === 'hit' && x.dmgType === 'acid'), `Acid Bolt: 2 acid damage and 1 Corrode (${w.hp}, corrode ${w.corrode})`); }
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a): Acid passes Armor and deals double to Structures, and lands no Corrode (tests/sknew1-2026-12-12.js has the Armor and Structure cases)
+{ const {w, ev} = boltRun('kc-ab'); ok(w.hp === 498 && !(w.corrode > 0) && ev.some(x=> x.type === 'hit' && x.dmgType === 'acid'), `Acid Bolt: 2 acid damage, no Corrode (${w.hp}, corrode ${w.corrode})`); }
 { const {w, ev} = boltRun('kc-pb'); ok(w.hp === 500 && w.poison === 3 && ev.some(x=> x.type === 'bolt' && x.element === 'poison') && !ev.some(x=> x.type === 'hit'), `Poison Bolt: no damage, 3 Poison (${w.hp}, poison ${w.poison})`); }
 { let froze = 0; for(let s = 1; s <= 20; s++){ const {w, ev} = boltRun('kc-ib', s); if(ev.some(x=> x.type === 'statusFx' && x.kind === 'freeze')) froze++; if(s === 1) ok(w.hp === 498, 'Ice Bolt: 2 cold damage'); }
   ok(froze === 20, `Ice Bolt: a Freeze counter every landed spit (2026-11-07, ENG28: was 1 in 2) (${froze} of 20)`); }

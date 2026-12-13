@@ -19,13 +19,13 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  âœ
 const so = id=> id===1 ? 'A' : 'B';
 const U = (id, effects, o)=> Object.assign({id, name:id, attack:0, health:99, wait:0, cost:0, effects: effects || {}}, o || {});
 const defs = Object.assign({}, H.loadCardDefs(), {
-  'f2-enf':     U('f2-enf', {enfeeble:1}, {attack:1, health:500}),
-  'f2-enf2':    U('f2-enf2', {enfeeble:2}, {attack:1, health:500}),
+  'f2-enf':     U('f2-enf', {enfeebleHit:1}, {attack:1, health:500}), // 2026-12-12 (SKNEW1, TOKSK1): the On Hit rule is the {when: hit} kind (the plain key: every turn)
+  'f2-enf2':    U('f2-enf2', {enfeebleHit:2}, {attack:1, health:500}),
   'f2-hit4':    U('f2-hit4', {}, {attack:4}),
   'f2-feeb4':   U('f2-feeb4', {feeble:true}, {attack:4}),
   'f2-wall':    U('f2-wall', {}, {attack:0, health:500}),
-  'f2-hard':    U('f2-hard', {harden:1}, {attack:1}), // 2026-11-27 (SKILLS3-B, SKILLS3-10): Harden / Embolden are On Hit now, so the carrier swings
-  'f2-emb':     U('f2-emb', {embolden:1}, {attack:1}),
+  'f2-hard':    U('f2-hard', {hardenHit:1}, {attack:1}), // 2026-11-27 (SKILLS3-B, SKILLS3-10): Harden / Embolden are On Hit now, so the carrier swings
+  'f2-emb':     U('f2-emb', {emboldenHit:1}, {attack:1}),
   'f2-sturdy':  U('f2-sturdy', {sturdy:true}),
   'f2-mighty':  U('f2-mighty', {mighty:true}, {attack:2}),
   'f2-swing2':  U('f2-swing2', {}, {attack:2}),
@@ -90,7 +90,10 @@ const dealt = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.attU
   // 2026-12-01 (MAPORDER1-D): the table follows its maps to their MAPORDER2 numbers: Gatorback Swamp (old 5) is Map 7, Sable Swampmire (old 6) Map 8
   // 2026-12-02 (BIOAUDIT1): the table is re-derived from SKILLDIST1's runs (Run C brings Venomous, Bleed, Parasite; Leech moved to Run J): the River run's swamps show Bleed first, then Parasite
   // 2026-12-05 (MAPORDER3): Gatorback Swamp is Map 6 and Sable Swampmire Map 7 (were 7 and 8)
-  ok(cfg && cfg[6].includes('bleed') && !cfg[6].includes('sap'), `5. Map 6 (Gatorback Swamp): Bleed, no Leech (${cfg && cfg[6]})`);
+  // 2026-12-13 (PRICE1): the table is re-derived from canonical/map-skills.json (the owner's 12-12 Maps 0-40 picks): Gatorback Swamp (Map 6) features Venomous,
+  // Ambush, Constrict, Cure; Bleed moved to Sable Swampmire (Map 7) and Leech to Caves & Alcoves (Map 9). Still one row each, as the plan says.
+  const rowsOf = k=> Object.keys(cfg || {}).filter(n=> cfg[n].includes(k));
+  ok(cfg && !cfg[6].includes('bleed') && !cfg[6].includes('sap') && rowsOf('bleed').join() === '7' && rowsOf('sap').join() === '9', `5. Bleed on Map 7, Leech on Map 9, neither on Map 6 (the 12-12 plan; Map 6: ${cfg && cfg[6]})`);
   ok(cfg && cfg[7].includes('parasite'), `5. Map 7 (Sable Swampmire): Parasite (${cfg && cfg[7]})`); // 2026-11-24 (DAUNT2): + Intimidate after them
   const fk = J('docs/design/redesign3-2026-11-17.json').focus, f5 = fk.find(f=> f.map === 5), f6 = fk.find(f=> f.map === 6);
   ok(f5.skills.some(s=> s.key === 'sap') && !f5.skills.some(s=> s.key === 'bleed') && f6.skills.some(s=> s.key === 'bleed') && !f6.skills.some(s=> s.key === 'sap'), '5. the REDESIGN3 design file follows'); }
@@ -98,26 +101,29 @@ const dealt = (f, uid)=> f.evs.map(ev=> ev.filter(x=> x.type === 'hit' && x.attU
 // ================= 6. carriers, prices, delivery, counters =================
 // 2026-11-25 (TESTFIX11): CARDVET1a took Harden off the Ladybird Guard (Poison Barbs 1) and Enfeeble off the Bittern (no Maps 0-20 row uses them)
 const CARRIERS = {harden: ['sworn-shieldbearer'], embolden: ['meerkat-sentry'], enfeeble: [], brittle: ['glacier-wolf-pack']};
-{ const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
+// 2026-12-12 (SKNEW1, TOKSK1): the cards' On Hit rule is the {when: hit} kind now (hardenHit ...; the plain key gives tokens every turn), so the
+// carriers are read expanded and through that kind (H_: the key a card holds for the old rule); the prices of the On Hit rule moved with it
+const H_ = k=> k + 'Hit';
+{ const SPX = require('../bramblewood-skillparams.js'), cards = J('canonical/cards.json').map(c=> SPX.expandDef(c)), by = Object.fromEntries(cards.map(c=> [c.id, c]));
   // 2026-12-07 (TESTFIX33): FOLD9b (owner FOLD9-1 b, 12-06 11:30) folded his Bittern redesign, Enfeeble 1 back on; re-pointed to the card's dated FOLD9b line
   const bit = by['booming-bittern'], fold9b = /\(FOLD9b, FOLD9-1 b[^)]*\):[^\n]*Enfeeble 1/.test(bit.creatorNote || '');
-  ok(!by['ladybird-guard'].effects.harden && by['ladybird-guard'].effects.poisonBarbs === 1 && (fold9b ? bit.effects.enfeeble === 1 : !bit.effects.enfeeble), '6. CARDVET1a: Ladybird Guard Poison Barbs 1 (no Harden), Bittern without Enfeeble (FOLD9b: the owner\'s Enfeeble 1)');
+  ok(!by['ladybird-guard'].effects.harden && by['ladybird-guard'].effects.poisonBarbs === 1 && (fold9b ? bit.effects[H_('enfeeble')] === 1 : !bit.effects[H_('enfeeble')]), '6. CARDVET1a: Ladybird Guard Poison Barbs 1 (no Harden), Bittern without Enfeeble (FOLD9b: the owner\'s Enfeeble 1)');
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), BB = require('../bramblewood-budget.js');
   const pct = d=> Math.max(...[1, SC.levelOf(d)].map(L=> { const b = T.budget(d, {level: L}); return Math.max(b.x1 / b.N, b.x2 / b.N2); })) * 100;
   Object.entries(CARRIERS).forEach(([k, ids])=> ids.forEach(id=>{ const d = by[id];
     // 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised these to 2; the number the card's dated line names
-    ok(d && d.effects && (d.effects[k] === 1 || (d.effects[k] > 1 && d.effects[k] === require('./lib/redesign.js').skillShapedTo(d, k))), `6. ${id} carries ${k} 1`);
+    ok(d && d.effects && (d.effects[H_(k)] === 1 || (d.effects[H_(k)] > 1 && d.effects[H_(k)] === require('./lib/redesign.js').skillShapedTo(d, k))), `6. ${id} carries ${k} 1`);
     if(!d) return; const p = pct(d), b = T.budget(d, {level: 1});
     ok(p <= 100 + 1e-9 && !b.missing.length, `6. ${id} at or under its budget (${p.toFixed(1)}%)`);
     ok(BB.skillCountOf(d.effects) <= 2, `6. ${id}: two skills at most`); }));
   // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) spread these skills in its new lines (Tundra Musk Ox, Beluga, Arc Bat); its carriers are counted apart
   const sv1 = c=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(c.creatorNote || '');
-  ok(['harden', 'embolden', 'enfeeble'].every(k=> cards.filter(c=> c.effects && c.effects[k] && !/^test-/.test(c.id) && !sv1(c)).length <= 2 + (k === 'enfeeble' ? 1 : 0)), '6. 1-2 existing cards a skill (+ Tsetse Drainer, Enfeeble\'s card before; SKILLVAR1 lines apart)');
+  ok(['harden', 'embolden', 'enfeeble'].every(k=> cards.filter(c=> c.effects && c.effects[H_(k)] && !/^test-/.test(c.id) && !sv1(c)).length <= 2 + (k === 'enfeeble' ? 1 : 0)), '6. 1-2 existing cards a skill (+ Tsetse Drainer, Enfeeble\'s card before; SKILLVAR1 lines apart)');
   const S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1}).S;
   // 2026-11-22 (SKMPRICE: SKM3-1 a, REFIT11-1 b, FOCUS2-1 from sims): Harden 2.11 -> 2.8, Embolden 3.59 -> 4.54, Enfeeble 2.5 -> 1.81
   // 2026-11-27 (SKILLS3-B, SKILLS3-9 / -10, 4-round rule): On Hit, tokens: Harden 2.8 -> 2, Embolden 4.54 -> 3.2, Enfeeble 1.81 -> 2.1
-  ok(Math.abs(S({harden:1}) - 2) < 0.01 && Math.abs(S({embolden:1}) - 3.2) < 0.01 && Math.abs(S({enfeeble:1}) - 2.1) < 0.01, `6. prices at N 1: Harden ${S({harden:1})}, Embolden ${S({embolden:1})}, Enfeeble ${S({enfeeble:1})}`);
-  ok(S({harden:2}) > S({harden:1}) && S({harden:2}) < 1.2 * S({harden:1}) && S({enfeeble:2}) < 1.2 * S({enfeeble:1}), '6. N adds little (refreshed, not stacked: pow 0.2, as Embrittle)');
+  ok(Math.abs(S({hardenHit:1}) - 2) < 0.01 && Math.abs(S({emboldenHit:1}) - 3.2) < 0.01 && Math.abs(S({enfeebleHit:1}) - 2.1) < 0.01, `6. prices at N 1 (the On Hit kinds): Harden ${S({hardenHit:1})}, Embolden ${S({emboldenHit:1})}, Enfeeble ${S({enfeebleHit:1})}`);
+  ok(S({hardenHit:2}) > S({hardenHit:1}) && S({hardenHit:2}) < 1.2 * S({hardenHit:1}) && S({enfeebleHit:2}) < 1.2 * S({enfeebleHit:1}), '6. N adds little (refreshed, not stacked: pow 0.2, as Embrittle)');
   const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json');
   ok(D.delivery.harden === 'none' && D.delivery.embolden === 'none' && C.noCounter.includes('harden') && C.noCounter.includes('embolden'), '6. delivery none, no counter (ally buffs)');
   const acts = J('canonical/skill-costs.json').actions;

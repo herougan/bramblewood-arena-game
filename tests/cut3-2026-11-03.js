@@ -11,7 +11,8 @@ let fail = 0, pass = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 const ID = 'glacial-ape-king';
 
 const pools = JSON.parse(rd('canonical/map-pools.json')).maps, review = JSON.parse(rd('canonical/map-review.json')).maps;
-const IN_RANGE = new Set(['m1','mf','mb','mc','m2','mw','m8','mu','m4','mk','m7','m10','mh','mr','m5','ml','mt','m6','md','m3','m11']); // Map 0 to 20
+// 2026-12-12 (SKMAP1-CARDS): the ids of Maps 0-20 in MAPS2's order (12-12; the set above was the 11-03 order, in which m11 was Map 20 and is The Sundered Peak, Map 40, now)
+const IN_RANGE = new Set(['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd']); // Map 0 to 20
 for (const [t, e] of Object.entries(pools)) {
   if (!IN_RANGE.has(t)) continue;
   ok(!(e.cards || []).includes(ID), `${t}: not on the MAP list`);

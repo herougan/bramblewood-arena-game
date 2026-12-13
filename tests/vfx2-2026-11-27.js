@@ -52,7 +52,8 @@ const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConq
   [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
     const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-  put(1, [['hedge-weasel', -1], ['booming-bittern', 0], ['mountain-goat-climber', 1]]); put(2, [['dormouse', -1], ['dhole-matriarch', 0], ['dhole-runner', 1]]);
+  // 2026-12-12 (SKMAP1-CARDS): Herbalist is the owner's Red-billed Chough's (the Mountain Goat Climber carries Endurance now); the Pack ally is the Timber Wolf Pack (the Dhole Runner carries Intimidate)
+  put(1, [['hedge-weasel', -1], ['booming-bittern', 0], ['red-billed-chough', 1]]); put(2, [['dormouse', -1], ['dhole-matriarch', 0], ['timber-wolf-pack', 1]]);
   m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
   window.__u = uids; window.__cnt = 0; new MutationObserver(ms=> ms.forEach(x=> x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fxv')) window.__cnt++; }))).observe(document.body, {childList: true});
   return uids; })()`;
@@ -83,10 +84,10 @@ const EVENTS = [
   ['Carrion', `fxBatchVfx(${sfx('carrion', '2:0', '2:0', `, fromUid:${U('1:0')}`)})`, 150, 2, 1],
   ['Carnage', `fxBatchVfx({type:'statusFx', kind:'stateSkill', name:'carnage', on:true, side:'B', attUid:${U('2:0')}, attDefId:'dust-hyena', targetUid:${U('2:0')}})`, 150, 3, 1],
   ['Momentum', `fxBatchVfx(${sfx('momentum', '1:0', '1:0')})`, 150, 2, 1],
-  ['Progeny', `fxBatchVfx({type:'spawn', side:'B', defId:'dhole-runner', count:1, cause:'onDeathSpawn', uids:[${U('2:1')}], fromUid:${U('2:1')}, nearUid:${U('2:1')}})`, 300, 6, 2],
-  ['Offspring', `fxBatchVfx({type:'spawn', side:'B', defId:'dhole-runner', count:1, cause:'triggerSpawn', kind:'offspring', uids:[${U('2:1')}], nearUid:${U('2:0')}})`, 300, 6, 2],
+  ['Progeny', `fxBatchVfx({type:'spawn', side:'B', defId:'timber-wolf-pack', count:1, cause:'onDeathSpawn', uids:[${U('2:1')}], fromUid:${U('2:1')}, nearUid:${U('2:1')}})`, 300, 6, 2],
+  ['Offspring', `fxBatchVfx({type:'spawn', side:'B', defId:'timber-wolf-pack', count:1, cause:'triggerSpawn', kind:'offspring', uids:[${U('2:1')}], nearUid:${U('2:0')}})`, 300, 6, 2],
   ['Fletcher', `fxBatchVfx({type:'arrow', side:'A', defId:'hedge-weasel', uid:${U('1:-1')}, targetSide:'B', targetUid:${U('2:0')}, targetDefId:'dhole-matriarch', amount:2})`, 1500, 2, 1],
-  ['Herbalist', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'mountain-goat-climber', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2})`, 150, 5, 2],
+  ['Herbalist', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'red-billed-chough', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2})`, 150, 5, 2],
   ['Repair', `fxBatchVfx({type:'heal', side:'A', attUid:${U('1:1')}, attDefId:'beaver-feller', targetUid:${U('1:0')}, targetDefId:'booming-bittern', amount:2, cause:'repair'})`, 150, 7, 1],
   ['Repair (bramble)', `fxBatchVfx({type:'rebuild', side:'A', defId:'beaver-feller', uid:${U('1:1')}, amount:1, repair:true})`, 150, 7, 1],
   ['Pack Leader', `fxBatchVfx({type:'play', side:'B', defId:'dhole-matriarch', uid:${U('2:0')}, boardSide:'center', slot:0})`, 600, 7, 3],
@@ -117,7 +118,7 @@ const EVENTS = [
   try{
     const pg = await open(false);
     ok(await pg.evaluate(c=> c.every(k=> typeof SoundKit[k] === 'function'), CUES), 'every VFX2 cue is on SoundKit');
-    await pg.evaluate(()=>{ getCardDefs()['mountain-goat-climber'].effects.fletcher = 1; }); // Fletcher's carriers (Armory, Mother Carrier) are not on the board
+    await pg.evaluate(()=>{ getCardDefs()['red-billed-chough'].effects.fletcher = 1; }); // Fletcher's carriers (Armory, Mother Carrier) are not on the board
     for(const [name, js, ms, hi, lo] of EVENTS){
       await level(pg, 'high'); const h = await count(pg, js, ms, hi); await pg.waitForTimeout(700);
       await level(pg, 'low'); const l = await count(pg, js, ms, lo == null ? 1 : lo); await pg.waitForTimeout(700);
@@ -132,9 +133,9 @@ const EVENTS = [
     ok(own.high === '110' && own.low === '110' && own.none === '000', `FX.V.owns: gash / constrict at High and Low, not at None; never for a look that adds to the shared one (${JSON.stringify(own)})`);
     ok(await count(pg, `(()=>{ matchState.replayCards = {[${U('2:-1')}]: {defId:'dormouse', hp:9, maxHp:9, atk:5, slot:-1}, [${U('1:-1')}]: {defId:'hedge-weasel', hp:9, maxHp:9, atk:3, slot:-1}}; fxBatchVfx(${hit('1:-1', 'hedge-weasel', '2:-1', 'dormouse')}); matchState.replayCards = null; })()`, 900) === 0, 'Cull on a unit that is not weak: no claw');
     ok(await count(pg, `fxBatchVfx({type:'play', side:'A', defId:'hedge-weasel', uid:${U('1:-1')}, boardSide:'left', slot:-1})`, 500) === 0, 'a unit without Intimidate lands: no glare');
-    ok(await count(pg, `fxBatchVfx({type:'spawn', side:'B', defId:'dhole-runner', count:1, cause:'triggerSpawn', kind:'twin', uids:[${U('2:1')}]})`, 300) === 0, 'another spawn (Twin): no brood pod');
+    ok(await count(pg, `fxBatchVfx({type:'spawn', side:'B', defId:'timber-wolf-pack', count:1, cause:'triggerSpawn', kind:'twin', uids:[${U('2:1')}]})`, 300) === 0, 'another spawn (Twin): no brood pod');
     ok(await count(pg, `fxBatchVfx({type:'triggerFired', side:'A', defId:'booming-bittern', uid:${U('1:0')}, hook:'onHit', action:'exploit'})`, 150) === 0, 'an On Hit trigger keeps the shared badge (no FX.V look)');
-    ok(await count(pg, `fxBatchVfx({type:'heal', side:'B', attUid:${U('2:0')}, attDefId:'dhole-matriarch', targetUid:${U('2:1')}, targetDefId:'dhole-runner', amount:2})`, 150) === 0, 'a heal on a side without a Herbalist: no leaves');
+    ok(await count(pg, `fxBatchVfx({type:'heal', side:'B', attUid:${U('2:0')}, attDefId:'dhole-matriarch', targetUid:${U('2:1')}, targetDefId:'timber-wolf-pack', amount:2})`, 150) === 0, 'a heal on a side without a Herbalist: no leaves');
     // the trigger badge glows only while FX.V does not draw the trigger's look
     const badge = await pg.evaluate(async(u)=>{ const el = boardCardEl(u), b = document.createElement('span'); b.className = 'ab-trig'; b.dataset.hook = 'onSpawn'; el.appendChild(b);
       const ev = {type:'triggerFired', side:'A', defId:'booming-bittern', uid:u, hook:'onSpawn', action:'stun'}, at = l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); b.classList.remove('is-firing'); triggerFiredVfx(ev); return b.classList.contains('is-firing'); };

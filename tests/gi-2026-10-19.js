@@ -28,7 +28,7 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'gi-exec':    U('gi-exec', {executioner:3}, {attack:2}),
   'gi-det':     U('gi-det', {detonate:true}, {attack:1}),
   'gi-prolif':  U('gi-prolif', {proliferate:2}),
-  'gi-brittle': U('gi-brittle', {brittle:2}, {attack:1}),
+  'gi-brittle': U('gi-brittle', {brittleHit:2}, {attack:1}), // 2026-12-12 (SKNEW1, TOKSK1): Embrittle's On Hit rule is its {when: hit} kind (brittleHit); a plain Embrittle gives tokens every turn
   'gi-shatter': U('gi-shatter', {shatter:3}, {attack:2}),
   'gi-rally':   U('gi-rally', {kinRally:1}, {archetypes:['Otter']}),
   'gi-otter':   U('gi-otter', {}, {archetypes:['Otter', 'River'], attack:1, health:5}),
@@ -161,7 +161,7 @@ ok((eng.match(/aiBonusVs\(d, f\)/g) || []).length >= 4, 'every CPU slot choice (
 // ---- 15. Skill costs (canonical/skill-costs.json: S = trigger weight × action value)
 const SC = require('../tools/skill_costs.js'), table = JSON.parse(R('canonical/skill-costs.json')), T = SC.make(table);
 const sk = id=> table.skills.find(x=> x.id === id);
-[['hunter', 'n', 0.51 /* 2026-11-06 TESTFIX2: SKILL2 (BUDGET2-1, 2026-10-31) re-measured Hunter to 0.51 per N; GI's half 1 is gone from the entry */], ['hunterVs', 'fixed', 0], ['executioner', 'half', 1], ['detonate', 'n', 0.2 /* 2026-10-26 (CONTENT3, E18): Detonate N, per tick; was fixed 1 */], ['proliferate', 'n', 6.1 /* 2026-11-06 TESTFIX2: EN3 priced it up to 6.1 (owner 2026-10-23 19:27 #6); GI's 2 is prevValue */], ['brittle', 'half', 1 /* 2026-11-06 TESTFIX2: the owner applied the measured worth 2026-10-19 (1.14, priced 1); GI's 0.5 is prevValue */], ['prayerWard', 'n', 0.75], ['fieldBreaker', 'half', 1]]
+[['hunter', 'n', 0.51 /* 2026-11-06 TESTFIX2: SKILL2 (BUDGET2-1, 2026-10-31) re-measured Hunter to 0.51 per N; GI's half 1 is gone from the entry */], ['hunterVs', 'fixed', 0], ['executioner', 'half', 1], ['detonate', 'n', 0.2 /* 2026-10-26 (CONTENT3, E18): Detonate N, per tick; was fixed 1 */], ['proliferate', 'n', 6.1 /* 2026-11-06 TESTFIX2: EN3 priced it up to 6.1 (owner 2026-10-23 19:27 #6); GI's 2 is prevValue */], ['brittleHit', 'half', 1 /* 2026-11-06 TESTFIX2: the owner applied the measured worth 2026-10-19 (1.14, priced 1); GI's 0.5 is prevValue. 2026-12-12 (SKNEW1, TOKSK1): the On Hit row is the {when: hit} kind's now (brittleHit, the same entry) */], ['prayerWard', 'n', 0.75], ['fieldBreaker', 'half', 1]]
   // 2026-10-19 (package TC): the owner applied the measured worth — an applied entry keeps the GI value as prevValue (value = max(0, measuredS))
   // 2026-11-04 (TESTFIX1): later re-measures (SKILL2 2026-10-31, BUDGET2-1; the bramble-15 pipeline BAL10 / BAL12 / BAL14) re-priced some in place
   // (value = measuredS, scale n with a pow); GI's value must then sit in the entry's history

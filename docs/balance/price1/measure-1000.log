@@ -1,0 +1,6 @@
+== 02:05 tiny 1000
+pipeline measure: OK in 5.5min  -> docs/balance/pipeline/measure-2026-12-13-0205.json
+counts: items 1, measured 1, reused 0, stopped early 0, fights saved 0, left (--minutes) 0
+  tiny worth 1.1893 -> 0.3812 [0.1914, 1.6492] at 1000 fights, price on carriers 2.44
+  tiny: interval still wide at 1000 fights (se 0.37); measure again with --fights 1000,2000
+== 02:10 done

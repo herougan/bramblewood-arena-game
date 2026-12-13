@@ -1,0 +1,44 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-10T19:43:18.369Z",
+ "finished": "2026-12-10T19:43:20.924Z",
+ "durationSec": 2.6,
+ "args": [
+  "--dry"
+ ],
+ "head": "f0d59c277",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "fd58f075ab",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 703,
+  "pushed out": 0,
+  "rule-clean": 0,
+  "flagged": 0,
+  "out of play (not touched)": 0,
+  "outside before (left)": 113,
+  "applied": 0
+ },
+ "changed": [],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-11-0343.json"
+}

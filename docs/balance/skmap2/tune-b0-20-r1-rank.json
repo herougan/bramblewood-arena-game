@@ -1,0 +1,9 @@
+{
+ "_about": "SKMAP2-CARDS re-ranks (tools/skmap2/autotune_2026_12_13.js)",
+ "cards": {
+  "chuckwalla-waterbearer": {
+   "rarity": "common",
+   "why": "card power 44 (uncommon band 45-68) with no room inside the budget band: re-ranked common"
+  }
+ }
+}

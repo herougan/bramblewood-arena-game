@@ -1,0 +1,64 @@
+{
+ "decksSet": {
+  "25-3": {
+   "fawn-scout": 3,
+   "roe-deer": 4,
+   "stag-knight": 4,
+   "jackrabbit-sprinter": 3,
+   "seed-cache-squirrel": 3
+  },
+  "25-7": {
+   "roe-deer": 3,
+   "fawn-scout": 3,
+   "stag-knight": 3,
+   "antler-skirmisher": 3,
+   "swamp-rabbit": 3,
+   "talon-archer": 2,
+   "jackrabbit-sprinter": 3
+  },
+  "35-1": {
+   "porcupine-roller": 4,
+   "badger-sapper": 5,
+   "boar-rampager": 3,
+   "tusked-vanguard": 2
+  },
+  "35-3": {
+   "porcupine-roller": 4,
+   "muntjac-barker": 4,
+   "badger-sapper": 5,
+   "boar-rampager": 3
+  },
+  "35-6": {
+   "porcupine-roller": 4,
+   "badger-sapper": 4,
+   "boar-rampager": 2,
+   "tusked-vanguard": 2,
+   "muntjac-barker": 3
+  },
+  "26-1": {
+   "tithe-collector": 4,
+   "dune-packrat": 3,
+   "cunning-vixen": 4,
+   "raccoon-bandit": 3
+  },
+  "26-3": {
+   "cunning-vixen": 4,
+   "magpie-collector": 4,
+   "raccoon-warlord": 3,
+   "dune-packrat": 2,
+   "raccoon-bandit": 3
+  },
+  "29-1": {
+   "paper-wasp": 4,
+   "aye-aye-prowler": 4,
+   "fruit-bat": 4,
+   "slow-loris": 4
+  },
+  "29-2": {
+   "paper-wasp": 4,
+   "mayfly-dancer": 4,
+   "kinkajou-lurker": 4,
+   "fruit-bat-familiar": 4
+  }
+ }
+}

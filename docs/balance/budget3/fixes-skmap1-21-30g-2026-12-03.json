@@ -1,0 +1,63 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids raccoon-bandit --tag skmap1-21-30g; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "raccoon-bandit",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "skills": {
+       "bounty": 3
+      }
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "bounty": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "bounty": 3
+      }
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "bounty": 4
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 102%! L10 100%",
+   "after": "L1 97% L3 90% L10 100%",
+   "note": "over L1 97% L3 102%! L10 100% -> L1 97% L3 90% L10 100%; 3/9 -> 3/9; levelBonus 3:1/0 4:0/0 7:0/1 10:0/1 -> 4:0/0 6:1/0 7:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L3 102% of N 25.67 (cap 2 44%), S 5.15: bounty 3.6, nocturnal 1.55",
+   "pkg": "skmap1-21-30g"
+  }
+ ],
+ "flags": []
+}

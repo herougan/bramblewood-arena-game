@@ -1,0 +1,10 @@
+{
+ "_about": "SKMAP1-CARDS band 0-10, fixes after the first card power pass: owner live edits respected (Slow-worm's Slow, the owner's 11-18 edit; Chipmunk Forager's Foraging learnt at Level 1, his 11-07 edit), Rabbit Kit's printed Evasive, Honey Bee (Diurnal from Level 1, the owner's 11-06 edit) on Thistlewood's list as its second Diurnal carrier.",
+ "cards": {
+  "slow-worm": {"del": ["diurnal"], "set": {"slow": true}, "why": "back to the owner's 11-18 edit (Slow); its Diurnal (this package) withdrawn"},
+  "chipmunk-forager": {"del": ["foraging"], "why": "the owner's 11-07 edit already teaches Foraging at Level 1: this package's printed Foraging withdrawn"},
+  "rabbit-kit": {"del": ["evasive"], "why": "Evasive premieres on Map 15 (printed and Level 1)"}
+ },
+ "lists": {"mf": {"add": ["honey-bee"]}},
+ "decks": {"1-4": {"meadow-rabbit": "honey-bee"}}
+}

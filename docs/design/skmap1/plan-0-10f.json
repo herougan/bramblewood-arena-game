@@ -1,0 +1,5 @@
+{"_about": "SKMAP1-CARDS band 0-10, side-map cards obtainable before the skill's map.",
+ "cards": {
+  "stable-colt": {"del": ["overwhelm"], "set": {"speed": {"kind": "swift"}}, "why": "Stampede is on no list: Swift instead (a colt's sprint)"},
+  "raccoon-nightcrew": {"del": ["plunder"], "lvlDel": ["plunder"], "why": "Plunder premieres on Map 10 (it is obtainable from Map 7): Foraging only"}
+ }}

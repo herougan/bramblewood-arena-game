@@ -1,0 +1,123 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids land-iguana,night-watchman,paper-wasp,wallcreeper --tag skmap1-31-40b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "night-watchman",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "5": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "5": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 62% L3 58% L10 74%",
+   "after": "L1 62% L3 64% L10 74%",
+   "note": "under L1 62% L3 58% L10 74% -> L1 62% L3 64% L10 74%; 1/3 -> 1/3; levelBonus 4:0/3 5:1/0 -> 2:0/1 4:0/2 5:1/0 (skills and their levels kept).",
+   "why": "L3 58% of N 20.39 (cap 2 12%), S 4.62: harbinger 4.62",
+   "pkg": "skmap1-31-40b"
+  },
+  {
+   "id": "paper-wasp",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 62% L3 58% L10 57%",
+   "after": "L1 62% L3 63% L10 61%",
+   "note": "under L1 62% L3 58% L10 57% -> L1 62% L3 63% L10 61%; 2/5 -> 2/5; levelBonus 4:0/1 7:0/1 10:0/1 -> 2:0/1 4:0/1 7:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L3 58% of N 23.12 (cap 2 12%), S 2.44: tiny 2.44",
+   "pkg": "skmap1-31-40b"
+  },
+  {
+   "id": "wallcreeper",
+   "status": "under",
+   "map": null,
+   "from": {
+    "attack": 2,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 64% L3 60% L10 72%",
+   "after": "L1 68% L3 63% L10 75%",
+   "note": "under L1 64% L3 60% L10 72% -> L1 68% L3 63% L10 75%; 2/9 -> 2/10 (skills and their levels kept).",
+   "why": "L3 60% of N 27.16 (cap 2 14%), S 1.2: masonry 1.2",
+   "pkg": "skmap1-31-40b"
+  },
+  {
+   "id": "land-iguana",
+   "status": "over",
+   "map": 38,
+   "from": {
+    "attack": 4,
+    "health": 19
+   },
+   "to": {
+    "attack": 4,
+    "health": 16
+   },
+   "before": "L1 100%! L3 102%! L10 99%",
+   "after": "L1 92% L3 95% L10 93%",
+   "note": "over L1 100%! L3 102%! L10 99% -> L1 92% L3 95% L10 93%; 4/19 -> 4/16 (skills and their levels kept).",
+   "why": "L1 100% of N 37.91 (cap 2 35%), S 7.02: dry 4, harden 3.02",
+   "pkg": "skmap1-31-40b"
+  }
+ ],
+ "flags": []
+}

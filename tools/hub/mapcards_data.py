@@ -180,7 +180,7 @@ def mapcards(root, canon):
             if len(near) >= 2:
                 near.sort()
                 med = near[len(near) // 2] if len(near) % 2 else (near[len(near) // 2 - 1] + near[len(near) // 2]) / 2
-                if n['total'] >= 1.5 * med:
+                if med and n['total'] >= 1.5 * med:  # 2026-12-13 (MAPS3): a run of empty new maps gives a median of 0
                     add('size', 'warn', '%d cards, %.1fx its neighbours (median %g)' % (n['total'], n['total'] / med, med))
                 elif n['total'] <= 0.6 * med:
                     add('size', 'warn', '%d cards, well under its neighbours (median %g)' % (n['total'], med))

@@ -1,0 +1,130 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids bison-bulldozer,cave-flitter,courier-pigeon,lodge-engineer --tag skmap1-0-10d; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "lodge-engineer",
+   "status": "over",
+   "map": 4,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 3,
+      "skills": {
+       "delivery": 2
+      }
+     },
+     "9": {
+      "skills": {
+       "delivery": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 3,
+      "skills": {
+       "delivery": 2
+      }
+     },
+     "9": {
+      "skills": {
+       "delivery": 3
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 101%! L10 92%",
+   "after": "L1 98% L3 92% L10 92%",
+   "note": "over L1 98% L3 101%! L10 92% -> L1 98% L3 92% L10 92%; 3/12 -> 3/12; levelBonus 3:1/0 7:0/3 9:0/0 -> 4:1/0 7:0/3 9:0/0 (skills and their levels kept).",
+   "why": "L3 101% of N 30.83 (cap 2 37%), S 7.29: waterBolt 4.76, delivery 2.53",
+   "pkg": "skmap1-0-10d"
+  },
+  {
+   "id": "cave-flitter",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 2
+   },
+   "to": {
+    "attack": 2,
+    "health": 1
+   },
+   "before": "L1 103%! L3 96% L10 99%",
+   "after": "L1 95% L3 88% L10 92%",
+   "note": "over L1 103%! L3 96% L10 99% -> L1 95% L3 88% L10 92%; 2/2 -> 2/1 (skills and their levels kept).",
+   "why": "L1 103% of N 14.56 (cap 2 33%), S 5.5: nocturnal 3.2, sap 2.3",
+   "pkg": "skmap1-0-10d"
+  },
+  {
+   "id": "courier-pigeon",
+   "status": "under",
+   "map": 1,
+   "from": {
+    "attack": 0,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 0,
+    "health": 3,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 64% L3 60% L10 60%",
+   "after": "L1 64% L3 68% L10 66%",
+   "note": "under L1 64% L3 60% L10 60% -> L1 64% L3 68% L10 66%; 0/3 -> 0/3; levelBonus 4:0/1 10:0/1 -> 2:0/1 4:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L3 60% of N 15.16 (cap 2 19%), S 5.49: nursing 2.91, onSpawn → drawCard 2.58",
+   "pkg": "skmap1-0-10d"
+  },
+  {
+   "id": "bison-bulldozer",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 10
+   },
+   "before": "L1 105%! L3 98% L10 94%",
+   "after": "L1 96% L3 89% L10 87%",
+   "note": "over L1 105%! L3 98% L10 94% -> L1 96% L3 89% L10 87%; 3/12 -> 3/10 (skills and their levels kept).",
+   "why": "L1 105% of N 21.5 (cap 2 45%), S 1.55: pounce 1.55",
+   "pkg": "skmap1-0-10d"
+  }
+ ],
+ "flags": []
+}

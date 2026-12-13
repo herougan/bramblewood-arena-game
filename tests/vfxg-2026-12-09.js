@@ -54,7 +54,7 @@ const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries
 const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   const D = getCardDefs(), grant = (id, add)=>{ D[id].effects = Object.assign({}, D[id].effects, add); };
-  grant('slow-loris', {desperado: true}); grant('aye-aye-prowler', {haste: true}); grant('nudibranch', {miasma: 1});
+  grant('slow-loris', {desperado: true}); grant('aye-aye-prowler', {hasteAura: true}) /* 2026-12-12 (SKNEW1, TOKSK1): the always-on Hasten (neighbours Quick, the gust) is the {when: aura} kind; a plain Hasten gives tokens every turn */; grant('nudibranch', {miasma: 1});
   window.__board = async o=>{ o = o || {}; const m = matchState, e = m.engine; m.resolving = true; const u = {};
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
     const put = (k, pid, id, slot, x)=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 12; Object.assign(c, x || {}, o[k] || {}); const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); u[k] = c; };

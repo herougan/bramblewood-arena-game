@@ -1,0 +1,47 @@
+live {'unplayed': 42, 'weak': 238, 'ok': 371, 'strong': 315}
+redesign {'unplayed': 42, 'weak': 248, 'ok': 373, 'strong': 308}
+cards whose Level-1 card differs from live: 82
+  their verdicts: {'ok': 40, 'strong': 20, 'weak': 21, 'unplayed': 1}
+  live -> redesign: {('ok', 'ok'): 23, ('strong', 'strong'): 15, ('strong', 'ok'): 10, ('weak', 'weak'): 7, ('new', 'ok'): 4, ('unplayed', 'unplayed'): 1, ('ok', 'weak'): 11, ('strong', 'weak'): 2, ('ok', 'strong'): 4, ('weak', 'ok'): 3, ('new', 'weak'): 1, ('weak', 'strong'): 1}
+changed cards outside band:
+  strong mangrove-mudskipper          common    61% band [35, 60] | 2/7 c0 tide,keenSense
+  strong swift-fox                    common    61% band [35, 60] | 3/6 c1 speed,nocturnal
+  strong glow-worm                    common    65% band [35, 60] | 3/7 c0 illuminate
+  strong cinder-stoker                common    72% band [35, 60] | 3/6 c0 heat,immolation
+  strong roadrunner-courier           common    73% band [35, 60] | 2/6 c1 speed,triggers
+  strong myxozoan                     common    74% band [35, 60] | 2/4 c0 parasite,swarm
+  strong bog-leech                    uncommon  75% band [45, 68] | 2/8 c0 parasite
+  strong red-backed-salamander        common    76% band [35, 60] | 2/5 c0 nursing
+  strong frostbitten-wolverine        uncommon  78% band [45, 68] | 3/10 c1 frostbite,twinStrike
+  strong wolf-spider-mother           rare      78% band [52, 75] | 2/8 c1 brood,swarm
+  strong pinecone-crossbill           common    88% band [35, 60] | 2/4 c0 flying,arrow,freeze
+  strong bullet-ant-sentry            common    91% band [35, 60] | 2/10 c0 poison,guardian
+  strong ember-jackal                 rare      91% band [52, 75] | 3/8 c1 twinStrike
+  strong rockslide-ram                uncommon  91% band [45, 68] | 3/8 c1 pounce,fortify
+  strong tusked-vanguard              rare      95% band [52, 75] | 4/8 c0 devour
+  strong cave-olm                     common    98% band [35, 60] | 3/8 c0 keenSense,regen,stem
+  strong aye-aye-prowler              common    99% band [35, 60] | 3/8 c0 backstab,expose
+  strong prospector-mole              common    99% band [35, 60] | 3/10 c0 excavate,triggers
+  strong spectral-tarsier             common    99% band [35, 60] | 3/10 c0 nocturnal,ambush
+  strong hoatzin                      uncommon  100% band [45, 68] | 3/8 c0 flying,intimidate,boomerang
+  weak   thunder-lizard               epic      0% band [62, 87] | 7/20 c3 electricity,earthquake
+  weak   cuttlefish-illusionist       common    17% band [35, 60] | 3/6 c1 tide,stealth
+  weak   leaf-chameleon               uncommon  18% band [45, 68] | 3/8 c1 stealth,reach
+  weak   leafy-sea-dragon             uncommon  21% band [45, 68] | 3/10 c1 stealth
+  weak   roe-deer                     uncommon  22% band [45, 68] | 2/7 c1 stealth
+  weak   glasswing-butterfly          rare      28% band [52, 75] | 3/9 c1 stealth
+  weak   pale-oryx                    uncommon  32% band [45, 68] | 2/10 c1 dry,pierce,desperado
+  weak   border-collie                uncommon  33% band [45, 68] | 3/14 c1 guardian,triggers
+  weak   compost-grub                 common    33% band [35, 60] | 1/5 c0 foraging
+  weak   cypress-root-lurker          common    33% band [35, 60] | 2/11 c1 guardian,strangle
+  weak   roosevelt-elk                uncommon  36.2% band [45, 68] | 4/11 c2 overwhelm
+  weak   mantis-shrimp                rare      38.3% band [52, 75] | 4/12 c2 stunOnHit,pierce
+  weak   musk-ox-matriarch            uncommon  38.3% band [45, 68] | 4/14 c2 guardian,armor
+  weak   electric-ray                 uncommon  42% band [45, 68] | 2/7 c1 tide,electricity,thorns
+  weak   coral-polyp-colony           uncommon  43% band [45, 68] | 0/14 c0 tide,thorns,regen
+  weak   scree-goat                   uncommon  43% band [45, 68] | 4/12 c1 pounce,smokeBomb
+  weak   willow-o-wisp                uncommon  43% band [45, 68] | 2/9 c1 nocturnal,evasive
+  weak   conger-eel                   uncommon  44% band [45, 68] | 2/6 c1 tide,bleed,onDeathSpawn
+  weak   fumarole-ibex                rare      44% band [52, 75] | 3/10 c1 pounce,mountainClimber,loyal
+  weak   kamchatka-bear               veryrare  44.7% band [56.00000000000001, 80] | 4/16 c2 pounce,siege
+  weak   lone-grey-wolf               veryrare  55% band [56.00000000000001, 80] | 5/12 c1 ambush

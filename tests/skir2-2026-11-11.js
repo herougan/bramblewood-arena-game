@@ -45,7 +45,12 @@ const CM1 = J('docs/design/cardmap1-2026-11-30.json'), cm1 = {}; for (let k = 0;
 // 2026-12-03 (TESTFIX23): after CARDMAP1, packages swap single cards with a dated map-pools.json note (BIOAUDIT1, NEWCARDS4, REWFIX1 from 12-02): an add such
 // a note swaps off its map is off its list (NEWCARDS4: Stalactite Golem -> Woodpecker Finch on m3)
 const SWAPPED = {}; J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\d\d-\d\d) ([A-Z][A-Z0-9-]*) (\S+) \(Map \d+\) \w+: (\S+) -> (\S+)/)).filter(x => x && x[1] >= '2026-12-02').forEach(x => { SWAPPED[x[3] + ' ' + x[4]] = x[2]; });
+// 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56 "assign the cards ... assign to skirmishes"): the SKMAP1 plans (docs/design/skmap1/plan-*.json, lists.<map>.add / del) re-wrote
+// Maps 0-40 after CARDMAP1: an add a plan takes off is off its list, an add a plan puts on is on it
+const SKM = {}; fs.readdirSync(path.join(ROOT, 'docs/design/skmap1')).filter(f => /^plan-.*\.json$/.test(f)).sort().forEach(f => { const pl = J('docs/design/skmap1/' + f);
+  Object.entries(pl.lists || {}).forEach(([m, ch]) => { (ch.del || []).forEach(id => { SKM[m + ' ' + id] = 'off'; }); (ch.add || []).forEach(id => { SKM[m + ' ' + id] = 'on'; }); }); });
 for (const [mid, adds] of Object.entries(ADDS)) for (const [id, x] of Object.entries(adds)) {
+  if (SKM[mid + ' ' + id]) { ok((pools[mid] ? pools[mid].cards : []).includes(id) === (SKM[mid + ' ' + id] === 'on'), `${mid}: ${id} is ${SKM[mid + ' ' + id]} its list (SKMAP1 plan)`); continue; }
   if (cm1[mid] && !cm1[mid].includes(id)) { ok(!(pools[mid] ? pools[mid].cards : []).includes(id), `${mid}: ${id} is off its list (CARDMAP1)`); continue; }
   if (SWAPPED[mid + ' ' + id]) { ok(!(pools[mid] ? pools[mid].cards : []).includes(id), `${mid}: ${id} is off its list (${SWAPPED[mid + ' ' + id]} swapped it, dated note)`); continue; }
   if (l1(mid) && (l1(mid).dropped || []).includes(id)) { ok(!(pools[mid].cards || []).includes(id), `${mid}: ${id} is off its list (LIST1 dropped it)`); continue; }

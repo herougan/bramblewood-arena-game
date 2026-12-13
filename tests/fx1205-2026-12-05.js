@@ -48,7 +48,9 @@ const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
 // Map 17's 17-8 (as VFX6), then our own units: window.__board(mine, theirs) lays them out and renders; each call makes new units (new uids), so the
 // once-a-fight sets (keyed by uid) start empty for them
-const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
+// 2026-12-10 (RDTEST): no card carries Sun-shy since the redesign (RD34: no SKDIST3 home on Maps 0-40; the Aye-aye Prowler lost it): the scene's Aye-aye gets it
+// back page-side as a live edit (its old kit), before the match builds its defs; the look is the skill's, not the card's
+const OPEN = `(async()=>{ adminModeEnabled = true; liveCards['aye-aye-prowler'] = Object.assign({}, CARD_DEFS_BASELINE['aye-aye-prowler'], {effects: Object.assign({}, CARD_DEFS_BASELINE['aye-aye-prowler'].effects, {sunshy: true})}); invalidateCardDefs(); switchTab('play'); startConquestMatch('m6', '17-8'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   window.__board = async(mine, theirs)=>{ const m = matchState, e = m.engine; m.resolving = true; const uids = {};
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });

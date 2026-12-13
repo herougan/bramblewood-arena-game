@@ -1,0 +1,63 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-13T03:09:18.975Z",
+ "finished": "2026-12-13T03:10:18.147Z",
+ "durationSec": 59.2,
+ "args": [
+  "--skills",
+  "dry=1",
+  "--fights",
+  "200,400",
+  "--force"
+ ],
+ "head": "71258a0dc",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "c28c6aac45e2",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "dry=1"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 1,
+  "fights saved": 200,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "dry=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.2646 [0.1179, 0.7] at 200 fights, price on carriers 4"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "dry=1",
+   "why": "over-priced: worth 0.2646 against 4 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-13-1109.json"
+}

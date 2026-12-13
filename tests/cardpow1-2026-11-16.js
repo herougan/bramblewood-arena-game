@@ -53,7 +53,9 @@ ok(rp['farm-dog'] && rp['farm-dog'].power && Number.isFinite(rp['farm-dog'].powe
 // ---- the build: the editor's CARD_POWER has a number for every playable card, centred on the Maps 0-20 median
 ok(/r\.get\("scope"\) != "extra"/.test(read('assemble_arena.py')), 'the editor\'s zero is the Maps 0-20 median');
 if (fs.existsSync(path.join(ROOT, 'index.html'))) {
-  const html = read('index.html'), i = html.indexOf('const CARD_POWER = '), j = i < 0 ? -1 : html.indexOf(';\n', i);
+  // 2026-12-12 (SKMAP1-CARDS): since PERF1205d the built page's app block is the external script index.html names (bwAppBlock, assets/js/app.<hash>.js), as
+  // tests/review1 reads it; CARD_POWER is looked for in the page and that script (was: the page's inline text only, so the check read "missing" after the split)
+  const page = read('index.html'), m = page.match(/id="bwAppBlock" src="([^"]+)"/), html = page + (m ? read(m[1]) : ''), i = html.indexOf('const CARD_POWER = '), j = i < 0 ? -1 : html.indexOf(';\n', i);
   let cpb = null; try { cpb = JSON.parse(html.slice(i + 'const CARD_POWER = '.length, j)); } catch (e) { cpb = null; }
   ok(cpb && cpb.wr, 'index.html: CARD_POWER present');
   const miss = cpb && cpb.wr ? playable.filter(c => rows[c.id] && Number.isFinite(rows[c.id].winRate) && !Number.isFinite(cpb.wr[c.id])) : playable;

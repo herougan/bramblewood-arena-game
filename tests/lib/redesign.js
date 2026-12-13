@@ -87,5 +87,19 @@ function bandTierOf(mapId) {
   const unlock = id => { const m = byId(id); if (!m) return null; if (!m.sub) return G.mapNumberOf(id); const a = m.entry && m.entry.afterMapCleared; return Math.max(G.mapNumberOf(id) || 0, a ? unlock(a) || 0 : 0); };
   const n = unlock(mapId); return n == null ? null : n <= 6 ? 1 : n <= 13 ? 2 : n <= 20 ? 3 : 4;
 }
-module.exports = { redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo, skillShapedTo, bandTierOf,
+// 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56 "assign the cards, redesign, balance"): the 0-40 skill plan swapped skills on ~245 cards, each with a dated
+// line "2026-12-12 (SKMAP1-CARDS, ...): <why> (effects {before} -> {after})". skmap1Swapped(id, key): that line took `key` off the card (it held it before,
+// not after) and the card holds none of it now, so a pin on that skill reads the plan's line; skmap1Line(id) the line's {before, after, why}.
+function skmap1Lines(idOrCard) {
+  const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard, note = (c && c.creatorNote) || '', out = [];
+  let i = 0; while ((i = note.indexOf('(SKMAP1-CARDS, owner 12-12 01:56): ', i)) >= 0) {
+    const e = note.indexOf('(effects ', i); if (e < 0) break; const objAt = k => { let d = 0, j = k; for (; j < note.length; j++) { if (note[j] === '{') d++; else if (note[j] === '}' && !--d) break; } return [note.slice(k, j + 1), j + 1]; };
+    try { const [b, j1] = objAt(e + 9), [a, j2] = objAt(note.indexOf('{', j1)); out.push({ before: JSON.parse(b), after: JSON.parse(a), why: note.slice(i + 34, e).trim() }); i = j2; } catch (err) { i = e + 9; } }
+  return out;
+}
+function skmap1Swapped(idOrCard, key) {
+  const c = typeof idOrCard === 'string' ? BY_ID[idOrCard] : idOrCard; if (!c) return false;
+  return skmap1Lines(c).some(l => key in l.before && !(key in l.after)) && !(key in (c.effects || {}));
+}
+module.exports = { skmap1Lines, skmap1Swapped, redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo, skillShapedTo, bandTierOf,
   restatedTo, poolList, oldName, biomeMoved };

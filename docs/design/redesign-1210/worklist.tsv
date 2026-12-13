@@ -1,0 +1,502 @@
+Card id	Name	Animal	Kind	Owner card	Current map(s)	New map	Biome fit	Current skills	Target skills	Role	Action	Notes
+ant-scout	Ant Scout	ant	starter	y	0, 19 · decks 0, 19	0 (m1)	your sheet	swarm	swarm	wall	keep	owner card: his skills stay, numbers only
+chipmunk-forager	Chipmunk	chipmunk	starter	y	0, 19 · decks 0, 19	0 (m1)	your sheet	foraging 1 (later)	foraging 1	engine	keep	owner card: his skills stay, numbers only
+cottontail	Cottontail	rabbit	starter	y	0, 0a, 2 · special 1* · decks 0, 1, 2	0 (m1)	list (BIOME2 / CARDMAP1)	vanilla	vanilla	pressure	keep	owner card: his skills stay, numbers only
+crossed-eyes	Rock Pigeon	pigeon	starter	y	0, 0a · decks 0	0 (m1)	list (BIOME2 / CARDMAP1)	vanilla	vanilla	pressure	keep	owner card: his skills stay, numbers only
+duck-paddler	Duck Paddler	duck	starter	y	0, 3, 4, 13 · decks 0, 3, 4, 13, 25	0 (m1)	list (BIOME2 / CARDMAP1)	tide (later)	tide	value	keep	owner card: his skills stay, numbers only
+duckling	Duckling	duck	baby	y	0, 0a	0 (m1)	your sheet	diurnal 1 (later)	diurnal 1	pressure	keep	owner card: his skills stay, numbers only
+earthworm	Earthworm	earthworm	starter	y	0, 0a, 8, 9a, 11 · decks 0, 0a, 8, 9a, 11	0 (m1)	list (BIOME2 / CARDMAP1)	regen 1 (later)	Heal {self} (Regenerate)	wall	keep	owner card: his skills stay, numbers only
+elder-willow	Elder Willow	heron	enemy-only	n	- · special 0* · decks 0	0 (m1)	list (BIOME2 / CARDMAP1)	guardian	(replace)	wall	redesign	guardian premieres on 1 (card on 0)
+farm-dog	Farm Dog	dog	base	n	0, 11, 21 · decks 0, 11, 21, 25	0 (m1)	your sheet	vanilla	vanilla	value	keep	
+honey-bee	Honey Bee	honey bee	starter	y	0 · decks 0	0 (m1)	your sheet	flying (later); diurnal 1 (later)	flying; diurnal 1	wall	keep	owner card: his skills stay, numbers only
+house-cat	House Cat	cat	base	y	0 · decks 0	0 (m1)	your sheet	vanilla	vanilla	value	keep	owner card: his skills stay, numbers only
+pond-trout	Brown Trout	trout	starter	y	0, 0a · decks 0, 0a	0 (m1)	your sheet	vanilla	vanilla	pressure	keep	owner card: his skills stay, numbers only
+rabbit-kit	Rabbit Kit	rabbit	baby	n	0	0 (m1)	list (BIOME2 / CARDMAP1)	evasive; hatchling (later)	evasive; hatchling	engine	keep	
+silver-minnow	Minnow	minnow	starter	y	0, 0a · decks 0	0 (m1)	list (BIOME2 / CARDMAP1)	tide (later)	tide	pressure	keep	owner card: his skills stay, numbers only
+thorn-shrike	Thorn Shrike	shrike	enemy-only	n	- · special 0* · decks 0	0 (m1)	list (BIOME2 / CARDMAP1)	flying; pounce 4; bleed 1 (later)	flying; (replace); (replace)	pressure	redesign	pounce premieres on 5 (card on 0) · bleed premieres on 6 (card on 0)
+worker-ant	Wood Ant	ant	starter	y	0, 0a, 19 · decks 0a, 19	0 (m1)	list (BIOME2 / CARDMAP1)	On Strike drawCard	On Strike drawCard	engine	keep	owner card: his skills stay, numbers only
+bee-forager	Bee Forager	bee	starter	y	1 · decks 1	1 (mf)	your sheet	flying; nursing 1	flying; Heal {ally}	support	keep	owner card: his skills stay, numbers only
+bee-sentry	Bee Sentry	bee	starter	y	1 · decks 1	1 (mf)	list (BIOME2 / CARDMAP1)	flying; poison 1 (later)	flying; Venomous	pressure	keep	owner card: his skills stay, numbers only
+bramble-sprout	Bramble Sprout	hedgehog	base	y	1, 11, 17 · decks 1	1 (mf)	list (BIOME2 / CARDMAP1)	thorns 2	thorns 2	value	keep	owner card: his skills stay, numbers only
+chipmunk-cavalry	Chipmunk Cavalry	chipmunk	base	y	1, 2, 5 · decks 1, 2, 5	1 (mf)	list (BIOME2 / CARDMAP1)	guardian; inspiring 1 (later)	guardian; inspiring 1	support	keep	owner card: his skills stay, numbers only
+cricket-drummer	Field Cricket	cricket	base	y	1, 11 · decks 1	1 (mf)	your sheet	inspiring 1	inspiring 1	support	keep	owner card: his skills stay, numbers only
+dormouse	Dormouse	dormouse	base	y	1, 2, 23 · decks 1, 2	1 (mf)	your sheet	foraging 1; nocturnal	foraging 1; nocturnal	engine	keep	owner card: his skills stay, numbers only
+hedgehog-scout	Hedgehog Scout	hedgehog	base	n	1, 25/muc · decks 1	1 (mf)	your sheet	thorns 1	thorns 1	wall	keep	
+hedgerow-shrew	Common Shrew	shrew	base	y	1, 3, 9 · decks 1, 9, 25	1 (mf)	your sheet	foraging 1	foraging 1	engine	keep	owner card: his skills stay, numbers only
+jackrabbit-sprinter	Jackrabbit Sprinter	hare	enemy-only	n	- · special 1* · decks 1, 9	1 (mf)	list (BIOME2 / CARDMAP1)	speed	(replace)	value	redesign	speed premieres on 2 (card on 1)
+meadow-rabbit	Meadow Rabbit	rabbit	starter	y	- · special 1*, 2* · decks 0a, 1, 2	1 (mf)	list (BIOME2 / CARDMAP1)	nursing 1 (later)	Heal {ally}	support	keep	owner card: his skills stay, numbers only
+opossum-faker	Virginia Opossum	rat	special	n	1, 24 · decks 1	1 (mf)	your sheet	thanatosis; guardian (later)	thanatosis; guardian	wall	keep	
+robin-redbreast	Robin Redbreast	robin	base	y	1, 2, 3 · decks 2, 3	1 (mf)	your sheet	flying; diurnal 2	flying; diurnal 2	pressure	keep	owner card: his skills stay, numbers only
+slow-worm	Slow-worm	slow-worm	special	y	1, 24 · decks 1	1 (mf)	list (BIOME2 / CARDMAP1)	slow; thanatosis (later)	slow; thanatosis	value	keep	owner card: his skills stay, numbers only
+soldier-ant	Soldier Ant	ant	base	y	1 · decks 1	1 (mf)	list (BIOME2 / CARDMAP1)	vanilla	vanilla	value	keep	owner card: his skills stay, numbers only
+spitfire-sawfly-grubs	Spitfire Grub	caterpillar	base	n	1, 24 · decks 1, 24	1 (mf)	list (BIOME2 / CARDMAP1)	thorns 1; guardian (later)	thorns 1; guardian	wall	keep	
+terrier-pup	Terrier Pup	dog	base	y	1, 9 · decks 1, 9	1 (mf)	list (BIOME2 / CARDMAP1)	guardian	guardian	wall	keep	owner card: his skills stay, numbers only
+thistle-baron	The Thistle Baron	badger	enemy-only	n	- · decks 1	1 (mf)	deck only	thorns 2	thorns 2	value	keep	road decks only
+NEW-2-skylark	Skylark	skylark	base	n	-	2 (mq)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Skylark"" on 2 · concept: Flying + Swift; sings rising over the clover (optional on your sheet)"
+buck-brawler	Buck Brawler	rabbit	base	n	2 · decks 2	2 (mq)	your sheet	overwhelm	swift	pressure	redesign	Stampede premieres on 9 (card on 2) · carries Map 2's premiere swift (SKDIST3)
+field-crow	Hooded Crow	crow	base	n	2 · decks 2	2 (mq)	your sheet	flying; plunder	flying; plunder	pressure	keep	
+field-mouse	Field Mouse	mouse	base	y	2 · decks 2	2 (mq)	your sheet	plunder; pickpocket (later)	plunder; Plunder {gear}	value	keep	owner card: his skills stay, numbers only · family rename only (SKDIST3-1)
+jay-pilferer	Eurasian Jay	jay	base	n	2	2 (mq)	your sheet	plunder	plunder	value	keep	
+land-tiller	Land Tiller	mouse	base	n	2, 9 · decks 2, 9	2 (mq)	list (BIOME2 / CARDMAP1)	foraging 1	foraging 1	engine	keep	
+lucky-hopper	Lucky Hopper	rabbit	base	n	2 · decks 2	2 (mq)	list (BIOME2 / CARDMAP1)	⬆️ drawCard; guardian	⬆️ drawCard; guardian	engine	keep	
+puddle-skimmer	Pond Skater	pond skater	base	y	2 · decks 2	2 (mq)	list (BIOME2 / CARDMAP1)	speed	speed	value	keep	owner card: his skills stay, numbers only
+red-backed-salamander	Red-backed Salamander	salamander	base	y	2 · decks 2	2 (mq)	list (BIOME2 / CARDMAP1)	nursing 2	Heal {ally}	support	keep	owner card: his skills stay, numbers only
+rodent-king	Rodent King	mouse	base	n	2 · decks 2, 9	2 (mq)	list (BIOME2 / CARDMAP1)	foraging 1; guardian	foraging 1; guardian	engine	keep	
+springtail-hopper	Springtail	springtail	base	n	2 · decks 2	2 (mq)	your sheet	swarm	swarm	wall	keep	
+anvil-thrush	Song Thrush	thrush	base	n	3, 9, 25, 26 · decks 3, 9, 25, 26	3 (mb)	list (BIOME2 / CARDMAP1)	flying; pierce 3	flying; pierce 3	pressure	keep	
+collector-urchin	Collector Urchin	sea urchin	base	n	3	3 (mb)	list (BIOME2 / CARDMAP1)	tide; armor 1; thorns 1 (later)	tide; armor 1; thorns 1	wall	keep	
+conch-crawler	Conch	conch	base	y	3, 13, 14 · decks 3, 13	3 (mb)	list (BIOME2 / CARDMAP1)	tide; armor 1; shield 2	tide; armor 1; shield 2	value	keep	owner card: his skills stay, numbers only
+conch-herald	Conch Herald	hermit crab	base	y	3, 5 · decks 3	3 (mb)	list (BIOME2 / CARDMAP1)	tide; inspiring 2	tide; inspiring 2	support	keep	owner card: his skills stay, numbers only
+driftwood-crab	Driftwood Crab	crab	base	y	3, 8a, 12, 31 · decks 3, 8a	3 (mb)	list (BIOME2 / CARDMAP1)	armor 1; On Struck gain	armor 1; On Struck gain	engine	keep	owner card: his skills stay, numbers only
+gull-thief	Herring Gull	gull	base	y	0a, 3, 5, 8a · decks 0a, 3, 5, 8a, 25	3 (mb)	your sheet	flying; On Strike gain	flying; On Strike gain	engine	keep	owner card: his skills stay, numbers only
+limpet-clinger	Limpet	limpet	base	y	3, 5, 8a, 23 · decks 3, 5, 8a	3 (mb)	list (BIOME2 / CARDMAP1)	tide; armor 2	tide; armor 2	wall	keep	owner card: his skills stay, numbers only
+old-shell	The Old Shell	sea turtle	enemy-only	y	- · special 3* · decks 3	3 (mb)	list (BIOME2 / CARDMAP1)	armor 2; leader; guardian	armor 2; leader (fight leader flag); guardian	support	keep	owner card: his skills stay, numbers only · road decks only
+open-ocean-hermit-crab	Hermit Crab	hermit crab	base	y	3, 8a · decks 3, 8a	3 (mb)	your sheet	tide; armor 1; shield 1	tide; armor 1; shield 1	wall	keep	owner card: his skills stay, numbers only
+oystercatcher	Oystercatcher	oystercatcher	base	y	3 · decks 3	3 (mb)	your sheet	flying; pierce 3	flying; pierce 3	wall	keep	owner card: his skills stay, numbers only
+purple-sea-urchin	Purple Sea Urchin	sea urchin	base	n	-	3 (mb)	your sheet	tide; thorns 1; foraging 1 (later)	tide; thorns 1; foraging 1	engine	move	your 12-08 sheet lists it on 3 (matched by name)
+rock-pool-starfish	Common Starfish	starfish	base	y	3, 8a, 23 · decks 3	3 (mb)	your sheet	tide; diurnal 2; regen 1	tide; diurnal 2; Heal {self} (Regenerate)	value	keep	owner card: his skills stay, numbers only
+salvager-hermit-crab	Salvager Hermit Crab	hermit crab	enemy-only	n	- · special 3* · decks 3	3 (mb)	list (BIOME2 / CARDMAP1)	armor 1; ⬆️ gain	armor 1; ⬆️ gain	engine	keep	road decks only
+sea-turtle-elder	Green Sea Turtle	sea turtle	base	y	3, 14, 15, 31/mjd · decks 3, 14, 15, 31	3 (mb)	your sheet	tide; armor 1; inspiring 1	tide; armor 1; inspiring 1	support	keep	owner card: his skills stay, numbers only
+tide-pool-crab	Tide Pool Crab	crab	base	y	3 · decks 3	3 (mb)	list (BIOME2 / CARDMAP1)	tide; armor 1; shield 3	tide; armor 1; shield 3	value	keep	owner card: his skills stay, numbers only
+beaver-builder	Beaver	beaver	base	n	4 · decks 4	4 (mp)	your sheet	guardian; pierce 3	guardian; pierce 3	wall	keep	
+beaver-lumberjack	Beaver Lumberjack	beaver	base	y	4, 13, 25 · decks 4, 13, 25	4 (mp)	list (BIOME2 / CARDMAP1)	delivery 1; pierce 3	delivery 1; pierce 3	engine	keep	owner card: his skills stay, numbers only
+grass-snake	Grass Snake	grass snake	special	y	4, 10, 11, 13 · decks 4	4 (mp)	list (BIOME2 / CARDMAP1)	thanatosis; slow; tide	thanatosis; slow; tide	value	keep	owner card: his skills stay, numbers only
+lodge-engineer	Lodge Engineer	beaver	base	n	4 · decks 4	4 (mp)	list (BIOME2 / CARDMAP1)	delivery 1	delivery 1	engine	keep	
+lotus-frog	Green Frog	frog	base	n	4	4 (mp)	your sheet	reach; evasive	reach; evasive	value	keep	
+muskrat-reedgatherer	Muskrat	muskrat	base	n	4, 6, 14a · decks 4, 6, 14a	4 (mp)	your sheet	delivery 1	delivery 1	engine	keep	
+old-sturgeon	Sturgeon	sturgeon	base	y	4, 25/muc, 31/mjd · decks 4, 31	4 (mp)	your sheet	tide; armor 2; overwhelm	tide; armor 2; overwhelm [owner skill; premieres 9]	pressure	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill overwhelm premieres on 9: move the card to 9+ or ask
+pond-algae	Pond Algae	algae	base	y	4, 7, 13 · decks 4, 7, 9b, 13, 25	4 (mp)	list (BIOME2 / CARDMAP1)	bloomCopy	bloomCopy [owner skill; premieres 8]	engine	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill bloomCopy premieres on 8: move the card to 8+ or ask
+raft-spider	Raft Spider	raft spider	base	n	4, 6, 21 · decks 4, 6, 21	4 (mp)	your sheet	tide; poison 1; reach (later)	tide; Venomous; reach	pressure	keep	
+riverworks-bastion	Riverworks Bastion	beaver	base	y	4 · decks 4	4 (mp)	list (BIOME2 / CARDMAP1)	guardian; armor 1; rampart (later)	guardian; armor 1; Guardian {bramble}	wall	keep	owner card: his skills stay, numbers only · family rename only (SKDIST3-1)
+water-shrew	Water Shrew	shrew	base	y	4 · decks 4	4 (mp)	list (BIOME2 / CARDMAP1)	nocturnal 1; pounce 1 (later); poison 1 (later)	nocturnal 1; pounce 1 [owner skill; premieres 5]; Venomous	wall	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill pounce premieres on 5: move the card to 5+ or ask · budget: over band
+water-vole	Water Vole	vole	base	n	4 · decks 4	4 (mp)	your sheet	tide; evasive	tide; evasive	value	keep	
+beachcomber-sanderling	Sanderling	sanderling	base	y	5 · decks 5	5 (mc)	list (BIOME2 / CARDMAP1)	foraging 1; delivery 1	foraging 1; delivery 1	engine	keep	owner card: his skills stay, numbers only
+cormorant	Cormorant	cormorant	base	y	5, 23 · decks 5, 25	5 (mc)	your sheet	tide; flying; diurnal 1; pierce 3 (later)	tide; flying; diurnal 1; pierce 3	pressure	keep	owner card: his skills stay, numbers only
+eagle-sharpshooter	Quivered Eagle	eagle	base	y	0a, 5, 25, 40, 40/mx · decks 0a, 5	5 (mc)	list (BIOME2 / CARDMAP1)	flying; arrow 3	flying; arrow 3	pressure	keep	owner card: his skills stay, numbers only
+gannet-nestweaver	Northern Gannet	gannet	base	y	5, 25 · decks 5, 25	5 (mc)	your sheet	flying; On Healed gain	flying; On Healed gain	engine	keep	owner card: his skills stay, numbers only
+grey-seal-bull	Grey Seal	grey seal	base	n	5	5 (mc)	your sheet	tide; guardian; regen 1	tide; guardian; Heal {self} (Regenerate)	wall	keep	
+hawk-arrowkeeper	Hawk Arrowkeeper	hawk	enemy-only	y	- · special 5* · decks 5, 25	5 (mc)	list (BIOME2 / CARDMAP1)	flying; diurnal; arrow 2; dogfighter 1	flying; diurnal; arrow 2; dogfighter 1 [owner skill; premieres 12]	pressure	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill dogfighter premieres on 12: move the card to 12+ or ask
+kittiwake-flock	Kittiwake	kittiwake	base	y	5, 13, 25, 25/muc · decks 5, 13, 25	5 (mc)	your sheet	flying; guardian; swarm	flying; guardian; swarm	wall	keep	owner card: his skills stay, numbers only
+peak-condor	Peak Condor	condor	base	y	5, 25, 25/muc, 26, 27, 38 · decks 5, 25, 26, 27, 38	5 (mc)	list (BIOME2 / CARDMAP1)	arrow 2; flying; pounce 2	arrow 2; flying; pounce 2	pressure	keep	owner card: his skills stay, numbers only
+peregrine-stooper	Peregrine Falcon	peregrine falcon	base	y	5, 25, 25/muc, 26 · decks 5, 25	5 (mc)	your sheet	flying; speed; pounce 1	flying; speed; pounce 1	pressure	keep	owner card: his skills stay, numbers only
+puffin-diver	Atlantic Puffin	puffin	base	y	5, 21, 25/muc · decks 5, 21, 25	5 (mc)	your sheet	tide 2; pierce 3; guardian (later)	tide 2; pierce 3; guardian	wall	keep	owner card: his skills stay, numbers only
+razorbill	Razorbill	razorbill	base	n	5, 25/muc · decks 5, 25	5 (mc)	your sheet	flying; speed	flying; speed	value	keep	
+shell-drop-gull	Shell-drop Gull	gull	base	n	5 · decks 5, 25	5 (mc)	list (BIOME2 / CARDMAP1)	flying; arrow 1	flying; arrow 1	pressure	keep	
+anhinga-spearbird	Anhinga	anhinga	base	y	6, 12 · decks 6, 9b, 10, 12	6 (mw)	your sheet	tide; pierce 6; reach	tide; pierce 6; reach	pressure	keep	owner card: his skills stay, numbers only
+caiman-hatchling	Caiman Hatchling	caiman	baby	n	6	6 (mw)	list (BIOME2 / CARDMAP1)	pounce 1; hatchling (later)	pounce 1; hatchling	engine	keep	
+cottonmouth-matriarch	Cottonmouth	cottonmouth	base	n	6, 14a · decks 6	6 (mw)	your sheet	⬆️ poison; poison 1 (later)	⬆️ poison; Venomous	pressure	keep	
+crocodile-ambusher	Nile Crocodile	crocodile	base	y	6, 7, 9b, 14a, 17, 40 · decks 6, 7, 9b, 14a, 17, 40	6 (mw)	your sheet	bleed 1; ambush 4	bleed 1; ambush 4	pressure	retune	owner card: his skills stay, numbers only · budget: over band
+cypress-root-lurker	Black Caiman	caiman	base	y	6, 7, 8, 14a · decks 6, 7, 8, 14a	6 (mw)	your sheet	guardian; strangle 3	guardian; strangle 3 [owner skill; premieres 7]	wall	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill strangle premieres on 7: move the card to 7+ or ask · budget: over band
+fire-ant-raft	Fire Ant	fire ant	base	y	6 · decks 6	6 (mw)	your sheet	tide; swarm; poison 1	tide; swarm; Venomous	pressure	keep	owner card: his skills stay, numbers only
+marsh-mallow-hare	Brown Hare	hare	base	y	6, 27 · decks 6	6 (mw)	list (BIOME2 / CARDMAP1)	cure 1	cure 1 [owner skill; premieres 15]	support	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill cure premieres on 15: move the card to 15+ or ask
+mudflat-godwit	Mudflat Godwit	godwit	enemy-only	n	- · special 6* · decks 6	6 (mw)	list (BIOME2 / CARDMAP1)	tide	tide	value	keep	road decks only
+mudpuppy	Mudpuppy	mudpuppy	base	y	6, 14a · decks 6	6 (mw)	list (BIOME2 / CARDMAP1)	tide; cure 1; guardian	tide; cure 1 [owner skill; premieres 15]; guardian	support	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill cure premieres on 15: move the card to 15+ or ask
+nutria-reedcutter	Nutria	nutria	base	y	6, 12, 14a · decks 6, 12, 14a	6 (mw)	your sheet	delivery 1	delivery 1	engine	keep	owner card: his skills stay, numbers only
+old-snapjaw	Old Snapjaw	crocodile	enemy-only	y	- · special 6* · decks 6	6 (mw)	list (BIOME2 / CARDMAP1)	armor 1; leader; pierce 3	armor 1; leader (fight leader flag); pierce 3	support	keep	owner card: his skills stay, numbers only · road decks only
+planarian-splitter	Planarian	flatworm	base	y	6, 8, 9a, 13, 25/muc · decks 6, 8, 9a, 13, 25	6 (mw)	list (BIOME2 / CARDMAP1)	regen 2	Heal {self} (Regenerate)	value	keep	owner card: his skills stay, numbers only
+swamp-alligator	American Alligator	alligator	base	y	6, 7, 9b, 14a · special 25*, 26* · decks 6, 7, 9b, 14a, 25	6 (mw)	your sheet	armor 2; bleed 1; intimidate 1	armor 2; bleed 1; intimidate 1 [owner skill; premieres 19]	control	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill intimidate premieres on 19: move the card to 19+ or ask
+alligator-gar	Alligator Gar	gar	base	y	7, 12 · decks 7, 12	7 (m8)	your sheet	tide; bleed 3; armor 1 (later)	tide; bleed 3; armor 1	pressure	keep	owner card: his skills stay, numbers only
+barrow-leech-bat	Common Vampire Bat	leech	base	n	7, 9, 31/mn, 40, 40/mx · decks 7, 31, 40	7 (m8)	your sheet	flying; parasite	flying; parasite	value	keep	
+booming-bittern	Eurasian Bittern	bittern	base	y	7, 12, 38 · decks 7	7 (m8)	your sheet	intimidate 2; enfeeble 1; nocturnal 2	intimidate 2 [owner skill; premieres 19]; enfeeble 1 [owner skill; premieres 23]; nocturnal 2	control	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill intimidate premieres on 19: move the card to 19+ or ask · owner skill enfeeble premieres on 23: move the card to 23+ or ask
+constrictor-coil	Burmese Python	python	base	y	7, 14a · decks 7, 14a, 40	7 (m8)	your sheet	strangle 1	strangle 1	control	keep	owner card: his skills stay, numbers only
+lamprey	Lamprey	lamprey	base	y	7, 8 · decks 7	7 (m8)	your sheet	sap	sap [owner skill; premieres 16]	value	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill sap premieres on 16: move the card to 16+ or ask
+matamata	Matamata	matamata turtle	base	n	7 · decks 7	7 (m8)	your sheet	pounce 1; armor 1	pounce 1; armor 1	pressure	keep	
+mosquito-cloud	Mosquito	mosquito	base	y	7, 18 · decks 7, 18	7 (m8)	list (BIOME2 / CARDMAP1)	flying; bleed 1; sap 1 (later)	flying; bleed 1; sap 1 [owner skill; premieres 16]	wall	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill sap premieres on 16: move the card to 16+ or ask
+myxozoan	Myxozoan	fish	base	n	-	7 (m8)	your sheet	parasite; swarm	parasite; swarm	value	move	your 12-08 sheet lists it on 7 (matched by name) · budget: over band
+peat-cutter-vole	Peat-cutter Vole	vole	base	n	7 · decks 7	7 (m8)	list (BIOME2 / CARDMAP1)	⬆️ gain; foraging 1	⬆️ gain; foraging 1	engine	keep	
+rot-swollen-carcass	Blowfly Maggots	maggot	base	n	7, 9a, 24 · decks 7, 9a, 24	7 (m8)	list (BIOME2 / CARDMAP1)	spawner; onDeathSpawn (later)	(replace); hatchling	engine	redesign	spawner premieres on 33 (card on 7) · onDeathSpawn premieres on 13 (card on 7)
+trident-caiman	Trident Caiman	caiman	base	n	7 · decks 7	7 (m8)	list (BIOME2 / CARDMAP1)	reach; pierce 3	reach; pierce 3	pressure	keep	
+venomlord-serpent	Gaboon Viper	viper	enemy-only	y	- · special 7* · decks 7	7 (m8)	list (BIOME2 / CARDMAP1)	immunity; guardian (later)	immunity [owner skill; premieres 38]; guardian	wall	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill immunity premieres on 38: move the card to 38+ or ask
+amber-cicada	Cicada	cicada	base	y	8, 10, 18 · decks 8	8 (mu)	list (BIOME2 / CARDMAP1)	sleepPowder 1; On Ready shield (later)	Powders {sleep}; On Ready shield	control	keep	owner card: his skills stay, numbers only · family rename only (SKDIST3-1)
+baby-horned-capybara	Capybara	capybara	base	n	8 · decks 8	8 (mu)	your sheet	thorns 1; On Ready buff	thorns 1; inspiring	support	redesign	trigger:buff premieres on 16 (card on 8)
+bog-behemoth	Bog Behemoth	frog	base	n	8 · decks 6, 8, 25	8 (mu)	list (BIOME2 / CARDMAP1)	guardian; On Ready buff; taunt	guardian; inspiring; (replace)	support	redesign	trigger:buff premieres on 16 (card on 8) · taunt premieres on 10 (card on 8)
+compost-grub	Chafer Grub	grub	baby	y	8, 9a, 25/muc · special 1*	8 (mu)	list (BIOME2 / CARDMAP1)	foraging 1; hatchling (later)	foraging 1; hatchling	engine	retune	owner card: his skills stay, numbers only · budget: over band
+corpse-flower-beetle	Burying Beetle	beetle	base	y	8, 31 · decks 8, 25, 31	8 (mu)	your sheet	carrion 1; 💀 poison	carrion 1 [owner skill; premieres 11]; 💀 poison [owner skill; premieres 34]	wall	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill carrion premieres on 11: move the card to 11+ or ask · owner skill trigger:poison premieres on 34: move the card to 34+ or ask
+fire-salamander	Fire Salamander	salamander	base	n	8 · decks 8, 40	8 (mu)	skill off-biome (fire starts 20)	fireArrow 1; regen 2	Thorns {poison}; Heal {self} (Regenerate)	pressure	redesign	Arrow (Flaming) premieres on 20 (card on 8)
+fungus-gnat-cloud	Fungus Gnat	fungus gnat	base	y	8, 9a · decks 8, 9a, 25	8 (mu)	list (BIOME2 / CARDMAP1)	flying; poisonPowder 1; web 1	flying; poisonPowder 1; web 1 [owner skill; premieres 18]	control	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill web premieres on 18: move the card to 18+ or ask
+hawthorn-shieldbug	Hawthorn Shieldbug	shieldbug	base	y	8, 9a, 31 · decks 8, 9a, 25, 31	8 (mu)	list (BIOME2 / CARDMAP1)	guardian; armor 1	guardian; armor 1	wall	keep	owner card: his skills stay, numbers only
+leopard-slug	Leopard Slug	leopard slug	base	n	8, 9a · decks 8, 9a, 25	8 (mu)	your sheet	nocturnal 1; carrion 2	nocturnal 1; Heal {self} (Regenerate)	value	redesign	carrion premieres on 11 (card on 8)
+millipede-hauler	Millipede	millipede	base	n	8, 9a · decks 8	8 (mu)	your sheet	onDeathSpawn; armor 1 (later)	hatchling; armor 1	engine	redesign	onDeathSpawn premieres on 13 (card on 8)
+octopus-tactician	Common Octopus	octopus	special	n	8a · decks 8a	8 (mu)	your sheet	tide; octolash	tide; Cleave {Octolash}	value	keep	family rename only (SKDIST3-1)
+phoenix-mushrooms	Honey Fungus	mushroom	base	n	8, 11 · decks 8, 25	8 (mu)	your sheet	sleepPowder 1; bloomCopy	Powders {sleep}; bloomCopy	engine	keep	family rename only (SKDIST3-1)
+puffball-bombardier	Puffball	toad	base	y	8, 9a · decks 8, 9a, 25	8 (mu)	your sheet	poisonPowder 2; bloomCopy	poisonPowder 2; bloomCopy	engine	keep	owner card: his skills stay, numbers only
+raccoon-nightcrew	Raccoon Nightcrew	raccoon	base	n	8a · decks 8a	8 (mu)	your sheet	foraging 1; plunder	foraging 1; plunder	engine	keep	
+sleepless-shrew	Sleepless Shrew	shrew	enemy-only	n	- · special 8* · decks 8, 9a, 25	8 (mu)	list (BIOME2 / CARDMAP1)	nocturnal 1; poison 1	nocturnal 1; Venomous	pressure	keep	road decks only
+NEW-9-roe-deer	Roe Deer	roe deer	base	n	-	9 (mh)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Roe Deer"" on 9 · concept: Stealth + Evasive; slips through the glade"
+barkplate-beetle	Bark Beetle	bark beetle	base	n	9, 11, 19 · decks 9, 11, 19	9 (mh)	list (BIOME2 / CARDMAP1)	thorns 1; armor 1; recoil 1	thorns 1; armor 1; recoil 1	value	keep	
+bison-bulldozer	American Bison	bison	base	n	9, 25/muc · special 19* · decks 9, 19, 25	9 (mh)	your sheet	pounce 1; overwhelm; bulldoze 1 (later)	pounce 1; Stampede; drop Cleave {Bulldoze}	pressure	redesign	Cleave {Bulldoze} premieres on 18 (card on 9)
+bog-leech	Medicinal Leech	leech	base	n	9b · special 6* · decks 6, 9b, 14a	9 (mh)	list (BIOME2 / CARDMAP1)	sap 1	Heal {self} (Regenerate)	value	redesign	Leech premieres on 16 (card on 9)
+briarback-hedgehog	Briarback Hedgehog	hedgehog	base	n	9, 22 · decks 9, 22, 25	9 (mh)	your sheet	taunt; thorns 1	guardian; thorns 1	wall	redesign	taunt premieres on 10 (card on 9)
+clover-butterfly	Clouded Yellow	butterfly	base	n	9 · decks 9	9 (mh)	list (BIOME2 / CARDMAP1)	flying; nursing 1	flying; Heal {ally}	support	keep	
+cunning-vixen	Red Fox	fox	base	n	9, 17, 25/muc · decks 9, 25	9 (mh)	your sheet	stealth; pierce 3; evasive (later)	stealth; pierce 3; evasive	pressure	keep	
+fawn-scout	White-tailed Deer	deer	base	n	9, 25/muc · decks 9	9 (mh)	your sheet	stealth	stealth	wall	keep	
+fungal-colossus	Fungal Colossus	bear	base	n	9a, 25/muc · decks 9a	9 (mh)	your sheet	bloomCopy; guardian; onDeathSpawn (later)	bloomCopy; guardian; drop onDeathSpawn	engine	redesign	onDeathSpawn premieres on 13 (card on 9)
+gallery-orb-weaver	Orb-weaver Spider	orb-weaver spider	base	n	9, 19, 31, 31/mn · decks 9, 9a, 19, 25, 31	9 (mh)	your sheet	web 1; On Kill buff	strangle; inspiring	support	redesign	web premieres on 18 (card on 9) · trigger:buff premieres on 16 (card on 9)
+ladybird-guard	Ladybird	ladybird	base	n	9 · decks 9, 25	9 (mh)	list (BIOME2 / CARDMAP1)	poisonBarbs 1; guardian (later)	Thorns {poison}; guardian	wall	keep	family rename only (SKDIST3-1)
+meadow-frog	Meadow Frog	frog	base	y	9b · decks 9b	9 (mh)	list (BIOME2 / CARDMAP1)	tide	tide	pressure	keep	owner card: his skills stay, numbers only
+plague-gnat-cloud	Gnat	gnat	special	y	9a	9 (mh)	your sheet	poisonPowder 2; proliferate 1 (later)	poisonPowder 2; proliferate 1	control	keep	owner card: his skills stay, numbers only
+puddle-hopper	Puddle Hopper	frog	base	n	9b	9 (mh)	list (BIOME2 / CARDMAP1)	tide; intimidate 1; pierce 3	tide; thorns; pierce 3	control	redesign	intimidate premieres on 19 (card on 9)
+quarry-mole	European Mole	mole	base	n	9, 16, 31, 31/mn, 40/mx · decks 16	9 (mh)	list (BIOME2 / CARDMAP1)	foraging 2	foraging 2	engine	keep	
+quillguard	Porcupine	porcupine	base	n	9, 19, 25/muc, 37 · decks 9, 25	9 (mh)	your sheet	thorns 1; guardian; bulldoze 1 (later)	thorns 1; guardian; drop Cleave {Bulldoze}	wall	redesign	Cleave {Bulldoze} premieres on 18 (card on 9)
+rootworm-colony	Rootworm	worm	base	y	9a · decks 9a	9 (mh)	your sheet	poisonBarbs 1; 💀 poison	Thorns {poison}; 💀 poison [owner skill; premieres 34]	value	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill trigger:poison premieres on 34: move the card to 34+ or ask
+willow-o-wisp	Firefly	firefly	base	n	9b	9 (mh)	list (BIOME2 / CARDMAP1)	nocturnal 1; smokeBomb	nocturnal 1; evasive	value	redesign	smokeBomb premieres on 27 (card on 9)
+badger-lumberjack	Badger Lumberjack	badger	base	y	10, 17, 19 · decks 10, 17, 19, 25	10 (mr)	list (BIOME2 / CARDMAP1)	guardian; On Struck gain	guardian; On Struck gain	engine	keep	owner card: his skills stay, numbers only
+banana-slug	Banana Slug	snail	base	n	10 · decks 10, 25	10 (mr)	your sheet	slow; carrion 1; regen 1 (later)	slow; taunt; Heal {self} (Regenerate)	value	redesign	carrion premieres on 11 (card on 10) · carries Map 10's premiere taunt (SKDIST3)
+bear-cub	Bear Cub	bear	baby	n	10, 21	10 (mr)	your sheet	hatchling (later)	hatchling	engine	keep	
+beaver-feller	Beaver Feller	beaver	base	n	10 · decks 10, 25	10 (mr)	your sheet	On Kill gain; pierce 3	On Kill gain; pierce 3	engine	keep	
+grizzly-vanguard	Grizzly Vanguard	bear	base	n	10, 17, 21, 25/muc · decks 10, 17, 21, 25	10 (mr)	list (BIOME2 / CARDMAP1)	twinStrike; guardian	twinStrike; guardian	wall	keep	
+monarch-wingblade	Monarch Butterfly	monarch butterfly	base	n	10 · decks 10	10 (mr)	your sheet	flying; poison 1; poisonBarbs 2	flying; Venomous; Thorns {poison}	pressure	keep	family rename only (SKDIST3-1)
+pine-marten	Pine Marten	pine marten	base	n	10 · decks 10	10 (mr)	your sheet	pounce 3; pierce 3	pounce 3; pierce 3	pressure	keep	
+raven-scout	Raven Scout	raven	enemy-only	y	- · special 10* · decks 10	10 (mr)	list (BIOME2 / CARDMAP1)	flying; carnage 2	flying; carnage 2 [owner skill; premieres 17]	value	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill carnage premieres on 17: move the card to 17+ or ask
+redwood-woodpecker	Pileated Woodpecker	woodpecker	base	n	10 · decks 10	10 (mr)	your sheet	pierce 3	pierce 3	pressure	keep	
+roosevelt-elk	Roosevelt Elk	elk	base	n	10 · decks 10, 25	10 (mr)	your sheet	bulldoze 1; overwhelm	(replace); Stampede	pressure	redesign	Cleave {Bulldoze} premieres on 18 (card on 10)
+sergeant-bramblefox	Sergeant Bramblefox	fox	enemy-only	n	- · special 10* · decks 10	10 (mr)	list (BIOME2 / CARDMAP1)	pounce 2; plunder	pounce 2; plunder	pressure	keep	road decks only
+beetle-grunt	Beetle Grunt	beetle	base	n	11 · decks 11	11 (mo)	list (BIOME2 / CARDMAP1)	armor 1; swarm	armor 1; swarm	value	keep	
+carrion-fly-swarm	Carrion Fly	carrion fly	base	n	11 · decks 11	11 (mo)	list (BIOME2 / CARDMAP1)	flying; swarm; carrion 2	flying; swarm; carrion 2	value	keep	
+ent	Barn Owl	owl	base	n	11 · decks 11	11 (mo)	your sheet	flying; ⬆️ damage	flying; ⬆️ damage	value	keep	
+firetail-trickster	Firetail Trickster	fox	base	n	11 · decks 11	11 (mo)	list (BIOME2 / CARDMAP1)	pounce 1; evasive	pounce 1; evasive	pressure	keep	
+garden-tiger-moth	Garden Tiger Moth	moth	base	n	11 · decks 11	11 (mo)	your sheet	flying; nocturnal; poisonBarbs 1; illuminate (later)	flying; nocturnal; Thorns {poison}; illuminate	value	keep	family rename only (SKDIST3-1)
+glow-worm	Glow-worm	glow-worm	base	n	11, 31, 31/mn · decks 11, 31	11 (mo)	list (BIOME2 / CARDMAP1)	web 1; illuminate (later)	strangle; illuminate	control	redesign	web premieres on 18 (card on 11)
+hedgehog-herbalist	Hedgehog Matron	hedgehog	base	n	11, 14a · decks 11, 14a	11 (mo)	your sheet	⬆️ grantShield; thorns 2 (later)	⬆️ grantShield; thorns 2	value	keep	⬆️ grantShield: trigger form, check its action
+stoat-cutthroat	Stoat	stoat	base	n	11, 17, 25/muc, 38 · decks 11, 17, 25, 38	11 (mo)	your sheet	bleed 1; pierce 3; exploit 1 (later)	bleed 1; pierce 3; drop exploit	pressure	redesign	exploit premieres on 17 (card on 11)
+wolf-spider-mother	Wolf Spider	wolf spider	special	y	11, 25/muc, 31 · special 8* · decks 8, 25	11 (mo)	your sheet	brood 2; swarm	brood 2; swarm	value	retune	owner card: his skills stay, numbers only · budget: over band
+archerfish	Archerfish	archerfish	base	n	12 · decks 27	12 (mk)	your sheet	waterBolt 1; dogfighter 2	Water Bolt (Arrow kind); dogfighter 2	wall	keep	family rename only (SKDIST3-1)
+banded-sea-krait	Banded Sea Krait	sea krait	base	n	12, 25/muc · decks 12	12 (mk)	list (BIOME2 / CARDMAP1)	nocturnal; poison 2; evasive	nocturnal; Venomous; evasive	pressure	keep	
+electric-ray	Electric Ray	ray	base	n	12, 31/mjd · decks 12, 25	12 (mk)	your sheet	tide; electricity 2; daunt	tide; electricity 2; thorns	control	redesign	Daunt has no SKDIST3 home (RD0-1)
+fishing-cat	Fishing Cat	fishing cat	base	n	12, 18 · decks 12, 18	12 (mk)	your sheet	pounce 2; foraging 2	pounce 2; foraging 2	engine	keep	
+ironclaw-fiddler	Fiddler Crab	fiddler crab	special	n	12, 14 · decks 12, 25	12 (mk)	your sheet	tide; crabClaws; intimidate 2	tide; crabClaws; thorns	control	redesign	intimidate premieres on 19 (card on 12)
+leafy-sea-dragon	Leafy Sea Dragon	leafy sea dragon	base	n	12, 14, 24 · decks 12, 14, 25	12 (mk)	list (BIOME2 / CARDMAP1)	evasive; invisible 2 (later)	evasive; stealth	value	redesign	invisible has no SKDIST3 home on 0-40
+mangrove-kingfisher	Kingfisher	kingfisher	base	n	12, 25/muc · decks 12	12 (mk)	your sheet	flying; evasive; pounce 2	flying; evasive; pounce 2	pressure	keep	
+mangrove-manatee	Manatee	manatee	base	n	12, 25/muc · decks 12	12 (mk)	list (BIOME2 / CARDMAP1)	regen 2; guardian; tide	Heal {self} (Regenerate); guardian; tide	wall	keep	
+mangrove-monitor	Water Monitor	monitor lizard	base	n	12, 25/muc · decks 12, 25	12 (mk)	list (BIOME2 / CARDMAP1)	armor 2; 💀 poison	armor 2; Venomous	value	redesign	trigger:poison premieres on 34 (card on 12)
+mangrove-mudskipper	Mudskipper	mudskipper	base	n	12 · decks 12, 25	12 (mk)	your sheet	tide; evasive	tide; evasive; keenSense	pressure	redesign	carries Map 12's premiere keenSense (SKDIST3)
+proboscis-monkey	Proboscis Monkey	proboscis monkey	base	n	12, 18 · decks 18	12 (mk)	your sheet	tide; taunt	tide; taunt	wall	keep	
+great-skua	Great Skua	great skua	base	y	5 · decks 5, 25	12a (mk)	your sheet	flying; dogfighter 1; bleed 1 (later)	flying; dogfighter 1; bleed 1	pressure	move	owner card: his skills stay, numbers only · your 12-08 sheet lists it on 12a (matched by name) · in Map 5 road decks: the list move waits for the deck swap (decks stay in RD0)
+NEW-12a-brown-pelican	Brown Pelican	brown pelican	base	n	-	12a (new side map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Brown Pelican"" on 12a · concept: 👑 Slipstream (your sheet): your other flyers fly as Mach"
+NEW-12a-magnificent-frigatebird	Magnificent Frigatebird	magnificent frigatebird	base	n	-	12a (new side map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Magnificent Frigatebird"" on 12a · concept: Flying + Plunder; steals catches in flight"
+NEW-12a-red-billed-tropicbird	Red-billed Tropicbird	red-billed tropicbird	base	n	-	12a (new side map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Red-billed Tropicbird"" on 12a · concept: Flying + Swift"
+NEW-12a-red-footed-booby	Red-footed Booby	red-footed booby	base	n	-	12a (new side map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Red-footed Booby"" on 12a · concept: Flying + Pounce; plunge-dives"
+conger-eel	Conger Eel	eel	base	n	13 · decks 13	13 (m2)	list (BIOME2 / CARDMAP1)	tide; evasive; bleed 2	tide; evasive; bleed 2	pressure	keep	
+dolphin-knight	Helmeted Dolphin	dolphin	base	y	13, 14, 31/mjd · decks 13, 14, 25, 31	13 (m2)	list (BIOME2 / CARDMAP1)	tide 2; guardian; pierce 3	tide 2; guardian; pierce 3	wall	keep	owner card: his skills stay, numbers only
+drowned-matriarch	The Drowned Matriarch	octopus	enemy-only	y	- · special 13* · decks 13	13 (m2)	list (BIOME2 / CARDMAP1)	tide; leader; fork	tide; leader (fight leader flag); Cleave {Fork}	support	keep	owner card: his skills stay, numbers only · family rename only (SKDIST3-1) · road decks only
+flashlight-fish	Flashlight Fish	fish	base	n	13 · decks 13	13 (m2)	your sheet	tide; illuminate; daunt 2 (later)	tide; illuminate; thorns	control	redesign	Daunt has no SKDIST3 home (RD0-1)
+grotto-lobster	European Lobster	lobster	special	n	13	13 (m2)	your sheet	crabClaws; armor 1	crabClaws; armor 1	value	keep	
+kraken-spawnling	Giant Pacific Octopus	octopus	base	n	13 · special 14*, 15* · decks 13, 14, 15, 25	13 (m2)	your sheet	fork; guardian	Cleave {Fork}; guardian	wall	keep	family rename only (SKDIST3-1)
+lionfish	Lionfish	lionfish	base	n	13 · decks 13, 25	13 (m2)	list (BIOME2 / CARDMAP1)	tide; poisonBarbs 2; poison 1	tide; Thorns {poison}; Venomous	pressure	keep	family rename only (SKDIST3-1)
+lions-mane-jelly	Lion's Mane Jelly	jellyfish	base	y	13 · decks 13	13 (m2)	list (BIOME2 / CARDMAP1)	poisonBarbs 2; reach	Thorns {poison}; reach	value	keep	owner card: his skills stay, numbers only · family rename only (SKDIST3-1)
+moray-ambusher	Moray Eel	moray eel	base	n	13	13 (m2)	your sheet	stealth; pounce 2; tide	stealth; pounce 2; tide	pressure	keep	
+nurse-shark	Nurse Shark	shark	base	n	13 · decks 13, 25	13 (m2)	your sheet	tide; reach; thorns 2 (later)	tide; reach; thorns 2	value	keep	
+pika-hoarder	Pika	pika	base	y	13, 25, 26, 27 · decks 13, 25	13 (m2)	list (BIOME2 / CARDMAP1)	delivery 1; foraging 1 (later)	delivery 1; foraging 1	engine	keep	owner card: his skills stay, numbers only
+pistol-shrimp	Pistol Shrimp	shrimp	base	n	13	13 (m2)	your sheet	daunt 2	thorns; onDeathSpawn	control	redesign	Daunt has no SKDIST3 home (RD0-1) · carries Map 13's premiere onDeathSpawn (SKDIST3)
+snapgun-shrimp	Snapgun Shrimp	pistol shrimp	base	n	13	13 (m2)	list (BIOME2 / CARDMAP1)	shockBolt 1	Spark (Arrow kind)	value	keep	family rename only (SKDIST3-1)
+clownfish-scout	Clownfish	clownfish	base	n	14, 25/muc, 27 · decks 14, 27	14 (m7)	your sheet	tide; poisonBarbs 1	tide; Thorns {poison}	value	keep	family rename only (SKDIST3-1)
+coral-current-eel	Coral Current Eel	eel	base	n	14, 15, 31/mjd · decks 14, 15, 31	14 (m7)	list (BIOME2 / CARDMAP1)	tide; wave; electricity 2	tide; wave; electricity 2	control	keep	
+coral-polyp-colony	Coral	coral	base	n	14, 15 · decks 14	14 (m7)	your sheet	tide; thorns 1; On Ready buff	tide; thorns 1; inspiring	support	redesign	trigger:buff premieres on 16 (card on 14)
+crown-of-thorns-star	Crown-of-thorns Star	starfish	base	n	14, 31/mjd · decks 14	14 (m7)	list (BIOME2 / CARDMAP1)	tide; thorns 2; On Ready heal	tide; thorns 2; On Ready heal	support	keep	
+giant-clam	Giant Clam	giant clam	base	n	14, 15, 23, 31/mjd · decks 14, 15	14 (m7)	your sheet	tide; delivery; armor 2	tide; delivery; armor 2	engine	keep	
+krill-swarm	Krill	krill	base	y	14, 15 · decks 14, 25	14 (m7)	list (BIOME2 / CARDMAP1)	tide; swarm	tide; swarm	wall	keep	owner card: his skills stay, numbers only
+moon-jelly	Moon Jelly	jellyfish	base	y	14, 15, 23 · decks 8a, 14, 15, 23	14 (m7)	list (BIOME2 / CARDMAP1)	tide; 💀 poison; daunt (later)	tide; 💀 poison [owner skill; premieres 34]; ink	control	retune (owner: flag)	owner card: his skills stay, numbers only · owner skill trigger:poison premieres on 34: move the card to 34+ or ask · Daunt has no SKDIST3 home (RD0-1)
+reef-shark	Reef Shark	shark	base	n	14, 15, 25/muc, 31/mjd · decks 14, 15, 25, 31	14 (m7)	your sheet	tide; bleed 2; pierce 3	tide; bleed 2; pierce 3	pressure	keep	
+riptide-eel	Riptide Eel	eel	base	n	14, 15, 23, 31/mjd · decks 14, 15, 23, 25, 31	14 (m7)	list (BIOME2 / CARDMAP1)	tide; wave	tide; wave	control	keep	
+river-carp	Common Carp	carp	starter	n	14a · decks 14a	14 (m7)	your sheet	vanilla	vanilla	value	keep	
+royal-flush-sea-slug	Royal Flush Sea Slug	sea slug	base	n	14	14 (m7)	your sheet	tide; ⬆️ drawCard; evasive (later)	tide; ⬆️ drawCard; evasive	engine	keep	
+tidefolk-harpooner	Tidefolk Harpooner	grey seal	base	n	14 · decks 14, 25	14 (m7)	list (BIOME2 / CARDMAP1)	tide; reach; pierce 3	tide; reach; pierce 3	pressure	keep	
+NEW-15-stunOnHit	(new card)		base	n	-	15 (mj)	to design	-	stunOnHit		new-needed	Map 15 premieres stunOnHit and no card of its list carries it · concept: or redesign the Mantis Shrimp on 15: its club punch stuns (Stun On Hit 1); Paralyze = On Hit Stun
+blue-ringed-octopus	Blue-ringed Octopus	blue-ringed octopus	special	n	15 · decks 15	15 (mj)	your sheet	octolash; poison 2	Cleave {Octolash}; Venomous	pressure	keep	family rename only (SKDIST3-1)
+cleaner-wrasse	Cleaner Wrasse	wrasse	base	n	15 · decks 15	15 (mj)	your sheet	cure 1; On Ready heal	cure 1; On Ready heal	support	keep	
+coral-reef-shark	Coral Reef Shark	shark	base	n	15 · decks 15	15 (mj)	list (BIOME2 / CARDMAP1)	tide; pierce 3; overwhelm	tide; pierce 3; Stampede	pressure	keep	
+cuttlefish-illusionist	Common Cuttlefish	cuttlefish	base	n	15 · decks 15, 31	15 (mj)	list (BIOME2 / CARDMAP1)	tide; evasive; daunt	tide; evasive; ink	control	redesign	Daunt has no SKDIST3 home (RD0-1)
+great-barracuda	Great Barracuda	barracuda	base	n	15, 25/muc · decks 15	15 (mj)	list (BIOME2 / CARDMAP1)	tide; pounce 2; On Kill gain	tide; pounce 2; On Kill gain	engine	keep	
+hammerhead-shark	Hammerhead Shark	hammerhead shark	base	n	15 · decks 15	15 (mj)	your sheet	tide; pounce 2; overwhelm	tide; pounce 2; Stampede	pressure	keep	
+humpback-elder	Humpback Whale	humpback whale	base	n	15 · decks 15	15 (mj)	your sheet	tide; inspiring 2; wave	tide; inspiring 2; wave	support	keep	
+mantis-shrimp	Mantis Shrimp	mantis shrimp	special	n	15, 31/mjd · decks 15, 31	15 (mj)	your sheet	pounce 2; pierce 3; crabClaws	pounce 2; pierce 3; crabClaws	pressure	keep	
+reef-manta-glider	Reef Manta Ray	manta ray	base	n	15	15 (mj)	your sheet	evasive; wave; tide	evasive; wave; tide	control	keep	
+salp	Salp	salp	base	n	-	15 (mj)	your sheet	tide; swarm; evasive (later)	tide; swarm; evasive	value	move	your 12-08 sheet lists it on 15 (matched by name) · budget: over band
+shoal-shark	Shoal Shark	shark	base	y	15, 23 · decks 13, 23	15 (mj)	list (BIOME2 / CARDMAP1)	tide 3; overwhelm	tide 3; Stampede	pressure	keep	owner card: his skills stay, numbers only
+NEW-16-burrowing-owl	Burrowing Owl	burrowing owl	base	n	-	16 (ml)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Burrowing Owl"" on 16 · concept: Flying + Ambush from its burrow; Diurnal (it hunts by day)"
+NEW-16-sap	(new card)		base	n	-	16 (ml)	to design	-	Leech		new-needed	Map 16 premieres Leech and no card of its list carries it · concept: Grass Tick: Leech 1 + Evasive, latches on in the long grass (the owner's Lamprey / Mosquito keep Leech: flagged)
+border-collie	Border Collie	dog	base	n	16, 22, 25/muc · decks 16, 25	16 (ml)	list (BIOME2 / CARDMAP1)	guardian	guardian; Empower	wall	redesign	carries Map 16's premiere Empower (SKDIST3)
+elderhorn-monarch	Elderhorn Monarch	deer	base	n	16, 22, 37 · decks 10, 16, 22, 22a, 25, 37	16 (ml)	list (BIOME2 / CARDMAP1)	sweep 2; guardian	Cleave; guardian	wall	keep	family rename only (SKDIST3-1)
+feral-tomcat	Tomcat	cat	base	y	16	16 (ml)	your sheet	speed; pierce 3	speed; pierce 3	pressure	keep	owner card: his skills stay, numbers only
+field-vole	Field Vole	vole	base	y	16	16 (ml)	your sheet	diurnal 1; foraging 1; cure 1 (later)	diurnal 1; foraging 1; cure 1	engine	keep	owner card: his skills stay, numbers only
+fox-warchief	Fox Warchief	fox	base	n	16 · decks 16, 25	16 (ml)	list (BIOME2 / CARDMAP1)	sweep 3; overwhelm	Cleave; Stampede	pressure	keep	family rename only (SKDIST3-1)
+gale-swift	Common Swift	swift	base	n	16, 26 · decks 16, 25, 26	16 (ml)	your sheet	flying; speed; pierce 3	flying; speed; pierce 3	pressure	keep	
+grass-viper	European Adder	viper	base	y	16 · decks 16	16 (ml)	your sheet	ambush 2; strangle 1	ambush 2; strangle 1	control	keep	owner card: his skills stay, numbers only
+mallard-marauder	Mallard	mallard	base	n	16, 21 · decks 16, 21, 25	16 (ml)	list (BIOME2 / CARDMAP1)	flying; pounce 2; On Kill gain	flying; pounce 2; On Kill gain	engine	keep	
+plains-zebra	Plains Zebra	zebra	base	n	16, 17 · decks 16, 17, 25	16 (ml)	your sheet	guardian; evasive	guardian; evasive	wall	keep	
+pronghorn-racer	Pronghorn	pronghorn	base	n	16 · decks 16, 25	16 (ml)	your sheet	speed; overwhelm	speed; Stampede	pressure	keep	
+acacia-giraffe	Giraffe	giraffe	base	n	17 · decks 17, 25	17 (m5)	your sheet	reach; pounce 3; mighty (later)	reach; pounce 3; mighty	pressure	keep	
+dust-hyena	Spotted Hyena	hyena	base	n	17, 24, 25/muc · decks 17, 25	17 (m5)	your sheet	carnage 5; On Kill gain	carnage 5; On Kill gain	engine	keep	
+howdah-archers	Howdah Langurs	langur	base	n	17 · decks 17	17 (m5)	list (BIOME2 / CARDMAP1)	arrow 2; On Kill gain	arrow 2; On Kill gain	engine	keep	
+marula-elephant	African Elephant	elephant	base	n	17 · decks 17, 25	17 (m5)	your sheet	guardian; regen 4; mighty (later)	guardian; Heal {self} (Regenerate); mighty	wall	keep	
+marula-monkey	Vervet Monkey	vervet monkey	base	n	17 · decks 17, 25	17 (m5)	your sheet	siege 1; snipe 2	siege 1; Arrow {aim: open}	pressure	keep	family rename only (SKDIST3-1)
+pride-queen	Pride Queen	lion	enemy-only	n	- · special 17* · decks 17	17 (m5)	list (BIOME2 / CARDMAP1)	leader; speed; pack 2	leader (fight leader flag); speed; swarm	support	redesign	pack premieres on 18 (card on 17)
+savanna-cheetah	Cheetah	cheetah	base	n	17, 19, 25/muc · decks 17, 25	17 (m5)	your sheet	speed; exploit 2	speed; exploit 2	pressure	keep	
+siege-rhino	Armoured Rhino	rhino	base	n	17, 21 · decks 17, 21, 22a, 25	17 (m5)	your sheet	siege 1; pounce 2; sweep 2 (later)	siege 1; pounce 2; Cleave	pressure	keep	family rename only (SKDIST3-1)
+spitting-cobra	Spitting Cobra	cobra	base	n	17, 25/muc · decks 17	17 (m5)	your sheet	snipe 2; expose 1	Arrow {aim: open}; illuminate	pressure	redesign	expose premieres on 20 (card on 17)
+tallgrass-serval	Tall-grass Serval	serval	enemy-only	n	- · special 17* · decks 17	17 (m5)	list (BIOME2 / CARDMAP1)	pounce 2; overwhelm; momentum 1 (later)	pounce 2; Stampede; drop momentum	pressure	redesign	momentum premieres on 22 (card on 17)
+camouflage-frog	Camouflage Frog	frog	base	n	18 · decks 18	18 (my)	your sheet	tide; poison 2	tide; Venomous	pressure	keep	
+dhole-matriarch	Dhole Matriarch	dhole	special	n	18, 25/muc · decks 18	18 (my)	list (BIOME2 / CARDMAP1)	packLeader; guardian	packLeader; guardian	wall	keep	
+dhole-runner	Dhole	dhole	base	n	18, 25/muc · decks 18	18 (my)	your sheet	pack 2	pack 2	value	keep	
+glasswing-butterfly	Glasswing Butterfly	butterfly	base	n	18 · decks 18	18 (my)	your sheet	evasive; ghost (later)	evasive; web	value	redesign	ghost has no SKDIST3 home on 0-40 · carries Map 18's premiere web (SKDIST3)
+hercules-beetle	Hercules Beetle	hercules beetle	enemy-only	n	- · special 18* · decks 18	18 (my)	list (BIOME2 / CARDMAP1)	armor 1; pounce 2; mighty (later)	armor 1; pounce 2; mighty	pressure	keep	road decks only
+ironback-gorilla	Ironback Gorilla	gorilla	base	n	18 · decks 18	18 (my)	list (BIOME2 / CARDMAP1)	intimidate 2; On Struck buff; sturdy (later)	drop intimidate; On Struck buff; sturdy	support	redesign	intimidate premieres on 19 (card on 18)
+jaguar-stalker	Jaguar	jaguar	base	n	18 · decks 18	18 (my)	your sheet	stealth; pierce 3	stealth; pierce 3	pressure	keep	
+kinkajou-lurker	Kinkajou	kinkajou	base	n	18 · decks 18	18 (my)	your sheet	nocturnal	nocturnal	value	keep	
+silverback-brawler	Mountain Gorilla	gorilla	base	n	18 · decks 18	18 (my)	your sheet	sweep 2; guardian	Cleave; guardian	wall	keep	family rename only (SKDIST3-1)
+NEW-19-sand-cat	Sand Cat	sand cat	base	n	-	19 (md)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Sand Cat"" on 19 · concept: Trap + Nocturnal; the dune night hunter"
+antlion-pit	Antlion	antlion	base	n	19, 20, 25/muc · decks 19, 20	19 (md)	your sheet	trap 3	trap 3	control	keep	
+armadillo-guard	Nine-banded Armadillo	armadillo	base	n	19, 37 · decks 19, 25, 37	19 (md)	list (BIOME2 / CARDMAP1)	shield 3	shield 3	wall	keep	
+caustic-scorpion	Scorpion	scorpion	base	n	0a, 19, 20, 37 · decks 0a, 19, 20, 25, 37	19 (md)	your sheet	pounce 2; 💀 poison; corrode 2 (later)	pounce 2; Venomous; intimidate	pressure	redesign	trigger:poison premieres on 34 (card on 19) · Corrode retired (SKDIST3 section 1)
+dune-jackal	Golden Jackal	jackal	base	n	19, 20, 37 · decks 19, 20, 25, 37	19 (md)	list (BIOME2 / CARDMAP1)	dry; speed; expose 2	dry; speed; illuminate	value	redesign	expose premieres on 20 (card on 19)
+dust-devil-kestrel	Common Kestrel	kestrel	base	n	19, 20, 25/muc · decks 19, 20	19 (md)	your sheet	flying; pounce 2; expose 1	flying; pounce 2; illuminate	pressure	redesign	expose premieres on 20 (card on 19)
+frillneck-duelist	Frilled Lizard	frilled lizard	base	n	19 · decks 19	19 (md)	your sheet	speed; intimidate 2	speed; intimidate 2	control	keep	
+nightjar-drifter	Nightjar Drifter	nightjar	enemy-only	n	- · special 19* · decks 19, 25	19 (md)	list (BIOME2 / CARDMAP1)	nocturnal 2; evasive; trap 2	nocturnal 2; evasive; trap 2	control	keep	road decks only
+roadrunner-courier	Greater Roadrunner	roadrunner	base	n	19, 20, 25/muc · decks 19, 20, 25	19 (md)	your sheet	expose 1; ⬆️ drawCard	illuminate; ⬆️ drawCard	engine	redesign	expose premieres on 20 (card on 19)
+sand-widow	Black Widow	widow spider	base	n	19, 40 · special 20* · decks 19, 20, 25, 40	19 (md)	your sheet	poison 2; trap 3	Venomous; trap 3	control	keep	
+sandstorm-roc	Griffon Vulture	vulture	enemy-only	n	- · special 19* · decks 19	19 (md)	list (BIOME2 / CARDMAP1)	pounce 2; On Kill buff; dry (later)	pounce 2; On Kill buff; dry	support	keep	road decks only
+NEW-20-rage	(new card)		base	n	-	20 (mpd)	to design	-	rage		new-needed	Map 20 premieres rage and no card of its list carries it · concept: Fat-tailed Scorpion: Rage {25%} (Desperado), strikes hardest when cornered on the salt flat
+barrel-cactus	Barrel Cactus	cactus	base	n	20 · decks 20	20 (mpd)	your sheet	thorns 2; On Ready heal	thorns 2; On Ready heal	support	keep	
+dromedary	Dromedary	camel	base	n	20, 25/muc · decks 20	20 (mpd)	your sheet	dry; guardian; On Ready buff	dry; guardian; On Ready buff	support	keep	
+dune-jackal-scout	Dune Jackal Scout	jackal	base	n	20 · decks 20	20 (mpd)	list (BIOME2 / CARDMAP1)	dry; armor 2; expose 1	dry; armor 2; expose 1	value	keep	
+dune-packrat	Dune Packrat	pack rat	base	n	20 · decks 20, 31	20 (mpd)	your sheet	delivery 2; plunder	delivery 2; plunder	engine	keep	
+fennec-fox	Fennec Fox	fennec fox	base	n	20, 25/muc · decks 20	20 (mpd)	your sheet	dry; expose 1; trap 2	dry; expose 1; trap 2	control	keep	
+horned-lizard	Horned Lizard	horned lizard	base	n	20, 37 · decks 20, 37	20 (mpd)	your sheet	thorns 2; snipe 2 (later)	thorns 2; Arrow {aim: open}	pressure	keep	family rename only (SKDIST3-1)
+pale-oryx	Arabian Oryx	oryx	base	n	20 · decks 20	20 (mpd)	your sheet	dry; pierce 3; pounce 2	dry; pierce 3; pounce 2	pressure	keep	
+quicksand-queen	Quicksand Queen	ant	enemy-only	n	- · special 20* · decks 20	20 (mpd)	list (BIOME2 / CARDMAP1)	trap 2; strangle	trap 2; strangle	control	keep	road decks only
+NEW-21-capercaillie	Capercaillie	capercaillie	base	n	-	21 (mt)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Capercaillie"" on 21 · concept: Prepare 1; its lek display readies the flock"
+cone-cutter-squirrel	Red Squirrel	red squirrel	base	n	21, 22 · decks 21	21 (mt)	list (BIOME2 / CARDMAP1)	⬆️ gain; foraging 2 (later)	⬆️ gain; foraging 2	engine	keep	
+owl-sentinel	Owl Sentinel	owl	base	y	21 · decks 21, 27	21 (mt)	your sheet	flying; nocturnal 2; expose 1; prepare 1	flying; nocturnal 2; expose 1; prepare 1	engine	keep	owner card: his skills stay, numbers only
+pinecone-crossbill	Red Crossbill	crossbill	base	n	21 · decks 21	21 (mt)	your sheet	flying; arrow 2	flying; arrow 2; freeze	pressure	redesign	carries Map 21's premiere freeze (SKDIST3)
+snowshoe-hare	Snowshoe Hare	hare	base	n	21, 22, 25/muc · decks 21, 25	21 (mt)	your sheet	evasive; speed	evasive; speed	value	keep	
+timber-wolf-pack	Grey Wolf	wolf	base	n	21 · decks 21, 25	21 (mt)	your sheet	pack 2; ambush 2	pack 2; ambush 2	wall	keep	
+wolfsbane-alpha	Wolfsbane Alpha	wolf	enemy-only	n	- · special 22* · decks 21	21 (mt)	list (BIOME2 / CARDMAP1)	nocturnal; leader; bleed 2	nocturnal; leader (fight leader flag); bleed 2	support	keep	road decks only
+woodland-caribou	Woodland Caribou	caribou	base	n	21, 22, 25/muc · decks 21, 25	21 (mt)	your sheet	sturdy; prepare 1	sturdy; prepare 1	engine	keep	
+arctic-cod	Arctic Cod	fish	base	n	22a	22 (m6)	your sheet	tide; swarm; evasive (later)	tide; swarm; evasive	value	keep	
+arctic-tern	Arctic Tern	arctic tern	base	n	22, 22a · decks 22, 22a	22 (m6)	your sheet	flying; diurnal	flying; diurnal	value	keep	
+bearded-seal	Bearded Seal	seal	base	n	22a	22 (m6)	your sheet	tide; inspiring 2; foraging 1 (later)	tide; inspiring 2; foraging 1	engine	keep	
+beluga	Beluga	beluga	base	n	22, 22a, 23 · decks 22, 23, 25	22 (m6)	list (BIOME2 / CARDMAP1)	tide; inspiring 2; prepare 1 (later)	tide; inspiring 2; prepare 1	engine	keep	
+bowhead-whale	Bowhead Whale	whale	base	n	22a	22 (m6)	your sheet	tide; sturdy; bulldoze 2 (later); regen 2 (later)	tide; sturdy; Cleave {Bulldoze}; Heal {self} (Regenerate)	pressure	keep	family rename only (SKDIST3-1)
+common-eider	Common Eider	duck	base	n	22a	22 (m6)	your sheet	flying; tide; ⬆️ grantShield; guardian (later)	flying; tide; ⬆️ grantShield; guardian	wall	keep	⬆️ grantShield: trigger form, check its action
+harbor-seal	Harbor Seal	harbor seal	base	n	22a · decks 22a	22 (m6)	list (BIOME2 / CARDMAP1)	tide; evasive; On Ready buff	tide; evasive; On Ready buff	support	keep	
+harp-seal-pup	Harp Seal	harp seal	baby	n	22a · decks 22a	22 (m6)	list (BIOME2 / CARDMAP1)	molting 1; hatchling (later)	Heal {self} (Regenerate); hatchling	engine	redesign	molting has no SKDIST3 home on 0-40
+ice-petrel	Snow Petrel	petrel	base	n	22, 22a, 24 · decks 22, 22a, 24, 25	22 (m6)	list (BIOME2 / CARDMAP1)	iceBolt 2; frostbite 2	Ice (Arrow kind); frostbite 2	value	keep	family rename only (SKDIST3-1)
+musk-ox-matriarch	Musk Ox Matriarch	musk ox	base	n	-	22 (m6)	your sheet	shoreUp; armor 1	(replace); armor 1	value	move + redesign	your 12-08 sheet lists it on 22 (matched by name) · shoreUp has no SKDIST3 home on 0-40 · budget: over band
+narwhal-lancer	Narwhal	narwhal	base	n	22a · decks 22a	22 (m6)	your sheet	expose 2; tide	expose 2; tide	value	keep	
+pinecone-sapper	Pangolin	pangolin	base	n	22, 37 · decks 22, 25, 37	22 (m6)	list (BIOME2 / CARDMAP1)	sturdy; thorns 1	sturdy; thorns 1	wall	keep	
+polar-bear	Polar Bear	polar bear	base	n	22, 22a, 25/muc, 37 · decks 22	22 (m6)	your sheet	momentum; ambush 2	momentum; ambush 2	pressure	keep	
+ringed-seal	Ringed Seal	ringed seal	base	n	22, 22a, 23 · decks 22, 22a, 23, 25	22 (m6)	your sheet	tide; harden 2	tide; Sturdy (Harden gives it)	support	keep	family rename only (SKDIST3-1)
+snow-ermine	Snow Ermine	stoat	base	n	22, 23, 25/muc · decks 22, 22a, 23	22 (m6)	your sheet	evasive; momentum; frostbite 2	evasive; momentum; frostbite 2	value	keep	
+snow-owl-sentinel	Snowy Owl	snowy owl	base	n	22a	22 (m6)	your sheet	expose 2; flying; nocturnal	expose 2; flying; nocturnal	value	keep	
+ur-elk	Ür-Elk	elk	base	n	22, 24, 39, 40, 40/mx · decks 31	22 (m6)	your sheet	sturdy; overwhelm	sturdy; Stampede	pressure	keep	
+walrus-icebreaker	Walrus	walrus	base	n	22, 22a, 24, 25/muc · decks 22	22 (m6)	your sheet	rend 2	Embrittle	value	keep	family rename only (SKDIST3-1)
+arc-bat	Arc Bat	bat	base	n	23 · decks 23	23 (mi)	list (BIOME2 / CARDMAP1)	flying; nocturnal; electricity 2; enfeeble 2	flying; nocturnal; electricity 2; enfeeble 2	control	keep	
+arctic-fox-raider	Arctic Fox	arctic fox	base	n	23 · decks 23	23 (mi)	your sheet	evasive; pounce 2; frostbite 2	evasive; pounce 2; frostbite 2	pressure	keep	
+badger-berserker	Badger	badger	base	n	0a, 23, 24 · decks 0a, 23, 24, 31	23 (mi)	list (BIOME2 / CARDMAP1)	On Struck buff	On Struck buff; delay	support	redesign	carries Map 23's premiere delay (SKDIST3)
+glacier-yak	Yak	yak	base	n	23, 27 · special 24* · decks 22, 22a, 23, 24, 25, 27	23 (mi)	your sheet	⬆️ addWait; sturdy (later)	⬆️ addWait; sturdy	value	keep	⬆️ addWait: trigger form, check its action
+greenland-shark	Greenland Shark	greenland shark	base	n	23 · decks 23	23 (mi)	your sheet	tide; carrion 1; sturdy	tide; carrion 1; sturdy	value	keep	
+ice-crawler	Ice Crawler	cricket	base	n	23	23 (mi)	your sheet	carrion 2; nocturnal (later)	carrion 2; nocturnal	value	keep	
+ice-worm	Ice Worm	worm	base	n	23	23 (mi)	your sheet	swarm; regen 1 (later); nocturnal (later)	swarm; Heal {self} (Regenerate); nocturnal	value	keep	
+lemming-swarm	Lemming	lemming	base	n	23 · decks 23	23 (mi)	your sheet	swarm; offspring 1	swarm; offspring 1	engine	keep	
+pincushion-urchin	Pincushion Urchin	sea urchin	base	y	8a, 23, 31/mjd · decks 8a, 23, 31	23 (mi)	list (BIOME2 / CARDMAP1)	tide; thorns 1	tide; thorns 1	wall	retune	owner card: his skills stay, numbers only · budget: over band
+NEW-24-whooper-swan	Whooper Swan	whooper swan	base	n	-	24 (m22)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Whooper Swan"" on 24 · concept: Flying + Guardian; winters in the hot springs"
+ashwing-ptarmigan	Rock Ptarmigan	ptarmigan	base	n	24 · decks 24	24 (m22)	list (BIOME2 / CARDMAP1)	flying; frostbite 2; evasive	flying; frostbite 2; evasive	value	keep	
+boreal-elk	Boreal Elk	elk	base	n	-	24 (m22)	your sheet	sweep 1; sturdy	Cleave; sturdy	pressure	move	your 12-08 sheet lists it on 24 (matched by name)
+bramblewood-macaque	Bramblewood Macaque	macaque	base	n	- · special 24*	24 (m22)	your sheet	siege 1; snipe 2	siege 1; Arrow {aim: open}	pressure	move	your 12-08 sheet lists it on 24 (matched by name) · list updated in RD0 (map-pools / map-picks)
+caldera-snow-leopard	Snow Leopard	snow leopard	base	n	24, 25, 37 · decks 24, 25, 37	24 (m22)	list (BIOME2 / CARDMAP1)	pounce 2; ambush 2	pounce 2; ambush 2	pressure	keep	
+cinder-gecko	Tokay Gecko	gecko	base	n	24, 31, 38 · decks 24, 31, 38	24 (m22)	list (BIOME2 / CARDMAP1)	evasive; regen 2	evasive; Heal {self} (Regenerate)	value	keep	
+cinder-stoker	Cinder Stoker	salamander	base	n	24, 25/muc	24 (m22)	list (BIOME2 / CARDMAP1)	heat	heat; immolation	pressure	redesign	carries Map 24's premiere immolation (SKDIST3)
+ember-jackal	Ember Jackal	jackal	base	n	24 · decks 24	24 (m22)	list (BIOME2 / CARDMAP1)	frenzy	twinStrike	value	redesign	frenzy premieres on 28 (card on 24)
+glacier-wolf-pack	Glacier Wolf Pack	wolf	base	n	24, 25/muc · decks 24, 31	24 (m22)	list (BIOME2 / CARDMAP1)	bleed 2; brittle 2	bleed 2; Embrittle	pressure	keep	family rename only (SKDIST3-1)
+grave-grin-hyena	Grave-Grin Hyena	hyena	base	y	24, 25/muc · decks 24	24 (m22)	list (BIOME2 / CARDMAP1)	bleed 2	bleed 2	pressure	keep	owner card: his skills stay, numbers only
+kamchatka-bear	Kamchatka Bear	bear	base	n	38 · decks 38	24 (m22)	your sheet	pounce 2; pulverise	pounce 2; siege	pressure	move + redesign	your 12-08 sheet lists it on 24 (matched by name) · pulverise premieres on 39 (card on 24) · in Map 38 road decks: the list move waits for the deck swap (decks stay in RD0)
+tardigrade	Tardigrade	tardigrade	base	y	24 · decks 24	24 (m22)	your sheet	sturdy	sturdy	value	keep	owner card: his skills stay, numbers only
+wolfsbane-harrier	Wolfsbane Harrier	wolf	enemy-only	n	- · special 22* · decks 22	24 (m22)	your sheet	wound 2; bleed 2 (later)	Wither {1 round}; bleed 2	pressure	move	your 12-08 sheet lists it on 24 (matched by name) · list updated in RD0 (map-pools / map-picks)
+alpha-howler	Alpha Howler	wolf	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	sweep 2; On Kill buff	Cleave; On Kill buff	support	retune	budget: over band
+ant-warrior	Ant Warrior	ant	base	y	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	rage	rage	pressure	retune	owner card: his skills stay, numbers only · budget: over band
+apollo-butterfly	Apollo Butterfly	butterfly	base	n	25, 26, 27 · decks 25, 26, 27	25 (m10)	list (BIOME2 / CARDMAP1)	flying; paralysisPowder 2	flying; Powders {stun}	control	keep	family rename only (SKDIST3-1)
+bramblewood-lynx	Lynx	lynx	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	loneWolf; ambush 5; twinStrike (later)	drop Formation {empty slots}; ambush 5; twinStrike	pressure	redesign	Formation {empty slots} premieres on 30 (card on 25) · budget: over band
+chamois-leaper	Chamois	chamois	base	n	25, 26 · decks 25	25 (m10)	your sheet	pounce 3; mountainClimber	pounce 3; mountainClimber	pressure	keep	
+colossal-squid	Colossal Squid	squid	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	fork; tide; gash 3 (later)	Cleave {Fork}; tide; bleed	pressure	redesign	gash premieres on 32 (card on 25)
+dung-beetle	Dung Beetle	dung beetle	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	decay 1	decay 1	value	keep	
+echidna-quillshot	Short-beaked Echidna	echidna	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	volley 2	arrow	value	redesign	volley premieres on 30 (card on 25)
+fox-kit	Fox Kit	fox	baby	n	25/muc · special 10*	25 (m10)	list (BIOME2 / CARDMAP1)	hatchling (later)	hatchling	engine	keep	
+frost-hare-sprinter	Frost Hare Sprinter	hare	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	evasive; frostbite 1	evasive; frostbite 1	pressure	retune	budget: over band
+frostmoon-howler	Frostmoon Howler	wolf	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	packHowl 2; prepare 1	packHowl 2; prepare 1	engine	keep	
+fulmar-spitter	Fulmar Spitter	fulmar	base	y	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	storm; flying	electricity; flying	value	retune (owner: flag)	owner card: his skills stay, numbers only · storm has no SKDIST3 home on 0-40
+gangrenous-leech	Gangrenous Leech	leech	enemy-only	n	- · special 26* · decks 25, 26	25 (m10)	list (BIOME2 / CARDMAP1)	poison 2; parasite	Venomous; parasite	pressure	keep	road decks only
+golden-eagle-diver	Golden Eagle	eagle	base	y	0a, 25, 25/muc, 26 · decks 0a, 25	25 (m10)	your sheet	flying; diurnal 2; daunt 2; pounce 2	flying; diurnal 2; daunt 2 [Daunt home: proposal rides 19]; pounce 2	control	keep	owner card: his skills stay, numbers only · daunt: no SKDIST3 home; proposal 19
+great-horned-owl	Great Horned Owl	great horned owl	enemy-only	n	- · special 25* · decks 25	25 (m10)	list (BIOME2 / CARDMAP1)	flying; nocturnal; On Ready damage; backstab 2	flying; nocturnal; On Ready damage; backstab 2	pressure	keep	road decks only
+hedge-weasel	Least Weasel	weasel	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	hunter	Cull	value	keep	hunter: no SKDIST3 home; proposal 12 · family rename only (SKDIST3-1)
+hollow-oath-keeper	Hollow Oath-Keeper	salamander	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	vanilla	vanilla	value	retune	budget: over band
+hoopoe-herald	Hoopoe	hoopoe	base	n	25/muc · special 17*, 18* · decks 17, 18	25 (m10)	list (BIOME2 / CARDMAP1)	inspiring 2; expose 1	inspiring 2; expose 1	support	keep	
+ibex-rockcaller	Alpine Ibex	ibex	base	n	25, 26 · decks 25, 26	25 (m10)	your sheet	daunt 2; sturdy; pounce 2 (later)	daunt 2 [Daunt home: proposal rides 19]; sturdy; pounce 2	control	keep	daunt: no SKDIST3 home; proposal 19
+lone-grey-wolf	Lone Grey Wolf	wolf	base	n	25/muc · special 22* · decks 22	25 (m10)	list (BIOME2 / CARDMAP1)	loneWolf	ambush	value	redesign	Formation {empty slots} premieres on 30 (card on 25)
+lyrebird-mimic	Superb Lyrebird	lyrebird	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	confuse; flying (later)	Powders {stun}; flying	value	redesign	confuse has no SKDIST3 home on 0-40
+nightshade-moth	Nightshade Moth	moth	base	n	25, 40 · decks 25, 40	25 (m10)	list (BIOME2 / CARDMAP1)	flying; nocturnal; paralysisPowder 2; backstab 2	flying; nocturnal; Powders {stun}; backstab 2	control	keep	family rename only (SKDIST3-1)
+ossuary-lammergeier	Lammergeier	lammergeier	base	n	25	25 (m10)	your sheet	flying; carrion 2; pierce 3	flying; carrion 2; pierce 3	pressure	keep	
+owl-nightwatch	Owl Nightwatch	owl	base	n	25/muc · special 10* · decks 10	25 (m10)	list (BIOME2 / CARDMAP1)	flying; nocturnal 3; stealth	flying; nocturnal 3; stealth	value	keep	
+pangolin-roller	Pangolin Roller	pangolin	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	sturdy	sturdy	value	keep	
+pyrenean-desman	Pyrenean Desman	desman	base	y	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	tide; nocturnal 1	tide; nocturnal 1	value	keep	owner card: his skills stay, numbers only
+quill-volley	Quill Volley	porcupine	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	pounce 2	pounce 2	pressure	retune	budget: over band
+raccoon-bandit	Raccoon Bandit	raccoon	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	nocturnal; bounty 2	nocturnal; delivery	engine	redesign	bounty premieres on 29 (card on 25)
+ravenous-wolverine	Wolverine	wolverine	base	n	25/muc · special 24* · decks 24	25 (m10)	list (BIOME2 / CARDMAP1)	On Strike buff; throng 10 (later)	On Strike buff; swarm	support	redesign	throng has no SKDIST3 home on 0-40
+seed-cache-squirrel	Grey Squirrel	squirrel	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	plenty; ⬆️ spawnCard	delivery; ⬆️ spawnCard	value	redesign	plenty has no SKDIST3 home on 0-40 · ⬆️ spawnCard: trigger form, check its action · budget: over band
+shimmerwing-stag	Shimmerwing Stag	deer	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	evasive	evasive	value	keep	
+stable-colt	Stable Colt	horse	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	overwhelm	Stampede	pressure	keep	
+stone-turtle-warden	Painted Turtle	turtle	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	armor 3; tide	armor 3; tide	value	keep	
+sunbittern-strider	Sunbittern	sunbittern	base	n	25/muc · special 19* · decks 19	25 (m10)	list (BIOME2 / CARDMAP1)	diurnal	diurnal	value	keep	
+swift-fox	Swift Fox	swift fox	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	fastForward 1	swift	value	redesign	fastForward has no SKDIST3 home on 0-40 · budget: over band
+swordfish-spearman	Swordfish	swordfish	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	trident	Cleave {Trident}	value	keep	family rename only (SKDIST3-1)
+taiga-lynx	Taiga Lynx	lynx	base	n	25/muc · special 21* · decks 21	25 (m10)	list (BIOME2 / CARDMAP1)	loneWolf; pierce 3; reach (later)	drop Formation {empty slots}; pierce 3; reach	pressure	redesign	Formation {empty slots} premieres on 30 (card on 25)
+talon-archer	Red-tailed Hawk	hawk	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	flying; diurnal; arrow 1; On Kill gain	flying; diurnal; arrow 1; On Kill gain	engine	keep	
+truffle-piglet	Pig	pig	base	y	25/muc · decks 8, 25	25 (m10)	list (BIOME2 / CARDMAP1)	foraging 1	foraging 1	engine	keep	owner card: his skills stay, numbers only
+vampire-bat	Vampire Bat	bat	base	n	25/muc · decks 25, 31	25 (m10)	list (BIOME2 / CARDMAP1)	flying; nocturnal; bleed 1; sap 1 (later)	flying; nocturnal; bleed 1; Leech	pressure	keep	
+weaver-bird	Weaver Bird	weaver bird	base	n	25/muc	25 (m10)	list (BIOME2 / CARDMAP1)	strangle	strangle	control	keep	
+wound-reaver	Gila Monster	gila monster	enemy-only	n	- · decks 25	25 (m10)	deck only	bleed 2; wound 1; poison 1 (later)	bleed 2; Wither {1 round}; Venomous	pressure	retune	budget: over band
+yeti	Wild Yak	yak	base	n	25, 25/muc · decks 25, 37	25 (m10)	your sheet	daunt 2; guardian	daunt 2 [Daunt home: proposal rides 19]; guardian	wall	keep	daunt: no SKDIST3 home; proposal 19
+alpine-marmot	Alpine Marmot	marmot	base	n	26, 27 · decks 26, 27	26 (mv)	your sheet	guardian; ⬆️ grantShield	guardian; ⬆️ grantShield; gorge	wall	redesign	⬆️ grantShield: trigger form, check its action · carries Map 26's premiere gorge (SKDIST3)
+alpine-salamander	Alpine Salamander	salamander	base	n	26	26 (mv)	your sheet	regen 2; offspring 1	Heal {self} (Regenerate); offspring 1	engine	keep	
+chipmunk-hoarder	Chipmunk Hoarder	chipmunk	base	n	26 · decks 26	26 (mv)	list (BIOME2 / CARDMAP1)	foraging 1	foraging 1	engine	keep	
+eagle-owl-quartermaster	Eagle-Owl	eagle owl	special	y	26 · special 25* · decks 25	26 (mv)	list (BIOME2 / CARDMAP1)	flying; arrow 2; fletcher 1	flying; arrow 2; fletcher 1	pressure	keep	owner card: his skills stay, numbers only
+eyrie-warden	Eyrie Warden	eagle	base	n	26, 27 · decks 25, 26, 27	26 (mv)	list (BIOME2 / CARDMAP1)	flying; pounce 2; guardian	flying; pounce 2; guardian	wall	keep	
+frostbitten-wolverine	Frostbitten Wolverine	wolverine	enemy-only	n	- · special 26* · decks 26	26 (mv)	list (BIOME2 / CARDMAP1)	frostbite 2; frenzy	frostbite 2; twinStrike	value	redesign	frenzy premieres on 28 (card on 26)
+marmot-stonecutter	Marmot Stonecutter	marmot	base	n	26	26 (mv)	list (BIOME2 / CARDMAP1)	foraging 1	foraging 1	engine	keep	
+owl-fletcher	Owl Fletcher	owl	special	n	26 · decks 26	26 (mv)	your sheet	flying; nocturnal; arrow 2; fletcher 1	flying; nocturnal; arrow 2; fletcher 1	pressure	keep	
+snow-leopard	Highland Snow Leopard	snow leopard	base	n	26, 27 · decks 26	26 (mv)	list (BIOME2 / CARDMAP1)	mountainClimber; ambush 2; crack 2	mountainClimber; ambush 2; crack 2	pressure	keep	
+sparrow-chick	House Sparrow	sparrow	baby	y	26 · special 25*	26 (mv)	list (BIOME2 / CARDMAP1)	bleed 2 (later); flying (later); hatchling (later)	bleed 2; flying; hatchling	engine	retune	owner card: his skills stay, numbers only · budget: under band
+stonedrop-vulture	Egyptian Vulture	vulture	base	n	26, 27 · decks 26, 27	26 (mv)	your sheet	flying; archer 3; crack 2	flying; archer 3; crack 2	pressure	keep	
+alpine-swift	Alpine Swift	swift	base	n	27 · decks 27	27 (m21)	your sheet	flying; speed; dogfighter 2	flying; speed; dogfighter 2	value	keep	
+bar-headed-goose-leader	Bar-headed Goose	goose	base	n	27 · decks 27	27 (m21)	your sheet	flying; On Ally Played grant	flying; On Ally Played grant	value	keep	
+himalayan-jumping-spider	Himalayan Jumping Spider	spider	base	n	27 · decks 27	27 (m21)	your sheet	pounce 1; mountainClimber	pounce 1; mountainClimber	pressure	keep	
+mountain-goat-climber	Mountain Goat Climber	mountain goat	special	n	27 · decks 5, 27	27 (m21)	list (BIOME2 / CARDMAP1)	evasive; anchor; herbalist 2	evasive; anchor; herbalist 2	support	keep	
+newt-doctor	Eastern Newt	newt	special	y	14a, 27 · decks 14a, 27	27 (m21)	list (BIOME2 / CARDMAP1)	nursing 2; herbalist 2 (later)	Heal {ally}; herbalist 2	support	keep	owner card: his skills stay, numbers only
+red-billed-chough	Red-billed Chough	chough	special	y	25/muc, 27 · special 25* · decks 25	27 (m21)	your sheet	flying; foraging 2; herbalist 2	flying; foraging 2; herbalist 2	engine	keep	owner card: his skills stay, numbers only
+scree-goat	Mountain Goat	mountain goat	base	n	0a, 24, 25/muc · decks 0a, 24	27 (m21)	your sheet	landslide 2	pounce; smokeBomb	value	move + redesign	your 12-08 sheet lists it on 27 (matched by name) · landslide has no SKDIST3 home on 0-40 · in Map 24 road decks: the list move waits for the deck swap (decks stay in RD0) · carries Map 27's premiere smokeBomb (SKDIST3)
+snowcock	Snowcock	bird	base	n	27 · decks 27	27 (m21)	your sheet	mountainClimber; evasive (later)	mountainClimber; evasive	value	keep	
+strangler-fig-sapling	Strangler Fig Sapling	strangler fig	base	n	27 · decks 27	27 (m21)	list (BIOME2 / CARDMAP1)	strangle; On Ready buff	strangle; On Ready buff	support	keep	
+badger-sapper	Badger Sapper	badger	base	n	28 · decks 28	28 (mbb)	list (BIOME2 / CARDMAP1)	siege 2; puncture 2	siege 2; Siege {every hit}	pressure	keep	family rename only (SKDIST3-1)
+bamboo-pit-viper	Bamboo Pit Viper	viper	base	n	28	28 (mbb)	your sheet	poison 2; ambush 2 (later); keenSense (later)	Venomous; ambush 2; keenSense	pressure	keep	
+bamboo-rat	Bamboo Rat	rat	base	n	28	28 (mbb)	your sheet	excavate 1; evasive (later)	foraging; evasive	engine	redesign	excavate premieres on 31 (card on 28)
+boar-rampager	Boar Rampager	boar	base	n	28 · decks 28	28 (mbb)	your sheet	sweep 3; overwhelm	Cleave; Stampede	pressure	keep	family rename only (SKDIST3-1)
+golden-pheasant	Golden Pheasant	bird	base	n	28	28 (mbb)	your sheet	daunt 2; evasive (later)	daunt 2 [Daunt home: proposal rides 19]; evasive	control	keep	daunt: no SKDIST3 home; proposal 19
+muntjac-barker	Muntjac	muntjac	base	n	28 · decks 28	28 (mbb)	your sheet	guardian; foraging 2	guardian; foraging 2	engine	keep	
+porcupine-roller	Porcupine Roller	porcupine	base	n	25/muc, 28 · decks 28	28 (mbb)	list (BIOME2 / CARDMAP1)	thorns 2	thorns 2; rainmaker	value	redesign	carries Map 28's premiere rainmaker (SKDIST3)
+red-panda	Red Panda	red panda	base	n	28	28 (mbb)	your sheet	evasive; intimidate 1 (later)	evasive; intimidate 1	control	keep	
+takin	Takin	goat	base	n	28	28 (mbb)	your sheet	bulldoze 2; mountainClimber; pack 2 (later)	Cleave {Bulldoze}; mountainClimber; pack 2	pressure	keep	family rename only (SKDIST3-1)
+tusked-vanguard	Tusked Vanguard	boar	base	n	28 · decks 28	28 (mbb)	list (BIOME2 / CARDMAP1)	vanilla	devour	value	redesign	carries Map 28's premiere devour (SKDIST3)
+woodland-brawler	Woodland Brawler	bear	base	n	28	28 (mbb)	list (BIOME2 / CARDMAP1)	guardian; overwhelm	guardian; Stampede	wall	keep	
+NEW-29-caravan-yak	Caravan Yak	caravan yak	base	n	-	29 (new map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Caravan Yak"" on 29 · concept: 👑 Provisioner (your sheet): your Delivery and Foraging bring 1 more"
+alley-cat	Alley Cat	cat	base	y	-	29 (new map)	your sheet	bleed 1; twinStrike	bleed 1; twinStrike	pressure	move	owner card: his skills stay, numbers only · your 12-08 sheet lists it on 29 (matched by name) · waits for the new map (RD3 / RD4)
+courier-pigeon	Courier Pigeon	pigeon	base	n	2 · decks 2	29 (new map)	your sheet	flying; ⬆️ drawCard	flying; ⬆️ drawCard; pitchfork	engine	move	your 12-08 sheet lists it on 29 (matched by name) · in Map 2 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4) · carries Map 29's premiere pitchfork (SKDIST3)
+hollow-belly-rat	Brown Rat	rat	base	y	20 · decks 20	29 (new map)	your sheet	siege 1	siege 1	pressure	move	owner card: his skills stay, numbers only · your 12-08 sheet lists it on 29 (matched by name) · in Map 20 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+pack-mule	Pack Mule	mule	base	n	40 · decks 40	29 (new map)	your sheet	delivery 2; anchor	delivery 2; anchor	engine	move	your 12-08 sheet lists it on 29 (matched by name) · in Map 40 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+trash-panda-trickster	Raccoon	raccoon	base	n	0a · decks 0a	29 (new map)	your sheet	nocturnal 1; ⬆️ gain	nocturnal 1; ⬆️ gain	engine	move	your 12-08 sheet lists it on 29 (matched by name) · waits for the new map (RD3 / RD4)
+NEW-30-carp-courier	Carp Courier	carp courier	base	n	-	30 (new map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Carp Courier"" on 30 · concept: Delivery + Swift; the Legion's river courier"
+NEW-30-trout-shield-mate	Trout Shield-mate	trout shield-mate	base	n	-	30 (new map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Trout Shield-mate"" on 30 · concept: Helmet + Guardian; Legion infantry"
+armored-mastiff	Armored Mastiff	dog	base	n	-	30 (new map)	your sheet	vanilla	helmet; formation	value	move	your 12-08 sheet lists it on 30 (matched by name) · budget: over band · waits for the new map (RD3 / RD4) · carries Map 30's premiere helmet (SKDIST3) · carries Map 30's premiere formation (SKDIST3)
+cataphract-destrier	Barded Horse	horse	base	n	16, 22, 40, 40/mx · decks 16, 22, 25, 40	30 (new map)	your sheet	pounce 4; sweep 1	pounce 4; Cleave	pressure	move	your 12-08 sheet lists it on 30 (matched by name) · in Map 16 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+mallard-halberdier	Mallard Halberdier	mallard	base	n	21 · decks 21, 25	30 (new map)	your sheet	reach; pierce 3	reach; pierce 3	pressure	move	your 12-08 sheet lists it on 30 (matched by name) · in Map 21 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+war-hound	War Hound	dog	base	n	-	30 (new map)	your sheet	guardian; overwhelm	guardian; Stampede	wall	move	your 12-08 sheet lists it on 30 (matched by name) · budget: over band · waits for the new map (RD3 / RD4)
+warhorse-charger	Warhorse Charger	horse	base	n	16, 22, 25/muc · decks 16, 22, 25	30 (new map)	your sheet	pounce 2; overwhelm (later)	pounce 2; Stampede	pressure	move	your 12-08 sheet lists it on 30 (matched by name) · in Map 16 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+NEW-31-excavate	(new card)		base	n	-	31 (m4)	to design	-	excavate		new-needed	Map 31 premieres excavate and no card of its list carries it · concept: Gravel Mole (Hollow Kin flavour, the sheet): Excavate, digs a card back from the deck
+baby-bat	Baby Bat	bat	special	n	31/mlb	31 (m4)	list (BIOME2 / CARDMAP1)	flying; nocturnal; sap; thanatosis	flying; nocturnal; Leech; thanatosis	value	keep	
+blind-cave-fish	Blind Cave Fish	cavefish	base	n	31, 31/mjd · decks 31	31 (m4)	your sheet	tide; keenSense; evasive	tide; keenSense; evasive	value	keep	
+cave-centipede	Cave Centipede	centipede	base	n	31, 31/mjd · decks 31	31 (m4)	your sheet	poison 2; pounce 2	Venomous; pounce 2	pressure	keep	
+cave-cricket	Cave Cricket	cave cricket	base	n	31, 31/mjd · decks 31	31 (m4)	your sheet	evasive; 💀 drawCard	evasive; 💀 drawCard	engine	keep	
+cave-flitter	Cave Flitter	bat	base	n	31 · decks 31	31 (m4)	list (BIOME2 / CARDMAP1)	flying; nocturnal 2; sap; evasive	flying; nocturnal 2; Leech; evasive	value	keep	
+cave-olm	Cave Olm	olm	base	n	25/muc, 31, 31/mn · decks 31	31 (m4)	your sheet	keenSense; regen 2; sturdy	keenSense; Heal {self} (Regenerate); sturdy	value	keep	
+cave-pseudoscorpion	Pseudoscorpion	pseudoscorpion	base	n	31, 31/mjd · decks 31	31 (m4)	list (BIOME2 / CARDMAP1)	poison 2; parasite	Venomous; parasite	pressure	keep	
+echo-screecher	Echo Screecher	bat	base	n	25/muc, 31, 31/mn · decks 31	31 (m4)	your sheet	flying; nocturnal; keenSense; intimidate 2	flying; nocturnal; keenSense; intimidate 2	control	keep	
+ghost-crayfish	Cave Crayfish	crayfish	base	n	31 · decks 25, 31	31 (m4)	your sheet	armor 2; regen 2	armor 2; Heal {self} (Regenerate)	value	keep	
+giant-cave-huntsman	Huntsman Spider	huntsman spider	base	n	25/muc, 31, 31/mn · decks 25, 31	31 (m4)	your sheet	pounce 2; speed; keenSense (later)	pounce 2; speed; keenSense	pressure	keep	
+glimmer-spider	Glimmer Spider	spider	base	n	31/mn · decks 31	31 (m4)	your sheet	poison 2; illuminate	Venomous; illuminate	pressure	keep	
+goliath-tentacle	Goliath Tentacle	octopus	boss	n	- · decks 31	31 (m4)	deck only	sweep 5; tide	Cleave; tide	pressure	keep	family rename only (SKDIST3-1)
+guano-beetle	Guano Beetle	beetle	base	n	31	31 (m4)	list (BIOME2 / CARDMAP1)	carrion 1; delivery 1	carrion 1; delivery 1	engine	keep	
+orca-vanguard	Orca	orca	base	n	31/mjd · decks 14, 31	31 (m4)	list (BIOME2 / CARDMAP1)	tide; wave; pack 2	tide; wave; pack 2	control	keep	
+ore-smelter-mole	Ore-Smelter Mole	mole	base	n	31/mlb · decks 31	31 (m4)	list (BIOME2 / CARDMAP1)	heavyMetal; delivery	armor; delivery	engine	redesign	heavyMetal has no SKDIST3 home on 0-40
+prospector-mole	Prospector Mole	mole	base	n	31/mlb	31 (m4)	list (BIOME2 / CARDMAP1)	On Kill gain	On Kill gain; stem	engine	redesign	carries Map 31's premiere stem (SKDIST3)
+spitting-spider	Spitting Spider	spitting spider	base	n	31/mn · decks 31	31 (m4)	your sheet	poisonBolt 2; web 1	Poison Arrow (Arrow kind); web 1	control	keep	family rename only (SKDIST3-1)
+stalactite-golem	Common Pill Bug	pill bug	base	n	31, 31/mn, 40 · special 39* · decks 25, 31, 38, 39, 40	31 (m4)	list (BIOME2 / CARDMAP1)	armor 2; guardian	armor 2; guardian	wall	keep	
+star-nosed-mole	Star-nosed Mole	mole	base	n	25/muc, 31 · decks 31	31 (m4)	list (BIOME2 / CARDMAP1)	purblind; keenSense; speed	purblind; keenSense; speed	value	keep	
+static-bat	Static Bat	bat	base	n	31/mn · decks 31	31 (m4)	list (BIOME2 / CARDMAP1)	flying; nocturnal; electricity 2; evasive	flying; nocturnal; electricity 2; evasive	pressure	keep	
+subterraneaner	Subterraneaner	mole	base	n	31/mn · decks 31	31 (m4)	list (BIOME2 / CARDMAP1)	stealth; ambush	stealth; ambush	pressure	keep	
+sulfur-cinder-moth	Sulfur Cinder Moth	moth	base	n	31/mn · decks 31	31 (m4)	your sheet	💀 damage; flying; illuminate (later)	💀 damage; flying; illuminate	value	keep	
+horseshoe-crab	Horseshoe Crab	horseshoe crab	base	n	12, 31/mjd · decks 12, 25, 31	31b (m4)	your sheet	armor 2; regen 2	armor 2; Heal {self} (Regenerate)	value	move	your 12-08 sheet lists it on 31b (matched by name) · in Map 12 road decks: the list move waits for the deck swap (decks stay in RD0)
+NEW-32-dipper	Dipper	dipper	base	n	-	32 (mwg)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Dipper"" on 32 · concept: Tide + Pounce; walks under the waterfall"
+NEW-32-masonry	(new card)		base	n	-	32 (mwg)	to design	-	masonry		new-needed	Map 32 premieres masonry and no card of its list carries it · concept: Caddisfly Larva: Masonry, builds a stone case in the gorge stream
+box-turtle	Box Turtle	box turtle	base	y	32 · decks 32	32 (mwg)	list (BIOME2 / CARDMAP1)	shell 3	shell 3	value	keep	owner card: his skills stay, numbers only
+fruit-bat	Fruit Bat	fruit bat	base	n	32 · decks 32	32 (mwg)	your sheet	On Action damage	On Action damage; echolocation	value	redesign	carries Map 32's premiere echolocation (SKDIST3)
+muskrat-lodgekeeper	Muskrat Lodgekeeper	muskrat	base	y	25/muc, 32 · decks 32	32 (mwg)	list (BIOME2 / CARDMAP1)	tide; guardian	tide; guardian	wall	keep	owner card: his skills stay, numbers only
+oilbird	Oilbird	oilbird	base	n	32 · decks 32	32 (mwg)	your sheet	keenSense; foraging 2; evasive	keenSense; foraging 2; evasive	engine	keep	
+pearl-mussel-anchorer	Pearl Mussel	oyster	base	n	32	32 (mwg)	list (BIOME2 / CARDMAP1)	anchor; delivery (later)	anchor; delivery	engine	keep	
+platypus-spur	Platypus	platypus	base	y	25/muc, 32 · decks 32	32 (mwg)	your sheet	poison 2; electricity 2	Venomous; electricity 2	pressure	keep	owner card: his skills stay, numbers only
+river-mink	American Mink	mink	base	y	32 · decks 32, 33	32 (mwg)	your sheet	tide; pierce 3; On Kill gain	tide; pierce 3; On Kill gain	engine	keep	owner card: his skills stay, numbers only
+signal-crayfish	Signal Crayfish	crayfish	special	n	32 · decks 32, 33	32 (mwg)	list (BIOME2 / CARDMAP1)	armor 2; crabClaws	armor 2; crabClaws	value	keep	
+snapstick-turtle	Snapping Turtle	snapping turtle	base	y	32 · decks 32	32 (mwg)	list (BIOME2 / CARDMAP1)	tide; armor 2; On Struck buff	tide; armor 2; On Struck buff	support	keep	owner card: his skills stay, numbers only
+whip-spider	Whip Spider	whip spider	base	n	25/muc, 32 · decks 32	32 (mwg)	your sheet	gash 2; ambush 2; keenSense (later)	gash 2; ambush 2; keenSense	pressure	keep	
+anaconda-coil	Green Anaconda	anaconda	base	n	33	33 (mjr)	your sheet	strangle 2; regen 2	strangle 2; Heal {self} (Regenerate)	control	keep	
+cave-swiftlet	Cave Swiftlet	swiftlet	base	n	33 · decks 33	33 (mjr)	list (BIOME2 / CARDMAP1)	flying; keenSense; 🃏 gain	flying; keenSense; 🃏 gain	engine	keep	
+giant-otter	Giant Otter	otter	base	n	33	33 (mjr)	your sheet	tide; pack 2; intimidate 1 (later)	tide; pack 2; intimidate 1	control	keep	
+glass-frog	Glass Frog	glass frog	base	n	33 · decks 33	33 (mjr)	list (BIOME2 / CARDMAP1)	guardian; expose 2	guardian; expose 2	wall	keep	
+hoatzin	Hoatzin	hoatzin	base	n	33 · decks 33	33 (mjr)	your sheet	flying; intimidate 1	flying; intimidate 1; boomerang	control	redesign	carries Map 33's premiere boomerang (SKDIST3)
+piranha-shoal	Red-bellied Piranha	piranha	special	n	33 · decks 33	33 (mjr)	your sheet	bloodlust	bloodlust; mimic	value	redesign	carries Map 33's premiere mimic (SKDIST3)
+river-dolphin	River Dolphin	dolphin	base	n	33	33 (mjr)	your sheet	tide 2; reach; keenSense (later)	tide 2; reach; keenSense	value	keep	
+tapir	Lowland Tapir	tapir	base	n	33 · decks 33	33 (mjr)	list (BIOME2 / CARDMAP1)	tide; ⬆️ spawnCard; armor 1 (later)	tide; ⬆️ spawnCard; armor 1	value	keep	⬆️ spawnCard: trigger form, check its action
+vampire-bat-nurse	Vampire Bat Nurse	bat	base	n	33 · decks 33	33 (mjr)	list (BIOME2 / CARDMAP1)	nursing 2; sap	Heal {ally}; Leech	support	keep	
+voltaic-eel	Electric Eel	electric eel	base	n	33 · decks 33	33 (mjr)	your sheet	tide; electricity 2; speed	tide; electricity 2; speed	pressure	keep	
+NEW-34-sentinel	(new card)		base	n	-	34 (new map)	to design	-	sentinel		new-needed	Map 34 premieres sentinel and no card of its list carries it · concept: give it to the Night Monkey Lookout (named on 34): Sentinel, it watches the dusk
+firefly-swarm	Firefly Swarm	firefly	base	n	38 · decks 38	34 (new map)	your sheet	fireBolt 2; illuminate (later)	Cinder (Arrow kind); illuminate	pressure	move	your 12-08 sheet lists it on 34 (matched by name) · in Map 38 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+leaf-chameleon	Leaf Chameleon	chameleon	base	n	-	34 (new map)	your sheet	invisible 1; reach	stealth; reach	value	move + redesign	your 12-08 sheet lists it on 34 (matched by name) · invisible has no SKDIST3 home on 0-40 · waits for the new map (RD3 / RD4)
+night-monkey-lookout	Night Monkey Lookout	night monkey	base	n	-	34 (new map)	your sheet	nocturnal; keenSense; expose 1	nocturnal; keenSense; expose 1	value	move	your 12-08 sheet lists it on 34 (matched by name) · waits for the new map (RD3 / RD4)
+poison-dart-frog	Poison Dart Frog	frog	base	n	-	34 (new map)	your sheet	poison 3; poisonous 1	Venomous; poisonous 1	pressure	move	your 12-08 sheet lists it on 34 (matched by name) · budget: over band · waits for the new map (RD3 / RD4)
+slow-loris	Slow Loris	slow loris	base	n	-	34 (new map)	your sheet	feeble; poison 1	feeble; Venomous	pressure	move	your 12-08 sheet lists it on 34 (matched by name) · waits for the new map (RD3 / RD4)
+aye-aye-prowler	Aye-aye Prowler	aye-aye	base	n	-	35 (new map)	your sheet	sunshy; expose 1; backstab 1	drop sunshy; expose 1; backstab 1; relict	pressure	move + redesign	your 12-08 sheet lists it on 35 (matched by name) · sunshy has no SKDIST3 home on 0-40 · budget: under band · waits for the new map (RD3 / RD4) · carries Map 35's premiere relict (SKDIST3)
+canopy-sloth-guardian	Canopy Sloth Guardian	sloth	base	n	-	35 (new map)	your sheet	guardian; evolute	guardian; evolute	wall	move	your 12-08 sheet lists it on 35 (matched by name) · waits for the new map (RD3 / RD4)
+hanging-loafer	Hanging Loafer	sloth	base	n	-	35 (new map)	your sheet	evoluteAlpha	(replace)	value	move + redesign	your 12-08 sheet lists it on 35 (matched by name) · evoluteAlpha has no SKDIST3 home on 0-40 · waits for the new map (RD3 / RD4)
+spectral-tarsier	Spectral Tarsier	tarsier	base	n	-	35 (new map)	your sheet	sunshy; nocturnal; ambush 1; backstab 1; keenSense (later)	drop sunshy; nocturnal; ambush 1; backstab 1; keenSense	pressure	move + redesign	your 12-08 sheet lists it on 35 (matched by name) · sunshy has no SKDIST3 home on 0-40 · 4 skills with its level table (3 at most) · waits for the new map (RD3 / RD4)
+strangler-vine	Strangler Fig	snake	base	n	11 · decks 11	35 (new map)	your sheet	strangle 2; thorns 2	strangle 2; thorns 2	control	move	your 12-08 sheet lists it on 35 (matched by name) · in Map 11 road decks: the list move waits for the deck swap (decks stay in RD0) · waits for the new map (RD3 / RD4)
+velvet-worm	Velvet Worm	velvet worm	base	n	-	35 (new map)	your sheet	web 2; thorns 1	web 2; thorns 1	control	move	your 12-08 sheet lists it on 35 (matched by name) · budget: over band · waits for the new map (RD3 / RD4)
+NEW-36-collared-harpy-eagle	Collared Harpy Eagle	collared harpy eagle	base	n	-	36 (new map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Collared Harpy Eagle"" on 36 · concept: Flying + Pounce, Tribes beast-bond (Esprit)"
+NEW-36-garland-peccary	Garland Peccary	garland peccary	base	n	-	36 (new map)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Garland Peccary"" on 36 · concept: Stampede + Esprit, Tribes beast-bond"
+bullet-ant-sentry	Bullet Ant Sentry	bullet ant	base	n	-	36 (new map)	your sheet	detonate 2; poison 1 (later)	(replace); Venomous	pressure	move + redesign	your 12-08 sheet lists it on 36 (matched by name) · detonate premieres on 37 (card on 36) · waits for the new map (RD3 / RD4)
+egg-bug	Cocoon		baby	n	-	36 (new map)	your sheet	chrysalis; hatchling (later)	chrysalis; hatchling	engine	move	your 12-08 sheet lists it on 36 (matched by name) · budget: under band · waits for the new map (RD3 / RD4)
+hooded-pitohui	Hooded Pitohui	hooded pitohui	base	n	-	36 (new map)	your sheet	flying; warningColours 2	flying; warningColours 2	value	move	your 12-08 sheet lists it on 36 (matched by name) · waits for the new map (RD3 / RD4)
+anvilwhisker-otter	Anvilwhisker Otter	otter	base	n	37, 38 · decks 25, 37, 38	37 (m3)	your sheet	each turn forgeWeapon	each turn forgeWeapon; detonate; chilli	value	redesign	each turn forgeWeapon: trigger form, check its action · carries Map 37's premiere detonate (SKDIST3) · carries Map 37's premiere chilli (SKDIST3)
+basalt-boar	Wild Boar	boar	base	n	31/mlb, 37, 39, 40, 40/mx · decks 25, 37, 38, 39, 40	37 (m3)	your sheet	armor 2; overwhelm; recoil 1	armor 2; Stampede; recoil 1	pressure	keep	
+cinder-hornet	European Hornet	hornet	base	n	37, 38, 40/mx · decks 25, 37, 38, 40	37 (m3)	your sheet	flying; daunt; swarm	flying; daunt [Daunt home: proposal rides 19]; swarm	control	keep	daunt: no SKDIST3 home; proposal 19
+grindstone-boar	Grindstone Boar	boar	base	n	31/mlb, 37, 38 · decks 37	37 (m3)	list (BIOME2 / CARDMAP1)	rend; crack 4; recoil 1	Embrittle; crack 4; recoil 1	pressure	keep	family rename only (SKDIST3-1)
+obsidian-scorpion	Obsidian Scorpion	scorpion	base	n	25/muc, 37, 38, 39, 40, 40/mx · decks 19, 25, 37, 38, 39, 40	37 (m3)	your sheet	poison 2; rend	Venomous; Embrittle	pressure	keep	family rename only (SKDIST3-1)
+quillback-elder	Quillback Elder	porcupine	base	n	37, 40 · decks 25, 37, 40	37 (m3)	list (BIOME2 / CARDMAP1)	fireArrow 1; crack 2; armor 2 (later)	Arrow (Flaming); crack 2; armor 2	pressure	keep	family rename only (SKDIST3-1)
+secretary-bird-stomper	Secretary Bird Stomper	eagle	enemy-only	n	- · decks 37	37 (m3)	deck only	encore	twinStrike	value	redesign	encore has no SKDIST3 home on 0-40
+woodpecker-finch	Woodpecker Finch	woodpecker	base	n	37 · decks 25, 37	37 (m3)	your sheet	flying; delivery; each turn forgeWeapon	flying; delivery; each turn forgeWeapon	engine	keep	each turn forgeWeapon: trigger form, check its action
+NEW-38-omega	(new card)		base	n	-	38 (m9)	to design	-	omega		new-needed	Map 38 premieres omega and no card of its list carries it · concept: Lava Lizard (named on 38): Omega, the last of its brood on the basalt (an Evomax line)
+NEW-38-sally-lightfoot-crab	Sally Lightfoot Crab	sally lightfoot crab	base	n	-	38 (m9)	your sheet	-	(by the map's learnt skills)		new-needed	"your 12-08 sheet names ""+ Sally Lightfoot Crab"" on 38 · concept: Swift + Evasive on the lava shore"
+ember-centipede	Giant Centipede	centipede	base	n	38 · decks 38	38 (m9)	list (BIOME2 / CARDMAP1)	speed; poison 2; dry (later)	speed; Venomous; dry	pressure	keep	
+honey-badger-fury	Honey Badger	honey badger	base	n	31/mlb, 38, 39 · decks 38, 39	38 (m9)	your sheet	pounce 2; immunity; exploit 2 (later)	pounce 2; immunity; exploit 2	pressure	keep	
+land-iguana	Land Iguana	lizard	base	n	38 · decks 38	38 (m9)	your sheet	dry; guardian; foraging 2 (later)	dry; guardian; foraging 2	engine	keep	
+lava-lizard	Lava Lizard	lizard	base	n	38 · decks 38	38 (m9)	your sheet	heat; speed; intimidate 2 (later)	heat; speed; intimidate 2	control	keep	
+magma-salamander	Marine Iguana	marine iguana	base	n	38	38 (m9)	your sheet	fireBolt 1; 💀 damage	Cinder (Arrow kind); 💀 damage	pressure	keep	family rename only (SKDIST3-1)
+pumice-beetle	Pumice Beetle	dung beetle	base	n	38, 40 · decks 38, 40	38 (m9)	your sheet	⬆️ gain; fireBolt 1 (later)	⬆️ gain; Cinder (Arrow kind)	engine	keep	family rename only (SKDIST3-1)
+berserker-boar	Berserker Boar	boar	base	n	39, 40 · decks 10, 39	39 (me)	list (BIOME2 / CARDMAP1)	twinStrike; recoil 1	twinStrike; recoil 1; earthquake	pressure	redesign	carries Map 39's premiere earthquake (SKDIST3)
+carrion-beetle	Carrion Beetle	carrion beetle	base	n	39 · decks 39	39 (me)	your sheet	carrion 4; 💀 heal	carrion 4; 💀 heal	support	keep	
+deep-cave-troll	Cave Bear	bear	base	n	39, 40 · decks 39, 40	39 (me)	your sheet	mighty; pulverise	mighty; pulverise	value	keep	
+fire-chaser-beetle	Fire-chaser Beetle	beetle	base	n	39	39 (me)	list (BIOME2 / CARDMAP1)	flying; heat; carrion 2	flying; heat; carrion 2	value	keep	
+giant-tube-worm	Ventplume Tube Worm	giant tube worm	enemy-only	n	- · special 39* · decks 39	39 (me)	your sheet	dry; throng 10 (later)	dry; swarm	value	move + redesign	your 12-08 sheet lists it on 39 (matched by name) · throng has no SKDIST3 home on 0-40
+magma-titan	Cape Buffalo	cape buffalo	base	n	25/muc, 31/mlb, 39, 40/mx · decks 31, 38, 39, 40	39 (me)	your sheet	exploit 3; mighty (later)	exploit 3; mighty	pressure	keep	
+nene-goose	Nene Goose	goose	base	n	39 · decks 39	39 (me)	your sheet	flying; On Ready heal; taunt (later)	flying; On Ready heal; taunt	support	keep	
+thunder-lizard	Thunder Lizard	lizard	base	n	39 · decks 39	39 (me)	list (BIOME2 / CARDMAP1)	electricity 2; overwhelm	electricity 2; Stampede	pressure	keep	
+ancient-sloth-titan	Ancient Sloth Titan	sloth	enemy-only	n	- · special 40* · decks 40	40 (m11)	list (BIOME2 / CARDMAP1)	bulwark 2; slow	Spawn {Log Wall}; slow	wall	keep	family rename only (SKDIST3-1) · road decks only
+ash-cloud-condor	Andean Condor	condor	base	n	0a, 40 · decks 0a, 39, 40	40 (m11)	your sheet	⬆️ stun; flying	⬆️ stun; flying; fortify	control	redesign	carries Map 40's premiere fortify (SKDIST3)
+ash-moth	Ash Moth	moth	enemy-only	n	- · special 40* · decks 40	40 (m11)	list (BIOME2 / CARDMAP1)	flying; nocturnal; poisonPowder 2; illuminate	flying; nocturnal; poisonPowder 2; illuminate	control	keep	road decks only
+bombardier-beetle	Bombardier Beetle	bombardier beetle	base	n	9a, 40 · decks 9a	40 (m11)	list (BIOME2 / CARDMAP1)	poisonBarbs 1; armor 2	Thorns {poison}; armor 2	value	keep	family rename only (SKDIST3-1)
+bramblewood-bonebreaker	Bonebreaker	bear	enemy-only	n	- · decks 40	40 (m11)	deck only	stagger	Feeble token	value	retune	budget: over band
+caldera-wyrm	The Caldera Komodo	komodo dragon	boss	y	40/mx · decks 40	40 (m11)	your sheet	armor 1; pounce 5; bleed 2	armor 1; pounce 5; bleed 2	pressure	keep	owner card: his skills stay, numbers only
+cave-warlord	Cave Warlord	bear	enemy-only	n	- · decks 40	40 (m11)	deck only	daunt 2; On Ready damage	daunt 2 [Daunt home: proposal rides 19]; On Ready damage	control	keep	daunt: no SKDIST3 home; proposal 19 · road decks only
+fumarole-ibex	Fumarole Ibex	ibex	base	n	40 · special 24* · decks 24, 40	40 (m11)	your sheet	pounce 2; mountainClimber	pounce 2; mountainClimber; loyal	pressure	redesign	carries Map 40's premiere loyal (SKDIST3)
+granite-ox-golem	Gaur	gaur	base	n	40/mx · decks 40	40 (m11)	your sheet	recoil 2; ⬆️ stun	recoil 2; ⬆️ stun	control	keep	
+komodo-warlord	Komodo Dragon	komodo dragon	base	n	40/mx · decks 19, 40	40 (m11)	your sheet	poison 3; bleed 2	Venomous; bleed 2	pressure	keep	
+mountain-hare	Mountain Hare	hare	base	n	40 · decks 40	40 (m11)	list (BIOME2 / CARDMAP1)	quick; evasive	Speed; evasive	value	keep	family rename only (SKDIST3-1)
+rockslide-ram	Bighorn Sheep	ram	base	n	0a, 40 · decks 0a, 40	40 (m11)	your sheet	pounce 2; overwhelm	pounce 2; Stampede	pressure	keep	
+vampire-roost	Vampire Roost	vampire bat	enemy-only	n	- · special 40* · decks 40	40 (m11)	list (BIOME2 / CARDMAP1)	onDeathSpawn; nocturnal	onDeathSpawn; nocturnal	engine	keep	road decks only
+fire-drake-hatchling	Komodo Hatchling	komodo dragon	baby	n	- · special 40* · decks 40	40a (m11)	your sheet	pounce 2; hatchling (later); bleed 2 (later)	pounce 2; hatchling; bleed 2	engine	move	your 12-08 sheet lists it on 40a (matched by name)

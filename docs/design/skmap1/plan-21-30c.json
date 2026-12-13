@@ -1,0 +1,38 @@
+{"_about": "SKMAP1-CARDS bands 11-30 follow-up after the carrier check: early skills on cards whose first list is a map earlier (Ice Floes, Ice Hollow, Singing Dunes), the second Embolden / Injured carriers, deck swaps so every featured skill is in one of its map's fights, and decks that used cards which left a list.",
+ "cards": {
+  "bearded-seal": {"del": ["embolden"], "set": {"inspiring": 2}, "why": "back to Inspiring 2: it is obtainable from Map 21 (the Ice Floes), before Embolden's map"},
+  "walrus-icebreaker": {"del": ["rend"], "lvlDel": ["rend"], "set": {"embolden": 1}, "why": "Embolden carrier of Wolfsbane Tundra (a bull walrus's bellow)"},
+  "badger-berserker": {"del": ["injured"], "why": "it is on The Ice Hollow's list (Map 23), before Injured's map: no Injured"},
+  "ravenous-wolverine": {"set": {"injured": 1}, "why": "Injured carrier of Rimefire Springs (the hurt come to heal), placed on its list"},
+  "ember-jackal": {"set": {"injured": 1}, "why": "Injured carrier of Rimefire Springs (a scorched jackal)"},
+  "caustic-scorpion": {"del": ["rage"], "why": "Rage premieres on Map 20 (it is on the Singing Dunes' list, Map 19)"},
+  "fennec-fox": {"set": {"rage": true}, "why": "Rage carrier of The Pale Desert (a cornered fennec)"},
+  "spitting-spider": {"del": ["web"], "lvlDel": ["web"], "why": "Web is on no list before Map 34"},
+  "orca-vanguard": {"del": ["pack"], "lvlDel": ["pack"], "why": "Pack is on no list before Map 22"},
+  "frostmoon-howler": {"del": ["prepare"], "why": "Prepare is on no list"},
+  "hoopoe-herald": {"del": ["expose"], "why": "Expose is on no list"}
+ },
+ "lists": {"m22": {"add": ["ravenous-wolverine"]}},
+ "decks": {
+  "10-5": {"kraken-spawnling": "cone-snail"},
+  "15-3": {"quarry-mole": "grass-tick"},
+  "14-A-2": {"glasswing-butterfly": "bolas-spider"},
+  "18-A-6": {"barrel-cactus": "fire-hawk"},
+  "16-4": {"snowshoe-hare": "carrion-crow"},
+  "16-5": {"timber-wolf-pack": "dam-keeper-beaver"},
+  "16-7": {"timber-wolf-pack": "acorn-pelter-squirrel"},
+  "17-1": {"ice-petrel": "snow-bunting-archer", "beluga": "arctic-tern", "snow-ermine": "snowshoe-hare"},
+  "17-2": {"ice-petrel": "snow-bunting-archer"},
+  "17-3": {"ice-petrel": "icefletch-fox"},
+  "17-4": {"ice-petrel": "snow-bunting-archer", "snow-ermine": "snowshoe-hare"},
+  "17-5": {"ice-petrel": "snow-bunting-archer", "beluga": "arctic-tern"},
+  "17-6": {"ice-petrel": "snow-bunting-archer", "snow-ermine": "snowshoe-hare"},
+  "17-7": {"ice-petrel": "snow-bunting-archer", "snow-ermine": "snowshoe-hare"},
+  "17-8": {"ice-petrel": "snow-bunting-archer", "beluga": "arctic-tern"},
+  "11-1": {"apollo-butterfly": "flagellant-vulture"},
+  "11-A-1": {"alpine-marmot": "badger-stonemason"},
+  "11-A-2": {"chipmunk-hoarder": "marmot-stonecutter"},
+  "11-A-3": {"alpine-marmot": "quill-flinger-porcupine"},
+  "21-2": {"archerfish": "permafrost-mammoth"}
+ }
+}

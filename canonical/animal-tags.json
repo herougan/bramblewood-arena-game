@@ -65,11 +65,11 @@
   }
  ],
  "counts": {
-  "cards": 1047,
-  "creatures": 948,
-  "tagged": 950,
-  "animals": 416,
-  "groups": 159,
+  "cards": 1066,
+  "creatures": 967,
+  "tagged": 969,
+  "animals": 422,
+  "groups": 163,
   "withSubtype": 100,
   "proposed": 20,
   "subtype": {
@@ -93,42 +93,42 @@
    "art": 53,
    "ee": 8,
    "flavor": 14,
-   "icon": 59,
-   "name": 694,
+   "icon": 67,
+   "name": 706,
    "proposed": 20,
-   "type": 100
+   "type": 99
   },
   "topGroups": {
    "hummingbird": 44,
    "otter": 43,
-   "fish": 37,
-   "beetle": 22,
-   "lizard": 20,
+   "fish": 35,
+   "beetle": 23,
+   "lizard": 23,
+   "cat": 19,
    "turtle": 19,
    "fox": 19,
    "duck": 19,
    "frog": 18,
-   "cat": 17,
+   "wolf": 17,
    "bat": 17,
    "salamander": 17,
-   "wolf": 16,
    "snake": 16,
    "rabbit": 16,
    "heron": 14,
+   "owl": 13,
    "spider": 13,
    "crow": 13,
    "songbird": 13,
-   "owl": 12,
    "ant": 12,
    "bear": 12,
    "squirrel": 12,
+   "deer": 12,
    "mouse": 12,
    "crab": 12,
    "rat": 12,
+   "bee": 11,
    "worm": 11,
-   "badger": 11,
-   "deer": 11,
-   "bee": 10
+   "badger": 11
   }
  },
  "ownerCalls": [
@@ -10966,7 +10966,7 @@
    "icon": "🫧",
    "creature": true,
    "animal": "salp",
-   "group": "jellyfish",
+   "group": "tunicate",
    "subtype": null,
    "how": "name"
   },
@@ -10975,20 +10975,22 @@
    "name": "Myxozoan",
    "icon": "🦠",
    "creature": true,
-   "animal": "fish",
-   "group": "fish",
+   "animal": "myxozoan",
+   "group": "myxozoan",
    "subtype": null,
-   "how": "type"
+   "how": "name",
+   "note": "a cnidarian parasite of fish (species Cnidaria)"
   },
   {
    "id": "polypodium-hydriforme",
    "name": "Polypodium",
    "icon": "🪼",
    "creature": true,
-   "animal": "fish",
-   "group": "fish",
+   "animal": "polypodium",
+   "group": "polypodium",
    "subtype": null,
-   "how": "type"
+   "how": "name",
+   "note": "a cnidarian parasite of sturgeon eggs (species Cnidaria)"
   },
   {
    "id": "purple-sea-urchin",
@@ -11047,6 +11049,202 @@
    "creature": true,
    "animal": "spider",
    "group": "spider",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "grass-tick",
+   "name": "Grass Tick",
+   "icon": "🕷️",
+   "creature": true,
+   "animal": "tick",
+   "group": "tick",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json"
+  },
+  {
+   "id": "burrowing-owl",
+   "name": "Burrowing Owl",
+   "icon": "🦉",
+   "creature": true,
+   "animal": "burrowing owl",
+   "group": "owl",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json"
+  },
+  {
+   "id": "sand-cat",
+   "name": "Sand Cat",
+   "icon": "🐈",
+   "creature": true,
+   "animal": "sand cat",
+   "group": "cat",
+   "subtype": null,
+   "how": "name",
+   "note": "kept as set in cards.json"
+  },
+  {
+   "id": "skylark",
+   "name": "Skylark",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "bird",
+   "group": "bird",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "roe-deer",
+   "name": "Roe Deer",
+   "icon": "🦌",
+   "creature": true,
+   "animal": "deer",
+   "group": "deer",
+   "subtype": null,
+   "how": "type"
+  },
+  {
+   "id": "mad-hatterpillar",
+   "name": "Mad Hatterpillar",
+   "icon": "🐛",
+   "creature": true,
+   "animal": "caterpillar",
+   "group": "caterpillar",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "green-shield-bug",
+   "name": "Green Shield Bug",
+   "icon": "🪲",
+   "creature": true,
+   "animal": "shieldbug",
+   "group": "shieldbug",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "common-wasp",
+   "name": "Common Wasp",
+   "icon": "🐝",
+   "creature": true,
+   "animal": "wasp",
+   "group": "wasp",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "chuckwalla-waterbearer",
+   "name": "Chuckwalla Waterbearer",
+   "icon": "🦎",
+   "creature": true,
+   "animal": "lizard",
+   "group": "lizard",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "collared-lizard-firekeeper",
+   "name": "Collared Lizard Firekeeper",
+   "icon": "🦎",
+   "creature": true,
+   "animal": "lizard",
+   "group": "lizard",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "cliff-swallow",
+   "name": "Cliff Swallow",
+   "icon": "🐦",
+   "creature": true,
+   "animal": "bird",
+   "group": "bird",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "mud-dauber-wasp",
+   "name": "Mud Dauber",
+   "icon": "🐝",
+   "creature": true,
+   "animal": "bee",
+   "group": "bee",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "sabretooth-fossil",
+   "name": "Sabre-tooth Skull",
+   "icon": "🦴",
+   "creature": true,
+   "animal": "big cat",
+   "group": "cat",
+   "subtype": null,
+   "how": "name",
+   "note": "a sabre-toothed cat skull (a fossil card)"
+  },
+  {
+   "id": "dire-wolf-fossil",
+   "name": "Dire Wolf Bones",
+   "icon": "🦴",
+   "creature": true,
+   "animal": "wolf",
+   "group": "wolf",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "trilobite-fossil",
+   "name": "Trilobite",
+   "icon": "🪲",
+   "creature": true,
+   "animal": "beetle",
+   "group": "beetle",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "ammonite-fossil",
+   "name": "Ammonite",
+   "icon": "🐚",
+   "creature": true,
+   "animal": "snail",
+   "group": "snail",
+   "subtype": null,
+   "how": "icon"
+  },
+  {
+   "id": "raptor-fossil",
+   "name": "Raptor Skeleton",
+   "icon": "🦴",
+   "creature": true,
+   "animal": "lizard",
+   "group": "lizard",
+   "subtype": null,
+   "how": "name",
+   "note": "a raptor skeleton (a fossil card; the taxonomy has no dinosaur group: filed with the lizards)"
+  },
+  {
+   "id": "megalodon-fossil",
+   "name": "Megalodon Tooth",
+   "icon": "🦴",
+   "creature": true,
+   "animal": "shark",
+   "group": "shark",
+   "subtype": null,
+   "how": "name",
+   "note": "a megalodon tooth (a fossil card)"
+  },
+  {
+   "id": "mammoth-fossil",
+   "name": "Frozen Mammoth Calf",
+   "icon": "🦣",
+   "creature": true,
+   "animal": "mammoth",
+   "group": "elephant",
    "subtype": null,
    "how": "name"
   }

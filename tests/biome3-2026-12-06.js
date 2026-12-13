@@ -172,7 +172,10 @@ const dozeRun = (slot, foes, seed, id)=>{ const b = board({}, seed || 2, [[1, id
   ok(JSON.stringify(dozeRun(2, [2, 1, 0], 13).ev) === JSON.stringify(dozeRun(2, [2, 1, 0], 13).ev), '7. a seed repeats (determinism)');
   // the cards that carry it (base or a level line): each ploughs to the centre from the flank
   const real = H.loadCardDefs(), carriers = Object.keys(real).filter(id=> JSON.stringify(real[id]).includes('"bulldoze"')).sort();
-  const live = carriers.filter(id=> ((real[id].effects || {}).bulldoze)); Object.assign(defs, Object.fromEntries(live.map(id=> [id, Object.assign({}, real[id], {wait: 0})])));
+  // 2026-12-10 (RDTEST): the redesign (RD1) dropped Bulldoze from the Roosevelt Elk, the Bison and the Quillguard (it premieres on Map 18, after their maps), leaving
+  // two base carriers; a level-line carrier (the Bowhead Whale, Level 2) now ploughs too, at its first Bulldoze level, so every carrier is run
+  const lvlDoze = id=>{ const d = real[id], ls = d.levelSkills || {}, lb = d.levelBonus || {}; const k = Object.keys(Object.assign({}, ls, lb)).map(Number).sort((a, b)=> a - b).find(k=> (ls[k] || {}).bulldoze || ((lb[k] || {}).skills || {}).bulldoze); return k == null ? null : (ls[k] || {}).bulldoze || lb[k].skills.bulldoze; };
+  const live = carriers.filter(id=> ((real[id].effects || {}).bulldoze) || lvlDoze(id)); Object.assign(defs, Object.fromEntries(live.map(id=> [id, Object.assign({}, real[id], {wait: 0, effects: Object.assign({}, real[id].effects, (real[id].effects || {}).bulldoze ? {} : {bulldoze: lvlDoze(id)})})])));
   const hitLine = live.filter(id=> dozeRun(2, [2, 1, 0], 2, id).line >= 1);
   ok(live.length >= 3 && hitLine.length === live.length, `7. every card with Bulldoze ploughs on (${hitLine.length}/${live.length}: ${live.join(', ')}; carriers incl. level lines: ${carriers.join(', ')})`);
 }

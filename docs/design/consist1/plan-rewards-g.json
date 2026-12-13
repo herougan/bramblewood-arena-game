@@ -1,0 +1,21 @@
+{
+ "_about": "CONSIST1 (2026-12-13) follow-up (RW3 rule 5, tests/rw3: every main map has a skirmish-exclusive card, one on a skirmish-kind fight): Windfall Orchard 25-2 pays the Fruit Bat (was 25-6, beside the Antler Skirmisher); the Border Skirmish 65-2 the Golden Pheasant (its showcase; 65-7 the War Hound now); Death Valley 67-1 the Ember Jackal (its leader; 67-7 the Quill Volley now); the Jungle 28-3 the Mirrorhide Mutant (its leader); the Cenote 29-3 the Mayfly Dancer (in its deck); the Frozen Crown 21-3 the Alpine Swift (its showcase). Each skirmish's pack card goes (GD-5: none on top of an exclusive).",
+ "source": {
+  "fruit-bat": "mtg:25-2",
+  "golden-pheasant": "mbs:65-2",
+  "war-hound": "mbs:65-7",
+  "ember-jackal": "mdv:67-1",
+  "quill-volley": "mdv:67-7",
+  "mirrorhide-mutant": "mdd:28-3",
+  "mayfly-dancer": "msf:29-3",
+  "alpine-swift": "m21:21-3"
+ },
+ "firstPack": {
+  "mtg:25-2": null,
+  "mbs:65-2": null,
+  "mdv:67-1": null,
+  "mdd:28-3": null,
+  "msf:29-3": null,
+  "m21:21-3": null
+ }
+}

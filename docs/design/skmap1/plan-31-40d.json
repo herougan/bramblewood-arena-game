@@ -1,0 +1,17 @@
+{"_about": "SKMAP1-CARDS band 31-40 follow-up: every featured skill in one of its map's fights; two side-map cards off no-list skills.",
+ "cards": {
+  "baby-bat": {"del": ["thanatosis"], "why": "Thanatosis is on no list"},
+  "granite-ox-golem": {"del": ["recoil"], "why": "Recoil is on no list"}
+ },
+ "decks": {
+  "0-B-2": {"hedgehog-herbalist": "smoke-raccoon"},
+  "19-2": {"quillback-elder": "marsh-gas-toad"},
+  "19-4": {"cinder-hornet": "bogfire-newt"},
+  "20-A-5": {"nene-goose": "fire-chaser-beetle"},
+  "20-4": {"bramblewood-bonebreaker": "glacial-ape-king"}
+ },
+ "decksSet": {
+  "20-A-1": {"thunder-lizard": 1, "berserker-boar": 4, "geode-scorpion": 3, "malachite-golem": 1, "honey-badger-fury": 1, "magma-titan": 3, "basalt-boar": 1},
+  "20-2": {"deep-cave-troll": 4, "basalt-boar": 4, "yeti-chieftain": 2, "alpha-howler": 1, "rockslide-ram": 4, "obsidian-scorpion": 1, "stalactite-golem": 1}
+ }
+}

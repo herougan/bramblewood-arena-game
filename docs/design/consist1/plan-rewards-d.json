@@ -1,0 +1,5 @@
+{
+ "_about": "CONSIST1 (2026-12-13) follow-up: Ashen X (m3-c1, Map 39) is RW2's challenge slot; Grindstone Boar, its challenge card, became the Tar Pits' reward (its first 0-40 map), so the slot takes the Caldera Snow Leopard (Very Rare, new on Map 39's list, not a pack pick) as its challenge card (source.challenge, tests/rw2) instead of the Pinecone Sapper pack card.",
+ "source": {"caldera-snow-leopard": "m3:m3-c1"},
+ "firstPack": {"m3:m3-c1": null}
+}

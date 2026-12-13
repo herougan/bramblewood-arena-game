@@ -1,0 +1,405 @@
+{
+ "tool": "tools/skill_canon_2026_10_31.js 1.1.0 (2026-10-31, SKILL2)",
+ "generated": "2026-12-11T17:58:48.016Z",
+ "fingerprint": "4d9803cc3b76",
+ "context": {
+  "name": "global-b15",
+  "level": 1,
+  "copies": 6,
+  "fights": 400,
+  "pool": 921,
+  "fields": 447,
+  "seed": "tools1",
+  "bramble": 15
+ },
+ "carriers": [
+  "hollow-oath-keeper",
+  "riverwing-envoy",
+  "rivergate-recruit",
+  "antler-skirmisher"
+ ],
+ "attackWeight": 3,
+ "canonRate": {
+  "m": 0.0239,
+  "lo": 0.0205,
+  "hi": 0.0272
+ },
+ "lsqRate": {
+  "m": 0.0237,
+  "lo": 0.0209,
+  "hi": 0.0266
+ },
+ "statRate": {
+  "m": 0.0253,
+  "lo": 0.0181,
+  "hi": 0.032
+ },
+ "kappa": {
+  "m": 1.057,
+  "lo": 0.7703,
+  "hi": 1.3314
+ },
+ "attackInHealth": {
+  "m": 2.24,
+  "lo": 1.625,
+  "hi": 3.6129
+ },
+ "line": {
+  "r2": 0.9683
+ },
+ "placebo": {
+  "effects": {
+   "skill2Placebo": true
+  },
+  "gain": -0.0012,
+  "worthStat": {
+   "m": -0.0494,
+   "lo": -0.8,
+   "hi": 0.4221
+  }
+ },
+ "anchors": [
+  {
+   "id": "armor",
+   "n": 1,
+   "key": "armor 1",
+   "price": 2.33,
+   "reason": "defence per hit; 54 cards; 1.68 x N^1.43 set by the owner's rule (ENG10) on the measured 10-19 worth; SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (armor 1 1.68 -> 2.65, armor 2 4.53 -> 4.23); BAL12 (2026-11-02): re-set at bramble 15 (armor 1 2.65 -> 2.33, armor 2 4.23 -> 3.69)",
+   "gain": 0.0569,
+   "worth": {
+    "m": 2.3981,
+    "lo": 1.9146,
+    "hi": 2.8542
+   },
+   "worthStat": {
+    "m": 2.2469,
+    "lo": 1.6854,
+    "hi": 3.0261
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "armor",
+   "n": 2,
+   "key": "armor 2",
+   "price": 3.7,
+   "reason": "defence per hit; 54 cards; 1.68 x N^1.43 set by the owner's rule (ENG10) on the measured 10-19 worth; SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (armor 1 1.68 -> 2.65, armor 2 4.53 -> 4.23); BAL12 (2026-11-02): re-set at bramble 15 (armor 1 2.65 -> 2.33, armor 2 4.23 -> 3.69)",
+   "gain": 0.1175,
+   "worth": {
+    "m": 4.9544,
+    "lo": 4.4374,
+    "hi": 5.6124
+   },
+   "worthStat": {
+    "m": 4.642,
+    "lo": 3.6636,
+    "hi": 6.3248
+   },
+   "off": true,
+   "offStat": false
+  },
+  {
+   "id": "bleed",
+   "n": 1,
+   "key": "bleed 1",
+   "price": 2.89,
+   "reason": "damage over time that wears off; 17 cards; RECOST1 200-fight measure 2.05 a point (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (bleed 1 2.05 -> 2.47, bleed 2 3.11 -> 4.51); BAL12 (2026-11-02): re-set at bramble 15 (bleed 1 2.47 -> 2.57, bleed 2 4.51 -> 4.74)",
+   "gain": 0.0525,
+   "worth": {
+    "m": 2.1713,
+    "lo": 1.7154,
+    "hi": 2.5737
+   },
+   "worthStat": {
+    "m": 2.0741,
+    "lo": 1.5829,
+    "hi": 2.7961
+   },
+   "off": true,
+   "offStat": true
+  },
+  {
+   "id": "bleed",
+   "n": 2,
+   "key": "bleed 2",
+   "price": 4.87,
+   "reason": "damage over time that wears off; 17 cards; RECOST1 200-fight measure 2.05 a point (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (bleed 1 2.05 -> 2.47, bleed 2 3.11 -> 4.51); BAL12 (2026-11-02): re-set at bramble 15 (bleed 1 2.47 -> 2.57, bleed 2 4.51 -> 4.74)",
+   "gain": 0.1144,
+   "worth": {
+    "m": 4.7304,
+    "lo": 4.2292,
+    "hi": 5.4144
+   },
+   "worthStat": {
+    "m": 4.5185,
+    "lo": 3.6042,
+    "hi": 6.1695
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "fork",
+   "n": true,
+   "key": "fork",
+   "price": 4.95,
+   "reason": "reach (more than one target); 9 cards; RECOST1 measure 1.27 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (fork 1.27 -> 4.92); BAL12 (2026-11-02): re-set at bramble 15 (fork 4.92 -> 3.89)",
+   "gain": 0.1,
+   "worth": {
+    "m": 4.1359,
+    "lo": 3.4937,
+    "hi": 4.8347
+   },
+   "worthStat": {
+    "m": 3.9506,
+    "lo": 2.988,
+    "hi": 5.7091
+   },
+   "off": true,
+   "offStat": false
+  },
+  {
+   "id": "inspiring",
+   "n": 1,
+   "key": "inspiring 1",
+   "price": 3.96,
+   "reason": "an aura on allies; 9 cards; RECOST1 measure 2.3 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (inspiring 1 2.3 -> 3.13); BAL12 (2026-11-02): re-set at bramble 15 (inspiring 1 3.13 -> 3.3); ENG21 (2026-11-03): the new token rule re-measured (inspiring 1 3.3 -> 5.43)",
+   "gain": 0.0731,
+   "worth": {
+    "m": 3.0244,
+    "lo": 2.4869,
+    "hi": 3.61
+   },
+   "worthStat": {
+    "m": 2.8889,
+    "lo": 2.0995,
+    "hi": 4.0672
+   },
+   "off": true,
+   "offStat": false
+  },
+  {
+   "id": "onReadyGold",
+   "n": 1,
+   "key": "onReadyGold 1",
+   "price": 6.65,
+   "reason": "economy (a resource); 11 cards; RECOST1 measure 2.31 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (onReadyGold 1 2.31 -> 5.21); BAL12 (2026-11-02): re-set at bramble 15 (onReadyGold 1 5.21 -> 6.65)",
+   "gain": 0.1788,
+   "worth": {
+    "m": 7.5369,
+    "lo": 6.6625,
+    "hi": 8.7408
+   },
+   "worthStat": {
+    "m": 7.0617,
+    "lo": 5.6041,
+    "hi": 9.8462
+   },
+   "off": true,
+   "offStat": false
+  },
+  {
+   "id": "poison",
+   "n": 1,
+   "key": "poison 1",
+   "price": 2.72,
+   "reason": "damage over time; 32 cards; 3.0 x N^0.7 fitted to the robust skill test (EN5), measured 3.13 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (poison 1 3 -> 2.27, poison 2 4.87 -> 4.35); BAL12 (2026-11-02): re-set at bramble 15 (poison 1 2.27 -> 2.38, poison 2 4.35 -> 4.68)",
+   "gain": 0.0494,
+   "worth": {
+    "m": 2.0421,
+    "lo": 1.6556,
+    "hi": 2.3856
+   },
+   "worthStat": {
+    "m": 1.9506,
+    "lo": 1.4792,
+    "hi": 2.6875
+   },
+   "off": true,
+   "offStat": true
+  },
+  {
+   "id": "poison",
+   "n": 2,
+   "key": "poison 2",
+   "price": 4.75,
+   "reason": "damage over time; 32 cards; 3.0 x N^0.7 fitted to the robust skill test (EN5), measured 3.13 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (poison 1 3 -> 2.27, poison 2 4.87 -> 4.35); BAL12 (2026-11-02): re-set at bramble 15 (poison 1 2.27 -> 2.38, poison 2 4.35 -> 4.68)",
+   "gain": 0.1138,
+   "worth": {
+    "m": 4.7499,
+    "lo": 4.2121,
+    "hi": 5.4761
+   },
+   "worthStat": {
+    "m": 4.4938,
+    "lo": 3.5595,
+    "hi": 6.1157
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "pounce",
+   "n": 2,
+   "key": "pounce 2",
+   "price": 2.95,
+   "reason": "an early extra hit; 17 cards; RECOST1 measure 0.76 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (pounce 2 1.52 -> 2.65); BAL12 (2026-11-02): re-set at bramble 15 (pounce 2 2.67 -> 2.96)",
+   "gain": 0.0688,
+   "worth": {
+    "m": 2.8434,
+    "lo": 2.2377,
+    "hi": 3.5546
+   },
+   "worthStat": {
+    "m": 2.716,
+    "lo": 2,
+    "hi": 3.7876
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "quick",
+   "n": true,
+   "key": "quick",
+   "price": 2.23,
+   "reason": "timing (no Wait to act); 16 cards; RECOST1 measure 1.12 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (quick 1.12 -> 2.02); BAL12 (2026-11-02): re-set at bramble 15 (quick 2.02 -> 2.23)",
+   "gain": 0.0619,
+   "worth": {
+    "m": 2.6089,
+    "lo": 2.064,
+    "hi": 3.2242
+   },
+   "worthStat": {
+    "m": 2.4444,
+    "lo": 1.7143,
+    "hi": 3.513
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "rage",
+   "n": true,
+   "key": "rage",
+   "price": 3.01,
+   "reason": "a stat swing on low Health; 8 cards; RECOST1 measure 0.99 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (rage 0.99 -> 3.5); BAL12 (2026-11-02): re-set at bramble 15 (rage 3.5 -> 3.01)",
+   "gain": 0.0788,
+   "worth": {
+    "m": 3.3205,
+    "lo": 2.8696,
+    "hi": 3.9294
+   },
+   "worthStat": {
+    "m": 3.1111,
+    "lo": 2.3965,
+    "hi": 4.4068
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "regen",
+   "n": 2,
+   "key": "regen 2",
+   "price": 2.9,
+   "reason": "healing a round; 17 cards; RECOST1 measure 0.48 a point (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (regen 2 0.96 -> 3.45); BAL12 (2026-11-02): re-set at bramble 15 (regen 2 3.45 -> 2.91)",
+   "gain": 0.0966,
+   "worth": {
+    "m": 4.0715,
+    "lo": 3.6249,
+    "hi": 4.7299
+   },
+   "worthStat": {
+    "m": 3.8148,
+    "lo": 3.0391,
+    "hi": 5.3675
+   },
+   "off": true,
+   "offStat": true
+  },
+  {
+   "id": "shell",
+   "n": 2,
+   "key": "shell 2",
+   "price": 0.57,
+   "reason": "damage reduction once; 8 cards; RECOST1 measure 0.47 a point (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (shell 2 0.94 -> 2.72); BAL12 (2026-11-02): re-set at bramble 15 (shell 2 2.72 -> 2.26); FIX9 (2026-11-05): the rule changed (Armor N for the round only); re-set from its own measure (shell 2 2.26 -> 0.57)",
+   "gain": 0.0175,
+   "worth": {
+    "m": 0.7379,
+    "lo": 0.4431,
+    "hi": 1.0233
+   },
+   "worthStat": {
+    "m": 0.6914,
+    "lo": 0.3801,
+    "hi": 1.0598
+   },
+   "off": false,
+   "offStat": false
+  },
+  {
+   "id": "sweep",
+   "n": 2,
+   "key": "sweep 2",
+   "price": 5.08,
+   "reason": "area damage (Cleave); 15 cards; RECOST1 measure 0.55 (high); SKILL2 (2026-10-31): re-set from one shared measure in 3A + H points (sweep 2 1.1 -> 4.82); BAL12 (2026-11-02): re-set at bramble 15 (sweep 2 4.82 -> 5.08)",
+   "gain": 0.0956,
+   "worth": {
+    "m": 3.9549,
+    "lo": 3.3328,
+    "hi": 4.5746
+   },
+   "worthStat": {
+    "m": 3.7778,
+    "lo": 2.8458,
+    "hi": 5.3097
+   },
+   "off": true,
+   "offStat": false
+  }
+ ],
+ "outside": [
+  "armor 2",
+  "bleed 1",
+  "fork",
+  "inspiring 1",
+  "onReadyGold 1",
+  "poison 1",
+  "regen 2",
+  "sweep 2"
+ ],
+ "test": {
+  "effects": {
+   "bloomCopy": {
+    "when": [
+     "day"
+    ]
+   }
+  },
+  "gain": 0.1603,
+  "worth": {
+   "m": 6.6944,
+   "lo": 5.7119,
+   "hi": 8.0117
+  },
+  "worthRuler": {
+   "m": 6.0798,
+   "lo": 5.3524,
+   "hi": 7.0106
+  },
+  "worthStat": {
+   "m": 6.3333,
+   "lo": 4.9216,
+   "hi": 8.7931
+  },
+  "price": 28.13,
+  "net": -22.0502,
+  "verdict": "over-priced",
+  "between": [
+   "onReadyGold 1 (6.65)",
+   "-"
+  ]
+ }
+}

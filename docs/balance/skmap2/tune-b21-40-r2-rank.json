@@ -1,0 +1,37 @@
+{
+ "_about": "SKMAP2-CARDS re-ranks (tools/skmap2/autotune_2026_12_13.js)",
+ "cards": {
+  "bloodscent-shark": {
+   "rarity": "common",
+   "why": "card power 40 (uncommon band 45-68) with no room inside the budget band: re-ranked common"
+  },
+  "glass-octopus": {
+   "rarity": "uncommon",
+   "why": "card power 50 (rare band 52-75) with no room inside the budget band: re-ranked uncommon"
+  },
+  "glasswing-moth": {
+   "rarity": "uncommon",
+   "why": "card power 86 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  },
+  "harbor-seal": {
+   "rarity": "uncommon",
+   "why": "card power 65 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  },
+  "ice-crawler": {
+   "rarity": "uncommon",
+   "why": "card power 65 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  },
+  "lemming-swarm": {
+   "rarity": "uncommon",
+   "why": "card power 81 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  },
+  "shingle-urchin": {
+   "rarity": "common",
+   "why": "card power 35 (uncommon band 45-68) with no room inside the budget band: re-ranked common"
+  },
+  "trebuchet-crew": {
+   "rarity": "common",
+   "why": "card power 24.4 (uncommon band 45-68) with no room inside the budget band: re-ranked common"
+  }
+ }
+}

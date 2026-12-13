@@ -1,0 +1,104 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids eagle-owl-quartermaster,voltaic-eel,naked-mole-rat-digger,kamchatka-bear,anvilwhisker-otter,land-iguana --tag consist1; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "voltaic-eel",
+   "status": "over",
+   "map": 25,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 114%! L3 110%! L10 103%!",
+   "after": "L1 96% L3 94% L10 89%",
+   "note": "over L1 114%! L3 110%! L10 103%! -> L1 96% L3 94% L10 89%; 3/10 -> 2/9 (skills and their levels kept).",
+   "why": "L1 114% of N 27.87 (cap 2 40%), S 8.32: shockBlast 7.82, tide 0.5",
+   "pkg": "consist1"
+  },
+  {
+   "id": "anvilwhisker-otter",
+   "status": "over",
+   "map": 36,
+   "from": {
+    "attack": 4,
+    "health": 15
+   },
+   "to": {
+    "attack": 4,
+    "health": 14
+   },
+   "before": "L1 100%! L3 97% L10 90%",
+   "after": "L1 97% L3 94% L10 88%",
+   "note": "over L1 100%! L3 97% L10 90% -> L1 97% L3 94% L10 88%; 4/15 -> 4/14 (skills and their levels kept).",
+   "why": "L1 100% of N 31.9 (cap 2 37%), S 4.95: perTurn → forgeWeapon 4.2, salvage 0.75",
+   "pkg": "consist1"
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "status": "over",
+   "map": 31,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 82% L3 77% L10 112%!",
+   "after": "L1 65% L3 61% L10 99%",
+   "note": "over L1 82% L3 77% L10 112%! -> L1 65% L3 61% L10 99%; 3/10 -> 2/8 (skills and their levels kept).",
+   "why": "L10 112% of N 38.9 (cap 2 61%), S 22.46: excavate 17.28, unearth 5, darksight 0.18",
+   "pkg": "consist1"
+  },
+  {
+   "id": "land-iguana",
+   "status": "over",
+   "map": 39,
+   "from": {
+    "attack": 4,
+    "health": 19
+   },
+   "to": {
+    "attack": 4,
+    "health": 17
+   },
+   "before": "L1 100% L3 101%! L10 98%",
+   "after": "L1 94% L3 97% L10 94%",
+   "note": "over L1 100% L3 101%! L10 98% -> L1 94% L3 97% L10 94%; 4/19 -> 4/17 (skills and their levels kept).",
+   "why": "L3 101% of N 40.77 (cap 2 36%), S 10.38: dry 4, foraging 3.36, harden 3.02",
+   "pkg": "consist1"
+  },
+  {
+   "id": "kamchatka-bear",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 5,
+    "health": 14
+   },
+   "to": {
+    "attack": 5,
+    "health": 13
+   },
+   "before": "L1 101%! L3 98% L10 95%",
+   "after": "L1 98% L3 95% L10 93%",
+   "note": "over L1 101%! L3 98% L10 95% -> L1 98% L3 95% L10 93%; 5/14 -> 5/13 (skills and their levels kept).",
+   "why": "L1 101% of N 34.47 (cap 2 38%), S 5.93: sharpen 2.98, pounce 2.95",
+   "pkg": "consist1"
+  }
+ ],
+ "flags": [
+  {
+   "id": "eagle-owl-quartermaster",
+   "status": "over",
+   "kind": "owner",
+   "why": "owner card (config refit.ownerCards): L1 103% of N 27.81 (cap 2 33%), S 9.45: arrow 6.26, fletcher 3.19"
+  }
+ ]
+}

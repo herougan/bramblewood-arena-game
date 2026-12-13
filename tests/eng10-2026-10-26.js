@@ -118,7 +118,7 @@ const tx = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT, app = rd('aren
   let caught = 0, flyer = 0; for(let r = 2; r < 12; r++){ const ev = []; e.roundStart(P, r, so, {}, ev); if(ev.some(x=> x.type === 'statusFx' && x.kind === 'tangled' && x.field === 'graspingBriars' && x.targetUid === a.uid)) caught++; if(ev.some(x=> x.kind === 'tangled' && x.targetUid === f.uid)) flyer++; }
   ok(caught >= 9 && a.tangled >= 1, `ENG9-10 Grasping Briars Tangles a unit on each side every round (${caught}/10)`);
   ok(flyer === 0, 'ENG9-10 ... never a Flyer');
-  ok((app.match(/rules:\{graspingBriars:true\}/g) || []).length === 2 && /graspingBriars: \{icon:'🌹'/.test(app), 'ENG9-10 on 12-4 and 12-7, listed with the field effects'); }
+  ok((app.match(/rules:\{graspingBriars:true[,}]/g) || []).length === 2 /* 2026-12-11 (ENG1211, BUGFIX-12-4): 12-4's one rules key also names bishopPath */ && /graspingBriars: \{icon:'🌹'/.test(app), 'ENG9-10 on 12-4 and 12-7, listed with the field effects'); }
 
 // ---- PROP1-1 Hardy, Sunder, Dismantle, Pulverise --------------------------------------------------------------------------------------
 const arm = (c)=>{ c.equipment = 'x-mail'; c.equipOn = true; c.equipDur = 3; c.equipLives = 2; };
@@ -144,7 +144,7 @@ const hook = (P, pid, p, host)=>{ const pl = P[pid]; ['left', 'center', 'right']
   const {e: e2, P: P2} = mk(132); const host2 = put(e2, P2, 2, 'x-wall', 0), l = put(e2, P2, 1, 'x-leech', 1); hook(P2, 1, l, host2); const ev2 = []; e2.endOfRoundUpkeep(P2, so, {}, ev2);
   ok(!ev2.some(x=> x.type === 'parasiteDrain'), 'PROP1-3 ... a plain Parasite does not');
   // 2026-11-25 (TESTFIX11): CARDVET1b took Gorge off the Gangrenous Leech (no Maps 0-20 row uses it); Gorge stays in the engine and the price table
-  ok(require('./lib/redesign.js').skillsAt10('gangrenous-leech').parasite && !require('./lib/redesign.js').skillsAt10('gangrenous-leech').fester && by.fester.value === 2.8 && by.fester.label === 'Gorge', 'PROP1-3 the Gangrenous Leech is a Parasite (Gorge 2.8 on no card since CARDVET1b)'); }
+  ok(require('./lib/redesign.js').skillsAt10('gangrenous-leech').parasite && !require('./lib/redesign.js').skillsAt10('gangrenous-leech').fester && by.fester.value === 2.8 && by.fester.label === 'Fester' /* 2026-12-12 (SKNEW1): the key fester reads Fester again (Gorge is the owner's new skill) */, 'PROP1-3 the Gangrenous Leech is a Parasite (Fester 2.8 on no card since CARDVET1b)'); }
 
 // ---- PROP1-4 the threshold skills -----------------------------------------------------------------------------------------------------------
 { const on = (c, k)=> String(c._en5On || '').split(',').includes(k);
@@ -178,7 +178,11 @@ const hook = (P, pid, p, host)=>{ const pl = P[pid]; ['left', 'center', 'right']
   // line SKILLVAR1 re-set moves to the first card that carries the skill now
   const SV1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test((cards.find(c=> c.id === id) || {}).creatorNote || ''), carries = (x, k2)=> x && ((x.effects || {})[k2] || require('./lib/redesign.js').skillsAt10(x.id)[k2]);
   Object.keys(homes).forEach(k=>{ const k2 = SKAUD1_TO[k] || k; if(!carries(cidX[homes[k]], k2) && SV1(homes[k])){ const nh = cardsX.find(c=> carries(c, k2)); if(nh) homes[k] = nh.id; } });
-  Object.entries(homes).forEach(([k, id])=>{ const k2 = SKAUD1_TO[k] || k; ok(cidX[id] && (cidX[id].effects[k2] || require('./lib/redesign.js').skillsAt10(id)[k2] /* 2026-11-19 (TESTFIX6): LVL10 skills learnt later */) && (om[id] == null || om[id] <= 20 || redesigned(id) /* 2026-11-18 (TESTFIX): FOLD6 moved it past Map 20 */) && (T.budget(cidX[id], {level: 1}).ok || /\(MAPORDER1-D\)\S* .*SKILLVAR1-3 a/.test((cards.find(c=> c.id === id) || {}).creatorNote || '') /* 2026-12-01 (MAPORDER1-D): a magical card replaced on Maps 0-40 (SKILLVAR1-3) is out of play, priced at Map 0 */), `PROP1-4 ${k2} on ${id} (Maps 0-20, inside its budget)`); });
+  // 2026-12-10 (RDTEST): the redesign (RD34) took Throng off its last carriers (Wolverine, Ventplume Tube Worm): SKDIST3 gives Throng no home on Maps 0-40
+  // (worklist: "throng has no SKDIST3 home on 0-40"; an open owner call, SKDIST3-1/2). While that holds, Throng and the keys merged into it (Muster, Beset)
+  // have no home card to check, and Throng must be on no card at all (the engine and the price above still read it)
+  const noThrong = !cardsX.some(c=> carries(c, 'throng')) && /throng has no SKDIST3 home on 0-40/.test(rd('docs/design/redesign-1210/worklist.tsv'));
+  Object.entries(homes).forEach(([k, id])=>{ const k2 = SKAUD1_TO[k] || k; if(k2 === 'throng' && noThrong) return ok(!cards.some(c=> JSON.stringify([c.effects, c.levelSkills, c.levelBonus]).includes('"throng"')), `PROP1-4 ${k}: Throng is on no card (SKDIST3 gives it no home on Maps 0-40, RD34)`); ok(cidX[id] && (cidX[id].effects[k2] || require('./lib/redesign.js').skillsAt10(id)[k2] /* 2026-11-19 (TESTFIX6): LVL10 skills learnt later */) && (om[id] == null || om[id] <= 20 || redesigned(id) /* 2026-11-18 (TESTFIX): FOLD6 moved it past Map 20 */) && (T.budget(cidX[id], {level: 1}).ok || /\(MAPORDER1-D\)\S* .*SKILLVAR1-3 a/.test((cards.find(c=> c.id === id) || {}).creatorNote || '') /* 2026-12-01 (MAPORDER1-D): a magical card replaced on Maps 0-40 (SKILLVAR1-3) is out of play, priced at Map 0 */), `PROP1-4 ${k2} on ${id} (Maps 0-20, inside its budget)`); });
   ok(!cardsX.some(c=> c.effects && ['dirge', 'requiem', 'tally', 'muster', 'beset'].some(k=> c.effects[k])), 'PROP1-4 no card carries Dirge, Requiem, Tally, Muster or Beset (SKAUD1)');
   Object.keys(homes).forEach(k=> ok(tx['ui.skn-e10-' + k] && tx['ui.sk-e10-' + k], `PROP1-4 ${k}: name and text`)); }
 

@@ -1,0 +1,190 @@
+{
+ "generated": "2026-12-12",
+ "games": 200,
+ "mode": "open",
+ "filler": [
+  "warren-scout",
+  "fawn-scout",
+  "bee-sentry",
+  "mouse-sapper",
+  "poison-dart-croaker"
+ ],
+ "bands": {
+  "starter": [
+   0.2,
+   0.48
+  ],
+  "common": [
+   0.35,
+   0.6
+  ],
+  "uncommon": [
+   0.45,
+   0.68
+  ],
+  "quest": [
+   0.45,
+   0.68
+  ],
+  "rare": [
+   0.52,
+   0.75
+  ],
+  "veryrare": [
+   0.56,
+   0.8
+  ],
+  "superrare": [
+   0.6,
+   0.84
+  ],
+  "epic": [
+   0.62,
+   0.87
+  ],
+  "heroic": [
+   0.64,
+   0.89
+  ],
+  "unique": [
+   0.66,
+   0.92
+  ],
+  "questunique": [
+   0.66,
+   0.92
+  ],
+  "legendary": [
+   0.7,
+   0.97
+  ],
+  "mythic": [
+   0.72,
+   1
+  ],
+  "ancient": [
+   0.75,
+   1
+  ]
+ },
+ "method": {
+  "basic": "k copies of the card + filler vs 20 filler; seeds 7700 + 131g",
+  "advanced": "same test deck vs a 20-card deck drawn per game from the top pool (min(4, rarity copy limit) copies, top-rank caps)",
+  "count": "a game counts only if the test side played the card at least once (winRate / advRate over played games; winRateAll over all games)",
+  "lowSampleUnder": 20,
+  "workers": 2,
+  "seconds": {
+   "basic": 19,
+   "total": 19
+  }
+ },
+ "advanced": null,
+ "rows": [
+  {
+   "id": "caustic-scorpion",
+   "name": "Scorpion",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 15,
+   "skills": [
+    "poison"
+   ],
+   "winRate": 53,
+   "advRate": null,
+   "played": 200,
+   "games": 200,
+   "playedShare": 1,
+   "wins": 106,
+   "winRateAll": 53,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.45,
+    "S": 2.72,
+    "x1": 26.72,
+    "x2": 46.85,
+    "N2": 141.2,
+    "ok": true
+   }
+  },
+  {
+   "id": "hoopoe-herald",
+   "name": "Hoopoe",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 6,
+   "skills": [
+    "inspiring"
+   ],
+   "winRate": 72.5,
+   "advRate": null,
+   "played": 200,
+   "games": 200,
+   "playedShare": 1,
+   "wins": 145,
+   "winRateAll": 72.5,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 16.89,
+    "S": 5.9,
+    "x1": 14.9,
+    "x2": 14.7,
+    "N2": 49.76,
+    "ok": true
+   }
+  },
+  {
+   "id": "ravenous-wolverine",
+   "name": "Wolverine",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "injured",
+    "triggers"
+   ],
+   "winRate": 70,
+   "advRate": null,
+   "played": 200,
+   "games": 200,
+   "playedShare": 1,
+   "wins": 140,
+   "winRateAll": 70,
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.02,
+    "S": 5.92,
+    "x1": 20.92,
+    "x2": 26.76,
+    "N2": 100.65,
+    "ok": true
+   }
+  }
+ ]
+}

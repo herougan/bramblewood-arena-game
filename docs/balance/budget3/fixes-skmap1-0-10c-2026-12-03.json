@@ -1,0 +1,97 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids barkplate-beetle,cunning-vixen,grey-seal-bull,opossum-faker,trident-caiman --tag skmap1-0-10c; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "cunning-vixen",
+   "status": "over",
+   "map": 10,
+   "from": {
+    "attack": 2,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 103%! L3 96% L10 94%",
+   "after": "L1 99% L3 92% L10 91%",
+   "note": "over L1 103%! L3 96% L10 94% -> L1 99% L3 92% L10 91%; 2/9 -> 2/8 (skills and their levels kept).",
+   "why": "L1 103% of N 22.21 (cap 2 39%), S 7.88: stealth 6.88, plunder 1",
+   "pkg": "skmap1-0-10c"
+  },
+  {
+   "id": "grey-seal-bull",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 3,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 101%! L3 95% L10 104%!",
+   "after": "L1 93% L3 87% L10 98%",
+   "note": "over L1 101%! L3 95% L10 104%! -> L1 93% L3 87% L10 98%; 3/13 -> 3/11 (skills and their levels kept).",
+   "why": "L1 101% of N 24.48 (cap 2 39%), S 2.83: armor 2.33, tide 0.5",
+   "pkg": "skmap1-0-10c"
+  },
+  {
+   "id": "barkplate-beetle",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 4,
+    "health": 11
+   },
+   "before": "L1 104%! L3 100% L10 102%!",
+   "after": "L1 97% L3 94% L10 97%",
+   "note": "over L1 104%! L3 100% L10 102%! -> L1 97% L3 94% L10 97%; 4/13 -> 4/11 (skills and their levels kept).",
+   "why": "L1 104% of N 29.5 (cap 2 39%), S 5.55: thorns 3.22, armor 2.33",
+   "pkg": "skmap1-0-10c"
+  },
+  {
+   "id": "trident-caiman",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 4,
+    "health": 12
+   },
+   "before": "L1 101%! L3 101%! L10 99%",
+   "after": "L1 97% L3 98% L10 96%",
+   "note": "over L1 101%! L3 101%! L10 99% -> L1 97% L3 98% L10 96%; 4/13 -> 4/12 (skills and their levels kept).",
+   "why": "L1 101% of N 26.4 (cap 2 43%), S 1.61: nocturnal 1.61",
+   "pkg": "skmap1-0-10c"
+  },
+  {
+   "id": "opossum-faker",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 3,
+    "health": 9
+   },
+   "before": "L1 100%! L3 94% L10 103%!",
+   "after": "L1 96% L3 89% L10 99%",
+   "note": "over L1 100%! L3 94% L10 103%! -> L1 96% L3 89% L10 99%; 3/10 -> 3/9 (skills and their levels kept).",
+   "why": "L1 100% of N 20.5 (cap 2 42%), S 1.61: nocturnal 1.61",
+   "pkg": "skmap1-0-10c"
+  }
+ ],
+ "flags": []
+}

@@ -41,7 +41,8 @@ const NAME1_IDS = {'Siege Rhino': 'siege-rhino', 'Booming Bittern': 'booming-bit
 for(const n of mustBeCards){ const base = n.replace(/s$/, ''); ok(names.has(n) || names.has(base) || (NAME1_IDS[n] && cards.some(c=> c.id === NAME1_IDS[n])), `cards.json has "${n}"`); ok(doc.includes(n), `feelings.md names "${n}"`); }
 const rhino = cards.find(c=> c.id === 'siege-rhino');
 // 2026-11-18 (FEEL1 follow-up): the 11-17 redesign made it 5/15 Siege 3 + Sweep 1; the doc's quote must match the card
-ok(rhino && doc.includes(`**Siege Rhino** (${rhino.attack}/${rhino.health}, Wait ${rhino.wait}, Siege ${(rhino.effects || {}).siege}`), 'feelings.md quotes the Siege Rhino as the card stands');
+// 2026-12-12 (SKMAP1-CARDS): its Siege became Bulldoze (Savanna Reaches, Map 17); the quote names the skill the card holds
+ok(rhino && doc.includes(`**Siege Rhino** (${rhino.attack}/${rhino.health}, Wait ${rhino.wait}, ` + ((rhino.effects || {}).siege ? `Siege ${rhino.effects.siege}` : `Bulldoze ${(rhino.effects || {}).bulldoze}`)), 'feelings.md quotes the Siege Rhino as the card stands');
 
 // The hub tab
 const hub = rd('tools', 'hub', 'build_hub.py');

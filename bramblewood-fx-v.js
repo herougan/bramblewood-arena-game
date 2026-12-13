@@ -2061,10 +2061,11 @@ M.miasmaHaze = function(targets, o){ o = o || {}; if(RM()) return NONE(); const 
 // rule off each unit (the live / replayed card's _hasteQuick, not printed Quick, not aloft), so it shows what the 👢 pips show. Per fight: a Hasten unit's
 // first render gusts to every neighbour it makes Quick (none: its swirl); a unit newly made Quick gets a gust from the nearest Hasten unit on its side; one
 // that loses its Quick is forgotten, so a later regain gusts again. Nothing on a render that changes nothing.
+// 2026-12-12 (SKNEW1, TOKSK1): the always-on Hasten is the {when: aura} kind (flat key hasteAura); a plain Hasten gives Haste tokens every turn (its own float)
 M.hasteSync = function(env){ const m = env && env.match; if(!m || m.over || !env.fxOf) return 0;
-  const cards = boardCards().filter(c=> !c.classList.contains('ghost-preview') && !c.classList.contains('is-fogged')), src = cards.filter(c=> env.fxOf(c.getAttribute('data-defid')).haste);
+  const cards = boardCards().filter(c=> !c.classList.contains('ghost-preview') && !c.classList.contains('is-fogged')), src = cards.filter(c=> env.fxOf(c.getAttribute('data-defid')).hasteAura);
   if(!src.length) return 0;
-  const made = cards.filter(c=>{ const e = env.fxOf(c.getAttribute('data-defid')); if(e.haste || e.quick) return false; const lc = liveOf(c); return !!(lc && lc._hasteQuick && lc.hp > 0 && lc.diveAloft == null); });
+  const made = cards.filter(c=>{ const e = env.fxOf(c.getAttribute('data-defid')); if(e.hasteAura || e.quick) return false; const lc = liveOf(c); return !!(lc && lc._hasteQuick && lc.hp > 0 && lc.diveAloft == null); });
   const s = memo(m), seen = s.haste || (s.haste = new Set()), K = c=> c.getAttribute('data-uid'), mk = new Set(made.map(K));
   [...seen].forEach(k=>{ if(k[0] !== 'h' && !mk.has(k)) seen.delete(k); });
   const newSrc = src.filter(c=> !seen.has('h' + K(c))), newMade = made.filter(c=> !seen.has(K(c)));

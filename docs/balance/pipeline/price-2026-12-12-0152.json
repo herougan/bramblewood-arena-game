@@ -1,0 +1,86 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-11T17:52:16.051Z",
+ "finished": "2026-12-11T17:52:16.128Z",
+ "durationSec": 0.1,
+ "args": [
+  "--dry"
+ ],
+ "head": "e7648b121",
+ "inputs": {
+  "measures": "docs/balance/pipeline/state/merged-measures.json",
+  "skill2Items": 231,
+  "pipelineItems": 414,
+  "mapRecordedOnly": 2320,
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": 1.19,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": true,
+  "halfMiss": {
+   "evasive": {
+    "measured": 1.23,
+    "lo": 1.2,
+    "hi": 1.25,
+    "now": 1.18,
+    "statBase": 18.25,
+    "worth": 4.1506,
+    "from": "pipeline measures",
+    "fingerprint": "6713934e30a1"
+   },
+   "flying": {
+    "measured": 1.25,
+    "lo": 1.22,
+    "hi": 1.26,
+    "now": 1.19,
+    "statBase": 18.25,
+    "worth": 4.5652,
+    "from": "pipeline measures",
+    "fingerprint": "6713934e30a1"
+   }
+  }
+ },
+ "counts": {
+  "skills set": 150,
+  "kept": 54,
+  "canon (curve kept)": 6,
+  "table entries changed": 0,
+  "trigger pairs": 21
+ },
+ "changed": [],
+ "flagged": [
+  {
+   "id": "evasive multiplier",
+   "why": "measures imply x1.23 [1.2, 1.25] on stat terms of 18.25, the budget has x1.18 (an owner call: --set-const evasive=1.23)"
+  },
+  {
+   "id": "flying multiplier",
+   "why": "measures imply x1.25 [1.22, 1.26] on stat terms of 18.25, the budget has x1.19 (an owner call: --set-const flying=1.25)"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "record: armor=3: measured 6.5 [5.98, 7.14], the canon curve gives 4.85 (kept: two canon points fix the curve)",
+  "record: armor=4: measured 4.95 [4.64, 5.52], the canon curve gives 5.88 (kept: two canon points fix the curve)",
+  "record: armor=5: measured 5.01 [4.75, 5.58], the canon curve gives 6.83 (kept: two canon points fix the curve)",
+  "record: armor=2: measured 4.81 [4.58, 5.19], the canon curve gives 3.7 (kept: two canon points fix the curve)",
+  "record: bleed=3: measured 6.79 [6.43, 7.69], the canon curve gives 6.61 (kept: two canon points fix the curve)",
+  "record: poison=3: measured 6.26 [5.92, 7.61], the canon curve gives 6.59 (kept: two canon points fix the curve)"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "docs/balance/pipeline/state/merged-measures.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-12-0152.json"
+}

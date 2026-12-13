@@ -1,0 +1,43 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids anvilwhisker-otter,granite-ox-golem --tag skmap1-late; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "anvilwhisker-otter",
+   "status": "over",
+   "map": 37,
+   "from": {
+    "attack": 4,
+    "health": 16
+   },
+   "to": {
+    "attack": 4,
+    "health": 15
+   },
+   "before": "L1 103%! L3 99% L10 92%",
+   "after": "L1 99% L3 96% L10 90%",
+   "note": "over L1 103%! L3 99% L10 92% -> L1 99% L3 96% L10 90%; 4/16 -> 4/15 (skills and their levels kept).",
+   "why": "L1 103% of N 32.13 (cap 2 39%), S 4.95: perTurn → forgeWeapon 4.2, salvage 0.75",
+   "pkg": "skmap1-late"
+  },
+  {
+   "id": "granite-ox-golem",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 7,
+    "health": 27
+   },
+   "to": {
+    "attack": 7,
+    "health": 26
+   },
+   "before": "L1 100%! L3 100% L10 99%",
+   "after": "L1 98% L3 98% L10 98%",
+   "note": "over L1 100%! L3 100% L10 99% -> L1 98% L3 98% L10 98%; 7/27 -> 7/26 (skills and their levels kept).",
+   "why": "L1 100% of N 47.02 (cap 2 49%), S -0.78: onSpawn → stun -0.78",
+   "pkg": "skmap1-late"
+  }
+ ],
+ "flags": []
+}

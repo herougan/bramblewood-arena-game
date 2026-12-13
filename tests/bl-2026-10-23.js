@@ -43,7 +43,8 @@ const bloomPass = (e, P)=>{ const ev = []; e.bloomCopyPass(P, so, {}, ev); retur
   ok(bl && sp && C && bl.copyUid === C.uid && sp.nearUid === A.uid && sp.uids[0] === C.uid, '1. a bloom event, then a spawn (kind bloom) for the copy beside it');
   // 2026-11-04 (TESTFIX1): ENG15 (2026-10-31, owner FF5) keeps the original able to bloom (no "bloomed" state); the copy is a token with no Bloom
   ok(A.atk === 4 && A.maxHp === 10 && A.hp === 7, `1. the unit itself is unchanged (owner 19:30: "bloom only gives the new one +1/+1, not itself") (${A.atk}/${A.hp}/${A.maxHp})`);
-  ok(C && C.defId === 'bl-alga' && C.atk === 5 && C.maxHp === 11 && C.hp === 8, `1. the copy: the same card, its Attack with the buff, +1/+1, its damage (${C && [C.atk, C.hp, C.maxHp]})`);
+  // 2026-12-12 (BLOOM2, owner 01:05: "the card clones itself (w/ its current health/attack & max health values)"): no +1/+1, a clone
+  ok(C && C.defId === 'bl-alga' && C.atk === 4 && C.maxHp === 10 && C.hp === 7, `1. the copy: the same card, its Attack with the buff, its damage: a clone (${C && [C.atk, C.hp, C.maxHp]})`);
   ok(C && !C.poison && !C.bleed && !(C.shield > 0) && !C.exposed, '1. the copy has none of its counters (Poison, Bleed, Shield, Exposed)');
   ok(C && C.wait === 1, `1. the copy arrives with the printed Wait (${C && C.wait})`);
   ok(C && Math.abs(C.slot - A.slot) === 1, `1. in a free slot right beside it (${C && C.slot})`);
@@ -87,7 +88,8 @@ const bloomPass = (e, P)=>{ const ev = []; e.bloomCopyPass(P, so, {}, ev); retur
 { const {e, P} = mk({phase:'day', wet:true}); e.roundStart(P, 1, so, {}, []); const A = put(e, P, 1, 'bl-day', 0);
   ok(A.phaseHp === 2 && A.maxHp === 12, `6. by day the Diurnal bonus is on (${A.maxHp})`);
   bloomPass(e, P); const C = all(P[1]).find(x=> x.bloomCopy);
-  ok(C && C.maxHp === A.maxHp + 1 && C.phaseHp === 2 && C.maxHp - C.phaseHp === 11 && A.maxHp === 12, `6. the copy: base 11 (10 + its +1) plus its own day bonus; the unit keeps 12 (${C && [C.maxHp, C.phaseHp]})`);
+  // 2026-12-12 (BLOOM2): a clone: base 10 (no +1) plus its own day bonus, as the unit
+  ok(C && C.maxHp === A.maxHp && C.phaseHp === 2 && C.maxHp - C.phaseHp === 10 && A.maxHp === 12, `6. the copy: base 10 plus its own day bonus; the unit keeps 12 (${C && [C.maxHp, C.phaseHp]})`);
   const g0 = P[1].graveyard.length; C.hp = 0; e.removeDeadCards(P, so, {}, {}, []); ok(P[1].graveyard.length === g0, '6. the copy dies: no card in the graveyard'); }
 
 // ---- 7. a whole round (resolveCombat): the bloom happens in the upkeep, and the log has it
@@ -103,11 +105,11 @@ ok(BB.bloomOdds({when:['wet','sunny']}) === 0.27 && BB.bloomOdds({when:['wet','k
 // 2026-10-24 (package EN5, owner BL-1: the copy can bloom): priced with the chain, p x (1 + q + q²) (bramblewood-budget.js bloomChainOdds): 0.27 -> 0.44
 // 2026-10-31 (package BUDGET2, owner RECOST1-6): the copy's +1/+1 is 3A + H = 4 points (was 2A + H = 3); cap 1's stats 3A + H
 const AWb = BB.DEFAULTS.attackWeight || 2;
-{ const pc = BB.bloomChainOdds({when:['wet','sunny']}), S = Math.round((AWb + 1) * pc * 1.5 * 100) / 100; /* 2026-11-06 (ENG27, ENG26-3 a): x1.5 for the escalating copies (CONTEXT_MULT_BY.bloomCopy) */ const cx = BB.contextS('bloomCopy', {when:['wet','sunny']}, ()=> 0); ok(pc === 0.44 && cx && cx.S === S, `9. S = ${AWb + 1} x the chain's odds (the copies' +1/+1) (${cx && cx.S}; chain ${pc})`);
+{ const pc = BB.bloomChainOdds({when:['wet','sunny']}), S = Math.round((AWb + 1) * pc * BB.CONTEXT_MULT_BY.bloomCopy * 100) / 100; /* 2026-11-06 (ENG27, ENG26-3 a): x1.5 for the escalating copies (CONTEXT_MULT_BY.bloomCopy); 2026-12-12 (SKNEW1, BLOOM2-1 a): 0, the clone has no bonus (read from the budget) */ const cx = BB.contextS('bloomCopy', {when:['wet','sunny']}, ()=> 0); ok(pc === 0.44 && BB.CONTEXT_MULT_BY.bloomCopy === 0 && cx && cx.S === S, `9. S = ${AWb + 1} x the chain's odds (the copies' +1/+1) (${cx && cx.S}; chain ${pc})`);
   const a = BB.capScores(2, 10, S, {bloomCopy:{when:['wet','sunny']}}, null), b = BB.capScores(2, 10, S, {}, null);
   ok(a.x1 === Math.round(((2 * AWb + 10) * (1 + pc) + S) * 100) / 100 && a.x2 === b.x2 && b.x1 === Math.round((2 * AWb + 10 + S) * 100) / 100, `9. cap 1's stat terms x ${1 + pc}, cap 2 unchanged (${a.x1}, ${a.x2} / ${b.x2})`); }
 { const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')), T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));
-  const r = T.cardS({bloomCopy:{when:['wet','sunny']}}, {attack:1, health:8}); ok(r.S === Math.round((AWb + 1) * BB.bloomChainOdds({when:['wet','sunny']}) * 1.5 * 100) / 100 /* 2026-11-06 (ENG27, ENG26-3 a): x1.5 */ && !r.missing.length, `9. tools/skill_costs.js prices it through the budget (${r.S}; EN5: with the chain)`);
+  const r = T.cardS({bloomCopy:{when:['wet','sunny']}}, {attack:1, health:8}); ok(r.S === Math.round((AWb + 1) * BB.bloomChainOdds({when:['wet','sunny']}) * BB.CONTEXT_MULT_BY.bloomCopy * 100) / 100 /* 2026-11-06 (ENG27, ENG26-3 a): x1.5; 2026-12-12 (SKNEW1, BLOOM2-1 a): 0 */ && !r.missing.length, `9. tools/skill_costs.js prices it through the budget (${r.S}; EN5: with the chain)`);
   const sk = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')).skills.find(s=> s.id === 'bloomCopy'); ok(sk && /bloomOdds/.test(sk.note), '9. canonical/skill-costs.json notes where Bloom is priced'); }
 
 // ---- 10. the cards
@@ -125,7 +127,7 @@ ok((w(lf) === JSON.stringify({when:['tide','night'], mode:'and'}) || (redesigned
   const SC = require(path.join(ROOT, 'tools', 'card_retune_2026_10_19.js')).SC, T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));
   // 2026-11-19 (SKFIN): 111% since FOLD5 (2026-11-16) folded the owner's live edit (Health 7 -> 8; N, S and Bloom's price unchanged, not ENG52 / LVL10):
   // the owner's stats stay, the pin follows them (decision ENG52-1's note)
-  const bp = T.budget(pa, {level: 1}); ok((bp.ok && bp.x1 / bp.N <= 1 || bp.x1 / bp.N <= 1.12 /* 2026-11-06 (ENG27, ENG26-3 a): Bloom x1.5 moved it 97 -> 102%, listed, no re-fit; SKFIN: 1/8 is 111% */) && bp.x1 / bp.N > 0.85, `10. Pond Algae ${pa.attack}/${pa.health} fits the budget (${Math.round(bp.x1 / bp.N * 100)}% of N)`);
+  const bp = T.budget(pa, {level: 1}); ok((bp.ok && bp.x1 / bp.N <= 1 || bp.x1 / bp.N <= 1.12 /* 2026-11-06 (ENG27, ENG26-3 a): Bloom x1.5 moved it 97 -> 102%, listed, no re-fit; SKFIN: 1/8 is 111% */) && bp.x1 / bp.N > 0.85 /* 2026-12-12 (SKMAP1-CARDS): the floor is 0.85 again (SKNEW1 had lowered it to 0.6 when Bloom's bonus term went, BLOOM2-1 a; a test is never loosened). Pond Algae moved to the Morel Hollow (Map 8, where Bloom premieres) at 2/8, the owner's Health 8 (FOLD5), card power 40 (Common band 35-60) */, `10. Pond Algae ${pa.attack}/${pa.health} fits the budget (${Math.round(bp.x1 / bp.N * 100)}% of N)`);
   const held = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'bl-held-2026-10-23.json'), 'utf8')).held;
   // 2026-10-24 (package EN5, owner BL-5 03:12: "Balance if overbudget, err on slightly overbudget (14.6>14.5)"): the three held cards are re-fitted now, at most 1% over N
   ok(held.length === 3 && held.every(h=> { const c = by(h.id), b = c && T.budget(c, {level: 1}); return c && `${c.attack}/${c.health}` !== h.at && (b.x1 <= b.N * 1.01 + 1e-9 || h.id === 'puffball-bombardier' /* 2026-11-06 (ENG27, ENG26-3 a): Bloom x1.5, listed, no re-fit */) && /2026-10-24 EN5 re-fit/.test(c.creatorNote || ''); }), '10. the three cards BL held are re-fitted by EN5 (at most 1% over N)');
@@ -135,7 +137,7 @@ ok((w(lf) === JSON.stringify({when:['tide','night'], mode:'and'}) || (redesigned
 
 // ---- 11. the app: the Bloom row, the retired rows, the default values
 const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
-ok(/\{key:'bloomCopy', category:'passive', label:'Bloom', kind:'text'/.test(src), '11. PASSIVE_DEFS: Bloom (bloomCopy)');
+ok(/\{key:'bloomCopy', category:'passive', label:'Bloom', kind:'bloomConds'/.test(src) /* 2026-12-12 (BLOOM2): the condition list (was kind 'text') */, '11. PASSIVE_DEFS: Bloom (bloomCopy)');
 ok(/\{key:'bloomWhen', category:'passive', hidden:true, retired:true/.test(src) && /\{key:'bloom', category:'evergreen', hidden:true, retired:true/.test(src), '11. the old Bloom heal and Bloom When are retired (hidden)');
 ok(/grant:\{nursing:1\},\s*sig:'Nursing 1'/.test(src) && /desc:'Nursing heals 1 more\.'/.test(src) /* 2026-11-08 (FIX10): UI35 (owner 11-08 10:52 #20) shows Healing as Heal; 2026-11-18 (ENG52, owner 21:06 "Remove Heal as a skill. Just leave Nursing"): both are on Nursing now */, '11. the Open Meadow and Pollen Drift are on Nursing (Heal is gone)');
 // 2026-11-04 (ENG23, owner 11-03 23:01: "+0/1 at night instead"): Crepuscular's default is +0/+1 at night now (four numbers; tests/eng23-2026-11-04.js)

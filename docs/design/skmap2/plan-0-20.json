@@ -1,0 +1,253 @@
+{
+ "_about": "SKMAP2-CARDS (2026-12-13) Maps 0-20 touch-ups: carriers for Wet (4), Sweep (13), Recoil (16), Stampede (17), Dry (19); Windfall Orchard's list fits an orchard (fruit bat, a wasp, a hummingbird vintner); the Mangrove's otter village on stilts (2 otter folk, owner 17:11); the Singing Dunes' lizard tribe (2 new cards). Civilised = faction folk (Village archetype or the Factions pack): 0-1 a map except 0, 11, 13 (1-3) and 19 (the tribe, 2-3).",
+ "new": [
+  {
+   "id": "common-wasp",
+   "name": "Common Wasp",
+   "animal": "common wasp",
+   "icon": "🐝",
+   "rarity": "common",
+   "attack": 2,
+   "health": 5,
+   "effects": {
+    "pounce": 1
+   },
+   "species": [
+    "Insect"
+   ],
+   "archetypes": [
+    "Insect",
+    "Forest"
+   ],
+   "map": "mtg",
+   "like": "alley-cat",
+   "flavor": "It finds every fallen apple first, and it does not share.",
+   "why": "Windfall Orchard's wasp (owner: an orchard list, fruit bats, wasps, deer, hares); Pounce (card power: Twin Strike read 18 with no budget room)",
+   "levelBonus": {
+    "4": {
+     "health": 1
+    },
+    "7": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   }
+  },
+  {
+   "id": "chuckwalla-waterbearer",
+   "name": "Chuckwalla Waterbearer",
+   "animal": "chuckwalla",
+   "icon": "🦎",
+   "rarity": "common",
+   "attack": 2,
+   "health": 6,
+   "effects": {
+    "dry": true,
+    "nursing": 1
+   },
+   "species": [
+    "Reptile"
+   ],
+   "archetypes": [
+    "Desert",
+    "Reptile",
+    "Village"
+   ],
+   "map": "md",
+   "like": "sand-cat",
+   "flavor": "A gourd of water strapped to its back, for whoever in the tribe needs it most.",
+   "why": "the Singing Dunes' lizard tribe (owner 12-13 17:11); Dry carrier",
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "6": {
+     "health": 1
+    },
+    "8": {
+     "attack": 1
+    },
+    "10": {
+     "health": 1
+    }
+   }
+  },
+  {
+   "id": "collared-lizard-firekeeper",
+   "name": "Collared Lizard Firekeeper",
+   "animal": "collared lizard",
+   "icon": "🦎",
+   "rarity": "common",
+   "attack": 1,
+   "health": 5,
+   "effects": {
+    "arrow": {
+     "v": 1,
+     "type": "fire",
+     "form": "bolt"
+    }
+   },
+   "species": [
+    "Reptile"
+   ],
+   "archetypes": [
+    "Desert",
+    "Reptile",
+    "Village"
+   ],
+   "map": "md",
+   "like": "dune-jackal",
+   "flavor": "It keeps the tribe's ember in a clay pot on its back and spits sparks at strangers.",
+   "why": "the Singing Dunes' lizard tribe (owner 12-13 17:11); Fire Bolt carrier",
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "6": {
+     "health": 1
+    },
+    "9": {
+     "health": 1
+    }
+   }
+  }
+ ],
+ "cards": {
+  "lotus-frog": {
+   "del": [
+    "tide"
+   ],
+   "set": {
+    "wet": true
+   },
+   "why": "Wet carrier of Lilypad Reach (a frog straight out of the pond)"
+  },
+  "water-vole": {
+   "del": [
+    "tide"
+   ],
+   "set": {
+    "wet": true
+   },
+   "why": "Wet carrier of Lilypad Reach (wet fur from the reeds)"
+  },
+  "sawfish": {
+   "set": {
+    "sweep": {
+     "v": 2,
+     "form": "wide"
+    }
+   },
+   "why": "Sweep carrier of Mangrove Shallows (its saw sweeps the whole row; was Cleave 2)"
+  },
+  "otter-netmender": {
+   "del": [
+    "armor"
+   ],
+   "lvlDel": [
+    "armor"
+   ],
+   "set": {
+    "sweep": {
+     "v": 1,
+     "form": "wide"
+    }
+   },
+   "why": "Sweep carrier of Mangrove Shallows (a cast net across the row); the otter village on stilts"
+  },
+  "elderhorn-monarch": {
+   "del": [
+    "sweep"
+   ],
+   "set": {
+    "recoil": 1
+   },
+   "why": "Recoil carrier of The Long Grass (Mighty + Recoil: its charge jars itself)"
+  },
+  "warhorse-charger": {
+   "del": [
+    "pounce"
+   ],
+   "set": {
+    "recoil": 1
+   },
+   "why": "Recoil carrier of The Long Grass (Mighty + Recoil)"
+  },
+  "plains-zebra": {
+   "del": [
+    "guardian"
+   ],
+   "set": {
+    "overwhelm": true
+   },
+   "why": "Stampede carrier of Savanna Reaches (a zebra stampede)"
+  },
+  "marula-elephant": {
+   "del": [
+    "guardian"
+   ],
+   "set": {
+    "overwhelm": true
+   },
+   "why": "Stampede carrier of Savanna Reaches (Bulldoze + Stampede)"
+  },
+  "ironclaw-fiddler": {
+   "del": [
+    "armor"
+   ],
+   "set": {
+    "sweep": 1
+   },
+   "why": "Cleave carrier of Mangrove Shallows in the sawfish's place (its big claw swings wide); the alligator gar's owner edit keeps it as it is"
+  }
+ },
+ "lists": {
+  "mtg": {
+   "add": [
+    "common-wasp",
+    "fruit-bat",
+    "nectar-vintner"
+   ]
+  },
+  "mk": {
+   "add": [
+    "otter-netmender",
+    "otter-ferryman"
+   ]
+  },
+  "md": {
+   "add": [
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper"
+   ]
+  }
+ },
+ "decks": {
+  "25-4": {
+   "lucky-hopper": "common-wasp"
+  },
+  "25-6": {
+   "fawn-scout": "fruit-bat"
+  },
+  "25-2": {
+   "hedgerow-shrew": "nectar-vintner"
+  },
+  "9-3": {
+   "banded-sea-krait": "sawfish"
+  },
+  "9-5": {
+   "mangrove-mudskipper": "otter-netmender"
+  },
+  "9-6": {
+   "nutria-reedcutter": "otter-ferryman"
+  },
+  "18-6": {
+   "sunbittern-strider": "chuckwalla-waterbearer"
+  },
+  "18-3": {
+   "roadrunner-courier": "collared-lizard-firekeeper"
+  }
+ }
+}

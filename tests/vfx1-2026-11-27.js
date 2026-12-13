@@ -48,7 +48,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
 const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
 // 2026-12-02 (SKILLVAR1): Acacia Giraffe -> Deep Cave Troll (Mighty is a level-5 skill on the giraffe now; the troll has it at Level 0)
-// mine: Pike Lancer (Tide), Jackrabbit Sprinter (Swift), The Sixfold (Ritual, drawn 6/6 met); theirs: Pangolin Roller (Sturdy), Acacia Giraffe (Mighty), Dormouse (Foraging)
+// 2026-12-10 (RDTEST): the redesign made the Jackrabbit Sprinter Evasive (no Swift): the Snowshoe Hare (2/6, Swift + Evasive) takes its place in every scene
+// mine: Pike Lancer (Tide), Snowshoe Hare (Swift; was Jackrabbit Sprinter), The Sixfold (Ritual, drawn 6/6 met); theirs: Pangolin Roller (Sturdy), Acacia Giraffe (Mighty), Dormouse (Foraging)
 const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m11', '20-7'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 500));
   const m = matchState, e = m.engine; m.resolving = true; const uids = {};
@@ -56,7 +57,7 @@ const BOARD = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConq
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
     if(id === 'the-sixfold'){ c.ritualBase = {p: 0, d: 0, c: 0}; c.ritualDone = false; }
     const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-  put(1, [['pike-lancer', -1], ['jackrabbit-sprinter', 0], ['the-sixfold', 1]]); put(2, [['pangolin-roller', -1], ['deep-cave-troll', 0], ['dormouse', 1]]);
+  put(1, [['pike-lancer', -1], ['snowshoe-hare', 0], ['the-sixfold', 1]]); put(2, [['pangolin-roller', -1], ['deep-cave-troll', 0], ['dormouse', 1]]);
   m.players[1].drawnTotal = 6; m.players[1].castleDealt = 2; m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
   window.__u = uids; window.__cnt = 0; new MutationObserver(ms=> ms.forEach(x=> x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fxv')) window.__cnt++; }))).observe(document.body, {childList: true});
   return uids; })()`;
@@ -69,15 +70,15 @@ const SETTLE = async want=>{ const t0 = performance.now(), nap = ()=> new Promis
   return last; };
 // [name, js through the game's gate, ms to wait, nodes at High (at least), nodes at Low (exactly, or null = at least 1)]
 const EVENTS = [
-  ['Swift', `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', targetSide:'B', targetUid:${U('2:0')}, targetDefId:'deep-cave-troll', dmg:2, dmgType:'physical'})`, 120, 2, 1],
+  ['Swift', `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:0')}, attDefId:'snowshoe-hare', targetSide:'B', targetUid:${U('2:0')}, targetDefId:'deep-cave-troll', dmg:2, dmgType:'physical'})`, 120, 2, 1],
   ['Mighty', `fxBatchVfx({type:'hit', side:'B', attUid:${U('2:0')}, attDefId:'deep-cave-troll', targetSide:'A', targetUid:${U('1:-1')}, targetDefId:'pike-lancer', dmg:6, dmgType:'physical'})`, 900, 6, 2],
   ['Sturdy', `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:-1')}, attDefId:'pike-lancer', targetSide:'B', targetUid:${U('2:-1')}, targetDefId:'pangolin-roller', dmg:2, mods:['sturdy'], dmgType:'physical'})`, 900, 5, 4],
   ['Tide', `fxBatchVfx({type:'tide', tide:'flow', round:3})`, 650, 2, 1],
-  ['Hatchling', `fxBatchVfx({type:'evolve', side:'A', uid:${U('1:0')}, defId:'jackrabbit-sprinter', fromDefId:'jackrabbit-sprinter', stage:1, stem:{attack:1, health:2, skills:[]}})`, 300, 7, 3],
-  ['Reach', `fxBatchVfx({type:'statusFx', kind:'reachAim', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', targetSide:'B', targetUid:${U('2:-1')}, targetDefId:'pangolin-roller'})`, 120, 7, 1],
+  ['Hatchling', `fxBatchVfx({type:'evolve', side:'A', uid:${U('1:0')}, defId:'snowshoe-hare', fromDefId:'snowshoe-hare', stage:1, stem:{attack:1, health:2, skills:[]}})`, 300, 7, 3],
+  ['Reach', `fxBatchVfx({type:'statusFx', kind:'reachAim', side:'A', attUid:${U('1:0')}, attDefId:'snowshoe-hare', targetSide:'B', targetUid:${U('2:-1')}, targetDefId:'pangolin-roller'})`, 120, 7, 1],
   ['Foraging berry', `fxBatchVfx({type:'statusFx', kind:'sk2Berry', side:'B', attUid:${U('2:1')}, attDefId:'dormouse', targetUid:${U('2:1')}, amount:1, total:2})`, 150, 2, 1],
   ['Foraging feed', `fxBatchVfx({type:'statusFx', kind:'sk2BerryEat', side:'B', attUid:${U('2:1')}, attDefId:'dormouse', targetUid:${U('2:0')}, amount:3, total:0})`, 150, 4, 2],
-  ['Twin Strike', `fxBatchVfx({type:'frenzy', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', twin:true})`, 120, 3, 2],
+  ['Twin Strike', `fxBatchVfx({type:'frenzy', side:'A', attUid:${U('1:0')}, attDefId:'snowshoe-hare', twin:true})`, 120, 3, 2],
   ['Boss: sea', `fxHook('bossEntrance', {name:'The Drowned Colossus', icon:'🌀', kind:'boss'}, false)`, 700, 4, 1],
   ['Boss: mage', `fxHook('bossEntrance', {name:'The Kelp Witch', icon:'🧜', kind:'boss'}, false)`, 700, 3, 2],
   ['Raid: the Abyss', `fxHook('raidEntrance', {id:'goliath', name:'The Goliath'})`, 400, 4, 1],
@@ -104,9 +105,9 @@ const EVENTS = [
       ok(l < h, `${name}: Low draws less than High (${l} < ${h})`); }
     // Pounce / Swift on a ranged shot, a skill-less hit: nothing from FX.V
     await level(pg, 'high');
-    ok(await count(pg, `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', targetSide:'B', targetUid:${U('2:1')}, targetDefId:'dormouse', dmg:1, ranged:true})`, 120) === 0, 'a ranged hit by a Swift unit draws no streaks');
+    ok(await count(pg, `fxBatchVfx({type:'hit', side:'A', attUid:${U('1:0')}, attDefId:'snowshoe-hare', targetSide:'B', targetUid:${U('2:1')}, targetDefId:'dormouse', dmg:1, ranged:true})`, 120) === 0, 'a ranged hit by a Swift unit draws no streaks');
     ok(await count(pg, `fxBatchVfx({type:'tide', tide:'flow', round:4, moonpull:true})`, 650) === 0, 'Moonpull\'s tide draws no crests');
-    ok(await count(pg, `fxBatchVfx({type:'frenzy', side:'A', attUid:${U('1:0')}, attDefId:'jackrabbit-sprinter', twin:false})`, 120) === 0, 'Frenzy (not Twin Strike) draws no blades');
+    ok(await count(pg, `fxBatchVfx({type:'frenzy', side:'A', attUid:${U('1:0')}, attDefId:'snowshoe-hare', twin:false})`, 120) === 0, 'Frenzy (not Twin Strike) draws no blades');
     ok(await count(pg, `fxHook('bossEntrance', {name:'The Hollow King', icon:'👑', kind:'boss'}, false)`, 700) === 0, 'a boss with no sea / mage / skeleton name keeps its old opener only');
     ok((await pg.evaluate(()=> ['The Drowned Colossus', 'The Kelp Witch', 'The Hollow King', 'Ossuary Lich', 'The Goliath'].map(n=> FX.V.bossKind({name:n})).join())) === 'sea,mage,,skeleton,sea', 'bossKind: sea, mage, none, skeleton, sea');
     ok(await pg.evaluate(()=> FX.V.skeletonRise(hqTileEl('B')).then(()=> true)), 'the skeleton look plays (Lab only in fights)');

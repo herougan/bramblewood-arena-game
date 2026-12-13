@@ -86,7 +86,9 @@ function atBramble(id, k, prep){ const {e, P} = mk(); const A = spawn(e, P, 1, i
     ACTION_DEFS:['damage', 'poison', 'buff', 'harden', 'stun', 'exile'].map(k=> ({key:k, label:k})), dmgWord: t=> t === 'physical' ? '' : t + ' ', EN6_BRAMBLE_ACTS:[], TX: k=> k, getCardDefs: ()=> ({})};
   vm.createContext(ctx); vm.runInContext(src + '\nthis.tpt = triggerPreviewText;', ctx); const tpt = ctx.tpt;
   const cards = J('canonical/cards.json'), owl = cards.find(c=> c.id === 'great-horned-owl'), warlord = cards.find(c=> c.id === 'cave-warlord');
-  [owl, warlord].forEach(c=>{ const t = c && (c.effects.triggers || []).find(x=> x.do === 'damage' && !x.who); const s = t ? tpt(t) : '';
+  // 2026-12-12 (SKMAP1-CARDS): the Cave Warlord is a Hibernate bear now (The Quiet Summit), its On Ready trigger gone: its old who-less trigger is read as a fixture
+  const warlordForm = {name: 'Cave Warlord (its old On Ready trigger)', effects: {triggers: [{on: 'onReady', do: 'damage', amount: 8, dmgType: 'physical'}]}};
+  [owl, (warlord && (warlord.effects.triggers || []).some(x=> x.do === 'damage' && !x.who)) ? warlord : warlordForm].forEach(c=>{ const t = c && (c.effects.triggers || []).find(x=> x.do === 'damage' && !x.who); const s = t ? tpt(t) : '';
     ok(t && /deal \d+ damage to an adjacent opponent\.$/.test(s) && !/<<>>/.test(s), `${c ? c.name : '?'}: "${s}"`); });
   ok(/to all opponents/.test(tpt({on:'onSpawn', do:'damage', amount:2, target:'all'})) && /to a random opponent/.test(tpt({on:'onSpawn', do:'damage', amount:2, target:'random'})), 'the old target field reads as the engine reads it (all / random)');
   ok(/give itself \+1 Attack/.test(tpt({on:'onSpawn', do:'buff', amount:1})) && /stun an adjacent opponent/.test(tpt({on:'onSpawn', do:'stun'})), 'Buff defaults to itself, Stun to the unit facing it');

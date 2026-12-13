@@ -21,7 +21,7 @@ const U = (id, effects, o)=> Object.assign({id, name:id, attack:0, health:50, wa
 const defs = Object.assign({}, H.loadCardDefs(), {
   'k-dummy': U('k-dummy'), 'k-hit1': U('k-hit1', {}, {attack:1}), 'k-hit4': U('k-hit4', {}, {attack:4}),
   'k-desp': U('k-desp', {desperado:true}, {attack:1, health:12}), 'k-despfrag': U('k-despfrag', {desperado:true, fragile:true}, {attack:0, health:12}),
-  'k-haste': U('k-haste', {haste:true}, {attack:1}), 'k-fast3': U('k-fast3', {speed:3}, {attack:1}), 'k-wait': U('k-wait', {}, {wait:3}),
+  'k-haste': U('k-haste', {hasteAura:true}, {attack:1}) /* 2026-12-12 (SKNEW1, TOKSK1): this always-on rule is Hasten {when: aura} (hasteAura); a plain Hasten gives Haste tokens every turn */, 'k-fast3': U('k-fast3', {speed:3}, {attack:1}), 'k-wait': U('k-wait', {}, {wait:3}),
   'k-miasma': U('k-miasma', {miasma:true}), 'k-miasma2': U('k-miasma2', {miasma:2}), 'k-miasmaw': U('k-miasmaw', {miasma:1}, {wait:5}),
   'k-carrion': U('k-carrion', {carrion:true}, {health:20}), 'k-carrion3': U('k-carrion3', {carrion:3}, {health:20}),
   'k-carrion-do': U('k-carrion-do', {carrion:{do:{do:'buff', who:'self', amount:1, amount2:1, capPerRound:3}}}, {attack:1, health:20}),
@@ -97,21 +97,30 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
   ok(!fx(ev, 'carrion').length && c.hp === 13, `4. its action replaces the heal (Health ${c.hp}: 10 + 3 from the buffs)`); }
 { const run = id=>{ const {e, P} = mk(); const c = spawn(e, P, 1, id, 0); for(const s of [0, 1, 2, -1]) spawn(e, P, 2, 'k-dummy', s); for(let i = 0; i < 4; i++) killOne(e, P, 2); return [c.atk, c.hp, c.maxHp].join('/'); };
   ok(run('k-harb') === run('k-carrion-do'), `4. Harbinger 1 (its key still plays) = Carrion {Empower self +1/+1, 3 a round} (${run('k-harb')} vs ${run('k-carrion-do')})`); }
-{ const r = SP.retire({harbinger:2}), b = SP.retire({berserk:3}); const want = {carrion:true, carrionDo:{do:'buff', who:'self', amount:2, amount2:2, capPerRound:3}};
-  ok(JSON.stringify(r) === JSON.stringify(want) && JSON.stringify(b) === JSON.stringify(want), `4. a saved Harbinger 2 / Berserk 3 reads as Carrion {Empower self +2/+2, 3 a round} (${JSON.stringify(r)} / ${JSON.stringify(b)})`);
-  ok(SP.RETIRED.includes('harbinger'), '4. Harbinger is retired (leaves + Add Skill and the Codex)');
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a: "Harbinger (Carrion kind {Empower})"): Harbinger is a listed skill again, Carrion's kind {kind: empower} (the same
+// rule as Carrion {Empower self +N/+N, 3 a round}, the line above); a saved Harbinger keeps its key, Berserk reads as Harbinger ceil(N / 2)
+{ const r = SP.retire({harbinger:2}), b = SP.retire({berserk:3}); const want = {harbinger:2};
+  ok(JSON.stringify(r) === JSON.stringify(want) && JSON.stringify(b) === JSON.stringify(want), `4. a saved Harbinger 2 / Berserk 3 reads as Harbinger 2 (SKNEW1) (${JSON.stringify(r)} / ${JSON.stringify(b)})`);
+  ok(!SP.RETIRED.includes('harbinger') && JSON.stringify(SP.expand({carrion:{v:2, kind:'empower'}})) === '{"harbinger":2}', '4. Harbinger is listed again, Carrion {kind: empower} (SKNEW1)');
   const x = SP.expand({carrion:{do:{do:'buff', who:'self', amount:1}}}); ok(x.carrion === true && x.carrionDo && x.carrionDo.do === 'buff', '4. "carrion": {"do": {...}} expands to carrion + carrionDo');
   ok(JSON.stringify(SP.fuse({carrion:2})) === '{"carrion":2}', '4. a plain Carrion N stays as it is'); }
 { const cards = J('canonical/cards.json'); const harb = cards.filter(c=> JSON.stringify(c.effects || {}).includes('"harbinger"') || JSON.stringify(c.levelSkills || {}).includes('"harbinger"'));
-  ok(!harb.length, `4. no card holds Harbinger any more (${harb.map(c=> c.id)})`);
+  // 2026-12-12 (SKMAP1-CARDS): Harbinger is a listed skill again (SKNEW1, decision SKMAP1-1 a) and the Old Bramble (Map 31) features it (canonical/map-skills.json):
+  // its carriers are exactly the Old Bramble's two (Ent, Night Watchman), each a plain number (was: no card holds it, while it was retired into Carrion)
+  // (the card file holds Harbinger as Carrion's kind {v, kind: empower}, the fused form tools/fold_skill_params writes)
+  const harbK = cards.filter(c=> c.effects && c.effects.carrion && typeof c.effects.carrion === 'object' && c.effects.carrion.kind === 'empower');
+  ok(!harb.length && harbK.map(c=> c.id).sort().join(',') === 'ent,night-watchman' && harbK.every(c=> typeof c.effects.carrion.v === 'number'), `4. Harbinger (Carrion {kind: empower}) is held only by the Old Bramble's carriers, plain numbers (${harbK.map(c=> c.id)})`);
   const tb = cards.find(c=> c.id === 'test-skill-berserk'); ok(tb && tb.effects.carrion && tb.effects.carrion.do && tb.effects.carrion.do.do === 'buff' && tb.effects.carrion.do.amount === 1 && tb.effects.carrion.do.capPerRound === 3, '4. its one card (test-skill-berserk) moved to Carrion {Empower self +1/+1, 3 a round}');
-  const car = cards.filter(c=> c.effects && c.effects.carrion && c.id !== 'test-skill-berserk');
-  ok(car.length === 11 && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 11 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
+  const car = cards.filter(c=> c.effects && c.effects.carrion && c.id !== 'test-skill-berserk' && !(typeof c.effects.carrion === 'object' && c.effects.carrion.kind === 'empower')); // 2026-12-12 (SKMAP1-CARDS): Harbinger's kind counted above
+  // 2026-12-10 (RDTEST): the redesign (RD1) moved the Leopard Slug and the Banana Slug to Regenerate (Carrion premieres on Map 11, after their maps); RD2 gave the Dune Jackal Carrion 1 for its Expose: 10 cards
+  // 2026-12-12 (SKMAP1-CARDS): Carrion premieres on Eyrie Heights (Map 25, canonical/map-skills.json): the earlier maps' Carrion cards left it (Dune Jackal, Corpse Flower
+  // and Guano Beetles, Greenland Shark, Ice Crawler, Fire-chaser and Carrion Beetles: the Carrion Fly had already moved to Bloom, owner 12-11), Eyrie's Flagellant Vulture came in: 3 cards, named
+  ok(car.map(c=> c.id).sort().join(',') === 'flagellant-vulture,ossuary-lammergeier,tasmanian-devil' && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 3 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
 
 // ================= 5. Registry, texts, prices =================
 { const app = rd('arena_app.js'), tx = rd('bramblewood-texts.js'), costs = J('canonical/skill-costs.json'), dl = J('canonical/skill-delivery.json');
   ok(/key:'desperado', category:'passive', label:TX\('ui\.skn-desperado'\)/.test(app) && /key:'miasma', category:'passive', label:TX\('ui\.skn-miasma'\)/.test(app), '5. Desperado and Miasma are in PASSIVE_DEFS');
-  ok(/sk1Patch\(list, 'haste', \{label:TX\('ui\.skn-hasten'\)/.test(app) && /sk1Patch\(list, 'carrion', /.test(app), '5. Haste reads Hasten, Carrion its new line (sk1Patch)');
+  ok(/label: k === 'haste' \? TX\('ui\.skn-hasten'\)/.test(app) && /sk1Patch\(list, 'carrion', /.test(app), '5. Haste reads Hasten (SKNEW1\'s TOKSK1 rows since 2026-12-12), Carrion its new line (sk1Patch)');
   ok(/ev\.kind === 'miasma'\) return \{cls:'poison', text:TX\('ui\.engsk1208-log-miasma'/.test(app) && /if\(ev\.kind === 'miasma'\)\{ if\(rc && ev\.totals\)/.test(app), '5. the miasma event has a log line and a look (sk1LogText / sk1Vfx)');
   ['ui.skn-desperado', 'ui.sk-desperado', 'ui.sk-desperado-codex', 'ui.skn-hasten', 'ui.sk-hasten', 'ui.sk-hasten-codex', 'ui.skn-miasma', 'ui.sk-miasma', 'ui.sk-miasma-codex', 'ui.sk-carrion', 'ui.sk-carrion-do', 'ui.sk-carrion-codex', 'ui.engsk1208-log-miasma']
     .forEach(k=> ok(tx.includes(`"${k}":`), `5. text ${k} exists`));

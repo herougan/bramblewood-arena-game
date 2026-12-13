@@ -1,0 +1,33 @@
+{
+ "why": "into its rarity band (card power) inside the budget band",
+ "stats": {
+  "fruit-bat": [
+   2,
+   8
+  ],
+  "lotus-frog": [
+   3,
+   9
+  ],
+  "otter-ferryman": [
+   2,
+   6
+  ],
+  "otter-netmender": [
+   1,
+   5
+  ],
+  "plains-zebra": [
+   1,
+   6
+  ],
+  "sawfish": [
+   2,
+   7
+  ],
+  "warhorse-charger": [
+   3,
+   18
+  ]
+ }
+}

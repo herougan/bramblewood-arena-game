@@ -1,0 +1,1589 @@
+{
+ "_about": "2026-12-10 (package RD5): card power v3 (node tools/card_balance.js 400 --v3 --only=<ids> --basic-only --workers=2; basic win rate, 400 games a card, against the rarity band) of the 71 cards the 12-10 redesign changed or created with obtain map <= 20 or none (canonical/cards.json against batch-1023e). before: this session, the cards as on redesign-1210 (ed3256816); after: the RD5 retunes re-measured (round 1, round 2), the rest as before. inPlay false: RD34 cards with no list yet (fitted at their Map 21+ term).",
+ "counts": {
+  "before": {
+   "ok": 24,
+   "weak": 37,
+   "strong": 10
+  },
+  "after": {
+   "ok": 34,
+   "weak": 32,
+   "strong": 5
+  },
+  "inPlayBefore": {
+   "ok": 22,
+   "weak": 34,
+   "strong": 9
+  },
+  "inPlayAfter": {
+   "ok": 32,
+   "weak": 29,
+   "strong": 4
+  }
+ },
+ "rows": [
+  {
+   "id": "caustic-scorpion",
+   "name": "Scorpion",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "4/12",
+    "win": 43.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "4/12",
+    "win": 43.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "armored-mastiff",
+   "name": "Armored Mastiff",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "5/16",
+    "win": 44.5,
+    "played": 375,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "5/16",
+    "win": 44.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": false
+  },
+  {
+   "id": "bramblewood-lynx",
+   "name": "Lynx",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "3/8",
+    "win": 60.3,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/8",
+    "win": 60.3,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": false
+  },
+  {
+   "id": "compost-grub",
+   "name": "Chafer Grub",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "1/5",
+    "win": 23,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "1/5",
+    "win": 23,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "fungal-colossus",
+   "name": "Fungal Colossus",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/14",
+    "win": 19.2,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/14",
+    "win": 19.2,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "elder-willow",
+   "name": "Elder Willow",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "0/42",
+    "win": 9.9,
+    "played": 177,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "0/42",
+    "win": 9.9,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "quillguard",
+   "name": "Porcupine",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "3/15",
+    "win": 59.8,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/15",
+    "win": 59.8,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "crocodile-ambusher",
+   "name": "Nile Crocodile",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "4/12",
+    "win": 34.9,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "4/12",
+    "win": 34.9,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "puddle-hopper",
+   "name": "Puddle Hopper",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/4",
+    "win": 20.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/6",
+    "win": 47.1,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "bog-behemoth",
+   "name": "Bog Behemoth",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "6/24",
+    "win": 25.1,
+    "played": 177,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "6/24",
+    "win": 25.1,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "buck-brawler",
+   "name": "Buck Brawler",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/13",
+    "win": 30.1,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/13",
+    "win": 30.1,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "coral-polyp-colony",
+   "name": "Coral",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "0/14",
+    "win": 47.8,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "0/14",
+    "win": 47.8,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "bog-leech",
+   "name": "Medicinal Leech",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/8",
+    "win": 67.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/8",
+    "win": 67.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "swamp-alligator",
+   "name": "American Alligator",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/9",
+    "win": 33.3,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/9",
+    "win": 33.3,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "cypress-root-lurker",
+   "name": "Black Caiman",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/11",
+    "win": 30.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/11",
+    "win": 30.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "mangrove-mudskipper",
+   "name": "Mudskipper",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 60.3,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 60.3,
+    "verdict": "strong",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "mangrove-monitor",
+   "name": "Water Monitor",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/7",
+    "win": 53.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/7",
+    "win": 53.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "dune-jackal",
+   "name": "Golden Jackal",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/5",
+    "win": 56,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/5",
+    "win": 56,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "cuttlefish-illusionist",
+   "name": "Common Cuttlefish",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/6",
+    "win": 12.6,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/6",
+    "win": 12.6,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "jackrabbit-sprinter",
+   "name": "Jackrabbit Sprinter",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/6",
+    "win": 30.9,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 35.1,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "rot-swollen-carcass",
+   "name": "Blowfly Maggots",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/11",
+    "win": 18.6,
+    "played": 161,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "5/13",
+    "win": 25.9,
+    "verdict": "weak",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "stoat-cutthroat",
+   "name": "Stoat",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "3/11",
+    "win": 50.1,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/11",
+    "win": 50.1,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "pride-queen",
+   "name": "Pride Queen",
+   "rarity": "veryrare",
+   "band": [
+    56,
+    80
+   ],
+   "before": {
+    "stats": "3/9",
+    "win": 77.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/9",
+    "win": 77.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "willow-o-wisp",
+   "name": "Firefly",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/9",
+    "win": 55.3,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/9",
+    "win": 55.3,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "millipede-hauler",
+   "name": "Millipede",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/12",
+    "win": 40.3,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/14",
+    "win": 50,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "ironback-gorilla",
+   "name": "Ironback Gorilla",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "5/20",
+    "win": 58.3,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "5/20",
+    "win": 58.3,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "colossal-squid",
+   "name": "Colossal Squid",
+   "rarity": "veryrare",
+   "band": [
+    56,
+    80
+   ],
+   "before": {
+    "stats": "6/22",
+    "win": 33.3,
+    "played": 45,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "6/22",
+    "win": 33.3,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": false
+  },
+  {
+   "id": "baby-horned-capybara",
+   "name": "Capybara",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "1/7",
+    "win": 37,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "1/7",
+    "win": 37,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "border-collie",
+   "name": "Border Collie",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/13",
+    "win": 33.5,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/14",
+    "win": 37.8,
+    "verdict": "weak",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "roadrunner-courier",
+   "name": "Greater Roadrunner",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 67.8,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "2/6",
+    "win": 54.1,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "glasswing-butterfly",
+   "name": "Glasswing Butterfly",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "3/9",
+    "win": 19.3,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/9",
+    "win": 19.3,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "seed-cache-squirrel",
+   "name": "Grey Squirrel",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 30,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 30,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": false
+  },
+  {
+   "id": "planarian-splitter",
+   "name": "Planarian",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/9",
+    "win": 63,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/9",
+    "win": 63,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "electric-ray",
+   "name": "Electric Ray",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 44.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 44.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "swift-fox",
+   "name": "Swift Fox",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/6",
+    "win": 62.3,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "3/6",
+    "win": 62.3,
+    "verdict": "strong",
+    "measured": false
+   },
+   "inPlay": false
+  },
+  {
+   "id": "mantis-shrimp",
+   "name": "Mantis Shrimp",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "4/12",
+    "win": 30.7,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "4/12",
+    "win": 30.7,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "spitting-cobra",
+   "name": "Spitting Cobra",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "4/13",
+    "win": 69,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "4/13",
+    "win": 69,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "echidna-quillshot",
+   "name": "Short-beaked Echidna",
+   "rarity": "superrare",
+   "band": [
+    60,
+    84
+   ],
+   "before": {
+    "stats": "4/12",
+    "win": 67.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "4/12",
+    "win": 67.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "dust-devil-kestrel",
+   "name": "Common Kestrel",
+   "rarity": "veryrare",
+   "band": [
+    56,
+    80
+   ],
+   "before": {
+    "stats": "4/11",
+    "win": 81,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "4/11",
+    "win": 81,
+    "verdict": "strong",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "bison-bulldozer",
+   "name": "American Bison",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/10",
+    "win": 37.5,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/11",
+    "win": 42.6,
+    "verdict": "weak",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "fire-salamander",
+   "name": "Fire Salamander",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 59.3,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 59.3,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "gallery-orb-weaver",
+   "name": "Orb-weaver Spider",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/10",
+    "win": 37.5,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/11",
+    "win": 47.5,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "cottonmouth-matriarch",
+   "name": "Cottonmouth",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "4/12",
+    "win": 45.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "4/12",
+    "win": 45.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "pale-oryx",
+   "name": "Arabian Oryx",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/10",
+    "win": 24.5,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/10",
+    "win": 24.5,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "limpet-clinger",
+   "name": "Limpet",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "0/8",
+    "win": 24,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "0/8",
+    "win": 24,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "water-shrew",
+   "name": "Water Shrew",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "1/5",
+    "win": 19.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "1/5",
+    "win": 19.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "mosquito-cloud",
+   "name": "Mosquito",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "1/5",
+    "win": 62.8,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "1/5",
+    "win": 62.8,
+    "verdict": "strong",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "anhinga-spearbird",
+   "name": "Anhinga",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/10",
+    "win": 52,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/10",
+    "win": 52,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "leopard-slug",
+   "name": "Leopard Slug",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/9",
+    "win": 67,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "2/8",
+    "win": 50,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "wolf-spider-mother",
+   "name": "Wolf Spider",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "2/8",
+    "win": 76.3,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "2/8",
+    "win": 76.3,
+    "verdict": "strong",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "red-backed-salamander",
+   "name": "Red-backed Salamander",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/6",
+    "win": 66.9,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "2/5",
+    "win": 56.4,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "thorn-shrike",
+   "name": "Thorn Shrike",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/4",
+    "win": 23,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/7",
+    "win": 39.9,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "ironclaw-fiddler",
+   "name": "Fiddler Crab",
+   "rarity": "rare",
+   "band": [
+    52,
+    75
+   ],
+   "before": {
+    "stats": "5/16",
+    "win": 45.5,
+    "played": 376,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "5/16",
+    "win": 45.5,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "briarback-hedgehog",
+   "name": "Briarback Hedgehog",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/8",
+    "win": 33.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/8",
+    "win": 33.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "musk-ox-matriarch",
+   "name": "Musk Ox Matriarch",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "4/14",
+    "win": 33.9,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "4/14",
+    "win": 33.9,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": false
+  },
+  {
+   "id": "conger-eel",
+   "name": "Conger Eel",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/6",
+    "win": 35.6,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/6",
+    "win": 35.6,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "pistol-shrimp",
+   "name": "Pistol Shrimp",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/9",
+    "win": 43.3,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/9",
+    "win": 43.3,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "glow-worm",
+   "name": "Glow-worm",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/7",
+    "win": 54.3,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/7",
+    "win": 54.3,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "leafy-sea-dragon",
+   "name": "Leafy Sea Dragon",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/10",
+    "win": 13.6,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "3/10",
+    "win": 13.6,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "tallgrass-serval",
+   "name": "Tall-grass Serval",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/8",
+    "win": 52.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/8",
+    "win": 52.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "flashlight-fish",
+   "name": "Flashlight Fish",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "3/8",
+    "win": 66.5,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "3/7",
+    "win": 59.3,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "salp",
+   "name": "Salp",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/6",
+    "win": 57.8,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/6",
+    "win": 57.8,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "myxozoan",
+   "name": "Myxozoan",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/6",
+    "win": 72.1,
+    "played": 400,
+    "verdict": "strong"
+   },
+   "after": {
+    "stats": "2/4",
+    "win": 50.5,
+    "verdict": "ok",
+    "measured": true
+   },
+   "inPlay": true
+  },
+  {
+   "id": "purple-sea-urchin",
+   "name": "Purple Sea Urchin",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/5",
+    "win": 40.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/5",
+    "win": 40.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "roosevelt-elk",
+   "name": "Roosevelt Elk",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "4/11",
+    "win": 25.9,
+    "played": 375,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "4/11",
+    "win": 25.9,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "banana-slug",
+   "name": "Banana Slug",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 27.8,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 27.8,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "grass-tick",
+   "name": "Grass Tick",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/8",
+    "win": 50.2,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/8",
+    "win": 50.2,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "burrowing-owl",
+   "name": "Burrowing Owl",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "3/9",
+    "win": 65,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "3/9",
+    "win": 65,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "sand-cat",
+   "name": "Sand Cat",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "4/10",
+    "win": 50.2,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "4/10",
+    "win": 50.2,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "skylark",
+   "name": "Skylark",
+   "rarity": "common",
+   "band": [
+    35,
+    60
+   ],
+   "before": {
+    "stats": "2/5",
+    "win": 41.5,
+    "played": 400,
+    "verdict": "ok"
+   },
+   "after": {
+    "stats": "2/5",
+    "win": 41.5,
+    "verdict": "ok",
+    "measured": false
+   },
+   "inPlay": true
+  },
+  {
+   "id": "roe-deer",
+   "name": "Roe Deer",
+   "rarity": "uncommon",
+   "band": [
+    45,
+    68
+   ],
+   "before": {
+    "stats": "2/7",
+    "win": 11.1,
+    "played": 400,
+    "verdict": "weak"
+   },
+   "after": {
+    "stats": "2/7",
+    "win": 11.1,
+    "verdict": "weak",
+    "measured": false
+   },
+   "inPlay": true
+  }
+ ]
+}

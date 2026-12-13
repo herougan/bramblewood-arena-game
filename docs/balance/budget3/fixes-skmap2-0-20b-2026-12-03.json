@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids fruit-bat --tag skmap2-0-20b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "fruit-bat",
+   "status": "under",
+   "map": 51,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 60% L3 59% L10 63%",
+   "after": "L1 63% L3 62% L10 65%",
+   "note": "under L1 60% L3 59% L10 63% -> L1 63% L3 62% L10 65%; 2/8 -> 2/9 (skills and their levels kept).",
+   "why": "L1 60% of N 29.79 (cap 2 13%), S 3.72: onAction → damage 3.72",
+   "pkg": "skmap2-0-20b"
+  }
+ ],
+ "flags": []
+}

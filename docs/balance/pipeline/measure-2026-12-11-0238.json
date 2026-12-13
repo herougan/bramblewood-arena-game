@@ -1,0 +1,64 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-10T18:38:22.919Z",
+ "finished": "2026-12-10T18:41:27.292Z",
+ "durationSec": 184.4,
+ "args": [
+  "--skills",
+  "mountainClimber",
+  "--map",
+  "21"
+ ],
+ "head": "fd943903b",
+ "inputs": {
+  "context": "map21",
+  "bramble": 15,
+  "fingerprint": "109730ff44b0",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "mountainClimber"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "mountainClimber",
+   "field": "worth",
+   "old": "-",
+   "new": "-0.2612 [-1.2214, 0.4433] at 1000 fights, price on carriers 4"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "mountainClimber",
+   "why": "interval still wide at 1000 fights (se 0.42); measure again with --fights 1000,2000"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-11-0238.json"
+}

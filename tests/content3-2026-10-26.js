@@ -163,7 +163,7 @@ ok(['mist-net-otter', 'clap-net-trapper'].every(id=> by[id].rarity === 'common' 
 ok(by['static-fennec'].effects.storm && !by['gale-swift'].effects.storm && by['gale-swift'].effects.swift === true /* expandDef's form of speed {kind: swift} */, 'C4 the Storm card (Static Fennec); the Gale Swift is Swift (CARDVET1b)');
 ok(by['mother-carrier'].archetypes.includes('Platform') && by['mother-carrier'].archetypes.includes('Structure') && by['mother-carrier'].rarity === 'heroic' && by['mother-carrier'].effects.fletcher, 'E16 the Mother Carrier: a Heroic Hummingbird Platform with Fletcher (Arrow Master)');
 ok(by['laden-hummingbird'] && by['laden-hummingbird'].token && by['laden-hummingbird'].effects.arrowCount === 2, 'E16 ... its token comes with a full load (two arrows)');
-ok(by['granite-ox-golem'].effects.recoil > 0 && by['granite-ox-golem'].wait >= 4, 'E17 the golem: high Wait, Recoil');
+ok((by['granite-ox-golem'].effects.recoil > 0 || require('./lib/redesign.js').skmap1Swapped('granite-ox-golem', 'recoil')) && by['granite-ox-golem'].wait >= 4, 'E17 the golem: high Wait, Recoil (2026-12-12 SKMAP1-CARDS: Recoil is on no list, its dated plan line)');
 const costs = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')), sk = Object.fromEntries(costs.skills.map(x=> [x.id, x]));
 ['wakeful', 'pulverise', 'socket', 'tamperProof'].forEach(k=> ok(sk[k] && /CONTENT3/.test(sk[k].note), 'prices: ' + k + ' is priced (4-round rule)'));
 ok(sk.detonate.scale === 'n' && /CONTENT3/.test(sk.detonate.note), 'prices: Detonate N is priced per tick');

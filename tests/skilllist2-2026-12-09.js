@@ -4,7 +4,9 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), log = fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8'), texts = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');
-const IDS = ['fightorflight', 'sniffout', 'shoo', 'burrowback', 'burrs', 'trailblaze', 'magpie', 'gorge', 'mentor', 'hush', 'cleankill', 'muffle'];
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a): Gorge is built (key gorge, the owner's 12-09 rule), so it left the Planned chapter; its TX row and packs stay
+const BUILT = ['gorge'];
+const IDS = ['fightorflight', 'sniffout', 'shoo', 'burrowback', 'burrs', 'trailblaze', 'magpie', 'mentor', 'hush', 'cleankill', 'muffle'];
 const LANGS = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
 ok(/## 2026-12-09 Package SKILLLIST2 - /.test(log), 'changelog entry');
 const tbl = app.slice(app.indexOf('const PLANNED_SKILLS = ['), app.indexOf('function plannedSkillEntries'));
@@ -15,6 +17,7 @@ IDS.forEach(id=>{
   const t = texts.match(new RegExp('"ui\\.codexsk1-' + id + '": "((?:[^"\\\\]|\\\\.)*)"')); ok(!!t, 'TX key ' + id); if(t) en[id] = JSON.parse('"' + t[1] + '"');
 });
 ok(/SKILLLIST2, owner 21:30\): the SKILLGAP1 picks/.test(app), 'comment above the table');
+BUILT.forEach(id=> ok(!new RegExp("\\{id:'" + id + "', name:").test(tbl) && /\{key:'gorge', category:'passive', label:TX\('ui\.skn-gorge'\)/.test(app), id + ' is built (a skill row), not planned'));
 ok(/bounce: the owner checks it doesn't feel like Exile \(SKILLGAP1 picks 12-09\)/.test(app), 'shoo code comment');
 LANGS.forEach(l=>{ const pk = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', l + '.json'), 'utf8'));
   IDS.forEach(id=> ok(en[id] && pk[en[id]] && pk[en[id]] !== en[id], l + ' pack row ' + id)); });

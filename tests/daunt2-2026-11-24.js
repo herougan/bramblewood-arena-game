@@ -59,7 +59,10 @@ ok(swing(fight([['d2-hit5', 'center']], [['d2-int3', 'center'], ['d2-maj1', 'rig
 const cards = J('canonical/cards.json'), by = id=> cards.find(c=> c.id === id);
 const scareIn = c=> /"scare"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]));
 ok(!cards.some(scareIn), '1. no card carries Scare (effects, levelSkills, levelBonus)');
-const WANT = {yeti: 2, 'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whale-shark': 1};
+// 2026-12-12 (SKMAP1-CARDS): Daunt is on no map list (docs/design/skmap-2026-12-12.md), so the Yeti (Eyrie Heights, Map 25) carries Mountain Climber instead; the
+// other four Scare folds stand, and the Yeti holds neither Scare nor Daunt at any level
+const WANT = {'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whale-shark': 1};
+ok(by('yeti').effects.mountainClimber && !/"(daunt|scare)"/.test(JSON.stringify([by('yeti').effects, by('yeti').levelSkills || {}, by('yeti').levelBonus || {}])), '1. yeti: Mountain Climber, no Daunt (was Daunt 2, from Scare 2)');
 // 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised the Whale Shark's Daunt 1 -> 2; the number its dated line names, on that card only
 const RD = require('./lib/redesign.js');
 Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')), `1. ${id}: Daunt ${v} (was Scare ${v})`));
@@ -68,25 +71,30 @@ const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by(id).creatorNote |
 ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}) || sv1('frillneck-duelist'), '1. Frillneck Duelist: Daunt 1 at Level 3 (or its SKILLVAR1 line)');
 // 2026-12-04 (TESTFIX26): BUFF1b (12-03) put the White Dragon's Daunt in its range 1-4 ("daunt 3, L4 6, L7 10, L10 15 -> 3, L10 4"): its Level 10 step is the line's
 const wdL10 = ((/2026-12-03 \(BUFF1b[^]*?daunt [^;]*?-> [^;]*?L10 (\d+)/.exec(by('white-dragon').creatorNote || '')) || [])[1];
-ok(by('yeti').levelBonus['4'].skills.daunt === 3 && by('yeti').levelBonus['10'].skills.daunt === 4 && (by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
+ok((by('white-dragon').levelBonus['10'].skills.daunt === 15 || by('white-dragon').levelBonus['10'].skills.daunt === +wdL10), '1. the level steps carry Daunt at the same N');
 // 2026-11-25 (TESTFIX11): CARDVET1a took Enfeeble off the Bittern (no Maps 0-20 row uses it) and gave Puddle Hopper Intimidate 1; CARDVET1b gave the Ironclaw Fiddler Intimidate 1
 // 2026-12-08 (TESTFIX39): FOLD9b (owner 12-06 11:30, FOLD9-1 b: his redesigns gameplay-first) puts back his Enfeeble 1 (Intimidate 2, Enfeeble 1, Nocturnal 2), as focus2 reads it (TESTFIX33)
-{ const b = by('booming-bittern'); ok(b.effects.intimidate === 2 && (!b.effects.enfeeble || (b.effects.enfeeble === 1 && /\(FOLD9b, [^)]*\)[^.]*Enfeeble 1/.test(b.creatorNote || ''))) && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a; the owner\'s FOLD9b Enfeeble 1)');
+// 2026-12-12 (SKNEW1, TOKSK1): its Enfeeble keeps its On Hit rule through the explicit kind {v: 1, when: 'hit'} (the plain number is every turn now)
+{ const b = by('booming-bittern'), enf = b.effects.enfeeble && typeof b.effects.enfeeble === 'object' ? (b.effects.enfeeble.when === 'hit' ? b.effects.enfeeble.v : NaN) : b.effects.enfeeble; ok(b.effects.intimidate === 2 && (!b.effects.enfeeble || (enf === 1 && /\(FOLD9b, [^)]*\)[^.]*Enfeeble 1/.test(b.creatorNote || ''))) && !b.effects.scare, '2. Booming Bittern: Intimidate 2 (Enfeeble off, CARDVET1a; the owner\'s FOLD9b Enfeeble 1)');
   ok(b.levelBonus['7'].skills && b.levelBonus['7'].skills.intimidate === 3, '2. Booming Bittern: Intimidate 3 at Level 7 (was Scare 2)');
   { const it = cards.filter(c=> /"intimidate"/.test(JSON.stringify([c.effects || {}, c.levelSkills || {}, c.levelBonus || {}]))).map(c=> c.id).sort();
     // (and BIOAUDIT1's skill spread, owner 12-02 00:27 standing order: Swamp Alligator; NEWCARDS4's new Lava Lizard)
-    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '') || /2026-12-06 \(BIOME2-C\): [^.]*-> Intimidate \d/.test(by(id).creatorNote || '') || /^2026-12-06 \(BIOME2-C\): new card/.test(by(id).creatorNote || '') /* 2026-12-08 (TESTFIX39): BIOME2-C's skill swaps (Red Panda: Rage -> Intimidate 1 at Level 4) and its new cards (Giant Otter) */;
-    ok(it.filter(id=> !later(id) || ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].includes(id)).join() === 'booming-bittern,ironclaw-fiddler,puddle-hopper', '2. Intimidate: the Bittern, Puddle Hopper and the Ironclaw Fiddler (CARDVET1a/b), and SKILLVAR1 / BIOAUDIT1 / NEWCARDS4 lines only: ' + it.join()); } }
+    const later = id=> sv1(id) || /\(BIOAUDIT1\): BIOAUDIT1 skill spread[^.]*\+intimidate/.test(by(id).creatorNote || '') || /^2026-12-02 \(package NEWCARDS4/.test(by(id).creatorNote || '') || /2026-12-06 \(BIOME2-C\): [^.]*-> Intimidate \d/.test(by(id).creatorNote || '') || /^2026-12-06 \(BIOME2-C\): new card/.test(by(id).creatorNote || '') || /2026-12-12 \(SKMAP1-CARDS, owner 12-12 01:56\): Intimidate carrier of The Canopy/.test(by(id).creatorNote || '') /* 2026-12-12 (SKMAP1-CARDS): The Canopy's (Map 18) Intimidate carriers (Dhole, Silverback, Howler Monkey) */ /* 2026-12-08 (TESTFIX39): BIOME2-C's skill swaps (Red Panda: Rage -> Intimidate 1 at Level 4) and its new cards (Giant Otter) */;
+    // 2026-12-11 (TESTDEBT1): RD1 / RD2 (owner 12-10 00:23 "redesign, rebalance, reassign ALL the cards") took Intimidate off the Puddle Hopper ("dropped") and the Ironclaw Fiddler ("becomes Armor"): those two leave the list only through such a line
+    const rdOff = id=> !it.includes(id) && /2026-12-10 \(RD\d+, [^\n]*?Intimidate \([^)]*\) (dropped|becomes)/.test(by(id).creatorNote || ''), want = ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].filter(id=> !rdOff(id)).join();
+    ok(it.filter(id=> !later(id) || ['booming-bittern', 'ironclaw-fiddler', 'puddle-hopper'].includes(id)).join() === want, '2. Intimidate: the Bittern, Puddle Hopper and the Ironclaw Fiddler (CARDVET1a/b), and SKILLVAR1 / BIOAUDIT1 / NEWCARDS4 lines only: ' + it.join()); } }
 const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('arena_template.html');
 { const m = /const MAP_FOCUS_SKILLS = (\{[^;]*?\});/.exec(app), T = m ? Function('return ' + m[1])() : {};
   // 2026-12-03 (TESTFIX24): MAPORDER1-D keyed the focus table by MAPORDER2 numbers (Intimidate's row is Map 7, Eyrie Heights m10 is Map 25) and CARDMAP1 lists the Bittern first on Map 8
   const IR = Object.keys(T).filter(k=> T[k].includes('intimidate'));
-  ok(IR.length === 1 && IR[0] === '6' /* 2026-12-05 (MAPORDER3): Gatorback Swamp is Map 6; was 7 */, '2. Intimidate is on one row of the map skill table (Map 6, MAPORDER3 numbers): ' + IR.join());
+  // 2026-12-13 (PRICE1): the table is re-derived from canonical/map-skills.json (the owner's 12-12 Maps 0-40 picks): Intimidate is featured on The Canopy (Map 18)
+  ok(IR.length === 1 && IR[0] === String(J('canonical/map-skills.json').maps.my.number) /* 2026-12-05 (MAPORDER3): Gatorback Swamp is Map 6; was 7. 2026-12-13 (PRICE1): The Canopy, the 12-12 plan */, '2. Intimidate is on one row of the map skill table (The Canopy, the 12-12 plan): ' + IR.join());
   ok(J('canonical/card-obtain-maps.json').maps['booming-bittern'] === 7 /* 2026-12-05 (MAPORDER3): Sable Swampmire is Map 7; was 8 */, '2. Map 7 is Booming Bittern\'s first map (CARDMAP1, MAPORDER3 numbers)');
   // owner 11-25 00:13 ("daunt can stay, at eeyrie heights"): Daunt is on Map 11's row (Eyrie Heights, m10: Golden Eagle), and no card on a main list of
   // Maps 0-10 carries plain Daunt (Daunt {lasts} is Weaken / Stench, other skills); the main ids in road order as REF_DECK_SETS mainOf
   const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B
-  ok((T[M10] || []).includes('daunt'), `9. Daunt is on Eyrie Heights' row of the map skill table (Map ${M10})`);
+  // 2026-12-13 (PRICE1): the owner's 12-12 Maps 0-40 picks (canonical/map-skills.json) feature Daunt on no map (SKMAP1: a skill on no list); the re-derived table follows
+  ok(!Object.values(T).some(r=> r.includes('daunt')) && !Object.values(J('canonical/map-skills.json').maps).some(r=> (r.featured || []).includes('Daunt')), `9. Daunt is on no row of the map skill table, as the 12-12 plan (it was on Eyrie Heights' row, Map ${M10})`);
   // 2026-12-08 (TESTFIX39): the early main maps by today's numbers (MAPORDER1-B / MAPORDER3 / BIOME2-B moved them; m4 is Map 33 now): every main map before Eyrie Heights
   const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, pools = J('canonical/map-pools.json').maps, early = LB.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && !m.tower && LB.mapNumberOf(m.id) != null && LB.mapNumberOf(m.id) < M10).map(m=> m.id);
   const plainDaunt = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {}), Object.values(c.levelBonus || {}).map(r=> r.skills || {})).some(x=> x.daunt != null && !(x.daunt && typeof x.daunt === 'object' && x.daunt.lasts));
@@ -130,7 +138,8 @@ const TX = require(path.join(ROOT, 'bramblewood-texts.js')).TEXT;
 const KEYS = ['ui.skn-intimidate', 'ui.sk-intimidate', 'ui.sk-intimidate-codex', 'ui.daunt2-keen-sense', 'ui.daunt2-keen-pip', 'ui.daunt2-keen-codex', 'ui.cards1-corrode',
   'ui.daunt2-corrode-codex', 'ui.daunt2-corrode-st', 'ui.daunt2-corrode-ls', 'ui.daunt2-bl-cond-poisonkill', 'ui.eng19-bc-poisonkill'];
 KEYS.forEach(k=> ok(typeof TX[k] === 'string' && TX[k].length, `8. text ${k}`));
-ok(/less Attack/.test(TX['ui.cards1-corrode']) && /less Attack/.test(TX['ui.daunt2-corrode-codex']), '6. Corrode says what it does (less Attack)');
+// 2026-12-12 (SKNEW1, decision SKMAP1-1 a): Corrode strips Armor for good now (was ENG16's Attack sap); its card line, Codex note and keyword note say so
+ok(/Armor/.test(TX['ui.cards1-corrode']) && /Armor/.test(TX['ui.daunt2-corrode-codex']) && /Armor/.test(TX['ui.daunt2-corrode-st']) && !/less Attack/.test(TX['ui.cards1-corrode'] + TX['ui.daunt2-corrode-codex'] + TX['ui.daunt2-corrode-st']), '6. Corrode says what it does (strips Armor; was: less Attack)');
 ok(/codexNote:TX\('ui\.daunt2-corrode-codex'\)/.test(app) && /TX\('ui\.daunt2-corrode-st'\)/.test(app) && /TX\('ui\.daunt2-corrode-ls', \{n\}\)/.test(app), '6. Corrode: Codex note, keyword note and live status line');
 ok(/codexNote:TX\('ui\.daunt2-keen-codex'\)/.test(app) && /TX\('ui\.daunt2-keen-pip'\)/.test(app) && /evasive: \[[^\]]*'keenSense'/.test(app), '7. Keen Sense texts; Evasive is answered by Keen Sense in the Codex');
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(l=>{ const pk = J(`lang/${l}.json`); ok(KEYS.every(k=> pk[TX[k]]), `8. translated (${l})`); });

@@ -1,0 +1,9 @@
+{"_about": "SKMAP1-CARDS follow-up after the card tests: the thematic example cards (Bogfire Newt: Detonate, Glasswing Moth: Embrittle) and the Storm card (Static Fennec) keep their skills; Poison Blast, Enfeeble and Electric Blast take other carriers; the Oyster Bank (a Pebble Beach pack design) leaves the Caravan Market.",
+ "cards": {
+  "cinder-hornet": {"del": ["swarm"], "set": {"poisonBlast": 1}, "why": "Poison Blast carrier of Ashen Spurn (a toxic hornet; the Bogfire Newt keeps its Detonate)"},
+  "apollo-butterfly": {"del": ["paralysisPowder"], "lvlDel": ["paralysisPowder"], "set": {"enfeeble": {"v": 1, "who": "foe"}}, "why": "Enfeeble carrier of Eyrie Heights (thin air; the Glasswing Moth keeps its Embrittle)"},
+  "thunder-lizard": {"del": ["electricity"], "lvlDel": ["electricity"], "set": {"shockBlast": 1}, "why": "Electric Blast carrier of Storm Night (placed on its list; the Static Fennec keeps its Storm)"}
+ },
+ "decks": {"26-5": {"oyster-bank": "gravel-mole"}, "26-7": {"oyster-bank": "tithe-collector"}, "30-3": {"static-fennec": "voltwing-bat"}},
+ "lists": {}
+}

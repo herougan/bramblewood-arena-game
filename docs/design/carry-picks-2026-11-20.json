@@ -1,5 +1,5 @@
 {
- "_about": "CARRY1 (2026-11-20, owner 00:26: 'Make sure the recommendations were explicit by you - not just accumulation of all previous map lists'): Claude's explicit carry picks per main map 1-20 and per side map of Maps 0-20, {mapId: [{id, why}]}. A pick is an earlier card: on an earlier main map's list or flagged Yes on one (ui37CarriedIndex at that map; a main map also takes side maps opened before it). The admin Map cards window shows Carried = the map's own list cards that came from earlier maps + the owner's flags + these picks (arena_app.js carry1Carried). Baked in by assemble_arena.py as CARRY1_PICKS; keys starting with _ are not baked.",
+ "_about": "CARRY1 (2026-11-20, owner 00:26: 'Make sure the recommendations were explicit by you - not just accumulation of all previous map lists'): Claude's explicit carry picks per main map 1-20 and per side map of Maps 0-20, {mapId: [{id, why}]}. A pick is an earlier card: on an earlier main map's list or flagged Yes on one (ui37CarriedIndex at that map; a main map also takes side maps opened before it). The admin Map cards window shows Carried = the map's own list cards that came from earlier maps + the owner's flags + these picks (arena_app.js carry1Carried). Baked in by assemble_arena.py as CARRY1_PICKS; keys starting with _ are not baked. 2026-12-11 (RD11, CARRY1b): re-picked for the 12-01 map order and today's lists (MAPORDER1-B, CARDMAP1): one entry per main map 1-20 and per side map of Maps 0-20 as numbered today, two picks each; a pick's card is on an earlier map's list today (or a starter card), not only a Yes flag of the 11-20 snapshot; still-fitting CARRY1 picks kept, the rest replaced (13 entries for maps now past Map 20 dropped).",
  "_yes": {
   "m1": [
    "ant-scout",
@@ -536,56 +536,58 @@
  "_yesRead": "card_overrides __cfg:map-picks:* rows, read-only, 2026-11-20",
  "mf": [
   {
-   "id": "rabbit-kit",
-   "why": "Evasive kit joins the meadow rabbits"
-  },
-  {
-   "id": "bee-forager",
-   "why": "Nursing bee backs the bee line"
+   "id": "worker-ant",
+   "why": "Wood ants join the soldier ants"
   },
   {
    "id": "chipmunk-forager",
-   "why": "Sturdy chipmunk beside the chipmunk cavalry"
+   "why": "Chipmunk rides with the Chipmunk Cavalry"
+  }
+ ],
+ "mq": [
+  {
+   "id": "meadow-rabbit",
+   "why": "Rabbit grazes the clover meadow"
   },
   {
-   "id": "worker-ant",
-   "why": "Worker joins the soldier and scout ants"
+   "id": "cricket-drummer",
+   "why": "Cricket chirps in the clover field"
   }
  ],
  "mb": [
   {
    "id": "duckling",
    "why": "Duckling follows the Duck Paddler ashore"
+  },
+  {
+   "id": "field-crow",
+   "why": "Hooded crow scavenges the tideline"
+  }
+ ],
+ "mp": [
+  {
+   "id": "duckling",
+   "why": "Ducklings paddle between the lilypads"
+  },
+  {
+   "id": "pond-trout",
+   "why": "Trout rises under the lily pads"
   }
  ],
  "mc": [
   {
    "id": "oystercatcher",
-   "why": "Shorebird flier for the Flying keyword"
+   "why": "Shorebird flier for the sea cliffs"
   },
   {
    "id": "rock-pool-starfish",
    "why": "Tide pools under the sea cliffs"
   }
  ],
- "m2": [
-  {
-   "id": "pond-trout",
-   "why": "River trout for the hollow waters"
-  },
-  {
-   "id": "duckling",
-   "why": "Ducklings follow the Duck Paddler"
-  }
- ],
  "mw": [
   {
    "id": "pond-algae",
-   "why": "Swamp algae copies the bloom"
-  },
-  {
-   "id": "lotus-frog",
-   "why": "Frog of the still swamp water"
+   "why": "Algae blooms on the swamp water"
   },
   {
    "id": "grass-snake",
@@ -594,62 +596,72 @@
  ],
  "m8": [
   {
-   "id": "swamp-alligator",
-   "why": "Armored gator, bleed for the mire"
-  },
-  {
    "id": "raft-spider",
    "why": "Raft spider hunts the black pools"
   },
   {
    "id": "mudpuppy",
-   "why": "Tide wall of the swamp mud"
-  },
-  {
-   "id": "lotus-frog",
-   "why": "Night frog of the sable mire"
+   "why": "Mudpuppy wallows in the mire mud"
   }
  ],
  "mu": [
   {
-   "id": "pond-algae",
-   "why": "Bloom copier joins the spore blooms"
-  },
-  {
-   "id": "barrow-leech-bat",
-   "why": "Night flier of the damp hollow"
-  },
-  {
    "id": "slow-worm",
    "why": "Leaf-litter lizard of the forest floor"
+  },
+  {
+   "id": "red-backed-salamander",
+   "why": "Salamander under the damp logs"
   }
  ],
- "m4": [
+ "mh": [
   {
-   "id": "raccoon-nightcrew",
-   "why": "Stealthy raccoons raid by night"
+   "id": "bramble-sprout",
+   "why": "Thorny sprout of the briars"
   },
   {
-   "id": "trash-panda-trickster",
-   "why": "Cave raccoon trickster, nocturnal"
+   "id": "hedgehog-scout",
+   "why": "Hedgehog scout joins the Briarback"
+  }
+ ],
+ "mr": [
+  {
+   "id": "fawn-scout",
+   "why": "Deer hides among the redwoods"
   },
   {
-   "id": "puffball-bombardier",
-   "why": "Spore toad of the damp caves"
+   "id": "barkplate-beetle",
+   "why": "Bark beetle bores the redwood trunks"
+  }
+ ],
+ "mo": [
+  {
+   "id": "quillguard",
+   "why": "Porcupine guards the ancient thorns"
+  },
+  {
+   "id": "pine-marten",
+   "why": "Marten hunts the old woods"
   }
  ],
  "mk": [
   {
    "id": "pincushion-urchin",
-   "why": "Urchins graze the kelp beds"
+   "why": "Urchins graze the shallow roots"
   },
   {
    "id": "octopus-tactician",
    "why": "Octopus hunts the root tangles"
+  }
+ ],
+ "m2": [
+  {
+   "id": "octopus-tactician",
+   "why": "Octopus dens in the grotto cracks"
   },
   {
-   "id": "camouflage-frog",
-   "why": "Tide frog of the brackish roots"
+   "id": "grey-seal-bull",
+   "why": "Seals haul out in sea caves"
   }
  ],
  "m7": [
@@ -659,141 +671,67 @@
   },
   {
    "id": "electric-ray",
-   "why": "Ray adds shocks beside Voltaic Eel"
-  },
-  {
-   "id": "octopus-tactician",
-   "why": "Reef octopus, tide and tentacles"
+   "why": "Ray shocks beside the current eels"
   }
  ],
- "m10": [],
- "mh": [
+ "mj": [
   {
-   "id": "bramble-sprout",
-   "why": "Thorny hedgehog sprout of the briars"
+   "id": "electric-ray",
+   "why": "Ray glides over the deep floor"
   },
   {
-   "id": "hedgehog-scout",
-   "why": "Thorns scout for the hedge maze"
+   "id": "dolphin-knight",
+   "why": "Dolphins ride the open swell"
   }
  ],
- "mr": [
-  {
-   "id": "fawn-scout",
-   "why": "Deer fawn hides among the redwoods"
-  },
-  {
-   "id": "chipmunk-hoarder",
-   "why": "Forestry chipmunk gathers redwood cones"
-  }
- ],
- "m5": [],
  "ml": [
   {
    "id": "farm-dog",
    "why": "Farm dog guards the grassland farms"
   },
   {
-   "id": "balloon-archer",
-   "why": "Village mouse archer over the grass"
-  },
-  {
-   "id": "field-vole",
-   "why": "Vole runs through the long grass"
+   "id": "skylark",
+   "why": "Skylark sings over the long grass"
   }
  ],
- "mt": [
+ "m5": [
   {
-   "id": "bramblewood-lynx",
-   "why": "Second lynx, twin strikes in pines"
+   "id": "pronghorn-racer",
+   "why": "Fast grazer of the open plains"
   },
   {
-   "id": "pine-marten",
-   "why": "Marten hunts the boreal pines"
-  },
-  {
-   "id": "redwood-woodpecker",
-   "why": "Woodpecker drums on pine trunks"
+   "id": "grass-tick",
+   "why": "Ticks ride the big grazers"
   }
  ],
- "m6": [
+ "my": [
   {
-   "id": "mountain-hare",
-   "why": "Frostbite hare of the snowfields"
+   "id": "strangler-vine",
+   "why": "Strangler fig climbs the canopy trees"
+  },
+  {
+   "id": "monarch-wingblade",
+   "why": "Butterfly flits through the canopy"
   }
  ],
  "md": [
   {
-   "id": "hollow-belly-rat",
-   "why": "Desert rat besieges the glass dunes"
-  },
-  {
    "id": "spitting-cobra",
    "why": "Cobra snipes across open sand"
+  },
+  {
+   "id": "burrowing-owl",
+   "why": "Owl nests in the dune burrows"
   }
  ],
- "m3": [
+ "mpd": [
   {
-   "id": "frillneck-duelist",
-   "why": "Lizard basks on the warm ash"
+   "id": "sand-cat",
+   "why": "Sand cat hunts the pale dunes"
   },
   {
-   "id": "chamois-leaper",
-   "why": "Mountain leaper climbs the ashen spur"
-  }
- ],
- "m11": [
-  {
-   "id": "cinder-hornet",
-   "why": "Ash hornet swarms the broken peak"
-  },
-  {
-   "id": "smoke-raccoon",
-   "why": "Smoke bombs in the volcanic haze"
-  },
-  {
-   "id": "caldera-snow-leopard",
-   "why": "Caldera leopard stalks the sundered peak"
-  }
- ],
- "mq": [
-  {
-   "id": "bee-sentry",
-   "why": "Bee sentry guards the clover blooms"
-  },
-  {
-   "id": "meadow-rabbit",
-   "why": "Rabbit grazes the clover meadow"
-  },
-  {
-   "id": "cricket-drummer",
-   "why": "Cricket chirps in the clover field"
-  },
-  {
-   "id": "field-vole",
-   "why": "Vole forages among the clover"
-  }
- ],
- "mp": [
-  {
-   "id": "lotus-frog",
-   "why": "Frog sits on the lily pads"
-  },
-  {
-   "id": "platypus-spur",
-   "why": "Venomous spur, the reach keyword"
-  },
-  {
-   "id": "duckling",
-   "why": "Ducklings paddle between the lilypads"
-  },
-  {
-   "id": "newt-doctor",
-   "why": "Newt healer of the pond shallows"
-  },
-  {
-   "id": "river-mink",
-   "why": "Mink hunts along the reach"
+   "id": "sand-widow",
+   "why": "Widow spider of the pale sands"
   }
  ],
  "mg": [
@@ -809,47 +747,11 @@
  "mz": [
   {
    "id": "phoenix-mushrooms",
-   "why": "Mushroom kin of the mycelium"
+   "why": "Honey fungus threads the mycelium"
   },
   {
    "id": "corpse-flower-beetle",
    "why": "Carrion beetle feeds the fungal deep"
-  },
-  {
-   "id": "wolf-spider-mother",
-   "why": "Spider broods in the mycelium dark"
-  },
-  {
-   "id": "glow-worm",
-   "why": "Glow-worms light the deep tunnels"
-  }
- ],
- "mj": [
-  {
-   "id": "electric-ray",
-   "why": "Ray glides over the deep floor"
-  },
-  {
-   "id": "horseshoe-crab",
-   "why": "Ancient crab of the dark seabed"
-  },
-  {
-   "id": "pincushion-urchin",
-   "why": "Urchins carpet the sunken floor"
-  }
- ],
- "mjd": [
-  {
-   "id": "moon-jelly",
-   "why": "Jellies drift through the deep dark"
-  },
-  {
-   "id": "voltaic-eel",
-   "why": "Eel shocks in black water"
-  },
-  {
-   "id": "cave-olm",
-   "why": "Blind olm thrives in total dark"
   }
  ],
  "ms": [
@@ -858,146 +760,8 @@
    "why": "Gar lurks among the drowned trees"
   },
   {
-   "id": "mosquito-cloud",
-   "why": "Bleed swarm, the grove keyword"
-  },
-  {
    "id": "booming-bittern",
    "why": "Bittern booms in the drowned grove"
-  },
-  {
-   "id": "camouflage-frog",
-   "why": "Frog hides in the flooded roots"
-  }
- ],
- "mn": [
-  {
-   "id": "star-nosed-mole",
-   "why": "Mole feels through the glimmering dark"
-  },
-  {
-   "id": "nightshade-moth",
-   "why": "Moth drawn to the cave glimmer"
-  }
- ],
- "mv": [
-  {
-   "id": "stonedrop-vulture",
-   "why": "Vulture guards the high vault"
-  },
-  {
-   "id": "eagle-sharpshooter",
-   "why": "Eagle archer of the aerie"
-  },
-  {
-   "id": "alpine-marmot",
-   "why": "Marmot guards the vault ledges"
-  }
- ],
- "my": [
-  {
-   "id": "hoopoe-herald",
-   "why": "Bright bird of the canopy edge"
-  },
-  {
-   "id": "monarch-wingblade",
-   "why": "Butterfly flits through the canopy"
-  }
- ],
- "mpd": [
-  {
-   "id": "sand-widow",
-   "why": "Widow spider of the pale sands"
-  },
-  {
-   "id": "armadillo-guard",
-   "why": "Armadillo shields against the sand"
-  },
-  {
-   "id": "meerkat-sentry",
-   "why": "Desert meerkats keep watch"
-  }
- ],
- "mi": [
-  {
-   "id": "walrus-icebreaker",
-   "why": "Walrus breaks the hollow ice"
-  },
-  {
-   "id": "polar-bear",
-   "why": "Polar bear dens in the hollow"
-  },
-  {
-   "id": "arctic-tern",
-   "why": "Tern dives through the ice hollow"
-  },
-  {
-   "id": "krill-swarm",
-   "why": "Krill feed the hollow seals"
-  }
- ],
- "mo": [
-  {
-   "id": "rabbit-kit",
-   "why": "Evasive kit, the bramble keyword"
-  },
-  {
-   "id": "quillguard",
-   "why": "Porcupine guards the ancient thorns"
-  },
-  {
-   "id": "cunning-vixen",
-   "why": "Fox slips through the old briars"
-  },
-  {
-   "id": "pine-marten",
-   "why": "Marten of the old woods"
-  }
- ],
- "m9": [
-  {
-   "id": "basalt-boar",
-   "why": "Basalt boar, armored for the foundry"
-  },
-  {
-   "id": "fire-salamander",
-   "why": "Salamander tends the foundry fires"
-  },
-  {
-   "id": "pack-mule",
-   "why": "Mule hauls ore to the forge"
-  },
-  {
-   "id": "anvil-thrush",
-   "why": "Anvil thrush rings at the forge"
-  }
- ],
- "me": [
-  {
-   "id": "ash-cloud-condor",
-   "why": "Condor circles the volcano eye"
-  },
-  {
-   "id": "pumice-beetle",
-   "why": "Beetle rolls pumice at the rim"
-  },
-  {
-   "id": "cinder-hornet",
-   "why": "Hornets swarm the burning eye"
-  }
- ],
- "mx": [
-  {
-   "id": "deep-cave-troll",
-   "why": "Troll guards the volcano lair"
-  },
-  {
-   "id": "honey-badger-fury",
-   "why": "Badger defends the lair tunnels"
-  },
-  {
-   "id": "smoke-raccoon",
-   "why": "Smoke screens the lair entrance"
   }
  ]
 }

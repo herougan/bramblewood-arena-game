@@ -1,0 +1,79 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids reef-manta-glider,glimmer-spider,salp,carrion-fly-swarm --tag skmap1-pre; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "carrion-fly-swarm",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 1
+   },
+   "to": {
+    "attack": 1,
+    "health": 2
+   },
+   "before": "L1 56% L3 52% L10 58%",
+   "after": "L1 67% L3 62% L10 66%",
+   "note": "under L1 56% L3 52% L10 58% -> L1 67% L3 62% L10 66%; 1/1 -> 1/2 (skills and their levels kept).",
+   "why": "L1 56% of N 23.96 (cap 2 4%), S 3.13: swarm 3.13",
+   "pkg": "skmap1-pre"
+  },
+  {
+   "id": "reef-manta-glider",
+   "status": "under",
+   "map": 43,
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 50% L3 50% L10 60%",
+   "after": "L1 61% L3 60% L10 68%",
+   "note": "under L1 50% L3 50% L10 60% -> L1 61% L3 60% L10 68%; 2/6 -> 2/9 (skills and their levels kept).",
+   "why": "L1 50% of N 33.53 (cap 2 8%), S 2.65: wave 2.15, tide 0.5",
+   "pkg": "skmap1-pre"
+  },
+  {
+   "id": "glimmer-spider",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 12
+   },
+   "to": {
+    "attack": 2,
+    "health": 10
+   },
+   "before": "L1 102%! L3 106%! L10 103%!",
+   "after": "L1 83% L3 88% L10 88%",
+   "note": "over L1 102%! L3 106%! L10 103%! -> L1 83% L3 88% L10 88%; 3/12 -> 2/10 (skills and their levels kept).",
+   "why": "L1 102% of N 25.94 (cap 2 37%), S 5.56: poison 4.75, illuminate 0.81",
+   "pkg": "skmap1-pre"
+  },
+  {
+   "id": "salp",
+   "status": "under",
+   "map": 43,
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 58% L3 66% L10 74%",
+   "after": "L1 62% L3 70% L10 77%",
+   "note": "under L1 58% L3 66% L10 74% -> L1 62% L3 70% L10 77%; 2/6 -> 2/7 (skills and their levels kept).",
+   "why": "L1 58% of N 26.76 (cap 2 12%), S 3.63: swarm 3.13, tide 0.5",
+   "pkg": "skmap1-pre"
+  }
+ ],
+ "flags": []
+}

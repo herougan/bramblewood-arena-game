@@ -1,0 +1,621 @@
+{
+ "generated": "2026-12-12",
+ "games": 100,
+ "mode": "open",
+ "filler": [
+  "warren-scout",
+  "fawn-scout",
+  "bee-sentry",
+  "mouse-sapper",
+  "poison-dart-croaker"
+ ],
+ "bands": {
+  "starter": [
+   0.2,
+   0.48
+  ],
+  "common": [
+   0.35,
+   0.6
+  ],
+  "uncommon": [
+   0.45,
+   0.68
+  ],
+  "quest": [
+   0.45,
+   0.68
+  ],
+  "rare": [
+   0.52,
+   0.75
+  ],
+  "veryrare": [
+   0.56,
+   0.8
+  ],
+  "superrare": [
+   0.6,
+   0.84
+  ],
+  "epic": [
+   0.62,
+   0.87
+  ],
+  "heroic": [
+   0.64,
+   0.89
+  ],
+  "unique": [
+   0.66,
+   0.92
+  ],
+  "questunique": [
+   0.66,
+   0.92
+  ],
+  "legendary": [
+   0.7,
+   0.97
+  ],
+  "mythic": [
+   0.72,
+   1
+  ],
+  "ancient": [
+   0.75,
+   1
+  ]
+ },
+ "method": {
+  "basic": "k copies of the card + filler vs 20 filler; seeds 7700 + 131g",
+  "advanced": "same test deck vs a 20-card deck drawn per game from the top pool (min(4, rarity copy limit) copies, top-rank caps)",
+  "count": "a game counts only if the test side played the card at least once (winRate / advRate over played games; winRateAll over all games)",
+  "lowSampleUnder": 20,
+  "workers": 2,
+  "seconds": {
+   "basic": 39,
+   "total": 39
+  }
+ },
+ "advanced": null,
+ "rows": [
+  {
+   "id": "barkplate-beetle",
+   "name": "Bark Beetle",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 2,
+   "attack": 5,
+   "health": 14,
+   "skills": [
+    "thorns",
+    "armor"
+   ],
+   "winRate": 48.9,
+   "advRate": null,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 23,
+   "winRateAll": 54,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 30.67,
+    "S": 5.55,
+    "x1": 34.55,
+    "x2": 77.7,
+    "N2": 164.09,
+    "ok": false
+   }
+  },
+  {
+   "id": "bison-bulldozer",
+   "name": "American Bison",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "pounce",
+    "guardian"
+   ],
+   "winRate": 67,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 67,
+   "winRateAll": 67,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.67,
+    "S": 1.55,
+    "x1": 26.55,
+    "x2": 52.6,
+    "N2": 89.65,
+    "ok": false
+   }
+  },
+  {
+   "id": "booming-bittern",
+   "name": "Eurasian Bittern",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "nocturnal",
+    "ambush"
+   ],
+   "winRate": 57,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 57,
+   "winRateAll": 57,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.67,
+    "S": 4.62,
+    "x1": 23.62,
+    "x2": 35.34,
+    "N2": 89.65,
+    "ok": false
+   }
+  },
+  {
+   "id": "cave-flitter",
+   "name": "Cave Flitter",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 6,
+   "skills": [
+    "flying",
+    "nocturnal",
+    "sap"
+   ],
+   "winRate": 45,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 45,
+   "winRateAll": 45,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 15.72,
+    "S": 5.5,
+    "x1": 16.21,
+    "x2": 14.7,
+    "N2": 43.11,
+    "ok": false
+   }
+  },
+  {
+   "id": "cave-olm",
+   "name": "Cave Olm",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "keenSense",
+    "stem"
+   ],
+   "winRate": 41,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 41,
+   "winRateAll": 41,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 18.35,
+    "S": 2.18,
+    "x1": 16.18,
+    "x2": 17.19,
+    "N2": 58.74,
+    "ok": true
+   }
+  },
+  {
+   "id": "clover-butterfly",
+   "name": "Clouded Yellow",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 2,
+   "skills": [
+    "flying",
+    "paralysisPowder"
+   ],
+   "winRate": 69,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 69,
+   "winRateAll": 69,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 14.56,
+    "S": 4.72,
+    "x1": 10.67,
+    "x2": 7.95,
+    "N2": 36.98,
+    "ok": true
+   }
+  },
+  {
+   "id": "courier-pigeon",
+   "name": "Courier Pigeon",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 0,
+   "health": 4,
+   "skills": [
+    "flying",
+    "nursing",
+    "triggers"
+   ],
+   "winRate": 59,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": false,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 5.49,
+    "x1": 10.25,
+    "x2": 7.54,
+    "N2": 29.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "cunning-vixen",
+   "name": "Red Fox",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "stealth",
+    "plunder"
+   ],
+   "winRate": 46,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 46,
+   "winRateAll": 46,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 23.37,
+    "S": 7.88,
+    "x1": 27.88,
+    "x2": 48.52,
+    "N2": 95.27,
+    "ok": false
+   }
+  },
+  {
+   "id": "fire-salamander",
+   "name": "Fire Salamander",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "poisonBarbs",
+    "nocturnal"
+   ],
+   "winRate": 59,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.67,
+    "S": 4.51,
+    "x1": 22.51,
+    "x2": 32.09,
+    "N2": 89.65,
+    "ok": true
+   }
+  },
+  {
+   "id": "fungus-gnat-cloud",
+   "name": "Fungus Gnat",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 2,
+   "skills": [
+    "flying",
+    "poisonPowder"
+   ],
+   "winRate": 61,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 61,
+   "winRateAll": 61,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 14.56,
+    "S": 4.22,
+    "x1": 10.17,
+    "x2": 6.83,
+    "N2": 36.98,
+    "ok": true
+   }
+  },
+  {
+   "id": "lodge-engineer",
+   "name": "Lodge Engineer",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "delivery",
+    "arrow"
+   ],
+   "winRate": 59.6,
+   "advRate": null,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 28,
+   "winRateAll": 59,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.97,
+    "S": 7.29,
+    "x1": 32.29,
+    "x2": 65.29,
+    "N2": 156.69,
+    "ok": false
+   }
+  },
+  {
+   "id": "opossum-faker",
+   "name": "Virginia Opossum",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "nocturnal"
+   ],
+   "winRate": 59,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.7,
+    "S": 1.61,
+    "x1": 25.61,
+    "x2": 48.65,
+    "N2": 82.14,
+    "ok": false
+   }
+  },
+  {
+   "id": "rabbit-kit",
+   "name": "Rabbit Kit",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 6,
+   "skills": [],
+   "winRate": 39,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 39,
+   "winRateAll": 39,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 13.57,
+    "S": 0,
+    "x1": 12,
+    "x2": 12,
+    "N2": 32.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "trident-caiman",
+   "name": "Trident Caiman",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 14,
+   "skills": [
+    "nocturnal"
+   ],
+   "winRate": 38,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 38,
+   "winRateAll": 38,
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.59,
+    "S": 1.61,
+    "x1": 27.61,
+    "x2": 56.65,
+    "N2": 132.79,
+    "ok": false
+   }
+  },
+  {
+   "id": "water-vole",
+   "name": "Water Vole",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "tide",
+    "foraging"
+   ],
+   "winRate": 37,
+   "advRate": null,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 37,
+   "winRateAll": 37,
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 2.18,
+    "x1": 12.18,
+    "x2": 9.19,
+    "N2": 29.12,
+    "ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids honey-bee,duck-paddler,rabbit-kit,slow-worm,mole-cricket-megaphone,courier-pigeon,beaver-builder,lodge-engineer,cottonmouth-matriarch,anhinga-spearbird,cinder-gecko,garden-tiger-moth,pond-algae,glowworm-cluster,cave-bat-swarm --tag skmap1-0-10; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "beaver-builder",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 130%! L3 120%! L10 118%!",
+   "after": "L1 91% L3 85% L10 73%",
+   "note": "over L1 130%! L3 120%! L10 118%! -> L1 91% L3 85% L10 73%; 2/6 -> 1/4; levelBonus 4:0/1 7:0/2 10:0/1 -> 10:0/1 (skills and their levels kept).",
+   "why": "L1 130% of N 12.92 (cap 2 61%), S 4.76: waterBolt 4.76",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "lodge-engineer",
+   "status": "over",
+   "map": 4,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 108%! L3 110%! L10 99%",
+   "after": "L1 94% L3 98% L10 89%",
+   "note": "over L1 108%! L3 110%! L10 99% -> L1 94% L3 98% L10 89%; 4/13 -> 3/12 (skills and their levels kept).",
+   "why": "L1 108% of N 29.97 (cap 2 42%), S 7.29: waterBolt 4.76, delivery 2.53",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "cave-bat-swarm",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L1 124%! L3 122%! L10 124%!",
+   "after": "L1 89% L3 89% L10 97%",
+   "note": "over L1 124%! L3 122%! L10 124%! -> L1 89% L3 89% L10 97%; 2/7 -> 1/5 (skills and their levels kept).",
+   "why": "L1 124% of N 16.89 (cap 2 57%), S 5.43: swarm 3.13, sap 2.3",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "glowworm-cluster",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {}
+   },
+   "before": "L1 104%! L3 97% L10 90%",
+   "after": "L1 98% L3 91% L10 73%",
+   "note": "over L1 104%! L3 97% L10 90% -> L1 98% L3 91% L10 73%; 2/8 -> 2/7; levelBonus 10:1/0 ->  (skills and their levels kept).",
+   "why": "L1 104% of N 18.35 (cap 2 38%), S 5.01: onSpawn → gain 2.59, nocturnal 1.61, illuminate 0.81",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "duck-paddler",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L0 113%! L1 101%! L3 97% L10 106%!",
+   "after": "L0 99% L1 88% L3 85% L10 96%",
+   "note": "over L0 113%! L1 101%! L3 97% L10 106%! -> L0 99% L1 88% L3 85% L10 96%; 2/8 -> 2/6 (skills and their levels kept).",
+   "why": "L0 113% of N 13.84 (cap 2 50%), S 1.68: foraging 1.68",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "rabbit-kit",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 3
+   },
+   "before": "L0 104%! L1 91% L3 93% L10 94%",
+   "after": "L0 94% L1 82% L3 85% L10 87%",
+   "note": "over L0 104%! L1 91% L3 93% L10 94% -> L0 94% L1 82% L3 85% L10 87%; 2/4 -> 2/3 (skills and their levels kept).",
+   "why": "L0 104% of N 11.3 (cap 2 42%), S 0: no skill",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "courier-pigeon",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 107%! L3 99% L10 113%!",
+   "after": "L1 98% L3 91% L10 85%",
+   "note": "over L1 107%! L3 99% L10 113%! -> L1 98% L3 91% L10 85%; 1/4 -> 1/3; levelBonus 4:0/1 7:1/0 10:0/1 -> 4:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 107% of N 12.92 (cap 2 42%), S 5.49: nursing 2.91, onSpawn → drawCard 2.58",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "cinder-gecko",
+   "status": "under",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L1 59% L3 55% L10 69%",
+   "after": "L1 68% L3 63% L10 75%",
+   "note": "under L1 59% L3 55% L10 69% -> L1 68% L3 63% L10 75%; 1/4 -> 1/5 (skills and their levels kept).",
+   "why": "L1 59% of N 14.56 (cap 2 13%), S 0: no skill",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "cottonmouth-matriarch",
+   "status": "over",
+   "map": 5,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 106%! L3 99% L10 108%!",
+   "after": "L1 91% L3 85% L10 97%",
+   "note": "over L1 106%! L3 99% L10 108%! -> L1 91% L3 85% L10 97%; 4/12 -> 3/11 (skills and their levels kept).",
+   "why": "L1 106% of N 27.75 (cap 2 41%), S 5.32: onSpawn → poison 2.94, ambush 2.38",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "anhinga-spearbird",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 3,
+    "health": 10
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 115%! L3 113%! L10 116%!",
+   "after": "L1 93% L3 92% L10 99%",
+   "note": "over L1 115%! L3 113%! L10 116%! -> L1 93% L3 92% L10 99%; 3/10 -> 2/9 (skills and their levels kept).",
+   "why": "L1 115% of N 21.27 (cap 2 46%), S 1.92: ambush 1.42, tide 0.5",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "garden-tiger-moth",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 1,
+    "health": 3
+   },
+   "before": "L1 101%! L3 99% L10 83%",
+   "after": "L1 93% L3 91% L10 77%",
+   "note": "over L1 101%! L3 99% L10 83% -> L1 93% L3 91% L10 77%; 1/4 -> 1/3 (skills and their levels kept).",
+   "why": "L1 101% of N 14.56 (cap 2 40%), S 6.33: paralysisPowder 4.72, nocturnal 1.61",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "pond-algae",
+   "status": "under",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 63% L3 59% L10 70%",
+   "after": "L1 63% L3 66% L10 70%",
+   "note": "under L1 63% L3 59% L10 70% -> L1 63% L3 66% L10 70%; 1/5 -> 1/5; levelBonus 4:1/0 10:0/1 -> 2:0/1 4:1/0 (skills and their levels kept).",
+   "why": "L3 59% of N 19.7 (cap 2 7%), S 0: no skill",
+   "pkg": "skmap1-0-10"
+  },
+  {
+   "id": "mole-cricket-megaphone",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 141%! L3 131%! L10 120%!",
+   "after": "L1 84% L3 79% L10 77%",
+   "note": "over L1 141%! L3 131%! L10 120%! -> L1 84% L3 79% L10 77%; 4/12 -> 2/6 (skills and their levels kept).",
+   "why": "L1 141% of N 21.27 (cap 2 72%), S 5.9: inspiring 5.9",
+   "pkg": "skmap1-0-10"
+  }
+ ],
+ "flags": [
+  {
+   "id": "honey-bee",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L0 109% of N 10.17 (cap 2 41%), S 3.13: swarm 3.13"
+  },
+  {
+   "id": "slow-worm",
+   "status": "over",
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":3,\"health\":8}): L1 103% of N 17.05 (cap 2 43%), S 1.65: diurnal 1.65"
+  }
+ ]
+}

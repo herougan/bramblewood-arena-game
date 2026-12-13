@@ -66,7 +66,8 @@ async function browser(){
 
       // ---- 2 Hatchling / Regeneration at Level 1 and up
       // 2026-12-06 (TESTFIX32): was compost-grub; FOLD9 gave the Chafer Grub base Foraging 1, so a Hatchling-only baby is the Fox Kit
-      await open('fox-kit');
+      // 2026-12-12 (SKMAP1-CARDS): the Fox Kit carries Pounce now (Tranquil Glade's carrier), so the Hatchling-only baby is the Bear Cub
+      await open('bear-cub');
       const hg = await pg.evaluate("[...document.querySelectorAll('#skillRows .skill-row')].map(r=> ({k: r.querySelector('[data-sk=key]').value, lv: r.querySelector('.sk-lv').hidden ? null : r.querySelector('[data-sk=lv]').value, opts: [...r.querySelectorAll('[data-sk=lv] option')].map(o=> o.value).join(',')}))");
       // 2026-11-06 ENG25 moved every Baby's Hatchling to levelSkills 1, so the row shows Lv 1
       ok(hg.length === 1 && hg[0].k === 'hatchling' && hg[0].lv === '1', `@${w} a Baby's Hatchling has a row, at Lv 1 ${JSON.stringify(hg)}`);

@@ -1,0 +1,12 @@
+{
+ "_about": "PRICE1 (2026-12-13, SKMAP1-3 c): cards Flying's home-map price (x1.19 -> 1.38) put over budget beyond Maps 0-20 and out of play, held for the re-fit step (not re-fit here: a big change on a card past the package's scope). Read by tools/lib_map_pools.js loadPending.",
+ "cards": [
+  {
+   "id": "griffin",
+   "map": 56,
+   "stats": "9/25",
+   "use": 1.13,
+   "fit": "8/21 (0.98) or 9/18 (0.98)"
+  }
+ ]
+}

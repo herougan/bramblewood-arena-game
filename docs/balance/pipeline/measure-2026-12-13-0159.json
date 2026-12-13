@@ -1,0 +1,61 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-12T17:59:21.770Z",
+ "finished": "2026-12-12T18:04:27.223Z",
+ "durationSec": 305.5,
+ "args": [
+  "--only-file",
+  "docs/balance/price1/items-flying.json",
+  "--fights",
+  "200,400",
+  "--ctx-tag",
+  "price1",
+  "--carriers",
+  "soldier-ant,glass-golem,blessed-avatar,rivergate-recruit,riverwing-envoy,otter-shieldback"
+ ],
+ "head": "f363a957c",
+ "inputs": {
+  "context": "global@price1",
+  "bramble": 15,
+  "fingerprint": "50c3121a0a9c",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "flying"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 1,
+  "fights saved": 200,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "flying",
+   "field": "worth",
+   "old": "-",
+   "new": "4.78 [3.556, 6.336] at 200 fights, price on carriers 3.61"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-13-0159.json"
+}

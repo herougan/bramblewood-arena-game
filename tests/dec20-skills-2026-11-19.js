@@ -20,8 +20,8 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'd20-ghost':  U('d20-ghost', {invisible:9}),
   'd20-sneak':  U('d20-sneak', {stealth:true}, {attack:2}),
   'd20-wall':   U('d20-wall', {}, {health:500}),
-  'd20-emb':    U('d20-emb', {brittle:2}, {attack:1}),
-  'd20-embsh':  U('d20-embsh', {brittle:2, shatter:3}, {attack:1}),
+  'd20-emb':    U('d20-emb', {brittleHit:2}, {attack:1}), // 2026-12-12 (SKNEW1, TOKSK1): Embrittle's On Hit rule is its {when: hit} kind (brittleHit); the plain key gives Fragile tokens every turn
+  'd20-embsh':  U('d20-embsh', {brittleHit:2, shatter:3}, {attack:1}),
   'd20-dummy':  U('d20-dummy', {}, {health:99}),
 });
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];

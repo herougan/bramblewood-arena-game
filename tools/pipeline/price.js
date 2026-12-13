@@ -1,10 +1,11 @@
 'use strict';
 // SPEED1 (2026-10-31): the `price` step. Writes the measured prices into canonical/skill-costs.json (tools/skill2_apply_2026_10_31.js prices)
 // and, when told to, the budget constants (tools/pipeline/constants.js).
-//   run.sh price [--dry] [--set-const cap2SScale=0.5,flying=1.13,evasive=1.13] [--include-map]
+//   run.sh price [--dry] [--set-const cap2SScale=0.5,flying=1.13,evasive=1.13] [--include-map] [--map-keys-file F]
 // Measures read: docs/balance/skill2-measures-2026-10-31.json (SKILL2) with docs/balance/pipeline/measures.json (global context) laid over it,
 // per plan key, the newer one winning. Home-map measures (--map N) are recorded only: a skill that needs a map is raised to its reading, never
 // lowered (the CONDITIONAL rule of the price tool), and that reading is for the owner (SKILL2-4), unless --include-map.
+// 2026-12-13 (PRICE1, SKMAP1-3 c): --map-keys-file F, a JSON list of store keys ('map5|flying' ...): only those home-map readings priced, laid over the global ones.
 // The table before is kept in docs/balance/pipeline/state/skill-costs.before-price.json with the budget constants at that time, so `refit`
 // can tell which cards the new prices (or constants) pushed out. Half-miss skills (Flying, Evasive) are read from their measures and reported
 // as the multiplier they imply; they change only through --set-const (an owner call).
@@ -38,9 +39,9 @@ function halfMissReadings(R, table, now) {
 async function step(args, S) {
   const SM = require('../skill2_measure_2026_10_31.js'), t = P.readJson(TABLE);
   const skill2 = P.readJson(SM.OUT, { results: {} }).results, mine = P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results, R = JSON.parse(JSON.stringify(skill2));
-  let overlay = 0, mapOnly = 0;
+  let overlay = 0, mapOnly = 0; const homeKeys = new Set(args['map-keys-file'] ? JSON.parse(fs.readFileSync(String(args['map-keys-file']), 'utf8')) : []), useMap = k => !!args['include-map'] || homeKeys.has(k);
   Object.keys(mine).forEach(k => { const [ctx, key] = [k.slice(0, k.indexOf('|')), k.slice(k.indexOf('|') + 1)];
-    if (ctx !== 'global' && !args['include-map']) { mapOnly++; return; } R[key] = mine[k]; overlay++; });
+    if (ctx !== 'global' && !useMap(k)) { mapOnly++; return; } R[key] = mine[k]; overlay++; });
   P.writeJson(MERGED, { _about: 'SPEED1 price step: SKILL2 measures with the pipeline measures laid over them', results: R });
   process.env.SKILL2_MEAS = MERGED; process.env.SKILL2_PRICES_OUT = PLAN; const A = require('../skill2_apply_2026_10_31.js'); // its MEAS is read when it loads
   const consts = K.read(), want = K.parse(args['set-const']);
@@ -53,9 +54,9 @@ async function step(args, S) {
   // only skills with a measure in the pipeline's own store are priced here: the price tool re-fits a canon curve through its own rounded point, so
   // a re-run drifts in the third digit on entries nobody measured; those, the shorthands and the trigger pairs go back unless a new measure names them
   if (!args.dry) {
-    const mine = new Set(Object.keys(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).filter(k => args['include-map'] || k.startsWith('global|')).map(k => (P.readJson(path.join(P.OUTDIR, 'measures.json')).results[k] || {}).id)), trig = Object.keys(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).some(k => /\|T:/.test(k));
+    const mine = new Set(Object.keys(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).filter(k => useMap(k) || k.startsWith('global|')).map(k => (P.readJson(path.join(P.OUTDIR, 'measures.json')).results[k] || {}).id)), trig = Object.keys(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).some(k => /\|T:/.test(k));
     // 2026-11-03 (package BAL15): a trigger measure that prices its own field (Grant Shield's allies ...) names that entry (grantShield.allies)
-    Object.values(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).forEach(r => { const o = A.ownFieldOf && A.ownFieldOf(r); if (o && (args['include-map'] || r.ctx === 'global')) mine.add(o.id); });
+    Object.values(P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results).forEach(r => { const o = A.ownFieldOf && A.ownFieldOf(r); if (o && (useMap(r.ctx + '|' + r.key) || r.ctx === 'global')) mine.add(o.id); });
     const text = fs.readFileSync(TABLE, 'utf8'), cur = JSON.parse(text), back = {}; const bySkill = {}; t.skills.forEach(e => { bySkill[e.id] = e; });
     cur.skills.forEach(e => { if (!mine.has(e.id) && JSON.stringify(e) !== JSON.stringify(bySkill[e.id])) back[e.id] = bySkill[e.id]; });
     let out = Object.keys(back).length ? A.writeSkills(text, back) : text; const lines = out.split('\n');

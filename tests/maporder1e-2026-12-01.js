@@ -21,7 +21,8 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'm1e-dummy': U('m1e-dummy'), 'm1e-wound2': U('m1e-wound2', {wound:2}, {attack:3}), 'm1e-hit3': U('m1e-hit3', {}, {attack:3}),
   'm1e-regen': U('m1e-regen', {regen:2}, {health:20}), 'm1e-cure': U('m1e-cure', {cure:1}),
   'm1e-crack2': U('m1e-crack2', {crack:2}, {attack:3}), 'm1e-crackArrow': U('m1e-crackArrow', {crack:2, arrow:{v:3, swings:'never'}}), 'm1e-arrow': U('m1e-arrow', {arrow:{v:3, swings:'never'}}),
-  'm1e-dig': U('m1e-dig', {excavate:1}, {wait:1}), 'm1e-dig2': U('m1e-dig2', {excavate:2}, {wait:1}), 'm1e-big': U('m1e-big', {flying:true, pierce:2}, {attack:7, health:9, wait:2}),
+  // 2026-12-13 (SKNEW2, decision SKMAP2-1 a): MAPORDER1-E's Excavate is Unearth now (Excavate {kind: raise}, key unearth); the new Excavate draws a Fossil card (tests/sknew2)
+  'm1e-dig': U('m1e-dig', {unearth:1}, {wait:1}), 'm1e-dig2': U('m1e-dig2', {unearth:2}, {wait:1}), 'm1e-big': U('m1e-big', {flying:true, pierce:2}, {attack:7, health:9, wait:2}),
 });
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];
 function mk(seed){ const e = E.makeSimEngine(defs, E.mulberry32(seed || 11), {recordEvents:true, battleMode:'open'});
@@ -74,25 +75,27 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
 
 // ================= 4. registry =================
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json'), SC = J('canonical/skill-costs.json'), sk = {}; SC.skills.forEach(s=> sk[s.id] = s);
-  ok(D.delivery.wound === 'none' && D.delivery.crack === 'none' && D.delivery.excavate === 'none' && D.rides.wound === 'melee' && D.rides.crack === 'any', '4. delivery: riders (Wound melee, Crack any), Excavate no hit');
-  ok(C.counters.wound && C.counters.wound.counters.some(x=> x.skill === 'cure') && C.counters.crack && C.counters.crack.counters.some(x=> x.skill === 'armor') && C.noCounter.includes('excavate'), '4. counters: Cure for Wound, Armor for Crack; Excavate none');
-  ok(['wound', 'crack', 'excavate'].every(k=> sk[k] && sk[k].theoretical && /estimate/.test(sk[k].measuredWhy || '')), '4. prices are flagged estimates');
+  ok(D.delivery.wound === 'none' && D.delivery.crack === 'none' && D.delivery.unearth === 'none' && D.rides.wound === 'melee' && D.rides.crack === 'any', '4. delivery: riders (Wound melee, Crack any), Unearth (SKNEW2: was Excavate) no hit');
+  ok(C.counters.wound && C.counters.wound.counters.some(x=> x.skill === 'cure') && C.counters.crack && C.counters.crack.counters.some(x=> x.skill === 'armor') && C.noCounter.includes('unearth'), '4. counters: Cure for Wound, Armor for Crack; Unearth none');
+  ok(['wound', 'crack', 'unearth'].every(k=> sk[k] && sk[k].theoretical && /estimate/.test(sk[k].measuredWhy || '')), '4. prices are flagged estimates (SKNEW2: Unearth carries the old Excavate estimate)');
   const SCN = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(SC), S = fx=> SCN.budget(Object.assign({attack:2, health:10, cost:1, wait:1, rarity:'common'}, {effects: fx}), {level: 1});
-  ok(!S({wound:2}).missing.length && !S({crack:2}).missing.length && !S({excavate:1}).missing.length, '4. the budget prices all three');
-  ['wound', 'crack', 'excavate'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'passive'`).test(app), `4. PASSIVE_DEFS has ${k}`));
+  ok(!S({wound:2}).missing.length && !S({crack:2}).missing.length && !S({unearth:1}).missing.length, '4. the budget prices all three');
+  ['wound', 'crack', 'excavate', 'unearth'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'passive'`).test(app), `4. PASSIVE_DEFS has ${k}`));
   ok(/SKILL_ICON, \{wound:/.test(app) && /k === 'wound'/.test(app) && /ui\.fossil-name/.test(app), '4. icons, the Wound look and the Fossil name');
-  const TXT = rd('bramblewood-texts.js'), keys = ['ui.skn-wound', 'ui.sk-wound', 'ui.skn-crack', 'ui.sk-crack', 'ui.skn-excavate', 'ui.sk-excavate', 'ui.fossil-name'];
+  const TXT = rd('bramblewood-texts.js'), keys = ['ui.skn-wound', 'ui.sk-wound', 'ui.skn-crack', 'ui.sk-crack', 'ui.skn-unearth', 'ui.sk-unearth', 'ui.fossil-name']; // SKNEW2: the Fossil-raising texts are Unearth's
   ok(keys.every(k=> TXT.includes(`"${k}"`)), '4. the TX keys');
   const T0 = require(path.join(ROOT, 'bramblewood-texts.js')), en = keys.map(k=> T0.TEXT[k]).filter(Boolean);
   fs.readdirSync(path.join(ROOT, 'lang')).filter(f=> /\.json$/.test(f)).forEach(f=>{ const L = J('lang/' + f); ok(en.length === keys.length && en.every(s=> L[s]), `4. lang/${f} translates the new texts`); }); }
 
 // ================= 5. cards =================
 { const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [c.id, c]));
-  ok(by['wolfsbane-harrier'] && by['wolfsbane-harrier'].effects.wound === 2, '5. Wolfsbane Harrier (Wound 2)');
+  ok(by['wolfsbane-harrier'] && (by['wolfsbane-harrier'].effects.wound === 2 || require('./lib/redesign.js').skmap1Swapped('wolfsbane-harrier', 'wound')), '5. Wolfsbane Harrier (Wound 2; 2026-12-12 SKMAP1-CARDS: or Pack, its dated plan line)');
   // 2026-12-03 (TESTFIX25): SHAPE1 (owner 12-03 08:25, "skills not left at 1") raised skill numbers off 1 (the Digger's Excavate 1 -> 2) and trimmed cards to 3 skills
   const sh1 = id=> /2026-12-03 \(SHAPE1 reshape/.test((by[id] || {}).creatorNote || '');
-  ok(by['naked-mole-rat-digger'] && (by['naked-mole-rat-digger'].effects.excavate === 1 || (by['naked-mole-rat-digger'].effects.excavate > 1 && sh1('naked-mole-rat-digger'))), '5. Naked Mole-rat Digger (Excavate 1; more since SHAPE1)');
-  ok(by['stonedrop-vulture'].effects.crack === 2, "5. Stonedrop Vulture's drop carries Crack 2");
+  // 2026-12-13 (SKNEW2): the Digger keeps this rule, written out as Excavate {v: 2, kind: raise} = Unearth 2
+  { const dg = by['naked-mole-rat-digger'] && require('../bramblewood-skillparams.js').expandDef(by['naked-mole-rat-digger']);
+    ok(dg && (dg.effects.unearth === 1 || (dg.effects.unearth > 1 && sh1('naked-mole-rat-digger'))), '5. Naked Mole-rat Digger (Unearth 1, was Excavate; more since SHAPE1)'); }
+  ok(by['stonedrop-vulture'].effects.crack === 2 || require('./lib/redesign.js').skmap1Swapped('stonedrop-vulture', 'crack'), "5. Stonedrop Vulture's drop carries Crack 2 (2026-12-12 SKMAP1-CARDS: Crack is on no list, its dated plan line)");
   const ids = cards.map(c=> c.numericId).filter(x=> x != null); ok(new Set(ids).size === ids.length, '5. numericIds unique');
   const P = J('docs/balance/maporder1d/pending-budget-2026-12-01.json'); ok(!P.cards.length, '5. no card waits in pending-budget-2026-12-01.json');
   ok(!/maporder1d', 'pending-budget/.test(rd('tools/lib_map_pools.js')), '5. its reader is gone');
@@ -113,7 +116,7 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
   const r = G.bosslvl1Boss(boss), early = G.roadCurveFights(m6).find(n=> n.key !== '17-8');
   // 2026-12-03 (TESTFIX25): ROAD50 phase 2b (owner 12-03 08:25, the road curve falls after Map 20) set Map 22's fights' Enemy levels (17-8: 2.5;
   // the skirmish average 4.25 -> 1.875), so the boss unit's level is read from that average on the same curve (was 5.22)
-  const want = Math.max(G.roadEnemyLevelExact(boss) || 0, B.bosslvl1LevelOf(B.bosslvl1Exp(r ? r.avg : 0) + B.bosslvl1Bonus(22)));
+  const want = Math.max(G.roadEnemyLevelExact(boss) || 0, B.bosslvl1LevelOf(B.bosslvl1Exp(r ? r.avg : 0) + B.bosslvl1Bonus(G.mapNumberOf('m6')))); // 2026-12-13 (MAPS3): Wolfsbane Tundra moved to Map 43, its step follows the number
   ok(r && r.ids.includes('walrus-icebreaker') && r.level === want && !G.bosslvl1Boss(early), `6. Map 22: the boss fight 17-8 fields Walrus Icebreaker at Lv ${r && r.level} (skirmish average ${r && r.avg} + the Map 22 step); an earlier fight has no boss unit`);
   G.resetOverlay(); const d = G.levelledEnemyDeck(boss, boss.deck), lv = Object.keys(d).filter(k=> k.startsWith('walrus-icebreaker@lv')).map(k=> +k.split('@lv')[1]);
   ok(lv.length && lv.every(L=> L >= Math.floor(r.level) && L <= Math.ceil(r.level)) && r.level >= G.roadEnemyLevelExact(boss), `6. its copies fight at Lv ${Math.floor(r.level)}-${Math.ceil(r.level)} (${lv.join(', ')}; Lv 5-6 before ROAD50), the deck at the road's ${G.roadEnemyLevelExact(boss)}`); }

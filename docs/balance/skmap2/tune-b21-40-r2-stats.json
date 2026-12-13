@@ -1,0 +1,57 @@
+{
+ "why": "into its rarity band (card power) inside the budget band",
+ "stats": {
+  "arctic-fox-raider": [
+   1,
+   5
+  ],
+  "bowhead-whale": [
+   6,
+   31
+  ],
+  "cleaner-wrasse": [
+   3,
+   12
+  ],
+  "ember-wisp": [
+   2,
+   6
+  ],
+  "goblin-shark": [
+   6,
+   22
+  ],
+  "meerkat-burrower": [
+   3,
+   9
+  ],
+  "moat-snapper": [
+   4,
+   16
+  ],
+  "pangolin-roller": [
+   3,
+   8
+  ],
+  "polar-bear": [
+   4,
+   9
+  ],
+  "tapir": [
+   2,
+   7
+  ],
+  "tarantula-hawk": [
+   2,
+   10
+  ],
+  "thornwood-palisade": [
+   1,
+   13
+  ],
+  "tithe-collector": [
+   3,
+   10
+  ]
+ }
+}

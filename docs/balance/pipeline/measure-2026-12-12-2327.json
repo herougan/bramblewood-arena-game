@@ -1,0 +1,58 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-12T15:27:45.275Z",
+ "finished": "2026-12-12T15:27:46.729Z",
+ "durationSec": 1.5,
+ "args": [
+  "--map",
+  "14",
+  "--skills",
+  "ink=1",
+  "--fights",
+  "200,400",
+  "--force"
+ ],
+ "head": "a40ff1a68",
+ "inputs": {
+  "context": "map14",
+  "bramble": 15,
+  "fingerprint": "85df5b4d76f7",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "ink=1"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 0,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [],
+ "flagged": [
+  {
+   "id": "ink=1",
+   "why": "no reading in context map14 (no vanilla carriers in its pool?): pass --carriers a,b,c"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-12-2327.json"
+}

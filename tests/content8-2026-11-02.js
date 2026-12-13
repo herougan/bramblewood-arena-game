@@ -10,7 +10,7 @@ const R = require(path.join(ROOT, 'tools', 'skill2_refit_2026_10_31.js')), LB = 
 // coordinator, same day: held to the owner's 8-11 own rule, so only the three jellyfish are placed; Bloodworm, Pistol Shrimp, Man o' War and Nautiloid are unlisted again
 const PLACE = {mb:['moon-jelly'], m2:['lions-mane-jelly'], m7:['supernova-jelly']};
 // 2026-12-03 (SHAPE1): the four reshaped to 1 : 2.5-4 at their own use (docs/balance/shape1-2026-12-03.md); were 2/6, 4/4, 3/13, 3/14
-const BACK = {bloodworm:[2, 5], 'pistol-shrimp':[3, 8], 'man-o-war':[4, 10], nautiloid:[4, 11]};
+const BACK = {bloodworm:[2, 5], 'pistol-shrimp':[3, 9] /* 2026-12-10 (RDTEST): the redesign (RD2) re-did it, 3/8 Daunt 2 -> 3/9 Thorns 1 (Pounce at Level 7); still on m2's list */, 'man-o-war':[4, 10], nautiloid:[4, 11]};
 const listed = id=> Object.entries(pools).filter(([k, m])=> m.cards.includes(id)).map(([k])=> k);
 // 1. the rename (the test header's "seven" is now three: see PLACE)
 const d = by('night-algae');

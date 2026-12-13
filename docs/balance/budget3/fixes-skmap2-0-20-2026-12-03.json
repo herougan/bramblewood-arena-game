@@ -1,0 +1,66 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids otter-netmender,nectar-vintner --tag skmap2-0-20; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "otter-netmender",
+   "status": "over",
+   "map": 4,
+   "from": {
+    "attack": 2,
+    "health": 5
+   },
+   "to": {
+    "attack": 2,
+    "health": 4
+   },
+   "before": "L1 105%! L3 98% L10 94%",
+   "after": "L1 98% L3 91% L10 88%",
+   "note": "over L1 105%! L3 98% L10 94% -> L1 98% L3 91% L10 88%; 2/5 -> 2/4 (skills and their levels kept).",
+   "why": "L1 105% of N 13.86 (cap 2 40%), S 3.59: sweepWide 3.59",
+   "pkg": "skmap2-0-20"
+  },
+  {
+   "id": "nectar-vintner",
+   "status": "over",
+   "map": 2,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "nursing": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "nursing": 2
+      }
+     }
+    }
+   },
+   "before": "L1 94% L3 87% L10 109%!",
+   "after": "L1 94% L3 87% L10 86%",
+   "note": "over L1 94% L3 87% L10 109%! -> L1 94% L3 87% L10 86%; 1/4 -> 1/4; levelBonus 4:0/1 7:0/0 10:1/0 -> 4:0/1 7:0/0 (skills and their levels kept).",
+   "why": "L10 109% of N 18.18 (cap 2 33%), S 4.57: nursing 4.57",
+   "pkg": "skmap2-0-20"
+  }
+ ],
+ "flags": []
+}

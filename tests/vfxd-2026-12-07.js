@@ -46,7 +46,9 @@ const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries
   + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
 // the board: an idle of each family, a climber and a Heavy Metal carrier on our side; two sea cards and a target on theirs. The board stands still (no round playing out);
 // a frame ticker keeps headless Chromium drawing (a pending animation starts on the next frame).
-const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('mw', '5-3'); await new Promise(r=> setTimeout(r, 2600));
+// 2026-12-10 (RDTEST): no card carries Heavy Metal since the redesign (RD34: the Ore-Smelter Mole is Armor + Delivery now): the scene's mole gets it back page-side
+// as a live edit (its old kit), before the match builds its defs, so the ore glints have their Heavy Metal unit
+const OPEN = `(async()=>{ adminModeEnabled = true; liveCards['ore-smelter-mole'] = Object.assign({}, CARD_DEFS_BASELINE['ore-smelter-mole'], {effects: Object.assign({}, CARD_DEFS_BASELINE['ore-smelter-mole'].effects, {heavyMetal: true})}); invalidateCardDefs(); switchTab('play'); startConquestMatch('mw', '5-3'); await new Promise(r=> setTimeout(r, 2600));
   const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 600));
   const m = matchState, e = m.engine; m.resolving = true; [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
   const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot; const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); });

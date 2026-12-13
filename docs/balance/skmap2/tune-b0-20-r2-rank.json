@@ -1,0 +1,9 @@
+{
+ "_about": "SKMAP2-CARDS re-ranks (tools/skmap2/autotune_2026_12_13.js)",
+ "cards": {
+  "fruit-bat": {
+   "rarity": "uncommon",
+   "why": "card power 64 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  }
+ }
+}

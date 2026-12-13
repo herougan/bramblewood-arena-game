@@ -1,0 +1,3 @@
+{"_about": "SKMAP2-CARDS (2026-12-13): The Border Skirmish had 13 new cards (owner 12-13 17:11: 5-12 a map): the Meerkat (meerkat-burrower) leaves its list; its deck slots go to the Armored Mastiff, the Meerkat Sentry and the Woodpecker Sapper.",
+ "lists": {"mbs": {"del": ["meerkat-burrower"]}},
+ "decks": {"65-1": {"meerkat-burrower": "armored-mastiff"}, "65-3": {"meerkat-burrower": "meerkat-sentry"}, "65-5": {"meerkat-burrower": "woodpecker-sapper"}}}

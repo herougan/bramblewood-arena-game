@@ -124,7 +124,7 @@ ok(/newEffects\.devour\.grant = c\.effects\.devour\.grant/.test(app) && /if\(p\.
 
 // ---- 23:35 #11 Sonar / Keen Sense ----------------------------------------------------------------------------------------------
 ok(/sonar:       \{from:8, darkMap:true\}/.test(app) && /keenSense:   \{from:8, darkMap:true\}/.test(app) && /SKILL_REVEAL_MAP\[k\]\.darkMap/.test(app), 'Sonar and Keen Sense read "?" until Map 8 or a dark map');
-ok(/if\(e\.keenSense && !eng28DarkPipOff\(bopts\)\)/.test(app) && /if\(k === 'sonar' && eng28DarkPipOff\(bopts\)\) return;/.test(app), 'their pips show in a fight only while it is dark');
+ok(/if\(e\.keenSense && !eng28DarkPipOff\(bopts\)\)/.test(app) && /if\(k === 'sonar' && echo1PipOff\(bopts\)\) return;/.test(app) && /function echo1PipOff\(bopts\)\{ if\(!eng28DarkPipOff\(bopts\)\) return false;/.test(app) /* 2026-12-12 (ECHO1): Echolocation also shows where Smoke, Blind, Fog or Stealth is in play */, 'their pips show in a fight only while it is dark');
 
 // ---- 23:35 #13 Offspring -------------------------------------------------------------------------------------------------------
 { const {e, P} = mk(); P[1].hand.push({uid:99281, defId:'x-off'}); P[1].lumber = 10; e.placeCard(P, so, 1, 99281, 'center', {}, []);
@@ -134,7 +134,7 @@ ok(/if\(e\.keenSense && !eng28DarkPipOff\(bopts\)\)/.test(app) && /if\(k === 'so
 { const {e, P} = mk(); P[1].hand.push({uid:99282, defId:'x-off2'}); P[1].lumber = 10; e.placeCard(P, so, 1, 99282, 'center', {}, []);
   const kids = all(P[1]).filter(c=> /~offspring~/.test(c.defId));
   ok(kids.length === 2 && kids.every(c=> c.atk === 0 && c.maxHp === 1), `a 1/1 Offspring 2: two 0/1 copies (Health at least 1) (${kids.map(c=> c.atk + '/' + c.maxHp)})`); }
-ok(B.OFFSPRING_COPY === 0.02 /* 2026-11-24 (TESTFIX10: SKMPRICE 11-22, was 0.32) */ && B.bloomBodyMult({offspring:1}) === 1.02 && B.bloomBodyMult({offspring:2}) === 1.04 && B.capScores(2, 4, 0, {offspring:1}).k === 1.02, 'its price: k = 1 + 0.32 N on cap 1\'s stat terms (0.5 x 0.85 x 0.75)');
+ok(B.OFFSPRING_COPY === 0.03 /* 2026-11-24 (TESTFIX10: SKMPRICE 11-22, was 0.32); 2026-12-13 (PRICE1: 0.02 -> 0.03, its home-map measure) */ && B.bloomBodyMult({offspring:1}) === 1.03 && B.bloomBodyMult({offspring:2}) === 1.06 && B.capScores(2, 4, 0, {offspring:1}).k === 1.03, 'its price: k = 1 + 0.32 N on cap 1\'s stat terms (0.5 x 0.85 x 0.75)');
 
 // ---- 23:35 #17 Brood: Swarm (Species) ------------------------------------------------------------------------------------------
 // 2026-11-18 (SKAUD1): Grotto Lobster has Offspring now; the old Brood rule on a test def

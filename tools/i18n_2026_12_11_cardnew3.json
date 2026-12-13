@@ -1,0 +1,19 @@
+{
+ "tx": {
+  "ui.cardnew3-bl-cond-death": {"en": "Another dies", "fr": "Une autre meurt", "de": "Eine andere stirbt", "es": "Otra muere", "it": "Un’altra muore", "pt": "Outra morre",
+    "tl": "May ibang namatay", "ta": "வேறொன்று இறக்கிறது", "id": "Unit lain mati", "zh-Hans": "他者阵亡", "zh-Hant": "他者陣亡", "ja": "他が倒れる", "ko": "다른 유닛 쓰러짐"},
+  "ui.eng19-bc-death": {"en": "Another dies: another unit (either side) died while this unit was on the board, since its last bloom",
+    "fr": "Une autre meurt : une autre unité (d’un camp ou de l’autre) est morte pendant que cette unité était sur le plateau, depuis sa dernière floraison",
+    "de": "Eine andere stirbt: eine andere Einheit (beliebige Seite) ist gestorben, während diese Einheit auf dem Feld war, seit ihrer letzten Blüte",
+    "es": "Otra muere: otra unidad (de cualquier bando) murió mientras esta unidad estaba en el tablero, desde su última floración",
+    "it": "Un’altra muore: un’altra unità (di qualsiasi lato) è morta mentre questa unità era sul campo, dalla sua ultima fioritura",
+    "pt": "Outra morre: outra unidade (de qualquer lado) morreu enquanto esta unidade estava no tabuleiro, desde a sua última floração",
+    "tl": "May ibang namatay: may ibang yunit (alinmang panig) na namatay habang nasa board ang yunit na ito, mula sa huling pamumulaklak nito",
+    "ta": "வேறொன்று இறக்கிறது: இந்த அலகு பலகையில் இருந்தபோது, அதன் கடைசி மலர்ச்சிக்குப் பின், வேறொரு அலகு (எந்தப் பக்கமும்) இறந்தது",
+    "id": "Unit lain mati: unit lain (pihak mana pun) mati saat unit ini ada di papan, sejak mekar terakhirnya",
+    "zh-Hans": "他者阵亡：此单位在场时，自上次花开以来，有其他单位（任一方）阵亡",
+    "zh-Hant": "他者陣亡：此單位在場時，自上次花開以來，有其他單位（任一方）陣亡",
+    "ja": "他が倒れる：このユニットが場にいる間、前回の開花以降に、他のユニット（どちらの陣営でも）が倒れた",
+    "ko": "다른 유닛 쓰러짐: 이 유닛이 보드에 있는 동안, 마지막 개화 이후 다른 유닛(어느 편이든)이 쓰러짐"}
+ }
+}

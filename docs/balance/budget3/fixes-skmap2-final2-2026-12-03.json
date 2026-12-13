@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids cape-buffalo-bulwark --tag skmap2-final2; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "cape-buffalo-bulwark",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 6,
+    "health": 16
+   },
+   "to": {
+    "attack": 5,
+    "health": 16
+   },
+   "before": "L1 105%! L3 101%! L10 104%!",
+   "after": "L1 97% L3 93% L10 97%",
+   "note": "over L1 105%! L3 101%! L10 104%! -> L1 97% L3 93% L10 97%; 6/16 -> 5/16 (skills and their levels kept).",
+   "why": "L1 105% of N 35.11 (cap 2 46%), S 2.95: onAllyPlayed → grant 2.95",
+   "pkg": "skmap2-final2"
+  }
+ ],
+ "flags": []
+}

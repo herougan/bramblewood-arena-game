@@ -61,25 +61,18 @@ ok(/\.badge-cycle:not\(:last-child\)::after\{display:none;\}/.test(tpl), '#1 onl
 ok(/\.board-row:has\(> \.board-card:nth-child\(9 of :not\(\.empty-slot\)\)\)\{--eng26-many:1;\}/.test(tpl) && /@container \(max-width: 100px\)\{ @container style\(--eng26-many: 1\)\{\n  \.board-row > \.board-card \.card-tile \.nm\{display:none !important;\}/.test(tpl), '#2 9+ units and a small tile: the name scroll is hidden');
 
 // ---- 3. Bloom escalates --------------------------------------------------------------------------------------------------------------
+// 2026-12-12 (BLOOM2, owner 01:05: "the card clones itself (w/ its current health/attack & max health values)"): the escalation is retired;
+// each copy is a clone of the unit as it stands (tests/bloom2-2026-12-12.js). These checks now pin that no +N/+N and no count are left.
 { const {e, P} = mk(); const b = put(e, P, 1, 'x-bloom', 0); b.bloomKill = true;
   const ev1 = []; e.bloomCopyPass(P, so, {}, ev1); const c1 = all(P[1]).find(x=> x.bloomCopy);
-  ok(c1 && c1.atk === 2 && c1.maxHp === 8, `the first copy of a 1/7 is 2/8 (+1/+1) (${c1 && c1.atk + '/' + c1.maxHp})`);
-  ok(ev1.some(x=> x.type === 'bloom' && x.copyAtk === 1 && x.step === 1), 'its event carries step 1, copyAtk 1');
+  ok(c1 && c1.atk === 1 && c1.maxHp === 7, `the first copy of a 1/7 is a 1/7 clone (${c1 && c1.atk + '/' + c1.maxHp})`);
+  ok(ev1.some(x=> x.type === 'bloom' && x.clone === true && x.copyAtk === 0 && x.step == null), 'its event: a clone, no step');
   const ev2 = []; e.bloomCopyPass(P, so, {}, ev2); const c2 = all(P[1]).filter(x=> x.bloomCopy).find(x=> x !== c1);
-  ok(c2 && c2.atk === 3 && c2.maxHp === 9, `the next copy is 3/9 (+2/+2), the owner's example (${c2 && c2.atk + '/' + c2.maxHp})`);
-  ok(ev2.some(x=> x.type === 'bloom' && x.copyAtk === 2 && x.copyHp === 2 && x.step === 2), 'its event: step 2');
-  const ev3 = []; e.bloomCopyPass(P, so, {}, ev3);
-  ok(!ev3.some(x=> x.type === 'bloom') && P[1].eng26Blooms === 2, `no room: no bloom, and the count stays (${P[1].eng26Blooms})`); }
-{ // two Bloom units on one side share the count; the other side has its own
-  const {e, P} = mk(); const a = put(e, P, 1, 'x-bloom', -2), b = put(e, P, 1, 'x-bloom2', 2), f = put(e, P, 2, 'x-bloom', 0); [a, b, f].forEach(x=> x.bloomKill = true);
-  const ev = []; e.bloomCopyPass(P, so, {}, ev); const bl = ev.filter(x=> x.type === 'bloom');
-  ok(bl.filter(x=> x.side === 'A').map(x=> x.step).join(',') === '1,2' && bl.filter(x=> x.side === 'B').map(x=> x.step).join(',') === '1', `per side: A 1, 2; B 1 (${bl.map(x=> x.side + x.step)})`);
-  const cb = all(P[1]).find(x=> x.bloomCopy && x.bloomOf === b.uid);
-  ok(cb && cb.atk === 4 && cb.maxHp === 7, `the second unit's copy (a 2/5) gets +2/+2: 4/7 (${cb && cb.atk + '/' + cb.maxHp})`); }
-{ const {e, P} = mk(); ok(P[1].eng26Blooms == null, 'a new fight starts the count at 0'); }
-ok(/the Nth bloom of this side gets \+N\/\+N/.test(eng) && /B = eng26BloomStep\(pl\); \/\/ ENG26: \+N\/\+N/.test(eng), 'the Parasite bloom counts the same way');
-ok(/\+2\/\+2 for your next bloom this fight, and so on/.test(T['ui.bl-desc']) && /\+2\/\+2 for your next bloom this fight/.test(T['ui.bl-desc-lumber']), 'the Bloom texts say it escalates');
-ok(/\+\{a\}\/\+\{a\}/.test(T['ui.eng26-bloom-log']) && /'ui\.eng26-bloom-log-lumber' : 'ui\.eng26-bloom-log'/.test(app), 'the log names the step');
+  ok(c2 && c2.atk === 1 && c2.maxHp === 7, `the next copy is a 1/7 clone too, no +2/+2 (${c2 && c2.atk + '/' + c2.maxHp})`);
+  ok(P[1].eng26Blooms == null, 'no escalation count'); }
+ok(!/eng26BloomStep\(pl\)/.test(eng) && /function bloomCloneStats/.test(eng), 'the Parasite bloom clones the same way (no eng26BloomStep)');
+ok(!/\+2\/\+2 for your next bloom/.test(T['ui.bl-desc']) && !/\+2\/\+2 for your next bloom/.test(T['ui.bl-desc-lumber']), 'the Bloom texts no longer say it escalates');
+ok(!T['ui.eng26-bloom-log'] && !/ui\.eng26-bloom-log/.test(app), 'the step log line is gone');
 { const sc = JSON.parse(rd('canonical/skill-costs.json')), bc = (sc.skills || []).find(s=> s.id === 'bloomCopy');
   ok(bc && /ENG26/.test(bc.eng26Note || '') && typeof bc.eng26Was === 'object', 'skill-costs.json: Bloom re-priced by ENG26 (its old entry kept as eng26Was)'); }
 
@@ -141,7 +134,7 @@ ok(BK && BK.effects.leaderBoon && BK.effects.leaderBoon.atk === 2 && BK.effects.
 ok(/\{key:'leaderBoon', icon:'🚩', label:\(\)=> TX\('ui\.eng26-fx-leader'\)\}/.test(app) && /if\(e\.leaderBoon\)\{ const b = e\.leaderBoon === true/.test(app), 'the brambles list filters by it and its text describes it');
 ok(!/banner-knoll/.test(app) && !/banner-knoll/.test(rd('canonical/map-pools.json')), 'on no road map (MAP_CASTLE, map pools): ENG26-5');
 ok(D('ENG26-1') && D('ENG26-2') && D('ENG26-3') && D('ENG26-4') && D('ENG26-5'), 'decisions ENG26-1..5 filed');
-['ui.eng26-log-undead-heal', 'ui.eng26-log-undead-cure', 'ui.eng26-log-leader-boon', 'ui.eng26-leader-boon-desc', 'ui.eng26-fx-leader', 'ui.eng26-float-undead-heal', 'ui.eng26-float-undead-cure', 'ui.eng26-bloom-log', 'ui.eng26-bloom-log-lumber'].forEach(k=> ok(!!T[k], 'TX ' + k));
+['ui.eng26-log-undead-heal', 'ui.eng26-log-undead-cure', 'ui.eng26-log-leader-boon', 'ui.eng26-leader-boon-desc', 'ui.eng26-fx-leader', 'ui.eng26-float-undead-heal', 'ui.eng26-float-undead-cure'] /* 2026-12-12 (BLOOM2): the two bloom step log keys are gone */.forEach(k=> ok(!!T[k], 'TX ' + k));
 { const codes = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
   const keys = ['ui.eng26-log-undead-heal', 'ui.eng26-log-leader-boon', 'ui.eng26-leader-boon-desc', 'ui.bl-desc', 'ui.eng26-undead-rule'];
   const core = t=> t.replace(/^[^\w{(+\-]+/u, ''); // a log line's row is kept without its leading emoji (tests/i18n-templates)

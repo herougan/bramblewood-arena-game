@@ -1,0 +1,307 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids barkplate-beetle,bison-bulldozer,booming-bittern,cave-flitter,clover-butterfly,cunning-vixen,fungus-gnat-cloud,grey-seal-bull,honey-bee,jay-pilferer,lodge-engineer,lotus-frog,mole-cricket-megaphone,opossum-faker,pond-algae,rabbit-kit,trident-caiman,water-vole --tag skmap1-0-10b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "lodge-engineer",
+   "status": "over",
+   "map": 4,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 108%! L3 110%! L10 99%",
+   "after": "L1 94% L3 98% L10 89%",
+   "note": "over L1 108%! L3 110%! L10 99% -> L1 94% L3 98% L10 89%; 4/13 -> 3/12 (skills and their levels kept).",
+   "why": "L1 108% of N 29.97 (cap 2 42%), S 7.29: waterBolt 4.76, delivery 2.53",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "cave-flitter",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 2
+   },
+   "before": "L1 111%! L3 103%! L10 103%!",
+   "after": "L1 96% L3 89% L10 92%",
+   "note": "over L1 111%! L3 103%! L10 103%! -> L1 96% L3 89% L10 92%; 2/4 -> 2/2 (skills and their levels kept).",
+   "why": "L1 111% of N 15.72 (cap 2 40%), S 5.5: nocturnal 3.2, sap 2.3",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "cunning-vixen",
+   "status": "over",
+   "map": 10,
+   "from": {
+    "attack": 3,
+    "health": 14
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 132%! L3 123%! L10 116%!",
+   "after": "L1 98% L3 91% L10 90%",
+   "note": "over L1 132%! L3 123%! L10 116%! -> L1 98% L3 91% L10 90%; 3/14 -> 2/9 (skills and their levels kept).",
+   "why": "L1 132% of N 23.37 (cap 2 60%), S 7.88: stealth 6.88, plunder 1",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "clover-butterfly",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 0,
+    "health": 9
+   },
+   "to": {
+    "attack": 0,
+    "health": 7
+   },
+   "before": "L1 106%! L3 99% L10 104%!",
+   "after": "L1 90% L3 83% L10 92%",
+   "note": "over L1 106%! L3 99% L10 104%! -> L1 90% L3 83% L10 92%; 0/9 -> 0/7 (skills and their levels kept).",
+   "why": "L1 106% of N 14.56 (cap 2 15%), S 4.72: paralysisPowder 4.72",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "jay-pilferer",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 116%! L3 108%! L10 105%!",
+   "after": "L1 98% L3 91% L10 91%",
+   "note": "over L1 116%! L3 108%! L10 105%! -> L1 98% L3 91% L10 91%; 3/8 -> 2/8 (skills and their levels kept).",
+   "why": "L1 116% of N 16.07 (cap 2 55%), S 1.68: foraging 1.68",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "lotus-frog",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 3,
+    "health": 9
+   },
+   "to": {
+    "attack": 3,
+    "health": 8
+   },
+   "before": "L1 101%! L3 94% L10 93%",
+   "after": "L1 96% L3 90% L10 90%",
+   "note": "over L1 101%! L3 94% L10 93% -> L1 96% L3 90% L10 90%; 3/9 -> 3/8 (skills and their levels kept).",
+   "why": "L1 101% of N 21.27 (cap 2 38%), S 3.45: pounce 2.95, tide 0.5",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "bison-bulldozer",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 113%! L3 105%! L10 99%",
+   "after": "L1 100% L3 93% L10 89%",
+   "note": "over L1 113%! L3 105%! L10 99% -> L1 100% L3 93% L10 89%; 4/12 -> 3/12 (skills and their levels kept).",
+   "why": "L1 113% of N 22.67 (cap 2 54%), S 1.55: pounce 1.55",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "water-vole",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 94% L3 88% L10 100%!",
+   "after": "L1 94% L3 88% L10 95%",
+   "note": "over L1 94% L3 88% L10 100%! -> L1 94% L3 88% L10 95%; 2/4 -> 2/4; levelBonus 7:1/1 10:0/1 -> 7:1/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 100% of N 17.58 (cap 2 37%), S 2.61: foraging 1.68, tide 0.93",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "grey-seal-bull",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 109%! L3 101%! L10 108%!",
+   "after": "L1 97% L3 90% L10 99%",
+   "note": "over L1 109%! L3 101%! L10 108%! -> L1 97% L3 90% L10 99%; 4/13 -> 3/13 (skills and their levels kept).",
+   "why": "L1 109% of N 25.65 (cap 2 47%), S 2.83: armor 2.33, tide 0.5",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "fungus-gnat-cloud",
+   "status": "under",
+   "map": 7,
+   "from": {
+    "attack": 0,
+    "health": 3
+   },
+   "to": {
+    "attack": 0,
+    "health": 5
+   },
+   "before": "L1 54% L3 50% L10 57%",
+   "after": "L1 70% L3 65% L10 69%",
+   "note": "under L1 54% L3 50% L10 57% -> L1 70% L3 65% L10 69%; 0/3 -> 0/5 (skills and their levels kept).",
+   "why": "L1 54% of N 14.56 (cap 2 12%), S 4.22: poisonPowder 4.22",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "barkplate-beetle",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 5,
+    "health": 14
+   },
+   "to": {
+    "attack": 4,
+    "health": 13
+   },
+   "before": "L1 113%! L3 108%! L10 108%!",
+   "after": "L1 100% L3 96% L10 98%",
+   "note": "over L1 113%! L3 108%! L10 108%! -> L1 100% L3 96% L10 98%; 5/14 -> 4/13 (skills and their levels kept).",
+   "why": "L1 113% of N 30.67 (cap 2 47%), S 5.55: thorns 3.22, armor 2.33",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "trident-caiman",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 5,
+    "health": 13
+   },
+   "to": {
+    "attack": 4,
+    "health": 13
+   },
+   "before": "L1 107%! L3 107%! L10 103%!",
+   "after": "L1 96% L3 97% L10 95%",
+   "note": "over L1 107%! L3 107%! L10 103%! -> L1 96% L3 97% L10 95%; 5/13 -> 4/13 (skills and their levels kept).",
+   "why": "L1 107% of N 27.59 (cap 2 49%), S 1.61: nocturnal 1.61",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "opossum-faker",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 10
+   },
+   "before": "L1 118%! L3 110%! L10 115%!",
+   "after": "L1 95% L3 89% L10 97%",
+   "note": "over L1 118%! L3 110%! L10 115%! -> L1 95% L3 89% L10 97%; 4/12 -> 3/10 (skills and their levels kept).",
+   "why": "L1 118% of N 21.7 (cap 2 59%), S 1.61: nocturnal 1.61",
+   "pkg": "skmap1-0-10b"
+  },
+  {
+   "id": "mole-cricket-megaphone",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 108%! L3 100%! L10 95%",
+   "after": "L1 84% L3 79% L10 77%",
+   "note": "over L1 108%! L3 100%! L10 95% -> L1 84% L3 79% L10 77%; 3/8 -> 2/6 (skills and their levels kept).",
+   "why": "L1 108% of N 21.27 (cap 2 41%), S 5.9: inspiring 5.9",
+   "pkg": "skmap1-0-10b"
+  }
+ ],
+ "flags": [
+  {
+   "id": "honey-bee",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L1 112% of N 11.75 (cap 2 44%), S 4.78: swarm 3.13, diurnal 1.65"
+  },
+  {
+   "id": "rabbit-kit",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L0 101% of N 11.87 (cap 2 49%), S 0: no skill"
+  },
+  {
+   "id": "booming-bittern",
+   "status": "over",
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":2,\"health\":10}): L1 104% of N 22.67 (cap 2 39%), S 4.62: nocturnal 3.2, ambush 1.42"
+  },
+  {
+   "id": "pond-algae",
+   "status": "over",
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":null,\"health\":8}): L1 110% of N 18.35 (cap 2 27%), S 0: no skill"
+  }
+ ]
+}

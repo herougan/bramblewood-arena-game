@@ -142,7 +142,7 @@ function missRate(att, def, seeds){ let miss = 0, tot = 0; for(let s = 1; s <= s
 { const sc = JSON.parse(rd('canonical/skill-costs.json')).skills, t = sc.find(s=> s.id === 'tide'); ok(t.value === 0.5, 'ENG25-8 c Tide 1 at 0.5'); }
 { const {e, P} = mk(); const c = put(e, P, 1, 'x-crep', 0); ok(/day = \[1, 0\]; night = \[0, 1\]/.test(eng), 'ENG23-1 bare Crepuscular is +1/+0 by day, +0/+1 at night'); }
 { const {e, P} = mk(); put(e, P, 1, 'x-skitter', 0); const ev = fight(e, P); ok(ev.some(x=> x.type === 'statusFx' && x.kind === 'skitter'), 'ENG23-2 b a Skitter hit on the bramble counts'); }
-ok(/bloomCopy: 1\.5 /.test(bud), 'ENG26-3 a Bloom x1.5 in the budget');
+ok(/bloomCopy: 0 \/\* SKNEW1 \(2026-12-12, BLOOM2-1 a/.test(bud), 'Bloom\'s bonus term in the budget: ENG26-3 a x1.5 until BLOOM2 made the copy a clone; 0 since SKNEW1 (BLOOM2-1 a, the measured price)');
 // ---- PVP2 follow-up, UI23-1 d ----------------------------------------------------------------------------------------------------------
 ok(/asyncGhost\.leaders\.length\) dealPlayerLeader\(players\[2\], asyncGhost\.leaders\[0\], getCardDefs\(\)\)/.test(app), 'PVP2 a ghost leader is dealt');
 { const a = app.indexOf('\nfunction worldRevealed('), b = app.indexOf('\n}', a); const body = app.slice(a, b);

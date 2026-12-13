@@ -117,10 +117,10 @@ for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spaw
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json'), SC = J('canonical/skill-costs.json'), sk = {}; SC.skills.forEach(s=> sk[s.id] = s);
   ok(D.delivery.prepare === 'none' && D.delivery.huge === 'none', '4. delivery: Prepare and Huge have no hit of their own');
   ok(C.counters.prepare && C.counters.huge, '4. counters listed for both');
-  ok(sk.prepare && sk.prepare.theoretical && /estimate/.test(sk.prepare.measuredWhy || '') && sk.huge && sk.huge.value === -1 && sk.huge.scale === 'fixed', '4. prices: Prepare a flagged estimate, Huge -1 (fixed)');
+  ok(sk.prepare && sk.prepare.theoretical && /estimate/.test(sk.prepare.measuredWhy || '') && sk.huge && sk.huge.value === -2.59 && sk.huge.bloom2Was && sk.huge.bloom2Was.value === -1 && sk.huge.scale === 'fixed', '4. prices: Prepare a flagged estimate, Huge -2.59 (fixed; was -1)'); // 2026-12-12 (BLOOM2): Huge also takes the next turn's play, measured -2.59 (the owner's -1 kept as bloom2Was)
   const SCN = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(SC), S = fx=> SCN.budget(Object.assign({attack:4, health:20, cost:2, wait:2, rarity:'common'}, {effects: fx}), {level: 1});
   const base = S({}), hg = S({huge:true}), pr = S({prepare:1});
-  ok(!hg.missing.length && Math.abs((hg.S - base.S) + 1) < 1e-9, `4. Huge is -1 in the budget (S ${base.S} -> ${hg.S})`);
+  ok(!hg.missing.length && Math.abs((hg.S - base.S) + 2.59) < 1e-9, `4. Huge is -2.59 in the budget (S ${base.S} -> ${hg.S})`); // 2026-12-12 (BLOOM2): was -1
   ok(!pr.missing.length && pr.S > base.S, `4. the budget prices Prepare (S ${base.S} -> ${pr.S})`);
   ['prepare', 'huge'].forEach(k=> ok(new RegExp(`\\{key:'${k}', category:'passive'`).test(app), `4. PASSIVE_DEFS has ${k}`));
   ok(/SKILL_ICON, \{prepare:/.test(app) && /ev\.kind === 'prepare'/.test(app), '4. icons and the Prepare look');
@@ -132,7 +132,9 @@ for(const k of ['e12-swipe', 'e12-sweep']){ const {e, P} = mk(5); const h = spaw
   const cards = J('canonical/cards.json'), withK = k=> cards.filter(c=> !c.pool && c.effects && c.effects[k]).map(c=> c.id);
   // 2026-12-05 (TESTFIX29): ENG1202 put Prepare 1 on its first two carriers; SKDIST2-1's plan (owner-decided, applied by SKDIST3) adds Owl Sentinel and Woodland Caribou
   // (both first listed on Map 21, inside the owner's "between Map 18-28") and Beluga learning it at Level 5; was "2-3 cards" (ENG1202's own two)
-  ok(withK('prepare').sort().join() === 'bumblebee-queen,frostmoon-howler,owl-sentinel,woodland-caribou' && (((cards.find(c=> c.id === 'beluga') || {}).levelSkills || {})[5] || {}).prepare, `4. Prepare on ENG1202's two cards and SKDIST2-1's Owl Sentinel and Woodland Caribou, Beluga at Level 5 (${withK('prepare').join(', ')})`);
-  ok(withK('huge').length >= 1 && withK('huge').length <= 2, `4. Huge on 1-2 cards (${withK('huge').join(', ')})`); }
+  /* 2026-12-12 (SKMAP1-CARDS): Prepare is on no map list: the plan took it off the Frostmoon Howler, the Woodland Caribou and the Beluga's Level 5 (dated plan lines); the owner's Owl Sentinel and ENG1202's Bumblebee Queen keep it */ const RDp = require('./lib/redesign.js');
+  ok(withK('prepare').sort().join() === 'bumblebee-queen,owl-sentinel' && ['frostmoon-howler', 'woodland-caribou'].every(id=> RDp.skmap1Swapped(id, 'prepare')) && !JSON.stringify((cards.find(c=> c.id === 'beluga') || {}).levelSkills || {}).includes('prepare'), `4. Prepare on ENG1202's two cards and SKDIST2-1's Owl Sentinel and Woodland Caribou, Beluga at Level 5 (${withK('prepare').join(', ')})`);
+  /* 2026-12-12 (SKMAP1-CARDS): Huge is featured on The Sundered Peak (Map 40, canonical/map-skills.json): its two carriers beside the Sperm Whale Elder */
+  ok(withK('huge').sort().join() === 'glacial-ape-king,rimeheart-colossus,sperm-whale-elder', `4. Huge on the Sperm Whale Elder and the Sundered Peak's two carriers (${withK('huge').join(', ')})`); }
 
 console.log(`eng1202: ${n - fail}/${n} passed`); if(fail) process.exit(1);

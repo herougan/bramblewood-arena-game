@@ -24,6 +24,14 @@ const ms = src.indexOf('const CONQUEST_MAPS = ['), me = src.indexOf('\n];', ms) 
 const dg = src.indexOf('function endlessDungeon(cfg){'), de = src.indexOf('const CONQUEST_MAPS_BASELINE', dg);
 const fn = name=>{ const i = src.indexOf(`function ${name}(`); let d = 0, j = src.indexOf('{', i); for(; j < src.length; j++){ if(src[j] === '{') d++; else if(src[j] === '}' && --d === 0) break; } return src.slice(i, j + 1); };
 const CONQUEST_MAPS = new Function(src.slice(ms, me) + '\n' + src.slice(dg, de) + '\nreturn CONQUEST_MAPS;')();
+// 2026-12-11 (ENG1211, BUGFIX-12-4): no object in CONQUEST_MAPS names a key twice (12-4's second `rules` silently dropped its Grasping Briars;
+// tools/audit/lib.js's acorn reads the literal as written, which the evaluated maps above cannot)
+{ const acorn = require('../tools/audit/lib.js').req('acorn'), line0 = src.slice(0, ms).split('\n').length - 1, dupes = [], st = [acorn.parse(src.slice(ms, me), {ecmaVersion: 'latest', locations: true})];
+  while(st.length){ const x = st.pop();
+    if(x.type === 'ObjectExpression'){ const seen = new Set(); x.properties.forEach(p=>{ if(p.type !== 'Property' || p.computed) return; const k = p.key.name != null ? p.key.name : p.key.value;
+      if(seen.has(k)) dupes.push(k + ' (line ' + (line0 + p.loc.start.line) + ')'); seen.add(k); }); }
+    for(const k in x){ const v = x[k]; if(Array.isArray(v)) v.forEach(y=> y && typeof y.type === 'string' && st.push(y)); else if(v && typeof v.type === 'string') st.push(v); } }
+  ok(dupes.length === 0, 'no map or fight node in CONQUEST_MAPS sets a key twice: ' + dupes.join(', ')); }
 const {codeOf, mapNumberOf} = new Function('CONQUEST_MAPS', [fn('mainConquestMaps'), fn('mapNumberOf'), fn('skirmishCode')].join('\n') + '; return {codeOf: skirmishCode, mapNumberOf};')(CONQUEST_MAPS);
 let fights = 0;
 const JUMPERS = new Set([...src.matchAll(/\{map:'(\w+)',[^\n]*\n\s*node:\{key:'([\w-]+)'/g)].map(x=> x[1] + ':' + x[2]));

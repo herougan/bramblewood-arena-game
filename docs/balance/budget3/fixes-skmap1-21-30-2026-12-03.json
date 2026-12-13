@@ -1,0 +1,392 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids alpine-marmot,arctic-fox-raider,ashwing-ptarmigan,badger-stonemason,bar-headed-goose-leader,boar-rampager,cone-cutter-squirrel,elephant,golden-magpie,golden-pheasant,gravel-mole,great-gate,ice-worm,magpie-collector,moat-snapper,mountain-goat-climber,nightshade-moth,permafrost-mammoth,shieldbearer-hound,snow-ermine,squires-mount,wolfsbane-harrier --tag skmap1-21-30; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "boar-rampager",
+   "status": "over",
+   "map": 28,
+   "from": {
+    "attack": 4,
+    "health": 14
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 109%! L3 102%! L10 106%!",
+   "after": "L1 97% L3 91% L10 96%",
+   "note": "over L1 109%! L3 102%! L10 106%! -> L1 97% L3 91% L10 96%; 4/14 -> 3/13 (skills and their levels kept).",
+   "why": "L1 109% of N 33.12 (cap 2 43%), S 10.21: sweep 6.22, gorge 3.99",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "squires-mount",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 14
+   },
+   "to": {
+    "attack": 4,
+    "health": 13
+   },
+   "before": "L1 104%! L3 97% L10 92%",
+   "after": "L1 100% L3 93% L10 89%",
+   "note": "over L1 104%! L3 97% L10 92% -> L1 100% L3 93% L10 89%; 4/14 -> 4/13 (skills and their levels kept).",
+   "why": "L1 104% of N 27.11 (cap 2 45%), S 2.08: haste 2.08",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "arctic-fox-raider",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 7
+   },
+   "to": {
+    "attack": 2,
+    "health": 5
+   },
+   "before": "L1 121%! L3 113%! L10 111%!",
+   "after": "L1 96% L3 89% L10 91%",
+   "note": "over L1 121%! L3 113%! L10 111%! -> L1 96% L3 89% L10 91%; 3/7 -> 2/5 (skills and their levels kept).",
+   "why": "L1 121% of N 23.31 (cap 2 49%), S 9.28: brittle 6.33, pounce 2.95",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "permafrost-mammoth",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 5,
+    "health": 16
+   },
+   "to": {
+    "attack": 4,
+    "health": 13
+   },
+   "before": "L1 113%! L3 106%! L10 97%",
+   "after": "L1 99% L3 92% L10 86%",
+   "note": "over L1 113%! L3 106%! L10 97% -> L1 99% L3 92% L10 86%; 5/16 -> 4/13 (skills and their levels kept).",
+   "why": "L1 113% of N 41.82 (cap 2 48%), S 16.22: blast 10, sweep 6.22",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "mountain-goat-climber",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 102%! L3 95% L10 99%",
+   "after": "L1 96% L3 89% L10 95%",
+   "note": "over L1 102%! L3 95% L10 99% -> L1 96% L3 89% L10 95%; 2/8 -> 2/7 (skills and their levels kept).",
+   "why": "L1 102% of N 18.99 (cap 2 33%), S 2.79: endurance 2.79",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "nightshade-moth",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 8
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L1 111%! L3 104%! L10 101%!",
+   "after": "L1 82% L3 77% L10 79%",
+   "note": "over L1 111%! L3 104%! L10 101%! -> L1 82% L3 77% L10 79%; 2/8 -> 1/5 (skills and their levels kept).",
+   "why": "L1 111% of N 24.6 (cap 2 45%), S 10.64: paralysisPowder 5.57, enfeeble 3.46, nocturnal 1.61",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "golden-magpie",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 53% L3 50% L10 68%",
+   "after": "L1 85% L3 79% L10 91%",
+   "note": "under L1 53% L3 50% L10 68% -> L1 85% L3 79% L10 91%; 1/4 -> 2/6 (skills and their levels kept).",
+   "why": "L1 53% of N 18.99 (cap 2 9%), S 1.8: bounty 1.8",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "shieldbearer-hound",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 5,
+    "health": 15
+   },
+   "to": {
+    "attack": 4,
+    "health": 14
+   },
+   "before": "L1 111%! L3 107%! L10 95%",
+   "after": "L1 100% L3 96% L10 87%",
+   "note": "over L1 111%! L3 107%! L10 95% -> L1 100% L3 96% L10 87%; 5/15 -> 4/14 (skills and their levels kept).",
+   "why": "L1 111% of N 35.11 (cap 2 44%), S 9.06: fortify 9.06",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "snow-ermine",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 1,
+    "health": 5
+   },
+   "before": "L1 103%! L3 102%! L10 101%!",
+   "after": "L1 77% L3 78% L10 82%",
+   "note": "over L1 103%! L3 102%! L10 101%! -> L1 77% L3 78% L10 82%; 2/6 -> 1/5 (skills and their levels kept).",
+   "why": "L1 103% of N 17.83 (cap 2 34%), S 4.22: iceDart 4.22",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 7
+   },
+   "to": {
+    "attack": 3,
+    "health": 6
+   },
+   "before": "L1 103%! L3 96% L10 96%",
+   "after": "L1 97% L3 91% L10 91%",
+   "note": "over L1 103%! L3 96% L10 96% -> L1 97% L3 91% L10 91%; 3/7 -> 3/6 (skills and their levels kept).",
+   "why": "L1 103% of N 23.31 (cap 2 32%), S 1.56: fireDart 1.56",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "great-gate",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 0,
+    "health": 16
+   },
+   "to": {
+    "attack": 0,
+    "health": 15
+   },
+   "before": "L1 102%! L3 95% L10 95%",
+   "after": "L1 98% L3 91% L10 92%",
+   "note": "over L1 102%! L3 95% L10 95% -> L1 98% L3 91% L10 92%; 0/16 -> 0/15 (skills and their levels kept).",
+   "why": "L1 102% of N 24.6 (cap 2 19%), S 9.06: fortify 9.06",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "moat-snapper",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 13
+   },
+   "to": {
+    "attack": 4,
+    "health": 12
+   },
+   "before": "L1 102%! L3 98% L10 90%",
+   "after": "L1 99% L3 95% L10 87%",
+   "note": "over L1 102%! L3 98% L10 90% -> L1 99% L3 95% L10 87%; 4/13 -> 4/12 (skills and their levels kept).",
+   "why": "L1 102% of N 33.94 (cap 2 37%), S 9.51: bulwark 7.18, armor 2.33",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "cone-cutter-squirrel",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 112%! L3 105%! L10 102%!",
+   "after": "L1 99% L3 92% L10 92%",
+   "note": "over L1 112%! L3 105%! L10 102%! -> L1 99% L3 92% L10 92%; 3/8 -> 2/8 (skills and their levels kept).",
+   "why": "L1 112% of N 21.62 (cap 2 46%), S 7.31: onSpawn → gain 4.28, forestry 3.03",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "gravel-mole",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 103%! L3 96% L10 98%",
+   "after": "L1 89% L3 83% L10 88%",
+   "note": "over L1 103%! L3 96% L10 98% -> L1 89% L3 83% L10 88%; 3/9 -> 2/9 (skills and their levels kept).",
+   "why": "L1 103% of N 21.62 (cap 2 39%), S 4.2: armor 3.7, prospecting 0.5",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "badger-stonemason",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 12
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 106%! L3 99% L10 101%!",
+   "after": "L1 95% L3 89% L10 92%",
+   "note": "over L1 106%! L3 99% L10 101%! -> L1 95% L3 89% L10 92%; 4/12 -> 3/12 (skills and their levels kept).",
+   "why": "L1 106% of N 25.94 (cap 2 44%), S 3.6: quarrying 3.6",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "magpie-collector",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 59% L3 55% L10 62%",
+   "after": "L1 68% L3 64% L10 69%",
+   "note": "under L1 59% L3 55% L10 62% -> L1 68% L3 64% L10 69%; 2/6 -> 2/8 (skills and their levels kept).",
+   "why": "L1 59% of N 25.94 (cap 2 12%), S 1: barter 1",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "elephant",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 11
+   },
+   "before": "L1 103%! L3 96% L10 89%",
+   "after": "L1 91% L3 85% L10 81%",
+   "note": "over L1 103%! L3 96% L10 89% -> L1 91% L3 85% L10 81%; 4/11 -> 3/11 (skills and their levels kept).",
+   "why": "L1 103% of N 26 (cap 2 40%), S 3.72: onAction → damage 3.72",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "bar-headed-goose-leader",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 7
+   },
+   "to": {
+    "attack": 3,
+    "health": 5
+   },
+   "before": "L1 102%! L3 96% L10 105%!",
+   "after": "L1 93% L3 87% L10 98%",
+   "note": "over L1 102%! L3 96% L10 105%! -> L1 93% L3 87% L10 98%; 3/7 -> 3/5 (skills and their levels kept).",
+   "why": "L1 102% of N 25.94 (cap 2 33%), S 7.51: onAllyPlayed → grant 4.72, endurance 2.79",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "status": "over",
+   "map": 22,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 8
+   },
+   "before": "L1 108%! L3 117%! L10 105%!",
+   "after": "L1 86% L3 97% L10 89%",
+   "note": "over L1 108%! L3 117%! L10 105%! -> L1 86% L3 97% L10 89%; 4/11 -> 3/8 (skills and their levels kept).",
+   "why": "L1 108% of N 27.34 (cap 2 42%), S 6.5: pack 6.5",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "ice-worm",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 6
+   },
+   "to": {
+    "attack": 1,
+    "health": 3
+   },
+   "before": "L1 120%! L3 121%! L10 105%!",
+   "after": "L1 87% L3 89% L10 80%",
+   "note": "over L1 120%! L3 121%! L10 105%! -> L1 87% L3 89% L10 80%; 2/6 -> 1/3 (skills and their levels kept).",
+   "why": "L1 120% of N 17.83 (cap 2 62%), S 9.46: brittle 6.33, swarm 3.13",
+   "pkg": "skmap1-21-30"
+  },
+  {
+   "id": "golden-pheasant",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 11
+   },
+   "to": {
+    "attack": 3,
+    "health": 10
+   },
+   "before": "L1 102%! L3 114%! L10 112%!",
+   "after": "L1 87% L3 98% L10 99%",
+   "note": "over L1 102%! L3 114%! L10 112%! -> L1 87% L3 98% L10 99%; 4/11 -> 3/10 (skills and their levels kept).",
+   "why": "L1 102% of N 27.11 (cap 2 39%), S 4.7: embolden 4.7",
+   "pkg": "skmap1-21-30"
+  }
+ ],
+ "flags": [
+  {
+   "id": "alpine-marmot",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L1 102% of N 21.62 (cap 2 37%), S 4.98: onSpawn → grantShield 4.08, hibernate 0.9"
+  }
+ ]
+}

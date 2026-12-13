@@ -1,0 +1,357 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids ember-wisp,beetle-battering-ram,rockslide-ram,frost-hare-sprinter,honey-badger-fury,badger-trench-digger,tithe-collector,dung-beetle,meerkat-sentry,woodpecker-sapper,trebuchet-crew,goose-sentry,kelpborn-otter,cape-buffalo-bulwark,goblin-shark,quarry-troll --tag skmap2-final; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "ember-wisp",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 7
+   },
+   "to": {
+    "attack": 2,
+    "health": 9
+   },
+   "before": "L1 56% L3 52% L10 62%",
+   "after": "L1 65% L3 60% L10 68%",
+   "note": "under L1 56% L3 52% L10 62% -> L1 65% L3 60% L10 68%; 2/7 -> 2/9 (skills and their levels kept).",
+   "why": "L1 56% of N 22.73 (cap 2 18%), S -0.35: immolation -0.35",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "beetle-battering-ram",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 14
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 106%! L3 108%! L10 103%!",
+   "after": "L1 94% L3 96% L10 94%",
+   "note": "over L1 106%! L3 108%! L10 103%! -> L1 94% L3 96% L10 94%; 4/14 -> 3/13 (skills and their levels kept).",
+   "why": "L1 106% of N 32.66 (cap 2 40%), S 8.65: puncture 7.1, nocturnal 1.55",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "rockslide-ram",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 105%! L3 101%! L10 97%",
+   "after": "L1 94% L3 91% L10 89%",
+   "note": "over L1 105%! L3 101%! L10 97% -> L1 94% L3 91% L10 89%; 3/8 -> 2/8 (skills and their levels kept).",
+   "why": "L1 105% of N 29.56 (cap 2 48%), S 13.91: fortify 9.06, bludgeon 4.85",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "frost-hare-sprinter",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 5
+   },
+   "before": "L1 59% L3 55% L10 62%",
+   "after": "L1 65% L3 60% L10 66%",
+   "note": "under L1 59% L3 55% L10 62% -> L1 65% L3 60% L10 66%; 2/4 -> 2/5 (skills and their levels kept).",
+   "why": "L1 59% of N 20.4 (cap 2 13%), S 0.19: frostbite 0.19",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "honey-badger-fury",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 5
+   },
+   "to": {
+    "attack": 2,
+    "health": 5
+   },
+   "before": "L1 107%! L3 104%! L10 103%!",
+   "after": "L1 92% L3 90% L10 92%",
+   "note": "over L1 107%! L3 104%! L10 103%! -> L1 92% L3 90% L10 92%; 3/5 -> 2/5 (skills and their levels kept).",
+   "why": "L1 107% of N 20.98 (cap 2 42%), S 8.35: mining 5.4, pounce 2.95",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "badger-trench-digger",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 5,
+    "health": 16
+   },
+   "to": {
+    "attack": 4,
+    "health": 15
+   },
+   "before": "L1 108%! L3 104%! L10 107%!",
+   "after": "L1 96% L3 92% L10 98%",
+   "note": "over L1 108%! L3 104%! L10 107%! -> L1 96% L3 92% L10 98%; 5/16 -> 4/15 (skills and their levels kept).",
+   "why": "L1 108% of N 32.77 (cap 2 45%), S 4.32: excavate 4.32",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "tithe-collector",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 14
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 109%! L3 101%! L10 102%!",
+   "after": "L1 99% L3 93% L10 95%",
+   "note": "over L1 109%! L3 101%! L10 102%! -> L1 99% L3 93% L10 95%; 3/14 -> 3/12 (skills and their levels kept).",
+   "why": "L1 109% of N 21.62 (cap 2 52%), S 0.47: barter 0.47",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "quarry-troll",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 15
+   },
+   "to": {
+    "attack": 4,
+    "health": 12
+   },
+   "before": "L1 108%! L3 100%! L10 96%",
+   "after": "L1 98% L3 91% L10 89%",
+   "note": "over L1 108%! L3 100%! L10 96% -> L1 98% L3 91% L10 89%; 4/15 -> 4/12 (skills and their levels kept).",
+   "why": "L1 108% of N 30.32 (cap 2 42%), S 5.58: mining 5.4, darksight 0.18",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "dung-beetle",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "5": {
+      "skills": {
+       "decay": 2
+      }
+     },
+     "8": {
+      "skills": {
+       "decay": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "decay": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "skills": {
+       "decay": 2
+      }
+     },
+     "8": {
+      "skills": {
+       "decay": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "decay": 4
+      }
+     }
+    }
+   },
+   "before": "L1 67% L3 63% L10 60%",
+   "after": "L1 67% L3 63% L10 64%",
+   "note": "under L1 67% L3 63% L10 60% -> L1 67% L3 63% L10 64%; 1/4 -> 1/4; levelBonus 5:0/0 8:0/0 10:0/0 -> 4:0/1 5:0/0 8:0/0 10:0/0 (skills and their levels kept).",
+   "why": "L10 60% of N 25.41 (cap 2 19%), S 8.21: decay 8.21",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "meerkat-sentry",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 110%! L3 110%! L10 110%!",
+   "after": "L1 94% L3 95% L10 98%",
+   "note": "over L1 110%! L3 110%! L10 110%! -> L1 94% L3 95% L10 98%; 3/8 -> 2/7 (skills and their levels kept).",
+   "why": "L1 110% of N 24.77 (cap 2 47%), S 10.18: pack 6.5, emboldenHit 3.68",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "woodpecker-sapper",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 17
+   },
+   "to": {
+    "attack": 1,
+    "health": 12
+   },
+   "before": "L1 109%! L3 102%! L10 113%!",
+   "after": "L1 89% L3 83% L10 98%",
+   "note": "over L1 109%! L3 102%! L10 113%! -> L1 89% L3 83% L10 98%; 1/17 -> 1/12 (skills and their levels kept).",
+   "why": "L1 109% of N 24.77 (cap 2 28%), S 7.1: puncture 7.1",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "trebuchet-crew",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 0,
+    "health": 34
+   },
+   "to": {
+    "attack": 0,
+    "health": 31
+   },
+   "before": "L1 106%! L3 99% L10 90%",
+   "after": "L1 98% L3 92% L10 84%",
+   "note": "over L1 106%! L3 99% L10 90% -> L1 98% L3 92% L10 84%; 0/34 -> 0/31 (skills and their levels kept).",
+   "why": "L1 106% of N 38.9 (cap 2 5%), S 7.1: puncture 7.1",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "goose-sentry",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 15
+   },
+   "to": {
+    "attack": 3,
+    "health": 13
+   },
+   "before": "L1 107%! L3 100% L10 99%",
+   "after": "L1 99% L3 92% L10 93%",
+   "note": "over L1 107%! L3 100% L10 99% -> L1 99% L3 92% L10 93%; 3/15 -> 3/13 (skills and their levels kept).",
+   "why": "L1 107% of N 24.77 (cap 2 44%), S 2.48: haste 2.08, taunt 0.4",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "kelpborn-otter",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 2,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 2,
+    "levelBonus": {
+     "2": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 2
+      }
+     }
+    }
+   },
+   "before": "L1 61% L3 57% L10 58%",
+   "after": "L1 61% L3 70% L10 69%",
+   "note": "under L1 61% L3 57% L10 58% -> L1 61% L3 70% L10 69%; 2/2 -> 2/2; levelBonus 4:0/1 7:0/2 -> 2:1/0 4:0/1 7:0/2 (skills and their levels kept).",
+   "why": "L3 57% of N 21.88 (cap 2 11%), S 4.39: waterBlast 3.89, tide 0.5",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "cape-buffalo-bulwark",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 6,
+    "health": 16
+   },
+   "to": {
+    "attack": 5,
+    "health": 15
+   },
+   "before": "L1 111%! L3 106%! L10 108%!",
+   "after": "L1 99% L3 96% L10 99%",
+   "note": "over L1 111%! L3 106%! L10 108%! -> L1 99% L3 96% L10 99%; 6/16 -> 5/15 (skills and their levels kept).",
+   "why": "L1 111% of N 35.11 (cap 2 47%), S 4.85: bludgeon 4.85",
+   "pkg": "skmap2-final"
+  },
+  {
+   "id": "goblin-shark",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 6,
+    "health": 22
+   },
+   "to": {
+    "attack": 6,
+    "health": 20
+   },
+   "before": "L1 105%! L3 99% L10 98%",
+   "after": "L1 100% L3 95% L10 94%",
+   "note": "over L1 105%! L3 99% L10 98% -> L1 100% L3 95% L10 94%; 6/22 -> 6/20 (skills and their levels kept).",
+   "why": "L1 105% of N 40.07 (cap 2 48%), S 2: devour 2",
+   "pkg": "skmap2-final"
+  }
+ ],
+ "flags": []
+}

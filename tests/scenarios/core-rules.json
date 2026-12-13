@@ -3,8 +3,8 @@
    "A":[{"id":"otter-centurion"}], "B":[],
    "expect":[{"event":"hitHQ","min":1}, {"castle":"B","max":27}]},
 
-  {"name":"0-Attack cards never attack", "rounds":6, "hqHp":{"A":30,"B":30},
-   "A":[{"id":"termite-mound"}], "B":[],
+  {"name":"0-Attack cards never attack", "note":"2026-12-12 (SKMAP1-CARDS): the Termite Mound now sprays an Acid Bolt for Waterfall Gorge, so the plain 0-Attack Dam Wall stands in", "rounds":6, "hqHp":{"A":30,"B":30},
+   "A":[{"id":"dam-wall"}], "B":[],
    "expect":[{"event":"hitHQ","eq":0}, {"castle":"B","eq":30}]},
 
   {"name":"Wait delays the first attack (Yeti, Wait 5)", "rounds":4, "hqHp":{"A":30,"B":60},
