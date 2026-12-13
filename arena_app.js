@@ -7551,7 +7551,7 @@ const MAP_MUSIC = {
   m3:'map_fire', m9:'map_fire', m11:'map_fire', me:'map_fire', mx:'map_fire', m22:'map_snow', m23:'map_sand', m24:'conquest', // 2026-10-17: the ice volcano, the siege fields, the keep
   m4:'map_cave', mg:'map_cave', mu:'map_cave', mz:'map_cave',
   m5:'map_sand', md:'map_sand', mpd:'map_sand', // + the Pale Desert (2026-10-18, package PD)
-  m6:'map_snow', mt:'map_snow',
+  m6:'map_snow', mt:'map_snow', m21:'map_snow', // m21: 2026-12-13 (CONSIST1): The Frozen Crown (Map 38) had no row; the snow theme of its alpine ice
   m8:'map_swamp', mw:'map_swamp',
   m10:'map_sky', my:'map_sky',
   mr:'map_forest',

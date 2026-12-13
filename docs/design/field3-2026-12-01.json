@@ -9,7 +9,8 @@
   },
   "pending": "maps marked pending:true have no fights yet; their node keys are placeholders",
   "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Grit-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7.",
-  "biome3": "2026-12-06 (BIOME3, owner BIOMESURVEY1-3): every map holds a field no other map plays (tests/biome3-2026-12-06.js). A renamed field is a built rule under the map's own name: its rules carry <key>As = its id (arena_app.js FIELD_AS gives the name, icon and art) and \"as\" names the FIELD3 id it renames."
+  "biome3": "2026-12-06 (BIOME3, owner BIOMESURVEY1-3): every map holds a field no other map plays (tests/biome3-2026-12-06.js). A renamed field is a built rule under the map's own name: its rules carry <key>As = its id (arena_app.js FIELD_AS gives the name, icon and art) and \"as\" names the FIELD3 id it renames.",
+  "consist1": "2026-12-13 (CONSIST1): keys are the map numbers after MAPS3 (were the FIELD3 order); placeholders r18-r22 dropped; Map 11 and the twelve SKMAP2 maps of 22-37 have pools and fights (tools/consist1/fields_2026_12_13.py)"
  },
  "_fields": {
   "misty": {
@@ -1146,6 +1147,61 @@
   }
  },
  "9": {
+  "mapId": "m4",
+  "name": "Caves & Alcoves",
+  "pool": [
+   "dark",
+   "caveIn",
+   "sulphurFumes",
+   "echoes"
+  ],
+  "fights": {
+   "8-1": [
+    "dark",
+    "caveIn"
+   ],
+   "8-2": [
+    "caveIn",
+    "echoes"
+   ],
+   "8-3": [
+    "sulphurFumes",
+    "dark"
+   ],
+   "8-4": [
+    "dark",
+    "echoes"
+   ],
+   "8-5": [
+    "sulphurFumes",
+    "caveIn"
+   ],
+   "8-6": [
+    "echoes",
+    "sulphurFumes"
+   ],
+   "8-7": [
+    "dark",
+    "sulphurFumes"
+   ]
+  },
+  "boss": {
+   "node": "8-8",
+   "picks": [
+    "dark",
+    "caveIn"
+   ],
+   "tuned": {
+    "dark": {
+     "dark": "pitch"
+    },
+    "caveIn": {
+     "landslide": 50
+    }
+   }
+  }
+ },
+ "10": {
   "mapId": "mh",
   "name": "The Briar Glade",
   "pool": [
@@ -1191,9 +1247,50 @@
    }
   }
  },
- "10": {
+ "11": {
+  "mapId": "mtg",
+  "name": "Windfall Orchard",
+  "pool": [
+   "rain",
+   "windy",
+   "timberFair"
+  ],
+  "fights": {
+   "25-1": [
+    "rain",
+    "windy"
+   ],
+   "25-2": [
+    "timberFair"
+   ],
+   "25-3": [
+    "rain",
+    "timberFair"
+   ],
+   "25-4": [
+    "windy"
+   ],
+   "25-5": [
+    "rain"
+   ],
+   "25-6": [
+    "windy",
+    "timberFair"
+   ]
+  },
+  "boss": {
+   "node": "25-7",
+   "picks": [
+    "rain",
+    "windy",
+    "timberFair"
+   ],
+   "tuned": {}
+  }
+ },
+ "12": {
   "mapId": "mr",
-  "name": "The Redwood Deep",
+  "name": "Redwood Giants",
   "pool": [
    "fernThicket",
    "fog",
@@ -1240,40 +1337,7 @@
    }
   }
  },
- "11": {
-  "mapId": "mo",
-  "name": "The Old Bramble",
-  "pool": [
-   "tangledRoots",
-   "owlCalls",
-   "fog"
-  ],
-  "fights": {
-   "0-B-1": [
-    "tangledRoots"
-   ],
-   "0-B-2": [
-    "owlCalls"
-   ],
-   "0-B-3": [
-    "owlCalls",
-    "fog"
-   ]
-  },
-  "boss": {
-   "node": "0-B-4",
-   "picks": [
-    "tangledRoots",
-    "owlCalls"
-   ],
-   "tuned": {
-    "tangledRoots": {
-     "count": 2
-    }
-   }
-  }
- },
- "12": {
+ "13": {
   "mapId": "mk",
   "name": "Mangrove Shallows",
   "pool": [
@@ -1320,7 +1384,7 @@
    }
   }
  },
- "13": {
+ "14": {
   "mapId": "m2",
   "name": "The Sea Grotto",
   "pool": [
@@ -1355,7 +1419,7 @@
    "tuned": {}
   }
  },
- "14": {
+ "15": {
   "mapId": "m7",
   "name": "Coral Current",
   "pool": [
@@ -1403,47 +1467,6 @@
    "tuned": {
     "awash": {
      "count": 2
-    }
-   }
-  }
- },
- "15": {
-  "mapId": "mj",
-  "name": "The Open Blue",
-  "pool": [
-   "crushingDepths",
-   "dark",
-   "highTide",
-   "oceanSwell"
-  ],
-  "fights": {
-   "10-A-1": [
-    "crushingDepths",
-    "dark"
-   ],
-   "10-A-2": [
-    "highTide",
-    "oceanSwell"
-   ],
-   "10-A-3": [
-    "crushingDepths",
-    "oceanSwell"
-   ],
-   "10-A-4": [
-    "dark",
-    "highTide"
-   ]
-  },
-  "boss": {
-   "node": "10-A-5",
-   "picks": [
-    "crushingDepths",
-    "dark",
-    "highTide"
-   ],
-   "tuned": {
-    "dark": {
-     "dark": "pitch"
     }
    }
   }
@@ -1737,213 +1760,90 @@
   }
  },
  "22": {
-  "mapId": "m6",
-  "name": "Wolfsbane Tundra",
+  "mapId": "mfs",
+  "name": "Frostbitten Shore",
   "pool": [
    "frozen",
-   "hail",
-   "windy"
+   "driftingFloes",
+   "hail"
   ],
   "fights": {
-   "17-1": [
+   "61-1": [
+    "frozen",
+    "driftingFloes"
+   ],
+   "61-2": [
+    "hail"
+   ],
+   "61-3": [
     "frozen",
     "hail"
    ],
-   "17-2": [
-    "hail",
-    "windy"
+   "61-4": [
+    "driftingFloes"
    ],
-   "17-3": [
+   "61-5": [
     "frozen"
    ],
-   "17-4": [
-    "hail",
-    "windy"
-   ],
-   "17-5": [
-    "frozen",
-    "windy"
-   ],
-   "17-6": [
-    "hail"
-   ],
-   "17-7": [
-    "frozen",
+   "61-6": [
+    "driftingFloes",
     "hail"
    ]
   },
   "boss": {
-   "node": "17-8",
+   "node": "61-7",
    "picks": [
     "frozen",
-    "hail",
-    "windy"
+    "driftingFloes",
+    "hail"
    ],
-   "tuned": {
-    "frozen": {
-     "frostCount": 3,
-     "frostbite": 1
-    }
-   }
+   "tuned": {}
   }
  },
  "23": {
-  "mapId": "mi",
-  "name": "The Ice Hollow",
+  "mapId": "mtp",
+  "name": "The Tide Pools",
   "pool": [
+   "coveTide",
    "slippery",
-   "dark",
-   "freezing",
-   "frozen",
-   "tunnelWind"
+   "midsummer"
   ],
   "fights": {
-   "17-A-1": [
-    "tunnelWind",
-    "dark"
+   "62-1": [
+    "coveTide",
+    "slippery"
    ],
-   "17-A-2": [
-    "tunnelWind",
-    "frozen"
+   "62-2": [
+    "midsummer"
    ],
-   "17-A-3": [
+   "62-3": [
+    "coveTide",
+    "midsummer"
+   ],
+   "62-4": [
+    "slippery"
+   ],
+   "62-5": [
+    "coveTide"
+   ],
+   "62-6": [
     "slippery",
-    "freezing"
-   ],
-   "17-A-5": [
-    "dark",
-    "frozen"
-   ],
-   "17-A-6": [
-    "slippery",
-    "frozen"
-   ],
-   "17-A-7": [
-    "dark",
-    "freezing"
+    "midsummer"
    ]
   },
   "boss": {
-   "node": "17-A-4",
+   "node": "62-7",
    "picks": [
+    "coveTide",
     "slippery",
-    "dark",
-    "frozen"
+    "midsummer"
    ],
-   "tuned": {
-    "slippery": {
-     "slippery": 50
-    }
-   }
+   "tuned": {}
   }
  },
  "24": {
-  "mapId": "r18",
-  "name": "Frostfen (NEW)",
-  "pool": [
-   "frozen",
-   "fog",
-   "thinIce"
-  ],
-  "fights": {
-   "24-1": [
-    "frozen",
-    "thinIce"
-   ],
-   "24-2": [
-    "fog"
-   ],
-   "24-3": [
-    "frozen",
-    "fog"
-   ],
-   "24-4": [
-    "thinIce",
-    "fog"
-   ],
-   "24-5": [
-    "frozen"
-   ]
-  },
-  "boss": {
-   "node": "24-6",
-   "picks": [
-    "frozen",
-    "fog",
-    "thinIce"
-   ],
-   "tuned": {
-    "frozen": {
-     "frostCount": 2
-    }
-   }
-  },
-  "pending": true
- },
- "25": {
-  "mapId": "m10",
-  "name": "Eyrie Heights",
-  "pool": [
-   "gale",
-   "thunderstorm",
-   "landslide",
-   "fog"
-  ],
-  "fights": {
-   "11-1": [
-    "gale",
-    "fog"
-   ],
-   "11-2": [
-    "landslide",
-    "thunderstorm"
-   ],
-   "11-3": [
-    "gale",
-    "landslide"
-   ],
-   "11-4": [
-    "fog",
-    "thunderstorm"
-   ],
-   "11-5": [
-    "gale",
-    "thunderstorm"
-   ],
-   "11-6": [
-    "fog",
-    "landslide"
-   ],
-   "11-7": [
-    "gale",
-    "fog"
-   ],
-   "11-8": [
-    "thunderstorm",
-    "landslide"
-   ],
-   "11-9": [
-    "gale",
-    "thunderstorm"
-   ]
-  },
-  "boss": {
-   "node": "11-10",
-   "picks": [
-    "gale",
-    "landslide",
-    "thunderstorm"
-   ],
-   "tuned": {
-    "landslide": {
-     "landslide": 40
-    }
-   }
-  }
- },
- "26": {
   "mapId": "mv",
-  "name": "Edelweiss Meadow",
+  "name": "The Scout Camp",
   "pool": [
    "thunderstorm",
    "gale",
@@ -1978,9 +1878,542 @@
    }
   }
  },
+ "25": {
+  "mapId": "msr",
+  "name": "Storm Reef",
+  "pool": [
+   "thunderstorm",
+   "oceanSwell",
+   "windy"
+  ],
+  "fights": {
+   "63-1": [
+    "thunderstorm",
+    "oceanSwell"
+   ],
+   "63-2": [
+    "windy"
+   ],
+   "63-3": [
+    "thunderstorm",
+    "windy"
+   ],
+   "63-4": [
+    "oceanSwell"
+   ],
+   "63-5": [
+    "thunderstorm"
+   ],
+   "63-6": [
+    "oceanSwell",
+    "windy"
+   ]
+  },
+  "boss": {
+   "node": "63-7",
+   "picks": [
+    "thunderstorm",
+    "oceanSwell",
+    "windy"
+   ],
+   "tuned": {}
+  }
+ },
+ "26": {
+  "mapId": "mcq",
+  "name": "Copper Quarry",
+  "pool": [
+   "landslide",
+   "burrowDust",
+   "echoes"
+  ],
+  "fights": {
+   "64-1": [
+    "landslide",
+    "burrowDust"
+   ],
+   "64-2": [
+    "echoes"
+   ],
+   "64-3": [
+    "landslide",
+    "echoes"
+   ],
+   "64-4": [
+    "burrowDust"
+   ],
+   "64-5": [
+    "landslide"
+   ],
+   "64-6": [
+    "burrowDust",
+    "echoes"
+   ]
+  },
+  "boss": {
+   "node": "64-7",
+   "picks": [
+    "landslide",
+    "burrowDust",
+    "echoes"
+   ],
+   "tuned": {}
+  }
+ },
  "27": {
+  "mapId": "mbs",
+  "name": "The Border Skirmish",
+  "pool": [
+   "slippery",
+   "rain",
+   "fog"
+  ],
+  "fights": {
+   "65-1": [
+    "slippery",
+    "rain"
+   ],
+   "65-2": [
+    "fog"
+   ],
+   "65-3": [
+    "slippery",
+    "fog"
+   ],
+   "65-4": [
+    "rain"
+   ],
+   "65-5": [
+    "slippery"
+   ],
+   "65-6": [
+    "rain",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "65-7",
+   "picks": [
+    "slippery",
+    "rain",
+    "fog"
+   ],
+   "tuned": {}
+  }
+ },
+ "28": {
+  "mapId": "mpc",
+  "name": "Painted Canyon",
+  "pool": [
+   "heatwave",
+   "echoes",
+   "windy"
+  ],
+  "fights": {
+   "66-1": [
+    "heatwave",
+    "echoes"
+   ],
+   "66-2": [
+    "windy"
+   ],
+   "66-3": [
+    "heatwave",
+    "windy"
+   ],
+   "66-4": [
+    "echoes"
+   ],
+   "66-5": [
+    "heatwave"
+   ],
+   "66-6": [
+    "echoes",
+    "windy"
+   ]
+  },
+  "boss": {
+   "node": "66-7",
+   "picks": [
+    "heatwave",
+    "echoes",
+    "windy"
+   ],
+   "tuned": {}
+  }
+ },
+ "29": {
+  "mapId": "mdv",
+  "name": "Death Valley",
+  "pool": [
+   "heatwave",
+   "sandstorm",
+   "mirage"
+  ],
+  "fights": {
+   "67-1": [
+    "heatwave",
+    "sandstorm"
+   ],
+   "67-2": [
+    "mirage"
+   ],
+   "67-3": [
+    "heatwave",
+    "mirage"
+   ],
+   "67-4": [
+    "sandstorm"
+   ],
+   "67-5": [
+    "heatwave"
+   ],
+   "67-6": [
+    "sandstorm",
+    "mirage"
+   ]
+  },
+  "boss": {
+   "node": "67-7",
+   "picks": [
+    "heatwave",
+    "sandstorm",
+    "mirage"
+   ],
+   "tuned": {}
+  }
+ },
+ "30": {
+  "mapId": "mtr",
+  "name": "The Tar Pits",
+  "pool": [
+   "quicksand",
+   "sulphurFumes",
+   "fog"
+  ],
+  "fights": {
+   "68-1": [
+    "quicksand",
+    "sulphurFumes"
+   ],
+   "68-2": [
+    "fog"
+   ],
+   "68-3": [
+    "quicksand",
+    "fog"
+   ],
+   "68-4": [
+    "sulphurFumes"
+   ],
+   "68-5": [
+    "quicksand"
+   ],
+   "68-6": [
+    "sulphurFumes",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "68-7",
+   "picks": [
+    "quicksand",
+    "sulphurFumes",
+    "fog"
+   ],
+   "tuned": {}
+  }
+ },
+ "31": {
+  "mapId": "mbc",
+  "name": "Bone Canyon",
+  "pool": [
+   "burrowDust",
+   "heatwave",
+   "tremors"
+  ],
+  "fights": {
+   "69-1": [
+    "burrowDust",
+    "heatwave"
+   ],
+   "69-2": [
+    "tremors"
+   ],
+   "69-3": [
+    "burrowDust",
+    "tremors"
+   ],
+   "69-4": [
+    "heatwave"
+   ],
+   "69-5": [
+    "burrowDust"
+   ],
+   "69-6": [
+    "heatwave",
+    "tremors"
+   ]
+  },
+  "boss": {
+   "node": "69-7",
+   "picks": [
+    "burrowDust",
+    "heatwave",
+    "tremors"
+   ],
+   "tuned": {}
+  }
+ },
+ "32": {
+  "mapId": "mrf",
+  "name": "The Watchtowers",
+  "pool": [
+   "fog",
+   "windy",
+   "longNight"
+  ],
+  "fights": {
+   "27-1": [
+    "fog",
+    "windy"
+   ],
+   "27-2": [
+    "longNight"
+   ],
+   "27-3": [
+    "fog",
+    "longNight"
+   ],
+   "27-4": [
+    "windy"
+   ],
+   "27-5": [
+    "fog"
+   ],
+   "27-6": [
+    "windy",
+    "longNight"
+   ]
+  },
+  "boss": {
+   "node": "27-7",
+   "picks": [
+    "fog",
+    "windy",
+    "longNight"
+   ],
+   "tuned": {}
+  }
+ },
+ "33": {
+  "mapId": "mkf",
+  "name": "Kelp Forest",
+  "pool": [
+   "awash",
+   "tide",
+   "twilight"
+  ],
+  "fights": {
+   "70-1": [
+    "awash",
+    "tide"
+   ],
+   "70-2": [
+    "twilight"
+   ],
+   "70-3": [
+    "awash",
+    "twilight"
+   ],
+   "70-4": [
+    "tide"
+   ],
+   "70-5": [
+    "awash"
+   ],
+   "70-6": [
+    "tide",
+    "twilight"
+   ]
+  },
+  "boss": {
+   "node": "70-7",
+   "picks": [
+    "awash",
+    "tide",
+    "twilight"
+   ],
+   "tuned": {}
+  }
+ },
+ "34": {
+  "mapId": "mdd",
+  "name": "The Jungle",
+  "pool": [
+   "rain",
+   "lianas",
+   "jungleDusk"
+  ],
+  "fights": {
+   "28-1": [
+    "rain",
+    "lianas"
+   ],
+   "28-2": [
+    "jungleDusk"
+   ],
+   "28-3": [
+    "rain",
+    "jungleDusk"
+   ],
+   "28-4": [
+    "lianas"
+   ],
+   "28-5": [
+    "rain"
+   ],
+   "28-6": [
+    "lianas",
+    "jungleDusk"
+   ]
+  },
+  "boss": {
+   "node": "28-7",
+   "picks": [
+    "rain",
+    "lianas",
+    "jungleDusk"
+   ],
+   "tuned": {}
+  }
+ },
+ "35": {
+  "mapId": "msf",
+  "name": "The Cenote",
+  "pool": [
+   "longNight",
+   "misty",
+   "stranglerFig"
+  ],
+  "fights": {
+   "29-1": [
+    "longNight",
+    "misty"
+   ],
+   "29-2": [
+    "stranglerFig"
+   ],
+   "29-3": [
+    "longNight",
+    "stranglerFig"
+   ],
+   "29-4": [
+    "misty"
+   ],
+   "29-5": [
+    "longNight"
+   ],
+   "29-6": [
+    "misty",
+    "stranglerFig"
+   ]
+  },
+  "boss": {
+   "node": "29-7",
+   "picks": [
+    "longNight",
+    "misty",
+    "stranglerFig"
+   ],
+   "tuned": {}
+  }
+ },
+ "36": {
+  "mapId": "mbk",
+  "name": "The Broken Siege",
+  "pool": [
+   "sulphurFumes",
+   "ashy",
+   "fog"
+  ],
+  "fights": {
+   "71-1": [
+    "sulphurFumes",
+    "ashy"
+   ],
+   "71-2": [
+    "fog"
+   ],
+   "71-3": [
+    "sulphurFumes",
+    "fog"
+   ],
+   "71-4": [
+    "ashy"
+   ],
+   "71-5": [
+    "sulphurFumes"
+   ],
+   "71-6": [
+    "ashy",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "71-7",
+   "picks": [
+    "sulphurFumes",
+    "ashy",
+    "fog"
+   ],
+   "tuned": {}
+  }
+ },
+ "37": {
+  "mapId": "mfj",
+  "name": "The Frozen Fjord",
+  "pool": [
+   "frozen",
+   "thinIce",
+   "windy"
+  ],
+  "fights": {
+   "72-1": [
+    "frozen",
+    "thinIce"
+   ],
+   "72-2": [
+    "windy"
+   ],
+   "72-3": [
+    "frozen",
+    "windy"
+   ],
+   "72-4": [
+    "thinIce"
+   ],
+   "72-5": [
+    "frozen"
+   ],
+   "72-6": [
+    "thinIce",
+    "windy"
+   ]
+  },
+  "boss": {
+   "node": "72-7",
+   "picks": [
+    "frozen",
+    "thinIce",
+    "windy"
+   ],
+   "tuned": {}
+  }
+ },
+ "38": {
   "mapId": "m21",
-  "name": "The Quiet Summit",
+  "name": "The Frozen Crown",
   "pool": [
    "frozen",
    "midsummer",
@@ -2018,57 +2451,9 @@
    }
   }
  },
- "28": {
-  "mapId": "m22",
-  "name": "Rimefire Springs",
-  "pool": [
-   "frozen",
-   "geyser",
-   "sulphurFumes"
-  ],
-  "fights": {
-   "22-1": [
-    "frozen"
-   ],
-   "22-2": [
-    "sulphurFumes",
-    "geyser"
-   ],
-   "22-3": [
-    "frozen",
-    "sulphurFumes"
-   ],
-   "22-4": [
-    "geyser"
-   ],
-   "22-5": [
-    "frozen",
-    "geyser"
-   ],
-   "22-6": [
-    "sulphurFumes"
-   ],
-   "22-7": [
-    "frozen"
-   ]
-  },
-  "boss": {
-   "node": "22-8",
-   "picks": [
-    "frozen",
-    "geyser"
-   ],
-   "tuned": {
-    "frozen": {
-     "frostCount": 2,
-     "frostbite": 1
-    }
-   }
-  }
- },
- "29": {
+ "39": {
   "mapId": "m3",
-  "name": "Ashen Spurn",
+  "name": "Ashen Slopes",
   "pool": [
    "heatwave",
    "windy",
@@ -2108,111 +2493,7 @@
    }
   }
  },
- "30": {
-  "mapId": "m9",
-  "name": "The Basalt Steps",
-  "pool": [
-   "lavaSpout",
-   "sulphurFumes",
-   "heatwave"
-  ],
-  "fights": {
-   "19-A-1": [
-    "lavaSpout"
-   ],
-   "19-A-2": [
-    "lavaSpout",
-    "sulphurFumes"
-   ],
-   "19-A-3": [
-    "heatwave"
-   ],
-   "19-A-4": [
-    "sulphurFumes",
-    "heatwave"
-   ],
-   "19-A-5": [
-    "lavaSpout"
-   ],
-   "19-A-6": [
-    "lavaSpout",
-    "heatwave"
-   ],
-   "19-A-7": [
-    "sulphurFumes"
-   ],
-   "19-A-8": [
-    "heatwave",
-    "lavaSpout"
-   ],
-   "19-A-9": [
-    "lavaSpout",
-    "sulphurFumes"
-   ]
-  },
-  "boss": {
-   "node": "19-A-10",
-   "picks": [
-    "lavaSpout",
-    "heatwave",
-    "sulphurFumes"
-   ],
-   "tuned": {
-    "heatwave": {
-     "heatLevel": 3
-    }
-   }
-  }
- },
- "31": {
-  "mapId": "me",
-  "name": "Eye of the Volcano",
-  "pool": [
-   "volcano",
-   "sulphurFumes",
-   "tremors"
-  ],
-  "fights": {
-   "20-A-1": [
-    "volcano",
-    "tremors"
-   ],
-   "20-A-2": [
-    "sulphurFumes",
-    "tremors"
-   ],
-   "20-A-3": [
-    "volcano"
-   ],
-   "20-A-5": [
-    "sulphurFumes"
-   ],
-   "20-A-6": [
-    "tremors"
-   ],
-   "20-A-7": [
-    "volcano",
-    "sulphurFumes"
-   ]
-  },
-  "boss": {
-   "node": "20-A-4",
-   "picks": [
-    "volcano",
-    "sulphurFumes",
-    "tremors"
-   ],
-   "tuned": {
-    "volcano": {
-     "volcano": "medium"
-    },
-    "sulphurFumes": {
-     "sulphurFumes": 2
-    }
-   }
-  }
- },
- "32": {
+ "40": {
   "mapId": "m11",
   "name": "The Sundered Peak",
   "pool": [
@@ -2273,62 +2554,303 @@
    }
   }
  },
- "33": {
-  "mapId": "m4",
-  "name": "Caves & Alcoves",
+ "43": {
+  "mapId": "m6",
+  "name": "Wolfsbane Tundra",
   "pool": [
-   "dark",
-   "caveIn",
-   "sulphurFumes",
-   "echoes"
+   "frozen",
+   "hail",
+   "windy"
   ],
   "fights": {
-   "8-1": [
-    "dark",
-    "caveIn"
+   "17-1": [
+    "frozen",
+    "hail"
    ],
-   "8-2": [
-    "caveIn",
-    "echoes"
+   "17-2": [
+    "hail",
+    "windy"
    ],
-   "8-3": [
-    "sulphurFumes",
-    "dark"
+   "17-3": [
+    "frozen"
    ],
-   "8-4": [
-    "dark",
-    "echoes"
+   "17-4": [
+    "hail",
+    "windy"
    ],
-   "8-5": [
-    "sulphurFumes",
-    "caveIn"
+   "17-5": [
+    "frozen",
+    "windy"
    ],
-   "8-6": [
-    "echoes",
-    "sulphurFumes"
+   "17-6": [
+    "hail"
    ],
-   "8-7": [
-    "dark",
-    "sulphurFumes"
+   "17-7": [
+    "frozen",
+    "hail"
    ]
   },
   "boss": {
-   "node": "8-8",
+   "node": "17-8",
    "picks": [
-    "dark",
-    "caveIn"
+    "frozen",
+    "hail",
+    "windy"
    ],
    "tuned": {
-    "dark": {
-     "dark": "pitch"
-    },
-    "caveIn": {
-     "landslide": 50
+    "frozen": {
+     "frostCount": 3,
+     "frostbite": 1
     }
    }
   }
  },
- "34": {
+ "44": {
+  "mapId": "mi",
+  "name": "The Ice Hollow",
+  "pool": [
+   "slippery",
+   "dark",
+   "freezing",
+   "frozen",
+   "tunnelWind"
+  ],
+  "fights": {
+   "17-A-1": [
+    "tunnelWind",
+    "dark"
+   ],
+   "17-A-2": [
+    "tunnelWind",
+    "frozen"
+   ],
+   "17-A-3": [
+    "slippery",
+    "freezing"
+   ],
+   "17-A-5": [
+    "dark",
+    "frozen"
+   ],
+   "17-A-6": [
+    "slippery",
+    "frozen"
+   ],
+   "17-A-7": [
+    "dark",
+    "freezing"
+   ]
+  },
+  "boss": {
+   "node": "17-A-4",
+   "picks": [
+    "slippery",
+    "dark",
+    "frozen"
+   ],
+   "tuned": {
+    "slippery": {
+     "slippery": 50
+    }
+   }
+  }
+ },
+ "45": {
+  "mapId": "m22",
+  "name": "Rimefire Springs",
+  "pool": [
+   "frozen",
+   "geyser",
+   "sulphurFumes"
+  ],
+  "fights": {
+   "22-1": [
+    "frozen"
+   ],
+   "22-2": [
+    "sulphurFumes",
+    "geyser"
+   ],
+   "22-3": [
+    "frozen",
+    "sulphurFumes"
+   ],
+   "22-4": [
+    "geyser"
+   ],
+   "22-5": [
+    "frozen",
+    "geyser"
+   ],
+   "22-6": [
+    "sulphurFumes"
+   ],
+   "22-7": [
+    "frozen"
+   ]
+  },
+  "boss": {
+   "node": "22-8",
+   "picks": [
+    "frozen",
+    "geyser"
+   ],
+   "tuned": {
+    "frozen": {
+     "frostCount": 2,
+     "frostbite": 1
+    }
+   }
+  }
+ },
+ "46": {
+  "mapId": "m10",
+  "name": "Eyrie Heights",
+  "pool": [
+   "gale",
+   "thunderstorm",
+   "landslide",
+   "fog"
+  ],
+  "fights": {
+   "11-1": [
+    "gale",
+    "fog"
+   ],
+   "11-2": [
+    "landslide",
+    "thunderstorm"
+   ],
+   "11-3": [
+    "gale",
+    "landslide"
+   ],
+   "11-4": [
+    "fog",
+    "thunderstorm"
+   ],
+   "11-5": [
+    "gale",
+    "thunderstorm"
+   ],
+   "11-6": [
+    "fog",
+    "landslide"
+   ],
+   "11-7": [
+    "gale",
+    "fog"
+   ],
+   "11-8": [
+    "thunderstorm",
+    "landslide"
+   ],
+   "11-9": [
+    "gale",
+    "thunderstorm"
+   ]
+  },
+  "boss": {
+   "node": "11-10",
+   "picks": [
+    "gale",
+    "landslide",
+    "thunderstorm"
+   ],
+   "tuned": {
+    "landslide": {
+     "landslide": 40
+    }
+   }
+  }
+ },
+ "47": {
+  "mapId": "mbb",
+  "name": "Bamboo Forest",
+  "pool": [
+   "tallGrass",
+   "rain",
+   "tangledRoots"
+  ],
+  "fights": {
+   "35-1": [
+    "tallGrass"
+   ],
+   "35-2": [
+    "rain",
+    "tangledRoots"
+   ],
+   "35-3": [
+    "tallGrass",
+    "rain"
+   ],
+   "35-4": [
+    "tangledRoots"
+   ],
+   "35-5": [
+    "tallGrass",
+    "tangledRoots"
+   ],
+   "35-6": [
+    "rain"
+   ]
+  },
+  "boss": {
+   "node": "35-7",
+   "picks": [
+    "tallGrass",
+    "rain",
+    "tangledRoots"
+   ],
+   "tuned": {
+    "tangledRoots": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "48": {
+  "mapId": "mcm",
+  "name": "The Caravan Market",
+  "pool": [],
+  "fights": {},
+  "boss": {},
+  "pending": true
+ },
+ "49": {
+  "mapId": "mo",
+  "name": "The Old Bramble",
+  "pool": [
+   "tangledRoots",
+   "owlCalls",
+   "fog"
+  ],
+  "fights": {
+   "0-B-1": [
+    "tangledRoots"
+   ],
+   "0-B-2": [
+    "owlCalls"
+   ],
+   "0-B-3": [
+    "owlCalls",
+    "fog"
+   ]
+  },
+  "boss": {
+   "node": "0-B-4",
+   "picks": [
+    "tangledRoots",
+    "owlCalls"
+   ],
+   "tuned": {
+    "tangledRoots": {
+     "count": 2
+    }
+   }
+  }
+ },
+ "51": {
   "mapId": "mwg",
   "name": "Waterfall Gorge",
   "pool": [
@@ -2377,52 +2899,7 @@
    }
   }
  },
- "35": {
-  "mapId": "mbb",
-  "name": "Bamboo Forest",
-  "pool": [
-   "tallGrass",
-   "rain",
-   "tangledRoots"
-  ],
-  "fights": {
-   "35-1": [
-    "tallGrass"
-   ],
-   "35-2": [
-    "rain",
-    "tangledRoots"
-   ],
-   "35-3": [
-    "tallGrass",
-    "rain"
-   ],
-   "35-4": [
-    "tangledRoots"
-   ],
-   "35-5": [
-    "tallGrass",
-    "tangledRoots"
-   ],
-   "35-6": [
-    "rain"
-   ]
-  },
-  "boss": {
-   "node": "35-7",
-   "picks": [
-    "tallGrass",
-    "rain",
-    "tangledRoots"
-   ],
-   "tuned": {
-    "tangledRoots": {
-     "count": 2
-    }
-   }
-  }
- },
- "36": {
+ "52": {
   "mapId": "mjr",
   "name": "Jungle River",
   "pool": [
@@ -2471,176 +2948,161 @@
    }
   }
  },
- "37": {
-  "mapId": "r19",
-  "name": "Deep Jungle 1 (NEW)",
-  "pool": [
-   "jungleDusk",
-   "rain",
-   "tangledRoots"
-  ],
-  "fights": {
-   "37-1": [
-    "jungleDusk"
-   ],
-   "37-2": [
-    "rain",
-    "tangledRoots"
-   ],
-   "37-3": [
-    "jungleDusk",
-    "rain"
-   ],
-   "37-4": [
-    "tangledRoots"
-   ],
-   "37-5": [
-    "jungleDusk",
-    "tangledRoots"
-   ]
-  },
-  "boss": {
-   "node": "37-6",
-   "picks": [
-    "jungleDusk",
-    "rain",
-    "tangledRoots"
-   ],
-   "tuned": {
-    "tangledRoots": {
-     "count": 2
-    }
-   }
-  },
-  "pending": true
- },
- "38": {
-  "mapId": "r20",
-  "name": "Deep Jungle 2 (NEW)",
-  "pool": [
-   "longNight",
-   "fog",
-   "stranglerFig"
-  ],
-  "fights": {
-   "38-1": [
-    "longNight",
-    "stranglerFig"
-   ],
-   "38-2": [
-    "fog"
-   ],
-   "38-3": [
-    "stranglerFig",
-    "fog"
-   ],
-   "38-4": [
-    "longNight"
-   ],
-   "38-5": [
-    "longNight",
-    "fog"
-   ]
-  },
-  "boss": {
-   "node": "38-6",
-   "picks": [
-    "longNight",
-    "fog",
-    "stranglerFig"
-   ],
-   "tuned": {
-    "stranglerFig": {
-     "count": 2
-    }
-   }
-  },
-  "pending": true
- },
- "39": {
-  "mapId": "r21",
-  "name": "Deep Jungle 3 (NEW)",
+ "53": {
+  "mapId": "msn",
+  "name": "Storm Night",
   "pool": [
    "longNight",
    "glowingFungi",
    "rain"
   ],
-  "fights": {
-   "39-1": [
-    "longNight",
-    "glowingFungi"
-   ],
-   "39-2": [
-    "rain"
-   ],
-   "39-3": [
-    "glowingFungi",
-    "rain"
-   ],
-   "39-4": [
-    "longNight"
-   ],
-   "39-5": [
-    "longNight",
-    "rain"
-   ]
-  },
-  "boss": {
-   "node": "39-6",
-   "picks": [
-    "longNight",
-    "glowingFungi",
-    "rain"
-   ],
-   "tuned": {
-    "glowingFungi": {
-     "count": 2
-    }
-   }
-  },
+  "fights": {},
+  "boss": {},
   "pending": true
  },
- "40": {
-  "mapId": "r22",
-  "name": "Deep Jungle 4 (NEW)",
+ "54": {
+  "mapId": "m9",
+  "name": "The Basalt Steps",
   "pool": [
-   "longNight",
-   "monsoon",
-   "rain"
+   "lavaSpout",
+   "sulphurFumes",
+   "heatwave"
   ],
   "fights": {
-   "40-1": [
-    "longNight",
-    "monsoon"
+   "19-A-1": [
+    "lavaSpout"
    ],
-   "40-2": [
-    "rain"
+   "19-A-2": [
+    "lavaSpout",
+    "sulphurFumes"
    ],
-   "40-3": [
-    "monsoon",
-    "rain"
+   "19-A-3": [
+    "heatwave"
    ],
-   "40-4": [
-    "longNight"
+   "19-A-4": [
+    "sulphurFumes",
+    "heatwave"
    ],
-   "40-5": [
-    "longNight",
-    "rain"
+   "19-A-5": [
+    "lavaSpout"
+   ],
+   "19-A-6": [
+    "lavaSpout",
+    "heatwave"
+   ],
+   "19-A-7": [
+    "sulphurFumes"
+   ],
+   "19-A-8": [
+    "heatwave",
+    "lavaSpout"
+   ],
+   "19-A-9": [
+    "lavaSpout",
+    "sulphurFumes"
    ]
   },
   "boss": {
-   "node": "40-6",
+   "node": "19-A-10",
    "picks": [
-    "longNight",
-    "monsoon",
-    "rain"
+    "lavaSpout",
+    "heatwave",
+    "sulphurFumes"
    ],
    "tuned": {
-    "monsoon": {
-     "count": 2
+    "heatwave": {
+     "heatLevel": 3
     }
    }
+  }
+ },
+ "55": {
+  "mapId": "me",
+  "name": "Eye of the Volcano",
+  "pool": [
+   "volcano",
+   "sulphurFumes",
+   "tremors"
+  ],
+  "fights": {
+   "20-A-1": [
+    "volcano",
+    "tremors"
+   ],
+   "20-A-2": [
+    "sulphurFumes",
+    "tremors"
+   ],
+   "20-A-3": [
+    "volcano"
+   ],
+   "20-A-5": [
+    "sulphurFumes"
+   ],
+   "20-A-6": [
+    "tremors"
+   ],
+   "20-A-7": [
+    "volcano",
+    "sulphurFumes"
+   ]
   },
-  "pending": true
+  "boss": {
+   "node": "20-A-4",
+   "picks": [
+    "volcano",
+    "sulphurFumes",
+    "tremors"
+   ],
+   "tuned": {
+    "volcano": {
+     "volcano": "medium"
+    },
+    "sulphurFumes": {
+     "sulphurFumes": 2
+    }
+   }
+  }
+ },
+ "56": {
+  "mapId": "mj",
+  "name": "The Open Blue",
+  "pool": [
+   "crushingDepths",
+   "dark",
+   "highTide",
+   "oceanSwell"
+  ],
+  "fights": {
+   "10-A-1": [
+    "crushingDepths",
+    "dark"
+   ],
+   "10-A-2": [
+    "highTide",
+    "oceanSwell"
+   ],
+   "10-A-3": [
+    "crushingDepths",
+    "oceanSwell"
+   ],
+   "10-A-4": [
+    "dark",
+    "highTide"
+   ]
+  },
+  "boss": {
+   "node": "10-A-5",
+   "picks": [
+    "crushingDepths",
+    "dark",
+    "highTide"
+   ],
+   "tuned": {
+    "dark": {
+     "dark": "pitch"
+    }
+   }
+  }
  }
 }
