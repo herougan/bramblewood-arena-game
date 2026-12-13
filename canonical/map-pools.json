@@ -203,7 +203,8 @@
   "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, docs/design/skmap1/plan-21-40f.json: ",
   "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, docs/design/skmap1/plan-31-40g.json: mwg +termite-mound -",
   "2026-12-12 (SKMAP1-CARDS): owner 12-12 01:56, /tmp/at10-rank.json: ",
-  "2026-12-13 MAPS3: twelve new maps with empty lists (Maps 22 mfs, 23 mtp, 25 msr, 26 mcq, 27 mbs, 28 mpc, 29 mdv, 30 mtr, 31 mbc, 33 mkf, 36 mbk, 37 mfj); Maps 21-40 follow the owner table, 13 maps move after Map 40 with their lists"
+  "2026-12-13 MAPS3: twelve new maps with empty lists (Maps 22 mfs, 23 mtp, 25 msr, 26 mcq, 27 mbs, 28 mpc, 29 mdv, 30 mtr, 31 mbc, 33 mkf, 36 mbk, 37 mfj); Maps 21-40 follow the owner table, 13 maps move after Map 40 with their lists",
+  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-0-20.json: mtg +common-wasp,fruit-bat,nectar-vintner -; mk +otter-netmender,otter-ferryman -; md +chuckwalla-waterbearer,collared-lizard-firekeeper -"
  ],
  "maps": {
   "m1": {
@@ -617,7 +618,9 @@
     "mangrove-mudskipper",
     "mangrove-kingfisher",
     "electric-catfish",
-    "sawfish"
+    "sawfish",
+    "otter-netmender",
+    "otter-ferryman"
    ],
    "submaps": {},
    "special": []
@@ -771,7 +774,9 @@
     "ant-scout",
     "savanna-cheetah",
     "sand-cat",
-    "bombardier-beetle"
+    "bombardier-beetle",
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper"
    ],
    "submaps": {},
    "special": [
@@ -1454,7 +1459,10 @@
     "buck-brawler",
     "fawn-scout",
     "hedgerow-shrew",
-    "cottontail"
+    "cottontail",
+    "common-wasp",
+    "fruit-bat",
+    "nectar-vintner"
    ],
    "submaps": {},
    "special": []
