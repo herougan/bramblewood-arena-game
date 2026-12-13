@@ -11,10 +11,10 @@ Full suite: `gh workflow run tests.yml --ref batch-1214`; compare with redesign-
 - [x] 3. Engine: `status` trigger action; standing grants (Stage, High Ground, Camouflage, Mud mask); Deep Water (Wet on entering + water damage, no inTheWater change needed)
 - [x] 4. Engine: Trap folded into floors, springs on any entry; hazards table gone; wind clears
 - [x] 5. Engine: `layTile` action in ACTION_KEYS
-- [ ] 6. App: icons, names, tips, log lines, board marks, vfx branches
-- [ ] 7. Texts x12 (tools/i18n_add.py)
-- [ ] 8. Tests: tests/tiles1-core-2026-12-13.js; old EQ tests green; card-matrix diff explained
-- [ ] 9. CHANGELOG; GitHub full suite
+- [x] 6. App: icons, names, tips, log lines, board marks, vfx branches (eqVfx), Lay Tile in the editor, hidden filter
+- [x] 7. Texts x12 (tools/i18n_2026-12-13_tiles1core.json, 28 added + 9 updated; xlsx export still to run)
+- [~] 8. Tests: tests/tiles1-core-2026-12-13.js 105/105; card-matrix vs HEAD baseline: 0 diffs; still to run: build, smoke, package set, full unit tier, GitHub
+- [~] 9. CHANGELOG written; GitHub full suite to run
 
 ## Notes
 - Card-matrix golden at HEAD was already off (70,858 "new" keys: cards added since the last --update shift the pairings). Baseline built at
@@ -25,3 +25,5 @@ Full suite: `gh workflow run tests.yml --ref batch-1214`; compare with redesign-
   Once tiles last until sprung (as before), not 3 rounds.
 - Tests at engine step: equipment-hazards 119/0, keywords-2026-10-16a pass, skills-sk2b pass, dn2 pass (source regex: hazardSprung + mods on one line).
 - Scratch check: /home/claude/tiles1-scratch/quick.js.
+- Card matrix after the engine step against the HEAD baseline: 0 diffs (duels place both units at the start; nothing moves onto a trap).
+  The repo golden's drift vs HEAD: only key shifts (new cards) + 197 'match*' re-draws; no common duel or squad changed. Plan: one --update at the end.

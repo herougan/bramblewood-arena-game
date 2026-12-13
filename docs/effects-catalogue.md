@@ -759,6 +759,7 @@ blood. Overlays are fixed nodes on `<body>` with the class `fxw-*`, removed when
 | Scorch (heat burn) | Heat, Immolation and Lava Tide ticks: `SkillFX.scorch` | yes |
 | Crater burn | a Meteor crater, once a round: `FX.A` `meteorBurn` | yes |
 | Burning ground set / sprung | `hazardSet` and `hazardSprung`: `SkillFX.trapSet` / `trapSnap {scorch}` | yes |
+| Tile laid / tile status / wind clears a tile (TILES1-CORE, 2026-12-13) | `floorSet`: the tile's icon pops on its slot; `floorTick {action: status \| wait}`: 💧 (Deep Water), 😵‍💫 (Confusion Spores), ⏳+N (Mud) float on the unit; `floorEnd {why: 'wind'}`: a 🌬️ puff and a swipe cue (`eqVfx`). Slot tints `.eq-floor-<kind>` until the tile pictures | yes |
 | Blown-up death | a unit killed by Explode or Dynamite: `FX.C` `deathExplode` | yes |
 | Friction sparks | the Friction skill: `FX.A` `friction` | yes |
 | Crit sparks | a critical hit: `FX.A` | yes |

@@ -2324,6 +2324,7 @@ sk1Patch(PASSIVE_DEFS, 'guardian', {desc:()=> TX('ui.e22-guardian')}); // ENG22 
 PASSIVE_DEFS.push({key:'skitter', category:'passive', label:TX('ui.eng23-skitter-name'), kind:'boolean', desc:()=> TX('ui.eng23-skitter'), codexNote:TX('ui.eng23-skitter-codex')});
 Object.assign(SKILL_ICON, {skitter:'🐾'});
 // Grant Fast-forward N: the action form of the fast-forward tokens (the engine's Fast Forward counters); itself, an ally or every ally.
+ACTION_DEFS.push({key:'layTile', get label(){ return TX('ui.tiles1-act-lay'); }, fields:['tileKind', 'amount', 'who'], whoOptions:['enemy', 'self'], get desc(){ return TX('ui.tiles1-act-lay-desc'); }}); // TILES1-CORE (2026-12-13): Lay Tile {kind} N
 ACTION_DEFS.push({key:'grantFastForward', get label(){ return TX('ui.eng23-act-ff'); }, fields:['amount', 'who', 'sub'], subOptions:['adjacent', 'random', 'all'], get desc(){ return TX('ui.eng23-act-ff-desc'); }});
 // A live edit (card_overrides) saved before ENG22 still holds Stockpile N / onReadyGold N (the Beaver Lumberjack's row, 11-03 14:49, reads
 // Stockpile 1): it reads as the Delivery that replaced them in cards.json (same amount, same timing), so the card shows and explains Delivery.
@@ -14061,6 +14062,7 @@ function readTriggerRow(row){
   // single 'target' field read here (see the long comment above ACTION_DEFS).
   const resourceEl = row.querySelector('[data-t="resource"]');
   if(resourceEl) t.resource = resourceEl.value;
+  { const tk = row.querySelector('[data-t="tileKind"]'); if(tk) t.kind = tk.value; } // TILES1-CORE: Lay Tile's kind
   const whoEl = row.querySelector('[data-t="who"]');
   if(whoEl) t.who = whoEl.value;
   const subEl = row.querySelector('[data-t="sub"]');
@@ -14229,6 +14231,7 @@ function actionFieldsHTML(t,i){
     ];
     html += `<select data-t="resource" data-i="${i}">${opts.map(o=>`<option value="${o.v}" ${(t.resource||'lumber')===o.v?'selected':''}>${o.l}</option>`).join('')}</select>`;
   }
+  if(aDef.fields.includes('tileKind')) html += `<select data-t="tileKind" data-i="${i}">${Object.keys(EQ_FLOOR_ICON).map(k=>`<option value="${k}" ${(t.kind||'trap')===k?'selected':''}>${EQ_FLOOR_ICON[k]} ${escapeHtml(EQ_KIND_NAME[k]())}</option>`).join('')}</select>`; // TILES1-CORE: Lay Tile's kind
   // General who/sub target picker (2026-09-30, replaces every action's own bespoke target
   // vocabulary — see the long comment above ACTION_DEFS). `who` is always offered whenever an
   // action lists it; `sub` only renders once `who` isn't 'self' (a lone target has no sub-pick).
@@ -57075,7 +57078,7 @@ function ui9TrapLaid(ev){
     el.querySelectorAll('.ab-w2.ab-trap').forEach(x=>{ try{ x.style.transition = 'opacity .3s ease'; x.style.opacity = '0'; setTimeout(()=> x.remove(), 340); }catch(e){} }); }catch(e){}
 }
 function vis5HzArm(ev){
-  try{ const m = matchState; if(!m || !ev || !(ev.n > 0)) return; const k = ev.pid + ':s' + ev.slot; m.vis5Hz = m.vis5Hz || {};
+  try{ const m = matchState; if(!m || !ev || !(ev.n > 0) || (ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))) return; // + a hidden trap stays hidden (TILES1-CORE) const k = ev.pid + ':s' + ev.slot; m.vis5Hz = m.vis5Hz || {};
     const e = m.vis5Hz[k] || (m.vis5Hz[k] = {h: {}, t: 0}); e.h[ev.kind] = ev.n; e.t = Date.now();
     const cell = w2CellEl(ev.pid, ev.slot); // an empty slot already drawn without its pip: put it on now (a later render draws it from the map)
     if(cell && !cell.querySelector('.w2-hazard-mark.' + ev.kind)){ cell.insertAdjacentHTML('beforeend', w2HazardMark({[ev.kind]: ev.n})); cell.classList.add('w2-hazard'); if(ev.kind === 'scorch') cell.classList.add('w2-scorch'); cell.removeAttribute('aria-hidden'); }
@@ -57120,18 +57123,24 @@ function vis5HzJolt(el, kind){
 function w2HazardMark(h){
   if(!h) return '';
   const out = [];
-  if(h.trap > 0) out.push(vis3TrapRingHTML() + `<span class="w2-hazard-mark trap" title="A trap: the next card played here takes ${h.trap} damage">🪤 ${h.trap}</span>`); // + the falling red ring (VIS3, V1)
-  if(h.scorch > 0) out.push(`<span class="w2-hazard-mark scorch" title="Burning ground: the next card played here takes ${h.scorch} fire damage">🔥 ${h.scorch}</span>`);
+  if(h.hiddenBy != null && tiles1Hidden(h.hiddenBy)) return ''; // TILES1-CORE (2026-12-13): a hidden trap (Ambush Lines) shows only to its side
+  if(h.trap > 0) out.push(vis3TrapRingHTML() + `<span class="w2-hazard-mark trap" title="${escapeAttr(EQ_FLOOR_TIP.trap({n: h.trap, once: true}))}">🪤 ${h.trap}</span>`); // + the falling red ring (VIS3, V1); TILES1-CORE: any unit that comes in springs it
+  if(h.scorch > 0) out.push(`<span class="w2-hazard-mark scorch" title="${escapeAttr(EQ_FLOOR_TIP.scorch({n: h.scorch, once: true}))}">🔥 ${h.scorch}</span>`);
   return out.join('');
 }
 // ==== Package EQ (2026-10-19, owner 21:36): the board side of equipment on the slots and the slot hazards (rules in bramblewood-engine.js,
 // the Package EQ block). eqSlotMarks draws, in each slot cell: the floor (an overlay with its icon and rounds left), a lone piece lying
 // there, the piece tucked under a unit (pulsing while it is equipping), and a hidden drop target (data-hzcell) that shows on both rows
 // while a hazard card is held (body.eq-hz-holding): drop or tap one to lay the hazard there.
-const EQ_FLOOR_ICON = {ice:'🧊', lava:'🌋', poison:'🫧', gas:'☁️', rubble:'🪨'};
-const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble')};
-const EQ_FLOOR_TIP = {ice:f=> TX('ui.eq-floor-ice', {r:f.rounds}), lava:f=> TX('ui.eq-floor-lava', {r:f.rounds, n:f.n}), poison:f=> TX('ui.eq-floor-poison', {r:f.rounds, n:f.n}),
-  gas:f=> TX('ui.eq-floor-gas', {r:f.rounds, n:f.n}), rubble:f=> TX('ui.eq-floor-rubble', {r:f.rounds})};
+// TILES1-CORE (2026-12-13): the floors are tiles (engine TILE_KINDS). One icon, name and rule per kind; the tip is the rule plus the time left
+// ("{r} rounds left", or "all fight" for a field's tile). Lava reads Hot Coal, Poison Floor reads Poison Pool (the stored kinds keep their names).
+const EQ_FLOOR_ICON = {ice:'🧊', lava:'🔥', poison:'🫧', gas:'☁️', rubble:'🪨', trap:'🪤', scorch:'🔥', deepWater:'🌊', mud:'🟤', highGround:'⛰️', spores:'🍄', camouflage:'🌿', stage:'🎭'};
+const TILES1_KEY = {deepWater:'deep-water', highGround:'high-ground'}; // the kinds whose TX key part is not the kind
+const EQ_KIND_NAME = {}, EQ_FLOOR_TIP = {};
+Object.keys(EQ_FLOOR_ICON).forEach(k=>{ const key = TILES1_KEY[k] || k;
+  EQ_KIND_NAME[k] = ()=> TX(k === 'scorch' ? 'ui.eq-kind-lava' : ['ice', 'lava', 'poison', 'gas', 'rubble'].includes(k) ? 'ui.eq-kind-' + k : 'ui.tiles1-kind-' + key);
+  EQ_FLOOR_TIP[k] = f=> TX('ui.eq-floor-' + key, {n:f.n}) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
+function tiles1Hidden(by){ const m = matchState; return by != null && !!m && by !== viewerHandPid(m); } // a hidden tile (Ambush Lines): only the side that laid it sees it
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};
 function eqIsHazardDef(d){ return !!(d && d.cardType === 'spell' && d.hazard); }
@@ -57144,7 +57153,7 @@ function eqSlotMarks(pid, sl, c){
   const m = matchState; if(!m || !m.engine || !m.engine.floorAt) return '';
   const defs = getCardDefs(), pl = m.players[pid]; let out = '';
   const f = m.engine.floorAt(pid, sl);
-  if(f) out += `<span class="eq-floor eq-floor-${f.kind}" title="${escapeAttr((EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f))}">${EQ_FLOOR_ICON[f.kind] || '⚠️'}<small>${f.rounds}</small></span>`;
+  if(f && !f.once && !(f.hidden && tiles1Hidden(f.by))) out += `<span class="eq-floor eq-floor-${f.kind}" title="${escapeAttr((EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f))}">${EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count
   const lone = m.engine.loneEquipAt ? m.engine.loneEquipAt(pl, sl) : null;
   if(lone){ const d = defs[lone.defId] || {}, mx = eq2DurMax(lone.defId), du = lone.dur != null ? lone.dur : mx; out += `<span class="eq-lone" title="${escapeAttr(TX('ui.eq-lone-tip', {name: d.name || lone.defId}) + ' ' + TX('ui.eq2-dur', {n: du, max: mx}))}">${d.icon || '⚒️'}${eq2PipsHTML(du, mx)}</span>`; } // + its durability (EQ2, 2026-10-24)
   if(c) out += eq2MarksHTML(pid, c); // 2026-10-24 (package EQ2): the carried piece with its durability pips, the Health bar, the Parasite (was the piece alone, read off the live unit)
@@ -57163,11 +57172,13 @@ function eqLogText(ev, nm){
     case 'equipReady': return {cls:'gold', text: TX('ui.eq-log-equip-ready', {unit: nm(ev.defId), item: nm(ev.equipDefId), a: ev.attack, h: ev.health})};
     case 'equipLaid': return {cls:'', text: TX('ui.eq-log-laid', {side: sideLabel(ev.side), item: nm(ev.equipDefId)})};
     case 'equipDrop': return {cls:'', text: TX('ui.eq-log-drop', {item: nm(ev.equipDefId), unit: nm(ev.fromDefId)})};
-    case 'floorSet': return {cls:'', text: TX('ui.eq-log-floor-set', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)(), r: ev.rounds})};
-    case 'floorTick': return ev.dmg != null ? {cls:'', text: TX('ui.eq-log-tick-dmg', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', unit: nm(ev.defId), n: ev.dmg, kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()})}
-      : {cls:'poison', text: TX('ui.eq-log-tick-poison', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', unit: nm(ev.defId), n: ev.poison || ev.bleed || 0, kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()})};
+    case 'floorSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : {cls:'', text: TX(ev.rounds == null ? 'ui.tiles1-log-set-all' : 'ui.eq-log-floor-set', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)(), r: ev.rounds})};
+    case 'floorTick': { const k = {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', unit: nm(ev.defId), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()};
+      if(ev.action === 'status') return {cls:'', text: TX(ev.status === 'wet' ? 'ui.tiles1-log-wet' : 'ui.tiles1-log-confused', k)}; // TILES1-CORE: Deep Water's Wet, the spores' Confused
+      if(ev.action === 'wait') return {cls:'', text: TX('ui.tiles1-log-wait', Object.assign(k, {n: ev.wait}))}; // TILES1-CORE: Mud
+      return ev.dmg != null ? {cls:'', text: TX('ui.eq-log-tick-dmg', Object.assign(k, {n: ev.dmg}))} : {cls:'poison', text: TX('ui.eq-log-tick-poison', Object.assign(k, {n: ev.poison || ev.bleed || 0}))}; }
     case 'floorSlide': return {cls:'', text: TX('ui.eq-log-slide', {unit: nm(ev.defId)})};
-    case 'floorEnd': return {cls:'', text: TX('ui.eq-log-end', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()})};
+    case 'floorEnd': return {cls:'', text: TX(ev.why === 'wind' ? 'ui.tiles1-log-wind' : 'ui.eq-log-end', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()})}; // + a strong wind (TILES1-CORE)
   }
   return null;
 }
@@ -57176,7 +57187,12 @@ function eqVfx(ev){
   else if(ev.type === 'floorTick' && ev.dmg > 0){ const el = boardCardEl(ev.uid); if(el) dnFloat(el, ev.dmg, {type: ev.dmgType, mods: ev.mods}); } /* DN2 */
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
+  // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
+  else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff'); }
+  else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); }
+  else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }
+function tiles1UnitAt(pid, slot){ const m = matchState, pl = m && m.players && m.players[pid]; if(!pl || !pl.row) return null; return [...pl.row.left, ...pl.row.center, ...pl.row.right].find(c=> c && !c.gap && c.hp > 0 && c.slot === slot) || null; }
 // Holding a hazard card (pressed, dragged or tapped to arm): every cell of both rows becomes a drop target.
 function eqHeldHazardUid(){
   const m = matchState; if(!m || m.over || m.resolving) return null; const pl = m.players && m.players[viewerHandPid(m)]; if(!pl) return null; const defs = getCardDefs();
@@ -57211,6 +57227,12 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .eq-floor-poison{background:linear-gradient(180deg, rgba(110,210,90,.1), rgba(80,170,60,.6));}
   .board-card .eq-floor-gas{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(210,225,100,.45), rgba(170,190,70,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
   .eq-floor-rubble{background:linear-gradient(180deg, rgba(150,130,105,.25), rgba(110,92,70,.8));}
+  .eq-floor-deepWater{background:linear-gradient(180deg, rgba(70,140,230,.15), rgba(30,90,200,.7));} /* TILES1-CORE (2026-12-13): the new tiles' slot tints, until their pictures (art workflow) */
+  .eq-floor-mud{background:linear-gradient(180deg, rgba(140,100,60,.15), rgba(105,72,40,.75));}
+  .eq-floor-highGround{background:linear-gradient(180deg, rgba(170,180,150,.15), rgba(125,135,105,.7));}
+  .board-card .eq-floor-spores{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(200,150,230,.45), rgba(170,120,210,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
+  .eq-floor-camouflage{background:linear-gradient(180deg, rgba(90,160,80,.12), rgba(55,120,50,.65));}
+  .eq-floor-stage{background:linear-gradient(180deg, rgba(230,170,80,.12), rgba(170,60,50,.65));}
   @keyframes eqLava{from{filter:brightness(.9);} to{filter:brightness(1.25);}}
   .board-card .eq-lone{position:absolute; left:50%; bottom:30%; transform:translateX(-50%); font-size:20px; visibility:visible; z-index:2; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .board-card .eq-under{position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-size:13px; line-height:16px; padding:0 4px; border-radius:8px; background:rgba(45,32,20,.88); border:1px solid rgba(255,214,140,.6); visibility:visible; z-index:4;}
@@ -57860,8 +57882,9 @@ function w2LogText(ev, nm){
   switch(ev.type){
     case 'toxinTick': return {cls:'poison', text:`☣️ ${nm(ev.defId)} takes ${dnLogNum(ev.dmg, ev)} from Toxin.`};
     case 'strangleTick': return {cls:'', text:`🪢 ${nm(ev.defId)} is squeezed for ${dnLogNum(ev.dmg, ev)}.`};
-    case 'hazardSet': return {cls:'', text: ev.kind === 'trap' ? `${nm(ev.srcDefId)} sets a trap 🪤 (${ev.n}) on the empty slot facing it.` : `🔥 The ground burns where ${nm(ev.srcDefId)} made its kill (${ev.n} to the next card played there).`};
-    case 'hazardSprung': return {cls:'', text: ev.kind === 'trap' ? `🪤 Snap! ${nm(ev.defId)} steps into a trap (${dnLogNum(ev.dmg, ev)}).` : `🔥 ${nm(ev.defId)} is played onto burning ground (${dnLogNum(ev.dmg, ev)}).`};
+    // TILES1-CORE (2026-12-13): a trap springs on any unit that comes in now (moved too), not only a card played there; texts in the packs
+    case 'hazardSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : {cls:'', text: ev.kind === 'trap' ? TX('ui.tiles1-log-trap-set', {who: ev.srcDefId ? nm(ev.srcDefId) : sideLabel(ev.side), n: ev.n}) : TX('ui.tiles1-log-scorch-set', {unit: nm(ev.srcDefId), n: ev.n})};
+    case 'hazardSprung': return {cls:'', text: TX(ev.kind === 'trap' ? 'ui.tiles1-log-trap-sprung' : 'ui.tiles1-log-scorch-sprung', {unit: nm(ev.defId), dmg: dnLogNum(ev.dmg, ev)})};
     case 'poisonGas': return {cls:'poison', text:`😷 ${nm(ev.defId)} lets out a poison gas: ${ev.hits.length} enemy unit${ev.hits.length === 1 ? '' : 's'} +${ev.n} ☠.`};
     case 'absoluteZero': return {cls:'', text:`🧊 Absolute Zero! ${nm(ev.defId)} freezes ${ev.hits.length} enemy unit${ev.hits.length === 1 ? '' : 's'} for the round.`};
     case 'nova': return {cls:'', text:`🔮 ${nm(ev.defId)} bursts into a Nova: ${ev.n} magic damage to every enemy unit.`};
@@ -57912,7 +57935,7 @@ function w2SkillVfx(ev){
       snd('bubble'); try{ dnFloat(el, ev.dmg, {type:'poison', mods: ev.mods, cls:'poison-tick'}); }catch(e){} /* DN2 */ if(el){ try{ shakeEl(el); tintPulse(el, 'poison-tint-pulse'); }catch(e){} } try{ updateCardHpDisplay(ev.uid); }catch(e){} break; }
     case 'strangleTick': { const el = boardCardEl(ev.uid), rc = rcOf(ev.uid); snd('strangleTone'); if(rc) rc.hp = Math.max(0, rc.hp - (ev.dmg||0));
       try{ dnFloat(el, ev.dmg, {type:'strangle', mods: ev.mods}); }catch(e){} if(el && fx()) F.squeeze(el); /* DN2 */ try{ updateCardHpDisplay(ev.uid); }catch(e){} break; }
-    case 'hazardSet': snd(ev.kind === 'trap' ? 'swipeTone' : 'burnAway'); vis5HzArm(ev); let ui9Snapped = false; if(ev.kind === 'trap'){ ui9TrapLaid(ev); if(fx('low')){ let c0 = w2CellEl(ev.pid, ev.slot); if(!c0){ const mk = document.querySelector('#battlefieldEl .w2-hazard-mark.trap'); c0 = mk && mk.parentElement; } if(c0) ui9Snapped = !!ui9TrapSnap(c0); } } /* UI9 (BB2): the closing plays as the trap is laid (the CPU's card often steps on the slot within half a second) */ w2Later(480, ()=>{ const c = w2CellEl(ev.pid, ev.slot); if(c && fx('low')){ F.trapSet(c, {kind: ev.kind}); if(ev.kind === 'trap' && !ui9Snapped) ui9TrapSnap(c); } }); break; // + VIS5 (L4): the pip is armed in the replay, and stays until the card steps on it
+    case 'hazardSet': if(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1)) break; /* TILES1-CORE: a hidden trap is laid unseen */ snd(ev.kind === 'trap' ? 'swipeTone' : 'burnAway'); vis5HzArm(ev); let ui9Snapped = false; if(ev.kind === 'trap'){ ui9TrapLaid(ev); if(fx('low')){ let c0 = w2CellEl(ev.pid, ev.slot); if(!c0){ const mk = document.querySelector('#battlefieldEl .w2-hazard-mark.trap'); c0 = mk && mk.parentElement; } if(c0) ui9Snapped = !!ui9TrapSnap(c0); } } /* UI9 (BB2): the closing plays as the trap is laid (the CPU's card often steps on the slot within half a second) */ w2Later(480, ()=>{ const c = w2CellEl(ev.pid, ev.slot); if(c && fx('low')){ F.trapSet(c, {kind: ev.kind}); if(ev.kind === 'trap' && !ui9Snapped) ui9TrapSnap(c); } }); break; // + VIS5 (L4): the pip is armed in the replay, and stays until the card steps on it
     case 'hazardSprung': w2Later(560, ()=> vis5HzSprung(ev)); break; // VIS5 (L4, 2026-10-28): the card played onto it jumps and reels, a number flies from it (was a 3 px shake, and nothing if the card had not landed yet)
     case 'poisonGas': { const els = (ev.hits||[]).map(u=>{ const rc = rcOf(u); if(rc) rc.poison = (rc.poison||0) + (ev.n||0); return boardCardEl(u); }).filter(Boolean);
       w2Later(m.replayRows ? 0 : 420, ()=>{ const now = (ev.hits||[]).map(u=> boardCardEl(u)).filter(Boolean); now.forEach(el=> fl(el, `+${ev.n}☠`, 'poison')); if(fx()) F.gasCloud(now); (ev.hits||[]).forEach(refresh); snd('poisonApply'); }); void els; break; }
