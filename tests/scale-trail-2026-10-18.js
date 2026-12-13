@@ -50,7 +50,8 @@ T.DRAGON_SCALE_NODES.forEach(s=>{ const m = MAPS.find(x=> x.id === s.map), node 
   ok(m && s.hint.includes(m.name), `1. ${s.key}'s hint names its map (${m && m.name})`);
   ok(node && !s.hint.includes(node.name), `1. ${s.key}'s hint doesn't give away the fight (${node && node.name})`);
   ok(!/Ashen Peak/.test(s.line + s.hint), `1. ${s.key} doesn't say Ashen Peak`); });
-ok(MAPS.find(m=> m.id === 'm3').name === 'Ashen Spurn' && T.DRAGON_SCALE_NODES.find(s=> s.map === 'm3').line.includes('Ashen Spurn'), '1. the Map 19 scale says Ashen Spurn');
+// 2026-12-13 (CONSIST1): MAPS3 renamed the Ashen Spurn to the Ashen Slopes (Map 39); the scale's line and hint name the map as it is now (was the literal 'Ashen Spurn')
+{ const m3 = MAPS.find(m=> m.id === 'm3'), sc = T.DRAGON_SCALE_NODES.find(s=> s.map === 'm3'); ok(m3.name === 'Ashen Slopes' && sc.line.includes(m3.name) && sc.hint.startsWith(m3.name) && !/Ashen Spurn/.test(sc.line + sc.hint), '1. the Ashen Slopes scale names its map (was the Ashen Spurn)'); }
 ok(!/Inventory keeps a journal/.test(src), '1. the stale "the Inventory keeps a journal" comment is gone');
 
 // 2. finding scales, the finale and its reward

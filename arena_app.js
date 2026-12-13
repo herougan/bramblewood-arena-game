@@ -51815,7 +51815,7 @@ const AVATAR_CHARACTERS = [
   {id:'hummingbird', name:'Hummingbird', emoji:'🐦'},
   {id:'mouse', name:'Mouse', emoji:'🐭'},
   {id:'fox', name:'Fox', emoji:'🦊', unlockHint:'Clear the Wolfsbane Tundra', unlocked:()=> conquestMapCleared('m6')},
-  {id:'hedgehog', name:'Hedgehog', emoji:'🦔', unlockHint:'Clear Ashen Spurn', unlocked:()=> conquestMapCleared('m3')}, // 2026-10-18: hint used the old map name (The Ashen Peak, renamed 2026-10-12)
+  {id:'hedgehog', name:'Hedgehog', emoji:'🦔', unlockHint:'Clear the Ashen Slopes', unlocked:()=> conquestMapCleared('m3')}, // 2026-12-13 (CONSIST1): the map's name since MAPS3 (was Ashen Spurn); 2026-10-18: hint used the old map name (The Ashen Peak, renamed 2026-10-12)
   {id:'dragon', name:'Dragon', emoji:'🐉', unlockHint:'Clear The Sundered Peak', unlocked:()=> conquestMapCleared('m11')}, // 2026-10-18: the campaign now runs past Map 20 (to Goldfeather Keep), so the hint names the map that actually unlocks it
 ];
 const AVATAR_COLORS = [
@@ -61518,10 +61518,10 @@ const DRAGON_SCALE_NODES = [
   {map:'m4', key:'8-7', line:'Under the Roost. The bats will not sleep anywhere near it.',
     hint:'Caves & Alcoves. Look up: whatever the bats are afraid of hangs above them.'},
   {map:'mr', key:'13-7', line:'The King-Maker kept one in his hoard. He says a dragon paid him with it, for directions.',
-    hint:'The Redwood Deep. A fox who calls himself a king sits on a hoard. Beat him well and he may show it.'},
-  // 2026-10-18 (R2): Map 19 is the Ashen Spurn now (renamed from the Ashen Peak)
-  {map:'m3', key:'19-5', line:'High on the Ashen Spurn, a scale fused to the stone, pointing north.',
-    hint:'Ashen Spurn. The sentinel on the high ground guards more than the road.'},
+    hint:'Redwood Giants. A fox who calls himself a king sits on a hoard. Beat him well and he may show it.'}, // 2026-12-13 (CONSIST1): the map's name since MAPS3 (was The Redwood Deep)
+  // 2026-12-13 (CONSIST1): the Ashen Slopes since MAPS3 (Map 39; was the Ashen Spurn); 2026-10-18 (R2): Map 19 is the Ashen Spurn now (renamed from the Ashen Peak)
+  {map:'m3', key:'19-5', line:'High on the Ashen Slopes, a scale fused to the stone, pointing north.',
+    hint:'Ashen Slopes. The sentinel on the high ground guards more than the road.'},
   {map:'my', key:'14-A-4', line:'In the Canopy the mandrills drum around one like a holy thing.',
     hint:'The Canopy. Follow the drumming.'},
   {map:'m9', key:'19-A-9', line:'In the Foundry slag: a scale the furnace could not melt.',
