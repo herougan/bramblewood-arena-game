@@ -770,7 +770,7 @@ const PASSIVE_DEFS = [
   // that dmgType, both, or neither.
   {key:'decay', category:'passive', label:'Decay', kind:'number', min:0, desc:v=>`Every landed attack adds ${v} Decay.`},
   {key:'armor', category:'passive', label:'Armor', kind:'number', min:0, desc:v=>`Takes ${v} less damage from every hit (never below 0).`},
-  {key:'counterattack', category:'passive', label:'Counterattack', kind:'boolean', desc:()=> TX('ui.sk-counterattack')}, // SKN1 (2026-11-16, owner workbook note 11-16): swings only with no enemy facing it
+  {key:'counterattack', category:'passive', label:'Counterattack', kind:'boolean', desc:()=> TX('ui.sk-counterattack')}, // SKN1 (2026-11-16, owner workbook note 11-16): swings only with no enemy facing it; SKNEW2 (2026-12-13): once a round, at the melee attacker
   {key:'spiteful', category:'passive', label:'Spiteful', kind:'number', min:0, desc:v=>`Whatever enemy unit damages it, by attack, arrow or skill, takes ${v} damage back.`},
   {key:'thorns', category:'passive', label:'Thorns', kind:'number', min:0, desc:v=>`Melee attackers take ${v} damage back, every time.`},
   // 2026-09-21 redesign, per explicit user spec: Swipe is now a flag, not a count. It hits the
@@ -2264,8 +2264,9 @@ SKILL_ICON.warningColours = '🐸';
 PASSIVE_DEFS.push(
   {key:'wound', category:'passive', label:TX('ui.skn-wound'), kind:'number', min:1, defaultValue:1, desc:v=>{ const n = numOr(v, 1); return TX('ui.sk-wound', {n, s: n === 1 ? '' : 's'}); }, codexNote:TX('ui.sk-wound-codex')},
   {key:'crack', category:'passive', label:TX('ui.skn-crack'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-crack', {n: numOr(v, 1)}), codexNote:TX('ui.sk-crack-codex')},
-  {key:'excavate', category:'passive', label:`⬆️ ${TX('ui.skn-excavate')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-excavate', {n: numOr(v, 1)}), codexNote:TX('ui.sk-excavate-codex')});
-Object.assign(SKILL_ICON, {wound:'🩹', crack:'🔨', excavate:'🦴'});
+  // SKNEW2 (2026-12-13, SKMAP2-1 a): Excavate N draws a Fossil card (else a card from the discard); MAPORDER1-E's rule is Unearth N (its kind {kind: raise}, the SKNEW2 block)
+  {key:'excavate', category:'passive', label:`⬆️ ${TX('ui.skn-excavate')}`, kind:'number', min:1, defaultValue:1, desc:v=> numOr(v, 1) === 1 ? TX('ui.sk-excavate-1') : TX('ui.sk-excavate', {n: numOr(v, 1)}), codexNote:TX('ui.sk-excavate-codex')});
+Object.assign(SKILL_ICON, {wound:'🩹', crack:'🔨', excavate:'⛏️' /* SKNEW2: the Fossil bone is Unearth's */});
 // 2026-12-02 (ENG1202; rules in bramblewood-engine.js: the prepare action, hugeTailOf; prices in canonical/skill-costs.json): ⬆️ Prepare N (PREPARE1),
 // Huge (HUGE1, a drawback priced -1: two slots on an open board, one unit).
 PASSIVE_DEFS.push(
@@ -3354,7 +3355,7 @@ function waveParts(v, e){
 const SKILL_TEXT = {
   poison: v=> TX('ui.eng33-venomous', {n: v}) /* ENG33 */, decay: v=> `Its hits add ${v} Decay.`, bleed: v=> TX('ui.eng34-bleed', {n: v}) /* ENG34 */, corrode: v=> TX('ui.cards1-corrode', {n: v}) /* CARDS1 (2026-11-24): ENG16 made Corrode refresh, it no longer stacks; was `Its hits add ${v} Corrode.` */,
   armor: v=> `Takes ${v} less damage from every hit.`,
-  counterattack: ()=> TX('ui.sk-counterattack'), // SKN1 (2026-11-16): it hits the unit facing it, not the attacker; swings only with no enemy facing it
+  counterattack: ()=> TX('ui.sk-counterattack'), // SKN1 (2026-11-16): swings only with no enemy facing it; SKNEW2 (2026-12-13, SKMAP2-1 a): once a round it strikes the melee attacker back (was: the unit facing it, every hit)
   spiteful: v=> `Deal ${v} damage back to any enemy that damages it.`,
   thorns: v=> `Melee attackers take ${v} damage.`,
   fork: ()=> TX('ui.eng9-fork'), // 2026-10-17; 2026-10-18 (package D): terse; 2026-10-26 (ENG9, owner G2): "Strikes up to 2 adjacent enemies in front of this unit"
@@ -3782,6 +3783,36 @@ PASSIVE_DEFS.push({key:'ink', category:'passive', label:TX('ui.skn-ink'), kind:'
 syncLateSkillDefs();
 Object.assign(SKILL_TEXT, {sonar: ()=> TX('ui.sk-echolocation'), ink: ()=> TX('ui.sk-ink')});
 Object.assign(SKILL_ICON, {ink:'🦑'});
+// ==== SKNEW2 (2026-12-13, decision SKMAP2-1 a: the owner's Maps 0-40 table, docs/design/skmap2-2026-12-13.md on batch-1023e). Rules in bramblewood-engine.js
+// (Package SKNEW2), kinds in canonical/skill-params.json (Cleave {form: wide} = Sweep, Excavate {kind: raise} = Unearth), prices in canonical/skill-costs.json.
+// New rows: Wet, Sweep, Unearth (MAPORDER1-E's Excavate). Changed: Excavate (draws a Fossil card; its row above), Counterattack (once a round, at the melee
+// attacker; its text), Blind (a listed skill again: Blind N, sure; was the retired Blinding). Fragile is Embrittle {when: hit} under its own name; the old
+// self-drawback Fragile (on no card) reads Frail. Bludgeon, Immolation, Dry, Stampede and Recoil were listed already.
+const sknew2N = (k, v)=> numOr(v, 1) === 1 ? TX('ui.sk-' + k + '-1') : TX('ui.sk-' + k, {n: numOr(v, 1)});
+PASSIVE_DEFS.push(
+  {key:'wet', category:'passive', label:TX('ui.skn-wet'), kind:'boolean', desc:()=> TX('ui.sk-wet'), codexNote:TX('ui.sk-wet-codex')},
+  {key:'sweepWide', category:'passive', label:TX('ui.skn-sweep'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-sweep', {n: numOr(v, 1)}), codexNote:TX('ui.sk-sweep-codex'), get:e=> e.sweepWide ? numOr(e.sweepWide, 1) : undefined},
+  {key:'unearth', category:'passive', label:`⬆️ ${TX('ui.skn-unearth')}`, kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-unearth', {n: numOr(v, 1)}), codexNote:TX('ui.sk-unearth-codex'), get:e=> e.unearth ? numOr(e.unearth, 1) : undefined});
+[PASSIVE_DEFS, SKILL_DEFS].forEach(list=> sk1Patch(list, 'brittleHit', {label:TX('ui.skn-fragile')})); // Fragile: Embrittle {when: hit}, its text unchanged (ui.sk-brittle)
+sk1Patch(PASSIVE_DEFS, 'fragile', {label:TX('ui.skn-frail')}); // the self-drawback (always takes double, on no card): its own name, so the Codex keeps two entries
+sk1Patch(SKILL_DEFS, 'blind', {label:TX('ui.skn-blind'), kind:'number', min:1, defaultValue:1, placeholders:undefined, desc:v=> sknew2N('blind', v), codexNote:TX('ui.sk-blind-codex'),
+  get:e=> !e.blind ? undefined : typeof e.blind === 'object' ? [e.blind.chance, e.blind.duration] /* an old Blinding */ : numOr(e.blind, 1),
+  apply:(e, v)=>{ const n = Math.round(Number(Array.isArray(v) ? v[1] : v)); if(n > 0) e.blind = n; }});
+syncLateSkillDefs();
+Object.assign(SKILL_TEXT, {wet: ()=> TX('ui.sk-wet'), sweepWide: v=> TX('ui.sk-sweep', {n: numOr(v, 1)}), unearth: v=> TX('ui.sk-unearth', {n: numOr(v, 1)}),
+  blind: v=> Array.isArray(v) ? procSkillText('Blind the target')(v) : sknew2N('blind', v)});
+Object.assign(SKILL_ICON, {wet:'💧', sweepWide:'🧹', unearth:'🦴', blind:'🙈'});
+// the board: Sweep's call-out on the attacker (its hits play as Earthquake's jolts: quake), Excavate's dig (the card it found, or nothing); their log lines
+function sknew2LogText(ev, nm){
+  if(!ev || ev.type !== 'statusFx') return null;
+  if(ev.kind === 'sweepWide') return {cls:'', text:TX('ui.sknew2-log-sweep', {name: nm(ev.attDefId)})};
+  if(ev.kind === 'excavate') return {cls:'', text: ev.from === 'none' ? TX('ui.sknew2-log-excavate-none', {name: nm(ev.attDefId)}) : sknew2Mine(ev) ? TX('ui.sknew2-log-excavate', {name: nm(ev.attDefId), card: nm(ev.drewDefId)}) : TX('ui.sknew2-log-excavate-foe', {name: nm(ev.attDefId)})};
+  return null; }
+function sknew2Mine(ev){ try{ const m = matchState; return !!m && ev.side === (viewerHandPid(m) === 2 ? 'B' : 'A'); }catch(e){ return false; } } // the card a foe dug up stays hidden
+function sknew2Vfx(ev){
+  if(!ev || !matchState || ev.type !== 'statusFx' || (ev.kind !== 'sweepWide' && ev.kind !== 'excavate')) return; const el = boardCardEl(ev.attUid); if(!el) return;
+  if(ev.kind === 'sweepWide'){ try{ floatText(el, '🧹 ' + TX('ui.skn-sweep') + '!', 'quick'); SoundKit.sweepTone(); }catch(e){} return; }
+  try{ floatText(el, ev.from === 'none' ? '⛏️ …' : '⛏️ ' + (ev.from === 'deck' ? '🦴 ' : '') + (sknew2Mine(ev) ? cardName(ev.drewDefId) : '+1 🂠'), 'buff'); SoundKit.excavateDig && SoundKit.excavateDig(); }catch(e){} }
 Object.assign(SKILL_TEXT, {mimic: ()=> TX('ui.sk-mimic')}); // Package MT (2026-10-21): Mimic's card line
 // Package EV (2026-10-21): the Evolute, Stem and Chrysalis card lines
 Object.assign(SKILL_TEXT, {evolute: ()=> TX('ui.sk-evolute'), evoluteAlpha: ()=> TX('ui.sk-evolute-alpha'), evoluteOmega: ()=> TX('ui.sk-evolute-omega'), stem: ()=> TX('ui.sk-stem'),
@@ -10754,9 +10785,9 @@ function eng28GenericPips(e, out, bopts, n1){
 // was Ready, Devour once it ate. A condition skill is faded until its condition holds and lit while it does (Rage, Desperado, Chilli, Shell, Carnage), a
 // Ready-only skill is faded while the unit still waits, and a count sits on the pip's corner (Carnage kills, Swarm bonus). Display only: nothing here reads
 // or writes a rule. Outside a fight (hand, Codex, detail) the pips stay as they were.
-const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny' /* BLOOM2 (2026-12-12): Tiny only matters as it is played */,
+const PIPS2_ARRIVAL = new Set(['gash', 'prepare', 'excavate', 'unearth' /* SKNEW2 (2026-12-13) */, 'earthquake', 'rainmaker', 'offspring', 'brood', 'mimic', 'tiny' /* BLOOM2 (2026-12-12): Tiny only matters as it is played */,
   'dart', 'poisonDart', 'iceDart', 'fireDart', 'serratedDart', 'injured' /* SKNEW1 (2026-12-12): one shot / its cost as it is played */]);
-const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder',
+const PIPS2_READY_ONLY = new Set(['snipe', 'bola', 'poisonPowder', 'paralysisPowder', 'sleepPowder', 'counterattack' /* SKNEW2 (2026-12-13): it strikes back only while Ready */,
   'blast', 'fireBlast', 'waterBlast', 'poisonBlast', 'shockBlast', 'serratedArrow', 'poisonArrow', 'harden', 'embolden', 'enfeeble', 'brittle', 'haste' /* SKNEW1 (2026-12-12): while Ready (the TOKSK1 forms every turn) */]);
 // PIPS3 (2026-12-11, owner 12-11 13:15: "1. Pips become grey and fade out -> used 2. Pips fade out after play -> not relevant to map at the moment 3. Fade out is
 // cascading, one by one, not at once"): a board pip that is spent for the rest of the fight (PIPS3_SPENT) turns grey, holds, then fades and leaves; a pip whose skill
@@ -53461,6 +53492,7 @@ function logText(ev){
   { const g = giLogText(ev, nm); if(g) return g; } // package GI skills and fields (2026-10-19)
   { const k = sk1LogText(ev, nm); if(k) return k; }
   { const k = sknew1LogText(ev, nm); if(k) return k; } // SKNEW1 (2026-12-12)
+  { const k = sknew2LogText(ev, nm); if(k) return k; } // SKNEW2 (2026-12-13): Sweep, Excavate
   { const k27 = eng27LogText(ev, nm); if(k27) return k27; } // ENG27 (2026-11-06)
   if(ev.type === 'mimic') return {cls:'', text:TX('ui.log-mimic', {name: nm(ev.fromDefId || ev.defId), ally: nm(ev.allyDefId), atk: ev.atk, hp: ev.maxHp})}; // Package MT (2026-10-21)
   if(ev.type === 'evolve') return {cls:'gold', text:TX('ui.log-evolve', {name: nm(ev.defId), base: nm(ev.fromDefId), atk: ev.atk, hp: ev.hp})}; // Package EV (2026-10-21) // package SK1 skills (2026-10-19)
@@ -58405,7 +58437,7 @@ function fx10Vfx(ev){
 // kind: the pip ([data-sk] key or a selector), the colour (ring, flash), the cue and when it plays (ms in)
 const FX1206 = {
   forge:    {sk:['forgeWeapon', '.ab-trig'], c:'#ffb070', cue:'forgeRing', at:200},
-  excavate: {sk:['excavate'], c:'#e2cf9f', cue:'fossilDig', at:0},
+  excavate: {sk:['unearth', 'excavate'], c:'#e2cf9f', cue:'fossilDig', at:0}, // SKNEW2 (2026-12-13): the Fossils rising are Unearth's now (MAPORDER1-E's Excavate)
   skyfall:  {sk:['skyfall', '.ab-trig'], c:'#d9c7a8', cue:'skyWhistle', at:0},
   kinRally: {sk:['kinRally'], c:'#ffd27a', cue:'kinHorn', at:280},
   armourer: {sk:['armourer'], c:'#d6e6f2', cue:'armourTing', at:280},
@@ -59096,6 +59128,7 @@ function renderVfxForEvent(ev){
   try{ field3Vfx(ev); }catch(e){} // FIELD3 (2026-12-01): Funky Spores' warp and poison, Icefall
   try{ sk1Vfx(ev); }catch(e){} // package SK1 skills (2026-10-19)
   try{ sknew1Vfx(ev); }catch(e){} // SKNEW1 (2026-12-12): Haste, Temper, Sharpen, Endurance, Hibernate's waking, a Dart's flight
+  try{ sknew2Vfx(ev); }catch(e){} // SKNEW2 (2026-12-13): Sweep's call-out, Excavate's dig
   try{ eng27Vfx(ev); }catch(e){} // ENG27 (2026-11-06)
   try{ eqVfx(ev); }catch(e){} // package EQ (2026-10-19)
   try{ eq2Vfx(ev); }catch(e){} // package EQ2 (2026-10-24)

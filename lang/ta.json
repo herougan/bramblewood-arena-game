@@ -5532,5 +5532,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "புகையில், அவற்றின் மீதான எதிரி அடிகள் 2-இல் 1 தவறும். எதிரொலி இடமறிதலும் உறுதித் தாக்கும் ஊடுருவிப் பார்க்கும்.",
  "{name} is hidden in ink.": "{name} மையில் மறைந்தது.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "இருள், குருடு, புகை, மூடுபனி இதைத் தவறச் செய்யாது. எதிரே உள்ள மறைவு எதிரி கடக்க முடியாது.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த முறை வரை புகையில் மறையும்."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த முறை வரை புகையில் மறையும்.",
+ "Unearth": "தோண்டியெடு",
+ "Frail": "நலிந்தது",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "இதன் தாக்குதல்கள் இலக்கை நனைக்கும்: அதிர்ச்சி +1 தரும், நெருப்பு அதை எரிக்காமல் உலர்த்தும்.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "நெருப்பு அல்லது வறண்ட வானிலை வரை நனைவு நீடிக்கும். நனைந்த அலகின் மீதான அதிர்ச்சி அருகிலுள்ள நனைந்தவற்றுக்கும் தாவும்.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "இதன் வீச்சு இலக்கின் வரிசையிலுள்ள மற்ற ஒவ்வொரு எதிரிக்கும் {n} தரும்.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "Cleave-இன் அகல வடிவம். ஒவ்வொரு தாக்கும் தனியாகத் தவறலாம், தன் தாக்கு-விளைவுகளைக் கொண்டு செல்லும்.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "விளையாடியதும், உன் தளத்திலிருந்து ஒரு புதைபடிவ அட்டையை எடு (இல்லையெனில், கழிவிலிருந்து ஒரு சீரற்ற அட்டை).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "விளையாடியதும், உன் தளத்திலிருந்து {n} புதைபடிவ அட்டைகளை எடு (இல்லையெனில், கழிவிலிருந்து சீரற்ற அட்டைகள்).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "புதைபடிவம் என்பது புதைபடிவக் குறியுள்ள அட்டை. கை நிறைந்திருந்தால், எடுத்த புதைபடிவம் 1 மரத்துக்கு எரிக்கப்படும்.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "ஒரு சுற்றுக்கு ஒருமுறை, தான் தப்பிய அருகாமைத் தாக்குநரைத் திருப்பித் தாக்கும். எதிரே எதிரி இல்லையெனில் மட்டுமே தானாகத் தாக்கும்.",
+ "Its hits Blind the target for a round (it misses half its swings).": "இதன் தாக்குதல்கள் இலக்கை ஒரு சுற்றுக்குக் குருடாக்கும் (அதன் பாதி வீச்சுகள் தவறும்).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "இதன் தாக்குதல்கள் இலக்கை {n} சுற்றுகளுக்குக் குருடாக்கும் (அதன் பாதி வீச்சுகள் தவறும்).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "கூர் உணர்வு, எதிரொலி இடமறிதல் அல்லது உறுதித் தாக்கு உள்ள அலகுகளைக் குருடாக்க முடியாது.",
+ "{name} sweeps the whole row.": "{name} முழு வரிசையையும் துடைக்கிறது.",
+ "{name} digs up {card}.": "{name} {card}-ஐத் தோண்டி எடுக்கிறது.",
+ "{name} digs up a card.": "{name} ஒரு அட்டையைத் தோண்டி எடுக்கிறது.",
+ "{name} digs, but finds nothing.": "{name} தோண்டுகிறது, ஆனால் எதுவும் கிடைக்கவில்லை."
 }

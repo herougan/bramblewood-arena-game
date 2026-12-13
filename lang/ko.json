@@ -5532,5 +5532,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "연기 속에서는 적의 공격이 2분의 1로 빗나가요. 반향정위와 필중은 꿰뚫어 봐요.",
  "{name} is hidden in ink.": "{name}이(가) 먹물 속에 숨었어요.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "어둠, 실명, 연기, 안개로 빗나가지 않아요. 맞은편의 은신 적은 지나갈 수 없어요.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "매 전투 처음 맞으면, 자신과 옆의 아군이 다음 턴까지 연기 속에 숨어요."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "매 전투 처음 맞으면, 자신과 옆의 아군이 다음 턴까지 연기 속에 숨어요.",
+ "Unearth": "파내기",
+ "Frail": "허약",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "공격이 대상을 젖게 만들어요: 전기 피해 +1, 불은 불붙이지 않고 말리기만 해요.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "젖음은 불이나 건조한 날씨까지 이어져요. 젖은 유닛의 전기는 옆의 젖은 유닛에게도 튀어요.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "공격이 대상 줄의 다른 모든 적에게도 {n} 피해를 줘요.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "베기의 넓은 형태예요. 각 타격은 따로 빗나갈 수 있고 적중 효과도 실려요.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "낼 때 덱에서 화석 카드 1장을 뽑아요 (없으면 버린 카드에서 무작위 1장).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "낼 때 덱에서 화석 카드 {n}장을 뽑아요 (없으면 버린 카드에서 무작위로).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "화석은 화석 태그가 붙은 카드예요. 손패가 가득하면 뽑은 화석은 태워져 목재 1이 돼요.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "라운드마다 한 번, 근접 공격을 받고 살아남으면 공격자에게 반격해요. 맞은편에 적이 없을 때만 스스로 공격해요.",
+ "Its hits Blind the target for a round (it misses half its swings).": "공격이 대상을 1라운드 동안 실명시켜요 (공격의 절반이 빗나가요).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "공격이 대상을 {n}라운드 동안 실명시켜요 (공격의 절반이 빗나가요).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "날카로운 감각, 반향정위, 필중을 가진 유닛은 실명되지 않아요.",
+ "{name} sweeps the whole row.": "{name}이(가) 줄 전체를 휩쓸어요.",
+ "{name} digs up {card}.": "{name}이(가) {card}을(를) 파냈어요.",
+ "{name} digs up a card.": "{name}이(가) 카드 1장을 파냈어요.",
+ "{name} digs, but finds nothing.": "{name}이(가) 땅을 팠지만 아무것도 못 찾았어요."
 }

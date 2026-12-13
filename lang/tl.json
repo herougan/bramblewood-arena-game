@@ -5530,5 +5530,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Sa Usok, sumasablay ang hampas ng kaaway sa kanila 1 sa 2. Nakakakita rito ang Ekolokasyon at Tiyak na Tama.",
  "{name} is hidden in ink.": "Nagtago si {name} sa tinta.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Hindi ito sumasablay sa Kadiliman, Pagkabulag, Usok o Ulap. Hindi makalulusot ang kaaway na Palihim sa harap nito.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Sa unang tama rito bawat laban, nagtatago ito at ang mga kakampi sa tabi sa Usok hanggang sa susunod na turno."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Sa unang tama rito bawat laban, nagtatago ito at ang mga kakampi sa tabi sa Usok hanggang sa susunod na turno.",
+ "Unearth": "Hukay-labas",
+ "Frail": "Mahina",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "Nagiging Basa ang target sa mga tama nito: +1 ang shock dito, at pinatutuyo ito ng apoy sa halip na sindihan.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "Nananatiling Basa hanggang apoy o tuyong panahon. Tumatalon din ang shock sa mga Basang yunit sa tabi.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "Tumatama rin ang hampas nito nang {n} sa bawat ibang kaaway sa hanay ng target.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "Ang malapad na anyo ng Cleave. Bawat tama ay maaaring sumablay nang sarili at dala ang mga epekto nito.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Kapag nilaro, bumunot ng Fossil na card mula sa deck mo (kung wala, isang random na card mula sa itinapon).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Kapag nilaro, bumunot ng {n} Fossil na card mula sa deck mo (kung wala, mga random na card mula sa itinapon).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Ang Fossil ay card na may Fossil na tag. Kapag puno ang kamay, sinusunog ang nabunot na Fossil para sa 1 Kahoy.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Minsan bawat round, gumaganti sa umatakeng malapitan na nalampasan nito. Kusang aatake lang kapag walang kaaway sa harap nito.",
+ "Its hits Blind the target for a round (it misses half its swings).": "Binubulag ng mga tama nito ang target nang isang round (sumasablay ang kalahati ng hampas nito).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "Binubulag ng mga tama nito ang target nang {n} round (sumasablay ang kalahati ng hampas nito).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Hindi mabubulag ang mga yunit na may Keen Sense, Ekolokasyon o Tiyak na Tama.",
+ "{name} sweeps the whole row.": "Winalis ni {name} ang buong hanay.",
+ "{name} digs up {card}.": "Nahukay ni {name} ang {card}.",
+ "{name} digs up a card.": "May nahukay na card si {name}.",
+ "{name} digs, but finds nothing.": "Naghukay si {name}, pero walang nakita."
 }

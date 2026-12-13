@@ -5531,5 +5531,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Dalam Asap, serangan musuh ke mereka meleset 1 banding 2. Ekolokasi dan Serangan Pasti bisa menembusnya.",
  "{name} is hidden in ink.": "{name} bersembunyi dalam tinta.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Kegelapan, Buta, Asap, dan Kabut tak membuatnya meleset. Musuh Siluman di depannya tak bisa lewat.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Saat pertama terkena tiap pertarungan, ia dan sekutu di sampingnya bersembunyi dalam Asap sampai giliran berikutnya."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Saat pertama terkena tiap pertarungan, ia dan sekutu di sampingnya bersembunyi dalam Asap sampai giliran berikutnya.",
+ "Unearth": "Gali Keluar",
+ "Frail": "Ringkih",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "Serangannya membuat target Basah: kejut memberi +1 padanya, dan api mengeringkannya alih-alih membakarnya.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "Basah bertahan sampai api atau cuaca kering. Kejut pada unit Basah juga melompat ke unit Basah di sebelahnya.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "Ayunannya juga memberi {n} ke setiap musuh lain di baris target.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "Bentuk lebar Cleave. Tiap serangan itu bisa meleset sendiri dan membawa efek serangannya.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Saat dimainkan, ambil kartu Fosil dari dekmu (jika tak ada, kartu acak dari buanganmu).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Saat dimainkan, ambil {n} kartu Fosil dari dekmu (jika tak ada, kartu acak dari buanganmu).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Fosil adalah kartu bertanda Fosil. Jika tangan penuh, Fosil yang diambil dibakar jadi 1 Kayu.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Sekali per ronde, membalas penyerang jarak dekat yang ia selamati. Menyerang sendiri hanya jika tak ada musuh di depannya.",
+ "Its hits Blind the target for a round (it misses half its swings).": "Serangannya membutakan target selama satu ronde (separuh ayunannya meleset).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "Serangannya membutakan target selama {n} ronde (separuh ayunannya meleset).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Unit dengan Indra Tajam, Ekolokasi, atau Serangan Pasti tak bisa dibutakan.",
+ "{name} sweeps the whole row.": "{name} menyapu seluruh baris.",
+ "{name} digs up {card}.": "{name} menggali {card}.",
+ "{name} digs up a card.": "{name} menggali sebuah kartu.",
+ "{name} digs, but finds nothing.": "{name} menggali, tapi tak menemukan apa-apa."
 }

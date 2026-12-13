@@ -5531,5 +5531,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Nel Fumo, i colpi nemici contro di loro mancano 1 su 2. Ecolocalizzazione e Colpo sicuro ci vedono attraverso.",
  "{name} is hidden in ink.": "{name} si nasconde nell'inchiostro.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Oscurità, Cecità, Fumo e Nebbia non lo fanno mai mancare. Un nemico in Furtività di fronte non passa.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Al primo colpo subito in uno scontro, lui e gli alleati accanto si nascondono nel Fumo fino al turno dopo."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Al primo colpo subito in uno scontro, lui e gli alleati accanto si nascondono nel Fumo fino al turno dopo.",
+ "Unearth": "Dissotterrare",
+ "Frail": "Gracile",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "I suoi colpi lasciano il bersaglio Bagnato: lo shock gli fa +1 e il fuoco lo asciuga invece di incendiarlo.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "Bagnato dura fino al fuoco o al tempo secco. Lo shock su un’unità Bagnata salta anche alle unità Bagnate accanto.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "Il suo colpo infligge anche {n} a ogni altro nemico nella fila del bersaglio.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "La forma ampia di Fendente. Ognuno di quei colpi può mancare da solo e porta i suoi effetti al colpo.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Quando giocata, pesca una carta Fossile dal tuo mazzo (se non c’è, una carta a caso dagli scarti).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Quando giocata, pesca {n} carte Fossile dal tuo mazzo (se non ci sono, carte a caso dagli scarti).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Un Fossile è una carta con l’etichetta Fossile. Con la mano piena, un Fossile pescato viene bruciato per 1 Legname.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Una volta per round, risponde a un attaccante in mischia a cui sopravvive. Attacca da sola solo se nessun nemico le sta di fronte.",
+ "Its hits Blind the target for a round (it misses half its swings).": "I suoi colpi accecano il bersaglio per un round (manca metà dei suoi colpi).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "I suoi colpi accecano il bersaglio per {n} round (manca metà dei suoi colpi).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Le unità con Senso acuto, Ecolocalizzazione o Colpo sicuro non possono essere accecate.",
+ "{name} sweeps the whole row.": "{name} spazza tutta la fila.",
+ "{name} digs up {card}.": "{name} dissotterra {card}.",
+ "{name} digs up a card.": "{name} dissotterra una carta.",
+ "{name} digs, but finds nothing.": "{name} scava, ma non trova nulla."
 }

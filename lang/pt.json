@@ -5531,5 +5531,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "No Fumo, os golpes inimigos contra eles falham 1 em 2. Ecolocalização e Golpe certeiro veem através.",
  "{name} is hidden in ink.": "{name} esconde-se na tinta.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Escuridão, Cegueira, Fumo e Nevoeiro nunca o fazem falhar. Um inimigo com Furtividade à frente não passa.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Ao primeiro golpe num combate, ele e os aliados ao lado escondem-se no Fumo até ao próximo turno."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Ao primeiro golpe num combate, ele e os aliados ao lado escondem-se no Fumo até ao próximo turno.",
+ "Unearth": "Desenterrar",
+ "Frail": "Débil",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "Seus golpes deixam o alvo Molhado: choque causa +1 nele, e o fogo o seca em vez de acendê-lo.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "Molhado dura até fogo ou tempo seco. Choque numa unidade Molhada também salta para as Molhadas ao lado.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "Seu golpe também causa {n} a cada outro inimigo na fileira do alvo.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "A forma ampla de Talho. Cada um desses golpes pode errar sozinho e leva seus efeitos ao acertar.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Ao ser jogada, compre uma carta Fóssil do seu baralho (se não houver, uma carta aleatória do descarte).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Ao ser jogada, compre {n} cartas Fóssil do seu baralho (se não houver, cartas aleatórias do descarte).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Um Fóssil é uma carta com a etiqueta Fóssil. Com a mão cheia, um Fóssil comprado é queimado por 1 Madeira.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Uma vez por ronda, revida um atacante corpo a corpo ao qual sobrevive. Só ataca por si se não houver inimigo à sua frente.",
+ "Its hits Blind the target for a round (it misses half its swings).": "Seus golpes cegam o alvo por uma ronda (ele erra metade dos golpes).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "Seus golpes cegam o alvo por {n} rondas (ele erra metade dos golpes).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Unidades com Sentido aguçado, Ecolocalização ou Golpe certeiro não podem ser cegadas.",
+ "{name} sweeps the whole row.": "{name} varre a fileira inteira.",
+ "{name} digs up {card}.": "{name} desenterra {card}.",
+ "{name} digs up a card.": "{name} desenterra uma carta.",
+ "{name} digs, but finds nothing.": "{name} cava, mas não encontra nada."
 }

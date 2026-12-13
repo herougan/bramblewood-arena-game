@@ -5529,5 +5529,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "Im Rauch verfehlen feindliche Hiebe sie 1 zu 2. Echoortung und Sicherer Treffer durchschauen ihn.",
  "{name} is hidden in ink.": "{name} verschwindet in Tinte.",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "Dunkelheit, Blindheit, Rauch und Nebel lassen es nie verfehlen. Ein Tarnung-Feind gegenüber kommt nicht vorbei.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum nächsten Zug im Rauch."
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum nächsten Zug im Rauch.",
+ "Unearth": "Ausbuddeln",
+ "Frail": "Gebrechlich",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "Seine Treffer machen das Ziel nass: Schock trifft es mit +1, Feuer trocknet es, statt es zu entzünden.",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "Nass bleibt bis Feuer oder trockenes Wetter. Schock auf eine nasse Einheit springt auch auf nasse Nachbarn über.",
+ "Its swing also deals {n} to every other enemy in the target's row.": "Sein Schlag trifft auch jeden anderen Gegner in der Reihe des Ziels mit {n}.",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "Die breite Form von Spalten. Jeder dieser Treffer kann einzeln verfehlen und trägt seine Treffer-Effekte.",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Beim Ausspielen ziehst du eine Fossil-Karte aus deinem Deck (sonst eine zufällige aus deinem Ablagestapel).",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Beim Ausspielen ziehst du {n} Fossil-Karten aus deinem Deck (sonst zufällige aus deinem Ablagestapel).",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Ein Fossil ist eine Karte mit dem Fossil-Etikett. Bei voller Hand wird ein gezogenes Fossil für 1 Holz verbrannt.",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Einmal pro Runde schlägt sie einen Nahkampf-Angreifer zurück, den sie überlebt. Greift von selbst nur an, wenn ihr kein Gegner gegenübersteht.",
+ "Its hits Blind the target for a round (it misses half its swings).": "Seine Treffer blenden das Ziel eine Runde lang (es verfehlt die Hälfte seiner Schläge).",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "Seine Treffer blenden das Ziel {n} Runden lang (es verfehlt die Hälfte seiner Schläge).",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Einheiten mit Scharfer Sinn, Echoortung oder Sicherer Treffer können nicht geblendet werden.",
+ "{name} sweeps the whole row.": "{name} fegt durch die ganze Reihe.",
+ "{name} digs up {card}.": "{name} gräbt {card} aus.",
+ "{name} digs up a card.": "{name} gräbt eine Karte aus.",
+ "{name} digs, but finds nothing.": "{name} gräbt, findet aber nichts."
 }

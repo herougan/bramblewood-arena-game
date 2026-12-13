@@ -5530,5 +5530,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "煙の中では、敵の攻撃が2分の1で外れる。エコーロケーションと必中は見通す。",
  "{name} is hidden in ink.": "{name}は墨に隠れた。",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "闇・暗闇・煙・霧で外れない。正面の隠密の敵はすり抜けられない。",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "各戦闘で初めて攻撃を受けると、自身と隣の味方が次のターンまで煙に隠れる。"
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "各戦闘で初めて攻撃を受けると、自身と隣の味方が次のターンまで煙に隠れる。",
+ "Unearth": "掘り起こし",
+ "Frail": "ひ弱",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "その攻撃は対象を濡れ状態にする：電撃は+1、火は燃やさずに乾かすだけ。",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "濡れは火か乾いた天候まで続く。濡れたユニットへの電撃は隣の濡れたユニットにも跳ぶ。",
+ "Its swing also deals {n} to every other enemy in the target's row.": "その攻撃は対象の列にいる他の敵全員にも{n}ダメージを与える。",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "なぎ払いの広範囲版。それぞれの攻撃は個別に外れうるし、命中時効果も乗る。",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "プレイ時、デッキから化石カードを1枚引く（なければ捨て札からランダムに1枚）。",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "プレイ時、デッキから化石カードを{n}枚引く（なければ捨て札からランダムに）。",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "化石とは化石タグを持つカード。手札が満杯なら、引いた化石は燃やして木材1になる。",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "1ラウンドに1回、近接攻撃を受けて生き残ると攻撃者に反撃する。正面に敵がいないときだけ自分から攻撃する。",
+ "Its hits Blind the target for a round (it misses half its swings).": "その攻撃は対象を1ラウンド暗闇にする（攻撃の半分が外れる）。",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "その攻撃は対象を{n}ラウンド暗闇にする（攻撃の半分が外れる）。",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "鋭い感覚・エコーロケーション・必中を持つユニットは暗闇にならない。",
+ "{name} sweeps the whole row.": "{name}が列全体をなぎ払う。",
+ "{name} digs up {card}.": "{name}が{card}を掘り出す。",
+ "{name} digs up a card.": "{name}がカードを1枚掘り出す。",
+ "{name} digs, but finds nothing.": "{name}は掘ったが何も見つからない。"
 }

@@ -5530,5 +5530,22 @@
  "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.": "在煙霧中，敵人對它們的攻擊有 1/2 落空。回聲定位和必中能看穿。",
  "{name} is hidden in ink.": "{name}躲進墨汁裡。",
  "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.": "黑暗、致盲、煙霧和霧氣都不會讓它落空。面對它的潛行敵人無法溜過。",
- "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "每場戰鬥第一次被擊中時，它和身旁的友軍躲進煙霧，直到下一回合。"
+ "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.": "每場戰鬥第一次被擊中時，它和身旁的友軍躲進煙霧，直到下一回合。",
+ "Unearth": "出土",
+ "Frail": "孱弱",
+ "Its hits leave the target Wet: shock deals +1 to it, and fire dries it instead of lighting it.": "它的攻擊使目標潮溼：電擊對其+1，火焰只會把它烤乾而不會點燃。",
+ "Wet stays until fire or dry weather. Shock on a Wet unit also jumps to the Wet units beside it.": "潮溼會持續到遇火或乾燥天氣。電擊潮溼單位時，也會跳到相鄰的潮溼單位。",
+ "Its swing also deals {n} to every other enemy in the target's row.": "它的攻擊還會對目標所在排的其他每個敵人造成{n}點傷害。",
+ "Cleave's wide form. Each of those hits rolls its own miss and carries its on-hit skills.": "橫掃的寬幅形態。每一下都會單獨判定閃避，並帶上它的命中效果。",
+ "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "打出時，從牌組抽一張化石牌（若沒有，則從棄牌堆隨機取回一張）。",
+ "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "打出時，從牌組抽{n}張化石牌（若沒有，則從棄牌堆隨機取回）。",
+ "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "化石是帶有化石標籤的牌。手牌滿時，抽到的化石會被燒掉換1木材。",
+ "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "每回合一次，承受近戰攻擊並存活後反擊攻擊者。只有對面沒有敵人時才主動攻擊。",
+ "Its hits Blind the target for a round (it misses half its swings).": "它的攻擊使目標致盲1回合（其攻擊有一半會落空）。",
+ "Its hits Blind the target for {n} rounds (it misses half its swings).": "它的攻擊使目標致盲{n}回合（其攻擊有一半會落空）。",
+ "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "擁有敏銳感知、回聲定位或必中的單位不會被致盲。",
+ "{name} sweeps the whole row.": "{name}橫掃整排。",
+ "{name} digs up {card}.": "{name}挖出了{card}。",
+ "{name} digs up a card.": "{name}挖出了一張牌。",
+ "{name} digs, but finds nothing.": "{name}挖了挖，什麼也沒找到。"
 }
