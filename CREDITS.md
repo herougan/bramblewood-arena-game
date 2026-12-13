@@ -43,3 +43,12 @@ trimmed, made mono and encoded as Opus by `tools/music/build_samples.js` (record
 
 - **GSAP** 3.13.0 and its Flip plugin, © GreenSock, under the terms at https://gsap.com/standard-license (`gsap.min.js`, `Flip.min.js`).
 - **Supabase JS** client (`supabase.umd.js`), MIT.
+
+## Working practices (ideas only; no code or text copied)
+
+STACKS2 (2026-12-11) adapted a few practices into our own skills and workflow notes, written in our own words. The sources are MIT-licensed:
+
+- **garrytan/gstack** (Garry Tan), MIT: the post-deploy canary and the retro (`tools/release/live_check.js`, `.claude/skills/retro`). Ideas adapted, no code copied.
+- **Lauren Tan's pstack** (cursor/plugins, read via michael-denyer/pstack-claude), MIT: adversarial review, deslop, fixing the class of a repeated correction (`.claude/skills/interrogate`, the deslop step in `ship-change`). Ideas adapted, no code copied.
+- **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/retro`). Ideas adapted, no code copied.
+

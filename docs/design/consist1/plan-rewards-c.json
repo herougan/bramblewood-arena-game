@@ -1,0 +1,13 @@
+{
+ "_about": "CONSIST1 (2026-12-13) follow-up of plan-rewards.json: Margay, Leopard Seal and Stag Beetle are the owner's pack picks (canonical/pack-extras.json), so they stay pack cards (a skirmish reward is never a pack card); their maps' second exclusive goes to another card of the fight: Kelp Forest 70-2 Cuttlefish Illusionist and 70-7 Selkie Wavebinder (was 70-5), the Cenote 29-7 Chained Binturong, the Broken Siege 71-7 Whip Spider.",
+ "source": {
+  "cuttlefish-illusionist": "mkf:70-2",
+  "selkie-wavebinder": "mkf:70-7",
+  "chained-binturong": "msf:29-7",
+  "whip-spider": "mbk:71-7"
+ },
+ "firstPack": {
+  "mkf:70-2": null,
+  "msf:29-3": "slow-loris"
+ }
+}

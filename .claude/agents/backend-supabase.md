@@ -44,3 +44,5 @@ All tables: `grep -o "from('[a-z_]*')" arena_app.js | sort | uniq -c`. All RPCs:
 
 ## Report (under 15 lines)
 What changes for players (sync, online features), files, the SQL proposed (path) and whether it needs "apply it", live state checked (how), the runner's line (passed / failed / cached), risks (data loss, RLS), owner calls.
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

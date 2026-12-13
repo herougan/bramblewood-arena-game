@@ -211,7 +211,19 @@
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/balance/skmap2/tune-b21-40-r1-rank.json: ",
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, /tmp/sk2c/p-urelk.json: mbs +ur-elk -",
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes.json: mtp + -nudibranch; msr + -nautiloid; mdv +fennec-fox -sandfish; mtr +corpse-flower-beetle -dung-beetle",
-  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes-b.json: mbs + -meerkat-burrower"
+  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes-b.json: mbs + -meerkat-burrower",
+  "2026-12-13 CONSIST1 drop quarry-mole off m4: on Map 9's list but first obtainable on a later map (Quarry Mole: The Long Grass, Map 16; Blind Cave Fish and Cave Centipede: The Deep Dark, Map 21; Naked Mole-rat: Bone Canyon, Map 31); in no Map 9 fight; the side-map lists keep them",
+  "2026-12-13 CONSIST1 drop blind-cave-fish off m4: on Map 9's list but first obtainable on a later map (Quarry Mole: The Long Grass, Map 16; Blind Cave Fish and Cave Centipede: The Deep Dark, Map 21; Naked Mole-rat: Bone Canyon, Map 31); in no Map 9 fight; the side-map lists keep them",
+  "2026-12-13 CONSIST1 drop cave-centipede off m4: on Map 9's list but first obtainable on a later map (Quarry Mole: The Long Grass, Map 16; Blind Cave Fish and Cave Centipede: The Deep Dark, Map 21; Naked Mole-rat: Bone Canyon, Map 31); in no Map 9 fight; the side-map lists keep them",
+  "2026-12-13 CONSIST1 drop naked-mole-rat-digger off m4 special: on Map 9's list but first obtainable on a later map (Quarry Mole: The Long Grass, Map 16; Blind Cave Fish and Cave Centipede: The Deep Dark, Map 21; Naked Mole-rat: Bone Canyon, Map 31); in no Map 9 fight; the side-map lists keep them",
+  "2026-12-13 CONSIST1 drop quarry-mole off mh: first obtainable on The Long Grass (Map 16); in no Map 10 fight",
+  "2026-12-13 CONSIST1 drop sparrow-chick off mv: first obtainable after the Scout Camp (Sparrow Chick and Ibex Rockcaller on Map 46, Chamois Leaper now Painted Canyon's reward, Map 28); the camp's four fights already pay; no featured-skill carrier",
+  "2026-12-13 CONSIST1 drop ibex-rockcaller off mv: first obtainable after the Scout Camp (Sparrow Chick and Ibex Rockcaller on Map 46, Chamois Leaper now Painted Canyon's reward, Map 28); the camp's four fights already pay; no featured-skill carrier",
+  "2026-12-13 CONSIST1 drop chamois-leaper off mv: first obtainable after the Scout Camp (Sparrow Chick and Ibex Rockcaller on Map 46, Chamois Leaper now Painted Canyon's reward, Map 28); the camp's four fights already pay; no featured-skill carrier",
+  "2026-12-13 CONSIST1 add glacier-yak on m3 special: The Wild Yak King leads with a yak obtainable by Map 39 (the Wild Yak card is first obtainable on Map 46)",
+  "2026-12-13 CONSIST1 m1 (Map 0) cards: + hedgerow-shrew (Map 0 features Foraging (canonical/map-skills.json) and had one carrier on its list; the hedge shrew of Map 1's list, same pack and obtain map (Map 0))",
+  "2026-12-13 CONSIST1 add quarry-mole on m4: back on Caves & Alcoves' list: 8-1's first-clear card now, so obtainable on Map 9 (RW3 48 placed it here)",
+  "2026-12-13 CONSIST1 add quarry-mole on mh: back on the Briar Garden's list: obtainable from Map 9 now"
  ],
  "maps": {
   "m1": {
@@ -229,7 +241,8 @@
     "worker-ant",
     "pond-trout",
     "farm-dog",
-    "house-cat"
+    "house-cat",
+    "hedgerow-shrew"
    ],
    "submaps": {
     "mtut12": [
@@ -543,14 +556,14 @@
     "fawn-scout",
     "quillguard",
     "anvil-thrush",
-    "quarry-mole",
     "barrow-leech-bat",
     "hedgerow-shrew",
     "terrier-pup",
     "land-tiller",
     "roe-deer",
     "field-crow",
-    "garden-tiger-moth"
+    "garden-tiger-moth",
+    "quarry-mole"
    ],
    "submaps": {},
    "special": []
@@ -1044,7 +1057,6 @@
   },
   "mv": {
    "cards": [
-    "sparrow-chick",
     "chipmunk-hoarder",
     "eyrie-warden",
     "owl-fletcher",
@@ -1054,11 +1066,9 @@
     "gale-swift",
     "eagle-owl-quartermaster",
     "golden-eagle-diver",
-    "chamois-leaper",
     "anvil-thrush",
     "peak-condor",
     "peregrine-stooper",
-    "ibex-rockcaller",
     "pika-hoarder",
     "alpine-salamander",
     "marmot-stonecutter",
@@ -1167,7 +1177,9 @@
     "lava-lizard"
    ],
    "submaps": {},
-   "special": []
+   "special": [
+    "glacier-yak"
+   ]
   },
   "m9": {
    "cards": [
@@ -1276,7 +1288,6 @@
     "ghost-crayfish",
     "echo-screecher",
     "giant-cave-huntsman",
-    "quarry-mole",
     "stalactite-golem",
     "gallery-orb-weaver",
     "corpse-flower-beetle",
@@ -1285,13 +1296,12 @@
     "driftwood-crab",
     "glow-worm",
     "cinder-gecko",
-    "blind-cave-fish",
     "cave-cricket",
-    "cave-centipede",
     "cave-pseudoscorpion",
     "guano-beetle",
     "glowworm-cluster",
-    "cave-bat-swarm"
+    "cave-bat-swarm",
+    "quarry-mole"
    ],
    "submaps": {
     "mn": [
@@ -1339,8 +1349,7 @@
     ]
    },
    "special": [
-    "echo-matriarch",
-    "naked-mole-rat-digger"
+    "echo-matriarch"
    ]
   },
   "mwg": {

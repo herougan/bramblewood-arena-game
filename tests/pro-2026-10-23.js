@@ -196,23 +196,25 @@ async function browser(){
     // the deck: the tutorial's otters (a legal deck) before the deep link fires (load + 1.5 s)
     await pg.addInitScript("window.addEventListener('load', ()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); claimTutorialWin('otters'); window.deckSizeOkOrWarn = ()=> true; saveEnergyState({current: 40, lastRegenAt: Date.now()}); }catch(e){ window.__setupErr = String(e); } });");
     await pg.goto(URL + (hash || ''), {waitUntil: 'domcontentloaded', timeout: 90000}); await pg.waitForTimeout(3500); await pg.evaluate("Promise.all([ensureGroup('admin'), ensureGroup('pack')])"); /* 2026-12-09 (package LOAD2): these calls read a result at once, so the deferred screen groups load first */ return [ctx, pg]; };
+  // 2026-12-13 (CONSIST1): Gannet Cliffs' keys follow its map number (MAPS3 moved it from Map 3 to Map 5; canonical/pro-skirmishes.json re-keyed), was the literal 3
+  const MC = String(data.maps.mc.pro[0].id).replace(/-B?PRO-\d+$/, '');
   try{
     // ---- the deep link
-    { const [ctx, pg] = await open('#pro=3-PRO-1');
+    { const [ctx, pg] = await open('#pro=' + MC + '-PRO-1');
       // 2026-10-25 (package PL2, PRO-UI): a PRO / BPRO click opens the fight's panel; its Fight button (#cnpFightBtn) starts it
       const pv = await pg.evaluate("({sel: conquestSelectedNodeKey, map: conquestSelectedMap, panel: !!document.querySelector('#conquestNodePanel:not([hidden]) #cnpFightBtn'), ms: !!matchState})");
       // (a player whose Map 3 is not open yet has no panel there to show: the link starts the fight as before, pl2ProPreview)
-      ok((pv.sel === '3-SK' && pv.map === 'mc' && pv.panel && !pv.ms) || pv.ms, '4. #pro=3-PRO-1 (an old link) opens the map\'s skirmish panel first, or starts it on a map not open yet (PL2, UI10) ' + JSON.stringify(pv));
+      ok((pv.sel === MC + '-SK' && pv.map === 'mc' && pv.panel && !pv.ms) || pv.ms, '4. #pro=' + MC + '-PRO-1 (an old link) opens the map\'s skirmish panel first, or starts it on a map not open yet (PL2, UI10) ' + JSON.stringify(pv));
       if(!pv.ms){ await pg.click('#cnpFightBtn'); await pg.waitForTimeout(1500); }
       const r = await pg.evaluate("({ms: !!matchState, pro: matchState && matchState.proFight, admin: !!(matchState && matchState.adminTest), map: matchState && matchState.conquestNode && matchState.conquestNode.mapId, hash: location.hash, energy: currentEnergy(), err: window.__setupErr || null, lead: matchState && (matchState.players[2].reserveLeaders || []).slice(), ai: matchState && matchState.aiLevel})");
-      ok(r.ms && r.pro === '3-SK' && r.admin && r.map === 'mc', '4. #pro=3-PRO-1 starts the skirmish of Map 3 (3-SK) ' + JSON.stringify(r));
+      ok(r.ms && r.pro === MC + '-SK' && r.admin && r.map === 'mc', '4. #pro=' + MC + '-PRO-1 starts the skirmish of Gannet Cliffs (' + MC + '-SK) ' + JSON.stringify(r));
       ok(r.hash === '' && r.energy === 40, '4. the link is cleared and the fight used no Energy ' + JSON.stringify({hash: r.hash, energy: r.energy}));
       ok(JSON.stringify(r.lead) === JSON.stringify([]) && r.ai === 1, '4. its leader (the deck\'s showcase) and the Smart CPU ' + JSON.stringify({lead: r.lead, ai: r.ai}));
       await ctx.close(); }
     { const [ctx, pg] = await open();
       // ---- hidden from the road
       const road = await pg.evaluate("(async()=>{ const inNodes = CONQUEST_MAPS.some(m=> (m.nodes || []).some(n=> /PRO/.test(n.key) || n.pro)); playSubTab = 'conquest'; switchTab('play'); conquestSelectedMap = 'mc'; renderPlay(); await new Promise(r=> setTimeout(r, 700));"
-        + " const els = [...document.querySelectorAll('[data-node-key],[data-key]')].map(e=> e.dataset.nodeKey || e.dataset.key); return {inNodes, onMap: els.filter(k=> /PRO/.test(k || '')), mapNodes: els.length, found: !!findConquestNode('mc', '3-PRO-1'), other: !!findConquestNode('mf', '3-PRO-1')}; })()");
+        + " const els = [...document.querySelectorAll('[data-node-key],[data-key]')].map(e=> e.dataset.nodeKey || e.dataset.key); return {inNodes, onMap: els.filter(k=> /PRO/.test(k || '')), mapNodes: els.length, found: !!findConquestNode('mc', '" + MC + "-PRO-1'), other: !!findConquestNode('mf', '" + MC + "-PRO-1')}; })()");
       ok(!road.inNodes && !road.onMap.length && road.found && !road.other, '4. no map lists a PRO fight and none is drawn on the map; findConquestNode finds it on its own map only ' + JSON.stringify(road));
       // ---- the admin list
       const adm = await pg.evaluate("(async()=>{ switchTab('admin'); renderAdmin(); await new Promise(r=> setTimeout(r, 300)); const p = document.getElementById('adminProFights'); return {shown: !!p, rows: p ? [...p.querySelectorAll('.pro-row')].map(r=> r.dataset.proKey) : [], fights: p ? p.querySelectorAll('[data-pro-start]').length : 0, links: p ? p.querySelectorAll('[data-pro-copy]').length : 0}; })()");
@@ -239,10 +241,10 @@ async function browser(){
       ok(again.pro === '0-SK' && again.admin && !again.over && again.energy === 40, '4. Play again is the same free PRO fight ' + JSON.stringify(again));
       // ---- the skirmish editor's row
       const ed = await pg.evaluate("(async()=>{ endMatch(); switchTab('play'); openSkirmishEditor('mc', '3-2'); await new Promise(r=> setTimeout(r, 300)); const f = document.querySelector('#skirmishEditorOverlay .pro-editor'); return {shown: !!f, keys: f ? [...f.querySelectorAll('[data-pro-start]')].map(b=> b.dataset.proStart) : []}; })()");
-      ok(ed.shown && JSON.stringify(ed.keys) === JSON.stringify((data.maps.mc.wpro || []).length ? ['3-SK', '3-WK'] : ['3-SK']), '4. the skirmish editor shows its map\'s one skirmish (UI10; and its weak one, BAL11) ' + JSON.stringify(ed));
-      await pg.click('#skirmishEditorOverlay [data-pro-start="3-SK"]'); await pg.waitForTimeout(900); if(!(await pg.evaluate('!!matchState'))){ await pg.click('#cnpFightBtn'); await pg.waitForTimeout(1000); } /* (Map 3 not open yet for this player: it starts at once) */ // 2026-10-25 (package PL2, PRO-UI): a PRO / BPRO click opens the fight's panel; its Fight button (#cnpFightBtn) starts it
+      ok(ed.shown && JSON.stringify(ed.keys) === JSON.stringify((data.maps.mc.wpro || []).length ? [MC + '-SK', MC + '-WK'] : [MC + '-SK']), '4. the skirmish editor shows its map\'s one skirmish (UI10; and its weak one, BAL11) ' + JSON.stringify(ed));
+      await pg.click('#skirmishEditorOverlay [data-pro-start="' + MC + '-SK"]'); await pg.waitForTimeout(900); if(!(await pg.evaluate('!!matchState'))){ await pg.click('#cnpFightBtn'); await pg.waitForTimeout(1000); } /* (Map 3 not open yet for this player: it starts at once) */ // 2026-10-25 (package PL2, PRO-UI): a PRO / BPRO click opens the fight's panel; its Fight button (#cnpFightBtn) starts it
       const fromEd = await pg.evaluate("({pro: matchState && matchState.proFight, overlay: (document.getElementById('skirmishEditorOverlay') || {}).hidden})");
-      ok(fromEd.pro === '3-SK' && fromEd.overlay === true, '4. its Fight button closes the editor and starts the fight ' + JSON.stringify(fromEd));
+      ok(fromEd.pro === MC + '-SK' && fromEd.overlay === true, '4. its Fight button closes the editor and starts the fight ' + JSON.stringify(fromEd));
       const unknown = await pg.evaluate("(()=>{ endMatch(); return startProFight('99-PRO-9'); })()");
       ok(unknown === false, '4. an unknown PRO key starts nothing');
       await ctx.close(); }

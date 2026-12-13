@@ -1379,9 +1379,125 @@
   "mtg": {
    "map": 11,
    "name": "Windfall Orchard",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "rain",
+    "windy",
+    "timberFair"
+   ],
+   "fights": {
+    "25-1": {
+     "fields": [
+      "rain",
+      "windy"
+     ],
+     "rules": {
+      "field": "rain",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "25-2": {
+     "fields": [
+      "timberFair"
+     ],
+     "rules": {
+      "lumberEvery": 3,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "25-3": {
+     "fields": [
+      "rain",
+      "timberFair"
+     ],
+     "rules": {
+      "field": "rain",
+      "lumberEvery": 3,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "25-4": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "25-5": {
+     "fields": [
+      "rain"
+     ],
+     "rules": {
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "25-6": {
+     "fields": [
+      "windy",
+      "timberFair"
+     ],
+     "rules": {
+      "wind": "windy",
+      "lumberEvery": 3,
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "25-7": {
+     "fields": [
+      "rain",
+      "windy",
+      "timberFair"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "rain",
+      "wind": "windy",
+      "lumberEvery": 3,
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mr": {
    "map": 12,
@@ -2748,16 +2864,264 @@
   "mfs": {
    "map": 22,
    "name": "Frostbitten Shore",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "frozen",
+    "driftingFloes",
+    "hail"
+   ],
+   "fights": {
+    "61-1": {
+     "fields": [
+      "frozen",
+      "driftingFloes"
+     ],
+     "rules": {
+      "field": "frozen",
+      "awash": true,
+      "awashAs": "driftingFloes",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "61-2": {
+     "fields": [
+      "hail"
+     ],
+     "rules": {
+      "hail": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "61-3": {
+     "fields": [
+      "frozen",
+      "hail"
+     ],
+     "rules": {
+      "field": "frozen",
+      "hail": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "61-4": {
+     "fields": [
+      "driftingFloes"
+     ],
+     "rules": {
+      "awash": true,
+      "awashAs": "driftingFloes",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "61-5": {
+     "fields": [
+      "frozen"
+     ],
+     "rules": {
+      "field": "frozen",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "61-6": {
+     "fields": [
+      "driftingFloes",
+      "hail"
+     ],
+     "rules": {
+      "awash": true,
+      "awashAs": "driftingFloes",
+      "hail": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "61-7": {
+     "fields": [
+      "frozen",
+      "driftingFloes",
+      "hail"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "frozen",
+      "awash": true,
+      "awashAs": "driftingFloes",
+      "hail": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mtp": {
    "map": 23,
    "name": "The Tide Pools",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "coveTide",
+    "slippery",
+    "midsummer"
+   ],
+   "fights": {
+    "62-1": {
+     "fields": [
+      "coveTide",
+      "slippery"
+     ],
+     "rules": {
+      "tide": true,
+      "tideAs": "coveTide",
+      "slippery": 30,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "62-2": {
+     "fields": [
+      "midsummer"
+     ],
+     "rules": {
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "62-3": {
+     "fields": [
+      "coveTide",
+      "midsummer"
+     ],
+     "rules": {
+      "tide": true,
+      "tideAs": "coveTide",
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "62-4": {
+     "fields": [
+      "slippery"
+     ],
+     "rules": {
+      "slippery": 30,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "62-5": {
+     "fields": [
+      "coveTide"
+     ],
+     "rules": {
+      "tide": true,
+      "tideAs": "coveTide",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "62-6": {
+     "fields": [
+      "slippery",
+      "midsummer"
+     ],
+     "rules": {
+      "slippery": 30,
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "62-7": {
+     "fields": [
+      "coveTide",
+      "slippery",
+      "midsummer"
+     ],
+     "tuned": [],
+     "rules": {
+      "tide": true,
+      "tideAs": "coveTide",
+      "slippery": 30,
+      "phase": "day",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mv": {
    "map": 24,
@@ -2845,101 +3209,1677 @@
   "msr": {
    "map": 25,
    "name": "Storm Reef",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "thunderstorm",
+    "oceanSwell",
+    "windy"
+   ],
+   "fights": {
+    "63-1": {
+     "fields": [
+      "thunderstorm",
+      "oceanSwell"
+     ],
+     "rules": {
+      "thunderstorm": 1,
+      "awash": true,
+      "awashAs": "oceanSwell",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "63-2": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "63-3": {
+     "fields": [
+      "thunderstorm",
+      "windy"
+     ],
+     "rules": {
+      "thunderstorm": 1,
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "63-4": {
+     "fields": [
+      "oceanSwell"
+     ],
+     "rules": {
+      "awash": true,
+      "awashAs": "oceanSwell",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "63-5": {
+     "fields": [
+      "thunderstorm"
+     ],
+     "rules": {
+      "thunderstorm": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "63-6": {
+     "fields": [
+      "oceanSwell",
+      "windy"
+     ],
+     "rules": {
+      "awash": true,
+      "awashAs": "oceanSwell",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "63-7": {
+     "fields": [
+      "thunderstorm",
+      "oceanSwell",
+      "windy"
+     ],
+     "tuned": [],
+     "rules": {
+      "thunderstorm": 1,
+      "awash": true,
+      "awashAs": "oceanSwell",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mcq": {
    "map": 26,
    "name": "Copper Quarry",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "landslide",
+    "burrowDust",
+    "echoes"
+   ],
+   "fights": {
+    "64-1": {
+     "fields": [
+      "landslide",
+      "burrowDust"
+     ],
+     "rules": {
+      "landslide": 25,
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "64-2": {
+     "fields": [
+      "echoes"
+     ],
+     "rules": {
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "64-3": {
+     "fields": [
+      "landslide",
+      "echoes"
+     ],
+     "rules": {
+      "landslide": 25,
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "64-4": {
+     "fields": [
+      "burrowDust"
+     ],
+     "rules": {
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "64-5": {
+     "fields": [
+      "landslide"
+     ],
+     "rules": {
+      "landslide": 25,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "64-6": {
+     "fields": [
+      "burrowDust",
+      "echoes"
+     ],
+     "rules": {
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "64-7": {
+     "fields": [
+      "landslide",
+      "burrowDust",
+      "echoes"
+     ],
+     "tuned": [],
+     "rules": {
+      "landslide": 25,
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mbs": {
    "map": 27,
    "name": "The Border Skirmish",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "slippery",
+    "rain",
+    "windy"
+   ],
+   "fights": {
+    "65-1": {
+     "fields": [
+      "slippery",
+      "rain"
+     ],
+     "rules": {
+      "slippery": 30,
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "65-2": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "65-3": {
+     "fields": [
+      "slippery",
+      "windy"
+     ],
+     "rules": {
+      "slippery": 30,
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "65-4": {
+     "fields": [
+      "rain"
+     ],
+     "rules": {
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "65-5": {
+     "fields": [
+      "slippery"
+     ],
+     "rules": {
+      "slippery": 30,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "65-6": {
+     "fields": [
+      "rain",
+      "windy"
+     ],
+     "rules": {
+      "field": "rain",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "65-7": {
+     "fields": [
+      "slippery",
+      "rain",
+      "windy"
+     ],
+     "tuned": [],
+     "rules": {
+      "slippery": 30,
+      "field": "rain",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mpc": {
    "map": 28,
    "name": "Painted Canyon",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "heatwave",
+    "echoes",
+    "windy"
+   ],
+   "fights": {
+    "66-1": {
+     "fields": [
+      "heatwave",
+      "echoes"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "66-2": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "66-3": {
+     "fields": [
+      "heatwave",
+      "windy"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "66-4": {
+     "fields": [
+      "echoes"
+     ],
+     "rules": {
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "66-5": {
+     "fields": [
+      "heatwave"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "66-6": {
+     "fields": [
+      "echoes",
+      "windy"
+     ],
+     "rules": {
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "66-7": {
+     "fields": [
+      "heatwave",
+      "echoes",
+      "windy"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "haunted": true,
+      "hauntedAs": "echoes",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mdv": {
    "map": 29,
    "name": "Death Valley",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "heatwave",
+    "sandstorm",
+    "mirage"
+   ],
+   "fights": {
+    "67-1": {
+     "fields": [
+      "heatwave",
+      "sandstorm"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "sandstorm": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "67-2": {
+     "fields": [
+      "mirage"
+     ],
+     "rules": {
+      "mirage": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "67-3": {
+     "fields": [
+      "heatwave",
+      "mirage"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "mirage": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "67-4": {
+     "fields": [
+      "sandstorm"
+     ],
+     "rules": {
+      "sandstorm": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "67-5": {
+     "fields": [
+      "heatwave"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "67-6": {
+     "fields": [
+      "sandstorm",
+      "mirage"
+     ],
+     "rules": {
+      "sandstorm": true,
+      "mirage": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "67-7": {
+     "fields": [
+      "heatwave",
+      "sandstorm",
+      "mirage"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "sandstorm": true,
+      "mirage": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mtr": {
    "map": 30,
    "name": "The Tar Pits",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "quicksand",
+    "sulphurFumes",
+    "fog"
+   ],
+   "fights": {
+    "68-1": {
+     "fields": [
+      "quicksand",
+      "sulphurFumes"
+     ],
+     "rules": {
+      "quicksand": 2,
+      "sulphurFumes": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "68-2": {
+     "fields": [
+      "fog"
+     ],
+     "rules": {
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "68-3": {
+     "fields": [
+      "quicksand",
+      "fog"
+     ],
+     "rules": {
+      "quicksand": 2,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "68-4": {
+     "fields": [
+      "sulphurFumes"
+     ],
+     "rules": {
+      "sulphurFumes": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "68-5": {
+     "fields": [
+      "quicksand"
+     ],
+     "rules": {
+      "quicksand": 2,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "68-6": {
+     "fields": [
+      "sulphurFumes",
+      "fog"
+     ],
+     "rules": {
+      "sulphurFumes": 1,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "68-7": {
+     "fields": [
+      "quicksand",
+      "sulphurFumes",
+      "fog"
+     ],
+     "tuned": [],
+     "rules": {
+      "quicksand": 2,
+      "sulphurFumes": 1,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mbc": {
    "map": 31,
    "name": "Bone Canyon",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "burrowDust",
+    "heatwave",
+    "tremors"
+   ],
+   "fights": {
+    "69-1": {
+     "fields": [
+      "burrowDust",
+      "heatwave"
+     ],
+     "rules": {
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "field": "heatwave",
+      "heatLevel": 1,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "69-2": {
+     "fields": [
+      "tremors"
+     ],
+     "rules": {
+      "haunted": true,
+      "hauntedAs": "tremors",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "69-3": {
+     "fields": [
+      "burrowDust",
+      "tremors"
+     ],
+     "rules": {
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "haunted": true,
+      "hauntedAs": "tremors",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "69-4": {
+     "fields": [
+      "heatwave"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "69-5": {
+     "fields": [
+      "burrowDust"
+     ],
+     "rules": {
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "69-6": {
+     "fields": [
+      "heatwave",
+      "tremors"
+     ],
+     "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
+      "haunted": true,
+      "hauntedAs": "tremors",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "69-7": {
+     "fields": [
+      "burrowDust",
+      "heatwave",
+      "tremors"
+     ],
+     "tuned": [],
+     "rules": {
+      "misty": true,
+      "mistyAs": "burrowDust",
+      "field": "heatwave",
+      "heatLevel": 1,
+      "haunted": true,
+      "hauntedAs": "tremors",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mrf": {
    "map": 32,
    "name": "The Watchtowers",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "fog",
+    "windy",
+    "longNight"
+   ],
+   "fights": {
+    "27-1": {
+     "fields": [
+      "fog",
+      "windy"
+     ],
+     "rules": {
+      "field": "fog",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "27-2": {
+     "fields": [
+      "longNight"
+     ],
+     "rules": {
+      "phase": "night",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "27-3": {
+     "fields": [
+      "fog",
+      "longNight"
+     ],
+     "rules": {
+      "field": "fog",
+      "phase": "night",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "27-4": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "27-5": {
+     "fields": [
+      "fog"
+     ],
+     "rules": {
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "27-6": {
+     "fields": [
+      "windy",
+      "longNight"
+     ],
+     "rules": {
+      "wind": "windy",
+      "phase": "night",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "27-7": {
+     "fields": [
+      "fog",
+      "windy",
+      "longNight"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "fog",
+      "wind": "windy",
+      "phase": "night",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mkf": {
    "map": 33,
    "name": "Kelp Forest",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "awash",
+    "tide",
+    "twilight"
+   ],
+   "fights": {
+    "70-1": {
+     "fields": [
+      "awash",
+      "tide"
+     ],
+     "rules": {
+      "awash": true,
+      "tide": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "70-2": {
+     "fields": [
+      "twilight"
+     ],
+     "rules": {
+      "twilight": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "70-3": {
+     "fields": [
+      "awash",
+      "twilight"
+     ],
+     "rules": {
+      "awash": true,
+      "twilight": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "70-4": {
+     "fields": [
+      "tide"
+     ],
+     "rules": {
+      "tide": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "70-5": {
+     "fields": [
+      "awash"
+     ],
+     "rules": {
+      "awash": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "70-6": {
+     "fields": [
+      "tide",
+      "twilight"
+     ],
+     "rules": {
+      "tide": true,
+      "twilight": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "70-7": {
+     "fields": [
+      "awash",
+      "tide",
+      "twilight"
+     ],
+     "tuned": [],
+     "rules": {
+      "awash": true,
+      "tide": true,
+      "twilight": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mdd": {
    "map": 34,
    "name": "The Jungle",
    "pool": [
-    "jungleDusk",
     "rain",
-    "tangledRoots"
+    "lianas",
+    "jungleDusk"
    ],
-   "fights": {},
-   "pending": true
+   "fights": {
+    "28-1": {
+     "fields": [
+      "rain",
+      "lianas"
+     ],
+     "rules": {
+      "field": "rain",
+      "tangledRoots": true,
+      "tangledRootsAs": "lianas",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "28-2": {
+     "fields": [
+      "jungleDusk"
+     ],
+     "rules": {
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "28-3": {
+     "fields": [
+      "rain",
+      "jungleDusk"
+     ],
+     "rules": {
+      "field": "rain",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "28-4": {
+     "fields": [
+      "lianas"
+     ],
+     "rules": {
+      "tangledRoots": true,
+      "tangledRootsAs": "lianas",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "28-5": {
+     "fields": [
+      "rain"
+     ],
+     "rules": {
+      "field": "rain",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "28-6": {
+     "fields": [
+      "lianas",
+      "jungleDusk"
+     ],
+     "rules": {
+      "tangledRoots": true,
+      "tangledRootsAs": "lianas",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "28-7": {
+     "fields": [
+      "rain",
+      "lianas",
+      "jungleDusk"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "rain",
+      "tangledRoots": true,
+      "tangledRootsAs": "lianas",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "msf": {
    "map": 35,
    "name": "The Cenote",
    "pool": [
-    "longNight",
-    "fog",
-    "stranglerFig"
+    "misty",
+    "stranglerFig",
+    "jungleDusk"
    ],
-   "fights": {},
-   "pending": true
+   "fights": {
+    "29-1": {
+     "fields": [
+      "misty",
+      "stranglerFig"
+     ],
+     "rules": {
+      "misty": true,
+      "tangledRoots": true,
+      "tangledRootsAs": "stranglerFig",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-2": {
+     "fields": [
+      "jungleDusk"
+     ],
+     "rules": {
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-3": {
+     "fields": [
+      "misty",
+      "jungleDusk"
+     ],
+     "rules": {
+      "misty": true,
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-4": {
+     "fields": [
+      "stranglerFig"
+     ],
+     "rules": {
+      "tangledRoots": true,
+      "tangledRootsAs": "stranglerFig",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-5": {
+     "fields": [
+      "misty"
+     ],
+     "rules": {
+      "misty": true,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-6": {
+     "fields": [
+      "stranglerFig",
+      "jungleDusk"
+     ],
+     "rules": {
+      "tangledRoots": true,
+      "tangledRootsAs": "stranglerFig",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-7": {
+     "fields": [
+      "misty",
+      "stranglerFig",
+      "jungleDusk"
+     ],
+     "tuned": [],
+     "rules": {
+      "misty": true,
+      "tangledRoots": true,
+      "tangledRootsAs": "stranglerFig",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mbk": {
    "map": 36,
    "name": "The Broken Siege",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "sulphurFumes",
+    "ashy",
+    "fog"
+   ],
+   "fights": {
+    "71-1": {
+     "fields": [
+      "sulphurFumes",
+      "ashy"
+     ],
+     "rules": {
+      "sulphurFumes": 1,
+      "ashy": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "71-2": {
+     "fields": [
+      "fog"
+     ],
+     "rules": {
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "71-3": {
+     "fields": [
+      "sulphurFumes",
+      "fog"
+     ],
+     "rules": {
+      "sulphurFumes": 1,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "71-4": {
+     "fields": [
+      "ashy"
+     ],
+     "rules": {
+      "ashy": true,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "71-5": {
+     "fields": [
+      "sulphurFumes"
+     ],
+     "rules": {
+      "sulphurFumes": 1,
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "71-6": {
+     "fields": [
+      "ashy",
+      "fog"
+     ],
+     "rules": {
+      "ashy": true,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "71-7": {
+     "fields": [
+      "sulphurFumes",
+      "ashy",
+      "fog"
+     ],
+     "tuned": [],
+     "rules": {
+      "sulphurFumes": 1,
+      "ashy": true,
+      "field": "fog",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "mfj": {
    "map": 37,
    "name": "The Frozen Fjord",
-   "pool": [],
-   "fights": {},
-   "pending": true
+   "pool": [
+    "frozen",
+    "thinIce",
+    "windy"
+   ],
+   "fights": {
+    "72-1": {
+     "fields": [
+      "frozen",
+      "thinIce"
+     ],
+     "rules": {
+      "field": "frozen",
+      "slippery": 30,
+      "slipperyAs": "thinIce",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "72-2": {
+     "fields": [
+      "windy"
+     ],
+     "rules": {
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "72-3": {
+     "fields": [
+      "frozen",
+      "windy"
+     ],
+     "rules": {
+      "field": "frozen",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "72-4": {
+     "fields": [
+      "thinIce"
+     ],
+     "rules": {
+      "slippery": 30,
+      "slipperyAs": "thinIce",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "72-5": {
+     "fields": [
+      "frozen"
+     ],
+     "rules": {
+      "field": "frozen",
+      "misty": false,
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "72-6": {
+     "fields": [
+      "thinIce",
+      "windy"
+     ],
+     "rules": {
+      "slippery": 30,
+      "slipperyAs": "thinIce",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "72-7": {
+     "fields": [
+      "frozen",
+      "thinIce",
+      "windy"
+     ],
+     "tuned": [],
+     "rules": {
+      "field": "frozen",
+      "slippery": 30,
+      "slipperyAs": "thinIce",
+      "wind": "windy",
+      "misty": false,
+      "dark": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    }
+   }
   },
   "m21": {
    "map": 38,

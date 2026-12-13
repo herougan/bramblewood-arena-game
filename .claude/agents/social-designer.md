@@ -30,3 +30,5 @@ You make every post look like the game. Brand rules: `docs/social/brand.md` (you
 
 ## Report (under 8 lines)
 The cover frame chosen and why, anything moved for the safe area, the paths of the PNGs you looked at.
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

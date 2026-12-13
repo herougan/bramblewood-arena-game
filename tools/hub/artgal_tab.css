@@ -1,0 +1,16 @@
+/* artgal_tab.css — the 🎨 Art tab (2026-12-12, HUBART1). Colours are the hub's theme tokens only. */
+.ag{padding:0 2px 24px;}
+.ag .subtabs button b{font-weight:700; opacity:.7; margin-left:2px;}
+.ag-h{margin:18px 0 8px; font:700 17px 'Baloo 2',system-ui,sans-serif;} .ag-h small{color:var(--ink-muted); font-weight:600;}
+.ag-g{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;}
+.ag-i{display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px; max-width:210px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); cursor:pointer; font:inherit;}
+.ag-i:hover{background:var(--surface-2);} .ag-i:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.ag-t{display:block; background-color:var(--surface-2); background-repeat:no-repeat; image-rendering:pixelated; border-radius:4px; flex:0 0 auto;}
+.ag-n{font:600 12px Nunito,system-ui,sans-serif; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:56px;}
+.ag-s{font:11px Nunito,system-ui,sans-serif; color:var(--ink-muted);}
+.ag-box{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:12px;} .ag-box[hidden]{display:none;}
+.ag-scrim{position:absolute; inset:0; background:rgba(0,0,0,.6);}
+.ag-card{position:relative; max-width:min(780px,100%); max-height:100%; overflow:auto; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center;}
+.ag-pic{display:flex; justify-content:center;} .ag-cap{margin:10px 0 0; font-size:14px; overflow-wrap:anywhere;}
+.ag-x{position:absolute; top:6px; right:6px; z-index:1; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px; width:32px; height:32px; cursor:pointer;}
+@media (max-width:640px){ .ag-i{max-width:46vw;} }

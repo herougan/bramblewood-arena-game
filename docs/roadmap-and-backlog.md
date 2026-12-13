@@ -130,3 +130,12 @@ canonical item-by-item tracker.)
 | 51-60 | Magic |
 | 61-70 | Escalation; darkness (Devilry) learnt at Map 66 |
 | 71-80 | Lightness (Ecclesia) learnt at Map 77 |
+
+## The player's own map (owner 2026-12-11 22:31 / 22:32; very far future)
+
+> "Add a map just for the user, with the tent, the nest, the shop, and in the future, production facilities like farms and mines. This will be a very far future element."
+> "Think about monster hunter farms or the room of requirement (but better) n hogwarts legacy"
+
+- **What it is:** a home map that belongs to the player, not a road map: the screens that already exist as menus (the tent, the nest, the shop) become places on it, and later production buildings (farms, mines) are built there.
+- **The references:** Monster Hunter's farm (gathering spots that fill while you are away, upgraded with materials, collected in one sweep) and Hogwarts Legacy's Room of Requirement (one room you reshape: place stations, decorate, grow plants, keep beasts in vivariums, brew). "But better": to be worked out when it comes up; first thoughts only: creatures from your own collection living there and producing (a farm worked by the cards you own), visits from friends, and buildings tied to the game's resources (Lumber, Stone, Metal, Gold).
+- **Waits on:** the economy (parked by the owner 12-06 11:43) and the resources past Lumber (Stone, Metal and Gold stay off Maps 0-20, ECONSK1). Nothing is built until the owner opens it.

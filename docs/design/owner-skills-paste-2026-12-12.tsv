@@ -1,0 +1,110 @@
+Your skill	Family	Your action	Your token	Game key	Game name	Params	Game description	Status
+Swarm				swarm	Swarm	types	+1 Attack for every ally that shares a type with it.	in game
+Foraging		Forage	(Berries)	foraging	Foraging	N (number, min 1, default 1)	+1 Berry each turn. 3 Berries heal your most hurt other ally 3.	in game
+Thorns				thorns	Thorns	N (number, min 0)	Melee attackers take 1 damage.	in game
+Quick				quick	Quick	on / off	Swings at Speed 2, with the Bolts: before Arrows and units without Quick.	retired 11-18 into Swift (SKAUD1); Hasten still grants it
+		Draw						action form only
+Armor		Gain/Grant Armor	Bonus Armor	armor	Armor	N (number, min 0)	Takes 1 less damage from every swing, arrow and spit but magic (never below 0). Magic goes past it.	in game
+Pierce				pierce	Pierce	N (number, min 0)	Its melee hits ignore 1 Armor.	in game
+Taunt		Taunt		taunt	Taunt	on / off	Enemies facing it or beside that column must attack it.	in game
+Bulwark		Build Bulwark		bulwark	Bulwark	N (number, min 1, default 1)	As it arrives it builds 1 × Log Wall (0/5 each) in the free front-row slots nearest it.	in game
+		// If the skill & action has the same name, (a) The skill is once per turn (b) It could mean the action is the common form						
+Crab Claw				crabClaws	Crab Claws	on / off	Pinches a random enemy to its left or right, never the one in front; with none, the bramble.	in game
+Fork				fork	Fork	on / off	Strikes up to 2 adjacent enemies in front of this unit	in game
+Twin Strike				twinStrike	Twin Strike	on / off	Attacks twice.	in game
+Cleave		Sweep		sweep	Cleave	N (number, min 1, default 1)	Also deals 1 damage to the units beside its target.	in game
+Delivery		Deliver <Resource>		delivery	Delivery	selectNumber	When it becomes Ready: gain 1 Lumber, once.	in game
+Forestry		Create <Resource>		forestry	Forestry	N (number, min 1, default 1)	Every turn while Ready: gain 1 Lumber.	in game
+Quarrying				quarrying	Quarrying	N (number, min 1, default 1)	Every turn while Ready: gain 1 Stone.	in game
+Mining				mining	Mining	N (number, min 1, default 1)	Every turn while Ready: gain 1 Metal.	in game
+Prospecting				prospecting	Prospecting	N (number, min 1, default 1)	Every turn while Ready: gain 1 Gold.	in game
+Pearl				pearl	Pearl	N (number, min 1, default 1)	When it becomes Ready, you gain 1 Pearl. A Pearl pays for 1 Lumber or 1 Stone.	retired
+Masonry		Masonry		masonry	Masonry	N (number, min 1, default 1)	Every turn while Ready: turn 2 Lumber into 1 Stone, up to 1 times.	in game
+Refinement		Refinement		refining	Refining	N (number, min 1, default 1)	Each turn while Ready, turns 2 Lumber and 2 Stone into 1 Metal, if you have them.	in game
+Barter		Trade <Resource> <Resource>		barter	Barter	on / off	Pay what you lack with Gold: Lumber 1, Stone 2, Metal 4.	in game
+Scavenger		Scavenge		scavenge	Scavenge	N (number, min 1, default 1)	When a surrounding unit dies, +1 scavenge points. Every 3 points: 1 Lumber.	in game
+Salvager		Salvage		salvage	Salvage	N (number, min 1, default 1)	When a surrounding structure dies, +1 salvage points. Every 3 points: 1 Stone.	in game
+Plunderer		Plunder		plunder	Plunder	N (number, min 1, default 1)	When its swing lands: steal up to 1 Gold.	in game
+Pickpocket		Pickpocket		pickpocket	Pickpocket	on / off	On Emerge, grabs the nearest dropped enemy weapon. Its hits steal a unit's weapon. Not if it has one.	in game
+Diurnal				diurnal	Diurnal	twoNumber	By day: +1/+0.	in game
+Nocturnal				nocturnal	Nocturnal	twoNumber	At night: +1/+0.	in game
+Flying				flying	Flying	on / off	Dodges half of all attacks from units without Flying.	in game
+Tide				tide	Tide	N (number, min 1, default 1)	Flood: +1 Attack. Ebb: +1 Armor.	in game
+Keen Sense				keenSense	Keen Sense	on / off	Darkness, Blind and Evasive (camouflage) don't make it miss grounded units; it can't be Blinded.	in game
+Echolocation				sonar	Echolocation	on / off	Never misses from Darkness, Blind, Smoke or Fog, and can't be Blinded.	retired into Keen Sense (Sonar); a Codex Echolocation is planned
+Dynamite		Detonate		dynamite	Dynamite	twoNumber	A 3-upkeep fuse; at 0 it blows: 5 fire damage to every surrounding unit.	in game
+Bounty				bounty	Bounty	N (number, min 0)	When played, gain 1 Lumber. When it dies, the opponent gains 1 Lumber.	in game
+Embrittle		Embrittle	Fragile	brittle	Embrittle	N (number, min 1, default 1)	Its hits make the target Fragile for a round.	in game
+Harden		Harden	Sturdy	harden	Harden	N (number, min 1, default 1)	Its hits make an ally beside it Sturdy (takes half) for a round.	in game
+Enfeeble		Enfeeble	Feeble	enfeeble	Enfeeble	N (number, min 1, default 1)	Its hits make the target Feeble (deals half) for a round.	in game
+Embolden		Embolden	Might	embolden	Embolden	N (number, min 1, default 1)	Its hits make an ally beside it Mighty (deals double) for a round.	in game
+Hasten		Hasten	Hasten	haste	Hasten	on / off	It and the allies beside it are Quick (they swing at Speed 2).	in game
+Intimidate		Intimidate		intimidate	Intimidate	N (number, min 1, default 2)	The enemy facing it attacks for 2 less.	in game
+Exploit		Exploit	Exploit	exploit	Exploit	N (number, min 1, default 2)	Its hits put 2 Exploit tokens on the target: each later hit on it deals 1 more.	in game
+Shield		Gain/Grant Shield	Shield	shield	Shield	N (number, min 1, default 1)	Arrives with 1 Shield: temporary Health that soaks damage first.	in game
+Weaken		Weaken	Weak	weaken	Weaken	N (number, min 1, default 1)	Its hits take 1 Attack from the target for good.	in game
+Inspire		Inspire	Inspiration	inspiring	Inspiring	N (number, min 0)	Attacking gives adjacent allies 1 Inspiration: +1 Attack each on every hit of their next turn.	in game
+Arrow		Arrow	Arrow	arrow	Arrow	N (number, min 0)	While Ready, shoot the enemy facing it (or the nearest) for 1 damage every upkeep.	in game; plain Arrow; kinds below
+(Fire)	Arrow	(Fire)	(Burning)	fireArrow	Arrow (Flaming)	N (number, min 0)	While Ready, shoot the enemy facing it (or the nearest) for 1 fire damage every upkeep.	in game
+(Serrated)	Arrow	(Serrated)	(Bleed)					new kind (no Serrated / Poison Arrow yet)
+(Ice)	Arrow	(Ice)	(Freeze)	iceArrow	Ice Arrow	N (number, min 1, default 2)	While Ready, every upkeep: shoots 2 cold damage at the foe facing it (or nearest), and it Freezes.	in game
+(Poison)	Arrow	(Poison)	(Poison)					new kind (no Serrated / Poison Arrow yet)
+Twin Shot		Twin Shot		twinShot	Twin Shot	N (number, min 1, default 2)	While Ready, shoot two random enemy units for 2 damage each every upkeep.	in game
+Bolt		Bolt	Bolt					family: Cinder, Water Bolt, Ice, Poison Spit, Spark
+(Fire)	Bolt	(Fire)	(Burning)	fireBolt	Cinder	N (number, min 1, default 2)	While Ready, spit fire at the enemy facing it (or the nearest) for 2 fire damage every upkeep.	in game
+(Water)	Bolt	(Water)	(Wet)	waterBolt	Water Bolt	N (number, min 1, default 1)	While Ready, every upkeep: 1 water damage to the foe facing it (or nearest), and makes it Wet.	in game
+(Ice)	Bolt	(Ice)	(Freeze)	iceBolt	Ice	N (number, min 1, default 2)	While Ready, every upkeep: 2 cold damage to the foe facing it (or nearest), and it Freezes.	in game
+(Poison)	Bolt	(Poison)	(Poison)	poisonBolt	Poison Spit	N (number, min 1, default 2)	While Ready, spit poison at the enemy facing it (or the nearest): 2 Poison every upkeep.	in game
+(Electric)	Bolt	(Electric)		shockBolt	Spark	N (number, min 1, default 2)	While Ready, every upkeep: 2 lightning damage to the foe facing it (or nearest), and Shocks it.	in game
+Blast		Blast	Blast					new
+(Fire)	Blast	(Fire)	(Burning)					new
+(Water)	Blast	(Water)	(Wet)					new
+(Ice)	Blast	(Ice)	(Freeze)					new
+(Poison)	Blast	(Poison)	(Poison)					new
+(Electric)	Blast	(Electric)						new
+Powder		Powder	Powder					family
+(Poison)	Powder	(Poison)	(Poison)	poisonPowder	Poison Powder	N (number, min 1, default 2)	Each turn, after the arrows: 2 Poison on the enemy in front or nearest. No damage.	in game
+(Paralysis)	Powder	(Paralysis)	(Paralysed)	paralysisPowder	Paralysis Powder	N (number, min 1, default 1)	Each turn, after the arrows: Stun 1 on the enemy in front or nearest, if not stunned. No damage.	in game
+(Sleep)	Powder	(Sleep)	(Sleep)	sleepPowder	Sleeping Powder	N (number, min 1, default 1)	Each turn, after the arrows: Sleep 1 on the enemy in front or nearest, if awake. No damage.	in game
+Parasite				parasite	Parasite	on / off	Can be played onto an enemy unit in reach. It feeds on it each round: its Attack in damage.	in game
+Leech				sap	Leech	N (number, default true)	Heals for the damage its hits deal.	in game
+Injured				injured	Injured	N (number, min 1, default 1)	Comes into play with 1 damage already on it (at least 1 Health left). It can be healed.	retired
+Constrict		Constrict		strangle	Constrict	N (number, min 1, default 2)	Its hits Bind the target for a round and squeeze it for 2.	in game; the game calls it Constrict (key strangle)
+Ambush		Ambush		ambush	Ambush	N (number, min 1, default 3)	When an enemy unit enters the slot facing it (played, spawned or moved in), deal 3 damage to it.	in game
+Pounce		Pounce		pounce	Pounce	selectNumber	When played: 1 damage to the foe facing it, else one beside it, else the bramble.	in game
+Tangle		Tangle		tangle	Tangleweed	N (number, min 1, default 1)	Its hits Bind the target: it can't attack for 1 round.	in game
+Stun		Stun	(Stunned)	stunOnHit	Stun	N (number, min 1, default 1)	Its hits have a 1 in 3 chance to Stun the target for 1 round.	in game
+Petrify		Petrify	(Petrification)	petrify	Petrify	N (number, min 1, default 1)	Its attacks turn the target to stone for a round.	retired
+Bleed		Bleed	(Bleed)	bleed	Bleed	N (number, min 0)	Every melee hit it lands adds 1 Bleed.	in game
+Venomous		Poison	(Poison)	poison	Venomous	N (number, min 0)	Every melee hit it lands adds 1 Poison.	in game
+Nursing		Nurse		nursing	Nursing	N (number, min 1, default 2)	Every upkeep, heal a random hurt ally for 2.	in game
+Cure		Cure		cure	Cure	on / off	Every upkeep, cure up to 1 Poison from your most poisoned unit. Poison only.	in game
+Spawn		Spawn		onDeathSpawn	Progeny	cardCount	When it dies, new units take its place.	in game
+Offspring				offspring	Offspring	N (number, min 1, default 1)	On arrival, pays 1 Lumber for 1 copies at half Attack and Health, Wait 1. No Lumber, no copies.	in game
+Bulldoze		Bulldoze		bulldoze	Bulldoze	N (number, min 1, default 1)	Its swing ploughs on to the centre: every enemy on the way takes the full hit.	in game
+Dogfighter				dogfighter	Dogfighter	N (number, min 1, default 1)	Its hits and shots deal 1 more to Flying and Mach units.	in game
+Endurance								new
+Rage				rage	Rage	on / off	Below half Health: double Attack and takes half damage.	in game
+Desparado				desperado	Desperado	on / off	At a quarter of its Health or less: strikes twice and takes double damage.	in game
+Carnage				carnage	Carnage	N (number, min 1, default 3)	While it has seen 3 or more enemy units die (since it came onto the field): +2/+2.	in game
+Harbinger				harbinger	Harbinger	N (number, min 1, default 1)	Whenever another unit dies, on either side, it gains +1/+1 (up to 3 a round).	retired
+Devour				devour	Devour	twoNumber	Once, using your play: drag a hand card onto it to eat it for +1/+0.	in game
+Carrion				carrion	Carrion	N (number, min 1, default 1)	When any other unit dies: heals 1.	in game
+Pulverise				pulverise	Pulverise	on / off	Ignores Armor, double damage to Structures. A landed swing breaks the target's Armor, Magic Armor and equipment.	in game
+Puncture				puncture	Puncture	N (number, min 0)	Each melee hit also deals 1 damage to the enemy bramble.	retired
+Momentum			(Momentum)	momentum	Momentum	N (number, min 0)	+1 Attack every time it kills a unit.	in game
+Temper		Temper	(Tempered)					new
+Sharpen		Sharpen	(Sharp)					new
+Fortify		Fortify	(Fortified, now=max(previous, new))	fortify	Fortify	text (e.g. Thorns 1, +1 Health)	Your bramble gets it for the fight, even after this unit dies.	in game
+Smoke Bomb		Smoke Bomb	Smoke Bomb	smokeBomb	Smoke Bomb	on / off	Each round, 1 in 2: smoke-bombs a random unit. Allies hide in Smoke; enemies are Blinded.	in game
+Loyal				loyal	Loyal	twoNumber	While an ally leader is on the field: +1/+0.	in game
+Natural Leader								new (Pack Leader exists: links Pack units, +2/+2)
+Wither		Wither	(Withered)	wither	Wither	N (number, min 1, default 1)	Its hits wither: -1 max Health a round for 3 rounds, and no healing meanwhile.	retired
+Corrode		Corrode	(Corroded)	corrode	Corrode	N (number, min 0)	Its hits leave Corrode 1: 1 less Attack, fading 1 a round after the last hit.	retired 12-09 (your call)
+Acid		Acid	(Corroded)					not built
+Mimic		Mimic		mimic	Mimic	on / off	When it enters play, it copies a random ally: its skills, and the higher of each stat.	in game
+Gorge		Gorge						Codex only: your 12-09 rework (free now, no play next round) not built
+Huge		Huge		huge	Huge	on / off	Takes 2 slots. One unit: one Health, one turn.	in game; paused: today it takes two board slots
+Tiny								new: needs no play, any number Lumber allows (your 00:15 answer)
+Fossil		Fossil						not built as a skill
+Baby		Baby						new (Hatchling exists?)

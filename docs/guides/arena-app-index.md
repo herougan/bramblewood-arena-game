@@ -24,18 +24,19 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 1910, `escapeAttr` 1319, `getCardDefs` 641, `numOr` 406, `boardCardEl` 361, `showToast` 309, `reducedMotion` 275, `floatText` 207, `fxAtLeast` 181, `hasGsap` 163, `iconHTML` 153, `cardTileHTML` 137, `switchTab` 118, `fnoise` 106, `mapNumberOf` 105, `fightSafe` 95, `sk1Patch` 91, `denyShake` 87, `loadConquestProgress` 85, `conquestNodeId` 82, `isSignedIn` 78, `fxHook` 77, `sleep` 74, `renderBoard` 72, `hqTileEl` 71, `cardBaseLevel` 71, `baseKind` 63, `viewerHandPid` 62, `grantText` 61, `findConquestNode` 60, `grantCurrency` 59, `mainConquestMaps` 55, `renderPlay` 52, `parseGrantText` 50, `updateCardHpDisplay` 49, `saveCurrencies` 48, `updateCardStatusDisplay` 47, `unlockCardForPlayer` 47, `loadTutorialDone` 47, `loadDialogueFlags` 46, `fxLevel` 46, `isMapUnlocked` 45, `deckTotal` 45, `mapIdAt` 43, `dnFloat` 42, `animMs` 41, `tabOpen` 40, `renderForge` 40, `maxCopiesForRarity` 40, `loadTutorial2Done` 36, `skillDefOf` 35, `loadFactionChoice` 35, `cardSourceOf` 35, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `featureUnlocked` 33, `setDialogueFlag` 32, `getCardLevel` 32, `conquestMapCleared` 32
+`escapeHtml` 1952, `escapeAttr` 1360, `getCardDefs` 648, `numOr` 435, `boardCardEl` 381, `showToast` 313, `reducedMotion` 286, `floatText` 210, `fxAtLeast` 196, `fnoise` 188, `hasGsap` 163, `iconHTML` 152, `cardTileHTML` 137, `switchTab` 134, `mapNumberOf` 111, `fightSafe` 100, `sk1Patch` 94, `denyShake` 87, `loadConquestProgress` 85, `conquestNodeId` 82, `isSignedIn` 79, `fxHook` 77, `hqTileEl` 75, `sleep` 74, `renderBoard` 73, `cardBaseLevel` 71, `viewerHandPid` 66, `baseKind` 63, `grantText` 61, `findConquestNode` 61, `grantCurrency` 59, `mainConquestMaps` 56, `renderPlay` 54, `fxLevel` 54, `tabOpen` 53, `parseGrantText` 50, `updateCardHpDisplay` 49, `updateCardStatusDisplay` 48, `saveCurrencies` 48, `unlockCardForPlayer` 47, `loadTutorialDone` 47, `mapIdAt` 46, `loadDialogueFlags` 46, `isMapUnlocked` 45, `deckTotal` 45, `dnFloat` 42, `animMs` 41, `renderForge` 40, `maxCopiesForRarity` 40, `skillDefOf` 39, `loadTutorial2Done` 37, `blip` 36, `loadFactionChoice` 35, `cardSourceOf` 35, `featureUnlocked` 34, `dnLogNum` 34, `resolveRound` 33, `pushLog` 33, `setDialogueFlag` 32, `isEasterEgg` 32
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
 - `ROAD_RARITY`: card-pool-2026-10-19.js, decisions-2026-10-18.js, faction2-2026-12-01.js, pale-desert-2026-10-19.js
 - `CHEAT2`: cheat2-2026-11-16.js
 - `NET1_OVR`: net1-2026-11-12.js
+- `MUSIC2`: music2-2026-12-07.js
 - `CODEX_ANIMAL_UT`: animal-tags-2026-10-19.js
 - `CODEX_UX`: ux-2026-10-19.js
 - `UI18_CODEX_SKILLS`: ui18-2026-11-03.js
 - `UI36_ACHVCARDS`: no test names it
-- `NET1_CARDS`: net1-2026-11-12.js
+- `NET1_CARDS`: net1-2026-11-12.js, secdb1c-2026-12-09.js
 - `DECK_SYNC_SY`: deck-sync-2026-10-19.js
 - `ECON1_INCOME`: econ1-2026-10-30.js, econ3-2026-11-03.js
 - `ECON1_BLOSSOMS`: econ1-2026-10-30.js
@@ -44,6 +45,7 @@
 - `BRAMBLES_UX`: ux-2026-10-19.js
 - `DECK_LEADER_SY2`: deck-sync-2026-10-19.js
 - `MATERIA_SOCKET_H1`: h1-2026-10-24.js
+- `SECDB1C_LIVE`: secdb1c-2026-12-09.js
 - `SAVE_GUARD_UI12`: fixpack1-2026-11-26.js, ui12-save-guard-2026-10-31.js
 - `PALE_DESERT`: no test names it
 - `C13_ADMIN_SUBMAPS`: content13-2026-11-07.js
@@ -55,22 +57,31 @@
 - `PERSONAL2`: no test names it
 - `PERSONAL3`: no test names it
 - `CHEST1`: chest1-2026-12-02.js
+- `FX1206`: fx1206-2026-12-05.js, fx1207-2026-12-05.js
+- `VFX1207`: vfx1207-2026-12-07.js
+- `VFXC`: vfxc-2026-12-07.js
+- `VFXD`: vfxd-2026-12-07.js
+- `VFXF`: vfxf-2026-12-08.js
 - `FORGE_UX`: ux-2026-10-19.js
 - `SCALE_TRAIL`: scale-trail-2026-10-18.js
 - `FORGE_FG`: fg-2026-10-19.js
+- `NAV4`: nav4-2026-12-06.js
+- `UX1207`: poll1-2026-11-17.js, ux1207-2026-12-07.js, uxd-2026-12-07.js
+- `UXB`: uxb-2026-12-07.js
+- `NAV3`: nav3-2026-12-04.js
 - `NEST_SLOTS_NF`: ne-2026-10-24.js, nf-2026-10-19.js
 - `FACTION_REWARD_TRACK`: faction2-2026-12-01.js, rewards-pass-2026-10-21.js
 - `UI17_FULL_RESET`: ui17-2026-11-03.js
 
 ## Engine: AI (CPU) functions
 
-`aiDevourPlan`, `aiEvoluteBase`, `aiEquipWorth`, `aiEquipPlay`, `aiHazardPick`, `aiHazardWorth`, `aiChooseSlot`, `aiLaneWeight`, `aiLanePick`, `aiLaneBonus`, `aiLaneTie`, `aiPowderVs`, `aiBonusVs`, `aiGiWorth`, `aiCanSwing`, `aiSwingOdds`, `aiChooseSlotSmartest`, `aiSlotScorerSmartest`, `aiBloomOdds`, `aiBloomSlotTerm`, `aiWinEnds`, `aiDeckAvgCost`, `aiReserveOf`, `aiPlanPlay`, `aiLosingBadly`, `aiSavePlan`, `aiLeaderToGather`, `aiFreeCard`, `aiBestKillNow`, `aiDoomed`, `aiSacrificePick`, `aiFieldWorth`, `aiDarkCastWorth`, `aiSightMissAt`, `aiPitch`, `aiSpellGainNow`, `aiUsefulNow`, `aiResourceGap`, `aiIncomingOnBramble`, `aiLethalBlock`, `aiShortOfResources`, `aiFogFor`, `aiSees`, `aiFront`, `aiFoes`, `aiTakeTurn`, `aiTakeTurnInner`, `aiTakeTurnOnce`
+`aiDevourPlan`, `aiEvoluteBase`, `aiEquipWorth`, `aiEquipPlay`, `aiHazardPick`, `aiHazardWorth`, `aiChooseSlot`, `aiLaneWeight`, `aiLanePick`, `aiLaneBonus`, `aiLaneTie`, `aiPowderVs`, `aiBonusVs`, `aiGiWorth`, `aiCanSwing`, `aiSwingOdds`, `aiChooseSlotSmartest`, `aiSlotScorerSmartest`, `aiBloomOdds`, `aiBloomSlotTerm`, `aiWinEnds`, `aiDeckAvgCost`, `aiReserveOf`, `aiPlanPlay`, `aiLosingBadly`, `aiSavePlan`, `aiLeaderToGather`, `aiFreeCard`, `aiBestKillNow`, `aiDoomed`, `aiSacrificePick`, `aiFieldWorth`, `aiDarkCastWorth`, `aiSightMissAt`, `aiPitch`, `aiSpellGainNow`, `aiUsefulNow`, `aiResourceGap`, `aiIncomingOnBramble`, `aiLethalBlock`, `aiShortOfResources`, `aiFogFor`, `aiSees`, `aiFront`, `aiFoes`, `aiHugeLoss`, `aiTakeTurn`, `aiTakeTurnInner`, `aiTakeTurnOnce`
 
 ## Engine: Trigger and effect firing
 
-`fireOnSacrifice`, `fireOnExile`, `fireDamageAction`, `fireHitLands`, `firePitchTriggers`, `fireFireball`, `fireMeteor`, `fireDynamite`, `fireRocket`, `fireLandslide`, `fireEarthquake`, `fireArrowVolley`, `fireShotsOf`, `fireMissile`, `fireGash`, `fireRender`, `fireSpawnFamilyTriggers`, `fireRoundStartTriggers`, `fireHealTriggers`, `fireReadyFor`, `firePositionBeam`, `fireOnKillTriggers`
+`fireOnSacrifice`, `fireOnBoard`, `fireOnExile`, `fireDamageAction`, `fireHitLands`, `firePitchTriggers`, `fireFireball`, `fireMeteor`, `fireDynamite`, `fireRocket`, `fireLandslide`, `fireEarthquake`, `fireArrowVolley`, `fireShotsOf`, `fireMissile`, `fireGash`, `fireRender`, `fireSpawnFamilyTriggers`, `fireRoundStartTriggers`, `fireHealTriggers`, `fireReadyFor`, `firePositionBeam`, `fireOnKillTriggers`
 
 ## Saved state
 
-171 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
+173 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
 (docs/guides/networking-api.md).

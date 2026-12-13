@@ -36,3 +36,5 @@ You keep the game's texts and translations right. Cheat sheet: `docs/guides/i18n
 
 ## Report (under 10 lines)
 Keys added or fixed (count per pack), terms you had to choose, English you suggest shortening, the runner's line (passed / failed / cached).
+
+- Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).

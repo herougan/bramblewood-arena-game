@@ -1,0 +1,9 @@
+{
+ "_about": "CONSIST1 (2026-12-13) follow-up of plan-rewards.json: the three GD-5 rows tests/gd2 reported before the package (Map 13's 9-2 paid an exclusive and a pack card; Maps 43 / 44's first-clear pack cards were off their lists).",
+ "firstPack": {
+  "mk:9-2": null,
+  "mk:9-5": "ironclaw-fiddler",
+  "m6:17-1": "snow-bunting-archer",
+  "mi:17-A-1": "badger-berserker"
+ }
+}

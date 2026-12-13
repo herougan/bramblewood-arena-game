@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2026-11-22 (package PACKSET1): writes canonical/pack-bonus-suggestions.json (rerunnable: node tools/packset1_suggest.js)
-//   bonus    3 per map (Maps 0-24): cards on no map list, in no fight deck / reward (every node of every map), not the owner's Yes picks, not an Easter egg, token,
+//   bonus    3 per map (Maps 0-40; 0-24 until CONSIST1): cards on no map list, in no fight deck / reward (every node of every map), not the owner's Yes picks, not an Easter egg, token,
 //            faction, Baby, equipment or raid card; chosen by the map's biome (unit-themes), the animals already on the map's lists, and the map's budget step.
 //            The owner picks YES / NO and the map in the Pack Editor's "All cards" panels; 2 per map is the ask, the third is the spare.
 //   tutorial dozens per faction (otters, hummingbirds): low-rarity cards (base, faction, unlisted or listed commons) that fit the faction's animals.
@@ -21,7 +21,7 @@ const cand = Object.values(D).filter(d => { const k = (d.source || {}).kind; if 
   if (k === 'pack' && !(parseInt(d.source.tier, 10) >= 1 && parseInt(d.source.tier, 10) <= 10)) return false;
   return !listed.has(d.id) && !inFight(d.id); }); // 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #12): a card taken out of the map lists (a Yes pick no longer listed, e.g. the Camouflage Frog) may be a bonus card; was: not a Yes pick at all
 const KIN = {}; U.vocab.biomes.forEach(b => { KIN[b.id] = b.kin || []; });
-const maps = U.maps.filter(m => !m.sub && m.no <= 24).sort((a, b) => a.no - b.no);
+const maps = U.maps.filter(m => !m.sub && m.no <= 40).sort((a, b) => a.no - b.no); // 2026-12-13 (CONSIST1, owner 12-13 "update everything"): Maps 0-40 (was 0-24), the band the road now holds
 const mapAnimals = m => { const e = pools.maps[m.id] || {}, s = new Set(); [].concat(e.cards || [], ...Object.values(e.submaps || {})).forEach(id => { const u = units[id]; if (u) s.add(u.animalGroup || u.animal); }); return s; };
 const score = (d, m, an) => { const u = units[d.id] || {}, bio = u.biomes || []; let s = 0; const why = [];
   if (bio.includes(m.biome)) { s += 6; why.push('a ' + m.biome.replace(/-/g, ' ') + ' creature'); } else if (bio.some(b => (KIN[m.biome] || []).includes(b) || (KIN[b] || []).includes(m.biome))) { s += 2; why.push('near ' + m.biome.replace(/-/g, ' ')); }

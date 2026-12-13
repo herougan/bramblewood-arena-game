@@ -18,6 +18,7 @@ PLAN_F = 'docs/design/biome2-2026-12-05.md'
 PLAN_C = 'docs/design/biome2c-2026-12-06.md'
 PROMPT_DOCS = ['docs/design/biome2c-2026-12-06.md', 'docs/design/skdist3-2026-12-05.md']
 SKD = 'docs/design/skdist2-2026-12-03.json'
+MSK = 'canonical/map-skills.json'   # 2026-12-13 (CONSIST1): the Biomes rows' first-time skills (the owner's Maps 0-40 table)
 
 
 def _git(root, *a):
@@ -170,12 +171,31 @@ def classes(root, sn):
     return by_map, names, keys
 
 
+def _featured(root, SN):
+    """2026-12-13 (CONSIST1): the owner's Maps 0-40 table (canonical/map-skills.json, by map id) and a featured name -> data key reader (the game's labels)."""
+    ms = json.load(open(os.path.join(root, MSK), encoding='utf-8'))['maps'] if os.path.exists(os.path.join(root, MSK)) else {}
+    inv = {}
+    for k, v in SN.items(): inv.setdefault(v.lower(), k)
+    def keyof(label):
+        l = re.sub(r'\s*\(.*\)\s*$', '', label).strip().lower()
+        return inv.get(l) or inv.get(l + 's') or inv.get(l[:-1] if l.endswith('s') else l) or ''
+    return ms, keyof
+
+
 def biomes(root, cd, rd, wants, md):
     import skill_list_data as SLD
     SN = skill_names(cd)
-    lineup, light = plan(root)
-    d = json.load(open(os.path.join(root, SKD), encoding='utf-8')) if os.path.exists(os.path.join(root, SKD)) else {'maps0to20': [], 'plan21to40': []}
-    m20 = {m['map']: m for m in d.get('maps0to20', [])}; p40 = {m['map']: m for m in d.get('plan21to40', [])}
+    lineup0, light = plan(root)
+    # 2026-12-13 (CONSIST1, owner 12-13 22:34 "make sure to update everything, e.g. biomes"): the rows follow the game's order (MAPS3). The first-time
+    # skills are the owner's Maps 0-40 table (canonical/map-skills.json featured, by map id; was skdist2's lists by the FIELD3-era map numbers) with
+    # the map's list cards that carry each; BIOME2's lineup (zone, description) is matched by the map's name, not its old number, and its zone
+    # headings (old order) are left out.
+    ms, keyof = _featured(root, SN)
+    lists = (json.load(open(os.path.join(root, 'canonical', 'map-pools.json'), encoding='utf-8')).get('maps') or {})
+    cname = {c['id']: c['n'] for c in cd['cards']}; cks = {c['id']: set(c.get('ks') or []) for c in cd['cards']}
+    bynm = {}
+    for row0 in lineup0.values(): bynm.setdefault(row0['zone'].split(':', 1)[0].strip().lower(), row0)
+    lineup = {m['id']: bynm.get(m['name'].lower(), {}) for m in cd['maps']}
     counts = {}
     for c in cd['cards']:
         if c.get('ml') and not c['test'] and not c['tok']: counts[c['ml'][1]] = counts.get(c['ml'][1], 0) + 1
@@ -187,26 +207,22 @@ def biomes(root, cd, rd, wants, md):
     ls_by_map, ls_names, _ = classes(root, SN)
     ls_names |= {'forgedblade'}   # the survey's name for forgeWeapon
     held = lambda label: re.sub(r'[^a-z]', '', label.lower()) in ls_names
-    def prem(n):
-        items, words = [], []
-        if n in m20:
-            for p in [q for q in m20[n]['premieres'] if not held(q['label'])]:
-                tag = 'new, light' if p.get('light') else 'new'
-                if p.get('side'): tag += ', side map'
-                items.append(SLD._chip(SN.get(p['skill'], p['label']), tag, 'light' if p.get('light') else 'new', p['carriers'], key=p['skill'] if p['skill'] in SN else '')); words += [SN.get(p['skill'], p['label'])] + p['carriers']
-            for f in m20[n].get('forms', []) + m20[n].get('kinds', []): items.append(SLD._chip(SN.get(f, f), 'form', 'form', [], key=f if f in SN else '')); words.append(SN.get(f, f))
-        if n in p40:
-            for p in [q for q in p40[n]['premieres'] if not held(q['skill'])]:
-                new = p['type'].lower().startswith('new')
-                items.append(SLD._chip(p['skill'], ('new' if new else 'form') + ', plan', 'new' if new else 'form', p['carriers'])); words += [p['skill']] + p['carriers']
-        return (f'<ul class="sl-ps">{"".join(items)}</ul>' if items else '<span class="bm-none">nothing new premieres here</span>'), words
+    def prem(mid):
+        e = ms.get(mid) or {}; items, words = [], []
+        ph = [str(x.get('name', '') if isinstance(x, dict) else x).lower() for x in e.get('placeholders') or []]
+        for lab in e.get('featured') or []:
+            if held(lab): continue
+            k = keyof(lab); car = [cname.get(c, c) for c in (lists.get(mid) or {}).get('cards', []) if k and k in cks.get(c, ())]
+            tag = 'featured' + (', placeholder' if any(x.startswith(lab.lower()) for x in ph) else '') + ('' if car or not k else ', no carrier yet')
+            items.append(SLD._chip(SN.get(k, lab) if k else lab, tag, 'new', car, key=k)); words += [lab] + car
+        return (f'<ul class="sl-ps">{"".join(items)}</ul>' if items else '<span class="bm-none">no featured skills</span>'), words
 
     def row(m, sub=False):
-        n = m['num']; L = lineup.get(n, {}) if not sub else {}; li = light.get(n, {}) if not sub else {}
+        n = m['num']; L = lineup.get(m['id'], {}) if not sub else {}; li = light.get(n, {}) if not sub else {}
         name = m['name'] if not (m['name'] == 'Reserved' and L) else (L.get('group', '').split('. ', 1)[-1] + ' (being built)')
         dn = DN.get(m['dn'], ('', m['dn']))
         t = rmaps.get(m['id'])
-        pw, pwords = prem(n) if not sub else ('', [])
+        pw, pwords = prem(m['id']) if not sub else ('', [])
         wl = wants.get(m['id'], [])
         nf = len(m['fights'])
         sumline = ' · '.join(x for x in [L.get('desc', ''), f'{dn[0]} {dn[1]}', f'{nf} fight{"s" if nf != 1 else ""}' if nf else 'no fights yet'] if x)
@@ -225,16 +241,14 @@ def biomes(root, cd, rd, wants, md):
 
     out, search, last_group = [], [], None
     for m in mains:
-        g = lineup.get(m['num'], {}).get('group', '')
-        if g and g != last_group: out.append(f'<p class="bm-zone">{E(g)}</p>'); last_group = g
         h, hay, name = row(m); out.append(h)
-        search.append(['Biome', f'Map {m["num"]}: {name}', lineup.get(m['num'], {}).get('desc', ''), hay, {'tab': 'biomes', 'el': 'bm-' + m['id']}])
+        search.append(['Biome', f'Map {m["num"]}: {name}', lineup.get(m['id'], {}).get('desc', ''), hay, {'tab': 'biomes', 'el': 'bm-' + m['id']}])
         for s in sorted([s for s in sides if s['num'] == m['num']], key=lambda s: s['name']):
             h, hay, name = row(s, True); out.append(h)
             search.append(['Biome', f'{name} (side map of {m["num"]})', '', hay, {'tab': 'biomes', 'el': 'bm-' + s['id']}])
     head = (f'<div class="dec-head"><h2>🗺️ Biomes</h2><p>Maps 0-40 and their side maps, one row each: the skills that premiere there and the road balance. Tap a row to open it.</p>'
             f'<p class="note">Road: {E((rd or {}).get("file", "none"))} ({E((rd or {}).get("date", ""))}). '
-            f'First-time skills: {E(SKD[5:])} ({git_date(root, SKD)}); Maps 21-40 are the plan.</p></div>'
+            f'First-time skills: the owner\'s Maps 0-40 table, {E(MSK)} ({git_date(root, MSK)}), with the map\'s list cards that carry each.</p></div>'
             '<div class="cd-bar"><input type="search" id="bmQ" placeholder="Filter by map, animal, skill or field" aria-label="Filter biomes" autocomplete="off">'
             '<span id="bmN" class="note" role="status"></span></div>')
     return '<div class="bms" data-nofold>' + head + '<div id="bmList">' + ''.join(out) + '</div></div>', search
@@ -271,8 +285,9 @@ def skill_premieres(root, cd):
     """One row per map in road order (side maps under their map): the skills that premiere here (skdist2 0-20, the plan 21-40; Lord / Signature held apart),
     the skills its cards use that premiered on an earlier map (from the built game's card lists), and its Lord / Signature skills. Names are the game's (SKILL_DEFS label), the data key is a tooltip."""
     SN = skill_names(cd)
-    d = json.load(open(os.path.join(root, SKD), encoding='utf-8'))
-    m20 = {m['map']: m for m in d.get('maps0to20', [])}; p40 = {m['map']: m for m in d.get('plan21to40', [])}
+    # 2026-12-13 (CONSIST1): the premieres are the owner's Maps 0-40 table by map id (canonical/map-skills.json featured; was skdist2 by FIELD3-era numbers)
+    ms, keyof = _featured(root, SN)
+    feat = {mid: [(lab, keyof(lab)) for lab in (e.get('featured') or [])] for mid, e in ms.items()}
     by_map, lnames, lkeys = classes(root, SN); lnames |= {'forgedblade'}
     norm = lambda x: re.sub(r'[^a-z]', '', x.lower())
     mains = sorted([m for m in cd['maps'] if not m['side'] and m['num'] is not None and 0 <= m['num'] <= 40], key=lambda m: m['num'])
@@ -281,9 +296,9 @@ def skill_premieres(root, cd):
     for m in mains: order += [(m, False)] + [(sd, True) for sd in sorted([sd for sd in sides if sd['num'] == m['num']], key=lambda sd: sd['name'])]
     held_k = lambda k, lab='': norm(k) in lkeys or (lab and norm(lab) in lnames)
     first = {}   # data key -> index in the road order of the map (side maps count with their map's number) it premieres on
-    for n in sorted(m20):
-        for p in m20[n]['premieres']:
-            if not held_k(p['skill'], p['label']): first.setdefault(p['skill'], n)
+    for mid in sorted(feat, key=lambda x: ms[x].get('number') if ms[x].get('number') is not None else 999):
+        for lab, k in feat[mid]:
+            if k and not held_k(k, lab) and ms[mid].get('number') is not None: first.setdefault(k, ms[mid]['number'])
     cardks = {}
     for c in cd['cards']:
         if c.get('ml') and not c['test'] and not c['tok']: cardks.setdefault(c['ml'][1], set()).update(k for k in c['ks'] if k in SN)
@@ -292,10 +307,8 @@ def skill_premieres(root, cd):
     for m, sub in order:
         n = m['num']; prem, plan = [], []
         if not sub:
-            for p in m20.get(n, {}).get('premieres', []):
-                if not held_k(p['skill'], p['label']): prem.append(chip(SN.get(p['skill'], p['label']), p['skill'] if p['skill'] in SN else ''))
-            for p in p40.get(n, {}).get('premieres', []):
-                if not held_k(p['skill']): plan.append(chip(re.sub(r'\s*[^\w\s&\'-]+\s*$', '', p['skill']) or p['skill']) + '<small> plan</small>')
+            for lab, k in feat.get(m['id'], []):
+                if not held_k(k, lab): prem.append(chip(SN.get(k, lab) if k else lab, k))
         mine = {k for k in cardks.get(m['id'], set()) if first.get(k, 99) < n or (sub and first.get(k, 99) <= n)}
         old = [chip(SN[k], k) for k in sorted(mine, key=lambda k: SN[k].lower())]
         ls = '' if sub else ' '.join(f'<span class="bm-chip" title="data key: {E(ky)}">{E(nm)} <small>{ic}</small></span>' for ic, nm, ky in by_map.get(n, []))
@@ -305,7 +318,7 @@ def skill_premieres(root, cd):
         search.append(['Biome', f'Skill premieres, Map {n}: {m["name"]}', '', ' '.join(SN[k] for k in mine), {'tab': 'skillprem'}])
     return ('<div class="fps" data-nofold><div class="dec-head"><h2>✨ Skill premieres</h2><p>One row per map in road order (side maps under their map): the skills that appear for the first time there, '
             'the skills its cards use that came from earlier maps, and its 👑 Lord / ✒️ Signature skills (held out of the premieres). Names are the ones the game shows; hover a name for its data key. '
-            'Maps 21-40 show the premiere plan; their cards are not built yet.</p></div>'
+            'The premieres are the owner\'s Maps 0-40 table (canonical/map-skills.json, featured skills).</p></div>'
             '<div class="bm-tw"><table class="sk-t fp-t"><thead><tr><th>Map</th><th>Premiere here</th><th>Existing (from earlier maps)</th><th>👑 Lord / ✒️ Signature</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></div>'), search
 
 
