@@ -1485,3 +1485,72 @@ Excluded: a later fight's leader 2; map rule: a SPECIAL-tier card, not on the ma
 | ref:road19 @ 18-2: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, quicksand 2, weatherMap, wind windy, windfall | 37.5% | 12.5% | +25 [10.6, 39.4] |
 | ref:expected @ 18-3: aiGuardLethal, phase cycle, quicksand 2, sandstorm, weatherMap, wind windy, windfall | 100% | 46.9% | +53.1 [40.9, 65.4] |
 
+## Map 20: The Pale Desert (`mpd`), your level 1
+
+- Throughput: 32700 games in 457.5 s = **71.5 games/s** (2 workers). Search: ga, budget 16000 games (11844 map cards, 1 generations, 2 restarts; 7938 with the candidates). Reproduce: `node tools/opt/deckopt.js --map mpd --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 329 cards (16 map cards + 313 owned by then); phase 2 333 (+4 candidates).
+- Mode: **map-true**, rarity cap **superrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 72 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, anaconda-coil, apollo-butterfly, ...).
+
+Phase 2 candidates: **4** (score >= 1, lowered from 3 to reach 4). Map: biome pale-desert (kin desert-glass, volcanic-ash), terrain types -, field aiGuardLethal, boon, field, heatLevel, hotMap, mirage, phase:cycle, quicksand, sandstorm, weatherMap, unit types Arachnid 2, Bird 3, Canid 3, Desert 15, Insect 2, Mouse 2, Reptile 3, Rodent 2, Savanna 3, skill families cleave 2, poison 3, rally 2, ranged 5, strike-first 3.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+| Magma Wraith | uncommon | Map 20 | 2 | kin biome volcanic-ash; ranged skills (5 map cards) |
+| Ashbone Ghoul | common | Map 20 | 1 | kin biome volcanic-ash |
+| Cinder Skeleton | common | Map 20 | 1 | kin biome volcanic-ash |
+| The Contradiction | superrare | Map 20 | 1 | kin biome volcanic-ash |
+
+Excluded: a later fight's leader 2; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 77; map rule: first obtainable after this map 116; map rule: not obtainable (not in the progression plan or an earlier map's cards) 385; map rule: over the map's rarity cap (superrare) 52; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 11.
+
+- **Optimum (map cards)**: score 72.8% [70.7%, 75%], mirror 79.4%, road 53%: 5x Pseudoscorpion (owned), 4x Golden Jackal, 4x Spotted Hyena (owned), 4x Horned Lizard, 3x Dune Packrat
+- **Optimum (map cards + candidates)**: score 75.9% (+3.1 pts): 5x Pseudoscorpion (owned), 4x Golden Jackal, 4x Spotted Hyena (owned), 3x Dune Packrat, 2x Ashbone Ghoul (candidate), 1x Horned Lizard, 1x Peat-cutter Vole (owned)
+- Best candidate swaps into the map-card optimum: The Contradiction x1 +2.9; Ashbone Ghoul x3 +0.5; Cinder Skeleton x3 -11.3; Magma Wraith x3 -17.6
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 10 decks the searches ended on): 1
+
+0. 75.9% [73.8%, 78%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 4x Golden Jackal, 4x Spotted Hyena (owned), 3x Dune Packrat, 2x Ashbone Ghoul (candidate), 1x Horned Lizard, 1x Peat-cutter Vole (owned)
+
+- **Fight decks vs the optimum:** Elo gap median 293 (124 to 720); as your deck they score 15.7 to 56.1 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 18-A-1 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 19.1% | 55.3 ±3.8 | 90% |
+| 18-A-2 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 22.2% | 52.2 ±3.8 | 85.7% |
+| 18-A-3 skirmish's deck | 82.8% [71.8%-90.1%] | 273 [162, 384] | 52.3% | 23.1 ±4.1 | 81.4% |
+| 18-A-4 skirmish's deck | 71.9% [59.9%-81.4%] | 163 [69, 257] | 50.9% | 25.3 ±4.1 | 77.1% |
+| 18-A-5 skirmish's deck | 96.9% [89.3%-99.1%] | 597 [369, 824] | 18.4% | 56.1 ±3.7 | 72.9% |
+| 18-A-6 skirmish's deck | 84.4% [73.6%-91.3%] | 293 [178, 408] | 45.6% | 29.7 ±4.3 | 68.6% |
+| 18-A-7 skirmish's deck | 84.4% [73.6%-91.3%] | 293 [178, 408] | 45.1% | 30.3 ±4.2 | 64.3% |
+| 18-A-8 elite's deck | 67.2% [55%-77.4%] | 124 [35, 214] | 60.8% | 15.7 ±4 | 60% |
+| 18-A-9 worldboss's deck | 79.7% [68.3%-87.7%] | 237 [133, 342] | 53.1% | 22.5 ±4.2 | 40% |
+| reference starter deck under 18-A-1's field | 98.4% [91.7%-99.7%] | 720 [417, 842] | 32.2% | 42.2 ±4.2 | - |
+| reference deck (Map 20) under 18-A-2's field | 65.6% [53.4%-76.1%] | 112 [24, 201] | 71.1% | 5.5 ±3.7 | - |
+| expected player deck (expectedPlayerDeck) under 18-A-3's field | 71.9% [59.9%-81.4%] | 163 [69, 257] | 32.7% | 43.5 ±3.9 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 18-A-1 skirmish | 87.5% [77.2%-93.5%] | 90% |
+| 18-A-2 skirmish | 89.1% [79.1%-94.6%] | 85.7% |
+| 18-A-3 skirmish | 31.3% [21.2%-43.4%] | 81.4% |
+| 18-A-4 skirmish | 42.2% [30.9%-54.4%] | 77.1% |
+| 18-A-5 skirmish | 85.9% [75.4%-92.4%] | 72.9% |
+| 18-A-6 skirmish | 54.7% [42.6%-66.3%] | 68.6% |
+| 18-A-7 skirmish | 50% [38.1%-61.9%] | 64.3% |
+| 18-A-8 elite | 26.6% [17.3%-38.5%] | 60% |
+| 18-A-9 worldboss | 15.6% [8.7%-26.4%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:18-A-1 @ 18-A-1: aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cycle, weatherMap | 98.4% | 100% | -1.6 [-4.6, 1.5] |
+| fight:18-A-2 @ 18-A-2: aiGuardLethal, field heatwave, heatLevel 1, hotMap, mirage, phase cycle, weatherMap | 98.4% | 96.9% | +1.6 [-3.7, 6.8] |
+| fight:18-A-3 @ 18-A-3: aiGuardLethal, boon sandVeil, hotMap, mirage, phase cycle, sandstorm, weatherMap | 82.8% | 84.4% | -1.6 [-14.4, 11.3] |
+| fight:18-A-4 @ 18-A-4: aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cycle, sandstorm, weatherMap | 71.9% | 70.3% | +1.6 [-14.1, 17.3] |
+| fight:18-A-5 @ 18-A-5: aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cycle, weatherMap | 96.9% | 98.4% | -1.6 [-6.8, 3.7] |
+| fight:18-A-6 @ 18-A-6: aiGuardLethal, field heatwave, heatLevel 2, hotMap, mirage, phase cycle, weatherMap | 84.4% | 89.1% | -4.7 [-16.4, 7] |
+| fight:18-A-7 @ 18-A-7: aiGuardLethal, hotMap, phase cycle, quicksand 2, sandstorm, weatherMap | 84.4% | 84.4% | +0 [-12.6, 12.6] |
+| fight:18-A-8 @ 18-A-8: aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cycle, sandstorm, weatherMap | 67.2% | 64.1% | +3.1 [-13.3, 19.6] |
+| fight:18-A-9 @ 18-A-9: aiGuardLethal, field heatwave, heatLevel 3, hotMap, mirage, phase cycle, quicksand 3, weatherMap | 79.7% | 53.1% | +26.6 [10.9, 42.3] |
+| ref:starter @ 18-A-1: aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cycle, weatherMap | 98.4% | 89.1% | +9.4 [1.1, 17.6] |
+| ref:road20 @ 18-A-2: aiGuardLethal, field heatwave, heatLevel 1, hotMap, mirage, phase cycle, weatherMap | 65.6% | 57.8% | +7.8 [-9, 24.6] |
+| ref:expected @ 18-A-3: aiGuardLethal, boon sandVeil, hotMap, mirage, phase cycle, sandstorm, weatherMap | 71.9% | 89.1% | -17.2 [-30.6, -3.8] |
+
