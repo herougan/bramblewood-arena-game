@@ -1,0 +1,67 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-13T14:54:35.937Z",
+ "finished": "2026-12-13T15:00:44.928Z",
+ "durationSec": 369,
+ "args": [
+  "--only",
+  "tiny",
+  "--ctx-tag",
+  "cost0",
+  "--carriers",
+  "riverwing-envoy,pond-trout,farm-dog,house-cat",
+  "--fights",
+  "200,400,700"
+ ],
+ "head": "1ec9d3931",
+ "inputs": {
+  "context": "global@cost0",
+  "bramble": 15,
+  "fingerprint": "c926690edb43",
+  "stages": [
+   200,
+   400,
+   700
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 700,
+  "items": [
+   "tiny"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 1,
+  "fights saved": 300,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "tiny",
+   "field": "worth",
+   "old": "-",
+   "new": "4.171 [3.2516, 5.4398] at 400 fights, price on carriers 2.47"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "tiny",
+   "why": "under-priced: worth 4.171 against 2.47 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-13-2254.json"
+}
