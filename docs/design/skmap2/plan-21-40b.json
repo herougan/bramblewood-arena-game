@@ -1,7 +1,29 @@
 {
- "_about": "SKMAP2-CARDS (2026-12-13) follow-up after the survey: Embolden needs a second ally-form carrier on The Border Skirmish (the Meerkat Sentry's was the when-hit form, another key); the Sea Grotto's Ink gets its second listed carrier (the Drowned Matriarch, already in 4-5's deck).",
- "cards": {
-  "meerkat-sentry": {"set": {"embolden": {"v": 1, "who": "ally"}}, "why": "Embolden carrier of The Border Skirmish (the sentry's call rallies the gang; was Embolden 2 when hit, another form)"}
+ "_about": "SKMAP2-CARDS (2026-12-13) follow-up after the survey: Embolden needs a second ally-form carrier on The Border Skirmish (the Meerkat Sentry's was the when-hit form, another key); the Sea Grotto's Ink gets its second listed carrier (the Drowned Matriarch, already in 4-5's deck). Revised 21:50: the Meerkat Sentry keeps its when-hit Embolden (SKNEW1 example); the Ur-Elk is the second ally carrier instead (65-6).",
+ "cards": {},
+ "lists": {
+  "m2": {
+   "add": [
+    "drowned-matriarch"
+   ]
+  },
+  "mbs": {
+   "add": [
+    "ur-elk"
+   ]
+  }
  },
- "lists": {"m2": {"add": ["drowned-matriarch"]}}
+ "decksSet": {
+  "65-6": {
+   "deck": {
+    "beetle-battering-ram": 2,
+    "cape-buffalo-bulwark": 3,
+    "war-hound": 3,
+    "trebuchet-crew": 3,
+    "rockslide-ram": 3,
+    "ur-elk": 2,
+    "meerkat-sentry": 2
+   }
+  }
+ }
 }

@@ -48,3 +48,12 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   Road mid (GitHub 49093253183, bands 0-20 only): main 142: 74 in band / 86 within 10 / 14 beyond 20 (before 82 / 90 / 13): The Long Grass easier (Recoil's self-damage:
   15-3 70 -> 92, 15-5 66 -> 85, 15-7 38.5 -> 61.5), Windfall 25-6 44 -> 66.5, Lilypad 2-A-5 73.5 -> 56, Mangrove 9-3 83 -> 66.5. Report only (owner 12-12 01:56).
 - 21:25 stalemates: Courier Pigeon 0/3 -> 1/2 (64 at 300 games, in band), Fungus Gnat Cloud 0/5 -> 1/2 (59, in band), Ammonite 0/6 -> 1/5 (no 0-Attack fossil). Card matrix (before --update): 0 failures, 72,776 golden diffs (duel pairs follow the card list: 12 new + placed cards reshuffle the pairing), 72 stalemates (golden 67): structural 0-Attack walls / field cards; Clinging Leech's and the Nudibranch's lasting Weaken can take a 1-Attack card to 0 (an engine rule: Weaken floor; reported). GitHub road measure skmap2-after (200 games) at 699ab7c7c: run 49097362758.
+- 21:35 CI tests dispatched: base 29762c5c4 (temp branch skmap2-base) run 49097434801; HEAD f7f158e1f run 49097437279 (compare failure lists). 127 tests name the changed cards (/tmp list; tools/tests_for_cards.sh from batch-1023e).
+- 22:20 obtain maps refreshed (node tools/forge_curve_2026_10_19.js maps): cards listed earlier read over the budget there; budget fit skmap2-final (16 cards) + card power
+  (cardpow-final-fit.json). Meerkat Sentry back to its when-hit Embolden (SKNEW1 example), the Ur-Elk is The Border Skirmish's 2nd ally Embolden carrier (65-6).
+  Fossils: species of the real animal (unit themes need a family); animal_tags.py names three of them. Unit themes, animal tags, swap suggestions regenerated; mapswap1
+  re-pointed to 1 To add item (Fork). Road after (GitHub 49097362758 at 699ab7c7c, 200 games): main 142: 78 in band / 90 within 10 / 12 beyond 20 (before 82 / 90 / 13);
+  map means 57-86%, no map under 10% (only the Tutorial's T-4, 5.5%): no boost, no band break. Big moves: The Long Grass easier (15-5 66 -> 84.5, 15-7 38.5 -> 62.5,
+  15-3 70 -> 91.5), 25-6 44 -> 66.5, 2-A-5 73.5 -> 56, 9-3 83 -> 66.5. Card power summary (latest read per card): 178 non-owner: 135 ok / 20 strong / 21 weak / 2 unplayed
+  (first reads: 110 / 36 / 29 / 2). CHANGELOG entry. Local tests: smoke 7 passed; package set: 6 fail (skspread1 Map 0, level-curve, budget2 (cinder-stoker, alpine-marmot,
+  voltwing-bat, glass-frog, red-panda, salp: not this package's cards), faction2 track view, forge-curve FORGE_MEAN_GAIN) pending the CI baseline compare.
