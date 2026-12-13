@@ -1,8 +1,8 @@
 {
  "counts": {
   "weak": 21,
-  "ok": 135,
-  "strong": 20,
+  "ok": 138,
+  "strong": 21,
   "unplayed": 2
  },
  "rows": [
@@ -65,14 +65,14 @@
   {
    "id": "armored-mastiff",
    "verdict": "ok",
-   "win": 42.6,
+   "win": 42.2,
    "band": [
     35,
     60
    ],
    "stats": "5/16",
    "rarity": "common",
-   "file": "cardpow-b21-40-a.json",
+   "file": "cardpow-fixes.json",
    "owner": false,
    "stale": false
   },
@@ -199,6 +199,20 @@
    "stats": "3/6",
    "rarity": "rare",
    "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cape-buffalo-bulwark",
+   "verdict": "ok",
+   "win": 57.8,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "5/16",
+   "rarity": "rare",
+   "file": "cardpow-fixes.json",
    "owner": false,
    "stale": false
   },
@@ -385,6 +399,20 @@
    "stale": false
   },
   {
+   "id": "corpse-flower-beetle",
+   "verdict": "ok",
+   "win": 63,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/15",
+   "rarity": "uncommon",
+   "file": "cardpow-fixes.json",
+   "owner": false,
+   "stale": false
+  },
+  {
    "id": "courier-pigeon",
    "verdict": "ok",
    "win": 64.3,
@@ -525,6 +553,20 @@
    "stale": false
   },
   {
+   "id": "fennec-fox",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-fixes.json",
+   "owner": false,
+   "stale": false
+  },
+  {
    "id": "fire-chaser-beetle",
    "verdict": "ok",
    "win": 61,
@@ -535,6 +577,20 @@
    "stats": "2/6",
    "rarity": "uncommon",
    "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "fishing-cat",
+   "verdict": "ok",
+   "win": 58,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/8",
+   "rarity": "rare",
+   "file": "cardpow-fixes.json",
    "owner": false,
    "stale": false
   },
@@ -975,14 +1031,14 @@
   {
    "id": "meerkat-burrower",
    "verdict": "ok",
-   "win": 45,
+   "win": 43,
    "band": [
     35,
     60
    ],
    "stats": "3/11",
    "rarity": "common",
-   "file": "cardpow-b21-40-r3-300.json",
+   "file": "cardpow-fixes.json",
    "owner": false,
    "stale": false
   },
@@ -1096,7 +1152,7 @@
    "rarity": "uncommon",
    "file": "cardpow-b21-40-a.json",
    "owner": false,
-   "stale": false
+   "stale": true
   },
   {
    "id": "octopus-tactician",
@@ -1488,7 +1544,7 @@
    "rarity": "common",
    "file": "cardpow-b21-40-a.json",
    "owner": false,
-   "stale": false
+   "stale": true
   },
   {
    "id": "sandstorm-roc",
@@ -1556,20 +1612,6 @@
    ],
    "stats": "3/9",
    "rarity": "uncommon",
-   "file": "cardpow-b21-40-a.json",
-   "owner": false,
-   "stale": false
-  },
-  {
-   "id": "sea-hare",
-   "verdict": "ok",
-   "win": 56,
-   "band": [
-    35,
-    60
-   ],
-   "stats": "3/6",
-   "rarity": "common",
    "file": "cardpow-b21-40-a.json",
    "owner": false,
    "stale": false
@@ -2205,6 +2247,20 @@
    "stale": false
   },
   {
+   "id": "sea-hare",
+   "verdict": "strong",
+   "win": 63,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/6",
+   "rarity": "common",
+   "file": "cardpow-fixes.json",
+   "owner": false,
+   "stale": false
+  },
+  {
    "id": "snow-ermine",
    "verdict": "strong",
    "win": 86,
@@ -2317,20 +2373,6 @@
    "stale": false
   },
   {
-   "id": "cape-buffalo-bulwark",
-   "verdict": "weak",
-   "win": 40,
-   "band": [
-    52,
-    75
-   ],
-   "stats": "5/15",
-   "rarity": "rare",
-   "file": "cardpow-final-fit.json",
-   "owner": false,
-   "stale": false
-  },
-  {
    "id": "chuckwalla-waterbearer",
    "verdict": "weak",
    "win": 34.7,
@@ -2425,6 +2467,20 @@
    "stats": "0/8",
    "rarity": "common",
    "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "margay",
+   "verdict": "weak",
+   "win": 44.4,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "5/13",
+   "rarity": "rare",
+   "file": "cardpow-fixes.json",
    "owner": false,
    "stale": false
   },

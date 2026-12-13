@@ -72,3 +72,4 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   after the golden update), fx1207 (passes locally at HEAD: 91/91, a CI timing flake), vfxc (Bludgeon has no look yet). Fixed vs base: tut2, trench.
   Card matrix re-run: 0 failures, 648 diffs (the shown ones all hold one of the 13 cards changed since 11da81d0a), 66 stalemates; golden updated (final; the 11da81d0a
   update is superseded). Left: temp branch skmap2-base on origin (deleting it was refused through the proxy).
+- 00:40 card power of the fix cards (cardpow-fixes.json): 6 ok, Sea Hare 63 strong (edge), Margay 44 weak. Summary (latest read per card, 182 non-owner; Nudibranch / Sandfish reads stale, both back to their base design): 138 ok / 21 strong / 21 weak / 2 unplayed (first reads 110 / 36 / 29 / 2). DONE.
