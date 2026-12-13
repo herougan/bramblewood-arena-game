@@ -13,8 +13,8 @@ Full suite: `gh workflow run tests.yml --ref batch-1214`; compare with redesign-
 - [x] 5. Engine: `layTile` action in ACTION_KEYS
 - [x] 6. App: icons, names, tips, log lines, board marks, vfx branches (eqVfx), Lay Tile in the editor, hidden filter
 - [x] 7. Texts x12 (tools/i18n_2026-12-13_tiles1core.json, 28 added + 9 updated; xlsx export still to run)
-- [~] 8. Tests: tests/tiles1-core-2026-12-13.js 105/105; card-matrix vs HEAD baseline: 0 diffs; still to run: build, smoke, package set, full unit tier, GitHub
-- [~] 9. CHANGELOG written; GitHub full suite to run
+- [x] 8. Tests: tests/tiles1-core-2026-12-13.js 105/105; card-matrix vs HEAD baseline: 0 diffs; still to run: build, smoke, package set, full unit tier, GitHub
+- [~] 9. CHANGELOG written; GitHub full suite: run 49117437406 (dispatch on 465d26257), reference 49108526553 = 83 failing (names in /home/claude/tiles1-scratch/ref-fail.txt)
 
 ## Notes
 - Card-matrix golden at HEAD was already off (70,858 "new" keys: cards added since the last --update shift the pairings). Baseline built at
@@ -31,3 +31,4 @@ Full suite: `gh workflow run tests.yml --ref batch-1214`; compare with redesign-
 - keywords|raid (39): 34 passed, 1 cached, 4 failed; the same 4 fail with the de112a315 engine/app/texts (keywords-2026-10-14e Spire cards, 10-15r lantern list,
   10-15w3 tower floors 48/49, raidgate Deep Dark map number): pre-existing, not this package. A raid test rewrites docs/screens/rw3/*.png: restored, not committed.
 - hazardSet keeps side = the row's side (as before); bySide = who laid it (hidden check, log fallback).
+- Card-matrix golden updated once at 465d26257: identical to the de112a315 baseline (0 keys differ), so the package moves no sampled fight.
