@@ -7,10 +7,10 @@
    "animal": "common wasp",
    "icon": "🐝",
    "rarity": "common",
-   "attack": 1,
-   "health": 2,
+   "attack": 2,
+   "health": 5,
    "effects": {
-    "twinStrike": true
+    "pounce": 1
    },
    "species": [
     "Insect"
@@ -22,7 +22,7 @@
    "map": "mtg",
    "like": "alley-cat",
    "flavor": "It finds every fallen apple first, and it does not share.",
-   "why": "Windfall Orchard's wasp (owner: an orchard list, fruit bats, wasps, deer, hares); Twin Strike carrier (it stings twice)",
+   "why": "Windfall Orchard's wasp (owner: an orchard list, fruit bats, wasps, deer, hares); Pounce (card power: Twin Strike read 18 with no budget room)",
    "levelBonus": {
     "4": {
      "health": 1
@@ -40,9 +40,9 @@
    "name": "Chuckwalla Waterbearer",
    "animal": "chuckwalla",
    "icon": "🦎",
-   "rarity": "uncommon",
+   "rarity": "common",
    "attack": 2,
-   "health": 8,
+   "health": 6,
    "effects": {
     "dry": true,
     "nursing": 1

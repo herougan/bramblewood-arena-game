@@ -22,3 +22,7 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   the Alligator Gar holds an owner live edit, left); Recoil: Elderhorn Monarch (Cleave -> Recoil), Warhorse Charger (Pounce -> Recoil); Stampede: Plains Zebra, African Elephant
   (Guardian -> Stampede); new: Common Wasp (11, Twin Strike 1/2), Chuckwalla Waterbearer (19, Dry + Nursing), Collared Lizard Firekeeper (19, Fire Bolt 1/5); lists +Fruit Bat,
   Nectar Vintner (11), Otter Netmender, Otter Ferryman (13); 8 deck swaps. Budget fit skmap2-0-20 (2 cards). All 15 in the budget band. Next: card power.
+- 18:50 band 0-20 card power (docs/balance/skmap2/cardpow-b0-20-*.json): first 6 ok / 5 strong / 4 weak; tuned (tools/skmap2/autotune_2026_12_13.js, stats_2026_12_13.py):
+  Fruit Bat 3/10 -> 2/8 (65 at 300 games, strong at the budget floor: conflict), Otter Ferryman 3/7 -> 2/6, Otter Netmender 2/4 -> 1/3 (41 at 300), Plains Zebra 2/7 -> 1/6,
+  Sawfish 2/9 -> 2/7, Green Frog 3/8 -> 3/9, Warhorse Charger 3/13 -> 3/18 (Recoil's price is negative), Common Wasp Twin Strike 1/2 (18) -> Pounce 2/5,
+  Chuckwalla Waterbearer -> Common, Dry + Nursing 2/6 (34.7 at 300, the band edge; Dry is priced on its home map and idles in the card test). Next: band 21-40 plan.
