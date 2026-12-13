@@ -1280,3 +1280,139 @@ Excluded: a later fight's showcased card 1; map rule: a faction card (PRO3: left
 | ref:road16 @ 15-2: aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy | 35.9% | 42.2% | -6.2 [-23.1, 10.6] |
 | ref:expected @ 15-3: aiGuardLethal, phase day, terrain Open Meadow T1 | 85.9% | 98.4% | -12.5 [-21.5, -3.5] |
 
+## Map 17: Savanna Reaches (`m5`), your level 1
+
+- Throughput: 29402 games in 244.9 s = **120.1 games/s** (2 workers). Search: ga, budget 16000 games (18886 map cards, 3 generations, 2 restarts; 0 with the candidates). Reproduce: `node tools/opt/deckopt.js --map m5 --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 288 cards (15 map cards + 273 owned by then); phase 2 288 (+0 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 59 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, anaconda-coil, apollo-butterfly, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **0** (score >= 1, lowered from 3 to reach 0). Map: biome savanna (kin jungle, village-keep), terrain types Desert, Savanna, field aiGuardLethal, field, heatLevel, phase:cycle, thunderstorm, weatherMap, wildfire, wind, unit types Ape 2, Bird 2, Felid 3, Megafauna 2, Mustelid 2, Primate 2, Reptile 2, Savanna 11, skill families bleed 2, cleave 5, evasion 3, guard 2, rally 2, ranged 3, strike-first 5.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+
+Excluded: map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22) 2; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 137; map rule: not obtainable (not in the progression plan or an earlier map's cards) 396; map rule: over the map's rarity cap (veryrare) 66; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 13.
+
+- **Optimum (map cards)**: score 90.7% [89.1%, 92.2%], mirror 93.9%, road 81.1%: 5x Pseudoscorpion (owned), 4x Spotted Hyena, 3x Giraffe, 2x Howdah Langurs, 1x Badger Lumberjack, 1x Fiddler Crab Swarm (owned), 1x Manatee (owned), 1x Sturgeon (owned), 1x European Mole (owned), 1x Star-nosed Mole (owned)
+- With the candidates: no deck beat the map-card optimum.
+- Best candidate swaps into the map-card optimum: -
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 8 decks the searches ended on): 4
+
+0. 90.7% [89.1%, 92.2%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 4x Spotted Hyena, 3x Giraffe, 2x Howdah Langurs, 1x Badger Lumberjack, 1x Fiddler Crab Swarm (owned), 1x Manatee (owned), 1x Sturgeon (owned), 1x European Mole (owned), 1x Star-nosed Mole (owned)
+1. 90.6% [89%, 92.1%], 10 copies from the optimum: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 4x Spotted Hyena, 4x Pill Bug (owned), 2x Spitting Cobra (owned)
+2. 84.9% [83%, 86.8%], 7 copies from the optimum: 5x Pseudoscorpion (owned), 4x Spotted Hyena, 2x Howdah Langurs, 2x Spitting Cobra (owned), 1x Beaver Lumberjack (owned), 1x Bog Behemoth (owned), 1x Helmeted Dolphin (owned), 1x Driftwood Crab (owned), 1x Fiddler Crab Swarm (owned), 1x Field Vole (owned), 1x Star-nosed Mole (owned)
+3. 80.8% [78.7%, 83%], 9 copies from the optimum: 5x Pseudoscorpion (owned), 5x Fiddler Crab Swarm (owned), 5x Star-nosed Mole (owned), 4x Spotted Hyena, 1x Helmeted Dolphin (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 0 | - | 42.2% (-55) | 57% (+49) | 58.6% (+60) |
+| 1 | 57.8% (+55) | - | 63.3% (+95) | 61.7% (+83) |
+| 2 | 43% (-49) | 36.7% (-95) | - | 50% (+0) |
+| 3 | 41.4% (-60) | 38.3% (-83) | 50% (+0) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 720 (314 to 842; a 100% head-to-head is shown as "≥", the games could not tell more); as your deck they score 23.7 to 76.9 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 14-1 skirmish's deck | 96.9% [89.3%-99.1%] | 597 [369, 824] | 34.2% | 56 ±4.2 | 90% |
+| 14-2 skirmish's deck | 85.9% [75.4%-92.4%] | 314 [194, 434] | 67.3% | 23.7 ±3.7 | 85% |
+| 14-3 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 13.2% | 76.9 ±3.4 | 80% |
+| 14-4 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 25.2% | 64.8 ±4 | 75% |
+| 14-5 elite's deck | 87.5% [77.2%-93.5%] | 338 [212, 464] | 55.3% | 35.6 ±4.1 | 70% |
+| 14-6 elite's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 33.7% | 56.3 ±4.1 | 65% |
+| 14-7 elite's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 39.2% | 50.9 ±4.1 | 60% |
+| 14-8 miniboss's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 55.6% | 34.8 ±4.1 | 40% |
+| reference starter deck under 14-1's field | 95.3% [87.1%-98.4%] | 523 [332, 715] | 41.4% | 48.9 ±4.2 | - |
+| reference deck (Map 17) under 14-2's field | 79.7% [68.3%-87.7%] | 237 [133, 342] | 65.1% | 26.3 ±3.9 | - |
+| expected player deck (expectedPlayerDeck) under 14-3's field | 95.3% [87.1%-98.4%] | 523 [332, 715] | 46.2% | 44.2 ±4.1 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 14-1 skirmish | 85.9% [75.4%-92.4%] | 90% |
+| 14-2 skirmish | 81.3% [70%-88.9%] | 85% |
+| 14-3 skirmish | 84.4% [73.6%-91.3%] | 80% |
+| 14-4 skirmish | 82.8% [71.8%-90.1%] | 75% |
+| 14-5 elite | 79.7% [68.3%-87.7%] | 70% |
+| 14-6 elite | 78.1% [66.6%-86.5%] | 65% |
+| 14-7 elite | 81.3% [70%-88.9%] | 60% |
+| 14-8 miniboss | 75% [63.2%-84%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:14-1 @ 14-1: aiGuardLethal, phase cycle, thunderstorm 1, weatherMap | 96.9% | 96.9% | +0 [-6, 6] |
+| fight:14-2 @ 14-2: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, terrain Hunting Grounds T1, weatherMap | 85.9% | 89.1% | -3.1 [-14.6, 8.3] |
+| fight:14-3 @ 14-3: aiGuardLethal, phase cycle, terrain Hunting Grounds T1, thunderstorm 1, weatherMap, wind windy | 98.4% | 100% | -1.6 [-4.6, 1.5] |
+| fight:14-4 @ 14-4: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, terrain Hunting Grounds T1, weatherMap, wind windy | 100% | 98.4% | +1.6 [-1.5, 4.6] |
+| fight:14-5 @ 14-5: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, terrain Hunting Grounds T2 (Momentum 1), thunderstorm 1, weatherMap | 87.5% | 89.1% | -1.6 [-12.7, 9.6] |
+| fight:14-6 @ 14-6: aiGuardLethal, phase cycle, terrain Hunting Grounds T2 (Momentum 1), weatherMap, wildfire, wind windy | 100% | 95.3% | +4.7 [-0.5, 9.9] |
+| fight:14-7 @ 14-7: aiGuardLethal, phase cycle, terrain Hunting Grounds T2 (Momentum 1), thunderstorm 1, weatherMap, wildfire | 98.4% | 100% | -1.6 [-4.6, 1.5] |
+| fight:14-8 @ 14-8: aiGuardLethal, field heatwave, heatLevel 2, phase cycle, terrain Hunting Grounds T2 (Momentum 1), thunderstorm 1, weatherMap | 95.3% | 92.2% | +3.1 [-5.2, 11.5] |
+| ref:starter @ 14-1: aiGuardLethal, phase cycle, thunderstorm 1, weatherMap | 95.3% | 89.1% | +6.3 [-3, 15.5] |
+| ref:road17 @ 14-2: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, terrain Hunting Grounds T1, weatherMap | 79.7% | 75% | +4.7 [-9.8, 19.2] |
+| ref:expected @ 14-3: aiGuardLethal, phase cycle, terrain Hunting Grounds T1, thunderstorm 1, weatherMap, wind windy | 95.3% | 82.8% | +12.5 [1.9, 23.1] |
+
+## Map 18: The Canopy (`my`), your level 1
+
+- Throughput: 25918 games in 327.4 s = **79.2 games/s** (2 workers). Search: ga, budget 16000 games (12766 map cards, 3 generations, 2 restarts; 5824 with the candidates). Reproduce: `node tools/opt/deckopt.js --map my --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 297 cards (16 map cards + 281 owned by then); phase 2 298 (+1 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 70 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, anaconda-coil, apollo-butterfly, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **1** (score >= 1, lowered from 3 to reach 1). Map: biome jungle (kin savanna, volcanic-ash), terrain types Flora, Forest, Rainforest, Taiga, field aiGuardLethal, field, phase:cycle, tangledRoots, tangledRootsAs, thunderstorm, undergrowth, woods, unit types Ape 4, Canid 2, Felid 2, Forest 3, Insect 4, Mangrove 2, Primate 5, Rainforest 6, Wolf 2, skill families cleave 3, evasion 2, guard 2, strike-first 2, tide 2.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+| Greater Roadrunner | common | Map 18 | 1 | strike-first skills (2 map cards) |
+
+Excluded: a later fight's leader 2; a later fight's showcased card 2; a map's SPECIAL tier 1; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 131; map rule: not obtainable (not in the progression plan or an earlier map's cards) 392; map rule: over the map's rarity cap (veryrare) 66; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 11.
+
+- **Optimum (map cards)**: score 81.9% [79.5%, 84.3%], mirror 83.4%, road 77.5%: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 1x Cicada, 1x Anhinga (owned), 1x Buzzed Chipmunk (owned), 1x Helmeted Dolphin (owned), 1x The Drowned Matriarch (owned), 1x Fishing Cat, 1x Honey Bee (owned), 1x Matamata (owned), 1x Pill Bug (owned), 1x Spitfire Grub (owned)
+- **Optimum (map cards + candidates)**: score 83.4% (+1.5 pts): 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 2x Helmeted Dolphin (owned), 1x Buzzed Chipmunk (owned), 1x The Drowned Matriarch (owned), 1x Honey Bee (owned), 1x Matamata (owned), 1x Mongoose Duelist (owned), 1x Pill Bug (owned), 1x Greater Roadrunner (candidate), 1x Spitfire Grub (owned)
+- Best candidate swaps into the map-card optimum: Greater Roadrunner x3 +1.2
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 12 decks the searches ended on): 4
+
+0. 83.4% [81.2%, 85.6%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 2x Helmeted Dolphin (owned), 1x Buzzed Chipmunk (owned), 1x The Drowned Matriarch (owned), 1x Honey Bee (owned), 1x Matamata (owned), 1x Mongoose Duelist (owned), 1x Pill Bug (owned), 1x Greater Roadrunner (candidate), 1x Spitfire Grub (owned)
+1. 84.9% [82.6%, 87.2%], 12 copies from the optimum: 5x Pseudoscorpion (owned), 3x Star-nosed Mole (owned), 1x Bramble Hoglet (owned), 1x Conch (owned), 1x Fiddler Crab Swarm (owned), 1x Fleetfoot'd (owned), 1x Giant Water Bug (owned), 1x Hoopoe (owned), 1x Mudpuppy (owned), 1x Pileated Woodpecker (owned), 1x Sheep (owned), 1x Minnow (owned), 1x Snapgun Shrimp (owned), 1x Swordfish (owned)
+2. 84.9% [83%, 86.9%], 8 copies from the optimum: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 1x Bramble Hoglet (owned), 1x Buzzed Chipmunk (owned), 1x Fen Mink (owned), 1x Fiddler Crab Swarm (owned), 1x Hooded Crow (owned), 1x Fleetfoot'd (owned), 1x Matamata (owned), 1x Parrotfish (owned), 1x Royal Flush Sea Slug (owned), 1x Tsetse Fly (owned)
+3. 78.5% [76.1%, 80.9%], 12 copies from the optimum: 5x Pseudoscorpion (owned), 4x Fiddler Crab Swarm (owned), 3x Star-nosed Mole (owned), 1x Beaver Lumberjack (owned), 1x Black Caiman (owned), 1x Giant Water Bug (owned), 1x Green Shield Bug (owned), 1x Manatee (owned), 1x Vervet Monkey (owned), 1x Mudpuppy (owned), 1x Minnow (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 0 | - | 48.8% (-9) | 56.3% (+44) | 61.3% (+80) |
+| 1 | 51.3% (+9) | - | 50% (+0) | 67.5% (+127) |
+| 2 | 43.8% (-44) | 50% (+0) | - | 62.5% (+89) |
+| 3 | 38.7% (-80) | 32.5% (-127) | 37.5% (-89) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 523 (338 to 720); as your deck they score 26.2 to 67.2 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 14-A-1 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 37.8% | 44 ±5.2 | 90% |
+| 14-A-2 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 14.6% | 67.2 ±4.2 | 80% |
+| 14-A-3 skirmish's deck | 87.5% [77.2%-93.5%] | 338 [212, 464] | 56.8% | 26.2 ±5.1 | 70% |
+| 14-A-4 elite's deck | 92.2% [83%-96.6%] | 429 [275, 582] | 43.6% | 38.9 ±5.1 | 60% |
+| 14-A-5 miniboss's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 42% | 40.1 ±5.1 | 40% |
+| reference starter deck under 14-A-1's field | 92.2% [83%-96.6%] | 429 [275, 582] | 57% | 25.5 ±5.1 | - |
+| reference deck (Map 18) under 14-A-2's field | 35.9% [25.3%-48.2%] | -100 [-188, -13] | 71.1% | 17.3 ±4.6 | - |
+| expected player deck (expectedPlayerDeck) under 14-A-3's field | 81.3% [70%-88.9%] | 255 [147, 362] | 52.3% | 31.4 ±4.6 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 14-A-1 skirmish | 89.1% [79.1%-94.6%] | 90% |
+| 14-A-2 skirmish | 98.4% [91.7%-99.7%] | 80% |
+| 14-A-3 skirmish | 53.1% [41.1%-64.8%] | 70% |
+| 14-A-4 elite | 87.5% [77.2%-93.5%] | 60% |
+| 14-A-5 miniboss | 62.5% [50.3%-73.3%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:14-A-1 @ 14-A-1: aiGuardLethal, phase cycle, undergrowth, woods | 98.4% | 90.6% | +7.8 [0.1, 15.6] |
+| fight:14-A-2 @ 14-A-2: aiGuardLethal, field rain, phase cycle, tangledRoots, tangledRootsAs lianas, terrain Old Woods T1, woods | 98.4% | 100% | -1.6 [-4.6, 1.5] |
+| fight:14-A-3 @ 14-A-3: aiGuardLethal, field rain, phase cycle, terrain Old Woods T1, woods | 87.5% | 93.8% | -6.2 [-16.3, 3.8] |
+| fight:14-A-4 @ 14-A-4: aiGuardLethal, phase cycle, terrain Old Woods T2 (Regen 1), thunderstorm 1, undergrowth, woods | 92.2% | 93.8% | -1.6 [-10.4, 7.3] |
+| fight:14-A-5 @ 14-A-5: aiGuardLethal, field rain, phase cycle, terrain Old Woods T2 (Regen 1), thunderstorm 2, undergrowth, woods | 95.3% | 89.1% | +6.3 [-3, 15.5] |
+| ref:starter @ 14-A-1: aiGuardLethal, phase cycle, undergrowth, woods | 92.2% | 85.9% | +6.3 [-4.5, 17] |
+| ref:road18 @ 14-A-2: aiGuardLethal, field rain, phase cycle, tangledRoots, tangledRootsAs lianas, terrain Old Woods T1, woods | 35.9% | 60.9% | -25 [-41.8, -8.2] |
+| ref:expected @ 14-A-3: aiGuardLethal, field rain, phase cycle, terrain Old Woods T1, woods | 81.3% | 87.5% | -6.2 [-18.8, 6.3] |
+
