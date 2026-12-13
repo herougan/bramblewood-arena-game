@@ -18,6 +18,25 @@ const KINDS = ['spring', 'summer', 'autumn', 'winter', 'desert', 'ash', 'coast',
 // Season or biome per map, from each map's name, blurb and biome (docs/lore-bible.md has no seasons). Main maps by number, then side
 // maps and dungeons. Long term this belongs on the map itself (CONQUEST_MAPS, next to MAP_BIOME_OF) or a canonical map file.
 const MAP_SEASON = {
+  // 2026-12-13 (MAPS3 follow-up): the maps MAPS3 added or renamed had no row (uifx2); numbers are the owner's 0-40 order
+  mtg:'autumn',  // 11 Windfall Orchard: autumn orchard, fermenting fruit
+  mfs:'winter',  // 22 Frostbitten Shore: icy coast, sea ice
+  mtp:'coast',   // 23 The Tide Pools
+  msr:'coast',   // 25 Storm Reef
+  mcq:'summer',  // 26 Copper Quarry: dry ore dig
+  mbs:'autumn',  // 27 The Border Skirmish
+  mpc:'desert',  // 28 Painted Canyon: wind-carved striped rock
+  mdv:'desert',  // 29 Death Valley
+  mtr:'ash',     // 30 The Tar Pits: tar seeps and sulphur
+  mbc:'desert',  // 31 Bone Canyon
+  mrf:'autumn',  // 32 The Watchtowers
+  mkf:'coast',   // 33 Kelp Forest
+  mdd:'summer',  // 34 The Jungle: humid
+  msf:'deep',    // 35 The Cenote: a sinkhole pool under the jungle
+  mbk:'ash',     // 36 The Broken Siege: siege wasteland
+  mfj:'winter',  // 37 The Frozen Fjord
+  mcm:'desert',  // 48 The Caravan Market
+  msn:'autumn',  // 53 Storm Night: a rainy night of glowing fungi
   m1:'spring',   // 0  Bramblewood Outskirts: the first tree-line, the road starts in spring
   mf:'spring',   // 1  Thistlewood: thistle, fern and hedgerows
   mb:'coast',    // 2  Pebble Beach

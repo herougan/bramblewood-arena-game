@@ -1,6 +1,9 @@
 ## 2026-12-13 Package VFXFIX1 (Bludgeon gets a look)
 - Bludgeon's blow now wheels 🔨 round the target and shakes it (`SkillFX.stunStars`, as Stagger; no new look), then the existing "−1⚔ · broken" float. Catalogue row, Effects Lab `st-bludgeon-hit`; fixes the VFXC test's word-only check.
 
+## 2026-12-13 SEASON1 (MAPS3 follow-up)
+- The 18 maps MAPS3 added or renamed get their season on the map screen (Windfall Orchard autumn, Frostbitten Shore and Frozen Fjord winter, the canyons desert, Tar Pits and Broken Siege ash, The Cenote deep, ...). uifx2 75/75.
+
 ## 2026-12-13 Package SKMAP2-CARDS (carriers, lists and fights for the owner's Maps 0-40 table)
 - Branch `redesign-1210`. Brief `/home/claude/briefs/skmap2cards.md`; owner rules 12-13 17:11 (5-12 new cards a map; civilised = faction folk, 0-1 a map, 1-3 on Maps 0 / 11 / 13, a lizard tribe of 2-3 on 19; 6-8 fossils on Maps 30-40; plain names on 0-20). Log: `docs/design/skmap2-cards-log-2026-12-13.md`. Plans: `docs/design/skmap2/plan-0-20.json`, `plan-21-40.json` (+ `gen-plan-21-40.py`), `plan-21-40b.json`. Tools: `tools/skmap2/` (apply, decks, survey, check, try, autotune, stats, cardpow, powsum, i18n).
 - **Maps 0-20 touch-ups**: Wet on the Green Frog and Water Vole (4); Sweep on the Sawfish and Otter Netmender, Cleave on the Fiddler Crab (13); Recoil on the Elderhorn Monarch and Warhorse Charger (16); Stampede on the Plains Zebra and African Elephant (17); Dry on the new lizard tribe (19). Windfall Orchard adds the Fruit Bat, a new Common Wasp and the Nectar Vintner (a hummingbird); Mangrove Shallows' otter village adds the Otter Netmender and Otter Ferryman; the Singing Dunes' lizard tribe: Chuckwalla Waterbearer, Collared Lizard Firekeeper (new). 8 deck swaps put each carrier in a fight.
