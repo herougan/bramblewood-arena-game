@@ -6383,7 +6383,8 @@
       "10": {
         "health": 3
       }
-    }
+    },
+    "subfaction": "hollow-tithe"
   },
   {
     "id": "bone-diviner",
@@ -6435,7 +6436,8 @@
       "10": {
         "attack": 1
       }
-    }
+    },
+    "subfaction": "hollow-tithe"
   },
   {
     "id": "insect-swarmling",
@@ -19210,7 +19212,8 @@
       "10": {
         "health": 1
       }
-    }
+    },
+    "subfaction": "hollow-tithe"
   },
   {
     "id": "tithe-collector",
@@ -19258,7 +19261,8 @@
       "kind": "pack",
       "tier": 1,
       "map": "mcm"
-    }
+    },
+    "subfaction": "hollow-tithe"
   },
   {
     "id": "lurking-dread",
@@ -19352,7 +19356,8 @@
       "10": {
         "attack": 1
       }
-    }
+    },
+    "subfaction": "hollow-tithe"
   },
   {
     "id": "the-sixfold",
@@ -36210,7 +36215,8 @@
       "2": {
         "snipe": 2
       }
-    }
+    },
+    "subfaction": "dune-chorus"
   },
   {
     "id": "dromedary",
@@ -57690,7 +57696,8 @@
       "tier": 1,
       "map": "md"
     },
-    "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, the Singing Dunes' lizard tribe (owner 12-13 17:11); Dry carrier; level table from sand-cat. 2026-12-13 (SKMAP2-CARDS, card power): Dry + Nursing 1 2/8 read 39-44 (Uncommon band 45-68) at 99% of the budget: Dry + Guardian 2/9 (90%). Then Dry + Guardian read 32: Common, Dry + Nursing 1, 2/6 (95% of the budget; Dry is priced on its home map, idle in the card test)."
+    "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, the Singing Dunes' lizard tribe (owner 12-13 17:11); Dry carrier; level table from sand-cat. 2026-12-13 (SKMAP2-CARDS, card power): Dry + Nursing 1 2/8 read 39-44 (Uncommon band 45-68) at 99% of the budget: Dry + Guardian 2/9 (90%). Then Dry + Guardian read 32: Common, Dry + Nursing 1, 2/6 (95% of the budget; Dry is priced on its home map, idle in the card test).",
+    "subfaction": "dune-chorus"
   },
   {
     "id": "collared-lizard-firekeeper",
@@ -57741,7 +57748,8 @@
       "tier": 1,
       "map": "md"
     },
-    "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, the Singing Dunes' lizard tribe (owner 12-13 17:11); Fire Bolt carrier; level table from dune-jackal."
+    "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, the Singing Dunes' lizard tribe (owner 12-13 17:11); Fire Bolt carrier; level table from dune-jackal.",
+    "subfaction": "dune-chorus"
   },
   {
     "id": "cliff-swallow",
@@ -58137,5 +58145,157 @@
       "map": "mfj"
     },
     "creatorNote": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): new card, a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8); level table from dune-jackal."
+  },
+  {
+    "id": "raccoon-burglar",
+    "name": "Raccoon Burglar",
+    "icon": "\ud83e\udd9d",
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 12,
+    "rarity": "uncommon",
+    "locked": true,
+    "species": [
+      "Procyonid"
+    ],
+    "animal": "raccoon",
+    "archetypes": [
+      "Raccoon"
+    ],
+    "effects": {
+      "pickpocket": true
+    },
+    "dmgType": "physical",
+    "flavor": "The Guild never takes the whole purse. Only the part you will not miss until supper.",
+    "subfaction": "thieves-guild",
+    "numericId": 9627,
+    "uuid": "b1726af3-f8f3-5fd0-879f-b1e4239151e9",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 15 (cap-1 use 98% of N).",
+    "unattainable": true,
+    "awaitingSource": true
+  },
+  {
+    "id": "firehawk",
+    "name": "Firehawk",
+    "icon": "\ud83d\udd25",
+    "cost": 1,
+    "wait": 1,
+    "attack": 2,
+    "health": 7,
+    "rarity": "uncommon",
+    "locked": true,
+    "species": [
+      "Bird"
+    ],
+    "animal": "hawk",
+    "archetypes": [
+      "Eagle",
+      "Volcanic"
+    ],
+    "effects": {
+      "flying": true,
+      "arrow": {
+        "v": 1,
+        "type": "fire",
+        "form": "bolt"
+      }
+    },
+    "dmgType": "heat",
+    "flavor": "It carries a coal in its talons and drops it wherever the grass looks dry.",
+    "subfaction": "kindlers",
+    "numericId": 9628,
+    "uuid": "9d413d67-659e-53f3-8d63-b348a8551782",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 17 (cap-1 use 98% of N).",
+    "unattainable": true,
+    "awaitingSource": true
+  },
+  {
+    "id": "owl-scholar",
+    "name": "Owl Scholar",
+    "icon": "\ud83e\udd89",
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 13,
+    "rarity": "rare",
+    "locked": true,
+    "species": [
+      "Bird"
+    ],
+    "animal": "owl",
+    "archetypes": [
+      "Owl"
+    ],
+    "effects": {
+      "illuminate": true
+    },
+    "dmgType": "physical",
+    "flavor": "The Athenaeum keeps one lamp lit for every question nobody has answered yet.",
+    "subfaction": "lantern-athenaeum",
+    "numericId": 9629,
+    "uuid": "45bf4c44-b2b7-53eb-8029-d502098653db",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 20 (cap-1 use 96% of N).",
+    "unattainable": true,
+    "awaitingSource": true
+  },
+  {
+    "id": "tithe-taker",
+    "name": "Tithe-Taker",
+    "icon": "\ud83d\ude08",
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 13,
+    "rarity": "rare",
+    "locked": true,
+    "species": [
+      "Marsupial"
+    ],
+    "animal": "tasmanian devil",
+    "archetypes": [
+      "Devil"
+    ],
+    "effects": {
+      "bleed": 1
+    },
+    "dmgType": "physical",
+    "flavor": "It never asks twice. It writes your name in the ledger and comes back at dusk.",
+    "subfaction": "hollow-tithe",
+    "numericId": 9630,
+    "uuid": "79d2449d-9984-5953-839c-de388ee56f77",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 30 (cap-1 use 95% of N).",
+    "unattainable": true,
+    "awaitingSource": true
+  },
+  {
+    "id": "barking-gecko-elder",
+    "name": "Barking Gecko Elder",
+    "icon": "\ud83e\udd8e",
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 10,
+    "rarity": "uncommon",
+    "locked": true,
+    "species": [
+      "Reptile"
+    ],
+    "animal": "gecko",
+    "archetypes": [
+      "Desert",
+      "Reptile"
+    ],
+    "effects": {
+      "dry": true
+    },
+    "dmgType": "physical",
+    "flavor": "When it barks at dusk, the whole dune answers, and the caravans know to stop.",
+    "subfaction": "dune-chorus",
+    "numericId": 9631,
+    "uuid": "6d3e9368-1d95-5134-8fc6-92ac788ef674",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 19 (cap-1 use 90% of N).",
+    "unattainable": true,
+    "awaitingSource": true
   }
 ]
