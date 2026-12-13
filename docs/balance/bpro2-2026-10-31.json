@@ -35,41 +35,24 @@
     "bpro": [
      {
       "id": "0-BPRO-1",
-      "focus": "family:flying",
-      "score": 0.7847,
-      "ci": [
-       0.7234,
-       0.846
-      ],
-      "deck": {
-       "ant-scout": 4,
-       "bee-forager": 4,
-       "chipmunk-skirmisher": 2,
-       "honey-bee": 4,
-       "soldier-ant": 4,
-       "worker-ant": 2
-      },
-      "leaders": []
-     },
-     {
-      "id": "0-BPRO-2",
       "focus": "open",
-      "score": 0.7014,
+      "score": 0.7361,
       "ci": [
-       0.6327,
-       0.7701
+       0.6679,
+       0.8043
       ],
       "deck": {
        "ant-scout": 4,
-       "bee-forager": 4,
-       "chipmunk-skirmisher": 4,
-       "cottontail": 4,
-       "terrier-pup": 4
+       "farm-dog": 4,
+       "hedgerow-shrew": 4,
+       "house-cat": 4,
+       "worker-ant": 4
       },
       "leaders": []
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mo": {
    "id": "mo",
@@ -144,40 +127,76 @@
      {
       "id": "1-BPRO-1",
       "focus": "open",
-      "score": 0.8333,
+      "score": 0.625,
       "ci": [
-       0.7862,
-       0.8805
+       0.5659,
+       0.6841
       ],
       "deck": {
-       "chipmunk-cavalry": 4,
-       "chipmunk-skirmisher": 4,
-       "cricket-drummer": 4,
-       "field-mouse": 4,
-       "hedgerow-shrew": 3,
-       "meadow-rabbit": 1
+       "bramble-sprout": 3,
+       "honey-bee": 4,
+       "robin-redbreast": 1,
+       "soldier-ant": 4,
+       "spitfire-sawfly-grubs": 4,
+       "terrier-pup": 4
       },
       "leaders": []
      },
      {
       "id": "1-BPRO-2",
-      "focus": "swarm",
-      "score": 0.8229,
+      "focus": "family:flying",
+      "score": 0.6042,
       "ci": [
-       0.7706,
-       0.8752
+       0.5396,
+       0.6687
       ],
       "deck": {
-       "ant-scout": 4,
        "bee-forager": 4,
-       "chipmunk-cavalry": 4,
-       "cricket-drummer": 4,
-       "honey-bee": 4
+       "bee-sentry": 4,
+       "honey-bee": 4,
+       "mole-cricket-megaphone": 4,
+       "spitfire-sawfly-grubs": 4
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-BPRO-3",
+      "focus": "big",
+      "score": 0.599,
+      "ci": [
+       0.5422,
+       0.6557
+      ],
+      "deck": {
+       "bee-sentry": 4,
+       "hedgerow-shrew": 4,
+       "mole-cricket-megaphone": 4,
+       "slow-worm": 4,
+       "spitfire-sawfly-grubs": 4
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-BPRO-4",
+      "focus": "swarm",
+      "score": 0.5885,
+      "ci": [
+       0.5358,
+       0.6413
+      ],
+      "deck": {
+       "bramble-sprout": 2,
+       "chipmunk-cavalry": 2,
+       "hedgerow-shrew": 4,
+       "opossum-faker": 4,
+       "slow-worm": 4,
+       "soldier-ant": 4
       },
       "leaders": []
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mq": {
    "id": "mq",
@@ -218,46 +237,77 @@
     "family:guard"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map01-mq-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map02-mq-2026-10-31.json",
     "bpro": [
      {
-      "id": "1-A-BPRO-1",
-      "focus": "swarm",
+      "id": "2-BPRO-1",
+      "focus": "open",
       "score": 0.6719,
       "ci": [
-       0.6091,
-       0.7346
+       0.6177,
+       0.7261
       ],
       "deck": {
-       "ant-hill": 3,
-       "ant-scout": 4,
-       "bee-forager": 4,
-       "cricket-drummer": 4,
-       "field-mouse": 2,
-       "slow-worm": 3
+       "chipmunk-cavalry": 1,
+       "cottontail": 3,
+       "lucky-hopper": 4,
+       "puddle-skimmer": 4,
+       "skylark": 4,
+       "springtail-hopper": 4
       },
-      "leaders": []
+      "leaders": [
+       "lucky-hopper"
+      ]
      },
      {
-      "id": "1-A-BPRO-2",
-      "focus": "open",
-      "score": 0.625,
+      "id": "2-BPRO-2",
+      "focus": "big",
+      "score": 0.651,
       "ci": [
-       0.5621,
-       0.6879
+       0.5986,
+       0.7035
       ],
       "deck": {
-       "ant-scout": 1,
-       "badger-lumberjack": 3,
-       "bee-forager": 4,
-       "bramble-sprout": 4,
-       "cricket-drummer": 4,
-       "meadow-rabbit": 4
+       "dormouse": 2,
+       "jay-pilferer": 4,
+       "lucky-hopper": 4,
+       "puddle-skimmer": 4,
+       "red-backed-salamander": 2,
+       "springtail-hopper": 4
       },
-      "leaders": []
+      "leaders": [
+       "lucky-hopper"
+      ]
+     },
+     {
+      "id": "2-BPRO-3",
+      "focus": "family:flying",
+      "score": 0.5417,
+      "ci": [
+       0.4824,
+       0.601
+      ],
+      "deck": {
+       "cottontail": 1,
+       "courier-pigeon": 4,
+       "field-mouse": 3,
+       "lucky-hopper": 4,
+       "puddle-skimmer": 4,
+       "skylark": 4
+      },
+      "leaders": [
+       "lucky-hopper"
+      ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "swarm",
+     "score": 0.5052,
+     "why": "under 52.2%"
+    }
+   ]
   },
   "mb": {
    "id": "mb",
@@ -301,89 +351,90 @@
     "family:armor"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map02-mb-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map03-mb-2026-10-31.json",
     "bpro": [
      {
-      "id": "2-BPRO-1",
-      "focus": "economy",
-      "score": 0.8542,
-      "ci": [
-       0.8202,
-       0.8881
-      ],
-      "deck": {
-       "beaver-lumberjack": 2,
-       "conch-crawler": 4,
-       "conch-herald": 4,
-       "cricket-drummer": 3,
-       "driftwood-crab": 4,
-       "pincushion-urchin": 3
-      },
-      "leaders": [
-       "conch-herald"
-      ]
-     },
-     {
-      "id": "2-BPRO-2",
+      "id": "3-BPRO-1",
       "focus": "open",
-      "score": 0.8125,
+      "score": 0.6302,
       "ci": [
-       0.7685,
-       0.8565
+       0.5709,
+       0.6895
       ],
       "deck": {
-       "bramble-sprout": 4,
-       "conch-crawler": 4,
        "conch-herald": 4,
-       "moon-jelly": 4,
-       "pincushion-urchin": 4
+       "fiddler-crab-swarm": 1,
+       "limpet-clinger": 4,
+       "open-ocean-hermit-crab": 3,
+       "robin-redbreast": 4,
+       "rock-pool-starfish": 4
       },
       "leaders": [
        "conch-herald"
       ]
      },
      {
-      "id": "2-BPRO-3",
-      "focus": "swarm",
-      "score": 0.7448,
-      "ci": [
-       0.6947,
-       0.7949
-      ],
-      "deck": {
-       "bramble-sprout": 3,
-       "conch-herald": 4,
-       "fiddler-crab-swarm": 4,
-       "gull-thief": 4,
-       "pincushion-urchin": 4,
-       "sea-turtle-elder": 1
-      },
-      "leaders": [
-       "conch-herald"
-      ]
-     },
-     {
-      "id": "2-BPRO-4",
+      "id": "3-BPRO-2",
       "focus": "big",
-      "score": 0.7135,
+      "score": 0.625,
       "ci": [
-       0.6635,
-       0.7636
+       0.566,
+       0.684
       ],
       "deck": {
-       "beaver-lumberjack": 3,
        "conch-herald": 4,
-       "cricket-drummer": 3,
-       "driftwood-crab": 2,
-       "fiddler-crab-swarm": 4,
-       "grey-seal-bull": 4
+       "driftwood-crab": 4,
+       "hedgerow-shrew": 4,
+       "limpet-clinger": 4,
+       "rock-pool-starfish": 4
       },
       "leaders": [
-       "grey-seal-bull"
+       "conch-herald"
+      ]
+     },
+     {
+      "id": "3-BPRO-3",
+      "focus": "economy",
+      "score": 0.5521,
+      "ci": [
+       0.4924,
+       0.6118
+      ],
+      "deck": {
+       "anvil-thrush": 2,
+       "conch-herald": 4,
+       "driftwood-crab": 4,
+       "gull-thief": 2,
+       "limpet-clinger": 4,
+       "purple-sea-urchin": 4
+      },
+      "leaders": [
+       "conch-herald"
+      ]
+     },
+     {
+      "id": "3-BPRO-4",
+      "focus": "swarm",
+      "score": 0.5,
+      "ci": [
+       0.4381,
+       0.5619
+      ],
+      "deck": {
+       "anvil-thrush": 3,
+       "conch-crawler": 3,
+       "fiddler-crab-swarm": 4,
+       "hedgerow-shrew": 2,
+       "oystercatcher": 4,
+       "rock-pool-starfish": 4
+      },
+      "leaders": [
+       "oystercatcher"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mg": {
    "id": "mg",
@@ -420,70 +471,88 @@
     "family:armor"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map02-mg-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map03-mg-2026-10-31.json",
     "bpro": [
      {
       "id": "2-B-BPRO-1",
       "focus": "economy",
-      "score": 0.8988,
+      "score": 0.7963,
       "ci": [
-       0.8542,
-       0.9434
+       0.7447,
+       0.8479
       ],
       "deck": {
-       "conch-crawler": 3,
-       "driftwood-crab": 4,
-       "gallery-orb-weaver": 4,
-       "pelican-diver": 4,
-       "tidepool-trapper-crab": 1,
-       "trash-panda-trickster": 4
+       "driftwood-crab": 2,
+       "gull-thief": 4,
+       "octopus-tactician": 4,
+       "pincushion-urchin": 4,
+       "raccoon-nightcrew": 4,
+       "rock-pool-starfish": 2
       },
       "leaders": [
-       "gallery-orb-weaver"
+       "octopus-tactician"
       ]
      },
      {
       "id": "2-B-BPRO-2",
-      "focus": "big",
-      "score": 0.8571,
+      "focus": "open",
+      "score": 0.7546,
       "ci": [
-       0.8074,
-       0.9069
+       0.7023,
+       0.807
       ],
       "deck": {
-       "driftwood-crab": 2,
-       "fiddler-crab-swarm": 4,
-       "gallery-orb-weaver": 4,
-       "pelican-diver": 4,
-       "pincushion-urchin": 2,
-       "trash-panda-trickster": 4
+       "gull-thief": 4,
+       "octopus-tactician": 4,
+       "open-ocean-hermit-crab": 4,
+       "raccoon-nightcrew": 4,
+       "rock-pool-starfish": 4
       },
       "leaders": [
-       "gallery-orb-weaver"
+       "octopus-tactician"
       ]
      },
      {
       "id": "2-B-BPRO-3",
-      "focus": "open",
-      "score": 0.8095,
+      "focus": "big",
+      "score": 0.75,
       "ci": [
-       0.7526,
-       0.8665
+       0.6983,
+       0.8017
       ],
       "deck": {
-       "driftwood-crab": 3,
-       "gallery-orb-weaver": 4,
+       "driftwood-crab": 4,
+       "gull-thief": 4,
        "octopus-tactician": 4,
-       "old-shell": 1,
-       "pincushion-urchin": 4,
-       "trash-panda-trickster": 4
+       "open-ocean-hermit-crab": 4,
+       "pincushion-urchin": 4
       },
       "leaders": [
-       "old-shell"
+       "octopus-tactician"
+      ]
+     },
+     {
+      "id": "2-B-BPRO-4",
+      "focus": "swarm",
+      "score": 0.7407,
+      "ci": [
+       0.6855,
+       0.7959
+      ],
+      "deck": {
+       "gull-thief": 4,
+       "limpet-clinger": 4,
+       "octopus-tactician": 4,
+       "pincushion-urchin": 4,
+       "rock-pool-starfish": 4
+      },
+      "leaders": [
+       "octopus-tactician"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mp": {
    "id": "mp",
@@ -521,69 +590,76 @@
     "family:armor"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map02-mp-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map04-mp-2026-10-31.json",
     "bpro": [
      {
-      "id": "2-A-BPRO-1",
-      "focus": "swarm",
-      "score": 0.8375,
+      "id": "4-BPRO-1",
+      "focus": "family:tide",
+      "score": 0.5542,
       "ci": [
-       0.7977,
-       0.8773
+       0.4975,
+       0.6108
       ],
       "deck": {
-       "box-turtle": 4,
-       "grey-seal-bull": 4,
-       "tidepool-trapper-crab": 4,
+       "beaver-builder": 3,
+       "beaver-lumberjack": 4,
+       "lotus-frog": 2,
+       "old-sturgeon": 4,
+       "raft-spider": 4,
+       "water-vole": 3
+      },
+      "leaders": [
+       "old-sturgeon"
+      ]
+     },
+     {
+      "id": "4-BPRO-2",
+      "focus": "open",
+      "score": 0.55,
+      "ci": [
+       0.4947,
+       0.6053
+      ],
+      "deck": {
+       "beaver-lumberjack": 4,
+       "duck-paddler": 4,
+       "lotus-frog": 4,
+       "muskrat-reedgatherer": 4,
+       "old-sturgeon": 4
+      },
+      "leaders": [
+       "old-sturgeon"
+      ]
+     },
+     {
+      "id": "4-BPRO-3",
+      "focus": "swarm",
+      "score": 0.5292,
+      "ci": [
+       0.4719,
+       0.5864
+      ],
+      "deck": {
+       "beaver-lumberjack": 4,
+       "lotus-frog": 3,
+       "muskrat-reedgatherer": 2,
+       "old-sturgeon": 3,
        "water-shrew": 4,
        "water-vole": 4
       },
       "leaders": [
-       "grey-seal-bull"
-      ]
-     },
-     {
-      "id": "2-A-BPRO-2",
-      "focus": "open",
-      "score": 0.8375,
-      "ci": [
-       0.7977,
-       0.8773
-      ],
-      "deck": {
-       "box-turtle": 3,
-       "grey-seal-bull": 4,
-       "lodge-engineer": 4,
-       "muskrat-reedgatherer": 4,
-       "tidepool-trapper-crab": 2,
-       "water-vole": 3
-      },
-      "leaders": [
-       "grey-seal-bull"
-      ]
-     },
-     {
-      "id": "2-A-BPRO-3",
-      "focus": "economy",
-      "score": 0.7708,
-      "ci": [
-       0.7298,
-       0.8118
-      ],
-      "deck": {
-       "alley-cat": 3,
-       "box-turtle": 3,
-       "lodge-engineer": 2,
-       "muskrat-lodgekeeper": 4,
-       "muskrat-reedgatherer": 4,
-       "pyrenean-desman": 4
-      },
-      "leaders": [
-       "lodge-engineer"
+       "old-sturgeon"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.4708,
+     "why": "under 50%"
+    }
+   ]
   },
   "mc": {
    "id": "mc",
@@ -627,68 +703,91 @@
     "family:tide"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map03-mc-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map05-mc-2026-10-31.json",
     "bpro": [
      {
-      "id": "3-BPRO-1",
+      "id": "5-BPRO-1",
       "focus": "big",
-      "score": 0.8417,
+      "score": 0.8333,
       "ci": [
-       0.8004,
-       0.8829
+       0.789,
+       0.8776
       ],
       "deck": {
-       "conch-herald": 4,
-       "gannet-nestweaver": 4,
-       "golden-eagle-diver": 4,
+       "eagle-sharpshooter": 1,
+       "gannet-nestweaver": 3,
+       "grey-seal-bull": 4,
+       "gull-thief": 4,
        "hawk-arrowkeeper": 4,
        "peregrine-stooper": 4
+      },
+      "leaders": [
+       "peregrine-stooper"
+      ]
+     },
+     {
+      "id": "5-BPRO-2",
+      "focus": "economy",
+      "score": 0.8042,
+      "ci": [
+       0.7583,
+       0.85
+      ],
+      "deck": {
+       "conch-herald": 2,
+       "eagle-sharpshooter": 4,
+       "gannet-nestweaver": 4,
+       "grey-seal-bull": 4,
+       "gull-thief": 4,
+       "kittiwake-flock": 2
       },
       "leaders": [
        "conch-herald"
       ]
      },
      {
-      "id": "3-BPRO-2",
+      "id": "5-BPRO-3",
       "focus": "open",
-      "score": 0.7833,
+      "score": 0.775,
       "ci": [
-       0.7375,
-       0.8292
+       0.724,
+       0.826
       ],
       "deck": {
-       "conch-herald": 4,
+       "beachcomber-sanderling": 3,
        "gannet-nestweaver": 4,
-       "peak-condor": 4,
+       "hawk-arrowkeeper": 3,
+       "peak-condor": 2,
        "peregrine-stooper": 4,
-       "the-gannet-queen": 4
-      },
-      "leaders": [
-       "the-gannet-queen"
-      ]
-     },
-     {
-      "id": "3-BPRO-3",
-      "focus": "swarm",
-      "score": 0.6958,
-      "ci": [
-       0.6461,
-       0.7456
-      ],
-      "deck": {
-       "feral-tomcat": 2,
-       "fiddler-crab-swarm": 4,
-       "gannet-nestweaver": 4,
-       "kittiwake-flock": 4,
-       "peregrine-stooper": 4,
-       "razorbill": 2
+       "puffin-diver": 4
       },
       "leaders": [
        "peregrine-stooper"
       ]
+     },
+     {
+      "id": "5-BPRO-4",
+      "focus": "swarm",
+      "score": 0.7625,
+      "ci": [
+       0.7138,
+       0.8112
+      ],
+      "deck": {
+       "cormorant": 4,
+       "grey-seal-bull": 4,
+       "kittiwake-flock": 4,
+       "limpet-clinger": 2,
+       "razorbill": 2,
+       "shell-drop-gull": 4
+      },
+      "leaders": [
+       "razorbill"
+      ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m2": {
    "id": "m2",
@@ -734,70 +833,77 @@
     "family:cleave"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map04-m2-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map14-m2-2026-10-31.json",
     "bpro": [
      {
-      "id": "4-BPRO-1",
-      "focus": "open",
-      "score": 0.9271,
+      "id": "14-BPRO-1",
+      "focus": "family:tide",
+      "score": 0.8843,
       "ci": [
-       0.8909,
-       0.9633
+       0.8455,
+       0.923
       ],
       "deck": {
-       "box-turtle": 2,
-       "drowned-matriarch": 4,
-       "duck-paddler": 2,
-       "muskrat-reedgatherer": 4,
-       "pyrenean-desman": 4,
-       "snapstick-turtle": 4
+       "conch-crawler": 3,
+       "dolphin-knight": 3,
+       "flashlight-fish": 4,
+       "lions-mane-jelly": 4,
+       "pika-hoarder": 4,
+       "snapgun-shrimp": 2
       },
       "leaders": [
-       "drowned-matriarch"
+       "dolphin-knight"
       ]
      },
      {
-      "id": "4-BPRO-2",
-      "focus": "big",
-      "score": 0.875,
-      "ci": [
-       0.8308,
-       0.9192
-      ],
-      "deck": {
-       "drowned-matriarch": 4,
-       "duck-paddler": 2,
-       "fire-ant-raft": 4,
-       "pyrenean-desman": 4,
-       "slow-worm": 2,
-       "water-vole": 4
-      },
-      "leaders": [
-       "drowned-matriarch"
-      ]
-     },
-     {
-      "id": "4-BPRO-3",
+      "id": "14-BPRO-2",
       "focus": "swarm",
-      "score": 0.875,
+      "score": 0.8796,
       "ci": [
-       0.8314,
-       0.9186
+       0.8422,
+       0.9171
       ],
       "deck": {
-       "box-turtle": 4,
-       "drowned-matriarch": 2,
-       "field-vole": 4,
-       "muskrat-lodgekeeper": 3,
-       "pyrenean-desman": 4,
-       "water-vole": 3
+       "conch-crawler": 3,
+       "dolphin-knight": 3,
+       "flashlight-fish": 4,
+       "kittiwake-flock": 4,
+       "lionfish": 4,
+       "moray-ambusher": 2
       },
       "leaders": [
-       "drowned-matriarch"
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "14-BPRO-3",
+      "focus": "open",
+      "score": 0.8287,
+      "ci": [
+       0.7854,
+       0.872
+      ],
+      "deck": {
+       "beaver-lumberjack": 2,
+       "dolphin-knight": 3,
+       "drowned-matriarch": 4,
+       "flashlight-fish": 4,
+       "grotto-lobster": 3,
+       "snapgun-shrimp": 4
+      },
+      "leaders": [
+       "grotto-lobster"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "family:cleave",
+     "score": 0.7176,
+     "why": "under 73.4%"
+    }
+   ]
   },
   "mw": {
    "id": "mw",
@@ -836,89 +942,90 @@
     "family:evasion"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map05-mw-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map06-mw-2026-10-31.json",
     "bpro": [
      {
-      "id": "5-BPRO-1",
-      "focus": "swarm",
-      "score": 0.8792,
+      "id": "6-BPRO-1",
+      "focus": "family:tide",
+      "score": 0.7125,
       "ci": [
-       0.8411,
-       0.9173
+       0.6648,
+       0.7602
       ],
       "deck": {
-       "bog-leech": 4,
-       "box-turtle": 4,
-       "grass-viper": 4,
-       "muskrat-reedgatherer": 4,
-       "snapstick-turtle": 4
+       "anhinga-spearbird": 4,
+       "constrictor-coil": 1,
+       "cottonmouth-matriarch": 3,
+       "mudpuppy": 4,
+       "nutria-reedcutter": 4,
+       "planarian-splitter": 4
       },
       "leaders": [
-       "bog-leech"
+       "cottonmouth-matriarch"
       ]
      },
      {
-      "id": "5-BPRO-2",
-      "focus": "economy",
-      "score": 0.8708,
-      "ci": [
-       0.8341,
-       0.9076
-      ],
-      "deck": {
-       "bog-leech": 3,
-       "box-turtle": 4,
-       "cypress-root-lurker": 3,
-       "fire-ant-raft": 4,
-       "muskrat-reedgatherer": 3,
-       "nutria-reedcutter": 3
-      },
-      "leaders": [
-       "fire-ant-raft"
-      ]
-     },
-     {
-      "id": "5-BPRO-3",
+      "id": "6-BPRO-2",
       "focus": "open",
-      "score": 0.8125,
+      "score": 0.7125,
       "ci": [
-       0.7693,
-       0.8557
+       0.6658,
+       0.7592
       ],
       "deck": {
-       "alligator-gar": 3,
-       "box-turtle": 4,
-       "constrictor-coil": 4,
-       "fire-ant-raft": 4,
-       "muskrat-reedgatherer": 1,
-       "nutria-reedcutter": 4
+       "anhinga-spearbird": 4,
+       "cottonmouth-matriarch": 2,
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 4,
+       "nutria-reedcutter": 4,
+       "swamp-alligator": 2
       },
       "leaders": [
-       "alligator-gar"
+       "cottonmouth-matriarch"
       ]
      },
      {
-      "id": "5-BPRO-4",
-      "focus": "big",
-      "score": 0.8083,
+      "id": "6-BPRO-3",
+      "focus": "swarm",
+      "score": 0.6667,
       "ci": [
-       0.7614,
-       0.8553
+       0.6184,
+       0.7149
       ],
       "deck": {
-       "bog-leech": 4,
-       "box-turtle": 4,
-       "constrictor-coil": 4,
+       "cottonmouth-matriarch": 3,
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 3,
        "muskrat-reedgatherer": 4,
-       "old-snapjaw": 3,
-       "swamp-alligator": 1
+       "nutria-reedcutter": 3,
+       "planarian-splitter": 3
       },
       "leaders": [
-       "old-snapjaw"
+       "cottonmouth-matriarch"
+      ]
+     },
+     {
+      "id": "6-BPRO-4",
+      "focus": "big",
+      "score": 0.65,
+      "ci": [
+       0.5975,
+       0.7025
+      ],
+      "deck": {
+       "anhinga-spearbird": 4,
+       "fire-ant-raft": 4,
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 4
+      },
+      "leaders": [
+       "anhinga-spearbird"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "ms": {
    "id": "ms",
@@ -955,23 +1062,23 @@
     "family:evasion"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map05-ms-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map06-ms-2026-10-31.json",
     "bpro": [
      {
       "id": "5-A-BPRO-1",
-      "focus": "open",
-      "score": 0.6845,
+      "focus": "swarm",
+      "score": 0.8452,
       "ci": [
-       0.6268,
-       0.7422
+       0.7931,
+       0.8974
       ],
       "deck": {
-       "alligator-gar": 3,
-       "anhinga-spearbird": 3,
-       "bog-leech": 3,
-       "grass-viper": 4,
+       "constrictor-coil": 1,
        "hedgehog-herbalist": 3,
-       "nutria-reedcutter": 4
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 4,
+       "newt-doctor": 4,
+       "river-carp": 4
       },
       "leaders": [
        "hedgehog-herbalist"
@@ -979,46 +1086,53 @@
      },
      {
       "id": "5-A-BPRO-2",
-      "focus": "swarm",
-      "score": 0.619,
+      "focus": "big",
+      "score": 0.8333,
       "ci": [
-       0.5524,
-       0.6857
+       0.7803,
+       0.8863
       ],
       "deck": {
-       "bog-leech": 3,
-       "fen-mink": 4,
+       "constrictor-coil": 2,
+       "cottonmouth-matriarch": 3,
        "hedgehog-herbalist": 3,
-       "mangrove-mudskipper": 4,
-       "nutria-reedcutter": 4,
-       "old-snapjaw": 2
+       "mudpuppy": 4,
+       "newt-doctor": 4,
+       "nutria-reedcutter": 4
       },
       "leaders": [
-       "old-snapjaw"
+       "cottonmouth-matriarch"
       ]
      },
      {
       "id": "5-A-BPRO-3",
-      "focus": "family:armor",
-      "score": 0.6131,
+      "focus": "open",
+      "score": 0.8274,
       "ci": [
-       0.5489,
-       0.6773
+       0.7728,
+       0.8819
       ],
       "deck": {
-       "alligator-gar": 3,
+       "cottonmouth-matriarch": 2,
+       "cypress-root-lurker": 3,
        "hedgehog-herbalist": 3,
-       "mangrove-mudskipper": 4,
-       "nutria-reedcutter": 4,
-       "old-snapjaw": 3,
-       "swamp-alligator": 3
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 4,
+       "nutria-reedcutter": 4
       },
       "leaders": [
-       "old-snapjaw"
+       "cottonmouth-matriarch"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "family:bleed",
+     "score": 0.5893,
+     "why": "under 69.5%"
+    }
+   ]
   },
   "m8": {
    "id": "m8",
@@ -1059,90 +1173,91 @@
     "family:armor"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map06-m8-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map07-m8-2026-10-31.json",
     "bpro": [
      {
-      "id": "6-BPRO-1",
-      "focus": "swarm",
-      "score": 0.8939,
-      "ci": [
-       0.864,
-       0.9239
-      ],
-      "deck": {
-       "adder-ambusher": 3,
-       "heron-hag": 3,
-       "marsh-wisp": 3,
-       "newt-doctor": 4,
-       "nutria-reedcutter": 4,
-       "raven-scout": 3
-      },
-      "leaders": [
-       "adder-ambusher"
-      ]
-     },
-     {
-      "id": "6-BPRO-2",
-      "focus": "family:poison",
-      "score": 0.8561,
-      "ci": [
-       0.8188,
-       0.8933
-      ],
-      "deck": {
-       "adder-ambusher": 3,
-       "alligator-gar": 3,
-       "heron-hag": 3,
-       "marsh-wisp": 4,
-       "nutria-reedcutter": 4,
-       "poison-dart-croaker": 3
-      },
-      "leaders": [
-       "adder-ambusher"
-      ]
-     },
-     {
-      "id": "6-BPRO-3",
+      "id": "7-BPRO-1",
       "focus": "open",
-      "score": 0.8561,
+      "score": 0.7765,
       "ci": [
-       0.8228,
-       0.8893
+       0.7325,
+       0.8205
       ],
       "deck": {
        "alligator-gar": 3,
-       "heron-hag": 3,
-       "marsh-harrier": 4,
-       "marsh-wisp": 4,
-       "nutria-reedcutter": 4,
-       "raven-scout": 2
+       "lamprey": 3,
+       "mosquito-cloud": 4,
+       "myxozoan": 2,
+       "peat-cutter-vole": 4,
+       "trident-caiman": 4
       },
       "leaders": [
        "alligator-gar"
       ]
      },
      {
-      "id": "6-BPRO-4",
-      "focus": "big",
-      "score": 0.7462,
+      "id": "7-BPRO-2",
+      "focus": "family:bleed",
+      "score": 0.7159,
       "ci": [
-       0.7021,
-       0.7904
+       0.6692,
+       0.7626
       ],
       "deck": {
        "alligator-gar": 3,
-       "constrictor-coil": 4,
-       "heron-hag": 3,
-       "newt-doctor": 2,
-       "nutria-reedcutter": 4,
-       "venomlord-serpent": 4
+       "crocodile-ambusher": 4,
+       "matamata": 4,
+       "mosquito-cloud": 3,
+       "peat-cutter-vole": 4,
+       "trident-caiman": 2
       },
       "leaders": [
        "alligator-gar"
+      ]
+     },
+     {
+      "id": "7-BPRO-3",
+      "focus": "family:armor",
+      "score": 0.7083,
+      "ci": [
+       0.6608,
+       0.7558
+      ],
+      "deck": {
+       "alligator-gar": 3,
+       "cypress-root-lurker": 2,
+       "matamata": 4,
+       "mosquito-cloud": 3,
+       "peat-cutter-vole": 4,
+       "swamp-alligator": 4
+      },
+      "leaders": [
+       "alligator-gar"
+      ]
+     },
+     {
+      "id": "7-BPRO-4",
+      "focus": "big",
+      "score": 0.6515,
+      "ci": [
+       0.5994,
+       0.7036
+      ],
+      "deck": {
+       "booming-bittern": 1,
+       "constrictor-coil": 4,
+       "mosquito-cloud": 4,
+       "peat-cutter-vole": 4,
+       "rot-swollen-carcass": 4,
+       "trident-caiman": 3
+      },
+      "leaders": [
+       "booming-bittern"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mu": {
    "id": "mu",
@@ -1184,70 +1299,91 @@
     "family:armor"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map07-mu-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map08-mu-2026-10-31.json",
     "bpro": [
      {
-      "id": "7-BPRO-1",
-      "focus": "economy",
-      "score": 0.8148,
+      "id": "8-BPRO-1",
+      "focus": "swarm",
+      "score": 0.7917,
       "ci": [
-       0.767,
-       0.8626
+       0.7385,
+       0.8448
       ],
       "deck": {
-       "bombardier-beetle": 3,
-       "earthworm": 3,
-       "leafcutter-gardener": 4,
-       "planarian-splitter": 3,
-       "truffle-piglet": 4,
-       "wolf-spider-mother": 3
+       "fire-salamander": 3,
+       "fungus-gnat-cloud": 2,
+       "lamprey": 3,
+       "leopard-slug": 4,
+       "pond-algae": 4,
+       "puffball-bombardier": 4
       },
       "leaders": [
-       "wolf-spider-mother"
+       "fire-salamander"
       ]
      },
      {
-      "id": "7-BPRO-2",
-      "focus": "big",
-      "score": 0.7593,
-      "ci": [
-       0.7064,
-       0.8121
-      ],
-      "deck": {
-       "bombardier-beetle": 4,
-       "dung-beetle": 3,
-       "leafcutter-gardener": 4,
-       "planarian-splitter": 4,
-       "sleepless-shrew": 2,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "wolf-spider-mother"
-      ]
-     },
-     {
-      "id": "7-BPRO-3",
+      "id": "8-BPRO-2",
       "focus": "open",
-      "score": 0.7176,
+      "score": 0.7639,
       "ci": [
-       0.663,
-       0.7722
+       0.7095,
+       0.8183
       ],
       "deck": {
-       "bogfire-newt": 4,
-       "bombardier-beetle": 2,
-       "dung-beetle": 4,
-       "sleepless-shrew": 4,
-       "wolf-spider-mother": 2,
-       "worker-ant": 4
+       "corpse-flower-beetle": 3,
+       "fire-salamander": 2,
+       "hawthorn-shieldbug": 3,
+       "lamprey": 4,
+       "leopard-slug": 4,
+       "pond-algae": 4
       },
       "leaders": [
-       "wolf-spider-mother"
+       "corpse-flower-beetle"
+      ]
+     },
+     {
+      "id": "8-BPRO-3",
+      "focus": "family:guard",
+      "score": 0.7361,
+      "ci": [
+       0.6819,
+       0.7903
+      ],
+      "deck": {
+       "cypress-root-lurker": 4,
+       "fire-salamander": 3,
+       "hawthorn-shieldbug": 4,
+       "leopard-slug": 4,
+       "pond-algae": 3,
+       "puffball-bombardier": 2
+      },
+      "leaders": [
+       "fire-salamander"
+      ]
+     },
+     {
+      "id": "8-BPRO-4",
+      "focus": "family:armor",
+      "score": 0.7269,
+      "ci": [
+       0.676,
+       0.7777
+      ],
+      "deck": {
+       "amber-cicada": 2,
+       "fungus-gnat-cloud": 2,
+       "hawthorn-shieldbug": 4,
+       "leopard-slug": 4,
+       "millipede-hauler": 4,
+       "puffball-bombardier": 4
+      },
+      "leaders": [
+       "amber-cicada"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mz": {
    "id": "mz",
@@ -1415,90 +1551,91 @@
     "family:flying"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map08-m4-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map09-m4-2026-10-31.json",
     "bpro": [
      {
-      "id": "8-BPRO-1",
-      "focus": "big",
-      "score": 0.8788,
+      "id": "9-BPRO-1",
+      "focus": "swarm",
+      "score": 0.9508,
       "ci": [
-       0.8427,
-       0.9149
+       0.9255,
+       0.976
       ],
       "deck": {
-       "cave-olm": 4,
-       "echo-matriarch": 3,
-       "giant-cave-huntsman": 2,
+       "cave-bat-swarm": 3,
+       "cave-pseudoscorpion": 4,
+       "glowworm-cluster": 1,
+       "guano-beetle": 4,
        "quarry-mole": 4,
-       "star-nosed-mole": 4,
-       "vampire-bat": 3
+       "star-nosed-mole": 4
+      },
+      "leaders": [
+       "cave-bat-swarm"
+      ]
+     },
+     {
+      "id": "9-BPRO-2",
+      "focus": "big",
+      "score": 0.9205,
+      "ci": [
+       0.8896,
+       0.9513
+      ],
+      "deck": {
+       "cave-flitter": 4,
+       "cave-pseudoscorpion": 4,
+       "driftwood-crab": 4,
+       "echo-screecher": 4,
+       "hawthorn-shieldbug": 1,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "9-BPRO-3",
+      "focus": "economy",
+      "score": 0.8977,
+      "ci": [
+       0.8661,
+       0.9294
+      ],
+      "deck": {
+       "cave-bat-swarm": 3,
+       "cinder-gecko": 4,
+       "driftwood-crab": 4,
+       "giant-cave-huntsman": 2,
+       "glowworm-cluster": 4,
+       "wolf-spider-mother": 3
       },
       "leaders": [
        "giant-cave-huntsman"
       ]
      },
      {
-      "id": "8-BPRO-2",
-      "focus": "family:flying",
-      "score": 0.8655,
-      "ci": [
-       0.8264,
-       0.9046
-      ],
-      "deck": {
-       "cave-olm": 4,
-       "echo-matriarch": 3,
-       "echo-screecher": 3,
-       "grotto-lobster": 2,
-       "sulfur-cinder-moth": 4,
-       "vampire-bat": 4
-      },
-      "leaders": [
-       "grotto-lobster"
-      ]
-     },
-     {
-      "id": "8-BPRO-3",
+      "id": "9-BPRO-4",
       "focus": "open",
-      "score": 0.8636,
+      "score": 0.8295,
       "ci": [
-       0.8247,
-       0.9026
+       0.7929,
+       0.8662
       ],
       "deck": {
-       "cave-olm": 4,
-       "echo-matriarch": 3,
-       "echo-screecher": 3,
-       "grotto-lobster": 3,
-       "pelican-diver": 4,
-       "star-nosed-mole": 3
+       "cave-bat-swarm": 3,
+       "cave-cricket": 4,
+       "cave-flitter": 4,
+       "cinder-gecko": 4,
+       "ghost-crayfish": 4,
+       "star-nosed-mole": 1
       },
       "leaders": [
-       "grotto-lobster"
-      ]
-     },
-     {
-      "id": "8-BPRO-4",
-      "focus": "swarm",
-      "score": 0.8542,
-      "ci": [
-       0.8135,
-       0.8948
-      ],
-      "deck": {
-       "blind-cave-fish": 4,
-       "cave-olm": 4,
-       "echo-matriarch": 3,
-       "echo-screecher": 3,
-       "star-nosed-mole": 2,
-       "vampire-bat": 4
-      },
-      "leaders": [
-       "echo-matriarch"
+       "cave-bat-swarm"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mn": {
    "id": "mn",
@@ -1674,42 +1811,62 @@
     "family:cleave"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map09-mk-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map13-mk-2026-10-31.json",
     "bpro": [
      {
-      "id": "9-BPRO-1",
-      "focus": "big",
-      "score": 0.7625,
+      "id": "13-BPRO-1",
+      "focus": "open",
+      "score": 0.8875,
       "ci": [
-       0.7103,
-       0.8147
+       0.8533,
+       0.9217
       ],
       "deck": {
-       "fiddler-crab-swarm": 3,
+       "alligator-gar": 2,
+       "electric-catfish": 3,
+       "electric-ray": 4,
        "mangrove-kingfisher": 3,
-       "mangrove-manatee": 3,
        "mangrove-mudskipper": 4,
-       "proboscis-monkey": 3,
-       "sunbittern-strider": 4
+       "nutria-reedcutter": 4
       },
       "leaders": [
-       "mangrove-manatee"
+       "alligator-gar"
       ]
      },
      {
-      "id": "9-BPRO-2",
-      "focus": "open",
-      "score": 0.725,
+      "id": "13-BPRO-2",
+      "focus": "family:cleave",
+      "score": 0.8125,
       "ci": [
-       0.6708,
-       0.7792
+       0.7683,
+       0.8567
       ],
       "deck": {
-       "archerfish": 4,
-       "banded-sea-krait": 2,
-       "fiddler-crab-swarm": 4,
+       "leafy-sea-dragon": 4,
        "mangrove-kingfisher": 3,
-       "mangrove-manatee": 3,
+       "mangrove-monitor": 3,
+       "mangrove-mudskipper": 4,
+       "nutria-reedcutter": 3,
+       "sawfish": 3
+      },
+      "leaders": [
+       "mangrove-kingfisher"
+      ]
+     },
+     {
+      "id": "13-BPRO-3",
+      "focus": "big",
+      "score": 0.7875,
+      "ci": [
+       0.7427,
+       0.8323
+      ],
+      "deck": {
+       "driftwood-crab": 3,
+       "mangrove-kingfisher": 3,
+       "mangrove-manatee": 2,
+       "mangrove-mudskipper": 4,
+       "nutria-reedcutter": 4,
        "proboscis-monkey": 4
       },
       "leaders": [
@@ -1717,47 +1874,28 @@
       ]
      },
      {
-      "id": "9-BPRO-3",
+      "id": "13-BPRO-4",
       "focus": "family:tide",
-      "score": 0.6583,
+      "score": 0.75,
       "ci": [
-       0.6008,
-       0.7159
+       0.7046,
+       0.7954
       ],
       "deck": {
-       "fiddler-crab-swarm": 2,
-       "fishing-cat": 3,
-       "horseshoe-crab": 4,
+       "alligator-gar": 3,
+       "anhinga-spearbird": 3,
+       "electric-catfish": 3,
+       "electric-ray": 4,
        "mangrove-manatee": 3,
-       "mangrove-mudskipper": 4,
-       "sunbittern-strider": 4
-      },
-      "leaders": [
-       "mangrove-manatee"
-      ]
-     },
-     {
-      "id": "9-BPRO-4",
-      "focus": "family:armor",
-      "score": 0.6583,
-      "ci": [
-       0.6019,
-       0.7148
-      ],
-      "deck": {
-       "fiddler-crab-swarm": 4,
-       "horseshoe-crab": 4,
-       "mangrove-manatee": 3,
-       "mangrove-mudskipper": 4,
-       "proboscis-monkey": 4,
-       "sea-turtle-elder": 1
+       "mangrove-mudskipper": 4
       },
       "leaders": [
        "mangrove-manatee"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m7": {
    "id": "m7",
@@ -1800,70 +1938,91 @@
     "family:armor"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map10-m7-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map15-m7-2026-10-31.json",
     "bpro": [
      {
-      "id": "10-BPRO-1",
-      "focus": "open",
-      "score": 0.8472,
+      "id": "15-BPRO-1",
+      "focus": "family:tide",
+      "score": 0.9583,
       "ci": [
-       0.8116,
-       0.8828
-      ],
-      "deck": {
-       "coral-polyp-colony": 4,
-       "coral-reef-shark": 4,
-       "electric-ray": 4,
-       "open-ocean-hermit-crab": 1,
-       "parrotfish": 4,
-       "supernova-jelly": 3
-      },
-      "leaders": [
-       "supernova-jelly"
-      ]
-     },
-     {
-      "id": "10-BPRO-2",
-      "focus": "swarm",
-      "score": 0.8264,
-      "ci": [
-       0.7864,
-       0.8664
+       0.9365,
+       0.9802
       ],
       "deck": {
        "clownfish-scout": 3,
-       "coral-polyp-colony": 4,
-       "great-barracuda": 1,
-       "open-ocean-hermit-crab": 4,
-       "parrotfish": 4,
-       "riptide-eel": 4
+       "conch-crawler": 4,
+       "cone-snail": 3,
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "moon-jelly": 3
       },
       "leaders": [
-       "great-barracuda"
+       "dolphin-knight"
       ]
      },
      {
-      "id": "10-BPRO-3",
-      "focus": "family:tide",
-      "score": 0.8229,
+      "id": "15-BPRO-2",
+      "focus": "open",
+      "score": 0.9375,
       "ci": [
-       0.782,
-       0.8638
+       0.9106,
+       0.9644
       ],
       "deck": {
-       "clownfish-scout": 4,
-       "coral-polyp-colony": 3,
-       "great-barracuda": 3,
-       "mangrove-manatee": 3,
-       "parrotfish": 4,
-       "swordfish-spearman": 3
+       "clownfish-scout": 1,
+       "cone-snail": 4,
+       "coral-current-eel": 3,
+       "coral-polyp-colony": 4,
+       "giant-clam": 4,
+       "krill-swarm": 4
       },
       "leaders": [
-       "mangrove-manatee"
+       "coral-current-eel"
+      ]
+     },
+     {
+      "id": "15-BPRO-3",
+      "focus": "big",
+      "score": 0.934,
+      "ci": [
+       0.9064,
+       0.9616
+      ],
+      "deck": {
+       "clownfish-scout": 3,
+       "dolphin-knight": 3,
+       "giant-clam": 4,
+       "krill-swarm": 4,
+       "moon-jelly": 2,
+       "tidefolk-harpooner": 4
+      },
+      "leaders": [
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "15-BPRO-4",
+      "focus": "swarm",
+      "score": 0.9167,
+      "ci": [
+       0.8883,
+       0.945
+      ],
+      "deck": {
+       "clownfish-scout": 3,
+       "coral-current-eel": 3,
+       "coral-polyp-colony": 4,
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "royal-flush-sea-slug": 3
+      },
+      "leaders": [
+       "dolphin-knight"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mj": {
    "id": "mj",
@@ -2233,70 +2392,91 @@
     "family:guard"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map12-mh-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map10-mh-2026-10-31.json",
     "bpro": [
      {
-      "id": "12-BPRO-1",
+      "id": "10-BPRO-1",
       "focus": "open",
       "score": 0.7417,
       "ci": [
-       0.692,
-       0.7913
+       0.6903,
+       0.793
       ],
       "deck": {
-       "carrion-crow": 4,
-       "dormouse": 4,
-       "field-mouse": 4,
-       "gatling-hog": 3,
-       "quill-thorn-boar": 3,
+       "bison-bulldozer": 4,
+       "field-crow": 4,
+       "garden-tiger-moth": 4,
+       "hedgerow-shrew": 1,
+       "ladybird-guard": 3,
+       "terrier-pup": 4
+      },
+      "leaders": [
+       "bison-bulldozer"
+      ]
+     },
+     {
+      "id": "10-BPRO-2",
+      "focus": "big",
+      "score": 0.6917,
+      "ci": [
+       0.6391,
+       0.7443
+      ],
+      "deck": {
+       "barrow-leech-bat": 3,
+       "bison-bulldozer": 2,
+       "field-crow": 4,
+       "garden-tiger-moth": 4,
+       "quillguard": 3,
+       "terrier-pup": 4
+      },
+      "leaders": [
+       "quillguard"
+      ]
+     },
+     {
+      "id": "10-BPRO-3",
+      "focus": "swarm",
+      "score": 0.6542,
+      "ci": [
+       0.5989,
+       0.7094
+      ],
+      "deck": {
+       "anvil-thrush": 3,
+       "bison-bulldozer": 3,
+       "clover-butterfly": 4,
+       "fawn-scout": 3,
+       "field-crow": 4,
+       "quarry-mole": 3
+      },
+      "leaders": [
+       "fawn-scout"
+      ]
+     },
+     {
+      "id": "10-BPRO-4",
+      "focus": "family:flying",
+      "score": 0.65,
+      "ci": [
+       0.5936,
+       0.7064
+      ],
+      "deck": {
+       "anvil-thrush": 4,
+       "barrow-leech-bat": 3,
+       "field-crow": 4,
+       "garden-tiger-moth": 4,
+       "hedgerow-shrew": 3,
        "quillguard": 2
       },
       "leaders": [
        "quillguard"
       ]
-     },
-     {
-      "id": "12-BPRO-2",
-      "focus": "big",
-      "score": 0.6417,
-      "ci": [
-       0.5867,
-       0.6967
-      ],
-      "deck": {
-       "bramble-hoglet": 4,
-       "carrion-crow": 3,
-       "field-mouse": 4,
-       "mouse-sapper": 4,
-       "quillguard": 3,
-       "thorn-shrike": 2
-      },
-      "leaders": [
-       "quillguard"
-      ]
-     },
-     {
-      "id": "12-BPRO-3",
-      "focus": "economy",
-      "score": 0.6042,
-      "ci": [
-       0.5468,
-       0.6616
-      ],
-      "deck": {
-       "badger-lumberjack": 4,
-       "carrion-crow": 4,
-       "gatling-hog": 1,
-       "hedge-weasel": 4,
-       "hedgerow-shrew": 4,
-       "lyrebird-mimic": 3
-      },
-      "leaders": [
-       "gatling-hog"
-      ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mr": {
    "id": "mr",
@@ -2333,70 +2513,91 @@
     "family:guard"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map13-mr-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map12-mr-2026-10-31.json",
     "bpro": [
      {
-      "id": "13-BPRO-1",
-      "focus": "big",
-      "score": 0.7424,
-      "ci": [
-       0.6945,
-       0.7903
-      ],
-      "deck": {
-       "berserker-boar": 4,
-       "bramble-hoglet": 4,
-       "bramblewood-lynx": 3,
-       "fawn-scout": 3,
-       "sergeant-bramblefox": 3,
-       "tasmanian-devil": 3
-      },
-      "leaders": [
-       "sergeant-bramblefox"
-      ]
-     },
-     {
-      "id": "13-BPRO-2",
-      "focus": "open",
-      "score": 0.6932,
-      "ci": [
-       0.6417,
-       0.7447
-      ],
-      "deck": {
-       "bramble-hoglet": 3,
-       "bramblewood-lynx": 3,
-       "fawn-scout": 3,
-       "quillback-elder": 4,
-       "redwood-woodpecker": 4,
-       "sergeant-bramblefox": 3
-      },
-      "leaders": [
-       "sergeant-bramblefox"
-      ]
-     },
-     {
-      "id": "13-BPRO-3",
+      "id": "12-BPRO-1",
       "focus": "economy",
-      "score": 0.6856,
+      "score": 0.6894,
       "ci": [
-       0.6353,
-       0.7359
+       0.6434,
+       0.7354
       ],
       "deck": {
-       "bramble-hoglet": 4,
-       "carrion-crow": 4,
-       "redwood-woodpecker": 4,
-       "sergeant-bramblefox": 3,
-       "swift-fox": 4,
-       "tasmanian-devil": 1
+       "amber-cicada": 3,
+       "badger-lumberjack": 4,
+       "beaver-feller": 4,
+       "monarch-wingblade": 3,
+       "pine-marten": 3,
+       "redwood-woodpecker": 3
       },
       "leaders": [
-       "sergeant-bramblefox"
+       "pine-marten"
+      ]
+     },
+     {
+      "id": "12-BPRO-2",
+      "focus": "family:guard",
+      "score": 0.6288,
+      "ci": [
+       0.5833,
+       0.6743
+      ],
+      "deck": {
+       "badger-lumberjack": 4,
+       "beaver-feller": 1,
+       "green-shield-bug": 4,
+       "grizzly-vanguard": 4,
+       "pine-marten": 3,
+       "redwood-woodpecker": 4
+      },
+      "leaders": [
+       "pine-marten"
+      ]
+     },
+     {
+      "id": "12-BPRO-3",
+      "focus": "open",
+      "score": 0.5795,
+      "ci": [
+       0.5321,
+       0.627
+      ],
+      "deck": {
+       "amber-cicada": 4,
+       "badger-lumberjack": 4,
+       "green-shield-bug": 4,
+       "grizzly-vanguard": 2,
+       "monarch-wingblade": 3,
+       "pine-marten": 3
+      },
+      "leaders": [
+       "pine-marten"
+      ]
+     },
+     {
+      "id": "12-BPRO-4",
+      "focus": "big",
+      "score": 0.553,
+      "ci": [
+       0.4986,
+       0.6075
+      ],
+      "deck": {
+       "amber-cicada": 4,
+       "beaver-feller": 4,
+       "green-shield-bug": 3,
+       "monarch-wingblade": 3,
+       "pine-marten": 3,
+       "roosevelt-elk": 3
+      },
+      "leaders": [
+       "pine-marten"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m5": {
    "id": "m5",
@@ -2438,90 +2639,91 @@
     "family:evasion"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map14-m5-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map17-m5-2026-10-31.json",
     "bpro": [
      {
-      "id": "14-BPRO-1",
-      "focus": "swarm",
-      "score": 0.9205,
+      "id": "17-BPRO-1",
+      "focus": "big",
+      "score": 0.822,
       "ci": [
-       0.8902,
-       0.9507
+       0.7794,
+       0.8645
       ],
       "deck": {
+       "badger-lumberjack": 4,
+       "bramble-sprout": 3,
        "dust-hyena": 4,
-       "grave-grin-hyena": 4,
-       "hoopoe-herald": 4,
-       "plains-zebra": 4,
-       "pride-queen": 2,
-       "springbok-pronker": 2
+       "marula-monkey": 4,
+       "siege-rhino": 2,
+       "stoat-cutthroat": 3
       },
       "leaders": [
-       "pride-queen"
+       "siege-rhino"
       ]
      },
      {
-      "id": "14-BPRO-2",
+      "id": "17-BPRO-2",
       "focus": "economy",
-      "score": 0.8788,
+      "score": 0.8068,
       "ci": [
-       0.8427,
-       0.9148
+       0.7632,
+       0.8505
       ],
       "deck": {
-       "carrion-crow": 2,
+       "acacia-giraffe": 4,
+       "badger-lumberjack": 4,
        "dust-hyena": 4,
-       "hoopoe-herald": 4,
        "plains-zebra": 4,
        "savanna-cheetah": 2,
-       "springbok-pronker": 4
+       "siege-rhino": 2
       },
       "leaders": [
-       "savanna-cheetah"
+       "siege-rhino"
       ]
      },
      {
-      "id": "14-BPRO-3",
-      "focus": "big",
-      "score": 0.8788,
-      "ci": [
-       0.8429,
-       0.9147
-      ],
-      "deck": {
-       "carrion-crow": 2,
-       "grave-grin-hyena": 2,
-       "hoopoe-herald": 4,
-       "house-cat": 4,
-       "mouse-sapper": 4,
-       "springbok-pronker": 4
-      },
-      "leaders": [
-       "grave-grin-hyena"
-      ]
-     },
-     {
-      "id": "14-BPRO-4",
+      "id": "17-BPRO-3",
       "focus": "open",
-      "score": 0.8447,
+      "score": 0.75,
       "ci": [
-       0.8031,
-       0.8863
+       0.7048,
+       0.7952
       ],
       "deck": {
-       "carrion-crow": 4,
+       "cunning-vixen": 4,
        "dust-hyena": 4,
-       "grave-grin-hyena": 4,
-       "house-cat": 3,
-       "mouse-sapper": 3,
+       "howdah-archers": 2,
+       "marula-monkey": 4,
+       "plains-zebra": 4,
        "savanna-cheetah": 2
       },
       "leaders": [
        "savanna-cheetah"
       ]
+     },
+     {
+      "id": "17-BPRO-4",
+      "focus": "family:cleave",
+      "score": 0.7273,
+      "ci": [
+       0.6775,
+       0.7771
+      ],
+      "deck": {
+       "dust-hyena": 4,
+       "howdah-archers": 3,
+       "marula-elephant": 4,
+       "plains-zebra": 4,
+       "siege-rhino": 2,
+       "stoat-cutthroat": 3
+      },
+      "leaders": [
+       "siege-rhino"
+      ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "my": {
    "id": "my",
@@ -2562,90 +2764,57 @@
     "family:evasion"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map14-my-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map18-my-2026-10-31.json",
     "bpro": [
      {
-      "id": "14-A-BPRO-1",
-      "focus": "economy",
-      "score": 0.8177,
-      "ci": [
-       0.7664,
-       0.869
-      ],
-      "deck": {
-       "hercules-beetle": 2,
-       "hoopoe-herald": 3,
-       "leafcutter-gardener": 4,
-       "pangolin-roller": 3,
-       "poison-dart-croaker": 4,
-       "redwood-woodpecker": 4
-      },
-      "leaders": [
-       "hercules-beetle"
-      ]
-     },
-     {
-      "id": "14-A-BPRO-2",
+      "id": "18-BPRO-1",
       "focus": "open",
-      "score": 0.7969,
+      "score": 0.8698,
       "ci": [
-       0.7435,
-       0.8503
+       0.8247,
+       0.9149
       ],
       "deck": {
-       "apollo-butterfly": 3,
-       "hoopoe-herald": 4,
-       "leafcutter-gardener": 4,
-       "pangolin-roller": 3,
-       "poison-dart-croaker": 3,
-       "spitting-cobra": 3
+       "dhole-runner": 3,
+       "glasswing-butterfly": 3,
+       "howler-monkey": 4,
+       "jaguar-stalker": 3,
+       "kinkajou-lurker": 3,
+       "mosquito-cloud": 4
       },
       "leaders": [
-       "pangolin-roller"
+       "glasswing-butterfly"
       ]
      },
      {
-      "id": "14-A-BPRO-3",
-      "focus": "swarm",
-      "score": 0.7656,
-      "ci": [
-       0.7098,
-       0.8214
-      ],
-      "deck": {
-       "apollo-butterfly": 4,
-       "hoopoe-herald": 4,
-       "leafcutter-gardener": 4,
-       "lyrebird-mimic": 4,
-       "pangolin-roller": 2,
-       "vampire-bat": 2
-      },
-      "leaders": [
-       "pangolin-roller"
-      ]
-     },
-     {
-      "id": "14-A-BPRO-4",
+      "id": "18-BPRO-2",
       "focus": "big",
-      "score": 0.7135,
+      "score": 0.724,
       "ci": [
-       0.6562,
-       0.7709
+       0.6682,
+       0.7797
       ],
       "deck": {
-       "hoopoe-herald": 4,
-       "kinkajou-lurker": 4,
-       "leafcutter-gardener": 4,
-       "pride-queen": 2,
-       "spitting-cobra": 3,
-       "weaver-bird": 3
+       "bolas-spider": 3,
+       "camouflage-frog": 4,
+       "fishing-cat": 3,
+       "glasswing-butterfly": 3,
+       "jaguar-stalker": 3,
+       "kinkajou-lurker": 4
       },
       "leaders": [
-       "pride-queen"
+       "glasswing-butterfly"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "family:cleave",
+     "score": 0.5833,
+     "why": "under 72%"
+    }
+   ]
   },
   "ml": {
    "id": "ml",
@@ -2688,70 +2857,77 @@
     "family:strike-first"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map15-ml-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map16-ml-2026-10-31.json",
     "bpro": [
      {
-      "id": "15-BPRO-1",
+      "id": "16-BPRO-1",
       "focus": "open",
-      "score": 0.6958,
+      "score": 0.8458,
       "ci": [
-       0.6443,
-       0.7474
+       0.8072,
+       0.8844
       ],
       "deck": {
-       "border-collie": 4,
-       "carrion-crow": 4,
-       "raccoon-bandit": 3,
-       "shepherds-bark": 4,
-       "stoat-cutthroat": 3,
-       "talon-archer": 2
+       "border-collie": 2,
+       "feral-tomcat": 4,
+       "field-vole": 4,
+       "gale-swift": 4,
+       "mallard-marauder": 2,
+       "pronghorn-racer": 4
       },
       "leaders": [
-       "talon-archer"
+       "mallard-marauder"
       ]
      },
      {
-      "id": "15-BPRO-2",
-      "focus": "economy",
-      "score": 0.6917,
+      "id": "16-BPRO-2",
+      "focus": "family:cleave",
+      "score": 0.8292,
       "ci": [
-       0.638,
-       0.7453
+       0.785,
+       0.8734
       ],
       "deck": {
-       "border-collie": 4,
-       "carrion-crow": 4,
-       "hedge-weasel": 4,
-       "hedgehog-herbalist": 3,
-       "raccoon-bandit": 2,
-       "stoat-cutthroat": 3
+       "burrowing-owl": 4,
+       "feral-tomcat": 4,
+       "field-vole": 1,
+       "gale-swift": 4,
+       "grass-viper": 3,
+       "pronghorn-racer": 4
       },
       "leaders": [
-       "hedgehog-herbalist"
+       "burrowing-owl"
       ]
      },
      {
-      "id": "15-BPRO-3",
-      "focus": "family:strike-first",
-      "score": 0.65,
+      "id": "16-BPRO-3",
+      "focus": "swarm",
+      "score": 0.8083,
       "ci": [
-       0.5962,
-       0.7038
+       0.7639,
+       0.8528
       ],
       "deck": {
-       "carrion-crow": 4,
-       "cataphract-destrier": 2,
-       "hedge-weasel": 4,
-       "pronghorn-racer": 4,
-       "squires-mount": 3,
-       "stoat-cutthroat": 3
+       "burrowing-owl": 4,
+       "feral-tomcat": 4,
+       "field-vole": 4,
+       "gale-swift": 4,
+       "grass-tick": 3,
+       "quarry-mole": 1
       },
       "leaders": [
-       "squires-mount"
+       "burrowing-owl"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.425,
+     "why": "under 69.6%"
+    }
+   ]
   },
   "mt": {
    "id": "mt",
@@ -3113,70 +3289,91 @@
     "family:guard"
    ],
    "result": {
-    "file": "docs/balance/bpro2/bench-deck-map18-md-2026-10-31.json",
+    "file": "docs/balance/bpro2/bench-deck-map19-md-2026-10-31.json",
     "bpro": [
      {
-      "id": "18-BPRO-1",
-      "focus": "open",
-      "score": 0.9042,
+      "id": "19-BPRO-1",
+      "focus": "big",
+      "score": 0.8375,
       "ci": [
-       0.8683,
-       0.9401
+       0.7969,
+       0.8781
       ],
       "deck": {
-       "antlion-pit": 2,
+       "antlion-pit": 3,
+       "armadillo-guard": 3,
        "caustic-scorpion": 4,
-       "dromedary": 2,
-       "dune-packrat": 4,
-       "fennec-fox": 4,
-       "thorny-devil": 4
+       "dust-devil-kestrel": 2,
+       "gallery-orb-weaver": 4,
+       "sand-cat": 4
       },
       "leaders": [
-       "caustic-scorpion"
+       "dust-devil-kestrel"
       ]
      },
      {
-      "id": "18-BPRO-2",
-      "focus": "economy",
-      "score": 0.8833,
+      "id": "19-BPRO-2",
+      "focus": "family:guard",
+      "score": 0.8083,
       "ci": [
-       0.8451,
-       0.9215
+       0.7625,
+       0.8541
       ],
       "deck": {
        "antlion-pit": 4,
-       "caustic-scorpion": 1,
-       "dromedary": 4,
-       "dune-packrat": 4,
-       "dust-hyena": 3,
-       "thorny-devil": 4
+       "armadillo-guard": 4,
+       "badger-lumberjack": 3,
+       "dust-devil-kestrel": 2,
+       "quillguard": 3,
+       "sand-cat": 4
       },
       "leaders": [
-       "caustic-scorpion"
+       "dust-devil-kestrel"
       ]
      },
      {
-      "id": "18-BPRO-3",
-      "focus": "family:poison",
-      "score": 0.7583,
+      "id": "19-BPRO-3",
+      "focus": "open",
+      "score": 0.7625,
       "ci": [
-       0.7076,
-       0.809
+       0.714,
+       0.811
       ],
       "deck": {
+       "ant-scout": 4,
+       "antlion-pit": 4,
+       "armadillo-guard": 4,
        "caustic-scorpion": 4,
-       "dromedary": 4,
-       "dust-hyena": 3,
-       "meerkat-burrower": 2,
-       "sand-widow": 4,
-       "thorny-devil": 3
+       "dust-devil-kestrel": 2,
+       "savanna-cheetah": 2
       },
       "leaders": [
-       "caustic-scorpion"
+       "savanna-cheetah"
+      ]
+     },
+     {
+      "id": "19-BPRO-4",
+      "focus": "family:strike-first",
+      "score": 0.7417,
+      "ci": [
+       0.6918,
+       0.7916
+      ],
+      "deck": {
+       "antlion-pit": 4,
+       "bombardier-beetle": 4,
+       "caustic-scorpion": 4,
+       "dust-devil-kestrel": 2,
+       "roadrunner-courier": 4,
+       "savanna-cheetah": 2
+      },
+      "leaders": [
+       "savanna-cheetah"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mpd": {
    "id": "mpd",

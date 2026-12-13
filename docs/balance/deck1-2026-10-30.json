@@ -1,5 +1,5 @@
 {
- "about": "Package DECK1 (2026-10-30, owner step 4): per map the pool (anchor = its list + SPECIAL; the held shortlist), its facts, the focuses searched, the decks found and their PRO ids. tools/opt/deck1_2026_10_30.js; report docs/balance/deck1-2026-10-30.md.",
+ "about": "Package DECK1 (2026-10-30, owner step 4): per map the pool (anchor = its list (no SPECIAL since PROLIST 2026-11-22); the held shortlist), its facts, the focuses searched, the decks found and their PRO ids. tools/opt/deck1_2026_10_30.js; report docs/balance/deck1-2026-10-30.md.",
  "maps": {
   "m1": {
    "id": "m1",
@@ -10,37 +10,35 @@
    "cap": "common",
    "anchor": [
     "ant-scout",
-    "beaver-lumberjack",
-    "bee-forager",
-    "bee-sentry",
     "chipmunk-forager",
-    "chipmunk-skirmisher",
     "cottontail",
     "crossed-eyes",
     "duck-paddler",
     "duckling",
     "earthworm",
+    "farm-dog",
+    "hedgerow-shrew",
     "honey-bee",
     "house-cat",
+    "pond-trout",
+    "rabbit-kit",
     "silver-minnow",
-    "soldier-ant",
-    "terrier-pup",
     "worker-ant"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "bee-knight",
-    "acorn-chipmunk",
-    "forager-ant",
-    "pond-duck",
     "burrow-rabbit",
-    "cobalt-talon-fledgling"
+    "forager-ant",
+    "bee-forager",
+    "bee-knight",
+    "bee-sentry",
+    "acorn-chipmunk"
    ],
    "heldStrong": [
     "river-carp",
     "meadow-rabbit",
-    "pond-trout",
+    "pond-duck",
     "otter-paddler",
     "meerkat-wayfarer",
     "meadow-frog"
@@ -48,20 +46,19 @@
    "pool": [
     "acorn-chipmunk",
     "ant-scout",
-    "beaver-lumberjack",
     "bee-forager",
     "bee-knight",
     "bee-sentry",
     "burrow-rabbit",
     "chipmunk-forager",
-    "chipmunk-skirmisher",
-    "cobalt-talon-fledgling",
     "cottontail",
     "crossed-eyes",
     "duck-paddler",
     "duckling",
     "earthworm",
+    "farm-dog",
     "forager-ant",
+    "hedgerow-shrew",
     "honey-bee",
     "house-cat",
     "meadow-frog",
@@ -70,18 +67,13 @@
     "otter-paddler",
     "pond-duck",
     "pond-trout",
+    "rabbit-kit",
     "river-carp",
     "silver-minnow",
-    "soldier-ant",
-    "terrier-pup",
     "worker-ant"
    ],
-   "fightOnly": [
-    "feral-tomcat",
-    "fox-kit"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "family:flying",
     "open"
    ],
    "focusesAvailable": [
@@ -90,22 +82,20 @@
     "family:flying"
    ],
    "facts": {
-    "listSize": 17,
-    "anchor": 17,
+    "listSize": 15,
+    "anchor": 15,
     "cost": {
      "min": 0,
      "max": 0,
      "avg": 0,
      "curve": {
-      "0": 17
+      "0": 15
      }
     },
-    "generators": [
-     "beaver-lumberjack"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "flying 5"
+     "flying 2"
     ],
     "high": []
    },
@@ -156,8 +146,7 @@
       "leaders": []
      }
     ]
-   },
-   "leftOut": []
+   }
   },
   "mo": {
    "id": "mo",
@@ -344,32 +333,29 @@
    "opens": 1,
    "cap": "uncommon",
    "anchor": [
-    "ant-hill",
-    "ant-scout",
-    "badger-lumberjack",
     "bee-forager",
+    "bee-sentry",
     "bramble-sprout",
     "chipmunk-cavalry",
-    "chipmunk-skirmisher",
-    "compost-grub",
-    "cottontail",
     "cricket-drummer",
     "dormouse",
-    "field-mouse",
-    "field-vole",
+    "hedgehog-scout",
     "hedgerow-shrew",
-    "meadow-rabbit",
-    "owl-sentinel",
+    "honey-bee",
+    "mole-cricket-megaphone",
+    "opossum-faker",
     "robin-redbreast",
     "slow-worm",
-    "woodcock-lookout"
+    "soldier-ant",
+    "spitfire-sawfly-grubs",
+    "terrier-pup"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "acorn-chipmunk",
     "bee-knight",
-    "burrow-rabbit",
+    "acorn-chipmunk",
+    "ant-scout",
     "chipmunk-forager",
     "forager-ant",
     "harvest-mouse"
@@ -377,51 +363,46 @@
    "heldStrong": [
     "duck-paddler",
     "river-carp",
-    "terrier-pup",
-    "beaver-lumberjack",
-    "pond-trout",
-    "pond-duck"
+    "burrow-rabbit",
+    "meadow-rabbit",
+    "cottontail",
+    "pond-trout"
    ],
    "pool": [
     "acorn-chipmunk",
-    "ant-hill",
     "ant-scout",
-    "badger-lumberjack",
-    "beaver-lumberjack",
     "bee-forager",
     "bee-knight",
+    "bee-sentry",
     "bramble-sprout",
     "burrow-rabbit",
     "chipmunk-cavalry",
     "chipmunk-forager",
-    "chipmunk-skirmisher",
-    "compost-grub",
     "cottontail",
     "cricket-drummer",
     "dormouse",
     "duck-paddler",
-    "field-mouse",
-    "field-vole",
     "forager-ant",
     "harvest-mouse",
+    "hedgehog-scout",
     "hedgerow-shrew",
+    "honey-bee",
     "meadow-rabbit",
-    "owl-sentinel",
-    "pond-duck",
+    "mole-cricket-megaphone",
+    "opossum-faker",
     "pond-trout",
     "river-carp",
     "robin-redbreast",
     "slow-worm",
-    "terrier-pup",
-    "woodcock-lookout"
+    "soldier-ant",
+    "spitfire-sawfly-grubs",
+    "terrier-pup"
    ],
-   "fightOnly": [
-    "meadow-frog"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:flying",
     "open"
    ],
    "focusesAvailable": [
@@ -430,45 +411,28 @@
     "economy",
     "swarm",
     "family:flying",
-    "family:night"
+    "family:spite"
    ],
    "facts": {
-    "listSize": 15,
-    "anchor": 19,
+    "listSize": 16,
+    "anchor": 16,
     "cost": {
      "min": 0,
-     "max": 2,
-     "avg": 0.26,
+     "max": 1,
+     "avg": 0.25,
      "curve": {
-      "0": 15,
-      "1": 3,
-      "2": 1
+      "0": 12,
+      "1": 4
      }
     },
-    "generators": [
-     "badger-lumberjack"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "flying 4",
-     "night 2"
+     "flying 3",
+     "spite 3"
     ],
-    "high": [
-     "ant-hill"
-    ]
+    "high": []
    },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.5365,
-     "why": "under 61%"
-    },
-    {
-     "focus": "economy",
-     "score": 0.4844,
-     "why": "under 61%"
-    }
-   ],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map01-mf-2026-10-30.json",
     "pro": [
@@ -520,139 +484,113 @@
   },
   "mq": {
    "id": "mq",
-   "num": 1,
-   "side": "mf",
+   "num": 2,
+   "side": null,
    "name": "Clovermead",
-   "opens": 12,
+   "opens": 2,
    "cap": "uncommon",
    "anchor": [
-    "ant-hill",
-    "ant-scout",
-    "badger-lumberjack",
-    "bee-forager",
-    "bramble-sprout",
-    "compost-grub",
+    "buck-brawler",
+    "chipmunk-cavalry",
     "cottontail",
-    "cricket-drummer",
+    "courier-pigeon",
+    "dormouse",
     "field-mouse",
-    "field-vole",
-    "hedgerow-shrew",
-    "meadow-rabbit",
+    "jay-pilferer",
+    "land-tiller",
+    "lucky-hopper",
+    "puddle-skimmer",
+    "red-backed-salamander",
     "robin-redbreast",
-    "slow-worm",
-    "woodcock-lookout"
+    "rodent-king",
+    "skylark",
+    "springtail-hopper"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "lucky-hopper: rare is over the map's rarity cap (uncommon)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "nightjar-drifter",
-    "fire-ant-raft",
-    "mountain-hare",
-    "hawthorn-shieldbug",
-    "leafcutter-gardener",
-    "water-vole"
+    "burrow-rabbit",
+    "harvest-mouse",
+    "hedgerow-shrew",
+    "slow-worm",
+    "acorn-chipmunk",
+    "bee-forager"
    ],
    "heldStrong": [
-    "alpine-marmot",
-    "mudpuppy",
-    "newt-doctor",
-    "vampire-bat",
-    "planarian-splitter",
-    "dung-beetle"
+    "hedgehog-scout",
+    "duck-paddler",
+    "river-carp",
+    "bramble-sprout",
+    "terrier-pup",
+    "cricket-drummer"
    ],
    "pool": [
-    "alpine-marmot",
-    "ant-hill",
-    "ant-scout",
-    "badger-lumberjack",
+    "acorn-chipmunk",
     "bee-forager",
     "bramble-sprout",
-    "compost-grub",
-    "cottontail",
-    "cricket-drummer",
-    "dung-beetle",
-    "field-mouse",
-    "field-vole",
-    "fire-ant-raft",
-    "hawthorn-shieldbug",
-    "hedgerow-shrew",
-    "leafcutter-gardener",
-    "meadow-rabbit",
-    "mountain-hare",
-    "mudpuppy",
-    "newt-doctor",
-    "nightjar-drifter",
-    "planarian-splitter",
-    "robin-redbreast",
-    "slow-worm",
-    "vampire-bat",
-    "water-vole",
-    "woodcock-lookout"
-   ],
-   "fightOnly": [
     "buck-brawler",
     "burrow-rabbit",
-    "clover-butterfly",
+    "chipmunk-cavalry",
+    "cottontail",
+    "courier-pigeon",
+    "cricket-drummer",
+    "dormouse",
+    "duck-paddler",
+    "field-mouse",
     "harvest-mouse",
-    "honey-bee",
-    "house-cat",
+    "hedgehog-scout",
+    "hedgerow-shrew",
     "jay-pilferer",
-    "ladybird-guard",
+    "land-tiller",
     "lucky-hopper",
-    "pigeon-peon",
-    "rabbit-kit",
-    "stag-beetle",
-    "tunnel-ant",
-    "village-miller"
+    "puddle-skimmer",
+    "red-backed-salamander",
+    "river-carp",
+    "robin-redbreast",
+    "rodent-king",
+    "skylark",
+    "slow-worm",
+    "springtail-hopper",
+    "terrier-pup"
    ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:flying",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
-    "economy",
     "swarm",
     "family:flying",
-    "family:night"
+    "family:guard"
    ],
    "facts": {
-    "listSize": 13,
+    "listSize": 15,
     "anchor": 15,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 0.2,
+     "avg": 0.47,
      "curve": {
-      "0": 13,
-      "1": 1,
-      "2": 1
+      "0": 10,
+      "1": 3,
+      "2": 2
      }
     },
-    "generators": [
-     "badger-lumberjack"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "flying 3",
-     "night 3"
+     "flying 4",
+     "guard 4"
     ],
     "high": [
-     "ant-hill"
+     "buck-brawler",
+     "rodent-king"
     ]
    },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.4844,
-     "why": "under 61.6%"
-    }
-   ],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
     "pro": [
@@ -724,82 +662,80 @@
   },
   "mb": {
    "id": "mb",
-   "num": 2,
+   "num": 3,
    "side": null,
    "name": "Pebble Beach",
-   "opens": 2,
+   "opens": 3,
    "cap": "uncommon",
    "anchor": [
-    "badger-lumberjack",
-    "beaver-lumberjack",
-    "bramble-sprout",
+    "anvil-thrush",
+    "collector-urchin",
     "conch-crawler",
     "conch-herald",
-    "cricket-drummer",
     "driftwood-crab",
+    "duck-paddler",
     "fiddler-crab-swarm",
-    "grey-seal-bull",
     "gull-thief",
-    "old-shell",
+    "hedgerow-shrew",
+    "limpet-clinger",
     "open-ocean-hermit-crab",
     "oystercatcher",
-    "pincushion-urchin",
+    "purple-sea-urchin",
+    "robin-redbreast",
     "rock-pool-starfish",
     "sea-turtle-elder",
-    "tidepool-trapper-crab"
+    "tide-pool-crab"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "dolphin-knight: rare is over the map's rarity cap (uncommon)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "woodcock-lookout",
-    "robin-redbreast",
+    "grey-seal-bull",
+    "duckling",
     "fleetfootd",
     "garden-snail",
-    "guppy"
+    "meadow-frog",
+    "pond-duck"
    ],
    "heldStrong": [
-    "alley-cat",
     "bee-forager",
-    "duck-paddler",
+    "hedgehog-scout",
     "river-carp",
+    "bramble-sprout",
     "terrier-pup",
     "burrow-rabbit"
    ],
    "pool": [
-    "alley-cat",
-    "badger-lumberjack",
-    "beaver-lumberjack",
+    "anvil-thrush",
     "bee-forager",
     "bramble-sprout",
     "burrow-rabbit",
+    "collector-urchin",
     "conch-crawler",
     "conch-herald",
-    "cricket-drummer",
     "driftwood-crab",
     "duck-paddler",
+    "duckling",
     "fiddler-crab-swarm",
     "fleetfootd",
     "garden-snail",
     "grey-seal-bull",
     "gull-thief",
-    "guppy",
-    "old-shell",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "limpet-clinger",
+    "meadow-frog",
     "open-ocean-hermit-crab",
     "oystercatcher",
-    "pincushion-urchin",
+    "pond-duck",
+    "purple-sea-urchin",
     "river-carp",
     "robin-redbreast",
     "rock-pool-starfish",
     "sea-turtle-elder",
     "terrier-pup",
-    "tidepool-trapper-crab",
-    "woodcock-lookout"
-   ],
-   "fightOnly": [
     "tide-pool-crab"
    ],
+   "fightOnly": [],
    "focuses": [
     "economy",
     "big",
@@ -815,28 +751,26 @@
     "family:armor"
    ],
    "facts": {
-    "listSize": 14,
+    "listSize": 17,
     "anchor": 17,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 0.41,
+     "avg": 0.29,
      "curve": {
-      "0": 11,
-      "1": 5,
+      "0": 13,
+      "1": 3,
       "2": 1
      }
     },
     "generators": [
-     "badger-lumberjack",
-     "beaver-lumberjack",
      "driftwood-crab",
      "gull-thief"
     ],
     "stoneMetal": [],
     "families": [
-     "tide 10",
-     "armor 7"
+     "tide 14",
+     "armor 9"
     ],
     "high": [
      "sea-turtle-elder"
@@ -945,85 +879,67 @@
       ]
      }
     ]
-   },
-   "leftOut": []
+   }
   },
   "mg": {
    "id": "mg",
-   "num": 2,
+   "num": 3,
    "side": "mb",
    "name": "Smugglers' Grotto",
-   "opens": 7,
+   "opens": 8,
    "cap": "uncommon",
    "anchor": [
-    "conch-crawler",
-    "conch-herald",
-    "fiddler-crab-swarm",
-    "grey-seal-bull",
+    "driftwood-crab",
     "gull-thief",
+    "limpet-clinger",
+    "octopus-tactician",
     "open-ocean-hermit-crab",
     "pincushion-urchin",
-    "sea-turtle-elder",
-    "tide-pool-crab",
-    "tidepool-trapper-crab",
-    "trash-panda-trickster"
+    "raccoon-nightcrew",
+    "rock-pool-starfish"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "octopus-tactician: rare is over the map's rarity cap (uncommon)",
-    "pelican-diver: rare is over the map's rarity cap (uncommon)",
-    "old-shell: heroic is over the map's rarity cap (uncommon)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "moat-snapper",
-    "kittiwake-flock",
+    "grey-seal-bull",
     "puffin-diver",
-    "rock-pool-starfish",
-    "garden-snail"
+    "oystercatcher",
+    "kittiwake-flock",
+    "bombardier-beetle",
+    "hawthorn-shieldbug"
    ],
    "heldStrong": [
     "mudpuppy",
-    "newt-doctor",
+    "planarian-splitter",
     "bee-forager",
+    "hedgehog-scout",
     "nutria-reedcutter",
-    "gannet-nestweaver",
-    "driftwood-crab"
+    "gannet-nestweaver"
    ],
    "pool": [
     "bee-forager",
-    "conch-crawler",
-    "conch-herald",
+    "bombardier-beetle",
     "driftwood-crab",
-    "fiddler-crab-swarm",
     "gannet-nestweaver",
-    "garden-snail",
     "grey-seal-bull",
     "gull-thief",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
     "kittiwake-flock",
-    "moat-snapper",
+    "limpet-clinger",
     "mudpuppy",
-    "newt-doctor",
     "nutria-reedcutter",
+    "octopus-tactician",
     "open-ocean-hermit-crab",
+    "oystercatcher",
     "pincushion-urchin",
+    "planarian-splitter",
     "puffin-diver",
-    "rock-pool-starfish",
-    "sea-turtle-elder",
-    "tide-pool-crab",
-    "tidepool-trapper-crab",
-    "trash-panda-trickster"
+    "raccoon-nightcrew",
+    "rock-pool-starfish"
    ],
    "fightOnly": [
-    "beaver-builder",
-    "blind-cave-fish",
-    "duckling",
-    "mallard-marauder",
-    "mayfly-dancer",
-    "octopus-tactician",
-    "otter-riverguard",
-    "pelican-diver",
-    "shallows-fry",
-    "sulfur-vent-crab"
+    "moon-jelly"
    ],
    "focuses": [
     "economy",
@@ -1040,32 +956,31 @@
     "family:armor"
    ],
    "facts": {
-    "listSize": 12,
-    "anchor": 11,
+    "listSize": 8,
+    "anchor": 8,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 0.36,
+     "avg": 0.5,
      "curve": {
-      "0": 8,
+      "0": 5,
       "1": 2,
       "2": 1
      }
     },
     "generators": [
-     "gull-thief",
-     "trash-panda-trickster"
+     "driftwood-crab",
+     "gull-thief"
     ],
     "stoneMetal": [],
     "families": [
-     "tide 10",
-     "armor 8"
+     "tide 9",
+     "armor 6"
     ],
     "high": [
-     "sea-turtle-elder"
+     "octopus-tactician"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map02-mg-2026-10-30.json",
     "pro": [
@@ -1175,101 +1090,74 @@
   },
   "mp": {
    "id": "mp",
-   "num": 2,
-   "side": "mb",
+   "num": 4,
+   "side": null,
    "name": "Lilypad Reach",
-   "opens": 6,
+   "opens": 4,
    "cap": "uncommon",
    "anchor": [
-    "box-turtle",
-    "duckling",
-    "fiddler-crab-swarm",
-    "grey-seal-bull",
+    "beaver-builder",
+    "beaver-lumberjack",
+    "duck-paddler",
+    "grass-snake",
     "lodge-engineer",
-    "muskrat-lodgekeeper",
+    "lotus-frog",
     "muskrat-reedgatherer",
     "old-sturgeon",
-    "platypus-spur",
-    "pond-algae",
-    "pyrenean-desman",
+    "raft-spider",
     "riverworks-bastion",
-    "snapstick-turtle",
-    "tidepool-trapper-crab",
     "water-shrew",
     "water-vole"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "alley-cat: rare is over the map's rarity cap (uncommon)",
-    "old-shell: heroic is over the map's rarity cap (uncommon)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "moat-snapper",
-    "dam-keeper-beaver",
-    "diving-bell-spider",
-    "river-mink",
-    "signal-crayfish",
-    "fleetfootd"
+    "fleetfootd",
+    "meadow-frog",
+    "grey-seal-bull",
+    "duckling",
+    "guppy",
+    "otter-guard"
    ],
    "heldStrong": [
     "bee-forager",
-    "nutria-reedcutter",
-    "gannet-nestweaver",
+    "hedgehog-scout",
     "driftwood-crab",
     "conch-crawler",
-    "duck-paddler"
+    "river-carp",
+    "bramble-sprout"
    ],
    "pool": [
+    "beaver-builder",
+    "beaver-lumberjack",
     "bee-forager",
-    "box-turtle",
+    "bramble-sprout",
     "conch-crawler",
-    "dam-keeper-beaver",
-    "diving-bell-spider",
     "driftwood-crab",
     "duck-paddler",
     "duckling",
-    "fiddler-crab-swarm",
     "fleetfootd",
-    "gannet-nestweaver",
+    "grass-snake",
     "grey-seal-bull",
+    "guppy",
+    "hedgehog-scout",
     "lodge-engineer",
-    "moat-snapper",
-    "muskrat-lodgekeeper",
+    "lotus-frog",
+    "meadow-frog",
     "muskrat-reedgatherer",
-    "nutria-reedcutter",
     "old-sturgeon",
-    "platypus-spur",
-    "pond-algae",
-    "pyrenean-desman",
-    "river-mink",
+    "otter-guard",
+    "raft-spider",
+    "river-carp",
     "riverworks-bastion",
-    "signal-crayfish",
-    "snapstick-turtle",
-    "tidepool-trapper-crab",
     "water-shrew",
     "water-vole"
    ],
-   "fightOnly": [
-    "beaver-builder",
-    "camouflage-frog",
-    "elder-tortoise",
-    "ford-kingfisher",
-    "great-crested-grebe",
-    "guppy",
-    "mangrove-mudskipper",
-    "mayfly-dancer",
-    "minnow-skitter",
-    "mudpuppy",
-    "pike-lancer",
-    "poison-dart-croaker",
-    "pond-duck",
-    "river-carp",
-    "shallows-fry"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:tide",
     "open"
    ],
    "focusesAvailable": [
@@ -1281,40 +1169,29 @@
     "family:armor"
    ],
    "facts": {
-    "listSize": 14,
-    "anchor": 16,
+    "listSize": 12,
+    "anchor": 12,
     "cost": {
      "min": 0,
-     "max": 3,
-     "avg": 0.63,
+     "max": 2,
+     "avg": 0.67,
      "curve": {
-      "0": 9,
-      "1": 5,
-      "2": 1,
-      "3": 1
+      "0": 6,
+      "1": 4,
+      "2": 2
      }
     },
-    "generators": [
-     "lodge-engineer",
-     "muskrat-reedgatherer"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "tide 11",
-     "armor 6"
+     "tide 7",
+     "armor 5"
     ],
     "high": [
      "lodge-engineer",
      "riverworks-bastion"
     ]
    },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.6583,
-     "why": "under 68.8%"
-    }
-   ],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map02-mp-2026-10-30.json",
     "pro": [
@@ -1396,77 +1273,78 @@
   },
   "mc": {
    "id": "mc",
-   "num": 3,
+   "num": 5,
    "side": null,
    "name": "Gannet Cliffs",
-   "opens": 3,
-   "cap": "uncommon",
+   "opens": 5,
+   "cap": "rare",
    "anchor": [
-    "conch-crawler",
+    "beachcomber-sanderling",
+    "chipmunk-cavalry",
     "conch-herald",
-    "feral-tomcat",
+    "cormorant",
+    "eagle-sharpshooter",
     "gannet-nestweaver",
-    "golden-eagle-diver",
+    "great-skua",
+    "grey-seal-bull",
     "gull-thief",
     "hawk-arrowkeeper",
     "kittiwake-flock",
+    "limpet-clinger",
     "peak-condor",
     "peregrine-stooper",
     "puffin-diver",
     "razorbill",
-    "red-billed-chough"
+    "shell-drop-gull"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "the-gannet-queen: heroic is over the map's rarity cap (uncommon)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
+    "oystercatcher",
     "cobalt-talon-fledgling",
     "crimson-wing-recruit",
     "mosswing-laborer",
-    "oystercatcher",
-    "pincushion-urchin",
-    "rock-pool-starfish"
+    "riverwing-envoy"
    ],
    "heldStrong": [
     "bee-forager",
+    "hedgehog-scout",
     "driftwood-crab",
-    "duck-paddler",
-    "river-carp",
-    "bramble-sprout",
-    "terrier-pup"
+    "conch-crawler",
+    "tunnel-ant",
+    "muskrat-reedgatherer"
    ],
    "pool": [
+    "beachcomber-sanderling",
     "bee-forager",
-    "bramble-sprout",
+    "chipmunk-cavalry",
     "cobalt-talon-fledgling",
     "conch-crawler",
     "conch-herald",
+    "cormorant",
     "crimson-wing-recruit",
     "driftwood-crab",
-    "duck-paddler",
-    "feral-tomcat",
+    "eagle-sharpshooter",
     "gannet-nestweaver",
-    "golden-eagle-diver",
+    "great-skua",
+    "grey-seal-bull",
     "gull-thief",
     "hawk-arrowkeeper",
+    "hedgehog-scout",
     "kittiwake-flock",
+    "limpet-clinger",
     "mosswing-laborer",
+    "muskrat-reedgatherer",
     "oystercatcher",
     "peak-condor",
     "peregrine-stooper",
-    "pincushion-urchin",
     "puffin-diver",
     "razorbill",
-    "red-billed-chough",
-    "river-carp",
-    "rock-pool-starfish",
-    "terrier-pup"
+    "riverwing-envoy",
+    "shell-drop-gull",
+    "tunnel-ant"
    ],
-   "fightOnly": [
-    "fulmar-spitter",
-    "mountain-goat-climber"
-   ],
+   "fightOnly": [],
    "focuses": [
     "economy",
     "big",
@@ -1482,15 +1360,16 @@
     "family:tide"
    ],
    "facts": {
-    "listSize": 12,
-    "anchor": 13,
+    "listSize": 17,
+    "anchor": 17,
     "cost": {
      "min": 0,
-     "max": 1,
-     "avg": 0.54,
+     "max": 2,
+     "avg": 0.65,
      "curve": {
-      "0": 6,
-      "1": 7
+      "0": 7,
+      "1": 9,
+      "2": 1
      }
     },
     "generators": [
@@ -1499,12 +1378,13 @@
     ],
     "stoneMetal": [],
     "families": [
-     "flying 15",
-     "tide 5"
+     "flying 13",
+     "tide 7"
     ],
-    "high": []
+    "high": [
+     "eagle-sharpshooter"
+    ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map03-mc-2026-10-30.json",
     "pro": [
@@ -1614,82 +1494,90 @@
   },
   "m2": {
    "id": "m2",
-   "num": 4,
+   "num": 14,
    "side": null,
-   "name": "Sunken Hollow",
-   "opens": 4,
-   "cap": "uncommon",
+   "name": "The Sea Grotto",
+   "opens": 14,
+   "cap": "veryrare",
    "anchor": [
     "beaver-lumberjack",
-    "box-turtle",
-    "duckling",
-    "fire-ant-raft",
-    "muskrat-lodgekeeper",
-    "muskrat-reedgatherer",
-    "old-sturgeon",
-    "platypus-spur",
+    "conch-crawler",
+    "conger-eel",
+    "dolphin-knight",
+    "drowned-matriarch",
+    "duck-paddler",
+    "flashlight-fish",
+    "grass-snake",
+    "grotto-lobster",
+    "kittiwake-flock",
+    "kraken-spawnling",
+    "lionfish",
+    "lions-mane-jelly",
+    "moray-ambusher",
+    "nurse-shark",
+    "pika-hoarder",
+    "pistol-shrimp",
+    "planarian-splitter",
     "pond-algae",
-    "pond-trout",
-    "pyrenean-desman",
-    "snapstick-turtle",
-    "stone-turtle-warden",
-    "water-shrew",
-    "water-vole"
+    "snapgun-shrimp"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "drowned-matriarch: heroic is over the map's rarity cap (uncommon)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "fleetfootd",
-    "guppy",
-    "river-carp",
-    "ember-tetra",
-    "pond-duck"
+    "old-sturgeon",
+    "great-crested-grebe",
+    "diving-bell-spider",
+    "swordfish-spearman",
+    "yellow-bellied-sea-snake",
+    "mangrove-manatee"
    ],
    "heldStrong": [
-    "bee-forager",
-    "gannet-nestweaver",
-    "driftwood-crab",
-    "conch-crawler",
-    "duck-paddler",
-    "bramble-sprout"
+    "wolf-spider-mother",
+    "talon-archer",
+    "redwood-woodpecker",
+    "mudpuppy",
+    "newt-doctor",
+    "giant-cave-huntsman"
    ],
    "pool": [
     "beaver-lumberjack",
-    "bee-forager",
-    "box-turtle",
-    "bramble-sprout",
     "conch-crawler",
-    "driftwood-crab",
+    "conger-eel",
+    "diving-bell-spider",
+    "dolphin-knight",
+    "drowned-matriarch",
     "duck-paddler",
-    "duckling",
-    "ember-tetra",
-    "fire-ant-raft",
-    "fleetfootd",
-    "gannet-nestweaver",
-    "guppy",
-    "muskrat-lodgekeeper",
-    "muskrat-reedgatherer",
+    "flashlight-fish",
+    "giant-cave-huntsman",
+    "grass-snake",
+    "great-crested-grebe",
+    "grotto-lobster",
+    "kittiwake-flock",
+    "kraken-spawnling",
+    "lionfish",
+    "lions-mane-jelly",
+    "mangrove-manatee",
+    "moray-ambusher",
+    "mudpuppy",
+    "newt-doctor",
+    "nurse-shark",
     "old-sturgeon",
-    "platypus-spur",
+    "pika-hoarder",
+    "pistol-shrimp",
+    "planarian-splitter",
     "pond-algae",
-    "pond-duck",
-    "pond-trout",
-    "pyrenean-desman",
-    "river-carp",
-    "snapstick-turtle",
-    "stone-turtle-warden",
-    "water-shrew",
-    "water-vole"
+    "redwood-woodpecker",
+    "snapgun-shrimp",
+    "swordfish-spearman",
+    "talon-archer",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
    ],
-   "fightOnly": [
-    "river-mink"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
-    "big",
     "swarm",
+    "family:tide",
+    "family:guard",
     "open"
    ],
    "focusesAvailable": [
@@ -1698,35 +1586,31 @@
     "economy",
     "swarm",
     "family:tide",
-    "family:armor"
+    "family:guard"
    ],
    "facts": {
-    "listSize": 13,
-    "anchor": 15,
+    "listSize": 20,
+    "anchor": 20,
     "cost": {
      "min": 0,
-     "max": 2,
-     "avg": 0.47,
+     "max": 3,
+     "avg": 0.65,
      "curve": {
       "0": 9,
-      "1": 5,
-      "2": 1
+      "1": 10,
+      "3": 1
      }
     },
-    "generators": [
-     "beaver-lumberjack",
-     "muskrat-reedgatherer"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "tide 11",
-     "armor 3"
+     "tide 16",
+     "guard 5"
     ],
     "high": [
-     "stone-turtle-warden"
+     "kraken-spawnling"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map04-m2-2026-10-30.json",
     "pro": [
@@ -1833,84 +1717,78 @@
   },
   "mw": {
    "id": "mw",
-   "num": 5,
+   "num": 6,
    "side": null,
    "name": "Gatorback Swamp",
-   "opens": 5,
+   "opens": 6,
    "cap": "rare",
    "anchor": [
-    "alligator-gar",
     "anhinga-spearbird",
-    "bog-leech",
-    "box-turtle",
+    "caiman-hatchling",
     "constrictor-coil",
+    "cottonmouth-matriarch",
     "crocodile-ambusher",
     "cypress-root-lurker",
-    "fen-mink",
     "fire-ant-raft",
-    "grass-viper",
+    "marsh-mallow-hare",
+    "mudpuppy",
     "muskrat-reedgatherer",
     "nutria-reedcutter",
-    "old-snapjaw",
-    "snapper-hatchling",
-    "snapstick-turtle",
-    "swamp-alligator",
-    "venomlord-serpent"
+    "planarian-splitter",
+    "raft-spider",
+    "swamp-alligator"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "muskrat-lodgekeeper",
-    "dam-keeper-beaver",
+    "grass-snake",
+    "diving-bell-spider",
+    "meadow-frog",
     "water-vole",
-    "river-mink",
-    "guppy"
+    "grey-seal-bull",
+    "fleetfootd"
    ],
    "heldStrong": [
-    "otter-centurion",
-    "alley-cat",
     "bee-forager",
+    "hedgehog-scout",
     "gannet-nestweaver",
     "driftwood-crab",
-    "pyrenean-desman"
+    "conch-crawler",
+    "tunnel-ant"
    ],
    "pool": [
-    "alley-cat",
-    "alligator-gar",
     "anhinga-spearbird",
     "bee-forager",
-    "bog-leech",
-    "box-turtle",
+    "caiman-hatchling",
+    "conch-crawler",
     "constrictor-coil",
+    "cottonmouth-matriarch",
     "crocodile-ambusher",
     "cypress-root-lurker",
-    "dam-keeper-beaver",
+    "diving-bell-spider",
     "driftwood-crab",
-    "fen-mink",
     "fire-ant-raft",
+    "fleetfootd",
     "gannet-nestweaver",
-    "grass-viper",
-    "guppy",
-    "muskrat-lodgekeeper",
+    "grass-snake",
+    "grey-seal-bull",
+    "hedgehog-scout",
+    "marsh-mallow-hare",
+    "meadow-frog",
+    "mudpuppy",
     "muskrat-reedgatherer",
     "nutria-reedcutter",
-    "old-snapjaw",
-    "otter-centurion",
-    "pyrenean-desman",
-    "river-mink",
-    "snapper-hatchling",
-    "snapstick-turtle",
+    "planarian-splitter",
+    "raft-spider",
     "swamp-alligator",
-    "venomlord-serpent",
+    "tunnel-ant",
     "water-vole"
    ],
-   "fightOnly": [
-    "caiman-hatchling"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:tide",
     "open"
    ],
    "focusesAvailable": [
@@ -1919,37 +1797,31 @@
     "economy",
     "swarm",
     "family:tide",
-    "family:bleed"
+    "family:armor"
    ],
    "facts": {
     "listSize": 14,
-    "anchor": 17,
+    "anchor": 14,
     "cost": {
      "min": 0,
-     "max": 3,
-     "avg": 0.94,
+     "max": 2,
+     "avg": 0.86,
      "curve": {
-      "0": 7,
-      "1": 5,
-      "2": 4,
-      "3": 1
+      "0": 5,
+      "1": 6,
+      "2": 3
      }
     },
-    "generators": [
-     "muskrat-reedgatherer",
-     "nutria-reedcutter"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "tide 9",
-     "bleed 4"
+     "tide 10",
+     "armor 4"
     ],
     "high": [
      "constrictor-coil",
      "crocodile-ambusher",
-     "old-snapjaw",
-     "swamp-alligator",
-     "venomlord-serpent"
+     "swamp-alligator"
     ]
    },
    "result": {
@@ -2024,142 +1896,110 @@
       ]
      }
     ]
-   },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.6125,
-     "why": "under 67.3%"
-    }
-   ]
+   }
   },
   "ms": {
    "id": "ms",
-   "num": 5,
+   "num": 6,
    "side": "mw",
    "name": "The Sunken Grove",
-   "opens": 13,
+   "opens": 15,
    "cap": "rare",
    "anchor": [
-    "alligator-gar",
-    "bog-leech",
-    "caiman-hatchling",
     "constrictor-coil",
+    "cottonmouth-matriarch",
     "crocodile-ambusher",
-    "fen-mink",
-    "grass-viper",
+    "cypress-root-lurker",
     "hedgehog-herbalist",
-    "mangrove-mudskipper",
+    "mudpuppy",
+    "muskrat-reedgatherer",
+    "newt-doctor",
     "nutria-reedcutter",
-    "snapper-hatchling",
-    "swamp-alligator",
-    "venomlord-serpent"
+    "river-carp",
+    "swamp-alligator"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "old-snapjaw: heroic is over the map's rarity cap (rare)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
+    "greater-siren",
+    "alligator-gar",
+    "baby-horned-capybara",
     "banded-sea-krait",
-    "cottonmouth-matriarch",
-    "giant-water-bug",
-    "fire-ant-raft",
-    "yellow-bellied-sea-snake",
-    "anaconda-coil"
+    "vampire-bat",
+    "anhinga-spearbird"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
-    "blue-ringed-octopus",
-    "alpine-marmot",
-    "otter-centurion",
-    "alley-cat"
+    "redwood-woodpecker",
+    "swordfish-spearman",
+    "giant-cave-huntsman",
+    "planarian-splitter",
+    "fawn-scout"
    ],
    "pool": [
-    "alley-cat",
     "alligator-gar",
-    "alpine-marmot",
-    "anaconda-coil",
+    "anhinga-spearbird",
+    "baby-horned-capybara",
     "banded-sea-krait",
-    "blue-ringed-octopus",
-    "bog-leech",
-    "caiman-hatchling",
     "constrictor-coil",
     "cottonmouth-matriarch",
     "crocodile-ambusher",
-    "eagle-owl-quartermaster",
-    "fen-mink",
-    "fire-ant-raft",
-    "giant-water-bug",
-    "grass-viper",
+    "cypress-root-lurker",
+    "fawn-scout",
+    "giant-cave-huntsman",
+    "greater-siren",
     "hedgehog-herbalist",
-    "mangrove-mudskipper",
+    "mudpuppy",
+    "muskrat-reedgatherer",
+    "newt-doctor",
     "nutria-reedcutter",
-    "otter-centurion",
-    "snapper-hatchling",
+    "planarian-splitter",
+    "redwood-woodpecker",
+    "river-carp",
     "swamp-alligator",
-    "venomlord-serpent",
-    "wolf-spider-mother",
-    "yellow-bellied-sea-snake"
+    "swordfish-spearman",
+    "vampire-bat",
+    "wolf-spider-mother"
    ],
-   "fightOnly": [
-    "baby-horned-capybara",
-    "bog-behemoth",
-    "echo-keeper",
-    "mosquito-cloud",
-    "puddle-hopper",
-    "raft-spider"
-   ],
+   "fightOnly": [],
    "focuses": [
     "big",
     "swarm",
-    "family:poison",
+    "family:tide",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
-    "economy",
     "swarm",
-    "family:poison",
-    "family:tide"
+    "family:tide",
+    "family:bleed"
    ],
    "facts": {
-    "listSize": 12,
-    "anchor": 13,
+    "listSize": 11,
+    "anchor": 11,
     "cost": {
      "min": 0,
-     "max": 3,
-     "avg": 0.85,
+     "max": 2,
+     "avg": 0.82,
      "curve": {
-      "0": 7,
-      "1": 2,
-      "2": 3,
-      "3": 1
+      "0": 5,
+      "1": 3,
+      "2": 3
      }
     },
-    "generators": [
-     "nutria-reedcutter"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "poison 7",
-     "tide 6"
+     "tide 5",
+     "bleed 4"
     ],
     "high": [
      "constrictor-coil",
      "crocodile-ambusher",
-     "swamp-alligator",
-     "venomlord-serpent"
+     "swamp-alligator"
     ]
    },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.5536,
-     "why": "under 70.1%"
-    }
-   ],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map05-ms-2026-10-30.json",
     "pro": [
@@ -2238,77 +2078,74 @@
   },
   "m8": {
    "id": "m8",
-   "num": 6,
+   "num": 7,
    "side": null,
    "name": "Sable Swampmire",
-   "opens": 6,
+   "opens": 7,
    "cap": "rare",
    "anchor": [
-    "adder-ambusher",
     "alligator-gar",
+    "barrow-leech-bat",
     "booming-bittern",
-    "camouflage-frog",
     "constrictor-coil",
-    "heron-hag",
+    "crocodile-ambusher",
+    "cypress-root-lurker",
     "lamprey",
-    "marsh-harrier",
-    "marsh-wisp",
-    "newt-doctor",
-    "nutria-reedcutter",
-    "poison-dart-croaker",
-    "raven-scout",
-    "venomlord-serpent"
+    "matamata",
+    "mosquito-cloud",
+    "myxozoan",
+    "peat-cutter-vole",
+    "rot-swollen-carcass",
+    "swamp-alligator",
+    "trident-caiman"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "anhinga-spearbird",
+    "cottonmouth-matriarch",
+    "caiman-hatchling",
     "fire-ant-raft",
-    "meadow-frog",
-    "fen-mink",
-    "guppy",
-    "water-vole"
+    "plague-gnat-cloud",
+    "greater-siren",
+    "mudpuppy"
    ],
    "heldStrong": [
-    "otter-centurion",
-    "alley-cat",
+    "planarian-splitter",
     "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter",
     "gannet-nestweaver",
-    "driftwood-crab",
-    "box-turtle"
+    "driftwood-crab"
    ],
    "pool": [
-    "adder-ambusher",
-    "alley-cat",
     "alligator-gar",
-    "anhinga-spearbird",
+    "barrow-leech-bat",
     "bee-forager",
     "booming-bittern",
-    "box-turtle",
-    "camouflage-frog",
+    "caiman-hatchling",
     "constrictor-coil",
+    "cottonmouth-matriarch",
+    "crocodile-ambusher",
+    "cypress-root-lurker",
     "driftwood-crab",
-    "fen-mink",
     "fire-ant-raft",
     "gannet-nestweaver",
-    "guppy",
-    "heron-hag",
+    "greater-siren",
+    "hedgehog-scout",
     "lamprey",
-    "marsh-harrier",
-    "marsh-wisp",
-    "meadow-frog",
-    "newt-doctor",
+    "matamata",
+    "mosquito-cloud",
+    "mudpuppy",
+    "myxozoan",
     "nutria-reedcutter",
-    "otter-centurion",
-    "poison-dart-croaker",
-    "raven-scout",
-    "venomlord-serpent",
-    "water-vole"
+    "peat-cutter-vole",
+    "plague-gnat-cloud",
+    "planarian-splitter",
+    "rot-swollen-carcass",
+    "swamp-alligator",
+    "trident-caiman"
    ],
-   "fightOnly": [
-    "bogfire-newt",
-    "cane-toad"
-   ],
+   "fightOnly": [],
    "focuses": [
     "economy",
     "big",
@@ -2320,34 +2157,36 @@
     "big",
     "economy",
     "swarm",
-    "family:tide",
+    "family:bleed",
     "family:flying"
    ],
    "facts": {
-    "listSize": 12,
+    "listSize": 14,
     "anchor": 14,
     "cost": {
      "min": 0,
      "max": 3,
-     "avg": 0.93,
+     "avg": 1.14,
      "curve": {
-      "0": 4,
-      "1": 8,
-      "2": 1,
+      "0": 3,
+      "1": 7,
+      "2": 3,
       "3": 1
      }
     },
     "generators": [
-     "nutria-reedcutter"
+     "peat-cutter-vole"
     ],
     "stoneMetal": [],
     "families": [
-     "tide 6",
-     "flying 5"
+     "bleed 4",
+     "flying 4"
     ],
     "high": [
      "constrictor-coil",
-     "venomlord-serpent"
+     "crocodile-ambusher",
+     "rot-swollen-carcass",
+     "swamp-alligator"
     ]
    },
    "result": {
@@ -2426,101 +2265,88 @@
       ]
      }
     ]
-   },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.7689,
-     "why": "under 78.2%"
-    }
-   ]
+   }
   },
   "mu": {
    "id": "mu",
-   "num": 7,
+   "num": 8,
    "side": null,
    "name": "The Morel Hollow",
-   "opens": 7,
+   "opens": 8,
    "cap": "rare",
    "anchor": [
-    "adder-ambusher",
-    "bogfire-newt",
-    "bombardier-beetle",
-    "cane-toad",
+    "amber-cicada",
+    "baby-horned-capybara",
+    "bog-behemoth",
     "compost-grub",
     "corpse-flower-beetle",
-    "dung-beetle",
+    "cypress-root-lurker",
     "earthworm",
-    "fungal-colossus",
-    "garden-snail",
+    "fire-salamander",
+    "fungus-gnat-cloud",
     "hawthorn-shieldbug",
-    "leafcutter-gardener",
-    "owl-nightwatch",
+    "lamprey",
+    "leopard-slug",
+    "millipede-hauler",
+    "phoenix-mushrooms",
     "planarian-splitter",
-    "sleepless-shrew",
-    "slow-worm",
-    "truffle-piglet",
-    "wolf-spider-mother",
-    "worker-ant"
+    "pond-algae",
+    "puffball-bombardier"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "fire-ant-raft",
-    "bee-forager",
-    "tunnel-ant",
-    "newt-doctor",
-    "box-turtle",
-    "woodcock-lookout"
+    "barkplate-beetle",
+    "bombardier-beetle",
+    "mudpuppy",
+    "greater-siren",
+    "plague-gnat-cloud",
+    "truffle-piglet"
    ],
    "heldStrong": [
-    "otter-centurion",
-    "alley-cat",
-    "raven-scout",
+    "wolf-spider-mother",
+    "bee-forager",
+    "hedgehog-scout",
     "nutria-reedcutter",
     "gannet-nestweaver",
     "driftwood-crab"
    ],
    "pool": [
-    "adder-ambusher",
-    "alley-cat",
+    "amber-cicada",
+    "baby-horned-capybara",
+    "barkplate-beetle",
     "bee-forager",
-    "bogfire-newt",
+    "bog-behemoth",
     "bombardier-beetle",
-    "box-turtle",
-    "cane-toad",
     "compost-grub",
     "corpse-flower-beetle",
+    "cypress-root-lurker",
     "driftwood-crab",
-    "dung-beetle",
     "earthworm",
-    "fire-ant-raft",
-    "fungal-colossus",
+    "fire-salamander",
+    "fungus-gnat-cloud",
     "gannet-nestweaver",
-    "garden-snail",
+    "greater-siren",
     "hawthorn-shieldbug",
-    "leafcutter-gardener",
-    "newt-doctor",
+    "hedgehog-scout",
+    "lamprey",
+    "leopard-slug",
+    "millipede-hauler",
+    "mudpuppy",
     "nutria-reedcutter",
-    "otter-centurion",
-    "owl-nightwatch",
+    "phoenix-mushrooms",
+    "plague-gnat-cloud",
     "planarian-splitter",
-    "raven-scout",
-    "sleepless-shrew",
-    "slow-worm",
+    "pond-algae",
+    "puffball-bombardier",
     "truffle-piglet",
-    "tunnel-ant",
-    "wolf-spider-mother",
-    "woodcock-lookout",
-    "worker-ant"
+    "wolf-spider-mother"
    ],
-   "fightOnly": [
-    "ant-warrior"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:armor",
     "open"
    ],
    "focusesAvailable": [
@@ -2528,34 +2354,32 @@
     "big",
     "economy",
     "swarm",
-    "family:flying",
-    "family:poison"
+    "family:armor",
+    "family:guard"
    ],
    "facts": {
-    "listSize": 18,
-    "anchor": 19,
+    "listSize": 17,
+    "anchor": 17,
     "cost": {
      "min": 0,
-     "max": 2,
-     "avg": 0.63,
+     "max": 3,
+     "avg": 0.76,
      "curve": {
-      "0": 9,
+      "0": 7,
       "1": 8,
-      "2": 2
+      "2": 1,
+      "3": 1
      }
     },
-    "generators": [
-     "leafcutter-gardener",
-     "truffle-piglet"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "flying 4",
-     "poison 4"
+     "armor 5",
+     "guard 4"
     ],
     "high": [
-     "cane-toad",
-     "fungal-colossus"
+     "bog-behemoth",
+     "phoenix-mushrooms"
     ]
    },
    "result": {
@@ -2662,127 +2486,114 @@
       ]
      }
     ]
-   },
-   "leftOut": []
+   }
   },
   "mz": {
    "id": "mz",
-   "num": 7,
+   "num": 8,
    "side": "mu",
    "name": "The Mycelium Deep",
-   "opens": 8,
+   "opens": 10,
    "cap": "rare",
    "anchor": [
-    "ant-warrior",
     "bombardier-beetle",
     "compost-grub",
-    "dung-beetle",
+    "earthworm",
     "fungal-colossus",
+    "fungus-gnat-cloud",
     "hawthorn-shieldbug",
-    "leafcutter-gardener",
-    "owl-nightwatch",
+    "leopard-slug",
+    "millipede-hauler",
+    "plague-gnat-cloud",
     "planarian-splitter",
+    "puffball-bombardier",
     "rootworm-colony",
-    "sleepless-shrew",
-    "truffle-piglet",
-    "wolf-spider-mother"
+    "rot-swollen-carcass"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "fire-ant-raft",
     "barkplate-beetle",
-    "carrion-beetle",
-    "earthworm",
-    "forager-ant"
+    "amber-cicada",
+    "guano-beetle",
+    "ghost-crayfish",
+    "vampire-bat",
+    "baby-horned-capybara"
    ],
    "heldStrong": [
-    "otter-centurion",
-    "alley-cat",
+    "wolf-spider-mother",
     "mudpuppy",
-    "newt-doctor",
-    "raven-scout",
+    "giant-cave-huntsman",
+    "bee-forager",
+    "hedgehog-scout",
     "nutria-reedcutter"
    ],
    "pool": [
-    "alley-cat",
-    "ant-warrior",
+    "amber-cicada",
+    "baby-horned-capybara",
     "barkplate-beetle",
+    "bee-forager",
     "bombardier-beetle",
-    "carrion-beetle",
     "compost-grub",
-    "dung-beetle",
     "earthworm",
-    "fire-ant-raft",
-    "forager-ant",
     "fungal-colossus",
+    "fungus-gnat-cloud",
+    "ghost-crayfish",
+    "giant-cave-huntsman",
+    "guano-beetle",
     "hawthorn-shieldbug",
-    "leafcutter-gardener",
+    "hedgehog-scout",
+    "leopard-slug",
+    "millipede-hauler",
     "mudpuppy",
-    "newt-doctor",
     "nutria-reedcutter",
-    "otter-centurion",
-    "owl-nightwatch",
+    "plague-gnat-cloud",
     "planarian-splitter",
-    "raven-scout",
+    "puffball-bombardier",
     "rootworm-colony",
-    "sleepless-shrew",
-    "truffle-piglet",
+    "rot-swollen-carcass",
+    "vampire-bat",
     "wolf-spider-mother"
    ],
-   "fightOnly": [
-    "ant-scout",
-    "bee-forager",
-    "beetle-battering-ram",
-    "fungus-gnat-cloud",
-    "gangrenous-leech",
-    "honey-bee",
-    "swarm-matriarch",
-    "trapdoor-spider",
-    "tunnel-ant",
-    "worker-ant"
-   ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:armor",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
-    "economy",
     "swarm",
-    "family:poison",
-    "family:armor"
+    "family:armor",
+    "family:flying"
    ],
    "facts": {
-    "listSize": 12,
+    "listSize": 13,
     "anchor": 13,
     "cost": {
      "min": 0,
-     "max": 2,
-     "avg": 0.69,
+     "max": 3,
+     "avg": 0.77,
      "curve": {
-      "0": 5,
-      "1": 7,
-      "2": 1
+      "0": 6,
+      "1": 5,
+      "2": 1,
+      "3": 1
      }
     },
-    "generators": [
-     "leafcutter-gardener",
-     "truffle-piglet"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "poison 3",
-     "armor 2"
+     "armor 5",
+     "flying 3"
     ],
     "high": [
-     "fungal-colossus"
+     "fungal-colossus",
+     "rot-swollen-carcass"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map07-mz-2026-10-30.json",
     "pro": [
@@ -2887,118 +2698,123 @@
   },
   "m4": {
    "id": "m4",
-   "num": 8,
+   "num": 9,
    "side": null,
    "name": "Caves & Alcoves",
-   "opens": 8,
+   "opens": 9,
    "cap": "rare",
    "anchor": [
-    "blind-cave-fish",
+    "cave-bat-swarm",
+    "cave-cricket",
+    "cave-flitter",
     "cave-olm",
-    "echo-matriarch",
+    "cave-pseudoscorpion",
+    "cinder-gecko",
+    "corpse-flower-beetle",
+    "driftwood-crab",
     "echo-screecher",
     "gallery-orb-weaver",
+    "ghost-crayfish",
     "giant-cave-huntsman",
-    "grotto-lobster",
-    "hollow-belly-rat",
-    "malachite-golem",
-    "octopus-tactician",
-    "pelican-diver",
+    "glow-worm",
+    "glowworm-cluster",
+    "guano-beetle",
+    "hawthorn-shieldbug",
     "quarry-mole",
     "stalactite-golem",
     "star-nosed-mole",
-    "sulfur-cinder-moth",
-    "vampire-bat"
+    "wolf-spider-mother"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "alligator-gar",
-    "puffin-diver",
-    "pincushion-urchin",
-    "rock-pool-starfish",
+    "vampire-bat",
+    "millipede-hauler",
     "bombardier-beetle",
-    "dung-beetle"
+    "barkplate-beetle",
+    "diving-bell-spider",
+    "kittiwake-flock"
    ],
    "heldStrong": [
-    "wolf-spider-mother",
-    "otter-centurion",
-    "alley-cat",
-    "newt-doctor",
+    "mudpuppy",
     "planarian-splitter",
-    "bee-forager"
+    "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter",
+    "gannet-nestweaver"
    ],
    "pool": [
-    "alley-cat",
-    "alligator-gar",
+    "barkplate-beetle",
     "bee-forager",
-    "blind-cave-fish",
     "bombardier-beetle",
+    "cave-bat-swarm",
+    "cave-cricket",
+    "cave-flitter",
     "cave-olm",
-    "dung-beetle",
-    "echo-matriarch",
+    "cave-pseudoscorpion",
+    "cinder-gecko",
+    "corpse-flower-beetle",
+    "diving-bell-spider",
+    "driftwood-crab",
     "echo-screecher",
     "gallery-orb-weaver",
+    "gannet-nestweaver",
+    "ghost-crayfish",
     "giant-cave-huntsman",
-    "grotto-lobster",
-    "hollow-belly-rat",
-    "malachite-golem",
-    "newt-doctor",
-    "octopus-tactician",
-    "otter-centurion",
-    "pelican-diver",
-    "pincushion-urchin",
+    "glow-worm",
+    "glowworm-cluster",
+    "guano-beetle",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "kittiwake-flock",
+    "millipede-hauler",
+    "mudpuppy",
+    "nutria-reedcutter",
     "planarian-splitter",
-    "puffin-diver",
     "quarry-mole",
-    "rock-pool-starfish",
     "stalactite-golem",
     "star-nosed-mole",
-    "sulfur-cinder-moth",
     "vampire-bat",
     "wolf-spider-mother"
    ],
-   "fightOnly": [
-    "whip-spider"
-   ],
+   "fightOnly": [],
    "focuses": [
+    "economy",
     "big",
     "swarm",
-    "family:flying",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
-    "stone/metal",
+    "economy",
     "swarm",
-    "family:flying",
-    "family:tide"
+    "family:armor",
+    "family:flying"
    ],
    "facts": {
-    "listSize": 14,
-    "anchor": 16,
+    "listSize": 20,
+    "anchor": 20,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 0.94,
+     "avg": 0.55,
      "curve": {
-      "0": 4,
+      "0": 10,
       "1": 9,
-      "2": 3
+      "2": 1
      }
     },
-    "generators": [],
-    "stoneMetal": [
-     "malachite-golem (stone 1)"
+    "generators": [
+     "driftwood-crab",
+     "glowworm-cluster"
     ],
+    "stoneMetal": [],
     "families": [
-     "flying 7",
-     "tide 6"
+     "armor 7",
+     "flying 7"
     ],
     "high": [
-     "malachite-golem",
-     "octopus-tactician",
      "stalactite-golem"
     ]
    },
@@ -3106,8 +2922,7 @@
       ]
      }
     ]
-   },
-   "leftOut": []
+   }
   },
   "mn": {
    "id": "mn",
@@ -3341,112 +3156,124 @@
   },
   "mk": {
    "id": "mk",
-   "num": 9,
+   "num": 13,
    "side": null,
-   "name": "The Kelp Mangroves",
-   "opens": 9,
-   "cap": "rare",
+   "name": "Mangrove Shallows",
+   "opens": 13,
+   "cap": "veryrare",
    "anchor": [
+    "alligator-gar",
+    "anhinga-spearbird",
     "archerfish",
     "banded-sea-krait",
     "booming-bittern",
-    "crocodile-ambusher",
-    "fiddler-crab-swarm",
+    "driftwood-crab",
+    "electric-catfish",
+    "electric-ray",
     "fishing-cat",
     "horseshoe-crab",
+    "ironclaw-fiddler",
+    "leafy-sea-dragon",
     "mangrove-kingfisher",
     "mangrove-manatee",
     "mangrove-monitor",
     "mangrove-mudskipper",
+    "nutria-reedcutter",
     "proboscis-monkey",
-    "reef-shark",
-    "sea-turtle-elder",
-    "sunbittern-strider"
+    "sawfish"
    ],
    "anchorMin": 10,
-   "anchorDropped": [],
+   "anchorDropped": [
+    "otter-netmender: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "otter-ferryman: a faction card (PRO3: left out of PRO pools; --faction keeps them)"
+   ],
    "heldTheme": [
-    "alligator-gar",
-    "pincushion-urchin",
-    "guppy",
-    "muskrat-lodgekeeper",
-    "water-vole",
-    "puffin-diver"
+    "yellow-bellied-sea-snake",
+    "swordfish-spearman",
+    "old-sturgeon",
+    "grey-seal-bull",
+    "cottonmouth-matriarch",
+    "great-crested-grebe"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "otter-centurion",
-    "alley-cat",
+    "talon-archer",
+    "redwood-woodpecker",
+    "mudpuppy",
     "newt-doctor",
-    "giant-cave-huntsman",
-    "vampire-bat"
+    "giant-cave-huntsman"
    ],
    "pool": [
-    "alley-cat",
     "alligator-gar",
+    "anhinga-spearbird",
     "archerfish",
     "banded-sea-krait",
     "booming-bittern",
-    "crocodile-ambusher",
-    "fiddler-crab-swarm",
+    "cottonmouth-matriarch",
+    "driftwood-crab",
+    "electric-catfish",
+    "electric-ray",
     "fishing-cat",
     "giant-cave-huntsman",
-    "guppy",
+    "great-crested-grebe",
+    "grey-seal-bull",
     "horseshoe-crab",
+    "ironclaw-fiddler",
+    "leafy-sea-dragon",
     "mangrove-kingfisher",
     "mangrove-manatee",
     "mangrove-monitor",
     "mangrove-mudskipper",
-    "muskrat-lodgekeeper",
+    "mudpuppy",
     "newt-doctor",
-    "otter-centurion",
-    "pincushion-urchin",
+    "nutria-reedcutter",
+    "old-sturgeon",
     "proboscis-monkey",
-    "puffin-diver",
-    "reef-shark",
-    "sea-turtle-elder",
-    "sunbittern-strider",
-    "vampire-bat",
-    "water-vole",
-    "wolf-spider-mother"
+    "redwood-woodpecker",
+    "sawfish",
+    "swordfish-spearman",
+    "talon-archer",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
    ],
    "fightOnly": [],
    "focuses": [
+    "economy",
     "big",
     "swarm",
-    "family:tide",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
+    "economy",
     "swarm",
     "family:tide",
     "family:armor"
    ],
    "facts": {
-    "listSize": 15,
-    "anchor": 15,
+    "listSize": 21,
+    "anchor": 19,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 1.07,
+     "avg": 0.95,
      "curve": {
       "0": 2,
-      "1": 10,
-      "2": 3
+      "1": 16,
+      "2": 1
      }
     },
-    "generators": [],
+    "generators": [
+     "driftwood-crab"
+    ],
     "stoneMetal": [],
     "families": [
-     "tide 12",
-     "armor 4"
+     "tide 13",
+     "armor 6"
     ],
     "high": [
-     "crocodile-ambusher",
-     "reef-shark",
-     "sea-turtle-elder"
+     "ironclaw-fiddler"
     ]
    },
    "result": {
@@ -3551,87 +3378,84 @@
       ]
      }
     ]
-   },
-   "leftOut": []
+   }
   },
   "m7": {
    "id": "m7",
-   "num": 10,
+   "num": 15,
    "side": null,
    "name": "Coral Current",
-   "opens": 10,
+   "opens": 15,
    "cap": "veryrare",
    "anchor": [
-    "banded-sea-krait",
     "clownfish-scout",
-    "colossal-squid",
+    "conch-crawler",
+    "cone-snail",
+    "coral-current-eel",
     "coral-polyp-colony",
-    "coral-reef-shark",
-    "electric-ray",
-    "great-barracuda",
-    "kraken-spawnling",
-    "mangrove-manatee",
-    "open-ocean-hermit-crab",
-    "orca-vanguard",
-    "parrotfish",
+    "crown-of-thorns-star",
+    "dolphin-knight",
+    "giant-clam",
+    "ironclaw-fiddler",
+    "krill-swarm",
+    "leafy-sea-dragon",
+    "moon-jelly",
     "reef-shark",
     "riptide-eel",
-    "swordfish-spearman"
+    "royal-flush-sea-slug",
+    "sea-turtle-elder",
+    "tidefolk-harpooner"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "reef-admiral: heroic is over the map's rarity cap (veryrare)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "pincushion-urchin",
+    "grey-seal-bull",
+    "lionfish",
+    "swordfish-spearman",
+    "yellow-bellied-sea-snake",
     "horseshoe-crab",
-    "ironclaw-fiddler",
-    "sea-hare",
-    "alligator-gar",
-    "archerfish"
+    "mangrove-manatee"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "otter-centurion",
-    "alley-cat",
+    "talon-archer",
+    "redwood-woodpecker",
     "mudpuppy",
     "newt-doctor",
     "giant-cave-huntsman"
    ],
    "pool": [
-    "alley-cat",
-    "alligator-gar",
-    "archerfish",
-    "banded-sea-krait",
     "clownfish-scout",
-    "colossal-squid",
+    "conch-crawler",
+    "cone-snail",
+    "coral-current-eel",
     "coral-polyp-colony",
-    "coral-reef-shark",
-    "electric-ray",
+    "crown-of-thorns-star",
+    "dolphin-knight",
     "giant-cave-huntsman",
-    "great-barracuda",
+    "giant-clam",
+    "grey-seal-bull",
     "horseshoe-crab",
     "ironclaw-fiddler",
-    "kraken-spawnling",
+    "krill-swarm",
+    "leafy-sea-dragon",
+    "lionfish",
     "mangrove-manatee",
+    "moon-jelly",
     "mudpuppy",
     "newt-doctor",
-    "open-ocean-hermit-crab",
-    "orca-vanguard",
-    "otter-centurion",
-    "parrotfish",
-    "pincushion-urchin",
+    "redwood-woodpecker",
     "reef-shark",
     "riptide-eel",
-    "sea-hare",
+    "royal-flush-sea-slug",
+    "sea-turtle-elder",
     "swordfish-spearman",
-    "wolf-spider-mother"
+    "talon-archer",
+    "tidefolk-harpooner",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
    ],
-   "fightOnly": [
-    "bloodscent-shark",
-    "crown-of-thorns-star",
-    "lions-mane-jelly"
-   ],
+   "fightOnly": [],
    "focuses": [
     "big",
     "swarm",
@@ -3644,49 +3468,33 @@
     "economy",
     "swarm",
     "family:tide",
-    "family:cleave"
+    "family:armor"
    ],
    "facts": {
-    "listSize": 14,
-    "anchor": 15,
+    "listSize": 17,
+    "anchor": 17,
     "cost": {
      "min": 0,
-     "max": 4,
-     "avg": 1.33,
+     "max": 2,
+     "avg": 0.76,
      "curve": {
-      "0": 4,
-      "1": 6,
-      "2": 2,
-      "3": 2,
-      "4": 1
+      "0": 7,
+      "1": 7,
+      "2": 3
      }
     },
-    "generators": [
-     "coral-polyp-colony"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "tide 15",
-     "cleave 5"
+     "tide 21",
+     "armor 6"
     ],
     "high": [
-     "colossal-squid",
-     "kraken-spawnling",
-     "orca-vanguard"
+     "ironclaw-fiddler",
+     "reef-shark",
+     "sea-turtle-elder"
     ]
    },
-   "leftOut": [
-    {
-     "focus": "swarm",
-     "score": 0.7222,
-     "why": "under 74.2%"
-    },
-    {
-     "focus": "big",
-     "score": 0.7083,
-     "why": "under 74.2%"
-    }
-   ],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map10-m7-2026-10-30.json",
     "pro": [
@@ -4399,120 +4207,120 @@
   },
   "mh": {
    "id": "mh",
-   "num": 12,
+   "num": 10,
    "side": null,
-   "name": "The Briar Maze",
-   "opens": 12,
+   "name": "Briar Garden",
+   "opens": 10,
    "cap": "veryrare",
    "anchor": [
-    "ant-hill",
-    "badger-lumberjack",
-    "bramble-hoglet",
-    "carrion-crow",
+    "anvil-thrush",
+    "barkplate-beetle",
+    "barrow-leech-bat",
+    "bison-bulldozer",
+    "briarback-hedgehog",
+    "clover-butterfly",
     "cunning-vixen",
-    "field-mouse",
-    "gatling-hog",
-    "hedge-weasel",
-    "hedgehog-scout",
+    "fawn-scout",
+    "field-crow",
+    "gallery-orb-weaver",
+    "garden-tiger-moth",
     "hedgerow-shrew",
-    "lyrebird-mimic",
-    "mouse-sapper",
-    "quillback-elder",
+    "ladybird-guard",
+    "land-tiller",
+    "quarry-mole",
     "quillguard",
-    "thorn-shrike"
+    "roe-deer",
+    "terrier-pup"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
     "robin-redbreast",
-    "nightjar-drifter",
-    "briarback-hedgehog",
-    "field-vole",
-    "harvest-mouse",
-    "hawthorn-shieldbug"
+    "hawthorn-shieldbug",
+    "guano-beetle",
+    "millipede-hauler",
+    "fungus-gnat-cloud",
+    "slow-worm"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
-    "ibex-rockcaller",
-    "blue-ringed-octopus",
-    "alpine-marmot",
-    "otter-centurion"
+    "mudpuppy",
+    "giant-cave-huntsman",
+    "vampire-bat",
+    "planarian-splitter",
+    "bee-forager"
    ],
    "pool": [
-    "alpine-marmot",
-    "ant-hill",
-    "badger-lumberjack",
-    "blue-ringed-octopus",
-    "bramble-hoglet",
+    "anvil-thrush",
+    "barkplate-beetle",
+    "barrow-leech-bat",
+    "bee-forager",
+    "bison-bulldozer",
     "briarback-hedgehog",
-    "carrion-crow",
+    "clover-butterfly",
     "cunning-vixen",
-    "eagle-owl-quartermaster",
-    "field-mouse",
-    "field-vole",
-    "gatling-hog",
-    "harvest-mouse",
+    "fawn-scout",
+    "field-crow",
+    "fungus-gnat-cloud",
+    "gallery-orb-weaver",
+    "garden-tiger-moth",
+    "giant-cave-huntsman",
+    "guano-beetle",
     "hawthorn-shieldbug",
-    "hedge-weasel",
-    "hedgehog-scout",
     "hedgerow-shrew",
-    "ibex-rockcaller",
-    "lyrebird-mimic",
-    "mouse-sapper",
-    "nightjar-drifter",
-    "otter-centurion",
-    "quillback-elder",
+    "ladybird-guard",
+    "land-tiller",
+    "millipede-hauler",
+    "mudpuppy",
+    "planarian-splitter",
+    "quarry-mole",
     "quillguard",
     "robin-redbreast",
-    "thorn-shrike",
+    "roe-deer",
+    "slow-worm",
+    "terrier-pup",
+    "vampire-bat",
     "wolf-spider-mother"
    ],
    "fightOnly": [
-    "seed-cache-squirrel"
+    "jackrabbit-sprinter"
    ],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:flying",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
-    "economy",
     "swarm",
     "family:flying",
-    "family:armor"
+    "family:guard"
    ],
    "facts": {
-    "listSize": 15,
-    "anchor": 15,
+    "listSize": 18,
+    "anchor": 18,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 0.73,
+     "avg": 0.56,
      "curve": {
-      "0": 6,
-      "1": 7,
-      "2": 2
+      "0": 9,
+      "1": 8,
+      "2": 1
      }
     },
-    "generators": [
-     "badger-lumberjack",
-     "carrion-crow"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "flying 4",
-     "armor 3"
+     "flying 9",
+     "guard 6"
     ],
     "high": [
-     "ant-hill",
-     "quillback-elder"
+     "barkplate-beetle"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map12-mh-2026-10-30.json",
     "pro": [
@@ -4616,76 +4424,68 @@
   },
   "mr": {
    "id": "mr",
-   "num": 13,
+   "num": 12,
    "side": null,
-   "name": "The Redwood Deep",
-   "opens": 13,
+   "name": "Redwood Giants",
+   "opens": 12,
    "cap": "veryrare",
    "anchor": [
-    "berserker-boar",
-    "bramble-hoglet",
-    "bramblewood-lynx",
-    "carrion-crow",
-    "cunning-vixen",
-    "fawn-scout",
-    "fox-kit",
+    "amber-cicada",
+    "badger-lumberjack",
+    "banana-slug",
+    "bear-cub",
+    "beaver-feller",
+    "grass-snake",
+    "green-shield-bug",
     "grizzly-vanguard",
-    "quillback-elder",
+    "monarch-wingblade",
+    "pine-marten",
     "redwood-woodpecker",
-    "sergeant-bramblefox",
-    "shimmerwing-stag",
-    "stag-knight",
-    "swift-fox",
-    "tasmanian-devil",
-    "woodpecker-sapper"
+    "roosevelt-elk"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
+    "barkplate-beetle",
+    "fungus-gnat-cloud",
+    "hawthorn-shieldbug",
+    "clover-butterfly",
     "jay-pilferer",
-    "woodcock-lookout",
-    "fox-sharpshot",
-    "lyrebird-mimic",
-    "truffle-piglet",
-    "field-crow"
+    "seed-cache-squirrel"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
-    "ibex-rockcaller",
-    "blue-ringed-octopus",
-    "alpine-marmot",
-    "otter-centurion"
+    "talon-archer",
+    "mudpuppy",
+    "giant-cave-huntsman",
+    "vampire-bat",
+    "planarian-splitter"
    ],
    "pool": [
-    "alpine-marmot",
-    "berserker-boar",
-    "blue-ringed-octopus",
-    "bramble-hoglet",
-    "bramblewood-lynx",
-    "carrion-crow",
-    "cunning-vixen",
-    "eagle-owl-quartermaster",
-    "fawn-scout",
-    "field-crow",
-    "fox-kit",
-    "fox-sharpshot",
+    "amber-cicada",
+    "badger-lumberjack",
+    "banana-slug",
+    "barkplate-beetle",
+    "bear-cub",
+    "beaver-feller",
+    "clover-butterfly",
+    "fungus-gnat-cloud",
+    "giant-cave-huntsman",
+    "grass-snake",
+    "green-shield-bug",
     "grizzly-vanguard",
-    "ibex-rockcaller",
+    "hawthorn-shieldbug",
     "jay-pilferer",
-    "lyrebird-mimic",
-    "otter-centurion",
-    "quillback-elder",
+    "monarch-wingblade",
+    "mudpuppy",
+    "pine-marten",
+    "planarian-splitter",
     "redwood-woodpecker",
-    "sergeant-bramblefox",
-    "shimmerwing-stag",
-    "stag-knight",
-    "swift-fox",
-    "tasmanian-devil",
-    "truffle-piglet",
-    "wolf-spider-mother",
-    "woodcock-lookout",
-    "woodpecker-sapper"
+    "roosevelt-elk",
+    "seed-cache-squirrel",
+    "talon-archer",
+    "vampire-bat",
+    "wolf-spider-mother"
    ],
    "fightOnly": [],
    "focuses": [
@@ -4699,39 +4499,36 @@
     "big",
     "economy",
     "swarm",
-    "family:ranged",
+    "family:guard",
     "family:flying"
    ],
    "facts": {
-    "listSize": 15,
-    "anchor": 16,
+    "listSize": 12,
+    "anchor": 12,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 1,
+     "avg": 0.92,
      "curve": {
-      "0": 4,
-      "1": 8,
-      "2": 4
+      "0": 3,
+      "1": 7,
+      "2": 2
      }
     },
     "generators": [
-     "carrion-crow",
-     "redwood-woodpecker"
+     "badger-lumberjack",
+     "beaver-feller"
     ],
     "stoneMetal": [],
     "families": [
-     "ranged 5",
-     "flying 3"
+     "guard 7",
+     "flying 5"
     ],
     "high": [
-     "berserker-boar",
      "grizzly-vanguard",
-     "quillback-elder",
-     "stag-knight"
+     "roosevelt-elk"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map13-mr-2026-10-30.json",
     "pro": [
@@ -4834,80 +4631,76 @@
   },
   "m5": {
    "id": "m5",
-   "num": 14,
+   "num": 17,
    "side": null,
    "name": "Savanna Reaches",
-   "opens": 14,
+   "opens": 17,
    "cap": "veryrare",
    "anchor": [
+    "acacia-giraffe",
+    "badger-lumberjack",
+    "bramble-sprout",
+    "crocodile-ambusher",
+    "cunning-vixen",
     "dust-hyena",
-    "grave-grin-hyena",
-    "hoopoe-herald",
-    "house-cat",
-    "leafcutter-gardener",
-    "lodge-engineer",
+    "grizzly-vanguard",
+    "howdah-archers",
     "marula-elephant",
-    "meerkat-burrower",
-    "mouse-sapper",
-    "pangolin-roller",
+    "marula-monkey",
     "plains-zebra",
     "savanna-cheetah",
-    "spitting-cobra",
-    "springbok-pronker",
-    "weaver-bird"
+    "siege-rhino",
+    "skull-vulture",
+    "stoat-cutthroat"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "pride-queen: heroic is over the map's rarity cap (veryrare)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "robin-redbreast",
-    "margay",
-    "lyrebird-mimic",
-    "pigeon-peon",
-    "thorn-shrike",
-    "banded-sea-krait"
+    "spitting-cobra",
+    "proboscis-monkey",
+    "fen-mink",
+    "border-collie",
+    "mosquito-cloud",
+    "cone-snail"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
-    "ibex-rockcaller",
-    "blue-ringed-octopus",
-    "alpine-marmot",
-    "otter-centurion"
+    "hoopoe-herald",
+    "talon-archer",
+    "redwood-woodpecker",
+    "swordfish-spearman",
+    "mudpuppy"
    ],
    "pool": [
-    "alpine-marmot",
-    "banded-sea-krait",
-    "blue-ringed-octopus",
+    "acacia-giraffe",
+    "badger-lumberjack",
+    "border-collie",
+    "bramble-sprout",
+    "cone-snail",
+    "crocodile-ambusher",
+    "cunning-vixen",
     "dust-hyena",
-    "eagle-owl-quartermaster",
-    "grave-grin-hyena",
+    "fen-mink",
+    "grizzly-vanguard",
     "hoopoe-herald",
-    "house-cat",
-    "ibex-rockcaller",
-    "leafcutter-gardener",
-    "lodge-engineer",
-    "lyrebird-mimic",
-    "margay",
+    "howdah-archers",
     "marula-elephant",
-    "meerkat-burrower",
-    "mouse-sapper",
-    "otter-centurion",
-    "pangolin-roller",
-    "pigeon-peon",
+    "marula-monkey",
+    "mosquito-cloud",
+    "mudpuppy",
     "plains-zebra",
-    "robin-redbreast",
+    "proboscis-monkey",
+    "redwood-woodpecker",
     "savanna-cheetah",
+    "siege-rhino",
+    "skull-vulture",
     "spitting-cobra",
-    "springbok-pronker",
-    "thorn-shrike",
-    "weaver-bird",
+    "stoat-cutthroat",
+    "swordfish-spearman",
+    "talon-archer",
     "wolf-spider-mother"
    ],
-   "fightOnly": [
-    "termite-mound"
-   ],
+   "fightOnly": [],
    "focuses": [
     "economy",
     "big",
@@ -4919,38 +4712,39 @@
     "big",
     "economy",
     "swarm",
-    "family:flying",
-    "family:ranged"
+    "family:cleave",
+    "family:guard"
    ],
    "facts": {
-    "listSize": 14,
+    "listSize": 15,
     "anchor": 15,
     "cost": {
      "min": 0,
      "max": 2,
-     "avg": 0.73,
+     "avg": 1.07,
      "curve": {
-      "0": 6,
-      "1": 7,
-      "2": 2
+      "0": 3,
+      "1": 8,
+      "2": 4
      }
     },
     "generators": [
+     "badger-lumberjack",
      "dust-hyena",
-     "leafcutter-gardener",
-     "lodge-engineer"
+     "howdah-archers"
     ],
     "stoneMetal": [],
     "families": [
-     "flying 4",
-     "ranged 3"
+     "cleave 5",
+     "guard 5"
     ],
     "high": [
-     "lodge-engineer",
+     "acacia-giraffe",
+     "crocodile-ambusher",
+     "grizzly-vanguard",
      "marula-elephant"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map14-m5-2026-10-30.json",
     "pro": [
@@ -5053,93 +4847,82 @@
   },
   "my": {
    "id": "my",
-   "num": 14,
-   "side": "m5",
+   "num": 18,
+   "side": null,
    "name": "The Canopy",
    "opens": 18,
    "cap": "veryrare",
    "anchor": [
-    "apollo-butterfly",
+    "amber-cicada",
+    "bolas-spider",
     "camouflage-frog",
-    "hercules-beetle",
-    "hoopoe-herald",
+    "dhole-matriarch",
+    "dhole-runner",
+    "fishing-cat",
+    "glasswing-butterfly",
+    "gloom-gibbon",
+    "howler-monkey",
+    "ironback-gorilla",
     "jaguar-stalker",
     "kinkajou-lurker",
-    "leafcutter-gardener",
-    "lyrebird-mimic",
-    "pangolin-roller",
-    "poison-dart-croaker",
-    "redwood-woodpecker",
-    "spitting-cobra",
-    "vampire-bat",
-    "weaver-bird"
+    "mosquito-cloud",
+    "proboscis-monkey",
+    "silverback-brawler",
+    "velvet-worm"
    ],
    "anchorMin": 10,
-   "anchorDropped": [
-    "pride-queen: heroic is over the map's rarity cap (veryrare)"
-   ],
+   "anchorDropped": [],
    "heldTheme": [
-    "lovebird",
-    "meerkat-burrower",
-    "woodpecker-sapper",
-    "stag-beetle",
-    "lotus-frog",
-    "fire-ant-raft"
+    "marula-monkey",
+    "leopard-slug",
+    "mangrove-manatee",
+    "barkplate-beetle",
+    "fungus-gnat-cloud",
+    "diving-bell-spider"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
     "stoat-cutthroat",
-    "grave-grin-hyena",
-    "squires-mount",
-    "ibex-rockcaller"
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald",
+    "talon-archer"
    ],
    "pool": [
-    "apollo-butterfly",
+    "amber-cicada",
+    "barkplate-beetle",
+    "bolas-spider",
     "camouflage-frog",
-    "eagle-owl-quartermaster",
-    "fire-ant-raft",
-    "grave-grin-hyena",
-    "hercules-beetle",
+    "dhole-matriarch",
+    "dhole-runner",
+    "diving-bell-spider",
+    "dust-hyena",
+    "fishing-cat",
+    "fungus-gnat-cloud",
+    "glasswing-butterfly",
+    "gloom-gibbon",
     "hoopoe-herald",
-    "ibex-rockcaller",
+    "howler-monkey",
+    "ironback-gorilla",
     "jaguar-stalker",
     "kinkajou-lurker",
-    "leafcutter-gardener",
-    "lotus-frog",
-    "lovebird",
-    "lyrebird-mimic",
-    "meerkat-burrower",
-    "pangolin-roller",
-    "poison-dart-croaker",
-    "redwood-woodpecker",
-    "spitting-cobra",
-    "squires-mount",
-    "stag-beetle",
-    "stoat-cutthroat",
-    "vampire-bat",
-    "weaver-bird",
-    "wolf-spider-mother",
-    "woodpecker-sapper"
-   ],
-   "fightOnly": [
-    "ancient-sloth-titan",
-    "aye-aye-prowler",
-    "bramblewood-macaque",
-    "chilli-parrot",
-    "howler-monkey",
-    "old-growth-tortoise",
+    "leopard-slug",
+    "mangrove-manatee",
+    "marula-monkey",
+    "mosquito-cloud",
+    "proboscis-monkey",
     "siege-rhino",
-    "slow-loris",
-    "slowpoke-sentinel",
-    "termite-mound",
-    "toucan-courier",
-    "velvet-worm"
+    "silverback-brawler",
+    "stoat-cutthroat",
+    "talon-archer",
+    "velvet-worm",
+    "wolf-spider-mother"
    ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
     "swarm",
+    "family:cleave",
     "open"
    ],
    "focusesAvailable": [
@@ -5147,33 +4930,33 @@
     "big",
     "economy",
     "swarm",
-    "family:flying",
-    "family:night"
+    "family:cleave",
+    "family:guard"
    ],
    "facts": {
-    "listSize": 13,
-    "anchor": 14,
+    "listSize": 16,
+    "anchor": 16,
     "cost": {
      "min": 0,
-     "max": 1,
-     "avg": 0.71,
+     "max": 2,
+     "avg": 1,
      "curve": {
-      "0": 4,
-      "1": 10
+      "0": 2,
+      "1": 12,
+      "2": 2
      }
     },
-    "generators": [
-     "leafcutter-gardener",
-     "redwood-woodpecker"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "flying 3",
-     "night 3"
+     "cleave 4",
+     "guard 4"
     ],
-    "high": []
+    "high": [
+     "dhole-matriarch",
+     "silverback-brawler"
+    ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map14-my-2026-10-30.json",
     "pro": [
@@ -5277,78 +5060,80 @@
   },
   "ml": {
    "id": "ml",
-   "num": 15,
+   "num": 16,
    "side": null,
    "name": "The Long Grass",
-   "opens": 15,
+   "opens": 16,
    "cap": "veryrare",
    "anchor": [
-    "bison-bulldozer",
     "border-collie",
-    "carrion-crow",
+    "burrowing-owl",
     "cataphract-destrier",
-    "hedge-weasel",
-    "hedgehog-herbalist",
-    "lodge-engineer",
+    "elderhorn-monarch",
+    "feral-tomcat",
+    "field-vole",
+    "fox-warchief",
+    "gale-swift",
+    "grass-tick",
+    "grass-viper",
+    "mallard-marauder",
+    "plains-zebra",
     "pronghorn-racer",
-    "raccoon-bandit",
-    "shepherds-bark",
-    "squires-mount",
-    "stable-colt",
-    "stoat-cutthroat",
-    "talon-archer",
+    "quarry-mole",
+    "tsetse-drainer",
     "warhorse-charger"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
-    "nightjar-drifter",
+    "anvil-thrush",
     "robin-redbreast",
-    "farm-dog",
-    "swift-fox",
-    "pigeon-peon",
-    "thorn-shrike"
+    "ladybird-guard",
+    "fishing-cat",
+    "star-nosed-mole",
+    "hawthorn-shieldbug"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
-    "grave-grin-hyena",
-    "ibex-rockcaller",
-    "blue-ringed-octopus",
-    "dust-hyena"
+    "talon-archer",
+    "redwood-woodpecker",
+    "swordfish-spearman",
+    "mudpuppy",
+    "newt-doctor"
    ],
    "pool": [
-    "bison-bulldozer",
-    "blue-ringed-octopus",
+    "anvil-thrush",
     "border-collie",
-    "carrion-crow",
+    "burrowing-owl",
     "cataphract-destrier",
-    "dust-hyena",
-    "eagle-owl-quartermaster",
-    "farm-dog",
-    "grave-grin-hyena",
-    "hedge-weasel",
-    "hedgehog-herbalist",
-    "ibex-rockcaller",
-    "lodge-engineer",
-    "nightjar-drifter",
-    "pigeon-peon",
+    "elderhorn-monarch",
+    "feral-tomcat",
+    "field-vole",
+    "fishing-cat",
+    "fox-warchief",
+    "gale-swift",
+    "grass-tick",
+    "grass-viper",
+    "hawthorn-shieldbug",
+    "ladybird-guard",
+    "mallard-marauder",
+    "mudpuppy",
+    "newt-doctor",
+    "plains-zebra",
     "pronghorn-racer",
-    "raccoon-bandit",
+    "quarry-mole",
+    "redwood-woodpecker",
     "robin-redbreast",
-    "shepherds-bark",
-    "squires-mount",
-    "stable-colt",
-    "stoat-cutthroat",
-    "swift-fox",
+    "star-nosed-mole",
+    "swordfish-spearman",
     "talon-archer",
-    "thorn-shrike",
+    "tsetse-drainer",
     "warhorse-charger",
     "wolf-spider-mother"
    ],
    "fightOnly": [],
    "focuses": [
-    "economy",
+    "big",
     "swarm",
     "family:flying",
     "open"
@@ -5362,34 +5147,33 @@
     "family:strike-first"
    ],
    "facts": {
-    "listSize": 15,
-    "anchor": 15,
+    "listSize": 16,
+    "anchor": 16,
     "cost": {
      "min": 0,
      "max": 4,
-     "avg": 1.07,
+     "avg": 1.06,
      "curve": {
-      "0": 4,
-      "1": 8,
+      "0": 6,
+      "1": 6,
       "2": 2,
+      "3": 1,
       "4": 1
      }
     },
     "generators": [
-     "carrion-crow",
-     "lodge-engineer",
-     "raccoon-bandit"
+     "mallard-marauder"
     ],
     "stoneMetal": [],
     "families": [
-     "flying 6",
-     "strike-first 3"
+     "flying 7",
+     "strike-first 7"
     ],
     "high": [
-     "cataphract-destrier"
+     "cataphract-destrier",
+     "elderhorn-monarch"
     ]
    },
-   "leftOut": [],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map15-ml-2026-10-30.json",
     "pro": [
@@ -6152,87 +5936,90 @@
   },
   "md": {
    "id": "md",
-   "num": 18,
+   "num": 19,
    "side": null,
-   "name": "The Glass Dunes",
-   "opens": 18,
+   "name": "The Singing Dunes",
+   "opens": 19,
    "cap": "veryrare",
    "anchor": [
+    "ant-scout",
     "antlion-pit",
-    "bison-bulldozer",
+    "armadillo-guard",
+    "badger-lumberjack",
+    "barkplate-beetle",
+    "bombardier-beetle",
     "caustic-scorpion",
-    "dromedary",
-    "dune-packrat",
+    "chipmunk-forager",
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper",
+    "dune-jackal",
     "dust-devil-kestrel",
-    "dust-hyena",
-    "fennec-fox",
-    "glass-golem",
-    "hollow-belly-rat",
-    "komodo-warlord",
-    "meerkat-burrower",
+    "frillneck-duelist",
+    "gallery-orb-weaver",
+    "quillguard",
     "roadrunner-courier",
+    "sand-cat",
     "sand-widow",
-    "sandfish",
-    "spitting-cobra",
-    "thorny-devil"
+    "savanna-cheetah",
+    "worker-ant"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
+    "fire-ant-raft",
+    "peregrine-stooper",
+    "spitting-cobra",
     "banded-sea-krait",
-    "glimmer-spider",
-    "grave-grin-hyena",
-    "weaver-bird",
-    "gallery-orb-weaver",
-    "peregrine-stooper"
+    "fishing-cat",
+    "giant-cave-huntsman"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
     "stoat-cutthroat",
-    "squires-mount",
-    "ibex-rockcaller",
-    "walrus-icebreaker"
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald",
+    "talon-archer"
    ],
    "pool": [
+    "ant-scout",
     "antlion-pit",
+    "armadillo-guard",
+    "badger-lumberjack",
     "banded-sea-krait",
-    "bison-bulldozer",
+    "barkplate-beetle",
+    "bombardier-beetle",
     "caustic-scorpion",
-    "dromedary",
-    "dune-packrat",
+    "chipmunk-forager",
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper",
+    "dune-jackal",
     "dust-devil-kestrel",
     "dust-hyena",
-    "eagle-owl-quartermaster",
-    "fennec-fox",
+    "fire-ant-raft",
+    "fishing-cat",
+    "frillneck-duelist",
     "gallery-orb-weaver",
-    "glass-golem",
-    "glimmer-spider",
-    "grave-grin-hyena",
-    "hollow-belly-rat",
-    "ibex-rockcaller",
-    "komodo-warlord",
-    "meerkat-burrower",
+    "giant-cave-huntsman",
+    "hoopoe-herald",
     "peregrine-stooper",
+    "quillguard",
     "roadrunner-courier",
+    "sand-cat",
     "sand-widow",
-    "sandfish",
+    "savanna-cheetah",
+    "siege-rhino",
     "spitting-cobra",
-    "squires-mount",
     "stoat-cutthroat",
-    "thorny-devil",
-    "walrus-icebreaker",
-    "weaver-bird",
-    "wolf-spider-mother"
+    "talon-archer",
+    "wolf-spider-mother",
+    "worker-ant"
    ],
-   "fightOnly": [
-    "obsidian-scorpion",
-    "trapdoor-spider"
-   ],
+   "fightOnly": [],
    "focuses": [
     "economy",
     "big",
-    "family:poison",
+    "swarm",
     "open"
    ],
    "focusesAvailable": [
@@ -6240,34 +6027,33 @@
     "big",
     "economy",
     "swarm",
-    "family:poison",
-    "family:strike-first"
+    "family:strike-first",
+    "family:poison"
    ],
    "facts": {
-    "listSize": 16,
-    "anchor": 17,
+    "listSize": 20,
+    "anchor": 20,
     "cost": {
      "min": 0,
-     "max": 3,
-     "avg": 1.12,
+     "max": 2,
+     "avg": 1,
      "curve": {
-      "0": 1,
+      "0": 3,
       "1": 14,
-      "2": 1,
-      "3": 1
+      "2": 3
      }
     },
     "generators": [
-     "dune-packrat",
-     "dust-hyena"
+     "badger-lumberjack"
     ],
     "stoneMetal": [],
     "families": [
-     "poison 6",
-     "strike-first 3"
+     "strike-first 9",
+     "poison 5"
     ],
     "high": [
-     "komodo-warlord",
+     "barkplate-beetle",
+     "frillneck-duelist",
      "sand-widow"
     ]
    },
@@ -6343,97 +6129,86 @@
       ]
      }
     ]
-   },
-   "leftOut": [
-    {
-     "focus": "big",
-     "score": 0.8208,
-     "why": "under 82.5%"
-    }
-   ]
+   }
   },
   "mpd": {
    "id": "mpd",
-   "num": 18,
-   "side": "md",
+   "num": 20,
+   "side": null,
    "name": "The Pale Desert",
-   "opens": 19,
-   "cap": "veryrare",
+   "opens": 20,
+   "cap": "superrare",
    "anchor": [
     "antlion-pit",
+    "barrel-cactus",
     "caustic-scorpion",
     "dromedary",
+    "dune-jackal",
+    "dune-jackal-scout",
     "dune-packrat",
     "dust-devil-kestrel",
-    "dust-hyena",
     "fennec-fox",
-    "quicksand-queen",
+    "fire-hawk",
+    "hollow-belly-rat",
+    "horned-lizard",
+    "pale-oryx",
+    "pyroclast-wyrm",
     "roadrunner-courier",
-    "sand-widow",
-    "sandfish",
-    "skull-vulture",
-    "thorny-devil"
+    "spitting-cobra"
    ],
    "anchorMin": 10,
    "anchorDropped": [],
    "heldTheme": [
     "frillneck-duelist",
-    "glasswing-moth",
-    "glimmer-spider",
-    "meerkat-burrower",
     "banded-sea-krait",
-    "gallery-orb-weaver"
+    "skull-vulture",
+    "yellow-bellied-sea-snake",
+    "peregrine-stooper",
+    "field-vole"
    ],
    "heldStrong": [
     "wolf-spider-mother",
-    "eagle-owl-quartermaster",
     "stoat-cutthroat",
-    "grave-grin-hyena",
-    "squires-mount",
-    "ibex-rockcaller"
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald",
+    "talon-archer"
    ],
    "pool": [
     "antlion-pit",
     "banded-sea-krait",
+    "barrel-cactus",
     "caustic-scorpion",
     "dromedary",
+    "dune-jackal",
+    "dune-jackal-scout",
     "dune-packrat",
     "dust-devil-kestrel",
     "dust-hyena",
-    "eagle-owl-quartermaster",
     "fennec-fox",
+    "field-vole",
+    "fire-hawk",
     "frillneck-duelist",
-    "gallery-orb-weaver",
-    "glasswing-moth",
-    "glimmer-spider",
-    "grave-grin-hyena",
-    "ibex-rockcaller",
-    "meerkat-burrower",
-    "quicksand-queen",
-    "roadrunner-courier",
-    "sand-widow",
-    "sandfish",
-    "skull-vulture",
-    "squires-mount",
-    "stoat-cutthroat",
-    "thorny-devil",
-    "wolf-spider-mother"
-   ],
-   "fightOnly": [
-    "armadillo-guard",
-    "cinder-gecko",
-    "dune-jackal-scout",
+    "hollow-belly-rat",
+    "hoopoe-herald",
     "horned-lizard",
     "pale-oryx",
-    "rabid-jackal",
-    "sandstorm-roc",
-    "stonedrop-vulture",
-    "trapdoor-spider"
+    "peregrine-stooper",
+    "pyroclast-wyrm",
+    "roadrunner-courier",
+    "siege-rhino",
+    "skull-vulture",
+    "spitting-cobra",
+    "stoat-cutthroat",
+    "talon-archer",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
    ],
+   "fightOnly": [],
    "focuses": [
-    "economy",
     "big",
-    "family:poison",
+    "family:ranged",
+    "family:strike-first",
     "open"
    ],
    "focusesAvailable": [
@@ -6441,42 +6216,31 @@
     "big",
     "economy",
     "swarm",
-    "family:poison",
-    "family:night"
+    "family:ranged",
+    "family:strike-first"
    ],
    "facts": {
-    "listSize": 13,
-    "anchor": 13,
+    "listSize": 16,
+    "anchor": 16,
     "cost": {
-     "min": 0,
-     "max": 2,
-     "avg": 1,
+     "min": 1,
+     "max": 3,
+     "avg": 1.13,
      "curve": {
-      "0": 1,
-      "1": 11,
-      "2": 1
+      "1": 15,
+      "3": 1
      }
     },
-    "generators": [
-     "dune-packrat",
-     "dust-hyena"
-    ],
+    "generators": [],
     "stoneMetal": [],
     "families": [
-     "poison 5",
-     "night 3"
+     "ranged 6",
+     "strike-first 6"
     ],
     "high": [
-     "sand-widow"
+     "pyroclast-wyrm"
     ]
    },
-   "leftOut": [
-    {
-     "focus": "family:poison",
-     "score": 0.6233,
-     "why": "under 70.8%"
-    }
-   ],
    "result": {
     "file": "docs/balance/deck1/bench-deck-map18-mpd-2026-10-30.json",
     "pro": [
@@ -7619,6 +7383,121 @@
        "magma-salamander"
       ]
      }
+    ]
+   }
+  },
+  "mtg": {
+   "id": "mtg",
+   "num": 11,
+   "side": null,
+   "name": "Windfall Orchard",
+   "opens": 11,
+   "cap": "veryrare",
+   "anchor": [
+    "antler-skirmisher",
+    "buck-brawler",
+    "common-wasp",
+    "cottontail",
+    "fawn-scout",
+    "fox-kit",
+    "fruit-bat",
+    "hedgerow-shrew",
+    "jackrabbit-sprinter",
+    "lucky-hopper",
+    "roe-deer",
+    "seed-cache-squirrel",
+    "stag-knight",
+    "swamp-rabbit",
+    "talon-archer"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "nectar-vintner: a faction card (PRO3: left out of PRO pools; --faction keeps them)"
+   ],
+   "heldTheme": [
+    "burrow-rabbit",
+    "fungus-gnat-cloud",
+    "robin-redbreast",
+    "millipede-hauler",
+    "barkplate-beetle",
+    "hawthorn-shieldbug"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "mudpuppy",
+    "giant-cave-huntsman",
+    "vampire-bat",
+    "planarian-splitter",
+    "bee-forager"
+   ],
+   "pool": [
+    "antler-skirmisher",
+    "barkplate-beetle",
+    "bee-forager",
+    "buck-brawler",
+    "burrow-rabbit",
+    "common-wasp",
+    "cottontail",
+    "fawn-scout",
+    "fox-kit",
+    "fruit-bat",
+    "fungus-gnat-cloud",
+    "giant-cave-huntsman",
+    "hawthorn-shieldbug",
+    "hedgerow-shrew",
+    "jackrabbit-sprinter",
+    "lucky-hopper",
+    "millipede-hauler",
+    "mudpuppy",
+    "planarian-splitter",
+    "robin-redbreast",
+    "roe-deer",
+    "seed-cache-squirrel",
+    "stag-knight",
+    "swamp-rabbit",
+    "talon-archer",
+    "vampire-bat",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:strike-first"
+   ],
+   "facts": {
+    "listSize": 16,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.67,
+     "curve": {
+      "0": 7,
+      "1": 6,
+      "2": 2
+     }
+    },
+    "generators": [
+     "talon-archer"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 5",
+     "strike-first 5"
+    ],
+    "high": [
+     "buck-brawler",
+     "stag-knight"
     ]
    }
   }
