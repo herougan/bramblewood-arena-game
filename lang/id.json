@@ -5548,5 +5548,5 @@
  "{name} digs up {card}.": "{name} menggali {card}.",
  "{name} digs up a card.": "{name} menggali sebuah kartu.",
  "{name} digs, but finds nothing.": "{name} menggali, tapi tak menemukan apa-apa.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Sekali per ronde, membalas penyerang jarak dekat yang ia selamati. Menyerang sendiri hanya jika tak ada musuh di depan."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "Sekali per ronde, membalas penyerang jarak dekat yang ia selamati. Menyerang sendiri hanya jika tak ada musuh di depan."
 }

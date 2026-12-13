@@ -226,7 +226,7 @@
    "ko": "화석은 화석 태그가 붙은 카드예요. 손패가 가득하면 뽑은 화석은 태워져 목재 1이 돼요."
   },
   "ui.sk-counterattack": {
-   "en": "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.",
+   "en": "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.",
    "fr": "Une fois par manche, riposte à un attaquant au corps à corps qu’elle survit. N’attaque seule que sans ennemi en face.",
    "de": "Einmal pro Runde schlägt sie einen überlebten Nahkampf-Angreifer zurück. Greift selbst nur an, wenn kein Gegner gegenübersteht.",
    "es": "Una vez por ronda, devuelve el golpe a un atacante cuerpo a cuerpo al que sobrevive. Solo ataca sola sin enemigo enfrente.",

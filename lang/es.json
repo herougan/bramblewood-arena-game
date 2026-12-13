@@ -5546,5 +5546,5 @@
  "{name} digs up {card}.": "{name} desentierra {card}.",
  "{name} digs up a card.": "{name} desentierra una carta.",
  "{name} digs, but finds nothing.": "{name} cava, pero no encuentra nada.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Una vez por ronda, devuelve el golpe a un atacante cuerpo a cuerpo al que sobrevive. Solo ataca sola sin enemigo enfrente."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "Una vez por ronda, devuelve el golpe a un atacante cuerpo a cuerpo al que sobrevive. Solo ataca sola sin enemigo enfrente."
 }

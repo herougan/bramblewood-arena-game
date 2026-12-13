@@ -5547,5 +5547,5 @@
  "{name} digs up {card}.": "Nahukay ni {name} ang {card}.",
  "{name} digs up a card.": "May nahukay na card si {name}.",
  "{name} digs, but finds nothing.": "Naghukay si {name}, pero walang nakita.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Minsan bawat round, gumaganti sa umatakeng malapitan na nalampasan nito. Kusang aatake lang kapag walang kaharap na kaaway."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "Minsan bawat round, gumaganti sa umatakeng malapitan na nalampasan nito. Kusang aatake lang kapag walang kaharap na kaaway."
 }

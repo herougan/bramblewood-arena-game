@@ -5549,5 +5549,5 @@
  "{name} digs up {card}.": "{name} {card}-ஐத் தோண்டி எடுக்கிறது.",
  "{name} digs up a card.": "{name} ஒரு அட்டையைத் தோண்டி எடுக்கிறது.",
  "{name} digs, but finds nothing.": "{name} தோண்டுகிறது, ஆனால் எதுவும் கிடைக்கவில்லை.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "ஒரு சுற்றுக்கு ஒருமுறை, தான் தப்பிய அருகாமைத் தாக்குநரைத் திருப்பித் தாக்கும். எதிரே எதிரி இல்லையெனில் மட்டுமே தானாகத் தாக்கும்."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "ஒரு சுற்றுக்கு ஒருமுறை, தான் தப்பிய அருகாமைத் தாக்குநரைத் திருப்பித் தாக்கும். எதிரே எதிரி இல்லையெனில் மட்டுமே தானாகத் தாக்கும்."
 }

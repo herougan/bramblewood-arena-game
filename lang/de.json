@@ -5546,5 +5546,5 @@
  "{name} digs up {card}.": "{name} gräbt {card} aus.",
  "{name} digs up a card.": "{name} gräbt eine Karte aus.",
  "{name} digs, but finds nothing.": "{name} gräbt, findet aber nichts.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Einmal pro Runde schlägt sie einen überlebten Nahkampf-Angreifer zurück. Greift selbst nur an, wenn kein Gegner gegenübersteht."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "Einmal pro Runde schlägt sie einen überlebten Nahkampf-Angreifer zurück. Greift selbst nur an, wenn kein Gegner gegenübersteht."
 }

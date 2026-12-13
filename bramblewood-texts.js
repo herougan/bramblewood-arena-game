@@ -3705,7 +3705,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skmap1-old": "No longer new here",
   "ui.skn-fire-arrow": "Arrow (Flaming)",
   "ui.sk-illuminate": "While it's on your board, your units don't miss in the dark, nor does the enemy facing it. Reveals Invisible and Stealth enemies in its column and the ones beside it.",
-  "ui.sk-counterattack": "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.",
+  "ui.sk-counterattack": "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.",
   "ui.skn1-fog": "Fog",
   "ui.ux7-focus-add": "To add",
   "ui.ux7-focus-add-tip": "Focus skill for this map that no main card has yet: put it on a card",

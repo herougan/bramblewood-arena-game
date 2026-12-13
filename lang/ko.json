@@ -5549,5 +5549,5 @@
  "{name} digs up {card}.": "{name}이(가) {card}을(를) 파냈어요.",
  "{name} digs up a card.": "{name}이(가) 카드 1장을 파냈어요.",
  "{name} digs, but finds nothing.": "{name}이(가) 땅을 팠지만 아무것도 못 찾았어요.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "라운드마다 한 번, 근접 공격을 받고 살아남으면 공격자에게 반격해요. 맞은편에 적이 없을 때만 스스로 공격해요."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "라운드마다 한 번, 근접 공격을 받고 살아남으면 공격자에게 반격해요. 맞은편에 적이 없을 때만 스스로 공격해요."
 }

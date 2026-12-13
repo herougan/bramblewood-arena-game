@@ -4381,80 +4381,74 @@
    "n": 1,
    "nCards": 0,
    "cards": [],
-   "fights": 400,
+   "fights": 1000,
    "converged": true,
    "stages": [
     {
-     "fights": 200,
-     "m": -0.4682,
-     "lo": -1.68,
-     "hi": -0.0345
-    },
-    {
-     "fights": 400,
-     "m": -0.3925,
-     "lo": -0.8059,
-     "hi": -0.1337
+     "fights": 1000,
+     "m": -0.3492,
+     "lo": -0.5935,
+     "hi": -0.1416
     }
    ],
    "fingerprint": "c28c6aac45e2",
    "canonRate": {
-    "m": 0.0257,
-    "lo": 0.0225,
+    "m": 0.0276,
+    "lo": 0.0252,
     "hi": 0.0299
    },
    "statRate": {
-    "m": 0.0263,
-    "lo": 0.0192,
-    "hi": 0.033
+    "m": 0.0265,
+    "lo": 0.0218,
+    "hi": 0.0305
    },
    "kappa": {
-    "m": 1.0201,
-    "lo": 0.7424,
-    "hi": 1.2411
+    "m": 0.9602,
+    "lo": 0.8275,
+    "hi": 1.1036
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.005,
+    "gain": -0.0074,
     "worthStat": {
-     "m": -0.1905,
-     "lo": -0.9929,
-     "hi": 0.3493
+     "m": -0.278,
+     "lo": -0.6178,
+     "hi": 0.0256
     }
    },
    "test": {
     "effects": {
      "immolation": 1
     },
-    "gain": -0.0262,
+    "gain": -0.0207,
     "worth": {
-     "m": -1.0201,
-     "lo": -1.7088,
-     "hi": -0.331
+     "m": -0.751,
+     "lo": -1.224,
+     "hi": -0.3031
     },
     "worthRuler": {
-     "m": -0.3925,
-     "lo": -0.8059,
-     "hi": -0.1337
+     "m": -0.3492,
+     "lo": -0.5935,
+     "hi": -0.1416
     },
     "worthStat": {
-     "m": -1,
-     "lo": -1.7548,
-     "hi": -0.3353
+     "m": -0.7821,
+     "lo": -1.3082,
+     "hi": -0.3143
     },
-    "price": 0,
-    "net": -0.3925,
-    "verdict": "over-priced",
+    "price": -0.39,
+    "net": 0.0408,
+    "verdict": "within its interval",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
    "statBase": 18.75,
-   "measuredAt": "2026-12-13T03:09:18.624Z",
-   "seconds": 105
+   "measuredAt": "2026-12-13T04:52:54.478Z",
+   "seconds": 471
   },
   "global|invisible=2": {
    "key": "invisible=2",

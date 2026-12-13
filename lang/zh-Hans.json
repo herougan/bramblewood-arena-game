@@ -5547,5 +5547,5 @@
  "{name} digs up {card}.": "{name}挖出了{card}。",
  "{name} digs up a card.": "{name}挖出了一张牌。",
  "{name} digs, but finds nothing.": "{name}挖了挖，什么也没找到。",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "每回合一次，承受近战攻击并存活后反击攻击者。只有对面没有敌人时才主动攻击。"
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "每回合一次，承受近战攻击并存活后反击攻击者。只有对面没有敌人时才主动攻击。"
 }

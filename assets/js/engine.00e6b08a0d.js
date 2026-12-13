@@ -27498,7 +27498,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=aebc68725f", "es": "assets/lang/es.js?v=6f40c5ad54", "fr": "assets/lang/fr.js?v=23f2eb9f54", "id": "assets/lang/id.js?v=6c24d05d3b", "it": "assets/lang/it.js?v=0efbd8521e", "ja": "assets/lang/ja.js?v=75f052b6d6", "ko": "assets/lang/ko.js?v=3ef28e09d8", "pt": "assets/lang/pt.js?v=15f99f14be", "ta": "assets/lang/ta.js?v=9b50e4236f", "tl": "assets/lang/tl.js?v=8d487e5597", "zh-Hans": "assets/lang/zh-Hans.js?v=e4fbda6fb6", "zh-Hant": "assets/lang/zh-Hant.js?v=b5488e31dd"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=aecc931b1b", "es": "assets/lang/es.js?v=f15bd345b6", "fr": "assets/lang/fr.js?v=d4a752c165", "id": "assets/lang/id.js?v=0c1c8dc6e8", "it": "assets/lang/it.js?v=d7ce2e8c05", "ja": "assets/lang/ja.js?v=8cf1f90342", "ko": "assets/lang/ko.js?v=c962aeb3cc", "pt": "assets/lang/pt.js?v=b80dca3435", "ta": "assets/lang/ta.js?v=e1ff197052", "tl": "assets/lang/tl.js?v=8830b06490", "zh-Hans": "assets/lang/zh-Hans.js?v=97de220520", "zh-Hant": "assets/lang/zh-Hant.js?v=25fb63bfa7"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31308,7 +31308,7 @@ const TEXT =  {
   "ui.skmap1-old": "No longer new here",
   "ui.skn-fire-arrow": "Arrow (Flaming)",
   "ui.sk-illuminate": "While it's on your board, your units don't miss in the dark, nor does the enemy facing it. Reveals Invisible and Stealth enemies in its column and the ones beside it.",
-  "ui.sk-counterattack": "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.",
+  "ui.sk-counterattack": "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.",
   "ui.skn1-fog": "Fog",
   "ui.ux7-focus-add": "To add",
   "ui.ux7-focus-add-tip": "Focus skill for this map that no main card has yet: put it on a card",

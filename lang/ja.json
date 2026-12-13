@@ -5547,5 +5547,5 @@
  "{name} digs up {card}.": "{name}が{card}を掘り出す。",
  "{name} digs up a card.": "{name}がカードを1枚掘り出す。",
  "{name} digs, but finds nothing.": "{name}は掘ったが何も見つからない。",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "1ラウンドに1回、近接攻撃を受けて生き残ると攻撃者に反撃する。正面に敵がいないときだけ自分から攻撃する。"
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "1ラウンドに1回、近接攻撃を受けて生き残ると攻撃者に反撃する。正面に敵がいないときだけ自分から攻撃する。"
 }

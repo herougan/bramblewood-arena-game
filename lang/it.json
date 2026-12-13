@@ -5548,5 +5548,5 @@
  "{name} digs up {card}.": "{name} dissotterra {card}.",
  "{name} digs up a card.": "{name} dissotterra una carta.",
  "{name} digs, but finds nothing.": "{name} scava, ma non trova nulla.",
- "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Una volta per round, risponde a un attaccante in mischia a cui sopravvive. Attacca da sola solo senza nemici di fronte."
+ "Once a round, hits back a melee attacker it survives. Swings itself only if no enemy faces it.": "Una volta per round, risponde a un attaccante in mischia a cui sopravvive. Attacca da sola solo senza nemici di fronte."
 }

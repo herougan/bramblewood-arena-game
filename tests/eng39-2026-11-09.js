@@ -46,13 +46,15 @@ const WANT = {
   fireDart: W1('dart', 'type', 'fire'), serratedDart: W1('dart', 'type', 'serrated'), fireBlast: W1('blast', 'type', 'fire'), waterBlast: W1('blast', 'type', 'water'),
   poisonBlast: W1('blast', 'type', 'poison'), shockBlast: W1('blast', 'type', 'shock'), harbinger: W1('carrion', 'kind', 'empower'), petrify: W1('stunOnHit', 'kind', 'stone'),
   hardenHit: W1('harden', 'when', 'hit'), emboldenHit: W1('embolden', 'when', 'hit'), enfeebleHit: W1('enfeeble', 'when', 'hit'), brittleHit: W1('brittle', 'when', 'hit'), hasteAura: W1('haste', 'when', 'aura'),
+  // 2026-12-13 (SKNEW2, decision SKMAP2-1 a): Sweep (Cleave's wide form) and Unearth (MAPORDER1-E's Excavate, now Excavate {kind: raise})
+  sweepWide: W1('sweep', 'form', 'wide'), unearth: W1('excavate', 'kind', 'raise'),
 };
 const P = J('canonical/skill-params.json'), FAM = P.families;
 const badKinds = Object.keys(WANT).filter(k=> !eq(SPL.kindOf(k), WANT[k]));
 ok(!badKinds.length, `every merged skill is a kind of its family (${Object.keys(WANT).length}; ${badKinds.map(k=> k + '=' + JSON.stringify(SPL.kindOf(k))).join(', ')})`);
 ok(Object.keys(SPL.KIND).length === Object.keys(WANT).length, `no other kinds (${Object.keys(SPL.KIND).length})`);
 const groups = new Set(Object.values(WANT).map(w=> w[0]));
-ok(groups.size === 26, '26 families hold kinds (the 15 groups, the shots fused into Arrow, Delivery every round into Delivery; ENG52 2026-11-18: less Heal; SKILLS3-B 2026-11-27: + Rend, Enfeeble, Harden, Embolden; SKNEW1 2026-12-12: + Dart, Blast, Embrittle, Hasten, Carrion (Harbinger), Stun (Petrify))');
+ok(groups.size === 28, '28 families hold kinds (the 15 groups, the shots fused into Arrow, Delivery every round into Delivery; ENG52 2026-11-18: less Heal; SKILLS3-B 2026-11-27: + Rend, Enfeeble, Harden, Embolden; SKNEW1 2026-12-12: + Dart, Blast, Embrittle, Hasten, Carrion (Harbinger), Stun (Petrify); SKNEW2 2026-12-13: + Cleave (Sweep), Excavate (Unearth))');
 ok(!FAM.iceBolt && !FAM.evolute && !FAM.supreme && !SPL.kindOf('evoluteAlpha') && !SPL.kindOf('evoluteOmega') && !SPL.kindOf('supremeTide'), 'Evolute / Alpha / Omega and Supreme / Supreme Tide stay apart (owner 23:05)');
 ok(Object.keys(FAM).every(k=> { const sels = Object.keys(FAM[k].kinds || {}).concat(...(FAM[k].kindSets || []).map(e=> Object.keys(e.match))); return sels.every(s=> !(s in (FAM[k].params || {})) && P.fields[s]); }), 'no selector shares a name with a parameter; every selector is described in fields');
 ok(eq(SPL.fuse({fireBolt: 2, fireBoltBramble: true}), {arrow: {v: 2, type: 'fire', form: 'bolt', bramble: true}}) && eq(SPL.expand({arrow: {v: 2, type: 'fire', form: 'bolt', bramble: true}}), {fireBolt: 2, fireBoltBramble: true}), 'Fire Bolt 2 – bramble <-> arrow {v 2, type fire, form bolt, bramble}: the bramble part sits beside the type (ENG35-4)');
