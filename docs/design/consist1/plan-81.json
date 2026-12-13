@@ -1,0 +1,4 @@
+{
+ "_about": "CONSIST1 (2026-12-13): Roost Flurry (8-1) fights with its first-clear card, the Quarry Mole (RW3 48; tests/skir1): the one Corpse Flower Beetle -> Quarry Mole (6 different cards, size kept); 54.5 at 200 games on fresh seeds 5100 either way (target 90: the fight's gap is older than this package).",
+ "fights": {"m4:8-1": {"swap": {"corpse-flower-beetle": "quarry-mole"}, "why": "its first-clear card, the Quarry Mole, fights in it (RW3 48); the one Corpse Flower Beetle out (6 different cards, size kept): 54.5 -> 54.5 at 200 games on fresh seeds 5100"}}
+}

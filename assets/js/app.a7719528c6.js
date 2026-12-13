@@ -2919,7 +2919,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '69b5d80d6661', BUILD_CARD_HASH = '8a50f5281be50d0ee1e09ea441b8cfd345593b20b4066c7b256158c625db826f';
+const BUILD_ID = '287771948fbc', BUILD_CARD_HASH = '8a50f5281be50d0ee1e09ea441b8cfd345593b20b4066c7b256158c625db826f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17214,7 +17214,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"m4", mapField:{landslide:true}  , unlockAfter:"mu", name:"Caves & Alcoves", icon:"🦇", blurb:"A limestone cave with an underground river — flowstone, glow-worm sparks and sound that carries further than light.", sequential:true,
     nodes: [
-      { key:"8-1", kind:"skirmish", name:"Roost Flurry", icon:"🦇", shieldOverride:0, leaders:["echo-matriarch"], showcase:"cave-flitter", deck:{"cave-flitter":1,"corpse-flower-beetle":1,"stalactite-golem":4,"cave-olm":2,"ghost-crayfish":4,"gallery-orb-weaver":4}                                                    , flavor:"The first alcove is never empty. Something always roosts first.", requires:[] },
+      { key:"8-1", kind:"skirmish", name:"Roost Flurry", icon:"🦇", shieldOverride:0, leaders:["echo-matriarch"], showcase:"cave-flitter", deck:{"cave-flitter":1,"stalactite-golem":4,"cave-olm":2,"ghost-crayfish":4,"gallery-orb-weaver":4,"quarry-mole":1}                                                      , flavor:"The first alcove is never empty. Something always roosts first.", requires:[] },
       { key:"8-2", kind:"skirmish", name:"Glowworm Grotto", icon:"🪱", shieldOverride:0, leaders:["glow-worm"], showcase:"star-nosed-mole", deck:{"star-nosed-mole":2,"cave-olm":2,"ghost-crayfish":4,"gallery-orb-weaver":4,"corpse-flower-beetle":1,"stalactite-golem":3}                                              , hqHp:48, flavor:"Lit just brightly enough to see what finds you.", requires:["8-1"] },
       { key:"8-3", kind:"skirmish", name:"Cinder Vents", icon:"🔥", showcase:"gallery-orb-weaver"  , shieldOverride:0, leaders:["cinder-gecko"], deck:{"gallery-orb-weaver":4,"hawthorn-shieldbug":1,"corpse-flower-beetle":1,"cave-olm":3,"cinder-gecko":4,"stalactite-golem":1}                                , flavor:"The heat down here comes from somewhere nobody has mapped.", requires:["8-2"] },
       { key:"8-4", kind:"skirmish", name:"Echo Chamber", icon:"🦇", leaders:["echo-screecher"], shieldOverride:0, showcase:"cave-flitter", deck:{"cave-flitter":1,"hawthorn-shieldbug":1,"stalactite-golem":4,"gallery-orb-weaver":4,"ghost-crayfish":2}                                      , rules:{"landslide":true}, flavor:"Every sound down here comes back changed.", requires:["8-3"] },
