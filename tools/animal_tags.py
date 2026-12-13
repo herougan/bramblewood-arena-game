@@ -220,7 +220,7 @@ MANUAL = {
   'barrel-cactus': ('cactus', 'plant', 'name', '2026-11-13 FIX11: a plant card (CACTI1), as Pond Algae; kept as set in cards.json'),
   # 2026-12-13 (SKMAP2-CARDS): three fossil cards (card tag Fossil) the name table does not know
   'sabretooth-fossil': ('big cat', None, 'name', 'a sabre-toothed cat skull (a fossil card)'),
-  'raptor-fossil': ('dinosaur', None, 'name', 'a raptor skeleton (a fossil card)'),
+  'raptor-fossil': ('lizard', None, 'name', 'a raptor skeleton (a fossil card; the taxonomy has no dinosaur group: filed with the lizards)'),
   'megalodon-fossil': ('shark', None, 'name', 'a megalodon tooth (a fossil card)'),
   # 2026-11-18 (CONTENT13): two new cards the name table does not know
   'cape-buffalo-bulwark': ('cape buffalo', None, 'name', ''),

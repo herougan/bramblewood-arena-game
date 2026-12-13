@@ -57,3 +57,11 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   15-3 70 -> 91.5), 25-6 44 -> 66.5, 2-A-5 73.5 -> 56, 9-3 83 -> 66.5. Card power summary (latest read per card): 178 non-owner: 135 ok / 20 strong / 21 weak / 2 unplayed
   (first reads: 110 / 36 / 29 / 2). CHANGELOG entry. Local tests: smoke 7 passed; package set: 6 fail (skspread1 Map 0, level-curve, budget2 (cinder-stoker, alpine-marmot,
   voltwing-bat, glass-frog, red-panda, salp: not this package's cards), faction2 track view, forge-curve FORGE_MEAN_GAIN) pending the CI baseline compare.
+- 23:10 tests. CI full unit tier: base 29762c5c4 (run 49097434801) 83 failing; HEAD f7f158e1f (run 49097437279) 103: 22 new, all worked through:
+  re-generated (animal-tags, unit-themes, tx taxonomy, obtain maps, swap suggestions), mapswap1 re-pointed (1 To add item), card-matrix golden updated, cardpow1 (12 new cards
+  rated with the v3 test + budget fill), bal3 (3 decks to 5+ different cards), content12 (fossil lines distinct: Megalodon 2/1, Mammoth 1/6), and the test-pinned designs
+  kept (plan-fixes.json): Nudibranch (CONTENT11), Cape Buffalo (CONTENT13; re-fit 5/16 at Map 27), Fiddler Crab (EN2), Fruit-bat Familiar (FX1206), Sandfish (PALE-DESERT),
+  Nautiloid (CONTENT7 unlisted); their roles moved: Weaken -> Sea Hare, Bludgeon -> Armored Mastiff, Cleave -> Fishing Cat, Blind -> Margay; Dung Beetle (Decay, a
+  word-only look) off the Tar Pits for the Burying Beetle. Still failing and new: vfxc (Bludgeon on Maps 0-40 has no look yet: a VFX item). Failing as on the base:
+  skspread1 (Map 0), level-curve, budget2 (cinder-stoker, alpine-marmot, voltwing-bat, glass-frog, red-panda, salp: unchanged cards), faction2 (track view), forge-curve (gain).
+  v3 card power of the new cards: Common Wasp 50.7, Firekeeper 48 ok; Chuckwalla 31.9, Cliff Swallow 28, Mud Dauber 23.1 weak at the budget cap (Masonry idles in the test).

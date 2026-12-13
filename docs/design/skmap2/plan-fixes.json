@@ -1,0 +1,144 @@
+{
+ "_about": "SKMAP2-CARDS (2026-12-13) test-pinned designs kept: the Nudibranch (CONTENT11), the Cape Buffalo (CONTENT13), the Fiddler Crab (EN2 / RD2), the Fruit-bat Familiar (FX1206 Inherent Darkness example), the Sandfish (PALE-DESERT: a Pale Desert card) and the Nautiloid (CONTENT7: unlisted) go back to how they were; their roles move: Weaken -> Sea Hare, Bludgeon -> Armored Mastiff, Cleave -> Fishing Cat, Blind -> Margay; the Dung Beetle's Decay (a word-only look, VFXC) leaves the Tar Pits for the Burying Beetle; decks keep 5+ different cards (BAL3); fossil stat lines distinct (CONTENT12).",
+ "cards": {
+  "sea-hare": {
+   "del": [
+    "smokeBomb"
+   ],
+   "set": {
+    "daunt": {
+     "v": 1,
+     "lasts": "lasting"
+    }
+   },
+   "why": "Weaken carrier of The Tide Pools (its ink dulls an attacker); Smoke Bomb premieres on Map 24"
+  },
+  "armored-mastiff": {
+   "del": [
+    "helmet"
+   ],
+   "set": {
+    "bludgeon": true
+   },
+   "why": "Bludgeon carrier of The Border Skirmish (a helmeted head-butt)"
+  },
+  "fishing-cat": {
+   "del": [
+    "foraging"
+   ],
+   "set": {
+    "sweep": 1
+   },
+   "why": "Cleave carrier of Mangrove Shallows (a wide paw swipe)"
+  },
+  "margay": {
+   "del": [
+    "shadow"
+   ],
+   "set": {
+    "blind": 1
+   },
+   "why": "Blind carrier of The Cenote (it strikes out of the dark)"
+  }
+ },
+ "lists": {
+  "mtp": {
+   "del": [
+    "nudibranch"
+   ]
+  },
+  "msr": {
+   "del": [
+    "nautiloid"
+   ]
+  },
+  "mdv": {
+   "del": [
+    "sandfish"
+   ],
+   "add": [
+    "fennec-fox"
+   ]
+  },
+  "mtr": {
+   "del": [
+    "dung-beetle"
+   ],
+   "add": [
+    "corpse-flower-beetle"
+   ]
+  }
+ },
+ "decks": {
+  "62-2": {
+   "nudibranch": "shingle-urchin"
+  },
+  "62-5": {
+   "nudibranch": "limpet-clinger"
+  },
+  "62-7": {
+   "nudibranch": "sea-hare"
+  },
+  "63-2": {
+   "nautiloid": "reef-shark"
+  },
+  "63-4": {
+   "nautiloid": "reef-shark"
+  },
+  "67-1": {
+   "sandfish": "fennec-fox"
+  },
+  "67-3": {
+   "sandfish": "fennec-fox"
+  },
+  "67-5": {
+   "sandfish": "fennec-fox"
+  },
+  "68-1": {
+   "dung-beetle": "corpse-flower-beetle"
+  },
+  "68-3": {
+   "dung-beetle": "corpse-flower-beetle"
+  },
+  "68-5": {
+   "dung-beetle": "corpse-flower-beetle"
+  }
+ },
+ "decksSet": {
+  "61-1": {
+   "deck": {
+    "ringed-seal": 3,
+    "lemming-swarm": 4,
+    "puffin-diver": 3,
+    "harp-seal-pup": 3,
+    "grey-seal-bull": 1
+   }
+  },
+  "62-1": {
+   "deck": {
+    "limpet-clinger": 3,
+    "rock-pool-starfish": 4,
+    "tidepool-trapper-crab": 4,
+    "pincushion-urchin": 3,
+    "giant-clam": 1
+   }
+  },
+  "62-4": {
+   "deck": {
+    "rock-pool-starfish": 4,
+    "moon-jelly": 4,
+    "pincushion-urchin": 4,
+    "cleaner-wrasse": 3,
+    "sea-hare": 1
+   }
+  }
+ },
+ "rename": {
+  "62-2": {
+   "leaders": [
+    "sea-hare"
+   ],
+   "showcase": "sea-hare"
+  }
+ }
+}

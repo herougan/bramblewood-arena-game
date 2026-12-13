@@ -209,7 +209,8 @@
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-21-40.json: mt +timber-wolf-pack,wolfsbane-harrier,icefletch-fox,snow-bunting-archer -farm-dog,siege-rhino; mfs +ice-petrel,beluga,polar-bear,cave-warlord,ringed-seal,harp-seal-pup,harbor-seal,bearded-seal,walrus-icebreaker,arctic-tern,greenland-shark,lemming-swarm,puffin-diver,grey-seal-bull -; mtp +rock-pool-starfish,sea-cucumber,moon-jelly,nudibranch,tidepool-trapper-crab,pincushion-urchin,sea-hare,cleaner-wrasse,blue-ringed-octopus,shingle-urchin,giant-clam,limpet-clinger -; mv +pinecone-crossbill,acorn-pelter-squirrel,smoke-raccoon,skunk-gasser,raccoon-bandit,raccoon-warlord -; msr +voltaic-eel,coral-current-eel,great-barracuda,coral-reef-shark,bloodscent-shark,goblin-shark,hammerhead-shark,reef-manta-glider,humpback-elder,whale-shark,nautiloid,sea-turtle-elder,electric-ray,reef-shark -; mcq +honey-badger-fury,quarry-troll,badger-stonemason,marmot-stonecutter,gravel-mole,prospector-mole,tithe-collector,magpie-collector,ore-smelter-mole,badger-sapper,pika-hoarder,quarry-mole -; mbs +squires-mount,goose-sentry,woodpecker-sapper,trebuchet-crew,beetle-battering-ram,meerkat-sentry,meerkat-burrower,golden-pheasant,cape-buffalo-bulwark,rockslide-ram,war-hound,armored-mastiff -; mpc +scree-goat,himalayan-jumping-spider,fumarole-ibex,nightshade-moth,apollo-butterfly,cliff-swallow,mud-dauber-wasp,golden-eagle-diver,horned-lizard,chamois-leaper,skull-vulture -; mdv +bramblewood-macaque,ashwing-ptarmigan,quill-volley,porcupine-roller,ravenous-wolverine,ember-jackal,moonlit-assassin-bug,tarantula-hawk,thorny-devil,sandfish,pale-oryx,caustic-scorpion,dromedary -; mtr +raven-scout,carrion-crow,basalt-boar,grindstone-boar,sabretooth-fossil,dire-wolf-fossil,dung-beetle,flagellant-vulture,sandstorm-roc,timber-wolf-pack,skull-vulture,bison-bulldozer -; mbc +pangolin-roller,badger-trench-digger,trilobite-fossil,ammonite-fossil,raptor-fossil,ent,night-watchman,ossuary-lammergeier,naked-mole-rat-digger,flagellant-vulture,sabretooth-fossil,dire-wolf-fossil,ravenous-wolverine,skull-vulture -; mrf +thornwood-palisade,ember-centipede,kamchatka-bear -goose-sentry; mkf +cuttlefish-illusionist,glass-octopus,selkie-wavebinder,kelpborn-otter,octopus-tactician,leopard-seal,sea-bass,river-mink,megalodon-fossil,harbor-seal,purple-sea-urchin,moray-ambusher -; mdd +boar-rampager -; msf +cave-swiftlet -; mbk +anvilwhisker-otter,woodpecker-finch,marsh-gas-toad,dynamite-packrat,mouse-sapper,cinder-hornet,chilli-parrot,termite-mound,whip-spider,stag-beetle,hollow-belly-rat,badger-sapper,beetle-battering-ram -; mfj +snow-ermine,ice-crawler,ice-worm,glacier-wolf-pack,glasswing-moth,bowhead-whale,frost-hare-sprinter,frostbitten-wolverine,mammoth-fossil,arctic-fox-raider,beluga,ringed-seal,walrus-icebreaker,greenland-shark -; m21 + -clownfish-scout,strangler-fig-sapling; m3 +deep-cave-troll,magma-titan,malachite-golem,geode-scorpion,pumice-beetle,land-iguana,ember-wisp,lava-lizard -polar-bear,dune-jackal; m11 +salamander-pyromancer,fire-chaser-beetle,carrion-beetle -",
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-21-40b.json: m2 +drowned-matriarch -",
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/balance/skmap2/tune-b21-40-r1-rank.json: ",
-  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, /tmp/sk2c/p-urelk.json: mbs +ur-elk -"
+  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, /tmp/sk2c/p-urelk.json: mbs +ur-elk -",
+  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes.json: mtp + -nudibranch; msr + -nautiloid; mdv +fennec-fox -sandfish; mtr +corpse-flower-beetle -dung-beetle"
  ],
  "maps": {
   "m1": {
@@ -1612,7 +1613,6 @@
     "rock-pool-starfish",
     "sea-cucumber",
     "moon-jelly",
-    "nudibranch",
     "tidepool-trapper-crab",
     "pincushion-urchin",
     "sea-hare",
@@ -1637,7 +1637,6 @@
     "reef-manta-glider",
     "humpback-elder",
     "whale-shark",
-    "nautiloid",
     "sea-turtle-elder",
     "electric-ray",
     "reef-shark"
@@ -1710,10 +1709,10 @@
     "moonlit-assassin-bug",
     "tarantula-hawk",
     "thorny-devil",
-    "sandfish",
     "pale-oryx",
     "caustic-scorpion",
-    "dromedary"
+    "dromedary",
+    "fennec-fox"
    ],
    "submaps": {},
    "special": []
@@ -1726,12 +1725,12 @@
     "grindstone-boar",
     "sabretooth-fossil",
     "dire-wolf-fossil",
-    "dung-beetle",
     "flagellant-vulture",
     "sandstorm-roc",
     "timber-wolf-pack",
     "skull-vulture",
-    "bison-bulldozer"
+    "bison-bulldozer",
+    "corpse-flower-beetle"
    ],
    "submaps": {},
    "special": []

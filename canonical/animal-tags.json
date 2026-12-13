@@ -68,8 +68,8 @@
   "cards": 1066,
   "creatures": 967,
   "tagged": 969,
-  "animals": 423,
-  "groups": 164,
+  "animals": 422,
+  "groups": 163,
   "withSubtype": 100,
   "proposed": 20,
   "subtype": {
@@ -103,7 +103,7 @@
    "otter": 43,
    "fish": 35,
    "beetle": 23,
-   "lizard": 22,
+   "lizard": 23,
    "cat": 19,
    "turtle": 19,
    "fox": 19,
@@ -11221,11 +11221,11 @@
    "name": "Raptor Skeleton",
    "icon": "🦴",
    "creature": true,
-   "animal": "dinosaur",
-   "group": "dinosaur",
+   "animal": "lizard",
+   "group": "lizard",
    "subtype": null,
    "how": "name",
-   "note": "a raptor skeleton (a fossil card)"
+   "note": "a raptor skeleton (a fossil card; the taxonomy has no dinosaur group: filed with the lizards)"
   },
   {
    "id": "megalodon-fossil",

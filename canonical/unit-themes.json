@@ -644,7 +644,6 @@
    "crow",
    "cuttlefish",
    "deer",
-   "dinosaur",
    "dog",
    "dolphin",
    "dragon",
@@ -1323,21 +1322,21 @@
   "units": 967,
   "live": 963,
   "pool": 4,
-  "proposed": 122,
+  "proposed": 125,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
    "type": 640,
    "home map": 141,
-   "fights": 62,
-   "fallback": 70,
+   "fights": 61,
+   "fallback": 71,
    "name": 23,
    "manual": 22,
    "other": 9
   },
   "biome": {
    "river": 106,
-   "meadow-forest": 169,
+   "meadow-forest": 170,
    "reef-ocean": 72,
    "desert-glass": 41,
    "mountain-sky": 55,
@@ -1350,7 +1349,7 @@
    "volcanic-ash": 75,
    "coast": 39,
    "caves": 53,
-   "swamp": 72,
+   "swamp": 71,
    "long-grass": 13,
    "tundra-ice": 42,
    "cliffs": 49,
@@ -1419,7 +1418,7 @@
    "fly": 8,
    "butterfly": 4,
    "hedgehog": 8,
-   "lizard": 22,
+   "lizard": 23,
    "bear": 12,
    "heron": 14,
    "seahorse": 2,
@@ -1562,8 +1561,7 @@
    "tunicate": 1,
    "myxozoan": 1,
    "polypodium": 1,
-   "tick": 1,
-   "dinosaur": 1
+   "tick": 1
   },
   "subtype": {
    "structure": 16,
@@ -2675,7 +2673,7 @@
    },
    "skills": [
     [
-     "helmet",
+     "bludgeon",
      null
     ]
    ],
@@ -4049,7 +4047,7 @@
     "home": [],
     "fights": {
      "m7": 20,
-     "msr": 5,
+     "msr": 10,
      "mjd": 1,
      "mj": 1,
      "muc": 9
@@ -24363,7 +24361,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "swamp"
+    "meadow-forest"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -24372,8 +24370,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 4,
-   "firstMap": 30,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -24395,13 +24393,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mtr": 10
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on swamp",
+    "biome": "usual ground of Beetle",
     "family": "species Insect",
     "faction": "default"
    }
@@ -25630,7 +25626,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 9
+     "mpd": 9,
+     "mdv": 9
     }
    },
    "source": "pack",
@@ -30023,8 +30020,8 @@
    },
    "skills": [
     [
-     "shadow",
-     null
+     "blind",
+     1
     ]
    ],
    "types": [
@@ -30929,7 +30926,7 @@
    },
    "skills": [
     [
-     "blind",
+     "inherentDarkness",
      1
     ]
    ],
@@ -31754,6 +31751,7 @@
     "fights": {
      "mu": 6,
      "m4": 4,
+     "mtr": 10,
      "muc": 12
     }
    },
@@ -35248,14 +35246,14 @@
    "animalGroup": "lizard",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
-   "stage": 4,
-   "firstMap": 29,
+   "size": "medium",
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 9,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -35272,11 +35270,10 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mdv": 9
-    }
+    "fights": {}
    },
    "source": "pack",
+   "enemyOnly": true,
    "why": {
     "biome": "type Desert",
     "family": "species Reptile",
@@ -36159,7 +36156,7 @@
     ],
     "fights": {
      "mb": 8,
-     "mtp": 13
+     "mtp": 12
     }
    },
    "source": "map",
@@ -36328,7 +36325,7 @@
     "home": [],
     "fights": {
      "mc": 4,
-     "mfs": 6,
+     "mfs": 7,
      "muc": 4
     }
    },
@@ -36384,7 +36381,7 @@
     "fights": {
      "mb": 13,
      "mc": 2,
-     "mtp": 6,
+     "mtp": 8,
      "mg": 17
     }
    },
@@ -38566,8 +38563,8 @@
      2
     ],
     [
-     "foraging",
-     2
+     "sweep",
+     1
     ]
    ],
    "types": [
@@ -38737,8 +38734,8 @@
    },
    "skills": [
     [
-     "smokeBomb",
-     null
+     "daunt",
+     "v 1, lasts lasting"
     ]
    ],
    "types": [
@@ -38749,7 +38746,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 7
+     "mtp": 12
     }
    },
    "source": "pack",
@@ -39092,7 +39089,7 @@
     "home": [],
     "fights": {
      "m7": 15,
-     "mtp": 9,
+     "mtp": 10,
      "mj": 2
     }
    },
@@ -40333,7 +40330,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 12,
+     "mfs": 11,
      "mif": 3,
      "mfj": 12,
      "m6": 23,
@@ -41267,7 +41264,7 @@
      null
     ],
     [
-     "sweep",
+     "armor",
      1
     ]
    ],
@@ -44542,8 +44539,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 4,
-   "firstMap": 25,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -44569,9 +44566,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "msr": 5
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -44794,8 +44789,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "reef-ocean",
-    "coast"
+    "reef-ocean"
    ],
    "family": "mollusc",
    "sub": "Mollusc",
@@ -44803,24 +44797,24 @@
    "animalGroup": "snail",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
-   "stage": 4,
-   "firstMap": 23,
+   "size": "medium",
+   "stage": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "daunt",
-     "v 1, lasts lasting"
+     "sequestration",
+     null
     ],
     [
-     "tide",
+     "immunity",
      null
     ]
    ],
@@ -44831,13 +44825,12 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mtp": 10
-    }
+    "fights": {}
    },
    "source": "pack",
+   "enemyOnly": true,
    "why": {
-    "biome": "type Ocean; fights mostly on coast",
+    "biome": "type Ocean",
     "family": "species Mollusc",
     "faction": "default"
    }
@@ -46879,21 +46872,21 @@
    "animalGroup": "buffalo",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 4,
    "firstMap": 27,
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 5,
-    "health": 15,
+    "attack": 6,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "bludgeon",
-     null
+     "trigger",
+     "onAllyPlayed→grant"
     ]
    ],
    "types": [
@@ -50962,7 +50955,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 11
+     "mtp": 14
     }
    },
    "source": "pack",
@@ -53092,8 +53085,8 @@
    ],
    "family": "reptile",
    "sub": "Reptile",
-   "animal": "dinosaur",
-   "animalGroup": "dinosaur",
+   "animal": "lizard",
+   "animalGroup": "lizard",
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
@@ -53149,7 +53142,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 2,
+    "health": 1,
     "dmg": "physical",
     "resist": []
    },
@@ -53194,7 +53187,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 1,
-    "health": 5,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -55396,6 +55389,93 @@
     "biome": "Inland Taipan's ground, later on The Pale Desert (Map 20)",
     "family": "from Inland Taipan",
     "faction": "from Inland Taipan"
+   }
+  },
+  {
+   "id": "elder-sandfish",
+   "name": "Pale Sandfish",
+   "internalName": "Elder Sandfish",
+   "nameProposal": true,
+   "icon": "🦎",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "desert-glass",
+    "pale-desert"
+   ],
+   "family": "reptile",
+   "sub": "Reptile",
+   "animal": "sandfish skink",
+   "animalGroup": "lizard",
+   "subtype": null,
+   "faction": "wild",
+   "size": "huge",
+   "stage": 4,
+   "firstMap": 20,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 4,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Reptile",
+    "Desert",
+    "Reptile"
+   ],
+   "maps": {
+    "home": [
+     "mpd"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "sandfish",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 1.33,
+     "health": 1.3
+    },
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 52,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 5,
+     "health": 15
+    },
+    "baseSkills": [
+     [
+      "invisible",
+      2
+     ]
+    ],
+    "map": "mpd",
+    "mapName": "The Pale Desert",
+    "mapNo": 20
+   },
+   "why": {
+    "biome": "Sandfish's ground, later on The Pale Desert (Map 20)",
+    "family": "from Sandfish",
+    "faction": "from Sandfish"
    }
   },
   {
@@ -59034,6 +59114,186 @@
     "biome": "River Dolphin's ground, later on The Open Blue (Map 56)",
     "family": "from River Dolphin",
     "faction": "from River Dolphin"
+   }
+  },
+  {
+   "id": "dire-nautiloid",
+   "name": "Open Nautiloid",
+   "internalName": "Dire Nautiloid",
+   "nameProposal": true,
+   "icon": "🐚",
+   "status": "proposed",
+   "rarity": "veryrare",
+   "biomes": [
+    "reef-ocean"
+   ],
+   "family": "mollusc",
+   "sub": "Cephalopod",
+   "animal": "octopus",
+   "animalGroup": "octopus",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 56,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 4,
+    "health": 14,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Cephalopod",
+    "Ocean",
+    "Cephalopod"
+   ],
+   "maps": {
+    "home": [
+     "mj"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "nautiloid",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1.27
+    },
+    "N": 32.94,
+    "N2": 189.28,
+    "x1": 26,
+    "x2": 56,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 6,
+     "health": 14
+    },
+    "baseSkills": [
+     [
+      "armor",
+      2
+     ],
+     [
+      "pierce",
+      3
+     ]
+    ],
+    "map": "mj",
+    "mapName": "The Open Blue",
+    "mapNo": 56
+   },
+   "why": {
+    "biome": "Nautiloid's ground, later on The Open Blue (Map 56)",
+    "family": "from Nautiloid",
+    "faction": "from Nautiloid"
+   }
+  },
+  {
+   "id": "elder-nudibranch",
+   "name": "Open Nudibranch",
+   "internalName": "Elder Nudibranch",
+   "nameProposal": true,
+   "icon": "🐌",
+   "status": "proposed",
+   "rarity": "veryrare",
+   "biomes": [
+    "reef-ocean"
+   ],
+   "family": "mollusc",
+   "sub": "Mollusc",
+   "animal": "snail",
+   "animalGroup": "snail",
+   "subtype": null,
+   "faction": "wild",
+   "size": "huge",
+   "stage": 4,
+   "firstMap": 56,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 3,
+    "health": 17,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Ocean",
+    "Coral Reef",
+    "Mollusc"
+   ],
+   "maps": {
+    "home": [
+     "mj"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "nudibranch",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 1,
+     "health": 1.42
+    },
+    "N": 32.94,
+    "N2": 189.28,
+    "x1": 26,
+    "x2": 51,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 5,
+     "health": 16
+    },
+    "baseSkills": [
+     [
+      "sequestration",
+      null
+     ],
+     [
+      "immunity",
+      null
+     ]
+    ],
+    "map": "mj",
+    "mapName": "The Open Blue",
+    "mapNo": 56
+   },
+   "why": {
+    "biome": "Nudibranch's ground, later on The Open Blue (Map 56)",
+    "family": "from Nudibranch",
+    "faction": "from Nudibranch"
    }
   },
   {
