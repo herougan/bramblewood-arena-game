@@ -998,3 +998,285 @@ Excluded: a map's SPECIAL tier 1; map rule: a SPECIAL-tier card, not on the map'
 | ref:road12 @ 13-2: aiGuardLethal, field fog, phase cycle, terrain Old Woods T1, woods | 60.9% | 64.1% | -3.1 [-19.9, 13.6] |
 | ref:expected @ 13-3: aiGuardLethal, lumberEvery 3, phase cycle, terrain Old Woods T1, undergrowth, undergrowthAs fernThicket, woods | 100% | 89.1% | +10.9 [3.3, 18.6] |
 
+## Map 13: Mangrove Shallows (`mk`), your level 1
+
+- Throughput: 32076 games in 341.5 s = **93.9 games/s** (2 workers, 2 sessions (resumed)). Search: ga, budget 16000 games (13702 map cards, 2 generations, 2 restarts; 7174 with the candidates). Reproduce: `node tools/opt/deckopt.js --map mk --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 228 cards (19 map cards + 209 owned by then); phase 2 230 (+2 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 54 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, amber-cicada, anaconda-coil, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **2** (score >= 1, lowered from 3 to reach 2). Map: biome mangrove (kin coast, reef-ocean, river, swamp), terrain types Coral Reef, Ocean, field aiGuardLethal, boon, field, highTide, phase:cycle, saltMap, swampFever, tangledRoots, tangledRootsAs, tide, wet, unit types Bird 3, Crustacean 2, Fish 7, Mangrove 10, Mustelid 2, Ocean 5, Otter 2, Reptile 2, River 2, Swamp 4, Village 2, skill families armor 4, cleave 6, evasion 2, guard 2, ranged 3, strike-first 2, tide 8.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+| Pill Bug | uncommon | Map 13 | 2 | armor skills (4 map cards); guard skills (2 map cards) |
+| Swift Fox | common | Map 13 | 2 | strike-first skills (2 map cards); night (field phase:cycle) |
+
+Excluded: a later fight's leader 1; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 161; map rule: not obtainable (not in the progression plan or an earlier map's cards) 430; map rule: over the map's rarity cap (veryrare) 66; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 14.
+
+- **Optimum (map cards)**: score 91.2% [89.5%, 92.8%], mirror 91.6%, road 90%: 5x Pseudoscorpion (owned), 2x Cone Snail (owned), 1x Ant Scout (owned), 1x Badger Lumberjack (owned), 1x Chipmunk (owned), 1x Elephant-nose Fish (owned), 1x Fleetfoot'd (owned), 1x Fox Sharpshot (owned), 1x Honey Bee (owned), 1x Manatee, 1x Water Monitor, 1x Pyrenean Desman (owned), 1x Spitfire Grub (owned), 1x Thorn Shrike (owned), 1x Wolf Spider (owned)
+- **Optimum (map cards + candidates)**: score 93.5% (+2.3 pts): 5x Pseudoscorpion (owned), 3x Pill Bug (candidate), 2x Chipmunk (owned), 2x Cone Snail (owned), 1x Badger Lumberjack (owned), 1x Fleetfoot'd (owned), 1x Fox Sharpshot (owned), 1x Manatee, 1x Pyrenean Desman (owned), 1x Swift Fox (candidate), 1x Thorn Shrike (owned), 1x Wolf Spider (owned)
+- Best candidate swaps into the map-card optimum: Swift Fox x3 +2.9; Pill Bug x3 +2
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 11 decks the searches ended on): 4
+
+0. 93.5% [92%, 94.9%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 3x Pill Bug (candidate), 2x Chipmunk (owned), 2x Cone Snail (owned), 1x Badger Lumberjack (owned), 1x Fleetfoot'd (owned), 1x Fox Sharpshot (owned), 1x Manatee, 1x Pyrenean Desman (owned), 1x Swift Fox (candidate), 1x Thorn Shrike (owned), 1x Wolf Spider (owned)
+1. 93.7% [92.3%, 95.1%], 9 copies from the optimum: 5x Pseudoscorpion (owned), 3x Mudskipper, 3x Swift Fox (candidate), 2x Cone Snail (owned), 1x Ant Scout (owned), 1x Badger Lumberjack (owned), 1x Common Wasp (owned), 1x Spitfire Grub (owned), 1x Star-nosed Mole (owned), 1x Thorn Shrike (owned), 1x Wolf Spider (owned)
+2. 93.7% [92.3%, 95.1%], 7 copies from the optimum: 5x Pseudoscorpion (owned), 2x Cone Snail (owned), 1x Ant Scout (owned), 1x Badger Lumberjack (owned), 1x Chipmunk (owned), 1x Elephant-nose Fish (owned), 1x Fleetfoot'd (owned), 1x House Cat (owned), 1x Mudskipper, 1x Meadow Rabbit (owned), 1x Pyrenean Desman (owned), 1x Minnow (owned), 1x Spitfire Grub (owned), 1x Swift Fox (candidate), 1x Wolf Spider (owned)
+3. 88.4% [86.6%, 90.2%], 14 copies from the optimum: 5x Pseudoscorpion (owned), 2x Giant Clam (owned), 1x Alligator Gar, 1x Cone Snail (owned), 1x Crown-of-thorns Star (owned), 1x Forager Ant (owned), 1x Cave Crayfish (owned), 1x House Cat (owned), 1x Otter Kit (owned), 1x Parrotfish (owned), 1x Pincushion Urchin (owned), 1x Gnat (owned), 1x Grey Squirrel (owned), 1x Shell-drop Gull (owned), 1x Swamp Rabbit (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 0 | - | 42.9% (-50) | 48.2% (-12) | 64.3% (+102) |
+| 1 | 57.1% (+50) | - | 54.5% (+31) | 67% (+123) |
+| 2 | 51.8% (+12) | 45.5% (-31) | - | 65.2% (+109) |
+| 3 | 35.7% (-102) | 33% (-123) | 34.8% (-109) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 842 (237 to 842; a 100% head-to-head is shown as "≥", the games could not tell more); as your deck they score 33 to 70.1 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 9-1 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 22.8% | 70.1 ±3.9 | 90% |
+| 9-2 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 29% | 64 ±4.1 | 84% |
+| 9-3 skirmish's deck | 96.9% [89.3%-99.1%] | 597 [369, 824] | 54.2% | 39 ±4.5 | 78% |
+| 9-4 skirmish's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 33.7% | 59.6 ±4.5 | 72% |
+| 9-5 elite's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 25.5% | 67.4 ±3.9 | 66% |
+| 9-6 elite's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 34.7% | 58.3 ±4.2 | 60% |
+| 9-7 miniboss's deck | 79.7% [68.3%-87.7%] | 237 [133, 342] | 61.6% | 33 ±4.2 | 40% |
+| reference starter deck under 9-1's field | 95.3% [87.1%-98.4%] | 523 [332, 715] | 65.9% | 27.5 ±4.1 | - |
+| reference deck (Map 13) under 9-2's field | 75% [63.2%-84%] | 191 [94, 288] | 79.5% | 15.5 ±3.8 | - |
+| expected player deck (expectedPlayerDeck) under 9-3's field | 92.2% [83%-96.6%] | 429 [275, 582] | 47.3% | 46.3 ±4.3 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 9-1 skirmish | 100% [94.3%-100%] | 90% |
+| 9-2 skirmish | 100% [94.3%-100%] | 84% |
+| 9-3 skirmish | 93.8% [85%-97.5%] | 78% |
+| 9-4 skirmish | 96.9% [89.3%-99.1%] | 72% |
+| 9-5 elite | 98.4% [91.7%-99.7%] | 66% |
+| 9-6 elite | 96.9% [89.3%-99.1%] | 60% |
+| 9-7 miniboss | 68.8% [56.6%-78.8%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:9-1 @ 9-1: aiGuardLethal, phase cycle, saltMap, tide, wet | 100% | 100% | +0 [0, 0] |
+| fight:9-2 @ 9-2: aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, terrain Coral Shelf T1, wet | 100% | 100% | +0 [0, 0] |
+| fight:9-3 @ 9-3: aiGuardLethal, field fog, phase cycle, saltMap, terrain Coral Shelf T1, tide, wet | 96.9% | 98.4% | -1.6 [-6.8, 3.7] |
+| fight:9-4 @ 9-4: aiGuardLethal, boon risingTide, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, terrain Coral Shelf T1, tide, wet | 95.3% | 100% | -4.7 [-9.9, 0.5] |
+| fight:9-5 @ 9-5: aiGuardLethal, phase cycle, saltMap, swampFever 25, tangledRoots, tangledRootsAs mangroveRoots, terrain Coral Shelf T2 (Thorns 1), wet | 100% | 100% | +0 [0, 0] |
+| fight:9-6 @ 9-6: aiGuardLethal, field fog, phase cycle, saltMap, swampFever 25, terrain Coral Shelf T2 (Thorns 1), wet | 100% | 100% | +0 [0, 0] |
+| fight:9-7 @ 9-7: aiGuardLethal, field fog, highTide, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, terrain Coral Shelf T2 (Thorns 1), tide, wet | 79.7% | 96.9% | -17.2 [-27.9, -6.4] |
+| ref:starter @ 9-1: aiGuardLethal, phase cycle, saltMap, tide, wet | 95.3% | 93.8% | +1.6 [-6.3, 9.4] |
+| ref:road13 @ 9-2: aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, terrain Coral Shelf T1, wet | 75% | 70.3% | +4.7 [-10.7, 20.1] |
+| ref:expected @ 9-3: aiGuardLethal, field fog, phase cycle, saltMap, terrain Coral Shelf T1, tide, wet | 92.2% | 98.4% | -6.2 [-13.5, 1] |
+
+## Map 14: The Sea Grotto (`m2`), your level 1
+
+- Throughput: 27078 games in 292.9 s = **92.4 games/s** (2 workers). Search: ga, budget 16000 games (12060 map cards, 2 generations, 2 restarts; 6090 with the candidates). Reproduce: `node tools/opt/deckopt.js --map m2 --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 243 cards (20 map cards + 223 owned by then); phase 2 245 (+2 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 55 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, amber-cicada, anaconda-coil, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **2** (score >= 1, lowered from 3 to reach 2). Map: biome river (kin mangrove, swamp), terrain types Pond, River, field aiGuardLethal, bossGimmick, dark, permaTide, permaTideAs, phase:off, rapids, slippery, tide, wet, unit types Bird 2, Cephalopod 2, Coastal 3, Coral Reef 4, Crustacean 3, Fish 5, Ocean 7, Pond 2, skill families armor 2, cleave 3, guard 2, tide 9.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+| Lovebird | common | Map 14 | 1 | type Bird (2 map cards) |
+| Monitor Rambler | uncommon | Map 14 | 1 | armor skills (2 map cards) |
+
+Excluded: a later fight's showcased card 2; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 153; map rule: not obtainable (not in the progression plan or an earlier map's cards) 421; map rule: over the map's rarity cap (veryrare) 66; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 14.
+
+- **Optimum (map cards)**: score 84.4% [82.4%, 86.5%], mirror 87.2%, road 76.3%: 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 2x Mudskipper (owned), 1x Clouded Yellow (owned), 1x Conch, 1x Duck Paddler, 1x Fiddler Crab Swarm (owned), 1x Guano Beetle (owned), 1x House Cat (owned), 1x Moray Eel, 1x Muskrat (owned), 1x Eastern Newt (owned), 1x Tide Pool Crab (owned)
+- **Optimum (map cards + candidates)**: score 86.5% (+2.1 pts): 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 3x Lovebird (candidate), 2x Fiddler Crab Swarm (owned), 2x Mudskipper (owned), 1x Clouded Yellow (owned), 1x Conch, 1x The Drowned Matriarch, 1x Muskrat (owned), 1x Gnat (owned)
+- Best candidate swaps into the map-card optimum: Monitor Rambler x3 +2.3; Lovebird x3 +0.5
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 12 decks the searches ended on): 4
+
+0. 86.5% [84.6%, 88.4%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 3x Lovebird (candidate), 2x Fiddler Crab Swarm (owned), 2x Mudskipper (owned), 1x Clouded Yellow (owned), 1x Conch, 1x The Drowned Matriarch, 1x Muskrat (owned), 1x Gnat (owned)
+1. 86.8% [85%, 88.7%], 6 copies from the optimum: 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 3x Monitor Rambler (candidate), 2x Mudskipper (owned), 1x Clouded Yellow (owned), 1x Conch, 1x Fiddler Crab Swarm (owned), 1x Guano Beetle (owned), 1x House Cat (owned), 1x Muskrat (owned), 1x Eastern Newt (owned)
+2. 86.3% [84.3%, 88.2%], 9 copies from the optimum: 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 2x House Cat (owned), 2x Mudskipper (owned), 1x Clouded Yellow (owned), 1x Courier Pigeon (owned), 1x Black Caiman (owned), 1x Greyplume Fledgling (owned), 1x Herring Gull (owned), 1x Mudflat Godwit (owned), 1x Robin Redbreast (owned), 1x Tasmanian Devil (owned)
+3. 82.2% [80%, 84.3%], 7 copies from the optimum: 5x Pseudoscorpion (owned), 5x Fiddler Crab Swarm (owned), 3x Helmeted Dolphin, 2x Mudskipper (owned), 1x Anhinga (owned), 1x Conch, 1x Farm Dog (owned), 1x Guppy (owned), 1x Common Starfish (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 0 | - | 57.3% (+51) | 50% (+0) | 65.6% (+112) |
+| 1 | 42.7% (-51) | - | 43.8% (-44) | 60.4% (+73) |
+| 2 | 50% (+0) | 56.3% (+44) | - | 62.5% (+89) |
+| 3 | 34.4% (-112) | 39.6% (-73) | 37.5% (-89) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 720 (44 to 842; a 100% head-to-head is shown as "≥", the games could not tell more); as your deck they score 10.3 to 78.2 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 4-1 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 7.1% | 78.2 ±3.2 | 90% |
+| 4-2 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 23% | 62.4 ±4 | 82.5% |
+| 4-3 elite's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 52.1% | 33.6 ±4.4 | 75% |
+| 4-4 elite's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 38.8% | 46.9 ±4.3 | 67.5% |
+| 4-5 miniboss's deck | 56.3% [44.1%-67.7%] | 44 [-41, 129] | 79% | 10.3 ±3.4 | 40% |
+| m2-c1 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 8.8% | 76.5 ±3 | 60% |
+| reference starter deck under 4-1's field | 93.8% [85%-97.5%] | 470 [301, 640] | 46.7% | 39.1 ±4.5 | - |
+| reference deck (Map 14) under 4-2's field | 67.2% [55%-77.4%] | 124 [35, 214] | 72.4% | 15.8 ±4.1 | - |
+| expected player deck (expectedPlayerDeck) under 4-3's field | 93.8% [85%-97.5%] | 470 [301, 640] | 52% | 33.9 ±4.3 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 4-1 skirmish | 96.9% [89.3%-99.1%] | 90% |
+| 4-2 skirmish | 84.4% [73.6%-91.3%] | 82.5% |
+| 4-3 elite | 89.1% [79.1%-94.6%] | 75% |
+| 4-4 elite | 81.3% [70%-88.9%] | 67.5% |
+| 4-5 miniboss | 40.6% [29.5%-52.9%] | 40% |
+| m2-c1 skirmish | 84.4% [73.6%-91.3%] | 60% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:4-1 @ 4-1: aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, rapids, wet | 100% | 100% | +0 [0, 0] |
+| fight:4-2 @ 4-2: aiGuardLethal, dark dark, phase off, terrain Riverbank T1, tide, wet | 98.4% | 100% | -1.6 [-4.6, 1.5] |
+| fight:4-3 @ 4-3: aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, rapids, slippery 30, terrain Riverbank T2 (Inspiring 1), wet | 95.3% | 96.9% | -1.6 [-8.3, 5.1] |
+| fight:4-4 @ 4-4: aiGuardLethal, dark dark, permaTide, permaTideAs seaSurge, phase off, rapids, terrain Riverbank T2 (Inspiring 1), wet | 95.3% | 96.9% | -1.6 [-8.3, 5.1] |
+| fight:4-5 @ 4-5: aiGuardLethal, bossGimmick undertow, permaTide, permaTideAs seaSurge, phase off, rapids, slippery 30, terrain Riverbank T2 (Inspiring 1), wet | 56.3% | 59.4% | -3.1 [-20.2, 14] |
+| fight:m2-c1 @ m2-c1: aiGuardLethal, permaTide, phase off, rapids, terrain Riverbank T1, wet | 100% | 100% | +0 [0, 0] |
+| ref:starter @ 4-1: aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, rapids, wet | 93.8% | 82.8% | +10.9 [0, 21.9] |
+| ref:road14 @ 4-2: aiGuardLethal, dark dark, phase off, terrain Riverbank T1, tide, wet | 67.2% | 56.3% | +10.9 [-5.8, 27.7] |
+| ref:expected @ 4-3: aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, rapids, slippery 30, terrain Riverbank T2 (Inspiring 1), wet | 93.8% | 95.3% | -1.6 [-9.4, 6.3] |
+
+## Map 15: Coral Current (`m7`), your level 1
+
+- Throughput: 31272 games in 326.3 s = **95.8 games/s** (2 workers). Search: ga, budget 16000 games (20076 map cards, 3 generations, 2 restarts; 0 with the candidates). Reproduce: `node tools/opt/deckopt.js --map m7 --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 262 cards (17 map cards + 245 owned by then); phase 2 262 (+0 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 57 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, anaconda-coil, apollo-butterfly, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **0** (score >= 1, lowered from 3 to reach 0). Map: biome reef-ocean (kin coast, mangrove), terrain types Coral Reef, Ocean, field aiGuardLethal, awash, awashCount, permaTide, phase:cycle, rapids, saltMap, thunderstorm, tide, wet, unit types Cnidaria 2, Coastal 3, Coral Reef 9, Crustacean 2, Fish 5, Mangrove 2, Mollusc 4, Ocean 6, skill families armor 4, cleave 5, evasion 3, ranged 2, tide 15.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+
+Excluded: a later fight's showcased card 1; map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22) 1; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 147; map rule: not obtainable (not in the progression plan or an earlier map's cards) 413; map rule: over the map's rarity cap (veryrare) 66; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 13.
+
+- **Optimum (map cards)**: score 91% [89.6%, 92.4%], mirror 94.4%, road 80.7%: 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 1x Acorn Chipmunk (owned), 1x Bear Cub (owned), 1x Cone Snail, 1x Fiddler Crab Swarm (owned), 1x Fleetfoot'd (owned), 1x Orb-weaver Spider (owned), 1x Greyplume Fledgling (owned), 1x Grizzly Vanguard (owned), 1x Hermit Crab (owned), 1x Oystercatcher (owned), 1x Common Carp (owned), 1x Thorn Shrike (owned)
+- With the candidates: no deck beat the map-card optimum.
+- Best candidate swaps into the map-card optimum: -
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 7 decks the searches ended on): 3
+
+0. 91% [89.6%, 92.4%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 3x Helmeted Dolphin, 1x Acorn Chipmunk (owned), 1x Bear Cub (owned), 1x Cone Snail, 1x Fiddler Crab Swarm (owned), 1x Fleetfoot'd (owned), 1x Orb-weaver Spider (owned), 1x Greyplume Fledgling (owned), 1x Grizzly Vanguard (owned), 1x Hermit Crab (owned), 1x Oystercatcher (owned), 1x Common Carp (owned), 1x Thorn Shrike (owned)
+1. 88.9% [87.4%, 90.4%], 10 copies from the optimum: 5x Pseudoscorpion (owned), 5x Fiddler Crab Swarm (owned), 3x Helmeted Dolphin, 2x Mudskipper (owned), 1x Duckling (owned), 1x Field Mouse (owned), 1x Greyplume Fledgling (owned), 1x Peregrine Falcon (owned), 1x Pileated Woodpecker (owned)
+2. 82.1% [80.2%, 83.9%], 12 copies from the optimum: 5x Pseudoscorpion (owned), 5x Fiddler Crab Swarm (owned), 5x Star-nosed Mole (owned), 2x Helmeted Dolphin, 2x Mudskipper (owned), 1x Black Caiman (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | - | 65.3% (+110) | 61.1% (+79) |
+| 1 | 34.7% (-110) | - | 54.9% (+34) |
+| 2 | 38.9% (-79) | 45.1% (-34) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 720 (470 to 842; a 100% head-to-head is shown as "≥", the games could not tell more); as your deck they score 40 to 74.2 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 10-1 skirmish's deck | 93.8% [85%-97.5%] | 470 [301, 640] | 35.4% | 55.4 ±3.9 | 90% |
+| 10-2 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 16.2% | 74.2 ±3.2 | 85.7% |
+| 10-3 skirmish's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 44.5% | 46 ±4 | 81.4% |
+| 10-4 skirmish's deck | 96.9% [89.3%-99.1%] | 597 [369, 824] | 41.7% | 48.9 ±3.9 | 77.1% |
+| 10-5 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 30.2% | 60.2 ±3.7 | 72.9% |
+| 10-6 elite's deck | 98.4% [91.7%-99.7%] | 720 [417, 842] | 39.9% | 50.6 ±4 | 68.6% |
+| 10-7 elite's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 50.6% | 40 ±4.1 | 64.3% |
+| 10-8 elite's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 32.2% | 58.1 ±3.9 | 60% |
+| 10-9 boss's deck | 96.9% [89.3%-99.1%] | 597 [369, 824] | 47.9% | 42.7 ±3.9 | 40% |
+| reference starter deck under 10-1's field | 89.1% [79.1%-94.6%] | 364 [231, 497] | 68.3% | 22.8 ±3.8 | - |
+| reference deck (Map 15) under 10-2's field | 70.3% [58.2%-80.1%] | 150 [58, 242] | 83.1% | 9.3 ±3 | - |
+| expected player deck (expectedPlayerDeck) under 10-3's field | 93.8% [85%-97.5%] | 470 [301, 640] | 65.7% | 25.1 ±3.6 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 10-1 skirmish | 95.3% [87.1%-98.4%] | 90% |
+| 10-2 skirmish | 93.8% [85%-97.5%] | 85.7% |
+| 10-3 skirmish | 84.4% [73.6%-91.3%] | 81.4% |
+| 10-4 skirmish | 90.6% [81%-95.6%] | 77.1% |
+| 10-5 skirmish | 79.7% [68.3%-87.7%] | 72.9% |
+| 10-6 elite | 85.9% [75.4%-92.4%] | 68.6% |
+| 10-7 elite | 78.1% [66.6%-86.5%] | 64.3% |
+| 10-8 elite | 76.6% [64.9%-85.3%] | 60% |
+| 10-9 boss | 42.2% [30.9%-54.4%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:10-1 @ 10-1: aiGuardLethal, awash, phase cycle, saltMap, wet | 93.8% | 96.9% | -3.1 [-10.4, 4.2] |
+| fight:10-2 @ 10-2: aiGuardLethal, permaTide, phase cycle, rapids, saltMap, terrain Coral Shelf T1, wet | 100% | 100% | +0 [0, 0] |
+| fight:10-3 @ 10-3: aiGuardLethal, phase cycle, saltMap, terrain Coral Shelf T1, tide, wet | 98.4% | 98.4% | +0 [-4.3, 4.3] |
+| fight:10-4 @ 10-4: aiGuardLethal, awash, phase cycle, saltMap, terrain Coral Shelf T1, tide, wet | 96.9% | 100% | -3.1 [-7.4, 1.1] |
+| fight:10-5 @ 10-5: aiGuardLethal, permaTide, phase cycle, rapids, saltMap, terrain Coral Shelf T1, thunderstorm 1, wet | 100% | 98.4% | +1.6 [-1.5, 4.6] |
+| fight:10-6 @ 10-6: aiGuardLethal, awash, phase cycle, saltMap, terrain Coral Shelf T2 (Thorns 1), thunderstorm 1, wet | 98.4% | 98.4% | +0 [-4.3, 4.3] |
+| fight:10-7 @ 10-7: aiGuardLethal, phase cycle, saltMap, terrain Coral Shelf T2 (Thorns 1), thunderstorm 1, wet | 95.3% | 96.9% | -1.6 [-8.3, 5.1] |
+| fight:10-8 @ 10-8: aiGuardLethal, awash, permaTide, phase cycle, rapids, saltMap, terrain Coral Shelf T2 (Thorns 1), wet | 100% | 98.4% | +1.6 [-1.5, 4.6] |
+| fight:10-9 @ 10-9: aiGuardLethal, awash, awashCount 2, phase cycle, saltMap, terrain Coral Shelf T3 (Thorns 1), tide, wet | 96.9% | 95.3% | +1.6 [-5.1, 8.3] |
+| ref:starter @ 10-1: aiGuardLethal, awash, phase cycle, saltMap, wet | 89.1% | 85.9% | +3.1 [-8.3, 14.6] |
+| ref:road15 @ 10-2: aiGuardLethal, permaTide, phase cycle, rapids, saltMap, terrain Coral Shelf T1, wet | 70.3% | 43.8% | +26.6 [10, 43.1] |
+| ref:expected @ 10-3: aiGuardLethal, phase cycle, saltMap, terrain Coral Shelf T1, tide, wet | 93.8% | 84.4% | +9.4 [-1.3, 20.1] |
+
+## Map 16: The Long Grass (`ml`), your level 1
+
+- Throughput: 29498 games in 425.9 s = **69.3 games/s** (2 workers). Search: ga, budget 16000 games (12886 map cards, 2 generations, 2 restarts; 7310 with the candidates). Reproduce: `node tools/opt/deckopt.js --map ml --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 276 cards (16 map cards + 260 owned by then); phase 2 277 (+1 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 58 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, anaconda-coil, apollo-butterfly, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **1** (score >= 1, lowered from 3 to reach 1). Map: biome long-grass (kin meadow-forest, village-keep), terrain types Field, Flora, Village, field aiGuardLethal, phase:cycle, phase:day, undergrowth, undergrowthAs, wind, unit types Bird 3, Canid 2, Cervid 2, Deer 2, Equid 3, Field 4, Horse 2, Rodent 2, skill families cleave 5, evasion 3, strike-first 5.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+| Lantern Spark Fly | uncommon | Map 16 | 1 | flying (field wind) |
+
+Excluded: a later fight's showcased card 1; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 143; map rule: not obtainable (not in the progression plan or an earlier map's cards) 402; map rule: over the map's rarity cap (veryrare) 66; met only in later boss fights 1; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 13.
+
+- **Optimum (map cards)**: score 85.9% [83.9%, 87.8%], mirror 85.2%, road 87.9%: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 2x Chafer Grub (owned), 1x Nile Crocodile (owned), 1x Fiddler Crab Swarm (owned), 1x Giant Clam (owned), 1x Giant Water Bug (owned), 1x Peat-cutter Vole (owned), 1x Plains Zebra, 1x Riptide Eel (owned), 1x Swordfish (owned)
+- With the candidates: no deck beat the map-card optimum.
+- Best candidate swaps into the map-card optimum: Lantern Spark Fly x3 -0.1
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 10 decks the searches ended on): 4
+
+0. 85.9% [83.9%, 87.8%], 0 copies from the optimum: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 2x Chafer Grub (owned), 1x Nile Crocodile (owned), 1x Fiddler Crab Swarm (owned), 1x Giant Clam (owned), 1x Giant Water Bug (owned), 1x Peat-cutter Vole (owned), 1x Plains Zebra, 1x Riptide Eel (owned), 1x Swordfish (owned)
+1. 85.6% [83.7%, 87.6%], 7 copies from the optimum: 5x Pseudoscorpion (owned), 4x Plains Zebra, 2x Chafer Grub (owned), 1x Anhinga (owned), 1x Bramble Hoglet (owned), 1x Fen Mink (owned), 1x Fiddler Crab Swarm (owned), 1x Peat-cutter Vole (owned), 1x Proboscis Monkey (owned), 1x Riptide Eel (owned), 1x Star-nosed Mole (owned), 1x Swordfish (owned)
+2. 85.7% [83.8%, 87.6%], 13 copies from the optimum: 4x Pseudoscorpion (owned), 4x Common Swift, 4x Plains Zebra, 2x Star-nosed Mole (owned), 1x Anhinga (owned), 1x Border Collie, 1x Barded Horse, 1x Duckling (owned), 1x Dung Beetle (owned), 1x Green Frog (owned)
+3. 86.9% [85.1%, 88.7%], 10 copies from the optimum: 5x Pseudoscorpion (owned), 5x Star-nosed Mole (owned), 3x Helmeted Dolphin (owned), 2x Common Swift, 1x Burrowing Owl, 1x Field Mouse (owned), 1x Lovebird (owned), 1x Minnow (owned), 1x Slow-worm (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 0 | - | 66.1% (+116) | 49.1% (-6) | 37.5% (-89) |
+| 1 | 33.9% (-116) | - | 44.6% (-37) | 25.9% (-183) |
+| 2 | 50.9% (+6) | 55.4% (+37) | - | 46.4% (-25) |
+| 3 | 62.5% (+89) | 74.1% (+183) | 53.6% (+25) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 470 (163 to 842; a 100% head-to-head is shown as "≥", the games could not tell more); as your deck they score 21.6 to 75.9 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 15-1 skirmish's deck | 100% [94.3%-100%] | ≥842 [489, ∞] | 8.8% | 75.9 ±3.2 | 90% |
+| 15-2 skirmish's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 36.9% | 48.1 ±4.4 | 84% |
+| 15-3 skirmish's deck | 93.8% [85%-97.5%] | 470 [301, 640] | 41% | 44.2 ±4.5 | 78% |
+| 15-4 skirmish's deck | 87.5% [77.2%-93.5%] | 338 [212, 464] | 27.4% | 58.3 ±4.3 | 72% |
+| 15-5 elite's deck | 95.3% [87.1%-98.4%] | 523 [332, 715] | 38.1% | 47 ±4.4 | 66% |
+| 15-6 elite's deck | 92.2% [83%-96.6%] | 429 [275, 582] | 47% | 38.3 ±4.4 | 60% |
+| 15-7 miniboss's deck | 71.9% [59.9%-81.4%] | 163 [69, 257] | 65.3% | 21.6 ±4.2 | 40% |
+| reference starter deck under 15-1's field | 93.8% [85%-97.5%] | 470 [301, 640] | 48.8% | 36.4 ±4.6 | - |
+| reference deck (Map 16) under 15-2's field | 35.9% [25.3%-48.2%] | -100 [-188, -13] | 86.1% | 3.8 ±3.5 | - |
+| expected player deck (expectedPlayerDeck) under 15-3's field | 85.9% [75.4%-92.4%] | 314 [194, 434] | 44.6% | 41.3 ±4.5 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 15-1 skirmish | 100% [94.3%-100%] | 90% |
+| 15-2 skirmish | 95.3% [87.1%-98.4%] | 84% |
+| 15-3 skirmish | 92.2% [83%-96.6%] | 78% |
+| 15-4 skirmish | 90.6% [81%-95.6%] | 72% |
+| 15-5 elite | 85.9% [75.4%-92.4%] | 66% |
+| 15-6 elite | 92.2% [83%-96.6%] | 60% |
+| 15-7 miniboss | 59.4% [47.1%-70.5%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:15-1 @ 15-1: aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass | 100% | 100% | +0 [0, 0] |
+| fight:15-2 @ 15-2: aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy | 95.3% | 98.4% | -3.1 [-9.1, 2.9] |
+| fight:15-3 @ 15-3: aiGuardLethal, phase day, terrain Open Meadow T1 | 93.8% | 93.8% | +0 [-8.4, 8.4] |
+| fight:15-4 @ 15-4: aiGuardLethal, phase cycle, terrain Open Meadow T1, undergrowth, undergrowthAs prairieGrass | 87.5% | 98.4% | -10.9 [-19.6, -2.3] |
+| fight:15-5 @ 15-5: aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), wind windy | 95.3% | 95.3% | +0 [-7.3, 7.3] |
+| fight:15-6 @ 15-6: aiGuardLethal, phase cycle, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind windy | 92.2% | 92.2% | +0 [-9.3, 9.3] |
+| fight:15-7 @ 15-7: aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind gale | 71.9% | 84.4% | -12.5 [-26.7, 1.7] |
+| ref:starter @ 15-1: aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass | 93.8% | 82.8% | +10.9 [0, 21.9] |
+| ref:road16 @ 15-2: aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy | 35.9% | 42.2% | -6.2 [-23.1, 10.6] |
+| ref:expected @ 15-3: aiGuardLethal, phase day, terrain Open Meadow T1 | 85.9% | 98.4% | -12.5 [-21.5, -3.5] |
+
