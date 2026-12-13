@@ -4,7 +4,7 @@ Brief: /home/claude/briefs/consist1.md. Audit: /home/claude/plans/audit1-2026-12
 Branch redesign-1210 in /home/claude/rd-scratch, start HEAD 42e22e579. Commit small, push after each, no force.
 
 ## Resume here
-Next step: item 1 card power of the moved cards (bash tools/skmap2/cardpow_2026_12_13.sh consist1-moved <ids>), then items 3-9.
+Next step: fetch road after (run 49128905802), then tests (smoke, --only set, tests_for_cards), card-matrix, CHANGELOG, report.
 
 ## Steps
 - [x] 1 rewards / obtain maps: applied (plan docs/design/consist1/plan-rewards.json, tool tools/consist1/apply_2026_12_13.js), obtain maps regenerated, 5 budget fits (fixes-consist1); card power pending
@@ -15,7 +15,7 @@ Next step: item 1 card power of the moved cards (bash tools/skmap2/cardpow_2026_
 - [x] 6 skills: hedgerow-shrew on Map 0's list (plan-skills.json; same pack, obtain map 0, no fight changed); Fork left (SKMAP1-2 open)
 - [x] 7 balance data: card-balance.json + 13 rows (node tools/card_balance.js 100 --only, merged; `merged` notes it): 2 ok (chuckwalla 40, green-shield-bug 45), strong common-wasp 71 / firekeeper 61, weak cliff-swallow 34, mud-dauber 31, 7 fossils 21-27 (intended weak: recorded, not tuned); 300-game reads (skmap2/cardpow-consist1-new0-20-300.json): firekeeper 54.1 ok, common-wasp 2/5 67.3 strong (Map 11, in 25-4: flagged, not tuned here). Card power v3 rows: docs/balance/bal25/card-power.json already holds all 13 (SKMAP2's cardpow1), so the 8 the audit missed are there
 - [x] 8 old names: Hedgehog unlock hint 'Clear the Ashen Slopes', the two m3 dragon-scale texts (Ashen Slopes), the mr scale hint (Redwood Giants); no TX key (these strings have no translations); tests/scale-trail re-pointed to the map's current name (it pinned 'Ashen Spurn'): 100/100
-- [ ] 9 hub Biomes tab
+- [x] 9 hub Biomes tab: tools/hub/hub5x_data.py biomes() and skill_premieres() read canonical/map-skills.json by map id (featured skills, list carriers by raw keys) and match BIOME2's lineup by map name (old-order zone headings dropped); hub built (tools/hub/build_hub.py, .hub/ not committed), build.py --check-only: ok; no old names in p-biomes / p-skillprem. Not published
 - [ ] checks, road measure, CHANGELOG, report
 
 ## Notes
