@@ -1966,7 +1966,7 @@
   "pool": [
    "slippery",
    "rain",
-   "fog"
+   "windy"
   ],
   "fights": {
    "65-1": [
@@ -1974,11 +1974,11 @@
     "rain"
    ],
    "65-2": [
-    "fog"
+    "windy"
    ],
    "65-3": [
     "slippery",
-    "fog"
+    "windy"
    ],
    "65-4": [
     "rain"
@@ -1988,7 +1988,7 @@
    ],
    "65-6": [
     "rain",
-    "fog"
+    "windy"
    ]
   },
   "boss": {
@@ -1996,7 +1996,7 @@
    "picks": [
     "slippery",
     "rain",
-    "fog"
+    "windy"
    ],
    "tuned": {}
   }
@@ -2292,39 +2292,39 @@
   "mapId": "msf",
   "name": "The Cenote",
   "pool": [
-   "longNight",
    "misty",
-   "stranglerFig"
+   "stranglerFig",
+   "jungleDusk"
   ],
   "fights": {
    "29-1": [
-    "longNight",
-    "misty"
-   ],
-   "29-2": [
-    "stranglerFig"
-   ],
-   "29-3": [
-    "longNight",
-    "stranglerFig"
-   ],
-   "29-4": [
-    "misty"
-   ],
-   "29-5": [
-    "longNight"
-   ],
-   "29-6": [
     "misty",
     "stranglerFig"
+   ],
+   "29-2": [
+    "jungleDusk"
+   ],
+   "29-3": [
+    "misty",
+    "jungleDusk"
+   ],
+   "29-4": [
+    "stranglerFig"
+   ],
+   "29-5": [
+    "misty"
+   ],
+   "29-6": [
+    "stranglerFig",
+    "jungleDusk"
    ]
   },
   "boss": {
    "node": "29-7",
    "picks": [
-    "longNight",
     "misty",
-    "stranglerFig"
+    "stranglerFig",
+    "jungleDusk"
    ],
    "tuned": {}
   }

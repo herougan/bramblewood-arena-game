@@ -18,7 +18,7 @@ POOLS = {  # mapId: [the map's own field, two of its biome]
  'mtp': ['coveTide', 'slippery', 'midsummer'],    # The Tide Pools: wet rock at low tide
  'msr': ['thunderstorm', 'oceanSwell', 'windy'],  # Storm Reef
  'mcq': ['landslide', 'burrowDust', 'echoes'],    # Copper Quarry
- 'mbs': ['slippery', 'rain', 'fog'],              # The Border Skirmish: a muddy field in the smoke
+ 'mbs': ['slippery', 'rain', 'windy'],            # The Border Skirmish: a muddy, windswept field (rain and fog share the field key; tests/field3)
  'mpc': ['heatwave', 'echoes', 'windy'],          # Painted Canyon: thin shade, echoes that climb
  'mdv': ['heatwave', 'sandstorm', 'mirage'],      # Death Valley
  'mtr': ['quicksand', 'sulphurFumes', 'fog'],     # The Tar Pits
@@ -26,7 +26,7 @@ POOLS = {  # mapId: [the map's own field, two of its biome]
  'mrf': ['fog', 'windy', 'longNight'],            # The Watchtowers: the night watch
  'mkf': ['awash', 'tide', 'twilight'],            # Kelp Forest
  'mdd': ['rain', 'lianas', 'jungleDusk'],         # The Jungle
- 'msf': ['longNight', 'misty', 'stranglerFig'],   # The Cenote
+ 'msf': ['misty', 'stranglerFig', 'jungleDusk'],  # The Cenote (its day / night is off, so no Long Night; tests/field3)
  'mbk': ['sulphurFumes', 'ashy', 'fog'],          # The Broken Siege
  'mfj': ['frozen', 'thinIce', 'windy'],           # The Frozen Fjord
 }
@@ -39,7 +39,7 @@ for k, v in D.items():
     v['name'] = MF[mid]['name']; out[str(MF[mid]['map'])] = v
 for mid, e in MF.items():
     num = str(e['map'])
-    if num in out and out[num]['mapId'] == mid: continue
+    if num in out and out[num]['mapId'] == mid and mid not in POOLS: continue  # a POOLS map is rebuilt from POOLS on every run
     if mid in POOLS:
         keys = NODES[mid]; pool = POOLS[mid]
         fights = OrderedDict((keys[i], [pool[j] for j in PATTERN[i % len(PATTERN)]]) for i in range(len(keys) - 1))

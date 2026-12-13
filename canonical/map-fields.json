@@ -3470,7 +3470,7 @@
    "pool": [
     "slippery",
     "rain",
-    "fog"
+    "windy"
    ],
    "fights": {
     "65-1": {
@@ -3492,13 +3492,12 @@
     },
     "65-2": {
      "fields": [
-      "fog"
+      "windy"
      ],
      "rules": {
-      "field": "fog",
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -3508,14 +3507,13 @@
     "65-3": {
      "fields": [
       "slippery",
-      "fog"
+      "windy"
      ],
      "rules": {
       "slippery": 30,
-      "field": "fog",
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -3555,13 +3553,13 @@
     "65-6": {
      "fields": [
       "rain",
-      "fog"
+      "windy"
      ],
      "rules": {
-      "field": "fog",
+      "field": "rain",
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -3572,15 +3570,15 @@
      "fields": [
       "slippery",
       "rain",
-      "fog"
+      "windy"
      ],
      "tuned": [],
      "rules": {
       "slippery": 30,
-      "field": "fog",
+      "field": "rain",
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -4502,19 +4500,20 @@
    "map": 35,
    "name": "The Cenote",
    "pool": [
-    "longNight",
     "misty",
-    "stranglerFig"
+    "stranglerFig",
+    "jungleDusk"
    ],
    "fights": {
     "29-1": {
      "fields": [
-      "longNight",
-      "misty"
+      "misty",
+      "stranglerFig"
      ],
      "rules": {
-      "phase": "night",
       "misty": true,
+      "tangledRoots": true,
+      "tangledRootsAs": "stranglerFig",
       "dark": false,
       "wind": false,
       "permaTide": false,
@@ -4525,11 +4524,11 @@
     },
     "29-2": {
      "fields": [
-      "stranglerFig"
+      "jungleDusk"
      ],
      "rules": {
-      "tangledRoots": true,
-      "tangledRootsAs": "stranglerFig",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4541,11 +4540,26 @@
     },
     "29-3": {
      "fields": [
-      "longNight",
+      "misty",
+      "jungleDusk"
+     ],
+     "rules": {
+      "misty": true,
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "dark": false,
+      "wind": false,
+      "permaTide": false,
+      "rapids": false,
+      "highTide": false,
+      "tideSpout": false
+     }
+    },
+    "29-4": {
+     "fields": [
       "stranglerFig"
      ],
      "rules": {
-      "phase": "night",
       "tangledRoots": true,
       "tangledRootsAs": "stranglerFig",
       "misty": false,
@@ -4557,7 +4571,7 @@
       "tideSpout": false
      }
     },
-    "29-4": {
+    "29-5": {
      "fields": [
       "misty"
      ],
@@ -4571,30 +4585,17 @@
       "tideSpout": false
      }
     },
-    "29-5": {
-     "fields": [
-      "longNight"
-     ],
-     "rules": {
-      "phase": "night",
-      "misty": false,
-      "dark": false,
-      "wind": false,
-      "permaTide": false,
-      "rapids": false,
-      "highTide": false,
-      "tideSpout": false
-     }
-    },
     "29-6": {
      "fields": [
-      "misty",
-      "stranglerFig"
+      "stranglerFig",
+      "jungleDusk"
      ],
      "rules": {
-      "misty": true,
       "tangledRoots": true,
       "tangledRootsAs": "stranglerFig",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
+      "misty": false,
       "dark": false,
       "wind": false,
       "permaTide": false,
@@ -4605,16 +4606,17 @@
     },
     "29-7": {
      "fields": [
-      "longNight",
       "misty",
-      "stranglerFig"
+      "stranglerFig",
+      "jungleDusk"
      ],
      "tuned": [],
      "rules": {
-      "phase": "night",
       "misty": true,
       "tangledRoots": true,
       "tangledRootsAs": "stranglerFig",
+      "twilight": true,
+      "twilightAs": "jungleDusk",
       "dark": false,
       "wind": false,
       "permaTide": false,
