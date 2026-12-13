@@ -1,3 +1,6 @@
+## 2026-12-13 Package IMPORT2 (ART29 portraits)
+- 12 portraits imported (PixelLab, picked variant per card; prompts in `tools/art/art29_import_2026_12_13.py` and `art/cards/<id>.prompt.txt`): Common Wasp, Chuckwalla Waterbearer, Collared Lizard Firekeeper, Cliff Swallow, Mud Dauber Wasp, Sabretooth, Dire Wolf, Trilobite, Ammonite, Raptor, Megalodon and Mammoth fossils. Smoke 7/7; art/codex/portrait/integrity set 8 passed, 1 cached.
+
 ## 2026-12-13 Package VFXFIX1 (Bludgeon gets a look)
 - Bludgeon's blow now wheels 🔨 round the target and shakes it (`SkillFX.stunStars`, as Stagger; no new look), then the existing "−1⚔ · broken" float. Catalogue row, Effects Lab `st-bludgeon-hit`; fixes the VFXC test's word-only check.
 
