@@ -65,7 +65,7 @@ const before = ['canonical/cards.json', 'canonical/map-pools.json', 'arena_app.j
 let out = ''; try{ out = cp.execFileSync('node', [path.join(ROOT, 'tools/content9/answers_2026_11_03.js'), '--json'], {encoding: 'utf8', maxBuffer: 1 << 26}); }catch(e){ ok(false, '4. the checker runs: ' + e.message); }
 let rows = []; try{ rows = JSON.parse(out); }catch(e){ ok(false, '4. the checker prints JSON'); }
 // 2026-11-30 (MAPORDER1-B, MAPORDER2): the main maps run to 42 (Reserved 24, 37-40 have no row); the Goldfeather Siege is Map 41, the Glass Dunes Map 19
-ok(rows.length >= 38 && rows[0].map === 0 && rows.some(r=> r.map === 42) && !rows.some(r=> r.map === 24), `4. the checker covers Maps 0-42, Reserved slots aside (${rows.length})`);
+ok(rows.length >= 38 && rows[0].map === 0 && rows.some(r=> r.map === 42) && !rows.some(r=> r.map === 57) /* 2026-12-13 (MAPS3): Map 24 is The Scout Camp now; the Reserved slots are 57-62 */, `4. the checker covers Maps 0-42, Reserved slots aside (${rows.length})`);
 ok(rows.every(r=> r.threats.every(t=> ['answered', 'carried only', 'GAP', 'no keyword answer'].includes(t.status))), '4. every threat has a status');
 { const r23 = rows.find(r=> r.map === 41); ok(r23 && r23.threats.some(t=> t.key === 'arrowSlits'), '4. Map 41 (the Goldfeather Siege) lists its Arrow Slits'); }
 { const r18 = rows.find(r=> r.map === 19); ok(r18 && r18.threats.some(t=> t.key === 'quicksand' && t.status === 'answered'), '4. Map 19 (the Glass Dunes): Quicksand found and answered (Flyers)'); }

@@ -496,6 +496,18 @@
    "mlb": "caves",
    "m23": "village-keep",
    "m24": "village-keep",
+   "mfs": "tundra-ice",
+   "mtp": "coast",
+   "msr": "reef-ocean",
+   "mcq": "caves",
+   "mbs": "village-keep",
+   "mpc": "desert-glass",
+   "mdv": "desert-glass",
+   "mtr": "swamp",
+   "mbc": "desert-glass",
+   "mkf": "mangrove",
+   "mbk": "village-keep",
+   "mfj": "tundra-ice",
    "mtg": "meadow-forest",
    "mcm": "village-keep",
    "mrf": "village-keep",
@@ -852,7 +864,7 @@
   {
    "id": "mtg",
    "no": 11,
-   "name": "Tranquil Glade",
+   "name": "Windfall Orchard",
    "sub": false,
    "parent": null,
    "biome": "meadow-forest"
@@ -860,7 +872,7 @@
   {
    "id": "mr",
    "no": 12,
-   "name": "The Redwood Deep",
+   "name": "Redwood Giants",
    "sub": false,
    "parent": null,
    "biome": "redwood"
@@ -938,113 +950,113 @@
    "biome": "taiga"
   },
   {
-   "id": "m6",
+   "id": "mfs",
    "no": 22,
-   "name": "Wolfsbane Tundra",
+   "name": "Frostbitten Shore",
    "sub": false,
    "parent": null,
    "biome": "tundra-ice"
   },
   {
-   "id": "mi",
+   "id": "mtp",
    "no": 23,
-   "name": "The Ice Hollow",
+   "name": "The Tide Pools",
    "sub": false,
    "parent": null,
-   "biome": "tundra-ice"
+   "biome": "coast"
   },
   {
    "id": "mif",
-   "no": 22,
+   "no": 43,
    "name": "The Ice Floes",
    "sub": true,
    "parent": "m6",
    "biome": "tundra-ice"
   },
   {
-   "id": "m22",
-   "no": 24,
-   "name": "Rimefire Springs",
-   "sub": false,
-   "parent": null,
-   "biome": "volcanic-ash"
-  },
-  {
-   "id": "m10",
-   "no": 25,
-   "name": "Eyrie Heights",
-   "sub": false,
-   "parent": null,
-   "biome": "mountain-sky"
-  },
-  {
    "id": "mv",
+   "no": 24,
+   "name": "The Scout Camp",
+   "sub": false,
+   "parent": null,
+   "biome": "mountain-sky"
+  },
+  {
+   "id": "msr",
+   "no": 25,
+   "name": "Storm Reef",
+   "sub": false,
+   "parent": null,
+   "biome": "reef-ocean"
+  },
+  {
+   "id": "mcq",
    "no": 26,
-   "name": "Edelweiss Meadow",
+   "name": "Copper Quarry",
    "sub": false,
    "parent": null,
-   "biome": "mountain-sky"
+   "biome": "caves"
   },
   {
-   "id": "m21",
+   "id": "mbs",
    "no": 27,
-   "name": "The Quiet Summit",
-   "sub": false,
-   "parent": null,
-   "biome": "mountain-sky"
-  },
-  {
-   "id": "mbb",
-   "no": 28,
-   "name": "Bamboo Forest",
-   "sub": false,
-   "parent": null,
-   "biome": "jungle"
-  },
-  {
-   "id": "mcm",
-   "no": 29,
-   "name": "The Caravan Market",
+   "name": "The Border Skirmish",
    "sub": false,
    "parent": null,
    "biome": "village-keep"
+  },
+  {
+   "id": "mpc",
+   "no": 28,
+   "name": "Painted Canyon",
+   "sub": false,
+   "parent": null,
+   "biome": "desert-glass"
+  },
+  {
+   "id": "mdv",
+   "no": 29,
+   "name": "Death Valley",
+   "sub": false,
+   "parent": null,
+   "biome": "desert-glass"
+  },
+  {
+   "id": "mtr",
+   "no": 30,
+   "name": "The Tar Pits",
+   "sub": false,
+   "parent": null,
+   "biome": "swamp"
+  },
+  {
+   "id": "mbc",
+   "no": 31,
+   "name": "Bone Canyon",
+   "sub": false,
+   "parent": null,
+   "biome": "desert-glass"
   },
   {
    "id": "mrf",
-   "no": 30,
-   "name": "The River Fort",
+   "no": 32,
+   "name": "The Watchtowers",
    "sub": false,
    "parent": null,
    "biome": "village-keep"
   },
   {
-   "id": "mo",
-   "no": 31,
-   "name": "The Old Bramble",
-   "sub": false,
-   "parent": null,
-   "biome": "meadow-forest"
-  },
-  {
-   "id": "mwg",
-   "no": 32,
-   "name": "Waterfall Gorge",
-   "sub": false,
-   "parent": null,
-   "biome": "river"
-  },
-  {
-   "id": "mjr",
+   "id": "mkf",
    "no": 33,
-   "name": "Jungle River",
+   "name": "Kelp Forest",
    "sub": false,
    "parent": null,
-   "biome": "jungle"
+   "biome": "mangrove"
   },
   {
    "id": "mdd",
    "no": 34,
-   "name": "Deep Jungle: Dusk",
+   "name": "The Jungle",
    "sub": false,
    "parent": null,
    "biome": "jungle"
@@ -1052,18 +1064,18 @@
   {
    "id": "msf",
    "no": 35,
-   "name": "The Strangler Fig",
+   "name": "The Cenote",
    "sub": false,
    "parent": null,
    "biome": "jungle"
   },
   {
-   "id": "msn",
+   "id": "mbk",
    "no": 36,
-   "name": "Storm Night",
+   "name": "The Broken Siege",
    "sub": false,
    "parent": null,
-   "biome": "jungle"
+   "biome": "village-keep"
   },
   {
    "id": "mn",
@@ -1082,25 +1094,25 @@
    "biome": "reef-ocean"
   },
   {
-   "id": "m3",
+   "id": "mfj",
    "no": 37,
-   "name": "Ashen Spurn",
+   "name": "The Frozen Fjord",
    "sub": false,
    "parent": null,
-   "biome": "volcanic-ash"
+   "biome": "tundra-ice"
   },
   {
-   "id": "m9",
+   "id": "m21",
    "no": 38,
-   "name": "The Basalt Steps",
+   "name": "The Frozen Crown",
    "sub": false,
    "parent": null,
-   "biome": "volcanic-ash"
+   "biome": "mountain-sky"
   },
   {
-   "id": "me",
+   "id": "m3",
    "no": 39,
-   "name": "Eye of the Volcano",
+   "name": "Ashen Slopes",
    "sub": false,
    "parent": null,
    "biome": "volcanic-ash"
@@ -1130,12 +1142,60 @@
    "biome": "village-keep"
   },
   {
-   "id": "mj",
+   "id": "m6",
    "no": 43,
-   "name": "The Open Blue",
+   "name": "Wolfsbane Tundra",
    "sub": false,
    "parent": null,
-   "biome": "reef-ocean"
+   "biome": "tundra-ice"
+  },
+  {
+   "id": "mi",
+   "no": 44,
+   "name": "The Ice Hollow",
+   "sub": false,
+   "parent": null,
+   "biome": "tundra-ice"
+  },
+  {
+   "id": "m22",
+   "no": 45,
+   "name": "Rimefire Springs",
+   "sub": false,
+   "parent": null,
+   "biome": "volcanic-ash"
+  },
+  {
+   "id": "m10",
+   "no": 46,
+   "name": "Eyrie Heights",
+   "sub": false,
+   "parent": null,
+   "biome": "mountain-sky"
+  },
+  {
+   "id": "mbb",
+   "no": 47,
+   "name": "Bamboo Forest",
+   "sub": false,
+   "parent": null,
+   "biome": "jungle"
+  },
+  {
+   "id": "mcm",
+   "no": 48,
+   "name": "The Caravan Market",
+   "sub": false,
+   "parent": null,
+   "biome": "village-keep"
+  },
+  {
+   "id": "mo",
+   "no": 49,
+   "name": "The Old Bramble",
+   "sub": false,
+   "parent": null,
+   "biome": "meadow-forest"
   },
   {
    "id": "tw",
@@ -1144,6 +1204,54 @@
    "sub": false,
    "parent": null,
    "biome": "cliffs"
+  },
+  {
+   "id": "mwg",
+   "no": 51,
+   "name": "Waterfall Gorge",
+   "sub": false,
+   "parent": null,
+   "biome": "river"
+  },
+  {
+   "id": "mjr",
+   "no": 52,
+   "name": "Jungle River",
+   "sub": false,
+   "parent": null,
+   "biome": "jungle"
+  },
+  {
+   "id": "msn",
+   "no": 53,
+   "name": "Storm Night",
+   "sub": false,
+   "parent": null,
+   "biome": "jungle"
+  },
+  {
+   "id": "m9",
+   "no": 54,
+   "name": "The Basalt Steps",
+   "sub": false,
+   "parent": null,
+   "biome": "volcanic-ash"
+  },
+  {
+   "id": "me",
+   "no": 55,
+   "name": "Eye of the Volcano",
+   "sub": false,
+   "parent": null,
+   "biome": "volcanic-ash"
+  },
+  {
+   "id": "mj",
+   "no": 56,
+   "name": "The Open Blue",
+   "sub": false,
+   "parent": null,
+   "biome": "reef-ocean"
   },
   {
    "id": "mtut",
@@ -1203,7 +1311,7 @@
   },
   {
    "id": "muc",
-   "no": 25,
+   "no": 46,
    "name": "The Undercroft",
    "sub": true,
    "parent": "m10",
@@ -1230,19 +1338,19 @@
    "river": 106,
    "meadow-forest": 170,
    "reef-ocean": 71,
-   "desert-glass": 31,
+   "desert-glass": 33,
    "mountain-sky": 54,
-   "taiga": 19,
-   "village-keep": 45,
+   "taiga": 18,
+   "village-keep": 46,
    "jungle": 39,
    "redwood": 13,
    "maze-briar": 15,
    "fungal": 8,
    "volcanic-ash": 75,
    "coast": 39,
-   "caves": 53,
+   "caves": 54,
    "swamp": 70,
-   "long-grass": 13,
+   "long-grass": 10,
    "tundra-ice": 41,
    "cliffs": 49,
    "savanna": 29,
@@ -1546,7 +1654,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -1787,8 +1895,9 @@
     "fights": {
      "md": 12,
      "mpd": 4,
-     "mcm": 7,
+     "mpc": 8,
      "m3": 2,
+     "mcm": 7,
      "mtut": 2,
      "muc": 1
     }
@@ -1817,7 +1926,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 39,
    "body": {
     "cost": 3,
     "wait": 5,
@@ -1845,8 +1954,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m10": 17,
      "m3": 2,
+     "m10": 17,
      "muc": 12
     }
    },
@@ -2260,7 +2369,7 @@
    "faction": "beasts",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -2354,6 +2463,15 @@
     "home": [],
     "fights": {
      "mt": 17,
+     "mfs": 3,
+     "msr": 3,
+     "mcq": 6,
+     "mbs": 6,
+     "mpc": 3,
+     "mdv": 6,
+     "mtr": 3,
+     "mbk": 6,
+     "mfj": 6,
      "m21": 3
     }
    },
@@ -2381,7 +2499,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -2501,7 +2619,7 @@
    "faction": "dogs-cats",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -2550,7 +2668,7 @@
    "faction": "dogs-cats",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -3158,7 +3276,7 @@
    "faction": "wild",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -4079,7 +4197,7 @@
    "faction": "road-folk",
    "size": "small",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -4132,7 +4250,7 @@
    "faction": "road-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -4325,6 +4443,7 @@
      "mw": 17,
      "m8": 10,
      "m5": 3,
+     "mtr": 14,
      "m11": 2,
      "ms": 8,
      "mm": 5
@@ -4460,7 +4579,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 28,
+   "firstMap": 47,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -4519,7 +4638,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -4850,7 +4969,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 28,
+   "firstMap": 47,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -4952,7 +5071,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -5056,7 +5175,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 24,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -5086,9 +5205,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m10": 4,
      "mv": 12,
-     "m21": 1
+     "m21": 1,
+     "m10": 4
     }
    },
    "source": "pack",
@@ -5115,7 +5234,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 28,
+   "firstMap": 47,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -5350,6 +5469,14 @@
      "mr": 16,
      "m5": 1,
      "mt": 10,
+     "mfs": 6,
+     "msr": 3,
+     "mcq": 6,
+     "mbs": 6,
+     "mpc": 6,
+     "mdv": 6,
+     "mbk": 10,
+     "mfj": 10,
      "muc": 9
     }
    },
@@ -5619,9 +5746,17 @@
     "fights": {
      "mr": 2,
      "ml": 6,
-     "m6": 5,
+     "mfs": 5,
      "mif": 4,
+     "msr": 3,
+     "mcq": 3,
+     "mbs": 3,
+     "mdv": 3,
+     "mbc": 6,
+     "mbk": 3,
+     "mfj": 3,
      "m24": 14,
+     "m6": 5,
      "muc": 5
     }
    },
@@ -5704,7 +5839,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -5747,7 +5882,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "long-grass"
+    "desert-glass"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -5780,12 +5915,20 @@
     "home": [],
     "fights": {
      "ml": 15,
+     "mfs": 7,
+     "msr": 3,
+     "mcq": 7,
+     "mbs": 7,
+     "mdv": 7,
+     "mbc": 15,
+     "mbk": 7,
+     "mfj": 7,
      "muc": 8
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on long-grass",
+    "biome": "fights mostly on desert-glass",
     "family": "species Canid",
     "faction": "hunter type / name"
    }
@@ -5835,6 +5978,7 @@
     "home": [],
     "fights": {
      "mp": 4,
+     "mtp": 4,
      "mrf": 9
     }
    },
@@ -5936,6 +6080,7 @@
     ],
     "fights": {
      "mp": 11,
+     "mtp": 11,
      "m23": 1,
      "m24": 4
     }
@@ -5993,7 +6138,8 @@
      "mp"
     ],
     "fights": {
-     "mp": 1
+     "mp": 1,
+     "mtp": 1
     }
    },
    "source": "map",
@@ -6011,7 +6157,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "long-grass"
+    "desert-glass"
    ],
    "family": "reptile",
    "sub": "Reptile",
@@ -6047,12 +6193,20 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 16
+     "ml": 16,
+     "mfs": 11,
+     "msr": 3,
+     "mcq": 7,
+     "mbs": 7,
+     "mdv": 7,
+     "mbc": 13,
+     "mbk": 7,
+     "mfj": 7
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on long-grass",
+    "biome": "fights mostly on desert-glass",
     "family": "species Reptile",
     "faction": "hunter type / name"
    }
@@ -6673,7 +6827,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -6749,6 +6903,14 @@
     "home": [],
     "fights": {
      "ml": 17,
+     "mfs": 10,
+     "msr": 3,
+     "mcq": 10,
+     "mbs": 10,
+     "mdv": 10,
+     "mbc": 14,
+     "mbk": 10,
+     "mfj": 10,
      "m6": 1,
      "muc": 11
     }
@@ -6767,8 +6929,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "long-grass",
-    "volcanic-ash"
+    "long-grass"
    ],
    "family": "mammal",
    "sub": "Equid",
@@ -6805,15 +6966,22 @@
     "home": [],
     "fights": {
      "ml": 3,
-     "m6": 1,
+     "mfs": 3,
+     "mcq": 1,
+     "mbs": 1,
+     "mdv": 1,
+     "mbc": 3,
+     "mbk": 1,
+     "mfj": 1,
      "m11": 6,
+     "m6": 1,
      "mx": 3,
      "muc": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Horse; fights mostly on volcanic-ash",
+    "biome": "type Horse",
     "family": "species Equid",
     "faction": "default"
    }
@@ -6970,6 +7138,7 @@
     "fights": {
      "mw": 1,
      "mu": 10,
+     "mtr": 1,
      "muc": 4
     }
    },
@@ -7305,7 +7474,7 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "long-grass"
+    "caves"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -7347,12 +7516,20 @@
     "fights": {
      "ml": 13,
      "mt": 1,
+     "mfs": 6,
+     "mcq": 4,
+     "mbs": 4,
+     "mpc": 1,
+     "mdv": 4,
+     "mbc": 11,
+     "mbk": 4,
+     "mfj": 4,
      "muc": 12
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on long-grass",
+    "biome": "fights mostly on caves",
     "family": "species Bird",
     "faction": "default"
    }
@@ -7467,6 +7644,7 @@
     "fights": {
      "md": 12,
      "mpd": 2,
+     "mpc": 4,
      "m11": 2,
      "muc": 12
     }
@@ -7889,6 +8067,7 @@
     ],
     "fights": {
      "mc": 3,
+     "msr": 3,
      "mtut": 2
     }
    },
@@ -7954,6 +8133,7 @@
     ],
     "fights": {
      "mc": 1,
+     "msr": 1,
      "muc": 1
     }
    },
@@ -8588,7 +8768,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -8850,8 +9030,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "savanna",
-    "long-grass"
+    "savanna"
    ],
    "family": "mammal",
    "sub": "Equid",
@@ -8889,13 +9068,20 @@
     "fights": {
      "ml": 19,
      "m5": 1,
+     "mfs": 11,
+     "mcq": 8,
+     "mbs": 8,
+     "mdv": 8,
+     "mbc": 19,
+     "mbk": 8,
+     "mfj": 8,
      "muc": 12
     }
    },
    "source": "pack",
    "enemyOnly": true,
    "why": {
-    "biome": "type Savanna; fights mostly on long-grass",
+    "biome": "type Savanna",
     "family": "species Equid",
     "faction": "default"
    }
@@ -9024,7 +9210,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 23,
+   "firstMap": 44,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -9082,7 +9268,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -9241,7 +9427,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -9738,9 +9924,10 @@
     "home": [],
     "fights": {
      "mc": 15,
-     "m10": 19,
      "mv": 1,
+     "msr": 11,
      "m21": 3,
+     "m10": 19,
      "m9": 3,
      "muc": 18
     }
@@ -9794,6 +9981,7 @@
     ],
     "fights": {
      "mw": 9,
+     "mtr": 9,
      "ms": 5,
      "mm": 150
     }
@@ -9851,6 +10039,7 @@
     "fights": {
      "mw": 13,
      "m8": 2,
+     "mtr": 9,
      "m10": 4,
      "ms": 5,
      "mm": 10
@@ -9933,7 +10122,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 37,
+   "firstMap": 39,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -10012,6 +10201,7 @@
      "mw": 12,
      "m8": 4,
      "mu": 3,
+     "mtr": 8,
      "ms": 4
     }
    },
@@ -10178,9 +10368,9 @@
     "fights": {
      "m4": 29,
      "mn": 2,
+     "m11": 4,
      "m9": 3,
      "me": 5,
-     "m11": 4,
      "muc": 12
     }
    },
@@ -10265,7 +10455,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 40,
    "body": {
     "cost": 3,
     "wait": 2,
@@ -10292,8 +10482,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "me": 11,
-     "m11": 26
+     "m11": 26,
+     "me": 11
     }
    },
    "source": "pack",
@@ -10320,7 +10510,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -10399,8 +10589,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "me": 3,
      "m11": 3,
+     "me": 3,
      "mtut": 1
     }
    },
@@ -10457,9 +10647,9 @@
     "fights": {
      "md": 1,
      "m3": 13,
+     "m11": 4,
      "m9": 7,
      "me": 6,
-     "m11": 4,
      "mx": 6,
      "muc": 12
     }
@@ -10625,7 +10815,13 @@
      "mt"
     ],
     "fights": {
-     "mt": 1
+     "mt": 1,
+     "mcq": 1,
+     "mbs": 1,
+     "mdv": 1,
+     "mtr": 1,
+     "mbk": 1,
+     "mfj": 1
     }
    },
    "source": "map",
@@ -10707,7 +10903,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 39,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -10730,8 +10926,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 19,
      "m3": 4,
+     "m6": 19,
      "muc": 2
     }
    },
@@ -10786,6 +10982,14 @@
     "home": [],
     "fights": {
      "mt": 15,
+     "mfs": 8,
+     "msr": 4,
+     "mcq": 8,
+     "mbs": 8,
+     "mpc": 8,
+     "mdv": 8,
+     "mbk": 12,
+     "mfj": 12,
      "m6": 9,
      "muc": 12
     }
@@ -10954,6 +11158,7 @@
     "fights": {
      "mb": 7,
      "mc": 2,
+     "msr": 1,
      "mtut": 2,
      "mg": 10,
      "muc": 4
@@ -11015,8 +11220,8 @@
     "home": [],
     "fights": {
      "m7": 14,
-     "mi": 1,
      "mjd": 1,
+     "mi": 1,
      "mj": 2,
      "muc": 6
     }
@@ -11178,6 +11383,7 @@
     "home": [],
     "fights": {
      "mk": 6,
+     "mkf": 6,
      "muc": 6
     }
    },
@@ -11233,6 +11439,7 @@
     "home": [],
     "fights": {
      "mk": 14,
+     "mkf": 14,
      "muc": 9
     }
    },
@@ -11348,7 +11555,15 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 1
+     "mk": 1,
+     "mfs": 1,
+     "mcq": 1,
+     "mbs": 1,
+     "mpc": 1,
+     "mdv": 1,
+     "mtr": 1,
+     "mbc": 1,
+     "mkf": 1
     }
    },
    "source": "pack",
@@ -11376,7 +11591,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -11402,8 +11617,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m10": 4,
-     "mv": 7
+     "mv": 7,
+     "m10": 4
     }
    },
    "source": "pack",
@@ -11430,7 +11645,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -11651,7 +11866,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -11928,7 +12143,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -11986,7 +12201,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -12035,7 +12250,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -12126,6 +12341,7 @@
     "fights": {
      "md": 14,
      "mpd": 16,
+     "mpc": 6,
      "m3": 2,
      "muc": 12
     }
@@ -12182,7 +12398,8 @@
      "md"
     ],
     "fights": {
-     "md": 5
+     "md": 5,
+     "mpc": 5
     }
    },
    "source": "map",
@@ -12317,7 +12534,7 @@
    "faction": "supporting-folk",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 28,
+   "firstMap": 47,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -12367,7 +12584,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 39,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -12526,7 +12743,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -12634,7 +12851,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -12707,7 +12924,8 @@
     "fights": {
      "mf": 16,
      "mq": 1,
-     "mc": 1
+     "mc": 1,
+     "msr": 1
     }
    },
    "source": "pack",
@@ -13049,7 +13267,7 @@
    "faction": "otters",
    "size": "small",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -13515,7 +13733,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -13688,7 +13906,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 39,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -13712,9 +13930,9 @@
     "home": [],
     "fights": {
      "m3": 15,
+     "m11": 22,
      "m9": 1,
      "me": 4,
-     "m11": 22,
      "mx": 8,
      "muc": 4
     }
@@ -14078,7 +14296,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 38,
    "body": {
     "cost": 3,
     "wait": 1,
@@ -14103,11 +14321,11 @@
    "maps": {
     "home": [],
     "fights": {
+     "mif": 2,
+     "m21": 19,
      "m6": 24,
      "mi": 19,
-     "mif": 2,
      "m22": 3,
-     "m21": 19,
      "muc": 12
     }
    },
@@ -14136,7 +14354,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 40,
    "body": {
     "cost": 2,
     "wait": 0,
@@ -14171,8 +14389,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m10": 16,
-     "m11": 1
+     "m11": 1,
+     "m10": 16
     }
    },
    "source": "pack",
@@ -14201,7 +14419,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 52,
    "body": {
     "cost": 2,
     "wait": 0,
@@ -14262,7 +14480,7 @@
    "faction": "hives",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 39,
    "body": {
     "cost": 2,
     "wait": 0,
@@ -14627,7 +14845,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -14679,7 +14897,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 37,
+   "firstMap": 39,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -15319,7 +15537,8 @@
    "status": "live",
    "rarity": "starter",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "desert-glass"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -15353,13 +15572,14 @@
     "home": [],
     "fights": {
      "md": 2,
+     "mpc": 2,
      "mtut": 3
     }
    },
    "source": null,
    "base": true,
    "why": {
-    "biome": "type Ants",
+    "biome": "type Ants; fights mostly on desert-glass",
     "family": "species Insect",
     "faction": "Ants / Bee"
    },
@@ -15464,7 +15684,8 @@
     "home": [],
     "fights": {
      "m1": 12,
-     "md": 1
+     "md": 1,
+     "mpc": 1
     }
    },
    "source": null,
@@ -15739,7 +15960,8 @@
      "m1": 8,
      "mb": 1,
      "mp": 2,
-     "m2": 2
+     "m2": 2,
+     "mtp": 2
     }
    },
    "source": null,
@@ -15925,7 +16147,8 @@
     "home": [],
     "fights": {
      "m1": 7,
-     "md": 1
+     "md": 1,
+     "mpc": 1
     }
    },
    "source": null,
@@ -17470,7 +17693,7 @@
    "faction": "wild",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -17563,7 +17786,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -17838,6 +18061,7 @@
     "fights": {
      "mp": 17,
      "m2": 1,
+     "mtp": 17,
      "m10": 2
     }
    },
@@ -18425,7 +18649,7 @@
    "faction": "ashen-choir",
    "size": "medium",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -19797,7 +20021,7 @@
    "faction": "dogs-cats",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -22409,7 +22633,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -22798,6 +23022,7 @@
      "mr": 20,
      "m5": 3,
      "md": 2,
+     "mpc": 1,
      "muc": 12
     }
    },
@@ -22981,7 +23206,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 37,
+   "firstMap": 39,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -23234,7 +23459,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -23344,7 +23569,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 40,
    "body": {
     "cost": 3,
     "wait": 1,
@@ -23921,7 +24146,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -24000,7 +24225,15 @@
     "fights": {
      "m5": 6,
      "mt": 1,
+     "mfs": 1,
      "mif": 1,
+     "msr": 1,
+     "mcq": 1,
+     "mbs": 1,
+     "mpc": 1,
+     "mdv": 1,
+     "mbk": 1,
+     "mfj": 1,
      "m23": 13,
      "muc": 12
     }
@@ -24029,7 +24262,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -24334,8 +24567,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "village-keep",
-    "meadow-forest"
+    "village-keep"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -24365,13 +24597,20 @@
     "fights": {
      "m1": 8,
      "mt": 3,
+     "mfs": 1,
+     "mcq": 1,
+     "mbs": 1,
+     "mpc": 1,
+     "mdv": 1,
+     "mbk": 1,
+     "mfj": 1,
      "mo": 1,
      "muc": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Village; fights mostly on meadow-forest",
+    "biome": "type Village",
     "family": "species Mammal",
     "faction": "Dog / Cat"
    }
@@ -25521,7 +25760,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -26014,7 +26253,8 @@
      "md"
     ],
     "fights": {
-     "md": 2
+     "md": 2,
+     "mpc": 2
     }
    },
    "source": "map",
@@ -26387,7 +26627,8 @@
      "mw"
     ],
     "fights": {
-     "mw": 2
+     "mw": 2,
+     "mtr": 2
     }
    },
    "source": "map",
@@ -26420,7 +26661,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -26712,7 +26953,8 @@
      "mw"
     ],
     "fights": {
-     "mw": 4
+     "mw": 4,
+     "mtr": 4
     }
    },
    "source": "map",
@@ -26740,7 +26982,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -26798,7 +27040,7 @@
    "faction": "beasts",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -26825,8 +27067,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mi": 1,
-     "mif": 2
+     "mif": 2,
+     "mi": 1
     }
    },
    "source": "pack",
@@ -26854,7 +27096,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -27724,7 +27966,7 @@
    "faction": "hollow-kin",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 36,
+   "firstMap": 53,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -27844,7 +28086,7 @@
    "faction": "hollow-kin",
    "size": "small",
    "stage": 4,
-   "firstMap": 23,
+   "firstMap": 44,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -27902,7 +28144,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -28010,7 +28252,7 @@
    "faction": "road-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -28451,6 +28693,13 @@
     ],
     "fights": {
      "ml": 12,
+     "mfs": 4,
+     "mcq": 4,
+     "mbs": 4,
+     "mdv": 4,
+     "mbc": 8,
+     "mbk": 4,
+     "mfj": 4,
      "muc": 4
     }
    },
@@ -29069,7 +29318,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -29389,7 +29638,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -29435,8 +29684,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest",
-    "long-grass"
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Cervid",
@@ -29470,12 +29718,20 @@
     "home": [],
     "fights": {
      "ml": 19,
+     "mfs": 8,
+     "msr": 3,
+     "mcq": 4,
+     "mbs": 4,
+     "mdv": 4,
+     "mbc": 15,
+     "mbk": 4,
+     "mfj": 4,
      "muc": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field; fights mostly on long-grass",
+    "biome": "type Field",
     "family": "species Cervid",
     "faction": "default"
    }
@@ -29526,6 +29782,7 @@
     "fights": {
      "md": 10,
      "mpd": 4,
+     "mpc": 7,
      "muc": 6
     }
    },
@@ -29554,7 +29811,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -29987,7 +30244,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 4
+     "mp": 4,
+     "mtp": 4
     }
    },
    "source": "pack",
@@ -30040,6 +30298,7 @@
      "mw": 6,
      "mu": 8,
      "m2": 4,
+     "mtr": 6,
      "mz": 4,
      "muc": 13
     }
@@ -30106,8 +30365,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "reef-ocean",
-    "mangrove"
+    "reef-ocean"
    ],
    "family": "fish",
    "sub": "Fish",
@@ -30145,12 +30403,20 @@
     "home": [],
     "fights": {
      "mk": 13,
+     "mfs": 3,
+     "mcq": 3,
+     "mbs": 3,
+     "mpc": 3,
+     "mdv": 3,
+     "mtr": 3,
+     "mbc": 3,
+     "mkf": 13,
      "muc": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Ocean; fights mostly on mangrove",
+    "biome": "type Ocean",
     "family": "species Fish",
     "faction": "default"
    }
@@ -30173,7 +30439,7 @@
    "faction": "hollow-kin",
    "size": "medium",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 52,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -30803,7 +31069,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -30853,7 +31119,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -31012,7 +31278,7 @@
    "faction": "wild",
    "size": "swarm",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -31167,7 +31433,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -31223,7 +31489,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 36,
+   "firstMap": 53,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -31307,7 +31573,8 @@
     ],
     "fights": {
      "md": 4,
-     "mpd": 1
+     "mpd": 1,
+     "mpc": 2
     }
    },
    "source": "map",
@@ -31335,7 +31602,7 @@
    "faction": "supporting-folk",
    "size": "large",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -31360,8 +31627,8 @@
      "m10"
     ],
     "fights": {
-     "m10": 4,
      "mv": 1,
+     "m10": 4,
      "muc": 6
     }
    },
@@ -31447,7 +31714,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -31685,6 +31952,7 @@
     "home": [],
     "fights": {
      "md": 12,
+     "mpc": 5,
      "m3": 3,
      "muc": 14
     }
@@ -31763,7 +32031,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 52,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -31865,7 +32133,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -32235,7 +32503,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -32342,7 +32610,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -32606,7 +32874,7 @@
    "faction": "ashen-choir",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -32729,7 +32997,8 @@
     "home": [],
     "fights": {
      "md": 19,
-     "mpd": 1
+     "mpd": 1,
+     "mpc": 15
     }
    },
    "source": "pack",
@@ -32903,7 +33172,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -32953,7 +33222,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -33007,7 +33276,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -33447,7 +33716,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 40,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -33478,8 +33747,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m22": 1,
-     "m11": 11
+     "m11": 11,
+     "m22": 1
     }
    },
    "source": "pack",
@@ -33507,7 +33776,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -33567,7 +33836,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 39,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -33596,9 +33865,9 @@
    "maps": {
     "home": [],
     "fights": {
+     "m3": 2,
      "m22": 8,
      "m10": 12,
-     "m3": 2,
      "muc": 3
     }
    },
@@ -33767,9 +34036,9 @@
     "home": [],
     "fights": {
      "m5": 11,
-     "mcm": 5,
      "m23": 18,
-     "m24": 2
+     "m24": 2,
+     "mcm": 5
     }
    },
    "source": "pack",
@@ -33854,7 +34123,7 @@
    "faction": "supporting-folk",
    "size": "large",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -33953,7 +34222,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 0,
@@ -34002,7 +34271,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -34080,6 +34349,15 @@
     "home": [],
     "fights": {
      "mt": 18,
+     "mfs": 6,
+     "msr": 3,
+     "mcq": 9,
+     "mbs": 9,
+     "mpc": 6,
+     "mdv": 9,
+     "mtr": 3,
+     "mbk": 12,
+     "mfj": 12,
      "m24": 20,
      "muc": 9
     }
@@ -34343,6 +34621,7 @@
      "m4": 29,
      "mh": 15,
      "md": 3,
+     "mpc": 3,
      "mn": 5,
      "mz": 2,
      "muc": 3
@@ -34399,7 +34678,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 5
+     "mw": 5,
+     "mtr": 5
     }
    },
    "source": "pack",
@@ -34484,7 +34764,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -34545,7 +34825,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -34604,7 +34884,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -35198,7 +35478,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 7
+     "mp": 7,
+     "mtp": 7
     }
    },
    "source": "pack",
@@ -35226,7 +35507,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -35281,7 +35562,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -35476,7 +35757,8 @@
      "mp"
     ],
     "fights": {
-     "mp": 3
+     "mp": 3,
+     "mtp": 3
     }
    },
    "source": "map",
@@ -35845,8 +36127,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mi": 1,
      "mjd": 1,
+     "mi": 1,
      "mg": 17
     }
    },
@@ -36033,8 +36315,7 @@
    "rarity": "common",
    "biomes": [
     "coast",
-    "reef-ocean",
-    "cliffs"
+    "reef-ocean"
    ],
    "family": "mammal",
    "sub": "Pinniped",
@@ -36076,12 +36357,13 @@
     "home": [],
     "fights": {
      "mc": 4,
+     "msr": 4,
      "muc": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; type Ocean; fights mostly on cliffs",
+    "biome": "type Coastal; type Ocean",
     "family": "species Pinniped",
     "faction": "default"
    }
@@ -36132,6 +36414,7 @@
     "fights": {
      "mb": 13,
      "mc": 2,
+     "msr": 1,
      "mg": 17
     }
    },
@@ -36184,6 +36467,13 @@
     "fights": {
      "mc": 19,
      "mt": 3,
+     "msr": 12,
+     "mcq": 1,
+     "mbs": 1,
+     "mdv": 1,
+     "mtr": 1,
+     "mbk": 2,
+     "mfj": 2,
      "muc": 20
     }
    },
@@ -36201,8 +36491,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "coast",
-    "caves"
+    "coast"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36240,12 +36529,13 @@
     "home": [],
     "fights": {
      "mc": 7,
+     "msr": 7,
      "muc": 8
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal",
     "family": "species Bird",
     "faction": "default"
    }
@@ -36364,6 +36654,7 @@
     ],
     "fights": {
      "mc": 3,
+     "msr": 3,
      "muc": 12
     }
    },
@@ -36444,7 +36735,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -36506,7 +36797,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -36585,7 +36876,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 16
+     "mp": 16,
+     "mtp": 16
     }
    },
    "source": "pack",
@@ -36748,6 +37040,7 @@
     "home": [],
     "fights": {
      "mp": 23,
+     "mtp": 23,
      "mjd": 3
     }
    },
@@ -36861,7 +37154,8 @@
     "home": [],
     "fights": {
      "m8": 3,
-     "mk": 1
+     "mk": 1,
+     "mkf": 1
     }
    },
    "source": "pack",
@@ -37033,7 +37327,8 @@
      "mw"
     ],
     "fights": {
-     "mw": 4
+     "mw": 4,
+     "mtr": 4
     }
    },
    "source": "map",
@@ -37094,6 +37389,8 @@
      "mw": 3,
      "mr": 4,
      "mk": 2,
+     "mtr": 3,
+     "mkf": 2,
      "mm": 100
     }
    },
@@ -37463,8 +37760,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "swamp",
-    "river"
+    "swamp"
    ],
    "family": "arachnid",
    "sub": "Arachnid",
@@ -37503,12 +37799,22 @@
     "fights": {
      "mp": 10,
      "mw": 5,
-     "mt": 2
+     "mt": 2,
+     "mfs": 1,
+     "mtp": 10,
+     "msr": 1,
+     "mcq": 1,
+     "mbs": 1,
+     "mpc": 1,
+     "mdv": 1,
+     "mtr": 2,
+     "mbk": 1,
+     "mfj": 1
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Swamp; fights mostly on river",
+    "biome": "type Swamp",
     "family": "species Arachnid",
     "faction": "hunter type / name"
    }
@@ -37959,7 +38265,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 52,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -38073,7 +38379,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -38270,7 +38576,8 @@
      "mk"
     ],
     "fights": {
-     "mk": 3
+     "mk": 3,
+     "mkf": 3
     }
    },
    "source": "map",
@@ -38325,7 +38632,8 @@
     "home": [],
     "fights": {
      "mk": 9,
-     "my": 1
+     "my": 1,
+     "mkf": 9
     }
    },
    "source": "pack",
@@ -38437,6 +38745,14 @@
     "home": [],
     "fights": {
      "mk": 23,
+     "mfs": 4,
+     "mcq": 4,
+     "mbs": 4,
+     "mpc": 4,
+     "mdv": 4,
+     "mtr": 4,
+     "mbc": 4,
+     "mkf": 23,
      "mjd": 1,
      "muc": 9
     }
@@ -38548,7 +38864,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 3
+     "mk": 3,
+     "mkf": 3
     }
    },
    "source": "pack",
@@ -38863,7 +39180,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -38985,7 +39302,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -39040,7 +39357,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -39098,7 +39415,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -39205,7 +39522,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 24,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -39232,9 +39549,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m10": 13,
      "mv": 4,
      "m21": 2,
+     "m10": 13,
      "muc": 4
     }
    },
@@ -39479,7 +39796,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 28,
+   "firstMap": 47,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -39563,8 +39880,8 @@
     "home": [],
     "fights": {
      "mh": 3,
-     "m10": 3,
      "mv": 3,
+     "m10": 3,
      "muc": 4
     }
    },
@@ -39592,7 +39909,7 @@
    "faction": "wild",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -39649,7 +39966,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -39704,7 +40021,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -39756,7 +40073,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 23,
+   "firstMap": 44,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -39811,7 +40128,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -39839,8 +40156,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m6": 7,
      "mif": 3,
+     "m6": 7,
      "muc": 6
     }
    },
@@ -39869,7 +40186,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 23,
+   "firstMap": 44,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -39983,7 +40300,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 23,
+   "firstMap": 44,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -40035,7 +40352,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -40058,9 +40375,9 @@
    "maps": {
     "home": [],
     "fights": {
+     "mif": 3,
      "m6": 23,
      "mi": 20,
-     "mif": 3,
      "muc": 6
     }
    },
@@ -40114,6 +40431,13 @@
     ],
     "fights": {
      "mt": 11,
+     "mfs": 3,
+     "mcq": 3,
+     "mbs": 3,
+     "mpc": 3,
+     "mdv": 3,
+     "mbk": 3,
+     "mfj": 3,
      "muc": 9
     }
    },
@@ -40652,7 +40976,7 @@
    "faction": "otters",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 39,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -41000,6 +41324,14 @@
     "home": [],
     "fights": {
      "mk": 12,
+     "mfs": 2,
+     "mcq": 2,
+     "mbs": 2,
+     "mpc": 2,
+     "mdv": 2,
+     "mtr": 2,
+     "mbc": 2,
+     "mkf": 12,
      "muc": 9
     }
    },
@@ -41071,8 +41403,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "river",
-    "caves"
+    "river"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -41105,12 +41436,19 @@
     "home": [],
     "fights": {
      "mt": 4,
+     "mfs": 4,
+     "mcq": 4,
+     "mbs": 4,
+     "mpc": 4,
+     "mdv": 4,
+     "mbk": 4,
+     "mfj": 4,
      "muc": 12
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Beaver; fights mostly on caves",
+    "biome": "type Beaver",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -41132,7 +41470,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 30,
+   "firstMap": 32,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -41270,6 +41608,7 @@
     "fights": {
      "mh": 4,
      "md": 1,
+     "mpc": 1,
      "mo": 1
     }
    },
@@ -41328,6 +41667,7 @@
     ],
     "fights": {
      "mc": 4,
+     "msr": 4,
      "muc": 4
     }
    },
@@ -41852,6 +42192,7 @@
     "home": [],
     "fights": {
      "mc": 15,
+     "msr": 9,
      "m10": 5,
      "muc": 13
     }
@@ -41906,6 +42247,8 @@
     "fights": {
      "mw": 15,
      "mk": 2,
+     "mtr": 10,
+     "mkf": 2,
      "ms": 8
     }
    },
@@ -42060,7 +42403,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 10
+     "mt": 10,
+     "mbk": 4,
+     "mfj": 4
     }
    },
    "source": "pack",
@@ -42171,8 +42516,8 @@
     "home": [],
     "fights": {
      "mpd": 20,
-     "mcm": 5,
-     "mn": 3
+     "mn": 3,
+     "mcm": 5
     }
    },
    "source": "pack",
@@ -42200,7 +42545,7 @@
    "faction": "hollow-kin",
    "size": "small",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -42255,7 +42600,7 @@
    "faction": "supporting-folk",
    "size": "medium",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -42305,7 +42650,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 40,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -42332,8 +42677,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m9": 24,
-     "m11": 1
+     "m11": 1,
+     "m9": 24
     }
    },
    "source": "pack",
@@ -42724,7 +43069,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -42774,7 +43119,7 @@
    "faction": "hollow-kin",
    "size": "medium",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -42927,7 +43272,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "taiga"
+    "village-keep"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -42963,12 +43308,18 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 4
+     "mt": 4,
+     "mcq": 4,
+     "mbs": 4,
+     "mdv": 4,
+     "mtr": 4,
+     "mbk": 4,
+     "mfj": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on taiga",
+    "biome": "fights mostly on village-keep",
     "family": "species Bird",
     "faction": "default"
    }
@@ -43069,7 +43420,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 13
+     "mc": 13,
+     "msr": 7
     }
    },
    "source": "pack",
@@ -43285,7 +43637,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15
+     "mw": 15,
+     "mtr": 8
     }
    },
    "source": "pack",
@@ -43542,7 +43895,14 @@
     ],
     "fights": {
      "ml": 4,
+     "mfs": 4,
      "mv": 2,
+     "mcq": 4,
+     "mbs": 4,
+     "mdv": 4,
+     "mbc": 4,
+     "mbk": 4,
+     "mfj": 4,
      "muc": 4
     }
    },
@@ -43571,7 +43931,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 36,
+   "firstMap": 53,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -43650,6 +44010,7 @@
     "fights": {
      "mp": 16,
      "mw": 2,
+     "mtp": 16,
      "ms": 5
     }
    },
@@ -43733,7 +44094,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -45233,7 +45594,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 52,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -45283,8 +45644,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast",
-    "caves"
+    "coast"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -45322,12 +45682,13 @@
     "home": [],
     "fights": {
      "mc": 12,
+     "msr": 8,
      "muc": 16
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal",
     "family": "species Bird",
     "faction": "default"
    }
@@ -45512,7 +45873,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 4,
-   "firstMap": 26,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -45639,7 +46000,16 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 21
+     "mt": 21,
+     "mfs": 3,
+     "msr": 3,
+     "mcq": 7,
+     "mbs": 7,
+     "mpc": 3,
+     "mdv": 7,
+     "mtr": 4,
+     "mbk": 9,
+     "mfj": 9
     }
    },
    "source": "pack",
@@ -45718,7 +46088,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -45925,8 +46295,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast",
-    "cliffs"
+    "coast"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -45968,12 +46337,13 @@
     "home": [],
     "fights": {
      "mc": 9,
+     "msr": 7,
      "muc": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on cliffs",
+    "biome": "type Coastal",
     "family": "species Bird",
     "faction": "default"
    }
@@ -46045,7 +46415,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 29,
+   "firstMap": 48,
    "body": {
     "cost": 0,
     "wait": 2,
@@ -46101,7 +46471,7 @@
    "faction": "hollow-kin",
    "size": "medium",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 35,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -46126,8 +46496,8 @@
      "mwg"
     ],
     "fights": {
-     "mwg": 8,
-     "msf": 10
+     "msf": 10,
+     "mwg": 8
     }
    },
    "source": "map",
@@ -46179,8 +46549,8 @@
     "home": [],
     "fights": {
      "m4": 1,
-     "mo": 6,
-     "mn": 3
+     "mn": 3,
+     "mo": 6
     }
    },
    "source": "pack",
@@ -46375,7 +46745,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 36,
+   "firstMap": 53,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -46625,7 +46995,7 @@
    "faction": "wild",
    "size": "tiny",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -46784,7 +47154,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 35,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -46813,8 +47183,8 @@
      "m21"
     ],
     "fights": {
-     "m21": 4,
-     "msf": 7
+     "msf": 7,
+     "m21": 4
     }
    },
    "source": "map",
@@ -46841,7 +47211,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 32,
+   "firstMap": 51,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -46993,7 +47363,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 37,
+   "firstMap": 39,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -47381,6 +47751,14 @@
     "fights": {
      "mk": 20,
      "m7": 2,
+     "mfs": 2,
+     "mcq": 2,
+     "mbs": 2,
+     "mpc": 2,
+     "mdv": 2,
+     "mtr": 2,
+     "mbc": 2,
+     "mkf": 20,
      "muc": 9
     }
    },
@@ -47409,7 +47787,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 36,
+   "firstMap": 53,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -47726,7 +48104,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 34,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -47753,8 +48131,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mjr": 17,
-     "mdd": 11
+     "mdd": 11,
+     "mjr": 17
     }
    },
    "source": "pack",
@@ -47781,7 +48159,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 33,
+   "firstMap": 52,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -47879,7 +48257,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -48315,7 +48693,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 36,
+   "firstMap": 53,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -48529,7 +48907,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -50219,7 +50597,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 39,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -50278,7 +50656,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -50332,7 +50710,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -50388,7 +50766,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 54,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -50448,7 +50826,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -50502,7 +50880,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 39,
+   "firstMap": 55,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -51487,7 +51865,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -51861,7 +52239,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -51911,7 +52289,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -51955,8 +52333,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest",
-    "long-grass"
+    "meadow-forest"
    ],
    "family": "arachnid",
    "sub": "Arachnid",
@@ -51989,12 +52366,19 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 4
+     "ml": 4,
+     "mfs": 4,
+     "mcq": 4,
+     "mbs": 4,
+     "mdv": 4,
+     "mbc": 4,
+     "mbk": 4,
+     "mfj": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field; fights mostly on long-grass",
+    "biome": "type Field",
     "family": "species Arachnid",
     "faction": "hunter type / name"
    }
@@ -52091,7 +52475,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 10
+     "md": 10,
+     "mpc": 7
     }
    },
    "source": "pack",
@@ -53217,7 +53602,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -53279,10 +53664,10 @@
     ],
     "map": "m10",
     "mapName": "Eyrie Heights",
-    "mapNo": 25
+    "mapNo": 46
    },
    "why": {
-    "biome": "Northern Gannet's ground, later on Eyrie Heights (Map 25)",
+    "biome": "Northern Gannet's ground, later on Eyrie Heights (Map 46)",
     "family": "from Northern Gannet",
     "faction": "from Northern Gannet"
    }
@@ -53308,7 +53693,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 25,
+   "firstMap": 46,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -53375,10 +53760,10 @@
     ],
     "map": "m10",
     "mapName": "Eyrie Heights",
-    "mapNo": 25
+    "mapNo": 46
    },
    "why": {
-    "biome": "Peregrine Falcon's ground, later on Eyrie Heights (Map 25)",
+    "biome": "Peregrine Falcon's ground, later on Eyrie Heights (Map 46)",
     "family": "from Peregrine Falcon",
     "faction": "from Peregrine Falcon"
    }
@@ -53480,7 +53865,6 @@
    "rarity": "rare",
    "biomes": [
     "coast",
-    "caves",
     "mangrove"
    ],
    "family": "bird",
@@ -53848,7 +54232,6 @@
    "biomes": [
     "coast",
     "reef-ocean",
-    "cliffs",
     "mangrove"
    ],
    "family": "mammal",
@@ -55898,11 +56281,11 @@
      ]
     ],
     "map": "mr",
-    "mapName": "The Redwood Deep",
+    "mapName": "Redwood Giants",
     "mapNo": 12
    },
    "why": {
-    "biome": "Clouded Yellow's ground, later on The Redwood Deep (Map 12)",
+    "biome": "Clouded Yellow's ground, later on Redwood Giants (Map 12)",
     "family": "from Clouded Yellow",
     "faction": "from Clouded Yellow"
    }
@@ -55988,11 +56371,11 @@
      ]
     ],
     "map": "mr",
-    "mapName": "The Redwood Deep",
+    "mapName": "Redwood Giants",
     "mapNo": 12
    },
    "why": {
-    "biome": "Quill-Thorn Boar's ground, later on The Redwood Deep (Map 12)",
+    "biome": "Quill-Thorn Boar's ground, later on Redwood Giants (Map 12)",
     "family": "from Quill-Thorn Boar",
     "faction": "from Quill-Thorn Boar"
    }
@@ -56075,11 +56458,11 @@
      ]
     ],
     "map": "mr",
-    "mapName": "The Redwood Deep",
+    "mapName": "Redwood Giants",
     "mapNo": 12
    },
    "why": {
-    "biome": "Bramble Sprout's ground, later on The Redwood Deep (Map 12)",
+    "biome": "Bramble Sprout's ground, later on Redwood Giants (Map 12)",
     "family": "from Bramble Sprout",
     "faction": "from Bramble Sprout"
    }
@@ -56104,7 +56487,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -56162,10 +56545,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Meadow Frog's ground, later on The Old Bramble (Map 31)",
+    "biome": "Meadow Frog's ground, later on The Old Bramble (Map 49)",
     "family": "from Meadow Frog",
     "faction": "from Meadow Frog"
    }
@@ -56189,7 +56572,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -56252,10 +56635,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Song Thrush's ground, later on The Old Bramble (Map 31)",
+    "biome": "Song Thrush's ground, later on The Old Bramble (Map 49)",
     "family": "from Song Thrush",
     "faction": "from Song Thrush"
    }
@@ -56279,7 +56662,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -56345,10 +56728,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Courier Pigeon's ground, later on The Old Bramble (Map 31)",
+    "biome": "Courier Pigeon's ground, later on The Old Bramble (Map 49)",
     "family": "from Courier Pigeon",
     "faction": "from Courier Pigeon"
    }
@@ -56373,7 +56756,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -56436,10 +56819,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Hawthorn Shieldbug's ground, later on The Old Bramble (Map 31)",
+    "biome": "Hawthorn Shieldbug's ground, later on The Old Bramble (Map 49)",
     "family": "from Hawthorn Shieldbug",
     "faction": "from Hawthorn Shieldbug"
    }
@@ -56464,7 +56847,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -56527,10 +56910,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Fungus Gnat's ground, later on The Old Bramble (Map 31)",
+    "biome": "Fungus Gnat's ground, later on The Old Bramble (Map 49)",
     "family": "from Fungus Gnat",
     "faction": "from Fungus Gnat"
    }
@@ -56554,7 +56937,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -56613,10 +56996,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Roe Deer's ground, later on The Old Bramble (Map 31)",
+    "biome": "Roe Deer's ground, later on The Old Bramble (Map 49)",
     "family": "from Roe Deer",
     "faction": "from Roe Deer"
    }
@@ -56640,7 +57023,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -56698,10 +57081,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Common Shrew's ground, later on The Old Bramble (Map 31)",
+    "biome": "Common Shrew's ground, later on The Old Bramble (Map 49)",
     "family": "from Common Shrew",
     "faction": "from Common Shrew"
    }
@@ -56726,7 +57109,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -56785,10 +57168,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Leopard Slug's ground, later on The Old Bramble (Map 31)",
+    "biome": "Leopard Slug's ground, later on The Old Bramble (Map 49)",
     "family": "from Leopard Slug",
     "faction": "from Leopard Slug"
    }
@@ -56812,7 +57195,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -56870,10 +57253,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Moonshell Snail's ground, later on The Old Bramble (Map 31)",
+    "biome": "Moonshell Snail's ground, later on The Old Bramble (Map 49)",
     "family": "from Moonshell Snail",
     "faction": "from Moonshell Snail"
    }
@@ -56899,7 +57282,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -56958,10 +57341,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Pond Algae's ground, later on The Old Bramble (Map 31)",
+    "biome": "Pond Algae's ground, later on The Old Bramble (Map 49)",
     "family": "from Pond Algae",
     "faction": "from Pond Algae"
    }
@@ -56986,7 +57369,7 @@
    "faction": "wild",
    "size": "huge",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -57049,10 +57432,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Victoria Regia's ground, later on The Old Bramble (Map 31)",
+    "biome": "Victoria Regia's ground, later on The Old Bramble (Map 49)",
     "family": "from Victoria Regia",
     "faction": "from Victoria Regia"
    }
@@ -57076,7 +57459,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -57135,10 +57518,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Slow-worm's ground, later on The Old Bramble (Map 31)",
+    "biome": "Slow-worm's ground, later on The Old Bramble (Map 49)",
     "family": "from Slow-worm",
     "faction": "from Slow-worm"
    }
@@ -57162,7 +57545,7 @@
    "faction": "beasts",
    "size": "huge",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -57224,10 +57607,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Adder Ambusher's ground, later on The Old Bramble (Map 31)",
+    "biome": "Adder Ambusher's ground, later on The Old Bramble (Map 49)",
     "family": "from Adder Ambusher",
     "faction": "from Adder Ambusher"
    }
@@ -57251,7 +57634,7 @@
    "faction": "spirits",
    "size": "large",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 3,
     "wait": 1,
@@ -57304,10 +57687,10 @@
     "baseSkills": [],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Hollow Oath-Keeper's ground, later on The Old Bramble (Map 31)",
+    "biome": "Hollow Oath-Keeper's ground, later on The Old Bramble (Map 49)",
     "family": "from Hollow Oath-Keeper",
     "faction": "from Hollow Oath-Keeper"
    }
@@ -57331,7 +57714,7 @@
    "faction": "beasts",
    "size": "huge",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 4,
     "wait": 4,
@@ -57393,10 +57776,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Gorge Wyrm's ground, later on The Old Bramble (Map 31)",
+    "biome": "Gorge Wyrm's ground, later on The Old Bramble (Map 49)",
     "family": "from Gorge Wyrm",
     "faction": "from Gorge Wyrm"
    }
@@ -57420,7 +57803,7 @@
    "faction": "beasts",
    "size": "colossal",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -57478,10 +57861,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Tunnel Wyrm's ground, later on The Old Bramble (Map 31)",
+    "biome": "Tunnel Wyrm's ground, later on The Old Bramble (Map 49)",
     "family": "from Tunnel Wyrm",
     "faction": "from Tunnel Wyrm"
    }
@@ -57505,7 +57888,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 3,
     "wait": 1,
@@ -57567,18 +57950,18 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Alpine Salamander's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Alpine Salamander's ground, later on The Frozen Crown (Map 38)",
     "family": "from Alpine Salamander",
     "faction": "from Alpine Salamander"
    }
   },
   {
    "id": "dire-peak-condor",
-   "name": "Quiet Peak Condor",
+   "name": "Frozen Peak Condor",
    "internalName": "Dire Peak Condor",
    "nameProposal": true,
    "icon": "🦤",
@@ -57595,7 +57978,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -57660,18 +58043,18 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Peak Condor's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Peak Condor's ground, later on The Frozen Crown (Map 38)",
     "family": "from Peak Condor",
     "faction": "from Peak Condor"
    }
   },
   {
    "id": "elder-eagle-diver",
-   "name": "Quiet Eagle Diver",
+   "name": "Frozen Eagle Diver",
    "internalName": "Elder Eagle Diver",
    "nameProposal": true,
    "icon": "🦅",
@@ -57688,7 +58071,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -57757,11 +58140,11 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Eagle Diver's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Eagle Diver's ground, later on The Frozen Crown (Map 38)",
     "family": "from Eagle Diver",
     "faction": "from Eagle Diver"
    }
@@ -57785,7 +58168,7 @@
    "faction": "spirits",
    "size": "large",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 3,
     "wait": 2,
@@ -57842,18 +58225,18 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Avalanche Bear's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Avalanche Bear's ground, later on The Frozen Crown (Map 38)",
     "family": "from Avalanche Bear",
     "faction": "from Avalanche Bear"
    }
   },
   {
    "id": "elder-gale-sprite",
-   "name": "Quiet Whirlwind Swift",
+   "name": "Frozen Whirlwind Swift",
    "internalName": "Elder Whirlwind Swift",
    "nameProposal": true,
    "icon": "💨",
@@ -57870,7 +58253,7 @@
    "faction": "spirits",
    "size": "large",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -57927,18 +58310,18 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Whirlwind Swift's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Whirlwind Swift's ground, later on The Frozen Crown (Map 38)",
     "family": "from Whirlwind Swift",
     "faction": "from Whirlwind Swift"
    }
   },
   {
    "id": "dire-rockslide-ram",
-   "name": "Quiet Bighorn Sheep",
+   "name": "Frozen Bighorn Sheep",
    "internalName": "Dire Bighorn Sheep",
    "nameProposal": true,
    "icon": "🐏",
@@ -57956,7 +58339,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 3,
     "wait": 1,
@@ -58017,18 +58400,18 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Bighorn Sheep's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Bighorn Sheep's ground, later on The Frozen Crown (Map 38)",
     "family": "from Bighorn Sheep",
     "faction": "from Bighorn Sheep"
    }
   },
   {
    "id": "elder-mountain-goat-climber",
-   "name": "Quiet Mountain Goat Climber",
+   "name": "Frozen Mountain Goat Climber",
    "internalName": "Elder Mountain Goat Climber",
    "nameProposal": true,
    "icon": "🐐",
@@ -58045,7 +58428,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 27,
+   "firstMap": 38,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -58106,11 +58489,11 @@
      ]
     ],
     "map": "m21",
-    "mapName": "The Quiet Summit",
-    "mapNo": 27
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
    },
    "why": {
-    "biome": "Mountain Goat Climber's ground, later on The Quiet Summit (Map 27)",
+    "biome": "Mountain Goat Climber's ground, later on The Frozen Crown (Map 38)",
     "family": "from Mountain Goat Climber",
     "faction": "from Mountain Goat Climber"
    }
@@ -58307,7 +58690,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -58373,10 +58756,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Hermit Crab's ground, later on The Open Blue (Map 43)",
+    "biome": "Hermit Crab's ground, later on The Open Blue (Map 56)",
     "family": "from Hermit Crab",
     "faction": "from Hermit Crab"
    }
@@ -58400,7 +58783,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -58459,10 +58842,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Pistol Shrimp's ground, later on The Open Blue (Map 43)",
+    "biome": "Pistol Shrimp's ground, later on The Open Blue (Map 56)",
     "family": "from Pistol Shrimp",
     "faction": "from Pistol Shrimp"
    }
@@ -58486,7 +58869,7 @@
    "faction": "beasts",
    "size": "huge",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 4,
     "wait": 3,
@@ -58545,10 +58928,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Sling-jaw Goblin Shark's ground, later on The Open Blue (Map 43)",
+    "biome": "Sling-jaw Goblin Shark's ground, later on The Open Blue (Map 56)",
     "family": "from Sling-jaw Goblin Shark",
     "faction": "from Sling-jaw Goblin Shark"
    }
@@ -58572,7 +58955,7 @@
    "faction": "wild",
    "size": "colossal",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -58635,10 +59018,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Moonlit Opah's ground, later on The Open Blue (Map 43)",
+    "biome": "Moonlit Opah's ground, later on The Open Blue (Map 56)",
     "family": "from Moonlit Opah",
     "faction": "from Moonlit Opah"
    }
@@ -58662,7 +59045,7 @@
    "faction": "beasts",
    "size": "large",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 3,
     "wait": 2,
@@ -58721,10 +59104,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Leopard Seal's ground, later on The Open Blue (Map 43)",
+    "biome": "Leopard Seal's ground, later on The Open Blue (Map 56)",
     "family": "from Leopard Seal",
     "faction": "from Leopard Seal"
    }
@@ -58749,7 +59132,7 @@
    "faction": "wild",
    "size": "huge",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -58808,10 +59191,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "River Dolphin's ground, later on The Open Blue (Map 43)",
+    "biome": "River Dolphin's ground, later on The Open Blue (Map 56)",
     "family": "from River Dolphin",
     "faction": "from River Dolphin"
    }
@@ -58835,7 +59218,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -58898,10 +59281,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Nautiloid's ground, later on The Open Blue (Map 43)",
+    "biome": "Nautiloid's ground, later on The Open Blue (Map 56)",
     "family": "from Nautiloid",
     "faction": "from Nautiloid"
    }
@@ -58925,7 +59308,7 @@
    "faction": "wild",
    "size": "huge",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -58988,10 +59371,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Nudibranch's ground, later on The Open Blue (Map 43)",
+    "biome": "Nudibranch's ground, later on The Open Blue (Map 56)",
     "family": "from Nudibranch",
     "faction": "from Nudibranch"
    }
@@ -59015,7 +59398,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -59083,10 +59466,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Yellow-bellied Sea Snake's ground, later on The Open Blue (Map 43)",
+    "biome": "Yellow-bellied Sea Snake's ground, later on The Open Blue (Map 56)",
     "family": "from Yellow-bellied Sea Snake",
     "faction": "from Yellow-bellied Sea Snake"
    }
@@ -59110,7 +59493,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -59173,10 +59556,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Moon Jelly's ground, later on The Open Blue (Map 43)",
+    "biome": "Moon Jelly's ground, later on The Open Blue (Map 56)",
     "family": "from Moon Jelly",
     "faction": "from Moon Jelly"
    }
@@ -59200,7 +59583,7 @@
    "faction": "wild",
    "size": "huge",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -59263,10 +59646,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Man o' War's ground, later on The Open Blue (Map 43)",
+    "biome": "Man o' War's ground, later on The Open Blue (Map 56)",
     "family": "from Man o' War",
     "faction": "from Man o' War"
    }
@@ -59290,7 +59673,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 43,
+   "firstMap": 56,
    "body": {
     "cost": 3,
     "wait": 2,
@@ -59353,10 +59736,10 @@
     ],
     "map": "mj",
     "mapName": "The Open Blue",
-    "mapNo": 43
+    "mapNo": 56
    },
    "why": {
-    "biome": "Bobbit Worm's ground, later on The Open Blue (Map 43)",
+    "biome": "Bobbit Worm's ground, later on The Open Blue (Map 56)",
     "family": "from Bobbit Worm",
     "faction": "from Bobbit Worm"
    }
@@ -59472,7 +59855,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -59531,10 +59914,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Ferry Toll-Frog's ground, later on The Old Bramble (Map 31)",
+    "biome": "Ferry Toll-Frog's ground, later on The Old Bramble (Map 49)",
     "family": "from Ferry Toll-Frog",
     "faction": "from Ferry Toll-Frog"
    }
@@ -59741,7 +60124,7 @@
    "faction": "wild",
    "size": "huge",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -59808,10 +60191,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Ford Crane's ground, later on The Old Bramble (Map 31)",
+    "biome": "Ford Crane's ground, later on The Old Bramble (Map 49)",
     "family": "from Ford Crane",
     "faction": "from Ford Crane"
    }
@@ -60188,7 +60571,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 31,
+   "firstMap": 49,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -60251,10 +60634,10 @@
     ],
     "map": "mo",
     "mapName": "The Old Bramble",
-    "mapNo": 31
+    "mapNo": 49
    },
    "why": {
-    "biome": "Ford Dragonfly's ground, later on The Old Bramble (Map 31)",
+    "biome": "Ford Dragonfly's ground, later on The Old Bramble (Map 49)",
     "family": "from Ford Dragonfly",
     "faction": "from Ford Dragonfly"
    }
@@ -61345,8 +61728,7 @@
    "status": "proposed",
    "rarity": "uncommon",
    "biomes": [
-    "swamp",
-    "river"
+    "swamp"
    ],
    "family": "arachnid",
    "sub": "Arachnid",
@@ -62630,7 +63012,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -62688,10 +63070,10 @@
     ],
     "map": "m6",
     "mapName": "Wolfsbane Tundra",
-    "mapNo": 22
+    "mapNo": 43
    },
    "why": {
-    "biome": "Antler Skirmisher's ground, later on Wolfsbane Tundra (Map 22)",
+    "biome": "Antler Skirmisher's ground, later on Wolfsbane Tundra (Map 43)",
     "family": "from Antler Skirmisher",
     "faction": "from Antler Skirmisher"
    }
@@ -62716,7 +63098,7 @@
    "faction": "beasts",
    "size": "swarm",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -62778,10 +63160,10 @@
     ],
     "map": "m6",
     "mapName": "Wolfsbane Tundra",
-    "mapNo": 22
+    "mapNo": 43
    },
    "why": {
-    "biome": "Pack Wolf Reaver's ground, later on Wolfsbane Tundra (Map 22)",
+    "biome": "Pack Wolf Reaver's ground, later on Wolfsbane Tundra (Map 43)",
     "family": "from Pack Wolf Reaver",
     "faction": "from Pack Wolf Reaver"
    }
@@ -62806,7 +63188,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -62869,10 +63251,10 @@
     ],
     "map": "m22",
     "mapName": "Rimefire Springs",
-    "mapNo": 24
+    "mapNo": 45
    },
    "why": {
-    "biome": "Arctic Cod's ground, later on Rimefire Springs (Map 24)",
+    "biome": "Arctic Cod's ground, later on Rimefire Springs (Map 45)",
     "family": "from Arctic Cod",
     "faction": "from Arctic Cod"
    }
@@ -62897,7 +63279,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -62956,10 +63338,10 @@
     ],
     "map": "m22",
     "mapName": "Rimefire Springs",
-    "mapNo": 24
+    "mapNo": 45
    },
    "why": {
-    "biome": "Ice Crawler's ground, later on Rimefire Springs (Map 24)",
+    "biome": "Ice Crawler's ground, later on Rimefire Springs (Map 45)",
     "family": "from Ice Crawler",
     "faction": "from Ice Crawler"
    }
@@ -62985,7 +63367,7 @@
    "faction": "beasts",
    "size": "swarm",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 3,
     "wait": 1,
@@ -63047,10 +63429,10 @@
     ],
     "map": "m22",
     "mapName": "Rimefire Springs",
-    "mapNo": 24
+    "mapNo": 45
    },
    "why": {
-    "biome": "Glacier Wolf Pack's ground, later on Rimefire Springs (Map 24)",
+    "biome": "Glacier Wolf Pack's ground, later on Rimefire Springs (Map 45)",
     "family": "from Glacier Wolf Pack",
     "faction": "from Glacier Wolf Pack"
    }
@@ -63075,7 +63457,7 @@
    "faction": "wild",
    "size": "huge",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -63137,10 +63519,10 @@
     ],
     "map": "m22",
     "mapName": "Rimefire Springs",
-    "mapNo": 24
+    "mapNo": 45
    },
    "why": {
-    "biome": "Musk Ox Matriarch's ground, later on Rimefire Springs (Map 24)",
+    "biome": "Musk Ox Matriarch's ground, later on Rimefire Springs (Map 45)",
     "family": "from Musk Ox Matriarch",
     "faction": "from Musk Ox Matriarch"
    }
@@ -63165,7 +63547,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -63228,10 +63610,10 @@
     ],
     "map": "m22",
     "mapName": "Rimefire Springs",
-    "mapNo": 24
+    "mapNo": 45
    },
    "why": {
-    "biome": "Ice Worm's ground, later on Rimefire Springs (Map 24)",
+    "biome": "Ice Worm's ground, later on Rimefire Springs (Map 45)",
     "family": "from Ice Worm",
     "faction": "from Ice Worm"
    }
