@@ -6133,7 +6133,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // TILES1-CORE (2026-12-13): lay a tile of `kind` (an alias reads as its kind) with number n on slot `slot` of pid's row. o: {by (the side that
   // laid it; else the source's), rounds (null = all fight; default EQ_DEF.hazardRounds, a once tile until sprung), hidden (only `by` sees it),
   // triggers, flyers (a hazard card's own), defId}. The same kind already there keeps the higher n and the longer time; another kind is replaced
-  // (one tile a slot, the EQ rule). Events: hazardSet for a once tile (the trap's pip and snap), floorSet for the rest.
+  // (one tile a slot, the EQ rule). Events: hazardSet for a once tile (the trap's pip and snap; side = the row's, as before, bySide = who laid it),
+  // floorSet for the rest (side = who laid it, targetSide = the row's).
   function layTile(pid, slot, kind, n, src, sideOf, events, o){
     o = o || {}; kind = tileKind(kind); const row = TILE_KINDS[kind];
     if(!slotMode || !row || !Number.isInteger(slot) || !(pid === 1 || pid === 2)) return false;
@@ -6143,7 +6144,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(old && old.kind === kind){ n = Math.max(old.n, n); rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
     const f = floors[k] = {kind, n, rounds, by, defId: o.defId || (src ? src.defId : null)};
     if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true;
-    if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
+    if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), bySide:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
       : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined});
     return true;
   }

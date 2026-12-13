@@ -4214,7 +4214,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(old && old.kind === kind){ n = Math.max(old.n, n); rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
     const f = floors[k] = {kind, n, rounds, by, defId: o.defId || (src ? src.defId : null)};
     if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true;
-    if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
+    if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), bySide:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
       : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined});
     return true;
   }

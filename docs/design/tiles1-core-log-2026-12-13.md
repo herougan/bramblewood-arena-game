@@ -27,3 +27,7 @@ Full suite: `gh workflow run tests.yml --ref batch-1214`; compare with redesign-
 - Scratch check: /home/claude/tiles1-scratch/quick.js.
 - Card matrix after the engine step against the HEAD baseline: 0 diffs (duels place both units at the start; nothing moves onto a trap).
   The repo golden's drift vs HEAD: only key shifts (new cards) + 197 'match*' re-draws; no common duel or squad changed. Plan: one --update at the end.
+- Package tests (runner): tiles1-core, equipment-hazards, eq2, skills-sk2b, dn2, scenarios, two-player, async-raid, i18n x3, game-texts: 7 passed + 5 cached, 0 failed.
+- keywords|raid (39): 34 passed, 1 cached, 4 failed; the same 4 fail with the de112a315 engine/app/texts (keywords-2026-10-14e Spire cards, 10-15r lantern list,
+  10-15w3 tower floors 48/49, raidgate Deep Dark map number): pre-existing, not this package. A raid test rewrites docs/screens/rw3/*.png: restored, not committed.
+- hazardSet keeps side = the row's side (as before); bySide = who laid it (hidden check, log fallback).
