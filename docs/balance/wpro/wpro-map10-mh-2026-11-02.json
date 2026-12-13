@@ -1,0 +1,312 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T22:03:31.169Z",
+ "map": {
+  "id": "mh",
+  "num": 10,
+  "name": "Briar Garden"
+ },
+ "level": 1,
+ "pool": [
+  "anvil-thrush",
+  "barkplate-beetle",
+  "barrow-leech-bat",
+  "bison-bulldozer",
+  "briarback-hedgehog",
+  "clover-butterfly",
+  "cunning-vixen",
+  "fawn-scout",
+  "field-crow",
+  "gallery-orb-weaver",
+  "garden-tiger-moth",
+  "hedgerow-shrew",
+  "ladybird-guard",
+  "land-tiller",
+  "quarry-mole",
+  "quillguard",
+  "roe-deer",
+  "terrier-pup"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mh",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:12-1",
+   "label": "vs 12-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:12-2",
+   "label": "vs 12-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:12-3",
+   "label": "vs 12-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:12-4",
+   "label": "vs 12-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:12-5",
+   "label": "vs 12-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:12-6",
+   "label": "vs 12-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:12-7",
+   "label": "vs 12-7 boss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 12-1's field"
+  },
+  {
+   "key": "mirror|ref:road10",
+   "label": "vs reference deck (Map 10) under 12-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 3,
+ "games": 2380,
+ "seconds": 34,
+ "weak": [
+  {
+   "deck": {
+    "barkplate-beetle": 3,
+    "barrow-leech-bat": 3,
+    "briarback-hedgehog": 3,
+    "fawn-scout": 3,
+    "gallery-orb-weaver": 4,
+    "roe-deer": 4
+   },
+   "score": 0.075,
+   "ci": [
+    0.0425,
+    0.1075
+   ],
+   "vsRef": 0.0694,
+   "refWins": 0.9306,
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 1.0)",
+    "evasion x7",
+    "spite x6"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:12-1",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-2",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-4",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-5",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road10",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "barkplate-beetle": 4,
+    "briarback-hedgehog": 4,
+    "cunning-vixen": 4,
+    "gallery-orb-weaver": 4,
+    "roe-deer": 4
+   },
+   "score": 0.1708,
+   "ci": [
+    0.1269,
+    0.2147
+   ],
+   "vsRef": 0.0139,
+   "refWins": 0.9861,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)",
+    "evasion x8",
+    "spite x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:12-1",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-2",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-3",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-4",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-5",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-6",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-7",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road10",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "10-BPRO-1",
+  "deck": {
+   "alpine-marmot": 4,
+   "anvil-thrush": 1,
+   "barkplate-beetle": 4,
+   "briarback-hedgehog": 4,
+   "eyrie-warden": 4,
+   "fawn-scout": 3
+  },
+  "score": 0.1875,
+  "ci": [
+   0.1405,
+   0.2345
+  ],
+  "vsRef": 0.1111,
+  "refWins": 0.8889,
+  "labels": [
+   "big (12 copies at 1+ Lumber, average 1.2)",
+   "guard x8",
+   "spite x8"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:12-1",
+    "p": 0.4167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:12-2",
+    "p": 0.0417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:12-3",
+    "p": 0.125,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:12-4",
+    "p": 0.3333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:12-5",
+    "p": 0.1667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:12-6",
+    "p": 0.2083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:12-7",
+    "p": 0.25,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.2083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road10",
+    "p": 0,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.125,
+    "n": 24
+   }
+  ]
+ }
+}

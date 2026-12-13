@@ -1,0 +1,293 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T22:05:31.269Z",
+ "map": {
+  "id": "m2",
+  "num": 14,
+  "name": "The Sea Grotto"
+ },
+ "level": 1,
+ "pool": [
+  "beaver-lumberjack",
+  "conch-crawler",
+  "conger-eel",
+  "dolphin-knight",
+  "drowned-matriarch",
+  "duck-paddler",
+  "flashlight-fish",
+  "grass-snake",
+  "grotto-lobster",
+  "kittiwake-flock",
+  "kraken-spawnling",
+  "lionfish",
+  "lions-mane-jelly",
+  "moray-ambusher",
+  "nurse-shark",
+  "pika-hoarder",
+  "pistol-shrimp",
+  "planarian-splitter",
+  "pond-algae",
+  "snapgun-shrimp"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|m2",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:4-1",
+   "label": "vs 4-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:4-2",
+   "label": "vs 4-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:4-3",
+   "label": "vs 4-3 elite's deck"
+  },
+  {
+   "key": "mirror|fight:4-4",
+   "label": "vs 4-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:4-5",
+   "label": "vs 4-5 miniboss's deck"
+  },
+  {
+   "key": "mirror|fight:m2-c1",
+   "label": "vs m2-c1 skirmish's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 4-1's field"
+  },
+  {
+   "key": "mirror|ref:road14",
+   "label": "vs reference deck (Map 14) under 4-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 4-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2214,
+ "seconds": 33,
+ "weak": [
+  {
+   "deck": {
+    "grotto-lobster": 3,
+    "kraken-spawnling": 4,
+    "lionfish": 1,
+    "moray-ambusher": 4,
+    "nurse-shark": 4,
+    "planarian-splitter": 4
+   },
+   "score": 0.1343,
+   "ci": [
+    0.0942,
+    0.1743
+   ],
+   "vsRef": 0.0278,
+   "refWins": 0.9722,
+   "labels": [
+    "big (4 copies at 2+ Lumber, average 1.4)",
+    "tide x9"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:4-1",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-2",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-3",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-5",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:m2-c1",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road14",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "duck-paddler": 4,
+    "grotto-lobster": 3,
+    "kraken-spawnling": 4,
+    "lions-mane-jelly": 1,
+    "moray-ambusher": 4,
+    "pond-algae": 4
+   },
+   "score": 0.1898,
+   "ci": [
+    0.1427,
+    0.2369
+   ],
+   "vsRef": 0.0694,
+   "refWins": 0.9306,
+   "labels": [
+    "midrange (average 1.0 Lumber)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:4-1",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-2",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-3",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-4",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-5",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:m2-c1",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road14",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.125,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "14-BPRO-1",
+  "deck": {
+   "conch-crawler": 4,
+   "kittiwake-flock": 4,
+   "lions-mane-jelly": 2,
+   "pond-algae": 2,
+   "snapstick-turtle": 4,
+   "water-shrew": 4
+  },
+  "score": 0.713,
+  "ci": [
+   0.663,
+   0.763
+  ],
+  "vsRef": 0.5972,
+  "refWins": 0.4028,
+  "labels": [
+   "swarm (14 copies at 0 Lumber)",
+   "armor x8",
+   "tide x8"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:4-1",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:4-2",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:4-3",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:4-4",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:4-5",
+    "p": 0.2917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:m2-c1",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road14",
+    "p": 0.2917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.7917,
+    "n": 24
+   }
+  ]
+ }
+}
